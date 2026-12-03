@@ -1,117 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326091;
-	b=mx9KMmAykgaFq7OANvA32+Cc3ju6xhjUmjsk0lGwLOZ1/V0EgwkQkdVZeaBe8bf56+lX
-	 m07f/WHV8eEWKwCO4CIqNJGREQeMoSjH1VmnoO4Twvo2ZGse3uhM0YpHdB856W/qhKNNV
-	 GlRkWADuMWeqs91RofejhwpZnnn1ZHgviI3WY9SVM8vM+5XWQVAQBDQArLH2oSxJA3jdJ
-	 haKGfYUR4He0uMd+cq2Wr7475XKLTN/RohcZI0TK8MfrOWljpUGndAiT5+9uus7r1yVhp
-	 qzg2HLFM7fjhQVTZri/W5fCMyPPtCGfe2ufL76OWL1bXE14uE6AFet7ABVWG54vkTNA==
+	t=1796327100;
+	b=E7oQh1/vYau0ooSfGQZq8HLufK+GBVjFHchvlE6mtb+uIx3daF2+oQt0EFyS+TL3xvvd
+	 +CqUk3achkrJWn08KUQH02hRMO1gEiE7+lehAUU8SEndbA/mhLddZ2fqxK84uy5JYYHQt
+	 47PPqDoVg5vmJbEHNe22U+Vn5bzm+BAZUHqfV8tPAXH1833bvpPgJs6rpVTtsz2I3z0RC
+	 o+TFHH1INBsC7l66g9i4XLkTGMrBwGV3C1vj5CU4YqoxtRPjr0k34oBm6wJ6AtiIwRP29
+	 8yUvicsrzVChzpIrK0tC8mZLm8KHo5hpwNNIHlWcWL6U4/Co+bDOmfgRjthZKcP4q7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326091;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
-	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Content-Type:MIME-Version:Content-Transfer-Encoding:
-	 X-Outbound-Client-TLS:X-Outbound-SMTP-Client:X-Outbound-Node;
-	bh=3xJmxqeMVAWlNr8CSGgmkEQye7KIO0TEh/SRY+t/4Ag=;
-	b=b1X+eZj9Bm8koHDOEonQKc4VXy6CtjoziZVTej5fF+I/sniuRejd3wrZDu64BgE4fLxB
-	 2kWh4aQZuFX6sW0nmLR1maEtLrixPFN4X+Sd8YjoAGvNdT0TFTxxfcGYn0mv5dHuSeAf7
-	 sjjVkux2rdlGU5IkjR3h5gDNqCkVXQu6WkY8RQSj6IGd2O99OrfQhifvhd2vECva9V0i1
-	 3fzfoXGhC0vOiUU09XsUc3RwMJx6CbGXhNEWqT1rrGAJ1iXL/KYsqnl29voG/PGJWAynx
-	 Lf89yL3XbNBkeXtdS127ub+/s665Hr7U+WJbDjpDymqJYn5dIoRMFrecjLWA06JWLOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327100;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UbaCsEmUV6YOMK9Lzi7cK/9Cas/bsHkjMZLYXYwaHBw=;
+	b=Z+1VBWR6gVrJTiaW/tM9fNcxAi+nQJLh4QYgs0Gpa1pzFLhBDKiul/XTweE6qcYXym1g
+	 eflUKcUP7iheZ85S3ofiQfb29OmvxKoSA59bo5qC5Ye1DXxlHCuSa8XymoUS+Xi0Pglf1
+	 S8CeiZ9h/FN0ofXtmo12ZAeZEaoORnW1kN0RcPh7JMeU2yk/lUCVcZxtj1r31R9mJeV0J
+	 iD6HXtBYCGIjrmNsvDg0uk+G3T9u/+dcTKIiRL/VaSpC0NOKnqxbxQjz/Ot6XbPA27+/L
+	 tRCFdTEk6sZfgV4PJKPACjzwBUInnIsf2nJu79JwwNamHc0V+AssczP8pbRu24Tqm7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cisco.com;
-	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=XRbEleKF;
-	arc=none smtp.remote-ip=173.37.86.74
-Received: from rcdn-iport-3.cisco.com (rcdn-iport-3.cisco.com [173.37.86.74])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbSuioGP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3116606A683;
-	Thu,  3 Dec 2026 19:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3116606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A8C606A322;
+	Thu,  3 Dec 2026 19:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=XRbEleKF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=187; q=dns/txt;
-  s=iport01; t=1796326091; x=1797535691;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3xJmxqeMVAWlNr8CSGgmkEQye7KIO0TEh/SRY+t/4Ag=;
-  b=XRbEleKFLmz0GVDkrDGMLP2/Bi9hJ9rfRDTxed/u/vTl/QKOSaI4e6TL
-   2NYgrl3X/+7VnyzSGX/uDkjqYaFk1LRxKLd8f9tvPqaDBs77nNnsBRosu
-   FH6oRo4Fn9QM35A+UShiANJ4CJQDSBhE9gDiT3OIsOYZLMWDyBDJqjJgM
-   9MA0nrrd9Y0PSgbcAmQ4UwMJzWyR1Ewm5m6wbUHvhzpbny4+9UJnOwqxD
-   i8194e4RFgfxjfyYo6byTKpJxZZL5FI21Hj9r6RgF6vd0ZvshuYKwLG+G
-   nF/3oU5gDLWmcteIAbinyeQgZpOcjB3p6SbNpMnyhFxG2ogz+QeKAbfeV
-   g==;
-X-CSE-ConnectionGUID: 092KfBRwTDO3K/nTANVIIw==
-X-CSE-MsgGUID: kVPeURPHStO9xsr/M3M5VA==
-X-IPAS-Result: =?us-ascii?q?A0BsBAAYwhFr/47/Ja1aglmELEOFIrAhgX4PAQEBD1EEA?=
- =?us-ascii?q?QGFBQKOJAImNgcOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBBwWBDhOGX?=
- =?us-ascii?q?JATAgEDIw8BRhALGgImAgJGEAYBgxSCdQO4VnqBMoEB3kmBdBWBCi6FdIJuA?=
- =?us-ascii?q?YFygxR2G4RjJxuBSUSBFYJ7MT6IH4JqBIIigQyZdQk/CngcA1ksAVUTDQoLB?=
- =?us-ascii?q?wVjQhAzAyAKCxISGBUCFA0QEg8EFgUtHXAMJxIpFxEeWBsGBRIgKkBDMBQEE?=
- =?us-ascii?q?4ESgQNbgSsmXQECH0QtFU6BKAIGgkuBI10CAUZBDgdFUwklQxJHJCIIEgkBE?=
- =?us-ascii?q?xosCoEaNTwJJj8VDFsMCAMaBRomAh8IAgsCDHIoERATHRwkLwUXJjwbB4EMJ?=
- =?us-ascii?q?x0bFw4CKAYVIQuBCxoFBygYDUgRLDcGDxkEPQFuB5cdg2A0KwOXQ45IoRGEL?=
- =?us-ascii?q?IFpn3caM4NxAacBmQgjpDyEa4FvBy6BWTMaCBsVgyNSGQ+hYQG/CidvAQEHA?=
- =?us-ascii?q?gcOAwuBaJIAAQE?=
-IronPort-Data: A9a23:b3eM06CSUZ25uxVW/8fiw5YqxClBgxIJ4kV8jS/XYbTApGkl1TUFz
- zcbWT+AOayIZWWjKdwlO4i38RwFv5XUnddmOVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
- /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
- fuo+5eBYQX9gGYuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
- P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
- 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TEm6Q0L08cB5Ik1sEsIiZIy
- dU+FhEscUXW7w626OrTpuhEnM8vKozveYgYoHwllWyfBvc9SpeFSKLPjTNa9G5v3YYVQrCEO
- pdfMGY1BPjDS0Un1lM/E5sinfyohXnXeDxDo1XTrq0yi4TW5FEsi+C3a4SMIrRmQ+1WoH6Vm
- 1j+31/lJUAKL8bY7GGgr0yF07qncSTTHdh6+KeD3vJjnlCW7mAaFhATUVy1vb+/h1LWc81eL
- 0gZ/yAGoq81+0imCNL6WnWQrXKZuxcOVsZ4EOAg7gyJjK3O7G6xBm8eSyVpa9E8ssIyAzsw2
- TehnM7jDBRsvaeTRHbb8a2bxRu7PyQPIHBBYyIYQQYby93+pod1hRKnZs5qGqOzj/XvFD3wy
- izMpy87750XjMgWx+C48ErBjjaEuJfEVEg26x/RU2bj6Rl2DKajapCk5Ebz8/lNNsCaQ0OHs
- XxCnNKRhN3iFrmXnyCLBeFIF7az6rPdbXvXgEVkGN8q8DHFF2OfQL28KQpWfC9BWvvosxewC
- KMPkWu9PKNuAUY=
-IronPort-HdrOrdr: A9a23:vrbsx6MH9862R8BcTuejsMiBIKoaSvp037Dk7SxMoHtuA6ulfq
- GV7ZEmPHDP5gr5NEtLpTnEAtjifZq+z+8Q3WByB9aftWDd0QPCEGgh1/qB/9SKIULDH4BmuJ
- uIC5IfNPTASX5nkM39/A60V/wkwNWB7eSUoN229QYKcemvAJsQlzuQzW2gYzRLeDU=
-X-Talos-CUID: =?us-ascii?q?9a23=3AQOLkXGkdJohP4gItajVojsNqNAXXOSWMllTeCXW?=
- =?us-ascii?q?nNUpOE57ST2O53p1FstU7zg=3D=3D?=
-X-Talos-MUID: 9a23:nMGA3wb3JeTD+OBTtAHUiQxYDOdT/4P/GFsX1rBdnpS6HHkl
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
-   d="scan'208";a="553023610"
-Received: from rcdn-l-core-05.cisco.com ([173.37.255.142])
-  by rcdn-iport-3.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 03 Dec 2026 19:27:47 +0000
-Received: from satishkh-l-mj0bbv6x.cisco.com (unknown [10.25.129.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by rcdn-l-core-05.cisco.com (Postfix) with ESMTPS id 145FC18000341;
-	Thu,  3 Dec 2026 19:27:46 +0000 (GMT)
-From: Satish Kharat <satishkh@cisco.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sesidhar Baddela <sebaddel@cisco.com>,
-	Aravind Dhanasekaran <aradhana@cisco.com>,
-	Reese Faucette <rfaucett@cisco.com>
-Subject: Re: [PATCH net-next v4 0/6] enic: add V2 VF receive control over MBOX
-Date: Thu,  3 Dec 2026 11:25:00 -0800
-Message-ID: <20261203192736.2895696-1-satishkh@cisco.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1@cisco.com>
-References: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1@cisco.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbSuioGP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1CB31F000C2;
+	Thu,  3 Dec 2026 19:44:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796327099;
+	bh=UbaCsEmUV6YOMK9Lzi7cK/9Cas/bsHkjMZLYXYwaHBw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BbSuioGPMUl3xDY3XJB7snn+Y8eCupoOO/0E8P3H9wsnRMoJvtHo17Z+bPiI5D6iQ
+	 A2apxN1ovkd0d8aMPXmisw3BF5QuxEGRGaIy5qmZEUzvp4GKX80zEatGTPUytGgqEB
+	 NWaBv/8gKLe0KQgjYqzrarZFw4qSpygeYcQZn9bQoL5jVGN8zd1ZJt2/Auk0DCWWhk
+	 q1UIaJSmlKECGHhMjnM9rAMXJIeIm40GMpSWLPccGRSTu3nPQgNukaGQvqwK7BGo1N
+	 UPEheQsSdmAMQu/qBmsQcq5IelKIhOHGY4peEuDVEHbgXRUENXCgRBjck2NxB6Q/Hd
+	 pwdmXyLDynLUw==
+Subject: Re: [PATCH net] net/mlx5: Enter error state on surprise removal
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, moshe@mellanox.com,
+ moshe@nvidia.com, parav@mellanox.com, saeedm@mellanox.com, saeedm@nvidia.com,
+ udar@nvidia.com
+Date: Thu, 03 Dec 2026 19:44:58 +0000
+Message-ID: <179632709835.3146.7657185898438703939@kernel.org>
+In-Reply-To: <20261202194317.3593082-1-tariqt@nvidia.com>
+References: <20261202194317.3593082-1-tariqt@nvidia.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,14 +65,222 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
-X-Outbound-Node: rcdn-l-core-05.cisco.com
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks for reviewing v4. I'm preparing v6 with changes that address several findings from the Sashiko review. I'll post the revised series in a new thread.
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
-Thanks,
-Satish
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] remove_one() now calls mlx5_health_enter_error_state_drained().
+- [Medium] The patch only fixes the error-state entry on the PCI
+  remove_one() path.
+- [Medium] mlx5_health_enter_error_state_drained() (health.c) reads the
+  fatal sensors only once, right after mlx5_drain_health_wq().
+
+--
+
+net/mlx5: Enter error state on surprise removal
+
+On PCI surprise removal, remove_one() now checks the fatal sensors after
+it drains the health work. If the device is dead and the interface is
+up, it puts the device in error state, so already-posted work such as
+IPoIB multicast leave MADs can complete. A new helper does this:
+mlx5_health_enter_error_state_drained(). It skips the "previous error is
+still being handled" check of mlx5_enter_error_state().
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/health.c b/drivers/net/ethernet/mellanox/mlx5/core/health.c
+> index aeeb136f5ebc7..622c9e0f065d9 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/health.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/health.c
+> @@ -224,6 +224,18 @@ void mlx5_enter_error_state(struct mlx5_core_dev *dev, bool force)
+>  	mutex_unlock(&dev->intf_state_mutex);
+>  }
+>  
+> +/* Caller must drain the fw_reset and health work before calling this */
+> +void mlx5_health_enter_error_state_drained(struct mlx5_core_dev *dev)
+> +{
+> +	if (!mlx5_health_check_fatal_sensors(dev))
+> +		return;
+
+[Severity: Medium]
+
+This sensor check runs only once, right after mlx5_drain_health_wq(). What
+happens if the device or firmware goes fatal after this check but before
+the IB device is unregistered?
+
+mlx5_drain_health_wq() sets MLX5_DROP_HEALTH_WORK and cancels the works,
+but the health poll timer stays armed. Only mlx5_stop_health_poll() in
+mlx5_function_disable() stops it, and that runs at the end of
+mlx5_uninit_one(). By then mlx5_sriov_disable() and
+mlx5_unregister_device() have already removed the IB device.
+
+If the failure happens in that window:
+
+poll_health()
+    dev->state = MLX5_DEVICE_STATE_INTERNAL_ERROR;
+    mlx5_trigger_health_work(dev);
+
+mlx5_fw_fatal_reporter_err_work()
+    if (test_bit(MLX5_DROP_HEALTH_WORK, &health->flags)) {
+        mlx5_core_err(dev, "health works are not permitted at this stage\n");
+        mutex_unlock(&dev->intf_state_mutex);
+        return;
+    }
+
+In that case mlx5_cmd_flush() never runs, and mlx5_ib never receives
+MLX5_DEV_EVENT_SYS_ERROR.
+
+The commit message says "once the health work is drained, nobody else
+will handle an error that poll_health() already marked". Wouldn't the
+same reasoning also apply to errors that poll_health() marks after this
+check?
+
+pciehp surprise removal is covered here, because
+pciehp_unconfigure_device() calls pci_dev_set_disconnected() before the
+device is removed. Two windows remain:
+
+  - a device or FW failure during an orderly unbind
+  - a surprise removal that races an orderly remove already in progress
+
+> +
+> +	mutex_lock(&dev->intf_state_mutex);
+> +	if (test_bit(MLX5_INTERFACE_STATE_UP, &dev->intf_state))
+> +		enter_error_state(dev, false);
+
+[Severity: High]
+
+Could this lead to a use-after-free of struct mlx5_ib_dev?
+
+enter_error_state() does:
+
+    mlx5_notifier_call_chain(dev->priv.events, MLX5_DEV_EVENT_SYS_ERROR, (void *)1);
+
+The mlx5_ib listener does not handle the event inline.
+mlx5_ib_sys_error_event() in drivers/infiniband/hw/mlx5/main.c defers it
+to a work item:
+
+    work->dev = container_of(nb, struct mlx5_ib_dev, sys_error_events);
+    ...
+    queue_work(mlx5_ib_event_wq, &work->work);
+
+It takes no reference on the ibdev.
+
+Right after this, on the same thread, remove_one() continues into:
+
+remove_one()
+  mlx5_uninit_one()
+    mlx5_unregister_device()
+      del_adev()
+        mlx5r_remove()
+          __mlx5_ib_remove()
+            mlx5_ib_stage_sys_error_notifier_cleanup()
+              mlx5_notifier_unregister()
+            kfree(dev->port);
+            ib_dealloc_device(&dev->ib_dev);
+
+Nothing in this sequence flushes or cancels mlx5_ib_event_wq. It looks
+like the queue is only destroyed at module exit.
+
+Suppose mlx5_ib_handle_sys_error_event() has not run yet when
+ib_dealloc_device() frees the device. It would then run on freed memory:
+
+    struct mlx5_ib_dev *ibdev = work->dev;
+    ...
+    mlx5_ib_handle_internal_error(ibdev);
+    ...
+    ibdev->ib_active = false;
+
+That includes walking the QP/CQ lists. The window is a backlogged ordered
+workqueue, or a delay in creating workers under memory pressure.
+
+The missing flush in mlx5_ib is older. It can also be reached from
+mlx5_pci_err_detected() and from the fatal work unload path. This patch,
+though, sends SYS_ERROR right before synchronous IB teardown on every
+surprise removal, and the fix depends on that async handoff.
+
+Should the mlx5_ib teardown flush mlx5_ib_event_wq, or cancel the pending
+sys_error work, before it frees the device?
+
+> +	mutex_unlock(&dev->intf_state_mutex);
+> +}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> index 0439fcfb9ce57..567df9d8eb524 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+> @@ -2014,6 +2014,7 @@ static void remove_one(struct pci_dev *pdev)
+>  	set_bit(MLX5_BREAK_FW_WAIT, &dev->intf_state);
+>  	mlx5_drain_fw_reset(dev);
+>  	mlx5_drain_health_wq(dev);
+> +	mlx5_health_enter_error_state_drained(dev);
+
+[Severity: Medium]
+
+This fixes remove_one(). Are there other drain-then-teardown paths that
+leave the device in the same drained but never-errored state?
+
+mlx5_sf_dev_remove() in sf/dev/driver.c does:
+
+    set_bit(MLX5_BREAK_FW_WAIT, &mdev->intf_state);
+    mlx5_drain_health_wq(mdev);
+    if (mlx5_dev_is_lightweight(mdev))
+        mlx5_uninit_one_light(mdev);
+    else
+        mlx5_uninit_one(mdev);
+
+mlx5_sf_dev_shutdown() also drains the health work and then calls
+mlx5_unload_one().
+
+SF mdevs share the parent PF BAR, and mdev->pdev is the parent pdev, so
+they are dead too after a PF surprise removal. They are removed from
+inside the PF teardown:
+
+remove_one()
+  mlx5_uninit_one()
+    mlx5_unload()
+      mlx5_sf_dev_table_destroy()
+        ...
+          mlx5_sf_dev_remove()
+
+The SYS_ERROR raised for the PF goes only to the PF's own notifier chain.
+So the SF's mlx5_ib device never receives it, and mlx5_cmd_flush() never
+runs for the SF.
+
+The PCI shutdown() callback in main.c follows a similar pattern:
+
+    mlx5_drain_fw_reset(dev);
+    mlx5_drain_health_wq(dev);
+    err = mlx5_try_fast_unload(dev);
+    if (err)
+        mlx5_unload_one(dev, false);
+
+If poll_health() has already set MLX5_DEVICE_STATE_INTERNAL_ERROR,
+mlx5_try_fast_unload() returns early:
+
+    if (dev->state == MLX5_DEVICE_STATE_INTERNAL_ERROR) {
+        mlx5_core_dbg(dev, "Device in internal error state, giving up\n");
+        return -EAGAIN;
+    }
+
+That return comes before its own mlx5_enter_error_state(dev, true).
+mlx5_unload_one() then removes the IB aux device with no cmd flush and no
+SYS_ERROR first.
+
+Should these paths call mlx5_health_enter_error_state_drained() too?
+
+>  	mlx5_sriov_disable(pdev, false);
+>  	mlx5_uninit_one(dev);
+>  	mlx5_shd_uninit(dev);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202194317.3593082-1-tariqt%40nvidia.com
