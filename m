@@ -1,111 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314269;
-	b=BMU2RLTqrAJI0JBKjAuPFS+OmEo7/dwUjodcRXT+etSZAhSMrmBCyBseAWJ4W7ZhHoBU
-	 dDxXTrpSO8Dzv1lTR5VngR7Y5B/8Tf599hwiFo7It3qoaAXx9JDMKlzW8TjSZH9/JD7V8
-	 Q8YU1f8ikQph0q2vUMeVQ4V6ayBFKv0wEyIamHroZx7fosfxPtkUFjbNBalKeSaQ60ng+
-	 xHD1+i+bBLFXW7Ffz4QGd/tXBKDQ8r5DT3KcU9opWZnpORXu8B/0q4jm/AJ1V1sKiWNsJ
-	 5fy5On8BtiINP+jBPUE6TxRZvdk3EJUGMsfhZS4I66Bev6yva+lYq1cH1MdDWgF5ygQ==
+	t=1796314275;
+	b=Rkujo2HM7+8ZeWtMPitCNzCjz1pRlEH3xuUfoh87FxqT1ChJOhiPu7/A4Big8kkDGdoQ
+	 R64UJ7LWQqHZgm44uv3+MjX8QnmFEsezgUfROv4/AdQ0HTZ1R7S5x45wPMP5Gpr6SsPML
+	 Cic0vn3oEafV4URGYXlwYCzT86kzs2d8KFe1yleiAAA6J0dCiz0oa67Omw81/hpoY7Qk2
+	 hUe5IUz1QYgOf8ERQcKGlOy2H7Rx9FIxsMvFJ/loAiIXtbCVTjZ5MGkAs8bgk1BqoS1kr
+	 fu21A5MSoppDGPspMT6xbNap4nNfU+Cs/JupiBSFQk9511hnX4miMByMyjXcNeKH+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314275;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=4VBGEnrwjZU+Nq62m5JnuuutLPfK5pJRLcvsjsPqkkY=;
-	b=Dx24I2G9jlCGZx2ScfZU4hWzCROobBbySoF7nbzhZhmSXTDo/8QTlQO8EzTKZ92CKL/C
-	 +KtrN0Hu7ElmYCNXzXmclgdpN/csVjcuXY85NC2xt8pvFVvacqoh48sZjheLZPqdm3+gL
-	 /t2lNyH72jaxd49CCTEDtY9AYRAfwIi1xxiVJneclSyXLKnD0B7yoroFZl9SVFsXoX/Ff
-	 NI4nrbvY6q7vb6P+xnO5G+5Fkzf4s13R7PDVRbrvHlYRzx0AktRfaGLiIJ3WXoLYSt4vT
-	 RLftXYvVryWmmqgGH9MOlGVLI/r3iANnwyATTHpoPw6uS9wFQUDvbb90/VVDgJCBRRw==
+	bh=J5/OyXwJhXU4yZP/4FKYoLeC3OCOKokXIX2VsrAEeA0=;
+	b=zh3DL+SKzaYsVe6Ip1vW4c4EsdgqklGMr9nYIsY7t5w+ux0/O7kSAHVLuU+aqNWLGKwE
+	 F8vumhx3Ra3pcRFux6/iixeht0BcrfXRNeCtRmASwpBumsAgDCs/vrAKBu14bINy9UY+S
+	 i1YvrPYGRISOoUv+fsly8tUSfgb58ThMUoonRbTBBTxdWnylbThu7yGBjbZBAnOghONcW
+	 fsXOK4BrjzB6dFTvE99MP1i5O1f8hW6n1zU/NL252uy9bpaTPmjBuAegpmFfx0SaHvXqu
+	 yTlVB8NGR0PaosM7QBhfsylwJmf15UEMpIZTtP4UNEZKsZwJL9NXFkQO1DXIZdH4/aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KWC4Dygp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=II14T2GX;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LWi+0Nzs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XjKGLDKu;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C10606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C10606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873AC606A330
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873AC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KWC4Dygp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=II14T2GX
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LWi+0Nzs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XjKGLDKu
 Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmJnn3444737
-	for <netdev@vger.kernel.org>; Thu, 3 Dec 2026 16:11:08 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmJnk3444731
+	for <netdev@vger.kernel.org>; Thu, 3 Dec 2026 16:11:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=4VBGEnrwjZU+Nq62m5Jnuu
-	utLPfK5pJRLcvsjsPqkkY=; b=KWC4Dygp/zGXVoryeGbUbRGbmDfSyjOnh+YfPa
-	KxiCWeXbsuF/f8BqO9HE0oaYpDsECkET6x3vKPzQUv7/UN2Scyybp97WXS7FHySX
-	tCkrk4ShLCPM7+Ud7yEAI04G7/FtC5BxzAeCTuVdZlNmvIxnTlk9Kk2hyRumxMAE
-	zsxLlEUIs3HSPUDDeSHEXr3ogN1jJ0FO/14SBV+OOL55u6ITRi+NcHu+UgX3D9xf
-	/M4JJ5cYXoSp3NKpdBhpYEX2kAFBCvLHio6PSVFqqA9hHhLk/dWsmKngY0nIlyYc
-	D7yowAL7b4dMPgV8CrHho0w5HeWYy8n2Cl0aiQTe4w+8iOow==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28gaqkf-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	J5/OyXwJhXU4yZP/4FKYoLeC3OCOKokXIX2VsrAEeA0=; b=LWi+0NzsjTHXdzsp
+	0crMLkjqXvdP2mJ6CdBLJo6uc/LVEBSUdbBJ7RaDHHy5akWMTMG7aF3F2eapcZb6
+	sM1ABV/lepL0LrUecSeviRi8VoPVnnTgBjKUPtgoADRDDxUEQJ+3rX6dDTvjfg/l
+	MXB/TVBCHdqw/fuZuuaPAa4ZCjUsZqbmyawgzlD1RQfbvtnVxS3/XPuGnPCz4/dZ
+	iGU3apEJV9YHM1uviSqGPxAh+1ZQl6e0W+bM+tbjSGdsDolo+jPS1tS5KhRQWkNl
+	hXpKJyiEcl5th/RY4cf5ZgCRlYU8Dg6kUua///zXCNtcrJRktQ3D249bqaPF4Nxl
+	y41ZZw==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28gaqm2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 16:11:08 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cde75c957a7so806942a12.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 08:11:08 -0800 (PST)
+	for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 16:11:13 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8c5408e418bso10608266b3a.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 08:11:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796314268; x=1796919068; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4VBGEnrwjZU+Nq62m5JnuuutLPfK5pJRLcvsjsPqkkY=;
-        b=II14T2GXwkYJDggz9nwDsDvdmWWqXdTDOZKpbA9pXzaq5FCQsZKuytTa2nwjbhgBmq
-         YQOxD6fyVQs1Qq5dKEoF32ffPP27HaLVaGUub3oHViPOvF32BKHzZyEanv1AQdpvw4Bv
-         BLHBUEcd8JpmxmsU3B1uNgR9a4a/yDnUbxDvVbR31VdTmkxxNH4Lb30GaWOxvXOROsY6
-         JepXJPkSBDKb6DDVFLbDGW0LRTI9V+yzdnDQ/Fvxe/i88nI5Xr8DB6GsLx8EzBt7U/o8
-         WwAF8RWg9BYOxar05NHAA/nSHOmwwec/VooFN+zQ5UpdgaXi7APkWiB2jIQFskrP7+0F
-         uEJQ==
+        d=oss.qualcomm.com; s=google; t=1796314273; x=1796919073; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J5/OyXwJhXU4yZP/4FKYoLeC3OCOKokXIX2VsrAEeA0=;
+        b=XjKGLDKuWCQPWvWipDNCKzfOQRcsYoC07JsJezb9hOLGojC6JP7Af8cwkShzzxAYhl
+         SwCd4VscZ5TGo2fFDKPwCgLxdI7OrsMS6hDl08OjHXTA1uwWVstupzlTVq77CvuGrUyl
+         wcopAur0H3KkhFLw1BXQjCIV3ixFN/j6P0Upltsam7drlL1nKm5IjBGRgP4Ai5hXEL2M
+         /gbERjcupiCUfjHaN7qObhEg+0XrUQbyJXfGBcOj8kM3pLg+ga2KI7XjSpy074RWRinG
+         kQW2iQcKN1KT+kQ4PnPLKsCyVOYG4472jLDypiRhWkFv6rwf4Ocbfu5CUzxZwEu7Vn/D
+         Ljzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796314268; x=1796919068;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4VBGEnrwjZU+Nq62m5JnuuutLPfK5pJRLcvsjsPqkkY=;
-        b=WJ1FnJwHA7rg0B6XFonPbxdRG8FN31WEZF5HNm7NhJt04DCfTDAtq55aJJ7L7VZNIl
-         Uo+tWYo6ADQmb3aEIpIXtWNc6lMq/xX2rjIpY314Q4EZzLhk5YX/ee7YXe9kcFKOlONp
-         qICntbeQ4O3KQe8kp7KxkL/AtjYxFzjmoz5yB6LZL6IOBnfhLtu1CJObmhK4cpQnKwBn
-         saFlljQckOjWDZQ9QGlRX3ZgDbnUfEkTVnAWup7GnMxZ6/qO0xmPFMbLud4BHwSQFyB/
-         QGH2zeOciN2qHI2Gyg14+QkT3B3lvoMs2NJ5UGHXY8TEdO8V5DneNUZBmGDgpxXyn05A
-         FX4A==
-X-Forwarded-Encrypted: i=1; AL+hErHBQFSqcewKEzkq4VvHEqRSoaqQc9ZRiXXSXxfEPXlJWc8HSQv9OCelwJRRO3ISjT//+aay7i4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dQdBWTof2oMEI+iT9SVNzAhD+tSV/ZOeEjZuEcSgQaVENC/2m
-	RGs62n+H+8GfcmpOjo+19NnawxP7XnqFg+KU0wNPlZicrRPU441TiuSucmF08CjMS33J9ARSAIH
-	a07cSXNYnD8Wcq0x6F85pSxbGrNjnQjLpJsjLhqtFoyGN5+gBE4WVTJFES6A=
-X-Gm-Gg: AZFdTZez2KcIX+iq8RKg6wYpSBRBz3R608NEyT4WUCfJLTwF90e6z8x0cKSh4DUV7s+
-	L1xbWZDzU3DCaqbsfZ7CzwsT//4TTzKcYXJrm2n54sw+HRsFF8CtaMr226Zv/vNP1VjuTL20/0O
-	tWeJ0poJ/16Us8kXukZN2r6m0tmZnI8A5864iuZG1hMVobZ/z60bD72obSf9By6HPIbeBocRjdk
-	GF7nv6S12z+CIQLrnf+YtYwGGSmI4Vaj57RJETIFJM7uTTTtgahhmdZIYEkVxIRTomiF6VsSpVZ
-	M9vIa+ikxQ/S6K9c8iKHBfk43lJ1qXem9hJwNspFy1vbM9Jx8Gf3NfIlSEH73mqm+7A8UwiXubF
-	QG2TPXbpNURUPMjaGuu30/VIHtOt+pKocKPu14E+lne5dkdsng0trfGzdn/mBOO2Jgr5M9f6o4H
-	9qUYBtBpb3RA==
-X-Received: by 2002:a05:6a20:2446:b0:408:3e4b:799b with SMTP id adf61e73a8af0-413f7376e56mr2083611637.20.1796314267854;
-        Thu, 03 Dec 2026 08:11:07 -0800 (PST)
-X-Received: by 2002:a05:6a20:2446:b0:408:3e4b:799b with SMTP id adf61e73a8af0-413f7376e56mr2083575637.20.1796314267341;
-        Thu, 03 Dec 2026 08:11:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796314273; x=1796919073;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J5/OyXwJhXU4yZP/4FKYoLeC3OCOKokXIX2VsrAEeA0=;
+        b=mz5LZu/UcyPnw9FUGSU0+k7sm02Du/Z9UzQNyNC4th4gtHRTdvRITNODpUNx52Wwn2
+         P//Ug9HDk3JxFr44Ee57m0VYJRreeFIEU3V1RhbKoUrloJzpyrE4ZYUZKPpTQZVp0QxV
+         xJ7mNpM/tt+KYx3KeJrc72Ker9PY7igjh/5sMwVqY0lB4XCrytX32x7/xyCklbUesIiK
+         2B2hJohGSQkGV2scMkswyUuJkJldDi75N0w0Pog27myt1lKyVGUKHyebFr+t1LW/1+pV
+         iLLKdF8xouWEVnauFGJb25EIEqnuvUpVE5CHfFdeJC8z7TFR7w6E15mEqDILONmO0ZvW
+         88jQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlPu6pdiPwcnSC9GYA7MsDPLMZJVmJIIKDGYD6G9dBS/Yx/0twhyxsRVa3FJWzJhwYy+weKqo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xjPw1F30IY/Mhgx88Z+qg97RhARgGP+2UnWgSQUt1iV7EdWKD
+	msl52jZE24T7j0OowrwLkL7OTyaJKq4VwHMw3mPW9HGAfAbud3bMT35J7rGNln/2odoqQmgi1m7
+	92Zjg9MBk0v5Lon1hQ+DrNJaO1rQaTykIT5JKI0UKUzzcv0ws8RJBROF3rUs=
+X-Gm-Gg: AZFdTZeefHSmlwikaZLxNrhg6r1CiZxM1lyG6K23Y7JwRvduKnwySI5KD4NSsSYIv/Y
+	NOIDO2htr/0gHZpEObgKb2pTz9zT8W3cJYVrRQIDTc78Cj1sWbOl+Ow2YrWz0bWk33+ib9GTeHk
+	GeYmnq4dqXW9Pili+FH7YFxEOJL0ChGppnb5P3u74nmK8R0XllPzr3EDhiJVWtbEsorwQsiOS6v
+	lAX4RMT3cAsFIGHHj/nsScytotROM1DJwiTI0gu2wBx/HzukmkBbnHkzo5/rLiUrWsZVZkysCR0
+	/vzF18oJnoLSGLtPF7L4i1KOQXLgOasj23LlX2+BIPq+TgFYrjGaefnM0ZC7rcZNmla2cAkZmvh
+	UZzO85AHRHmtTkxxDSHGPRFS3DDgbv+QaC2vjKWWVYyQptNOvd+CQzLd7V8wRBTBrzPYtBxhjk/
+	yNhbhoZ54rsg==
+X-Received: by 2002:a05:6a21:3d8a:b0:414:4676:3c1e with SMTP id adf61e73a8af0-4144676430emr1756190637.10.1796314273194;
+        Thu, 03 Dec 2026 08:11:13 -0800 (PST)
+X-Received: by 2002:a05:6a21:3d8a:b0:414:4676:3c1e with SMTP id adf61e73a8af0-4144676430emr1756160637.10.1796314272694;
+        Thu, 03 Dec 2026 08:11:12 -0800 (PST)
 Received: from hu-vishsant-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm25011676b3a.36.2026.12.03.08.11.02
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm25011676b3a.36.2026.12.03.08.11.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:11:06 -0800 (PST)
+        Thu, 03 Dec 2026 08:11:12 -0800 (PST)
 From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Subject: [PATCH net-next 0/3] net: wwan: qcom_bam_dmux: Add QMAP support
-Date: Thu, 03 Dec 2026 21:40:51 +0530
-Message-Id: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 21:40:52 +0530
+Subject: [PATCH net-next 1/3] dmaengine: qcom: bam_dma: report residue for
+ completed RX transfers
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,10 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIuUEWsC/x3MzQ5FMBBA4VeRWZtEG9ffq4hFMcMsWrRIE/Hum
- rv8Fuc8EMgLBeiyBzzdEmRzCSrPYFqNWwhlTgZd6ErpQuExbRZHY3G2V8TDmh2rpm655rL5MUM
- Kd08s8T/twdGJjuIJw/t+0o1/Pm4AAAA=
-X-Change-ID: 20261201-qcom-bam-dmux-qmap-6879f7f485ff
+Message-Id: <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
         Stephan Gerhold <stephan@gerhold.net>,
         Loic Poulain <loic.poulain@oss.qualcomm.com>,
@@ -135,32 +136,32 @@ Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
         Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>,
         Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796314262; l=1628;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796314262; l=3886;
  i=vishnu.santhosh@oss.qualcomm.com; s=20251203; h=from:subject:message-id;
- bh=BD6aIzsmX588R5LcIT5+i7sgty9xhc7ZZ3YJfgxAFRM=;
- b=izA5LxWXTwEx8+qGQXm0sdX5QCNbCPQ/bQipF1QJkNVfQQ1fs1gRlWJTSJpvMY0M5ksHLRd56
- 857Jyp5Q74MBTPQ582I0XV46HSoCG21OVkQepLoMFBAMATIGKkyoIdt
+ bh=fYAAcBi+Z6SvFY2c3nMCt8os8jqSaMG7n3OFqJumk1c=;
+ b=A7NkIndquwDH8+iFLYXa1aBRhz5o6UsI1cRIIZCVubRpErXh6Rz5C0cYMMqj5LEp/tpOTNmw2
+ EGZyUnEMgriCYhtHsZv2qdkAQVltrENSgWDTm6ZuA63jCiG8IEs1ZLJ
 X-Developer-Key: i=vishnu.santhosh@oss.qualcomm.com; a=ed25519;
  pk=G8/AJPecB1feGI7wxArGWGN0PPGQS0GUaD4THQCbdis=
-X-Proofpoint-ORIG-GUID: IAh9TObb3ODWcOBrBRmd980VEv0Dextv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfX9QfyZmlSAfO9
- dGfFpOOvnROFY7T/ApnyrZlR1GMTOcJsXGwlVZVBoN/jy6W5W0tCJIYllquMOVnfl4yhEhZwuvZ
- yLEFxs8IFM9i1WQjCUOQjGTNmP1JS6XRZnICe8Cmvv5bAutXFJONhbKXLQ0UIYisTdO6kqjVmxW
- UBcql6QyNfMyyqEPSkkkWhyj7P0ffrtC6puhaScQYb2UxbckO7wKCpIAjAaYFpGJ8iqGCdbeJEA
- Y9bwPaoxT9CHNAlw6XUVQsqVR+mN56hgzuRr0+mywXHv5WT77UX3TyGBojBqW47s+YQLrGKA69X
- QZigT2o75C5bl7M0N7pPZQI8qBM0kVVeQ6aS74JsjGYEyQ6GK51U08YaadyxxpewtLmpAHeghH0
- cFAIb94GEUsXD9xNsNcfjsALceAQzsZgShrnzcth8Q/qtb/b841uWho4fEwSC/nJv3YpSPyXNX3
- W/Qgi4IG5mejtUWHEXw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfX1TLZvYUGvygY
- v2fqqzbYH20QLc2FgOChCqtglmenRiaxL6PVBs9cZOUALTpF29b2M/UqGL9O9vLMtyP7i6d/sbT
- SAJYiMqGySN2dm03LZ3Nt8EuiL9oQi0=
-X-Proofpoint-GUID: IAh9TObb3ODWcOBrBRmd980VEv0Dextv
-X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b11949c cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-ORIG-GUID: -2OR9ut9IQVC2cikvh0sFhFtRP0Y_Kwi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfXzfYFSyu+FlNq
+ S+dO6BGuQbvE7m+CUV1fJzcqEcewwCcQZqR1HJTWt0yqY5sZ5Mh9AePXJeRetV6Bsr4N53yj+rA
+ IeBlnwDXak5ck3MzFWGmp43XiLb6Ud0hzemnjBiFrCliv7tKNH/ZsWyfqGu87TO0lhOyZ6O4BDl
+ WUkto6seEG5SeBqb8i3DFfXeYrZnUqSxy0DLkQIxn+pVgL/irtbAxm8iuJ9IUQudK05KlPlB9IN
+ BlLowYaYH7ATtWzenis3wWiO5nyBt7K+w0fshRW0b8vJsvXk3GLV+AJSOqXySXckMq6/mHhakRS
+ f2n2YcXC/SgHbj5nsYYalezaNluqX7/eszljtDLzUWkIMFDAXJwbYiZ3Td0I65nehUrYNijZqA/
+ c64x86lsHq0YqFrk3oJH26J4x7TkXdAOqulB7U845ClWzDAtrMBNDLEYbt0Q6d0BITwAZpVZj8P
+ PDGzU0pFayMAxJPlrDg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfXydHvSQWh0Dwc
+ B+7ZN04kV3knhk8S1Wyo9L/SDKkoFbHLykgLThmlUiVvaFGeYpCg7mbFq7VvStiWpkG1+0lZJyo
+ eVJU5V93wLgd2eC6ebIAriZ3X9PVMzo=
+X-Proofpoint-GUID: -2OR9ut9IQVC2cikvh0sFhFtRP0Y_Kwi
+X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b1194a1 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=b1Mqds1u8HVsHpZKM9oA:9 a=QEXdDO2ut3YA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
+ a=EUspDBNiAAAA:8 a=BUDnAa_mTI4vAE2gg9EA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
@@ -171,40 +172,103 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612030064
 
-Newer modem firmware supports QMAP as an additional multiplexing layer
-on top of BAM-DMUX. QMAP is handled by the rmnet driver on top of the
-BAM-DMUX network interfaces, and allows multiple data connections over
-a single BAM-DMUX channel.
+For device-to-memory transfers, the BAM writes the number of bytes it
+transferred back into the size field of each completed descriptor in the
+FIFO. The driver ignores this and always reports a residue of zero, so
+clients cannot tell how much data was received.
 
-Two changes are needed in BAM-DMUX for this:
+BAM-DMUX needs this, because the modem can send packets whose length is
+only given by the size of the transfer.
 
-- With QMAP, the modem sets the length in the header of DATA packets to
-  0xffff, which means the payload covers the rest of the DMA transfer.
-  The BAM DMA driver does not report the size of completed RX transfers
-  today. Patch 1 reports it as residue through callback_result, and
-  patch 2 uses it in BAM-DMUX.
-- The modem only uses QMAP on a channel if the OPEN command it receives
-  has the QMAP signal bit set. Patch 3 sets the bit if the modem set it
-  in its own OPEN command.
+Read the written-back sizes when a transfer completes, and report the
+unused part of the buffers as residue through callback_result. If the
+BAM reports more bytes than were queued, mark the transfer as
+DMA_TRANS_WRITE_FAILED. If a descriptor other than the last one is
+short, the received data is not contiguous and cannot be described by a
+residue, so mark the transfer as DMA_TRANS_ABORTED.
 
-Patch 2 depends on patch 1. Vinod, if you are fine with patch 1, could
-you ack it so that the series can go through net-next?
+All existing users set the plain callback, which does not receive the
+result, so they are not affected.
 
+Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
 ---
-Vishnu Santhosh (3):
-      dmaengine: qcom: bam_dma: report residue for completed RX transfers
-      net: wwan: qcom_bam_dmux: use DMA transfer size for RX packets
-      net: wwan: qcom_bam_dmux: enable QMAP if supported by the modem
+ drivers/dma/qcom/bam_dma.c | 53 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
 
- drivers/dma/qcom/bam_dma.c       | 53 ++++++++++++++++++++++++++++++++++++++++
- drivers/net/wwan/qcom_bam_dmux.c | 50 ++++++++++++++++++++++++++++++-------
- 2 files changed, 94 insertions(+), 9 deletions(-)
----
-base-commit: 34d30f9e1f2d8cb25c12ae48572143411a6d278b
-change-id: 20261201-qcom-bam-dmux-qmap-6879f7f485ff
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index e62e411dc8f8b24ecb9443b0c7eafb73ecfe8f01..b5d661b9af3df05ebd1ef909dea66a98ba938915 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -834,6 +834,57 @@ static int bam_resume(struct dma_chan *chan)
+ 	return 0;
+ }
+ 
++/**
++ * bam_update_rx_result - account for bytes received by completed descriptors
++ * @bchan: bam channel
++ * @async_desc: descriptor whose hardware descriptors have completed
++ *
++ * On a producer pipe the BAM writes the number of bytes it transferred back
++ * into the size field of each completed descriptor in the FIFO. Report the
++ * unused part of the buffers as residue, so that clients using
++ * callback_result know how much data was received. Only the last descriptor
++ * of a transfer may be short, otherwise the transfer is marked as aborted.
++ * Clients that rely on the residue should therefore use a single buffer of
++ * at most BAM_FIFO_SIZE bytes per transfer. The residue is undefined if the
++ * result is not DMA_TRANS_NOERROR.
++ */
++static void bam_update_rx_result(struct bam_chan *bchan,
++				 struct bam_async_desc *async_desc)
++{
++	struct bam_desc_hw *fifo = PTR_ALIGN(bchan->fifo_virt,
++					    sizeof(struct bam_desc_hw));
++	u32 i;
++
++	if (async_desc->dir != DMA_DEV_TO_MEM)
++		return;
++
++	/* Read the written back sizes only after reading BAM_P_SW_OFSTS */
++	dma_rmb();
++
++	for (i = 0; i < async_desc->xfer_len; i++) {
++		u16 expected = le16_to_cpu(async_desc->curr_desc[i].size);
++		u16 received = le16_to_cpu(fifo[(bchan->head + i) %
++						 MAX_DESCRIPTORS].size);
++
++		if (received > expected) {
++			async_desc->vd.tx_result.result = DMA_TRANS_WRITE_FAILED;
++			async_desc->vd.tx_result.residue += expected;
++			continue;
++		}
++
++		/*
++		 * The next descriptor writes from its own address, so a short
++		 * write before the last one leaves a hole in the buffer that
++		 * cannot be described by the residue.
++		 */
++		if (received < expected && i != async_desc->num_desc - 1 &&
++		    async_desc->vd.tx_result.result == DMA_TRANS_NOERROR)
++			async_desc->vd.tx_result.result = DMA_TRANS_ABORTED;
++
++		async_desc->vd.tx_result.residue += expected - received;
++	}
++}
++
+ /**
+  * process_channel_irqs - processes the channel interrupts
+  * @bdev: bam controller
+@@ -881,6 +932,8 @@ static u32 process_channel_irqs(struct bam_device *bdev)
+ 			if (avail < async_desc->xfer_len)
+ 				break;
+ 
++			bam_update_rx_result(bchan, async_desc);
++
+ 			/* manage FIFO */
+ 			bchan->head += async_desc->xfer_len;
+ 			bchan->head %= MAX_DESCRIPTORS;
 
-Best regards,
 -- 
-Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+2.34.1
 
