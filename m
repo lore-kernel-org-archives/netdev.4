@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291489;
-	b=O0rA3e//xZWvtgpCdFIXY6SQOZQOwL8SP8n7+Tl6NfncrKIpQezu545L2uCkdTxO1FmU
-	 gBST9KDXF7FcE0ONjHH6KeMi7xESme4YiVekJ8nkWnbyt5FGPrbBvAArVBrQzOFDRozBx
-	 PMJpE6KSsF4YgiFWHgX9GOvhfPBESn8XzeosU/mJnF0DLY71zawPu3tj50YEMrj8X4eDl
-	 dbj3NPVUkCoRfeeY/eiS96+EcHb8YSB8Jf6cPp3906Po72h/E9b2ztOTsh0vnSHK5m/e1
-	 LpoQM55WbJVsX7OnaJbnFDveJ7rU0B876ylB4JN8V7+DSkqq05mZOAsdWwcHlFkSaqQ==
+	t=1796291616;
+	b=bW7ALiNsIEudJR4x/ei5H9hSdratWsOzW1BxS9JTtQgvqP7ifskTq9cfq1GVmJrJDSCd
+	 mgzkE9jQleAIg1hveJKDgIFnNGO3/nQwGYb8Rw3izgRVNNTiSGU+AVJL/BfenGia3mh4A
+	 cTTQhI8hhlmGc0SmYxkl9TUOKJtTdXBgM7pjwMQSY83tjWO5TKhqWUGY/fxnLHn8wSvAN
+	 L43dHfxy8hAA0JIPwApyrNr102d82cmW4PUudoofeFDDoi0z7rEQVnO60DoDIdzo7hyYS
+	 TjNl1g/fDvXHolnJFBHzofIwWR2fCQK2p5f7qAxxQ5dOQMNITKaUFC5ks+kjm9EjHlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291489;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=tfF+pR69Xl6B1s3YJdx6m4hViNykdBKCW9iWnh1MR6E=;
-	b=ms0wJVDm/IhxFWL7ggSxrz6s7Q2K4AwiHR6wSYp+Bokhe484awEwfBy4LjrtiXSGJY4S
-	 d7qjyIjasH5bK1sbXHG1hnawxibCiN2cCw0pv4SxW+xFWh880+9z+o7VhcQ1Jobg12GOn
-	 qwUs26PuDl46sy4t+Yqva/Y9OlWDLjNm5SKxW8lxFLejttR2ZMY1rT4Yvql1IhBwXtk2y
-	 g8X1BxIWugZbxNSG+x8P0QP61uoy2eKzsZebEu9NazjnEMiXAbNds3kTMax3ag12lXZtT
-	 ht7Dc/z17pST51SNfIU1Ny/yve85S3jluRK7Q9ODkT1ff0anmX156is4zNN0cKE2fcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291616;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GRhp3F3lQy6xLv7oKlkU2sq/utrUChRJr+WmtV3bO5g=;
+	b=sP8qSggV5nE0QAH3Me3riVuulusGRy6vWs5LUEX/tLruEcQF4mnLzx9YBIx3ZiNjDWf3
+	 eZJDx2TJrWUPACZGPinJHJjo7GXlDjklMLdcia57Ss6oYlhn21Kmwlyah5XeRx67hZvGD
+	 tAvaXuWMq555XTQmKlIDdkSGlvBN6OIJm8QFlXNbLLqM8S0SYJYoTkp8iK/+KPGBl9uYW
+	 bWw2kZVL1AqOJtB6o+GnWeCfBVtyLOMXGGfwQun354Fbfgni4//Icy8ox3UgPyh01G3AX
+	 tcR8Rjw3xApICPhQ/p039edmGga6BHhfU/LBuPErB6SH1VHVeP+8RIn88Mc825NDu2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L59imiau;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBC7606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBC7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wOdKFad0;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23CAD606A33B;
+	Thu,  3 Dec 2026 09:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23CAD606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L59imiau
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796291488;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tfF+pR69Xl6B1s3YJdx6m4hViNykdBKCW9iWnh1MR6E=;
-	b=L59imiau3Wesw91Rg6fiS3urfdbGQ43j7xUCCYRtFoiadFbyJMwwfpj4uOYsRfneoLquQU
-	k7wu/jfz++g66CmltSMy3WN4xbQSHwU/ECc3yj24LweuyKEoTLPr5KPpzItFNyXGuHgM1K
-	d4n6N2ur2pUuxnMzoOjChR2pWkWNzg8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-656-PUa0cjICO0ypiqsigicBgA-1; Thu,
- 3 Dec 2026 09:51:23 +0000
-X-MC-Unique: PUa0cjICO0ypiqsigicBgA-1
-X-Mimecast-MFC-AGG-ID: PUa0cjICO0ypiqsigicBgA_1796291480
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 55B7B1889B47;
-	Thu,  3 Dec 2026 09:51:19 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0CFA730000E8;
-	Thu,  3 Dec 2026 09:51:11 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Wojciech Drewek <wojciech.drewek@intel.com>,
-	Marcin Szycik <marcin.szycik@linux.intel.com>,
-	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Alice Michael <alice.michael@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Patryk Holda <patryk.holda@intel.com>,
-	Rinitha S <sx.rinitha@intel.com>,
-	Aaron Ma <aaron.ma@canonical.com>
-Subject: Re: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev session
-Date: Thu,  3 Dec 2026 10:51:08 +0100
-Message-ID: <20261203095109.3289229-1-poros@redhat.com>
-In-Reply-To: <179628491749.3146.14362879400914207891@kernel.org>
-References: <20261202071642.2527605-1-poros@redhat.com> <20261202071642.2527605-4-poros@redhat.com> <179628491749.3146.14362879400914207891@kernel.org>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wOdKFad0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=wOdKFad04V1imDjr0+1PaAfjI23XEkPD0hJ8lUxNa7C9ceNow8E96MEsJWtCN8YQdEXH20jW/3d5N
+	 xeNyA2liVxU0FMl+hm5/GCYSOt8TsdJlJDEk1SHQ+NVj1EIQJqlLctaEl53Zzsn4tumnkILubse1OT
+	 O03dPa3FEEiDg93c=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b113c18136-9b9ce;
+	Thu, 03 Dec 2026 17:53:29 +0800 (CST)
+X-RM-TRANSID:2ee76b113c18136-9b9ce
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b113c0eb44-eefd5;
+	Thu, 03 Dec 2026 17:53:28 +0800 (CST)
+X-RM-TRANSID:2ee26b113c0eb44-eefd5
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: [PATCH] netfilter: flowtable: update skb csum after pppoe header push
+Date: Thu,  3 Dec 2026 17:49:01 +0800
+Message-ID: <20261203094901.164422-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,42 +72,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, Dec 03, 2026 at 08:01:57AM +0000, Sashiko wrote:
-> Would a per-VSI mutex around the filter and promisc state give the same
-> exclusion, with proper acquire/release semantics?
+nf_flow_pppoe_push() pushes a new PPPoE session header in front of
+the packet data but does not fold it into skb->csum.
 
-No, it would give none. The state the two new sections touch is the state
-ice_vsi_sync_fltr(), ice_vlan_rx_add_vid() and ice_vlan_rx_kill_vid()
-already touch under ICE_CFG_BUSY in vsi->state. A fresh mutex taken only
-by the eswitch paths would not exclude any of them and the handoff would
-stop working, so all of them would have to be converted at once.
+For CHECKSUM_COMPLETE skbs the checksum covers everything from
+skb->data onwards, so after __skb_push(PPPOE_SES_HLEN) the 8 bytes
+of the new header are not accounted for in skb->csum.  Any later
+consumer doing incremental checksum updates on top of skb->csum
+then starts from a stale initial value and can drop valid packets.
 
-ICE_CFG_BUSY also cannot just become a mutex. ice_reset_subtask(),
-ice_watchdog_subtask() and ice_update_vsi_stats() only test_bit() it to
-decide whether to skip a pass, so it would first have to be split into a
-lock and a separate "reconfiguration in flight" flag, across vsi->state
-and pf->state both.
+This is inconsistent with the sibling paths, which all keep the
+checksum in sync: the vlan push path uses skb_postpush_rcsum() and
+the vlan/pppoe pop paths use skb_pull_rcsum().
 
-That is a driver wide cleanup, and this is a fix for net with four Fixes
-tags reaching back to 1a1c40df2e80 ("ice: set and release switchdev
-environment") from 2021, headed for stable. The review found no concrete
-deadlock among the current holders, so there is nothing incorrect here to
-fix, and using the serialization the driver already has is what keeps the
-backport small.
+Mirror the vlan push path and use skb_postpush_rcsum() so the
+pushed header is accounted for in CHECKSUM_COMPLETE skbs.  Call it
+after the header fields are written, since it folds in the bytes
+as they are at call time.
 
-> This version had to switch ice_vsi_sync_fltr() to clear_bit_unlock(),
-> but other holders of the same bit still release it with a plain
-> clear_bit():
+Fixes: 18d27bed0880 ("netfilter: flowtable: inline pppoe encapsulation in xmit path")
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/netfilter/nf_flow_table_ip.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Fair, and pre-existing. Both VLAN ndos write current_netdev_flags and
-reprogram promisc rules in their section and release with plain
-clear_bit(), which is already weak against ice_vsi_sync_fltr() without
-this series. v7 tightened the one release the handoff depends on and left
-the rest alone on purpose. I will send the ndos, and the full conversion
-if people want it, for net-next.
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 19cafae748ab..a0b541b811b4 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -585,6 +585,8 @@ static int nf_flow_pppoe_push(struct sk_buff *skb, u16 id,
+ 	ph->proto	= proto;
+ 	skb->protocol	= htons(ETH_P_PPP_SES);
+ 
++	skb_postpush_rcsum(skb, skb->data, PPPOE_SES_HLEN);
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
 
-Thanks,
-Petr
+
 
