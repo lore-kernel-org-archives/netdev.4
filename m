@@ -1,91 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796283278;
-	b=m8Wq4WFM7Tm26HiaBZexnPXBKtqhtuVf5eZydNhnlW4lIUfTX1m3Fr5IQTvQoqprE7/u
-	 RWhePH0g3gdS0gNFyI1a5br0vK7idr0uTVOsTNel2WRbzZ6Pvci55sH8i2mCsraygTCkO
-	 AbqOysjpmuDbP+mlFBe5TUHxHSVUjNlmcDThKLMd1qk02E4IULSg9223Qt8hZCyE8XrDP
-	 70r/1FdAx9fkuX9O1ylbdVHpH4tKeVxEi+8as8j782iKcLdVQTYcb1lh85hG6pa+hooYU
-	 NxwyMlrJAoXvFcw6w+kUzR1lFgohvwO84j5RCVU0sboGYc1nRUBMTyQ5ytjUqs5BbhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283278;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-	b=3lusqqP7D5CA8DVhyNvsy/I0sbn1Q1GtMMOTkkqKRMHUbm6qk/B/U/M2amf1/X3KwtVO
-	 cByQVAn+tsml4DbNwGSa71qf9s6YdHU1YZHVqiuixu2TvzI5ViZP5lBmX8Gv3xPNCKooI
-	 ZwL3ksU0dxk8khZFQIAzjkZtOUioVPLXW6TFZ2J0u2RLjy41acHC4uUEAFrT5HuMqXn8P
-	 kguUTkc8BvN/gWMuJruNRZGUPizX5dintUpkHS6acVzfqg4u990JMJ+XQPeoH5OpbGCuo
-	 FHV8H1vDK1d+s4WFwZjCN28CKgh+CQUgf/Y0FPVR4/ZDNEsoCOTX/Ld3t+NCadsZqHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796283516;
+	b=n+bYzxrzs3wdG+4/1Ho9AHhLfWNnqzCDStMoQqxp7//XLNziA9ugdYpA0UbbrXFN+gST
+	 AXTSwAYPN6fjk00o8BqnyyKbg2ox8sT694rPY2e+8hoJoThBG+YZxTuMrqkw9/CV3mT0N
+	 71bau40wwy2+DS7zFyoVBuPA8XxaCGhzzCWkzutS0WpBOAw1uGV/cXirKx8rjco/UNxKa
+	 ogHJxo/tNcex6j/xX4tWoleulPwP9pf3jvuOfckk29Fh5S895J2bHJUoevxTFIXMJ0u46
+	 k7mrhPkHrVgPpKQGxxmKAluLYsdM0McMiABaopO29jSlwJlQG/Oqg4RZC2VB7ajP7+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283516;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
+	bh=KsbUuMgGTCocS7KPiglEPg2ssWhwtELdQJBduKQypuE=;
+	b=imkARUsHp/QaUWagL+KNEC9cS9B6uOurwNy64d3qGlK3LEtABMaA46toEdk+XprKVjnZ
+	 59dwl9/Zq2MQSuiWEmbCkxgdKyQobYXSRA2Xs37oV73MhWhzZWZ1pGPc69mPE5zdaV3nL
+	 WDkjVxz5fjC1lTQQzuAR+67D5Lwq64KTQVqsm3UxWGY10jhJyYJGE/1TJA0ZurecQorEO
+	 sbmIYagCQtnr4p/A9FkzBfGTn/huKZQSNzbseQDs1GCoXBPTWvQ9ucfFTlrPDZeU1C+Pi
+	 UmFAZP5zzUr4CsSwj2MGTimfLWcXRH+8c6GS5wHkjLSwN8yzGsaM4B4WjgK3DWgLQ/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=uZZ7lqxK;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A74606A322;
-	Thu,  3 Dec 2026 07:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A74606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CD1606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:38:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01CD1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD
-ARC-Seal: i=1; a=rsa-sha256; t=1796283268; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=su6o+TYNAfw5DnsahIdVYfOElgjVA9K3nSecLEYJftjZ1ekFtK3bkymGsFc4ZnbCSz
-    Dv+oSUq3vobgt26IchoSyeMFN/dx8H7kFadQGXEFcIE9IHSO7oQBlmldGFK1vbZasDEs
-    o0O5ap6nwRl5UmFQ5Zrxb9se5cw5IqwJVLbN1NFPneH0TNAC6HDeOll68sWP/phw8dJt
-    f/agRi/HfcapJPZOY2NPhkNKvaGvooXqZqO8DxGt6QS0Vtks5hfbteJYhQ67yfRUVhXu
-    dVY9uu094KIERXjeullwSxSN2f55zlcDXAU87dcLXB7yiBxw7LDEdXuar8HajAjXfVsj
-    QDiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=TrkupDdUZxbUPqu/stNB+KiguZLRANU4dzFwHCpcj4VzgEoQCnbcpLAsZuNxAAKUJL
-    W1OMSlt3i5EWIbf8o5s2/1IAVR5OdQazPNa0/vdKjc02+5NE/JnkLRQ2ILHRQak9M/YU
-    81mIwulPeZL3V2w+N2mSMPlUNovREPhiNC80Ijun4E/iJeRKLSVF4uYn0fB3Lzw4HnDP
-    Q0L/hfcMmB7HoZQ84ZjqBCd2U1X9gmoh1tudsUTKXg6r/vm2JSdnOp+Xk0r711kbtMDb
-    2GBGkUEiJr4ghD9GPx1tLfQ7tz2mYJg2O0hd31a4Hfh9hBn2gjyqAZ3ip+nDav+s2bhB
-    lg0A==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=gqUQIr4e4HwZfNyXE1Gb8mUmVJyel6RI6AUqtTdnASIwJby2irDQPoSNxR/wOSLDaV
-    EEd+qqeaydGiDLlvVO7K7QECLEIFp5fsOP6xC6EZjVZ+5a1Mrok4U/sH7FT3xFQlGcn3
-    OubKpbS7OHL6FJ5aQ+c0rPJPL6Z/3RbtCPuGzniXNPtAtO9K6ysjZbd/Er5wZlcayVYk
-    5MjE2AFxS4YlZrG0Drf3o6Mk4QUYsMPp7lvdLQm6Zx/XU8ev52nf7b57Bu7wUk0IbhAw
-    nzgyPQv4gduH0OHUiaJGp/iWWxZKGc1t6LJbJndTrgE2sQ4c6qxkEAH6wQM2JEqRIitK
-    VySA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=ogSbidQDLm8dWiEOhRqAEM2ZyW2nwuj5Snds3HekAWBW9BY4E3D5Rw2qRfghIB60Z+
-    IrYtiTPmmYE940dilWBw==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tRkI16oOSW1Ti/f4Kp38="
-Received: from [192.168.20.231]
-    by smtp.strato.de (RZmta 55.6.3 SBL|AUTH)
-    with ESMTPSA id Kfdf2a2B37YSQeA
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Thu, 3 Dec 2026 08:34:28 +0100 (CET)
-Message-ID: <eae74620-1481-497e-bb38-92345c17887b@hartkopp.net>
-Date: Thu, 3 Dec 2026 08:34:23 +0100
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=uZZ7lqxK
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 2C6472067F;
+	Thu,  3 Dec 2026 08:38:34 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id nEtUs-baBW_k; Thu,  3 Dec 2026 08:38:33 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id EB7C42085B;
+	Thu,  3 Dec 2026 08:38:32 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com EB7C42085B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796283513;
+	bh=KsbUuMgGTCocS7KPiglEPg2ssWhwtELdQJBduKQypuE=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=uZZ7lqxKDIyBCWKuZpJwaYVecD54WbTA2OBo0gIq5repiZKxBFS2qXJhaHcUikQPq
+	 u3VDt1bD4xB8Oby+5fqn01F29ALtux9LKoSYmvGqa+3tIMhPuRoSLb/JbZ88dkoF2A
+	 bYTExTYEof1kKDb3XaRw3n4V2EV1M/pMFAxf669+t+1w45H156yfjqxM4rHXoPKts1
+	 XEsEgK96XGFNcyUNusKbmQxCzvex3YNCEi8RKoqPKcMrclaRmJeKX8ybFxHHrrAVvJ
+	 u7pw9FYphrJCELeGkISEjvO1gDgQR+/PLB95f8BBLBP6Sb5RwmHVuSYlK6dzFfxjZ+
+	 E7d92hhQMr4aA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
+ 2026 08:38:32 +0100
+Received: (nullmailer pid 1069071 invoked by uid 1000);
+	Thu, 03 Dec 2026 07:38:31 -0000
+Date: Thu, 3 Dec 2026 08:38:31 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
+	<netdev@vger.kernel.org>, =?iso-8859-1?B?Suly6W15?= Jean
+	<Jeremy.Jean@oss.cyber.gouv.fr>
+Subject: Re: [PATCH 20/22] xfrm: Wait for an RCU grace period before freeing
+ device state
+Message-ID: <axEcdwUu3rXcE5Ny@gauss4>
+References: <20261201124252.1163254-21-steffen.klassert@secunet.com>
+ <179621715327.3146.499492792826823879@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,67 +82,265 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] can: gw: reject frame format changes in UID
- updates
-To: Hungyu Lin <dennylin0707@gmail.com>, mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org
-References: <20261203023019.109-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261203023019.109-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179621715327.3146.499492792826823879@kernel.org>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Hello Hungyu,
+Ccing the author of the patch.
 
-thanks for the excellent finding!
-
-On 03.12.26 03:30, Hungyu Lin wrote:
-> An existing gateway job keeps its original flags when its modifications
-> are replaced by a UID update. cgw_parse_attr() selects modification
-> functions using the flags from the update request. Changing
-> CGW_FLAGS_CAN_FD therefore installs CAN FD data operations on a
-> Classical CAN job. A CAN FD data modification can then touch 64 data
-> bytes on a frame that only carries 8.
+On Wed, Dec 02, 2026 at 01:12:33PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
-> Reject UID updates that change the CAN FD frame-format flag while leaving
-> updates to the other flags as before.
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1 (1)
 > 
-> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
->   net/can/gw.c | 5 +++--
->   1 file changed, 3 insertions(+), 2 deletions(-)
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> diff --git a/net/can/gw.c b/net/can/gw.c
-> index 8a5327d8a00e8..ff2542f388b66 100644
-> --- a/net/can/gw.c
-> +++ b/net/can/gw.c
-> @@ -1122,8 +1122,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
->   			if (old_cf->uid != mod->uid)
->   				continue;
->   
-> -			/* interfaces & filters must be identical */
-> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
-> +			/* interfaces, filters and frame format must be identical */
+> - [Medium] xfrm: race in xfrm_dev_state_flush() misses in-flight state
+>   destruction
+> - [Low] The synchronize_rcu() this patch adds to xfrm_dev_state_flush()
+>   (net/xfrm/xfrm_state.c line 1041) always runs with RTNL held.
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but it is the same
+>   bug class on another caller.
+> - [Low] Documentation/networking/xfrm/xfrm_device.rst (lines 190-200)
+>   describes the xdo_dev_state_delete()/xdo_dev_state_free() sequence for…
+> 
+> --
+> 
+> xfrm: Wait for an RCU grace period before freeing device state
+> 
+> This commit removes the xfrm_dev_state_free() call that ran immediately
+> after xfrm_state_delete() in xfrm_dev_state_flush(). It adds a single
+> synchronize_rcu() before the collected device states are freed. The goal
+> is to enforce xdo_dev_state_delete() -> synchronize_rcu() ->
+> xdo_dev_state_free() ordering on the device flush path.
+> 
+> > diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+> > index 6f98c5c1a823a..92c3631a43bf7 100644
+> > --- a/net/xfrm/xfrm_state.c
+> > +++ b/net/xfrm/xfrm_state.c
+> 
+> [ ... ]
+> 
+> > @@ -1038,6 +1037,9 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+> >  	spin_unlock_bh(&xfrm_state_dev_gc_lock);
+> >  	mutex_unlock(&xfrm_state_gc_mutex);
+> >  
+> > +	if (!hlist_empty(&flush_list))
+> > +		synchronize_rcu();
+> > +
+> 
+> [Severity: Low]
+> Would synchronize_net() be a better fit here than synchronize_rcu()?
+> 
+> As far as I can tell, every caller of xfrm_dev_state_flush() runs from a
+> netdev notifier with RTNL held:
+> 
+>   xfrm_dev_event()->xfrm_dev_down()          (NETDEV_DOWN)
+>   xfrm_dev_event()->xfrm_dev_unregister()    (NETDEV_UNREGISTER)
+>   bond_master_netdev_event()                 (NETDEV_UNREGISTER)
+> 
+> When flush_list is non-empty, RTNL stays held for a full normal grace
+> period. That happens whenever offloaded states still have references, for
+> example from policy bundles. It happens once per flushed device, including
+> during batched unregister and netns teardown.
+> 
+> Before this patch, xfrm_flush_gc() could already wait on the GC worker's
+> grace period, so this adds at most one more grace period per flush.
+> 
+> synchronize_net() gives the same ordering but uses the expedited variant
+> when called in this context:
+> 
+> net/core/dev.c:synchronize_net() {
+> 	might_sleep();
+> 	if (from_cleanup_net() || rtnl_is_locked())
+> 		synchronize_rcu_expedited();
+> 	else
+> 		synchronize_rcu();
+> }
+> 
+> The commit message discusses the cost ("using a single grace period for
+> the whole flush") but not the RTNL context.
+> 
+> [Severity: High]
+> This isn't a bug introduced by this patch, but does
+> bond_ipsec_del_sa_all() in drivers/net/bonding/bond_main.c need the same
+> ordering?
+> 
+> The commit message says the xdo_dev_state_delete() -> synchronize_rcu()
+> -> xdo_dev_state_free() ordering is required. On an active slave change,
+> bond_change_active_slave()->bond_ipsec_del_sa_all() calls the two slave
+> ops one right after the other:
+> 
+> drivers/net/bonding/bond_main.c:bond_ipsec_del_sa_all() {
+>     ...
+> 		spin_lock_bh(&ipsec->xs->lock);
+> 		ipsec->xs->xso.real_dev = NULL;
+> 		/* Don't double delete states killed by the user. */
+> 		if (ipsec->xs->km.state != XFRM_STATE_DEAD)
+> 			real_dev->xfrmdev_ops->xdo_dev_state_delete(real_dev,
+> 								    ipsec->xs);
+> 		spin_unlock_bh(&ipsec->xs->lock);
+> 
+> 		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
+> 			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
+> 								  ipsec->xs);
+>     ...
+> }
+> 
+> With mlx5 slaves, mlx5e_xfrm_del_state() only calls xa_erase_bh() on
+> ipsec->sadb. mlx5e_xfrm_free_state() then calls kfree(sa_entry).
+> 
+> Meanwhile, the RX path reads sa_entry under RCU:
+> 
+> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.c:mlx5e_ipsec_offload_handle_rx_skb() {
+>     ...
+> 	rcu_read_lock();
+> 	sa_entry = xa_load(&ipsec->sadb, sa_handle);
+> 	...
+> 	xfrm_state_hold(sa_entry->x);
+> 	rcu_read_unlock();
+>     ...
+> }
+> 
+> Suppose NAPI on the old slave loaded sa_entry before the xa_erase_bh().
+> Could it then dereference sa_entry->x after the kfree() and call
+> xfrm_state_hold() on freed memory?
+> 
+> In-flight TX on the old slave seems to have the same exposure.
+> mlx5e_ipsec_handle_tx_skb() uses x->xso.offload_handle and calls
+> sa_entry->set_iv_op(). Bonding doesn't clear offload_handle before
+> bond_ipsec_add_sa_all() reprograms it.
+> 
+> States with km.state == XFRM_STATE_DEAD skip the delete here but are
+> still freed immediately. Their earlier slave delete went through
+> xfrm_dev_state_delete()->bond_ipsec_del_sa() without a grace period
+> before this free.
+> 
+> The window is narrow, because mlx5e_xfrm_free_state() runs firmware
+> commands first. Still, nothing separates the two ops with a grace period.
+> 
+> >  	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
+> >  		hlist_del_init(&x->gclist);
+> >  		xfrm_dev_state_free(x);
+> 
+> [Severity: Low]
+> This is a pre-existing issue, but Documentation/networking/xfrm/
+> xfrm_device.rst doesn't say that the core provides an RCU grace period
+> between xdo_dev_state_delete() and xdo_dev_state_free():
+> 
+>   Later,
+>   xdo_dev_state_free() and xdo_dev_policy_free() are called from a garbage
+>   collection routine after all reference counts to the state and policy
+>   have been removed
+> 
+>   As a netdev is set to DOWN the XFRM stack's netdev listener will call
+>   xdo_dev_state_delete(), xdo_dev_policy_delete(), xdo_dev_state_free() and
+>   xdo_dev_policy_free() on any remaining offloaded states.
+> 
+> The "after all reference counts ... have been removed" wording also
+> doesn't match this loop. Here xfrm_dev_state_free() runs while the flush
+> still holds the reference it took with refcount_inc_not_zero(), and
+> xfrm_state_put() is only called afterwards.
+> 
+> Both gaps predate this patch. xfrm_state_gc_task() already called
+> synchronize_rcu() before xfrm_state_gc_destroy(), and the old flush path
+> already freed device state while holding a reference.
+> 
+> Since this patch extends the grace-period guarantee to the flush path,
+> could the documentation describe it for driver authors?
+> 
+> [ ... ]
+> 
+> > @@ -1000,7 +1000,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+> >  				spin_unlock_bh(&net->xfrm.xfrm_state_lock);
+> >  
+> >  				err = xfrm_state_delete(x);
+> > -				xfrm_dev_state_free(x);
+> >  
+> >  				xfrm_audit_state_delete(x, err ? 0 : 1,
+> >  							task_valid);
+> 
+> [Severity: Medium]
+> Can removing this call let xfrm_dev_state_flush() return before
+> xdo_dev_state_free() has run for a state it just deleted?
+> 
+> After this change, the first loop drops its reference with
+> xfrm_state_put(). It then relies on one of two things to free the
+> device state before returning:
+> 
+>   - the xfrm_state_dev_gc_list scan picking x up via
+>     refcount_inc_not_zero(), or
+>   - xfrm_flush_gc() waiting for the GC worker.
+> 
+> Suppose another CPU holds the last reference to x while the flush runs,
+> for example from an skb secpath, an xfrm_dst, or a concurrent lookup:
+> 
+>   CPU0 (flush)                      CPU1
+>   xfrm_state_delete(x)
+>   xfrm_state_put(x)  /* refcnt 1 */
+>                                     xfrm_state_put(x)
+>                                       refcount_dec_and_test() -> 0
+>   scan xfrm_state_dev_gc_list
+>     refcount_inc_not_zero() fails
+>     x is skipped
+>   xfrm_flush_gc()
+>     flush_work() returns, nothing
+>     queued yet
+>                                       __xfrm_state_destroy(x)
+>                                         hlist_add_head(&x->gclist)
+>                                         schedule_work()
+> 
+> __xfrm_state_destroy() queues x on xfrm_state_gc_list and calls
+> schedule_work() without xfrm_state_dev_gc_lock. Since it can run from
+> softirq, it can't take xfrm_state_gc_mutex either. Nothing orders it
+> against the scan.
+> 
+> The same applies if xfrm_state_gc_task() is already running and has done
+> hlist_move_list() before x is queued. In that case flush_work() only
+> waits for that instance.
+> 
+> Before this patch, the synchronous xfrm_dev_state_free() after
+> xfrm_state_delete() covered every state found in the bydst hash, no
+> matter who held the last reference.
+> 
+> The effect of returning early depends on the device:
+> 
+>   - Bond, NETDEV_UNREGISTER: unregister_netdevice_many_notify() calls
+>     bond_uninit(), which destroys bond->ipsec_lock.
+>     xfrm_state_gc_task() can later reach bond_ipsec_free_sa() and take
+>     that destroyed mutex.
+> 
+>   - mlx5, NETDEV_DOWN: if mlx5e_xfrm_free_state() hasn't run yet,
+>     mlx5_eswitch_unblock_ipsec() is still pending, so eswitch mode
+>     changes can fail with -EBUSY.
+> 
+>   - mlx5, later teardown: mlx5e_ipsec_cleanup() could free priv->ipsec
+>     before mlx5e_xfrm_free_state() dereferences sa_entry->ipsec.
+> 
+> The later revert of "xfrm: serialize state GC with device state flush"
+> in this series removes xfrm_state_gc_mutex. It doesn't seem to close
+> this window either.
+> 
+> How is the flush meant to wait for offloaded states whose last reference
+> is dropped concurrently with the dev_gclist scan?
 
-IMO the entire flags field needs to be identical.
+Jianbo Liu already commented on this when the patch was posted
+originally to the netdev list:
 
-#define CGW_FLAGS_CAN_ECHO 0x01
-#define CGW_FLAGS_CAN_SRC_TSTAMP 0x02
-#define CGW_FLAGS_CAN_IIF_TX_OK 0x04
-#define CGW_FLAGS_CAN_FD 0x08
+https://lore.kernel.org/ipsec/4181b9e2-29d6-4bf1-8665-f96d243bd2ec@nvidia.com/
 
-All these settings belong to the "interfaces and filters" category of 
-information that are not intended to be changed inside a uid update.
+Same as the previous patch, should be addressed with a separate fix.
 
-Best regards,
-Oliver
-
-> +			if (((gwj->flags ^ r->flags) & CGW_FLAGS_CAN_FD) ||
-> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
->   				err = -EINVAL;
->   				goto out_free_cf;
->   			}
-
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
