@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.191.204
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310719;
-	b=Zg8OybXBxyH7++FiuJEOz0fah8xQcVyOKbLhUwRCPJ/GquoUD3BQfYdefx1VvNM9XrkP
-	 UtE3MPNM426JNq0jIBvQLN6vt8bwpVdsnXZr6MYB9STMhJKOn//SdVA0oGNnl2UQJZ7x+
-	 rj3zxON4NSZm+0GpIBnUa39/vws/3Pi7EWGgFdxZFtgU0P7mpllqkc3RVb6DO7K+fS/bk
-	 udp5le0jth2TbletZjmsycBEd4E+XxK8UGvO8k/iKu3F5fKVIu7PkMGXC+h2KVJ0zJUOc
-	 LUHYYQ72pguDmkbgeBlExaTmKK6nHdiGRKHxdtoiiCkAscRAtOD1ADG0XXOR+KzDPsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310719;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=6ZZ4ncfz8oFLlZ97fClpttpaM5pDKwaYh+FMFsw/Qz0=;
-	b=mCY/VQF7GP+fCdWXg6I5hR0CSFlsflJENzTuuAjLCcrFWMxZ4Kppt/gRurg8lwE1QfIS
-	 UBrtnWe2NvA81ieVTP7FKjaXF/gIxpUJEJof7cvD+tL3dY/FdeJmHwAmcfTFznX9xam2l
-	 cS78tV9ec1lmy+rQ6jiOMFC9e+YN5xQIyA2Fp0CUAUgnlFIF4IAVJ+lMw0Sc3TYUUYn8q
-	 VIaWi6DppbG3mGKm/PNQhZ4ETuOR6am4SSSq17g1Igm2ZQwrzex+ThvfWC/tI/8XDwi1I
-	 KqgPcGHDqTHJ6rprJDXiO2Yp31KkOpAnDAU6D3TwxxcWfXYeSDBLbmLS7N16U8b5qVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="X9cFr/mJ";
-	arc=none smtp.remote-ip=66.163.191.204
-Received: from sonic312-23.consmr.mail.ne1.yahoo.com (sonic312-23.consmr.mail.ne1.yahoo.com [66.163.191.204])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796310863;
+	b=G0NbYAJ+Ma70nP0BH5WwwvsdfRr7PqMXxafZh5GSja+crDiCUuVr9l4Av4PfZu7MB+WT
+	 0uO85BZRrKTJ2HqGkHNO3+eDVKqa8fXZaTEipPYUFIuMj6uLe7y8TrUs3xtFMXXxon6mZ
+	 UxJtBYmwDrT/WHnNd6vOVJ9ut02u/pzRjIwdrX29aN4xmAVoW5TqlJaz/9spyHptBo24l
+	 3nNsBAtntMDW8E/FiyIixsvKMQhLZsGwjac3cfOLCU3w10YCQ3jzqtjOzxqn47Y2x3P2n
+	 j3xyAg6OWadTWiRkFQJf20BMEnFQTDg3ljBI3quGl0MwVNPvv/zmuXcCW9T5w2jhL9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3KiuBeIMFJi+jsvOFtDEOCYDLr+2GbmcU8WiIMu9i2A=;
+	b=bftE/X7GEDCHmTSYqJ1g2Iabb0Vs5Mx+yq3fDjnD4oQ7bNrF7hykg/NiRekbY3wkf5+h
+	 ualkaA+Ptv/rUxmNV1dctrAxJtudPh9+r8m/1uG0kA8A+Jv+A0Sy/T7n7srHs87AE13AJ
+	 PYmUF6jlCaYRnIu8xPh8YmQ1ef786jE9nWKLFHaK/iD6c+sbvM9Mwm0Ltel/LpwmzTq7u
+	 YLXdB1QR41NFW9lePdqwBbiordTivjrs8G0SKRwJ87ZuTlU5GXBVMz+YBR4E99HVzdYPu
+	 6wlRCi5e/aYEQ4Ba6R0aaeaXlJkwufsMDtiF11F1nK6AtYlATmVz8dLjmox16P4Ztmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwDqWUFZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECC3606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECC3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1D0606A682
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1D0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=X9cFr/mJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796310717; bh=6ZZ4ncfz8oFLlZ97fClpttpaM5pDKwaYh+FMFsw/Qz0=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=X9cFr/mJBxly/VQgCvP5Ye03uKZTRTKdthn6QAd5+oFJ7nSpANfX2U48gQBtfZg7sk7Mm3ozjKLAb6m4NiU09jrwFY/vZc1mkCs3d7kWFSuQ12TRd619xcbpwwB763MWePCr9f0HLuYLygAGX/7LFNj7CMc5743FoJR/UnwSOBXG1fkLkzjMlMdvBT8yMJEsFNWU7I6DEnX3sdCtD9GC2sj9NwCIWeb3slKvHO6RLa/VzImD/GPu/Z2bbEoW02LwBSTwaLY8dJIIoCCE8/OgheKTDdEj+Wansz77VaJrF0OGmy8ZnWkX4M+NfLFgMt+xhrprcY82NoJzoybxwIau1w==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796310717; bh=N6WOPqpyAAlpXH+HYG3dB+xvpjto/5JRYIcdzo4TTqd=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=qdIjgFmyyr2/MCU5XIf3mXoLGSbGyRXIZrupFru4SgCMl6SFnPQCehWGOR30g8mhvy8lFCKaa3DxlPSgV1fKoXNKORHf6EM9HY597ocuiNfqFSrE6JRD6Kc+K2b2DUvzeZGfkUfCWnMLOyN0D5hfuIvWz5uBFZeVO+GZVLayIXkq4OxnsKDjXditHZp2J5YYB7y/ClLUeoQMccuuREGxSyU+aZyV6cV5PeN9Y3I0HB/1nmzZn/Xu2LnN6NKlEsMQf1oe5fR/yyqU6R3jLgZmT9yEDO4vFUh+gSyyMLpD6j0MKMTDo2fVAxm5hk24wHYsmnqLV1dYJnCNvWKLVK6qhw==
-X-YMail-OSG: sflnYLYVM1kGybwuDsEC0ct.cyVD3RvWCSUtppYKjnOGCLRjSNbMfdQa3djwLyM
- TbyJwrdbzDIxpZAgXVeS_3yUwOvRZLzPvifKZMfVkQkWeUqtQepr__bsb86j14sfJ4.jX4w48amo
- Au2gjMA38fTotUxU7bQGoSN53a.JJ0rYIFc.SphtgJCuEWy_lAisppn0WAn6XVGKc6Ja4_YW08.C
- lccg7fBOKrGpt7sMUbgq0e4a.aQ2ucGF4qDtYgQafIfXxLnMeJhLWQbQomQP2sMgqZwPPcGowYLp
- pCKLmGtErXlY3_odfR3K8qihXN.dIZf2AfWfYNuxkpdzhXMGhusDE.kBtjPIiGZoxJH6f39PZipw
- Wmhm86qnltMb09nUx_5c6sV0JDFEDb7I6r9zmg3bZ4ubkpl9ecAteKli7A2Y.HKkkQjlhdP6DQC_
- AzJNfy1_zBiowPlOTPc5e308t0g9zruIezI1q4XeSmEBc_8aciEFGQjWcEbYbxPPvGmoJLLPJDr9
- GVaWvkcWPys1ejdDjPttyGU5uNeZ3IHa.Wi0jGuuz44QFzqOM03iqnBZ1djYZYEKZ6fN82ti8jhd
- TUaEPHN85mpD_TlYDPy5bDD6f.rrTfMhavVtfWJeYgo8pptDic5tc5a0Ig9XIG7TQfrqOUfOTPdj
- ksqceOB7PL_ckSYX8RzpQOxYGi0YAkx336jLTgrZyfiIAQiu9eLtgUfCF81dCeq_T_3iv7RRWSE8
- DVjOBLxTn_8yubCP8LhXIwySG2dqW0CS4.05TWNrMzIY8W1XvQOfdzZTKrmr29Uy7gmYj.0OsMfM
- fXqdbDCze0rJ7y2uHnHW3.dQ0BH3gAK5px4JSetwHetMI3jKJNZH4lUqpo8Yu5RA3.lPIAs0HdGg
- Egd6aecIUNsRBiQ5QJlhYQhni5csApfE9wCqnB6sL_lpgjb7oTFNg5vWWX78xdSzJ6_O9Gv7a1rz
- muf9aB1jBAwBUOO7OntkWpF.w0szGOYdGkIBR0TUkmSjpVbNQ2eaHGl6CepsoYxm1T9xYgGSGT5P
- F0_w27h9Bneqf2DaDoM2m0bjo3aQDljdYpjFUA.CdDKoOqIKew9w9DhdloJYqoSjLwuoZLQwL3Mc
- oEQT2_RiC.gSMZvCfLHuHf.HMFQkuY_MY57Jx2HncBT2ML8uUxN1Pe7FMls1tbox8027pEtNfbmG
- AUtlFfjaemZ_0d8V2hPnlEEdwCTA8uSsZdg6qDi8RMOF8njgWrpxbC4a_S88IAYiSVJDzlVak7gN
- P5aQZj3olvWqDUDPpHyLBcK0IvuvH0Q2cMysyxMWbiATTwK.O6bQK_2ZcD4yMK7_mvmgTWjaZtvo
- lyVvZOoCoiH.LhU7LmMApq2NNxCYkD_ubNp0cP2jdv.avgSos1yEVJE0PP1gr4htlFi5GZiRyMwx
- Fg9YPI8M6nIwOdfGQ0kiZIfzymsGhI57Vlmr0ZAHkjdzywbX7SFKolVIQTkWdg8hdwvw87xSKHlM
- GcPAFUQzCN45sSXouJK8REbRH5z4u05u70GzHi1pC84RiJLdMnmMCWrQkSAAN0T1c1tviY_v3MVC
- Jaq_BR5Unda2VjHN4qbMjBGaEQuBOlHvuEPh9AwPs_JBNQD2Sc6DIc7EOxyeHiCTaRqbTCv1PkPj
- Qma0PQKraQXJeoo2ZvUqr8z7oJWxl.dck8Nfvmt1sT.NYjTRgHqfLAlggL45MjaqFO59wxXsmBhC
- eG1WiOtfK0Adw4EyfVdW9cH271aivOkilvQA74bV2SMi300lCf4PuoGCP2Xphwz6nDcFLvjhAVB5
- in.WOlOzqNEyF.k1uxs3kqaettzWmKDsT4QlZWXkxFCjD1MuUbhlhW.RscuNSI86FkGYkIRSxjXi
- h0kHe6Hwwu46m9OwF9mDnc_JDAXh8Mrn.4xybk4jGcpa7Rc6k3u00cxtOARZw7X811bIYfi4ngsz
- i.RznwIsAuTHzV7JgK4OCTfm8nvrfZcT4Byc_TDezOgYk8whb5kLF7ivS11yvZLqKekMxHERPh5a
- JYmdF0UKrcr4yMCyf9OJu8_WzyxznfNG6aJIyYQiqpC_.NVDxJ_gGDew2YMYKqUrDQ065EMnxNMU
- DierDAzqJapqxzqib8NDfS6hSNBT_lyOQm8JhxnzAjzg2J3apIifbDO84ZkRphWo4gykwQIPXR6I
- VuV1Q97exWFTCAOPB.PuIf36lh7.ucVVGKLv828VUyihN_m.uLrxaSx9ourAlETdbnG4mi91kZCD
- XPwXRXPPH6PGC316fB679v1Xozy.O1B_lg8NAmK.HNi3ZDuvK1o7QXor6yGXwHUD51ZtjA_AChiu
- ._oy_nwwr1YRqOdZmG49hueHeKOrUxDdgrVUddRcTJU9R
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: ebfadc0c-ddbc-4529-89cd-74882c643680
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ne1.yahoo.com with HTTP; Thu, 3 Dec 2026 15:11:57 +0000
-Received: by hermes--production-ir2-7c4859dc89-lptdq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8d5d8403e32eae448ebf52629514cfa9;
-          Thu, 03 Dec 2026 15:11:52 +0000 (UTC)
-Message-ID: <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
-Date: Thu, 3 Dec 2026 16:11:49 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwDqWUFZ
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde84cb8803so4595780a12.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 07:14:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796310863; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ln8xWE13UU/zWx2GSL5THimfng4mP8igngH0ID407/rnL4RdwQH7FPGI2Mv51sMwbt
+         yvN0ThH7hZIalU6UUcZaGAqhZhO7NJCCHpdPYZWbk9FNU9qCWBPBFrGLLnxu62bRHaLR
+         TqM1Jst6HRNjJ7mlJiPH3JwXFjLpaAHASwZTNvw4c2qX113VB0iA6aD6/5seMQA/0wUJ
+         9krpDlYyn6rn1ew4UasL5iirliDyYE86/Xdua8d4hWdirEcifAqhrVxtqZ8NUnyHX7Oj
+         CLL6MyKF13AX1PZadLdVNvKr0BwutTy/Cz0xmNuUFTg707sUkatD4Bt7a2S9nbPRvsf8
+         s7sg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3KiuBeIMFJi+jsvOFtDEOCYDLr+2GbmcU8WiIMu9i2A=;
+        fh=h2oWKMIjKchcQBjzgtvB07lVFP+OHuBvAsc22fuUWSg=;
+        b=Wk5H/eGa+b78xZn357YRXqBNnlvMknpUVyPW4TtBPwDXaLVdWeBm2GyA5t0BvezTVV
+         UQno3H7wuAOUz42AfHVQxPLT1ar7nhfsm5cpSey/zzvOCHK/CWLsaYkojdD8hmzXN2ix
+         /goQ3TA+q4gpbYDeYCTtIhfVCnigFDQpJG6tQk6GDli6+9xo7jaKGKWac+QVPgJDFK5s
+         57eyEn2RvufcsJboZlv/Ft5xEX7DPquunN/ciurSYuX3VSX8mWMOostST7j/M28X2w+u
+         z2tN2t+8OiVZz3Tf0v6SC0MYhzBVECLcbNk1/e5Okv+SMun1trE5LV/Iho/tsSypP3W4
+         aUQA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796310863; x=1796915663; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3KiuBeIMFJi+jsvOFtDEOCYDLr+2GbmcU8WiIMu9i2A=;
+        b=pwDqWUFZptzNjoPTkUUk/5JzCmXs4pcXSaKTJEKCdCOqE4ivWArAg/s8qnXXmjtQ6x
+         JEUmwUBToVqzh48Auj1NgdS5EHFHakleILoQfEQ9bLC8hPqYH3qB0t0qUvN4W3BSdOby
+         nD/BL+L3oZzEt6ojEH/hg8H8wydIiKuGR4g3QLGX7btZd+3YXNW50gpKZteS6OKyuxbL
+         ZaNuqffEz6Ujvxhz7ORa5M030ccEe+qHE8146s4c9BZJLNnAaICmnyChUYIGTsJGBD9p
+         kL2EKmzKcwnRJ6CRyiVYGjsKrNGGR8GZVROjmmnRFQwzICy6XBUcP2VAC+w0erMAgOBT
+         3ppA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310863; x=1796915663;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3KiuBeIMFJi+jsvOFtDEOCYDLr+2GbmcU8WiIMu9i2A=;
+        b=s0dYYIvRopAPt9CMDluJsQxUFxE4cLfBqWcMZM6U2e4XdNGupE/FVJV0lh6Xv8owm3
+         iXxvEIt/AmFjReM0pXNMAIyd9VRhRzFkzfPnOZ6RKfQ5rbQbDwU+O2O4VG9YvV4vPomq
+         3FQKwKHFcXv0NRCho6GCL5WAchyKXVNIVu9zyOIUE33LFfCiLoQbJ9Fi6FjXy4WaCRG5
+         6Qpf93cPEKKXK37hXbvafnxE6wzVvxyI+vG7w7SqJtiBfYCIOMHEqggbGuzlRmkja4MV
+         gkfWuD1dpXRJeGa9nsMlR4x+//cEnp6FuZvmQwxF4ZKeLrcX6zwxfJLR3kJcWvnkkKWb
+         V73Q==
+X-Forwarded-Encrypted: i=1; AL+hErGygY4oUCBWxM6t+v9zxx1+tIbn4YAVuQaAu4/eyaaxW7CKK+SiF9IAMbVHjDEgJgmUCy0ry4s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3eQ9fYc+qfcSi62kWkt316EXtTcfpUepc0QwPcT83xhsHSeOf
+	3T+A5bPcTxk77fO89Fa66aCMCA4UlNv7rmdekEtfSPOIiHb9GWPbnq9O381UXcoTasKENmiC07T
+	SdPUdH2C5VHSfXoHE6e80UgN3GuqcSg==
+X-Gm-Gg: AZFdTZcWnuADkX+C1aM4Ppv+2LMURbVyS7bq68jze0m96KyBfms4bHlt1oz7+K11cMy
+	kD3BQxW7QP6uIItKGmRg87Mlr06pNDujDkiYj65iGCQZoUp8X9Atq1E2zodVGAGSpvgfsnXBDRT
+	/dthVvERlKZyFvy8WMvKH/DXBb5LJUAMRked4GXer0EOzqz+JK6Vq/yHkVLIP8UBHr6QCqB2cui
+	APfioLHs4ITW9QE7xWtKCBcaxzhCaB4fsZt/qt81WlFhlTaAfofrcy5GXZokRHc6gdgUaP9Epj9
+	VmcYP2IH2hOZhEyF0EtbvlcL5i4GCmDFV3v39JUOeBKQ1GLWw7Itxm1zNuuua/S47xDplUneboi
+	2TV0EIhPyXuL/mQCwMdhR+GZKHr77TZvsV7X9
+X-Received: by 2002:a17:90b:17cd:b0:3b0:99f8:eba8 with SMTP id
+ 98e67ed59e1d1-3b41c97c45emr45948373a91.66.1796310862650; Thu, 03 Dec 2026
+ 07:14:22 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,63 +104,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-To: Linus Walleij <linusw@kernel.org>
-Cc: andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net,
- edumazet@google.com, pabeni@redhat.com, linux@armlinux.org.uk,
- luizluca@gmail.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com,
- kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com,
- contact@c127.dev, o.rempel@pengutronix.de
-References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com>
- <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
- <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-Content-Language: pl
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-In-Reply-To: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261112-m52xq-nfc-netdev-v3-0-725a61ce4148@gmail.com>
+ <20261112-m52xq-nfc-netdev-v3-2-725a61ce4148@gmail.com> <5b31dcc8-8fc4-40ad-8c09-aad8d77965f0@ixit.cz>
+ <CAARotke1QDxr1XAHZhDBtq8nSqXzrbZk8pmdyy7ceK9ObBHNWw@mail.gmail.com>
+In-Reply-To: <CAARotke1QDxr1XAHZhDBtq8nSqXzrbZk8pmdyy7ceK9ObBHNWw@mail.gmail.com>
+From: Asdlerto Korry <korryasdlerto@gmail.com>
+Date: Thu, 3 Dec 2026 17:14:10 +0200
+X-Gm-Features: Aa3M54o_yBOpLPyDaSYlr0cIN0k9s0y18TjSwopV9y9A-cWOCLVJ-o2AW53yYjM
+Message-ID: <CAARotkfmv3=4BtFCmXS+gDxv11ikFJUo3y-gE3Tviu7GzEa6Rg@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 2/2] nfc: s3fwrn5: i2c: Enable the pvdd supply
+To: David Heidelberg <david@ixit.cz>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi David,
 
-On 12/3/2026 3:24 PM, Linus Walleij wrote:
-> Hi Mieczyslaw,
-> 
-> On Thu, Dec 3, 2026 at 3:09 AM Mieczyslaw Nalewaj <namiltd@yahoo.com> wrote:
-> 
->> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
->> rtl8365mb driver. The chip belongs to a new "family D" that differs from
->> the existing family C in its VLAN and L2 table layouts, speed/RGMII
->> configuration, SerDes (SDS13) and untagged PCP handling.
-> Notice you now hit the netdev max patch series length of 15 patches,
-> the series began with 8.
-> 
-> The AI reviews have this effect. Also on me.
-> 
-> I don't know what can be done about it, maybe (sub)maintainers
-> can start merging patches from the front of the series when
-> they look correct, but they have many problems with the
-> AI patch flow in general now (also me, since I'm also a maintainer.)
-> 
-> Has it been discussed to make DSA it's own tree (like Wireless)
-> so Jakub don't have to take in everything? Or is that a bad idea?
-> Or nobody wants the job?
-> 
-> Yours,
-> Linus Walleij
-> 
+a gentle ping on this one. Is keeping only the optional pvdd-supply for now
+acceptable to you, or would you like me to change something in a v4?
 
-Hi Linus,
+Thanks,
+Asdlerto
 
-Thanks for the heads-up! 
-
-I definitely don't plan on splitting this series any further. At this point, 
-I just want to get it across the finish line—I'm honestly exhausted from 
-fighting the review bots. That said, I do understand why this happens, as 
-their feedback is often valid and catches real issues.
-
-Best regards,
-
-Mieczyslaw
+On Sat, Nov 14, 2026 at 9:03=E2=80=AFPM Asdlerto Korry <korryasdlerto@gmail=
+.com> wrote:
+>
+> Hi David,
+>
+> thanks for looking into this and for the schematics pointer.
+>
+> I don't have schematics for the Galaxy M52 5G, so I can only go by the
+> vendor kernel's device tree. Its NFC node describes a single switchable
+> supply: PVDD, a GPIO-controlled fixed regulator that the vendor driver
+> turns on before enabling the chip. None of VBAT, AVDD, DVDD, PLLVDD or
+> TVDD are referenced or controlled there, so on this board they are
+> presumably fed from always-on rails that the OS never touches.
+>
+> With only pvdd-supply wired up, the chip probes and reads tags fine on
+> the M52.
+>
+> I'd rather not add bindings for supplies I can't verify on real
+> hardware and that no board would use yet. If a board turns up where
+> e.g. AVDD/DVDD are switchable, they could be added then as further
+> optional supplies next to pvdd-supply.
+>
+> Does that sound OK to you?
+>
+> Thanks,
+> Asdlerto
