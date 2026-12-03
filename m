@@ -1,97 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796296212;
-	b=Zbnt1IjGnTFiJ2qQNlb4mc4Rtw41TODPEZVhawIPZbWNu+wg83fUZHJsygHqB+fD7zfc
-	 ZQFx4YC2yUYEN4AG1PPwn1LcDRFHcWUDF7/BTH1+TaKwyBYeDCQmHqjmM+FL5Z90fOyLw
-	 KPqmbiiSFd/lQQ4uAs12LtuUOanE6AvjM7jhETqypq08NpfdcAvwoaJ0KDrMpvK2gN9hq
-	 Nnvmox3c2neqQuooLsaIFsGrlqXJZWUBnCofUMFMih0OPYZnMS7mS4XpBb1n/WV6sB3Wa
-	 SOCsJYwjIH5jJQA9O81GBlBlSBEpxImJ92EzC7nSmSi3czO5+tRgda5a9+3hU0GMIXA==
+	t=1796296309;
+	b=3i3MKuYcx7kdEFr2ttzOus+MSdHH/rDbwV9PFtEN4oPD3LNXmVcow+kAFb4tu2KDI+61
+	 Ud6qaKRTqzjTEvf/4jEY2IjMNB1J7P+YxvdegscQkjiwRLmh1vGihDP4yPA7vuVbVJnmD
+	 eqTM03Xmo0Arkb2/fdexTsOAgrLGFHfmKgOqQGbSKihpDWX9nww1YtJzu5VCPfZEwENDt
+	 CCfEc9clRVnRF0MuR17pU7Ii8I9seXdGJ7Om7YtSZFLnTsIRi/xJ1NGUzaJLlgfbGHqII
+	 5m/DteQWgjztJ7K5OnU2yx1XFx7RnVyVyrqTA6//nfDgbWe8C5rsteUvmv3Czzv1XDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296212;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296309;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=D7yUTswlX1r7fvW4tRsqt8Zl44Hl59+sirft76HqP7E=;
-	b=h7Wia3VH/oTu+Rl6LjEffTtzEPnl55wqijYdBjIBAhyMnaGLjWMl4H3eIrG1cJNOwOtc
-	 D4S0+fXnIvo9QvXgbiSyWcWd9MpkZnPR6eAbQWdAVBuY9og7NgLeTf7pN8Otou334NH+f
-	 SxVOMx7c6nYwnJO6JWDvRb0765qhDMY/4cIy/T8vetzcGkVFIEuH2JKiheorzquYJiR0U
-	 TCOn0XjpBN83h06AYWcFuog63Hl9bwrikjKfG8kNIIHSZ6epStlj9VMEMD+zCh2i3bBdQ
-	 XV4g84nL7vM8i4Zy2isuHAL3Z2BvcWWZuW2/e689FiyIuMCpSgYgwfCIQsnP0nXVzsA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=5xP22f5OBOvRBVWE4wgF5PPjJp+yfLXbwZiotXkw+0A=;
+	b=x05X3wBXY39zNmcDIzPtpX4GCM7dDLT3CfUjtKf4wV7OUIkCqTQI1NMMkIgpqk/uSQjE
+	 n31zPWegPFeX3Ni5H6mlsAE/XBv63sU3KnILyZs+5KE8nYIsdoDEfK+3dCae/Ljxtc7XZ
+	 LZhIvEGU2PN9JVH75DD+vI4y4lQno4gJJ0SHrYxVBulnBNVlg6Hc/pkrJfo+qx287N0e8
+	 OI+1j1HblPX47eWajkjZZELAY2YEkhKcoJyuEcaqyDaEKxQwE/mXgd0EvY3Q830iB99aC
+	 OQlq8HFKcl9BR3pWsmiYHI/6H46T0W1LsxwAmQEBVlyhYIhMLTkUZ0O0b0cGa7txOMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tnnRYaqT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.51
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012051.outbound.protection.outlook.com [52.101.53.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VQ9UfOKm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC5D606A330;
-	Thu,  3 Dec 2026 11:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC5D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194DC606A322;
+	Thu,  3 Dec 2026 11:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 194DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tnnRYaqT
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VQ9UfOKm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796296309; x=1827832309;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=5xP22f5OBOvRBVWE4wgF5PPjJp+yfLXbwZiotXkw+0A=;
+  b=VQ9UfOKmYJEBZZ93Ow7/nKv4WyxqMPv2UJ19RYnh07dT4yWeMUa2N+Wi
+   77+c7E3+A/CzeUZtiT8DK2ixjsT/o9qUFhZEKaflb/xKyC0DJPDusgIcq
+   KhdobQkb+Y9dYvZeRQ3YkacsGMvFqYdp+ZNQdtwMAy32SMy8ro1pd5q49
+   0mdBdQ/r0GGeWusehkeMuPKc2bePjXJD/0USOxM40f4DxDKSiQufH7AuH
+   eRRoivGmE4EwQ3afLBGcBNqKvT4KlUX99Dp0Lo2ssr4bte7FumNbxc1KM
+   vdngqN/4i6u8VwzzZ+/ojeLD23U09lD1rYwj3W8QhO3Jra58cw23CuNr2
+   w==;
+X-CSE-ConnectionGUID: r8R9X2LiQm2x1BCsR1oYug==
+X-CSE-MsgGUID: p86n1Ff4R4WE4ycOwrHtkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5133994"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5133994"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:11:49 -0800
+X-CSE-ConnectionGUID: laxngPUxSWOJQgC+oq19/A==
+X-CSE-MsgGUID: c39oC8o6SRiq7I71sX6k0Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14053599"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:11:48 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:11:47 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 03:11:47 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.21) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:11:46 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oTANxn7+BZ8C6ql8SFzWTtyISCBOZEMyaEslHB4aw7dQaMAwyVudpf/J03Y9QiTJqO5KEW+DY/6Lkcc3JVtdkMhc5T7f5qm1u+Z2xhtkhZmM4C/mC2mk53xnIPEzSUzbzE0PtApY02kU6VM2i7gvTwA8LYiWhiUZe8yzteAFzIB1a/gGM2KS/pxA8T2EoH1wTpnHmZeVWmZ9sJbOedTggSsOY1HZg8uuWm6TYY1Z22y5ZJPbRUnocthIoSqvsWVggtN3JuT6b+D/Ft0tvoMuQvQ41YR28YYJp4S79/HpP4BP/IxGEq/DMLCIT3679NUA+G6IxOPpDW9AzqQBunLjjg==
+ b=s6FNyW1Ia5Jhg2OYtIluFOqooyKjcQl8kTEtcXxfloR99Y2smJKk3iGv7+frEbGWVfRM/Z15uIr+UX0OXi6yg1+q4XtBJZFMkru775DK6AvUFDBQVXizHdhvQxrcHuI7fnboZCFwi5K1E8JsiIwHD1813BGqFoUCpnmKICXm0QCVYneBvoX5a0yy3B6/O3J4ww69PUEjLoXkeBmQXHra2klvVLhKSeHckgxO7qzYWGlMMQNa6Ocsq3q4IaPsEzas+unPOz4DmJ5R188oOdgXVim4trUMT8BbycBxl0QS6fd9k5kqE9pOItjG1LzEVT5jt9xwt7ZJeYM6txRYUXFCkQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=D7yUTswlX1r7fvW4tRsqt8Zl44Hl59+sirft76HqP7E=;
- b=bbN8zMpbJ2fQSUdKYzsr+37cOrYVLHbrJjnRUpW61FRR0WljQWBtefojUOe3/X6tRtLguGcFy7Y9pgm5mgUNpN85yHaLNN+7IrTEu6ImSzHGwYIzqDuf3uhhxfZ9wUSxJUZUKndiZa37YVRFIVhIm4O8tMrX18/kheqjsrm6iiufzglsbhEEhQyYnAJXrTtA+399jgaW2cChPUv5KsPGm7xi1W6v58KmK/HSLJPpYkKu2sP/TIfFqwxE9/YJtIAuGLALo7USadb5n/mO80sG/K9cP3dNFmy4C+6N7Po2slCBiFkDxJFKUwrWTRxoul7HHsLAB/mAaecUGiqYc2tapw==
+ bh=5xP22f5OBOvRBVWE4wgF5PPjJp+yfLXbwZiotXkw+0A=;
+ b=fYvlY3QqhGbjxTmF+Jl0iP5dK3GsyyG35x/tmOePNsIzgpYz5uA5tS1A/4sj4kD8J4tY/GBxf8qKAIDBrW8KpOtljaFdzg1nTl/9w8M2W9p62l4f2OqcW+kSYZec+qFsh+yA0FYGcxR/BhjB+BsdaPBjTEfjiPUl7gaF7kdBLBTbJHx0hXd7DjoedEvI8GMH7S5AR7u6sVIR9xCTk9kIAafMxlI7n/B1sSqKwHGMeFtlQoQ7/Kg/Rzss0GEsTosBfT+sTmOGMG+VaShXuo4/nhf5mlZ4IcTLafak9qjyUrFBTeI/JhIjsecHKDF2ZPIqO//g+oMnbTY3aQaEX1fptA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=D7yUTswlX1r7fvW4tRsqt8Zl44Hl59+sirft76HqP7E=;
- b=tnnRYaqTZeqBi6LuiwKyDgn46HZc1Hx8HC5OU0i5m8Iy8MnnApFNKadpmisutaAfqWnyU8J8Ay/ksVEwLJPCwIGypiJccXmkKzKlRXGCTgGYXJXMpCStrMXA0DcVSsRGemPtdVZQKboObRET3X7/ylA7pJE7L0rnh2iKtX5Jp0xdJ5xja+lPHVQDVhmH/t8N5lqBZ09gkdCEjGuowIh9mi4mO9REBnvw/4o5VV8vM1sqcOTaBFz9vZstO2jJoYFd7THW7QTsVoqCnKLsYmanL5uv0PSW7hbwbSy/7kMVx5gI6eyGnGc5PJLTOHBoTtIu9MMp5ETTpVzROLqTM3VxAg==
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22) by IA0PPF6E99B1BC1.namprd12.prod.outlook.com
- (2603:10b6:20f:fc04::bd1) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Thu, 3 Dec
- 2026 11:10:08 +0000
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 11:10:08 +0000
-Message-ID: <8a4034fb-64f1-4693-b73f-c3c0eb1331db@nvidia.com>
-Date: Thu, 3 Dec 2026 12:10:03 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net/mlx5e: preallocate child PKEY channel_stats at init
-To: Etienne AUJAMES <eaujames@ddn.com>, Tariq Toukan <tariqt@nvidia.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Mark Bloch <mbloch@nvidia.com>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- Feng Liu <feliu@nvidia.com>, "David S. Miller" <davem@davemloft.net>,
- COURRIER Guillaume <guillaume.courrier@cea.fr>,
- Jean-Francois LASSIGNARDIE <jean-francois.lassignardie@bull.com>
-References: <axEqaGn--mwLclsc@eaujamesFR0130>
-Content-Language: en-US
-From: Dragos Tatulea <dtatulea@nvidia.com>
-In-Reply-To: <axEqaGn--mwLclsc@eaujamesFR0130>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0257.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::11) To CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13) by IA1PR11MB7809.namprd11.prod.outlook.com
+ (2603:10b6:208:3f2::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 11:11:39 +0000
+Received: from LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
+ ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 11:11:39 +0000
+Date: Thu, 3 Dec 2026 12:11:28 +0100
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+To: Amaan Cheval <amaan.cheval@gmail.com>
+CC: <netdev@vger.kernel.org>, <joshwash@google.com>, <hramamurthy@google.com>,
+	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <ast@kernel.org>,
+	<daniel@iogearbox.net>, <hawk@kernel.org>, <john.fastabend@gmail.com>,
+	<sdf@fomichev.me>, <bpf@vger.kernel.org>, <willemb@google.com>,
+	<jeroendb@google.com>, <pkaligineedi@google.com>, <nktgrg@google.com>,
+	<jordanrhee@google.com>, <przemyslaw.kitszel@intel.com>,
+	<debarghyak@google.com>, <treapking@google.com>
+Subject: Re: [PATCH net 0/2] gve: fix XDP program and XSK pool removal after
+ a config change
+Message-ID: <axFOYGzs9ZII4aGs@boxer>
+References: <20261203061215.487858-1-amaan.cheval@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203061215.487858-1-amaan.cheval@gmail.com>
+X-ClientProxiedBy: DUZPR01CA0120.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4bc::18) To LV2PR11MB868673.namprd11.prod.outlook.com
+ (2603:10b6:408:422::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,236 +139,127 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|IA0PPF6E99B1BC1:EE_
-X-MS-Office365-Filtering-Correlation-Id: 545362ed-90c8-48be-0206-08df512dfddb
+X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|IA1PR11MB7809:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6bea9dc8-2dc7-4feb-7b4c-08df512e342b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|6133799003|260925021911599003|260925021311599003|260925022911599003|261022075727099003|10067099003|56012099006|261022105027099003|261021135927099003|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	MfhW4J31Q40hwCXVq2dviJuQxXmVk29WSLpm/2JvaB+YiUwLml3rZrOZ28gxjDybmeQsze9IChK4nYLSyYfGNqFqiLOl/xfI1ifAtaZnwmU7KGR/N6w/yRSU8IHTB+j0diLici8iRAQDq4ODGtoIDIzjIc9gORs6Jfq5D5f0Dh/Wugzc17H0sbmNUvZkyY1oa0ou7AzQm2lUnWkLwmtbwWy5ntuVB+lUFt9wGdPt74I2QySPFeSZq/kR3QRgYNvDnd8pjI/g4XaqxQorjKmdy06fVRNgWitbYqvj8sY0Qeo1UZa2Cd0wvOyYt9wlXwVKjT8kILblgEq/VW7tnnnSZ+0h0yAciod9o6jqCZLuWVH1t0PhK3UAorKsAXbdMBuMpmTUgLhZzS3eoRatzaprKVn1/klaw6CUHwggR45Ro6wzHd1T4EgTqc0wL0V7wMEqtCGcwvUVucvUjhtaDNaBO02JVPon9gzlmvCYyLqKqkHe83jxi44TvleUQGD3tmsgpYjW9q5i/WzlCXZb1H9vxE+YEAyZkvdpHALff4VTsJqB1c+/3sUpbGHkQSOOKWDR8llY8k+Nmud4EAHN/JqzoytzX6YHbXZk1uM3qnIIeUfCfqCj7jtC8AogSt69d6jMjxGHRrgEpeVGdWDfSeigbkdQHIEAjyOnknQ7ZR62pGY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(6133799003)(260925021911599003)(260925021311599003)(260925022911599003)(261022075727099003)(10067099003)(56012099006)(261022105027099003)(261021135927099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021123027099003|261021135927099003|261021121427099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003|261009223027099003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: 0P8E3Ejl9sW689phodF5Q8fMoJe7MUW4u/768FTDPwvkwExZj4YEBuAZsmUGhkzXSGJasA8ySj/jP246Kx62wc1ztjRUN55Q6teZk3StpAZPkLliJkYXnDowAjSSVGdK4+agvPNZaQQlmcm7thHUU1IsCyBnFXYO58JrG0zfG0FOrRb+rAgT6Os+6tDS4z05lqN8+ZiSKFuu0GlG0wfgKpJvHxe93gr3a7h7MOBzoLLJIvnTQkQsvWTl4oOadP9IVR0YDcAuOLM7NHtGqQlZTVEq68jodjaV6R5X1ZfbvlKYeYbQKt4TG3rrr4zarVMrkitUoPJZez+TM9MyGnb/wu9V+3XvUlHYqwAOZtK5ATG/wlqkL6QpgNi46c+toRh0FGqa3WKukrda33Mm8n87e+xAT5J0+45QnYRVco1lmvGfzzfi5WzyM5tXAlJGSHWVwvJkQSX7viZ8Uj8RqmvzSg44QZFg6uZi+hapRcB6Pfd9eLUZkYKlXSqonpd1w7AlWZzWHo6tNfhNGU4enbg4jUqZvpu8wrqe0tVrcx9VJw1+gADFQe0gcTXo+OsFkgYQ3PrvGZa/0Ez9jPWfOTDcZB4y9zoia7z0ShAyi0hzkJZc1T+14+PSssx76KHa2SdX1Gl3wuzrSps3Ad1SCsQCcb5a8lwPQIYsSkF2gri2IOk=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YVpBVG9EMVdkRVNTTzN3NFRBVnA0Mm9hRkJJQm9tc2c4VjNwakFPekxHZ28w?=
- =?utf-8?B?aDVVTE8yWjdYdFdXaHJIVUlRY1prVytwT3craHljR0ZjdjJNMWxvM1hxSW1E?=
- =?utf-8?B?TzRYeXViVitnbjhDZVFMR3ZxWTRjNzVXQkpSQURyNkhaZ3B5VmUzd2x0VXhn?=
- =?utf-8?B?WDVEejBtR2Q0Wk4wUjh6M0ZtNm9LS2kyUjBOMk1pR2plN2dKYVZvaEY5Y1po?=
- =?utf-8?B?M2VKdFgrM3NhWWNRTGRyYjdRc2RnYlJLazEzTml4Y1lnbkxkUzYyckJoR004?=
- =?utf-8?B?KzRaenZQVGdFMWQ4YW5SV0dISkx0R2hpZUhlbXZmRWN2R3FJcWpYZFFHSTFD?=
- =?utf-8?B?VW0yYUNBVStGci8ycm9oNUd0am00VHJkSnArdjZOd3JRSWZOZC9CZTlUVmJ1?=
- =?utf-8?B?MFowdm5adEt5QW8rbjFSeGl1cGRDb3ZCVC8xL0ZFY0NQaFhEdXFxZGE0aTMw?=
- =?utf-8?B?QXlwZk91Uk15c2tUZWpJN2YraW9Nc3R5Y1RNeUswZStUUUNNcENMS0laUEpW?=
- =?utf-8?B?REtTbm9kV3VjYmVLTTZEUkxjZGNCaVE5cXpnNzBicDlWeTRXVVJpbGgyTURw?=
- =?utf-8?B?b2tKd0RXN0JMMlhHSkVpbVZlVTc4bWFvclgvZXBsN2VLbnk0MFk1NitZRU1u?=
- =?utf-8?B?eXozMjhaWENrSkE0S1lrRkdtQlRwSEttWDNhU0VzeGJ2cUMwQVFjd29JY01B?=
- =?utf-8?B?bC9kNDV2VnBnTTRuMTZSWUJwMDNOVVVSSEdUeStxRHpleTVqdGhVUUkwaEdM?=
- =?utf-8?B?Qit4VSswbTRBdFJWbE41NUR2eXdFcFVoOXczVXZmcS8rckRyaUVZWGt3V3ZY?=
- =?utf-8?B?bENpQ0xISWNFM2RGKzBsblhRR0NLN3JhNmhZZTAxbi8xRFkxMEJZaEVrTGJZ?=
- =?utf-8?B?MC9mOFM5VERBci9GMXI4LysrK2tES0VIYy9uTVNNWjVOQi9wdnZGeStDTXhQ?=
- =?utf-8?B?bUMwT3g0RjBWMEYydEZwNUdZQXZYNDVLSUpVVGd2N2RTVUFiREc3RXJuSjEw?=
- =?utf-8?B?d2RuN3p4N3U2R3JDdERrM3E0S0RRU3VtUlNRdzcwdityUzZXNlBrVEl2aHRZ?=
- =?utf-8?B?MEZ6MUxQWC9VbDRTK1lTM0grek5NU0Ezc0dQZTdsY2Q5Mk1sYU42dUlyQllr?=
- =?utf-8?B?bXpCbG90Q1h2dVRjdlcxVTBkRnZZSFNIemZrMG1vZE5xdjRvY0tpQzdZc2Zy?=
- =?utf-8?B?SjdiSnVLMkp3cGhnN1NDbCs3N0pKSGdMY2trQnMrc3M4NG1JT3UyN2lycUpT?=
- =?utf-8?B?NVVzYzVjU05yZk5GME5hUnlpK2I1VXY1VHZaZG5tdmhrckthaHFwdmxjelEw?=
- =?utf-8?B?WnJNQWxkMEVQMjQwTnFJT2hqNmVWTG95eWU1blZPOVRhUG54UDBvZWlqYngr?=
- =?utf-8?B?a0IzMm8wQzhLdjRsT1RidXhUMEFjWk5VNEZBbFZLV2FCOG9HNENVNWFxVWIw?=
- =?utf-8?B?NFpHMDRITU4rWG8zOFhUcmVnYkd2Wk10bm02Zkg0UGxKbGppV2Zzc3JZc1Y3?=
- =?utf-8?B?ZWk2VU1rWmJOWFNCWnJETXIrVFNteCtwQmFHVFB1SHQvNFdMYzFpTkJuWmNo?=
- =?utf-8?B?UnF2WnlKNFFONmU1ay94NW8wL2ZYNXNhc0wwNzFRRlUvMXp4amZXL1Q3aG1y?=
- =?utf-8?B?VXYwOGl4VDFqS0crUTVRWlErZVBHRUQyUlo4Mmptc1BDcCtoMHpSVjVJbUEy?=
- =?utf-8?B?OWExeVN3bFhPd0dPQTJGTWlIWkRtTTNCWnJTMEk3U0xLOFdQNEJhekVoMlNt?=
- =?utf-8?B?ckZOSmVzS3c3K2xwMmZMUnlMWFBpMXkrRXk0akRCSjRacHBjVW9yakplUHB3?=
- =?utf-8?B?eElDNERDRFd0UWY2bXlkY01Sd0pYcnlNYXZ2Tmg3c0RTUzRQM1VyN2ZIeWJG?=
- =?utf-8?B?SFJGcG41MkUraVFJWFFCcHllVWlud2g4RmxlTUZEejE2d1ZSUEVYMXRneThD?=
- =?utf-8?B?alVLOVpMY3BtcDltaFREY2V1MUFqZjA4M21zUFU4K215WnczWW5sOTVaL2hk?=
- =?utf-8?B?V1VJakxrMlNyL20vUXVISjBpRHp3NTNSU0V5OG1BMHdVUGQrcytLQ3ZiQWJv?=
- =?utf-8?B?bkdNYjg1c2JlUy9wN2hyL2YzTXZNbm1LeERYYjRYVEt3Nm5jMGtDZWkwendo?=
- =?utf-8?B?c1JwT1hXQmdFNG12QzVLaSsrd3o3WC9nYUxaU0ZSaUJxNzlwTzVIV3RFZDk5?=
- =?utf-8?B?QXlISEsvS28xUHBLVjVSTFBNZkgwNUhpZmlSZVoyK3c3N0d1ZkpiWHREUWxy?=
- =?utf-8?B?US90b0Qza2x3UXFndzB3cGRiNFRad1lNT3k0VDVFYUJ6cERUK0NCc1hoOGxq?=
- =?utf-8?B?TXg3NEhVY1d3YkFmM1Z1bEQ5S205anZqczZwa2YzY0JrRHhxTDlJQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 545362ed-90c8-48be-0206-08df512dfddb
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?J5if+J2fFB2RjEoptMpwS69XSWFT4Loowgvs9qP8j7ff3fhrDGFq6Dl0LZRo?=
+ =?us-ascii?Q?8K29BHuq8f0iDppMz6w43IxzQh3vw4aaLARoHERYetUUgvo5O+VUg82R7381?=
+ =?us-ascii?Q?Bho+RQHX+ofLeJAEypbrocnX3GrtzAqXrre3gQeaX7Ys87FBGhsF9dv/d/8f?=
+ =?us-ascii?Q?qSYgRQDotG8fawFobuSZhtLNfxzCDbzFCol80cg3rQ37Jt34nZVUsqvR48Gs?=
+ =?us-ascii?Q?Egq5hycqdrGewYP76/LmcRKjOozksrQ3BNfamzQJNm7EwVW0uRV35SCm2RMy?=
+ =?us-ascii?Q?YJhu+ewSN0VMQSVscQ0/JPgeu7Kg+hFty5GdxxxjQadYh/aIvWXmGVOVZ6UF?=
+ =?us-ascii?Q?y13Z72XaFiaYSa50x1+ZBDpupXYn0cXSfPxs5s8l8SGxxPkZ8odfORguIeSD?=
+ =?us-ascii?Q?Y8El6+yq6gijv7u9BN+KRXY3kipJ2C8UX7avuIILFVhzE4j6m+yvruznR31F?=
+ =?us-ascii?Q?J+QqSQxgl/ha1EHP0NvKObBLNoVY/1/Cc6MXIwaclwqVBO1VaRkcq+H19jwo?=
+ =?us-ascii?Q?YW3H+oaNF4DqYCfovWOzHW/oU65U5DUWvJryg4ijD8JrRhibxR5JtQEgsRvo?=
+ =?us-ascii?Q?ism14+xFlC9G+QTWWQmuD7JoWnN/ns/BwxvgtAxQRR2V/U+HDqWxyf7az7zU?=
+ =?us-ascii?Q?Jbo4zCwpW9rF/627B21EZHMhu/j4MvDGvbJ+7aRkcFYT6UgYdp69iHjIvymp?=
+ =?us-ascii?Q?fGDgx8VfdAlrs634tSPNztApEZTuaXJUNcJ+fxcr5dyyUCH2SrtBFf3NZbwU?=
+ =?us-ascii?Q?IV9wXiI5ZiUkwvjK7fZjbYAAfRUTzWit2lA0NTxQHSzB1d/KfDItrqNILXAM?=
+ =?us-ascii?Q?/JVA5gzOV3sCJaXloXykypQFK0LyrKKkmj+CTEpwArcnolNpM6kOlaVCYyM2?=
+ =?us-ascii?Q?Kh+UV6zRsnwKy0Pmfat5hts0hBrVphyKKPWbHgolXeVUn38e3+UG3ZW5eba9?=
+ =?us-ascii?Q?+N5+7+GNgRPUAhkwPqMrKICUHZuIeW4iJ4M+ZodTKrwXs+uxGhbxP0u582kC?=
+ =?us-ascii?Q?LY/DQui/6gGL7AxC/rocCoekeacIpo4bszPQ8x/MY7mnI4U/0rY8eIAn1cWi?=
+ =?us-ascii?Q?FQ436k2hhBm4G7PQ0mtwaLSm1dVPmwbeJkW6iOoEmLchgnKjdFeuzfrJipqk?=
+ =?us-ascii?Q?I1By0OoiS/eDNTuvbnhxv0qpnIQLJrXkAgOzWvpB54gxDsNgjguI3edflYOw?=
+ =?us-ascii?Q?cviTWq/D07SNqdeDyAecTOHl9kDG6qGQ8gAB7GnXatR/Xe10i3tE8u39Ci3g?=
+ =?us-ascii?Q?XKcYihyAL3+DJlHmknzAEmF64rYHssBwsK2KRL05rvDk5MdifGWeBdlVpHAr?=
+ =?us-ascii?Q?+no3FM6vTY94T5Pavhe5m+1G3EbI6cr5ntqep8RFyK2rOk0NEk787VSWzPsq?=
+ =?us-ascii?Q?NiDtk2pUeEoDecTHBLb8b3nyfPsAsMnpBe/JIYbONQv2UjhugZZVGuDyIuII?=
+ =?us-ascii?Q?BI7kwU8GeuCY2cSwcbiePIgmxFFaQayqe8/3j62rxn7tQYXrdmtzWSuIqRcb?=
+ =?us-ascii?Q?YIiNaiaJMNbYvKGsYy0iLw5yLOIY2dWpZUy0+O26HzEjoo2RBWfJ+iyJ7QRb?=
+ =?us-ascii?Q?ZcCFz9ytEm3k/InRwWLWJTrFdJX7BdUl7vlhCSUZHqM3C3DPkNBUoit7/pH3?=
+ =?us-ascii?Q?oxLwj7DcNVD0hUepiK8I/CWobxJNzs7vUtAUEAU7ylqOnwaAnft1dvcveYw9?=
+ =?us-ascii?Q?jyMoBJohp7n80loW1xyaZqnidMMtonruondb6SoANzJLtl/e7wRWQqRMn8NP?=
+ =?us-ascii?Q?zt4Q7Qsaguj0hc+5vsd4XuY4QZf/66E=3D?=
+X-Exchange-RoutingPolicyChecked: iMCdiP91ri1y2k/VwHb5lllUew7HMm5pBSDR4IqAP15BWQULsREk5yPMiSnabLf2eINSjlJ9UTxyjYGUd6Gxp/PpJ89dsRCu3aEIQEP7V3sFWN9N+ON+jMsCqbiiuOVWhi28e4TJ/GzbXYPGHMsqJt5kApvCTyz5a4WHbB1Fh4pul3KYoltRd5bsibjjlH/gH/oHWJTpsmNcLNSIbeF1MoESvlz9hMqKWHr9/Nzlp5Sn4C1OEqI+46F1F5RhQjvFbQTB+fOqmGrP7ggx6PsUKpY1cjAjfFhD7ngjsJJ36MRcMdpXL6KJYvo5yRc/ZmN7CfWDpFXi8PRHQS5BKx/9Ag==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6bea9dc8-2dc7-4feb-7b4c-08df512e342b
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:10:08.5095
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:11:39.6407
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gdf1OxJBT7rBTj3FfI7V/BGOhWNzxuwf9TD+cFiYa7hH8cxVArh11boJRlggmRAgN0jzt53AkKpYWV9DPljbww==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF6E99B1BC1
+X-MS-Exchange-CrossTenant-UserPrincipalName: NW3DkQHCSeBbIvcDPYsWnsZuWraN5TqJ/AER8RleYZ5JzCk6bkRjj1BfHs+CzH7/3syztdWweCe6Tl0VbTSvK+eqd8jsUFyYPWD5fo+xVUg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7809
+X-OriginatorOrg: intel.com
 
-On 03.12.26 09:38, Etienne AUJAMES wrote:
-> mlx5i_complete_rx_cqe() uses the parent's rq->ix to index the child PKEY
-> priv's channel_stats[]. The child's entries are allocated lazily in
-> mlx5e_open_channels(), called from mlx5i_pkey_open(). Once the QPN is
-> attached by mlx5_fs_add_rx_underlay_qpn(), the parent's NAPI can receive
-> packets for the child before its channel_stats entries exist, and
-> dereferences a NULL pointer.
+On Thu, Dec 03, 2026 at 11:42:13AM +0530, Amaan Cheval wrote:
+> gve checks that the device configuration supports XDP on every ndo_bpf
+> call, including the ones that remove a program or disable an AF_XDP
+> zero-copy pool. Once the MTU has been raised past the XDP limit, removal
+> is refused, which the core does not expect: netlink removal fails, and a
+> bpf_link release leaves the program running in the driver.
 > 
-> This issue has been hit in production with a MOFED 24.10:
->  crash> bt -s
->  PID: 0  CPU: 42   COMMAND: "swapper/42"
-> ...
->   #7 page_fault+30
->      [exception RIP: mlx5i_handle_rx_cqe+308]
->   #8 mlx5e_poll_rx_cq+154  [mlx5_core]
->   #9 mlx5e_napi_poll+240  [mlx5_core]
->  #10 __napi_poll+45
->  #11 net_rx_action+594
->  #12 __softirqentry_text_start+220
->  #13 irq_exit_rcu+198
->  #14 irq_exit+10
->  #15 do_IRQ+127
+> Patch 1 runs the check only when a program is installed or a pool is
+> enabled. The bug was reproduced and the
+> fix tested on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net and, as
+> a backport, on Debian 13's 6.12.117, and in DQO-RDA mode
+> (c3-standard-4) on net; reproduce.sh is at
+> https://github.com/AmaanC/sticky-xdp
+> The results on net were taken with both patches applied; patch 2 does
+> not touch the removal paths. The 6.12.117 backport had patch 1 alone.
 > 
->  crash> bt -s 4970
->  PID: 4970 CPU: 49   COMMAND: "ip"
-> ...
->   #3 wait_for_completion_timeout+141
->   #4 cmd_exec+2460  [mlx5_core]
->   #5 mlx5_cmd_do+30  [mlx5_core]
->   #6 mlx5_cmd_exec+23  [mlx5_core]
->   #7 mlx5_core_modify_cq+99  [mlx5_core]
->   #8 mlx5_core_modify_cq_moderation+107  [mlx5_core]
->   #9 mlx5e_open_cq+249  [mlx5_core]
->  #10 mlx5e_open_channels+1437  [mlx5_core]
->  #11 mlx5i_pkey_open+157  [mlx5_core]
->  #12 ipoib_ib_dev_open+102  [ib_ipoib]
->  #13 ipoib_open+61  [ib_ipoib]
->  #14 __dev_open+209
->  #15 __dev_change_flags+437
->  #16 dev_change_flags+33
->  #17 do_setlink+2008
->  #18 __rtnl_newlink+1285
->  #19 rtnl_newlink+67
->  #20 rtnetlink_rcv_msg+693
->  #21 netlink_rcv_skb+84
->  #22 netlink_unicast+410
->  #23 netlink_sendmsg+516
+> Patch 2 fixes a separate problem on the line patch 1 moves: the pool
+> path passes an extack that is not valid for XDP_SETUP_XSK_POOL. It is
+> latent with CONFIG_INIT_STACK_ALL_ZERO and was reproduced on a kernel
+> built with CONFIG_INIT_STACK_ALL_PATTERN.
 > 
-> Preallocate the child's channel_stats for the parent's channel count in
-> mlx5i_pkey_dev_init(), before the QPN is added to the hash table. The
-> parent's channel count cannot change while it has sub-interfaces
-> (806a8df7126a), so this covers every rq->ix the parent can use.
+> Other drivers avoid the first problem by running their checks only when
+> a program is installed (mlx5, ice, veth), and by refusing an MTU change
+> that an attached program cannot handle (those three, and i40e, ixgbe,
+> igc). gve already refuses HW-GRO, header split and RX buffer size
+> changes, and queue count changes that XDP cannot use, while a program is
+> attached, but not an MTU change, and those guards do not cover a
+> zero-copy pool that was enabled without a program: raising the queue
+> counts then makes the pool disable fail in the same way. This series
+> makes gve run its check only on install and pool enable, so that
+> removal no longer depends on the configuration passing the XDP check.
 > 
-> Also reject a child whose max_nch, the size of channel_stats[], is lower
-> than the parent's channel count (params.num_channels). This replaces the
-> num_rx_queues check: max_nch is never larger than num_rx_queues, and it
-> also catches a max_nch reduced below the parent's channel count by
-> mlx5e_calc_max_nch().
+> Not changed by this series: gve still lets the MTU be raised past the
+> XDP limit while a program is attached, and the GQI receive path runs
+> the program only on frames that fit one buffer, so larger frames would
+> reach the stack without it. That is a separate problem.
 > 
-> Fixes: b5e23931c45a ("net/mlx5e: IPoIB, Fix child PKEY interface stats on rx path")
-> Signed-off-by: Etienne AUJAMES <eaujames@ddn.com>
-> ---
->  drivers/net/ethernet/mellanox/mlx5/core/en.h  |  1 +
->  .../net/ethernet/mellanox/mlx5/core/en_main.c | 29 +++++++++++++++++++
->  .../mellanox/mlx5/core/ipoib/ipoib_vlan.c     | 17 ++++++++---
->  3 files changed, 43 insertions(+), 4 deletions(-)
+> A removal can also still fail if gve cannot rebuild its queues in
+> gve_adjust_config(), reached from gve_set_xdp(); that takes an
+> allocation or device failure, not a configuration change, and is not
+> addressed here.
 > 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-> index a3945195f454..069ade83dd48 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-> @@ -1131,6 +1131,7 @@ void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c);
->  void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c);
->  void mlx5e_trigger_napi_sched(struct napi_struct *napi);
->  
-> +int mlx5e_channel_stats_prealloc(struct mlx5e_priv *priv, int nch);
->  int mlx5e_open_channels(struct mlx5e_priv *priv,
->  			struct mlx5e_channels *chs);
->  void mlx5e_close_channels(struct mlx5e_channels *chs);
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> index 227695dfa51d..9493964047e0 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-> @@ -2780,6 +2780,35 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
->  	return 0;
->  }
->  
-> +/* Used by a child interface to prealloc channel_stats and prevent a race
-> + * between the interface startup and the receive path
-> + * (mlx5i_handle_rx_cqe()/mlx5i_pkey_open()).
-> + */
-> +int mlx5e_channel_stats_prealloc(struct mlx5e_priv *priv, int nch)
-> +{
-> +	struct mlx5_core_dev *mdev;
-> +	int vec_ix;
-> +	int cpu;
-> +	int err;
-> +	int ch;
-> +
-> +	if (WARN_ON_ONCE(nch > priv->max_nch))
-> +		return -EINVAL;
-> +
-> +	/* On error, channel_stats will be freed by mlx5i_cleanup() */
-> +	for (ch = 0; ch < nch; ch++) {
-> +		mdev = mlx5_sd_ch_ix_get_dev(priv->mdev, ch);
-> +		vec_ix = mlx5_sd_ch_ix_get_vec_ix(mdev, ch);
-> +		cpu = mlx5_comp_vector_get_cpu(mdev, vec_ix);
-> +
-> +		err = mlx5e_channel_stats_alloc(priv, ch, cpu);
-> +		if (err)
-> +			return err;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
->  {
->  	struct mlx5e_icosq *sq = &c->icosq;
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> index 5edc39247525..577981ae5ecf 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-> @@ -161,7 +161,9 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
->  {
->  	struct mlx5e_priv *priv = mlx5i_epriv(dev);
->  	struct mlx5i_priv *ipriv, *parent_ipriv;
-> +	struct mlx5e_priv *parent_priv;
->  	struct net_device *parent_dev;
-> +	int nch, err;
->  
->  	ipriv = priv->ppriv;
->  
-> @@ -172,15 +174,22 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
->  		return -EINVAL;
->  	}
->  
-> -	if (dev->num_rx_queues < parent_dev->real_num_rx_queues) {
-> +	parent_priv = mlx5i_epriv(parent_dev);
-> +	nch = parent_priv->channels.params.num_channels;
-> +	if (priv->max_nch < nch) {
->  		mlx5_core_warn(priv->mdev,
-> -			       "failed to create child device with rx queues [%d] less than parent's [%d]\n",
-> -			       dev->num_rx_queues,
-> -			       parent_dev->real_num_rx_queues);
-> +			       "failed to create child device with max channel count [%d] less than parent's [%d]\n",
-> +			       priv->max_nch, nch);
->  		mlx5i_parent_put(dev);
->  		return -EINVAL;
->  	}
->  
-> +	err = mlx5e_channel_stats_prealloc(priv, nch);
-> +	if (err) {
-> +		mlx5i_parent_put(dev);
-> +		return err;
-> +	}
-> +
->  	/* Get QPN to netdevice hash table from parent */
->  	parent_ipriv = netdev_priv(parent_dev);
->  	ipriv->qpn_htbl = parent_ipriv->qpn_htbl;
-This is the type of code that I was trying to avoid. Can you explain why
-my suggestion doesn't work:
+> Also not changed, both found by reading the code during review of this
+> series and not reproduced:
+> - gve_xsk_pool_disable() unmaps the pool before it stops the queue, so
+>   a receive poll that is still running can use a pool whose device
+>   pointer has been cleared. That needs a separate fix.
+> - xp_assign_dev() and xp_disable_drv_zc() pass drivers an on-stack
+>   struct netdev_bpf that is not zeroed, and idpf_xsk_pool_setup() also
+>   reads extack from it. Zeroing it in the core would cover every
+>   driver; patch 2 fixes gve on its own and does not depend on that.
 
->>> b) The thing with the resizing of the parent channels. Can be fixed
->>> by allocating the max number of channels for the pkey netdev. AFAIU,
->>> `priv->channels.params.num_channels = priv->max_nch` in
->>> mlx5i_pkey_init() should do the trick.
+Please let us go with core fix if you have identified such an issue
+instead of addressing this on every vulnerable driver now...
 
-Thanks,
-Dragos
+> 
+> Both were found with the help of an AI coding assistant, used
+> interactively to read the driver and the XDP core, write the
+> reproducers and run the tests; details are in each patch.
+> 
+> Amaan Cheval (2):
+>   gve: do not verify the XDP configuration on program or pool removal
+>   gve: do not pass extack to the XDP check on XSK pool setup
+> 
+>  drivers/net/ethernet/google/gve/gve_main.c | 23 ++++++++++++++++------
+>  1 file changed, 17 insertions(+), 6 deletions(-)
+> 
+> 
+> base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+> -- 
+> 2.47.3
+> 
+> 
