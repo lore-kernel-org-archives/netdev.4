@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296544;
-	b=o+qKmCFIiU6j9z8cqUq3PkAVNoObNtyxd3/MBh9M549qEUeaA9rcAvda5w9oYHGthOFX
-	 qKm6oq0Ra+Azl0apqsFumazYYWv2EpFyMCJHZSBsh4R7rM0DmMKxZ/k4FxY3FRqogwva0
-	 x+alawYfuaR2ITJTKoCiB0IasazGkDeQ3j3ZAb3CmIsUSLuTzooTBED57q49MQYeo7hSF
-	 +Bmh1NJjcVV7XYHWWScBMfu4Xb0Nz9Es35UI+aYiBMsTgEH1ABZzkSi4xJEO15SwbSCcA
-	 aE7AFI4FGfjesvoRiWIUjZZupPyATcXFIPSYRA/duYviGf4IqsBgfVunsSW+/X7OSqw==
+	t=1796296545;
+	b=DVlCrm1u4G2UrQKKvTkHQFQeMn0CZwgmBFUhkjHZoIECDzFKZBB1f0yDDg0Dk+pci420
+	 s1BYHmbL2qL4CCDPV6hekmzZuW71fcbpPLc8yVD5Ri54SRV/mNzdmbZaKPquWX7ny3zwO
+	 KzzUO0WjcXi8wvFaGRhF+QDboh/sehTWp87PSDAOLcE/M/YlK2HNlvEZQEZJ3yM+itObV
+	 H4wskTouVpITx0CN4OIEscSMkYbNXw9KRJWB2lFKfgJSQkEX6Y+xCVrOgp3pHeUuSPB8s
+	 rSwDpmDJtCFjZAgQg3dD4O5Ty0dunIMcbC90/9STPFwIctOziA59hPK3rBNYZ/iM4Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296545;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8sBK+2Q82MHvYqiWkN0AXqrNqXvYDT57Yoxz5T0j7es=;
-	b=jKaug4i9PWBLq1ddSJMNqX8iN60g1VEeKg0Ucc1i6E7fHuRU3wyDv/uEF+xs/Wdto1WT
-	 dE7oDmzGDPdFsNW/cTSMcRPTq1S2Veqeh/1B9sG4X3TphHrONhWP7gQmB1ItBHxJJj0ER
-	 iaedXkXLV959PDWWfq06pC2DAzYT+SfIFyrbK4sizzutZP95ajvjbpUTwN+8Q1ZNQOoeZ
-	 flPfC+kjxSLBfzy0ODrJByF/QvsQVBJ/hsP5HqRWFUfp/10aZh2MuTo9QPRwi0t5at7l/
-	 lJ3NO4zxPq9x2+pbFr/gbSzp5zT4BhqV81z9N4rHpr7BinKLNKsYccIEzSdG9k/ZF4w==
+	bh=3eL7Ie/b+RIu9OJVxa/tN18p5tNMzq+F+UVQxxkCkIk=;
+	b=tmassQetTqbSQlFy3oEJGpEf6Q869A7oPjUn5dV2KjHjT6D/OM+pFE1IbWPd/lep46c1
+	 wPGjE2oNzpWXNOY0uvhFIdzXW2YfSw8VTVORZ7Bjj56mFqXF/LvAAA9QFYRuC+Wz52niU
+	 ujjHVchb0rzuC4t+dn+xU0afEl6iMLdzvoSXHC6dM9BtlNF4cod0Wd6B2fq7rg9C7J3us
+	 Y3WI/RZALMMilscXendY6pDVe+6iL2IZsUcloHB7od+lx18mwXACzrtCEzVkRQopQ9Aui
+	 pABsRtLBWli8YAyy1vDZ+Rzu1Pt9p8Vtm/e4RzNU0m7n6wUKDBvVIIdsKSs/DNaQlVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7GGmSVJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvFrMqip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A8A606A6A4
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 11:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330C8606A333
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 11:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7GGmSVJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458FA1F0092F;
-	Thu,  3 Dec 2026 11:15:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvFrMqip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EC51F008A0;
+	Thu,  3 Dec 2026 11:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296543;
-	bh=8sBK+2Q82MHvYqiWkN0AXqrNqXvYDT57Yoxz5T0j7es=;
+	s=k20260515; t=1796296544;
+	bh=3eL7Ie/b+RIu9OJVxa/tN18p5tNMzq+F+UVQxxkCkIk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j7GGmSVJ3vu+8ESua6fFeLA5JxMKd/DJ+jcgvtaqcgCwhgyrtYwgBLGlHhJEuOga+
-	 qDuXVBSd5fxNmbHy6169xfuaSlMDJ9KowB2liJN6YvBMlkbzmmBErT+nk/ccoejel9
-	 XFB7hVjUWjpLlm6UY2f5/oAupTCyjq6zP6WBonermbriGW64GUNcGEYdACXmlgHosL
-	 /NSIhtyQ/NxyNWNtqJfg8w4oZajP9b7+AO00zLdtcC7u1kBbQB3FWZfUZd0qmt4MAP
-	 0CC9bvpibxRGJfcVlV+QhLRmdPFDR3F1iDUYJu3NUUfzBSUi+3YZaIZYTpisFhJMm8
-	 dhDJOIvMus8hw==
-Subject: Re: [PATCH net-next v3 4/5] net: dsa: motorcomm: Reject bridge flags
- that break redirect rules
+	b=MvFrMqipSnc1QusbAqgzvYMWXpXAzV0M01ecg7NRJ+vIvcTqOW+gShrjcehwLlu+G
+	 zud5IS1CUdh5duhBDQGGeknIo5dT3bnAC1XHpafHKDpEkOpNwj8Uw9Jb3i2x3NXFy9
+	 cQaBeaxEFqLooRB5Md/RJPetPfB2vkI71Mbz+EkfqFda5tOWWo6mLGUm2Aet6G2dVB
+	 k9mNa8Q1FX3eE1MbeM18MFKwKnlCUhwFuaukJrBfGIMPJNXDeBjrqtiuIiQtlooQIZ
+	 oJG1TxeUjD97F36gvm+hAos52OcNvbERVhUX+XpDdm+47km87uzJfiPa7QpNRvPcbz
+	 ZsniDLapMBz6g==
+Subject: Re: [PATCH net-next v3 5/5] net: dsa: motorcomm: Recompute redirect
+ rules on bridge changes
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Thu, 03 Dec 2026 11:15:42 +0000
-Message-ID: <179629654283.3146.1293591640887633845@kernel.org>
-In-Reply-To: <20261201081459.2104904-5-mmyangfl@gmail.com>
-References: <20261201081459.2104904-5-mmyangfl@gmail.com>
+Date: Thu, 03 Dec 2026 11:15:43 +0000
+Message-ID: <179629654388.3146.17104538294961493197@kernel.org>
+In-Reply-To: <20261201081459.2104904-6-mmyangfl@gmail.com>
+References: <20261201081459.2104904-6-mmyangfl@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,111 +74,184 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In yt921x_dsa_port_pre_bridge_flags()
-  (drivers/net/dsa/motorcomm/chip.c), the new per-port vetoes run before…
+- [Medium] In yt921x_acl_recompute_rule()
+  (drivers/net/dsa/motorcomm/tc.c), the cached flag…
+- [Low] When the isolation step fails part-way,
+  yt921x_dsa_port_bridge_leave(), yt921x_dsa_port_bridge_join() and…
+- [Low] When isolation is tightened, the new PORTn_ISOLATION registers
+  are written first and the affected non-skip_sw redirect rules are…
 
 --
 
-net: dsa: motorcomm: Reject bridge flags that break redirect rules
+net: dsa: motorcomm: Recompute redirect rules on bridge changes
 
-This commit adds a per-port acl_dst_cnts[] counter. yt921x_acl_add() and
-yt921x_acl_del() update it for redirect rules that are not sw_assisted.
-yt921x_dsa_port_pre_bridge_flags() then uses the counters to reject turning
-off hairpin mode or turning on isolation when such rules would be blocked.
+This commit makes bridge join, bridge leave and BR_ISOLATED or
+BR_HAIRPIN_MODE flag changes in the yt921x driver recompute the non-skip_sw
+tc redirect rules. Each rule is switched between REDIR and TRAP depending
+on whether the new isolation masks still allow the redirect. skip_sw rules
+are not changed.
 
 > diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 6c6a87207bd5c..0bc5da2b80d7a 100644
+> index 0bc5da2b80d7a..a5e673a693555 100644
 > --- a/drivers/net/dsa/motorcomm/chip.c
 > +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1448,6 +1448,37 @@ yt921x_dsa_port_pre_bridge_flags(struct dsa_switch *ds, int port,
->  			   BR_MCAST_FLOOD | BR_ISOLATED))
->  		return -EINVAL;
->  
-> +	if ((flags.mask & BR_HAIRPIN_MODE) && !(flags.val & BR_HAIRPIN_MODE) &&
-> +	    pp->acl_dst_cnts[port]) {
-> +		NL_SET_ERR_MSG_MOD(extack,
-> +				   "Cannot disable hairpin mode while there are hairpin redirect rules installed");
-> +		return -EINVAL;
-> +	}
-> +
-> +	if ((flags.mask & BR_ISOLATED) && (flags.val & BR_ISOLATED)) {
 
 [ ... ]
 
-> +		ports_mask = dsa_bridge_ports(ds, bdev);
-> +		for_each_set_bit(i, &ports_mask, YT921X_PORT_NUM) {
-> +			if (i == port || !priv->ports[i].isolated)
-> +				continue;
+> @@ -1431,6 +1432,14 @@ yt921x_bridge_flags(struct yt921x_priv *priv, int port,
+>  			if (res)
+>  				return res;
+>  		}
 > +
-> +			if (pp->acl_dst_cnts[i] ||
-> +			    priv->ports[i].acl_dst_cnts[port]) {
-> +				NL_SET_ERR_MSG_MOD(extack,
-> +						   "Cannot isolate port while there are redirect rules installed");
-> +				return -EINVAL;
-> +			}
+> +		res = yt921x_acl_recompute(priv, port);
+> +		if (res) {
+> +			dev_err(dev,
+> +				"Failed to refresh ACL rules for port %d: %i\n",
+> +				port, res);
+> +			res = 0;
 > +		}
+>  	}
+
+[Severity: Low]
+Is the order of these two steps right when isolation is being tightened?
+
+When BR_ISOLATED is set or BR_HAIRPIN_MODE is cleared,
+yt921x_isolation_commit() writes the tighter PORTn_ISOLATION registers for
+every bridge port first. Only then does yt921x_acl_recompute() switch the
+affected redirect rules from REDIR to TRAP.
+
+The comment at the FLOW_ACTION_REDIRECT case in tc.c says port isolation
+is applied after the REDIR decision. So while these SMI/MDIO writes are in
+progress, would frames matching a non-skip_sw redirect rule be redirected
+into a port that isolation now blocks, and be dropped instead of trapped to
+the CPU?
+
+yt921x_dsa_port_bridge_leave() has the same ordering. It writes the
+isolation registers in yt921x_userport_standalone() and in
+yt921x_isolation_commit(priv, ~0), and recomputes the ACLs afterwards.
+
+The join path looks fine, because it loosens isolation first and un-traps
+afterwards.
+
+On the tightening paths, could the rules be trapped first, using the
+software isolation_mask values that are already computed, and the
+isolation registers committed after that?
+
+[ ... ]
+
+> @@ -1531,7 +1540,19 @@ yt921x_dsa_port_bridge_leave(struct dsa_switch *ds, int port,
+>  		return;
+>  
+>  	mutex_lock(&priv->reg_lock);
+> +
+>  	res = yt921x_bridge_leave(priv, port);
+> +	if (res)
+> +		goto end;
+
+[Severity: Low]
+If yt921x_bridge_leave() fails part-way, the ACL refresh is skipped. But
+yt921x_userport_standalone() may already have tightened isolation in both
+software and hardware before a later write fails:
+
+drivers/net/dsa/motorcomm/chip.c:yt921x_userport_standalone() {
+    ...
+	ctrl = ~dsa_cpu_ports(ds);
+	pp->isolation_mask = ctrl;
+	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+    ...
+	res = yt921x_reg_set_bits(priv, YT921X_PORTn_LEARN(port), mask);
+	if (res)
+		return res;
+    ...
+}
+
+port_bridge_leave() returns void, so DSA and the bridge treat the port as
+gone either way.
+
+Take a non-skip_sw rule whose source is the leaving port and whose
+destination is a former bridge peer. Would that rule keep sw_assisting ==
+false and keep redirecting into a port that isolation now blocks?
+
+yt921x_bridge_flags() has the same pattern. pre_bridge_flags has already
+recalculated isolation_mask, but a failure in yt921x_isolation_commit()
+returns before yt921x_acl_recompute() runs.
+
+yt921x_dsa_port_bridge_join() is similar. It does goto end after
+yt921x_isolation_calc_bridge() has already changed the software masks.
+
+yt921x_acl_recompute() only reads the software isolation_mask. Could it
+still be called on these failure paths, so the rules match the intended
+isolation state?
+
+> +
+> +	res = yt921x_acl_recompute(priv, port);
+> +	if (res) {
+> +		dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
+> +			port, res);
+> +		res = 0;
 > +	}
 > +
->  	if ((flags.mask & BR_HAIRPIN_MODE) || (flags.mask & BR_ISOLATED)) {
->  		struct dsa_port *dp = dsa_to_port(ds, port);
->  		struct net_device *bdev;
+> +end:
+>  	mutex_unlock(&priv->reg_lock);
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index 9a19ee7d4358a..210f7af3a206a 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+
+[ ... ]
+
+> +static int
+> +yt921x_acl_recompute_rule(struct yt921x_priv *priv, int port,
+> +			  unsigned int entid)
+> +{
+
+[ ... ]
+
+> +	assisting = false;
+> +	for_each_set_bit(o, &srcs, YT921X_PORT_NUM)
+> +		if (dsts & priv->ports[o].isolation_mask) {
+> +			assisting = true;
+> +			break;
+> +		}
+> +
+> +	if (aclrule->sw_assisting != assisting) {
+> +		aclrule->sw_assisting = assisting;
+> +		res = yt921x_acl_commit(priv, entid, aclrule->mask);
+> +		if (res)
+> +			return res;
+> +	}
 
 [Severity: Medium]
-Can these new per-port checks leave driver state half updated when the
-bridge port is an offloaded LAG?
+What happens if yt921x_acl_commit() fails here? sw_assisting has already
+been updated, but the hardware ACT entry has not.
 
-Right after these checks, the prepare phase already changes driver state:
+Wouldn't every later recompute then see sw_assisting == assisting and skip
+the commit? The hardware would stay out of sync until the rule is deleted
+or the isolation state flips twice.
 
-    if (flags.mask & BR_HAIRPIN_MODE)
-        pp->hairpin = flags.val & BR_HAIRPIN_MODE;
-    if (flags.mask & BR_ISOLATED)
-        pp->isolated = flags.val & BR_ISOLATED;
-    ...
-    yt921x_isolation_calc_bridge(priv, ports_mask);
+In the REDIR to TRAP direction, the rule would keep redirecting into a port
+that is now isolated, so its frames are dropped.
 
-Take bond0 with lowers swpA and swpB on this switch. The bridge sends one
-PRE_BRIDGE_FLAGS notification, and switchdev calls the driver once per
-lower:
+Two other things make this harder to recover from. The walk in
+yt921x_acl_recompute() stops at the first failing rule:
 
-br_setport()
-  br_switchdev_set_port_flag()
-    __switchdev_handle_port_attr_set()   /* loops over lowers */
-      dsa_user_port_attr_set()
-        dsa_port_pre_bridge_flags()
-          yt921x_dsa_port_pre_bridge_flags()
+> +			res = yt921x_acl_recompute_rule(priv, port, entid);
+> +			if (res)
+> +				return res;
 
-__switchdev_handle_port_attr_set() returns on the first hard error. It does
-not undo the lowers that already succeeded.
+so the remaining redirect rules for this port are never refreshed. Also,
+yt921x_bridge_flags(), yt921x_dsa_port_bridge_leave() and
+yt921x_dsa_port_bridge_join() all log the error, set res = 0 and carry on,
+so nothing retries.
 
-Suppose swpA has no conflicting rules. Its call passes, sets pp->hairpin or
-pp->isolated, and rewrites isolation_mask for every bridge member through
-yt921x_isolation_calc_bridge().
+Could sw_assisting be set only after the commit succeeds, or be restored on
+failure? And could yt921x_acl_recompute() keep going through the remaining
+rules and return the first error at the end?
 
-Then suppose swpB fails one of the new acl_dst_cnts[] checks. br_setport()
-returns the error, the bridge keeps its old flags, and the deferred
-PORT_BRIDGE_FLAGS is never sent.
-
-Nothing appears to roll back swpA's hairpin/isolated state or the cached
-isolation_mask values. The next yt921x_isolation_commit() would write those
-stale masks to hardware. That happens on a later successful hairpin or
-isolated change, or on a bridge_join. Frames would then be dropped even
-though the bridge configuration allows them.
-
-The stale masks are also used by the tc parse path and by
-yt921x_acl_recompute_rule(). The isolation check above also reads the stale
-priv->ports[i].isolated, so isolation changes on other ports could be
-rejected wrongly.
-
-Retrying the same flag change would not fix it. The bridge sees no change in
-its flags, so it never calls the driver.
-
-Before this patch, the only failure in this function was the unsupported-flag
-mask check. That check gives the same result for every lower, so it failed
-on the first lower before any state changed.
-
-The later patch in this series, "net: dsa: motorcomm: Recompute redirect
-rules on bridge changes", does not touch pre_bridge_flags. Does this problem
-still exist at the end of the series?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201081459.2104904-1-mmyangfl%40gmail.com
