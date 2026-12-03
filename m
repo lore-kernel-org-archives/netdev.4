@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282799;
-	b=l4VWcHpl+B7kep4mhSMw4nWrbCUpMIpz2tTKmTyOuiDRg8PwbwRJzBImtA+I2bSQdhGq
-	 giIrSxmla0Lo07WDBtaCQdPgXl4BcP2gf0fHxvHxpeyCHiMZRVx7YM9DA3MLPfl87u8Zq
-	 RU23f6dJrcT6iWs48L9bmHR3SzgFT0pWZAfohcV1x+mQ5dcepNx7N5+6zXT9tnksCUtmY
-	 0yPFspruyDsorPfaIt7V0Rz5Fwv2x7+xgKe8OKD5P9Dn0bEKAD38J2L+tG2GT05FFYnZ8
-	 ZP83804XZXt4jEbX3nbRUFqcc/Tf/pHWwCOSzgdv6VShBFt9F+3nX4134/MpU0dMwhg==
+	t=1796282888;
+	b=mg+EkHVXRFbYKQliXxrWY0EJ5NKrrMhVeAP//JzMmEYooen7P0VeXHX3VdTom1r0UmPg
+	 QfOLRo9b5I+ioSHZfI7Q3kbJBv6BmlVKb0gbC02zvFU8IGGH281VVjdRaSw8zbWcHj9py
+	 DNf18LQrMkzVYYX6l5UOE4s72ddPuQFIdG/yPWce6Xp64F3cnpz5xRndfLh+rFo9bZGNd
+	 rUw3kJcZ/5DLArkwRHNLN7jCgmVF1ACUxtn3nL7EkTFinR/lsmKK5W+UJaw6gNxUB3NSF
+	 NK+gZ8OXxBuyBRIyOqvmwKPU54m8zxDSmzFts9jNvE8l1fS+o7i+M1x8AwXX0/ouMEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282799;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YtpdX64ycwoMhSKNFwoO32a81+/vcW699d67wrJ+Bvc=;
-	b=PWDy96yo2nBhELQW0qPxbyX3TMerwCjbI5psAi/VD/yAfoXDLCqMg1cQ4NTrMun5o9c3
-	 WPC+/OpxodFPusjI6HVgH5rDNH33dbx+n8fHRzM4DaKyXPcTTD0kLf0cClukVVqtpQWtg
-	 f4K0rNa6gAgJWyLBCueaFO93mT2ZfsVzvS5kYtwNhfFCM/GLWtk2QDHWxA05XPsPpTBfO
-	 TDc+3atACpVVWw0mSfxiqd4PgoZ1YhNwRJbIrdjNR5AKS+8+rn+xaznXElurd7F1o9Wyl
-	 rR3zOhWnOcc8ndmhp0zHpB0m+AseYHcKJZsX8e2F5lkpwzderFwd5vSMcW81Fz3Iaxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282888;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bFymkuuerjPp9dD9+OXYdWjgAeSBrpUlDnfjC10CMEo=;
+	b=h3OidsrIMtGTx4vm+5ZL2MAqA7wxAkrdAiHFjEyiQ/Av+2/m34Ff3S8N67ID/ro7H4WW
+	 ZSGzguuUi3uLurMiig6/3+JM/X+QGs99xCyGk6VHnKp3/K1w6JsfnPW1MmxUKOIYRch6j
+	 pcdsFZGcyv9vRfwr2NW50fnvpyy3g64btfYBe1cR8mIbaWcCRV3C56f+z1Rvu36EfK4z+
+	 oY6l3VQQ1Nnwb7bdfnBD9+OJgpLBGz9MqoQlzMRnkT8ToFTBEOM12miCfddGEewNtKUxd
+	 ofxX/Jlf7hqzKiQLIa5VM/753CS1i8xSD8RVolBkJcFIJqwcfAXjtjxGFQ0HAvPdA/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PgtJpmzP;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFv6gRW4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEED606A322;
-	Thu,  3 Dec 2026 07:26:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EEED606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF77606A32C;
+	Thu,  3 Dec 2026 07:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PgtJpmzP
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=YtpdX64ycwoMhSKNFwoO32a81+/vcW699d67wrJ+Bvc=;
-	b=PgtJpmzPHwPyzd0txjFOZZUVfiw9rU+K7ztlAYi3KBxmFvvoGWXdFMOpzRVseEuANi8e3L1eu
-	xLlHIB0bCcWKeB0KRtd18yfRv+cThfOy08Z7Mx1bHUNBwSCHg+0TtUpJsCiOQ0tTOcgHM29JkB7
-	I4qlNtxXs7v9MQQx19k80W0=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jg5lC0vy2zmV6c;
-	Thu,  3 Dec 2026 15:25:59 +0800 (CST)
-Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id CA7FA40563;
-	Thu,  3 Dec 2026 15:26:27 +0800 (CST)
-Received: from [10.67.121.233] (10.67.121.233) by
- kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Thu, 3 Dec 2026 15:26:26 +0800
-Message-ID: <2aa791fd-ceaa-4c66-bfe3-8f240b2501df@huawei.com>
-Date: Thu, 3 Dec 2026 15:26:26 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFv6gRW4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B721F00893;
+	Thu,  3 Dec 2026 07:28:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796282888;
+	bh=bFymkuuerjPp9dD9+OXYdWjgAeSBrpUlDnfjC10CMEo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fFv6gRW4Kj4mdF/NbwfajOUsnEdbyLucjdJCNgj+9x/9LPK/rfq/I4DmbQD3nPrax
+	 huu9agq6nNh/H3+CIWtBHPw8SNAfbckeme7RAmta9/So9KxNSb/ypJByvSFQIPcaSV
+	 11xAS8OTD+ubQ2li6spp73omiipLJlv+49JXnLg927FdfWijMFxkFnKzmNd457l3si
+	 Yy3e7G/bG4oI4AY7Ji5TVp+7h2whKUHI9GV4siXm5AAyC8tL2rKmW8LD2ir8BFl5FW
+	 LvpUiZR+cf3ksfPqTaYDNowkycrhMLi1u5zJ225xwGJE1Ip2tx1YefGrRHSLyZhIw7
+	 PufmhM69xHFrg==
+Subject: Re: [PATCH net-next v3 1/4] net: stmmac: dwmac-sun8i: deliver RX
+ checksum errors to the stack
+From: netdev-bot+sashiko@kernel.org
+To: james.hilliard1@gmail.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+ clabbe.montjoie@gmail.com, kuba@kernel.org, o.rempel@pengutronix.de,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Date: Thu, 03 Dec 2026 07:28:06 +0000
+Message-ID: <179628288695.3146.18296897628799263771@kernel.org>
+In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-1-01aa6280e6ae@gmail.com>
+References: <20261201-submit-sun8i-rxall-v1-v3-1-01aa6280e6ae@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,183 +66,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <shaojijie@huawei.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
-	<linux@armlinux.org.uk>, Runyu Xiao <runyu.xiao@seu.edu.cn>, David Yang
-	<mmyangfl@gmail.com>, Herbert Valerio Riedel <hvr@gnu.org>, Danny Kukawka
-	<danny.kukawka@bisect.de>, Mugunthan V N <mugunthanvnm@ti.com>, Sebastian
- Hesselbarth <sebastian.hesselbarth@gmail.com>, open list
-	<linux-kernel@vger.kernel.org>, Manuel Lauss <manuel.lauss@gmail.com>
-Subject: Re: [PATCH net v5 05/10] net: au1000: serialize TX completion with
- packet submission
-To: Florian Fainelli <f.fainelli@gmail.com>, <netdev@vger.kernel.org>
-References: <20261202224957.3043478-1-f.fainelli@gmail.com>
- <20261202224957.3043478-6-f.fainelli@gmail.com>
-From: Jijie Shao <shaojijie@huawei.com>
-In-Reply-To: <20261202224957.3043478-6-f.fainelli@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemo500018.china.huawei.com (7.202.195.199)
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-on 2026/12/3 6:49, Florian Fainelli wrote:
-> TX completion runs in hard IRQ context while ndo_start_xmit updates the
-> same descriptors and ring state without locking. An interrupt between
-> netif_stop_queue() and setting tx_full can miss the wakeup and leave the
-> queue stopped until the watchdog runs. Use the existing IRQ-safe device
-> lock in both paths to serialize reclamation and queue state changes.
-> Keep the packet copy and padding outside this lock so uncached DMA
-> buffer writes do not extend the IRQ-disabled critical section.
->
-> When submission reclaims a completed descriptor at tx_head, advance
-> tx_tail and clear TX_T_DONE before dropping the lock so the interrupt
-> handler cannot reclaim it twice. The TX queue lock reserves the idle
-> descriptor while its buffer is filled; completion stops at a descriptor
-> without TX_T_DONE and never accesses its payload. Reacquire the device
-> lock to publish the length, DMA ownership and tx_head together. Consume
-> the copied skb after releasing the lock with dev_consume_skb_any(),
-> which also handles netpoll entry with hardware interrupts disabled.
->
-> Sashiko AI review identified the IRQ-off copy window; OpenAI Codex
-> assisted the lock-scope change and validation. An extracted-function
-> harness exercised 432 ring, copy, padding, IRQ-state and completion
-> interleavings under ASan/UBSan, plus busy and oversized-packet paths.
-> The baseline failed the unlocked-copy assertion, and omitting the
-> TX_T_DONE clear reproduced double reclamation in the harness.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-> Reviewed-by: Simon Horman <horms@kernel.org>
-> ---
->   drivers/net/ethernet/amd/au1000_eth.c | 22 ++++++++++++++++++----
->   1 file changed, 18 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-> index 1935b1d4b173..60631f0dce18 100644
-> --- a/drivers/net/ethernet/amd/au1000_eth.c
-> +++ b/drivers/net/ethernet/amd/au1000_eth.c
-> @@ -872,7 +872,9 @@ static void au1000_tx_ack(struct net_device *dev)
->   {
->   	struct au1000_private *aup = netdev_priv(dev);
->   	struct tx_dma *ptxd;
-> +	unsigned long flags;
->   
-> +	spin_lock_irqsave(&aup->lock, flags);
->   	ptxd = aup->tx_dma_ring[aup->tx_tail];
->   
->   	while (ptxd->buff_stat & TX_T_DONE) {
-> @@ -889,6 +891,8 @@ static void au1000_tx_ack(struct net_device *dev)
->   			netif_wake_queue(dev);
->   		}
->   	}
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Undocumented stable-backport prerequisite.
+- [Medium] The new sun8i_dwmac_rx_status()
+  (drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c) assumes the…
+
+--
+
+net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+
+This patch sets the sun8i EMAC error-forwarding bit, so frames with bad IP
+or transport checksums now reach the stack. It also adds a sun8i-specific
+RX status decoder that both stmmac_rx() and stmmac_rx_zc() use. The
+hardware checksum checker now stays enabled whenever the receiver is on,
+and checksum failures and unchecked frames are returned as csum_none.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 613199da57c1b..a7e4fca50141f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+
+[ ... ]
+
+> @@ -652,6 +653,9 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
+>  
+>  	v = (8 << EMAC_BURSTLEN_SHIFT); /* burst len */
+>  	writel(v, ioaddr + EMAC_BASIC_CTL1);
 > +
-> +	spin_unlock_irqrestore(&aup->lock, flags);
->   }
->   
->   /*
-> @@ -972,21 +976,27 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
->   	u32 buff_stat;
->   	struct db_dest *pDB;
->   	int i;
-> +	unsigned long flags;
->   
->   	netif_dbg(aup, tx_queued, dev, "tx: aup %x len=%d, data=%p, head %d\n",
->   				(unsigned)aup, skb->len,
->   				skb->data, aup->tx_head);
->   
-> +	spin_lock_irqsave(&aup->lock, flags);
->   	ptxd = aup->tx_dma_ring[aup->tx_head];
->   	buff_stat = ptxd->buff_stat;
->   	if (buff_stat & TX_DMA_ENABLE) {
->   		/* We've wrapped around and the transmitter is still busy */
->   		netif_stop_queue(dev);
->   		aup->tx_full = 1;
-> +		spin_unlock_irqrestore(&aup->lock, flags);
->   		return NETDEV_TX_BUSY;
->   	} else if (buff_stat & TX_T_DONE) {
->   		au1000_update_tx_stats(dev, ptxd->status);
-> +		ptxd->buff_stat = buff_stat & ~TX_T_DONE;
->   		ptxd->len = 0;
-> +		wmb(); /* drain writebuffer */
-> +		aup->tx_tail = (aup->tx_tail + 1) & (NUM_TX_DMA - 1);
->   	}
->   
->   	if (aup->tx_full) {
-> @@ -995,22 +1005,26 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
->   	}
->   
->   	pDB = aup->tx_db_inuse[aup->tx_head];
-> +	/* The TX queue lock reserves this idle descriptor until submission. */
-> +	spin_unlock_irqrestore(&aup->lock, flags);
-> +
->   	skb_copy_from_linear_data(skb, (void *)pDB->vaddr, skb->len);
->   	if (skb->len < ETH_ZLEN) {
->   		for (i = skb->len; i < ETH_ZLEN; i++)
->   			((char *)pDB->vaddr)[i] = 0;
+> +	/* Forward checksum failures to software before starting RX. */
+> +	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
+>  }
+
+[Severity: Medium]
+With EMAC_RX_ERR_FRM set, the MAC now passes frames with bad IP/TCP/UDP
+checksums up instead of dropping them. This patch never sets
+skb->ip_summed itself. These frames only end up as CHECKSUM_NONE because
+the common RX paths check csum_none:
+
+stmmac_rx():
+		if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
+		    (status & csum_none))
+			skb_checksum_none_assert(skb);
+		else
+			skb->ip_summed = CHECKSUM_UNNECESSARY;
+
+In stmmac_rx(), the csum_none test came from ee0aace5f844 ("net: stmmac:
+Correctly handle Rx checksum offload errors"), which has no Fixes: or
+Cc: stable tag. In stmmac_dispatch_skb_zc(), it came from fcfc52fcf89a
+("net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path").
+
+This patch carries Fixes: 9f93ac8d4085, so stable may pick it up for every
+tree back to the original dwmac-sun8i addition. In a tree without
+ee0aace5f844, stmmac_rx() marks a frame CHECKSUM_UNNECESSARY whenever coe
+is set and the ethertype is IP. sun8i uses STMMAC_RX_COE_TYPE2, and RXCSUM
+is on by default.
+
+In such a tree, would a backport cause frames with corrupted TCP/UDP
+payloads to be accepted by the stack as already verified?
+
+The v3 notes say:
+
+  - Document the checksum-status requirements for stable backports.
+
+However, the commit message does not mention any prerequisite, and the
+notes below the --- line are dropped when the patch is applied. Could the
+dependencies on ee0aace5f844 and fcfc52fcf89a be recorded in the commit
+message, for example as prerequisite annotations on Cc: stable lines?
+
+[ ... ]
+
+> @@ -1081,6 +1078,83 @@ static const struct stmmac_ops sun8i_dwmac_ops = {
+>  	.set_mac_loopback = sun8i_dwmac_set_mac_loopback,
+>  };
+>  
+
+[ ... ]
+
+> +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *p)
+> +{
+> +	const u32 csum_mask = RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM_ERR;
+> +	const u32 dma_errors = RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR;
+> +	const u32 wire_errors = RDES0_CRC_ERROR | RDES0_MII_ERROR |
+> +				RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION |
+> +				RDES0_LENGTH_ERROR;
+
+[ ... ]
+
+> +	if (unlikely(status & (RDES0_ERROR_SUMMARY | wire_errors | dma_errors))) {
+> +		sun8i_dwmac_rx_error_stats(x, status);
+> +		if (status & dma_errors)
+> +			return discard_frame;
+> +		/* An unexplained error summary is not a checksum verdict. */
+> +		if (!(status & wire_errors) &&
+> +		    (!(status & RDES0_FRAME_TYPE) || !(status & csum_mask)))
+> +			return discard_frame;
 > +	}
->   
-> -		ptxd->len = ETH_ZLEN;
-> -	} else
-> -		ptxd->len = skb->len;
-> +	spin_lock_irqsave(&aup->lock, flags);
-> +	ptxd->len = max_t(unsigned int, skb->len, ETH_ZLEN);
->   
->   	ps->tx_packets++;
->   	ps->tx_bytes += ptxd->len;
->   
->   	ptxd->buff_stat = lower_32_bits(pDB->dma_addr) | TX_DMA_ENABLE;
->   	wmb(); /* drain writebuffer */
-> -	dev_kfree_skb(skb);
->   	aup->tx_head = (aup->tx_head + 1) & (NUM_TX_DMA - 1);
-> +	spin_unlock_irqrestore(&aup->lock, flags);
-> +	dev_consume_skb_any(skb);
->   	return NETDEV_TX_OK;
->   }
 
-Hi Florian,
+[ ... ]
 
-The lock is correct for the current code — it closes the missed-wakeup
-window. One structural point, not a blocker.
+> +	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
+> +	if (!(status & RDES0_FRAME_TYPE) || (status & (csum_mask | RDES0_DRIBBLING)))
+> +		return csum_none;
+> +
+> +	return good_frame;
+> +}
 
-au1000_tx() is both producer and consumer: the `else if (buff_stat &
-TX_T_DONE)` branch reclaims a descriptor and, with this patch, advances
-tx_tail. au1000_tx_ack() also reclaims from tx_tail. So tx_tail now has
-two writers and both paths RMW the same descriptor fields — that is why
-the lock has to span submission and completion. Before this series
-tx_tail was written only by au1000_tx_ack().
+[Severity: Medium]
+Is it known that the Allwinner EMAC fills RDES0 bits 5, 7 and 0
+(RDES0_FRAME_TYPE, RDES0_IPC_CSUM_ERROR, RDES0_PAYLOAD_CSUM_ERR) using the
+Synopsys Type-2 COE encoding?
 
-A cleaner split keeps au1000_tx() as pure producer and au1000_tx_ack()
-as the only consumer:
+The previous sun8i decoder, ndesc_get_rx_status() in norm_desc.c, never
+read RDES0_FRAME_TYPE. Only enh_desc_coe_rdes0() decodes these three bits,
+and sun8i does not use enhanced descriptors. The probe code only says the
+rx_coe TYPE2 setting was copied from the Allwinner drivers.
 
-   - tx_head written only by au1000_tx()
-   - tx_tail written only by au1000_tx_ack()
+If the hardware does not set bit 5 for checked IPv4/IPv6 frames, every
+frame would return csum_none in sun8i_dwmac_rx_status(). Would that
+silently disable RX checksum offload on all sun8i/H6/H616 boards?
 
-A head descriptor that is not free is either still DMA-owned
-(TX_DMA_ENABLE) or completed but not yet reclaimed (TX_T_DONE); both mean
-"no room", so the inline branch can go away entirely:
+The test in the commit message shows that frames with a bad UDP checksum
+are delivered. It does not show that good frames still get
+CHECKSUM_UNNECESSARY.
 
-	if (buff_stat & (TX_DMA_ENABLE | TX_T_DONE)) {
-		netif_stop_queue(dev);
-		aup->tx_full = 1;
-		return NETDEV_TX_BUSY;
-	}
+Bits 7 and 0 might also mean something else when the error summary is set,
+for example the giant frame or Rx MAC address meanings in the Synopsys
+layout. In that case, could the error summary branch treat non-checksum
+error frames as checksum failures and deliver them? Those frames would
+still get CHECKSUM_NONE and go through the buffer length check.
 
-au1000_tx_ack() already wakes the queue on tx_full, so the reclaimed
-descriptor is what unblocks the producer. This does change wrap-around
-behavior (wait for the completion IRQ instead of reusing an unacked
-descriptor), so it belongs in net-next, not this fixes series.
+Is there a datasheet reference, or a test with good frames, that confirms
+this encoding?
 
-With single-writer indices the stop/wake side could later use
-netif_txq_maybe_stop()/__netif_txq_completed_wake() instead of the lock.
-
-None of this blocks the series.
-
-Thanks,
-Jijie
-
-
->   
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae%40gmail.com
