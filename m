@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313105;
-	b=pDHYYgtU1CtRvhslWk/a9CibImPUpmKEzzhNLf6Ky3dwPX8n6HGDL6WodUjXgZGlUPlz
-	 hG23dVW9yj3wSHcqo72SVkDHu1tFK/MAF4zj40Of5lmKZXzRoazjfp9zNGYj9PEqupXdu
-	 x08+Hv45rWHJmtqNenVlZWm8LgtZMjTbjYsGCKJRCQfGvoFtfBiYFVYHSfDT4GAwftjy0
-	 fzIAbqCcKsMoqqrzoxUei+TB+yLpO4jguERpzWZl8JdAnqlojyhGpqpZyfuh4hEeBkI0m
-	 eHZvKLltL+CS2dBIH5u1leTY2mA4yRXdy8n35HIWfaDtjsHg2bUhH5Tg1siLPwbFdGA==
+	t=1796313107;
+	b=Vr0DTJDlXFU+ZFH/Z/tQfhNfiDroKFqIBrYylHdl7WPRZmC/hX87chAbP8EvjmZg2s/Y
+	 F97fylUecFGruDst9aARcvMQMIBCLdrDCZzb1ANOgZXme6T7WKDK8sPKoKg2OzGfdnIlQ
+	 ArNtk56T0yk0IBe1WcDW/GjRYN/EM1T5xsoOcgkBAEoYFprOU7ZPyNt54fUIHjZoMgO4T
+	 BzyGT4QWaX6WGY3w4wKtRtJVc2I1pR8ok5q+8QbAHoBWLUNguEFD7mf6i7d6VTK10169P
+	 8AXB8WAJs7FseJN8aS2XMGgpVMeF2qJ1U1Bt7+Vty6IdDOsNC6neOyB30mLo5BiEdsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313107;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VjUHhBduMSfQcCdf/lPRBAR83xlG1i1niYzyWTVqPvM=;
-	b=koR/XeKG8nh71GmcCNLtfntKl4yOI1ouJBRkCJlGotR/lvsD5imGomrH5NxDTktZhOQR
-	 DGNOUa8q769wyKfyYnre1enIGwg5UH/IMH39tRLYnZwFg6EEPzx/dQQxI5S80jD5wI/5w
-	 MhBS35keWwBP3tLnXlIV7b0xAyJYoN+Jp4mtpbYkuZRuD6XBh5X1u2mHeX0/QF7bYcZKf
-	 d70VzRh7NEu5CgB6n41+T2Vo5LyuDZwwsgbOkNA1yLJYCyAyijbe7XtzANY/mJD/S4v6X
-	 GAQe4TJxcOjFip6mLJ9cO9j+MeZUmhQYkbo4CDKua109aJTTjKVx41GIEzT1+sjiILw==
+	bh=pZHmjVY1ad8f9kTrbNXSamqpGLxsLr/Rg+Dl3F6PYCA=;
+	b=emvQSi6NApb3K2ti5IoYsaG0L8fUfgDQdxoZJUWt0l1SRMYYHn+LI7s8ykpcmtDm0DJc
+	 n3VXMDF8QmOblOsGkSifDF5G6UJxBEptFuux2hgAPCppb7pDOy5GbmNppFedT2ShWk9dl
+	 gDhlD5Z4U9OtRKS4dhJO3yShUqxig1wsBKk7Yzvh3F4Y6SSyjF3btDXgDTrIEfAn2TQl6
+	 DWFADH3mu627pDxeU/6KjKV015wyw3twxNjzJIqj+m+gg7aQVUvmwziUhibrsgbXuvLJl
+	 78xJdac/hS1YCrA4hTLsLCMmoF8DNBnllepTQQdcmGi/pDC1RjmdIWGEYI4+WUqJZyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvpS0dgL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbgMv3fQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92747606A32D;
-	Thu,  3 Dec 2026 15:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FC9606A339;
+	Thu,  3 Dec 2026 15:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvpS0dgL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780F41F000C1;
-	Thu,  3 Dec 2026 15:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbgMv3fQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29F71F000C1;
+	Thu,  3 Dec 2026 15:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313105;
-	bh=VjUHhBduMSfQcCdf/lPRBAR83xlG1i1niYzyWTVqPvM=;
+	s=k20260515; t=1796313106;
+	bh=pZHmjVY1ad8f9kTrbNXSamqpGLxsLr/Rg+Dl3F6PYCA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TvpS0dgL2giR/0bjHBVpqfBRjvtQNPRt2hGEB9hOxQ1+X63VHA58pMvAx648HEaXq
-	 pdi7NCpq1T1yQpe4u2ci+PwjQ1LqkO0jZVbbDyuOiBr/YLLBwGlNo1XY280F78zkvY
-	 JixNMEMQya3WkiS3lzs7OPQwLOlGit5mvc0JxGXnHs8xuTnz/cdcCFlFgj8ygNJ7Ff
-	 F7OwHWTPkSsUJ1avWfzHQRRAVUh5yMqE5bbbM2d1w3bD6HgZ7/Pi02G1l31KA80c76
-	 8yW60t3zbgjH5siEi80UMauurk5z3Qe2DGUi98PJqxtEE1T6PjfxDqeflKiJ3Ii9Pd
-	 y6NNp+sb+QFLw==
-Subject:
- Re: [PATCH net-next v24 03/14] virtio: Add config_op for admin commands
+	b=GbgMv3fQPC8Qc4cFIZKmiUk+i07R7EwRfio1aMTlAR4t2MnxEF7/qhN8KNM+YZlBo
+	 RvYfqfQhpQckdrK4fH+Y5IDj4GnI0Jw4OU5gmfK+cAHO3RNe2AvFF55ejo/X4JNqUf
+	 TYIMFodNXok1N7+LbwlYR4IpVI3mAtjh0/xrXuOJpVwVAH6TKvYUvNA/ZqCkps3jqY
+	 zVB4f23oUUInyMlOXwQDsrTsBc5LgMJ+7bZL3z3CCqXB2Fb9eASeMZk79UyFMvrdoQ
+	 xwQYIyYQSAtO7n5VOOUy8iIY46OIcjFYXhiXlo7eJuHF5fQDrkaueXn5QXfNSyhOrE
+	 I7AcX6P1e68hg==
+Subject: Re: [PATCH net-next v24 04/14] virtio: Expose generic device
+ capability operations
 From: netdev-bot+sashiko@kernel.org
 To: shshitrit@nvidia.com
 Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
@@ -49,10 +49,10 @@ Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
  yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
  jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  edumazet@google.com, danielj@nvidia.com
-Date: Thu, 03 Dec 2026 15:51:44 +0000
-Message-ID: <179631310407.3146.4258156462913026029@kernel.org>
-In-Reply-To: <20261202150502.3350030-4-shshitrit@nvidia.com>
-References: <20261202150502.3350030-4-shshitrit@nvidia.com>
+Date: Thu, 03 Dec 2026 15:51:45 +0000
+Message-ID: <179631310544.3146.5070956396036675511@kernel.org>
+In-Reply-To: <20261202150502.3350030-5-shshitrit@nvidia.com>
+References: <20261202150502.3350030-5-shshitrit@nvidia.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,252 +77,217 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says the new op 'will allow device drivers
-  to issue administration commands'.
-- [Low] virtqueue_exec_admin_cmd() returns cmd->ret after
-  wait_for_completion() (drivers/virtio/virtio_pci_modern.c:125-127),…
-- [Low] The new kerneldoc says admin_cmd_exec 'Must only be called after
-  find_vqs() and before del_vqs()'.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  exposes it to every virtio driver and documents a contract it breaks.
-- [High] This problem wasn't introduced by this patch, but the new
-  kerneldoc misdescribes it and the series' new callers make it a…
+- [Medium] This patch exports new admin helpers for every virtio driver:
+  virtio_admin_cap_id_list_query(), virtio_admin_cap_get() and…
+- [Low] virtio_cap_in_list() in include/linux/virtio_admin.h is a plain
+  'static inline' function.
+- [Low] In include/uapi/linux/virtio_pci.h the patch deletes the exported
+  UAPI macro MAX_CAP_ID ('#define MAX_CAP_ID…
+- [Low] The kernel-doc for virtio_admin_cap_set() in
+  include/linux/virtio_admin.h (line 73) says '@caps: Pointer to…
 
 --
 
-virtio: Add config_op for admin commands
+virtio: Expose generic device capability operations
 
-This commit adds an optional admin_cmd_exec() callback to struct
-virtio_config_ops, with kerneldoc describing its contract. It wires the
-callback to vp_modern_admin_cmd_exec() in both virtio-pci modern config ops
-tables, so that virtio device drivers can issue admin VQ commands.
+This commit adds generic helpers for virtio admin capability commands:
+virtio_admin_cap_id_list_query(), virtio_admin_cap_get() and
+virtio_admin_cap_set(). It also adds a virtio_cap_in_list() helper. The
+UAPI struct virtio_admin_cmd_query_cap_id_result grows so that it covers
+capability IDs up to VIRTIO_ADMIN_MAX_CAP.
 
-> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-> index d5ab2c11d0842..ceb386ab3a214 100644
-> --- a/drivers/virtio/virtio_pci_modern.c
-> +++ b/drivers/virtio/virtio_pci_modern.c
-> @@ -1254,6 +1254,7 @@ static const struct virtio_config_ops virtio_pci_config_nodev_ops = {
->  	.get_shm_region  = vp_get_shm_region,
->  	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
->  	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
-> +	.admin_cmd_exec = vp_modern_admin_cmd_exec,
->  };
+> diff --git a/drivers/virtio/virtio_admin_commands.c b/drivers/virtio/virtio_admin_commands.c
+> new file mode 100644
+> index 0000000000000..d4bf8c48e1d91
+> --- /dev/null
+> +++ b/drivers/virtio/virtio_admin_commands.c
+
+[ ... ]
+
+> +int virtio_admin_cap_id_list_query(struct virtio_device *vdev,
+> +				   struct virtio_admin_cmd_query_cap_id_result *data)
+> +{
+> +	struct virtio_admin_cmd cmd = {};
+> +	struct scatterlist result_sg;
+> +
+> +	if (!vdev->config->admin_cmd_exec)
+> +		return -EOPNOTSUPP;
+> +
+> +	sg_init_one(&result_sg, data, sizeof(*data));
+> +	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_CAP_ID_LIST_QUERY);
+> +	cmd.group_type = cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
 
 [Severity: Medium]
-The commit message says:
+How does this SELF-group command get past the opcode check on virtio-pci?
 
-  This will allow device drivers to issue administration commands.
+virtio_admin_cap_get() and virtio_admin_cap_set() have the same pattern
+with DEVICE_CAP_GET and DRIVER_CAP_SET.
 
-Does the transport behind this op match that description?
-virtqueue_exec_admin_cmd() rejects every opcode other than LIST_QUERY and
-LIST_USE that is missing from supported_cmds:
+On virtio-pci, virtqueue_exec_admin_cmd() checks every opcode except
+LIST_QUERY and LIST_USE against a single bitmap. It does not look at
+cmd->group_type:
 
+drivers/virtio/virtio_pci_modern.c:virtqueue_exec_admin_cmd() {
+    ...
 	if (opcode != VIRTIO_ADMIN_CMD_LIST_QUERY &&
 	    opcode != VIRTIO_ADMIN_CMD_LIST_USE &&
 	    !((1ULL << opcode) & admin_vq->supported_cmds))
 		return -EOPNOTSUPP;
+    ...
+}
 
-Only virtio_pci_admin_cmd_list_init() writes supported_cmds. It queries and
-enables commands for the SR-IOV group only, and masks the result with the
-transport-private VIRTIO_ADMIN_CMD_BITMAP:
+The only place that fills supported_cmds is virtio_pci_admin_cmd_list_init(),
+called from vp_modern_avq_activate() at DRIVER_OK. It negotiates only the
+SRIOV group:
 
+drivers/virtio/virtio_pci_modern.c:virtio_pci_admin_cmd_list_init() {
+    ...
+	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_LIST_QUERY);
 	cmd.group_type = cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SRIOV);
-	...
-	*data &= cpu_to_le64(VIRTIO_ADMIN_CMD_BITMAP);
-	...
+    ...
 	vp_dev->admin_vq.supported_cmds = le64_to_cpu(*data);
+    ...
+}
 
-Later in the series, the virtio_net flow-filter user sends all of its
-commands with VIRTIO_ADMIN_GROUP_TYPE_SELF. That covers
-virtio_admin_cap_get(), virtio_admin_cap_set(), virtio_admin_obj_create()
-and virtio_admin_obj_destroy(). The SELF group is never queried, and never
-enabled with LIST_USE.
+Take a device with an admin VQ that is not an SR-IOV group owner, such as
+a VF or a standalone virtio-net device. LIST_QUERY for the SRIOV group
+would fail or come back empty there, so supported_cmds stays 0. Would all
+three new helpers then return -EOPNOTSUPP, even when the device supports
+these commands for the SELF group?
 
-Take a device that has an admin VQ but no SR-IOV group, such as a VF or a
-non-SR-IOV device assigned to a guest. If the SRIOV LIST_QUERY fails or
-returns an empty list, supported_cmds stays 0. Wouldn't every SELF-group
-command then fail with -EOPNOTSUPP?
+The later virtio_net patch, "virtio_net: Query and set flow filter caps",
+has virtnet_ff_init() treat -EOPNOTSUPP as "not supported". So flow
+filtering would be silently disabled on those devices.
 
-One example is virtnet_ff_init()->virtio_admin_cap_id_list_query().
-virtio_net treats -EOPNOTSUPP as "not supported" and drops the feature
-without any message.
+On a PF, these SELF-group commands are sent without ever being declared
+via LIST_USE for the SELF group. Is it intended to rely on the device
+accepting that?
 
-The op is also installed unconditionally, so a non-NULL admin_cmd_exec
-doesn't mean admin commands work. vp_modern_admin_cmd_exec() returns
--EOPNOTSUPP when VIRTIO_F_ADMIN_VQ isn't negotiated.
+No later patch in the series appears to change this negotiation. Should
+LIST_QUERY and LIST_USE also be done for VIRTIO_ADMIN_GROUP_TYPE_SELF,
+with the check in virtqueue_exec_admin_cmd() taking group_type into
+account?
 
-Neither the commit message nor the new kerneldoc mentions this gating or
-the -EOPNOTSUPP return. Could both be documented?
+> +	cmd.result_sg = &result_sg;
+> +
+> +	return vdev->config->admin_cmd_exec(vdev, &cmd);
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_admin_cap_id_list_query);
+
+[ ... ]
+
+> diff --git a/include/linux/virtio_admin.h b/include/linux/virtio_admin.h
+> new file mode 100644
+> index 0000000000000..43ea2dbd48b7e
+> --- /dev/null
+> +++ b/include/linux/virtio_admin.h
 
 [ ... ]
 
-> diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
-> index 69f84ea85d71a..c816bb6ddb474 100644
-> --- a/include/linux/virtio_config.h
-> +++ b/include/linux/virtio_config.h
-> @@ -108,6 +108,14 @@ struct virtqueue_info {
->   *	Returns 0 on success or error status
->   *	If disable_vq_and_reset is set, then enable_vq_after_reset must also be
->   *	set.
-> + * @admin_cmd_exec: Execute an admin VQ command (optional).
-> + *	vdev: the virtio_device
-> + *	cmd: the command to execute
-> + *	Returns 0 on success or error status
+> +static inline bool virtio_cap_in_list(
+> +	const struct virtio_admin_cmd_query_cap_id_result *cap_list, u16 cap)
+> +{
+> +	BUILD_BUG_ON(cap > VIRTIO_ADMIN_MAX_CAP);
 
 [Severity: Low]
-Is a return of 0 on success actually guaranteed? virtqueue_exec_admin_cmd()
-initializes cmd->completion itself, but it returns cmd->ret, and nothing
-writes that field on the success path:
+Can this BUILD_BUG_ON() break the build when virtio_cap_in_list() is not
+inlined?
 
-	init_completion(&cmd->completion);
-	...
-	wait_for_completion(&cmd->completion);
+cap is a runtime u16 parameter. In the kernel, a plain inline is not
+__always_inline:
 
-	return cmd->ret;
+include/linux/compiler_types.h:
+#define inline inline __gnu_inline __inline_maybe_unused notrace
 
-vp_modern_avq_work() only sets result_sg_size and calls complete(). The only
-writer of cmd->ret is vp_modern_avq_cleanup(), which sets it to -EIO.
+If the compiler emits an out-of-line copy, for example with
+CONFIG_CC_OPTIMIZE_FOR_SIZE or with instrumentation, cap can be anything
+from 0 to 0xffff there. The __compiletime_assert() error call would then
+survive, and the build would fail with "BUILD_BUG_ON failed: cap >
+VIRTIO_ADMIN_MAX_CAP".
 
-Suppose a caller kmalloc()s or stack-allocates cmd without zeroing it. A
-successful command would then be reported as a random error.
-vp_modern_admin_cmd_exec() would also take the err_cmd_exec path and log
-"Failed to execute command on admin vq".
+Any caller that passes a cap ID that is not a compile-time constant would
+also fail to build. With no runtime bounds check, the helper cannot be
+used for runtime IDs at all.
 
-All current callers use struct virtio_admin_cmd cmd = {}, including the
-in-series virtio_admin_commands.c helpers, so none is affected today.
+The callers in virtnet_ff_init() pass constants, so normal -O2 builds work
+today. Would __always_inline, or a runtime range check, be more robust
+here?
 
-Should virtqueue_exec_admin_cmd() set cmd->ret = 0 next to
-init_completion(), or should the kerneldoc require a zeroed cmd?
-
-> + *	May sleep, so process context only. Blocks until the device completes
-> + *	the command, or until del_vqs() fails it with -EIO. Returns -EIO if
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the patch exposes it to every
-virtio driver and documents a contract that the kick failure path doesn't
-follow.
-
-In virtqueue_exec_admin_cmd(), once virtqueue_add_sgs() succeeds, cmd and the
-hdr, status, data and result buffers are on the ring. If virtqueue_kick()
-then fails, the function returns without detaching that buffer:
-
-	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
-	...
-	if (!virtqueue_kick(vq))
-		goto unlock_err;
-	...
-unlock_err:
-	mutex_unlock(&admin_vq->lock);
-	return -EIO;
-
-virtqueue_kick() fails when vq->broken is set. One way that happens is
-virtio_pci_remove() calling virtio_break_device() on surprise removal.
-
-After the failure, vp_modern_admin_cmd_exec() frees va_hdr and va_status.
-The caller's stack-allocated struct virtio_admin_cmd also goes out of scope,
-for example in virtio_admin_obj_create().
-
-vp_modern_avq_work() can't reap the token, because virtqueue_get_buf()
-returns NULL on a broken vq. virtqueue_detach_unused_buf_split() doesn't
-check broken, though, so del_vqs()->vp_modern_avq_cleanup() later runs:
-
-	while ((cmd = virtqueue_detach_unused_buf(vq))) {
-		cmd->ret = -EIO;
-		complete(&cmd->completion);
-	}
-
-Can this write into a dead stack frame? complete() would also take a
-spinlock and walk a wait list in that stale memory.
-
-The final series has a concrete trigger. An ethtool -N or -U request goes
-through virtio_admin_obj_create() or virtio_admin_obj_destroy() under rtnl.
-If the device is surprise-removed while that request is between add_sgs and
-kick, this path follows:
-
-virtio_pci_remove()
-  virtio_break_device()
-  unregister_virtio_device()
-    virtnet_remove()
-      remove_vq_common()
-        del_vqs()
-          vp_modern_avq_cleanup()
-
-This behaviour dates back to commit 4c3b54af907e ("virtio_pci_modern: use
-completion instead of busy loop to wait on admin cmd result").
-
-> + *	the admin VQ is broken. Must only be called after find_vqs() and
-
-[Severity: High]
-This is a pre-existing issue, but does "Returns -EIO if the admin VQ is
-broken" hold for commands that are already in flight?
-
-virtqueue_exec_admin_cmd() checks virtqueue_is_broken() only before it
-submits the command. After that it waits uninterruptibly with no timeout:
-
-again:
-	if (virtqueue_is_broken(vq))
-		return -EIO;
-	...
-	wait_for_completion(&cmd->completion);
-
-virtio_break_device() only sets vq->broken and doesn't complete outstanding
-admin commands. The only wakeup is vp_modern_avq_cleanup() during del_vqs().
-
-That seems to conflict with this comment in virtio_pci_remove():
-
-	 * Device is marked broken on surprise removal so that virtio upper
-	 * layers can abort any ongoing operation.
-
-For comparison, the virtio_net control VQ wait polls virtqueue_is_broken().
-
-In the final series, virtio_net issues admin commands under rtnl_lock: from
-ethtool set_rxnfc, and from virtnet_ff_init() in probe and restore. If the
-device stops completing a command, the caller blocks forever while holding
-rtnl. That can happen on surprise removal, or with a hung device or
-firmware. On surprise removal:
-
-virtio_pci_remove()
-  virtio_break_device()      <- no wakeup for the waiter
-  unregister_virtio_device()
-    virtnet_remove()
-      unregister_netdev()    <- needs rtnl, held by the waiter
-      ...
-      remove_vq_common()     <- del_vqs(), never reached
-
-Can this deadlock the removal path along with every other rtnl user? The
-untimed wait also dates back to commit 4c3b54af907e.
-
-> + *	before del_vqs(), as the admin VQ does not exist otherwise.
-
-[Severity: Low]
-Is the find_vqs() to del_vqs() window the right precondition to document?
-The comment above virtio_device_ready() says:
-
- * Driver must call this to use vqs in the probe function.
-
-The transport also fills in supported_cmds only at DRIVER_OK:
-
-vp_set_status()
-  vp_modern_avq_activate()
-    virtio_pci_admin_cmd_list_init()
-
-Suppose a driver follows this doc and calls the op in probe, between
-find_vqs() and virtio_device_ready(). On first probe supported_cmds is still
-0, so commands the device supports would fail with -EOPNOTSUPP.
-
-supported_cmds is never cleared on reset or del_vqs(), so on restore it
-still holds the value from before suspend. A command could then pass the
-gate and be kicked before DRIVER_OK. The device isn't required to process
-it, so could the restore thread block forever in wait_for_completion()
-before it gets to set DRIVER_OK?
-
-The in-series virtio_net callers run virtnet_ff_init() only after
-virtio_device_ready(), so they aren't affected. Would "after DRIVER_OK" be
-a more accurate precondition?
+> +	return !!(1 & (le64_to_cpu(cap_list->supported_caps[cap / 64]) >>
+> +		       (cap % 64)));
+> +}
 
 [ ... ]
+
+> +/**
+> + * virtio_admin_cap_set - Set capability data for a specific capability ID
+> + * @vdev: The virtio device
+> + * @id: Capability ID to set
+> + * @caps: Pointer to capability data structure (must be heap allocated)
+
+[Severity: Low]
+This isn't a bug, but is the "must be heap allocated" requirement accurate
+for virtio_admin_cap_set()?
+
+The implementation never DMA-maps caps. It copies caps into its own
+kzalloc'd buffer and maps only that buffer:
+
+drivers/virtio/virtio_admin_commands.c:virtio_admin_cap_set() {
+    ...
+	memcpy(data->cap_specific_data, caps, cap_size);
+	sg_init_one(&data_sg, data, data_size);
+    ...
+}
+
+So stack or const buffers would work. In virtio_admin_cap_get(), the
+caller's buffer really is DMA-mapped, so the two helpers have different
+contracts while the docs describe them the same way.
+
+Also, virtio_pci_modern.c keeps open-coded copies of the same
+CAP_ID_LIST_QUERY, DEVICE_CAP_GET and DRIVER_CAP_SET sequences in
+virtio_pci_admin_cmd_cap_init() and
+virtio_pci_admin_cmd_dev_parts_objects_enable(). Could those be converted
+to the new helpers?
+
+> + * @cap_size: Size of the capability data structure
+
+[ ... ]
+
+> diff --git a/include/uapi/linux/virtio_pci.h b/include/uapi/linux/virtio_pci.h
+> index e732e3456e275..96d097d3757e4 100644
+> --- a/include/uapi/linux/virtio_pci.h
+> +++ b/include/uapi/linux/virtio_pci.h
+> @@ -315,15 +315,17 @@ struct virtio_admin_cmd_notify_info_result {
+>  
+>  #define VIRTIO_DEV_PARTS_CAP 0x0000
+>  
+> +#define VIRTIO_ADMIN_MAX_CAP 0x0fff
+> +
+>  struct virtio_dev_parts_cap {
+>  	__u8 get_parts_resource_objects_limit;
+>  	__u8 set_parts_resource_objects_limit;
+>  };
+>  
+> -#define MAX_CAP_ID __KERNEL_DIV_ROUND_UP(VIRTIO_DEV_PARTS_CAP + 1, 64)
+> +#define VIRTIO_ADMIN_CAP_ID_ARRAY_SIZE __KERNEL_DIV_ROUND_UP(VIRTIO_ADMIN_MAX_CAP + 1, 64)
+
+[Severity: Low]
+Could removing MAX_CAP_ID break userspace builds?
+
+It is an exported UAPI macro, and it is dropped here without a
+compatibility alias. Userspace that syncs the kernel UAPI headers and uses
+MAX_CAP_ID, such as VMMs or device emulators, would stop compiling.
+
+The commit message explains the size change of
+struct virtio_admin_cmd_query_cap_id_result, but not the removal of this
+name. Would it make sense to keep MAX_CAP_ID defined, or at least mention
+the removal in the commit message?
+
+>  
+>  struct virtio_admin_cmd_query_cap_id_result {
+> -	__le64 supported_caps[MAX_CAP_ID];
+> +	__le64 supported_caps[VIRTIO_ADMIN_CAP_ID_ARRAY_SIZE];
+>  };
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202150502.3350030-1-shshitrit%40nvidia.com
