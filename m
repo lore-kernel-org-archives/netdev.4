@@ -1,84 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341696;
-	b=4908+RY6iWo4b0g4j7RMNHNh95BlLeZLAH+11k/C4CQG15Pg5Gb+KHcmYA1iJnptxWhB
-	 WJ/1DJC80o/rm808Igl5EHiNCrX8sg6iI6TL30TNMDzd5mOeI7YwtTp8EZOa3ByW18Or2
-	 ztTOa2qtu710vBh6VSsE6suSYyJwEaOq/u8CdbqqN1rbZkeD1AHKurtrhsjcdgqCGEMe6
-	 EXGs/pH+psGxJ0QoLn41pSaZf/hh1e93HM5ZR+W0+PuLJ7CI++H/3Uj24vINf+iJ0BDZC
-	 kPNCCp0SBCA5B67An3NSqTTgEfAz47V0v3JBmYeH/U88COG0lQv0bxDX5ChgefyhKmQ==
+	t=1796341703;
+	b=rKNWQCShdQtvGsksrP5cnChL4FqaVG4vNiZKfGF20voTmOSMryJimjSrxcDpneq9GgDU
+	 iop+oLa2B7lfKh0SOgKZPrIUyPYVSgV0g7ij5D5wa6/FyEgUXPzvYzU0QhRQcFBF6rOJQ
+	 +4XuA7q53UcYKbks4XRG1iKZ6WsGhByGYstiXMegX8gf+a6SFiCY6tVsrVjzWU3CiOdpe
+	 P62gtNpAtABagzRhAlngh7zuOZEogmOIpPlcMNLGS5oQXTfyCQuDOADegvBzGpz03zRWa
+	 wjlHmCosqaKUFAuPeZGQcY/O8fWkfLPRIAwHVh0MOiHNQC6yy+ss8cXwFz0uu6cpK/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341703;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-	b=oBNgfUkN8iizYgwhGji9+p4FSSf4E3RpA05q6GYC1PIi2Vu7gIWewxxlHy7rpeMqQHa0
-	 /CAbmNT6RGN/6UT0LmaFs1aQ26WcNHPqOa5yVxDKaSLVHES+uJ+0AgSQ9+KJrQBpOzuPX
-	 Qvhu9kW/Fiii58+lp+wVTFFsTqRG1tziSzGnKI4/0W53CHcPB6PUe3chRv2EuH7n7S3HN
-	 HF/zv1mmFSXnH6tU3gfqxu+zd+ctBfle2E5egDhBSRQpDvMeHtZxGRVQbfRupWLiAaL17
-	 SduxLloVfdMNv73Z1r3xw+9WsKcVxvOXCQs+HIGR20VbV8cnhIq9RiOuGAoy4oduO3Q==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cB5xF+RP5VnO62e5D0Ow7WQnCv0SOHy/NGOvOZt1sdo=;
+	b=UpKZEwWUTMnk4U6hn2kzZvdOgyGPaAKKGgodEXPdstJQKqVtPifmI9xn2S+BZqWDcZAm
+	 md9RKJE3MQHXzVXX9a7zvr6MHDx8/uf1gKO3GnxHySUFnkL5PRplKayRUZ6s2mZSaP/eP
+	 En1vT6omcJuHjwx8tFDkPyA+ezL2bI2lM3+uLbhL9iwkFD1FxhXQQBNlesAHcTi7i718Q
+	 fB18Obs7NhzFcclB0mSryv1yI0wvhy+m4262Xe5ztSIpzajr9UvvruiaJzfaQfit/MOps
+	 Tqo9wnNLKxBN6f0qcoGM3wEOsh6JxkG78X402evU+sazLwN4g2YQD8et3k1KWTs7PAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=everpuredata.com;
 	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=l0RtYJyT;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=uUOun9Bj;
 	arc=none smtp.remote-ip=209.85.128.98
 Received: from mail-wm1-f98.google.com (mail-wm1-f98.google.com [209.85.128.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A21606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 23:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A21606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F52A606A332
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 23:48:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F52A606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=l0RtYJyT
-Received: by mail-wm1-f98.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so2156365e9.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 15:48:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=uUOun9Bj
+Received: by mail-wm1-f98.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so2590375e9.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 15:48:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796341694; x=1796946494; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-        b=l0RtYJyTPPV+rkSbA5Y7qjfuhUcpw+NIAjKT/oHXt/L/qTVRZxMjRjvAZG0IMni3Gy
-         4HJGgPDY0rDvEohD5u+9Y2hRCh7sf3gEiSPL6nfKB56Ya68Ktzx2CQ6OGvdqskylQdVR
-         GktGhNpEjoYrqM/gtvHB/m8H4fRKnlNoKJ4nnTDbTm9Uu2euhruPF4EAXAr+yDSY9Cdt
-         fgtSmPwzwLqnAdVRa1rjtfxHaprdwVFEC4aLX4DgILIfQkHKTsrIiMLY9jn5YoPFlmAp
-         0eZNXHzsl0VobtxN+aOuOfj9ifflqtqFHobCGcX10C4Syc4EPEFPNvsmtrzgqcC1QfOg
-         4BXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341694; x=1796946494;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=everpuredata.com; s=google; t=1796341702; x=1796946502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O8xFOa40RCEykdyB2pxWOHmDb6mUlvaLZlrcaW3DoJQ=;
-        b=Am2x8u0uppgyF4+sqtM9vdH54nMeNm0qoDlMZ3MS+ImKnjCADEOaiKKSGUsnFy+71H
-         vXmushWhtuHz38Z2TNjmnwtPi5A+cN9Zgw0vL36ovTRG3XgCqCbfON9WCZe3lSoQkkl7
-         KhmvCJrolos684peq9PxHfRUJ2lszMgbq2k2dJ5vj1MrvxU4xrqB5AYyqoDxUxssCD2T
-         +qCmQlfU54ZQLbdtYuqM8AEFBeomviSSWpXBKVq5wAKeMllnGB5jpTL7rao5feQiyyha
-         jWMFLVUNMG9m9XTKVhzRVix/LvylS5XQFoyKI69BQdCnrd8Ee3CwBeRMQVhFj/6aaDmX
-         bsFw==
-X-Forwarded-Encrypted: i=1; AL+hErH9AItIhV4CMyStU8DBSwbx0BBIgp0Exz6SdSmFDoS07vaEWl33x10Da44L3oCyWXHqUbWBTTg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HzkQyJXAvzpZ0RGO68OcKRJVJkANBVWRzh6GQGwh2UVGIzFI8
-	rwA5VC9NMSYTq+oXP3oWitp7uddWuCoG0W7zuGSqCuZ483FfnzFZuJz+qPthBowvHzXth4Px8yN
-	jhyt5feQrUmty7CF6dW9LCOUop6Vpuzygl0sd
-X-Gm-Gg: AZFdTZeMd6qAq5grvxZ2+Qx7mlGH84bm2GprZdDNg1/FkJdNXJiANIJofBMcLg3J1JK
-	M7z2qOanq08QDNn5fbW1nyRTA8lX5EnrTM91NT4hmC0x9EPdlchUBqMwZNwSi/J2HDgglti94XE
-	gN/DEhSTkPLpzp8ToYW5Z3cCYR3I+I/nVoRjjw5HC7fHFiP3VqtRbGpCEvFUpDq8xORQnn12wZy
-	8Vrz4/XIEMNF3jdDMEFHQkrpoD+sIWAWutwRzWU6P/LLt4FDAiVSXw8+ZvQ3xIqSCNrhdV3KGbb
-	i8EYEID4vqNYgqPnB6S5hnNBxzRFqYa1aS9an6hmx+xb1Tw970WTPI2y0Ngk/CTYrYXWxHmRn9E
-	Zo0xCtJ19wikVCh906NCdyLw2MNoX4Tqc0mRI340=
-X-Received: by 2002:a05:600c:4692:b0:4bb:7347:d5c0 with SMTP id 5b1f17b1804b1-4bbeb8cf4acmr3681565e9.9.1796341694436;
-        Thu, 03 Dec 2026 15:48:14 -0800 (PST)
+        bh=cB5xF+RP5VnO62e5D0Ow7WQnCv0SOHy/NGOvOZt1sdo=;
+        b=uUOun9Bj4G9/bD7YkVsKP2fixJA3j8QK+JB+Bw41sKnDwzKsJT1Qht9v9gaKgisccp
+         adCDIIHdLEhO87Pg+oRLoymQq2g6JFjwtj1Qk4Am5z6lwjTqkUil9M4nlCNQhKA5GL3/
+         VA+6H1+E6sSTYj8OxIhWQ1VOpvbxOTZgPMfkgmvYIE3dgvDbs+MHZkUWU/1Kh9sExoJB
+         mwwQz6b2FamtrANIBcrnz9ZAyEONqN8VfZdC+g+waeJl5Sa9wx7U3LUzdRk2jg7VagFe
+         NUHsodJ01Q4jD7xfKq0J9HfDUjfX02PUx674CwExIqYa7Mm+gCqy+IB8W9N3S9GVagI/
+         HXrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796341702; x=1796946502;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cB5xF+RP5VnO62e5D0Ow7WQnCv0SOHy/NGOvOZt1sdo=;
+        b=zCl7NC9GKYGma+vjAF6JhmAdUts7Sv4sQ7RpMU+BbxFsx13+osyrhfodnKOxid3CaE
+         58/pd8ZGGAaXNeTcsPFS2BOaHVjZ30eF8NrCTCskC3FUwhuECyTgr+SFf4S9nNIYH+LB
+         nVchxbfW17776Fc21RFZU8fnO2VXBK5fTp1wBi7H4sGlrk6aNhrzSSDR8Ud03+5dt/VV
+         opPaeFxdXbwIwlO7Q7pavXV1pYnu/Bs6NU4TE9PY/GH7MFZ8WtXXGrdtsYwAoZ8GV6jS
+         4gOXy5w1KGTw6rTCUBvPe7+qRvdZHE9rTYYxb/uy4wJJDnl0FF2HjoLpQ9XKv0gCjiHo
+         LXxA==
+X-Forwarded-Encrypted: i=1; AL+hErFiTFvrXOYwXht8ea7YkUUqWKNDvZ9VBFfArODg2cL+JgTekNfjKPtqoWz4QtKzaW7oUKSu+ow=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9g3+8MshnXRfThFly5yKSX7CRWRq5idBBbOXuOg0MgBlVLLhd4
+	NyLOWRJ7h1uDC9rJIvoHkeq6f3LiT7F7LIzA94wb1RZxkSiz0TfQRyTkt/QR/cjydP1pVxXAjE5
+	ZuuzXJCIKGZ1M/u7n+tZW1oOJsIFFJW5bnPWH
+X-Gm-Gg: AZFdTZd2c5TzbuuC5FJEybPaEo+6wMAWFIxNq4dSKr5IRCDhGB00sYwJ+b1vy5TDVsL
+	RpOKCUAphsJNWCs/a26w3c310C1Y7dg0fIcOGqmuHH8pmjClcGmUueAIbxqejIQPm7GPr0vT4tg
+	7yCGR7fjiEor6NMpsZgKqDPn02beqSpXJIJQgujmJ7MPoQUeIbIozJG+JRVJGTVXPPKbcfZnMD7
+	4a9GlYMODjBC5/npkJF5s0MJgOgk063pocCV2ZiPw3cGDg1dK6yiaKdqtzGETSA4Mw3Nau3FgEl
+	Cxa/pryrxYQFBQgOKar8ae4IrlzE6IgFU5L2n9XgUkxq23wurnGbDA91O+6GHbsu/Fmm02keUtF
+	ml8HUsJnpjiY1Iix1JAhyBKdSKU+x4Cx00JKCbgs=
+X-Received: by 2002:a05:600c:8b71:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bbeb8f95a9mr3526545e9.32.1796341701774;
+        Thu, 03 Dec 2026 15:48:21 -0800 (PST)
 Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 5b1f17b1804b1-4bbeb6cba6asm115105e9.4.2026.12.03.15.48.14
+        by smtp-relay.gmail.com with ESMTPS id 5b1f17b1804b1-4bbea12e657sm1661775e9.11.2026.12.03.15.48.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:48:14 -0800 (PST)
+        Thu, 03 Dec 2026 15:48:21 -0800 (PST)
 X-Relaying-Domain: everpuredata.com
 Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id CB47334050C;
-	Thu,  3 Dec 2026 15:48:12 -0800 (PST)
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 5C28334103F;
+	Thu,  3 Dec 2026 15:48:20 -0800 (PST)
 From: Tim Menninger <tmenninger@everpuredata.com>
 To: leon@kernel.org
 Cc: jgg@ziepe.ca,
@@ -98,10 +100,12 @@ Cc: jgg@ziepe.ca,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Tim Menninger <tmenninger@everpuredata.com>
-Subject: [PATCH v2 0/3] Spread rdma_cm connections across ECMP paths
-Date: Thu,  3 Dec 2026 23:47:17 +0000
-Message-ID: <20261203234720.2428689-1-tmenninger@everpuredata.com>
+Subject: [PATCH v2 2/3] selftests: fib_nexthops: Check the IPv6 multipath source address
+Date: Thu,  3 Dec 2026 23:47:19 +0000
+Message-ID: <20261203234720.2428689-3-tmenninger@everpuredata.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203234720.2428689-1-tmenninger@everpuredata.com>
+References: <20261203234720.2428689-1-tmenninger@everpuredata.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,54 +117,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rdma_cm resolves routes with the flow's source port left zero, so every
-connection to one destination takes the same ECMP nexthop, even when the
-multipath hash includes L4 ports. On a client with two 400G ports and one
-NFS data server, that leaves one port idle and halves read throughput.
-Patch 3 fills in the CM source port for IPv4 and IPv6, as in v1.
+Extend ipv6_mpath_select to check that, for a destination hashed to each
+member of a multipath nexthop group, the reported source address belongs
+to the device of the selected nexthop. Without "ipv6: Use the selected
+nexthop for source address selection", the source address always comes
+from the first nexthop's device and the check fails for the other
+member.
 
-Leon pointed out two problems with v1.
-
-For a multipath nexthop group, IPv6 picks the source address for the
-group's first nexthop rather than the path the lookup selected, so RoCE
-address resolution can fail with -ENODEV. This already happens without
-the series whenever the hash picks another member, and v1 exposed it per
-connection. Patch 1 fixes it in IPv6 source address selection, matching
-IPv6 legacy multipath and IPv4 nexthop groups, and patch 2 adds a
-selftest for it.
-
-Leon also reported that Chelsio iWARP can fail with -EHOSTUNREACH when
-its own route lookup picks a different adapter than rdma_cm. That
-already happens without this series, and as agreed on the v1 thread it
-will be handled separately, since none of us can test on Chelsio
-hardware.
-
-Patches 1 and 2 also stand on their own.
-
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+---
 Changes in v2:
-- Add patches 1 and 2, the IPv6 source address fix and its selftest
-  (Leon)
-- Patch 3 commit message notes the dependency on patch 1 and adds the
-  IPv6 results
+- New patch
 
-v1: https://lore.kernel.org/all/20261130193648.3170657-1-tmenninger@everpuredata.com/
-
-Shiva Lingappa (1):
-  RDMA/core: Use the CM source port in IP route lookups
-
-Tim Menninger (2):
-  ipv6: Use the selected nexthop for source address selection
-  selftests: fib_nexthops: Check the IPv6 multipath source address
-
- drivers/infiniband/core/addr.c              |  2 ++
- include/net/ip6_route.h                     |  9 ++++--
- net/ipv6/ip6_output.c                       |  3 +-
- net/ipv6/route.c                            |  2 +-
  tools/testing/selftests/net/fib_nexthops.sh | 35 +++++++++++++++++++++
- 5 files changed, 47 insertions(+), 4 deletions(-)
+ 1 file changed, 35 insertions(+)
 
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
+index adbec51917eb..cdc8d53d87ac 100755
+--- a/tools/testing/selftests/net/fib_nexthops.sh
++++ b/tools/testing/selftests/net/fib_nexthops.sh
+@@ -387,6 +387,16 @@ get_route_dev()
+ 	fi
+ }
+ 
++get_route_prefsrc()
++{
++	local pfx="$1"
++	local out
++
++	if out=$($IP -j route get "$pfx" | jq -re ".[0].prefsrc"); then
++		echo "$out"
++	fi
++}
++
+ check_route_dev()
+ {
+ 	local pfx="$1"
+@@ -867,6 +877,31 @@ ipv6_mpath_select()
+ 	done
+ 	log_test $rc 0 "Use valid neighbor during multipath selection"
+ 
++	# The source address must belong to the selected nexthop's device,
++	# not the device of the group's first nexthop.
++	local -A srcs
++	srcs=([veth1]=2001:db8:91::1 [veth3]=2001:db8:92::1)
++	rc=0
++	for dev in veth1 veth3; do
++		match=0
++		for h in {1..65535}; do
++			addr=$(printf "2001:db8:101::%x" $h)
++			if [ "$(get_route_dev "$addr")" = "$dev" ]; then
++				match=1
++				break
++			fi
++		done
++		if (( match == 0 )); then
++			echo "SKIP: Did not find a route using device $dev"
++			return $ksft_skip
++		fi
++		if ! check_output "$(get_route_prefsrc "$addr")" "${srcs[$dev]}"; then
++			rc=1
++			break
++		fi
++	done
++	log_test $rc 0 "Source address of selected multipath nexthop"
++
+ 	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
+ 	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
+ 	run_cmd "$IP route get 2001:db8:101::1"
 -- 
 2.53.0
 
