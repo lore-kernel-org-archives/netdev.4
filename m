@@ -1,64 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265946;
-	b=UTYp5SWDYlf969ip9RyDVr+jn31TpnKK+Ybx/dpDwn6NNjMVaLokknnst5OfeJhKKZJJ
-	 gjtJp9e5fmnZoE7XjfL6Eoj5jHkDdb+QqoDdLrXaPvG1HeufIqjqzftrM3RbElh8aadHp
-	 X1MlxaLlx31Ou922pn/zkYqmoLJ1D5pAZomOefZSUibRayP1qUYUDSxr/WkcplTl5S2SY
-	 xtJIkOxPK9miTpQ8B3rJIs2ULyPRmQQkjbX0Xp0ThdLnoV/hhi6UgHJCggUGNkydpeDai
-	 e/sNgYp6IK1n4mASMFXyaUGrjt2+ps9IcuATKaP1W1zS2Sd9623JpJdI/qKrJ7RQyRg==
+	t=1796265989;
+	b=kfcDfpE0/us8iDrbjJO+VLFeV/6F/TqHMz5JSCL5qg3AaMsTEqDksglJV3TSg5MMOGIW
+	 oIWJQ9dbUaoYSjysXylNRt0CLz9RmYJcV0z/TPdyPcXrnh0xZI/IBlci4q2DuYMx1cKrL
+	 mmQJVN7ibSXP0JFLh9nKMm1dBeMP+xc0jukFt10WZ2O3cz8Fv1tBV9vfcUUYgBNf/99vj
+	 yMePXNPbtAANs62Mx12+KwpPRLy3+KcakMvHhiba4Nb0nevOuM71S/hyCuWDUg+jRKjQC
+	 kT4yIXVIyrj8eC+TyuPx0nPfr8gE5qLtiSXhWldvB8kWpnNvXJnhGwxqzVdcLmPVS6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265946;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mRtWNi/Cz5K2n4OdcOQQFJsEP7Znlg/5DLE0ZKq7XK4=;
-	b=d3WWnhNPFv1f4luKaLMitNATVqkxYaAML2/7icMk7ukdcBNEzXoXN7cYo8wgqaY7Br4d
-	 kaDN1he5C9TYFoJSIvIiBFF4QfqQdFYOd9xYVebHnNcN8BladekqowevyUm0Jduby69+q
-	 /pJcTlZhgqiR/eHdQlkRTzDqxYCVa//yjf/nVgbj5/I8ITvkpdEFpiB3yEy/Itb2pXTog
-	 Br7rsU3f+g7+yix4amWmxeaWHt4qPw3dnuoUOsm0aM1AzlLlh4/83HU5Jh6VB7yJvcEAP
-	 me4WFgEwq7FlgZLcEvbehAffeKU7EZ8wxaVpEEXqvxAJAam4ORE9GM7uHArw6ruxErA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265989;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=VcYD2N8iN02d+qVXno/dNEGXGfPzb0+ZrMyUxbKj2+M=;
+	b=xTWTovlucBwgW/5BzzWh/5j0eskniqdlR9WSGXwU95ZSCHhZs9YY23PXRQy9QUTceDJi
+	 eAsjtr6/RVXj1mjlLjgHx+mpCL5cXLuNz5QdQxJjImWzepF7W125Vc0gI5H5MmoQS1fJm
+	 31SFfmlZylqwuAn3qFf/pxuwIrdq9EhyoxUzrN0iYbGwdLiA6B6dpaqLWe4Nf2za4j6ro
+	 51GJW7zs3/6JM9rh6DjRV4/HViypQDLjYSlcDcZ/oKYsMBuNs5iISAgA/ja9X4OdsmK/V
+	 o630w9C7fp/mIqBg8NICbpGKH53V12ot2cZ9p9J4WNK7YzyX3wMI2Ulx21J38w1WP9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQEIembO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8ZWQmqI;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8939F606A322;
-	Thu,  3 Dec 2026 02:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EDC606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:46:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EDC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQEIembO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89B61F000C1;
-	Thu,  3 Dec 2026 02:45:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796265946;
-	bh=mRtWNi/Cz5K2n4OdcOQQFJsEP7Znlg/5DLE0ZKq7XK4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AQEIembOcqh/F+CuWufuZSiG1Ghsm2yE0kR3z26eRwUK9IF+LbZbSjAdORv41+UpI
-	 x4Ysl1h1vXYy50sWY8re1UfN1LIu2vzYPLICebxguilTicA6T50TpE9y0U9qZ0VNCh
-	 6j9SFHbsyzXErHhue7NPXZuJmsnFUQEkTC3aBlWbVSA0FXbPsFCIDBvlbQWpNq3z/S
-	 bdwCiv9jbtSY0qc0YXGaxsp89+FdUWWA+tBwd8u0y2r37c3JSwHJvAF95emjzcYGaN
-	 VliiyGwV1aw+MSSat5kleUoLpRuaib44X9pZMbf1Xf3UZoGm8krCVZwYFSduWddJY7
-	 Nhs4tD7pzrBSw==
-Subject: Re: [PATCH net-next v3 2/3] net: ethernet: ti: am65-cpts: wait after
- each event FIFO pop
-From: netdev-bot+sashiko@kernel.org
-To: jjc@jclark.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, s-vadapalli@ti.com,
- rogerq@kernel.org, bigeasy@linutronix.de, martin.kaistra@linutronix.de,
- vadim.fedorenko@linux.dev, r-sharma3@ti.com, robertcnelson@gmail.com,
- horms@kernel.org, nm@ti.com, vigneshr@ti.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 03 Dec 2026 02:45:44 +0000
-Message-ID: <179626594448.3146.5046422925015545198@kernel.org>
-In-Reply-To: <11860c23c6bf9e54dfb10715615641aab8415ee1.1796179313.git.jjc@jclark.com>
-References: <11860c23c6bf9e54dfb10715615641aab8415ee1.1796179313.git.jjc@jclark.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8ZWQmqI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Vc
+	YD2N8iN02d+qVXno/dNEGXGfPzb0+ZrMyUxbKj2+M=; b=W8ZWQmqITswcgenQ9U
+	Xjlb3yvXuVaG94hLlIthm6XZbOl7CMVLsMKWZBR8+PpqxgNTbnp0Fu3Rtwx3QN7C
+	d9v9x0xzC2kvSDvPd25zHUt9APyper2uS2kMFmFo7bTH4LSK8A9PRbP/znpaG0hK
+	DixD9MvTvYiYRsFZnOzJ8aS14=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnrMzG1xBrc1b6Lg--.33375S2;
+	Thu, 03 Dec 2026 10:45:28 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: heiko@sntech.de,
+	maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	david.wu@rock-chips.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net-next v2] net: stmmac: rk: Fix clock reference leak on probe failure
+Date: Thu,  3 Dec 2026 10:45:25 +0800
+Message-Id: <20261203024525.586218-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,76 +71,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnrMzG1xBrc1b6Lg--.33375S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18uFW3Aw43Jw1rCr47twb_yoW8CF1rpa
+	9rAa47tr1xXr1xK3Z8trW8ZFyrA34IkFWFgw1Syws3WFn3CrWUtryqvFWvyF15ArWkW3W3
+	Jw1UJFn7Ca1DGrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ue6wNUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QgHpmsQ18h6oAAA36
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+rk_gmac_clk_init() acquires a clock reference using of_clk_get().
+If the subsequent platform init callback fails, stmmac_dvr_probe()
+returns without calling rk_gmac_exit(), leaking the clock reference.
 
-Low priority / nit picks for your consideration:
+Fix this by using devm_get_clk_from_child() and removing the
+explicit clk_put() from rk_gmac_exit().
 
-- [Low] Commit "net: ethernet: ti: am65-cpts: wait after each event FIFO
-  pop" fixes a CPTS TRM timing violation that has been in the driver…
+Found it by self-developed static analysis tool and compile-test
+passed.
 
---
+Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+Changes in v2:
+ - Change to net-next. Thanks, Maxime!
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-net: ethernet: ti: am65-cpts: wait after each event FIFO pop
-
-This commit adds a register read-back and a 100 ns delay after each
-EVENT_POP write in am65_cpts_fifo_pop_event(). The TRM says TS_PEND is
-not valid until four CPTS_RFT_CLK periods plus four CPPI_ICLK periods
-have passed after a pop, and the delay is there to meet that rule.
-
-> The TRM's procedure for reading the CPTS event FIFO says that after a
-> write to EVENT_POP, TS_PEND is not valid until four CPTS_RFT_CLK periods
-> plus four CPPI_ICLK periods have passed. am65_cpts_fifo_pop_event() does
-> not wait, so the next read of TS_PEND in __am65_cpts_fifo_read() can
-> come before it is valid.
-
-[ ... ]
-
-> Signed-off-by: James Clark <jjc@jclark.com>
-
-[Severity: Low]
-Should this have a Fixes: tag? The EVENT_POP write with no wait after it
-in am65_cpts_fifo_pop_event() has not changed since the driver was added:
-
-Fixes: f6bd59526ca5 ("net: ethernet: ti: introduce am654 common platform time sync driver")
-
-Could the commit message also say what goes wrong when TS_PEND is read
-too early, and whether anyone has seen it happen?
-
-__am65_cpts_fifo_read() calls am65_cpts_fifo_pop_event() back to back:
-
-drivers/net/ethernet/ti/am65-cpts.c:__am65_cpts_fifo_read() {
-    ...
-		if (am65_cpts_fifo_pop_event(cpts, event))
-			break;
-    ...
-}
-
-The TS_PEND value read at the start of each call decides whether the
-event registers are read and passed to the type switch. Reading it too
-early could give:
-
-- a duplicate or garbage event
-- a repeated ptp_clock_event() for EXTTS/PPS
-- the "cpts: unknown event type" error from the default branch
-- a drain that stops early
-
-These effects are inferred from the TRM rule. They have not been
-reproduced.
-
-Without a description of the symptoms, it is hard to tell whether this
-patch belongs in net with a Fixes: tag for stable, or is only hardening
-to match the TRM.
-
-The patch also seems to sit inside a net-next feature series. The last
-patch in that series ("net: ethernet: ti: am65-cpts: implement
-PTP_SYS_OFFSET_PRECISE") depends on it, because am65_cpts_gtc_push_arm()
-calls __am65_cpts_fifo_read() and then reads TS_PEND straight away to
-decide whether the FIFO is empty.
-
-If this is a fix, would it be better sent to net on its own?
-
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index a37df5767d84..67561252224a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
+ 	}
+ 
+ 	if (plat->phy_node && bsp_priv->integrated_phy) {
+-		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
++		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
++							    plat->phy_node, NULL);
+ 		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
+@@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+ 
+ static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
+ {
+-	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
+ 	struct rk_priv_data *bsp_priv = bsp_priv_;
+ 
+ 	rk_gmac_powerdown(bsp_priv);
+ 
+-	if (priv->plat->phy_node && bsp_priv->integrated_phy)
+-		clk_put(bsp_priv->clk_phy);
+-
+ 	reset_control_put(bsp_priv->phy_reset);
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796179313.git.jjc%40jclark.com
+2.25.1
+
