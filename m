@@ -1,102 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319852;
-	b=q0Hq6oxnHzqQFw2GlNCPA4Jbl1t9qeao92BjmE/KpK1NMCJD8wpW2MEYsdHhaOrEKxcj
-	 mjYWA7w8HHadZxuozZF6bWQWazPfIhfRKRxBi3+JuwkB+xW8EFJcBOP8bcx2lovsa3HuH
-	 B7wcr5ESlB/gtjHnnlmqo3OyapUWWZfeyolsd4uJFZUGhKuxy3SylZ4m4xVFADtPXz43e
-	 OXlqo2xRrt+w1HRHSsXppjVfjLKIV22XYt6qBlMUeftSdNvBjjXRMXdBDNncw3IWaBU/C
-	 wiBa96EWpjiVFWmJmyBVRG9PshfmMW4eUXir+hCPz9TBHkmWJlCom66Ju3rYvcUJOSQ==
+	t=1796319895;
+	b=qdGbVcmlYGs2h381MfjExNtsfq+kK79dwEgDFPscw+vhYbBcALZ2YchRBNvpYEYZIZC0
+	 kvFX9ly3PwnoC1GWsvSMmDUt0d5ghSS34cjZutlj7tsq27+n8rlmRGZQuyQr0+SmfYGW5
+	 TpcHiDQLOXebsL1mKXAkuG7VCiDlFcLo/ftkkv4ElJu+dWNs78EMjRbipOcUP+wsdcR0f
+	 YahI3tNJWoCBypGb6xVAvkfRaeLB7MEZzoox47EH3SbiwFhRIfJs8/0RTtvWagKK+EQkf
+	 iKneZiBB6YxfKAhyrsevrvor9bJeZyuccrmw9HOqVJ+A4JTY0blj28MAf4u5qdTWbUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319852;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=0a/uyZF48Jp6vZ7Xo+tB72ABs+gMsJDV8yflmgCbg9c=;
-	b=K74cyDoV1kUbeZyq5iFWpMnAb/OYq9gm0dDkeLaN9W921mOCagLGofbAR3hEEPFs0yxh
-	 lTPM8Droddm82rUG1eEFlbxioCNPZJG//N7OCJl67Q5d3FuE/169r1O3T73osHbkXj2bO
-	 Auxb8NMq/VI+sgG99AHQXBccF0u6xjX8yDI+OzxYoKX2wh9sjDCNs/LyHf3AXPmjkEmNs
-	 yhegft6MP5Aum4p/P/GyfSbG+lhAby5E58c4F6VC3z4l6UUFJmiiTPfq26cqXZP3TR9OD
-	 0Jfh9kcS4Zzs5pkwwfra2uUgKesRP25jK1Tmt/eHiOZXpB1KsgMVFUr+24HN/M+YOBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319895;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Change-ID:
+	 Content-Transfer-Encoding;
+	bh=OpH0izSQJ4Yj+iGKEQ0r7/1HWX0E2VtxWDDoE7Z7Vk8=;
+	b=Sm9CeVnECaRJJbxUm5b3yACLN1Ma10e4MKi9G39Cl19VZ/rACLGbKt8J1gOQ+4TzvHYm
+	 /TzR1VviQitkiWavdAoK0JhwhyMejcL8ulHC4aaSGzVirnlvB9kTLfSGsFryMRDL63fe0
+	 cjdCN+9Dj7HCoyfOvgZTpzzgBiMpsYsz9LeJvYyRYQJspsu5Nvla/TyjIHh1iEjUBSxj2
+	 zXt4Rb1QnfCUIMfst5tTDKuHeEF1NTnmIfOkszmbq5yu77gOCZL3mDRaWNkKy8Q3ANktK
+	 a6sYu6XQf2nGW4k2KgHnf70O/xTcjmNcWjoNkois63N1y5KAWP659TaPBePTZUZSzUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MSRrZl7K;
-	arc=none smtp.remote-ip=209.85.215.227
-Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SiuWRv8V;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIe1Lwi5;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4B3606A336
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4B3606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DD3606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15DD3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=MSRrZl7K
-Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cded3aee68bso52050a12.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:44:12 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319851; x=1796924651;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=0a/uyZF48Jp6vZ7Xo+tB72ABs+gMsJDV8yflmgCbg9c=;
-        b=Hg5jOG3/hMbhPLzyhjut+Ym78bbRRyD0LExXX+aGUnDNGrFbchILnXb3UVuPjxv55u
-         SET92GayHeR4MqFHdUeUcWdzF9ZDcNL2vZKWWBWYyCnsbY7/p00WSqISu0o4btSnr5f8
-         nkNVNwFbNPKDycouPCpgstD0QQkZuTXhooWNI5ItmZrhozuyPcnx7aVYAJxIPxt2TeEH
-         +FarDJowLuuLecW+1+M384RL/6zNaDXNlTvR8egFcGKn00C8LyDsGHo4U+JX/q8f+LIG
-         QOCYg4ZcjiDmxRg6Vdn9r6LOWzgPsPIQorgO8FjWu1KUMoLd5DXYW3pLRvMydzg92T1y
-         VWLw==
-X-Forwarded-Encrypted: i=1; AL+hErGvFp0zCAk7nQa1i/HatESXYEYc7EaareLGlhDzb9D0ZLe+PawcPxz0SlG9aOWHuRRXmA5G4ho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/z1sP6iiEzxxSOt0/DPQIO0I5vYAg0m2aWwEh2kZxyvI5HZqom
-	bKx961igm4CP1nCYklifKLGLRjDJLjkJzWf8Bs4DkyPSSC4E9+D+t1RlzIA4Te7Yh8RnrF6kkmw
-	JYV0eXy0Jz6arThJ4YY/feVVdZ+AutnW0GjBpug4wUx52byWd3i6HviVI5WyPt2KtBnBXxdtCPZ
-	mxDqa08eofj1Xsm9j9v7JKim9CrwUQACENYwKW8HFNsAPjITUVgYlw0VZOhg0kcBn/rm5vLn2xA
-	rWXhIyQ2Qievfdq
-X-Gm-Gg: AZFdTZdRY2R/mNnbnanRJOtPDrQzdhjygi6hywxjNv+E4McNd/YvuAi4TIZiSjZ88qx
-	T11cZsk2A3z//cSGZiji41e7pyR5E/VywsNr/S+XBegL3KFv4+9z9Az69oZEbzjvGshlqL8XedQ
-	t4fWEOL7tPezliej8Vbysh7e2Z5Tgepc+YwRJRcistPnTv3k92+bPbppoxid70ltHD+zO9AQ7Sl
-	jHoVs73Z/b8mEQbnLA1kFpqUvfoq96gYJm0ob1yhjhCP6NbBVBQwts+b7Mf86LAKmLUD6VL52vw
-	sc7hzCEQ6YF3S4nsgjkC9X1tMAcEvlkp+UDcq9GTj9RTPfW4OCcoAvG/dK0Q95v0ioHa7qWR2Q/
-	+G6sIWMPh6daHAz2Rcl9reW4s1V1iJcAgYlf3H0DnUAGlWaBLzdQBKjDMt7kJaGTy8UvjRLFBH8
-	scbWgr/vqlVOsVfo4F2o7xPOVSuFHwc7oRUQaQa3isAUI=
-X-Received: by 2002:a17:90b:4fc6:b0:3a4:7195:ecba with SMTP id 98e67ed59e1d1-3b5cb698058mr1611211a91.20.1796319851209;
-        Thu, 03 Dec 2026 09:44:11 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72ff2b4sm2167076a91.0.2026.12.03.09.44.09
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 09:44:11 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99e93ada888so1143213241.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:44:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796319849; x=1796924649; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0a/uyZF48Jp6vZ7Xo+tB72ABs+gMsJDV8yflmgCbg9c=;
-        b=MSRrZl7KmxoaGuAO5t2y00LRldzpZzyZJKO3hAlDm+CaURDuUYq/dm/R9k3SgvvuUv
-         D4xmjL3PagJ3nzQ5Kr1HqOzJ2coF5kWwAhIIOcZn8edYqIIHJsPxLdTbOh8dcCt3kyna
-         78kdEKbW2WaDFbDMNzL9ahMRG0K1GORh49C2c=
-X-Forwarded-Encrypted: i=1; AL+hErGa6tu7jzWlBnnWmjeVKkt82sK7XLROegC2s8ikSPiXseHDo8SYguP9yP3BkFqhFjFfLs2kIiw=@vger.kernel.org
-X-Received: by 2002:a05:6102:2c0b:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7dad662093dmr1931436137.1.1796319848745;
-        Thu, 03 Dec 2026 09:44:08 -0800 (PST)
-X-Received: by 2002:a05:6102:2c0b:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7dad662093dmr1931409137.1.1796319848142;
-        Thu, 03 Dec 2026 09:44:08 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e8265e55sm45204680137.11.2026.12.03.09.44.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 09:44:07 -0800 (PST)
-Message-ID: <874e664d-1ff3-4ec6-b7d2-2027c92683b5@broadcom.com>
-Date: Thu, 3 Dec 2026 09:44:04 -0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SiuWRv8V;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VIe1Lwi5
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796319893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OpH0izSQJ4Yj+iGKEQ0r7/1HWX0E2VtxWDDoE7Z7Vk8=;
+	b=SiuWRv8V33dsx9C/iIZGZ2LM4hwU56bFkuROUZPEtB6oW1wkLOzsll+7Tq1rqV5Ds3P7dT
+	d7TaA7SFPQdg5PnoUBMf40mkhdUQ5nLtyV82DDaoaYQzgsfTKsM+UQ0rtqZpTmaM2rIxQ6
+	0uCC7HEBu5HUSHxOQ8Kh4CidY+9X4r9BITks9jOKue1P/VbGOOFKInhUsI2FVXjCA4rVcI
+	wmsfnjzDGBWoHaHI2aJFKChhYEdJ8AmDniuxqnfSuw5EAPOTsrR+FOA8nUTnKKymbGpvw5
+	4g9szjC2bO3dARIjWgJ24EGtfd9iQcISZJpDX0mSTOsvMlxsMX5rqDCTsURoRw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796319893;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OpH0izSQJ4Yj+iGKEQ0r7/1HWX0E2VtxWDDoE7Z7Vk8=;
+	b=VIe1Lwi5flVEF2Jf/fTNlCKvMB/OZkggAs6CfynOWbbGhkYNKbItikbI9KTLDNJJfhxvFn
+	6QG9ilVPsg/hnyCg==
+To: netdev@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"(JC), Jayachandran" <j-rameshbabu@ti.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Danish Anwar <danishanwar@ti.com>,
+	Daolin Qiu <d-qiu@ti.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Felix Maurer <fmaurer@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Neelima Muralidharan <neelima@ti.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Praneeth Bajjuri <praneeth@ti.com>,
+	Pratheesh Gangadhar TK <pratheesh@ti.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Eric Dumazet <edumazet@kernel.org>
+Subject: [PATCH net-next v14 0/8] hsr: Allow to send packets on specific port and pass the timestamp
+Date: Thu,  3 Dec 2026 18:44:41 +0100
+Message-ID: <20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,492 +86,237 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 3/6] net: flow_offload: allow drivers to
- validate and invalidate cached paths
-To: Nikolay Aleksandrov <razor@blackwall.org>, netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev, coreteam@netfilter.org, davem@davemloft.net,
- edumazet@kernel.org, fw@strlen.de, horms@kernel.org, idosch@nvidia.com,
- kuba@kernel.org, netfilter-devel@vger.kernel.org, pabeni@redhat.com,
- pablo@netfilter.org, phil@nwl.cc, willemb@google.com
-References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
- <20261201182227.3990791-4-florian.fainelli@broadcom.com>
- <5419219c-f8f0-47b6-86ef-403691400eec@blackwall.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <5419219c-f8f0-47b6-86ef-403691400eec@blackwall.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20260204-hsr_ptp-1f6380f1d35f
+Content-Transfer-Encoding: quoted-printable
 
-On 12/2/26 01:33, Nikolay Aleksandrov wrote:
-> On 01/12/2026 20:22, Florian Fainelli wrote:
->> A classifier can lack the mark, DSCP and output-interface context used
->> to select its forwarding path. Provide optional owner validation and
->> invalidation callbacks so an accelerator can validate the actual cached
->> routes and Ethernet peers instead of treating a partial FIB lookup as
->> proof that a software path is stale.
->>
->> Retain direct-path dst references for validating hardware consumers.
->> Mark references held only for that purpose so packet lookup and GC keep
->> their existing route-validation policy. Validate without creating a
->> neighbour, and report missing or unsupported context as unavailable. For
->> untagged bridge paths, resolve the bridge neighbour through the FDB and
->> compare the physical transmit port. Return the reverse cached peer MAC
->> when requested, so ingress guards use the owner's authoritative peer.
->> Allow the bridge STP accessor under either RTNL or RCU for flow workers.
->>
->> Notify forwarding caches before FDB movement or deletion and after
->> publication, including administrative dynamic entries hidden from
->> switchdev. Track a generation per network namespace for flows traversing
->> a bridge, sampled before path construction. Reject stale construction,
->> packet lookup, GC and hardware admission. This also retires software-
->> only and hardware-capacity fallback owners after a client moves, without
->> walking flowtables while bridge learning holds its locks. Non-bridge
->> flows keep their existing semantics.
->>
->> Invalidation marks the owning connection for teardown. Owners retain the
->> cookie through an RCU grace period after DESTROY; drivers stop calling
->> back when their rules are destroyed. Conntrack ownership remains held
->> until asynchronous deletion has completed.
->>
->> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
->> ---
->> Changes in v2:
->>    - Validate the owner's cached route and neighbour without allocating
->>      entries; missing context is unavailable validation rather than 
->> proof of
->>      a stale software path.
->>    - Resolve untagged bridge neighbours through the FDB and return the
->>      authoritative reverse peer MAC for ingress guards. Permit the bridge
->>      STP accessor under RCU as well as RTNL.
->>    - Notify forwarding caches around FDB mutation and publication. 
->> Track a
->>      per-network-namespace generation for bridge paths so software- 
->> only and
->>      capacity-fallback owners also retire on moves, deletion and aging.
->>      Preserve non-bridge cache semantics.
->>
->>   include/net/flow_offload.h            |  14 +++
->>   include/net/netevent.h                |   1 +
->>   include/net/netfilter/nf_flow_table.h |  13 ++-
->>   include/net/netns/flow_table.h        |   3 +
->>   net/bridge/br_fdb.c                   |  26 ++++-
->>   net/bridge/br_stp.c                   |   7 +-
->>   net/netfilter/nf_flow_table_core.c    |  57 ++++++++++-
->>   net/netfilter/nf_flow_table_offload.c | 139 ++++++++++++++++++++++++++
->>   net/netfilter/nf_flow_table_path.c    |   8 ++
->>   net/netfilter/nft_flow_offload.c      |   6 +-
->>   10 files changed, 257 insertions(+), 17 deletions(-)
->>
-> 
-> 
-> In general I'm not a fan of sprinkling a new notification around the 
-> bridge,
-> I've left a few comments and a potential alternative that is more 
-> contained, but
-> at the very least if a new notification mechanism is at all needed 
-> (which I'm yet
-> not convinced of) I think the scope should be per-bridge instead of 
-> netns-global.
+I am trying to extend linuxptp to support PTP over a HSR network.
 
-Agreed. I've taken the per-flow GC approach you suggested and removed 
-the new notification mechanism entirely in the next iteration.
+This is the kernel side of the changes. In short PTP over HSR sends its
+packets to a multicast address and every node needs to forward the PTP
+packet (SYNC and FOLLOW-UP for instance) within the HSR ring.
+In order to achieve this, the HSR stack must not duplicate and forward
+the PTP packets as it would do with other packets. The delay caused by
+the duplication and forwarding adds overhead which in turn makes the
+timing information within the PTP packet inaccurate.
+The PTP stack needs to forward the packets so it is aware of the delay
+and can update the PTP packet (the FOLLOW-UP) accordingly to the delay.
 
-> As it stands any FDB change in the netns (learning, aging) invalidates
-> all bridged flows, including software only flowtables.
+My current approach is to open the slave devices (eth0/ eth1) from
+userland in order to receive the PTP packets. Sending happens from the
+hsr0 device. The actual packet has an inline header prepended of type
+struct hsr_inline_header. The size of the header is equivalent to
+ethhdr. The header has a type (h_proto) at the same position as ethhdr
+and expects it to be ETH_P_1588 as this extra meta information is only
+relevant for PTP packets. It makes no sense to send PTP packets via the
+HSR interface because it gets duplicated and the timestamp information
+is lost so this should not break anything. As an additional safe guard
+there is a magic value at h_source position. The value has '0xaf' at the
+most significant byte which makes the address a locally administered
+multicast address.
 
-Yes, that was unnecessarily broad. The revised implementation checks 
-each flow's cached bridge destination and retires it when that path 
-becomes stale. Changes involving another MAC or another bridge leave the 
-flow cached.
+The header passes two information from userland: On which slave port
+the packet has to be sent and does the HSR stack need to prepend a
+header or not.
+hsr_inline_header::{has_hsr_header =3D 1, req_tx_port =3D HSR_INLINE_HDR_PO=
+RT_A]=20
+will send the packet on port PORT_A and it carries already a HSR tag.
+hsr_inline_header::{has_hsr_header =3D 0, req_tx_port =3D HSR_INLINE_HDR_PO=
+RT_B]=20
+will send the packet on port PORT_B and add system's HSR tag.
+The header is skipped so that the remaining stack sees the actual data
+and can send it as requested.
 
-> 
-> More below.
-> 
->> diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
->> index 70a02ee143080..ab5c0677debb4 100644
->> --- a/include/net/flow_offload.h
->> +++ b/include/net/flow_offload.h
->> @@ -697,6 +697,20 @@ struct flow_cls_offload {
->>       bool use_act_stats;
->>       unsigned long cookie;
->>       struct flow_rule *rule;
->> +    /* Optional owner notification when a rule no longer represents 
->> the path.
->> +     * Call under RCU; the owner retains the cookie and callback until a
->> +     * grace period after DESTROY. Drivers must stop new calls at 
->> DESTROY.
->> +     * The callback must not sleep or call back into the offload driver.
->> +     */
->> +    void (*invalidate)(unsigned long cookie);
->> +    /* Optional cached-path validation, called under RCU during REPLACE.
->> +     * Return 0 for a valid path, -ESTALE for a demonstrably stale path,
->> +     * or -EOPNOTSUPP when validation is unavailable. Do not sleep or
->> +     * call back into the driver. The callback does not invalidate 
->> its owner.
->> +     * If ingress_mac is non-NULL, also return the peer MAC from the 
->> cached
->> +     * reverse Ethernet path, or -EOPNOTSUPP if it is unavailable.
->> +     */
->> +    int (*validate)(unsigned long cookie, u8 *ingress_mac);
->>       struct flow_stats stats;
->>       u32 classid;
->>   };
->> diff --git a/include/net/netevent.h b/include/net/netevent.h
->> index 1be3757a8b7f0..68258accc9eab 100644
->> --- a/include/net/netevent.h
->> +++ b/include/net/netevent.h
->> @@ -30,6 +30,7 @@ enum netevent_notif_type {
->>       NETEVENT_IPV4_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->>       NETEVENT_IPV6_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->>       NETEVENT_IPV4_FWD_UPDATE_PRIORITY_UPDATE, /* arg is struct net 
->> ptr */
->> +    NETEVENT_BRIDGE_FDB_UPDATE, /* arg is the bridge net_device ptr */
->>   };
-> 
-> The netevent chain is global and shared by all event types so each fdb
-> change now walks every registered netevent listener (mlx5 representors,
-> mlxsw, cxgb4, rdma cm and so on) from the learning path in softirq and
-> under br->hash_lock. The event carries no information about the entry,
-> so it is only usable as a gen bump for this one consumer.
+The PRP packets are sent directly via the SLAVE interface. The standard
+mandates not add a PRP trailer (PRP, redundancy control trailer) to PTP
+packets. There is not really a reason to use hsr interface.
 
-I've removed NETEVENT_BRIDGE_FDB_UPDATE and all its call sites. There is 
-no longer a notifier-chain traversal from bridge learning, publication 
-or deletion. br_fdb.c and the netevent header are unchanged from the base.
+HSR hardware offloading is optional. The driver needs to know if the
+operating mode is HSR or PRP. In PRP mode it needs to check the ether
+type and for ETH_P_1588 it must not perform any offloading.
+In HSR mode, for ether-type ETH_P_1588 there must be no offloading. If
+the ether-type is ETH_P_HSR there must be no offloading if the
+encapsulated protocol is ETH_P_1588.
+Driver with offloading support enabled need to be updated to handle
+these cases correctly. Also their firmware may need to be updated if
+cut-through forwarding is supported. This is not part of the series.
 
-> 
-> Could the bridge keep the generation itself or could the flowtable
-> revalidate the bridge hop per flow instead of adding a global event?
+This has been tested in a pure software environment and in an HW-assisted
+environment where the HW is able to duplicate and deduplicate packets
+but does not do it for PTP packets.
+It has not been tested within an environment where the HW is able to
+forward the PTP packet and correctly update the timing information.
 
-Yes, the flowtable now revalidates the bridge hop per flow. Software 
-bridge caches retain validation-only route references, allowing the 
-check to use their cached bridge destination MAC and physical egress. 
-This also covers software-only and hardware-capacity fallback owners 
-without introducing bridge generation state.
+---
+v13=E2=80=A6v14: https://patch.msgid.link/20261130-hsr_ptp-v13-0-598326208f=
+c5@linutronix.de
+- Add a delay in hsr_ptp.sh after link set up, so that the asynchronous
+  linkwatch work comes through (sashiko).
+- Add BUILD_BUG_ON(HSR_PT_SLAVE_x !=3D HSR_INLINE_HDR_PORT_x) as safety
+  guard that none re-orders the enum (sashiko).
+- Include linux/hsr_ptp.h instead uapi/ (sashiko).
 
-> 
-> nf_flow_offload_bridge_path added later in this patch already resolves
-> the current FDB port through dev_fill_forward_path under RCU and
-> compares it with tuple->out.ifidx. Could that same per flow check be run
-> from nf_flow_offload_gc_step for NF_FLOW_BRIDGE flows? That would only
-> retire the flows whose entry actually moved or disappeared, needs no
-> bridge changes and the staleness window would be the GC interval which
-> hardware flows already have with this patch.
+v12=E2=80=A6v13: https://patch.msgid.link/20261125-hsr_ptp-v12-0-9ddd2a73cb=
+90@linutronix.de
+- In hsr_ptp.sh, the explicit init of ns1-3 (in order to silence SC2154)
+  led to not creating random namespaces at all. This is now reverted and
+  shellcheck is told to ignore SC2154 instead.
 
-That's the approach I've implemented. GC reuses the bridge-path resolver 
-under RCU and compares the current path against the cached egress and 
-router MAC. Construction and pending hardware admission also recheck the 
-path; packet lookup does not acquire a new FDB check.
+v11=E2=80=A6v12: https://patch.msgid.link/20261120-hsr_ptp-v11-0-264c88f4f1=
+d0@linutronix.de
+- Added tools/include/uapi/linux/hsr_ptp.h to HSR entry in MAINTAINERS
+- Initialized the ns1-3 variables in hsr_ptp.sh to avoid triggering
+  SC2154. While at it, also dropped `ipv6' which is not used.
+- Sashiko pointed out that hsr_ptp_parse_header() could accept frames
+  from remote hosts "OVS or nft fwd/dup" forwards this untrusted
+  traffic and it matches the custom header. While I still don't think it
+  is a sane setup, checking for skb->sk does not cost much.
 
-The recovery follows GC and queued hardware deletion, and full owner 
-release can require a further GC pass. I've documented that asynchronous 
-window. On BCM53012 the measured full owner release took approximately 
-903 ms for a software-cache move and 1440 ms for a hardware-to-software 
-move.
+v10=E2=80=A6v11: https://patch.msgid.link/20261104-hsr_ptp-v10-8-2c4a38ad97=
+3c@linutronix.de
+- Moved uapi/linux/hsr_ptp.h to hsr_device where it is used.
+- Moved inlines header parsing into its own function
+  (hsr_ptp_parse_header())
+- hsr_ptp_parse_header() now unconditionally does
+  skb_reset_mac_header(). sahshiko keeps complaining about the
+  conditional reset.
 
-> 
-> 
-> In case the event stays could it at least be gated by a static key that the
-> flowtable enables only while a flowtable exists so systems without
-> flowtables do not pay for it?
+v9=E2=80=A6v10: https://patch.msgid.link/20261014-hsr_ptp-v9-0-2d20a2a0f816=
+@linutronix.de
+- A few patches got their commit description updated/ corrected as
+  suggested by Daniel Machon.
+- A few variables (local and uAPI) have been renamed to get alligned:
+  - tx_port -> req_tx_port
+  - hsr_hdr has_header has_foreign_header -> has_hsr_header
+  Suggested by Daniel Machon.
+- hsr_forward_do() got two comments updated to be more clear what it
+  does. Suggested by Daniel Machon.
+- sashiko
+  - noticed that skb_cow_head() needs also be adjusted by the size of
+    skb_metadata_len()
+  - hsr_dev_xmit() verifies that __pad0 and __pad1 of the supplied
+    hsr_inline_header is 0.
+  - hsr_dev_xmit() does skb_reset_mac_header() if the MAC header was not
+    yet set.
+  - Earlier sashiko pointed out that #4 does not consider VLAN headers
+    in hsr_handle_frame() while checking for PTP packets. I updated the
+    commit message saying that I don't check/ ignore VLAN because I have
+    no working setup and can't validate that the whole chain is working.
+    Now sashiko pointed out that this is not true (not checking VLAN)
+    because __netif_receive_skb_core() "unpacks" the VLAN header via
+    skb_vlan_untag(). This looks correct so I removed that part from the
+    commit message since it should the right thing here. However it is
+    still not verified.
+  - The selftest has been updated to verify that SRC-MAC and the HSR
+    sequence number is the supplied one if the HSR header was supplied.
 
-The event is gone, so no static key is needed and systems without 
-flowtables incur no new bridge-learning overhead.
+v8=E2=80=A6v9: https://patch.msgid.link/20261002-hsr_ptp-v8-0-60dabc07e554@=
+linutronix.de
+- Use skb_postpush_data_move() for the data move
+- A few patches got their description updated so that the bot does
+  hopefully not complain about a few things that are meant to be (such
+  as skipping PRP).
 
-> 
->>   int register_netevent_notifier(struct notifier_block *nb);
->> diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/ 
->> netfilter/nf_flow_table.h
->> index 5b22d31cb1407..c9dcd9bc8d3d3 100644
->> --- a/include/net/netfilter/nf_flow_table.h
->> +++ b/include/net/netfilter/nf_flow_table.h
->> @@ -154,7 +154,8 @@ struct flow_offload_tuple {
->>                       encap_num:2,
->>                       needs_gso_segment:1,
->>                       tun_num:2,
->> -                    in_vlan_ingress:2;
->> +                    in_vlan_ingress:2,
->> +                    dst_validation_only:1;
->>       u16                mtu;
->>       u32                dst_cookie;
->>       struct dst_entry        *dst_cache;
->> @@ -190,6 +191,7 @@ enum nf_flow_flags {
->>       NF_FLOW_HW_DEAD,
->>       NF_FLOW_HW_BIDIRECTIONAL,
->>       NF_FLOW_HW_ESTABLISHED,
->> +    NF_FLOW_BRIDGE,
->>   };
->>   enum flow_offload_type {
->> @@ -203,6 +205,7 @@ struct flow_offload {
->>       unsigned long                flags;
->>       u16                    type;
->>       u32                    timeout;
->> +    u32                    bridge_genid;
->>       struct rcu_head                rcu_head;
->>   };
->> @@ -210,6 +213,7 @@ struct flow_offload {
->>   #define nf_flowtable_time_stamp    (u32)jiffies
->>   unsigned long flow_offload_get_timeout(struct flow_offload *flow);
->> +bool nf_flow_bridge_stale(const struct flow_offload *flow);
->>   static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
->>   {
->> @@ -217,6 +221,8 @@ static inline __s32 nf_flow_timeout_delta(unsigned 
->> int timeout)
->>   }
->>   struct nf_flow_route {
->> +    u32 bridge_genid;
->> +    bool uses_bridge;
->>       struct {
->>           struct dst_entry        *dst;
->>           struct {
->> @@ -305,7 +311,7 @@ nf_flow_table_offload_del_cb(struct nf_flowtable 
->> *flow_table,
->>   }
->>   void flow_offload_route_init(struct flow_offload *flow,
->> -                 struct nf_flow_route *route);
->> +                 struct nf_flow_route *route, bool keep_dst);
->>   int flow_offload_add(struct nf_flowtable *flow_table, struct 
->> flow_offload *flow);
->>   void flow_offload_refresh(struct nf_flowtable *flow_table,
->> @@ -313,7 +319,8 @@ void flow_offload_refresh(struct nf_flowtable 
->> *flow_table,
->>   static inline bool nf_flow_dst_check(struct flow_offload_tuple *tuple)
->>   {
->> -    if (!tuple->dst_cache)
->> +    /* A driver-only reference must not change direct-path/GC 
->> semantics. */
->> +    if (!tuple->dst_cache || tuple->dst_validation_only)
->>           return true;
->>       return dst_check(tuple->dst_cache, tuple->dst_cookie);
->> diff --git a/include/net/netns/flow_table.h b/include/net/netns/ 
->> flow_table.h
->> index 1c5fc657e2675..b286b23116ac1 100644
->> --- a/include/net/netns/flow_table.h
->> +++ b/include/net/netns/flow_table.h
->> @@ -2,6 +2,8 @@
->>   #ifndef __NETNS_FLOW_TABLE_H
->>   #define __NETNS_FLOW_TABLE_H
->> +#include <linux/atomic.h>
->> +
->>   struct nf_flow_table_stat {
->>       unsigned int count_wq_add;
->>       unsigned int count_wq_del;
->> @@ -10,5 +12,6 @@ struct nf_flow_table_stat {
->>   struct netns_ft {
->>       struct nf_flow_table_stat __percpu *stat;
->> +    atomic_t bridge_genid;
->>   };
->>   #endif
->> diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
->> index b601245ad9239..922c34fdfecd4 100644
->> --- a/net/bridge/br_fdb.c
->> +++ b/net/bridge/br_fdb.c
->> @@ -20,6 +20,7 @@
->>   #include <linux/atomic.h>
->>   #include <linux/unaligned.h>
->>   #include <linux/if_vlan.h>
->> +#include <net/netevent.h>
->>   #include <net/switchdev.h>
->>   #include <trace/events/bridge.h>
->>   #include "br_private.h"
->> @@ -174,6 +175,15 @@ static inline size_t fdb_nlmsg_size(void)
->>           + nla_total_size(sizeof(u8)); /* NFEA_ACTIVITY_NOTIFY */
->>   }
->> +/* Forwarding caches must also observe FDB changes which are 
->> intentionally
->> + * hidden from switchdev, such as software-only administrative entries.
->> + * Notify before changing an existing destination and after publication.
->> + */
->> +static void fdb_notify_cache(struct net_bridge *br)
->> +{
->> +    call_netevent_notifiers(NETEVENT_BRIDGE_FDB_UPDATE, br->dev);
->> +}
->> +
->>   static void fdb_notify(struct net_bridge *br,
->>                  const struct net_bridge_fdb_entry *fdb, int type,
->>                  bool swdev_notify)
->> @@ -182,6 +192,7 @@ static void fdb_notify(struct net_bridge *br,
->>       struct sk_buff *skb;
->>       int err = -ENOBUFS;
->> +    fdb_notify_cache(br);
->>       if (swdev_notify)
->>           br_switchdev_fdb_notify(br, fdb, type);
->> @@ -315,6 +326,7 @@ static void fdb_del_hw_addr(struct net_bridge *br, 
->> const unsigned char *addr)
->>   static void fdb_delete(struct net_bridge *br, struct 
->> net_bridge_fdb_entry *f,
->>                  bool swdev_notify)
->>   {
->> +    fdb_notify_cache(br);
->>       trace_fdb_delete(br, f, br_fdb_dst_port(f));
-> 
-> fdb_delete already ends with fdb_notify(br, f, RTM_DELNEIGH),
-> which now also calls fdb_notify_cache so each deletion bumps the
-> generation twice.
-> 
->>       if (test_bit(BR_FDB_STATIC, &f->flags))
->> @@ -350,8 +362,10 @@ static void fdb_delete_local(struct net_bridge *br,
->>           vg = nbp_vlan_group(op);
->>           if (op != p && ether_addr_equal(op->dev->dev_addr, addr) &&
->>               (!vid || br_vlan_find(vg, vid))) {
->> +            fdb_notify_cache(br);
->>               br_fdb_dst_write(f, br_port_to_dst(op));
->>               clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
->> +            fdb_notify_cache(br);
->>               return;
->>           }
->>       }
->> @@ -361,8 +375,10 @@ static void fdb_delete_local(struct net_bridge *br,
->>       /* Maybe bridge device has same hw addr? */
->>       if (p && ether_addr_equal(br->dev->dev_addr, addr) &&
->>           (!vid || (v && br_vlan_should_use(v)))) {
->> +        fdb_notify_cache(br);
->>           br_fdb_dst_write(f, br_port_to_dst(NULL));
->>           clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
->> +        fdb_notify_cache(br);
->>           return;
->>       }
->> @@ -409,6 +425,7 @@ static struct net_bridge_fdb_entry 
->> *fdb_create(struct net_bridge *br,
->>           return NULL;
->>       memcpy(fdb->key.addr.addr, addr, ETH_ALEN);
->> +    fdb_notify_cache(br);
->>       br_fdb_dst_write(fdb, dst);
-> 
-> The entry isn't published yet at this point so nothing can have
-> resolved a path through it. Is this notification needed at all?
-> All callers of fdb_create follow it with fdb_notify which bumps
-> the generation again.
-> 
->>       fdb->key.vlan_id = vid;
->>       fdb->flags = flags;
->> @@ -1030,6 +1047,7 @@ static void __fdb_update(struct net_bridge *br,
->>                 !test_bit(BR_FDB_STICKY, &fdb->flags)))) {
->>           if (source != old_port) {
->>               br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
->> +            fdb_notify_cache(br);
->>               br_fdb_dst_write(fdb, dst);
->>               fdb_modified = true;
->>               /* take over HW learned entry */
->> @@ -1194,7 +1212,7 @@ static bool fdb_handle_notify(struct 
->> net_bridge_fdb_entry *fdb, u8 notify)
->>       return modified;
->>   }
->> -static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
->> +static bool fdb_update_dst(struct net_bridge *br, struct 
->> net_bridge_fdb_entry *fdb,
->>                  struct net_bridge_dst old_dst,
->>                  struct net_bridge_dst dst)
->>   {
->> @@ -1205,7 +1223,7 @@ static bool fdb_update_dst(struct 
->> net_bridge_fdb_entry *fdb,
->>           br_fdb_dst_replace(fdb, old_dst, dst);
->>           return false;
->>       }
->> -
->> +    fdb_notify_cache(br);
->>       br_fdb_dst_write(fdb, dst);
->>       return true;
->>   }
->> @@ -1263,7 +1281,7 @@ static int fdb_add_entry(struct net_bridge *br, 
->> struct net_bridge_dst dst,
->>               return -EEXIST;
->>           old_dst = br_fdb_dst_read(fdb);
->> -        modified = fdb_update_dst(fdb, old_dst, dst);
->> +        modified = fdb_update_dst(br, fdb, old_dst, dst);
->>           set_bit(BR_FDB_ADDED_BY_USER, &fdb->flags);
->>           if (test_and_clear_bit(BR_FDB_DYNAMIC_LEARNED, &fdb->flags))
->> @@ -1644,7 +1662,7 @@ int br_fdb_external_learn_add(struct net_bridge 
->> *br, struct net_bridge_port *p,
->>           WRITE_ONCE(fdb->updated, jiffies);
->> -        modified = fdb_update_dst(fdb, old_dst, dst);
->> +        modified = fdb_update_dst(br, fdb, old_dst, dst);
->>           if (test_and_set_bit(BR_FDB_ADDED_BY_EXT_LEARN, &fdb->flags)) {
->>               /* Refresh entry */
->> diff --git a/net/bridge/br_stp.c b/net/bridge/br_stp.c
->> index c7e7e924f1557..5717bf33c2667 100644
->> --- a/net/bridge/br_stp.c
->> +++ b/net/bridge/br_stp.c
->> @@ -70,17 +70,16 @@ void br_set_state(struct net_bridge_port *p, 
->> unsigned int state)
->>       }
->>   }
->> +/* Caller holds RTNL or RCU. */
->>   u8 br_port_get_stp_state(const struct net_device *dev)
->>   {
->>       struct net_bridge_port *p;
->> -    ASSERT_RTNL();
->> -
->> -    p = br_port_get_rtnl(dev);
->> +    p = br_port_get_rtnl_rcu(dev);
->>       if (!p)
->>           return BR_STATE_DISABLED;
->> -    return p->state;
->> +    return READ_ONCE(p->state);
->>   }
-> 
-> Nothing in this patch calls br_port_get_stp_state under rcu. Could
-> this go into the patch that adds the RCU user, or a separate bridge
-> patch?
+v7=E2=80=A6v8: https://patch.msgid.link/20260928-hsr_ptp-v7-0-d55d304d9a7e@=
+linutronix.de
+- Use __u8 instead of uint8_t, add header file for in hsr_ptp.h
+- Add header file to if_hsr.h for struct ethhdr
+- Remove the inline keyword from hsr_ptp_test.c=20
 
-I've moved the accessor change into a separate bridge preparation patch 
-immediately before the FA driver patch that introduces its RCU caller.
+v6=E2=80=A6v7: https://patch.msgid.link/20260923-hsr_ptp-v6-0-6ea07b3fb8a8@=
+linutronix.de
+- Change the logic in hsr_create_tagged_frame():
+  - Don't update ->csum_start (the cloning takes care of this)
+  - pskb_may_pull() does not need to include HSR_HLEN (it only copies
+    'movelen')
+  - Set network header to 'movelen' which takes VLAN into account
+- Drop also PTP packets which were received on HSR_PT_INTERLINK (not
+  just HSR A/B).
+- Move include HSR header to include/uapi/linux/hsr_ptp.h, so it is also
+  available in userland.
+- selftests:
+  - Add hsr_ptp.sh alphabetically ordered to the Makefile
+  - Use "$0" in hsr_ptp.sh
+  - Drop unnused arguments in open_socket()
 
-> 
-> Also br_set_state still writes the state with a plain store instead of
-> WRITE_ONCE.
+v5=E2=80=A6v6: https://lore.kernel.org/r/20260527-hsr_ptp-v5-0-158a7633eac0=
+@linutronix.de
+- hsr_ptp_test: Let it wait up to 100ms for a packet. Otherwise it will
+  complain if the recevied packet is not already in socket.
+- Use TEST_GEN_PROGS instead TEST_GEN_FILES, the test can not run
+  without additional arguments.
+- Make the inline header mandatory for sending ETH_P_1588 packets via
+  the HSR device.
+- Use kfree_skb() instead kfree() for the skb.
+- Rephrase the commit message saying that skb_clone() shares
+  skb_shared_info and does not copy it.
 
-Fixed. br_set_state() now uses WRITE_ONCE(), paired with the accessor's 
-READ_ONCE().
+v4=E2=80=A6v5: https://lore.kernel.org/r/20260508-hsr_ptp-v4-1-aa19aa7c6a71=
+@linutronix.de
+- Split the patch into smaller pieces
+- Added a test for the added inline header (which signals the port while
+  sending packets).
+- Replaced __pskb_copy() with skb_clone() + skb_cow_head() in
+  hsr_create_tagged_frame() to preserve timestamp request.
 
-> 
-> 
-> The patch changes the bridge, netevent, the flow_offload API and the 
-> netfilter
-> flowtable at once. Could it be split so the bridge and netevent parts 
-> can be
-> reviewed on their own?
+v3=E2=80=A6v4: https://lore.kernel.org/r/20260429-hsr_ptp-v3-1-afbf8f200f48=
+@linutronix.de
+- Removed skb extention. The information within HSR is passed via
+  struct hsr_frame_info. Driver with HSR-offloading capabilities need to
+  know the HSR mode (HSR or PRP) and parse the skb to decide what needs
+  to be done (whether to send on both ports and if adding a header is
+  needed).
 
-I've split the original patch into three: the generic cached-owner 
-validation/invalidation API, per-flow bridge cache revalidation with 
-focused tests, and the standalone bridge STP accessor preparation. There 
-is no netevent change remaining.
+v2=E2=80=A6v3: https://patch.msgid.link/20260309-hsr_ptp-v2-0-798262aad3a4@=
+linutronix.de
+- Remove af_packet changes entirely.
+- Add an internal header to pass additional information for HSR-PTP
+  packets.
+- Remove PRP, userland will use slave devices directly.
+- Drop all received PTP packets. Userland needs to use the slave device
+  for RX.
 
-Thank you!
+v1=E2=80=A6v2: https://patch.msgid.link/20260204-hsr_ptp-v1-0-b421c69a77da@=
+linutronix.de
+- Added PRP support
+- skb extention is used instead of extending struct skb_shared_info
+- in af_packet
+  - packet_sendmsg_spkt() is no longer extended
+  - jump labels are used to avoid the overhead if there no socket that
+    is using this HSR extension.
 
-pw-bot: cr
--- 
-Florian
+---
+Sebastian Andrzej Siewior (8):
+      hsr: Add header_ops::parse_protocol
+      hsr: Use skb_clone() while adding the HSR header
+      hsr: Add a magic header for sending PTP packets
+      hsr: Drop received PTP packets
+      hsr: Use the port and header information in hsr_forward_skb()
+      hsr: Assign a socket for cloned skbs
+      hsr: Move struct hsr_ethhdr to a global header
+      selftests: hsr: Add test for the inline PTP header on HSR
+
+ MAINTAINERS                                    |   2 +
+ include/linux/if_hsr.h                         |   6 +
+ include/uapi/linux/hsr_ptp.h                   |  20 +
+ net/hsr/hsr_device.c                           |  86 ++++-
+ net/hsr/hsr_forward.c                          |  86 +++--
+ net/hsr/hsr_forward.h                          |   3 +-
+ net/hsr/hsr_framereg.h                         |   2 +
+ net/hsr/hsr_main.h                             |   5 -
+ net/hsr/hsr_slave.c                            |  34 +-
+ tools/include/uapi/linux/hsr_ptp.h             |  20 +
+ tools/testing/selftests/net/hsr/.gitignore     |   1 +
+ tools/testing/selftests/net/hsr/Makefile       |   5 +
+ tools/testing/selftests/net/hsr/hsr_ptp.sh     | 113 ++++++
+ tools/testing/selftests/net/hsr/hsr_ptp_test.c | 496 +++++++++++++++++++++=
+++++
+ 14 files changed, 830 insertions(+), 49 deletions(-)
+---
+base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
+change-id: 20260204-hsr_ptp-1f6380f1d35f
+
+Best regards,
+--=20=20
+Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
