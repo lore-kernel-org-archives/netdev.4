@@ -1,74 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278469;
-	b=RTBWYY1Nj51H/mo0FLZLGdpQZmudeqGnQWxnemryiYtDzKrxZ4DTuV/lgFb3qE8sxiRb
-	 8CJs6vcDs2ckuqrbd1nw+w5j/x8ykZzEXqYHVsEWmGblrOkpa7b2bnY3Lhf4zI63EtHZh
-	 YJ0XoB4tlzhbkyfqKXcMewK4SMN6DxqR4zdXjG8kvIAvkbtnF9OZBceGCkwqXBsO45Z4s
-	 6/JSUvottFCVM7QEPkoVd7m/AhcWHrxWOWI0bnU0XzAg6ZBIsUl+u3B9DPnMZo1hOq7ME
-	 nfaRh6lk47DMd4XhJfLTmL2OLX588Dp3O/rBG+CzsSSYmhmgqrfjjRfm5E84U3zVLVA==
+	t=1796279042;
+	b=26K0GotmUFkbREsO29cMoTuDeHGAK7OtsYVh2GoXiMNnUX3z2vi7eCIH8FN+aEOtB8Px
+	 uxpH45+glT9r0ML6visR0k0R7s7nea/1TGzEPylsOcwJWU6OLHXC9v5PQT3Ey+TI0h+Us
+	 HXxVQY3t3ZIGB0X/eX6x4L3+Ggjcp9ITvE9p99LM5FmPXgvUHeVRXE17Kps2VfyFvoi2m
+	 rA7KwR3MqsjnO0epDObMQuqxwcoJhbiM2IwidRFY5T0XRxj0xOkHlBzEXZcYR/wl2dgd6
+	 JwJA4pWZKndQKcXfAr3Kd159qu25UUBYCvf6D+MaasdNkYK0OdQCWZmet+/sceLAl4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278469;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=x5Jwngk9fJHCUvdXJrzUDZR8ljrFiSFMEQ/qU4NWAj8=;
-	b=JMUfmQzNuIsSh9Z+dA8CikbLtLxC4s5ezKWRcv3emRGvjmnZdtosMResEZqdAPEAcG+6
-	 Wb2NQSLehdl5/hwpKIVGUqVX4hFMaiFUEW+PfkFHrzNgNW1Ef3zWQe/1S6ATj2hi6AWA7
-	 b4gw3tYXe5O1+zjUTq9LThL8dwQLaeYP3tIEqMgB494S5hp1bzA5ODXh6zuYvitJHxT+W
-	 iaFDzQ45Kqhi3fHA3+stAfnhhIlNht7asAe3y1DqhE6/hWxLd2s+SYqIrwbloaFsBT6ey
-	 M8AifWSlHvsW6v1DEvEtuM1VvGLCz36TSUjc54SfGXJwqIITKecJW1T3Nipq/C3mLsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+	b=0Dwkr/YtFrWBhlfyzRrxB6lk6t5jdlvuQMDpfUSS/vB8C1YPirEgJcwOy1vFRsVJszH7
+	 XCHdDq/X6X7B9WpPaiSRRQFCkIcnP4ubkTTxSXX+pX7PlV6VWkSkiJ/he5PDj0Lcta4qM
+	 XIneZrOXmpuCrfRpG+Uin9YoX8WkzFSVPJwsz0QGpdvU+mIV8rjqX/tspwPb14+HdvQow
+	 Je3bODTnoCMphPy/zvFh4KgQtehQq0frvmldsscNlwP5NSv2gbsBBabmJeAmCAsbxeYTa
+	 BpCskIe9a3DZweWh10PJwwPe2sKtgK5xMSTYXJalCF2kCL1NBT44pOJH8jUf+p7LS4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxUyl8At;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013FE606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013FE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A93606A330
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A93606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f2f2edb19so1155007285a.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:14:28 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rxUyl8At
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-14394530ec6so9971860c88.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:24:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796279041; x=1796883841; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+        b=rxUyl8AtXlRPLK9LjvDDmWKJABtejv8S4kX5e5sOpHaxgUlkp0gfl5ZfDgli80rTkD
+         JOILshMt+zdsKc7r559umrLvC8CnQMrDvFyg/Pho7YOS0NVsduPZOPMZnjAxul9LKf0F
+         pn6ugzLN3WgXpy+8N/6WAdFF4vmVbemg78Kgoc86CHUJZjPH33q51ziaXwonk5u+iWVS
+         FZEmyhpOiJLgXUnATp9/p9go58ODKjkRGVXvPoEiheWiVybW6Rb2+NlatXsGr7pIbsZX
+         pKZgb1df2zg65VzvjZomwY5tn7sJIy482ujgQc6z4Vaw9FeYLtHIrFHru2E9qWey1Rz8
+         A1vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278468; x=1796883268;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=x5Jwngk9fJHCUvdXJrzUDZR8ljrFiSFMEQ/qU4NWAj8=;
-        b=ys0zn9M8qGNV3a/5mCcoW+4mXkv52BnlwSSAGRdhxLhp1Xm6B4vYFldXXXC/GzLjhb
-         jNYVkzi+/t4kK4JjPuxwgoY2yXVF0Py1KmDyxDyIEL/mmUm2HkXjtIqGfTFAdHFkA9BS
-         3P2Ftb2YoSAznC1FSumyWQFlhUJ4lROmWIlP2Scx2Q5x/+s63kHvpQNGVcDcyM2X5940
-         vlxOkYsJYe3kaPX6Mt3NyCioIX4A9alfXxC//v4IDvsNy0+7+BYt7FY5aQehw/JvrT+A
-         6fxyoiUL+BG74pzPuugwP1W3RDCoHY0sORHGNm0N+RgVL0rWbk1TdYsF2NFPmGPnKpGI
-         k6xg==
-X-Forwarded-Encrypted: i=1; AL+hErHFjdtbhAo0JgJOUTgMZM0I13AOb9maGv1vDUlwFAuxfEf9aU6g+Gd6giMqq8G8Fb1Vj5wqWCY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9izp9L9qmn2oYuQmhkL7otloPOTonPbJHSbg5DhMykEZWuke8v
-	8lySufuXmsNgyf2Nwq8K324LEkJ8nKjBfyz19Fuw9FHFUeyaSmgKi2Hv
-X-Gm-Gg: AZFdTZdkb3yJGIRmoyIYyldHbXW3tjc5GjW+nPg5mhs3YmA+p/YqyV7VTWhi07vpRSh
-	5c+kpYwvTS8lldiQbZ/6vkQ++S9MSh7TvTQZulwWoI7PDshIiL2Aonyi0Dmltn64osywcwRskBg
-	pWf0fqLa3f4TDewuz9bjRsKzpRk4KlUq8EJEidI+L4P3pnpnv4URjTrLsvRdq75REb4eSa7VQld
-	92u3SHJ0svwRuLo0sub9662Ms6IrHKpPi/zq8hvE+82oPQyL0XNTqB7JQAVfO80Spn9K7/Xi46C
-	7xyE0h6cIx2LmlPWvDBlEIO+4lIvaAnWo02MzW14TyVzJkNnhWWnFBId5gGR+eXz7DNRs1ovxrw
-	VzMfyrm2SVAMxPnLQ4VtAQ7V/fba1YNav/G+HJ9QibzJk3wHkUCRgP0GgseMP4yCS/GlASGQk3l
-	P7opFmBtddzkG8KEqN6Es0vBbA18z/EC0SrLF+AwxZl30QKYF6ysC1C7ufs9A3EgqMoaspb5mnB
-	6PZ72BB0qKrkLMPTtLP/zm2iPUtV8G1Em889SaXHQ3x02RBKIpkcPuEb06jM2LuZQCfUkQdoivp
-	joeIkx1FfKE1X3J/2OSKyUWk5QT97I3fPI2rnL/F2Y1V1WnOlr0933Qd+Am7h5Ac4Rwa9eyRHs+
-	4l10LVn/CstsJGJCEoXYH5+LQSiK5CuERRTs9AGyeKYTKetRhC3t2wc6f+2BqcM0HJh4mwczu5y
-	QhugaZfBUJ98aHmjPc286Co7Ma
-X-Received: by 2002:a05:620a:6484:b0:939:fde0:a71b with SMTP id af79cd13be357-949ba6c4bf4mr7707081685a.0.1796278468084;
-        Wed, 02 Dec 2026 22:14:28 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm213187116d6.42.2026.12.02.22.14.27
+        d=1e100.net; s=20260707; t=1796279041; x=1796883841;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZqrU1pLQSH08cJP1lU2TM6lDnb3xnBb9W07Iwf4v4b0=;
+        b=EP5jWIN1UPFMBn/7ihQeJVIIksG4L25oOUyQG+jdmX07opPTzqAj9OISCxExzzIcSV
+         a+vJrNM5K6tgQsNpj26L2X1zhzLcgh0ALdhUnslCTc9f1pA7TyBGR1Sku/zBJlZrtELL
+         MJN5dpGicfRHrXZKlkKXSM4x6DC11GHuh0fo312d/Fh3SIxEHf7GWyKyAfp/2XVhPEfu
+         uNkNIrUd2vennjQMLRqkVrAA7UBMhNVwK6dnvKaLRgqWgT5I/mACr1Ficgmc5ArpPKLb
+         Fz/uByf1k84zAGjLSlBqsw+JRUWKZpmPN0VxWZOC1xw3VNZzX+INmIyiXQ+Z+XQhpPCQ
+         oCTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhAzK5knfDhRNQ5WY/uErJ9lxkoSMYSrYVrKMiaCvt5hEWFgrYqMC3jBYuAtRZTXYvHJ9iRW0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7a9fcJ3iikmAcAALLoMQBphANTrPFSC8zhwrKt2kOpdy9381w
+	5GiDSrhcx3BaL9h1G4HaASJhpwY2lQe2tVAsX5xtEydbHK5ewLJTl0xO
+X-Gm-Gg: AZFdTZeZac+7d/1a5FaMHoYG7zkIJxEXkvwFhXTYVEqZSNW4TwYVoRj/nIQfi9Rvgx3
+	6yg/GccgVnzRI79fEeijvvnoL/5fU/QFchWoc3V9/hh5AhuLiozVWZo8ZOI4ZxJUVxLxx+b2PG3
+	VoHhu9dbejussZM9aNq37l8eJwxldwVQjKBVCZlUebuMCEYdKEV9Z0+tRTeNopDptS5UZo7HUoL
+	0+yJEbZZ53P9BzbYyIFkqUnQkE0vSRZCW3RhPWxG33eGXSzJBwUX1JkX/Bz/k8chbNOVn8GkyOf
+	zvoPrTfuELmHge92SRYs8/fFD7IYz+Uxlrlcu/hloQiSMFVKoXOLzN7+ZEGG2R5jG1RqUUZEHpj
+	pt5bZgRr3jYEcFizZCqLkyhNBdMlq5eaPajuIIv42F8DyS0DdvCM5+FOZ31Uo2UwIdgitE5bvSO
+	pNro4b/6mIJg5FAukcMwslCNCu5zNSmA5dEIs7VLSUkHVncD9QBOpmrQIT1vPN6bu2jyFCD/cVn
+	E54pcd7iiL69ELUBl2KuwxQDzhvDEb9FReWK8DffbDdIUOLNd56OFq5BZlDqluXvME5c/UIyn1Y
+	wcJgMviVl0V33NeTAhV7wrIC+aZ8Ly2SHgHC8bw9L67GsoLd6qvi1JesE9pM5DJsZ5lJJ+PO40i
+	s1gl5Y5NdLmQTw4G2VhOsZI2XAoI2VHqZzdgNN+fPayATB2aHBQ==
+X-Received: by 2002:a05:7300:ce0f:b0:386:b827:de97 with SMTP id 5a478bee46e88-386b827e2ffmr33863444eec.34.1796279040655;
+        Wed, 02 Dec 2026 22:24:00 -0800 (PST)
+Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm122877211eec.15.2026.12.02.22.23.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:14:27 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 03 Dec 2026 01:14:24 -0500
-Subject: [PATCH iwl-net] e1000: always cancel the reset task in
- e1000_remove()
+        Wed, 02 Dec 2026 22:24:00 -0800 (PST)
+From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>, Michael S. Tsirkin <mst@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, Jason Wang <jasowang@redhat.com>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject:
+ [PATCH] vhost/vsock: wait for RCU grace period before rehashing guest_cid
+Date: Thu, 03 Dec 2026 06:22:39 +0000
+Message-ID: <179627895906.335073.17960904565008606745@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,81 +101,187 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-e1000-remove-reset-task-v1-1-71d6e9464dc5@telaak.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM2wrCMBBEf6XsswtJwBL8FfGhptO6XlLJplUo/
- XdXfZnhMMxZSVEESodmpYJFVKZs4HcNpUuXR7D0xhRcaL0FwzvnuOAxLbBSVK6d3ngIKfZx72M
- Mgez9LBjk/TMfSV53zqh0+g86n69I9eulbfsADmTBp4QAAAA=
-X-Change-ID: 20261202-e1000-remove-reset-task-f2c8d8518822
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, Joe Damato <joe@dama.to>, 
- Jacob Keller <jacob.e.keller@intel.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
 
-e1000_remove() skips cancel_work_sync() on the reset task while
-__E1000_RESETTING is set. The check was needed when the cancel was in
-e1000_down_and_stop(), which the reset task reaches through
-e1000_down(), and it stayed when commit b4a8085ceefb ("e1000: Move
-cancel_work_sync to avoid deadlock") moved the cancel after
-unregister_netdev() in e1000_remove().
+vhost_vsock_set_cid() (drivers/vhost/vsock.c:832-867) updates a struct
+vhost_vsock's guest_cid and re-inserts its embedded struct hlist_node
+hash into the global 256-bucket RCU hash table vhost_vsock_hash
+(DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8), line 46) by calling
+hash_del_rcu(&vsock->hash) followed immediately by
+hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) with no
+intervening synchronize_rcu() grace period.
 
-Every other path that sets __E1000_RESETTING runs under RTNL on the
-registered netdev, so after unregister_netdev() only the reset task can
-hold it. The check therefore skips the cancel while the task holds the
-bit, and free_netdev() can free the adapter before the task clears it.
-With __E1000_DOWN already set the task holds the bit only briefly, so
-this needs the task to be preempted there.
+In addition:
 
-e1000_remove() does not hold RTNL there, so cancelling the task, which
-takes RTNL, cannot deadlock. e1000e also cancels its reset task
-unconditionally in its remove path.
+1. No early return when other == vsock: Re-invoking
+   VHOST_VSOCK_SET_GUEST_CID with the device's existing CID falls
+   through to hash_del_rcu() + hash_add_rcu() on the same bucket without
+   a grace period.
+2. Unsynchronized plain accesses to vsock->guest_cid:
+   vhost_vsock_set_cid() performs a plain store (vsock->guest_cid =
+   guest_cid;, line 862) while vhost_vsock_get() (line 81, under
+   rcu_read_lock()) and vhost_vsock_handle_tx_kick() (line 575, under
+   vq->mutex only) perform plain loads without READ_ONCE()/WRITE_ONCE().
+   (By contrast, vsock->ever_started in the same file already uses
+   READ_ONCE() at line 311 and WRITE_ONCE() at line 640.)
 
-Fixes: b4a8085ceefb ("e1000: Move cancel_work_sync to avoid deadlock")
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Overwriting vsock->hash.next via hash_add_rcu() before active RCU
+readers have exited their read-side critical sections violates the core
+hlist_del_rcu() contract: readers currently positioned on the rehashed
+node are silently redirected into the destination bucket (or back to the
+head of the same bucket). As a result, concurrent lockless lookups for
+unrelated live VMs sharing the same 8-bit hash bucket can falsely return
+NULL—causing dropped packets (-ENODEV), missed cancel_pkt purges,
+erroneous ECONNRESET teardown of healthy VMs' sockets in
+vhost_vsock_reset_orphans(), or repeated/looping traversal within an
+rcu_read_lock() critical section.
+
+Fix summary:
+
+- Return 0 immediately when other == vsock (eliminates redundant
+  same-CID rehash).
+- Serialize per-device CID updates with vsock->dev.mutex.
+- When reassigning an already-hashed vsock (vsock->guest_cid != 0):
+  unlink via hash_del_rcu(), clear vsock->guest_cid to 0 (WRITE_ONCE),
+  release vhost_vsock_mutex, call synchronize_rcu(), re-check
+  vsock_find_cid(guest_cid) and (under vhost_vsock_mutex)
+  vhost_vsock_get(guest_cid, vsock->net) before re-inserting. Clearing
+  vsock->guest_cid to 0 while unlinked ensures that if the re-check
+  loses a race (-EADDRINUSE), vhost_vsock_dev_release() will not
+  double-delete &vsock->hash.
+- Use READ_ONCE()/WRITE_ONCE() for vsock->guest_cid on lockless
+  read/write paths.
+
+Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Woś <krzysztof.wos@gmail.com>
 ---
-Sashiko pointed this out while reviewing an unrelated e1000 series:
-https://lore.kernel.org/r/sashiko-outbox-245054@kernel.org
-I know of no field reports, and I could only hit the window with the
-test hooks below.
+Base-commit: d06ce6f1eb5e (torvalds/linux)
 
-Tested on a CE5300 board with KASAN and lockdep, using test-only hooks
-that queue the reset task in e1000_remove() and hold __E1000_RESETTING
-in it for a second. Without this patch KASAN reports a slab
-use-after-free in e1000_reinit_locked() from the reset task, with the
-netdev freed by e1000_remove(). With it, e1000_remove() waits for the
-task, and unbind and rebind work with no reports.
----
- drivers/net/ethernet/intel/e1000/e1000_main.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Locking notes:
 
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index a52fff0259a1..d79e7ca69792 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1270,9 +1270,7 @@ static void e1000_remove(struct pci_dev *pdev)
+Two locking invariants matter when inserting synchronize_rcu() into
+vhost_vsock_set_cid():
+
+1. Do NOT hold global vhost_vsock_mutex across synchronize_rcu():
+   Holding a global mutex across an RCU grace period stalls all
+   concurrent vhost_vsock_set_cid() and vhost_vsock_dev_release() calls
+   system-wide and is poor kernel practice.
+2. **Serialize concurrent VHOST_VSOCK_SET_GUEST_CID calls on the same
+   vsock fd**: vhost_vsock_dev_ioctl() is an unlocked_ioctl and
+   currently does not hold vsock->dev.mutex when calling
+   vhost_vsock_set_cid(). If vhost_vsock_mutex is dropped around
+   synchronize_rcu(), two threads invoking SET_GUEST_CID concurrently on
+   the same fd would race on vsock->hash (risking double hash_del_rcu()
+   or concurrent hash_add_rcu()). Taking vsock->dev.mutex as the outer
+   per-device lock in vhost_vsock_set_cid() prevents same-fd races and
+   establishes a clean lock hierarchy (vsock->dev.mutex ->
+   vhost_vsock_mutex), as vhost_vsock_dev_release() releases
+   vhost_vsock_mutex before calling vhost_vsock_stop() (lines 804 vs.
+   819) and no other site nests the two locks.
+
+Note on vsock_find_cid() re-check: Calling vsock_find_cid(guest_cid)
+after synchronize_rcu() and before re-acquiring vhost_vsock_mutex
+preserves the exact existing lock ordering (never calling
+vsock_find_cid() while holding vhost_vsock_mutex).
+
+Tradeoff of Option A: If VM A attempts to change its CID from C1 to C2
+and VM B claims C2 during the synchronize_rcu() window, VM A's ioctl
+returns -EADDRINUSE and VM A is left unhashed (guest_cid == 0) rather
+than retaining C1. Because changing a live VM's CID concurrently with
+another VM racing for the same CID is already an exceptional error path
+(and existing callers do not expect live sockets on C1 to survive a CID
+change), leaving guest_cid == 0 is safe and prevents double-unlink on
+release.
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 88a310390..e8000c72c 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
  
- 	unregister_netdev(netdev);
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
  
--	/* Only kill reset task if adapter is not resetting */
--	if (!test_bit(__E1000_RESETTING, &adapter->flags))
--		cancel_work_sync(&adapter->reset_task);
-+	cancel_work_sync(&adapter->reset_task);
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+ 		hdr = virtio_vsock_hdr(skb);
  
- 	e1000_phy_hw_reset(hw);
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -832,6 +832,7 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
+ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ {
+ 	struct vhost_vsock *other;
++	int ret = 0;
  
-
----
-base-commit: 68be40d53028e490d37ff7e754dac4afae2ef421
-change-id: 20261202-e1000-remove-reset-task-f2c8d8518822
-
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
-
+ 	/* Refuse reserved CIDs */
+ 	if (guest_cid <= VMADDR_CID_HOST ||
+@@ -842,28 +843,53 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	if (guest_cid > U32_MAX)
+ 		return -EINVAL;
+ 
++	mutex_lock(&vsock->dev.mutex);
++
+ 	/* Refuse if CID is assigned to the guest->host transport (i.e. nested
+ 	 * VM), to make the loopback work.
+ 	 */
+-	if (vsock_find_cid(guest_cid))
+-		return -EADDRINUSE;
++	if (vsock_find_cid(guest_cid)) {
++		ret = -EADDRINUSE;
++		goto out_dev;
++	}
+ 
+ 	/* Refuse if CID is already in use */
+ 	mutex_lock(&vhost_vsock_mutex);
+ 	other = vhost_vsock_get(guest_cid, vsock->net);
+-	if (other && other != vsock) {
+-		mutex_unlock(&vhost_vsock_mutex);
+-		return -EADDRINUSE;
++	if (other) {
++		if (other != vsock)
++			ret = -EADDRINUSE;
++		goto out_hash;
+ 	}
+ 
+-	if (vsock->guest_cid)
++	if (vsock->guest_cid) {
+ 		hash_del_rcu(&vsock->hash);
++		WRITE_ONCE(vsock->guest_cid, 0);
++		mutex_unlock(&vhost_vsock_mutex);
++
++		/* Wait for concurrent RCU readers before reusing vsock->hash */
++		synchronize_rcu();
+ 
+-	vsock->guest_cid = guest_cid;
++		if (vsock_find_cid(guest_cid)) {
++			ret = -EADDRINUSE;
++			goto out_dev;
++		}
++
++		mutex_lock(&vhost_vsock_mutex);
++		if (vhost_vsock_get(guest_cid, vsock->net)) {
++			ret = -EADDRINUSE;
++			goto out_hash;
++		}
++	}
++
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
++out_hash:
+ 	mutex_unlock(&vhost_vsock_mutex);
++out_dev:
++	mutex_unlock(&vsock->dev.mutex);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int vhost_vsock_set_features(struct vhost_vsock *vsock, u64 features)
