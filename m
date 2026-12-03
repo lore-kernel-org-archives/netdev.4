@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273408;
-	b=ZrUZgbBUZ/KJ6QDqmD8WmbezP/v2W2Kp24WgcLIIwOy7Pb2j1TKcfKbj8i4vIGVMy3e5
-	 FF3my2oGYqkyV9T5+6z9FHTTAa96dUtAfbHJ7scXiMVfyvqsTQY/WGd94EfrxGJVt0LJW
-	 bo66hhZVVXUD0UUs/jdrvzPgaJhZ97fuv9pweYos2GV7QAG4K+ze25EzsndLXZXrh4bv1
-	 HemtfuYIrvmnK1ofcBsz/7rphumUaiPLjn8aL3P6W2ytXbJTl6XFRQ20Gmk6qpF/J80x5
-	 czlzzpxb8z76RXQVrmKVaqu0KuvPiB6aWqtFDPzAWRnLvEePmneyG3sgSZZrCnpdfXw==
+	t=1796273409;
+	b=IsotIA5YPRvmm2TVV+5pdefEByzdf3Yw5gcPbL/gSu5ZBKxogtNIUdLaASCxGeEuc0M+
+	 hyPmmni+Uyr1tXfyAtRf3l/Fcw2dL3w8y0cZk2cg6f52ZCUyN+AVxfQrHCwDoiaLYuH+R
+	 CMu7c4g5xAY1Bpr984w1InWdlC1y/El1CqLUPP30g8M2zeqlEq3mb9jl8jGGH3+2A1C1o
+	 NBvzLgTsVzd8Lt5fg3aP+w2gp3aWu2sKt1WUnjSye2DpC3lp3/qv8B3xzmtA92GbByvUI
+	 VYyjocVxysdwfN1GF4VDAkQWuxMBI6eRqsFeDhhFJ7pjMZ7UuWZXSBHOouGWW6q9GUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273409;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Tk+tpPz5ZnZ48o/KDoTgSMhUZv6XnTOlMStrbbONOig=;
-	b=J6vWoYAp4m6V4Z9PQFPppzQymgZPDwdsln4IiEtGE6DVamY6L8rysi2yBGioRuUbnD19
-	 wEQQXn0pOxh/r6HoeABUOjavju3ojJm1dw0Smnoe3azUv5CTETjh9bIWwCHrwRRi62/C7
-	 o8jCjr8P8QsEy7y3Yu5MbsxJIBMY3JYS3cDr3MzAzbtRYGiwDYG/6w1MlsnpjT3M/o9R4
-	 FMI8fcUHRhRowLReUU45/KwWN+w4kTi6/85llTNLG4GdbV9Eupv4/COFwf7DbmI51LeZ/
-	 dU4hhixIiNcPcmxkGpfEnA9khQsB34Su+lhjUFS9VY3WoH2kGdmpfZ5nkU2FWe5AN8w==
+	bh=3//MW5DbwX1z1JQzPLOmzljodACwatpVgOAy6ks6eRA=;
+	b=kKbfAUUl/5tpxQuY+zDSV294E6ocECJoSt7SZ6OvqgSVyXVqjMi/GAH5hictroqb697M
+	 mqEzpXuh2z5QcqyW2k3CiGryJekJOnHa/Sonrs+MpAonybfo0+JzdkRAEC/Z6d1KnToGu
+	 7p+nFbH10PocRuvdwDFY/u++gFh6avrEKg6dyPhExc4xEidVP4RskNiVXvgAK+huLmHu1
+	 9qd4Gr93rSU2Z8iw8nwVUUJlBp1Nvse9w5Np4l3jc9lAmy7bjO8BZZHQJwnDm1d/PHODv
+	 X67glaseTgwORNrrQesnHw1k/f89ayNSaHuZhM2tPkChDQRlQQtmZebwUbB0ukXDJNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQtF+LE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhBYhA3T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97834606A33C;
-	Thu,  3 Dec 2026 04:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8570606A68B
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 04:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQtF+LE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009F41F000C1;
-	Thu,  3 Dec 2026 04:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhBYhA3T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C741F00899;
+	Thu,  3 Dec 2026 04:50:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796273408;
-	bh=Tk+tpPz5ZnZ48o/KDoTgSMhUZv6XnTOlMStrbbONOig=;
+	s=k20260515; t=1796273409;
+	bh=3//MW5DbwX1z1JQzPLOmzljodACwatpVgOAy6ks6eRA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AQtF+LE1dYvnDIcrW9WwjN2pdOGxuToFb/yK4UpKPcGdjch+fonw740apBRuibeXU
-	 vwiEfnag5D1xDj2tsvwa0jZjC1oEYYi9XUvW4t0ref+dEVyyO091uk6Fzs6qIMOosY
-	 6Dw0A93oBiwY76XF1nchcRUPBAYdBIHMdM6puwC+i39A9J1qY4TkT5HmD7NhawrRHt
-	 GVDHfEPYunBLA5NPnEqOwIA9dxZQYyMdmeC4Gu9dNWZTpr/kNT3i+NgXB3NyGkFSmf
-	 LcwGWQC4ZG02L4P7aYFplLfaBAn9DvYfdbcq6WAYJtCvyRDdOT7iasi6uuzY4GDi8a
-	 sEJF6IUvIzdtg==
+	b=jhBYhA3Tu287m/YQcwLGPYD08sX5fap8RADIgn1WgmJfuBYH2k+0b0BL2sbvEn+o4
+	 Bcw1RzwN8hdv92dLRjWQ/jFmkA2CyHUjsLLcvw9xgIJLeaOObzROMrtO68OQArHPpY
+	 uJOc3g6kXHaGb+PCIaVwrbMOXUM0JjVFU8EuHvRKYwa7XIbUnzBqq6K8Rvy3GNMeVm
+	 kX9fgiITp5XLlirBaglX0RSSBm3oxVVXLx7Pq3dRJftgPoREOlB00b/KlzM8dn1Cln
+	 M8uNgzEI3T8bn4efMznSahq/T7SWn/ksMzZs1+JIK6drkB+Le2We0oBQR5t0KHXK0S
+	 GNRebzqjigs0w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8803808236;
-	Thu,  3 Dec 2026 04:50:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718183808236;
+	Thu,  3 Dec 2026 04:50:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,36 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tcp: fix spurious RST when SYN_RECV race is lost
+Subject: Re: [PATCH net] net: stmmac: dwmac-socfpga: disable split header on
+ Agilex 5
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179627340649.2363143.7259286818173446259.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:50:06 +0000
-References: <20261125124653.289409-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261125124653.289409-1-jiayuan.chen@linux.dev>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: xxx@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179627340799.2363143.16513928345050538946.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:50:07 +0000
+References: <20261126031300.211248-1-jjc@jclark.com>
+In-Reply-To: <20261126031300.211248-1-jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ rohan.g.thomas@altera.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, alex.cramt@gmail.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 20:46:52 +0800 you wrote:
-> When the last ACK of 3WHS and the first data packet are processed on
-> different cpus, both can find the same req. The winner creates the
-> child and adds it to the accept queue. If this makes the accept queue
-> full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
-> RST when tcp_abort_on_overflow is set. Only after that it finds the
-> req was stolen, and the packet is fed to the child.
+On Thu, 26 Nov 2026 10:13:00 +0700 you wrote:
+> On Agilex 5, received IPv4 fragments are corrupted when RX checksum
+> offload is on.
+> 
+> This was observed as corrupted downloads on a Terasic DE25-Nano over
+> a PPPoE connection with TCP MSS not clamped. It can be reproduced by
+> running ping -s 2000 to another host on the LAN: ping reports every
+> reply as corrupted.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] tcp: fix spurious RST when SYN_RECV race is lost
-    https://git.kernel.org/netdev/net/c/7e11cfaed2bd
+  - [net] net: stmmac: dwmac-socfpga: disable split header on Agilex 5
+    https://git.kernel.org/netdev/net/c/aad22dd62f2e
 
 You are awesome, thank you!
 -- 
