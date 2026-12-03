@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269294;
-	b=frux7XrCrTejZbdK//du/tS2LrUPAVDOK8Z5AA9G8wYugmmkBXAlJkcFJRW0qk+v2gNS
-	 kql+BtKE8TTkHwAcOtkuiojMsHKQoZFaJZQviIuIc474tsz+zQ89ktMD7+Cp+vAdSap6j
-	 GwIXgTGFb2z3JaP9uKWfxdiXxL3jzaSULnwiw2hjTYmW3RHiSEV61796BaN4bDzj05Pfd
-	 z9PQshV7exP0pvrQXvMCrJ1ZCAi1EkIj/CsGoXhhFCmo0zvq970+b7FIigaOmxeWNDbxE
-	 TsQkiek6BMiEHxVVVCiwSLDWgvvoRpkzvcbIGuwTuJwSgGA1SwzgpBtbhqHpARxgnwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269294;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JXCSFwn4p164YBu4ZAdd5BugyuPaIQKDj5JVu9N41Is=;
-	b=QULbKhxq4h3mDIizVM8rwBPX0n4QQFfHhN7KCzjuEb2/i9xYOxVFbWHot3ZDHPd0+F60
-	 CTDloPG7PWbQi3zjpQr4DalH7AS5g+9/+s+lBqfo3/v+eZEf5QIjVPadAuUZhP5+CvoNw
-	 0K5uMBVJtAL01xhXyPBp7DiItjvLZDwhKh298OVEnePmYFgQ2a7TPksk8ZiQsD2xY2KbM
-	 QP5izdiY4snY/jGlLPKfzcx7aUUQg2DpCRVD8Ga4qqEOZmRpmCNGSrpJdnSee0y/N1Dok
-	 7/ZdO/XOIDTlzB2gqdppRfL/jMH2FzLo4mLYHrffzOYZOCaFRX41hoEAMDwgw+Vd7uA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=DAmavdB9;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796269469;
+	b=ePhMgtI9nrDB7lqSlcNmrGdK/oUYuUJdiKVAY/hIjWU8emQ+3WO/nIj9pMADfET9Jvpx
+	 KZK+0lM+HAwDrxnokRI8QxIsm2LQStqcnYgyHCIdQVTCgJF+xPtmKfHne0jeYDGzbSQ21
+	 YxNHzROHPlbt5Y9OmL74i89ReWVq/7gAuqgZ8hR59qYRNSqE3WU2xhum+bnW3FQVgkamz
+	 kDK9g2l5/pqLkjp2fdijfHJN606EcFXDYmcZ1YVlhQVuwr7exMxIi5uqczsFYh1pYQIDZ
+	 PZty5U6JLGwbHwqBweR6uGO2jBHKX1Y2EHNuFVeKRsSpMNtK0rsWKMJto4gDkbM0/OA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269469;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+	b=MwFqUDsIqFKPC76vNN6lqi+6OSYLdVDDBPoBw9LRs6qFnGYZXbzRMkmBsQ/B2zv28ftz
+	 ZaBLWZn8iWie9LetVWqj7quh2C6Dpo8N6CTnk819Hv5bdANDyEjjXh7iMGOwL6IS/lf3M
+	 8t5vgS7kUymW49WmNHi0I70x4BLcOM3aC4rQ3hfiDKB3rKVm12oSOsofWDSYW2K1qltCp
+	 LsLg6iw6IZG5eHklgtyoPp/J5MkcvEKYZgKQBBJPw9gb30hefPRBonPMY7difFLzN7rds
+	 ban67sZ0O/PG9nxXxtuJpGJxApPc07at9JPCjI5df3Fq7M6cRbzn+FAo9F7csPNo1KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvIhwPKM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA01606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA01606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969DF606A332
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 969DF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=DAmavdB9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796269289; x=1796528489;
-	bh=JXCSFwn4p164YBu4ZAdd5BugyuPaIQKDj5JVu9N41Is=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=DAmavdB91UNx5R3TTNMB8Z/BlB+ah3ZnDF8w5WLWFWEoyX+a5MX8hggBWMEcxn9dB
-	 N5XwyCEkSDPxtgyFcKKxIOJbFL/5+oF5SgGwIGithaxGFxkQLuPal50GGgE6JGU90p
-	 QK2CRH6cXbTPukWFwv4kB1ngfWptB4n7I+S2C+uCxmYB2gQqUi4cceE7aQp1M0I+br
-	 TpNL6MVaCGMXZwsUWN23n0AHhZvLJfjbA4WQtVZU/6sOiTkXN19LB1lSgB9KOyWpqW
-	 KxmKzdja8LMbrN8CnJb98TOg0OTCF/wbQGzSkmQaXc+ELlUssVYcsmgmAXj7CfqHcf
-	 yG3PVlfXiHHSA==
-Date: Thu, 03 Dec 2026 03:41:22 +0000
-To: Alexandra Winter <wintera@linux.ibm.com>
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Hidayath Khan <hidayath@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org
-Subject: Re: [PATCH RFC net v4 1/8] net/iucv: keep the window given to the peer in a field of its own
-Message-ID: <20261203034116.338079-1-hexlabsecurity@proton.me>
-In-Reply-To: <082654a9-aa48-40c0-b8e4-1495d0ac232c@linux.ibm.com>
-References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me> <20261114-b4-disp-fc0634a3-v4-1-f96c506447ce@proton.me> <082654a9-aa48-40c0-b8e4-1495d0ac232c@linux.ibm.com>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 1d486d73ea7e63d5485de08fe0630709472ecc70
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvIhwPKM
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-92106d5371dso6212136d6.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 19:44:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796269468; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rjJNNEv+8L87G+go3olh7LJCrezXCDXuRG0AXt7w4Ttt2itx26OWIFw7hlt5lLSOfe
+         lWCvkknWDXaZ8vTiFSIcIFNTPKSyNguv0UJW0ChMY2OVnQrdBJMQyb0qLaG+HVefESZV
+         ZPeAS1wCpx4Jea7We9XuDtV/G4PFLNzTbCreAuh9WVJMsCFaOSGN1rRkn8Yf5bmlXFhH
+         tzd5cluGPhrYgxDYvng6CIfOyYD5CErOKUrin4dllTiASuSYl3TQv6+ljHDMOYFOoiHl
+         257Ml/lpyf7VUdRPHxw9BdNN906aOnPV674sMLHMO9J0tuC3XVpUYPxSz2Vbjz4F/dZ+
+         sYYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+        fh=vgM0Cx/1BFoO5Gh3CAcy6tG/M5P44gTjEVf7ldV1Vfk=;
+        b=BuNWYreJRSafW8/M4Tm7Pttz2urpCh4ZMJlj0oNXSaC75BsuXrVEBRMutvYEkiSy6E
+         jYplgSwRAUmnllAXbinP3RDJF8jFGvotHBIWc0iRSVHppI3/kHwubqsbzhV1p6Icgfmv
+         K67U8rOadXmdkmy6enXk8JN3Y94Z2HkodM+i3PPORJuzzCWx0YB9pdzq8SZexJko+qsN
+         4hHUHSd+sdVWELpRYiyQunmz8O9mkdR5eS7/Ov9rEeMuvDdFZy4gP100Ys65NU1ZaiCM
+         BhkkHIRtJRS1YRA9PV/hK9iltET896R6Js/U8t5CTKkKOvr8a0lgDfw1RfrDZ06wA9Zi
+         Wteg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796269468; x=1796874268; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+        b=NvIhwPKMaUs5MqZH3cr+mxW8Wt5x3aWT5KEziDEYnnaTdNGJp+lYOZ1hBlQxJdy2iM
+         yYXxyojBUNhVjsxr18bq877gBhRUqbGu8yvDMq5OI2xvSKogHNdaeSzuFbc5Y/wLzH7L
+         3EHIuSZ7JAxbiJks0ZvaIva4k+rmUBaA1fvToAzVyP+SbsVEzOdLWyGBr+Uunp+++gkd
+         8vw6LM+FN4MW1h5oRSb4NDSySnaOLpCgzKTE0rze/6pt8AB6Lp8ghnsd/BM7iRLg9n4K
+         KsH6NnKKccL8WJm9TUP+E5ARQxd5H79dLH07MuIMBV4AoDBilBxsMpiLfNjTdlGoo2S8
+         XW6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796269468; x=1796874268;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VVqdORFxp6EVp8R8uc0k4u8fKi8K7wPvnafODSrfYho=;
+        b=N8JRcygvZOIsCJVSNvePkkIexi4hoAE7LJZe0+Hizh3SG74IpQYk67f2FKteSu6G/1
+         ERi56d/IS2v2SzDwKo/k2TtesHY4U/u896mW7w55seKrTTTwFyQuDONuk8gkascnCuYi
+         /LgOYPKcevFtrb/GD1//hdkzyxTpU+vF/2IvaG8RmUvAZuYWl3wvNe7gZaCvyqRs4Q7W
+         F7zE3D8yYuS76jOEQi1wZpLryZdeIgYVB5GzyhzjRiIjhmvSxAl+iTfjVJlep8BpzGeO
+         RJv1Wna96fKk8Nyfop5vxyc0q4/wDoZPWbSWG2qAhLvuKQmkr29sdMaatBCSvzy45ckT
+         a8fg==
+X-Forwarded-Encrypted: i=1; AL+hErGvtr7arvyQ/Z9rwQM8UvdWAWGlagai8fQ/ywNvcwrmDpuK+7Bu8c1rrY7zOQKmHJX+OGlDMoI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/v/i5U/Gp7TthyRezlkNfCXFnYgRa+MD1VVSq/GAefIyzQFDc7
+	TeVBedx7KuWxmsgs5uBEg2zpo3xf41hKOXQtytM9u4sGffXVfJRAIVnNNjjBGK/0g9n/qEokFdm
+	/anT57rm2peX7u36G1+THISzfB+x81Ac=
+X-Gm-Gg: AZFdTZflQKCyqqguJ2GcTzvAPddC9nKoAL5m3Rtd9nVE1B+Voftj8Z4FK83yIEpID56
+	HWGWNrQ+eeLsVnfjIebaZFFZrWiH2yYlFLpH0/Eljf9sXe7wvqNxTsn85TtSWAzi/TwKA1NRGVJ
+	i7jrBBbcQN4/WANpWwjbpWIp0PvEP6PVcU2YaHUiNjBHQIlhNSVmHhUrmgF+qgMolVzoEJbQ2xk
+	5KJ5tdqXA+rnXhWGcklNY6K0F5uNE80y0+iQTtR3+Q/9fBbE6UPmzsqxuxkge6/+oTlhAa/PdSa
+	a5OhDkDTugFq+C0lym+4vW1bUcq6ZXyK14ZIMgpI7WUvX0C9eXY9WClCiC54qfikEaZsERfRLOj
+	6oJjL7esDpLKAUneFZxgmy5hk3lRb79rv2vWGCSQWOwI9dw+F0K8ejLUyQYrcKtVOJdzDwB9t3p
+	70hIQgynL6ZCChKuIwohi4764q4XypgZiYFEfKTuC0nvg=
+X-Received: by 2002:a05:6214:5094:b0:921:d0e:3980 with SMTP id
+ 6a1803df08f44-921d4eb0151mr14429346d6.13.1796269468439; Wed, 02 Dec 2026
+ 19:44:28 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,119 +104,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com> <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal> <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal> <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca> <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+In-Reply-To: <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+From: Dave Airlie <airlied@gmail.com>
+Date: Thu, 3 Dec 2026 13:44:16 +1000
+X-Gm-Features: Aa3M54pUYf08fQcYa_D-J-OlVrO0FtdSRPbl9GiGWA6EOIuUbu92-VG2u9Mq6z0
+Message-ID: <CAPM=9tx41X+t4u1xPM6Z_EYg0DBRYXLB0Z5sZdi0LRPx1HMTCQ@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
+	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, 
+	chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 01.12.26 18:13, Alexandra Winter wrote:
-> I reproduced both scenarios via real HiperSockets connection, and
-> both issues went away with this patch:
-> Without the patch the fail immediately;
-> with the patch: ran 100x without the issue.
+On Wed, 2 Dec 2026 at 13:54, Alistair Popple <apopple@nvidia.com> wrote:
+>
+> On 2026-12-02 at 12:41 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> > On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
+> > >
+> > > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+> > >
+> > > > I think this is clearly where the divide is. I'm with Christian here,
+> > > > the exporter allocate the resource, then it owns the lifetime of the
+> > > > resource. In order for it to have complete ownership of the lifetime
+> > > > of the resource it needs the ability to remove the resource from other
+> > > > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > > > should have all the information necessary to do so but traversing a
+> > > > list of places the object has been imported and a method to forcible
+> > > > unlink it from that side.
+> > >
+> > > If you change iommu mappings without telling the driver you will
+> > > create data corruption as new mappings can fall to places the device
+> > > is still doing DMA.
+> > >
+> > > The driver MUST be involved in any reclaim/move/revoke process and
+> > > DMABUF already has APIs for that. Managing this lifetime is one of the
+> > > main things it does.
+> > >
+> > > I don't like this notion we can trust one side more than the other, it
+> > > isn't like the exporter drivers are amazing clean things either. There
+> > > is a reasonable level of nannying..
+> >
+> > This isn't just about trust, it's about lifetime and ownership. If the
+> > exporter owns the resource, the exporter should have all necessary
+> > information to invalidate the resource and give it back to the system.
+>
+> It does - that is what the reclaim/move/revoke callbacks are for - to tell the
+> importer to stop using the resource and invalidate any mappings it holds to the
+> resource because it's about to give it back to the system.
+>
+> That necessarily has to live in the importer. Take for example PCIe P2P - there
+> might not be any IOMMU involved, so the only way to tear down the mapping is to
+> program some importing devices specific MMU (or stop work or whatever importer
+> specific thing needs doing).
+>
+> > > Importers are expected to unmap. I think we have to consider any one
+> > > that doesn't to be broken. You can't fix broken with more broken
+> > > things like force DMA unmapping and hoping that there is an iommu,
+> > > then hoping no corruption happens to crash the system.
+> >
+> > But we should allow the exporter to tell the imported to invalidate,
+> > wait for a response and then have the exporter free it. What the
+> > importer does in the invalidate is up to it, but the exporter controls
+> > the resource lifetime and any things bound to it. If the importer
+> > fails to invalidate the resource then that is a clear problem. But an
+> > exporter can at least control all the mappings for the resource and
+> > tear them down without leaking things.
+>
+> I think we may be conflating two things here - the importer contract and a
+> method of enforcing it.
 
-Thanks for the repro on real HiperSockets.
+Actually I'd forgotten one more point, we are just talking about the
+closing down end of the bargain.
 
-> Would it be more consistent to reject a set_msglimit after first SYN has
-> been sent, if you introduce special handling of this case anyhow?
-> (Noticing, that this first-SYN recording already provides some logic of
-> a CONNECTING state, right?)
-[...]
-> If you just reject the set_msglimit, maybe you don't even need to record
-> the msglimit, just record first_syn_sent?
-> Maybe that would even be a smaller patch?
+We also don't want to trust importers at the setup phase, giving
+importers the physical addresses had led to problems in the past,
+hence we why make sure we remap the pages through their struct device
+before giving them the dma_addr_t pages back, it means the importer
+can't just go remapping the physical addresses and bypass any iommu
+etc.
 
-Yes to all of it, and I have it that way here now: one flag, set when
-the SYN is handed to the device. Once it is set, setting SO_MSGLIMIT
-fails with -EINVAL, the errno a connected socket already gives.
-af_iucv(7) says the limit has to be set before connect(). The window
-field and its helper are gone, and getsockopt() returns the value in
-use. The patch is 28 lines added and 3 removed, against 33 and 3 in
-v4.
+In the past these have been buggy importers but they have happened,
+they weren't caught in review, who even is on the hook to review a
+dma-buf importer in another subsystem, like I get Jason isn't going to
+write a bad importer on purpose, but the number of groups that can
+write a good importer on purpose is small, it's more likely we get a
+bad importer by accident. The resource belongs to the exporter, bugs
+stop at it and anything we can do to make importers not open-code a
+phys->ANYTHING else is worth doing, because it's clearly been broken
+before so we are just opening up bugs that we spend years squishing.
 
-In the emulated setup, with the SYN out and the minimum SO_RCVBUF,
-net reads 2 of 8 frames when the limit is lowered from 8 to 2, and
-then fails with -EFAULT and the WARN_ON() in iucv_sock_recvmsg(). When
-the limit is raised from 2 to 8, the peer's writer stops after 2
-frames. With the flag, both setsockopt() calls fail and all 8 frames
-are read.
+We don't worry about bad exporters because bad exporters will get the
+bug reports for bad exports since the pages were allocated by it.
 
-> Even this situation could check first_syn_sent, right?
-> And ignore the SYN|ACK if !first_syn_sent.
+In that sense I do get the "Switzerland" idea. But I still think we
+should lean into the exporter controlling what imports receive.
 
-Done, and for a SYN|FIN too. On net, a forged SYN|FIN for a socket
-that only called bind() leaves it in IUCV_DISCONN, and listen() then
-fails with -EINVAL. With the check, the frame is dropped and listen()
-works.
+Like we have a flow of
+Exporter - advertises a shared-buf available as dma pages or iommufd or whatever
+Importer asks for the buf under one of those categories, hands the
+metadata to the exporter (could be completely opaque), exporter hands
+all the info to the swiss border patrol, it returns the necessary info
+for the importer and it gets sent back.
 
-> See above. Recording first_syn_sent and then refusing further
-> SO_MSGLIMIT and further connects, would make this patch uneccessary and
-> would not be more complex than this, would it?
+I can see this working for the common cross-device ones, but I'm not
+really sure what to do about transport specific things like ualink or
+protected VRAM. Since who would write/control the swiss piece of the
+library in those cases?
 
-"Further connects" is the part I'd like your call on before I post v5.
-
-Not sending a second SYN is clearly right: the listener cannot tell
-it from the first and makes a second child. A second connect() before
-the reply comes in gives two children on net and one with the flag.
-The open question is what that second connect() returns. I ran it
-both ways.
-
-Refusing it, -EALREADY once the SYN is out:
-
-- A connect() interrupted by a signal returns -EINTR and is not
-  restarted, because the socket's send timeout is 40 s by default. A
-  caller that retries on EINTR then gets -EALREADY, and the socket
-  connects later, when the SYN|ACK comes in. Same for a retry after
-  the timeout. With SO_SNDTIMEO 0 and SA_RESTART, the kernel itself
-  restarts the call, and the one connect() the caller made returns
-  -EALREADY.
-- A non-blocking caller that calls connect() again before the reply
-  comes in gets -EAGAIN on net. With the refusal, that becomes
-  -EALREADY. poll() does not help: it reports EPOLLOUT for a socket
-  in IUCV_BOUND.
-
-So the caller gets an error for a connect() that then goes through,
-and poll() cannot tell it when.
-
-FWIW, POSIX agrees with the refusal (EALREADY for a later call while
-the first is in progress), but it counts on poll() to say when the
-connection is up.
-
-Waiting instead: a later connect() that names the same peer sends
-nothing and waits for the reply to the first SYN, as a second blocking
-connect() does on TCP. A non-blocking one returns -EAGAIN, as on net.
-One that names another peer fails with -EALREADY, and the first peer
-still connects. That is what my draft does now, in 10 lines in
-connect(). With it, a retry after EINTR or after the timeout waits
-and returns 0 when the SYN|ACK comes in. So does the restarted call.
-Each of those ends with one child.
-
-Either way, with one SYN per socket the retry is lost: a socket whose
-SYN got no reply cannot connect any more. By default connect() gives
-up after 40 s with -EAGAIN, and on net the next call sends a new SYN.
-When the first SYN is dropped in transit, the second connect()
-connects on net. With my draft the second connect() times out too,
-and a new socket bound to the same name connects. With the refusal it
-would be -EALREADY at once; I did not run that case. IOW the caller has
-to close the socket and make a new one, which is what POSIX advises
-after a failed connect().
-
-One case could keep the retry. For a SYN to a user ID that is not on
-the LAN, af_iucv gets TX_NOTIFY_UNREACHABLE in the emulated setup and
-ignores it. It ignores every failed-tx notification for a socket in
-IUCV_BOUND. Clearing the flag there would let the next connect() send
-a SYN again. That is not in the draft, and I can't tell from here
-whether a real device reports the same.
-
-So: refuse or wait? I'd take waiting, as in the draft, but it's your
-call. And is the lost retry fine for the users you know of? If
-something else was behind refusing further connects, I'd like to hear
-it, so the patch does what you had in mind.
-
-> This warning situation could also be prevented with a check for
-> first_syn_sent?
-
-Yes. The forged SYN|ACK is dropped, so the socket stays in IUCV_BOUND
-and the byte sent after it is never read.
-
-Thanks,
-Bryam
-
+Dave.
