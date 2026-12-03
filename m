@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796299159;
-	b=eWCltBJ7x0ETkrciWoe1nC1hixPpAqtANpE5hifkEWb7sajmd7A/Rh9Gh1MC1rCE+sYJ
-	 tlxT9+9kuu/8dYDXMWe79RLikADA6b1CqhTQ3fjrtZtUifFu4390ObUxxkVsAI5ymmWtM
-	 QZjC8EXDrX2QeVyzdbYfyt/lMb8i1f9BZDio6hIDeMQq0uuVmAHatREK8V8rs2KT2Qlqy
-	 KRdNuhlGSll6H6Yuy6BA2y4uM+dnf6li7UD3mgCSiF4lQqz7tH+KVjmJfDSbvl75YThL1
-	 H5WYrIK0idVN/GPhRmZ7aWlziId4SGBoOprPyr1uSdbqWWx3Ml8I/4saqGBrMHVLc/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299159;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	b=4AWQvT8Mrb2LPPR2U6ohxigGk1feK9XTBg+kkUdX99leMArCzrnA63dhINuC98Nim7MG
-	 p8FDchqHu6FCMq2WiX8+3yaf7mWDFVuJ5xd/vi1CMzxV1F0D8ct5Y75fJBe/ziXzIyfoN
-	 WALVp7YYuX4pGE3q7y6eAYpfImbbfHlEmIdtsKUP7pHeR9rE2CNJ4mXP7qrNXgiWKrDtE
-	 oqur/K57Pu7aYa4mfnA1v+Ak5JyozLLOU5oUrlr8aeb7Aq4bs9AxsBIrEwv3foCjw2aN/
-	 R8c18SXY/jAeCtvS57eEyJ0xANzUnvBEuvU2fQcbn6A3LdmR+7DctyO1RAxZb5Y3Ecw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReArlZ5p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796299443;
+	b=azDEb6Jfh2RDGyYjWmb4kuWDmqzEVlQOiRin1ytOrgWdBXJHVpjxgU1osHdKXi+aNYwN
+	 xfrMHqJbLPI+mLRfPT+d5m9bBGtpejicLRelHoWrUqy/7jkqusVpng1yWLDe9xQvr9nyr
+	 M4aIEu5z3ukZpC9D+RbY+rgNS/87IvZQ7WxwnQ8fOi4/h9klMEVzDA51xTJvq1EXow+4g
+	 6sbkCWT9gDN7FDiQZLmPtLK+BGx9Q4dYmfmL6FgACcfpSr7Wb9A07V0O4n6o0ubDPcr4U
+	 DdsxD7C7xVBvwaqp0yH20W7SWKquoXHZef5ZjkOUwat3QtpnscNE1qm1vXMgncw9V5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299443;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	b=KrVtC/BnJjFPwAlfiTlqVvP2E9LOAS0PuuHIXuJ/PU6aEsgNDd4q3OEqD3XVyZy+zYV8
+	 EUn+HIH19Vz5aHNw5yyXefr//oC8AWPkTrJuPfuwyebsEENiC9HS+3T7nvhaqFWfg96Ef
+	 VEvzblExfZrWL3ywoohAOe19p0pgQPTiqGkqjtu+L4UWpQBtdcw2+NosugRdjUWtmzxeF
+	 JIG1IA9fAhgfAX97bOmn+VuDi3fRc+YlrCj+TlPOOdgcW28WLhfEeGKJVXD2sBgzssgvN
+	 Y27QjUfCKtwPjEb5Zqb1rYpdbO/Wh/Y/8vDpoGmtRTQkV+E6c7iaZUcny9RpeTSq4Yg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0A1606A322;
-	Thu,  3 Dec 2026 11:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B521F606A337;
+	Thu,  3 Dec 2026 12:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ReArlZ5p
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299158;
-	b=Oj7QMg9rIzvYgRu31OpDjG2OMd15j4frbsNI1tY0AMx7Uh+Bftgbzr4iJkH5YACPfeyw
-	 ZRaDR0qG2Q+7O3S3mYteqqcFFozRFrbQ5hrC9mJON9HXcmUu89kvnKaiV+ZHKq/8EQvTR
-	 GBoQrkxFylo/GZtw0NC3GHRObIGuCshVhe+RVWtF3CQZ0FnmhBEs4yaqWIj7ujbWQ5/0R
-	 FWPV6MesWgmvylDv7xMVdB7tUWuyn7Ex8KBqlCNcc5MP2TQN04sKx6ihiuBfexCuAX3Up
-	 x5+sw8PJTSSV0WTXjNGtU0V/G7KyqM1qUNSIdmRzNhTWi2Do6diNULO+mzdvsHsxd1A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299158;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	b=X3rELheudTSIVZybqobiGz3AEJWwRkCAknvBJ89HozBPA3kUsfFQlbBV81Vp8UVla3p7
-	 Cb+kiUTVGNHbiIpQinNI7UVGYmHZAlroNVCBALt2uH75zbmQqRPitYNJ5m+Yt066xpBht
-	 4eZxwCQBYSq+Hg1v2NWdsFLnZbMjf/MGD5fq3JspawvbjG/4bBavl3tzDyMY2OJgTQnNO
-	 kCn/RMJUJnVGWz4RW7pLOzzczRZbP+X8B5t/JRtmgvmssg6vW7XLr7ot8QKdVrOdEMuvg
-	 vhuIq73fxNoQCURINoSjPnL3DcM7owuWNrbkuybsfjrzEmTGmCCVN2m3UHZOmHAVhTw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A6EF1F00893;
-	Thu,  3 Dec 2026 11:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZBSsx8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865EB1F000C1;
+	Thu,  3 Dec 2026 12:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299158;
-	bh=bqJscT1GgmwlYPsNBFyi54DdPX3vCZe4sZYhIvFe668=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ReArlZ5pSLKuA9uWZPs7sP11Iqae092fW5FlSTiSzjXVRRA9NJLkOBUz8l4RTxKIi
-	 f1jeXp9a2WoykvMmQtYjlydTyLHKmni7ox5kc513Z9yU2cPS33dyO1paKqOOtNlC5a
-	 /SWCoNdvqdvQbh9jMqFehjJd99L430FrkccHLLHG/IgnsgRmKNeaEaaGTD0ZY3jIKb
-	 PiHbj/CABRyXYivvd6FATMDWFnS3tKb98FLY3Vt2Gm04io937tp6ssxmKqHAHNqVE1
-	 SR+WunRPprjQgYtOOPZoI4hbjeI0WjSbwlkNK4rJwGxfb/NLPR37Xdniqw0GmC+PN+
-	 FRdIrpvTNw7oQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A7054F935;
-	Thu,  3 Dec 2026 11:59:17 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 03 Dec 2026 11:59:13 +0000
-Subject: [PATCH net] ip_tunnel: fragment IPv6 payload when the tunnel MTU
- is below IPV6_MIN_MTU
+	s=k20260515; t=1796299443;
+	bh=a8wxBkN+GKk2oxd2MbCWgSqzbifnHKSl7XPZb4tM8g0=;
+	h=From:To:Cc:Subject:Date;
+	b=KZBSsx8D9na6AJsD6egPJCqiQnvyBlvYAc9F3yzcsC6uqSsfk3yUB1ZzaBAGSO2E3
+	 J63ZwjwKmFQRxAYT3dydguJRaBJV5V9ywSk07FIF4UbzoigRfMIetz42tkr5HzCPLI
+	 /346wzHz1MaqUm4uNWpf+xP4cgRMA99KmCSYkboSG76+apk5d6GL9CmS4Hzef/BKoH
+	 //kei37eVQ/wvpVtjtXmiJjncYumrlWqGRHjzkmX13gY0M56WIzrMwBsTFOSWI33iT
+	 fcj12oic7JdQbedFwCnmjYnvWbuyuT5ZuQBfv/eRy2N3+tka0KlH5phkJVMDnyUjyH
+	 YXPfKD3ScZ31A==
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>
+Cc: linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH v5 00/33] driver core: Authorize device trust before driver binding
+Date: Thu,  3 Dec 2026 14:03:22 +0200
+Message-ID: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,143 +116,196 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywqDMBBFf0Vm3QETMZr+SnFhdaJT6lTykIL47
- 6Z1d8+Fc3YI5JkC3IsdPG0c+CMZ1K2AYe5lIuQxM+hSG6XLCnnFmETonddmcGHBJSYcHTZ1a03
- vrLJNBdlfPTn+/tsPEIrQXWdIzxcN8VeF4zgB/8SR/4IAAAA=
-X-Change-ID: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299156; l=4820;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=zdMPKPFA24HxJG4e+ggA4TVzJIkn0/n5S8FWsr+mEbg=;
- b=JPOzDVwtTmZI1w/EbT9G7ajxtz+o0lsG4Uljlkk8YAKR7JwM2zsk0JW1q5nZAcsLUV0mNW0X5
- blNnmBJoqbHDmaPU23yUX6wdnKeb1k0FgffBHtlRTl+9JpftlyNBVGe
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+X-Change-ID: 20260915-device-trust-core-12934e618489
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Device trust policies need to precede driver setup, including manual
+attachment, so userspace can authorize devices before they operate.
 
-When the path MTU to the tunnel peer leaves less than IPV6_MIN_MTU for
-an IPv6 payload, tnl_update_pmtu() cannot send a Packet Too Big (IPv6
-has no smaller MTU to report) and returns 0 with the outer DF still
-set. The encapsulated packet is then dropped by ip_fragment() and the
-sender gets no signal at all: IPv6 over GRE silently blackholes every
-packet larger than the remaining MTU.
+This series introduces device trust policy, authorization, and lifetime
+commitment. Authorization does not reconfigure ATS capabilities or replace
+IOMMU domains selected during discovery and further ATS and IOMMU integration
+will follow in a separate series.
 
-The path MTU can be lowered this way by one forged ICMP
-fragmentation-needed message to the tunnel endpoint quoting the
-tunnel's outer packet. With plain GRE (24 bytes of overhead) any
-unlocked value from 552 to 1303 triggers it. Values below 552 are
-stored locked, so iptunnel_xmit() already clears DF in that case.
+The table below tries to summarize the possible kernel command line
+options and system behavior after that:
 
-sit already handles this case by clearing DF ("if (mtu < IPV6_MIN_MTU)
-{ mtu = IPV6_MIN_MTU; df = 0; }"). Do the same for ip_tunnel users, so
-the outer packet is fragmented instead of dropped. tnl_update_pmtu()
-now takes df by reference. For collect_md tunnels this also overrides
-IP_TUNNEL_DONT_FRAGMENT_BIT in this one case, as sit does.
+Command line                        Initial behavior
+----------------------------------  ---------------------------------------
+No device_trust options             General: existing driver binding.
+                                    PCI: existing ACPI/topology
+                                      restrictions.
+                                    USB: existing authorized sysfs flow.
 
-Reproduced on 7.0.0-43-generic with network namespaces: after one
-forged ICMP with MTU 1000 to the GRE endpoint, 1232-byte UDP payloads
-over IPv6 were sent without error and 0 of 3 arrived; a capture on the
-sender showed no ICMPv6 Packet Too Big (4 runs).
+device_trust.default=bus            General: use each bus's initial policy.
+                                    PCI: keep the platform classification
+                                      and its restrictions; device rules
+                                      can replace it.
+                                    USB: devices and interfaces denied by
+                                      USB defaults wait for authorization
+                                      before binding.
 
-Tested on v7.4-rc1 in QEMU: unpatched, IPv6 1232-byte payloads over
-GRE after a forged MTU of 1000 were 0 of 3 delivered and ping6 lost
-3 of 3; with this patch 3 of 3 were delivered and ping6 passed. IPv4
-over the same tunnel is unchanged (frag-needed with mtu = 976 is still
-returned). Built with W=1 (net/ipv4/ip_tunnel.o) without warnings.
+device_trust.default=blocked        General: block driver binding until
+                                      authorization.
+                                    PCI: restrict every device from
+                                      discovery; authorization does not
+                                      revisit domain and ATS decisions.
+                                    USB: leave devices and interfaces
+                                      unbound until authorized.
 
-This issue was found and the fix written with AI assistance.
+device_trust.default=adversarial    General: allow adversarial binding.
+                                    PCI: restrict every device as
+                                      adversarial.
+                                    USB: allow adversarial binding,
+                                      overriding USB authorization
+                                      defaults.
 
-Fixes: c54419321455 ("GRE: Refactor GRE tunneling code.")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+device_trust.default=unrestricted   General: allow unrestricted binding;
+                                      freeze trust policy changes.
+                                    PCI: replace the platform
+                                      classification; removable devices
+                                      lose their DMA restrictions.
+                                    USB: authorize devices and interfaces
+                                      regardless of USB defaults.
+
+device_trust=...                    General: matching rules select policy;
+or device_trust.driver=...            unmatched devices stay blocked.
+without an explicit default         PCI: rules replace the platform
+                                      classification; a device rule of
+                                      bus resolves to unrestricted.
+                                    USB: matching rules select device or
+                                      interface policy.
+
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
-Notes for reviewers (not for the commit):
-- Found and fixed with AI assistance. Measured by me in a lab on
-  7.0.0-43-generic in network namespaces; reproducer available privately
-  on request.
-- Behaviour change to check: for collect_md tunnels with
-  IP_TUNNEL_DONT_FRAGMENT_BIT set, this clears DF in the sub-1280 case,
-  matching what sit does. If that flag should win, the check can be
-  limited to !md.
-- Related, sent separately: "ipv4: do not trust ICMP-locked PMTU while
-  forwarding".
+Changes in v5:
+- When several drivers match a device, reject a later candidate whose
+  device_trust.driver= rule conflicts with the policy fixed by the first
+  candidate's rule or commitment, instead of binding it against its rule.
+- Add KUnit cases and documentation for multiple candidate drivers.
+- Shorten device-trust.rst.
+- Rename the device trust policy default to bus everywhere.
+- Link to v4: https://patch.msgid.link/20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com
+
+Changes in v4:
+- Documentation, commit messages e.t.c
+- Don't fail BT device initialization if WiFI USB claim fails/
+- Rename "adversary" to "adversarial" as was agreed at the beginning.
+- Added new patch to drain usbfs during disconnect.
+- Added another new patch to reject usbfs connect requests for
+  unregistered interfaces.
+- Link to v3: https://patch.msgid.link/20261118-device-trust-core-v3-0-d655875c4bfb@nvidia.com
+
+Changes in v3:
+- Rewrote all commit messages
+- Split USB patches to smaller chunks
+- Introduced special device attach function which works only in
+  untrusted mode
+- Remove the special PHY -EBUSY IRQ handling.
+- Clarify that further ATS and IOMMU integration follows separately.
+- Link to v2: https://patch.msgid.link/20261109-device-trust-core-v2-0-3b12d9a9f861@nvidia.com
+
+Changes in v2:
+- Replace the serio and PHY attachment conversions with
+  device_driver_attach_unrestricted(), restricted to device_trust.default=unrestricted.
+- Add USB authorization on top of device trust: export
+  device_trust_set_policy() and convert the USB authorized attributes.
+- Documentation and commit messages fixes
+- Small USB patches rewrote and split
+- Link to v1: https://patch.msgid.link/20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com
+
 ---
- net/ipv4/ip_tunnel.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Leon Romanovsky (33):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      net: phy: Use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
+      driver core: Introduce a generic device trust level
+      driver core: Expose device trust authorization interfaces
+      driver core: Accept device trust policy on the kernel command line
+      driver core: Accept device trust policy by driver name
+      driver core: Expose committed device trust level
+      driver core: Cover trust authorization and binding with KUnit
+      driver core: Document trust admission and initrd authorization
+      PCI: Use device trust for platform restrictions
+      iommu: Use device trust for DMA restrictions
+      driver core: Allow driver attachment with the device lock held
+      USB: Retain the result of configuration requests
+      USB: Authorize interfaces through device trust
+      USB: Authorize devices through device trust
 
-diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-index 0875474a578a..6ea2bf14047b 100644
---- a/net/ipv4/ip_tunnel.c
-+++ b/net/ipv4/ip_tunnel.c
-@@ -514,7 +514,7 @@ int ip_tunnel_encap_setup(struct ip_tunnel *t,
- EXPORT_SYMBOL_GPL(ip_tunnel_encap_setup);
- 
- static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
--			    struct rtable *rt, __be16 df,
-+			    struct rtable *rt, __be16 *df,
- 			    const struct iphdr *inner_iph,
- 			    int tunnel_hlen, __be32 dst, bool md)
- {
-@@ -526,7 +526,7 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
- 	pkt_size = skb->len - tunnel_hlen;
- 	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
- 
--	if (df) {
-+	if (*df) {
- 		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
- 		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
- 	} else {
-@@ -553,6 +553,13 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
- 					   NULL;
- 		daddr = md ? dst : tunnel->parms.iph.daddr;
- 
-+		/* IPv6 cannot signal a path MTU below IPV6_MIN_MTU, so no
-+		 * Packet Too Big can be sent below. Fragment the outer packet
-+		 * instead of dropping it, as sit does.
-+		 */
-+		if (mtu < IPV6_MIN_MTU)
-+			*df = 0;
-+
- 		if (rt6 && mtu < dst_mtu(skb_dst(skb)) &&
- 			   mtu >= IPV6_MIN_MTU) {
- 			if ((daddr && !ipv4_is_multicast(daddr)) ||
-@@ -632,7 +639,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 
- 	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
- 		df = htons(IP_DF);
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
- 			    key->u.ipv4.dst, true)) {
- 		ip_rt_put(rt);
- 		goto tx_error;
-@@ -807,7 +814,7 @@ void ip_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
- 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
- 		df |= (inner_iph->frag_off & htons(IP_DF));
- 
--	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, 0, 0, false)) {
-+	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, 0, 0, false)) {
- 		ip_rt_put(rt);
- 		goto tx_error;
- 	}
-
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |   14 +
+ Documentation/ABI/testing/sysfs-bus-usb            |   18 +
+ Documentation/ABI/testing/sysfs-devices-trust      |   37 +
+ Documentation/admin-guide/kernel-parameters.txt    |   37 +
+ .../driver-api/driver-model/device-trust.rst       |  266 ++
+ Documentation/driver-api/driver-model/index.rst    |    1 +
+ Documentation/usb/authorization.rst                |   37 +
+ MAINTAINERS                                        |    2 +
+ drivers/base/Makefile                              |    2 +-
+ drivers/base/base.h                                |   58 +
+ drivers/base/bus.c                                 |    9 +-
+ drivers/base/core.c                                |   52 +-
+ drivers/base/dd.c                                  |  192 +-
+ drivers/base/test/Makefile                         |    1 +
+ drivers/base/test/device-trust-test.c              | 2609 ++++++++++++++++++++
+ drivers/base/trust.c                               |  543 ++++
+ drivers/bluetooth/btusb_main.c                     |   55 +-
+ drivers/cdx/cdx.c                                  |    2 +-
+ drivers/input/gameport/gameport.c                  |   22 +-
+ drivers/input/serio/serio.c                        |   29 +-
+ drivers/iommu/amd/iommu.c                          |    3 +-
+ drivers/iommu/dma-iommu.c                          |   14 +-
+ drivers/iommu/intel/iommu.c                        |   14 +-
+ drivers/iommu/iommu.c                              |    9 +-
+ drivers/net/phy/phy_device.c                       |   28 +-
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |    2 +
+ drivers/pci/ats.c                                  |    4 +-
+ drivers/pci/pci.c                                  |    5 +-
+ drivers/pci/probe.c                                |   18 +-
+ drivers/pci/quirks.c                               |    7 +-
+ drivers/pnp/card.c                                 |   12 +-
+ drivers/usb/core/devio.c                           |   12 +-
+ drivers/usb/core/driver.c                          |  118 +-
+ drivers/usb/core/generic.c                         |    2 +-
+ drivers/usb/core/hub.c                             |   42 +-
+ drivers/usb/core/message.c                         |  104 +-
+ drivers/usb/core/sysfs.c                           |    9 +-
+ drivers/usb/core/trace.h                           |    2 +-
+ drivers/usb/core/usb.c                             |    6 +
+ drivers/usb/core/usb.h                             |    7 +-
+ drivers/usb/serial/usb-serial.c                    |    4 +-
+ include/linux/device.h                             |   21 +
+ include/linux/device/bus.h                         |   10 +
+ include/linux/device/trust.h                       |   54 +
+ include/linux/pci.h                                |   18 +-
+ include/linux/usb.h                                |   25 +-
+ include/linux/usb/serial.h                         |    4 +-
+ sound/usb/card.c                                   |    7 +
+ 48 files changed, 4331 insertions(+), 216 deletions(-)
 ---
 base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261203-ip-tunnel-ipv6-min-mtu-df-75896af91973
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-next
+change-id: 20260915-device-trust-core-12934e618489
 
 Best regards,
 --  
-James Sawyer <james@jamessawyer.co.uk>
-
+Leon Romanovsky <leonro@nvidia.com>
 
