@@ -1,18 +1,17 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796274559;
-	b=z+GtiS0HyCfAXiDOijoBYQxfXlp8u2VVSjvlIUy+SeshJ6GRYSIDy8ROoTgZr5Bl3dL4
-	 yEFYsZrl5XPs4nmrp5tf+mXmSK+Xz8RnducU/A6iVVoa9+S46Ll/NVWV2T6KcMeyuJ4dM
-	 ylesaqYdl1cU5CVGfXza20G5qAYBVug20Ae4C6w0fhMt+Hi6nGHzHNkvX78eTyw2OC0zd
-	 c9Bm4fKTl4MdNwZ1bTx47jimBXzytPxcFZitnpyT975vPVtSG/iTVrtCDvSMkXBPiZhuZ
-	 I+tAo0aRlvWX1aGFnYuP6iWHu0zVceQKtg3lpTaeBbA4K3Y9CqKetjQulDyXq06lRRQ==
+	t=1796274557;
+	b=V2mIiIjEDgXjNF06daUtZ0CUKzbz2pHyV/2jxzfdELoFFVUDvgNd8bd2PnAtS8kz3zmy
+	 fb5P7qxpL6DbytuZoYBXWrdIESqwEtxqk1AaPY4M76OqpGXhjiixKykXykO4SmbiYLNLs
+	 xRz7AhRI/aECqyLB4XBRUYumxnry/EywH0zPR/0gtfgs1mA92eYKrWoSNCnF59SSH863L
+	 0a7hvle5yCGWrPuE2WVLRlAaBMg7gctlfy+bjG7y5SRTDSwDtwB2SyIChftGXzl0vrhmr
+	 Jh+kj9kV16ErWNsHRDkSPqFbJEq/rdRdvM8HAce7lmCidfxWwkSrO6ntVrHgo/n/PLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274557;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -26,43 +25,43 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=;
-	b=2QwGVJ22DtwhKZaSO2VuoIFLv4TJPXjsdm6PhQi+wUIOhJHcNENyIEhdEadqp93rQ5HP
-	 NKyGejM1/dnPGH8D7S6qIBJMQUWNf/YlfcIPKEeKT2EwPRn4980JnBtScsdfnyXT6dgzr
-	 ugadKYF0W/0nY9eUEsoJkCPmnx9w2xU1SPYCw2XZOOUCpfBqdINtCz4EBtnkkNd6m63QT
-	 RWTJ1RND+MzIs+Y2Akld6XIq8+wI4mftVqVrNd1TvZNS3fCSl6t0j8EeQ2nFEpdRh5TSX
-	 WLn6RT3SSv0CBSlnnHwTLKmvHDNNMWx4kuqlydFLhAfetyEIRdZwnwUq5F8LV6fHRpA==
+	bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+	b=Napxa6SzWs+fIqSplnkKKxw93NVfXbOhoyqSoxXyAfRkOo0BWW9rbz29am6I6OXu0wvD
+	 ZQJmNev49rifqdwZmjp6bSNGRViQZsxSai5AVvvewqgajAsr9s4TuARoGUeqdfs2tS/vE
+	 1zv+3ZWv2BuaUuU5+10kFVvH1rxlzRHjQ6s9m9rZuqgNWKXy6776aDrEz5/VZdWLdgAo2
+	 C2tF7rlLIeJ3FSUEFpBVSOxavfy+O/hcrU1Xnbb9I1v+9m+iWAEK08aspoVC/PTRqtNma
+	 ulfRBPm4foVbqGnR+dNqwuOCLWk+n5N3LFX4hY/s4Tl5UH60rWbqgXoh4MA00dGo6Yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=altera.com;
 	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=dOmsHA9R;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=b7Y9bfGa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
 Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010041.outbound.protection.outlook.com [52.101.46.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A837F606A682;
-	Thu,  3 Dec 2026 05:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A837F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1008606A32C;
+	Thu,  3 Dec 2026 05:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1008606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=dOmsHA9R
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=b7Y9bfGa
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UtlxLk0K0R5/V49x7dHlNYoOj1YkXfgH3NFziR96NMgVrGcuvAPco4FbrL7qUVEDXoJswleC5JWtHPdzdA/Z+ypGxCTDPfr+TE1o1VsWfnjud7odpKQDb+eJaBixrQaf5QyKR5eO6vzZqPjrdyN4CQEC5A1J8t/2YOMAu5gUybqBn4Zkjacw0PT1lu6bBM59YtMDqeX/uGzcwwn89Cp2b8SKzMCyIGZsDO8E+BCOsN1a5G8U8qEosM0EXLhZUg7uffo9Dl3gpTAW9CSyKwvyDlUb4uk8rTeQ/sxd0KGbmVf0M21QCCfzO6z2EucO3lGxm8TodyLNyUbapnqBRHmhfg==
+ b=bvjJt8jEeCwWK+LYG2Gw8lD3wFoHGmdHxkkMsQ9/vj3XntKclO6aRWczu2HQK0BCD3iOS3off5EJTNUpDIrzCeVq+gpN6d31gRovU5C+CW43uZHnUpVkw92GlXqxAW/0WnU1M1LD+ZfIwEA1M0Tx461sbPWNEVngfN8VdM2cBRe7+lWTDi57yWRpa8xtMdaeNQQQurSd4kyPjHP01V4ZFAPtz/ySJ5kBOL6SC14yVKzTpTrAcZ4eKV8EKT9eQZ/GOxxoC/WtzzJ0jVP6NJS97fVIpOWT6/2skUuhW3JHF12LZj9fnP28X5oeRx2XUOSFZDdOqxYg3JjTaQPdQV6/Vw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=;
- b=AHezN5AyBXrUgjRlj+2C3UaQm6vvGLyw/O4DRbixYEucBJgiTXi046XLasAnvfQegAXBhmJVQY2JZtTc6Hb0V8u7YiwcCJHxZQnGgo/I7FzRaGw3TCKyMF9QwK/ME/3oZQiLKVykg8heg9on42soteVDlgxdr4pq8yUQ7FPWMzpSajJ2mtsDS0S2fj8hp2qNVCUp7qgLRrHTKsmPIt0XG7rGAGImGxkvvieYhHMhJukXYLQTAAGjJlLfku8ulZeXjdDOJpsITqInXklxeH/Y8s5IXcoUy573r51QutZFH90ZorTN8dQgy6PWMcswl1rII5dqooxbkITqLI10lBmVoA==
+ bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+ b=Syc606GT7VdmDTEe822BEFUOSkWA1uQ8lEeXqXjZAY4Nm3skVBiTYVZn8Ibb85+F+4KgIc95kQj/rE0XGz0ZKp82DXNB4w5yGZ34boi5/bhcOX8CFe8JjjhPPcMWVqdrJFHcHoGUGL9wEanJ1JNaS11j3btK7ZAHgYKaMyuIO+04LjWNQQlumoYJ6dKCaK3vnEL3w+5Xrqne+p8gyH3SYMjBGROvt/Bbfhn8DyB5MAc/cv9JZZEML6NduczxRMG1VFojuwSJaGiYBcEt7M8dAdgbwWdLjaVBITawcs/SoKtwx0SklnkEESE/7Y9i2+qqpn30/hfM7odLX0XOy+jzyw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
  dkim=pass header.d=altera.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=;
- b=dOmsHA9RLcycfNDA9TMwE3Wmg320mWGCa+NnjMIcPfnuJcNY0RQ2rYgT9464TsrPDJle1Vjt7gSiOKbxMQOp/UglsMidQyUtXLrMoCkjKQ1K0KnrgZWqfpsKLEOPsy7WvDfncWkwiRqiAZFN9PQzyNRcQHHqXieheLy6P6n52pISiDtOUPJd2dspQKxgvAwMq0NuiepgubbKUWWLL5mjcvlQ0j+sI9RpwK2GiFfK7n/f8z37hb6kvhkRgLQrcuIEuKr6ZvN+ZQsfaN8XSx4sBw4o/a4e0BoZuiQWtPD26vz2JSxE7hZPMqBAaL4ZuKmSO6jrZmJCa+cUjPgQ3Dm8SA==
+ bh=kLa3GK6ueNAISkfOvOWb9nt7wSEhmlcG7+NmETMaJew=;
+ b=b7Y9bfGa62C1bdbHgaZr6RXtszOpPNmg8szyhPu9x13tn6YhZoUP6hbq22rR4P8Q2MlsJ4sZtaCIJFTEznp9RLdie+WXOPoHDvPwXHZPoZCd5v53bMuRY+Bluk1pNV0wuxKAFvAASd/dAB9oJxCl9Lqm/t9D7DvNy2uaYcLJ8bMHpaAiKzuSm31D9GHoZQAjUopi564/SkasD607yJEeUal2YcFHSszJGzo+jWNVcTvcvOrxzqIcF9nnpSGuz/n0zNKjqYtD8yZ5Rigma2i368/yJESutB8Q52srNE1vD2u3juxVbc4Zk1PYhWxC59oNmPnFWv4xAajHo/rO+b5xHA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=altera.com;
 Received: from SJ0PR03MB6964.namprd03.prod.outlook.com (2603:10b6:a03:432::18)
@@ -73,7 +72,7 @@ Received: from SJ0PR03MB6964.namprd03.prod.outlook.com (2603:10b6:a03:432::18)
 Received: from SJ0PR03MB6964.namprd03.prod.outlook.com
  ([fe80::b965:bfa8:58fb:e775]) by SJ0PR03MB6964.namprd03.prod.outlook.com
  ([fe80::b965:bfa8:58fb:e775%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 05:09:13 +0000
+ 05:09:12 +0000
 From: muhammad.nazim.amirul.nazle.asmade@altera.com
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -92,12 +91,10 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 1/2] dt-bindings: net: altr,socfpga-stmmac: Add altr,socfpga-stmmac-agilex5-tsn compatible
-Date: Wed,  2 Dec 2026 21:08:59 -0800
-Message-ID: <20261203050900.32211-2-muhammad.nazim.amirul.nazle.asmade@altera.com>
+Subject: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: Add Agilex5 TSN GMAC support
+Date: Wed,  2 Dec 2026 21:08:58 -0800
+Message-ID: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
 X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
-References: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: BY5PR16CA0002.namprd16.prod.outlook.com
@@ -114,129 +111,132 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ0PR03MB6964:EE_|IA3PR03MB7620:EE_
-X-MS-Office365-Filtering-Correlation-Id: 99ec576b-d026-40be-4787-08df50fb9253
+X-MS-Office365-Filtering-Correlation-Id: d4c3e175-c49b-4294-7dd2-08df50fb91d0
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261026140227099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261022113327099003|261026140227099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
 X-Microsoft-Antispam-Message-Info:
-	Dl97XuvcnK0gdGPioQeYi7SJy+WaRv6BpClXYmtiwcdaO2bIOl9WEfz7Er/ARLhkRwjRsT2eJrlcGhPtU6rNNeD1tRwTeBjxjRIq771pE8LSGTepQAjfHGE0sVO8NYNm96mDuVv3qYYXXLaXn+Nz0zCGKjaJZyrJ85FpxZTGi65d3WwwOI5rG/TDz0wN4pRTeH3nBkkJtj9z5suIx9pTr/G7jJU48LiHxxgdvcJNi0ZRBlXDkq7/Tz1IGI8tzNnYoafQjYa3GzDYGdFGMZVoXNXqvr6cHGJru8FICmPqveOI9zpeQV9YW8t9TlXNmr/uUwi7kAKeAXnyFpgVVoHNbE774ifaf1m13FJ0WwhSik41h+0dQyxQcrToPLjrhpEvBV3jneOHuWz8dP+w5YpWWDV16mbZY+4+IkLwZuxlaF3f8YYoYnsKdl6qCtDjdXAC2y6dujlhUBXXDt0mV3aE481qF3NOedQxGD/UkE6gJxNHMpGl90zuh7vOrli+7dR436qaKfYRE1amNgdz0VsuyJCzZdbt/Jc2Flh759yWrupcy/cCPlN+3kvWUwFcympqAlkdIUtuGeJ12dtLrgsSBqWBlcq2DieZNzh730hFAwEBpzwdGivcHg1T+RKh/Un/Tq8KtCC/T8WLs4WJaP1F1jawMTBs4sWXOV08jNbmV6A=
+	jZJkhmhAZuDf9z/5I792vRwHbyYfA3MiiVSEZU0KKQqUGJ46z6Fovvd0SKd2rbxVvWHBw9CGXAa7q/t891TUd87uf9AKKNqE3aHAW3+j1rEEpxtHTLiXSSLRhIhdlMCwXlLLM7wT+emWmkZrIGcoHyESw+GJ6PpdwdRdcTQNnUIauS668/jJJWbwUAeQM/GYdv0Egyd737i//wxW6N72rExATvMWF0FQHdtlx+Np6yWEZ1OKj0WJwfT4k1uNu1CI5EglkKawFow5VimJMv1yFd/+p4QjEmLYbogu+3Cwuw0KDFsdX7q80Hb43zopUVJBTgd3ozYIZVj9shY5nD5RqGAU3osb1URKnYkaL4xlwl94OuHp0P33rHfrK9kWgqY8Qk3+po/ezcas6TnOjqLKVopfNvGiS5dPfk2UO0rAXaDvKGcURRLKcEx/Zz0oiGrhAm/0OJCsxZfnMwxbos5GakqPf2PIOEXQBxjsFex3VQO+sAp+135tJfK+o0A3kDZHbhwAZNwcFAOxrXxT5NRLyN12gRHoZ2NEI2mUmTw3JNwF22h4GKPnNe7MRBEUb6+YmdavWYzL3WwIgSH+DfTDhocJe8q8DOBmpeUp7f2zwALtf9pMg9QkFKlkVC4mmXo0
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261022113327099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ca80HXda3KMKm/FB7X8mzXHOZJA3aRccmXHxTSP6/HkzQctaPgwMynybmPaA?=
- =?us-ascii?Q?Fma4rexToFWcpsPnk9g9qR+IOjWbBwVcntsADOq+7kTd6u3w1WPDhwDoBlgB?=
- =?us-ascii?Q?q3CaDHW6Fbv2p5UkKVgbR27gUwXyeHQHc+V+Yrfi5cQSVMy82OXl92RnaU+0?=
- =?us-ascii?Q?cjfRh5rQO1nCZpZ5FsMWjEcpJahH/GAr7G8EiDXgXCFvYUXgRdKHG0PKZO1I?=
- =?us-ascii?Q?elvNVSErw8PXMHEPX8GMgx1GKJQZ0GpYsECZ6oif1dzWSgNLoEW6ZFiXdk/o?=
- =?us-ascii?Q?B8xRJsZ8e4JpvdJQlgHzttFwsLK4ooX54nNbvHWEP8GxNtQRDngf5Wp+jM8R?=
- =?us-ascii?Q?anV0+KLX8tG8ipxChQlmGX4M+YZ3whUUQd17SBNpZY+By86jSL8x9I3t0uXB?=
- =?us-ascii?Q?gPJ10Y/ph8e57zMoLtcgwAYI4THbeypzIjIxouJL66hty9ivL+9uSmxYocmv?=
- =?us-ascii?Q?R9mpGlhWdrSlL3344DLVAvA0x41uxB24A6eJnb2vxsKk8wQr0rYJ7AQt2lec?=
- =?us-ascii?Q?7RrEPNwVMglS5KR/f/kpzo9lsYPGNDMyXRm/3F4ELCg6MDiiYZw348XUj8cj?=
- =?us-ascii?Q?4+cRlmT5faD01j3s6YnCseYsNo60KurFXZgB4T9jSToKERFOuEouhjNDpciu?=
- =?us-ascii?Q?zstMLcPcj5HfhYcCvDqtil9mHk3lHqbepMNSY+qjia9G4slKGwccBtzF/xDB?=
- =?us-ascii?Q?DIKp+5b3XADNYSrnZbgVt7sBAr4+6vrIXKDgyAJJihhH4JbwfSUFVXjAy9t7?=
- =?us-ascii?Q?WnnMziht4hVO4fov4u4HG5dpG/1AAzgXUHL7VljsMpgfNcKQsFrBMHelGbxu?=
- =?us-ascii?Q?JnhRFNkCELBL3w9D8bTd1pN4Tt/b+wKPnbM6iprtnb73l3F6ru2tIVWp0nnM?=
- =?us-ascii?Q?JKICqkWUNjerFCP+loO6Icmf+2skOtPlJRLM3wbi7NI68mHjM+ZhgAPQo5dA?=
- =?us-ascii?Q?sBXlZXTf/0zEgbw9/2EFORDPx4+MNkAKjGmpB1V9Jvo0T4MJMjC8VWe7rhSw?=
- =?us-ascii?Q?b2w26o+ESnJcz0WlinPT3z+iY7FCdjUyyqGnCUeUNvzWJMGMuXuVdnSufEX0?=
- =?us-ascii?Q?gimL7oggIgG4On5L4V/XcpsvavWeEQxJepsszZtxNODo1Sl68FgxVM2pgs8Z?=
- =?us-ascii?Q?5KTu1DX10SdIpwUgLEy+0RmedxmJcY44M1qoZCvd3CVInrgcv23R8jG1dU2Q?=
- =?us-ascii?Q?tLu67JNmm2USteYkgrfW+c1knbLhJDNuGMH9BDOuDh2Te+LXMNVafJbJhc+f?=
- =?us-ascii?Q?8GvktAsvNvr+vdAJj14z/WeCG198R0MS3tHdlndR720F+Ek4Go2UMp6OkQdT?=
- =?us-ascii?Q?FLAHnmQs5gJRAexuybzVRUoDKNKjdd3/CCdamN7dreH2q+eu5o3MiKEmInda?=
- =?us-ascii?Q?HGyHFQ5WyQ0qE35qp0JkTJOrR1ZWt9KMc3iQgGuWsRT+IwnqBee2keF2Epes?=
- =?us-ascii?Q?sjHCyAXvSU3jZHY7etKEDoZEzWwUxuyAY4I3evLMKYRcQerKai7wE9iQO3Bf?=
- =?us-ascii?Q?9CGaYOIRAJHjlc8298Db68NdXJQqR0hWDkRGoEP9BcypuNW8H1bNqjHkjiug?=
- =?us-ascii?Q?WlXKTNmLxZk4q6CXK0KenkGqOUqPtx+A5o59pcjlt7IdyA6PXsy/noSsgIkm?=
- =?us-ascii?Q?tDPTCliXxOy9LBq+ufIcAT3d3/cyfWu0m53CiFKVvbotoJh9XjS2O6FWD6o5?=
- =?us-ascii?Q?hn8PO/ud3h9jVAmEUpMn2UyVZsdz9SjogFcNc4T5Qq3P8gR2C5aewR2MfCuH?=
- =?us-ascii?Q?ca6G3ZQJJBOJFwTZEguqV8p3jyHEXjTSQjX1bX3ejS8H8rOyup/Bp10s/RZ/?=
-X-MS-Exchange-AntiSpam-MessageData-1: PNS8hNu36AzMcQ==
+	=?us-ascii?Q?qAhFRhq/A6scneSbyWnqOAbAbxU1mi/JMqw1MLEhmPIuE/xpK4/3QaWALt5+?=
+ =?us-ascii?Q?8ZNQpqfb+bjN3pcWAAMBf+cHkMM44muJODxliZpPPlgnsX03/QKZDZ3LIKHr?=
+ =?us-ascii?Q?JNRg6+eTECUDYLbJ70KyIsy6qmWoVHKqAHSKOJjpZk47usqIa3QRFcQgFyDT?=
+ =?us-ascii?Q?1eLl2EnOTTJ/b5K7nCgRD6DQ3S9O2omZwl+yVg3qdPWfmw9a8nXgER6YSfoJ?=
+ =?us-ascii?Q?ABz3ORW0ZLJDe112jIyObbjGohn7V/ZrahFpoBbDkgbYs/0Uj2fcQoYAy/kA?=
+ =?us-ascii?Q?lnojbYY5h3fHceTsYw6Guin9DzWiemTwhoPhikM2r47859JinJtT2jN+iVNK?=
+ =?us-ascii?Q?0jtdR4tABCHuC8HcA2Y06Mf/aAMzG5Veucdd6Fi+gurE0v8Fz7hdY4ygT7bB?=
+ =?us-ascii?Q?pd5lzrqar/C+GzSpiN8Zz3/Q8Ovkzl0kHaqucPpz0m3Ng4P11CQ8Oo2Wtyz7?=
+ =?us-ascii?Q?cE2WM5f0JuNBT+K5UC5AFx5fGpDKRVvWDZ6mN6fqUvIVjNl+xFsgHAV1/CCR?=
+ =?us-ascii?Q?cOTzzg8iDyoIDoYH9Ccb0Vq/8mwXjmiBYSNEaRLsnfBJBOEgEY3nHDycxKME?=
+ =?us-ascii?Q?cJpuEmTp0A1/1tIB30LNq5P1+PLRXHIuyiWmjK4C9qR8yYl/Y3lpTIpbz+6p?=
+ =?us-ascii?Q?0FwIQtz/hQ7af2AsQGuMruOIkeuilw5B8yF8snj6CghehcjVlhh7Fmz7tX7g?=
+ =?us-ascii?Q?uAvRy0GdL+ILssmeCUfYenpBefqdTLbG0l5O9iLDJnpGHtPCfL27vx48FKSP?=
+ =?us-ascii?Q?0PxIl9LtzFcRkv58v0GxKC1bBBeAGg8tqR6XI3oVWkre3odrtGSPnRCemSZ5?=
+ =?us-ascii?Q?yDB1zNk2ix7NBd22fEyVxv4Tj4xKsPT46kFuvMekFdic5imfUVx9tWtg0dnt?=
+ =?us-ascii?Q?7jZRmOwPBYaW8FafhBFBp62qaiu99XDxznJm3ebdZ9DlcUU/Y4Yd4Acaap9Q?=
+ =?us-ascii?Q?XCmrT3S5CfsjLhtVQZxV2TgNTdX58Eg7Lpg4Xojwl/DYdUO6NdtgMiH/MC8p?=
+ =?us-ascii?Q?oomEp83CzJ+R672x3y7pH9iYv9AoCdjDvVeQL2gZsBAUZBL/X//oNKyOKYK9?=
+ =?us-ascii?Q?f5pzKl/cUYi81DjL3XhgVmNb5euf/J5eOivq/iZqu2Uo91HiCVjTdePrU6Hs?=
+ =?us-ascii?Q?3JxBh1Mi7Jv6paBbF0jdAbBX3WOc+GwDuo5v5HvFpB9DNikOvWzDieMCENi9?=
+ =?us-ascii?Q?nfOBgpit+LMk4HAc8wWsNcHnPT+agbeT4/J2k6u/sNhmuduo8nI/YCfkVshz?=
+ =?us-ascii?Q?Yc2zNyZZZMbmD3+eOQZzhtJUTaSsC45GmDqUAmxVQvhaNqxh+45qj/zcM2GZ?=
+ =?us-ascii?Q?4kqdt/LZg5rrexULVhX7gWreKN3NpikgryIFgXmsUSnt8ctjhsAXzfOElliC?=
+ =?us-ascii?Q?YEJcJzCHuLTLBIcQ5sclWUllxrI5o6+aqUiwkvf3N7h+V4YXUJce5ZHmxKNW?=
+ =?us-ascii?Q?2U7gnrvV38j0qFXCxgs3ZkLzWvEfRUSPqK3sfja8ncU9B5QqhMhQD41KVILX?=
+ =?us-ascii?Q?ZGZARbVoBK87Yxy3pCXYRxwPPT4hD3/a39TBSKm4XCu1ZSnMDtvmijAadsZy?=
+ =?us-ascii?Q?l3vRwvHDyt1ecTK8Rt2VNAsjmQLVlHviVmMzc848O9k3FcFt0gJ1ytRjj2UC?=
+ =?us-ascii?Q?RX/lin2YkhvCO26j07I8/mZSJJzeeF/i5Nf9Cc4iTRGWZTYA9xcE989sHqEl?=
+ =?us-ascii?Q?yyGfBIjjYyQt3DlizF4GCfUp9cB39mkFh0d+d+/pI2qY3jYLQ0pgTbR1XybY?=
+ =?us-ascii?Q?in1t/5kabCXcEpgv/D/pWKDaWvNRTgIUiueyD56n43lKrZDGJDwsnZvwlt1W?=
+X-MS-Exchange-AntiSpam-MessageData-1: SrPxmtq9p7Ra1w==
 X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99ec576b-d026-40be-4787-08df50fb9253
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4c3e175-c49b-4294-7dd2-08df50fb91d0
 X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB6964.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:13.4514
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:12.6944
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Akc6q3PXq7yIzIsXLAI1BvqWFk92MYQuMc1seo6EFNJ5U70SF2TKNXNgaEaFgMpiZTowPQgbUzhlpAGVSGd2RHZB3YofJv1Ec7Zg7e+tavzID6DYWubKPJSNLi5VoCp4zSLWnw7sgxwA5KIRZhxBBg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1c5P94/igy7LHpc5AvCBvKZuDhobd12gXV8Nl/OqVIrLJ5c4Q3naLMW+41RmX5gr8t1mDJ/PTGpNCZa2aWUhk6Hq7OSIjiLZWosUm6bacfTxuyIClyVArIQJmD4XAEgmkW5aY4dILIfDNVqPkH/yyg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR03MB7620
 
 From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-The Agilex5 SoCDK TSN Config2 gmac1 path includes an FPGA soft-IP
-GMII-to-RGMII converter between the DWXGMAC and the PHY. The converter
-provides the RGMII TX/RX delays and presents GMII toward the MAC, unlike
-a plain altr,socfpga-stmmac-agilex5 port with no such converter.
+This series adds support for the gmac1 TSN port on the Intel SoCFPGA
+Agilex5 SoCDK TSN Config2 board.
 
-Add altr,socfpga-stmmac-agilex5-tsn for that integration in the same
-compatible items entry as altr,socfpga-stmmac-agilex5 (shared
-snps,dwxgmac-2.10). Do not use altr,socfpga-stmmac-agilex5 as a DT
-fallback for the TSN port; the converter presents GMII to the MAC and
-supplies the RGMII delays, unlike a plain Agilex5 GMAC port.
+The TSN port (gmac1) connects to its PHY through a GMII-to-RGMII converter
+implemented as FPGA soft IP. The converter presents GMII to the MAC and
+adds both RGMII TX/RX delays, so the MAC interface selector must be set to
+GMII and "rgmii-id" is the only valid RGMII phy-mode for this port.
 
-The TSN port uses the same DWXGMAC-2.10 core as the plain Agilex5 port,
-so extend the interrupt/interrupt-names/dma-coherent conditional to
-match the new compatible as well; otherwise a TSN node would incorrectly
-fall into the single-interrupt, non-coherent else branch.
+Patch 1 documents the altr,socfpga-stmmac-agilex5-tsn compatible. Patch 2
+adds dedicated match .data ops for the required interface setup.
 
-Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
----
-Previously patch 3 of the v6 board series; split out for net-next.
+The board-level binding and DTS patches will be sent separately to the
+SoCFPGA tree.
 
-v3: Add Reviewed-by from Rob Herring. No other changes.
-v2: Extend the interrupt/interrupt-names/dma-coherent allOf conditional to
-    match altr,socfpga-stmmac-agilex5-tsn, per Jakub Kicinski / netdev bot.
-v6: Put altr,socfpga-stmmac-agilex5-tsn in the same enum as
-    altr,socfpga-stmmac-agilex5, per Krzysztof Kozlowski.
-v5: Drop altr,socfpga-stmmac-agilex5 fallback and rewrite commit message
-    to explain hardware incompatibility, per Krzysztof Kozlowski.
+v3:
+  - Patch 2: address the netdev AI review forwarded by Jakub Kicinski [1].
+    Only apply the converter setup for RGMII phy-modes, use
+    has_internal_tx_delay/has_internal_rx_delay so that RGMII modes
+    other than "rgmii-id" are rejected at probe time, and rename
+    socfpga_get_plat_phymode() to socfpga_get_mac_interface().
+  - Patch 1: add Reviewed-by from Rob Herring.
+  - Rebase on current net-next.
 
- .../devicetree/bindings/net/altr,socfpga-stmmac.yaml     | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+v2: https://lore.kernel.org/all/20261104040320.18077-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
+  - Extend the interrupt/interrupt-names/dma-coherent allOf conditional in
+    the net binding to match altr,socfpga-stmmac-agilex5-tsn, per Jakub
+    Kicinski / the netdev review bot [2].
 
-diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-index ce1bd5f2c470..a6ffd7b98c1d 100644
---- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-+++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-@@ -22,6 +22,7 @@ select:
-           - altr,socfpga-stmmac
-           - altr,socfpga-stmmac-a10-s10
-           - altr,socfpga-stmmac-agilex5
-+          - altr,socfpga-stmmac-agilex5-tsn
- 
-   required:
-     - compatible
-@@ -42,7 +43,9 @@ properties:
-           - const: snps,dwmac-3.74a
-           - const: snps,dwmac
-       - items:
--          - const: altr,socfpga-stmmac-agilex5
-+          - enum:
-+              - altr,socfpga-stmmac-agilex5
-+              - altr,socfpga-stmmac-agilex5-tsn
-           - const: snps,dwxgmac-2.10
- 
-   clocks:
-@@ -178,7 +181,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: altr,socfpga-stmmac-agilex5
-+            enum:
-+              - altr,socfpga-stmmac-agilex5
-+              - altr,socfpga-stmmac-agilex5-tsn
-     then:
-       properties:
-         interrupts:
+These two patches were previously posted as patches 3 and 4 of the
+"Add Agilex5 SoCDK TSN Config2 board support" series (up to v6), then
+reposted as a standalone net-next series per Jakub Kicinski's request.
+History from the board series:
+
+v6:
+  - Put altr,socfpga-stmmac-agilex5-tsn in the same compatible enum as
+    altr,socfpga-stmmac-agilex5 in the net binding, per Krzysztof Kozlowski.
+
+v5:
+  - Replace of_device_is_compatible() probe check with dedicated
+    socfpga_agilex5_tsn_gmac_ops via match .data, per Krzysztof Kozlowski
+    and Dinh Nguyen.
+  - Drop altr,socfpga-stmmac-agilex5 fallback from the TSN compatible list
+    and rewrite the net binding commit message to explain the hardware
+    difference, per Krzysztof Kozlowski.
+
+v4:
+  - Add Reviewed-by from Andrew Lunn on the driver patch.
+
+v2 (board series):
+  - Replace mac-mode DT property with compatible string-based detection per
+    Andrew Lunn's feedback.
+  - Use phy-mode = "rgmii-id" to correctly reflect MAC-side delay handling.
+  - Rename compatible string to altr,socfpga-stmmac-agilex5-tsn for
+    consistency with existing altr,socfpga-stmmac-* compatibles.
+  - Add DT binding documentation for new net compatible string (new patch).
+
+[1] https://lore.kernel.org/all/20261110200844.2190972-1-kuba@kernel.org/
+[2] https://lore.kernel.org/all/20260928184340.51da489c@kernel.org/
+
+Nazim Amirul (2):
+  dt-bindings: net: altr,socfpga-stmmac: Add
+    altr,socfpga-stmmac-agilex5-tsn compatible
+  net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA
+    converter
+
+ .../bindings/net/altr,socfpga-stmmac.yaml     |  9 +++-
+ .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 49 ++++++++++++++-----
+ 2 files changed, 45 insertions(+), 13 deletions(-)
+
 -- 
 2.43.7
 
