@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796274558;
-	b=B4r2LBVx+X00Bj6fIif51GlzUtgH1gnKxtJctD2mym4BvIuQSQQqzDWywdZm8dyVB8aK
-	 pUyJu8B7AEBoYXhTuo7NOzOgu7jH0WLvBmuozde6a74Kg/fwaWX4mcftTy655jUYQbhfN
-	 U0aVIz3XI/RLuSFBLk0ZIepaXYPektKILb9g5R0oZO3m3FE5H0xym0Shoa98GspsI8fug
-	 RZjjsVJLwOuk9RbgRl9DsyY60TVafVGtADbyslGxDki6i8wVNXPjXabP1lZmlL94D4+U+
-	 bRHPdSij6h5p0fWsoe7FXRp6irGqZvnJ3HMJBh6bI185eYnjXIAqAVFBDCB5UwS3TTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274558;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=;
-	b=VK5D2EvzZ7TXwtPyMdhwQbnrL8mPHa5YNq0qOVMVslmLfRiqNgjg7J8CxDmglkOnWK99
-	 0A5y/eQK0YoIEpU1ct552EwmL+8Etzm/0QZHniQK5zQRmlgDWCOqCRZGincRZtWgRbY73
-	 GJUlptSBqg4WL6AE6H/K2lo6CiSH/EaedG5ZuGcyLRiWkBtVvnVHxr5ACD3XKjlYI94Qs
-	 iwcOhDSaJ7ImeNNSP+hvt4h6gxyoT+aauPbRJzOxc6gCiC1vqVJx1cGFXRo0FwOVi0Wzy
-	 ZgINkAr3pTQEgVkTkkq92OJJkBadYJ/PVvCIbDuDwM5GD41GMabvYAGhe3n/vcY3XFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Da3cF5Ql;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.41
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010041.outbound.protection.outlook.com [52.101.46.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796274721;
+	b=lTQU9rmUnShtw8YFizqd8uJnFvbl1qMWjz/3aylAmEpUdKoojcSRFKmd0YVDoZf3gVcn
+	 4PuJByAeITA0Z12ZtcdTIgZdoP3bW0yoH4OgfUKaxqNqAadA23pEQX0YmjSDrTs7LUsyx
+	 85rf7wNyOLTto//47YRViOYju4Of2Rizyozt9LPVZtYb3IFMw/yzfEtl+KTLWTcGZEoOU
+	 7t4JvsU+/Pps757uAgfRZIL6+dKYOxgwAuobA2VaVf3GCAQC0cuziGl+0QOdlMuEN0fUz
+	 x9aawkBKYMvs///q5vQ5Kh6w4yiT3CWbxorm+RsFuX5Sl1feGaxbm6xEJVI3DvQTHqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274721;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=OYrM39W7bCNhSb1I2095w/W9YRn1a6QB4uEedHMNaag=;
+	b=4RNMy3PGkurbdinI2k3zdAb0ToS5xL9eu23EQkFcrj8IoNHymfbCkSDL8rRfSlC8Hz09
+	 VznvfKqC1jCT4lWhcA+9+HP4ojpBqt+Fk2WYBisIJrMRcJSouwZJE/tE8PR0JYdA8Ex36
+	 6eFKiops2qFve9HZaC3NVFatPObfl3EvnN5KHBFGttKFIGAzHjUv+el3693/ygHcxS3q0
+	 Ivq4JDO3qArQxp42pZxnT+JaUVwMK2nrSIuGEHtI2ZG4TD4CaKJ6ivhaJsFGRrIw7FyKa
+	 VMcdyswaCDPNOAQRaVRT85N/2hfA3ubHasYHfS3pdSlcjmV3hqFiup2dlbYi1uxpf4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Fauagh6B;
+	arc=none smtp.remote-ip=209.85.214.227
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB1E606A334;
-	Thu,  3 Dec 2026 05:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB1E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B0A606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 05:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B0A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Da3cF5Ql
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tDkXDeKZbUzfxydo4RN7FYRT0xirWDqIPrzDuRpdVjj/rw3NyG0LtPM9MC/RCA1Hwt5P5bJINTrT2AFN0uo+ETl2zhOdnR2yqP2PWGPn3p5sYGX2mYavprYdM2XG85Lb198eutwFH9+Z/qMOfcNWbiHA55Pch2co3YuXmTACeYVeB+m5g37d3laiRWgt2eCeUuVOex8SggrYXHNP1ZgmdtC7KTfYbuyBb/r0gIHe7F+I02baeRZN+et29WIbYJz5KvgHpD/lfv5147IWQonHAhopboPclwGBd/SgXtvv0oBodj4FRvX5UStBJiq0nKyrA0DzzeOCWXLS2Ob6XoV8lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=;
- b=ilySTSjHeQPXc2Jcnea4/pNNS/Bhj7tCgNjHYPby0lxTpvE6HffLdN1RsdjJFvy8UvCsGTOo7jzOl1I2b9KA6XHN7GQl0M73t8pcHI3ONFe67Nk7hm+lCTdLEUUhYIZ1XsnYe7sfJ1snBpVJhrUEL+FUF5CzVYtwFFio3zdnUrPKkIZnwapFOVz7urD7d+o2GElq34FdibT/y+E8I0kuyydNFe6XtYA9SFXU4BX6pezVOnqVTmTdxvVPgGox1UJjhLdKpF1Iu046ZPT2jH6wU86BiS9Az4ac41uDnJUgoQHxRY1OAfCVv0yQXciE90G+DhfPCj+gfcmZacFvFUav2w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=;
- b=Da3cF5Qly9dcQcGmTJNeyzlgyTcd5O1NCwELdxqEVWJut9DWIC6mQGsKzbAOrsQin7orTMBC8AmMsIcd9dOxVnkNFS6YZqNzMplDytns2v/vzJU9qzExsRQ/DUVAKRVYOg+hztDt7Rg3MWLunlPPmrEPWCSMQDvE3A3KdrgnVet6GdkGdkZrvRS/3EIlm3MtPrq2zrxmTz/Pa/hzYsYhP4PIwKeUqB7JCv2vRPbjZHVpkWlaP40R725MYkhmKfIGYWSx9CD6/BMJxYhe9+sye1fuxAsiCe1jdgM/EF7KkzCQ6wA8F090G/CCd4CPNoVVN+Qq2Z6JPHjGi7ouNhWFMA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from SJ0PR03MB6964.namprd03.prod.outlook.com (2603:10b6:a03:432::18)
- by IA3PR03MB7620.namprd03.prod.outlook.com (2603:10b6:208:50d::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 05:09:14 +0000
-Received: from SJ0PR03MB6964.namprd03.prod.outlook.com
- ([fe80::b965:bfa8:58fb:e775]) by SJ0PR03MB6964.namprd03.prod.outlook.com
- ([fe80::b965:bfa8:58fb:e775%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 05:09:14 +0000
-From: muhammad.nazim.amirul.nazle.asmade@altera.com
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Dinh Nguyen <dinguyen@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 2/2] net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA converter
-Date: Wed,  2 Dec 2026 21:09:00 -0800
-Message-ID: <20261203050900.32211-3-muhammad.nazim.amirul.nazle.asmade@altera.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
-References: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY5PR16CA0002.namprd16.prod.outlook.com
- (2603:10b6:a03:1a0::20) To SJ0PR03MB6964.namprd03.prod.outlook.com
- (2603:10b6:a03:432::18)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Fauagh6B
+Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f04e3bf46dso104560505ad.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 21:12:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796274720; x=1796879520;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=OYrM39W7bCNhSb1I2095w/W9YRn1a6QB4uEedHMNaag=;
+        b=1ZcuWs2MC0Lezuod1KijkhV11ywv2mm1xXBvAuWsgP0KcaPFBjzJjKd5L6RJqITJgt
+         LkEsAKHrdHfX0QkGqIrlseb5PBg6HvHmjebU8/9XQUIxLicrDVVUbRMrICsN9PwxHI4l
+         9U6r8kkuRLyKX0xV9PPE6yO+/nhOk3+rLtnajD71TFNdXoJIQhcYIX4+obulEsMVWSZn
+         FgnwXbSgQG7SbfbebWd2r9GqPxBmHWxKVUGPeuP1I6cPogJ6/yr5LifBHn0PeTpWwgzb
+         Mq8JmcwAx5Vctb+aIe9DHeDZSpSDbPQtjwfSmqEL6RSOPRLvF41J0Cpc73U4/AaQHKfo
+         CO1g==
+X-Forwarded-Encrypted: i=1; AL+hErFsUUdzludEjivj8TFPg+kwIcN+cDP7aLV3MpurxlKqYRir3zAWkDYFFuu/i5zFZLxcaOA+E7g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rDkANKdHr7fTw6U2vD5XlFMllGFffVLvHqGA+7nf47yCcG5Sh
+	RZW/zFrSpc6bRW/+AlHFiC6D74o7J4IjVmcnPI/r/HRs7kk3Lm8yujiLovq5v57YcuISN/UAmYM
+	QNt0G9K6gX+7Q9uwtl70IBueP3QqWK2uofgZoGacTOMP64G+QvULvM50lLLX0F0tsANbDryhh+l
+	iS4LG4a92JRXFUt0xsnHkaMXW/DNu3qpYUbGeJkMSPGbmEQ+FpUgvJcDggYjgCKFWPanzsFoCxU
+	rY6Bk5RHnyBDxtB
+X-Gm-Gg: AZFdTZcBqQSQm4df+Ts445cVNSwvsmZv3NR/DohGm/ZrAzb4CuE94qqOrY4YKZjy/t2
+	1wMIeurqFsSzWvDSxhJUPxdidJhgLPaPvxNZd+H90JaitZzotlrHD8vbSxDBnnsZ6pbbEcPckLh
+	XSLaX2k7u24B1Jkq99WEMoAxY34PikpD1yX7HG2rKJCExRPDyloHt9cgwwSFMbjordhqJL1XZA9
+	HinPiQhw3W8gdDxkTvO/fPeXxYRCp7ok3i6M+6l0T9yHP2ois2WuNtdcbAgutfehpinWJfIq0Fw
+	G9igIAeIZ+s6D1pyJ3cnnjVU4c/RxPPlqQ9IQ603mH4Nd6SK0Pd2ZSavfxx9U1UxAYADijogFqX
+	yQVJQlMld657opY5MIwEPwTKgbP8SvjIEX6iVblSPIHRxvc4ttdvRcJUvjfaTTGW8IXcPWJKztp
+	GSmDx0IPMvD0N+ZpUH+N50q/Nagvo50oF7ZoUtSHNzaMY=
+X-Received: by 2002:a17:90b:3b52:b0:3b3:b9e4:e3f5 with SMTP id 98e67ed59e1d1-3b41c92a524mr41660303a91.30.1796274720098;
+        Wed, 02 Dec 2026 21:12:00 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bbd83csm979676a91.6.2026.12.02.21.11.59
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 02 Dec 2026 21:12:00 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386ad819860so12886252eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 21:11:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796274718; x=1796879518; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OYrM39W7bCNhSb1I2095w/W9YRn1a6QB4uEedHMNaag=;
+        b=Fauagh6BwmyGmOnbhVQr0mPjDEsSYqBKI8vt0CVZboENvYwMj98tOCRx+m936LLQk+
+         hAp1gHYOwThgIfRXlIN2cZH3rad3yD2jJ4xUNrMhlYuPe+iThvs2EYB5lxbqoXlhYO/1
+         G9vlntpjZ2hJXbCRbQ8BW0R1Th/NlHaXeVL2c=
+X-Forwarded-Encrypted: i=1; AL+hErEh6UKk8vipJz3CQDVuC3c4POBsqAWALDB6bWeJQVH38DW6pjcwYwxYSgWCg0/ferhkeR216vo=@vger.kernel.org
+X-Received: by 2002:a05:693c:80ce:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-3856f254a24mr43760709eec.20.1796274718369;
+        Wed, 02 Dec 2026 21:11:58 -0800 (PST)
+X-Received: by 2002:a05:693c:80ce:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-3856f254a24mr43760681eec.20.1796274717742;
+        Wed, 02 Dec 2026 21:11:57 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm91152125eec.9.2026.12.02.21.11.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 21:11:57 -0800 (PST)
+Message-ID: <3e8ff762-c936-4197-980d-bb6f98816cf9@broadcom.com>
+Date: Wed, 2 Dec 2026 21:11:56 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,225 +106,129 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB6964:EE_|IA3PR03MB7620:EE_
-X-MS-Office365-Filtering-Correlation-Id: f55c7341-57c5-4a55-6f31-08df50fb92e8
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261026140227099003|261102123227099003|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	mpLM8pND/ItghWGtPmg8PM1MLLwVdIfdAouGnC9aiIOVWPzeGT8v4d4RJ4wY4Xe+8ECWqKfubduQw4Mlo49l+gJta4yXefi1Cc6k68CKCGIEfEWQJKz8PS7/9VGZDYe4gRUnIUqhYMwKSiALHLuIlQnhy/4yqFaB39u2UNUBM71clZawxVlEhN7IoWL42HpxpXKDw1r3dQUc06YxVB/w/1KRbzDpGrblowdynZoDgTyomjhu8x3vch33MwSf0/Ue5rMUoiv3lNktgqOnnXSXEnU6nTRgkvliSJabXSoSunJrOgbEXjOpXbLNC0fbRax0BsSJKZUuTJIZrR+INCUMQkT95p9ApltyrG7Cx+BwaEu9tCsGKpbg+Kt8e9mfzU/BZNcm2r8XR6KBfKEtCBjVgG1/MsOxJeZJZXcdPJJNIe+SVvi7I1e3Mho1G3FW4kz1V/ncTfS4EecjhFUbubesVhL/5V+dfYUTzoS3P6OBBZ1Qomp1H3w6I6QGVtk2KhZxEYETySGGimbGr6zNNv7rVgomOaSTydKnzzAeyRSCFfxiZ25SaaaiCuopRadkA3+9xWe6GWe0urHePuNDsrj9S3QTuX798kgJppkMMl5PVyvz+vVG1gb0RwM8gLh2cxAXD+TOOnG/7YHnT9jEm5c1sW0nfYJNmvIEb2LmJLd8urs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261026140227099003)(261102123227099003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xxKfJ+IbeWWSwmzyEp2Ed//v7eMnHC+ZHOsn7+sZWj+szvh/nvHVWos1Ull2?=
- =?us-ascii?Q?1JzurHNNPcJHAT/ko0qK6FXcPLnPAeWo/mNA3jtsYwcJ6L1Zdl/9ID9mWW6k?=
- =?us-ascii?Q?TL7bpT9GHKkO9bc6JJQXufSr4G5j2hZapFbUEa386SbSFYv6N9kzZ0+zE9x2?=
- =?us-ascii?Q?IRaR6sl6VK3WIuJG0Ru6cmpSIyiQmuxuHs2uppIJf3akErCxoOvyIZGj/R93?=
- =?us-ascii?Q?9drz4BvuQYSQ/AeVPyBNX4kv0iWAq7fVxzKeyK2+lOnps6vTna0qvpeBE69K?=
- =?us-ascii?Q?GsKjT3pcKJuXeJttWuxLqz5+2yLJs1eFmjon6qZdD2WqYLop4e911NJzW6j6?=
- =?us-ascii?Q?4osY9o00yoF8TyahOep4w+VoLkLV5NMN/zAlSoiohX2LOoclrA0FIZvkMD+6?=
- =?us-ascii?Q?tBcriN8itRlFRxuDw13YEdEhw07EbJjkuM5rSyLIKuAs0a3mcRyB0P6V9S0E?=
- =?us-ascii?Q?SwW2w80ryj/gaYyXHSuHxY6EsFbreGon2/OWsQlYulYcmvMkgTmYRPSpFBXR?=
- =?us-ascii?Q?PtLT7XwJKcq0HfEOexZWD0S94iDYaWfy9g3q4fEREdG4yPLY5JWqa4HIT9c5?=
- =?us-ascii?Q?0RaWxVX9DqE0HRC73ucP4QZNkvvED9LSW+xXrs39+0zoSampfoXU2wOXmeY2?=
- =?us-ascii?Q?BGlcJsLmDIsCDvaD30s4fwAjt68Uaj0DrqqkRJpr5pmMTzLVRMu2osAgytfK?=
- =?us-ascii?Q?tc1o4miqpdDy4od07VA6hi1vHhhz6FPHfCHAszX+eaIz0H5Y2+UW68zjTtM0?=
- =?us-ascii?Q?04KE1nI13Czo+rVISyfQ4b9KoRA+CwBe2ErW0Rs+0FHyNOvypoFM1d14rESG?=
- =?us-ascii?Q?4j7wTkMNe9zilShDhq61aj4JFo18nriS0gwUD1/Df5EeJNuV1f6cdz0kuiDk?=
- =?us-ascii?Q?3sFud4Gm42S5MhcSqUEONZ9ROFlcbzvg0D+3XoQo5OcRxEDW1nWOTd7Fi2Bz?=
- =?us-ascii?Q?IUUVGFaT4jibjLDT7ATc1xYRD9JSEW8NYBBnRbxeP8woFPq5/M6Zc5rW0F/n?=
- =?us-ascii?Q?VFMACE6Yat4k5DbbyJPOARHjJu9E6AsPPtw/ntAwiiJ+tvxHHQhzQ/RjjLxs?=
- =?us-ascii?Q?sMaqcUURmsRgOwTXMKlLbqCVH/ckHIwBu10MBdEAwbXTQh2SH1R2c1uqWDhf?=
- =?us-ascii?Q?IxsQv1buy1UAjKekYfFVF+b+t2zYIyqqsrelnzZP9RpuPZQ6NtvHF9weU7qQ?=
- =?us-ascii?Q?ZZDxdkKLjx3xjBenq2DAEZBoveTqp08pjQitdeOrSAmVMjlPRj94tY06ENZU?=
- =?us-ascii?Q?kfCLranqwNEdtP/euke0tzv1W0tsnUqzgbiGcyliPGhPXnsBwS3IFLwiMyz7?=
- =?us-ascii?Q?y+cznA3eE+OuSHHgjIduqGfJSAHOUskklgx9tS7DEec5n1tlOEsPwTTTNVNW?=
- =?us-ascii?Q?0oOnyq3YrbzcJCbw5IELxbojPYG/Q4bjJ1e+geH5+iObp0Kx94TL6e7ErVQ4?=
- =?us-ascii?Q?qGZqI1aDxrbJY5Kyfjn/ntWSxK1tKR4To/N1UDtcb6kj3/ElCbd6YCdANo7q?=
- =?us-ascii?Q?BGuxIVm74VxV5K2hj6F0RTn50Z3Y56L5QAgaXjOvWCdLpeeh0A2TEhiuGWvi?=
- =?us-ascii?Q?OCmh+oGG96OjnyYMsJ1/0BHdcJVS7DztDL/tWA9WVdt7GwaoBqQH2g5sZybU?=
- =?us-ascii?Q?tOYW3N6lwNxvTwh7pwxdqJvwlkRgKN7eGQi6jcMXqPipmWWjSmBFu+iUfBb1?=
- =?us-ascii?Q?pyUYKcwb9vGPIA2d3qkDXlPONzd17BmfguqJVC6Fho9HVu+5Qj3xjz7ECv4E?=
- =?us-ascii?Q?I22bsW+nLL5Q8OVwTAzFudNWaC5cyr95dv59Bf/GSWT6dXpus6BTCg39dA9S?=
-X-MS-Exchange-AntiSpam-MessageData-1: r7zxs1oTnwGPKw==
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f55c7341-57c5-4a55-6f31-08df50fb92e8
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB6964.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:14.3654
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JeHC/6irEm5QrNebcbR18MEL01Z0nETEz4slDgR6HTqZV5aqqTZPB57hHwDTUm8HG1TGr1A6aJtMEUC0w6DZx2TMSj+ZJxRiGoQhOYsHlf3fIxVncsEDsKPBxTP2V97ZE9wUpgQymjyehjiMG14Cng==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR03MB7620
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: bcm_sf2: raise BCM4908 egress queue flow
+ control thresholds
+To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+ Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+References: <20261202095725.157121-1-kudzo51@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261202095725.157121-1-kudzo51@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-The Agilex5 SoCDK TSN Config2 board uses a GMII-to-RGMII converter
-implemented as FPGA soft IP between gmac1 and its PHY. The converter
-presents GMII to the MAC and adds both the RGMII TX and RX delays, so
-"rgmii-id" is the only RGMII phy-mode that describes this board.
 
-Add the "altr,socfpga-stmmac-agilex5-tsn" compatible with dedicated
-match .data ops that extend the standard Agilex5 setup. For RGMII
-phy-modes, select GMII for the MAC interface and set
-has_internal_tx_delay and has_internal_rx_delay. The stmmac core then
-passes "rgmii" to the PHY for "rgmii-id", and rejects "rgmii",
-"rgmii-txid" and "rgmii-rxid" at probe time. Other phy-modes do not go
-through the converter and keep the standard Agilex5 behaviour.
+On 12/2/2026 1:57 AM, Kordian Chmielewski wrote:
+> bcm_sf2_port_setup() writes a pause threshold of 32 pages to
+> CORE_TXQ_THD_PAUSE_QN_PORT(port). On the BCM4908 switch these registers
+> of flow control page 0x0B hold per egress queue thresholds that all ports
+> share, so the write for each user port lands on the queue with the same
+> number. On a TP-Link Archer AX6000 v1, whose user ports are 0-3 and 7,
+> the switch reads back 32 pages for queues 0-3 and 7, and queue 0 carries
+> the traffic to the CPU. The frames that the CPU sends are accounted in
+> another set of thresholds, page 0x0D, which the driver does not touch
+> (pause thresholds of 199-255 pages there).
+> 
+> The switch runs in TX based flow control mode (PAUSE_DROP_CTRL, page
+> 0x0A register 0x1C, reads 0x0fd9), and the WAN port, whose link came up
+> with flow control off, loses frames at ingress once their egress queue
+> is over its pause threshold. Measured on that router with iperf3, with
+> the thresholds changed at run time:
+> 
+> - a 2.5G host on the WAN port sending to the router, 4 TCP streams for
+>    15 s: queue 0 peaked at 40 pages and the router received 1386 Mbit/s.
+>    With the thresholds below, queue 0 peaked at 802 pages and the router
+>    received 1877 and 1876 Mbit/s in two runs, with about as many TCP
+>    retransmissions as before (15016 and 14177, against 16921). With only
+>    queue 0 changed, pause levels of 199 and 400 pages gave 1824 to 1871
+>    Mbit/s and levels from 700 to 1000 pages all gave 1875 to 1877 Mbit/s,
+>    while a hysteresis far below the pause level multiplied the
+>    retransmissions (35474 at 1000/500 pages, 10164 at 1000/968).
+> 
+> - a Wi-Fi client sending through the router to a host on a 1G LAN port,
+>    4 TCP streams for 15 s: with page 0x0D at its defaults, the busiest
+>    queues of that port peaked within 5 pages of their page 0x0D pause
+>    thresholds and the host received 377 and 540 Mbit/s in two runs. With
+>    page 0x0D at 800 pages, those queues went up to 804 pages and the host
+>    received 668 to 725 Mbit/s in four runs.
+> 
+> The router ran OpenWrt with Linux 6.12 and changes that are not in
+> mainline: for the WAN port, the 2.5G PHY behind it and the SerDes
+> between them, for the Wi-Fi chip, and for bcm4908_enet, among them
+> earlier versions of most of its fixes now in net.
 
-Store the MAC-side mode in a new mac_interface field, and rename
-socfpga_get_plat_phymode() to socfpga_get_mac_interface() to match.
+Not sure if we need this paragraph in the commit message, it does and 
+will respond to Sashiko I presume?
 
-Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
-Previously patch 4 of the v6 board series; split out for net-next.
+> 
+> On BCM4908, skip the 32-page write and program both pages: every egress
+> queue pauses at 800 pages and all queues together at 1300, below the
+> total drop thresholds of 1423-1527 pages, and each resumes 32 pages
+> lower. The drop thresholds keep their defaults.
+> 
+> Fixes: 73b7a6047971 ("net: dsa: bcm_sf2: support BCM4908's integrated switch")
+> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 
-v3: Address the netdev AI review on v2, forwarded by Jakub Kicinski:
-    - Only apply the converter setup for RGMII phy-modes, so SGMII and
-      1000base-x keep the standard Agilex5 behaviour.
-    - Set has_internal_tx_delay and has_internal_rx_delay instead of
-      rewriting phy_interface. "rgmii-id" is now the only accepted RGMII
-      phy-mode; "rgmii", "rgmii-txid" and "rgmii-rxid" are rejected at
-      probe time. This replaces the v2 behaviour of silently rewriting
-      every RGMII mode to "rgmii".
-    - Rename socfpga_get_plat_phymode() to socfpga_get_mac_interface()
-      and update the splitter comments to match.
-    - Rebase on current net-next.
-v2: No driver changes.
-v6: No changes from v5.
-v5: Replace of_device_is_compatible() probe check with dedicated
-    socfpga_agilex5_tsn_gmac_ops via match .data, per Krzysztof
-    Kozlowski and Dinh Nguyen.
-v4: Add Reviewed-by from Andrew Lunn.
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 
- .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 49 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 11 deletions(-)
+> ---
+> Tested again on an Archer AX6000 v1 with OpenWrt, Linux 6.18.55 and
+> this version of the patch, with a device tree that has no WAN port and
+> no Wi-Fi yet, so the runs above could not be repeated: after boot the
+> switch reads back 800/768 pages for every queue and 1300/1268 for the
+> totals on both pages, with the drop thresholds at their defaults, and
+> TCP between the router and a host on a 1G LAN port ran at 941 Mbit/s in
+> both directions.
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index 4e0187ffe0d3..273ff8b08c76 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -69,12 +69,13 @@ struct socfpga_dwmac {
- 	void __iomem *tse_pcs_base;
- 	void __iomem *sgmii_adapter_base;
- 	bool f2h_ptp_ref_clk;
-+	phy_interface_t mac_interface;
- 	const struct socfpga_dwmac_ops *ops;
- };
- 
--static phy_interface_t socfpga_get_plat_phymode(struct socfpga_dwmac *dwmac)
-+static phy_interface_t socfpga_get_mac_interface(struct socfpga_dwmac *dwmac)
- {
--	return dwmac->plat_dat->phy_interface;
-+	return dwmac->mac_interface;
- }
- 
- static void socfpga_sgmii_config(struct socfpga_dwmac *dwmac, bool enable)
-@@ -90,7 +91,7 @@ static void socfpga_dwmac_fix_mac_speed(void *bsp_priv,
- {
- 	struct socfpga_dwmac *dwmac = (struct socfpga_dwmac *)bsp_priv;
- 	void __iomem *sgmii_adapter_base = dwmac->sgmii_adapter_base;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	void __iomem *splitter_base = dwmac->splitter_base;
- 	u32 val;
- 
-@@ -385,7 +386,7 @@ static int socfpga_gen5_set_phy_mode(struct socfpga_dwmac *dwmac,
- 				     struct device *dev)
- {
- 	struct regmap *sys_mgr_base_addr = dwmac->sys_mgr_base_addr;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	u32 reg_offset = dwmac->reg_offset;
- 	u32 reg_shift = dwmac->reg_shift;
- 	u32 ctrl, val, module;
-@@ -395,9 +396,9 @@ static int socfpga_gen5_set_phy_mode(struct socfpga_dwmac *dwmac,
- 		return -EINVAL;
- 	}
- 
--	/* Overwrite val to GMII if splitter core is enabled. The phymode here
--	 * is the actual phy mode on phy hardware, but phy interface from
--	 * EMAC core is GMII.
-+	/* Overwrite val to GMII if splitter core is enabled. The splitter
-+	 * converts the GMII interface of the EMAC core to the mode given by
-+	 * phy-mode.
- 	 */
- 	if (dwmac->splitter_base)
- 		val = SYSMGR_EMACGRP_CTRL_PHYSEL_ENUM_GMII_MII;
-@@ -444,7 +445,7 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 				      struct device *dev)
- {
- 	struct regmap *sys_mgr_base_addr = dwmac->sys_mgr_base_addr;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	u32 reg_offset = dwmac->reg_offset;
- 	u32 reg_shift = dwmac->reg_shift;
- 	u32 ctrl, val, module;
-@@ -452,9 +453,9 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 	if (socfpga_set_phy_mode_common(phymode, &val))
- 		return -EINVAL;
- 
--	/* Overwrite val to GMII if splitter core is enabled. The phymode here
--	 * is the actual phy mode on phy hardware, but phy interface from
--	 * EMAC core is GMII.
-+	/* Overwrite val to GMII if splitter core is enabled. The splitter
-+	 * converts the GMII interface of the EMAC core to the mode given by
-+	 * phy-mode.
- 	 */
- 	if (dwmac->splitter_base)
- 		val = SYSMGR_EMACGRP_CTRL_PHYSEL_ENUM_GMII_MII;
-@@ -682,6 +683,8 @@ static int socfpga_dwmac_probe(struct platform_device *pdev)
- 	plat_dat->pcs_exit = socfpga_dwmac_pcs_exit;
- 	plat_dat->select_pcs = socfpga_dwmac_select_pcs;
- 
-+	dwmac->mac_interface = plat_dat->phy_interface;
-+
- 	ops->setup_plat_dat(dwmac);
- 
- 	socfpga_dwmac_setup_multi_irq(dev, plat_dat, &stmmac_res);
-@@ -704,10 +707,34 @@ static const struct socfpga_dwmac_ops socfpga_agilex5_ops = {
- 	.setup_plat_dat = socfpga_agilex5_setup_plat_dat,
- };
- 
-+static void socfpga_agilex5_tsn_gmac_setup_plat_dat(struct socfpga_dwmac *dwmac)
-+{
-+	struct plat_stmmacenet_data *plat_dat = dwmac->plat_dat;
-+
-+	socfpga_agilex5_setup_plat_dat(dwmac);
-+
-+	/* The FPGA GMII-to-RGMII converter is only in the RGMII path. It
-+	 * presents GMII to the MAC and adds both RGMII delays, so only
-+	 * phy-mode "rgmii-id" describes the board correctly.
-+	 */
-+	if (!phy_interface_mode_is_rgmii(plat_dat->phy_interface))
-+		return;
-+
-+	dwmac->mac_interface = PHY_INTERFACE_MODE_GMII;
-+	plat_dat->has_internal_tx_delay = true;
-+	plat_dat->has_internal_rx_delay = true;
-+}
-+
-+static const struct socfpga_dwmac_ops socfpga_agilex5_tsn_gmac_ops = {
-+	.set_phy_mode = socfpga_gen10_set_phy_mode,
-+	.setup_plat_dat = socfpga_agilex5_tsn_gmac_setup_plat_dat,
-+};
-+
- static const struct of_device_id socfpga_dwmac_match[] = {
- 	{ .compatible = "altr,socfpga-stmmac", .data = &socfpga_gen5_ops },
- 	{ .compatible = "altr,socfpga-stmmac-a10-s10", .data = &socfpga_gen10_ops },
- 	{ .compatible = "altr,socfpga-stmmac-agilex5", .data = &socfpga_agilex5_ops },
-+	{ .compatible = "altr,socfpga-stmmac-agilex5-tsn", .data = &socfpga_agilex5_tsn_gmac_ops },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, socfpga_dwmac_match);
+This is broadly correct, just a few minor nits in case Sashiko has 
+something to say and requires you to resubmit:
+
+- ideally we should read the amount of pages from the mmu mem sel strap 
+(128KB = 512 pages, 384KB = 1536 pages) but IIRC 4908 is always going to 
+be strapped for 384KB
+
+- the total ranges differ from the spec, which lists the defaults to 
+0x5C7 but the commit says 1479, probably another 409 specific difference
 -- 
-2.43.7
+Florian
 
