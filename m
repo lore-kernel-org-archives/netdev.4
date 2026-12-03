@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339728;
-	b=vnUvUGxSgDJP0mhKUOtlq/HLxXXvXXPWXiEFBBvnXVXEJI+mH4sEpaK8+/5s/a6b8Xoi
-	 i9chccP0JgIRVBbWqVkfJAmf4Hohalx/at6XgNysShyQFql8bXkE8khdZwv52zH/f/K8F
-	 7oIQOjdPEorNIiEWnoEdiS+j3Zp6sxWdRsVZvRf9pqwzepXW6v/H/weaUQvjPB1PtYUee
-	 Mo476rJYme3bIHcaClCkz3zMj+R/yiDZJQ/2vLmZv29YFy4B7cPGwcEfoCdsWKO8vo+8z
-	 +anzYmcwzhsuBxaJ+KY3T434ac/Cdg3VCDFtcha5Hq81DZpz99EMNpttlkgRJVwyblA==
+	t=1796340721;
+	b=2aJnpxnZIdB5RZtKlnI1lDZsIoCTjJqEt5aNMtR0+YmfWW2tnIQSEwZgqwherMXnnkTd
+	 4NcbdHZXlSVeazI0W3SqFx/JV5gyuKqz1rcBvk74hyvfbz0cRxHqszqyxU4D3dmDRB4eS
+	 qgmmr1WxVWOeTvT8QEOx3TarUhaMsKELTIbLqA904k6GwhIQiPAhGeywokxwHnHCHdB2J
+	 JR1UBqFdrQvQsZvJI/jVARGd3dnvkkx8qrKJA4BAWStywm7BWpoMw9QoWfdnVKxund2l+
+	 gOaiR2tby9ae8pfVyq867LHTjUhrAQ/+ccdlP6T3qhNusOQnZPomtshhOfb/ASjSyVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340721;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
-	b=COG1ROgvsCnbLMQtWqxHUMqchpkx+CqP98AlypAFZWuA7PiVEEdXxHUxmqZY0d+ke0F1
-	 dHhPrPqlcMTnE0Wa/MhqzTEFGriGf8qvafAj4rBl0w1/mhxpSI3/sJQW/I7LE4PfkxZ/y
-	 adXY54m3VzcmxHAiRbDFlr2YEwfsiXwIs4eMYWWK4xjVIIN4v6obcNluEpLGbofFhjTyS
-	 i5yAn34YHloVrIRRKFgZprKMTbd6QkplARvQzLja/nCMpEZ7GmDWcmQpcA8ruHvrbToCq
-	 oJ5er85bpSeqeaF7SbM8rUjU9JNRQk0m01Cpe3nCKHe3CGNLpyDqhgrcO/QvovjxjJA==
+	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=;
+	b=q7qDy3OdKBFS8dT6nv/AmaEhSt39t0b6m4+vfMmoiOE37hS1kHQMygFs6VQFKgpMYDCj
+	 09ojBrNfHLd5Di5fE98RB05cInp0bM3HGT7mB/43uKla1YV8Eo9/25Gx8YgKWnyR29uBD
+	 l9vAp2I+5JRK72Pm88ACOD9dYcqNLTGNT8120/fa7v8qsHuBZpgCmPnlVySSEOrCWk3qU
+	 n2ow3XAzcENd2iSbznf8mpRM8OeGQipKxKQ8lB7ruWj6tkAbOMGDg3quHLP0mfH1Sw+0f
+	 YQpTbD9VN1M24bd6xetAV5QVtHR+fo5kfwm4creqTUV65nh7i9WBtUVh9ySCmNjUD+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8cR6dDk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45204606A322;
-	Thu,  3 Dec 2026 23:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC742606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 23:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0297F1F000C2;
-	Thu,  3 Dec 2026 23:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8cR6dDk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6C61F0092B;
+	Thu,  3 Dec 2026 23:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796339727;
-	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
+	s=k20260515; t=1796340721;
+	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iF303WK3Z1SpNHUs4K25lo+R7AOJwC1gzEsRH3GVG2hNvwv6hemwGymT0fc676u7H
-	 XkzWvYbbk19HS/4OsG8mPLkFxjndgi8CrqQXDzzDn6nMWyBqAZ+Ft5SM6GZnnzdRaf
-	 IxEbI+Kr+S3qDP3LmQCiy+hqa/IPbQP3GYxJ6xou2cFT24pWssUJDPcJR7EAWBNrfd
-	 iz7VJjw7YQvCiyvFiML4dJ9qlNDZjnaxDXBwxwP92GqCudPhE54k7Wpy/wVGL0UQ3W
-	 uok7UHCr6bE1ce4NEmTabxmFRP3pY+sVMvZM+TPjJKb73ElozFRZAVbzpODgxJy+IQ
-	 q+O/cnE2lP7wQ==
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
+	b=i8cR6dDkpp/Fz67UlhQGq8YFKSsW+UvZpP0nDCuS3/3SaOE2dzFsqgv28eo93xxD+
+	 VNsNa119gHJqJJgabJLTVhb7/az+4f5xTB/xS4eZGry311WHcxJFkM5KRVVK4hdUqH
+	 tzBQZL/ARNrlPRFhgIhNqlA25EtoXRhoe5QpQBdicdl+oYhS2j132jGm0HD6eVyBWl
+	 igAExT4stBJnNLUACPCw3w7CvZ9x1hL4ugkQYaF7W9+QUNg6yl8O/uPvrREqfWNam9
+	 vt0MAfDEcUw2Uwx7O2OHsIC0gfr2npHZR4VGoKUyRfdULOrVUGKizp4xL/TCWEybO9
+	 lnDE2xZJ+8bCg==
+Subject:
+ Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe failure
 From: netdev-bot+sashiko@kernel.org
-To: hamzamahfooz@linux.microsoft.com
-Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
- decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
- kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
- linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
-Date: Thu, 03 Dec 2026 23:15:26 +0000
-Message-ID: <179633972649.3146.6197822221634880833@kernel.org>
-In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-X-sashiko-severity: Medium
+To: fuwh1120@163.com
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ david.wu@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com
+Date: Thu, 03 Dec 2026 23:31:59 +0000
+Message-ID: <179634071959.3146.8780794952618737741@kernel.org>
+In-Reply-To: <20261201082932.3199297-1-fuwh1120@163.com>
+References: <20261201082932.3199297-1-fuwh1120@163.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,223 +78,131 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] USO is advertised to the stack without checking whether the PF
-  supports it.
-- [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
-  from skb->protocol alone (mana_en.c:438-441).
-- [Medium] gso_size is not range-checked for USO skbs.
-- [Low] UDP GSO skbs are now counted in the per-queue
-  tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit()…
+- [High] The patch is incomplete.
+- [Low] The patch silently fixes a crash that the commit message never
+  mentions.
 
 --
 
-I found four possible regressions in this patch: three questions about the transmit path and feature advertising, plus one naming note about the TSO statistics. They are inline below.
+net: stmmac: rk: Fix clock reference leak on probe failure
 
-net: mana: add UDP segmentation offload support
+This patch changes rk_gmac_clk_init() to get the integrated PHY clock
+with devm_get_clk_from_child() instead of of_clk_get(). It also drops
+the matching clk_put() from rk_gmac_exit(). The goal is to stop leaking
+the clock reference when the platform init callback fails in
+stmmac_dvr_probe().
 
-This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP_L4
-skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
-pseudo-header checksum instead of the TCP one. It also adds the
-driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
-GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3e1a8..b8c21e26a2aeb 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
->  		ipv6 = true;
->  
->  	if (skb_is_gso(skb)) {
-> +		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
-> +		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
-> +		__sum16 *l4_check;
->  		int num_sge;
->  
->  		gso_hs = mana_get_gso_hs(skb);
-
-[Severity: Low]
-This isn't a bug, but UDP GSO skbs now go through the existing stats
-block just below this in __mana_start_xmit():
-
-	} else {
-		tx_stats->tso_packets++;
-		tx_stats->tso_bytes += skb->len - gso_hs;
-	}
-
-These counters appear in ethtool -S as tx_N_tso_packets and
-tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now counted
-under TSO-named counters and can't be told apart from TSO.
-
-mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
-naming question. Is this the intended accounting?
-
-> @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
->  		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
->  
->  		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
-> -		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-> +		if (is_uso) {
-> +			pkg.tx_oob.s_oob.comp_udp_csum = 1;
-> +			l4_check = &udp_hdr(skb)->check;
-> +		} else {
-> +			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-> +			l4_check = &tcp_hdr(skb)->check;
-> +		}
->  		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
->  
->  		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-
-[Severity: Medium]
-Is gso_size range-checked anywhere for USO skbs before it goes into the
-WQE?
-
-mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
-
-include/net/mana/gdma.h:struct gdma_wqe {
-	...
-			u32 client_data_unit	:14;
-	...
-}
-
-A gso_size above 16383 is silently truncated, and 16384 is encoded as
-an MSS of 0.
-
-Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
-Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
-covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
-virtio_net_hdr. Before this patch those skbs were segmented in software,
-which kept the datagram boundaries.
-
-At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
-unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
-bytes, which gives client_data_unit = 1. Until now an unprivileged user
-could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS applies.
-
-mana_features_check() only looks at nr_frags. It is also only built when
-MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
-
-	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
-		...
-		features &= ~NETIF_F_GSO_MASK;
-	}
-
-The driver can't show what the hardware does with a truncated or very
-small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
-values their hardware can't handle.
-
-Should mana also fall back to software GSO when gso_size is outside the
-range the hardware accepts?
-
-> @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
->  		if (ipv4) {
->  			ip_hdr(skb)->tot_len = 0;
->  			ip_hdr(skb)->check = 0;
-> -			tcp_hdr(skb)->check =
-> -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> -						   ip_hdr(skb)->daddr, 0,
-> -						   IPPROTO_TCP, 0);
-> +			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-> +						       ip_hdr(skb)->daddr, 0,
-> +						       l4_proto, 0);
->  		} else {
->  			ipv6_hdr(skb)->payload_len = 0;
-> -			tcp_hdr(skb)->check =
-> -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> -						 &ipv6_hdr(skb)->daddr, 0,
-> -						 IPPROTO_TCP, 0);
-> +			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-> +						     &ipv6_hdr(skb)->daddr, 0,
-> +						     l4_proto, 0);
->  		}
-
-[Severity: Medium]
-What happens here for a UDP GSO skb whose skb->protocol is neither
-ETH_P_IP nor ETH_P_IPV6?
-
-Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protocol
-only:
-
-	if (skb->protocol == htons(ETH_P_IP))
-		ipv4 = true;
-	else if (skb->protocol == htons(ETH_P_IPV6))
-		ipv6 = true;
-
-NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
-NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
-mana, the path looks like:
-
-  __netif_skb_features()
-    keeps GSO_UDP_L4 via vlan_features
-    harmonize_features() sees ETH_P_IP via skb_network_protocol()
-  validate_xmit_vlan()
-    vlan_hw_offload_capable(features, ETH_P_8021AD) is false
-    __vlan_hwaccel_push_inside()
-      skb->protocol = ETH_P_8021AD
-
-The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO skbs
-forwarded through a bridge take a similar path.
-
-Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
-are 0. This else arm then runs on an IPv4/UDP header:
-
-- payload_len = 0 overwrites the IPv4 ID field.
-- csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
-  mana_fix_skb_head() only guarantees gso_hs bytes, which here is
-  network + 20 + 8 = 28. Up to 12 bytes past the headers (tailroom or
-  skb_shared_info in the head) are folded into the UDP checksum seed.
-
-TSO already had this misclassification, but its 40-byte IPv4+TCP header
-covered the read. Before this patch these UDP GSO skbs were segmented in
-software.
-
-The non-GSO path handles this case: mana_checksum_info() returns 0 and
-the code falls back to skb_checksum_help().
-
-Should the GSO path also fall back to software GSO when skb->protocol
-isn't IPv4 or IPv6, for example from ndo_features_check?
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index a37df5767d84e..67561252224ae 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
 
 [ ... ]
 
-> @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
->  	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
->  	ndev->hw_features |= NETIF_F_RXCSUM;
->  	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
-> +	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
->  	ndev->hw_features |= NETIF_F_RXHASH;
->  	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
->  			 NETIF_F_HW_VLAN_CTAG_RX;
+> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+>  
+>  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
+>  {
+> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
+>  	struct rk_priv_data *bsp_priv = bsp_priv_;
+>  
+>  	rk_gmac_powerdown(bsp_priv);
+>  
+> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
+> -		clk_put(bsp_priv->clk_phy);
+> -
 
-[Severity: Medium]
-Should this be gated on the PF reporting USO support?
+[Severity: Low]
+This isn't a bug, but removing this dereference also changes behavior in
+a way the commit message doesn't mention.
 
-mana_gd_verify_vf_version() now sends
-GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
-GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
-for every port whatever the PF replies. No matching PF capability bit is
-defined, and gc->pf_cap_flags1 isn't checked.
+stmmac_dvr_probe() calls ->exit() whenever __stmmac_dvr_probe() fails:
 
-Other optional data path features in this driver check the PF side. DIM
-does this:
+	ret = __stmmac_dvr_probe(dev, plat_dat, res);
+	if (ret && plat_dat->exit)
+		plat_dat->exit(dev, plat_dat->bsp_priv);
 
-	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
-		cq_spec.req_cq_moderation = true;
+Some of those failures happen before __stmmac_dvr_probe() reaches
+dev_set_drvdata(device, priv->dev):
 
-CQE8 coalescing does this:
+- an invalid DMA config
+- a devm_alloc_etherdev_mqs() allocation failure
+- a devm_netdev_alloc_pcpu_stats() allocation failure
+- a stmmac_msi_init() failure
 
-	gc->cqe8_coalescing_sup = !!(resp.pf_cap_flags1 &
-				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
+In those cases drvdata is still NULL. The old rk_gmac_exit() then
+computed netdev_priv(NULL) and read priv->plat, which would fault.
 
-HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bit
-back.
+That dereference came from 1a62894e040d ("net: stmmac: rk: convert to
+init()/exit() methods"), not from fecd4d7eef8b.
 
-Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO for
-the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
-comp_udp_csum = 1 and client_data_unit = gso_size. USO is on by default,
-so every UDP_SEGMENT sender would be affected.
+Could the commit message say that this also fixes an oops on early probe
+failure? A Fixes: tag for 1a62894e040d would also show stable
+backporters which trees need it.
 
-Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 only
-be advertised when the PF reports support?
+>  	reset_control_put(bsp_priv->phy_reset);
+>  }
+
+[Severity: High]
+Does bsp_priv->phy_reset still leak on the same failure path the commit
+message describes?
+
+rk_gmac_setup() takes phy_reset with the non-devm, exclusive getter. It
+does this under the same integrated_phy condition as clk_phy, and both
+came from fecd4d7eef8b:
+
+rk_gmac_setup() {
+    ...
+		if (bsp_priv->integrated_phy) {
+			bsp_priv->phy_reset = of_reset_control_get(plat->phy_node, NULL);
+    ...
+}
+
+rk_gmac_exit() is still the only place that releases it at runtime. When
+rk_gmac_init() fails, stmmac_dvr_probe() returns without calling
+->exit():
+
+stmmac_dvr_probe() {
+	if (plat_dat->init) {
+		ret = plat_dat->init(dev, plat_dat->bsp_priv);
+		if (ret)
+			return ret;
+	}
+    ...
+}
+
+The same thing happens when rk_gmac_clk_init() fails in
+rk_gmac_probe(). That includes -EPROBE_DEFER from
+devm_clk_bulk_get_optional() or from the new devm_get_clk_from_child():
+
+rk_gmac_probe() {
+    ...
+	ret = rk_gmac_clk_init(plat_dat);
+	if (ret)
+		return ret;
+    ...
+}
+
+On the next probe attempt, could __reset_control_get_internal() find
+the leaked exclusive reset control and hit this?
+
+	if (WARN_ON(!rstc->shared || !shared))
+		return ERR_PTR(-EBUSY);
+
+If so, rk_gmac_setup() would print "No PHY reset control found." and set
+phy_reset to NULL.
+
+With phy_reset NULL, rk_gmac_integrated_ephy_powerup() skips its whole
+if (priv->phy_reset) block. That block holds the only write of
+RK_MACPHY_ENABLE. rk_gmac_integrated_ephy_powerdown() still writes
+RK_MACPHY_DISABLE.
+
+After the first powerdown (suspend or remove), would the integrated PHY
+then stay disabled?
+
+Could phy_reset also be devm-managed here, for example with a devm
+reset getter or devm_add_action_or_reset()? That would cover both
+integrated PHY resources on these failure paths.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201082932.3199297-1-fuwh1120%40163.com
