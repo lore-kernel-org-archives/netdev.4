@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339539;
-	b=4U6YXZsEwqlYnc8/tKiyrW++H4q5+pVvl6+FzM8aUhKarVWcKPEHfHcMsmBKTP5frzoT
-	 lGeBmnEsxnqbD5A2dB2WCy3s2X9prUS7lxf/H5/EXzmjGIOd/du3kTkYA1uNdky8sdBtj
-	 EWl8E9vNaWyPNZ1kibiwmUSm3Q0HOIekXuLNApYRIdWH1FV3GUi8hjOvPnQR4cFq53b5i
-	 t4XkuIcW2P4anU5xMtQYzaacZ7w4HCl759/+a4+vF748xSca1CfIB+l7o6zt06oT1fnn0
-	 MfTx1iZZhBiDWw+kYcJf44VV589AdAYhKSbjGy1qHL1ZO7kqyMK+TlMr4iuqehLSxPA==
+	t=1796339728;
+	b=vnUvUGxSgDJP0mhKUOtlq/HLxXXvXXPWXiEFBBvnXVXEJI+mH4sEpaK8+/5s/a6b8Xoi
+	 i9chccP0JgIRVBbWqVkfJAmf4Hohalx/at6XgNysShyQFql8bXkE8khdZwv52zH/f/K8F
+	 7oIQOjdPEorNIiEWnoEdiS+j3Zp6sxWdRsVZvRf9pqwzepXW6v/H/weaUQvjPB1PtYUee
+	 Mo476rJYme3bIHcaClCkz3zMj+R/yiDZJQ/2vLmZv29YFy4B7cPGwcEfoCdsWKO8vo+8z
+	 +anzYmcwzhsuBxaJ+KY3T434ac/Cdg3VCDFtcha5Hq81DZpz99EMNpttlkgRJVwyblA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339728;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Sue+aeLTTHPut4BaFrLQZ+CqA5Bde7rzpI5Cmoph3/g=;
-	b=Pt+lsmZ6GW1nXbVrfTtRMqoeteHfD+KIuPFwBMFntV1snkerCliX3tTSq2+gNxNqmLfh
-	 zFjl1jBslVBnVXz8kHmy85ewd8bw5JRSCvD3NezMJ6plzrog8APGV3b8W6yMvWDXen61J
-	 cxOFKroHcbVntllGaOV46lgAl5N1knGQ9a+ZxBOAhP1XLjx3hRSDHrb0SxeUQWMyvUvTO
-	 2BNQmw+wNBAodBgllSFcxzZyZCJGxbVJrTPzMU29Bo/C1euq6lKdj23bVv8sRtQORjQ+5
-	 w5LgELpDiCfzSyqS3Sw82NrD/HfoBP5hdMo7XN4AlokbNRaXjHfSc4FhCDFhJkHgB4g==
+	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
+	b=COG1ROgvsCnbLMQtWqxHUMqchpkx+CqP98AlypAFZWuA7PiVEEdXxHUxmqZY0d+ke0F1
+	 dHhPrPqlcMTnE0Wa/MhqzTEFGriGf8qvafAj4rBl0w1/mhxpSI3/sJQW/I7LE4PfkxZ/y
+	 adXY54m3VzcmxHAiRbDFlr2YEwfsiXwIs4eMYWWK4xjVIIN4v6obcNluEpLGbofFhjTyS
+	 i5yAn34YHloVrIRRKFgZprKMTbd6QkplARvQzLja/nCMpEZ7GmDWcmQpcA8ruHvrbToCq
+	 oJ5er85bpSeqeaF7SbM8rUjU9JNRQk0m01Cpe3nCKHe3CGNLpyDqhgrcO/QvovjxjJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRlqnm9L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F095E606A33C;
-	Thu,  3 Dec 2026 23:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45204606A322;
+	Thu,  3 Dec 2026 23:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRlqnm9L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B7761F000C2;
-	Thu,  3 Dec 2026 23:12:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF303WK3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0297F1F000C2;
+	Thu,  3 Dec 2026 23:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796339538;
-	bh=Sue+aeLTTHPut4BaFrLQZ+CqA5Bde7rzpI5Cmoph3/g=;
+	s=k20260515; t=1796339727;
+	bh=HvV4Ziqep54SgwgsoZGbUf1JQX646scVGeb9g16E/Hc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QRlqnm9LoLsks7rhzuFb0+6sg11s/mrL91YBy9sS6gM1njrs3aVeKkxSU+3MQetiK
-	 msltaLC5a1lWXMhdRDsOMS4YeVvWRgUsp4WzL2yF93iJfOWG8tD0fMLEkBTlwuBB4U
-	 RnpSbX7bkzbW/48aHiUMEpOCew6k4b46xJppKbUBHHXBByknzSEvuE7JbgXP+TQs+M
-	 d8u4j3mGDaOs7Qq1qDq+RpwjqgR2D37GHpCp2e5+YhugJEp06KBk/7dhXB/UxZ8pZ/
-	 g2OTUHgLmuiidhq5vEPnFMiWRZz5GS1fTeV+/ToIjSfO9zHV9CIZXCn51sEyryY7Dc
-	 fpxstvItlOjvQ==
-Subject: Re: [PATCH net-next 15/23] can: peak_usb: reject records for unset
- channels in PCAN-USB Pro
+	b=iF303WK3Z1SpNHUs4K25lo+R7AOJwC1gzEsRH3GVG2hNvwv6hemwGymT0fc676u7H
+	 XkzWvYbbk19HS/4OsG8mPLkFxjndgi8CrqQXDzzDn6nMWyBqAZ+Ft5SM6GZnnzdRaf
+	 IxEbI+Kr+S3qDP3LmQCiy+hqa/IPbQP3GYxJ6xou2cFT24pWssUJDPcJR7EAWBNrfd
+	 iz7VJjw7YQvCiyvFiML4dJ9qlNDZjnaxDXBwxwP92GqCudPhE54k7Wpy/wVGL0UQ3W
+	 uok7UHCr6bE1ce4NEmTabxmFRP3pY+sVMvZM+TPjJKb73ElozFRZAVbzpODgxJy+IQ
+	 q+O/cnE2lP7wQ==
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
 From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de, s.grosjean@peak-system.fr,
- stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 23:12:17 +0000
-Message-ID: <179633953785.3146.2072007949033451924@kernel.org>
-In-Reply-To: <20261202230853.2665144-16-mkl@pengutronix.de>
-References: <20261202230853.2665144-16-mkl@pengutronix.de>
+To: hamzamahfooz@linux.microsoft.com
+Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
+ decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
+ kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
+ linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+Date: Thu, 03 Dec 2026 23:15:26 +0000
+Message-ID: <179633972649.3146.6197822221634880833@kernel.org>
+In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (3) · Medium: 1 · Low: 0 (2)
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,244 +76,223 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, a well-formed record for a channel whose
-  dev[] slot is still NULL makes pcan_usb_pro_handle_canmsg() or…
-
-Pre-existing issues:
-- [High] On the channel-0 probe error path at this commit, dev_free()
-  runs before unregister_candev().
-- [High] At this commit, peak_usb_create_dev() sets
-  PCAN_USB_STATE_CONNECTED and calls register_candev() before dev_init()…
-- [High] A channel's dev[] slot stays filled while that channel is down.
-- [Low] The comment above pcan_usb_pro_free() still says it is 'called
-  when PCAN-USB Pro adapter is unplugged'.
-- [Low] At this commit, pcan_usb_pro_decode_buf() reads pr->data_type to
-  look up sizeof_rec before checking that rec_ptr is still below msg_end.
+- [Medium] USO is advertised to the stack without checking whether the PF
+  supports it.
+- [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
+  from skb->protocol alone (mana_en.c:438-441).
+- [Medium] gso_size is not range-checked for USO skbs.
+- [Low] UDP GSO skbs are now counted in the per-queue
+  tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit()…
 
 --
 
-can: peak_usb: reject records for unset channels in PCAN-USB Pro
+I found four possible regressions in this patch: three questions about the transmit path and feature advertising, plus one naming note about the TSO statistics. They are inline below.
 
-With this patch, the PCAN-USB Pro record decoders reject records for a
-channel whose usb_if->dev[] slot is NULL. pcan_usb_pro_init() now
-publishes the slot with smp_store_release(), and pcan_usb_pro_free()
-clears it. The aim is to fix a NULL dereference when channel 0 RX URBs
-deliver a record for channel 1 before channel 1 is initialized, and to
-avoid a stale slot after a failed probe.
+net: mana: add UDP segmentation offload support
 
-Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-6-abe0099b4585@peak-system.fr
+This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP_L4
+skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
+pseudo-header checksum instead of the TCP one. It also adds the
+driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
+GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
 
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-> index e38aee7834cef..9e2f48683a9d2 100644
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-> @@ -543,7 +543,12 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
->  	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
->  		return -EINVAL;
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..b8c21e26a2aeb 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		ipv6 = true;
 >  
-> -	dev = usb_if->dev[ctrl_idx];
-> +	dev = READ_ONCE(usb_if->dev[ctrl_idx]);
-> +
-> +	/* reject records for a channel that is not (or no longer) set up */
-> +	if (!dev)
-> +		return -EINVAL;
+>  	if (skb_is_gso(skb)) {
+> +		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
+> +		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
+> +		__sum16 *l4_check;
+>  		int num_sge;
+>  
+>  		gso_hs = mana_get_gso_hs(skb);
+
+[Severity: Low]
+This isn't a bug, but UDP GSO skbs now go through the existing stats
+block just below this in __mana_start_xmit():
+
+	} else {
+		tx_stats->tso_packets++;
+		tx_stats->tso_bytes += skb->len - gso_hs;
+	}
+
+These counters appear in ethtool -S as tx_N_tso_packets and
+tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now counted
+under TSO-named counters and can't be told apart from TSO.
+
+mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
+naming question. Is this the intended accounting?
+
+> @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
+>  
+>  		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
+> -		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> +		if (is_uso) {
+> +			pkg.tx_oob.s_oob.comp_udp_csum = 1;
+> +			l4_check = &udp_hdr(skb)->check;
+> +		} else {
+> +			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> +			l4_check = &tcp_hdr(skb)->check;
+> +		}
+>  		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
+>  
+>  		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
 
 [Severity: Medium]
-Should a well-formed record for a channel that is not set up yet really
-return -EINVAL?
+Is gso_size range-checked anywhere for USO skbs before it goes into the
+WQE?
 
-pcan_usb_pro_decode_buf() treats any negative return as fatal for the
-whole URB:
+mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
 
-		case PCAN_USBPRO_RXMSG8:
+include/net/mana/gdma.h:struct gdma_wqe {
+	...
+			u32 client_data_unit	:14;
+	...
+}
+
+A gso_size above 16383 is silently truncated, and 16384 is encoded as
+an MSS of 0.
+
+Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
+Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
+covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
+virtio_net_hdr. Before this patch those skbs were segmented in software,
+which kept the datagram boundaries.
+
+At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
+unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
+bytes, which gives client_data_unit = 1. Until now an unprivileged user
+could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS applies.
+
+mana_features_check() only looks at nr_frags. It is also only built when
+MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
+
+	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
 		...
-			err = pcan_usb_pro_handle_canmsg(usb_if, &pr->rx_msg);
-			if (err < 0)
-				goto fail;
+		features &= ~NETIF_F_GSO_MASK;
+	}
 
-The commit message describes a probe window where channel 0 is open and
-the channel 1 slot is still NULL. In that window, one channel 1 record
-would drop every remaining record in the shared bulk-in message. That
-includes channel 0 frames, status records and RXTS calibration records.
+The driver can't show what the hardware does with a truncated or very
+small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
+values their hardware can't handle.
 
-The buffer is then dumped twice with no rate limit. The first dump is at
-the fail label of pcan_usb_pro_decode_buf(). The second is in
-peak_usb_read_bulk_callback():
+Should mana also fall back to software GSO when gso_size is outside the
+range the hardware accepts?
 
-			err = dev->adapter->dev_decode_buf(dev, urb);
-			if (err)
-				pcan_dump_mem("received usb message",
-					      urb->transfer_buffer,
-					      urb->transfer_buffer_length);
+> @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+>  		if (ipv4) {
+>  			ip_hdr(skb)->tot_len = 0;
+>  			ip_hdr(skb)->check = 0;
+> -			tcp_hdr(skb)->check =
+> -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> -						   ip_hdr(skb)->daddr, 0,
+> -						   IPPROTO_TCP, 0);
+> +			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> +						       ip_hdr(skb)->daddr, 0,
+> +						       l4_proto, 0);
+>  		} else {
+>  			ipv6_hdr(skb)->payload_len = 0;
+> -			tcp_hdr(skb)->check =
+> -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> -						 &ipv6_hdr(skb)->daddr, 0,
+> -						 IPPROTO_TCP, 0);
+> +			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> +						     &ipv6_hdr(skb)->daddr, 0,
+> +						     l4_proto, 0);
+>  		}
 
-Would it be better to skip the record and return 0 here?
+[Severity: Medium]
+What happens here for a UDP GSO skb whose skb->protocol is neither
+ETH_P_IP nor ETH_P_IPV6?
 
-This replaces a NULL dereference, so it is still an improvement. Later in
-this series, "can: peak_usb: register the netdevs only once all channels
-are set up" appears to close the window where a slot can be NULL while RX
-URBs run. "can: peak_usb: dump undecodable URBs once and rate limit
-decode errors" removes the double dump.
+Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protocol
+only:
 
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch. While
-looking at pcan_usb_pro_decode_buf(), though, can it read one byte past
-the URB buffer?
+	if (skb->protocol == htons(ETH_P_IP))
+		ipv4 = true;
+	else if (skb->protocol == htons(ETH_P_IPV6))
+		ipv6 = true;
 
-	for (; rec_cnt > 0; rec_cnt--) {
-		union pcan_usb_pro_rec *pr = (union pcan_usb_pro_rec *)rec_ptr;
-		u16 sizeof_rec = pcan_usb_pro_sizeof_rec[pr->data_type];
+NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
+NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
+mana, the path looks like:
 
-pr->data_type is read before anything checks that rec_ptr is still below
-msg_end. Suppose a device fills the 1024 byte RX buffer with valid
-records and puts one more record in rec_cnt than the buffer holds. This
-then reads transfer_buffer[1024].
+  __netif_skb_features()
+    keeps GSO_UDP_L4 via vlan_features
+    harmonize_features() sees ETH_P_IP via skb_network_protocol()
+  validate_xmit_vlan()
+    vlan_hw_offload_capable(features, ETH_P_8021AD) is false
+    __vlan_hwaccel_push_inside()
+      skb->protocol = ETH_P_8021AD
 
-This looks to be fixed later in the series by "can: peak_usb: don't read
-past the message in PCAN-USB Pro decoders". That commit adds a
-rec_ptr >= msg_end check before the data_type read.
+The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO skbs
+forwarded through a bridge take a similar path.
 
-> @@ -590,7 +595,12 @@ static int pcan_usb_pro_handle_error(struct pcan_usb_pro_interface *usb_if,
->  	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
->  		return -EINVAL;
->  
-> -	dev = usb_if->dev[ctrl_idx];
-> +	dev = READ_ONCE(usb_if->dev[ctrl_idx]);
-> +
-> +	/* reject records for a channel that is not (or no longer) set up */
-> +	if (!dev)
-> +		return -EINVAL;
-> +
->  	netdev = dev->netdev;
->  
->  	/* nothing should be sent while in BUS_OFF state */
+Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
+are 0. This else arm then runs on an IPv4/UDP header:
 
-[Severity: High]
-This isn't a bug introduced by this patch. Still, should the decoders
-also reject records for a channel that is set up but not started?
+- payload_len = 0 overwrites the IPv4 ID field.
+- csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
+  mana_fix_skb_head() only guarantees gso_hs bytes, which here is
+  network + 20 + 8 = 28. Up to 12 bytes past the headers (tailroom or
+  skb_shared_info in the head) are folded into the UDP checksum seed.
 
-pcan_usb_pro_init() fills the dev[] slot and only pcan_usb_pro_free()
-clears it, so the slot stays set while channel 1 is down.
-peak_usb_read_bulk_callback() only tests PCAN_USB_STATE_STARTED on the
-URB owner, which is channel 0:
+TSO already had this misclassification, but its 40-byte IPv4+TCP header
+covered the read. Before this patch these UDP GSO skbs were segmented in
+software.
 
-		if (test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
-			err = dev->adapter->dev_decode_buf(dev, urb);
+The non-GSO path handles this case: mana_checksum_info() returns 0 and
+the code falls back to skb_checksum_help().
 
-Take channel 0 open and channel 1 closed or never opened. An RXSTATUS
-record for channel 1 with PCAN_USBPRO_STATUS_BUS moves the stopped
-channel to CAN_STATE_BUS_OFF and calls can_bus_off(netdev). If restart-ms
-was set while the link was down, can_bus_off() does this:
+Should the GSO path also fall back to software GSO when skb->protocol
+isn't IPv4 or IPv6, for example from ndo_features_check?
 
-	if (priv->restart_ms)
-		schedule_delayed_work(&priv->restart_work,
-				      msecs_to_jiffies(priv->restart_ms));
+[ ... ]
 
-close_candev() has already cancelled restart_work at that point, and
-nothing cancels it again.
+> @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+>  	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+>  	ndev->hw_features |= NETIF_F_RXCSUM;
+>  	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
+> +	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
+>  	ndev->hw_features |= NETIF_F_RXHASH;
+>  	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
+>  			 NETIF_F_HW_VLAN_CTAG_RX;
 
-When the work runs, can_restart() -> peak_usb_set_mode() ->
-peak_usb_restart() -> pcan_usb_pro_restart_async() sends SETBUSACT 1 for
-a closed interface. peak_usb_restart_complete() then wakes the TX queue
-of a down netdev.
+[Severity: Medium]
+Should this be gated on the PF reporting USO support?
 
-Now suppose the adapter is unplugged before the timer fires.
-peak_usb_disconnect() calls unregister_candev(), and ndo_stop does not
-run because the device is down. It then calls free_candev() ->
-free_netdev(). Neither call cancels restart_work. Can the pending delayed
-work then run on the freed net_device?
+mana_gd_verify_vf_version() now sends
+GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
+GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
+for every port whatever the PF replies. No matching PF capability bit is
+defined, and gc->pf_cap_flags1 isn't checked.
 
-The same reschedule also looks possible if channel 1's close_candev()
-races with channel 0's URB completion.
+Other optional data path features in this driver check the PF side. DIM
+does this:
 
-This needs a device that sends such a record for a bus-inactive channel,
-for example a malicious USB device. It appears to still be present at the
-end of the series. Would it fix this to check PCAN_USB_STATE_STARTED on
-the target dev in the decoders, or to cancel restart_work before freeing?
+	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
+		cq_spec.req_cq_moderation = true;
 
-> @@ -933,7 +943,8 @@ static int pcan_usb_pro_init(struct peak_usb_device *dev)
->  	}
->  
->  	pdev->usb_if = usb_if;
-> -	usb_if->dev[dev->ctrl_idx] = dev;
-> +	/* publish dev to the decoders */
-> +	smp_store_release(&usb_if->dev[dev->ctrl_idx], dev);
+CQE8 coalescing does this:
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch.
-pdev->usb_if is only set here, but peak_usb_create_dev() has already
-called register_candev() before dev_init():
+	gc->cqe8_coalescing_sup = !!(resp.pf_cap_flags1 &
+				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
 
-	err = register_candev(netdev);
-	...
-	if (dev->adapter->dev_init) {
-		err = dev->adapter->dev_init(dev);
+HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bit
+back.
 
-The window includes several synchronous USB control requests in
-pcan_usb_pro_init(). If userspace (or udev/networkd) opens the netdev
-during it, peak_usb_ndo_open() -> peak_usb_start() submits RX URBs and
-calls pcan_usb_pro_start(), which does this:
+Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO for
+the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
+comp_udp_csum = 1 and client_data_unit = gso_size. USO is on by default,
+so every UDP_SEGMENT sender would be affected.
 
-	if (pdev->usb_if->dev_opened_count == 0) {
-
-usb_if is still NULL at that point. pcan_usb_pro_decode_buf() would also
-dereference a NULL usb_if. Can this oops? The new per-slot NULL check
-does not cover this case.
-
-This appears to be fixed later in this series by "can: peak_usb: register
-the netdevs only once all channels are set up". That commit moves
-register_candev() into peak_usb_probe(), after every channel's
-dev_init().
-
-> @@ -981,6 +992,9 @@ static void pcan_usb_pro_exit(struct peak_usb_device *dev)
->   */
->  static void pcan_usb_pro_free(struct peak_usb_device *dev)
->  {
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the comment above
-pcan_usb_pro_free() still says "called when PCAN-USB Pro adapter is
-unplugged". The probe failure path in peak_usb_create_dev() also calls
-it, and that is the case the new slot clearing targets.
-
-This series changed the pcan_usb_fd_free() comment to "called when the
-USB adapter is unplugged, or when probing a sibling fails". Should this
-comment say the same?
-
-> +	/* clear this channel's slot: dev is going to be freed */
-> +	WRITE_ONCE(pcan_usb_pro_dev_if(dev)->dev[dev->ctrl_idx], NULL);
-> +
->  	/* last device: can free pcan_usb_pro_interface object now */
->  	if (!dev->prev_siblings && !dev->next_siblings)
->  		kfree(pcan_usb_pro_dev_if(dev));
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. On the
-channel 0 probe error path, can this kfree() leave pcan_usb_pro_stop()
-using a freed usb_if?
-
-In peak_usb_create_dev(), dev_free() runs before unregister_candev():
-
-adap_dev_free:
-	...
-	peak_usb_stop_rx(dev);
-
-	if (dev->adapter->dev_free)
-		dev->adapter->dev_free(dev);
-
-lbl_unregister_candev:
-	unregister_candev(netdev);
-
-Suppose the netdev was opened after register_candev(), and
-dev_set_bus(dev, 0) then fails. Channel 0 has no siblings yet, so
-pcan_usb_pro_free() frees the shared pcan_usb_pro_interface.
-unregister_candev() then goes through dev_close() -> peak_usb_ndo_stop()
--> pcan_usb_pro_stop(), which reads and decrements
-pdev->usb_if->dev_opened_count.
-
-This appears to be fixed later in the series by "can: peak_usb: register
-the netdevs only once all channels are set up". After that commit,
-peak_usb_create_dev() no longer registers or unregisters netdevs, and
-peak_usb_disconnect() unregisters before dev_free().
+Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 only
+be advertised when the PF reports support?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202230853.2665144-2-mkl%40pengutronix.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
