@@ -1,100 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796283054;
-	b=oTh2gUtMo20snScdvVJB7p7FxJeggx2NqqmN3wj2xtoidMrP0eKdbWSJgmXC5s58Bhl0
-	 PxZb0twTB6uxAU45LeQrCRxQ9CJN+L3x0HvPHPr5pC7xihZE+4Hq4wAAhgCxJDKCuLYF3
-	 ZJ1nqv348M/pOnw5/cYwEka4nDwsaLqaIqxJ0ZN1hEH16i5omA9uUVS8PTt3q5gCfPham
-	 y+4w35OOvRBLfwpuY1w7lwqAP8/XCMehnYyNDZpqE4NyOw4CruOOze9F5zLxz1jYRMiX+
-	 B3zX83NJP6ZuxO+kTP8bWwb1XMt0WmqRSbGsjPeaod2hrNnlO+eJfaNCRl93B9dMkQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-	b=dcYBnA9JdYTz1FrS1Pm+6vX/bw8nLQwB8UPIMq72gJXBD5staIEOXIP2Dl9r3ObPHChY
-	 o2cYIJh316YMy/XBuYy+SXLF/vrKQQiquUSIDCZI3KgbFip+0Aplgp6MsJ2luwjKzS+Ef
-	 VPILCsUdh2VAPQq+sZgqGRZQkSoO7zFYqmz90aIQvRkstZcJHMyVHJeKD+KahCdIh38Dw
-	 3f6QBp8evP3g3s/Rk5ry6kPum9YCbz1G2cs6uYZ26ExZEk2dTqNeNnp6XQM5gfC+Ie0Bv
-	 roRmbhGhkuE3Ga3iYWZOwSiPNJ5m6S0xKjXfzSAMmvjrpUrQsfNE43q8gK+qIIMOzUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796283114;
+	b=dDK/P+ZOdqkW5T9fsnw+I8OPvLdagwXM6jhNc+z8K1L9Lm44CbLzp7uqO0h2nS2+Y1oO
+	 Tjiezz2TjkQk6q9Z3wWMwV/LxBiH9RkTNREcQ9rzRmyP3Z60JuNM7VkkrG8XciTX+AHqr
+	 CVldfHc5hrZTzsnIwo59gb5CffKVn5vFj5P63yhdxmFgONLe7zO+6zhLoaskoy8/RMZCL
+	 yblTJi+zpyHn6+VvGyspj3IH0GQCjSA1LgaGDfLP13u9bE8dexcEg0zNLx8ZSXIU0viDS
+	 UEJCbTmQiJYzkfFU4hXUDxhWV21EdsG2buKG9KsKeusukUVLbErgLcBNkTcWPjTEsNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283114;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
+	b=oGPclBQIThcVVXmtpQsbfCyfdsSeqN+E21DBSwhi5ZmKDklBTZBbP3FRdMtz0ZEkwopq
+	 iLjdJYyeJmh6+RHC3lCy6S7tRY7v+02427CCJBtZ/9z75Uqvka8y/0iCvliZ/hFyvCDGH
+	 WIqbuf/8T2syjc+l8hOHifnDS0oyxkU0xB3cbnzAhD0/se5LKKMeM4ylUq0O0QuJVBmN/
+	 /kGquTO/uQB92Z0cQKssxian7ktvYCdwFGAK6EZ5kXIcEmb9ZUbmee5Fq3TbSdlE2JBpL
+	 B13XfQ2C3KN42OdvMDwqkQStTtnhyAjHT6nLrQsUDjxWRQ29+dloVE86YU3YcSo7/Ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="o/vbWjTs";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C9560A2603
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C9560A2603
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FCC606A32C;
+	Thu,  3 Dec 2026 07:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FCC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso2102476566b.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:30:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796283053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nFkBkj/XP5KwovBuDvPqB/Crt1VunTZJP4AKUHYgDW6Sad+jWkSujjDreA6mb68MPM
-         MwmGpG+5Z6LQ10Pv549nAs+XeKqtDBCm6K0QpNxIm3+DYumu1ITmh75wtLRLLiOXmhPX
-         YPNl5Z4AJ39dRsCW4PNNzYNNcfJfY8Qez70iE6yoaK8EjlclV3IJFi5p2tNRwD9M4ED8
-         7BjFXKaCMynk6QR2ZMPgWAS13Dioq32dGtHYOrhjCRzyDRB6jh90rfk+hBOUWE8ur78P
-         SSmWWdjgPkfecuewHlNHnDEf3GznnJYo7S80+ALuPS+7vh//iSG2CP55dqkpRVIDfB5H
-         BfDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        fh=emwc9UND+SLwBxtQ8+kcpoFYLPOUJT68k2yTnEPCxvA=;
-        b=aIWaSDCMhZjyxC37FT1AaH0tJ7jTijnR8EIGUYwjnuwBGvn2QreS+4MoZnAdKE1pmE
-         Ff/s8PyiPQqa9JpQnuIDea16V2hPOQFYG/FAo/6ByG9o/XjWEMp3txq1kZ83PznPuwUe
-         i0ixsdRWCcwKrU8IxPj307hB0Z2Pd4yryRnyaAiE0Lq5ojemJrAgbflokiVxmw+4MCc+
-         dNnAzRz5DlnneWt+/XEs+2CpRGsYd8R/7NvzL5ByFZ+bHdLy2qKXgUS82vvpmmro9rX8
-         V1bpoxjJPBxqdws75VhVClC23vtrfVdkiCNfmW2AwrAnhMG4LpCW5QgZaV28Pzr9YCDR
-         AtTw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796283053; x=1796887853; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        b=hDZ2GqSDxfwJW5QRM5Tb2vcF0B01gTQMGLefmqa8LW5pC3c4sNmANJ5zWnFz/EMngu
-         5ZaILuvLLXi6on1m3F+Rj2r2GBG6F8mpoaGynLv0PxuWtejdGOC5X1Ucf0SDE5y/J7xu
-         Xfi0hWyGNBjj/uBXq1ZOKB40w3pmOMvlwhVHqjCULyEO1LKcejDv1i1+n+TbiAaeMrm8
-         ybg6l8twQ79nl7d5jHyhG7anDRNMBGPiQgUvBt/fVzSZ2CftIoQgJoFHb7GtSb5+Fxf6
-         MLIRTtOUC//YoixIfWV0M/ivNHA/Xf+var31e29qZRNe4q8fUv23m6SkMMFZPbaS6EXL
-         uDAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283053; x=1796887853;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
-        b=JDUEprMc61SzJaNKHOCmyK7ij+f+YLVjA8CSut1zmAmSUsNiSgEeZ+zn7oGuIhZKjE
-         d2nzVwDwEk45unDJYEIVzJa11lFVdole8X0AB2wP0e/S70U7Sx2Md+IlaO2E6KvJc/uW
-         eZF8dJUEOUAE3nL34LpkoelfEm60I4zoA+1ndHxL710aQVtxqOOlKhhf5GDQINnEq6/U
-         4HYdta0FWT+EO2WWvmB3oBANittIkZZWdEMS8qLumskhtGI4EG4zN5ShsygI+IEmpRIM
-         zTh51pdneYy8Lq095yH9kDzDPYC1rfq7bYI57vfXg+yiA555npMq7+J7Zh5RPK5eB6GW
-         utTA==
-X-Forwarded-Encrypted: i=1; AL+hErFRwiEeHOl7bpVC0ypmS/gdXi4seaBvW1oYnA4R1Dxg1uEA2We6fZ4zTkIw+dXGEUYjrQbJaEg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cobim10lwvgGUhgksLkWZJnnuzegYtSp07wmRYNG2fk+LuBB+
-	OP2MyNEds6X+0b8+AR6ZduKfWluIDnbZyMzu+9AdrA90be23VdfVR0Q+dQ/J1t6zUMRnQeXYtBi
-	F3GwAXxWBt+R/QXctdDyliK1lXkkjsKs=
-X-Gm-Gg: AZFdTZeyRHhn+Acuf3jxQ8ZHjcZqrGytvEGW5vaJWrFlOuXITwWQiLHL49UWoUl+RUV
-	Yuawwr+A9zAx/gLulAUH+jkR0VXeREiA6WXjq+dJTzj/9jscCZHRueHue6TwoxPAjnIi1eqhGPA
-	wdh3kl3RZ0BD3hjDWqVAlZDus5OHMj09HHAfuvXpktbrN1UUpPPtvnxsI2KQvqDnnUUexkv8jrG
-	JkWTxL4zVSHIjaoXQTxw7PI0iYqlvQ6opWp8EAJn9YlZzO59LCs3VpFt7D2oKPEkUs/v6Y4CGjm
-	wxWuIy+ZrkrPyohaOKZCmbMHZxqKGhngwHe4DTg1n0yk5/Vyp2YN8aWccD2ZWntOq1t+TtQP+nK
-	/9j0zv1xeY23sXkG3vjimEHu8C1dwUOLM2Favmw==
-X-Received: by 2002:a17:907:1b0c:b0:c51:e6ed:9e0c with SMTP id
- a640c23a62f3a-c51e6ed9f6emr1435486666b.12.1796283052603; Wed, 02 Dec 2026
- 23:30:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o/vbWjTs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 36E2B4E41858;
+	Thu,  3 Dec 2026 07:31:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EB4F3604ED;
+	Thu,  3 Dec 2026 07:31:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F19011EA18A0;
+	Thu, 03 Dec 2026 08:31:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796283108; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
+	b=o/vbWjTs0yzZ8ZNY/APbEp1LRsIMeLPji+V4Tj7F/m3ndsFJEMS0QJOYifjyOBr9FqSBpv
+	No4rCg1xUyIAlLuyRMZE8KMN9OOstQmc5uy6lNWaWo88A2SpYzAShYbNkxzN2AHWyW6M9q
+	M6r6zVNN0uDJ4/HBZ931sEG6y8mFuHBCVPpP7FLiDe7WQ1fih0qYQMvp/e4iRyF0iVSKDR
+	dsOvg4RoO2nlp/5uNloJrGwKNBXQmRxacnhX4y8CRooEWeokk/bKYc0rWnYRx7ras948cV
+	etWLqct+oI4EGXqBtGKkp7Abw8PIjhzMf7ouC5KU9pXKhSY8rNzCScRAbui3Iw==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	thomas.petazzoni@bootlin.com,
+	=?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
+Date: Thu,  3 Dec 2026 08:31:36 +0100
+Message-ID: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,81 +85,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
- <20261202144329.3167956-3-a.shimko.dev@gmail.com> <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
-In-Reply-To: <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
-From: Artem Shimko <a.shimko.dev@gmail.com>
-Date: Thu, 3 Dec 2026 10:30:40 +0300
-X-Gm-Features: Aa3M54orhhWg4qLKwoH2VQPwEAYExSF3hC4NvRp8vtZn8eDonszx2DlDJT34Do4
-Message-ID: <CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com>
-Subject: Re: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, maxime.chevallier@bootlin.com, 
-	pavel@ucw.cz, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-leds@vger.kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Andrew,
+On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
 
-On Thu, Dec 3, 2026 at 2:45=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
->
-> On Wed, Dec 02, 2026 at 05:43:25PM +0300, Artem Shimko wrote:
-> > Document the optional "leds" node supported by the DAP8211R PHY.
-> >
-> > The PHY exposes three configurable LED outputs, each of which can be
-> > assigned a color, a function and a default trigger.
->
-> It this needed?
->
-> >    - $ref: ethernet-phy.yaml#
->
-> contains:
->
->   leds:
->     type: object
->
->     properties:
->       '#address-cells':
->         const: 1
->
->       '#size-cells':
->         const: 0
->
->     patternProperties:
->       '^led@[a-f0-9]+$':
->         $ref: /schemas/leds/common.yaml#
->
->         properties:
->           reg:
->             maxItems: 1
->             description:
->               This defines the LED index in the PHY or the MAC. It's real=
-ly
->               driver dependent and required for ports that define multipl=
-e
->               LED for the same port.
->
->         required:
->           - reg
->
->         unevaluatedProperties: false
->
->     additionalProperties: false
->
-> It seems like you are just duplicating this.
+ - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
+   params,
 
-I was initially doubtful about the necessity of this commit,
-since neither maxlinear,gpy2xx nor other PHYs (realtek,rtl82xx,
-motorcomm,yt8xxx and etc) have LED descriptions in the yaml bindings.
+ - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
+   sending pause frames
 
-Yes, let's drop the dt-bindings patch, as ethernet-phy.yaml already covers =
-it,
-and the number of LEDs is verified within the driver itself.
+EMAC_RX_CTL1 also configures the DMA engine, to enable/disable it as
+well as start/stop it. There's a chance for a race if we trigger an
+action that starts the DMA engine at the same time as we configure
+pause.
 
-Thank you for your review =3D)
---
-Best regards,
-artem
+Let's move the threshold setup in the DMA configuration path, making it
+the only piece of code that touches this register. This is OK, as we
+just set the thresholds, we don't change the FC status. That's also
+what's done in other glues.
+
+The thresholds are now configured unconditionnally, that's also OK as
+it doesn't affect anything else that TX FC, and only if it's enabled in
+HW.
+
+This didn't happen before, as we didn't configure the thresholds up
+until:
+
+commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
+
+This was reported by Sashiko when submitting the above patch. I've
+tested this on Allwinner H2+, but only to make sure FC still works, I
+haven't tried to reproduce the race.
+
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c   | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index 613199da57c1..5a660d22b219 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+ 		else if (mode < 128)
+ 			v |= EMAC_RX_TH_128;
+ 	}
++
++	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
++	v |= EMAC_RX_FIFO_FLOW_CTL |
++	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
++	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
++
+ 	writel(v, ioaddr + EMAC_RX_CTL1);
+ }
+ 
+@@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+ 		v &= ~EMAC_RX_FLOW_CTL_EN;
+ 	writel(v, ioaddr + EMAC_RX_CTL0);
+ 
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+-	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+-	       EMAC_RX_FLOW_CTL_TH_DEACT);
+-	if (fc & FLOW_TX)
+-		v |= EMAC_RX_FIFO_FLOW_CTL |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
+-				EMAC_RX_FLOW_CTL_TH_2K) |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
+-				EMAC_RX_FLOW_CTL_TH_4K);
+-	writel(v, ioaddr + EMAC_RX_CTL1);
+-
+ 	v = readl(ioaddr + EMAC_TX_FLOW_CTL);
+ 	v &= ~(EMAC_TX_FLOW_CTL_EN | EMAC_TX_FLOW_CTL_ZQP_FRM_EN |
+ 	       EMAC_TX_FLOW_CTL_PAUSE_TIME);
+-- 
+2.56.1
+
