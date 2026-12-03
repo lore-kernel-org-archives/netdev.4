@@ -1,86 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304452;
-	b=IjSjR01/i/5L/4/uvfV5+wvNJ+Lzbbzpr0X1HGQCrdGnt0nRKY6KvTsvAdA/3r/mRUhu
-	 lkORCQvw+MLTyn5GhE0aFs5QJHFp08GgnzOkf1KaNJLtOfTlzRawcq/R5M4uNqvcz3wbo
-	 mkBTer9UAp10DMWPHVpVtxbppABuof8jxcMygIHqCdf4gxzVTfDIGnfQy9vAk6jqaNNH4
-	 WhrskOOvFSyg3OqoMt3riwv1s0/f7zP8TR3rWjTcOdMG/P39JxaWnYoVUor7SblcXEC9X
-	 GSba3BHBzMFVQ91jtonRJjIZI7Sq4duQt6O88g/Zub6VKiqA9Sgnk1JUw5P6P6qz0HA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304452;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=UKpiQVWx6q4ocNMInLq4FrIFgPz31WLFv9BJhK9M/sDcIYp33YPDCZZIpzZrcB1phj3K
-	 1DbjUWM5Aw+yXt5Eh1CWNlLLq8TagP1kcwM3cJfLOBhCeaXYM9GeVqEzK3yJYA8mW+bxA
-	 v3/6Q88CTSuoJ2M/K1PYZVdSGMunG5uc7sM/5Ipzae8k8mX+dPO6S2yLM72KbQKFAzMgv
-	 v+Hk96WS4fhJD6DNE8jIqTwr6g0Gp80ab1Z7wcMULUnBs1OBfHcHE+JjG5xa8KDh1qnba
-	 sdEtyLyUAUAJNMSzBp3Tyv5NYnZBth5qDCpo/m1zgfVRQ4To/HCPezLhQFI/L3fNbSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796304530;
+	b=kg7kLKgCQ7SKH9OoWbJT6ue+HaV4e+RBa8Jrl43FQmt4cGkY57qqQTHpkmKHLv03op/P
+	 eWCOPqprZEQ7XtFzgKcc5QGsIcGEGi9wLQhTRM/c/3euXtlgxpAXQNFZ78a7JAG/KgYrv
+	 4inMNWOykoQE6wgIudKxk+5jOF99evyGBvFiSmhFwMc0QL88VtZgyMkQkkAFG6WLD/ldK
+	 qNTTGRqlEBaNPi/t0BMAyOCmYhOh9b2OhPVmRllG7aA4Kx2hcGkJnZmWdLvYDXIJ2U/9+
+	 t0CRMDGcM+h0KM3KUbCTcpKIJIPsM/cn57gLDmp4c85qUFVjGE3/z46fhf1y+1ZXGeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304530;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+	b=JRHIj3VOcMJmvS1YSMqF+gNQi54FwnCXqvVwrxrHjPbtWgupifQHXe7a2lD9ncC3qmQQ
+	 uf/spq3uEQf5Re67cU7l212+nanu26zfHHLi1vH1TzqJxuWbUeFY85ciu6UZuZX4W4LhE
+	 +mMc2SoJZDfGEJlRlGj7ddLRHC5KtzEZzeL8XCO7BA3UTC/PUWwzyDlGf6I9XTg+k6QZK
+	 WFleVV5lI5redEaQV8/egMucpacbql8NC6dlKNN9GcqlxFNlFSCi3dS1PtM+4LTpFrLrv
+	 2RLIG0I76IHouL0m6Pu74/JDJT5IwCRAnopy3QPQx1SKtTrt5EbFtLTFv1RKTm4NA8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qw6Jh82i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.61
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012061.outbound.protection.outlook.com [52.101.43.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964C6606A33E;
-	Thu,  3 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 964C6606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DBE606A322;
+	Thu,  3 Dec 2026 13:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DBE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB
-Date: Thu, 3 Dec 2026 14:27:27 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=KK8Aa7F5RYC1a0x4a+ftYwbH0XVowPsH2si0gOktzVqXk4i2TSco7JVJbEVl0rPZ3TRjGw
-	1BJN+YBWNIrrAmMieIzQbF60tsya11HS904FafRoQzLVxC1BHBS7QmOW7W2OY19B+e3nHx
-	gk4QKR86AnbwcZM/ssZBofuoBr+2BtUYP7PWYEj8g/hAJgCBWSHP6mRLkY+kIk5uuHPSyG
-	sdIvidjJCZixURNcrLv99O5XcJyrYPQCxX5PGFvpB7BQ4Drc9AjNhRMyLmDPs3gjBgvtMT
-	k6vaivzXzQeQpT+CZ/CoMd2uzo5ShfSWr2OMASLSKbhY48arwDc5WWeTolGOGg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=cX8JcVQBd6HO3rL0P6+AKhfaKnW/MU5iwSPNhG/dWBv3Wa02KUtORry466eOv6OTckJIFM
-	JeTlUnW2st9IlkAQ==
-From: Benedikt Spranger <b.spranger@linutronix.de>
-To: Rob Herring <robh@kernel.org>
-Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
- <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
- <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
- <martin.kaistra@linutronix.de>
-Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
-Message-ID: <20261203142727.00b19361@mitra>
-In-Reply-To: <20261202183543.GA4076212-robh@kernel.org>
-References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
-	<20261121-lurking-bulky-crab-b9619f@quoll>
-	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
-	<20261201224803.GA3882869-robh@kernel.org>
-	<20261202112644.483fd845@mitra>
-	<20261202183543.GA4076212-robh@kernel.org>
-Organization: Linutronix GmbH
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qw6Jh82i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tWwLq/3dAcavo037WIG3WhHIwCFV127o9y89HJ7BHGmUdDJVgNaKg095iNqzucavXYBhnVH+nO5P4bMHiH2xBhsO/GW+FZNfwkdaVlyEWKMqrcaGbUC9fVUfmIGHgVM+USAF1SnthEJZPmEFzReGWt3T9UXkhT4CD8gMH/pz5yc6OIHzGX0RhdGvTPJVXpxGUQRK++rwQ+/xLKqnBsC9HWaAOzngLFolLHdNn45m6djyr3tU7Ral6QS9M5fbJr0T5N2Oiqia9oCgZQwd++cAbvTksez4ZtzWN9nFdmVI8cTGzrFgabVbFlURUTHEHDaXEJC2Po8uxBAqUYfQNxn7Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+ b=MB6cvLcdUjYnVXco1nXdYJiHZFdYQRs0ASy2tpem1odkEpyVtY77fL6oPyA4Nck6YfXSTA8wxe86OJgR7gGOx0LB4auafnoOLoYoJAmf2TywgopSSd7g969+eedqlNLsTGFMT5dpwMMoyvpfApFXk/1I0Js2oFyKjfjJqcjeOql1XlU2/g2Q39UNNy1XHRptXnFHBehceQbZqHWeldiFcRwrKbjhWE9bkeFRlTpe5v+jbMEO0PSrLyGhs8PQKnbIAuWueOpNpcdGkBrSxNtP6NUV3MY1UkKizo3AnpdETuqbajh72m3yu+KyPzwznivYiQZxKc3Y1HnR7io6Zh4YBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IiaMaa92da+yXt5Z7sAJVWegrvDRUIlWiJPnEsixcKA=;
+ b=qw6Jh82iETRVRjnv3oIamGbzw8D7HYlHgtu5uz487oZQZqW5toV0ayLZLhpYajDnwQ4AGoE+5FO8nN24+LpbD1g1rzsm1uMxIQZDbqFOAgjhY0NC1cf359vVmcewTeXWzjDncxtPzeXP2o6EbAdbWceHR7D2KxQPbuIZn/A+LrW9uNHmFGuGFZj7PfWzz2x4Y1bRBkndD8N3+gO8ofPI63C7jb+9DI+q/CrU/KEHcfg3WX7/BHuNX3IDOfz6AcMv4OekxkC7VDlTlf11fTi4qRmhWFdErc9o+XYv3+/rmmAxqdMSKwtaPI9nk36hxnabu/FxKfUjjO/8GGdZ72Y/XQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22) by SJ2PR12MB9243.namprd12.prod.outlook.com
+ (2603:10b6:a03:578::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 3 Dec
+ 2026 13:28:38 +0000
+Received: from CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
+ ([fe80::4972:8062:d74e:b205%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 13:28:37 +0000
+Date: Thu, 3 Dec 2026 15:28:33 +0200
+From: Dragos Tatulea <dtatulea@nvidia.com>
+To: netdev-bot+sinfo@kernel.org, Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Gal Pressman <gal@nvidia.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, 
+	Parav Pandit <parav@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Shahar Shitrit <shshitrit@nvidia.com>, Shay Drory <shayd@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5: Fix divide by zero when a function has no
+ completion EQs
+Message-ID: <axFuKTAC3c7gP6T7@dtatulea-c5.nvidia.com>
+References: <20261202130435.3442321-1-tariqt@nvidia.com>
+ <179621690676.3305.1852714431801806486@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179621690676.3305.1852714431801806486@kernel.org>
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To CHAPR12MB999248.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,89 +102,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|SJ2PR12MB9243:EE_
+X-MS-Office365-Filtering-Correlation-Id: b6bd04f6-e502-4587-7f80-08df51415686
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|56012099006|10067099003|261021121427099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261102123227099003|18002099003|22082099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	t5RMLTa8kCqSoZbdyAKgqt84d0YSHxMDm3DKGQxnuFepLm9grKiTRnCkXCjiA2VNbAPJnum1Ap1whPGNBfV/tsq9EokfKLv1BTin7pPXIyUr4qNc24ALiDcGwjc9iqsAD9GeA8lTtVrGfB/MiZVnWq+zPiSxpllSFYwOTBQSCUzZhMF1WSTgG1loXMFyaJTw5iU/WtSN2aA6K1PALSO3RC6DujWUxRlKPl5Ifp7qAeABm5cmUHzWSOM/3e1+0EhGMjcrTA4RSCmb76nRq1f2SDaVAOHdvxwY0KGYO/xCvgVeXw7MBEzXat3u0c9oSQRFbPbeFA8dlOgmj/nko4V/aYxk74L3G2n617bRnHR4WuHcr0Pn3ufcnx5WuNR9Ch6cXC5yGPcAiNaRnOqNEDHajbrnaaLYSnA8o+d+Bjs2DbFstMMlH5gjgVk+u36IWEJOTHlmtHG3k4+ug/zg53ctpJWq3ijIw6O7GMx+HRpKhh8XEf9idB0szHzc6wnLiFnYuVMf9EWOqLDKQpTpbMrryh1qBSJ92yes5Q5SzlzP4/UK5A3cPVxxQtYkVK52Ufy+1Pqfbcx8P2xKWB4LPtTJgk5CP49WzKjAmTIEnurm6FHEnq9BjWpppg3aUhJiY6Ab+OOBcin11KH2ViO/jfcObhrKSC8bN1PTPW6adutPLxo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(56012099006)(10067099003)(261021121427099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+FGkuoV2tBz1PbU0YivbxD1lr+l9M0sZ6eKxXfD4g66EOcd8wsHaXlp5eviI?=
+ =?us-ascii?Q?xhGaClu0FwS2VTfZFZqqKFwcf8xP0vlu1lDVMPpOBU+RpQwfrHlxLJpJd48U?=
+ =?us-ascii?Q?ZfKsoraLpj9Q/nXM09+y8UUAPx6UHohbLKgEPHp8g3HFNIXNTM5wu8s17lHU?=
+ =?us-ascii?Q?cXIgs1GX+06n4zfGCdpC1NZBK72sQwmfzMv+94t28cduT2fkDUuOjZMzBKGD?=
+ =?us-ascii?Q?PkTD5kjMxJ9zIbuPoOC59zQZZCtQ8DrE8NkwIrg8JVA0UAC4aQtFHr0uFI/D?=
+ =?us-ascii?Q?9aM0dKYbud4GNr37Ks9Z8W8J3YqSNBmpCzwWRs1ZSIuvmsYtA7UKXJwnWYxm?=
+ =?us-ascii?Q?V7UYL1dEVQJzzrJ9XwAUgsXTm1IoaOL+DP7oQJbwHF5rd4EjN+Yi3oQD281k?=
+ =?us-ascii?Q?xKH3Be6ymx1efR7A6xyfYCYy5q4lU++qlfzPKoMCBCZMi2nI7c1rND2sApaI?=
+ =?us-ascii?Q?3zRTT5D0z97ydM0IE1ySJc4InzRVeMmnLiLbsVkZtJbJi7MXvLIOJ9bjDeyN?=
+ =?us-ascii?Q?3eujBucydjAVpZsJ4sC1P6UQHZVBRCLS58jgniTd5/DdZMrxeQGkvqA67Akv?=
+ =?us-ascii?Q?wpfRIqVYLdMdRTkC6QrFIPMnhmnYyP5yPWg3cMN/E/jdKh1hR0HFvcLdMSka?=
+ =?us-ascii?Q?jxRJGyV2FzITFIaeMHYz7n09TwzfI7DGtqJX0pnuAGa0ilV5/XsWSf2yFWT2?=
+ =?us-ascii?Q?RXw8fziw5WczwBBSbJxLCR5YZPGAncExzNeka2IRk6rpEgrbl1vGMaRfr37o?=
+ =?us-ascii?Q?jNsQO3q+R3QA4h+ZM/PellStJH8sbnoUIwdb0DOypnHAc8XD7bjt3RqyR5ox?=
+ =?us-ascii?Q?pN18hDl2UsfNsOUv22BjfMZ4p57pDaKc34XNvHSEAc1TaBhaYHVpGmbW+Irx?=
+ =?us-ascii?Q?l2urvUADRMJW2t3rIZxOKs1odBH9JB9p1CzkfnFAaha0CjDtqw11yRP1WTpe?=
+ =?us-ascii?Q?wDPWlV8e1QXqpebKjlDAL7Qhd2bLEWGIad3D4quUmmp7HdKexSgUWAiThpFy?=
+ =?us-ascii?Q?hU2h6NozBXADdpTIMXnbFqFpxeuVFtrjvTuqcuvGOy/aaPOE4IpS9MThlcJ9?=
+ =?us-ascii?Q?eqzN9gHZus0MCQ71tzxgGZwUzW5wpM98H474Cgc+vjysFCb+YGKLJnZ4D8CB?=
+ =?us-ascii?Q?kz11ojaxbD6JE25xEpKBKnjLnReaJsRwwvlJxnfzerUf6lNiuw1u0gPHtNO5?=
+ =?us-ascii?Q?0lwQ/JbxujNHXAtRyLfaiMqSLUGXOWh2PQwVGL4G5XvmNBsk1/xgz7ohNFIb?=
+ =?us-ascii?Q?9OLfRaGEyx36eXfwcsWuCVTyu9JCqoQZW+1YwHi7hcrbHFYrOgRfYjqFf/Kl?=
+ =?us-ascii?Q?LrJUKyFve6/fiwHorVwEyC41nLy4+DlJG3yHnnDvM1Ziy5qVLCwHXiv/olGY?=
+ =?us-ascii?Q?6IqkYKYgqZuYVbFn1i9vGddDFSySn4/Sv55zCDWqJoL/IQePopxmShabkRee?=
+ =?us-ascii?Q?zsiURy32Bcey5umwIcC16Pxl6zfvR9oHKVg0ahiDq22/u5h0x9tRpC+jM1R8?=
+ =?us-ascii?Q?b9HPdOgPDj+1EXodZOE39ukgemuudbL2NfTeOq0EZgFWt79uuXlIT9mtfreh?=
+ =?us-ascii?Q?Mhj6sZQJjdsw8+6QAdT7WPWuFvVjOe0EljVf1BhRlSkPgMhcXDNa70MM4hIj?=
+ =?us-ascii?Q?XheCpGHB9/O/2F4iuqgk2ApYsi1act4qZMsn2hvJ/d8saiyYjbR+T5tSiqBI?=
+ =?us-ascii?Q?cv5fyuTF0JKA0d9DEXzBev9rDH7yGv7QIRsBWbAPhQDW4pK1JgGMlIrm6vUd?=
+ =?us-ascii?Q?+gJtS7K0SA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b6bd04f6-e502-4587-7f80-08df51415686
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:28:37.8651
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CohnAO4c+BCMn3YBGMK5o4Xt0C/f9+3U0eWinG7gT7m7OwMmCNY44puPvF1hqmlEmAUFmcgkFi72nvzs/EY25A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9243
 
-On Wed, 2 Dec 2026 12:35:43 -0600
-Rob Herring <robh@kernel.org> wrote:
-
-> On Wed, Dec 02, 2026 at 11:26:44AM +0100, Benedikt Spranger wrote:
-> > On Tue, 1 Dec 2026 16:48:03 -0600
-> > Rob Herring <robh@kernel.org> wrote:
-> > Our goal is to handle the different IPs inside the FPGA by there
-> > own to be able to share as many driver code as we can.
-> > 
-> > > So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes
-> > > should be merged. For mdio mux, either it can be a child of the
-> > > switch or not in DT at all and instantiated from the switch
-> > > driver.
-> > OK. We can do that. And the I2C controller, the interrupt controler
-> > or the future 507th incarnation of the D-CAN IP, which someone
-> > compiled in?
-> > 
-> > To enlighten this:
-> > The board we are working with is a PLC. This PLC has an extension
-> > bus. There are modules available for this extension bus, like analog
-> > IO, digital IO, power measurement, PWM, and also some communication
-> > modules. This bus is capable of transporting a CAN signal, so why
-> > not add some glue logic and a transceiver in the module? The heavy
-> > stuff can be done by putting a D-CAN IP in the FPGA behind the
-> > existing addressdecoder. Should that D-CAN IP be part of the switch?
+On Wed, Dec 02, 2026 at 01:08:26PM +0000, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
 > 
-> No, those are clearly separate components from what you describe.
-> MDIO is very often just part of some larger block and your register
-> layout makes it seem that way here. So only knowing about switch and
-> mdio IP steers us in one direction.
-Vasilij mentioned the different IPs and I thought it was clear enough.
-That's our fault...
-
-> Plus, the MFD says it is for the 'ethernet switch core' which in no
-> way sounds like it is just some generic infrastructure in your FPGA.
-Here the things start to become *REALLY* messy:
-
-The Switch IP itself is a shell. It contains different IPs:
-The switch itself, an interrupt controller, the MDIO controller, the
-MDIO mux, an I2C controller, and so on.
-Some of these IP blocks need a runtime license to be enabled. The
-license management is dealt in hardware, so no interaction is needed by
-the linux driver. But to handle these IPs by a driver, we need to
-enable/disable parts of the device tree at runtime. MFD cells are handy
-here.
-
-And there are variants. What makes it hard to handle is, that these
-variants share same IPs on different addresses or even worse use the
-same registers with different layout. Vasilij is working on that
-(regmap). And there are PCIe cards with this switch...
-
-> > Hopefully this example makes clear that we can look at our FPGA
-> > like a breadboard. The base part (MFD) simply contains an
-> > addressdecoder and some configuration space to detect what is on
-> > our breadboard. The "chips" on our breadboard are the different
-> > IPs, which can be individually used in that bitstream.
-> > 
-> > Therefore: different "chip" (IP) -> different MFD cell
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
 > 
-> Does instantiating the child devices depend on this config space?
-Yes. In the config space (a RO register space) are information stored
-about what IPs are available and unsable. BUT thre are also
-informations whitch are needed by the individual drivers.
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+Found during AI review of a feature.
 
-> Or the child drivers will access the config space?
-As described above: Both need access. 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+Was not triggered.
 
-> I'm guessing it is the former because your driver only reads a
-> version register. So can't the switch, mdio, d-can, etc. parent just
-> be a simple-bus? (Lee is asking basically the same question.) Are
-> there resources for the FPGA that need to potentially be managed?
-> Clocks, regulators, etc.
-For now: yes. But we have to handle the variants and runtime license
-stuff. With that in mind I am not shure.
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
+>
+Although change issue was not triggered, change was tested against CX7.
 
-> Is what's in the config space itself fixed or discoverable? It's not 
-> clear what the actual config space is given it all just overlaps with 
-> the switch. How would you handle config space changing?
-For now we are not talking about runtime reload or reconfiguration of
-the FPGA. Therfore the config space is fixed during runtime.
-
-Regards
-    Bene
