@@ -1,49 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289981;
-	b=tkAt/Xy6Z4burCkvjKoDWNbSPLmMKEVzoQvsQp86n6LoNW5LvySfGaSKLfjWarz9aHaY
-	 AxcytzftE/7qM1evGNC8/NXdYFvnakhnYiYzQnDA2JVYNap575fr/1Pcze29Ohl9prCbW
-	 zoNuR05xYCtgLsLJyLDh534rnIiMLZehO75OjF9rUn4UpB9RRUpOb1AXJLPIRbQpigKXQ
-	 4kN0D7timKCQV1lPBbVxHAdyHTEPQI53v/nHMJMsQA7px/lrAJmVf5cjljcyJ81gkKTt2
-	 Fp2/3CEyXf4zz5WVV0MBoBJAL9qiqXCVdcqE9REVssZck9DTBiRwjJPs6Fbdak6qkbw==
+	t=1796290158;
+	b=F/Rl0oJiGlAkqyEXTezkck1H8hj8CgSrn4HdS4XOAdHqsNBCSeCQTUEx2fMC7MI/7TxK
+	 dU4eBbIFh258mGVrR7I6nfdJHKJ6zrZ14eYNG7Zqjzp1jYVI6VnNpyySNqYQRS0bljytC
+	 Rzk1cn4kcchb/4kU5ZgNqVLj7LcYtQtVNC0ZF+BiXIavUYLTJoCfg5n3kMBiN7GlDosWb
+	 s6umtkChORaOWPa1eTl/4nGHxoc4cr+GzhlP3mtBL+K7+DnxiTZDqqelL+r29A9NQMKfK
+	 mmeVPsqllwFOwKM/OZxYP2xqeNyoC1f+ON2MjROO7ApFrkkrr/WGLnB74GfKLcQHjIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289981;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=/7cWCBtczSV6WMsNKFbkAcEQKiUr1FuPfh7p7m0B6q8=;
-	b=axhb9utWfcJKjeRdvcpwZhHwbteCPaIproI70shxm/qh5JmMpdfbBMwPgphOYqyq4wGL
-	 BqJH0qc4MvYc646A2wuyIGzVNEuXmeFfJDMjLz44Mz7NZkYUy+MsBo3BcTWWtwuF/eWLG
-	 Xr6kjCOvOBLXoS55yBS7cvpJNtL1icV9KuqHGmjX5NE6y6XAoGf+O/2Gpu62U0h+eFNS4
-	 tinHNhw6KzLnm2kf4mPJafzaFi5caS25TwGKwrPUx+DCaFPIPWwirXYHBwWG5MOBoxBCB
-	 ruJFo5yVYVhWRGcOcgtP54kwcJvu1IRsPsWOyOv8O5BsoEot0UKBs9yK9+9mNpKbS4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290158;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oGfbEKbrEZVtN82fh30HqWhOEBQ5+as49FmKXz0oB24=;
+	b=pKsD0Mg2eid2NpZ/5Z9sQ+UYyd2VEe8WzM48l7I6DWO4ppNdHAbw0cRiNiQqBxnBaEFm
+	 EULataa6MtghyfZjtM7rdVXc27YZj8n1G7VJlgdDxm6mC0eb6kDW/goli4KR9DxZcRkVv
+	 IIIrUT/YqHcK8vpoM0Ze4SEQcei22pED0EXBh3uFSGWOl2NqrUey45XV2TXJCyd/669y7
+	 eKdWfAjXgPoeig6LSb4AVmzBOD5ZG+SrwDPZI3gBGZ6kXedwyzQPxT47KOI9NKxIc4eai
+	 diUC8BUi/8vcGJRdeHc2lcHRZX9X0EOxyBA/oXCOma3VLgsLYr5YM0kR0AbU5SO32Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=f2FeyhMR;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iZgRfKY+;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iT1XyUwJ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4C3606A687;
-	Thu,  3 Dec 2026 09:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4C3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1109606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1109606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=f2FeyhMR
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2FD48A159E;
-	Thu, 03 Dec 2026 10:26:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796289977; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/7cWCBtczSV6WMsNKFbkAcEQKiUr1FuPfh7p7m0B6q8=;
-	b=f2FeyhMR1ldtod/ZvoMFY4p4IDlJoloZWHujlbzNochFuGY0Zm0i59a60UwY2l4y+2Gqd/
-	DwlOQg085d6YUU1UejxVqbB4OvLnALn4gy6BJsHG7Dj4y4jmVo5yKStygQ5sdu3LHz8TGq
-	LuME2O2P27XAle5a0TB8xJxa50h9lLLWY8qghJhN1YmET+ZGk+aLjR2Tn4f8vIgkWthnCo
-	xrzJlP855TLLDGygPR4UjvIEGcAfHEiuTmp+ofR2IBpystmiQX4s6v/HDNINn34nU6mjoF
-	14MCtU2MJ10azdgBOvbhwAuidJEwIdvXM4hIXMBBzWMa+8H3P3Gzp9KCpZYmmg==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iZgRfKY+;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iT1XyUwJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796290157;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oGfbEKbrEZVtN82fh30HqWhOEBQ5+as49FmKXz0oB24=;
+	b=iZgRfKY+60d03jY+zBqufd10TCYUf/+RBb86/DkCOu+pNobGwR4G3ZtlTS+UUkvwrcPAVd
+	yiUtt111x0E/kCGU4YddSOTGFk6DPWn5aIIABbjd/5VmiatV9qTIc5q7/4HL2tJp7fSk14
+	sahK48FzFADk42DseN2H1GvR/7KAJxk=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-537-jFoKo6FPNt23Dt7j6Xy4Kw-1; Thu, 3 Dec 2026 09:29:15 +0000
+X-MC-Unique: jFoKo6FPNt23Dt7j6Xy4Kw-1
+X-Mimecast-MFC-AGG-ID: jFoKo6FPNt23Dt7j6Xy4Kw_1796290154
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbdd4beae6so3232405e9.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 01:29:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796290154; x=1796894954; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oGfbEKbrEZVtN82fh30HqWhOEBQ5+as49FmKXz0oB24=;
+        b=iT1XyUwJqJ/YWK03gvJJbTr1VtJ+6pbj268iizOtAOD+kJ6HQiztzb+25dF6mYyk1p
+         NEIIc7RsePFrSZyTSsWPOoq8JCrNNP1jTDKdeUixwT8kYt12DCV3Eu70VqGpjcUTRyM1
+         9J9wsICEH4cfEK9gu84gtrFXu6AWxqftJ+0P+prWFFPcsADsc5n761W1TTkcgnJN6+0O
+         H4JmLT6NuRQYZI88ta1Gsjz51DDfyPHNmmZe/VXn3FltHQdaZZxonVS6yc5u9b/VZBP+
+         csuT2kTWSSHcmf4M+IkXST+MmZbgoKF802KyB+npU+v8ULIvT7yJs+Gv/W7vDIUdJ7Z/
+         ydew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290154; x=1796894954;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oGfbEKbrEZVtN82fh30HqWhOEBQ5+as49FmKXz0oB24=;
+        b=Xuc03e9XlCFxlGS5a6QWCTQFd7CVe92f8GcmiDoD5WXzFSC9r4cqAZ0nAKsU9g20Z4
+         DjcUCM5hRcFYAqQrLohnzlpyCGSWTkB5DtqyChHPcxxOWuaP11cinvkQyOeUI9BesNFw
+         JYAFGk2dyRwaP+aivipew3TER2rTsLnEkbmnKs7vpE3zE5PPQFAWnobkqwnBo+hi5vKk
+         ziQbTpkpIG/D7QiK5+r0upRlM/7mzKmhB5JB6q3K1FmPg8rqqoFrXfvoPqLlJejjMz2l
+         jeV10BK6QpRagtmFkDHglAtLUMTCM8xpOV43q0+3G+hdjW21OK+XVO7WrcIUE1a+Lkzn
+         KURA==
+X-Forwarded-Encrypted: i=1; AL+hErHK7DrZvqc68/z8KwX/l3AodbG4FZr1TzCR2uG7yeb5IVgKhBXd/rySeTjOaa8SJfcbPyzbgSM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/D9GVxu83vEYP+LHfgiZx1h83S3vyTru704c99Tb9ojVHL9TLX
+	hcnBBL4palbD1+BGXuuw4jFGMOOqa6AxuZTdMPxN6cVYzaMtQJH1CghvGUvyFfTyYbUJ24UXC5Q
+	Fpn47ni+hqboAcbTiS2JbPRdwsI8uXztqNEFD4aTcvp0cDiAYvHypxu2Usw==
+X-Gm-Gg: AZFdTZfX6sSdnyp/nGgC3ON9rdG3MxjLJ35xrv9RC9dcAnBLFkyRL+vrc0b64DpFxOE
+	boIlL0toM0uXgexgNbZT0QWDaZ89v5pcvXCbPkO2rFsxXwv/QmJh12Y01VoNjlRxanyC6f+y16U
+	VPyu/p41q/npXvOns8SElyhh3nLAIH7fk9KQhV4UzCAo2D9+LObHxAEtCFwE0bzFHPtG+K4n01K
+	DIE9Kg+OcHkG7c4FhQqAmOprdNfaSvB61wwDwsNt1OeUGeo3hDsUYDJmEadFM9N9az+6cd0txfY
+	RJhJQU1Yv+QWry/l2bAjyZgFBe6WMP/0WJNsCGzXx6iYOp7zVuy6I5zx9iB5ztgHlK5J74GNb/e
+	ztW/AFWHlDUtB/CObtcG1U6O/HyG4mCcui/0610kl7LCkn6YqC1GZnLOTC1dWcBldQxYaxxOvZs
+	PIS+QTE6iAxm45yAjsYaKdttCRdNO8HT10JjYHONGTezA=
+X-Received: by 2002:a05:600c:4f08:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbe197238bmr26172065e9.7.1796290153985;
+        Thu, 03 Dec 2026 01:29:13 -0800 (PST)
+X-Received: by 2002:a05:600c:4f08:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbe197238bmr26171185e9.7.1796290153455;
+        Thu, 03 Dec 2026 01:29:13 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032819sm53999035e9.3.2026.12.03.01.29.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:29:13 -0800 (PST)
+Message-ID: <8a69bc6b-b00b-4906-9be5-b2ef633825d8@redhat.com>
+Date: Thu, 3 Dec 2026 10:29:11 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,64 +112,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 03 Dec 2026 10:26:13 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
- <willemb@google.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Maxime
- Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, Russell King <linux@armlinux.org.uk>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- thomas.petazzoni@bootlin.com, =?UTF-8?Q?Alexis_Lothor=C3=A9?=
- <alexis.lothore@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-In-Reply-To: <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
- <8447f007330b046b0e074e0a9950b931@tipi-net.de>
- <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
-Message-ID: <90abce2c3bbabca2b8d222cde292cd45@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/3] net: wwan: iosm: send the host sleep message
+ on every suspend
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: mail@maciej.szmigiero.name, Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+ Johannes Berg <johannes@sipsolutions.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Abdun Nihaal <nihaal@cse.iitm.ac.in>,
+ M Chetan Kumar <m.chetan.kumar@intel.com>,
+ David Westen <davidlwesten@gmail.com>, netdev@vger.kernel.org
+References: <20261124172627.41847-1-davidlwesten@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261124172627.41847-1-davidlwesten@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 3.12.2026 10:05, Maxime Chevallier wrote:
-
-> [...]
-
->>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c 
->>> b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->>> index 613199da57c1..5a660d22b219 100644
->>> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->>> @@ -562,6 +562,12 @@ static void 
->>> sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->>>          else if (mode < 128)
->>>              v |= EMAC_RX_TH_128;
->>>      }
->>> +
->>> +    v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
->>> +    v |= EMAC_RX_FIFO_FLOW_CTL |
->> 
->> This bit is now always set. Is that fine with TX pause off?
+On 11/24/26 18:26, David Westen wrote:
+> On platforms whose BIOS doesn't select D3L2, iosm tells the modem about
+> system suspend with the FORCE_SLEEP and FORCE_ACTIVE doorbells, which
+> the XMM7360 in a ThinkPad X1 Carbon 6th gen doesn't survive. Patch 3
+> always uses the ENTER_SLEEP/EXIT_SLEEP host sleep messages instead, as
+> discussed in the v1 review. Patches 1 and 2 fix two bugs in that
+> handshake that so far only D3L2 platforms could hit.
 > 
-> yes it's fine, I've tested that. As long as TX_FLOW_CTL_EN is clear
-> in TX_FLOW_CTL, we don't emit pause frames so we're all good :)
+> Changes in v2:
+> - New patches 1 and 2, for issues the AI review of v1 found.
+> - Patch 3: rewrite the commit message and remove the doorbell path with
+>    everything only it used (Loic).
+> - Patch 3: fix the Fixes: tag and the comment, and describe testing and
+>    hibernation in the commit message (AI review).
+> 
+> Tested on an XMM7360 with suspend-to-idle, including overnight. Not
+> tested on the XMM7560 or on a platform where the doorbells work.
+> 
+> v1: https://lore.kernel.org/r/20261122050039.861287-1-davidlwesten@gmail.com
+> 
+> The investigation and the patches were done with an AI coding assistant
+> (Claude Opus 5.5). We wrote the patches together, and I ran the tests.
+Loic: could you please have a look here?
 
-Thanks for the clarification!
+Given the 3/3 size and the possible behavior change to me this is net-next
+material.
 
-> [...]
-
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-
-Regards
-Nicolai
-
-
+/P
