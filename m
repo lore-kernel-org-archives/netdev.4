@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280021;
-	b=Ex+n5W9l4vhjzhTCsGtrs1ydbifp37315r5Oa2fFLZLQcatkXOObs78pDz9k62zeRpFE
-	 91S5SYYyn1FVn/b078x/XL/CFcdyoRzglD737w7SOKcgR28180vk7FKbON2ccFFZr4Agf
-	 KLpUVK+8lIAXeGFXxRDo7RI+hnLCx0JQgGbeZNdAGHIZ0ajDf9oKVhvdHWsYe8Gs1wW6q
-	 LhPahDBydKyqABfclEKtQO9OI7dx01tBsYlJnVq415eiXWxpGKDFFgNozXWr9lgT0dtnL
-	 X9pCvjzIEr7nA487zHRr3roBBB0JhHHrJDiSUYnPcwSjFJx3GUzRi0uVohb/28H+MUw==
+	t=1796280269;
+	b=SOtrYZyd7CERkJ9VP6N6OtQSajX8h9UTjLZangCKJ82Kv60+CNXj4lcAMECo04dbDOi+
+	 UGPYhBICe7+iG3+eYaq811P+FZNrubCplQWfeGXE+XTpaqJ8hMHB9AF0BJ6k5frV7HFSH
+	 Epg2gKA7Wxx7rHICV6DLAxkvqzH85M5sLzMOgjEonv4eBIwXx86243u6kvR6OdiD3Z9N+
+	 yxpqrgD6lXqQAuzM5k6UiJejssKajj4MxzLxwXALEfurTHNIU1iv3yoQCbAvt88k7113P
+	 4w4BbkT4+NRdYan+7C1A8mp2A07MZEvgzNTOOE3W9D8Q48/+izSODhiwrJA2fkJfA5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=46Y+Pvh+4Hi+heeDdovMy+RdIsbCYMwho2S5VqSjlPM=;
-	b=395qDoi9mUa1KgkoHF7C2/IPstOZAkkdGMrQ32BkrDbqFBJIrh+/ZXZReivkPgwNVq0l
-	 Zqj6ev52Lo1vCQ1UyGS42lnehW+F+8JbSXYLGYwg+EPPm8vhEDwnVwcApx3dWK4G79yjG
-	 6hWyPpR4zk6DftFrAoxNltQz7xmET0Mas0jvIPPBQJMLS9B1hF92H+yNfbEt9nzmiZOEJ
-	 JxK9zkeg/s3qpko5LH/b9i4O1LbYNetkRV2w4TnsrLs18dqh4I7PDdcSdDpB274HYbxR+
-	 L36MKSfXyGY+gTlVbRTqMTanDgqTItaqwxy34yGw/V5uarLa3Gyw2P34eAoNdXHACwA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GsyO/GZo/xPziXfsD7XYEMiV+wZW6EewD+8XIWKTwIE=;
+	b=eJUygAAoD99xxWMSW3IzrPYUmmFCT7VAyPvuHUZwMVoTt+DK/JopNxfdlmujUwWKT0xP
+	 JcnVHIjm+gIzER7HTpLt66NbFEnxJ7YUd6wxdphnJvsUr69wct49zYaQ2+V+iPpl3hgBc
+	 9cknaM/smXn9czeG1sGH5Yoa4dGMQAN7MZGMl4Ngha+W2HWpwOcpngtK+xACuy0alH9tI
+	 VeVXuLAhHgRRbYAefHFiuF9m0WbpGTASmA53An50+c1e/RKnTZvH5tXaD+WeUBwlJtsf3
+	 VsFLutCUb/nffH/DVVWo409yu+3EWXCn0pOGbTFJ5I5LXuBtZDakZ21Tv4cksr4F42A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgw39A2x;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I00lnobv;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C46606A33C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C46606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989B2606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 989B2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lgw39A2x
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so9669283eec.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:40:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I00lnobv
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-6767d92cde6so15081868d50.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:44:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280021; x=1796884821; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796280268; x=1796885068; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=46Y+Pvh+4Hi+heeDdovMy+RdIsbCYMwho2S5VqSjlPM=;
-        b=Lgw39A2xj+F6lmuHoNB4dD7Qz1JbUtkSn+q00KuBF92tkTNZFVWykq5tEVo3Yd4d7K
-         nXduiHeVjs/3ZmgcbmI1n6kIvDCQUj+2ZKTSQWwGYl8Dti2gmEM4nrWbGzgFwMMsd2J+
-         PFBo9/P0NzUi0xYU32OSUkY+vrP4QaLJWrvxqvI87oNVHYOoDpYndKUYNSQuq8h6uYw8
-         3xTo8KJW0hl33XEOLfY446Zhx2YU7eauM+L1ym7r8IBUAakINZwlTyvlV19P3qfSPPmm
-         cyHEYptVTW6EH67zLMCLyL17w0xXYuhwA4oIbtF/HMv2SchGjsLO09qLUyfUn7GnlnqL
-         BQaQ==
+        bh=GsyO/GZo/xPziXfsD7XYEMiV+wZW6EewD+8XIWKTwIE=;
+        b=I00lnobvcDCLn2+QUtHYatFw7U0vb4qXbj8B2jBHMFkJgrNVE/6S59LEnw6iNHlfwn
+         XPTIltrV2xKtBygczPrGplX2CRDRGDDaiZTzTm6oeNBgWeU9nSHUOHMhKYy+EBxPgsnY
+         TPCwlti7527D0likRisitwkIqIkJ4hiHYxA+qfl8HeDxOh760wlA+Xqqj15CtOgLyFzA
+         vq2brZk6j923r4fVqEolQkiIgFEGwZMuU+9oy5U+cLpbwU4pznCt+xQ+Yngc7uZp63R5
+         2naevLxs/geIyODGFQ0vjUidc0UmBtp770F1DSaMxQH5OLF+3POVF8V4+gC3iupde0R6
+         SnGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280021; x=1796884821;
+        d=1e100.net; s=20260707; t=1796280268; x=1796885068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=46Y+Pvh+4Hi+heeDdovMy+RdIsbCYMwho2S5VqSjlPM=;
-        b=N5G3nrlw7nktpbQ88bM6GZw3u1+dsy/hSYfJLdTITHMX+AjPhXWFKLv+V6u9bxCNjW
-         IHvAPkRDUxhNY6t7sJlsy7uaJ9rw4RJOMEgsvMDpmk67OYVyFZqBPn7qWSZ/dJHJ2puc
-         7nVTBMfIBTvaIaDmCXMLjz9YiFULzSRcUFzN7HqPJ5wMzdUFW8wHn2csgBng+gghIeTV
-         VS+W/GrEeRGicweQSFjVywOPU/m8TGhNDC4DGsG7/39oaY+QlljzbyPmwYNKfLXHkc6G
-         Gm5qQT3ESfIDXJ4hjELdyvpQ6KRh4kAzKNctmEv6JYraxq4bIUEcLJeXjp+yoYBGt/2I
-         PDAg==
-X-Gm-Message-State: APuU4Z/sdYPsrJjtv+r4sVmfCbim4QTksPTSjdUhlZ4IUD04M6XIqQhu
-	5lZ2IKl2BAqPvT1dbZJdiS5fPTN1AuGwvPEhpszQGl/4E9ktnS6GgDPg58FLWA==
-X-Gm-Gg: AZFdTZd86gUVXGG/mQnzXTxWZI+SqnT19jL2m2CqLl3lfDJ7pVrzUXgIeMoICq/DW/a
-	OxIX9SiXzYQqzN8akbeil56Zk3J7Dt7TV/cnhs+nlZJIqpqDDrInMSZaTV+/SECz5uFXvI+ZKht
-	iJJz5tspsfy3hnC09ZWv8qZcB97AY3bGsZqziA9WJA1H3MWTUSetQAm5IZMIMs/LJE4aLkNye9H
-	g1NmsZ2gvIw1ui+vxi35QmYokOZE5BxbgM/FZSTr9ghz2QFC6GjOAH518+MBLJ7HxhAKuglituN
-	ehpToiIpWfivwS3x9pachf6uZwgrScCjlhQokcjoPeghkSi8wCSgnXB3ynrrbdeAYx/+t2ZMvvp
-	FadrS6aUgemP9tiuckl+916V5ZcYDgjwu+F0xVg7c2n6wp/7/5yjqDmeT6lxrBNYbbuXQe5iaoB
-	oSnIP8kLuydmeZDi6K6ugi1XLICyh7oKzZp7MSmOAqnkA42NsaNk2v7LLED3ktEUzhUGcl6RxwX
-	K8VPzLuC5qRjP8sMPZZcpCTPO1epSN+50oSD5fTNC/1F2uyd6jwUykiOqXdquSEOMr6/wX1JDzT
-	fSC7EJBpOpJ+rnIfJdOzzTLDm7m7r3sm0nPrIgxn+FuADKvf0ASROz2hzNqhYd47Gsqy/Yi1c0M
-	YWlMv2G2JgVcjZrzjfXuzA1hxNkIB75crf6A7VoiOBAk2
-X-Received: by 2002:a05:7300:f68e:b0:369:f291:49da with SMTP id 5a478bee46e88-38571814b1dmr42089265eec.40.1796280020819;
-        Wed, 02 Dec 2026 22:40:20 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:96f2:cc7b:ccf:89d0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm154823913eec.10.2026.12.02.22.40.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:40:20 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	David Ahern <dsahern@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2 5/5] ip route: reject an rtt or rttvar that overflows when scaled
-Date: Wed,  2 Dec 2026 22:40:14 -0800
-Message-ID: <20261203064014.2272012-6-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203064014.2272012-1-dave.seddon.ca@gmail.com>
-References: <20261203064014.2272012-1-dave.seddon.ca@gmail.com>
+        bh=GsyO/GZo/xPziXfsD7XYEMiV+wZW6EewD+8XIWKTwIE=;
+        b=aHxZoQ3N/wOyxpsKll/ytnmonxHvxIORjsbQ/vxFUDPQpXJhaIhFd484J6jTBJfto2
+         hEaNzuC9ocdC7TsQKEpHCu4WbHITIm8/wfIDwY0QjeYL0gyxhYHs6YCngF8LuQwVZmoT
+         jtLiSyN4nOnXyZGTpozgdxFuueb5Oc3UFRDTLrOP9FWj4PfJ3ik5sNGqdKWaXIWZO25S
+         vCq7IKMM3gGdPYz4016M2hxw7dGE5+hYSR/K9eh9qi8PRf2NmrC2Ml83rwiapxj4taTe
+         xCn4LM3YY8a+0yoe777pKv18Rsg4fmJE+HuS6kfAETetsiMqIbPk9eFLpemIS0nLRuz+
+         myJg==
+X-Forwarded-Encrypted: i=1; AL+hErEHXop0QL7lzD7cYBRL7u0g+XFpLJVBDR7bvX+6IV+qDOoQOTG7eEoaRBg1fopuyVJf1qYFBmk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tNTfVL6RohZ492WP9E9E9KdUO7NC8fuZ3GJpMSNI6AW06/MMm
+	f1etA6wA5hlzJStb2wftunr2a073AHHXtjwYzcho28+QTj65neul/uOi
+X-Gm-Gg: AZFdTZfiu8dEefdFFQ9IavxrhJKgERmyT5exs5OOYiEhHlt39e7S5OVSGG/DZ41gzWo
+	gI+kUW2o9vOpDWHUet7sNnvdzcVs4OQOwDCCA+0i3ejgU32SvJVHa8uJgs9URbXcVWlsLTMvXE3
+	9Q2WlbIAGvJNspIqE9S5oqERoMbe+Om/sIXUkhw07uO/9/jt9QMdvHL3PTHZIqf60OGVjK3HgQv
+	RyURHsHXdXe7LfWvisj/JVtLSnmhiUCWTEGWEyhOr3lTmbV8CiTOdpC9RmV3HI9xuLkm/hw3dXl
+	hggiAFtVEl7GcxUI2f0FSDAvEsgwK3vumWUT565SCLFl7ZIpTpbmx15+VmBuk/Dafg/251DEnux
+	u4DFBHaU8ef2kKxdj08TnmFr0U8KXBaxcVxI8mFo4LyZHaYgcPUQatrZAlQ7UQ1vgJEbEKsuOQu
+	GT6Hf6S/RtjoAfbYQoyirz96ro+rj3IWETzORF8ZJI7FqoD3ufKjkUUkEuHjWQ4QSh3cx9I7Ob1
+	K61BXexec2NkE8VJqPlRCP14iQvPmcgpANam/CIFbImO5zxb+WtiQywBtIQs47ar7jecmGMjVii
+	IeZ4pynECl2+rNm4sdiB9HXrkpYxJ1+zy9CEHuUm4reljTDy5FEVPg==
+X-Received: by 2002:a05:690e:140e:b0:67d:ba3f:a9a8 with SMTP id 956f58d0204a3-67df43cb8f1mr21328902d50.17.1796280267846;
+        Wed, 02 Dec 2026 22:44:27 -0800 (PST)
+Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67ecdef2aa5sm495977d50.3.2026.12.02.22.44.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 22:44:26 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] macvlan: drop the conntrack entry of broadcast clones
+Date: Thu,  3 Dec 2026 01:44:23 -0500
+Message-ID: <20261203064423.77562-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179607207068.562302.5326868635249894085@skku.edu>
+References: <179607207068.562302.5326868635249894085@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,43 +105,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check that rtt and rttvar still fit in 32 bits after they are scaled by
-8 and 4. Today
+On Tue, 1 Dec 2026 17:04:20 +0900, Kyuwon Cho wrote:
+> --- a/drivers/net/macvlan.c
+> +++ b/drivers/net/macvlan.c
+> @@ -237,6 +237,7 @@ static int macvlan_broadcast_one(struct sk_buff *skb,
+>  	if (local)
+>  		return __dev_forward_skb(dev, skb);
+>
+> +	nf_reset_ct(skb);
+>  	skb->dev = dev;
+>  	if (ether_addr_equal_64bits(eth->h_dest, dev->broadcast))
+>  		skb->pkt_type = PACKET_BROADCAST;
 
-  # ip route add 198.51.100.0/24 dev lo rtt 1000000s
+I reviewed and tested this patch, and it is correct for the case it
+aims to fix.
 
-installs "rtt 463129s".
+While reviewing it I found two other places that deliver clones which
+keep the original's unconfirmed entry, macvlan source mode and macsec,
+and sent patches for both:
+https://lore.kernel.org/netdev/20261203063745.75353-1-juanagusnicco@gmail.com/
 
-Fixes: 54e0b2e71d72 ("rto support for ip command")
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
----
- ip/iproute.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/ip/iproute.c b/ip/iproute.c
-index 067569c2..46571461 100644
---- a/ip/iproute.c
-+++ b/ip/iproute.c
-@@ -1332,7 +1332,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTT);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&rtt, *argv, &raw))
-+			if (get_time_rtt(&rtt, *argv, &raw) ||
-+			    (!raw && rtt > UINT_MAX / 8))
- 				invarg("\"rtt\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTT,
- 				(raw) ? rtt : rtt * 8);
-@@ -1432,7 +1433,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTTVAR);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&win, *argv, &raw))
-+			if (get_time_rtt(&win, *argv, &raw) ||
-+			    (!raw && win > UINT_MAX / 4))
- 				invarg("\"rttvar\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTTVAR,
- 				(raw) ? win : win * 4);
--- 
-2.56.0
-
+Reviewed-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Tested-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
