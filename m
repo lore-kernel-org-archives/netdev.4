@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322190;
-	b=Fp+H/LYXJs6QOA2WJ2bWQgOsfJarMFpBIvnGIrEOQxv+oQeQ5f3+R4Gn1ITjq8g1Ipxr
-	 JQSTLQCpEZymH+pFfcEFmCCep4Vlx9SIX5b7OjG4ZKmVVkdCjzW2bRRi9kAwWY3pzN9tx
-	 X/uxXLnSiXPkCcWu5fTYWJ0492Bc1c9LMdTmgj+ZwSBExzI7qMB2Y6APvbJ1XQt0ZwOyp
-	 he+70iEKpYs8YE5Z4Dhd/edRiqDGfu3UI3ZhhESlaO2OiUtfnDbWTdk86aKT6XuRbPuFG
-	 KaJtEJlWdZQRufLghpAdpOCxjviRfNCBKUoZegDjmjSqpf6oiwlOYXVCfH51wCaDeEQ==
+	t=1796322270;
+	b=xUz1rwYamAmXdWcCj5TbqKdygY+MeTOTQ/43OYAFcC/+LpzDQaDZbYYVJXkY8KXz66HX
+	 Cvcx/jVsMtRpQi6+2aoEOGNV2SWIrHDQ9pTJVQpyz6N751257Zjq/HQxRUoX3iLAwHckM
+	 dzp3kRzKZRKLwhHthNKjTOYQBceytNU2vWid1iorSzNpOUS0tss2oypwA59yXl00tVYVf
+	 +Uro5wPP7x2x2Cde8oTFqVm2nXJf4OAynIQdW61yPE+oJmBJDzzhIBeiU0jj0UZa75TsM
+	 GCQHmlq+TqyIYuoYaNMlaVI8ygzIB13NmtDhdJUEhKBijM86IOewQCEI+VwguSmx7Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-	b=fK/OEw0ss1KD/kcBTfv/dlwWWZyJ0yQfxjbVlMc0qxwmizd2zY/yVQ6AWpR64MLznPep
-	 83T+DrHbwQUYKepHsU/2LRs8e74X8My0YKepetRp6+4z+oSivpNLVC3Et6ZYNmN8nhKAP
-	 d7AyFKjjnduTAOCwEVL6YOMcSRCuS3x7xEY1z8WPupXzhTwugIMs5RLp8xU9YzHQDZVg/
-	 ed8OAJcEyegPBsVZe8MnPZw6w8+UMaLcXVYeAeTgV71lnb59GHnsADWe2JoH8sJefnNCz
-	 0O3/NWMUnE+2Q3fRfMInEC8bWqqoDOG9pjuOerdVE0z8FHyFw0vD1GgQ3EHBJoLgIBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322270;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A/WVQR/QgAEZlUd4LVJ+woM20gLURrL/zNQAdYmCLGE=;
+	b=Zm2NgJiqzlXyoB9UvF8VaKl1yjA0zFeAeZXNf57lujhKnxZ7lRfY9Itkh4xU6oFfT78z
+	 Xpi8evhPY/LUnJ8fm4wYxOxEYHmq5MH/LJdFe+P1mo3X4CD0vSAWY3s0+V6QP15Z/D3cW
+	 676B66UQ43tUDZ4jJ7jfUZ3SsS7YNCLfv+0CaqdMxVFpkHMHcgzsT+47iMBrYdkLToG22
+	 Ia+xg2vc2D5LxfOfEmIkW7j9HvQA8/Hp/Acdt1/rfXBRXO/eOeV6o98wnqFTW5hn/G/1c
+	 DrePr9J5XMrVCsk3XrDDqXFOfFQYvJElxcG3Om7IBfHROfL04OFN3r8v0o8ET5HsHVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iI/zG4BQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6582D606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 18:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6582D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA672606A322;
+	Thu,  3 Dec 2026 18:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71adbb7d16eso98238eaf.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 10:23:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322189; x=1796926989; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-        b=f7lrVYZqWqMktdSsSForAMndQJ+Sqnr3L9eE+czNy21Mie3PMoesTI5O9jvzm2NxeZ
-         U8mXu5ssrMwesbWCsXGyPePG/bsGuXWte9HIkYw31pqr1Ma9PmhecfprvmBQkAWgYrcM
-         +zB42UMUenPw5MEFSzt8N14omGrhh0FEeDtJV0fWLWo/8cuNtoQML1umEBNsE1XI07pu
-         XvXJMhAIJSp9SrZe0QcvGAVcc5YFv5BoevVho3NIYWrVOxawvYB8W2pfNQ01/SW/+It5
-         wQK+kCujtRso2azistUVgV88a1bQqk/7NR43NnE3ihPDzmdgJDsjfP0lhn4k8KaLnqkR
-         bxRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322189; x=1796926989;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
-        b=NUNkgKeIdJU+jpNVoD17isfk4/tHkbh6+QTzbFmyYdr/DSOZs8plhSwB9Xr8Rscs5a
-         Bze6NEz7DE3W9FH/R01wkg0KcKLAnox6AaRu5DGz7Jw3XruFiig4QU6xu7S/TVRyjE6Z
-         9zTrvLDAF8wQO16yxoUVtlbuPsTPYLDkIc/OMhQWN0DmmWwwWdaTyJZZ7kHf7I8/ZtEv
-         6KANNgXD/oybY1Wa4c6qMzlnT0zYr9w9F7HGoylIK8+EpAi+5x2eN1+CcaaLo5gRhJBP
-         G8wiI+CSHfgvNPD9fwNs5RXgFNY9j3JCz/CLTtTdjWzdqaNDk4zflAuL6VHaXC/KBggJ
-         2hzw==
-X-Gm-Message-State: APuU4Z/JUeHBF13rvbr2hxx+HnwJydTCGnvxSATlTx2kbXQVBfHDgbDM
-	If6TQ6GW7JVG34YXSaqMYDVVyXpDvusH6nbfqGr5Su10uN7Bhf66Nayax+7OQN1CcBiOAwr4I/+
-	o87d81Hxsl/LOPT0f7fpE6yiE/BoU73yTpsTh/5IKCrrlmaya6KAH9loy6lH/wnS2fMr3uTsl6W
-	Sl+7SYeQ+fDqBMViNx3W1WPVBV4dumqzRckrqle2zuskQZB1c=
-X-Received: from jarw16.prod.google.com ([2002:a02:cf90:0:b0:620:1989:fc1c])
- (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:4df2:b0:71a:e0db:7131 with SMTP id 006d021491bc7-71bdf76f422mr2166668eaf.63.1796322189071;
- Thu, 03 Dec 2026 10:23:09 -0800 (PST)
-Date: Thu,  3 Dec 2026 10:23:05 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI/zG4BQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478361F00896;
+	Thu,  3 Dec 2026 18:24:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322270;
+	bh=A/WVQR/QgAEZlUd4LVJ+woM20gLURrL/zNQAdYmCLGE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iI/zG4BQ9KvYKAkeSz8JbdBB6yD0PvnjkFTTz4yt9Vsl+fTmZn6hQ6Rt1DrI6sKML
+	 5f6GAXKRDG5T8SEFerMV9WxBPX0ZPviNIJyXuJfgQRP8PiD4IYkPSLDZ20OCp8e+gR
+	 0FpIyUI0uJmQGcLFFfxCrRTCsq1imkPJB/0KDGJZA0+20g6dUUz3Ui+hi91+gHHr8q
+	 AYYSm6dI85QVUyKeedM6E1LtbTAEhY6kMzjhI/j5C0BeyyFkhkUo48HlN/ubkdltLE
+	 qu1fBFb15mjqaFvqv8g+U7knIaBSRbMkFpqgSJCFSNdOB9BYVMJtrNJKTnmZJ2LFdq
+	 mk3oK/FfQwOeg==
+Date: Thu, 3 Dec 2026 10:24:28 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Anggara Putra <anggaraputra87.ap@gmail.com>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
+	kuniyu@google.com, davem@davemloft.net, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH net-next RESEND] net: tcp: Mark TCP-AO key derivation
+ labels as nonstrings
+Message-ID: <20261203182428.GA2267@sol>
+References: <CALo22m26czjy-wANZ7eWuuOjuDH1P98QRE6obLuuzNxyOg8iyA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,183 +58,35 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203182305.3688004-1-joshwash@google.com>
-Subject: [PATCH net] gve: Move XPS configurations to preserve user settings
-From: Joshua Washington <joshwash@google.com>
-To: netdev@vger.kernel.org
-Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jordan Rhee <jordanrhee@google.com>, Willem de Bruijn <willemb@google.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Matt Olson <maolson@google.com>, 
-	Ankit Garg <nktgrg@google.com>, Amaan Cheval <amaan.cheval@gmail.com>, 
-	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>, 
-	Eugene Lee <eugenehlee@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CALo22m26czjy-wANZ7eWuuOjuDH1P98QRE6obLuuzNxyOg8iyA@mail.gmail.com>
 
-From: Eugene Lee <eugenehlee@google.com>
+On Thu, Dec 03, 2026 at 11:50:32AM -0500, Anggara Putra wrote:
+> The TCP-AO key derivation input contains the six bytes of the
+> RFC 5926 label. Mark both fixed-width fields as __nonstring so GCC
+> can distinguish them from unterminated C strings. The serialized
+> input and its length stay the same for both address families.
+> 
+> OpenAI Codex assisted with the patch, commit message, and local tests
+> using the public KSPP compiler diagnostics.
+> 
+> Fixes: 068f5a009556 ("net/tcp-ao: Use crypto library API instead of
+> crypto_ahash")
+> Link: https://github.com/KSPP/linux/issues/382
+> Link: https://github.com/KSPP/linux/issues/383
+> Signed-off-by: Anggara Putra <anggaraputra87.ap@gmail.com>
+> ---
+> The IPv4 and IPv6 TCP-AO objects matched their pre-patch x86-64 builds
+> byte for byte. The connect, self-connect and key-management kselftests
+> passed for both address families in QEMU.
 
-User XPS settings are lost when the GVE driver performs a soft reset
-because the driver overrides the user XPS settings with the default
-mappings.
+This patch is corrupt and doesn't apply.
 
-Remove default XPS configuration when the driver performs a soft reset
-and configure default XPS mappings only during driver initialization and
-when the TX queue count is adjusted.
+The commit message also doesn't say anything about what the consequences
+of this issue were.  It seems there were none, since
+-Wunterminated-string-initialization isn't enabled yet?  If so, this
+probably shouldn't be marked as a bug fix.
 
-Store the CPU affinity mask assigned to each notify block in
-gve_setup_notify_blocks() and reuse it when configuring XPS rather than
-duplicating the CPU affinity calculation logic.
-
-This issue was hit on GCE VMs when modifying queue counts or ring
-parameters with custom XPS mappings, and the fix was tested on GCE gVNIC
-VMs using both GQI and DQO queue formats.
-
-Fixes: 4edf8249bcd1 ("gve: Add netif_set_xps_queue call")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jordan Rhee <jordanrhee@google.com>
-Signed-off-by: Eugene Lee <eugenehlee@google.com>
-Signed-off-by: Joshua Washington <joshwash@google.com>
----
- drivers/net/ethernet/google/gve/gve.h       |  1 +
- drivers/net/ethernet/google/gve/gve_main.c  | 42 +++++++++++++++++++--
- drivers/net/ethernet/google/gve/gve_utils.c |  4 --
- 3 files changed, 39 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 143d8cd595aa..6180434d5776 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -673,6 +673,7 @@ struct gve_notify_block {
- 	struct gve_priv *priv;
- 	struct gve_tx_ring *tx; /* tx rings on this block */
- 	struct gve_rx_ring *rx; /* rx rings on this block */
-+	const struct cpumask *affinity_mask;
- 	u32 irq;
- 	bool irq_requested;
- };
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 35cf0f06a0f2..074ccbbf449c 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -624,8 +624,8 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
- 		}
- 		block->irq = priv->msix_vectors[msix_idx].vector;
- 		block->irq_requested = true;
--		irq_set_affinity_and_hint(block->irq,
--					  cpumask_of(cur_cpu));
-+		block->affinity_mask = cpumask_of(cur_cpu);
-+		irq_set_affinity_and_hint(block->irq, block->affinity_mask);
- 
- 		cur_cpu = cpumask_next(cur_cpu, node_mask);
- 		/* Wrap once CPUs in the node have been exhausted, or when
-@@ -1935,6 +1935,27 @@ int gve_adjust_config(struct gve_priv *priv,
- 	return 0;
- }
- 
-+static void gve_set_xps_mapping(struct gve_priv *priv, int old_num_tx,
-+				int new_num_tx)
-+{
-+	struct gve_notify_block *block;
-+	int ntfy_idx;
-+	int i;
-+
-+	/* Clear XPS mappings for removed queues in case the queue count was
-+	 * reduced while the interface is down.
-+	 */
-+	for (i = new_num_tx; i < old_num_tx; i++)
-+		netif_set_xps_queue(priv->dev, cpu_none_mask, i);
-+
-+	for (i = old_num_tx; i < new_num_tx; i++) {
-+		ntfy_idx = gve_tx_idx_to_ntfy(priv, i);
-+		block = &priv->ntfy_blocks[ntfy_idx];
-+
-+		netif_set_xps_queue(priv->dev, block->affinity_mask, i);
-+	}
-+}
-+
- int gve_adjust_queues(struct gve_priv *priv,
- 		      struct gve_rx_queue_config new_rx_config,
- 		      struct gve_tx_queue_config new_tx_config,
-@@ -1942,6 +1963,7 @@ int gve_adjust_queues(struct gve_priv *priv,
- {
- 	struct gve_tx_alloc_rings_cfg tx_alloc_cfg = {0};
- 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
-+	u16 old_num_tx = priv->tx_cfg.num_queues;
- 	int err;
- 
- 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
-@@ -1954,7 +1976,10 @@ int gve_adjust_queues(struct gve_priv *priv,
- 
- 	if (netif_running(priv->dev)) {
- 		err = gve_adjust_config(priv, &tx_alloc_cfg, &rx_alloc_cfg);
--		return err;
-+		if (err)
-+			return err;
-+
-+		goto config_xps;
- 	}
- 	/* Set the config for the next up. */
- 	if (reset_rss) {
-@@ -1965,6 +1990,11 @@ int gve_adjust_queues(struct gve_priv *priv,
- 	priv->tx_cfg = new_tx_config;
- 	priv->rx_cfg = new_rx_config;
- 
-+config_xps:
-+	/* Update default XPS mappings for added or removed TX queues
-+	 * while preserving custom XPS mappings of existing TX queues.
-+	 */
-+	gve_set_xps_mapping(priv, old_num_tx, priv->tx_cfg.num_queues);
- 	return 0;
- }
- 
-@@ -3085,9 +3115,10 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (!gve_is_gqi(priv) && !gve_is_qpl(priv))
- 		dev->netmem_tx = NETMEM_TX_DMA;
- 
-+	gve_set_xps_mapping(priv, 0, priv->tx_cfg.num_queues);
- 	err = register_netdev(dev);
- 	if (err)
--		goto abort_teardown_device;
-+		goto abort_clear_xps;
- 
- 	dev_info(&pdev->dev, "GVE version %s\n", gve_version_str);
- 	dev_info(&pdev->dev, "GVE queue format %d\n", (int)priv->queue_format);
-@@ -3095,6 +3126,9 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	return 0;
- 
-+abort_clear_xps:
-+	gve_set_xps_mapping(priv, priv->tx_cfg.num_queues, 0);
-+
- abort_teardown_device:
- 	disable_work_sync(&priv->service_task);
- 	gve_teardown_device(priv);
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index 930555ac8fe9..2750c8c18fbe 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.c
-+++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -26,16 +26,12 @@ void gve_tx_remove_from_block(struct gve_priv *priv, int queue_idx)
- 
- void gve_tx_add_to_block(struct gve_priv *priv, int queue_idx)
- {
--	unsigned int active_cpus = min_t(int, priv->num_ntfy_blks / 2,
--					 num_online_cpus());
- 	int ntfy_idx = gve_tx_idx_to_ntfy(priv, queue_idx);
- 	struct gve_notify_block *block = &priv->ntfy_blocks[ntfy_idx];
- 	struct gve_tx_ring *tx = &priv->tx[queue_idx];
- 
- 	block->tx = tx;
- 	tx->ntfy_id = ntfy_idx;
--	netif_set_xps_queue(priv->dev, get_cpu_mask(ntfy_idx % active_cpus),
--			    queue_idx);
- }
- 
- bool gve_rx_was_added_to_block(struct gve_priv *priv, int queue_idx)
-
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
--- 
-2.56.1.915.g69d5ec7298-goog
-
+- Eric
