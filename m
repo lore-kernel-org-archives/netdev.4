@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.41.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265419;
-	b=aya5DgUef5Nv140Jp+/eYiAlC8NMYztVmAmjrVNgXEZh0FHHJmgyqzFBvKQneo/si3KN
-	 WOL2IA2yBH+BEuBsXRpayAaT8Hn4EGqx59nmtK10IgFqn1gsycpH1vUlaJjQkC4q4qlH3
-	 ukcJMda/sd9qjoW0a2YF4bPZfiQiSW8Lu01l4OwH8NHOuciYGJZgzLdBi14SW8zgJeuXF
-	 PnsBeNZ/rtOptG6a4O+COKMywaBvsQkOk7gYVKmgYBjAbJHL3laL87uUp72Rmp1r64mEq
-	 /Pytjrh+x1FBTE2Cl6klK7KToKX0mUNmq3ixX7ukeMLjSnpJNL0lzgX4o1phLpDM39w==
+	t=1796265487;
+	b=P0QPk4LsB7Fw7SOEVKaX1aftlVKOJ65nno7EsikwK8CMa8ajZfdBJYJJz5gRgDUmF87q
+	 Glg8JIqQL5svARal/xz3mb2Xt+pd2Q2oDgf/x/8+zhM5NQboNJNF2DFXeO3ozfmuALZ2N
+	 h82r3/FktUlwIXqq6Uun4i5s//kVyqf4IP7vwRaY7VvTQqGPSf+zPimhcw/p0QvNkyfRj
+	 S6BAihbHLQeO2vRCDzEgMdaYOfUVDbWR2CJn58JHaZsa/bGZulcwf/UNK36Us+0q0XMa3
+	 ct6uJzAr2WZ0zmmE6tgCsM50yIPg40J8CG8608QjVPcbwZ0L6El7U2zi0htzuCKgdhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265419;
-	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
-	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
-	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
-	bh=vBBNk5yCR/XFBQEogUHCnmODraF+LfzkPgpCOMnGKZU=;
-	b=bQn/DWC1ydViKWh77gKBq9a3fafT6wH0r/p5wWY6CM9+tfpGyXQpnSxVuOGrr850UyQP
-	 v1vE3XBr8quJKPhBaizkCtwGXTV6XvDdaKw5Sgw4JTpa7D3T0aGJjipJab6yIIHpM6+4d
-	 K/ls7ShTOh4swJct/9osHtpp8alXEqpm1OE8cwlwClrbtoYJKRK7mEZ2yRH/peSHZ/qWu
-	 SN+rvdWnIH45w2Kuzn4j0ZJwVhw4TtcZO8vQi+oQhMXPYJCe4lwA4Z3riXO5KEeqYLg4S
-	 TzKQJ0KBv5DL5DNKfyhnmXRF2jOQE7YWqNrUihQD0kPsgwkcy0++y0EmigyMVP6mIWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265487;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=wv9fDZCuJIzN63lMzRYAf4yPs4/DvELkrq/Pf7UoQAU=;
+	b=e2G+JVedRAspyUIeGf3T8w7ny6StJOMMRqBypXBh9CFuxf80ufg84MRbaJK3pSTcxO+6
+	 1mLW11WygJvvqeP5ZAAuYC2M/JdCtoqCF80n616Ryct2Z6B9gd5HNcUpftFTDSnYyFiQ9
+	 nFAL2CFHovUFH2UuYmCgCfcwpontsO61d2G+nJtdlUYWdLW4B8Tqi9+4geG2s/k/BID35
+	 z1iViGsnr+0mNg6NrXFiMvRkTciMoWpkV8lbhdZN0pUROxVbKu3FDpes1OLJIoXyS8F2k
+	 BDT98GDS/XUm93jLJv+ztrPQ2y01TmhdJYcl/zhspKMww0Rixta5eyExOtkGCaVpn7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pribit.com;
-	spf=pass smtp.mailfrom=pribit.com;
-	arc=none smtp.remote-ip=35.216.41.104
-Received: from prod-dose-smtp-2.daouoffice.com (prod-dose-smtp-2.daouoffice.com [35.216.41.104])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4LcsDrxO;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62EF8606A322;
-	Thu,  3 Dec 2026 02:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62EF8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
-Received-SPF: SoftFail 
-	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
-Received: from [106.245.249.210] ([106.245.249.210]) 
-          by prod-dose-smtp-2.daouoffice.com ([10.37.10.9]) 
-          with ESMTP id 1796265289.103939.140287189849664.prod-dose-smtp-2
-          for <>; 
-          Thu, 03 Dec 2026 11:34:49 +0900 (KST) 
-From: Hong In-su <his1415@pribit.com>
-To: steffen.klassert@secunet.com,
-	ebiggers@kernel.org
-Cc: antony@phenome.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	sd@queasysnail.net,
-	andrew+netdev@lunn.ch,
-	csh0052@gmail.com,
-	oss-drivers@corigine.com,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	his1415@pribit.com
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
-Date: Thu,  3 Dec 2026 02:34:48 +0000
-Message-ID: <20261203023448.64310-1-his1415@pribit.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aw_YINcm2NPEPSl4@gauss4>
-References: <aw_YINcm2NPEPSl4@gauss4>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC53B606A684;
+	Thu,  3 Dec 2026 02:38:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC53B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4LcsDrxO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=wv9fDZCuJIzN63lMzRYAf4yPs4/DvELkrq/Pf7UoQAU=; b=4LcsDrxOd1VZeVx1Aa2GEqI7h/
+	bG2VGh4WeM+v7R6g2g5WYC3nkwd3PD1+bZ1+0oeptUhPBhSdEQ5aKMc1PjJtdTNP/8TAwYicaR2HX
+	G5dhhpgkovhnpvV5WRpg1UTWv9pfMiI6P1dDIjYwtW9iqGEp3uQG+i2cy4h49y0EApeo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYwha-002wCy-KF; Thu, 03 Dec 2026 03:37:42 +0100
+Date: Thu, 3 Dec 2026 03:37:42 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Javen <javen_xu@realsil.com.cn>
+Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
+	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"nb@tipi-net.de" <nb@tipi-net.de>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Message-ID: <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-3-javen_xu@realsil.com.cn>
+ <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+ <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,94 +75,33 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TERRACE-SPAMMARK: NO       (SR:31.14)                     
-  (by Terrace)                                                  
-X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
-X-TERRACE-SID: 1796265289.103939.140287189849664.prod-dose-smtp-2
-X-TERRACE-CLASSID: Terrace Spam system                                      
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
 
-Hi Steffen, Eric,
+> I agree. But most of Realtek nics are single chip, mac and phy are
+> highly integrated. Some of the chips share the same PHY ID, but they
+> have different mac version which should be applied different
+> firmware. In this case, I think firmware here can not be moved into
+> PHY driver for the bad design.
 
-Thank you for your feedback.
+We have dealt with bad vendor design before, where ID 2 and 3 are not
+sufficient, or not even filled in.
 
-I understand the concerns about interoperability and the
-maintenance cost of supporting additional algorithms.
-However, I would like to clarify a few points.
+Look at the Marvell mv88e6xxx switch driver. Some generations of its
+integrated PHYs have the OUI part, but the model is 0. The data sheet
+even says this was intentional!?!?. So the MDIO driver, which knows
+the switch ID, traps reads to ID2, and if it finds the ID value is not
+reasonable, it replaces it with the ID of the switch. The Marvell PHY
+driver then knows what sort of PHY it is dealing with.
 
-WireGuard and IPsec have different design philosophies.
-While WireGuard deliberately uses a fixed set of cryptographic
-algorithms to reduce complexity, IPsec is designed to provide
-cryptographic algorithm independence and flexibility.
+Please don't use bad design as an excuse for layering violations.
 
-RFC 4301, Section 2.1 explicitly describes cryptographic
-algorithm independence as a design goal of IPsec, including
-the ability for different user communities to select different
-sets of cryptographic algorithms.
+If there are other design issues, just describe them, and we can
+figure out a workaround.
 
-https://www.rfc-editor.org/rfc/rfc4301.html#section-2.1
+But step by step you need to move all PHY code out of the MAC driver
+and into the PHY driver. And i will not accept any new code which
+touches PHY registers from the MAC driver.
 
-While AES is currently well supported and considered secure,
-no cryptographic algorithm can be assumed to remain secure
-indefinitely.
-
-DES, MD5 and SHA-1 were once widely accepted and standardized,
-but advances in cryptanalysis and computing capabilities
-eventually led to their deprecation in security-sensitive
-applications.
-
-This is not to suggest that AES is currently insecure or that
-ARIA is inherently more secure than AES. Rather, I believe
-that relying exclusively on a single block cipher may limit
-our ability to respond to future cryptographic developments.
-
-Preserving cryptographic agility and maintaining viable
-alternatives, rather than converging on a single block cipher,
-is consistent with the design goals of IPsec.
-
-Furthermore, ARIA is not a new cipher implementation being
-introduced into the kernel. It is already supported by the
-Linux crypto API and has been supported by kTLS since commit
-62e56ef57c04 ("net: tls: Add ARIA-GCM algorithm").
-
-The proposed XFRM changes reuse these existing implementations.
-I acknowledge that extending their use to XFRM introduces
-additional testing and maintenance requirements.
-
-Regarding IKEv2 codepoints, I agree that standardized
-assignments are important for interoperability between
-independent IKEv2 implementations.
-
-However, XFRM is independent of the key management protocol.
-With these changes, users can configure ARIA-based IPsec SAs
-and policies directly using "ip xfrm state" and "ip xfrm policy",
-without involving an IKEv2 implementation.
-
-To verify this, I tested ARIA-CBC ESP tunnel communication
-with HMAC-SHA256 on Linux 6.8 with the corresponding XFRM
-algorithm descriptor backported, using only iproute2 commands
-without an IKE daemon.
-
-All five ICMP echo requests and replies succeeded with no
-packet loss. Both XFRM SA counters and packet captures
-confirmed successful bidirectional ESP communication.
-
-While manually configured SAs are not a substitute for
-automated key management in production, the absence of
-assigned IKEv2 codepoints does not make ARIA support in
-XFRM technically useless.
-
-Nevertheless, following your feedback, I have contacted IANA
-to inquire about obtaining the necessary IKEv2 transform IDs
-based on the existing ARIA IPsec Internet-Draft:
-
-https://datatracker.ietf.org/doc/draft-nsri-ipsecme-aria-ipsec/
-
-IANA has acknowledged receipt of my inquiry, and I will wait
-for their response before proceeding with the next revision
-of this series.
-
-Thanks,
-Hong In-su
-
-
+	Andrew
