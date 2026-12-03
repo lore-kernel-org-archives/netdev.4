@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796318371;
-	b=jeO7AFsj7wcqzVWOBVtcYlhmMYxP/axhBinMW2z851Fr8K8XI8lfBsxv0nW6iySqziiY
-	 dPb25X4A1lqIkA12c+ROs683EyN/ti185uqcAnPj8uiFuwIrEON7J7MEJo/N5+7tifohD
-	 yQXm7R8vTzbkvBlPL6uj4o6f3tSyKHKY1wYEdPC0v73DcsT06FQs00JUuIjSabkWq/BH+
-	 VdgsKw1y9QEggBuww0gQ1MBCjejpKfWsic34Encjvq0hz5tEqyndqqRp4c7/KVd9HmLQ5
-	 02X8YhBer6ilZNUbAqEz7aUGIvNAbxrPn/EXOvgdcgi61Sy6S1P7XdoqmExx37UH9/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318371;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
-	b=gV8m7zBly+eZ4LtfhME2ac9ikPdmc+q9tUGuA0KyMPTAzI+/57OhuI4C7VVLC0PQEzyN
-	 UFw5fBj4W3dgpTT1xof88/7isYHRyvRD90+k/hFNFnudDb51J35uUn2/vSkOOb++XSZPI
-	 NehNvukI93/OVpRk/D24ShSVwRi/Hh7sO7riaaKvBSXRm3mt1WSbEcUZt4/t+31l06FwS
-	 EFNIjAPgqPCfSgV27lsqKculcFxUBlf4Z1bnce4bofn8txj3pku/bRj2lsizleHwssgSy
-	 iRTE0McXHx31yiOxeaGti+ld2B6eTE6efuegbg2jrn5tzYzWwVxdSHbd4cQLibDAFsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVaKVRbt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796318394;
+	b=wesbMpB//DIAQWzef9tidetvdlfUPe3L856uZPy/sH4DUSGathrJ72L5wYRmxuiH5kVV
+	 R9gE/vPFaoiCp5LuwENAVPVgDHtZqc6gTfKl7hukNIPj1oUHdoJ7NXRK93LHOoJcV9HFa
+	 rhn5zdGiCPi5L3zlno4BTXKfZbztVLkELhNSwOuqwtg+OaQlOS7OBfRLhAVw+aFQ2Bh6v
+	 0JBHpPubftOhcX+HCFHqF/ipN49ik2pQfNocZkMvSgCvuJVvqrkW6IpnlFwBK6pbuxuzq
+	 Rnqt4hzqu62X3T49CZenekfQxaMAPF4vPkQ3RMywQv200/tPQm3xbtzzpUXKOSir54Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318394;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HQzp+jWVtypXgtr7M97hU8LEPXW3UMVUwZdetkbiNII=;
+	b=a//45h/NysMLg/1X/XgUGHIF81OD+r2pxlnWslkaQ8CEVsryjaHWzPH2gt5TIrirvlcA
+	 wuy/zJ8puE432pGZ75yoaEbeHI97e2WKFL/gTTBOv+FTZOWInE8MnUWmbW0xaRKNbYOHP
+	 m0zfnMRw/HL6RXCG+E6O1Yuw5+xKIi0NR4Mp7yjCtEPZjwKpQ4OtnsLB3MHv0Ax7RTzZ9
+	 /RLq0+xn+OVjVxfbl81g0okEDs49JNeqyThriTiLuvimHdWlQlWRRYDE5jrN3UW4Zbz2X
+	 r498LRG92SypqGT7qlc3bJFcuxKvt56XFS04I+/a2GCMNoNYeTf45XmyCUXJodv9s4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=V+k+6GrB;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B44F606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B44F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203FF606A322;
+	Thu,  3 Dec 2026 17:19:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVaKVRbt
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso15852266b.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:19:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796318370; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FTzOan7fb5qzJf3l40KKSACFukYGAF6pdJdWzKL+9G6Ua99+KQg20cHEE+JwTPS+pu
-         UA25iTGHG5grX4AELZ6ioJpDDevlKEhQUz+Zqh35dRG6zq40VvlY7dBcIsaKI+aQb2f9
-         9FSITc18S7Fc6mz2RAhM4YqybeSJKMnzpUzC2110jpmc4/eNs686F2jM0DUhV0me3iAy
-         e/yKh33QrSSuvv+JNtQXP5oeSpdpDvpGBqlIYV12jqcxx6v1MR/4JzLk0TM3ndbttNyn
-         gu3z7M999vVrhyxCcNa5PCay1KgF22gYo7mIAfmXFs9D2eIt+iiRvXGED4qa1deijMRm
-         qJJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
-        fh=kaZ2NH4TNctpX/hm9QRwKp69rQFVs3DlKXSXqdQGzyk=;
-        b=Y6VI8cUTklC0QBK0cGnnaq1C4+TYND9Y9LChsNyo0fqzmIrLEKEBevLBc+6RT/2VFf
-         AvhPLhxleS8/3z2CHXEuMzAzhWyJu+tnEk8LpVUyvEXDV1wjUBvKtNPJm7I1577NfHD/
-         qe/pDlzU+shBr4dz6g2oPMYBz84nREm7K3rfrTNZ7ZdXsbsxj6CCVcD4i+Go2yvlEJEc
-         UbMxr7RtCo7AEiknQfQKFcZTxzQWlKsO7smn6Su0iEC2C+rLVEKH/YXfKq/1L6wyfFIw
-         4vzrJQhQdgs8vj2duP+WcIch1PazHGg6rH2K4ApD/y1bDjXR/BqOscjiymZG+7Gwd0xH
-         l4Yw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796318370; x=1796923170; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
-        b=vVaKVRbtCLL3W4v5RglkdIOuXNjnXoadX0K9JYzGhvaDRg+/zfAJL9p838EqCByz0+
-         v9rmzhLN6+OBDb4kbqzH3Y1wiY3cdMhNfjw8xRY65rTFS6Egp4fVxaW00KdsVMZEd/lw
-         Z+NPn7mg9s+RVEXmSn1UKBhlgIbP/66BdtvP1XvJJdC3FQ4c+gbD8KqHxDt6zyt8Pf92
-         pcbkKFrUUqLTMp2MhQ4Kf7Dw7hMpzVpIaSgV67bPQ/2mdkdU80CvvS3sfhFNlhBEqAz1
-         I6ttALat2SBV+0xpISU2VvLZoK0bhYo9J6aM9Yuvuo0/mhDwKLbmTLXtuljBj4qjZBGm
-         sI7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318370; x=1796923170;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
-        b=mdKHkuoFDcQ+x+MqCsvisLCysNowtDJI/7jBMlp2qoKNMLVWggfammkjM1czdvCocb
-         msbJmqXeuRwbt22BQD21TXQ/+oHFZfEHBQqupBnpPY/MQCGAevfJJLgveVbxifvHCaUV
-         bIOapLFd5IC2YlZqFVpJTMEtVlDo9sOrZQumBr+LWgylb1V606t8Lvsg4x1eKTu83hmn
-         yzMs1y8GdBtA8+SICWMAjm4KhcmIcuk6k0c4/6EuqryrVUmdGFKR7ndfBsJAjA7/Pyg0
-         /9z4pMpGRUJCfMdeJ1zxujLo5i7zEkfaxXwP0HbGnuOaL7uxvVtYFSeeQF8eMsGVmpfc
-         /w3A==
-X-Forwarded-Encrypted: i=1; AL+hErEy0ErYK8zTGXtY2bfZmeZTyy1HPDEIx98yFkV5caHTydb6iEn0CklMxgyTsg3gEJy71bJQCLg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fx7dhTaPMCMi35mmVfe/b24Slq30t0YAwZPt1jk4rnEfY7xKM
-	S8kbV+Qc7ww07Ytyp8diDFlNzBEEuMlm4P6uGIFBVomEULhL48mDLtY437SjfGkKRzjhRYNompZ
-	5ASynIhbMNKFJoEYyQ2h5X1P0T8H0aAQ=
-X-Gm-Gg: AZFdTZfgH6PuctmLqSOhA2l0NsmTJnvyzD9oo6YpzyDK4GgFT28MwcRQdz3aOHICovP
-	d73hKKTiX9v0gbldSc1S0Hb2W7KfEX5KVSGpZ6sDlmbCs+tiN2ws3tRXGGseOEtPigi3TR6emty
-	e6ABOet1p8k+tOrUl0gtRdDzQz5udt4aPrIRs2zRoQg3zvk/j+xPH6ik+Av8LturMBucq6KrLJq
-	tglZxdz/7LUD6rHovd6nfFLma9iFQGKqSSur+rqjoIKvfUrDjZlWQu3U6oZ0jKw5ZmxnqvtUEs0
-	n0CYpZp2rY0GInCY91SmUtGZYcCzciGbUzuayle4A0gp7ID8IeVgc3hsZEMb95/fF7iimWk9gFx
-	j207Qv/PUyxTXvQa5iZGRI6qKdj5s5+f0XdRd1/PU69hGVOiagLHSchNlAnBdpLJClUodQw==
-X-Received: by 2002:a17:907:3e04:b0:c52:4e38:5a8 with SMTP id
- a640c23a62f3a-c524e380747mr170920066b.26.1796318369551; Thu, 03 Dec 2026
- 09:19:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=V+k+6GrB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=HQzp+jWVtypXgtr7M97hU8LEPXW3UMVUwZdetkbiNII=; t=1796318393; x=1797527993; 
+	b=V+k+6GrBH8yE3kgdrKpHxmNHO962mol6yN/7mJB7jfGhRxrIrJbZRQ+tTL/TdjlldyCuF8BP+dR
+	2PPujn8reNtxF8B5KlKVmIi5mCA8ZIfBLSLrmWnPsgClLnNK6UEavm+h3xshbepmaZWA7Fl6dAfqt
+	sSYuK/VOHOTzRC/qbssvpdEOtvIaLxvwKZHiML0xdzYK2+T50NUGNWov8j3MnrbRD/b/wMuL3vBqA
+	k3HXaa6FpArDGnE0swyodi2ZiIAkSM5qwE5cLT0SDtwAEBXA0esG9N4lb4OCV8PVvHd2KTAUmQsYz
+	D6+vlPyqrIIHuOPrT5dklx4gpLMEjVxPnBig==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xZATG-0000000CFQD-1fKS;
+	Thu, 03 Dec 2026 18:19:51 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: netdev@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Subject: [GIT PULL] wireless-2026-12-03
+Date: Thu,  3 Dec 2026 09:17:19 -0800
+Message-ID: <20261203171941.48777-7-johannes@sipsolutions.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,142 +63,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202185641.4035600-2-bestswngs@gmail.com> <axC67g5oniWxSE4f@google.com>
-In-Reply-To: <axC67g5oniWxSE4f@google.com>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Thu, 3 Dec 2026 09:18:53 -0800
-X-Gm-Features: Aa3M54ou7YenMbxXiZnyXn9eJRvlu-aigLvIZh2RIHI3I9Jj5lxRk9M5CoP5oGU
-Message-ID: <CANgPUi1RY_h1A7x4qv48=9DkUjCVii4wPFngKDL=p=9uh2sBUw@mail.gmail.com>
-Subject: Re: [PATCH net] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Xiang Mei <xmei5@asu.edu>, co+c4bff1ab7d214997@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Kuniyuki Iwashima <kuniyu@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=882=E6=
-=97=A5=E5=91=A8=E4=B8=89 16:47=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Wed, 02 Dec 2026 10:56:42 -0800, Weiming Shi wrote:
-> > sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
-> > init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
-> > uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
-> > calls security_sk_clone() before newsk->sk_bpf_storage is cleared. Earl=
-y
-> > BPF hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state
-> > in sk_fullsock(), dereferences sk_bpf_storage, and calls
-> > refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
-> > cause early free after sk_clone() sets it to 2, or refcount saturation
-> > and underflow in sock_put():
-> >
-> >   refcount_t: underflow; use-after-free.
-> >   kernel BUG at lib/refcount.c:37!
-> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-> >   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
-> >   Call Trace:
-> >    <IRQ>
-> >    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
-> >    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
-> >    bpf_trampoline_6442635922+0x4c/0xb4
-> >    sk_filter_charge (net/core/filter.c:1255)
-> >    sk_clone (net/core/sock.c:2594)
-> >    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
-> >    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
-> >    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
-> >    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-> >    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
-> >   Kernel panic - not syncing: Fatal exception
-> >
-> > Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
-> > when __GFP_ZERO is not set. Clear nsk->sk_bpf_storage in sock_copy()
-> > before security_sk_clone(). Remove the conditional refcount_set() in
-> > bpf_sk_storage_clone().
-> >
-> > Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM prog=
-rams")
-> > Reported-by: <co+c4bff1ab7d214997@bugs.sh>
-> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> > Assisted-by: LLM
-> > ---
-> >  include/net/bpf_sk_storage.h | 7 +++++++
-> >  net/core/bpf_sk_storage.c    | 7 -------
-> >  net/core/sock.c              | 9 ++++++---
-> >  3 files changed, 13 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.=
-h
-> > index 2926f1f00d65..6435c319ef11 100644
-> > --- a/include/net/bpf_sk_storage.h
-> > +++ b/include/net/bpf_sk_storage.h
-> > @@ -29,6 +29,10 @@ struct sk_buff;
-> >  struct nlattr;
-> >
-> >  #ifdef CONFIG_BPF_SYSCALL
-> > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > +{
-> > +     RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
-> > +}
-> >  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
-> >  struct bpf_sk_storage_diag *
-> >  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-> > @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_dia=
-g *diag,
-> >                           int stg_array_type,
-> >                           unsigned int *res_diag_size);
-> >  #else
-> > +static inline void bpf_sk_storage_init(struct sock *sk)
-> > +{
-> > +}
-> >  static inline int bpf_sk_storage_clone(const struct sock *sk,
-> >                                      struct sock *newsk)
-> >  {
-> > diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-> > index 1c59300af05c..02203b89e16e 100644
-> > --- a/net/core/bpf_sk_storage.c
-> > +++ b/net/core/bpf_sk_storage.c
-> > @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, st=
-ruct sock *newsk)
-> >       if (!sk_storage || hlist_empty(&sk_storage->list))
-> >               goto out;
-> >
-> > -     /*
-> > -      * The maps lead to newsk as soon as an element is linked, but
-> > -      * sk_clone() sets sk_refcnt only later.  Until then it holds wha=
-tever
-> > -      * the slab object held before: no reference can be had yet.
-> > -      */
-> > -     refcount_set(&newsk->sk_refcnt, 0);
-> > -
-> >       hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
-> >               struct bpf_local_storage_elem *copy_selem;
-> >               struct bpf_local_storage_map *smap;
-> > diff --git a/net/core/sock.c b/net/core/sock.c
-> > index 5675053625e6..8ae7b6391cd1 100644
-> > --- a/net/core/sock.c
-> > +++ b/net/core/sock.c
-> > @@ -2260,6 +2260,7 @@ static void sock_copy(struct sock *nsk, const str=
-uct sock *osk)
-> >                     prot->obj_size - offsetof(struct sock, sk_dontcopy_=
-end),
-> >                     /* alloc is larger than struct, see sk_prot_alloc()=
- */);
-> >
-> > +     bpf_sk_storage_init(nsk);
-> >  #ifdef CONFIG_SECURITY_NETWORK
-> >       nsk->sk_security =3D sptr;
-> >       security_sk_clone(osk, nsk);
->
-> Simply move security_sk_clone() to the end of
-> inet_csk_clone_lock() and before security_sctp_sk_clone().
->
-> Passing a not-fully-initialised socket is too error-prone.
->
-> ---
-> pw-bot: cr
+Hi,
 
-Thanks for your review. I will send v2.
+Some fixes for now. I may have more but they may have to
+wait since I'm not at home for a while.
 
-Best,
-Weiming Shi
+Please pull and let us know if there's any problem.
+
+Thanks,
+johannes
+
+
+
+The following changes since commit dcf495789037ab78d8ddf5844239cf85d92ac5f1:
+
+  Merge tag 'wireless-2026-11-19' of https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless (2026-11-19 14:03:17 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git tags/wireless-2026-12-03
+
+for you to fetch changes up to 2dcd468aff400f859d8e520e41814e7fd35e35aa:
+
+  Merge tag 'nxpwifi-fixes-2026-12-02' of https://github.com/nxp-upstream/nxpwifi-next (2026-12-02 10:55:58 -0800)
+
+----------------------------------------------------------------
+More fixes:
+ - nxpwifi: various LLM-driven corner-case fixes
+ - brcmfmac: similar validation fixes
+ - mac80211:
+   - monitor mode fixe
+   - AP_VLAN fixes
+   - parsing fixes
+   - various error path fixes
+ - cfg80211:
+   - fixes in scan list handling
+   - avoid over-read on runt A-MSDU
+
+----------------------------------------------------------------
+Aaradhana Sahu (2):
+      wifi: mac80211: Handle AP_VLAN in station link changes
+      wifi: mac80211: fix MLO sband lookup in sta_set_rate_info_tx()
+
+Eduard Zateev (1):
+      wifi: mac80211: use owner vif for AP VLAN station TXQs
+
+Elkin Cruz (1):
+      wifi: nxpwifi: fix UAF after skb_realloc_headroom() in bridged RX
+
+Felix Fietkau (4):
+      wifi: mac80211: keep the monitor chanreq empty without a channel
+      wifi: mac80211: release monitor channels on suspend
+      wifi: mac80211: remove real monitors from the driver on suspend
+      wifi: mac80211: reject a monitor channel without a running interface
+
+Ian Rogers (2):
+      wifi: mac80211: Return 0 from ieee80211_reconfig_nan_offload_de()
+      wifi: mac80211: Return NEG_TTLM_RES_REJECT when sdata is not in driver
+
+Jaeyeong Lee (1):
+      wifi: cfg80211: initialize BSS nodes after failed rehash
+
+Johannes Berg (2):
+      Merge tag 'nxpwifi-fixes-2026-11-19' of https://github.com/nxp-upstream/nxpwifi-next
+      Merge tag 'nxpwifi-fixes-2026-12-02' of https://github.com/nxp-upstream/nxpwifi-next
+
+Kyuwon Cho (2):
+      wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
+      wifi: mac80211: clear the MBSSID options when starting an AP fails
+
+Luo Yifan (1):
+      wifi: nxpwifi: validate TID in ADDBA and DELBA command responses
+
+Paulneja (1):
+      wifi: nxpwifi: bound the pairwise-cipher OUI walk to the IE length
+
+Shirong Zhao (1):
+      wifi: brcmfmac: drop glom superframe on header parse failure
+
+Tristan Madani (3):
+      wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary
+      wifi: nxpwifi: validate ext_scan buf_size against event buffer length
+      wifi: nxpwifi: validate command response size against buffer length
+
+Viktor Korsnes (2):
+      wifi: nxpwifi: fix hex parsing in nxpwifi_parse_cal_cfg()
+      wifi: nxpwifi: add missing header to HOST_CMD_CFG_DATA
+
+Vishal Gupta (1):
+      wifi: nxpwifi: fix race on scan_processing in nxpwifi_scan_networks()
+
+Vitor Soares (1):
+      wifi: brcmfmac: skip bus_reset cancel when the work was never initialized
+
+Xiang Mei (2):
+      wifi: nl80211: reject ADD_LINK for an already valid link ID
+      wifi: cfg80211: don't parse the SNAP header of a too-short A-MSDU subframe
+
+YuanZhe Liu (1):
+      wifi: mac80211: handle failure to re-add interface on address change
+
+Zhao Li (5):
+      wifi: nxpwifi: cancel channel switch work on teardown
+      wifi: nxpwifi: stop AP TX after preparing channel switch
+      wifi: nxpwifi: own beacon data used by channel switch work
+      wifi: nxpwifi: stop AP when delayed channel switch fails
+      wifi: mac80211: parse wrapper TPE elements without an extension offset
+
+guohongyu (1):
+      wifi: nxpwifi: validate tid in the RX reorder-table lookup
+
+ .../wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c  |  3 +
+ .../wireless/broadcom/brcm80211/brcmfmac/core.c    |  2 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/sdio.c    | 11 ++++
+ drivers/net/wireless/nxp/nxpwifi/11h.c             | 23 +++++--
+ drivers/net/wireless/nxp/nxpwifi/11n.c             | 16 +++++
+ drivers/net/wireless/nxp/nxpwifi/11n_rxreorder.c   | 11 ++++
+ drivers/net/wireless/nxp/nxpwifi/cfg80211.c        | 72 +++++++++++++++++++---
+ drivers/net/wireless/nxp/nxpwifi/cmdevt.c          | 14 +++++
+ drivers/net/wireless/nxp/nxpwifi/fw.h              | 10 +++
+ drivers/net/wireless/nxp/nxpwifi/main.h            |  2 +-
+ drivers/net/wireless/nxp/nxpwifi/scan.c            | 44 ++++++++++---
+ drivers/net/wireless/nxp/nxpwifi/sta_cmd.c         | 37 +++++++----
+ drivers/net/wireless/nxp/nxpwifi/uap_txrx.c        | 13 ++--
+ net/mac80211/cfg.c                                 | 29 ++++++---
+ net/mac80211/driver-ops.c                          |  1 +
+ net/mac80211/driver-ops.h                          |  2 +-
+ net/mac80211/iface.c                               | 42 +++++++++++--
+ net/mac80211/mesh_hwmp.c                           |  3 +-
+ net/mac80211/parse.c                               |  4 +-
+ net/mac80211/pm.c                                  |  6 +-
+ net/mac80211/sta_info.c                            | 10 +--
+ net/mac80211/sta_info.h                            |  6 +-
+ net/mac80211/tx.c                                  |  7 +++
+ net/mac80211/util.c                                | 28 ++++++++-
+ net/wireless/nl80211.c                             |  3 +
+ net/wireless/scan.c                                | 14 ++++-
+ net/wireless/util.c                                |  4 +-
+ 27 files changed, 350 insertions(+), 67 deletions(-)
