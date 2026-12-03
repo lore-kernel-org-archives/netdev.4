@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280019;
-	b=wMx4zmzKtUU6gRAF5CVmL0gumEoL2K8ghNA4B3kv7eut+gi45pbOqTkKCc2q3Fsj6tFN
-	 W1114jPcwrMrsIX5EhEWlMq7SG5ELd9ZWPxiHlAn3ZGfinK+yde2n9khlT5D1B2sIiugm
-	 TrZlw5lGX1gBXt/9qYuFYAB8HL2Ay3wW3Qguq1768bvmy9icfze0aPbdX3Ys0hNFl6jry
-	 jfuhdislyFmCVVZm/WV+fN3nwr4HnrykzlMMBHCPtnVYEz+IYg6wucKwUxcQdBLo85gdm
-	 UNB+xI1G/WsM4VR1cE0qF46ZEDUq//98gpoFwRh1MxFuvmoc+/k+nMxHKDqWvTbaOUA==
+	t=1796280020;
+	b=D8H995RUiU9rjXmzZNktWWdk9R8IT5PDTIE4Kxlv1bl5xY9GYibLxwE2KU/xRtNqaicI
+	 6968QYTP73Ss4qzTKF80tDHDVOExk3F3sG5m0OudKBJ7lW2vaVpLO2Mm9SJ7YvsVeyLN3
+	 bpvaCFt3PzulbUsQ/eoU9YdjpB72KjKs5craKqIL7MlcHZJfHS/HfkOeHrZk0rrk4ErEI
+	 xLw62TMNzjUnUI5NWMnKps183QmautTqYl2hAvDo4q100nt2Hy/g8ueGFDucy/ZlKZdZ9
+	 /Y72lmKxISX4CX13etDKek5gl/fyF6hm5lI07oYZZFIjb6qpaj6JTbN7NVe3WS34buA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KQrg1RgWly9SYCeH+9uxtIDfLp+u+7bmxMG68nLBanY=;
-	b=NPzjFaWjxKC5GPs4HpjRzfD6sPn4FYaJYt1dFD2pNCyBf6PKO7EYv67hpsPbSYf//nUi
-	 6ObClwl+In1J0ukmeVPSCtIXD4PSKu1IejZzjW/z/aMQaWz7mQ0FT+Fjcx6kyS9lLMKSN
-	 IaoGX+mfEnUIeeTSjYGsc0cLZpFJ67CfnPWTEuX11+4ZMLnvXYjsQbdSS6z4A0jF4Bybr
-	 MMV87LeKgty7GKL13KjSoSQqnGYXito2FLwHLK2+GQfw0Q3zKCWo23fj5YdueDI5y3+qX
-	 Vqi9iPJPP3cQ8FTIa7v+AJB/FLqiOQIPwsRlIwDY21hxnM6kpROHvTRLRKHRfqlvcvw==
+	bh=kVG7VvYFLRUrCbg1tNxAJfPFF5cKUqvXj4EPjZBgcqM=;
+	b=yD5I15ZeLZBe5RCAC0Rh7BqQb7FxAVdwGvU7JET03s5cm+3QMJ4RoTnM7ev7eRjNe3FM
+	 nE7a0MbEHH2kj8h4GhIngxrOxhdsXPqypQaAywMIGJydTy7yOwDRhsR2TKLzuDx+VlcYq
+	 e3OZDtazG+kSTxRupZE6Ok+nBuLV6/knosWC/+U/cJYZZpf2QY7q/yU9Fr2H8ZoLAQRha
+	 ABHF0aTIRsWcK5ieqdFaKP/RwBDE/zjFZGixuMddWyypINdYaVKdX8kKN0X8nBobnPZr9
+	 YGLa3yUoLng7em6IY7wthwDkUlUJ5/Tve265s0FKOiu6bhbyzmRXmbeReWjqtgY+MRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcHM5dSP;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPPpVCUK;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EE2606A33C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:40:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EE2606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4145606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4145606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcHM5dSP
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so106176eec.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:40:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPPpVCUK
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so19297709eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:40:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280018; x=1796884818; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796280019; x=1796884819; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KQrg1RgWly9SYCeH+9uxtIDfLp+u+7bmxMG68nLBanY=;
-        b=wcHM5dSPrWqlaZCzUnNS+qyXt2Ea/OcIa5TP+ex5juvdz2dsXBblSgSrkLw6CoIQQZ
-         UPIi0oU3KbFNvuBqGDg3ykNHUSPpHzKGh7ByQU2kGq+k/oQrbPOf5+/SWMiWh303+ryh
-         I90fprYFHijHHEYNFtoycr/yDIxMikMuaOn/+2Hj5D6TBTTIhNiuIkmqdyk7WgMytjej
-         kcN3hREhqXRbI8IfFBoVW624J9NyErdh0WHj8Wp+O+fQsK1rGjaT4diqDkPeEuySsH/h
-         w5rnjz3hvekHjPxcAmQ4wZdDXC1awz5ZJM8eV58E7yrA+vOeBXuUzgD2heV3SbT2fx+/
-         KMmQ==
+        bh=kVG7VvYFLRUrCbg1tNxAJfPFF5cKUqvXj4EPjZBgcqM=;
+        b=wPPpVCUK/ACTjJaxxvZ9yoDPqPEhe4KwY+69l2N62W88VdbnlLhBGyXzLa8f4Da259
+         d2GWqZxLJpZFcI+e4F2CIzo8ea8fcHu+bYT2jb/TaXHYzydtypZXsdXouPriltPCBuiE
+         Non2DC2sAKANgdEKja3uiGe5ZuO8hEQRx9ATegejPT758O8HJT7TvPF74wRCx8hMAMIb
+         aFYmCjBhwfXjgVuf/ttbwf2xNalGqTeZGqc70Y9M+1wK7rX8nLk27BVYd6bxujLayPY2
+         QC/svKIm2N5onujlCYyUlGgOtbjZATkLo4TS35DeawjAwOtiiPnYUrVX5Yc66WeS1wtw
+         B3MQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280018; x=1796884818;
+        d=1e100.net; s=20260707; t=1796280019; x=1796884819;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KQrg1RgWly9SYCeH+9uxtIDfLp+u+7bmxMG68nLBanY=;
-        b=nWZqEyXGIO8uT9m9kKMb0uLO4gbEIQ+FFWk1jsTr+G0f/CUnPQGOTtkDranf5mpiRw
-         uOEsSrRlU/LmwmNZHfOxFn58jDB1EkfDa2oMlu16k2ouUQdknrDiPtpJIJQEmuaJP0I1
-         kz+M6mc/Acl7pfdexvm5Jw30AXu+uFbrA46BQ1swySFa6HZaW6N7+ZWslMTysfRyhisv
-         thFtCKhG7w+ZukHBP0BTNG2TuZa5wn4HOQ9Oc1fb5WbJ9jCWMV+m8wq33fqyEbtQOkIq
-         b1em2m6OBGHFi3i9C3jRqzY7+W1SRGiU73zNmGFh7IjGhUH7EEES2QaZ+Vov99XkPMiL
-         GbtA==
-X-Gm-Message-State: APuU4Z9hoVh+s1JoRCfTAFD3xq5TBTeFzQhtxz+el7tLDZSLt84AO1PY
-	Pw/GkH016mRmx8pd5W4RtI6xgB7AQTEAOD3iqNAKyoBvgDKFiTv4fUsWLmJRsw==
-X-Gm-Gg: AZFdTZdaDKT6mdnwxdgE0AKoV0xZVCLkfgiwX8sqn2DdL+xOsA8/Zy7NaaS6s2EPvQ0
-	vc3aDsHs7dkThcN0o/8xCYD51NVFycDNhtzv+AwwPqgyEdEk25We2ZtTfs4zuyqsU4g7Op0UvzW
-	Jnse32+Tvg/nZBWctawBlN0oruDvzAcpeQNXUy7vENQuWq/25tnxq/MP3hzFLJazeCl1Y8lMxIA
-	U3VaHSR4mg1Z5KKxaaPTJPOy/9prQv3HvwRGd84Gyfy67zOhMOSImW7NhnPKpcq0Dg5Qrx9ghd0
-	4aiFdP5ESy7pDGLMaEpoJ98h5StG+NNYCimrZ/VzjfQBXZaBpCP0rlNj04AyXpBnTmwwCdaJcsr
-	oqgiiLqXxaFGD/Wm192NWgAi6doNl6aZSYFFjlCs1x17LGYzOsbneHZ3OdZotwdMfHsVAWOsZxo
-	1cmbm+8b5X01ft+EBY8NTs/PLbwfr8Tou6fNoXt5prnrk7j2+qw3ViQG3glTgRwDG6bcluAbkCX
-	FkuuNZNIcM/cjLcy2LdmUiAWn7/MW+0qjvgTRrAVKU/oeAR7NmBnzRHNkauRYyPrmEA9F5qlZz0
-	baiDBdiXYmOwX3WF7TpycrPwNx+M8702JIdMgqDt/5xj4PGjL2yuTutK2LDeNjpreergL9TysZU
-	YcFhTPoEsM/e7fHCIipm5/pmUYFWlrmR4NjO/z8arLJEq
-X-Received: by 2002:a05:7301:488d:b0:366:83dd:46f7 with SMTP id 5a478bee46e88-3856f85220amr44444530eec.17.1796280017896;
-        Wed, 02 Dec 2026 22:40:17 -0800 (PST)
+        bh=kVG7VvYFLRUrCbg1tNxAJfPFF5cKUqvXj4EPjZBgcqM=;
+        b=h2fJrMayfSgjL3YtiKOD7yT10f4JXomwXjxIXbfFZVzW7RB/mL3CjbdD4RKo4OUi0h
+         NTn4Rw9nC4U3wa5yjNMp010fk5YjVwLQ95xJO4y+pNJTwRGHtfkkb2/bgNiCzyb39F1a
+         iJ159k3GbF2KL5wlCwxVW8+AGcDKg44GVJ45jHPzte6N0XnRdv3P4VyjZGpVkQOrZPrJ
+         twTf6ShKHWwMHBHFW4hMHtzS+Fj6lCSj784pNZ+nS3eFfPWUS6h2W7kOFsZpjF0idJp4
+         c6c+DF3pZYcJSDP+6nb09dUxbXPrlDcJJ/PBHoQOy4jFiJQiK9teqdPiu5VU/VCkCgGZ
+         9Lkw==
+X-Gm-Message-State: APuU4Z8N0bUZmdLAiBouKBrx84pGPNFytwfT7+kjtA+FOAl/02D5xHR/
+	lW7qvaqJ1Rb5t2zGiZwu7cKBn+trS/O9eSjbkYYR+6NmiSuMMmsWT3G3oWXrgg==
+X-Gm-Gg: AZFdTZfJ+2iCvKdTmENJf+gocnFAB97cS0uV02tjspYKjQbP3lxv5SSwmszKgwk0Foh
+	hmxJGpq2yNTSM6Vbdv+Ju3SXXhH3WOJq6C9r6VE6q+U31iPPehLO7YSzB4Ka/DlKLBE/8JUcWWc
+	qf/vD+TM1BkOd366KULUzDLj3Mua05FbXyce5oqIBXzYD99vdE9rw+MlVNK5F2VbMno5yU4mN9+
+	8tQkPeI9QOVSwnTLKQq3IYSfYm8Q7HIT1QN84xN3HxEJ1xYBXiVVNFwhh1243wlwuLHmBsbeeMw
+	R8t9AVNuErKCS47/7s6IjvW1scJmvNRII72da0uCPdW+U6kIv1IIxK9N9ECBuOeU5TQGXqFhYhE
+	tfZ/jBV+0Er6DnHQjP5MwuvuZZg6HGDe6iWGLZPWu89IdEgUn1zoAF+gFx7+HKnbem1AHllOX8F
+	ufo94RjXjiQuBYo14LS1yvcHg/c43sb7u1d+JPcGW8o0k4KIp56Yr4XZOADAsZ6S+URnsvpjpL7
+	57tpM0sjYaS9H4hhpfacNn6b2P+SDJGgYrUpO5Jl+V9zd0h9zCc6TPOkh3FxbLiBf+z+nvUMBjJ
+	mReOSSpHoOUxwatMMgmABi0hHAJSEPHpyduzomyQHP36ARigeOJzvGqSWpNWxFpKbVOKU+N+kku
+	zdZd8QAeJaF2TWnYtaUPIzabDBpB563L/zUZJZI6Qdd3T
+X-Received: by 2002:a05:7300:c011:20b0:386:b100:467f with SMTP id 5a478bee46e88-386b1004ac7mr37385100eec.11.1796280018787;
+        Wed, 02 Dec 2026 22:40:18 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:96f2:cc7b:ccf:89d0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm154823913eec.10.2026.12.02.22.40.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm154823913eec.10.2026.12.02.22.40.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:40:17 -0800 (PST)
+        Wed, 02 Dec 2026 22:40:18 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	David Ahern <dsahern@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jay Vosburgh <jay.vosburgh@canonical.com>
-Subject: [PATCH iproute2 2/5] lib: get_size: do not copy the size out when get_size64() fails
-Date: Wed,  2 Dec 2026 22:40:11 -0800
-Message-ID: <20261203064014.2272012-3-dave.seddon.ca@gmail.com>
+	Eric Dumazet <edumazet@kernel.org>,
+	Odin Ugedal <odin@uged.al>
+Subject: [PATCH iproute2 3/5] lib: test for overflow before converting a rate or size
+Date: Wed,  2 Dec 2026 22:40:12 -0800
+Message-ID: <20261203064014.2272012-4-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261203064014.2272012-1-dave.seddon.ca@gmail.com>
 References: <20261203064014.2272012-1-dave.seddon.ca@gmail.com>
@@ -102,40 +103,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_size() stores the size returned by get_size64() before testing its
-return value. When get_size64() fails without writing the size (empty
-string, negative, out of range, unknown suffix), an uninitialized value
-is read. Store the size only on success, as get_size_and_cell() does;
-every caller tests the return value, so none can see the change.
+get_rate() and get_size64() convert the value to an integer and then
+test whether it survived. Converting a double that is out of range is
+undefined: on arm64 it saturates, so get_size64() accepts a size of
+2^64 and returns UINT64_MAX. Test before converting, as get_rate64()
+now does. Built with -fsanitize=float-cast-overflow,
 
-Clang's static analyzer reports the read ("Assigned value is
-uninitialized").
+  # tc qdisc add dev lo root tbf rate 1mbit burst 1e30 limit 10k
 
-Fixes: 8798ab4c4c02 ("tc: Add get_size64 and get_size64_and_cell")
+reports the conversion in get_size64().
+
+Fixes: a303853e844c ("get_rate: detect 32bit overflows")
+Fixes: e07c57e94e27 ("tc_util: detect overflow in get_size")
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- lib/utils_math.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ lib/utils_math.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/lib/utils_math.c b/lib/utils_math.c
-index d082a391..d9bf3aa0 100644
+index d9bf3aa0..9cad9409 100644
 --- a/lib/utils_math.c
 +++ b/lib/utils_math.c
-@@ -151,13 +151,12 @@ int get_size(unsigned int *size, const char *str)
- 	int rv;
+@@ -63,10 +63,10 @@ int get_rate(unsigned int *rate, const char *str)
+ 		return -1; /* unknown suffix */
  
- 	rv = get_size64(&sz64, str);
--	*size = sz64;
--
- 	if (rv)
- 		return rv;
- 
- 	if (sz64 > UINT_MAX)
+ 	bps /= 8; /* -> bytes per second */
+-	*rate = bps;
+-	/* detect if an overflow happened */
+-	if (*rate != floor(bps))
++	if (isnan(bps) || floor(bps) > UINT_MAX)
  		return -1;
- 
-+	*size = sz64;
++
++	*rate = bps;
  	return 0;
  }
+ 
+@@ -136,12 +136,10 @@ int get_size64(__u64 *size, const char *str)
+ 			return -1;
+ 	}
+ 
+-	*size = sz;
+-
+-	/* detect if an overflow happened */
+-	if (*size != floor(sz))
++	if (isnan(sz) || sz >= (double)ULLONG_MAX)
+ 		return -1;
+ 
++	*size = sz;
+ 	return 0;
+ }
+ 
 -- 
 2.56.0
 
