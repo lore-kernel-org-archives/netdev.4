@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285633;
-	b=Ldix25+nswoZ2J7uR0E0eymcELSbtLkVaHEs+7XddTZEckRNhtXsYnm4X177zDjh28Lz
-	 9GkKdZ5noVgEdDKPsOKayeNpeH9qFZsmZa8qNdfPo17WzexDio4BjXXTA3CAuOp1cMVP7
-	 hhWtp+wyyZhCyg9a0OIPTjRnr6OMh8DxbRbXBgRXGno2xpsUtDGGJl8BR4IW98xtolQTT
-	 uv7CVpGlcpo5o2NOKZBEJGaLml/edOkEqgHEL+CkSKIEptWCPIjvl/FVsZQ2297/5TxCu
-	 owdYyvI6VN1t01F3RsDEH3oKTfSqf1hQEqYRrxtWDeEWOHGT3psgQozZLNJhXSTucVw==
+	t=1796285658;
+	b=s0QLVdhzFYE+YysUJ6Gcr11iUJDD5lAn8WCO4fS2YH5xgQEzPtEzbAXws6q8P3rgRCNh
+	 uWmfFrau/zC3Rq5x89k9yIYzkyaqoOFSuS0sXDju9lU4GX6skrWDNaVHt/t5HR01pbysP
+	 7HtTxUKl06chZqojjxFOdGOcuzKmfxQAEnXo8tT6z7MR+UcBwuTOsqJntFWUgve7qPgxK
+	 repQgzWMTFPO3hV3Y1VyIuNjs0nO7XUbCquuxiIxBZ1qWJ3lnEt8QMvYwrxruwMaikihW
+	 RkDyNDEF0pXD15A/kQz+fD92koBlx5DJrZryG6Onl0WNweJDDAZ6r3VTeTokfJocfWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285633;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=UHvep8DA+U/KX76so6Q+hgxyHpf8uuln3BFv9MXZ0Bo=;
-	b=t3tIyhsXchOFrgsTcKGyr48g+hxvxdh3U64Mlc0B5t1WEop1eBKMQZR04qdeepZTknHK
-	 2wUASnxdbbptjRujYhQI9zFoaP4Uz3Aqkp/d0cRiEa0aVU6ZpZ3gvx5UQpjjCYTowZvp5
-	 suMEY6QRlwCkuYFszXYtECE9JSCVphoJhs3p0EtvGEzzV42o2/L8fowRcCqrueTfL8zC8
-	 gBeEqGPBt3l3Cvv0ztg8sVzh4CcbbnXjmZkWit5rz7DOW+dX19zNqCF9K8l9Eq1uvy6ka
-	 lFE6P/w1fN51HUQGSNa1sdNqpWG8MxGwQoEa69MyOnCluAqdGYh2lA1uwM4dBBg4FnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285658;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5/Gpmt2cSPgM0lcha6qw7gHyZ+uMWAUaAesgD2i1PaE=;
+	b=p0Zgrev9i2uwUg8qAHphVVbTibP0fxsDliSQQyRsz9D4pFh+JyKBjnP6efPKVME9DB1I
+	 9sFzCjPcwENZpMuHIZWNJ3MK0ZbdazZshgkQiAz1WqIEavn/VE7JVxrhOuinUSmZoTGRS
+	 x0Fm1e0Ib6IdwNRE9MKWSYcHnt71LEQKUbt8D/dxgTsyfkuFgu7C6wkupK7L6IoyVukQq
+	 c++nlXl2YrbzIJJjoTh8e7o8RQBnyB928uYR9lb0w4E7MDNgTv5PPp+Er+xKyXCuNco4w
+	 5nrn61kG3Sg96Ryz6Hb6caJR6gNhdebCo0wqTXoaKkIcK6GHBQI2DE9nhpHcEcrqbcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=T4Z11D4P;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id B430A606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:13:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B430A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=T4Z11D4P
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
- . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Dave Ertman
-	<david.m.ertman@intel.com>, Daniel Machon <daniel.machon@microchip.com>,
-	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH,net,v2] ice: Fix uninitialized ndlist in ice_lag_rebuild()
-Date: Thu, 3 Dec 2026 16:13:38 +0800
-Message-ID: <20261203081338.2175-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dmarc=none header.from=datenfreihafen.org;
+	spf=pass smtp.mailfrom=datenfreihafen.org;
+	arc=none smtp.remote-ip=78.47.171.185
+Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A322;
+	Thu,  3 Dec 2026 08:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4498D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
+Received: from work.datenfreihafen.local (unknown [46.253.254.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: stefan@sostec.de)
+	by proxima.lasnet.de (Postfix) with ESMTPSA id 2070FC07F4;
+	Thu,  3 Dec 2026 09:14:15 +0100 (CET)
+From: Stefan Schmidt <stefan@datenfreihafen.org>
+To: alex.aring@gmail.com,
+	miquel.raynal@bootlin.com,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>
+Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH wpan] ieee802154: atusb: complete each transmitted frame only once
+Date: Thu,  3 Dec 2026 09:14:10 +0100
+Message-ID: <179628563627.233542.12025786720116701404.b4-ty@datenfreihafen.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
+References: <20261110-atusb-tx-once-v1-1-43e2b92f2072@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,74 +66,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjkjy-exc4.internal.baidu.com (172.31.50.48) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1796285628;
-	bh=UHvep8DA+U/KX76so6Q+hgxyHpf8uuln3BFv9MXZ0Bo=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=T4Z11D4PCl10p/cc/K7SISmIdlLCoZURv4ZFufLKowT+pbRiUXxJfL5h/FLDcFRwy
-	 R0NchZgB4a8cnIeYUBKG0VNpf4EIHqTxW63QNt8znsGDLFr2mmr0X45allcLdK1u2F
-	 H9YbHLbmQDP/PW/VtuGJM/bbMaqZgaB9Ixt9ZtpgHWjwXDTu5AEuBeoCAU5RiY6uTp
-	 snSKZbnupxrFWMaUZj+1xzzVd0mifklpdDSln3Fqqu6hzX2/i8doXlXOx7C0/MEVKn
-	 DwEXyhIfDpCGQ7J6nurm9clVJ3JDOA4Y9AAuTGn6QszmVU/hLxbt/sitNvSogDlqWe
-	 j8HQqwm3RO/Zg==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+Hello Joas Antonio dos Santos.
 
-ice_lag_rebuild() only populates ndlist on the non-primary path, yet it
-unconditionally passes ndlist to ice_lag_destroy_netdev_list() on exit.
-When rebuilding on a primary interface, ndlist.node is never initialized
-and the cleanup path walks uninitialized stack memory, passing bogus
-pointers to kfree().
+On Tue, 10 Nov 2026 09:03:25 +0000, Joas Antonio dos Santos wrote:
+> atusb_xmit() stores the frame being transmitted in atusb->tx_skb and
+> atusb_tx_done() hands it to ieee802154_xmit_complete() or
+> ieee802154_xmit_error(), both of which free it.  tx_skb is never
+> cleared, and atusb_in_good() calls atusb_tx_done() for every one or two
+> byte bulk-in transfer it receives from the device.
+> 
+> A device that sends a second tx completion report after a transmit
+> therefore makes the driver free the same skb again, and drop
+> phy->ongoing_txs once more.  A report sent before the first transmit
+> calls the completion helpers with a NULL skb, which frees nothing but
+> still drops phy->ongoing_txs.  The stale pointer is also left behind when
+> usb_submit_urb() fails in atusb_xmit() and mac802154 frees the skb.
+> 
+> [...]
 
-Keep ndlist local to the block that actually needs it and build, use and
-destroy it there. This removes the need to initialize a list head that
-the primary path never touches.
+Applied to wpan/wpan.git, thanks!
 
-Found by code review and compile-tested only
+[1/1] ieee802154: atusb: complete each transmitted frame only once
+      https://git.kernel.org/wpan/wpan/c/bc10f5da3e77
 
-Fixes: 3579aa86fb40 ("ice: update reset path for SRIOV LAG support")
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
-Diff with v1: move ndlist to the needed block
-
- drivers/net/ethernet/intel/ice/ice_lag.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_lag.c b/drivers/net/ethernet/intel/ice/ice_lag.c
-index 08a17de..8f78380 100644
---- a/drivers/net/ethernet/intel/ice/ice_lag.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lag.c
-@@ -2699,7 +2699,6 @@ void ice_deinit_lag(struct ice_pf *pf)
-  */
- void ice_lag_rebuild(struct ice_pf *pf)
- {
--	struct ice_lag_netdev_list ndlist;
- 	struct ice_lag *lag, *prim_lag;
- 	u8 act_port, loc_port;
- 
-@@ -2712,8 +2711,11 @@ void ice_lag_rebuild(struct ice_pf *pf)
- 	if (lag->primary) {
- 		prim_lag = lag;
- 	} else {
-+		struct ice_lag_netdev_list ndlist;
-+
- 		ice_lag_build_netdev_list(lag, &ndlist);
- 		prim_lag = ice_lag_find_primary(lag);
-+		ice_lag_destroy_netdev_list(lag, &ndlist);
- 	}
- 
- 	if (!prim_lag) {
-@@ -2746,7 +2748,6 @@ void ice_lag_rebuild(struct ice_pf *pf)
- 
- 	ice_clear_rdma_cap(pf);
- lag_rebuild_out:
--	ice_lag_destroy_netdev_list(lag, &ndlist);
- 	mutex_unlock(&pf->lag_mutex);
- }
- 
--- 
-2.9.4
-
+regards,
+Stefan Schmidt
