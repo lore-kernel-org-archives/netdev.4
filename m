@@ -1,99 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281367;
-	b=e4LDDxIwpayH59e0VlN4Hcyuc7Cbfq2c66Y+eC6SkhvKLJOayox10JCOL/9/pRXSmrHX
-	 1I4bejkRViZFdYrR20RAk8No/cuEcqjTVxrLBOlZtG2bMx9vO+3ozJcXTjvES1iNhY/Bo
-	 TqWUFBrWgCO5S1kYo+nYsbumrvA+CPfyL1+Em60y5fl8CywkvMs9Hx1b77wwF3HNCLnlO
-	 uitO4C9QyUAm3BBNmgQ9oclvvdhbR9w9GQkR8Fwg3JPaxN6T+BQIiwc7km5rPP5aa21cF
-	 CFoN/Gd18anjBWSkdMzRSHkbyPBZTocI6TZDxONj3qZoS7EqrLQu+CNWJHz6kP6UWvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281367;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HIobLGCed/Re4v4srGxSsYd6RF6tK0dVqMG+9EhLve0=;
-	b=ac+j28iuoyAritBUU2blo41ru6WcibwAXV01X9Yz/cjFSKY90ZrorYFKwGxw8t58xboF
-	 OURRjOmkrhZN2cIQrpcPsMnH5ANS4xIUwC5gNctlWDXgJoqyaU6MD2EMD60qxrBpVWsNl
-	 rb4+u/EVBZSm59Ttok9/rSexPhkthP5Cx+aBvBx2gcX4R3Vxf4KEsrQma9ojw1E9KKwFd
-	 VpBHtLpfaSPHnbWtjwi2xE6ZGsGs3Mvy8IrCfIMKxbjlI1J6itQYTU2yEX5RfXXx/8Rkg
-	 tKXURJzXC65AermHsaGWcwzsjajGwcR9nPvcxROZXvN5TMF9WXMsy0JWzqzw/rtmRmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mk6f83QA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.64
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010064.outbound.protection.outlook.com [52.101.193.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796281693;
+	b=yZjC+dmqAw/yfZD3UCkzcUUnvwtkFi/iJkCg1x4rZhNyxJRy4h2eU77/hZijyzPI808O
+	 SM6J+14pfIY4DOMjXjc1ppdgqFHNL/kqa+HRqjURi3+AGTHKolKTkyC8Pk1BKjn4L/Ugl
+	 00nvjXTCiDtBfC1tDRkqNswffrG4yQfUeiRTaZSiL4/un/WF5h0gQbKy8WfhRRWAIDQdZ
+	 BAekzFoLODbGleaJtU7aZh+XcbFrcjcWzJEFJ+emNsNoeYPlkHfe2qUp+B3EJeDzRqFpj
+	 K35yOoJX4Q8HmtoJ+qquF93gHaHu+vo0vnnvJpp7m5rwjk+/nkHzHccnklrUTzZIk/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281693;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
+	bh=FA2IUtN4fgWuk0jPXPEmYb7CWybM37U+KjdRLpfvy04=;
+	b=ox1qQU2CEk/ick2b3XDpgX+Ot5CWWdd7O5PbGGzI3zO24W97vTX0+G/O6L0MoS562tDO
+	 iKKiB/DzaT6n0rcLs+yAT4q+tq5NpM59c+AdK9C04inQvmL8sAAnMIiCT7bqki6XKF0su
+	 sqPLkVEY+raJqgwflfw0Zpe1cU5Zh23aAmO6g10oWAu5F0QpF9K06f0a3wvbwxjUiggJT
+	 aUawF2Ljv0TbQo27azIwe9iyOeeXKJuFbLzOP8Ask/btsFNRn2yaKZsJkIC+8ch+FyOrY
+	 Me1bHCgSng9nKDrgp6oWzA1ma7RsAE/y7ufEgB9+xXOoq7k/nSRtbd+Pi1OqTiq1M3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SZxtUBIK;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FB6606A32F;
-	Thu,  3 Dec 2026 07:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54FB6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E32E606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E32E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mk6f83QA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N0uCXM3Befa9JKGkRRUGbHeEVkVCX3RI3lzZ4R0vXhKEmj/Ko5ojLiyf0EIAyNt00wpI7muYKgFmKNT8CnVx3sZrTo6hrxR6hQn4RYzLKwFtelwJOdXiOky85dpm3VVlD0wXnGoTKgrus9QY4ba0HJx3TIz+11WjZi4tXPTqrsFyVknJIPpjL+40GRyg9YuaGhDxuNgNCtGKsNhI9T/v9e1zTyfX24JahXT3y9EjSc+9dWsGIkjMtOyJYEU8b1Y0/lHQZcA/HomgKCKjNPtQ7MqtDFGFQpG/p4+nBDyzxppzuOwdAaKOyaHS2+WwZaJ8hdMmLYoA9Jb/02OVa9Dlwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HIobLGCed/Re4v4srGxSsYd6RF6tK0dVqMG+9EhLve0=;
- b=W+Bn+sUm7wKsHDBOEgwnTGeqs1bCJhDZd+xvgMpTp7NfMKJE24oGU2BACtsuw7XE3l8vsidH/sb7PRtMx7mRXngF+mjL2jx1foyhjiVS3h181RRZpnE4dRxT8wevejIkjEposxACVB0V3YQmRT8W/VYZl7PwSZbYAWg4LRenetE0YCEtQJ6Ju3CnoLi0h44dxuDy+awiHAW66IXMVqnSfSVat8V0OMnHcvQ1etgM5DPhSP7pXVK/RB26pB5W+GS37yRtyJHKGnO6ClXBjoEm4LsgrvXyBKZwtuk5eRMKH/JT4U8iuXUSyCxjLtgTv+e7/4q12msacWhQp0CidUED1w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HIobLGCed/Re4v4srGxSsYd6RF6tK0dVqMG+9EhLve0=;
- b=mk6f83QAEEYrHqV3xpRxGZSw8XpChMTmqrzG1nnNlbnQpkDvHn6Vy1L5DJnNarHP5oLOOdgGg0TJ2ixsWO+aA1o+xR2HbFObjrpEiZkoSfT4/CYvjXcStIiZ4zh6dVCITUJOvuDtNsRIB9/567lrd+YBKzV24Vcx9pYaX+BChEY5+27WIRAUf8uHy//HD7hGTOpUfUDanBZd3OZ9/v2u/legv7nEBpHxNIZZu5baNI93cnFTNhL4Bi/4U/Dmy//JgCe8cArRR1+Flh05MkE5sDlVgdH836/YTMNHzwOOTcAj5b7khSEuf+VJXi0cNr2ttUvtvoLPLap/v2jbuwVeig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by SN7PR12MB8147.namprd12.prod.outlook.com
- (2603:10b6:806:32e::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 07:02:31 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%5]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 07:02:31 +0000
-Message-ID: <04a22d8c-3410-4108-81e1-5edf381767ba@nvidia.com>
-Date: Thu, 3 Dec 2026 09:02:27 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx5: SF, remove probed SF devices when arming
- vhca events fails
-To: Shay Drori <shayd@nvidia.com>, Changyul Lee <lcy8047@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Parav Pandit <parav@nvidia.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261117031141.1720619-1-lcy8047@gmail.com>
- <63027688-545c-4f89-80db-268b763e77ce@nvidia.com>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <63027688-545c-4f89-80db-268b763e77ce@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL2P290CA0010.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:2::8)
- To IA4PR12MB932075.namprd12.prod.outlook.com (2603:10b6:207:12d::15)
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SZxtUBIK
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 932B2207BB;
+	Thu,  3 Dec 2026 08:08:09 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id MywyPb6lZo8Q; Thu,  3 Dec 2026 08:08:08 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 883C4207B3;
+	Thu,  3 Dec 2026 08:08:08 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 883C4207B3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796281688;
+	bh=FA2IUtN4fgWuk0jPXPEmYb7CWybM37U+KjdRLpfvy04=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=SZxtUBIKqlfas7vN8mWhK2ZIgX1C94pHudTKdecqjKjuvYBiXJ7FhH3gVqx6mx3Li
+	 hSOCYKSongsqJYDo/WYZu+vb5AtoIjX4UvapPnkaOIfGRAZwaU2CTlOZK/q6YF2me9
+	 0e/INmbfc0Ii3d2fvv3mhHLaZBjnL5kCG0jvVyroCRgqIMf0W/h8BPYKMxKk79kzxg
+	 NvnnrJsQyiM+Qo8HPeVSUO0vUgz5tXyf3oCEVQMYnrwCU1qu2Q6i68ihKjqEnVJjW2
+	 JwteNyr4zi6T+QoVZ8BsfSoBhEAuxcoontpWBWB8z412cveqXU/D/i762ZUM4anFvA
+	 6FpoD6bwu0WVQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
+ 2026 08:08:07 +0100
+Received: (nullmailer pid 1000925 invoked by uid 1000);
+	Thu, 03 Dec 2026 07:08:07 -0000
+Date: Thu, 3 Dec 2026 08:08:06 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
+	<netdev@vger.kernel.org>, Cosmin Ratiu <cratiu@nvidia.com>
+Subject: Re: [PATCH 09/22] xfrm: replay: Fix late packet handling with ESN
+ crypto offload
+Message-ID: <axEVVoLfGtxH8hI-@gauss4>
+References: <20261201124252.1163254-10-steffen.klassert@secunet.com>
+ <179621714787.3146.10847263595723444158@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,100 +81,167 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|SN7PR12MB8147:EE_
-X-MS-Office365-Filtering-Correlation-Id: 69ca0228-c968-4340-5d0e-08df510b6634
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|5023799004|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	MmhK631o9bSdUOXEOTXYhCfbXu8t3o6lOQjQRv92vD6byB8Ge4VLUfBaj1A6FwuocnttqoPxkFMTUIC19Ojs55bHAw32r9TlRu1QSuwWnrowbco3h0xPU7UHc3ZTnfaE38WaKksg2Hkg9UbDK+WVDd02UgL9QWJ2eIaeWiEuSaHBfE3FkedGDSvCzA3wr5hf+XNZuJJsxhfH2xF20FxULkIkoD9PF7CkzaXIBUv/eWCqcu8Xc/ibmv9KaLdZvl2WQdeVI3PdbeIMtIW+P6ZAm9jhjOaomcTJAClS14nFdKbDMK+Igvp6Yoagk9QDSJSn7o/HsUV6dbCFFNyf8zn4HlFS38g33BBsyp+kKuIagxpUiGmMWtMIU+76VMfNcCDSBYa9uo17rIiVlv2Phk7ispdn2Qq6EGJpiLvtDtBUkK9icuuhvI85ZyBcJMe0OJ1Dfqxr/LOI42cdlc+hbgyrmgViK203T3kGwMyEIBPvhP4WTvmtDcK37oG7BmKEihpUwRW5ymXNdqay3hFvuZfQAFqlFOrq81PJ2tfAZZkgPgb00zi3hrZb+B691BQGadmnb9W5IH99DQCS278qTS+DVJRqOeOTf3G7TUK4Cnl/peQcG4DgBaXVkC4WseYFkOrOhMEYjhbww01+IRIv3JECxXlarWonHYAlLxHud0ohukc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(5023799004)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z2R3VDFxYjNnWkViQUVwdjlKRGhVVE04TCtPT2RBalcwckdTankydFhnWUJ6?=
- =?utf-8?B?TndJUXYwWHI4b3R6Kzh1b3dVbVhFaWFLdVh5VTFMemFBOGJqMGNsVVY5Q0Jz?=
- =?utf-8?B?SWdJUGF4WnhJbW8rMkF0SWoxcDlkQzEyeG9kUWpNS3BoNmRDaWZWRkQ2Nmgx?=
- =?utf-8?B?ZlJac3hWUUxPMk5zN0Jab3Ercm9TOURiWm5qSU9qenV3eEpubHM3amd3Y0RH?=
- =?utf-8?B?cXdtN1VvNFZxTkZOdmdrMlA2UzJCZWJUaHgwZzljUm03YU9VNytHdHplNEd0?=
- =?utf-8?B?Nm4zWjMrTFRFc25VV1pQT092RUlqd3U5a2ZZQnlneitocFR6VG9vU2Nmd1I4?=
- =?utf-8?B?RkR1M3lkd2lWL2QraDliMXYyN3d6Tmw5UVE4YjZNUGc5RzBrdFgvazU1cGdQ?=
- =?utf-8?B?bVh3YkhPYWh1N1R5YlphZ3I0QlZXdStGdnVTL1BZVXFCbnNDZUc4QWtJZmdS?=
- =?utf-8?B?VEoyNFhnRldVejNRbG9ZYzMzRzVtdSs3N3h2bkZ5b0FVVG1qSFpjUVVGMWx2?=
- =?utf-8?B?a2hEZkhsS0g4ZkdqTFVwYlBkZU0xd3RMOVZEYUw5Q205VkQwTEo3T1NFSjhW?=
- =?utf-8?B?RFc1QytUV0xFbXZKcHZjZEsvZHkvMUlaVmx5WVFSN21ueG1Sei96QndzcVVs?=
- =?utf-8?B?cHFxRFVURkhkNDhGVnhuQ1NWQTg5NitLKy9EZkJWdkxnYldJTTJydXRQOGxj?=
- =?utf-8?B?RkxLQSt0OUhLcW5BdnNVZ3ZCNG5FYXExV3Z6ZFhBSnBqTklYcWNSbHprZ3lz?=
- =?utf-8?B?TnRNL1NBZlh0ZXlUYVQwek9lTGo3Rm9qYThkUDhuZ1ZvaFBaT2xJMms5TDJl?=
- =?utf-8?B?UEZ0UmN5Y2xwT2JjZ09zemdBd3VnSGlkT3lLcHBDMmNDaFhZWkpqVkNsaW5J?=
- =?utf-8?B?SUVkUkIvY1l4UVZIYTFlQmhLZ2NnNXk3ZjBBbGViTC95OGt5Y095cExYR1Jo?=
- =?utf-8?B?S3lkc3FqeDVYUGVBci8xQVdUY0RML1RnUU9WOU5sdnNJQzAzN21LbGxVUjdv?=
- =?utf-8?B?V0wxM0hXa25JS29OdE81b2hJUXdlUEZYbFpoT1lzNXZESlgyRTZjdWcwN2d2?=
- =?utf-8?B?N2ljRTVuTytQQ0ZIRXVtNSs0UnAwcWw3azhTTGdKS0k4Vk9uUWh2MkhDUERh?=
- =?utf-8?B?cnpRanpnNzltV09vKzBUbkNkY2pTWUl5eHVLbXYvWXB0N2N6dnl1WmpzanBP?=
- =?utf-8?B?aldwd0xrYjZ2eEVZdnJ4Vnl2QnVhczNqOUR5NFpaZnlXTGJvbmdmaUdQNzZi?=
- =?utf-8?B?cE1ZVS9wcXlZU1c2anptbENBaTErRkUrcVBTZEs0TExCRWdaZVg5L2tOMUtB?=
- =?utf-8?B?dU5PQXh3TEQrMkt3TzBsTDRNL212R25sa3RnTXN3b1krMkxxMnVDMVRyTHla?=
- =?utf-8?B?bHRBdnhzZnVPZWtwcngwb1pER1JqTGhueG1jYlNkUnFtamxVUWVWVzhTakND?=
- =?utf-8?B?ZDFveEtJOHBDL3g2SUgrRHd6Ukkxb05WWjVDQ0hHcysxaWg3a3oza08yS3VD?=
- =?utf-8?B?NDE1dXNTdkZHNXFHaVRndjFzVDh0RlZuMnlxNXFOZkJYbVR3RElsdndWTnpx?=
- =?utf-8?B?azFGTDBxbWo1WitUbVZiYlluaGpDeFplUnhWeVF3cGFZZTR3VXpyWkRJY21m?=
- =?utf-8?B?MzZ1eXN1ZnlFSTBxcWFEUlpWMmpuRENBWlhYcTR0bzhUZlZvZ1Baa09vekN2?=
- =?utf-8?B?VjUvZkovRnVBRHZSNnRFcVltMVJ5ZXN3VmVaZFg5aUdDVjByOFpUSWRLSytz?=
- =?utf-8?B?cjJiNSs3aUhQVnYyUldrZnJNODVQWkZFdHdLRUpCSlJHYlYrQmRXTDJXOTVq?=
- =?utf-8?B?RWhTcXhhaVdtNyswL0ZsQ0lXUmFLTzh0U3lSditUY0I3WlhSK09PUmdFL29S?=
- =?utf-8?B?OXMySnZ0M1VwUStuOU51WmpIMy83UjBYYzRUVVgvMXBnSkIxR0lmK0pKWXJl?=
- =?utf-8?B?dkhxVm9MSG9WT1ZTb3JzbEgxcVdqYm1CWExRelFXL1dGUVhYSFordTZxMzhY?=
- =?utf-8?B?dkVmSnYwYW5Nbk5VM3Q4U3dOYWJxZytGTkZ1KzlCd29JcUN5VStuaUJYQytY?=
- =?utf-8?B?TXAyOE9xbkxlS2xlUEVrL09Fc1pjdUhnVHRGMDcrVU5yczgzU2FmclhyMm1m?=
- =?utf-8?B?c1Fud1h5clZwNUN5dEtBRklWdmtmRGltU1FSUW9ZQ0x5RkJrTjIxZG5wcnNX?=
- =?utf-8?B?V011dEcxT3B3U2R6TmpscjVXbTlXOUZxU0FybFA2OU92UTVGV2ROanViYkxq?=
- =?utf-8?B?VUdTM0MvYUFnWEJpYTNxVjVvVHk1aTg1YytZd0F3Nld5c0Fubmc2TmdvMFVO?=
- =?utf-8?B?OG5KNEN5WFpIblF5Q2ZiVXBUZlhWeEQ2S1ZrSDNLQm9JaHFvM2JNdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 69ca0228-c968-4340-5d0e-08df510b6634
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:02:31.3168
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EiCzskyc/0re8qT5JrzWarbHkmMICGiHkxXaMlBIIDFZ1sgnpNJvgUJD5KXRS83YUvBVHDBm1F6610qAR+//iA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8147
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179621714787.3146.10847263595723444158@kernel.org>
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
+ (10.32.0.171)
 
+Ccing the author of the patch.
 
+On Wed, Dec 02, 2026 at 01:12:27PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] The fix is incomplete.
+> - [Low] The commit message understates the impact of the bug being fixed.
+> 
+> --
+> 
+> xfrm: replay: Fix late packet handling with ESN crypto offload
+> 
+> This changes xfrm_replay_check_esn() so that, for crypto offloaded
+> packets (CRYPTO_DONE), only sequence numbers up to 2^31 ahead of the
+> window top are treated as new. Everything else is treated as behind and
+> either goes through the bitmap or is dropped. The aim is to stop the SW
+> seq_hi from being bumped by late packets that the HW has already
+> authenticated with a different seq_hi.
+> 
+> > But on crypto offload, the ICV check already happened in HW and isn't
+> > repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
+> >
+> > The problem becomes visible when the HW state is renewed (e.g. bond
+> > failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
+> > carries the wrong seq_hi and completely breaks ingress since all future
+> > packets fail ICV.
+> 
+> [Severity: Low]
+> Should the commit message also mention the anti-replay impact of the old
+> code?
+> 
+> Before this patch, case A in xfrm_replay_check_esn() returned 0 for any
+> seq < bottom:
+> 
+> 	if (likely(seq > top) || seq < bottom)
+> 		return 0;
+> 
+> For a CRYPTO_DONE skb, xfrm_input() skips x->type->input(). It also skips
+> the recheck:
+> 
+> 	if (!crypto_done && xfrm_replay_recheck(x, skb, seq)) {
+> 	...
+> 	xfrm_replay_advance(x, seq);
+> 
+> That leaves xfrm_replay_check() as the only anti-replay barrier on the
+> offload path. A genuine, HW-authenticated packet older than the replay
+> window was therefore accepted and delivered a second time.
+> 
+> xfrm_replay_advance_esn() then saw wrap > 0. It cleared the bitmap, set
+> replay_esn->seq to the old low value and did replay_esn->seq_hi++. That
+> moves the window backwards. Packets already received between that value
+> and the previous top could then be replayed as well.
+> 
+> The description only covers the seq_hi drift and the breakage after
+> re-offload. Could it also say that out-of-window replays were being
+> accepted on ESN crypto offload SAs, to help stable and CVE triage?
+> 
+> > diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+> > index 9394953247ab9..37c0c299cb106 100644
+> > --- a/net/xfrm/xfrm_replay.c
+> > +++ b/net/xfrm/xfrm_replay.c
+> 
+> [ ... ]
+> 
+> > @@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
+> >  
+> >  	diff = top - seq;
+> >  
+> > -	if (likely(top >= wsize - 1)) {
+> > +	if (xo && (xo->flags & CRYPTO_DONE)) {
+> > +		/* The ICV was already verified by HW with its own seq_hi,
+> > +		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
+> > +		 * be validated in SW.
+> > +		 *
+> > +		 * Treat seq up to 2^31 ahead of top as new, everything else as
+> > +		 * behind: in-window ones go through the bitmap, the rest get
+> > +		 * dropped.
+> > +		 */
+> > +		if (likely(diff >= BIT(31)))
+> > +			return 0;
+> 
+> [Severity: High]
+> Can this still advance the SW ESN state on a seq_hi guess that differs
+> from the seq_hi the HW used for the ICV?
+> 
+> When diff >= 2^31 and seq is numerically below top (a wrapped "ahead"
+> packet), this branch returns 0 without checking the bitmap. For
+> crypto_done packets, xfrm_input() then goes straight to the advance:
+> 
+> xfrm_input()
+>   xfrm_replay_check()
+>     xfrm_replay_check_esn()   /* diff >= BIT(31) -> return 0 */
+>   xfrm_replay_advance()
+>     xfrm_replay_advance_esn()
+>       xfrm_replay_seqhi()     /* seq < bottom -> seq_hi + 1 */
+>       replay_esn->seq = seq;
+>       replay_esn->seq_hi++;
+> 
+> The 2^31 boundary here is measured from top, but mlx5 picks its epoch
+> from the window bottom. mlx5e_ipsec_update_esn_state() computes esn_msb
+> from xfrm_replay_seqhi(x, htonl(seq_bottom)). It flips overlap based on
+> seq_bottom versus 2^31:
+> 
+> 	if (unlikely(overlap && seq_bottom < MLX5E_IPSEC_ESN_SCOPE_MID)) {
+> 		sa_entry->esn_state.overlap = 0;
+> 		return true;
+> 	} else if (unlikely(!overlap &&
+> 			    (seq_bottom >= MLX5E_IPSEC_ESN_SCOPE_MID))) {
 
-On 25/11/2026 10:10, Shay Drori wrote:
-> 
-> 
-> On 17/11/2026 5:11, Changyul Lee wrote:
->> External email: Use caution opening links or attachments
->>
->>
->> mlx5_sf_dev_table_create() queues work that probes the SFs which are
->> already active, and then arms the vhca state events. If arming fails,
->> the arm_err path stops and flushes that work and frees the table, but
->> the SF devices that the work already added stay on the auxiliary bus
->> and in table->devices. dev->priv.sf_dev_table is set to NULL, so
->> mlx5_sf_dev_table_destroy() returns early later and nothing removes
->> them, while they keep pointing at the parent mlx5_core_dev.
-> 
-> Hi, sorry for the late response...
-> 
-> once an SF is armed, the DPU can activate it and the event handler
-> probes it, so arm_err has needed this since SF aux devices were added.
-> Please re-spin with:
-> 
->  Â  Fixes: 90d010b8634b ("net/mlx5: SF, Add auxiliary device support")
-> 
-> and adjust the commit message accordingly. With that:
-> Reviewed-by: Shay Drory <shayd@nvidia.com>
-> 
-> P.S.: the race pointed by sashiko is pre-existing and should be handle
-> in different fix
-> 
-pw-bot: cr
+I don't know what the driver is doing here, but the patch fixes
+a real issue. So this should be handled as a followup.
 
+> 
+> That update is also deferred to a work item by
+> mlx5e_xfrm_advance_esn_state().
+> 
+> So there seem to be two windows where HW and SW disagree:
+> 
+> - Case 1: top is in [2^31 + 1, 2^31 + wsize - 2], or later while the
+>   overlap 0->1 work is still pending. The HW authenticates seq in
+>   [1, top - 2^31] with seq_hi H, but this branch accepts them as new
+>   under H + 1.
+> 
+> - Case 2: right after the low seq wraps to a small top, while the
+>   overlap 1->0 work is still pending. The HW still uses H for
+>   seq >= 2^31, but this branch accepts seq in [2^31, top + 2^31] as new
+>   under H + 1.
+> 
+> ESP sequence numbers are sent in cleartext, so an on-path attacker could
+> time a replay of a captured epoch H packet into one of these windows.
+> The packet passes the HW ICV check because it is genuine, and this
+> branch then lets it be delivered again.
+> 
+> After that the SW state is (H + 1, s). In the first case, the sender's
+> legitimate (H, 2^31 + k) packets then give diff < 2^31 and
+> diff >= wsize. They are dropped as behind, which would stall the SA for
+> roughly 2^31 packets.
+> 
+> The wrong seq_hi also reaches the driver through
+> xfrm_dev_state_advance_esn(). A later re-offload would carry it, which
+> is the failure the commit message describes.
+> 
+> Could the SW use the seq_hi the HW actually verified instead? Another
+> option is to never let an offloaded packet bump seq_hi based only on the
+> SW guess.
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
