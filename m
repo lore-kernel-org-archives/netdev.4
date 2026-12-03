@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324503;
-	b=T65yd59xmsFADpeqmwjrSs7TunKd5nozLKmE9KXn7wHDlaBaOSa56koPsZ/JsX8GQPOH
-	 nv7mA5pAgMyb9kid5BdHHDZgU90BR7gzkaaRELLFg4W2mAEGcUvuRVMM/cr6GnpBFYor2
-	 Fr4t1GXggs4i3etJBbuqTqTbs8sfSLBhnX5PWzpolBGwQUpnRlgxVSexMY3X8PH2q6asi
-	 Hc3YMTz+B7JuyS6JkkVTT6QlbEmF1RHsDBMZAlzA1vF1HsD0eD9VuCRMr62nly+oZSFzp
-	 RKNED+/QpyPqy0Mke9760eB0Ua7Gzqlxywwu5ZfXums3+SR8yRQgKaCyiEtltYV28iQ==
+	t=1796325061;
+	b=mtJDrNg+NoSppcl2z1gV0zmGHsTJU7L31gLysXN9i8oU57uE7cdNsvMGb+lB4KlCSLAk
+	 bmj7/BVnrRiltCTIZNkNGajcjop3L5M6jA4Zc+8Tumd89yXPGhmfV1Z7iB4XtxB2gGcE6
+	 2oX+KgVIuRslf7CVNa+sIrAOcezCpaMNHyHAlubxKmtE4xDNsGfhSrW2r4lqBDWWNKlC9
+	 Oyj56n7KZeLIOHe4FuTTF/ZoTL4rKLp1YODlGEUDlXKRPLjgd4qIDcK6WGz3u5Mf+C8eu
+	 cAjSYAcGKLb5uaMw2oEXRLxxAEsU3LQKMwg1pjJiu1PgaUVvs3NwWKyUivhnmohU5Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325061;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Wa3B5IQJSlkkYAUevHdP8HknCXCmxN5Fk/UrsYpJ42Q=;
-	b=AuFC+EMXJjdOz+j1Pa7qlqe3MMnP3+PwmPsFyiKRpIR/tisU+aSlLchs9+Xdv/MwaN8U
-	 XRP+Zb5e10zkv4/2p6u9YnMK6yVJ3vYSkBc1SdcZltfdH5AC3hSZj3OY8T8hCTmr030LM
-	 262Bb+bV6dlcte8wc3U3S+r+9uGrGb8wy1ToisskFrck1fTNcS1duR/mr470B/Ok+CGpG
-	 JbxYiVp6AcoA+qBumcf1hlSOOyDuYSeJrQ1RNLw7344qu6hpVsRUGdoTzH/XV5rdmOnhl
-	 Vdn7/L+uZFgYAT+6GFhzqep7HvuowknKAbl9VeeQCFW4bx4sOzlXuEeMm0YIMbWVQCA==
+	bh=5Fi8o/sViJo9u2mx8ebMOii5FCB1Nt69GA3vZALNt5I=;
+	b=ia1SM/xH5WeZKVCCWXVJDQpOUn0veNOeeeMooZJG4werXD0eKYOD+aHIYWvwxPuiCHZy
+	 5eWPc9sUGWu7X1y1l4ym2ws6KNBIZTqZrDfP+cNoEnRxejNlIRERAYdByuXXPzLf2UMbB
+	 E74SauATk7CTClmQ5k1/4nW5JMYxkZthalpdbh97+AU04oY4sefcIGarUtR/zTkQOhH/h
+	 g21kb60lYg35GitU9QP7MeoMDZdWlYHRmmPO+lcLXNeB/sk4ERqdfYPtrSiuBrO9BbF2h
+	 umpgFnmtIgEJchjXyBmn9lL8OZlxOGBXDjNAKBtiUtKiqalEefFBVzxkUavkgRGUi3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMpRa24M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ej/7ZKwm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6F2606A338;
-	Thu,  3 Dec 2026 19:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B4C60A2604;
+	Thu,  3 Dec 2026 19:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMpRa24M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0891F0092C;
-	Thu,  3 Dec 2026 19:01:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej/7ZKwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCD1A1F000C2;
+	Thu,  3 Dec 2026 19:10:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324503;
-	bh=Wa3B5IQJSlkkYAUevHdP8HknCXCmxN5Fk/UrsYpJ42Q=;
+	s=k20260515; t=1796325060;
+	bh=5Fi8o/sViJo9u2mx8ebMOii5FCB1Nt69GA3vZALNt5I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GMpRa24MvFiUN6G/00VWJWd2MBUCFwJE7RPmXpRf/4dF7U2OEg+on8K/MmphsdyYK
-	 hDWpjw0VIg220XkskInrgC/OaBwi6zXJGBnXDX5seSP6s+2TMW4lxB5dnrBkTFG8hk
-	 D1/pmdB7s8aBb4dKodS5lpp2yk8ZIl5roJ39k0icIlMSoSWcSVoJzF8Rr22cOZOLVz
-	 nxozTVtBLZaeLyPjEf1rH6QzgA0X+3ACq5x5HbhLgCRRMZDhu3NdyHott6a4fZYsR4
-	 sE3qnjpbPpbg4qdEzcXYdk2Du0hNoPsEi/Bu3i+cWzzgbO4KU2/YuDX8uwxAt4xYdP
-	 YT2rklJ3itihw==
-Subject:
- Re: [PATCH net-next v5 2/2] selftests: net: pmtu: Add IPv6 multipath tests
+	b=ej/7ZKwm8wwhjklGWY7qo0RD+VdXvzdaSlmJezv5Das+1JrvP3GPJjHXP0U+DV5Oi
+	 vk3BMvN/Xlz9J/Elklkw+b4Ru4SN/KaOHntHVfyJfZLZ81pUl+IwVPW4xBvR8H/x8F
+	 J98N9FeLiWwk8Rd+7gYs6YHyJfyodxeRs/Xq7N1ybZBlyP9cQ/mNZTqzEf7Xs4cHU2
+	 6Ic4yM0In+kGdJkAfpOIQMKIP7qF+FjGu/GupVk8wF06GLSRxANHZc6d6Hj2bLqM7K
+	 gSS/uaH4ILUinwTaVC/cYxHoPv+Z+WrMEaImauRo65eprWORmF9WDkV6tS/KxZM7mf
+	 WnZ0ayaDa50ew==
+Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting SEQPACKET
+ readable
 From: netdev-bot+sashiko@kernel.org
-To: deliran@verdict.gg
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:01:42 +0000
-Message-ID: <179632450234.3146.6973852608752869161@kernel.org>
-In-Reply-To: <20261202182545.19656-3-deliran@verdict.gg>
-References: <20261202182545.19656-3-deliran@verdict.gg>
+To: bugs@stellman-greene.com
+Cc: stefanha@redhat.com, sgarzare@redhat.com, bobbyeshleman@meta.com,
+ mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ xuanzhuo@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 19:10:59 +0000
+Message-ID: <179632505944.3146.4004115120950433578@kernel.org>
+In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
+References: <20261202181307.73934-1-bugs@stellman-greene.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,172 +78,84 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] ipv6: early return in __ip6_rt_update_pmtu() skips multipath
-  nexthops
-- [Low] In tools/testing/selftests/net/pmtu.sh, setup_multipath() now
-  writes `net.ipv4.ping_group_range="0 2147483647"` in ns_a for every…
+- [Medium] The patch changes when poll() reports a SEQPACKET socket
+  readable, but it does not change when sleeping pollers are woken.
 
 --
 
-selftests: net: pmtu: Add IPv6 multipath tests
+vsock/virtio: wait for EOM before reporting SEQPACKET readable
 
-This commit extends the IPv4 multipath PMTU selftests in pmtu.sh to IPv6.
-It adds pmtu_ipv6_mp_exceptions and pmtu_ipv6_mp_asym_exceptions, and the
-asymmetric test uses IPv6 flow labels to send one ping through each
-router. It also enables ICMP datagram sockets for ping in ns_a, so that
-rawv6_err() does not process the same Packet Too Big twice.
+For SEQPACKET sockets, this patch changes virtio_transport_notify_poll_in()
+to use the completed-message count (msg_count) instead of comparing queued
+bytes with the SO_RCVLOWAT target. As a result, poll() and epoll no longer
+report a socket readable when only part of a message has arrived.
 
-> diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
-> index a5d602a453c9b..9403e87ee608f 100755
-> --- a/tools/testing/selftests/net/pmtu.sh
-> +++ b/tools/testing/selftests/net/pmtu.sh
-
-[ ... ]
-
-> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
-
-[ ... ]
-
->  setup_multipath() {
-> +	family="$1"
-> +
-
-[ ... ]
-
->  	# Set up routers with routes to dummies
-> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
-> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
-> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
-> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
-> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
-> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
-> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
-> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
-> +
-> +	# Let ping use ICMPv6 datagram sockets to avoid handling a PTB twice.
-> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
-> +}
-> +
-> +setup_multipath4() {
-> +	setup_multipath 4
-> +}
-
-[Severity: Low]
-Is it intended that this sysctl runs for both families? The comment above
-it only mentions ICMPv6.
-
-net.ipv4.ping_group_range is the only range that net/ipv4/ping.c checks,
-for both AF_INET and AF_INET6 ping sockets. setup_multipath4() also goes
-through setup_multipath(). That means pmtu_ipv4_mp_exceptions and
-pmtu_ipv4_mp_asym_exceptions now use ICMP datagram sockets as well.
-
-Before this patch, the netns default range of "1 0" denied datagram
-sockets, so ping fell back to SOCK_RAW. IPv4 Fragmentation Needed handling
-now goes through ping_err() instead of raw_err(). Both call
-ipv4_sk_update_pmtu(), so IPv4 coverage should stay about the same.
-
-The commit message describes the change as IPv6 only:
-
-  Use ICMP datagram sockets for ping. With a raw socket, rawv6_err() can
-  process the same Packet Too Big a second time.
-
-Could the sysctl be set only when family is 6? Alternatively, the comment
-and commit message could say that the IPv4 multipath tests also move from
-raw to datagram ping sockets.
-
-[ ... ]
-
-> @@ -2456,29 +2572,48 @@ test_pmtu_ipv4_mp_asym_exceptions() {
->  	mtu "${ns_r2}" veth_R2-B 1300
->  	mtu "${ns_b}"  veth_B-R2 1300
->  
-> -	flow_r1="$(mp_flow_via ${host4_b_addr} veth_A-R1)" || {
-> +	flow_r1="$(mp_flow_via ${family} ${dst} veth_A-R1)" || {
->  		err "  no flow through veth_A-R1 found"; return 1; }
-> -	flow_r2="$(mp_flow_via ${host4_b_addr} veth_A-R2)" || {
-> +	flow_r2="$(mp_flow_via ${family} ${dst} veth_A-R2)" || {
->  		err "  no flow through veth_A-R2 found"; return 1; }
-> +	if [ ${family} -eq 4 ]; then
-> +		ping_r1="${ping} -I ${flow_r1}"
-> +		ping_r2="${ping} -I ${flow_r2}"
-> +	else
-> +		ping_r1="${ping} -I ${host6_a_addr} -F ${flow_r1}"
-> +		ping_r2="${ping} -I ${host6_a_addr} -F ${flow_r2}"
-> +	fi
->  
-> -	# A Fragmentation Needed from R1 is cached on the path via R1, not on
-> -	# the path via R2, whose link can't carry 1400
-> -	run_cmd ${ns_a} ping -I ${flow_r1} -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
-> +	# The error from R1 is cached on the path via R1, not on the path via
-> +	# R2, whose link can't carry 1400
-> +	run_cmd ${ns_a} ${ping_r1} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
->  
-> -	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
-> -	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
-> +	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
-> +	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
->  	check_pmtu_value "1400" "${pmtu_a_R1}" "exceeding MTU via R1 (veth_A-R1)" || return 1
->  	check_pmtu_value "" "${pmtu_a_R2}" "exceeding MTU via R1 (veth_A-R2)" || return 1
->  
->  	# The lower MTU behind R2 lowers the PMTU of both paths
-> -	run_cmd ${ns_a} ping -I ${flow_r2} -q -M want -i 0.1 -c 1 -s 1280 "${host4_b_addr}"
-> +	run_cmd ${ns_a} ${ping_r2} -q -M want -i 0.1 -c 1 -s 1280 "${dst}"
->  
-> -	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
-> -	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
-> +	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
-> +	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
->  	check_pmtu_value "1300" "${pmtu_a_R1}" "exceeding MTU via R2 (veth_A-R1)" || return 1
->  	check_pmtu_value "1300" "${pmtu_a_R2}" "exceeding MTU via R2 (veth_A-R2)" || return 1
->  }
->  
-> +test_pmtu_ipv4_mp_asym_exceptions() {
-> +	test_pmtu_ipvX_mp_asym_exceptions 4
-> +}
-> +
-> +test_pmtu_ipv6_mp_asym_exceptions() {
-> +	test_pmtu_ipvX_mp_asym_exceptions 6
-> +}
-> +
-> +test_pmtu_ipv6_mp_exceptions() {
-> +	test_pmtu_ipvX_mp_exceptions 6
-> +}
-> +
->  usage() {
->  	echo
->  	echo "$0 [OPTIONS] [TEST]..."
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df49..d659986bb48b0 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
 
 [Severity: Medium]
-This checks that the error from R1 lands on the path via R1. Does the
-test ever reach the case where the PTB lookup picks the other nexthop?
+This changes when poll() reports a SEQPACKET socket readable. Should the
+wakeup side change as well?
 
-For ICMPv6 datagram ping, icmpv6_err() calls ip6_update_pmtu() with oif
-set to skb->dev->ifindex. R1 routes host6_a_addr back over the A-R1
-link, so the Packet Too Big arrives on veth_A-R1 and ip6_route_output()
-resolves to the R1 nexthop. The second ping works the same way for R2.
+For virtio, vhost and loopback, the RX wakeup comes from
+virtio_transport_recv_connected() calling vsock_data_ready(). That happens
+after virtio_transport_recv_enqueue() has done msg_count++ for an EOM packet.
+vsock_data_ready() still uses the byte count and rcvlowat test:
 
-The preceding fix walks the nexthops with nexthop_for_each_fib6_nh() or
-the fib6_siblings list. However, __ip6_rt_update_pmtu() still returns
-early when mtu >= dst6_mtu(dst). That check uses only the single dst
-chosen by the lookup, and it runs before any other nexthop is visited.
+net/vmw_vsock/af_vsock.c:vsock_data_ready() {
+	...
+	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
+	    sock_flag(sk, SOCK_DONE))
+		sk->sk_data_ready(sk);
+}
 
-Suppose the lookup lands on the path via R2. Then dst6_mtu(dst) is 1350,
-or 1300 once an exception exists there. A PTB of 1400 from R1 takes the
-early return, and rt6_nh_update_pmtu() is never called for the R1
-nexthop. The R1 path keeps its link MTU of 2000, so flows on it keep
-sending packets that R1 drops.
+So msg_count can go from 0 to 1, which makes poll() readable under the new
+rule, without any wakeup being sent. A couple of ways this can happen:
 
-The lookup can land on another nexthop when the PTB comes back on a
-different interface than the one the packet left from. It can also land
-there through ip6_sk_update_pmtu() on unbound sockets and through the
-tunnel error handlers, which do the lookup with oif 0. The commit
-message describes this for rawv6_err().
+  - Userspace sets SO_RCVLOWAT to, say, 4096 on a SEQPACKET socket and
+    sleeps in poll(), select() or epoll_wait(). The peer then sends a
+    complete 100 byte message. poll() with a zero timeout now returns
+    EPOLLIN, but rx_bytes is 100, which is less than 4096. The sleeping
+    waiter is not woken until its timeout expires, more data arrives, or
+    the peer shuts down. Edge-triggered epoll never sees the transition.
 
-Should the early return in __ip6_rt_update_pmtu() be limited to routes
-without siblings? Or should it only apply per nexthop, after the
-multipath walk? Since these tests are meant to catch regressions of the
-fix, could they also cover a PTB whose lookup selects the lower MTU
-path?
+  - With the default rcvlowat of 1, a peer sends a zero-length OP_RW
+    packet with VIRTIO_VSOCK_SEQ_EOM into an empty queue. msg_count is
+    incremented and rx_bytes stays at 0, so poll() reports readable but
+    no wakeup is sent. Linux senders skip zero-length OP_RW packets in
+    virtio_transport_send_pkt_info(), so this needs a non-Linux or
+    modified peer.
+
+Before this patch, poll readiness and the wakeup used the same
+rx_bytes >= rcvlowat test, so they always agreed.
+
+The commit message says:
+
+  "SO_RCVLOWAT no longer affects SEQPACKET poll."
+
+Isn't that only true for a non-sleeping poll? A sleeping poller is still
+woken based on SO_RCVLOWAT.
+
+Would it make sense to make vsock_data_ready() SEQPACKET-aware too? For
+example, it could use the existing vsock_connectible_has_data() helper,
+which already returns seqpacket_has_data() for SOCK_SEQPACKET. Another
+option is to always wake for SEQPACKET once a message is complete.
+
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+>  
+>  	return 0;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202182545.19656-1-deliran%40verdict.gg
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202181307.73934-1-bugs%40stellman-greene.com
