@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264936;
-	b=fSoUVvIxWSnthpP9i8lNBlY6Bya0zyoAos1CVkIyPnuKmLB7FEovGW00kOpbzZ6nszM2
-	 ZJvjvd+U+nNEU1Y2dIZRNPodlwDIHq5Y4+4Oscx7Rtc8yzwY0y4c989rzNUnT9kAZu8VS
-	 p8j7GPkZLeqh2q08xu2F5O/gKRVDzBIKgirNSgEWBPxNlnuYN3kfB4Sn88+6/Tqt06ND9
-	 9+M2BaGtNEBeJ6ZtNQ4xomUwl91acrZhpBhjqifOPbNe4ovjNPc3aZdjsHh9qc5oXC4v8
-	 +lFIJoDP0HOXhE1qsNxP6ghgfHpOfSvMTq9tftB4+cnVR6bbW+9AlYvewufiweij6Jg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264936;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.193
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796265034;
+	b=RhSDu1j98GRYG9DAGO8rOksAeQ5dtSyt6QIjqDapcPvZx3vckJ2goo01nqOC3RAGC/Oz
+	 WM6Vm78x+KsUKIOJBZoXPZPTd5cudE6lEfREL3AzaxSbZyxf3C5+GYHJqsLFAfpFzfqA9
+	 LgzaDGQT2Ivx8RRa5SpXcQRx+HsYEMXbLApyeGbfRyHrAKfWlSqaZmq6tyN6rFK1peKzx
+	 psFOdY9CLCBkpdcajW5JDBkBBpVOB+TsYrOJSFrsCmgyWf6FFC4TLEVtVrDLqFTZuZsyV
+	 mWk1jzmZO83kMPOXBsNkpv+SQssAyKLx9DLtUCmLJ6qnSjI/NLGpuPiQ/dBPzuMDjLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-	b=Ay6prUOqehPSjggjTfikMOnRsOezGUjxMBTQ5Zi+62Hx0++gzam1hgNBMp1kGND1kwZR
-	 tA/2i09FZkRdobXa6QEIe9WXVYjjTJKrGSsX1wgJChpQf84O7XNbeo1D2XYqpkvJHMU/1
-	 VnxQB+z94ETu546wE45tNXimu72YsDiBJPul+impc3057+zG8U/HApiGNzD7yMGRwHRH8
-	 l7is+q+oDWYrtUt5wQoFYSnfrLYlfuIfzOeXLDNaqZ0C84I13NVBZlNdvXkpQt6d33Kj5
-	 rqSNZ+qchYYxIWmmvhEvXJCUr7jtxAKDkowKRrySQ28zarHEjZiDaKYWktAP0SaEcJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MhFOB79j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iLMmGjgJ4MiheTdShVOx2bOwieIlGi8y4ru/BtKfC7o=;
+	b=VIdsS35yw/b17OFA6QxtTTeEmAASmhga8FKh7zv0+JmcRLFiFP+i4sdNiBEAOCUEyS51
+	 ogbxfy3UUhZpGWWDwZ9ddM4I+bU3p1Vv6akKwZINSk3nUnH3kIbejQZvSWd5XjlzfYxZT
+	 41pwOwNtzdmwsSUeoGR7ny8Htf4NjFQvDg8RjbtogDxFbc/FmFmB/kQHEoFd91jCA3jCq
+	 i+9pf6otN5iKZsY1rh7b8ggbc9KIkIheuNCulrHHd+cti7g52onAxzbLuCuqcxrlR77yW
+	 QO5EQlvuSGzIoLjz7NlLARvbStMBeyGhTi9waTcLLZ+zTj2oH4e93Q3jwV53I38fALw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1KQksTY;
+	arc=none smtp.remote-ip=209.85.215.193
+Received: from mail-pg1-f193.google.com (mail-pg1-f193.google.com [209.85.215.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2968A606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2968A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430E9606A332
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 430E9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MhFOB79j
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so123803001fa.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 18:28:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796264934; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RvlqgwK2Jznh79aOmxbwXJhRhlL+gSuUQPIb0wwzdmD8AZ9CGy4vG/QTWOVd2DfJYK
-         XrYwmCbY9RmE4J4bTfZCa52cQwgihD2nmWQHOpLXsLIh1xFi23kKcY5yD4AqdJhS4nnL
-         qGv2TMzyB7N1lqhX2n2zfr899NcfoRhs3cc5wmR5JM18Rk9njeiZGScmgSdhcJSaqbDV
-         yEBkMJghd2Yn6neSf64MuLvLkz7z0ww/Em3OWjGrUHUsJhz4VaCD5WWk6YgFol5s0l+h
-         Mz71n89DEWceru1pneN4mWyND+vvzSHzEnDFXgoW1KFo1xQkKA9zTEHe0j2CKnDKDdIE
-         rmdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        fh=iQ/rVX2Ov70y+kNkmjkio/9h+JNyRvcEnlVHV3+8LZQ=;
-        b=Qrbt4Gbe2WfTdlzqSBefq2fVdq+rKRqiugYN+lO+iwjQhph7ofjWul8byDl+8c58m+
-         aAkaNC1JmI4LjY2Rk1sWKvLu6kqudvKp7fu4Yxbd2xURrIPh+vMdBg1sXri5ylJiKU35
-         GGqvdx7Q/MmNDyuXbbWRxDY6hfmAl1fCtfib20t/LlvLa6Yny7MbuDBMEUtsllUK8zNs
-         7fM4RgdL/oPwVOvXvzHKKaplkMPWeTBom28TxBAZPq/lG3mdj5G+LTrSfAfrG9SN7OOd
-         GU+z6ZgqVrDm/+R31X+0pTev6yWOJ/pVJjXuBj5CATHL/+Nb/lM1A2MoZPbhmtKTI815
-         lMyA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1KQksTY
+Received: by mail-pg1-f193.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so199111a12.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 18:30:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796264934; x=1796869734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        b=MhFOB79jr7+ghzmIG/rAgjo3y44MoPMNJQVnlSEkgLD6u3h1zCxF++ktPMcHR0U+9m
-         O7qhhSMLFJ4e9Nuz3Ebn15RdeDj+S8fVtVQEcNGr5xLx+btXuxXJ6W/mIYuHv2nt2gm8
-         HYeTJw3JaZYm/0oQ0+gYMj+vbi4iW8NGtTQX/A9ZxXz46E3yY3t0542/8oYxGTPNHlIu
-         DFeXSxSM1l6WUB/wXHNHZZRd22tg4xagrre+7N7xtEKHpak2Gua6haE3tDTQ5Q8e7i71
-         P0Pk3xot8ieqTvNsIpjANCUALYUoKeyIs7SAJufupDbSNyHeQlwWWImV3OjUCP9f8+pn
-         tQNA==
+        d=gmail.com; s=20260707; t=1796265033; x=1796869833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iLMmGjgJ4MiheTdShVOx2bOwieIlGi8y4ru/BtKfC7o=;
+        b=a1KQksTYBg7g8q/Fy2PAH5D+OvMSY7eq2i1NKXjs5umXnPmlNxc3iU8MJSjQl1S+lo
+         PpvjtCpEZ5BLcVouYNdRtYy19rcOVSywM261T0BnIzVBo10HSZvlFlX1vJtK7aJ9kt8L
+         cVerXxOBqzUJvD3YthB8XBnMmqH11clHkX7zlI7BR5OiM7oe/gh1hKL4wQG4RmFeO0N6
+         Cd+haQaFIbPtKu/7sQFIS3dLiOZiE6nJ/eyaTo73FHWjXmYld+JkUXrLuWM3vHFWWiYM
+         XQaHrg0HrH8DkQi5QLTo5uUJ0kk1C7kCjEhkzCRnFDh3yB4Hj2qrl1QqgTmd8DC6JsFG
+         +wYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264934; x=1796869734;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JS897tHbmdAjPpl99rc6ZGT+NM23HyEUaIfhBb6P8I4=;
-        b=nOTYIYlF/9lInNwo0UIcJsIWZWVjZCT0sdt3IzkBHxVVTYXx+2fTb4VBZMSfA+ioU5
-         GWBNJMNoldnew0ZjJnUhd1bbrAJbkmsp8YQ3vSfiSFyOdSrzPabfqM2eKkT8RG+6RNzw
-         Z9jknDl0R9qoLXgCsZ92ymdXCRpvNKctv7MsMqrXI6GQf95YSM9G96rdo6qHWZHCCPqx
-         xTzr49NoWLT9F9cy74rwlaBkdZe9Yaysd4qR//3wf35nJ+T4KhDJ1irvJc7Ya3H0cSbX
-         V/y1G+ZqGBdshn21DnA/KaqwGNVQoehZgmrzgTxb3bXscwcUTSyzRjp7/dw7MuzYxsdE
-         sZ+g==
-X-Gm-Message-State: APuU4Z8EUZhUVJu7iLCh2BE5Vw/1wTfzK6jpcKBinYdz0gcOR9bkwfN2
-	Xq59oqsfVoK4k/LV/rSnwNeXARjk9dwU9NGIxQXU8nsueWdiBfea/XGAEHcO6OZp24MAsa+duGc
-	lY/Ps8c1Vpk+xQ5CP7UnqDY3MMk7wgkItEyINLD6m
-X-Gm-Gg: AZFdTZdlQoroXFDbCYfFmFv6yzehE+ojMLeoPp0iYLH1+HiErSCPsZhr09/aESZo5p6
-	tFu+4d/79hpck1xQHDtg7O3MB8K2IPzOt8K4XhavtO3ymUWETFI11M9eSjXZ8nx/7al4FgYl4Hp
-	RtjoYwODaJKL4SOAtsGSA4xBpy3awSJ5y76xMZpasWDwHIjNZy5a43lo4OMTov7b+/A0FbSH+Ra
-	nUcY4a/VxZtz4Rf57aaJgVRI3iUfGUfDJNjLXPGC2MzQuM+MM1BTJX+ppGP9Gu+f/Vwn18jQKTl
-	frGg/tLbBFf/HMteNV07xPkvxGGJBni4WlvWgZWOovwm3xEPKZWw21wZabOKgdF81BmF2kuoeye
-	A4nM70YAxZ/B+HPAjhLbAGkbWxJC/mj4KmymfCdxzC06I3Yn6xKMcl4/idSUXvxKZ17HNK755bQ
-	rII87h/z9c57ZMB48U8p2RKFs+udkdxv03WieZUcy9j22kQKPFWywsoOi1fwm/IugR9/NZbMI8d
-	L0++1yznTiCyf2fwx5L1OhJfGoy+9zqxus=
-X-Received: by 2002:a05:6512:1320:b0:5c1:a8c0:620f with SMTP id
- 2adb3069b0e04-5c1bc817e34mr11762152e87.50.1796264933730; Wed, 02 Dec 2026
- 18:28:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796265033; x=1796869833;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iLMmGjgJ4MiheTdShVOx2bOwieIlGi8y4ru/BtKfC7o=;
+        b=RgIpTIerFbo+G9PqVfC6Cj0cMPoTi/QQaEmKRm23BGFTQ8rfAm4VBpOQRGjgBkdfZ2
+         xGyq2jo7Rj/wvXN9iL2Rp4sTkIwaosRcHhKcPyQttTEAgo0ooXKE3Q+cG5KKcHRnEBQs
+         XmluZwbsANiKtkiTVz/7dBB5nsrB38paH7xX94YI+Qu2715HIGez1Q8X2wEtAUNRxCbc
+         GORATpgD5gIvp3ZkbiQhdgixmGgIYRw98j/xSthUHzSquYXob7uyEVBF7ZxaSD6phBog
+         sp1cFJMiu7Y6ULp8ZQRJ+frFxzrJpRJ++M5QQnhkP4M4nxaH3580xeOo0LPBzgV7oEhA
+         zVBg==
+X-Forwarded-Encrypted: i=1; AL+hErH1rAcG97+AjNSLTz/TMlm084mamJwBOH7vWnalbD4VbQbCwDlX4i3m3S6uSiSYbSZnazsN2UA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vvyJPI4E1xia3evO3iz7V3Jnzv+ENgGyKC0321sONCV7PD3t5
+	QjCzPMxdFaP3uJD0CM83UrbKN2kHx5CgJsfvxuFXEADEMhS9Q7mSh4b0hhSOdtEeTUTFOg==
+X-Gm-Gg: AZFdTZev/iVbCCDGUvJqSGzOq3v2RuDRzfMJ+go5M4AFlaXGqpdD8qq96qRjKqeTCOn
+	V7ekuSSBLtHVBtLsFrvlAj7sVIEfGk2EK497QIzJ2T0eiKf9DXPNuorZGdxnlwwy5+DxvqRK5CR
+	XdF6I73X5+2ZPIoDJP75yZsKFSxjBmnfJbXDe2ZTXGdh6IreUhaWh2V2t4+TXU6VZmQk+o6Hhjg
+	RNxfIXnGKXpimdBYXtXQjXFIeairZUUmkQ2QlUTCdo/ga0YQ/X2WlrqwnzLq8tpxQ7QzqqFl+bp
+	cB87iIOyrJ2VMmIgBRpTg22dayC8hUyNhjLWMovy07Bn2Tj1lfzHMPMZlcyprQF7JA0sqwgOlaJ
+	0GEBpqoWa+7YyHd1YBcM24EnvnJoXpGoPYWdnFSZ8rqr2YpwtbN+SnIbNKH3eMkMYQbWnbU3k10
+	IZi9GJ1ciKhKxvFH1ui0BQlCx1tSzCZ+GkM/1HNRjMRWDlnP5nW70LMktxnVXvK0Yt+KnG1lZpm
+	sNrpQEfFlQwSd+awywPJC4OXxh4gGiYdC7rDz0kLUSuSL4uuhKEky9vtiqwgOG70hdIl7y24v6t
+	Sb4nmOeRjcuFaNczTzXsgrJy97HZDfGyC/d5GbMF/+toCgeJFL5zRKHyL5uAeujQr00crOhU1jF
+	gsxcfiywK3xLAHrraFs2sQp4eog7Z3CYw3tITolYWNIvrwUS6j5z5jxcAwwLVD4k=
+X-Received: by 2002:a17:90a:ec90:b0:3b5:438e:68f4 with SMTP id 98e67ed59e1d1-3b5cbb99a53mr502679a91.26.1796265033177;
+        Wed, 02 Dec 2026 18:30:33 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cded0e3cf3bsm11428953a12.7.2026.12.02.18.30.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:30:32 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: socketcan@hartkopp.net,
+	mkl@pengutronix.de
+Cc: linux-can@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next] can: gw: reject frame format changes in UID updates
+Date: Thu,  3 Dec 2026 02:30:18 +0000
+Message-ID: <20261203023019.109-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,228 +96,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-5-tianyi@cloudflare.com>
-In-Reply-To: <20261124175824.60470-5-tianyi@cloudflare.com>
-From: Willem de Bruijn <willemb@google.com>
-Date: Wed, 2 Dec 2026 21:28:16 -0500
-X-Gm-Features: Aa3M54pTGcjoDRnBxK5pzVEpxhqNj0CcV8hF-8iXQBkq8S2hD8eWoMN7iLO1NC0
-Message-ID: <CA+FuTSefrAdk7RRv+GAYaW6n3ZEohJhRDBY35pUK3S+3p0Dgjw@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 04/11] selftests: net: add flag to send a
- frame in xdp_helper
-To: Tianyi Gao <tianyi@cloudflare.com>
-Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, David Keogh <dkeogh@amazon.com>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	David Woodhouse <dwmw2@infradead.org>, Dragos Tatulea <dtatulea@nvidia.com>, 
-	Nimrod Oren <noren@nvidia.com>, Alasdair McWilliam <alasdair@mcwilliam.dev>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Magnus Karlsson <magnus.karlsson@intel.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Alexei Starovoitov <ast@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Breno Leitao <leitao@debian.org>, 
-	=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>, 
-	Danielle Ratson <danieller@nvidia.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	kernel-team@cloudflare.com, nh-open-source@amazon.com, 
-	Stephen Hemminger <stephen@networkplumber.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	"Remy D. Farley" <one-d-wide@protonmail.com>, Amery Hung <ameryhung@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andy Roulin <aroulin@nvidia.com>, 
-	Anil Kaushik <anilkaushikwireless@gmail.com>, Demos Ra <demosthenes.ra@gmail.com>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Hangbin Liu <hangbin.liu@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Joe Damato <joe@dama.to>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Li RongQing <lirongqing@baidu.com>, 
-	Louis Scalbert <louis.scalbert@6wind.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Martin Karsten <mkarsten@uwaterloo.ca>, 
-	Matt Bobrowski <mattbobrowski@google.com>, Michael Bommarito <michael.bommarito@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, Song Liu <song@kernel.org>, 
-	Thorsten Leemhuis <linux@leemhuis.info>, Wang Zhan <wang.zhan@smartx.com>, 
-	Yonghong Song <yonghong.song@linux.dev>, Zhou Qiuyue <n0ps1edzz@gmail.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jeff Layton <jlayton@kernel.org>, 
-	Tianyi Gao <tianyi.gao@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 12:59=E2=80=AFPM Tianyi Gao <tianyi@cloudflare.com>=
- wrote:
->
-> xdp_helper only binds an XDP socket and waits. Tests in selftests/net
-> have no way to send a frame through the AF_XDP TX path.
->
-> Add a -t option that takes one Ethernet frame in hex. With -t, the
-> helper also creates a TX ring, sends the frame and exits. It returns 1
-> if sendto() fails. Without -t, nothing changes.
->
-> The test passes the whole frame in hex, so xdp_helper does not need to
-> know about IP or UDP.
->
-> -t binds the socket in copy mode. Copy mode sends the frame within
-> sendto(), so the helper can exit right after it. In zerocopy mode,
-> sendto() only wakes up the driver, which may send the frame after the
-> helper has exited and closed the socket. Also, the extra headroom is
-> added when copy mode allocates an skb for the frame in xsk_build_skb().
->
-> send_frame() follows tools/testing/selftests/net/lib/xsk/xsk.c and
-> tools/testing/selftests/bpf/prog_tests/xdp_metadata.c. XDP_PGOFF_TX_RING
-> (0x80000000) does not fit in a 32-bit off_t. xsk.c also passes it to
-> mmap() without _FILE_OFFSET_BITS, so xdp_helper does not define it
-> either.
->
-> Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
-> ---
-> v3:
-> - Bind in copy mode with -t (Sashiko).
->
-> v2:
-> - Exit after sendto() and do not wait for the TX completion, as
->   xdp_metadata.c does.
-> - Drop the _FILE_OFFSET_BITS define, as xsk.c does.
-> ---
->  tools/testing/selftests/net/lib/xdp_helper.c | 83 ++++++++++++++++++--
->  1 file changed, 75 insertions(+), 8 deletions(-)
->
-> diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing=
-/selftests/net/lib/xdp_helper.c
-> index eb025a9f35b1..e17768816032 100644
-> --- a/tools/testing/selftests/net/lib/xdp_helper.c
-> +++ b/tools/testing/selftests/net/lib/xdp_helper.c
-> @@ -19,15 +19,65 @@
->
->  static void print_usage(const char *bin)
->  {
-> -       fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
-> -               "where:\n\t-z: force zerocopy mode", bin);
-> +       fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n=
-\n"
-> +               "where:\n\t-z: force zerocopy mode\n"
-> +               "\t-t: send one frame, given in hex, and exit\n", bin);
-> +}
-> +
-> +static int parse_frame(unsigned char *buf, const char *hex)
-> +{
-> +       size_t len =3D strlen(hex) / 2;
-> +       size_t i;
-> +
-> +       if (!len || len > 2048 || strlen(hex) % 2)
-> +               return -1;
-> +       for (i =3D 0; i < len; i++)
-> +               if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) !=3D 1)
-> +                       return -1;
-> +       return len;
-> +}
-> +
-> +static int send_frame(int sock_fd, __u32 len)
-> +{
-> +       struct xdp_mmap_offsets off;
-> +       socklen_t optlen =3D sizeof(off);
-> +       struct xdp_desc *desc;
-> +       size_t tx_sz;
-> +       int ret =3D 0;
-> +       char *tx;
-> +
-> +       if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)=
-) {
-> +               perror("getsockopt failed");
-> +               return 1;
-> +       }
-> +
-> +       tx_sz =3D off.tx.desc + NUM_DESC * sizeof(*desc);
-> +       tx =3D mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock=
-_fd,
-> +                 XDP_PGOFF_TX_RING);
-> +       if (tx =3D=3D MAP_FAILED) {
-> +               perror("TX ring mmap failed");
-> +               return 1;
-> +       }
-> +
-> +       desc =3D (struct xdp_desc *)(tx + off.tx.desc);
-> +       desc->addr =3D 0;
-> +       desc->len =3D len;
-> +       __atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_REL=
-EASE);
-> +
-> +       if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
-> +               perror("sendto failed");
-> +               ret =3D 1;
-> +       }
-> +
-> +       munmap(tx, tx_sz);
-> +       return ret;
->  }
->
->  /* this is a simple helper program that creates an XDP socket and does t=
-he
->   * minimum necessary to get bind() to succeed.
->   *
-> - * this test program is not intended to actually process packets, but co=
-uld be
-> - * extended in the future if that is actually needed.
-> + * without -t it does not process packets. with -t it sends one frame
-> + * through the TX ring and exits.
->   *
->   * it is used by queues.py to ensure the xsk netlinux attribute is set
->   * correctly.
-> @@ -37,13 +87,15 @@ int main(int argc, char **argv)
->         struct xdp_umem_reg umem_reg =3D { 0 };
->         struct sockaddr_xdp sxdp =3D { 0 };
->         int num_desc =3D NUM_DESC;
-> +       int frame_len =3D 0;
->         void *umem_area;
->         int retry =3D 0;
->         int ifindex;
->         int sock_fd;
->         int queue;
-> +       int i;
->
-> -       if (argc !=3D 3 && argc !=3D 4) {
-> +       if (argc < 3) {
->                 print_usage(argv[0]);
->                 return 1;
->         }
-> @@ -94,9 +146,21 @@ int main(int argc, char **argv)
->         sxdp.sxdp_queue_id =3D queue;
->         sxdp.sxdp_flags =3D 0;
->
-> -       if (argc > 3) {
-> -               if (!strcmp(argv[3], "-z")) {
-> -                       sxdp.sxdp_flags =3D XDP_ZEROCOPY;
-> +       for (i =3D 3; i < argc; i++) {
-> +               if (!strcmp(argv[i], "-z")) {
-> +                       sxdp.sxdp_flags |=3D XDP_ZEROCOPY;
-> +               } else if (!strcmp(argv[i], "-t") && i + 1 < argc) {
+An existing gateway job keeps its original flags when its modifications
+are replaced by a UID update. cgw_parse_attr() selects modification
+functions using the flags from the update request. Changing
+CGW_FLAGS_CAN_FD therefore installs CAN FD data operations on a
+Classical CAN job. A CAN FD data modification can then touch 64 data
+bytes on a frame that only carries 8.
 
-minor: if respinning, probably time to convert to getopt.
+Reject UID updates that change the CAN FD frame-format flag while leaving
+updates to the other flags as before.
 
-> +                       sxdp.sxdp_flags |=3D XDP_COPY;
-> +                       frame_len =3D parse_frame(umem_area, argv[++i]);
-> +                       if (frame_len < 0) {
-> +                               print_usage(argv[0]);
-> +                               return 1;
-> +                       }
-> +                       if (setsockopt(sock_fd, SOL_XDP, XDP_TX_RING, &nu=
-m_desc,
-> +                                      sizeof(num_desc))) {
-> +                               perror("setsockopt XDP_TX_RING failed");
-> +                               return 1;
-> +                       }
->                 } else {
->                         print_usage(argv[0]);
->                         return 1;
-> @@ -119,6 +183,9 @@ int main(int argc, char **argv)
->                 }
->         }
->
-> +       if (frame_len)
-> +               return send_frame(sock_fd, frame_len);
-> +
->         ksft_ready();
->         ksft_wait();
->
-> --
-> 2.56.0
->
->
+Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+ net/can/gw.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/net/can/gw.c b/net/can/gw.c
+index 8a5327d8a00e8..ff2542f388b66 100644
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -1122,8 +1122,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
+ 			if (old_cf->uid != mod->uid)
+ 				continue;
+ 
+-			/* interfaces & filters must be identical */
+-			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
++			/* interfaces, filters and frame format must be identical */
++			if (((gwj->flags ^ r->flags) & CGW_FLAGS_CAN_FD) ||
++			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+ 				err = -EINVAL;
+ 				goto out_free_cf;
+ 			}
+-- 
+2.50.1 (Apple Git-155)
+
