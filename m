@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285091;
-	b=DwzkOoTdu8fYBdq9iW7SBMvXB4qAYOnPR5l4ozb2HJXfOz4+IDM5eeFIZcyjYZzrPTSl
-	 RoLG5fJDEOt2J8jvmFvdv3XouegjPfCItCpWelIma3Chbsd6mR74Q+oty4gzwrnyzCTiL
-	 /Lf2+kjSiAeuGuG4XPonZ3/EKqstMCZLZV+A1h2OiV6uyA1WT/5mxk9JBmudn/MaDoehm
-	 haAvGnxI+I5/7vQbjP/K9EnyYCYdkrQG+4llFp6DvmpsnmwPYZgcCiACrDFL2cC0QmZts
-	 hPucBO7NdvvTZ6lfOEjaUoaJ+MEFsNW9MP/i4/ldOVPrRF4tKECqh57zp3qH69sQvew==
+	t=1796285119;
+	b=RekD694Gcfj0r8FcFqKminjdjWRXxv05cAcq4CJTAfphgay39WRWBcQ2h4aHyXS6TiDT
+	 rwF2O2yw961kn3iUJPekDyGrl5FyC46cH09q7oQrxl3faiAfqJsfMmaZ/+hlOfGJBLM6X
+	 WoxGCmNmr8jdpMGT7s+5D/3DDCd6O9ZSGgMNzrI+szKZm95LCosHn1CMaFJ6UEjE15Haw
+	 nrz8EHOiDoNJVln+nHHc0OirJx6i789F0VC7rFo3rMQISeLSv+rlQRdlKn5mCeQGaOIf5
+	 rHUNFvxVQscd7zvbTihdzRRscTMoSwAQGfFkp6SPDSXLUprWGX+tPrprHtyasH7cW9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285091;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4kRrPLzDrtj0oYgEz8oQGqDl2vmNwFZu+804102vfx8=;
-	b=lr4xbpA1oHaKxdb1WRWocyIl+yEwEvmcrerWnteEBTo2oExV6xXvehW4DVpzNQkDhLwV
-	 gSg7nGQtNqXVVhhJlyxPxGEF4+8yFInlDo9g+3HUutcGidFtCEuukXjdSOA2Hu+yG4FG0
-	 pffEbzn1KWaAqLEOOc49nYJXTsuv4tmwlCv+NKtcoQSY9JKZDunYYZ+g55QnA8Ngg/wEz
-	 lsgibVpKdWS3yekoe1TPvdZtDvthPrzG5cBMwwfZM1kHZyGoE/+QR1tj6EsGR+31uqM20
-	 Nc1Au8AcgEizSSo5aOqRChMyuU76MSsFZd5/9VZaiGG2fmNB1IGqprEFHns20eI1M3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285119;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=H8F4UDWUbPAfnePfnxq3Hkote/Obrl4KMDriQYTLuVU=;
+	b=gEygUcfVl3O6hfvPOQloz40U/PMI5D7Ifl3GDYKOD9HUdjYT8r1NZLigBz+wkXby4fOb
+	 L3iTvhL2M2ZE39lxJ7zSiv0ODyb/1IKlXkQDjksW8tfmZkTeBMZQEgBJXwOzFiKKf6PPm
+	 Dpwl1NbljSFP7K61WuKL+XyJl6QkunNHEI6YessgYj0L55be8q0VvaWZ3ndHTAvtTVjPU
+	 SLEPVm8EiXVl5tmZYeH3ql0oTG13UYuog1LAgitFnlydmz7/gUNQm/k9ALpRPTmHZnFMV
+	 hoCYo7DipJ4PDyVXnzaHQ+eAa+a5xGuCW3EW5A5BxIFs8y44XyNVtm4cpVlrbYIShgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=KFoymC31;
+	arc=none smtp.remote-ip=185.136.64.227
+Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE8D606A322;
-	Thu,  3 Dec 2026 08:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE8D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
-Received: from work.datenfreihafen.local (unknown [46.253.254.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: stefan@sostec.de)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id D0C78C0A19;
-	Thu,  3 Dec 2026 09:04:48 +0100 (CET)
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-To: alex.aring@gmail.com,
-	miquel.raynal@bootlin.com,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55851606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55851606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=KFoymC31
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261203080517e367ca4b7a000207ec
+        for <netdev@vger.kernel.org>;
+        Thu, 03 Dec 2026 09:05:17 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=H8F4UDWUbPAfnePfnxq3Hkote/Obrl4KMDriQYTLuVU=;
+ b=KFoymC31Xs9OMYLOLo3p/PI6jMO3FCuVN+YkzdRP8Nm6wBdmoc6993ukwimYCynMQEW6oX
+ Ebw5DnF8R3F6XgFbROBCBQ0TfQHsuZ4Gd54kz3z9piHIi+x2B1r/9nTJ6wX+hFaGgQuNvDfm
+ 5EnOC7fDm08ZQ1oi1sCcjDK3L7fF9K03+61lFaiSgCFFv+qLiO+ZPvosOH68kzZyFa/5TBYf
+ SLllRb5W+MDHS94JZr2hE7W6kRgPQeTp38FVkRz3QTu4CQptlYaHO5IxIsRQyrIn4BxokHtd
+ E2n7rgOwl26K45tLhWJiCwpEEhrg/CqbvekveIKekYsRft1OeqwnXU+w==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: netdev@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Hui Peng <benquike@gmail.com>
-Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
-	horms@kernel.org,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ieee802154: socket: fix shared skb BUG_ON and double header subtraction in dgram_ioctl()
-Date: Thu,  3 Dec 2026 09:04:42 +0100
-Message-ID: <179628507733.223960.6667299266274351065.b4-ty@datenfreihafen.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260919212855.3241205-1-benquike@gmail.com>
-References: <20260919212855.3241205-1-benquike@gmail.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Kevin Hao <haokexin@gmail.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Murali Karicheri <m-karicheri2@ti.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Mugunthan V N <mugunthanvnm@ti.com>,
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>
+Subject: [PATCH net-next 0/3] net: ethernet: ti: cpsw: Support cascaded switches
+Date: Thu,  3 Dec 2026 09:05:08 +0100
+Message-ID: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,36 +76,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-Hello Hui Peng.
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-On Sat, 19 Sep 2026 21:28:55 +0000, Hui Peng wrote:
-> In `dgram_ioctl()` (`SIOCINQ`), the queued skb at the head of
-> `sk->sk_receive_queue` has already had its MAC header stripped by
-> `ieee802154_subif_frame()` prior to `dgram_deliver()`, so `skb->len` is
-> already the exact payload length that `dgram_recvmsg()` will return to
-> userspace.
-> 
-> However, `dgram_ioctl()` computes `*karg = skb->len -
-> ieee802154_hdr_length(skb)`. Calling `ieee802154_hdr_length(skb)`
-> re-parses the payload bytes as an 802.15.4 MAC header and calls
-> `pskb_may_pull(skb, ...)` while holding `sk->sk_receive_queue.lock`.
-> When multiple `SOCK_DGRAM` sockets receive a cloned copy of the frame
-> (`skb_shared(skb)` is true) and the payload is non-linear,
-> `pskb_may_pull()` calls `pskb_expand_head()`, which triggers
-> `BUG_ON(skb_shared(skb))`. Even on unshared linear skbs, subtracting
-> `ieee802154_hdr_length(skb)` a second time underflows `*karg` to a
-> negative value when the payload is shorter than the bogus parsed header
-> length.
-> 
-> [...]
+A LAN9303 DSA switch connected to one CPSW port doesn't work: its
+tagging protocol encodes the source port in the VLAN tag, but the
+VLAN-aware ALE drops frames with VIDs it doesn't know even on a
+promiscuous interface, and the host port's untagged-egress handling
+strips the tag before DSA can decode it.
 
-Applied to wpan/wpan.git, thanks!
+Make promiscuous mode deliver all frames unmodified to the host in
+both cpsw drivers (patches 1 and 2) and keep the VLAN tag intact on a
+DSA conduit (patch 3), so VLAN-tagging DSA switches work behind CPSW.
 
-[1/1] ieee802154: socket: fix shared skb BUG_ON and double header subtraction in dgram_ioctl()
-      https://git.kernel.org/wpan/wpan/c/0c732cc420a8
+Tested on AM335x with a LAN9303 behind one CPSW port in dual-MAC mode.
 
-regards,
-Stefan Schmidt
+Alexander Sverdlin (3):
+  net: ethernet: ti: cpsw_new: bypass ALE in promiscuous mode
+  net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch
+    mode
+  net: ethernet: ti: cpsw: don't untag frames on DSA conduit
+
+ drivers/net/ethernet/ti/cpsw.c      | 16 ++++++++++++++++
+ drivers/net/ethernet/ti/cpsw_new.c  | 18 ++++++++++++------
+ drivers/net/ethernet/ti/cpsw_priv.c |  5 +++++
+ 3 files changed, 33 insertions(+), 6 deletions(-)
+
+-- 
+2.56.1
+
