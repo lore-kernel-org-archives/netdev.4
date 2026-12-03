@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259858;
-	b=dQck88yZJPTDvP6K9Rr3tcmjXE+ThvjjPINU0oC8XPO4FB78lfS7WPf/+iHF+1yQ54um
-	 RXS51K9wg5Q4XR784ouQlYtatcWFYR3HlcSGsgj+kOZRYDthgMUCZUf7FvA79nN2ejR8X
-	 MIynGZMs7v/s9mAMkfGT0EL5Ko8r4TjQJFWWeH6hog0zMAthvwS2B9ypUGk6EwTz3TJem
-	 V5zC5H2UCXc7KkdU198MXZ+fcLIYQw6OWWtJSm0HQENdBKLWB+Sv5rBwDZNAgpxSJNoiS
-	 FCgcaodyYPa216RWM8E/+3v6QZvOxQol7pNP0TgYZiLxgjHWUWDrP9JgJRCS5ixogeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259858;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CR6P+5+WfHz0ocD1aUAs0jDEc9anQ5HL09pMcgQ00/s=;
-	b=ZqCQDqBPu5W/4ZJ6Neievp2VJkXZ+0jmQHLCEeSG2HvfzoLB5L++bS7il699UfDW/ltc
-	 q/4q5Ov/rlMYK77k3iIbRmI33G3bRvFgkP/z6kOn4CLCSFdaYkfcVGkD1l2DvvMHPQzZj
-	 eTrf6mFAW3B89IdZlUveWSsdmNJZOtYndLpQeDbsqE00JfL4CugrMVWPK30dAnQ3jCJuQ
-	 I0JDb+5n2Req+1I0/MimTmWoqfwkc5qIjKtPXfXsuqdpeBsMUdtTLC/ABMZwILKtnePv9
-	 9e7Im0cTGr1x+3GQt2KtFsALzrg+LI5Elje/7gcM6sQ0GWZX0zM16WXMFnsRkU0kn3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crXMAsNP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796260176;
+	b=acp3jgPF+gOCJ0D66it/e6G1/cLC9NYJjbBFoR3J84+ePUjxKGChgxAWqUYSlE9mnqDf
+	 dv6ZJTM02KQ8hX4Yr3A6f8Lh4wYZkGOzxorXzom1LP5SmOK9FfOBDBQGQ3yHvXjhG+9Hc
+	 zhkZLrMkuzRRx1qO/mr2eCgwozfxy0ANzWZ5+3po1Us5ElUOOtGU76kvJq8FPd/1/D2af
+	 /2FTlG6VRc6YwGMnXJl8toVVRl57e/m+Wm5r+SUnXBZ3DH0ItyCuCOQQ1UIRPhGJUc+Wl
+	 OZrMvgFyidPeB7YbTWAuahV+eCIHFywrKhHS8ctIx3uRU6f74wJDZxvyVLyUBRl6ZZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796260176;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=;
+	b=5imxt4BuB3bwhXkuuXibanx8BoeUknT26J8NXj2jfUQt/uDUGm6JMlASMUro6JEeKFj3
+	 0WLX8B515VLI92Xc5CI3xvnF852gAdIRuz4xLj/WFQk0xOL89WHjF5NRpFVxVOHzYoYq/
+	 h/r6pkaQuH7K+d3El6jpuEekzf8s1ZFDsD0V+fPgCti3hCG0+lUkX4numVFdEEvc/88kF
+	 PhC3rCU1LWZn0uF1T3s6B10P4TzgDc52oAPrE3C4l3jh/2MknK+iqcg4POC7TV/DmY2AU
+	 pufD0BLtodGCvXVHtTWXACmSbHFb3GvpeMPJ/+6UP83EDcKsI3PsAQ38Yxu6MrupGSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=asgari.net;
+	spf=pass smtp.mailfrom=asgari.net;
+	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=JcdbxdbZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7AA606A688;
-	Thu,  3 Dec 2026 01:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6985606A322;
+	Thu,  3 Dec 2026 01:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6985606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crXMAsNP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D0A1F000C1;
-	Thu,  3 Dec 2026 01:04:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796259857;
-	bh=CR6P+5+WfHz0ocD1aUAs0jDEc9anQ5HL09pMcgQ00/s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=crXMAsNPVVOINZV6RE7JNZ2yoanJrpfE+2+E4aiunPwTJ2SNFrUemYTY6Q316w6Md
-	 1jnF3dqiWvAHpbasANgk12FWEnY+LdnBeSH9XgEbYAwlFilf+lstaAWgRYJVfBeVA5
-	 89aMbWvgLV3fvhpY2P1x/PUzIEa+cogBoLr3dLa2qhiZy+nN+jFxZ2h39DaF3ouBBQ
-	 g4ExZLNNaDkF4EU5xaIzccragTtQpiRIwA/TTPIFeKYNIrCT/BMtCrMkLI4U2RnEz0
-	 fSUhHAzusyDk+Cdv9VbzRSLD/3b1QJ8FeRrbux2PG3Hb0cd59+UZO9umnugVbnp2KY
-	 DDyyX33GtvfMg==
-Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP or
- XSK settings
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 01:04:15 +0000
-Message-ID: <179625985576.3146.4302216571406577976@kernel.org>
-In-Reply-To: <20261202002317.3140591-7-antonio@mandelbit.com>
-References: <20261202002317.3140591-7-antonio@mandelbit.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=JcdbxdbZ
+ARC-Seal: i=1; a=rsa-sha256; t=1796260101; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=Wk+1DFh4vwZq5pu3k+lg+9KoWJQls1NYn8mH8H75P842H2THLeg3yKlCSZWQAxCNDuHHoodDxB2kUYGjJS1rUL22virX90McSH34aYBcVUcoGVvr+loDpuTgdps4gFXkpjgmqh0ocJ8L0asLcuGpsntPQ2L1eU2b3J3bY4FBrCM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796260101; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; 
+	b=Y1ABSj53Qhwo+SGT9Xp3/kntbAe3nkO8600lB8Qz+i1B22wTV0Zs3PTL25BQo7XFobcwSB7qe1dx2zJtdT9TAneR2DDkqC8bQMKal2fgAAsAjnI7zCuv5P80xK4Wa6PBi8any2cEMGSE8+k1BXBkod8qxXeHxNdFP7/wceBXDf8=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=JcdbxdbZD41WQUrCUTrSLKenrfDUEHkrasV0u6p7uhnOrct8SPkwHNS4vlHihoWwetyP3p7t+2WMAK6sYPC/onAIx1z84Do7TGZDQYYc1fqt+NN2+LznxVgrevrxD85XrhF6tONR+nurjP3yzzOtPQmprvC2QrrxjbJDabuNf/Q=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796260099785260.68242869912706; Thu, 3 Dec 2026 02:08:19 +0100 (CET)
+Date: Thu, 03 Dec 2026 02:08:19 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "Florian Westphal" <fw@strlen.de>
+Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
+	"linux-mm" <linux-mm@kvack.org>,
+	"Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Phil Sutter" <phil@nwl.cc>, "Shuah Khan" <shuah@kernel.org>,
+	"Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
+	"netdev" <netdev@vger.kernel.org>,
+	"linux-kselftest" <linux-kselftest@vger.kernel.org>
+Message-ID: <1a23971f6b0.1bb54762693766.1734365631840356032@asgari.net>
+In-Reply-To: <avuHxb9In-dIYj_G@strlen.de>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-6-b9cc30819997@asgari.net> <avuHxb9In-dIYj_G@strlen.de>
+Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb
+ bytes per queue
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,264 +82,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Hi Florian,
 
-Critical: 0 · High: 3 · Medium: 1 · Low: 1
+Thanks for the review, and sorry for the slow reply.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> I think u32 is fine for those.
 
-- [High] The new guards in igb_xsk_pool_enable() and
-  igb_xsk_pool_disable() (drivers/net/ethernet/intel/igb/igb_xsk.c) use…
-- [High] igb_xdp_setup() makes its close/open decision from one read of
-  netif_device_present() under RTNL.
-- [High] The new "only update the software state" path for a detached
-  device in igb_xdp_setup() can lead to an out-of-bounds write in…
-- [Medium] igb_xdp() now calls pm_runtime_get_sync() first.
-- [Low] The new comment in igb_xdp() says that if resuming fails,
-  igb_xdp_setup() and igb_xsk_pool_setup() "find the device down".
+I used u64 because the byte allowance is derived from queue_maxlen, and
+the multiplication can exceed 4 GiB. I don't have a use case for more
+than that in one queue. I'd keep the packet limit as configured, compute
+the byte allowance in u64, and cap it at U32_MAX before storing it.
+Would that match what you had in mind?
 
---
+> I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong
+> preference/reason for a full splat here.
 
-igb: resume the device before changing XDP or XSK settings
+Agreed. I'll use DEBUG_NET_WARN_ON_ONCE(inst->mem_used) for the teardown
+check.
 
-This patch holds a runtime PM reference for the whole of igb_xdp(). That
-stops __igb_resume() from rebuilding the rings while XDP or XSK setup is
-running. It also skips or refuses XSK ring changes when the rings have no
-descriptors after a failed resume, makes igb_xdp_setup() update only the
-software state on a detached device, and checks the Rx buffer size only
-when a program is added or replaced.
+Thanks,
+Alireza
 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 11c136d7bea75..a6fa33cb4521a 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -2896,8 +2896,17 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
->  	bool running = netif_running(dev);
->  	bool need_reset;
->  
-> -	/* verify igb ring attributes are sufficient for XDP */
-> -	for (i = 0; i < adapter->num_rx_queues; i++) {
-> +	/* igb_close() doesn't close a detached device (after a failed resume,
-> +	 * or during PCI error recovery): only update the software state
-> +	 */
-> +	if (!netif_device_present(dev))
-> +		running = false;
 
-[Severity: High]
-Can this netif_device_present() check race with PCI error recovery? The
-PCI error handlers change the present bit outside RTNL:
 
-igb_io_error_detected() {
-	netif_device_detach(netdev);
-	...
-	rtnl_lock();
-	if (netif_running(netdev))
-		igb_down(adapter);
-	rtnl_unlock();
-	...
-}
 
-igb_io_resume() {
-	rtnl_lock();
-	...
-		if (igb_up(adapter)) {
-	...
-	rtnl_unlock();
+From: Florian Westphal <fw@strlen.de>
+To: <alireza@asgari.net>
+Cc: <netfilter-devel@vger.kernel.org>, <linux-mm@kvack.org>, "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linux-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayuso"<pablo@netfilter.org>, "Phil Sutter"<phil@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vladimir Davydov"<vdavydov.dev@gmail.com>, "Chris Down"<chris@chrisdown.name>, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.cn>, <cgroups@vger.kernel.org>, <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Date: Mon, 16 Nov 2026 23:46:29 +0100
+Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb bytes per queue
 
-	netif_device_attach(netdev);
-	...
-}
+ > Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org> wrote: 
+ > > --- a/net/netfilter/nfnetlink_queue.c 
+ > > +++ b/net/netfilter/nfnetlink_queue.c 
+ > > @@ -92,6 +92,8 @@ struct nfqnl_instance { 
+ > >      unsigned int    queue_total; 
+ > >      unsigned int    id_sequence;        /* 'sequence' of pkt ids */ 
+ > >      struct list_head queue_list;        /* packets in queue */ 
+ > > +    u64 mem_limit; 
+ > > +    u64 mem_used; 
+ >  
+ > I think u32 is fine for those.  Or do you see a use case for 2**32 mbyte 
+ > worth of queued packets? 
+ >  
+ > > +/* All release paths use the saved admission cost, including notification undo. */ 
+ > > +static void nfqnl_mem_uncharge(struct nfqnl_instance *queue, 
+ > > +                   struct nf_queue_entry *entry) 
+ > > +{ 
+ > > +    lockdep_assert_held(&queue->lock); 
+ > > +    queue->mem_used -= entry->truesize; 
+ > > +    entry->truesize = 0; 
+ > > +} 
+ > > + 
+ > >  static struct nfqnl_instance * 
+ > >  instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
+ > >  { 
+ > > @@ -152,6 +176,7 @@ instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
+ > >      inst->queue_num = queue_num; 
+ > >      inst->peer_portid = portid; 
+ > >      inst->queue_maxlen = NFQNL_QMAX_DEFAULT; 
+ > > +    inst->mem_limit = nfqnl_mem_limit(NFQNL_QMAX_DEFAULT); 
+ > >      inst->copy_range = NFQNL_MAX_COPY_RANGE; 
+ > >      inst->copy_mode = NFQNL_COPY_NONE; 
+ > >      spin_lock_init(&inst->lock); 
+ > > @@ -199,6 +224,7 @@ static void instance_destroy_work(struct work_struct *work) 
+ > >      rcu_read_lock(); 
+ > >      nfqnl_flush(inst, NULL, 0); 
+ > >      rcu_read_unlock(); 
+ > > +    WARN_ON_ONCE(inst->mem_used); 
+ >  
+ > I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong 
+ > preference/reason for a full splat here. 
+ > 
 
-igb_close() also reads the bit again on its own:
 
-int igb_close(struct net_device *netdev)
-{
-	if (netif_device_present(netdev) || netdev->dismantle)
-		return __igb_close(netdev, false);
-	return 0;
-}
-
-Suppose igb_xdp_setup() sees the device as present with need_reset true,
-and igb_io_error_detected() then detaches it. igb_close() returns 0
-without closing, and igb_xdp_setup() still calls igb_open() on an
-interface that is already open. Isn't that the double open the commit
-message says is fixed?
-
-The reverse case can happen too. An ndo_bpf caller waiting on RTNL while
-igb_io_resume() runs igb_up() can get the lock before
-netif_device_attach() runs. It then sees !present, sets running to false
-and only xchg()s ring->xdp_prog.
-
-If a program is removed this way while a zero-copy pool is bound, the
-ring stays in ZC mode and ring->xdp_prog becomes NULL:
-
-igb_clean_rx_irq_zc() {
-	...
-	/* xdp_prog cannot be NULL in the ZC path */
-	xdp_prog = READ_ONCE(rx_ring->xdp_prog);
-	...
-}
-
-Would igb_run_xdp_zc() then call bpf_prog_run_xdp() with a NULL prog
-from NAPI?
-
-[Severity: High]
-Can this software-only path leave the Rx rings with the wrong
-rx_buffer_info layout?
-
-With an XDP program attached and a zero-copy pool bound,
-igb_xsk_pool_enable()->igb_realloc_rx_buffer_info(rx_ring, true) sizes
-the array for ZC:
-
-	int size = pool_present ?
-		sizeof(*ring->rx_buffer_info_zc) * ring->count :
-		sizeof(*ring->rx_buffer_info) * ring->count;
-
-Then a PCI error hits. igb_io_error_detected() detaches the device and
-calls igb_down(), which keeps the ring resources. If the XDP program is
-removed before igb_io_resume(), this path only clears adapter->xdp_prog
-and ring->xdp_prog. Nothing calls igb_realloc_rx_buffer_info(ring, false).
-
-Later, igb_io_resume()->igb_up()->igb_configure()->igb_configure_rx()->
-igb_configure_rx_ring() finds no pool, because igb_xsk_pool() returns
-NULL once XDP is disabled:
-
-	else
-		memset(ring->rx_buffer_info, 0,
-		       sizeof(*ring->rx_buffer_info) * ring->count);
-
-Don't this memset() and the igb_alloc_rx_buffers() call that follows
-write struct igb_rx_buffer entries past the end of the 8-byte-per-entry
-ZC allocation?
-
-Before this patch, this case went through igb_open()->
-igb_setup_rx_resources(), which allocated a full-size igb_rx_buffer
-array.
-
-> +
-> +	/* verify igb ring attributes are sufficient for XDP, only when adding
-> +	 * or replacing a program: rings allocated by a resume don't know their
-> +	 * buffer size until they are configured
-> +	 */
-> +	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
->  		struct igb_ring *ring = adapter->rx_ring[i];
->  
->  		if (frame_size > igb_rx_bufsz(ring)) {
-
-[Severity: Medium]
-igb_xdp() now calls pm_runtime_get_sync() first. With that, can this
-check refuse a valid attach on a down interface?
-
-On a down, runtime suspended interface, __igb_resume()->
-igb_init_interrupt_scheme() allocates fresh rings. netif_running() is
-false, so igb_set_rx_buffer_len() never runs for them. Neither
-IGB_RING_FLAG_RX_3K_BUFFER nor IGB_RING_FLAG_RX_BUILD_SKB_ENABLED gets
-set, and igb_rx_bufsz() returns IGB_RXBUFFER_2048.
-
-At open, igb_set_rx_buffer_len() would have chosen 3K buffers:
-
-	if (adapter->max_frame_size > IGB_MAX_FRAME_BUILD_SKB ||
-	    IGB_2K_TOO_SMALL_WITH_PADDING ||
-	    rd32(E1000_RCTL) & E1000_RCTL_SBP)
-		set_ring_uses_large_buffer(rx_ring);
-
-So with PAGE_SIZE < 8192 and an MTU between 2023 and 3046, adding a
-program now fails with "The RX buffer size is too small for the frame
-size". Before this patch, runtime suspend had freed the rings and
-num_rx_queues was 0 at this point, so the attach succeeded.
-
-The new comment says rings allocated by a resume don't know their buffer
-size, yet the check is skipped only for removal. Should it also be
-skipped for rings that haven't been configured yet?
-
-> @@ -2943,16 +2952,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
->  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
->  {
->  	struct igb_adapter *adapter = netdev_priv(dev);
-> +	int err;
-> +
-> +	/* The rings only exist while the device is resumed, and resuming
-> +	 * rebuilds them without RTNL. If resuming fails, igb_xdp_setup() and
-> +	 * igb_xsk_pool_setup() find the device down.
-> +	 */
-> +	pm_runtime_get_sync(&adapter->pdev->dev);
-
-[Severity: Low]
-Is "find the device down" accurate here? When __igb_open() fails inside
-__igb_resume(), nothing clears __LINK_STATE_START, so netif_running() is
-still true. The device is only not attached, and its rings have no
-resources.
-
-The new checks depend on exactly that state: netif_running() &&
-!rx_ring[qid]->desc in igb_xsk_pool_enable(), and netif_device_present()
-in igb_xdp_setup().
-
-Could the comment say that the device is detached but still running?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> index b6234e349ef20..e70f8184debe6 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> @@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
->  	    qid >= netdev->real_num_tx_queues)
->  		return -EINVAL;
->  
-> +	/* After a failed resume the rings have no resources */
-> +	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-> +		return -ENODEV;
-> +
->  	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
->  	if (err)
->  		return err;
-> @@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
->  	rx_ring = adapter->rx_ring[qid];
->  	/* The stack can know more queues than the device has, e.g. while
->  	 * runtime suspended, which frees the rings: skip the rings it
-> -	 * doesn't have.
-> +	 * doesn't have, or that have no resources after a failed resume.
->  	 */
->  	if_running = netif_running(adapter->netdev) &&
->  		     igb_xdp_is_enabled(adapter) &&
-> -		     qid < adapter->num_rx_queues;
-> +		     qid < adapter->num_rx_queues && rx_ring->desc;
->  	if (if_running)
->  		igb_txrx_ring_disable(adapter, qid);
-
-[Severity: High]
-Does the rx_ring->desc check cover PCI error recovery?
-igb_io_error_detected() detaches the device and calls igb_down(), which
-disables every NAPI:
-
-	for (i = 0; i < adapter->num_q_vectors; i++) {
-		if (adapter->q_vector[i]) {
-			napi_disable(&adapter->q_vector[i]->napi);
-
-igb_down() doesn't free the descriptor rings, though, and netif_running()
-stays true.
-
-Now suppose a zero-copy AF_XDP socket is closed, or a new one is bound,
-while an XDP program is attached. if_running is true here in
-igb_xsk_pool_disable(), and the new !desc test in igb_xsk_pool_enable()
-passes as well. Both paths then reach igb_txrx_ring_disable():
-
-	/* Rx/Tx share the same napi context. */
-	napi_disable(&rx_ring->q_vector->napi);
-
-Won't this second napi_disable() spin forever in napi_disable_locked()
-with RTNL held? igb_io_resume() also takes rtnl_lock(), so recovery would
-hang as well.
-
-igb_xdp_setup() handles the detached case with netif_device_present().
-Would netif_device_present() or test_bit(__IGB_DOWN, &adapter->state) be
-a better gate here than rx_ring->desc?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202002317.3140591-1-antonio%40mandelbit.com
