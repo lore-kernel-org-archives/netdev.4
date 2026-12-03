@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265193;
-	b=aC9jaUOQpubmv/Y6xrawreVwQiq85W4BEDwYlXPgD6gjF2FbOc6csw3HIYf3z0VZMDLR
-	 yDw3h4pbBQThw9Wb7s5NWyZCT7VscggA4TQGlV1gBfcu9T7zTj0LSXRujl5K54gGrDe3/
-	 SL50LYg8D5EwRunnX0mnXZhwYiPo0obEYQKIHEJDrP1mIdyOBTLej0ehIfWBGUHFeW3kk
-	 sWzQTW7zKbAJCdLVKSxc/BaDJg9lWcgtLt9W0U7Vs8+FTBWrS7rHsCbXn236CCn2DN7G8
-	 PC+rKEOkg0uazbF3R/6Awwnz2Xt94qR+ZXSh9309Z++mo/FunDJyLTibda0Pen1Fe2A==
+	t=1796265204;
+	b=Pr8N09okjeWRKrwQStoVyW2Y4XNt0urHq6nBzIcCHQze9W4zaa+vOfH7c8+82nuRccCq
+	 uMLZN/+QogElGnCod1PqFwA9qK0w9oS03dDxQA6rjtIn2Vg0eiIpRQcTCVzrDE8vQSsSs
+	 JDbodIlZEV5omtiOe3+F8jMYV+hpIfWLMhK5JP2GyZI3vTiJp1/i5os2E02xeJSEzQliF
+	 tn+WW99exbMKb+uyHECg8s77/YTLDNC+qJ0i+3FHWVDrOVwhZ4kM7IRFtPxGRnfrqLu86
+	 k4+pXQw1WBYpXSRILeREM26EdEfwYMLbGQHCQz7hgcbCJBUf6MMCk7BIOdSH3M4CaPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265193;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=nNrO2SyTD9fyM/JCvZQSCztnME/mcufHvzErMK6pNk/4OgNxRVMvKmLlu1CqhWF+CK4I
-	 NWroB7Z2mPzwtfc2mZxtE2gvvf2LQJgdoyv+4IzSMrE4cCCMDH0wiUCz6PrtIolUKDZ+R
-	 TcORU1X9u0OkrLfxEaOxSGzBdmAmFWJCQxZ2Jeu3gcrW/pXZydipoUSVfdjLLGThkkR3f
-	 iI2rsQdZlMQVwU7yufMa0qG9s7ZjqP/8fJqfsmSSgI2Zjvou7mZPQ0MNKppiedF4cO+Nc
-	 oDe8MBO2laZD4RwJIM9DlFWffYmWK4YxZw5+AMxRa4cslRCANSMyJqZpGJcB3W+Rq2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265204;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=MTX1Ibs6+86eC+jPcFZQjBOfvxm0eG3BsB04vvjWy7Q=;
+	b=KXZJ821VcTv7pYEuoTWdXmKpj9Wccw/m+I7h2Bv0woS+8NiTWLiYtFGFy7fucsOOdBNq
+	 kddp8k+OK1TnuZRJVdop0eEU+yEYyHSVIO/yjY70Ffq+N0hsdaIgcv3/Ei5bfS4TZhIZ7
+	 3JduujVx11n94wsCfUVQIboyBcSB2pHXuY5QHVTg5l/FJtd4cx8xd7VfxFUhdWiLdhiAm
+	 MQ5rZ8o2aRUPuhFYZ7qgGcSF5TQ+UmJ4Nlo4tf/+mGN1w5mp+Q3bR+gfRmgA4NopRAFPi
+	 a8UgI2UZZTQQxeO7aJW0cv2rr5cQFmN2SYRVrG/p4d8/JD6cgUJw6KO5lITgj0Db4hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIDYvhct;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R6JxgDHu;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9CF606A334;
-	Thu,  3 Dec 2026 02:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AB2606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AB2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIDYvhct
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62421F000C1;
-	Thu,  3 Dec 2026 02:33:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796265193;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OIDYvhctf3aD/h1NTw465LVXm0epURH68RCaSARbhNA+d1Jy7dWjHp1UI7qcxXiUW
-	 MiiY6SA3u1/+CQBX8JzU+e0DnvzuhKmkj6umFAMI65kXg69Or+LZ88GWoTyZ31ew6R
-	 HYdxVQAMyGTbGq2HAXHCu5yH4pUAslTdK6icYr7rrr6T2U4hutTJUY2HXqUmI+derk
-	 CP5DS+rGNIYH5Wm4rV0+jxJmF2mt6iRsMaXOzoANVRhGUoNtSi2INaFvDOvU0RSM9a
-	 u5Dnxc3bLni2t4UIhpf1BcJjx9v521RjVMTlPQFTOgt2JBPcX4JbGnOnpf/UKdxJXR
-	 s+EVf0zBqLdGw==
-From: netdev-bot+sinfo@kernel.org
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: socketcan@hartkopp.net, mkl@pengutronix.de, linux-can@vger.kernel.org,
- netdev@vger.kernel.org
-Subject: 
- Re: [PATCH net-next] can: gw: reject frame format changes in UID updates
-Date: Thu, 03 Dec 2026 02:33:12 +0000
-Message-ID: <179626519230.3305.2687471770294019714@kernel.org>
-In-Reply-To: <20261203023019.109-1-dennylin0707@gmail.com>
-References: <20261203023019.109-1-dennylin0707@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R6JxgDHu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=MTX1Ibs6+86eC+jPcFZQjBOfvxm0eG3BsB04vvjWy7Q=; b=R
+	6JxgDHuS0ehULxn4rXZDYwK73+w2Uq82Xg/UDqg50gGgKgEJtdCnsOr1Ofk7yPHt
+	6trfqClqHLLkP3eG0Bd5xoIuFYPFl8g9DVbAE3K4AB/My9pj/UEN1zlpBQe9s0nr
+	GeeLUMWdiXhIMsjSGANHLU8XCVW/4vaqo0KZpEtvfw=
+Received: from fuwh1120$163.com ( [240e:604:311:b4ab:b272:dd3b:715f:f01b] )
+ by ajax-webmail-wmsvr-40-139 (Coremail) ; Thu, 3 Dec 2026 10:32:12 +0800
+ (CST)
+Date: Thu, 3 Dec 2026 10:32:12 +0800 (CST)
+From: fuwh1120  <fuwh1120@163.com>
+To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
+Cc: heiko@sntech.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+	david.wu@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe
+ failure
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <51b51d0f-ecc2-4364-b071-99d61f4ece97@bootlin.com>
+References: <20261201082932.3199297-1-fuwh1120@163.com>
+ <51b51d0f-ecc2-4364-b071-99d61f4ece97@bootlin.com>
+X-NTES-SC: AL_Qu2SBP6dukko5CKQY+kfmUwSj+s8WsO0vf4i245fO5B+jBHoyyYOQnpdJ1XQzsChMAyliTWLUCVXyMhfXLdoc4c1wXm3eta+emwBJ+DKaFDrsw==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,26 +72,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-ID: <492a128b.24c1.1a239bec10a.Coremail.fuwh1120@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:iygvCgD3n_6s1BBr5v16AA--.1985W
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7Qw-3msQ1Ky5yAAA3y
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Hi!
-
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
-
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+CkhpLAoKQXQgMjAyNi0xMi0wMyAwMjo1NjoyMiwgIk1heGltZSBDaGV2YWxsaWVyIiA8bWF4aW1l
+LmNoZXZhbGxpZXJAYm9vdGxpbi5jb20+IHdyb3RlOgo+Cj5UaGlzIHNob3VsZCBnbyB0byBuZXQt
+bmV4dCwgaXQncyBub3QgYSByZWdyZXNzaW9uIGFuZCBvbmx5IGhhcHBlbnMgaW4KPnRoZSBmYWls
+dXJlIHBhdGgsIGxpa2VseSBub3QgZWFzeSB0byBoaXQgaW4gcmVhbCBsaWZlLgo+Cj5QbGVhc2Ug
+cmVwb3N0LAo+CgpUaGFua3MgZm9yIHN1Z2dlc3Rpb24hIEkgd2lsbCByZXBvc3QgaXQu
