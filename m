@@ -1,132 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.191.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310655;
-	b=iim5/YFw8zW8VhzSUmPLYZJdIZZk7Quj1T6STg78lvlqEt61eFEp3jbw48L/ZC+4FGR0
-	 XNxAwzFYlRi5x4kqppEvwFHmDw4ofbxuhJGfhq2iAtaCaGOBV24dyBtnMWegLYSFwoj7Y
-	 latAY1Z+N1/pXpCu6rqBbw0R7LBiIPsoLpEVTHYa1nk0MbmCSbIgIMPIYVwr1Bjim8bzd
-	 1g1qpjq8QJI3b51ybtj8CnwHABzwKOxcTNpmRVFx39YbOLC+mLEq9Nl9ezgyCpUjBd5MR
-	 I1SEY85/saGz5gMbs1gmHwBgWnT0cpGeLaDGJi+lnvcMiBWJcINoZ82Bvt5zpY3w9gQ==
+	t=1796310719;
+	b=Zg8OybXBxyH7++FiuJEOz0fah8xQcVyOKbLhUwRCPJ/GquoUD3BQfYdefx1VvNM9XrkP
+	 UtE3MPNM426JNq0jIBvQLN6vt8bwpVdsnXZr6MYB9STMhJKOn//SdVA0oGNnl2UQJZ7x+
+	 rj3zxON4NSZm+0GpIBnUa39/vws/3Pi7EWGgFdxZFtgU0P7mpllqkc3RVb6DO7K+fS/bk
+	 udp5le0jth2TbletZjmsycBEd4E+XxK8UGvO8k/iKu3F5fKVIu7PkMGXC+h2KVJ0zJUOc
+	 LUHYYQ72pguDmkbgeBlExaTmKK6nHdiGRKHxdtoiiCkAscRAtOD1ADG0XXOR+KzDPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310655;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=;
-	b=SO6sOAAIu5Xy0vFjLCEocx8SxbYcjMkC+/IeLi58yNsrCwY31YRFDZbVrq2sApgRT/kx
-	 NvVhcthQtLwapVGujohMWpBw9uagWijIs9Gw9ODwamr2YCfuO8QDKnHQP3fQps93gC/RL
-	 uTDBk0NGGTOg102JQjlVpjwnad3L3YlnCDsQyhnFsON7MGT/Svz+WdC1jDmpQKc1zs/IY
-	 2EAhMS59F1OXK199RGSye5phjEuHu68Mnb4uPGDrPUzjlI7AL2JCIOnx7D5iS1d3FIzlW
-	 B7MD/uiNPOJ2DHU+8522RPsqNyqXqVvYLboQRnL0HjeauAc4LbvhCBTsWfkHDIoljog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310719;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=6ZZ4ncfz8oFLlZ97fClpttpaM5pDKwaYh+FMFsw/Qz0=;
+	b=mCY/VQF7GP+fCdWXg6I5hR0CSFlsflJENzTuuAjLCcrFWMxZ4Kppt/gRurg8lwE1QfIS
+	 UBrtnWe2NvA81ieVTP7FKjaXF/gIxpUJEJof7cvD+tL3dY/FdeJmHwAmcfTFznX9xam2l
+	 cS78tV9ec1lmy+rQ6jiOMFC9e+YN5xQIyA2Fp0CUAUgnlFIF4IAVJ+lMw0Sc3TYUUYn8q
+	 VIaWi6DppbG3mGKm/PNQhZ4ETuOR6am4SSSq17g1Igm2ZQwrzex+ThvfWC/tI/8XDwi1I
+	 KqgPcGHDqTHJ6rprJDXiO2Yp31KkOpAnDAU6D3TwxxcWfXYeSDBLbmLS7N16U8b5qVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Uv5XMxt7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Pete5n7O;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="X9cFr/mJ";
+	arc=none smtp.remote-ip=66.163.191.204
+Received: from sonic312-23.consmr.mail.ne1.yahoo.com (sonic312-23.consmr.mail.ne1.yahoo.com [66.163.191.204])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7740A606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7740A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECC3606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECC3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Uv5XMxt7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Pete5n7O
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5DC021380365
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:10:53 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:10:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796310653;
-	 x=1796314253; bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=; b=
-	Uv5XMxt7UrWYpV4IgVfmEoqBxraVG/Rrv2u3Lj+m92hgXp6mKkBwW6hU6D9jnkbv
-	UxeMM12iI89H2xjyjfkr9VCTPZOenfCj1rHUB4UYqk8qvlYZ4ohDcZbsw5xKN1Qd
-	d4FI4f5jvCtx1TG8UzWygW+VLLoxP+OWNGBUMWriaRYXBv5YhfS+/W6FdD3RBn98
-	mOn+FaKowmFbODKSAD5vYhS4QEUVhkKTE51me94gmRWijobDq0YAQLQ9ZT/4waBf
-	OJ6fzXvCXlyiOA6JY+fP34uuIJJuyi9GCnt8ttH4QRCa5si2jgfNmiqHA6obyEYZ
-	l7AWrIjc1joaRNn1jFv5tw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796310653; x=
-	1796314253; bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=; b=P
-	ete5n7OoC3zGG9BHdVgwGmiinjScMNCtw20s7ntYMd5y7kHHp8UbKQXR1BHgXKpC
-	U6nlhY+esSZs/yaQ/bv8Q78dPY00GMBh30QHh3RsZMjpiTPxH9lHekzdwubQdfnU
-	3xBr+yAHND3j9scmnqDEYqnMv1blLFEW0Xx7neBBopa0F88HsJHuZ6UENugyQ/6d
-	z7yqbwVYjJl1++lR5tNbNVKqwJsrjQerwQIw7ZzMhQeQwgojXdXAjv/XeyDQbI6O
-	qjYi9lbX32i/GMNcFD7Aj0eiBPpi+/4RxNxkB1bu8xbudlCoqQLyO48gDG+3KrWP
-	5pL/GMTOmD6aDjOCnmTzQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796310653; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:N0PjLa8XJLEuqEuaYHJ1aZJAuqWaBr3KuF7mHBMyFFFXTGN
-	QLXVBhQB1X8u4K7E49Po0R7fK1b551FQhH17xCD2NfAPRO57LeuhIYT4tvawb7jn
-	LYVxP5l30DNI74AYKX8X13QISWSTt+edTsfZ8zG5uChTWOZMX079lo2g+SG+ItQQ
-	u8FL4y2P9dbnbl9KU0+bftamFWFUThhQCz8zJqS3axiBvjXu7pzR8C4NYr+pqGia
-	t9XpVzApZV+JVQhqocux7Ter453qxk88UmLIlh6VRQI0vkV9mf40UIIZghP5DEGN
-	Z+zWNUtKmgiEgQpe54AawXq7sXoN9WTGI3CaPAQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:WCJVTqWwMuVk+AtBKUxnBbHpOD00NvQaeiAOCm1ZrXI=:TrjqiXzTlsAbn1hpDmYBSH1T03pgRjC1xX9DXbkm4Sw=;
-X-ME-Sender: <xms:fIYRa-9TKlR0xoY3mfCNVKyKsZgU5sH4n5yWC0nEYnhb9x6HqVtKlA>
-    <xme:fIYRa5hKUVtflwjSoe-_tl-cJ-oEeJ7P9trLOt90w7BKf_VW3XE5fKvEgWXhXIqX8
-    i1tbJUKGftMfVB-J6RxqK7Uc5KM09_YyTwgu9P3H7gjTP8Qubx9qkjS>
-X-ME-Proxy-Cause: dmFkZTGhSraDOWLGRY7XQZV310Arj3LKVWZqudiCn388WgHiTnjSvXcOVYrmIZDNRV8TXO
-    lkZAAxYfcLUL91P1SOSculnx8+IxzuMxUuefzU9/HpwEssF1UdD+HzhVA4y2GWwao6GE9B
-    5reiwb1IRkuzLmpWtp6dJuDbtUG/oG2/WWnXldpMLFS/e+JXwY6/Dyr5YJBb/g5ixM3YlV
-    ixHtEouJfJrElcWV4NsDmO5n9EbwV9o6S0VRvWD5qtUtsd2fuAiNQyk7srsGA/r+TMljyX
-    wHZj1EhLcZjSNt6aqHx/biqaCYQRA6xqANe+NRzfLKOQeLDlvGWSXAh8nqFpDs4nPRfEj+
-    tayOmmcc/PFtPpTSpstCr96ZbvyR5LS4yzrzr6TiMJfDE3gWw2116NK1s6+wm6xHj/hfAB
-    KEtwwfv5nD1mLbmkFM+jrz/op+Z65qu6LICbzhRhKGP9LCxJtqoJNuRAkFNIUeI3LRKYpR
-    8KrJ3cjqSoGm4ZcNvIE26hxCifqOZELji6KQUkdfS2b1PHjgWrx5d4cxEUhvatUwaCQ7y6
-    d3RdFblrxi4v4GcZBECvjKkgx+9+SIsWAP5jW0R5eul/sAVCssrODPnJTG0iKdxe7wmZWo
-    iRWw1IglaUV3+x5OJlpQFwO6rJUJp7zA+MJhzWSMOcMGYRAfQ6nAXx9c7HGQ
-X-ME-Proxy: <xmx:fIYRa8rpIENVNjtZ-rrs3HTldl2Ur_E24sgE97-ecaMvNFDuWwYkBQ>
-    <xmx:fIYRaw6Nvzvk7OPino03-OAwCaKHk-vyGVr6H9NNGv7u2bjU-MS5Lg>
-    <xmx:fIYRa6jmf62Cct141Gc6dlG7q4SySLZEE-txfaHToRFF6ajGA8PdPg>
-    <xmx:fIYRa274dBKGgh6vFQDgANfG58GG9l7d1w4hcztycbgioBlR6FmobA>
-    <xmx:fYYRa5o66xr7nISjwUhAK7YfDHQpKZOZPPQ0Ldj4GugFAH1QXt4ci6bJ>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id BCEDCB6006E; Thu,  3 Dec 2026 10:10:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Fernando Fernandez Mancera <fmancera@suse.de>,
- Mina Almasry <almasrymina@google.com>,
- David Laight <david.laight.linux@gmail.com>, netdev@vger.kernel.org
-Subject:
- Re: [PATCH net-next 2/4] net: skbuff: don't clone a stale frag_list member
-Date: Thu, 03 Dec 2026 15:07:40 +0000
-Message-ID: <179631046074.2.7607064146671420646@bacik.io>
-In-Reply-To: <179615213775.2.1422504045964811119@bacik.io>
-References:
- <20261113-b4-skb-segment-clone-fixes-v1-0-f777fb06f3e7@toxicpanda.com>
- <20261113-b4-skb-segment-clone-fixes-v1-2-f777fb06f3e7@toxicpanda.com>
- <e57353ef-9994-4ec4-b831-05a4fa41537c@redhat.com>
- <179615213775.2.1422504045964811119@bacik.io>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=X9cFr/mJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796310717; bh=6ZZ4ncfz8oFLlZ97fClpttpaM5pDKwaYh+FMFsw/Qz0=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=X9cFr/mJBxly/VQgCvP5Ye03uKZTRTKdthn6QAd5+oFJ7nSpANfX2U48gQBtfZg7sk7Mm3ozjKLAb6m4NiU09jrwFY/vZc1mkCs3d7kWFSuQ12TRd619xcbpwwB763MWePCr9f0HLuYLygAGX/7LFNj7CMc5743FoJR/UnwSOBXG1fkLkzjMlMdvBT8yMJEsFNWU7I6DEnX3sdCtD9GC2sj9NwCIWeb3slKvHO6RLa/VzImD/GPu/Z2bbEoW02LwBSTwaLY8dJIIoCCE8/OgheKTDdEj+Wansz77VaJrF0OGmy8ZnWkX4M+NfLFgMt+xhrprcY82NoJzoybxwIau1w==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796310717; bh=N6WOPqpyAAlpXH+HYG3dB+xvpjto/5JRYIcdzo4TTqd=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=qdIjgFmyyr2/MCU5XIf3mXoLGSbGyRXIZrupFru4SgCMl6SFnPQCehWGOR30g8mhvy8lFCKaa3DxlPSgV1fKoXNKORHf6EM9HY597ocuiNfqFSrE6JRD6Kc+K2b2DUvzeZGfkUfCWnMLOyN0D5hfuIvWz5uBFZeVO+GZVLayIXkq4OxnsKDjXditHZp2J5YYB7y/ClLUeoQMccuuREGxSyU+aZyV6cV5PeN9Y3I0HB/1nmzZn/Xu2LnN6NKlEsMQf1oe5fR/yyqU6R3jLgZmT9yEDO4vFUh+gSyyMLpD6j0MKMTDo2fVAxm5hk24wHYsmnqLV1dYJnCNvWKLVK6qhw==
+X-YMail-OSG: sflnYLYVM1kGybwuDsEC0ct.cyVD3RvWCSUtppYKjnOGCLRjSNbMfdQa3djwLyM
+ TbyJwrdbzDIxpZAgXVeS_3yUwOvRZLzPvifKZMfVkQkWeUqtQepr__bsb86j14sfJ4.jX4w48amo
+ Au2gjMA38fTotUxU7bQGoSN53a.JJ0rYIFc.SphtgJCuEWy_lAisppn0WAn6XVGKc6Ja4_YW08.C
+ lccg7fBOKrGpt7sMUbgq0e4a.aQ2ucGF4qDtYgQafIfXxLnMeJhLWQbQomQP2sMgqZwPPcGowYLp
+ pCKLmGtErXlY3_odfR3K8qihXN.dIZf2AfWfYNuxkpdzhXMGhusDE.kBtjPIiGZoxJH6f39PZipw
+ Wmhm86qnltMb09nUx_5c6sV0JDFEDb7I6r9zmg3bZ4ubkpl9ecAteKli7A2Y.HKkkQjlhdP6DQC_
+ AzJNfy1_zBiowPlOTPc5e308t0g9zruIezI1q4XeSmEBc_8aciEFGQjWcEbYbxPPvGmoJLLPJDr9
+ GVaWvkcWPys1ejdDjPttyGU5uNeZ3IHa.Wi0jGuuz44QFzqOM03iqnBZ1djYZYEKZ6fN82ti8jhd
+ TUaEPHN85mpD_TlYDPy5bDD6f.rrTfMhavVtfWJeYgo8pptDic5tc5a0Ig9XIG7TQfrqOUfOTPdj
+ ksqceOB7PL_ckSYX8RzpQOxYGi0YAkx336jLTgrZyfiIAQiu9eLtgUfCF81dCeq_T_3iv7RRWSE8
+ DVjOBLxTn_8yubCP8LhXIwySG2dqW0CS4.05TWNrMzIY8W1XvQOfdzZTKrmr29Uy7gmYj.0OsMfM
+ fXqdbDCze0rJ7y2uHnHW3.dQ0BH3gAK5px4JSetwHetMI3jKJNZH4lUqpo8Yu5RA3.lPIAs0HdGg
+ Egd6aecIUNsRBiQ5QJlhYQhni5csApfE9wCqnB6sL_lpgjb7oTFNg5vWWX78xdSzJ6_O9Gv7a1rz
+ muf9aB1jBAwBUOO7OntkWpF.w0szGOYdGkIBR0TUkmSjpVbNQ2eaHGl6CepsoYxm1T9xYgGSGT5P
+ F0_w27h9Bneqf2DaDoM2m0bjo3aQDljdYpjFUA.CdDKoOqIKew9w9DhdloJYqoSjLwuoZLQwL3Mc
+ oEQT2_RiC.gSMZvCfLHuHf.HMFQkuY_MY57Jx2HncBT2ML8uUxN1Pe7FMls1tbox8027pEtNfbmG
+ AUtlFfjaemZ_0d8V2hPnlEEdwCTA8uSsZdg6qDi8RMOF8njgWrpxbC4a_S88IAYiSVJDzlVak7gN
+ P5aQZj3olvWqDUDPpHyLBcK0IvuvH0Q2cMysyxMWbiATTwK.O6bQK_2ZcD4yMK7_mvmgTWjaZtvo
+ lyVvZOoCoiH.LhU7LmMApq2NNxCYkD_ubNp0cP2jdv.avgSos1yEVJE0PP1gr4htlFi5GZiRyMwx
+ Fg9YPI8M6nIwOdfGQ0kiZIfzymsGhI57Vlmr0ZAHkjdzywbX7SFKolVIQTkWdg8hdwvw87xSKHlM
+ GcPAFUQzCN45sSXouJK8REbRH5z4u05u70GzHi1pC84RiJLdMnmMCWrQkSAAN0T1c1tviY_v3MVC
+ Jaq_BR5Unda2VjHN4qbMjBGaEQuBOlHvuEPh9AwPs_JBNQD2Sc6DIc7EOxyeHiCTaRqbTCv1PkPj
+ Qma0PQKraQXJeoo2ZvUqr8z7oJWxl.dck8Nfvmt1sT.NYjTRgHqfLAlggL45MjaqFO59wxXsmBhC
+ eG1WiOtfK0Adw4EyfVdW9cH271aivOkilvQA74bV2SMi300lCf4PuoGCP2Xphwz6nDcFLvjhAVB5
+ in.WOlOzqNEyF.k1uxs3kqaettzWmKDsT4QlZWXkxFCjD1MuUbhlhW.RscuNSI86FkGYkIRSxjXi
+ h0kHe6Hwwu46m9OwF9mDnc_JDAXh8Mrn.4xybk4jGcpa7Rc6k3u00cxtOARZw7X811bIYfi4ngsz
+ i.RznwIsAuTHzV7JgK4OCTfm8nvrfZcT4Byc_TDezOgYk8whb5kLF7ivS11yvZLqKekMxHERPh5a
+ JYmdF0UKrcr4yMCyf9OJu8_WzyxznfNG6aJIyYQiqpC_.NVDxJ_gGDew2YMYKqUrDQ065EMnxNMU
+ DierDAzqJapqxzqib8NDfS6hSNBT_lyOQm8JhxnzAjzg2J3apIifbDO84ZkRphWo4gykwQIPXR6I
+ VuV1Q97exWFTCAOPB.PuIf36lh7.ucVVGKLv828VUyihN_m.uLrxaSx9ourAlETdbnG4mi91kZCD
+ XPwXRXPPH6PGC316fB679v1Xozy.O1B_lg8NAmK.HNi3ZDuvK1o7QXor6yGXwHUD51ZtjA_AChiu
+ ._oy_nwwr1YRqOdZmG49hueHeKOrUxDdgrVUddRcTJU9R
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: ebfadc0c-ddbc-4529-89cd-74882c643680
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ne1.yahoo.com with HTTP; Thu, 3 Dec 2026 15:11:57 +0000
+Received: by hermes--production-ir2-7c4859dc89-lptdq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 8d5d8403e32eae448ebf52629514cfa9;
+          Thu, 03 Dec 2026 15:11:52 +0000 (UTC)
+Message-ID: <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
+Date: Thu, 3 Dec 2026 16:11:49 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -136,13 +84,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+To: Linus Walleij <linusw@kernel.org>
+Cc: andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net,
+ edumazet@google.com, pabeni@redhat.com, linux@armlinux.org.uk,
+ luizluca@gmail.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com,
+ kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com,
+ contact@c127.dev, o.rempel@pengutronix.de
+References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com>
+ <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+ <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
+Content-Language: pl
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+In-Reply-To: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-I was wrong about this one, sorry.  GRO's members do start out on
-segment boundaries, but a later pull into the head, or a decap that
-grows gso_size, takes them off those boundaries.  Without SG the clone
-then starts in the wrong place, and the segment goes out with the wrong
-bytes under a good checksum.  So I'd like to keep this one, I'll put it
-back in v2 with its cases in patch 4.
 
-Thanks,
-Josef
+On 12/3/2026 3:24 PM, Linus Walleij wrote:
+> Hi Mieczyslaw,
+> 
+> On Thu, Dec 3, 2026 at 3:09 AM Mieczyslaw Nalewaj <namiltd@yahoo.com> wrote:
+> 
+>> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
+>> rtl8365mb driver. The chip belongs to a new "family D" that differs from
+>> the existing family C in its VLAN and L2 table layouts, speed/RGMII
+>> configuration, SerDes (SDS13) and untagged PCP handling.
+> Notice you now hit the netdev max patch series length of 15 patches,
+> the series began with 8.
+> 
+> The AI reviews have this effect. Also on me.
+> 
+> I don't know what can be done about it, maybe (sub)maintainers
+> can start merging patches from the front of the series when
+> they look correct, but they have many problems with the
+> AI patch flow in general now (also me, since I'm also a maintainer.)
+> 
+> Has it been discussed to make DSA it's own tree (like Wireless)
+> so Jakub don't have to take in everything? Or is that a bad idea?
+> Or nobody wants the job?
+> 
+> Yours,
+> Linus Walleij
+> 
+
+Hi Linus,
+
+Thanks for the heads-up! 
+
+I definitely don't plan on splitting this series any further. At this point, 
+I just want to get it across the finish line—I'm honestly exhausted from 
+fighting the review bots. That said, I do understand why this happens, as 
+their feedback is often valid and catches real issues.
+
+Best regards,
+
+Mieczyslaw
