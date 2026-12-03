@@ -1,86 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315199;
-	b=2U+7g7UknFH7+RfMjDHWPXX47XG6zSyOUHdaHJ85JqwSZTR1bv0/8w64HUBfzawBwCyn
-	 /xAcF/oZ0QV3yqVzl/tyUf9kaEoVBP2D/eYQzeeujgyLvvAMVvoA9NmbpF5SsYZjWfp11
-	 8LYuge6cCCeAQj5fjPp0d/PNpTng5PJWgp3NWw9cN7hc5wOGmpdZ4ZfijRiK9v/ZcT+Vc
-	 bRu/M2fr0JMkFfYzT6KRWAEmlrqKLpZFuxgjETBX84QU416sE4YBxJCVDlZO77mzGT38d
-	 CqfzdZGKVyr7GZ+YXaZpw6NVJQHHgzCj43iCPFet/yxQrNdP1Bmhht3uQ0wVY4hH49A==
+	t=1796315334;
+	b=sj5j1OKhPzun04AQAaqFve5w4sRh1iTrKEt3WyNtezfRSBBhezjTXBUHbFWZxcvcohUI
+	 Gzcs7F6TgG3dEHJ+/D0nL4a7VL2JYWcsU8VQ8yGWOjOs9ViWBiBR2WcS6ItwUfhMX7r68
+	 Jke++su2kk2ozVT1ph9xWKpvhRIjFyOb3fV1LiOKBk1Lik5a1jMzRXxWa6PF51597J9QG
+	 OWqjOa1XRUING+d5yRul9QQdC8hZZSfflDtAGH4GzhZReUFISszZU8qWdwbHsy+HQ3s5l
+	 ZFMW6HtEBM+b337WQSiu+E6wH07fqZiH/DeFAqeHzJsQKF9viU+G4e6ZWJ6zPcGUmcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315199;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=+V49upMGjRWy7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=;
-	b=UBiNE6I+k8kP/v3AdSrHveBZ8hmXi0B30xSUoJlVTkFTjHbNByKkajxU/g0WLFsYJJIP
-	 3n5JbH4sqm2uOO1XWmQaegHXoTONBqNU6jfea1Bttq0CA1rNMrO03fSYVboSjffz35E/u
-	 YSxmCGf0/WVj3O7AGW7RYqcRzGBGrQMZT1Q+38YRZnj7yST2KcgHdV+eKnz/m/ysxjJnS
-	 RYdrLDv73sRWf0udcRBimpMkAXiKDZC3WMo9p6fNEbTrjoEzUKHfIUWAut/+zgXKnl/SS
-	 S2FUKhmvOC9l4Sc579iGfMzhDVg6GLZ+6TONqQD8+1d17z42W+WfSpK6dYNrRdNw8Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NK5kGz0mTLWHxRH3A1HkFmPtXZ9/l8STCRe27DUse4g=;
+	b=P2uVEo9/0U607GQTh3kab3MgPt21vGTxDQ+js4Sblli86NRf6IzAp6vl0uz4AsO+BNOv
+	 gyJdfuoTkfUHNsvEXNZYjIjruQfGk4UkDDmUsQOFgu0s5Tg1yuNjMubnKRDvwoe+Sa09E
+	 9szE1TG4NubXgW881T3HAuVCsoy6ng3cQ2uBL8Wpyc9VPFnbj8GPBj1FCcaaQwUDdjEGR
+	 FGL+u6oaZGFRS4rTP+Sszev/aC8EZczG5mzI5ksJEIpb9I2OJUBRqu9f5U46kAf8uRaEG
+	 UaYngTsrHA6I/c22+Rj4wW8toejmTWDgiS96/xE6fOt6rZqmhScgPUL6S+wA/HiVwUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJPi8sMe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00021606A32C;
-	Thu,  3 Dec 2026 16:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00021606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E87606A322;
+	Thu,  3 Dec 2026 16:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nAmQx8ig
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B3FoXxo2954897;
-	Thu, 3 Dec 2026 08:26:10 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+V49upMGjRW
-	y7WXINhjdDpgdKxz6nxwYKpu3XH0f03o=; b=nAmQx8iga6K3Hv9Obmf/K9+ibGq
-	qf/mrJ31YSrS56jG1L9CqfkMvzXtDcpn/L8GRtF/Rb+o+SRpRGQBz9qKLd1uYjqh
-	mAnPVmWRm/WKsKIX/jj4RfC6Vez49HtYnWGu0PcfNekqsfuttpEUBAYWlVnbzc9C
-	dB+4VDzHmV91MB1KLP0HfwdqJ64qKBwzdLKSPfiXXIc4zRuqZvx0e/iAR81QHant
-	dgtmXOCQMHvOw2Wxrte4G7EsCP8oHbhhMPOWWTRwsRTuKmI7cRuMrkIcquKXUBqG
-	YAcvjm2PImW61akkM/1JhGCHsqxFGgtWUxNmJTk2jpkpmNnls71RSXWg8lQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jawr7vqfb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 03 Dec 2026 08:26:10 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
- 2026 16:25:56 +0000
-Date: Thu, 3 Dec 2026 08:25:56 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <jrmmhm.kernel@eldare.de>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>,
-        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
-	<mhal@rbox.co>,
-        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
- to read
-Message-ID: <axGYFHiXNu7+T7gR@devvm29614.prn0.facebook.com>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
- <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
- <179628461880.7.9850109758188110811.1829254461@eldare.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJPi8sMe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBF91F00896;
+	Thu,  3 Dec 2026 16:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796315333;
+	bh=NK5kGz0mTLWHxRH3A1HkFmPtXZ9/l8STCRe27DUse4g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WJPi8sMeDPiXfHVysc9IZqgo7bWTkJNU/em92hjd7o3sPZKxf4H79gQZs0eLshzfH
+	 OITXUW67/jnI5JKfsxJwJXzeJmfhb/J4fGp+GzRYJ7Q6H98sm+Zrrhq30fqU/k7hZr
+	 nRvnHxFO00S7mCsTf/OXH1vinwLJdVvlRrV5lFLtPoCtPX4vnTv70swTtjD2INFO4q
+	 JjGCkzP01QJM90jTxVMPucxWm8ldHJsncNLPKRMujcXI7l2t7bQCksTbn7vLYusySf
+	 rtNSEDY7D/Yaf4oFV0DGzjTAUQcIO3FnHY6QchxEfvLHGTkVorlD6XwIad3j3hUYeP
+	 q4akvpNGa/c9w==
+Date: Thu, 3 Dec 2026 10:28:51 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Russell King <linux@armlinux.org.uk>,
+	Linus Walleij <linusw@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net-next v7 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+Message-ID: <179631533038.3298179.5428639229760093522.robh@kernel.org>
+References: <20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com>
+ <20261203-b4-cs7542-ethernet-v7-1-5d9a6ff7bc96@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,53 +69,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179628461880.7.9850109758188110811.1829254461@eldare.de>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX2OT6KLEgDeIE
- /pPRT4muN7466kfs1KRCGkRfO7NzSEWP+iLXtwxkEo6DwnJnaL3nCjyD0D4ZBsOF34fkIESE0SU
- Cx94Q5trKU/kVhIf16wUdIa12sPQktM=
-X-Proofpoint-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
-X-Authority-Analysis: v=2.4 cv=Woy+otfv c=1 sm=1 tr=0 ts=6b119822 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=PuHwaXIBNscIcK2IwSsA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfX0sdKU5CqYcih
- vC5BUtIrld3ZNHGPZguSvghp2C+i5vjitZbnMJtoF5ZYf3cOaia9MgK3HSU0DtT8q9OaZorBIz0
- 0ruLneK5IEsHarh+8SEyJTVfMoTSnzRDajHrhJFMksNlixMA6NqC448W+jo1KKsxnm3qw1pV3wC
- gv5/r2+o0skKzZCXzoqt8E90uUWxHZ40Sw9CyaH24gbkfuAvrl7pd8vD8ZoMnVorSaPTojJFvOG
- /g/xhkRZzoSeToDgrJF57VzFKZHKreNr/2Yv61+lXxBX4YGM83xCX4qyaLfANJgq0WIWOnD6jfp
- 6cbaa8iqnNgarwA5jqJbmPmZh2hoYlUacmWz9SQ4ipPGm+5K3Z0SgB/bYZEzlaGXIQiPfS1eulf
- Jjlv1/6eW9XKLOZstA5pqKrA4cfN/kd1rEM4FIBLZfd8wcSzrejFUA89ivwHaO3JxjcuFt+ULMT
- B43geGNR5ueWkOElLhg==
-X-Proofpoint-ORIG-GUID: u-fdmybjq3sM6oHjygmt0UjdhxbUNiTJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+In-Reply-To: <20261203-b4-cs7542-ethernet-v7-1-5d9a6ff7bc96@gmail.com>
 
-On Thu, Dec 03, 2026 at 07:56:53AM +0000, jrmmhm.kernel@eldare.de wrote:
-> On Tue, Dec 01, 2026 at 05:36:24PM -0800, Bobby Eshleman wrote:
-> > I remember modeling this after unix (and I think udp?) which seems to
-> > still use ingress_skb too. I wonder if the issue exists there too?
+
+On Thu, 03 Dec 2026 02:55:53 +0300, Fil Dunsky wrote:
+> Describe the CS7542 network engine register windows, interrupts, GMACs
+> and reserved queue-manager memory. Require exclusive ownership of the
+> seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
+> The shared DMA line includes both LSO and SSP. Use rgmii-id for the
+> example switch peer which inserts RX and TX clock delays.
 > 
-> Thanks for asking, I tried unix and udp with test programs in a VM on
-> the base this patch was sent on (net 656683f2e292). unix is affected:
-> with data only in ingress_skb, a blocking recv() on a stream or datagram
-> socket (seqpacket cannot be in a sockmap) returns -EAGAIN at once, and a
-> reader that slept first sleeps until its timeout although its data
-> becomes readable once the backlog has run. udp does not hang but spins
-> at full CPU and ignores its timeout, which Yuan Chen already reported on
-> bpf-next on 2026-09-29, where Alexei sent his fix back for changes. I
-> tested no fix for either, and all of this is from one build on one
-> machine. I can prepare a unix patch if that is welcome.
-> 
-> Jerome
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+>  1 file changed, 162 insertions(+)
 > 
 
-Thanks for checking, I'd probably submit a follow up to unix too. Maybe
-some tests to the sockmap selftests too if it is simple enough to add
-there?
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Best,
-Bobby
