@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307782;
-	b=SgCSBmZQkH/9CCuo0LuCMJiETUj0QD667fHSyPzftmVKsCyhb/kwvULMcLml+GxCVriG
-	 aW5dhLOz5FO1ZWBCE71IihcSV/EN0FvhD4m3dJkEpkmAsTNefIwXPBVi/Sosac3Vl0TUD
-	 EhmrQ8dq0wNB+GMOT9hSAXObCdH+rmCxXTp/J02NTEdGoze19fdR3aZZWHbd0IkP8/uOV
-	 a0/jvaIaUlMEQIzo7+M7xzDyeH3srStWf3fKiOm8w8Hr6VHciDfBB90tAOHnUxJ4D2SEX
-	 7C2T+COmQMzEOf1uUI0m29ronMpmKFZs0AC8hwhi+IkU+GKfPNVkqg/pJZWQ6LxTUQA==
+	t=1796307858;
+	b=fGDLEELeKjPliwWInJQp9WOTPQ7Adbo1ocj/TyZvhAU1HHygwP6mk1XnIVuT0xKIk4Dl
+	 /IBEeHpeyogf2XI5lSvq0hwWiBo1Y/RgMutsNPVFfnPUuqCBgG/J+Wo5Hnq6odQLHzosw
+	 BGKBLRF89DwaA/Qnr/dO/s8HnwhSSRin5rnwSPmqxY/lUZ6P0rcGqBwk3l6+sTMN4H5DP
+	 ncagmeKrPI9NR2KZNumQ4Pmhz5N4/27NDg3YN4aDT7qKKoy0PjW5Mk42/jNRuUKMwRZRT
+	 Qb8Kcpfdkje9vj849I9dDGqH5L44gE83nFS8pSI58CrTUtRCiBkYoYriZBStOT/d4fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307782;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:X-Mailer:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 X-MS-Reactions;
-	bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
-	b=Q0oa4fiN1K+vJKNhDOdOpidDVgJIg/nV0Pd8iWz416pfjb2AiZKkCMStCpOY3Mf8N8g6
-	 V1f5vFE9aWWSMR8kVRGFxY+QL3wpi1m45hzGFR37h1AKrU47c9lYeaA//noITm1mOCRAR
-	 WRTus5aCdKNobbVN5nYtvCoHIETcKxb94olZgQ4IVQh0t53p2L2ix/AwI9S8Z72kzToXx
-	 Mj5NmJyLcxmdrzd8pE/21rXHNkJ7M19nlJjTcnqoVGZ1pgrPTcRqeZSHiuaOUw9L1ig+j
-	 qaeAKn+v3qWhfxsg1Yk2gJVSHQ3r2FjjJ8XPvjJL97/UrM3JxzoOghextkgfMaIPcHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307858;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gLYOESdoL/cn1EiAYGFvqilMJ7+3aTM2MUKNI1t8sqE=;
+	b=HN/U1ojvb7ToMpkq3z+bZ41RjtXEbbciqUXJ9In8Gx9IHilI1eLK37+DuyMPyJSLl++D
+	 S18ILbhksdt/0BCIyYa3JBL9cRONoDgsSuoMvjvineYDjXZMH8o+Qqxl4KH0ql54d5vXA
+	 Gu5h/1xMs9aKlWeT1qqeupCj2TGTRrWWJwuGERKKXeEG9uN5QGNskdXG1xRZf218rwbD3
+	 u+Hk/2IGRCDtlAi0Yf2wFNWA24Uhu5JyBZFYUN5etN/34X8k+tI0RsWFMTi5PvBLNIUVv
+	 L8B6+WGuZLp2xIUvQMZ1TPEF+zPMhh/9L//oBxiDWAJxFhaX0VrlFuEiuY7NLc1pMbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=VU9yS9Xz;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=MVTr54kD;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UuYSWd9t;
+	arc=none smtp.remote-ip=95.215.58.8
+Received: from mta1.migadu.com (out-8.mta1.migadu.com [95.215.58.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B39606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B39606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03956606A337
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03956606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=VU9yS9Xz;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=MVTr54kD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1796307781;
- bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
- b=VU9yS9XziOcQf9Q0nm2uuigJnJN376SqhnxzPKe65ssDNwX8J5QB+0EL5OexHU6rEK2Y9zojJ
- 8pJZ+OoRMDQtVjCOI0MBvnBG7Oa3e8G4+ePJta1CejMbo7MYoWGgd+ieZn8UE8kHgPWgatyU0eH
- mCKrbEhHyGbsOAXJ/KsaQLg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1796307781; bh=y7Qa13suC3i7liMoPRVlEabCIPMFbAG3t66wuFuL/Z0=;
- b=MVTr54kDw2Avgh/gf/G3p3xwiDEWonvuP4GXtREnKXlWvCg591PCZaKFucs/Hw6Z9IzVNVYCY
- HtEJ2PMcxbKefRuGbZkNFsmsxxektYTvii6Bg7fElewrsNfE6PDX7I15zWhmKKxjKLQJ91nrqMw
- YxFAeQoadNIYi+6k4kkIJbU=
-CFBL-Feedback-ID: 6b117b434da82926e24c583c:a397d8eb41068d273e4328207dc16f7c
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b117b434da82926e24c583c
-X-Forward-Email-Sender: rfc822; echaudron@ovn.org, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Eelco Chaudron <echaudron@ovn.org>
-To: Aaron Conole <aconole@redhat.com>
-Cc: netdev@vger.kernel.org, dev@openvswitch.org, echaudro@redhat.com,
- linux-kernel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ilya Maximets <i.maximets@ovn.org>
-Subject: Re: [ovs-dev] [PATCH net] MAINTAINERS: Update Eelco Chaudron's and
- Aaron Conole's email addresses.
-Date: Thu, 03 Dec 2026 15:22:55 +0100
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <E8BAB59E-FD3A-4392-AF10-D0E5C1E1E523@ovn.org>
-In-Reply-To: <20261203135126.3842055-1-aconole@redhat.com>
-References: <20261203135126.3842055-1-aconole@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UuYSWd9t
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hVHv5lioG+qAM81vcxLTYIzQl+XxNBUKON57kWR4JOw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307856; v=1; x=1796912656;
+ b=UuYSWd9tZKX+faLKNL+egNGEjNykk8Pqy284o4kWzdIEx3VoOBhpYMvLJwpJzqgNfu6XdGKO
+ oV85fYKweFdowDx5OQsCsWRfQiRs5q8Wn+fHaFPJ4ufznJK7ZlXFplBrdBwUe8HZrecAlJnw0Cf
+ Zr7Dcj2A7ALDEwkl2OzKD2Ow=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 60fb58d5e2863311;
+	Thu, 03 Dec 2026 14:24:16 +0000
+X-Mizu-Trace-ID: 60fb58d5e2863311
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:23:22 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 01/14] mm/slab: allow passing
+ SLAB_MAY_ACCOUNT to kmem_cache_create()
+Message-ID: <axF7BPbiK5sYwJpK@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,15 +86,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-MS-Reactions: disallow
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org>
 
+On Wed, Nov 25, 2026 at 09:37:02PM +0000, Harry Yoo (Meta) wrote:
+> Callers will specify SLAB_MAY_ACCOUNT for caches whose objects may be
+> allocated with __GFP_ACCOUNT. Accept the flag in SLAB_CORE_FLAGS.
+> 
+> SLAB_MAY_ACCOUNT prevents merging but is not part of the sysfs ID. This
+> was fine while all mergeable caches had the flag. Now that callers may
+> specify it, encode it in create_unique_id() to keep the ID unique.
+> 
+> Define the flag in tools/ as well to avoid breaking the userspace tests.
+> 
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  mm/slab.h                  | 2 +-
+>  mm/slub.c                  | 2 ++
+>  tools/include/linux/slab.h | 3 +++
+>  3 files changed, 6 insertions(+), 1 deletion(-)
 
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-On 3 Dec 2026, at 14:51, Aaron Conole via dev wrote:
-
-> We will use our ovn.org addresses for future review and discussion.
->
-> Signed-off-by: Aaron Conole <aconole@redhat.com>
-
-Reviewed-by:  Eelco Chaudron <echaudron@ovn.org>
+-- 
+Thanks,
+Hao
