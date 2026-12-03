@@ -1,108 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312793;
-	b=T854Ymw9fUcsW67AseLuqCNEDMWwKFfJAfuxdB1YBIY5HbdDf19Gm+lKrHywVShfDs+H
-	 onPgv6T4p0FxbK/I889tThREz4dHF05ssCasSPTA+8aDa6w2bO3d0EGsZ7r4wcuwOl96n
-	 pyZ7Wjr+fam3iYyQdZnuycqxHOIwqWNdIcaWhp8Ir16U7DpVO+ym0/E4L7ecop4PI+3+h
-	 Rqf5xfjGfVvY2ObAES152xJJ7GVFmYXeT8sDrY/a553oJncICGIjVfenIT7JacV6ctLAD
-	 X4EP6l0VnYP6U0K3Gxkue7vkiyWt7eEqKoOBbPpAhPnmaAwjUju0Fv+46CDpvwFbv3w==
+	t=1796312874;
+	b=sFb1aFVJOf5+tB82xSh6E4sxc8cfeDuDodMLoMNNvqkpKwA9g4axFvaiRMtZICMjIAL9
+	 6N/4uWfBoopiJIRoZyB5SOz2YX/oTdTTJKlLaEc4bOwvCJlYXV1DFfGnqqnp8snmKXA8J
+	 rZZ73g+uJeAxVQGj8SAAvZNJtfnp/m9Urw7GcMWhelPm5bgcDNulBUIFJq4kXfKliB66W
+	 5RBscBtdCO8+SpweSi/4tYFyOSh2cXfUQcCJaxXICg/KXIN3kT84g9+Y1qMLQYQBocd/P
+	 cbq9R8HgJafU3yOlZ7M+N1Q3bqcEpkVyCVN/vbOtwykU8qY0WIdtV15LPkg+grLAVUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312793;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
-	b=QfWaxMRyP4ONJohalYZA/+os0DBucQefzvSGz8ZoWOknu2LjHJNPd0z1AiuAxNDQJXtb
-	 SO3C88XUAJCcaTpKOc6oatZJUXfzsViALIMdm3+U/dMV5Fh3SMNjc8EJkt1I7rsHH2w5T
-	 1GLAuh6YJjRK5g9byBTwZalKJ+iqhdqbrxDBsWNEvbD2n+dbJH2cIy6v5FLyijCMyPrOg
-	 aWeCO12CCDg3dN6UGnxI+dfz9LXa3CAHdMlnH4v0X6hcQroVCPjdBrRwuumHjmoDYIXTp
-	 T5E9irbhifvO4TOf4hU951bSTn7qFVIaCEnIqOJDQCmaMn/bD3q1aDMzeKhMsKehATQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312874;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iVqFyx4eEKm5axwDGZ5BFHB9motCDI788uXhTdfQvRM=;
+	b=qIH785X4PxksHrjh4swuUVBs8+59I5AlA+1w0ret9gSeK8Zm8pPjkLNlV6UCweRNnA7n
+	 kf6Uf8KCx3dByTgV9+9ETYnL2AerelFa422N1oxwABQQxvH9LyJ6ojly5SjcDJZAPs+Bl
+	 vDE4yvYgUrFqyh59bo093S1kOGVaM+roDcrHs/t4tixPbJDw/yBcy18rU01c7SxFkfhEF
+	 1boLPrK3hfxZ+uS0EsM84R9a9q58r685zwYmWsCJH9O14QBpFRG3D7NgTeTq/MHkYtjM5
+	 7sncd5Kxq0o4HvhgVSmWRswJMZoReB0SzWxrBLub9Aax7Eta5pJ/Y0hZcOwxgtoRxSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvuqyuE4;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GgCXYd7+;
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C957606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C957606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F87B606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F87B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BvuqyuE4
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b589050416so8128946c88.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 07:46:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796312792; x=1796917592; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
-        b=BvuqyuE4ULQKBw3kZWhe3yTbHb6aknS6n/PiSr4AYCjXIovT3+wh0VinGAZ3nNJ62o
-         UAfQEpNJkOd5TA+ZOTCt+tZI2V2fJNwUvmCr2B3Wt2c3qvqCHO850uNTPPsgztNx9XDd
-         Y6ESHg6pTL9yc12KpFD04pj1CF46YWJVYGHKZqHFg/zK+PN1XG/bmyXuIZYAh+1r5VSS
-         fDgIGFWMW91y0O5Ncx4tnsv3HQW58mo4jYxy/zIi73WCZueNh1gLbD4Z+x+VFQk+jXYq
-         ZxdQeFGH2rhdgTckWQ2LxGfnNrqqgmmKNjiNxMkFsp5g96C12VjHhrgOO1zY4QZ6c7Fw
-         Bf2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312792; x=1796917592;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BElrqa89v1NfxtgXdv7XLH7vgVKADDyCxm8MT8iiS2c=;
-        b=JUcyj71irx9c8WlMIlye3KzPxUByvj30HIHs8MKXtmoZfZb63H6cITXoa0cx8tuMQi
-         MzBT8Hqxh6HTi3wVQsHURGxL83cJXKM5PVnRsy3Oxnevty8Q7YUQdsctz9zY/b69gPkH
-         m4BOjnb3tbUaeLkjRRP/FHd/b2k1CMGL9bDwJ74Cj8cAfW6bd1XVzRdkyBgaSGXA6/WO
-         0W2XprIlws+2C3CIsWWDLoEBdPGZHnQItdCXKDGtDMsycF74EFO0nZPg3K/CidDdFBq4
-         9JGExh9jMprl/JAPxDpe5SfSnLF5w7BODW5hgntT3StewglOEv5r1Jh2/qrRchLdkDP4
-         ATZw==
-X-Forwarded-Encrypted: i=1; AL+hErEPluhH7htNSxtTpl00E1L4zJCDHCld6yf7JOukJU95EAJ2E70lC73Fyt/O1hxe5Bix5Oapy64=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/srpKr8iTM3bVhfMv0qM0+4ged92r5kzqsI+AstSrGrr0t1UTV
-	6pDt/sGO/0kqNrGwxNGulZUXOYgFLRvFaH2T7W0zQfcVQ4q+MA6QE/fp
-X-Gm-Gg: AZFdTZfYndfIPzyQfMBi1JJnsWXcdF5hed52WJZz8D3Ca1/v6uK6Vb0WPdCQZKywBKV
-	/Mj4UcLkYwDGs0KNxS7qJaaTBozeyHuwCwYfQVWgiY0Knk4ZuP+HJ34B9CbTGAEi3kA2UYiesbB
-	IYN1cVboRmlGBBDjSDsB1rJC3plUNp1Wb8kh2mxd+xDGYOPM55m6v4TwJ0GA2s17Xc6cVhzZ93O
-	HjIK2gbFkWlg0Yhh+eGsNRNuB9jB0IBar2TXCj3nEdGesykWkhnmyDQzlTdyoWdkOcTwQyTZsjW
-	bZhMTDWwq/PYBC1g2zEgB5YkGe6z+JnQDjoezGIki31hvCLfnMOFRNfDZ7fziZvPF9sEbMy+XO8
-	pho6bil08mQn3jZ4/efIFv0xdwThIgGjSiG76XUGeC/MmkFw5leLxB0E9w/DYdaFoLqanRs6P4G
-	tajpWHLlWvDO5jm9UrcAW0PyepkPzmWAYtAJwuLzvyp/dZaCI4z/bKdqiyH4wS7IUUxUcpBqt9X
-	9UGO45w6QXIeHW7k2onRxEChfMTFB4RqI8zRTRGVEJ+UNepZv4CO6CjNb0hl8iz3Lyb6MbgGEW7
-	LHAuOeiWH/qA2Bm5+49FN/TgwJoDrlKmR4YQJHMZOWdh2R6uQD8Qs6nABXkZPJZ8yPIPRXan1gb
-	3WcLHHaWnfcD3pM66rg==
-X-Received: by 2002:a05:701b:4555:20b0:1b5:2988:eba7 with SMTP id a92af1059eb24-1b556947286mr44177913c88.41.1796312791969;
-        Thu, 03 Dec 2026 07:46:31 -0800 (PST)
-Received: from zorinLS.. ([2804:19c:2591:7000:8394:f950:9202:6c9b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm100649483c88.2.2026.12.03.07.46.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:46:31 -0800 (PST)
-From: Ermenson Junior <ermenson.sec@gmail.com>
-To: mjambigi@linux.ibm.com,
-	alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com,
-	sidraya@linux.ibm.com
-Cc: tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org
-Subject: Re: [PATCH net-next] net/smc: serialize the server establishment phase per peer, not globally
-Date: Thu,  3 Dec 2026 12:46:23 -0300
-Message-ID: <20261203154623.1442206-1-ermenson.sec@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <d2e182df-d48a-4835-83e7-080d211d634e@linux.ibm.com>
-References: <20261202131243.664308-1-ermenson.sec@gmail.com> <d2e182df-d48a-4835-83e7-080d211d634e@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GgCXYd7+
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QqlQlGmxu2LmbSPTp+tsr/hojjHy1g55TMpi9cmZi68=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796312870; v=1; x=1796917670;
+ b=GgCXYd7+acVheLtVLMuuMSKLh2Jc4HWWusk6Ho63gOqUNGkb4e2YQJXZUOi3zp2jU5OS6jtb
+ sVEYo5SgcRKeo9+VpnfHnFhnlBJ96GnxvkmF7IjdnwLj0haX2l/aY/sltbK45M2nd5olzHnaZUJ
+ WNKfaCPwJoi7E45yQ2I3Ibmw=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 339cfd8b1d3524c3;
+	Thu, 03 Dec 2026 15:47:50 +0000
+X-Mizu-Trace-ID: 339cfd8b1d3524c3
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 15:47:25 +0000
+From: Hao Li <hao.li@linux.dev>
+To: Harry Yoo <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
+ SLAB_MAY_ACCOUNT for all caches
+Message-ID: <axGEqynYEexukm46@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
+ <axF1jxUBKq0Y00tw@fedora>
+ <axF7O_lIG4zf9L-9@thinkstation>
+ <axF9JUMywglaob8D@fedora>
+ <axF_9PFvl-Ypa9dD@thinkstation>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,61 +90,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axF_9PFvl-Ypa9dD@thinkstation>
 
-Hi Mahanta,
+On Thu, Dec 03, 2026 at 02:46:49PM +0000, Harry Yoo wrote:
+> On Thu, Dec 03, 2026 at 02:36:57PM +0000, Hao Li wrote:
+> > On Thu, Dec 03, 2026 at 02:27:25PM +0000, Harry Yoo wrote:
+> > > On Thu, Dec 03, 2026 at 02:17:21PM +0000, Hao Li wrote:
+> > > > On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
+> > > > > Now that all caches whose objects may be allocated with __GFP_ACCOUNT
+> > > > > specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
+> > > > > assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
+> > > > > the objcg slot in slabobj_ext for caches that are never charged to a
+> > > > > memcg.
+> > > > > 
+> > > > > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> > > > > ---
+> > > > > diff --git a/mm/slab_common.c b/mm/slab_common.c
+> > > > > index 193b5a03bc47..464695504248 100644
+> > > > > --- a/mm/slab_common.c
+> > > > > +++ b/mm/slab_common.c
+> > > > > @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
+> > > > >  		goto out_unlock;
+> > > > >  	}
+> > > > >  
+> > > > > -	/*
+> > > > > -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
+> > > > > -	 * may need to store objcg pointers for objects
+> > > > > -	 */
+> > > > > -	if (!mem_cgroup_kmem_disabled())
+> > > > > +	if (flags & SLAB_ACCOUNT)
+> > > > >  		flags |= SLAB_MAY_ACCOUNT;
+> > > > > +	if (mem_cgroup_kmem_disabled())
+> > > > > +		flags &= ~SLAB_MAY_ACCOUNT;
+> > > > 
+> > > > Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
+> > > > patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
+> > > > maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
+> > > > though.
+> > > 
+> > > Hmm you mean SLAB_ACCOUNT and SLAB_MAY_ACCOUNT should be cleared at
+> > > run-time during merging decision with cgroup.memory=nokmem? 
+> > 
+> > Ah, not really. I mean, assuming kmem is enabled, before this patchset
+> > all caches have SLAB_MAY_ACCOUNT. After applying it, some have the flag and
+> > some don't, so `if ((flags & SLAB_MERGE_SAME) != (s->flags & SLAB_MERGE_SAME))`
+> > in find_mergeable() might not hold anymore.
+> 
+> Ah, I see.
+> This is intentional and benign I think :-)
+> 
+> We don't want to merge cache X and Y when only one of them has
+> SLAB_MAY_ACCOUNT as that'll bloat metadata size.
 
-A duplicate link group is harmless for correctness and not free in
-resources, so I took your preferred route. v2 drops the hash.
+Yeah, you're right. I just happened to think of commit 08c78a6d33af ("mm, slab:
+rework KMALLOC_RECLAIM handling of SLUB_TINY"), which drops
+SLAB_RECLAIM_ACCOUNT under slab_tiny so that caches can still be merged. Still,
+memory savings from this patchset should far outweigh the slab merging we lose!
 
-Correctness: the ACCEPT carries ini->first_contact_local, and the client
-side of smc_conn_create() then takes its "create new link group as well"
-path, so both ends stay symmetric and no decline is sent. The
-SMC_CLC_DECL_SYNCERR case below it is the mirror, server reuses and client
-wanted new. Several groups per peer is already reachable too, since for
-SMC_SERV the reuse condition refuses a group at max_conns or with a full
-rtoken bitmap. And smcr_lgr_match() already compares the link's peer_gid,
-so a peer varying its GID gets a fresh group with or without my patch.
+Looks good to me!
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-Resources: lgr_cnt is a counter and not a cap, and an idle server side
-group is held SMC_LGR_FREE_DELAY_SERV, 600 seconds, before
-smc_lgr_free_work reclaims it. A multi-port peer falling back to v1 pays
-double for ten minutes of idleness. Small, not nothing, and a behaviour
-change nobody asked for.
-
-The Sashiko bot's finding on this thread is also correct, and v2 removes the
-function it was about. For the archive: smcr_indicated() is true for
-SMC_TYPE_R, which is 0, so it is true for the reserved zero typev2 of a v1
-proposal, and smc_get_clc_msg_smcd() then returns prop + 1 unchecked
-because its guard only fires for smcd_indicated(typev1). The key mixed in
-IP prefix bytes. It is a wrong-field read and not out of bounds, since
-max_offset is computed inside struct smc_clc_msg_proposal_area.
-
-v2 makes a link group that is still establishing findable, so a second
-connection of the same peer defers to it, and the mutex no longer spans the
-CONFIRM wait. It still covers smc_lgr_create(), which is needed: until the
-list_add_tail() there the group is not on smc_lgr_list. Deferrals are
-bounded by a window of two CLC_WAIT_TIME, which is wider than the longest a
-link stays in SMC_LNK_ACTIVATING, so the create-anyway fallback is not
-reachable at today's constants. One second of margin.
-
-One thing v2 does not fix, since I claimed otherwise in v1: after the retry
-joins, smcr_lgr_reg_rmbs() runs under the mutex and starts with
-smc_llc_flow_initiate(), which sleeps while the first peer's ADD_LINK flow
-is active. Unchanged by this series.
-
-It grew to four patches. Taking the whole of smc_listen_rdma_finish() out
-from under the mutex lets a joining connection of this peer block on
-rmbs_lock or llc_conf_mutex with no timeout while holding it, waiting on
-the first contact's add-link flow. The Sashiko bot raised that loop on v1
-as pre-existing and it is unbounded, so patches 1 and 2 bound it and come
-first. Patch 3 fills the peer gid and mac at creation, which patch 4 needs.
-
-Unrelated peer's connect during a silent peer's handshake went 4397.8 ms to
-1.5 ms. Your v1 control does not work here and the series notes say why.
-
-v2: <20261203153514.1440337-1-ermenson.sec@gmail.com>
-
-Thanks for the review.
-
-Ermenson
+-- 
+Thanks,
+Hao
