@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257380;
-	b=iqP9LACJRDTcNQ9+9ea8XX2jIlXWgftbKKreFylohalLRpHASg0FasmnvLSoED4XIjea
-	 OGOOEgM27fps9JR9Ol12ZKQQ/VH7qUfrYdo31gmps+1mMg6pCTd8AuKsCtgW8VGjp0TPr
-	 2yXv3I/czvCR1SENCHh+y+u0v8LW5o5X3uQqpM9is5p960Qph8uRr7rZWT6VjzeXGnBvU
-	 VP2QBim9lNL18ittw197UWPq8LcUrbrqrzH7QhGyXNvkb8r+IABsgaTUupkGiZb3E1ABH
-	 iSiUvK5yRZ2UjLL4yb1l4awHItoj1LiWsJuczbNrF8xhUhGaPOECh0JPZ3g5S//cTog==
+	t=1796257381;
+	b=N3tDdraz1nGQ5hYu5QqIauGLLqulBoAbanFVarTu3KP2ZYogAki6jUJV+2rYZulWLBOy
+	 pQFX7jHehYdixmE+GBsyGjJzDfFzwzWtE7f2Ve7gyI7ZwL72aDHzBwq44m1TOhfjbT7T7
+	 2B9tWvW3Ar3rLwL7JnygYBa0+uoFfhf4izmdI0JuhFS9bka5KySlQwUi9RapseCzLiRRL
+	 GvYDkNVimSIQFnVxS6YbV2OVqgW+sv171e1rEbBwVh/mUIa1BRtxee2V0FbBDWwgXGvgO
+	 J3mt44QOvEveAWN4uPAk1ZRgpqwqa9+OkcaNxYYNiK7fLfbWF+PQYH9T3/0DggUrgeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257381;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MWP2w3qHP4l6Ba9W4raEg2nNszxOkA9Fo87I1HHknrw=;
-	b=cDETicbVCD9C7beYLm1YcKdWiQ9M3SLDKTfbgy2t17ZJgBgyAPsbvSND8uu7SVxPQHjy
-	 g3WGW5ssgipMRTF9Mia2cRDSi9wujCJZ0ajsb4/vaA9MWnxYp/Tfwty2HiRVQibjZMCsk
-	 1HO/Gp1G186Lo5HlsnKtwU1+X//Whl/ZM9CMzCDj6meAkZTNHZymPqaUulp1YUzPUXaPA
-	 HnXQ+L7xoxyj4f6UZxwdFHeEtA+rGa5yrZWcTMDbw9+Fha3NDRQ8QKNbTNkLq0dovC+g0
-	 vYwMObyLVNTJMQ7X97T3pMMT7mfgn6Ghp2ufdL36Y4qKVcVyt60INPOIuf75mvbP4yg==
+	bh=DpW+UHck6PONOH3CXZ3ODvDbls1n6ErNYO+E+KmllQI=;
+	b=nZnFyDtZSY9wMoO557UsqWoTVQnKhtd70Uc781gDdys65LTE5mecagyxjxy1grHmwbF6
+	 YWdBd3tfUdxm3wmFft+euP/r5Rb6RECHN/XX/Iwx4BWPx4na2/vo9kW0Fn+69Vp6WMxqe
+	 2oK7gt/4dCgqhvJV4o6rVmNsMbOdLSEBrR7/QXbUCVMJP3Tw73qq0huzjmwrp5dusyk8h
+	 l471gcQyUsn5z6Vk0ncMp++Ysqk4Mz5KWQG4jSSRE7TQOvlsIlZDcdL0FjeyMg0OqRUwm
+	 iB3H6WCO5Dr2rMop/QAtL7TejhnLoICs5AtQNIkSOEIYEbvHsVvcA3dQg/AmhXlDPXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CCcrAWS0;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XVe1pl6c;
 	arc=none smtp.remote-ip=198.175.65.13
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA31606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99937606A337
 	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA31606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99937606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CCcrAWS0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XVe1pl6c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796257380; x=1827793380;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=MWP2w3qHP4l6Ba9W4raEg2nNszxOkA9Fo87I1HHknrw=;
-  b=CCcrAWS0MyRdiT+vjk89uVHOwA0X/U2vG2iqkS2ZPWs0V3AtZtiYqChB
-   wWztuRuBSHldGMZH2RGieIrHece7BrNC190VUX4p5NdpVt9EqAi+rak3q
-   qaarXFot/HQLpwH5028eBNqviTFelk7vRGttin1q1vLb3Kr8E4rXssGSD
-   haleLBROXOKfCtGgRmrHCSEjzL8isiGQ2mWSFK1SAohAJzL8lRjNXVgRo
-   djwJNKldUIF40251waPh+sFVvUy7Gu2O6FOnVzN4I6RTMbfoAdFFZ9Haf
-   P+dswU2hohCM6HNMPYCg22UewlsagIpDDhc15hjbxoSc7W3Ntnw6xjx7A
-   g==;
-X-CSE-ConnectionGUID: 1NtTWf27SPKDwMQmLxTA2A==
-X-CSE-MsgGUID: hTiIJvprQw6A57Pf14kK7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5110482"
+  bh=DpW+UHck6PONOH3CXZ3ODvDbls1n6ErNYO+E+KmllQI=;
+  b=XVe1pl6cejL242K3yLXHlJgdbfN4p/E6jNSf10Tm+AYrQdwQXbIqb0Zq
+   mDaKyU1CbCW58oPkoP8awDzJacAdkDF/40z2KJIJA+3m1k/GkNupRuzsB
+   fUZ/CiLe311qRR82Xob0L76WwPgY1Mcs2f051KxutQt9ZRGOJ7rw9jzsy
+   K1++nTMQ5AJ/nhFaZgV4djftRGnr/JJ805ldS5EZJzBwK+rdbjL8fdOo7
+   c5Yh+bdeDCYan45BvaUAx4ZyBgD4hEtfg46fFyTGKGbP1GlY6wFgwB3BF
+   fN0q+wDr8uW7Ku4kN3LCSrGaP6+BON8sF2iQvMFOBd3/bI2Tf+Cdc9f0T
+   Q==;
+X-CSE-ConnectionGUID: u9wAxVDhQFeum7mMyrjU3g==
+X-CSE-MsgGUID: htfzLGLHQJCtDEsZvMEs7g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5110488"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5110482"
+   d="scan'208";a="5110488"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
   by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:22:58 -0800
-X-CSE-ConnectionGUID: 1TvwVxSRTgiBPFPh063k9g==
-X-CSE-MsgGUID: 21SXhZavQgKWICiimlSTrg==
+X-CSE-ConnectionGUID: GnE3912eT7ypxzJHclw2HA==
+X-CSE-MsgGUID: 7A+bKlloTt2ZEeBam80KLg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13481388"
+   d="scan'208";a="13481391"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 16:22:58 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -69,18 +69,18 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Dave Ertman <david.m.ertman@intel.com>,
+Cc: Marcin Szycik <marcin.szycik@intel.com>,
 	anthony.l.nguyen@intel.com,
 	arkadiusz.kubalewski@intel.com,
 	poros@redhat.com,
-	marcin.szycik@intel.com,
+	david.m.ertman@intel.com,
 	przemyslaw.kitszel@intel.com,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexander Nowlin <alexander.nowlin@intel.com>
-Subject: [PATCH net-next 3/4] ice: translate FW to SW for max num TCs encoding
-Date: Wed,  2 Dec 2026 16:22:45 -0800
-Message-ID: <20261203002248.348492-4-anthony.l.nguyen@intel.com>
+	Joe Damato <joe@dama.to>,
+	Patryk Holda <patryk.holda@intel.com>
+Subject: [PATCH net-next 4/4] ice: remove excessive memory allocation in ice_create_lag_recipe()
+Date: Wed,  2 Dec 2026 16:22:46 -0800
+Message-ID: <20261203002248.348492-5-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261203002248.348492-1-anthony.l.nguyen@intel.com>
 References: <20261203002248.348492-1-anthony.l.nguyen@intel.com>
@@ -95,56 +95,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dave Ertman <david.m.ertman@intel.com>
+From: Marcin Szycik <marcin.szycik@intel.com>
 
-The FW uses a 3-bit field in a TLV to represent the maximum number of
-Traffic Classes supported per interface. Since the maximum value is 8,
-and at least one TC must be supported, the encoding uses bit values of
-000 to represent 8 TCs.
+For some reason ice_create_lag_recipe() allocates an array of 64
+struct ice_aqc_recipe_data_elem elements, while it only needs one (1).
+Fix it, while also using kzalloc_obj().
 
-The driver currently does not translate this value and reports 0 max TCs
-instead of 8. Add a translation when interfacing with the FW to use 0x0
-as the value for 8 max TCs. This value is used for reporting only;
-configuration uses the hardware capabilities so no configuration issues
-are seen due to this.
-
-Signed-off-by: Dave Ertman <david.m.ertman@intel.com>
+Signed-off-by: Marcin Szycik <marcin.szycik@intel.com>
 Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Reviewed-by: Joe Damato <joe@dama.to>
+Tested-by: Patryk Holda <patryk.holda@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/ice/ice_dcb.c | 2 ++
- drivers/net/ethernet/intel/ice/ice_dcb.h | 3 +++
- 2 files changed, 5 insertions(+)
+ drivers/net/ethernet/intel/ice/ice_lag.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dcb.c b/drivers/net/ethernet/intel/ice/ice_dcb.c
-index abea84f14658..a6e988ab9f61 100644
---- a/drivers/net/ethernet/intel/ice/ice_dcb.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dcb.c
-@@ -221,6 +221,8 @@ ice_parse_ieee_etscfg_tlv(struct ice_lldp_org_tlv *tlv,
- 	etscfg->willing = FIELD_GET(ICE_IEEE_ETS_WILLING_M, buf[0]);
- 	etscfg->cbs = FIELD_GET(ICE_IEEE_ETS_CBS_M, buf[0]);
- 	etscfg->maxtcs = FIELD_GET(ICE_IEEE_ETS_MAXTC_M, buf[0]);
-+	if (etscfg->maxtcs == ICE_DCB_MAXTC_ENCODE)
-+		etscfg->maxtcs = ICE_DCB_MAXTC;
+diff --git a/drivers/net/ethernet/intel/ice/ice_lag.c b/drivers/net/ethernet/intel/ice/ice_lag.c
+index 08a17ded0ad5..1d176b371927 100644
+--- a/drivers/net/ethernet/intel/ice/ice_lag.c
++++ b/drivers/net/ethernet/intel/ice/ice_lag.c
+@@ -2418,11 +2418,11 @@ static int ice_create_lag_recipe(struct ice_hw *hw, u16 *rid,
+ 	if (err)
+ 		return err;
  
- 	/* Begin parsing at Priority Assignment Table (offset 1 in buf) */
- 	ice_parse_ieee_ets_common_tlv(&buf[1], etscfg);
-diff --git a/drivers/net/ethernet/intel/ice/ice_dcb.h b/drivers/net/ethernet/intel/ice/ice_dcb.h
-index be34650a77d5..c8b642ace797 100644
---- a/drivers/net/ethernet/intel/ice/ice_dcb.h
-+++ b/drivers/net/ethernet/intel/ice/ice_dcb.h
-@@ -101,6 +101,9 @@
- #define ICE_DSCP_TC_BW_TLV_LEN		25
- #define ICE_DSCP_PFC_TLV_LEN		6
+-	new_rcp = kzalloc(ICE_RECIPE_LEN * ICE_MAX_NUM_RECIPES, GFP_KERNEL);
++	new_rcp = kzalloc_obj(*new_rcp, GFP_KERNEL);
+ 	if (!new_rcp)
+ 		return -ENOMEM;
  
-+#define ICE_DCB_MAXTC			8
-+#define ICE_DCB_MAXTC_ENCODE		0x0
-+
- /* IEEE 802.1AB LLDP Organization specific TLV */
- struct ice_lldp_org_tlv {
- 	__be16 typelen;
+-	memcpy(new_rcp, base_recipe, ICE_RECIPE_LEN);
++	memcpy(new_rcp, base_recipe, sizeof(*new_rcp));
+ 	new_rcp->content.act_ctrl_fwd_priority = prio;
+ 	new_rcp->content.rid = *rid | ICE_AQ_RECIPE_ID_IS_ROOT;
+ 	new_rcp->recipe_indx = *rid;
 -- 
 2.47.1
 
