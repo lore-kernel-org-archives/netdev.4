@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315664;
-	b=kBn1wE7XiVZl8hq2jOi+lKiDhgDPVMllIoCf+Y7FBXVq7v2gTD5+bmdtSSo7Bu0IcWD1
-	 hORZNpp0PRAUFVyz9RlZpYvicJBlkbWU32acruIBpHUNUkUtTTuU2vCQVAujtsmCpU4u5
-	 SCNsYXjqZHgrOl6tXcy9VmNOS1UD/VQaNQV0XT7npClKt8MZEXbbOlbCgZxzA9MSAG4YQ
-	 dvZyH6cTVY1HY7RMlHimjNBq8DpMViaxoqFnXVgtOQ3DiLkEnOk5NWIjk88gQtj4Vhn1P
-	 HMWKIW8rZRDDTfs9oxeI7LVWae8OxF6Sluo9F+bAXhfHLugh0Q2R+WoMWqKFxb1g4TQ==
+	t=1796315725;
+	b=mChgHlFbzSi+jZkJb50PehcBvWjIQ9mqJxNSwjz7zsPajrbVWMr77xK9/X/7mk/9CMtE
+	 Qrx+1YGobcVzmNuPhYi/BsFcQwExTF33jWYn79fX+PnR09rubm68/n5TQ8A+aSCWQDT4V
+	 9Riwho+Lh6rGerWP0ChgeNGN42rTVvOA3ieeUWdOivUau+wltyUWORy7KBY/XzAxkk3JT
+	 I7Qb4Ff30CLgnun5zHjOKZQ/U2sRDbz+MgonP9V0nN/b6KbKmFu2juw0xLQtDjJKLB6TE
+	 pRNp8O2e4Suy0ao350h/aKER3bboKm9EtVoaCHYoB+4v91WKjEOuc2W0K390Ow64MEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-	b=rulBhm1HY5Z0WlfQ6p8h1BlNZl0/y+EfGVus+ZY972NE9TR03zY5EGWHL9V8tLbA2pk/
-	 /pFrPtXeMzBlrwX2p7t2z9XcKQRBv1640KtVyU5W+v7WLM5C6vMvu86Ie//DH+5IbKK+a
-	 r1goL1z2b6q/VTfhM/q4EWozYP+vP6o+Ha98/MmjacV+xEwdZlma+4XwHfoWoDmVgLqZF
-	 tO1OmvnIurtLhihkMIJPzaamOLXyTk+m4SIzsaeQFwvzHEgBENInilc2djwicCk7umnAs
-	 LViozC784K1ZMOXEKJw8PjXaKwGrQUhnuFsS35m4wgxAnjTAf/35InCiw56fJTuhwrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315725;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=;
+	b=LxaMuDO+uOpkaLdjKnPSXpvtBziFjpTFyK85aCALc9Zmr4Ryhf72s4qaVla/dvhNU/WT
+	 2BMCwf/Cn/He9b+/eONeQsOpR5oWL04K02k8xevik/ei+awnQ4xdXBUNaCTzhkejzRp7D
+	 pwna9Vhde8BCjTzhsquB1hA3pWIwynRXQSa8xRRia8T/OJXpthbg81MvO2kERZbE6x4bi
+	 qQiBKEe7FwR3IDXW13VaahhfV24uZj+hY8qhF69DpGiCqA5oZIXsDKK0Vo9/oM81wiBKk
+	 /wSlkLtSqME7qTxQbIeO+opsW7f2rJsRUe34AHJysu6M3bDrRIMJyEiSKAnrMx+JZqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D39E606A338
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D39E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2852606A322;
+	Thu,  3 Dec 2026 16:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2852606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY1SzC81
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b589050416so8188924c88.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 08:34:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315663; x=1796920463; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-        b=vY1SzC81tlZ//9jzAYXg6QEUdE8MtOl3o+x6XCUdtl4cBZxd/JDb2NVtAk3e4y3W4z
-         6VOS6Q8BPSULpkT2Vx10LwJttN5PDTGrKTyjitkmRo9RBVKk5ncQh1dBPXZgSVkHfUh5
-         fZ2voDqTYkInMuRE2/v4nOOnbsNqcStCUxT7hF70ZC64KhD6BGKZDsJFdnuwW6POeQ1o
-         NDqWcFcv5Run+2Ryp5RG97ULAWgEWLD+h8swQwkBjsLBNofKxofzKcPytsTaDgHUxl1H
-         nA0cxMfGSfpsJpVj5KvfLGSscXMEkqaNlqiXjKf7PBxb0oQ9s/+kYom0vDOo/FXLnAxF
-         z29g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315663; x=1796920463;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
-        b=Kpe+EpnVDQs9Sulony+EKCOd/dLhZ2fjRXKJ+2chMPzxgVnjT/kgqVL+Yne70F5Ar8
-         fWvNCocF1b5hby1LbWdlH+SgQY4WDEvcM/0a/6HH4dGEhmmzr6zTC0xX7jGTsOoEqWHY
-         4/xZVQRw4RY23qBqMz7WrVex1OfW/uIVWChse1DHywij6f0oKy1C9BhPHuSwFR7JeacT
-         Ayr2cf0Uqy/oFSppqhayHN3Z3URq0k4TFlY8XE5/Fq72eV4LTOifs+uwy/dQZnXzTCzX
-         3qmY3TOuO+gj2B1zDtD1mkTTD1zIZH6LcxlPF0DZUCCHQOa93MCPAZ/iwBj/aH7WRkvy
-         uMvA==
-X-Forwarded-Encrypted: i=1; AL+hErHnsuKxJpUid6rew94Ms30UVgP8i2X7st4a506o11tgAElt6R4+40AwSz0JNoCHwMjVld7EL7w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9NPg+ghwnFyRkTsGurF+KjncItn9dpsF0XKSRGEzy+RfiB7A7
-	7C91L3CgveoEOT/nXzVHWZJzZ37GgpaUmmU3D5D2V9O/wcyEb6uUVay0
-X-Gm-Gg: AZFdTZdbUGMahN6IUgFI8AjNhYGYQaEj+cAii5udJjZuIU2GXFhuD9eL0iDaM+ljlJH
-	rQ0w6JTxNQjUW3JR250zbsaR/hsaDilDPVk9d7e04r9XXXV50a1yMpGSlqK4lEgVZPAlvJ/DHk1
-	42vP/abcLaL3zDjBkDbVyc6trgQ4iHXWOMJ/kw8tUK2rCMiXygbL9Xd+keacioyAI8I2bczlDfP
-	Y8HrENBKWmkQ07Hg9altrU+FuiwyKGO1nG7q8M1pQtsO22KH+q4aGXr+bGWoR1DNub9CkdBU8lL
-	CiR8slYtEJxx05Ou9lDzV8BAy8y0Q+6B91WYZdHYZSGYNkpEvlpbOW29DLU+6ryf1ekb+KO3zto
-	CjbCNtYGMk79MoAeEr0qx1QFzVUEMkvyrd6HeSELgqfe/C4Z3WBowVU+11WxBNEOLcfWOYmYbjT
-	Y/OBXEedscEEP1woosrpvgVhalCnNBCx8YOhVmm/b/0PVZ6qXgnDTChPlmo9MnQB1WyWx+iTNrh
-	cmW+yq3OW5THkKEz/E2vPqrT3RS0AfICVKMHrEwbAIyYAZ6fkHZ4JcGj0+3/8JKdTOQIi/v34pe
-	5D130qIKLMjeR/92
-X-Received: by 2002:a05:7022:3a8c:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b55691e0camr42514959c88.34.1796315663131;
-        Thu, 03 Dec 2026 08:34:23 -0800 (PST)
-Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm95469607c88.11.2026.12.03.08.34.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:34:22 -0800 (PST)
-Date: Thu, 03 Dec 2026 08:34:22 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Rustam Mustafin <rmustafin@cloudlinux.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Christian Hopps <chopps@labn.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
- frame's own socket
-In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
-References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
-Message-ID: <179607493115.673138.3309220324418518327@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=FX4apOo1
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9m3-0019Le-VQ; Thu, 03 Dec 2026 17:35:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:From:Subject:MIME-Version:Date:Message-ID;
+	bh=Q4mrsQbkAh3pNXoyzv0Mo87KmIhevKoQYt4lbwzJTL4=; b=FX4apOo1duIbWeXtuUTtOaWANI
+	9jhCHL1GVQP6SQUCYPX7E6TLGl5C7cW4kl68iCia//htfTx+tJs1FyA0IWHqLBuKDNEuF+rmu5eBR
+	wOEiHxZ5kvOIymfq4g5TG1rrxQetT90a42+uwu/NxYec14HCon88ckEWP/Br00NPE9pVePRmD82CA
+	NpkBa2O4yR//W9e2LFqv5jXgKFm/kOGxQ4/d08ZOLdX555RUaPO9RX0NeJ9PIBeza3yY/wIuCY5/s
+	3MDF2XLnvxeE+f67BZshU5J2iMj4wHVkgKf2ky1ZCWjXwaiBCQBGUHz99x19zD2AKKUCajiVcv0xP
+	GZTazLyA==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9ls-00023k-QW; Thu, 03 Dec 2026 17:35:00 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZ9lg-000rQi-W8;
+	Thu, 03 Dec 2026 17:34:49 +0100
+Message-ID: <01aa6029-f304-48c7-b4d0-03a33a1e8ea7@rbox.co>
+Date: Thu, 3 Dec 2026 17:34:47 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,15 +66,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
+ vsock_for_each_connected_socket()
+From: Michal Luczaj <mhal@rbox.co>
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
+ <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
+ <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
-> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
-> but xfrm_local_error() reports to skb->sk and dereferences it.
+On 11/30/26 18:14, Michal Luczaj wrote:
+> ...
+> I'm happy to post a patch, just making sure I haven't missed some good
+> reason why not to.
+Here it is. Stamped "RFC" so it won't clash with your in-flight series:
+https://lore.kernel.org/netdev/20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co/
 
-I hit the same oops independently and sent it to Steffen and Herbert
-privately on 2026-11-18, with a patch that checked skb->sk in
-xfrm_local_error() instead. My reproducer, an unowned skb on an IP-TFS
-SA with dont-frag, oopses in xfrm_local_error() on v7.4-rc5 and runs
-clean with this patch, so please take this one rather than mine.
-
-Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
