@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283997;
-	b=NJipww8INHq4B9hEmFQaUZ2f13nU0JedrAs/0BBzsdFXl5xSIOZwxHgmyO4U7Iae9urN
-	 IjS7wk1zYYryUcn4OL8dF5Ht+Iyf+KM8inQVceUmGOKEIaDLlQ8d13dTSXb44sqAY7ypS
-	 Yb0ju7Nf3q/UoXwTVjFovNbdnFCD1VF+sNDadLnhuoDxjYJQG0XcDHNsRJQ/1Tu+g6LXH
-	 +sm5IVgpNQibWSNEeNRuNWWeh2pV2OGlDfnck4BVLTwuRYEifcAjogOYcvRYHnNPPoMfn
-	 gbJJIkxk1TaOldAnsBjaWKl9umj7LXfPnTn95zECFK/vbglP6YbL1/LTP7H0s3v1kSg==
+	t=1796284332;
+	b=kA2iG5btBcbWzxzapyB1F7HvPF9a5MQ5V07+TAehRnzk3ZtI8TlRuYPEL1MGCuQlxU6n
+	 VtQ5+6ZIZuu08K77gkZS32jNdCIlvJbuorbw8nf1Rw9nwTwEecasrbwA+WS+8GpclmXz1
+	 jWwO+Q8BMhp62lIyBzsKbpZdAwggA1R5/uvbYnqwVYxXs7ebcgYUHX+oIoTUzmsVYqIdT
+	 Z0XwyG4a0Yps/jZccHw8eeR0HNPQeAsf2p1KHARGKSCxdxeYkIFUlrtVxqvkzreuH0aX1
+	 SLHihoMnYVQA7x5QXWHPUZEFeGKxtwVcpy9qLI7Uy5frympYai7YEMS6PJto9KMHT+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tKSZjSX4mIDUxmPAzDimYugmerYmp66v5WWx2KPGhKY=;
-	b=vLBol44EejzRBKaH0RRDcoD5/zFmE66+cN3L2Fss48lhXw6XeIXpqEG4Ofbo8vEQYq4D
-	 jQU02e/j6IrAgDbGuzMoqCUzE+zHyR4vFvW/Udjv+ZAN/fntgeKs2JLPml8a7ZkrCVIuq
-	 7XwEbFmiKogZcKRv2ZXM6+7OgUkg6tn+yyoBXaU5SgDjUe7NYqrL8EG1Br+sBgFqmlZvz
-	 Im3xnLQDWWF4IfSaIedVYVcnHi1BGBAa1eipqWw7643lRWVmU2Et4jXFi6SiUJRXgCkiL
-	 SqDTaaz01/UM2rUSG6rWep16CgNDwq+IEoR5sfsbwp8eMHdZuyPgX6XVLwavpaR7Tcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284332;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=elKuqGhRPUKzjOypfsb1UiP7euSbeF4KLcfVnFYNG+M=;
+	b=AkxI3FUvV1bE9rnbjop3CQhaUZS6cnjXmm/oDL9sHHW+fcCyWvhydg93WdvAujgjZoSQ
+	 SdYb5YqMQRorDzyR8hgk/GtTJLT7Wkxucefi1q87nIUUzn3yfKuSZoyRkTnF9BsGc7rzh
+	 Wf0gkbPOcINjWmiG8dmMGdyB4ch3qVY8oG6vKr4bYL7wiofwlqfn7KGMy3bYNbG8hzUHk
+	 0bZTu2RzbNVsMkzX0OtcmBulhGk+mS4I74NMLXpWALqaKxpCzU8lVAHooK2ifAzQk+r/E
+	 L5NXzW/ihm8UnUH4wBU/g5Ctnd6Mhc5d7HP5rDG+ZGnf6XByGSY+xs32Vr9PNIbA3OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="m64/ZKO8";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=whDpuSf0;
+	arc=none smtp.remote-ip=91.218.175.30
+Received: from mta0.migadu.com (out-30.mta0.migadu.com [91.218.175.30])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEAF606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FEAF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1A5606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA1A5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m64/ZKO8
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so110946855e9.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:46:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796283995; x=1796888795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tKSZjSX4mIDUxmPAzDimYugmerYmp66v5WWx2KPGhKY=;
-        b=m64/ZKO8dppCmv6k7qz5JqMk87Sb9ly/6FEVO4h2zsK0iSrqFSHYYT0qWgQ2TR2coY
-         zlpc9Qmzhe7a8K2wyJ7nQIx1n4lOrs5y5jDhJ8+AKtC5udWL+YT86NUc/hmGUGVy3K2i
-         hGpmeqQSFwYuqURv+pMIzVDZnO/tuPGA+vS8DWOSCROZw2SYp9pc6182BLkiWR/Kzr+r
-         zpGp0/Q2ao0WkqFppK+n7lWuQwpOLu4PkZJg4IqElTZJknmNGwJ2JG8rMMBsTUUUnTbp
-         wjSmVEcpluixdJ5xep419ljKzazqBj7ExnOF9k/Qs8WKyPIt4sPa08I145nfCKqkgSIP
-         Kcvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283995; x=1796888795;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tKSZjSX4mIDUxmPAzDimYugmerYmp66v5WWx2KPGhKY=;
-        b=Y82KbIIGviF1Wuvk0YuYowm4RLmKrm1n3EnPdQ2fmSwPjBX3IKwDTJJbWGx4cs5vDK
-         sSbIPsuZ8jH/vfqP4DPIJQsm/zgwr+gZnBe4+NL/M9WU7yOvlmXEGB/4+U9LOTqaRmc0
-         Qxh0nAY502PpXrwrYcEyKR0/l31lv3j8VComlZIM2zHNEuiGJNjDGXS2vi5jb2g+gito
-         uKDFhm8RRBWSfdhtB0cPV9p65QC1wDya0A315LpqXqIff4i5shVg6821aQMbixlA1eel
-         159QFYdPhwon1FSFaCVZghr/89WS4PfzGGFEqNdZpRP62U4bNTM44SMyNXtMpuLy4vx3
-         d1xg==
-X-Gm-Message-State: APuU4Z9/sXLJqZC9jZSSzXVUMPMeFWDnHUxbXjVmBBLz1F9RG1RznuCQ
-	54jqHTmFHs4Cq1H69SIM0lJC/rPPYNaSa6VuKUVVHedOMkIFW+oyTR+w
-X-Gm-Gg: AZFdTZc7up7ITGucTHeqZ7KAiAbvvnwosRywmsw6u8mTMUY5UmVqnyrxF1HUg0/cq68
-	yWYgTJ5BOG+PWiKn3e1jT9s8yK788IbCltwIQMZbgLe2f5QmLwaSXlrvF8wSoul9qq4pC7rXq+F
-	6X7UL5Vfbr3jisBh4ZRIy63cZeCbLJnfEeXTh4WMJ488X9+a6QYJapzt6A6o/+OKpp8XOkDoNeE
-	7gm6EZ3kncbSi4hPd9HAOqlA9PQIxMxWZBx7OsD5nY+HRYwBwQ9AViNUVYGpu927k/jXpvP41Lw
-	L19H1e28fS7KTSP5rkPso3tfNyb/z8tf/H4zlXboSv9FEFFdNSjMY+B2MayQiePeO1EwqDD1Eb8
-	Hh532V/nvDtovseqvP0qxBGeLutaDu9Pw7w8r/8q3lM07swTZD1oIcsl5g/BEVf4yEatGNNE9Km
-	lRC4VMOvNsCxzipLPCp0Ui5Bzxr4ee85ctFlL+97VQugy1eDxXqZECWOqLLu2C42aEtoixHYXM4
-	Wrin8NksueEXZnQVLu+0FgrGXgv4JlknORbHIQizHqS+uZNEeOdKYyJFN5lbyypr5BRON2i0ARw
-	Ygiu3D0iHY4qlG3AvVTcT+RQ/GUjQxKjirw7BDzd7Oo295pQkqG4duidZ6blGq/LeBo2GkiX/cA
-	oDnW9LiqOjX+t
-X-Received: by 2002:a05:600c:828e:b0:4a1:e6a9:4086 with SMTP id 5b1f17b1804b1-4bb88785a99mr793560435e9.0.1796283995342;
-        Wed, 02 Dec 2026 23:46:35 -0800 (PST)
-Received: from linux.home (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032819sm47428425e9.3.2026.12.02.23.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:46:34 -0800 (PST)
-From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>
-Cc: netdev@vger.kernel.org,
-	Rosen Penev <rosenp@gmail.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
-Subject: [PATCH net-next V5] net: dsa: b53: prefer CPU port 8 when available
-Date: Thu,  3 Dec 2026 08:46:27 +0100
-Message-ID: <20261203074627.15461-1-zajec5@gmail.com>
-X-Mailer: git-send-email 2.51.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=whDpuSf0
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bFPTo9IhJsBPZVzMB08LOhwAq04a4yN5DDn/MsvxvKU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796284326; v=1; x=1796889126;
+ b=whDpuSf0kE9g8pxMYSor1Le0kq+m4Icn/GZAM0Cw9jkNa8Okl3SrxQf+g7Ir7xUFCHmVFFu4
+ RBq+J0qcfdE7QZ5LHrBVOQZlFn2x/pC1cnqjFOKpWQ3VylsC3FfaZkkGOaYm+e7gPWwxD4nf39J
+ u5nsDgUCW2KhE0dovtFPTRQc=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 9592dc38a39154d5;
+	Thu, 03 Dec 2026 07:52:06 +0000
+X-Mizu-Trace-ID: 9592dc38a39154d5
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 15:51:59 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
+	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
+ broadcast mode"
+Message-ID: <axEe43xZ6oilYqtp@fedora>
+References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+ <179627939130.3146.1019948269668529702@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,68 +69,131 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179627939130.3146.1019948269668529702@kernel.org>
 
-From: Rafał Miłecki <rafal@milecki.pl>
+On Thu, Dec 03, 2026 at 06:29:51AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Looking only at this commit: after the revert,
+>   bond_set_slave_arr() publishes bond->usable_slaves for…
+> - [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
+> 
+> --
+> 
+> Revert "bonding: do not set usable_slaves for broadcast mode"
+> 
+> This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
+> bond->usable_slaves in broadcast mode again. The goal is to let
+> bond_miimon_inspect() skip updelay when no slaves are usable. The
+> commit message says the follow-up patch, "bonding: update slave array
+> on link change for broadcast mode", handles the stale array side.
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> > index 042d7c75548fa..d6675e87d06b6 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
+> >  {
+> >  	struct bond_up_slave *usable, *all;
+> >  
+> > -	all = rtnl_dereference(bond->all_slaves);
+> > -	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> > -	kfree_rcu(all, rcu);
+> > -
+> > -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> > -		kfree_rcu(usable_slaves, rcu);
+> > -		return;
+> > -	}
+> > -
+> >  	usable = rtnl_dereference(bond->usable_slaves);
+> >  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+> 
+> [Severity: Low]
+> The changelog identifies the reverted commit and carries Cc: stable,
+> but there is no Fixes: trailer. This revert fixes a regression that
+> 45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
+> bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
+> no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
+> pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
+> broadcast mode")?
+> 
+> This matters for more than tidiness. Stable backport tooling uses
+> Fixes: to decide which trees need a patch. Patch 2/3 in this series
+> carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
+> for broadcast mode") and depends on this revert.
 
-Port 8 allows using all switch features as in opposite to ports 5 and 7.
+Stable tree will backport the whole series.
 
-Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
----
-V5: Prefer port 8 for all devices except BCM5325/5365 (not just Northstar)
-V4: Add check for NULL pointer
- 
- drivers/net/dsa/b53/b53_common.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+> 
+> Suppose only the follow-up is picked for a tree that already has
+> 45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
+> still there, so usable_slaves stays NULL. The new rebuild calls would
+> then not change the ignore_updelay decision at all.
+> 
+> Could the Fixes: tag be added in the next revision?
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..da78185fec11 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -758,6 +758,34 @@ void b53_disable_port(struct dsa_switch *ds, int port)
- }
- EXPORT_SYMBOL(b53_disable_port);
- 
-+static struct dsa_port *b53_preferred_default_local_cpu_port(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	struct dsa_port *cpu_dp;
-+
-+	/* BCM5325/5365 only have CPU port 5 (port 8 is an alias) */
-+	if (is5325(dev) || is5365(dev))
-+		return NULL;
-+
-+	/*
-+	 * Most devices have 3 CPU ports: 5 (IMP1), 7, 8 (IMP0). They are
-+	 * connected to separated Ethernet controllers. This design allows e.g.
-+	 * dual IMP setups where WAN traffic goes to port 5 and LAN traffic goes
-+	 * to port 8.
-+	 *
-+	 * Port 8 (IMP0) is the fully featured CPU port. Ports 5 and 7 support
-+	 * Broadcom header but don't support features that relay on trapping to
-+	 * CPU (e.g. EAP, STP).
-+	 *
-+	 * Prefer CPU port 8 if available.
-+	 */
-+	cpu_dp = dsa_to_port(ds, B53_CPU_PORT);
-+	if (cpu_dp && dsa_port_is_cpu(cpu_dp))
-+		return cpu_dp;
-+
-+	return NULL;
-+}
-+
- void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -2903,6 +2931,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
- 	.port_setup		= b53_setup_port,
- 	.port_enable		= b53_enable_port,
- 	.port_disable		= b53_disable_port,
-+	.preferred_default_local_cpu_port = b53_preferred_default_local_cpu_port,
- 	.support_eee		= b53_support_eee,
- 	.set_mac_eee		= b53_set_mac_eee,
- 	.set_ageing_time	= b53_set_ageing_time,
--- 
-2.51.0
+OK, if there is a new version, I can add the Fixes tag.
 
+> 
+> [Severity: Medium]
+> On its own, can this commit leave a stale usable_slaves array in
+> broadcast mode?
+> 
+> At this point in the series, broadcast mode rebuilds the array only in
+> bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
+> rebuilds it for BOND_MODE_XOR:
+> 
+> bond_miimon_link_change() {
+>     ...
+> 	case BOND_MODE_XOR:
+> 		bond_update_slave_arr(bond, NULL);
+> 		break;
+>     ...
+> }
+> 
+> bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
+> only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+> 
+> With miimon and updelay set, bond_enslave() puts a slave that already
+> has carrier into BOND_LINK_BACK:
+> 
+> 	if (bond->params.updelay) {
+> 		bond_set_slave_link_state(new_slave,
+> 					  BOND_LINK_BACK,
+> 		...
+> 
+> That means the array published at enslave time has count == 0.
+> bond_miimon_inspect() then sees this on every later pass:
+> 
+> 	if (usable_slaves && usable_slaves->count == 0)
+> 		ignore_updelay = true;
+> 
+> Wouldn't updelay be ignored permanently here? That is the behaviour
+> 45fc134bcfad fixed.
+> 
+> It can also go the other way. An array built while slaves were up stays
+> non-empty after every link drops. Wouldn't the first slave to recover
+> still wait out the full updelay, which is the symptom this revert is
+> meant to fix?
+> 
+> The next patch, "bonding: update slave array on link change for
+> broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
+> to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
+> bond_slave_netdev_event() and bond_open().
+
+As you said, the later patch fixed the issues.
+
+Thanks
+Hangbin
