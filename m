@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340721;
-	b=2aJnpxnZIdB5RZtKlnI1lDZsIoCTjJqEt5aNMtR0+YmfWW2tnIQSEwZgqwherMXnnkTd
-	 4NcbdHZXlSVeazI0W3SqFx/JV5gyuKqz1rcBvk74hyvfbz0cRxHqszqyxU4D3dmDRB4eS
-	 qgmmr1WxVWOeTvT8QEOx3TarUhaMsKELTIbLqA904k6GwhIQiPAhGeywokxwHnHCHdB2J
-	 JR1UBqFdrQvQsZvJI/jVARGd3dnvkkx8qrKJA4BAWStywm7BWpoMw9QoWfdnVKxund2l+
-	 gOaiR2tby9ae8pfVyq867LHTjUhrAQ/+ccdlP6T3qhNusOQnZPomtshhOfb/ASjSyVg==
+	t=1796341281;
+	b=X1Z4GnszKEu3BmzmcCqUQUnzW/izsshDvSZ3fwpzrAvMTZE+TwnRE5uDtjg2BDEZ1IH9
+	 7RqdZLG2/OXeI/qaNGZ8SiMgNuGD/Rhf5wPebjxkQ7Y6C4Otdd4pnqpRXrYcTWA/MsAs8
+	 5CQDhjol12G+pv706M1rCCDqXVG+UmuhmuTBS7ezx5ux2z/o17b90lKtx9OfpOhFOq0tx
+	 LKLF5Uc2lLhcY38LMTKgOUERH/CDZSY4dQ5MbTXI3AYZwemP9ZzPAe1UYh1wdVvvmSYOr
+	 HnhA0DGmx+K7wO+kW0EWTdxphxshvS11epBW3gIIz2X02WMFnNAp5D0enxLjIgOvyGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341281;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=;
-	b=q7qDy3OdKBFS8dT6nv/AmaEhSt39t0b6m4+vfMmoiOE37hS1kHQMygFs6VQFKgpMYDCj
-	 09ojBrNfHLd5Di5fE98RB05cInp0bM3HGT7mB/43uKla1YV8Eo9/25Gx8YgKWnyR29uBD
-	 l9vAp2I+5JRK72Pm88ACOD9dYcqNLTGNT8120/fa7v8qsHuBZpgCmPnlVySSEOrCWk3qU
-	 n2ow3XAzcENd2iSbznf8mpRM8OeGQipKxKQ8lB7ruWj6tkAbOMGDg3quHLP0mfH1Sw+0f
-	 YQpTbD9VN1M24bd6xetAV5QVtHR+fo5kfwm4creqTUV65nh7i9WBtUVh9ySCmNjUD+w==
+	bh=rnYmp5x/rTsPcZyu0cOMIWEbuJtgD+ypy0xa5iof2Bw=;
+	b=ikWBVQiW45P2FnY8z4g1ugFvvGYwLDDxPge47aw1zCic+uLm1ooxms6MoPLlRBBmPh/i
+	 oyLnac1NNeA0q73o1RpefaWzI29t3VuozpTrt5oOx7n13+4Ls5wagBle3wuTNN6m+qIzk
+	 fN5xjweLopUOPVmaf4JVQPzTo/xoxUIzZ8frlVPyd7j+yJ6O5D0RJYF6PXooWtBln1jY0
+	 8Qrm7BfrujlDC35W4Pk/PyrD1HQ+o/bfgLiVKXrNoO8r5SwDeoTMhObizDPvInMDKHq29
+	 oy4GOxRhxIqGKffXKk/nOSvcg37l+ejVFFrzr8GSNDNPGDn3CSSnaRWXBD/y1uQAukQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8cR6dDk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoYaYErd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC742606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 23:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501C5606A32F;
+	Thu,  3 Dec 2026 23:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8cR6dDk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6C61F0092B;
-	Thu,  3 Dec 2026 23:32:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoYaYErd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9E71F00931;
+	Thu,  3 Dec 2026 23:41:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796340721;
-	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=;
+	s=k20260515; t=1796341281;
+	bh=rnYmp5x/rTsPcZyu0cOMIWEbuJtgD+ypy0xa5iof2Bw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i8cR6dDkpp/Fz67UlhQGq8YFKSsW+UvZpP0nDCuS3/3SaOE2dzFsqgv28eo93xxD+
-	 VNsNa119gHJqJJgabJLTVhb7/az+4f5xTB/xS4eZGry311WHcxJFkM5KRVVK4hdUqH
-	 tzBQZL/ARNrlPRFhgIhNqlA25EtoXRhoe5QpQBdicdl+oYhS2j132jGm0HD6eVyBWl
-	 igAExT4stBJnNLUACPCw3w7CvZ9x1hL4ugkQYaF7W9+QUNg6yl8O/uPvrREqfWNam9
-	 vt0MAfDEcUw2Uwx7O2OHsIC0gfr2npHZR4VGoKUyRfdULOrVUGKizp4xL/TCWEybO9
-	 lnDE2xZJ+8bCg==
-Subject:
- Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe failure
+	b=UoYaYErd7sY1gOsbspSgWyxgIiG3xzZ7XH/mV8M3Igs6mpOc7veHPIe5PoFdpoTfD
+	 0c0C1Xs37LjsKkoVUaGEcgrtUKkEYji5igkJG116tR2dPpgKpv8t5UEii9rcRO6Wpb
+	 LMaqzr3K+ZakcPzyUUyC/HfP+H+3plI+KHRrRzXMizlQDP4iJXbmgMYmnJEpQfEN/L
+	 cnqACRiw6ew5udNMvLZ4Cf43UZjpvQeCuI/+pomfvV/GcZgyUF8U96xwAh2tijGqE+
+	 zxaS/wSNmnvk894jLDBNdL0bP2yDathO+FGe1+gu4LNA+tQxorDGLmvySheNllyC7e
+	 4zQtG3igj+ATA==
+Subject: Re: [PATCH net v5 09/10] net: au1000: keep the MAC stopped until the
+ PHY link is ready
 From: netdev-bot+sashiko@kernel.org
-To: fuwh1120@163.com
-Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+To: f.fainelli@gmail.com
+Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- david.wu@rock-chips.com, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com
-Date: Thu, 03 Dec 2026 23:31:59 +0000
-Message-ID: <179634071959.3146.8780794952618737741@kernel.org>
-In-Reply-To: <20261201082932.3199297-1-fuwh1120@163.com>
-References: <20261201082932.3199297-1-fuwh1120@163.com>
-X-sashiko-severity: High
+ hkallweit1@gmail.com, linux@armlinux.org.uk, shaojijie@huawei.com,
+ runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
+ danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
+ linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
+Date: Thu, 03 Dec 2026 23:41:19 +0000
+Message-ID: <179634127950.3146.17178958985267882353@kernel.org>
+In-Reply-To: <20261202224957.3043478-10-f.fainelli@gmail.com>
+References: <20261202224957.3043478-10-f.fainelli@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,131 +78,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch is incomplete.
-- [Low] The patch silently fixes a crash that the commit message never
-  mentions.
+- [Medium] au1000_resume() (drivers/net/ethernet/amd/au1000_eth.c) calls
+  phy_init_hw() and phy_resume() on the attached PHY before it checks…
+- [Low] net: au1000: missing discovery and runtime test context in
+  changelog
 
 --
 
-net: stmmac: rk: Fix clock reference leak on probe failure
+net: au1000: keep the MAC stopped until the PHY link is ready
 
-This patch changes rk_gmac_clk_init() to get the integrated PHY clock
-with devm_get_clk_from_child() instead of of_clk_get(). It also drops
-the matching clk_put() from rk_gmac_exit(). The goal is to stop leaking
-the clock reference when the platform init callback fails in
-stmmac_dvr_probe().
+This patch keeps au1000 MAC RX/TX disabled until phylib reports link up
+and stops the MAC on link-down. au1000_open() now resumes the PHY
+synchronously before MAC initialization. The patch also adds system
+sleep PM ops that manage PHY power from the MAC driver, and marks every
+PHY on the MDIO bus as mac_managed_pm.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> index a37df5767d84e..67561252224ae 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+> index ec28ed33bf698..5bfafe52020f6 100644
+> --- a/drivers/net/ethernet/amd/au1000_eth.c
+> +++ b/drivers/net/ethernet/amd/au1000_eth.c
 
 [ ... ]
 
-> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
->  
->  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
->  {
-> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
->  	struct rk_priv_data *bsp_priv = bsp_priv_;
->  
->  	rk_gmac_powerdown(bsp_priv);
->  
-> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
-> -		clk_put(bsp_priv->clk_phy);
-> -
+> +static int au1000_resume(struct device *device)
+> +{
+> +	struct net_device *dev = dev_get_drvdata(device);
+> +	struct au1000_private *aup = netdev_priv(dev);
+> +	unsigned long flags;
+> +	int ret = 0;
+> +
+> +	rtnl_lock();
+> +	spin_lock_irqsave(&aup->lock, flags);
+> +	aup->old_link = 0;
+> +	aup->old_speed = 0;
+> +	aup->old_duplex = -1;
+> +	spin_unlock_irqrestore(&aup->lock, flags);
+> +
+> +	if (dev->phydev) {
+> +		ret = phy_init_hw(dev->phydev);
+> +		if (ret)
+> +			goto err_reset;
+> +		ret = phy_resume(dev->phydev);
+> +		if (ret)
+> +			goto err_reset;
+> +	}
+> +
+> +	if (!netif_running(dev)) {
+> +		/* PHY reinitialization may have enabled the MAC for MDIO. */
+> +		au1000_reset_mac(dev);
+> +		netif_device_attach(dev);
+> +		goto out;
+> +	}
 
 [Severity: Low]
-This isn't a bug, but removing this dereference also changes behavior in
-a way the commit message doesn't mention.
+The changelog explains the mechanism in detail, but it still doesn't
+say how these problems were found or which of them were seen on real
+hardware.
 
-stmmac_dvr_probe() calls ->exit() whenever __stmmac_dvr_probe() fails:
+On v4 you replied that the open/close/open hang on MTX-1 was hit
+during hardware testing, and that the other issues were found by code
+inspection. Jakub asked for that to be recorded in the changelog when
+the series was reposted:
 
-	ret = __stmmac_dvr_probe(dev, plat_dat, res);
-	if (ret && plat_dat->exit)
-		plat_dat->exit(dev, plat_dat->bsp_priv);
+https://lore.kernel.org/r/20261121103844.2c27eba4@kernel.org
 
-Some of those failures happen before __stmmac_dvr_probe() reaches
-dev_set_drvdata(device, priv->dev):
+This patch now bundles several separate changes:
 
-- an invalid DMA config
-- a devm_alloc_etherdev_mqs() allocation failure
-- a devm_netdev_alloc_pcpu_stats() allocation failure
-- a stmmac_msi_init() failure
+  - the link-down MAC stop in au1000_adjust_link()
+  - the phy_init_hw()/phy_resume() ordering before au1000_init() in
+    au1000_open()
+  - the new au1000_suspend()/au1000_resume() PM ops
+  - setting mac_managed_pm on every PHY on the bus for the address 31
+    alias
+  - the failed-resume recovery through au1000_close()
 
-In those cases drvdata is still NULL. The old rk_gmac_exit() then
-computed netdev_priv(NULL) and read priv->plat, which would fault.
+>From your v4 reply, only the reopen hang appears to have been
+reproduced. A reader of the v5 log can't tell that.
 
-That dereference came from 1a62894e040d ("net: stmmac: rk: convert to
-init()/exit() methods"), not from fecd4d7eef8b.
+Could you add a short paragraph that says which changes fix the
+reproduced MTX-1 reopen hang and which ones come from inspection or
+review? Please also say whether the system sleep paths and the alias
+handling were exercised on MTX-1 at all. That would make it much
+easier to judge the Fixes: tag and the risk of backporting this to
+stable.
 
-Could the commit message say that this also fixes an oops on early probe
-failure? A Fixes: tag for 1a62894e040d would also show stable
-backporters which trees need it.
+[Severity: Medium]
+Does this power up the PHY of a down interface again after every
+system resume?
 
->  	reset_control_put(bsp_priv->phy_reset);
->  }
+Here is the sequence. First ifup, then ifdown. au1000_close() calls
+phy_stop(), and phylib suspends the PHY: genphy_suspend() sets
+BMCR_PDOWN and phydev->suspended becomes 1. On system suspend,
+au1000_suspend() takes the non-running branch. phy_suspend() returns
+early there because the PHY is already suspended.
 
-[Severity: High]
-Does bsp_priv->phy_reset still leak on the same failure path the commit
-message describes?
+On resume, phy_init_hw() and phy_resume() run before netif_running()
+is checked. On MTX-1 this reaches lan83c183_resume():
 
-rk_gmac_setup() takes phy_reset with the non-devm, exclusive getter. It
-does this under the same integrated_phy condition as clk_phy, and both
-came from fecd4d7eef8b:
-
-rk_gmac_setup() {
-    ...
-		if (bsp_priv->integrated_phy) {
-			bsp_priv->phy_reset = of_reset_control_get(plat->phy_node, NULL);
-    ...
-}
-
-rk_gmac_exit() is still the only place that releases it at runtime. When
-rk_gmac_init() fails, stmmac_dvr_probe() returns without calling
-->exit():
-
-stmmac_dvr_probe() {
-	if (plat_dat->init) {
-		ret = plat_dat->init(dev, plat_dat->bsp_priv);
-		if (ret)
-			return ret;
-	}
-    ...
-}
-
-The same thing happens when rk_gmac_clk_init() fails in
-rk_gmac_probe(). That includes -EPROBE_DEFER from
-devm_clk_bulk_get_optional() or from the new devm_get_clk_from_child():
-
-rk_gmac_probe() {
-    ...
-	ret = rk_gmac_clk_init(plat_dat);
+drivers/net/phy/smsc.c:lan83c183_resume() {
+	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+	...
 	if (ret)
-		return ret;
-    ...
+		msleep(500);
 }
 
-On the next probe attempt, could __reset_control_get_internal() find
-the leaked exclusive reset control and hit this?
+The !netif_running() branch then only resets the MAC and returns. The
+PHY stays powered, autonegotiates and shows link to the partner while
+the host interface is administratively down. phydev->state stays
+PHY_HALTED with suspended cleared until the next ifup/ifdown or system
+suspend. On MTX-1, each down interface also adds 500 ms to system
+resume.
 
-	if (WARN_ON(!rstc->shared || !shared))
-		return ERR_PTR(-EBUSY);
+Before this patch, phylib's MDIO bus PM handled the PHY.
+mdio_bus_phy_may_suspend() returns !phydev->suspended, which is false
+for a PHY that phy_stop() has already powered down. So
+mdio_bus_phy_resume() took the no_resume path and the close-time
+power-down survived sleep. That looks like the behaviour introduced by
+be9dad1f9f26, the commit this patch names in its Fixes: tag.
 
-If so, rk_gmac_setup() would print "No PHY reset control found." and set
-phy_reset to NULL.
+The commit message says:
 
-With phy_reset NULL, rk_gmac_integrated_ephy_powerup() skips its whole
-if (priv->phy_reset) block. That block holds the only write of
-RK_MACPHY_ENABLE. rk_gmac_integrated_ephy_powerdown() still writes
-RK_MACPHY_DISABLE.
+    Reinitialize and resume the attached PHY even when the interface is
+    down across sleep, then reset the MAC again to gate the clock enabled
+    by MDIO.
 
-After the first powerdown (suspend or remove), would the integrated PHY
-then stay disabled?
+It doesn't give a reason. au1000_open() now calls phy_init_hw() and
+phy_resume() itself, so is the resume needed here at all? It also
+seems to conflict with au1000_suspend(), which treats a non-running
+interface as one whose PHY should be suspended.
 
-Could phy_reset also be devm-managed here, for example with a devm
-reset getter or devm_add_action_or_reset()? That would cover both
-integrated PHY resources on these failure paths.
+Could the !netif_running() branch call phy_suspend() after the PHY is
+reinitialized and before au1000_reset_mac()?
+
+Two error paths appear to leave a similar gap. In au1000_open(), a
+phy_init_hw() or phy_resume() failure only resets the MAC, even if
+phy_init_hw() has already powered the PHY up:
+
+err_reset:
+	au1000_reset_mac(dev);
+	free_irq(dev->irq, dev);
+	return retval;
+
+In au1000_close(), after a failed system resume the state is already
+PHY_HALTED, so phy_stop() is skipped:
+
+	if (dev->phydev && dev->phydev->state != PHY_HALTED)
+		phy_stop(dev->phydev);
+
+phy_init_hw() may have reset and powered up the PHY on that failed
+resume path. In both cases nothing puts the PHY back into power-down.
+Should these paths also call phy_suspend()?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201082932.3199297-1-fuwh1120%40163.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202224957.3043478-1-f.fainelli%40gmail.com
