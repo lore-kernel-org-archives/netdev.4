@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300534;
-	b=sC20fRw6gXecn8RKw6B1WJrrARnVXfq9XLW3beWxMmI21zPd5rMmXiNN1F5k09TXlEbp
-	 6qhG53EIhno9fKa/xqrMUTB0sTScOEBmf7I93IAvF/zZoN077orvFfTH6eUfravzJA2TN
-	 8tcpoWsjNhLcKau8qU9GLx65lXQ1kW3/VroR6lhdgZ9mrNfxH47/qCWY/MqTzhvqOLtI3
-	 sqC7Qe8r9kbX7F3tYLaZzSFC/iAf3wM0Fcn0JUbw3TZW6yCyUbhGaW8AMRMgjsVfB5K0v
-	 xOsN2FoZfvXdWqVbyG7alwQUZb+vu9HvonOfQpwFQ3i8XB7VOVDUmiVWGW1vJ1lE+0g==
+	t=1796300665;
+	b=DdXyOJYVEyXFza0BLg/v62UsCkOhUc1PtzDQyx+wIIshe+k19RAbTDRMceJQf78w6SpW
+	 SdDAzZpT5vdRTchF/iwOkRDc83E3rVIP1hiDtVcUkrTjsrzx5HCB1N0uNL76Ff5naqIbH
+	 CEdGAy3k3vBnhFUvhBLD+Tn0EWmV+CIJxlUaxND6r4D4VLrVDwe6YJVQzrhxmwISEi3ME
+	 WHq/tMFUj6xBOhb6eInZiemc66IhAc1LUTXBdzHW330kJkIZiLbIApDlkm9Pj3xVE2olc
+	 mggfWc68MP4UUEOAc1PFOTgArJb1tumPUVp0jPywdW/d/GmyBCSLWGZItE8dZyuFA5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Qf7obt77fcztZyWGhyffgiLWDOva4rNPdcEkTPksU5k=;
-	b=rcxb2oD1SuIRVRSDwJMxRhb/al5QRobjZQ3iTh6buSyhL8r6FJEhQwT8ehCuS5Nt4WNR
-	 7Xnxn068RSevm2hqLJgdQA7YuLec66vNgQqOHAVk5rH79Hed2fxmaMpPjejEfetWgFe7O
-	 92oUuclHvCxsuu76AxcvCLDi637aF9eDAQ+/LmaEfRJznkzlDdywpaHTxKI5K6MjnDoyl
-	 n2KlnekC0asFP0QQEp/biVERhAa9xGG9tCgk5Au2VHRZYLQdpFO1GbHO2qan2/Bs3fo/2
-	 deMHT9nWFvtRDJs4Rsob3P+k9bWGBMpPeqjBA4i32bG901hroTY3/sRXLWYn4gjZK3Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wYVzZWXSB7HC8BJhSVByEsgCN6NmvmnzWuPWsC/KDZ4=;
+	b=VHm8/yqRaEdWCmJihaoLOcZUTF1C7/zTVsFk9HL5xEiF6AxdK1Tx8oCQJIyazl95pnWh
+	 Kw7Mrctuy3bFeNW1pJ++srdzpebKKrktK8t19HTYMcYGDvsqpoLZxtKB/5OXN77p7oSDL
+	 XYF9/zGZHgihfuuqoGgkK/92LI19m8OX8cE9Nka+hnVcm5CV9A+zIY5zPTAx0lvY/fPcU
+	 VNkKEGZsrBw8y4/3tBXyemKz+Oic6zLMDsgH87UEvujqn9o9fEbwE7S+2wwa/QhCjPXJG
+	 hWfl/na+HhUstMp/DnTUL/BZzA1qdU6lnkbAHVGjBo6KAIvmzlbFVkprI0lNuR3iZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmm3Rg2H;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGtzAGnN;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4924E606A335
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4924E606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21828606A699
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21828606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmm3Rg2H
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so2736038eec.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:22:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uGtzAGnN
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so117649005e9.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:24:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300532; x=1796905332; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796300661; x=1796905461; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qf7obt77fcztZyWGhyffgiLWDOva4rNPdcEkTPksU5k=;
-        b=cmm3Rg2HUmgiEhxnH1Xx9vPnw9hKhVJxdaVmGJJc+lhub/+K8tVp19ewxCvJ8uPNV3
-         KXg5xMwvI+kWaFlseG1koww33OS+RWFdsOhLnS9M4ATxQUCVx14K86aCPcIaQ2a4Rvzt
-         stIYL3c1Yilt3WueJKUKTRKG5pFGscHLI+G2qJ8YebPGwMi4BcTffqaNVHxeAFnID+sp
-         Ofv0n7jO3RMm6OWeGdwEk4jj6g84sLOE/FyqVJELuSVKXrXfo2birnYP1HOfFbequK+R
-         HNzatHAGAvnQz0TOu4YjGYB8eZcDOWL7vLIt7S6wrVuo/Th8JZVKWWFPXnrhHFzLpXBD
-         S4TA==
+        bh=wYVzZWXSB7HC8BJhSVByEsgCN6NmvmnzWuPWsC/KDZ4=;
+        b=uGtzAGnNDrjDTgBBIpEXVCuAKWIRcJHsGAi+kcoWDxUZA7glyqhwcfiWgq7/XCLexP
+         AfUk0oASov6NstHujvQOyH1H5Nk+A9TsASWaVrDTK5HswDN8PzJ2oEO3NjSxv85gWhL5
+         zXf++UeHntsA6vgRgc1It0dq7JQhyAlrafeWgR1G1KIW+RhlQN3c/ocyEI9S953oqZDA
+         oMeair1kHK7ouYa4yk6A8b5K/QRrQo6Cg/Z0r8RPbIIARYoPKTNDTCCvzpUyVvHfS4EJ
+         f79kwzTAXcN12wpfXHmiDgQ1RaLeUis/8+pgawbcMAC2NQwDOeNCJFPDU5lFxm+rYO6b
+         JfFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300532; x=1796905332;
+        d=1e100.net; s=20260707; t=1796300661; x=1796905461;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qf7obt77fcztZyWGhyffgiLWDOva4rNPdcEkTPksU5k=;
-        b=NBaO706LVtLlAZd4evsdhlJwS4D48zD1DoTGDNgGfzTujZERSk0ZOUHJAnDEiBa6ua
-         4Fr/kNnpGfOaezlVxnZS7ZZhY7/1OUE5rD9+jfBk3MK82330EI7KCTMSPkfibUicER5R
-         RXoVnEJ2YcfOGWIGd/ySvZAJOBgzdhSyox3HevTlI5D2EessIQm2XAs4TAeSD9plOcLu
-         j9lDca1BiGbnVgk/Lw94P4x4+OACY9WMncZdN7VBo7EFrA0f3NS4YFLR7Q8t+mbbdq7g
-         /emHunncDN9C5cAR37XSow0dcEinTSPijx7hkhiLoptW8ku4atQnH0VLrca+pCcQEe+E
-         408g==
-X-Forwarded-Encrypted: i=1; AL+hErH24qzgu+vWlXsVgybGTtgXjCemUm5jG6pOMOkZo/I7vlgQapabgDvOtZF0rNFz01gGo7ylsHE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XajaK7R3tndXjmfhfQhkeQRdPOHHrVJaT4mpoMT0TqENpGDSN
-	Dt/WVypFWsW40Jll4OQahTia38IzsL6UrBOZHfJDDekaIA93na3omAw=
-X-Gm-Gg: AZFdTZehSbgyycwa/ILPmFVBmXXe7aSvfXFu0or8GwCgdUCzlJNVjVGVaCRiPs/eHc6
-	uSlD3x4lEmnxmJLMh7R34UlRgsEYDbuV1sKszu32LlUvYxaf5drma/Xqc/ANqWGS2FEj71sVqYz
-	7u6YZDYOGgwNweRmmzY9z9qOjlwLuFX5yr56tAKQxjt7zKOoioel1M9AB1gUJ4B2GVteevUDQr3
-	Y7e+7m94QF0fMlWYs2TqNEwOwwOzrDcMH24s+9By2JankqJIl4hH0sDIMKJrkQYl3xXzVXTR0Fl
-	lbr4QtNxNfxWOMKiz8hTY+9oQyD5zVCe8u9YPUvH4XQTRuvBV+wyljhu5Yffu0MmUUCoPohqq6p
-	/SaaEC2LpYMLISQZq/QPvX0Z/EhH0RGSKvbwNTrZjxaW4qabyt3ZT/FEoYBe7H7wBy47aoMVqex
-	nPlNv6lYCQXDHpBVEBSuHDy7Kk13kz4hxSrZCC86qE5qVob53fVBgOf6p4zWT27Fw7p7k5siJ6R
-	ICvZWxUznRg5pA/dc+rJ0lbbr4dTZU/1LGcBr+dgUu1gb5sRMEBxVPMsypH4/cxksu5A0F/tPid
-	555v7l9brfaqbDltYi4Xg1o=
-X-Received: by 2002:a05:693c:42da:b0:386:95e7:8497 with SMTP id 5a478bee46e88-38695e790e1mr37727337eec.28.1796300531833;
-        Thu, 03 Dec 2026 04:22:11 -0800 (PST)
-Received: from localhost ([2a09:bac1:36c0:1f38::29e:f6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm163236914eec.11.2026.12.03.04.22.06
+        bh=wYVzZWXSB7HC8BJhSVByEsgCN6NmvmnzWuPWsC/KDZ4=;
+        b=1co89klRz4jtoTDBZRsDOePCdpn+MvCL3YCqPNB5nbKUgCzhQtL0l3NXsP60Kd8NmQ
+         C+2HnnWBNq+2IErvsZvF8Mwd0B+weP0oW6WMX7XILUVSvbx0865VRmygvDbp+qcsa+un
+         uBieBkatWwo9ToCDgu40+xj7PtoIcqW71HB/mAbPCDBPxCBFNgiZqPc7spBc1WBEw7Kc
+         Rrj0vWFkwOn5W6rDgYdqFsam4+LSzW1BA324b9HBWNdBUhBFyvaa35I3RTkwQlaUuwrv
+         rOAo0LMesmj83HD4Vc4MMwiHRO+6qXDdjPAkntsOSAPprThVNl91QMMynDIlQM0C7hD6
+         lF8w==
+X-Gm-Message-State: APuU4Z/Qr6+kpG7js0j5SH7ZOyn/xK19g9+WXDW6LNISSIt64ESAimcI
+	oivlOmL/nWSacqn1iDt75Tf0YhUgey+7jUESD3HmLUwSjQpymYxG0snjD3MrYlDr
+X-Gm-Gg: AZFdTZftfDk5ZBE3bOAyPtvkrBnRbBKA65xWKeRnJr293rKowF9P8VgyXKPaSqGXQ3I
+	9Aky90IIlUoSEA2RwKWqX80+2FgjpYO3nBqSe/fhYxVp8yglSlCQiUMnzAxjxlNLUjr0pZ2r5cx
+	Sz24Hjk/rX/3xmV+DfbY5/w8uohkTtbVTKhOWbRfQzhv7L74d0D5gef026EhrB56tQBqA6Zm1mq
+	CX1dxtMfCqZEkpDaxRLz3c9AyKrihwRr9VhKrSmQXOtPnB89A2Hpe5Zsns52kiq4D06d9y5QxXn
+	Xnq/mDrVECO2idsOQnfnnHL09zGToubdhOxU2F+IfJqgkFPmIdR5el6IP0Cn9SQ1qsKL+mJ4X6/
+	lzjuIyHlWQS/fe0d5eGkwlclRp0d8O6ezpMmH1wH4VlNO/p7b7wICLzQzh1qBvQ15lTdwl+x9/C
+	R2JYSLEunDaTNbTurJ4QC74Nd1lYXtfeA62XwKif1gZg5Y/ODQnSP7OqAiJfzRbR1BqHDhAUyC4
+	IZrR805Z3WKQqiOgcUe2tJwyvtL7BWuF1neOgXdGsuVEgSjp63vk8pMFZNbDRIbpD+7mPqzyiju
+	OFFnNzORL3t5hhgZlMId3aNvwSl2lYeMbTC00+sjZCrkAN+CRxtNZTGpjQNvoO1SzoOrWL+C9zQ
+	0k7GkK7B+3y5wPQKg3Dxkx3MqLiQ=
+X-Received: by 2002:a05:600c:3b1a:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bb8881d4damr911614195e9.28.1796300661150;
+        Thu, 03 Dec 2026 04:24:21 -0800 (PST)
+Received: from fedora-tap.advaoptical.com ([82.166.23.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm78708555e9.5.2026.12.03.04.24.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:22:11 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: mani@kernel.org,
-	shuah@kernel.org
-Cc: hangbin.liu@linux.dev,
+        Thu, 03 Dec 2026 04:24:20 -0800 (PST)
+From: Sagi Maimon <maimon.sagi@gmail.com>
+To: netdev@vger.kernel.org
+Cc: vadim.fedorenko@linux.dev,
+	richardcochran@gmail.com,
+	jiri@resnulli.us,
+	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	willemb@google.com,
 	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Murali Krishna <muralikrishna2444b@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>
-Subject: [PATCH net-next v4] selftests: net: add tests for the QRTR socket family
-Date: Thu,  3 Dec 2026 17:51:45 +0530
-Message-ID: <20261203122145.144381-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	willemb@google.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	Sagi Maimon <maimon.sagi@gmail.com>
+Subject: [PATCH net-next v2] ptp: ocp: add support for the ADVA TimeCard X2
+Date: Thu,  3 Dec 2026 14:24:16 +0200
+Message-ID: <20261203122416.425770-1-maimon.sagi@gmail.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,989 +108,521 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-net/qrtr has no test coverage in tools/testing/selftests, although the
-behaviour it exposes to userspace is well defined and testable without
-Qualcomm hardware: the local node always exists, and CONFIG_QRTR_TUN lets a
-test act as a QRTR endpoint.
+The ADVA TimeCard X2 (PCI ID ad5a:0420) keeps the PPS timestamper, the
+NMEA serial port, the I2C controller with the board EEPROMs and the TAP
+CPLD of the X1.  It has no signal generators or frequency counters, its
+firmware rather than the host keeps the clock's time of day on GNSS, its
+FPGA image is not updated from the host, and its two SMA connectors are
+internal to the card, out of the user's reach.
 
-Add tools/testing/selftests/net/qrtr with two programs.
+Add a resource table for it on top of ptp_ocp_adva_board_init(), with:
 
-qrtr_sock covers the AF_QIPCRTR socket contract: the ephemeral port range
-and the CAP_NET_ADMIN boundary documented above qrtr_port_assign(), the
-bind() rule that an address must name the socket's own node, rebinding,
-EADDRINUSE on a taken port, auto-bind on send, and local datagram delivery.
+ - no TOD block, since the firmware sets the time of day;
+ - no SMA op, since there are no connectors to configure;
+ - no SPI flash, since there is no FPGA image to write;
+ - a reduced attribute group: serial number, GNSS sync and CPLD status;
+ - has_cpld set, so the CPLD is identified and can be flashed through
+   devlink as on the X1.
+ - osa_version set: the image version register follows the layout of
+   the card's OSA software instead of the X1's - bit 31 marks the
+   loader and bits 15:0 hold the build - and devlink reports it as
+   4.<build>, the fixed tag 4 marking the new board.
 
-qrtr_endpoint covers frame validation in qrtr_endpoint_post() by writing
-crafted frames to /dev/qrtr-tun: length alignment, unknown protocol
-versions, truncated headers, bad declared sizes, control types whose
-payload is too small or which are addressed to an ordinary port, and the
-legacy 16-bit control port. Where possible each rejected frame fails only
-the check its test is named for, so removing that check makes the test
-fail. This is not possible for the two header length checks, nor on 64-bit
-for the size-larger-than-frame check; the test comments say why.
+Every board so far has a TOD block, SMA connectors and an FPGA flash, so
+allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
+unconditionally; it now returns early when there is no TOD block.  When
+sma_op is unset, ptp_ocp_adva_board_init() sets up no PTP pins and no
+SMA state, probe registers the dpll device without pins, and the debugfs
+summary neither prints SMA lines nor names an SMA as a signal source.
+ptp_ocp_adva_board_init() also derives the signal and frequency
+capabilities from signals_nr and freq_in_nr instead of setting them
+unconditionally, so the X2 advertises neither.  When there is no SPI
+flash, a devlink flash update without a component fails with
+-EOPNOTSUPP, rather than letting ptp_ocp_find_flash() walk the children
+of an invalid pointer derived from the NULL spi_flash.  The CPLD
+component is unaffected, and all other boards have all three and are
+unaffected.
 
-qrtr.sh loads the qrtr and qrtr-tun modules and runs both programs. The
-tests still skip on their own if the socket family or /dev/qrtr-tun is
-genuinely unavailable, so the suite is harmless on non-Qualcomm configs.
-If neither program passes a test, qrtr.sh exits with the kselftest skip
-code, so the run is reported as skipped rather than passed.
+Update the devlink documentation to match: the CPLD versions and the
+fw.cpld component now apply to the X2 as well, a flash update without
+a component is not supported there, and the fw version is 4.<build>.
 
-The tests were written with the help of an LLM coding assistant, from a
-prompt asking for selftests covering the AF_QIPCRTR socket contract and
-qrtr_endpoint_post() frame validation. Both C files and this changelog were
-drafted that way, then reviewed, corrected and run by hand. Writing them
-corrected two assumptions about the interface: that bind() treats
-sq_node == 0 as "any node", and that rebinding an already bound socket
-fails.
+The card also carries an AXI Ethernet MAC, which is added separately.
 
-Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+Tested on an ADVA TimeCard X2 with FPGA image 136.1089: the card
+probes, devlink reports the board, firmware and CPLD versions, read
+from the EEPROMs and the CPLD, and phc2sys tracks its PTP clock.
+
+Assisted-by: LLM sparse
+Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
 ---
 
-v4:
- - zero_size wrote a full frame with a declared size of 0, so the frame
-   length check rejected it too and the test still passed with the
-   zero-size check removed; write only the header (Sashiko review of v2
-   and v3)
- - unaligned_length had the same problem: a version 1 frame that passes
-   the frame length check is always a multiple of four bytes, so use a
-   version 2 header with three option bytes instead
- - say in the comments which checks cannot be isolated (both header
-   length checks, and on 64-bit size larger than frame), and drop the
-   claim that each frame is malformed in exactly one way
- - the file comment said every check in qrtr_endpoint_post() is reachable
-   through qrtr-tun; len == 0 is not, qrtr-tun rejects it first
- - qrtr_sock: bind_privileged_port checked the EACCES side only when run
-   as a normal user, so as root it could not notice the CAP_NET_ADMIN
-   check being removed. Drop CAP_NET_ADMIN inside the test and check both
-   sides in one run, at the port just below the ephemeral range;
-   bind_unprivileged_port drops it too before binding
- - qrtr_sock: no test checked the node a new socket is created on;
-   getsockname_unbound now checks that it is not 0
- - qrtr.sh: when every test in both programs skipped (for example run as
-   a normal user in a new network namespace), kselftest still reported
-   ok; exit with KSFT_SKIP then. A failure in either program still wins
- - keep Hangbin's Tested-by from v3; the test changes above came after
-   his run
+Notes:
+    v2:
+     - Keep fw_tag static: 4 for the X2, instead of the OSA release byte,
+       so devlink reports 4.<build>.  Update the devlink doc to match.
+       (Vadim)
+     - Advertise OCP_CAP_SIGNAL and OCP_CAP_FREQ only when the board has
+       signal generators and frequency inputs; the X2 has neither. (Vadim)
+     - Check sma_op once before the SMA loops in gpio_input_map() and
+       gpio_output_map(), and move the dpll pin registration into
+       ptp_ocp_dpll_pins_register(), which returns early without sma_op.
+       (Vadim)
+    
+    v1: https://lore.kernel.org/netdev/20261130143150.326311-1-maimon.sagi@gmail.com/
 
-Link: https://lore.kernel.org/r/20261202120303.257866-1-muralikrishna2444b@gmail.com [v3]
-Link: https://lore.kernel.org/r/20261201104515.45339-1-muralikrishna2444b@gmail.com [v2]
-Link: https://lore.kernel.org/r/20261124150753.115914-1-muralikrishna2444b@gmail.com [v1]
+ Documentation/networking/devlink/ptp_ocp.rst |  30 ++-
+ drivers/ptp/ptp_ocp.c                        | 250 +++++++++++++++----
+ 2 files changed, 221 insertions(+), 59 deletions(-)
 
-To check that each test depends on the check it is aimed at, I built a
-QEMU kernel (x86_64, KASAN) for each of 11 single changes to
-qrtr_endpoint_post(), each removing one check or normalisation (for the
-version check, unknown versions were parsed as version 1 instead). Eight
-of the changes make exactly one test fail, the one aimed at that check.
-The other three, removing either header length check or the
-size-larger-than-frame check, make no test fail, as the comments now
-explain; with either header length check removed, KASAN reports an
-out-of-bounds read. With the unmodified kernel all 13 qrtr_endpoint tests
-and all 12 qrtr_sock tests pass. v3's tests caught six of the eleven
-changes.
-
-The same was done for qrtr_sock, with 15 single changes to the socket
-code in af_qrtr.c, run both as root and as a normal user. With these tests
-14 of the changes make the test or tests aimed at them fail in both runs.
-Run as root, v3's tests missed three: the CAP_NET_ADMIN check, the node a
-socket is created on, and the clearing of the padding in the address
-recvmsg() returns. The padding change is still not caught: the test kernel
-zeroes stack memory, so the leak it guards against cannot happen there.
-
-Run as root through qrtr.sh on a stock x86_64 kernel (7.0.0-44-generic):
-
-  # Totals: pass:12 fail:0 xfail:0 xpass:0 skip:0 error:0
-  # Totals: pass:13 fail:0 xfail:0 xpass:0 skip:0 error:0
-
- MAINTAINERS                                   |   1 +
- tools/testing/selftests/Makefile              |   1 +
- tools/testing/selftests/net/qrtr/.gitignore   |   3 +
- tools/testing/selftests/net/qrtr/Makefile     |  13 +
- tools/testing/selftests/net/qrtr/config       |   2 +
- tools/testing/selftests/net/qrtr/qrtr.sh      |  43 ++
- .../selftests/net/qrtr/qrtr_endpoint.c        | 394 ++++++++++++++++++
- tools/testing/selftests/net/qrtr/qrtr_sock.c  | 356 ++++++++++++++++
- 8 files changed, 813 insertions(+)
- create mode 100644 tools/testing/selftests/net/qrtr/.gitignore
- create mode 100644 tools/testing/selftests/net/qrtr/Makefile
- create mode 100644 tools/testing/selftests/net/qrtr/config
- create mode 100755 tools/testing/selftests/net/qrtr/qrtr.sh
- create mode 100644 tools/testing/selftests/net/qrtr/qrtr_endpoint.c
- create mode 100644 tools/testing/selftests/net/qrtr/qrtr_sock.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 97308edec53d..cce309b30308 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23174,6 +23174,7 @@ S:	Maintained
- F:	include/trace/events/qrtr.h
- F:	include/uapi/linux/qrtr.h
- F:	net/qrtr/
-+F:	tools/testing/selftests/net/qrtr/
+diff --git a/Documentation/networking/devlink/ptp_ocp.rst b/Documentation/networking/devlink/ptp_ocp.rst
+index f94b759d9cd6..d49740e30c90 100644
+--- a/Documentation/networking/devlink/ptp_ocp.rst
++++ b/Documentation/networking/devlink/ptp_ocp.rst
+@@ -21,15 +21,17 @@ The ``ptp_ocp`` driver reports the following versions
+    * - ``fw``
+      - running
+      - Version of the firmware running on the card.  Reported as ``loader``
+-       instead when the card is running the firmware loader.
++       instead when the card is running the firmware loader.  On ADVA
++       TimeCard X2 boards it is ``4.<build>``, where ``<build>`` is the
++       build number of the card's OSA software.
+    * - ``board.id``
+      - fixed
+      - Board identifier, read from the on-card EEPROM.
+    * - ``cpld.id``
+      - fixed
+      - Lattice device ID (IDCODE) of the TAP CPLD, formatted as ``0x%08x``.
+-       Only present on ADVA TimeCard X1 boards, which are the only ones
+-       carrying that CPLD.  Reading it claims the shared I2C bus and
++       Only present on ADVA TimeCard X1 and X2 boards, which are the only
++       ones carrying that CPLD.  Reading it claims the shared I2C bus and
+        reprograms the on-card mux, so the driver does that from its own
+        worker and reports the cached value here; the version is omitted
+        until that read has succeeded.  The read is made once per binding
+@@ -54,17 +56,19 @@ selected with the component name.
+      - Description
+    * - (none)
+      - The card's own flash, written through the SPI controller the driver
+-       exposes.  The card runs the new image after its next reset.
++       exposes.  The card runs the new image after its next reset.  Not
++       supported on ADVA TimeCard X2 boards, whose FPGA image is not
++       updated from the host; the request fails with ``EOPNOTSUPP``.
+    * - ``fw.cpld``
+-     - The configuration flash of the TAP CPLD on ADVA TimeCard X1 boards,
+-       programmed over I2C with the MachXO3 in-system programming commands
+-       and activated with a REFRESH, so the new image runs immediately.
+-       The image is the raw configuration bitstream.  The only check the
+-       driver makes is that its length is a non-zero multiple of the
+-       16-byte page size, so a container such as ``.jed`` has to be
+-       converted first rather than passed through - one whose length
+-       happens to be a multiple of 16 would be programmed as if it were
+-       a bitstream.
++     - The configuration flash of the TAP CPLD on ADVA TimeCard X1 and X2
++       boards, programmed over I2C with the MachXO3 in-system programming
++       commands and activated with a REFRESH, so the new image runs
++       immediately.  The image is the raw configuration bitstream.  The
++       only check the driver makes is that its length is a non-zero
++       multiple of the 16-byte page size, so a container such as ``.jed``
++       has to be converted first rather than passed through - one whose
++       length happens to be a multiple of 16 would be programmed as if it
++       were a bitstream.
  
- QUALCOMM IPCC MAILBOX DRIVER
- M:	Manivannan Sadhasivam <mani@kernel.org>
-diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
-index c55d7792b27c..3d0916b60f45 100644
---- a/tools/testing/selftests/Makefile
-+++ b/tools/testing/selftests/Makefile
-@@ -97,6 +97,7 @@ TARGETS += net/openvswitch
- TARGETS += net/ovpn
- TARGETS += net/packetdrill
- TARGETS += net/ppp
-+TARGETS += net/qrtr
- TARGETS += net/rds
- TARGETS += net/tcp_ao
- TARGETS += nfsd
-diff --git a/tools/testing/selftests/net/qrtr/.gitignore b/tools/testing/selftests/net/qrtr/.gitignore
-new file mode 100644
-index 000000000000..cc2ea8a2b665
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/.gitignore
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+qrtr_endpoint
-+qrtr_sock
-diff --git a/tools/testing/selftests/net/qrtr/Makefile b/tools/testing/selftests/net/qrtr/Makefile
-new file mode 100644
-index 000000000000..f9814a5c3b4d
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/Makefile
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0
-+top_srcdir := ../../../../..
-+
-+CFLAGS += $(KHDR_INCLUDES) -Wall -Wextra -Wno-unused-parameter
-+
-+TEST_PROGS := qrtr.sh
-+
-+TEST_GEN_PROGS_EXTENDED := \
-+	qrtr_endpoint \
-+	qrtr_sock \
-+# end of TEST_GEN_PROGS_EXTENDED
-+
-+include ../../lib.mk
-diff --git a/tools/testing/selftests/net/qrtr/config b/tools/testing/selftests/net/qrtr/config
-new file mode 100644
-index 000000000000..0bdb8a4c5211
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/config
-@@ -0,0 +1,2 @@
-+CONFIG_QRTR=m
-+CONFIG_QRTR_TUN=m
-diff --git a/tools/testing/selftests/net/qrtr/qrtr.sh b/tools/testing/selftests/net/qrtr/qrtr.sh
-new file mode 100755
-index 000000000000..a5f162640966
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/qrtr.sh
-@@ -0,0 +1,43 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Run the QRTR selftests.
-+#
-+# CONFIG_QRTR and CONFIG_QRTR_TUN are modules in this directory's config, so
-+# load them before running: a test that skips because a module was not loaded
-+# reports the same "not run" as a test with nothing to check, which hides a
-+# regression instead of showing it. Both modprobes are quiet and their failure
-+# is ignored, so a built-in or absent QRTR still reaches the tests, which skip
-+# on their own if the socket family or /dev/qrtr-tun really is unavailable.
-+#
-+# kselftest_harness exits KSFT_PASS even when every test skipped, so the exit
-+# status cannot tell a skip from a pass. Read each program's Totals line
-+# instead: if neither program passed a single test, exit KSFT_SKIP. A failure
-+# in either program always wins.
-+
-+ksft_skip=4
-+
-+cd "$(dirname "$0")" || exit 1
-+
-+modprobe -q qrtr 2>/dev/null
-+modprobe -q qrtr-tun 2>/dev/null
-+
-+tmp=$(mktemp -d) || exit 1
-+trap 'rm -rf "$tmp"' EXIT
-+
-+ret=0
-+ran=0
-+
-+for t in qrtr_sock qrtr_endpoint; do
-+	echo "# $t"
-+	{ ./"$t" 2>&1; echo $? >"$tmp/rc"; } | tee "$tmp/out"
-+	[ "$(cat "$tmp/rc")" = 0 ] || ret=1
-+	grep -q '^# Totals: pass:0 ' "$tmp/out" || ran=1
-+done
-+
-+if [ $ret -eq 0 ] && [ $ran -eq 0 ]; then
-+	echo "# no QRTR test ran"
-+	exit $ksft_skip
-+fi
-+
-+exit $ret
-diff --git a/tools/testing/selftests/net/qrtr/qrtr_endpoint.c b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-new file mode 100644
-index 000000000000..e24650c1d0a3
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-@@ -0,0 +1,394 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Tests for QRTR frame validation in qrtr_endpoint_post().
-+ *
-+ * /dev/qrtr-tun (CONFIG_QRTR_TUN) lets userspace act as a QRTR endpoint:
-+ * a write() is copied and handed to qrtr_endpoint_post(), so its length and
-+ * header checks (apart from len == 0, which qrtr-tun rejects itself) are
-+ * reachable from here with no Qualcomm hardware. A rejected frame makes
-+ * write() fail with EINVAL; an accepted one returns the full length.
-+ *
-+ * Where possible, each rejected frame below fails only the check its test is
-+ * named for, so removing that check makes the test fail. That is not possible
-+ * for the version 1 and version 2 header length checks, nor on 64-bit for the
-+ * size-larger-than-frame check: other length checks reject the same frames,
-+ * so removing one of them does not change what write() returns. Those tests
-+ * still check that such frames are refused.
-+ *
-+ * On-wire header fields are little endian, and qrtr_endpoint_post() reads the
-+ * version from the first byte of the frame and decodes the rest with
-+ * le32_to_cpu()/le16_to_cpu(), so every multi-byte field is built with
-+ * htole32()/htole16() rather than in host order.
-+ */
-+
-+#include <endian.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdint.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#include <linux/qrtr.h>
-+#include <sys/socket.h>
-+
-+#include "../../kselftest_harness.h"
-+
-+/* From net/qrtr/af_qrtr.c */
-+#define QRTR_PROTO_VER_1	1
-+#define QRTR_PROTO_VER_2	3
-+#define QRTR_PORT_CTRL_LEGACY	0xffff
-+
-+/* A node id for the test endpoint, distinct from the local node (1). */
-+#define TEST_SRC_NODE		5
-+
-+/* An ordinary (non-control) port, inside the unprivileged ephemeral range. */
-+#define TEST_NORMAL_PORT	0x4321
-+
-+struct qrtr_hdr_v1 {
-+	__le32 version;
-+	__le32 type;
-+	__le32 src_node_id;
-+	__le32 src_port_id;
-+	__le32 confirm_rx;
-+	__le32 size;
-+	__le32 dst_node_id;
-+	__le32 dst_port_id;
-+} __attribute__((packed));
-+
-+struct qrtr_hdr_v2 {
-+	uint8_t version;
-+	uint8_t type;
-+	uint8_t flags;
-+	uint8_t optlen;
-+	__le32 size;
-+	__le16 src_node_id;
-+	__le16 src_port_id;
-+	__le16 dst_node_id;
-+	__le16 dst_port_id;
+ Programming the CPLD claims the shared I2C bus for the whole cycle, so
+ reads of the card's EEPROM block until it completes.  Progress is reported
+diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+index decc56892059..cd81970a12fc 100644
+--- a/drivers/ptp/ptp_ocp.c
++++ b/drivers/ptp/ptp_ocp.c
+@@ -41,6 +41,7 @@
+ #define PCI_VENDOR_ID_ADVA			0xad5a
+ #define PCI_DEVICE_ID_ADVA_TIMECARD		0x0400
+ #define PCI_DEVICE_ID_ADVA_TIMECARD_X1		0x0410
++#define PCI_DEVICE_ID_ADVA_TIMECARD_X2		0x0420
+ 
+ static struct class timecard_class = {
+ 	.name		= "timecard",
+@@ -81,7 +82,7 @@ struct ptp_ocp_servo_conf {
+ /*
+  * Combined servo + board-variant parameters for ADVA boards.
+  * Embedded in the resource table .extra so a single ptp_ocp_adva_board_init()
+- * can handle both ADVA and ADVA-X1 without per-variant init functions.
++ * can handle ADVA, ADVA-X1 and ADVA-X2 without per-variant init functions.
+  */
+ struct ptp_ocp_adva_info {
+ 	struct ptp_ocp_servo_conf	servo;
+@@ -92,6 +93,8 @@ struct ptp_ocp_adva_info {
+ 	const struct ocp_attr_group	*attr_groups;
+ 	/* x1: TAP CPLD present */
+ 	bool				has_cpld;
++	/* x2: image version in the OSA software format */
++	bool				osa_version;
+ };
+ 
+ #define OCP_CTRL_ENABLE		BIT(0)
+@@ -170,7 +173,7 @@ struct gpio_reg {
+ 	u32	gpio1;
+ 	u32	__pad0;
+ 	u32	gpio2;
+-	/* adva_x1: I2C bus ownership register; reserved on other variants */
++	/* adva_x1/x2: I2C bus ownership register; reserved on other variants */
+ 	u32	i2c_bus_ctrl;
+ };
+ 
+@@ -499,6 +502,7 @@ static const struct ocp_attr_group art_timecard_groups[];
+ static const struct ocp_attr_group adva_timecard_groups[];
+ 
+ static const struct ocp_attr_group adva_timecard_x1_groups[];
++static const struct ocp_attr_group adva_timecard_x2_groups[];
+ 
+ struct ptp_ocp_eeprom_map {
+ 	u16	off;
+@@ -1319,12 +1323,91 @@ static struct ocp_resource ocp_adva_x1_resource[] = {
+ 	{ }
+ };
+ 
++static struct ocp_resource ocp_adva_x2_resource[] = {
++	{
++		OCP_MEM_RESOURCE(reg),
++		.offset = 0x01000000, .size = 0x10000,
++	},
++	{
++		OCP_MEM_RESOURCE(pps_to_clk),
++		.offset = 0x01040000, .size = 0x10000,
++	},
++	{
++		/*
++		 * PPS timestamper.  X2 exposes no external timestampers, but
++		 * this block is what raises the per-second interrupt behind
++		 * PTP_ENABLE_PPS, so /dev/ppsN stays silent without it.
++		 */
++		OCP_EXT_RESOURCE(pps),
++		.offset = 0x010C0000, .size = 0x10000, .irq_vec = 0,
++		.extra = &(struct ptp_ocp_ext_info) {
++			.index = 5,
++			.irq_fcn = ptp_ocp_ts_irq,
++			.enable = ptp_ocp_ts_enable,
++		},
++	},
++	{
++		OCP_MEM_RESOURCE(image),
++		.offset = 0x00020000, .size = 0x1000,
++	},
++	{
++		/*
++		 * The gpio_reg block.  X2 has no SMA routing to configure, but
++		 * the window's i2c_bus_ctrl word carries the MicroBlaze I2C
++		 * bus-ownership handshake that CPLD access needs; see
++		 * adva_x1_bus_claim().  The X2 FPGA places it at 0x70000
++		 * rather than at 0x130000 as on the other ADVA boards.
++		 */
++		OCP_MEM_RESOURCE(pps_select),
++		.offset = 0x00070000, .size = 0x1000,
++	},
++	{
++		OCP_SERIAL_RESOURCE(port[PORT_NMEA]),
++		.offset = 0x00190000 + 0x1000, .irq_vec = 10,
++	},
++	{
++		OCP_I2C_RESOURCE(i2c_ctrl),
++		.offset = 0x00150000, .size = 0x10000, .irq_vec = 7,
++		.extra = &(struct ptp_ocp_i2c_info) {
++			.name = "xiic-i2c",
++			.fixed_rate = 50000000,
++			.data_size = sizeof(struct xiic_i2c_platform_data),
++			.data = &(struct xiic_i2c_platform_data) {
++				.num_devices = 2,
++				.devices = (struct i2c_board_info[]) {
++					{ I2C_BOARD_INFO("24c02", 0x50) },
++					{ I2C_BOARD_INFO("24mac402", 0x58),
++					  .platform_data = "mac" },
++				},
++			},
++		},
++	},
++	{
++		.setup = ptp_ocp_adva_board_init,
++		.extra = &(struct ptp_ocp_adva_info) {
++			.servo = {
++				.servo_offset_p = 0xc000,
++				.servo_offset_i = 0x1000,
++				.servo_drift_p = 0,
++				.servo_drift_i = 0,
++			},
++			.signals_nr   = 0,
++			.freq_in_nr   = 0,
++			.attr_groups  = adva_timecard_x2_groups,
++			.has_cpld     = true,
++			.osa_version  = true,
++		},
++	},
++	{ }
 +};
 +
-+/* One header plus one control packet: the smallest realistic valid frame. */
-+struct v1_frame {
-+	struct qrtr_hdr_v1 hdr;
-+	struct qrtr_ctrl_pkt pkt;
-+} __attribute__((packed));
+ static const struct pci_device_id ptp_ocp_pcidev_id[] = {
+ 	{ PCI_DEVICE_DATA(META, TIMECARD, &ocp_fb_resource) },
+ 	{ PCI_DEVICE_DATA(CELESTICA, TIMECARD, &ocp_fb_resource) },
+ 	{ PCI_DEVICE_DATA(OROLIA, ARTCARD, &ocp_art_resource) },
+ 	{ PCI_DEVICE_DATA(ADVA, TIMECARD, &ocp_adva_resource) },
+ 	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X1, &ocp_adva_x1_resource) },
++	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X2, &ocp_adva_x2_resource) },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(pci, ptp_ocp_pcidev_id);
+@@ -1933,6 +2016,12 @@ ptp_ocp_tod_init(struct ptp_ocp *bp)
+ {
+ 	u32 ctrl, reg;
+ 
++	/* The X2 maps no TOD block: its firmware keeps the clock's time of
++	 * day on GNSS.
++	 */
++	if (!bp->tod)
++		return;
 +
-+static void v1_init(struct v1_frame *f, uint32_t type)
-+{
-+	memset(f, 0, sizeof(*f));
-+	f->hdr.version = htole32(QRTR_PROTO_VER_1);
-+	f->hdr.type = htole32(type);
-+	f->hdr.src_node_id = htole32(TEST_SRC_NODE);
-+	f->hdr.src_port_id = htole32(QRTR_PORT_CTRL);
-+	f->hdr.size = htole32(sizeof(f->pkt));
-+	f->hdr.dst_node_id = htole32(0);
-+	f->hdr.dst_port_id = htole32(QRTR_PORT_CTRL);
-+	f->pkt.cmd = htole32(type);
-+}
+ 	ctrl = ioread32(&bp->tod->ctrl);
+ 	ctrl |= TOD_CTRL_PROTOCOL | TOD_CTRL_ENABLE;
+ 	ctrl &= ~(TOD_CTRL_DISABLE_FMT_A | TOD_CTRL_DISABLE_FMT_B);
+@@ -2189,6 +2278,11 @@ ptp_ocp_devlink_flash_update(struct devlink *devlink,
+ 		return err;
+ 	}
+ 
++	if (!bp->spi_flash) {
++		NL_SET_ERR_MSG_MOD(extack, "FPGA image update not supported");
++		return -EOPNOTSUPP;
++	}
 +
+ 	dev = ptp_ocp_find_flash(bp);
+ 	if (!dev) {
+ 		dev_err(&bp->pdev->dev, "Can't find Flash SPI adapter\n");
+@@ -3271,14 +3365,25 @@ ptp_ocp_adva_board_init(struct ptp_ocp *bp, struct ocp_resource *r)
+ 	bp->freq_in_nr  = info->freq_in_nr;
+ 
+ 	version = ioread32(&bp->image->version);
+-	/* if lower 16 bits are empty, this is the fw loader. */
+-	if ((version & 0xffff) == 0) {
+-		version = version >> 16;
+-		bp->fw_loader = true;
++	if (info->osa_version) {
++		/* OSA: bit 31 loader, bits 23:16 release, bits 15:0 build */
++		bp->fw_loader  = !!(version & BIT(31));
++		bp->fw_tag     = 4;
++		bp->fw_version = version & 0xffff;
++	} else {
++		/* if lower 16 bits are empty, this is the fw loader. */
++		if ((version & 0xffff) == 0) {
++			version = version >> 16;
++			bp->fw_loader = true;
++		}
++		bp->fw_tag     = 3;
++		bp->fw_version = version & 0xffff;
+ 	}
+-	bp->fw_tag     = 3;
+-	bp->fw_version = version & 0xffff;
+-	bp->fw_cap     = OCP_CAP_BASIC | OCP_CAP_SIGNAL | OCP_CAP_FREQ;
++	bp->fw_cap     = OCP_CAP_BASIC;
++	if (info->signals_nr)
++		bp->fw_cap |= OCP_CAP_SIGNAL;
++	if (info->freq_in_nr)
++		bp->fw_cap |= OCP_CAP_FREQ;
+ 
+ 	ptp_ocp_tod_init(bp);
+ 	ptp_ocp_nmea_out_init(bp);
+@@ -3288,10 +3393,13 @@ ptp_ocp_adva_board_init(struct ptp_ocp *bp, struct ocp_resource *r)
+ 	if (err)
+ 		return err;
+ 
+-	err = ptp_ocp_set_pins(bp);
+-	if (err)
+-		return err;
+-	ptp_ocp_sma_init(bp);
++	/* boards without user-accessible SMA connectors have no sma_op */
++	if (bp->sma_op) {
++		err = ptp_ocp_set_pins(bp);
++		if (err)
++			return err;
++		ptp_ocp_sma_init(bp);
++	}
+ 
+ 	bp->has_cpld = info->has_cpld;
+ 
+@@ -5180,12 +5288,37 @@ static const struct ocp_attr_group adva_timecard_x1_groups[] = {
+ 	{ },
+ };
+ 
 +/*
-+ * Bind a fresh socket to a given port on the local node. Returns the fd, or
-+ * -1 with errno set. bind() insists the address name the socket's own node,
-+ * so that is read back from the socket rather than assumed.
++ * X2 exposes the basic identity attributes plus the TAP CPLD status.  It
++ * has no user-accessible SMA connectors, signal generators or frequency
++ * inputs, so none of the SMA, signal or freq groups apply.
 + */
-+static int qrtr_bind_local(int *fdp, uint32_t port)
++static struct attribute *adva_timecard_x2_attrs[] = {
++	&dev_attr_serialnum.attr,
++	&dev_attr_gnss_sync.attr,
++	&dev_attr_cpld_status.attr,
++	NULL,
++};
++
++static const struct attribute_group adva_timecard_x2_group = {
++	.attrs = adva_timecard_x2_attrs,
++};
++
++static const struct ocp_attr_group adva_timecard_x2_groups[] = {
++	{ .cap = OCP_CAP_BASIC,	    .group = &adva_timecard_x2_group },
++	{ .cap = OCP_CAP_BASIC,	    .group = &ptp_ocp_timecard_tty_group },
++	{ },
++};
++
+ static void
+ gpio_input_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit,
+ 	       const char *def)
+ {
+ 	int i;
+ 
++	if (!bp->sma_op)
++		goto out;
++
+ 	for (i = 0; i < 4; i++) {
+ 		if (bp->sma[i].mode != SMA_MODE_IN)
+ 			continue;
+@@ -5194,6 +5327,7 @@ gpio_input_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit,
+ 			return;
+ 		}
+ 	}
++out:
+ 	if (!def)
+ 		def = "----";
+ 	strcpy(buf, def);
+@@ -5206,6 +5340,9 @@ gpio_output_map(char *buf, struct ptp_ocp *bp, u16 map[][2], u16 bit)
+ 	int i;
+ 
+ 	strcpy(ans, "----");
++	if (!bp->sma_op)
++		return;
++
+ 	for (i = 0; i < 4; i++) {
+ 		if (bp->sma[i].mode != SMA_MODE_OUT)
+ 			continue;
+@@ -5316,21 +5453,23 @@ ptp_ocp_summary_show(struct seq_file *s, void *data)
+ 		sma_val[1][1] = reg >> 16;
+ 	}
+ 
+-	sma1_show(dev, NULL, buf);
+-	seq_printf(s, "   sma1: %04x,%04x %s",
+-		   sma_val[0][0], sma_val[0][1], buf);
++	if (bp->sma_op) {
++		sma1_show(dev, NULL, buf);
++		seq_printf(s, "   sma1: %04x,%04x %s",
++			   sma_val[0][0], sma_val[0][1], buf);
+ 
+-	sma2_show(dev, NULL, buf);
+-	seq_printf(s, "   sma2: %04x,%04x %s",
+-		   sma_val[1][0], sma_val[1][1], buf);
++		sma2_show(dev, NULL, buf);
++		seq_printf(s, "   sma2: %04x,%04x %s",
++			   sma_val[1][0], sma_val[1][1], buf);
+ 
+-	sma3_show(dev, NULL, buf);
+-	seq_printf(s, "   sma3: %04x,%04x %s",
+-		   sma_val[2][0], sma_val[2][1], buf);
++		sma3_show(dev, NULL, buf);
++		seq_printf(s, "   sma3: %04x,%04x %s",
++			   sma_val[2][0], sma_val[2][1], buf);
+ 
+-	sma4_show(dev, NULL, buf);
+-	seq_printf(s, "   sma4: %04x,%04x %s",
+-		   sma_val[3][0], sma_val[3][1], buf);
++		sma4_show(dev, NULL, buf);
++		seq_printf(s, "   sma4: %04x,%04x %s",
++			   sma_val[3][0], sma_val[3][1], buf);
++	}
+ 
+ 	if (bp->ts0) {
+ 		ts_reg = bp->ts0->mem;
+@@ -5952,12 +6091,48 @@ ptp_ocp_sync_work(struct work_struct *work)
+ 	queue_delayed_work(system_power_efficient_wq, &bp->sync_work, HZ);
+ }
+ 
++static int
++ptp_ocp_dpll_pins_register(struct ptp_ocp *bp, u64 clkid)
 +{
-+	struct sockaddr_qrtr sq = {};
-+	socklen_t len = sizeof(sq);
-+	int fd;
++	int err, i;
 +
-+	fd = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	if (fd < 0)
-+		return -1;
++	/* boards without user-accessible SMA connectors have no SMA pins */
++	if (!bp->sma_op)
++		return 0;
 +
-+	if (getsockname(fd, (struct sockaddr *)&sq, &len)) {
-+		close(fd);
-+		return -1;
++	for (i = 0; i < OCP_SMA_NUM; i++) {
++		bp->sma[i].dpll_pin = dpll_pin_get(clkid, i, THIS_MODULE,
++						   &bp->sma[i].dpll_prop,
++						   &bp->sma[i].tracker);
++		if (IS_ERR(bp->sma[i].dpll_pin)) {
++			err = PTR_ERR(bp->sma[i].dpll_pin);
++			goto out;
++		}
++
++		err = dpll_pin_register(bp->dpll, bp->sma[i].dpll_pin,
++					&dpll_pins_ops, &bp->sma[i]);
++		if (err) {
++			dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
++			goto out;
++		}
 +	}
 +
-+	sq.sq_family = AF_QIPCRTR;
-+	sq.sq_port = port;
-+
-+	if (bind(fd, (struct sockaddr *)&sq, sizeof(sq))) {
-+		close(fd);
-+		return -1;
-+	}
-+
-+	*fdp = fd;
 +	return 0;
-+}
-+
-+FIXTURE(tun)
-+{
-+	int fd;
-+};
-+
-+FIXTURE_SETUP(tun)
-+{
-+	self->fd = open("/dev/qrtr-tun", O_RDWR | O_NONBLOCK);
-+	if (self->fd < 0) {
-+		if (errno == ENOENT)
-+			SKIP(return,
-+			     "no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n");
-+		if (errno == EACCES || errno == EPERM)
-+			SKIP(return, "/dev/qrtr-tun needs root");
-+		ASSERT_LE(0, self->fd);
++out:
++	while (i--) {
++		dpll_pin_unregister(bp->dpll, bp->sma[i].dpll_pin,
++				    &dpll_pins_ops, &bp->sma[i]);
++		dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
 +	}
++	return err;
 +}
 +
-+FIXTURE_TEARDOWN(tun)
-+{
-+	if (self->fd >= 0)
-+		close(self->fd);
-+}
-+
-+/* Baseline: a well formed HELLO to the control port is accepted. */
-+TEST_F(tun, valid_hello)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+
-+	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
-+}
-+
-+/*
-+ * A length that is not a multiple of four is rejected before anything else.
-+ * A version 1 frame cannot isolate that check, because its header is 32 bytes
-+ * and the length must equal the padded payload plus the header. A version 2
-+ * header with three option bytes can: the frame below is 16 + 3 + 20 bytes,
-+ * consistent with its declared size and addressed to the control port, so the
-+ * alignment check is the only thing that rejects it.
-+ */
-+TEST_F(tun, unaligned_length)
-+{
-+	uint8_t buf[sizeof(struct qrtr_hdr_v2) + 3 +
-+		    sizeof(struct qrtr_ctrl_pkt)] = {};
-+	struct qrtr_ctrl_pkt pkt = {};
-+	struct qrtr_hdr_v2 hdr = {};
-+
-+	hdr.version = QRTR_PROTO_VER_2;
-+	hdr.type = QRTR_TYPE_HELLO;
-+	hdr.optlen = 3;
-+	hdr.size = htole32(sizeof(pkt));
-+	hdr.src_node_id = htole16(TEST_SRC_NODE);
-+	hdr.src_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
-+	hdr.dst_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
-+	pkt.cmd = htole32(QRTR_TYPE_HELLO);
-+
-+	memcpy(buf, &hdr, sizeof(hdr));
-+	memcpy(buf + sizeof(hdr) + 3, &pkt, sizeof(pkt));
-+
-+	EXPECT_EQ(-1, write(self->fd, buf, sizeof(buf)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * Only protocol versions 1 and 3 exist. Apart from the version byte both
-+ * frames are valid version 1 HELLOs, so an unknown version parsed as
-+ * version 1 would be accepted.
-+ */
-+TEST_F(tun, bad_version)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.version = htole32(2);
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.version = htole32(0xff);
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * A frame shorter than the version 1 header cannot carry one. The size checks
-+ * reject these too, so without this check write() still fails, but the
-+ * header is read past the end of the frame (KASAN reports it).
-+ */
-+TEST_F(tun, truncated_v1_header)
-+{
-+	struct v1_frame f;
-+	size_t len;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+
-+	for (len = 4; len < sizeof(struct qrtr_hdr_v1); len += 4) {
-+		EXPECT_EQ(-1, write(self->fd, &f, len));
-+		EXPECT_EQ(EINVAL, errno);
-+	}
-+}
-+
-+/*
-+ * A frame shorter than the version 2 header cannot carry one. As above, the
-+ * size checks also reject these; this check is what stops the header being
-+ * read past the end of the frame.
-+ */
-+TEST_F(tun, truncated_v2_header)
-+{
-+	struct qrtr_hdr_v2 hdr = {};
-+	size_t len;
-+
-+	hdr.version = QRTR_PROTO_VER_2;
-+	hdr.type = QRTR_TYPE_HELLO;
-+
-+	for (len = 4; len < sizeof(hdr); len += 4) {
-+		EXPECT_EQ(-1, write(self->fd, &hdr, len));
-+		EXPECT_EQ(EINVAL, errno);
-+	}
-+}
-+
-+/*
-+ * A declared payload size of zero is rejected. Only the header is written, so
-+ * the frame length equals the header length plus the (empty) padded payload
-+ * and the zero-size check is the only thing that rejects it.
-+ */
-+TEST_F(tun, zero_size)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.size = htole32(0);
-+
-+	EXPECT_EQ(-1, write(self->fd, &f.hdr, sizeof(f.hdr)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * A declared size larger than the frame is rejected: it would over-read. The
-+ * frame length check rejects this frame as well, so this test cannot tell the
-+ * two checks apart; on 64-bit no frame can.
-+ */
-+TEST_F(tun, size_exceeds_frame)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.size = htole32(sizeof(f) + 64);
-+
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/* The frame length must be exactly the header plus the padded payload. */
-+TEST_F(tun, size_does_not_match_length)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	/* Fits in the frame, but leaves four unaccounted trailing bytes. */
-+	f.hdr.size = htole32(sizeof(f.pkt) - 4);
-+
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * NEW_SERVER and RESUME_TX are parsed as a struct qrtr_ctrl_pkt, so a
-+ * payload too small to hold one must be rejected rather than read past.
-+ */
-+TEST_F(tun, control_payload_too_small)
-+{
-+	struct {
-+		struct qrtr_hdr_v1 hdr;
-+		uint32_t body;
-+	} __attribute__((packed)) f;
-+
-+	memset(&f, 0, sizeof(f));
-+	f.hdr.version = htole32(QRTR_PROTO_VER_1);
-+	f.hdr.src_node_id = htole32(TEST_SRC_NODE);
-+	f.hdr.src_port_id = htole32(QRTR_PORT_CTRL);
-+	f.hdr.size = htole32(sizeof(f.body));
-+	f.hdr.dst_port_id = htole32(QRTR_PORT_CTRL);
-+
-+	f.hdr.type = htole32(QRTR_TYPE_NEW_SERVER);
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	f.hdr.type = htole32(QRTR_TYPE_RESUME_TX);
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * DATA addressed to an ordinary port is accepted and delivered. This is the
-+ * positive half of control_type_to_normal_port below: it shows that a frame
-+ * to TEST_NORMAL_PORT does reach qrtr_port_lookup() and succeeds, so the
-+ * EINVAL that test expects can only come from the control-type check.
-+ */
-+TEST_F(tun, data_to_normal_port)
-+{
-+	struct v1_frame f;
-+	int peer;
-+
-+	if (qrtr_bind_local(&peer, TEST_NORMAL_PORT))
-+		SKIP(return, "cannot bind AF_QIPCRTR port (CONFIG_QRTR=n?)");
-+
-+	v1_init(&f, QRTR_TYPE_DATA);
-+	f.hdr.dst_port_id = htole32(TEST_NORMAL_PORT);
-+
-+	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
-+
-+	close(peer);
-+}
-+
-+/*
-+ * Only DATA and RESUME_TX may be addressed to an ordinary port. A control
-+ * message aimed at a normal port is rejected.
-+ *
-+ * A socket must be bound to the destination port for this to mean anything:
-+ * with nothing bound, qrtr_port_lookup() fails and qrtr_endpoint_post()
-+ * returns -EINVAL from there instead, so the test would still pass if the
-+ * control-type check were removed.
-+ */
-+TEST_F(tun, control_type_to_normal_port)
-+{
-+	struct v1_frame f;
-+	int peer;
-+
-+	if (qrtr_bind_local(&peer, TEST_NORMAL_PORT))
-+		SKIP(return, "cannot bind AF_QIPCRTR port (CONFIG_QRTR=n?)");
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.dst_port_id = htole32(TEST_NORMAL_PORT);
-+
-+	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	close(peer);
-+}
-+
-+/* The legacy 16-bit control port number is still understood. */
-+TEST_F(tun, legacy_control_port)
-+{
-+	struct v1_frame f;
-+
-+	v1_init(&f, QRTR_TYPE_HELLO);
-+	f.hdr.dst_port_id = htole32(QRTR_PORT_CTRL_LEGACY);
-+
-+	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
-+}
-+
-+/* A version 2 header is accepted on its own terms. */
-+TEST_F(tun, valid_v2_hello)
-+{
-+	struct {
-+		struct qrtr_hdr_v2 hdr;
-+		struct qrtr_ctrl_pkt pkt;
-+	} f;
-+
-+	memset(&f, 0, sizeof(f));
-+	f.hdr.version = QRTR_PROTO_VER_2;
-+	f.hdr.type = QRTR_TYPE_HELLO;
-+	f.hdr.size = htole32(sizeof(f.pkt));
-+	f.hdr.src_node_id = htole16(TEST_SRC_NODE);
-+	f.hdr.src_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
-+	f.hdr.dst_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
-+	f.pkt.cmd = htole32(QRTR_TYPE_HELLO);
-+
-+	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/net/qrtr/qrtr_sock.c b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-new file mode 100644
-index 000000000000..96ff91f21d76
---- /dev/null
-+++ b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-@@ -0,0 +1,356 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Tests for the AF_QIPCRTR socket address family.
-+ *
-+ * These exercise the port assignment contract documented above
-+ * qrtr_port_assign() in net/qrtr/af_qrtr.c, the bind() address rules in
-+ * qrtr_bind(), and local datagram delivery between two sockets on the local
-+ * node. No QRTR endpoint and no Qualcomm hardware is required: the local
-+ * node always exists.
-+ */
-+
-+#include <errno.h>
-+#include <string.h>
-+#include <unistd.h>
-+
-+#include <linux/capability.h>
-+#include <linux/qrtr.h>
-+#include <sys/socket.h>
-+#include <sys/syscall.h>
-+
-+#include "../../kselftest_harness.h"
-+
-+/* From net/qrtr/af_qrtr.c. Ports below the ephemeral range are privileged. */
-+#define QRTR_MIN_EPH_SOCKET	0x4000u
-+#define QRTR_MAX_EPH_SOCKET	0x7fffu
-+
-+FIXTURE(qrtr)
-+{
-+	int fd;
-+	__u32 node;	/* this socket's own node id */
-+};
-+
-+FIXTURE_SETUP(qrtr)
-+{
-+	struct sockaddr_qrtr sq = {};
-+	socklen_t len = sizeof(sq);
-+
-+	self->fd = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	if (self->fd < 0 &&
-+	    (errno == EAFNOSUPPORT || errno == EPROTONOSUPPORT))
-+		SKIP(return, "AF_QIPCRTR not supported (CONFIG_QRTR=n?)");
-+	ASSERT_LE(0, self->fd);
-+
-+	/*
-+	 * A fresh socket already knows which node it lives on; bind() insists
-+	 * on being given that same value, so every test needs it.
-+	 */
-+	ASSERT_EQ(0, getsockname(self->fd, (struct sockaddr *)&sq, &len));
-+	self->node = sq.sq_node;
-+}
-+
-+FIXTURE_TEARDOWN(qrtr)
-+{
-+	if (self->fd >= 0)
-+		close(self->fd);
-+}
-+
-+static int qrtr_bind_port(int fd, __u32 node, __u32 port)
-+{
-+	struct sockaddr_qrtr sq = {
-+		.sq_family = AF_QIPCRTR,
-+		.sq_node = node,
-+		.sq_port = port,
-+	};
-+
-+	return bind(fd, (struct sockaddr *)&sq, sizeof(sq));
-+}
-+
-+/*
-+ * The port checks below depend on CAP_NET_ADMIN, and selftests usually run as
-+ * root. Reading and dropping the effective capability lets one run check both
-+ * sides of the check. The harness forks per test, so a drop stays in that test.
-+ */
-+static int net_admin_caps(struct __user_cap_data_struct *data)
-+{
-+	struct __user_cap_header_struct hdr = {
-+		.version = _LINUX_CAPABILITY_VERSION_3,
-+	};
-+
-+	return syscall(SYS_capget, &hdr, data);
-+}
-+
-+static bool has_net_admin(void)
-+{
-+	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3] = {};
-+
-+	return !net_admin_caps(data) &&
-+	       (data[0].effective & (1u << CAP_NET_ADMIN));
-+}
-+
-+static int drop_net_admin(void)
-+{
-+	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3] = {};
-+	struct __user_cap_header_struct hdr = {
-+		.version = _LINUX_CAPABILITY_VERSION_3,
-+	};
-+
-+	if (net_admin_caps(data))
-+		return -1;
-+	data[0].effective &= ~(1u << CAP_NET_ADMIN);
-+	return syscall(SYS_capset, &hdr, data);
-+}
-+
-+static __u32 qrtr_port(struct __test_metadata *_metadata, int fd)
-+{
-+	struct sockaddr_qrtr sq = {};
-+	socklen_t len = sizeof(sq);
-+
-+	ASSERT_EQ(0, getsockname(fd, (struct sockaddr *)&sq, &len));
-+	return sq.sq_port;
-+}
-+
-+/* A socket is unbound until it is bound: getsockname() reports port 0. */
-+TEST_F(qrtr, getsockname_unbound)
-+{
-+	struct sockaddr_qrtr sq = {};
-+	socklen_t len = sizeof(sq);
-+
-+	ASSERT_EQ(0, getsockname(self->fd, (struct sockaddr *)&sq, &len));
-+	EXPECT_EQ(sizeof(sq), (size_t)len);
-+	EXPECT_EQ(AF_QIPCRTR, sq.sq_family);
-+	EXPECT_EQ(0u, sq.sq_port);
-+	/*
-+	 * A socket is created on the local node, which is never 0. Without
-+	 * this check a socket left on node 0 would pass every other test,
-+	 * since they all take the node from getsockname().
-+	 */
-+	EXPECT_NE(0u, sq.sq_node);
-+}
-+
-+/*
-+ * bind() requires the address to name the socket's own node. Unlike most
-+ * families, zero does not mean "any node".
-+ */
-+TEST_F(qrtr, bind_foreign_node_rejected)
-+{
-+	EXPECT_EQ(-1, qrtr_bind_port(self->fd, self->node + 1, 0));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	if (self->node != 0) {
-+		EXPECT_EQ(-1, qrtr_bind_port(self->fd, 0, 0));
-+		EXPECT_EQ(EINVAL, errno);
-+	}
-+}
-+
-+/* A too-short or wrong-family address is rejected. */
-+TEST_F(qrtr, bind_bad_addr)
-+{
-+	struct sockaddr_qrtr sq = {
-+		.sq_family = AF_QIPCRTR,
-+		.sq_node = self->node,
-+		.sq_port = 0,
-+	};
-+
-+	EXPECT_EQ(-1, bind(self->fd, (struct sockaddr *)&sq, sizeof(sq) - 1));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	sq.sq_family = AF_INET;
-+	EXPECT_EQ(-1, bind(self->fd, (struct sockaddr *)&sq, sizeof(sq)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+/*
-+ * Binding port 0 assigns an ephemeral port inside the documented range. Only
-+ * the lower bound is observable here: the first free port is taken, so the
-+ * upper bound would need the whole range in use.
-+ */
-+TEST_F(qrtr, bind_ephemeral_in_range)
-+{
-+	__u32 port;
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, 0));
-+
-+	port = qrtr_port(_metadata, self->fd);
-+	EXPECT_LE(QRTR_MIN_EPH_SOCKET, port);
-+	EXPECT_GE(QRTR_MAX_EPH_SOCKET, port);
-+}
-+
-+/*
-+ * A port at or above the ephemeral range may be claimed by any user, so the
-+ * bind must succeed even with CAP_NET_ADMIN dropped.
-+ */
-+TEST_F(qrtr, bind_unprivileged_port)
-+{
-+	const __u32 want = QRTR_MIN_EPH_SOCKET + 0x1000;
-+
-+	ASSERT_EQ(0, drop_net_admin());
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, want));
-+	EXPECT_EQ(want, qrtr_port(_metadata, self->fd));
-+}
-+
-+/*
-+ * A port below the ephemeral range requires CAP_NET_ADMIN. With the
-+ * capability the bind succeeds; after dropping it, a bind just below the
-+ * range must fail with EACCES. Run as root, both sides are checked.
-+ */
-+TEST_F(qrtr, bind_privileged_port)
-+{
-+	int other;
-+
-+	if (has_net_admin()) {
-+		EXPECT_EQ(0, qrtr_bind_port(self->fd, self->node, 0x100));
-+		ASSERT_EQ(0, drop_net_admin());
-+	}
-+
-+	other = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, other);
-+
-+	EXPECT_EQ(-1, qrtr_bind_port(other, self->node,
-+				     QRTR_MIN_EPH_SOCKET - 1));
-+	EXPECT_EQ(EACCES, errno);
-+
-+	close(other);
-+}
-+
-+/* Two sockets cannot hold the same port. */
-+TEST_F(qrtr, bind_port_in_use)
-+{
-+	const __u32 port = QRTR_MIN_EPH_SOCKET + 0x2000;
-+	int other;
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, port));
-+
-+	other = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, other);
-+
-+	EXPECT_EQ(-1, qrtr_bind_port(other, self->node, port));
-+	EXPECT_EQ(EADDRINUSE, errno);
-+
-+	close(other);
-+}
-+
-+/*
-+ * Rebinding is permitted: the socket moves to the new port and releases the
-+ * old one, which another socket may then take.
-+ */
-+TEST_F(qrtr, rebind_moves_port)
-+{
-+	const __u32 port_a = QRTR_MIN_EPH_SOCKET + 0x2100;
-+	const __u32 port_b = QRTR_MIN_EPH_SOCKET + 0x2200;
-+	int other;
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, port_a));
-+	ASSERT_EQ(port_a, qrtr_port(_metadata, self->fd));
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, port_b));
-+	EXPECT_EQ(port_b, qrtr_port(_metadata, self->fd));
-+
-+	/* The first port must have been released. */
-+	other = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, other);
-+	EXPECT_EQ(0, qrtr_bind_port(other, self->node, port_a));
-+	close(other);
-+}
-+
-+/* Binding the port a socket already holds is a no-op, not an error. */
-+TEST_F(qrtr, rebind_same_port)
-+{
-+	const __u32 port = QRTR_MIN_EPH_SOCKET + 0x2300;
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, port));
-+	EXPECT_EQ(0, qrtr_bind_port(self->fd, self->node, port));
-+	EXPECT_EQ(port, qrtr_port(_metadata, self->fd));
-+}
-+
-+/* A datagram sent to a port on the local node is delivered to that socket. */
-+TEST_F(qrtr, local_datagram)
-+{
-+	struct sockaddr_qrtr peer_addr = {};
-+	static const char msg[] = "qrtr";
-+	struct sockaddr_qrtr from = {};
-+	char buf[sizeof(msg)] = {};
-+	socklen_t fromlen;
-+	__u32 self_port;
-+	int peer;
-+
-+	peer_addr.sq_family = AF_QIPCRTR;
-+	peer_addr.sq_node = self->node;
-+	fromlen = sizeof(from);
-+
-+	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, 0));
-+	self_port = qrtr_port(_metadata, self->fd);
-+
-+	peer = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, peer);
-+	ASSERT_EQ(0, qrtr_bind_port(peer, self->node, 0));
-+	peer_addr.sq_port = qrtr_port(_metadata, peer);
-+
-+	ASSERT_EQ((ssize_t)sizeof(msg),
-+		  sendto(self->fd, msg, sizeof(msg), 0,
-+			 (struct sockaddr *)&peer_addr, sizeof(peer_addr)));
-+
-+	ASSERT_EQ((ssize_t)sizeof(msg),
-+		  recvfrom(peer, buf, sizeof(buf), 0,
-+			   (struct sockaddr *)&from, &fromlen));
-+
-+	EXPECT_EQ(0, memcmp(msg, buf, sizeof(msg)));
-+	EXPECT_EQ(sizeof(from), (size_t)fromlen);
-+	EXPECT_EQ(AF_QIPCRTR, from.sq_family);
-+	EXPECT_EQ(self->node, from.sq_node);
-+	EXPECT_EQ(self_port, from.sq_port);
-+
-+	close(peer);
-+}
-+
-+/* An unbound sender is auto-bound by sendto(), inside the ephemeral range. */
-+TEST_F(qrtr, autobind_on_send)
-+{
-+	struct sockaddr_qrtr peer_addr = {};
-+	static const char msg[] = "auto";
-+	__u32 port;
-+	int peer;
-+
-+	peer_addr.sq_family = AF_QIPCRTR;
-+	peer_addr.sq_node = self->node;
-+
-+	peer = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, peer);
-+	ASSERT_EQ(0, qrtr_bind_port(peer, self->node, 0));
-+	peer_addr.sq_port = qrtr_port(_metadata, peer);
-+
-+	/* self->fd was never bound. */
-+	ASSERT_EQ(0u, qrtr_port(_metadata, self->fd));
-+
-+	ASSERT_EQ((ssize_t)sizeof(msg),
-+		  sendto(self->fd, msg, sizeof(msg), 0,
-+			 (struct sockaddr *)&peer_addr, sizeof(peer_addr)));
-+
-+	port = qrtr_port(_metadata, self->fd);
-+	EXPECT_LE(QRTR_MIN_EPH_SOCKET, port);
-+	EXPECT_GE(QRTR_MAX_EPH_SOCKET, port);
-+
-+	close(peer);
-+}
-+
-+/* sendto() with a wrong-size or wrong-family address is rejected. */
-+TEST_F(qrtr, sendto_bad_addr)
-+{
-+	static const char msg[] = "x";
-+	struct sockaddr_qrtr sq = {
-+		.sq_family = AF_QIPCRTR,
-+		.sq_node = self->node,
-+		.sq_port = QRTR_MIN_EPH_SOCKET,
-+	};
-+
-+	EXPECT_EQ(-1, sendto(self->fd, msg, sizeof(msg), 0,
-+			     (struct sockaddr *)&sq, sizeof(sq) - 1));
-+	EXPECT_EQ(EINVAL, errno);
-+
-+	sq.sq_family = AF_INET;
-+	EXPECT_EQ(-1, sendto(self->fd, msg, sizeof(msg), 0,
-+			     (struct sockaddr *)&sq, sizeof(sq)));
-+	EXPECT_EQ(EINVAL, errno);
-+}
-+
-+TEST_HARNESS_MAIN
+ static int
+ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ {
+ 	struct devlink *devlink;
+ 	struct ptp_ocp *bp;
+-	int err, i;
++	int err;
+ 	u64 clkid;
+ 
+ 	devlink = devlink_alloc(&ptp_ocp_devlink_ops, sizeof(*bp), &pdev->dev);
+@@ -6032,30 +6207,13 @@ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (err)
+ 		goto out_dpll_put;
+ 
+-	for (i = 0; i < OCP_SMA_NUM; i++) {
+-		bp->sma[i].dpll_pin = dpll_pin_get(clkid, i, THIS_MODULE,
+-						   &bp->sma[i].dpll_prop,
+-						   &bp->sma[i].tracker);
+-		if (IS_ERR(bp->sma[i].dpll_pin)) {
+-			err = PTR_ERR(bp->sma[i].dpll_pin);
+-			goto out_dpll;
+-		}
+-
+-		err = dpll_pin_register(bp->dpll, bp->sma[i].dpll_pin, &dpll_pins_ops,
+-					&bp->sma[i]);
+-		if (err) {
+-			dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
+-			goto out_dpll;
+-		}
+-	}
++	err = ptp_ocp_dpll_pins_register(bp, clkid);
++	if (err)
++		goto out_dpll;
+ 	queue_delayed_work(system_power_efficient_wq, &bp->sync_work, HZ);
+ 
+ 	return 0;
+ out_dpll:
+-	while (i--) {
+-		dpll_pin_unregister(bp->dpll, bp->sma[i].dpll_pin, &dpll_pins_ops, &bp->sma[i]);
+-		dpll_pin_put(bp->sma[i].dpll_pin, &bp->sma[i].tracker);
+-	}
+ 	/* dpll_device_register() takes a second reference and stores bp; only
+ 	 * dpll_device_unregister() drops it.  Without this the device stays
+ 	 * visible with a priv pointer into storage devlink_free() will release.
 
-base-commit: a4c450594f5d1dc0fc4daacfb95d40554d99dead
+base-commit: 3b4d7f44a61b8217ed11c5df95bccfd256c52db3
 -- 
-2.43.0
+2.47.0
 
