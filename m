@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286163;
-	b=TENZcaKTVzGTex2MPCQI1yM+uu4nSwBvybbVVwHuxZRxTPhq/s2/u82qBiOKyj0TqwBL
-	 J2vlN/k6Iz9Mjj1pz0Fa1c0RhJuRGYFjoZ3jEZevZo3wXPCFxyrm0W/rEnf7esWEH/KS5
-	 lDYgemKi82TPv1aMwNPdOL2V/JoRMnRTSGoKDsarjg9mE9GORy2bR3u8TTSnN4Rl72vvu
-	 rGbIQQFw5f33Rjz6aUKNAS0HC5mZ34RKtJs5tPAimhDenZ+x8ds2KjLoe0LhXid8WvKd6
-	 miI33rH8gMnmBhT+JGhvGfYvuYMJo/2HUw/nSt86SGWcrA/yZ7FAtlgx/0ACbObMuUA==
+	t=1796286272;
+	b=14QVQ2CgXgFJs6GKQtkvuc1lxAqxLiZ51ZFgbKvP0236528caDa3JdNcVyqG1mLYU053
+	 Zq4WVG5ommXcoZFIvPJl1pl9sFkPtgKtZN/8Mpaa82UFA3SbKEb/UBgMRqB+j1g9R4Ruh
+	 kO7EbYNVvPlAXHnxyHcuVdDYspYlq9oqXdjhCfF4y0LlM5QvtauWo321/V6eTINbP2H7w
+	 LoBVxdnPsq5x3vo5+AvSpE7Tew554MfVaavLBGxYfVuJ8bgVPZ0/sl3LXsp6YI6hFayYy
+	 unijPiuhEbz/wgLkEs4OlWZtS9gMg8mWV/qCIvpSUHUS5S5ADRdPwwY+v7/z1JpVzfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286163;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=4RPp54P+ZP31kK6N1AUsOgT5zD4zKvbay+4vT5T032k=;
-	b=nwELlqj4XkNQEBYYx3M4s8FmhuIsqiZjsXv5jyXx6vLmeXAuAz9QdTTdG88bbwUEc8Ar
-	 Tg7dA9+Lhf32Bs7ErRTWVuCh7HUUP5dutRIyevVgCSyps+K7RjfZvzqV1XuEt95I7BOio
-	 efE6dR1aqL2ziom5HR4/dUZ5ismRI/LznxEfvj3bRjeKuMeFy7VODuccaqI9Jwg7sPbf4
-	 J6qL5lQYNTQqMuaBHVGSVuFzdW0nv81K+bT6GkUkjaz3h9zvm4zvuCNKFW2WY4Bd/dLxF
-	 5ixBL0E34gLiGOPd9wePd1b+kmbLFiHfJB8T7yKidPeDdFlRfXRWxXfxXyEPiAWf5bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286272;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8lctGH7PPy3HqPTQLhJ0u2I8hP+cUrj6LNcl6S9mcEs=;
+	b=EKyzVXrv/w1MJDmXbSukD0mjVRZ3gYaogy4A8ctyYN73UIWhGRhOuAwHrq70etUZ6I62
+	 jrDGzFGmnDof/NDXwf8mBfHSZqnHaWG3/R01JkBaSjABcqMoNHBxtCPyVbGsdu01w8+2F
+	 sI4csUApJL2rG+2FAhCS6Biied6/e2hF7TBD27BNvT22eHj4KK48KlNynCG6eGt6hHvXG
+	 7g/+hJINkZsLKxFYyKBtRfuskexjTb8ik50nNA3D6e0cXnzZVyH12udXBZ8PvB77w3cA/
+	 JileReJKYpBAm8u8ZrKXW8JbVaPVxkXGq0/v03Y2idUFt0eIgvoGKWFIU401x6OZ+Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WvNfA1y+;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXzS2vSD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22052606A322;
-	Thu,  3 Dec 2026 08:22:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22052606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944F2606A330
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WvNfA1y+
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jg70P50KCz3xdX;
-	Thu, 03 Dec 2026 09:22:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796286149;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4RPp54P+ZP31kK6N1AUsOgT5zD4zKvbay+4vT5T032k=;
-	b=WvNfA1y+kjpbPjN4dopgE3WJbRAPnbm/QrooYPW76h0UdOrYtXsmdorIVY5oOspiLoEbcG
-	fGPAD300+mnrOrJ6yYDr9eBBtHMxkSZhWjZcV9pyxRehDH22Oy2L9nx8L7AfoTPtD1uXV4
-	hEqgKqITBVCkWS9ioXW+GE53bQpDOLXVQ/px3wp9ayVhnpJEEdOYqj9qlyxoRcNNvSueRA
-	vAafp/4+ofXmgMNbbp34elkOVNnyFgZSsa5WVn1u4NVi3EeZFelea3A7ZwEWkZdnKzPxtL
-	nboKlara9Egq8RTkJGeBCxJY87PepdGBVLMwZw5JwL+SsExV5fv31Imt3eEvjg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <40595d6f-7c3b-4dde-a395-be1128040331@mandelbit.com>
-Date: Thu, 3 Dec 2026 09:22:27 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXzS2vSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F37B1F00924
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:24:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796286272;
+	bh=8lctGH7PPy3HqPTQLhJ0u2I8hP+cUrj6LNcl6S9mcEs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OXzS2vSD6Dp5xVNBadYEGOfjiScAsLVimMGGqQHn0hM1xLz28101bLI+BjVdGItbs
+	 iqM9ALaA50AXF/Exvd4CT3e4pEQ5PQmLx1w1q16B0LK1yDGnkcEc4xvJwaGIxIdMzI
+	 q0uVabgGWLbi6d2uF2HRC9TDXrKRduzrSFj+OYHomuNxkWN2VwMTN8fvONEOyAX7r7
+	 tGiOSeTis5Vxt2LJGpogcOFhUgyVhmto3LnzBDjK4DR2SP9uB0C3DWnYXENeuFWUy1
+	 ybQPoeiCPx2KvxgMaII6lzCorovw1Nod+E3jeJZs8x41tGqaW+OIclcyqVnLurLp10
+	 Y3RuwS+J8Au2Q==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3683680edso2187034e87.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 00:24:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFh72y8bKcuMqiHwbdPELEnxDfMfPWbp4dTov+bsoC2gXxzsa1XbE78u7d/OwFG0TbFtQlIVX4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uloBhtrIT9qp0xSooOij/NXwTg+t3nxiNzw3kdzssgRqT197H
+	kwDqoFDX6EYU9jFgu0g+ilKiE8Syn4LMA6CP8kdAwgWIxYE8KkbeuXr5z2Dvm/Jhf9w6T/ohHGp
+	bShLkdRQFIxuwBjX3m3fFuBtnsSTJ17g=
+X-Received: by 2002:a05:6512:318e:b0:5c1:5a83:4285 with SMTP id
+ 2adb3069b0e04-5c1bc89ad5emr14517579e87.60.1796286270843; Thu, 03 Dec 2026
+ 00:24:30 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,52 +59,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
- cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
- <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jg70P50KCz3xdX
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com>
+ <7252b836-e375-4550-90c9-b0e3ab7fbb6d@lunn.ch> <179564372798.5.10006827612276789857@gmail.com>
+In-Reply-To: <179564372798.5.10006827612276789857@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 09:24:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=DtpyBEo0JZB7ki1xfDCHK8LAfxB7ECPQLT08Nv7zU+w@mail.gmail.com>
+X-Gm-Features: Aa3M54orIWFII6VmMC299NYBuxryT_0POzcFa7CxXRYWmHPZBhQLoHy6ypn0AQ8
+Message-ID: <CAD++jL=DtpyBEo0JZB7ki1xfDCHK8LAfxB7ECPQLT08Nv7zU+w@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 0/7] net: cortina: CS7542 wired IPv4 hardware
+ flowtable offload
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Russell King <linux@armlinux.org.uk>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 02/12/2026 21:16, Joe Damato wrote:
-> FWIW, I was looking at the same issue on a CX7 machine and started to cook up
-> a patch very similar to yours, but ultimately got distracted and didn't think
-> such a change would be palpable to the maintainers :P
-> 
-> I probably won't be able to test this for a few days, but I am very happy to
-> this code making its way into the driver! Thanks for doing this.
+On Wed, Nov 25, 2026 at 10:55=E2=80=AFPM Fil Dunsky <filipp.dunsky@gmail.co=
+m> wrote:
 
-Happy to help! I feel the impact of this patch is greater than what I 
-imagined at first :-)
+> The proposed CS7542 Ethernet driver exposes two full Ethernet netdevs,
+> eth1 and eth0, despite sharing the DMA engine. Those are the conduits
+> for the external QCA8337.
 
-> 
-> If I get a chance to test before this is applied, I'll reply with CX-7 data.
+The existing gemini driver has the same characteristics so this is an
+indication that the two hardwares are actually somewhat related,
+it also has the same characteristic of building up descriptors in
+memory.
 
-The more, the merrier. Thanks!
-
-> 
-> Reviewed-by: Joe Damato <joe@dama.to>
-
-
-Regards,
-
--- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
-
+Yours,
+Linus Walleij
