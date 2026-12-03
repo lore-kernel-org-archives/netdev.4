@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272404;
-	b=vgCDL9ryYd9airDPOLj1smTJbga+cLvU59j9EZC7kiTx6pJMbURPh9071+C3neQvzM33
-	 /342zfvI3I8jbeESBzn1Nv5QYUwxGFQxWRSwR23sW0rmkPzWJO3gTXxDohQy+hIoh3CyA
-	 6Jyb3UngKHpSu9nCtPyvIswCCeqg/pNpzElIWetCCqreYjm9N431LREVfuulBcv5ylbzS
-	 XXqoPU4YdrEeHo3+FQSBzZu8W7EAbFiHOly5Gb1jMyqlNULV8upZdxWu+dc5z4nn7mEus
-	 r8/2MKYQetRsNlvVGsc0b/gebulhAVHA5X8U1AGNvyy5A28D8fGXZwlBG0Ft4wqU7WA==
+	t=1796272620;
+	b=cNFSDMpX3NH67HUbVHyIuI1I/JrS4QXELA97btcW1kTdVQGH3/bHI7qIfyyOSTccRXLH
+	 RSWpc4Ahq0up1rApo3tjc3NqJnqUdXc4fbtusuQJzIlWSIsT0YJYZOlNV8HvM0waOuC9J
+	 DBBSScV+tMNZQM+nYHj1PeCH58zCdbT9klTR1CNz3hPL4il7RtQLJ7oEF+k3LoZ5Gel2W
+	 bj5e+8rpXrWLJBBMnDelz0tKdjo4ntYvVwvPhkuG69SH7+eoOoWqz6IJbd71ZJnwgmCSd
+	 /px/7GyXyarc4f6wpJ5dBW5N/qQEL9WR3vFJXmXBVhYdA4+AxnLoRWFgATdeM6P2fnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272404;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Hs/hCk0e+BASZF9uoWt8mLnNp17O/flcnY3Hu62OPTU=;
-	b=A1b7ZhpZxky2Iic9eNiaY5o6iJoukjR5QHc6DiybGyxw4Eoc7EZOsDyuWj3Vy6Gd6nwP
-	 jKjpnA6Ux55FI7GQ8BkZlUFsP1TmO7qrWH3/g+niKpp35Ws6IFjl80M8EvGjUFgv09dGV
-	 lg/s6DWXHCnkpX1pNaw1CEz8TMB29OSguMVxfCd4Bw88DXtyLRmoXpGgZroL6H6KlbzTu
-	 HlwcTqsNEQjFGql0I3nYohuKjvTJEZ2VaDOjcsUNGQYOxD+eNcqOvC+wFTWQ6Ulkh34lN
-	 wq48zk+WbUKr4/r7eE8er6Su2s9zGVDKMR2ewuOKYPRIsNJ/MIULJqzCfo1jaNaiLlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272620;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=KcGmpfiev7si1yQlOpdlIYOLji71mTx5SklXE2k3oM4=;
+	b=qvXQzqVZvv1TAh37H/w5RkZIfEHr7rcILmhUUz7VobbErVY0PY3NjptewXbKtYtqrWn2
+	 G+chD6xeXcNzl36AgYYETFK9RpYBScBi9U8xSMBK6M1SVgavBg/qOr7iHadbH0C50wMZV
+	 oeX7807jKRMK0R2xWHuTJ+wS9azQEyHdyRlwImOTgXbAHOOFNOSGp95R/Da8cC6oBxw1T
+	 nA9OR8Dv9e9NJdCaO/ObtpePVZMWARkdLUIW6bH+B9wDqI3BUNgAIiTKinfSZVMdaGBNq
+	 hW/c+K0jlabNplmpidMOuMTzoUgOh/eKyNEQ8qrMXlG3aAb4E1K+T3ukYx3Sp32EO+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJHx0MJr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NrCBScsm;
+	arc=none smtp.remote-ip=74.125.82.228
+Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A005606A68B;
-	Thu,  3 Dec 2026 04:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3979606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 04:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3979606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJHx0MJr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC731F00925;
-	Thu,  3 Dec 2026 04:33:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272404;
-	bh=Hs/hCk0e+BASZF9uoWt8mLnNp17O/flcnY3Hu62OPTU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BJHx0MJrBsJr7O4Qm8cmzWsV6nlV389eDKj616zq0OQdz3u4Z9QIeDKAQvVPd6azr
-	 uMkWtUPg/EMNVkRp5oiW5k0EPBIfQajWMUF75S52RTITX51eTg5flIDSUgsKEYMO5V
-	 +JqkPFWXFRhF2FyLSEuTdBFsF0y8ahVGzvlcoKGIo0XmgiR8zk2FkBYk7jk15w2sOT
-	 QXqAASM8vZvOqytslZYweWcI1qL7ptrfccZEv2MlyDtJRcNTgjd2armW9Q9gQpmwMo
-	 ZZhR/oMCwBtjbLzXD2zROKJAAtyBvvH5WL84G67tFRFj6fN9Kaswdh/TrCZJLQmxoQ
-	 W11HBJKoydUhQ==
-Subject: Re: [PATCH net-next v6 11/12] selftests: net: add amt_v6.sh for an
- IPv6 outer transport
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
- idosch@nvidia.com
-Date: Thu, 03 Dec 2026 04:33:22 +0000
-Message-ID: <179627240291.3146.8751083103964509518@kernel.org>
-In-Reply-To: <20261202043200.286260-12-omar@blockcast.net>
-References: <20261202043200.286260-12-omar@blockcast.net>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NrCBScsm
+Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-38692f62b22so4600154eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 20:36:59 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796272619; x=1796877419;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=KcGmpfiev7si1yQlOpdlIYOLji71mTx5SklXE2k3oM4=;
+        b=absFmdoWB629Xda8YRH6ItcaVtArhLxwK0Xdzzy2ouB+A+bvhTGTbVkMQZrx1Gg2zR
+         DuBLDFDTU9eYry2qasm4HOb4FeMrKTc0RTgX0ZON7xzbl6m3zGNo04nbZB6cH7pPKg2c
+         vcrWccBoWE0Sy2jyjaIInpRCwaoMUhY8wcG7OxH407O+Twmjc48k3ZzWKlzQRAI1WBCF
+         tZqa7MMlC+5331GUYCJynnzcNTPLZgib5ByMRzfrtqQ2G+3q7yYtJYjBBVXwb09lXGil
+         rJqHQjgUSK8IMLmXe3d3WNDFp44vPpxavMwwFTUBqxascYiLANoN9TzU7H4qp2q71Aed
+         fUtw==
+X-Forwarded-Encrypted: i=1; AL+hErHZGomVCMlOmuv3m3Q1Gr6sxfe+jYtpaT9USMVfvuDMl+WDOsG5w8ADJnTMf8T4Rql5FJFla/4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fEOIuwPq9c0C6moSNcgVS2bGa5u+hT2nHUPkDHM4tJr8n1Ip6
+	Y6Q/Rf4WuSxKzIH0hIcGwd8UmtlgnUhNFlWxlV2F040ML9Iq+I1dx0xzyyGx9ELUz7dMwJEM0/0
+	k+WHrTuXMO4Q8oGObpJ5hTDuJmFdw9RBxMq+fe633BxmyCxRCKCCQdOtKVL/MpBZjSSmI2F3GfN
+	KwfRWbtgMcNf4wh9inSZgIm+lp/2tLsAqRCMrUcmY6BoF9xlEkzn7neKe5nBdRZophEvAOisFwH
+	mbkP5ndrh/ACxTh
+X-Gm-Gg: AZFdTZfketGuvCqkCNIBcOXq0HhwDmgLxVnkMCTUzCIDxoDGxDafMZlXnN39+85VARg
+	BUYH1irnfLPPvjH0mHQHveSeRx+HU301NpWMuSTHKVNwuYe4SlmyrG9vfeAdVpzr3RpzsY5QVFc
+	AduZihlMSRJVUCmT4qtNtpOHBo98eyDAhtLhRDoFm7SQYfjeAvCprDzzFTaHXhM1Wmia9Tr01JM
+	fPsW5smuyRpYELM+WUGy76/DVb9PUZrJXsAM+2wWahtcmAJhMomtEr9moD5+biqa3n0fbTD5Jy1
+	Jpv32AK1/ZpsYUnIgD7HUA5pN9ObNSQ6j8o4LsOEjrmJ+zi/iFpQ/Zmb57vUCM8Vi3BzOSsZguQ
+	gK4CthmEwIbWZvb1145lRZ0jZPmvlBiKSk0T55YH/CZCLRDF1VeHkbzWbvvEuNnjUApcP7MgzZl
+	UxuD8o6KTjqbJMi2qrZAtjpQ6LLlUzBo/yenq8vC9Lf+E=
+X-Received: by 2002:a05:7300:d401:b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-38569256f32mr37847635eec.0.1796272618478;
+        Wed, 02 Dec 2026 20:36:58 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-385677c0c07sm7349865eec.19.2026.12.02.20.36.58
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 02 Dec 2026 20:36:58 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so8815171eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 20:36:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796272617; x=1796877417; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KcGmpfiev7si1yQlOpdlIYOLji71mTx5SklXE2k3oM4=;
+        b=NrCBScsmsHR+lujQKqm1SXAV/aDz4wCFLihrWqey5JO2x+J7G4FS7Mwp6qpqI+vCoi
+         u2S3O6zctYzW36mmdSND5fEDe6Yq14iiZrlBSZZdPW2nHGmDcD1QPqOHdgdUSxJVDy8U
+         nFlRwZZ0M1CxRDzj7JLSz44oF5qcJc/CB9mU0=
+X-Forwarded-Encrypted: i=1; AL+hErFBZT1VsQ7eyHUjKyNxRQW6MQGpnBkXaVIVEsJrhgdtt95MC7HNL6GrJszwjAM+98/p0dvQ+QM=@vger.kernel.org
+X-Received: by 2002:a05:693c:4146:10b0:387:1be3:2c1b with SMTP id 5a478bee46e88-3871be47e6emr9503576eec.15.1796272616640;
+        Wed, 02 Dec 2026 20:36:56 -0800 (PST)
+X-Received: by 2002:a05:693c:4146:10b0:387:1be3:2c1b with SMTP id 5a478bee46e88-3871be47e6emr9503552eec.15.1796272615979;
+        Wed, 02 Dec 2026 20:36:55 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm84398870eec.0.2026.12.02.20.36.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 20:36:54 -0800 (PST)
+Message-ID: <753af079-32ba-492d-ba9e-c39113557b06@broadcom.com>
+Date: Wed, 2 Dec 2026 20:36:53 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,136 +106,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/2] net: bcm4908_enet: keep the RX buffer when the
+ refill fails
+To: Kordian Chmielewski <kudzo51@gmail.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, bcm-kernel-feedback-list@broadcom.com,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-kernel@vger.kernel.org
+References: <20261202095611.156840-1-kudzo51@gmail.com>
+ <20261202095611.156840-2-kudzo51@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261202095611.156840-2-kudzo51@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
 
-- [Low] In tools/testing/selftests/net/amt_v6.sh, the header comment of
-  test_tmtu() reads "With the route MTU to the gateway below the…
-- [Low] In tools/testing/selftests/net/amt_v6.sh, test_forward() starts
-  the listener with `ip netns exec "$ns" timeout 20 socat -u ...`, so it…
+On 12/2/2026 1:56 AM, Kordian Chmielewski wrote:
+> poll_rx() refills a descriptor before it passes the old buffer up the
+> stack, but bcm4908_enet_dma_alloc_rx_buf() writes the results of the
+> allocation and of the mapping into the ring slot before it checks them.
+> When either fails, the slot is left with buf == NULL, the old buffer is
+> lost while still mapped, and read_idx stays on a descriptor the DMA has
+> already completed. A later poll takes that descriptor again and, once
+> its refill works, hands the NULL buffer to build_skb(), or to
+> skb_free_frag() on the bad-frame path.
+> 
+> Allocate and map into local variables and update the slot only once
+> both have worked. When either fails, drop the frame and give its buffer
+> back to the DMA, so that the ring keeps going.
+> 
+> Sashiko's reviews of the TX ring series pointed this out. I have not
+> seen a refill fail on its own on the hardware.
+> 
+> Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 
---
-
-selftests: net: add amt_v6.sh for an IPv6 outer transport
-
-This adds amt_v6.sh, a variant of amt.sh in which the gateway<->relay link
-runs over IPv6, with a second gateway on that link. It covers discovery,
-IPv4/IPv6 multicast forwarding, the per-/64 tunnel cap and tunnel MTU
-drops. It also covers Packet Too Big for SSM groups, multicast and
-local-source Discovery handling, and gateway down/up.
-
-> diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
-> new file mode 100755
-> index 0000000000000..c5447ffeaa4f7
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_v6.sh
-> @@ -0,0 +1,716 @@
-
-[ ... ]
-
-> +test_forward()
-> +{
-> +	local ns=$1 addr=$2 port=$3 grp=$4 src=$5 desc=$6 want=${7:-data}
-> +	local out pid i rc
-> +
-> +	RET=0
-> +	out=$(mktemp)
-> +	ip netns exec "$ns" timeout 20 \
-> +		socat -u "$addr,readbytes=128" - > "$out" &
-> +	pid=$!
-> +	wait_local_port_listen "$ns" "$port" udp
-> +	# Paced to outlast a Request/Query refresh of the gateway.
-> +	for i in $(seq 40); do
-> +		ip netns exec "$SOURCE" bash -c \
-> +			"printf '%s %128s' $src | nc -w 1 -u $grp $port"
-> +		[ "$want" = data ] && grep -q "$src" "$out" && break
-> +		sleep 0.25
-> +	done
-
-[Severity: Low]
-Can this loop keep sending well after the listener is gone?
-
-The listener is limited to 20 seconds by timeout 20. The loop only exits
-early in the data case once the source shows up in $out. Nothing checks
-whether the listener is still running, for example with kill -0 "$pid".
-
-With an OpenBSD or traditional netcat, nc -w 1 waits up to a second after
-stdin EOF. Each iteration then takes about 1.25s, so the 40 iterations
-take about 50s.
-
-In the "none" case ("a third gateway in a /64 at its cap gets no tunnel")
-and in any failing data case, the loop always runs all 40 iterations. That
-means roughly 30s of datagrams go out after the listener has exited, and
-nothing observes them.
-
-So the window in which the refused gateway is shown to get nothing is the
-listener's 20s, not the longer sending window that the "Paced to outlast"
-comment suggests. Each such run also adds about 30s.
-
-Would it make sense to break out of the loop once the listener exits? The
-other option is to match the listener timeout to the length of the loop.
-
-> +	wait "$pid"
-> +	rc=$?
-
-[ ... ]
-
-> +# With the route MTU to the gateway below the payload, the relay must drop the
-> +# payload without fragmenting it, and send its source a Packet Too Big only
-> +# for an SSM group (RFC 7450 s5.3.3.6.2.2).
-> +# test_tmtu <group> <ptb|none> <description>
-> +test_tmtu()
-> +{
-> +	local grp=$1 want=$2 desc=$3
-> +	local ptb frag fragfail drop i
-> +
-> +	RET=0
-> +	ip -n "$RELAY" -6 route add "$GW6/128" dev br_gw mtu 1400
-
-[ ... ]
-
-> +	for i in 1 2 3; do
-> +		ip netns exec "$SOURCE" bash -c \
-> +			"printf '%1352s' x | nc -w 1 -u $grp 6000"
-> +	done
-
-[Severity: Low]
-Does the header comment of test_tmtu() describe the right condition?
-
-It says "With the route MTU to the gateway below the payload". The route
-MTU is 1400, and the inner IPv6 packet is 40 + 8 + 1352 = 1400 bytes. The
-route MTU is therefore equal to the payload, not below it.
-
-The drop happens because the payload is above the tunnel MTU. In
-drivers/net/amt.c:
-
-drivers/net/amt.c:amt_tmtu() {
-	u32 hlen = sizeof(struct ipv6hdr) + sizeof(struct udphdr) +
-		   sizeof(struct amt_header_mcast_data);
-	u32 mtu = dst_mtu(dst);
-
-	return mtu > hlen ? mtu - hlen : 0;
-}
-
-That gives 1400 - 50 = 1350. amt_send_multicast_data() then drops the
-1400-byte skb through amt_tmtu_exceeded().
-
-The kernel comment above amt_tmtu(), the test descriptions and the commit
-message all describe the threshold as the tunnel MTU. Should this comment
-say "payload above the tunnel MTU" as well?
-
-Someone who sets the route MTU from this comment, for example to
-payload + 1, would no longer exercise the drop path.
-
-> +	# The drops show that the payload reached the tunnel, so that "none" is
-> +	# not a send that never ran. -gt: the first Packet Too Big caches a path
-> +	# MTU in the source, so later datagrams may be fragmented, not dropped.
-
-[ ... ]
-
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202043200.286260-1-omar%40blockcast.net
+Florian
+
