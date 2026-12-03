@@ -1,99 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290724;
-	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
-	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
-	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
-	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
-	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
+	t=1796290780;
+	b=aaIoPxXLBQsJ7MU74Mb0e+9KlNGRlHcYhWDzbo/IjFY7EwD1+Ui68ilIati/wLspezbu
+	 glPZP8nB06zVcTCDOvQdPThO+baq57l0Ge9jz4nywAiu59YY7PM72Q/tI66szdpsZ/MD+
+	 tUgmi9yFj4QVQ1jV/Dewqc/pim19EBDLIQil0Z0mPajSD5F42fbm2pXBZj2xgu0g3arEF
+	 wM1qjtM0gJVHmgaDeZLjqlEtEc13jEywict+MLwPGovnFhmab7KB4SXHLNQtwbtEJ1LSr
+	 MxffqMF/biTWXzVWnOe1LdUgXlkRKlpKcM3btB7haecOuqh8HWuzAvUA4DVxSTksmGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
-	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
-	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
-	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
-	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290780;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SWtG4tmnmOKkuKY1a18I9w950GeaPR5aSNlVf419pN4=;
+	b=BxrdREuLJ8+dXRA5X+DbsplF/zS1Uy0tpwjRkNw81r2sec3J/FoY19c1xmV2Cjwluw+i
+	 JOIb9kAyM84nkuIMLsA8QgaS6WXvMqD+0emIHqULDq5EsFSKFVpxbNhe2UPgxELareUHf
+	 ubZsoiXBTMjBeLpRgCM4US59K7mQEP3nRn4j4S60Bo9mNb18Mbnt/5VmJ568mfvHjey1Z
+	 auJAX0wnWOYAPmF1yiV8wU5Y/EyFs7uV9bJ+GJVug+Y4CZTa4pnDq/MgM7jdjWZB0D9XC
+	 1FlaIxBHN+ascmz5InwDsfio2TPMOlDgtqsbU30xeMjiDKlhlaNZQGq7ruLpkR0fHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hddSJZxu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="B7A/1pN0";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
-	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CAC606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CAC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
-	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290724;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
-	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
-	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
-	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
-	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
-	 eqbJ3yfTBGulQ==
-Date: Thu, 3 Dec 2026 11:38:39 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
- level
-Message-ID: <20261203093839.GO31440@unreal>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
- <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
- <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hddSJZxu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B7A/1pN0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796290778;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SWtG4tmnmOKkuKY1a18I9w950GeaPR5aSNlVf419pN4=;
+	b=hddSJZxuLBRJt8KcxmRrv6p0y+DaKUO9gE+1VPAtOvzrwK0hUOMZeqQ9NuUNH+TD5fqw6b
+	ODJ2X0rcdaenVPpeIxllVj2vaGF2sgXIDoBXNPfhHerbTlq/rrgo4wkOQ7QyL0Tk697woh
+	Yhy9dp/0xKvwJZoA7cZF8lum6BNO7Iw=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-205-to6-v39SPyabqHwyLl8RTw-1; Thu, 3 Dec 2026 09:39:35 +0000
+X-MC-Unique: to6-v39SPyabqHwyLl8RTw-1
+X-Mimecast-MFC-AGG-ID: to6-v39SPyabqHwyLl8RTw_1796290774
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e4d1e29f3so11890725f8f.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 01:39:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796290773; x=1796895573; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SWtG4tmnmOKkuKY1a18I9w950GeaPR5aSNlVf419pN4=;
+        b=B7A/1pN0BgHMADHUcb1mYTBH4Q7bsPmy79X4ECe2oBXleJdH5PlLWMBEFLdetdk7Iu
+         8WoLg05unsAD9AFr7vi+Ou6vZh+wA5Y9dgtm2YU4lYwolEYD6/bE4EDNKnHbvgA51pL+
+         H5k+Acmyk8LpiZfxa1vj0zy+5us5LvQ91u6V3d3OudBFycJV/Fq1ALbpoFR5XnKtSm7D
+         kqL/KD7vHBruzkFBR4Md75wjPAsz1oYrK14zb5pUzqSyc7OT+Ta+BYWfR0I2dMuyc7pg
+         bLrbquPkDWbhmhojfrDniK5qyWpPbZ9i0dj9eo/gb//AUrdZTImJN1V74TzBALZA6osz
+         EdaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290773; x=1796895573;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SWtG4tmnmOKkuKY1a18I9w950GeaPR5aSNlVf419pN4=;
+        b=gYrKTYbTZPPSd8drPKnmqzHiuEefCtRuYH+tvoalZIUjtn9nUg8q5XmGA8FBMu3/N4
+         XM4FHF1bYIKkunU59JRsZFe+u/f7LbEe8P3Acgq7d6nlHULEIsxU68RG+q179bYQr9od
+         ciERhimo3xA3TeElImMj+jWk5jRAcyPZ2QGYFtygbck3oMN+qTF5rDJkDldKctQrwMtg
+         57CdrRxk/9Z7ysznls1P7f/r804PDmoN7EaDSoKaxcPl54J00+h8JGTtOPBuWyGPsCSM
+         Q0jJ4wpjSJ6lROBfgZNZ2RLAfjnjR9BXyN7SHyFgQeI9MFgbagOzUC7pQa/1YgAsW1ya
+         TzpQ==
+X-Forwarded-Encrypted: i=1; AL+hErEO6Sj0zoZ/0x8Q50JDhw81fh60zrBIxnv59RVWgW3pR+7Fdtigd+gbARfVA2gx2t3K9If89YU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/Mwt9AIDprGoX8fW9APi2kOIAIrRD6zSlbNWPtiS9Q3bxiQsH
+	9qxmch/x4kmlPHzjpSTDpwYEvJBWVUTdtJFU4zLOcKZkVpF4QLDLi8EH73ATi8g5kpL5jBauANI
+	LH3B118f3ob3HOa1yJCFY8jtxPok3R44QK7DDzYDV2Zo2hxCSLSFm36dzDg==
+X-Gm-Gg: AZFdTZc+xOv3pe9iVteHhF0Ev2dZhfD1jNTGPI+z6e8TNhY6Yd7B+oPm+bWoZxdf9gq
+	uECpkbAdFyzPfvm2Nz5yvgNcGDBRrJId3rOjXNos+YJNzl/FsiF537hH4sZ4IOxm7r37qbdLMqm
+	dIWqaS4NJt7OE8ZP41WheMwZuciGJke0ft1TrHFZXegNMO4zQLlSShTvzuGVDgpCf6/nMnVSXhx
+	OpLa1jQ/IvgmZieudDIEKW1hseKB+7P1Bzdw/+E7miHZAX9mPpUo73FqtREtqJdXHmxSIFciDAG
+	Q8CvNEkLhNMqEwcsENc2GQ0MGlOmL9A/hXBU0uv071tCEl1kXbQdSnVaOQqbBQ4AMBdcFfQh/jD
+	Dq5/5XN/ee0KehY1CajPpzaHGbDzvrLhQVhO375ZSTAhQNO9F1F0C2UhJk/A/kNRL/19hS8fIkU
+	tTAY3sszexiJNvtQzOBjEO820AnK7+fORnYp5dAZZHloo=
+X-Received: by 2002:a05:6000:4013:b0:4a7:d4c9:ea03 with SMTP id ffacd0b85a97d-4abaac57bb5mr78428549f8f.6.1796290773151;
+        Thu, 03 Dec 2026 01:39:33 -0800 (PST)
+X-Received: by 2002:a05:6000:4013:b0:4a7:d4c9:ea03 with SMTP id ffacd0b85a97d-4abaac57bb5mr78428487f8f.6.1796290772679;
+        Thu, 03 Dec 2026 01:39:32 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm59285875f8f.54.2026.12.03.01.39.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:39:32 -0800 (PST)
+Message-ID: <c3a29edf-72c1-40a7-b05e-77fb15b2ce99@redhat.com>
+Date: Thu, 3 Dec 2026 10:39:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,91 +112,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5e: psp: Fix stack info leak in PSP device
+ stats
+To: Tariq Toukan <tariqt@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Willem de Bruijn <willemb@google.com>
+Cc: Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+ Daniel Zahka <daniel.zahka@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
+ Gal Pressman <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+ Raed Salem <raeds@nvidia.com>, Rahul Rameshbabu <rrameshbabu@nvidia.com>,
+ Saeed Mahameed <saeedm@nvidia.com>
+References: <20261126211115.767481-1-tariqt@nvidia.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261126211115.767481-1-tariqt@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
-> On 24/11/26 20:43, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Attestation needs to hold devices before driver probing and DMA setup.
-> > Authorization on individual buses does not provide a common policy that
-> > drivers and infrastructure can use.
-> > 
-> > Introduce a shared admission policy and operating trust level. Keep the
-> > accepted level fixed for the device's lifetime because unbind or failed
-> > setup does not necessarily undo hardware configuration. Retain active trust
-> > through teardown so cleanup uses the same assumptions as setup. Preserve
-> > existing behavior when no trust boot options are supplied.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+On 11/26/26 22:11, Tariq Toukan wrote:
+> mlx5e_psp_get_stats() reads the PSP flow counters into an uninitialized
+> on-stack struct. mlx5e_accel_psp_fs_get_stats_fill() ignores the
+> mlx5_fc_query() return value, and a failed query, e.g. -ENOLINK when the
+> device is in internal error state, leaves the counter fields unset. The
+> uninitialized stack values are then reported to user space through the
+> PSP get-stats netlink command.
 > 
+> Zero-initialize the struct, so the counters of a failed query read 0.
 > 
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+> Fixes: b1346219e535 ("net/mlx5e: Add PSP stats support for Rx/Tx flows")
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+> Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Since it's broken from day 1, and it's not critical, this is IMHO net-next
+material at this point of the cycle.
 
-Thanks
-
-<...>
-
-> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
-> > +/**
-> > + * enum device_trust_state - Device trust authorization and commitment
-> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
-> > + *	policy changes are enabled, any policy can be selected. Selecting
-> > + *	blocked enters %DEVICE_TRUST_WAITING.
-> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
-> > + *	authorization requires adversarial or unrestricted and enters
-> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
-> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
-> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
-> > + *	been committed.
-> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
-> > + *	driver setup. Both remain fixed through setup failure and unbind.
-> 
-> 
-> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
-
-I don't think so. This is internal state required by the trust_state logic
-and its corresponding KUnit tests.
-
-<...>
-
-> > +/**
-> > + * device_is_adversarial - Test whether a device is operated as an adversary
-> > + * @dev: device to inspect
-> > + *
-> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
-> > + */
-> > +bool device_is_adversarial(const struct device *dev)
-> > +{
-> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
-> > +}
-> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
-> 
-> Can be static inline.
-
-This function is used later in the patch "iommu: Use device trust for
-DMA restrictions".
-
-> 
-> > +
-> > +static const char * const device_trust_policy_names[] = {
-> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
-> 
-> This "default" is a bus-specific default? 
-
-Yes. default means “don’t override” - each device keeps whatever its bus decides.
-
-> I'd probably call it "bus":
-> 
-> device_trust.default=bus
-
-Sure, let's change.
-
-> 
-> 
-> Seeing device_trust.default=default makes my brain explode :) Thanks,
-
-Thanks
+/P
