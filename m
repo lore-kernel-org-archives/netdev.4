@@ -1,49 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298606;
-	b=PxnCBxl/L062BIYjp4FaQunTe+KFYY2XorlRVNI2mG4oIu4y4FnFVokSdQNG9ikwPrdo
-	 HbVu/oHfbZg0Ug/bRjYBhK4MUyWUqYeTOnt/DLvcCQUcw+mul/4u7rvjYQu2hiYti15rz
-	 ir41WvkmBav1M2C0cREXVF41qVb7P3iKjpYAwf0FE6H2QRKHBMMU2KNQFlsEzZ/3mRiVs
-	 BUkgVVmCC+XkKfhIpwMzXsL5yEDp3EdN3kkkG+b3x3cvA/VA+1bwqtKlpkLq4FZC8M6YO
-	 wxalo30QRQ6nij8QVlLO3RdvPlkXNOCxItAxSgNJTyMeBuHAxIRsmDRwOiq1avT3WRA==
+	t=1796298613;
+	b=UcdLhzqq/9+RfoRNIau0HxsuyKmP/IL4j3UcQui7BwK7RqVl94YDyq78bKzkV9xarhNK
+	 8JmK7o0O0PkWQa+RYCvfX82cz+swfk53NB/CDsCHc0XixGJvoagQ/KKOy4LCQna1EO5vp
+	 LQKKHSkRqcGxGirL7Al6NlbsGXgzBpXmmls/J3eHBNn3+kaT1+kNOdB65HIVCoSR72sH1
+	 oOIzZzOEAYJ4FXHsBpBDSTjbmsPthHOzBweaasxJYoXdXiz6V5atyeBzMBohlzgmkldKd
+	 gMIYLjk2MncNRwBSopLb2QfHEBa5g+NAW4wwGfIan0Y0q6RW/7vcnvD8uCqwXCXNBLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=;
-	b=LdOH5D/EE8hqdIVvw9s3vltUPBf4ANlRY3XGVG+FwSqg0HU96iIXYPmDDsQMaK4oWK9U
-	 wl/DnUq24xRAoanPGfsCHBcJxZ2bRB7o/vYOKUQXMJsfg0cX/fWMBgZUHZllDfr3K3125
-	 EeSeZWiAWQxa07b8wmpwVow2qIlI70Tp7a2fSspNduNgsWVSRrz6gR9nv6ImmAGEc0vG2
-	 zhHYAm90zqUfZLS9SkBZJ7XlcfxGzje/DGpJs5NUMGrNdER59X4U3Hj3R5InX2Yjl6yHI
-	 ZEWKH5fsG2wsgAgZ/CsWS/Br/9X70V5Bpykj5JwwtHnxfiQ5CLy9KCxw8BiZhP2PtGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298613;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1mF6HRu+VAFpub5lzhxrlymMl/6O872eLnQqC9SxQCg=;
+	b=usQqNUXTWnAgFrOwK+NS+1odt5yJ/EkTdZ7XoswLWpgPubz8nav8bS1qkEvMz7DnSwS6
+	 rpnrnGxKwxu4j27vPXb31U7aCoabyGEKLhVYALeE1/O2+PkaPPBkOvEFptVvl02LA3Sue
+	 dkx4/c7AaoCHFLVHD5Nxg+V7CMfWamI6rVmvy5GvTy/2XWSpFfAq9cuFBPN3NPVZJ1Ttx
+	 VGujk16JStHZln9ahUKYD+O3i0l5EFELNVA/RJHNdwuHb8ud9HjLiQTfeLkxx25NVwGbN
+	 LyPPQyWw8kKDhnJndBPEvDJGUAPKAuIUgS2xv+ksCFGh/AqI2CcPhH77rKLuUC4OaPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNeXubAV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A418D606A322;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNeXubAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE231F000C1;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298606;
-	bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iNeXubAVrf+5Uwm4ADZAj9ew4jwrKdhE+24DQD2glFLJBI3YQpbBq0YYuSuoM4ewz
-	 qXah4mdgeoVZQv52SKyxApD9NvWO1HqeCZeyzbM2HResA+oWBWDIvUYOnJiKLSd/a/
-	 FIG+wkIs7isK42WlNY2sE9nh+MgE3TvuvEBB+pyHCuNzMqJMUg8ROHUxdYAqdFAH4M
-	 n6AlrnWlXxmh5+Eap/oR2nVMXlMDzKPzReKTGf0x2kp/Zpo4khuaHBddcDrMC6MMQs
-	 Py6Vcb5jZEB5Sapv5maIO5JCQ1tFrqrBBd0/gMibSDOUgXkvGy78WMNBXF9+W9udPd
-	 uQZItz0cRX3Qw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7186238068C0;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9F6606A322;
+	Thu,  3 Dec 2026 11:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 9815360302; Thu, 03 Dec 2026 12:50:10 +0100 (CET)
+Date: Thu, 3 Dec 2026 12:50:04 +0100
+From: Florian Westphal <fw@strlen.de>
+To: Vimal Agrawal <avimalin@gmail.com>
+Cc: netfilter-devel@vger.kernel.org, pablo@netfilter.org, phil@nwl.cc,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	Anirudh Gupta <anirudh.gupta@sophos.com>,
+	Vimal Agrawal <vimal.agrawal@sophos.com>
+Subject: Re: [PATCH nf] netfilter: nf_nat: do not link a conntrack twice into
+ nat_bysource
+Message-ID: <axFXbG7KVUxbTHP8@strlen.de>
+References: <20261022105943.4003353-1-vimal.agrawal@sophos.com>
+ <CALkUMdSvyg9eOUfsZPy-uvtwdednnavtX3k8BU4mbxYzkr5NhA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,50 +52,12 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: stmmac: Advertise TX checksum offload only
- when
- supported
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179629860525.2558949.16644116840572287577.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 11:50:05 +0000
-References: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: 
- <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Prabhakar <prabhakar.csengg@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, vinschen@redhat.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CALkUMdSvyg9eOUfsZPy-uvtwdednnavtX3k8BU4mbxYzkr5NhA@mail.gmail.com>
 
-Hello:
+Vimal Agrawal <avimalin@gmail.com> wrote:
+> Can you please review this patch?
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 13:28:02 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
-> hw_features and copies the resulting features to vlan_features. When
-> tx_coe is false, for example in threshold DMA mode on hardware with a
-> capability register, stmmac_fix_features() removes the flags from the
-> active features at registration, but vlan_features retains them.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v2] net: stmmac: Advertise TX checksum offload only when supported
-    https://git.kernel.org/netdev/net/c/1c7d06746474
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sorry for the late reply.  I've applied this to my local tree
+and will pass it upstream along with more unconfirmed race fixes.
