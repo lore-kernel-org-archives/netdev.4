@@ -1,113 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278390;
-	b=Uv0lMnpAksnOqB60UbCDGtSGrP/OZ8ZHOa2MRUWuh0JefWQEOIH8IyFBDnMFlQUt8MNj
-	 UhKbJ/KGGpRDF3a0wWV5rhc/Qo7oBth4RYtu/CZ5lPwONyXhj38EaWP/3MiZ3480bVV2p
-	 c2GdjEMjF0eVjCXsN+AbmUZG9Hf9t2jG6c0w15IgUJooBo10YhvmQJS0c7BhGqFFpdux8
-	 BLJyVTfAH1RjGa0RlWPqRD+gUNF25MTbKsBHZkLpspaovOCxsgl7WaRdJiwwrAt7zPixf
-	 Ze2SH0XCEXLl7HWoH56eNdEx5wFJCkhLeYBpFSc52WDgJHinvWDlNS5s8Ebmm/oO70g==
+	t=1796278434;
+	b=UFLY3fxpLnXGeRH7kuK9mEOwLiFwSPLrcY6KvhL4JRihXMP4b6L6l6Akcho4HD7cNWi9
+	 t5zAUrjUEj8Mz0xXclA3YESitZRL+L09uIB0/OYoPoH6sy0CKKPeAJ2XLamBMvSLeF4HJ
+	 U+p6sstb/fjXRtb0WmZzc5ZfLo1I1t/BFnZYidu6Go2Zv5ROPA+VkaA+n+9qqUIXkRxPV
+	 LWNhywspFgkeo1Ye4qDZ9hmVRlmKSM5/KxMIRlcZl2DlezSM09yEiWcFPO9QNnDASXubi
+	 2JtYHhMUoh0T0xllO8mK76AxU1xqxkU2iXPz8SumE0EwaNik9EznFO12Xgxle45xWDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278390;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-	b=0Cu2AeSRRu8TlP/Va7NYFMWDxpTua0kkHUv8fGqAsOAhCKOOWMkNq63XPPVWUx5cw5ly
-	 JhAcJ0VFqkPPXKPQonT5XWD47h06QqCr00MoWQtqi3BksIX53c5UFALeh6XW8hqRlQbD9
-	 5T1+aV1r3pZRZx9PCrYjzLOBo2uFSNB5Nx2u2egRZH21iL/2WwNEKXZNGqI1EdUnTWSmU
-	 XG1Fmp39l1wLLH8UixupzG/Icx/GOkKzXMZc1O9YO+pmb05OMv1xWKqsdWSkEt3Ky6CbC
-	 MO4LfEJNkoadcSld+xrwSHaBE55sDPNRBJ3j+DqLo3TMmq3CzwmC3EPbs5L+f9xrXsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278434;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=YWcuFiR88YIL3UETEsNeoK3Nnis9tesz1BB0oaOfK6c=;
+	b=FthBJ0OgsKFUro7ImJVyucbLVX5Cdc2VwKt3GF3JKTAx15Je9HfWDRXuXGgeGNtBh4bG
+	 wWeMesxzf+GX8/uhHAMfZ+GMkAwbsXYna2iAyvZ6hlLCi4vI1LSvF8yyqj4GrJZuS6mH0
+	 CDrQ7J3BunSwnAs2sKIdZiQ1H3Fm9BVWDzpcCFyBzlIyqSwTufoRuceZZEv/Pejzkc5+Q
+	 qF0D3QNWFfjVQJUf9w3f93hc/TUNVUv2kauKvrNkT6qQ42hrbdmG6vU3rfCy7i/DmmXZQ
+	 NrJP7Wz/FHO1VKYzmW4zxzaTGE199zhkq51TlRWDIgrtp14wymZpdSjfPLg1YPQTh+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wCse+s/e";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36277606A334
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36277606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A02606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:13:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A02606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCse+s/e
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so25732030eec.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:13:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796278388; x=1796883188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-        b=wCse+s/emPDO0Ad90hXSw0gA0zujaxWf7W9M3aiS14lmSBHT/4TSiALnWgCEYLeoyD
-         9t4SIMOblDZJC11qIDMYeWYFcDhg5hCw/nBCEJLkxxv5eFZGR9Sz4t0tdjPKf49XbHYx
-         tNVzhsidwKsa8J7t8hGULY7ZdBgOMDuQvANKgmNvhJwAIuhh1ofHn2FpFj0+Deg1asA0
-         sr2yTIGKRqdodhDLOPl1MrgGxnkcsWNL5JoTjwV2o+jlf5OBDXF2jFitLdfaX7qF+fUc
-         jyIob1nRhrd6QC8mfnMXKMULJpAyGj7GIKeiP8+aiT18r/fDgSm/zD/8i1yG87D2d0y+
-         d7iA==
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-537548b811aso111254681cf.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:13:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796278388; x=1796883188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gDJf1oW8egxByI9Fu3P2b64OpG52ymIdMqH8X5R850o=;
-        b=JHaaZCIpNiExrI6Y9Ifip61lGo6K+gHNmOiZzztBGorHWoUwI58ADkJxGxgP4/NCZF
-         M02jYIXLCYigRRprChWeU4cStMMPpJn+GRg8icc74Dj0eBQUcGqR1rNFFYLGcdyNvSWm
-         R84gaavrNF4X3VyCfvaCoNgcpayZTEery10Um8ZCXqOuHnXTTEOLE4vKbuFcNqREUAfD
-         XgnZNBQSOg2/JKMxZLn5W4LHqQMGGL1RGxEJho7O8VLq5T9zDGAaXN2Nib7v4f/uV1Xp
-         BvI1PbMIlgiirqh4M1iofT5eXbU065S4CcpXZ4pajb1unnfvZ7qG4ioOumuJqbUxLjL+
-         BanA==
-X-Gm-Message-State: APuU4Z8E5R8+vDMUPJghmHmOApzWgpaa/TCti5bgdsWIJJw8gcXGAOYT
-	3L7lBWFb4otEkeDkKXDX2YPcUV5KeutidyFddBs11QFVmv5QrmssgVQH+szH8itW
-X-Gm-Gg: AZFdTZekaV04WtmzMa6IjvzP5DXr+fQYsHoH3GpEiigPCjuq1d6elFHt6us/xw7wck5
-	jsuVx0gwhY+j0g9YClYgPoO+W6EH19yThaHA7jzWVFxpnLbaexnqkkFJYkGZ0ykDc01xlFuVIXg
-	8oMKHlCVa81b3UhIYRZgAKs7rwU/oNl5+JmNVKWqY+45W0u/DBXo+7mY1NKoYvaPPVguwUqR30J
-	JwQQHqIbfGttP+E0TphleVTa+7WKoT0mLpK2WX5znvyCO22EEj2mItBhJL6939lD26zAiyb5f12
-	hxq/4ByANGL94OG5LTO5Wt2EL8UUXyT9s0zMpgaOgTek2u0UqsYaqRsQJTsiNo1dh4Au+D8HN2Z
-	Nk6shbzGYfROPRzCrH708/XaMgviH0SrKl9XpSQ5qQaL7NV+GGg3JGYRpZ59e0iGjMp8ZEDPQwf
-	hOdD64Hv9PQxNb1OOrdjcxBSzKGo+J/f9CL0CavFzeAly5fu3fJC+7awyeX4n44kEsdZwQaDoyg
-	dF5ClZT3BPL4ftCQurPRE3tn2TDFYErrQAgBSzEBdlFvCLb7XWvqyIqindO/JHCQXNldS0tKmGm
-	/QnTS2I4So+i3la0kDyZhG6Xqs/83VMO4hMQFc5qbkql
-X-Received: by 2002:a05:7300:d508:b0:387:3f07:4869 with SMTP id 5a478bee46e88-3873f075a3dmr2803768eec.37.1796278388119;
-        Wed, 02 Dec 2026 22:13:08 -0800 (PST)
-Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38730405b61sm12074437eec.24.2026.12.02.22.13.00
+        d=1e100.net; s=20260707; t=1796278433; x=1796883233;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YWcuFiR88YIL3UETEsNeoK3Nnis9tesz1BB0oaOfK6c=;
+        b=n7THoCoXtbqHkog4Y6BF2pch63SeRqZHfv8wZoqNOhpJOX4DJ8AOvzNJXGcum8Ud9u
+         TXQIIsfMWOUpGvkyONfvLD8xgzpN3MJ+b8QeRo466hK888Rqa2528HdfW0CyNEUH3wrj
+         AOtnCOFttP8Xtias72M5qTFaSLl+yP8g8fJVr9y4nU7R28pktHjjxsNnLH4EM/BP2FX/
+         VvaARrs1oZ7MrPKGF//H2Q9jRPXrDuNgyzc5chEudaQLRKQauTaQIWnaYC7ZWudDkTMk
+         zYC7R+2HycURlug4Y83vSzjwjeqhHARnRCZ6Rz+g/W0z1tqIAw7BWIPXmpew0uPRjX8z
+         pUPw==
+X-Forwarded-Encrypted: i=1; AL+hErEZxlo0IFEZV7hZvy7Cq0VSxn/HPAvU3yk3Sm023OYK5yrMnXmRZSPaeE1InOsLOM2/iNZ4tp4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z865t0hOvgpzvniqvBldRaQthr9411fSBJ9oV4NRNUU2Uuc5k73
+	ewZde48V+wp7VoQx0Hxy57LRBFK6bBcDehg7tVGHlDDRZ7GgKSQpYqgR
+X-Gm-Gg: AZFdTZc94eIdczAoS+ChkPZ2ohp4GmOrarqIm35KRNUd3sbGBkX20xN7et80XRUjqQR
+	FYaFfBZSxU32rgQgjuW/0yeheda8dNlpzmR9bGhpOHkK/6e57s9vc2qJd7207z2qboERybP5SXl
+	Jv/ZhTgHIMccZB48GE1dfUQAwuZT/EKXJVF2Bg7vc/c2TyiuQk8NpCtpNsvyweCL6tB239Fo1L8
+	QJk5E12aQw5mn9NEqTELpG0vTMnK9jnlhUhf2dbOeqdwBJX3J9BAqgxKh+colj3rNbHHJFHskYg
+	N9gUwJzXTBLEMygt1YZXnegPV43M7fLiZt5Zklq7nrJy6KxQdp0dLj5UZBCMpdb6VtaDW9mRHnP
+	OpxqJYt9ZPzsfqOdhEAEIlyTQnoZzB1SVfyOQV1Lh2xAj60gh9AXpucmo4zPqmualDebavF3TLv
+	Ih/JNIqVu2L9dJ9ha3pNKvFwFFWRC9+5ndgUJ7s3XTzOUdfV2pVnj2VNIWyMkZEFrqPboF807qu
+	cgIyxqhdoN2Fq+luAct3cEp7fTcnuiN1K8yHdDFuF3aGerNRvzMxUPPnOG2eDnWYy30DWEovTf9
+	IvIflSuYunrZ3EU/O3Tnas2r+geUt18NEDGOjtINRlT0F/dyzupktulgA+qoc5CCi9EMAXThDKY
+	Q/YUbjdFwYpRZnZVrqi9VRDWZngqx3J3zObcExKMjJtrzztsng26Y36Zo40RtasN5cUdXvqSO/g
+	rJfYYKQN/jvubUvQV9x3ZqG5sY
+X-Received: by 2002:a05:622a:428d:b0:55c:54f1:a9fa with SMTP id d75a77b69052e-55d769e7ea5mr806455461cf.30.1796278432658;
+        Wed, 02 Dec 2026 22:13:52 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm3077137885a.18.2026.12.02.22.13.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:13:07 -0800 (PST)
-From: Amaan Cheval <amaan.cheval@gmail.com>
-To: netdev@vger.kernel.org
-Cc: joshwash@google.com,
-	hramamurthy@google.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	bpf@vger.kernel.org,
-	willemb@google.com,
-	jeroendb@google.com,
-	pkaligineedi@google.com,
-	nktgrg@google.com,
-	jordanrhee@google.com,
-	przemyslaw.kitszel@intel.com,
-	debarghyak@google.com,
-	treapking@google.com,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] gve: do not pass extack to the XDP check on XSK pool setup
-Date: Thu,  3 Dec 2026 11:42:15 +0530
-Message-ID: <20261203061215.487858-3-amaan.cheval@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261203061215.487858-1-amaan.cheval@gmail.com>
-References: <20261203061215.487858-1-amaan.cheval@gmail.com>
+        Wed, 02 Dec 2026 22:13:52 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+Subject: [PATCH iwl-next v2 0/4] e1000: phylink for the Intel CE4100 GbE
+Date: Thu, 03 Dec 2026 01:13:46 -0500
+Message-Id: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,77 +78,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/12NwQ6CMBBEf4Xs2ZpuExvx5H8YDqUsskIKaWuFE
+ P5dqDePk5k3b4VAninArVjBU+LAo9uDOhVgO+OeJLjZMyipNCJqQSilFFO3DOx6UTYXa215rU1
+ bws5Mnlqe898D+DMIR3OE6teEd/0iG4+7Y9txiKNfsjphJrJFSfyzJBRSKCTdor2iNvIeaTCmP
+ zeUoNq27QtfIiSlxwAAAA==
+X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.16.0
 
-struct netdev_bpf only carries an extack for XDP_SETUP_PROG. For
-XDP_SETUP_XSK_POOL, xp_assign_dev() fills in command, xsk.pool and
-xsk.queue_id of an on-stack struct and nothing else, so xdp->extack is
-whatever was on the stack.
+The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+e1000 only handles a PHY it drives itself, so a MAC wired straight to a
+switch port fails to probe, and a PHY on the bus never gets its own
+driver.
 
-Since commit 091a3b6ff2b9 ("gve: Use extack to log xdp config
-verification errors") gve passes that pointer to
-gve_verify_xdp_configuration(), which stores an error message through
-it whenever the configuration is refused, for example when a zero-copy
-socket is bound while the RX and TX queue counts do not allow XDP. With
-CONFIG_INIT_STACK_ALL_ZERO the pointer is NULL and the message is
-skipped; otherwise the driver writes to wherever the uninitialized
-pointer points.
+This series lets the device tree describe the link. Patch 1 documents
+the node, patch 2 hands a fixed link to phylink, patch 3 registers the
+MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
+EEE, which the MAC cannot do. Without these properties nothing changes
+at run time; E1000 now selects PHYLINK.
 
-xp_disable_drv_zc() passes the same kind of struct when a pool is
-disabled. gve ran the check on that path too until the commit "gve: do
-not verify the XDP configuration on program or pool removal" removed
-it, so a refused disable could also write through the pointer.
+Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
+(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
+pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
+one wired to a BCM53125 switch with a fixed link (1G through the switch,
+STP). v2 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
+without warnings, including MTU changes while the PHY was read over MDIO
+or renegotiated the link and, on the switch board, an mdio node next to
+the fixed link. Suspend/resume and PCI error recovery were not tested;
+with Wake-on-LAN enabled only by the EEPROM default, phylink does not
+keep the link up across suspend.
 
-Pass NULL. The queue count refusal is still logged through
-netdev_warn(); the other refusals are silent on this path.
-
-Zeroing the struct in xp_assign_dev() and xp_disable_drv_zc() would
-also fix this, and would cover idpf_xsk_pool_setup(), which reads
-extack from it too. This patch fixes gve on its own so that the fix
-does not depend on a change to the XSK core.
-
-This was discovered by an AI code review agent reading gve_xdp() while
-preparing "gve: do not verify the XDP configuration on program or pool
-removal". It was reproduced, with that fix applied, on gVNIC in GQI-QPL
-mode (GCE n2-standard-4) on net at commit ef3e21c61baa ("net/tcp-ao: fix
-reset key lookup for IPv4 segments on IPv6 listeners"), built with
-CONFIG_INIT_STACK_ALL_PATTERN, by binding a zero-copy AF_XDP socket at
-the default queue counts and MTU 1460 with repro/xsk/xsk_trigger.c from
-the Link below:
-
-  # ./xsk_trigger eth0 0
-
-  Oops: general protection fault, probably for non-canonical address 0xfefefefefefefefe: 0000 [#1] SMP NOPTI
-  RIP: 0010:gve_verify_xdp_configuration.cold+0x1d/0x2e [gve]
-  Call Trace:
-   gve_xdp+0x47/0x4d0 [gve]
-   xp_assign_dev+0x2c8/0x350
-   xsk_bind+0x1ba/0x4e0
-
-With this patch the same bind is refused with -EINVAL and no fault.
-
-Link: https://github.com/AmaanC/sticky-xdp
-Fixes: 091a3b6ff2b9 ("gve: Use extack to log xdp config verification errors")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
 ---
- drivers/net/ethernet/google/gve/gve_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
+  also lists rmii, which the MAC has. The driver still refuses rmii with
+  a phy-handle or a fixed-link, and an mdio node without either. The
+  fixed-link example says the switch adds the RGMII delays (Andrew).
+- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
+  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
+  and the probe error path. The phy-mode error no longer names phylink
+  (Maxime). Probe drops the carrier before registering the netdev.
+  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
+  a reset no longer enables TX again (Sashiko).
+- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
+  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
+  node with neither is refused, since e1000's own PHY code would drive
+  the bus too. phylink is set up before the bus.
+- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
 
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 5156259232b2..26b66a2c64b3 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1868,7 +1868,8 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- 		if (!xdp->xsk.pool)
- 			return gve_xsk_pool_disable(dev, xdp->xsk.queue_id);
- 
--		err = gve_verify_xdp_configuration(dev, xdp->extack);
-+		/* xdp->extack is only valid for XDP_SETUP_PROG */
-+		err = gve_verify_xdp_configuration(dev, NULL);
- 		if (err)
- 			return err;
- 		return gve_xsk_pool_enable(dev, xdp->xsk.pool,
--- 
-2.47.3
+---
+Joseph Telaak (4):
+      dt-bindings: net: add the Intel CE4100 GbE
+      e1000: use phylink for a CE4100 fixed link
+      e1000: attach a CE4100 PHY through phylink
+      e1000: disable EEE on a CE4100 PHY under phylink
+
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  92 ++++++
+ MAINTAINERS                                        |   1 +
+ drivers/net/ethernet/intel/Kconfig                 |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 +++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c        | 135 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c      | 352 ++++++++++++++++++++-
+ 8 files changed, 624 insertions(+), 16 deletions(-)
+---
+base-commit: 784a6d32afd726628b70dea1da74c9a7b37fbf82
+change-id: 20261116-e1000-phylink-9d5ccc98baf9
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
