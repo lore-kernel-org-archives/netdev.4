@@ -1,77 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281693;
-	b=yZjC+dmqAw/yfZD3UCkzcUUnvwtkFi/iJkCg1x4rZhNyxJRy4h2eU77/hZijyzPI808O
-	 SM6J+14pfIY4DOMjXjc1ppdgqFHNL/kqa+HRqjURi3+AGTHKolKTkyC8Pk1BKjn4L/Ugl
-	 00nvjXTCiDtBfC1tDRkqNswffrG4yQfUeiRTaZSiL4/un/WF5h0gQbKy8WfhRRWAIDQdZ
-	 BAekzFoLODbGleaJtU7aZh+XcbFrcjcWzJEFJ+emNsNoeYPlkHfe2qUp+B3EJeDzRqFpj
-	 K35yOoJX4Q8HmtoJ+qquF93gHaHu+vo0vnnvJpp7m5rwjk+/nkHzHccnklrUTzZIk/Q==
+	t=1796281777;
+	b=0UajBGgK5LI/N56/fW0emMa0z7yIoGvUZmtxwrdP1kSH0GZNH10MnMe44dzBwEbRmDZp
+	 VW9CeXTBki9CKl1IrQhDkqm0HuULScqJQg5fCa/QLrDIKP5/3vVqvraHYQW2DxvaoQsNv
+	 nv3SM2F+cYh+cINXRvR64Qr8BB6gZDNut9nqf4WygRX3++epXh+efJ/Gs7Os1f+2aIuTF
+	 o+XcBkswB2YlMApLNh6FVAXu03/fjrNRp1Lw/OgdM1QXAKPyoFteuzgvJmhdKL2Ropqkc
+	 0vhhajS2gBmhxP4yy3RAbqHH4/raDT+yxEIvyEnU26qGO6tUZYOskq0ffNx7WWEfm1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281693;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
-	bh=FA2IUtN4fgWuk0jPXPEmYb7CWybM37U+KjdRLpfvy04=;
-	b=ox1qQU2CEk/ick2b3XDpgX+Ot5CWWdd7O5PbGGzI3zO24W97vTX0+G/O6L0MoS562tDO
-	 iKKiB/DzaT6n0rcLs+yAT4q+tq5NpM59c+AdK9C04inQvmL8sAAnMIiCT7bqki6XKF0su
-	 sqPLkVEY+raJqgwflfw0Zpe1cU5Zh23aAmO6g10oWAu5F0QpF9K06f0a3wvbwxjUiggJT
-	 aUawF2Ljv0TbQo27azIwe9iyOeeXKJuFbLzOP8Ask/btsFNRn2yaKZsJkIC+8ch+FyOrY
-	 Me1bHCgSng9nKDrgp6oWzA1ma7RsAE/y7ufEgB9+xXOoq7k/nSRtbd+Pi1OqTiq1M3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281777;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
+	b=NMjQ0T/0IKXAHYVhqS4+QazoTGaZOsbsOH7z2hGsRw/C7i+FlgC4KBQsKNIXtakStlfA
+	 weuG74yA0oJtez9KWYeVoMv/x7A+CemBEJQeCytekuHo2husNcJoVao+zCi2YMvzyIHss
+	 gwIKUZN9RodIhBZjOAGi0JPdAyJZbF6882q2efbA8I8xaP0xZH5HTKiUT/YaYPbVaeirR
+	 LDv2/oXI5t8TUKPUScOsnVP9LAlzThyotwc5muaogkbYK6aQdLcJ3RPnA4lRzq8frryZD
+	 Q3w8D77X6UMWh2XGRppW22FpD7p18bcSrufP8+YWpyQTHh5xWORBUJS5c/AAPwsayPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SZxtUBIK;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TnCaPbKc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t2jxggk+;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E32E606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E32E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2E0606A33F
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2E0606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SZxtUBIK
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 932B2207BB;
-	Thu,  3 Dec 2026 08:08:09 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id MywyPb6lZo8Q; Thu,  3 Dec 2026 08:08:08 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 883C4207B3;
-	Thu,  3 Dec 2026 08:08:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 883C4207B3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796281688;
-	bh=FA2IUtN4fgWuk0jPXPEmYb7CWybM37U+KjdRLpfvy04=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=SZxtUBIKqlfas7vN8mWhK2ZIgX1C94pHudTKdecqjKjuvYBiXJ7FhH3gVqx6mx3Li
-	 hSOCYKSongsqJYDo/WYZu+vb5AtoIjX4UvapPnkaOIfGRAZwaU2CTlOZK/q6YF2me9
-	 0e/INmbfc0Ii3d2fvv3mhHLaZBjnL5kCG0jvVyroCRgqIMf0W/h8BPYKMxKk79kzxg
-	 NvnnrJsQyiM+Qo8HPeVSUO0vUgz5tXyf3oCEVQMYnrwCU1qu2Q6i68ihKjqEnVJjW2
-	 JwteNyr4zi6T+QoVZ8BsfSoBhEAuxcoontpWBWB8z412cveqXU/D/i762ZUM4anFvA
-	 6FpoD6bwu0WVQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
- 2026 08:08:07 +0100
-Received: (nullmailer pid 1000925 invoked by uid 1000);
-	Thu, 03 Dec 2026 07:08:07 -0000
-Date: Thu, 3 Dec 2026 08:08:06 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
-	<netdev@vger.kernel.org>, Cosmin Ratiu <cratiu@nvidia.com>
-Subject: Re: [PATCH 09/22] xfrm: replay: Fix late packet handling with ESN
- crypto offload
-Message-ID: <axEVVoLfGtxH8hI-@gauss4>
-References: <20261201124252.1163254-10-steffen.klassert@secunet.com>
- <179621714787.3146.10847263595723444158@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TnCaPbKc;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t2jxggk+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796281775;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
+	b=TnCaPbKcR5MlZIlWLV54EKQ/A6mWpzyEvWkE6uiEJAsGN2vA5HIOLo0AHMn7t6xSOs1lVz
+	hcxRIQp2jqbYXOavK/vfFHbBQ8Xlr2O8wsDXyqWBKFh0p/f73GEI6BXRm1PwGdE7UxAmEY
+	DzoSPbgLOP7CZxVIGpJXQ2/5KfZYjrg=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-688-O6BxmN-nPeCbRJoQkxuPKg-1; Thu, 3 Dec 2026 07:09:33 +0000
+X-MC-Unique: O6BxmN-nPeCbRJoQkxuPKg-1
+X-Mimecast-MFC-AGG-ID: O6BxmN-nPeCbRJoQkxuPKg_1796281773
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbdd4beae6so2571105e9.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:09:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796281772; x=1796886572; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
+        b=t2jxggk+ddxnWkxOFeAqtLtH2Tio5h2UC3RhzBXx1g18mWOZha6Nlk/xFjZk1cSKT8
+         27FBuBO7oI/KeexTC4rwpOsdjVv4RJ3KgvhvEdX/vfGCFmjh3GhFtBEjzaI2E1bjHkYr
+         mBbH7TntKcuW/djbAbfOrQPBTbvR5iYxNnbzO6erCpZgxdY+IIPmJGUU/Mkfou0Kru2X
+         m+0Agtvhwkm0v2KgvCsqVlAOobgpaiEbpcw3MbBT9V3zVceOMilt0QjpxJzThS/3CsL5
+         nAsN9vUGMRFaFRAgXtUGV6Gy6R5duNdh5qDwAcyMAS7Ckp/mePODLjlMWdu9t8YEhi4F
+         /CsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796281772; x=1796886572;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
+        b=YlVN2dtMKDCN9LqDpzDPC+dkSeKGwpSQoJXlO6PZCpfsEZnOVxPmqHcadLl+p5AI9Y
+         +PCDL0IYWw7i0Elwr8niCmIBFD4/AcPcqMpxtGs6v3MrZ0ExwPT0XYMYbFcFsEARnDAz
+         LOvgbRe++fmw+YJDk3YnwZZui7J6AMANTf2BkqTQjQ26NJ3gkZ/ZbGnMcDsfJ1cMZMsn
+         LQa5QEv9z2TCuhwMoxSFG3lsKz59Vt0cKb+avt0KxaFDkpbHg8Arpxtl5dfASWN7l0bj
+         bX6hGLH0TarBWeB2waKvoSEwXUVcMyFY+/hYCHAvOTwY//FbN2zSEQqyN2lOBMCa9EpJ
+         9h9g==
+X-Forwarded-Encrypted: i=1; AL+hErGqRThlyv/NPgm+O7GHTgvQxxIHrtTumHmCUrXu5iGRWc1MRkmwbdMvVsPnNKyQ0RnbjTtDMSQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AZAAC+/8sITXDW/EDuENl1dRb4q1ZvPy5qAUJpZ11UFX2EjOA
+	AEJPC1IrTf6mfKbkRnza085+v51OzAwXOcUR7l+IaUUAdARrSl4PX6PimL+gGVKUQ6O3+Jw9aPk
+	JCLQCWhhC0vpqfaR7eVREK6sS96lfol8MVD/+9gil0r0+IMO/54mC9aEKjA==
+X-Gm-Gg: AZFdTZeigQQ9OTb/wSs83TSInvOXaij+obGzmnhT+hz0vmmQnGY5s5Rt/EDLRrvCtH6
+	ZKZ8Rrj1/esK3INWCtHhySxcO3WLqMZW/88ojRf+5wrjr35fpWvHFELc4tMNCQ2HSRalN4oWkGc
+	UsvRuxlXcKLmitIDjYbWcMQble34FfdwaNbzbez6+3fkJ77aBBeseuLPK/BrL83cVH2Dhg7YXWs
+	BcP9t9qvwh6jqrIhwQ6iOukLpHjr0715xemIRmMkvQajXH+EbPTYPqarzeKM+Ryz6qBJ1J40F35
+	lV9FsnQ5Y+tY+nA97pgN0N+fuZVeTwJbbZX3fVzmgXWaC7rX5I5mVdD26YU1N3hlMzhfH7yupAr
+	Er8YRUJGjWJFw4bxjE3RuCX+bqNURKI+UOLHX/pAYzQ==
+X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bbe19f3dbamr15079165e9.14.1796281772255;
+        Wed, 02 Dec 2026 23:09:32 -0800 (PST)
+X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bbe19f3dbamr15078545e9.14.1796281771567;
+        Wed, 02 Dec 2026 23:09:31 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ca120cbee5sm13697571f8f.32.2026.12.02.23.09.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 23:09:30 -0800 (PST)
+Date: Thu, 3 Dec 2026 02:09:28 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+Cc: Jason Wang <jasowang@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: Re: [PATCH] vhost_task: avoid hanging in vhost_task_stop() when
+ worker is frozen
+Message-ID: <20261203020714-mutt-send-email-mst@kernel.org>
+References: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,167 +118,171 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="iso-8859-1"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179621714787.3146.10847263595723444158@kernel.org>
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
+In-Reply-To: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
 
-Ccing the author of the patch.
+On Wed, Dec 02, 2026 at 11:55:16AM +0530, Prabhakar Reddy K wrote:
+> vhost_task_stop() currently waits for the worker thread to exit by calling
+> wait_for_completion(&vtsk->exited). But, vhost_task workers run as
+> PF_USER_WORKER threads and call get_signal() when a signal or freeze
+> request is pending.
+> 
+> This causes an indefinite hang in the following scenario:
+> 1. A process holding a vhost_task worker (for example, KVM's
+>    kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>    cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+> 2. Another unfrozen process closes the last reference to the VM/device and
+>    calls vhost_task_stop().
+> 3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>    get_signal() immediately loops back into the freeze/stop trap without
+>    returning to vhost_task_fn().
+> 4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>    forever in D state.
+> 
+> Instead of waiting for a frozen or stopped worker to exit, split the
+> two tasks that wait_for_completion() previously did:
+> 
+> - Lifetime of struct vhost_task: Replace struct completion with a
+>   refcount_t initialized to 2 (one reference for the worker, one for the
+>   caller). Whichever side finishes last releases vtsk->task and frees vtsk.
+> - Lifetime of vtsk->data: Extend exit_mutex to also serialize vtsk->fn().
+>   In vhost_task_stop(), set VHOST_TASK_FLAGS_STOP and wake the worker
+>   first (so callbacks sleeping in schedule_timeout() wake up immediately),
+>   then briefly lock and unlock exit_mutex. This waits for any in-flight
+>   vtsk->fn() or handle_sigkill() to finish without blocking on a worker
+>   trapped in get_signal().
+> 
+> When the cgroup is later thawed or the process receives SIGCONT/SIGKILL,
+> the worker leaves get_signal(), sees VHOST_TASK_FLAGS_STOP, skips
+> vtsk->fn() and handle_sigkill(), drops its reference, and exits cleanly.
+> 
+> Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+> Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+> Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
 
-On Wed, Dec 02, 2026 at 01:12:27PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 � High: 1 � Medium: 0 � Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The fix is incomplete.
-> - [Low] The commit message understates the impact of the bug being fixed.
-> 
-> --
-> 
-> xfrm: replay: Fix late packet handling with ESN crypto offload
-> 
-> This changes xfrm_replay_check_esn() so that, for crypto offloaded
-> packets (CRYPTO_DONE), only sequence numbers up to 2^31 ahead of the
-> window top are treated as new. Everything else is treated as behind and
-> either goes through the bitmap or is dropped. The aim is to stop the SW
-> seq_hi from being bumped by late packets that the HW has already
-> authenticated with a different seq_hi.
-> 
-> > But on crypto offload, the ICV check already happened in HW and isn't
-> > repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
-> >
-> > The problem becomes visible when the HW state is renewed (e.g. bond
-> > failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
-> > carries the wrong seq_hi and completely breaks ingress since all future
-> > packets fail ICV.
-> 
-> [Severity: Low]
-> Should the commit message also mention the anti-replay impact of the old
-> code?
-> 
-> Before this patch, case A in xfrm_replay_check_esn() returned 0 for any
-> seq < bottom:
-> 
-> 	if (likely(seq > top) || seq < bottom)
-> 		return 0;
-> 
-> For a CRYPTO_DONE skb, xfrm_input() skips x->type->input(). It also skips
-> the recheck:
-> 
-> 	if (!crypto_done && xfrm_replay_recheck(x, skb, seq)) {
-> 	...
-> 	xfrm_replay_advance(x, seq);
-> 
-> That leaves xfrm_replay_check() as the only anti-replay barrier on the
-> offload path. A genuine, HW-authenticated packet older than the replay
-> window was therefore accepted and delivered a second time.
-> 
-> xfrm_replay_advance_esn() then saw wrap > 0. It cleared the bitmap, set
-> replay_esn->seq to the old low value and did replay_esn->seq_hi++. That
-> moves the window backwards. Packets already received between that value
-> and the previous top could then be replayed as well.
-> 
-> The description only covers the seq_hi drift and the breakage after
-> re-offload. Could it also say that out-of-window replays were being
-> accepted on ESN crypto offload SAs, to help stable and CVE triage?
-> 
-> > diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
-> > index 9394953247ab9..37c0c299cb106 100644
-> > --- a/net/xfrm/xfrm_replay.c
-> > +++ b/net/xfrm/xfrm_replay.c
-> 
-> [ ... ]
-> 
-> > @@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
-> >  
-> >  	diff = top - seq;
-> >  
-> > -	if (likely(top >= wsize - 1)) {
-> > +	if (xo && (xo->flags & CRYPTO_DONE)) {
-> > +		/* The ICV was already verified by HW with its own seq_hi,
-> > +		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
-> > +		 * be validated in SW.
-> > +		 *
-> > +		 * Treat seq up to 2^31 ahead of top as new, everything else as
-> > +		 * behind: in-window ones go through the bitmap, the rest get
-> > +		 * dropped.
-> > +		 */
-> > +		if (likely(diff >= BIT(31)))
-> > +			return 0;
-> 
-> [Severity: High]
-> Can this still advance the SW ESN state on a seq_hi guess that differs
-> from the seq_hi the HW used for the ICV?
-> 
-> When diff >= 2^31 and seq is numerically below top (a wrapped "ahead"
-> packet), this branch returns 0 without checking the bitmap. For
-> crypto_done packets, xfrm_input() then goes straight to the advance:
-> 
-> xfrm_input()
->   xfrm_replay_check()
->     xfrm_replay_check_esn()   /* diff >= BIT(31) -> return 0 */
->   xfrm_replay_advance()
->     xfrm_replay_advance_esn()
->       xfrm_replay_seqhi()     /* seq < bottom -> seq_hi + 1 */
->       replay_esn->seq = seq;
->       replay_esn->seq_hi++;
-> 
-> The 2^31 boundary here is measured from top, but mlx5 picks its epoch
-> from the window bottom. mlx5e_ipsec_update_esn_state() computes esn_msb
-> from xfrm_replay_seqhi(x, htonl(seq_bottom)). It flips overlap based on
-> seq_bottom versus 2^31:
-> 
-> 	if (unlikely(overlap && seq_bottom < MLX5E_IPSEC_ESN_SCOPE_MID)) {
-> 		sa_entry->esn_state.overlap = 0;
-> 		return true;
-> 	} else if (unlikely(!overlap &&
-> 			    (seq_bottom >= MLX5E_IPSEC_ESN_SCOPE_MID))) {
+Sorry I'm not inclined to add extra locking nd refcounting all over the
+place for the sole benefit of the slowest of the slow paths of freeze.
+Pls find a way to do it without so much overhead.
 
-I don't know what the driver is doing here, but the patch fixes
-a real issue. So this should be handled as a followup.
 
+> ---
+> Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
+> reproducers, and a 100-iteration race loop under KASAN and Lockdep with no
+> warnings or leaked worker threads.
 > 
-> That update is also deferred to a work item by
-> mlx5e_xfrm_advance_esn_state().
+> This is one of my first kernel patches, so any feedback on the approach
+> (especially regarding exit_mutex in vhost_task_fn's loop) is very welcome
 > 
-> So there seem to be two windows where HW and SW disagree:
+>  kernel/vhost_task.c | 40 +++++++++++++++++++++++++---------------
+>  1 file changed, 25 insertions(+), 15 deletions(-)
 > 
-> - Case 1: top is in [2^31 + 1, 2^31 + wsize - 2], or later while the
->   overlap 0->1 work is still pending. The HW authenticates seq in
->   [1, top - 2^31] with seq_hi H, but this branch accepts them as new
->   under H + 1.
-> 
-> - Case 2: right after the low seq wraps to a small top, while the
->   overlap 1->0 work is still pending. The HW still uses H for
->   seq >= 2^31, but this branch accepts seq in [2^31, top + 2^31] as new
->   under H + 1.
-> 
-> ESP sequence numbers are sent in cleartext, so an on-path attacker could
-> time a replay of a captured epoch H packet into one of these windows.
-> The packet passes the HW ICV check because it is genuine, and this
-> branch then lets it be delivered again.
-> 
-> After that the SW state is (H + 1, s). In the first case, the sender's
-> legitimate (H, 2^31 + k) packets then give diff < 2^31 and
-> diff >= wsize. They are dropped as behind, which would stall the SA for
-> roughly 2^31 packets.
-> 
-> The wrong seq_hi also reaches the driver through
-> xfrm_dev_state_advance_esn(). A later re-offload would carry it, which
-> is the failure the commit message describes.
-> 
-> Could the SW use the seq_hi the HW actually verified instead? Another
-> option is to never let an offloaded packet bump seq_hi based only on the
-> SW guess.
-> 
+> diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+> index 3717885a5..56b908046 100644
+> --- a/kernel/vhost_task.c
+> +++ b/kernel/vhost_task.c
+> @@ -3,7 +3,7 @@
+>   * Copyright (C) 2021 Oracle Corporation
+>   */
+>  #include <linux/slab.h>
+> -#include <linux/completion.h>
+> +#include <linux/refcount.h>
+>  #include <linux/sched/task.h>
+>  #include <linux/sched/vhost_task.h>
+>  #include <linux/sched/signal.h>
+> @@ -17,13 +17,21 @@ struct vhost_task {
+>  	bool (*fn)(void *data);
+>  	void (*handle_sigkill)(void *data);
+>  	void *data;
+> -	struct completion exited;
+> +	refcount_t refcnt;
+>  	unsigned long flags;
+>  	struct task_struct *task;
+> -	/* serialize SIGKILL and vhost_task_stop calls */
+> +	/* serialize fn, SIGKILL, and vhost_task_stop calls */
+>  	struct mutex exit_mutex;
+>  };
+>  
+> +static void vhost_task_put(struct vhost_task *vtsk)
+> +{
+> +	if (refcount_dec_and_test(&vtsk->refcnt)) {
+> +		put_task_struct(vtsk->task);
+> +		kfree(vtsk);
+> +	}
+> +}
+> +
+>  static int vhost_task_fn(void *data)
+>  {
+>  	struct vhost_task *vtsk = data;
+> @@ -38,15 +46,19 @@ static int vhost_task_fn(void *data)
+>  				break;
+>  		}
+>  
+> +		mutex_lock(&vtsk->exit_mutex);
+>  		/* mb paired w/ vhost_task_stop */
+>  		set_current_state(TASK_INTERRUPTIBLE);
+>  
+>  		if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>  			__set_current_state(TASK_RUNNING);
+> +			mutex_unlock(&vtsk->exit_mutex);
+>  			break;
+>  		}
+>  
+>  		did_work = vtsk->fn(vtsk->data);
+> +		mutex_unlock(&vtsk->exit_mutex);
+> +
+>  		if (!did_work)
+>  			schedule();
+>  	}
+> @@ -62,8 +74,8 @@ static int vhost_task_fn(void *data)
+>  		vtsk->handle_sigkill(vtsk->data);
+>  	}
+>  	mutex_unlock(&vtsk->exit_mutex);
+> -	complete(&vtsk->exited);
+>  
+> +	vhost_task_put(vtsk);
+>  	do_exit(0);
+>  }
+>  
+> @@ -88,20 +100,18 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>   */
+>  void vhost_task_stop(struct vhost_task *vtsk)
+>  {
+> -	mutex_lock(&vtsk->exit_mutex);
+> -	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> -		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+> +	set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+> +	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags))
+>  		vhost_task_wake(vtsk);
+> -	}
+> -	mutex_unlock(&vtsk->exit_mutex);
+>  
+>  	/*
+> -	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+> -	 * freeing it below.
+> +	 * Wait for any in-flight vtsk->fn() or handle_sigkill() to finish
+> +	 * before returning so callers can safely free vtsk->data.
+>  	 */
+> -	wait_for_completion(&vtsk->exited);
+> -	put_task_struct(vtsk->task);
+> -	kfree(vtsk);
+> +	mutex_lock(&vtsk->exit_mutex);
+> +	mutex_unlock(&vtsk->exit_mutex);
+> +
+> +	vhost_task_put(vtsk);
+>  }
+>  EXPORT_SYMBOL_GPL(vhost_task_stop);
+>  
+> @@ -134,7 +144,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+>  	vtsk = kzalloc_obj(*vtsk);
+>  	if (!vtsk)
+>  		return ERR_PTR(-ENOMEM);
+> -	init_completion(&vtsk->exited);
+> +	refcount_set(&vtsk->refcnt, 2);
+>  	mutex_init(&vtsk->exit_mutex);
+>  	vtsk->data = arg;
+>  	vtsk->fn = fn;
 > -- 
-> Sashiko AI review � https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
+> 2.56.1
+> 
