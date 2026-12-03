@@ -1,118 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305941;
-	b=fZHDhB6nA/Ta3+d1akfyVpnE+a1axxOKuxdvw+E3SQ2vI/9ypVXUPafKivuGw4asOciM
-	 OyVAnPpsklXjQOBLawUy+8p3Jw+AHm8TzC7U9Kbya0daVnn9Zi3ScPTbMF92TLuNxNJRC
-	 mGfmq2gXfWKXPvG8G5dGLLtsJ+Uq35vwqpFGFGquiAhVxqqyEks93IweoJdft+V39gfe1
-	 zcd69FnP9wu0CPUkUz0D78EdRk4QpdVlKgFtGHMGmxe3UDa7eFZNkLUFL66udKO08dfJu
-	 AYDYsvG+peXbAqajzECY0KW3zj2sC05pHU54n3b6ms026fTwkF7rsl0mq1x3fcigeJg==
+	t=1796306347;
+	b=MWsAss9dxuTRpM38WxpHbwszVUmeJqrpNBiX0yi68tfNxT7hf1NHDLCIDjZwodkljFOC
+	 9S4e+N4WsPrwXmMpMBkbFhva8aDeKt7qzGrI8JYSMs3UlQcxNaoeebDEu/AdtWu//+CSm
+	 1WnAV/J7WuYDpyMFh8G1rAHSJLpLr0cjeDvBBiaezNimYOrlSPLTI6/U3hUL2o5xfutLS
+	 VFLHSB5/Z6teVvCDdZGWQao5NevZshRKB1M+OjWw63mjjG7MOj8ELzw6ehuCzxVXhiQsi
+	 SBCk/bpvS9sMEvR2ZwG1mAoxt6J5HbaMIIz7PSxG2WqID8sWcgrXTnjGeh+CkPnf6tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305941;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
-	b=CH92/6B3lZbV9kvGFZGlS3VpgiUJPWDYTT9ACof94N9EGn0EI9O30nm6SbU3qokl3Pj2
-	 3TgUAXjW0kx4bRtlM6nZBftHOJM97KJUFPtNTxApVUGX68tviSk0wWnCae+fya9XuzWVW
-	 MwY6c3jLbB7NH4JlBF7q+Yg1AWTfpJJw0cTT2ZjjHnfFUa+zAyqkWqC1eLFcCr79IUY2B
-	 OIKkK6a56Wuam0hsRuL+JqLryMz8qvF75/XjCbandmaIAltEpXZEPEq6xhT7m/+3MgTGN
-	 mJXKyuPZjJ/GJ5MwNYKCeB555K05Y5UOuGgvxrtfuqxuXZ5S5dEZ37DOjgf7JHAPoCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306347;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	b=WkJDgt39V7rVL/X+0bX47aqP20Y12muD4i9jU7LE4qu8gHMUHhp+31ejSEUkgU4HsUSj
+	 J7SPjBg7YemRIW0fLCO7uw7/rxbusbRnrRKOeRpskXUte/7v3esgGCelUE++Ubu70VnkH
+	 Y8ye8I+cGzvodg5Q9sZbcuZpwyv4yVILrc5rPfpbWslzQlV5t5shGXVBgvj9CLnsOYrjV
+	 FE5erNKA9i6B9hAhCZC0biNXAc0OpE5TULFXFCDkedCJaCPcz+GTNhX8sBXsi+cuIXj0N
+	 QM55Q21vFA2KowDoYuP+SKViByD1Ws9aTXiCCfVpAwU31wced6Kyfprk5lVNkIZStCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eNw2KEeF;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G7qCjDRb;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF2A606A33C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 13:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF2A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A32C;
+	Thu,  3 Dec 2026 13:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eNw2KEeF;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G7qCjDRb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796305941;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
-	b=eNw2KEeFzT3WCDcGOfku42Pvm6VX8pf74oGSeDMcdyY3IXxXQtpmkpM0RZq2E8wxzNx2P0
-	1BPw3H7kr0OqszqNyA2WiRNsjNtJwTGaTocOzEFeOetKCIgX1e6SwKJq4X+CH3NwzbTHB5
-	049MuyvBa8FhM4ne5xHkf5sjuMfC4do=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-209-dgYv6GjmN22spVgdB34Avw-1; Thu, 3 Dec 2026 13:52:15 +0000
-X-MC-Unique: dgYv6GjmN22spVgdB34Avw-1
-X-Mimecast-MFC-AGG-ID: dgYv6GjmN22spVgdB34Avw_1796305935
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb8ae35aeaso120154945e9.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 05:52:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796305934; x=1796910734; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
-        b=G7qCjDRbBG1qzYcbtnxm4HicRD6r1ZsF2/Go9FP2rZ8sCy2VpvRrPI6NbxOJbUmlf6
-         TrZj29XcaCsdpTqcaxFGCsNgzzYUNKpyTbi7s3ZstPJVp18NeW7+cRBG8aSoQxpPsOOU
-         w7wOAMWE2SijguY9xE2SUXjuXFRPPrgs/OF2zG+WsSvKqzv1i7lC2E+1+RlJ8XFChmDC
-         BFaFRPQ6ge3TRiag69rIx4KvL9aalaLBXU3VZrUJITC6vywAuCApWqnI1InHaNo/HUCe
-         I1M1mMMf2bP8yAKq7QTDZZdKymOtlBR82nAIkpZhe5BPgJfB7uKiatheCnk2PcnWjPKL
-         oysQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305934; x=1796910734;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/YxSVQRG6Bx7Ixc6n39TqSAAwOCG2ipoA7vaEo4RQo0=;
-        b=13UIvSPeLVhL1WrdyYFJ5YQZhuZAEO8A00uJH4qLoLF3327av00J809Sm7ZJ2jTVgp
-         aurEmxQe3b++LkecSNilsqYu3xsc+KJLpRm/3XTBX8J/h9FzuCW9sGh66Ne/rqxq5/vg
-         iqD1oSv87yq/pbExjUXojbOUAucMlAUcaDg6mRsoFJZVzy8qKqtXP1RnIxu1DEVbWKCi
-         60eEWTXmAI2rQcBssBfUsWObuxeytPl6DH1rLAdov3nuKaPGbnBuv7Ygb8BxvW6cl5v1
-         avYdsxCIpAcMLjQE8K3HqpeTGH8oSJ4FqBxuAnQnTc2a1xqdTZ+FrzBDEP5TM89MiDd9
-         kRAg==
-X-Gm-Message-State: APuU4Z+b1JcQL+1kJXpHZsYRyaoMQ4m/B5oB68sGksJzWYfN8bTTV9W/
-	18bkoO0r3r0odVp7Q3stl6Pv2dLJ+wbjGt2lqHrLvrY+vvLNrWqqJWHP6r6GlrxkMviH4e+2Bvn
-	p089BV5+7DK7ncBBGwHs7vumD5JciBJUHtRIvCc2knIgbio37AQV1Bhu3TvAn7sQueNUBI/c6yZ
-	Sx7zNGd3FA78mQ0HkhLmeBoUfw8tU5ETGvyXsD4JB1
-X-Gm-Gg: AZFdTZem1Opxeo90oWTW+REzAKRuB5aBW1b4CzNRvM3AFhR7DJlNXodjvpnKrNCUqGq
-	0MgewFnjw1/n+HT6waMyBB8tm4G2sTDK+9lpGwm5k7tgkJ5IDqntJbgpxHP9xh+gNMswU8N8MHd
-	U9JHFsLvqf/b8qDZLHLwwyNKPX2zMpZRsGTgMSzCNsnFWyq0eafR2ztT7HPFacUKF1+jSZJW4Ew
-	be/lqacMK3zSEk24iSXvybmJSnCLXLpLrTsV5Xd3JwqGsL/UaOiH1XbpoVkxPx/O1il81cKPMyw
-	DTS9FaizhRvRPUefYaSVe+CEVDvmdN4ChlGzpr0hcB7rFceaEiYgDuE/OiwcgagPSj1/UMi23Zy
-	BtsoOYLbEroGxiw1HdSfD+udgCpjzHPeg7ZTL4h+rWXGQctHESbvlGpQTULuEyvScTB3UYCDxgb
-	KB/SE=
-X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr1075172515e9.11.1796305934541;
-        Thu, 03 Dec 2026 05:52:14 -0800 (PST)
-X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr1075172015e9.11.1796305934152;
-        Thu, 03 Dec 2026 05:52:14 -0800 (PST)
-Received: from aconole-thinkpadt14gen4.rmtusnh.csb ([216.212.39.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032c77sm83974435e9.2.2026.12.03.05.52.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:52:13 -0800 (PST)
-From: Aaron Conole <aconole@redhat.com>
-To: netdev@vger.kernel.org
-Cc: dev@openvswitch.org,
-	echaudro@redhat.com,
-	aconole@redhat.com,
-	linux-kernel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>
-Subject: [PATCH net] MAINTAINERS: Update Eelco Chaudron's and Aaron Conole's email addresses.
-Date: Thu,  3 Dec 2026 08:51:26 -0500
-Message-ID: <20261203135126.3842055-1-aconole@redhat.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963B21F00893;
+	Thu,  3 Dec 2026 13:58:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306347;
+	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WcvGyWtRlWlvfkKmOgwrGsMneMseY/TQsYXYeAyXSFS3kUfU3yu5kYhAY/TYjmOj9
+	 psbx6BM7OHYgh+WTtR/M3bwTktBTU0c/CmRbkzZMVA64iuHXFCDdOmiMgKLl6SDs3E
+	 mRUj9IevN73fAFfoP2t066n+tXTeq/+o7voSFQXdBZcK6SvJ4MIB7YYrt16Z38COVB
+	 PYQLOOALF0sbVxD+CxcK6VefutENHILtcFP7T28ffcsnAsfqtizo++RI9Sxd+EljxH
+	 L0afSAeucsxnquS1BHehHQHFTh4a1HJ0sJx5iudwc0O46B28ertinsGBtBmpuCHm9k
+	 YpABqcaQuXC+A==
+Message-ID: <c3fb44fb-e2f6-44f8-a8a5-706bcf0796c6@kernel.org>
+Date: Thu, 3 Dec 2026 14:58:56 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,51 +51,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
+Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com,
+ Tianyi Gao <tianyi.gao@linux.dev>
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
+ <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
+ <20261115113902.4834dda6@kernel.org>
+ <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
+ <20261116142710.347e8571@kernel.org>
+ <CAG4wq-cDYa2GkpWSYeOLwEPv45BtucZk+r=N2b1Srd=gUUO4MQ@mail.gmail.com>
+ <20261117161856.6f6c2ce9@kernel.org>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261117161856.6f6c2ce9@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-We will use our ovn.org addresses for future review and discussion.
 
-Signed-off-by: Aaron Conole <aconole@redhat.com>
----
- .mailmap    | 2 ++
- MAINTAINERS | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/.mailmap b/.mailmap
-index 21af99838271..aa2b1f37b79b 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -11,6 +11,7 @@
- # Please keep this list dictionary sorted.
- #
- Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com> <quic_aarasahu@quicinc.com>
-+Aaron Conole <aconole@ovn.org> <aconole@redhat.com>
- Aaron Durbin <adurbin@google.com>
- Abel Vesa <abelvesa@kernel.org> <abel.vesa@nxp.com>
- Abel Vesa <abelvesa@kernel.org> <abel.vesa@linaro.org>
-@@ -301,6 +302,7 @@ Drew Fustini <fustini@kernel.org> <drew@pdp7.com>
- Easwar Hariharan <easwar.hariharan@linux.microsoft.com> <easwar.hariharan@intel.com>
- Easwar Hariharan <easwar.hariharan@linux.microsoft.com> <eahariha@linux.microsoft.com>
- Ed L. Cashin <ecashin@coraid.com>
-+Eelco Chaudron <echaudron@ovn.org> <echaudro@redhat.com>
- Elliot Berman <quic_eberman@quicinc.com> <eberman@codeaurora.org>
- Enric Balletbo i Serra <eballetbo@kernel.org> <enric.balletbo@collabora.com>
- Enric Balletbo i Serra <eballetbo@kernel.org> <eballetbo@iseebcn.com>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..9dfda6cf2ba1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21109,8 +21109,8 @@ F:	include/uapi/linux/ovpn.h
- F:	tools/testing/selftests/net/ovpn/
- 
- OPENVSWITCH
--M:	Aaron Conole <aconole@redhat.com>
--M:	Eelco Chaudron <echaudro@redhat.com>
-+M:	Aaron Conole <aconole@ovn.org>
-+M:	Eelco Chaudron <echaudron@ovn.org>
- M:	Ilya Maximets <i.maximets@ovn.org>
- L:	netdev@vger.kernel.org
- L:	dev@openvswitch.org
--- 
-2.56.0
+On 11/18/26 01:18, Jakub Kicinski wrote:
+> On Mon, 16 Nov 2026 23:55:42 +0000 Tianyi Gao wrote:
+[...]
+>> On the setup we want to build: an XDP program on the NIC does the
+>> decap for all traffic. The services run in namespaces, so the packets
+>> must be delivered into them. Some services attach their own XDP
+>> program to the veth, and some do not. The host does not control the
+>> service's program.
+> 
+> The host doesn't have to control the program, just know whether the
+> program will be attached, and therefore whether to use TC or XDP.
+True, the host can know. But TC does not fit our setup, because it
+builds the skb on the isolated RX CPU. The reason why we avoid that is
+in [1]. With bpf_redirect_peer() it is even more work: the RX CPU also
+runs the whole receive path into the netns, up to the socket.
 
+bpf_redirect_peer() is great in a micro-benchmark, where one CPU does
+all the work. In production we handle much more concurrent traffic.
+There we split the netstack processing into pipeline stages: XDP on
+the RX CPUs, the skb and the netns stack on other CPUs. This scales to
+more CPUs.
+
+[...]
+>> In a minimal benchmark, pktgen sends UDP, and perf stat counts the
+>> cycles on the RX CPU. bpf_redirect_peer() from tc costs 3% more
+>> cycles per packet than XDP_REDIRECT with the checksum status kept
+>> (mlx5, one extra __netif_receive_skb_core()). So one XDP_REDIRECT path
+>> for all namespaces is both simpler and cheaper.
+> 
+> That's noise.
+Agreed, but the test measured the wrong thing. veth runs its NAPI on
+the sending CPU unless NAPI is threaded. So both paths did all the
+work on the RX CPU, and the test compared two ways to do the same work
+on one CPU.
+
+The number that matters is the cost on the RX CPU, with veth NAPI
+threaded on a CPU outside the RX set. I will work with Tianyi on a
+better test that shows this.
+
+I answered the rest of your mail in [2].
+
+--Jesper
+
+[1] 
+https://lore.kernel.org/all/f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org/
+[2] 
+https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
