@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258546;
-	b=XdQCCpWakChUAPruxe1Vnt9WaQFqmMlVxIutJdGjxomnf88eCTd1i0Qj0s0TqQ14CK93
-	 VVOEtEny3QrwDgtHiO0vqlkhb5AUkVqXaI3ii29DxHwAvcMPChBmS+xZtQzuGKtmSTcMu
-	 xX8B0JJFZkAsuNO8kSSfi2wXRNSw0zugUmyRglFQbnW+Et3WS4eY25IoQ4A9fLqiQmf73
-	 e86Eg/yay+sTzewWr1LF0tiOH86j7+7YVnAtK3p6igQR7Nz90xH69UToZL1qGIl6E6+6f
-	 0WZMubtijWCueVHxNRMxfnLfMoQh+AknCD67DSYOUO04EPwTdSvfTit4rcQBX4GG+rw==
+	t=1796258821;
+	b=kO8EwwXc6T0A7hU4RFLRPxvCFywHHNJLwMzopjbS8lIBFh4gjAh50NCwAQ86/WKXtvRX
+	 Z4nURNEUlgoR8HhZaa7DyBaSeTlEkmyIxRFM9IqMVyk4B+TZkTaWz13vgj6ttQBL+6lIr
+	 3pZSWqcZUVgyxWbpOE/oKylO7BQvWYUE6rZbI5a/eEQoxk1LjYtnk14gXtEANapr7HkJn
+	 b+75HlaPljdhwcgxd4KZlnn84PUSV0L1VAp6/M0twdy4noqnZbqgqz4BKsmz8rYimQY0i
+	 VWRUZvGUTbQUpwGuwWEvL4l5J+YcxtP3/emtUTA/D5puvxRPHJyV7LMElS389WIMGZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258546;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7K5o/BsigUxSL9lUP71NUtE/Eksgq7UuqSS8FoA+6qI=;
-	b=D2iJIuk3wTO7+9E+2TyGI6Wg+p+ps9utAsXRD4wVYc4t1/eHH9u6r1IO9LsB0yTH8ibX
-	 BqT8iaAUESQ31QmraJGC6CjnbyXrloxEgiaEkfvZduK1t61HEdbZM4FMR6Ww36a99LSra
-	 LWUcr+nHJ/I+2V8LQStmUriMVu38H2f2XyfA1AojXeFNY9ahn0UXRHmAo35nJ/kzik+yI
-	 qpH1lxqf91T85rrl6PxY0IS8ZrBNZlYla5OiOp9aWHqTYSoPIBOiCvMGr+qZJE9GZzTcx
-	 qoEQKFOHsJDgL6+FP53YBRs8cRvWoEnmJy8drHz5n7Resn3+gmZwSUjgW/KH1p1Eafg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=V79F4grD2p+pD1vnykmrQv9pXKZXx7uLsANvJqQYurM=;
+	b=WJV3O1NqUfVcfF/UGt4RB9a0NUBu4ki8ZSkPd5L7/R9u1k+FDth7VpsUCjmpXF7i3TGD
+	 N/JYvSI6HE40lKPVL6v+6zKzI3O8aWaxYBVDLRf5vPhzXwgLlTe4LXIInkxzGKiETzc/4
+	 W1TrDCLXXdiyzuOcrBopdZ1OvzJ+aAUagkt80r4+e1Gi0pRJ4cAqgFCJFqFjkPQTwfIPd
+	 xEkM/2nWPR/FTbRmP9yqVmcmp5cSwNW1TnaA82j/aRex7U3t0vSuE0I068eMC+2TjQrju
+	 B/20X/mz6L6czR4rmdzMsC53XPmkb07IHxK2NbDuvft9+x40+rG4AEURCmOI7wUjiPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYtIOiVu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWjLT2Ry;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673AB606A33A;
-	Thu,  3 Dec 2026 00:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AF0606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AF0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYtIOiVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A921F000C1;
-	Thu,  3 Dec 2026 00:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258546;
-	bh=7K5o/BsigUxSL9lUP71NUtE/Eksgq7UuqSS8FoA+6qI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CYtIOiVuj8Nyzrhc0sjBf90p4NhiWoA6RSAvz6ekZMi0SH2M+V+xsdsKzxsHI6Gai
-	 t4rpqDuiH2jKQHgIpXCY+W6/w7W656cuP2DuuX72vuaGNhwfIoLL8dbPU3R9CBBmGb
-	 Yq2yng9dZT0MvWHeEV8jQlTTkM1y9Rcx/MH9XpXtPze6EHR7AvOInq70CC5/TtET5k
-	 6wHMTqLdGD9e1V6oBxtQ+B3g0qW4TGD8D6C871/CW9/VtH87c12Foi9uYnkkadoVKP
-	 hX75Dob5g9LufPUmM8mJl1IoFU3UQyEJNi7S5sXVEMAuGAsHJ0WHSX0IUO+1Bpnwe7
-	 ifLdOXpdQwIcQ==
-Subject:
- Re: [PATCH net 4/4] ionic: fix ethtool coalesce updates racing a PCI reset
-From: netdev-bot+sashiko@kernel.org
-To: nikhil.rao@amd.com
-Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- richardcochran@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, eric.joyner@amd.com, abhijit.gangurde@amd.com,
- allen.hubbe@amd.com
-Date: Thu, 03 Dec 2026 00:42:25 +0000
-Message-ID: <179625854521.3146.11030796304497825514@kernel.org>
-In-Reply-To: <20261202-b4-pr60-v1-4-b1f6706e065b@amd.com>
-References: <20261202-b4-pr60-v1-4-b1f6706e065b@amd.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWjLT2Ry
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd4dafdcf3so7203910a12.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 16:47:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796258820; x=1796863620; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V79F4grD2p+pD1vnykmrQv9pXKZXx7uLsANvJqQYurM=;
+        b=FWjLT2RyLo23mkMW/4/IUDYGTTRn9pN7HV/VU6e4pte97+jHka7eMxlS0Rcewhbm6P
+         DcsB+wKZsAU2W3s96PIFwQQKbrqA9zRmF/0mFwcjoH3P2lY3S4fcbZ18U/sFjFV2mnRa
+         0NHJx/ZnAuoJWcitq2uLeVdby6K4VUyWbYuuT82UPDD4RbOb6UHzncNnjU0+cOsUD6+Q
+         uCVbJcVf4DSzXXXtt97jV+fcjMufg/H415WFNVBsMrgBbsWL/JSJmHKJoenDcGTYyQ+h
+         aei6IQKH2fQYfFr0qHU1xcuPNSlVwKspA2sAeHoCXxkUIdzArNdGOJcd1p1Nw729euZ2
+         dYGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796258820; x=1796863620;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V79F4grD2p+pD1vnykmrQv9pXKZXx7uLsANvJqQYurM=;
+        b=ccLKl75Tnf+n9lvAh5nposKOopzba+tibh4bBThgZAatqHvKbuUHApk0EMEMej9Dzt
+         QdwHDiO1BC3HisDqREBBOBUDvae+zwoX9TzH5McqnKCZJg8JYMdiO26TR1LwOoxPO+K/
+         j8bgk6qZqzJ+Wt3L8LgJJmhCz3+FZfbVna2gMo7ipEXuXxp/w/KL35Tb1bTnwjKgdFWK
+         1bkJ/h0fJ0hxJBTieOk9gBJIbLD5yeznwpMTVdn1v3aqxCk3VoRHE5zwrEjuzdq6yTdn
+         ++fEL9NwLhxlv+rrRVsw/N7aX0PqU48z9LzWgnX4GTycGlMkrJI8nrkqZDSBkK28jbcJ
+         vD/w==
+X-Forwarded-Encrypted: i=1; AL+hErGAkXaNEsHbcKn7JsSgCSd85pYmU5kywstRA/HP809wzIm2MXLXpdiOZKYSQ4y9C9COVGyNO/8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Xu/nf2n7qKt1Ve9ksztl/cfLp6kQVUeXZxsDIzWpp61jhX8Yx
+	W2lyiNks+MDlg7qkCYVlV27b1z5LoaWu4I+T4fJUgT0MCT2B962O516zR/8Ikdi+4kVqkI11LiY
+	WuQieCA==
+X-Received: from pfde8.prod.google.com ([2002:aa7:8c48:0:b0:89e:d261:98c6])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:e593:b0:3cd:3e77:1dcd
+ with SMTP id adf61e73a8af0-4014a271f38mr45985110637.1.1796258820338; Wed, 02
+ Dec 2026 16:47:00 -0800 (PST)
+Date: Thu, 3 Dec 2026 09:46:59 +0900
+In-Reply-To: <20261202185641.4035600-2-bestswngs@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,190 +77,122 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261202185641.4035600-2-bestswngs@gmail.com>
+Message-ID: <axC67g5oniWxSE4f@google.com>
+Subject: Re: [PATCH net] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	Xiang Mei <xmei5@asu.edu>, co+c4bff1ab7d214997@bugs.sh
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message and the Fixes: tag cover only the PCI reset
-  (FLR) path: ionic_reset_prepare()/ionic_reset_done(), added by…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  ionic_get_stats() (ethtool -S) has the same check-then-use race with…
-- [High] This problem wasn't introduced by this patch, but
-  ionic_qcq_disable() cancels the DIM work before it quiesces the…
-
---
-
-ionic: fix ethtool coalesce updates racing a PCI reset
-
-This patch holds lif->queue_lock for all of the update in
-ionic_set_coalesce(). The PCI reset teardown frees the queues and unmaps
-BAR0 under queue_lock without rtnl, and the restart reprograms the queues
-from the saved coalesce settings. With the lock held, the ethtool update
-can no longer race with either of them.
-
-> A PCI reset clears LIF_F_UP, frees the queues and unmaps BAR0
-> without rtnl, so an update that passed the test just before the reset
-> reads freed queues and writes the unmapped BAR.
-
-[ ... ]
-
-> Fixes: a79b559e99be ("ionic: add FLR recovery support")
-
-[Severity: Medium]
-Is the PCI reset the only path where this race happens? The firmware reset
-path does the same teardown, also without rtnl:
-
-ionic_lif_deferred_work()
-  ionic_lif_handle_fw_down()
-    mutex_lock(&lif->queue_lock);
-    ionic_stop_queues(lif)    <- clears IONIC_LIF_F_UP
-    ionic_txrx_free(lif)      <- devm_kfree(lif->rxqcqs[i]), sets it NULL
-    ionic_qcqs_free(lif)      <- frees the rxqcqs/txqcqs arrays
-    mutex_unlock(&lif->queue_lock);
-
-Suppose an ionic_set_coalesce() call has already passed the
-test_bit(IONIC_LIF_F_UP) check. It would then read lif->rxqcqs[i]->flags
-after the qcq has been freed or set to NULL.
-
-The fw_down teardown dates from c672412f6172 ("ionic: remove lifs on fw
-reset"). ionic_lif_handle_fw_down() has held queue_lock since
-2624d95972db ("ionic: widen queue_lock use around lif init and deinit").
-So this patch closes the firmware reset race as well.
-
-Could the commit message describe the firmware reset path too? Would it be
-more accurate for the Fixes: tag to point at the commit that opened that
-race?
-
-With only the FLR commit in the tag, stable trees that have queue_lock in
-fw_down but not FLR recovery, such as 6.1.y, won't pick this fix up
-automatically.
-
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index 1360a3dfb7c66..bc0601dbcf63a 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -555,6 +555,8 @@ static int ionic_set_coalesce(struct net_device *netdev,
->  	    tx_coal > IONIC_INTR_CTRL_COAL_MAX)
->  		return -ERANGE;
+On Wed, 02 Dec 2026 10:56:42 -0800, Weiming Shi wrote:
+> sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+> init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+> uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+> calls security_sk_clone() before newsk->sk_bpf_storage is cleared. Early
+> BPF hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state
+> in sk_fullsock(), dereferences sk_bpf_storage, and calls
+> refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+> cause early free after sk_clone() sets it to 2, or refcount saturation
+> and underflow in sock_put():
+> 
+>   refcount_t: underflow; use-after-free.
+>   kernel BUG at lib/refcount.c:37!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+>   Call Trace:
+>    <IRQ>
+>    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+>    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+>    bpf_trampoline_6442635922+0x4c/0xb4
+>    sk_filter_charge (net/core/filter.c:1255)
+>    sk_clone (net/core/sock.c:2594)
+>    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+>    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+>    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+>    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+>    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+>   Kernel panic - not syncing: Fatal exception
+> 
+> Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+> when __GFP_ZERO is not set. Clear nsk->sk_bpf_storage in sock_copy()
+> before security_sk_clone(). Remove the conditional refcount_set() in
+> bpf_sk_storage_clone().
+> 
+> Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+> Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> Assisted-by: LLM
+> ---
+>  include/net/bpf_sk_storage.h | 7 +++++++
+>  net/core/bpf_sk_storage.c    | 7 -------
+>  net/core/sock.c              | 9 ++++++---
+>  3 files changed, 13 insertions(+), 10 deletions(-)
+> 
+> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+> index 2926f1f00d65..6435c319ef11 100644
+> --- a/include/net/bpf_sk_storage.h
+> +++ b/include/net/bpf_sk_storage.h
+> @@ -29,6 +29,10 @@ struct sk_buff;
+>  struct nlattr;
 >  
-> +	mutex_lock(&lif->queue_lock);
-> +
->  	/* Save the new values */
->  	lif->rx_coalesce_usecs = coalesce->rx_coalesce_usecs;
->  	lif->rx_coalesce_hw = rx_coal;
-
-[ ... ]
-
-> @@ -598,6 +600,7 @@ static int ionic_set_coalesce(struct net_device *netdev,
->  			}
->  		}
->  	}
-> +	mutex_unlock(&lif->queue_lock);
+>  #ifdef CONFIG_BPF_SYSCALL
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +	RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
+> +}
+>  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+>  struct bpf_sk_storage_diag *
+>  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+> @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
+>  			    int stg_array_type,
+>  			    unsigned int *res_diag_size);
+>  #else
+> +static inline void bpf_sk_storage_init(struct sock *sk)
+> +{
+> +}
+>  static inline int bpf_sk_storage_clone(const struct sock *sk,
+>  				       struct sock *newsk)
+>  {
+> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> index 1c59300af05c..02203b89e16e 100644
+> --- a/net/core/bpf_sk_storage.c
+> +++ b/net/core/bpf_sk_storage.c
+> @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk)
+>  	if (!sk_storage || hlist_empty(&sk_storage->list))
+>  		goto out;
 >  
->  	return 0;
->  }
+> -	/*
+> -	 * The maps lead to newsk as soon as an element is linked, but
+> -	 * sk_clone() sets sk_refcnt only later.  Until then it holds whatever
+> -	 * the slab object held before: no reference can be had yet.
+> -	 */
+> -	refcount_set(&newsk->sk_refcnt, 0);
+> -
+>  	hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+>  		struct bpf_local_storage_elem *copy_selem;
+>  		struct bpf_local_storage_map *smap;
+> diff --git a/net/core/sock.c b/net/core/sock.c
+> index 5675053625e6..8ae7b6391cd1 100644
+> --- a/net/core/sock.c
+> +++ b/net/core/sock.c
+> @@ -2260,6 +2260,7 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
+>  		      prot->obj_size - offsetof(struct sock, sk_dontcopy_end),
+>  		      /* alloc is larger than struct, see sk_prot_alloc() */);
+>  
+> +	bpf_sk_storage_init(nsk);
+>  #ifdef CONFIG_SECURITY_NETWORK
+>  	nsk->sk_security = sptr;
+>  	security_sk_clone(osk, nsk);
 
-[Severity: High]
-This is a pre-existing issue, but does ionic_get_stats() have the same
-check-then-use race with PCI reset and firmware reset? It runs under rtnl
-only and tests the flag without any lock:
+Simply move security_sk_clone() to the end of
+inet_csk_clone_lock() and before security_sctp_sk_clone().
 
-drivers/net/ethernet/pensando/ionic/ionic_ethtool.c:ionic_get_stats() {
-    ...
-	if (test_bit(IONIC_LIF_F_FW_RESET, lif->state))
-		return;
+Passing a not-fully-initialised socket is too error-prone.
 
-	memset(buf, 0, stats->n_stats * sizeof(*buf));
-	for (i = 0; i < ionic_num_stats_grps; i++)
-		ionic_stats_groups[i].get_values(lif, &buf);
-}
-
-The get_values path goes through ionic_sw_stats_get_values() into two
-groups of helpers:
-
-  - ionic_get_lif_stats() dereferences lif->hwstamp_txq->q.index and
-    lif->hwstamp_rxq->q.index.
-  - ionic_sw_stats_get_txq_values() and ionic_sw_stats_get_rxq_values()
-    index &lif->txqstats[q_num] and &lif->rxqstats[q_num].
-
-Meanwhile, ionic_reset_prepare() sets IONIC_LIF_F_FW_RESET and then does
-this under queue_lock only:
-
-ionic_reset_prepare()
-  set_bit(IONIC_LIF_F_FW_RESET, lif->state);
-  ...
-  mutex_lock(&lif->queue_lock);
-  ionic_txrx_free(lif)     <- devm_kfree() of hwstamp_txq/hwstamp_rxq
-  ionic_qcqs_free(lif)     <- devm_kfree(dev, lif->rxqstats);
-                              lif->rxqstats = NULL; (same for txqstats)
-
-ionic_lif_handle_fw_down() does the same after test_and_set_bit() of
-IONIC_LIF_F_FW_RESET.
-
-Suppose an ETHTOOL_GSTATS request passes the flag test just before a
-reset. Can it copy freed stats memory into the user's ethtool buffer, or
-oops on a NULL lif->txqstats or lif->rxqstats?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but ionic_dim_work() also writes
-this coalesce register, and queue_lock doesn't serialize it. Can it run on
-a freed qcq after BAR0 has been unmapped?
-
-ionic_qcq_disable() cancels the DIM work before it masks the interrupt and
-disables NAPI:
-
-drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_qcq_disable() {
-    ...
-		cancel_work_sync(&qcq->dim.work);
-		ionic_intr_mask(idev->intr_ctrl, qcq->intr.index,
-				IONIC_INTR_MASK_SET);
-		synchronize_irq(qcq->intr.vector);
-		...
-		napi_disable(&qcq->napi);
-    ...
-}
-
-At the cancel, the queue is still enabled in hardware and the interrupt is
-still unmasked. A NAPI poll can complete between cancel_work_sync() and
-napi_disable() and queue the work again:
-
-ionic_rx_napi() / ionic_tx_napi() / ionic_txrx_napi()
-  ionic_dim_update()
-    net_dim()
-      dim->state = DIM_APPLY_NEW_PROFILE;
-      schedule_work(&dim->work);
-
-DIM is on by default, since ionic_lif_alloc() sets IONIC_LIF_F_RX_DIM_INTR
-and IONIC_LIF_F_TX_DIM_INTR. Nothing cancels or flushes dim.work after
-this point.
-
-ionic_stop(), ionic_reset_prepare() and ionic_lif_handle_fw_down() then
-call ionic_txrx_free(). It devm_kfree()s the qcq that contains the still
-queued work_struct.
-
-When ionic_dim_work() runs later, it does this on the freed qcq:
-
-	ionic_intr_coal_init(lif->ionic->idev.intr_ctrl,
-			     intr->index, intr->dim_coal_hw);
-
-In the PCI reset case, ionic_reset_prepare() has also called
-ionic_dev_teardown() and ionic_clear_pci() by then. That would make this
-iowrite32 hit the unmapped BAR0.
-
-This ordering seems to date back to 04a834592bf5 ("ionic: dynamic
-interrupt moderation"). Should cancel_work_sync(&qcq->dim.work) be moved
-after napi_disable()?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-b4-pr60-v1-0-b1f6706e065b%40amd.com
+---
+pw-bot: cr
