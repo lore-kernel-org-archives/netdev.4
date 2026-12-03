@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288255;
-	b=DGqFOcH7MO/3SBT56zpHXgN7Dt4Qogz5wt7s8AaBnrezTZj4ImVbqvXg0uTlCrGUTozB
-	 INDcUrVMpZH6Or9nw3s9srR6gdNpQdWNHF+ymOmTR/YdWmUEBF0X6OCj1EUmwn+yOW91t
-	 8L3wHzIF4/IUGC5EszDNchvBL7rxU/U9dVo2u9eYUkTxkfVcTNOrcUcbvYuEozw/rnk7y
-	 Ufvmf7qJHGbeota9LqKP4jZNWSEBTmu/xK1Obs68QZSztcqgGrQIhFpRFih3SFqWJ1aqe
-	 XUwsANunR1XzReSxi6cmghoFtNne2/RU2wj424vyaCB4tRiNGctB6e1jNMaWze8qDHw==
+	t=1796288250;
+	b=laok2BjagDqbs07g++Tu3HD5h9QhagDYg5507HUZDghDnYWQbKehv/BGrvZTH8SenK70
+	 2p2fK5CdqbFXxGDdU4dsNfbG1CdjRcve/qCbltn2qcspbT/DjTTwz7ApDsnydxuc72p5O
+	 zVxWDCPVBOR2QDqJWqjAtk5uYWG0+g2u+zYNvQ2ir1X+zgaNXxF6kpRNiHvdGuZJ71ev9
+	 wS8x7kFzXX+K9nv6hngxOwaHjWXYBDodSgqR90VSweU8dmJWtLALGJMcAKHKqustcW6WK
+	 CcYeTGJZVL8sdQpzG1/D0Dq1qzXUwf+GcpeK0RCAQZATp743t8WXn0uX+674dGcCcCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288250;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5mX8Xin5UQoPUpS4FXTbp81o/gWEOWLCqr++PzeMfnU=;
-	b=N54EEgGZKHyGbfomFgjUZP5U4dvwSXhetiQvwCwEt9g247BAQYqCWQQvBUgxQnbLJ2On
-	 rezU2Fwv0amKVGHI8RLavYXtvZDLBUyZxsBu4N/MUXszjDKTGwux6OwY6yThIVoDQ/pjW
-	 kud9PeKyHCvZAlqaaqrsNgX3kAIzsnm5NV6csaZkAwSveIYc/WoMzuLuZyt2S4rNYwifC
-	 SL5mySIbjffIbyBsS8jrM4NB4SwIylv3xCQlewk6t3dpI+iH4JyvetgsVoII1h17Q05YJ
-	 KuraABdlqfOrxoLZyurbHh8Qp+6ta7gyQqFnE5M0F2iBpO08v3hl+qXCF2ZOHzftYhg==
+	bh=YOAvfZVUIYNHZuvrMFUf/mRTcAfOIP3f2HB6WBjyr98=;
+	b=QF0lf4SfMqrhZxwyZCKdAOZzoSZjgZs/YPbpSrkWP/kfiTaofJ19JWWCIsWvEjmAcbeJ
+	 QM6KO9r5yP7FnSI4HCPtAIPAddOLZqWiTHdA6Mas5p/yW5KeCH1sFH3Pu5MERpNB/eUpi
+	 4H/m9rM/Eu/9Smyknp9zTHfAyBSwgaGgv3QhQGrtRsaDs+X50nulDcLAcx7KZTYNvy+Ch
+	 1z/MvMOK6zwUhyMTB4jhlGayfokR7OupqXDrdEa3C2OZo86/eE0y43h84dQnoRepQOm5B
+	 9Clcm3rv+wfYcWVxXB5Q/vBvYHMWR3foo4ZcZMraNiOtDRgdbfinlK9GNDiUnj1mRJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oQ/bI+7D";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxq8Q2V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A63606A68D;
-	Thu,  3 Dec 2026 08:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B719F606A32C;
+	Thu,  3 Dec 2026 08:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ/bI+7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 522111F008A0;
-	Thu,  3 Dec 2026 08:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lzxq8Q2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046431F000C1;
+	Thu,  3 Dec 2026 08:57:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288255;
-	bh=5mX8Xin5UQoPUpS4FXTbp81o/gWEOWLCqr++PzeMfnU=;
+	s=k20260515; t=1796288250;
+	bh=YOAvfZVUIYNHZuvrMFUf/mRTcAfOIP3f2HB6WBjyr98=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oQ/bI+7D9px3jl4rzoIp2Wti4GtuxfYfahLpU+z5QRWPBVeNfOKk9UfMM4albuiuu
-	 dAyZVwU4nFzES+NLvlzIVCIHZFAR+Lhc+3GyfQmFvWqiUpxXtZUYeDIN3OSWwT5c0C
-	 SlsK132Ih2reyxPw34/rbQI7Sdis+G6UeG0FCcwtn9EdrSCF47nSxWbNWKjwvPcU37
-	 4hK20qe34DAXHVqdksdzXjpbYVOJ4LYUVAyfJbqZ27qS6+bj4JiwUw+/AM9ahUP8+2
-	 Q2j5/827rWLka5P4lJblv5aRDoXphEt5aWeRrNZN2oOeuqprEEzRiRlj8KSFsEG92P
-	 q4TnaFpSnV3bg==
-Subject: Re: [PATCH net-next v18 5/6] net: dsa: tag_yt922x: add support for
- Motorcomm YT922x tags
+	b=Lzxq8Q2VO+vSa4MZM4w2MHnVBgoRxAQ+ggYyfvXD6Izn4up1WVjbPe5ICW5e+GXkl
+	 FBLD8/2FFjc7N6bsm4yKYTqL9qX4k8l4YNHVpHcTc74hA3fQ4ttzWWVQYluzHIpGSD
+	 VzTcVeg+UR33UfjrD9GCuqsKa8jPXtWpB7BpWXQuJBMsB/W1vraGz6fVNtcAwJDw76
+	 pOltoBTN+xoGAS5jvL3wshhDjwFtsBH1sVes7gsSoSjCjs6E616y+j4QRIgmWBWEpi
+	 Tq0YD6bRM/kh8KSxR2vXBCrHKKa4c3fzGVZiMzFnCgxXZJdXGJY3F2A8YTZV61fCdF
+	 jtaOvtjxhKCXw==
+Subject: Re: [PATCH net-next v18 2/6] net: dsa: motorcomm: use max_ports in
+ series for port bounds checking
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com
-Date: Thu, 03 Dec 2026 08:57:33 +0000
-Message-ID: <179628825391.3146.14161603947402253086@kernel.org>
-In-Reply-To: <20261202084022.3716891-6-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-6-kyle.switch@motor-comm.com>
+Date: Thu, 03 Dec 2026 08:57:28 +0000
+Message-ID: <179628824852.3146.765398832831553826@kernel.org>
+In-Reply-To: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,97 +79,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] yt922x_tag_xmit() in net/dsa/tag_yt922x.c line 66 builds the
-  TX tag with YT922X_TAG_PRIO(skb->priority).
-- [Low] The layout documentation in the header of net/dsa/tag_yt922x.c is
-  mislabelled, and the commit message describes the MAINTAINERS change…
+- [Medium] yt921x_mbus_int_init() in drivers/net/dsa/motorcomm/mdio_bus.c
+  leaks the mii_bus on the new max_ports error path.
+- [Low] The commit message says the patch will "Validate max_ports
+  against the size of priv->ports (and the u32 width of phy_mask) before…
 
 --
 
-net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+net: dsa: motorcomm: use max_ports in series for port bounds checking
 
-This adds a new DSA tag driver for Motorcomm YT922x switches. They use the
-same ETH_P_YT921X EtherType and 8-byte tag length as YT921x, but the tag
-layout is different. The patch also adds a DSA_TAG_PROTO_YT922X protocol
-value and a new maintainer to the Motorcomm YT921X MAINTAINERS entry.
+This commit replaces the hardcoded YT921X_PORT_NUM with the per-series
+max_ports field. The field is now used in the internal MDIO bus read and
+write bounds checks and in the phy_mask setup in yt921x_mbus_int_init().
+It also adds a validation of max_ports before it is used in GENMASK().
 
-> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
-> new file mode 100644
-> index 0000000000000..ee5d44df0dc79
-> --- /dev/null
-> +++ b/net/dsa/tag_yt922x.c
-> @@ -0,0 +1,133 @@
-
-[ ... ]
-
-> +/*
-> + * To define the from cpu tag format 8 bytes.
-> + *
-> + * +----+----+-------+-----+----+---------
-> + * | DA | SA | TagET | Tag | ET | Payload ...
-> + * +----+----+-------+-----+----+---------
-> + *   6    6      2      6    2       N
-> + *
-> + * To-CPU (RX) tag format, 8 bytes:
+> Validate max_ports against the size of priv->ports (and the u32
+> width of phy_mask) before using it in GENMASK().
 
 [Severity: Low]
-This isn't a bug, but is "from cpu tag format" the right label for this
-diagram? The DA | SA | TagET | Tag | ET layout covers both directions. The
-comment then describes the To-CPU (RX) and From-CPU (TX) layouts
-separately.
+Does the code in yt921x_mbus_int_init() actually check the u32 width of
+phy_mask? The only check is:
 
-Also, the commit message says:
+    if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
 
-    Update the co-maintainer for the Motorcomm DSA driver.
+Nothing compares max_ports against 32 or BITS_PER_TYPE(u32). There is
+also no static_assert() or BUILD_BUG_ON() that ties
+ARRAY_SIZE(priv->ports) to the width of mbus->phy_mask.
 
-The MAINTAINERS hunk doesn't update an existing entry. It adds a new
-"M: Kyle Switch" line to the MOTORCOMM YT921X ETHERNET SWITCH DRIVER
-section, and that line isn't related to the new tag driver.
+The u32 bound only holds because struct yt921x_priv still declares:
 
-Could the commit message say that a maintainer is being added?
+    struct yt921x_port ports[YT921X_PORT_NUM];
+
+If priv->ports ever grew past 32 entries, GENMASK(max_ports - 1, 0) would
+get an out-of-range shift that this check would not catch.
+
+The commit message also says this "removes family-specific constants from
+the common code path". The new bound is still YT921X_PORT_NUM through
+ARRAY_SIZE(priv->ports), so a family with more than 11 ports would be
+rejected rather than supported.
+
+Could the message be reworded, or an explicit check be added for the u32
+width?
+
+> diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+> index a4062e6b0f000..a06e2cc94a3e2 100644
+> --- a/drivers/net/dsa/motorcomm/mdio_bus.c
+> +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
 
 [ ... ]
 
-> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
-> +#define YT922X_TAG_PRIO_EN	BIT(13)
-> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
-
-[ ... ]
-
-> +	tag[0] = htons(ETH_P_YT921X);
-> +	ports = dsa_xmit_port_mask(skb, netdev);
-> +	/*To fill in the case where the port index is not 0 */
-> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
-> +	       YT922X_TAG_PORTS(ports >> 1);
+> @@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+>  {
+>  	struct device *dev = yt921x_priv_to_device(priv);
+>  	struct mii_bus *mbus;
+> +	u32 max_ports;
+>  	int res;
+>
+>  	mbus = mdiobus_alloc();
+> @@ -167,7 +168,12 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+>  	mbus->read = yt921x_mbus_int_read;
+>  	mbus->write = yt921x_mbus_int_write;
+>  	mbus->parent = dev;
+> -	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
+> +	max_ports = priv->series->max_ports;
+> +	if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
+> +		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
+> +		return -EINVAL;
+                ^^^^
 
 [Severity: Medium]
-In yt922x_tag_xmit(), what happens when skb->priority is larger than 7?
+Does this early return leak the mii_bus allocated by mdiobus_alloc() just
+above?
 
-skb->priority is a runtime u32, so FIELD_PREP() does no range check here.
-It only shifts the value and masks it into GENMASK(12, 10), which wraps it
-modulo 8. For example, 8 becomes 0, 9 becomes 1, and a classid such as
-0x10001 becomes 1.
+mdiobus_alloc() is not devm-managed. priv->mbus_int is only set on
+success, so the caller has no pointer it could free:
 
-YT922X_TAG_PRIO() always sets YT922X_TAG_PRIO_EN, so the switch applies the
-wrapped value as the frame's internal priority. A frame given a high
-priority via SO_PRIORITY, tc skbedit or a VLAN egress QoS map could then
-be sent at the lowest hardware priority.
+drivers/net/dsa/motorcomm/chip.c:yt921x_dsa_setup() {
+    ...
+		res = yt921x_mbus_int_init(priv, child);
+		of_node_put(child);
+		if (res)
+			return res;
+    ...
+}
 
-This path is used once yt922x_dsa_get_tag_protocol() returns
-DSA_TAG_PROTO_YT922X in the follow-up patch "net: dsa: motorcomm: Add
-support for Motorcomm YT922x".
+The of_mdiobus_register() failure path later in the same function does
+call mdiobus_free(mbus) before returning.
 
-Other taggers map the value and/or clamp it first. tag_lan9645x.c does:
+The leak is also still there after the later patch in this series, "net:
+dsa: motorcomm: use GENMASK_U32() for mbus phy_mask". That patch only
+changes the phy_mask line.
 
-	qos_class = netdev_get_num_tc(ndev) ?
-		    netdev_get_prio_tc_map(ndev, skb->priority) :
-		    skb->priority;
-	qos_class = min_t(u32, qos_class, GENMASK(IFH_QOS_CLASS_SZ - 1, 0));
+Could the max_ports check be moved before mdiobus_alloc()? Alternatively,
+mdiobus_free(mbus) could be called before returning -EINVAL.
 
-tag_ocelot.c also uses netdev_get_prio_tc_map().
-
-Should yt922x_tag_xmit() map and clamp skb->priority in a similar way
-before building the tag?
+> +	}
+> +	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+>
+>  	res = of_mdiobus_register(mbus, mnp);
+>  	if (res) {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202084022.3716891-1-kyle.switch%40motor-comm.com
