@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307705;
-	b=aMe8vLojzFV8PnL0fQ9aSZyF9GnaVlFEbKhv5r9BoUEXplatOLM2SKddVw75XR6wuXrB
-	 pXfHSSreVY+LUGeUcHJCdyPf9eaoikuDORTQm6/dGCwexzFjTjecejOvjDu6owSr9itiR
-	 hFw5Kcs2Nhx7h8vSRREiPI2Hx0ZzInYPWtBsfIhVMjzu0DztLymF/tdwKYjdm43QbLEds
-	 GOqwtFHnGFgll5CWmNWXt9I/8nnCjBVYMMQYIKX1W/lzN9ENHh3ImTX5vqJm9SUpBuCOe
-	 EI2cEzvP4caFyFmR29ST8NH9qgxK6FHMmbV7Da7WMwaWtEuqe8BWTt3l9iM6GnzEjIw==
+	t=1796307703;
+	b=cRiIZ60ycbUnf25Dv5xlL621PjFiUy5UwASU8SQzGgPPzs/yzDmYQ3BIUmm+57GkT6d2
+	 WBUjnPUftxOUNkWrzUA3Glf54Hsdpta6oZiiK2sTMLqnn5jplGKLUKWcAokV0ah4Ld9R8
+	 1Ad2fpqfm5+JGIqJatbmx6xvcp0CdQxBpyLOqsPlWKTGkw2l1Kl5A11rdj/xbAwSU+Wsb
+	 XjeKuWZKA1qQrLH78N8fIWsMpSpqJTi4xO2OdxyOJPui0WRRvlExz60ZYtJT6lQmGF3Tw
+	 sLTmvIYkprZGkSYU6uyXzQ/Ebhey1K+vb5Ulo5twHMkt5CAxI3BJ0+V6yga/z1b9AUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307703;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rfNdURtSu5/8KPQOe/eS8u51YG43GRjaHyc+beQtaFw=;
-	b=O/a+AE29H2O+JhEATPKJGrRYqyRQUc1h8QCL/NJF7rr50HcEPD+ZS1tUwwFPsiNO0cbL
-	 /2QYQjARJjOcb71e/gRSH3L14KSqDw+dUaK8GY9BI5HZx16TK2wACwvxh+ABnSeHB2yYZ
-	 0VHXW2Adq3jmoPH10Qgo5s4IspM2d8xzK9klTkNQld3QgX1BGBtEE+sS2zoLnoc6h33FY
-	 0pTP1+k71IXAbGXk/6qBQ4JGwfUF0ccrWFipaVAj7ENPrARAheDWEjDXRlPIxplsq/DkY
-	 iOi3glkwpLPynRuJtHQ+XF9YfbzjpZnaWKVTNM2drV16I4/Ap3zgDaU0SlJLWGdbNPg==
+	bh=cYJZZHam5AtSNhEQLq2upinWn6dSTwJB3gxtDel0g78=;
+	b=u3kB2mTKuJAR02QFQbkhIDK66IlR9C7x7jEQWGbhNS6bakuCTvzsIyz0+IcRKK9c/1O+
+	 13mptChp9Q2Ej+vIWraG/6AZG/eaSTxcauo9mTDfsEE6fKhvbmpIsUraZ4/M0o9O+zITC
+	 QmuKRAD9uwaR07/YxKpLFghQ58LdrnDvWQyhRju3TWQMk6iEjMBq7kHEGlqMdpnxu2BHW
+	 N1tP5SyZf99FlS0i3xY+9pX44E4uQMAjzSjh8BnJSwJQ6QIPJPHFgDW5fsr3Hr+UuUioq
+	 DkRtJ59M9cSpOk7QYcOD73l6SNm0Bm2ygxoZiPlHdT+HOoDZDwQbGx1RkEZ65lSxsNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lF8MJWjM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ainsbydC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3CD606A33E;
-	Thu,  3 Dec 2026 14:21:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lF8MJWjM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 023271F00893;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33E0606A322;
 	Thu,  3 Dec 2026 14:21:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ainsbydC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C651F008A0;
+	Thu,  3 Dec 2026 14:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307704;
-	bh=rfNdURtSu5/8KPQOe/eS8u51YG43GRjaHyc+beQtaFw=;
+	s=k20260515; t=1796307703;
+	bh=cYJZZHam5AtSNhEQLq2upinWn6dSTwJB3gxtDel0g78=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lF8MJWjMM99a1SjJ/9tQZVNso357ne+DvthI/29arrRsajXOWGj2UJ25o5iZvMKN5
-	 lR6UJLWEStZ7UQlG6VaBKBuD0oKMdpelJXrGVi4mKSnRiG/9nBzXOlMNQyCRhDUlwR
-	 nYhmQFuiIUTIX714+YOLIWtRyM7eoZB+2fhdZIMd/7dBd6L2zRytsQ7JwGoxNWKm8t
-	 7tP4PP3SFSoEWfqpEA02oQ50ptnOth9ixNHECGFNydOH8ecx1ObfmWSKF7q2P8VeV5
-	 iGWvkOcUx5A3m0e8HY7rcJoRQKOFlt7iWrusYBH522soSgdWH6P76IrxEya018u3iB
-	 rZDY6dwnTAIsg==
-Subject: Re: [PATCH net-next 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	b=ainsbydCNT3xCFk55DNw/Mc8Zj/iEIzEO9yuTj28cNWYjJcK2J5DS+9S8sn9krGBu
+	 7piY9JWB2BkKJgRBzxrFvehDbKG9fbWF+/hSOyvGxA3/wIMnTBwfse8/ywWlwoXxFy
+	 LSsDDouskGoGZtJ3+3H2Zyn9YNnBoiWUGbRPjKNf9dYjzvo3DVZ73xrfE7Tz86b6J8
+	 o623xGqUTEgJbPL0xB1E9f1DU/LGrVR0qMQxaBtMQisd7Ms8S5PAmmvuMJXX5fW6Gb
+	 nnTuSeDEDgBtbXJonzD/0GorEy3YB7QGzVpDOf6haxa5hOJmhE/M6A6AHt3OkDtEzm
+	 /FSGQyIqdq/iQ==
+Subject: Re: [PATCH net-next 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
+ and VPWR regulator supply
 From: netdev-bot+sashiko@kernel.org
 To: kory.maincent@bootlin.com
 Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -50,10 +50,10 @@ Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
  maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-Date: Thu, 03 Dec 2026 14:21:43 +0000
-Message-ID: <179630770354.3146.335449007968453480@kernel.org>
-In-Reply-To: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
-References: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
+Date: Thu, 03 Dec 2026 14:21:42 +0000
+Message-ID: <179630770202.3146.9149495969686010628@kernel.org>
+In-Reply-To: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
+References: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,122 +78,109 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In drivers/net/pse-pd/tps23881.c, tps23881_i2c_probe() now
-  calls devm_regulator_bulk_get_enable(dev, 2, {"vdd", "vpwr"}) on the…
-- [Medium] tps23881_i2c_probe() now powers the TPS2388x itself with
-  devm_regulator_bulk_get_enable() (line 1443), but the only wait after…
-- [Low] In tps23881_i2c_probe() the devm-managed regulator enable (line
-  1443) is registered before the reset GPIO (devm_gpiod_get_optional at…
+- [Medium] The binding adds a controller-level `vpwr-supply`
+  (ti,tps23881.yaml lines 36-37).
 
 --
 
-net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
 
-This commit adds handling for the Vdd and Vpwr supplies to the TPS23881
-PSE controller driver. tps23881_i2c_probe() now gets and enables both
-supplies with devm_regulator_bulk_get_enable() before the reset GPIO is
-requested.
+This adds vdd-supply and vpwr-supply properties to the TPS23881 binding.
+They describe the 3.3V VDD supply and the 54V VPWR supply of the chip.
 
-> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 5736f052732a2..759b3039ce21c 100644
-> --- a/drivers/net/pse-pd/tps23881.c
-> +++ b/drivers/net/pse-pd/tps23881.c
-> @@ -1419,6 +1419,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
+> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> index 0b3803f647b7b..6e1438e5eb32a 100644
+> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> @@ -30,6 +30,12 @@ properties:
+>    reset-gpios:
+>      maxItems: 1
 >  
->  static int tps23881_i2c_probe(struct i2c_client *client)
->  {
-> +	static const char * const regulators[] = { "vdd", "vpwr" };
->  	struct device *dev = &client->dev;
->  	const struct tps23881_info *info;
->  	struct tps23881_priv *priv;
-> @@ -1439,6 +1440,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
->  	if (!priv)
->  		return -ENOMEM;
->  
-> +	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-> +					     regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
+> +  vdd-supply:
+> +    description: Regulator that provides 3.3V VDD power supply.
 > +
+> +  vpwr-supply:
+> +    description: Regulator that provides 54V VPWR power supply.
 
 [Severity: Medium]
-On device trees with no controller-level vpwr-supply, which regulator does
-the "vpwr" consumer end up with?
+Will this controller-level vpwr-supply get mixed up with the per-PI
+vpwr-supply? pse-controller.yaml already defines a property with the same
+name under pse-pis/pse-pi@N, and those PI nodes are children of this same
+TPS23881 node.
 
-If the property is missing on the controller node, of_get_regulator() in
-drivers/regulator/of_regulator.c falls back to a recursive search of the
-child nodes:
+The regulator core's DT lookup falls back between these two levels, so
+each property can resolve to the other.
 
-	regnode = of_parse_phandle(node, prop_name, 0);
-	if (regnode)
-		return regnode;
+First case: the driver lookup picks up a PI's supply. Later in this
+series, "net: pse-pd: tps23881: Add support for Vdd and Vpwr power
+supply" adds this to tps23881_i2c_probe():
 
-	regnode = of_get_child_regulator(dev->of_node, prop_name);
+    static const char * const regulators[] = { "vdd", "vpwr" };
+    ...
+    ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
+                                         regulators);
 
-Before the earlier binding patch in this series, the binding only allowed
-vpwr-supply in the pse-pi nodes. The example in ti,tps23881.yaml still has
-it only there.
+Take a DT with no controller-level vpwr-supply but with PI nodes that
+carry vpwr-supply = <&vpwr1>. Existing DTs and this binding's own example
+look like that. The lookup goes through of_get_regulator():
 
-On those DTs, the controller's "vpwr" consumer would silently resolve to
-the first PI's supply (vpwr1 in the binding example, found via channels ->
-pse-pis -> pse-pi@0). No dummy regulator message would be printed.
+    regnode = of_parse_phandle(node, prop_name, 0);
+    if (regnode)
+        return regnode;
 
-That supply then stays enabled for the whole lifetime of the device. Can
-the first PI rail still be turned off when the PIs on it are disabled?
-The other PI rails (vpwr2) are not held, so the PIs would be treated
-differently.
+    regnode = of_get_child_regulator(dev->of_node, prop_name);
 
-The commit message only says Vdd and Vpwr are enabled at probe time. Is
-this binding to a PI supply intended for existing DTs?
+of_get_child_regulator() then searches the children recursively:
 
-[Severity: Medium]
-Now that probe can power up the chip itself, is there still a power-on
-delay when no reset GPIO is present? The only wait after power-on is
-inside the reset block later in tps23881_i2c_probe():
+    for_each_child_of_node(parent, child) {
+        regnode = of_parse_phandle(child, prop_name, 0);
+        if (regnode)
+            goto err_node_put;
 
-	if (reset) {
-		...
-		msleep(50);
-	}
+        regnode = of_get_child_regulator(child, prop_name);
+        ...
 
-	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_DEVID);
+The search goes channels -> channel@N -> pse-pis -> pse-pi@0 and returns
+the first PI's &vpwr1 instead of a dummy regulator.
 
-reset-gpios is optional in the binding. Without it, if vdd/vpwr were off
-before probe, the DEVID read and tps23881_flash_sram_fw() run straight
-after the regulators are enabled.
+In that case the TPS23881 driver would enable that PI's supply and keep
+it enabled through devm while the driver is bound. Probe would also
+defer until that regulator registers.
 
-The regulator core only waits for the regulator's own enable/ramp time. It
-does not wait for the chip's power-on reset.
+Second case: PIs inherit the controller's supply. In
+devm_pse_pi_regulator_register(), the PI regulator is registered with
+the TPS23881 device as its parent:
 
-The comment in the reset block cites a 20ms minimum after power-on reset
-and a 50ms delay before SRAM loading. Without that wait, could the DEVID
-read fail or return a bad ID (probe fails with "Wrong device ID")? Could
-the SRAM and parity firmware be written while the chip is still in POR,
-leaving it on ROM firmware or in safe mode (FWREV 0xFF)?
+    rinit_data->supply_regulator = "vpwr";
 
->  	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+    rconfig.dev = pcdev->dev;
+    ...
+    rconfig.of_node = pcdev->pi[id].np;
 
-[Severity: Low]
-What state is the RESET pin in when the supplies are turned off during
-teardown?
+regulator_resolve_supply() looks in the PI node first and then falls
+back to the parent device:
 
-The regulators are registered with devm before the reset GPIO, so devm
-frees them in the reverse order. This happens on unbind and on a probe
-failure after this point, for example in tps23881_flash_sram_fw(),
-devm_pse_controller_register() or tps23881_setup_irq().
+    r = regulator_dt_lookup(&rdev->dev, rdev->supply_name);
 
-The GPIO descriptor is freed first, and the line stays deasserted. Then
-vdd/vpwr are disabled. Nothing asserts reset before power is removed.
+    if (!r)
+        r = regulator_dev_lookup(dev, rdev->supply_name);
 
-If the RESET pin is not fail-safe, could the host drive the unpowered
-chip through that pin and back-power it? Before this patch the driver
-never removed power, so this state could not happen.
+A PI without its own vpwr-supply (it is optional in pse-controller.yaml)
+would then be attached to the new chip-level VPWR rail. That changes the
+supply-based PSE power-domain grouping.
 
->  	if (IS_ERR(reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+Is that intended? If it is, should the binding say how the two
+same-named properties interact? The example could also show both
+properties together.
 
-[ ... ]
+Could the consuming driver also avoid the child-node fallback, for
+example by checking that vpwr-supply exists on the controller node
+before requesting it?
+
+> +
+>    channels:
+>      description: |
+>        Defines the 8 physical delivery channels on the controller that can
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-feat_tps23861-v1-0-7d8320369817%40bootlin.com
