@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278108;
-	b=fGBppLXnVI0mhsoPqBiVysrWbLfDMye26dXdCk/uPsHBe6R4sZFLw1dI37+BYJtAa5Q+
-	 rGpsUdBFsS6+Qsf6NTZJ6ilO/VqntDeYaP+2ykYtollvBoygvIatiQ1JB3tUw5OW7e+6e
-	 2O+KDjOn4yfi8GSB5fKuZtJJpDKIpGHjTRpvTnLu9XRqSNONzXPAaQnLXQwmpHB3LmSM1
-	 +/hP8V8BihfAqTXfOqKLorCPsZ3o6XbG7DjgxEVsGaL9qytaLPyTA0JPgw0qjUzeexRkr
-	 AkSzEm+lvfusLDFQ4qc28ZH/1NI6RiKspMqpcS1QMWwx8Db/ODCvSdQ+UgNex06a98Q==
+	t=1796278358;
+	b=Uhmk9rwP+Hp01/QvRf86Sq8yJ7qPsNouQyBxA0OxiH1p/ek5bddb4pnbjF5L0RujyVlj
+	 iauaxRoRyzRtNhWcgMGzLJ+NjvOqFJ2OD4xDWJ2/+8SwnpiuCc9taukPCnfwFRnJTnYIM
+	 LwmcMEHqH0MGYSOPDQsUMSJ6vLL14ejFYSdhco5KpmPeUgETplAZIBJ8JdFi+b/QV1CMt
+	 /UUabP+iYGpMhevr1n2FFGIDLmYHWMJJIzyB9rRUBAqpNtC8cuNHS6x0oPTXbQydroQ6e
+	 kPDy197uMYG4v/40MPZDLgJ3987+EjBqDS0AtK+zP5jWgRIOBfeZbpsnz+x+WR23WzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278108;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
-	b=g3XC9Tw4iZpQy0O55rJ/IDsZLkdII7diLK0U8DzW4HL02HJBmjqXXNhcJZxikJ4rHviz
-	 9KC/8DbMvQsD0LDUGkqf2W8KM6V9OwRlNB1FizpNrnIwLbl1tdZ/sH8HDCm+TwCYqpdvE
-	 nGhG8xzMOADdimJi/sqY7CjVkjUSJO80l2GoyT4Jcmo3UO7Uy96y+80YoakSUqLv+A7/W
-	 IBesMrc+CSftXVDnSWHBRLgdhRxxyjSuwF3nihOiMcNnaM/4FBRFp/gi9gjCm3c0j8QNd
-	 gHFUbRosZOJZjTaqr+aptiw3dj/hOX1z38cYNFZYNZOuZ1wTGOL141KQK2VTN6VmLDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278358;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7hCRqzf3fGP8cLiCJZ7kRLaYVxFYpfchl8JfZIQBsXE=;
+	b=Tyg+MgtounCMZz4zO/xy1kjxlCPMegQKl6Em6th0TJbdFAFk0AklhPmKxu3sERJJZz2z
+	 PS5VzUd2e7YUwncw+NNdj+xxCu786eKZhpmo14M26RpIHCBWS3gy3KP4ACJO4EFlCB8V1
+	 QHQat2PUdA8BqyF97DTYQ9qrom1B/mFQoOZLFml2K8StedOX1AHz5juZpuJ6YSbM4l0Ym
+	 Es4mOsU8vt6OKyav+NZDLMfd7cWaxdYKG2DcLcGNU90kAUggLt4dc50SObfx9ODT6z73t
+	 PqZ8mXSOK82fzF3LZPGFtG+dFox1jcGhfVSbnXg9g1YTZQMZys69Tx2DZznBNReZlUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBV6R7CR;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D1C606A322;
-	Thu,  3 Dec 2026 06:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0294A606A32F
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0294A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiBIdaJH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1941F00893;
-	Thu,  3 Dec 2026 06:08:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796278108;
-	bh=LMMvWOZn7/lTaMbVtjEUYK+E12AUx39dw/RPBTZcqJk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jiBIdaJHjzSBdrE1YONtJYHPgc9O0MTAgkHFcfA4pnhZIxg4kLs4ynGvCUOKkMUr+
-	 vU7dd+JU17OQjzMzyqrHBzkGnfZmpsPYsiq/BxVA0jhs8WELDo/vO04au6raC8UMo7
-	 ENKFPpywxbDpyRnlnWpoikM6KN9dEEeXGGwY2ZHPMVqO6UsuRzUD9Me0N0L+MrLxRj
-	 VNQAPR3SGMEmTmwOfdidViX2pCWR2ge37XqSOgmZSMkv/0YBK/qS9pwgg5gbNbFC4I
-	 H8tSqn6KKAEFldvnpbxMKoyfSjt6fRK58H3CSzjEbX6LnrzFxoDsX0rD6Tcm2KLfJ2
-	 ejsmusSrmfsQg==
-Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
- set_rx_mode()
-From: netdev-bot+sashiko@kernel.org
-To: m.yary16@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, oneukum@suse.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 06:08:26 +0000
-Message-ID: <179627810686.3146.17258058159289526658@kernel.org>
-In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
-References: <20261202060513.660741-1-m.yary16@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBV6R7CR
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38747f42472so64782eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:12:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796278357; x=1796883157; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7hCRqzf3fGP8cLiCJZ7kRLaYVxFYpfchl8JfZIQBsXE=;
+        b=aBV6R7CRqdV0mQ5nxPv5/VT0Tds5LgiCUrZa5Taimf1pQGEnvzo9ZPVPAIH0TO7bQG
+         jy45WHl6NnCU9hqIIk7/3WJkSA16AyaK49Ws6cZVHdLsarkwFzzKzxgYkli17IvLIqRS
+         7sfJGp6DDm0yqJybDkB7pGs5f9oKpy0LCnsveKxI3jkLPChApda9QyHe//zdiwHrYV9F
+         oahYukkUFLT/7MuR3UDOLXdyYHeDe98pEctKvQV2RJkN8HyQXk8OpWRNfTkworrn1but
+         oSwAQaUtpxH+/GGTSJIRVY2mYQGGOuRUyfuPmX1PeWh8vLjsuOh4dacixP9zNzN/R5UC
+         TfPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796278357; x=1796883157;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7hCRqzf3fGP8cLiCJZ7kRLaYVxFYpfchl8JfZIQBsXE=;
+        b=Y3cZYLoVtESsWHsedmz2rQflt6MhgvjoNWQsCO/hVSE1+0tlyt3DDBskL6vvCFz3LK
+         256YsUfJuoNmdNPwV84MGacYs6jqmJlHj2DYXsJA8mluM78sDLZCnBaGCVHFSsyT4PN9
+         9d1jOumpQkwkAacdsBZAmLPNKpncAZ2wTThpUA75QNe4GlgHZ3ZNkFdS1i0j+u58ipKl
+         06uY27mXoh8eBHYqWWZSHt+LFvwxuu4BSmMbTwJy4gOn9Zb2uqNrzLdC7pXmrqEfKHSt
+         dD4ZvO3ytzKm/9EOTOMLc4/kBCjTvDGsaKSmHXQFepEA6wbiSf/x328Q1SlfWjd+bwdp
+         v96w==
+X-Gm-Message-State: APuU4Z/guTj08dVrVrR/c+G8fEc6jlTzcJaIbo2q38uEK4cH9qqHY/eT
+	YDPousZn9jHH9gTrYYlP+7d/zliVoIZsVXshdiumVhMuMyFghsUms1uHYVc4Gjw6
+X-Gm-Gg: AZFdTZfGZRyiHjByfThSo0FDICyfuCxdzWjLGjMsvLGKIbZu7rMy/eYrhIpCuktheUT
+	4slTD0tsJjshqClRqDn1/H/p47iwWS1/gK3LAaaU5X2yIuAEAqcaVuQGgZD98tmIw014dRhHYlS
+	mR+41SvPpApqsgEnpNiauAMVf+RvDUkxxZ9RajC5NZ0AqeKpHVJxyS8V4xUbk7zL06p1gV4i98y
+	o3nq6/v4LfiBM5oahfIzQ/zufjQLgT2RYbCuFTeijWCJv8Va/r1Z4iyAd6Wv37THB1TmJy6NZJs
+	k5zkiBRwpXs6SWa7liEhZK0u4iWGF8TeMYJYTqqkT1yAQQiDV/n68zJDpSKJYx0r/261lDwJXmO
+	lMM3hI3nqm3dQ2sN/xevnXqRXSTGu1ME4CCzLtEKXACnQAYvRUxT9VxobOoaklEMX0GAwfmutrH
+	k5mVpZPurL960mRWskZkbBWeRHR/0B194Zmk7LUCeEwAqxkiPHbXqT6rJgkNSmlVEQVlFHzSKDm
+	vm1zu4WAf3upZ2Q/9UpwyU4+ruvg0au8wx1O81FjqEj5dhCOyH1Cozg0LUWpRrpZ7WyaTKlFjf5
+	if1lQX0iLueEsLJ0w+ayrVj3Qj25Cxt1Zrh8Ndvo812E
+X-Received: by 2002:a05:693c:42d1:b0:386:b0ea:327d with SMTP id 5a478bee46e88-386b0ea3549mr29595388eec.5.1796278356952;
+        Wed, 02 Dec 2026 22:12:36 -0800 (PST)
+Received: from localhost.localdomain ([2406:7400:51:44ac:c2b6:f9ff:fe77:10a0])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38730405b61sm12074437eec.24.2026.12.02.22.12.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:12:36 -0800 (PST)
+From: Amaan Cheval <amaan.cheval@gmail.com>
+To: netdev@vger.kernel.org
+Cc: joshwash@google.com,
+	hramamurthy@google.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	bpf@vger.kernel.org,
+	willemb@google.com,
+	jeroendb@google.com,
+	pkaligineedi@google.com,
+	nktgrg@google.com,
+	jordanrhee@google.com,
+	przemyslaw.kitszel@intel.com,
+	debarghyak@google.com,
+	treapking@google.com,
+	Amaan Cheval <amaan.cheval@gmail.com>
+Subject: [PATCH net 0/2] gve: fix XDP program and XSK pool removal after a config change
+Date: Thu,  3 Dec 2026 11:42:13 +0530
+Message-ID: <20261203061215.487858-1-amaan.cheval@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,126 +112,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+gve checks that the device configuration supports XDP on every ndo_bpf
+call, including the ones that remove a program or disable an AF_XDP
+zero-copy pool. Once the MTU has been raised past the XDP limit, removal
+is refused, which the core does not expect: netlink removal fails, and a
+bpf_link release leaves the program running in the driver.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Patch 1 runs the check only when a program is installed or a pool is
+enabled. The bug was reproduced and the
+fix tested on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net and, as
+a backport, on Debian 13's 6.12.117, and in DQO-RDA mode
+(c3-standard-4) on net; reproduce.sh is at
+https://github.com/AmaanC/sticky-xdp
+The results on net were taken with both patches applied; patch 2 does
+not touch the removal paths. The 6.12.117 backport had patch 1 alone.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 2 fixes a separate problem on the line patch 1 moves: the pool
+path passes an extack that is not valid for XDP_SETUP_XSK_POOL. It is
+latent with CONFIG_INIT_STACK_ALL_ZERO and was reproduced on a kernel
+built with CONFIG_INIT_STACK_ALL_PATTERN.
 
-- [Medium] On weakly ordered CPUs this fix can still lose an rx-mode
-  update, because only the reader side of the bit handoff has a barrier.
+Other drivers avoid the first problem by running their checks only when
+a program is installed (mlx5, ice, veth), and by refusing an MTU change
+that an attached program cannot handle (those three, and i40e, ixgbe,
+igc). gve already refuses HW-GRO, header split and RX buffer size
+changes, and queue count changes that XDP cannot use, while a program is
+attached, but not an MTU change, and those guards do not cover a
+zero-copy pool that was enabled without a program: raising the queue
+counts then makes the pool disable fail in the same way. This series
+makes gve run its check only on install and pool enable, so that
+removal no longer depends on the configuration passing the XDP check.
 
---
+Not changed by this series: gve still lets the MTU be raised past the
+XDP limit while a program is attached, and the GQI receive path runs
+the program only on frames that fit one buffer, so larger frames would
+reach the stack without it. That is a separate problem.
 
-usbnet: don't lose rx mode updates that arrive during set_rx_mode()
+A removal can also still fail if gve cannot rebuild its queues in
+gve_adjust_config(), reached from gve_set_xdp(); that takes an
+allocation or device failure, not a configuration change, and is not
+addressed here.
 
-This patch changes usbnet_deferred_kevent() to clear EVENT_SET_RX_MODE
-with test_and_clear_bit() before it calls the minidriver's set_rx_mode().
-Before this, the bit was cleared after set_rx_mode() returned, and that
-could wipe a request made while set_rx_mode() was sleeping in a control
-transfer.
+Also not changed, both found by reading the code during review of this
+series and not reproduced:
+- gve_xsk_pool_disable() unmaps the pool before it stops the queue, so
+  a receive poll that is still running can use a pool whose device
+  pointer has been cleared. That needs a separate fix.
+- xp_assign_dev() and xp_disable_drv_zc() pass drivers an on-stack
+  struct netdev_bpf that is not zeroed, and idpf_xsk_pool_setup() also
+  reads extack from it. Zeroing it in the core would cover every
+  driver; patch 2 fixes gve on its own and does not depend on that.
 
-> diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-> index 97a30dd22c545..74c100c0f0467 100644
-> --- a/drivers/net/usb/usbnet.c
-> +++ b/drivers/net/usb/usbnet.c
+Both were found with the help of an AI coding assistant, used
+interactively to read the driver and the XDP core, write the
+reproducers and run the tests; details are in each patch.
 
-[ ... ]
+Amaan Cheval (2):
+  gve: do not verify the XDP configuration on program or pool removal
+  gve: do not pass extack to the XDP check on XSK pool setup
 
-> @@ -1295,7 +1293,7 @@ usbnet_deferred_kevent(struct work_struct *work)
->  	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
->  		__handle_link_change(dev);
->  
-> -	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
-> +	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
->  		__handle_set_rx_mode(dev);
+ drivers/net/ethernet/google/gve/gve_main.c | 23 ++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-[Severity: Medium]
 
-The commit message says:
-
-  test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
-  netdev flags only after the bit is cleared.
-
-Is a barrier on the reader side enough on weakly ordered architectures?
-It seems to need a matching barrier on the writer side. The writer,
-usbnet_defer_kevent(), sets the bit with a plain set_bit():
-
-drivers/net/usb/usbnet.c:usbnet_defer_kevent() {
-	set_bit (work, &dev->flags);
-	if (!usbnet_going_away(dev)) {
-		if (!schedule_work(&dev->kevent))
-	...
-}
-
-Nothing orders the earlier store to the state that set_rx_mode() reads
-before this set_bit(). The dev_mc_add() path is one example:
-
-dev_mc_add()
-  __dev_mc_add()
-    __hw_addr_add_ex()
-      list_add_tail_rcu(&ha->list, &list->list);
-      __hw_addr_count_inc(list);
-    __dev_set_rx_mode()
-      usbnet_set_rx_mode()
-        usbnet_defer_kevent()
-          set_bit(EVENT_SET_RX_MODE, &dev->flags);
-
-All of this runs under netif_addr_lock_bh(). A lock acquire does not
-order the count store before the later set_bit().
-
-On the reader side, usbnet_cdc_update_filter() reads the state without
-the addr lock:
-
-drivers/net/usb/cdc_ether.c:usbnet_cdc_update_filter() {
-	...
-	if (net->flags & IFF_PROMISC)
-		cdc_filter |= USB_CDC_PACKET_TYPE_PROMISCUOUS;
-	if (!netdev_mc_empty(net) || (net->flags & IFF_ALLMULTI))
-		cdc_filter |= USB_CDC_PACKET_TYPE_ALL_MULTICAST;
-	...
-}
-
-Suppose the kevent is already running, so PENDING has been cleared.
-Could this sequence happen on arm64 or POWER?
-
-CPU0                               CPU1 (kevent running)
-__hw_addr_count_inc(list)
-set_bit(EVENT_SET_RX_MODE)
-  (visible before count store)
-                                   test_and_clear_bit(EVENT_SET_RX_MODE)
-                                     sees and clears the bit
-                                   usbnet_cdc_update_filter()
-                                     netdev_mc_empty() sees old count
-schedule_work() succeeds,
-kevent requeued
-                                   rerun: EVENT_SET_RX_MODE is clear,
-                                   __handle_set_rx_mode() is skipped
-
-If so, the SET_ETHERNET_PACKET_FILTER request with ALL_MULTICAST for the
-first multicast address would never be sent. That is the same lost update
-this patch is meant to fix, and it would affect cdc_ether, cdc_ncm and
-int51x1.
-
-If schedule_work() fails because the work is still pending, ordering
-holds. The fully ordered test_and_set_bit() on PENDING in queue_work()
-pairs with the worker's barrier, so the gap seems limited to the case
-where the kevent is already running. This can't happen on x86.
-
-The IFF_PROMISC and IFF_ALLMULTI paths from the bridge scenario call
-netdev_info() in __dev_set_promiscuity() and __dev_set_allmulti(). That
-probably adds a full barrier as a side effect, so the mc list path looks
-like the main remaining case.
-
-Would adding smp_mb__before_atomic() before the set_bit() in
-usbnet_defer_kevent() (or in usbnet_set_rx_mode()) pair with the barrier
-in test_and_clear_bit() and close this gap?
-
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202060513.660741-1-m.yary16%40gmail.com
+2.47.3
+
