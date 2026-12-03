@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264344;
-	b=Cl0vo4UzVnXKsLBoGbQdnge3OVaYujeR/EgaSJGtVx3y3w2x6f9tNUgoQ2XRirV7dyu0
-	 WYQLv6Vfu8hQP3krz1ffpkDUj2Gjs99Iwad3QKPWLx54LMP51QTCOIfsjDvNVYuatraUE
-	 2THwjATac0EdKqvW5vMqU1gUyx46gEkNs2fZtoe6bUMo5sXlHOdIb0Au7NiD+3lODlG0z
-	 IOUKDDsb+XJMxdxutaHUP4zy1fDkmC85NcNrhgvCGQKgPulVztO2hKbU86obkwZS2K0zo
-	 ga/jCwrVTBD6sTI81ciHgOvevnRldU0G8w95k4yC0Agq4a75kDYRukB3rtRGfayj7eQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264344;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 DKIM-Signature;
-	bh=mIvoblLPx6pciopTTZq6ESWso9RL3vCb6Ju/UxDBIn0=;
-	b=k5CBPutdlV1dbRSYmggg3hKpl9LiO2g2agCmgmks5rL1mC5MzDd4tWf88pEG1W6mQvL3
-	 v56+CyMQ+ds8XougFABaQ/OsTlB9VwV9afY518j/Wm9SKgXdcuGwqJ76u4C54fLymXjJZ
-	 Nzc7iitA2Den6qeTz1unr5BKXGWiE1dn1BUFTQ9QaqdUdGLsVcrAsgGVgpgEryY6/14yF
-	 4NQ8pcl7qOLEDqtG8MR/20JYk85x/VvsN4WKnJnUh5I4DZhfKyuzZYqCB6wgfSIUPIX2H
-	 xBP6yqahn+mMSWgZrz3nRrcewxcEjJnONCfksGIuWJEf7rFpJU+UUO1IUPk1u5udBCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=EkgurHm9;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id F2962606A335
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2962606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796264378;
+	b=du3UNPh4HiDxRvDZFLOy3WgaRcHPc+jmQZ+N4OUcevNaKKI6qm6ks3qHv6ICxwOojrQ0
+	 4LC3KdzsSyK+bLKj12GxluqF/7foHU5eot6zU2Ve0qMzmWVVCCZW6nJYjYNhK2+OZK6at
+	 BV4/7xxv4ctBSrs7hX7jSEQdym43PVcAL9BsKaaiXontUUsLhD1pwc5jNidIz+AZl+AUq
+	 czzc96Z499xl6r+3LkZD7U4tgoZQnASMVQG957m0wl2jrJOadr13VbytInNVbor+FOjnV
+	 Z6QeinjOf5+XYqLoW6ig1wBi6dQgFZFtbywdFdcu0nTuWZv9EboxpEtUsKJYt850ivg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264378;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=;
+	b=lLsE8Yhh1O8n4paruqbv2P93VQcz0gHRD4+b3iZ218nUxzc73GdB/akVqxvHG7ckGtzd
+	 ciyS3hKB1PbNarwqPc/opK/7MdZpPHuYAdJgBXcvVDb0d0P5sevgIw+zU3mk3Ozwyr3NO
+	 1WbUcIw95luU9s0bVqco5ghIICGMA0FSMa+5dGo/VFtlmEfbggNy21d2VjUOqb3wcMaYh
+	 Ue+pRMDRUSr0XGorlKrIcNypwt4qM+dUC82GcVEzWmpNAPv6m8JeZbsFbtNj0NpJYHscR
+	 vJ60yiwlwkabFk+j5kDSNf2r2eGGQZvHImB9J+FdAbqftSz7ji0vWZmdSjaghoSVfRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=asgari.net;
+	spf=pass smtp.mailfrom=asgari.net;
+	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=QIRucv3J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52671606A322;
+	Thu,  3 Dec 2026 02:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52671606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=EkgurHm9
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.3.14
-From: "Li,Rongqing" <lirongqing@baidu.com>
-To: "Ertman, David M" <david.m.ertman@intel.com>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
- . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Daniel Machon
-	<daniel.machon@microchip.com>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-Subject: =?gb2312?B?tPC4tDogWz8/Pz9dIFJFOiBbUEFUQ0ggbmV0XSBpY2U6IEZpeCB1bmluaXRp?=
- =?gb2312?B?YWxpemVkIG5kbGlzdCBpbiBpY2VfbGFnX3JlYnVpbGQoKQ==?=
-Thread-Topic: [????] RE: [PATCH net] ice: Fix uninitialized ndlist in
- ice_lag_rebuild()
-Thread-Index: AQHdgW1WATHCckZFOUia6J8DK2GhSLdJ2puAgAC7a+A=
-Date: Thu, 3 Dec 2026 02:18:49 +0000
-Message-ID: <c617db10426b486cba5ee60332ffc9f8@baidu.com>
-References: <20261201082402.2986-1-lirongqing@baidu.com>
- <LVUPR11MB981262EEC6AC4CB3E5C470C5DD4C2@LVUPR11MB9812.namprd11.prod.outlook.com>
-In-Reply-To: <LVUPR11MB981262EEC6AC4CB3E5C470C5DD4C2@LVUPR11MB9812.namprd11.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=QIRucv3J
+ARC-Seal: i=1; a=rsa-sha256; t=1796264348; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=HRkP69oSiZm96TeQKKpRHAzmv6eZDACNJCYie6LemYEQ7S109r0/TvpKA9ot1TWbhVBE152pX/iBTV3nVEqbiPebzFLlwwea9p2aVRGoHXOVePaMMcBiXWn6hSmtM5W50o0XmlgWzBiv88FIOaZAaYll4x4NHna1nOTKi4QE5GU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796264348; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=; 
+	b=CJ+v2aRSTTXq4C2ahkvvR4l/zvGOL8n0xGKuJ/of852OX1TZyZCFaa0n8jgnNZZVZL+66WkPCETZ48tTz4vxAL8iDdAANvP+HXvn2rDqCc/4He6pMvj7xKp5l6+l88B62XDjFqMUe1PHKu5t7FBMUp/vLLRTvdOXJgIrChXowsQ=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=QIRucv3Jn7c44A2goUg1s3rVzoVbSsr/5tpWaFllKgzFb/W5PShDvBfwi9ZR1LJW6ZAu2i+hgiWRcOviv1wdfHtPfuG8vaJwPVWja5DkDFc4cMh6Y9/H7rZm/tglWqWGmsi7tD9nGAM9lBbrRjg2Twnyw+qPDm0YPOcYwsNP1NE=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796264348253560.0219917246263; Thu, 3 Dec 2026 03:19:08 +0100 (CET)
+Date: Thu, 03 Dec 2026 03:19:08 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "huizhu" <hui.zhu@linux.dev>
+Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
+	"linux-mm" <linux-mm@kvack.org>,
+	"Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
+	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
+	"netdev" <netdev@vger.kernel.org>,
+	"linux-kselftest" <linux-kselftest@vger.kernel.org>
+Message-ID: <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
+In-Reply-To: <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
+Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay
+ arithmetic
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,44 +82,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1796264331;
-	bh=mIvoblLPx6pciopTTZq6ESWso9RL3vCb6Ju/UxDBIn0=;
-	h=From:To:Subject:Date:Message-ID:Content-Type;
-	b=EkgurHm9En/zaea01fH4MO+S0C4U6k3ZND7ViI/jgOmbfyj6yvi1a9x27y+y8tPEG
-	 cdNKMZnpfG+dEEQNFtgOOq2pIdW5xVpcDNUYjKh3k5wpgoFIwP3pqxdNjVNLRXIkH7
-	 GoXWt5O7CZ/uEzJufpveBRn0fSu7JIkw2QQWv13XiVh/21DC2R2jgFFUk0mVg0osrY
-	 gv7TEg4JPJE7DrHrwJMW1UPpv7gotU3WLDGgb4FQrEA9kD9HzxlWfbhNBvNZpsO5sQ
-	 7k0DdjpPW1okX86p/VuLc/FR7L26jl07Pq3zVq3GERu6LKUy03m93HYorLm8Yj0nDi
-	 xXHgjiZ/SYNnQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-DQo+ID4gaWNlX2xhZ19yZWJ1aWxkKCkgb25seSBwb3B1bGF0ZXMgbmRsaXN0IHdoZW4gdGhlIGxv
-Y2FsIGludGVyZmFjZSBpcw0KPiA+IG5vdCB0aGUgcHJpbWFyeSBpbnRlcmZhY2Ugb2YgdGhlIGFn
-Z3JlZ2F0ZSwgeWV0IGl0IHVuY29uZGl0aW9uYWxseQ0KPiA+IHBhc3NlcyBuZGxpc3QgdG8gaWNl
-X2xhZ19kZXN0cm95X25ldGRldl9saXN0KCkgb24gZXhpdC4gV2hlbg0KPiA+IHJlYnVpbGRpbmcg
-b24gYSBwcmltYXJ5IGludGVyZmFjZSwgbmRsaXN0Lm5vZGUgcmVtYWlucyB1bmluaXRpYWxpemVk
-LA0KPiA+IGNhdXNpbmcgdGhlIGNsZWFudXAgcGF0aCB0byB0cmF2ZXJzZSBnYXJiYWdlIHN0YWNr
-IG1lbW9yeSBhbmQgcGFzcyBpbnZhbGlkDQo+IHBvaW50ZXJzIHRvIGtmcmVlKCkuDQo+ID4NCj4g
-PiBJbml0aWFsaXplIG5kbGlzdC5ub2RlIHByaW9yIHRvIGFjcXVpcmluZyBsYWdfbXV0ZXggYW5k
-IGNoZWNraW5nIHRoZQ0KPiA+IHByaW1hcnkgaW50ZXJmYWNlIHN0YXR1cyBzbyB0aGUgY2xlYW51
-cCBwYXRoIGFsd2F5cyBvcGVyYXRlcyBvbiBhDQo+ID4gdmFsaWQgbGlzdCBoZWFkLg0KPiA+DQo+
-ID4gRml4ZXM6IDM1NzlhYTg2ZmI0MCAoImljZTogdXBkYXRlIHJlc2V0IHBhdGggZm9yIFNSSU9W
-IExBRyBzdXBwb3J0IikNCj4gPiBTaWduZWQtb2ZmLWJ5OiBMaSBSb25nUWluZyA8bGlyb25ncWlu
-Z0BiYWlkdS5jb20+DQo+ID4gLS0tDQo+ID4gIGRyaXZlcnMvbmV0L2V0aGVybmV0L2ludGVsL2lj
-ZS9pY2VfbGFnLmMgfCAyICsrDQo+ID4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKykN
-Cj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pY2UvaWNl
-X2xhZy5jDQo+ID4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pY2UvaWNlX2xhZy5jDQo+
-ID4gaW5kZXggMDhhMTdkZS4uMThiMTFlZiAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC9l
-dGhlcm5ldC9pbnRlbC9pY2UvaWNlX2xhZy5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJu
-ZXQvaW50ZWwvaWNlL2ljZV9sYWcuYw0KPiA+IEBAIC0yNzA2LDYgKzI3MDYsOCBAQCB2b2lkIGlj
-ZV9sYWdfcmVidWlsZChzdHJ1Y3QgaWNlX3BmICpwZikNCj4gPiAgICAgICAgIGlmICghcGYtPmxh
-ZyB8fCAhcGYtPmxhZy0+Ym9uZGVkKQ0KPiA+ICAgICAgICAgICAgICAgICByZXR1cm47DQo+ID4N
-Cj4gPiArICAgICAgIElOSVRfTElTVF9IRUFEKCZuZGxpc3Qubm9kZSk7DQo+IA0KPiBJIHRoaW5r
-IGEgYmV0dGVyIHNvbHV0aW9uIHRvIHRoaXMgaXNzdWUgd291bGQgYmUgdG8gcmVkdWNlIHRoZSBz
-Y29wZSBvZiBuZGxpc3QgdG8NCj4gdGhlIGVsc2UgYmxvY2sgd2hlcmUgaXQgaXMgbmVlZGVkIGFu
-ZCB1c2VkIGV4Y2x1c2l2ZWx5LiAgSXQgY2FuIGJlIGluaXQnZCwgdXNlZCwNCj4gYW5kIGRlc3Ry
-b3llZCB3aXRoaW4gdGhhdCBibG9jay4gIFRoYXQgd2F5IHdlIGF2b2lkIHVubmVjZXNzYXJ5IGxp
-c3QgaW5pdCBvciBhbnkNCj4gImlmIiBjbHV0dGVyLg0KPiANCg0KT2ssIEkgd2lsbCBzZW5kIGEg
-djINCg0KVGhhbmtzDQoNCltMaSxSb25ncWluZ10gDQoNCg0KDQo+IFRoYW5rcywNCj4gRGF2ZUUN
-Cj4gDQo+ID4gKw0KPiA+ICAgICAgICAgbXV0ZXhfbG9jaygmcGYtPmxhZ19tdXRleCk7DQo+ID4N
-Cj4gPiAgICAgICAgIGxhZyA9IHBmLT5sYWc7DQo+ID4gLS0NCj4gPiAyLjkuNA0KPiANCg0K
+Hi Hui and Zhang Jiao,
+
+I saw your discussion about combining the memory.high fixes here:
+https://lists.openwall.net/linux-kernel/2026/11/18/558
+
+I worked on the same delay calculation in my NFQUEUE RFC. One case
+that might be useful for your combined fix is a task with one page of
+deferred debt when usage is three times memory.high. At HZ=250 the
+expected delay after the final clamp is 500 jiffies (two seconds).
+
+The case is in memcg_high_test_delay() in patch 3 of my RFC.
+https://lore.kernel.org/all/20261115-b4-nfqueue-memory-accounting-v1-3-b9cc30819997@asgari.net/
+
+Would it be useful if I adapted that test for your series?
+
+Thanks,
+Alireza
+
