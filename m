@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287236;
-	b=1pEVL6pN9PPU8zTyEibMhWuM/j8foZK91q9+wgnafsnGNG8OgxBoM2kIDqzXOnRccTT0
-	 73UGGDac/VYgoqAimLk3YkXeBQ8L1rS4JCd3+rNAajpS5gViCHIFXhrLiLZ1rwaA8PUQt
-	 QorYbXbkGyj2iQnTt6hn+wZ1DksVj8PFk+aL9q7WJoAJXuue095681LOdJEKsJFN5nJvj
-	 UeWFKv9ziXM0IOoFPXjXELul7Nd1zP5to4mkKt4Wt/xhJ2kaTdWb85ZYV+rlpAIYDl+Og
-	 UoszhaxnHbluFKI/yET2HHQdOQyNg4wSekCr/ddDgOmc7sWW7kkaZZ9I0mqe2QJFIow==
+	t=1796287335;
+	b=VKltlJx39Ax++LZEovaXQR1S6lW5V7YGUIPOKK4Y2omfMr+kn47UDaarUX/5EcO36C6P
+	 gMuI8x85zSeAW5qJjXJRKh7DkSbtRrkY6uIIfrRYRhTZo42EaEjNfUlcKYU7EPYdJJ3h3
+	 64i61JOAieWDJ1LF0PZRLPPdTb5izr/YB5xIfNBznLLmNm0hJfd/91GJ1v0hVxjZ2K4Sl
+	 +1I02QsYKSjZKcLDsf7UMBkT7gltUccnNUavQNGLRmAsenDzmcLtBngod7baS3MGWD4Yv
+	 fcDS6TZBPD96/g97BE+FfJ9Oqwjhgm2Nejk6SB1MhAIKMoW99htd8LSevY7oNTqNWfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287335;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
-	b=vwoeMvyzVHEZoJwKKV8i/aQaeJUixsAc/086pM3l0yEVH8GzHZZRtD3pEvVfYLdwSrKB
-	 jDY1noShu2JQptk45j+im+0K1MfQByPHHRz3PMcBAz1Zc1FTvCTbwhBeE/j4g7DvpOOo/
-	 CH6CgEQd58PzcCmSaBjSiDgBE/K+gMi99DgAoSo9J5AMY43Dx49tCgVW4DM3xtduoLG28
-	 WbZ4eZzyFuG/GLMRDozXUTHc4ACRMalCdMtLSVz+CR4tqqoqIMO7Adc5uuhRFk2Fw4hlx
-	 qSG/GCe6C+3qfb0k5rfTJzmm2KNNVbVaNOGWNJEeujWLd5AysMHDvJMCs0QUfhBLTmQ==
+	bh=/DfHXUjfw4ZLQhgTVi5FJiiPD7Kl+JvFYMFiTVAoppA=;
+	b=JsmPM5XgPumCQQD234OhdWxfBwpAMKFrmOyJLUhrKMvHRhCDhMdNDJCujLOIN8s6dGq/
+	 V70DwWcPBlvkOJXiFDtQ/Ik5oiN+zdvN8Qc08nPmLBSnD9UXfcK7K2PJ2hcLR4Dv9mkLd
+	 rA56kMDtF8gyzEdwYRci9Qp4h4SBGtk9A3yHgroQY7Ma5tf1YVKYq6/G9lQuGfw+/UQGa
+	 aQnin9rAXv8v0hbBFi6k/MPZoWFyFJ5o2Ut6v1ZADYWvnBp0JIZVJtf3lnhyhNGvOvtWu
+	 08stLq3HNrDnuzHVeqIYFN2ODf0zxZKTk85qO9N5NYve8Q3Uv+RM+n8aZ0rNrvG4JzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCJj7bl9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5818D606A334
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21716606A330
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3F71F00924
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCJj7bl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33411F00924
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287235;
-	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	s=k20260515; t=1796287334;
+	bh=/DfHXUjfw4ZLQhgTVi5FJiiPD7Kl+JvFYMFiTVAoppA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TnpKvYcfvgbyHiFHkXpJZOQjyogoR5bSU8dKp00TXRc+ng5av7h+niOuJUOEtdTH2
-	 1aaeobnnJI+x2bt5jxmvS2inrXgrOSTRsHoRc2IypHzjVM/LZCuq2Tph4zjoOW5IrK
-	 El3UHjJcbOe2EsqywzmVhME3pYzhibAQUbHgBztT3mjbJ2eDaLUTkbYeLwkoIa53qR
-	 etfDdt9O1C3rXaFLVod/YT38RV2XXyHjWJDJvKGH6p2L6kwWKI+o4r+yKDOojy/5vc
-	 3uytJuN37jj5vVBNeLTyfWT5X3moBJxaxf2fhwpXpr/tGr9WbPKaJiJXVDH5OO0XSL
-	 iGTSwCpCArFWA==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so11486903e87.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHT0/FEFmbwlD5GwJk/zMzN5wJasRAoXNcoSzOextZ335p89SsXteHrvJ3y4kDkAUoHr8iIOG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jM7DFGnJvFJOa6B1FjL+U1ufJouAzEQ742FcNxrBqo6jJE9mg
-	bXv6++qs81mZ2EekEPnk355wdVA1BBX4TiFSSlij0Kvqa9TGIHXzlNND4PlzEdQqDKWJUPLg3Gz
-	sNdc/0R/xHlOsYvfLsYekYBFxAPoM65E=
-X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
- 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
- 00:40:34 -0800 (PST)
+	b=aCJj7bl9Syap1+EmRF+hrovX5314ZgK30gDAlMhdvF8z1+VlO+LAeJms7gvxsHrE8
+	 gseXSeuy2mjyNKn71fqvGHo0r8v2wnsmA53AfnJBTV6RyknALm0c/wCLJ94FbeRyFv
+	 TcLE/3FK56nZHgFNrBfipml7dWnBg3HI0R0weK0x8dyvTfMeQPdn/kRjeiAffjEGtt
+	 H+5NIqCAlMmZoawmIBlawX4cwsWvaveNnysZr8mAfyggNMkwBz05DykP5AmgieHC5l
+	 Lj24WyhgR5d1ZifB1zGqWJ3JGJI7aylyOGuEZIPUbGUnR7UQAo7qrnF5YF3mG7/7ci
+	 +TnOFUZ0rokbA==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so112336831fa.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 00:42:14 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEXP2K5llBWhvYCQdpykxTp/Vv2T4IuNY157fwxth1k1GwCZEmptn+/dNKHC7bSskCFKXlz00M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+R2705IfFVL/944832kvk1EqlKKWRLBNOAOI1c7Tx49CYT3ufF
+	iHlb3MWSRHUIbT3z1Uf+dASNmOcA83K/Pmha9dFY+B/BsGvQWc0atlr2Rkfo6NRGsihHP9iwgLH
+	OCeXVD4US7RvZ35TIMoutfB+QvtWHZcc=
+X-Received: by 2002:a05:651c:a0c3:10b0:3af:9509:95b1 with SMTP id
+ 38308e7fff4ca-3af95099631mr63143961fa.3.1796287333533; Thu, 03 Dec 2026
+ 00:42:13 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-7-703175c6340c@gmail.com>
+In-Reply-To: <20261125-almondplus-offload-rfc-v1-7-703175c6340c@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:40:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
- format before port activation
+Date: Thu, 3 Dec 2026 09:41:59 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmwxKNUmXPX-3t+ee9wLPRHEps2g0S+c+2CErOO2v3O3g@mail.gmail.com>
+X-Gm-Features: Aa3M54rhWkkfpqXSEz2bnUqahuaL9GFN5H30HqveGyA4nkC3GmYOnY8ol_VUnNM
+Message-ID: <CAD++jLmwxKNUmXPX-3t+ee9wLPRHEps2g0S+c+2CErOO2v3O3g@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 7/7] docs: networking: describe the CS7542
+ flowtable RFC limits
 To: filipp.dunsky@gmail.com
 Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -85,34 +85,15 @@ Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Fil,
-
 On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
 <devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
->
-> Select the requested format from the CPU ports before DSA chooses its
-> tagger. Stop packet actors and verify the switch header state before
-> opening user ports. Use MDIO for management and preserve both conduit
-> MTUs.
->
-> On teardown, retire flowtable lookups before changing the format.
-> Restore and verify the two-byte baseline before releasing the format
-> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
-> arrangement; unsupported topologies remain rejected.
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> +CS7542 hardware flowtable RFC
 
-Over 1000 lines of code added to the QCA driver?
+Why would a documentation patch describe itself as "RFC"?
 
-Just to handle daisy-chaining this with another tagger, or something?
-
-The idea with the taggers are to work independently of one another,
-not to incur enormous patches to handle this or that special case, they
-should be re-usable independently of how they are chained together
-so this patch is just one big warning sign that something is off with this
-patch series.
+RFC is just something we tag onto patches, don't reference that
+in code or documentation.
 
 Yours,
 Linus Walleij
