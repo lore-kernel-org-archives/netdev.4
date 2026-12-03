@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289481;
-	b=1CgLQ0MKg93cz/x/T2xL9tiJJuD0KG2NPYXs61bQJnQZ0DpYum3oen0RYOGzeJqr3uo0
-	 3/lU/H1OLJbx9dc8njeMf5LUdgjPEQ+Wi/G/9itDGyC+KbY0/fwu0XhPeOR7cD1CLGCgE
-	 JvbZvqHqttU9WJxfJzB4nHJGZKCSUUk176Ihy2XWQB0Wct8UqdrjYWZxeOlC3e89riOd4
-	 3D0WPETDy6jUOcRsG1z9ZfUsZw5h+DIykJkQzX9PJ1H6Slgz+iIGoxYKzF0SFIv4ZFpHw
-	 rc4wibifK6MxKak5D9fHa1Sf2cBsRD9pTUpMQMw8sQ6D+atVmNrzhLXjLpc8vrGwKpQ==
+	t=1796289981;
+	b=tkAt/Xy6Z4burCkvjKoDWNbSPLmMKEVzoQvsQp86n6LoNW5LvySfGaSKLfjWarz9aHaY
+	 AxcytzftE/7qM1evGNC8/NXdYFvnakhnYiYzQnDA2JVYNap575fr/1Pcze29Ohl9prCbW
+	 zoNuR05xYCtgLsLJyLDh534rnIiMLZehO75OjF9rUn4UpB9RRUpOb1AXJLPIRbQpigKXQ
+	 4kN0D7timKCQV1lPBbVxHAdyHTEPQI53v/nHMJMsQA7px/lrAJmVf5cjljcyJ81gkKTt2
+	 Fp2/3CEyXf4zz5WVV0MBoBJAL9qiqXCVdcqE9REVssZck9DTBiRwjJPs6Fbdak6qkbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289481;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2I2+tpTfUGmj6b4q/H2+rnOdOBtt9UCBgxQZWC7uszs=;
-	b=mRRVP6P/Hub1VAARuXB2v1AR1KYEuL+8BOKA5NqnuUBd3xBo4v74NcZ/FVoz96S2piyW
-	 SC/iQtUbl3jLmzexQcwMKJl+MimyjLcU8hLOYdanUSzoAaToabDGg7C0BfIrb0VCVBoFa
-	 PM50fbjsSV1rPdIIz0NnTStk+mZ4WCdT0tdBmhiSJnUGD5z6pxT76qaL7wbENAhCuS7Yi
-	 BPIdZsg2g9GJcNLXBsdCyFi2PyrosG92cGZMem6+ROHaMUnyS64bGGsvykYqT+WF2Ndpb
-	 ovk93gwZMGXBYrtPltGphoJSaArLeHFnMzc1KivllQyS9wTolAElnBzNesvSqxYmpZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289981;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=/7cWCBtczSV6WMsNKFbkAcEQKiUr1FuPfh7p7m0B6q8=;
+	b=axhb9utWfcJKjeRdvcpwZhHwbteCPaIproI70shxm/qh5JmMpdfbBMwPgphOYqyq4wGL
+	 BqJH0qc4MvYc646A2wuyIGzVNEuXmeFfJDMjLz44Mz7NZkYUy+MsBo3BcTWWtwuF/eWLG
+	 Xr6kjCOvOBLXoS55yBS7cvpJNtL1icV9KuqHGmjX5NE6y6XAoGf+O/2Gpu62U0h+eFNS4
+	 tinHNhw6KzLnm2kf4mPJafzaFi5caS25TwGKwrPUx+DCaFPIPWwirXYHBwWG5MOBoxBCB
+	 ruJFo5yVYVhWRGcOcgtP54kwcJvu1IRsPsWOyOv8O5BsoEot0UKBs9yK9+9mNpKbS4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=We45ML64;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=f2FeyhMR;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF9C606A68C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF9C606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4C3606A687;
+	Thu,  3 Dec 2026 09:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4C3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=We45ML64
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796289478; x=1796548678;
-	bh=2I2+tpTfUGmj6b4q/H2+rnOdOBtt9UCBgxQZWC7uszs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=We45ML64WYvP+8WX6kYoiPnbXEfMp2iHQB3RW0822cTLiB34bm+UkmbGz4zoUbfK+
-	 JAngSgw29ebxp1WSNgFdh7FQiGSKoBgqNP9vI0f6v0VeNjgfGWilC74sp0OqAP8pxE
-	 IzKSZibUu0nfUuBUYqN12JtAazBmz87C2Nu33s53CVeAJCzAclOJU8SU6XeQS2orNZ
-	 cxqIK6ekqeibROqHSISBVmW+aI+98Feq7JA5mlQ4Ybp75Tc1LaFQnLosNe0IRpOVEn
-	 J6XQv8/KMj898sPR0q/OxPx9ylWvjgRv6RlLzD6KHZd8BHghA2q4dByuMmIlmrDiUV
-	 WlC03ClTwOdgQ==
-Date: Thu, 03 Dec 2026 09:17:51 +0000
-To: Sidraya Jayagond <sidraya@linux.ibm.com>
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>
-Subject: Re: [PATCH net v2 2/6] net/smc: do not credit stale CDC completions after a link switch
-Message-ID: <20261203091743.486413-1-hexlabsecurity@proton.me>
-In-Reply-To: <9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com>
-References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me> <20261128-b4-disp-360e65c5-v2-2-d9c05004d430@proton.me> <9814c137-6b38-40c0-839b-107877f4ef66@linux.ibm.com>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 3f1feea77a96adca79e3c2a2ef22bf837e6a249c
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=f2FeyhMR
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2FD48A159E;
+	Thu, 03 Dec 2026 10:26:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796289977; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/7cWCBtczSV6WMsNKFbkAcEQKiUr1FuPfh7p7m0B6q8=;
+	b=f2FeyhMR1ldtod/ZvoMFY4p4IDlJoloZWHujlbzNochFuGY0Zm0i59a60UwY2l4y+2Gqd/
+	DwlOQg085d6YUU1UejxVqbB4OvLnALn4gy6BJsHG7Dj4y4jmVo5yKStygQ5sdu3LHz8TGq
+	LuME2O2P27XAle5a0TB8xJxa50h9lLLWY8qghJhN1YmET+ZGk+aLjR2Tn4f8vIgkWthnCo
+	xrzJlP855TLLDGygPR4UjvIEGcAfHEiuTmp+ofR2IBpystmiQX4s6v/HDNINn34nU6mjoF
+	14MCtU2MJ10azdgBOvbhwAuidJEwIdvXM4hIXMBBzWMa+8H3P3Gzp9KCpZYmmg==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,29 +53,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 10:26:13 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Russell King <linux@armlinux.org.uk>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ thomas.petazzoni@bootlin.com, =?UTF-8?Q?Alexis_Lothor=C3=A9?=
+ <alexis.lothore@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+In-Reply-To: <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+ <8447f007330b046b0e074e0a9950b931@tipi-net.de>
+ <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
+Message-ID: <90abce2c3bbabca2b8d222cde292cd45@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 01/12/26 2:30 pm, Sidraya Jayagond wrote:
-> smc_sendmsg() still accepts sends in SMC_APPCLOSEWAIT1 (the peer did
-> shutdown(SHUT_WR) and still reads). RDMA writes queued on the failed
-> link complete as flushed. Your change correctly does not credit them,
-> but nothing sends them again either.
-[...]
-> I don't think this needs to hold up the series, but should the
-> closing states that can still have data in flight (at least
-> SMC_APPCLOSEWAIT1) go through smc_switch_cursor() as well?
-[...]
+On 3.12.2026 10:05, Maxime Chevallier wrote:
 
-I read it the same way: smc_switch_conns() only moves a connection in
-SMC_APPCLOSEWAIT1 to the new link. I have not run that case.
+> [...]
 
-I think SMC_APPCLOSEWAIT1 should. I have not checked which of the
-other closing states can still have writes in flight. v3 does not
-change this; it is under "Not fixed here" in the cover:
-https://lore.kernel.org/all/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@pro=
-ton.me/
+>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c 
+>>> b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>>> index 613199da57c1..5a660d22b219 100644
+>>> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>>> @@ -562,6 +562,12 @@ static void 
+>>> sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+>>>          else if (mode < 128)
+>>>              v |= EMAC_RX_TH_128;
+>>>      }
+>>> +
+>>> +    v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
+>>> +    v |= EMAC_RX_FIFO_FLOW_CTL |
+>> 
+>> This bit is now always set. Is that fine with TX pause off?
+> 
+> yes it's fine, I've tested that. As long as TX_FLOW_CTL_EN is clear
+> in TX_FLOW_CTL, we don't emit pause frames so we're all good :)
 
-Thanks,
-Bryam
+Thanks for the clarification!
+
+> [...]
+
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+
+Regards
+Nicolai
+
 
