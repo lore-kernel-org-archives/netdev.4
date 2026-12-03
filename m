@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300285;
-	b=3bkB948BYKW9WifFJmamDHjj6HzaXN/VethoGUGSnq/Hwimi1co/EajXZlaK103oIHsD
-	 5g0azldbf2bIYohDrHAPB34CC6w5twFRRN1hD8yEVshI/TW6yNqyAyvVgOtYRhhEOngw7
-	 gEq2ZSSLW8bJR5T7UzKiZQ7+/+ZX1qnamtMi09CUhTyuIOm1yPps1IVdRCQwkQM+Lc8Ic
-	 7qsCYPuFAu0kMPkPwD0MC8dQAK/swhIHi1cyIQnOCnmx03Uyi0+jZo9YzsZ8qD40Qfph8
-	 JGfKTCUQbbWeV6saNyr9AOW8tmmPdiMY1uypYWF5n7cF6fiaLrX/HPj7fOn3U2QIJhA==
+	t=1796300396;
+	b=M7A/QCn5j2ZTMkwUEjLq/VACUm6/JrkrZJrvxW/ynqOEW2vJ2pRkH5OZYkbTzrMOEm40
+	 rOD5IT39ZF8IXIHXxWqLOjJEdoeXfrVQxzz6mTM1G8Yq6ChM7XZloOqsqmWUFBUS8F1+G
+	 yIG6QyezqNzWObHCWAj44SZwJR1vzU+fNs4k58LuS6MYk2W0GaUmxnOvqep/r/h6bQGNE
+	 0wiM1nGn37WPuIg4cSEAeKVQb4iqVjosYeDWpqwHPk00ezkfCel0t3H9sWIHU9oh9v/1Z
+	 vP2kUDFo1WafoRYIhC8EGCMtLdU62jdEFtWPeJbZB2ucW9x9fDuK72MMGtDYoQ6MzYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300285;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Organization:From:In-Reply-To:
-	 References:To:Cc:Subject:MIME-Version:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:Date:Message-ID:X-Scanned-By;
-	bh=/BGfqMBa4oYIfp06BWjUhcMWz+PC+Z8+c79VsrBtWjE=;
-	b=dfqXuxV9RcWRp/I4Mlm77u5aI/l2OvarQD4smE4cNgFFDfNZsEyh5NlV98JjYTJrX+E2
-	 0pU0KzgMkKWmHY1xVpBvU5YYhqTeokXt3TbceFBTADY1KgXBsYbzGfaxREpc8NEdrAogi
-	 2UAildxKrniQqoX1pblSJZ5uH0zWziYX6jgUWJnEkZ7reKKxq5AetQCF6FXiD997ZBcdC
-	 Jnb3zloi5DI0pr7weMEZlTao+ix+Y4/pXekNoIRI6zCb/fmdcZhB6UtPQ7sIJFC8tf8RC
-	 rJrYVR+gTr1N0VhdrQllf4VJnotyjy7ErBjLHlurCKPX4teqXf84jgM0E5Cdkc7u9KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300396;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=udFDwbOaVsMi4lxdonu9V5Rkx6JnMAFTAVkKVAv2rqI=;
+	b=bZ05cXXCY+t3QyEDc5kWmcHvAn1ICkm+WRVQQKQD6sEhlpsVxPGSKuW03T/UZBba815N
+	 tMlCrIPgcSsZco/TOLQmnoRAvpC3+PKffwDQ0sFDY00Jw8Fc8+PY0zwufi9cBHfqpt6a3
+	 ybIqNvwcDAu8UkznRp36K+kCd4qPMI+ZZ6UttJQhb9ZvvMmaLRD77yq/8U+gzNpWUOq9m
+	 06WXLYDk8eK4xUmwstf5SzlxnfHYUgCnhcfMzleagf0tDKh2yVm/0AV2LG/YlSlMY3xiP
+	 oQHrG2uwu0kaRtcbKQCaZf8gijWjtyWydaC3EKgRwXNgK5AAZBjr64kc+nIc84rPd0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bdZX9Yhl;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwZcrds3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D10606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D10606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FEE606A32D;
+	Thu,  3 Dec 2026 12:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bdZX9Yhl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796300283;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/BGfqMBa4oYIfp06BWjUhcMWz+PC+Z8+c79VsrBtWjE=;
-	b=bdZX9YhlNe12rS686CM7umwMmeOF6jIj/tG4yV5wYsVWRTIha5n0KxmJqLAdyJATsRSXGO
-	xk/r2H2Rb6RWUiQaFv533WcM7Jra/GiDrXEU+b+PYXw5QIM/Gkg1gj9b+KmDfUCdlou6Vo
-	h+mgH8a0nSWD7wk5Qer8iyq6q21iaOU=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-kmMQRVMXMRWSkNPtQjlFgQ-1; Thu,
- 3 Dec 2026 12:17:58 +0000
-X-MC-Unique: kmMQRVMXMRWSkNPtQjlFgQ-1
-X-Mimecast-MFC-AGG-ID: kmMQRVMXMRWSkNPtQjlFgQ_1796300276
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B41A0187A3C8;
-	Thu,  3 Dec 2026 12:17:55 +0000 (UTC)
-Received: from dhowells-thinkpadp1gen8.rmtgb.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 55EDF3001D3D;
-	Thu,  3 Dec 2026 12:17:52 +0000 (UTC)
-Organization: Red Hat UK Ltd. Registered Address: Red Hat UK Ltd, Amberley
-	Place, 107-111 Peascod Street, Windsor, Berkshire, SI4 1TE, United
-	Kingdom.
-	Registered in England and Wales under Company Registration No. 3798903
-From: David Howells <dhowells@redhat.com>
-In-Reply-To: <20261125071652.56790-1-juny24602@gmail.com>
-References: <20261125071652.56790-1-juny24602@gmail.com>
-To: Jun Yang <juny24602@gmail.com>
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, davem@davemloft.net,
-    edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-    horms@kernel.org, linux-afs@lists.infradead.org,
-    netdev@vger.kernel.org, junvyyang@tencent.com, corvus@tencent.com,
-    stable@kernel.org
-Subject: Re: [PATCH net] rxrpc: Fix kvec overflow when padding a path-MTU probe ACK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwZcrds3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 805DF1F0089B;
+	Thu,  3 Dec 2026 12:19:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300396;
+	bh=udFDwbOaVsMi4lxdonu9V5Rkx6JnMAFTAVkKVAv2rqI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DwZcrds3vhRTgDu1tH5q4JipV58sSP+OuKSV7EuwwK5/nHlCogS0NfUXYnWkpgvhT
+	 08UFAV58QhkYPrLA5rBFg3do527wMXw8K/phj9e4Q6ppp04r9KXPYYdK0SNNKN1xEq
+	 sxOlupJo4CLQIItG0guY/ZkAzUYujP65YDG+p8FgD7KgH3il/5qhGsE38Fx9MY3tl1
+	 Vq04NbZ1veDx+52A+3GqJE9oSL7WNuBX2XRu5YrLAUGvVjwUc19Nuu5dKyfq3HHECT
+	 fm2F2pWsEpYmSUAceHwlPJ9eQsodbYgFbSBZ/sym+VLy5iPvhJlCM8Hjlf56F1VNOb
+	 qOwKNeA6GSsvA==
+Date: Thu, 3 Dec 2026 14:19:52 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: tmenninger@everpuredata.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, jgg@ziepe.ca,
+	linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+	rpatil@everpuredata.com, slingappa@everpuredata.com
+Subject: Re: [PATCH] RDMA/core: Use the CM source port in IP route lookups
+Message-ID: <20261203121952.GR31440@unreal>
+References: <20261202111828.GL31440@unreal>
+ <20261202144342.840594-1-tmenninger@everpuredata.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,70 +59,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <1157001.1796300271.1@dhowells-thinkpadp1gen8.rmtgb.csb>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:17:51 +0000
-Message-ID: <1157002.1796300271@dhowells-thinkpadp1gen8.rmtgb.csb>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202144342.840594-1-tmenninger@everpuredata.com>
 
-Jun Yang <juny24602@gmail.com> wrote:
+On Wed, Dec 02, 2026 at 02:43:42PM +0000, tmenninger@everpuredata.com wrote:
+> > I asked AI to see if it breaks something and it claims that the commit broke
+> > IPv6 RoCE address resolution on ECMP nexthop groups by selecting an outgoing
+> > interface while using another interface’s source address. Chelsio is also 
+> > broken with this change.
+> > 
+> > Thanks
+> 
+> Hi Leon,
+> 
+> Thanks, I reproduced the IPv6 case. For a nexthop group, the source address
+> comes from the group's first member, not the selected path. That already
+> fails on v7.4-rc3 when the port-0 hash picks another member, and this patch
+> exposes it per connection. Would it be acceptable to fix that first in
+> addr6_resolve()? For a wildcard source only, when the chosen address isn't
+> on the egress device, it would pick one there with ipv6_dev_get_saddr().
+> That made every ID resolve in my testing.
+> 
+> I can also drop the fl6_sport change in v2, keeping this patch IPv4-only, and
+> send the IPv6 fix separately. IPv4 picks the source after the nexthop, so it
+> isn't affected.
 
-> From: Jun Yang <junvyyang@tencent.com>
-> =
+It would be good for the IPv4 and IPv6 paths to behave consistently. Please
+send all fixes together.
 
-> rxrpc_send_ACK() pads a PMTUD PING ACK out to call->peer->pmtud_trial +
-> sizeof(struct rxrpc_wire_header) by appending one PAGE_SIZE zeropage kve=
-c
-> per page.  The table it fills is call->local->kvec[], sized
-> 1 + RXRPC_MAX_NR_JUMBO =3D=3D 47 entries so that it can also hold a
-> maximum-size jumbo DATA packet.  rxrpc_alloc_ack() has already used thre=
-e
-> entries, so only 44 zeropage entries fit, and the loop has no upper
-> bound: a probe larger than 44 * PAGE_SIZE writes past the end of the
-> rxrpc_local allocation.
-> =
+> 
+> For Chelsio, could you share a reproducer, including the address family
+> and whether the source address was bound? c4iw_connect() does its own
+> route lookup on the TCP 4-tuple, but rdma_cm's lookup still picks the
+> device, so I may be missing a case. I don't have Chelsio hardware to test.
 
-> pmtud_trial can be driven that large because rxrpc_assess_MTU_size()
-> takes the peer MTU straight from dst_mtu().  An IPv4 output XFRM policy
-> with an unresolvable ESP template makes xfrm_lookup_route() return a
-> blackhole dst; ipv4_blackhole_route() points it at the loopback device
-> and dst_blackhole_mtu() returns dst_dev(dst)->mtu without the
-> IP_MAX_MTU clamp that ip_dst_mtu_maybe_forward() applies to ordinary
-> IPv4 dsts.  With loopback's MTU raised inside a netns,
-> peer->pmtud_bad =3D if_mtu - hdrsize + 1 becomes huge and the probe sear=
-ch
-> in rxrpc_input_probe_for_pmtud() moves pmtud_trial far beyond 64K.
-> =
+I don't have either.
+---- from AI :
+Chelsio IPv6 iWARP has a separate connect-time failure path. With two separate adapters,
+CM can select one adapter using the source port. cxgb_find_route6() repeats the lookup
+with port zero and rejects an egress belonging to the other adapter. c4iw_connect()
+then returns -EHOSTUNREACH. I reproduced the routing mismatch in a network namespace
+and verified the error path in source. A hardware connect test remains outstanding
+-----------
 
-> The XFRM policy only has to match the sport 7001 / dport 7000 that
-> rxrpc_assess_MTU_size() hardcodes, so it blackholes the route assessment
-> without affecting the call's own packets.  CAP_NET_ADMIN in a new netns
-> is enough, which an unprivileged user obtains with
-> unshare(CLONE_NEWUSER|CLONE_NEWNET).
-> =
-
-> Clamp the route MTU to the maximum size of an IP datagram in
-> rxrpc_assess_MTU_size(), which keeps pmtud_bad bounded, and skip the
-> probe altogether in rxrpc_send_ACK() if its padding would not fit the
-> kvec table.
-> =
-
-> BUG: KASAN: slab-out-of-bounds in rxrpc_send_ACK (net/rxrpc/output.c:333=
-)
-> Write of size 8 at addr ffff8880312f3630 by task krxrpcio/0/10441
-> =
-
-> Call Trace:
->  rxrpc_send_ACK (net/rxrpc/output.c:333)
->  rxrpc_input_call_event (net/rxrpc/call_event.c:484)
-> =
-
-> Fixes: eeaedc5449d9 ("rxrpc: Implement path-MTU probing using padded PIN=
-G ACKs (RFC8899)")
-> Cc: stable@kernel.org
-> Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-> Signed-off-by: Jun Yang <junvyyang@tencent.com>
-
-Acked-by: David Howells <dhowells@redhat.com>
-
+> 
+> Thanks,
+> Tim
+> 
