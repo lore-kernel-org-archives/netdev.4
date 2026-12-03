@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268043;
-	b=EmQkm0NZFS18ZGR+XCy3AI2vgPjbznHSLyPNV4uVSR1jKmTEL/g8xn+z/vt03u1NfTac
-	 jI45AmM2ZoVn1O4ZSEhgWt0Z/aBWE2oCE8FaQ1CuqlSisOZmTUg7SNkNoRcGj2GmNvXrL
-	 iDA9rdjGBUXfWxir8pC2Py0PHwGXvDzc6DcrmJcVkpEBiFkFM/MdovqtEo2y9ZI4Wll3k
-	 xhNZ8EI2XEsngIkKOpN/isbSZCPGqHrzQQjSLXZugu1Dh12Aun9AXoLswN1uyJ9DqjyAn
-	 1cdgjYRYH62l1X2tT0rgGYKAfzs1cBFZqi/DAwn3Hvj6/MtXx5tiiBNT+xn1upzh/NA==
+	t=1796268214;
+	b=NpOeH+GAymz469B5ZZhPnaTkmJOwQZEdlna6MS87NRpEBMD2ZNUZcr0uk2wegmk21YXg
+	 R7AmjTNSMDHAXZxM9xAwn2xl1sPY8+3NFYGg3qx9P+/CWGwm22scfTJqn/ObRtrzfqx4z
+	 gLfYP8VRltNHBb1edrTyuLZQG0dh9Kg7AFH0LCvJBmCXPVaCOmj5vG53g0Kc7jobTZlw2
+	 XJ27Rely9qwLYet0kmWwEAD4s+j7uJyh3QP59rkv/rAabHzjYGH33dzABGMK+Yg5lo6V2
+	 taL02sC8+s1O1qP9zA4QxlBd3wQ153hc07N1JC8mG7EN24OY6rPzp7qyhMsVq5fR7rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
-	b=Y5D5FAnztoY3zGGBVRQyYEYohL1hPoTY8apm/iQrpd9LyeTS6Y6GGbtF5lQU4MvaH4H6
-	 SToh+4ZTRNjCLBdR8ZThM4ysfwaDVp3Xubgyeakeahm1212/R7bUv/26dWb0Vk14D+QFK
-	 ZijmI3TrxyRIZur7xBjf31hUgqFwtAkcNnGXSCXnS+iXYEo3BeE7ZlM9wgI4cGTqz5qLK
-	 HKx0M+xbzuX4m/9yxynBfL8ZcJNtmQB6FkqjhpV5RKeH99peXhupVMC4aLnHR/7zCcc8t
-	 EIDEj9mjVcnjOcI+8NMGs13xCycitNjU0whJmlv7SHqvm5o74SIhatxsGQWET1GFpQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268214;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RHuSdEGTiAL0rX9oMXGh0hpgKGtvX7t7NgH59mbgpq0=;
+	b=PEtJF5SeDQ0i9w4kK4wLjPGSsMfsJLzM5yPDYIegueNWY0K9AdLMVHqV7Cw2r1WEX+Vz
+	 szx8RHvIAv+xer554S4BddOnINbgOO8lew9rMCMs4xWV6NaUY1bABB7qTImoAUtpSDyca
+	 0nkDHbmZJ5/aFuO0dLQpVe1H6y1E2knuV8W4jiVI9WlgOKm2pEAKIphEfT70sERownCFU
+	 azrwRtaFo7HlhYHA4LwnDMT8nDCwWudUcPufL3ErfSfIGBzRsgHhtVn5naPEYTe0IPWwR
+	 AbTDjgh50mzk2jt5HQSk8g2zuV1zb31amSZ96oD+441dmx2iYQe45pphHJqcXq80FqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QGNK+C6X;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hw5rN35q;
+	arc=none smtp.remote-ip=95.215.58.47
+Received: from mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF260606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF260606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A3E606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A3E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QGNK+C6X
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so270560b3a.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 19:20:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796268042; x=1796872842; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
-        b=QGNK+C6XeakGJSM2IRCrb9DoJ3+WQ+BD/78OL50wBx++cde+Pog4ETuzMrzN8ti0y+
-         xD1GN+aXK1ppQ5sC0hRJ33rDZ3g7iofPU8eKjlTKFpNWEhu7S5lZ1mdhYo9MDLzIlOit
-         4wAK61PvgfLGM8f8zYq6psp2IKUnvzSyEeXE+xhnZqDUbxoVe7uA/4Cu74T0pXv5DbSs
-         3cLX/nHIBsQm4BrES6I1CrmANMAylh547ULlUqxqB/jqoDeRLh1z7p/tnoV17hlgxaqv
-         fG6cXDSyVeEqrYeo2QdUybwJyMTIVBnnmd7KgEvfXJ6+c4m+XYMU1SuoDiKy+v2EqcUU
-         Zf+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796268042; x=1796872842;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SRysOtQ1GcCxSIip6OSH5OwlcazymNbAVcMBxFSUqS0=;
-        b=vT+70zsPFG9n23GSl1GSueDM+CHH79j2Jrp+DRLg0zZtOld5uavPmhki7ClAF5rLR2
-         uNDX/I8msqf01eWMx7KQGD9QKsgxJsKCdWb/LAeu6w03VhbL7b9Wshav8UwzCMOqdZgv
-         UY/TdRieoHzmlXvGKjh+7fA7Abf6n+tX3eNdrLJHeXmdAx76w/MGCzLqIQFooBASaPh+
-         L8B6OXtp2LCT3TSNTdc9ewdWKErXTGoR/KyYiPOBdMLPSrqCQBMN/H/2v+8FhsTYAAoS
-         ZJjBPSEd8EviZQQVMMlzLlXIvK5BFOosgRUFRFaSJB4YO4S2fBsp2yyaX9V5UqehHw81
-         Nk3Q==
-X-Forwarded-Encrypted: i=1; AL+hErE2vFmrc8Xi5mki6/4VUgp8wqahXSccsHFQcULIqaIPN+hWdnPn9K6Kd7SaOOseUKGO/fRECBw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kPq06sdKCNY3gMvrUEQbgaUN1pnk8m88P350j+Opgmi6GS8z7
-	tSY3eD7XHv10QxAOIrzby6TTk7Y8rKMK+Aw9kxnCWyLxgMKbCoacgo6vTOeKowwsCw==
-X-Gm-Gg: AZFdTZfuishh3/MrzWsojHVnyes/resmZSKbav3ZPIiLrBlxabOckrwbRKZLT96Us7u
-	CWpfICTd0VZG7Y/bR00ORztrnstnTJEiergyPoyH+5DzNYz0KavXIWufCV71AepGouiihDLVGL3
-	DgzbD2nNQW8BCaI9vxVPhgKQYAyfy4fO6sPJsf82s/iCBbpG4jKnbj6xddJ9A0f1OgaN8rVUcwJ
-	EjvWTAbkyp41sQPiJtZbNmj1Bn+4Qm++iugtpCbWkeko1dZfWjm+vRZeg073fMEsVc7LS9wDAff
-	158Scyi7egUxEdP8UC+r8WrMQpaNdoKgM8LKh/1fXmiJhzuke9Jobq4mWsMZAPQjQ2XZBYPiS6A
-	hK35w+yMg+kg+K7SB7DkKBUI6LYPEauHYF/8ypXDwdfywYLl/FnHr1Ai2UIxeT3CBxjuwE0MPWu
-	hgmVxcJVHyY5HMmqiOzAJJlfUzmtHQglsyW42kYzIakyr3IKH6ztRNHnEbEdRRNITl6faoWV9pg
-	cE4qHJu29rcvCIlgkyoHEE4sdHMzE3GyjJF4VSZgYHBBiKQX7nYCDR038gPg4WQ2OHvOvetF83I
-	si8L94PKf2uyAdBMvGtYil+NJxRsqRLAu3qD33nRT0bfX2iGwzMSO1p4PpocYnRRw9P7sx6i+jR
-	upJh5yzU31i9tPbq+SJZunXyfccbZ0t028bYp3Tys
-X-Received: by 2002:a05:6a00:a209:b0:88b:8701:b869 with SMTP id d2e1a72fcca58-8dccbc1dc9emr507987b3a.24.1796268042158;
-        Wed, 02 Dec 2026 19:20:42 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b278f0sm22915229b3a.51.2026.12.02.19.20.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 19:20:41 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	richardcochran@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	s-vadapalli@ti.com,
-	rogerq@kernel.org,
-	bigeasy@linutronix.de,
-	martin.kaistra@linutronix.de,
-	vadim.fedorenko@linux.dev,
-	r-sharma3@ti.com,
-	robertcnelson@gmail.com,
-	horms@kernel.org,
-	nm@ti.com,
-	vigneshr@ti.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v3 3/3] net: ethernet: ti: am65-cpts: implement PTP_SYS_OFFSET_PRECISE
-Date: Thu,  3 Dec 2026 10:20:34 +0700
-Message-ID: <20261203032034.3938726-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179626594629.3146.11520970966751095781@kernel.org>
-References: <023fbf9c6866eb976bb77673aca2704b5c6121e7.1796179313.git.jjc@jclark.com> <179626594629.3146.11520970966751095781@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hw5rN35q
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8ci7PmxvTxeiWUWN32xqoBItcU5Ke/5bMx2gayBM288=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796268210; v=1; x=1796873010;
+ b=hw5rN35qaB+bqTc/QB7/xKYfympwpL/9oiIPqlcq1OxEANCMOvLtsGuBLtveetRKGdmW8P8g
+ Bu2j0lKhOKXaQu5ZDokvSlHBSztVpXa0AI/xn053w6Bb78dg4zzFRI/2TSLJKhmfPCzoi9bKVXj
+ datlE+NOAKx6jYAKkWljZhQo=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 95673dcce7b3f8b3;
+	Thu, 03 Dec 2026 03:23:30 +0000
+X-Mizu-Trace-ID: 95673dcce7b3f8b3
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 11:23:18 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: ramses@well-founded.dev
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jiri Bohac <jbohac@suse.cz>, Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Shuah Khan <shuah@kernel.org>
+Subject: Re: [PATCH net-next 2/2] selftests: bonding: test that the ARP
+ monitor keeps UP slaves when it starts
+Message-ID: <axDgWrEy4NTneD4l@fedora>
+References: <20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev>
+ <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,27 +72,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
 
-> [Severity: Medium]
-> What happens here when the arch timer clocksource is reading the virtual
-> counter with a non-zero CNTVOFF?
-[ ... ]
-> The commit message states the assumption:
->
->   The driver reads the GTC through the clocksource, which assumes that
->   the clocksource counter value equals the GTC count, that is a CNTVOFF
->   of 0.
->
-> The code does not enforce it, though. Could getcrosststamp be withheld
-> when !is_hyp_mode_available(), or the setup otherwise detected, so that
-> an unsupported configuration gets -EOPNOTSUPP instead of wrong values?
+Hi Ramses,
+On Tue, Dec 01, 2026 at 12:20:30PM +0200, Ramses de Norre via B4 Relay wrote:
+> From: Ramses de Norre <ramses@well-founded.dev>
+> 
+> Add a test for the two ways the ARP monitor can start after the slaves
+> were enslaved: bringing the bond up after enslaving into it while it is
+> down, and setting arp_interval on a running bond that uses miimon. In
+> both cases the test waits longer than the arp_missed_max window before
+> the monitor starts, and checks that the primary stays active and that no
+> slave gets a link failure.
+> 
+> Without the previous patch, both cases fail: the first monitor run takes
+> both slaves down and the bond comes back on eth1, where it stays with
+> primary_reselect=failure.
+> 
+> Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+> ---
+>  .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+>  .../drivers/net/bonding/bond_arp_monitor_start.sh  | 154 +++++++++++++++++++++
+>  2 files changed, 155 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
+> index 46d9fede59185..12276c942506e 100644
+> --- a/tools/testing/selftests/drivers/net/bonding/Makefile
+> +++ b/tools/testing/selftests/drivers/net/bonding/Makefile
+> @@ -6,6 +6,7 @@ TEST_PROGS := \
+>  	bond-break-lacpdu-tx.sh \
+>  	bond-eth-type-change.sh \
+>  	bond-lladdr-target.sh \
+> +	bond_arp_monitor_start.sh \
+>  	bond_ipsec_offload.sh \
+>  	bond_lacp_independent_control.sh \
+>  	bond_lacp_prio.sh \
+> diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> new file mode 100755
+> index 0000000000000..a718292172244
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> @@ -0,0 +1,154 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Check that the ARP monitor does not take UP slaves down when it starts
+> +# after the slaves were enslaved. That happens when the slaves are enslaved
+> +# while the bond is down, or when arp_interval is set on a running bond
+> +# that used miimon. The monitor must give the slaves a full arp_missed_max
+> +# window from when it starts, not from when they were enslaved.
+> +#
+> +#  +------------------------+
+> +#  |  bond0 192.0.2.1/24    |  h_ns
+> +#  |  eth0          eth1    |
+> +#  +---+-------------+------+
+> +#      |             |
+> +#  +---+-------------+------+
+> +#  |  sw0           sw1     |  sw_ns
+> +#  |  br0 192.0.2.254/24    |
+> +#  +------------------------+
+> +
+> +# shellcheck disable=SC2034,SC2329
+> +ALL_TESTS="
+> +	arp_monitor_start_on_open
+> +	arp_monitor_start_on_interval_set
+> +"
+> +REQUIRE_MZ=no
+> +NUM_NETIFS=0
+> +lib_dir=$(dirname "$0")
+> +# shellcheck disable=SC1091
+> +source "$lib_dir"/../../../net/forwarding/lib.sh
+> +
+> +require_command jq
+> +
 
-is_hyp_mode_available() can't be used from a module. The other drivers
-that cross-timestamp a hardware capture of the Arm counter
-(dwmac-socfpga, and mlx5 and idpf on arm64) make the same assumption
-without checking it. A check would belong in common code rather than in
-each driver, so I would rather leave the assumption stated in the commit
-message.
+[...]
 
-James
+> +
+> +trap cleanup EXIT
+> +
+> +setup_prepare
+> +setup_wait
+
+Since we don't need the NUM_NETIFS, there is no need to call setup_wait.
+With that, we can include net/lib.sh directly, and remove the
+REQUIRE_MZ/NUM_NETIFS setting.
+
+Thanks
+Hangbin
+
+> +
+> +tests_run
+> +
+> +exit "$EXIT_STATUS"
+> 
+> -- 
+> 2.56.1
+> 
+> 
