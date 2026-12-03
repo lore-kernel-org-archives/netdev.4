@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310086;
-	b=Txy4BHQ/6EcIVyX6Fvr9oYoFUDDCZs0Q5buYApz0vnVRx5zOQTitADh29XlQfmLWRHxE
-	 m6h7XwXj9ZdFu5w8Se322GFBcjjgJ7GlmcX/OSj8VYWLnewtsyjHJt0wCyC+UxK6Me/Yi
-	 HBNcbA3CoUJkXv5UgwE3COSXVXM835DOHrrcuAjntvFY+fTIuxiB11cEGaaEdaHVplggR
-	 Pnonfp55E7l5QOq1kWd1n9wNRFfTI4CtU4DGVz7P8vBifdjw80HFDdYICTpaIr8bw6I/s
-	 u91f101hxAfBgYl5VB/belJda7e0FZ+DgXHNF/CxJSmc+smqvgfU2a9R+n4Yc+J+nrg==
+	t=1796310153;
+	b=OBfKA0J4wbFxOP1sqV48YgSiWJRzRLa2hOgx8YwhWOb8qrWlDEblEGxjQcxTFoWk+mL8
+	 WoC0hZXCbECI4D7uoW5omanOV0NBn+tNDYo4eR+gtZbhZxy9Vgco8miQyvxTgUmZNpDdo
+	 id59pmVUcXRIq0qTbMYwvG/mS/FLwE5BtQrnk4dpQQPfVtZVkaMUXJibRLQzOovezcVOe
+	 l/ESgse0pit0ByawTxDElhjONPMXmyrSzPOGECaLlsodnOQqCcjgAV/IQIn4aiuVQilPU
+	 3vmOB7xRIKKNu0cQnUuHr9AJNZf3ez94qmU2EvNWBVU42da6vIkeIw8e73oUSncczOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310153;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=T8QG7tm8vW222A65PmGFA8JUzQDRWT8MKE7FozTwyvI=;
-	b=UU3rEBT/NzfQVzlhCfkTbxkAq6PT/1uBD/pH/+XiuGuxLT+dbPP38bwIGg3iKgwqxXiC
-	 hR1d5YajAc2tG1gGVzva3VSK0fNGcYfAbBrNMnAKpuzRphDPynEe7IZSxtKOJfIKpxXWy
-	 wKBi6kq+4JqQO3jSck07XcFKYCto2NPWQhXCLb4UQ2QZH+U/y6+S1q1uPpAww5iBNfD5C
-	 VybTLC+8905+K86f4ltpOlXm37wTh/JPepVVFlpSGgvtTutbdOeukEizrwGXBvue9Rngu
-	 x+vcnXRsEiFN1Mx/RAfldh8UeihKcQut0h1OFaEaVkqyiwZKGdUGsrJ3YcrvphrZCGA==
+	bh=ahkvBuSObCrPzJqDGpc9LIveICW28dufuhf4Fq01vKo=;
+	b=o4pVTQgPCutc8KNAA8faZlYhNnPSBUfyhfSfCBR321n0QJjJviL3m1mT2PeBP3W0SdTJ
+	 Cuv4dMXXUCUHj06+spQYAvAoAvRAj7y7KCMxy9vQdLkdTLgqNtkLvPlM9B5qiAkI2MSRs
+	 cR1RJ+gkka+wMU8YuXkeNtv3+TxqzAFvPai02X0MXhmMTresqQWKgTwnyBzdVZLx23D45
+	 x0vvIP4gCA4ikLysgneNB1m52WVYV9ix6QqCgsSP88qwt6fEkB6hrOektcizG+OmfGQEG
+	 gQqzQ7xQMFxsyGJQZYyj7mWtdZDzdw/LcSEo2u5tWM889rgSE+zxRbWzEGdZHLfniVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XIGYMy9W;
-	arc=none smtp.remote-ip=91.218.175.244
-Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ArLtnYqR;
+	arc=none smtp.remote-ip=95.215.58.43
+Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13982606A681
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13982606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7DC606A690
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7DC606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XIGYMy9W
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ArLtnYqR
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qN0UP3JSXiTggxHt9vQzkC+Pr01SuIbbRfzUHP6FY8o=;
+DKIM-Signature: a=rsa-sha256; bh=T6/oxiQU1IuLM9EW5X0Sv8qcb1Ys/0XOSNuqJK/tMT4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796310084; v=1; x=1796914884;
- b=XIGYMy9WcyuYKvNoI2yINc2NR/OQZsYmNifRZ0scJB2eKOu+OmVNDMCs6obF1hgK61+4BaEb
- Dxd2qUno36RzDZisjHW9pwS+m3ue8LIiK3A/fSVO5cnQjbsSVWh0igKUHpaEkUTZkDYW+e+EJr9
- hw3JN3UKrCR8E/Az0iYj2uuE=
+ t=1796310149; v=1; x=1796914949;
+ b=ArLtnYqRAbhM2KFjWsOubzqjQ7c6ttatY/hr+DyC3TGWMUkgNG12HxlrBoFqd49KZEzeM4g5
+ l0il6Qm37B4domC2K9+pLkKZlCi70FZ4qrkSV+t5/LjvWcYj1D13HCwEQxhb7RCPpqc3TE7LlP8
+ yuQSzulO1mB8JE8JO4AsINis=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fcec87ee07399798;
-	Thu, 03 Dec 2026 15:01:23 +0000
-X-Mizu-Trace-ID: fcec87ee07399798
+Received: by smtp.migadu.com with ESMTPS id 032807d8229c6890;
+	Thu, 03 Dec 2026 15:02:29 +0000
+X-Mizu-Trace-ID: 032807d8229c6890
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 15:01:03 +0000
+Date: Thu, 3 Dec 2026 15:02:02 +0000
 From: Hao Li <hao.li@linux.dev>
 To: "Harry Yoo (Meta)" <harry@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>, 
@@ -71,12 +71,12 @@ Cc: Vlastimil Babka <vbabka@kernel.org>,
 	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
 	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
 	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 11/14] smack: specify SLAB_MAY_ACCOUNT
- for smack_rule cache
-Message-ID: <axGEHmj68V7T2p39@fedora>
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, linux-um@lists.infradead.org
+Subject: Re: [PATCH slab/for-next v2 12/14] hostfs: specify SLAB_MAY_ACCOUNT
+ for inode cache
+Message-ID: <axGEU_WtFGtDDxNs@fedora>
 References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-11-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-12-7c680f02a734@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,28 +88,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-11-7c680f02a734@kernel.org>
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-12-7c680f02a734@kernel.org>
 
-On Wed, Nov 25, 2026 at 09:37:12PM +0000, Harry Yoo (Meta) wrote:
-> smk_copy_rules() allocates rules with the gfp passed from
-> security_prepare_creds(), which is GFP_KERNEL_ACCOUNT. Specify
+On Wed, Nov 25, 2026 at 09:37:13PM +0000, Harry Yoo (Meta) wrote:
+> hostfs inodes are allocated with GFP_KERNEL_ACCOUNT. Specify
 > SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
 > __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
 > 
-> Path: fork() -> copy_creds() -> prepare_creds()
->   -> security_prepare_creds(GFP_KERNEL_ACCOUNT) -> smack_cred_prepare()
->   -> smk_copy_rules() -> kmem_cache_zalloc(smack_rule_cache)
+> Path: lookup -> hostfs_iget() -> hostfs_alloc_inode()
+>   -> alloc_inode_sb(sb, hostfs_inode_cache, GFP_KERNEL_ACCOUNT)
 > 
-> Cc: Casey Schaufler <casey@schaufler-ca.com>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Cc: linux-security-module@vger.kernel.org
-> Reviewed-by: Casey Schaufler <casey@schaufler-ca.com>
+> Cc: Richard Weinberger <richard@nod.at>
+> Cc: Anton Ivanov <anton.ivanov@cambridgegreys.com>
+> Cc: Johannes Berg <johannes@sipsolutions.net>
+> Cc: linux-um@lists.infradead.org
 > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  security/smack/smack_lsm.c | 2 +-
+>  fs/hostfs/hostfs_kern.c | 2 +-
 >  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
 
 Looks good to me.
 Reviewed-by: Hao Li <hao.li@linux.dev>
