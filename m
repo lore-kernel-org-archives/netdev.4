@@ -1,143 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325114;
-	b=aVEEHRtOpamtVmyO5Yktze7VBUgWRoXnSq5UgfbQzUgtbnjydo6fXlRx1BZ+OVlrkk/z
-	 rXclWITguLvG5ZCMonWsKMqwSzBvQ9q8VJt6m7QJPUSzGHq5O2K/DBDLY7VOrxNWRv9Uo
-	 WiRz/veA9V2dEn8sKMkSA8ueQPcwHC7ygoSUOtAg2CqdTQV0Lc1Rvic/ZTmWMkvtdnCy7
-	 SSUcSSrI3GZHCgO4RSmdrUEAZD43D38b7OFwmwjgLYxD18ok4YK8uK11XIy4dcjKE6+CU
-	 f8p4VVYHiwTSi5EfIO+J2Fp5qkRYe81hYVKY1S/yKoTqahRUhbQNMzeKe8pVUC+3mgQ==
+	t=1796325433;
+	b=sSZwpxZCUhmKroruF02qaNLBVZYjBuq6keuZ6gND0zN34BDeh5ku7AnskVLM3OorqiUO
+	 pEZCdYomtbsnua8gN8l+ogv3MbjAIW1F0qfyyKZ7HOPkX3Pp41RC41Ra/nUgdOPUaR3GE
+	 9WSNIDjLlNCfuTX5iWz4rmuE7u869+sPS4x1YnAqEisBPg5SxAzSUn5IzANvkS0q9oByt
+	 SGCiWSO7SU5hQ8FNXVbWwE18RNsGNCth6WQowKRl2wbeNGwwJMamQUYGrwVFzqB2Fw0Qi
+	 PfZhVushpWmAEAnOJky3bpBbkyvTAT1wvwQ0qIBzDKMcSk9PlL1qmKSVYTDQC39SGig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-	b=F8PaiwjUnX7RaD/8BzDAfkt8emK57XF5o6eLVgqyMBiTjpL+yb5qvC/Kv4d8/gi6phHC
-	 +ESVYUgkaQUkYzNByZb60DojojFP+eLhpZrNV8SxNPKWhPx6SPWpSK823VYzCLPX7Xy3l
-	 P90cb6zYj0tGxf9EkYUqs24bK6azFDmLXAMcwlSe+caavTyVntwc+6ci8HKPDp36ogehP
-	 h+c2ZDKa4xrGqNk4d4RarViUosI7ZmHCHq599wpa1WnS7rr263ajrqi19IfDnXT4DQ8sd
-	 hUl3IomCOs/SgyeaOaoMq242ZVWZR0G3QzErINo5DaCMdyK2biTkX2duiwnJcxOXSbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325433;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cdFbYnHDliSNOoAFxsXNh4ECSXul+judjab17U7zyPg=;
+	b=zs4EnXGEpzGJXpegl7IbVdJ+esC0+99rU1cBcWfHpFMBLIEZfp9E4j17/gvE/R4qGuEI
+	 KeJjKDUznn/ME/DNNwyMrjkAXwuVzu67Pd9vkQNYJTu6ZbhRAITEz2QG/8VZqUt2rGvXC
+	 Od0tRaR9i14lSZH5RH8Wt7MQwkPL6es+uwoddGSkqmJrAgBPZEmBwVDc8rSyXtzO3m/JG
+	 7ukd7RoLnBi+7mbWykiFgiXX/+gU8n62F4A28hNQItwkVwnQh5bjH2iS2AnvctnC9VC2R
+	 u0iqMzp30nShJDMGNwfuKMX00vhEv7S83f5pqYZDFCmEMAE6nPG3dLNR0iD8n1VnW/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=OJHQi1v9;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vup5U3r8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC6860A261D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 19:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC6860A261D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AA6606A322;
+	Thu,  3 Dec 2026 19:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=OJHQi1v9
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so17598a91.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 11:11:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796325113; x=1796929913; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-        b=OJHQi1v97yujZTcwcQ/6C7KQWQJFyb616QGWH9S8KlTseqv3h/2WM8VkiluXszzrWY
-         g83w2uPfCouuiqEY7TDo22ER/z/RxpHg7SZhu2teQcGt288dO0Ar8fvs+iutYz0HYFu6
-         V0QNvOdeZ7VrNLlpMtu1LeaimQONuzyMoisyo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796325113; x=1796929913;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZD07EgU87As+7tVLAb9lW3MtuxDT2jefkJ3sVMb7YLM=;
-        b=0SF87yBjwj6spL/Ixt7xjhJ/wSDRp3jLs1I048diV48cHxBWYbOQeT2HphYLCKVwlk
-         4315Utd5u6V6MX5VBONA6o3kbyhiGN48vk35c5bHZAGt5SNN5RS12etNBFC9swmQlDiZ
-         QCtqw9K8H5D5tQzOtJizH2uVBIcjc91bZ92i19iQieUHi9/utAM43y12GOJkMmcz8Psi
-         XXe17kk6EstDDCEndX8sLqoOv5ErAWh5IyKz1XcDgdAo7g22gDXoaoZXOl0jLY7ZR/KG
-         n3C3pD7XX18ZTVNuqL9QkLVWlCdSbhcWBbzfyjEUptM7WIzjvYdpzr7NbtKMDbJ8Kn3E
-         bXDA==
-X-Forwarded-Encrypted: i=1; AL+hErHPI4Q+0K0cpOuYIIyzpAvHoiQ0o4UzhnhdVETlvZHx3Jtacn+L6GtR9MfJGMzWnzqK2xTaqKg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qAPfrcs2EWb74bq5ZVDdC0Uwtlgus1+7ITi+Kglvj3pLuXYzR
-	VUXfJI4zq+kHw4nI7vk5t/yCaVFoIgtN+zASXBYH4WRCQCAO23BhFlFHRg2xrCV9pw==
-X-Gm-Gg: AZFdTZd1fhQd8IBL7nvD6s4PwR7WHqO1FxqGMwHHjnJ5V/ImA1MoCh8yM9adX15eGxT
-	HhKOFVSuBvyRKU/XlrPcvAB9Qa8QlKQ4DWXZTIqJ1gfJ7gxA6TPmVfLScW1f1ggWnTmRX04L+/J
-	+bj/LNRr/Cj2bDI/DmRTg/+F8CN0+1cDJSnR98JJ6KbdyeeEr4OaPNm04grJHfYRUh0kzPXznvq
-	J5G6zDdaWSPQ7HMPiDAbJ0yFdCWak6EIY9M38pwRp+IdDzPuKnkyIVf7lPklANDKKpybMyZ9hrr
-	Sh3fOO3d3KnNQJjOAPlxeaLxbY1t6y5Pm1XsMpSI4wo2mRMuIpQ2jfGmxecFISn+zcjNwJkZj7P
-	caacD6LqMowH1UNAKLipFLj2Vx4j/gMxYkVoCj8YlELA71KBz1K4c+s4kb1WCp07hsRexf88UQ9
-	LkUExuCEtaGjLZYuVdzVUYI3is4Jk7PfT1LvlV8fGTco6KgkXLlWsEF/sXKH+4lpPXV03dgGEBs
-	Pc5LIkrGowuUybZkqA/AJk2VICzJIxyWynDhURvnWMvhMAoVhslsSRNsiMY/jbTit6UVGpsZlxN
-	trSe1QkYWGSq1WlFsj6U8gJGnRdcy4AxxIfV+2Me8v7V87hOJIfmet2yWD67LFQ9dvieuQ==
-X-Received: by 2002:a17:90b:1b02:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b5ce2acb97mr3990474a91.5.1796325112897;
-        Thu, 03 Dec 2026 11:11:52 -0800 (PST)
-Received: from localhost (221.247.125.34.bc.googleusercontent.com. [34.125.247.221])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5ddc732b1sm92256a91.16.2026.12.03.11.11.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:11:52 -0800 (PST)
-From: Jeff Xu <jeffxu@chromium.org>
-To: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-Cc: Jeff Xu <jeffxu@chromium.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Marco Elver <elver@google.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Ian Rickards <ian.rickards@arm.com>,
-	Jann Horn <jannh@google.com>,
-	Jeff Vander Stoep <jeffv@google.com>,
-	Jeff Xu <jeffxu@google.com>,
-	Kees Cook <kees@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Collingbourne <peter@pcc.me.uk>,
-	=?UTF-8?q?Pierre-Cl=C3=A9ment=20Tosi?= <ptosi@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Tomasz Figa <tfiga@chromium.org>,
-	Will Deacon <will@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Allison Henderson <achender@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-mm@kvack.org,
-	kasan-dev@googlegroups.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	kexec@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-Date: Thu,  3 Dec 2026 11:11:48 -0800
-Message-ID: <20261203191148.331955-1-jeffxu@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com>
-References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org> <7ed1f755-5759-4b5b-ae00-a814f16b7903@kernel.org> <20261124195455.164425-1-jeffxu@chromium.org> <CAPAsAGwQ7n1jDjtpfwNsphmBGs349XuQKbu+WQ2V4VUcM7ae5A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vup5U3r8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE781F000C2;
+	Thu,  3 Dec 2026 19:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796325432;
+	bh=cdFbYnHDliSNOoAFxsXNh4ECSXul+judjab17U7zyPg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Vup5U3r8fSBSJXeIDD+O67bIQKwkTMtG3boBTD9hEMPEc+h3GxZ/LaXnKiPtXzO6D
+	 Q/Y7dAJSsmOt9lG2vzRwpaUhrR/4BoBS4t0GO0uwQHjOKQoVvrIPkczq6biHIS2mVq
+	 fnvJh2vkji1RtwdXB4UiD9acWknMvsT6zN691CwEdQZZkCZYsMNDYbf9j4V2/7h/Tp
+	 sQ3b7N7r0TZB/x2/5wO8ML+kJw/J95jzAyq+MdcUQ7OeF6BhVmrsX9/YcA8eMy8Ww/
+	 FSlA9aCay4Ozbvw2dGhU9tTLaXCqNOew0qSXs7u75XuNIas+atX5iS/HiPaa3vv7ae
+	 5TNGvq82Q8D2A==
+Subject:
+ Re: [PATCH net v7 1/4] bnxt_en: return the RING_FREE status to callers
+From: netdev-bot+sashiko@kernel.org
+To: joe@dama.to
+Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
+ pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ prashant@broadcom.com, selvin.xavier@broadcom.com,
+ kalesh-anakkur.purayil@broadcom.com, edumazet@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 19:17:11 +0000
+Message-ID: <179632543122.3146.2991834310660738786@kernel.org>
+In-Reply-To: <20261202185628.847699-2-joe@dama.to>
+References: <20261202185628.847699-2-joe@dama.to>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -147,40 +66,132 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 12:55:53PM -0600, Andrey Ryabinin wrote:
-> Jeff Xu <jeffxu@chromium.org> writes:
->
-> > /*
-> >  * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
-> >  * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
-> >  * free. These pages are meant for userspace data (e.g. anonymous and page
-> >  * cache pages, DMA-BUF, GPU/DRM buffers) rather than kernel data structures,
-> >  * and tagging every granule on allocation and free is expensive.
->
-> I think the comment should say that pages which user space
-> can map with PROT_MTE must not have a KASAN tag, and that __GFP_SKIP_KASAN
-> is what guarantees it for these allocations.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Makes sense. How does this updated comment look for v3?
+Low priority / nit picks for your consideration:
 
-/*
- * GFP_HIGHUSER (and GFP_HIGHUSER_MOVABLE derived from it) sets
- * __GFP_SKIP_KASAN to skip HW_TAGS tagging on allocation and poisoning on
- * free. Pages that userspace can map with PROT_MTE (such as anonymous,
- * shmem, and HugeTLB pages) must not carry an in-kernel KASAN tag,
- * otherwise userspace tags will mismatch page->flags and cause KASAN false
- * positives; __GFP_SKIP_KASAN guarantees the match-all tag (0xff) for these
- * allocations. Skipping tagging also avoids expensive per-granule MTE
- * tagging on large userspace buffers (e.g. DMA-BUF and GPU/DRM buffers).
- *
- * Security impact: under CONFIG_KASAN_HW_TAGS, kernel accesses to these
- * pages via page_address() or kmap_local_page() use the match-all tag
- * (0xff) and lose HW_TAGS out-of-bounds and use-after-free detection.
- * Callers that store kernel data structures in these pages should not use
- * GFP_HIGHUSER. Generic and SW_TAGS KASAN are unaffected.
- */
+- [Low] The commit message says that from hwrm_ring_free_send_msg() and
+  the TX/RX/AGG ring-free helpers…
 
-Thanks,
-Jeff
+Pre-existing issues:
+- [Low] bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+  bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id (and for RX also…
+
+--
+
+bnxt_en: return the RING_FREE status to callers
+
+This commit changes hwrm_ring_free_send_msg() to return the errno from
+hwrm_req_init() or hwrm_req_send() instead of always returning -EIO. It
+also makes bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+bnxt_hwrm_rx_agg_ring_free() return that value. No caller acts on it yet.
+
+> Return the errno instead. -EBUSY means the request was sent but no
+> response arrived: the wait timed out or was abandoned.
+
+[Severity: Low]
+Is this always true? __hwrm_send() starts with rc set to -EBUSY. It
+returns that value from the BNXT_NO_FW_ACCESS() early exit, before
+anything is written to BAR0:
+
+drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
+    ...
+	int rc = -EBUSY;
+    ...
+	if (BNXT_NO_FW_ACCESS(bp) &&
+	    (req_type != HWRM_FUNC_RESET && req_type != HWRM_VER_GET)) {
+		...
+		goto exit;
+	}
+    ...
+}
+
+hwrm_ring_free_send_msg() runs its own BNXT_NO_FW_ACCESS() check first.
+The two checks are not atomic, though. BNXT_STATE_FW_FATAL_COND could be
+set, or pci_channel_offline() could become true, between them. In that
+case the helper returns -EBUSY for a RING_FREE that was never sent.
+
+The opposite case also exists. After the doorbell has been rung, a device
+that is no longer enabled makes __hwrm_send() return -ENODEV, not -EBUSY:
+
+	writel(1, bp->bar0 + doorbell_offset);
+    ...
+	if (!pci_is_enabled(bp->pdev)) {
+		rc = -ENODEV;
+		goto exit;
+	}
+
+The kernel-doc for hwrm_req_send() also gives EBUSY a wider meaning:
+
+ *	EBUSY: The firmware is in a fatal state or the request timed out
+
+Neither case seems to cause a functional problem in the series. A
+RING_FREE that was never sent leaves the ring owned by firmware, so later
+treating -EBUSY as stuck is still correct. -ENODEV only happens after
+pci_disable_device() has already cleared bus mastering.
+
+Could the commit message be reworded so it matches what -EBUSY can
+actually mean here?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 85ce4b2e297ec..c3777e85a6d98 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> @@ -7674,55 +7674,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
+
+[ ... ]
+
+> -static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> -				   struct bnxt_tx_ring_info *txr,
+> -				   bool close_path)
+> +static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> +				  struct bnxt_tx_ring_info *txr,
+> +				  bool close_path)
+>  {
+>  	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
+>  	u32 cmpl_ring_id;
+> +	int rc;
+>  
+>  	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+> -		return;
+> +		return 0;
+>  
+>  	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
+>  		       INVALID_HW_RING_ID;
+> -	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> -				cmpl_ring_id);
+> +	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> +				     cmpl_ring_id);
+>  	ring->fw_ring_id = INVALID_HW_RING_ID;
+> +	return rc;
+>  }
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the ring ID is cleared
+here even when hwrm_ring_free_send_msg() fails. The same happens in
+bnxt_hwrm_rx_ring_free() and bnxt_hwrm_rx_agg_ring_free(). Those two also
+clear bp->grp_info[grp_idx].rx_fw_ring_id and agg_fw_ring_id. Does this
+drop the driver's only handle to a ring the firmware may still own?
+
+After an unanswered (-EBUSY) RING_FREE, the main risk is DMA into memory
+that has already been freed. Later patches in the series seem to cover
+that:
+
+  "bnxt_en: stop DMA before releasing rings the firmware did not free"
+  makes __bnxt_close_nic() call bnxt_stop_dma() before bnxt_free_skbs()
+  and bnxt_free_mem().
+
+  "bnxt_en: refuse to open a device with stopped DMA" then requires the
+  driver to be rebound.
+
+That leaves a RING_FREE the firmware rejects, for example with -EAGAIN.
+It is not counted as stuck, and the ring ID is still thrown away. Is it
+known whether firmware can keep a rejected ring DMA-active?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202185628.847699-1-joe%40dama.to
