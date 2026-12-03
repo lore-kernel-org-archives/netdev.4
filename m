@@ -1,77 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256152;
-	b=Ol6ZmjyvJR4DX/FksrubGDoZ5WUfB/CV796WZTA3qXuAZI1knISuJkvhN/YAYY69vipJ
-	 CHx+hZDzILyUPM2c565jBogmqaetYU16pR7SVmxQ7g91VxRlmKypI+TnAP46SQMtTmnuh
-	 RE6W+qqgy8yET2kBngpFRCHVLzGzJSdvhFFK81aYnmLubQRzsFDi7CF6yLUBjzxLmr2YD
-	 ONznYg54araYXYZKZXWNie4r2QvEBFbEAkOmO+r9laJO5bqC5P12EbJZz/FK7ZTm/B+si
-	 AYIJ6eZhPNzzN7RwwYBOYJZxlgPX/UpLa1AUBcMeSGpXj2BnISUjDCBXN/H9Qc24jvA==
+	t=1796256153;
+	b=Yq6TsSXYYtEvy7yn71ymvHjWZIu1dHaWMufMOPEoZYHNo/w/hbxFFxEd+URX7DAzRRKW
+	 hMhfhgc+T6vIpHeLJzE4giYLGffC9jSaYxJ+LLwTzNa1G9dluHkZ4++n3u07F4McHAhHv
+	 29Kzmc1CshAUamyQ1Gl44BWYdgiLRUt9qUSEP89Fc1E05jlFjlsDhPac3ib223xvXjteQ
+	 Tfw6ZewCpVTmY2kIh4KdCeYPHPGEFLUx5v5AUt7c8W5/H1Az09RPA+XxeOst92UWkz++Q
+	 UAU0cxwM4Fgfptg8jyE9EtiMNf/ewabGKvQHvicCZAbVcMM0WK0swzlDnsR7oAIxb7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256153;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SC7XiwztWJ0NtMdNCl8fbd0Ecq0IeyeWCbxTmkPLe/M=;
-	b=1VGfHOO4aeTrRSfJCrj0B23SMlzVxJ+sruLSFxPO+MUmW/Dlj/y2fOHjXhW1XTIgntwj
-	 /TyzW6yM7m84T9ibL/M3Sg1QV4rJHSmj6xioDRloOuoC/1ftWBHm1Ctx+nnyjk0ght/q8
-	 Jm0/aRlOv8z0I1Gs7CSufDvbcUSNpisBCWyxj08TwrEPPYFUYV0BiqzfKHET1VeoYSf1p
-	 uW0M2B8CczSP6QFG3z3uuYJsaQxt+TFEor5Wj0OXhb4Xk65Sw2gF0dHXM086kdNQ4CJaD
-	 XvQIOGcgNFwpMYA6LAuAe4gU/gJ9DyqC/1Wc/gGYFsOW8v+umRQEYTuVwNwjoJwfQHw==
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=j6q6RlAiCt3bkuROU2Bnwm3BAXMPH75JeT2pX4vMg2E=;
+	b=EK2AQidfWgdSNbqNr9RcVfjPES37hbinYI93/HIv87FweswmO2hGLjVi9+xc5jg/lfgR
+	 Kvf4Zx0CWZrHlYbDjc//XviaPBm1tITal7yzuoJkKvHzUPDA5SrgyjkWpmgXYFJvZ7uyR
+	 G0rAdzKxA1U9/LYzo79kR0raFopvVoFbZMxCXB+fC2eqckgb2feR6EBuC3iAm8h6BJc+H
+	 mvJwjFCLFsUrTHibxQdA3ZEMwWWmDg2XLdrIt4QrhFAyAz76KE63EEh/rCiCVv2Ky7ApI
+	 sTa895U8j5J/0WlzFurl+pJae8w65z1J1E6gTfl5cDUNuTC0OTEy9/Br5IsHc1seZrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eHg8ov75;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="B04oh/+I";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647D3606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0D3606A33A;
 	Thu,  3 Dec 2026 00:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647D3606A332
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0D3606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eHg8ov75
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LGiZe2795256;
-	Thu, 3 Dec 2026 00:02:21 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B04oh/+I
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LH1H9125096;
+	Thu, 3 Dec 2026 00:02:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=SC7XiwztWJ0NtMdNCl8fbd0Ecq0IeyeWCbx
-	TmkPLe/M=; b=eHg8ov75LLwCjB154L4J+TT3DWx71efghZrnpNze6L9pvm0cmzO
-	BCc3IoqABmfT0vrdLcaUCrQirFdUqW8YXkzDs8Uw1nZ7ZuGHP19De9WN4f3KM+RK
-	i5Kuq7egVlk2aXwg638U6kYTFz1wwJOqwOlsU5gfs62Zzpm3kw4Om7UbiC+aYESv
-	CjttwDRYNAm8uk88mIu8HqwRgJrawxRAgAeoQpK3GGCGN7wAXD6L5nC9RTc7IJfZ
-	EGqIWNTG5pVRiCAv/mhty5G+o5CO8Z1SCilI34B0JbZHWcV8hE9FYOr353Uqoc2g
-	UCwBCTYY2LvH3SlN7blNaIzqRKUymS1/AMw==
-Received: from nalasppmta02.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jajuq2t8q-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=j6q6RlAiCt3
+	bkuROU2Bnwm3BAXMPH75JeT2pX4vMg2E=; b=B04oh/+I+g06XxnjmB+XG4Mf6Kh
+	XZdWU8bFUJQFHNKK8UfUTAsr5fWnwOBqV7FKjMurG7sTpbQy6oVqONXFpov2qAOM
+	u5Izert4sxGTADYXJleK4GH3BU1imt5rU6gIf/oWs+9b6HqhYnRSDVdllR9C1d3I
+	aw2DU9M+/2AXxVWMnqy4P1U2Bc8FCeXO075vbSIUhMGB5p/7rTKHdxyoCDDjcA20
+	uZ3SswdZSQ+YlcwghDgpjCG6u993tQ1uGp/Cy7JjBAyXiydAwmiIQoE8nqVIOG9+
+	vDliW7flqWooHXSw3XP0LHLk1ihuWj2AbeXeHDoGHXjjVZNfVHtQY9FAEGg==
+Received: from nalasppmta05.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jam9ejcf7-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 00:02:21 +0000 (GMT)
-Received: from pps.filterd (nalasppmta02.qualcomm.com [127.0.0.1])
-	by NALASPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B301wQ71993903;
-	Thu, 3 Dec 2026 00:02:20 GMT
+	Thu, 03 Dec 2026 00:02:24 +0000 (GMT)
+Received: from pps.filterd (nalasppmta05.qualcomm.com [127.0.0.1])
+	by NALASPPMTA05.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3021kE1873815;
+	Thu, 3 Dec 2026 00:02:23 GMT
 Received: from hu-devc-lv-u22-c.qualcomm.com (hu-subashab-lv.qualcomm.com [10.81.24.15])
-	by NALASPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B302KLt1994810
+	by NALASPPMTA05.qualcomm.com (PPS) with ESMTPS id 6B302NS91874216
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 00:02:20 +0000 (GMT)
+	Thu, 03 Dec 2026 00:02:23 +0000 (GMT)
 Received: by hu-devc-lv-u22-c.qualcomm.com (Postfix, from userid 212624)
-	id 52A28AD9; Wed,  2 Dec 2026 16:02:20 -0800 (PST)
+	id 252F8AD9; Wed,  2 Dec 2026 16:02:23 -0800 (PST)
 From: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
 To: sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch,
         davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
         pabeni@redhat.com
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
         Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-Subject: [PATCH net v6 0/5] net: qualcomm: rmnet: Update MTU handling during format changes
-Date: Wed,  2 Dec 2026 16:01:47 -0800
-Message-Id: <20261203000152.2083717-1-subash.a.kasiviswanathan@oss.qualcomm.com>
+Subject: [PATCH net v6 3/5] net: qualcomm: rmnet: Fix MTU underflow and clamp to the maximum packet size
+Date: Wed,  2 Dec 2026 16:01:50 -0800
+Message-Id: <20261203000152.2083717-4-subash.a.kasiviswanathan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203000152.2083717-1-subash.a.kasiviswanathan@oss.qualcomm.com>
+References: <20261203000152.2083717-1-subash.a.kasiviswanathan@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,93 +87,182 @@ Content-Transfer-Encoding: 8bit
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=B8QsQ+tM c=1 sm=1 tr=0 ts=6b10b18d cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX4v3F2vjwDnid
+ Jok2FpOTBklQRpO7Ga+OXKIha/LSFpVW7+91HuB/5ZQSsrwFGAax2zTUw2Q4LA0AOp8OBPlaux4
+ MGXqhFbQqKqhvPwVrIF2jzAjaULr1Ok=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX4FOss05+snjI
+ WPgkUpRqd/6wkNNCb7DE6dV8dEguLO9YD3qVhit+AO4LE0vw+//5IO5vVtSu8bUbDoDAoQjUYSY
+ R3NJILwdsQvJ6iaUZ4FJVVJCPRB4BVI+o23mWoBcA6JKME/R3YJJOM4gQ/7mxEdAWdP+qIWtlM7
+ /X4vSoczwNYIhNQp3r+QIqTMrAw6UF62G0ldsV59BULM7aO79u9BFzxlbU9pwVmooquji9V6EY1
+ nhET3PF1h5MzBc7Nd8SYkWphH9WZZBTkdyozmvvDZRRst+xlpB9relFgtJ5WViPn4WXO49ijnQh
+ sXQu038fyrj+/oRVdugPo1LATZ02s3wnjbQmIaEB3Qw7i9NGp2XyObN6D7u1ihPoM82H/kYm6Oy
+ aGWlyAL4DvBbk8+3mAX99HRCDLmvkuZLfZWA8KnTk6lpxORkIp8kqLrB1yShkLwNI755ZExlApO
+ hGuoZGlPrDEJaY8Yq4g==
+X-Proofpoint-GUID: x70JqwRQKP2hbSvZaDOP17LV3LhfBoO4
+X-Proofpoint-ORIG-GUID: x70JqwRQKP2hbSvZaDOP17LV3LhfBoO4
+X-Authority-Analysis: v=2.4 cv=NZdzRGD4 c=1 sm=1 tr=0 ts=6b10b190 cx=c_pps
  a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=30UzVU-uWA_VPYjeBXEA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX15zLqmpoaUsJ
- lfuHf7Cakqzo6mD8iz9Cl4gHGwVnqURKHTn8bzmAITBYdIajkBUvA5Zwvyx71Y7oDnLJtW2xPbp
- VnssLbMSsKCCLpDpwoi9v3vmP+IaM6k=
-X-Proofpoint-ORIG-GUID: o0OKmzMCayzHvcB24ktni4cYXbCHn7GD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX1ZYPLGIsqZCW
- 6dWoIHEhWIHPvqShKeSSa+zHzXJxeAiaSUn2YqNj92DDwbsEODr4fmwlzaJ9oUhPX854xE6F1km
- bh3tKmCJT6lWKOI8D7g1GDfB7AnjGTgemwYxkNJiuOJnPVMU1FBo8Z5e1GP6We5v+aokluO+4g/
- nVq04q7UUhnYPjvNSInTNNk+gaQeG+yPys0mZCIEM0GvrH7BXfJG5NnPiuL7N+R1FA8BThom/nI
- qSOxyutgRwyoOFa51iEznf7MvvQbVJN56cd0ZNvFlFo9FCyYPZnPQzBW4PU+Ub1s77o1gIDSYBM
- 593RAKaFcNfVtEFVIcnjrowNw7uE27ic4ZIcnO6rCjrOVXyS6a+UlxeAbf4ls9gAZ8YrQin3yl2
- 2Z0h73BYrWo83y/1IMvW/m+IkRBcDz3vOxodDUscNDxExoCozYixSx/rCM88oIvy/xi5eEoini7
- 7lNX3SX78wuy846ASXw==
-X-Proofpoint-GUID: o0OKmzMCayzHvcB24ktni4cYXbCHn7GD
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=CJtKzH9IZ1lB9C82RxMA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0 suspectscore=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020095
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 impostorscore=0 clxscore=1015 spamscore=0 bulkscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020095
 
-This patch series addresses the code review comments raised by Sashiko
-as part of the rmnet coalescing series. Changes were tested on QEMU only
-and not on real hardware.
+The MTU helpers subtract the egress headroom from the real device MTU
+using unsigned arithmetic. A real device MTU smaller than the headroom
+underflows and results in a huge target MTU instead of an error.
 
-rmnet derives the MTU of its devices from the real device MTU minus the
-headroom needed by the egress data format. Several problems exist in how
-this is handled when the data format is set or changed, which can leave
-a rmnet device with an MTU larger than the real device can carry, fail
-creation of the first device, or leave a failed request half applied.
+Additionally, a real device with a jumbo MTU makes the creation of the
+first rmnet device fail since the unclamped value exceeds
+RMNET_MAX_PACKET_SIZE, while resizing an existing device clamps it.
 
-Patch 1 accounts for the V5 egress checksum header in the headroom, so
-devices using V5 checksum offload no longer get an MTU that is too
-large.
-Patch 2 applies IFLA_RMNET_FLAGS before sizing the first device in
-rmnet newlink, so the MTU matches the data format which is actually
-used.
-Patch 3 fixes the unsigned underflow when the real device MTU is below
-the headroom and clamps the computed MTU to RMNET_MAX_PACKET_SIZE so
-that a jumbo real device no longer makes the creation of the first
-device fail.
-Patch 4 computes the new data format locally and publishes the format
-and any mux id change only after the MTUs have been updated, so the
-data path never sees a format whose headers do not fit the MTUs. rmnet
-newlink now also resizes existing devices and the real error is returned
-instead of -1.
-Patch 5 resizes endpoints with dev_set_mtu() so that MTU notifiers and
-link notifications run and restore the MTUs of the endpoints already
-resized when a later one fails. Notifiers can veto the shrink so the
-request can fail and the restore is best effort.
+Add a helper which computes the largest MTU usable on top of the real
+device for a data format, rejects real device MTUs below the headroom
+before doing any arithmetic and clamps the result to
+RMNET_MAX_PACKET_SIZE. Use it for both new and existing devices and add
+the same underflow check to the other helpers.
 
-v6: Address the comments from Simon Horman about the minimum mtu
-calculation in Patch 3 and coding style update in
-rmnet_vnd_update_dev_mtu in Patch 5. Also reword the commit text in
-Patch 5 to explicitly call out the impact of restoring MTU.
-v5: Split v4 into multiple patches for easier review as mentioned by
-Jakub Kicinski.
-https://lore.kernel.org/all/20261117060737.2764327-1-subash.a.kasiviswanathan@oss.qualcomm.com/
-v4: https://lore.kernel.org/all/20261108075727.2031331-1-subash.a.kasiviswanathan@oss.qualcomm.com/
-v3: https://lore.kernel.org/all/20261009084351.317632-2-subash.a.kasiviswanathan@oss.qualcomm.com/
-v2: https://lore.kernel.org/all/20261008005543.2630828-2-subash.a.kasiviswanathan@oss.qualcomm.com/
+Fixes: b7f5eb6ba21b ("net: qualcomm: rmnet: Update rmnet device MTU based on real device")
+Co-developed-by: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Signed-off-by: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
+Signed-off-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+---
+v6: Update the minimum mtu calculation to use min() instead of min_t()
+as both arguments will always be non negative as mentioned by Simon
+Horman.
+v5: https://lore.kernel.org/all/20261117060737.2764327-4-subash.a.kasiviswanathan@oss.qualcomm.com/
 
-Assisted-by: LLM
+ .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 58 +++++++++++++------
+ 1 file changed, 41 insertions(+), 17 deletions(-)
 
-Subash Abhinov Kasiviswanathan (5):
-  net: qualcomm: rmnet: Account for V5 checksum header in headroom
-  net: qualcomm: rmnet: Size the first device from the requested data
-    format
-  net: qualcomm: rmnet: Fix MTU underflow and clamp to the maximum
-    packet size
-  net: qualcomm: rmnet: Publish data format and mux_id only after the
-    MTU update
-  net: qualcomm: rmnet: Resize endpoints with dev_set_mtu() and restore
-    on failure
-
- .../ethernet/qualcomm/rmnet/rmnet_config.c    |  77 ++++++++-----
- .../ethernet/qualcomm/rmnet/rmnet_config.h    |   1 +
- .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 108 +++++++++++++-----
- .../net/ethernet/qualcomm/rmnet/rmnet_vnd.h   |   4 +-
- 4 files changed, 132 insertions(+), 58 deletions(-)
-
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 984c66bee863..63bbbe34c524 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -80,6 +80,20 @@ static int rmnet_vnd_headroom(u32 data_format)
+ 	return headroom;
+ }
+ 
++/* Largest MTU an rmnet device can use on top of real_dev for the given data
++ * format, or -EINVAL if real_dev cannot even fit the headers.
++ */
++static int rmnet_vnd_target_mtu(struct net_device *real_dev, u32 data_format)
++{
++	u32 headroom;
++
++	headroom = rmnet_vnd_headroom(data_format);
++	if (real_dev->mtu < headroom)
++		return -EINVAL;
++
++	return min(real_dev->mtu - headroom, RMNET_MAX_PACKET_SIZE);
++}
++
+ static int rmnet_vnd_change_mtu_with_format(struct net_device *rmnet_dev,
+ 					    int new_mtu, u32 data_format)
+ {
+@@ -88,7 +102,8 @@ static int rmnet_vnd_change_mtu_with_format(struct net_device *rmnet_dev,
+ 
+ 	headroom = rmnet_vnd_headroom(data_format);
+ 
+-	if (new_mtu < 0 || new_mtu > RMNET_MAX_PACKET_SIZE ||
++	if (priv->real_dev->mtu < headroom ||
++	    new_mtu < 0 || new_mtu > RMNET_MAX_PACKET_SIZE ||
+ 	    new_mtu > (priv->real_dev->mtu - headroom))
+ 		return -EINVAL;
+ 
+@@ -322,7 +337,7 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
+ 		      struct netlink_ext_ack *extack, u32 data_format)
+ {
+ 	struct rmnet_priv *priv = netdev_priv(rmnet_dev);
+-	u32 headroom;
++	int new_mtu;
+ 	int rc;
+ 
+ 	if (rmnet_get_endpoint(port, id)) {
+@@ -336,11 +351,9 @@ int rmnet_vnd_newlink(u8 id, struct net_device *rmnet_dev,
+ 
+ 	priv->real_dev = real_dev;
+ 
+-	headroom = rmnet_vnd_headroom(data_format);
+-
+-	if (rmnet_vnd_change_mtu_with_format(rmnet_dev,
+-					     real_dev->mtu - headroom,
+-					     data_format)) {
++	new_mtu = rmnet_vnd_target_mtu(real_dev, data_format);
++	if (new_mtu < 0 ||
++	    rmnet_vnd_change_mtu_with_format(rmnet_dev, new_mtu, data_format)) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Invalid MTU on real dev");
+ 		return -EINVAL;
+ 	}
+@@ -387,17 +400,17 @@ int rmnet_vnd_do_flow_control(struct net_device *rmnet_dev, int enable)
+ 	return 0;
+ }
+ 
+-int rmnet_vnd_validate_real_dev_mtu(struct net_device *real_dev)
++static int rmnet_vnd_validate_mtu(struct rmnet_port *port,
++				  struct net_device *real_dev, u32 data_format)
+ {
+ 	struct hlist_node *tmp_ep;
+ 	struct rmnet_endpoint *ep;
+-	struct rmnet_port *port;
+ 	unsigned long bkt_ep;
+ 	u32 headroom;
+ 
+-	port = rmnet_get_port_rtnl(real_dev);
+-
+-	headroom = rmnet_vnd_headroom(READ_ONCE(port->data_format));
++	headroom = rmnet_vnd_headroom(data_format);
++	if (real_dev->mtu < headroom)
++		return -EINVAL;
+ 
+ 	hash_for_each_safe(port->muxed_ep, bkt_ep, tmp_ep, ep, hlnode) {
+ 		if (ep->egress_dev->mtu > (real_dev->mtu - headroom))
+@@ -407,22 +420,33 @@ int rmnet_vnd_validate_real_dev_mtu(struct net_device *real_dev)
+ 	return 0;
+ }
+ 
++int rmnet_vnd_validate_real_dev_mtu(struct net_device *real_dev)
++{
++	struct rmnet_port *port;
++
++	port = rmnet_get_port_rtnl(real_dev);
++
++	return rmnet_vnd_validate_mtu(port, real_dev,
++				      READ_ONCE(port->data_format));
++}
++
+ int rmnet_vnd_update_dev_mtu(struct rmnet_port *port,
+ 			     struct net_device *real_dev)
+ {
+ 	struct hlist_node *tmp_ep;
+ 	struct rmnet_endpoint *ep;
+ 	unsigned long bkt_ep;
+-	u32 headroom;
++	int new_mtu;
+ 
+-	headroom = rmnet_vnd_headroom(READ_ONCE(port->data_format));
++	new_mtu = rmnet_vnd_target_mtu(real_dev, READ_ONCE(port->data_format));
++	if (new_mtu < 0)
++		return new_mtu;
+ 
+ 	hash_for_each_safe(port->muxed_ep, bkt_ep, tmp_ep, ep, hlnode) {
+-		if (ep->egress_dev->mtu <= (real_dev->mtu - headroom))
++		if (ep->egress_dev->mtu <= new_mtu)
+ 			continue;
+ 
+-		if (rmnet_vnd_change_mtu(ep->egress_dev,
+-					 real_dev->mtu - headroom))
++		if (rmnet_vnd_change_mtu(ep->egress_dev, new_mtu))
+ 			return -1;
+ 	}
+ 
 -- 
 2.34.1
 
