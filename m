@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263642;
-	b=N2kMqh8bCRCgbRvPdQ9y2yzqjEZDwPtp3kpsFjk42dBQmZ+UCoTHva5BodlNONcCItcZ
-	 j6Ekhguz+FC3Sdob3GFw29zpTsIxLyrN2CaNtxoURltSKcjY35KUpIjyDLfV34Z/humgp
-	 fErq0JshXaitgAs4gOhGgM5UsKVKczO7jEAyrYE8SR3A40f6uTdVHlg6i6md4wLw0DAks
-	 6Cl4zQlYjUVqLpmqLcAeedbivQsqMPRM3PZcljaG239RqZnVa2xD1n5nhVSJVGDL9J6OH
-	 HzXFKzFlYdm3MyscoZo4R7JSvl8HCQPwyW5wStVDcNFnOLIeNsyLouexOegdELrHPgQ==
+	t=1796263705;
+	b=Zy2PJExBnaqsBu6lyKWFHoOCTVUtn7WoviLlyXbT5uJn3sBBhwcH+3bCd3l0UxjqXVGu
+	 aYwTnwYa4cRnX2KwqR3Q/WqBp/ySmj/LxylTTIad2F2LLHVpdGs0nJceq4FhoPpKbD0Qh
+	 WeRoD49/pQeUemf8rmLKOU8r+2D8BwV1VnT2MVMFZxs6aHWLyRgJHLuID4lPNoayiOtsY
+	 FyguSlDVodeYtSqLkWkECjSEGrHy2PE/OIadOuGsEGrH6d8njqxHWVQInwwNRxtz5oPR3
+	 RDUjF4KsV+TkIh06nI8vM2CFzratAs0MWW1rrDrlTkMWDvRe/KkrixNOVYk+rZCHBQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263642;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=Wne3VlxtMwZkz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=;
-	b=MuODJQgSreS7TswSKQ9ey1fHvC+ET0jzO1/NRmeycMY3X4nYarloROpkC5Lyydenq8KT
-	 BZQ48UVMV0qFgNgK6k2EBWDHoJOsCtf8DdnDH5ZppyPY8j64j4En0hsDT2ZseNshmXoQC
-	 tvCAFxVW2Ro6gKGRwpP7plNDCz/Lly8go2AYrv3Ep+BNG5j7cDG24nVRoz5EEyDhgXfyx
-	 ua2fEfDH70LDb8xl3pJBwT+VuC3TddBrFDpncIRF16v/5u+n0caGt1grcrp/U6Ulmd1+3
-	 6The3nxgGnTmehFXh56t2B8L+tCnjo0u1203y7To1AC3Be636H3wcoi13D6URgMFAqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263705;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=XHft0DRtlvjWQ+7KcSM0X7sl5byO9zOG1gizlv6bTEc=;
+	b=q3YLfFr6E1fP4DVyUnYThrEqyMhJmIE20uNfwkqgH12LPFz0iJVtdy/7//vxWXR2IktY
+	 1T3Nc+AKTVll6psNj0/kxfYMl9YwfYc9msHwCl0t6D6r9ESPRQxvGrtdC3oxqwdvk2Muw
+	 7uav5EnJiZ+Cy1tcj6eQrTgcgYNxtGCGzdsdKxPGnPoXcGWMB2V5Z170V6JRjIE9HM47M
+	 /y/ffzKKiSzTE45ogj/hTY3t+Vwq33C0BzdUl8SYgbhvv+3B1lugFvZfJ4KIhR8gZjrth
+	 KHpDQFPjw+mnJo1KZ79hmvLJrooIDjv0Dp27/Kgvpb3wwKIEymM99t/SN773MdUer9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=MyTvAfjS;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBF606A322;
-	Thu,  3 Dec 2026 02:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6CB606A32F;
+	Thu,  3 Dec 2026 02:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A6CB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305jK0457815;
-	Wed, 2 Dec 2026 18:06:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Wne3VlxtMwZ
-	kz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=; b=dCizOYU0/ky1arrV3jPhMCszBCH
-	6/PSlm7T11mHMvUlPTsMkLvmqrXiXV92RNk6qrbjyBd+ofVaUAOOtSQgSxgKsk0v
-	tY/RHt7ribUzVTO/EgKoSQ2fJ155bt0lZp1w09kL3PoyrUkDeRLzjp24XqJ7vwQE
-	rBmKw7iQLCoD86gEg5aNt8fAsA6RXagk5hdwBNtKESAwmBsGfT2oFbllaRi8Z3qH
-	vjobtAjYYYhxokZTeKYSnxNM0pje51PDk+F7OFNoRyRbDxH9z0ubWqZ9ntqglNq9
-	0K5NYIAezJ5yMd0r0nAoE73/RLT/wA/qF/t9eirBStcHg2EZkuR98LSBH6A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jawbv8paq-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 02 Dec 2026 18:06:55 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
- 2026 02:06:54 +0000
-Date: Wed, 2 Dec 2026 18:06:54 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <axDOvpwmS+mR6cyd@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <axBfZ6dAEoqFJVBY@sgarzare-redhat>
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=MyTvAfjS
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B3273De81530963, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796263624;
+	bh=XHft0DRtlvjWQ+7KcSM0X7sl5byO9zOG1gizlv6bTEc=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=MyTvAfjS+fn96D0aRC1f0x4+9GXjuX27kDaUvtvcyFGdf+nrZLuHLE+zC/pZDhRtZ
+	 pgODlzxDX4QgLX9dOmHdI8uVgxPirRHLs4Qv06FYZzV8n5ZDNH9PEXbPtiMi+oBdji
+	 LEFpNxcmWJFBcmEfEuqLvzzmxbi63jxvc55IzWhkH72aRSKB5xb0Zw6oxnCtrc3M4x
+	 iZurfbS5UsmAZNAv6oW3FTgGe0XBmHEME4ffpYeXM0XkBmqfU6PpuQx6hcCNADtQFN
+	 5cKgqy/qdHCmnkRG+f0xcLozhBq0stAo1M5DPxt0QNKqRt/xzIukesjq3ZhQ/NyoAv
+	 79kfH6oLdUJrw==
+Received: from RS-EX-MBS4.realsil.com.cn ([172.29.17.104])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B3273De81530963
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 10:07:04 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS4.realsil.com.cn (172.29.17.104) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 10:07:03 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Thu,
+ 3 Dec 2026 10:07:03 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: "hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
+	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de"
+	<nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
+	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: RE: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Thread-Topic: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Thread-Index: AQHdgXihFBjiA5JQPEmfm0L2ky3ffLdJNdiAgAFZ3RA=
+Date: Thu, 3 Dec 2026 02:07:03 +0000
+Message-ID: <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-3-javen_xu@realsil.com.cn>
+ <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+In-Reply-To: <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,107 +92,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
-X-Proofpoint-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-ORIG-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfXywZJfbBDeQwj
- z2YCJfESWZSXf3wXhr+uK2T/h92kLT9SxfZ82Gjc5Im0Saf3JqKs/7yy21TpgwLrCJTpG2N8W3g
- /UPXp4DIvJtTGdrj/SCeMJChM+WJhog=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX2gqIgyUQJGX+
- Vgpcd/2Q4XxJDWBmS0JgbMYJu4yjDiN47/OQuLxfZGYrAGL/R/ygdberywrCKSgYUG90pg8F9rG
- kjAt1pjZqPQSm8K/R7LhFv2/7eU/Uf4bFXgNKMQmDZ+NP2SXHcnkWtgJuk8owDTFiHgCFF/HhHC
- bqDxttEFS/VzsHLl21+GsZc2BNd+cSu/0q6fFY+qFy6GLavPtSwlCnkXPqV6xfL277Ehl9+pPLY
- 7uMwQaYyZgbfNhz1neFtpiJy7Tbf8VGNVWftArAkuO0LjcKDJ1GoMrwkE3lolTA05qqRzxF8Jal
- WlJcqIsccBGkt8Kj+UtdR5xeuVrriXXlaaov3C2NX2NnjtHwW9PZDNIpiqO2faAqnIqQuo4sdBT
- COF3NbAzBqNpIiwDK9K+hBK8sgVJujmEkDPpxZ09JXL523eggz91V6vt9v10iUzYy/b+wZsqzVT
- IRHPTrIaax9TEfwz+eg==
-X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b10cebf cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=FX3rGARlmeLr0HBe6AcA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
 
-On Wed, Dec 02, 2026 at 07:15:14PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
-> > vsock network namespaces let a host put each VM in a namespace of its
-> > own. A guest has no equivalent yet. It has a single G2H device that
-> > cannot be assigned to a network namespace.
-> > 
-> > This series lets a guest move that device into a network namespace. A
-> > new generic netlink family, "vsock", supports the command
-> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > by fd or PID, or else to the namespace the request was sent from. The
-> > namespace's existing ns_mode then decides who may use it: a "global"
-> > namespace shares the device with every other global namespace, and a
-> > "local" namespace keeps the host connection to itself. The device starts
-> > out in the initial namespace, so until the command is issued global
-> > namespaces see no change, and local namespaces still cannot use it.
-> > There is no explicit unassign as assigning the device back to the
-> > initial namespace is equivalent.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > that an unprivileged user namespace cannot claim the device.
-> > 
-> > Connections that can no longer reach the device after a move are reset,
-> > so that a namespace which has lost access cannot keep using a socket it
-> > opened while it still had access. They are reset the same way as when
-> > the device is removed, so to the old namespace a move looks like an
-> > unplug. The assignment holds a reference on the namespace, so deleting
-> > that namespace does not move the device; only another assignment does.
-> > 
-> > Because a move looks like an unplug, swept sockets share two known
-> > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > still be sent once the device is reachable again. These will be
-> > addressed in a separate series.
-> > 
-> > A socket swept while connect() sleeps hits the same connect() vs reset
-> > race as on unplug, which is fixed separately in net. This series builds
-> > and applies without it:
-> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > 
-> > Transports opt in through a new netns_assign_allow flag. Only
-> > virtio-vsock sets it here, because it is the only guest transport
-> > that I am able to test against.
-> > 
-> > Based off of Stefano's original series:
-> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> > Changes in v8:
-> > - When the device moves to a netns that can no longer reach it, model
-> >  the behavior after a device unplug instead of a peer RST. This
-> >  simplifies the code by reusing vsock_for_each_connected_socket() and
-> >  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
-> >  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
-> > - Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
-> >  vvs->bytes_unsent elevated (Sashiko)
-> > - Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
-> >  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
-> >  read (fixing that requires recvmsg() to drain regardless of socket
-> >  state)
-> > - Fix stale comments
-> > - Rebased to latest net-next, the tap netns fix is now merged
-> > - Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
-> > 
-> 
-> Aaaaa, I tried spending time today to review this, but I failed, sorry :-(
-> 
-> FYI I'll be travelling till Dec 8, so on Dec 9 this will be my priority.
-> 
-> Sorry about that!
-> Stefano
+>
+>On Tue, Dec 01, 2026 at 05:44:52PM +0800, javen wrote:
+>> From: Javen Xu <javen_xu@realsil.com.cn>
+>>
+>> rtl_fw_write_firmware() accesses PHY registers directly, bypassing
+>> phylib. Hold MDIO bus lock meanwhile, so other phylib users cannot
+>> interleave their accesses with the firmware sequence.
+>
+>More signs you really do need to clean up this mess and use phylink/phylib
+>correctly.
+>
+>Why is the MAC driver downloading firmware into the PHY? The PHY driver
+>should do this. All the locking issues then go away.
+>
 
-No worries, safe travels!
+I agree. But most of Realtek nics are single chip, mac and phy are highly i=
+ntegrated. Some of the chips share the same PHY ID, but they have different=
+ mac version which should be applied different firmware. In this case, I th=
+ink firmware here can not be moved into PHY driver for the bad design.
+Just as we discusses in r8169 phylink patch.
+Link: https://lore.kernel.org/netdev/7473edee9a67407c81b357492e9452c3@reals=
+il.com.cn/
 
-Best,
-Bobby
+Thanks,
+Javen
