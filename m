@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301509;
-	b=FrbZ5kFWeGAL+q0TNrzoxkmdGzeNhMpgyNA0lmt8ZXHwlB+lgPIsBSvTqWftj4yPvnDS
-	 9y1ij7MHVbkj0Aq1HCp8auk0PL3fyrX4BaaeLPl5mTGm5QRTw7/GGlNnHCh0F838KjEa3
-	 XiSCGQYh8EjwjQkEmGX/gMxgcwW9yIbm4BBvNKsAdE1vX8Es0Z58+j+9NPjGWyHmnwOdl
-	 gsI0AsePn0Axbxpti0R6JWd8KQSOcXNiM8Hpm9mot8/24bh/szFZ2AkIvhU8KvOlQDr1v
-	 /IReq3SKoYtLdHXILg6kGM+VY6aHx4xvDw3kWw1axyxAeI3kxATf/Kudt0zTBvCrgew==
+	t=1796301541;
+	b=SdhLUcK2DEAN6VRSvVAflYY3Uwtj/W/0FSlZZPcXPNjYdfwC0a1kd1qmruiMpPEvDnvd
+	 BThWTUJhAloJq2/gvGPuO86PrWKJgMf1vBQJkikw7T6mAhkjXNHtvSdihZN31KeacwG6J
+	 uETgFY80lPlMY6TG4T5R0q00o0OndZnrff3YVOct5nwM/EwxGiSKvBKtkK3gwU2AT2rfy
+	 7v3Sxjc78o6bbsX+uBFq5s3F48twboBBsOSaoz0cV72IqZSMH6GR+k/YXTUGoOAgBuUtv
+	 YwIu22l83DwP1QWY4lw85CQvovw8HTuEwXzz9aUCcul4UXEhXzQfCcOWWfOJLmlrNVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EuIRIQT3yBsr6gK5pMm1fsrRHuUe5U5h1vmCoenfnSg=;
-	b=0r9atANsycRtsx6zJ02ehlNOe03nGx+4n1ur3N/2UfbUHs94S8Un3Yz1z3hi3RuBJ1LB
-	 rvPROWpUojcab3JDAVcDvnfg7DogX/LXh0CocPaTUFAary0CiUuXcaWQxuRlaCYsgs2EI
-	 xgl1UkOJzQnQbrThggj0EpimVzpN13SJR4miTCczDebEPMRDuNbI1Xp/0CSv7bzJwSWOr
-	 5Xym4i4XnM7MnaxPJd6rvJPh1AFnclhrDbuPyQnwqFid/heS3eFjjLScw0+6+WktadUM+
-	 kXA6Yt1nVIHcMvBOP0bu/ZmM5dFK6dHxsjFU7SaB2i68SX9OueQu5VHymbWH7AQeFgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301541;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xTSSt6Nrw7Pom8Ttc1VGW/qD+IeQzSk6349JVAU/8Mg=;
+	b=QuiJODcOcwgal4cVnj65uFmBArTl9bzsFJ5kRcUig//8U91dPQPaCQc6b5i6ob/nNDab
+	 ax8o7Xrk4c7fB/Ujag1Yflk4jmV9t7+Aqcjn7tvhyuiufUgQsU9iGWmIsDy0IA7isv0dG
+	 WPWunvxAqyKh/3884zf97i3m3e/XCUhNihhcngt53BzoJlnVYddZHHzQSiGuCQEgl9+JN
+	 UxstUEdEQGw/ewEdCsbDAoiI+nu2g+hcvHeyYiknw57GIPvxYcwe/nc1Vvvj5P6NuYSA2
+	 MyAluf/eDlfdIKBbvdiVDwehua/7j46pC7r1faRNHDo7+l2CEq/UrQaATThZXJZ58dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=03Ztd3QP;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLtuqpJf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC61606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:38:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC61606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7567B606A68A;
+	Thu,  3 Dec 2026 12:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=03Ztd3QP
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so8283611f8f.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:38:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796301508; x=1796906308; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EuIRIQT3yBsr6gK5pMm1fsrRHuUe5U5h1vmCoenfnSg=;
-        b=03Ztd3QPjee4A0Ss/AjydmJZ8JLonu6z7gvZL35CPW3dJDAx5HaPgDKtec094uMxb0
-         0tOCnnq+eT5tYJBuRxN818WLVejQSMTXfFWWi8lVyp4nMcpDfnTj0x76f7OCwbK+axZZ
-         KqGZGrpkI7jS0gVmMlocla946Oa5XMVJStzQGCyUQtbP8hEenoeY2ZGXX2WYyH5/RzLZ
-         IegmsTMSuKFrSn4RqXcWPgHX5+7SVWY65pt+bEneTaJI0geq2Ty+tMvGXqn71aWja/zV
-         ObdE3Wl3L5kbJnCEZRk3af7/0CsRFl35lirP4+IMef71a3rjfIkVP2JwQIj9YEA9Upij
-         /fPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796301508; x=1796906308;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EuIRIQT3yBsr6gK5pMm1fsrRHuUe5U5h1vmCoenfnSg=;
-        b=B/hEXtt3CcugaIAI+BDxQ+Ywd/PzuWFauzupeaFddEzzxynHboYpSfBW5Gg4QaJpu5
-         cQUWVy0jajAMsRo/au9avX8g23Ng8HnBPgA+EjtX2KNOxdNEacfIigSbOMYO4dgOcTUE
-         DG8O3/2KRhpfB/zYUmlMlq0+chf1HHdMO++tPOvlSVEW57JTMhx4WYiiA9opjpttZLyw
-         X0LexUZWrV31ERveLH5Fc+mODDhdXYf1x2vIU/Ux1Kw+gjY5ZKeR7JdW3M3dAnMW/vFG
-         eo9I2Q8T8juoimuGcvvbRsBYZ5LY+XOf/UtlQxRkXu3n4PHGqBX7uk071Kio/gHojSur
-         89bA==
-X-Forwarded-Encrypted: i=1; AL+hErFUnWV82mhg5+9jV54oc3bnfg2V7gBF1T7WVqnPF3A94jXBleJIyboctWg41TVgsaUBytM9uic=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RiOK3EjhoH3nZEQTJAUB+CBJ4EIRVUzfzP7DbuCQ6c8tqI9Nk
-	q4xwjnj7/YPFp7T0zCR+yRoyvGYax/ClB3/3bJaNvMAA7X9CL2He6qIo
-X-Gm-Gg: AZFdTZe9xt12zwR8ycLLaHvyaBRrifE6YJuUAV0fBfCEZ+xn2V7909/hXg7sak4YkRJ
-	WI0Tw1Nh/kbKJL8/GX1aqCddX41xCwFYX3Tp1yCeaSkFM8PVYpbVPDAgAiPB+MjvPoDFW+Rc8+e
-	3fEfde3kUAQyZUuoGwO3w/wJZZzbte8L+BAkppwT6cLNy1VD8o3ejCX/GFeAUTDz7F++VgsxzHt
-	TbLy3ZEiBXlicOcq02QRvBekybx7/HMSOyLbYOG8JM3neJJkynHDiTU3BnwzyIsKpgSh9ZncUMK
-	nD+yCPUD0uDJe90L5UcJxhPFOk0cDw9siNVCdsExVV0AdGYEHecR0rXe5X0lLfG4CtjYdrqD1a+
-	K1ccYYfuKiFD4yRK7fJw3EcK1N0FTph3Q3aMvH5e1uLDFJFIiT762TOG1nrHbxTMU/Sjq2S/xnb
-	QJE7SNY14Q1mlGpXGUb6jkJ6OAUS8YYQzuYTwpZBz/JLzsM1XumVFy9P9ai1awSGkdDIkphlfbg
-	P3JxRO5o/faootFFoJYtk+q0GNd9/ft9huV+6+N148cYHz8Ek/YzDnVWv42BPmJzT6XsA7DMozI
-	HmfxzCBWnC33YkcPlPQmQzE15Noo20UG8RTxbrlQYDnQnQrgqgCrzPlcP0RaYalSNHah9co+Zqy
-	enM/ILbOB+xRh4+ULFclwL5HMMK0wmLQ=
-X-Received: by 2002:a05:600c:3e0e:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bb88929c63mr776333275e9.18.1796301507748;
-        Thu, 03 Dec 2026 04:38:27 -0800 (PST)
-Received: from 127.mynet ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005f4bdsm67411805e9.9.2026.12.03.04.38.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:38:27 -0800 (PST)
-From: Pavel Begunkov <asml.silence@gmail.com>
-To: io-uring@vger.kernel.org
-Cc: asml.silence@gmail.com,
-	axboe@kernel.dk,
-	netdev@vger.kernel.org
-Subject: [PATCH io_uring v2 1/1] io_uring/zcrx: don't sync dma-bufs
-Date: Thu,  3 Dec 2026 12:38:24 +0000
-Message-ID: <8e93a756a3b8fea2be7935d34e1b833fd98e40ea.1796301395.git.asml.silence@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLtuqpJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE481F000C1;
+	Thu,  3 Dec 2026 12:38:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796301541;
+	bh=xTSSt6Nrw7Pom8Ttc1VGW/qD+IeQzSk6349JVAU/8Mg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jLtuqpJfqfeyPKdBMQH6b888d1nnvV2v7JbpgeZwIndWVIDHCik5KAqA23y4y3MfB
+	 8roRK5n8p7wahB/5TwpH75ruQS4DmK00WvMiUPZ9+0ApFk/EKESecunMOUSCMWlzV2
+	 wYiJt49D0BakTWtgAmfGFPDEu7eELouYA3Erb6uw6fWDxx+u32RYyDB4QSRMHE7OWz
+	 4E2+DljWFA6sKzCsyRIBQzSHi1rnO6v/du1R93M4LAKo6uU0G9QF/jSS7arBh2eS78
+	 F4j/HJhRD692qSbbuqcu5qNpoWflbKBV/9Xsszn8AVM39D7dHHxHTrRI21NnNRAgWX
+	 m9D/CpV8Rwx2A==
+Subject: Re: [PATCH net-next v8 2/5] erspan: take the COS from the mirrored
+ frame, not from the tunnel family
+From: netdev-bot+sashiko@kernel.org
+To: littlesmilingcloud@gmail.com
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
+ willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
+ mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 12:38:59 +0000
+Message-ID: <179630153945.3146.8297999303296790417@kernel.org>
+In-Reply-To: <20261202123613.1708463-3-littlesmilingcloud@gmail.com>
+References: <20261202123613.1708463-3-littlesmilingcloud@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,44 +66,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-dma-bufs follow different synchronisation rules comparing to normal
-memory, the user accessing it must use proper API like
-DMA_BUF_IOCTL_SYNC. Don't sync dma-buf backed buffers with the
-dma_sync_*() family of helpers.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Fixes: a5c98e9424573 ("io_uring/zcrx: dmabuf backed zerocopy receive")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
----
- io_uring/zcrx.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Low priority / nit picks for your consideration:
 
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 21e042b3ccb9..ed5e81434bd9 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -354,7 +354,7 @@ static void zcrx_sync_for_device(struct page_pool *pp, struct io_zcrx_ifq *zcrx,
- 	unsigned i, niov_size;
- 	dma_addr_t dma_addr;
- 
--	if (!dma_dev_need_sync(dev))
-+	if (!zcrx->kern_readable || !dma_dev_need_sync(dev))
- 		return;
- 	niov_size = 1U << zcrx->niov_shift;
- 
-@@ -1425,6 +1425,10 @@ static int io_pp_zc_init(struct page_pool *pp)
- 	if (pp->p.dma_dir != DMA_FROM_DEVICE)
- 		return -EOPNOTSUPP;
- 
-+	if (!ifq->kern_readable) {
-+		pp->dma_sync_for_cpu = false;
-+		pp->dma_sync = false;
-+	}
- 	refcount_inc(&ifq->refs);
- 	return 0;
- }
+- [Low] The commit fixes two bugs that are visible on the wire, but it
+  has no Fixes: tag.
+
+Pre-existing issues:
+- [Medium] erspan_frame_tos() (include/net/erspan.h) still gets the COS
+  wrong for double-tagged (QinQ) frames mirrored from tc ingress.
+
+--
+
+erspan: take the COS from the mirrored frame, not from the tunnel family
+
+This patch changes how erspan_build_header() and erspan_build_header_v2()
+get the COS. They used to pick IPv4 or IPv6 from the tunnel family; now
+they pick it from the mirrored frame, using skb->protocol and, for VLAN
+types, the version nibble at the network header. The read uses
+skb_header_pointer() and gives 0 if the bytes are not there, and the
+is_ipv4 argument is dropped from both builders.
+
+>      - a 14 byte non-IP frame gives a KMSAN report when the packet is
+>        received on the other side; with the patch it does not.
+>
+>     Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+
+[Severity: Low]
+Should this commit carry Fixes: tags?
+
+It fixes two bugs that show up on the wire. One is the COS taken from the
+tunnel family. The other is the read past the end of a short non-IP frame,
+which puts uninitialized bits into the transmitted COS field.
+
+The previous patch in the series, "erspan: bound the VLAN tag read in
+erspan_build_header{,_v2}()", has Fixes: tags and a syzbot Closes:. Its
+message says the KMSAN reports only go away "with this patch and the next
+one, which bounds the remaining read of this kind".
+
+Without tags here, stable tooling could take the previous patch alone and
+leave the uninitialized COS read in stable kernels.
+
+Based on blame of the removed reads, the candidates look like:
+
+  Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
+  Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
+  Fixes: 5a963eb61b7c ("ip6_gre: Add ERSPAN native tunnel support")
+
+a3222dc95ca7 only moved this code into erspan.h, so it does not look like
+the origin.
+
+> diff --git a/include/net/erspan.h b/include/net/erspan.h
+> index 6bda757b6da21..c272b3fb9bfd6 100644
+> --- a/include/net/erspan.h
+> +++ b/include/net/erspan.h
+
+[ ... ]
+
+> @@ -170,9 +172,46 @@ static inline u8 tos_to_cos(u8 tos)
+>  	return cos;
+>  }
+>  
+> +/* TOS of the mirrored frame, for the COS field, read at the network
+> + * header.  The IP version comes from skb->protocol or, for a VLAN type,
+> + * from the version field there, and not from the tunnel family.  The
+> + * bytes are read with skb_header_pointer(), so a frame that does not
+> + * have them gets 0.
+> + */
+> +static inline u8 erspan_frame_tos(const struct sk_buff *skb)
+> +{
+
+[ ... ]
+
+> +	/* Version and DS field fit in the first 16 bits of either IP header. */
+> +	iph = skb_header_pointer(skb, offset, sizeof(_prefix), &_prefix);
+> +	if (!iph)
+> +		return 0;
+> +
+> +	if (eth_type_vlan(type)) {
+> +		if (iph->version == 4)
+> +			type = htons(ETH_P_IP);
+> +		else if (iph->version == 6)
+> +			type = htons(ETH_P_IPV6);
+> +	}
+> +
+> +	if (type == htons(ETH_P_IP))
+> +		return iph->tos;
+> +	if (type == htons(ETH_P_IPV6))
+> +		return ipv6_get_dsfield((const struct ipv6hdr *)iph);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch. For
+double-tagged (QinQ) frames mirrored from tc ingress, does this heuristic
+still take the COS from VLAN ID bits?
+
+On receive, __netif_receive_skb_core() untags only once before
+sch_handle_ingress():
+
+    if (eth_type_vlan(skb->protocol)) {
+        skb = skb_vlan_untag(skb);
+
+skb_vlan_untag() moves the outer tag into hwaccel and sets skb->protocol
+to the inner 0x8100. It then calls skb_reset_network_header(), which
+leaves the network header on the inner TCI. If the NIC already stripped
+the outer tag, the network header ends up there as well.
+
+The path then continues:
+
+  tcf_mirred_to_dev() -> validate_xmit_vlan() -> erspan_xmit()
+    -> erspan_build_header() -> erspan_frame_tos()
+
+erspan has no NETIF_F_HW_VLAN_*_TX, so validate_xmit_vlan() pushes the
+tag back inline with __vlan_insert_inner_tag(). That moves only
+mac_header and sets skb->protocol to the outer vlan_proto.
+
+In erspan_frame_tos(), eth_type_vlan(type) is then true, and iph->version
+is the top nibble of the inner TCI (PCP << 1 | DEI):
+
+  - inner PCP 2 with DEI 0 is taken as IPv4, and iph->tos returns VID
+    bits 0-7
+  - inner PCP 3 with DEI 0 is taken as IPv6, and ipv6_get_dsfield()
+    returns TCI bits 4-11
+  - any other PCP gives COS 0, even when the payload is IP
+
+The commit message says:
+
+    The TOS is still read at the network header. That is where the stack,
+    tc mirred and packet sockets leave the IP header, ...
+
+Is that accurate for this ingress QinQ path? Could it be added to the
+list of cases where the COS stays wrong?
+
+Also, the later patch "ip6_gre: classify the inner packet once on
+transmit" adds ip6gre_xmit_classify(). It walks the tags with
+__vlan_get_protocol() and calls skb_set_network_header() on the inner IP
+header.
+
+No later patch in the series seems to change erspan_xmit() or
+erspan_fb_xmit() in net/ipv4/ip_gre.c. At the end of the series, would
+the same QinQ frame get a different COS over erspan than over ip6erspan?
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202123613.1708463-1-littlesmilingcloud%40gmail.com
