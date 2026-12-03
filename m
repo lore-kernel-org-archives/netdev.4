@@ -1,135 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796324019;
-	b=N9wjpS7os0aHwkseHdgUpKTp5/QBicvdsO/xUT/pG2qU8tw+XJGce2/9gK/zV4mVwFXq
-	 7MMkgT2YfHXwXtpTLleVxf9u2+IlVAO9s4zmsnKSRFUc229oTP/d+psmu7J9y9Qtr3xbj
-	 ssQtbrV3q+Oj5Sc5sRdNLuLJrUx4cfqbwKMbGiSXIP6n3QvsVkao+lRCxGEDzaQYR1tIE
-	 PfQMcOD92oFTgcs021GK20dpL8j6Ta1zZuSLbO1XC84pWLKBe6PPmaOGNcGEj834Zs0mm
-	 xrfPaIrVm7tbZCjnkYlggnRZEYEIBanKQzNFGOG5gQ8YNp2Xa3tl5Oxf9HLmFYz2y6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324019;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=S2cG36pU3LSg4QnVcUgbzioCiLkILa85lyifNn/VTbs=;
-	b=ZnwlP4YDSyH1FwwQTwkYMIUJjMCZ/bjCp407c0CbczdCeCYE2MGDmKP4t8siYBf2AQUz
-	 5pQzHxhO55jbml6ZbF+yjioLkl15Zm7CW5iJvgMChrI+QW69qgAgCA3g7SSV+wmCf12+M
-	 GZ3ldHRFstwukTw+4gLqMkpX0sL4LNC7iPjWAIeD1gBM/ZR9avsqmXx680JcqOPUdYSKO
-	 Kf8d3NFk+OMt00ZlpJuXEdxpZMbT9d8yOaxqj6Ets1MizdAKuWy2R0POd3rWAB0TRnKb9
-	 IaZxwv7MtlL8tIHjepk8EQl+qtiFVuFIZcEUICNMjcLfFvM0eOyQbn0/d0X12IUD1ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bb9u5Bjn;
-	arc=fail smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796324502;
+	b=fmSo7uY//lctN1vk7ouVCXOyAxmVCRpLeSDYUJZGAp4MwLUB6cj22k+yxIzdV/Nd3S2W
+	 JYN9TPqadc6Uv97YC/PT4EpdYTIZ9GK9KujH8Yp27Lj/t0WbIT61/umC54m5p5Vc3vE9n
+	 CBby3v8Hh/jsPE8Wizv6V8QIy5jE/jmryhY0b0O/Gof2sclPT8Mx2pKIFGk1EoBjRROOB
+	 XKBf+MlC58fwO05iXEGnlR6i5sAVBENDT6qwdl59qPfgpHXcBameVFmLKTX1xqVSoEeC5
+	 xCAN7VBhVdYv07xfpL5JEFSe7eO/pwiRTS7PJdhtl00Q6M31EunVB3d3yJ3KVGd42xg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324502;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=eWB8yeXwnubcQ1o7JRHr9gFMso0Qn9d0Mqu3DlRq94w=;
+	b=to0VZAA3zhZ2SVLfgWnXIjdkqyA/UsNQH2A/UAxu9BwYC48CaTNX2UObFNiYVhuqAFFu
+	 WU5g6gDCAeywWOcOouLB0RxiDGyuqOmwVVcTvGPMUCKBKzjDTg28e9KWxG533o0CLIbEO
+	 8s8b2PXbIplL2qlZusBxZwE9ll/jssmsaaqVTlOTUUGD5toUAzxTdrYZCll3aAORwUc0M
+	 JER+TGNxfga1ZXjXK2g0s0+ghxzg5eDR89s0jwVpiKSpFf4azsIQcKWqQZ6S0h40pVHtN
+	 N0J0mBfnscgdA833QvpeCgkU1CLe+XkyNfz+Y3wUzAAJw6TMiBpHs4GfSeYzxWU7xuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTr7xQpG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62FA606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 18:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C761606A332;
+	Thu,  3 Dec 2026 19:01:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bb9u5Bjn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796324018; x=1827860018;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=S2cG36pU3LSg4QnVcUgbzioCiLkILa85lyifNn/VTbs=;
-  b=bb9u5Bjnq+HucPW9AMwJX/PilZgrXGr3wbxsmSG5RP7rJT2WbBn5GftS
-   DvRxNKou6VBDiOIu+LPvkZxq4AJSH46H3odV/vd0SAWiM3wFqIq/c2CNR
-   ZpsFSJogWNsXL/uKZsd/L+82Nms2GRRalduFheT2n+dQJiZ0c/2FbiAK5
-   +FcMkELlIub+1JfhCqbXiDAzjkC+Sr+gVIFIjjaCnBHnzeHk9ic4II+Aa
-   /4dveuFlfGQ/g+oO5wWfhs20XyEB1POqI5KhyFY0soecVXM9OtcLF996F
-   MPAyUucPF7p4fAT7c+RAliXqDi581Zy/E2x6kDne/XI6E9pflnhz/81nP
-   w==;
-X-CSE-ConnectionGUID: 3GouSs+wSa+E+NXYaJ8i3w==
-X-CSE-MsgGUID: MolbVfiASEe7zaLKFUqbuw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5307831"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5307831"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:53:36 -0800
-X-CSE-ConnectionGUID: hlTkueY1Qlyb1SW4LDzCtg==
-X-CSE-MsgGUID: C3f24M+0QJuwwOFbm7y0UQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14054361"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:53:35 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 10:53:34 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 10:53:34 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.70) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 10:53:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vOqEYX1xWqWe0EVHyU+l5CkppqJ4QxfxVT/THMvNBa38MhzfA2Qm6/tB2zZ3EYiwEsCMUhR1Hz1Osn5kBvf28FpiSLzI2Yn+75rg4ySfaf0w62YOxQJNqOkmdqrKvHZXubjOvBYO8B6E3NcsbdEIE3TACPazz2zZMu5bLCUupPlIgQW1dPpunysI8zXW6S6WfdiRCTHgbwZUgheCzmQFBmDcQ7cEGx3xtmF7PW2NX+ffYxF7DoYNze3Npg7Bkets3frXRPBYlr6e0bc9kVxtF/ALseCyPizkSW2MGJL8zFkdT0maVPKc8jUO9kodrhYLHtlHqWf8L+LfNGjQl47yFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QB+JtNOT8IXrkGKmxQ0CdzZeOB4fJYAobpYNSRYeDMA=;
- b=LKMc3E1/GH1Zl6OVVWUyT1IcvK6231Iux1XpQKuYVVoWdVDRO3OnBssj+vFBIRircg1lFkVDMxaZ4CYBvwcDeKKyNvsVxDcdQBXv9bE5KS4IXnvEl4gQxQPyorXMQynwCGKUr8FoeYVVrwSJ8sA3/A899Gs8z9Y3bRKuirWtBfkpEh8GNSPAOxZP05Ivi/RtqWa7LYCS0SwCHMZsD7DxQQvcHY+VADjqLifFhdT+UqjYNpJ9RUKqIGibm5i9Qp39MPKhI+8qsrIEZyUvP7IiODVULpwP1/nQ7fuYnVwbZsrf+6C6LmiqI5LZDIZ20xN2DqVNmhj3PhMGIc+7wfovsw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13) by DM3PPF213267FEE.namprd11.prod.outlook.com
- (2603:10b6:f:fc00::f14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 18:52:53 +0000
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 18:52:53 +0000
-Date: Thu, 3 Dec 2026 19:52:45 +0100
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: Matthieu Baerts <matttbe@kernel.org>
-CC: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
-	<netdev@vger.kernel.org>, <magnus.karlsson@intel.com>,
-	<stfomichev@gmail.com>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<tushar.vyavahare@intel.com>, <kerneljasonxing@gmail.com>,
-	<willemb@google.com>
-Subject: Re: [PATCH v6 net-next 00/15] selftests: net: adjust xskxceiver to
- drv-net
-Message-ID: <axG6fZMPFRThRpDv@boxer>
-References: <20261127150527.1122049-1-maciej.fijalkowski@intel.com>
- <87v75a1q9k.fsf@all.your.base.are.belong.to.us>
- <axFtSWtrDbAY4ras@boxer>
- <ccc5ef8c-dae0-4f64-8767-5f720f00d1b6@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTr7xQpG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989F1F0092C;
+	Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796324502;
+	bh=eWB8yeXwnubcQ1o7JRHr9gFMso0Qn9d0Mqu3DlRq94w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZTr7xQpGxl9TZnX9KGQYF7Ov39Io6kAsp8d2C5Q/2k3CsQpFeU/Qqvg28by/KMiRO
+	 BO3iEyf7lV9MA0C03MSDbgy8wwMItLCcMFP+SbglwMWJCnYEP3avQvAEsE23mnTk+p
+	 suGWhlls3B7/VTNA3xtK5kTL2chKuAxOOdIl9obI7PaDggGWj5uhHJmUHQFmKJbjIm
+	 CKuM+O7QYi8xZUw2YijgI+JkbfofAN9VPLpsBkk1dkhzXqrXIau2cgOtmbFpFwV7KZ
+	 EF2wWZ3RoD1Xdy3x1e+G6zc+MIAMepPQQLhcSYYuwL7oBoTVLNd33CoPsBmh7v94V4
+	 Q6W9Vhl8fiBfg==
+Subject: Re: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a
+ multipath route
+From: netdev-bot+sashiko@kernel.org
+To: deliran@verdict.gg
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 19:01:41 +0000
+Message-ID: <179632450109.3146.11168142309643609135@kernel.org>
+In-Reply-To: <20261202182545.19656-2-deliran@verdict.gg>
+References: <20261202182545.19656-2-deliran@verdict.gg>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ccc5ef8c-dae0-4f64-8767-5f720f00d1b6@kernel.org>
-X-ClientProxiedBy: TL2P290CA0016.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::18) To LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -139,142 +64,166 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|DM3PPF213267FEE:EE_
-X-MS-Office365-Filtering-Correlation-Id: 354a4e62-8a29-4f79-7afe-08df516ea2c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|261021135927099003|261028144727099003|10067099003|11063799006|56012099006|261022105027099003|261021121427099003|261009223027099003|261026121527099003|261102123227099003|261026140227099003|4143699003|22082099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info: 5NtWGkGSTPKAvngHNLeOO5PELYyiBqLKb13DjtXdpXBsZD48izNBTdz0c0YJr3lVZRF6tbugw3AXQu3rSAo6UDA6cTzh4Mf1X1BWLnkOFtZSBlqmvblXQT4jjYSgWdTH9qnUjfvfm8M8zc66yo2s9AQxhjJR6BJgR2HT11B3Kquz1/DyZpCeBlYHy4GcNWxhqbEqfhZqO6SusZPNLag2Yb1iBNzb2Iq9qF0w4CWudi7BbY3Vn8Ni41dQMMwlSOsc3vZapmunYzW5rigzJUGQ+LxYRdyFhc1sU2t0RxIK+FlujBaCPVuSZIiVEdOHBXRYLQsArEaTc0lu3hfpnzglP65Xs40U6VgwuwZnH3GkC5PFKdtz+eWKWq7OyXrBGMKrStre1C+4pAjMcQ2GrBJTv0jG2jdmq+PghLSHmhqRLdF53+DYiRk4X6iB1CSYhdZcCuRauMZQy3xw78QR73P5J+gynYtCkK9PAreOiap57d+rvUvYyfiaCF3QBHeR8Zf2Ta6FKN+8fnUwuVxl/ROsmSAawCQ0pglaqvX2ISfy8frOULevUWUWVZ2nceNSRuChdsTJ7Modk5CtjMwb5WXzP/aOG8RkNM3xqj+V6xCsWsK+p25ITfrbZjYFBUABv+tPGAgKBY2mxM3m+mccsxjtX9e6MB9A0lVm5+3OMIz9bHI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(261021135927099003)(261028144727099003)(10067099003)(11063799006)(56012099006)(261022105027099003)(261021121427099003)(261009223027099003)(261026121527099003)(261102123227099003)(261026140227099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?SM2dncfUKFS9b1SU7/XTa2FzTVYwbE8QkbMDggquruiUCrctqGDOKiyKhL?=
- =?iso-8859-1?Q?O1URHLAdhNdKLGi41At+0ZbWL9enN6qTm4S1wCs8QybNxyg2n1E3U2Hida?=
- =?iso-8859-1?Q?S2z9GqcXLVF4I9o1pe06a/hPIo7aQ1HJZvcmZFINOgal/w/Nt5aHo/sN33?=
- =?iso-8859-1?Q?AmCW2j0NLlIhLUOz7HD8DqsUtXwcQHo04PDx7Ewi4/MkIAoisQGI3aAY0o?=
- =?iso-8859-1?Q?e/3ZbpZhLl54HEEfBj6YIrixpo1C6wxfuxX+XIJksH2eqeSXgbzivFfXBd?=
- =?iso-8859-1?Q?xPKIf6hy0s20RagduHirVKjZedsxs0Zqmj8jW/W2kbRym8yubXmS9/5m4X?=
- =?iso-8859-1?Q?pMD0wLXRfkL4gAuehCmzG1J9L9kCzNRBvCfDRNT1nm36f2m2T293FsvWpz?=
- =?iso-8859-1?Q?nGzrSJGRynkpfJwk5joJU2V79fcRO+D5fJXc2MxhplSrU0S6mZgO+CplIx?=
- =?iso-8859-1?Q?EkxmwjSymArTgUstQpvU+zVVHJd/QBJxo3Up80pfxh6P2z9D5DcZEXzaWI?=
- =?iso-8859-1?Q?f8glHb0hs05lcKz715YS2BtXQGq0+FnIPTrRw0/SNOC7HphWBgIqlFoXIx?=
- =?iso-8859-1?Q?MSQKLylLzUsDc0cJNsGyw+UO2Oc3Lp81bFxgzQFDq2seshR9U5JJvOinfb?=
- =?iso-8859-1?Q?rJXRYxsbu0qO7uh3TdmO96OLfXHLdX+QCwIvBP7uBJrde6qu8qPoQwduy6?=
- =?iso-8859-1?Q?gE+vWVQlSsfsYv6sSgYBjssRss26z+S31Gy3FSM7OD0hQgShpt3LUUlVlZ?=
- =?iso-8859-1?Q?Y5FqSqLWUeThqQ4RWAJHSlD3p0TGneCkhVUYpSOL6pck+Y//CRMUROwNq5?=
- =?iso-8859-1?Q?YHOhOX56xAP0m1N0tKfxDJ627RAl1MKaa40MiV7kGWlaIOjZlVnNIDEA48?=
- =?iso-8859-1?Q?4i432dBnENnEwfvdedD8tfdHs2yumHonx3hMkfsBWUYvP+oQBoWpuCWCtC?=
- =?iso-8859-1?Q?/Qa28xVOd8zgZFrnM54rjhyoc+NdL/bP2s/ZDRLiauFZFnCR46QrkwtvwD?=
- =?iso-8859-1?Q?4ErvRUjgYa3jyXTFKQg5mHz5OMXCCa2U1uz74lCihvvsxoRtXP/Ot4Q9lR?=
- =?iso-8859-1?Q?JQTeo6aXIZc5Nd70zO+hyrs0+5kR+zHdMrhK8eIrz+OXTVgad0WuYx78oN?=
- =?iso-8859-1?Q?BtjRJJd5kFAgOkuVeQvaL+yVMFgv2OXMn+Epoj9EjaxEf7AH1kuZF30wOB?=
- =?iso-8859-1?Q?bE6Ci3SWbQ1++g7DzkmWzcaqgyqPxVAec1RGA7RjKPZ4grkiIF1LxIWzmL?=
- =?iso-8859-1?Q?kaGUpRSQdrwNUPJ/HX03T1EOhmdbHom81tva4GcOgENBD2ARk10Ovlkqyr?=
- =?iso-8859-1?Q?zGfAYni1Rx4ROZiK14thoG6YzoLoFreHTLQKVjkyH5mqlFOY1PAOSpLD1c?=
- =?iso-8859-1?Q?hUP7ov6BC0bFUI82NaIxOctSi9lLiv6M9ir2RV9RfhUYEb5POQYolDS/ta?=
- =?iso-8859-1?Q?Szge5vSTr6tVl9ahYcXby87cQ3g4l5H6izfrUFNh8S7tPNvNMBM36Mh2fH?=
- =?iso-8859-1?Q?J3v5BSQd3osWytGAyuhhsAVQQL9RvJ7u/QdfwG6rBs+7LutXtPVYwSZjVW?=
- =?iso-8859-1?Q?ShDB6zzv+Kw0nYbON31Ua75PhFHcGBDizT+VjvXQbaAk6HBvi15xBrvcbL?=
- =?iso-8859-1?Q?KHuy3IDrWQoBwWkD5j8n2UjCgq5zVLMBmqERBgCVQx9pX4cA9ALXkiYq6e?=
- =?iso-8859-1?Q?I5FI4xP4Ab7Ko4GoeQX+nV/IS4YqPXsgLN7plsOSjJrhNrskTk9YggElt8?=
- =?iso-8859-1?Q?M6gQM0VEwhaoFxq1Vj/q9Jt/1Y/yXUbBLz76sWRcfUj3JfXweaBc0S98xC?=
- =?iso-8859-1?Q?OaaTKDYGZ8zPa8MHAC4OegT1GCVvJ8Q=3D?=
-X-Exchange-RoutingPolicyChecked: Mq4XLujtolW5Ge/FUgyKpyw4zU9zK3Xs9LGtsJOAyAAZXeGxiWVsHDOwWaK2J0aHhQubJNeovRAzVkgdRrXz2FQV7VoMM2ptHj2vLwBGVwzKncCHCUxAA3iMoXYTKND8GSrY8rE1Fioh/jBsEvLNsSfuxWCv0vvmx7f3HJYgH7bebt8ZkkzwvQZ9wh45+HAw3oI/s+WjKtO+pBEHDMa9UmmiNb41SYvOO/bE8KnUrhd6He/hBPLY2BvVX2fPiDsBTxU+8AQrsDjVKXk6MQzR9CinGcqxRG3VxWynS0y7RdVEWv8cU55AkvHNnvPmvh8gcOg/lYeNndO1I1IeEtAuSw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 354a4e62-8a29-4f79-7afe-08df516ea2c3
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:52:52.9895
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M87usyTJO+QJoax4XXYo/qjzaQjMCxzv9yiD8ZuTG8m7On/Ff4fp7XTw5oW8OzZa94D3SJbxLru/9crW6dhzR79387r70WdHsd0uc/RLHNc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPF213267FEE
-X-OriginatorOrg: intel.com
 
-On Thu, Dec 03, 2026 at 07:19:39PM +0100, Matthieu Baerts wrote:
-> Hi Maciej,
-> 
-> On 03/12/2026 14:23, Maciej Fijalkowski wrote:
-> > On Thu, Dec 03, 2026 at 01:51:19PM +0100, Bj�rn T�pel wrote:
-> >> Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
-> >>
-> >>> [0] moved the AF_XDP test suite from selftests/bpf to selftests/net.
-> >>> This series hooks it up to drv-net, so that it runs over veth in SW CI
-> >>> and on a NIC in HW CI; so far our HW runs have been manual. We keep the
-> >>> existing xskxceiver cases rather than start from scratch.
-> >>>
-> >>> xskxceiver ran the RX and TX sides of a case as two threads of one
-> >>> process. drv-net needs a process per side, so each endpoint becomes a
-> >>> process of its own, and the two talk over xsk_peer, a small TCP control
-> >>> channel: READY separates the steps, PROGRESS paces TX by what RX has
-> >>> consumed, ABORT stops the peer after a failure, and SKIP makes the peer
-> >>> skip a case that its endpoint skips.
-> >>>
-> >>> drivers/net/xsk.py runs each case between a local and a remote
-> >>> endpoint. The remote one is always an SKB-mode xskxceiver, so the remote
-> >>> needs no zero-copy support, and both ends share the packet generation
-> >>> and validation of the cases.
-> >>> - Without NETIF, they run over a veth pair, the remote end in a
-> >>>   namespace, with the local endpoint receiving in SKB and DRV mode
-> >>>   (skb_<case> and drv_<case> variants).
-> >>> - With NETIF, the local endpoint runs in zero-copy mode once per role
-> >>>   that xskxceiver -l lists for the case (rx_<case> and tx_<case>), e.g.
-> >>>   rx_SEND_RECEIVE tests ice_clean_rx_irq_zc() and tx_SEND_RECEIVE
-> >>>   ice_xmit_zc(). ntuple rules steer the test flow to the AF_XDP queue.
-> >>> Every case also runs with the local endpoint busy polling. The single
-> >>> interface (loopback) mode is removed.
-> >>>
-> >>> Over veth, the cases that cannot pass are expected failures without
-> >>> being run: XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF and the XDP_ADJUST_TAIL_GROW
-> >>> cases, which hit veth and generic XDP limits, and
-> >>> HW_SW_{MIN,MAX}_RING_SIZE, as veth has no rings. We can keep them, drop
-> >>> them or run them on HW only. The UNALIGNED cases are expected failures
-> >>> without huge pages.
-> >>>
-> >>> Patch 1 fixes a stack overrun, 2-4 prepare the split, 5-8 make the
-> >>> endpoints separate processes and remove test_xsk.sh, 9-12 adapt the
-> >>> endpoints to two hosts and list the roles of each case, 13-14 prepare
-> >>> NetDrvEpEnv for veth, and 15 adds xsk.py.
-> >>>
-> >>> Known issues:
-> >>> - On ice, the RSS reset over netlink fails without [1], which NIPA
-> >>>   already carries.
-> >>> - BIDIRECTIONAL, STAT_RX_DROPPED and TX_QUEUE_CONSUMER do not run on
-> >>>   HW. I think BIDIRECTIONAL can go, as the rx_ and tx_ variants cover
-> >>>   both directions.
-> >>
-> >> This passed the NIPA run, right? It would be nice to get it run AF_XDP,
-> > 
-> > Yes and no ;) SW pass because it runs, HW runs were skipped.
-> > 
-> > HW runners are skipping this because of lacking bpftool. Matthieu, are you
-> > in power of installing it on hwksft build node, the way liburing is there
-> > for iou-zcrx? Only the build node needs it, to generate the xskxceiver
-> > skeleton. clang is already there, nk_forward.bpf.o builds.
-> 
-> Thank you, I didn't check why these tests were failing. Do you need a
-> specific version, or the one from Fedora 44 repo is OK? (bpftool from
-> F44 is now on the build server)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-it will be sufficient, we only needs to build skeleton as mentioned above
-so no fancy feature usage.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Thanks for getting back to me!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
-> > None of this shows on the contest page, since new tests on HW are
-> > autoignored until they pass;
-> 
-> Indeed, it might be a bit confusing... Once the tests are stable, I will
-> look at improving this.
+- [High] The new walk over every path of a multipath route in
+  __ip6_rt_update_pmtu() (net/ipv6/route.c) still sits behind the…
+- [Medium] rt6_nh_update_pmtu() adds a check-then-write on exception
+  routes that holds no lock.
 
-Awesome.
+--
 
-> 
-> Cheers,
-> Matt
-> -- 
-> Sponsored by the NGI0 Core fund.
-> 
-> 
+ipv6: Cache pmtu for all paths of a multipath route
+
+When a Packet Too Big is received, __ip6_rt_update_pmtu() now walks
+every path of a multipath route. This covers both legacy siblings and
+nexthop objects. On each path it updates an existing exception in place,
+or creates one if the reported MTU is lower than that path's MTU,
+following what IPv4 does since commit 7d3f3b4367f3.
+
+Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
+
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index df843178e5ecc..cd3672287afed 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -2917,12 +2917,63 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
+
+[ ... ]
+
+> +static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
+> +{
+> +	struct rt6_pmtu_arg *arg = _arg;
+> +	struct fib6_result *res = &arg->res;
+> +	struct rt6_info *rt;
+> +
+> +	res->nh = nh;
+> +	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
+> +	if (rt) {
+> +		/* Keep any gateway learned from a redirect. */
+> +		if (arg->mtu < dst6_mtu(&rt->dst)) {
+> +			rt6_do_update_pmtu(rt, arg->mtu);
+
+[Severity: Medium]
+Can this in-place update race with a device MTU decrease?
+
+The check and the write here run under RCU only. There is no
+rt6_exception_lock and no re-check against fib6_mtu(res). The device MTU
+change path writes the same metric under the lock:
+
+rt6_mtu_change()->fib6_nh_mtu_change()->rt6_exceptions_update_pmtu() {
+    ...
+			if (dst_metric_raw(&entry->dst, RTAX_MTU) &&
+			    rt6_mtu_change_route_allowed(idev, entry, mtu))
+				dst_metric_set(&entry->dst, RTAX_MTU, mtu);
+    ...
+}
+
+rt6_insert_exception() re-checks under the lock for this exact reason:
+
+	/* rt6_mtu_change() might lower mtu on f6i.
+	 * Only insert this exception route if its mtu
+	 * is less than f6i's mtu value.
+	 */
+	if (dst_metric_raw(&nrt->dst, RTAX_MTU) >= fib6_mtu(res)) {
+
+A possible interleaving:
+
+CPU0 (softirq, PTB mtu=1400)
+rt6_nh_update_pmtu()
+    arg->mtu (1400) < dst6_mtu(&rt->dst) (1500)
+
+CPU1 (NETDEV_CHANGEMTU to 1300)
+rt6_exceptions_update_pmtu()
+    dst_metric_set(&entry->dst, RTAX_MTU, 1300)
+
+CPU0
+rt6_do_update_pmtu(rt, 1400)
+    dst_metric_set(&rt->dst, RTAX_MTU, 1400)
+
+ip6_dst_mtu_maybe_forward() returns the raw metric without clamping it to
+the device MTU. The exception would then report 1400 on a 1300 MTU
+device until it expires (ip6_rt_mtu_expires, 600s by default).
+
+The RTF_CACHE branch for the selected dst in __ip6_rt_update_pmtu()
+already had this unlocked pattern. This patch adds a new instance that
+applies to the exceptions on every path.
+
+Should the in-place update take rt6_exception_lock and re-check
+fib6_mtu(), as rt6_insert_exception() does?
+
+> +			fib6_nh_update_exception(nh, res->f6i->fib6_src.plen,
+> +						 rt);
+> +		}
+> +		return 0;
+> +	}
+> +
+> +	if (arg->mtu >= fib6_mtu(res))
+> +		return 0;
+
+[ ... ]
+
+> @@ -2945,6 +2996,7 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
+>  
+>  	if (mtu < IPV6_MIN_MTU)
+>  		return;
+> +
+>  	if (mtu >= dst6_mtu(dst))
+>  		return;
+
+[Severity: High]
+Does this early return still block the per-path walk in the case the
+commit message describes?
+
+This check only compares against the MTU of the dst that the PTB lookup
+selected. ip6_update_pmtu() builds that lookup without protocol or
+ports:
+
+	struct flowi6 fl6 = {
+		.flowi6_oif = oif,
+		.flowi6_mark = mark ? mark : IP6_REPLY_MARK(net, skb->mark),
+		.daddr = iph->daddr,
+		.saddr = iph->saddr,
+		.flowlabel = ip6_flowinfo(iph),
+		.flowi6_uid = uid,
+	};
+
+	dst = ip6_route_output(net, NULL, &fl6);
+
+So the lookup can select path A while the flow actually uses path B.
+
+Path A may already have an MTU at or below the reported value. It may
+have a smaller link MTU, or it may still hold a lower exception after
+B's was flushed or evicted. In either case __ip6_rt_update_pmtu() returns
+here, before rcu_read_lock(), and never reaches the nexthop or sibling
+walk.
+
+For example, path A has link MTU 1400 and path B has 1500. The flow is
+hashed to B, and a router on B reports 1450. The lookup selects A, the
+check 1450 >= 1400 returns, and B keeps a PMTU of 1500. Oversized
+packets on B continue to be dropped.
+
+rt6_nh_update_pmtu() already makes its own per-path comparison:
+
+	if (arg->mtu >= fib6_mtu(res))
+		return 0;
+
+Could this check gate only the in-place update of rt6, and let the walk
+run either way?
+
+IPv4's __ip_rt_update_pmtu() has a similar old_mtu < mtu gate. However,
+the commit message here says "Compare the reported MTU with the MTU in
+use on each path".
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202182545.19656-1-deliran%40verdict.gg
