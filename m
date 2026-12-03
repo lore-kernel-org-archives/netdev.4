@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308912;
-	b=S823f4iC9biHLMhd7CwRzwIYTpNu9k0rZ4UAyYhLtRqdoenL50HFVGhfIUbEpsU5RD6c
-	 X7UkfYc0s3gvlcqN3/VB3yHU3Qzmcz2zFXcWCnGHdvvswuxH/lB2wG2Mw3kC/kCM2hmas
-	 HXEuR3yajf8snjWCJR5e6qZTnUc6UfFgZ9sPwzV9E1M1jqPz/Eq66/XEv+GrFHXkUA+dm
-	 f+H9VahXNz/gSInq+k5SDaZ2C4hDEkUoCMbHiVMIB+grLwEHYyoXYLcarFXGUrSJ+8avx
-	 JYix2IoI+HNLKYnOg+oTUqKIEoct1QEtRqtWpYG4GMQcGhKBLQn/kAsbHMI+DBmt7Hg==
+	t=1796308986;
+	b=ORrLchGViQUKijMU8zherRiKOErVDgip0cUBNXJ0l5c4nCNrxAHi+YjKy7aryH0oJlQd
+	 bkipeY4qAcIo1e/Ghi7Cu/nwlYl+UCweD8rqjGKoZ7O+2A4rjjEkRAE2ayR3K783vZDCT
+	 pe8REYAFKt/5IfrF/nC5NIsj4itN7gqGwMyEApP1sYgHJ7BV/tg+61X20wq7wGkEaIaLe
+	 fZMwtst7r50EB9IpgULl2cz+O/1gy8yfhIeAj7ltCYqjyUeE7kuI+yhdcY8SfiXZ8beOf
+	 zZmBzXnYIoxDvDah+6vke6SEseprxU5lafZYRzng8cwHaNDPmznNWMzq+NE6Tj4aZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308912;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TBhOnFgYVVl2vOi+wznTz0GLuxfTjokxAdQFUiJ8K0c=;
-	b=4FyIGA9zcBAXxJyw3Cq5RH3GV+qm1pprKijxrTFwThzqlRHik7MkO03GWJpRQWeEeDEz
-	 c40jMzEtSjldKTOIWA2DBs2CwNGBwedRRulX4ocRooqMjLtM7e/D17F3DRL+IWgyzrmtr
-	 JKIzcypmbW38GPWcxHbz/ZezEKHeKVwyVzBFnCzfiTOyhCCAmRI0zIgn7r6RBQtFiOBxP
-	 LHU0Ds/78X2/zOic6miDCFdwAVMj+4Gmj31NpmDqqPYAsdsroassNMLfoJU9FMNdNcSPj
-	 Bd+Jiitz/HfBwGk8s4Q4pAmKSzm37QncJ8zdqbZWruba3DFVEROeDGZmgsfFxvN464g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308986;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fkQiyVF+i+e2AERSx9XhCzFokuJ1AUVIhozYxtneuAY=;
+	b=rDyLLI/ll7d2sN5wZ+tUQctf6vT00Ztc5fgytSRqnF4aB7sDofSXhPR/k1+JV208Q+jz
+	 FbVhY5lJJvBVdAS+j0eD35WdheICS/HHmX8OOiG5pSRqaJZ0XlFL6bNQtPEsAHMN760FL
+	 7LcMMlgOHA2WKaJVorGKipVQJUNtj7Gmp6dOL7ugNgYmtkX1t8pzuh2A3E2OI6KMfbbp1
+	 u2FVsJ+Xu2sCa289nwucw0YjvcqT4IM0BONIhqDAioa2gZEl7w5RHGBm7Y7HJf3j6iE9g
+	 qBP876VJgnH7071aFesSgBgz67XiHIrBLK63whjKmHbTRO4/xb2ggTJ/eyT/j/Gat3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm;
-	arc=none smtp.remote-ip=95.215.58.109
-Received: from mta1.migadu.com (out-109.mta1.migadu.com [95.215.58.109])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yu4CpAdv;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE41606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE41606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A85606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A85606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VAEQJJGm
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mgtTV/4SPhEw3qyU47XG341nDAbCZIiAOy85oPnANKM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308910; v=1; x=1796913710;
- b=VAEQJJGmJfUQUREfkKJm4zjbLWJFspDHW0uSXqzcVf/SpQmpU7nw6eZc/SnOlRWSBqeDJKl9
- Y2cOFvuBUN9avh6m16TTGBCFdlEqVnhTbfBlo/JGqy/vx0qjba4zkk8s1SWbtaEdKAP6sQcuQoU
- dHDih9ARa16ZBvElEvcxGL0s=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 68008209e510de5c;
-	Thu, 03 Dec 2026 14:41:49 +0000
-X-Mizu-Trace-ID: 68008209e510de5c
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:41:14 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 03/14] lib/xarray: specify
- SLAB_MAY_ACCOUNT for radix_tree_node cache
-Message-ID: <axF_cSpKs-4U7aCo@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yu4CpAdv
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso622135f8f.2
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 06:43:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796308984; x=1796913784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fkQiyVF+i+e2AERSx9XhCzFokuJ1AUVIhozYxtneuAY=;
+        b=yu4CpAdvA1W1KbZ8BYqfXEiBGHh8WwwFuJpW8F5wK+ECu+zjo/Zi1rItSAK37FMniU
+         eeIr+DQdWrAndXhKWpi05P4U3MPVLYewwPoHmH1+FCJ2DE+OId2Fu1axeOW1fDZK5uNT
+         gBbfcmC4rcqkmZYwlEARjtHcWxouYabyeJg65HEN/FAyUSI7o96hQSwfgQc/i0eylPBo
+         PqF11R+8WtBK418x2USKE0bRD4mfefHb34gTETviNSMtQQJ8Ucj7QDVtSu3mK+7GscwP
+         H2cmCmm4YgJiF04Mz8WKmn1X8JOMU+JMbNzCy6YpYG1KmLQVLJyPNRm1KvVfgBBpVM9k
+         jcrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796308984; x=1796913784;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fkQiyVF+i+e2AERSx9XhCzFokuJ1AUVIhozYxtneuAY=;
+        b=lEO+5VXSoALTpntORY2swqU6zQs8Tx0lf7ShZzFl20488P6s1g9ZxGpYPXA82ALnY3
+         jjNdn6aEhnyilhWqqpZRoD21ve2TIEsVLKxEWjBiou4qifhoBJ0MXY2fUlh3LGSKl4vk
+         O8Jmlzr7v4aJSACPffGqd49DB34eJ34Z3twiCBmyCGyQePw10zmqgQHp6hnhhAXEmzn8
+         mN6tqAM41Mb2b3MVf7Rlqh74voFb4qcV6jYMg+pF0h/m4A9DmKsUFnX4TUdXFxUNzLcy
+         zNoCAKixiXHrRoHk3GCOG7qfdzXV3BhfiKuRhQubSFv3WNi9yJfg7zQcdJgACqDkFhkI
+         QKzg==
+X-Forwarded-Encrypted: i=1; AL+hErGF6pONyd9w94Cc/w8AgvPh0yZtcvI047X+JIqROjt3PA4tT2iu4UGAAIY433nkZT50O6peUsw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CifUtk4QHp2zoSGLNeVrgzwUj/kT6fhPEOIInrNMD34UqLzc7
+	641ltXyWyNKLw3Zus22nBXHkY47B0vgr3wur1ZOtLZDNj8NU7hk7tJ/I
+X-Gm-Gg: AZFdTZdII50rxQvpRbY7SxT04g9wF2cwSQcS5svymZ/ky8O+T5xQp7F2o1Atv1UKf8l
+	ax3DMxlUHnUFHI9buaJBCa3zjJl9j0oyQuV/cTe29aKCFa00qGXmPgAhRGrVgqRuEfkNwf0I0GY
+	dpDiJ+lQOQ8ga+ftpFTZ0AM/4yZvAFnSkKWVFJ7TbWCujeKo4ahPTNXkVIpXduodx1cJvl4peMs
+	Dl0YDffFVQNAqIHAkHa7rUqm5nooKj8xHoJR6fsjY46soM3mCYI6r4drMC15GV5B+fgmBQ//H7/
+	tILrP3Nukm69U35rKBlv2e81TV8HQ2x/66grEDQWP+XVIaavma7QBnGUZUVTxEYhhJthGpTNQCL
+	hmBEKLHyXa/ygLH/Vz0T7hfzSXK/e9fK5xUI+BWi7yGxc4KeyopfCS8Fsm8gNGNeXtoBvOtUzD6
+	MmsYVzZBdv5Q8jwwiOlpfwrNETL2bk/IRT+gBQ41npA3Pv44lg3N6HA9uQcCAVtzqvhBjSFBPTw
+	jxHBovLkmd3IfCtSqV4Etywlb9RwjQtuHl8JWFqA/6EYZZ3okTMxq280d51daDzrEyX0K+gg//a
+	NoFBefONvpfkz1GloapqkGbbnCIqMZcq/dwp2Rc=
+X-Received: by 2002:a05:6000:2403:b0:4ab:f0ca:853e with SMTP id ffacd0b85a97d-4abf0ca8557mr84708355f8f.10.1796308983849;
+        Thu, 03 Dec 2026 06:43:03 -0800 (PST)
+Received: from grower.termidesk.ru ([185.32.132.89])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm5961447f8f.41.2026.12.03.06.43.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:43:03 -0800 (PST)
+From: Alexander Martyniuk <alexevgmart@gmail.com>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alexander Martyniuk <alexevgmart@gmail.com>,
+	lvc-project@linuxtesting.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Hideaki YOSHIFUJI <yoshfuji@linux-ipv6.org>,
+	David Ahern <dsahern@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>
+Subject: [PATCH 6.1] tcp: fix NULL pointer dereference when restarting a Fast Open listener
+Date: Thu,  3 Dec 2026 17:42:52 +0300
+Message-ID: <20261203144253.831815-1-alexevgmart@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,31 +106,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-3-7c680f02a734@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 09:37:04PM +0000, Harry Yoo (Meta) wrote:
-> XArrays with XA_FLAGS_ACCOUNT (e.g. the page cache) allocate nodes with
-> __GFP_ACCOUNT, and xarray/IDR callers can also pass GFP_KERNEL_ACCOUNT
-> directly. Specify SLAB_MAY_ACCOUNT when the object may be charged to a
-> memcg. __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path: __filemap_add_folio() (i_pages has XA_FLAGS_ACCOUNT)
->   -> xas_store() -> xas_alloc() (gfp |= __GFP_ACCOUNT)
->   -> kmem_cache_alloc_lru(radix_tree_node_cachep)
-> 
-> Cc: Matthew Wilcox <willy@infradead.org>
-> Cc: linux-fsdevel@vger.kernel.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  lib/radix-tree.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
+From: Hyunwoo Kim <imv4bel@gmail.com>
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+commit aa40afa831ebfe45e40a23721711059f2ac584d4 upstream.
 
+When a valid RST is received for a Fast Open child accepted before the
+three-way handshake completes, reqsk_fastopen_remove() adds the
+request_sock to the listener's RST list if the listener is in TCP_LISTEN.
+
+An application can call shutdown(SHUT_RD) on a listener socket.
+inet_csk_listen_stop() checks rskq_rst_head without holding
+fastopenq.lock. If rskq_rst_head is NULL, it does not acquire the lock
+and therefore does not synchronize with an insertion by
+reqsk_fastopen_remove() after that function has passed the TCP_LISTEN
+check.
+
+The more likely outcome of this race, even without a subsequent
+listen(), is a leak. If reqsk_fastopen_remove() inserts a request_sock
+after inet_csk_listen_stop() observes an empty list and returns, the
+request_sock is stranded in rskq_rst_head and keeps a reference on the
+listener. The socket is already in TCP_CLOSE, so a subsequent close()
+does not call inet_csk_listen_stop() again.
+
+If listen() is called again on the same socket before the delayed list
+insertion, the insertion can overlap the queue initialization in
+reqsk_queue_alloc(). If it occurs after rskq_rst_head is set to NULL but
+before rskq_rst_tail is set to NULL, rskq_rst_head points to the
+request_sock while rskq_rst_tail is NULL.
+
+When a valid RST is later received for another accepted Fast Open child,
+rskq_rst_head is not NULL, so reqsk_fastopen_remove() attempts to write
+the request_sock pointer to rskq_rst_tail->dl_next while rskq_rst_tail is
+NULL. KASAN reports:
+
+  BUG: KASAN: null-ptr-deref in reqsk_fastopen_remove+0x147/0x210
+  Write of size 8 at addr 0000000000000088 by task swapper/3/0
+  ...
+  Call Trace:
+   <IRQ>
+   ...
+   reqsk_fastopen_remove+0x147/0x210
+   tcp_check_req+0xa70/0x1060
+   ...
+   tcp_rcv_state_process+0x1cb/0x2ae0
+   ...
+   tcp_v4_do_rcv+0x1fe/0x740
+   tcp_v4_rcv+0x1744/0x2070
+   ...
+   ip_protocol_deliver_rcu+0x5c/0x280
+   ip_local_deliver_finish+0x171/0x330
+   ip_local_deliver+0x107/0x370
+   ...
+   </IRQ>
+
+To widen the race window, the issue was reproduced after adding
+mdelay(3000) immediately after reqsk_fastopen_remove() checks that the
+listener is in TCP_LISTEN and immediately after reqsk_queue_alloc() sets
+rskq_rst_head to NULL.
+
+Make inet_csk_listen_stop() acquire fastopenq.lock regardless of the
+value of rskq_rst_head and detach the list while holding the lock. With
+this synchronization, reqsk_fastopen_remove() either inserts the
+request_sock before inet_csk_listen_stop() acquires the lock, in which
+case inet_csk_listen_stop() reclaims it, or sees that the listener is
+not in TCP_LISTEN and does not insert anything.
+
+Fixes: 0536fcc039a8 ("tcp: prepare fastopen code for upcoming listener changes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/avMkfJrXhCFXn8M_@v4bel
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Alexander Martyniuk <alexevgmart@gmail.com>
+---
+Backport fix for CVE-2026-142949
+ net/ipv4/inet_connection_sock.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 3ade0dd5cdbc..00102d364a42 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1488,17 +1488,15 @@ void inet_csk_listen_stop(struct sock *sk)
+ 
+ 		cond_resched();
+ 	}
+-	if (queue->fastopenq.rskq_rst_head) {
+-		/* Free all the reqs queued in rskq_rst_head. */
+-		spin_lock_bh(&queue->fastopenq.lock);
+-		req = queue->fastopenq.rskq_rst_head;
+-		queue->fastopenq.rskq_rst_head = NULL;
+-		spin_unlock_bh(&queue->fastopenq.lock);
+-		while (req != NULL) {
+-			next = req->dl_next;
+-			reqsk_put(req);
+-			req = next;
+-		}
++	/* Free all the reqs queued in rskq_rst_head. */
++	spin_lock_bh(&queue->fastopenq.lock);
++	req = queue->fastopenq.rskq_rst_head;
++	queue->fastopenq.rskq_rst_head = NULL;
++	spin_unlock_bh(&queue->fastopenq.lock);
++	while (req != NULL) {
++		next = req->dl_next;
++		reqsk_put(req);
++		req = next;
+ 	}
+ 	WARN_ON_ONCE(sk->sk_ack_backlog);
+ }
 -- 
-Thanks,
-Hao
+2.43.0
