@@ -1,60 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303780;
-	b=0EQKXjJL2pOyOLXTixmfgJHNTvEH76LewYQ9MocTxRK4HX7bYJeUIim+WT+RrEUZQL5H
-	 kSszSdFE5zZgZo8OM1QzwzLgNT3/E0ZZRuaXjbdnA3cwXOjEKaRezLKHeabmyQcJN1nUc
-	 5rH6rcd+Fpu03vHUVIlEXO7x3UwUXg6zRhGALAiJFD5jJptcB5b4wIPyVwsl9zvHGL47+
-	 G7IFr8av55qWgDQKR6dgGeSEAhNmL7IQBUCLPiMOl2vbpxXTwlUp8/JrFqxm0ze+SSXQ0
-	 +bC+ZWUzWQ5gvAtGB+BHAj68k4CYRgsGkKSIFmqDAF/zlpL0BbNLEj749lb6amjMmAA==
+	t=1796303813;
+	b=Dt8G+/CFtfWysT0keAZah1oobdIPljkLLOkqlGdh/3vP9h/5sN3ab2fkTYHn12avcGse
+	 bxw4iOBM9spmbFMsjOzBCAH7B29zSdSCTIyGDtmlhgbb7vGzUcQC0p9YMlgKjA7TFX+E3
+	 vCCq0tWfgtCLJSAniOQQSshC4ZC5PPen2IbGlP64OaEJil2HuPBmU7GiZfH7YzA3ZAdwU
+	 cuJrKEpKSFO70D9NK8PK1sargF3mdHZQFmuQxplh/KwYMfxPH07TRflZK7ANm4R7v6AeX
+	 lBfg9lKpe3Ojnz8vcpT6mEvOjnc6jMWuKgwgb8r4WfJv9i4iLLiPmd1+Q8dDzKsLfqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303780;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
-	b=OXz5iVUyue+WCI3VyaeWza+ZQY4ToJoT0TKhBwEi5bSK/y+ljtE4rCDA3JYkckE1Wn6d
-	 XYkI5CejlTxJMHZ5MiQHYEiHJtDeUIOreKiKx0QhFKkZ2/ESXmy/KQuXYalBzz2/kkUJM
-	 SVaPzqLUxT0cNMnquWC38wLDX8U9LGf7Bg45EUMY1E/ElDq6MN6j+RI33wgzxpAIyMO4I
-	 4M+IQn55ruNZHICaWtUPkxoGtjB9OBondRABZo9TN48m2sBwV2RCpkQ7TVMhHDHdq1c5i
-	 0JmEeA8sXkLyCYJXSz0XmERFJrY+6gaNsZpCoKs9maw4+CQdCmNbpDErDPbjOdTPv6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303813;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
+	b=gWO6j8dU7d4gTYZSJ4GriYYbq7Nh0PNCpRQl/cX6vPU1yu4nqO0D7XjvsgMmLiJxuaWw
+	 XoJAZzzE73s/FIAtlixbftf/0UWZqvGgle+W7rMGiI1N3zYUbWf3T5LH5zWZa1cfgJGc2
+	 PtrIAaepIqvMVnXrztj/MTk/3g5XfU4BDIzp9c+z4m6liC97ly6/LmpS74YXNOnJXAran
+	 uhlOMzdF/AwofV0X2iKG2PMJ9hptOw9x3IfUhJZ/aPCFMeUBTYz5TTcp1D1LsdsLoZy46
+	 NrT9NCj6r0S0MJ8rsbLQPNuu5ikwIhtL1gnnZODyrIar26arxQILiKoUbVF/X1T2Fzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3IO3p73;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="PeLSJu/c";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A322;
-	Thu,  3 Dec 2026 13:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BC8606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 13:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BC8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F3C1F000C1;
-	Thu,  3 Dec 2026 13:16:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303780;
-	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aLPBajyHNeXoyrDAJ9XQFiCfS7u1jqeRTAQGwT450RiuuYMe4HobK+6Z+JZ23QdUP
-	 +nrlIM/glhWK8A3I+d1WcjyREMKZs2wKEXnRz33kML+U2U+7r1konaa7Fpv/Rhn8uH
-	 ZQO7daIj5txScc6Z6qTF6BNKQdi2j7aGpLuOqiXcGfuGVgirHZ4wjHtKL7qCV9iCZT
-	 8T6QtH+YSJpO8aP/9KHHMTzS9m1yQnqkPJBFILP/Fb64OwCpfh/q7YFS0Oe3dHniY4
-	 yLIc0VKRbHpJoRufhi/nzfVjUx4XXnAVhQaPc1NSo3PEF/acwXvi1BQCtPT96EQME0
-	 +AKHj5Hlo7Fgg==
-Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com,
- leon@kernel.org, linux-rdma@vger.kernel.org, msanalla@nvidia.com,
- mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
-Date: Thu, 03 Dec 2026 13:16:18 +0000
-Message-ID: <179630377858.3146.2768042714544546840@kernel.org>
-In-Reply-To: <20261202131331.3445566-1-tariqt@nvidia.com>
-References: <20261202131331.3445566-1-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3IO3p73;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=PeLSJu/c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796303811;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
+	b=V3IO3p73T+gUl+aEEXjPLBufRuqJb/8aiZM2MoWgFJjGbwRP7NZktzhHB/7XoD2QymiK6b
+	1UVdc8QXbmVzYUgQGwZ70jjNCj88u3D8cWis0GNwtjKyOP9V4sBQMS75fFWzC0sbgc1tEc
+	hAFvqMfVDOUY9mSGsjr6Ibk7yP02ZIU=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-453-6DoST_6GOEq7HbT7BmEMdw-1; Thu, 3 Dec 2026 13:16:49 +0000
+X-MC-Unique: 6DoST_6GOEq7HbT7BmEMdw-1
+X-Mimecast-MFC-AGG-ID: 6DoST_6GOEq7HbT7BmEMdw_1796303808
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso110991575e9.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 05:16:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796303808; x=1796908608; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
+        b=PeLSJu/cOvPQfN5zhh3RfITpx1fqfAffx471uOv5du30aC/A/Cz3fVX3mwFGpRR9Lj
+         GrlEtZj7myAZS9gCdKFBIz/UI6oAC4+dSgP/2jI6oG9wkPm4R6wcskXIcDVE/0h/s0Vp
+         imr9IjKTvGoLNaRwAZ43U//0IuzBgPUK2eDHIGvCRE4BubgipEClAB0QH7/aKAqeZlny
+         4mEdO0LG2NbnL24qMuwrF8KLphQ452d6x/tlLwG0F6PSdAYyD4ZgPUm/6DUKhiXrzcES
+         CTHvYK6m7PPwqTlT4GlGw4xjD1YH7PzjphIesvj8afZV/6f7xZT4bb34s/kGG64P8iMf
+         0AEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796303808; x=1796908608;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
+        b=RNtoyjMMYAMuBHkxVhZucgiEMgeCCTcpWX2BV6WzeEFQ4OI/S86ZAcQOegBx3GbUt/
+         4edf5p6caa0Ti5h26d0kiNF9c23VqmkC4u0cM6Ipv7QkMmgstOGE2lCUbg51qXoDB4MK
+         73uFRG9bh+SieV5hDNAjDtNc75BKzcev2VJosIhf+7KHRJozTnCK6KOYXRYzNpabHeIb
+         dNrq1MQFdEpTRM2FyuLG3DqO86dlMmw7Y/Jy1uI4AYJVlbAfTt2ZESch0NAzF0YbmpUG
+         PHTSXEZmyytgSwEFkvHITK7HZldu77ubRPnVdhCUXj5X6waHXQcDRHr/k7HFyc1jllrp
+         FNZw==
+X-Gm-Message-State: APuU4Z+jPyVtZEkOUP3PLuRi0Z9+zJSACYaldcfwV0nSN7JFEZFj+6/h
+	r7S6yDHH1kQVnt75TnkwLzP49CRH9nhvZ3s4sw5IsMNyFWdkC3Zu7tBlX/lWhVtZyxkTedVsyS6
+	PIlEZtqyq4EFnPjVROTQSPoo8LCu++kJA/B7qCXTCx3Uco3/E9fqyaaYH5x9S7o2EgA==
+X-Gm-Gg: AZFdTZetbTCf2HYWqruwpVO7GcVjTyq+eN/JSCq8hAiaCbnzOog9RVl8EUYuye8QKVs
+	oOB0t4lYXg28LZUDfjAdZatp6gVGTnPB8/wgTT5F9bawfchtP+gMjMRsIrhrS6h13HAA9zcnOvS
+	5wqsBly4wH1nPtDKsxLBp7a+zQZI6EzwOoCEMv7rcPqGsN22/iyoXoY4asxyLwyMTWd0auj+odi
+	ULSzAN9vax+kgUNajXbkHuxL8DqsOPR0/3nkq8xl2KHv+sN6CObBcDMhq6XujQw/fRwtekMkhgT
+	Djqwh2SIl7cuSc33oODjvdspJG5XstLMslurSLW5zvz8Vg9U3zrZQ2KAJZERVkMii94olptF3TR
+	CmgPno1VjeoJmVssFdLGMTpJJxHSX7TpoaWXNWZffsQ==
+X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr554621365e9.9.1796303808090;
+        Thu, 03 Dec 2026 05:16:48 -0800 (PST)
+X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr554620645e9.9.1796303807381;
+        Thu, 03 Dec 2026 05:16:47 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055483sm79150225e9.6.2026.12.03.05.16.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:16:46 -0800 (PST)
+Date: Thu, 3 Dec 2026 08:16:43 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Shahar Shitrit <shshitrit@nvidia.com>
+Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
+	virtualization@lists.linux.dev, parav@nvidia.com, yohadt@nvidia.com,
+	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
+	kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+	edumazet@google.com, danielj@nvidia.com
+Subject: Re: [PATCH net-next v24 06/14] virtio_net: Query and set flow filter
+ caps
+Message-ID: <20261203081523-mutt-send-email-mst@kernel.org>
+References: <20261202150502.3350030-1-shshitrit@nvidia.com>
+ <20261202150502.3350030-7-shshitrit@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,108 +118,440 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202150502.3350030-7-shshitrit@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says the request is refused "before any
-  register write".
-
---
-
-net/mlx5e: Fix shared buffer size underflow
-
-This commit adds a check to port_update_shared_buffer() that rejects a
-request when the new headroom is larger than the current headroom plus
-the lossy egress and lossless ingress pools. Without the check, the u32
-shared_buffer_size wraps and the wrapped split is written to SBPR.
-
-> Refuse such a request before any register write.
-
-Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
-prio-to-buffer mapping and the buffer sizes? More detail is inline
-below.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> index 4720523813b97..622ea8d9b12a5 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
->  			    lossless_ipool.size;
->  	shared_buffer_size = total_buffer_size - new_headroom_size;
+On Wed, Dec 02, 2026 at 05:04:54PM +0200, Shahar Shitrit wrote:
+> When probing a virtnet device, attempt to read the flow filter
+> capabilities. In order to use the feature the caps must also
+> be set. For now setting what was read is sufficient.
+> 
+> This patch adds uapi definitions virtio_net flow filters define in
+> version 1.4 of the VirtIO spec.
+> 
+> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+> Signed-off-by: Daniel Jurgens <danielj@nvidia.com>
+> Reviewed-by: Parav Pandit <parav@nvidia.com>
+> ---
+>  drivers/net/virtio_net.c           | 237 +++++++++++++++++++++++++++++
+>  include/uapi/linux/virtio_net_ff.h |  91 +++++++++++
+>  2 files changed, 328 insertions(+)
+>  create mode 100644 include/uapi/linux/virtio_net_ff.h
+> 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3159638..03aea14da492e 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -27,6 +27,10 @@
+>  #include <net/netdev_queues.h>
+>  #include <net/xdp_sock_drv.h>
+>  #include <net/page_pool/helpers.h>
+> +#include <linux/virtio_admin.h>
+> +#include <net/ipv6.h>
+> +#include <net/ip.h>
+> +#include <uapi/linux/virtio_net_ff.h>
 >  
-> -	if (shared_buffer_size < 4) {
-> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
+>  static int napi_weight = NAPI_POLL_WEIGHT;
+>  module_param(napi_weight, int, 0444);
+> @@ -284,6 +288,14 @@ static const struct virtnet_stat_desc virtnet_stats_tx_speed_desc_qstat[] = {
+>  	VIRTNET_STATS_DESC_TX_QSTAT(speed, ratelimit_packets, hw_drop_ratelimits),
+>  };
+>  
+> +struct virtnet_ff {
+> +	struct virtio_device *vdev;
+> +	bool ff_supported;
+> +	struct virtio_net_ff_cap_data *ff_caps;
+> +	struct virtio_net_ff_cap_mask_data *ff_mask;
+> +	struct virtio_net_ff_actions *ff_actions;
+> +};
+> +
+>  #define VIRTNET_Q_TYPE_RX 0
+>  #define VIRTNET_Q_TYPE_TX 1
+>  #define VIRTNET_Q_TYPE_CQ 2
+> @@ -475,6 +487,8 @@ struct virtnet_info {
+>  
+>  	struct virtio_net_rss_config_hdr *rss_hdr;
+>  
+> +	struct virtnet_ff ff;
+> +
+>  	/* Must be last as it ends in a flexible-array member. */
+>  	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+>  		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+> @@ -518,6 +532,7 @@ static struct sk_buff *virtnet_skb_append_frag(struct receive_queue *rq,
+>  static void virtnet_xsk_completed(struct send_queue *sq, int num);
+>  static void free_unused_bufs(struct virtnet_info *vi);
+>  static void virtnet_del_vqs(struct virtnet_info *vi);
+> +static void remove_vq_common(struct virtnet_info *vi);
+>  
+>  enum virtnet_xmit_type {
+>  	VIRTNET_XMIT_TYPE_SKB,
+> @@ -5794,6 +5809,199 @@ static const struct netdev_stat_ops virtnet_stat_ops = {
+>  	.get_base_stats		= virtnet_get_base_stats,
+>  };
+>  
+> +static size_t get_mask_size(u16 type)
+> +{
+> +	switch (type) {
+> +	case VIRTIO_NET_FF_MASK_TYPE_ETH:
+> +		return sizeof(struct ethhdr);
+> +	case VIRTIO_NET_FF_MASK_TYPE_IPV4:
+> +		return sizeof(struct iphdr);
+> +	case VIRTIO_NET_FF_MASK_TYPE_IPV6:
+> +		return sizeof(struct ipv6hdr);
+> +	case VIRTIO_NET_FF_MASK_TYPE_TCP:
+> +		return sizeof(struct tcphdr);
+> +	case VIRTIO_NET_FF_MASK_TYPE_UDP:
+> +		return sizeof(struct udphdr);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+> +{
+> +	size_t ff_mask_size = sizeof(struct virtio_net_ff_cap_mask_data) +
+> +			      sizeof(struct virtio_net_ff_selector) *
+> +			      VIRTIO_NET_FF_MASK_TYPE_MAX;
+> +	struct virtio_admin_cmd_query_cap_id_result *cap_id_list;
+> +	struct virtio_net_ff_selector *sel;
+> +	unsigned long sel_types = 0;
+> +	size_t real_ff_mask_size;
+> +	int err;
+> +	int i;
+> +
+> +	if (!vdev->config->admin_cmd_exec)
+> +		return -EOPNOTSUPP;
+> +
+> +	cap_id_list = kzalloc(sizeof(*cap_id_list), GFP_KERNEL);
+> +	if (!cap_id_list)
+> +		return -ENOMEM;
+> +
+> +	err = virtio_admin_cap_id_list_query(vdev, cap_id_list);
+> +	if (err)
+> +		goto err_cap_list;
+> +
+> +	if (!(virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_RESOURCE_CAP) &&
+> +	      virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_SELECTOR_CAP) &&
+> +	      virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_ACTION_CAP))) {
+> +		err = -EOPNOTSUPP;
+> +		goto err_cap_list;
+> +	}
+> +
+> +	ff->ff_caps = kzalloc(sizeof(*ff->ff_caps), GFP_KERNEL);
+> +	if (!ff->ff_caps) {
+> +		err = -ENOMEM;
+> +		goto err_cap_list;
+> +	}
+> +
+> +	err = virtio_admin_cap_get(vdev,
+> +				   VIRTIO_NET_FF_RESOURCE_CAP,
+> +				   ff->ff_caps,
+> +				   sizeof(*ff->ff_caps));
+> +
+> +	if (err)
+> +		goto err_ff;
+> +
+> +	if (!le32_to_cpu(ff->ff_caps->groups_limit) ||
+> +	    !le32_to_cpu(ff->ff_caps->classifiers_limit) ||
+> +	    !le32_to_cpu(ff->ff_caps->rules_limit) ||
+> +	    !le32_to_cpu(ff->ff_caps->rules_per_group_limit) ||
+> +	    !ff->ff_caps->selectors_per_classifier_limit) {
+> +		err = -EINVAL;
+> +		goto err_ff;
+> +	}
+> +
+> +	/* VIRTIO_NET_FF_MASK_TYPE start at 1 */
+> +	for (i = 1; i <= VIRTIO_NET_FF_MASK_TYPE_MAX; i++)
+> +		ff_mask_size += get_mask_size(i);
+> +
+> +	ff->ff_mask = kzalloc(ff_mask_size, GFP_KERNEL);
+> +	if (!ff->ff_mask) {
+> +		err = -ENOMEM;
+> +		goto err_ff;
+> +	}
+> +
+> +	err = virtio_admin_cap_get(vdev,
+> +				   VIRTIO_NET_FF_SELECTOR_CAP,
+> +				   ff->ff_mask,
+> +				   ff_mask_size);
+> +
+> +	if (err)
+> +		goto err_ff_mask;
+> +
+> +	ff->ff_mask->count = min_t(u8, ff->ff_mask->count,
+> +				   VIRTIO_NET_FF_MASK_TYPE_MAX);
+> +
+> +	ff->ff_actions = kzalloc(sizeof(*ff->ff_actions) +
+> +					VIRTIO_NET_FF_ACTION_MAX,
+> +					GFP_KERNEL);
+> +	if (!ff->ff_actions) {
+> +		err = -ENOMEM;
+> +		goto err_ff_mask;
+> +	}
+> +
+> +	err = virtio_admin_cap_get(vdev,
+> +				   VIRTIO_NET_FF_ACTION_CAP,
+> +				   ff->ff_actions,
+> +				   sizeof(*ff->ff_actions) + VIRTIO_NET_FF_ACTION_MAX);
+> +
+> +	if (err)
+> +		goto err_ff_action;
+> +
+> +	ff->ff_actions->count = min_t(u8, ff->ff_actions->count,
+> +				      VIRTIO_NET_FF_ACTION_MAX);
+> +	if (!ff->ff_actions->count) {
+> +		err = -EINVAL;
+> +		goto err_ff_action;
+> +	}
+> +
+> +	err = virtio_admin_cap_set(vdev,
+> +				   VIRTIO_NET_FF_RESOURCE_CAP,
+> +				   ff->ff_caps,
+> +				   sizeof(*ff->ff_caps));
+> +	if (err)
+> +		goto err_ff_action;
+> +
+> +	real_ff_mask_size = sizeof(struct virtio_net_ff_cap_mask_data);
+> +	sel = (void *)&ff->ff_mask->selectors;
+> +
+> +	for (i = 0; i < ff->ff_mask->count; i++) {
+> +		/* If the selector type is unknown it may indicate the spec
+> +		 * has been revised to include new types of selectors
+> +		 */
+> +		if (!sel->type || sel->type > VIRTIO_NET_FF_MASK_TYPE_MAX)
+> +			break;
+> +
+> +		if (sel->length != get_mask_size(sel->type) ||
+> +		    test_and_set_bit(sel->type, &sel_types)) {
+> +			err = -EPROTO;
+> +			goto err_ff_action;
+> +		}
+> +		real_ff_mask_size += sizeof(*sel) + sel->length;
+> +		if (real_ff_mask_size > ff_mask_size) {
+> +			err = -EPROTO;
+> +			goto err_ff_action;
+> +		}
+> +		sel = (void *)sel + sizeof(*sel) + sel->length;
+> +	}
+> +	ff->ff_mask->count = i;
+> +
+> +	err = virtio_admin_cap_set(vdev,
+> +				   VIRTIO_NET_FF_SELECTOR_CAP,
+> +				   ff->ff_mask,
+> +				   real_ff_mask_size);
+> +	if (err)
+> +		goto err_ff_action;
+> +
+> +	err = virtio_admin_cap_set(vdev,
+> +				   VIRTIO_NET_FF_ACTION_CAP,
+> +				   ff->ff_actions,
+> +				   sizeof(*ff->ff_actions) + ff->ff_actions->count);
+> +	if (err)
+> +		goto err_ff_action;
+> +
+> +	ff->vdev = vdev;
+> +	ff->ff_supported = true;
+> +
+> +	kfree(cap_id_list);
+> +
+> +	return 0;
+> +
+> +err_ff_action:
+> +	kfree(ff->ff_actions);
+> +	ff->ff_actions = NULL;
+> +err_ff_mask:
+> +	kfree(ff->ff_mask);
+> +	ff->ff_mask = NULL;
+> +err_ff:
+> +	kfree(ff->ff_caps);
+> +	ff->ff_caps = NULL;
+> +err_cap_list:
+> +	kfree(cap_id_list);
+> +
+> +	return err;
+> +}
+> +
+> +static void virtnet_ff_cleanup(struct virtnet_ff *ff)
+> +{
+> +	if (!ff->ff_supported)
+> +		return;
+> +
+> +	kfree(ff->ff_actions);
+> +	kfree(ff->ff_mask);
+> +	kfree(ff->ff_caps);
+> +	ff->ff_supported = false;
+> +}
+> +
+>  static void virtnet_freeze_down(struct virtio_device *vdev)
+>  {
+>  	struct virtnet_info *vi = vdev->priv;
+> @@ -5811,6 +6019,10 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_detach(vi->dev);
+>  	netif_tx_unlock_bh(vi->dev);
+> +
+> +	rtnl_lock();
+> +	virtnet_ff_cleanup(&vi->ff);
+> +	rtnl_unlock();
+>  }
 
-[Severity: Medium]
-Can a request rejected here leave SBCM already reprogrammed?
 
-mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
-MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
-current config. It then calls mlx5e_port_manual_buffer_config() once.
-In that function the PRIO2BUFFER block runs first:
+So do we need rtnl_lock around virtnet_ff_cleanup?
+Because below it is called without rtnl_lock.
 
-mlx5e_port_manual_buffer_config() {
-    ...
-	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
-		...
-		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
-					  port_buff_cell_sz, &port_buffer, &update_buffer);
-    ...
-}
-
-If the remap flips the lossy bit on any buffer, update_buffer_lossy()
-writes the pool config right away:
-
-update_buffer_lossy() {
-    ...
-	if (changed) {
-		...
-		err = port_update_pool_cfg(mdev, port_buffer);
-    ...
-}
-
-When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
-MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
-the new lossy bits and the old sizes.
-
-Next, the SIZE block passes the coarser spare_buffer_size check. Then
-port_set_buffer()->port_update_shared_buffer() reaches the new condition
-and returns -EINVAL. PBMC is never written, and
-mlx5e_port_manual_buffer_config() returns before it gets here:
-
-	if (update_prio2buffer)
-		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
-
-The device is then left with SBCM pool bindings for the new
-lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
-PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
-and user space only sees -EINVAL.
-
-This can be reached with mlnx_qos using both --prio2buffer and
---buffer_size, as long as the remap flips a lossy bit and the requested
-headroom passes the PBMC spare check but is larger than the current
-headroom plus both pools.
-
-The missing rollback is older than this patch, since the existing
-spare_buffer_size reject behaves the same way. However, the commit
-message says the request is refused before any register write.
-
-Should the shared buffer admission check move ahead of
-update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
-could the commit message be reworded so it doesn't make that claim?
-
->  		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
->  		return -EINVAL;
+>  
+>  static int init_vqs(struct virtnet_info *vi);
+> @@ -5838,6 +6050,20 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  			goto err_destroy_pools;
 >  	}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202131331.3445566-1-tariqt%40nvidia.com
+>  
+> +	/*
+> +	 * Initialize flow filters. Not supported is an acceptable and common
+> +	 * return code
+> +	 */
+> +	rtnl_lock();
+> +	err = virtnet_ff_init(&vi->ff, vi->vdev);
+> +	if (err && err != -EOPNOTSUPP) {
+> +		rtnl_unlock();
+> +		virtnet_freeze_down(vi->vdev);
+> +		remove_vq_common(vi);
+> +		return err;
+> +	}
+> +	rtnl_unlock();
+> +
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_attach(vi->dev);
+>  	netif_tx_unlock_bh(vi->dev);
+> @@ -7142,6 +7368,15 @@ static int virtnet_probe(struct virtio_device *vdev)
+>  
+>  	virtio_device_ready(vdev);
+>  
+> +	/* Initialize flow filters. Not supported is an acceptable and common
+> +	 * return code
+> +	 */
+> +	err = virtnet_ff_init(&vi->ff, vi->vdev);
+> +	if (err && err != -EOPNOTSUPP) {
+> +		rtnl_unlock();
+> +		goto free_unregister_netdev;
+> +	}
+> +
+>  	if (vi->has_rss || vi->has_rss_hash_report) {
+>  		if (!virtnet_commit_rss_command(vi)) {
+>  			dev_warn(&vdev->dev, "RSS disabled because committing failed.\n");
+> @@ -7226,6 +7461,7 @@ static int virtnet_probe(struct virtio_device *vdev)
+>  
+>  free_unregister_netdev:
+>  	unregister_netdev(dev);
+> +	virtnet_ff_cleanup(&vi->ff);
+>  free_failover:
+>  	net_failover_destroy(vi->failover);
+>  free_page_pools:
+> @@ -7275,6 +7511,7 @@ static void virtnet_remove(struct virtio_device *vdev)
+>  	virtnet_free_irq_moder(vi);
+>  
+>  	unregister_netdev(vi->dev);
+> +	virtnet_ff_cleanup(&vi->ff);
+>  
+>  	net_failover_destroy(vi->failover);
+>  
+> diff --git a/include/uapi/linux/virtio_net_ff.h b/include/uapi/linux/virtio_net_ff.h
+> new file mode 100644
+> index 0000000000000..f9e771a0baff1
+> --- /dev/null
+> +++ b/include/uapi/linux/virtio_net_ff.h
+> @@ -0,0 +1,91 @@
+> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+> + *
+> + * Header file for virtio_net flow filters
+> + */
+> +#ifndef _LINUX_VIRTIO_NET_FF_H
+> +#define _LINUX_VIRTIO_NET_FF_H
+> +
+> +#include <linux/types.h>
+> +#include <linux/stddef.h>
+> +
+> +#define VIRTIO_NET_FF_RESOURCE_CAP 0x800
+> +#define VIRTIO_NET_FF_SELECTOR_CAP 0x801
+> +#define VIRTIO_NET_FF_ACTION_CAP 0x802
+> +
+> +/**
+> + * struct virtio_net_ff_cap_data - Flow filter resource capability limits
+> + * @groups_limit: maximum number of flow filter groups supported by the device
+> + * @classifiers_limit: maximum number of classifiers supported by the device
+> + * @rules_limit: maximum number of rules supported device-wide across all groups
+> + * @rules_per_group_limit: maximum number of rules allowed in a single group
+> + * @last_rule_priority: priority value associated with the lowest-priority rule
+> + * @selectors_per_classifier_limit: maximum selectors allowed in one classifier
+> + */
+> +struct virtio_net_ff_cap_data {
+> +	__le32 groups_limit;
+> +	__le32 classifiers_limit;
+> +	__le32 rules_limit;
+> +	__le32 rules_per_group_limit;
+> +	__u8 last_rule_priority;
+> +	__u8 selectors_per_classifier_limit;
+> +	/* private: */
+> +	__u8 reserved[2];
+> +};
+> +
+> +/**
+> + * struct virtio_net_ff_selector - Selector mask descriptor
+> + * @type: selector type, one of VIRTIO_NET_FF_MASK_TYPE_* constants
+> + * @flags: selector flags, see VIRTIO_NET_FF_MASK_F_* constants
+> + * @reserved: must be set to 0 by the driver and ignored by the device
+> + * @length: size in bytes of @mask
+> + * @reserved1: must be set to 0 by the driver and ignored by the device
+> + * @mask: variable-length mask payload for @type, length given by @length
+> + *
+> + * A selector describes a header mask that a classifier can apply. The format
+> + * of @mask depends on @type.
+> + */
+> +struct virtio_net_ff_selector {
+> +	__u8 type;
+> +	__u8 flags;
+> +	__u8 reserved[2];
+> +	__u8 length;
+> +	__u8 reserved1[3];
+> +	__u8 mask[] __counted_by(length);
+> +};
+> +
+> +#define VIRTIO_NET_FF_MASK_TYPE_ETH  1
+> +#define VIRTIO_NET_FF_MASK_TYPE_IPV4 2
+> +#define VIRTIO_NET_FF_MASK_TYPE_IPV6 3
+> +#define VIRTIO_NET_FF_MASK_TYPE_TCP  4
+> +#define VIRTIO_NET_FF_MASK_TYPE_UDP  5
+> +#define VIRTIO_NET_FF_MASK_TYPE_MAX  VIRTIO_NET_FF_MASK_TYPE_UDP
+> +
+> +/**
+> + * struct virtio_net_ff_cap_mask_data - Supported selector mask formats
+> + * @count: number of entries in @selectors
+> + * @reserved: must be set to 0 by the driver and ignored by the device
+> + * @selectors: packed array of struct virtio_net_ff_selector.
+> + */
+> +struct virtio_net_ff_cap_mask_data {
+> +	__u8 count;
+> +	__u8 reserved[7];
+> +	__u8 selectors[];
+> +};
+> +
+> +#define VIRTIO_NET_FF_MASK_F_PARTIAL_MASK (1 << 0)
+> +
+> +#define VIRTIO_NET_FF_ACTION_DROP 1
+> +#define VIRTIO_NET_FF_ACTION_RX_VQ 2
+> +#define VIRTIO_NET_FF_ACTION_MAX  VIRTIO_NET_FF_ACTION_RX_VQ
+> +/**
+> + * struct virtio_net_ff_actions - Supported flow actions
+> + * @count: number of supported actions in @actions
+> + * @reserved: must be set to 0 by the driver and ignored by the device
+> + * @actions: array of action identifiers (VIRTIO_NET_FF_ACTION_*)
+> + */
+> +struct virtio_net_ff_actions {
+> +	__u8 count;
+> +	__u8 reserved[7];
+> +	__u8 actions[] __counted_by(count);
+> +};
+> +#endif
+> -- 
+> 2.49.0
+> 
