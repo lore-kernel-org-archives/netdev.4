@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313104;
-	b=lbM9qZ3sZu1gZa98pAmdrga4/Dwl6ycENWLzbK7Y9R+U/M9gMwjceNVltHcJgpOgKFeM
-	 ysyXCdEoFNrIjArtVqVy6/EtcbD4bT4ZqiZWzKWIxTou3XcZk5t8wTy8vNnslMN0OiSi5
-	 200yuditNiW9rOqAXPHGf/MhuR/R4rdzR0E5UHrheP7j7oYzP8rBH0lVQ9p8R/4iI1lkl
-	 BSk37BkF397K7igqT3c9lkAVXPyY3vUnlyu2CxliRBtCUV5dC4/fzag0g6Xn6b/GYbbvC
-	 kC9YZSFnp3qngf0HM37QovxheWJAzJ2u82ALug86Q0L6/gxL116WCBTXeTz+EzJF3Fw==
+	t=1796313111;
+	b=tSh2sA6G2UBgN6hJIeZrl9bZjY97y5B6YK5YlFrK4m+exhO1QFPyZopbVnOQrSGCh2aT
+	 9WMXmMbgKlQLG72bLPndGNajddVzuPzUGOqUPtLWOZSaBf+v1VXyFXZEb8XqRlmRok1xF
+	 mF25ECk2BcwOjcxcUAxAV85H8lGpwiaIIeDZp9yUXkgwPZxOPoXHwTECyp6/anSUVzWZF
+	 AZYzIs3v+DU9mM20Qlj02TepSZi1DhJR2ICuu9GnwpCG1qXI0MZq0SXRbcMZb12WrjGtg
+	 uxXuYGgmWJykcmHB3ykymC/lKiAYNdBdQlqVHKn5HxBYCxKv5dslWW/nI6UicX2o08w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313111;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5RwAtz8ohu1gcFxNQczZB5jG4Jk828al1RtfKSEPzyY=;
-	b=qAhA5X6mQRa+DS4LnrDNRv2UOQH4LVu55SOFZzjwriqJPNEORKI/Mk0K6e0YLOTaS4SX
-	 /W1jWNly62u4ubVXyfFaNfEsD3zqeq5uO3pwcG07Kv0k031rGiDKk9Lj0jOcsvinWZBTQ
-	 zqVG+/dFLq1x8dnGjRmKqqKffmFsI/p/Wih8C3S5n4JHCJf+S7xzqhwxvbd56N0lWDTwS
-	 Nm1c7kBg2KH9Nu7FYmXzAQHGY/SnwPFhgEXJsuj2SDUlJrVrPIwEe2Wtb7BIusRusszmB
-	 EifldqQb7Bn+ky3X+3rM0GQP7hWtrYU1og5mLwziSn0jGDRDHtgJgJzPLQu9+waBrLA==
+	bh=2Kv/nMw7iiHkK0gFSoc2yc/j0xxBvgbsCTcEitTnMwY=;
+	b=FgknvBwY7emZ06cwYXfpKUFrKUMEgkGpuqCqgBx5kZyTnpODUzgk+896v7KWDMlOYD9d
+	 jKPfdzE8SUbbVECV/W7cK51LiQIBaWH6xeCP5psf5944CmBp7jxhbxBiUE/am8pzvf6WM
+	 8oM2icxdAJ/o+XA5W95B3ZUQutjsXsOON1+u3Zqt0Uv1olUl+0JHHHTZ+ODdRdn1msrzN
+	 ir+tB198Rk2slb4AR+xd6c4tvOabp/F5t2tY7R7EwgURVuHUCvXS250jUojbk0f8A/4Z4
+	 8XM2AXYLmtCkogd/KZfVnEevTnQoL+hQts4LP8bEwcCghyEnulhBL0TARZR/goftCGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kg/s0cuP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4JMOqlw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0E3606A322;
-	Thu,  3 Dec 2026 15:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960D7606A32D;
+	Thu,  3 Dec 2026 15:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kg/s0cuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A401F000C1;
-	Thu,  3 Dec 2026 15:51:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4JMOqlw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F9631F00924;
+	Thu,  3 Dec 2026 15:51:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313103;
-	bh=5RwAtz8ohu1gcFxNQczZB5jG4Jk828al1RtfKSEPzyY=;
+	s=k20260515; t=1796313111;
+	bh=2Kv/nMw7iiHkK0gFSoc2yc/j0xxBvgbsCTcEitTnMwY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kg/s0cuPW9vc3ogGm5/9lz93jFl2C1X08VcqCyux/YKpIakHVT1csa8a+ALBOI0Kj
-	 pIKMMBuLFoEDfsiwYMtyc2sIS10+zSCMk3gDcgC+vJiLbRtrcSY0bCFJqfTP0AH8cI
-	 9n5iuXSmXhFeK2qLFFZ/BK9Kf1QIxO0qK5Npeay02bcgpPapRnHgrtttMQ/WPCyv3y
-	 57lqfST9PfIFU2oQbmDNQhplIW4cKhjQsR9AEnJ5yAqaArY85G5iYvzyScpd03AK4K
-	 2Jnyp41UzYXwEhM5T47m5U64BvVZ5TZl7/Vb4CNPrmZ1gtycRzCJbkVZRNhRuh997F
-	 1R+ur2nQ4RSDw==
-Subject: Re: [PATCH net-next v24 02/14] virtio_pci: Fix sleeping under
- spinlock in admin command path
+	b=n4JMOqlw/74mc6wTvw33le77Yemlquon3fATfYMj2Meyo9+yXYcr09Ejl3Ydmk2g1
+	 V2fAj+F7473SSNrbvVI5mYgY2h+yDetwK7kKdS/616G0F08oIme6vOQQDB6XufVgpc
+	 EYouzGS1EixkdM4grhB8FPcFVdzmxa9YgwtY3zTPnWjNXkv2EwK7XpZP94PCJtw6Ad
+	 LgIikch1Yz6V7WUKBKO9dDBdbNa01TzWcxrA/vtmONupwBvITGGzinaDK5oAKM6oho
+	 O8fcuCsdvkDUxtTR8Xn9LEJasPZW0iFfNUwdBklowD6d8TfQ4iTXty6JwmJlJzUmT6
+	 9kMqJumYWBHRQ==
+Subject: Re: [PATCH net-next v24 07/14] virtio_net: Create a FF group for
+ ethtool steering
 From: netdev-bot+sashiko@kernel.org
 To: shshitrit@nvidia.com
 Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
  yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
  jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  edumazet@google.com, danielj@nvidia.com
-Date: Thu, 03 Dec 2026 15:51:42 +0000
-Message-ID: <179631310252.3146.17412875041611432271@kernel.org>
-In-Reply-To: <20261202150502.3350030-3-shshitrit@nvidia.com>
-References: <20261202150502.3350030-3-shshitrit@nvidia.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 15:51:49 +0000
+Message-ID: <179631310987.3146.7301573743614179602@kernel.org>
+In-Reply-To: <20261202150502.3350030-8-shshitrit@nvidia.com>
+References: <20261202150502.3350030-8-shshitrit@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,200 +66,182 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-- [Low] When virtqueue_add_sgs() returns -ENOSPC,
-  virtqueue_exec_admin_cmd() keeps polling: mutex_unlock(),…
-- [Low] Suppose the device has finished an admin command: it has written
-  the status/result buffers and the used-ring entry, and the IRQ has…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a high-
-  impact race on the path this patch reworks.
+- [Medium] virtnet_ff_cleanup() in drivers/net/virtio_net.c wraps the
+  result of virtio_admin_obj_destroy() in WARN_ON_ONCE(err).
+- [Medium] This patch adds a new step to virtnet_ff_init():
+  virtio_admin_obj_create() for the ethtool FF group.
+- [Low] The commit message only says the ethtool group is created during
+  initialization.
 
 --
 
-virtio_pci: Fix sleeping under spinlock in admin command path
+virtio_net: Create a FF group for ethtool steering
 
-This patch replaces the admin virtqueue spinlock with a mutex, so that
-virtqueue_exec_admin_cmd() can call virtqueue_add_sgs() with GFP_KERNEL.
-The virtqueue callback runs in interrupt context, so the used-buffer
-processing in vp_modern_avq_done() moves to a work item,
-vp_modern_avq_work(). The teardown paths cancel this work before the
-admin vq is drained and deleted.
+This commit creates one flow filter group for ethtool steering rules in
+virtnet_ff_init() and destroys it in virtnet_ff_cleanup(). It also clamps
+the groups_limit programmed into the device to VIRTNET_FF_MAX_GROUPS. It
+adds the VIRTIO_NET_RESOURCE_OBJ_FF_GROUP uapi definitions as well.
 
-> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-> index 3a97d0471dd27..d5ab2c11d0842 100644
-> --- a/drivers/virtio/virtio_pci_modern.c
-> +++ b/drivers/virtio/virtio_pci_modern.c
-> @@ -47,13 +47,22 @@ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
->  void vp_modern_avq_done(struct virtqueue *vq)
->  {
->  	struct virtio_pci_device *vp_dev = to_vp_device(vq->vdev);
-> -	struct virtio_pci_admin_vq *admin_vq = &vp_dev->admin_vq;
-> +
-> +	schedule_work(&vp_dev->admin_vq.work);
-> +}
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 03aea14da492e..d5ca5a4d4378c 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
 
 [ ... ]
 
-> @@ -100,26 +108,26 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
->  	if (virtqueue_is_broken(vq))
->  		return -EIO;
+> @@ -5924,6 +5928,12 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+>  		goto err_ff_action;
+>  	}
 >  
-> -	spin_lock_irqsave(&admin_vq->lock, flags);
-> +	mutex_lock(&admin_vq->lock);
->  	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
->  	if (ret < 0) {
->  		if (ret == -ENOSPC) {
-> -			spin_unlock_irqrestore(&admin_vq->lock, flags);
-> -			cpu_relax();
-> +			mutex_unlock(&admin_vq->lock);
-> +			cond_resched();
->  			goto again;
->  		}
+> +	if (le32_to_cpu(ff->ff_caps->groups_limit) < VIRTNET_FF_MAX_GROUPS) {
+> +		err = -ENOSPC;
+> +		goto err_ff_action;
+> +	}
+> +	ff->ff_caps->groups_limit = cpu_to_le32(VIRTNET_FF_MAX_GROUPS);
+> +
 
 [Severity: Low]
-Used descriptors are now reclaimed only in vp_modern_avq_work(). Could
-this -ENOSPC retry loop end up busy-waiting on the same kworker it is
-competing with?
+The commit message only says the group is created during initialization.
+This hunk also changes what gets programmed into the device with
+VIRTIO_NET_FF_RESOURCE_CAP. groups_limit is now overwritten with
+VIRTNET_FF_MAX_GROUPS instead of keeping the value read from the device.
 
-Before this patch, vp_modern_avq_done() ran in hard IRQ context and
-always preempted the poller. Now schedule_work() queues a SCHED_NORMAL
-per-CPU work item on the CPU that took the interrupt. That work item
-also needs admin_vq->lock, which the poller keeps taking and dropping.
+That reverses the earlier "virtio_net: Query and set flow filter caps"
+patch in this series ("For now setting what was read is sufficient").
+Could the commit message mention this?
 
-If the poller runs on that CPU and never sleeps, progress depends on the
-scheduler preempting it:
+Also, can the -ENOSPC branch ever be taken? With VIRTNET_FF_MAX_GROUPS
+set to 1, the only value below it is 0. An earlier check in
+virtnet_ff_init() already rejects 0:
 
-  - a SCHED_FIFO/RR poller lets the kworker run only through RT
-    throttling or the fair dl_server
-  - a poller that is itself a work item in the same per-CPU pool holds
-    off the avq work until the CPU-intensive watchdog fires (about 10ms)
-  - with PREEMPT_NONE, the poller yields only once need_resched is set
+	if (!le32_to_cpu(ff->ff_caps->groups_limit) ||
+	    ...
+		err = -EINVAL;
+		goto err_ff;
+	}
 
-Nothing wakes the submitter when descriptors are freed. This isn't a
-hard deadlock, since tick preemption, the workqueue watchdog and RT
-throttling all eventually let the kworker run.
-
-Should the submitter sleep until vp_modern_avq_work() frees descriptors,
-instead of polling with cond_resched()?
-
->  		goto unlock_err;
->  	}
->  	if (!virtqueue_kick(vq))
->  		goto unlock_err;
-> -	spin_unlock_irqrestore(&admin_vq->lock, flags);
-> +	mutex_unlock(&admin_vq->lock);
+>  	err = virtio_admin_cap_set(vdev,
+>  				   VIRTIO_NET_FF_RESOURCE_CAP,
+>  				   ff->ff_caps,
+> @@ -5969,6 +5979,19 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+>  	if (err)
+>  		goto err_ff_action;
 >  
->  	wait_for_completion(&cmd->completion);
+> +	ethtool_group.group_priority = cpu_to_le16(VIRTNET_FF_ETHTOOL_GROUP_PRIORITY);
+> +
+> +	/* Use priority for the object ID. */
+> +	err = virtio_admin_obj_create(vdev,
+> +				      VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
+> +				      VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
+> +				      VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +				      0,
+> +				      &ethtool_group,
+> +				      sizeof(ethtool_group));
+> +	if (err)
+> +		goto err_ff_action;
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Since
-this path is being reworked, though: what stops a command from being
-posted after vp_modern_avq_cleanup() has drained the queue?
+[Severity: Medium]
+Unlike the earlier CAP_SET calls, this one asks the device to allocate
+an object, so a device-side resource error is a realistic result. One
+example is a resource exhaustion status when FF resources are shared
+between functions. Should that error make the whole interface fail?
 
-virtqueue_exec_admin_cmd() reads admin_vq->info->vq and checks
-virtqueue_is_broken() without holding admin_vq->lock. After it takes
-the mutex, it never checks whether teardown has started.
+Both callers of virtnet_ff_init() accept only -EOPNOTSUPP.
 
-Admin commands can also come from VF context. The vfio virtio variant
-driver calls virtio_pci_admin_legacy_io_write() and the migration
-helpers, and these go through virtio_pci_vf_get_pf_dev(). That helper
-only checks that the PF's PCI driver is virtio_pci:
+virtnet_probe():
 
-    pf_vp_dev = pci_iov_get_pf_drvdata(pdev, &virtio_pci_driver);
+	err = virtnet_ff_init(&vi->ff, vi->vdev);
+	if (err && err != -EOPNOTSUPP) {
+		rtnl_unlock();
+		goto free_unregister_netdev;
+	}
 
-It does not cover the virtio driver being unbound from the PF's virtio
-device through sysfs, or a freeze. pci_disable_sriov() in
-virtio_pci_remove() only covers PCI-level removal.
+virtnet_restore_up():
 
-A possible interleaving:
+	err = virtnet_ff_init(&vi->ff, vi->vdev);
+	if (err && err != -EOPNOTSUPP) {
+		rtnl_unlock();
+		virtnet_freeze_down(vi->vdev);
+		remove_vq_common(vi);
+		return err;
+	}
 
-CPU1 (PF teardown)                 CPU0 (VF admin command)
-vp_modern_del_vqs()
-  vp_modern_avq_cleanup()
-    mutex_lock()
-    detach all buffers, -EIO
-    mutex_unlock()
-                                   virtqueue_exec_admin_cmd()
-                                     mutex_lock()
-                                     virtqueue_add_sgs()
-                                     virtqueue_kick()
-                                     mutex_unlock()
-                                     wait_for_completion()
-  vp_del_vqs()
-    vp_del_vq()
-      del_vq()
-        vring_del_virtqueue()
+If the device fails to create this group, which is only needed for the
+optional ethtool steering feature, the virtio-net interface is lost at
+probe or after resume. The device does not just run without flow
+steering. The commit message does not mention this new failure mode.
 
-If CPU0 posts the buffer before vp_del_vq(), nothing ever completes it.
-wait_for_completion() then blocks forever in TASK_UNINTERRUPTIBLE with
-no timeout.
-
-vring_del_virtqueue() does not take admin_vq->lock. If CPU0's add/kick
-overlaps it, can CPU0 access freed vring memory?
-
-Also, vp_del_vqs() never clears vp_dev->admin_vq.info. Would a VF
-command issued after the unbind dereference the freed info through
-admin_vq->info->vq?
-
-The mutex added to vp_modern_avq_cleanup() serializes the detach loop
-against the add. However, no shutting-down state is checked under the
-lock. Should the teardown check and virtqueue_add_sgs() be in the same
-critical section?
-
-[ ... ]
-
-> @@ -344,20 +352,27 @@ static void vp_modern_avq_activate(struct virtio_device *vdev)
->  static void vp_modern_avq_cleanup(struct virtio_device *vdev)
+> +
+>  	ff->vdev = vdev;
+>  	ff->ff_supported = true;
+>  
+> @@ -5993,9 +6016,18 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+>  
+>  static void virtnet_ff_cleanup(struct virtnet_ff *ff)
 >  {
-
-[ ... ]
-
-> -	vq = vp_dev->admin_vq.info->vq;
-> +	vq = admin_vq->info->vq;
->  	if (!vq)
+> +	int err;
+> +
+>  	if (!ff->ff_supported)
 >  		return;
 >  
-> +	cancel_work_sync(&admin_vq->work);
+> +	err = virtio_admin_obj_destroy(ff->vdev,
+> +				       VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
+> +				       VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
+> +				       VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +				       0);
+> +	WARN_ON_ONCE(err);
+
+[Severity: Medium]
+Is WARN_ON_ONCE() the right choice here? The device and the transport
+control this return value, and cleanup continues the same way whatever
+it is.
+
+On a surprise hot-unplug, virtio_pci_remove() marks the device broken
+before the driver's remove runs. The admin vq is broken too:
+
+virtio_pci_remove()
+    if (!pci_device_is_present(pci_dev))
+        virtio_break_device(&vp_dev->vdev);
+    unregister_virtio_device()
+        virtnet_remove()
+            virtnet_ff_cleanup()
+                virtio_admin_obj_destroy()
+                    vp_modern_admin_cmd_exec()
+                        virtqueue_exec_admin_cmd()
+                            if (virtqueue_is_broken(vq))
+                                return -EIO;
+
+The same thing happens in these cases:
+
+- The device advertises RESOURCE_OBJ_CREATE but not
+  RESOURCE_OBJ_DESTROY in supported_cmds, so
+  virtqueue_exec_admin_cmd() returns -EOPNOTSUPP.
+- The device returns any non-OK admin status.
+- The kzalloc() in virtio_admin_obj_destroy() fails.
+
+Each of these gives a WARN splat, or a panic with panic_on_warn.
+vp_modern_admin_cmd_exec() already logs the failure with dev_err().
+
+A later patch in the series adds the same WARN_ON_ONCE(err) around
+classifier destroy.
+
 > +
-> +	mutex_lock(&admin_vq->lock);
->  	while ((cmd = virtqueue_detach_unused_buf(vq))) {
->  		cmd->ret = -EIO;
->  		complete(&cmd->completion);
->  	}
-> +	mutex_unlock(&admin_vq->lock);
+>  	kfree(ff->ff_actions);
+>  	kfree(ff->ff_mask);
+>  	kfree(ff->ff_caps);
 
-[Severity: Low]
-Can a command that the device already completed be reported as -EIO
-here?
-
-Suppose the device has written the status and the used-ring entry, and
-the interrupt has queued vp_modern_avq_work(), but the work has not run
-yet. cancel_work_sync() then throws that pending processing away instead
-of running it.
-
-virtqueue_detach_unused_buf_split() returns every desc_state[] entry
-that has data set, including entries already in the used ring:
-
-    for (i = 0; i < vq->split.vring.num; i++) {
-        if (!vq->split.desc_state[i].data)
-            continue;
-
-The completed command therefore gets cmd->ret = -EIO, and
-vp_modern_admin_cmd_exec() skips reading the device's status.
-
-Before this patch, the window was IRQ latency. It is now workqueue
-latency.
-
-Would flush_work(), or draining with virtqueue_get_buf() under the mutex
-before the detach loop, let these commands complete with their real
-result?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202150502.3350030-1-shshitrit%40nvidia.com
