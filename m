@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294886;
-	b=N0YiU5GRLnlMa4NBg4IsEC4AuS1BDZY+Mo49NHSqzATe/UDBEcSOYpuSQRhEH1QQBvyt
-	 7wOfE6BrV5cbFFwCb0kwGtUimzyyB4b5eJsqcIpIoggZzyH23nGfwmwrsIuB+qaH9qPnm
-	 LoBp9z4VUPVcLLyVnKW4BREP3XWQzvA8TuTvy0UhFXeHmH/TRgiWhfRVg2HdwSPmny5WV
-	 Su7BK7oLS1L28reexNGRzSr9W3Xyzw7r2qU/5hIUfcu8eSbcc33xJ/SSZE4jiNlZQ4zBg
-	 uUpj/jhuPWLuxmICTxG3RTbdFS0xOu4vJpD2ob6ebHnYAuXLHk9K6sgDVA41L/9RewA==
+	t=1796295263;
+	b=XxDfWum4Nc3BhdN/GnMJ3yLzKAXjgIT39+k+ESD4Ms2ckvDnNMlhT1KicXoyXWpV9fLs
+	 WAs0nlchjAS6H6LjEuG/Pta+hQ3OeCPmHdH7PSrUq8D9dsb5QdMJ37HIV59tvJ2IihDXO
+	 a7WNWWQWerENjJuGJohIZo7idzYGibpWKU3n2gHmDbEmnCPWC5M1RRfWIr9eOsk4+fbuD
+	 Tend1BZ7MnRLJpdh+AAEgF8hWapiq9Geta/pXr5dZMiewe4c6uMEw1wvQFkeFTf8s+ASU
+	 jRJIV7xDLKKI24PrP3G2Gwx6XmFS94p6yecpjk1NVVTXxLhMo04ke6C/LrDN+GA1MBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294886;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=adbv6X0fRigtXLtS6jGXZMWq5SlHsXhOqnzYbsIa77M=;
-	b=Y4gZ6E5D7YSkoFiChaa1oYkCBjMC/nKbTgjAs+7zZx73IFQBx+Og2RlgyYtP6Sz+hW/u
-	 JjeSBH3p1xVqOp795/OinzgIUdzyGlzGhNPHVZL5tyr7omPHqFu6vIHCSZ2G38FM84HgS
-	 ZCdi8W08XzgSoICTDxGXGVvRuec+ikM++fZS5E5HiywrPOGCdBZK6b4ZqmJolGCELA2AW
-	 y1KhqnoI6MEw8P6K+Y3YvQDSFXwVy5ow+1a5zm8H5CIjRUkavVSKN5ifdAthUqV+sOny9
-	 gsRQmPmXpzfxUh99N9dJ3RvNC/lTeqfDlPLtyj2h4WuNdMSgGgwlPO48yD+Q7NWrikg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:CC:From:To:
+	 Subject:X-Mailer:References:In-Reply-To;
+	bh=C39zQ4LXlPyuCpxT/WW5gm9DPnrT5xLk1GnrAGyYHXI=;
+	b=i2VgYZZcY5f3z5UIGXPEVp4Tb6icwjfta4e2l27ptkk0Jca6ZN0m/OTc6ykL3mjn63ei
+	 uWaAlVBgUiDpGyaOFxigux62COpEEMzcClTrkLIZJDKecoXcGg/+7XmAI1LVVd3q65Sok
+	 UTrV6EmrzlICi8CrflBmnGpcSToTkNNp6i7vrPeDGs6YMGOaMScr16CKUzjhD4rR/liXa
+	 G8cuJLwvVr9ySoiwWV/L2rrwGT8hMsO1QmqSkzpnoU3DGKOPJXUOF7PH9jR2M3TECLVWI
+	 AxvTbuTRE9VJbOTV+O+Z8bkPtDd3B2bjgkABUr5WLUYmLgwQauA4p7r/LuIYtpzhE2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDPxJhI2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96067606A322;
-	Thu,  3 Dec 2026 10:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B912C606A32D;
+	Thu,  3 Dec 2026 10:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B912C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDPxJhI2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0831F00896;
-	Thu,  3 Dec 2026 10:48:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294886;
-	bh=adbv6X0fRigtXLtS6jGXZMWq5SlHsXhOqnzYbsIa77M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DDPxJhI2JXJrW5g0riE16UfiD+9DZaCvaP2HJfJjMdWv9c+1Pp06I2RU5SH018Kql
-	 qiEn17l8PNMkmIoqNPgZ7Rk8XaYpTdJrK7jvDXeDzTJvdIxwO3s8PhvEug33OdBiUD
-	 DmaBDruCBTLTZv8TXVXAApDmleCbGbRNEtxR6Xs7mPFb+6CMDjxLGJvv4+jbaOGMlN
-	 IcrmYDS5a/f//NuI6dMEzM4YVenOBs5lfc4x7BgDhyyFWm+FaR8/DITuhJVZsjXOc/
-	 oQ20trl5IoSrMl7HWh6uPlImcl7EAk20twofeGGdshbfl+866FSQ3B3k/MfH2Qk9Cr
-	 rLzKjQ9EeXDDQ==
-Subject: Re: [PATCH net 1/2] net: bcm4908_enet: keep the RX buffer when the
- refill fails
-From: netdev-bot+sashiko@kernel.org
-To: kudzo51@gmail.com
-Cc: netdev@vger.kernel.org, f.fainelli@gmail.com,
- florian.fainelli@broadcom.com, rafal@milecki.pl,
- bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 10:48:05 +0000
-Message-ID: <179629488517.3146.16278518529618524423@kernel.org>
-In-Reply-To: <20261202095611.156840-2-kudzo51@gmail.com>
-References: <20261202095611.156840-2-kudzo51@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796295262; x=1827831262;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   cc:from:to:subject:references:in-reply-to;
+  bh=GnJ3RaLDs1j68Gps3HjGnQ1nTkU6K/rXpzZ4gQmpGk8=;
+  b=fa61Q89mmK8wooxXrkXnXKF58thaYh0z0MbscI/puS6kdhTEkyoVwU/S
+   ctfoiLroIvRYVwqLKXtUT0+O6rk+YN/VS5CJRrUj2gcmjn17eLSXDbZ8k
+   wheDddaqKkQiU6UHOWj578m6s+Rbn1lQegguT+/9o3ptthqyjwWlfrqlv
+   9CAhAfOgLd4yUFHaq6tRljsHbu/jB7Nq4lmPNzeVdF95u1vBLfnUIGRut
+   bn/QD8eHZF5Dwh6ivmxBPSTqCDftw200K5RLtFY9ZLkjzLhQ3mHoyKQnN
+   kmkP8g7uCFmYwSwE8y0GsyyM3YYpCdK1tXFG8mgUtiuNsqQDaDScrqoEF
+   A==;
+X-CSE-ConnectionGUID: 9kjz1mPHRSmrm5sfDNW8bw==
+X-CSE-MsgGUID: +L1aeqbaSlKEG5FBdrycxw==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78293692"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:54:22 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:54:21 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:54:20 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,181 +71,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:54:19 +0100
+Message-ID: <DNB1IY7PUUEH.SX2T668D5OV8@microchip.com>
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single
+ SPI transfer
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com> <179568544891.32537.5068972183702816273@kernel.org>
+In-Reply-To: <179568544891.32537.5068972183702816273@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed Dec 2, 2026 at 2:35 PM CET, Lee Jones wrote:
+> On Mon, 23 Nov 2026, Jens Emil Schulz =C3=98stergaard wrote:
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+[...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
+>> +				       size_t reg_size, void *val,
+>> +				       size_t val_size)
+>> +{
+>> +	struct ocelot_spi_regmap_ctx *ctx =3D context;
+>> +	struct spi_transfer xfer =3D {};
+>> +	struct ocelot_ddata *ddata;
+>> +	const u8 *regu8 =3D reg;
+>> +	u8 *buf =3D ctx->buf;
+>> +	u8 *valu8 =3D val;
+>> +	size_t off;
+>> +	int err;
+>> +
+>> +	ddata =3D dev_get_drvdata(ctx->dev);
+>
+> Define and initialise this at the top.
 
-- [High] bcm4908_enet_open() discards the return value of
-  bcm4908_enet_dma_init()…
+Will do.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  bcm4908_enet_dma_alloc_rx_buf() allocates with napi_alloc_frag(), and…
+>> +
+>> +	if (reg_size !=3D OCELOT_SPI_ADDR_SIZE || val_size !=3D OCELOT_SPI_VAL=
+_SIZE ||
+>> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
+>> +		return -EINVAL;
+>> +
+>> +	off =3D OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
+>> +
+>> +	buf[0] =3D regu8[0];
+>> +	buf[1] =3D regu8[1];
+>> +	buf[2] =3D regu8[2];
+>> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
+>> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
+>
+> Why not use memcpy()?  Or start from a pre-initialised space?
 
---
+The address will be copied with memcpy() in v2.
 
-net: bcm4908_enet: keep the RX buffer when the refill fails
+The memset() is there because the buffer is both tx_buf and rx_buf, so
+every read overwrites the padding bytes with the received data. In v2
+the transmit and receive buffers are separate. The transmit buffer is
+zeroed once when it is allocated, and a read only copies the address
+into it.
 
-With this patch, bcm4908_enet_dma_alloc_rx_buf() allocates and maps the
-RX buffer into local variables. It updates the ring slot only after both
-steps succeed. When a refill fails, bcm4908_enet_poll_rx() now drops the
-frame and re-arms the descriptor with its old buffer, so the ring keeps
-going.
+[...]
 
-> diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-> index 8bc620de2ef0d..d6cbb771b88ac 100644
-> --- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-> +++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-> @@ -265,36 +265,50 @@ static void bcm4908_enet_dma_reset(struct bcm4908_enet *enet)
+>> +	valu8[0] =3D buf[off + 0];
+>> +	valu8[1] =3D buf[off + 1];
+>> +	valu8[2] =3D buf[off + 2];
+>> +	valu8[3] =3D buf[off + 3];
+>
+> memcpy()?
 
-[ ... ]
+Will do.
 
-> +static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet,
-> +					 unsigned int idx)
-> +{
-> +	struct bcm4908_enet_dma_ring_slot *slot = &enet->rx_ring.slots[idx];
-> +	struct device *dev = enet->dev;
-> +	dma_addr_t dma_addr;
-> +	void *buf;
->  	int err;
->  
-> -	slot->buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
-> -	if (!slot->buf)
-> +	buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
-> +	if (!buf)
->  		return -ENOMEM;
+[...]
 
-[Severity: High]
-This isn't a bug introduced by this patch, but is napi_alloc_frag() safe
-here? This helper is also called from process context with BH enabled.
+>> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_conf=
+ig);
+>> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
+>> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_con=
+fig);
+>
+> Needs a comment.
 
-The open path calls it once for each RX slot:
+I will add one.
 
-bcm4908_enet_open()
-  bcm4908_enet_dma_init()
-    bcm4908_enet_dma_alloc_rx_buf(enet, i)
-      napi_alloc_frag()
-        __napi_alloc_frag_align()
+>
+>> +	ctx =3D devm_kzalloc_obj(dev, *ctx);
+>> +	if (!ctx)
+>> +		return ERR_PTR(-ENOMEM);
+>> +
+>> +	ctx->dev =3D dev;
+>> +
+>> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap=
+_config);
+>>  }
+>>  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
+>>
+>> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>>  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
+>>
+>>  	dummy_len =3D max(padding, data->reset_padding_bytes);
+>> -	if (dummy_len) {
+>> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
+>
+> Comment.
 
-__napi_alloc_frag_align() uses the per-CPU napi_alloc_cache:
-
-net/core/skbuff.c:__napi_alloc_frag_align() {
-	struct napi_alloc_cache *nc = this_cpu_ptr(&napi_alloc_cache);
-	...
-	local_lock_nested_bh(&napi_alloc_cache.bh_lock);
-	data = __page_frag_alloc_align(&nc->page, fragsz,
-				       GFP_ATOMIC | __GFP_NOWARN, align_mask);
-	...
-}
-
-On !PREEMPT_RT, local_lock_nested_bh() only asserts softirq context. It
-disables neither BH nor preemption. The core's own process-context wrapper
-disables BH explicitly:
-
-net/core/skbuff.c:__netdev_alloc_frag_align() {
-	...
-		local_bh_disable();
-		data = __napi_alloc_frag_align(fragsz, align_mask);
-		local_bh_enable();
-	...
-}
-
-Could a NET_RX softirq for another device on the same CPU interrupt
-__page_frag_alloc_align() while it is updating nc->page? Could the open
-loop also be migrated after this_cpu_ptr() and race with the NAPI of
-another CPU?
-
-Either case could hand out overlapping frags or unbalance page
-references. With CONFIG_PROVE_LOCKING, lockdep_assert_in_softirq() would
-also warn on every open.
-
-Would netdev_alloc_frag() work better on the open path? Wrapping the init
-loop in local_bh_disable()/local_bh_enable() would also work.
-
-[ ... ]
-
-> @@ -662,8 +676,16 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
->  
->  		/* Provide new buffer before unpinning the old one */
->  		err = bcm4908_enet_dma_alloc_rx_buf(enet, enet->rx_ring.read_idx);
-> -		if (err)
-> -			break;
-> +		if (err) {
-> +			/* Drop the frame and give its buffer back to the DMA */
-> +			bcm4908_enet_dma_rx_desc_arm(enet,
-> +						     enet->rx_ring.read_idx);
-
-[Severity: High]
-This drop path assumes every slot holds a valid mapped buffer. Can that
-assumption break when the refill fails at open time?
-
-bcm4908_enet_open() ignores the return value of bcm4908_enet_dma_init():
-
-	bcm4908_enet_gmac_init(enet);
-	bcm4908_enet_dma_reset(enet);
-	bcm4908_enet_dma_init(enet);
-
-	enet_umac_set(enet, UMAC_CMD, CMD_TX_EN | CMD_RX_EN);
-
-Suppose bcm4908_enet_dma_alloc_rx_buf() fails for slot i during init.
-bcm4908_enet_dma_init() then calls bcm4908_enet_dma_uninit() and returns
-before bcm4908_enet_dma_ring_init() runs:
-
-	for (i = 0; i < rx_ring->length; i++) {
-		err = bcm4908_enet_dma_alloc_rx_buf(enet, i);
-		if (err) {
-			dev_err(dev, "Failed to alloc RX buffer: %d\n", err);
-			bcm4908_enet_dma_uninit(enet);
-			return err;
-		}
-	}
-
-bcm4908_enet_dma_uninit() unmaps and frees the buffers of slots 0..i-1
-and sets slot->buf = NULL. It leaves those descriptors armed with the old
-bus addresses, and slot->dma_addr keeps its stale value. On a first open,
-slots i..N-1 still have dma_addr == 0 from the zeroed allocation.
-
-Open still sets ENET_DMA_CTRL_CFG_MASTER_EN, enables the RX channel and
-NAPI, and unmasks the RX interrupts. The STATE_RAM_BASE_DESC_PTR
-registers keep the 0 that bcm4908_enet_dma_reset() wrote. read_idx and
-write_idx are never reset.
-
-Now suppose a later refill in bcm4908_enet_poll_rx() fails in this state.
-The new code re-arms the descriptor with slot->dma_addr. That value is
-either 0 or the bus address of a buffer that was already unmapped and
-freed.
-
-Can the device then write packet data into memory the driver no longer
-owns?
-
-If the refill succeeds instead, slot.buf is NULL. Take i == 0 on a first
-open: descriptor 0 has ctl == 0, so len < ETH_ZLEN and the code reaches:
-
-			dma_unmap_single(dev, slot.dma_addr,
-					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
-			skb_free_frag(slot.buf);
-
-With other ctl values the NULL reaches build_skb() instead. Isn't this
-the outcome the commit message says the patch removes?
-
-    hands the NULL buffer to build_skb(), or to skb_free_frag() on the
-    bad-frame path.
-
-Should bcm4908_enet_open() check the return value of
-bcm4908_enet_dma_init() and unwind, calling free_irq() for both IRQs and
-returning the error?
-
-The ignored return value dates back to commit 9d61d138ab30. The second
-patch of the series ("keep the RX buffers when the RX channel does not
-stop") does not change it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202095611.156840-1-kudzo51%40gmail.com
+I will add one.
