@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270382;
-	b=ophXvy9GHCaAqFSYybq0IlEAJQodMyL93piJzvnjGxQYzoN/ik3GhnVWODSsfmoVLM/s
-	 UkYNLWPo2I4eCl/LB5e0kpvMaiLx0e1vDdGF5UnKIgq7khhv/gja7MZ4B9IoghT8sls0+
-	 KlLLItYj+irMMDsVBbGU5GJcnUqk1ntvu2UjF+tSCJsQCJNTv1sREKCY4oV97pbeCbG9o
-	 yF95Cji5KF4jGKrbWAx+n3AbfCw369rtVjExQg+ZuUlvRObNfGMiHKUAM+MdpV5wwu+RU
-	 lzfk3hILrjySNwRbGF3dwlzHFLFlLZ3gLVynN80usPKGJgPD8RYNQS8G98f61dflscA==
+	t=1796270662;
+	b=v8U70FkGrdW3kVjG6VjHEnKJfBlOoptn7tIrCGACxkniDi2YbrUUbC+f08zvLcy4exKS
+	 NOzqpc+AWsRdRdUkvG88ZUb6Zm7DNl0i4S+qG/bG5PMrV9gnRZzH6g8wpupca8hU6p6T/
+	 Y7K8p5SOyMezDBoR+LK/5RGehiYczTwIHODA7VBbq1Xwan2LhWRwHx+9xsEqaL1Hgvl9I
+	 DJeZQ1o3azyYNwXn+8PDQcHi9wrGGB5Fs3t4Bh6XOkxZyWItI/j/w6Ey9K3A9vXYCWN9W
+	 JxY2HIngH1SmT7mT96osxPkZ2ARUwu54NyzftFdxwYSuhObmMGVb523vhKduhAfqc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270382;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nJmjxv7P1zmLZLPqQKhJBD5QOZ5D+FIBSXoJcgbCH3s=;
-	b=zEV4kY4nA1fEJF/4/iBBCZVk2w9a1+E4ZrGcaif8xxnmVevbM08h89HhKGxUgJTVRrjZ
-	 O2G6GSVGb66zg0UZzYEw1YO6s39aimGy08SW4KgnchVWSOFaC8YXETcO8dn1DWfujlAPA
-	 uE1NeDX4K04d2UM+U2wXz7zvqcWA0CqUXVeaYBAqkIdw8lDL14eLNL4bOxKyxuGz4aIgd
-	 K8pAsT9n5PgiOF1Z8qFGy/FdWZLL3EiCNJUkhZsURRsr1YIvbZBSX387IM+mKReq9X3kr
-	 G0HLQMAmqUMePVjdHu1IXdAVVEG4dmvnTutUaPIRkuxpvC57Q42+YQPvaGBzWkMAECQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
+	b=lQWfOf5tU0iMn7KwVyht5x95ek6HW/1VnTT8ZhtrNG93qwtWLWLab15vZGqfP2ign4jm
+	 Pxl+pxZNaXbPnIlgdreUBvC3x9VFr7gPwfiV9AcQ36fQaMFuw89VEL75EnBbSU9yJjvTI
+	 pdBbvNmD3/LbV9fiwIcmvKhHGowCAQ7UlSRhQ2VRnDa6XLIZIsEnibmGpMsco60w23P4u
+	 yrZ2u1SEMwRzR26eg8fk/t5UeZqNWSXyBY29o3CxHnPBll3092LCVra5y9MWRG4wwMfrj
+	 NF0+HSzcPxfwGUKNkP9+8sREb3P+2Czu8SNjidjB47v+hbtZenypBqykvHR3+xGZwiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4LbI2Rk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xm6IzJAf;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49AB606A33C;
-	Thu,  3 Dec 2026 03:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB36606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 04:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB36606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4LbI2Rk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8AC1F000C1;
-	Thu,  3 Dec 2026 03:59:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270382;
-	bh=nJmjxv7P1zmLZLPqQKhJBD5QOZ5D+FIBSXoJcgbCH3s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B4LbI2RkBcI1t+dQzJb4rwdvePylEqKe7Ijbs3oqja9URyw29SZ/TptDY2Vx2546X
-	 8PXUETWHZlYPoS46FLglGJzlBetsypdkKVYZ0KdnibuJ7597+ZRvEOGHO2xJ05ameh
-	 kR9wAztzX2021iY6+1Iu5YtNFZTjfcP75XmupMe36+iqXXzjWf3a0kY5xUBjVbj6iQ
-	 9O/WsZXzkrudBVJ5a5uDRrpCy4cWZsKrv9z86IpJZEnKgm9hMFvhzfqjlP8nqPdsup
-	 sbCtfn60F7P1897Q/CUOpUssGRRBd2pqIdlTIz8csFY/telxs0UAHfjOldh1UCkSlN
-	 o0OXWO4cpspiQ==
-Subject: Re: [PATCH net-next v7 4/5] ip6_gre: go by the inner protocol behind
- VLAN tags in ip6erspan
-From: netdev-bot+sashiko@kernel.org
-To: littlesmilingcloud@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
- willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
- mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 03:59:40 +0000
-Message-ID: <179627038087.3146.15958875713666581523@kernel.org>
-In-Reply-To: <20261201005941.1536429-5-littlesmilingcloud@gmail.com>
-References: <20261201005941.1536429-5-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xm6IzJAf
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53661e036a2so237010601cf.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 20:04:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796270660; x=1796875460; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
+        b=Xm6IzJAfclgtEcPu0YfyLey9O+f6gU2WSVxsxJcx/MyBpAe2+UY5Oi9bCubtQ4OM0A
+         N68qyRfLsE3te0caLdDDKDPuEpzd/7r5gPDMNlx8LdLCwfnHqsawroYnr2SE/2NwfK/z
+         iGO/lxhWWDK3b8LN4T3mipa6gZrUK7PPF31zhlnu+AwPInZT0Q1qtQINm04Dqajq7B4i
+         JJjMZZuEd3DzsFO6CVPTXfbj4QeFxyslxNRdiVOZMPijWy8OlxxA0F30PInTqV0a9M9i
+         ylzHMnXfEqY9lIiz6LPHTuYzDBsTe9vrTbH3w/TA/HQJy5g08OmZpQf2u7Ej/2BPnFhg
+         BjcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796270660; x=1796875460;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sSzWRoeApcGQr/sxVUupimb6kz7J9tbYTVn29oKZTfI=;
+        b=sO6/UHcvue7dAP4gsN3HYL/cDTB/guXXGgu7HAg4+Fd5G98QU0eOoMVDjNfw42n/wQ
+         UQ1twfkovGrc0DFKvJGAdn6OFiNS+Z4igj/kcfa/nFR2LiC0SoA8YIzz/sMqcATA2e0H
+         b/RJp8VYvcNWMvS1jnKbIHLxd5FRI4GxE6tsPYB+WI4lynUG7K6lfX8dEtATEN3ZT0Rm
+         aXlGs0gK0Aoae35Zb2+G2NiS+MuBwZE5Gw12vV70Z9IZ+KINjKvWPniaxkIigGb87fKb
+         aWmaUxrthOZCxewKl3CsfH4DXk70QjLcuOaUsiBAFzRGFs3hEz0DFmpCpaFyJckQPeBB
+         uDUg==
+X-Forwarded-Encrypted: i=1; AL+hErHZDK6nxQYuywHQvPBnMhANIClSw2MDmbSHdNOAukm/Lcaiq2OhWLmh+7YhT7fpr5/DGBrrGdc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8acJAIaSpEeS/4ULU6Rl/CE1IcToyD4gYjmCi24LcRSO8Aj/oi
+	LLErP0I31SRHu+4aigsGpGRshuYoRpCbNdhr+lw0r5EMRAkioEuHFSRpAfBIzB0IIzhWy1AcL74
+	jifErin3VGw==
+X-Received: from qtkk22-n1.prod.google.com ([2002:a05:622a:a956:10b0:549:75f3:d4fc])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:2613:b0:55c:fa5a:b233
+ with SMTP id d75a77b69052e-55d76adeb7fmr844179551cf.43.1796270660193; Wed, 02
+ Dec 2026 20:04:20 -0800 (PST)
+Date: Wed, 02 Dec 2026 23:04:19 -0500
+In-Reply-To: <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,206 +79,123 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <DB48C65C5764A9FD+20261124060623.411536-1-dong100@mucse.com>
+ <179558856602.3135.7505371780005583025@kernel.org> <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
+Message-ID: <willemb.1db2b1b74ff94@google.com>
+Subject: Re: [PATCH net-next v3 5/5] net: rnpgbe: Add hardware and queue statistics
+From: willemb@google.com
+To: Yibo Dong <dong100@mucse.com>, netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, yaojun@mucse.com
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] ip6erspan_tunnel_xmit() (net/ipv6/ip6_gre.c:1135-1139) now
-  picks the Packet Too Big type with `if (payload_protocol ==…
-- [Low] Switching the native-mode dispatch in ip6erspan_tunnel_xmit()
-  (net/ipv6/ip6_gre.c:1090) from skb->protocol to payload_protocol sends…
-- [Low] The subject says the change is 'in ip6erspan', but the
-  ip6_tunnel.c hunk changes the shared ip6_tnl_xmit() MTU floor…
-- [Low] The patch fixes misbehaviour that users can see in
-  ip6erspan_tunnel_xmit(), and the commit message says it was confirmed…
-
---
-
-ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
-
-With this patch, ip6erspan_tunnel_xmit() uses the payload_protocol from
-ip6gre_xmit_classify() instead of skb->protocol for VLAN-tagged frames.
-That value now picks the traffic class, flow label, ERSPAN truncation bit
-and ICMP error type. The patch makes the same change to the minimum MTU
-floor in ip6_tnl_xmit().
-
-> diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-> index d7d7fd4782001..698cf1cdd4ab6 100644
-> --- a/net/ipv6/ip6_gre.c
-> +++ b/net/ipv6/ip6_gre.c
-> @@ -1021,11 +1021,11 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  	}
->  
->  	nhoff = skb_network_offset(skb);
-> -	if (skb->protocol == htons(ETH_P_IP) &&
-> +	if (payload_protocol == htons(ETH_P_IP) &&
->  	    (ntohs(ip_hdr(skb)->tot_len) > skb->len - nhoff))
->  		truncate = true;
-
-[Severity: Low]
-Should this patch carry a Fixes: tag?
-
-The commit message says the behaviour was confirmed in a VM. Tagged
-frames went out with outer traffic class 0. The ERSPAN T bit was not set
-from the inner IP length. An oversized IPv4 packet behind a tag got an
-ICMPv6 Packet Too Big built from its IPv4 header.
-
-The first and previous patches in this series each have two Fixes: tags,
-but this one has none. Without a tag, stable selection has nothing that
-links this change to the classify patch it depends on.
-
->  
-> -	if (skb->protocol == htons(ETH_P_IPV6)) {
-> +	if (payload_protocol == htons(ETH_P_IPV6)) {
->  		int thoff;
->  
-
-[ ... ]
-
-> @@ -1087,7 +1087,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  			goto tx_err;
->  		}
->  	} else {
-> -		switch (skb->protocol) {
-> +		switch (payload_protocol) {
->  		case htons(ETH_P_IP):
->  			memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
->  			prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
-
-[Severity: Low]
-This switch now sends tagged IPv4/IPv6 frames through
-prepare_ip6gre_xmit_ipv4() and prepare_ip6gre_xmit_ipv6(). Before, they
-went to the default arm, which only copied t->fl.u.ip6. The commit
-message lists the traffic class, flow label, T bit and ICMP type. Doesn't
-this also change a few other things for tagged frames?
-
-The encap limit is now applied unless IP6_TNL_F_IGN_ENCAP_LIMIT is set:
-
-prepare_ip6gre_xmit_ipv4() {
-	if (!(t->parms.flags & IP6_TNL_F_IGN_ENCAP_LIMIT))
-		*encap_limit = t->parms.encap_limit;
-	...
-}
-
-As a result, ip6_tnl_xmit() pushes the 8-byte tunnel encapsulation limit
-destination option and lowers its mtu by 8. With the iproute2 default
-encap limit of 4, tagged frames now carry an extra destination options
-header on the wire.
-
-fl6.flowi6_mark now becomes t->parms.fwmark or skb->mark. It used to
-be 0.
-
-A statically configured tclass, ip6_tclass(t->parms.flowinfo), now
-reaches the outer header. Before, dsfield was 0.
-
-Tagged IPv6 frames also get two new drop paths:
-
-- the inner saddr equals t->parms.raddr
-- the inner TEL option has encap_limit 0, in which case
-  prepare_ip6gre_xmit_ipv6() also sends ICMPV6_PARAMPROB
-
-Untagged ip6erspan traffic and tagged ip6gretap traffic already get all
-of this, so the code itself looks fine. The previous patch listed its
-side effects under "What changes for traffic that was not broken before".
-Could this commit message mention these changes in the same way?
-
-[ ... ]
-
-> @@ -1132,7 +1132,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  	if (err != 0) {
->  		/* XXX: send ICMP error even if DF is not set. */
->  		if (err == -EMSGSIZE) {
-> -			if (skb->protocol == htons(ETH_P_IP))
-> +			if (payload_protocol == htons(ETH_P_IP))
->  				icmp_ndo_send(skb, ICMP_DEST_UNREACH,
->  					      ICMP_FRAG_NEEDED, htonl(mtu));
->  			else
-
-[Severity: Medium]
-Because of the catch-all else, every payload that is not IPv4 still gets
-icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu). Is that intended?
-
-Take a VLAN-tagged frame whose inner type is neither IPv4 nor IPv6, such
-as MPLS, ARP or PPPoE behind a tag. ip6gre_xmit_classify() leaves
-payload_protocol at the VLAN type and does not move the network header.
-The comment on ip6gre_xmit_classify() says such frames are sent:
-
- * as it is, with the
- * network header left alone, and no field is taken from it.
-
-icmp6_send() does not check the protocol. It reads the bytes at the
-network header as an ipv6hdr, within the linear area, and sends the
-Packet Too Big to hdr->saddr. Here hdr->saddr is just payload bytes. For
-ICMPV6_PKT_TOOBIG, icmp6_send() also skips the multicast and
-non-PACKET_HOST filter.
-
-The mtu passed here can also be below IPV6_MIN_MTU. ip6_tnl_xmit()
-clamps to IPV4_MIN_MTU when payload_protocol is not ETH_P_IPV6. For
-example, the mtu can be around 1210-1218 when the outer path MTU is 1280.
-
-The -EMSGSIZE check in ip6_tnl_xmit() does not depend on the protocol.
-A large non-GSO tagged frame can therefore reach this path when the outer
-path MTU is below the device MTU plus overhead.
-
-For comparison, ip6gre_xmit_other() sends no ICMP for the same result,
-and ipxip6_tnl_xmit() does nothing in its default case:
-
-	case IPPROTO_IPV6:
-		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
-		break;
-	default:
-		break;
-
-Untagged non-IP payloads already behaved this way before the series.
-Since this hunk makes the ICMP family follow the real payload, should the
-else become else if (payload_protocol == htons(ETH_P_IPV6))?
-
-> diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-> index 868c49b97a8f9..8ccc90333c99e 100644
-> --- a/net/ipv6/ip6_tunnel.c
-> +++ b/net/ipv6/ip6_tunnel.c
-> @@ -1227,7 +1227,7 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
->  		max_headroom += 8;
->  		mtu -= 8;
->  	}
-> -	mtu = max(mtu, skb->protocol == htons(ETH_P_IPV6) ?
-> +	mtu = max(mtu, payload_protocol == htons(ETH_P_IPV6) ?
->  		       IPV6_MIN_MTU : IPV4_MIN_MTU);
-
-[Severity: Low]
-The subject says "in ip6erspan", but every caller shares ip6_tnl_xmit().
-Doesn't this hunk also change ip6gretap?
-
-ip6gre_xmit_ipv6() already passes htons(ETH_P_IPV6) as payload_protocol
-for VLAN-tagged IPv6 frames:
-
-	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
-			  &mtu, skb->protocol, htons(ETH_P_IPV6));
-
-Before this patch, the floor for those frames came from the VLAN
-skb->protocol, so it was IPV4_MIN_MTU. After it, the floor is
-IPV6_MIN_MTU.
-
-On ip6gretap, that changes when -EMSGSIZE and the ICMPv6 Packet Too Big
-fire. It also changes the value passed to
-skb_dst_update_pmtu_no_confirm().
-
-For example, with an outer path MTU of 1280, a tagged IPv6 frame used to
-get -EMSGSIZE at around 1218 bytes. Now it passes the check and the outer
-IPv6 layer fragments it.
-
-The new floor looks correct and matches untagged IPv6 on ip6gretap. Could
-the commit message say that ip6gretap is affected too, given that it also
-says the minimum MTU was not measured?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201005941.1536429-1-littlesmilingcloud%40gmail.com
+WWlibyBEb25nIHdyb3RlOg0KPiBPbiBXZWQsIE5vdiAyNSwgMjAyNiBhdCAwNjozNjowNkFNICsw
+MDAwLCBuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVsLm9yZyAgDQo+IHdyb3RlOg0KPiA+IFRoYW5r
+IHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZvdW5kIDEgcG90
+ZW50aWFsDQo+ID4gaXNzdWUocykgdG8gY29uc2lkZXIuDQo+ID4NCj4gPiBDcml0aWNhbDogMCDC
+tyBIaWdoOiAwIMK3IE1lZGl1bTogMSDCtyBMb3c6IDANCj4gPg0KPiA+IElmIHlvdSBiZWxpZXZl
+IG5vbmUgb2YgdGhlIGlzc3VlcyBhcmUgbGVnaXRpbWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gN
+Cj4gPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0
+aGUgQUkgaXMgd3JvbmcuDQo+ID4gSWYgYW55IG9mIHRoZW0gYXJlIGxlZ2l0aW1hdGUgYW5kIHlv
+dSBwbGFuIHRvIHJlc3BpbiwgcGxlYXNlIGxldCAgDQo+IHBhdGNod29yaw0KPiA+IGtub3cgYnkg
+aW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5
+b3VyICANCj4gcmVwbHkNCj4gPiAob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBpcyBlbm91Z2gp
+Lg0KPiA+DQo+ID4gLSBbTWVkaXVtXSBBZnRlciB0aGlzIHBhdGNoIHRoZSBkcml2ZXIgcmVwb3J0
+cyB0d28gUlggdG90YWxzIHRoYXQNCj4gPiAgIGRpc2FncmVlLg0KPiA+DQo+ID4gLS0NCj4gPg0K
+PiA+IG5ldDogcm5wZ2JlOiBBZGQgaGFyZHdhcmUgYW5kIHF1ZXVlIHN0YXRpc3RpY3MNCj4gPg0K
+PiA+IFRoaXMgY29tbWl0IGFkZHMgaGFyZHdhcmUgUlggQ1JDLWVycm9yIGFuZCBtdWx0aWNhc3Qg
+Y291bnRlcnMgdG8NCj4gPiBuZG9fZ2V0X3N0YXRzNjQsIGFjY3VtdWxhdGVkIGZyb20gdGhlIHNl
+cnZpY2UgdGFzay4gSXQgYWxzbyByZXBvcnRzDQo+ID4gcGVyLXF1ZXVlIFJYL1RYIHBhY2tldCBh
+bmQgYnl0ZSBjb3VudGVycyB0aHJvdWdoIG5ldGRldiBxdWV1ZSBzdGF0cywgYW5kDQo+ID4gZXhw
+b3NlcyBwZXItcXVldWUgVFggRE1BIG1hcHBpbmcgZmFpbHVyZXMgdGhyb3VnaCBldGh0b29sIHN0
+YXRpc3RpY3MuDQo+ID4NCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9t
+dWNzZS9ybnBnYmUvcm5wZ2JlX2xpYi5jICANCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9tdWNz
+ZS9ybnBnYmUvcm5wZ2JlX2xpYi5jDQo+ID4gPiBpbmRleCBiN2IwYzQ1YTBmNjY0Li5mZTMyMGM0
+ZjM4OWJhIDEwMDY0NA0KPiA+ID4gLS0tIGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvbXVjc2Uvcm5w
+Z2JlL3JucGdiZV9saWIuYw0KPiA+ID4gKysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbXVjc2Uv
+cm5wZ2JlL3JucGdiZV9saWIuYw0KPiA+DQo+ID4gWyAuLi4gXQ0KPiA+DQo+ID4gPiBAQCAtNjE1
+LDYgKzYyMCw4IEBAIHN0YXRpYyBpbnQgcm5wZ2JlX2NsZWFuX3J4X2lycShzdHJ1Y3QgIA0KPiBt
+dWNzZV9xX3ZlY3RvciAqcV92ZWN0b3IsDQo+ID4gPg0KPiA+ID4gIAkJLyogcHJvYmFibHkgYSBs
+aXR0bGUgc2tld2VkIGR1ZSB0byByZW1vdmluZyBDUkMgKi8NCj4gPiA+ICAJCXRvdGFsX3J4X2J5
+dGVzICs9IHNrYi0+bGVuOw0KPiA+ID4gKwkJZGVsaXZlcmVkX2J5dGVzICs9IHNrYi0+bGVuOw0K
+PiA+ID4gKwkJZGVsaXZlcmVkX3BhY2tldHMrKzsNCj4gPiA+ICAJCXJucGdiZV9wcm9jZXNzX3Nr
+Yl9maWVsZHMocnhfcmluZywgc2tiKTsNCj4gPiA+ICAJCXJ4X2Rlc2MtPndiLmNtZCA9IDA7DQo+
+ID4gPiAgCQluYXBpX2dyb19yZWNlaXZlKCZxX3ZlY3Rvci0+bmFwaSwgc2tiKTsNCj4gPiA+IEBA
+IC02MjYsNiArNjMzLDggQEAgc3RhdGljIGludCBybnBnYmVfY2xlYW5fcnhfaXJxKHN0cnVjdCAg
+DQo+IG11Y3NlX3FfdmVjdG9yICpxX3ZlY3RvciwNCj4gPiA+ICAJdTY0X3N0YXRzX3VwZGF0ZV9i
+ZWdpbigmcnhfcmluZy0+c3RhdHMtPnN5bmNwKTsNCj4gPiA+ICAJcnhfcmluZy0+c3RhdHMtPnBh
+Y2tldHMgKz0gdG90YWxfcnhfcGFja2V0czsNCj4gPiA+ICAJcnhfcmluZy0+c3RhdHMtPmJ5dGVz
+ICs9IHRvdGFsX3J4X2J5dGVzOw0KPiA+ID4gKwlyeF9yaW5nLT5zdGF0cy0+ZGVsaXZlcmVkX3Bh
+Y2tldHMgKz0gZGVsaXZlcmVkX3BhY2tldHM7DQo+ID4gPiArCXJ4X3JpbmctPnN0YXRzLT5kZWxp
+dmVyZWRfYnl0ZXMgKz0gZGVsaXZlcmVkX2J5dGVzOw0KPiA+ID4gIAlyeF9yaW5nLT5zdGF0cy0+
+bGVuZ3RoX2Vycm9ycyArPSB0b3RhbF9yeF9sZW5ndGhfZXJyb3JzOw0KPiA+ID4gIAlhdG9taWM2
+NF9hZGQodG90YWxfcnhfZHJvcHBlZCwgJnJ4X3JpbmctPnN0YXRzLT5kcm9wcGVkKTsNCj4gPiA+
+ICAJdTY0X3N0YXRzX3VwZGF0ZV9lbmQoJnJ4X3JpbmctPnN0YXRzLT5zeW5jcCk7DQo+ID4NCj4g
+PiBbIC4uLiBdDQo+ID4NCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9t
+dWNzZS9ybnBnYmUvcm5wZ2JlX3N0YXRzLmMgIA0KPiBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L211
+Y3NlL3JucGdiZS9ybnBnYmVfc3RhdHMuYw0KPiA+ID4gbmV3IGZpbGUgbW9kZSAxMDA2NDQNCj4g
+PiA+IGluZGV4IDAwMDAwMDAwMDAwMDAuLmVmZDIyODRmZDkzYWYNCj4gPiA+IC0tLSAvZGV2L251
+bGwNCj4gPiA+ICsrKyBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L211Y3NlL3JucGdiZS9ybnBnYmVf
+c3RhdHMuYw0KPiA+DQo+ID4gWyAuLi4gXQ0KPiA+DQo+ID4gPiArc3RhdGljIHZvaWQgcm5wZ2Jl
+X2dldF9xdWV1ZV9zdGF0c19yeChzdHJ1Y3QgbmV0X2RldmljZSAqbmV0ZGV2LCBpbnQgIA0KPiBp
+ZHgsDQo+ID4gPiArCQkJCSAgICAgIHN0cnVjdCBuZXRkZXZfcXVldWVfc3RhdHNfcnggKnN0YXRz
+KQ0KPiA+ID4gK3sNCj4gPiA+ICsJc3RydWN0IG11Y3NlICptdWNzZSA9IG5ldGRldl9wcml2KG5l
+dGRldik7DQo+ID4gPiArCWNvbnN0IHN0cnVjdCBtdWNzZV9xdWV1ZV9zdGF0cyAqcXVldWU7DQo+
+ID4gPiArCXVuc2lnbmVkIGludCBzdGFydDsNCj4gPiA+ICsNCj4gPiA+ICsJcXVldWUgPSAmbXVj
+c2UtPnJ4X3N0YXRzW2lkeF07DQo+ID4gPiArCWRvIHsNCj4gPiA+ICsJCXN0YXJ0ID0gdTY0X3N0
+YXRzX2ZldGNoX2JlZ2luKCZxdWV1ZS0+c3luY3ApOw0KPiA+ID4gKwkJc3RhdHMtPnBhY2tldHMg
+PSBxdWV1ZS0+ZGVsaXZlcmVkX3BhY2tldHM7DQo+ID4gPiArCQlzdGF0cy0+Ynl0ZXMgPSBxdWV1
+ZS0+ZGVsaXZlcmVkX2J5dGVzOw0KPiA+ID4gKwl9IHdoaWxlICh1NjRfc3RhdHNfZmV0Y2hfcmV0
+cnkoJnF1ZXVlLT5zeW5jcCwgc3RhcnQpKTsNCj4gPg0KPiA+IFtTZXZlcml0eTogTWVkaXVtXQ0K
+PiA+IENhbiB0aGlzIGxlYXZlIHRoZSBxc3RhdCBSWCB0b3RhbHMgcGVybWFuZW50bHkgb3V0IG9m
+IHN0ZXAgd2l0aCB0aGUgcnRubA0KPiA+IFJYIHRvdGFscz8NCj4gPg0KPiA+IHJucGdiZV9nZXRf
+c3RhdHM2NCgpIGFkZHMgcnhfc3RhdHNbaV0ucGFja2V0cyBhbmQgcnhfc3RhdHNbaV0uYnl0ZXMg
+aW50bw0KPiA+IHJ4X3BhY2tldHMgYW5kIHJ4X2J5dGVzLiBJbiBybnBnYmVfY2xlYW5fcnhfaXJx
+KCksIHRoZSBkcml2ZXItZHJvcCBwYXRocw0KPiA+IGluY3JlYXNlIHRob3NlIGNvdW50ZXJzIGJ1
+dCBsZWF2ZSBkZWxpdmVyZWRfcGFja2V0cyBhbmQgZGVsaXZlcmVkX2J5dGVzDQo+ID4gYWxvbmUu
+IE9uZSBleGFtcGxlIGlzIHRoZSBza2IgPT0gTlVMTCBwYXRoIGF0IEVPUDoNCj4gPg0KPiA+IAlp
+ZiAoIXNrYikgew0KPiA+IAkJYXRvbWljNjRfaW5jKCZyeF9yaW5nLT5zdGF0cy0+c2tiX2FsbG9j
+X2ZhaWx1cmVzKTsNCj4gPiAJCS4uLg0KPiA+IAkJCXRvdGFsX3J4X2J5dGVzICs9IHNpemU7DQo+
+ID4gCQkJdG90YWxfcnhfcGFja2V0cysrOw0KPiA+IAkJCXRvdGFsX3J4X2Ryb3BwZWQrKzsNCj4g
+Pg0KPiA+IFRoZSBNVUNTRV9SWF9EUk9QX1JFU09VUkNFIEVPUCBwYXRoIGFuZCB0aGUgcm5wZ2Jl
+X2NsZWFudXBfaGVhZGVycygpDQo+ID4gZmFpbHVyZSBwYXRoIHdpdGggc2l6ZSA+PSBFVEhfSExF
+TiBiZWhhdmUgdGhlIHNhbWUgd2F5Lg0KPiA+DQo+ID4gVGhpcyBjYWxsYmFjayByZXBvcnRzIG9u
+bHkgZGVsaXZlcmVkXyogYXMgcXN0YXQgcngtcGFja2V0cyBhbmQgcngtYnl0ZXMuDQo+ID4gcm5w
+Z2JlX2dldF9iYXNlX3N0YXRzKCkgdXNlcyB0aGUgc2FtZSBjYWxsYmFjayB0aHJvdWdoDQo+ID4g
+bmV0ZGV2X3N0YXRfcXVldWVfc3VtKCkgZm9yIHRoZSBpbmFjdGl2ZSBxdWV1ZXMuIFNvIGFmdGVy
+IHRoZSBmaXJzdA0KPiA+IGRyaXZlciBSWCBkcm9wLCB0aGUgcnRubCB0b3RhbHMgc3RheSBoaWdo
+ZXIgdGhhbiB0aGUgcXN0YXQgdG90YWxzLiBBbg0KPiA+IHNrYiBhbGxvY2F0aW9uIGZhaWx1cmUg
+dW5kZXIgbWVtb3J5IHByZXNzdXJlIGlzIGVub3VnaCB0byBjYXVzZSB0aGF0DQo+ID4gZHJvcC4g
+Tm90aGluZyByZXNldHMgdGhlc2UgY291bnRlcnMsIHNvIHRoZSBnYXAgbmV2ZXIgY2xvc2VzLg0K
+PiA+DQo+ID4gVGhlIGdlbmVyaWMgc2VsZnRlc3QgZXhwZWN0cyB0aGUgdHdvIHNldHMgb2YgdG90
+YWxzIHRvIG1hdGNoOg0KPiA+DQo+ID4gdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvZHJpdmVycy9u
+ZXQvc3RhdHMucHk6cGt0X2J5dGVfc3VtKCkNCj4gPiAgICAgIyBDb21wYXJlIHN0YXRzLCBydG5s
+IHN0YXRzIGFuZCBxc3RhdHMgbXVzdCBtYXRjaCwNCj4gPiAgICAgLi4uDQo+ID4gICAgICAgICBp
+ZiBzdGF0X2NtcChydHN0YXQsIHFzdGF0KSA+IDA6DQo+ID4gICAgICAgICAgICAgcmFpc2UgS3Nm
+dEZhaWxFeCgiUXN0YXRzIGFyZSBsb3dlciwgZmV0Y2hlZCBsYXRlciIpDQo+ID4NCj4gPiBUaGUg
+Y29tbWl0IG1lc3NhZ2Ugc2F5cyB0aGUgc3BsaXQgaXMgaW50ZW50aW9uYWwuIEV2ZW4gc28sIGNv
+dWxkIGJvdGgNCj4gPiBpbnRlcmZhY2VzIHJlcG9ydCB0aGUgc2FtZSBwYWNrZXQgYW5kIGJ5dGUg
+Y291bnRlcnM/IE9uZSBvcHRpb24gaXMgdG8NCj4gPiB1c2UgcGFja2V0cyBhbmQgYnl0ZXMgaGVy
+ZS4gQW5vdGhlciBpcyB0byBrZWVwIGRyaXZlciBkcm9wcyBvdXQgb2YgdGhlDQo+ID4gcnRubCBy
+eF9wYWNrZXRzIGFuZCByeF9ieXRlcyB0b3RhbHMuDQo+ID4NCj4gQWZ0ZXIgY2hlY2tpbmcgdGhl
+IGRvY3VtZW50ZWQgc2VtYW50aWNzLCBJIHRoaW5rIHRoZXNlIGNvdW50ZXJzIGNhbg0KPiBsZWdp
+dGltYXRlbHkgZGlmZmVyIHdoZW4gdGhlIGRyaXZlciBkcm9wcyBhIGdvb2QgcmVjZWl2ZWQgcGFj
+a2V0Lg0KDQo+IGluY2x1ZGUvdWFwaS9saW51eC9pZl9saW5rLmggZGVmaW5lcyByeF9wYWNrZXRz
+IGFzIGluY2x1ZGluZyBnb29kIHBhY2tldHMNCj4gcmVjZWl2ZWQgYnkgdGhlIGhvc3QgYnV0IHN1
+YnNlcXVlbnRseSBkcm9wcGVkLCBldmVuIHdpdGhpbiB0aGUgZHJpdmVyLg0KPiBJbiBjb250cmFz
+dCwgRG9jdW1lbnRhdGlvbi9uZXRsaW5rL3NwZWNzL25ldGRldi55YW1sIGRlZmluZXMgcXN0YXRz
+DQo+IHJ4LXBhY2tldHMgYXMgcGFja2V0cyBzdWNjZXNzZnVsbHkgcmVjZWl2ZWQgYW5kIHBhc3Nl
+ZCB0byB0aGUgc3RhY2suDQo+IFRoZSBjb3JyZXNwb25kaW5nIGJ5dGUgY291bnRlcnMgZm9sbG93
+IHRoZSBzYW1lIGRpc3RpbmN0aW9uLg0KDQo+IFRoZSBwa3RfYnl0ZV9zdW0gc2VsZnRlc3QgY2Fu
+IGNvbnNlcXVlbnRseSBmYWlsIGFmdGVyIHN1Y2ggYSBkcm9wLg0KPiBDaGFuZ2luZyBlaXRoZXIg
+c2V0IG9mIGNvdW50ZXJzIHNvbGVseSB0byBzYXRpc2Z5IHRoYXQgZXF1YWxpdHkgd291bGQNCj4g
+Y29uZmxpY3Qgd2l0aCBpdHMgZG9jdW1lbnRlZCBzZW1hbnRpY3MuDQoNCnRvb2xzL3Rlc3Rpbmcv
+c2VsZnRlc3RzL2RyaXZlcnMvbmV0L3N0YXRzLnB5OjkwLTEyNSAocGt0X2J5dGVfc3VtKQ0KZXhw
+bGljaXRseSB0ZXN0cyBSVE5MIGFuZCBxc3RhdHMgcnhfcGFja2V0cy9yeF9ieXRlcyB0byBtYXRj
+aC4gQW5kLCBubw0Kb3RoZXIgaW4tdHJlZSBkcml2ZXIgbWFpbnRhaW5zIHNlcGFyYXRlIGRlbGl2
+ZXJlZF9wYWNrZXRzL2RlbGl2ZXJlZF9ieXRlcw0KY291bnRlcnMuIEZvciBleGFtcGxlLCBmYm5p
+YyBhbmQgbXBuaWMgcmVwb3J0IHRoZSBzYW1lIHVuZGVybHlpbmcNCnBlci1xdWV1ZSBjb3VudGVy
+IHRvIGJvdGggQVBJcy4NCg==
