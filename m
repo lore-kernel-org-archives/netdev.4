@@ -1,116 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294623;
-	b=1nEJPGqglBcCOMQDDYwpHPHQdHon7BI7DBk1XhePmjBKw9fXqTm1t2UU5GlrIkLu+j9D
-	 +NGFZCQvP8wixl2J3pPQ3dlyM6jWvD6ngP1+lraSIBME9U7uyNiuKd5kDEQ1Aitl0fMdz
-	 v8n0zqVooTH7DB1Jl/yLcgvacKpmuSS97ZDj787mBA9VvbNJ7SI20FSafkMkckdCiH5MB
-	 4haJC5/r+wn0r7rZWU3z/7PORZPPjDxyNjrXj1P/G89vhuO7mJK6wxJ7YdWgoGqfoDTWT
-	 vKKqmTjxEP4ftyHsnSVHkSwI15Vy/AoltFkZv6KfRopzpxbKrXduSTZPfjWxjpOsJlQ==
+	t=1796294831;
+	b=s+qMvHWkfLz49x3Hoc2iK3il7Dh900sgnwHXFZwGAXwewlEJM0uBgVWthwkvQLhFuafY
+	 ahquKi6+vV+XZwTD+YgmjQNklzs+O4lGNAFoV2wzPZtQPVsHwfMnABGxggLyyKvfOZ4h8
+	 P14GASzGBbCrsA73ptuSKpD6SjtEwacg1iw2tdRJctga9WsJeTrMgarosB1Ye7whnWB8q
+	 I46ouvJW8Uhz4FW13n004O8aexDIm5gOuJmg7suy07Bp7Q8/8kixD7RAlQZODuqQqxq7a
+	 Bn7h836jWfBES5XuUicURilwapsWdnhCoBku2Zbi+WEgO7OPAvfh8Gv5zvdAwcZHajw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294623;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-	b=k72jTHtmBC75AdCpVbLkRAFjM5peqpmhpd8pWK+xOc3tem/wD32hpeT59M+Gbncjxkan
-	 FkOF/p4ByJiA5hC8nuXZXlAVG48qQURNM5ehurFTD/N/YS2o4Ykj1Kv4Wxlq+MiZQhg3g
-	 Mhf5kmSxf9BSS74njGF24BBMh786q5Kurc8STd3OhKJPpGJr4mS4ckMJrmL1Q/rc8vr93
-	 8ox4Unkvtjos3T0yc3nCD6cqQv0RXEnMwFmTEq24TP9PGxEQXvKqFNZrhHnZEnRej1JS+
-	 7PxEHSDxDwRmb75lfOAq8GcQhkIUry6geYrVDEt6LWUKlkZU3w3gqbfCVt628XCehoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294831;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=+nqqu8B3pixAB03kb75aCudayfl3akSdiz9sc5gBGuw=;
+	b=Hy480t+FAAhGk216Z+qLB3IffIemXgAT+Hl1TCHx0B2R0YPv8fiajgLGyIAh0+qk50Cf
+	 laBtx3HKDWjiMazS3nw73ZYluS4r7K3APkxm+dX/rIXZns/K0qpj9AOwZ/JB33Dl/njek
+	 An74Qf8FrWHDI4/KhNsCr6aSqWM8MniowAiW/aSiCBNomp1114W2dZhiP87iIudf381ok
+	 HwRV+Yi9xVzmK7jxfNwenGTIoIn6PpLvyRJfTIOd0SwUH7+Ra3WVQqQ8BDC/1jOlR9zYJ
+	 hFuXetjnBrDruD8asVFCAxtRVeUJcFl2aL7D0Y1snYCwGtKzpYQEttx0nnbYToMIBAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7945A606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7945A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11836606A322;
+	Thu,  3 Dec 2026 10:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11836606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796294622;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-	b=SPqhbny2AuEKailsQ0by0V0HcRS9EZEgFt/J+ulUnZkJnHJuN3WYxmTiMsNaJc6J87D1nf
-	2YeWtBtQr5fvN/Pu9+cf9vku67TyvtdsjmIQZ6YLLSrPI9Ct9JYS+29blyIyKIIO/5lni3
-	mK1FvVDpEyCwM2jNaUbemaGKPHITXRY=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-391-HSCksfr6OfikYNu8AlMYNg-1; Thu, 3 Dec 2026 10:43:40 +0000
-X-MC-Unique: HSCksfr6OfikYNu8AlMYNg-1
-X-Mimecast-MFC-AGG-ID: HSCksfr6OfikYNu8AlMYNg_1796294619
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0461e040so12000004f8f.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 02:43:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796294619; x=1796899419; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-        b=rexBvtzDiLKoSBqK7pf1kTxX9mgvtCbgPMpVjCN+jM/uz1XpHID5lU0hPg4xC/Qedw
-         sXY+/h1YEhniVgqsuRnfNZnb3xqoAtDgrDVVj6WR2cCzWQ6yX1nbP0K1FmFi9NxyCSpG
-         CBDUqtsUYkB++F6iWN7DYk5iH55U94DiOzxGu+R5najPVGM14LbKW4u/CfSYrUaKdEl8
-         ZLp3U8Jq0QwRFUvDlcN8BaaBIAiHpwW3WDlxrnsoawrXl+i7xHCBA1GT86JhL0t1ZAga
-         AgHPwCcnb4whr6HeRDbZ3mvG67F0cPD0R0vlnv1lNbkdkNPxilhfrJYD3vl1U2ghvShY
-         GGXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294619; x=1796899419;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
-        b=RgFFbE5+sJ1AEr9+mQGo9hsI9MK47U+G+KoYcb0H3f47pyLgKfeAxxtF8v+TMtDqk/
-         nigsSu0TO9ALkQyocSoINMhtOSNuZBImzshUSu48JGy+o0TlGF1aPI21cOTQjWfG+a4t
-         9xRNLxS2W3c8Rnnj6B4/2Hwwj3hxSsZ7Ic2XSKY5YwBmZq4cfPzbmJmTs0UoVNKXhMFf
-         55FYsAhMSZ3qW7lmS2P35L/4iuUv+je/tjFQHuCWg5JFR6k0JMYse+15sWfeciBvs/um
-         OWOKex3+C5t7L3sNZo+HXUdGiPEaTSg6GMHaL0AHSCLC0VyOY0zkjWPQvmkkQLRKw1v0
-         lcRg==
-X-Forwarded-Encrypted: i=1; AL+hErH7d62n+XB6lGmY6R+dWhWJWAqW1YPBqB5smuON84CiaurEkQe9reikc850y5hE6YKQJUz4cqU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dBbmsbv+r2ElwduwmhZ8uEjrLBpe3tp8quaEyYVluJwT28P4O
-	midQ3MkAgrMpmTarqFpyPj7hW10pIP5hI5DBUDpBoEWUm9lY4Nw2lEsESZumAIYQgJF3OFEljDL
-	jbSw74zIRJIWA2Jw0o5zOXmbQPmWOjtLKErHmrmmRSbrVFF0B/tkN1sIBwA==
-X-Gm-Gg: AZFdTZdthbQmlBl4yG12Kn9BrII8KYwAg156VvjQsI/d40HAvuawIOfnMktZ2h+pHXi
-	XPcvJNdgbin18iLEQPe9m1jIyUWe59AxE9lfpf9nyypRkZLoXlU1E1PqElsoHok6qTwKkPgi69J
-	AORrFzht6CP2t0YATYPdwO1x00OVY7zAM1MLpmo8Pu9/yCayFYtfyZmljQb7nueSBJF4aWEyCsL
-	KdQDQVM2OahNPMIsfdDRNsUp9e/HzRuF7/wBr1mrmaCUuN+6vXKw6xOkhgSdj39lubcdsv7S3G1
-	tMmisTkTo9bllHQO/7gOp2v1kuV7KIjHGkplvSCzstxV2o+EvwlFGbNtrnJgh+Gw9zQ4FE6mfZR
-	locAM6AlAqzr+kPSyYnDzWLYlxGItmuXLD4AUATQHp3dXW8bFmPU=
-X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577190f8f.42.1796294618781;
-        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
-X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577138f8f.42.1796294618245;
-        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
-Received: from sgarzare-redhat ([94.32.63.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm79791226f8f.56.2026.12.03.02.43.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:43:36 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:43:29 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Krzysztof =?utf-8?Q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Jason Wang <jasowang@redhat.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- guest_cid
-Message-ID: <axFG8LeimFx1Zrk9@sgarzare-redhat>
-References: <179627895906.335073.17960904565008606745@gmail.com>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796294830; x=1827830830;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=XIlBOaZCe+W5w0pFfAmCAPYz7lcyuYK5PiuNVH0I/XU=;
+  b=yyfTM0TUjlpfby+dhvZSNyF5nzRINx27SHoqSR0bab6D7NDGQbyv3OeX
+   0fQ3ZaAh4U6ndlYujfy4CPV1/zb0RvZRsTjyB2eiVLBNAsva9mvrJ5Zok
+   37a+/ebLvyi/H+ZfIeZjKaE+PcNgPh8EZqdpNFy/CB1px+j1NpvprSb7Q
+   21zFW4V3mwvcwP75f/UYEXf82cgbTBmdrp7IS5usDkkAafA9b8W1AcBgG
+   CFyp3+k6jWOF5J5ySB/0ic8CuBkHjHCys3Vrlt0CdEU+h42q2SzxkT9EC
+   VKrv/v2Xn+3A2QLFwm3I6/E7PAv5gbpoEiG/gAyS5mauLCGz2J+i6B4Xv
+   Q==;
+X-CSE-ConnectionGUID: 7n9TEpZZQ5S0gr0JYP/m5Q==
+X-CSE-MsgGUID: THL3bBNmSSqVi8uzt98giQ==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78293472"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 03 Dec 2026 03:47:10 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Thu, 3 Dec 2026 03:47:09 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:47:09 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,71 +71,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179627895906.335073.17960904565008606745@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:47:07 +0100
+Message-ID: <DNB1DFQSQS54.1RP7Q0NT4TAGI@microchip.com>
+Subject: Re: [PATCH 3/4] mfd: ocelot: Add support for the LAN9645x switch
+ family
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-3-567d811fe1de@microchip.com> <20261202132826.GB43081@kernel.org>
+In-Reply-To: <20261202132826.GB43081@kernel.org>
 
-On Thu, Dec 03, 2026 at 06:22:39AM +0000, Krzysztof Woś wrote:
->vhost_vsock_set_cid() (drivers/vhost/vsock.c:832-867) updates a struct
->vhost_vsock's guest_cid and re-inserts its embedded struct hlist_node
->hash into the global 256-bucket RCU hash table vhost_vsock_hash
->(DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8), line 46) by calling
->hash_del_rcu(&vsock->hash) followed immediately by
->hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) with no
->intervening synchronize_rcu() grace period.
+On Wed Dec 2, 2026 at 2:28 PM CET, Lee Jones wrote:
+
+[...]
+
+>> +static const struct mfd_cell lan9645x_devs[] =3D {
+>> +	{
+>> +		.name =3D "lan9645x-pinctrl",
+>> +		.of_compatible =3D "microchip,lan96455f-pinctrl",
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_pinctrl_resources),
+>> +		.resources =3D lan9645x_pinctrl_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-miim0",
+>> +		.of_compatible =3D "microchip,lan966x-miim",
+>> +		.of_reg =3D LAN9645X_MIIM0_RES_START,
+>> +		.use_of_reg =3D true,
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim0_resources),
+>> +		.resources =3D lan9645x_miim0_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-miim1",
+>> +		.of_compatible =3D "microchip,lan966x-miim",
+>> +		.of_reg =3D LAN9645X_MIIM1_RES_START,
+>> +		.use_of_reg =3D true,
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim1_resources),
+>> +		.resources =3D lan9645x_miim1_resources,
+>> +	}, {
+>> +		.name =3D "lan9645x-switch",
+>> +		.of_compatible =3D "microchip,lan96455s-switch",
+>> +		.num_resources =3D ARRAY_SIZE(lan9645x_switch_resources),
+>> +		.resources =3D lan9645x_switch_resources,
+>> +	},
+>> +};
 >
->In addition:
+> MFD_CELL_*
+
+Will do.
+
+[...]
+
+>> +struct ocelot_regmap_access {
+>> +	const char *name;
+>> +	const struct regmap_access_table *rd_table;
+>> +	const struct regmap_access_table *wr_table;
+>> +};
+>> +
+>> +static const struct ocelot_regmap_access lan9645x_regmap_access[] =3D {
+>> +	{
+>> +		.name =3D "gcb",
+>> +		.rd_table =3D &lan9645x_gcb_rd_table,
+>> +		.wr_table =3D &lan9645x_gcb_wr_table,
+>> +	}, {
+>> +		.name =3D "chip_top",
+>> +		.rd_table =3D &lan9645x_chip_top_table,
+>> +		.wr_table =3D &lan9645x_chip_top_table,
+>> +	},
+>> +};
+>> +
+>>  struct ocelot_cells {
+>>  	const struct mfd_cell *cells;
+>>  	unsigned int num_cells;
+>> +	const struct ocelot_regmap_access *access;
 >
->1. No early return when other == vsock: Re-invoking
->   VHOST_VSOCK_SET_GUEST_CID with the device's existing CID falls
->   through to hash_del_rcu() + hash_add_rcu() on the same bucket without
->   a grace period.
->2. Unsynchronized plain accesses to vsock->guest_cid:
->   vhost_vsock_set_cid() performs a plain store (vsock->guest_cid =
->   guest_cid;, line 862) while vhost_vsock_get() (line 81, under
->   rcu_read_lock()) and vhost_vsock_handle_tx_kick() (line 575, under
->   vq->mutex only) perform plain loads without READ_ONCE()/WRITE_ONCE().
->   (By contrast, vsock->ever_started in the same file already uses
->   READ_ONCE() at line 311 and WRITE_ONCE() at line 640.)
+> I'm more than a little perturbed by all of these ocelot structs of
+> structs, etc.  Surely there's a better way to represent than this?
 >
->Overwriting vsock->hash.next via hash_add_rcu() before active RCU
->readers have exited their read-side critical sections violates the core
->hlist_del_rcu() contract: readers currently positioned on the rehashed
->node are silently redirected into the destination bucket (or back to the
->head of the same bucket). As a result, concurrent lockless lookups for
->unrelated live VMs sharing the same 8-bit hash bucket can falsely return
->NULL—causing dropped packets (-ENODEV), missed cancel_pkt purges,
->erroneous ECONNRESET teardown of healthy VMs' sockets in
->vhost_vsock_reset_orphans(), or repeated/looping traversal within an
->rcu_read_lock() critical section.
+> What about instead of indexing into an array of 'struct ocelot_cells'
+> wrapper structs and string-matching resource names against a separate
+> 'struct ocelot_regmap_access' array, we can select the 'mfd_cell' array
+> directly with a switch() on an integer provided via .data in
+> ocelot_core_init().
+
+Agreed. With the changes to patch 1 the cells are selected with a
+switch() on the chip passed through .data, and struct ocelot_cells is
+gone. This patch only adds the LAN9645x case.
+
 >
->Fix summary:
->
->- Return 0 immediately when other == vsock (eliminates redundant
->  same-CID rehash).
->- Serialize per-device CID updates with vsock->dev.mutex.
->- When reassigning an already-hashed vsock (vsock->guest_cid != 0):
->  unlink via hash_del_rcu(), clear vsock->guest_cid to 0 (WRITE_ONCE),
->  release vhost_vsock_mutex, call synchronize_rcu(), re-check
->  vsock_find_cid(guest_cid) and (under vhost_vsock_mutex)
->  vhost_vsock_get(guest_cid, vsock->net) before re-inserting. Clearing
->  vsock->guest_cid to 0 while unlinked ensures that if the re-check
->  loses a race (-EADDRINUSE), vhost_vsock_dev_release() will not
->  double-delete &vsock->hash.
->- Use READ_ONCE()/WRITE_ONCE() for vsock->guest_cid on lockless
->  read/write paths.
+> However, the bigger issue: why is the MFD core driver creating 27
+> device-specific regmaps (and encoding child-specific register access
+> restriction tables like 'FEAT_DISABLE' and 'CUPHY_LED_CFG') on behalf of
+> its children in the first place?  In MFD, resources that are not shared
+> between multiple children should be initialised by the child drivers
+> that actually use them.
 
-1 commit for all of those fixes?
+The access tables were only there to keep the switch driver away from
+the registers of the other children. v2 drops them together with
+struct ocelot_regmap_access, and the switch driver only accesses the
+registers it uses.
 
-BTW it seems your LLMs are founding the same issue in the last weeks, 
-so, please, before posting a patch, can you check if there are patches 
-fixing the same issue?
+The LAN9645x children follow the pattern established for the VSC7512.
+The child drivers were written for memory mapped targets, with register
+offsets relative to the target. The child drivers cannot create a regmap
+on the SPI bus themselves, so the core creates one regmap per resource.
 
-https://lore.kernel.org/netdev/20261129050514.1278990-1-phind.uet@gmail.com/
-https://lore.kernel.org/netdev/179602872770.13688.17108715679213800277@126.com/
+mdio-mscc-miim, pinctrl-ocelot and pinctrl-microchip-sgpio get theirs
+with ocelot_regmap_from_resource(), which takes the resource of the
+child by index and returns the regmap the parent created for it. The
+LAN9645x support reuses mdio-mscc-miim and pinctrl-ocelot. The LAN9645x
+switch driver gets its regmaps from the parent by name, same as felix does
+for the VSC7512 switch.
 
-Please test those patches already posted, and comment on them if you 
-think they are not complete.
+[...]
 
-Stefano
