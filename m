@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360803;
-	b=jzk2pVTlctbw5qjhCs5yWKY9m2FZGn+J+1MNAsmLPYNSincqaUyqgrMQgIi8c4c2Y6ZA
-	 FqXq4pLhSSwhL4URH9jRF4EFeqevEM7mi96IoCHKO3/Nb/Uo8Xt55qHTCNJK5Gf1tVaxB
-	 I9ReYO4sfd3ommq2O3/umS9F0uNfpGo4EkkHZ4SMONSOktZP8Vq9JMKOkJjx+knNLTj/4
-	 4ve5MXQX8ahlkn8yNct9zS1+V3SPYJ/vkRr7UtvqAHPVJ+mkqMOiIjRmh8TVfoVIkMGBS
-	 pqUcJX/aTcpwxsAOPLHC/0j7zQUrrk7o4VmXs2ZtPmnEJCWzsGYmd6yvzYBKeZ9iZOg==
+	t=1796361041;
+	b=Xk9Owt3RO8fCZFbt27iC4UmW3LYBQjOtOUzycaBSdjL58OE2WgLRgEcKcyLvdrqNu7ve
+	 PfwFrgTbzz+VDTgWtHI9XOlE+b1ZhN09eNn/eOV8sHiOkf9W7LNdtjBwx/cZbT+3Y9CTG
+	 PgMVXaxgtzU+jn+Pw1wPpS9n2LkYPMre6u9cEAyUKCNRU4efq85II00ht6C/cYq46l1bE
+	 kWe6iAOnMKBw6f5wuongt3Ksuhzs634r91/s/ZS7iw2Q70xVj7ZH2wGiuWSy/qCybTMyE
+	 04/oOK9gusHR1+4+C9qvuPN0gSLaKm5tmsxKkw0uLmlZnM7YHuY0kSMccL3O/Jae15Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360803;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+7i0NSFHErTtVhqVWjx/dax1EBOOLYapP/KmIoiI2bw=;
-	b=a+jD27yqJgvI9n44jV2chl4VhBCtQRWccKSoYhMx99ztLm6X6G3ntJJdTxicDBeglXpl
-	 tghHPnDnjE8zc5Xr3aKAgn6AR9Kgzall5YVh/k8s0scVnwuQHsatnVBBaYCZXEdSNDKqy
-	 tOv4v9X52Tyu34qMxx7JL5lhUq6PKlhBOAgmQFH6N0pp9S/9XdM9oQ2/vpSsluCa4NpHT
-	 TXLhse9PWkkXrcTIJNGdizCsbmnanWOOHPFIKbM4UNetfNQL5gWZyrKBPVSm2Kb1l4YIp
-	 WnhCScsMUT2994zraKaLpHSnCzpKsJe+T0xQd6gGx/6YNwN5wlCFuuF2ZVPanw/5qMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361041;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mo2mP7ce3oIN0X01c91e8ich+CjSm6O+7zDmc76l+s8=;
+	b=P8K/O3xoPvd/IdLjUmjSi7tFh69i4Pdrj0cle3lWsF+qieA2tKgowxr4eS/gncAWB8se
+	 037bQiFMVCNdcBE5SHHcw/CwG7r6JUq4I4vET4uWtcuV5wEE2Mzn1B6QWkPSFXjjw3T5P
+	 mWspjZvoDu9RfURKxJP7hSBfQQTCGSHqMslvZBTjR270AOr8uB5Zd1uZm9jvS4JWTaC41
+	 xv/qRRQXchOuWM6QhmPjcH8Nw9yxfAWsL7kEAkCqDCiinuomV1CSiF4M7YjpO/Ijh2bDB
+	 LugoZFUBfWOZfpVWS6lqVXV7P9X+WCDKCaItnqY/8y5ztvs2n32ohSqN/mNxrzE+dQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J2O5pwZX;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xM3eVfbu;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dhAdY8MY;
+	arc=none smtp.remote-ip=125.209.209.16
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F00606A32C;
-	Fri,  4 Dec 2026 05:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F00606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927C2606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 05:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927C2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J2O5pwZX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796360804; x=1827896804;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+7i0NSFHErTtVhqVWjx/dax1EBOOLYapP/KmIoiI2bw=;
-  b=J2O5pwZXamnyXPEKijE5M22VYggY51udb12ap7k+MUsTotYaPc9XM2ZN
-   4PoWr3WlBiHytFSkAdtRY8cAMe32KmagSU/KRAOsGG2tvT+C2l7E6Vx9U
-   i4NEXpBVoXv7K8eZT+xzqzkSVzcBqkjZt5XP4WoZNoeuDs58QkQe/odFO
-   O0Vprf8eMR5wLx3Na65qHSvJ0O8XWnozTZ3tMLCD/VOHIi61mNv3xgnUL
-   5U6sFQ6JhQiDg7gDUL1o6cTTRwxD0Rjwnex+J6B6Y9pT4rJIyvaBLr1PH
-   eN+6qbScnW0fJaGF/C80hOPcBdZ+i/G9HKvvTgLe/lqZn1jXHBDbVPhAG
-   w==;
-X-CSE-ConnectionGUID: 5UYZinBtQ4S7PkoATGEiFQ==
-X-CSE-MsgGUID: aF8a+wSaR6mHoUc0EIClcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5222653"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5222653"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:06:43 -0800
-X-CSE-ConnectionGUID: 6RDvnV+/RBSZjIBNflddQA==
-X-CSE-MsgGUID: nlRoVU4STkioIrVleSbyIA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14488795"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa001.fm.intel.com with ESMTP; 03 Dec 2026 21:06:38 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZLVD-00000001jCH-28UV;
-	Fri, 04 Dec 2026 05:06:35 +0000
-Date: Fri, 4 Dec 2026 13:06:34 +0800
-From: kernel test robot <lkp@intel.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, alibuda@linux.alibaba.com,
-	dust.li@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: oe-kbuild-all@lists.linux.dev, hidayath@linux.ibm.com,
-	pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
-	guwen@linux.alibaba.com, netdev@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org,
-	stable@vger.kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>
-Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces
- entries
-Message-ID: <20261204130347.gF7vPNHv-lkp@intel.com>
-References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xM3eVfbu;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dhAdY8MY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796361038;
+	bh=mdRwsvn+LfNeywwaRkxhacpAoAsrRfCjgInYG2me8HE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=xM3eVfbu7RQ9WJR8eKF6lyeOfeMxYpbeg5sZhoNliru6USzKD05uRE8qnzMxbCov3
+	 Y3UH/opDAFmy8os8ZrmpTQ91VuQNoOYW/dssadQp7JKPrXIxGRJSo1rpzMr9Fg6XKo
+	 Yba+639Ndazcok+Ho+gWOe91w2rUDgup9Ahjj0C96/iKQwPSXc4tY4odUneH7f7byQ
+	 byssXpih2MtyavtY3w8jSFJQkdRYkhquAqv1qlgU5wlg72/V2eUz9Wp3ykul4NwdHu
+	 TE5dI8rJ4lbg8BGc8k+kHoxAbWjtPL6bP6SyomQEkoreT8ZSkaGEHJs39viZbyuTqb
+	 7mIiA6zc9fxjg==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id SwHPDiQ9TlOj1APTluVjqg
+  for <netdev@vger.kernel.org>;
+  Fri, 04 Dec 2026 05:10:38 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796361038; bh=mdRwsvn+LfNeywwaRkxhacpAoAsrRfCjgInYG2me8HE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=dhAdY8MY8Nf3aZZYAR9GHG4jvVU7uJ0fXwLcsCvm8dwlKxMToCde1Op3jtdrS1s4v
+	 7caW/V6rsGXZOATieAYiwf/qylb4WClqaHgfb91HMhKD+yqG5zkCDy1X6REwwyPYKX
+	 wsWXCXdpOPn2Z8F00H2u/AsaAhV5sfdCwhIX+0+/tpbOqv3VyNMDhNCPi9Ue+2t5M5
+	 W9cFiTp574Mi78ZL3jQhFkPcc6sG+aJe3+ADLM4p2LuL8Dw16EuUFQudNnlLYAsFpp
+	 43FtAg2rRR/ocjHef5K/0p1pF7xzsGq24N4NBDSHEYB/8fcj7Q2Cy0/Xb1f9Hj3wco
+	 MiJo1ISWy1EaA==
+X-Session-ID: dNIfobbJRLqmt3FSNoCioA
+X-Works-Send-Opt: wqYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuwjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: Y9KZKqMlFqJZ+HmXKqM/+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id dNIfobbJRLqmt3FSNoCioA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 05:10:37 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Michio Honda <micchie@sfc.wide.ad.jp>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] sctp: use GFP_ATOMIC for ASCONF primitives
+Date: Fri,  4 Dec 2026 14:10:37 +0900
+Message-ID: <179634185399.673697.10672277502364413487@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,116 +93,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mahanta,
+The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
+timer while holding the address work queue and socket spinlocks.  The
+generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
+allocation can enter reclaim from softirq context:
 
-kernel test robot noticed the following build warnings:
+  BUG: sleeping function called from invalid context at
+    include/linux/sched/mm.h:322
+  Call Trace:
+   <IRQ>
+   __alloc_skb (net/core/skbuff.c:705)
+   sctp_packet_transmit (net/sctp/output.c:604)
+   sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
+   sctp_primitive_ASCONF (net/sctp/primitive.c:198)
+   sctp_send_asconf_add_ip (net/sctp/socket.c:695)
+   sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
 
-[auto build test WARNING on net/main]
+Use GFP_ATOMIC for the ASCONF primitive.  Keep GFP_KERNEL for the other
+primitive wrappers, which are not called by this timer path.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mahanta-Jambigi/net-smc-unmap-the-sg-table-when-a-DMA-map-coalesces-entries/20261203-135008
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261203125008.2061833-1-mjambigi%40linux.ibm.com
-patch subject: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces entries
-config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261204/20261204130347.gF7vPNHv-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204130347.gF7vPNHv-lkp@intel.com/reproduce)
+Fixes: 9f7d653b67ae ("sctp: Add Auto-ASCONF support (core).")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+This issue was found by an LLM-guided test generator used in our research prototype.
+A reproducer is available on request.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204130347.gF7vPNHv-lkp@intel.com/
+ net/sctp/primitive.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-All warnings (new ones prefixed by >>):
-
-   net/smc/smc_core.c: In function 'smcr_buf_map_link':
->> net/smc/smc_core.c:2254:1: warning: label 'free_table' defined but not used [-Wunused-label]
-    2254 | free_table:
-         | ^~~~~~~~~~
-
-
-vim +/free_table +2254 net/smc/smc_core.c
-
-952310ccf2d8619 Ursula Braun    2017-01-09  2183  
-b8d199451c99b37 Wen Gu          2022-07-14  2184  /* map an buf to a link */
-b9247544c1bccfe Karsten Graul   2020-04-29  2185  static int smcr_buf_map_link(struct smc_buf_desc *buf_desc, bool is_rmb,
-b9247544c1bccfe Karsten Graul   2020-04-29  2186  			     struct smc_link *lnk)
-cd6851f30386e5e Ursula Braun    2017-01-09  2187  {
-b8d199451c99b37 Wen Gu          2022-07-14  2188  	int rc, i, nents, offset, buf_size, size, access_flags;
-b8d199451c99b37 Wen Gu          2022-07-14  2189  	struct scatterlist *sg;
-b8d199451c99b37 Wen Gu          2022-07-14  2190  	void *buf;
-cd6851f30386e5e Ursula Braun    2017-01-09  2191  
-b9247544c1bccfe Karsten Graul   2020-04-29  2192  	if (buf_desc->is_map_ib[lnk->link_idx])
-b9247544c1bccfe Karsten Graul   2020-04-29  2193  		return 0;
-a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2194  
-b8d199451c99b37 Wen Gu          2022-07-14  2195  	if (buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2196  		buf = buf_desc->cpu_addr;
-b8d199451c99b37 Wen Gu          2022-07-14  2197  		buf_size = buf_desc->len;
-b8d199451c99b37 Wen Gu          2022-07-14  2198  		offset = offset_in_page(buf_desc->cpu_addr);
-b8d199451c99b37 Wen Gu          2022-07-14  2199  		nents = PAGE_ALIGN(buf_size + offset) / PAGE_SIZE;
-b8d199451c99b37 Wen Gu          2022-07-14  2200  	} else {
-b8d199451c99b37 Wen Gu          2022-07-14  2201  		nents = 1;
-b8d199451c99b37 Wen Gu          2022-07-14  2202  	}
-b8d199451c99b37 Wen Gu          2022-07-14  2203  
-b8d199451c99b37 Wen Gu          2022-07-14  2204  	rc = sg_alloc_table(&buf_desc->sgt[lnk->link_idx], nents, GFP_KERNEL);
-b9247544c1bccfe Karsten Graul   2020-04-29  2205  	if (rc)
-b9247544c1bccfe Karsten Graul   2020-04-29  2206  		return rc;
-b8d199451c99b37 Wen Gu          2022-07-14  2207  
-b8d199451c99b37 Wen Gu          2022-07-14  2208  	if (buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2209  		/* virtually contiguous buffer */
-b8d199451c99b37 Wen Gu          2022-07-14  2210  		for_each_sg(buf_desc->sgt[lnk->link_idx].sgl, sg, nents, i) {
-b8d199451c99b37 Wen Gu          2022-07-14  2211  			size = min_t(int, PAGE_SIZE - offset, buf_size);
-b8d199451c99b37 Wen Gu          2022-07-14  2212  			sg_set_page(sg, vmalloc_to_page(buf), size, offset);
-10bc9761d12e440 Dan Carpenter   2025-01-08  2213  			buf += size;
-b8d199451c99b37 Wen Gu          2022-07-14  2214  			buf_size -= size;
-b8d199451c99b37 Wen Gu          2022-07-14  2215  			offset = 0;
-b8d199451c99b37 Wen Gu          2022-07-14  2216  		}
-b8d199451c99b37 Wen Gu          2022-07-14  2217  	} else {
-b8d199451c99b37 Wen Gu          2022-07-14  2218  		/* physically contiguous buffer */
-387707fdf48697c Karsten Graul   2020-04-29  2219  		sg_set_buf(buf_desc->sgt[lnk->link_idx].sgl,
-b9247544c1bccfe Karsten Graul   2020-04-29  2220  			   buf_desc->cpu_addr, buf_desc->len);
-b8d199451c99b37 Wen Gu          2022-07-14  2221  	}
-a3fe3d01bd0d7cd Ursula Braun    2017-07-28  2222  
-3e034725c0d8143 Ursula Braun    2017-07-28  2223  	/* map sg table to DMA address */
-387707fdf48697c Karsten Graul   2020-04-29  2224  	rc = smc_ib_buf_map_sg(lnk, buf_desc,
-b33982c3a6838d1 Ursula Braun    2017-07-28  2225  			       is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-3e034725c0d8143 Ursula Braun    2017-07-28  2226  	/* SMC protocol depends on mapping to one DMA address only */
-b8d199451c99b37 Wen Gu          2022-07-14  2227  	if (rc != nents) {
-b9247544c1bccfe Karsten Graul   2020-04-29  2228  		rc = -EAGAIN;
-489cce6c25f0fab Mahanta Jambigi 2026-12-03  2229  		goto buf_unmap;
-cd6851f30386e5e Ursula Braun    2017-01-09  2230  	}
-3e034725c0d8143 Ursula Braun    2017-07-28  2231  
-0ef69e788411cba Guangguan Wang  2022-07-14  2232  	buf_desc->is_dma_need_sync |=
-0ef69e788411cba Guangguan Wang  2022-07-14  2233  		smc_ib_is_sg_need_sync(lnk, buf_desc) << lnk->link_idx;
-0ef69e788411cba Guangguan Wang  2022-07-14  2234  
-b8d199451c99b37 Wen Gu          2022-07-14  2235  	if (is_rmb || buf_desc->is_vm) {
-b8d199451c99b37 Wen Gu          2022-07-14  2236  		/* create a new memory region for the RMB or vzalloced sndbuf */
-b8d199451c99b37 Wen Gu          2022-07-14  2237  		access_flags = is_rmb ?
-b8d199451c99b37 Wen Gu          2022-07-14  2238  			       IB_ACCESS_REMOTE_WRITE | IB_ACCESS_LOCAL_WRITE :
-b8d199451c99b37 Wen Gu          2022-07-14  2239  			       IB_ACCESS_LOCAL_WRITE;
-b8d199451c99b37 Wen Gu          2022-07-14  2240  
-b8d199451c99b37 Wen Gu          2022-07-14  2241  		rc = smc_ib_get_memory_region(lnk->roce_pd, access_flags,
-387707fdf48697c Karsten Graul   2020-04-29  2242  					      buf_desc, lnk->link_idx);
-b9247544c1bccfe Karsten Graul   2020-04-29  2243  		if (rc)
-b9247544c1bccfe Karsten Graul   2020-04-29  2244  			goto buf_unmap;
-b8d199451c99b37 Wen Gu          2022-07-14  2245  		smc_ib_sync_sg_for_device(lnk, buf_desc,
-b8d199451c99b37 Wen Gu          2022-07-14  2246  					  is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-b33982c3a6838d1 Ursula Braun    2017-07-28  2247  	}
-b9247544c1bccfe Karsten Graul   2020-04-29  2248  	buf_desc->is_map_ib[lnk->link_idx] = true;
-b9247544c1bccfe Karsten Graul   2020-04-29  2249  	return 0;
-b9247544c1bccfe Karsten Graul   2020-04-29  2250  
-b9247544c1bccfe Karsten Graul   2020-04-29  2251  buf_unmap:
-b9247544c1bccfe Karsten Graul   2020-04-29  2252  	smc_ib_buf_unmap_sg(lnk, buf_desc,
-b9247544c1bccfe Karsten Graul   2020-04-29  2253  			    is_rmb ? DMA_FROM_DEVICE : DMA_TO_DEVICE);
-b9247544c1bccfe Karsten Graul   2020-04-29 @2254  free_table:
-b9247544c1bccfe Karsten Graul   2020-04-29  2255  	sg_free_table(&buf_desc->sgt[lnk->link_idx]);
-b9247544c1bccfe Karsten Graul   2020-04-29  2256  	return rc;
-897e1c245773d93 Ursula Braun    2017-07-28  2257  }
-b33982c3a6838d1 Ursula Braun    2017-07-28  2258  
-
+diff --git a/net/sctp/primitive.c b/net/sctp/primitive.c
+index 782d673c3fba..fb35db712202 100644
+--- a/net/sctp/primitive.c
++++ b/net/sctp/primitive.c
+@@ -48,7 +48,8 @@ int sctp_primitive_ ## name(struct net *net, struct sctp_association *asoc, \
+ 	ep = asoc ? asoc->ep : NULL; \
+ 	\
+ 	error = sctp_do_sm(net, event_type, subtype, state, ep, asoc,	\
+-			   arg, GFP_KERNEL); \
++			   arg, SCTP_PRIMITIVE_ ## name == SCTP_PRIMITIVE_ASCONF ? \
++			   GFP_ATOMIC : GFP_KERNEL); \
+ 	return error; \
+ }
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
