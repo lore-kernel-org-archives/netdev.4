@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362229;
-	b=Q1h6IFuulMWrlzUzfhuc9wCF5JFqKH4xZVs970dGEGu8EDATesYEiCAjOYMHipwbzm4D
-	 oU/oj0rJk/E9Kr/5Yy+vCLoDHymz9+HkNrrGTxoqo0J+FYFdWoDh8jkBZv0CEUWdouKZT
-	 M5vrxTn4NKRlpcthFghU8YkrhW4Jt4byZIpHtcK2bmqbOtt4ZeL31FM6VT/RhvFJCZYd/
-	 Y7ALVSbvHzHYNa2Od2KOCubGr2DPRSaoJuzMBzeRC/24ilGfa0s80u2Kkf99jJk8pY7V+
-	 Z6QtMtNvAZV6ZNaChVbOQiE013S8KF6vJ8YXhe0fBOXGsQ7vIpx37i7TbzYGX7nbgaA==
+	t=1796362334;
+	b=XjsVsvuJsOCcZ28cWucvCMzmxujy+f3jzVZ+Ljp7nodSCMJe7EwDQ/4Gqb34kPSTqDwR
+	 V7ij6Zw1xLEJ0dY7Myl0sFAmDmGu3U7bPNkNS5yI7ESU93mXhu3sk5WyEss0iuOxYIcva
+	 O4SNNoWXLSHFFm/LfklZj/o1KifUrkwrtcPi/lh3KiRvPdtV9hX5xsMR5zYcp7IBJD/Jk
+	 E9MZ/eRd46WZ8YHOvXIDI+QA0yEIiPon47cxH4rSZKtAWtxNrc9ObiJ6zq9uQPNLi7xKw
+	 2bkZBZcupEYsbbG62YdHY4MleZEidGby9RxVO202xeUNWv8w4iEVpJ09eAA9eUQ1qUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362229;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=961KZ292bQf0pBnFHxMvsn+OmSLzlnES35lP0mXun+k=;
-	b=dP9YrBNjkQEagsNtEC+w4S57eYLSryL+RkBSVeSAfkhvQ0SH3i8M2TmbrYEgZihXG8Ub
-	 GoXEyg0z8SHZiSuCe+Ht32PR2DQ7j+IpyZPg1P9LXM0v8o7OrWoAdR+Ns3r1Z1B1ps/A8
-	 lYlPi3xl+ew/448EvJYuOy1tbMah+mTB/xkZ8QH+yix6ThDvkvNUNEaZnkXNf/g0L3tSd
-	 R74ELNr3w+2yrp/xfOu92L36ItOJL19Q5UknYtioUjvtsG3d6CxJ7+8Isum0UP/9HC+rk
-	 wFCipB6zRWHLygvBul0n/gXIrhO85FIeay1kEdD7fwo1wHYiwgALPC42hfxDbkrxiUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0ORb1rER5+GJahbko5mw60+v0DGd2fXWOq/7jR0cibE=;
+	b=nOJS45RtxiLOSl5tQi39mcvFSVR45dTWC4/1sBTH0wwdulKJCLqJDfiILUEMM+PvVD0o
+	 ctMfU2SAq66+vu0ehlMOtRexGp8F63j9uSfXmdNvRqq2AFkvNsRDGZ0oRG7gNkebROhvf
+	 kxYGWJaKmDxtqr4ehI9ZCe0v3r9WDLMph8e3U16u1mGC6xEyO4VxX4RgPc4bWqdVG6gha
+	 qQXpwP+vvcxMYs8YLFsIXhJeda/Kr9KQNBGlxz2tS2jiSZgqpG3BDbdSRxhDHTN4gJpdZ
+	 6NLsmsB1zEBjLFKEbGvdNNnVr7WdWMx5Rpuh5xGM7JRow/OzcXA9stQ/T2RHbAbOjYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="oZ3lC/VS";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVNIk5UK;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE20606A322;
-	Fri,  4 Dec 2026 05:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE20606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16201606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 05:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16201606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oZ3lC/VS
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B414bSn752517;
-	Fri, 4 Dec 2026 05:30:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=961KZ2
-	92bQf0pBnFHxMvsn+OmSLzlnES35lP0mXun+k=; b=oZ3lC/VSrEHtNv3BAU8uMf
-	mvXWyIzbAIwXv1n5G7tw8jNGXObIx7aw1ehhNiCLssSCGCpBT7SOYEF3PVo5efK/
-	IzPvR/yN4c6lOy1eQaeuPR7cBFGElXYzdgoMf+1RG5UMiQDy0a5U4Ze+GazHv72m
-	vC559uccbVE/clhndX8d2IZvbYKT1yynUENQAewC8QUwnmGvXTcRj1XAkSHuXEUu
-	/nkZhlnWpF7MNlM/c9KTr3H0rY7y+xFdYwta3hk98MRNHAFWCa4kaFyBN3fmeAbi
-	qzosxGAdWrliF4eRjJooeZ2QboGdk2fnwQ0Y8/549DtWZLGOY7VKdvJ0TzZ4C2Pw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbgfd19j5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 05:30:20 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40nSOJ610005;
-	Fri, 4 Dec 2026 05:30:20 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajshb1u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 05:30:20 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B45UIeY8913456
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 05:30:18 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9D0E85805E;
-	Fri,  4 Dec 2026 05:30:16 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2E0805805F;
-	Fri,  4 Dec 2026 05:30:10 +0000 (GMT)
-Received: from [9.123.8.233] (unknown [9.123.8.233])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 05:30:09 +0000 (GMT)
-Message-ID: <562f5658-21cc-443b-bd14-5a02761b72ba@linux.ibm.com>
-Date: Fri, 4 Dec 2026 11:00:08 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVNIk5UK
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1560442c88.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 21:32:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796362333; x=1796967133; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0ORb1rER5+GJahbko5mw60+v0DGd2fXWOq/7jR0cibE=;
+        b=kVNIk5UKTCvGUDId+7PEMfJqzIdDkcpF7i6og+0S7Wo8W1ueQ8y65pp9TRSnysQ2oA
+         YPZ5sGj89/br3xUai7PUbwuRTmf4n6hXO1VuVR5eY1XaGdw/mherwbcpo3R0Oy9xV9xi
+         kJqYiIfJQwlzrbx4Fksr0O0Ysz7Wfhm5rqCFVIs09GOwiC+DgTKfBcQq7a8fLZfqJhIV
+         E+DTMW6aL1mGEkIIRP9rqQWqOq09n0Gui+qKvZJ4sRxSGejf2iZjdduxmrR1zSYk/Uy+
+         C0uQnAgVB10BiUne2absMWtIpW2QPZHImktfDpA0eVASvr+3aFT+vxhYHtpO/yb8wRZE
+         iUlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796362333; x=1796967133;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0ORb1rER5+GJahbko5mw60+v0DGd2fXWOq/7jR0cibE=;
+        b=kRmkHBwp36aIRvOjjVohHHN0CLmWA5vEiCD9VQs4Yq2ev0K8Oz+L6/bWLWyLDn0ov/
+         pVGe4PimGXlSB8sVLi7eHvkPc/8sNswGKeLC4bql6aglw92TONOD3rFrro7KqqDzCkcf
+         FEh26JPrFl1KDX6pI4JA00bn8UTobqTjPKJ0g3AVcTOghODbT1X4iVBQg6ZMsy8x5ElM
+         n12N3suJL/pdsOY1FdWiCHn6Tr8Cxv6etxzRwjOotqOlBIaE46wUhngXb+1qiRUJCt00
+         oNSxKkBjM6WrmNEpNSdlDwO3x/SBKDm/SGA/FozlUjREFa42adkclbThObzq67wa6o2K
+         x3Rg==
+X-Forwarded-Encrypted: i=1; AL+hErH/VCdfu7enB+PQtdU73TvCLq9T6a3YNb8e348UiBQjQcHgwH0Olzk1Stz8+qjNM2R8B/9SwMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8O3gt3+faDrvvV914rN4JrG6OXTRVQV7aojgKauW2ASCRzrnW8
+	fJbUh3CL/FPZx7ZhE80PyCbHsawXIJeCyPoKJPKZFmA+iz5HaK3EAr89gHqIxKDb
+X-Gm-Gg: AZFdTZe+YZvO5FvY0NwJ+T3SJyAmviXWXjpKDDDdpO2dGszhAoD9H+flMG/GCWDHvbZ
+	AM1xdg/uyHH7bEaoMQqfdPS8445vc4G0qX/vbA8yssZ4sqBrFGx2X0E00IA+P/jvstD+6CcVAdS
+	Gpmv1YxBTmsMXh+ajU0jE1EYWpWh6ONBkxud6ReQOIlgW14qcYRpYxSEuCOMuqhixMViycdr8R/
+	pj3XHrV0P42iH5CXzUlSIX9tJpsNVUGetYgKjoxZyf/U2EVMrXeSPmUy7UO8eQECLnTCv0+U6OQ
+	mpg4+PQCKit8Yg7iT2IrsEAAJYWp4B3X9USjHbSOyDerfmP2AMq06ulpb8+W0M4mPRWs0szpNiK
+	dWu0Vohm4rzK7zt9MbshAiMQn3CrY5uN2SkEWMDYdvDcu1+2EXrZ443V0HtG4JRDNo+g7JrflpX
+	LbdN/HBwbRoM0mu2DL9LiXWCpA9knpyn+AxA3ap/z/cIbH1f6sLGbSq6iiaZ6An5OCU6qKx3LFm
+	U/E4vo9+bsqrkwWbne3LkAzJsDX/H+DlC43BndQHMjcZNW881VZI3snlImH+uNOzms4XeblBi/o
+	EIweaui/bLhz8ay8P56lkOO92rmUatbDBqyJSZ25a4sQPVDZep4HzlaIzvl81LxvjLQ=
+X-Received: by 2002:a05:701b:4191:10b0:1b5:b713:5e09 with SMTP id a92af1059eb24-1b5d7119a9amr1165228c88.26.1796362333109;
+        Thu, 03 Dec 2026 21:32:13 -0800 (PST)
+Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm3888939c88.2.2026.12.03.21.32.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:32:12 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ying Xue <ying.xue@windriver.com>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net
+Subject: [PATCH net v2] tipc: check the monitor record length before reading it
+Date: Fri,  4 Dec 2026 14:32:08 +0900
+Message-ID: <179636224074.1014632.10566081812466493344@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,91 +101,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: unmap the sg table when a DMA map coalesces
- entries
-To: dust.li@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-        alibuda@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
-        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
-        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-rdma@vger.kernel.org, stable@vger.kernel.org
-References: <20261203125008.2061833-1-mjambigi@linux.ibm.com>
- <axIojJfevGEol4BB@linux.alibaba.com>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <axIojJfevGEol4BB@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyMCBTYWx0ZWRfX3I8L6D28fqB3
- TGHHLgz5W4pUhsX1Ee0Py+vI3bdCJCNbbY4yYV0zC9J5+5W8KiYhPTOjNQS7UntNfLv/aUJ+o0Y
- lI6nyzKrhRTIdGBdftbKvOCnjpXvZIDiNsXuFe06yU6nRGnQn7QtiOXHIjQIepXXTti56Byq5F9
- xRQ/g2nSqle1JhFUCn4noRAtLiz0/qq89fKbfIg9KMv91zmVh609m3uV5vR97i9ImesD5uoGUzl
- kQZTY+EyEsk/TjzENXBEBdsAac1bSUyEi00VtQ6Im+gaht15/0IZxy2SzgBGI28fKE+rdJFAA6k
- XXFaUpou2qWP20oMuzEvYsy7sL8h6WuZi20FRpE9wYjCgmE3LTNF7+PIcRQMZt6H+oEqgS6fDvD
- IDWyoAEt3qqszRHCLI9epPpiBX1lXCrfmxv60z1tAlhmo0aJy8O3pmTwKBcjvJ4mf7LgTYPViFl
- JwzBCq70Dm2AxckPORQ==
-X-Proofpoint-GUID: z7N1tElvuavOKwyX-KP753bfuwFGC-HK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyMCBTYWx0ZWRfX0I4yknZWrF8q
- xlpW+wTtflDvqq5APKViR8lI6b1s7XWNes/yDKrnmiwO+X6tARF3Y1aHHUsLLOQkAQ/Wuml6vsx
- +w9mTRnluvjWhWjlRXQ4YfbRly2XQOc=
-X-Proofpoint-ORIG-GUID: bB6PnQbTY21xa7Gb-6KxMOtQ1395R9ob
-X-Authority-Analysis: v=2.4 cv=I9zw19gg c=1 sm=1 tr=0 ts=6b124fed cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=srFOc1gOPoj_jx7FdNoA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040020
+Content-Transfer-Encoding: 8bit
 
+tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
+record before it checks that dlen covers the record header. A node
+whose monitor is not active sends its STATE messages without a record
+(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
+cluster below the monitoring threshold, so the receiver reads these
+fields past the end of every such message:
 
+  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_link_proto_rcv (net/tipc/link.c:2301)
+   tipc_link_rcv (net/tipc/link.c:1773)
+   tipc_rcv (net/tipc/node.c:2174)
+   tipc_udp_recv (net/tipc/udp_media.c:389)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
+  Uninit was created at:
+   __alloc_skb (net/core/skbuff.c:716)
+   tipc_msg_create (net/tipc/msg.c:104)
+   tipc_link_build_proto_msg (net/tipc/link.c:1857)
+   tipc_link_proto_rcv (net/tipc/link.c:2311)
 
-On 04/12/26 8:12 am, Dust Li wrote:
-> On 2026-12-03 13:50:08, Mahanta Jambigi wrote:
->> When a device coalesces the entries of a virtually contiguous buffer,
->> ib_dma_map_sg() maps fewer entries than requested and
->> smcr_buf_map_link() gives up with -EAGAIN. The error path frees the sg
->> table without unmapping it, so the DMA mapping is leaked.
->>
->> Take the existing buf_unmap path, which unmaps the sg table before
->> freeing it.
->>
->> Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
->> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
->> ---
->> net/smc/smc_core.c | 2 +-
->> 1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
->> index a3164201c142..0561ef81102d 100644
->> --- a/net/smc/smc_core.c
->> +++ b/net/smc/smc_core.c
->> @@ -2226,7 +2226,7 @@ static int smcr_buf_map_link(struct smc_buf_desc *buf_desc, bool is_rmb,
->> 	/* SMC protocol depends on mapping to one DMA address only */
->> 	if (rc != nents) {
->> 		rc = -EAGAIN;
->> -		goto free_table;
->> +		goto buf_unmap;
->> 	}
-> 
-> Good catch! I think we should handle the error inside
-> smc_ib_buf_map_sg() and clean up on failure so callers don't have to
-> worry about those details.
+Read the fields only after the dlen check.
 
-Agreed, thanks. v2 moves the cleanup into smc_ib_buf_map_sg(): it
-unmaps when ib_dma_map_sg() maps fewer entries than orig_nents and
-returns -EAGAIN (or -ENOMEM when nothing was mapped), and returns 0 on
-success. smcr_buf_map_link() now only frees the sg table on failure.
+Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+---
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype. The reproduction steps are in the
+v1 mail linked below.
 
-The helper's success return changes from the mapped count to 0; the
-only caller is smcr_buf_map_link(), which keeps -EAGAIN for the rest of
-the tree.
+Changes in v2:
+- Order the local variable declarations in reverse xmas tree order
+  (Tung Quang Nguyen). No functional change.
+
+v1: https://lore.kernel.org/netdev/179553307368.1670514.4694378910047786259@gmail.com/
+
+ net/tipc/monitor.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
+index 0164a034b57e..1465ef1764e2 100644
+--- a/net/tipc/monitor.c
++++ b/net/tipc/monitor.c
+@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 		  struct tipc_mon_state *state, int bearer_id)
+ {
+ 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
+ 	struct tipc_mon_domain *arrv_dom = data;
+ 	struct tipc_mon_domain dom_bef;
++	bool probing = state->probing;
++	int i, applied_bef, new_dlen;
+ 	struct tipc_mon_domain *dom;
+ 	struct tipc_peer *peer;
+-	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
+-	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
+-	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
+-	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
+-	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
+-	bool probing = state->probing;
+-	int i, applied_bef;
+ 
+ 	state->probing = false;
+ 
+ 	/* Sanity check received domain record */
+-	if (new_member_cnt > MAX_MON_DOMAIN)
+-		return;
+ 	if (dlen < dom_rec_len(arrv_dom, 0))
+ 		return;
++	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
++	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
++	new_gen = mon_le16_to_cpu(arrv_dom->gen);
++	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
++	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
++	if (new_member_cnt > MAX_MON_DOMAIN)
++		return;
+ 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
+ 		return;
+ 	if (dlen < new_dlen || arrv_dlen != new_dlen)
