@@ -1,61 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390151;
-	b=GmMmFqMGgMEGK1E1ZySQPTGVs+G683e98WH88tN06YNERxJkeHgy4bZuHOy1CHewU4Uo
-	 nBveiMpI6K805LOGxnpIhA+kJqW9hhR+1OFrpp9uiKcszGO2G0dcXiAo0JT+rIqxJKhSi
-	 Ox0bsq0T2qMqrhggieuMcsJcaoApZX0I2/ewV3BoJKr3ebxSMKLyLPRJoHE/Be58ZPxiR
-	 LzYXcDjj+hBWuN1mD31aVEOb7ZSItmnjM0NjDA3y7vbFwa3DI+yGt9NmrrBvtdWpaLxOh
-	 9wiFhwDtIv54hBxMskZs6HPQFSVhveKHIYB1Chs77rF+LGZGEew826K8C3jT3EkKsMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390151;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=a1zkH0hUSIeVfLO5ipf0CZQntD8dPclQe083tizydo8=;
-	b=wtaHQH5UBQK7m50yfKeTfvSsrtASmpV19XV0UuBEIbxR0+zibPlqu6MZBbTm1nvWFOcB
-	 nogWvtocMEbFCLE2oSRnIDtJN44LbGKYId+fB0zHHbPXftZoq+CfGgg0sz1UXYNScufum
-	 7DWxeF/Amzts0UC/LO+JlNeZrQ5RT3vpfHuMQFALuKSd4W0CMJ0pMsp1zMdHnT8rEbP0D
-	 vXGcdWCFM3LHWZQlu7JmhaxvzoZZFZZxcs53DoSzrTNtKR+A5lOmMTSVQuaNyvkLfSjBf
-	 1Kj/5FIeGc/8YpKll7+pEeF+nlRTZB4TmxzHL3nUqZ+NkAU1M/g08B9mmzDEnPKBKyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cawr1wtV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.114
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390322;
+	b=t9y9NRKd5A93sfPZ2pr73QszrZIkl74mmVnm9rDFa6vV8dRJz2pHUsfDhn/WrgAJ5Qb/
+	 vYVnHRxyoet1S3M6Q+nqzwxVj0ZKez6DftFWrK0worNhZlFdJeCSw0ytnX98tb9boSQBT
+	 UBZtETyhB5mrO1GjWvKPqUNU8iO42sO/t96jV61sTc+wFCQhsm52nM4msop1kmyrp04vY
+	 zQIU0YxNPXkM7Y73THmUr9Cz9DncMgn1FzFy93uiaVyaVg/q1hRTRBChSeskFJWMmx0TE
+	 tdN6vEzbsE6h1Q7XbRyFie2kk9xs+B2KkYU5TZfn9LWjDDfmNhJMyKa6vKPcs6M/OBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390322;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pVmMsdWJzLQ6T1IgcjWMB2AJ9hRbOlsRwBlQ0W8JkT4=;
+	b=DXhs2k1mBb6wYG31Sx7C1XQJK4v3EwXETEoV9TpZTesgQ//7kmqyYL+wneZ6ZDg+v845
+	 puPSGPxFOC/SFEaTOs206bUz8lc13H7QdkJlZa5FCF5RRvkcz14cyby+hhTeb1oFQL5zp
+	 vclRINpNmYwP6/MU/lvt24xoC6ZrcVVOIlV7GXlojdoqIr3AZPTJWc0yLdO7KPwoDMJ8b
+	 70IHNycXogx0TVsb5V8dusR4kYhwA2b11paBKczgJMklHbvq+g3dC57W2m3oJs9mvoe19
+	 B3RHb0S9PKVxWhdwUcHmFsxs9S1pnnfaFwzVTlpBg4s9gLnrxJ9RFnbDGAGIkkCSYgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amperfied.com;
+	spf=pass smtp.mailfrom=amperfied.com;
+	dkim=pass header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=WFG1a1f6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.114
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023114.outbound.protection.outlook.com [52.101.72.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E539606A32F;
-	Fri,  4 Dec 2026 13:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEFD606A32C;
+	Fri,  4 Dec 2026 13:18:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEFD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amperfied.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amperfied.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cawr1wtV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A071F000CE;
-	Fri,  4 Dec 2026 13:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390151;
-	bh=a1zkH0hUSIeVfLO5ipf0CZQntD8dPclQe083tizydo8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Cawr1wtVN7tRJep7neWsFpWG/2D5uJxEEG8wWjW98oHhVIhnEE1TP+iBHbDLUsnAl
-	 w2INyoBZc1HEmMJriUlDOTtkJ8UdfCIXXQAX9+p41MTWMFm7X9c6QASEOqQ+4uMol0
-	 nCihHBTuA/HMKfYQ4nXFBbPjsOjScaFgunEemUqXU0jSpMBC054K4/KzpKdKYEYJkv
-	 o52k4OSDn6Bzn6ZGQh0MW/Xezla0Y3eVk1oJUb6X4JuiODWd0VsYfo13Aohi+JLESj
-	 8OKJtccK/i6NSkVQZv0EXavx+lpWOfusKfx14cA1G//VWfnPVVWPNJG2/rqqCId0zE
-	 VSGmDdfa5Q9Ew==
-Subject:
- Re: [PATCH net-next v2] ptp: ocp: add support for the ADVA TimeCard X2
-From: netdev-bot+sashiko@kernel.org
-To: maimon.sagi@gmail.com
-Cc: netdev@vger.kernel.org, vadim.fedorenko@linux.dev,
- richardcochran@gmail.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, linux-doc@vger.kernel.org
-Date: Fri, 04 Dec 2026 13:15:49 +0000
-Message-ID: <179639014981.3146.9403418067907555460@kernel.org>
-In-Reply-To: <20261203122416.425770-1-maimon.sagi@gmail.com>
-References: <20261203122416.425770-1-maimon.sagi@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=WFG1a1f6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Jn3Dv1mylcnswFj/ifEDgDFq7x6IWf5hvNI94maBZGXRBmfJ9x9JLgN+GXnEm75QT5pL/x5csgpjYLDdNUfgGOqR8U+dQp2cEHVkWJ+stgPWXlqEhQZgAEOWGBHrHk/FRZ09Ame5TEWZBIB0i+4OKhuSDAMWfTfFNxalyv4YxvpT40TqftCiToDRQgpF9amYXj/tA2UWmn2Kro2qQgcPCUACATLF9opKLfYXeEbPh5W3JdDwY5mk5GNIAiBskgUTcKRFuY54FKEiefC6MU50sqj336zRwR2ta04P94g9ZdnnLEvhyyk3aNHSAJ8WrFVrsGPDAfuRIDC4KyDXtSWV+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pVmMsdWJzLQ6T1IgcjWMB2AJ9hRbOlsRwBlQ0W8JkT4=;
+ b=MkyOvTS37aEFwI0knwLhSFpY7Jz6cTnVe6AfI7t8AKdEhds8FfmjxAGZhyhQdzOWwUZKs9g57MA224vqWWrwXqyzJ9VUhbGX3VF6pgLOx6JkZ8hR2qCPEiwZM64iKm2gCXCAXoNiPTM90JK182ZToY41j2yxOtUABXtr8kRVo/T/AQmJyFOGrvwgMD/uXZa/tHYXiq3qW/XzijWu7409BxH+Yt5A8GIOWqe8cqGiKU5be82wNbxkEiGU6LL62qh0jNBJolHxwmzeuoc9pVQ/E2U9AzutJ58iDjtHTtCqcYoY0vkis7V1vwtFPuLixgzgFLrLCuXb9DKcwAsqm7xRUw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amperfied.com; dmarc=pass action=none
+ header.from=amperfied.com; dkim=pass header.d=amperfied.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=HDMnet.onmicrosoft.com; s=selector2-HDMnet-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pVmMsdWJzLQ6T1IgcjWMB2AJ9hRbOlsRwBlQ0W8JkT4=;
+ b=WFG1a1f6FU+fc/BmH+iS8Vuer3sxYzwvN5CUiFOA/GLaBOaQxFn3TURJ31Rwi/JDGkk8FHn8WffGZPh40cqJIV4FFxYw4vYlEong/D4s1XH8VmspFnXfesclky8GI20bLsUqGbPUS2F/ZAh0RzxZeKuopUihcr5QvRfcBVSvDiw=
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ (2603:10a6:20b:7c2::22) by DB9PR05MB8911.eurprd05.prod.outlook.com
+ (2603:10a6:10:371::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 13:18:36 +0000
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281]) by AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 13:18:36 +0000
+From: "Janocha, Manuel" <Manuel.Janocha@amperfied.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "s-vadapalli@ti.com" <s-vadapalli@ti.com>, "rogerq@kernel.org"
+	<rogerq@kernel.org>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "vigneshr@ti.com" <vigneshr@ti.com>,
+	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "kuniyu@google.com"
+	<kuniyu@google.com>
+Subject: Re: [PATCH net v4 3/4] net: ethernet: ti: cpsw_ale: serialize control
+ register updates
+Thread-Topic: [PATCH net v4 3/4] net: ethernet: ti: cpsw_ale: serialize
+ control register updates
+Thread-Index: AQHdgx/WzlBolUFzK0WU1xUdvLoS87dM1QIAgAAIrcA=
+Date: Fri, 4 Dec 2026 13:18:36 +0000
+Message-ID:
+ <AMZPR05MB226513B3544E8DA3D3A6D07851804A2@AMZPR05MB226513.eurprd05.prod.outlook.com>
+References: <20261203-cpsw-ale-lock-v4-3-4ecfbc4bb042@amperfied.com>
+ <179638845211.3146.15846010964997411812@kernel.org>
+In-Reply-To: <179638845211.3146.15846010964997411812@kernel.org>
+Accept-Language: de-DE, en-US
+Content-Language: de-DE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amperfied.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AMZPR05MB226513:EE_|DB9PR05MB8911:EE_
+x-ms-office365-filtering-correlation-id: fc169146-62ce-4ab2-97a3-08df52091ad7
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|366016|7416014|1800799024|261026121527099003|38070700021|10067099003|56012099006|11063799006|18002099003|22082099003|4143699003;
+x-microsoft-antispam-message-info:
+ oyq9wxMYI9vjDkFzf9BtWAFbCBN2QqkdWZDQ9iUW2BtTki2zQKqYntzniCKxKw0KV5QrFfTrj31rtqiyQ1jKX39QnCC1NDF9eQegzJ/SByCv6SYVRcb5QRb8VufQubJja18o7f7XMXkUQZRvTMb07Qo0iSJUtkSe8jV+u0O+qrlE8LBCN3N2//7iiO3At+g3Er/h7OZB/QqcoLTqJXuE6zCf7T/3/NwS0GyY2UmjF+RMzYPsycnW2ib7rbf8AjoonWERnnT+TsN3vB3VrkSmNBwtn1doj5AVQcVuyAxDc61CzhHp3BsT8XLRJjeMFz/kpq25TD2dZbgZpkkQv1NsHXunfe1HUqVncOQo5k/7Vln7u+xUA85y0PYRBK1RzxrQC3JLs74LOzCaH1Q4X4HgtxoI9A9ceN6A+Q6+kfHfuJAvihzsKb31rHRmI8MB6Q5VkYw9QTGie/r9ojsjq7zDXkGa4U1Bzo9WFzC2hjnwv1Q++u/uXvoU0LSjFZh8/0diRMwJ7S4rgjnlwMBhEXXhCIxoEKtqvpuL/LE/hm5/DPqeQAxuPWdz8oahY+dpX88uZxU3HvmB1fVcZZVwsauZE4sU/qezsEQdnbxmok/TwsUT5KWi1mW+F8gIo51Xen3IooSQ3if8VvEd2FxIh57rxon1P8jyZc0YEQoArknd+dx4khj4f6ILttKXi18nDxPOoGLquIKH6+UCtEnmbbMlUblrgfYBAPd2+z04sr7Bt74=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMZPR05MB226513.eurprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(7416014)(1800799024)(261026121527099003)(38070700021)(10067099003)(56012099006)(11063799006)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?3o/nhMLNGaT4V5NdFz4Ty8M5abJE4TX1SVfOnLopp9NMgK5G/4e7B++UsIiQ?=
+ =?us-ascii?Q?L0kt2Yufeq3Gq7y77j8xONCXBiUZkK+Zar+LowLwOxeALKCxdaGetvCZ1HC2?=
+ =?us-ascii?Q?BgnEdmHgDqnD+Ry70zbWuJm4dzDOz0KmT8jZRp5exWExzK3fEBqj/hGYPkrO?=
+ =?us-ascii?Q?iL98nGNsWF339SMd5tLNviRVN6J4/RI7ImU1PghnVgMOT+TGMenMaj9XqGs4?=
+ =?us-ascii?Q?BFps8lZd9kuvvr3VBMLZejD/ln4RriG6LBwMYeGCfOdQEF1lU1AmP4e92BfB?=
+ =?us-ascii?Q?Cd8KsOCW2irAHwxN8l3RNC/d1KR4RxBVbLqnV1Ck/0+kN0f1Uvu6x9YUbuMS?=
+ =?us-ascii?Q?SeDvE/OB7sEssT4MZz1FjNzdINNn4txCXEBG6sqIsMrBGvzE/m9LL7fgCWxu?=
+ =?us-ascii?Q?Fym2oZWUrGzHi43VSPHlEZGjDL9TD92ITDbzTsmlmDRmPW0hrcHjhs0W5uyU?=
+ =?us-ascii?Q?DUYxn39Zqd2tmyc3+9v5B23gxJ4jvFmNQzqKhs5BjbckOAMf+mYyytxWF0dd?=
+ =?us-ascii?Q?P3WyT9XMbjJki8ZbejmOBgrbZjCXtiul1vV/X0eUBizWUdQ4Lr/IcYLuvN2D?=
+ =?us-ascii?Q?cvTJ9VMmjeSqjsfF+MOvteMqE6GtBCUb7BkhjCiw+mwQUHitSCHSiUE4aPNt?=
+ =?us-ascii?Q?KiRTquT7kK0ku51PLfzVYpZMcTmuyHeWxqaS057QGg9CxT/sFM7Q6K2vyKqK?=
+ =?us-ascii?Q?MvHg9JvoP2988DXSCErr3LM1H7YKdcFzmhpJhdJVB9XGO71G63kauKLG8ues?=
+ =?us-ascii?Q?C7R8+UJlWDPzif6yXtlWP6IKX0q/yp8PtQGEEwTVrZnGk5kYvUSCn6AMMMky?=
+ =?us-ascii?Q?k7LO81dhdA9WNgMNZ3e12uZIXVd4BHQt0X7dtfV2wr0N6mwm5BYMb4o8Aigm?=
+ =?us-ascii?Q?EWEND9Xl86VW/jBRoXAs+fbtEMywtdIvM0YH++k42TQiIewnoGLLz2lis/Yl?=
+ =?us-ascii?Q?FNDTQyd7WsHtEDZ564CZXrrUm/4riVwzErm3eDniaz/kjzK1WPgPCcX8docN?=
+ =?us-ascii?Q?UZatN3W4LQgh5kEu05ZlkRZ27/e3F8zXVii2yXdr30GsM9WPxefMOC/6xMGe?=
+ =?us-ascii?Q?1DZmacvGMZKxzoTgYXmVYZ31dd/71g0TrqMLBHe3aG0g8c6vVYEkiYrM46jP?=
+ =?us-ascii?Q?oy0hJzhqE60h2c4wKGpzXTXClf1F8S6ljgy539OA2XBPZ19GbO1lY9lW8Mx+?=
+ =?us-ascii?Q?w3QjpqaU3M1iaTqLW44tA7XR4twCbpfqOJo9rMa/tIKrvHl/ps1+l+09cxxQ?=
+ =?us-ascii?Q?rquQDihlXj4yIN0aR8gTiXuHNf/xuwldZHHh2mIWSMU+bGowndE3eGoGUR2T?=
+ =?us-ascii?Q?4Nu2EAg7tIq4TDIqqEcFP5uvWAu8FxETbbBilJepunQUvy3aL7RKQTHqRh5J?=
+ =?us-ascii?Q?3nL7dkrd61B458dX4kglOhOGalETHRmn4A/nMKCuBRm+asz+F3zihRhHQ+Dd?=
+ =?us-ascii?Q?2bx5fA9hy/t+eN7Aq3zrm9P8Y+/Ku2DMIatDWkXEX6WRCXqF6TbRlECrSkYK?=
+ =?us-ascii?Q?PBEed17JO667YRl8RPVMAVidGs0yvux+ZEqgfLWHqVcRlYyVlqI2D5X+pmQ2?=
+ =?us-ascii?Q?jsz8o1sCFjgSFJy6Me3JFfQbT9C98x/OJROb1cmI4hX8nEWsJVwtExrKoH0C?=
+ =?us-ascii?Q?471DVdKk6ruU+60o65TcqWf/jJgl3MEnI9zJFSMIhai6xqyhEw4kTE2IxqmX?=
+ =?us-ascii?Q?Ly+Z9QiG//qKmpnH61s6gF3Cl4s/iaduChTmDHekoKqSTa7JvPRmclPcZed2?=
+ =?us-ascii?Q?s/PdCXCvRACArBw8GFxMMtlF7u42ThA=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,391 +152,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: amperfied.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMZPR05MB226513.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc169146-62ce-4ab2-97a3-08df52091ad7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 13:18:36.8117
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 1ecae040-8cfa-4ec7-b64e-d74102821989
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 3X04biYstU4bnTu4lQWHNh3La2EODRCbPFN0RT1c3V7zXlxCzhFk8RoiFW8tlp4f3jrPcCp21yfj537yHIO1bmFFir+quk7TWfpQrCXfmYQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR05MB8911
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+> Will this patch backport cleanly to the stable trees its tags select?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 6
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says the new `!bp->spi_flash` check in
-  ptp_ocp_devlink_flash_update() only matters for the X2: "The CPLD…
-- [Low] On the X2, the 0x70000 window is mapped into bp->pps_select so
-  that adva_x1_bus_claim()/adva_x1_bus_release() can reach i2c_bus_ctrl.
-- [Low] The commit message justifies the new NULL-TOD guard in
-  ptp_ocp_tod_init() with "Every board so far has a TOD block, SMA…
-- [Low] The X2 uses the shared static ptp_ocp_clock_info (`.n_ext_ts =
-  6`, `.n_per_out = 5`), so PTP_CLOCK_GETCAPS on the X2 advertises five…
-- [Low] Several comments still say the TAP CPLD is X1-only, although this
-  patch sets `.has_cpld = true` for the X2: - `struct…
-- [Low] Documentation/ABI/testing/sysfs-timecard documents
-  /sys/class/timecard/ocpN/cpld_status as "Only present on ADVA x1 TAP…
-- [Low] ptp: ocp: ADVA TimeCard X2 logs 0 baud for PORT_NMEA in
-  ptp_ocp_info()
-
---
-
-ptp: ocp: add support for the ADVA TimeCard X2
-
-This adds a resource table for the ADVA TimeCard X2 (PCI ID ad5a:0420)
-built on ptp_ocp_adva_board_init(). The board has no TOD block, no SMA op,
-no SPI flash and a reduced sysfs attribute set. The patch makes those
-three optional and adds the OSA image version layout.
-
-> Every board so far has a TOD block, SMA connectors and an FPGA flash, so
-> allow all three to be absent.  ptp_ocp_tod_init() dereferenced bp->tod
-> unconditionally; it now returns early when there is no TOD block.
-
-[Severity: Low]
-Is this accurate for the Orolia ART card? ocp_art_resource[] has never
-mapped OCP_MEM_RESOURCE(tod). Only ocp_fb_resource[], ocp_adva_resource[]
-and ocp_adva_x1_resource[] do.
-
-The ART card was never affected, because ptp_ocp_art_board_init() does
-not call ptp_ocp_tod_init(). Its only callers are ptp_ocp_fb_board_init()
-and ptp_ocp_adva_board_init().
-
-Would it be more accurate to say that the X2 is the first board whose
-init path calls ptp_ocp_tod_init() without a TOD block?
-
-> diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-> index decc56892059b..cd81970a12fc1 100644
-> --- a/drivers/ptp/ptp_ocp.c
-> +++ b/drivers/ptp/ptp_ocp.c
-
-[ ... ]
-
-> @@ -92,6 +93,8 @@ struct ptp_ocp_adva_info {
->  	const struct ocp_attr_group	*attr_groups;
->  	/* x1: TAP CPLD present */
->  	bool				has_cpld;
-> +	/* x2: image version in the OSA software format */
-> +	bool				osa_version;
->  };
-
-[Severity: Low]
-This isn't a bug, but several comments still describe the TAP CPLD as
-X1-only, even though the X2 now sets .has_cpld = true:
-
-struct ptp_ocp_adva_info:
-	/* x1: TAP CPLD present */
-
-struct ptp_ocp:
-	/* adva_x1 CPLD I2C (internal use only) */
-	...
-	/* x1 TAP CPLD present */
-
-This patch changes the nearby gpio_reg i2c_bus_ctrl comment to adva_x1/x2.
-Should these comments be updated to match?
-
-[ ... ]
-
-> @@ -1319,12 +1323,91 @@ static struct ocp_resource ocp_adva_x1_resource[] = {
->  	{ }
->  };
->  
-> +static struct ocp_resource ocp_adva_x2_resource[] = {
-
-[ ... ]
-
-> +	{
-> +		/*
-> +		 * The gpio_reg block.  X2 has no SMA routing to configure, but
-> +		 * the window's i2c_bus_ctrl word carries the MicroBlaze I2C
-> +		 * bus-ownership handshake that CPLD access needs; see
-> +		 * adva_x1_bus_claim().  The X2 FPGA places it at 0x70000
-> +		 * rather than at 0x130000 as on the other ADVA boards.
-> +		 */
-> +		OCP_MEM_RESOURCE(pps_select),
-> +		.offset = 0x00070000, .size = 0x1000,
-> +	},
-
-[Severity: Low]
-With this window stored in bp->pps_select, ptp_ocp_summary_show() only
-checks that the pointer is non-NULL. It then decodes word 0 as the PPS1
-source selector:
-
-ptp_ocp_summary_show() {
-    ...
-	if (bp->pps_select) {
-		val = ioread32(&bp->pps_select->gpio1);
-		src = &buf[80];
-		mac_src = "GNSS1";
-		if (val & 0x01) {
-			gpio_input_map(src, bp, sma_val, 0, NULL);
-			mac_src = src;
-		} else if (val & 0x02) {
-			src = "MAC";
-		} else if (val & 0x04) {
-			src = "GNSS1";
-		} else {
-    ...
-}
-
-Does gpio1 at offset 0 of the X2 window mean the same thing as on the
-boards that place this block at 0x130000?
-
-The new sma_op check in gpio_input_map() covers the SMA case. The MAC and
-GNSS1 cases still come from this register, though. If the layout is
-different on the X2, the debugfs summary would report PPS1 routing that
-the hardware does not have.
-
-[ ... ]
-
-> @@ -2189,6 +2278,11 @@ ptp_ocp_devlink_flash_update(struct devlink *devlink,
->  		return err;
->  	}
->  
-> +	if (!bp->spi_flash) {
-> +		NL_SET_ERR_MSG_MOD(extack, "FPGA image update not supported");
-> +		return -EOPNOTSUPP;
-> +	}
-> +
->  	dev = ptp_ocp_find_flash(bp);
-
-[Severity: Medium]
-The commit message says: "The CPLD component is unaffected, and all other
-boards have all three and are unaffected."
-
-Is that true for existing boards that get few MSI vectors? Every existing
-board registers spi_flash with .irq_vec = 9. ptp_ocp_allow_irq() skips
-that resource when bp->n_irqs <= 9:
-
-ptp_ocp_allow_irq() {
-	bool allow = !r->irq_vec || r->irq_vec < bp->n_irqs;
-    ...
-}
-
-ptp_ocp_probe() accepts as few as one vector through
-pci_alloc_irq_vectors(pdev, 1, 17, PCI_IRQ_MSI | PCI_IRQ_MSIX). Its
-comment says older FPGA firmware only returns 2 IRQs. On those boards
-bp->spi_flash stays NULL.
-
-Before this patch, a devlink flash without a component then did:
-
-ptp_ocp_devlink_flash_update()
-  ptp_ocp_find_flash()
-    dev = &bp->spi_flash->dev;
-    device_find_any_child(dev)
-
-This dereferences a pointer near NULL. The crash itself is older than this
-patch.
-
-So the hunk also fixes a NULL dereference on existing boards. Should the
-commit message say so? Should it also carry a Fixes: tag, so that stable
-picks up the fix?
-
-On those boards the extack text "FPGA image update not supported" is also
-misleading. The update is supported there; the SPI controller was only
-skipped because there were not enough IRQ vectors.
-
-> @@ -3271,14 +3365,25 @@ ptp_ocp_adva_board_init(struct ptp_ocp *bp, struct ocp_resource *r)
->  	bp->freq_in_nr  = info->freq_in_nr;
->  
->  	version = ioread32(&bp->image->version);
-
-[ ... ]
-
->  	}
-> -	bp->fw_tag     = 3;
-> -	bp->fw_version = version & 0xffff;
-> -	bp->fw_cap     = OCP_CAP_BASIC | OCP_CAP_SIGNAL | OCP_CAP_FREQ;
-> +	bp->fw_cap     = OCP_CAP_BASIC;
-> +	if (info->signals_nr)
-> +		bp->fw_cap |= OCP_CAP_SIGNAL;
-> +	if (info->freq_in_nr)
-> +		bp->fw_cap |= OCP_CAP_FREQ;
-
-[Severity: Low]
-This only changes which sysfs groups are created. The X2 still uses the
-shared ptp_ocp_clock_info:
-
-static const struct ptp_clock_info ptp_ocp_clock_info = {
-	...
-	.n_ext_ts	= 6,
-	.n_per_out	= 5,
-	...
-};
-
-So PTP_CLOCK_GETCAPS on the X2 reports five periodic outputs and six
-external timestamp channels. The X2 has no generators, no ts0-ts4 and no
-SMA connectors.
-
-The commit message says "so the X2 advertises neither". Does that still
-hold for userspace that queries the PHC?
-
-In ptp_ocp_enable(), PTP_CLK_REQ_PEROUT index 0 with a 1 s period returns
-success but has no effect on the hardware:
-
-	case 0:
-		/* This is a request for 1PPS on an output SMA.
-		 * Allow, but assume manual configuration.
-		 */
-		if (on && (rq->perout.period.sec != 1 ||
-			   rq->perout.period.nsec != 0))
-			return -EINVAL;
-		return 0;
-
-For indices 1-4, ptp_ocp_signal_from_perout()->ptp_ocp_signal_set()
-stores bp->signal[gen] = *s before the request fails with -ENXIO. It fails
-because bp->signal_out[req] is NULL.
-
-Should the X2 advertise n_per_out and n_ext_ts values that match its
-hardware?
-
-[ ... ]
-
-> @@ -5180,12 +5288,37 @@ static const struct ocp_attr_group adva_timecard_x1_groups[] = {
->  	{ },
->  };
->  
-> +/*
-> + * X2 exposes the basic identity attributes plus the TAP CPLD status.  It
-> + * has no user-accessible SMA connectors, signal generators or frequency
-> + * inputs, so none of the SMA, signal or freq groups apply.
-> + */
-> +static struct attribute *adva_timecard_x2_attrs[] = {
-> +	&dev_attr_serialnum.attr,
-> +	&dev_attr_gnss_sync.attr,
-> +	&dev_attr_cpld_status.attr,
-> +	NULL,
-> +};
-
-[Severity: Low]
-Documentation/ABI/testing/sysfs-timecard still describes cpld_status as:
-
-	Only present on ADVA x1 TAP boards (PCI ID
-	0xad5a:0x0410).
-
-After this patch, cpld_status is also created on every X2 (0xad5a:0x0420).
-Should that file be updated the same way as
-Documentation/networking/devlink/ptp_ocp.rst?
-
-[ ... ]
-
-> @@ -1319,12 +1323,91 @@ static struct ocp_resource ocp_adva_x1_resource[] = {
->  	{ }
->  };
->  
-> +static struct ocp_resource ocp_adva_x2_resource[] = {
-> +	{
-> +		OCP_MEM_RESOURCE(reg),
-> +		.offset = 0x01000000, .size = 0x10000,
-> +	},
-> +	{
-> +		OCP_MEM_RESOURCE(pps_to_clk),
-> +		.offset = 0x01040000, .size = 0x10000,
-> +	},
-> +	{
-> +		/*
-> +		 * PPS timestamper.  X2 exposes no external timestampers, but
-> +		 * this block is what raises the per-second interrupt behind
-> +		 * PTP_ENABLE_PPS, so /dev/ppsN stays silent without it.
-> +		 */
-> +		OCP_EXT_RESOURCE(pps),
-> +		.offset = 0x010C0000, .size = 0x10000, .irq_vec = 0,
-> +		.extra = &(struct ptp_ocp_ext_info) {
-> +			.index = 5,
-> +			.irq_fcn = ptp_ocp_ts_irq,
-> +			.enable = ptp_ocp_ts_enable,
-> +		},
-> +	},
-> +	{
-> +		OCP_MEM_RESOURCE(image),
-> +		.offset = 0x00020000, .size = 0x1000,
-> +	},
-> +	{
-> +		/*
-> +		 * The gpio_reg block.  X2 has no SMA routing to configure, but
-> +		 * the window's i2c_bus_ctrl word carries the MicroBlaze I2C
-> +		 * bus-ownership handshake that CPLD access needs; see
-> +		 * adva_x1_bus_claim().  The X2 FPGA places it at 0x70000
-> +		 * rather than at 0x130000 as on the other ADVA boards.
-> +		 */
-> +		OCP_MEM_RESOURCE(pps_select),
-> +		.offset = 0x00070000, .size = 0x1000,
-> +	},
-> +	{
-> +		OCP_SERIAL_RESOURCE(port[PORT_NMEA]),
-> +		.offset = 0x00190000 + 0x1000, .irq_vec = 10,
-> +	},
-> +	{
-> +		OCP_I2C_RESOURCE(i2c_ctrl),
-> +		.offset = 0x00150000, .size = 0x10000, .irq_vec = 7,
-> +		.extra = &(struct ptp_ocp_i2c_info) {
-> +			.name = "xiic-i2c",
-> +			.fixed_rate = 50000000,
-> +			.data_size = sizeof(struct xiic_i2c_platform_data),
-> +			.data = &(struct xiic_i2c_platform_data) {
-> +				.num_devices = 2,
-> +				.devices = (struct i2c_board_info[]) {
-> +					{ I2C_BOARD_INFO("24c02", 0x50) },
-> +					{ I2C_BOARD_INFO("24mac402", 0x58),
-> +					  .platform_data = "mac" },
-> +				},
-> +			},
-> +		},
-> +	},
-> +	{
-> +		.setup = ptp_ocp_adva_board_init,
-> +		.extra = &(struct ptp_ocp_adva_info) {
-> +			.servo = {
-> +				.servo_offset_p = 0xc000,
-> +				.servo_offset_i = 0x1000,
-> +				.servo_drift_p = 0,
-> +				.servo_drift_i = 0,
-> +			},
-> +			.signals_nr   = 0,
-> +			.freq_in_nr   = 0,
-> +			.attr_groups  = adva_timecard_x2_groups,
-> +			.has_cpld     = true,
-> +			.osa_version  = true,
-> +		},
-> +	},
-> +	{ }
-> +};
-> +
->  static const struct pci_device_id ptp_ocp_pcidev_id[] = {
->  	{ PCI_DEVICE_DATA(META, TIMECARD, &ocp_fb_resource) },
->  	{ PCI_DEVICE_DATA(CELESTICA, TIMECARD, &ocp_fb_resource) },
->  	{ PCI_DEVICE_DATA(OROLIA, ARTCARD, &ocp_art_resource) },
->  	{ PCI_DEVICE_DATA(ADVA, TIMECARD, &ocp_adva_resource) },
->  	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X1, &ocp_adva_x1_resource) },
-> +	{ PCI_DEVICE_DATA(ADVA, TIMECARD_X2, &ocp_adva_x2_resource) },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(pci, ptp_ocp_pcidev_id);
-
-[Severity: Low]
-On the X2 this NMEA port is registered without an .extra baud rate,
-and the table maps no nmea_out block either. ptp_ocp_register_serial()
-only fills in port.baud from r->extra, so bp->port[PORT_NMEA].baud
-stays 0.
-
-ptp_ocp_info() only replaces the NMEA baud when bp->nmea_out is
-non-NULL. On the X2 that lookup is skipped, so ptp_ocp_serial_info()
-logs the port as running at 0 baud on every probe:
-
-    NMEA: /dev/ttySN @      0
-
-This is cosmetic. serial8250_register_8250_port() does not use
-port.baud, so the UART itself is fine. Still, the probe log is the
-first place people look when a card misbehaves, and a 0 baud rate
-there is misleading.
-
-What rate does the X2 NMEA UART run at? Could the resource carry it
-in .extra, as other serial resources in this file do? Or should
-ptp_ocp_serial_info() leave out the baud when it is not known?
-
-Separately, the commit message says the X2 keeps the NMEA serial port
-of the X1. As far as I can see, ocp_adva_x1_resource[] registers
-PORT_GNSS and PORT_MAC and no PORT_NMEA. Is the intent to say that
-the NMEA port is new on the X2?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203122416.425770-1-maimon.sagi%40gmail.com
+No. I will drop Cc: stable from this patch in the next revision. The
+race was found by review and never seen on hardware, so it does not
+need a stable backport. The Fixes tag stays.
