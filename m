@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366275;
-	b=2XjyCkXvs6oTvBat+quY3rZIpqX0saLM4JP8VO9gASyuiVBE17mmPLviIyp0UUJvjEtl
-	 AnTZy8LbsCZJozJtFrUIgV0QzJQCa7rn9nzSZJ4c41w8ag3XjUd09fbqUgzv8JatbvWV/
-	 hUmx66XhE2/1+wpXpR+ItT/+kgv4ejfyv3NV7tdoCthxe5SmbAeK+ia4+AnP1rPuqKD1o
-	 fiTRalFifvzX38zcyDgKeFetOa4hD76SSn9sRWwzT3MLFeco1ib1A0D+B+a8HvINR3xaU
-	 7Z5BjcdvXwM3abqE9suQKs9ZtO2np7mbYmDMwAt6pyPLXnQIFBZ1YgppATe5wDRKe8A==
+	t=1796366571;
+	b=VFAFUz6fYeX6cFFwGrrjEO6/PTqwyAwifFTcftebvenvJINPAl+xGqJbKxw3un4aJao8
+	 4UhHx8eoIqlNx/H3AxGnSvNa+sQdTdds0uI8uAhXAwQvxG3BR7YUsmcc6sfvG+RvE/AxC
+	 2uz/uPRkT9FSr4ZNcdIYsZGdModuqsTiS4GmTyfPfxx1gaNMEi4JZbsq+zhd48r/U69gO
+	 NGD1096tNla0YHAkDnQsd9/IhM39oTurZ79ohdza1r0ZsUVHcxWmQ/DfR49+vjr11hRVC
+	 FsffGmyRN4em8nGAiAsuZC/En9H2qdrM4Fa8lb/eEfG/XZKLzT3B2S4oex7RCLXuUQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
-	b=uN1TrjYBEJoB9NaWA8J76xNmFYOQIdPWcOPVOpqVZ2jmhkgWUEPrhU5R8N/vK97GNJsh
-	 G5m1FWVJYyzjKE04l3A8AXw2AzuPBA1gXdDKFWvQ1muGa7DMA3GmYNuFS2bHGsKXBDmuE
-	 7tdJU8fuBIaTzXIwmM53XnX7k0SVdEKA0NCicGP1da8qQavsE+SrXfKo90I2LG/JGLcta
-	 46tgIxVPQHUfw/TUGIh8DRz4GScTApJfuWP6/5kxcb+BNdUAOM+vm2jiv+r1uv6gSw7ls
-	 CilkjHQvC2o29eOpNxOuevXPckTa6U132UVbd2br6HRTpUjioDOonxJq75S+mqijrCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366571;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=h4TtnMRSuSW2100iG/oPBFMoOokBy2Ty8RUUfCQ2tB3HLVuKAaf2KKv0yThpMQZvGJiw
+	 PgkThIioNeHOPVRAPlsJthu3y5FHEXBHZJO/1OFPH5wdnTjOhllGLGh2QXwEjhlGfIoZR
+	 BzB5b1BJRtIZc0BSOLszfjmvG8W3vQ9OcE1ApW8kcCIRw30HcHEJhGgHLXO3pfET8reU1
+	 f700g/Ly38ffkyVZHfxizQjsnvsZZX/JFLiYz1rVNtXwCd/dDU8dwCqGX/z3oWoqq+Npz
+	 xJwy0H2grsSVIp0Tc16iWaXaQE7gLIDC9V3s47uuAMcV4zHi2Vcl2DP4BOu6S4K0BBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E20mWrDH;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vh1YP6eq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680A3606A68A
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680A3606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DB1606A322;
+	Fri,  4 Dec 2026 06:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E20mWrDH
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso3819815ad.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:37:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366275; x=1796971075; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
-        b=E20mWrDH4dIUSOwLnjHA2no31qLrhFXiwP+/k/EKv2vAmHVbdszTTMx4BeM/D5PW+4
-         /2jTwEMk0hRjxS9/WP5izpCbOqVPV3YwdRIwuazIgufTbCDcBJ562KPZwiEsGYxlmvq0
-         FNDTOx6DdOY72f1bDyo+gnW8NledFsMg+0Kv9wx/2PTudvqtr109/rbkIqntqFifumMS
-         Fg/zleq69T+jITY69Ofyt5GfN/Ac7qmXKZqzFMylbj5a2/5ESziRc3Ade7EAtXJ+oCYc
-         rBi5G3mn+OhbHgxxxmKUCQqUIbcSrPfhy9IM4X2K9haUsW+1Euss1oKyzeycFxaUu3Mm
-         D+Dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366275; x=1796971075;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8oeaXqixI3W8QVM4QRALIXJus9pIvAoywAcNItvTAs=;
-        b=mq11KJtQMnIU7VYpFdkAMtf81OFajmkWZANwmST3EaXoy9Im809tvyOWHaiUx58ut1
-         fQtFGiTVbRVDbipcMf9dYiC7oof1DGpaq4FuG7zl9RwP5LsjVIfQryl2u8lzdJzNVrnz
-         nlCaT5g0zxCTejb+8RZxyDLO7YqPRKWxdl3aU1oHvQXuxRNWR92fmt2AOE6p9Ejs8+M+
-         pk0gcWFE6FeUwdY0ShJmB0V72cxigN/imz1R2atwp5zrDiIyv9ry1TZrWf9cpNIDLqxP
-         cfWA6pYj7SCDKaFhAwdBTbOKi7azlS1ws7VuqZd0tpQz69psXy6LgcYOyAYs51cPq/DK
-         Bb5w==
-X-Gm-Message-State: APuU4Z/YtcZrlvPpexlAJMgmqrIfThW5+PA7pxDZrujiEt0ar0czEjqZ
-	NH6pgvct1YMPBfikDxZ9JM4hJ7mZQWSub7IiX+Yvbn1Tna17JCkxLyPWY+HCkyd6D6g=
-X-Gm-Gg: AZFdTZeol1GwTNHOPtm0HXzb1TACRltQPsvNrF+2vWxoqxaaWMAF4/MVjljNOY7XdKJ
-	h6IjKt5+263DGgNj8F3z0tFR9Qz9iyc26Nhyi2YjauRLO7j91I7QWSUufgxBxU3nlJyMLgKYFed
-	VYG59J5g8DR6aUZM8S/j+1TzqGiCA2uB1v2nwRn9a7DNB9wKT+mXsbcI/9UGvB5CkMrb0Qzd82H
-	0PrJ94QJv/tp893oIZ3mZ8oaH5IwFxYO45mhuf8j/w3c0VLwR4R6JZyFxEiAhG2viD8SYlblOeG
-	s2uFsnOjqC0gXKn5eSmNwSZk50SfDRiddJavnoyyMW4vpUsnssL5xtHH5UVW2E0XI3tOL8aYlpX
-	Dl8woCROJPFsnQEAyp2Xln2odYwohGxIlOc/9wkpm0DjL/gsTGpVigs17Nn51xl3xvbrL7+aFdR
-	wOb1KZ9VdZh4ZgKHWoL0xS/WCA1NV3GCQbiP96kXSM7jrLIDY4o0V0M7esei6Oh2BnF+lIv6dY2
-	TYIcy2xwnnXKqfIyDCgZgg6LRIHBZx8Bl6XUgI9Us+2AzeGNezUTHVpNArKRqLM1+iOvcR5eeZh
-	dG12bbk1RCA37WuKXNT2Ekx834xEAvMzYYb5X/23mQ6e0CgutQDyGhHJlElVzfw4NeguPhBDwbv
-	Nfw==
-X-Received: by 2002:a17:902:d4d0:b0:2e9:8ef0:cf6c with SMTP id d9443c01a7336-2f1ba16a7b4mr11282615ad.26.1796366274817;
-        Thu, 03 Dec 2026 22:37:54 -0800 (PST)
-Received: from localhost.localdomain ([124.126.229.82])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d29dsm5673735ad.37.2026.12.03.22.37.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 22:37:54 -0800 (PST)
-From: Fred Li <dracodingfly@gmail.com>
-To: netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: Fred Li <dracodingfly@gmail.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>
-Subject: bpf: tcp_cubic/bbr/dctcp: congestion control not registered when BTF kfunc registration fails
-Date: Fri,  4 Dec 2026 14:36:55 +0800
-Message-ID: <20261204063707.52702-1-dracodingfly@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vh1YP6eq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB331F000C2;
+	Fri,  4 Dec 2026 06:42:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796366570;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Vh1YP6eqXU/8HISqKWpY7/N4ssSEAxgB5TMkFDPPGFKsjJ75HjQ/MsSuSURANlHE0
+	 r0lwDbV83YwNX+zeYfBIkXCB1UXHylFs+GDNczHPIVzcBRnPlodxnkeXSC0+jywM0y
+	 JVU/ZsYc8mojWINMXU58fcWvcwLKXRvd8O29ukPPs+I2YAT8IyzEzKVv7WfKChYyq4
+	 73EGY+9/cA/0BVR2ExPyJngKJC4WwmxrBID5hz3PxFpBJj3RxNiSaVHpBY4sLekF6T
+	 JAX078KDA56T5h0fETQWAPDi6D4BfzkBj8+qGVKBMIMmvsVJrtKLVoloaUK4I2dLeW
+	 xS2mAwsFBoMDQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Philo Lu <lulie@linux.alibaba.com>,
+ stable@vger.kernel.org, 13057616121@163.com
+Subject: 
+ Re: [PATCH] eea: do not credit TX completions without a matching descriptor
+Date: Fri, 04 Dec 2026 06:42:50 +0000
+Message-ID: <179636657003.3305.15898421567218826693@kernel.org>
+In-Reply-To: <20261204062855.344139-1-guohongyu@cmss.chinamobile.com>
+References: <20261204062855.344139-1-guohongyu@cmss.chinamobile.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,33 +63,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On a 6.6 kernel (x86_64), the built-in CUBIC, BBR and DCTCP congestion
-control algorithms are silently not registered when
-register_btf_kfunc_id_set() fails, leaving only reno available, even with
-CONFIG_TCP_CONG_CUBIC=y and CONFIG_DEFAULT_TCP_CONG="cubic".
+Hi!
 
-The registration path in cubictcp_register() is:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-ret = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS,
-				&tcp_cubic_kfunc_set);
-if (ret < 0)
-	return ret;
-return tcp_register_congestion_control(&cubictcp);
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-In practice, the failure was register_btf_kfunc_id_set() returning
--EINVAL because the static __bpf_kfunc functions were missing from the
-vmlinux BTF generated by pahole v1.17.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Before b202d8442222 ("bpf: Remove check_kfunc_call callback and old kfunc
-BTF ID API", v5.17), the congestion control was registered first and the
-kfunc set afterwards; that commit reversed the order and made a kfunc
-registration failure fatal to the congestion control registration.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Should register_btf_kfunc_id_set() failure really be fatal here? 
-Would it make sense to just warn and continue, so the congestion
-control still registers? Any guidance would be appreciated.
-
-Fred Li
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
