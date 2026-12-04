@@ -1,97 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369422;
-	b=px9hCy5NpJmZlzlSejSR7VISjL11qdaoWSTXsbVzamYnHsCgPaTWXDsbbz/tZ9qCyb3C
-	 /KmVVzj9qYJagB4Aam6Pnkpf/V1GkIVNj35i8FYS8fi5ZjKsO2YAtZ2ypY/p2mb8S1gdd
-	 aA+uHxi6Dk7i1GiqNPFDJuZDlT3Yd6m33FaFuy4eLkwWDEDxj7S/9Qpw2q97hI8BNXxU2
-	 A0het8XeJ/ntUeuURlW080IuY83/JjnHV4e56oZdtKNrFBpjyX2zlXztUjjV6DOsqfE5O
-	 4ALJ7H0yksIZgsOAiTDtN5KpJx86AExoXCDGjY/v1lgoboTJfk+gFtM/gAqf0lZqQBw==
+	t=1796369451;
+	b=TdKa8sCTa0AnMZZU1rOOfLk39EB6UaAqXsNQr1OMDj/98EM55UMm+uTssflVFaBHl5vp
+	 i99Li1EXUwrGQ3SN3h+RmTXGrDHtczi5XIM1itg0M/vw6mWFgcXIUMsPii/tFJVC1lG0k
+	 Uia63ML5Hg9nr2gj4YROTIzunvgFcWDdhe5oqjNTB1lF/ozb9iNpvQEXXt2530K+ehceg
+	 /Oa10tnoWzNA3Fu/jRCgNgKPclp47aZmg4zZYXqU9Lkl6QYW5sczh2GwHOtIYP3p4H74X
+	 e+yhZk2ODacoYewUAgiLhF5XHey6JZJ23TGGKOgfNMMRCYikeYlvzAYSecvj72YrYdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WR5Z5Urwum5NGTXkWto3ooii4zfEHe8Eh4Lwcm1cOVk=;
-	b=xXklrBpzsrrHoUwsTYLjifVzcKRavKxnTW8wB7iNAYIvfvd4BN2bp05cous7Qtv6bRnH
-	 PSXj/ZW4wpPu+i0xs49zjsch9+9Vf54XhL5+33KAgMYhGCGZyOxIqztNZ0Y8D37t3U8Gk
-	 2Ztc92Basyu+WeOKT60l3Gb4YxPDTJwmd0bz3hpfoE9Q44d8Qw7qhHsAwVtyRCuRIyL1S
-	 s+aYNclIUnYb+64miuJAV5K8aY7VLO/5xetaQ92gR1qR9yhL0DyA8YNchjZL2Cj1JCn5g
-	 MgdY1XVG8nintd64mTKzdS0OC5zeKowJjFTAwQ4NAQ5b11jFNRZKNAXFeMHgllHEv9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369451;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NPj2g+QUk/D7GDYb9OjwaEsocpHj8fVbZWdiyD97S6k=;
+	b=yy4902PDgZxI2oACBeKsf+gfPz7z+7NL9EVbB/UwBA7Z8caD0HrMETvDe50DLLmRzSDv
+	 W+lDJ0lAlUVvJrhM3BhjeKfem4k5GLMSD1q8mYtatGKtoDU/u+PJ01/1xhdVEJYcVCAI1
+	 EFpdYG7nrltZjSmqJHBX40QjOwD8HwETSteO2BgEX1TAukoF4LDfI63DLf9+nsV9CR2l0
+	 eWRHscHcriAg9MVwm25M84i7g8sKdZzeaRxsXTWZ5p0zY+PNOZMYRdjNkHc22vXdqxuRN
+	 HmFUQpczNGvsYKU6Dvkr0WIc8iOZNQp9DKxVQQ6T/dw1CtDGkapeIRW16EzOE8Se35w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I61BIXOh;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.124
+Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E7A606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E7A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I61BIXOh
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so342196a91.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 23:30:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796369421; x=1796974221; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WR5Z5Urwum5NGTXkWto3ooii4zfEHe8Eh4Lwcm1cOVk=;
-        b=I61BIXOhYKVgTgqgJ1AM5wbYjQDqctBZHBhE7rEVSN9TillVY28mQob978v4mHwDrT
-         8ZT83BjC6oLXqNjiLx5chP7OzkS8vryURpn10+E16RV3Bd/7JLcADdJfFPjAEbXD/JMT
-         UFvCa9zi/wxpvPKejTBf+dMHKRWeB+qz30mdy/eqbw6hFwGsOHTnRKgQ2a3L5k3CEDkH
-         kqaGe1iIqKKDR3yZ3jmtpXzB7Qpv/mYaQkELJz/Y1fQV7okSONoqWMlpcAOJoeDudUyo
-         cavVTAzopHOya1fyyuYFXFzllh4FL0zLlWjfDKVRnCR27cL8pCoMpBuRtodw7+2GMMoH
-         fcTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796369421; x=1796974221;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WR5Z5Urwum5NGTXkWto3ooii4zfEHe8Eh4Lwcm1cOVk=;
-        b=bOBJLlYiT9R4pmEiV3nXJc9MEpjvXXeUCFvrw5zzzXPtTdzHwu3//NTN1rI0XfWeqr
-         0dn3Y6345V8qBr16yLOPEsekWWc8O1hyUWv6TjC+rqc87tGhB/YQskj7XCCKYAjbUCni
-         2WudmzVSltgxejvMTgNUOkMnPt9yNDMmFAiGwGFfq8MQlpbWZRo+o+tzLrdZObFcNUR5
-         3yKyhKLYMSmc0ginQ4trL6HuHZCaZLW8lREFaZhMUZO9ZFBq79GJMVvRDTlAyGR2d6K9
-         Vgpe5R06eLCyoZGny27QQcJKSd/N1iEuvoqCZMmacSee2y/4xxp/TjaahKo7Tr6kC54B
-         R4cQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5MQw4dXg9l+I6dBPSG9UhL8Jfd0IjZkNUNSbKGC2g+vYUMQz3UCXYcFgR5sSRe8vZK8B2dTY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wM3yeZjCtQp6xMr9N6JrdcgOW0wxRlmEyYvTyFARkkLR+nsKD
-	np3de8zoWErexfBIfUYh7fazffkmk2dZ/E3aI+i3HwPcD2dRauKws71a
-X-Gm-Gg: AZFdTZe7AHheiw2eh6ci6d+HjvCJnq2rp3FZiTPd1xazF8YfTYGQQk7V+6LBRqjojEN
-	5znapwzZkrukXvXBEh3bZVW6E0jZfGm2ZuR1tUZsWAJWrPxJ7LKuDaopnccE3BtvRM21fU/a2hO
-	Of1Gf+KA8AJrRTm24YOj/CGbW0uoSrJxEFq7veWvAaajvTtnsyEW1pGORaSYACBDxXyA5GNZkpG
-	ynu/MsGL1nk90I/gswfLWYva/d3i/OdbYJ7ip3BYmi1R5A/c9tnJp310cp20U16MSCVUjNeWPyi
-	SFUdgLGvvep0oxoL5GLIzP61mT8Asp6tTDA9f8cn58wboDwoY9jTJ1ILU3A80p/SM9jGckKoLeI
-	sUC0YsQjf4bOWeLs1BmT6z6ERmDqpWxaQBb562MYPW+xKsnSPe1F5wbIUoJv+3LJcLQ+sqhw9X9
-	DsPLHoHZLk8pFHfQ8f1mwFlRq4s3O4OlgVfDPR+9rxkRzPWZkVuzcw0bkI8v7+Ci2prlIZ+i9w8
-	JUj2sG4zZe88gR0Eapd5V+uK4SjbGzLtuI/35W62N0eQooJCsPXNnDlQQ+RG3el4TKhcvR55Hfr
-	zPNEfhtMkoNgIo+gBU66BFTII6iWaoCjuxJhKUrj/V/lJTxp8KXqYp0=
-X-Received: by 2002:a17:90b:5887:b0:3b5:776f:b4e8 with SMTP id 98e67ed59e1d1-3b5e06a6a40mr970265a91.65.1796369420774;
-        Thu, 03 Dec 2026 23:30:20 -0800 (PST)
-Received: from [127.0.0.1] ([219.152.236.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm7966161a91.5.2026.12.03.23.30.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:30:20 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: pablo@netfilter.org,
-	fw@strlen.de,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org
-Subject: [PATCH v3] netfilter: nft_ct: reject shared conntrack extension updates
-Date: Fri,  4 Dec 2026 15:19:02 +0800
-Message-ID: <20261204071902.36828-1-alex000young@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E5B606A332;
+	Fri,  4 Dec 2026 07:30:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E5B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07440638|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.126443-0.000544618-0.873012;FP=11957424094194446194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kGUJtah_1796369432;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGUJtah_1796369432 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 15:30:34 +0800
+Message-ID: <baf13006-847c-4b88-b792-d2f174c729de@motor-comm.com>
+Date: Fri, 4 Dec 2026 15:30:32 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,120 +45,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v29 RESEND 2/3] net: phy: Add support for
+ Template Control register for PMA
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+References: <20261202105259.3767612-3-kyle.switch@motor-comm.com>
+ <179629856356.3146.7532277250694179813@kernel.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <179629856356.3146.7532277250694179813@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-An unconfirmed conntrack is mutable and assumes exclusive skb ownership.
-Cloned skbs can otherwise reach nft_ct extension paths concurrently and
-call nf_ct_ext_add() on the same ct->ext. Since nf_ct_ext_add() uses
-krealloc(), this can free and replace one allocation while another CPU
-still uses it.
 
-Reject packets that reference a shared unconfirmed conntrack before any
-nft_ct extension allocation is attempted. This covers helper, expect,
-timeout, and event-cache extensions without adding a lock to the generic
-helper API.
+On 12/3/26 19:49, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The commit subject ("net: phy: Add support for Template Control
+>    register for PMA") and body ("10GBASE-T PMA Template Test Mode…
+> - [Low] genphy_c45_pma_test_mode() in drivers/net/phy/phy-c45.c is
+>    documented to select "Normal or one of Test Mode 1..7", but it only…
+>
+> --
+>
+> net: phy: Add support for Template Control register for PMA
+>
+> This commit adds a genphy_c45_pma_test_mode() helper and uAPI defines for
+> the 10GBASE-T PMA test mode register (1.132). The helper selects Normal or
+> Test Mode 1..7 by programming bits 15:13 of that register.
+>
+>> net: phy: Add support for Template Control register for PMA
+>>
+>> Add support for the 10GBASE-T PMA Template Test Mode register
+>> field, which allows selecting one of eight test modes (Normal and
+>> TestMode1..TestMode7) used for PHY validation.
+> [Severity: Low]
+> This isn't a bug, but is "Template" the right name for this register?
+>
+> IEEE 802.3 calls register 1.132 the 10GBASE-T test mode register. The code
+> in this patch uses the same name:
+>
+> #define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
+>
+> The kernel-doc for genphy_c45_pma_test_mode() also says "configure the
+> 10GBASE-T PMA test mode register".
+>
+> Could the subject and body use the test mode name instead?
+will be refactor in next patch.
+>> diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
+>> index 828af4c4e9d4c..0136727767ace 100644
+>> --- a/drivers/net/phy/phy-c45.c
+>> +++ b/drivers/net/phy/phy-c45.c
+>> @@ -1444,6 +1444,26 @@ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable)
+>>   }
+>>   EXPORT_SYMBOL_GPL(genphy_c45_fast_retrain);
+>>   
+>> +/**
+>> + * genphy_c45_pma_test_mode - configure the 10GBASE-T PMA test mode register
+>> + * @phydev: target phy_device struct
+>> + * @test_mode: test mode to select, one of MDIO_PMA_10GBT_TESTMODE_*
+>> + *
+>> + * Set the 10GBASE-T PMA test mode to Normal or one of Test Mode 1..7.
+>> + *
+>> + * Return: 0 on success, or a negative error code on failure (e.g. register
+>> + * read/write error).
+>> + */
+>> +int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
+>> +{
+>> +	if (test_mode & ~MDIO_PMA_10GBT_TESTMODE_MASK)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
+>> +			      MDIO_PMA_10GBT_TESTMODE_MASK, test_mode);
+> [Severity: Low]
+> The kernel-doc says this selects "Normal or one of Test Mode 1..7". The
+> helper only writes bits 15:13 of register 1.132, because
+> MDIO_PMA_10GBT_TESTMODE_MASK is 0xE000.
+>
+> In IEEE 802.3, bits 1.132.12:10 are the transmitter test frequencies field.
+> That field picks the dual-tone pair sent in Test Mode 4. Several of its
+> encodings are reserved, including 000.
+>
+> What happens when a caller passes MDIO_PMA_10GBT_TESTMODE_4? The
+> read-modify-write keeps whatever is already in bits 12:10. Frequency bits
+> cannot be passed in either, because the check above rejects them:
+>
+> 	if (test_mode & ~MDIO_PMA_10GBT_TESTMODE_MASK)
+> 		return -EOPNOTSUPP;
+>
+> The PHY would then send whatever tone pair the stale bits select. That
+> could be a reserved encoding, depending on the PHY's reset value.
+>
+> The uAPI header also defines MDIO_PMA_10GBT_TESTMODE_4 but nothing for
+> bits 12:10.
+>
+> The only caller in this series is the YT8824 code in
+> drivers/net/phy/motorcomm.c, added by "net: phy: Add driver for Motorcomm
+> Quad 2.5GbE phy". It only uses MDIO_PMA_10GBT_TESTMODE_1 and
+> MDIO_PMA_10GBT_TESTMODE_NORMAL, so nothing in the tree triggers this today.
+>
+> Could the kernel-doc say that Test Mode 4 needs the frequency field
+> programmed separately? Alternatively, could the header gain defines for
+> bits 12:10, with a way to pass them through this exported helper?
+will added in next patch.
 
-Fixes: 1a64edf54f55 ("netfilter: nft_ct: add helper set support")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
----
-
-Vulnerability report
-
-Affected versions: Linux 7.4.0-rc5 at
-  fe6ff8d5d675c01793b9f051d16055dd4aa75244; the helper-set path dates to
-  v4.12.
-Trigger conditions: CONFIG_NFT_CT and CAP_NET_ADMIN in the target
-  network namespace. Two skbs must share the same unconfirmed conntrack
-  and execute nft_ct_helper_obj_eval() concurrently on different CPUs.
-  Existing accounting, timestamp, event-cache, or label extensions make
-  the helper extension enlarge and relocate ct->ext.
-Reproducer status: A QEMU KASAN harness forced two CPUs to enter
-  nf_ct_helper_ext_add() on the same unconfirmed conntrack with a
-  104-byte extension allocation. The unpatched kernel produced a double-
-  free in krealloc_node_align_noprof. With the fix, 1000 synchronized
-  two-CPU iterations completed without KASAN. The exact shared-skbs
-  network path has not yet been shown without the test harness.
-Reproducer material is intentionally withheld from this initial private report.
-
- include/net/netfilter/nf_conntrack.h | 10 ++++++++++
- net/netfilter/nft_ct.c               | 21 ++++++++++++++++++++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
-
-diff --git a/include/net/netfilter/nf_conntrack.h b/include/net/netfilter/nf_conntrack.h
-index c39425e54d87..e6c47178af5b 100644
---- a/include/net/netfilter/nf_conntrack.h
-+++ b/include/net/netfilter/nf_conntrack.h
-@@ -271,6 +271,16 @@ static inline int nf_ct_is_confirmed(const struct nf_conn *ct)
- 	return test_bit(IPS_CONFIRMED_BIT, &ct->status);
- }
- 
-+/*
-+ * Unconfirmed conntracks are mutable and assume exclusive skb ownership.
-+ * Cloned skbs can otherwise race on extension reallocation.
-+ */
-+static inline bool nf_ct_is_unconfirmed_shared(const struct nf_conn *ct)
-+{
-+	return !nf_ct_is_confirmed(ct) &&
-+	       refcount_read(&ct->ct_general.use) > 1;
-+}
-+
- static inline int nf_ct_is_dying(const struct nf_conn *ct)
- {
- 	return test_bit(IPS_DYING_BIT, &ct->status);
-diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-index 5a8db5592036..5dad764fb576 100644
---- a/net/netfilter/nft_ct.c
-+++ b/net/netfilter/nft_ct.c
-@@ -323,8 +323,13 @@ static void nft_ct_set_eval(const struct nft_expr *expr,
- 			break;
- 		}
- 
--		if (ctmask && !nf_ct_is_confirmed(ct))
-+		if (ctmask && !nf_ct_is_confirmed(ct)) {
-+			if (nf_ct_is_unconfirmed_shared(ct)) {
-+				regs->verdict.code = NF_DROP;
-+				break;
-+			}
- 			nf_ct_ecache_ext_add(ct, ctmask, 0, GFP_ATOMIC);
-+		}
- 		break;
- 	}
- #endif
-@@ -891,6 +896,10 @@ static void nft_ct_timeout_obj_eval(struct nft_object *obj,
- 
- 	timeout = nf_ct_timeout_find(ct);
- 	if (!timeout) {
-+		if (nf_ct_is_unconfirmed_shared(ct)) {
-+			regs->verdict.code = NF_DROP;
-+			return;
-+		}
- 		timeout = nf_ct_timeout_ext_add(ct, priv->timeout, GFP_ATOMIC);
- 		if (!timeout) {
- 			regs->verdict.code = NF_DROP;
-@@ -1143,6 +1152,11 @@ static void nft_ct_helper_obj_eval(struct nft_object *obj,
- 	if (test_bit(IPS_HELPER_BIT, &ct->status))
- 		return;
- 
-+	if (nf_ct_is_unconfirmed_shared(ct)) {
-+		regs->verdict.code = NF_DROP;
-+		return;
-+	}
-+
- 	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
- 	if (help && refcount_inc_not_zero(&to_assign->ct_refcnt)) {
- 		rcu_assign_pointer(help->helper, to_assign);
-@@ -1429,6 +1443,11 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
- 		return;
- 	}
- 
-+	if (nf_ct_is_unconfirmed_shared(ct)) {
-+		regs->verdict.code = NF_DROP;
-+		return;
-+	}
-+
- 	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
- 	if (!help) {
- 		regs->verdict.code = NF_DROP;
--- 
-2.56.0
-
+>> +}
+>> +EXPORT_SYMBOL_GPL(genphy_c45_pma_test_mode);
+>> +
+> [ ... ]
+>
