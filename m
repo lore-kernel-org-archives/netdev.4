@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372107;
-	b=bzcUlDhqJgU/16ej7SzuAQE2eFvjQQLkZN+6VSGX39Tzozt9AAfLXr66W4QsppmFf1bS
-	 MhkJKfx192cbZozUovOvIFtev1rCvBH9srJ5Nt4OfhgVURc/AQCHJJ58lHpVhQFBcONfL
-	 vqHFkIwUm0bHXAcUsaEpVfu/oC5J2xMRnjqthmS+2sCBdFds5uLxZFP6kiukkfT2cEfYd
-	 FBWLxUHSJhNcuNDE/EbFy0v7dxwV5/k5NBwrUrmtCL928RvurYEzLXyaBOyMmX7vbJ7Nf
-	 Qt2K8lqN+YyJU+HMIJiPo4U0XKL4qP8GDZK5Bsmy0TT7LSHueAXYtDND8RTOxjVng+Q==
+	t=1796372350;
+	b=elrldeAxwyXMC/4IZFYn0jaauvCWJOXkENfq+HJUchVLjm8kADdYLcCcYVs/VO3vP109
+	 GU4cZFluJAy7+oYZopMqA1HELSJthUhzn8+iXSjmG+OuSZkHQ6ItTAUuv82lbmz2lAEaO
+	 GG+SZkRE2Kohy8L7PSWGc2Uk1x9X9PKFiBnapkZI6LfVHYwNF7SCrP4mNui72rqvY9lHc
+	 7fBMu2XISK+B48YFMvrsDW2iKssF4bqMltflNRlsagyKj3xOGBK0IXMZT1XOa2qyjaAJK
+	 fC4VVO7tgsQXYh6Ur8WcxgNNpuPoy726f7C2mvnR2VE8pU6Qcaxz3TDLE3EEJDU+V6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372107;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
-	b=sCH/msx3DZOAZdwqtd9TSa39we6xecdfnENVE5Qk6vKOGrnoNgxkN0N9qcLXr0cMHkFX
-	 DVYJEsjmbOB+dw8C8a26VpQNVU/mkSSeVF22O/JqLMIrUit5AbreEgCkhXbUDYKOMlNuc
-	 AuHcNG1+l5Q5YRGrN3JT8BMAzg2+b7KE61GplM8jMuwFkV9YvW4gX9PcYYfiCK8yVm8mh
-	 JSD5GrjUvo1262PT7fI/FjKr8OgQbNHj4Z7FW70cacsVz6OPDMX2qwBqVpzjAOvXxvKGM
-	 QaU/HDzuUZRXMk4K+hNn52vdVIqabCQQqnZabdThC/sIe1z8pjrm6cBiIobXkKwDd2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372350;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1I3DwlUhRDF7c50wpE9Ep6/CamPGX+tP3w63g6YiExg=;
+	b=eMo+mnoDaDOM2S/fiQRN29KeyuidztaV5COYreYZrglrkg3h8iyVlrlCjsh52youdnd8
+	 ylBJuT9qcfQ/IAUQPXaOau1RKNzKIQe442O30PyPIOanrmUn07k3qN0CM+eH5Yt5l32qE
+	 SuFC+or6aUehSxweNi6Gzo+XJCsugW1rwcff9LWMkMR0NCZVpjB/XW5y5o9WQYaEMLeV+
+	 Q+MkUwgtebvHrsDDLSvhhMpi9jnf8xB7AVoQlrxJDmQnQ7ya85r37Dc1o7uWnGbMP30T2
+	 5he5KCCYDPTe4HzymEjXGFLYUkbXqnjMxDTVGCjHLx2JyKuHBHH+uzg9EB9/thXZupA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="lpNbv/H8";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFJzw1bf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEE9606A338
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EEE9606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210EA606A322;
+	Fri,  4 Dec 2026 08:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lpNbv/H8
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6D99A1A193E;
-	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 30876607FC;
-	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FCD11EA187F;
-	Fri, 04 Dec 2026 09:14:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796372103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
-	b=lpNbv/H8yAhgvMXepn1h7VVttOHLfin889vOJlBxx84KE0ULO3bjYJ1BdWgbNEKLWGGe5Z
-	YVRAKDR1e1vEmkdBVxM9qc+o9bCEm7ONyZthy/3VizwCuSfCyXV6X5isQvYaF8EXGtfO0U
-	nNJhOgw81o4R89ytCSGpQ0lSSSlmlHmIYoVUKhevemVc6KFLQVR3THP3/Sd0vIH/LuYds8
-	+ZCDFWo/1XPpJvykWRNqsjGIfUFw5uX+W+FPiiornB9CtBP8HADDCI4BBluxXrkKGq+xKy
-	VzXkXJLPHFLRblKDJp3qTcjmFHAXemH7Bp6riIuAI7iULkoQ2ach1+xbwMQh7g==
-Message-ID: <2cd00a15-ab7e-43bc-8b87-7ebd6428e586@bootlin.com>
-Date: Fri, 4 Dec 2026 09:14:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFJzw1bf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CA721F000CE;
+	Fri,  4 Dec 2026 08:19:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796372349;
+	bh=1I3DwlUhRDF7c50wpE9Ep6/CamPGX+tP3w63g6YiExg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FFJzw1bfqa5lpsi5fWK0vvkdJKRaroUzwnXVXN96DCofD25lavDX77fQK+dpaYvvp
+	 MHKnh5PCS0nG3xXHqGwuZIQZRE+gm2bNiLelThoCwsNLjQZVMJILBrFHcP08tT4lM4
+	 0kdE553j0my5goCOCCOme3+96/mJytJLzK8OMXgpPxiND2QtIxum/eIYRpVuqkWq0O
+	 SDweP0fl3myqwRoRaGEme31QtwMmIxFx6mXuvoXcsFUhNbNYVAMuCwMlxB/p44zQkW
+	 nfznQ/VvQfjvoj09LCGqNUDqNttqfdanrEXSh1t9CQl988ReVDQvc5D/n1xeVkozWC
+	 NrAZ6TJrvEbxA==
+Subject: Re: [PATCH net-next v3 1/2] net: usb: ax88179: Make receiving FCS on
+ AX88179A configurable
+From: netdev-bot+sashiko@kernel.org
+To: mail@birger-koblitz.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+Date: Fri, 04 Dec 2026 08:19:08 +0000
+Message-ID: <179637234868.3146.1585314112375922296@kernel.org>
+In-Reply-To: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
+References: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,157 +63,192 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux@armlinux.org.uk,
- lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
- <179637103775.3146.6270261810238093842@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179637103775.3146.6270261810238093842@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-On 12/4/26 08:57, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch changes behaviour without saying so, and the commit
->   message is inaccurate.
-> - [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
->   dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
-> 
-> --
-> 
-> net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-> 
-> This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
-> out of sun8i_dwmac_flow_ctrl() and into
-> sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
-> does a read-modify-write of the register that also holds the RX DMA
-> start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
-> unconditionally.
-> 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> index 613199da57c1b..5a660d22b219f 100644
->> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->>  		else if (mode < 128)
->>  			v |= EMAC_RX_TH_128;
->>  	}
->> +
->> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
->> +	v |= EMAC_RX_FIFO_FLOW_CTL |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
-> 
-> [Severity: Medium]
-> Is this change in behaviour intended?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-There's no change in behaviour.
+- [Medium] ax88179_set_multicast()
+  (drivers/net/usb/ax88179_lib.c:359-365) now picks its starting rxctl…
+- [Medium] ax88179_set_multicast() now does an unlocked read-modify-write
+  of data->rxctl: READ_ONCE, clear IPE/DROPCRCERR/PRO/AMALL/AM, then…
+- [Low] For chip_version >= AX_VERSION_AX88179A (AX88179A, AX88772D,
+  AX88279), ax88179_set_multicast()…
 
- Before this patch,
-> sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
-> was set:
-> 
->     v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->            EMAC_RX_FLOW_CTL_TH_DEACT);
->     if (fc & FLOW_TX)
->         v |= EMAC_RX_FIFO_FLOW_CTL | ...
-> 
-> Now this code always sets the bit, and the clear mask here does not
-> include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
-> The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
-> in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
-> after.
-> 
-> When TX pause is disabled (ethtool -A tx off, or a link partner without
-> pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
-> pause.
-> 
-> If the sun8i EMAC does not gate RX FIFO threshold flow control on
-> EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
-> or apply back-pressure in half duplex, while TX pause is off?
-> 
-> The other Synopsys cores do set the equivalent bit unconditionally in the
-> rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
-> XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
-> Allwinner EMAC behaves the same way.
+--
 
-see my reply to Nicolai, "gating TX pause" with EMAC_TX_FLOW_CTL is
-enough.
+net: usb: ax88179: Make receiving FCS on AX88179A configurable
 
-> 
-> The commit message also says:
-> 
->     Let's move the threshold setup in the DMA configuration path, making it
->     the only piece of code that touches this register. This is OK, as we
->     just set the thresholds, we don't change the FC status.
-> 
-> EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
-> 
-> sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
-> sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
-> 
-> sun8i_dwmac_dma_start_rx() {
->     v = readl(ioaddr + EMAC_RX_CTL1);
->     v |= EMAC_RX_DMA_START;
->     v |= EMAC_RX_DMA_EN;
->     writel(v, ioaddr + EMAC_RX_CTL1);
-> }
-> 
-> Could the commit message say that the flow control path no longer writes
-> EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
-> 
-> [ ... ]
-> 
->> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
->>  		v &= ~EMAC_RX_FLOW_CTL_EN;
->>  	writel(v, ioaddr + EMAC_RX_CTL0);
->>  
->> -	v = readl(ioaddr + EMAC_RX_CTL1);
->> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
->> -	if (fc & FLOW_TX)
->> -		v |= EMAC_RX_FIFO_FLOW_CTL |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
->> -				EMAC_RX_FLOW_CTL_TH_2K) |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
->> -				EMAC_RX_FLOW_CTL_TH_4K);
->> -	writel(v, ioaddr + EMAC_RX_CTL1);
->> -
-> 
-> [Severity: Low]
-> This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
-> commit 22fc89783468 added. The commit message already names that commit
-> as the source of the race. Should this carry a Fixes: tag?
-> 
-> Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
+This patch changes ax88179_set_multicast() so that AX_RX_CTL_DROPCRCERR is
+set on the AX88179A only when NETIF_F_RXFCS or NETIF_F_RXALL is enabled.
+For chips with chip_version >= AX_VERSION_AX88179A, the rxctl value is now
+built from the cached data->rxctl, not from a fixed baseline. The
+behaviour of the older AX88179 is meant to stay the same.
 
-it's net-next, I can add it but not super necessary, no need to
-backport or anything.
+> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+> index 821ee9cd8ded1..353b3a7479308 100644
+> --- a/drivers/net/usb/ax88179_lib.c
+> +++ b/drivers/net/usb/ax88179_lib.c
+> @@ -352,14 +352,22 @@ void ax88179_set_multicast(struct net_device *net)
+>  	struct usbnet *dev = netdev_priv(net);
+>  	u8 *m_filter = ((u8 *)dev->data);
+>  	struct ax88179_data *data;
+> -	u16 rxctl = 0;
+> +	u16 rxctl;
+>  
+>  	data = dev->driver_priv;
+>  
+> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+> +	if (data->chip_version >= AX_VERSION_AX88179A) {
+> +		rxctl = READ_ONCE(data->rxctl);
+> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
+> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
 
-Maxime
+[Severity: Medium]
 
+When chip_version >= AX_VERSION_AX88179A, this branch now starts from the
+cached data->rxctl instead of AX_RX_CTL_START | AX_RX_CTL_AB. It never adds
+START or AB back. The cache is only initialized by ax88179a_reset(). What
+happens if this runs on the legacy ax88179_178a.c path?
+
+ax88179_bind() zero-allocates the private data:
+
+drivers/net/usb/ax88179_178a.c:ax88179_bind() {
+    ...
+	ax179_data = kzalloc_obj(*ax179_data);
+    ...
+}
+
+It then reads chip_version from AX_CHIP_STATUS and does not reject values
+>= AX_VERSION_AX88179A. The legacy driver_info is picked only by USB
+VID/PID. That covers the 0b95:1790 vendor-interface catch-all entry and
+the OEM entries (D-Link, Sitecom, Samsung, Lenovo, Belkin, Toshiba, MCT,
+Allied Telesis).
+
+ax88179_reset() starts RX from a stack buffer and never stores the value
+in ax179_data->rxctl:
+
+	*tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
+		 AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
+
+If AX179A-class silicon (chip_version 6 or 7) is bound through this path,
+would open go like this?
+
+__dev_open()
+  dev_set_rx_mode()
+    ax88179_set_multicast()
+      rxctl = 0 & ~(...);              /* no START, no AB */
+      WRITE_ONCE(data->rxctl, rxctl);
+      ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL, ...);
+
+ax88179_link_reset() would then write the same START-less value back on
+every link reset:
+
+		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
+				  &ax179_data->rxctl);
+
+Wouldn't that leave the RX engine stopped and broadcast reception off?
+
+Before this patch the legacy path always rebuilt the value with
+START | AB, whatever chip_version said. The second patch in the series
+does not seem to change this.
+
+I could not confirm that any shipping device puts AX179A-class silicon
+behind one of the legacy table entries. Still, nothing in the code
+prevents it.
+
+[Severity: Low]
+
+AX_RX_CTL_AP is not in this mask, so is it intended that AP now stays set
+on AX179A-family chips? ax88179a_reset() puts it into the cache:
+
+	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+
+Before this patch, the first ndo_set_rx_mode call rebuilt rxctl from
+START | AB | DROPCRCERR, which cleared AP. Now AP survives every rx-mode
+update on the AX88179A, AX88772D and AX88279.
+
+The commit message only covers the DROPCRCERR/FCS change. Could it also
+mention the switch to a read-modify-write of the cached value, and this
+change to the filter mode? That switch is also what makes this function
+depend on data->rxctl being initialized, as noted above.
+
+> +	} else {
+> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+> +	}
+>  	if (data->ip_align)
+>  		rxctl |= AX_RX_CTL_IPE;
+> -
+> +	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+> +	    data->chip_version != AX_VERSION_AX88179A)
+> +		rxctl |= AX_RX_CTL_DROPCRCERR;
+
+[Severity: Medium]
+
+This is an unlocked read-modify-write of data->rxctl, and DROPCRCERR is
+derived from net->features. Can it race with ndo_set_features?
+
+Later in this series, the "Support NETIF_F_RXFCS and NETIF_F_RXALL" patch
+makes ax88179a_set_features() do its own read-modify-write. It calls
+READ_ONCE() on ax179_data->rxctl, toggles DROPCRCERR, stores the result
+with WRITE_ONCE() and then does a synchronous AX_RX_CTL write. All of this
+runs under RTNL only.
+
+ndo_set_rx_mode runs under netif_addr_lock and can be reached without
+RTNL, for example by an unprivileged IPV6_ADD_MEMBERSHIP:
+
+ipv6_sock_mc_join()
+  dev_mc_add()
+    __dev_set_rx_mode()
+      ax88179_set_multicast()
+
+Also, __netdev_update_features() only updates dev->features after
+ndo_set_features() returns:
+
+	err = dev->netdev_ops->ndo_set_features(dev, features);
+	...
+		dev->features = features;
+
+With "ethtool -K ethX rx-all on", the interleaving could be:
+
+CPU1 (set_features)               CPU2 (ax88179_set_multicast)
+sets DROPCRCERR in cache and hw
+                                  sees RXALL still clear
+                                  clears DROPCRCERR
+                                  async AX_RX_CTL write lands last
+dev->features gains RXALL
+
+After that, ax88179a_rx_fixup() sets fcs_trailer = ETH_FCS_LEN and
+subtracts it from pkt_len because RXFCS is off, but the hardware no
+longer appends the FCS. Wouldn't every received frame then lose 4 bytes
+of payload until the next rx-mode change? Turning rx-fcs or rx-all off
+would hit the reverse case and leave a 4-byte trailer on every frame.
+
+The two read-modify-write paths can also lose each other's PRO/AM/AMALL
+updates. ax88179a_mac_link_up() then writes the stale cache back to the
+hardware. It holds medium_status_mutex, which neither writer takes:
+
+	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
+
+The second patch in the series fixes the resume case by deriving
+DROPCRCERR from the features in ax88179a_reset(). It doesn't seem to fix
+this race, and it adds the second writer. Should these writers share a
+lock?
+
+>  	if (net->flags & IFF_PROMISC) {
+>  		rxctl |= AX_RX_CTL_PRO;
+>  	} else if (net->flags & IFF_ALLMULTI ||
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-fcs-v3-0-6c355917b17e%40birger-koblitz.de
