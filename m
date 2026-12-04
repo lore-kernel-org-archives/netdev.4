@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417654;
-	b=tmCjrWbWqjR2aBtfcmukCjo3hjD88Vd/H4IIY/Gq0ur0vZHblyoJTC8os7c+qfIme0ZL
-	 GOAUl2jWiIUuocvrOsFj5XVXl5PduFKSarQLCyE+N7DogEKVycGUgt3j0ST663C/U1r5a
-	 oOxlINBoIpR5K+HUzMRlGuloKYLqper5Mg6gVoEafr1+AO2OwONOfgC67ABACW0+66FXO
-	 OqtKQemD7gG47fkU+Y5uaK19Rl1aVNEfN3q/6E8XYn77KIygnnZYERvCHx5o0pXxzDEGY
-	 H4iTKTgwVCSc4AYfdJh8yfdxUH2sFkRHkUSbHvx7RLHhkYjguqmqzfWqNXMF7Qkp0Jg==
+	t=1796418297;
+	b=D9qvP9CfLckBJiuY1EahQiDi4uTVJfaI+ab/w9VlCbKSKcFAg/Y9HrZJJo8zbDjbQMBW
+	 FRu8CDXYJ0sFc0RexyDin+0o9J5VmemaYsEqWcsjwjUmDZAB/8ZvKRC55EDSOQ09gKRhv
+	 wrlxihowl0Ihipnyy2Bnq/2HjKZhs1pyYgNwvv424zeqhIQ48SLeNsIXFl0q21aSl6TxQ
+	 0xH0ZJfFJl12J92xqn6yCL9aFc0SsNtkwtGsWQYPrwkgBJFND2+bx5/+XZAarbqqiOdhD
+	 qIVJC5RoRxlPsKQNt2mYrTmHD8WYMW2jIeF/fay8gZCPZ66dRQ/S8K82F+mjgVYexTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417654;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-	b=tlQAIwbj89LVwmC0ud2QoUGx8xTd+d9n3tzGt5C79KbwlTIM22RECDXPp7/Ael9BiEcY
-	 19Njx5oBLDq+Rnilxbhtr5JTREagOkhlzg1d12I/XyvnrJXBCRSx92Yv1/Wh8Z4c91cZU
-	 opFz26tMAoPt+TspK3b0t6owvQSI/R6du6MuMeuz3i00nB0cTPcCKTWFFeaA0ar24l6j9
-	 gTnqsC1pkjAuoZuY55dRUWbT1rcCg+67ZVkmQ/Dq1ybkfIgGQr/0rv9VkCL5SCXV0TQ9f
-	 6cdXTx6HLc+tVtkl0UNhP0nKDJJE+9Uyel2hvaUf0IRYDU67YMDKyepb9CS5nAwM0Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+	b=wIhkZ2SgriO/nMPzxKrNfT2DXTEy6Y3/gfMoU/1n8vIJYfjyfyqpUXFeTp8TIeGhSKOi
+	 UGu3H65vgj+yzLQ0WFiehP33+Kn0EZeIUxv8ILW9g25FPY3gnIiq8dRr2jz4PP+jH7y88
+	 D0ZmexrJ2hl0iSPxLmtY/H1u/BELF3yR7y7pWtuqLfdKQoi3eXD2F18eSKv/i3Pk7JVWr
+	 myTupHRckWesiETpJVqgRGCXI6OPjf5V85ebHnbi/xvf8VAVJSWdrnm4RAjmkRaHhMKTD
+	 Cq7tWcZRJsa3Pvb7903VeZBJWCm/PWTMV91h7mrlveTcx1AqD7NwBvQzNa7HlaXX0+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542EB606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542EB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A47606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A47606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so958215b3a.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:54:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417654; x=1797022454;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-        b=1fjgZsT0SqDFgDvIzRLyZ4/UXCEp0uK6oW+h89A/mOg7kyFyutw77Qw3x2g94ZwNVU
-         TcspOQvApJZgJ4m5lmnWmVNNbX0xfV1PIrC/IYwWYIG6y0VP9iBeSmHCaedwk9woywai
-         InJi7su9FC8KyyzxfzlfwjHuEO8MRTgwrLO+khTOPFTgY7qPGIueiYE8uZEBcfuPnlXU
-         xM33du/VBCtD5hY7WykscKfoK/WpTJJ0wgwCf/TZFqCJjRG5KQ4jhRMKa2/dSU8TXjIo
-         pl5baOiz/HoUl4Jl6VaByUah3fsAiokEwynYCwaB9QJv6PfeAOnUZxDmhTkfnEAaJ0F+
-         2fPg==
-X-Gm-Message-State: AB4q+uGHBFaLfSg4HfExmT57QspXWYmBn55JVO/BciZn33VvSvrbDTzD
-	SvygJ2nt0PqB/aRhfaWa1b1fCwoFDf1Oyk/fR3OgeCxh51OIbanYSdgFkNZ34mQ7PaCOUUSvdoR
-	HFIe6cxdJX5JiOsTs2rhuh5n5byFw5ThLwHkMwk8X2fRv6gIZRJAY8bxAOTWCPbnIWLaOIAKEsA
-	c9xmqIxoUKhUzHS96uUtMs8W5YgGpCeDBAkKcuJX+yjxyseJvksO8BFWsfsI4IX2x1JunWnQivR
-	JinyCJ4Z4MMovif
-X-Gm-Gg: AZFdTZdEGHN6SD3lJZqCjFsDc12SVmpNwJmO7rU6o5sMk/GWOFh568AT+d2LNmoV0DA
-	oGr2fzaEXzpRAWcs8q4rcTNzgEQHNSffUBQKx7lmBRJ5kK6EHYJLmNrH+LZvc5AMevUXm0Qxlon
-	kDZjZpAzLhTLruHa3olHUYhJbrwSb1CtLTI5Z/OmdPsix+QtdjsD7bsNiVI2tHMXnQjCExdUs8S
-	jKP+twev82xHsYTSDTa7AzBlZY0SovDScjCOJlkyTgMJ+6SgmAF+jkZSWoD8lHU1i972idS9bxn
-	klAiB4lcknIDm0hhaifGdcyF2kBlcric9oVuKvMgfgrxhfuwBuiOCNqDIhxCcq5mclEdih46m6V
-	Bm8FGxnBMxRVCKc4jfrrEme9N6WxlDsEURXgYHo45OBfGy7LTukXJhdoJzJsoYab0Wdsq8veedy
-	5S4+/juh5Aflu+BmvvHHgAtseBdgnrFc/BxVv4jawpnjs=
-X-Received: by 2002:a17:90b:5630:b0:3b1:2810:dfd6 with SMTP id 98e67ed59e1d1-3b5e06c0621mr2817142a91.64.1796417653521;
-        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b6166cc85fsm89078a91.2.2026.12.04.12.54.12
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d32919a3so32801576d6.2
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:54:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so242860a12.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 13:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796417652; x=1797022452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796418296; x=1797023096; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+        b=oCnMx6nivH9paVLU23TCV0MS0N2eohfAw48jVg9GDZkxlZKK9dzyICuW3zAUziEkqe
+         8FTaB0pW9tCNfVwsMFYNcMGsyB5xXIqUvpChouSi2XIhmNrghrZNhJq+WFEv+wfFQBxv
+         VTQkDRmIfywMaEm4M7QacUSg0BsSUgWvB/ttNx/sYh9Acb4rlCh2ZPfQbKEqBhXBJhK4
+         TrH6P2lfwm3ZTILNZA3kZ/mDTpHxYyw8HIdFaVXEu33MXkKY8q4KelRFi6ZwdhQQLsN8
+         rGbT+LivybMD+J1dXGTjj1g11GIkghmMZY3e4UbeCcMWptwjcf/5Jl1mqC/iX8ygQUmS
+         3jiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418296; x=1797023096;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-        b=LewhiYgeOsUxRtAbkcv/pygQUterDrfBxu3JoKbnMy1LxnZdmMJLbAAuvRWrxCbl5l
-         1F4PMvwBP9v66f70nhvE5VXdQR+Kcafb9H0WiCugu7uBbdSwFYvxfbml/qwsC0JD3xVT
-         N3L62KloS1XX3kyz9DXJxgNA7A1XrxHTEFJwk=
-X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972886d6.24.1796417651903;
-        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
-X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972496d6.24.1796417651311;
-        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a2469sm30933886d6.33.2026.12.04.12.54.09
+        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
+        b=LdUh2uKOGS8OFIu5f1v5fKve78QoVhOKsCWJGI0Qpqf51IY7CunOuWgXkxLt9Lb0oF
+         +rJui+PVTNSEARxoZx0x36ZqcDMnUvEMbqhttNIWNAnvFWcfOjfn13Hg1/gGIhQ319Aw
+         68kL6DOqt1BJFSmjp6lzMJl42YxLboUrHE0rNeZyL1UM5JMnFLbHJQwiFmmkQVyzwoNm
+         /ldwMIc95eMHiPokz0Q8YaVnfbCyfMrCz1eDIZ+mgfA7XOqP85zBHF1bbSypgY6XyPfK
+         sjMIJ/aTGkL75V9VpMpKuHmMB91fwrrwhSb9vdxOgdnnEEtpS5KysG4HSoqm4+wYZn+G
+         fzuw==
+X-Gm-Message-State: AB4q+uEOPERzRyYKuvGMjox2U4TkrO9O5XSsjr2KfNaNAxbS+UnfMdm9
+	89wB4Ay44MLaU1djJchUpArRiMdObD8T+RUxGOtK9AmDnVS8WhR7nUqc
+X-Gm-Gg: AZFdTZdsqoTaQc/SXIlfUPLgcDBZBdadhbZftT2Za3RQcmqGSn/W2uQqFLMYtN4d5vA
+	TOh/vUfm0qvhdZgb0zmR8LPTrdOfH7DsquyyoTFFSmb0mR/Bhlm+lVU1hE/lSwd3VHQ956pIDwe
+	sLTAl5zuAemPtLv3S9OjYFFoezDO2FHYj8lz6QVsSUmTFQ5L8dv/wov/cuGHv1ho1GD9jgoPMub
+	5DxCTaS3JwcR9byYQBC+q9C0TUPT3K1vNK86qUXUptAVgfN5Up/oVZiYUmxJyY9jfTrw1v/Vs2b
+	dmoZSJOrKedXXkPlrnVEb901hOG/1dLmKAKEPF30fEwWMbUFji+ODZCe8ITe5r7UICfGjvbQpRi
+	SIuurfXgH3VEKYyOQ94ankRtogZEXEXMt1kci49UHi86XH9BswxPiH7PCb8h/DHGEIZh98yiix/
+	Vv48FGi7F0sSjZDWxDiHhXnatIzRdX0PHPkXOTolKQlxqxGIEcggpF2WI1SVFPh8F2IguHf5Ma/
+	Ou1VsHmBiFRwAwzVQWZjWs1IbfxM5mNkzOpRH9D8hDWdvJFH6AkFCksS/9xLtpqhzV7+gqa2uHQ
+	E+3gTafJOi/2+c19oq7lltW0U3xWW3ZkDsid/Ap+EbiBAiiyur/UCanFvzKeVpE1SWsbKTamMW2
+	8krORchuPxZHwfRMSdz7j8t83jLVlnK9Seg==
+X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr1763928a91.13.1796418296281;
+        Fri, 04 Dec 2026 13:04:56 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm11003014a91.11.2026.12.04.13.04.55
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:54:10 -0800 (PST)
-Message-ID: <093dd092-0af5-46e3-888d-a897dc0b493c@broadcom.com>
-Date: Fri, 4 Dec 2026 12:54:08 -0800
+        Fri, 04 Dec 2026 13:04:55 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:04:55 +0000
+Message-Id: <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
+Cc: <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
+ <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
+ <kuniyu@google.com>, <jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
+ TCP_CONGESTION name check
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Paul Moses" <p@1g4.org>, <bpf@vger.kernel.org>
+In-Reply-To: <cover.1796374535.git.p@1g4.org>
+References: <cover.1796374535.git.p@1g4.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,140 +101,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
- router selection
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
- dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
- jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bcm-kernel-feedback-list@broadcom.com
-References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
- <179635843084.3146.1303610985327893701@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <179635843084.3146.1303610985327893701@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/3/26 20:27, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 9 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 4 · Low: 5
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit message, the block comment over
->    rt6_strict_router_select() and the sysctl documentation all say strict…
+On Fri, Dec 04, 2026 at 01:01 AM Paul Moses <p@1g4.org> wrote:
+> Patches 1 and 2 fix the cases Alexei reported [1]: stale CA state
+> when a route changes the algorithm or a child inherits the listener's
+> private state. Patch 3 uses the same name for the CDG check and lookup.
 
-Right, the wording was wrong. Strict mode ranks a router without a 
-neighbour entry below a reachable one whatever its preference, which is 
-the opposite of the "assume reachable" rule that 3630d40067a2 implements 
-from RFC 4191. v2 describes the mode as RFC 4861 host behaviour with the
-RFC 4191 reachability assumption turned off, in all three places.
+tcp fixes go via net tree.
+Patch 1 fixes a tcp bug. bpf is not needed to hit it.
+Use setsockopt("vegas") instead of bpf_cc in the sequence from [1].
+tcp_vegas_init() sets minRTT and baseRTT to 0x7fffffff.
+They are at offsets 16 and 20 of icsk_ca_priv.
+cdg keeps ca->gradients there.
+tcp_init_transfer() skips tcp_cdg_init(), so tcp_cdg_grad() and
+tcp_cdg_release() see ca->gradients == 0x7fffffff7fffffff.
 
+> Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
+> child's CA state is cleared.
 
-> - [Medium] The commit message says that with probing suppressed,
->    "unreachable routers are recovered through round-robin and traffic-…
+It doesn't.
+Without [2] the lsm prog can init a cc on the child before
+tcp_ca_openreq_child() runs.
+The reset drops that state without ->release().
+cdg is the only in-tree cc with ->release(), and bpf_setsockopt()
+refuses cdg. So there is nothing to free.
+A bpf cc gets ->init() twice. That's all.
+Patches 1 and 2 don't depend on [2]. The backports don't either.
 
-Agreed, and the commit message claim was inaccurate: round-robin and 
-traffic-driven resolution only recover routers while no router is 
-reachable. v2 states that a router which is unreachable while another 
-one is valid carries no traffic and is not solicited, and is used again
-once it sends an RA with a Source Link-Layer Address option or an NS.
+> I left the callback issue [3] out after reading more historical context.
 
-It si correct that probing it would be harmless while a valid router 
-exists, since INCOMPLETE ranks below VALID. v2 keeps probing suppressed
-unconditionally to keep the mode simple, and documents the consequence
-rather than hiding it. When no router is valid, a probe would put the
-probed router in INCOMPLETE, which outranks the round-robin candidates
-and defeats rule 2, which is why it cannot simply be left on.
+In [3] you asked whether bpf_setsockopt(TCP_CONGESTION) can be limited
+to .init.
+No. It doesn't help.
+.init of a bpf cc can write icsk_ca_priv after bpf_setsockopt() returns.
 
-> - [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
->    (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
-
-The mode is meant for netns whose routers are learned from RAs, which 
-are never ECMP siblings. For legacy multipath routes, v2 documents the
-behaviour in the commit message and in ip-sysctl.rst: a sibling whose 
-score is negative (unresolved or failed) is skipped, and otherwise the
-flow hash decides, so neither the ranking of INCOMPLETE below VALID nor
-the router preference applies among siblings. Nexthop objects keep their 
-existing ipv6_good_nh() behaviour.
-
-
-> - [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
->    VALID) is only added in rt6_score_route() for routes with a gateway…
-
-Same answer: the ranking applies to routes with a gateway and gateway-
-less routes are not ranked, so they lose to any gateway that is 
-reachable or being resolved. This is now stated in the sysctl 
-documentation and in the commit message instead of being implied.
-
-> - [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
->    routers with no Neighbor Cache entry in the same "unknown or suspect"…
-> - [Low] The in-tree documentation and code comment describe value 0 as
->    "upstream default router selection" (Documentation/networking/ip-…
-> - [Low] The sysctl is documented as "strict default router selection" for
->    a CPE learning default routers from RAs on its WAN, but the code is…
-> - [Low] The block comment above rt6_strict_router_select() says that
->    ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
-> - [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
->    times during a single route lookup: once in ip6_pol_route() to decide…
-
-- the documentation and comment no longer call value 0 "upstream 
-behaviour", they describe what it does
-
-- the scope (every route with a gateway, not only default routes) and 
-the INCOMPLETE rank (a departure from rule 1, and no rotation while such 
-a router exists) are documented, and the "round-robin" sentence now says 
-"none known reachable and none being resolved"
-
-- the comment no longer claims a guarantee under concurrent lookups
-
-- the sysctl is sampled once in ip6_pol_route() and passed down as 
-RT6_LOOKUP_F_STRICT_RTR, which also drops the per-candidate dev_net() 
-lookups and the rt6_probe() early return.
+Pls resend patches 1 and 2 as [PATCH net].
+Pls resend patch 3 alone as [PATCH bpf v3]. It doesn't depend on them.
 
 pw-bot: cr
--- 
-Florian
