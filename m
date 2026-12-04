@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369718;
-	b=VfxpHZ5ad+1QRCkMaELlJ3oeu4n8+9S5MDtw/vZWM+k6QgqGx9CRKd6frnmHajHZ+04Z
-	 Qe1zNlQINikjoZWygDKgDwp8g9QgZ+7lqP8BxosaNH/X0F/d/2Euwj+WjieYh+SX+P1PR
-	 RG+7SokXFNUDXyjk8uWp4SyiYJ+BlBYjSDSe+73YgIiVrDq6nX1nzo92IxHRV8mKk2NrA
-	 J8t8KHLJlT7R0zeXCHDXLIHrsiBtofGM5PG8upnc4EMN1hOkGP6tF0v7zVDTyWw80NQD3
-	 h6jtgUXXffZK6bbbytS4lzm0SC82mII3sE4n1PtK3Q8XFY36kR5agvwtfnkFReOWOkw==
+	t=1796369715;
+	b=G/kgP5/Y7MJS4ImbOzLSIWqF7C1g88a4qefk5/T0L/UL2ce+eNsWVJKsol1COCGb3fiI
+	 nQIWojISaaSBvHkYEMACXMvlt6SkjnLEa3UIGSZhDCsn+86L8g2IP3X+KZqT6fGro+2Zt
+	 Kuhlub6u2l4fKeZY0v372sMexTexwbxfrbWI4FjSBbOjaTE96OvDSKCb7BPvUxXnw2VX4
+	 qRXPUAb+vZ8fpAvkeuxo+2u2IT8CxVTOrMJ9+c4lr7x+ejnhLlaxglNOb6Q+ZVk6APckW
+	 E/x/DJw/9P8rY46/ac9eWSjZmU2AK3wfiQ3z1d/2uu4dLy8sHPhF3rbDPGLR/DxXOWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369715;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sXs3OI4chpONb2L5cG/pMKe7IajfQpERVSPXd+DVpy8=;
-	b=vWtiFQiZLGYmoO1x7PBeCkXmBYk7wAxmmJae2cVN2CPxcxcMp3SngooILm8Q9gG5lvov
-	 3+RfTGQiBPUsPlhRxGTxJGtCJ5FZp0V8lXmKEMqi1H7BEmnLFhrj8hdAKu/cBfuAy1qnn
-	 jAOQHPJwlbv9tIQwWNvART3xHzh4P5dlXG6vwk7c3RpD1RAj718lCMnL+Tf7BcSlLKseR
-	 d5DLcDpWIyK6P9a8pg6czcifrHf1dLqU7Xbhj9uER23gVn77QuE34RNtybSCEbjxxHI7C
-	 solk0Zmo0EAECSdZuQNZuGcJKfipXF81FUdUYRYA43OTVFG3D7mBplDqr333AQN59qw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tGzhCeVaoYDGoVHzv5RGD7btn4SxqrzKWKzRDfIjMko=;
+	b=xWZaEOp5m5XjGVFu5f2tTXEIG4/exwyFoSgPM2VqsxTcFuPQvEUuhdrQ4bVLa6SlaMJl
+	 kJDOIgZozH1RwNdeSgHSE8RbVtr+IKSBzLw+Br6ZtBtB4olXWv7EaE2prgKdovvffZ5zZ
+	 7rmJ6Oa4Pr8KK7Pqv6yBICe4F7pWpWsQyAMfnP7vGxFj22q1DGLTQ8aPwPHfdj2MVGxkZ
+	 gcZfDLtewYBa4cEFMHv69yvuqQZ9ykvZoq88UBtdRKEnBTtK593cqG+Adsp/jVd4jnU4C
+	 DM5oE7hYzoQeE5fj1D8cfdWsXvfnQLs0ZAlnOQzAOdPSFFJO3fIMf7gamZfBNhnwJ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=RpPvkbo7;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=AD0ypqCR;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6D3606A699
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6D3606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C74B606A334
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C74B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=RpPvkbo7
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso357162a91.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 23:35:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=AD0ypqCR
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so373824a12.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 23:35:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796369717; x=1796974517; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sXs3OI4chpONb2L5cG/pMKe7IajfQpERVSPXd+DVpy8=;
-        b=RpPvkbo7NmSZBikpGj2UtGE/fpGBVtsSpCw5n0JrNNKusPq8skouZAl1ZSKJZf4cZz
-         h5Pa9KS4IWh51d4mOvOeXbneSq6ZQDDVcWFgPnU+OfnmSgZYml925La7y0aOVsYlVXxF
-         VoTApoRBhc+nJxSkHlQcheua4sco2BVJ+ORFjeFuE2B3F1w8Q2V849prFc1IfvHeBs1o
-         ovKdwkuTyhkqL/QSxc0yAiiN/BeXVmqV9tnHiwOM2V346iwNhodG+Z5RAz1tFUAHTUem
-         iq9V0K9NRhzSsQQY/Y4javzgqJk8sDEVXLyAU8Km4Lvk7JurMVgGqhVPdk3t1BCJJ8lr
-         yuSg==
+        d=andrii.net; s=gmail-2025; t=1796369714; x=1796974514; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tGzhCeVaoYDGoVHzv5RGD7btn4SxqrzKWKzRDfIjMko=;
+        b=AD0ypqCRIX8jV8uM1Ntr6UYhRE4ESakRgnyFMFYrXGVQx1M03kA/Xk4GLE0dvREA6C
+         8etiVVWV6H2t0R5ZVTpKcfXclTtzuhMPhwdt8Xig8zkI+hXl1E6xGYqbD/fUecRZEjw3
+         +kP2pw1IM+uSvfh9suWjOdqLXWVKLkks9iSXZRWSS9ogOgho6WojIQcWhFUMtAbf9mDc
+         KWYjqPzuB8ONVwsRuJUJkBnEm5yeoRA5DQccVnatGhJx1ECiFllVSIwOjkA6LuyN9EJz
+         z4UPbhUiwLCICO5vdBWWUVO47sGZQm5eKVbRkfY9E9oDg/s+z4u6fh20w0K8/uSgqcA+
+         g2cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796369717; x=1796974517;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sXs3OI4chpONb2L5cG/pMKe7IajfQpERVSPXd+DVpy8=;
-        b=oaPwqXH3FWxim6myW8k8nWDbMM5M3jZ2RStT/Gci4VnkSSuK0mSYr5qGBFebCV95Cf
-         FxEKbraAdc3T0eKdSnqDM/C5SDfTOV3PtPIrWvtG1Imvg7VSYPaZpMIA1N2tUoDvVCZ7
-         wVXucJdryfWDTZbYUlDTYP0wylIH0fzxyNQ3IWVR9/m04avHnXAoFYnmfBMi/cBs2HcX
-         22P0rphosHSPV8/eEmkyUU+T+p2rpMFqJ/05UlzgKREB8LP39pNf3UhoZ5EebopTJsKq
-         zItqNuO+N/S4uklskwHvUXWa7Ka5lf8yz95yzOwwuyUEtq+ZNl/uyV0sLhFXl/Sr3slk
-         G6gg==
-X-Forwarded-Encrypted: i=1; AL+hErFU/keK0pb11dtHgs7cG40jSKAdn1UuedP0kO1AerrvUxxORiS91xYACpI81D7eiWZ9J3ddHwc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wZbHvSLQSu3dMP2DstvGUcSKfUUnrxLnB9mYdG1KPSEMV6pMd
-	VVk8BFtrrm6hgWoUHKD8SJ4OWwI5FmrLlbtw4LIraizfvXQtuC4FfruEVb69ywxApJg8CM862Ue
-	aB+ExWCiL83SllloOeVzQLsfWqSZd2AJCkDWvmECm1oslp3L2MWSA
-X-Gm-Gg: AZFdTZepss0qnAx+F3w7O1Yd6gThw3S85+L3YiR2dBqrAxQ3b3av3jmCmZ8wgAcbfGA
-	pldpXSzEClD81dFCdK/lsGgr9BBDy2PvtckSvgfeI9hOaSU1kqqedMo3KdiYvSaOTsytsbgPqPd
-	eDNnU25Qxy9Y0GXvPNLBgM4vPl+V2zOnA5ez2AcGqgDhts7qfGKyqAwULL/dOunPbsoydtPApeD
-	dE3ZyhiI3mQmp4ICjVciYMUbp7UcMQM5CLGA8fexhWQyRCDvm2/kq2MN0ezxlb9bdsOXyN0JBnc
-	25z54SqXXLHGcK8/di4VYfvgVzVCH7SyoVDIGJKVqgkSVUYREX/XY8m6fOXw11NFNyBjLGEoBRs
-	PVOjNVTJOsFcCXktNdIcbX6TrBZBVOrqZwKY+rsclbm2/Bg==
-X-Received: by 2002:a17:90b:4d81:b0:3b3:bf8f:9ccb with SMTP id 98e67ed59e1d1-3b5e06590c2mr1053855a91.18.1796369717383;
-        Thu, 03 Dec 2026 23:35:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796369714; x=1796974514;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tGzhCeVaoYDGoVHzv5RGD7btn4SxqrzKWKzRDfIjMko=;
+        b=yQlpkg6DYcHEx5JpyNnL05TNKP5d2wM9ibYC95suFlHZrwoq4CYuBgXwaDv9jaud+T
+         /+g5rJ8sEMKykf0phsggV55wWq3EAgFQ+TYIm9rzJFwJOyr5b1P7p3+55Lbd3iVbMbod
+         5mebnXPnW/jqlmTt7zybIAf2AdNq5JIf+xEUAcjrQLPn3Yhpw6uTRcZqq967mlcZqJhr
+         r/tlqnjWNmMTu3HtJwzNp9vRR00r6c6OYz4eth+M0xIPtaNS6au/FQ6U1s6rx1zByh7d
+         GUr1H+46tyaj13d60UKbgOV0TLLhz67e4AQ0TKxRWdZvrxrpJMDeGG/7x8fZf/nfYXRH
+         Lt3w==
+X-Forwarded-Encrypted: i=1; AL+hErGL0R6iDvJ3UKObSYvqJ2ZHdJ0snhcEYXkD8HFDJ3WhUjZw6he03ZOcl1GCaVVWdPV+PN6z16s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rMCQIChMPljoQrpk836GHmXDOMhCukASCxpLZnBa5pfye1wAy
+	he26uNcL9woMW6LQsmvvEaetEBJ2WxEowlhoRb+WMU+EG19PLp1717nDOsPhMFXb/QfldGsf36j
+	ER0s9eLYJYrRaS4dzf4Vn6edvUlzg+mk/x5RNp8gTTOd+OwwVL3Fu
+X-Gm-Gg: AZFdTZcT2giwdMd5Hx+FPy2Lh1bqgfnFGNqmbtlTVKKYVgGYRjY3+gYm6QFdBYKGEA0
+	YUDkYGrYm0AN2Ud8nHYD71VHv0XMH0bEWNVUkx5Hx1U6tlT5O/841z4Tgyb/7SvxjMcLfDKv2eg
+	bQH79idZ9hgW4nmRp+wuIdt8kOjnpJXoGUb1ZAMwNlSzWMuozP8LoJ4e0b3RJeyfPy+C8Jl5T/R
+	vUYMHG8Qqc9A4TxZKnLj5yZKY9mtuBz1GI4fAYWNrblY9aIthuwmoQjJKauh7hHMfg1nQpPHCZ1
+	9diXe3M7ItgmrmoidnM/u1k2qgmSjt7SE6G+F01GoRzAtSMfpyXAo2QkbyDbobPMu2tvekeLhd6
+	6IdDnNuxyp25mD8a2BROiL7cqKdMz68PvzurWE2f3FZi5HQ==
+X-Received: by 2002:a17:90b:4e84:b0:3ac:8897:7ba5 with SMTP id 98e67ed59e1d1-3b5e06a9134mr965962a91.59.1796369713842;
+        Thu, 03 Dec 2026 23:35:13 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm3381928a91.5.2026.12.03.23.35.17
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm3381928a91.5.2026.12.03.23.35.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 23:35:17 -0800 (PST)
+        Thu, 03 Dec 2026 23:35:13 -0800 (PST)
 X-Relaying-Domain: andrii.net
 From: Andrii Tereshchenko <opensource@andrii.net>
 To: David Ahern <dsahern@kernel.org>
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
 	netdev@vger.kernel.org
-Subject: [PATCH iproute2-next v2 9/9] tc: refuse an out-of-range classid
-Date: Thu,  3 Dec 2026 23:35:15 -0800
-Message-ID: <6566390f-5fcc-481f-a3cc-86d34320f077@mid.andrii.net>
+Subject: [PATCH iproute2-next v2 0/9] refuse out-of-range parsed values
+Date: Thu,  3 Dec 2026 23:35:06 -0800
+Message-ID: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
-References: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,53 +95,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-get_tc_classid stores strtoul straight into __u32 on the
-no-colon path, so nine hex digits wrap: "123456789" arrives
-as 23456789.
+v1 was a single patch against main. This splits it per review and
+retargets iproute2-next; the arpd hunk is dropped, since arpd is gone
+there. Each patch refuses one out-of-range value instead of wrapping
+it.
 
-Refuse past 32 bits, checking errno so strtoul saturation
-cannot pass as 0xFFFFFFFF on 32-bit builds.
-
-Fixes: aba5acdfdb34 ("(Logical change 1.3)")
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+v1: https://lore.kernel.org/netdev/690d7a60-d4d8-473e-84a2-31bfbd74ec01@mid.andrii.net/
 ---
-flower classid 123456789: was sent as 23456789, now Illegal "classid".
+An AI coding assistant was used; I reviewed and tested the result.
 
- tc/tc_util.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Each commit builds warning-free; the v1 examples plus two
+percent cases rerun on next/main with the same before/after.
 
-diff --git a/tc/tc_util.c b/tc/tc_util.c
-index 27e64d0e..50de3a7f 100644
---- a/tc/tc_util.c
-+++ b/tc/tc_util.c
-@@ -9,6 +9,8 @@
- #include <stdlib.h>
- #include <unistd.h>
- #include <fcntl.h>
-+#include <limits.h>
-+#include <stdint.h>
- #include <sys/socket.h>
- #include <sys/param.h>
- #include <netinet/in.h>
-@@ -105,6 +107,7 @@ int get_tc_classid(__u32 *h, const char *str)
- 	maj = TC_H_UNSPEC;
- 	if (strcmp(str, "none") == 0)
- 		goto ok;
-+	errno = 0;
- 	maj = strtoul(str, &p, 16);
- 	if (p == str) {
- 		maj = 0;
-@@ -125,6 +128,10 @@ int get_tc_classid(__u32 *h, const char *str)
- 	} else if (*p != 0)
- 		return -1;
- 
-+	if (maj > UINT32_MAX ||
-+	    (maj == ULONG_MAX && errno == ERANGE))
-+		return -1;
-+
- ok:
- 	*h = maj;
- 	return 0;
+Andrii Tereshchenko (9):
+  lib: check time, rate and size after the unit is applied
+  lib: range-check get_time_rtt after scaling
+  ip: refuse overflowing rtt and rttvar
+  ip: fix the encaplimit check
+  tc: tbf: refuse a limit that does not fit
+  tc: sfb: refuse malformed probabilities
+  tc: refuse malformed percentages
+  tc: hfsc: fix overflow and divide-by-zero in umax scaling
+  tc: refuse an out-of-range classid
+
+ ip/ip6tunnel.c   |  2 +-
+ ip/iproute.c     |  7 +++++--
+ ip/link_ip6tnl.c |  2 +-
+ lib/utils.c      | 39 +++++++++++++++------------------------
+ lib/utils_math.c | 46 ++++++++++++++++++----------------------------
+ tc/q_hfsc.c      |  7 ++++++-
+ tc/q_sfb.c       |  6 +++++-
+ tc/q_tbf.c       |  5 +++++
+ tc/tc_util.c     | 17 ++++++++++++++---
+ 9 files changed, 70 insertions(+), 61 deletions(-)
+
 base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
 -- 
 2.53.0
