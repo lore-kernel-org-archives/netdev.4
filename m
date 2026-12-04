@@ -1,95 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403172;
-	b=hPYIjOS2uRollT31PcoLwTgWN1ZsG4YULMFjUhbLc1CV48RHwOHB6RDuM11O8Mm4HFLm
-	 T1Tx/tUY6zFdjDFzgcAx/Z+pxKuhnlUw+hf96u4tGdtjGHOJaV+l2UiPEAiroT9fnRY/Z
-	 0cJqvNAdAKb8f5kOlGowKLcujqjChjQy8ZMqLHJrYA8kn8gPc0lc3uxYDyWMOBjZe6eIf
-	 Ez8G4Ts93OZlWffHiXqAvdmvsKYDqaw1Cjud81vzk8AEhcX9yY0Ow/ZpwguqDHjrlJZ3r
-	 q8FHON8+Bhw9Vf3dyZAvvxFP3YNfmCRnDKsDWz6dox2/H7fYLEa4gJu7ZHBTILR4fFA==
+	t=1796403775;
+	b=MawIS6AxQmHJeCE/L153/NXIrahMTDv1yw3nX3Z8d61rV5W2rkoPGbiiDREH9eLIhBDH
+	 JwKTcvlva+WZby0aLN9wpAaHv1Lm6suvZRkBrkWXS2Xmu62mX63Lsm7Vw5nfknDsIY6zS
+	 R12y4t67tYPVNgp05fqbjqwc517TaZi3qDCJ7Xt1ZteqNzHujXsaHtQiowNErVRzl0rdh
+	 mrq5TsZDxS36gJqIZ5l3Ud9tDGD8DnN4cMb0LHkqcD1tw3/SULPJFQin+/DQijfcY+sME
+	 /0nQ8+GjYO4PxdG125cQWKmRc1zZkf2BF8H71LodKEUCm/x0cCQr9RD8e744PsfIl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=84gXdYZRfs4kMFANCd6YbVIWGHbl26U1NlSgKm0lg60=;
-	b=DTfkVaYpWy8FzojCm2Sw2MZ9PcyL2LxXjLHLlduAMQGLgMAcqEoAQdeK1RyCblfgM77r
-	 k1Buj+jxcsPdq308swDtQOzoDLB+rSQ5UDBLJ7AvTb8eFBhQ6LHnbAcy3oS8jXEZ8B4er
-	 BJlLHD8GVvFW/85J/1AbdKReJO/QgTNa2+va6ml0e8ctrvUcVxxu+pe6N7ycolDpot3jy
-	 ja5OCocOk6YoNVzyHc3ZrKf0vv5ZLSlguXF76jhyjKY6ZtV5wLDDlnMPS0Nt8F/Q1XfOp
-	 JqVUbU+qY1pmf8RDo0O54hUGfrUYB8ED2p+4GnSEsILu8xgGrXr8rg71jcX9ZnpcMPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	b=35BVgEycNu36MYIJlr8kI2YgRBde7KExyzoQAiMGZvYlfXF2m4b34tTg/Fmn7e8Yesh2
+	 w4P+yp3vK4+gzMechhqyOhVYg8C60R3zSYmduS4FyMyyPYtMHLKLOIZbTOHxa5rg37SOT
+	 KT9tIjpTVj94ZYG8klTrGqMUNvkFqHTgx5hzlPRtcK6IwJ7jJ8avKaJ23bNqSbyO+TWxY
+	 q+8g6ajvxX1kQfI1StyCU5GTOG2HV3VQ6QiLuiImawtGX5uEm8j8Y3jehRUOeTv3I5mw9
+	 rqJYEWF7EL2d7VD9qWD+t4GbhXFR4EoPDiZpbsNiQXcstdFWo0YlqWGmRNvMt3ZTicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mujWGqw7;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CC1606A332
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 16:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CC1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE9C606A322;
+	Fri,  4 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mujWGqw7
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so11596525e9.2
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 08:52:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796403170; x=1797007970; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=84gXdYZRfs4kMFANCd6YbVIWGHbl26U1NlSgKm0lg60=;
-        b=mujWGqw7JBRN8cchXTWEyA1aW73D9nlBR8Uv6OyilZq3RcBu7MDMH73P6p9Nwvwg/l
-         8RGLqE4cUUsWpU3dLL1R7AZJAtX6ZBw6hrp7qTnSk87CBoBt3dgPw6cKW6HGuCuNeMZK
-         l9VQH8YrvnqXnsaMl2kkrH+E5a7dniw9HfBkv0zJTYmuHREv7CZIwiIs43H34G54nUQY
-         Y91r/RrqSv+PHymaZaIaadpb7+U2CEeWUXTOX4NM3CT6w0zJIPq4VnYLhdQglJMsP5aB
-         eHSr8GP6//CgPvVVkm2wo895l4SnVXemlT3XLEo9aoMRIthbmVnCuyaPJ+8iEyDaM6Io
-         uebg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403170; x=1797007970;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=84gXdYZRfs4kMFANCd6YbVIWGHbl26U1NlSgKm0lg60=;
-        b=2ILVmW0Can9Iu2tRccTNEaYWkXwSxM0sXLXsi2SAHOAatMr0JnABQ/zZQI6X4bLcXa
-         /WaTnm2kIGCHGm4nB2ONiT7pYiLxB8z+rtOxE9ZAoRzyB2ThF0Oi2cVVbiEQDNv8qY+M
-         ZBdAG+CsDYogIEQ67n6TBVt+MMO9AsxqIykAX1fwYXna9k+eOgDFAaksxfzIDTlmCibW
-         czThG2nF8InLOyZ254E+m8omnRRNun1L/vDHVSxbD5wKsYFPjwrKo5rEq3reXMuBx8+h
-         s4TrG1Hus/DY1yAy8paEGND+9yAr8M6EwkewvsbziAiVVM2z9kY18ynLgj3NARMQbOez
-         SS1g==
-X-Forwarded-Encrypted: i=1; AL+hErElgIW0fwZXnmS2k/GzFIyzts6Fn/CxQGnecpQ96LfYeDU6js2VYFHYUN5KxQgdlGAmEmKsGwE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Jo4taJ0HVFOTzWXljx4C7x0y/LKGUrHReRRNz/to5Ae7ziU4p
-	gVW0oeigav0YRx3qgzyBVJX7EbSRmQTvejbvrjJGtg1HEc9OQ62/5y9P
-X-Gm-Gg: AZFdTZfG+in6WdZlDHz+R1aSKjqasI3EF1ZUgrAO0OTs1S3/Tv+CSNuvc4Tq5UsaWS7
-	VJe8xTKCSIV5kLcS9M2zyGYwGr1cIFQyi/sgFMKiQ+v+oCh+L3ACPKMCYlRopg8Env8h+8Xw9GY
-	qadexkHJk8iqgsMrCsfusMnwFc0/fZZCwCyPvC4ci1FsV6L/oqb1nkyLg/B+petFtMarZfrqOJ8
-	sFewh3B7yEE5wpJRz9SFAOInuA61FF7wAKcTa8fheBmoul9UKeJH8dvEuHviCZWfICfSGD7uizZ
-	kskZnsOQuKidYu5dVfrnk8F2TLYFvVwwcoI+n3mTcr06MW0NxoA1+2ktKIlthZaPuLr2FdBBInz
-	ZBE5suL7XAZLwt7c9SMzpd5ZrX2ZAXXarbEAkNDEqpSi1x2Amqbn3/gubfcjC/w2twBq7d+TeM0
-	u9NkaDf9BdG2FFb5SYnwk4MQLgrsU9qfsdNzTGH7ZE6NgKFZ5EAtdIh9LwvfdlHHhs+BZlz59Ad
-	tgnlyhQIyuqcCWkts/7XZ6E77x1Ipt1EsfBWJWDWXhhhERKMtp/h0X8aRzWHVSEZXUGUBjiWKKU
-	/L82RzHl6+0V6hYWCsRpd+t1omVyI+rvyNHWqs3rT9qE8LekBsZpdXXMuFYG6vfdzV2as/xGWBW
-	WaI5woF4FRiA/IQA2mlDPMLliQBKA86nrWIkglqT6NrxinfxA7/ykNEIoZv3vrXOlaINRH64x4O
-	4VbK4Slqa7liQ=
-X-Received: by 2002:a05:600c:4743:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bbeb8ac513mr46083865e9.19.1796403170277;
-        Fri, 04 Dec 2026 08:52:50 -0800 (PST)
-Received: from omarchy.speedport.ip (p200300d2670142870ab9d54580dd8aef.dip0.t-ipconnect.de. [2003:d2:6701:4287:ab9:d545:80dd:8aef])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm67079935e9.5.2026.12.04.08.52.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:52:49 -0800 (PST)
-From: Felipe Cruz <felipecruz@gmail.com>
-To: Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: thunderbolt-net: no traffic with an M5 Mac, per-frame CRC32C is little-endian
-Date: Fri,  4 Dec 2026 17:52:48 +0100
-Message-ID: <20261204165248.479627-1-felipecruz@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DC01F00A0F;
+	Fri,  4 Dec 2026 17:02:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796403775;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kV4i0v9kyn4GF7CxpO6KbPAIGLln/abdkGfOHvE+dlYyrCN3nWofvwPrybYC95j7D
+	 CFg1Z0ag/7MT+MvwLUC2R069/blVd3rHNJl97ZQnQ0y43ZXgIMmd95UnsWyuSYkQb4
+	 u/P/wF6pjH+ZIWEyZusNgjTL+RpRT2MLgI7w8HCeZg6OC/O8ziYIVkzpNzrUUMQDCk
+	 HkJhdUuRcFPc60UEaLF+l0ZOtF/2rhUqVQXLxTgeLcrsOOes2FTESFbG9V5p/ECmba
+	 NTgTEG1ktMc4NTap2wonrwVv2JIRH37+veF51tK3GnTjE7OMjgk61ywxEjB+RkL6Yv
+	 hrPPgbD/lI1yQ==
+Date: Fri, 4 Dec 2026 17:02:46 +0000
+From: Simon Horman <horms@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: Re: [PATCH net-next v1 0/6] net: avoid stack canaries in TCP/IPv4
+ fast paths
+Message-ID: <20261204170246.GA192805@horms.kernel.org>
+References: <20261124130631.1886963-1-xuanqiang.luo@linux.dev>
+ <20261126102058.1fecf50f@pumpkin>
+ <bffee809-2992-40eb-97c7-72d919de0aed@linux.dev>
+ <20261127104100.3c915088@pumpkin>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,121 +85,82 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127104100.3c915088@pumpkin>
 
-Hi Mika, Yehezkel,
+On Fri, Nov 27, 2026 at 10:41:00AM +0000, David Laight wrote:
+> On Fri, 27 Nov 2026 15:33:15 +0900
+> Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> 
+> > On 2026/11/26 at 19:20 David Laight wrote:
+> > > On Tue, 24 Nov 2026 22:06:25 +0900
+> > > Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> > >   
+> > >> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> > >>
+> > >> With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+> > >> passes the address of one of its locals to another function needs a stack
+> > >> canary. The canary is set up and checked on every call, also when the
+> > >> local is only used on a path that almost never runs.
+> > >>
+> > >> This series removes the canary from functions of the TCP/IPv4 fast paths,
+> > >> by returning results by value, by using storage that is not on the stack,
+> > >> or by not calling a function that has nothing to do.
+> > >>
+> > >> Patch 1 returns the two mptcp_space() values in a structure, so that
+> > >> __tcp_select_window() no longer needs a canary.  
+> > > 
+> > > While all (I think) architectures can return a big integer in two
+> > > registers (dx:ax on x86), not all ABI do the same for small structures.
+> > > For those architectures returning a struct by value is implemented by
+> > > passing the address of a hidden on stack structure.
+> > > So code generation may be worse than passing the values by reference.
+> > > I can't remember the list of architectures, mostly old ones - but not
+> > > 32bit x86 because the compiler option was set when regparm=3 was added
+> > > for 2.6.
+> > > (Note that this is different from passing small structures by value.)
+> > > 
+> > > David  
+> > 
+> > Hi David,
+> > 
+> > Good point! thanks for bringing that up.
+> > 
+> > The small-struct-by-value pattern in patches 1 and 4 follows the same
+> > approach Eric used in commit 7a4cd71fa451 ("net: add
+> > vlan_get_protocol_offset_inline() helper"), which returns a 2-field
+> > struct vlan_type_depth to avoid stack canaries in callers.
+> > 
+> > I did note the 8-byte struct ABI distinction you mentioned:
+> > - On the main 64-bit targets (x86_64, arm64, riscv64, ppc64le, loongarch64)
+> >    as well as 32-bit x86 (with -mregparm=3 / reg-struct-return), both
+> >    8-byte structs (struct mptcp_space_info and struct skb_coalesce_res) are
+> >    returned in registers and the stack canaries are dropped cleanly.
+> > - On ABIs that return structs (> 4 bytes on 32-bit ARM EABI, or any struct
+> >    on s390x) via a hidden stack buffer, it indeed falls back to a hidden
+> >    pointer. Even there, the callers previously passed *two* pointers to
+> >    locals (&space/&full_space in patch 1, &fragstolen/&delta_truesize in
+> >    patch 4), so passing one hidden 8-byte return slot should not be worse
+> >    than before, while keeping the code cleaner and type-safe.
+> 
+> There might be a subtle difference in the function itself.
+> I think the result structure gets allocated on stack and then a memcpy()
+> used to copy that to the caller's buffer during the function return.
+> That may, or may not, be faster.
+> 
+> > 
+> > That said, if maintainers prefer packing the two fields into a u64 so that
+> > even 32-bit ARM / s390x return them in registers, I'd be happy to change
+> > patches 1 and 4 to do that in v2.
+> 
+> That is horrid ... and you'd need to use a u128 on 64bit.
+> It really is a shame that C doesn't have a syntax for returning 2 integers
+> even though pretty much all ABI have always supported it.
 
-Before I send patches I would like to check my understanding of a
-ThunderboltIP interoperability problem, and ask how you would like it
-handled.
+I think this patch-set takes the right approach.
 
-Setup:
+For the series:
 
-  Linux:  AMD Rembrandt USB4 host, NHI 1022:162e, kernel 7.2 (also
-          built against net-next)
-  Mac:    MacBook Pro M5 (Mac17,2), macOS 27.0.1, XDomain vendor 0x0a27
-          device 0x000a, link 2 x 20 Gb/s
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-Symptom: the XDomain handshake and ThunderboltIP login complete and
-thunderbolt0 comes up, but no data gets through in either direction.
-Every frame from the Mac completes with RING_DESC_CRC_ERROR, and the
-Mac silently drops every frame Linux sends.
-
-What I found by putting the Rx ring in raw mode (no RING_FLAG_FRAME)
-and capturing what the Mac sends:
-
- - Each frame arrives as Thunderbolt packets of up to 256 bytes with
-   PDF 1 (start), 0 (middle) and 2 (end). A frame that fits into one
-   packet has PDF 2 only.
- - After the payload comes one CRC32C per frame (init ~0, reflected,
-   xorout ~0), the same CRC the control channel uses, but stored
-   little-endian. ctl.c writes it big-endian. All 17 captured frames
-   match the little-endian CRC and none match the big-endian one.
-
-So the frame mode CRC on this AMD host and the Mac disagree on byte
-order. What I cannot tell from here is which side is the odd one:
-
- 1. Is the frame mode CRC byte order fixed by the USB4 spec, and do
-    you know whether Intel hosts behave the same as this AMD one? I
-    only have this one Linux machine and this one Mac. If Linux to
-    Apple silicon networking works on Intel hosts, the problem is
-    AMD-specific (and maybe a missing NHI setting) rather than an
-    Apple quirk.
-
- 2. Is there a way to make the host router use the other byte order
-    in frame mode? I found nothing in nhi_regs.h, and I do not have
-    the AMD documentation.
-
- 3. If neither works, would a software path be acceptable upstream?
-    I have a working prototype: both rings raw, and the driver splits
-    frames into 256-byte packets, appends the little-endian CRC on
-    Tx, and reassembles and checks the CRC on Rx. It is opt-in and
-    the default path is unchanged. How should it be enabled? I would
-    rather not add a module parameter. Would keying on the XDomain
-    vendor/device (and maybe the host NHI) be the right approach?
-
-Prototype status, so you know what to expect: pings of 56 to 16000
-bytes and transfers of up to 512 MiB in both directions with matching
-SHA-256. Linux to Mac reaches about 3.7 Gbit/s. Mac to Linux is only
-about 45 Mbit/s, with some frames lost, because each 256-byte raw
-packet takes a full Rx ring slot and the ring only holds 64 KiB. I
-have not yet looked at how Rx E2E behaves with raw rings, which may
-be related given the recent Tx E2E revert (1881f2efbf7f).
-
-A separate, smaller issue with the same Mac: after thunderbolt_net is
-reloaded, macOS answers the old instance's logout with a logout of its
-own once the new instance is up. The driver then waits for the remote
-host to log in again, macOS waits for us, and the link stays down
-until the cable is replugged. Restarting login from
-tbnet_disconnect_work() while the interface is up fixes it. I will
-send that as its own patch.
-
-Unrelated to the CRC, but in case it matters: once logged in, the Mac
-sends an XDomain properties changed request about every 1.5 seconds,
-and we re-read its properties each time, for as long as the link is
-up.
-
-Below is an excerpt of a log from the stock 7.2 driver (thunderbolt and
-thunderbolt_net with dyndbg=+p) after replugging the cable, followed
-by the counters after 8 failed pings. I can send the full log, the raw
-captures, the CRC check script and the prototype if they are useful.
-
-I searched the archives and found no earlier report of this. The
-closest is a CachyOS report of no traffic between an ASM4242 host and
-macOS, which may or may not be the same problem.
-
-Thanks,
-Felipe
-
-
-Log excerpt:
-
-[20798.483382] thunderbolt 0-2: new host found, vendor=0xa27 device=0xa
-[20798.483596] thunderbolt 0-2: Apple Inc. Mac17,2
-[20798.504624] thunderbolt-net 0-2.0 thunderbolt0: login started
-[20798.581037] thunderbolt-net 0-2.0 thunderbolt0: remote login request received
-[20799.506134] thunderbolt-net 0-2.0 thunderbolt0: sending login request, retries=0
-[20799.690033] thunderbolt-net 0-2.0 thunderbolt0: received login reply
-[20799.690519] thunderbolt-net 0-2.0 thunderbolt0: login successful, enabling paths
-[20799.691317] thunderbolt 0000:e6:00.5: enabling E2E for RX ring 1 with TX HopID 1
-[20799.694029] thunderbolt-net 0-2.0 thunderbolt0: network traffic started
-[...]
-[20800.338054] thunderbolt 0-2: running state PROPERTIES
-[20800.675074] thunderbolt 0000:e6:00.5: 2: received XDomain properties changed request
-[20800.778054] thunderbolt 0-2: running state ENUMERATED
-[20801.810123] thunderbolt 0-2: running state PROPERTIES
-[20802.177047] thunderbolt 0000:e6:00.5: 2: received XDomain properties changed request
-[20802.282046] thunderbolt 0-2: running state ENUMERATED
-[... repeats every ~1.5 s]
-
-21: thunderbolt0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
-    link/ether 02:76:86:8a:82:8f brd ff:ff:ff:ff:ff:ff
-    RX:  bytes packets errors dropped  missed   mcast
-             0       0     79       0       0       0
-    RX errors:  length    crc   frame    fifo overrun
-                     0     79       0       0       0
-    TX:  bytes packets errors dropped carrier collsns
-          4403      39      0      17       0       0
-    TX errors: aborted   fifo  window heartbt transns
-                     0      0       0       0       2
