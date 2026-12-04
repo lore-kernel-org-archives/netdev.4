@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.82
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380115;
-	b=qPltsmQSuUQMWqHk7yq82HaJotJSS5W0i/U72yJTkQpdcCQ+/CIXQHF+tVJZ36h/TAFT
-	 /KB9rVtVkKw0zHSRWJ8dhJoWLHAxEU29YsIFPZM0cNEfOn9eYigSNo9YzhP7yneGx1KxY
-	 iV64Qm4xgbua+2RUBRLuE7src0BmO5Mmb9mR+2QvOBCUko59sRudjBK51pGqfDB9gXpDr
-	 UTIm0Or+VS+77G5SbI0oAzxVxikD97rSzGWdRl8m/am3N/Lpe4c/uh1+/l2W5a3Biik6y
-	 Ff4XmIzAlq+gnpLdvhzeF9sJm161ZKJlHEzji5DbQ7oU9PsM/KLyL9xYmvMgy6DNDjw==
+	t=1796380131;
+	b=k2mTmSRF1d0sd9RUDASANe+im2Vo9jmwVgMBLcKO/Fxnix9NiYUZtNZ9eZFL6zBNag7p
+	 hpgKwoVGTyJCrX2mHsfIn6kV/b6ZYAgk96rTvl6pF079aGftpsTpYKcDGkvkVNLWAp2jO
+	 UbmFQErQhUq8nc7PA43nuNH0dwoEJpF1dj3vpRbXS5U25UPvJJNSjHs8L+kXl34uggEY9
+	 JdM2LJUYeZWzIwsOBJbZ6/zCspPdvD6zOSy605TvuBdw+l+4bwFrH8N+FiagsQnX6fApe
+	 +QzZOgOvLARQPSQjYnx4vKSTdXWYhOcvaIYuA7wQg0xqtUFlmn6qewt5kcqwTupOOjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380115;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=E8nNZ245+Ytk/bW0hUKGnJjVfRSEQDYUEfIer0DrdyM=;
-	b=rT+zhmJnRrNs/rS5+T0RUQiYDX4cIydWtzSGlZhN8xu9jUyEQmARZAZh6TXH91kZuDh6
-	 wxy+F70YFEmElv8sl67UJ4cBDGLcywDF2TF0KtU07bzY01nmrVqWFv51I3I7r1PwjqLAI
-	 bpQgi4zVL/8EahLD//BeJHL9ET3F3GfRIjzXgwhRJd5Nb1nYC4KtRpG673H9M/+Xm+e7t
-	 Vs9aDGVi4f0YtMgOVDUzO/XnAhw6OYKzCUCSw7EOGr38Z5/5Nz3TGn9b+skHnOFw8UPAN
-	 Ilb9x/EpvoFqDCGJlAhVzr51qKaoewGoDPMtjfO9qdcr09iS6Nni0lKfhvOPaiP1+Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380131;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=dH3I9dObFBtTM6ZW7O6GAoJJ/nj2xIzah5fVyUsGnXQ=;
+	b=jeXL7BBai8Mq2wQzxcCvtlwAQ9FQaWj1UHatOnmAH/Y7z/XNufx5o8zyJQ6VCEDRCGYY
+	 rTRFeFAqIIqph05A1dgxTuqsg4Xo5YFuYdRELsCMZeCi47G35h0xk8zjWWrGHRLU3ORMj
+	 GH5SqR+VFO9xxPnR2D1e2O0qa8WjUDV0epMeIKn3eG2jHVJ+Bz1AnXblXQf+ACNzIcEk1
+	 J/1oZqA28zbqgRwMbJKAeXbjVzA4TpHlto43jlb5tOS2u3Jnn9HC7OX9EYN0Z/U/finvB
+	 lYYdDoIFfb0RaULbLIBTqFO+pf3p7KxbFz/LcHA/eLB/zRreDoEzMQABY1Dh6zjKIng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cfR3hOFJ;
-	arc=none smtp.remote-ip=91.218.175.111
-Received: from mta0.migadu.com (out-111.mta0.migadu.com [91.218.175.111])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a0bvQcjA;
+	arc=none smtp.remote-ip=66.163.189.82
+Received: from sonic306-20.consmr.mail.ne1.yahoo.com (sonic306-20.consmr.mail.ne1.yahoo.com [66.163.189.82])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED8606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70B6606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70B6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cfR3hOFJ
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=G4TrltV0ZTcvTGflhXX4oLB4xfM9VzMIxaT1BLW8L9I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796380112; v=1; x=1796984912;
- b=cfR3hOFJgvsIHO6+3rrEXpNGwRxMqG+tactanpPsERmHAw9ywjIeJCn8kxENj37T+ATVsGfU
- H9QV+dmGGAqhcMUVjO8Us3YyB9SRbAcjBxfUuw0DBuXSKPrjVxpaYMBF+o5CP8TmOlahWsZ1Rr1
- 3tUt5+gGbIY+hnjkt/DiCbTg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5ac78806ef01ef47;
-	Fri, 04 Dec 2026 10:28:32 +0000
-X-Mizu-Trace-ID: 5ac78806ef01ef47
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Nathan Malo <nathan.malo@ovhcloud.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@gmail.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-Date: Fri,  4 Dec 2026 18:28:11 +0800
-Message-ID: <20261204102812.36739-1-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a0bvQcjA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796380130; bh=dH3I9dObFBtTM6ZW7O6GAoJJ/nj2xIzah5fVyUsGnXQ=; h=Date:Subject:From:To:References:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=a0bvQcjAxCUc72VBgpBmjDpoUsuCIkRES84FWfIoz841XeNpTC2hntMnNVqTCI9ugFGEpuOrOGI7l0GpZ+66tcJydZO7gYn/mvdV9vEPVnTo6FKTrrA/CoxIKYvswseR6PTaR0KR7SDMd+tBAd54cskiD1IlgTvncOtMYVdYx3s/J/LthoFbWbWY2ZY576DxrDurqFPzyMNuN1go1mp8kRS4GbEdVGTHXL9+LZq4zzF2JpC5krFQ6C79MyQWP89c5nYIU8C41zWhFPV8LaecmiqKTyNkFi9G7w/QoP/0XAXtMiUKkE7oRjKQw9CkyMeop0H1R8CucXJ7tGxpgfo3mg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796380130; bh=ujWnI0fznjQFH2cFbC4fA6kRGrTiwz2/ptEiTXUcbAX=; h=X-Sonic-MF:Date:Subject:From:To:From:Subject; b=tcSxwtppTsxSFmAjLQufPdqoND1xMlzc5qblEqj6xKsVMITr+D7L66/gX8abmt86+V2XJojLJYqSZbO+hwbGNa8b3HzddHX6ER3FYMSq/e8fEtNO0OmjK+PR+70QiwlUttU0ZKK6BYZBAtmhBIXHb2B7y1ktPfmsE1bCkvY704h/Wir5xAguwmRraOsI4oSvCxwlcnFzb6XkLdMIn3JvYA0alrzvt+LYz9WvGUr2Kmondufk38C8gw1TAJDb2sSXp8kvBeAIMHlPGv+yl8JEws9kC+0kVHSi+ltjvghtEFtTL+rErfj/WFp/zFEKOVkT6LdykDl6uNUfySkNZlZnUA==
+X-YMail-OSG: 1U1ybJwVM1k6N0AwORe46dZumk0wGgzTn7Qk43fOeqf8tBZ8.3RfYPe4KK3ejUp
+ dC2ilp_5tPd.fSh.VH.dh56NN_XOpN2RfTWN7zr8ibMG8K0TTcVqW4zPhjbcoXHNqZZsrhKpOjaG
+ TlPRIlFwfUgMedxmS1ovgldsiBgGYpGbfF86za1YKakaackykYVuFWleMML1hvvZwJYpW6Mo1Vpc
+ jfZc_Skf2moSp3e8BTBoKWPojZxvT0snN6HUMTDBVNsXr8B.4PBpFEzDKq1dOAftvtVk0Ykni2Ea
+ tyRkPTC53FidUJB.Hl1PfNfo8JuE3gh2bxGdjrm3w8gpox2fhZV0b2L4lnNeUtvHATfy_DZLq.tm
+ GZd6Q.hlQHgXp2MIQKgEPwFk64ZDLso9FhTDDekCcmVh9ryx3z1xGW7UfbsGtnUGXpSP1_5u70mX
+ bqSCr6.DRT33cJ6CrfP7MEb7Si3HgNJ5N52iiL44Dqs5WTFg.FaRoSFQcXNnf4GHS.Yn7qwK3uD.
+ atSs.BIbtuciVgUuZLyAiPky.A0ZyUZjRk_4288R2ECnzTz5R6YRJ5uj.Ud1ZSMv.dzO56zxWzJG
+ lGwAe6xC2BIzP4QiOX8DhTx69B1dLwpgycGvvfx0B86QolNexyp9AHRlgwtmXmwvC1SNkwCbOZLe
+ hbjoQyybJ6nzzuD0KWe5zoNnOixFEgQh.w_q4gjf1qqc2Et5rbgo5He31yOLED80IIQKYpC7HVNg
+ 5321jeeql1EDCVPgWtKBAAKsNJHsz8ORiMfnCoXz_zKOB6jSz3VAulIMayQyaKILkzaqLd95TOSD
+ SFJJgmgcNow1tr.azBHVfFMY3LApnFLmddwwFdEaCnoxOcAARMJTwFOCYKEngph7CV2w6JjbpGGQ
+ uxIfwYNml2hDWlLeMTjOiPU4vltIfoGACda5fqjCg4UO4AbT91tDx4y.Qh97w7.odUpCqLFfPkGJ
+ MxaK9WNdm3mCsrf2M4H4Cy6I961P_QhEHalmWiBTgkfFETfKKj4HRnltwC2ageIQQ6UAWMY1bUlQ
+ hd.ZH_JXk1EkjKpXLkORXXBAFfFsp1LkWrvWkGDUBnw8ps8.uxCb5q1CxLJKQjFCIdb6TnmWdXx7
+ WM2tofnfaXZpBQ_vlODJmqJop3MzMtIAvwBM_xj1aRRkcxYAzZR4VIiRKGidWXk9m6DfHRDPUMGW
+ wKfSQOEsYnqCqRFj40j__siEg.wIqOvJZbCLftPREIwT6FY9R6jKtfdqAMms_QtJYCTQf9QxjHNI
+ bKJsFPYpabgF4i2evQnTbroq5L2W5zvndaQddcQTtct6kdqBNOO1ceMy5Fo69_Mx6D_eDJWhQ.kl
+ Z04IzxTVaUeJDCNQPRUHlOD2.1Aoa.spuGr4Ql7luHu1EL0aRCcYUkZDGeM1hEzQvh5uOj54Z76I
+ RvnQUmO_cfzd3w2IfqehRIs7oQ_uC5DgvjvtIsxbhYdRpZgppYdTBooC141dkqpOdmkUspG3VxsW
+ A_RWksvWnFGlXPo.94uX6iIhIQ32HIpb1izoCfH7MKcIM2lQ.EBpjRw6jpuHSzeUuB5MFUaFpOCN
+ Br5yUdZ.yp3f5Fzrlwm.KRHSsMvHRJIi0fzXVDdwmoI5YYYRFzAMnuqTSKN5qv1LpNxFxtCs8E6k
+ eRxTShLbgFOur7ZW_.6Pp9YC7yFncJDAfbCpWLvLECpXVqsK5QmaViDLRxM3zSG_u1XQYv9kcWWj
+ WOQFZWCPGkS.Eu.3JYjXoLFdzPVUMDnzhSX1GVnTZ8.qLSuxSCzEvW.X3ccwGxxnisP7tLcjh_Zk
+ w8g.3lzvPmjA0j0mSskIb6Ud2u_AYmPRCNXwFJXaZMO_wC3e6r7DBZ1q6dydcZLY6e5z6XJBzZnA
+ uZ4NFHzHeAvsDSETc2AJXExS9_iKjduW.3hdvuD.6KH.zZms6q9e..sfImhjU1NOwN59l6qaxAqg
+ GsoMB6q8.MkfwoJ3obn6ebvrqxwJqfugtC1GKqmMXDKiIEjyo8eWzVk4PwGAPLaVVbPOpBjH3YBr
+ 2uC4m8N4g5ZDKdhSFE43yx9y1MtWPvahv8nIl5XAEjQvqz6SL2OY3iQdrGqg9POC2gt5VW04iVo4
+ ex.l4TSMG4UFZXQbCEoD6Se2ZPpn0P4FCkgdEsV_.qL50n50r3lGVXX9e1AInPkFb75rhDDtDHR8
+ wLKEKXCh4t9MFS0fBhsE_Beb6wDI.DS.cWpw2eQsD8HqjvDU_RR60xluE_nbR_JtB9uTQTCTcSzw
+ HZdFayKlahly2bCilddrJ63hcxIXCk990.3vH8nDsDNtSByhxsNR43q9ns4SSFUoGuEjtFz7LiiL
+ 061Hr9N3b4Q--
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: ce7519e0-4cee-4168-91ce-471ca18adbd0
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Fri, 4 Dec 2026 10:28:50 +0000
+Received: by hermes--production-bf1-8768df57c-8l4gh (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID e1e697750856bf933d2e68d25aa8cad5;
+          Fri, 04 Dec 2026 10:28:46 +0000 (UTC)
+Message-ID: <56eb65ca-56f5-431e-ae72-ccfe1cd4b6f3@yahoo.com>
+Date: Fri, 4 Dec 2026 11:28:42 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,89 +84,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com>
+ <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+Content-Language: pl
+In-Reply-To: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Nathan Malo reported a "hw csum failure" splat on a veth peer when a
-tc ingress program redirects packets from a NIC with
-bpf_redirect_neigh().
+On 12/3/2026 3:09 AM, Mieczyslaw Nalewaj wrote:
+> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
+> rtl8365mb driver. The chip belongs to a new "family D" that differs from
+> the existing family C in its VLAN and L2 table layouts, speed/RGMII
+> configuration, SerDes (SDS13) and untagged PCP handling.
 
-A CHECKSUM_COMPLETE skb carries the checksum of the whole packet in
-skb->csum, as computed by the NIC. When such a skb is redirected with
-bpf_redirect_neigh() from tc ingress, skb->csum ends up wrong:
+Regarding the automated (Sashiko) review of v19:
 
-- __bpf_redirect_neigh() calls bpf_push_mac_rcsum(), which adds the
-  received L2 header to skb->csum, and then drops that header with a
-  plain skb_pull(), so it is never subtracted again.
+14 of the 15 patches were reported without regressions. All earlier Sashiko
+findings were addressed in v19, as listed in the changelog.
 
-- neigh_output() then pushes the new L2 header without adding it to
-  skb->csum.
+The only remaining finding (Medium, reported against 10/15 and 15/15) asks
+whether the EXT0 field (bits 3:0) of DIGITAL_INTERFACE_SELECT (0x1305) should
+be programmed explicitly for the SerDes on port 6 on family D, since neither
+pcs_config() nor an init jam table writes it.
 
-The packet itself is fine, only skb->csum no longer matches it. This
-is a transmit path and nobody validates a packet against skb->csum
-there, so nothing notices as long as the target is a real NIC.
+No change is needed. I checked the vendor RTL8367D port API: in
+dal_rtl8367d_port_extMode_set() the SerDes path for MAC6 does not touch
+DIGITAL_INTERFACE_SELECT at all. It sets MAC6_SEL_SDS0, loads the SGMII/HSGMII
+tuning table through the SDS indirect window, sets the FIBER_CFG_2 RX disable
+field, and programs PA12PC_EN, PA33PC_EN and the mode field in SDS_MISC. The
+EXT0 field (SELECT_GMII_0) is defined in the vendor register header but is not
+used anywhere in the vendor code; every write to 0x1305 there is to
+SELECT_GMII_1 (EXT1, RGMII on port 7). So on this family the SerDes mode is
+selected by SDS_MISC alone, and the driver matches the vendor sequence by not
+writing EXT0. This is also consistent with the hardware tests, where the link
+came up on all tested boards.
 
-A veth target is different, the skb is received by the peer as is,
-still marked CHECKSUM_COMPLETE. The peer then validates the packet
-against the stale skb->csum:
-
-  v1: hw csum failure
-  csum(0x401e814 start=59412 offset=1025 ip_summed=2 complete_sw=0 valid=0 level=0)
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0xc1/0xf0
-   dump_stack+0x10/0x20
-   netdev_rx_csum_fault+0x6c/0x80
-   __skb_checksum_complete+0x285/0x2f0
-   udp_rcv+0x125b/0x2e80
-   ip_protocol_deliver_rcu+0x23b/0x4a0
-   ip_local_deliver_finish+0x369/0x5c0
-   ip_local_deliver+0x165/0x1d0
-   ip_rcv+0x284/0x320
-   __netif_receive_skb_one_core+0x16b/0x1c0
-   __netif_receive_skb+0x21/0x150
-   process_backlog+0x3ec/0x14d0
-   __napi_poll.constprop.0+0xa5/0x5e0
-   net_rx_action+0x4ed/0xeb0
-   handle_softirqs+0x251/0xa70
-   __do_softirq+0x10/0x18
-   do_softirq.part.0+0xab/0x100
-   </IRQ>
-
-The NIC driver is not at fault here, the value is broken by
-bpf_redirect_neigh().
-
-Keeping skb->csum correct is not really an option, the new L2 header
-is pushed deep inside neigh_output(). This is a forwarding path, so do
-what ip_forward() does and call skb_forward_csum(). skb->csum is not
-used after that, so drop the bpf_push_mac_rcsum() call as well.
-
-Fixes: b4ab31414970 ("bpf: Add redirect_neigh helper as redirect drop-in")
-Reported-by: Nathan Malo <nathan.malo@ovhcloud.com>
-Closes: https://lore.kernel.org/netdev/F6F168C5-A1C7-4029-90D3-CD402BC11E33@corp.ovh.com/
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/core/filter.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 7f90099ae99c..992dc5c6b594 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2469,13 +2469,13 @@ static int __bpf_redirect_neigh(struct sk_buff *skb, struct net_device *dev,
- 	if (unlikely(skb_network_offset(skb) < ETH_HLEN ||
- 		     !pskb_may_pull(skb, ETH_HLEN)))
- 		goto out;
--	bpf_push_mac_rcsum(skb);
- 	if (is_multicast_ether_addr(eth_hdr(skb)->h_dest))
- 		goto out;
+The "was not verified" wording in the 10/15 comment and in this cover letter
+predates this check and can be read as superseded by the above.
  
- 	skb_pull(skb, ETH_HLEN);
- 	skb_unset_mac_header(skb);
- 	skb_reset_network_header(skb);
-+	skb_forward_csum(skb);
- 
- 	if (skb->protocol == htons(ETH_P_IP))
- 		return __bpf_redirect_neigh_v4(skb, dev, nh);
--- 
-2.43.0
-
