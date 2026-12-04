@@ -1,108 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394420;
-	b=SnHJk2au8Sr5Q2r9An4HqTGm2N6h8J4ILoZvxSrASoheL6wdamEQ2uqozedzfnlS+vZP
-	 jh9ho2FJ7Ygf+93ZdwEQLZL0LaK85D+3GZVe4okjXDM/GBs2dVal1koyaZUZwoHXP7w6j
-	 pm6Bya/RSK/E4PLygMBB/LNvcc+2i+AkuwLBNrkVzqJ7zp4GdQ5j7hE2d6tLJkZtmqI3b
-	 O5iyuM1kiT1S0uNWl0fgaxKa+vm5W1ENgyrPBl1ib2o6yKiijVkYAEeVmztuSbp893Dxn
-	 dN5XshRHGC5h018Lmc6N54DbTWmeFOTpd0qpVSLy2TavQXXD5e2EMiIbSqcGAkp78TA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394420;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796394815;
+	b=ZBygAMcSRQJDczmgQe1tQFDATSjr8r4Y5fOQpsfCYFm+XwJXHslMkpNkkpdJ/Icluw6E
+	 te2QnfsOTcYk2TO+cfNwu4VwomMdL/ZNdDpnNertCfHMHOCXMnmuRKObc2vRMDxPVvp39
+	 IVgGrbNFSdnxq2ZLpB//EuRY5JPTB+8s/R2p/ne+T6ms1cdeBkBMpa4t+nIISQxLBsDjW
+	 E77faRkMZTs5TcaoA2Npt5BGtEkaHt/1lPy9mA2NYcgrFg7daz4K8kupkNgtgbb8d2kuQ
+	 Sh4IVuQPrm/JZlKpu9g9pYJr+1Zfvac0IDDu41RnD7BhklI5ig5VCtw+BVsCuTO8uPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
-	b=y3LPhNxndfwRluJWQWy+Jt35raKwzZurM1l2+BasqgY47LS0ftgqdkMW6a3LtjBlrJ8e
-	 DKu0vhvxbluLEo8VEwzAFYxhtH4JpV4ZgauOpyIeWAFZm7f5aYVwMjckd0d9k1RD9N2Kp
-	 vXbvLUInd6zfCdhzg/asO5SPgPXbYLKnKvedy1IS+xzEsjh+yktqwnV+RQI8xY1C4p0h6
-	 dDypcAxqBa1/zLgU5Hy87ZQArt5oHmvorKHunktDvXJ20rS5k/OUiMRjo5BAUTfCr4LJp
-	 o8YVQ1QHc8bVQa9/D4HdJsIY5K1TBuU+AL6E7irE70DT8Gf3Em81MgOj+vuh2spbxKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG3WuT2C;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jsfsd5FL;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rb1JZyvJ4kT2VxMsrD86hQIv7l33rtqQYGQxsr6jmHU=;
+	b=pvGOB/aXzNOD3QJWcKSDcJzSqvgOd7mNo+cxbP1RWxnXoOQv3ReQ7ZPdFQvpSMw54My0
+	 icQ3pVUaRsULzm0txG7YKy9G+SBXnthVDf1TFsj2ofwjxVYV6XXZq3DsPYsEHHmLp3wRb
+	 CFK9N8oWPy9pQJEhzY0CbehdZIGmCEqaHF6+5JWiA2jX2bLTe4w2oqMlu4WvXsC4eVbfF
+	 2Zfo1i+r7AdHWkQknBNaLMJXZEVbjRBtvOpKK8QlTIiFkQYRzIxIipTsimtrDVLuJh6L8
+	 5vQxhpHq2Au+q6GiQDTOmKrQwz3CxZKg504es5rUvOQcLbQpBFX8XKcnZG3w99m/nhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wy44QzZs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DFA606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DFA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C25606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:33:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C25606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG3WuT2C;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jsfsd5FL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796394418;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
-	b=bG3WuT2CkuD/tgmviH269RNDo2F81rhNKdW7wEyR1+jqX/Tlm6ZdE1G6asEpuf5eMWQ/4U
-	Jz6wdftEAEz/mqaFngDdq1+AL+c8bqgLN+Ko+7hDcIjvmuKhCTtj+ur3PmcGwIMBxGf3es
-	dOBOQ0LoEfPqOI0tzy04Gw/EBqhwrPY=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-67-uyqNScSkMQSheBxRihNtTw-1; Fri, 4 Dec 2026 14:26:56 +0000
-X-MC-Unique: uyqNScSkMQSheBxRihNtTw-1
-X-Mimecast-MFC-AGG-ID: uyqNScSkMQSheBxRihNtTw_1796394415
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so8968575e9.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 06:26:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wy44QzZs
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1388416a12.2
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 06:33:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796394813; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XYL9YpHm5rSku92Xg/wQSXZjwqyTChjbdJ6XajvsxHNhwEfbTnS8tNU2ldcj6plTZJ
+         WJ46CjrX0iBnJWx3nRUPswW1E1RhBgHA4nHd+0cVlJp2iI2d65pd5LI5W+nbOFsZzym/
+         xnPTQbpifQeX5vKCt7CHQ9R1QBSnllwRYZLr2NEfEYRrnyVuKrRCRXMhnM1YZ2c+aw6P
+         JqnIZ2laBTgtn/xNDYc/q8/vMX/vjZeePco3fliS2JKPjvQ7E7UIJsbO229VNvYv2zUs
+         V0btwmIJtck2pcR2l3nlYL9l0Phc+9DXakpy2YiLteTiOJ8lb8DHhHxpEh+EcMQT1gnl
+         XKdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rb1JZyvJ4kT2VxMsrD86hQIv7l33rtqQYGQxsr6jmHU=;
+        fh=wABbq7riHSVit0m+kbzm+pNPU/r6RK5h3wO67StNYnI=;
+        b=eC/O2CAZ4s1rbz6vv4jZ9TMvuPjoejR1HokpYeIzBWAUX4JAiTDI0WXqc0nClnFVIO
+         0Io6k0eSQ3pQYmQXXiEvacOkI/HxEpYkQ4aSat7vhULZQgP1jcmVWs+OAgIIg07lfveA
+         w6w90eUEoRnZNnkLW322g/7jAnzeabCR3n29bYIZBd+xL4Bg6FPlzuHRzDaC/t/eu15a
+         uANZ0jhTZR+BdyC54Jk8d0VEgb9ChYh9wcPKi0+ZnslBlK9WxzyjEzZCqMnsL8a4hb4k
+         2BCnm+R5FPtF4mPTUQwmLQppDtrJ7sPEwgfzB+I691UisbgU+zuMN8ZW2AyA0B0d7JIa
+         kJfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796394415; x=1796999215; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
-        b=jsfsd5FLzc1L4nnT8SyKYWd3z/uZGfiKjFq+MEidFQwamengKmccDmujFIkdnHnwID
-         eCTnIURKa11pSqelp9fUE+xi0jdVPwa35uYDsRi52wGvm6fQinKomHa6b40Wlmyp/CFI
-         Vn54Wy5yMCtKAUe0Rmg3ItAO9dGs/X41yTGvI/uMHkTdubKQ7vJ++ukr+PSYpFT7m9RN
-         WkavmpC/HKxRkJJBc2KHnlEe7h/8LYVdM0uhs6CKn66GTuY+xM0iaaGtfu0qso2fwOEI
-         WrNKNonSRRiHi8mVCk8n4wHnIKR4Iycu5rg5Iy3UdjyJkOvLLTQGBOjH11All65N5cdP
-         Z6pw==
+        d=gmail.com; s=20260707; t=1796394813; x=1796999613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rb1JZyvJ4kT2VxMsrD86hQIv7l33rtqQYGQxsr6jmHU=;
+        b=Wy44QzZsixVa0QkKHV3afMlKOSNKKPVA5ofrsl9XCjwqUFkFAh4qW4e+iB1q87hqEk
+         cbL2ggyklM8+RoPHdk5ygSnfOx+jgsHjci6RIxADaOjPd+e9H3PAYMNrvYhNTDLIJH74
+         2MSL5tlQeoQZpPbMn1JyBV1kPeHHIKlToAG30oZi0oKPYEuTsLmeYCp7P1q22MU9yFen
+         qpPExXVkgGqJlRoPvkC/jhSAT/DT+1vlYPh8r4hP+GbOAXp0LZwaJOQuOdk60J465G1F
+         QFuMwmWm6HiSC6+IhMMLZBHo/acEuv4XE+5NwyUay02zNH0EgoGXTgTlzK+NQhZRekVp
+         LWWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394415; x=1796999215;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
-        b=AkDz9G/M8v7j4W5YhCXmPzhqFlHHsKw8lA3tCtouB0Je/f80iYIgab9X8rQ1ecDHAA
-         iNOSsSwqMVU+Hc6DtnMDWC+hEyoPbgzqzSXvih8L29IKsbIZAeoRO9no6FTCclrZHXVb
-         xqiFfpLsrgLZFPH3JpujneNSDYDIdSRpjXTDMyg1oWDQi8OGmNKbAUU9VVwtEH1D5pPc
-         KlxMbTbXv2F++4GR1wLIEVqFZ3+/9KVbuH8G8sAkKg4iEQsKzZF4jaXIwQ6Uqs8JXUlA
-         UP6YGYhi6MK3rZnuQusDh0lAqQgm3WztwJuhaZ/dJK9HOGdbKtMmrQb7XZsjfn0IoWvT
-         Wtgw==
-X-Forwarded-Encrypted: i=1; AL+hErG4sV7L4nPQn7NlVAK3fgxFC4/syYUeaAmGqSZe+jwgocY7SDUaxBfD/rHoDnSaPpNGXp4dKBc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BQzSbIUsBHuOi/iiDHIR4YpssHr38ALUA5BAR8eD6/q+6RUIg
-	YP4Qt22JhgHJtN7KWsb/Fijwv3X0FBc0jXZX9IWUItNAYsk/O4qmdmy4fbmCWlwNpQZSCR9pXyS
-	CW/s2Ay553+WPcJniyRNh032MfF/niIPsgbRJz/cMrrU8+SDdIdEA2jkeVg==
-X-Gm-Gg: AZFdTZdFabJ1uMY/+55OoChJsJRhsOdy4qNzjnbVt1IzB3oQAU9ES/wB0H2xQUi51yp
-	LfHdBT50hyLjagI5JoqM0f+zM9KtyaUtrRwyshd6w1Rha5caXL5CtvXNiW6kJMwd0+tPjcygspo
-	OkqHwlpOvefOcyC5HxcCvTAnIXZF/AWeyH19uEVD5M4zc5b9SF2aET7XpPu982T/TY8R+QIFfBB
-	8luX73xnIsEvBnAJx7j4ZzVIVZ2PUJv9j2mBp9f4ylUXFWEtBh1FHnnKWoO+emaRNT80dooe+Ic
-	HWVMeI0n1agDTMmX4c/n8tEpu2vK9znI+VxCTzZLEgA2Hh/Bl0Bo9dfgzYVzkH3cxogJxWihTSH
-	swFhvduIxHXnInavT7Y8KqZKSfHjwNXvNvxkaV3DA6MNJ7fLkrgwa4C2XljWBRIdGTA0rrD2t0T
-	zTKAU6azVIcrjaFRwzbd2ouzod9NzPFJIWTym0/ftRzgo=
-X-Received: by 2002:a05:600c:8b5c:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bbeb8b9243mr43055335e9.23.1796394415196;
-        Fri, 04 Dec 2026 06:26:55 -0800 (PST)
-X-Received: by 2002:a05:600c:8b5c:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bbeb8b9243mr43054635e9.23.1796394414737;
-        Fri, 04 Dec 2026 06:26:54 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm257176265e9.11.2026.12.04.06.26.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 06:26:54 -0800 (PST)
-Message-ID: <d4163dbc-4bf4-4aa9-aac7-818d15e06c6a@redhat.com>
-Date: Fri, 4 Dec 2026 15:26:52 +0100
+        d=1e100.net; s=20260707; t=1796394813; x=1796999613;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rb1JZyvJ4kT2VxMsrD86hQIv7l33rtqQYGQxsr6jmHU=;
+        b=I2v/MI3b/d76TJu2gCPmwWux4I52C9jvVamjmkAywWIMT+csGHvbcAin0Emnd733rX
+         uwVu3G+t0K5aDp2IyCCnvsRdqoiKVJe9cZ68UytULb+U542Rpl9EoEIHl4tpklBLryXI
+         vFXEkiB+e0N4ZrpwnTTHq2hei1u6o4/C36yW6nL6oPpccKJbMrF8cYgp/P3a+I2ejiPA
+         i1vMuLzvxcFNLm8oKwcD7Uxrs0bSyALkkCUALV7wcT5aQUVcskSMGuTQqxWeSGfKUBBt
+         yi17POu0YuWM3tg8/V/0IuPWH+OoUKGx+iqfTqc1x/v9BFoy3BcxsN0IC0AWf2XbJuTl
+         OTkQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMZpsFTVRuSZgXSSygYcOKixV4AVfi5V76kb3bVgxdhScWv8kgB6fn/kslTB8lSFjZ6T6AWs0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KeM52COgrzsqGWcoDUD/yeJdOf7fW/f6/gx5/+Bi1TUS0cYsw
+	gHJEyjuqh2X8mBM1m0OAYzWTux0J6vyJapeKs1gqpRmI6vj6fw42ALP9Im00fLlyzrpsh0Xr3t5
+	GzFL3mCMcEstYHvqZehv+U6ZU0ey40Jw=
+X-Gm-Gg: AZFdTZdqC4FlUJrwJXkWap7gVIMqi//ehBrI73BGiFLTjrm90jHXi8eA65G4wMIrt0E
+	CiFA9blfo+sdvn1S6KA/QAg/v/bYG+b+63MUAvqY7ckWv5uOu2R4SFcWa194szr/VsESFEsBzTZ
+	2CKtQjkS+K2cevapYQ+r/JEeMsdEaVaQOvAheoZtsm1ZoGeua/FJUca4BsrxotvdTJczpufKYzh
+	2sbzwFPqU0wdBhJFP9t6Yytu5DtGn4Bkat4yLRe4BDJaUFLP+00snDgGqPXwQ1eJFtnyvP5QWfo
+	T4oafyJE4UVZZX35fjBMV7BrgAXTmVxKpp7/Ejk8pmnkLK25HUc8vPbDESBqr7NKWzQBcKJ/bPa
+	vhg05eujOt0TIHLEK2EUIfBHaipMBL4RGUeiSwb8=
+X-Received: by 2002:a05:6402:4506:b0:6bc:58bd:2e40 with SMTP id
+ 4fb4d7f45d1cf-6bcc1c156fcmr1340769a12.9.1796394812916; Fri, 04 Dec 2026
+ 06:33:32 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,64 +104,203 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/1] net: kcm: check sndbuf space while building a
- message
-To: Zihan Xi <zihanx@nebusec.ai>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, willemb@google.com,
- horms@kernel.org, brauner@kernel.org, runyu.xiao@seu.edu.cn,
- jiayuan.chen@shopee.com, leitao@debian.org, rjethwani@purestorage.com,
- tom@herbertland.com, vega@nebusec.ai
-References: <cover.1795676623.git.zihanx@nebusec.ai>
- <bba172167bf15db0cd19226541324db7bae1a86d.1795676623.git.zihanx@nebusec.ai>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <bba172167bf15db0cd19226541324db7bae1a86d.1795676623.git.zihanx@nebusec.ai>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261203063745.75353-2-juanagusnicco@gmail.com> <179636888470.3146.9085451232838721319@kernel.org>
+In-Reply-To: <179636888470.3146.9085451232838721319@kernel.org>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Date: Fri, 4 Dec 2026 09:33:21 -0500
+X-Gm-Features: Aa3M54pqBm0e1TcuOO1oJPbPFmpLCNyZFrKmdVEzGKJHHUBTTMWFPtBOBAkeTbA
+Message-ID: <CACQ4AcgrnT2w1XTLvuOf=fs=Aah=VaSeq9EvgxMKJiCcm7obig@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] macvlan: drop the conntrack entry of source-mode
+ clones to fix a double free
+To: netdev-bot+sashiko@kernel.org
+Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	netdev@vger.kernel.org, kyuwon.cho@skku.edu, cratiu@nvidia.com, 
+	haseebulhaq55@gmail.com, paulb@mellanox.com, marcelo.leitner@gmail.com, 
+	yossiku@mellanox.com, jiri@resnulli.us
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/26/26 09:25, Zihan Xi wrote:
-> @@ -771,11 +786,24 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->   		goto out_error;
->   
->   	if (kcm->seq_skb) {
-> +		unsigned int queued;
-> +		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
-> +
->   		/* Previously opened message */
->   		head = kcm->seq_skb;
->   		skb = kcm_tx_msg(head)->last_skb;
-> +		queued = kcm_skb_frags_len(head);
-> +		if (queued > sndbuf || msg_data_left(msg) > sndbuf - queued) {
-> +			err = -EMSGSIZE;
-> +			goto out_error;
-> +		}
->   		goto start;
->   	}
-> +	/* A message larger than sndbuf can never be completed. */
-> +	if (msg_data_left(msg) > sk->sk_sndbuf) {
-> +		err = -EMSGSIZE;
-> +		goto out_error;
-> +	}
+> - [High] The fix is incomplete.
 
-Inconsistent usage of sk->sk_sndbuf. Please always READ_ONCE() it.
+As the cover letter says, there is a patch for that bug pending review.
 
-If you let kcm_skb_frags_len() handle NULL skb, you can consolidate
-the 2 checks in a single one before the `if (kcm->seq_skb)` statement.
+> - [Low] macvlan: Fixes tag cites act_ct instead of macvlan source-mode
+>  commit
 
-> @@ -964,6 +997,12 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->   		if (head != kcm->seq_skb)
->   			kfree_skb(head);
->   	} else {
-> +		if (head) {
-> +			int queued = kcm_skb_frags_len(head);
-> +
-> +			sk_wmem_queued_add(sk, -queued);
-> +			sk_mem_uncharge(sk, queued);
+I will take a look into this and respin with a changed tag if the route is =
+real.
 
-This last chunk looks unrelated. Should go in separate patch.
-
-Also note all of this is net-next material, as broken from
-day-1 and it changes the kernel behavior.
-
-/P
+On Fri, Dec 4, 2026 at 2:21=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The fix is incomplete.
+> - [Low] macvlan: Fixes tag cites act_ct instead of macvlan source-mode
+>   commit
+>
+> --
+>
+> macvlan: drop the conntrack entry of source-mode clones to fix a double f=
+ree
+>
+> This patch calls nf_reset_ct() on the clone that
+> macvlan_forward_source_one() creates. The clone handed to a source-mode
+> macvlan device then no longer shares the original skb's unconfirmed
+> conntrack entry. Without this, the original and the clone can both run
+> nf_ct_ext_add() on the same entry from different CPUs and double free
+> ct->ext.
+>
+> > diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+> > index 4f8416bb5169b..7fb584621fa06 100644
+> > --- a/drivers/net/macvlan.c
+> > +++ b/drivers/net/macvlan.c
+> > @@ -422,6 +422,7 @@ static void macvlan_forward_source_one(struct sk_bu=
+ff *skb,
+> >               return;
+> >
+> >       len =3D nskb->len + ETH_HLEN;
+> > +     nf_reset_ct(nskb);
+> >       nskb->dev =3D dev;
+> >
+> >       if (ether_addr_equal_64bits(eth_hdr(skb)->h_dest, dev->dev_addr))
+>
+> [Severity: Low]
+> Is b57dc7c13ea9 the right commit for the Fixes tag?
+>
+> That commit introduced net/sched/act_ct.c and did not touch
+> drivers/net/macvlan.c. The clone that this patch resets is created in
+> macvlan_forward_source_one(). That function came in with 79cf79abce71
+> ("macvlan: add source mode"), and it has never dropped the clone's
+> _nfct.
+>
+> The bridge path below does not depend on act_ct at all. Take a
+> source-mode macvlan stacked on a bridge with br_netfilter enabled.
+> Conntrack is attached at the bridge's prerouting hook. For a unicast
+> PACKET_HOST frame, br_nf_local_in() then returns early:
+>
+> net/bridge/br_netfilter_hooks.c:br_nf_local_in() {
+>         ...
+>         if (!nfct || skb->pkt_type =3D=3D PACKET_HOST)
+>                 return NF_ACCEPT;
+>         ...
+> }
+>
+> br_netif_receive_skb() then hands the skb to netif_receive_skb() on
+> the bridge device. The unconfirmed _nfct is still attached, and the
+> bridge device's rx_handler is macvlan_handle_frame(). From there,
+> macvlan_forward_source_one() clones it just as in the act_ct case.
+> The original and the clone then share the same unconfirmed nf_conn,
+> with no tc involved.
+>
+> Stable tooling uses the Fixes tag to decide which trees get the
+> backport. Pointing it at act_ct suggests the problem only exists
+> once act_ct is present, and that does not seem to be the case.
+> Should this be Fixes: 79cf79abce71 ("macvlan: add source mode")
+> instead?
+>
+> [Severity: High]
+> Can the broadcast/multicast RX path in this driver still hit the same
+> double free?
+>
+> In macvlan_handle_frame(), a broadcast or multicast frame is cloned, and
+> then the original keeps going up the lower device:
+>
+> drivers/net/macvlan.c:macvlan_handle_frame() {
+>     ...
+>         hash =3D mc_hash(NULL, eth->h_dest);
+>         if (test_bit(hash, port->bc_filter))
+>                 macvlan_broadcast_enqueue(port, src, skb);
+>         else if (test_bit(hash, port->mc_filter))
+>                 macvlan_multicast_rx(port, src, skb);
+>
+>         return RX_HANDLER_PASS;
+>     ...
+> }
+>
+> The broadcast address is always set in port->bc_filter (see
+> macvlan_compute_filter()). macvlan_broadcast_enqueue() uses skb_clone(),
+> and skb_clone() keeps _nfct.
+>
+> macvlan_process_broadcast() then handles the clone on the unbound
+> system_dfl_wq. That worker can run on another CPU even without RPS.
+>
+> macvlan_process_broadcast()->macvlan_multicast_rx()->macvlan_broadcast()
+> then clones once for each matching vlan:
+>
+> drivers/net/macvlan.c:macvlan_broadcast() {
+>     ...
+>                 nskb =3D skb_clone(skb, GFP_ATOMIC);
+>                 if (likely(nskb))
+>                         err =3D macvlan_broadcast_one(nskb, vlan, eth,
+>                                         mode =3D=3D MACVLAN_MODE_BRIDGE) =
+?:
+>                               netif_rx(nskb);
+>     ...
+> }
+>
+> On RX, mode is a mask such as MACVLAN_MODE_VEPA | MACVLAN_MODE_BRIDGE.
+> That makes local false, so macvlan_broadcast_one() never calls
+> __dev_forward_skb():
+>
+> drivers/net/macvlan.c:macvlan_broadcast_one() {
+>         ...
+>         if (local)
+>                 return __dev_forward_skb(dev, skb);
+>
+>         skb->dev =3D dev;
+>         ...
+> }
+>
+> Each clone therefore reaches netif_rx() still pointing at the shared
+> unconfirmed nf_conn.
+>
+> In prerouting, the original on the lower device and the clones on the
+> macvlan devices can then call nf_ct_ext_add() on the same ct at the same
+> time. One way in is nft "ct expectation" -> nf_ct_helper_ext_add(), which
+> only requires !nf_ct_is_confirmed(ct). Both paths end up here:
+>
+> net/netfilter/nf_conntrack_extend.c:nf_ct_ext_add() {
+>     ...
+>         new =3D krealloc(ct->ext, alloc, gfp);
+>     ...
+> }
+>
+> No lock is held there. This is the double free the commit message
+> describes, reached with broadcast traffic instead of source mode.
+>
+> The commit message names __dev_forward_skb() as the model for this fix.
+> However, only the local (TX bridge) branch of macvlan_broadcast_one() use=
+s
+> it.
+>
+> The later patch in this series, "macsec: drop the conntrack entry of
+> delivered clones to fix a double free", only touches drivers/net/macsec.c=
+.
+> The macvlan broadcast path is therefore still unfixed at the end of the
+> series.
+>
+> Could nf_reset_ct() also be called at one of these points?
+>
+>   - on the clone in macvlan_broadcast_enqueue()
+>   - on each clone in macvlan_broadcast()
+>   - in macvlan_broadcast_one() when !local
+>
+> These clones also carry a conntrack entry owned by the lower device's
+> netns into macvlan devices that may be in another netns.
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261203063745.75353-1-juanagusnicco%40gmail.com
