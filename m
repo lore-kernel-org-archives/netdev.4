@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345973;
-	b=f9PKKIczklw1ctd+86dAa3OEJjPEH044nh10WoQdpoZ4a49rcvi+4o8NQLUrgbRwCGtu
-	 JK7T2sYDnPPBP+VQu/uIT1iW73sQ5TKR0t2KaT0kHlOrGG73yL8FAgPEvoIjPGMYcD0BD
-	 2o4vYjx1NxJAVvNYfIBw/mFq5+WlkHTXd+t5XfmJG09on454iVHBdiBNXo/8DXeg9CC+B
-	 i4ALQWlhjOMsO+KB1NOPTLULw/mG3Ms7OkbXUGN5ARt0YFQzG5KmUTHdS3lEYMsUbNszh
-	 gMn7nTGju/obXv5tHs4ssdT2JC/DPW7GeCA1JrFIrRLQSCl0pp+3lL91R3S5zTLaUzQ==
+	t=1796346471;
+	b=cl2dOvPxvnofp2OCby5Ukg/KXhUHuj8KXlKH8bK5ljF3hkijpv3H/F1T6St7uh9dq2VI
+	 b5lidKpVxPQz7XrNfPyoerm7oDdBKqkfSNH2HVfdjTBsaHYKvHy9p3wHR2W8AtaU3oTwp
+	 Fl9S6KqaQPzKj9D5l0+XcHpjdlsE87eTVQr2Cb5qLfIyGwA7ObgBXr1oCkyPtxgq7amPC
+	 ROCegJdXxtAp4IyUTMZNVjgWxBQGDmIgvNzZiJOXkv3vNzNlGwY87352sadsmQvhFysGW
+	 q7fiG/TbtvXvj9pRn/Kd8HA06wlsF8sR2H0AMHtbDy7H3uOs5X6E81vM8/yt8oya5qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345973;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
-	b=eKoSC0Anx+/BwZ8Yn8lajx9s56HqyrBL6GjLT0mjqx5WUABJrW1IDDolzszow/SRNUhM
-	 mHwG9G9pxgpTu8/vbnlY4IfbLKR6wM8z1Hh5PSzE9x9Gas5w+27ulPHGS7FTFxIbe95BV
-	 wPvAQMAYf5KQt5d13VT8RZriPvv+lvL2uMpmS8tSJkK114x1HQPKlSrPZiVhtsgwx8ijM
-	 RLo3uNbqEnxvL73SP3w+0AWQJMz6l/E8I1lXD1cjEZy7amcxhC2dFgrqDKjA5TpwfH26i
-	 dh1sjgXZn9c5ZCWDUL2maB/62AmvVQJ9IARsyjFIzn+IPKs3UrRJGR8SzX7fdUngM7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346471;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8gDUVXNxmlWHxVNnXU/8h9F0yEF6SN30malsI+RXuQI=;
+	b=ynspzYsu4LgPETjk/SWGxVKLmvtXsxoLpb60bY1wgtxPxRR+AQJtn8CQmwuxkT0zdvaO
+	 JZpJIE+TljY9erxxq2WgbZFhtFgPT+0nD3OwZQUnAY4y+/wYqkClnXzbi2GzD3/hJARA7
+	 KLUBG64dTXZKkTbW8X6Z3KEU7KfkodyDnPilY95muybcyLkamU4qYHR7JdSrAdELfbFJd
+	 DTqtBApStDUh/W1a5LF1l2bxYGiXbGu/Kur822t3yTRDLeH6nyquhK38V3fl7uzxlLD2X
+	 aIwaCKTPrHlCM+nv3N90pxkLBWQcVp7ANdCoz+WV480abJliXfVs3vQUtTIrGoBuDHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keOiXjxI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55521606A322;
-	Fri,  4 Dec 2026 00:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B21E606A332
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000CE;
-	Fri,  4 Dec 2026 00:59:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keOiXjxI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3A11F0092C;
+	Fri,  4 Dec 2026 01:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796345972;
-	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
+	s=k20260515; t=1796346470;
+	bh=8gDUVXNxmlWHxVNnXU/8h9F0yEF6SN30malsI+RXuQI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TBpGXQh0CZ+wocqPHC2qBrMZiDn5XZzws22eJZwlKf188zivOmnSI1eKzpt8P+7zc
-	 y9kaKtG3rofRGi+Z+jVTwoIQEMwiGzfU2keCqDE9kiq0hv+dPFPFfivJ3mvEKmfbBE
-	 yMwSnRCSSYf+3BDZaTCyBqSKkzFJCW79aJRJTtVZCanJyC5Wz+wuTR3NflbFq5KRIs
-	 tUJMoV4b1Pek1sq3qJhCYVi090CauR0pecnrCMXxjtroJCA77WBCzWXLCXkNnOjWaW
-	 NDTfZScEz7PDwjrmdL8x2bcom7TPwS0yMN1FBvh1i9I+M3EZKEUzyovoC5EVhlxKor
-	 956mzt2SCAiqg==
-Message-ID: <5acbd3b6c34460f180cd793d0d27d64f330a55a4.camel@kernel.org>
-Subject: Re: [PATCH net v3] net/rds: tcp: bound the memory held for an
- incoming message
-From: Allison Henderson <achender@kernel.org>
-To: weidongw@illinois.edu, Andy Grover <andy.grover@oracle.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
- rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org,  Zijie Zhao <zijie4@illinois.edu>
-Date: Thu, 03 Dec 2026 17:59:31 -0700
-In-Reply-To: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
-References: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	b=keOiXjxIsW0Z5w0Kz/yB49flAjd5l6GFOK3REFKJ2Jn/tZNg8XQtLQtfbYWs+i6qZ
+	 bRyYQnsGtQEjLpcyCARrMicvOTRv5De+vHaP+qMVAdGVei7qvryUDVRQc6sN+yFGF8
+	 PULiRdeNErEVZ3liLx9O/7mUDOMj/MABk7GcR5CRsEX3AVrng+NkrFrmese/e/kbA7
+	 KeweMPwRjjNAT1gGfBJ3j+nmCPvfVf2tWqRhMdLI5C7O9dgVXaIXjiZFlkd3VNOgSm
+	 7BYQ7B0D4PC2b35RMubx7w0ijHGwfFzzKh2k4t3M3W8fsOCEU8AoMEC7Sn9wBAzvNK
+	 39bJrbrE91aIA==
+Subject: Re: [PATCH net-next 1/4] igc: Support ACPI-based MAC passthrough
+From: netdev-bot+sashiko@kernel.org
+To: anthony.l.nguyen@intel.com
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
+ netdev@vger.kernel.org, paweldembicki@gmail.com, dima.ruinskiy@intel.com,
+ pavankumaryalagada@gmail.com, sx.rinitha@intel.com
+Date: Fri, 04 Dec 2026 01:07:49 +0000
+Message-ID: <179634646953.3146.945938889144604548@kernel.org>
+In-Reply-To: <20261203005042.348952-2-anthony.l.nguyen@intel.com>
+References: <20261203005042.348952-2-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,183 +64,168 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-01 at 23:23 -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
->=20
-> rds_tcp_data_recv() queues pskb_extract() clones on the incoming
-> message until h_len bytes, taken from the peer's header, have arrived.
-> The clones are not charged to the socket, so a peer can make the
-> receiver hold up to 4 GiB by announcing a large h_len, or over 1 GiB
-> for a 1 MiB message sent one byte per segment, as each clone keeps the
-> truesize of the skb it was cut from.
->=20
-> Drop the connection when h_len exceeds RDS_MAX_MSG_SIZE, the limit
-> rds_sendmsg() enforces since v4.11, and discard the rest of the stream
-> until shutdown. Copy, rather than clone, pieces smaller than a quarter
-> of their skb's truesize, appending to a linear skb until it is full, so
-> that a message holds at most about four times its size.
->=20
-> Found by an AI code review agent and reproduced under QEMU. The fix and
-> changelog were drafted with AI assistance (Claude), then reviewed and
-> tested by the submitter.
->=20
-> Fixes: 70041088e3b9 ("RDS: Add TCP transport to RDS")
-> Cc: stable@vger.kernel.org
-> Cc: Zijie Zhao <zijie4@illinois.edu>
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I think this version looks good.  Thanks Weidong!
-Reviewed-by: Allison Henderson <achender@kernel.org>
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-> ---
-> Tested under QEMU with KASAN: a 1 MiB message sent one byte per segment
-> held 1239 MiB with v2; with v3 it is delivered intact at normal memory
-> use. The RDS selftests (-T tcp) pass. The reproducer can be shared on
-> request (AI-found issue).
->=20
-> Changes in v3:
-> - Also copy small pieces instead of cloning them (reported by Sashiko).
->   A truesize limit that drops the connection would also drop valid
->   messages, e.g. with a small MSS or 64 KiB pages. New subject.
-> - Link to v2: https://patch.msgid.link/20261125-h047-send-v2-1-b29031cf6b=
-93@illinois.edu
->=20
-> Changes in v2:
-> - Drop the connection once, then discard the rest of the stream, so
->   that the shutdown is not held up (reported by Sashiko). Allison's
->   Reviewed-by is not carried over.
-> - Link to v1: https://patch.msgid.link/20261111-h047-send-v1-1-2727a38dbf=
-cd@illinois.edu
-> ---
->  net/rds/tcp.h      |  1 +
->  net/rds/tcp_recv.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++++=
-+-----
->  2 files changed, 61 insertions(+), 6 deletions(-)
->=20
-> diff --git a/net/rds/tcp.h b/net/rds/tcp.h
-> index 39c86347188c..2bdff97c815b 100644
-> --- a/net/rds/tcp.h
-> +++ b/net/rds/tcp.h
-> @@ -22,6 +22,7 @@ struct rds_tcp_net {
->  struct rds_tcp_incoming {
->  	struct rds_incoming	ti_inc;
->  	struct sk_buff_head	ti_skb_list;
-> +	bool			ti_tail_copy;	/* last skb is a copy, can be appended to */
->  };
-> =20
->  struct rds_tcp_connection {
-> diff --git a/net/rds/tcp_recv.c b/net/rds/tcp_recv.c
-> index ffe843ca219c..372218e5ab76 100644
-> --- a/net/rds/tcp_recv.c
-> +++ b/net/rds/tcp_recv.c
-> @@ -147,6 +147,15 @@ static void rds_tcp_cong_recv(struct rds_connection =
-*conn,
->  	rds_cong_map_updated(map, ~(u64) 0);
->  }
-> =20
-> +/*
-> + * A clone made by pskb_extract() keeps the truesize of the skb it is cu=
-t
-> + * from, however few bytes it holds, and none of it is charged to a sock=
-et.
-> + * Pieces smaller than a quarter of that are copied instead, and once a
-> + * copy has started, data is appended to it until it is full. A message
-> + * then holds at most about four times its size.
-> + */
-> +#define RDS_TCP_MAX_CLONE_RATIO	4
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] igc_probe() (drivers/net/ethernet/intel/igc/igc_main.c, ~line
+  7333) replaces the NVM MAC with the ACPI system MAC for every…
+- [Low] The new comment in igc_probe() says the ACPI lookup is for
+  'devices behind a Thunderbolt/USB4 dock'.
+- [Low] The patch adds ether_addr_copy(netdev->perm_addr,
+  hw->mac.perm_addr) in igc_probe()…
+
+--
+
+igc: Support ACPI-based MAC passthrough
+
+With this patch, igc_probe() looks for a system MAC address in the ACPI
+\_SB.AMAC or \MACA objects when the I225/I226 controller is
+Thunderbolt-attached. If it finds a valid "_AUXMAC_#...#" MAC, that MAC
+replaces the NVM MAC and the netdev is marked NET_ADDR_STOLEN.
+
+> diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+> index 1fb5f3cbe93c5..1c7fb61f10411 100644
+> --- a/drivers/net/ethernet/intel/igc/igc_main.c
+> +++ b/drivers/net/ethernet/intel/igc/igc_main.c
+
+[ ... ]
+
+> @@ -7272,6 +7326,22 @@ static int igc_probe(struct pci_dev *pdev,
+>  		/* copy the MAC address out of the NVM */
+>  		if (hw->mac.ops.read_mac_addr(hw))
+>  			dev_err(&pdev->dev, "NVM Read Error\n");
 > +
->  struct rds_tcp_desc_arg {
->  	struct rds_conn_path *conn_path;
->  	gfp_t gfp;
-> @@ -189,6 +198,7 @@ static int rds_tcp_data_recv(read_descriptor_t *desc,=
- struct sk_buff *skb,
->  			 * we've already serialized at a higher level.
->  			 */
->  			skb_queue_head_init(&tinc->ti_skb_list);
-> +			tinc->ti_tail_copy =3D false;
->  		}
-> =20
->  		if (left && tc->t_tinc_hdr_rem) {
-> @@ -210,20 +220,64 @@ static int rds_tcp_data_recv(read_descriptor_t *des=
-c, struct sk_buff *skb,
->  					be32_to_cpu(tinc->ti_inc.i_hdr.h_len);
->  				tinc->ti_inc.i_rx_lat_trace[RDS_MSG_RX_START] =3D
->  					local_clock();
-> +				/*
-> +				 * The payload is queued on tinc until the
-> +				 * whole message has arrived, so a peer must
-> +				 * not announce more than a sender is allowed
-> +				 * to send.
-> +				 */
-> +				if (tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE)
-> +					rds_conn_path_drop(cp, false);
->  			}
->  		}
-> =20
-> +		/*
-> +		 * After an oversized header the connection is being dropped:
-> +		 * consume and discard the rest of the stream until it is shut
-> +		 * down, so that the receive queue drains and the shutdown is
-> +		 * not held up.
+> +		/* For devices behind a Thunderbolt/USB4 dock, look for a
+> +		 * system-provided MAC in the ACPI table
 > +		 */
-> +		if (!tc->t_tinc_hdr_rem &&
-> +		    tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE) {
-> +			left =3D 0;
-> +			break;
-> +		}
-> +
->  		if (left && tc->t_tinc_data_rem) {
->  			to_copy =3D min(tc->t_tinc_data_rem, left);
-> =20
-> -			clone =3D pskb_extract(skb, offset, to_copy, arg->gfp);
-> -			if (!clone) {
-> -				desc->error =3D -ENOMEM;
-> -				goto out;
-> +			/* unreadable (devmem) frags can only be cloned */
-> +			clone =3D skb_peek_tail(&tinc->ti_skb_list);
-> +			if (skb_frags_readable(skb) &&
-> +			    ((tinc->ti_tail_copy && skb_tailroom(clone)) ||
-> +			     skb->truesize > RDS_TCP_MAX_CLONE_RATIO * to_copy)) {
-> +				if (!tinc->ti_tail_copy || !skb_tailroom(clone)) {
-> +					clone =3D alloc_skb(min_t(size_t,
-> +								tc->t_tinc_data_rem,
-> +								SKB_MAX_ORDER(0, 0)),
-> +							  arg->gfp);
-> +					if (!clone) {
-> +						desc->error =3D -ENOMEM;
-> +						goto out;
-> +					}
-> +					skb_queue_tail(&tinc->ti_skb_list, clone);
-> +					tinc->ti_tail_copy =3D true;
-> +				}
-> +				to_copy =3D min_t(size_t, to_copy,
-> +						skb_tailroom(clone));
-> +				skb_copy_bits(skb, offset,
-> +					      skb_put(clone, to_copy), to_copy);
-> +			} else {
-> +				clone =3D pskb_extract(skb, offset, to_copy,
-> +						     arg->gfp);
-> +				if (!clone) {
-> +					desc->error =3D -ENOMEM;
-> +					goto out;
-> +				}
-> +				skb_queue_tail(&tinc->ti_skb_list, clone);
-> +				tinc->ti_tail_copy =3D false;
->  			}
-> =20
-> -			skb_queue_tail(&tinc->ti_skb_list, clone);
-> -
->  			rdsdebug("skb %p data %p len %d off %u to_copy %zu -> "
->  				 "clone %p data %p len %d\n",
->  				 skb, skb->data, skb->len, offset, to_copy,
->=20
-> ---
-> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-> change-id: 20261110-h047-send-52025d442823
->=20
-> Best regards,
-> -- =20
-> Weidong Wang <weidongw@illinois.edu>
->=20
->=20
 
+[Severity: Low]
+Does this check really cover USB4 docks, as the comment says?
+
+pci_is_thunderbolt_attached() only checks pdev->is_thunderbolt on the
+device and its upstream bridges:
+
+include/linux/pci.h:pci_is_thunderbolt_attached() {
+	if (pdev->is_thunderbolt)
+		return true;
+
+	while ((parent = pci_upstream_bridge(parent)))
+		if (parent->is_thunderbolt)
+			return true;
+	...
+}
+
+set_pcie_thunderbolt() in drivers/pci/probe.c only sets that flag when the
+Intel TBT VSEC is present:
+
+	vsec = pci_find_vsec_capability(dev, PCI_VENDOR_ID_INTEL, PCI_VSEC_ID_INTEL_TBT);
+
+Take an I225/I226 tunneled through a non-Intel USB4 host and dock. It
+would fail this check, so igc_get_acpi_mac_passthru() is never called.
+The NVM MAC is then used and nothing is logged.
+
+The commit message has the same gap:
+
+    Limit the lookup only to controllers that are Thunderbolt-attached, as
+    these are the only docking stations that can pass through an I225/I226
+    controller to the host.
+
+For comparison, amdgpu_device_detect_runtime_pm_mode() pairs
+pci_is_thunderbolt_attached() with dev_is_removable() to catch these
+devices.
+
+Should the comment and commit message say Thunderbolt only, or should the
+check be extended?
+
+> +		if (pci_is_thunderbolt_attached(pdev) &&
+> +		    igc_get_acpi_mac_passthru(hw->mac.addr)) {
+
+[Severity: Medium]
+Can more than one interface end up with the same MAC address here?
+
+igc_get_acpi_mac_passthru() evaluates a global ACPI object with a NULL
+handle:
+
+	status = acpi_evaluate_object(NULL, (char *)sources[i].name,
+				      NULL, &buffer);
+
+So every caller gets the same 6 bytes.
+
+Nothing in igc_probe() ties the NIC to a specific dock. Nothing records
+that the MAC has already been claimed, and there is no way to opt out.
+
+Every probe that passes pci_is_thunderbolt_attached() gets the same
+dev_addr. igc_reset()->igc_init_rx_addrs()->rar_set() then programs that
+address into RAR[0] on each device.
+
+Some setups where this would happen:
+
+  - both ports of a dual-port I225/I226 card in a Thunderbolt PCIe enclosure
+  - a generic Thunderbolt-attached I225/I226 adapter that is not an OEM dock
+  - daisy-chained docks that each contain an I225/I226
+  - an igc dock NIC next to an r8152 dock that also does passthrough
+
+If those interfaces share an L2 segment, ARP/ND entries would flap between
+them. A device that is not a dock could also take on the corporate system
+identity.
+
+The commit message calls single attachment an "expectation":
+
+    The expectation is that only one docking station is attached at a
+    time, or that only a single network controller is plugged in at a
+    time.
+
+The code does not enforce this.
+
+r8152, the existing in-tree user of these ACPI objects, checks the device
+first:
+
+  - It uses \MACA only for whitelisted Lenovo dock VID/PIDs, in
+    rtl8152_supports_lenovo_macpassthru().
+  - In vendor_mac_passthru_addr_read(), it uses \_SB.AMAC only after
+    checking the RTL8153-AD eFuse passthrough bit or the RTL8153-BND/BD
+    variants.
+
+Does this need some check that the device is a qualified dock NIC, or a
+guard against handing the same MAC out twice?
+
+> +			/* Set the permanent MAC address. Leave blank if invalid
+> +			 * to reflect there is something wrong with the NVM MAC.
+> +			 */
+> +			if (is_valid_ether_addr(hw->mac.perm_addr))
+> +				ether_addr_copy(netdev->perm_addr, hw->mac.perm_addr);
+
+[Severity: Low]
+Is this call within ether_addr_copy()'s alignment rule?
+
+The kernel-doc for ether_addr_copy() says "dst & src must both be aligned
+to u16".
+
+In struct net_device, perm_addr follows unsigned int operstate and three
+unsigned char fields (link_mode, if_port, dma). That puts perm_addr at an
+odd offset.
+
+Without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, ether_addr_copy() does
+three u16 stores through a cast pointer. On strict-alignment CPUs those
+stores would hit an odd address. Examples are RISC-V without
+RISCV_EFFICIENT_UNALIGNED_ACCESS and LoongArch with ARCH_STRICT_ALIGN.
+
+The same patch marks the local buf in igc_get_acpi_mac_passthru() as
+__aligned(2) to follow this rule.
+
+Would memcpy(netdev->perm_addr, hw->mac.perm_addr, ETH_ALEN) be safer here?
+
+> +			netdev->addr_assign_type = NET_ADDR_STOLEN;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203005042.348952-1-anthony.l.nguyen%40intel.com
