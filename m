@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352013;
-	b=nM9/PqU6YitCaJwX49PyiciRFyb8o/yKIHedQQ70j1nTib6vZxo8HPmD+ZsPWcHDR7Jw
-	 XIZkCbhX8F9exTrBMKXCs3jkJXJXsNHtQibWu2stz/eoVvqYxozAho7lN5uAQqZ+vYzC+
-	 R/529MpXWWCDE8yilCzgb7TmqbFCVM8T2LzXiLKGIqjvxAkyO+mLye0O+Yzu66DvxOvX9
-	 M6obhiire0m4n4wFyJcJxmz84S/9eNJ1l5M154nh6H9CWnR5+hg5GJjBRqRn7YTHCn1yy
-	 1DpnZgSJedB7FeOrocueoBh9mg/ZDLBMHpB8upqWPOm0LwLHG8+KH4V2eg4UMY0ON1Q==
+	t=1796352015;
+	b=Ve6+LR3c+IYCebP4OiRP8DHfqRhNsMAGobqi5Uz+ofq8YLSKT6HFvtonATWqBu4cpSQ4
+	 5WKZ6KhJ9JARWylIFby8mnO6l+RyTEW6GT6fNEASrO3Nc8xSdv077h5hJRL21BZ8mUa+L
+	 UCb636NjMdoK6VdCH8trPC/ri0pxuITf7isnlYPOAXnRioIlAod9y3gXkU2cFfGn2xwUW
+	 fD9vpeQ9+0+FayJAZRltpqGY7a6QFsyjjN9XX58hxEEsJUJ1o2Q8d3Kq3sjwJz4RohC0y
+	 9Wlo9Q18ZfnsDXg1f4wMdM+6kHlabNIkYvulbdeUf9ZBrfh3gV7+vxxPLOOlMoj3lTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=bcPu7UI9bkhMozEV+VFi04/nBWj+RISw/krv/+CKV+o=;
-	b=tiKPzIl5VuzA959ppxXOAnApJZIqhtvzwIKj0B9xvXkPp6aaxJIgZQp/PMFlGrwKGjX2
-	 kItkpdV69MCYRdQP75sLgzGgZczp4J9zWQ3i9GlCkaxexmzAMNDlI8XOpTkEcYI7Fo10W
-	 SLUQve/Hw92d3yGnhFtZS4xXeh+eFJYeixSC09Y9e1LRuG7UqcNf778izTtR9g7lAY6c1
-	 roif/Hk4pFrBUx45MBvRP3MS1LPppf7YAW2kFu5boZG0yW8e6EMDp2AlPTZBQrPeUtAbA
-	 P9GrwDiNZWeEGRKW0IRVElA0JDNC4fEyijQRDRaE+DEXOYDReq66DNqAsdvvwZmsrKQ==
+	bh=mvHxDJmksnoGIpfDm1EhRiCcG62MBz9JFxomnlqzSAo=;
+	b=wIfTfJmdEVXnjidCKOtMCr3RKbFKNDY9P6rA19zxs+W6gVfxzERKH923F5rHn4Xc89nW
+	 2wmwDw40MUKKdSkM4df4Z2KhxcbGFi0Jr2eiB+s9KDEwlpt4Z4NEn77Vs7SIzkX2hoFF6
+	 iNQHXWK3CMP8TG/eeOQJMBmAUOkZud4Eds7hpAzCAx3ghAVL4cSy+bMqzLVU7VfXU9C8E
+	 vo3wvOuAsXtZ62B2EeSXVab0VNHoXzT4ukw3XGjv4DKy1Ns9RTQqWUXufWjXtpwGcQpWy
+	 ynAK03Pdiorg15nTTVaG0c4vdbVKl5+NbXVz2+CZk2tJiyNznxo33pTwHx5YOA0KFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8ZJT91i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx1+aBmR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945EA606A333
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6762606A685;
+	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8ZJT91i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A38A1F000CE;
-	Fri,  4 Dec 2026 02:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cx1+aBmR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB6B1F000C2;
+	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352013;
-	bh=bcPu7UI9bkhMozEV+VFi04/nBWj+RISw/krv/+CKV+o=;
+	s=k20260515; t=1796352015;
+	bh=mvHxDJmksnoGIpfDm1EhRiCcG62MBz9JFxomnlqzSAo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=T8ZJT91iZQAcTvVJbd+kZZQUc5m0rg+fVu9i/sEOQefQkhDiBozA/9BKWyGlpfZxh
-	 zUV+GlQxgN9Ob1b6nKsTMmcKp9FJBttnEuOYLeq4x+rbRjc2rFge4L2zh63I0NABtR
-	 DaqWe3wk60BLbTSRt1iDj5jS8exunBofuKck3tt5mIfNJOuPOr57q9WTTihRPJy0b5
-	 k9dxRevUJn64UjWqWCRKye0Pd56A88FUgObUQSRppIBQTX0hdTv6Dg8D9wNCvpY7Z0
-	 hNnonFumVBevgY4JDf6cKrgWRg8W+qv0FjwIYFQ5O5Geki3tMufJQM/pFKcrL2ksTC
-	 99ppxpFuxbtPQ==
+	b=cx1+aBmR+CyeE6b9YNwW+a9silAzW/ZhW6/dGv/GFrcLeuRSUV0u2Ubx1xme0KR0W
+	 9sl323OQSA/tqFVjeSdauHwOfuQ6Fde5/g08EPUzK5Forr8iSt86FZFgPJLkZslvl5
+	 3KXUvo1CJzDR9m/yu2l4rI8pzKLWen15wp4nw+511RYCR3JuLdY7HTOwAnb3U2BEmD
+	 kD5q6eUaHEDHzXFlf4je/LKTcDYcXJIjdHWDHniUel4ZYVOpoNlmZ/6iz4AThbgCU3
+	 bKhSSOSLyBY7AJ++XJDL7PUQWAAb58ChB4iSQ+Q8SwP9DAmlkPRdUv9rq/tVzdczB+
+	 N9ot+v1YH9F2A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3E3924A6F;
-	Fri,  4 Dec 2026 02:40:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 9D5333924A6F;
+	Fri,  4 Dec 2026 02:40:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,45 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: wwan: iosm: clear the MUX pointer after freeing
- the
- MUX
+Subject: Re: [PATCH net-next v2] net: ethernet: cortina: Use
+ devm_clk_get_enabled() in gemini_ethernet_port_probe()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179635201165.779478.7058128616399429781.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 02:40:11 +0000
-References: <20261201145553.14624-1-davidlwesten@gmail.com>
-In-Reply-To: <20261201145553.14624-1-davidlwesten@gmail.com>
-To: David Westen <davidlwesten@gmail.com>
-Cc: netdev@vger.kernel.org, loic.poulain@oss.qualcomm.com,
- ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- m.chetan.kumar@intel.com, mail@maciej.szmigiero.name
+ <179635201453.779478.5221702166865365006.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 02:40:14 +0000
+References: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
+In-Reply-To: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ andrew+netdev@lunn.ch, christophe.jaillet@wanadoo.fr, error27@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, ulli.kroll@googlemail.com,
+ kuba@kernel.org, julia.lawall@inria.fr, linusw@kernel.org,
+ mirq-linux@rere.qmqm.pl, pabeni@redhat.com, linux-kernel@vger.kernel.org,
+ kernel-janitors@vger.kernel.org, andriy.shevchenko@linux.intel.com,
+ festevam@gmail.com, f.fainelli@gmail.com, Frank.Li@kernel.org,
+ tobias.waldvogel@gmail.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 06:55:53 -0800 you wrote:
-> ipc_imem_cleanup() frees the MUX but leaves ipc_imem->mux pointing at
-> it, so closing a netdev that is still up uses the freed MUX:
+On Sun, 29 Nov 2026 10:33:48 +0100 you wrote:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Sun, 29 Nov 2026 09:42:18 +0100
 > 
->   BUG: KASAN: slab-use-after-free in ipc_mux_close_session
->   Call Trace:
->    ipc_mux_close_session
->    ipc_wwan_link_stop
->    __dev_close_many
->    wwan_unregister_ops
->    ipc_wwan_deinit
->    ipc_imem_cleanup
->    ipc_pcie_remove
+> Replace the combination of devm_clk_get() and clk_prepare_enable()
+> by a devm_clk_get_enabled() call.
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function “gemini_port_remove”.
+> Drop the label “unprepare”.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: wwan: iosm: clear the MUX pointer after freeing the MUX
-    https://git.kernel.org/netdev/net-next/c/162373b54c7c
+  - [net-next,v2] net: ethernet: cortina: Use devm_clk_get_enabled() in gemini_ethernet_port_probe()
+    https://git.kernel.org/netdev/net-next/c/7ac1e515a774
 
 You are awesome, thank you!
 -- 
