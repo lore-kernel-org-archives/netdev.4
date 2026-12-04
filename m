@@ -1,82 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376857;
-	b=tGGQtqDXicD51X8fXeQteELgk5iXTtiRZSzkWZG/HDN3k1ke/2S8RYm6aM12ALu30/o4
-	 wXhCbzO0UgX9Bwsz8nl8M72Flb149DN1ijyF9zF0AwRuvb97iWS/7tbujMENycfRSC93j
-	 ufuSMdqv6Qtvr/v5r+2CGPHLAafegjNaq2rDdvWfQc/aTq24S2viuqChfQ/ZvIgrfU3Fg
-	 vubvsVWyYsOlNWOKIVll8dPu0DFD8p3RFjYfF3bsw/XcfP6cSLnWZqHkiDgUo0p4uqv1B
-	 QpjFDMLuq6NmodG4ITnhH1rJ2ljFzCbhGXCcpY+xDmJfSAKtQDEYx2fxYvUB/QWcqKQ==
+	t=1796376866;
+	b=1hhBIIWYb4YrgJuSTf1hsnd7UfIzUY0uOe9y/B3zsJFP/ioxFi2Zbj1IG4Ammzbx+2p6
+	 mxfRJmAk3h2Sfp1d1xxLUICKeqL/WMozukRqUmVMFC9XO8Sw0JX6LZRxAmVMdQ0auxNzi
+	 VDeWIZ34XARrmGTBz+lIdtM6J91CXy5IBVh0yocZ5MoRLgHafNttkKMpzScc7vSj/n86l
+	 iorOTKIqIuj3PAufXbLrJ7v6c2MzrKHuEIlBs18qyQiNTcrU6Y55pHZxdlHUcBJW4FiX7
+	 7NKGBMWAtsGMssTd93k1wIxNl0V2vf4RcoZ7G1HKfc19clzizGkr4tY0Tmkb3b54JpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376857;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=6GriDddAlICGt/Lt3+++lr1Ejyu6Rb9eASr6i9Y6Fk8=;
-	b=KqNXhOJ0uRzSjl1kxGQYxFHh3enb/RDFmlV21BoBIl+YfAVA+rl04x2kUjVL23PYtb1r
-	 tdntYl0nUwGRwQwLduxvL6QAKHbsnI9pvOmjXnhQn7jIPLO7yk/UBT6fJ8sErqV4lZ1vE
-	 c9GYkoXJf7ykC1uuICuJ1qvz5yxDsYZmRidhzn+YXCZ7lEbE3tdtPKYMS9QdxMGQ0bC4R
-	 qQ8/zC5MkBOfUDNbuJVbTZw2/fFcXeSDp77n10HtxNdqZRb5wr+gNIOJkkuTIWOhA5BqS
-	 659/evMjX0MgMfVoayX/OOl0sb3uT9PaQChU56qBUA4+q0Y7w5BSO48hXXr4exkHZLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kZJbnZC/Ab41ryJ2GgqcQ8syooMKb39xaqrYEIFS+BU=;
+	b=EZbCeKkxJ1lMXki++KA9snl4F3MZt1YSClINYeSofokiNc0T2kMEVKbtRNHd+Kpd8exl
+	 sCaxMoVXia5SqgEBz53tZbsCZ+PrASxFc/7HDhmEsMxVaVD5a3In165Q+xuzRIC43P3SV
+	 Dy+wWaHCvHxcIzJJzPuYr1yuq901ej9/E5AorFyiR94c67Qa1NNRzRbQTRc9bSRhfQqKc
+	 urDIMsuvBg7iEfw4LEvMqo8QZcNCLcpOoRK4FJ3Q/QOuED5MNq5AaJgmusxg7qCCzw0tb
+	 kW99qmCx1XfA9WlnpCPs1iWnqp9bDw16FVh407UH63nTx4Rnx3ERPZKACwkKUFfAcEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=M5aNgvMW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GPV2xCrj;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT7Nm6YC;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BAD606A32D;
-	Fri,  4 Dec 2026 09:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BAD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E4F606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 09:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E4F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=M5aNgvMW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GPV2xCrj
-Date: Fri, 4 Dec 2026 10:20:07 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796376008;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6GriDddAlICGt/Lt3+++lr1Ejyu6Rb9eASr6i9Y6Fk8=;
-	b=M5aNgvMWnGTyHJn8k9sblhKvigr142SIOF5EfjZ/C3KxoRhaxjbkcnV4klpLdZ4hGunfnv
-	5IhIJ3NXof4kKU3cvGFGF3Mu3L8tcO4aEzQCqZplRHYgg5eY3vkNpWYouljTuOgoqRT12y
-	WQYMDaYr1hJ+vmlDFyvL7ekYT+eQaDijoThuQu8HHtC6jD4Ij3lCBSRnEOtnCRl5cxODwS
-	3ZtKOuLQbxGgX9xAgSNHgktin7J27OE2d8J6IcBHknCDHyg/uFZUtkOsu73jH8H8TfLGc8
-	ClwKPKkuM7Hxy5W4ZGmub/GxHYT8gACgfZKN4h0aYyZWYsMNKTrk2GSnMDzW6g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796376008;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6GriDddAlICGt/Lt3+++lr1Ejyu6Rb9eASr6i9Y6Fk8=;
-	b=GPV2xCrj2UI7txygZV8vwWIHHTznD9+0+Q5BwBTlENjcg1Ls1tl1Mm+yLR42emZf4mhM5S
-	weOqgVw58/vgJ4BQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: fcarli@gmail.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
- its wake-up
-Message-ID: <20261204092007.CKM9zFQP@linutronix.de>
-References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT7Nm6YC
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso860893a12.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 01:34:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796376864; x=1796981664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kZJbnZC/Ab41ryJ2GgqcQ8syooMKb39xaqrYEIFS+BU=;
+        b=XT7Nm6YCQKN7vFa8mos765U2mpvmma8GmpIeLzna3j2A/OzazrBpU7d2jXeaqDoGZf
+         W8PW0YTkzAwnfZLOejqUxpJbp3VAHFNoGJIMLFbf3iDOkubA8F6orUByarIPn0/66hfy
+         qkWwNj515PdfnHXU0Gy78xERXMb0R0SqC1ulbaGd9PBqWaKGWKmEC/Qyj3BqB2Ia2Sj7
+         k3f9SfMNcXaUIc9m4JDyVhUotBInZ7xqescpnhpsDotSaJDxYFvKgM1z3OQ0hDb+1sJQ
+         oYCcymvv+IoH/SE87GGMVrQH5ZqA7rAZBPgqWxCxObCYUj4PBs3f0Hjp4KeYtHFidq2u
+         MJEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376864; x=1796981664;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kZJbnZC/Ab41ryJ2GgqcQ8syooMKb39xaqrYEIFS+BU=;
+        b=WS+mE0i+w8vYYkX/JRq4L82oYVVKcmCA7vOlrfTvvmtkgaifUIwnGWywIWp2+iwFWF
+         fPrwz7z7HRmGmKwWsR2hMHBpxbGpOuxcgIbCPphbyuH3kgfJmyS5ePcMdxHKzeu3B1Jm
+         RRZGoJWig5xOJkoqaqyDTZfZ0MbkD90MlHzv2I1lcpAopdN6r/Qh9Tcjr9UeT2S9pDru
+         YkMrREOSFDceueI+C4Aw3H7bpGQ+9bnlL7t/+z6qsO5fT/Q8Yw+dXG6amxJDoWw8Lkdd
+         IyxAi4bDQHPBEdXLaBVsvlW7bChADeyLGrxt+HzwbEdXnMU7d9a/cxV87XGwCdsZBje1
+         oqow==
+X-Gm-Message-State: APuU4Z9pnH70ay1orVgMqQDvBQSPQ20Dwiqse+8vzQ1XeVYSzhatg5UI
+	Q3JHu8pT4x600/PUg5cbr9b2SKZ2sP2tlHqAEP1Bx+Lm6/IzULzR+V2p
+X-Gm-Gg: AZFdTZcmbsy3TcDQE5hxy/IYFBcfbKbJkxN+N/OYDyRdudnIJrWMKD+3fdg7FRE9+yQ
+	i4n1JubXakpGR5k2AYhOFHZ62i5yO2f+ee6cW9NvLpinI8jVh6BT8ha00HcfVAoNpiG9czJJ9Km
+	gb+d/WTK3rRXhXt0UpJI69S1wHdPnC+XsxEbYbNfQEjVYNCemk0M9ARkJvkig3MvV8QSAFTyZqd
+	VE6uucaa8BAOgSKI8TBVWHPt/Imc667+g+Y3m1AsJ/if1Zo0v87CvrM0pj7scne2w/K9FeI0BTC
+	sFOj6Fk6XJ73DyYCKl4hJ8dPRm48+rk2NHFJ9nszeeX0Lb5aTR45yLHlBtMnwulYZdlRcch4eQl
+	dZVsu8un+6zbIkiwjq/IJUIcFF3WMOmh8wOh6OKFDBbZKxuGPsapvqmtkQ9aXgTJAjM0+QmFeID
+	i6yxRBNUVgctnr0mC+wv03Zs2rUSVRtQkwlGkeoGOa0kpg5gh7Ne4IMzWIhZnxOhIJP+PLEbvqA
+	9TOqBI/pu6FW3Dm4VDFB4aHbWM9Tpf62ufv9B6JI0gOxV2hANPutyW4jQhqk78YCAvS9AKEI4JT
+	ghABEAqYex4egT/gqwXSwsJcKLTfyri19JUiGNEwP+9k+vv6kO3nGGOtvHVwudIQ5HNiCTpv61+
+	6V7ICG1KzCrXMKUoQykpKxJLSuZT3d8QIvTXuOHk4NQ8Mpwwoag0t
+X-Received: by 2002:a05:6402:2744:b0:6bc:79c6:1ad5 with SMTP id 4fb4d7f45d1cf-6bcbee53323mr756866a12.0.1796376863834;
+        Fri, 04 Dec 2026 01:34:23 -0800 (PST)
+Received: from dpawlik-thinkpadp1gen7.rmtpl.csb ([46.205.218.157])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb3f85sm707507a12.4.2026.12.04.01.34.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:34:23 -0800 (PST)
+From: Daniel Pawlik <pawlik.dan@gmail.com>
+To: kabel@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk
+Cc: netdev@vger.kernel.org,
+	willemb@google.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	petr.wozniak@gmail.com,
+	maxime.chevallier@bootlin.com,
+	olek2@wp.pl,
+	szymon.datko@gmail.com,
+	Daniel Pawlik <pawlik.dan@gmail.com>
+Subject: [PATCH net-next v6] net: sfp: probe RollBall bridge with one MDIO read before the PHY probe
+Date: Fri,  4 Dec 2026 10:34:08 +0100
+Message-ID: <20261204093408.1391147-1-pawlik.dan@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,61 +109,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-04 08:51:52 [+0100], Florent Carli via B4 Relay wrote:
-> From: Florent Carli <fcarli@gmail.com>
->=20
-> On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-> BH-disabled sections of the transmit path do not disable preemption
-> there. A producer can be preempted after napi_schedule_prep() has
-> marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-> up. Every later producer then sees rx_notify_masked or
-> NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns,
-> and the NAPI sleeps until the preempted producer runs again. No lock is
-> held across that window, so priority inheritance cannot shorten it.
+Modules without a RollBall I2C-to-MDIO bridge time out on every RollBall
+command, but the quirks for such modules force MDIO_I2C_ROLLBALL. The
+PHY probe then retries 25 times at ~21 seconds per attempt, i.e. for
+over nine minutes, before the module links up without a PHY. Each
+attempt runs from sfp_timeout() with rtnl_lock held, so for the whole
+window every rtnl user on the system stalls in ~21 second chunks,
+including the state machines of other SFP cages: in one test, pulling a
+module from another cage was only processed after the current attempt
+ended, triggering a WARN from phy_error_precise().
 
-Right but if you schedule NAPI at low priority in a BH disabled section,
-then the NAPI callback is invoked once BH is enabled again. So there is
-no gain.
+mdio-i2c reports a RollBall command timeout as 0xffff, both for a
+bridge that is still booting and for a module without a bridge. Do one
+cheap MDIO read of the PHY ID before the full PHY probe and return
+-ENODEV on 0xffff: the existing 25 x 1 s retry loop still protects
+slow-booting genuine bridges, but a failed attempt costs one read
+instead of a full probe timing out on every register.
 
-> A low priority sender can thus hold the packets of every higher
-> priority sender of the same veth for as long as it stays preempted. We
-> hit this with IEC 61850 sampled values delivered through a veth whose
-> peer runs threaded NAPI, to a real-time reader on an isolated CPU: a
-> nice 19 sender was preempted for 4.33 ms between the two calls, the
-> peer's NAPI thread was not woken during that time, then was woken 4 us
-> after the sender ran again and polled 23 packets at once.
+The ID register is used because phylib ignores a C45 MMD whose ID reads
+all-ones when matching drivers, so a PHY failing this check could not
+bind a driver through that MMD anyway. This relies on the PMA/PMD
+identifier, which Clause 45 makes mandatory, being readable once the
+bridge is up, as it is on the RollBall PHYs seen so far, such as the
+AQR113C and RTL8221B.
 
-I *think* if you have critical sender in your environment then it should
-not run at low priority.
-=E2=80=A6
-> Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
-> own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
-> its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
+The trade-off is a shorter window for a bridge that stays completely
+silent: the retry loop now gives up after about 45 seconds instead of
+the ~9 minutes the slow probe accidentally provided. The RollBall
+fixup allows modules to block PHY access for up to 25 seconds after
+insertion, so this should be sufficient.
 
-so this needed, threaded NAPI. Otherwise the NAPI task would remain in
-your context and you gain nothing. With this change you push it to
-another thread.
+Tested on a Banana Pi BPI-R4 with a bridge-less "OEM SFP-10G-T" rev A
+module and a genuine rev 02 module with an AQR113C: the rev A module
+links up at 10G 57 s after boot instead of over nine minutes, and the
+rev 02 module attaches its PHY as before.
 
-> timestamped packet every 250 us from CPU 1; a nice 19 task sends
-> 100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
-> runs 1 ms out of every 1.2 ms; a SCHED_FIFO 60 packet socket reader on
-> the peer measures the delay of each periodic packet, 480000 per run.
-> To make the race frequent, the test kernels also delay 50 us between
-> napi_schedule_prep() and __napi_schedule() (not part of this patch):
+Suggested-by: Marek Behún <kabel@kernel.org>
+Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@gmail.com/
 
-You have low priority sender and high prio sender and when the low
-priority one owns NAPI and the high priority one stuffs packets into
-queue without processing.
-I would argue that you shouldn't have a nice-19 task sending packets.
+---
 
-With real hardware, the traffic is usually split into high and low
-priority. For that NICs provide queues and you can configure them.
+Changes in v6:
+- Handle a negative return from the MDIO read: log it and return -EIO,
+  as the full PHY probe does, instead of falling through to the full
+  probe (Willem de Bruijn).
+- State in the commit message that the check relies on the PMA/PMD
+  identifier being readable once the bridge is up.
 
-This is something I would expect one to do.
+Changes in v5:
+- Replace the revision-quirk approach of v4 with the generic check
+  suggested by Marek Behún, using the PHY ID register per his and
+  Andrew Lunn's review. This also drops the sfp_strlen() move from v4,
+  making this a single patch.
 
-Sebastian
+v5: https://lore.kernel.org/netdev/20261125165417.3422927-1-pawlik.dan@gmail.com/
+v4: https://lore.kernel.org/netdev/20261121091235.1447291-1-pawlik.dan@gmail.com/
+v3: https://lore.kernel.org/netdev/20261120063756.3677554-1-pawlik.dan@gmail.com/
+v2: https://lore.kernel.org/netdev/20261118221450.1764790-1-pawlik.dan@gmail.com/
+v1: https://lore.kernel.org/netdev/20261116093605.294365-1-pawlik.dan@gmail.com/
+---
+ drivers/net/phy/sfp.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 915156743701..1253beba53d7 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -2249,6 +2249,7 @@ static int sfp_sm_add_mdio_bus(struct sfp *sfp)
+ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+ {
+ 	int err = 0;
++	int ret;
+ 
+ 	switch (sfp->mdio_protocol) {
+ 	case MDIO_I2C_NONE:
+@@ -2263,6 +2264,21 @@ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+ 		break;
+ 
+ 	case MDIO_I2C_ROLLBALL:
++		/* mdio-i2c reports a RollBall command timeout as 0xffff, both
++		 * for a bridge that is still booting and for a module without
++		 * a bridge. Retry after one cheap read instead of a full PHY
++		 * probe, which times out on every register under rtnl_lock.
++		 */
++		ret = mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROLLBALL,
++				       MDIO_MMD_PMAPMD, MII_PHYSID1);
++		if (ret == 0xffff)
++			return -ENODEV;
++		if (ret < 0) {
++			dev_err(sfp->dev, "mdiobus read returned %pe\n",
++				ERR_PTR(ret));
++			return -EIO;
++		}
++
+ 		err = sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
+ 		break;
+ 	}
+-- 
+2.56.1
+
