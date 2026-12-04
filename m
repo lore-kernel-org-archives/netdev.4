@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364420;
-	b=TY2UW3gWrBjC0XOgjVsWyKw1wqFboc9lP08KNLivHmFZATrc9vhz5cpZMQuqYNcatfYV
-	 3IUNQ4p4FSrNbtBfFg+J/51AnttFC0zJT1H7p58rUctBeys9qkhS5yIXLDM+hrWYKXXgj
-	 CCzY1TJwBZCV8P6/4XJOwgSmekpmgPQ4fBjS8lChFnSkDN5ZwddaPXS61PtIO5NlyzAg1
-	 XoCThFmIvFe+8Qk04lVzwmK5VmHvPAlSJoT+b+GUEahqXSrdW2RgU+6mnJvdVfIfXuRuT
-	 jdYk1VIlIvt9152Vs3ZAiBV6kRdlMtSC5EQqHZzhBgxoo8cbTx6t54rMfRrZ044ZSkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364420;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=peZPgFClekv0hStyFFOKQXstNw64/ZdHvw4jNHdo+KY=;
-	b=NGGsYqS1ckQoVjxdOruk3o2i73F9aNGq/mddEShNOcQNLg6je8VxCokGRJTK42fUUYKE
-	 hvyPHraWYH9Gv/TmFmxLa1cUgBZaWmdWeRHnPqk3nTysPvLykJrFquM3IbyC7tTASz/rL
-	 dP6gAqy5ERg3KKd4YhsZZpCnGF+GRx1ZKyr1xQaSOKYkHHOkFvWyL4OYenMowuuVuULat
-	 tx+FvbbeEKuVrMX8RVlorkrs6BNmzQRABg2OYT/wA3vkSuePHAb0+X4mPGSfn6N1dUpNu
-	 fO/kojl31Uslbysz/Zq5XFUasvDNlRyAUo4gwWyRjsEMEoQEG9wooX4jSta0HBUFbjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcvwAwUN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBF860A3838;
-	Fri,  4 Dec 2026 06:07:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcvwAwUN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796364420;
-	b=ABIpdfyITRjjLzXuEwWkFbaEXE3M7WJVZXTENxgxSl6yf8t5j+wGJ0wvdQShYhJfsKdu
-	 /7EhIKNyMfkkHXrxuLtrmQlnPT3MNvbCv15tzMsqzV9Oulnl8wY+6+28MjWCuyqBBDkpS
-	 P/vqIxzcrkmargiUrBN7MPz1lvxy+m5o91QmR188tANM/l2eMG9XpwzP6lKTMCtt+5Zxd
-	 H63UElXHsC88R3E6rB0eg8tx0Y8tGuP+MjIrODZgdIIdVYkTgHwLAYf1HGQBxn8mliHAQ
-	 lMJ0OIaVk5nCNvgOlGicvXUcwIRtlpltNTy0RUBIcImEdMgTlTDKxyo5292uVThE8FQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796364420;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=peZPgFClekv0hStyFFOKQXstNw64/ZdHvw4jNHdo+KY=;
-	b=ttvdXClG9QWvcuXl3ze8cTzBkNm65i1ZVFuWdFfu81RFEY6mBlkoyahwLQ8nRonYnTuI
-	 52I2XgAUIFNDK6125vPLyAMMzwXVTtvIDMHT8D4tJSpeJLeK0wGehDCi5fF+ZtJFcjsIf
-	 WnpS9Oj8TyJP859pScVCdjD7kFsEGWDX/B5itHBZnQtZjEv3clOfQt9Kn1LTPePtD9b8x
-	 v618KiHr8Zrkfb7E4MzaVKIbEmxi2LVXqanGQwLfWNs69RuIKdNYhUuJpDwZN7cc/ZDcu
-	 Sks8MFuLg6RkWCGcN8zqw3KpOq6MGV5+t3W7LDFZwSUY4n4jLY3kgqjx/2blZYblnGQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796364541;
+	b=r3mUJr/gSoDqqlfzQ7QikkOJlh9y4UP9pE2IkAg+/V5O8ie4bpUabxOXaybi43vTQD9I
+	 +P1/039PtNlEQrHnZy051NjXf9dvym51v2yYXheFLm5WX0xHAX5t3XRkfXJYByK3YzN+B
+	 r9vukle2+CVoAZ9PUNL2L+zqbZxIzRvLmlZDj0yhgPJ+Qj9vyxhPNtXGpiCN+q/857klO
+	 /os2I3gVMgFF4Sc5Nkhze+fvJqDbOr15vRweBntTNIM9tPCLiLdxypreB3quYt027lNSF
+	 ZRfSi2CCVdnCeDmoYQ61E30w+egPXxs6wa2g/8e1TTRXljUlUJQi/1TGvACXn75TzfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364541;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
+	b=bAMtX/2I7kOI2lrQbhzwXsvm1aDgT8QR+qc+UI0zvXkC91fUJf7O0sUFo5Cd7s5j1pgQ
+	 8dOdmcr8Z5NPZDwdhyG3a8+EFUWB1Z/s4i5v2QDjuqDN3/KLHLS2A2VA7FtRFJgYTfG3s
+	 ulfkJTsjbNaIp2hezXK593MO8ztPrb8BBSVJVzHZjF/a7qrHIIXsacyyOjwFIXcZXKkBX
+	 7zNMRXW4WsNhdgryZATvLii9E3tV63g2baLNbvF044UsjegtFRzVSDv3LyhNExkItu2wT
+	 2xynRqHfoigrjujU019qGEw7FCfOmnbzLRdmIQG4vqQri+BsYxqtACkM6JP1ddw0rFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n/04j8AX";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C15971F000CE;
-	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364420;
-	bh=peZPgFClekv0hStyFFOKQXstNw64/ZdHvw4jNHdo+KY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=HcvwAwUNCZH9evVAbWBfYqKznUIMqJe/8xe8SMMSgvg7WxdMjZyDmqpcnDBJvEplJ
-	 XLj6yK+f50FNMVO6VLml6XwV+qp8iflxUGD4jRyt5gl+hp+gK8/gYIiSiPmdfBRwVr
-	 MmUwCSkUG3nP9BsU6p0m2/qFVaLjRdkKwD0owKZDySzwe0b1davhH2361S3h1RK3cV
-	 +jDkNNrwVMdZd8x6sbbX/T4xynZcWc5ifHhrEjflsWKnQxV13ESn1BEAI5crQoA91E
-	 R2gBX3hCwUrSryA2ZBhyLGPqsj3TkXvKeA0Qw0jKWihrvxz1BqBgGoLe8yENSelzQB
-	 cSW9x2bwpIscA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55DD64D94A;
-	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH net v2 2/3] nfc: nfcsim: stop link and works before
- unregistering digital device
-Date: Fri, 04 Dec 2026 14:06:58 +0800
-Message-ID: <20261204060656.503-3-luob87709@gmail.com>
-In-Reply-To: <20261204060656.503-1-luob87709@gmail.com>
-References: <20261204060656.503-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B4606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 316B4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n/04j8AX
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385d8a00598so807276eec.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:09:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364540; x=1796969340; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
+        b=n/04j8AXEShg+OZM694MzfpIPM2iTBQ5UJLylJXqL6Tq5PJpthXsoLA7/gwl0kFwIs
+         6UepbmpsZ6PqJjBqxRyS5wpMuHpgZouKPgxekIkx4cWd3Q6yrdobllKyH1icpb26ZmEc
+         Lk7BCaYis4as6HA83zL4p1NDXdCR3G6udn2AM2IK11IRxyFZwc8fFxL6oHVN5J1uC8aZ
+         eb9tdbK/5KNUSpcnSzl0rJAIYKPgDAnHZ6nMn5S0kNf4hNiW3TV76PHceckWvg+GDgJx
+         BEn28qj9JO28fUtkokmJggnQIVHj1UhIolYXH+8CyLBUkIGTzpjJun+bPM6doXMAz+fL
+         +daw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364540; x=1796969340;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
+        b=xxR361z3IOL7dTqrPxpVJ6+ruqnsups2mbMqArJCSevmAjVdSMIzbi0VQSq2vvGwcs
+         RuUZnbIYIeV8V4KC+4MKhjngB5jfrCOU9ndgdWqBsCWJbQX4HLy3gbI1f2JZzznrxl5w
+         gZfo1JR0ZDckD4EzF/hDlVLRuom4dBfNsdVlSUgmtx2PeYUN5rK+BcJ8pxmd9V4nckd2
+         XHLjBqknB6fyrY2m2zAADbE9+RNaa7PmzKvk+SsH+MrFtxIdMfi0OaD6IFIK5aV8ayUV
+         wBkse+CYgXUqzrsrpm88ThmmjPwSuNcInwZJEKJTqZ3201mzVW+oTDDYdQHHd9TjFsXc
+         XL1w==
+X-Forwarded-Encrypted: i=1; AL+hErFRoxsFhSaPzOOp3Fr3EySAQ7rilPBQ41r19JSWAR5Jm0rphQznRf8hwn8xOtN5PkO1raUVbmw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++qE4TVc+DfjYImVyXfLeZ/q+GnltX7NPznOhlEZVXz2xhcx3m
+	bR3E600rekNeoRqPm8taU01DQYU3cUepOgC98qIkZgkzxKjSCWpttcQSYRYBCg==
+X-Gm-Gg: AZFdTZdeFBJZ0+5fTf5obZJGkGZ3EqIC8KdkFSO0of3jPwCtS5jLsMos77cIMxeeqvn
+	Nl7kXJ9/lKkflMYJiD0UtDp2HKM/8CMhf6hpmIFDVQLTSNL4YM4ZjefmZEb7T//F3F91B6pR1fz
+	J744dH6rzV6PX9Jgnp0YV6hxohwkEVxuaX+RhW6L1fSkTKIJ/NZmx5QOHy7ofjHPx9YtMJ/+6gi
+	nGPtHSmCGWSX/VT5p7wjnoSliHEMYaKeihMPmHeb4E7v6cVCZHQnvtV1/VvhCCbzyfnRXIz+HrK
+	i1nYyC6t01pue7VOobzUr4Q/ekrPPy7cT94EINC/fq5/K5hU93RcowUqZD46Z5hz/YjVRc2upvU
+	GOBhUseQo4MYFZPANsR4/dT5XLJD8epJd70a7rcyWVKnQzBud9/VYfYtdD3u0gCJaG5HUmvFCb3
+	te6r0c2pa+O1tBEY7tuAp6Ai1g9ssDITu6anM9srXF7KCPY+0h1Ph2lshsULCxlFzOtB5+3EsuQ
+	9HE+qVRJDCXpD5RPvjjMII5KclmkylDps+zfrYROAL4z6u2y6pjuDxm258NKBlZ28RKA+6MARpS
+	xlon0k1Uuug8WE+N0H/cYIQUi5i9bSEJd1BdqWlHFRsdEse/Sw==
+X-Received: by 2002:a05:693c:60c6:b0:366:83dd:46f7 with SMTP id 5a478bee46e88-38752164c42mr1283762eec.17.1796364540096;
+        Thu, 03 Dec 2026 22:09:00 -0800 (PST)
+Received: from gmail.com ([2a03:2880:9ff:60::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm5351712eec.10.2026.12.03.22.08.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:08:59 -0800 (PST)
+Date: Thu, 3 Dec 2026 22:08:29 -0800
+From: Narcisa Vasile <narcisav.kernel@gmail.com>
+To: Joe Damato <joe@dama.to>, Narcisa Vasile <narcisav.kernel@gmail.com>,
+	Michael Chan <michael.chan@broadcom.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Coco Li <lixiaoyan@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] eth: bnxt: split TX buffers that don't fit in a
+ single BD
+Message-ID: <axJY3Zv8FehWrVQV@gmail.com>
+References: <20261201030158.28732-1-narcisav.kernel@gmail.com>
+ <aw8hd3g3MPOv72O2@devvm20253.cco0.facebook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,92 +104,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364416; l=2790;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Nvh095yTS5jtH39nCutKNVXPtpUvKE5zwSj5pGTE3dA=;
- b=z1C6DBUxsKVqyFtBRKE/x6iei3OBLZ7/KS35sh7Q0zPovwlP9EZ1kCuLSM45Pil/Gint1OmZD
- oNhxtFldaeWARSVaPGwI/bnBY0CVKmSKMSarwYD4XtPAdGAHpVOw0W3
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw8hd3g3MPOv72O2@devvm20253.cco0.facebook.com>
 
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+On Tue, Dec 01, 2026 at 11:35:19AM -0800, Joe Damato wrote:
+> > Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
+> 
+> idk how backports work but IIUC the patch relies on behavior introduced by
+> commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len for TX completion
+> unmapping"), so i think if this is backported to trees before that commit it
+> might introduce a new bug.
+> 
+> so i think (?) it can only be backported to 7.1 but not further back.
+> 
+> maybe the commit message should say that and add a CC line for stable to
+> let them know it can only be backported as far back as 7.1.
+> 
+> As an example check [1].
+> 
+> [1]: https://lore.kernel.org/netdev/20260518-b4-unix-recv-wait-hotfix-v2-1-83e29ce8ad31@google.com/
+> 
+> All the above said:
+> 
+> Reviewed-by: Joe Damato <joe@dama.to>
 
-Commit 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module
-unload") partially addressed a use-after-free in
-digital_send_cmd_complete() by returning early in nfcsim_recv_wq() when
-!dev->up, but it did not close the race completely: nfcsim_device_free()
-still calls nfc_digital_unregister_device() before setting
-dev->up = false, shutting down link_in, and stopping recv_work.
-
-While nfc_digital_unregister_device() drains and frees every pending
-struct digital_cmd from ddev->cmd_queue, dev->up is still true and
-nfcsim_recv_wq() can wake up on an incoming frame from the peer device
-(or timeout) and invoke dev->cb() -> digital_send_cmd_complete() on the
-freed struct digital_cmd:
-
-  BUG: KASAN: slab-use-after-free in digital_send_cmd_complete+0x76/0xa0
-  Write of size 8 at addr ffff888007d9bb20 by task kworker/3:4/66
-  Workqueue: events nfcsim_recv_wq [nfcsim]
-  Call Trace:
-   digital_send_cmd_complete+0x76/0xa0
-   nfcsim_recv_wq+0x30a/0x6c0 [nfcsim]
-  Freed by task 64:
-   kfree+0x308/0x530
-   nfc_digital_unregister_device+0x1e9/0x2e0
-   nfcsim_device_free+0x2d/0x1c0 [nfcsim]
-
-Mark dev->up = false, shut down dev->link_in, and permanently stop
-send_work and recv_work with disable_delayed_work_sync() and
-disable_work_sync() before calling nfc_digital_unregister_device().
-
-Triggered in QEMU KVM testing without kernel delay injection while
-unloading nfcsim during active LLCP traffic, and verified fixed across
-200 nfcsim load/unload cycles with KASAN, LOCKDEP, and DEBUG_OBJECTS
-enabled.
-
-Fixes: 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module unload")
-Fixes: 204bddcb508f ("NFC: nfcsim: Make use of the Digital layer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
----
-Changes in v2:
-- Resend cleanly via b4 web relay (v1 patch was line-wrapped by Gmail)
-  and include all three NFC teardown fixes as a threaded series.
-
- drivers/nfc/nfcsim.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4d..f3ddae6 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -411,14 +411,14 @@ static struct nfcsim *nfcsim_device_new(struct nfcsim_link *link_in,
- 
- static void nfcsim_device_free(struct nfcsim *dev)
- {
--	nfc_digital_unregister_device(dev->nfc_digital_dev);
--
- 	dev->up = false;
- 
- 	nfcsim_link_shutdown(dev->link_in);
- 
--	cancel_delayed_work_sync(&dev->send_work);
--	cancel_work_sync(&dev->recv_work);
-+	disable_delayed_work_sync(&dev->send_work);
-+	disable_work_sync(&dev->recv_work);
-+
-+	nfc_digital_unregister_device(dev->nfc_digital_dev);
- 
- 	nfc_digital_free_device(dev->nfc_digital_dev);
- 
--- 
-2.43.0
-
-
+Fixed in v3. Thanks for pointing this out and for the example, Joe!
 
