@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408029;
-	b=ndSzXquX7tVPlKA+bpDmEPlWc4W6/428QjBNfLi/CS1ouIfc0bZSx0GguKwEMMSJ+cd+
-	 yo73KNPo8xzJmD+rxnyC3anFp6IW9aXMtpCjG7Ze2OGSxF9rNCRxoEidR/VsFA5Py72c8
-	 bIkXYDPP2cC4Dk3dNvqlBptPSfZ1Ffnac1p5ouPOPpiehi7ecrBhaESn1MWX37WqXce2p
-	 o9eCpmwggVg6skGDDc882A/dqR1cNplXCCmrQ642C3Nq5M/P4Kko97ZSIgaZuBa1v5WA2
-	 l49bnsTBb55ChxrGN2aCT36Wi9f6duVf4N2fVjXl/pyqPU7FahBfsffwJmvfHcz1QMw==
+	t=1796408266;
+	b=5BMThOq8hNAINIzY4+NNvPe6/WCdpElT6CzTOfdYajVHXdJGfaYAYpqRKzQ8n1wDViwI
+	 zwin1oggeBFfH7HBBD3V+cYi4puP/uxjse5KRxUGLPxcnzbFnX/AwPVoX6ZZ7/c2134nj
+	 I9k2M564HR0AZvpfQ+e8Pvl/EfWgs24UiS6lwhDk2Xv0C0ZHwW1MuBLWQt5CMZOgq45EA
+	 Wb1FvxgHtuvDa5NiwOD+QJd9xJzOTuEQ/GmR0ImArJpTcagbUrXoT/XytSLf1QTIIq7Yy
+	 GwwZjcFJ8xoh+iZFopMSm7eb071e8VbwaSoqBV/be0e3fvvevTRA2sNh9FUnppTTtew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408029;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vFm0cq+jdo5aWkMZtk7hv1Gdyg4t1Cea+ccAfvUywk0=;
-	b=NJjQoDsYWdTI5qTv9KEAyRdbYDtLdJOOVNom52Gzoi5A0Lat0QHf3zndu30/JneGzeKT
-	 czlp79wKbKgsuBFENoQwj9r4DMOCP+iUOIpkB9LxC7CzkW1aIsTwpPmh1IZVvAiHgvPuH
-	 pwepRVYNJxWPu/PBxdcxE5MbtipHrvTnOPgWYIgASajZVjxAyBtrfD3kPUpOhrjrKj5A0
-	 uqtTKcuYp8yzNJbML+CN195v7W9rmYyGGeqOp0JWemlVflIxpMrYIt0DlfJiytfMjgBiy
-	 M94KEiRcub9dy/PTroAQelgPRelktrG0a2tPalKC0xGZ9jvzJGnPbxKyoPdUPff6j2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
+	b=5TDQCvOycsUs5lqZPKCn+UOxClsV0SKZiAKTHjtmTnE1XDOIOPSI1nKuR8RJnUKlKhtm
+	 5ox1FAlEG2ah8psbhsGas3U3hTuYA4bZ00cT1V0qvyS29/Eugtrj7lu9HEiVGhrnKsM4r
+	 xTTBBeKMOHs8AMt88DVBTX9w2rYsXkfSF/YeqwtTLL5zNy4ksmTcIjo3nj9sflmvaNh0F
+	 t4b0DlyLl4piePGzwH4bca9sGyxcvpSXkgMttfMOexedPDS4JF8TlHHDmbNs9fxkfGDtR
+	 H9+3FQ/1f53ZKjsZJBzmGEXzBF7aSzTQ6dVzHggrRfWv58Q0vCCWI+wjenRmT4tRJPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpcK+3LX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AF5606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257DF606A322;
+	Fri,  4 Dec 2026 18:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpcK+3LX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4911F00A11;
-	Fri,  4 Dec 2026 18:13:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639971F00A10;
+	Fri,  4 Dec 2026 18:17:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408028;
-	bh=vFm0cq+jdo5aWkMZtk7hv1Gdyg4t1Cea+ccAfvUywk0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=GpcK+3LXM/TzIvp0dCeKTnHphPOlESu6gIv4hHSmM3WOiFLS13VXS17ZCUYoJz1Xa
-	 NS8CsgVTAo3tgMNBiswGPysBgQjzFsOj8EmNrj6HlsnzXCeGMhoXZCR9JmQH3xYD9a
-	 0TVGmIcXbFzLt+z/t8ZITKP7ycrsiu/XDYojxl435QoxxBoitutGtKw5h5Tb8YzUkQ
-	 kwxB3y4ipqw6UxcDSE1ej33Wqpc27QUNlIIvYYbD4VhNriqD0sn/zmF6lhAIAUpbEe
-	 On4gpR+UQ0oy+ks/Uhcj1FbuYh0rWY+CedpQDK4bcsC+UIkXFNeoZahafH+tVN4oxn
-	 JL7ufEh7agEHQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>, netdev@vger.kernel.org
-Cc: magnus.karlsson@intel.com, stfomichev@gmail.com, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, matttbe@kernel.org, Maciej
- Fijalkowski <maciej.fijalkowski@intel.com>
-Subject: Re: [PATCH net] xsk: don't call virt_to_netmem() on vmapped UMEM
- addresses
-In-Reply-To: <20261204160411.1167875-1-maciej.fijalkowski@intel.com>
-References: <20261204160411.1167875-1-maciej.fijalkowski@intel.com>
-Date: Fri, 04 Dec 2026 19:13:45 +0100
-Message-ID: <87ld64zzfq.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796408265;
+	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Y87l8VaH+65x0/0KfldlrQigHeh00x+u3Nncx4lWHfyLSImcVE8ZepZrW1W7XgT2/
+	 iW9onScYTeKUvm8XX0ndsvqHsT4HSuZIeSBHEJ2sTyC5IdCQMVoa6tzjcDlQ2gSsjU
+	 0HYpNTsEqVI6Gg4MXBP0EJ3LjCjU/7QdeaLK17K3LjXZ2zF7o6B0VOXJ75vSvtOwib
+	 bQ9Lc13XPpxw+HVPTYr3vfnxgf8scyNmiBbR67foksu4EUBZLhrV5d6gRP17v0YZHV
+	 QpWVFCyAlVp1CldZbGFXHw+tmlaYfj7iDGwB7MkTJjppA5qWEPMsKX0Rf9Z0TBlVHA
+	 POCE9aLe5NcIg==
+Message-ID: <3f3aa6ef-60da-4320-ac05-305311fd6dd4@kernel.org>
+Date: Fri, 4 Dec 2026 19:17:31 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,94 +51,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Todd Bert Freed <toddfreed@meta.com>, netdev@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+ <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+ <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
+Hi Alexandre,
 
-> xsk_buff_add_frag() gets the page of an RX frag via
-> virt_to_netmem(xdp->data). The UMEM is vmap()ed, so xdp->data is a
-> vmalloc address and virt_to_page() is not valid for it. With
-> CONFIG_DEBUG_VIRTUAL, __phys_addr() catches this on the first frame
-> that spans more than one buffer, in NAPI context:
->
->  kernel BUG at arch/x86/mm/physaddr.c:28!
->  Oops: invalid opcode: 0000 [#1] SMP NOPTI
->  RIP: 0010:__phys_addr+0x3a/0x50
->  Call Trace:
->   <IRQ>
->   ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
->   ice_napi_poll+0x2b3/0xfa0 [ice]
->   __napi_poll+0x2c/0x1e0
->   net_rx_action+0x122/0x2a0
->   handle_softirqs+0x104/0x360
->   __irq_exit_rcu+0xb5/0xf0
->   common_interrupt+0x81/0xa0
->   </IRQ>
->  Kernel panic - not syncing: Fatal exception in interrupt
->
-> ice, i40e and idpf (through libeth) are affected. This was triggered in
-> netdev CI, where the debug hosts hit it on E810 and X710 running
-> drivers/net/xsk.py, added to net-next by commit 4c810fcd484d
-> ("selftests: drv-net: run the AF_XDP tests over veth or a NIC"). Its
-> rx_SEND_RECEIVE_9K_PACKETS case reproduces it on E810 with
-> CONFIG_DEBUG_VIRTUAL=3Dy, without kernel changes or error injection.
->
-> Without DEBUG_VIRTUAL nothing checks the translation. The frag ends up
-> with a struct page that does not back the buffer, but on x86-64
-> page_address() of it yields the original address again, so this went
-> unnoticed. ice and i40e had the same virt_to_page() open-coded since
-> v6.6, before the commit below moved it into the helper, so kernels
-> older than v6.14 need a separate fix in those drivers.
+On 03/12/2026 20:46, Alexandre Cassen wrote:
+> I propose to prioritize Todd series over mine, so I will wait.
 
-Ha! Fun times! You ended up in the direct map on the way back!
+Thank you!
 
-[...]
+I just re-applied Todd's iproute2 patches.
 
-> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-> index 5ec092f7cb6f..5891ac6b1f01 100644
-> --- a/net/xdp/xsk_buff_pool.c
-> +++ b/net/xdp/xsk_buff_pool.c
-> @@ -459,15 +459,21 @@ void xp_dma_unmap(struct xsk_buff_pool *pool, unsig=
-ned long attrs)
->  }
->  EXPORT_SYMBOL(xp_dma_unmap);
->=20=20
-> -static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map)
-> +static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map,
-> +				    struct page **pages)
->  {
-> +	dma_addr_t *dma =3D dma_map->dma_pages;
->  	u32 i;
->=20=20
-> +	/* The CPU reaches RX frags through page_address(), so pages also
-> +	 * need to be physically contiguous when an IOMMU translates.
-> +	 */
->  	for (i =3D 0; i < dma_map->dma_pages_cnt - 1; i++) {
-> -		if (dma_map->dma_pages[i] + PAGE_SIZE =3D=3D dma_map->dma_pages[i + 1])
-> -			dma_map->dma_pages[i] |=3D XSK_NEXT_PG_CONTIG_MASK;
-> +		if (dma[i] + PAGE_SIZE =3D=3D dma[i + 1] &&
-> +		    page_to_pfn(pages[i]) + 1 =3D=3D page_to_pfn(pages[i + 1]))
-> +			dma[i] |=3D XSK_NEXT_PG_CONTIG_MASK;
->  		else
-> -			dma_map->dma_pages[i] &=3D ~XSK_NEXT_PG_CONTIG_MASK;
-> +			dma[i] &=3D ~XSK_NEXT_PG_CONTIG_MASK;
+> Todd: push yours and ping me when I can send a new version of mine.
 
-Hmm, aren't we being overly pessimistic for the Tx side now? Tx needs
-DMA contig, but the requirement of contig pfn is only for the odd frag
-behavior.
+And me as well, so I can update iproute2 in time.
 
-Would it be possible to do the pfn config check in the fill ring
-validation, or would this have effect on the performance more than here?
+> Matthieu: Does the history on my patchset will be preserved ? (I am
+> terribly scared about Sashiko boy :)). Will I be able to just sent a v4
+> and the rest will reference it ?
 
-I'm OK with this, but I think we might be regressing on a case that used
-to work for Tx. OTOH, we'll get a weird asymmetry.
+Sorry, I'm not sure to understand the question. The mailing list will
+still contain your patches, and the links will be preserved if that's
+what you are worried about.
 
-Then again, who uses unaligned! ;-)
+For Sashiko, I see that you are replying "same as on vX": don't hesitate
+to add something in the body of the commit message (e.g. it's OK to do X
+because Y) if that can be helpful to other devs/reviewers, or in the
+note section (under '---') and addressed to Sashiko.
 
-(Let's see what Sashiko says -- I'm leaning towards being happy with
-this!)
-
-
-Happy weekend!
-Bj=C3=B6rn
+Cheers,
+Matt
