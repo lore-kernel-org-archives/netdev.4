@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473863;
-	b=NCfp0toolgasVIw3jiCr5/hMoznbA+w87jjA9tLljeUB71iAYhUySdR/kA33VTDupOff
-	 9YnLGsjp/0LdGY3o98OnovCqbDMV2Rt1CLOsKfNxgt2pSncKCvyHrfTb6WX+BfsbFBsRS
-	 JYavmj0oIGlv3E4r6Mr+ilqCCOgWedsXh0/m3BgZWCHM8/U7rXsmjb+8X9pcVdbUTsNbz
-	 nCStF4wasR66/CzH3hhmyBs0uBmw7yBXZzSniPeCKWuCRKYXauohjW957WHH6hRM9nCXe
-	 iEccpwEwcfawQmONFP0us1vRPvuq/akyKiROVIkrcmHfe26yoIR3pmsJOrM8HpBCyeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473863;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=uGkaye+bQDv3ziH5RqrxHmxM0FFezopKNJ6DpHcqq+g=;
-	b=K2hszCe5ybptl2BUxGxGGUFT+w8Jf8VGZW5Uo1sfFqsSdHCnIryeMMuUg7fb6SvTkxl1
-	 byaG3yG3r812XyUKmV3rxZCKTVijM3OzV+ajv3v4Fawlqu1by7FbcIP5ev7u2S3/rKcNd
-	 Gb4uP6+VGw7HuF6P3sMCepnkqSP4EbACwBmmhlOowxQFGQqWoiZGEe2KiivgoEeNJKlrx
-	 kqoT9nmpH0Lye/O2FP2MUXkPU4EI7BKlaoXWGIcwFC0pJmHOJANd2+e9a+IT3vi1Wmk/t
-	 ruSe9HV2yHaauzeiLscV63YiVuUcBvT+gFh8D38NV9rEBvz22lixg39ZkVg7eWnSQ1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLUryvkF;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796474476;
+	b=kYEqJQ2QeG6LgS5KEWgBIiouH8kchSn4x2tggcZqo+4fa22daFrzYuF4BEoN7/1uH89j
+	 ZWbS6ooI0z55bEbsTi9bwam1JkMS1UQ7CFQEXqDCincEg1KRzXb/bDMTlEDz4bT/dz/Ge
+	 5cNCBGLLLvjygAYz/nnc+zZObHxfN0prTw5chvv7Pu9shQ/uSaL9pHPKe+KFXIz7PmeSD
+	 9NWJ+P4C6itfZlH1PftgnDDJJ4dyqix92CCLO4grJozbauj0y+/bHbKHl57n1+i8Qwlmr
+	 udsgyTUxZh4WLVyp5SRs2df0mM5v1X/o616r/GwWgGGPJ7u4OcV5AA0SABxscG5Prcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474476;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jm7YVAetFF88xGihN9GirWvuc5eHgMoLzkWDDhPtrVs=;
+	b=tQg75ioeGb31jnPcR3wtNORMirIjl7uQ7zMcx14KDEYFM0n8BlYLEjOlb8ZLTwMGzO17
+	 NhcWo0X902XqnrhOq1OZfPcXfcNsfEEIm8N6bwg21Z9N22ZQlOzJdUApvAoVRsavbNBX6
+	 3QL2/xc8KYIk++NYd6g3RuWcJ5OfimVYFMBNLDloAOkhqWYZHZBUoyirErU7QnkGHPphF
+	 q6oZQHr9EYgG56VCEyCG8W44K7dr1f5QQe8QppiFHbR/6UFJpA3OfdGnDSMhhbxNdVt7X
+	 98w4urt2P9A84SWJuNm9zWDhpY7vuynpiq3h3Gx+izJdW4+LrizjnPoLelp6RywRevw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GttO0lG6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21E3606A334;
-	Sat,  5 Dec 2026 12:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D1D606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLUryvkF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3ED1F0092B;
-	Sat,  5 Dec 2026 12:31:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GttO0lG6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796474476;
+	b=RsKIAtn7DFZyEE/LbEWt7WVhxvQEeBnz3hf9MTzRJY31fdBqNc3zpiVB+PVc92guELm4
+	 wMCnH+xTQiOdGYuNTM4bc3P6Xp1oeME1JudhtHGMqQBHo7qEefu1ZqC6mJZNc2JhBxscm
+	 REZRwa7WvDLCVsANujUV8lRgg4c8nM3MG4ZG6Hf6KcXp8YEcfV8Cdfe0CTuZqNif+9x2Q
+	 Qp7U7oxmSHWw6+664nwWQrKy3J3sdTMU4mmRX3S6XRhj41A4OFMojVXUH457oivboenhk
+	 KEAhff9CAvVkXqnqX/e+OgA0ru85lVObYnNBftf9t8z9pxdFhGlpsS0j7exJTaUxAYA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796474476;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Jm7YVAetFF88xGihN9GirWvuc5eHgMoLzkWDDhPtrVs=;
+	b=KGll9n951ijf5k0iLQW2SsiUB1CXSgSlx3t1fkLhXogsVT2TxnxUzLo9NnKu+piIQq1j
+	 OxF4M3tjqj/LApJQFQYYy38wsHmVtEbwB4EJc38ORcwsIAhaGTCIYGkFFOHfC00INL7Al
+	 n73mtkmxgR+IxC11qGahQHgXeXa+N04/LUWR6qV8SFVngkfDOiULtY6SkM79k8aT+3wjC
+	 Y/2tE71myzLL279BUaM0QeeFBCrhc3crHr50Q0TOS13sWh4EHilMxZ2t0Nc6pMLsduW8I
+	 jO0E9P0XaBuVgOtFgP1PowTmFQC89M/LwOYvexwDQOwMs2uPNGGz+oJ1UThjUPmmN4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 920811F0092B;
+	Sat,  5 Dec 2026 12:41:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473863;
-	bh=uGkaye+bQDv3ziH5RqrxHmxM0FFezopKNJ6DpHcqq+g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hLUryvkF8AUcje2+opkohhTHXrF5VDW5fwEbwWv2igVC5LRaPhdXXOw4REymOtH2z
-	 zU5sAzxGaN/UdXv/fSa1qHw9fOtYQZfo0373k8karpNh9DbRmXezuSP+pnOdIufTJj
-	 tf6yEp6ra9NwW+1m1s03cpUkvHTM1K+kuhDaL8yJ+YteZt/aodbLMTGulvizARHag0
-	 rRvTPoguuHRTwu7dE5gFZK02aWMnJfNbth03buEupr4O/rGv6hYCfKSC6po1rsWqWQ
-	 PF/QArBKqLlrtLC/O9lniIq2Xf2tt0WT/S73dEzHn6Yrn4l8lViHKx0TwE7doPTQUn
-	 9Vky41CpAYnnw==
-Subject: Re: [PATCH net-next 2/2] ipv6: keep a superseded pcpu dst working
- until its holders notice
-From: netdev-bot+sashiko@kernel.org
-To: ralf@mandelbit.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, linux-kernel@vger.kernel.org,
- dahern@nvidia.com, andrea.mayer@uniroma2.it, antonio@mandelbit.com
-Date: Sat, 05 Dec 2026 12:31:02 +0000
-Message-ID: <179647386221.3146.9662783054271208111@kernel.org>
-In-Reply-To: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-References: <f595ecd06c4bb9dedaedaa5205b05bd46702d837.1796382820.git.ralf@mandelbit.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796474476;
+	bh=Jm7YVAetFF88xGihN9GirWvuc5eHgMoLzkWDDhPtrVs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GttO0lG6fKlJ4xuWIhWDEeAjh6ZKuKY+ZfcTYpAXMJiEEXWnm0L1W3AEx4AkbSR/4
+	 ouD9CBEEjj6HBNfWw/R4l0w6MHs60WuIyoUsT7FMoX5LklBX7cBvAnNPIb//zQ/Qu1
+	 7FaDVwFeVbcyZ+9I5pBGYzl5Nj4REgIpjo6H0XJa7RIyWeAcgNcf2AZlDjfFGcL3kH
+	 1Wg+VEbnOXVX2N5xRFIPD667O/VexR+Pdol+9phROKk4aF5tgPR4QkYg8wo1bWI+po
+	 3IybNfMs//gUUfd7xNEvjuKaJ9JC0IiET/Vjvy2vWs9UIewFGcmj92UUR17u6Wv7CA
+	 9zEj4lEl2CcKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2397C5031E;
+	Sat,  5 Dec 2026 12:41:15 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,152 +79,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-sched-htb2-v1-1-d29d1830114e@certik.com>
+X-B4-Tracking: v=1; b=H4sIADn+E2sC/yWMQQrCMBBFr1Jm7UAbbQWvIi4yk2kTkUQyqQild
+ zexy/f4/22gkoMo3LoNsnyChhQrDKcO2Nu4CAZXGUxvpsH0Iyp7cegLGbxezpZ45HliC/XwzjK
+ H7z92hygFHofUlZ7CpWXajKwKUraRfVMq0ZWUXtg87PsPhnqV2JMAAAA=
+X-Change-ID: 20261205-sched-htb2-743abc5cf6ca
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Fri, 04 Dec 2026 20:27:14 +0000
+Subject: [PATCH net] net/sched: htb: keep dequeue start in the active row
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, kaber@trash.net
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796472378; l=2081;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=Fetw1bCyAhWxGN7niv97DEbzaI/cxvaCKdOgERRjWKQ=;
+ b=eSgWomT3aJTl5EuGQ/x57kU44eoAiAM1SNfhEiSti077Ztv9OQ+KA32TISJBUdP7PDa6p/CFY
+ 20hbbujDwOABky/koKn1IMxycY8IUTm8bdp/HHeMTOjEy9Oth6y8XOr
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+A leaf qdisc can drop its last queued packet from its dequeue callback.
+The resulting backlog notification deactivates the HTB class while
+htb_dequeue_tree() still holds it as the start of its scan. If another
+class in the row is not ready, the scan cannot return to the removed
+start and spins with the root qdisc lock held. An unprivileged user can
+trigger this in a user and network namespace; a KVM guest stalls in the
+transmit softirq.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+When the child returns NULL after deactivating the class, look up the
+next active leaf and update the scan start if the removed class was the
+start. Continue scanning so a ready sibling can still be served.
 
-- [High] The fix is incomplete.
-- [Medium] The patch puts a stale nexthop pcpu rt6_info (rt->sernum != 0)
-  on the uncached list.
+A reproducer is available on request.
 
---
+Fixes: 256d61b87b2c ("[NET_SCHED]: Fix endless loops (part 4): HTB")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Tested on net e9d78fc6741a in KVM (x86_64), as an unprivileged user in
+a user namespace, sender pinned to CPU 0:
+- base: two trigger runs stall the guest for 19.7 and 19.8 seconds.
+- patched: both trigger runs and both controls finish in 2.0 seconds.
+- tdc HTB and netem tests: 29/29 pass on both kernels.
+- W=1 build of sch_htb.o (x86_64 and allmodconfig), no warnings.
 
-ipv6: keep a superseded pcpu dst working until its holders notice
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
 
-This changes rt6_get_pcpu_route() so that an invalidated pcpu dst of a
-nexthop-object route is put on the uncached list instead of being
-dst_dev_put() when it is taken out of its per-CPU slot. The slot's
-reference is now dropped after an RCU grace period, so that
-RT6_LOOKUP_F_DST_NOREF readers are not left with a freed dst.
+ net/sched/sch_htb.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Link: https://lore.kernel.org/netdev/20261201174021.7211-3-dsahern@kernel.org/
-
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 39bcfa1ce01b1..df4d670bcfa60 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1499,8 +1499,8 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
->  		prev = xchg(p, NULL);
->  		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> -			dst_release(&prev->dst);
-> +			rt6_uncached_list_add(prev);
-> +			rt6_dst_release_deferred(prev);
-
-[Severity: High]
-The commit message describes two problems with a superseded nexthop pcpu
-dst:
-
-  1. dst_dev_put() turns a dst that is still held into a discard.
-  2. The slot reference is dropped without a grace period while
-     RT6_LOOKUP_F_DST_NOREF readers may still be using the dst.
-
-Is the same pattern still there in fib6_nh_release_dsts()?
-
-net/ipv6/route.c:fib6_nh_release_dsts() {
-    ...
-	for_each_possible_cpu(cpu) {
-		...
-		pcpu_rt = xchg(ppcpu_rt, NULL);
-		if (pcpu_rt) {
-			dst_dev_put(&pcpu_rt->dst);
-			dst_release(&pcpu_rt->dst);
-		}
-	}
-}
-
-On a group replace, this runs synchronously under RTNL for every IPv6
-member of the replaced group:
-
-replace_nexthop()
-  nh_rt_cache_flush(net, old, new)
-    fib6_nh_release_dsts(&nhi->fib6_nh)
-
-The member nexthops stay live, so readers on other CPUs can still get to
-their pcpu slots. Suppose the dst's references are the slot plus the
-child reference of an xfrm bundle B, and B's call_rcu() is already
-pending. Can this sequence free the dst under a NOREF reader?
-
-CPU1                              CPU0
-rcu_read_lock()
-ip6_route_input() takes the
-pcpu dst NOREF from its slot
-                                  fib6_nh_release_dsts()
-                                    xchg(ppcpu_rt, NULL)
-                                    dst_release()     /* 2 -> 1 */
-                                  B's grace period ends; it does not
-                                  cover CPU1's read section
-                                  dst_destroy(B)
-                                    dst_release_immediate(child)
-                                                      /* 1 -> 0, freed */
-uses the dst
-
-On a single nexthop replace, replace_nexthop_single() swaps nh_info. Then
-nexthop_put(new) reaches this path from an RCU callback:
-
-nexthop_free_single()
-  fib6_nh_release()
-    fib6_nh_release_dsts()
-
-The grace period problem doesn't apply there. But wouldn't dsts still
-held by sockets, a tunnel dst_cache, xfrm bundles or queued skbs be
-blackholed, just as the commit message describes for
-rt6_get_pcpu_route()?
-
-A nexthop replace looks like the most direct way for a nexthop pcpu dst
-to be superseded. Should fib6_nh_release_dsts() also use the uncached
-list and the deferred release?
-
-[Severity: Medium]
-Before this change, dst_dev_put() set dst.obsolete to DST_OBSOLETE_DEAD.
-Now a pcpu dst with rt->sernum set goes on the uncached list, and its
-obsolete stays DST_OBSOLETE_FORCE_CHK.
-
-When the device later goes down or is unregistered,
-rt6_uncached_list_flush_dev() does this:
-
-	rcu_assign_pointer(rt->dst.dev_rcu, blackhole_netdev);
-	...
-	from = unrcu_pointer(xchg(&rt->from, NULL));
-	fib6_info_release(from);
-
-It does not change obsolete or sernum. ip6_dst_check() then returns early
-for dsts that have a sernum:
-
-	if (rt->sernum)
-		return rt6_is_valid(rt) ? dst : NULL;
-
-So the rt->from check, which rejects other flushed uncached dsts, is
-never reached.
-
-rt6_is_valid() compares rt->sernum against
-rt_genid_ipv6(dev_net(rt->dst.dev)). After the flush that is init_net,
-because blackhole_netdev lives there. For a route in a non-init netns,
-ip6_rt_pcpu_alloc() took rt->sernum from the original netns. Every netns
-counter starts at 1 and goes up by one per FIB change.
-
-Can the stale sernum equal init_net's current fib6_sernum? If so, would
-ip6_dst_check() accept the blackholed dst? The socket, tunnel dst_cache
-or xfrm bundle holding it would then keep sending into blackhole_netdev
-until init_net's fib6_sernum changes.
-
-The commit message says rt6_uncached_list_flush_dev() detaches the dst
-"like any other uncached dst", but other uncached dsts have a zero
-sernum. Does the flush path, or the move to the uncached list, need to
-clear rt->sernum or mark the dst DST_OBSOLETE_DEAD?
-
->  		}
->  
->  		pcpu_rt = NULL;
-
+diff --git a/net/sched/sch_htb.c b/net/sched/sch_htb.c
+index 1ba67b121..63403112d 100644
+--- a/net/sched/sch_htb.c
++++ b/net/sched/sch_htb.c
+@@ -917,6 +917,15 @@ static struct sk_buff *htb_dequeue_tree(struct htb_sched *q, const int prio,
+ 		if (likely(skb != NULL))
+ 			break;
+ 
++		if (unlikely(!cl->prio_activity)) {
++			struct htb_class *next = htb_lookup_leaf(hprio, prio);
++
++			if (cl == start)
++				start = next;
++			cl = next;
++			goto next;
++		}
++
+ 		qdisc_warn_nonwc("htb", cl->leaf.q);
+ 		htb_next_rb_node(level ? &cl->parent->inner.clprio[prio].ptr:
+ 					 &q->hlevel[0].hprio[prio].ptr);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796382820.git.ralf%40mandelbit.com
+2.43.0
+
+
