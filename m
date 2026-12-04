@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410149;
-	b=JA+Av7wRXwPUo51Be0YNrFL0t2+H5Eaq2WyQoPzdv15rjBdo/xofwQ33qnvXA3pONsov
-	 v6Ej49Afm66m99CSQv17Ke/Ls0PMPbRjX4cydfjxJlChWDV8cBY5QmCnxnhwuTjT9Lsrc
-	 8Xrl5YVfvCTm2qbaB3LnEq5lL8xutLDTuNICWoKvPlRoz+asVDaFkTH1sYtd/v/WYl2/I
-	 uR3WgFzV1BjGoKfVo22MCAc8jc++/L6wfHhUDeZvvdWQ8CsIPrNZ33DqZwIpdJaWWgKl3
-	 bx8yauHeQb0fOi3WZfnrFY/GrV4LQbKBTUYzBrmYl5az9x8vaNw/q1sHwx5H8RVwUiw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410149;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796410151;
+	b=r1de9ZfkHCHTdKsmZgvvvxgmIE3XNtDhqGlFGEt5Xfs/hdQEWObVuGYGqR0mOFdXqIfP
+	 1VWDoI46CCMZbIM9YtenhAMEaDThBXEsXfYV9lgzUj8l8QYnP8U7gZ0t5BjkKNcBa5Bz+
+	 qPYaC5j4lW/JG4IA7dz2noOoOCgel7nGByxY8EDwmShCWSQn3haPXOBNnA0LdIIXJLSpF
+	 4x80V2/ISc/hOTbhDk86dXXgCzofSfRKYEVulXc9M+JYmPPTdMDkt/b4pyWHPtlz8LHYs
+	 RR9D/BXGu42RijLwUlOCXt2u9wYSDfXRcgSno4gZtnytznOBNhQscuaWq/A9gHekgYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410151;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-	b=jbr+77YR4cP/JQ3Ishvkal5TLxPi5ZtoKmKk9wFWQ7+ARUGqG8XYUuJqjvDGY6FtRKwP
-	 AfklFNMPnXPewdyZZ0uGS08LudRtMatng6GbCN4lYeNum6Eqrcb/1vYxxZli9bgTvlu0D
-	 ihUc8qnL0fusWPTR2TNYzsegN/MGtk8vF3hAF5bmbDS808ENaME5yU0f+9hHvplStoNbV
-	 Ay+oykCXV72I/W2yz6w71GT4W2tUoKnvwWAPuJFMvVqmQknNtidySeb98Q3F//VHwE894
-	 1lIO7oLzbMmD0QcqdfXK5ha/ZpNkj01bbndswoPa0NhTayM6u7i4uerJ+TrTqEC/LCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sa6tffx0;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HHWuxUys639vCqmkoZvTNoRCWrtSeax5DMTkVx+kyZQ=;
+	b=xRYyJKM2qikt6EZTeEkqEcoPbcrbmFoIUAF14zUsbcSCLWEnZRdMHRVvDo2jj8aCnfSR
+	 WpVdH/TdzpJpsf/R+EVdtN9wX6u/juVJmFftuEeg+6vc6GThZedCVfVJy3LxfoXLK9PzF
+	 +vVv7DvpsnemEN1xqKhqXddkkEAZmgtoBNPT6DnDLTyUd7PVEi1laJZSkcGQPcXJRp/k6
+	 Dpad393QG7Sve730bwc1uQBaojx7R+LLyOIqhjB//ViELU26qOzHYpucSeuOaIICLji8l
+	 Xx9YCOWYjU20obkBJ3I4I3HPwpBF9pJa7UWeH19osoHNjruMJ+0axL9UU3m5c+3KmoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ICmWZ3t7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4393D606A336
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4393D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D4FA606A698
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D4FA606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sa6tffx0
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so2605300c88.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:49:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ICmWZ3t7
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so879a12.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:49:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796410149; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OWlT/Qma1uvHUtnRAW4E5nJI7EZdXbGip/Tu7F+xavrzb/K+3R7yPB2bFbL3W+SyJk
+         4cb8aJ++/UfUImJedCrGWz0WP+JJNb3pz407qIHryhjmvsdP9iRslmVuLKaY6BCLUuvg
+         QYCmzPgiUbz+72vc7qPB5zgBAn3/GC+7SJfmuiEi8pa/rXr5X2mvcevE5ux17mfKczZi
+         hO1YW/IgWfi+BbI9soB+ztWP3cyR7k7AiiK46Fw8Jkb0TuFZx88XTGIOdSyzDMH4pUbh
+         DEWad1oftyNI+yGDWXkQiQxy3cerMGevVLUnE/Bv5dtySjVB7Ipnos+HCDFkwVetkNWA
+         TJrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HHWuxUys639vCqmkoZvTNoRCWrtSeax5DMTkVx+kyZQ=;
+        fh=11bw4lRRNZ9t72EeX5ACafCpgbysXkIgLqkBoNJtylc=;
+        b=TF6BBxAM8SjIidyrH8ZOOyD++ZPSCHk+PTbgp+Lx3XmVJif5wlkzzppNFtQ0wA1jYY
+         HlKvqLQG5rSlTt4ysryVss6MhYJ0DOVHlCKqmwA+ai1gwboEX9iwfuSMomjA7HGEEnmA
+         krCnBKNsbtzkhTb4LPU68/Ab3N9rIUuQ+Qn9PDRdGUzjx9VYCIJHNqlmu4GouJPJ3COC
+         bLav7mz96+PUSAaDnxN5augFVLZnpO8wUgDOWInBPNKVkLJwyq7qKscBZYc1BZv0xsL/
+         nG1zz1X8AzYTi0cJBrbGDZFdNZX9lhVI9J7VBoIIxEKJLiHob3/W+Tf8QkbvZMrGT5Ks
+         bCVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410148; x=1797014948; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-        b=Sa6tffx0b8jbKonIjO+gQVFdHMxq9yECRkipd1L/4+edMVe41KyZ63rEdAogybEvas
-         31CwA6eTN7oEJTgtq0sZg5tPmKagD/9oVIeuw4yzE8xxlkMLsQSxswAION+/lQMu47a/
-         SJdkYzXiU9wHAQtrR6cdK56bjMZL2lmWxu30Pw4qmDaqKpCJZdWthuiGqWTYDcCtaUPU
-         mUFrKHmjiKdJZ3MXfe8PpupilumFEq0BqcietjCW9UJsazd/5V2PKNvPUB5rR7wmkDLG
-         fvy6q1WxKIiStZ35nF7EsD3v/ftX+B5MeEsIu1nJ6ikuC9MKVKIh6qDwBYxnrYCsTLW5
-         XInw==
+        d=google.com; s=20260707; t=1796410149; x=1797014949; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HHWuxUys639vCqmkoZvTNoRCWrtSeax5DMTkVx+kyZQ=;
+        b=ICmWZ3t7jLibf6OZE5lt3Cti1uyJsvd7GRJ1yRLt2t1+URB5BuO8T4+bkAG4RaCmWI
+         ehQ27utAwioAo4Jy7X00goeKkWFMJvsM9MQQdtyYhgR6ToCt5JdCp573OiineN8XOgF3
+         jfSrkJMpgb/TwKAOz4RUy2E2fs1TRAGQ/y6BtdQP83l8awycCPDVZz9Ee2hT0VN+P4l2
+         buiv7H/yep7KP9yCwytW3A1wrfSxoLwLpiBGhBjhp4CAnM3Qo2y3XBvqyEtvh6bHDrc2
+         K393vYgE48ZHHEjRoraiE/hf9B/MzCW6T4TYB4KUAEPDYn4Gh8Qa6kW9scF02Zax6Zvq
+         6C6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410148; x=1797014948;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-        b=WUKPByv0HzzritvUYUeUNwA51cVd2JG15XxoUJkCAq6FyqnuWQWOeD1da7gquh3qRD
-         h38GqHbxAc7JLDviS5g+xAuXO6CWFP8OGE7FOwfEBLt//0Af6d5Ou7g5SyR4Yc4GCWnf
-         uJ3tQn0ZQ4AojlAE9oIOxtiDFA8YGL9j0xWppk/oUys0kpO8ZRBj/1x1PF2LCd5AiaH+
-         fDyFV5f7tZBI3sJdnnFiMH3u313G4AJmpD/uvavd8FySo4GaoABF2gOY3JLHAp9xoy85
-         WO8Bd1cqOphMQvNbH+OO62r9LdPCafHDirnLgL7Xfv1Paga6/ymNyq6xc5A+iGuQmH6C
-         E63A==
-X-Forwarded-Encrypted: i=1; AL+hErG7eUu28y+y8Q0AeNYyhjidM3SvW6+Ho65s3KrWCVCG+OsUFvLKyRZfFmRhh0BWU3B6ObZSMbc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UIfKSjr5zObY2os39wC3OGGkRjx1WvecvpmJ4CwdzKrgJpmgL
-	WN44EFuG5iXxYXmNth0USiNGz/fHayyWnkZIXN3SboxKn3Tx73R9uS1b
-X-Gm-Gg: AZFdTZcv3jZ1iynNvdPMRTNDsHSxopAANJtvpN4aEfeVrWcodpc3IbChpLe6siXgJYX
-	aoCKlY1d6WWCvqnPySCHADcIrWG5Inuy2YAezyAN6p83hUMu59K4NSUofxoD76ZjlecqKU2mzsz
-	Y+6DPido8NGc2vWE5XiHd4QaKoB5Kp2QHJzF8GahmpkHPCDhLjzsampbTzCCEwGr+n/yR8x6xvR
-	pOxOl7J/UTcwaEKNKbt3wT3nF6iT0wORdDxYNQJllGtXNLG8O5QUZ3dVnIjDbrMSyxHhCXY0JP3
-	dXXrUA6BszNPAiap1B0z64ufLRQ40qeM+GCgml4ueLRRdzwrvwY3+IDwEse2WMZCOlsPMOnErXc
-	0J9m2z6pQLIqoiuCE5H5DPze59Bg6qAv2hG0RpnSi0ezVVUBqm3YaMB5sM94Xu9OXkrRV89UA9U
-	nGUKF/PTA+4YYoxMDD668rqxcBGWU74aJHAk8uBT+54AdBfu9dWrF8jxJQVcJiNgnXrQpCv4pTO
-	zEN7QzHNIQc3qSQRB2EdWBHBvFwi3IwOdHil8Ngb7Dpir/sAPA8R2uT+ilJb150KtzRHOuEz3Vn
-	bRWjqQiBBD0HQ6UxWpHLdkoy/f8wDV8sXsWVp8VyXVxH22K5jaT4apk3VXv+h35Prv9VXwxA9vv
-	X4u9gXTOsRKAu
-X-Received: by 2002:a05:7022:b0cd:b0:1b4:f5cb:ebe3 with SMTP id a92af1059eb24-1b5d97b9c0dmr1905828c88.16.1796410148399;
-        Fri, 04 Dec 2026 10:49:08 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm10166434c88.0.2026.12.04.10.49.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:08 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] ip6mr: Take mrt_lock when filling the output list of a new MFC entry
-Date: Fri,  4 Dec 2026 10:48:41 -0800
-Message-Id: <20261204184841.1686426-3-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204184841.1686426-1-praneethb2002@gmail.com>
-References: <20261204184841.1686426-1-praneethb2002@gmail.com>
+        d=1e100.net; s=20260707; t=1796410149; x=1797014949;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HHWuxUys639vCqmkoZvTNoRCWrtSeax5DMTkVx+kyZQ=;
+        b=TnLp1+QZF2eBQAuKCY+rt3SDca1+FmwmxB4WpchI3AaFbtTMzEq6KPSeSE9j43oVVF
+         dBT6A1b6KtH1K/4x60yEIyiRN40m4Eo/20FzoOaY9QzNHbB82Q/39Ra3J/CoTe9i5zcb
+         vgofvPo7vthH+quTKvhAcaxsjQzcKN7onuqJjhrQTHrw82xQ4/OyomDYAKzHYUDNm2XJ
+         8GiAPREdE+K5ZN/x5EIZ4y2X5hbtUKNJMZ/zD+CsiHEwifRXTJxaz6+aD/4miF1rSPge
+         cPM434IslSKL16ZOZ34wNn+D1Tac4EieLiio+nYKjviGbgI30zngYhqRa+uR7Pmu8fUj
+         vIhw==
+X-Gm-Message-State: AB4q+uFaZABpX+cU14X+R2R6dJiaqTRJS1lxRMay1pg0s3fZGIg+LjW/
+	7aubhwtkaOx7IgOknzZCO+fJzNY2H+E+XQPds5mzLHmFnQunWx5+Z/8dMU25zgj81ovfE3egmns
+	vXUOYro7u/JYFBA86z2pUqFXuVRpj068uT5kB2hT2
+X-Gm-Gg: AZFdTZejD/HZHR7u0CeK3FapM0G9Dfz3X0g2JQLzeSRGuCWnrtb4C3vmguKJYkVxhrU
+	Uoj5x9Tk6pWnWfLTrkBYx0C+t8i5Q7oGfEo0TGfsOtIhZURgtOV9/a45PAZCYYw/i2e3vZFQ4Ru
+	5NkWMfcUl1h0B/paJorx2KcjukU7IP1KWEZdmvaRGb7JCmZ85xK1CDx7vKmyow2+Qb8gPlYrkKb
+	O6+CCgQx+0oAOiDrYYbQ3k+ncyAegFFMoqBw4U95uk6UdBya0dKCXknT/i2XRcQnrtp49bcK7AA
+	g25uwrjyNezlBOw98aSw4bQ/8gnazT31pTpisTNUKkzQY9D5iPW2MEzS28fVqpfC+ecHBb01AIy
+	pLvV4qHOHSD7h9N6c3B/mcFzcMxrBQPQ+MdSMsGghLoeTb+q+g/PufBmgFcVAdwIIdXbg35WWwg
+	WALk8Cl7L4trH6Asq3c3xbvvbofMipCJ9+OlPHthvPWJvcGY0=
+X-Received: by 2002:a05:6402:e8d:b0:6bb:c9ea:bb82 with SMTP id
+ 4fb4d7f45d1cf-6bcd91beea4mr2533a12.2.1796410149157; Fri, 04 Dec 2026 10:49:09
+ -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,67 +104,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796329894.git.tavip@google.com> <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+In-Reply-To: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Fri, 4 Dec 2026 10:48:57 -0800
+X-Gm-Features: Aa3M54rmc56HWwjnoHA2V5la-LXkaKjmvD6qOfB5UabLHMZPY8ZQxCZHfpPAaAc
+Message-ID: <CAHS8izMK78wmAiYvsLL4XAamu_UwnyCE=y5+YYDBgHEKSzS6dg@mail.gmail.com>
+Subject: Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable
+ kTLS RX
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ip6mr_update_thresholds() reads mrt->maxvif and mrt->vif_table[] to
-fill the output interface list of an MFC entry. Its comment says that it
-is called under mrt_lock, which mif6_add() and mif6_delete() hold while
-they change these fields. ip6mr_mfc_add() takes mrt_lock when it updates
-an existing entry, but not when it fills a new one.
+On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com> =
+wrote:
+>
+> Add an end-to-end devmem.py protocol regression test covering unreadable
+> net_iov skbs on kTLS TLS_RX decryption, verifying that configuring
+> TLS_RX on a socket with queued unreadable devmem fragments rejects the
+> record cleanly with EFAULT.
+>
+> Bind the devmem RX queue directly from Python rather than via ncdevmem
+> so the test owns the TCP socket and can install TLS_RX while unreadable
+> devmem fragments are already queued.
+>
+> Assisted-by: LLM
+> Signed-off-by: Octavian Purdila <tavip@google.com>
 
-This was fine while MRT6_ADD_MFC held RTNL, like MRT6_ADD_MIF and
-MRT6_DEL_MIF do. Since commit a4c98421720a ("ip6mr: Replace RTNL with a
-dedicated mutex for MFC."), MRT6_ADD_MFC holds only
-net->ipv6.mfc_mutex, which the MIF updates do not take. A new entry can
-then be filled from a MIF table that changes during the scan, and its
-output list may match no MIF configuration that ever existed. Traffic
-for the group is then dropped, or later forwarded through a MIF index
-that was reused.
+I would drop this. ktLS + unreadable is not an interesting use case
+worthy of a test case in the tree. It's just an LLM-ism to add a test
+for everything it does I think.
 
-Take mrt_lock around ip6mr_update_thresholds() for a new entry too.
-
-This was discovered by a static analysis tool: Clang context analysis
-checking the locking rule in the comment of the IPv4 twin,
-ipmr_update_thresholds() (an LLM was used to turn the comment into a
-rule); the IPv6 path was then found by code inspection. The issue was
-not triggered, and the fix was only build-tested.
-
-Fixes: a4c98421720a ("ip6mr: Replace RTNL with a dedicated mutex for MFC.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
-
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested, and I have not observed the race
-    myself.
-
- net/ipv6/ip6mr.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index abe2116704c5..cfd864c538a8 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -1524,7 +1524,9 @@ static int ip6mr_mfc_add(struct net *net, struct mr_table *mrt,
- 	c->mf6c_origin = mfc->mf6cc_origin.sin6_addr;
- 	c->mf6c_mcastgrp = mfc->mf6cc_mcastgrp.sin6_addr;
- 	c->_c.mfc_parent = mfc->mf6cc_parent;
-+	spin_lock(&mrt_lock);
- 	ip6mr_update_thresholds(mrt, &c->_c, ttls);
-+	spin_unlock(&mrt_lock);
- 	if (!mrtsock)
- 		c->_c.mfc_flags |= MFC_STATIC;
- 
--- 
-2.25.1
-
+--=20
+Thanks,
+Mina
