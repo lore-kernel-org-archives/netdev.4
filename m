@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413618;
-	b=FLMSga1/IpjU9UFsa8FvQ3uQlfEsbQk8apX/aVIFyn8UumIPGVVkm8DP3M/qW5AWMu9F
-	 Qwe+DJedtpDyBNqt1aXkNOfMJY25MSMd2n4NdHHGbGxCqvKXDU8+P70u2DlUL1kknVFfi
-	 mImx2UOrinnro28/IffCKcJK9AMHPmU5JTkNh7tMURPscFHrkhmvEzE95+3YoboLOoC+a
-	 OSkv3A3iollCbkIizWYNBgW4C9GfE91pFTazbzjlFK5SR5gVfFVAe6lVDX/Xr587OHkh/
-	 vMc4oTwEWHvR5fAlmxAN0a9ehN0ko5vzj+Qlj9AZ/rdeUd8d50bNIO84Y1lDWV2EBoQ==
+	t=1796413619;
+	b=hy1YyMiRxGOGol75i+7lP7+dkgXh8yotyP23FhpiUUBq81ATHRbvsGz+9p2FKlNim+dr
+	 BKhw2/RoI3RAe+sAI4vYraNNFBeO2Am3H85YjaweLsFRqQ9yumc3aXTX8wNF2Jlz0Befi
+	 5dvaVwv0dh6OrMtamHlbVpmQm91hGADwYoSM6kARhuSP0kQ+M5wy7UNQbJdGODEhW+Htq
+	 CBGOtgzf0lg6KrX1oF7WInYagyXJ6Q/dcz6xPHvuwxI5TafEhBe9wgih9MQ8o7wEYOuTI
+	 X35ABGNdkUH4xYzGfC4EhoRYk7mqE9ZN7G7A5Cxds3uZgfso9qYC+lMKt1jZ54CXLxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413619;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=B815Sf6bduzPc3DZEZODsXRLzdQ5/ZYRopDsd0+3+ls=;
-	b=xvEOZ8OpMKs/IIhs6KBaLggZzB+bp75Vawtj4lV+HiXq7PdwX2doLHwqEOsrszgI1TvT
-	 EkDXu4Z9hLwZychlj4OoXMHiLWmjiOQUXPtIrX9VNm1BCAEpTcKNl1S5gwgQMdLI0WSAr
-	 WYUE+YMjPmXYIaEp0yJxzD+dnnHR9G5Lh/U5Gcdc0iiWwzIJssNW6b0YRgwusadwQYpW6
-	 jlKw8Y7pMmSOL2vcVkrDGTWzaSyRfUcP5EZjB12K5zE46ne6Nbm1nNKXRh4hjT7om2JV4
-	 hGG2pznh9CtsMz00uOpox4EapwKt2tRRSqVy4XMqWVuUxvlkAUe2twR7H0R+og66+UA==
+	bh=Cf8R5YjcI7sx/KZUa2pGmAwEo0kd04mAjwavDBJ2VeM=;
+	b=jobhHT7hMWIYSdjJgIoWbrE1NkmuKnluh8ypsvhQpmlZ/dPmhd0soQyusA6BFT4RoTNQ
+	 aPb8HLu0bv4gR0RODdbpXKKIQVzQE5bXxfG5+qFsHBtXn04llqHWAMvd6+JCbyCyOorp2
+	 Chb5XvXx86VqdWDxLAVxT9/YjN1VNjdqNL1xdTcfwocC11P3DORH8wxNDNdRFOj3qfcb/
+	 CwIDdafUhJzx19JfUoLqbY9OM99USJv++ixVLeoKHPbkVcQ9FXn6Bvql1X3I3CC4878rM
+	 4MjTxLIlrnV2LffMjm/Wb2Xijt2or6bp9I31A1nGoKqeYunHmg5COh6bKTYYGB27sYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jkEVsr8z;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NJxgm1qY;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6077A606A691;
-	Fri,  4 Dec 2026 19:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6077A606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF32606A6A0
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 19:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF32606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jkEVsr8z
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NJxgm1qY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413617; x=1827949617;
+  t=1796413618; x=1827949618;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=B815Sf6bduzPc3DZEZODsXRLzdQ5/ZYRopDsd0+3+ls=;
-  b=jkEVsr8zDLQNghW2T7b4EyoXSI1scxoIU67/Wufq5Y0jOKw7Vc5DU3rB
-   4vTQQwdvnKhGcTxTxiBTIDw7iD+pnbv+QaA3jpPhjg65nfWeTSaGDqTsA
-   7+V/T8ZOn7dZo5Q0ww0KswgjuqnhGOCi9d3EVZbfsB3lPXHJW7nFXcsFq
-   Cspp0fo3bneKgVwCUVhowICowh4m+9orETTKK2KTJZQ+wG/aHIWRA0aWh
-   pBQoU3+KStHNCanvYRRuKp1Ep+i5lBLz4ycB3WHdhP7sJkVLLvXKhPmIw
-   0Y4hA+l5nRg7Yxq+kICpQuyjJz+h5+VzI+pCN/NnEYtEwWaA+BHOe0br9
+  bh=Cf8R5YjcI7sx/KZUa2pGmAwEo0kd04mAjwavDBJ2VeM=;
+  b=NJxgm1qYuxGPafhROfodtZp2VbXsjKHpFMn/cGochs2bd/N/DXYoR356
+   Y1AuKKA4epopw0omwKDEUMVjd7FjS9Od2N5RM5VK8lbVlQSeMbaxBtYlt
+   jFqgu0R6Kl9/TJTPXwNsok9kiSWEiw8IEG1n5X0qdbQ1ieBGbJeL+84m0
+   uizHg5iapo8mQ4yPHtXTXPJSUSfnxTg4Ip50znw8sGzCx/YfUMcZD9PIW
+   HiUvkTIqLYMIZb9/PKSsyABciCt+Ohi3SEkQk8UYyKRTrDjWpqau+nUa4
+   TOpIxA52XfVfZ/8zn0QNXSItgfmkB3zjG6sjx7z0u8y5lFal9a81FqMHU
    g==;
-X-CSE-ConnectionGUID: DsfawoBOQJC+irVCb1i2Eg==
-X-CSE-MsgGUID: eD663fi2SIyQvM87+BXV9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5267142"
+X-CSE-ConnectionGUID: v9UjqYaZT7u5+Zqyb+5VNw==
+X-CSE-MsgGUID: TLeoH39PRB+bAYkWQ3Lp9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5267152"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5267142"
+   d="scan'208";a="5267152"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:46:54 -0800
-X-CSE-ConnectionGUID: h6dC0J5qQeSsoO59FsyYjw==
-X-CSE-MsgGUID: QFipQBhTS86XFbhtNYL1/A==
+X-CSE-ConnectionGUID: wh+oqmAaTRqKLiwD8mbeYg==
+X-CSE-MsgGUID: gD+T8pN8TW2Isu+Dem5BIg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5635522"
+   d="scan'208";a="5635526"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by orviesa010.jf.intel.com with ESMTP; 04 Dec 2026 11:46:53 -0800
+  by orviesa010.jf.intel.com with ESMTP; 04 Dec 2026 11:46:54 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
 To: davem@davemloft.net,
 	kuba@kernel.org,
@@ -69,19 +69,20 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Tian Xun Ng <tianxun.ng@bytedance.com>,
+Cc: Emil Tantilov <emil.s.tantilov@intel.com>,
 	anthony.l.nguyen@intel.com,
 	oss.patchbox@gmail.com,
+	tianxun.ng@bytedance.com,
 	luckilystar08@gmail.com,
-	emil.s.tantilov@intel.com,
 	richardcochran@gmail.com,
 	milena.olech@intel.com,
 	konstantin.ilichev@intel.com,
-	stable@vger.kernel.org,
+	Madhu Chittim <madhu.chittim@intel.com>,
+	Naman Gulati <namangulati@google.com>,
 	Samuel Salin <Samuel.salin@intel.com>
-Subject: [PATCH net v2 4/6] idpf: keep the mailbox up while tearing down vports on shutdown
-Date: Fri,  4 Dec 2026 11:46:39 -0800
-Message-ID: <20261204194642.3048406-5-anthony.l.nguyen@intel.com>
+Subject: [PATCH net v2 5/6] idpf: fix use-after-free in the PTP auxiliary worker
+Date: Fri,  4 Dec 2026 11:46:40 -0800
+Message-ID: <20261204194642.3048406-6-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
 References: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
@@ -96,237 +97,305 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tian Xun Ng <tianxun.ng@bytedance.com>
+From: Emil Tantilov <emil.s.tantilov@intel.com>
 
-Since commit 4c9106f4906a ("idpf: fix adapter NULL pointer dereference
-on reboot"), idpf_shutdown() calls idpf_vc_core_deinit() directly instead
-of idpf_remove(), so IDPF_REMOVE_IN_PROG is not set on shutdown.
-idpf_vc_core_deinit() uses that flag to decide when to shut the virtchnl
-transaction manager down. Without it, libie_ctlq_xn_shutdown() runs
-before idpf_deinit_task() tears the vports down, so every message sent
-during that teardown (disable vport, disable queues, destroy vport)
-fails at once, and the device is never told that the vports are gone.
+idpf_ptp_update_cached_phctime() runs from the PTP auxiliary worker and
+walks the Rx queues of every vport to refresh rxq->cached_phc_time. There
+is a small window on down that can result in use-after-free, detected by
+KASAN:
 
-A reset should clear that state, but on the system where this was found
-the device kept the queues enabled across a warm reboot. The first queue
-reconfiguration in the next kernel (udev setting the MTU) sends
-VIRTCHNL2_OP_DEL_QUEUES, and the device then writes SW_MARKER TX
-completions to the previous kernel's completion rings. With the IOMMU
-translating, those writes fault about 19 s into every such boot:
+  BUG: KASAN: slab-use-after-free in idpf_ptp_update_cached_phctime+0x367/0x4a0 [idpf]
+  Write of size 8 at addr ff11002146c2a4a0 by task ptp3/8084
+  ...
+  idpf_ptp_update_cached_phctime+0x367/0x4a0 [idpf]
+  idpf_ptp_do_aux_work+0x37/0x50 [idpf]
+  ptp_aux_kworker+0x64/0xd0
+  kthread_worker_fn+0x289/0xa20
+  ...
+  Allocated by task 8615 on cpu 5 at 812.655509s:
+  idpf_vport_queues_alloc+0x9e5/0x2580 [idpf]
+  idpf_vport_open.constprop.0+0x12c/0x10f0 [idpf]
+  idpf_open+0x1bb/0x230 [idpf]
+  __dev_open+0x2f5/0x7c0
+  ...
+  Freed by task 8628 on cpu 10 at 814.925757s:
+  idpf_rxq_group_rel.part.0+0xef/0x5a0 [idpf]
+  idpf_vport_queues_rel+0xaf/0x140 [idpf]
+  idpf_vport_stop+0x49e/0x850 [idpf]
+  idpf_stop+0x6d/0xc0 [idpf]
+  __dev_close_many+0x24c/0x650
 
-  arm-smmu-v3 arm-smmu-v3.12.auto: event: F_TRANSLATION client: 0006:01:00.0 sid: 0x30100 ssid: 0x0 iova: 0x3ef60840 ipa: 0x0
+The existing rxq_grps test does not help. It is evaluated before the
+pointer is read again, so the worker can equally run past the kfree() and
+dereference a NULL rxq_grps with a stale num_rxq_grp.
 
-In IOMMU pass-through mode they corrupt pages the new kernel has reused.
+Add a per vport rxq_grps_lock and use it to serialize every transition of
+rsrc->rxq_grps against the worker:
 
-Set IDPF_REMOVE_IN_PROG at the start of idpf_shutdown(), as
-idpf_remove() does, so that the event task cannot be requeued and the
-vports are destroyed while the mailbox is still up; the first two
-patches keep the Tx timestamp callback and the link event handler away
-from the state released on the way. So that an unresponsive control
-plane does not hold up a reboot for long, cap each transaction sent
-during the teardown at 500 ms instead of 60 s, through a new
-adapter->vc_xn_timeout_ms, and fail later synchronous ones at once after
-the first one times out. If the SW marker of one disabled Tx queue does
-not arrive, the remaining queues of that vport do not wait for theirs,
-but the mailbox messages that follow are still sent: the device has just
-answered DISABLE_QUEUES. A control plane that dies at that point costs
-one marker timeout per vport and one mailbox timeout. The statistics
-task stops sending once IDPF_REMOVE_IN_PROG is set. A request it already
-has waiting, or a reset already running in the event task, keeps its own
-timeouts, as bounding those would need support in libie. If the function
-has already been reset, for instance a VF whose PF went down first,
-idpf_is_reset_detected() fails the messages without waiting.
+  - Teardown: idpf_rxq_group_rel() sets rsrc->rxq_grps to NULL under the
+    lock before anything reachable through it is freed. The worker
+    re-reads the pointer under the same lock, so it either sees a live
+    array while the release path is still blocked on the lock, or sees
+    NULL and skips that vport. The frees stay outside the lock.
 
-Tested on two arm64 (64K pages) servers, each with two idpf PFs, with
-this series backported to a 6.17 kernel and the IOMMU translating: 20
-warm reboots without a fault. Each PF's teardown took about 1.2 s for
-six mailbox transactions, with all 64 Tx queue markers received; the
-slowest transaction, VIRTCHNL2_OP_DEALLOC_VECTORS, took about 300 ms.
-With the first Tx queue marker treated as missing, the other 63 queues
-did not wait, all six transactions still completed, the teardown took
-about 2 s per PF, and 3 of 3 warm reboots were clean. With the driver
-made to skip sending the teardown messages, every reboot faulted again.
+  - Allocation: Build the rxq_grps array privately and publish it to
+    rsrc->rxq_grps under the lock only once every group is complete. The
+    freeing of the group contents moves to idpf_rxq_grps_free(), which
+    takes the array explicitly so the allocation error path can unwind
+    safely.
 
-Fixes: 4c9106f4906a ("idpf: fix adapter NULL pointer dereference on reboot")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
-Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+  - Soft reset: idpf_vport_stop() freed rxq_grps and cleared the live
+    vport's copy under rxq_grps_lock. Drop the stale pointer in the clone
+    so the memcpy() below does not republish the freed array to
+    the PTP aux worker before idpf_vport_open() reallocates it. The lock
+    sits past the offsetof(struct idpf_vport, link_up) boundary that
+    idpf_initiate_soft_reset() stops its memcpy() at, next to the wait
+    queues and mutexes that are already kept out of the copy, so a soft
+    reset never byte-copies it. The data it guards, dflt_qv_rsrc, is
+    inside that copied region, which is why the clone has to be cleared
+    rather than relying on the lock alone.
+
+Also, fix the NULL check in idpf_ptp_update_phctime_rxq_grp(). The split
+queue case took the address of a member before testing it, which can never
+be NULL, so test the rxq_sets[] entry itself.
+
+Fixes: 494565a74502 ("idpf: add support for Rx timestamping")
+Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
+Signed-off-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Reviewed-by: Naman Gulati <namangulati@google.com>
 Tested-by: Samuel Salin <Samuel.salin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h        |  5 ++-
- drivers/net/ethernet/intel/idpf/idpf_lib.c    |  3 ++
- drivers/net/ethernet/intel/idpf/idpf_main.c   | 11 +++++++
- .../net/ethernet/intel/idpf/idpf_virtchnl.c   | 33 ++++++++++++++++---
- .../net/ethernet/intel/idpf/idpf_virtchnl.h   |  1 +
- 5 files changed, 47 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf.h      |  5 ++
+ drivers/net/ethernet/intel/idpf/idpf_lib.c  |  6 ++
+ drivers/net/ethernet/intel/idpf/idpf_ptp.c  | 16 +++++-
+ drivers/net/ethernet/intel/idpf/idpf_txrx.c | 64 +++++++++++++++------
+ 4 files changed, 71 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index f214023095ee..533b069d97f9 100644
+index 533b069d97f9..c2631ac35a8b 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -85,7 +85,7 @@ enum idpf_state {
-  * @IDPF_HR_FUNC_RESET: Hard reset when TxRx timeout
-  * @IDPF_HR_DRV_LOAD: Set on driver load for a clean HW
-  * @IDPF_HR_RESET_IN_PROG: Reset in progress
-- * @IDPF_REMOVE_IN_PROG: Driver remove in progress
-+ * @IDPF_REMOVE_IN_PROG: Driver remove or shutdown in progress
-  * @IDPF_MB_INTR_MODE: Mailbox in interrupt mode
-  * @IDPF_VC_CORE_INIT: virtchnl core has been init
-  * @IDPF_FLAGS_NBITS: Must be last
-@@ -635,6 +635,8 @@ struct idpf_edt_caps_ilog2 {
-  * @asq: Send control queue info
-  * @arq: Receive control queue info
-  * @xnm: Xn transaction manager
-+ * @vc_xn_timeout_ms: Upper bound for each Xn transaction timeout, shortened
-+ *		      on shutdown and set to 0 once a shortened one timed out
-  * @num_avail_msix: Available number of MSIX vectors
-  * @num_msix_entries: Number of entries in MSIX table
-  * @msix_entries: MSIX table
-@@ -695,6 +697,7 @@ struct idpf_adapter {
- 	struct libie_ctlq_info *asq;
- 	struct libie_ctlq_info *arq;
- 	struct libie_ctlq_xn_manager *xnm;
-+	u32 vc_xn_timeout_ms;
- 	u16 num_avail_msix;
- 	u16 num_msix_entries;
- 	struct msix_entry *msix_entries;
+@@ -373,6 +373,8 @@ struct idpf_q_vec_rsrc {
+  * @default_vport: Use this vport if one isn't specified
+  * @crc_enable: Enable CRC insertion offload
+  * @link_up: True if link is up
++ * @rxq_grps_lock: Serializes every transition of the @dflt_qv_rsrc.rxq_grps
++ *		   pointer of a vport against the PTP auxiliary worker
+  * @tx_tstamp_caps: Capabilities negotiated for Tx timestamping
+  * @tstamp_config: The Tx tstamp config
+  * @tstamp_task: Tx timestamping task
+@@ -406,6 +408,9 @@ struct idpf_vport {
+ 	bool crc_enable;
+ 	bool link_up;
+ 
++	/* Must be past the point idpf_initiate_soft_reset() memcpy()s */
++	spinlock_t rxq_grps_lock;
++
+ 	struct idpf_ptp_vport_tx_tstamp_caps *tx_tstamp_caps;
+ 	struct kernel_hwtstamp_config tstamp_config;
+ 	struct work_struct tstamp_task;
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index 523c0e0be884..062d2f540254 100644
+index 062d2f540254..38cb91beacd0 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1377,6 +1377,9 @@ void idpf_statistics_task(struct work_struct *work)
- 	for (i = 0; i < adapter->max_vports; i++) {
- 		struct idpf_vport *vport = adapter->vports[i];
+@@ -1295,6 +1295,7 @@ static struct idpf_vport *idpf_vport_alloc(struct idpf_adapter *adapter,
+ 	vport->compln_clean_budget = IDPF_TX_COMPLQ_CLEAN_BUDGET;
+ 	vport->default_vport = adapter->num_alloc_vports <
+ 			       idpf_get_default_vports(adapter);
++	spin_lock_init(&vport->rxq_grps_lock);
  
-+		if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+			return;
+ 	rsrc = &vport->dflt_qv_rsrc;
+ 	rsrc->dev = &adapter->pdev->dev;
+@@ -2097,6 +2098,11 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
+ 	} else {
+ 		set_bit(IDPF_VPORT_DEL_QUEUES, vport->flags);
+ 		idpf_vport_stop(vport, false);
 +
- 		if (vport && !test_bit(IDPF_HR_RESET_IN_PROG, adapter->flags))
- 			idpf_send_get_stats_msg(netdev_priv(vport->netdev),
- 						&vport->port_stats);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_main.c b/drivers/net/ethernet/intel/idpf/idpf_main.c
-index 129bccaa6baa..21be83dc82b1 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_main.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_main.c
-@@ -194,8 +194,18 @@ static void idpf_shutdown(struct pci_dev *pdev)
- {
- 	struct idpf_adapter *adapter = pci_get_drvdata(pdev);
- 
-+	/* As in idpf_remove(): keep the event task from being requeued, and
-+	 * destroy the vports while the mailbox is still up.
-+	 */
-+	set_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
- 	cancel_delayed_work_sync(&adapter->serv_task);
- 	cancel_delayed_work_sync(&adapter->vc_event_task);
-+
-+	/* Bound the teardown transactions started from here on, so that an
-+	 * unresponsive control plane costs a single timeout. A reset or a
-+	 * transaction that is already running keeps its own timeouts.
-+	 */
-+	WRITE_ONCE(adapter->vc_xn_timeout_ms, IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC);
- 	idpf_vc_core_deinit(adapter);
- 	idpf_deinit_dflt_mbx(adapter);
- 
-@@ -267,6 +277,7 @@ static int idpf_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	adapter->req_rx_splitq = true;
- 
- 	adapter->pdev = pdev;
-+	adapter->vc_xn_timeout_ms = IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC;
- 
- 	err = idpf_dev_init(adapter, ent);
- 	if (err) {
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index 854eb1f1ada4..e7a8ccbc3585 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -195,20 +195,32 @@ static void idpf_prepare_ptp_mb_msg(struct idpf_adapter *adapter, u32 op,
-  * Cleanup the mailbox queue entries of the previously sent message to
-  * unmap and release the buffer.
-  *
-+ * The transaction timeout is capped at adapter->vc_xn_timeout_ms. Once a
-+ * synchronous transaction with a shortened timeout times out, later ones
-+ * fail at once instead of waiting again.
-+ *
-  * Return: 0 if the request was successful, -%EBUSY if reset is detected
-- *	   or Tx control queue is full, other negative error code on failure.
-+ *	   or Tx control queue is full, -%ETIMEDOUT if a shortened transaction
-+ *	   already timed out, other negative error code on failure.
-  */
- int idpf_send_mb_msg(struct idpf_adapter *adapter,
- 		     struct libie_ctlq_xn_send_params *xn_params,
- 		     void *send_buf, size_t send_buf_size)
- {
-+	u32 timeout_ms = READ_ONCE(adapter->vc_xn_timeout_ms);
- 	struct libie_ctlq_msg ctlq_msg = {};
-+	int err = 0;
- 
--	if (idpf_is_reset_detected(adapter)) {
-+	if (idpf_is_reset_detected(adapter))
-+		err = -EBUSY;
-+	else if (!timeout_ms)
-+		err = -ETIMEDOUT;
-+
-+	if (err) {
- 		if (!libie_cp_can_send_onstack(send_buf_size))
- 			kfree(send_buf);
- 
--		return -EBUSY;
-+		return err;
++		/* Drop the stale pointer in the clone, as rxq_grps was freed
++		 * by idpf_vport_stop().
++		 */
++		new_rsrc->rxq_grps = NULL;
  	}
  
- 	idpf_prepare_ptp_mb_msg(adapter, xn_params->chnl_opcode, &ctlq_msg);
-@@ -219,10 +231,15 @@ int idpf_send_mb_msg(struct idpf_adapter *adapter,
- 	xn_params->xnm = adapter->xnm;
- 	xn_params->ctlq = xn_params->ctlq ? xn_params->ctlq : adapter->asq;
- 	xn_params->rel_tx_buf = kfree;
-+	xn_params->timeout_ms = min_t(u64, xn_params->timeout_ms, timeout_ms);
- 
- 	idpf_mb_clean(xn_params->ctlq, false);
- 
--	return libie_ctlq_xn_send(xn_params);
-+	err = libie_ctlq_xn_send(xn_params);
-+	if (err == -ETIMEDOUT && timeout_ms < IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC)
-+		WRITE_ONCE(adapter->vc_xn_timeout_ms, 0);
+ 	err = idpf_send_add_queues_msg(adapter, vport_config, new_rsrc,
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+index 71fe8b2a8b4e..9b15973d2f7e 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+@@ -348,9 +348,11 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
+ 		}
+ 	} else {
+ 		for (i = 0; i < grp->splitq.num_rxq_sets; i++) {
++			if (!grp->splitq.rxq_sets[i])
++				continue;
 +
-+	return err;
+ 			rxq = &grp->splitq.rxq_sets[i]->rxq;
+-			if (rxq)
+-				WRITE_ONCE(rxq->cached_phc_time, systime);
++			WRITE_ONCE(rxq->cached_phc_time, systime);
+ 		}
+ 	}
+ }
+@@ -387,10 +389,17 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+ 		struct idpf_q_vec_rsrc *rsrc;
+ 		bool split;
+ 
+-		if (!vport || !vport->dflt_qv_rsrc.rxq_grps)
++		if (!vport)
+ 			continue;
+ 
+ 		rsrc = &vport->dflt_qv_rsrc;
++
++		spin_lock(&vport->rxq_grps_lock);
++		if (!rsrc->rxq_grps) {
++			spin_unlock(&vport->rxq_grps_lock);
++			continue;
++		}
++
+ 		split = idpf_is_queue_model_split(rsrc->rxq_model);
+ 
+ 		for (u16 i = 0; i < rsrc->num_rxq_grp; i++) {
+@@ -398,6 +407,7 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
+ 
+ 			idpf_ptp_update_phctime_rxq_grp(grp, split, systime);
+ 		}
++		spin_unlock(&vport->rxq_grps_lock);
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+index 281b96daa5c1..aaa3ed3b744b 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+@@ -1357,16 +1357,15 @@ static void idpf_rxq_sw_queue_rel(struct idpf_rxq_group *rx_qgrp)
  }
  
  /**
-@@ -372,6 +389,11 @@ static int idpf_wait_for_marker_event_set(const struct idpf_queue_set *qs)
- 	struct net_device *netdev;
- 	struct idpf_tx_queue *txq;
- 	bool markers_rcvd = true;
-+	bool wait_all;
+- * idpf_rxq_group_rel - Release all resources for rxq groups
++ * idpf_rxq_grps_free - Free an Rx queue group array and everything in it
+  * @rsrc: pointer to queue and vector resources
++ * @rxq_grps: group array to free, not reachable through @rsrc any more
+  */
+-static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
++static void idpf_rxq_grps_free(struct idpf_q_vec_rsrc *rsrc,
++			       struct idpf_rxq_group *rxq_grps)
+ {
+-	if (!rsrc->rxq_grps)
+-		return;
+-
+ 	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
+-		struct idpf_rxq_group *rx_qgrp = &rsrc->rxq_grps[i];
++		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
+ 		u16 num_rxq;
+ 
+ 		if (idpf_is_queue_model_split(rsrc->rxq_model)) {
+@@ -1387,18 +1386,40 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+ 			}
+ 		}
+ 	}
+-	kfree(rsrc->rxq_grps);
++	kfree(rxq_grps);
++}
 +
-+	/* On shutdown, once one marker is missing, don't wait for the rest */
-+	wait_all = READ_ONCE(qs->adapter->vc_xn_timeout_ms) >=
-+		   IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC;
++/**
++ * idpf_rxq_group_rel - Release all resources for rxq groups
++ * @vport: vport the queue groups belong to
++ * @rsrc: pointer to queue and vector resources
++ */
++static void idpf_rxq_group_rel(struct idpf_vport *vport,
++			       struct idpf_q_vec_rsrc *rsrc)
++{
++	struct idpf_rxq_group *rxq_grps;
++
++	if (!rsrc->rxq_grps)
++		return;
++
++	spin_lock(&vport->rxq_grps_lock);
++	rxq_grps = rsrc->rxq_grps;
+ 	rsrc->rxq_grps = NULL;
++	spin_unlock(&vport->rxq_grps_lock);
++
++	idpf_rxq_grps_free(rsrc, rxq_grps);
+ }
  
- 	for (u32 i = 0; i < qs->num; i++) {
- 		switch (qs->qs[i].type) {
-@@ -381,7 +403,8 @@ static int idpf_wait_for_marker_event_set(const struct idpf_queue_set *qs)
- 			netdev = txq->netdev;
+ /**
+  * idpf_vport_queue_grp_rel_all - Release all queue groups
++ * @vport: vport the queue groups belong to
+  * @rsrc: pointer to queue and vector resources
+  */
+-static void idpf_vport_queue_grp_rel_all(struct idpf_q_vec_rsrc *rsrc)
++static void idpf_vport_queue_grp_rel_all(struct idpf_vport *vport,
++					 struct idpf_q_vec_rsrc *rsrc)
+ {
+ 	idpf_txq_group_rel(rsrc);
+-	idpf_rxq_group_rel(rsrc);
++	idpf_rxq_group_rel(vport, rsrc);
+ }
  
- 			idpf_queue_set(SW_MARKER, txq);
--			idpf_wait_for_sw_marker_completion(txq);
-+			if (markers_rcvd || wait_all)
-+				idpf_wait_for_sw_marker_completion(txq);
- 			markers_rcvd &= !idpf_queue_has(SW_MARKER, txq);
- 			break;
- 		default:
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-index 5d27805ff40f..911a25ad958b 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.h
-@@ -7,6 +7,7 @@
- #include <linux/net/intel/virtchnl2.h>
+ /**
+@@ -1417,7 +1438,7 @@ void idpf_vport_queues_rel(struct idpf_vport *vport,
+ 	idpf_rx_desc_rel_all(rsrc);
  
- #define IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC	(60 * 1000)
-+#define IDPF_VC_XN_SHUTDOWN_TIMEOUT_MSEC	500
+ 	idpf_xdpsqs_put(vport);
+-	idpf_vport_queue_grp_rel_all(rsrc);
++	idpf_vport_queue_grp_rel_all(vport, rsrc);
  
- struct idpf_adapter;
- struct idpf_netdev_priv;
+ 	kfree(vport->txqs);
+ 	vport->txqs = NULL;
+@@ -1802,18 +1823,19 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 				u16 num_rxq)
+ {
+ 	struct idpf_adapter *adapter = vport->adapter;
++	struct idpf_rxq_group *rxq_grps;
+ 	bool hs, rsc;
+-	int err = 0;
++	int err;
+ 
+-	rsrc->rxq_grps = kzalloc_objs(struct idpf_rxq_group, rsrc->num_rxq_grp);
+-	if (!rsrc->rxq_grps)
++	rxq_grps = kzalloc_objs(struct idpf_rxq_group, rsrc->num_rxq_grp);
++	if (!rxq_grps)
+ 		return -ENOMEM;
+ 
+ 	hs = idpf_vport_get_hsplit(vport) == ETHTOOL_TCP_DATA_SPLIT_ENABLED;
+ 	rsc = idpf_is_feature_ena(vport, NETIF_F_GRO_HW);
+ 
+ 	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
+-		struct idpf_rxq_group *rx_qgrp = &rsrc->rxq_grps[i];
++		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
+ 
+ 		rx_qgrp->vport = vport;
+ 		if (!idpf_is_queue_model_split(rsrc->rxq_model)) {
+@@ -1914,9 +1936,17 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
+ 		}
+ 	}
+ 
++	/* Publish only once every group is built, the PTP aux worker reads
++	 * the array as soon as it becomes visible.
++	 */
++	spin_lock(&vport->rxq_grps_lock);
++	rsrc->rxq_grps = rxq_grps;
++	spin_unlock(&vport->rxq_grps_lock);
++
++	return 0;
++
+ err_alloc:
+-	if (err)
+-		idpf_rxq_group_rel(rsrc);
++	idpf_rxq_grps_free(rsrc, rxq_grps);
+ 
+ 	return err;
+ }
+@@ -1947,7 +1977,7 @@ static int idpf_vport_queue_grp_alloc_all(struct idpf_vport *vport,
+ 	return 0;
+ 
+ err_out:
+-	idpf_vport_queue_grp_rel_all(rsrc);
++	idpf_vport_queue_grp_rel_all(vport, rsrc);
+ 
+ 	return err;
+ }
 -- 
 2.47.1
 
