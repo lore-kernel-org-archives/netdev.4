@@ -1,119 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400592;
-	b=So7EuRQdXWcvVj+rq1/5IdY28xfdF/Pp8aN2+glfCpiaZc8mJ3AG24gC2UkOUqsxg+K1
-	 M470bzPssIZbCeKx2mNm0AKscFm48+E+Nr93upq6wQ4jesNGxO+3zMiqGTXEmKjC4wYNz
-	 jLtzYRATLXIQZKLvAprkYFonp234MYhBCeCOSLdwxiU9kzbRCVzdk8vW3V64gnTWuJxlz
-	 0bjMAfk7IVNqC6Q/o2UhPTPx2qABw0hreXZvmrWJ/EzNfucrkqGFPlkAJzT9rSN+Yqykr
-	 +26WW9yPDOijMcG+kob85nXVb8O/oFJJnd4cSy0r/EXaxvVMz1LdM6VUMvtXZs4XaVA==
+	t=1796400797;
+	b=38H1QRGR1iKf+uqc80WX/2o34z98mJhaos7neqLHjveo5KyHUCybPwA2qtdVdnCoTlvJ
+	 uEMZ7o+X8FsZ5UVitD2C3EMpwgqs9TAUYOFUuwYp2ovIXZ3CjLuJVCBYwYNjrA3qXcZw+
+	 0X3Kv+7ur1pVHeZh8eczdcVw9BeVw0nNI3PkCTrFEoVtrVb0aZFsv/hP66tyZG0r4P4Wp
+	 MOG+zIwuzlTLsBEJb0bEDjugwhNfzns+XFnlAvimWI/MZPND59xL8AuM1+/iV4jxuour0
+	 MUk3vpS00KHW1BGi6rsSjyrknkc+cjyPbdgBHOvdndrmn5t9KpytcS8OCpC+tOfEPvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400592;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=7kxz3XSBVYXr2M3sfke7EkJswALHiFvhcNGIG6bz5Eg=;
-	b=0isx/TnN6u/oxP22uGkPn6TDBxZBQZj11TzX9RdyMeAiptonXmjqNvSZwqy8qsnFByLS
-	 mZjTRWJDvCIIoKzCKAbXX861YB1HIUawe3N1YLMX2nmyGMi8cIFgl7xtzuBRl8HIhK7fP
-	 cvzYjiZBbKlgo6RKOpIZHB4mylnSXjgzwqZ3QDw/7R4kIZieJrJAIp2H1vdxAlGG1ufrD
-	 R/EaIFFiXGt1yIR82Vlpkb1jfXYUECTfigEbEOn/A+YajBn03g4rJdhqG7hdQbF1CwGKQ
-	 ok/EVUVORVNsyrWfRr5dYIonwa1GaLEPl1VLTAFUdW5YLvPAPh4optFVmdgX/jRG6Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400797;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=f6f3ZJFYnJ8aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=;
+	b=rWSmCXsO7cDA5DR3wC+gnAcvE5KNP45dMQfre7oxVsft2+1EV2uhAiTHFr/Dlhwl1KMn
+	 pRTUiEnKsQ1RtwkyTZ/wMjznrKFcuV7MiJoDUAnOdEMcmBf6vNXxEgIR26amaPzYxF5Rn
+	 q1NbedYtvCN3UN5Tn+VkQfb8nXH7hgfhWixhvuo3YLVhZRTZ4xvHufzm79oCHMALiDTA3
+	 +N5ZdGsRtVF3Yc+6JSjga2pkplSj8HVTTc4hpG0DGkL97lXvYvlzdPFVpdj4QMWpcgKnN
+	 KGK0sety2O32DOGxX7rq9tj/O9wffG0ZfUj7u4FXaOjiXsvYAA19suuUlVWCa8xxNhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XBH7d1b5;
-	arc=none smtp.remote-ip=209.85.210.97
-Received: from mail-ot1-f97.google.com (mail-ot1-f97.google.com [209.85.210.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20AB8606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 16:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20AB8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D48606A322;
+	Fri,  4 Dec 2026 16:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D48606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XBH7d1b5
-Received: by mail-ot1-f97.google.com with SMTP id 46e09a7af769-862df509d48so872572a34.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 08:09:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400591; x=1797005391;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7kxz3XSBVYXr2M3sfke7EkJswALHiFvhcNGIG6bz5Eg=;
-        b=McGurMJe07j8rJJ/ZJAfj+ed/u3AmtdAk6bIxN0fqqoLehGNaXh4TGa6Cu/NS7UuiQ
-         J0kioZBDLabhQpc/lcbQt66RQN6aBFOfz4JcXE02cVOCIBF8m6MKnst2OeQcTbUn/kHz
-         iGdSUytpQsit5hZaNYkUUpalWDbx0gEtNcFXh9c0T0WQPBF69HURT5oeaprcSqKPrWyb
-         ubv6m99PVvKNwGgG2vNa1kA+rbfrPVW/qi6ypn+F72LAwelEOzuYa9Jh7k0JMqwh0+v6
-         yeNVD+l+wDjoMLZ0jlS5GDqyGau1TK8rpJWIz7Rs2uMuuq49qS+feTMWyCKtnJJKqCLd
-         4vig==
-X-Gm-Message-State: APuU4Z9fE2WIoekWIURgBDGEuqkLITp3taJdwRMCe4v9GkKwTuMKGo1j
-	xR2KKGolew/tY4SuW4CRZPEfPUTShTKEQhWYeQXsGK6dpGQmDeagZEjx1g4N2o7fHydg8ohGGbr
-	uP7lvbWmo5xTR5CDiCELT4SN/GGuDN66zLxixhXvQJa52vF3vkosH0pQ77Zhm1QhUiNQeIsSS4F
-	D38HF4ikiPWvN3HbuGujYbgU6aHhOtkgZTAKMFWuWYtlePWvVWJ3IeBdhTxiJxBz6Y3nMybu9JS
-	ttEq/1uZh3D
-X-Gm-Gg: AZFdTZdwFg+Te5595HVrA4yihZDPLYDREtgWsolWvNEBMa4ZyQQpIWNpnAHyEgjeWKN
-	jIhTOjQWGsK56GjaAAW5XLto13OQxMOhXozCaHsn/7TCwT6YrpHaQMPz8neeRzZyplfZ8ZMGi2b
-	FRiWRD4SbsjfVXjuo4GNZHpxeuwkp+r+cG7SJsxIWT6zg+KXa4aQw2qXiGI2jnPSHNsuH6mFH65
-	mqzWGsFgfZewDezrr8t0+8VYHhvZ+G7hEhuHX0Kllh3CzO6ywuH+2Vs/nYd8/kKiQ9LhX1LZ7OP
-	4VGd/J1hXwiYBv3U/L0B8fBWDuJlCWEnVuTnCyrRqRaem+96qF9/P4SP46EhNGVyDAvxd8uYz9O
-	yzehyT/6HuNpmiUwzOhtrx9j/UhJd/jxVI8NO+il4Tll/GxhNkhDBynGQp1Edu6qUcjN4A3KEXT
-	uyDYzUoVBj+JbQWb1HLnvfyfrG8dUuTt0QOOXo
-X-Received: by 2002:a05:6830:3e01:b0:862:c45a:dbf0 with SMTP id 46e09a7af769-863ec13f171mr4596998a34.20.1796400590880;
-        Fri, 04 Dec 2026 08:09:50 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-863f8312e32sm11572a34.12.2026.12.04.08.09.50
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 08:09:50 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862b081153dso1181471a34.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 08:09:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796400590; x=1797005390; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7kxz3XSBVYXr2M3sfke7EkJswALHiFvhcNGIG6bz5Eg=;
-        b=XBH7d1b59Kx9SZStg9aD6y2K0QxdZzM6jOcx+xGqavhuZ9J3s8HKFO53g2HMRAJDrt
-         Y87lA0Z+/kYlr5NO2hy4ZyoprOcOObPNIYyAWeIzPiZ/jk1nIbXvaw8Ksjzb4LAio5IK
-         k+Bx8BNkbk2MDPYBs5ivHOUvDoYY1cdLRRdw0=
-X-Received: by 2002:a05:6830:2406:b0:863:2172:f909 with SMTP id 46e09a7af769-863f899e76cmr1797732a34.8.1796400589610;
-        Fri, 04 Dec 2026 08:09:49 -0800 (PST)
-X-Received: by 2002:a05:690e:1343:b0:67d:c184:8fa1 with SMTP id 956f58d0204a3-67ece0666c8mr2773763d50.50.1796400089578;
-        Fri, 04 Dec 2026 08:01:29 -0800 (PST)
-Received: from mgmt5.dhcp.broadcom.net ([192.19.222.250])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:01:28 -0800 (PST)
-From: Siva Reddy Kallam <siva.kallam@broadcom.com>
-To: leonro@nvidia.com,
-	jgg@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	vikas.gupta@broadcom.com,
-	ajit.khaparde@broadcom.com,
-	dharmender.garg@broadcom.com,
-	sachin.holla@broadcom.com,
-	Usman Ansari <usman.ansari@broadcom.com>,
-	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: [RDMA v2 03/13] RDMA/bng_re: Add support verbs
-Date: Fri,  4 Dec 2026 07:47:55 -0800
-Message-ID: <20261204155249.1002019-4-siva.kallam@broadcom.com>
-X-Mailer: git-send-email 2.43.5
-In-Reply-To: <20261204155249.1002019-1-siva.kallam@broadcom.com>
-References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3
+Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVdqH3647087;
+	Fri, 4 Dec 2026 08:13:01 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=f6f3ZJFYnJ8
+	aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=; b=Xuviceu3S8ncPSQL2IlxI+LL9f1
+	oJ+J+1IgNm8zSjnDNiceuErP59pCBj8dEexoW4lNICvCJINItQUXwOLcQZlKfWS4
+	3nTLizYHKra6fQKZ0q8sgtr2fxASZcgMT7C70kyMvk7x6ebR9IBfojBKdUAmcFRx
+	gYdWyyACkNXvVWI8bhJkTft89EOMdEeFdLQr0zkQpTFHr/87PcK3FpSwWuQCPEFN
+	DjSHhVwaXOLANypB7P5rx618j7TSvBCbNhqxVuGdcXqODE8pvOPH5zm6ah2EYVGs
+	Wh3OPpVh7xQKM2Hjz+33DilYWWnDzaUVYbeFgqN8TBwWv5lbyD3I9pmXO7w==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7kbdf5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Fri, 04 Dec 2026 08:13:01 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Fri, 4 Dec
+ 2026 16:12:59 +0000
+Date: Fri, 4 Dec 2026 08:12:59 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>, <virtualization@lists.linux.dev>,
+        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET
+ readable
+Message-ID: <axLmi9eWHBtpHqYx@devvm29614.prn0.facebook.com>
+References: <20261203184926.10262-1-bugs@stellman-greene.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -123,406 +91,112 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261203184926.10262-1-bugs@stellman-greene.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXxOG1xNeDh1eP
+ LKnHC2Y4wKZH1oh50PK/SlomG28txDlqRZTV1R5iwoAz7ikdDvgyqAGf1S/Pm/5QdYuelOPGDMr
+ FxPJS+0V8j4stX/EbAxKXdtPcQnkp+cu9vyOq6C2q7PtGxS6SCIwQSmu6KQm0OM/sAYJZ0hI2lq
+ ZgypIQYVWwoq9mGO4lZsBUuDLPcZbgUHUdlvIu3DXqdhjIW0mW0jfNcarwO7KxrO2smpdpHcXUu
+ +aMl00U8See6xgJmPknta1pyffc2+2Bz7tME2pSskq1wE0+JQvQjR5LiEsRxJGoN086k70OxUyV
+ MQDK6CwrD7FFIyqmIk6veyAVODu1G5Oab7DyQ2dQ4u1ryJxNHg2cxxJhU3eWlMf6Q9S37EHP44l
+ sKkmc3oGfBA2LF50jAmzOD1/NUNumzqZIUi6m00uLLko1YtKYLtNjsglvWBpnxF92f554hJTYMm
+ erUe8YPPujUUwn5sm1g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXzrbzH1ssTTuC
+ sQTEd8r3asynbFcCy+0u7EQH8qL90TdYiGEOZIg2SVtsLUSKmMPaTYbOVG4zIRelyjM4TX0ngz2
+ D6Ls2JSVPlkX1yNFSfJdJkrnXYw6Uaw=
+X-Proofpoint-ORIG-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
+X-Proofpoint-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
+X-Authority-Analysis: v=2.4 cv=WbGZ+EhX c=1 sm=1 tr=0 ts=6b12e68d cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8
+ a=9FA5dTSvAAAA:8 a=NEAV23lmAAAA:8 a=YigiNSlBuZtaj2V3Du4A:9 a=CjuIK1q_8ugA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 
-From: Usman Ansari <usman.ansari@broadcom.com>
+On Thu, Dec 03, 2026 at 01:49:26PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> For SOCK_SEQPACKET, virtio_transport_notify_poll_in() and
+> vsock_data_ready() check the number of queued bytes, so poll reports
+> the socket readable and blocked poll and epoll waiters are woken before
+> the packet carrying EOM has arrived, while a nonblocking recv still
+> fails with -EAGAIN. Check for a complete message instead in both
+> places. SO_RCVLOWAT then no longer affects SEQPACKET poll results or
+> data-ready wakeups.
+> 
+> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v2: Also skip the data-ready wakeup for an incomplete SEQPACKET
+> message, as Bobby Eshleman suggested, and drop the comment from v1.
+> v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+> 
+> Tested on net 90ae4042bd9f (7.4.0-rc4) in an arm64 QEMU guest with KASAN
+> and vsock loopback: with a test-only three-second gap before EOM, poll
+> and epoll reported readable while recv failed with EAGAIN in 12/12
+> samples on plain net and 0/12 with the patch; with SO_RCVLOWAT=4096,
+> a blocked poll or epoll woke for a complete 26-byte message with the
+> patch and stayed blocked until the test's timeout on plain net; and
+> vsock_test ran IDs 0-43 on both local peers, with both exiting 0.
+> 
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude
+> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> 
+> A reproducer is available on request.
+> 
+>  net/vmw_vsock/af_vsock.c                | 3 ++-
+>  net/vmw_vsock/virtio_transport_common.c | 5 ++++-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 1d7d53542724..d403d3226ef8 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+>  
+>  void vsock_data_ready(struct sock *sk)
+>  {
+> +	int target = sk->sk_type == SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
+>  	struct vsock_sock *vsk = vsock_sk(sk);
 
-This patch adds below verbs.
-- bng_re_query_device
-- bng_re_modify_device
-- bng_re_query_fw_str
-- bng_re_query_port
-- bng_re_get_link_layer
-- bng_re_get_port_immutable
-- bng_re_process_mad
-- bng_re_query_pkey
+I don't love this ternary in the var assignment. Any chance we can do
+something like this? (untested):
 
-Signed-off-by: Usman Ansari <usman.ansari@broadcom.com>
-Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
----
- drivers/infiniband/hw/bng_re/Makefile    |   3 +-
- drivers/infiniband/hw/bng_re/bng_dev.c   |  15 ++
- drivers/infiniband/hw/bng_re/bng_re.h    |  11 ++
- drivers/infiniband/hw/bng_re/bng_sp.c    |   6 +-
- drivers/infiniband/hw/bng_re/bng_sp.h    |   2 +-
- drivers/infiniband/hw/bng_re/bng_verbs.c | 193 +++++++++++++++++++++++
- drivers/infiniband/hw/bng_re/bng_verbs.h |  24 +++
- include/uapi/rdma/bng_re-abi.h           |  12 ++
- include/uapi/rdma/ib_user_ioctl_verbs.h  |   1 +
- 9 files changed, 262 insertions(+), 5 deletions(-)
- create mode 100644 drivers/infiniband/hw/bng_re/bng_verbs.c
- create mode 100644 drivers/infiniband/hw/bng_re/bng_verbs.h
- create mode 100644 include/uapi/rdma/bng_re-abi.h
+	struct vsock_sock *vsk = vsock_sk(sk);
+	int target = 1;
 
-diff --git a/drivers/infiniband/hw/bng_re/Makefile b/drivers/infiniband/hw/bng_re/Makefile
-index ea0c6951728f..1b954a35993b 100644
---- a/drivers/infiniband/hw/bng_re/Makefile
-+++ b/drivers/infiniband/hw/bng_re/Makefile
-@@ -12,4 +12,5 @@ bng_re-y := \
- 	bng_debugfs.o \
- 	bng_fw.o \
- 	bng_dev.o \
--	bng_sp.o
-+	bng_sp.o \
-+	bng_verbs.o
-diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/hw/bng_re/bng_dev.c
-index f5b80b1129ad..bb29c0f0b2ba 100644
---- a/drivers/infiniband/hw/bng_re/bng_dev.c
-+++ b/drivers/infiniband/hw/bng_re/bng_dev.c
-@@ -6,6 +6,7 @@
- #include <linux/auxiliary_bus.h>
- 
- #include <rdma/ib_verbs.h>
-+#include <rdma/bng_re-abi.h>
- 
- #include "bng_res.h"
- #include "bng_sp.h"
-@@ -17,11 +18,25 @@
- #include "bng_debugfs.h"
- #include "bng_re_mpc_roce.h"
- #include "bng_xid.h"
-+#include "bng_verbs.h"
- 
- MODULE_AUTHOR("Siva Reddy Kallam <siva.kallam@broadcom.com>");
- MODULE_DESCRIPTION(BNG_RE_DESC);
- MODULE_LICENSE("Dual BSD/GPL");
- 
-+static const struct ib_device_ops bng_re_dev_ops = {
-+	.owner			= THIS_MODULE,
-+	.driver_id              = RDMA_DRIVER_BNG_RE,
-+	.uverbs_abi_ver         = BNG_RE_ABI_VERSION,
-+	.query_device		= bng_re_query_device,
-+	.modify_device		= bng_re_modify_device,
-+	.get_dev_fw_str		= bng_re_query_fw_str,
-+	.query_port		= bng_re_query_port,
-+	.get_link_layer		= bng_re_get_link_layer,
-+	.get_port_immutable	= bng_re_get_port_immutable,
-+	.query_pkey		= bng_re_query_pkey,
-+};
-+
- static struct bng_re_dev *bng_re_dev_add(struct auxiliary_device *adev,
- 					 struct bnge_auxr_dev *aux_dev)
- {
-diff --git a/drivers/infiniband/hw/bng_re/bng_re.h b/drivers/infiniband/hw/bng_re/bng_re.h
-index b82ed834cab4..d073ccf104e7 100644
---- a/drivers/infiniband/hw/bng_re/bng_re.h
-+++ b/drivers/infiniband/hw/bng_re/bng_re.h
-@@ -21,6 +21,14 @@
- #define BNG_RE_MIN_MSIX		2
- #define BNG_RE_MAX_MSIX		BNGE_MAX_ROCE_MSIX
- 
-+#define BNG_RE_PAGE_SHIFT_1G	(30)
-+#define BNG_RE_MAX_MR_SIZE_LOW	BIT_ULL(BNG_RE_PAGE_SHIFT_1G)
-+#define BNG_RE_MAX_MR_SIZE_HIGH	BIT_ULL(39)
-+#define BNG_RE_MAX_MR_SIZE		BNG_RE_MAX_MR_SIZE_HIGH
-+
-+#define BNG_RE_DEFAULT_ACK_DELAY	16
-+#define BNG_RE_PAGE_SIZE_SUPPORTED	0x7FFFF000 /* 4kb - 1G */
-+
- #define BNG_RE_CREQ_NQ_IDX	0
- 
- #define BNGE_INVALID_STATS_CTX_ID	-1
-@@ -273,6 +281,9 @@ struct bng_re_dev {
- 	struct bng_re_qpc_limit_info	qpc_limit_info;
- };
- 
-+#define to_bng_re_dev(ptr, member)	\
-+	container_of((ptr), struct bng_re_dev, member)
-+
- int bng_re_net_ring_alloc(struct bng_re_dev *rdev,
- 			  struct bng_re_ring_attr *ring_attr,
- 			  u16 *fw_ring_id);
-diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
-index 83099e05328d..622cba5e4927 100644
---- a/drivers/infiniband/hw/bng_re/bng_sp.c
-+++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-@@ -76,10 +76,10 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
- 	attr->max_qp_init_rd_atom =
- 		sb->max_qp_init_rd_atom > BNG_RE_MAX_OUT_RD_ATOM ?
- 		BNG_RE_MAX_OUT_RD_ATOM : sb->max_qp_init_rd_atom;
--	attr->max_qp_wqes = le16_to_cpu(sb->max_qp_wr) - 1;
-+	attr->max_sq_wqes = le16_to_cpu(sb->max_qp_wr) - 1;
- 
--	/* Adjust for max_qp_wqes for variable wqe */
--	attr->max_qp_wqes = min_t(u32, attr->max_qp_wqes, BNG_VAR_MAX_WQE - 1);
-+	/* Adjust for max_sq_wqes for variable wqe */
-+	attr->max_sq_wqes = min_t(u32, attr->max_sq_wqes, BNG_VAR_MAX_WQE - 1);
- 
- 	attr->max_qp_sges = min_t(u32, sb->max_sge_var_wqe, BNG_VAR_MAX_SGE);
- 	attr->max_cq = le32_to_cpu(sb->max_cq);
-diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/hw/bng_re/bng_sp.h
-index 91faa5ac7464..2b19b65ae550 100644
---- a/drivers/infiniband/hw/bng_re/bng_sp.h
-+++ b/drivers/infiniband/hw/bng_re/bng_sp.h
-@@ -23,7 +23,7 @@ struct bng_re_dev_attr {
- #define BNG_RE_MAX_OUT_RD_ATOM		126
- 	u32				max_qp_rd_atom;
- 	u32				max_qp_init_rd_atom;
--	u32				max_qp_wqes;
-+	u32				max_sq_wqes;
- 	u32				max_qp_sges;
- 	u32				max_cq;
- 	u32				max_cq_wqes;
-diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniband/hw/bng_re/bng_verbs.c
-new file mode 100644
-index 000000000000..6750dfa4a168
---- /dev/null
-+++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
-@@ -0,0 +1,193 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2026 Broadcom.
-+
-+#include <linux/interrupt.h>
-+#include <linux/types.h>
-+#include <linux/pci.h>
-+#include <linux/io.h>
-+#include <net/addrconf.h>
-+#include <rdma/ib_cache.h>
-+#include <rdma/ib_verbs.h>
-+#include <rdma/ib_umem.h>
-+#include <rdma/ib_pack.h>
-+#include <rdma/ib_addr.h>
-+#include <rdma/ib_mad.h>
-+#include <rdma/uverbs_ioctl.h>
-+#include <rdma/bng_re-abi.h>
-+
-+#include "bng_res.h"
-+#include "bng_fw.h"
-+#include "bnge.h"
-+#include "bnge_auxr.h"
-+#include "bng_re.h"
-+#include "bng_verbs.h"
-+
-+int bng_re_query_device(struct ib_device *ibdev,
-+			struct ib_device_attr *ib_attr,
-+			struct ib_udata *udata)
-+{
-+	struct bng_re_dev *rdev = to_bng_re_dev(ibdev, ibdev);
-+	struct bng_re_dev_attr *dev_attr = rdev->dev_attr;
-+
-+	memset(ib_attr, 0, sizeof(*ib_attr));
-+	/* fw_ver is reported as the raw version bytes (major, minor, build,
-+	 * reserved) in the lowest-addressed bytes of the u64. The byte layout is
-+	 * the same on every host, but the integer value is not: it depends on the
-+	 * host endianness. The version string comes from bng_re_query_fw_str().
-+	 */
-+	memcpy(&ib_attr->fw_ver, dev_attr->fw_ver,
-+	       min(sizeof(dev_attr->fw_ver),
-+		   sizeof(ib_attr->fw_ver)));
-+	addrconf_addr_eui48((u8 *)&ib_attr->sys_image_guid,
-+			    rdev->netdev->dev_addr);
-+	ib_attr->max_mr_size = BNG_RE_MAX_MR_SIZE;
-+	ib_attr->page_size_cap = BNG_RE_PAGE_SIZE_SUPPORTED;
-+	ib_attr->vendor_id = rdev->aux_dev->pdev->vendor;
-+	ib_attr->vendor_part_id = rdev->aux_dev->pdev->device;
-+	ib_attr->hw_ver = rdev->aux_dev->pdev->revision;
-+	ib_attr->max_qp = dev_attr->max_qp;
-+	ib_attr->max_qp_wr = dev_attr->max_sq_wqes;
-+	ib_attr->device_cap_flags = IB_DEVICE_CURR_QP_STATE_MOD
-+				    | IB_DEVICE_RC_RNR_NAK_GEN
-+				    | IB_DEVICE_SHUTDOWN_PORT
-+				    | IB_DEVICE_SYS_IMAGE_GUID
-+				    | IB_DEVICE_PORT_ACTIVE_EVENT
-+				    | IB_DEVICE_N_NOTIFY_CQ
-+				    | IB_DEVICE_MEM_MGT_EXTENSIONS;
-+	ib_attr->kernel_cap_flags = IBK_LOCAL_DMA_LKEY;
-+	ib_attr->max_send_sge = dev_attr->max_qp_sges;
-+	ib_attr->max_recv_sge = dev_attr->max_qp_sges;
-+	ib_attr->max_sge_rd = dev_attr->max_qp_sges;
-+	ib_attr->max_cq = dev_attr->max_cq;
-+	ib_attr->max_cqe = dev_attr->max_cq_wqes;
-+	ib_attr->max_mr = dev_attr->max_mr;
-+	ib_attr->max_pd = dev_attr->max_pd;
-+	ib_attr->max_qp_rd_atom = dev_attr->max_qp_rd_atom;
-+	ib_attr->max_qp_init_rd_atom = dev_attr->max_qp_init_rd_atom;
-+	ib_attr->atomic_cap = IB_ATOMIC_NONE;
-+	ib_attr->masked_atomic_cap = IB_ATOMIC_NONE;
-+	if (dev_attr->is_atomic) {
-+		ib_attr->atomic_cap = IB_ATOMIC_GLOB;
-+		ib_attr->masked_atomic_cap = IB_ATOMIC_GLOB;
-+	}
-+	ib_attr->max_ee_rd_atom = 0;
-+	ib_attr->max_res_rd_atom = 0;
-+	ib_attr->max_ee_init_rd_atom = 0;
-+	ib_attr->max_ee = 0;
-+	ib_attr->max_rdd = 0;
-+	ib_attr->max_mw = dev_attr->max_mw;
-+	ib_attr->max_raw_ipv6_qp = 0;
-+	ib_attr->max_raw_ethy_qp = dev_attr->max_raw_ethy_qp;
-+	ib_attr->max_mcast_grp = 0;
-+	ib_attr->max_mcast_qp_attach = 0;
-+	ib_attr->max_total_mcast_qp_attach = 0;
-+	ib_attr->max_ah = dev_attr->max_ah;
-+	ib_attr->max_srq = dev_attr->max_srq;
-+	ib_attr->max_srq_wr = dev_attr->max_srq_wqes;
-+	ib_attr->max_srq_sge = dev_attr->max_srq_sges;
-+	ib_attr->max_fast_reg_page_list_len = MAX_PBL_LVL_1_PGS;
-+	ib_attr->max_pkeys = 1;
-+	ib_attr->local_ca_ack_delay = BNG_RE_DEFAULT_ACK_DELAY;
-+
-+	return 0;
-+}
-+
-+int bng_re_modify_device(struct ib_device *ibdev,
-+			 int device_modify_mask,
-+			 struct ib_device_modify *device_modify)
-+{
-+	ibdev_dbg(ibdev, "Modify device with mask 0x%x", device_modify_mask);
-+
-+	if (device_modify_mask & ~IB_DEVICE_MODIFY_NODE_DESC)
-+		return -EOPNOTSUPP;
-+
-+	if (!(device_modify_mask & IB_DEVICE_MODIFY_NODE_DESC))
-+		return 0;
-+
-+	memcpy(ibdev->node_desc, device_modify->node_desc, IB_DEVICE_NODE_DESC_MAX);
-+
-+	return 0;
-+}
-+
-+void bng_re_query_fw_str(struct ib_device *ibdev, char *str)
-+{
-+	struct bng_re_dev *rdev = to_bng_re_dev(ibdev, ibdev);
-+
-+	snprintf(str, IB_FW_VERSION_NAME_MAX, "%d.%d.%d.%d",
-+		 rdev->dev_attr->fw_ver[0], rdev->dev_attr->fw_ver[1],
-+		 rdev->dev_attr->fw_ver[2], rdev->dev_attr->fw_ver[3]);
-+}
-+
-+int bng_re_query_port(struct ib_device *ibdev, u32 port_num,
-+		      struct ib_port_attr *port_attr)
-+{
-+	struct bng_re_dev *rdev = to_bng_re_dev(ibdev, ibdev);
-+	struct bng_re_dev_attr *dev_attr = rdev->dev_attr;
-+	int rc;
-+
-+	memset(port_attr, 0, sizeof(*port_attr));
-+
-+	if (netif_running(rdev->netdev) && netif_carrier_ok(rdev->netdev)) {
-+		port_attr->state = IB_PORT_ACTIVE;
-+		port_attr->phys_state = IB_PORT_PHYS_STATE_LINK_UP;
-+	} else {
-+		port_attr->state = IB_PORT_DOWN;
-+		port_attr->phys_state = IB_PORT_PHYS_STATE_DISABLED;
-+	}
-+	port_attr->max_mtu = IB_MTU_4096;
-+	port_attr->active_mtu = iboe_get_mtu(rdev->netdev->mtu);
-+	port_attr->gid_tbl_len = dev_attr->max_sgid;
-+	port_attr->port_cap_flags = IB_PORT_CM_SUP | IB_PORT_REINIT_SUP |
-+				    IB_PORT_DEVICE_MGMT_SUP |
-+				    IB_PORT_VENDOR_CLASS_SUP;
-+	port_attr->ip_gids = true;
-+
-+	port_attr->max_msg_sz = (u32)BNG_RE_MAX_MR_SIZE_LOW;
-+	port_attr->bad_pkey_cntr = 0;
-+	port_attr->qkey_viol_cntr = 0;
-+	port_attr->pkey_tbl_len = dev_attr->max_pkey;
-+	port_attr->lid = 0;
-+	port_attr->sm_lid = 0;
-+	port_attr->lmc = 0;
-+	port_attr->max_vl_num = 4;
-+	port_attr->sm_sl = 0;
-+	port_attr->subnet_timeout = 0;
-+	port_attr->init_type_reply = 0;
-+	rc = ib_get_eth_speed(&rdev->ibdev, port_num, &port_attr->active_speed,
-+			      &port_attr->active_width);
-+
-+	return rc;
-+}
-+
-+enum rdma_link_layer bng_re_get_link_layer(struct ib_device *ibdev, u32 port_num)
-+{
-+	return IB_LINK_LAYER_ETHERNET;
-+}
-+
-+int bng_re_get_port_immutable(struct ib_device *ibdev, u32 port_num,
-+			      struct ib_port_immutable *immutable)
-+{
-+	struct ib_port_attr port_attr;
-+
-+	if (bng_re_query_port(ibdev, port_num, &port_attr))
-+		return -EINVAL;
-+
-+	immutable->pkey_tbl_len = port_attr.pkey_tbl_len;
-+	immutable->gid_tbl_len = port_attr.gid_tbl_len;
-+	immutable->core_cap_flags = RDMA_CORE_PORT_IBA_ROCE;
-+	immutable->core_cap_flags |= RDMA_CORE_CAP_PROT_ROCE_UDP_ENCAP;
-+	immutable->max_mad_size = IB_MGMT_MAD_SIZE;
-+
-+	return 0;
-+}
-+
-+int bng_re_query_pkey(struct ib_device *ibdev, u32 port_num,
-+		      u16 index, u16 *pkey)
-+{
-+	if (index > 0)
-+		return -EINVAL;
-+
-+	*pkey = IB_DEFAULT_PKEY_FULL;
-+
-+	return 0;
-+}
-diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.h b/drivers/infiniband/hw/bng_re/bng_verbs.h
-new file mode 100644
-index 000000000000..fd00a3a0f7e8
---- /dev/null
-+++ b/drivers/infiniband/hw/bng_re/bng_verbs.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+// Copyright (c) 2026 Broadcom.
-+
-+#ifndef __BNG_RE_VERBS_H__
-+#define __BNG_RE_VERBS_H__
-+
-+#include <linux/refcount.h>
-+#include <rdma/ib_verbs.h>
-+
-+#include "bng_sp.h"
-+#include "bng_re.h"
-+
-+int bng_re_query_device(struct ib_device *ibdev, struct ib_device_attr *ib_attr,
-+			struct ib_udata *udata);
-+int bng_re_modify_device(struct ib_device *ibdev, int device_modify_mask,
-+			 struct ib_device_modify *device_modify);
-+void bng_re_query_fw_str(struct ib_device *ibdev, char *str);
-+int bng_re_query_port(struct ib_device *ibdev, u32 port_num,
-+		      struct ib_port_attr *port_attr);
-+int bng_re_get_port_immutable(struct ib_device *ibdev, u32 port_num,
-+			      struct ib_port_immutable *immutable);
-+int bng_re_query_pkey(struct ib_device *ibdev, u32 port_num, u16 index, u16 *pkey);
-+enum rdma_link_layer bng_re_get_link_layer(struct ib_device *ibdev, u32 port_num);
-+#endif /* __BNG_RE_VERBS_H__ */
-diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-abi.h
-new file mode 100644
-index 000000000000..cea056dc8610
---- /dev/null
-+++ b/include/uapi/rdma/bng_re-abi.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-2-Clause) */
-+/* Copyright (c) 2025 Broadcom */
-+
-+#ifndef __BNG_RE_UVERBS_ABI_H__
-+#define __BNG_RE_UVERBS_ABI_H__
-+
-+#include <linux/types.h>
-+#include <rdma/ib_user_ioctl_cmds.h>
-+
-+#define BNG_RE_ABI_VERSION	1
-+
-+#endif /* __BNG_RE_UVERBS_ABI_H__*/
-diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-index 0abcbf1c3973..848ce8b6c6e9 100644
---- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-+++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-@@ -259,6 +259,7 @@ enum rdma_driver_id {
- 	RDMA_DRIVER_ERDMA,
- 	RDMA_DRIVER_MANA,
- 	RDMA_DRIVER_IONIC,
-+	RDMA_DRIVER_BNG_RE,
- };
- 
- enum ib_uverbs_gid_type {
--- 
-2.43.5
+	if (sk->sk_type == SOCK_STREAM)
+		target = sk->sk_rcvlowat;
 
+>  
+> -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
+> +	if (vsock_connectible_has_data(vsk) >= target ||
+>  	    sock_flag(sk, SOCK_DONE))
+>  		sk->sk_data_ready(sk);
+>  }
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df4..7baab79d5808 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+>  
+>  	return 0;
+>  }
+
+The rest LGTM.
+
+Best,
+Bobby
