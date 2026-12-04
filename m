@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796357786;
-	b=DFPiDHPj7UP4VpQfZy7owU9NpF9Vq+soWMSxK+B5CpryxxZohx47xGCL/JuPKm/WzEbT
-	 J1YaJ+gLp5MhU5xXXHaCSUlpWZ0RuYMMAS87gZazb06GsPOXhg3vwPfyxHvAKHkC5vNq/
-	 oG2kxBIDLtbqidWL7qwAAvdn95XopnuTD9ZRAsCgvk/8YGw7LlSPygrMPplt45JLpwM7P
-	 LpyN/hZ4moyFCA7Iet8tNregX3pUbvmha7pGsM8vK8glhjJUyETYbkgJJs4EuZN3o2fvp
-	 0dq6tLW2J5HuqOqsrdZ2n1swFy3BnN/b4KtQ7DGISdrr+pgN7lwkMA9Jzb2OyxnJ6jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357786;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
-	b=KPJKIUSzteVXf0ttZF2eqL+k6n2kgHwZWKqgh0ZC94jwQEEQFGphd7jl9WaZASf3Ecf/
-	 ++VhWUVqbfTLfTMGg93xSTRwJjIh8fe2zsTM/0Oyrt+7QQPC/+MEpVFyBuiKouwzKCcsW
-	 f7f1tuUib7SVwbH4ApTg3TyVdP3vMCrWs+SRYHFma0D0Pnb5N1Se61Nrb8L02ldX2ISj5
-	 e9S0rbTanmqs2kguTFlMKnktKUkaLC0u70b+4+z5n2VUzO640TRkJxWGKDiWODmIqfm5g
-	 yhG8e3ygA2FjOacGUdEeeERdJEAsYSBeKU8qu05SstgNcS0aev4M/5xN4yjfsfUcIZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTs5zRig;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796358432;
+	b=s/5Ncio1PfpLbyG27WQInFtxT+eznouOUT5WYHUxSjb7L2CUxJg/oyCNJKUZcAW2wKJG
+	 D2yTaf0CzfS2MBbUT0ERMPBkXOF9FWoQ/LVS7M2nD94a0LQwbA3M+HJcyF4KOgwpKf+mY
+	 zQYhBzV6l9NK/xXb/lgrVyd6sqjyHeHicB9RWSjjhuHlGu8k2dRUyNO0DT+chTXjLtFbx
+	 X7+Jjq86TxnlUnAp4A1oR4RnTsdZYqK9OW/wMgyAGZcZ1s+0VAOfemFQGu7/gnK032wY0
+	 gkLgpVHeIMe2DSX5UhzA9KPCy8RRqtEc2epvazoDefn8mRxFEYqz/3CXzcXR9Ct7iCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358432;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
+	b=zsH/yiPBdACbbzvt3ZESWlK12nZdPczVx8ryvWZ2BPZaGrmNGfwQ7q14wzFpW78nSn6T
+	 CDqteDNlDjomuADM3Gk0oOoPiNu3rmPe33Cneezs4zr1jMcdTmO00adUkC0kUej3wF1j0
+	 q/ddiHRQeB6ItzE3rIY0oCMf/zsqyeTrZ6D2DAmSlGubt4yzp3WRkyj4h2+yctz5QihWK
+	 KebMZVKjD9GWJ4TcO/zPCTeSWOVxPvwKJVRwA7aBw99LXTVziRrkl2KHypZgaf5jZbgBC
+	 pa3tEseS0p1JstAm1FawCBRQP8qirH3ThXFNZLfFvi9F0wbpjRmG++QlgJ32rsoGIjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5698D606A336
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5698D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951A7606A32C;
+	Fri,  4 Dec 2026 04:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTs5zRig
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f2f2edb19so38289485a.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:16:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796357785; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K1dUSv3s7+0JtNPS8dVjgL7xylR9e7EiTVsNMxykcetcU8YGxjgQF4n0zQqKbxXni4
-         Q3KTFfDaOFNp5SOzER70KJlS2p08eMYAksHdUG+CdndGyCy4ZhcEpcNSEU4Vt7rRN95l
-         x9gwfWo+e2a0i0N1i81scmcb1fZo9XJ9hgN4eDw5mmCOEOTbSARiLqGH8gQPVLCnEOkK
-         VAkYWRUsbtDLP0QEzmgK3gnas1o9xADwg6vLz8LKAEBGbSf6CGm96eJrC0Zqlqko8dMc
-         AhZVVs+JHjds6zrWsVJLBipixSLuGFy6dHEY0w8TsJsypCjCTLgv6MNNL02Y+KX1JRZ/
-         lbRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
-        fh=U3bs++11aIaE+2mEP55vNrhfgqEEmhPoYtpZVhCLT1c=;
-        b=lWhv9tjL0w5LZthGZuiLkjcOYNsJ1MYKWIyior5NKt3r/ecMu08O25r6xo0HpKeCWK
-         gbTJGtTAyeoyof8OkWW7lDUA9wGYqTRC5o1hQCZSNp0Fu9TiezDd0U/YkfrWVPCRa+CO
-         Vg66MixU7/JtwNkuUbJ+7fhPx5H6/IsPWjRzKUk4S/MsFBWHfIL+SvGrc57y+077JwSS
-         +jeiMFv8t1bn7yve8+W88daMsuvWY7DujNvcuE9bgWcAsrMEHwXMDZGROW6+FkRIwsE+
-         E/DAvt4UbF1ywuqd4Yb33C38mWzYO3cTOO98EQ0eDASlKCcFVbXdJGk3q29PX8CnRM6e
-         n78w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796357785; x=1796962585; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
-        b=kTs5zRigOp9N7NdC/AYerOVUeOKw3uYGqQfEWfMM/7GCY9uzSjje60uXlWf2MAcBZ3
-         0dppS8QEZ6lFj5exozW6MyR4QfmcxVp5jZy71+jhFZCdEhkAWgoRF4NosUvxBuP+7jB+
-         zD2hN69n8RLhMYEFW/FGwjGRorZjdGWyqbuVHnwCXwCdw+wYDEGhEs6HjqcDF3ua0Lcz
-         dj5Dsk9xhd+ejl65s23qPqHtdfRHeRTYewC3qlGTOFiJtHB0jG55ZObRfTf36YDeLBTY
-         1iMT9YeXiD+IyoxJdkoyFxoqtYB1nJ2X2DIKIdDO4QvGOWjA+cNNfVsAY7zFKal8LUz7
-         KE/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357785; x=1796962585;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
-        b=TB6iu7A/MxYv/PCU1Ktuhhdr3gujVYxidTsNhs8OT3028bmeJ8fKjBktsJeMuUelMA
-         szVmfKG1OgmilFu7atZkdcrn8BbzvJttZqygeb47L3RVczfrMGNL325dwqKIz5jWhVjE
-         gPjhR8dj/hfGh9hM4OSEkr67HvqBo05zJ3vU1Exvg/E5aZHBe4IBt3g1O1VF2qbU5sCd
-         p5p4uy7UEbaMJZAfvu+as9xzUheeT17ocjYTnUGLVoLJ/PgXGCp9Arc78rA8yqSxA1Pd
-         nkePCDwIMAXRrTURs7vQu1Dh95JNEgvXv04FFwo9dPotZk9gA3tc1VoV7Rz0XmxSB3oS
-         Na6g==
-X-Forwarded-Encrypted: i=1; AL+hErGl/NEf8+o8mCso4hZf/5V26wuyvpOWfIJ1qsie1KgITmgjHUKCpQXUiHrHlICZlZW693cp32o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bTsax1IAboqlw0Uwn9sigVZy0ZS/2ZQx+mRSwboHufJc12gVy
-	2eV/1IWK4zhbrea3xLFzhgmpEHqiH6cVt1VZC4OGn/W8XM4iDP71RMi5kEti+rQN/F0DrF0hdWE
-	vjNlPMvi/LmPeMUMEU6JPXrTz1YmuTT8=
-X-Gm-Gg: AZFdTZe8y/FWZH6t0S0NboYX8ZO7TYGqmDRfTWl2yiz2a3KA2yohKdQb12vP22FcP70
-	ljgX4maX4xTnS8/R3f7AUpf5jFTFZLgvg2YD29kVz9T7wKx3ZJJ3fzM4iCV/HtkNG9T6ofTyAJY
-	Vw82LiMocQA10GGPIqeXqMfblAqBY+xUB/el9UpX3seoccC9LCcQWmM8gjzuTKoT3iu9eCjXN49
-	dNqsHrZwNdlSIkaCxwnnyO7N2pTBbiia9mEZNiJaWH6lalEb3n7a1N8qcNT4FUJdioKluRyQf3w
-	AmX2ypqhBF2EaDGBkg2K3StlieL114k6yEZpyWq2p1vArFZNHAymsK7dPuThDn8/qn/ozqoo/C+
-	nHqk+HvmSBQ9IAhnjXUzbLiXTyvBvmmvSZXOZ7d/pVm0yqQsXGJtPWV/ga82Ecu8hgjwJqg==
-X-Received: by 2002:a05:620a:31a3:b0:949:b7e9:5d18 with SMTP id
- af79cd13be357-94a827e2b83mr120070585a.16.1796357784760; Thu, 03 Dec 2026
- 20:16:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CEA1F00897;
+	Fri,  4 Dec 2026 04:27:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796358432;
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KQN3JOJYcTbLkqAV3DZoyJfXOSe+X2WtdwzI+eKDfs7OqcB41LogrLi3bTGZeQjpC
+	 5sxvWa5m+hHoO4ulep9lAvZSDBY7FsyEA9Fq1pFdpnxorUFm/B9qXivcaz+JM7RVks
+	 xwpD3SXR4BhjGFId6ta2hyCCxtC2PsKn0tJ4kh373gs62CMpar8utIpBT3BZw5ck+v
+	 KL2LUstNOr6QFO3gzgGbW90S3WA3W13tBKnO9HgBq6FjWsYS9C7zf1NyhDKpGYG5lo
+	 8bGinFQB+H7LhcOf5JOmAIlFcfU9bZyD/4Ompjs9H/7++gLEuXVwm2LkOM0+2VscK8
+	 gOXAqH/KFo0DQ==
+Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
+From: netdev-bot+sashiko@kernel.org
+To: florian.fainelli@broadcom.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
+ dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
+ jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bcm-kernel-feedback-list@broadcom.com
+Date: Fri, 04 Dec 2026 04:27:10 +0000
+Message-ID: <179635843084.3146.1303610985327893701@kernel.org>
+In-Reply-To: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,519 +66,424 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127062700.29387-1-physicalmtea@gmail.com>
- <20261127062700.29387-3-physicalmtea@gmail.com> <axAa3U8J1jviZ0y1@sgarzare-redhat>
- <CAJwVaM+pnmwSxhWkGWS73+4RSr04yUOHxrs3kBk8ZGKRJQ4-JQ@mail.gmail.com> <axGXfT2fya5jtZCt@devvm29614.prn0.facebook.com>
-In-Reply-To: <axGXfT2fya5jtZCt@devvm29614.prn0.facebook.com>
-From: Jia Jia <physicalmtea@gmail.com>
-Date: Fri, 4 Dec 2026 12:15:47 +0800
-X-Gm-Features: Aa3M54p3TxB42yViiU51xoZ7QN96Lszvp4HszRwA2HRDXfDdF6LzEr8HfIXX5Cw
-Message-ID: <CAJwVaM+qHrSH3DMbKeSKXuLfAt9_ExTtA7E3+cDwjE0mkiZqig@mail.gmail.com>
-Subject: Re: [PATCH net-next v6 2/2] vsock/virtio: amortize RX socket locking
- for stream packets
-To: Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
->
-> On Thu, Dec 03, 2026 at 11:30:40AM +0800, Jia Jia wrote:
-> > >
-> > > On Fri, Nov 27, 2026 at 06:27:00AM +0000, Jia Jia wrote:
-> > > >The virtio-vsock RX worker looks up a socket and takes its lock for every
-> > > >packet. Retain the connected lookup reference and socket lock across a
-> > > >bounded run of STREAM/RW packets for one established native socket.
-> > > >
-> > > >Reuse the locked socket while packets match the same flow. Finish the
-> > > >batch on a malformed packet, flow change, non-RW traffic, or a change to
-> > > >the socket state, transport, protocol, sockmap state, or receive buffer
-> > > >limits. A connected lookup miss falls back to the existing receive path,
-> > > >which can still find a bound socket.
-> > > >
-> > > >Limit an uninterrupted socket-lock ownership interval to 64 packets and
-> > > >64 KiB of payload. The payload limit is one
-> > > >VIRTIO_VSOCK_MAX_PKT_BUF_SIZE. Small or zero-length packets still incur
-> > > >per-packet work, so an independent packet limit is needed. The 64-packet
-> > > >limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
-> > > >than a protocol limit.
-> > > >
-> > > >Beyond these limits, a larger batch would only further amortize socket
-> > > >lookup and lock/unlock operations, while virtqueue work, validation,
-> > > >tracing, skb ownership, credit update, and queueing remain per-packet. I
-> > > >therefore expect diminishing returns while the uninterrupted socket-lock
-> > > >interval continues to grow, but I have not measured larger limits yet.
-> > > >
-> > > >Only the guest virtio RX worker is changed. The benchmark exercises the
-> > > >host-sender-to-guest-receiver direction, where this worker is on the
-> > > >receive path. I have not measured the corresponding worker and socket-lock
-> > > >overhead in vhost-vsock or vsock_loopback, and they use different worker
-> > > >and locking models. Leave those paths unchanged pending separate policy
-> > > >and validation. I plan to evaluate vhost-vsock separately as follow-up
-> > > >work.
-> > > >
-> > > >Performance:
-> > > >
-> > > >These results cover both patches in this series.
-> > > >
-> > > >Tested on a single-stream vsock connection (one Guest receiver thread on
-> > > >CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
-> > > >accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
-> > > >
-> > > >For throughput, vsock_perf runs on the host as the
-> > > >sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
-> > > >using blocking recv(). The table uses a 64K buffer. The virtio-vsock
-> > > >IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
-> > > >payloads into a bounded, deterministic window and avoid long runs being
-> > > >skewed by host background noise or virtualization scheduling jitter,
-> > > >transfer sizes scale proportionally with the request size (64B/64M,
-> > > >256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
-> > > >recv() size and count explicit; vsock_perf's receiver uses poll()+read().
-> > > >
-> > > >End-to-end RX throughput
-> > > >(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
-> > > >
-> > > >  payload  baseline RX  series RX  throughput change (95% CI)
-> > > >           (Gbit/s)     (Gbit/s)
-> > > >  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
-> > > >  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
-> > > >  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
-> > > >  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
-> > > >  4K           3.5175      6.3239  +79.78% [+72.79%, +87.06%]
-> > > >  8K           4.1183      5.6867  +38.08% [+31.06%, +45.48%]
-> > > >  16K          5.0155      6.8346  +36.27% [+31.12%, +41.62%]
-> > > >  64K          5.0541      5.8403  +15.56% [+11.12%, +20.17%]
-> > > >
-> > > >Fixed-syscall stress test
-> > > >(receiver recv() size = sender write size; Gbit/s):
-> > > >
-> > > >  payload  baseline RX  series RX  throughput change (95% CI)
-> > > >           (Gbit/s)     (Gbit/s)
-> > > >  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
-> > > >       recv() calls (baseline/series): 1048577/1048577
-> > > >  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
-> > > >       recv() calls (baseline/series): 1048577/1048577
-> > > >  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
-> > > >       recv() calls (baseline/series): 1048577/1048577
-> > > >  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
-> > > >       recv() calls (baseline/series): 1048577/1048577
-> > > >  4K           2.9234      6.3365  +116.75% [+110.78%, +122.89%]
-> > > >       recv() calls (baseline/series): 538537/525565
-> > > >  8K           4.0430      7.1193  +76.09% [+69.04%, +83.44%]
-> > > >       recv() calls (baseline/series): 276901/264412
-> > > >  16K          4.9182      7.7688  +57.96% [+54.40%, +61.60%]
-> > > >       recv() calls (baseline/series): 147674/132088
-> > > >  64K          5.6683      7.1636  +26.38% [+20.49%, +32.56%]
-> > > >       recv() calls (baseline/series): 50615/33343
-> > > >
-> > > >Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-> > > >---
-> > > > include/linux/virtio_vsock.h                  |  23 ++
-> > > > .../events/vsock_virtio_transport_common.h    |  40 +--
-> > > > net/vmw_vsock/virtio_transport.c              |   7 +-
-> > > > net/vmw_vsock/virtio_transport_common.c       | 268 +++++++++++++++++-
-> > > > 4 files changed, 297 insertions(+), 41 deletions(-)
-> > > >
-> > > >diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-> > > >index f91704731057e..748633aa0cc81 100644
-> > > >--- a/include/linux/virtio_vsock.h
-> > > >+++ b/include/linux/virtio_vsock.h
-> > > >@@ -282,6 +282,29 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
-> > > >
-> > > > void virtio_transport_recv_pkt(struct virtio_transport *t,
-> > > >                              struct sk_buff *skb, struct net *net);
-> > > >+
-> > > >+/*
-> > > >+ * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
-> > > >+ * lock and the reference returned by vsock_find_connected_socket_net(). The
-> > > >+ * caller retains both until it calls virtio_transport_rx_batch_finish(). An
-> > > >+ * empty batch owns neither.
-> > > >+ */
-> > > >+struct virtio_transport_rx_batch {
-> > > >+      struct sock *sk;
-> > > >+      unsigned int pkts;
-> > > >+      size_t bytes;
-> > > >+};
-> > > >+
-> > > >+static inline bool
-> > > >+virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
-> > > >+{
-> > > >+      return !batch->sk;
-> > > >+}
-> > > >+
-> > > >+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> > > >+                                   struct sk_buff *skb, struct net *net,
-> > > >+                                   struct virtio_transport_rx_batch *batch);
-> > > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
-> > > > void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
-> > > > u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
-> > > > void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-> > > >diff --git a/include/trace/events/vsock_virtio_transport_common.h b/include/trace/events/vsock_virtio_transport_common.h
-> > > >index f1ebe36787c3d..53a4c9ec47dae 100644
-> > > >--- a/include/trace/events/vsock_virtio_transport_common.h
-> > > >+++ b/include/trace/events/vsock_virtio_transport_common.h
-> > > >@@ -88,24 +88,12 @@ TRACE_EVENT(virtio_transport_alloc_pkt,
-> > > >
-> > > > TRACE_EVENT(virtio_transport_recv_pkt,
-> > > >       TP_PROTO(
-> > > >-               __u32 src_cid, __u32 src_port,
-> > > >-               __u32 dst_cid, __u32 dst_port,
-> > > >-               __u32 len,
-> > > >-               __u16 type,
-> > > >-               __u16 op,
-> > > >-               __u32 flags,
-> > > >-               __u32 buf_alloc,
-> > > >-               __u32 fwd_cnt
-> > > >+               const struct virtio_vsock_hdr *hdr,
-> > > >+               const struct sockaddr_vm *src,
-> > > >+               const struct sockaddr_vm *dst
-> > > >       ),
-> > > >       TP_ARGS(
-> > > >-              src_cid, src_port,
-> > > >-              dst_cid, dst_port,
-> > > >-              len,
-> > > >-              type,
-> > > >-              op,
-> > > >-              flags,
-> > > >-              buf_alloc,
-> > > >-              fwd_cnt
-> > > >+              hdr, src, dst
-> > > >       ),
-> > > >       TP_STRUCT__entry(
-> > > >               __field(__u32, src_cid)
-> > > >@@ -120,16 +108,16 @@ TRACE_EVENT(virtio_transport_recv_pkt,
-> > > >               __field(__u32, fwd_cnt)
-> > > >       ),
-> > > >       TP_fast_assign(
-> > > >-              __entry->src_cid = src_cid;
-> > > >-              __entry->src_port = src_port;
-> > > >-              __entry->dst_cid = dst_cid;
-> > > >-              __entry->dst_port = dst_port;
-> > > >-              __entry->len = len;
-> > > >-              __entry->type = type;
-> > > >-              __entry->op = op;
-> > > >-              __entry->flags = flags;
-> > > >-              __entry->buf_alloc = buf_alloc;
-> > > >-              __entry->fwd_cnt = fwd_cnt;
-> > > >+              __entry->src_cid = src->svm_cid;
-> > > >+              __entry->src_port = src->svm_port;
-> > > >+              __entry->dst_cid = dst->svm_cid;
-> > > >+              __entry->dst_port = dst->svm_port;
-> > > >+              __entry->len = le32_to_cpu(hdr->len);
-> > > >+              __entry->type = le16_to_cpu(hdr->type);
-> > > >+              __entry->op = le16_to_cpu(hdr->op);
-> > > >+              __entry->flags = le32_to_cpu(hdr->flags);
-> > > >+              __entry->buf_alloc = le32_to_cpu(hdr->buf_alloc);
-> > > >+              __entry->fwd_cnt = le32_to_cpu(hdr->fwd_cnt);
-> > > >       ),
-> > > >       TP_printk("%u:%u -> %u:%u len=%u type=%s op=%s flags=%#x "
-> > > >                 "buf_alloc=%u fwd_cnt=%u",
-> > > >diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> > > >index 4f9aa9c4c3aa5..9af85712bd387 100644
-> > > >--- a/net/vmw_vsock/virtio_transport.c
-> > > >+++ b/net/vmw_vsock/virtio_transport.c
-> > > >@@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> > > > {
-> > > >       struct virtio_vsock *vsock =
-> > > >               container_of(work, struct virtio_vsock, rx_work);
-> > > >+      struct virtio_transport_rx_batch batch = {};
-> > > >       struct virtqueue *vq;
-> > > >
-> > > >       mutex_lock(&vsock->rx_lock);
-> > > >@@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> > > >                       /* Drop short/long packets */
-> > > >                       if (unlikely(len < sizeof(*hdr) ||
-> > > >                                    len > virtio_vsock_skb_len(skb))) {
-> > > >+                              virtio_transport_rx_batch_finish(&batch);
-> > > >                               kfree_skb(skb);
-> > > >                               continue;
-> > > >                       }
-> > > >@@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> > > >                       hdr = virtio_vsock_hdr(skb);
-> > > >                       payload_len = le32_to_cpu(hdr->len);
-> > > >                       if (unlikely(payload_len > len - sizeof(*hdr))) {
-> > > >+                              virtio_transport_rx_batch_finish(&batch);
-> > > >                               kfree_skb(skb);
-> > > >                               continue;
-> > > >                       }
-> > > >@@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> > > >                       /* Force virtio-transport into global mode since it
-> > > >                        * does not yet support local-mode namespacing.
-> > > >                        */
-> > > >-                      virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-> > > >+                      virtio_transport_recv_pkt_batch(&virtio_transport, skb,
-> > > >+                                                      NULL, &batch);
-> > > >               }
-> > > >       } while (!virtqueue_enable_cb(vq));
-> > > >
-> > > > out:
-> > > >+      virtio_transport_rx_batch_finish(&batch);
-> > > >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
-> > > >               virtio_vsock_rx_fill(vsock);
-> > > > out_nofill:
-> > > >diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > > >index bebf63115b263..34d6864917bc9 100644
-> > > >--- a/net/vmw_vsock/virtio_transport_common.c
-> > > >+++ b/net/vmw_vsock/virtio_transport_common.c
-> > > >@@ -33,6 +33,15 @@
-> > > > #define MAX_COLLAPSE_LEN \
-> > > >       SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
-> > > >
-> > > >+/*
-> > > >+ * Bound the interval that an RX worker owns a socket lock. One maximum packet
-> > > >+ * buffer (64 KiB) bounds payload in one uninterrupted ownership interval.
-> > > >+ * Small and zero-length packets need a packet limit to bound per-packet work;
-> > > >+ * the 64-packet policy uses VHOST_NET_BATCH as a reference.
-> > > >+ */
-> > > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS    64
-> > > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES   VIRTIO_VSOCK_MAX_PKT_BUF_SIZE
-> > > >+
-> > > > static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
-> > > >                                              bool cancel_timeout);
-> > > > static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
-> > > >@@ -1787,10 +1796,70 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
-> > > >       return sk;
-> > > > }
-> > > >
-> > > >+static bool
-> > > >+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
-> > > >+{
-> > > >+      if (skb_set_owner_sk_safe(skb, sk))
-> > > >+              return true;
-> > > >+
-> > > >+      WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> > > >+      return false;
-> > > >+}
-> > > >+
-> > > >+static bool
-> > > >+virtio_transport_sock_has_psock(const struct sock *sk)
-> > > >+{
-> > > >+      return (uintptr_t)rcu_access_pointer(__sk_user_data(sk)) &
-> > > >+             SK_USER_DATA_PSOCK;
-> > > >+}
-> > > >+
-> > > >+/* The caller holds sk's socket lock. */
-> > > >+static bool
-> > > >+virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
-> > > >+                                     struct sock *sk, u32 len)
-> > > >+{
-> > > >+      struct virtio_vsock_sock *vvs;
-> > > >+      struct vsock_sock *vsk;
-> > > >+
-> > > >+      vsk = vsock_sk(sk);
-> > > >+      vvs = vsk->trans;
-> > > >+
-> > > >+      /*
-> > > >+       * Keep a connected lookup reference only for the native, established
-> > > >+       * STREAM path. Sockets outside ESTABLISHED can change table membership;
-> > > >+       * a completed or reassigned socket must resume the per-packet path.
-> > > >+       */
-> > > >+      if (sk->sk_state != TCP_ESTABLISHED ||
-> > > >+          sk->sk_type != SOCK_STREAM ||
-> > > >+          sock_flag(sk, SOCK_DONE) ||
-> > > >+          vsk->transport != &t->transport || !vvs)
-> > > >+              return false;
-> > > >+
-> > > >+      return (u64)vvs->buf_used + len <= vvs->buf_alloc;
-> > >
-> > > Should we remove this, since it will be checked in
-> > > virtio_transport_inc_rx_pkt() in any case?
-> > >
-> >
-> > I originally added this for the same kind of boundary
-> > case discussed in v5. The v5 case checked the skb
-> > metadata budget, while this checks the payload
-> > against buf_alloc.
-> >
-> > Given that, this special handling probably isn't necessary,
-> > so I'll remove it in the next version.
-> >
-> > > >+}
-> > > >+
-> > > >+/* The caller holds sk's socket lock. */
-> > > >+static bool
-> > > >+virtio_transport_rx_batch_can_receive(struct virtio_transport *t,
-> > > >+                                    struct sock *sk, u32 len)
-> > > >+{
-> > > >+      if (!virtio_transport_rx_batch_can_continue(t, sk, len))
-> > > >+              return false;
-> > > >+
-> > > >+      /*
-> > > >+       * Sockmap can replace sk_prot and publish a psock without the socket lock.
-> > > >+       * Check both at each packet boundary; a boundary that sees a replacement
-> > > >+       * returns to the existing per-packet path.
-> > > >+       */
-> > > >+      return READ_ONCE(sk->sk_prot) == sk->sk_prot_creator &&
-> > > >+             !virtio_transport_sock_has_psock(sk);
-> > >
-> > > Is this a leftover or we really need this check?
-> > >
-> >
-> > Yes, virtio_transport_sock_has_psock() is no longer
-> > needed either. I'll remove it in the next version. Thanks.
-> >
-> > > >+}
-> > > >+
-> > > > /*
-> > > >- * The caller holds sk's socket lock.
-> > > >+ * The caller holds sk's socket lock. Return false if socket/source validation
-> > > >+ * rejects the packet.
-> > > >  */
-> > > >-static void
-> > > >+static bool
-> > > > virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> > > >                                struct sk_buff *skb, struct sock *sk,
-> > > >                                struct net *net)
-> > > >@@ -1813,7 +1882,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> > > >            !vsock_check_source(vsk, &t->transport, &src))) {
-> > > >               (void)virtio_transport_reset_no_sock(t, skb, net);
-> > > >               kfree_skb(skb);
-> > > >-              return;
-> > > >+              return false;
-> > > >       }
-> > > >
-> > > >       space_available = virtio_transport_space_update(sk, skb);
-> > > >@@ -1846,6 +1915,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> > > >               kfree_skb(skb);
-> > > >               break;
-> > > >       }
-> > > >+
-> > > >+      return true;
-> > > > }
-> > > >
-> > > > /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-> > > >@@ -1863,14 +1934,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> > > >       vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-> > > >                       le32_to_cpu(hdr->dst_port));
-> > > >
-> > > >-      trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
-> > > >-                                      dst.svm_cid, dst.svm_port,
-> > > >-                                      le32_to_cpu(hdr->len),
-> > > >-                                      le16_to_cpu(hdr->type),
-> > > >-                                      le16_to_cpu(hdr->op),
-> > > >-                                      le32_to_cpu(hdr->flags),
-> > > >-                                      le32_to_cpu(hdr->buf_alloc),
-> > > >-                                      le32_to_cpu(hdr->fwd_cnt));
-> > > >+      trace_virtio_transport_recv_pkt(hdr, &src, &dst);
-> > >
-> > > Why we are doing these changes in this patch?
-> > >
-> >
-> > In v5, I initially added a helper around this tracepoint for the new
-> > batching call site. Bobby suggested refactoring the tracepoint directly
-> > instead, since the helper was unnecessary. Since this patch has two call
-> > sites for the tracepoint, I kept that refactoring.
->
-> FTR, between the refactoring and my very first suggestion of not
-> changing the trace calls at all, I still prefer my very first suggestion
-> of not changing them.
->
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-Understood, Thanks
+Critical: 0 · High: 0 · Medium: 4 · Low: 5
 
-> >
-> > > >
-> > > >       if (!virtio_transport_valid_type(le16_to_cpu(hdr->type))) {
-> > > >               (void)virtio_transport_reset_no_sock(t, skb, net);
-> > > >@@ -1892,10 +1956,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> > > >               goto free_pkt;
-> > > >       }
-> > > >
-> > > >-      if (!skb_set_owner_sk_safe(skb, sk)) {
-> > > >-              WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> > > >+      if (!virtio_transport_recv_pkt_set_owner(skb, sk))
-> > > >               goto free_pkt;
-> > > >-      }
-> > > >
-> > > >       lock_sock(sk);
-> > > >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
-> > > >@@ -1912,6 +1974,184 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> > > > }
-> > > > EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
-> > > >
-> > > >+/*
-> > > >+ * Release an active RX batch. A non-empty batch holds the socket lock and the
-> > > >+ * reference returned by vsock_find_connected_socket_net(). An empty batch
-> > > >+ * holds neither.
-> > > >+ */
-> > > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
-> > > >+{
-> > > >+      struct sock *sk = batch->sk;
-> > > >+
-> > > >+      batch->sk = NULL;
-> > > >+      batch->pkts = 0;
-> > > >+      batch->bytes = 0;
-> > > >+
-> > > >+      if (!sk)
-> > > >+              return;
-> > > >+
-> > > >+      release_sock(sk);
-> > > >+      sock_put(sk);
-> > > >+}
-> > > >+EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
-> > > >+
-> > > >+static bool
-> > > >+virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
-> > > >+                                const struct sockaddr_vm *src,
-> > > >+                                const struct sockaddr_vm *dst,
-> > > >+                                struct net *net)
-> > > >+{
-> > > >+      struct vsock_sock *vsk = vsock_sk(batch->sk);
-> > > >+
-> > > >+      /* The connected table is keyed by peer address and local port. */
-> > > >+      return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-> > > >+             dst->svm_port == vsk->local_addr.svm_port &&
-> > > >+             vsock_net_check_mode(sock_net(batch->sk), net);
-> > > >+}
-> > > >+
-> > > >+static bool
-> > > >+virtio_transport_rx_batch_can_add(const struct virtio_transport_rx_batch *batch,
-> > > >+                                u32 len)
-> > > >+{
-> > > >+      if (batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS ||
-> > > >+          batch->bytes >= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES)
-> > >
-> > > Why putting a limit to the total bytes in a batch?
-> > >
-> >
-> > My thinking is that the two limits bound different things: the 64-packet
-> > limit bounds per-packet work for small or zero-length packets, while the
-> > 64 K limit bounds how much data can be queued while the reader is unable
-> > to acquire the socket lock.
-> >
-> > A single packet can carry up to 64K, so a packet-only limit could let one
-> > batch cover up to 4M. Since the receive buffer can be enlarged, the
-> > default 256K buffer is not a substitute for that bound. Keeping the byte
-> > limit also bounds the delay before the reader can dequeue data and return
-> > credit to the peer, since that cannot happen while the batch holds the
-> > socket lock.
-> >
-> > I would therefore prefer to keep both limits.
->
-> I'm still not sure I entirely understand this point. Bounding the byte
-> count bounds the delay before a reader can dequeue data? Can you point
-> to the part of the code that sees increased delay because of high byte
-> counts? I think my mental model must be missing something.
->
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-You're right to question that. Looking closer at the RX path, for larger
-packets, normal enqueue mainly does per-packet accounting and queuing,
-while copying the payload to userspace happens in the reader after it
-acquires the socket lock. So that doesn't justify a separate byte limit.
+- [Medium] The commit message, the block comment over
+  rt6_strict_router_select() and the sysctl documentation all say strict…
+- [Medium] The commit message says that with probing suppressed,
+  "unreachable routers are recovered through round-robin and traffic-…
+- [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
+  (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
+- [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
+  VALID) is only added in rt6_score_route() for routes with a gateway…
+- [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
+  routers with no Neighbor Cache entry in the same "unknown or suspect"…
+- [Low] The in-tree documentation and code comment describe value 0 as
+  "upstream default router selection" (Documentation/networking/ip-…
+- [Low] The sysctl is documented as "strict default router selection" for
+  a CPE learning default routers from RAs on its WAN, but the code is…
+- [Low] The block comment above rt6_strict_router_select() says that
+  ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
+- [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
+  times during a single route lookup: once in ip6_pol_route() to decide…
 
-I also overlooked that virtio_vsock_rx_fill() posts buffers smaller than
-4K (VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE) and vhost splits larger
-packets tofit them, so my 4M (64 * 64K) estimate was wrong for this path.
+--
 
-I'll drop the 64K limit and keep only the 64-packet limit in v7.
+net: ipv6: add strict RFC 4861 6.3.6 default router selection
 
-Thanks again for pointing this out!
+This adds a per-netns sysctl, net.ipv6.route.strict_router_selection.
+When set, reachability-based router selection also applies with forwarding
+enabled, and rt6_score_route() ranks candidates by neighbour state above
+the device and RFC 4191 preference scores. In that mode rt6_probe() also
+skips RFC 4191 router reachability probing.
 
-> Best,
-> Bobby
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..0ea2d7818ea29 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2586,6 +2586,35 @@ skip_notify_on_dev_down - BOOLEAN
+>  
+>  	Default: 0 (disabled)
+>  
+> +route/strict_router_selection - BOOLEAN
+> +	Apply strict default router selection as described in RFC 4861
+> +	section 6.3.6.
+> +
+> +	By default, neighbour reachability is only taken into account
+> +	when IPv6 forwarding is disabled, and a router with no neighbour
+> +	entry is considered reachable when CONFIG_IPV6_ROUTER_PREF is
+> +	enabled. When enabled, reachability is also considered when
+> +	forwarding is enabled, for example on a CPE that learns its
+> +	default routers from Router Advertisements on the WAN.
+> +
+> +	Candidate routers are ranked by neighbour state first: routers
+> +	with a valid neighbour entry come first, then routers whose
+> +	address resolution is in progress, which stay selected until
+> +	resolution completes or fails. The device match and the RFC 4191
+> +	router preference (CONFIG_IPV6_ROUTER_PREF) only break ties
+> +	between routers of equal reachability. If no router is known to
+> +	be reachable, routers are selected in round-robin.
+
+[Severity: Low]
+Is the scope described here accurate? The text only mentions default router
+selection. Once the sysctl is set, though, ip6_pol_route() sets
+RT6_LOOKUP_F_REACHABLE for every lookup in the netns, including forwarded
+traffic.
+
+The strict branch in rt6_score_route() only checks this:
+
+	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
+
+There is no RTF_DEFAULT or RTF_ADDRCONF check. Static gateway routes of any
+prefix length are ranked by neighbour state too, including static ECMP
+siblings, and probing is suppressed for them.
+
+The last sentence also seems to conflict with the INCOMPLETE handling. A
+NUD_INCOMPLETE router is not known to be reachable, but it gets
+RT6_STRICT_RANK_PROBING (0x100). find_match() then leaves do_rr false, so
+no round-robin happens while such a router exists.
+
+Could the documentation cover both of these points?
+
+> +
+> +	RFC 4191 section 6.2.3 router reachability probing is not
+> +	performed when enabled.
+> +
+> +	Possible values:
+> +
+> +	- 0 (disabled) - upstream default router selection
+
+[Severity: Low]
+This isn't a bug, but once this is merged the documentation is itself
+upstream, so "upstream default router selection" no longer says what value
+0 does. The block comment above rt6_strict_router_select() uses the same
+wording ("default 0 = upstream behaviour, bit-for-bit").
+
+Could both describe the behaviour directly? For example: reachability is
+only considered when forwarding is disabled, and with
+CONFIG_IPV6_ROUTER_PREF, routers without a neighbour entry are assumed
+reachable.
+
+[ ... ]
+
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index df843178e5ecc..d1795e91602e6 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -653,6 +653,61 @@ static void rt6_device_match(struct net *net, struct fib6_result *res,
+>  	res->nh = nh;
+>  }
+>  
+> +/* Strict RFC 4861 6.3.6 default router selection, runtime-controlled
+> + * via net.ipv6.route.strict_router_selection (default 0 = upstream
+> + * behaviour, bit-for-bit).  When enabled:
+> + *  - reachability-based selection also applies with forwarding on
+> + *    (a CPE learns default routers from RAs on its WAN and must
+> + *    behave like a host there): see ip6_pol_route(),
+> + *  - candidate routers are ranked strictly by neighbour state in
+> + *    rt6_strict_reach_rank(), replacing the rt6_check_neigh() verdict
+> + *    entirely; the rank sits above the device score (bit 1) and the
+> + *    RFC 4191 preference score (bits 2+), so preference only breaks
+> + *    ties between equally reachable routers (RFC 4191 sec 3).  The
+
+[Severity: Medium]
+Does this ordering actually follow RFC 4191? The commit message makes the
+same claim ("so preference only breaks ties between equally reachable
+routers as RFC 4191 section 3 requires"). It also lists this as a defect:
+
+  with CONFIG_IPV6_ROUTER_PREF enabled, a missing or unresolved
+  neighbor entry is scored as reachable
+
+That scoring was added deliberately by commit 3630d40067a2 ("ipv6:
+rt6_check_neigh should successfully verify neigh if no NUD information are
+available"). That commit quotes RFC 4191:
+
+  "If the host has no information about the router's reachability, then
+  the host assumes the router is reachable."
+
+Strict mode does the opposite. For a missing, NUD_NONE or NUD_FAILED
+neighbour, rt6_strict_reach_rank() returns RT6_STRICT_RANK_UNREACH.
+rt6_score_route() turns that into RT6_NUD_FAIL_DO_RR, and find_match()
+scores it 0. That is below any VALID router (0x200), whatever the
+preference.
+
+As a result, a high-preference router the host knows nothing about loses
+to a low-preference router with a VALID entry. Under RFC 4191 the
+high-preference router would win. rt6_probe() also drops RFC 4191 router
+probing in this mode.
+
+Would it be more accurate for the commit message, this comment and
+ip-sysctl.rst to describe this mode as RFC 4861 host behaviour with the
+RFC 4191 changes turned off?
+
+> + *    reachability ordering itself does not depend on
+> + *    CONFIG_IPV6_ROUTER_PREF:
+> + *      NUD_VALID       known/probably reachable  -> highest rank
+> + *      NUD_INCOMPLETE  resolution in progress    -> middle rank; the
+> + *                      router stays selected while its solicitations
+> + *                      are in flight, so unrelated lookups cannot
+> + *                      rotate away and spread NS across routers,
+
+[Severity: Low]
+Does this guarantee hold when lookups run concurrently? The rank only takes
+effect once a neighbour entry exists and is NUD_INCOMPLETE. That entry is
+created later, in the output path:
+
+  ip6_finish_output2()->__neigh_create()->__neigh_event_send()
+
+Nothing orders that against the rr_ptr rotation in rt6_select(). For
+example, with three routers R1, R2 and R3 and no neighbour entries yet:
+
+CPU0
+rt6_select()
+   R1 scores DO_RR, R1 selected, rr_ptr rotated to R2
+
+CPU1, before CPU0's packet creates R1's neighbour
+rt6_select()
+   R1 and R2 still score DO_RR, R2 selected, rr_ptr rotated to R3
+
+CPU2
+rt6_select()
+   R3 selected
+
+All three routers are then solicited at once. tb6_lock only serialises the
+rr_ptr store.
+
+There is also a short window where a new neighbour is NUD_NONE (rank 0)
+before __neigh_event_send() moves it to NUD_INCOMPLETE.
+
+The outcome is harmless, because the first router to become VALID wins.
+Could the comment be reworded so it does not claim a guarantee?
+
+[ ... ]
+
+> +static int rt6_strict_reach_rank(const struct fib6_nh *fib6_nh)
+> +{
+> +	struct neighbour *neigh;
+> +	int rank = RT6_STRICT_RANK_UNREACH;
+> +
+> +	rcu_read_lock();
+> +	neigh = __ipv6_neigh_lookup_noref(fib6_nh->fib_nh_dev,
+> +					  &fib6_nh->fib_nh_gw6);
+> +	if (neigh) {
+> +		u8 nud_state = READ_ONCE(neigh->nud_state);
+> +
+> +		if (nud_state & NUD_VALID)
+> +			rank = RT6_STRICT_RANK_VALID;
+> +		else if (nud_state & NUD_INCOMPLETE)
+> +			rank = RT6_STRICT_RANK_PROBING;
+
+[Severity: Low]
+This isn't a bug, but it departs from the RFC the mode is named after. RFC
+4861 6.3.6 rule 1 puts routers in INCOMPLETE state and routers with no
+Neighbor Cache entry in the same "unknown or suspect" class. Rule 2 then
+requires round-robin among them.
+
+Here NUD_INCOMPLETE gets its own middle rank, above no-entry, NUD_NONE and
+NUD_FAILED. While any router is INCOMPLETE, find_match() picks it, do_rr
+stays false, and rt6_select() never advances rr_ptr.
+
+The code comment and ip-sysctl.rst present this as a deliberate choice. The
+subject, the commit message and the sysctl name still call it "strict RFC
+4861 section 6.3.6" selection.
+
+Could the commit message mention this departure from rules 1 and 2?
+
+[ ... ]
+
+> @@ -693,6 +748,12 @@ static void rt6_probe(struct fib6_nh *fib6_nh)
+>  	if (!fib6_nh->fib_nh_gw_family)
+>  		return;
+>  
+> +	/* See rt6_strict_router_select(): no RFC 4191 6.2.3 probing in
+> +	 * strict RFC 4861 6.3.6 mode.
+> +	 */
+> +	if (rt6_strict_router_select(dev_net(fib6_nh->fib_nh_dev)))
+> +		return;
+
+[Severity: Medium]
+Can a router that failed once stay deselected indefinitely after it comes
+back? The commit message says:
+
+  unreachable routers are recovered through round-robin and
+  traffic-driven resolution instead.
+
+That only works when no candidate is VALID or INCOMPLETE. A VALID candidate
+scores m | 0x200. A FAILED, NONE or missing router returns
+RT6_NUD_FAIL_DO_RR, which find_match() scores as 0. find_match() only takes
+do_rr from the winner:
+
+	if (m > *mpri) {
+		*do_rr = match_do_rr;
+		*mpri = m;
+		rc = true;
+	}
+
+So do_rr stays false and rt6_select() never rotates. The deselected router
+gets no traffic, so no traffic-driven resolution happens. With this early
+return, no NS is sent to it either.
+
+That leaves inbound ND as the only way back. For an RA without a Source
+Link-Layer Address option, ndisc_router_discovery() calls ndisc_update()
+with lladdr == NULL and NUD_STALE. __neigh_update() rejects that when the
+old state is not NUD_VALID:
+
+	err = -EINVAL;
+	if (!(old & NUD_VALID)) {
+		NL_SET_ERR_MSG(extack, "No link layer address given");
+		goto out;
+	}
+
+Take R1 (high preference) FAILED and R2 (low preference) STALE or
+REACHABLE. R2 is used until R1 sends an RA with SLLA, which is optional in
+RFC 4861, or an NS.
+
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host scored R1 as
+RT6_NUD_FAIL_PROBE and probed it once per rtr_probe_interval.
+
+The reason given for suppressing all probing does not seem to apply while
+a VALID router exists. A probe would move R1 to INCOMPLETE (0x100). That is
+still below VALID (0x200), so the selection could not change until R1
+answers.
+
+Could probing be kept in that case?
+
+>  	nh_gw = &fib6_nh->fib_nh_gw6;
+>  	dev = fib6_nh->fib_nh_dev;
+>  	rcu_read_lock();
+> @@ -786,7 +847,28 @@ static int rt6_score_route(const struct fib6_nh *nh, u32 fib6_flags, int oif,
+>  #endif
+>  	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+>  	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
+> -		int n = rt6_check_neigh(nh);
+> +		int n;
+> +
+> +		/* Strict mode replaces the rt6_check_neigh() verdict with a
+> +		 * reachability rank ORed above the device and preference
+> +		 * scores (single neighbour lookup, no state races between
+> +		 * two reads).  Rank 0 means not reachable: hand back
+> +		 * FAIL_DO_RR so find_match() scores the candidate 0 and
+> +		 * round-robin applies (RFC 4861 6.3.6 rule 2).  A non-zero
+> +		 * rank (VALID or INCOMPLETE) outranks every DO_RR candidate;
+> +		 * INCOMPLETE additionally keeps selection on the router whose
+> +		 * solicitations are in flight, so unrelated concurrent lookups
+> +		 * cannot rotate it away before resolution completes or fails.
+> +		 */
+> +		if (rt6_strict_router_select(dev_net(nh->fib_nh_dev))) {
+> +			int rank = rt6_strict_reach_rank(nh);
+> +
+> +			if (!rank)
+> +				return RT6_NUD_FAIL_DO_RR;
+
+[Severity: Medium]
+The comment above only describes find_match(), but fib6_select_path() also
+calls rt6_score_route(). What happens to legacy ECMP siblings there?
+fib6_select_path() treats any negative score as an unusable sibling:
+
+	if (rt6_score_route(first->fib6_nh, first->fib6_flags, oif,
+			    strict) >= 0)
+		match = first;
+	...
+	if (rt6_score_route(nh, sibling->fib6_flags, oif, strict) < 0)
+		break;
+
+ip6_pol_route() now passes RT6_LOOKUP_F_REACHABLE for every lookup,
+including forwarded traffic.
+
+Take a static multipath route on a forwarding router, via fe80::a (A) dev
+eth1 and fe80::b (B) dev eth2. A is VALID or INCOMPLETE, and B is missing
+or FAILED. rt6_select() picks A. Every hash bucket owned by B breaks out on
+-1 and falls back to A.
+
+rt6_probe() also returns early in strict mode, so B is never solicited. B
+carries no traffic either, so it is never resolved, or re-resolved after a
+failure, unless the gateway itself sends ND.
+
+Before this patch, a forwarding router ignored neighbour state in
+fib6_select_path(). Nexthop-object multipath also treats a missing
+neighbour as good, in ipv6_good_nh():
+
+	int state = NUD_REACHABLE;
+
+So under the same sysctl, ECMP behaves differently for nexthop objects and
+legacy siblings. Is that intended?
+
+> +			return m | rank;
+
+[Severity: Medium]
+How does this rank compare with gateway-less routes in the same leaf?
+Those skip this block and score at most 0xe (2 | 3 << 2). Consider two
+routes at the same metric:
+
+  ip -6 route add default dev ppp0
+  default via fe80::1 dev wan0 (from an RA)
+
+Neither route qualifies for ECMP, so both exist side by side at metric
+1024.
+
+While fe80::1 is only NUD_INCOMPLETE, it is not known to be reachable, yet
+the gateway route scores m | 0x100 and beats the device route. Packets then
+queue or are dropped behind a router that may be dead, until it goes
+FAILED and drops to rank 0.
+
+Once fe80::1 is VALID, a low-preference RA route (2 | 1 << 2 | 0x200) beats
+a medium-preference device route (0xa), whatever the RFC 4191 preference.
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host picked the device route
+on preference.
+
+Doesn't this conflict with the stated rule that preference only breaks ties
+between equally reachable candidates? A device route needs no router
+resolution, yet it ranks below every gateway that is not FAILED or missing.
+
+>  		}
+> +
+> +		n = rt6_check_neigh(nh);
+>  		if (n < 0)
+>  			return n;
+>  	}
+> @@ -2282,7 +2364,11 @@ struct rt6_info *ip6_pol_route(struct net *net, struct fib6_table *table,
+>  
+>  	strict |= flags & RT6_LOOKUP_F_IFACE;
+>  	strict |= flags & RT6_LOOKUP_F_IGNORE_LINKSTATE;
+> -	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0)
+> +	/* Strict mode applies reachability-based selection also with
+> +	 * forwarding enabled, see rt6_strict_router_select().
+> +	 */
+> +	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0 ||
+> +	    rt6_strict_router_select(net))
+>  		strict |= RT6_LOOKUP_F_REACHABLE;
+
+[Severity: Low]
+Can a single lookup see the sysctl change partway through? It is read here,
+then again for each candidate in rt6_score_route() (from both find_match()
+and fib6_select_path()), and again in rt6_probe().
+
+If an admin writes the sysctl at the same time, candidates in the same
+__find_rr_leaf() pass can be scored on different scales. Some get legacy
+rt6_check_neigh() scoring (at most 0xe), others get m | 0x100 or
+m | 0x200.
+
+On a forwarding router, a change from 1 to 0 after this point also runs
+the legacy rt6_check_neigh() path with forwarding on, which neither mode
+intends.
+
+Would it be cleaner to read the sysctl once here and carry the result in
+strict as a new RT6_LOOKUP_F_* bit? That would also remove the dev_net()
+lookups for each candidate.
+
+>  
+>  	rcu_read_lock();
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130222631.1786545-1-florian.fainelli%40broadcom.com
