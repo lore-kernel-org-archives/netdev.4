@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423068;
-	b=CqkiKaJrnrTimSZ/JxpA2oO7EANeMHVCsY+9f/9tQZjIBd9SwEgD4GSDsXj+70SujNwE
-	 FHdO9i35qthXdqY5plTP4KAUwOxf2pwAjIzToWS054VSAc4Gr/MpX8V0D+cZDeWipYxlY
-	 5kMSgjp1T5yFFLuQQBUQMk9wgr7GubRAbiCWu6XzZi97P/e7ZL09W7pS4uji+rTR7GwH0
-	 qx0RkkOjO39QvWeXKyBrzaP2d4OBj881rwlAMI0HqZJCgyf2ld9bAyYqOQHIhDmrqndb9
-	 r1L7d0W40GTLh8Yuz8QXPPfrA1wFO5mug6e90YdsNfogfUbgRT4AYxfFPUXv5tz0ATA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423068;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796423084;
+	b=SgM2TcLu7O9RNYARRpyUojG2stiAo/54epM6strG8acn6xHasLTIdywKf+zRCJBrxmLg
+	 MzE3PzNW+OkpKnwrljiZySIkHHL3SJ/gSZ6lUsz9Cw3/KzjLFd6stW0GCbj3CQRY6/k0J
+	 /QlCNvimG/h3Ug8OSrKzD8JqOXxbMn3/t5NgpveHVmj9rs3OOvZzcQYoUrLf+kvT96coX
+	 0q+wVzw/Du8vHDbTw9t8muMErJJEjrY1qU/hgO5388TopZFxazg0LOBG4AAUqwqytYsd2
+	 SiCySBj4l9aMUfGaFMnm2HULBF8kbgm3vObSmMdz/1JgNG97WxWrFitWHLMJWOMQ3Gw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423084;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=O1XmvJBNMIbqiag5EsA8gFwOuOPBzZhBQa5/wbpmtVc=;
-	b=D9letgfNrAhMhoOGf4OTtKADu5zUDkvTElS9XVrOsfvzfepv5/3TOlu0PpYv4h1iFpxG
-	 WyFRCdgHeIQHwLkhc13iR0cN2mhBt9WTo4RbFkJD3QlHQiuepwE+vIEWGjfClTq8ylm/F
-	 tPZW0DGIsMB9PkwmZ7P9wnnBAElTs3G6M+51cBiEwNNrpnPKuwolF5hKYkSXr2Tnj+X9l
-	 erD0RnPcT3Q11RTSnDT7s8sc2mvl07LEedYrjYuBUp96mbhLM+dt1zgmty4n6BBtQgTbP
-	 i8WEFKF5M3cn7f+yA/lJ+tKpN9ljnZINhKVXxRIh199hW1xGAewNpCSmch9pLpU33wQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAXRiOa+;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+	b=ExRUH9L4TcLA9aD5mGOQSLPBcbEr4umKiwdqgPiCoDRPqthX3gmr7UX7MqrKh0GkwOqC
+	 ejvSbX8dZpwPRUu7laB5dvsfQBRJn7bWUtUmun0YffzAMExMA9toltt+Ldu4y74Z+jQWU
+	 8OpYOr/qtCiS2UPwcaDF7LDJyxfkxF4h+HyMxwmqA4u2Y4Yhlayod5FhM4HLGwIob16iN
+	 Rj4R/Ie6vI0Y9YbzvtErSu2DE5FNrslldyVHlJBDKOaWaVa/qepBm51wTEEvuBEG9Y253
+	 rhlWJrfFI11kYiuqZL1jRasP5yNK1SoY69Y6zAntPWeTl2UysXvlWEeWF5tiBjwE2Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LeZpcpQt;
+	arc=fail smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC720606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 22:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC720606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727A4606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 22:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 727A4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAXRiOa+
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so2547523eec.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 14:24:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LeZpcpQt
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so3907a12.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 14:24:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796423083; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G1tWuvU6tmH1r4Tko1Cz40J7Z5rznYhyDzkHUj0ZTIVt2lc4VpvGXH49L2K7sbR7lq
+         m0s97p8kZv3uNW8qTyHf4CyB7W0QLr0wxFZl0PtuFPUt5fQb69AYrPcEDGbA9sXAPYVh
+         6fAEAmr8IRBVP3PS+/T6GI0Zbxc6s0cC8CLoFTjD/yZYiXpz4RXfkgiKR0Sw8XDhRrNp
+         kcKvPMcniHaxjXql+sESDvimzs8pnJFKqpgK0ZO2z8FO0ZpFnxCAltH3F8cZ4/1Dz4MV
+         reV8dBYWrE/3DFc/Bz+QiyTIAZt2WjHTf0XCIq0v5Wr6HI18OZKTu216lFVrl4UDxr2Z
+         /s1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        fh=ONmWYknY1aBbP1TQDqcovL6iEWWPSz0C5wro8F97Ouw=;
+        b=btFrriaGSKEckdtftIsdPniAq3wvV25ZhqoJdIDAq5DUhbH/8ZhZku7sEbfztUXfum
+         HlG47GQZUo41rmw1nPWtOjc5dT6g0UqZGfIdCO/0PocRZ6N5UcPSe8HFHoLR2Rsqysrc
+         +TWbpNjiSY/dMaUFMGE5XyCvempA+SwIfMcqqicZkshHubh0TGA4qR4Iwx8GtWrV9ybd
+         F4F4NCr6tw/FB5ntRWH7sFqDvJoIg7X6kysq9mnDqrv6ottZidbe/EbWTIJemjXlj+80
+         sju6W0diAB/5az/p4x1+03iywxYxoe0NIlVMahDRftGGkEicfey1CdAuI8vg3gaT/bzw
+         aLTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423067; x=1797027867; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O1XmvJBNMIbqiag5EsA8gFwOuOPBzZhBQa5/wbpmtVc=;
-        b=aAXRiOa+Nc/QTgolw9KHwOXUlKMa5AKcopnHDbsc8+WowbKgS63SqVgLlHs0vgknts
-         3OMXanFUU4mkWJKrKa+4xX4zgBYICw7qJpbzzh4jHGH6lhr8Fogm9ce7sT+Zu7guY3LV
-         hsGrlhqSE7I/rStMTPGDfYODeqK0XGR/QwvzB8xgSGP/bHvrdHRGi/pMKhzAi0jzG+W1
-         pSTnC1GcqtEK1bF2H+2XUxAZZMK4pZMuwrEwXi1otpdBTibSUCkQJsikcpy+nay5S71z
-         Ne2UWf6tAEkPU3sthHhlL7zKC4S6MzNSxrJZE1aNWY8PhM3EbcpV2R5M73h3mdBEx/lZ
-         T3Bw==
+        d=google.com; s=20260707; t=1796423083; x=1797027883; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        b=LeZpcpQtCv3J/okIz+IMzdZjGNy/UpIxJqLEgGYqVwGGuwpR+J9PbwQjhIYKJJIRoz
+         TsbSizX8K9OGnTqr1PvCkmCq3VIRLwX+uoRrMn54Zo8NDDztsIiayZla/LGu8BCt190m
+         T4qE4ILBRDZOHdouuSr5DDR9Bq1E1YMQuix52djpS+zrMq+j6Swfujag2RGs66vAbK5k
+         KsamioeGodu2GmIaLobX2BWopb6KOcKVjHHBe0a0Ro+EqHcyjL+G2Mo/18iOI5pSVscR
+         G9/7U9kWr6f6I+A5o3vF843lMRswk4a5IkMAfVPc4aObSunu2KUuCPVEBwmRCjwfcg/O
+         zMrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423067; x=1797027867;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O1XmvJBNMIbqiag5EsA8gFwOuOPBzZhBQa5/wbpmtVc=;
-        b=L+zVZc6vPGQnoEUbilW8M5hU+uu0dE8Ux4Uf8mOQD3BKFvm3otUzyRPSTA73Y+KhOL
-         jM9bGnNKJQCn2D/c6vE7COAWaCJGH3qiFOOiXntNAvMu4weiFOWF3NmVVA9ntxQf1p7N
-         k6Hsc4HPVyk7oaaaYP8clBailOBeuE2DF/62FNIr4LgWpPxCLepU/F8YoiUs0nSU/kmt
-         hwiumPsGRfN5yMF9+ZPFNE1c+IcJEe+9Vy7JXT1wGj5PjGKMmXXpATH3SsLle8+2zLAp
-         cwiGEBefvTUjLq/WP3eX7uDxkrZYwP0cXDnoSReIyZ7dwwibIaBqR1fQUSipYgieTOdF
-         NfiA==
-X-Gm-Message-State: AB4q+uFI1KFKIeYyurBztmiQ25/gqJrCG6le4cwyPknu0xvzk7Fi14LL
-	IixDhCVLz8IGXiUeZNWAiXxxnIJ4HoMroxjuy74Urj9TJqX8CTvaNFJu
-X-Gm-Gg: AZFdTZciAZcqUI7E5vGYAG8lAY3Cr5Q+JnzhIX/6Jw19NWxs6KWo00CIZmF08Rx5d5w
-	wYFzjdjmEy+lDEkDapvysCSvWdiAF0fuLv+pV+ld4Pd2n7teGDys5trM33ChwKfp+Rnne5lFoBh
-	Doq6K+KMASuXjSvNTkTGKc+HziN+IF+4E2WNZ8LnpIGyZiYTtJb5EBsBJCQKEb2Oy5qtvRM6AZ0
-	qSgZUUJ/c1SdGMHBpZS2i3s0viDDhE/v663n9plZrDxFEFclgCrHW+xFCJQdANtSM68SWdK6oYh
-	NS+FeUWxU0G1rd442qporEZMBOoYCJRYL2FPh9j7p04qCH3uHLEN0if3Cie2DpFeaw1KcrteU87
-	78YagMn+XE7nploiWoz4eDWgZDOxvvide/xqejQP9ypvW/OdbkCkvSdLoMA3Goi67AP3aC/eyNC
-	mr9vVdlKmfnAivw457Sfwe3oth55NSMfRvcS8g/cr+wxSkBeLwxQEESWAMP0b3JVrgIL2lfc3Op
-	HBJOn+nr9yerzB4eTfLXQnGQSkcP7OlftMmDqtf848orvRLgrsTu89yS3hSaCwVruf6ZjgpCwT2
-	gtYcMSHVg7UQ4+6aYVRGG2l3bfTLKNJnO3US3qwCaaucWD3Aty1kcJija2FB7IbaQO2J95/kw9N
-	qi8D7xlMDb1ul
-X-Received: by 2002:a05:7300:cf0f:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-387520d05d0mr3301737eec.8.1796423066642;
-        Fri, 04 Dec 2026 14:24:26 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm17016640eec.18.2026.12.04.14.24.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:24:26 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: usb: qmi_wwan: unlink mux devices outside the RCU read-side section
-Date: Fri,  4 Dec 2026 14:24:19 -0800
-Message-Id: <20261204222419.1869694-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        d=1e100.net; s=20260707; t=1796423083; x=1797027883;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DgamLci8ztMAvVAFwRgUTszIJxguOBErlwmrgaLFR6Y=;
+        b=yqMd5+dGG2mPIDPAWiTNM81qQqTBbadGSggL4y+XWrhyavXlVQ3UdCDsd4lzLP1wMn
+         MfSMpYFjIgh52rG17bUdFIgwvXbVMr85H4gLZQS/FpD6yHPDg9wDmLOBs4vyvPy/gY5L
+         XkI794mtj4k8hkbj9PCJUHQ5z/hHNlZSILBk0wcne7RhNo0L+Bw6RLju6HXbJZN+OgBP
+         15msoBw2d+fVp4p1QY4fyjc13dvEH22I3HuuxRQuUvdspaVJRVeKgFNbxiUfb+hzDN03
+         mmQmYTNdgTPQ3LC1nocVXoMFJLhZvvrB2oGXG4WnhdD7MLkFGDoEQKnP0LpwHaGH6BX/
+         7GgA==
+X-Gm-Message-State: AB4q+uHEHUXy2P4C68z0mk36tkLBPbrwN7hzIFSDlQq4Zm7H/gh8aQWj
+	ONvLFuQZcHtOZ6RYtjEd9wHnCBd+5LC4gfsptxJmOT9AlH6BA5TmqeLpBfrbzc9bKy0XNZ1hIVO
+	9f51iDAwR+mk4zYwFDRKGTLwi19vXxM0olaEyhpVD
+X-Gm-Gg: AZFdTZfjY8mpHwD9RMyIGSS7sAaPMTBZmD5Nqcwz+Jk9G7cevGGimy+moZQ+w28mn7x
+	8wkKGue6vawTMLq7cWIqCfzKa27SyqxopeLbcvl78poD5dJK5M3jQHa0UMXq09kqOhPb0Ecceam
+	04ctaXDv9seZEj+pxAog+xFs2DMN+dxtErpC8P7I3Q21QjZnG+utj9en92hp4czEhTb5srxRmhB
+	4akjH7Tup02oxSGbcYSqMI3LRF0QwEMSc9UN8nTTTdehGMz0OegS6GUh7KvjLMmt4lXf6daKy0h
+	AX/QLicYvSBUWqRQJcu2Pe3TYk+osoeMgia6yJ0GOZxdWnaatuCpkFskBp8wohmFgWr1AFNuL3Z
+	pqBToA+GvxQWhZOgUlwwki5W8ZjWETwxHlpKSSQ==
+X-Received: by 2002:a05:6402:4441:b0:6bc:c229:a101 with SMTP id
+ 4fb4d7f45d1cf-6bce097ec34mr3723a12.19.1796423082266; Fri, 04 Dec 2026
+ 14:24:42 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,142 +102,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796329894.git.tavip@google.com> <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+ <CAHS8izMXVVtucxWrAn5RWsV8Rw2=SNep8JWtp3b16yjqUEh=yw@mail.gmail.com>
+In-Reply-To: <CAHS8izMXVVtucxWrAn5RWsV8Rw2=SNep8JWtp3b16yjqUEh=yw@mail.gmail.com>
+From: Octavian Purdila <tavip@google.com>
+Date: Fri, 4 Dec 2026 14:24:29 -0800
+X-Gm-Features: Aa3M54poLyCu3srdHSvZxikSkFZsytIOcw1LVWTKuNRoKQQv2HwTZuhNM693osY
+Message-ID: <CAGWr4cTqg2PKuiFr_x33P=D_7qKj-H07fSuuhksD16=VqcNxUw@mail.gmail.com>
+Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
+To: Mina Almasry <almasrymina@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Edward Cree <ecree.xilinx@gmail.com>, 
+	bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-qmi_wwan_disconnect() walks the upper devices of the QMAP parent under
-rcu_read_lock() and calls qmimux_unregister_device() for each of them.
-That calls netdev_upper_dev_unlink(), which can sleep. It removes the
-adjacency sysfs links and runs the NETDEV_CHANGEUPPER notifiers, and
-some of them take rwsems. With CONFIG_DEBUG_ATOMIC_SLEEP, disconnecting
-a modem that has a mux device gives:
+On Fri, Dec 4, 2026 at 10:44 AM Mina Almasry <almasrymina@google.com> wrote:
+>
+> Honestly I think these explicity checks in relatively high-level
+> functions, I don't like.
+>
+> I think in this case for example the real problem is that
+> skb_copy_bits is failing. Lets make this call site handle a generic
+> failure instead of explicitily checking readability.
+>
+> Probably something similar should happen in all the other callers. I
+> think the call site should detect some skb helper failing, not
+> checking explicitly for readability.
 
-  BUG: sleeping function called from invalid context at kernel/locking/rwsem.c:1573
-  ...
-  RCU nest depth: 1, expected: 0
-  ...
-  Call Trace:
-   __might_resched
-   down_read
-   kernfs_remove_by_name_ns
-   __netdev_adjacent_dev_remove
-   __netdev_upper_dev_unlink
-   netdev_upper_dev_unlink
-   qmi_wwan_disconnect
-   usb_unbind_interface
+Agreed. The other TLS paths already check skb helper errors
+(tls_rx_msg_size() checks skb_copy_bits() and decrypt_skb_update()
+checks skb_to_sgvec()), and the real gap in tls_strp.c is the
+unchecked WARN_ON_ONCE(skb_copy_bits(...)) calls.
 
-Lockdep also reports "Invalid wait context" for the same path.
-
-The unlink first frees, with kfree_rcu(), the adjacency entry that the
-iterator is standing on. Then it sleeps again, to remove the reverse link
-and to run the notifiers. Without preemptible RCU, a sleep there ends the
-read-side critical section. The entry can then be freed before the
-iterator reads its next pointer.
-
-Commit a8fdde1cb830 ("qmi_wwan: avoid RCU stalls on device disconnect
-when in QMAP mode") moved the unregistration out of the RCU section,
-but the unlink stayed inside.
-
-Only queue the mux devices for unregistration during the walk, which
-does not sleep. Unlink them after rcu_read_unlock(), still under RTNL,
-and then unregister them as before. del_mux_store() still unlinks and
-unregisters a single device.
-
-This was found while reviewing the callers of
-netdev_for_each_upper_dev_rcu(), as part of a study of the locking
-rules in kernel comments. It was triggered with a QMI device emulated
-through dummy_hcd and raw-gadget. With this patch the same test
-disconnects without a warning.
-
-Fixes: c6adf77953bc ("net: usb: qmi_wwan: add qmap mux protocol support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
-
-Notes:
-    This was found as part of research at UCSB SecLab on locking rules in
-    kernel comments. A runtime check of the kernel-doc rule of
-    netdev_upper_get_next_dev_rcu() led to a review of the callers of
-    netdev_for_each_upper_dev_rcu(), and this one sleeps inside the walk. An
-    LLM was used to turn the comment into the check. The patch and
-    changelog were drafted with Claude Opus 5.5. I reviewed the patch and
-    take responsibility for it.
-    
-    Testing on next-20261204, x86_64, in QEMU with PROVE_LOCKING and
-    DEBUG_ATOMIC_SLEEP (PREEMPT_RCU=y). I do not have a QMI modem. The
-    device was emulated with dummy_hcd and raw-gadget (a syzkaller program).
-    The test runs twice per boot. Each run adds mux ids 1, 2 and 3, deletes 2
-    through del_mux, and then disconnects the device.
-    - Without the patch, every disconnect gives the warning above, and
-      lockdep reports "Invalid wait context".
-    - With the patch there is no warning. del_mux removes qmimux1, and the
-      disconnect removes qmimux0, qmimux2 and wwan0.
-    - Builds without warnings with W=1 (x86_64 allmodconfig, clang 23).
-    
-    The use-after-free in the walk, without preemptible RCU, follows from
-    the code. I did not trigger it.
-    
-    One small change in del_mux_store(): it now drops the real_dev
-    reference just before unregistering the mux device instead of just
-    after. RTNL is held across both.
-
- drivers/net/usb/qmi_wwan.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index e9873dc1d531..3ca908885c9a 100644
---- a/drivers/net/usb/qmi_wwan.c
-+++ b/drivers/net/usb/qmi_wwan.c
-@@ -290,19 +290,23 @@ static int qmimux_register_device(struct net_device *real_dev, u8 mux_id)
- 	return err;
- }
- 
--static void qmimux_unregister_device(struct net_device *dev,
--				     struct list_head *head)
-+static void qmimux_unlink_device(struct net_device *dev)
- {
- 	struct qmimux_priv *priv = netdev_priv(dev);
- 	struct net_device *real_dev = priv->real_dev;
- 
- 	netdev_upper_dev_unlink(real_dev, dev);
--	unregister_netdevice_queue(dev, head);
- 
- 	/* Get rid of the reference to real_dev */
- 	dev_put(real_dev);
- }
- 
-+static void qmimux_unregister_device(struct net_device *dev)
-+{
-+	qmimux_unlink_device(dev);
-+	unregister_netdevice(dev);
-+}
-+
- static void qmi_wwan_netdev_setup(struct net_device *net)
- {
- 	struct usbnet *dev = netdev_priv(net);
-@@ -464,7 +468,7 @@ static ssize_t del_mux_store(struct device *d,  struct device_attribute *attr, c
- 		ret = -EINVAL;
- 		goto err;
- 	}
--	qmimux_unregister_device(del_dev, NULL);
-+	qmimux_unregister_device(del_dev);
- 
- 	if (!qmimux_has_slaves(dev))
- 		info->flags &= ~QMI_WWAN_FLAG_MUX;
-@@ -1598,10 +1602,13 @@ static void qmi_wwan_disconnect(struct usb_interface *intf)
- 			restart_syscall();
- 			return;
- 		}
-+		/* Unlinking can sleep, so only collect the devices under RCU */
- 		rcu_read_lock();
- 		netdev_for_each_upper_dev_rcu(dev->net, ldev, iter)
--			qmimux_unregister_device(ldev, &list);
-+			unregister_netdevice_queue(ldev, &list);
- 		rcu_read_unlock();
-+		list_for_each_entry(ldev, &list, unreg_list)
-+			qmimux_unlink_device(ldev);
- 		unregister_netdevice_many(&list);
- 		rtnl_unlock();
- 		info->flags &= ~QMI_WWAN_FLAG_MUX;
--- 
-2.25.1
-
+In v2 I'll drop the explicit !skb_frags_readable() checks and instead
+check skb_copy_bits() in tls_strp_skb_copy() and
+tls_strp_copyin_frag(), aborting the strparser and propagating the
+error (rather than turning it into -ENOMEM).
