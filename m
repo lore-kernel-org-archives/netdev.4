@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381261;
-	b=gBCPVDRa8mfsyv5z2vK3KY0Zbuwcx0RnQoqVJ/ZY1A4L/2Az0UFDH1z9Gzc4mWIJ/npw
-	 Vhpxw2mMm3NGOO2wBk5GxrqbzU7YzOELByioLXMMTqKBL0u1ewoRD43AGUbboYMxtuusd
-	 DzuMr8uhVHXCV018O5Tpt2ge6EkOZ9Ef+7CAWiQefrXp9QJdu5VYNWcx1bYC1jHVCAzpS
-	 B9e9nBavKuxdTQsxW2equ6iRyu65n8zKdA/e5cVj7ZoSv/HwJ73acaJI0QW0fOSYOmRYm
-	 n/yum9MK5EDCou8P/z1HtxBd2osVhrHExouFSnCze/j9EN+Als9vK0Fvp8gDzaHf0hA==
+	t=1796381407;
+	b=imAzJqT2xd2VEBII4kUVPL3Qmsm0DiscQ5Ke6pmr3wLBs+l44hdSjtZ9vvmC7zY4qQDS
+	 6betk3LaGeVI+vyioTLDMGzh+zGEnMYvFg3vDFx8h0Gm5bvkBGvUHTsXBVPGVCZ8IYEXa
+	 kqphJRj7xkEtGgSOxmpdgaP5GYsbSIntTvP58kfcMak/PdzFFm+ej9AvrgQBX/D47Uv2A
+	 158SqhjqLBAXAP33h5ZD30nr3vhvzb1q1uymNuySXpTmYOMkwg4X1Tjs1Znamdea34tmZ
+	 PVMDJcabovXZYxWYFEckKSODtM4uM6a9oRLhR6jrT831cn0rIFcXaBWPyeT50hmhOdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381261;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
-	b=HwkMFKaQONedBQm3HHrT3ARDa3eTtMFsWdB6p1+i44dnFOQHLik7uJ8ux7hdEEAJJvD5
-	 s3oKgjBkJEdBfWQoKC5bFtvE+1ho+/WdPK2VM/mNR0SQ4ZLgMyjz2VAXEcyTz+ceTi7O7
-	 PFknnEeuZM+DQ92xVif4MUSk1Wqg1dHSDxEq4ghTpnTZGbLZK7lxdzyDA/ObItwI0SdkM
-	 Zptq6fozg7m0+u8qoZHeXPlxXo9s1NHE13hA/KvGX0bMn2IyrllP9k0N7n8pHPB0apGBE
-	 cytXMzEuid6foqGo07Z8zowWVgckizmxOsc17r89d2bG6KUCfkhcKe3jVkGpGs5m3sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=5Fc0Lb9RFIoCd8anYuoDv3oJHq54Nu24CHBpAbMKlvs=;
+	b=sIiODzn0sn24Hi9DB3B/pj2sJDE8zfAtRkRsS02XGLAmTRaDGtj+b7fuD9NZsslmh5j1
+	 hJqTElX6E3QW4qhoitSMenGY0GbfQ1pcd9b18b0q8TQrdBQR5eRZOVulfM5MUGzy7TWKN
+	 ydIgBms98o3zsQI50WEOGIZDrZLJ3PiFqVwp5jZJ+nk3QXrOtm+pdjhHj1bcbyrBrfr2m
+	 8esjZVZwQDt4Fzu4ayS/kdURR0zX36vuZZOb7aKo8LTlAkhJrF3/9HOM0VIPzpBSIvYE5
+	 TUypo9aldpMZcjkpgw4Y8rzSgAwAtptGv36HKaL2YG5u3B/RkPSg5EDh09p9yILE7Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJlPyyDo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D488606A337;
-	Fri,  4 Dec 2026 10:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F5F606A339;
+	Fri,  4 Dec 2026 10:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4C71F000CE;
-	Fri,  4 Dec 2026 10:47:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJlPyyDo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7031F00931;
+	Fri,  4 Dec 2026 10:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381261;
-	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V9ocCHYptXEyuFNNwaskRJ+9yAGZGmxbS1hu6qcc0VzDv4uKSVlGl8YxXDHDRYCOG
-	 NmVHgK4aJTiKDYaehC2JsvcFLZqC5Z3OUsrXTfS2KySeptZHDH8Qo3C3zYYSVnrcbX
-	 katikzx0RYEG2YFPmnCig7fqbSHXe076J8fKnXc04lgT7rKYy3oecegkibq6b8BJ/7
-	 Ign93ora+T2qgL4XrxVjGTgZpS9Ft9yT6pjGv5iFnbRmvXU0eReyUeKFVB68sTVxnU
-	 Ydj8Tv8wBtUJkOMZ96FdXQy4vQpat1Wgaj1Mmaw1co9Z5j0AQIuVgO1tsJaSk8TmY4
-	 E8Gcv9nxDWmxw==
-Message-ID: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
-Date: Fri, 4 Dec 2026 11:47:35 +0100
+	s=k20260515; t=1796381406;
+	bh=5Fc0Lb9RFIoCd8anYuoDv3oJHq54Nu24CHBpAbMKlvs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=FJlPyyDo3wEBBApbqvje5fjaNZvmpo3DJGiVZilIr/KsXfM3YQDwbg206EBg+dxVU
+	 5JZonLI5tZ3oiodUbiTgvwwSJEtJh43h1EAv0+hxk9FdIn6Yd30zTkdTUetdjo3rWT
+	 K1KSL9YJi23i9upkYzQ32CY1k8c+LF+jXv8vbUP/JgcQ/SZQvslLOFkbqybEbd/Ojt
+	 Rpdfv4dvymJvF3u8BauH4jI7f80b08v3hv5Z+5bqePo4N04Svp0KmL5y36NYiu1lpV
+	 cZvkrvXIJWT8KEX4UhUa/EzjBZmvJCShU8OVKu3ZFidLoA/bp6Wvi40C/XDSuza86p
+	 3IRp8wLwJzAFw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BDD3808236;
+	Fri,  4 Dec 2026 10:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,188 +53,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
- "K . Y . Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] vxlan: fix out-of-bounds read in DF inherit path
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179638140540.1010180.149515736668739023.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 10:50:05 +0000
+References: <20261126034412.2799912-1-0xbeac@gmail.com>
+In-Reply-To: <20261126034412.2799912-1-0xbeac@gmail.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
+Hello:
 
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-On 12/3/26 12:30, Shradha Gupta wrote:
-> XDP programs attached to a MANA netdevice currently cannot access the
-> receive RSS hash or its protocol type. They must either recompute the
-> hash or operate without metadata that the hardware has already
-> provided.
+On Thu, 26 Nov 2026 11:44:12 +0800 you wrote:
+> vxlan_xmit_one() calls skb_vlan_inet_prepare() to pull the inner network
+> header into linear memory before assigning old_iph = ip_hdr(skb).  That
+> helper checks skb->protocol (skipping VLAN tags) and only pulls an IPv4 or
+> IPv6 header when the inner protocol is ETH_P_IP or ETH_P_IPV6.
 > 
-> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-> programs can use the same receive-hash information as the skb path.
-> Keep the hash value packet-local for coalesced receive completions, and
-> decode the NDIS hash-type bitmask with protocol-specific L4 types
-> taking precedence over L3-only types. Return -ENODATA when no
-> recognized hash type is present.
+> However, the VXLAN_DF_INHERIT branch inspects eth_hdr(skb)->h_proto
+> before reading old_iph->frag_off.  With AF_PACKET/SOCK_RAW, eth->h_proto
+> and skb->protocol are independent: a 14-byte Ethernet frame with
+> h_proto set to ETH_P_IP and sll_protocol set to ETH_P_ARP passes
+> skb_vlan_inet_prepare() with only ETH_HLEN bytes pulled, leaving old_iph
+> pointing at skb->tail.  Reading old_iph->frag_off then accesses 6 bytes
+> past skb->tail in uninitialized tailroom and copies one bit into the
+> outer IPv4 DF bit.
 > 
-> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> ---
->   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
->   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
->   include/net/mana/mana.h                       |  7 +++
->   3 files changed, 63 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> index 494267b30..5aec18b19 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> @@ -10,6 +10,54 @@
->   
->   #include <net/mana/mana.h>
->   
-> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> +{
-> +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> +	if (hash_type & NDIS_HASH_IPV4)
-> +		return XDP_RSS_TYPE_L3_IPV4;
-> +	if (hash_type & NDIS_HASH_IPV6)
-> +		return XDP_RSS_TYPE_L3_IPV6;
-> +	if (hash_type & NDIS_HASH_IPV6_EX)
-> +		return XDP_RSS_TYPE_L3_IPV6_EX;
+> [...]
 
-Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
+Here is the summary with links:
+  - [net] vxlan: fix out-of-bounds read in DF inherit path
+    https://git.kernel.org/netdev/net-next/c/c4118a041fd7
 
-Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over 
-NDIS_HASH_TCP_IPV6.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Other drivers have a lookup table to avoid this kind of if-statements,
-but I assume you have some good reason for not doing a lookup table(?)
-
---Jesper
-
-> +
-> +	return XDP_RSS_TYPE_NONE;
-> +}
-> +
-> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-> +			    enum xdp_rss_hash_type *rss_type)
-> +{
-> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-> +	enum xdp_rss_hash_type hash_type;
-> +
-> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-> +	    !mxdp->cqe->rx_hashtype)
-> +		return -ENODATA;
-> +
-> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-> +	if (hash_type == XDP_RSS_TYPE_NONE)
-> +		return -ENODATA;
-> +
-> +	*hash = mxdp->pkt_hash;
-> +	*rss_type = hash_type;
-> +
-> +	return 0;
-> +}
-> +
-> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-> +	.xmo_rx_hash		= mana_xdp_rx_hash,
-> +};
-> +
->   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
->   {
->   	u16 txq_idx = skb_get_queue_mapping(skb);
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3..6bfc3cff1 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	struct net_device *ndev = rxq->ndev;
->   	u16 rxq_idx = rxq->rxq_idx;
->   	struct napi_struct *napi;
-> -	struct xdp_buff xdp = {};
-> +	struct mana_xdp_buff mxdp = {
-> +		.cqe = cqe,
-> +		.pkt_hash = pkt_hash,
-> +	};
-> +	struct xdp_buff *xdp = &mxdp.xdp;
->   	struct sk_buff *skb;
->   	u32 act;
->   
-> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   		return;
->   	}
->   
-> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
->   
->   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
->   		return;
-> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	if (act != XDP_PASS && act != XDP_TX)
->   		goto drop_xdp;
->   
-> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
->   
->   	if (!skb)
->   		goto drop;
-> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
->   
->   	ndev->netdev_ops = &mana_devops;
->   	ndev->ethtool_ops = &mana_ethtool_ops;
-> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
->   	ndev->mtu = ETH_DATA_LEN;
->   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
->   	ndev->min_mtu = ETH_MIN_MTU;
-> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-> index 84afc4199..1085266e3 100644
-> --- a/include/net/mana/mana.h
-> +++ b/include/net/mana/mana.h
-> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
->   	u32 rx_wqe_offset;
->   }; /* HW DATA */
->   
-> +struct mana_xdp_buff {
-> +	struct xdp_buff xdp;
-> +	const struct mana_rxcomp_oob *cqe;
-> +	u32 pkt_hash;
-> +};
-> +
->   struct mana_tx_comp_oob {
->   	struct mana_cqe_header cqe_hdr;
->   
-> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
->   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
->   
->   extern const struct ethtool_ops mana_ethtool_ops;
-> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
->   extern struct dentry *mana_debugfs_root;
->   
->   /* A CQ can be created not associated with any EQ */
-> 
-> base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
 
