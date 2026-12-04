@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796369717;
-	b=xGpf+I4GRFAZ9YpwFNMc7It9s2mLZQ73FPRBnhdiVHrMDCaCt128zu072/aIY2oiCExA
-	 8cF1EKF9D/kMS+pk29li4LYHv2DoYeuttlU+u1SlM4KRTgTRUZhZFQLZv4TlwQY47eD8o
-	 oyw+t84HMor7gA7ZJHthfluGYl4DZw5pQoDVcSFPxLOo1upK2zERCgiG10mfKstDY51JZ
-	 oABKQ2B5JNkNBrYJtzndIhms8bvwYncBQZqM3m9liQ6v+FRR2BlPLG4MMFhAj/oYbMe3M
-	 bKCpdsu6kS3nIZcSuLC7Y6gomV/+RcRVSuQmvrmjzytvSST4gQX4UudtgSjFH9MuuzQ==
+	b=zLqVxEuvlUYixCyilHy9rY6XKJntUSG96F7FS6DFZrNbGjuKKqdKi2SgTJY/sOx20pC/
+	 3i3m24fd5Ap3u7XOf/+5YpPqWPqdGPqkdR2y+e8VJbN57/c5Za2I2v/doJeX+qyEcosMO
+	 YktwrDBidATSyovelBs9JWefijlF4lQ4VZv9+5zoBfVOEYnZO09vCj+rkXDCrOwIyu/df
+	 /IIGjdyEAdIYBLeHTiWY7P3Gr34JoUQGgJCDxFo+GIeRtQglicIDix0ZnvSu8dSWd4Jiy
+	 /FgXobyTK0eoedu541eRmAXe22xaeDmgHBtYXvhSlohZ4vp7+LuYQotX9tU4luGpPig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796369717;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NyMffxyYzh3lNUL4n8uUaB2Cs94YJ4IX8JUznRPEBnQ=;
-	b=oGJkX98h62MxYi34gvGN1hMMf7varnwYoTe5DjRmZjfTEPi33A/9lkt5ivl+E2DROTA1
-	 aRK8KI44LQJv/aFP9qqpS/XUfKAtYPftUCMt8ymmV+DI7Wt8ivAHkNz65be13BNRP3APi
-	 mdB/Ej1TGLk+mDCx5locBpl3sU8dzmPa8cv65lBiHGWcdmtRoDSqrIBJ+MQVMS4HBO4/Q
-	 YfABOdr7it4jU7qkkErGIqpJXgbHByUGdTn9+0pBXTyujRHHNf2+DSiechT1fuXeQS4W8
-	 KjRF8jyzJe/AtHIb6pzo6nOVEIz3PxE6944xbztq9LaGigXLsq38aHyEPPjs/ZcT0/Q==
+	bh=MgS9cNxFbSt7nsHcSwq7xRz3+W9ebsvesw1wZvgGm1w=;
+	b=lkQZocELRv6zcxDEimLzWlzrVDlSKZ4a8zheyp+nt+evh/W1Ql7JG51Fte1C4zJ2U6xn
+	 1zReMc1+/3qaqjZSjWuKorwsO4NS82OdX06ttwA3maXo+8u8dAYx5u0l+ZwIkITZK/EOJ
+	 MiekbpLAzCgfcP4LqnRKhdONa4BuxyJENfVVX3gqI2g5q+i43O0tac8iUV6dI1zswwCHX
+	 H+3ugEUOInwn059z3IHu8oPtVcG2uSpRPC0lIsyDyl8Lr+sM3CyZ9YTzkAzc7oyvyqjtT
+	 yUHIUu8eWoacqezrMI3J7+1Wg912j7jBfG2d3/m4zgtMDFQZUwMlgSE5On17iV6VlDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="Qj9zqOI/";
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=OHKHSqn9;
 	arc=none smtp.remote-ip=209.85.216.98
 Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E930606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811EB606A691
 	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E930606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 811EB606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=Qj9zqOI/
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso463907a91.2
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=OHKHSqn9
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso332884a91.0
         for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 23:35:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796369716; x=1796974516; darn=vger.kernel.org;
+        d=andrii.net; s=gmail-2025; t=1796369717; x=1796974517; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NyMffxyYzh3lNUL4n8uUaB2Cs94YJ4IX8JUznRPEBnQ=;
-        b=Qj9zqOI/62ga3K9y60csPqqH59pKA992hHNtkK+C0HmoBm+DteJlHz0DMEKvrYcRle
-         oW2Z8YyvSAcq0cynNdT5SvluNrMAfHFokKanuUiUux8k/bv5KTV9nsRCWzOzXbshZ4lr
-         6tnoB2fPMt3t/9fgFabQKSFZ8hTN2WawyrEOsHE5ltC+fClchWVYmar13pJIbxXQ4JEa
-         UMbMI9BNSsCMC3+n+W5FG7QkLVTtjx2rJuuxc3ONuwqqV+ZidcXs0ltn/4sZiK8Brtiv
-         K/L5X3dbsoZcE7Ei0rr7WjyaNZwC71WHu4qs4IzU0QJ/PVBmrLvol7UCq16EKNXScavN
-         lKHQ==
+        bh=MgS9cNxFbSt7nsHcSwq7xRz3+W9ebsvesw1wZvgGm1w=;
+        b=OHKHSqn9KNmEiusU1Besgfi19sn1Vx2TRLZjG2WH7Lq1sSKd4VonHrbXbmZ5kp92Pp
+         lEQTBuACG04+yRGx/QF0CelKuPZZZ4lYzK4cbCiEJw8xbsGg+X2VhVJPaGTAkPCqCMKi
+         bajV7jSEc2d58sB1gZOhHBGE3cHUStA6HwWIQANN7ADLEtRtWg3ZwCcaO9fEDIOSUX8s
+         IHEZqfVgqXuRD4y5hJhYzdZZ/3NtfvcP5lg9Za9GX1dRwEMRTnO/SA7bzJ9DqPAg0ybT
+         GB5kYvW2pmjvwRBb0D+XDzUQamg129u18qsbG/Kfmn8CEpgs07ZTeyonSzWbocFEO8xJ
+         zpIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796369716; x=1796974516;
+        d=1e100.net; s=20260707; t=1796369717; x=1796974517;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NyMffxyYzh3lNUL4n8uUaB2Cs94YJ4IX8JUznRPEBnQ=;
-        b=URzLKDCt1/aZn5qxIk2v8c6N4ky2TsFfeeFu+IGCdBwRc6Gxce7Ef0+Nql0GFclA9j
-         qWGjCh5OM9Bv7OHcxyYWu1KvBqyxvt9Ba/sXlAa0mE0NFW1oaUx7MLuC0qzfjA9qlt0s
-         58m3GXKk6O1neVcPMGaIN+i3u1kKipB0Ylsc/H8eDlA7E8KWiHOgemEs+LxbaP1GQuG1
-         HsiE6OfLfU2A08veVMDppb8IODJT3hMhBTtODCUK747cF/6TgWxCWRnif53yFGHF7XsX
-         vYylH6oh9LJozg9Gtg+97dLb7ZsSFgPyF/fM7g/HfQd2+SIKbuCp+vEBKRGziokB7pSz
-         5pFg==
-X-Forwarded-Encrypted: i=1; AL+hErFAoy85/rKv0y0LbBJQvzKJQdUyvUW8R7nIdOlB92dfpe4Tu1+C5bV8SgZxY8W8x6WWMUlRsxk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ybIo5708GL74v17CSQ0mGg57c3umw8nCd54VmKW+oSiFpbLEN
-	GvNJ5qej91ilWEAhFgU+YZqSICQr1L3y2gtvacGpP8ALsDu/QhsPpdj85CLQSilUvdDKdBBcYd9
-	YfiSvfLdw6KWibzo+IH3sRXslmRprRRpyGnrFA1o9GfZ5Vc3h8V1T
-X-Gm-Gg: AZFdTZcRySEEuwpze6j1COptFoQLPzeClHMwwej8TL+AkZDghQTdxcxVe27gn+QeVgt
-	2iwblZaaX0IP8bSqbp50xpT5rUrEXVVp6GKM/RTRE1qDcwOgZ66hUNBwpZLQ8xFDW9dFR0VyhGw
-	BL445zWyMsM0YYkoacL6qPV8035CCytYhPcY7xOGjc4az5N5FWIM1Vrd0e+Sl40Wd/XByr120eR
-	9Dr8tq2Ei3n01zb6nlPmollyZdRLP8rPeaLopobn7ZYKq/2B94+BBNwkvyokvsiPJgEs8R7FeJn
-	lzepIg+rCVNdF1Q74/hETi6h3JyA9fUulGLY9zKx5R+ITutzQCEzzv9BeNhtgJf6ry1fxWDSZIu
-	CkOPGYQeINQMZivYHzDqOu5WnTH3KdxjL0DRE2D3TDWsGVQ==
-X-Received: by 2002:a17:90b:4a42:b0:3b3:fd13:683a with SMTP id 98e67ed59e1d1-3b5e06aaa6bmr1017889a91.59.1796369716694;
+        bh=MgS9cNxFbSt7nsHcSwq7xRz3+W9ebsvesw1wZvgGm1w=;
+        b=O9A4aI+gL+5pujldnUJ9MmZ25TG/M65c2IL/LO6Y458UzNtjUS32Vm1bAOjSMMCPG/
+         eBwhfcpKr1C/HxsRZ8QDxl0RJRtVzXxBSEEeIR33InDdf+iNZZ22gmOA7G1s1Fl27Kpq
+         V8asJim3gcDhRj5bSqOElc9ReWvzZBdr2p5Z++BA19y9o0eCttS9Fji4UUU+RgOxm5iD
+         DzIlHcxUkXY25yp6CPXIUdcyIGR696o0NU4KuAqoaODiyS9LvAjOZ3tU4mETA98hFaDf
+         A6hHkLGiLyjIBAxmFf1tCUdYqha3Dmz1KgdREP65VNqXSfidRKQ7WkZVebAI/7PScpE8
+         OyGw==
+X-Forwarded-Encrypted: i=1; AL+hErFdidprdaRN25Y25iRMrND1gM+DjCBIhCq4K8tUqD3ohGRf28Fq6I3TX8Ls050BmH5T6gaFWfM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7IxoCjbkd3VPzQACdEvxgiE+tkSN0C7dnt9hgQEVXi5nQYnso
+	/cx9QpbPexpWxJT/9kkjf0hKV4vOkx8pLIIOjjeJucvGELyV02l11qTdoHwwXPrG4PvksExoL1A
+	q69tRk5z9FF6P8zSKaNRMcRT0rQN2gX1szkyKmHNyLYEuTwOCOR2z
+X-Gm-Gg: AZFdTZc0wULkeVPUkrWH73EtPThcfcwzStt1iGLHtZv63hN2jyFvcqYOOdHj9RivnKF
+	rYUqanhfdAPMq9o8OZUQeWMs0F5Gz/irShC3sIPP30HkV9oZ5ePu7bnu1MLCy/KY7srX4WVcBZU
+	Za4rted0oSp4yvvNXELWPrJctd9tGXdLVKNaezZCiqxyCcZgx+7fovNj5QVdxSganm9hscs1E2Z
+	vrlwSPfV+Y9s3hWvACY4YHF3KWPz6lhHTuIqYZ8WGWr2qBOvhANVltVqA4gtOM5Yaq/RSUslnwp
+	5L+IfxNy5xb5vm7REgAhwOn1iGt5EYN+xV6PaBQdEROvYWEZALxy7BZcn9DQhSb4NKQV1sxuidp
+	RATOGZFe0+rhqKCmCZhWz8VN/I6MJhTLRh71/CahqRM6HkA==
+X-Received: by 2002:a17:90b:3d90:b0:3b4:1926:9e9c with SMTP id 98e67ed59e1d1-3b5e06370damr893678a91.30.1796369716990;
         Thu, 03 Dec 2026 23:35:16 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
         by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm3381928a91.5.2026.12.03.23.35.16
@@ -81,9 +81,9 @@ From: Andrii Tereshchenko <opensource@andrii.net>
 To: David Ahern <dsahern@kernel.org>
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
 	netdev@vger.kernel.org
-Subject: [PATCH iproute2-next v2 7/9] tc: refuse malformed percentages
-Date: Thu,  3 Dec 2026 23:35:13 -0800
-Message-ID: <b2903b97-52aa-448f-84db-5f660afb2b5e@mid.andrii.net>
+Subject: [PATCH iproute2-next v2 8/9] tc: hfsc: fix overflow and divide-by-zero in umax scaling
+Date: Thu,  3 Dec 2026 23:35:14 -0800
+Message-ID: <f3499660-e65d-4f8c-8f5a-673549652b70@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
 References: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
@@ -98,32 +98,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-parse_percent() takes a bare "%" as 0 and accepts NaN, which netem
-then sends as 0.
+hfsc multiplies umax by TIME_UNITS_PER_SEC in 32 bits, so umax above
+4294 bytes wraps: umax 9000b yields d 96720us instead of 28000us.
+With umax and rate both zero it divides 0 by 0 and dies with SIGFPE.
 
-Require digits and refuse NaN.
+Widen the multiply to 64 bits and refuse umax and rate both zero.
 
-Fixes: 927e3cfb52b5 ("tc: B.W limits can now be specified in %.")
+Fixes: f0bda7e5a52d ("Introduce TIME_UNITS_PER_SEC to represent internal clock resolution")
 Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
-netem loss random nan: was loss 0, now Illegal "loss percent".
+hfsc umax 9000b: was d 96720us, now d 28000us.
+hfsc sc umax 0 dmax 100ms rate 0: was SIGFPE, now HFSC: umax and rate are zero.
 
- tc/tc_util.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tc/q_hfsc.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/tc/tc_util.c b/tc/tc_util.c
-index 5f03f950..27e64d0e 100644
---- a/tc/tc_util.c
-+++ b/tc/tc_util.c
-@@ -175,6 +175,8 @@ int parse_percent(double *val, const char *str)
- 	char *p;
+diff --git a/tc/q_hfsc.c b/tc/q_hfsc.c
+index f68e8351..ed051ac0 100644
+--- a/tc/q_hfsc.c
++++ b/tc/q_hfsc.c
+@@ -379,6 +379,11 @@ hfsc_get_sc2(int *argcp, char ***argvp, struct tc_service_curve *sc, const char
+ 		return -1;
+ 	}
  
- 	*val = strtod(str, &p) / 100.;
-+	if (p == str || isnan(*val))
++	if (umax == 0 && rate == 0) {
++		fprintf(stderr, "HFSC: umax and rate are zero.\n");
 +		return -1;
- 	if (*val > 1.0 || *val < 0.0)
- 		return 1;
- 	if (*p && strcmp(p, "%"))
++	}
++
+ 	if (dmax != 0 && ceil(1.0 * umax * TIME_UNITS_PER_SEC / dmax) > rate) {
+ 		/*
+ 		 * concave curve, slope of first segment is umax/dmax,
+@@ -393,7 +398,7 @@ hfsc_get_sc2(int *argcp, char ***argvp, struct tc_service_curve *sc, const char
+ 		 * is at dmax - umax / rate
+ 		 */
+ 		sc->m1 = 0;
+-		sc->d  = tc_core_time2ktime(ceil(dmax - umax * TIME_UNITS_PER_SEC / rate));
++		sc->d  = tc_core_time2ktime(ceil(dmax - (__u64)umax * TIME_UNITS_PER_SEC / rate));
+ 		sc->m2 = rate;
+ 	}
+ 
 base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
 -- 
 2.53.0
