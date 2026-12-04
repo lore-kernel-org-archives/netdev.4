@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796416329;
-	b=l4fbHmTaoVAvEdDNNnHMJAlc6g3cGYvtLBVTG7NQrKZJpXpYOjPUJ/FtEYuZKFtRqX7a
-	 Ny0lRrzrB8R7/S5eg+702oGxLwt5WPaKm3nWYuwhQeIp23bEjVaJqPMl+GVaWjYpF2IQV
-	 C+sjFfijM3WE+snH94Tsr78R/QoAg17dheowujK80dBznPOKDFv+5N50JiBWLy4fIA55G
-	 0+1Cpz/erueOchyvjsMJ1uuwSlgYSx+2pygalUv99RuA4q1zwKOtBz26fuBbF+7Qp+wv+
-	 XvxVVISh2JrJfY5gy+rLM07UJedl6FICuOnQc1+qZhA9JI4iPT3njP9BMwZvTMQZeow==
+	b=eWNUkhMj42LTAQewrN3ZnPfqR5eDTzm5kx0U6G+rWF32U8KsBTnaI9kBjKAcRMpd6wmU
+	 mYBL/natT0QQxCot6O/pvQlOPVJkRibcZf4F6dosy3dabEAwoP9k/4c+mzvzV6pJl2hpj
+	 uwK8E0irv/fRJkNbjd6rYDjBobNV4MqNAmigb6HTSn8naI/shOhyJDzV6AuPqlzKX95Uu
+	 PC61f0CxeEOr5GE3JJEW5RoN4mOJ+s2kxScO824k2YXag4FfujqhWuRaYsNiqoYSw7r1S
+	 lSlqQjUN+TUjbUrqa+WzpLFmQnTEmIdKE02cml/QhbNqwzfTDMn/QyUJ4VQheJZhSsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796416329;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=21zhWvD2Z8tRPcdxdPZMiuNvr5HEq7gmHq7cbRwVZc0=;
-	b=RmQcmQ/kp6LApq9Y33QnDGxa0cBpQbuvYppcPA24kGf+vaF1eaZF+AH3FQ8NF38iCvvN
-	 rSqsPhTrcp+/79fAMol37WvXZutThv/y2TO8vB+qcHjNptlUDLLmEguDmFvrWwkt6POYB
-	 wPp/+Tr85TouYxRZomMkT737Q5h9WiyQBHj2p/diTlg77/fYaKkrIl+h468BffkYaF+vt
-	 8Ib/sElopxcq4y7tLNuCMiae5FbsQxoIbbJdp1lwfgNfmKkUFwCBpE30RO7yhNoM7dGlR
-	 h4V/IaXBSq0PVLoOqj5qTKG2/Sh/sDuAAlzMJWinG8yDEDHwThkL+rsfdwiZh7ZUFuw==
+	bh=KP34gLGKMZLoGMCun3evtqyeLuvBRJ3k4xGfTlsd9WE=;
+	b=OVys1Vl+5pj0MWjwsyFgZoXPi/k2KDb3cIRmTO7HR5J9Y517lvRzpPeUwpgtLYBvjgbR
+	 HXMk0FDgl0Ff0/JBvVv/zAK0TK7edvE2wxBPNIFFYC2+kBVQdzxWnc9MrHdjfrqJuzYdH
+	 HdGPcd8bu6Gu7m1CezYRz6guRiud88+4dx6nWuVI6FvD9kOreLKIMdu6UDWYkXU67AUUz
+	 nwPHFeTHpYmBfDcsOTQ5i7vWQu+aujkxqWfq2dhUG/z5GnvYTn1dEiuwP3eCbrzCilXmo
+	 9ZSB2b3BuIsgW3zE1vhAcGXjeC3EUJMB/RQpXdzcgrcqV4072p4AMRM3CsZO8+qaTSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=c127.dev;
 	spf=pass smtp.mailfrom=c127.dev;
-	dkim=pass header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=hlirZadI;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=O0Lo75JI;
+	dkim=pass header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=XMcBVKQa;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=lH266G2b;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80773606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80773606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A67606A685
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A67606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=c127.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=c127.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=hlirZadI;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=O0Lo75JI
-DKIM-Signature: a=rsa-sha256; b=hlirZadIhUpbEh+KeII4W8/wQ6dAu1q5I585B5MZWeY2P3WxAcUbzA9bAF2+YFg5eFD2mPSgWK2HVCOfDfF2vmMBfoe3rTdp5lO9V+U0NWUGJ+HSezMGVLbKPj29T8kZQhpIY2z2IN6eg2E/fkM5jw5COEBlCoV3HVM0m7DWQUmOZgQ1iLLN3Vure5g9Xi5is5ymZ9dBun4sAi4L4tuTs5pGMiAsY+QlXaKbAsxxJupeo1nca/T/j2KEd9IJtHfhttmpArdPm221z8OrDHLgPqvPJAis+Ik1ncytD6ciwUmQngrPXlk/VapwY+cGLAmu77qezXUhWJm2G4EdcFtgzw==; s=purelymail1; d=c127.dev; v=1; bh=ATM380pF2T3f6LHFrpY6+8DcLrRDTK+iu9W+ZwNuHSQ=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=O0Lo75JIwR9Sf0A2Q9ecekLXmy4IWNkd7Ixy6E3RWJhwFZs4gLhdao4vmc9bShrcr491MOVMR/aYd+ImcGiw/Z74QboMJuu5ugTzqhRdDR7RYErCza+a01BXU+OXnDkmCdaz7Tu4Kta6lefmV5aQ4aez+kEgq5MOLidI9dwMmqEymnNxiTgs87oQT46gprnuCupx8FEVgmcv7Lg1AMfI/EO68qvXKbNgSaf2iEVeJ+Ih9/5G7gBDIDrEZwgKyfJdmUD6l+m/GSKTI7g9sDHeozWctbURhT0lNuYsSydJyr7ix85fT6hqEMqwkqxQEkE51fQyAGouBq42aJtLzAcDTA==; s=purelymail1; d=purelymail.com; v=1; bh=ATM380pF2T3f6LHFrpY6+8DcLrRDTK+iu9W+ZwNuHSQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=XMcBVKQa;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=lH266G2b
+DKIM-Signature: a=rsa-sha256; b=XMcBVKQaywc48AhI9TkUPXtK/WaXk/EVDgQz/onfcMx5D0tBSKMV4JQRjC0M6ZAom2izD3rLO+M1jX2auO2Zh7iKWqvaZQpYqH4xOcKzicsWjkxVemBUtufMKId/dARIN6qqxXV2Jw8czcnKZgR3Yt9TX/T7UoAFh2JXDDXJcvu3D61L5gH8sQoPMKXFiU+/R9hfSl8tEk3N8j189q4/x4/7Eql9AQ8hQmUNuW3iW7Exn7uJfLS0WqfwKxD4OVO1jEBVrwzOrm1XrE70EBRMgG0YCLRb9roChs0XKLzpJ4pfmkOch5+oaHgX/hoQWEE/Axoff2GmV/izgjtQja9HSA==; s=purelymail1; d=c127.dev; v=1; bh=KP34gLGKMZLoGMCun3evtqyeLuvBRJ3k4xGfTlsd9WE=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=lH266G2b+y3A6VTthAOLK4jU5g0ZsDnHtO595L65N0/Ah8sgGETARGwTuxc+moSzKBf+iAHnKTMXrM3gyNsdJ8aYdt38ZecdZPBmhpDNFwx1nIZ/r4m4PuBTJWf3ZZKy1X3KfL3LooE2ZUf7DrDPoPp1igKBxc8jLPgXGx6TH215sFLr3aGw5b/23UOG3DnGPWQpNYjZBUeglXOMxEskFjuDY3kz67JiwQWcKuISO+3AdXkfYFLOzShsE3thdDXN/Tp1GlVIuD0IDFtoIE1L/7lua8i1bt7cGYI9k6E3jg4cORGbf+7NeTL863GG1AV34UHQXlh1td+UmyIVWS3gvg==; s=purelymail1; d=purelymail.com; v=1; bh=KP34gLGKMZLoGMCun3evtqyeLuvBRJ3k4xGfTlsd9WE=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1017243:43747:null:purelymail
 X-Pm-Original-To: netdev@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1639315925;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1451670068;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Fri, 04 Dec 2026 20:31:46 +0000 (UTC)
+          Fri, 04 Dec 2026 20:31:42 +0000 (UTC)
 From: Johan Alvarado <contact@c127.dev>
 To: Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
@@ -59,9 +59,9 @@ Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	Johan Alvarado <contact@c127.dev>,
 	Pengfei Zhang <zhangfeionline@gmail.com>
-Subject: [PATCH net-next 3/3] net: stmmac: motorcomm: mask the MSI vector during NAPI
-Date: Fri,  4 Dec 2026 15:31:30 -0500
-Message-ID: <20261204203130.287919-4-contact@c127.dev>
+Subject: [PATCH net-next 1/3] net: stmmac: dwmac4: do not treat TBU as a TX event
+Date: Fri,  4 Dec 2026 15:31:28 -0500
+Message-ID: <20261204203130.287919-2-contact@c127.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204203130.287919-1-contact@c127.dev>
 References: <20261204203130.287919-1-contact@c127.dev>
@@ -78,84 +78,43 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-On the YT6801, an RI or TI set while the DMA channel interrupt is
-masked for NAPI raises no MSI on unmask. During a 64-byte UDP TX flood,
-bpftrace shows over 1300 gaps longer than 2 ms between
-stmmac_napi_poll_tx() calls per 10 s run.
+Commit 1103d3a5531c ("net: stmmac: dwmac4: Also use TBU interrupt to
+clean TX path") made dwmac4_dma_interrupt() report TBU as TX work.
+TBUE is not in the default DMA interrupt mask and only enabled bits
+are cleared, so TBU stays set on every idle TX channel.
 
-The glue INT_MODERATION register, set to 200 us by motorcomm_init(),
-adds up to 200 us of RX latency on top of RIWT (ethtool -C rx-usecs).
-With rx-usecs 33, the median ping RTT is 0.32-0.36 ms with
-INT_MODERATION at 0 and 0.53-0.54 ms at 200.
+With a shared interrupt, stmmac_dma_interrupt() checks all channels.
+Every interrupt then schedules TX NAPI on every idle TX channel.
 
-Set STMMAC_FLAG_NAPI_MASK_MSI_VEC under MSI-X and INT_MODERATION to 0.
-The vector mask alone keeps ping RTT at 0.80-0.87 ms, and moderation 0
-alone drops 64-byte UDP TX to 50.2-50.8 kpps.
+Only use TI to trigger TX processing, as commit 305deb54c6c2 ("net:
+stmmac: xgmac: do not treat TBU as a TX event") did for xgmac. The
+author of that commit pointed out that dwmac4 has the same problem [1].
 
-Orange Pi 5 Pro (RK3588S, YT6801 on PCIe 2.0 x1), 7.3.6 backport,
-default coalescing (rx-usecs 328, tx-usecs 5000, tx-frames 25), iperf3
-to a peer one routed hop away, 10 s per test, 5 interleaved runs,
-min-max. TX poll gaps are gaps over 2 ms traced with bpftrace.
+On a YT6801 forced to a single MSI, throughput, ping and interrupt rate
+did not change (5 runs each).
 
-                              before        after
-  ping RTT (ms)               0.82-0.86     0.60-0.66
-  TCP RX (Mb/s)               917-923       931-935
-  TCP TX (Mb/s)               826-866       839-867
-  UDP 64B TX (kpps)           67.3-68.1     76.9-78.7
-  TX poll gaps per run        1381-1587     14-298
-  UDP 64B RX loss (%)         0.65-1.60     0.01-0.06
-  CPU, TCP RX (%)             10.1-12.4     11.6-13.9
-  RX interrupts/s, TCP RX     1751-1776     2999-3007
-  TX interrupts/s, UDP TX     884-928       7684-8492
-
-RIWT alone now times RX interrupts, which accounts for the extra CPU.
-
-motorcomm_resume() calls motorcomm_init(), so the setting survives
-resume. Link down/up during a UDP flood left no unbalanced enable_irq()
-warning.
-
-With a single MSI only the moderation change applies:
-
-                              before        after
-  ping RTT (ms)               0.62-0.74     0.63-0.66
-  UDP 64B RX loss (%)         0.68-2.20     0.01-0.03
-  CPU, TCP RX (%)             9.2-13.2      13.6-14.1
-
-TCP throughput did not change.
-
+Link: https://lore.kernel.org/netdev/20261014045607.3421104-1-zhangfeionlin=
+e@gmail.com/ [1]
 Signed-off-by: Johan Alvarado <contact@c127.dev>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-index 42f0b11a7b60..627cf4000dea 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-@@ -174,8 +174,9 @@ static void motorcomm_init(struct dwmac_motorcomm_priv =
-*priv)
- {
- =09writel(0x0, priv->base + MGMT_INT_CTRL0);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c b/drivers/net=
+/ethernet/stmicro/stmmac/dwmac4_lib.c
+index 02aa1a3dd1e2..55ca17233234 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c
+@@ -188,8 +188,6 @@ int dwmac4_dma_interrupt(struct stmmac_priv *priv, void=
+ __iomem *ioaddr,
+ =09=09ret |=3D handle_tx;
+ =09}
 =20
--=09writel(FIELD_PREP(INT_MODERATION_RX, 200) |
--=09       FIELD_PREP(INT_MODERATION_TX, 200),
-+=09/* Interrupt coalescing is left to the stmmac core */
-+=09writel(FIELD_PREP(INT_MODERATION_RX, 0) |
-+=09       FIELD_PREP(INT_MODERATION_TX, 0),
- =09       priv->base + INT_MODERATION);
+-=09if (unlikely(intr_status & DMA_CHAN_STATUS_TBU))
+-=09=09ret |=3D handle_tx;
+ =09if (unlikely(intr_status & DMA_CHAN_STATUS_ERI))
+ =09=09x->rx_early_irq++;
 =20
- =09/*
-@@ -272,7 +273,8 @@ static int motorcomm_setup_irq(struct pci_dev *pdev,
- =09=09res->tx_irq[0]=09=3D pci_irq_vector(pdev, 4);
- =09=09res->irq=09=3D pci_irq_vector(pdev, 5);
-=20
--=09=09plat->flags |=3D STMMAC_FLAG_MULTI_MSI_EN;
-+=09=09plat->flags |=3D STMMAC_FLAG_MULTI_MSI_EN |
-+=09=09=09       STMMAC_FLAG_NAPI_MASK_MSI_VEC;
- =09} else {
- =09=09dev_info(&pdev->dev, "failed to allocate MSI-X vector: %d\n",
- =09=09=09 ret);
 --=20
 2.56.1
 
