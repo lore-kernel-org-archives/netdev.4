@@ -1,76 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359429;
-	b=BjLw7t1CnxAqMDca4RHp/qBlf2grl5+u0oMYMa2sbDoWdsIfVDPj5QJ3tzgpu4ZHzzn6
-	 wJCElcEzIjq0nE8RKTdY7OzuKp/jlsOfDyG0xTULEwzyE08E2jv2MSYqNq9+QLr41OTd/
-	 IMJyZEbAXCMSw/+ejoWSb77N5WEvcMdbGFzACDKXjWwsobAXaAMFpD2dHb6R2ImjCmm8k
-	 9hM3l8BqGjDWphraOVXCbuyvCKAuebQlJGsdRaKzTxtXgxZhsLCC2O0tbENfvoCrylRmx
-	 m1a6TSa9ImhSy6lgL3DcI4ZuvjbMN+8d1fRdMtUc3G/rhfb+boWbqb2MuDQL0dNxcrg==
+	t=1796359553;
+	b=r5MB+OE2CmD/KOvTj38lgOzpQGE87i4PpPdIPFc4VR44fsOePhZ8L25hf+fs+HvyjWhQ
+	 8uPNVDXl9U0TbCozCwqIoiYYMc/FBjIWOUDpHOKCbJdw6zzwqkNRa2UDVPD4DJKqWimU1
+	 W+5l/L9k+mZvZWpsj+m6Sj1KAql4oJNQxTxkYWtCY18qXLPMtmEFF844DU13UcvLA56bw
+	 59uVLt9VKKXezwB0XzdWCKEXhdABiaiLbVqmsXRFDJWA+8zbIf5wu1In5etOALcKIcBQa
+	 g04CqXDJzk7CLaCiLIR0aKJ/miuQNfxaGxZes0pmkzvUKGcMSfI1CS4uF7QdBJ1Gf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-	b=eo3p4rPAZYVscLu7Lch3xbMknoomNlUzs/MI32yP/FkCgDVESdzxmGxBHZQIT2s7q9i6
-	 qG9r84cpZCJq+e4ZYafLW3ysueSyyKL8uIfzIWd5/qKF96KI4SoeB3ZU5ryEiOTmweq09
-	 pgcvR5ulDiWlX1A7P8dbMt1GjSs6eg8GcrEHDn3TQ+iIFvOroP/XG4tHe3BQGEdGs78/n
-	 EuS7P4EbFlBizOUI6E6/fm6XC5iSM9Cue2pX9WXRlscdx6t09Do0b7c5+Vmzd7PVXMcxz
-	 R4Gw6u6/G3nInYsw91TFfNw3OXwhMTfxx9hFrs4x4LCnNyDcl4TEFgnN+7X3JwhhDcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359553;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
+	b=vDZ9Kg07lHheLQVOa/7cdm9aBbTXVP8I0N5R9vAqK380h/2ShaHSJBBJ/tDX8QUqTyM1
+	 WsFKQCQTkxWAiP4Ds0j+zAz9M+8KjoKcYyf2L5ZscLNrj4Oq2VIZ5JnoXXybztB4Wi1OF
+	 IEssbhqjx9HPMaUaqrXyubydfFnvFnflOQ3QFlWM0ulusFS4cBEoM3eVMihi1EjDlFEDC
+	 izhrCWzrd7wbHPbU/WCBIcUiHMl1LnQRI6LloM+OzLpyzjpABh+WI1aeLw5TrqCTJViDM
+	 l+wvSXWIkZlAHLvhw1sET4bQumZ0+ZvbaABaDwRsAekAq2wGz3DPE25NOocSumQPhHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sk/HWycA";
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58000606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58000606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAB2606A322;
+	Fri,  4 Dec 2026 04:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sk/HWycA
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d7544d113so11463981cf.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:43:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796359427; x=1796964227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-        b=Sk/HWycATxrsP2l43kltyGH52XCSpNnl/LhBLIjQKqL9haqAubJwW0Hu2pXF7hG5kk
-         U+NJNum5SmbHzZvE3mYr+dWXurRyFIMr7bwlW7MMKtgn4N1cqk1h4CwdbCRSzOa2H66A
-         /0bm/jtya5+L/AV/mPKZ4yHZaY+gjfhudXFJsxGZfwbgvBOZ/ptqX4cZ9QtcmTbn4atU
-         57nklhsQt7vQy6KxB6tIKHmDBmD8m3jVyzvbhY5TWbVQoBrjwb6OwZJX1z632yFfdAx8
-         vGB4j5eGE+SfYWKTempS/Qj4pATJYM3O7FwcniHzxHlRWn8Ey1qfhNtl3G38Fi9rCDoj
-         K7/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359427; x=1796964227;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-        b=AVZZSqDBmRk723sY2qYuUv2rsHy1BvhaEd9aMUaXbp9Dnuu/NPT/gXmlnvx66WLSvZ
-         UdAsIte5yjjRWlJ670nPjGLFnhz8eOCTJhbRkQyK5exv4KRFbHfMVjMzDt//T9HcaY6D
-         bY2A75GBuThnSJwQI1/TEsYi/6IjyS9OX6GcmHGfQtsvTosqOWZ8ayya6wM/GrXpktIQ
-         anOce2hFb0emH9lcDmcNZhivV8Q2JSl0pxvTVai6ge7ZX7nyWWOe5bqviiu27ODed0X2
-         Tt1EJ7LM9mulp6d6OqYP8iBTngJ28LvTUB207j08w+/5ILrOpc+MDOry1DB0pOXAHYlq
-         tU5g==
-X-Forwarded-Encrypted: i=1; AL+hErHkMLiIZ+IxqlxVaHKbmrvSfS2eizj9YbEGigu10/qKlh+AUdCp7OOqeTV7gaTEKjb9O2cpeVE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qbHpCjEShZbfsVcvgKA6v3YnS1xjgOgCwS1dhmCKy+kKY2HdK
-	FC2nlD/7b3ksHxVUMBI365Z1qoTLszNAamDu1gwYp1M7JiKwDcDwRouhuBNNTnNtEDIaNEcf2Vy
-	m4lSjj6Owsw==
-X-Received: from qtzz5-n1.prod.google.com ([2002:a05:622a:ab05:10b0:530:ea7d:fe41])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1ba8:b0:536:8f5a:628
- with SMTP id d75a77b69052e-55e38d64218mr10736481cf.52.1796359427138; Thu, 03
- Dec 2026 20:43:47 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:43:46 -0500
-In-Reply-To: <179612268917.3146.3443593330313080426@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A881F000CE;
+	Fri,  4 Dec 2026 04:45:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796359552;
+	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Hm8yLMxp6YFAa7irSjiOoQSjuFLN9hajYy6+M5fEgrOL1AT0WG3sMnnq3NePIQ8l8
+	 x5xEltxFtdfl29u2wk3W+917DTZPCgZEBVd8jry1EN5GZDIXi7Rn7TrPVj44MsUJ5O
+	 1EadkP6LrYBfDhk0pvNBEOZP7OSFq7kbI3LDql3bq119Actz4sGvgHhxpKyO6mXe7Z
+	 kFTwIr4e3lDMnHnQcBIkvLaiLW5d2oOUgSqUVrbw701hrAMqrEih5Fi3EqaMcsVcvc
+	 6gGFtBGQLQ0FyD+1LBYrXEImrL9OucxbFJeMEPo/RULnIH+vnWoIEOnnE/U/o+5bz8
+	 7+NE5SqVJwp+w==
+Subject: Re: [PATCH net-next] net: mana: Clamp the recorded RX queue in
+ mana_select_queue()
+From: netdev-bot+sashiko@kernel.org
+To: jmaxwell37@gmail.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com,
+ longli@microsoft.com, gargaditya@linux.microsoft.com,
+ hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 04:45:51 +0000
+Message-ID: <179635955108.3146.8320191705505135864@kernel.org>
+In-Reply-To: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+References: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,124 +66,159 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130100001.3346131-1-amadeus@jmu.edu.cn> <179612268917.3146.3443593330313080426@kernel.org>
-Message-ID: <willemb.1cf443602c3cb@google.com>
-Subject: Re: [PATCH net-next v3 1/2] net: phy: motorcomm: add
- led_brightness_set for YT8521
-From: willemb@google.com
-To: netdev-bot+sashiko@kernel.org, amadeus@jmu.edu.cn
-Cc: Frank.Sae@motor-comm.com, andrew@lunn.ch, pabeni@redhat.com, 
-	kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net, 
-	hkallweit1@gmail.com, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
 
-bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
-dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
-Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMSAoMSkgwrcgTWVkaXVtOiAwIMK3
-IExvdzogMA0KDQo+IElmIHlvdSBiZWxpZXZlIG5vbmUgb2YgdGhlIGlzc3VlcyBhcmUgbGVnaXRp
-bWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gNCj4gaXNzdWUgb2YgTWVkaXVtIHNldmVyaXR5IG9y
-IGhpZ2hlciBhbmQgZXhwbGFpbiB3aHkgdGhlIEFJIGlzIHdyb25nLg0KPiBJZiBhbnkgb2YgdGhl
-bSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4gdG8gcmVzcGluLCBwbGVhc2UgbGV0IHBhdGNo
-d29yaw0KPiBrbm93IGJ5IGluY2x1ZGluZyAicHctYm90OiBjciIgYXMgYSBzZXBhcmF0ZSBsaW5l
-IGF0IHRoZSBlbmQgb2YgeW91ciByZXBseQ0KPiAob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBp
-cyBlbm91Z2gpLg0KDQo+IC0gW0hpZ2hdIFRoZSBuZXcgTEVEIGJyaWdodG5lc3MgcGF0aCByZWFj
-aGVzIHRoZSBQSFkncyBleHRlbmRlZCByZWdpc3RlcnMNCj4gICAgd2l0aG91dCBob2xkaW5nIHRo
-ZSBNRElPIGJ1cyBsb2NrLg0KDQo+IFByZS1leGlzdGluZyBpc3N1ZXM6DQo+IC0gW0hpZ2hdIFRo
-aXMgcHJvYmxlbSB3YXNuJ3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLCBidXQgdGhlIGV4aXN0
-aW5nDQo+ICAgIExFRCBod19jb250cm9sIGNhbGxiYWNrcyBoYXZlIHRoZSBzYW1lIG1pc3Npbmcg
-TURJTyBidXMgbG9jay4NCg0KPiAtLQ0KDQo+IG5ldDogcGh5OiBtb3RvcmNvbW06IGFkZCBsZWRf
-YnJpZ2h0bmVzc19zZXQgZm9yIFlUODUyMQ0KDQo+IFRoaXMgY29tbWl0IGFkZHMgYSBsZWRfYnJp
-Z2h0bmVzc19zZXQgY2FsbGJhY2sgZm9yIHRoZSBZVDg1MjEgYW5kIFlUODUzMQ0KPiBQSFlzLiBU
-aGUgY2FsbGJhY2sgdXNlcyB0aGUgZm9yY2UgbW9kZSBiaXRzIGluIHRoZSBMRUQgZ2VuZXJhbCBj
-b25maWcNCj4gcmVnaXN0ZXIgKDB4QTAwQikuIEl0IGFsc28gbWFrZXMgbGVkX2h3X2NvbnRyb2xf
-c2V0KCkgY2xlYXIgZm9yY2UgbW9kZQ0KPiB3aGVuIHN3aXRjaGluZyB0byB0aGUgbmV0ZGV2IHRy
-aWdnZXIuDQoNCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvcGh5L21vdG9yY29tbS5jIGIv
-ZHJpdmVycy9uZXQvcGh5L21vdG9yY29tbS5jDQo+ID4gaW5kZXggYTg3ZTgzZmRmNTkwYy4uZTBj
-NjQ3N2E1M2U0NCAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC9waHkvbW90b3Jjb21tLmMN
-Cj4gPiArKysgYi9kcml2ZXJzL25ldC9waHkvbW90b3Jjb21tLmMNCg0KPiBbIC4uLiBdDQoNCj4g
-PiBAQCAtMTc3NSw2ICsxNzc5LDQ0IEBAIHN0YXRpYyBpbnQgeXQ4NTMxc19jb25maWdfaW5pdChz
-dHJ1Y3QgcGh5X2RldmljZSAgDQo+ICpwaHlkZXYpDQo+ID4gIAlyZXR1cm4gcGh5X3Jlc3RvcmVf
-cGFnZShwaHlkZXYsIG9sZF9wYWdlLCByZXQpOw0KPiA+ICB9DQo+ID4NCj4gPiArc3RhdGljIGlu
-dCB5dDg1MjFfaHdfbGVkX29uX3NldChzdHJ1Y3QgcGh5X2RldmljZSAqcGh5ZGV2LCB1OCBpbmRl
-eCwNCj4gPiArCQkJCWJvb2wgdmFsdWUpDQo+ID4gK3sNCj4gPiArCWludCByZWcsIHZhbDsNCj4g
-PiArCXUxNiBtYXNrOw0KPiA+ICsNCj4gPiArCXZhbCA9IHl0cGh5X3JlYWRfZXh0KHBoeWRldiwg
-WVRQSFlfTEVEX0dFTkVSQUxfQ0ZHX1JFRyk7DQo+ID4gKwlpZiAodmFsIDwgMCkNCj4gPiArCQly
-ZXR1cm4gdmFsOw0KPiA+ICsNCj4gPiArCW1hc2sgPSBZVFBIWV9MRURfRk9SQ0VfRU4oaW5kZXgp
-IHwgWVRQSFlfTEVEX0ZPUkNFX01PREUoaW5kZXgpOw0KPiA+ICsJLyogMDogZm9yY2UgT0ZGLCAx
-OiBmb3JjZSBPTiwgc2FtZSBhcyB0aGUgdmFsdWUgKi8NCj4gPiArCXJlZyA9ICh2YWwgJiB+bWFz
-aykgfCAodmFsdWUgPDwgKGluZGV4ICogMykpOw0KPiA+ICsJaWYgKHZhbHVlKQ0KPiA+ICsJCXJl
-ZyB8PSBZVFBIWV9MRURfRk9SQ0VfRU4oaW5kZXgpOw0KPiA+ICsNCj4gPiArCWlmIChyZWcgPT0g
-dmFsKQ0KPiA+ICsJCXJldHVybiAwOw0KPiA+ICsNCj4gPiArCXJldHVybiB5dHBoeV93cml0ZV9l
-eHQocGh5ZGV2LCBZVFBIWV9MRURfR0VORVJBTF9DRkdfUkVHLCByZWcpOw0KPiA+ICt9DQo+ID4g
-Kw0KPiA+ICtzdGF0aWMgaW50IHl0ODUyMV9sZWRfYnJpZ2h0bmVzc19zZXQoc3RydWN0IHBoeV9k
-ZXZpY2UgKnBoeWRldiwgdTggIA0KPiBpbmRleCwNCj4gPiArCQkJCSAgICAgZW51bSBsZWRfYnJp
-Z2h0bmVzcyB2YWx1ZSkNCj4gPiArew0KPiA+ICsJaW50IHJldDsNCj4gPiArDQo+ID4gKwlpZiAo
-aW5kZXggPj0gWVQ4NTIxX01BWF9MRURTKQ0KPiA+ICsJCXJldHVybiAtRUlOVkFMOw0KPiA+ICsN
-Cj4gPiArCS8qIGNsZWFyIEhXIExFRCBzZXR1cCAqLw0KPiA+ICsJcmV0ID0geXRwaHlfd3JpdGVf
-ZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBfQ0ZHX1JFRyArIGluZGV4LCAwKTsNCj4gPiArCWlmIChy
-ZXQgPCAwKQ0KPiA+ICsJCXJldHVybiByZXQ7DQo+ID4gKw0KPiA+ICsJcmV0dXJuIHl0ODUyMV9o
-d19sZWRfb25fc2V0KHBoeWRldiwgaW5kZXgsICh2YWx1ZSAhPSBMRURfT0ZGKSk7DQo+ID4gK30N
-Cg0KPiBbU2V2ZXJpdHk6IEhpZ2hdDQo+IElzIHRoZSBNRElPIGJ1cyBsb2NrIGhlbGQgb24gdGhp
-cyBwYXRoPyB5dHBoeV9yZWFkX2V4dCgpIGFuZA0KPiB5dHBoeV93cml0ZV9leHQoKSBhcmUgYm90
-aCBkb2N1bWVudGVkIHdpdGg6DQoNCj4gICAqIE5PVEU6VGhlIGNhbGxlciBtdXN0IGhhdmUgdGFr
-ZW4gdGhlIE1ESU8gYnVzIGxvY2suDQoNCj4gSG93ZXZlciwgcGh5X2xlZF9zZXRfYnJpZ2h0bmVz
-cygpIGluIGRyaXZlcnMvbmV0L3BoeS9waHlfZGV2aWNlLmMgb25seQ0KPiB0YWtlcyBwaHlkZXYt
-PmxvY2sgYmVmb3JlIGl0IGNhbGxzIHRoZSBkcml2ZXI6DQoNCj4gCW11dGV4X2xvY2soJnBoeWRl
-di0+bG9jayk7DQo+IAllcnIgPSBwaHlkZXYtPmRydi0+bGVkX2JyaWdodG5lc3Nfc2V0KHBoeWRl
-diwgcGh5bGVkLT5pbmRleCwgdmFsdWUpOw0KDQo+IFRoZSBjYWxsIGNoYWluIGxvb2tzIGxpa2Ug
-dGhpczoNCg0KPiBwaHlfbGVkX3NldF9icmlnaHRuZXNzKCkNCj4gICAgeXQ4NTIxX2xlZF9icmln
-aHRuZXNzX3NldCgpDQo+ICAgICAgeXRwaHlfd3JpdGVfZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBf
-Q0ZHX1JFRyArIGluZGV4LCAwKQ0KPiAgICAgIHl0ODUyMV9od19sZWRfb25fc2V0KCkNCj4gICAg
-ICAgIHl0cGh5X3JlYWRfZXh0KHBoeWRldiwgWVRQSFlfTEVEX0dFTkVSQUxfQ0ZHX1JFRykNCj4g
-ICAgICAgIHl0cGh5X3dyaXRlX2V4dChwaHlkZXYsIFlUUEhZX0xFRF9HRU5FUkFMX0NGR19SRUcs
-IHJlZykNCj4gICAgICAgICAgX19waHlfcmVhZCgpIC8gX19waHlfd3JpdGUoKQ0KPiAgICAgICAg
-ICAgIF9fbWRpb2J1c19yZWFkKCkgLyBfX21kaW9idXNfd3JpdGUoKQ0KPiAgICAgICAgICAgICAg
-bG9ja2RlcF9hc3NlcnRfaGVsZF9vbmNlKCZidXMtPm1kaW9fbG9jayk7DQoNCj4gV2l0aCBDT05G
-SUdfTE9DS0RFUCwgd291bGRuJ3QgdGhlIGZpcnN0IGJyaWdodG5lc3MgY2hhbmdlIGhpdCB0aGlz
-DQo+IGFzc2VydGlvbj8gVGhhdCBjaGFuZ2UgY2FuIGNvbWUgZnJvbSBzeXNmcyBvciBmcm9tIGEg
-c29mdHdhcmUgdHJpZ2dlcg0KPiBzdWNoIGFzIGhlYXJ0YmVhdC4NCg0KPiBXaXRob3V0IHRoZSBi
-dXMgbG9jaywgdGhlIDB4MUUgcGFnZSBzZWxlY3QgYW5kIDB4MUYgZGF0YSBwYWlycyBoZXJlIGFy
-ZQ0KPiBub3Qgc2VyaWFsaXplZCBhZ2FpbnN0IGNvZGUgdGhhdCBob2xkcyBvbmx5IHRoZSBidXMg
-bG9jay4gVGhhdCBpbmNsdWRlcw0KPiBwaHlfbWlpX2lvY3RsKCksIG90aGVyIGRldmljZXMgb24g
-dGhlIHNhbWUgTURJTyBidXMsIGFuZCB0aGUNCj4geXRwaHlfKl9leHRfd2l0aF9sb2NrKCkgY2Fs
-bGVycyBpbiBzdXNwZW5kL3Jlc3VtZS4NCg0KPiBDb3VsZCB0aGUgcGFnZSBzZWxlY3QgY2hhbmdl
-IGJldHdlZW4gdGhlIHNlbGVjdCBhbmQgdGhlIGRhdGEgYWNjZXNzPw0KPiBUaGUgd3JpdGUgd291
-bGQgdGhlbiBsYW5kIGluIGEgZGlmZmVyZW50IGV4dGVuZGVkIHJlZ2lzdGVyLCBmb3IgZXhhbXBs
-ZQ0KPiAweEEwMDAgb3IgdGhlIFdvTCBjb25maWcuIEEgY29uY3VycmVudCBsb2NrZWQgbW9kaWZ5
-IG9mIDB4QTAwQiBjb3VsZA0KPiBhbHNvIGJlIGxvc3QgYmV0d2VlbiB0aGUgcmVhZCBhbmQgdGhl
-IHdyaXRlIGluIHl0ODUyMV9od19sZWRfb25fc2V0KCkuDQoNCj4gVGhlIG5ldyB5dDg1MjFfaHdf
-bGVkX29uX3NldCgpIGNhbGwgaW4geXQ4NTIxX2xlZF9od19jb250cm9sX3NldCgpIGhhcw0KPiB0
-aGUgc2FtZSBwcm9ibGVtLCBiZWNhdXNlIHBoeV9sZWRfaHdfY29udHJvbF9zZXQoKSBhbHNvIGhv
-bGRzIG9ubHkNCj4gcGh5ZGV2LT5sb2NrLg0KDQpQbGVhc2UgcmVzcG9uZCB0byB0aGlzIHNhc2hp
-a28gZmluZGluZw0KDQoNCj4gV291bGQgaXQgd29yayB0byB0YWtlIHBoeV9sb2NrX21kaW9fYnVz
-KCkgb25jZSBhcm91bmQgdGhlIExFRHhfQ0ZHDQo+IGNsZWFyIGFuZCB0aGUgR0VORVJBTF9DRkcg
-cmVhZC1tb2RpZnktd3JpdGU/DQoNCj4gVGhlIGxhdGVyIGNvbW1pdCAibmV0OiBwaHk6IG1vdG9y
-Y29tbTogYWRkIG1pc3NpbmcgdHJpZ2dlciBsaW5rIGZvcg0KPiBZVDg1MjEiIG9ubHkgY2hhbmdl
-cyB5dDg1MjFfbGVkX2h3X2NvbnRyb2xfZ2V0KCksIHNvIGl0IGRvZXMgbm90IGZpeA0KPiB0aGlz
-Lg0KDQo+ID4gQEAgLTE4MDEsMTAgKzE4NDMsMTUgQEAgc3RhdGljIGludCB5dDg1MjFfbGVkX2h3
-X2NvbnRyb2xfc2V0KHN0cnVjdCAgDQo+IHBoeV9kZXZpY2UgKnBoeWRldiwgdTggaW5kZXgsDQo+
-ID4gIAkJCQkgICAgIHVuc2lnbmVkIGxvbmcgcnVsZXMpDQo+ID4gIHsNCj4gPiAgCXUxNiB2YWwg
-PSAwOw0KPiA+ICsJaW50IHJldDsNCj4gPg0KPiA+ICAJaWYgKGluZGV4ID49IFlUODUyMV9NQVhf
-TEVEUykNCj4gPiAgCQlyZXR1cm4gLUVJTlZBTDsNCj4gPg0KPiA+ICsJcmV0ID0geXQ4NTIxX2h3
-X2xlZF9vbl9zZXQocGh5ZGV2LCBpbmRleCwgZmFsc2UpOw0KPiA+ICsJaWYgKHJldCA8IDApDQo+
-ID4gKwkJcmV0dXJuIHJldDsNCj4gPiArDQoNCj4gW1NldmVyaXR5OiBIaWdoXQ0KPiBUaGlzIGlz
-IGEgcHJlLWV4aXN0aW5nIGlzc3VlIGFuZCB3YXMgbm90IGludHJvZHVjZWQgYnkgdGhpcyBwYXRj
-aC4gVGhlDQo+IGV4aXN0aW5nIExFRCBod19jb250cm9sIGNhbGxiYWNrcyBhbHNvIGFjY2VzcyB0
-aGUgZXh0ZW5kZWQgcmVnaXN0ZXJzDQo+IHdpdGhvdXQgdGhlIE1ESU8gYnVzIGxvY2suDQoNCj4g
-VGhlIGVuZCBvZiB5dDg1MjFfbGVkX2h3X2NvbnRyb2xfc2V0KCkgZG9lczoNCg0KPiAJcmV0dXJu
-IHl0cGh5X3dyaXRlX2V4dChwaHlkZXYsIFlUODUyMV9MRUQwX0NGR19SRUcgKyBpbmRleCwgdmFs
-KTsNCg0KPiBhbmQgeXQ4NTIxX2xlZF9od19jb250cm9sX2dldCgpIGRvZXM6DQoNCj4gCXZhbCA9
-IHl0cGh5X3JlYWRfZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBfQ0ZHX1JFRyArIGluZGV4KTsNCg0K
-PiBCb3RoIHJ1biB3aXRoIG9ubHkgcGh5ZGV2LT5sb2NrIGhlbGQsIHRha2VuIGJ5IHBoeV9sZWRf
-aHdfY29udHJvbF9zZXQoKQ0KPiBhbmQgcGh5X2xlZF9od19jb250cm9sX2dldCgpLiBUaGUgbmV0
-ZGV2IHRyaWdnZXIgcGF0aCB0aGVyZWZvcmUgaGFzIHRoZQ0KPiBzYW1lIGxvY2tkZXAgYXNzZXJ0
-aW9uIGFuZCB0aGUgc2FtZSBwYWdlIHNlbGVjdC9kYXRhIHJhY2UuIFRoaXMgcGF0Y2gNCj4gY29w
-aWVzIHRoYXQgdW5sb2NrZWQgcGF0dGVybiBpbnRvIHRoZSBuZXcgYnJpZ2h0bmVzcyBwYXRoLg0K
-DQo+IElmIHRoZSBsb2NraW5nIGdldHMgZml4ZWQgaGVyZSwgc2hvdWxkIHRoZSBidXMgbG9jayBj
-b3ZlciBhbGwgb2YNCj4geXQ4NTIxX2xlZF9od19jb250cm9sX3NldCgpLCBpbmNsdWRpbmcgdGhp
-cyBmaW5hbCB3cml0ZSwgYW5kIGFsc28NCj4geXQ4NTIxX2xlZF9od19jb250cm9sX2dldCgpPw0K
-DQo+IFsgLi4uIF0NCg0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyAgDQo+IGh0dHBzOi8v
-bmV0ZGV2LWFpLmJvdHMubGludXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8yMDI2MTEzMDEwMDAw
-MS4zMzQ2MTMxLTEtYW1hZGV1cyU0MGptdS5lZHUuY24NCg0KDQo=
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says mana_get_tx_queue() is already bounded
+  because it "returns an indirection table entry, which is always below…
+- [Low] The commit message's explanation of the trigger does not match
+  the current tree.
+
+--
+
+net: mana: Clamp the recorded RX queue in mana_select_queue()
+
+This commit wraps the recorded RX queue returned by mana_select_queue()
+into the range of real_num_tx_queues with a modulo. Forwarded skbs that
+carry a queue index from a device with more queues then no longer trigger
+the netdev_cap_txqueue() warning. It also reads real_num_tx_queues once
+with READ_ONCE().
+
+> This is easy to hit on Azure when container traffic is forwarded out of
+> a MANA VF: veth sizes its queues with num_possible_cpus(), while mana
+> sizes them with num_online_cpus().  On a guest with more possible than
+> online CPUs the veth devices end up with more queues than the VF, and
+> the index chosen on the veth survives into the VF transmit path.
+
+[Severity: Low]
+Does this description of the trigger match the current tree?
+
+In veth_init_queues(), the real TX queue count defaults to 1 unless
+IFLA_NUM_TX_QUEUES is given:
+
+drivers/net/veth.c:veth_init_queues() {
+    ...
+	if (!tb[IFLA_NUM_TX_QUEUES] && dev->num_tx_queues > 1) {
+		err = netif_set_real_num_tx_queues(dev, 1);
+    ...
+}
+
+num_possible_cpus() only sets num_tx_queues, which is the maximum. With
+one real TX queue, queue_mapping stays at 0. veth never calls
+skb_record_rx_queue(), so skb_rx_queue_recorded() is false and
+mana_select_queue() takes the mana_get_tx_queue() path. A default container
+veth would not seem to hit this.
+
+On the mana side, mana_probe_port() sets:
+
+	apc->num_queues = min(gc->max_num_queues_vport, MANA_DEF_NUM_QUEUES);
+
+MANA_DEF_NUM_QUEUES is 16, and num_online_cpus() only caps the maximum.
+A port with default settings would not show the quoted "real number of TX
+queues is 32" either.
+
+The real trigger looks wider than described. Any forwarded skb whose
+queue_mapping - 1 is at or above the MANA port's real_num_tx_queues hits
+it, whatever the possible and online CPU counts are. Examples are traffic
+from a multi-queue ingress NIC, or from a veth created with numtxqueues or
+resized with ethtool -L. The code change covers all of these cases.
+
+Could the commit message be updated to describe the actual trigger
+conditions?
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..eafba38488e8c 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -684,18 +684,26 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
+>  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
+>  			     struct net_device *sb_dev)
+>  {
+> +	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
+>  	int txq;
+
+[ ... ]
+
+> -	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+> -		if (skb_rx_queue_recorded(skb))
+> +	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
+> +		if (skb_rx_queue_recorded(skb)) {
+> +			/* The queue was recorded by another device, which may
+> +			 * have many more queues than this port, so wrap it
+> +			 * into range like skb_tx_hash() does.
+> +			 */
+>  			txq = skb_get_rx_queue(skb);
+> -		else
+> +			if (unlikely(txq >= num_txq))
+> +				txq %= num_txq;
+> +		} else {
+>  			txq = mana_get_tx_queue(ndev, skb, txq);
+> +		}
+>  	}
+>  
+>  	return txq;
+
+[Severity: Medium]
+Can mana_get_tx_queue() return an index at or above num_txq here?
+
+The commit message says:
+
+    mana_get_tx_queue() returns an indirection table entry, which is
+    always below apc->num_queues.
+
+That does not seem to hold while the channel count is shrinking. Take an
+ethtool -L that reduces the queues from 32 to 16:
+
+mana_set_channels()
+  apc->num_queues = new_count;
+  mana_attach()
+    mana_alloc_queues()
+      netif_set_real_num_tx_queues(ndev, apc->num_queues);  /* now 16 */
+      ...
+      mana_add_rx_queues() / netif_set_real_num_rx_queues()
+      ...
+      mana_rss_table_init(apc);  /* indir_table rewritten for 16 */
+
+mana_detach() only calls netif_tx_disable() and netif_device_detach(). So
+__dev_queue_xmit()->netdev_core_pick_tx()->mana_select_queue() can still
+run on other CPUs inside this window. Take a skb with no recorded RX queue
+and no usable socket mapping. mana_get_tx_queue() would read the old
+table:
+
+	txq = apc->indir_table[hash & (apc->indir_table_sz - 1)];
+
+This can return 16..31, and mana_select_queue() returns it without a check.
+netdev_cap_txqueue() would then print the same "selects TX queue N, but
+real number of TX queues is M" warning and move the packet to queue 0. The
+value is also cached with sk_tx_queue_set(). That cache does recover,
+because the txq >= num_txq check recomputes it later.
+
+mana_alloc_queues() can also fail between netif_set_real_num_tx_queues()
+and mana_rss_table_init(). In that case real_num_tx_queues is not rolled
+back, but mana_set_channels() restores apc->num_queues:
+
+	apc->num_queues = new_count;
+	err = mana_attach(ndev);
+	if (err) {
+		apc->num_queues = old_count;
+
+indir_table can then keep entries above real_num_tx_queues until the next
+successful attach.
+
+The patch reads real_num_tx_queues once to cope with concurrent queue
+count changes. Would it make sense to bound the final txq against num_txq
+on every path? Another option is to rewrite indir_table before
+real_num_tx_queues is lowered.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201044330.3046262-1-jmaxwell37%40gmail.com
