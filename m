@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352014;
-	b=RF6jcVaAS+LygtgWtHONAc4aC/KgY5nTg7ZiUTzcw2L0f8brQx8f3M7xLRg/AAVE/wCs
-	 XKCkktYpwJNX6IGwz4ckTTLQfydR1Yin5ouElLZnEehMCXpSGnQyd3k8Pmuxc3fUX4VTF
-	 8L4/TJz9LRg9xoCnMBbkwB44UFZXxglWA/BrizrN6s1tHG7FAHCBhfH+eQEp95DdruW/Z
-	 1OVe34K9h1bswCirYd2KZJvJ6BRywCnf+cMi/JAhdI7iKdj8zj37zAlGsCDcDvM9cuT1F
-	 Nt2JddmFTRzXK9WOV29d2sl8r2GFJuJeRpptBqycEzm5mPiw4U5MbEPNS+CiQbibs7Q==
+	t=1796352100;
+	b=fnmTKk8h+d3vQyn5Uy6IItfW0LqdOnCfbwh4j2ViKUz9UKpI10qojF1fNZRSNlSF4CZI
+	 pjMvNTp/tPXw+Ree5fCu/T5lT/xq7/AvlFswxPsv+CdiTiM/fH/d6/BGlayiNxp2ZOidm
+	 S/pNCno8dxFTarIwN/ymqkl/MEl3UOFxupxKcqDHEliJcenL+WU5yDYbKLKnFzpNWD2/v
+	 n70J/TkfxdIipTZSmOTZOrtT1pEJBQC07JTnKoZZRnNBwcc/DX7JOiBNC9EYBf+h+YTDF
+	 pIU45uPwqFu0wW9ouVMvauEduKLr2cUkfNV07PETWVJbNw+ZIdME/dT+LNoEDWGa1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352014;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=EY8AW2CKDNY6rhvWXG1fTZ96F1Te6D3SLP/rEqEM1Pw=;
-	b=dr/GhJGbEx04Jmmv01gXy6+V7H9YzwCzUdna5BoBKLFgZ/JVxwykaZ/c/yDo5i/a1h80
-	 f27SNcwT7u8C+IgtB9PPR7ZBwaYSCrHa+mIK0Zl/9MYlOvQbZ4Z8zV/j265fgkugylnTf
-	 2E0HBEYerdNqZuzzmQu6nhfLZdh1lVFHrYbqhjSkkwan0ujZsl+hYRSvWMgO0qLtgNnrm
-	 IK2tN761hFghAXZ9EUXc8NXAy0oD73dCk2+CbILDmm9d5zsz8si3+A2S+gVhT5Sge5Ekd
-	 2e7KXtvTVVED1k0eUoELaJdfniUxGoHkvByHIYQ9I3eueHQyWNDTe+reBL5AeEo2R4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
+	b=s+GmLp0w5gtAfZ7szGDOv8aFRizjBiSJATNk2P5ZpZJHoi6ZNMPSROExIUTHdon+zqNW
+	 VIBjH5+0e25svAVzEStj5mQ8ZUJMA8hG6Hkii1WQ2GfiZmH3VZ6tItqFBqyduITy7BfZg
+	 EB3u2b3ea2ncXEtTgyWnst7+DhlspG9DfUdcTW/XdCy5CKnGbR/rhgl9LqMTmqv2a4YG6
+	 fzH0mX7lJpBRyhPnTo6qpIXLcOcbC9xciEWYXHah0xcw7iGqu+ceDQbSs64FxgoWSIKP7
+	 JRgLqBqHgWDBjUmM6INZ+Y/z4eUOb7ejDhU8KFuktg6j2h3QZA1iI65sACPZ5rmB8Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRQ+UKPy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrkO+HrE;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC0D606A322;
-	Fri,  4 Dec 2026 02:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85908606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85908606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRQ+UKPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8700E1F00931;
-	Fri,  4 Dec 2026 02:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352014;
-	bh=EY8AW2CKDNY6rhvWXG1fTZ96F1Te6D3SLP/rEqEM1Pw=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nRQ+UKPyyprSBAwPONfrpX/lYIhDGQs5KLbJS12tA4DqGpM213BwaUokNy2QC0nXp
-	 QknsFHD7yB8x55BNaWU5+9Oy2Arjx+hy83HgiQ3RlEpY/KevqJ16SJa+OkSPQ44K0o
-	 vMPvi+oRpwDe31GaDLVrGw7Jv+xy20C+1wlOpKXsEkkXO2Utl4PdAdaPdtpcdIVFqA
-	 1YVAirVcsktv+apN7iKsU4q2SwC5atNzXtGbO8e/5fnCEkIQI9sYy4dc9ZPCk8aiAS
-	 qIKyFkyua8ClC5tgM4EfJU1R2yQ85gU06PRmeKcTL8o7kRjI9N1OkKXlMkzVhXoqnj
-	 U0ozKvz4s83uQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7AC193924A6F;
-	Fri,  4 Dec 2026 02:40:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrkO+HrE
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so334982a91.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:41:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796352100; x=1796956900; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
+        b=mrkO+HrEr8u55ww8LvvzNwFxvHxmWXc39IzN1Amw3KB4wOd7EIjS79KeUYUzSalzRM
+         vqyLAzjILTLOko/Sgy9zE5KtqEC9P1NZBS8iGBcixrqv7rXkWZ7RkaDxFn0m0EDXjW/Z
+         Xdf5N2VKZZLNh6wJbQReFqvdOMz0r4XOPDcPPvhbMbrlogeMEwU+hJAx3k9CfDecE9QR
+         QjNuZ5ThJlIxNO3NSEGaRM3NlKKdeGBVFd6WCdjelJQH53yC0HngGicRkbvEI3wsaime
+         LS8EEe+jrNG3hLOtFrXXLoTd6qBDG07hF5qZcFG9BtvkCedHu1ZuMWwMxTMHGEMzPiwX
+         UoTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796352100; x=1796956900;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
+        b=DFgxw5td0YPtYMOaFV0vFv+q6hh9u5NTySAi701CBi85aXMbYhAU2EI78s+OzzXWOv
+         AMfcA2OuaXF9QQclwC51wXcoyDwBw4RrNK62+5y4z1I/WrmMk1HvXCezBMOrxZ2BXnL3
+         TaXHgyO7ZVIpgEQQShMwXRDMcQR8JAB0Aiue0qK+68aZ3BP/ZEBawy4adAHXihCuyfxT
+         c6jaPfOoDc2Boh6awrf7cebdsjbRAEHrWt15gJOltA0uoyUTykNagLRPvfySTqQMzrAD
+         dNYwttHl3drGrTQ7vPGUUOtDlHyPM1vq5hoN1s/0C+uOI1JwT6k8rHhHB9Undfvy9Tzg
+         w3Kw==
+X-Forwarded-Encrypted: i=1; AL+hErGxDQpCzAc50cZ6KcWlT1lgnFkoofdDMhP6zubT6OPP9vwFr5+6rACG7lCdfz6iKsbtyYLKppc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XwLzCWDF3Yl34a+s7sdPn6eyeGJJsP5jhewKVKy2S0N3/yOCy
+	cY6P5jGilrwLwzUox/QFLQfvCl73t08XsaOJIawBZQ2YvUCO7E6t1U64
+X-Gm-Gg: AZFdTZcuEQuXhvqIByGrnIqminh+wznf80zaF1+TxGeAERISEXQMHXl2SkSU7VV7d1T
+	yS3OkjADXGpP/b68a39nXnd9iUsaNiMu66/lVS9MxlEot4r2avv09I8IG7gUYp7KsCoStoiDriD
+	AVJ+f0yQhNczJpGQR4s+ODWLqd+ENngcJBVI0Suw39MTPeZN8asncrJprwoPGEIW0/q0ruw7fk3
+	wuxXWfrnXS1H2shZ0q8p3STUnXw/6D4wcIyER6UMCnPNCYv1Vsyn/mQ7/+BdlKfmIUnzUwQVl5Z
+	FbLzKKMScN7krZDHJLvvHi+cfENgvUNfqmNwha56tTTL4/cwZulYxHzApz6ZspMxVVgrgKS5VOT
+	rkSfNhYSoDvrUcKPXsvopHfZDc2wZBd0C5CMrJ24K0IzGJQpkecfOW05jo7pf0MaykUdkuW6CBG
+	rWzk+EVAKXvLdzKW+KcrlRxaZou0j3ErlKLuto5pKba4fE2fmehmeMXddBenHSND8dnplkSHWoM
+	+WLbW4AeNtQWEEpNB1ciBZjL+xQDjYgWcYbYsEHM4hG5mlJDu6nE6Pozm1MBexx3u6FR7wP4lxY
+	Rwv4v+uCRIq3ojh459PFO4UEdg==
+X-Received: by 2002:a17:90a:dfcc:b0:3b3:ec88:72a6 with SMTP id 98e67ed59e1d1-3b5e05533b5mr470529a91.3.1796352099684;
+        Thu, 03 Dec 2026 18:41:39 -0800 (PST)
+Received: from archie.me ([210.87.74.117])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb003esm513677b3a.37.2026.12.03.18.41.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:41:38 -0800 (PST)
+Received: by archie.me (Postfix, from userid 1000)
+	id 037A442527D6; Fri, 04 Dec 2026 09:41:34 +0700 (WIB)
+Date: Fri, 4 Dec 2026 09:41:34 +0700
+From: Bagas Sanjaya <bagasdotme@gmail.com>
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	mchehab@kernel.org, aleksander.lobakin@intel.com,
+	aleksandr.loktionov@intel.com, tudor.ambarus@linaro.org,
+	bvanassche@acm.org, takano32@gmail.com
+Subject: Re: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing
+ regression
+Message-ID: <axIoWDmi87DtZbq4@archie.me>
+References: <20261203211616.10272-1-emmaonana18@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +103,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: pse-pd: fix bogus budget evaluation
- strategy
- check in IRQ handler
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179635201314.779478.16186344922281357608.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 02:40:13 +0000
-References: <20261126143012.1595919-1-kory.maincent@bootlin.com>
-In-Reply-To: <20261126143012.1595919-1-kory.maincent@bootlin.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: o.rempel@pengutronix.de, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="PXx+mgj6iIx53kvi"
+Content-Disposition: inline
+In-Reply-To: <20261203211616.10272-1-emmaonana18@gmail.com>
 
-Hello:
+--PXx+mgj6iIx53kvi
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+On Thu, Dec 03, 2026 at 10:16:16PM +0100, Omokefe Emmanuel Onanaroghene wro=
+te:
+> kernel-doc reports struct_group_tagged() members as excess because
+> the macro transformation rewrites it to an anonymous struct and drops the=
+ir
+> member names.
+>=20
+> Keep the tag and member name when transforming struct_group_tagged(). The
+> nested members are then recorded as names such as fast.order; accept the
+> existing unqualified @order documentation tag during validation.
 
-On Thu, 26 Nov 2026 15:30:02 +0100 you wrote:
-> pse_set_config_isr() wrongly tested the PSE event notification bitmask
-> against PSE_BUDGET_EVAL_STRAT_DYNAMIC, a budget evaluation strategy
-> constant that has nothing to do with event notifications.
-> 
-> The mistake went unnoticed because ETHTOOL_C33_PSE_EVENT_DETECTION and
-> PSE_BUDGET_EVAL_STRAT_DYNAMIC are both BIT(2) and, when only the
-> detection event is reported, the function performs no action anyway.
-> The check does not prevent the TPS23881 from working properly, but when
-> a controller reports the detection event together with other events,
-> the whole notification handling is skipped instead of processed.
-> 
-> [...]
+Works for me, thanks!
 
-Here is the summary with links:
-  - [net-next] net: pse-pd: fix bogus budget evaluation strategy check in IRQ handler
-    https://git.kernel.org/netdev/net-next/c/07e32be19a74
+Tested-by: Bagas Sanjaya <bagasdotme@gmail.com>
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+--=20
+An old man doll... just what I always wanted! - Clara
 
+--PXx+mgj6iIx53kvi
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSSYQ6Cy7oyFNCHrUH2uYlJVVFOowUCaxIoWAAKCRD2uYlJVVFO
+o85kAQCzrgWzR1Aclr/6gIbIOs0oorZ416VLiwIbjFtsvDyj9gEA3p5L3+j7JI0H
+LpTecRx7t+yZbPa4iIaC33oSbDontwI=
+=v2e8
+-----END PGP SIGNATURE-----
+
+--PXx+mgj6iIx53kvi--
