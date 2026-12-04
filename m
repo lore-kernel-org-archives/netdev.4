@@ -1,63 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350731;
-	b=b1R7PE3oGvF9yQtz0xIWoiiqigVFL6AnkfxSg+fRrFWbveTOruDtwZ/cn7gfTIftSyP4
-	 EMygM0YjgpjId0Aw2M3ICstYRLurvHXum9AfpiD3EM7m+w9gR2it4nd0VD4eptzCDxj+8
-	 Knq/jrOAidoSeAI0mDRhz8fiXcr1cjZZtVqM5n4FqexHWIOf9zLUDrxsmMacxSsmMJHqJ
-	 x9Btgq/pCkm6ZK1oKpWbs8+6s+Au4NTX/ECZ7uiq8ltDityvC2FmEMkMFhDUjHGGjRSHJ
-	 ofyDx8QWK+vZQ0lrxY50+Un+0C/VW9Uvv8UCGCvOSPTFI635YZRf4fOTqrr2WKuuYBA==
+	t=1796350840;
+	b=K4Ra5r0PFtzwOhzxO8CdH6qua1QTGFT549ilsM2ZwzbPOSaFc2refC6oj30XCcMO8aRB
+	 zhlnmuPJya39a5RuFEvPOFEx0fGI7fFErzsDf9rL7x0bNhrDmlhpwy7KAfccewUyVAGGk
+	 x8HIKC9Mj6S1J+WTGzV0q3EtUZvbAd+7UkPJPCaz5ndMKAjNlqvSe1Dc5LyEHRrSkVMzq
+	 zzGu0iXXZcxW9QZN9aAGyM+yDEL3ZkFiMj2b9mWNamVXlgEJiuWcuLjyLwynrwEl1wR0R
+	 6+38GBVfF9dbFLl68zLCxhcG5ePzn9XhWHsuq0kwYPNjt1T+HU2f+jSyAhKy1PM2DqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350731;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ggR3rayt6ljWGixmHN+zHiclfSKifQOC5mwy3Cwi3B8=;
-	b=H3+hRfzDhW2cyNPd7x/NPheVVQQNiksFE3VinpOu6LgMVl2gbp7ZJ174Lu9ETwaqva0g
-	 ipV6gFWKr3y3QyIvghDtTDFe2il/CimqwLB8namVQCs77RgRkPB0aA6kvIXo9MUkGHB2x
-	 WAUa6mkiwbd0YQTYWzs9OpkPPlkJ7z1U+eyUtI4yEGJDqwGxZ+2LyP8rmZI1D7KYyMB6H
-	 fPMaCVMj1lrJw9ojp8nWJihmsP5ND2FacHil/x27JD1h2wTInmIQMQL9rKEyk18t6bg85
-	 iiGANKTcLhEt3zblcgnsfIusLGzq8JZsSvDyyxKIt/DmxCsndqRGSe3YYScHm+H1Auw==
+	bh=I0NCXdhZmkuqJHKnOWFtSWY1aPl05cjh9okQ8J5iukI=;
+	b=hTAzl1nho6dRKffQITKKBn/X5oSDWDHToqTgr4V9050Gu5WjXR5XbpJNJ4eSTz+1p19J
+	 kpjhZlccHXbrmZdLKLiQcW8q3rXQawg9XCmIHhzadl7SethZX7gWEHjkRQ3DTfkm7923L
+	 vA2keMAG9OU8xGKyvy9Oz+1NqobsDal7KYxUOFVSQ7smHnyCAXMcRuCXXrai+Hd3AkizS
+	 rg+PXWYKL5qbcCL+1I+yHsoZcT4jK3wHCcCMllyiozLcYrF51dlWLH20zYvetRIqwohRW
+	 4RRrklzfd+P5mDGfrthQgPIMusGvGqcjmctYiYNl+cGmrQ4XQfDkF+0oPtfcFWnlYSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkNgQD5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9DtRlJQ;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A267C606A322;
-	Fri,  4 Dec 2026 02:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4A8606A684
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4A8606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkNgQD5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 574841F000C2;
-	Fri,  4 Dec 2026 02:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350731;
-	bh=ggR3rayt6ljWGixmHN+zHiclfSKifQOC5mwy3Cwi3B8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZJkNgQD5TiGfh51JZEsetDfTq7A0bxBZ0H4KPP30W4CMj96XOaiPK0F66qp9WTf1R
-	 +/9Fdy0ZQu1hDIM49w9CrHGJsz2c+ebBXpKkfAxEbXOIbL7QTJ3QUpUk46vx8lISBR
-	 IXzalXS5wTiwpdgEqoTEF94LAo3vMLZseIVw+nq7IE5sayMi+elFrpMEeQ3Zoixl+6
-	 vxsDAfm4z205OWP1gIonQkEvhs9+TOYEEHB9dIKdPfXXGywNEa3wlriWyCWcPz+5Rc
-	 Z5fjC3w/MyYCrwYLlMOak+U2EkOOYY/xQPaTTqEeApeq6KDLBfSUT2qt+7pewu9EN3
-	 wYDNc+HsT+mzA==
-Subject: Re: [PATCH net-next v19 10/15] net: dsa: realtek: rtl8365mb: add
- family D SDS13 PCS support
-From: netdev-bot+sashiko@kernel.org
-To: namiltd@yahoo.com
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-Date: Fri, 04 Dec 2026 02:18:49 +0000
-Message-ID: <179635072993.3146.4719994977464012754@kernel.org>
-In-Reply-To: <68b3e791-8ac2-41fd-887f-b82a81d45338@yahoo.com>
-References: <68b3e791-8ac2-41fd-887f-b82a81d45338@yahoo.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9DtRlJQ
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so104989b3a.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:20:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796350839; x=1796955639; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I0NCXdhZmkuqJHKnOWFtSWY1aPl05cjh9okQ8J5iukI=;
+        b=W9DtRlJQHritOjEPyXg34y8g5eVxg9iWoMoawHtnbjAbc9R7X+WDEy24pEq/v2usqp
+         11WdIsiLuiFV9l9Wl27aLOzx0p9TbRncaAFK0mg3Rp+4iySziM0FUBJ76xGdGo8m/mr1
+         mqTPQFNfxXtIqnSQgK8qQm+a+GA5ahUcRk+nQTbd0hVyLF4WOJO9cGdY2x0uKP+is/Ha
+         IAzayFkGAlZwQUe7VLMu4JgR5sNjLQ2VIo+pVi/Xb9blsBjXU4ejv+/TAws1eum+cpyR
+         my5Lzu253C1w80Rsmm8zc7XqdjagV/UP8REyhMg9Owx18zwm0Mf++ngNsxO1ngL6uIug
+         KXoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796350839; x=1796955639;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I0NCXdhZmkuqJHKnOWFtSWY1aPl05cjh9okQ8J5iukI=;
+        b=OiWCJkVo40Jv9fK5mEEJuIGvFueu5ytnRP0BeS+CXCYMuX0RkrLCh6j/ifvlLJt87J
+         lYBOvQXHG6OsBqrDYDUBiMOglFwTgnaHr6rqlWQZu/HIuqu6FNRQVwFXiDc3hd5s1xDe
+         7cG45j5flM7mWTUpllNNggRJQhPPw1EbmU6A78hRWoX6KL+BJmCsFnd8OqrwKwnMChAI
+         YaMW6rTtQ28i7I2ki9BDb3hQYCI+MI+sJyfsc7pODayhnWL3YIlcFmp6BJGmL9txCYQR
+         Cm9l60CcanCn/FwlgXMvZnMMpBr7aTldOEGQARkY+QHWylEW4Jhzy7X59tZFg74uKNVe
+         2srQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhQ7NqLl1oxCJaWxVBxOLeckSOHyrdrncJp4IrQneThc5qYpk63+KUKYjs2TRSfu+7YkmXj+E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1TQZBR1LdX3Wqfc1ers1yje/k+SANl4dpiAENB3llJL/YNu36
+	9H/ko4y4TdGzWYX75TkvGqZzLb+xlW6xSPEdktpyx1K1Aj5GXMaV1l08
+X-Gm-Gg: AZFdTZfL72rVFNupQixWr+ezg2+EsMor9UTyH9aAejDHeqZLRrMKC7XmGCw9ftdyVaV
+	JSdD+eR+cg8KNhtj2SM79DBLCaVt9VWzTRNUYlFqnQhL70n0q3vSCF6iPM04fIdUeV9s7PK3wtB
+	LL82QQ2aCq+8HnbMoEICRLX7iFoyd5bVuZW4hfApWBKg16HsxrKMon7/aRPASdp18cWD7PWwjGa
+	1c7jO/BYt6dV1POcoYVz3SsE/uccuIjS2UTLnxsoO/Lz1XyPnMOglZZccEvfD9WIVBXc+GaUxbs
+	O9sGhAZ68K/55p/90HytL/W6I3nLy2G16no8b+jDgg7kmCr4xHsfV/UWsfpFsgYJZb9GHsIqomA
+	th1DYptLC3MF9JigTdmc6VWd9zHrRGSQ4MHVCaPyEHjASHm6msdyqNZuA3+sGPz2oH+2Y824hxu
+	8CHLLQIGJXMNMcrsJJRdh/tz940Q+QafG+F01a8VioW91N0+RapzBxV+Dt4RGtjdKT9OFauCGgn
+	+CFnE7yeYamZKstgP9BMbYR44f1FuHQBNa1k41E+UZSDMWOrFaVb/Pz2QEiUPe7oUZXNPwGksCq
+	llO9NzjrwTd00DemPqrve9PRkhSiLnJseanXMFbQ7sUxMOpGvUcfLQOApAAIRi8ohxQXLbD/yTx
+	rjdF5AmKRa3LG+iFn1XRFjRhv3Id+l+cTR2M=
+X-Received: by 2002:aa7:8894:0:b0:8a5:97ca:1389 with SMTP id d2e1a72fcca58-8de2c860312mr754355b3a.15.1796350839195;
+        Thu, 03 Dec 2026 18:20:39 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2001:df6:11c0:e720::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm514081b3a.34.2026.12.03.18.20.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:20:38 -0800 (PST)
+From: Qican Ma <goonsomeway@gmail.com>
+To: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net v4] net/smc: serialize clcsock release against CDC receive path
+Date: Fri, 04 Dec 2026 10:20:29 +0800
+Message-ID: <179635082914.26472.6075133370101625319@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,126 +97,132 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+In smc_cdc_msg_recv_action(), receiving a close or senddone flag writes
+RCV_SHUTDOWN to smc->clcsock->sk->sk_shutdown while holding only
+bh_lock_sock(&smc->sk). Meanwhile __smc_release() drops the socket lock
+and calls smc_clcsock_release() (which clears smc->clcsock and calls
+sock_release() under clcsock_release_lock) before calling
+smc_conn_free(&smc->conn). Even on paths that call smc_conn_free() first,
+an in-flight SMC-R softirq that already looked up the connection in
+smc_cdc_rx_handler() can still enter smc_cdc_msg_recv() concurrently with
+smc_clcsock_release() and dereference or write through a freed clcsock.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Free the SMC connection before releasing clcsock in __smc_release(),
+matching smc_close_active_abort() and smc_close_passive_work(). Because
+smc_conn_free() sets conn->freed while lock_sock(sk) is held and
+release_sock(sk) synchronizes on sk->sk_lock.slock before
+smc_clcsock_release() runs, checking !smc->conn.freed under
+bh_lock_sock(&smc->sk) in smc_cdc_msg_recv() guarantees that no CDC
+handler accesses smc->clcsock once smc_clcsock_release() can start.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The send path has the same class of race: smc_tx_is_corked() dereferences
+smc->clcsock under lock_sock(), and a sendmsg() that acquires the socket
+lock in the release window can still observe a detached or freed clcsock.
+Guard it on the same conn->freed check (plus a NULL check); the access is
+race-free because both the writer and this reader run under lock_sock().
+A dying connection is reported as corked so no further RDMA writes are
+triggered while teardown is in progress.
 
-- [Medium] On family D, rtl8365mb_pcs_config() in
-  drivers/net/dsa/realtek/rtl8365mb_main.c never programs the EXT0 mode…
+The freed flag is written under lock_sock() but read under bh_lock_sock()
+in softirq context, so the writer side and the smc_conn_create()
+initializer use WRITE_ONCE() and the CDC reader uses READ_ONCE() to avoid
+a KCSAN data race, as pointed out by Willem de Bruijn.
 
---
+Found with an LLM-assisted code review tool and verified by inspection on
+v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to lack
+of an SMC-R/SMC-D setup.
 
-net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
+Fixes: 46c28dbd4c23 ("net/smc: no socket state changes in tasklet context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qican Ma <goonsomeway@gmail.com>
+---
+v4: correct the Fixes: tag to 46c28dbd4c23, which introduced the
+    tasklet-context clcsock write, and extend the conn->freed guard to
+    the tx corking path, per Mahanta Jambigi's review.
+v3: use WRITE_ONCE() for conn->freed in smc_conn_free() and
+    smc_conn_create(), READ_ONCE() for the CDC-side read, per Willem de
+    Bruijn's KCSAN data race review.
+v2: resend via direct SMTP to fix line-wrapping corruption in v1;
+    verified clean git am on net/main both standalone and on top of
+    Bryam Vargas's v9 CDC cursor bounds series.
 
-This commit extends the rtl8365mb RTL8367S SGMII/HSGMII PCS code to
-family D switches. On family D the SerDes is reached through the indexed
-SDS13 window, and SDS_MISC has a different layout. Family D gets its own
-tuning tables, SDS_MISC programming and link state handling. The family C
-path is unchanged.
+ net/smc/af_smc.c   | 4 ++--
+ net/smc/smc_cdc.c  | 3 ++-
+ net/smc/smc_core.c | 4 ++--
+ net/smc/smc_tx.c   | 6 +++++-
+ 4 files changed, 11 insertions(+), 6 deletions(-)
 
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> index 4fd79dbb2d691..4a8a04fc6d755 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-
-[ ... ]
-
-> @@ -1576,34 +1664,67 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
-
-[ ... ]
-
-> +		misc_mask = RTL8365MB_D_SDS_MISC_CFG_MASK;
-> +		misc_val  = RTL8365MB_D_SDS_MISC_PA33PC_EN |
-> +			    RTL8365MB_D_SDS_MISC_PA12PC_EN |
-> +			    RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 | sds_mode;
-> +	} else {
-> +		/* Mux the SerDes to MAC8 in the requested mode */
-> +		misc_mask = RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
-> +			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
-> +		misc_val  = (sds_mode == RTL8365MB_EXT_PORT_MODE_SGMII) ?
-> +			    RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
-> +			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
-> +	}
-> +
->  	ret = regmap_update_bits(priv->map, RTL8365MB_SDS_MISC_REG,
-> -				 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
-> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK,
-> -				 mode == RTL8365MB_EXT_PORT_MODE_SGMII ?
-> -					 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
-> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK);
-> +				 misc_mask, misc_val);
->  	if (ret)
->  		return ret;
->  
-> -	val = mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
-> -	ret = regmap_update_bits(priv->map,
-> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
-> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
-> -				 val);
-> -	if (ret)
-> -		return ret;
-> +	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
-> +	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
-> +	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
-> +	 * its power-on or strap default; whether the vendor sequence sets it
-> +	 * for the SerDes was not verified, but the link came up on all tested
-> +	 * boards.
-> +	 */
-> +	if (!is_d) {
-> +		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
-> +		ret = regmap_update_bits(priv->map,
-> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
-> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
-> +					 val);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-On family D, does anything program the EXT0 mode nibble (bits 3:0) of
-DIGITAL_INTERFACE_SELECT_REG0 (0x1305) for the SerDes port 6 / MAC6?
-
-The whole DIGITAL_INTERFACE_SELECT write in rtl8365mb_pcs_config() is
-skipped when is_d is set. Family D has no init jam table, so it never gets
-the family C { 0x1305, 0xC000 } entry either.
-
-The only other family D write to this register is in
-rtl8365mb_ext_config_rgmii(). That write only updates the extint id 1
-nibble, which is used by the RGMII port 7:
-
-	ret = regmap_update_bits(
-		priv->map, RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(extint->id),
-		RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(extint->id),
-		RTL8365MB_EXT_PORT_MODE_RGMII
-			<< RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(
-				   extint->id));
-
-After rtl8365mb_reset_chip(), the EXT0 interface mode therefore keeps
-whatever value the strap or EEPROM set. SDS_MISC is still written with
-MAC6_SEL_SDS0 plus the SGMII/HSGMII mode, and the PCS is treated as
-configured.
-
-Suppose a board's straps leave EXT0 disabled or in a parallel-bus mode.
-Could MAC6 and the SDS_MISC mux then disagree, so that the port 6 SerDes
-link is dead or unreliable and the driver does not notice?
-
-The commit message says that whether the vendor RTL8367D sequence programs
-this field was not verified, and that "the link came up on all tested
-boards". This is still the case after the RTL8367S-VB chip entry is added
-later in the series.
-
-Would it be possible to program EXT0 explicitly for SGMII/HSGMII on
-family D? Or at least read it back and warn when it does not match the
-requested SerDes mode?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/59c7992d-1c83-4bf1-a2f4-c853d4777190%40yahoo.com
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index bfc0c7e71a12..1d8a602729c1 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -313,13 +313,13 @@ static int __smc_release(struct smc_sock *smc)
+ 	sk->sk_prot->unhash(sk);
+ 
+ 	if (sk->sk_state == SMC_CLOSED) {
++		if (!smc->use_fallback)
++			smc_conn_free(&smc->conn);
+ 		if (smc->clcsock) {
+ 			release_sock(sk);
+ 			smc_clcsock_release(smc);
+ 			lock_sock(sk);
+ 		}
+-		if (!smc->use_fallback)
+-			smc_conn_free(&smc->conn);
+ 	}
+ 
+ 	return rc;
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..34c654e6600b 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+ {
+ 	sock_hold(&smc->sk);
+ 	bh_lock_sock(&smc->sk);
+-	smc_cdc_msg_recv_action(smc, cdc);
++	if (!READ_ONCE(smc->conn.freed))
++		smc_cdc_msg_recv_action(smc, cdc);
+ 	bh_unlock_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* no free sk in softirq-context */
+ }
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..92efb1b457a9 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1284,7 +1284,7 @@ void smc_conn_free(struct smc_connection *conn)
+ 		 */
+ 		return;
+ 
+-	conn->freed = 1;
++	WRITE_ONCE(conn->freed, 1);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+ 		 * link group.
+@@ -2096,7 +2096,7 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+ 	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+ 	if (!conn->lgr->is_smcd)
+ 		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+-	conn->freed = 0;
++	WRITE_ONCE(conn->freed, 0);
+ 	conn->local_tx_ctrl.common.type = SMC_CDC_MSG_TYPE;
+ 	conn->local_tx_ctrl.len = SMC_WR_TX_SIZE;
+ 	conn->urg_state = SMC_URG_READ;
+diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
+index 0f0c6df3bf2c..a69809474df5 100644
+--- a/net/smc/smc_tx.c
++++ b/net/smc/smc_tx.c
+@@ -126,8 +126,12 @@ static int smc_tx_wait(struct smc_sock *smc, int flags)
+ 
+ static bool smc_tx_is_corked(struct smc_sock *smc)
+ {
+-	struct tcp_sock *tp = tcp_sk(smc->clcsock->sk);
++	struct tcp_sock *tp;
+ 
++	if (smc->conn.freed || !smc->clcsock)
++		return true;
++
++	tp = tcp_sk(smc->clcsock->sk);
+ 	return (tp->nonagle & TCP_NAGLE_CORK) ? true : false;
+ }
+ 
