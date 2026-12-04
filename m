@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415117;
-	b=IAJeMi0PSbtPaRjgvxtQqa2Hss2pgy/2Hs4ScFctKgdtZdaeTJACYdMwvwaqp09+maIq
-	 NyQDFiTzc4FRCxHT8U7IjTjfFFkiYVa8rRQ1Y7KdXoTy+TyNNZuJ7HyVTS1JvLiwXd/qk
-	 oBYYZx6zEJLP1blqaRiLKWJL9lwjwpgax5IIW6wzBpsFs+YhpE7qWjPX3YjQA99c++7qB
-	 bEm9wvM+ivkNUcPeSRYZsjgW/tgsjjqCqmVPCSzZr0L5F+c9TNutNYwWh8yQWgKS43jWx
-	 n4NioQSUYpguqNTnpIgUNArR2joUa7Tqq6O9BnhQw0rGuYaU1xvsIm+W2ykYq/lKmfQ==
+	t=1796415617;
+	b=PeMzQ8ISx8Gmr8M9hDJTwF1UZGy9qNFZqUZ3DO5FLxvOATLvrMsRAYVBLuldZTvvgQDO
+	 VSW/BLrq5IucnII02Ws16hNQ9QUrb2NSbM94Zq8srTklUKBZ6MV4QUczIGxrNfFaaM78z
+	 Fw6AS1zIiFD11RR4tlAhnqbtlFWZ8bT8eZMAzVbeVFyHsPrLvFpsQUAZw91lyLOnsEs6S
+	 ijh8ZV+rvsMSpkQXL4JZg+614WGwJHPjG+v1TwQNM3iidbpb1IH8Jdbz+Kgw3TAJs/3gf
+	 dRbTcDqYypOzvEWZYHxKig219KVf4SBz+z5dHh4DSEqGuHhk5iLk8FTYnPKEpC7rceA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415117;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=kOvMoOKu/Dso8as/p2eR+gGxowQUko1ScG1BciShOas=;
-	b=QZRUz+Ue2ZPGSAEASUsNnjIA7a7++Ch04ioMhgS4t4ev4RVtIJs3dsoyu1Vz127JeQ1h
-	 N+Xvy1X0HSYNswLcOR+yZtnifgxU5c1l3NV61SDL0+nnFm7xwsH74fiIka8UYZES0VCIe
-	 WlBc2So1yVyrkO4wr4nIhoW8cF0VNowMjjOucl2Hw2zXsb9AAn+fBOpjo9SO4fBo311Cu
-	 exw95ewmmkdWZdSaro7/3pixXxPptw+bjx9u+7MXdWWmuvDnNxxPZ9JwFbtdEAk0jRu1U
-	 AOm9Wc8GooSVn7oZzn+Vv9/6ZGb6jUPp+7yeC5+DArpFz+er+s+TFtC7j9yUHJOUMNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415617;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qruuQn6uo2pXvQ+DR4RZESU/obVgiHNYEFeLcw5Jix0=;
+	b=Y1a0pOeUrCkk6IyIYLFvqzgBfKzlSOllj92ikosh6yvRa37P46xLrXrsH7BN4+BBR5TO
+	 lot5T93y4xlUHAy4BwFXyqKsD6Sf/tH/m27mmHhZsjio6OOJX9lqAX9cUQw9TOLBpa0xO
+	 3Tf7JkNpOfPzgSkSebSfi45C9jc3hI4ri+Ha0Q5/a2TnHKtfYD42/sRjmsYH9RWtqswRN
+	 Wq/QOrvBcDdqUI8k8LYD6SI58cBnCJX+Lb0smyTFzKsd3oP6EPv2H3USmhxHcFSnkEyfG
+	 EYbGT5DDbcGxuTrVh4aWO1IR2909XM+C6KCGRrwElVcDaH/LrjxKMS4GylTn5K10Ecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tZcdxPga;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkwQOwjz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93540606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93540606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432A6606A322;
+	Fri,  4 Dec 2026 20:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tZcdxPga
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 22A3EC026DC;
-	Fri,  4 Dec 2026 20:12:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F2C40603C4;
-	Fri,  4 Dec 2026 20:11:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F23611EA0773;
-	Fri, 04 Dec 2026 21:11:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796415109; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=kOvMoOKu/Dso8as/p2eR+gGxowQUko1ScG1BciShOas=;
-	b=tZcdxPgaWE0tAMV1WJnTpoKfhv73JX3KNvIfyZwv5HfWRZ0mORW07KSVv3yXAmBAUORwIa
-	y6t3vCwEjCthpVfPOa3nBgqcSU6uRIyOD1NpwSlADYqUDPI1JzWTSxffxnLsJxGakRvhi8
-	JD2xUszeiJJd2Fc4kTK0cynN0Xsk+ALX5HtoacjJ4GaJ+ssfDwajkFQK4oAZyUzTPgG6nN
-	LW/ZBQxM421VkPdDAmLA7GkpyXj4OIYjC54oNAT5pqRtIstG9gn9dblUH/wcVlDixSnJWW
-	FmlJ4oARarsSDF7KLzeIW9NkJgQqDJWtf5miRma8J+TJI59uvNbHQ5orr/txKg==
-Message-ID: <a002abc9-1c63-420d-ac61-9a3ee05b8f3e@bootlin.com>
-Date: Fri, 4 Dec 2026 21:11:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkwQOwjz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA791F00936;
+	Fri,  4 Dec 2026 20:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415617;
+	bh=qruuQn6uo2pXvQ+DR4RZESU/obVgiHNYEFeLcw5Jix0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OkwQOwjzY45erPyajgWbosxBRD1uMyTIM+iGSJDEUt1/UvGdfFofmqIXys4+g4oB2
+	 Z/Yf/7z7Ruz0NsCOR/3yUI83u7n24jHf4aOzImWUGnYnyVd4/2xVN6f1Uc3nOWt9dN
+	 CxXs8GeaFhpMjNtyy8Nlw/UuIwaFYGn+Mxmc3EuiMyiIC/ZAEl2VlmqM5/WTMt17a1
+	 1zW3ND+ES72ThbPIRWvUECe1i8WHtAPHgbHJXu8Cdo81aHxaE4vELXMI+cTSnxG6s3
+	 PCZAOloF6ZuH3a4AOHEc/fzesz29aSXmFyLDOHaUiBAS3gSaKzNkF+O2+S/PmMbYvV
+	 ON/9Et3fqaF+A==
+Date: Fri, 4 Dec 2026 20:20:11 +0000
+From: Simon Horman <horms@kernel.org>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec v3] net: free the socket policies when sk_clone()
+ fails
+Message-ID: <20261204202011.GH192805@horms.kernel.org>
+References: <179568863376.462699.9896914557163021386@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,64 +66,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net] net: pse-pd: pd692x0: Return fw_upload_err codes from
- firmware upload ops
-To: Ian Rogers <irogers@google.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- Elkin Cruz <elkin@google.com>
-References: <20261119171014.1534691-1-irogers@google.com>
- <f712f16f-dd35-4afc-81db-4e93232846aa@bootlin.com>
- <CAP-5=fUPWc5GH6BQsN-+Di=LVb=dYcUu5Mo04Rp2ugsMzjYFEg@mail.gmail.com>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <CAP-5=fUPWc5GH6BQsN-+Di=LVb=dYcUu5Mo04Rp2ugsMzjYFEg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179568863376.462699.9896914557163021386@gmail.com>
 
-
-
-On 11/20/26 18:35, Ian Rogers wrote:
-> On Thu, Nov 19, 2026 at 9:26 AM Kory Maincent <kory.maincent@bootlin.com> wrote:
->>
->>
->>
->> On 11/19/26 18:10, Ian Rogers wrote:
->>> pd692x0_fw_reset() and pd692x0_fw_write() return negative errno values
->>> from i2c_master_send() directly as enum fw_upload_err instead of
->>> FW_UPLOAD_ERR_RW_ERROR, and pd692x0_fw_recv_resp() ignores negative
->>> errors from its trailing i2c_master_recv(). When a negative errno is
->>> propagated to the firmware upload core, fw_upload_error() rejects it
->>> as >= FW_UPLOAD_ERR_MAX, logs an invalid error code message, and
->>> reports "unknown-error" instead of "read-write-error" via sysfs.
-
-...
-
+On Fri, Nov 27, 2026 at 01:58:10PM +0900, Kyuwon Cho wrote:
+> sk_clone() clones the parent's socket policies with
+> xfrm_sk_clone_policy() and then its BPF socket storage with
+> bpf_sk_storage_clone(). If either fails once a policy has been cloned,
+> the new socket goes to the "free" label, which only clears sk_destruct
+> and calls sk_free(), as the socket is still a raw copy of the parent.
+> Nothing frees the cloned policies: they stay on the namespace's policy
+> list and in its count, and the namespace teardown warns in
+> xfrm_policy_fini().
 > 
-> Sorry for the noisy diff and dense commit message - you are right that
-> pd692x0_fw_recv_resp() (where fw_msg_buf is zero-initialized) and
-> pd692x0_fw_write_line() didn't need touching, and all that type churn
-> buried the actual change.
+> __xfrm_sk_clone_policy() fails that way when cloning the second policy
+> fails, with the clone of the first already in the new socket.
+> bpf_sk_storage_clone() fails when memory is short or when the copy does
+> not fit into net.core.optmem_max.
 > 
-> The only two lines that return a negative errno (-EIO) as an enum
-> fw_upload_err instead of FW_UPLOAD_ERR_RW_ERROR are:
->    1. pd692x0_fw_reset(): 'return ret;' when sending "RST" fails
->    2. pd692x0_fw_write(): 'return ret;' when sending 'P' fails (whereas
-> sending 'E' right above it already returns FW_UPLOAD_ERR_RW_ERROR)
+> Free the policies in a new label at the end of the function. A failed
+> filter charge still goes to the old one: xfrm_sk_clone_policy() has not
+> run then, and sk_policy[] still holds the parent's pointers.
 > 
-> Would you welcome a minimal 2-line patch for net-next (without Fixes:)
-> just changing those two returns to FW_UPLOAD_ERR_RW_ERROR, or would
-> you prefer leaving it as-is?
+> Fixes: d188ba86dd07 ("xfrm: add rcu protection to sk->sk_policy[]")
+> Fixes: 8f51dfc73bf1 ("bpf: support cloning sk storage on accept()")
+> Suggested-by: Jakub Kicinski <kuba@kernel.org>
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+> ---
+> v3:
+> - Free the policies at the end of sk_clone() instead of in
+>   __xfrm_sk_clone_policy(), so there is no unwind loop (Steffen), and a
+>   later failure of bpf_sk_storage_clone() is covered too (the AI review
+>   Steffen forwarded). This is the unwind Jakub asked for on Josef's
+>   patch for the second case:
+>   https://lore.kernel.org/all/20261020192044.7c3a58a1@kernel.org/
+> - Hence the new subject; nothing in net/xfrm/ changes any more.
+> v2: https://lore.kernel.org/all/179540803323.3139700.5340002553684152759@gmail.com/
+> v1: https://lore.kernel.org/netdev/179505710269.3511679.8893709762919027206@gmail.com/
+> 
+> Both cases reproduce as root in a new network namespace with a loopback
+> TCP listener that has IP_XFRM_POLICY set in both directions. For the
+> first, failslab fails the second clone_policy() (a stack filter on
+> __xfrm_sk_clone_policy() and interval 2). For the second, the listener
+> also gets an element of a BPF_F_CLONE sk_storage map, and
+> net.core.optmem_max is then lowered so that the child's copy cannot be
+> charged. Without the patch, the clones are left behind and the
+> namespace teardown warns in xfrm_policy_fini(); with it, it does not.
+> 
+> The patch was written with LLM assistance; we reviewed and tested it.
 
-Yes I would accept it. Thanks.
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Reviewed-by: Simon Horman <horms@kernel.org>
 
