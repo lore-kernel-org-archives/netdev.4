@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350838;
-	b=DAgNAB3OFr+6O6ho0jJKuSrTrY+h/cN+vGeFe8iLLAAwREk2BgANI/oMa96RLLjkQdow
-	 H9UmpjIcOGmcCKxhAC3g+SO8tDqWcrtWIqyeFAdWVi35x3DneIbkpzMek885HhG8lXhmf
-	 JPC4DmwfULqJtBd9pfqs7UxO5XhoBJ862gI00/8HIERn1zqDIENrsquVmR9Ww8hqUZhGq
-	 5RB1By3qusmIWWZpNLpJfX776A/sLmhkUXH/ku/CnDGYyb/ePb9wKB3ZIyBQgKuVpb6HW
-	 FhX+IRI60+7qY1UlvHZjC7MpPwAa7XW/j/mcJs/eMGhsEIqEJPbYvmWaPIs7mvamJCg==
+	t=1796350856;
+	b=NFY87hjqObG0cFdH8CnvySJ4FhfNbdcF/jRkJpPDmcS4aI3jV2otZCgi8WyECrPnbsMG
+	 a+34LgA8I/Ue19+yPk5fnCkWWlTzGeHhWaz9RA3sGBQ49C1hDpzDdOf0cbHXEKlyxm4zP
+	 bAZT6Y/qGAGZWacOaedsmlNki0Zl7hNaIV+TudXQNVeyYnLMyvhePvMKfRDdiqPuTuV2b
+	 uEe23d3TLOwrG1JBTEzPA5sqe/cAGh9d0ibL5HOAZDq3zbmw0bdlNEyxalMI+jqyD7hj/
+	 Vu2xRS8paNg8Z2NUzAEBGDtQhmJrEz/ePnTDnPz2JEYZZKIvl00jrCNSsr21LcI1Sqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350838;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TihbNCo8o9w4zVlKUSx6B6vmXT6MmlJRaBpbT3DNvD8=;
-	b=qgryWBXNBAZS2SowLA53tw+mA/vRQfC8P+l8Ap1yx1HLo1TBXWo5e2CCeibQLKep86ru
-	 EacDEJzkV2EOgh5//6M1qn2jffNQ47XXYapIsDQ7oZvHZHBowcFX6Vb//56chEdJluIjh
-	 EWD+4WXxBX2/AIP5PtRs9l2A3oX6YieeKcWUxo1tgOeZoiHNR3/cmsBSaVfmxpcGKVhps
-	 BnyfuXQ5j+7185gmMpRJg+tIKqJLTvA1jeKrdp6ZMQWCWGW+vMaR/7JQtB7yibPCywd8A
-	 TglNCqSsMpU2STm0WWn+/xatAkxeNYboLQBiPCjEjk21hvClqe8yHzpvTdVQVH7h0Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
+	b=VTsldK4UXNoaUAVbIyWo43J2PP9ZCaLE13YRC3snMAcQUZ9qhieW7FIM1G7xGbfzC1wm
+	 aZ423Uj6Y/yeZTuGPDfLrqbSfo/bSmJffHZJNbntW4Zi09pnycmXr0D5QLtNqXmoNXSmr
+	 zHjcqHohnNA9RaakgKV2eFZBBukN4cFkQNEg8fnfu+hi7vGMq8ntBFmd0GULgfBmBKM9j
+	 FFLoR7aVIOpzhrDe7vXOQS3hD37qLvzBSm02YGbRPf1/QMs0tLsyZqAbFBN8SVYcKdq7a
+	 z1tHiM6rkzv9hoMC+cCdLElqmrH6j/jbLarPuJVhdvKoiDNuFsC/gvsH4TvnOE8EXXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMnBMbev;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDA4606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDA4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F178606A335
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F178606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b5f67966adso4082747b3.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:20:37 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMnBMbev
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ccca948203aso296585a12.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:20:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796350855; x=1796955655; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
+        b=GMnBMbevdKi4P8vrwScLz0hvjmcUSR1kE1UCHgSQYxdIMmraHnXNID3lcx+o3rz/RI
+         dJghQvceTMTY8ea58idGuQnEJZbL61yMQmQceAKGa82RjyyPhFhXglHK5xk3o8fMPmL1
+         Fz8WJHbQPMryJ52JpLMimBAzLNpXsnkUw7AoLbMgE7yBX3fIguC7YqCnVCC4JGKom8Y0
+         rK/dktTYFV9n/6tQ4paDHTJWyDrJ+yUZKcl9/SLKceBn/Jaq1Edwk+CTkgtsPx8TjiV0
+         YMxHfTFWPNahbYxrRslAdJN12GYlpYE18Xx3ajyWb6PuQlt1w1ursnZSA0SOtNRZtj1j
+         H1ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350837; x=1796955637;
-        h=content-transfer-encoding:content-type:mime-version:references
+        d=1e100.net; s=20260707; t=1796350855; x=1796955655;
+        h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TihbNCo8o9w4zVlKUSx6B6vmXT6MmlJRaBpbT3DNvD8=;
-        b=nQXuP55US6P8wX4HT5WGWXcuOqhcz6A+4G+kP2nOUGPaa1Wq8th9SrJUVSEuhRGW0R
-         BpqDIHHfCoGGm6fYa/nNNtSSI/FNoezhuMcqLulnrY1+WOEUUYiWGm5b47MJeXEaI7e5
-         1tJKHZvQwZxS8VFagJ1JCj+sqJDpZnGzZICG3AmAnVso1oj7kyj1/KR9A/LNJ1HBK+Lk
-         4ljZUxPH3aB9ZEDV3Vpt7neQzu3rmM+b5zGRU67HLsgDDP0E///IadSKjDYz97iZKLtr
-         3ELqGdib4P7Fojm6YSL8RRMI5ND71D/8JLotCnI+sbikRNjpCVakfc3vTZibeJ3dx6Au
-         r7LA==
-X-Forwarded-Encrypted: i=1; AL+hErGBeyGGafVmx6726fWL9IwAf6mmGyu8JlRkPgFSqYTxBaIvkaZ/rvpHuLRndaLCNOskcWqSXVY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ef/8TF3s3cH8yaiC9VKRJb6hZU6cLXh/90Cw6oT0ZzZ7SsqxV
-	m/fSL97uGSxNRTi6yO93933dqhQ3aqGr211bt3ANc/ibQfqNAoXAUum3
-X-Gm-Gg: AZFdTZf8QrJSkHO7QlQfAI+4+qNfGBWTgFqVQ8Z1JqUtr1AQQfBAORttfTmOemXnJI2
-	4TU5UcGK2zCsR3Ry0pJqQrWvBCwV+cJ8p+ztVik3bNuPfD/ftMyGBZdop88k6RExAuDVVEjscSM
-	Bg6nrNA35wj5QCvTh7aVGkbfOetpWD2WDSm7Zl4BlpPfGRNKrbZgMJWL0bOIKP04pbMYVYJhRHP
-	09EtegOISy4mOR/giZqvgd1HOyssLya6FCLfrr/mpWDDXXbj+4ciPRYtnV/nJtWoQ3ISt3ON+Nc
-	6m0+fPwJWg/a1NnPmeEPvJWQ1Gbe36TAJwhW8JngZpUWj2Lb7XEdCCHRGLHNuyncpLkePX/o/R/
-	eOkvuDaWPzgwALMbnzbp9FJGczc4yDiL+nes3zBHgE47HYJzNypM5e/plHrbchPOZeUMx9aPC3D
-	S4I/+vMHX1forVyxVt9PSXkTleaULS1ZUAhMVHZYOedJszKdWTdLcTnhGXJGM4E4NQxBalaBefE
-	FjaepeuWrj/3jQILSzUV1/tPgYtm5gqLh2yqJBabweb5eVKiv3/ty816p2Cv1eJgWEd3EyEIJBs
-	qmRR/C4bmQAiAuvQYATiHu9JSC0HHNL74UdjR60TgHj6BgpFzpY0e+mGyXJR8A2aULBi+EOcGC8
-	qCx/BaGf2WEZHXJuLEYqf9QKSIz2J51k=
-X-Received: by 2002:a05:690c:4d46:b0:8ac:6e11:3dde with SMTP id 00721157ae682-8b660dd8662mr4837907b3.60.1796350836748;
-        Thu, 03 Dec 2026 18:20:36 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d93133sm3840947b3.28.2026.12.03.18.20.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 18:20:35 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: florian.fainelli@broadcom.com,
-	jonas.gorski@gmail.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	f.fainelli@gmail.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v3] net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
-Date: Thu,  3 Dec 2026 21:20:33 -0500
-Message-ID: <20261204022033.92258-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <179630004040.3146.11125368359194350098@kernel.org>
-References: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev> <179630004040.3146.11125368359194350098@kernel.org>
+        bh=ny75eUgLp4niMiD+s/c/habOYMMwppQ8MqpRitLiKrM=;
+        b=B94WMu8jCwKVTw3cKryADDj6v900k9btiGs5vleSYYlcS06RJxAkqGkg+nWlMnxFqn
+         z7RByctFkeA9lI8tff89xzrz0F+J1LkP5PDxZoCqEhkujU9aaj3dogdUVmdyKmwdEHrF
+         AUcKpcUaN4DEjtM33ed3wbTPEL0BbwikvhOcBpG/M03QpAA/0EdIH2rEd6xR+E4Fy7FU
+         nOQ+jy2/NhwEE3c2pcv88g/tE9O//+qTG/2H7C4fQooJP0p3Beud79qzpI2F1y2CWBMf
+         dGaPPe136QfO1rIKrMKfEkiRfheBAeh1sxpVUhLfZxlTSeWqp7NtRAUXYg4EUMuC/XGC
+         94Qw==
+X-Forwarded-Encrypted: i=1; AL+hErGmQHT3w9ZOcmgTrGbcxPwxR2QsXqwnWVJZiMpGGZjj52ewJWC3QTXO04vI3zDmbzlS2nZ4CYc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Z4g+1iH74OgzLkUVjHL5rV0wivK+HUj7M68aLbBotRG+nwlsF
+	UUUxvKIBj148vFCZ+ZSg5T9LGtY4g5l86ipQg4KViYecDnXRCS6A7GZ6
+X-Gm-Gg: AZFdTZfgQvHJ9PBXEh0KdkCz+XaDS4iwzO7BH/WQyk5by7PMsN6sf6MPN5A0f9ZDxGb
+	AXisFZdXI+joFVX3LcFwCUhOEzGAbxOFR1vKvQ1vps5odk1hsxyKqR2PEWK/QQPm4+Dy/x41rjN
+	BQ+bA6i75lv9vnb3ixdvDCLh8v00TCIuZFwRMtd1Vut0OazMuzQen5GXAcJywyICtd2peWIf8dc
+	p+ZQk5EDLYZCXfH91HcD6b4GfgrkjYjp3htsvmJV4F7LlJ3d7ShW8Rxl5Ciqr4teDrK9e22AlIV
+	BjAcXPX4o+OAcvWkRETQCLaVqZ5eG1LEk9kzsd0vJ0b3r9c1UIFOE1fcyPDu0YCxiHN+Q5F7qkW
+	K8F7+B49sv9UGyW0WIBwfTTtS9hMEndsPbgBYu4e0c+pZFoZenncEzg1CjO25oH/XFtA8oT9wVp
+	ASVNTaY3FGVZilY+q9wRzjjS0DjK9/p7t6sK5S3CZcHTVIQ2ofbDXtIoOAIaCONxFzuVH5nAiDL
+	dxzHPZF0WFik5CsSrEkXqtzaSap4zbKwSXfOwzKMnbCoI9ENYky3fPtxzYFE43Sk/0tmjwjsc22
+	xMAxq7FlsKZQl9t481MjFOpDTj6qXQPYuqRKRY1EkGpPb/eS7bhTHwuhp1UmCYOMrhhhaub/k08
+	RtIAR9msYZBFXBbU=
+X-Received: by 2002:a05:6a21:9182:b0:3e2:8e5b:2a8a with SMTP id adf61e73a8af0-41561939c27mr642229637.31.1796350855299;
+        Thu, 03 Dec 2026 18:20:55 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2001:df6:11c0:e720::1])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237dd9c1sm375442a12.22.2026.12.03.18.20.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:20:54 -0800 (PST)
+From: Qican Ma <goonsomeway@gmail.com>
+To: mjambigi@linux.ibm.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net v3] net/smc: serialize clcsock release against CDC
+ receive path
+Date: Fri, 04 Dec 2026 10:20:46 +0800
+Message-ID: <179635084661.26810.15769092303917006209@gmail.com>
+In-Reply-To: <1bd7af43-7043-4263-9d2f-15c6d6318c9e@linux.ibm.com>
+References: <179610581608.84222.8603821461741221796@gmail.com>
+ <1bd7af43-7043-4263-9d2f-15c6d6318c9e@linux.ibm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,40 +105,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 07:14AM, netdev-bot+sashiko@kernel.org wrote:
-> This check covers every 531x5 part (BCM53101, 53115, 53125, 53128,
-> 53134) whenever port 5 is the CPU port, tags are on and port 8 is not in
-> DT. Does "unused in DT" reliably mean that port 8 is physically
-> unconnected and can transmit with a forced link?
+Hi Mahanta,
 
-Not reliably. Port 8's interface comes from the IMP_MODE straps, which
-select RGMII, MII, RvMII or GMII. In RGMII, GMII and RvMII the switch
-drives its own transmit clock, so port 8 sends with nothing attached.
-In MII mode the clock comes from the other side, so with nothing there
-the mirror would get nothing. I only tested a BCM53125 strapped to
-RGMII.
+Thanks for the detailed review.
 
-A MAC that is wired to port 8 but left out of the DT would get the
-mirrored copies. With Rx disabled on port 8 (below), it can't send
-anything into the switch.
+You are right on both counts. I verified that 46c28dbd4c23 introduced
+the clcsock->sk->sk_shutdown write into the tasklet-context receive
+path, while b38d732477e4 predates both halves of the race.
 
-Florian, Jonas: the public BCM53125 datasheet documents the IMP_MODE
-straps but no register that reports them, and b53 only defines
-B53_STRAP_VALUE (page 01h, 0x70) for the 53115. Is there one on the
-531x5 parts? If so, v4 can skip the mirror when port 8 is strapped to
-MII. If not, would you rather v4 enable it only on the BCM53125, which
-is what I tested?
+I have sent v4 with both issues addressed:
 
-> Would it be enough for the egress mirror to keep PORT_CTRL_RX_DISABLE
-> set here along with PORT_CTRL_DIS_STATE?
+1. The Fixes: tag now points at 46c28dbd4c23.
 
-Yes. The mirror only needs port 8 to transmit, so v4 will keep Rx
-disabled on it.
+2. The patch now closes the class rather than only the CDC site:
+   smc_tx_is_corked() guards on conn->freed (and a NULL clcsock check)
+   before dereferencing. Since both the writer in smc_conn_free() and
+   this reader run under lock_sock(), the access is race-free; a dying
+   connection is reported as corked so that no further RDMA writes are
+   triggered while teardown is in progress.
 
-pw-bot: cr
+I will also review your clcsock lifetime series; as you say it is
+net-next hardening and complementary to this targeted stable fix.
 
 Thanks,
-Joseph
+Qican Ma
