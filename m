@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380969;
-	b=rnKctj6ZfvFjHmfEe49rxzZG/Wm9e5eoxh4NjH6idJ5n4ji27C9HRpaEbuR2scAJdEpI
-	 S3lvpFTlRzjLliful519BTPNZjR9oF3qPPeWy9KNMyaOtHif/rgJe5eCk84h1cAwOZCaW
-	 Pcprvp1Umxs7StSg7GdioFXb4ozWFk2TFqJAHMWHNYkbS1DY7IlQhplHXY1cKj7vIhakk
-	 afpPyHzEeW1MyC6hTdrKPlS6cj953VQNg8cu0A6uEPbdKKpW6DiG79ICduK0O2qqkrBYi
-	 lShkIJ1jYW7shdtNPZlGGKo6LJFFhBeuqm+iVNMrzWo0kRawqyLNRAvLNQ3azz+FaiQ==
+	t=1796381088;
+	b=z9YCetlMAoDEUXMrmuwCTSyxlpJ95a0x6DA5elqeKAy3PNW/HXHZK2+QVRDk8AaZsHPn
+	 +bmHZAdLZYSKkvwccbXkmKutY/QnTdvaElRZ2blcd/mLCf51xsuf5b44386vV/9JTEepT
+	 EYTWsejDdCDrWvBn/AC2z+Ut2BiIQITo/ockR6NbPHnJ5nJMAULHjRWNxu0LMW8gE3eg3
+	 /kiTBOF3P6zyrVtlVixDfypkfQ6TjkJJzyyhJcO7Pkc6W2Oec9OgrPOVHRlD2O17pBHzK
+	 eUGaIOX/YuBqBkF3mIpBNYg51WN6ueK2EjO2pL+IIHXJbbA+BZo002Q84kwwUfet6PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380969;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FzUpg2FpsMzB5YoE3IerFlLh0tePF5JW9pKaijWG3AI=;
-	b=oWN4aTnnYa2WwpBzN2L0nmJODcb+8ZWHc3jgQov65zptS95PM7Qdb+4Ep70rwmGfs169
-	 mOYUGwtlYm4OW29sszMlW14fbbVLh9D1AeCArQvPVjkk1l4NC5MLVtw6Pza9lnyZc5Il6
-	 cyFXZCWzP+wxnb3TcCWH0iwsuAnCDYT9NI5uKOdZ4fqSmMkjgZaNXB/NqGQyVTR1I313M
-	 TazuRPeAPjEUg4vpCZkTrWE/PldNblBpCC0Sin5dNh5njVgVjtmos04Lh8MpU0v8Wo41y
-	 20UP/IR/NkRet8+f1eXvqdO6qdgXRVKMZimTG4gMIl2L6CfiFiNASJ6a253a9goCztg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381088;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AiKrdt36dOKxKzi16v3J3Zj1GoHYxYCg/bLIKgNzo/I=;
+	b=POM5WRJhpxS+fPCY7WVzhDR1KAxg0VKg4Zr7TXdcSYilHy2TMm55iA2AjxJwW4slD3KF
+	 4uP2vg+25ho/VuYn4MR4rmtK1pghh3QAM0EU9bb0YdFZT+MfbBy9A2YcT6mhDIHkRRtA/
+	 GuVNY84QfkvRFIPw60lqYbit5DRoVWvp0afzUPM2LphSl0Sx5NNlbhvTdmEqjeQyS//Rp
+	 oG3qLpRvDr5ZSC8C9uGgNyY741u6QgDibOmJMY/dBCjAhOgF62QYgGIR4QIIDaxn1I4tm
+	 Dsec3SWTnSyojYhaHp6L8gMLclaX8v4ZjlvXW556pQDg8LgLiLJR1xD1yJiT+oKJTjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrYbSxCl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LjVCvNBF;
+	arc=none smtp.remote-ip=95.215.58.250
+Received: from mta1.migadu.com (out-250.mta1.migadu.com [95.215.58.250])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62474606A32D;
-	Fri,  4 Dec 2026 10:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6967A606A337
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6967A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrYbSxCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76BA1F000C2;
-	Fri,  4 Dec 2026 10:42:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380969;
-	bh=FzUpg2FpsMzB5YoE3IerFlLh0tePF5JW9pKaijWG3AI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jrYbSxClD3Pwn+1F3dMZ0/vrcIR/wMK88QPoYccTNa8uEySZmcTR0TMsbfmVgLgxF
-	 XMLJySfUd+Uv+ohSer3NT85cNavpPCtSVT6FZ33yE3fVmaDZo1Ee11+ir6uK6T2DCH
-	 xnvQpHWxXAnxwnUQjW0gZFFtmXXAL3qA+deevwefkGAhqSafziaME8iHSJ0gm1LBty
-	 UIrFqXNLHo7kVJypYyiZJuM+zEsfxO2EORTYEzlt00l4Kio/o/1hjpiQNIRqR8Jgnk
-	 HvK8sW/Ce2tCdRV5GM+EJpjJGK4465+lI9LUu8j2bkORnp8pLGJsMwLkDP/91XwMDt
-	 m+l4DY8GdFZAw==
-Subject:
- Re: [PATCH] netfilter: flowtable: update skb csum after pppoe header push
-From: netdev-bot+sashiko@kernel.org
-To: lvjunyu@cmss.chinamobile.com
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
- coreteam@netfilter.org, kuba@kernel.org
-Date: Fri, 04 Dec 2026 10:42:48 +0000
-Message-ID: <179638096829.3146.10679863756672292574@kernel.org>
-In-Reply-To: <20261203094901.164422-1-lvjunyu@cmss.chinamobile.com>
-References: <20261203094901.164422-1-lvjunyu@cmss.chinamobile.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LjVCvNBF
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XmibhsJ5eRIur4Fe7XkSxlzESxNypPrZxcciZrywkrc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796381084; v=1; x=1796985884;
+ b=LjVCvNBF6NWJivWbOUxfdjAn/fNaCUPymvdRogxoK50cfNQX0X3g6mV0szQV6Nb/Onxzwvy4
+ V6UlEhuk74QDtH49i/ZFzpxFjdvCfnaO+uM4INPUoYsO6q822saqHDaa0bBs/frsY5RAEEkzhYR
+ QtTAkZVolAJYcbaoQJmAjWiA=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ce6cd0ba159a5f60;
+	Fri, 04 Dec 2026 10:44:44 +0000
+X-Mizu-Trace-ID: ce6cd0ba159a5f60
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netdev@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: [PATCH net v2] tcp: rstreason: introduce SK_RST_REASON_TCP_LISTEN_OVERFLOW
+Date: Fri,  4 Dec 2026 18:44:35 +0800
+Message-ID: <20261204104437.47753-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,101 +70,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+In tcp_check_req(), the RST sent when the child socket can not be
+created (e.g. the accept queue is full) and the RST sent for a SYN in
+window both use SK_RST_REASON_INVALID_SYN, so the tcp_send_reset
+tracepoint can not tell them apart.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Add SK_RST_REASON_TCP_LISTEN_OVERFLOW for the former. It is only sent
+when net.ipv4.tcp_abort_on_overflow is set.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+v1 -> v2 : resend after net tree is merged.
+v1: https://lore.kernel.org/netdev/axFM0APnT45iKmR9@google.com/
+---
+ include/net/rstreason.h  | 7 +++++++
+ net/ipv4/tcp_minisocks.c | 4 +++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-- [High] The fix does not deliver what its commit message promises.
-
---
-
-netfilter: flowtable: update skb csum after pppoe header push
-
-This patch adds a skb_postpush_rcsum() call to nf_flow_pppoe_push(). The
-goal is for skb->csum on CHECKSUM_COMPLETE skbs to cover the newly pushed
-8 byte PPPoE session header. It follows what the vlan push path already
-does.
-
-> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-> index 19cafae748abe..a0b541b811b40 100644
-> --- a/net/netfilter/nf_flow_table_ip.c
-> +++ b/net/netfilter/nf_flow_table_ip.c
-> @@ -585,6 +585,8 @@ static int nf_flow_pppoe_push(struct sk_buff *skb, u16 id,
->  	ph->proto	= proto;
->  	skb->protocol	= htons(ETH_P_PPP_SES);
->  
-> +	skb_postpush_rcsum(skb, skb->data, PPPOE_SES_HLEN);
-> +
-
-[Severity: High]
-Does this actually leave skb->csum covering everything from skb->data
-onwards by the time the skb reaches later consumers?
-
-nf_flow_queue_xmit() calls nf_flow_encap_push() and then
-__nf_flow_queue_xmit(). That pushes the Ethernet header right after the
-PPPoE header, with no rcsum update:
-
-net/netfilter/nf_flow_table_ip.c:__nf_flow_queue_xmit() {
-    ...
-	skb->dev = dev;
-	dev_hard_header(skb, dev, ntohs(skb->protocol),
-			xmit->dest, xmit->source, skb->len);
-	dev_queue_xmit(skb);
-}
-
-eth_header() does a plain skb_push(skb, ETH_HLEN). After it runs,
-skb->data points at the Ethernet header. skb->csum still covers only
-PPPoE plus L3 onward. The checksum is still stale, just off by 14 bytes
-instead of 22.
-
-The consumers that keep CHECKSUM_COMPLETE across L2 expect skb->csum to
-cover the MAC header. For example, with a veth egress device,
-__dev_forward_skb2() in net/core/dev.c does:
-
-	reason = eth_type_trans_careful(skb, dev);
-	...
-	skb_postpull_rcsum(skb, eth_hdr(skb), ETH_HLEN);
-
-This subtracts Ethernet bytes that were never added. The tc mirred
-egress to ingress redirect in tcf_mirred_to_dev() does the same thing
-with skb_pull_rcsum(skb_to_send, mac_len). Will these still compute a
-wrong checksum after this patch?
-
-There is also an earlier problem on IPv6 flows. nf_flow_offload_ipv6_forward()
-changes L3 bytes without updating skb->csum:
-
-	ip6h->hop_limit--;
-
-So for IPv6, skb->csum is already stale before nf_flow_pppoe_push() runs,
-and folding in the pushed header cannot make it correct again.
-
-The core forwarding paths handle this by downgrading CHECKSUM_COMPLETE
-with skb_forward_csum(). That is done in ip_forward(), in ip6_forward()
-before the hop_limit decrement, and in the bridge forward path.
-nf_flow_table_ip.c never calls skb_forward_csum() and never sets
-ip_summed.
-
-Flowtable hooks are only registered at NF_NETDEV_INGRESS, so
-NIC-provided CHECKSUM_COMPLETE skbs from ordinary forwarded traffic reach
-this path. nf_flow_vlan_push(), cited in the commit message as the
-precedent, has the same limitation.
-
-Would calling skb_forward_csum() in the flowtable forward paths, as the
-core stack does, be a better fix? That would make the per-header rcsum
-calls unnecessary. The other option is to also fold the L2 header pushed
-by dev_hard_header() and every L3 change, such as the IPv6 hop_limit
-decrement, into skb->csum.
-
->  	return 0;
->  }
-
+diff --git a/include/net/rstreason.h b/include/net/rstreason.h
+index 979ac87b5d994..39537af1d0524 100644
+--- a/include/net/rstreason.h
++++ b/include/net/rstreason.h
+@@ -23,6 +23,7 @@
+ 	FN(TCP_STATE)			\
+ 	FN(TCP_KEEPALIVE_TIMEOUT)	\
+ 	FN(TCP_DISCONNECT_WITH_DATA)	\
++	FN(TCP_LISTEN_OVERFLOW)		\
+ 	FN(MPTCP_RST_EUNSPEC)		\
+ 	FN(MPTCP_RST_EMPTCP)		\
+ 	FN(MPTCP_RST_ERESOURCE)		\
+@@ -123,6 +124,12 @@ enum sk_rst_reason {
+ 	 * disconnecting, so we have to send an RST.
+ 	 */
+ 	SK_RST_REASON_TCP_DISCONNECT_WITH_DATA,
++	/**
++	 * @SK_RST_REASON_TCP_LISTEN_OVERFLOW: child socket could not be
++	 * created, e.g. accept queue is full. Only sent when
++	 * net.ipv4.tcp_abort_on_overflow is set.
++	 */
++	SK_RST_REASON_TCP_LISTEN_OVERFLOW,
+ 
+ 	/* Copy from include/uapi/linux/mptcp.h.
+ 	 * These reset fields will not be changed since they adhere to
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index 934012cdac276..f15068b615f9a 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -689,6 +689,7 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 			   bool fastopen, bool *req_stolen,
+ 			   enum skb_drop_reason *drop_reason)
+ {
++	enum sk_rst_reason rst_reason = SK_RST_REASON_INVALID_SYN;
+ 	struct tcp_options_received tmp_opt;
+ 	struct sock *child;
+ 	const struct tcphdr *th = tcp_hdr(skb);
+@@ -960,6 +961,7 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		inet_rsk(req)->acked = 1;
+ 		return NULL;
+ 	}
++	rst_reason = SK_RST_REASON_TCP_LISTEN_OVERFLOW;
+ 
+ embryonic_reset:
+ 	if (!fastopen) {
+@@ -975,7 +977,7 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		 * avoid becoming vulnerable to outside attack aiming at
+ 		 * resetting legit local connections.
+ 		 */
+-		req->rsk_ops->send_reset(sk, skb, SK_RST_REASON_INVALID_SYN);
++		req->rsk_ops->send_reset(sk, skb, rst_reason);
+ 	} else if (fastopen) { /* received a valid RST pkt */
+ 		reqsk_fastopen_remove(sk, req, true);
+ 		tcp_reset(sk, skb);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203094901.164422-1-lvjunyu%40cmss.chinamobile.com
+2.43.0
+
