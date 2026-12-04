@@ -1,108 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385745;
-	b=cLaLWwgoCIL+8NRLzQj2ad3DNwAVwCDrHpebUtgNHn1MFJqtpWYaqfxhljSjN9Opxemn
-	 QBcrAGMWCOZEoTko87QIqHWTKW9qy8P9ElYpKuq+ZuGAri4e2eEHqcyiYQDrJSiAi7Q0f
-	 plPRBqJbSFc9kgrFGhLojjLxVtXweC+OTqdzoOssoBMiyB/PRRsIvtwbLWNFFYW6VWcwN
-	 H0w/yGljwhMo9CLI57JtoqxdtHRpV7kznQxl4H6nbGo+nbwgvZGt/xosqMVGLPM8oKWHD
-	 r/1FMVRReKo9Yo1zrIHHwtoPzpBqW9wTO7r7jnPBD6qRuEOelKJxScbjPxUDbdLCGxA==
+	t=1796385771;
+	b=m/Q4nrqOmNs5Ql5FrsnPoexlypKj29J91jg17xMrPS74/4Ndl36pR+9vHPwt+d26sgM+
+	 jmtlMXQOBAVLm4wBeolK9RQyJABIVi1+JVsFctZQexk/p2GZuxlKdkQcjUDG0PjnmgSHM
+	 CDMhgkq7yMq7Jh2zM+YWnUabAh3k6X7hXX8Xi3HpweiKxmWA56YAQDH1R0JJs2y42C6FN
+	 0TQoBRcyOQLVojJ8q06aU/wv8DXhM1XAEyEl7/k7SEnNs+dStI1o0BZPfLa9UcspImlfL
+	 nMi0L7cFruPlLmtK20D81u4VyKmxDprFSBHUtsM8e+kwYghE5RQy1B4Kp/F+f1EdF1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385745;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7e6GQU0M4kyfQvMfrgM/opa7c/b/efm89J9uUP9NYIs=;
-	b=OnaHnJA58GrLI90fPs1J92OMYS/Ql2sQwi3BqZqyJxhKYa2qRhdkYsh3vbzLrnAjWJsI
-	 BFjIw9KTARJFOU0kPcelTDjXYp4P+39GjZTgUQUkKJc66n8qawNsQDkFnfY/p57XhO3qC
-	 JiwtjlkSEATx6MClfBNiqxM1En7cKBCsKUQwhKC93OxX+ILe7IvRzu1bqomYeFspj0OOB
-	 /SWkOREI32ivZTq34nbmiesZ7M/imoSk1yRkEsNpb6WFP1+NK7s49AuEHcORenZXPz0De
-	 uSaQyaV/R0+ZirfqNPm3Bph+wo3KIjhmJ/86apSHiGWotww5PadmNFWnAbMt4UeLw/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385771;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:CC:X-Mailer;
+	bh=A6A8yLkek8t7gcyKx2xN4BS+AHIIQ05EDryDy/qWgSc=;
+	b=JrUEo906eNHitKKH31Xao2MgpRQXqas3Wv3XdJoQ9yjN+zFaBxCD1xoz0YcL14WnrH6N
+	 DwW+LOOMgCYZlJlFK8HNwwIj4tr+9QZtbrIJUspRi3kCWvRlNOnBYnAhZegEYXU/aB+yW
+	 CRE+kD13khvXUhk4P9PzHliF5QfVLILc1+jurdQzKyJy29ObNGS/xdgs6EMY9WNh5dpML
+	 GZeKERkGcFyleanXz6iOc7cGPGzF7xWREb/c71n5gxJ46YYuN4NQWcSNBI1WfoRXgdArc
+	 +1jgP0NGyuaC9Ov5eH5eb4YlfDbjgrz6Zo0B+DV9rC/IZ8Ai7lSrvPrWwYuU+of5Xgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PIoE6EC4;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OYMVReko;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=PbshbLWu;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478B2606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478B2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2DC606A330;
+	Fri,  4 Dec 2026 12:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2DC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PIoE6EC4;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OYMVReko
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796385744;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7e6GQU0M4kyfQvMfrgM/opa7c/b/efm89J9uUP9NYIs=;
-	b=PIoE6EC4SlM4lmwoLojt4vI8oAxRR81dGXphn3q9CG86x/Y6OUgKvxV4W6b0QKutestock
-	iWCkXwRDanrdjA6bvqF75sCcDYLfJJ7hkVgkReHpphaW7r86poeGF8bVyTgjO4NwOw1eg6
-	6vMfdk0jZHvgHIxBt14UVoyhWOxUJNQ=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-516-bocNWOwjNf2BWhc0ctCuBQ-1; Fri, 4 Dec 2026 12:02:21 +0000
-X-MC-Unique: bocNWOwjNf2BWhc0ctCuBQ-1
-X-Mimecast-MFC-AGG-ID: bocNWOwjNf2BWhc0ctCuBQ_1796385741
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ab855a8c21so793264f8f.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 04:02:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796385740; x=1796990540; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7e6GQU0M4kyfQvMfrgM/opa7c/b/efm89J9uUP9NYIs=;
-        b=OYMVRekoY/eRwgMI4aSS0DHhgP2BU7OIU+wLFv03HgvTgwxCBslM+QU09JVzOvcZVj
-         p6VqJlwhTZtplJV1V/Z7sVwuQgygnx6ijhsZ8iQAfaSOwMbxb1aE1k8YxxvwXmix7/EC
-         rxZEd8jGhaiSmnUbEwy8zWWpb/w0avTPumBb//oOeSz+Cc9kYLBuHzrqt8mderuwqfEX
-         ehDitUxEanOJQqDyAUReQqQL+LXl+4c/2pj6LnEAH+GUToYVG0S4LjeN29o1WbJTtfCK
-         /n/T8q0ajXHKjMg2GBCjNLbLwsuON+qHjYSYZ/9XTM5BAi+g/+0EfQfXK1QBtycIueV2
-         9fQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385740; x=1796990540;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7e6GQU0M4kyfQvMfrgM/opa7c/b/efm89J9uUP9NYIs=;
-        b=YCIrmzAZwfqDg0RlqYX3P++u/QdbrafFkv+I5h6/zcOnaxfWI3a2ws0Z4f/e8xtlhy
-         tg1UHLOkCMw2PcqiuPtAmsyHwjKhPi35UnCwed+8yAHf+aHAVYnR1DM76Knm+buOdMCm
-         KtO4cuZxuvo/4lOeq9ZDc/nVJkb29/zHaIwgXH3EU33UsGHsY0R2RCAHXdGrRvSvsstO
-         rZHOLxj/XFCpHzIEvGSCeD2BIU8lppTJDkZ/p08g0++Mp7NTI/pKMxw7MOa4L3m4pJJ6
-         9D9U5VTpB1ajwLS1OcD+/36L3Ily0NkTGVlPRCwCNjZHaDJ6gfygt1LSr85ZXVXnNaoK
-         A9dA==
-X-Forwarded-Encrypted: i=1; AL+hErEJJVuCzUL4M/+kepwQ5BatQy1FIMsqqnv5EKXcI5EsDjoQ03pkFp7YAg96AvhiRp1YOXt99to=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z5SqHix7xbGj0RFEqqkom6PhTp09b1YyxDlQvJR0OFK7wbzAE
-	YOJC1Zb50bGLU7sWfms3wrdkXJYxvcGfcTDty7+x4StO9OOs0ipgErR/Xfl150MMjwA7dMgstyW
-	aD5Fvo90d/YFTgouvVtdJ4CWXmQOGxXAiFExGSzowi4G4FJ/Qtwamstq4Zg==
-X-Gm-Gg: AZFdTZcH4OqBSqk+udki9AuXEhmKbiWF0QCR/1htvrlqDACR23J/D53nxPRLTT3Gofv
-	nd3X66FiSR1MR86j6zoL0dgF6ubMzeCmlwVuG66W5mDka1CwKga+enjAWm9U3eO/yuESmj+5ZKf
-	bMP+TeXJ0fmciY4jrITE6KcdRnAL/47/DXfBH+BkmC9oP0gnU9f2KH/yfxbw/jvIr6p+kwKk7Rs
-	OvwzCYu7+IvXN5vt+IX2XR5gkLF5doxDmKO5F7QTbztkQpbfcAbVHSbh54NChnM8EevG3f1usHo
-	+RHXTEZRYJ9iqW3uicW3eKpUxKddEHFQ+jN2gKIk61GrdB5GzHb0PX+NYcc1yvomuUAgDnx1RNt
-	oZ0gr7nAea+0P30KJqjN9+unp1phiQLf+8Pwzvb6zKexejx8UDQdFOYNQVrdSeS3dLLotmzSY3m
-	2b3cel1v5sBqyqgQuKnOg5c5npfekbqDzIi4y22duoxco=
-X-Received: by 2002:a5d:6f18:0:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4d1ec63441amr3236684f8f.49.1796385740322;
-        Fri, 04 Dec 2026 04:02:20 -0800 (PST)
-X-Received: by 2002:a5d:6f18:0:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4d1ec63441amr3236615f8f.49.1796385739638;
-        Fri, 04 Dec 2026 04:02:19 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174452809sm5094446f8f.53.2026.12.04.04.02.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 04:02:19 -0800 (PST)
-Message-ID: <9307bd6a-5444-478b-8382-bf53964237c7@redhat.com>
-Date: Fri, 4 Dec 2026 13:02:17 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=PbshbLWu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796385770; x=1827921770;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=g1vRl5W8s1MIwVSCSVbc52kik8CfAi/0iZCu/oiqLso=;
+  b=PbshbLWu9iExETpMTvfQwIVGfwbYEEgwPJ1waiyzLqVxHOqAUIeGH+gG
+   F1cXw4WJIJY0WN17m960lnDy+el2H0uu3nljfi+1tp2/EUmBRMWjeD/OS
+   NRWEwAElEpL1idZiMP1zGTlSdEmmGO/Q2QONAzl8kU0yVstv4zSGtEqkf
+   z4C0phNPM6AXbumL+CMaszvkQl/8WkGYFe3eOoDXFRFOmsyOWFqE/wHt0
+   NU/B8G2YSchpIzxCHAAcleVvSRrQtMkairvMd0pmAQDae0ljtrBOWd/0T
+   j70WEXrkqL3SVZ3SvfVpEXxHrXqq1jkP+Y6aXPvNFmG+pjCOaV5XunnnL
+   g==;
+X-CSE-ConnectionGUID: UIn4kFeZS7WuEXbFjzpHxw==
+X-CSE-MsgGUID: S1lVn0SoTu23S7EOgLTM9g==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
+   d="scan'208";a="66468619"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:02:49 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 4 Dec 2026 05:02:49 -0700
+Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Fri, 4 Dec 2026 05:02:46 -0700
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: [PATCH v2 0/5] mfd: ocelot: Support the LAN9645x switch family
+Date: Fri, 4 Dec 2026 13:02:35 +0100
+Message-ID: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,39 +76,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] fsl/fman: Drop device references when
- dpaa_eth_add_device() fails
-To: Yige Jiang <yigejiang86@gmail.com>, Madalin Bucur
- <madalin.bucur@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>
-Cc: Sean Anderson <sean.anderson@linux.dev>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <rc-b1-20261110-vc-177-85d2478ac4b9@gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <rc-b1-20261110-vc-177-85d2478ac4b9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANurEmsC/4WNyw6CMBAAf4X07Bq2lpcn/8NwqO0imwBtWiQYw
+ r9biXePM4eZTUQKTFFcs00EWjiymxLIUyZMr6cnAdvEQuayRMQaxs6CMzS4GbS1MOipKVWxQnx
+ 578IMjTYqV/KhVVWIVPGBOl6Pw71N3HOcXXgfwwW/9teWl7/tBSGHoqxsjdgRWrqNbIIzPfuzc
+ aNo933/AGiZ4q7SAAAA
+To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>
+CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: b4 0.15-dev
 
-On 11/26/26 10:37, Yige Jiang wrote:
-> When dpaa_eth_add_device() fails at the end of mac_probe(), the error
-> is returned directly. This skips the _return_dev_arr_put and
-> _return_dev_put labels, so the references held on the FMan device and
-> on both FMan port devices are never dropped. mac_remove() would drop
-> them, but it does not run after a failed probe.
-> 
-> Jump to _return_dev_arr_put instead, as the init() failure above does.
-> The devices are created from the device tree and are not normally
-> removed, so the leaked references have no visible effect in practice.
-> The MAC state allocated by init() is still not freed on this path, as
-> in mac_remove(); that needs a separate change.
-> 
-> Fixes: 1dec67e0d9fb ("fsl/fman: Fix refcount handling of fman-related devices")
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-The same error path has more issues, please address all of them together:
+The Microchip LAN9645x is a family of ethernet switch chips without an
+internal CPU. Like the VSC7512, the chips are controlled externally over
+SPI, and the register targets of the chip are distributed as named
+regmaps to child devices. This series extends the ocelot MFD driver to
+the LAN9645x family, with the pin controller, the two MDIO controllers
+and the switch as child devices, served by the existing pinctrl-ocelot,
+mdio-mscc-miim and lan9645x DSA drivers.
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/rc-b1-20261110-vc-177-85d2478ac4b9@gmail.com
+Patch 1 defines the VSC7512 cells with the MFD_CELL_* macros.
 
-/P
+Patch 2 passes the chip through the match data and selects the VSC7512
+specific SPI interface, reset and child device setup by it.
+
+Patch 3 adds a binding for the LAN9645x family.
+
+Patch 4 adds the LAN9645x support.
+
+Patch 5 reads LAN9645x registers in a single SPI transfer on full duplex
+controllers.
+
+Dependencies:
+
+This series is based on net-next which includes [1]. The binding in
+patch 3 references the switch binding
+net/dsa/microchip,lan96455s-switch.yaml, and patch 3 adds the new
+binding to the MICROCHIP LAN9645X ETHERNET SWITCH DRIVER entry in
+MAINTAINERS, both added by that series.
+
+The series therefore does not apply to for-mfd-next yet, and
+dt_binding_check of patch 3 fails on a base without the switch binding.
+
+The DSA series is expected in v7.5-rc1. The series is posted now for
+review, and will be resent rebased on v7.5-rc1.
+
+[1] https://lore.kernel.org/r/20261111-dsa_lan9645x_switch_driver_base-v17-0-83a471c5bddb@microchip.com
+
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+---
+Changes in v2:
+- New patch 1, define the VSC7512 cells with the MFD_CELL_* macros (Lee)
+- Pass the chip as an integer through the match data, and select the
+  per chip SPI setup, reset register and cells with switch statements
+  instead of struct ocelot_spi_data, struct ocelot_cells and the padding
+  bytes function pointer (Lee)
+- Poll the soft reset with regmap_read_poll_timeout()
+- Define the LAN9645x cells with the MFD_CELL_* macros (Lee)
+- Compute the LAN9645x padding bytes from the bus clock in Hz instead of
+  kHz, so they are always rounded up
+- Drop the regmap access tables of the switch gcb and chip_top regmaps
+  and struct ocelot_regmap_access (Lee)
+- Single transfer read: separate transmit and receive buffers, memcpy()
+  for the address and the value, comments on the three transfer read
+  and the dummy buffer (Lee)
+- Link to v1: https://lore.kernel.org/r/20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com
+
+---
+Jens Emil Schulz Østergaard (5):
+      mfd: ocelot: Define the VSC7512 cells with the MFD_CELL_* macros
+      mfd: ocelot: Select the chip through match data
+      dt-bindings: mfd: Add the Microchip LAN9645x switch family
+      mfd: ocelot: Add support for the LAN9645x switch family
+      mfd: ocelot: Read LAN9645x registers in a single SPI transfer
+
+ .../bindings/mfd/microchip,lan96455s.yaml          | 132 ++++++++++++
+ MAINTAINERS                                        |   1 +
+ drivers/mfd/Kconfig                                |   2 +-
+ drivers/mfd/ocelot-core.c                          | 224 +++++++++++++++------
+ drivers/mfd/ocelot-spi.c                           | 212 ++++++++++++++++---
+ drivers/mfd/ocelot.h                               |  33 ++-
+ 6 files changed, 512 insertions(+), 92 deletions(-)
+---
+base-commit: 3b4d7f44a61b8217ed11c5df95bccfd256c52db3
+change-id: 20261118-mfd-ocelot-add-lan9645x-support-9ac4042ba475
+
+Best regards,
+-- 
+Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+
