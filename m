@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374572;
-	b=n15yCncJ+XMjRw09bRyyKN21IfxVFDDLJ7QwHrW8SWpV6RT9dJchYzQOAbBcbqSpRPzY
-	 AuTmc+oCfYFC24DCTxx4rZwfD2SoH5povyfZltM5C+KC7mO5kL+jA1IZv4MVfJ2InSdNK
-	 r+AyV0C0hYZv3F7V/lxVvDiw4Sr5yyLkSW+9+DGDAMGqN6k7fMwsY4ySUSCqAnJxpTxwk
-	 yJpZMnDMlf2Qxqi1DMku2N/mnLmhp4PKSIhUj+ebKYiw3r/EJ3kWj/udT1hY0mPr27E9O
-	 8T+j/bMicj9KahUBT1ScnNh8BaZHpZ+LM7Fp7LVcai0TF+EF8C0rf4FWijW1D2pxjLQ==
+	t=1796374573;
+	b=nSNd/vk+JBoMsfEWom+ceOxtiaIppU6CQdu++Y5GBJKebfuB6MJPcQ4syCbHVPrvBNuP
+	 bZg18WNVrvCAdVzTFW6jU76l55yAZNf6dV3waVl+fd5uXoh6m6eCfiVKaGvgRF3IOOBB/
+	 66DEooCqh4Ct39DSiB9rhVP5/SR19jg2WvXunkH25FtlZxyGc1IaSAOoAFy5cAHx2lx0u
+	 oUPm0dixwEQlZfLUdKFhi2SzO8+EQiDamFo4hsEaGdYgU53slF2DKY48hDoIq04UnAApR
+	 vBw80bQbw5qghZ1Q08uh7i0W0UD8lFVjKHDX1EjWPBQQOECBcpyZNiJ0SkDukccY8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374573;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=oSELLyqv7r/1YdbzQkA8cbjclAlpWFEPwhGOo2+ajUo=;
-	b=ty+KOrYgRIrPWUxMRuZmTu9LRVg7wcep0xVrf20BnZOsjFCDFkrXUEGvNAJrzNfm6R3M
-	 ZhVPE/PwWymLj5wXobFgR1Sc7whgX97ZC1Pw5QAKa2JbWmrGmsSkhbj6Tnt+LWA2RIA9o
-	 ANMAfvixqqZ4C6ZZma0SWrsEzLlgv19hbhDZiMBPZhw0W3/uwFmLQXu/xYvdONcMMq6Er
-	 q7us95MmFsruW3JHFfsP5gnyL9KsVNJDa/yStqqqeui51zIPLJloSNr3EfRC18GCUKNmn
-	 KSRVv6MaEEfwTLMmL20HKJAZi/gMxhcKIMT7UpZLybADpBt1g5I/tJcMH6jcStvGNKg==
+	bh=IZ++kDKjif2XplmiQMgfbAPXvVvZRu+2wsXVMqxcoms=;
+	b=Li+dSNED6MCUt4x6M5I97tQQ5wKDMGhjt1YJ0mZYxlvXkfUxmma6viKq8Yi0R2xKN1eT
+	 suh1OQttzHbgrvaIBXLfTJlW5B2QfwduDdwH89R0e6gi7wrsztF2n1KojSUgNf0SmhvDC
+	 jyVK5Ig+Nj/Ls9Cvv4seNaOr/vj1gimpULSQX+FwaPpUiKGcAxTE/NfgLlCy0GOcmI9/v
+	 BA/MbgMgUoFG2jnoiGuRvAsvG9tPFMuqK2bRI5jEtpZOcIE/EB+I6/RcpLATE/fpDMQ87
+	 3/LNZDem9cpgUo4EM11tGDqyoEIXt44F8n91ZtZqjRNpZOqvcTDMrTA6iGqHPNzKoBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PyTM7uSe;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEaDcsCK;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082C2606A698
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:56:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082C2606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BA4606A332
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1BA4606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PyTM7uSe
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f045e399acso5277665ad.2
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 00:56:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AEaDcsCK
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0a5868265so7482765ad.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 00:56:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796374571; x=1796979371; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796374572; x=1796979372; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oSELLyqv7r/1YdbzQkA8cbjclAlpWFEPwhGOo2+ajUo=;
-        b=PyTM7uSef0N3uy1PAmElshCd6ovmpiO2mShbUp5piBmE6a0vQUN7s1SffwpD5zCHx+
-         60qkuLtR7U3BUcySWq9iZLJlz8eOT3dF6FkmNpIPqU88QPH5prJVzL9BGuGUs9XHu6eL
-         6pKMYkoxDGd26qkT0VQg7VCqoyAiPsdIUt/VGxX0iD4WHLj1DAldWVzhjgeH06ZU1Dxc
-         TJ+VJVurGRUTZDm0Wnl9pd1sCorO8mZblNfVIaXlw4oE/0N1q/U7o/RPtMH2YnK6mkKL
-         8x4CeAB27r9057SebTS4o4E3+BuNiTVCnyaA0W23kSy1r2v+odWX5AKlFIpLYGB+gwyT
-         k3QQ==
+        bh=IZ++kDKjif2XplmiQMgfbAPXvVvZRu+2wsXVMqxcoms=;
+        b=AEaDcsCKwuhWlGDKnCKYqQJNyt0/ZC9r6QDCfotm5zHRP4eeQcM3NiJu9hjafFa/Tt
+         amxj98THivDAYtU+VXUVKc2zAV5J1boBD/3F15bvUY9H3xycsv4qSzErDaUj81G3rZ/5
+         p4GXzb8qPH2Ge2ncg7+xea7msPWRxBXtzWFrUfgfRTAMZB2ru8nXLrrir4qf6+EzwOSH
+         E2XaVDO17QAFt6VZHVvJXjWZC8cEAkvRf4JrxEDzLrkho2HY2NGhol7m19e6/gHYEOT2
+         aOTmgd8gQQuybWXVBxtAmmtSfzos8kbcnujFFFsvpoQfxfVyFi4DUT8Km6XWQLM2uieF
+         ebXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374571; x=1796979371;
+        d=1e100.net; s=20260707; t=1796374572; x=1796979372;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oSELLyqv7r/1YdbzQkA8cbjclAlpWFEPwhGOo2+ajUo=;
-        b=Ux8e1keGjt3yVK5dPlkDkeXLpstBl8WPvpeEn7YIgGTnM70zfqh0nPca3b1cTy/5BW
-         Oj1Wzqk6qGImQc6//gFCqKQUp2nKIfViucZFbik+zHAuRKBtgD3lLkBpaeQQIZbbAYxQ
-         7D/jgO9eLRLOeyvl34CNE8ZnZrwTe4SRTg4ozeBo9z6ga6N+Ch/PDhBP/OdVb55DojUK
-         tyGXYsGeuDxIR7hArE0z+6Y2co4S/pL3nf3nszQinszpaxLttN3maLHT558szK8FMFtX
-         9Hn2kyKvSpkGC5ZptrhNb5bCAVIQ7K7SOODONXWDq2nxWIPmmlq5jqSAuwSYGpDPg6/O
-         Tmzg==
-X-Forwarded-Encrypted: i=1; AL+hErGFqa4S3lSi2t9NFHfB6s7JHHJl26e+349kIjnLe6NlKhieaWEVm5vNuOfoId2HwS8Fe05g6+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QKgEzc+YiActZZlyTUbtkka+1nKey1GawQYBn517halVwqtOJ
-	SpYMMaIK6fWymRhOxJzl04eEBcJh06EIHZAJ4E7ZJ91yjwMJziY9394unppEWI+DePEC/Bag/W9
-	4NiYXcw==
-X-Received: from plqw23.prod.google.com ([2002:a17:902:a717:b0:2e8:1aeb:b4c9])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:d50b:b0:2e4:b112:14d
- with SMTP id d9443c01a7336-2f1ba225b6cmr12744085ad.54.1796374571121; Fri, 04
+        bh=IZ++kDKjif2XplmiQMgfbAPXvVvZRu+2wsXVMqxcoms=;
+        b=dyKLV6+rtBPrlzwInHxZz1WMCtvHlBWHXVcS+vBhR+rFt04cbWgeRfWcPhoExuKDZu
+         TlrCj5V+Xn8vXEhzk7rTVjh/nS28xF94ipx97/Sv0TfH9EpmhVaRYKDikAQWw85uyvwW
+         aKPc6hE/gZLSMRVYoNMZ7Aj5KnYKpmQlvo4JFa83M5pXdmkK3ZpDf9WFzoXJE57MJEIU
+         j03RPFajk3J4JnfTRH5Xe4JZ3Uc0vXS6jKeoLqKUO9Zz+KR2DvHI/JIZprWvRT0okXYe
+         tM8guJYmpimcPdYDocxORgDp07Dhad1ehdhdO3gVdIGy3wYt4L++jiHVngev2r4e29Yf
+         lZwA==
+X-Forwarded-Encrypted: i=1; AL+hErEQymmVaKEmSX4nSUU1AePRcU22tt7ZnvxhuV1RFSH1FfRSs12iOpSwNJP2sTTU9DXkV8s3CKA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98hr5t4gDyb+3shrn71El3Y5djhh7VT/pXO35QS1BPGU+y6vh5
+	5P9cmBiVeD6RajSQOCc+ziTRF9Vr0lKAcQPtXcj8UzJ9h8RyroeZblPE/Rk/5W3sQPQJ3s2CXFY
+	1g7aekw==
+X-Received: from plhj7.prod.google.com ([2002:a17:903:247:b0:2f0:f191:89ae])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2a8b:b0:2f0:3c38:914f
+ with SMTP id d9443c01a7336-2f1ba1582e5mr12632865ad.45.1796374571769; Fri, 04
  Dec 2026 00:56:11 -0800 (PST)
-Date: Fri,  4 Dec 2026 17:54:35 +0900
+Date: Fri,  4 Dec 2026 17:54:36 +0900
 In-Reply-To: <20261204085551.1518105-1-kuniyu@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204085551.1518105-1-kuniyu@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204085551.1518105-6-kuniyu@google.com>
-Subject: [PATCH v1 net-next 05/10] tcp: Rename tcp_plb_check_rehash() to tcp_plb_check_rehash_ecn().
+Message-ID: <20261204085551.1518105-7-kuniyu@google.com>
+Subject: [PATCH v1 net-next 06/10] tcp: Factorise tcp_plb_rehash().
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
 	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -91,76 +91,87 @@ Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-The current PLB requires ECN signals.
+We will introduces Generic PLB.
 
-We will introduce Generic PLB, which does not use ECN.
+It will share some code with tcp_plb_check_rehash_ecn() to
+perform rehash, update plb_pause_until, and increment stats.
 
-Let's rename tcp_plb_check_rehash() to tcp_plb_check_rehash_ecn().
+Let's factorise the common part as tcp_plb_rehash().
 
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 ---
- include/net/tcp.h    | 2 +-
- net/ipv4/tcp_dctcp.c | 4 ++--
- net/ipv4/tcp_plb.c   | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ net/ipv4/tcp_plb.c | 46 +++++++++++++++++++++++++++-------------------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index bcff640c16a1..7e53293ed3c8 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -2736,7 +2736,7 @@ extern void tcp_rack_reo_timeout(struct sock *sk);
- #define TCP_PLB_SCALE 8
- 
- void tcp_plb_update_state(struct sock *sk, const int cong_ratio);
--void tcp_plb_check_rehash(struct sock *sk);
-+void tcp_plb_check_rehash_ecn(struct sock *sk);
- void tcp_plb_update_state_upon_rto(struct sock *sk);
- 
- static inline void tcp_warn_once(const struct sock *sk, bool cond, const char *str)
-diff --git a/net/ipv4/tcp_dctcp.c b/net/ipv4/tcp_dctcp.c
-index bbfff24ed5f0..37653a8765c9 100644
---- a/net/ipv4/tcp_dctcp.c
-+++ b/net/ipv4/tcp_dctcp.c
-@@ -144,7 +144,7 @@ __bpf_kfunc static void dctcp_update_alpha(struct sock *sk, u32 flags)
- 			if (delivered_ce > 0)
- 				ce_ratio = (delivered_ce << TCP_PLB_SCALE) / delivered;
- 			tcp_plb_update_state(sk, (int)ce_ratio);
--			tcp_plb_check_rehash(sk);
-+			tcp_plb_check_rehash_ecn(sk);
- 		}
- 
- 		/* alpha = (1 - g) * alpha + g * F */
-@@ -208,7 +208,7 @@ __bpf_kfunc static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
- 
- __bpf_kfunc static void dctcp_cwnd_event_tx_start(struct sock *sk)
- {
--	tcp_plb_check_rehash(sk); /* Maybe rehash when inflight is 0 */
-+	tcp_plb_check_rehash_ecn(sk); /* Maybe rehash when inflight is 0 */
- }
- 
- static size_t dctcp_get_info(struct sock *sk, u32 ext, int *attr,
 diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
-index c21fcb7945c0..0006d3b1bf55 100644
+index 0006d3b1bf55..794bddc4dc2d 100644
 --- a/net/ipv4/tcp_plb.c
 +++ b/net/ipv4/tcp_plb.c
-@@ -44,7 +44,7 @@ EXPORT_SYMBOL_GPL(tcp_plb_update_state);
- /* Check whether recent congestion has been persistent enough to warrant
-  * a load balancing decision that switches the connection to another path.
-  */
--void tcp_plb_check_rehash(struct sock *sk)
-+void tcp_plb_check_rehash_ecn(struct sock *sk)
+@@ -41,30 +41,12 @@ void tcp_plb_update_state(struct sock *sk, const int cong_ratio)
+ }
+ EXPORT_SYMBOL_GPL(tcp_plb_update_state);
+ 
+-/* Check whether recent congestion has been persistent enough to warrant
+- * a load balancing decision that switches the connection to another path.
+- */
+-void tcp_plb_check_rehash_ecn(struct sock *sk)
++static void tcp_plb_rehash(struct sock *sk)
  {
- 	bool forced_rehash = false, idle_rehash = false;
+-	bool forced_rehash = false, idle_rehash = false;
  	struct tcp_sock *tp = tcp_sk(sk);
-@@ -86,7 +86,7 @@ void tcp_plb_check_rehash(struct sock *sk)
+ 	struct net *net = sock_net(sk);
+ 	u32 max_suspend;
+ 
+-	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
+-		return;
+-
+-	forced_rehash = tp->plb_consec_cong_rounds >=
+-			READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds);
+-	/* If sender goes idle then we check whether to rehash. */
+-	idle_rehash = READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds) &&
+-		      !tcp_sk(sk)->packets_out &&
+-		      tp->plb_consec_cong_rounds >=
+-		      READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds);
+-
+-	if (!forced_rehash && !idle_rehash)
+-		return;
+-
+ 	/* Note that tcp_jiffies32 can wrap; we detect wraps by checking for
+ 	 * cases where the max suspension end is before the actual suspension
+ 	 * end. We clear pause_until to 0 to indicate there is no recent
+@@ -86,6 +68,32 @@ void tcp_plb_check_rehash_ecn(struct sock *sk)
  	WRITE_ONCE(tp->plb_rehash, tp->plb_rehash + 1);
  	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPPLBREHASH);
  }
--EXPORT_SYMBOL_GPL(tcp_plb_check_rehash);
-+EXPORT_SYMBOL_GPL(tcp_plb_check_rehash_ecn);
++
++/* Check whether recent congestion has been persistent enough to warrant
++ * a load balancing decision that switches the connection to another path.
++ */
++void tcp_plb_check_rehash_ecn(struct sock *sk)
++{
++	bool forced_rehash = false, idle_rehash = false;
++	struct tcp_sock *tp = tcp_sk(sk);
++	struct net *net = sock_net(sk);
++
++	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
++		return;
++
++	forced_rehash = tp->plb_consec_cong_rounds >=
++			READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds);
++	/* If sender goes idle then we check whether to rehash. */
++	idle_rehash = READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds) &&
++		      !tcp_sk(sk)->packets_out &&
++		      tp->plb_consec_cong_rounds >=
++		      READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds);
++
++	if (!forced_rehash && !idle_rehash)
++		return;
++
++	tcp_plb_rehash(sk);
++}
+ EXPORT_SYMBOL_GPL(tcp_plb_check_rehash_ecn);
  
  /* Upon RTO, disallow load balancing for a while, to avoid having load
-  * balancing decisions switch traffic to a black-holed path that was
 -- 
 2.56.1.915.g69d5ec7298-goog
 
