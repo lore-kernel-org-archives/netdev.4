@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409257;
-	b=KFVI/H2YW+9io3/0xpipbpWT0r/Rm+MZ4WBa4upKsQlr4vZoRIUPrXmlXH+d9T5RPnid
-	 oY6D6RqtWnpcthKKpamjzRVqBjT/GlfiYhoVl6pOHxPaq7EezOH1pbjQzsu2hiyfOXuAV
-	 bgCyM5nbjqSYJgwvfoB8Q4YWVAnKLgvsE3xxDYv5spx/YSWQBB1XhzYYGp/b803U/787L
-	 8eDsl5/M1Jab+ZIBND2CQctIcabxhExKQvDOeuBH4+xdNR9gZfaJ9fLMdEST5YWE5y+1m
-	 USwgq/p6CYv4WQ5jecdZaYkGw/BqiVQT99PxInuFRmTWflD/vsOIQT77OgHXOilhPnw==
+	t=1796409277;
+	b=V13hVRKpi63TYp2KGbQRAKqRWABs9617rLhy/mHTfBUbfisIP9rhmySQtRAl46jzmMWR
+	 ZOfI0A3bR39jDSookD7XNiXiki0vaGZXcZwRQjbGFAx+gqqpzNEtRjotFHzEtuiytFJEB
+	 yJ2yBLQnH7wl1EWByhBVGEHrUpPvUiQtwsRZ48DgU3Kw3RHsT+yQap93/y4mKJDnKzxHH
+	 uLxnb/MKyAhlDSj3n0TRMpNAWf77nwl9lb5d5WTytyPIzsHyj/QFDMtBkOpdpuQzOBiq3
+	 2fI8k9Zaeweh17yI4Nq4Zg2SiDzN3rZTErkUNY/6K9pO1VinLZ1jxpngFM4boLyaRqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
-	b=mJEFYD8SkUtaJbM2Gp4wizF9Nrdu9ldcEeg8Lr7YXNz3GX3qHzL+e9fdwfEPQ8EhytgW
-	 mLU3gE+JdC7FF79PfVmPEDZNsj/Zqd+sEsk7Y7CCDMwWrMLFk48rUaj9DGJmZNfgJZZXz
-	 v6PK8OsRf7Wigdzhk5kKfmRmB3pdjoE3k4z+16Sz7jE4moUyN9zHz/WE1KaDyBNN9rcH1
-	 /kmVMOdZ8apC5kPJyIdoc1k4oYBLDsCs5x3+aAWzCw+DSWjMx+eyocoLzgKZjyO5sz8pX
-	 M/xAplm7KT/xdHKfjRTj48hG5dtBqBdo3ac+jNuHxg9t46SNv7Sqz0/YYjEf5G6ekCQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=veXImNaRLBhQ7rQlSTuhVnuhVkl37GUInXV4uQ7x/o4=;
+	b=gi1gOYwWl79Kt8P9DFMktnk51a/SVgqYzQUjQQdG0aNPBnb0aqUutQCVODHC8qPrcGwH
+	 7jvf1yFUCqPmTmi82gLuTO7a5YnBYh5TCFeI9MpA39jR7qMRbIyGT/dmUBf5CuYG6MrAe
+	 xjQGqN3ueDa0laGvpbViHJr7Hxmw0VK9T36Md8C9o8By1hk4naPczqrcnpUUpTtKLuN61
+	 O7OrrZBJnMu5hBreYWTobz3mOmd1qJAdopVsKW8YSNg0WrNbzQHqsUOoLx8K/0B8JFsUJ
+	 lVdaLhnEdqvaEqgJAJ7hrrjyqyyo+eJFPkkwCYA+l595iTaOgymcOioi7eJ3o3HS2Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KteFHUsD;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JPu7Unpx;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33178606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33178606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0183C606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0183C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KteFHUsD
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f11330e550so8131175ad.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:34:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JPu7Unpx
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-843b6f8e2c7so1838331a34.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409256; x=1797014056; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+        d=cloudflare.com; s=google09082023; t=1796409276; x=1797014076; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
-        b=KteFHUsD92IerfgJlDToFoUTnYqgOrVBjLqO0HiZJhpRFPVLIny8PdAyJB3PV0ZTK+
-         lRCqdP0zY2bK+bbuhuTxOHIZDkCDQgEsAv1uamEl+8T2hygbg33F8hEFk90uhGOiILki
-         db26vWUlMeXw+sQKOi1lYJNG4mLTztsXvxQUTj0RJfJkaNoNdyme7zhrkIHA9I33+Arr
-         caSueVk2MW9ngix06AQWs6lsSFZg3TFkNainQkBavsLcgmbW4hLlXpp5YvwFRd/gbF/y
-         qRTbg4KuOhQkgeMG+wcFKnKtxYccT0vAkN96mNx71gv2aWwdA5TLYNtdGXhQ4XCDpAGe
-         awCA==
+        bh=veXImNaRLBhQ7rQlSTuhVnuhVkl37GUInXV4uQ7x/o4=;
+        b=JPu7UnpxmnLi/VAvPklOkridLpB6nle59/83O2E3k4JfcsQrokbCBonxHwOlEriPyx
+         lR95bwnyjQpYB1mvf4ahifllohVL9hyI1um/QEtp9a4hdbV0+XS6r5TQ6AnQaq3t33nr
+         Eo+OjTrlMXIgQHRIUduJKr1AoM5oWs1Hruqp2yUAQXZ6CsWNopAYUHB8Pxe4PEqZEUrf
+         JxJ0mhGgXhTaeZG+69KP+bBhcIkLjHhSn2LRHnYZrHCKoG6xbJoJHs/kvErZWO8YXgkU
+         goF2SbzprC/jbcYknOnsihZSa8Drxf6UmMTMAh9CgLlCqr/Ms851ZHcsppUNS12RG/D4
+         Gceg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409256; x=1797014056;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796409276; x=1797014076;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DQsYoqjx5lXi4aY8Z4tMEK888jpypY4KyZ6CgDMGFH8=;
-        b=hZ9nk/dnu4esdHF+7I0kiLPIytB5zEkA5aAMMLZD1k/SCRiURrSA2i/2nXK0Uk+94Y
-         w278+ah42zWeBQAmFDHmAiQpGPk7mue/mYF0y7GSkuGZ3ypvu0LaB5VjvJL8OnnMXjl8
-         DWxAtektP9ON0uUzbEcij1KDJkAKxj9QyN0MGu53w0XFQToXVXtT8+CFEfDSVnoz6qph
-         ucxO8yRMAmS6CyZ4F5U0yxtBvTXn9zSKu9ol4+yFtHOxaXsj+Yw5HzPCovBO7wBjbrZN
-         8n9FE+8qpzIO9oPnziHFGka/dwaS1+9QuPr/ViQmxGnM8LHS86V8CVhr5Jc49hq9p7V9
-         NZvw==
-X-Forwarded-Encrypted: i=1; AL+hErFi5T5oBWORSGWp3YWYNgeudpNnG5zALG186DEU0696Om0IQa4LLBOgE7ACYfrxlq7a31+7+KM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3mWWa71stqdXN7X3pxnwRmwsyb9QYTedVYPtddfoMBi1fINjc
-	9invzaCp1KSNaK4Yyoc0giYwtd4ah83NGp6VJalEUnlqAUMDTTYSaHed
-X-Gm-Gg: AZFdTZf+HutYgtrikzanBy3crFbSY67Pgl8ksDIxOG4XwFTyjDYSriUsjS1wYOHsH2L
-	S7+EU7FXAWZOvOSOgmlV75oKOb7wcV7G9onQqgrBSXNPjeUSS79ZFVKg7HC9bBDgz5YjJwHf+jV
-	RvjlbKd+eT4dXXEA8fFzKlYcUOYybKnkmQuIi3oIOmJJzCTHfwkGr4NLut4PwBdBtTAWYG+xjkI
-	5MQBhrML6OEusevk+vz1fQ8sgJ8cu2xKudfh4GWGHvYJ6wRTdVny2+lX8tFmp5zcOoL4BzTjIib
-	MgH7k5IysCKamn3khhq+b3U20ac9AHfz978aUxyKX5H9GPUIeBo6DfT105IalwKiP8aziQ/tYBR
-	00YHdCiXwlagRJQc+BdHeKZj+0se1mSGpUP/OzBxvGZYcwgzJRAoKl2MGoxOBBQCIT0/jB8am1H
-	FsQ63ALVz0YaFfbkc/i2LRaqnXnnxfECKDjCCdgMNozL81gij+n6asNsUVv4Mkw6tfuyZ6OoKe3
-	HeW+SidowXnPw9V8lGWGLHiTqu+PetfI1aaY6v1YJW6EEROBHzRFPTkA8wn1mK53Fg9KRMrmK3g
-	PplkCr13PYVusVSimE5yxdkKYybzX0f52KahPaED4kod7jrukX9o1nxPBIo4T5KTiFd95T+nSFp
-	h0OamM2LpWrK5uU/SrvvhwXFz5A8eh+ckc04nCldk552ayvFBcOW/jac=
-X-Received: by 2002:a17:902:da91:b0:2ed:cb6b:8b96 with SMTP id d9443c01a7336-2f1ba15a35cmr29946085ad.23.1796409255945;
-        Fri, 04 Dec 2026 10:34:15 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e830sm17070685ad.3.2026.12.04.10.34.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 10:34:15 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:34:15 +0000
-Message-Id: <DNC5XMYPEPS1.19MK9QZPQWKF5@gmail.com>
-Cc: <bpf@vger.kernel.org>, <edumazet@kernel.org>, <ncardwell@google.com>,
- <kuniyu@google.com>, <davem@davemloft.net>, <kuba@kernel.org>,
- <pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
- <martin.lau@kernel.org>, <kuifeng@meta.com>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the
- same instance
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Paul Moses" <p@1g4.org>, <netdev@vger.kernel.org>
-In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
-References: <20261204064347.1236840-1-p@1g4.org>
-Content-Transfer-Encoding: 8bit
+        bh=veXImNaRLBhQ7rQlSTuhVnuhVkl37GUInXV4uQ7x/o4=;
+        b=Ge3GEoPf29Zz/5cYQbFpI4GhPvW7atxXKGag1P6PFfgSyPYRy4p8nMu3OQ/gneibSo
+         cmvP0noIWtmgQd4Y3ZKpcfkNubdP+r7mrCjjI1MAU7Z93/kcwL4SiO6QNhj+IT0dm3Ad
+         hpGUpGTfodCy6nsjxvJfww5eje4htqWkf0O+wTthO6lk9LIJmPQRiYIDEMU4Y7kX6c/y
+         bcdAMW5WW+xXMf9R0QAs4omXQQpWoFynkYo3a45YhY7liikjtjvxR/D/uuMHUEyig3NI
+         6AIHkAnygMOIsuyRwQrZkbYyBvtRxZ0bCRHlFyAaZHZl90HiKG8VaNTjmYRuX1LxwLaz
+         ttTg==
+X-Forwarded-Encrypted: i=1; AL+hErGwufzXbrnW6KLcyfVVlA57j4s/6pc8SJcNWMYvoyX/3OtOZA9zaOkZHp0h4cMC4/VMTZKmAnA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IJMERi8P4f+gL/1J6XWjAYNPU8wTVGPk4FsBRoguR07GNrQ9i
+	ZOzPXrDV+bBQsaCjAngtfU8Gi8nMEnoAwNKweYmLfhoSyF2HcRKFEMBlRKmRrpVSArk=
+X-Gm-Gg: AZFdTZcmPPVOy7igpQYu5FmpcDiMPCnkbfoJIQecv4O+W3qWqZucy2cmL9wEsdfz1Xr
+	QaAXVIWAP8haDQK1+RRUXzFY5PodJagQH+PF9siYbttt+gFxpcU+BtJmqgnZ7oSi5jnX0Xu8gzt
+	VTkjhkzEITE51H8V86Ri/f+vkAMxNO9kRMr0GEJ+rL+vvCEaAQkqT8JbZDP2XCLu2BGANbk8sJ0
+	dt89k9mWgEoHj1ieJFzc54KJW/RfRstAcVntTVMVHJW8ejzYIB3yFf4uyNhy3NfnGGayCggz9AU
+	QekOY1xuCjYZM4slB49UvkXzJAGTYuKdhMFTHVDrLmNiRj4b+n0Ssd+gd5HrVe1SKpIkq74Ll31
+	pak7YDZ30EsXptx8TPUBE/iJ3o0RDo61AMbsyIcMF2PqTBRmrgrdMM9uE3enGoD92Hx2820WJFK
+	hJ9f4J573w+0YdSqGaYR79m6KrV7Mh5hUOzVyFF2ATCKAAmnFsdbg4GDEAiw3xrALStkYoacBKe
+	kPY5C8L01cdhi2e2J4FKws4DwmW4tTQRbggtsViJhHCzy/XrAiDYt3ExzmuNXv99W9+UBq/Yybv
+	iRJgXECXQAA=
+X-Received: by 2002:a05:6820:1504:b0:71b:77ba:bdfa with SMTP id 006d021491bc7-71bf20aa492mr2334235eaf.76.1796409275962;
+        Fri, 04 Dec 2026 10:34:35 -0800 (PST)
+Received: from CMGLRV3 ([2a09:bac6:947f:1cd2::2df:108])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e39ef2b990sm1971111fac.0.2026.12.04.10.34.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:34:34 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:34:31 -0600
+From: Frederick Lawler <fred@cloudflare.com>
+To: Jesper Dangaard Brouer <hawk@kernel.org>
+Cc: Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
+	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Alexander Lobakin <aleksander.lobakin@intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Michal Kubiak <michal.kubiak@intel.com>, Jacob Keller <jacob.e.keller@intel.com>, 
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	kernel-team@cloudflare.com, stable@vger.kernel.org
+Subject: Re: [PATCH net] ice: Fix page fault on XDP_PASS skb allocation
+ failure
+Message-ID: <axMEDJ11lwWwpzxL@CMGLRV3>
+References: <20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com>
+ <axLapClCVubkBxg4@boxer>
+ <0decb7ce-f359-4d77-9baa-0d9c8f5f6154@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,11 +107,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0decb7ce-f359-4d77-9baa-0d9c8f5f6154@kernel.org>
 
-On Thu, Dec 03, 2026 at 10:44 PM Paul Moses <p@1g4.org> wrote:
-> +	if (ca == old_ca)
-> +		return 0;
+On Fri, Dec 04, 2026 at 04:37:44PM +0100, Jesper Dangaard Brouer wrote:
+> 
+> 
+> On 12/4/26 16:22, Maciej Fijalkowski wrote:
+> > On Wed, Dec 02, 2026 at 05:01:46PM -0600, Frederick Lawler wrote:
+> > > In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
+> > > NULL when it cannot allocate an skb head. ICE currently clears
+> > > xdp->data before checking for that failure, then passes the buffer to
+> > > libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
+> > > find and recycle the page-pool buffer, so the NULL pointer can cause
+> > > a page fault instead.
+> > > 
+> > > Leave xdp->data intact on the failure path so the helper can recycle
+> > > the buffer; it clears the pointer afterward. On success, clear the
+> > > pointer only after the skb has taken ownership of the buffer.
+> > > 
+> > > Observed on a real machine. Patch not yet tested on a real machine.
+> > 
+> > Hi Frederick,
+> > what stopped you from testing?
+> > 
+> 
+> This have been backported to CF kernels and is currently rolling to
+> production.  I guess at the time of writing this was true.
 
-thanks. lgtm.
+Indeed. I submitted the patch to ML & internal at the same time given
+the triviality of it. I have it on both 7.3 & 6.18 builds and am working
+on roll-out.
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+Best,
+Fred
+
