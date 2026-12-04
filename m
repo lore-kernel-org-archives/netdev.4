@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382275;
-	b=HZn9Sb2Upk6nGaMUZYmNA3Ilxo+HIPHHcRLyhHLM+LsInudrrTqvaXmtku6a329fpFGF
-	 jJoc3T1XC3I8CS7ze6RDV+TeR9TwM/sdFQrQyLnUv6lMWpZeOTElmwtQSx087l/f+Qmpz
-	 PgQRXsixeCQcEM8OStgWbInshaLgrojrCMrUhxeEpSTmjcGobuE0BFw5pDBHmjWDOLnUu
-	 w1pdApGKmJQaKPuhrEcS7QvcslMzUvJwdrWr4Adckyt1oJDWQsiZRowc6PTcQdFavYbeJ
-	 4WFZQFufg09gAjr9pIh+AEJJZp0fFJ9FO8j5X0s17cigLqEbyuskg8Ll7TLUnn7+5VA==
+	t=1796382276;
+	b=2nl4LErHZdMSnO57OyG6kzYsRloNaXEJSQLfqHOhWRQM94Hp90JbP2QHgbwxQmgUFEMR
+	 g13G2Af1LQpNvkEO9AmulxTpjDcihXH9cCje4PRLY68uHEeW66uwdPm+fD7cY9Ze2MiF8
+	 D7ldqcA4pQu/t1+SG4N9d4oy1K08nCpIOoPjnBuLYL7jquto9NQB8+azZtlvt9UQCs+oT
+	 g0TNxq5+xmQefvNfqEXWxRLJJTV8xjWgqlkuucoWA16Y3QtFRxQhe1dcAEs4c4Cgfy+IV
+	 ri4NM59oMbCJ+KxFbPUztvukUyV1s9DFLoVvZJkumnZUlwy8hMfVTIkpeSHOWNggz8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382276;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WoCGAX0HaAWsuWksQ9blNy6RGug/fREPmVFITg9/67k=;
-	b=iIgFnNPif/61sc1OiEEwJlb0baCnkTKCTXsl6yDD5AN+DSm+kLKvT9Pa7F8rIh0l1bhT
-	 SSZoZeZ4fW2JfIfYSrpYW6qSE5/q8FN9VFhNAGgt7x1X8Ps0Dhbvetkizip1SpDW7oDuj
-	 vL4isnM6T+etc0HFW7LVx47ay1ULwF1efMr97g5enhSbb6eAWppIRjffmcmMnXIHZSOrk
-	 eKzTAVdOBhe7uGPTJ8GgBCQ+eLoFm4dXWIObKEe7+eTHAGQRr5CawJGujI+3O0LMsUsY5
-	 X0j3KBhC9g3QE2m/pHPchIKwyuDoJlr4NRDPVrSpjVEACLOBsEoHSxpLnwMXnQF8n2g==
+	bh=U/nWJmPzxIEspPQysjBWFiml1iJyZJfoORcz8p9qDCM=;
+	b=wdZVEl7ezXS3UysxoqaioxOsEGUHwEC9ipUxgQyxZhjjB0BDEvVWjRFoklxcgGEfhs46
+	 g53JMX7OIx4iZ5948OO86v5aDIktCIGLtTACu6oyCZVkWVY/Cf8ujKD+Sr7r1yfwFsOYt
+	 zp+64XC8BLy6jcsZgGV93JymAA2Br9WJX4C4E0XN7xOqdWeXoZWWIn0XaJyhv3PVPrCJN
+	 BJpVtXB9jL6hx2P9oMoHBXWiHyRAuufsEyTny6xGSMAHgVZ3zdSIbNn+pdr1WsIKOCt90
+	 8l0fktk1WcUCtunIIQBc+tWpfYFa6NyXTvSujrOo79X5sMeG58NGWdnZCfkPP4wKSRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oh8B5HME;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oMysxQ/h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268CC606A336
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 11:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC6D606A337;
+	Fri,  4 Dec 2026 11:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oh8B5HME
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FFAE1F000C2;
-	Fri,  4 Dec 2026 11:04:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMysxQ/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2F01F00931;
+	Fri,  4 Dec 2026 11:04:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382275;
-	bh=WoCGAX0HaAWsuWksQ9blNy6RGug/fREPmVFITg9/67k=;
+	s=k20260515; t=1796382276;
+	bh=U/nWJmPzxIEspPQysjBWFiml1iJyZJfoORcz8p9qDCM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oh8B5HMEfiJdBa8v0ZR3CP9xHg4JsZTPs+MlsA3/Am0IBHYT3n/9B9hdnVWr0VNAG
-	 ElCT9vdMfTYV5oZwVmdHyRhHlHrOWlkV6ngAZCBLbHo37CfkNBSjz1Z6oNCzEOXJ1o
-	 ffyc/T1GGviISd+7j98Wh0qJWtdJTsHIXg4rMDH6qB1afJ2qiVQ+yCtKdCtTRyvHEi
-	 TuoJffdbsXNwl2IHTwabm+lPQB7Vp7vCmKguFjzDCzSug0AQsf8CcTFNO/tWurRKmS
-	 A6yhl1WKBbvrxGwrXV2KfapKKKpp4l6FyVAx1QmrVtiu069TXmLUEMiYAYjPvYWqVp
-	 Tt+uEYd3wwlew==
-Subject: Re: [PATCH net] net: mpls: clear inner_protocol when mpls_forward()
- pops the last label
+	b=oMysxQ/hlnNlC5gIujBXBFFIjY1Oo62X9J+XBd0U4tk6XCrKBpj2H+oQFdXcUqSW1
+	 SlCnxpRlfncSQnaU5a4oE0lt+SUc1bSXIMKcYmI1sdzOncCrbmsK9DJJR4LvumPS52
+	 F8jxeWVKmmDZg3VRhc+J/MlsvVhrV3ozsSc7SkB2SOsAlqe/zDZvx18k6SqH16kMlg
+	 38jbQEuFZcGbHLAwmp5tjbYpaARiSOnMK7ViFb56rOyKqtdK8Qibd/sgjMv+/eK/rB
+	 CV9zP8nVPIq92B26ugj/SbACML10BrkKJwfq2ICexAOpA8RFwGvAN8ozbkOH3lQ5cf
+	 23Jx0vaR7s0Ig==
+Subject:
+ Re: [PATCH net] af_packet: avoid divide by zero in packet_pick_tx_queue()
 From: netdev-bot+sashiko@kernel.org
-To: kyuwoncho18@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, dsahern@kernel.org,
- littleddfu@gmail.com, aconole@redhat.com, echaudro@redhat.com,
- i.maximets@ovn.org, jbenc@redhat.com, jiapenglin@tencent.com,
- netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 11:04:33 +0000
-Message-ID: <179638227378.3146.17732161383387547386@kernel.org>
-In-Reply-To: <179607412883.627473.3063198838105400446@gmail.com>
-References: <179607412883.627473.3063198838105400446@gmail.com>
+To: hdthky0@gmail.com
+Cc: willemdebruijn.kernel@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Fri, 04 Dec 2026 11:04:35 +0000
+Message-ID: <179638227552.3146.4201211237560745618@kernel.org>
+In-Reply-To: <20261203100227.2266138-1-hdthky0@gmail.com>
+References: <20261203100227.2266138-1-hdthky0@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 2 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,112 +75,195 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch fixes only one source of the stale state, not the
-  place where it is trusted, so the prepare_frag() overflow described in…
+- [High] The fix is incomplete.
+- [High] The snapshot cannot close the race, because the functions called
+  next read dev->real_num_tx_queues again.
+- [Medium] The new snapshot `unsigned int real_num_tx_queues =
+  dev->real_num_tx_queues;` (af_packet.c:316) is a plain, unannotated…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a high-
+  severity sibling of the race being fixed, and the patch leaves it…
 
 --
 
-net: mpls: clear inner_protocol when mpls_forward() pops the last label
+af_packet: avoid divide by zero in packet_pick_tx_queue()
 
-This patch clears skb->inner_protocol in mpls_egress() once the last MPLS
-label has been popped by mpls_forward() and the packet is IPv4 or IPv6
-again. skb_mpls_pop() already does the same. The goal is to stop a later
-OVS push_mpls from reusing a stale inner_network_header, which leads to a
-huge memcpy() in prepare_frag().
+This commit avoids a divide by zero in packet_pick_tx_queue(). It happens
+when a PACKET_QDISC_BYPASS sender races with device unregistration, because
+remove_queue_kobjects() zeroes dev->real_num_tx_queues. When the count is
+zero, the rx queue record is skipped and __dev_direct_xmit() is expected to
+drop the packet.
 
-> diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-> index ad4ad6f2001ab..e2e5da8d757b8 100644
-> --- a/net/mpls/af_mpls.c
-> +++ b/net/mpls/af_mpls.c
-> @@ -361,6 +361,9 @@ static bool mpls_egress(struct net *net, struct mpls_route *rt,
->  		break;
->  	}
+> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+> index e0ebd0627509f..d676a24bd192e 100644
+> --- a/net/packet/af_packet.c
+> +++ b/net/packet/af_packet.c
+> @@ -313,13 +313,15 @@ static u16 packet_pick_tx_queue(struct sk_buff *skb)
+>  {
+>  	struct net_device *dev = skb->dev;
+>  	const struct net_device_ops *ops = dev->netdev_ops;
+> +	unsigned int real_num_tx_queues = dev->real_num_tx_queues;
+
+[Severity: Medium]
+Should this be READ_ONCE(dev->real_num_tx_queues)?
+
+This is a lockless read. remove_queue_kobjects() writes the field at the
+same time, under netdev_lock_ops(), which this path never takes:
+
+net/core/net-sysfs.c:remove_queue_kobjects() {
+    ...
+	netdev_lock_ops(dev);
+	dev->real_num_rx_queues = 0;
+	dev->real_num_tx_queues = 0;
+	netdev_unlock_ops(dev);
+    ...
+}
+
+The fix needs the zero check and the modulo below to see the same value.
+With a plain load, the compiler may drop the local copy and reload
+dev->real_num_tx_queues for the divisor. KCSAN may also report this as a
+data race.
+
+Nearby TX selection code already annotates similar reads, for example
+READ_ONCE(dev->num_tc) in skb_tx_hash(). A WRITE_ONCE() on the writer side
+would pair with it.
+
+>  	int cpu = raw_smp_processor_id();
+>  	u16 queue_index;
 >  
-> +	if (success)
-> +		skb->inner_protocol = 0;
-> +
+>  #ifdef CONFIG_XPS
+>  	skb->sender_cpu = cpu + 1;
+>  #endif
+> -	skb_record_rx_queue(skb, cpu % dev->real_num_tx_queues);
+> +	if (real_num_tx_queues)
+> +		skb_record_rx_queue(skb, cpu % real_num_tx_queues);
 
 [Severity: High]
-This closes the mpls_forward() source. Can the prepare_frag() overflow
-still be reached from other paths that leave a stale inner_protocol and
-inner_network_header behind?
+Can the count still be zeroed after this snapshot is taken?
 
-skb_mpls_push() trusts the recorded state. It does not check that the
-packet is MPLS or that the recorded offset is still valid:
+packet_pick_tx_queue() runs in preemptible context, without a lock or an
+RCU read section. The functions it calls next read
+dev->real_num_tx_queues again. Take a device without ndo_select_queue,
+such as the veth device in the reported reproducer:
 
-net/core/skbuff.c:skb_mpls_push() {
+packet_xmit()
+  packet_pick_tx_queue()
+    real_num_tx_queues = dev->real_num_tx_queues;   /* non-zero */
+    skb_record_rx_queue(skb, ...);
+                                    remove_queue_kobjects()
+                                      dev->real_num_tx_queues = 0;
+    netdev_pick_tx()
+      skb_tx_hash()
+
+net/core/dev.c:skb_tx_hash() {
+	u16 qcount = dev->real_num_tx_queues;
     ...
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_protocol(skb, skb->protocol);
+	if (skb_rx_queue_recorded(skb)) {
+		DEBUG_NET_WARN_ON_ONCE(qcount == 0);
+		hash = skb_get_rx_queue(skb);
+		if (hash >= qoffset)
+			hash -= qoffset;
+		while (unlikely(hash >= qcount))
+			hash -= qcount;
+    ...
+}
+
+With an rx queue recorded and qcount == 0, does this loop ever end?
+
+The subtraction loops in bond_select_queue(), team_select_queue(),
+net_failover and cxgb_select_queue() have the same problem if the count
+is zeroed after the record. The sender then never reaches dev_put() in
+packet_snd() or tpacket_snd(), so unregister_netdevice() still waits
+forever.
+
+This window existed before the patch too. The snapshot narrows it and
+turns the divide error into an endless loop. To close it, would a zero
+count need to be handled where the value is re-read, or queue selection be
+serialized against teardown?
+
+>  	if (ops->ndo_select_queue) {
+>  		queue_index = ops->ndo_select_queue(dev, skb, NULL);
+>  		queue_index = netdev_cap_txqueue(dev, queue_index);
+
+[Severity: High]
+Is this fix complete for devices that implement ndo_select_queue()?
+
+When real_num_tx_queues is zero, the rx queue record is now skipped.
+However, the skb still goes to ops->ndo_select_queue(), and several
+in-tree implementations divide by or loop on the same count. For example:
+
+drivers/net/bonding/bond_main.c:bond_select_queue() {
+	u16 txq = skb_rx_queue_recorded(skb) ? skb_get_rx_queue(skb) : 0;
+    ...
+	if (unlikely(txq >= dev->real_num_tx_queues)) {
+		do {
+			txq -= dev->real_num_tx_queues;
+		} while (txq >= dev->real_num_tx_queues);
 	}
     ...
 }
 
-ovs_fragment() then installs that offset, and its only check is a signed
-upper bound:
+With no rx queue recorded, txq is 0. The test is then 0 >= 0, so the loop
+subtracts 0 forever. team_select_queue() has the same loop.
 
-net/openvswitch/actions.c:ovs_fragment() {
+cxgb_select_queue() either spins in a similar while loop or does:
+
+	return netdev_pick_tx(dev, skb, NULL) % dev->real_num_tx_queues;
+
+xenvif_select_queue() checks only vif->num_queues before doing:
+
+		return netdev_pick_tx(dev, skb, NULL) %
+		       dev->real_num_tx_queues;
+
+Doesn't that give the same divide error?
+
+Neither safeguard helps here. netdev_cap_txqueue() only clamps the value
+that comes back. The netif_running() check in __dev_direct_xmit() runs
+after queue selection. So the sender never reaches dev_put() in
+packet_snd() or tpacket_snd(), and unregister_netdevice() still hangs in
+netdev_wait_allrefs_any().
+
+The commit message says:
+
+    Skip the queue record when the count is zero. netdev_pick_tx() then
+    falls back to queue 0 and __dev_direct_xmit() drops the packet because
+    the device is no longer running.
+
+That only holds for devices without ndo_select_queue(). Would it be better
+to stop before any queue selection when the count is zero? For example,
+this function could return early, or packet_xmit() could drop the packet.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Does
+the default path, without PACKET_QDISC_BYPASS, have the same problem?
+
+packet_xmit()
+  dev_queue_xmit()
+    __dev_queue_xmit()      /* rcu_read_lock_bh() */
+      netdev_core_pick_tx()
+
+net/core/dev.c:netdev_core_pick_tx() {
     ...
-	if (eth_p_mpls(skb->protocol)) {
-		orig_network_offset = skb_network_offset(skb);
-		skb->network_header = skb->inner_network_header;
-	}
+	if (dev->real_num_tx_queues != 1) {
+		const struct net_device_ops *ops = dev->netdev_ops;
 
-	if (skb_network_offset(skb) > MAX_L2_LEN) {
+		if (ops->ndo_select_queue)
+			queue_index = ops->ndo_select_queue(dev, skb, sb_dev);
     ...
 }
 
-A negative offset passes that check and becomes the memcpy() length in
-prepare_frag():
+A count of 0 passes the != 1 test. Suppose the same stalled copy race
+happens in packet_snd() on a bond or team device that has already gone
+through remove_queue_kobjects(). The sender then reaches
+bond_select_queue() or team_select_queue() with txq == 0 and loops
+forever.
 
-	unsigned int hlen = skb_network_offset(skb);
-	...
-	memcpy(&data->l2_data, skb->data, hlen);
+On this path the loop runs with BH disabled, inside an RCU-bh read
+section. Besides leaking the device reference and hanging the unregister,
+would it also stall RCU grace periods?
 
-IP tunnels such as ipip seem to leave the same stale state without any
-MPLS forwarding. Take two nested ipip tunnels and a packet that is neither
-GSO nor CHECKSUM_PARTIAL (for example ICMP fragments):
-
-ipip_tunnel_xmit()
-  iptunnel_handle_offloads()
-    skb_reset_inner_headers()     <- encapsulation was 0
-    skb->encapsulation = 0;       <- not GSO, not CHECKSUM_PARTIAL
-  skb_set_inner_ipproto()         <- shares a union with inner_protocol
-
-The second ipip xmit also sees encapsulation == 0. It resets
-inner_network_header to the middle IP header.
-
-On receive, ipip_tunnel_rcv() runs twice, through
-__iptunnel_pull_header() and ip_tunnel_rcv(). skb_scrub_packet(),
-iptunnel_pull_offloads() and ip_tunnel_rcv() never clear inner_protocol
-or inner_network_header. The recorded inner header now points at the
-stripped middle header, 20 bytes before the real IP header.
-
-Suppose the packet is then forwarded out a veth into an OVS port.
-__dev_forward_skb2() does not clear these fields. OVS ct() reassembles
-the fragments, and skb_morph() copies the fields over.
-
-A push_mpls action then calls skb_mpls_push() with encapsulation == 0 and
-a non-zero inner_protocol, so the stale offset is kept. On output,
-skb_network_offset() in ovs_fragment() would be -6, and prepare_frag()
-would copy 0xFFFFFFFA bytes.
-
-This path comes from reading the code and has not been reproduced. Every
-step needs only CAP_NET_ADMIN in a user namespace, the same setup the
-commit message describes.
-
-This would be the third point fix for the same sink. The first was
-78a86d75a70e for skb_mpls_pop(), and the second is Lin Jiapeng's patch for
-the OVS PUSH_MPLS/POP_MPLS path.
-
-Would a check at the point of use be more robust? For example,
-skb_mpls_push() could reuse the recorded inner header only when
-eth_p_mpls(skb->protocol) is already true. ovs_fragment() could also
-reject skb_network_offset(skb) < 0.
-
->  	return success;
->  }
+The commit message and the fix only cover the bypass path.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179607412883.627473.3063198838105400446%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203100227.2266138-1-hdthky0%40gmail.com
