@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419618;
-	b=rrYd+NDrLeGndX/zFPCvTdKXQEt2rEy2vEAVV6dUHly9qm0YL3NzYeqrqvMZD72opvTL
-	 Iq2FZvgmvl4s+VXgPgSetvUsdrWw7ocI6M09UgrUvbj9mNLw9ijY31cFvDtBmHp8OB4HT
-	 8ZKLSU6h5oXafO5ChPdFKjGmi500x+VsrbTXkVFglc71+WcDNYnQf0FMdGtWkNmaDw3Mt
-	 WSSE/1kZYCdnZeauLco1E3zCk076hmByEudsQBJJXkVaMpGsK5Cl45r1j3AKJM0K+dZqM
-	 Gd0FKH6N2bXdqs7KYi/trf7BTZeq288HTyzHvIObM3qHhKvWLN25oU46zeDzsiB0o5A==
+	t=1796420184;
+	b=u3Cyn+vFLm9NbbC6iYpG3hfbO1WrrVDULJDx0etwSeBv5J3CJvR1Y32sh3ZhHWuJac+N
+	 pj9X1kQ2HrSj3nit8Japa6ABDHKwa6hKq70se9gi3hRguRHL+z/eh9DXGYTMcjPq4Jz+S
+	 Me4Y2krM/tFKQJFnZ0e8XpvqI57ntTqvQ9a4zoEx2KCtB2nzgHtBjOmyveYD0UAhx4fpu
+	 qGJeXjLJcVCjfQJrWoPbb1TsbSrfm0fmY0K2Nh5g+TT38mN5c078kdcGoCKaSo7jwePSk
+	 l0kximrsbRoYgjMvXOgizuolIVDl8zMrfUkyyboZOubpeGUQIgTTxwVxjfhldJC/CGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419618;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/XaL/mFmdHtQ/j5DF931Q+Lceqd89i9cTvB5wQOCVKU=;
-	b=WUePsKUyZEUZlbvo6Ab8SrWi4qp1toByhEM378vSBenGe0ijtx7wuYVha/bePKNJxms+
-	 +kYntMYOlLmbw50v7PBpwDn86Z3pbaXVLE3nicdBquLkg0jEihcc0DxDGJFVUjtp2889I
-	 buRCykfoQUKGyIzkd0t76YA8dtNQWEdMKZR07wKw8I6bogbjGgFkGWmo4k2yByqMdDv4v
-	 dz8LOVWLQHeYAydOw65B21KTU1zUs8UKPkZVsb60QkZDbxkNgynbtKkW0Uf6nYvommXOA
-	 jG+OOjCGuAj4u2MerMTkSR6+zOhjAfyUSoIjMoRDyTQcrfGJFPAqsb4ua0qqB+dctFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420184;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tHFfTN6/Az+JWlFncnrIxGUFPmydCd18EDewIR2WRm8=;
+	b=uM7dwdkZxAoWZpyjn7NHuNKzAURkVkt99tgWEgsfISweC1i6DazvTXc9b9CEWXwI+4ZG
+	 ho9IwdAbGDaPQY0a9krdk1x9v6hA3OjQxJHsV8WVleI3y9VGj1RKtltGP86kQyLQ76k0H
+	 I0ydTNKNF/6b1Oizu7cf/sbDFle9P1LYyM/TQ8FgyemeXusJ8f5V3cp736zjQNaRTlCR8
+	 0OaBYoK7AiXhmBv4JTig3k73tWvPwYH6jmizm16/AlUMwHZ6F/43VPBtlhqtfiqTrW49m
+	 VKvmzbipASb/zcXmfWn3pBddmDttLPcD9XfXTsIqnDO+qbnDUhcBvQDJkInOUGIrSow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MlpmJ8P6;
-	arc=none smtp.remote-ip=79.135.106.27
-Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odXNWc6M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB2AC606A32D;
-	Fri,  4 Dec 2026 21:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB2AC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C42E606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=MlpmJ8P6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796419614; x=1796678814;
-	bh=/XaL/mFmdHtQ/j5DF931Q+Lceqd89i9cTvB5wQOCVKU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=MlpmJ8P6LiN0uTVVnOy+Ha5t0swUgwykl++WIU0UGYyr6ttoJC+UmnxEW0XHOSItz
-	 YbNiT+Q3/++pjJjhs4lgFYzwcZDH4Wvg36hEJmYwGXTTtiZKlv8WJ5nupG0DHz8Juq
-	 HYFRP13yHOBx2DOuB8/buJuOwYlcK6ULp68crHccsn0WYZzq/EArJVWoK9y1tmteLF
-	 Oth1hRCwnroGCBXxv04xaqvPOgPjMUSn/AUt9CxUpMX5OniTfSbp7LkMU9zJC4HPrk
-	 kfRK9Vc+sX0KgIEs/ytSl4dEbRDreKAjL9EKzyaWiRUu41mHLtAt1rFp8El8JX/pg2
-	 DPSWlUKFHgRvA==
-Date: Fri, 04 Dec 2026 21:26:50 +0000
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-From: Paul Moses <p@1g4.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, jiayuan.chen@linux.dev
-Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the TCP_CONGESTION name check
-Message-ID: <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org>
-In-Reply-To: <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
-References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: aa3cc7090c56aae00a069975502765f8962fae1b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odXNWc6M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FA3B1F00A06;
+	Fri,  4 Dec 2026 21:36:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796420183;
+	bh=tHFfTN6/Az+JWlFncnrIxGUFPmydCd18EDewIR2WRm8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=odXNWc6M/eqDQc+wCS2ea51QAsjvWSiJa/iGghUTHU3d9+XjJruB3m+dTQaYLkqcj
+	 RsDoPjbWT19p2rr0qz3ssj05l/ZkF4iL4/fkyyFEWk0t+weTpgMfnc0OlMXgtDNAMH
+	 vzQ8Kl+/EQo8HDVppukZUhyTMFDZ/pi/Qwt/fb5NXxbFzTkmb2c1jjbSpOz1G1CjLQ
+	 BPxpB/k+s8L9UB+5Te9ZO45QnTWl+QHc8fZjFSmf6bAoQkiUfQDtVBCulaYptXq+d2
+	 nHRiYjTxcMAa8JKWisYkrs1ZrxdC4shUqo52OzXAr7tb5mky1ORMLDZzcpezVWBcWK
+	 KhBnRXmaqAVuA==
+Subject: Re: [PATCH net] macsec: reject lower device type changes
+From: netdev-bot+sashiko@kernel.org
+To: kyuwon.cho@skku.edu
+Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ radu-nicolae.pirea@oss.nxp.com, netdev@vger.kernel.org
+Date: Fri, 04 Dec 2026 21:36:22 +0000
+Message-ID: <179642018292.3146.12819606039816109021@kernel.org>
+In-Reply-To: <179633073717.3973710.645966213375260560@skku.edu>
+References: <179633073717.3973710.645966213375260560@skku.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,441 +62,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-> > Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
-> > child's CA state is cleared.
->=20
-> It doesn't.
-> Without [2] the lsm prog can init a cc on the child before
-> tcp_ca_openreq_child() runs.
-> The reset drops that state without ->release().
-> cdg is the only in-tree cc with ->release(), and bpf_setsockopt()
-> refuses cdg. So there is nothing to free.
-> A bpf cc gets ->init() twice. That's all.
-> Patches 1 and 2 don't depend on [2]. The backports don't either.
->=20
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Sorry, I should have been more clear why it's needed.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-1. Listener selects ca_noswitch =E2=86=92 listener owns the only struct_ops=
- map reference.
-2. Link and map fd are closed.
-3. Child inherits icsk_ca_ops =3D ca_noswitch but takes no reference.
-4. LSM hook switches child to cubic =E2=86=92 tcp_cleanup_congestion_contro=
-l() drops the
-   listener=E2=80=99s map reference.
-5. Map is freed.
-6. Listener close touches the dangling icsk_ca_ops
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Run /init as init process
-BPF_LSM_CGROUP attach ret=3D0 errno=3D22
-listener ca_noswitch ret=3D0 errno=3D22
-CA LINK/OBJ CLOSED
-connect ret=3D0 errno=3D22
-accept ret=3D5 errno=3D22
-CHILD_CC=3Dcubic
-sleep before listener close
-listener closed=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-BUG: KASAN: slab-use-after-free in tcp_cleanup_congestion_control+0xcc/0x17=
-0
+- [Medium] The Fixes: tag and the commit message point at the wrong
+  origin and understate what the change does.
 
-Read of size 8 at addr ffff000005bcdbb0 by task lsm_mapreg/55
+--
 
-CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Not tainted 7.4.0-rc5+ #13 PREEMPT=
-=20
-DONEHardware name: linux,dummy-virt (DT)
-Call trace:
+macsec: reject lower device type changes
 
- show_stack+0x1c/0x30 (C)
- __dump_stack+0x24/0x30
- dump_stack_lvl+0x60/0x80
- print_report+0xd4/0x248
- kasan_report+0x88/0xc0
- __asan_report_load8_noabort+0x1c/0x28
- tcp_cleanup_congestion_control+0xcc/0x170
- tcp_v4_destroy_sock+0x14c/0x410
- inet_csk_destroy_sock+0x104/0x210
- __tcp_close+0x77c/0x9e0
- tcp_close+0x30/0xf8
- inet_release+0x114/0x180
- __sock_release+0x9c/0x1b8
- sock_close+0x1c/0x30
- __fput+0x140/0x3c0
- fput_close_sync+0x94/0x1c0
- __arm64_sys_close+0x7c/0xc8
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+This patch makes macsec_notify() return NOTIFY_BAD for
+NETDEV_PRE_TYPE_CHANGE on a macsec lower device, which matches what
+macvlan and ipvlan already do. It fixes a KASAN stack out-of-bounds read
+in macsec_set_mac_address(). That read happens after the lower device
+changes to a type with a longer address.
 
-Allocated by task 55:
- kasan_save_track+0x3c/0x80
- kasan_save_alloc_info+0x3c/0x48
- __kasan_kmalloc+0x98/0xb0
- __kmalloc_node_noprof+0x2e8/0x5f0
- __bpf_map_area_alloc+0x80/0x188
- bpf_map_area_alloc+0x18/0x28
- bpf_struct_ops_map_alloc+0x1b8/0x580
- map_create+0x610/0xfe8
- __sys_bpf+0x190/0x538
- __arm64_sys_bpf+0xd0/0xf0
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+> Fixes: 25a00d0cd691 ("net: macsec: revert the MAC address if mdo_upd_secy fails")
 
-Freed by task 41:
- kasan_save_track+0x3c/0x80
- kasan_save_free_info+0x50/0x68
- __kasan_slab_free+0x90/0xc0
- kfree+0x160/0x558
- kvfree+0x34/0x48
- bpf_map_area_free+0x14/0x28
- __bpf_struct_ops_map_free+0x158/0x1b0
- bpf_struct_ops_map_free+0x100/0x130
- bpf_map_free+0x170/0x3f8
- bpf_map_free_deferred+0x98/0xe0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+[Severity: Medium]
+Does this Fixes: tag point at the right commit?
 
-Last potentially related work creation:
- kasan_save_stack+0x3c/0x68
- __kasan_record_aux_stack+0xbc/0xd0
- kasan_record_aux_stack+0x10/0x18
- insert_work+0x40/0x150
- __queue_work+0x950/0xea0
- queue_work_on+0x90/0xc8
- bpf_map_free_in_work+0x100/0x120
- bpf_map_free_rcu_gp+0x18/0x28
- srcu_invoke_callbacks+0x22c/0x4d0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+The Ethernet-only rule for macsec lower devices comes from commit
+b06d072ccc4b ("macsec: restrict to ethernet devices"). That commit added
+this check to macsec_newlink():
 
-The buggy address belongs to the object at ffff000005bcd800
- which belongs to the cache kmalloc-1k of size 1024
-The buggy address is located 944 bytes inside of
- freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
+	if (real_dev->type != ARPHRD_ETHER)
+		return -EINVAL;
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x40(head|zone=3D0)
-page_type: f5(slab)
-raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
-head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
+The check only runs when the macsec device is created. Before this patch,
+nothing stopped the lower device from changing type afterwards. Bond,
+team, tun (TUNSETLINK), qmi_wwan and hdlc all send
+NETDEV_PRE_TYPE_CHANGE, and macsec_notify() did not veto it.
 
-Memory state around the buggy address:
- ffff000005bcda80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff000005bcdb00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff000005bcdb80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                     ^
- ffff000005bcdc00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff000005bcdc80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-Disabling lock debugging due to kernel taint
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-BUG: KASAN: slab-use-after-free in bpf_map_put+0x2c/0x1a0
-Write of size 8 at addr ffff000005bcd918 by task lsm_mapreg/55
+Commit 25a00d0cd691 only added the six-byte old_addr[ETH_ALEN] stack
+buffer in macsec_set_mac_address(). The KASAN read shows up there, in
+dev_uc_del(real_dev, old_addr). That is where the symptom appears, not
+where the bug came from.
 
-CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Tainted: G    B               7.4.0-=
-rc5+ #13 PREEMPT=20
-Tainted: [B]=3DBAD_PAGE
-Hardware name: linux,dummy-virt (DT)
-Call trace:
- show_stack+0x1c/0x30 (C)
- __dump_stack+0x24/0x30
- dump_stack_lvl+0x60/0x80
- print_report+0xd4/0x248
- kasan_report+0x88/0xc0
- kasan_check_range+0x174/0x1a8
- __kasan_check_write+0x1c/0x28
- bpf_map_put+0x2c/0x1a0
- bpf_struct_ops_put+0x18/0x28
- tcp_cleanup_congestion_control+0x108/0x170
- tcp_v4_destroy_sock+0x14c/0x410
- inet_csk_destroy_sock+0x104/0x210
- __tcp_close+0x77c/0x9e0
- tcp_close+0x30/0xf8
- inet_release+0x114/0x180
- __sock_release+0x9c/0x1b8
- sock_close+0x1c/0x30
- __fput+0x140/0x3c0
- fput_close_sync+0x94/0x1c0
- __arm64_sys_close+0x7c/0xc8
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+Stable trees older than v6.8 do not have 25a00d0cd691, but they still let
+the lower device change type. With only this tag, would those trees miss
+the fix?
 
-Allocated by task 55:
- kasan_save_track+0x3c/0x80
- kasan_save_alloc_info+0x3c/0x48
- __kasan_kmalloc+0x98/0xb0
- __kmalloc_node_noprof+0x2e8/0x5f0
- __bpf_map_area_alloc+0x80/0x188
- bpf_map_area_alloc+0x18/0x28
- bpf_struct_ops_map_alloc+0x1b8/0x580
- map_create+0x610/0xfe8
- __sys_bpf+0x190/0x538
- __arm64_sys_bpf+0xd0/0xf0
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+On those kernels macsec_handle_frame() can again receive non-Ethernet
+frames. That is the problem b06d072ccc4b was written to fix (a syzbot
+KMSAN report with a phonet lower device).
 
-Freed by task 41:
- kasan_save_track+0x3c/0x80
- kasan_save_free_info+0x50/0x68
- __kasan_slab_free+0x90/0xc0
- kfree+0x160/0x558
- kvfree+0x34/0x48
- bpf_map_area_free+0x14/0x28
- __bpf_struct_ops_map_free+0x158/0x1b0
- bpf_struct_ops_map_free+0x100/0x130
- bpf_map_free+0x170/0x3f8
- bpf_map_free_deferred+0x98/0xe0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+Here is one way to hit it before this patch:
 
-Last potentially related work creation:
- kasan_save_stack+0x3c/0x68
- __kasan_record_aux_stack+0xbc/0xd0
- kasan_record_aux_stack+0x10/0x18
- insert_work+0x40/0x150
- __queue_work+0x950/0xea0
- queue_work_on+0x90/0xc8
- bpf_map_free_in_work+0x100/0x120
- bpf_map_free_rcu_gp+0x18/0x28
- srcu_invoke_callbacks+0x22c/0x4d0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+  1. Create a bond with no slaves, so its type is ARPHRD_ETHER.
+  2. Add a macsec device on top of the bond.
+  3. Enslave a non-Ethernet device to the bond.
 
-The buggy address belongs to the object at ffff000005bcd800
- which belongs to the cache kmalloc-1k of size 1024
-The buggy address is located 280 bytes inside of
- freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
+bond_enslave() sends NETDEV_PRE_TYPE_CHANGE, macsec_notify() lets it
+through, and the bond's type changes under the macsec device.
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x40(head|zone=3D0)
-page_type: f5(slab)
-raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
-head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
+Would it make sense to use this tag instead:
 
-Memory state around the buggy address:
- ffff000005bcd800: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff000005bcd880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff000005bcd900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                            ^
- ffff000005bcd980: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff000005bcda00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-LSM_MAPREG_EXIT=3D0
- dump_stack_lvl+0x60/0x80
- print_report+0xd4/0x248
- kasan_report+0x88/0xc0
- __asan_report_load8_noabort+0x1c/0x28
- tcp_cleanup_congestion_control+0xcc/0x170
- tcp_v4_destroy_sock+0x14c/0x410
- inet_csk_destroy_sock+0x104/0x210
- __tcp_close+0x77c/0x9e0
- tcp_close+0x30/0xf8
- inet_release+0x114/0x180
- __sock_release+0x9c/0x1b8
- sock_close+0x1c/0x30
- __fput+0x140/0x3c0
- fput_close_sync+0x94/0x1c0
- __arm64_sys_close+0x7c/0xc8
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+Fixes: b06d072ccc4b ("macsec: restrict to ethernet devices")
 
-Allocated by task 55:
- kasan_save_track+0x3c/0x80
- kasan_save_alloc_info+0x3c/0x48
- __kasan_kmalloc+0x98/0xb0
- __kmalloc_node_noprof+0x2e8/0x5f0
- __bpf_map_area_alloc+0x80/0x188
- bpf_map_area_alloc+0x18/0x28
- bpf_struct_ops_map_alloc+0x1b8/0x580
- map_create+0x610/0xfe8
- __sys_bpf+0x190/0x538
- __arm64_sys_bpf+0xd0/0xf0
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
+25a00d0cd691 could stay as a second Fixes: tag.
 
-Freed by task 41:
- kasan_save_track+0x3c/0x80
- kasan_save_free_info+0x50/0x68
- __kasan_slab_free+0x90/0xc0
- kfree+0x160/0x558
- kvfree+0x34/0x48
- bpf_map_area_free+0x14/0x28
- __bpf_struct_ops_map_free+0x158/0x1b0
- bpf_struct_ops_map_free+0x100/0x130
- bpf_map_free+0x170/0x3f8
- bpf_map_free_deferred+0x98/0xe0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+The commit message only describes the MAC address path. Could it also
+say that the patch makes the Ethernet-only rule hold for the whole
+lifetime of the macsec device?
 
-Last potentially related work creation:
- kasan_save_stack+0x3c/0x68
- __kasan_record_aux_stack+0xbc/0xd0
- kasan_record_aux_stack+0x10/0x18
- insert_work+0x40/0x150
- __queue_work+0x950/0xea0
- queue_work_on+0x90/0xc8
- bpf_map_free_in_work+0x100/0x120
- bpf_map_free_rcu_gp+0x18/0x28
- srcu_invoke_callbacks+0x22c/0x4d0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
+> diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
+> index 240ba0ae07d1e..5dd6f18cd1860 100644
+> --- a/drivers/net/macsec.c
+> +++ b/drivers/net/macsec.c
+> @@ -4508,6 +4508,8 @@ static int macsec_notify(struct notifier_block *this, unsigned long event,
+>  	rxd = macsec_data_rtnl(real_dev);
+>  
+>  	switch (event) {
+> +	case NETDEV_PRE_TYPE_CHANGE:
+> +		return NOTIFY_BAD;
+>  	case NETDEV_DOWN:
+>  	case NETDEV_UP:
+>  	case NETDEV_CHANGE:
 
-The buggy address belongs to the object at ffff000005bcd800
- which belongs to the cache kmalloc-1k of size 1024
-The buggy address is located 944 bytes inside of
- freed 1024-byte region [ffff000005bcd800, ffff000005bcdc00)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x45bc8
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x40(head|zone=3D0)
-page_type: f5(slab)
-raw: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-raw: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000040 ffff0000048030c0 fffffdffc0315e10 fffffdffc0345010
-head: 0000000000000000 00000000000a000a 00000000f5000000 0000000000000000
-head: 0000000000000003 fffffdffc016f201 00000000ffffffff 00000000ffffffff
-head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
-
-Memory state around the buggy address:
- ffff000005bcda80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff000005bcdb00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff000005bcdb80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                     ^
- ffff000005bcdc00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff000005bcdc80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-Disabling lock debugging due to kernel taint
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-BUG: KASAN: slab-use-after-free in bpf_map_put+0x2c/0x1a0
-Write of size 8 at addr ffff000005bcd918 by task lsm_mapreg/55
-
-CPU: 0 UID: 0 PID: 55 Comm: lsm_mapreg Tainted: G    B               7.4.0-=
-rc5+ #13 PREEMPT=20
-Tainted: [B]=3DBAD_PAGE
-Hardware name: linux,dummy-virt (DT)
-Call trace:
- show_stack+0x1c/0x30 (C)
- __dump_stack+0x24/0x30
- dump_stack_lvl+0x60/0x80
- print_report+0xd4/0x248
- kasan_report+0x88/0xc0
- kasan_check_range+0x174/0x1a8
- __kasan_check_write+0x1c/0x28
- bpf_map_put+0x2c/0x1a0
- bpf_struct_ops_put+0x18/0x28
- tcp_cleanup_congestion_control+0x108/0x170
- tcp_v4_destroy_sock+0x14c/0x410
- inet_csk_destroy_sock+0x104/0x210
- __tcp_close+0x77c/0x9e0
- tcp_close+0x30/0xf8
- inet_release+0x114/0x180
- __sock_release+0x9c/0x1b8
- sock_close+0x1c/0x30
- __fput+0x140/0x3c0
- fput_close_sync+0x94/0x1c0
- __arm64_sys_close+0x7c/0xc8
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
-
-Allocated by task 55:
- kasan_save_track+0x3c/0x80
- kasan_save_alloc_info+0x3c/0x48
- __kasan_kmalloc+0x98/0xb0
- __kmalloc_node_noprof+0x2e8/0x5f0
- __bpf_map_area_alloc+0x80/0x188
- bpf_map_area_alloc+0x18/0x28
- bpf_struct_ops_map_alloc+0x1b8/0x580
- map_create+0x610/0xfe8
- __sys_bpf+0x190/0x538
- __arm64_sys_bpf+0xd0/0xf0
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
-
-Freed by task 41:
- kasan_save_track+0x3c/0x80
- kasan_save_free_info+0x50/0x68
- __kasan_slab_free+0x90/0xc0
- kfree+0x160/0x558
- kvfree+0x34/0x48
- bpf_map_area_free+0x14/0x28
- __bpf_struct_ops_map_free+0x158/0x1b0
- bpf_struct_ops_map_free+0x100/0x130
- bpf_map_free+0x170/0x3f8
- bpf_map_free_deferred+0x98/0xe0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
-
-Last potentially related work creation:
- kasan_save_stack+0x3c/0x68
- __kasan_record_aux_stack+0xbc/0xd0
- kasan_record_aux_stack+0x10/0x18
- insert_work+0x40/0x150
- __queue_work+0x950/0xea0
- queue_work_on+0x90/0xc8
- bpf_map_free_in_work+0x100/0x120
- bpf_map_free_rcu_gp+0x18/0x28
- srcu_invoke_callbacks+0x22c/0x4d0
- process_scheduled_works+0x794/0xf80
- worker_thread+0x660/0xa10
- kthread+0x2ac/0x3b0
- ret_from_fork+0x10/0x20
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633073717.3973710.645966213375260560%40skku.edu
