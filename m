@@ -1,59 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796346471;
-	b=cl2dOvPxvnofp2OCby5Ukg/KXhUHuj8KXlKH8bK5ljF3hkijpv3H/F1T6St7uh9dq2VI
-	 b5lidKpVxPQz7XrNfPyoerm7oDdBKqkfSNH2HVfdjTBsaHYKvHy9p3wHR2W8AtaU3oTwp
-	 Fl9S6KqaQPzKj9D5l0+XcHpjdlsE87eTVQr2Cb5qLfIyGwA7ObgBXr1oCkyPtxgq7amPC
-	 ROCegJdXxtAp4IyUTMZNVjgWxBQGDmIgvNzZiJOXkv3vNzNlGwY87352sadsmQvhFysGW
-	 q7fiG/TbtvXvj9pRn/Kd8HA06wlsF8sR2H0AMHtbDy7H3uOs5X6E81vM8/yt8oya5qw==
+	b=O1qteXabK1rFyuxbpVahApLBcZoammziHVWxKYCrOH2Y3ambZ7HR7gVEfw/F6rlgsIsh
+	 vs2OD1Zx3ajNASkEbIOlkzEy66EmcJFYg2S0TJU+cdjF96lo2mMzshbx5zLQJgi+4yFG+
+	 SlqCOnd6813t4OaQ4kSeBbW9v2v2ktaANEpKYoAOx02SbU2Br2R0rP4/JqSTxsM3EI+gN
+	 YypgTfqk0vgDRNZfNGnOHQqjFXytbidN3mr6auj/8UfAsCct/PuKgFzbF7rizjz+08nJi
+	 HfnuZoAO9cTg6aPIn2C/b4ZueFZvxdq3ta2nrZJCDrtdKgyuzH2oJ0h7sdckyPsdXuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796346471;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=8gDUVXNxmlWHxVNnXU/8h9F0yEF6SN30malsI+RXuQI=;
-	b=ynspzYsu4LgPETjk/SWGxVKLmvtXsxoLpb60bY1wgtxPxRR+AQJtn8CQmwuxkT0zdvaO
-	 JZpJIE+TljY9erxxq2WgbZFhtFgPT+0nD3OwZQUnAY4y+/wYqkClnXzbi2GzD3/hJARA7
-	 KLUBG64dTXZKkTbW8X6Z3KEU7KfkodyDnPilY95muybcyLkamU4qYHR7JdSrAdELfbFJd
-	 DTqtBApStDUh/W1a5LF1l2bxYGiXbGu/Kur822t3yTRDLeH6nyquhK38V3fl7uzxlLD2X
-	 aIwaCKTPrHlCM+nv3N90pxkLBWQcVp7ANdCoz+WV480abJliXfVs3vQUtTIrGoBuDHw==
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:X-Change-ID:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=DdULOd4BBPyw/zYgeOUOZaUtwdP0vnyIFeLDJnGVxD8=;
+	b=PT8BlK4OEKFHiNnZIqW71ZmogXO3ace/J01/EH95oKDSUUrwrVuUwpYgkf+nSzfqwlaV
+	 o9xd3GEEKtUQIypgbMp4cksP54aK1DOXQJGzewpfZ+C6p1x39e+seevrFBY0VcprIz/Av
+	 cO40jnkAdagaLDI8YPAGuasUIql/Rc4C3mg0N9cfa7drg4rQ5ibg2graP8pQmBFaARJmY
+	 oo+ZEPbPPmIPY7ZFkkgEC47ypAjYFYHzU7Gt4DrFxlD/F9FCfh9kt5vyO2OZm2zbIwvF+
+	 JTDqKCsXb08DFGXTfAAYVT8zIYqR3hPMaQFR1aZlcnGOGNoKfhqWWtiPzxqwWCUmvsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keOiXjxI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shuye.dev;
+	spf=pass smtp.mailfrom=shuye.dev;
+	dkim=pass header.d=shuye.dev header.i=@shuye.dev header.a=rsa-sha256 header.s=sig1 header.b=Ku+OxyWM;
+	arc=none smtp.remote-ip=57.103.77.161
+Received: from outbound.st.icloud.com (st-2003c-snip4-11.eps.apple.com [57.103.77.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B21E606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE54606A32D
 	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:07:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE54606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=shuye.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shuye.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keOiXjxI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3A11F0092C;
-	Fri,  4 Dec 2026 01:07:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796346470;
-	bh=8gDUVXNxmlWHxVNnXU/8h9F0yEF6SN30malsI+RXuQI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=keOiXjxIsW0Z5w0Kz/yB49flAjd5l6GFOK3REFKJ2Jn/tZNg8XQtLQtfbYWs+i6qZ
-	 bRyYQnsGtQEjLpcyCARrMicvOTRv5De+vHaP+qMVAdGVei7qvryUDVRQc6sN+yFGF8
-	 PULiRdeNErEVZ3liLx9O/7mUDOMj/MABk7GcR5CRsEX3AVrng+NkrFrmese/e/kbA7
-	 KeweMPwRjjNAT1gGfBJ3j+nmCPvfVf2tWqRhMdLI5C7O9dgVXaIXjiZFlkd3VNOgSm
-	 7BYQ7B0D4PC2b35RMubx7w0ijHGwfFzzKh2k4t3M3W8fsOCEU8AoMEC7Sn9wBAzvNK
-	 39bJrbrE91aIA==
-Subject: Re: [PATCH net-next 1/4] igc: Support ACPI-based MAC passthrough
-From: netdev-bot+sashiko@kernel.org
-To: anthony.l.nguyen@intel.com
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- netdev@vger.kernel.org, paweldembicki@gmail.com, dima.ruinskiy@intel.com,
- pavankumaryalagada@gmail.com, sx.rinitha@intel.com
-Date: Fri, 04 Dec 2026 01:07:49 +0000
-Message-ID: <179634646953.3146.945938889144604548@kernel.org>
-In-Reply-To: <20261203005042.348952-2-anthony.l.nguyen@intel.com>
-References: <20261203005042.348952-2-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=shuye.dev header.i=@shuye.dev header.a=rsa-sha256 header.s=sig1 header.b=Ku+OxyWM
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPS id 9A19B18002E9;
+	Fri, 04 Dec 2026 01:07:44 +0000 (UTC)
+X-ICL-RepId: 01a23e97-c8b7-7dc6-bfbb-addcfbee5497
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shuye.dev; s=sig1; t=1796346469; x=1827882469; bh=DdULOd4BBPyw/zYgeOUOZaUtwdP0vnyIFeLDJnGVxD8=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=Ku+OxyWM1acXLRqGMIdDPJi7SA/gBJPKUap7P55W0I2mJatynkNVieycdXC+ILhfa63OXDGjiszMfG5yhAIk/IQ2BSXAnJrw2tcZT5yumY/9nhpkyCsv2MnvMiZPloyBohDxKPS37PkTa0HO6di1YWnwgZ47T6dZchE7qC7jB7kF0+AP02/VkjlGemExxELZwsXv5cQLIH2cjxStbQNMWc47cChYRmwC8+W2iLsAyTU89Tii7Ha5PKMEN+myUEO8fuVzSf6H6H2jSQsUdO38dHak2xeoyTIPDSuSRR5KAXEqZR/fM1w7ehw19s2Hg8wHGT89Ghl0j5f0IhrexPX0/w==
+mail-alias-created-date: 1658105457252
+Received: from shuye.dev (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPSA id 4BEE118002EC;
+	Fri, 04 Dec 2026 01:07:42 +0000 (UTC)
+From: Ye Shu <hello@shuye.dev>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Vitaly Lifshits <vitaly.lifshits@intel.com>,
+	Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+Cc: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	Ye Shu <hello@shuye.dev>
+Subject: [PATCH] e1000e: add HP ZBook 8 G2i to disable K1 list
+Date: Thu,  3 Dec 2026 17:06:05 -0800
+Message-ID: <20261203-e1000e-hp-k1-v1-1-edb3eeab8bdc@shuye.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261124022233.1234651-1-acelan.kao@canonical.com>
+References: <20261124022233.1234651-1-acelan.kao@canonical.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,169 +75,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261203-e1000e-hp-k1-902eb0e9473f
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2367; i=hello@shuye.dev; h=from:subject:message-id; bh=LqtF83jJ/9eclu9rceqj6hv6WUei9fk5qPTz7FyEfjs=; b=owEBbQKS/ZANAwAKAWrdZni68N7qAcsmYgBrEg+9tgypMVJU5uddvso4a/7FnwahwdhuCkpcU ra/VMoYiDOJAjMEAAEKAB0WIQTaiAWzOwE7Z7uq/ZNq3WZ4uvDe6gUCaxIPvQAKCRBq3WZ4uvDe 6l4mD/9dCnpt5KDxW5hVO3duTD0HwWhkQQxVJq1YUl6rezPrenHDQ6IgJqtnWtXHZKvGZiCoS8L 1orN8gRXmTymlsEHAmFSXVGgDQMOyn16ZguCVwijGPe+7D22t66chLt09Bjnv4MHM2B1K7FNp1B E8T3gp+zFP9NuxFYa5Ixu1MMj53NoMjoTzPTeMWZ1iOZEg+g23A/MsEjRqP+OSyV4WqfLY+1U1L z9UMQxnToY/No4+Vv+0Hak9xO4NOEcn6+G3YzjmxEf/RrZWaSXZxLg5WfgKnNOnzjAclef+o+Ww qVmevFBlAs0kCYQc65TY1j2hkCMrbzis/Tp+pQas9zYmLgSgZGhsz7NuM+F+ykH6zSSZg9hPq64 ssJdiZUt9BZDhfL/fHeaVudgFYvnnx/ht2kHuSrlirYi0u//9RLqw75/XCdrY2/tCPqx4SNY1Qe ZqGS6krUDnETdpF2yGEVuzN4aAwavPqNvQBcAJJxAXyD3g65LvekRLryK7SdGBRM5o5sUj/lT8e 7np94yIBCDhhvf57eqR3oLbKJtzYevGcxYpbXlgouJ72G60f9+f+sGSqGSa6NqJxtscfKPV901r yBVfp513129z9sv4M5RTtvgrF5zZh7foZ/VLAX4o4gF15z3WdIgtsJwsl74t227d68B+Z4XN+oE OhzXxOaalzS28
+ pQ==
+X-Developer-Key: i=hello@shuye.dev; a=openpgp; fpr=F021058172993F4D228EDB6972FF4E8B377057DE
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAwNCBTYWx0ZWRfX9zkKYyVB3ahA
+ Xge9nsPlQpT65vtssjmFeg9MUwaCE1kkqgcYY/rfVuisdH+7P9Eo/teFjCMeTzKg9mJ5RIlcfsL
+ a0Zlo5v5Ur200wfVvekYt/Tc1H+yByU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAwNCBTYWx0ZWRfXwNurPVOiwYq3
+ abG6c3GkPXjYkjkNje0WiWLEbfoHqbqsS5PrftaErkADSXV4IngkP4OgM6MkUBpViDS98karkDt
+ fwM23dCwqoLSD3dq0JJnSrY4Ps0Uh3fvnmB5vTlcywAOOCow3ZThTolH9gCTt8xzdLhGstIeu6t
+ 8zJ8r9GJKUexe1pm+26QP/jJzjgo4Ryw9vpDHo+fufI77tjuIoGTEiH5eaRr9GlfNtqtFcNglgt
+ Z+qmJ2TEO5SxuhFqdR0g8PYGWa87U8ng8vADUCmsIRt6VzjgsxgNoJ9zPA2PtcmJP1nFY5V9rIO
+ bXdzBfko3IcdxSRFxOszp1MUDqstocppRu9N86g2pyicVA3jj4YLLO/hwmhLkw=
+X-Authority-Info-Out: v=2.4 cv=as8nmiZV c=1 sm=1 tr=0 ts=6b121262
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22 a=f8hWg5bF6Sq_Vpf_tJwN:22
+ a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=m6NeNKKqLUcoirgwMuIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: y9VQv-fgtjeVQdc-ly5KH-HmIzLVQGdx
+X-Proofpoint-ORIG-GUID: y9VQv-fgtjeVQdc-ly5KH-HmIzLVQGdx
+X-JNJ: AAAAAAABiMRznw80dPdPz2YYmwmfUhQMe6fNgDiQV9TqOR7mjWeJJofz5oHwSyxEKA9YNh
+ /O/XLPOPolS0hAWPRKMX+Pa14/dvTEQnNWA9pm3eH4v4uB7NNd6/kT/InpS8o+vL6LLBVm
+ ZM5y0Ua/O57rESANMczQ7CpiNEiuWKLlAyv9aRgNuTB5UuvdDAOGc/FSp/GShfgzuaJjo9
+ vi5gXwADNJUypQ+4hFHSLq+6TCzsJC/A1pNLK1ojjtepFQ4eg+IRtYUdMueRGNLoQeAFH0
+ 1SzYg/3AYIDlGwT8+EYdFvZYwF8F9iGW8nfItvR8plzISIHXvMo4peiH2HLl7RFQIYogyR
+ sX3oE2fu5Q5csY465Plpt6pKDERnxkB20SZ1XMLTvsbi0yBwYzGSs5QDrylIBygGfPEnP8
+ eY840R/cFe4Qe4tEYbU2OeYYEOh9RfGDDDj0hJ/0m5jEuk5Wtt5rmBEdSUtNCOrhq5K8/Z
+ x/enE1orhg6SBYjMVS26ieZOdcYRRQ48InV3f5u88Y1RasSHEQp8C1bL/tVFQp9kX/puGH
+ qYnj+eotOgVVuRw3YyHlMdsTqHOewDpi4JBJS+6DN5w8d1SB1geBY1q8u0in0vxHmvvQ1Q
+ 1SrJI5BwhOuauDdTC33iJSDacvQo68BVBsZrscxZHG2Fnl19/VytpN6m0HDSwS2HxhxQzt
+ qc6Vw9GTHgQaWEvmtNdoTDEjL0H7/BuDkOBH9hNIP5B1T7s3au1NZwhaT309kQiMQ7PHsI
+ yi/219BRsysX3zWTL2YhGYb6Q/DNPEo1pvMsX5qraZQUIIME2dNP0F6U7JConun0DYvcgb
+ b7uGWqjLdFb0j1n0xQNED3JxcAWVzgiRhBMgjLopkyza11J5lZI6bjYxKPDGA8hBXnVhE7
+ h9QKbKfMyyDTqyLnzM1PrLoNprz17vQh1rl9Qpg906AJCujnmPOjx6V44CqfSOsO9rXPso
+ bKSgNYBJl+VdKBM28XnkcAmtFRPsJs4dlUGw5Jit/nvim0443Q7XNrChgiK2jPF1xfZ9iZ
+ HAGqqZNXOamGnJw/Ndq0B0nxqDaTYZg6XchK+29JVCytDIh+fmanhSIQdoJ8rRQZeC8se+
+ LFsv6EVKZk4ygNNbYlHWDkCYn7VfpAbOSdVorlOY/bOwzCSsQzel6PxlP/awp5m0r9Y09i
+ I3Dpx9dGDcCfSRP9pYrTzjOc9TwkAMsy7gK5bCqciSzeiGGQH+lXEEKom7O+RN5uLTA0jT
+ 2NXYrABIfW7rQtSS7LumwYjiEByKOWl+tFk7kx2fzdM5mvsiTemPy8vQG5YRjBaI8lDcVI
+ +E+uHsznwNxa9vxvKB6GAMM0Grwz8i9wJ8up4/8uYjz0JZHoxehEFwlupRJDewky6eql9r
+ QTmnT6wH9jZreUAVyD9D9RddA8KtMgPllbqDKZf9/F7S
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On the HP ZBook 8 G2i 14 (Panther Lake, Intel I219 NIC [8086:57b3]),
+enabling K1 causes intermittent failures to enter S0ix during s2idle,
+despite CPU reaching package C10.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Failed suspend reports:
+    intel_pmc_core INT33A1:00: CPU did not enter SLP_S0!!!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Disabling K1 through the ethtool private flag restores reliable S0ix
+entry:
+    sudo ethtool --set-priv-flags eno1 disable-k1 on
 
-- [Medium] igc_probe() (drivers/net/ethernet/intel/igc/igc_main.c, ~line
-  7333) replaces the NVM MAC with the ACPI system MAC for every…
-- [Low] The new comment in igc_probe() says the ACPI lookup is for
-  'devices behind a Thunderbolt/USB4 dock'.
-- [Low] The patch adds ether_addr_copy(netdev->perm_addr,
-  hw->mac.perm_addr) in igc_probe()…
+An A/B/A test within a single boot, using 120-second suspend cycles,
+demonstrates the effectiveness:
+    disable-k1 on:   6/6 successful (~116-119 s in S0ix)
+    disable-k1 off:  1/4 successful (118, 0, 0, 0 s in S0ix)
+    disable-k1 on:   4/4 successful (~115-119 s in S0ix)
 
---
+This fix adds a DMI-specific exception to disable K1 by default on the
+system.
 
-igc: Support ACPI-based MAC passthrough
+Chia-Lin Kao reported a similar failure on a Dell system with the
+same NIC device ID.
 
-With this patch, igc_probe() looks for a system MAC address in the ACPI
-\_SB.AMAC or \MACA objects when the I225/I226 controller is
-Thunderbolt-attached. If it finds a valid "_AUXMAC_#...#" MAC, that MAC
-replaces the NVM MAC and the netdev is marked NET_ADDR_STOLEN.
+Cc: stable@vger.kernel.org
+Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
+Link: https://lore.kernel.org/r/c4801ff7-7ff6-457e-b0a5-c2e633d35c59@shuye.dev
+Signed-off-by: Ye Shu <hello@shuye.dev>
+---
+Adding this as part of AceLan's existing patch per prior discussion.
+Link: https://lore.kernel.org/all/ac5537dd-2bd4-468a-b36c-2e99e1b710e0@intel.com/
 
-> diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-> index 1fb5f3cbe93c5..1c7fb61f10411 100644
-> --- a/drivers/net/ethernet/intel/igc/igc_main.c
-> +++ b/drivers/net/ethernet/intel/igc/igc_main.c
+I hope this is the right way to do it, but if not, please let me know
+how.
+---
+ drivers/net/ethernet/intel/e1000e/netdev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-[ ... ]
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 7ecd2c9e8528..1159c8df0b3b 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -179,6 +179,13 @@ static const struct dmi_system_id disable_k1_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP EliteDesk 8 Mini G2i"),
+ 		},
+ 	},
++	{
++		.ident = "HP ZBook 8 G2i",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP ZBook 8 G2i"),
++		},
++	},
+ 	{}
+ };
+ 
 
-> @@ -7272,6 +7326,22 @@ static int igc_probe(struct pci_dev *pdev,
->  		/* copy the MAC address out of the NVM */
->  		if (hw->mac.ops.read_mac_addr(hw))
->  			dev_err(&pdev->dev, "NVM Read Error\n");
-> +
-> +		/* For devices behind a Thunderbolt/USB4 dock, look for a
-> +		 * system-provided MAC in the ACPI table
-> +		 */
+---
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git
+change-id: 20261203-e1000e-hp-k1-902eb0e9473f
+prerequisite-patch-id: af93524d750b48c08f9a1abbdb872008d212de5a
+prerequisite-patch-id: 60a4a9799c8205921873df28e623e07ce257328a
 
-[Severity: Low]
-Does this check really cover USB4 docks, as the comment says?
+Best regards,
+--  
+Ye Shu <hello@shuye.dev>
 
-pci_is_thunderbolt_attached() only checks pdev->is_thunderbolt on the
-device and its upstream bridges:
-
-include/linux/pci.h:pci_is_thunderbolt_attached() {
-	if (pdev->is_thunderbolt)
-		return true;
-
-	while ((parent = pci_upstream_bridge(parent)))
-		if (parent->is_thunderbolt)
-			return true;
-	...
-}
-
-set_pcie_thunderbolt() in drivers/pci/probe.c only sets that flag when the
-Intel TBT VSEC is present:
-
-	vsec = pci_find_vsec_capability(dev, PCI_VENDOR_ID_INTEL, PCI_VSEC_ID_INTEL_TBT);
-
-Take an I225/I226 tunneled through a non-Intel USB4 host and dock. It
-would fail this check, so igc_get_acpi_mac_passthru() is never called.
-The NVM MAC is then used and nothing is logged.
-
-The commit message has the same gap:
-
-    Limit the lookup only to controllers that are Thunderbolt-attached, as
-    these are the only docking stations that can pass through an I225/I226
-    controller to the host.
-
-For comparison, amdgpu_device_detect_runtime_pm_mode() pairs
-pci_is_thunderbolt_attached() with dev_is_removable() to catch these
-devices.
-
-Should the comment and commit message say Thunderbolt only, or should the
-check be extended?
-
-> +		if (pci_is_thunderbolt_attached(pdev) &&
-> +		    igc_get_acpi_mac_passthru(hw->mac.addr)) {
-
-[Severity: Medium]
-Can more than one interface end up with the same MAC address here?
-
-igc_get_acpi_mac_passthru() evaluates a global ACPI object with a NULL
-handle:
-
-	status = acpi_evaluate_object(NULL, (char *)sources[i].name,
-				      NULL, &buffer);
-
-So every caller gets the same 6 bytes.
-
-Nothing in igc_probe() ties the NIC to a specific dock. Nothing records
-that the MAC has already been claimed, and there is no way to opt out.
-
-Every probe that passes pci_is_thunderbolt_attached() gets the same
-dev_addr. igc_reset()->igc_init_rx_addrs()->rar_set() then programs that
-address into RAR[0] on each device.
-
-Some setups where this would happen:
-
-  - both ports of a dual-port I225/I226 card in a Thunderbolt PCIe enclosure
-  - a generic Thunderbolt-attached I225/I226 adapter that is not an OEM dock
-  - daisy-chained docks that each contain an I225/I226
-  - an igc dock NIC next to an r8152 dock that also does passthrough
-
-If those interfaces share an L2 segment, ARP/ND entries would flap between
-them. A device that is not a dock could also take on the corporate system
-identity.
-
-The commit message calls single attachment an "expectation":
-
-    The expectation is that only one docking station is attached at a
-    time, or that only a single network controller is plugged in at a
-    time.
-
-The code does not enforce this.
-
-r8152, the existing in-tree user of these ACPI objects, checks the device
-first:
-
-  - It uses \MACA only for whitelisted Lenovo dock VID/PIDs, in
-    rtl8152_supports_lenovo_macpassthru().
-  - In vendor_mac_passthru_addr_read(), it uses \_SB.AMAC only after
-    checking the RTL8153-AD eFuse passthrough bit or the RTL8153-BND/BD
-    variants.
-
-Does this need some check that the device is a qualified dock NIC, or a
-guard against handing the same MAC out twice?
-
-> +			/* Set the permanent MAC address. Leave blank if invalid
-> +			 * to reflect there is something wrong with the NVM MAC.
-> +			 */
-> +			if (is_valid_ether_addr(hw->mac.perm_addr))
-> +				ether_addr_copy(netdev->perm_addr, hw->mac.perm_addr);
-
-[Severity: Low]
-Is this call within ether_addr_copy()'s alignment rule?
-
-The kernel-doc for ether_addr_copy() says "dst & src must both be aligned
-to u16".
-
-In struct net_device, perm_addr follows unsigned int operstate and three
-unsigned char fields (link_mode, if_port, dma). That puts perm_addr at an
-odd offset.
-
-Without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, ether_addr_copy() does
-three u16 stores through a cast pointer. On strict-alignment CPUs those
-stores would hit an odd address. Examples are RISC-V without
-RISCV_EFFICIENT_UNALIGNED_ACCESS and LoongArch with ARCH_STRICT_ALIGN.
-
-The same patch marks the local buf in igc_get_acpi_mac_passthru() as
-__aligned(2) to follow this rule.
-
-Would memcpy(netdev->perm_addr, hw->mac.perm_addr, ETH_ALEN) be safer here?
-
-> +			netdev->addr_assign_type = NET_ADDR_STOLEN;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203005042.348952-1-anthony.l.nguyen%40intel.com
