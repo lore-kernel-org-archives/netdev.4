@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796396916;
-	b=frHCbKphYPuWn37/dWgwWT3wJJUmVcflJF0z3NGb94rmHcMbI7iidxdgt8J6DGZbYGS4
-	 DnDGPLQPIt32FUVVG99extGWrVM3mDjE7b2FcmMRgxon/BbXLQJlP5o7HkmUHT9bnysBP
-	 nuYNLU3aVVjMut1AqqY79nDHoLyz+Z8wR7yjtr+izSr+z/xYBfE5OWvk3talmqx9n4/Tk
-	 nDFIOPweshT94nub26orhiekIGcp9ILlRrE7yUrfh+czZL2heEZYzJC20EoasjlK6UXrr
-	 OLMTAi2HR0E8zKjt5oShUPWGBUiIEkkAp/wSdJZEJymh6mEVDTRAnxlR6u3LMiNkfIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396916;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796397117;
+	b=YOs4qTsERXnDzXYehR++rE9xbT6hNZ/kBmsv2evzhYhxT6XCvtvKOmI/lIDIYDp5I3ix
+	 TgOE6OxTctd1V2qVpAVrb2M7s5isRwoPCKA/WiopmdFQTGV2zpXMU0m2m7SQmwkJu/8rV
+	 ODZZjly0TAaVMVLKiTdhjE3AZg4QYspFveQEAPLcPI0vD7Th+8Xsj/EI+DLHGh2dSdMMV
+	 ZU0pdZHYuPmg7RjvIjJuAEV1oIePyAXwTmTt5G4HvUSrVIQYW2HuMuv0wC+yidXt7TzW6
+	 fkIv+pYmxWQL2POB+y81L9m4ggeUNmOedwTSgyxBdH63PCStMHCYhVkLy0LJnVtSUqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397117;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6VoeD87wbk0tZr5v7SpR4IZL220BEN5U3nPQ+PeZaog=;
-	b=0DRKkHrAoRhZ/jWH0R51j3FAJO4DQEEzJwHUakXUHkskQwBpvLzG+Arm702CZTweRx/D
-	 kL1xFAvxCP6UOzkRw3fJoq0x2jqepcbRp2WxWi2RmVuVI6jHF24PMASrCKpclfGLByimi
-	 k6Qq5bVw1dwFW/wHJ2huWq+8zOT6tx8AES0wHYCY2zugvNH3+YoI2EOX94zci3t6LiolJ
-	 aeDjJfGOOKXYkzKUsP05tpX/i6+p6Mpw6y9Xq4gP4jeZNfQn4DDwC6ymU4pXj2AyyVUwb
-	 SmA6G5npzfQejtGJrrGMHgThrfQwgZuIhn2HPfg9UOYjF1MaSA5fH7oGRpQLTQeIhiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jDlb0mnhaflLk77aULzhoOnE7HtjK3JF1HgTy7ULxyY=;
+	b=RJBuRzI+VDJ06XFUlAv48cRRm4GD43hCzKbxxOsjOCvxMNyBSYF3heCpmiEtAEyKzsqK
+	 Bn4kU0EtSgvl0LznGI4+g9BDdlUr4a2V1GLf3sathyntowPHXEiU7/gHwUkNMe/0oNvfd
+	 hiDMOa0o8v/vmWiXJ0Qppl+vKdjg4+YuBhjVDv6w5jXmGpo4Znp4mrCc9rJJmwunpet0p
+	 iQ+tZRefqMtZQ1mgIQZxweH1JDsUjLo4BqCzxwl4ljqEg/T9Irjtw7UQhlflG7GPh2E2f
+	 0SzghG8AGiHwoYtA4lxj6RY9LIpTC5hP5cfgrCAkZV/+g8P/kZyu0Se5zh47g7vY+dQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlOBbowj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmWmdoEd;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C94606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 15:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3C94606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C659606A32F
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 15:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C659606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlOBbowj
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so1057549a12.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 07:08:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796396914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WmeH79R4AbgSOzJbGXn7Fb0h/vSh6g5BVunSCnmFl8U91r+70ZNpdnY8gB1Hgjd2PQ
-         j6CUZlKLQXyA2aTgADuAZZTp//9s/sZkm9KBNURLfS8dBZfgoOBMBKD/rBIDyRq10hi4
-         ofvxxTiLVT4Ydj5/JuF8aU3yO6u0NS127k6NFiqBmJLXG+BdbBNdrXq/JRNsKHL5VAsY
-         oqx1ZPhAoHOXNGCWE+4bx2kHAHd9c0X3zVesaSI2XlvMvhQAPXnKi+sscjjnmEPVYTnO
-         Vemv5kSXzPuVAiMF5obgafMjR9IdGygYakmfit9GzupdSzRPQXOJ8PYO3cyDVphaObpD
-         DMnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6VoeD87wbk0tZr5v7SpR4IZL220BEN5U3nPQ+PeZaog=;
-        fh=YEYHlTqzSC1SaGlad6+QKXDeRZtYM8wnsMH97jegmG4=;
-        b=ozqnC4IKiODOPdD3vGaMAgSFwntWl16dtGLL4IBT8S7ToSEj6BVkmMxBk1MmpoeKaR
-         T+pG6D1gc9Y1LKW8MuPHZVJhMS/zDrF4FdfoRP60FiPOyT30kgLsEcuebS/uq601Gal7
-         MTli+938DCjrJiiYcSGqiWg302ol6a67IZpO7iSRLTUElK/O+Ywc9XJ/uBnfw/YHK5HZ
-         8IMti8BRgZlhggtMypxuGUXLGDeNNbjTpb+FggT5Zle6vBQnbk76Y7bH/T7UgSIApkQd
-         9DUz6sFXS3hCS5RLRKUJQphlu8In64YxOWZEMlvF8mHELZMdH58K3V+R2yQmNVuT9Mv0
-         GKTg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OmWmdoEd
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f03eeda984so6441005ad.2
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 07:11:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796396914; x=1797001714; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6VoeD87wbk0tZr5v7SpR4IZL220BEN5U3nPQ+PeZaog=;
-        b=jlOBbowjrL92f9KcZ963PMLJzXu4mYq7jqGc66YwaHEdZ6ReXNzSo41naJlN+Hkm2M
-         0ioWYfvTKvEhCQmeZ2KZAt9jsUbZFe3JffPXDy8dXV73VlfbOS0PfI8E+3/PV0cblUX4
-         itGpqicORpOHS5xV7mR4GfzgfoUEhQAeJVXz/0O+SXTHierj1adGb1nmOlN1vBdeB+6z
-         tHepHhCV28Lyd2RYTKNYb30TJiGMkxcrCAdUGg22AwDLW31b+I4sS+mpjCiS+QNE4jRi
-         r07V0dZACGlfNs3hHCKgaFETjHuEfNb6Kxb+9b5dEMjm6FIF/6OSk9LhqiaXrHdPizC8
-         ZrJw==
+        d=gmail.com; s=20260707; t=1796397116; x=1797001916; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jDlb0mnhaflLk77aULzhoOnE7HtjK3JF1HgTy7ULxyY=;
+        b=OmWmdoEd87o8BzoE2KNyh40CfzVOS+jj1K1cOqk4ZScytUs9FhUIKbRxeBwLFXY54l
+         awIuBYX3B58NCkomQaUagH7ycZc3alDKeqAjhcpF1MOQjfLI2d6I8J1MidsWcCZh/qQx
+         4JNU78R/u4T6O4E0D3q6VpSeFCZVw62htRnwdJMT5HNxqk9ts7/ZdfEBeAvS37RuheZq
+         hZhNG4TFLE7o3WweyOMHA8G1mDxSqznVyzlVU1Ri3N7kU3bS0p05S/6BMnjeiKO88ycJ
+         zN4+y7MygXC2XkNmckiWTEfpifOcqEzZoqtvWRimpZeD5czT4d6Olxa/Frsa7zTzXfMM
+         dHTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396914; x=1797001714;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6VoeD87wbk0tZr5v7SpR4IZL220BEN5U3nPQ+PeZaog=;
-        b=eJ8b/MCgdttrVCoVfdId9CrhuzwVXUY9+eRGk2/nlkc2SVtfbR4svAd+9fb444WAsy
-         wUvkkAkp7W+msJESsQbUMEyzmTUBOOD4jn4g1WXuGgrm+rMyxVcpQgb5UgClMbfGDWbI
-         tOhzCyXk5LT4t+7EFZ8fGSd8FALVZYwWAoXTUGb6HBuw4/bZ+LbXQduP7f9T6haXRwgs
-         pC2lBlFvu16Ked0EpcWd1NdIXKIBW+SJAitV5sLATRcGGsc82j6Neinl9aVqR7dtjPMN
-         hfMcfxWLpiMdoUw3r9CzcbK2LbfZfaS5BT7Mav/6xVgOsLYm4BR3ULA3+tK+m2qP/+QS
-         j5yw==
-X-Forwarded-Encrypted: i=1; AL+hErHWs0wzcZGbQE6jRCB2x6ImlA8dpSfJKi7NEgZyhFSfAf8QIdgz+R6kX9HBXuzRQkaMuzaUIgE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TBZn4O6PU+4uKRf8/CPbo5GSUDtFo3w+rx+rlbGPHHpsrb4MF
-	N8IVVGtv0qRxyYtItjaMtnfO4P4U2hiJ0uP95FlDm2D2f1jcNSOcT6paNQCj6aT6Wd1wCYFETY4
-	pX73E6G26m6mw0r8h+oE7Wol+fIpyNSk=
-X-Gm-Gg: AZFdTZe36CF/x+ynhdqkS1+Ndyfqg5T57tW6NENjQ/1z5kDDf+1MB/+b0pFA4EQXKEg
-	/e0fK4cyIuGDdZdWGv0rusSxrf9qz0ZP7dqkK+BPu0xI+aTYT/eSqiDjfQ+MBD/u7Vcai4BtmFv
-	WRkwJZ63nBC5Nd/f7we9UAeEmOF44qlmb0eBZAlazpulm7byQV8c3utMaCfnX6nrVV4ec+90YuS
-	nnWEvRwEZPt/KPNRzlkKj7eIfCpkUaPmYAKOi3KGfe96lmS8nVLSCk8bvTc2tYGouNFPmtlmXTP
-	Ivd4hKlVEaphXBceJqTTnyWI/q6o9LNYpJ5ZH3ev7+mCl5081fIu5IIW/b9zHXY4k2BkEMz0I/q
-	TVS12Aup8waNP9HHNUUPHSpNJ42HELO1bFxSfxvM=
-X-Received: by 2002:a05:6402:159b:b0:6ba:bdfe:e46e with SMTP id
- 4fb4d7f45d1cf-6bcc1f30bf2mr1403965a12.44.1796396914181; Fri, 04 Dec 2026
- 07:08:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796397116; x=1797001916;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jDlb0mnhaflLk77aULzhoOnE7HtjK3JF1HgTy7ULxyY=;
+        b=0hZE+eslL/WyaxuGsN4QERTLVLV9NQtwwApZsAg9hcetX7iSkyzeOIYGUjJK6HVwJK
+         OZC7Zp6o22W90z2kNkwYNpMWTpwDzw4UVd/hLsodaE23m41AykTjVhKdhJYiTqeFvb/S
+         QAXNUcXiuYX+oYzOFloLyIY6ZVDt+2MQvqwtcVecJGj3exWtUQuZD/Cvi1F7VJIvJ/D7
+         XAyR3jp4zTC8QLjgH5XaAdvMEXZhiYaLn/pLVFkZtGeFK419mc5uvfnvgJiW+3FBKwZO
+         4J98gumQkI56NxckElDoenVv8SdzibPR+9HVQSRuStPRnUB5gzdsGsnWKVGp9h/oyLze
+         JcEg==
+X-Forwarded-Encrypted: i=1; AL+hErGkTka59ygUMti2b8HKXchkJdmsxGxibtgDGjc9Xf/XjcM1AIqpJkeuD1PM3cwxLpndh7XWHnY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx9dvIFuQxc0JzQZ3FyWr6SanDf3ycn/QaDF4D4VhN662DMXV/
+	d4mAN2Rgc+eL3I1AhKd/LuTV1wBFETCNt8tcIuiYWEKDl1P0QACULYcT
+X-Gm-Gg: AZFdTZf7WCnFaKbdqBvrtrCVKNi8zOClT2XTcOBh4yabTNu20altkHry82nVPwpLvqc
+	ziuLJY95rCxWvAhQdM7EqdX7HlBNqiedvKJmeaSYd81gDg1qzw2vHzy+6x4HOsSrQaO7GDVLGzZ
+	HYeLOvnkBJejN2IB3Q9vpIdqbaOINoINbWQQwinST1eS8OeGAbJU0Rq8qQq8BDOBrowL8SO6JGt
+	vxVE1BhnYobb/baMDTnDP/sr5Ej1MVNjH66eMtF2uq/Nee2UDlM5HfT7Oh5joek4qPQUMjNt53z
+	Ro8afIk6Ii8DzOwJWAXjgVGQ3SkEjGvymbDBtC8FfgErAKWTp2G0q4vf5eCOqLs6uZOZFFH+Sg5
+	EFEU6Bnn8UX6Wt6iuFJoymfwEM6V1TxzREuP7DlxMNsfC3ZkZ5p2Exm6MGS2mqj0Cou7mi+AV5w
+	HKUVSXOVGHPchm6pIAjCfpkI/lvAUw2oU+ttQ2dZrN8ng0N42g9+G9QynOpa2UedrY4Orzrx0X7
+	0ZIjXA6CZwaZnkQiYdEPTqViTBOQNrbAxlUUBF4xuf2z3ZnjZucn7cYwmy0RYocEz12uUptfoO2
+	NY7dA8+hoaeRyTwCHr1IbNHXL8KW
+X-Received: by 2002:a17:902:ea01:b0:2e4:b37a:d577 with SMTP id d9443c01a7336-2f1ba1e4332mr21589685ad.43.1796397115939;
+        Fri, 04 Dec 2026 07:11:55 -0800 (PST)
+Received: from dbg-srv ([111.194.74.218])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7964777sm14078995ad.67.2026.12.04.07.11.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:11:55 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia Jia <physicalmtea@gmail.com>
+Subject: [PATCH net-next v7 0/2] vsock/virtio: reduce RX per-packet socket overhead
+Date: Fri,  4 Dec 2026 15:11:01 +0000
+Message-ID: <20261204151103.113676-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,195 +108,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203063745.75353-3-juanagusnicco@gmail.com> <179636888625.3146.13455568232369265321@kernel.org>
-In-Reply-To: <179636888625.3146.13455568232369265321@kernel.org>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Fri, 4 Dec 2026 10:08:21 -0500
-X-Gm-Features: Aa3M54pObbDOQ25ApP2Y--V7EfZNRPt8pAFZnDeWgYSICxcAuFz81_1i-Gx2kcc
-Message-ID: <CACQ4AcjKv+s1C=CdY2rjcWQcL7d3NOE7-v=9atM-A0V24r=2+Q@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] macsec: drop the conntrack entry of delivered
- clones to fix a double free
-To: netdev-bot+sashiko@kernel.org
-Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	netdev@vger.kernel.org, kyuwon.cho@skku.edu, cratiu@nvidia.com, 
-	haseebulhaq55@gmail.com, paulb@mellanox.com, marcelo.leitner@gmail.com, 
-	yossiku@mellanox.com, jiri@resnulli.us
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] macsec: Fixes trailer cites act_ct instead of macsec clone-path
->  commits
->
-> Pre-existing issues:
-> - [Critical] This problem wasn't introduced by this patch, but the double
-> free it fixes in macsec can still be triggered through macvlan's=E2=80=A6
+This series reduces per-packet socket overhead in the virtio-vsock RX
+worker.
 
-These are the same two issues the bot flagged on patch 1/2 but with a
-different title and severity rating.
+Patch 1 separates socket lookup from processing under the socket lock.
 
-Agustin
+Patch 2 retains one socket lookup reference and socket lock across a
+bounded run of established STREAM/RW packets for the same socket.
 
-On Fri, Dec 4, 2026 at 2:21=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] macsec: Fixes trailer cites act_ct instead of macsec clone-path
->   commits
->
-> Pre-existing issues:
-> - [Critical] This problem wasn't introduced by this patch, but the double
->   free it fixes in macsec can still be triggered through macvlan's=E2=80=
-=A6
->
-> --
->
-> macsec: drop the conntrack entry of delivered clones to fix a double free
->
-> This patch adds nf_reset_ct() to the skb clones that macsec delivers to
-> its upper devices, in handle_not_macsec() and in the unknown-SCI path of
-> macsec_handle_frame(). Without it, the clone and the original share one
-> unconfirmed conntrack entry. Concurrent nf_ct_ext_add() calls on that
-> entry can then double free ct->ext through krealloc().
->
-> > diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-> > index 240ba0ae07d1e..a50266490f4a2 100644
-> > --- a/drivers/net/macsec.c
-> > +++ b/drivers/net/macsec.c
-> > @@ -1090,6 +1090,7 @@ static enum rx_handler_result handle_not_macsec(s=
-truct sk_buff *skb)
-> >                               if (!nskb)
-> >                                       break;
-> >
-> > +                             nf_reset_ct(nskb);
-> >                               nskb->dev =3D ndev;
-> >                               eth_skb_pkt_type(nskb, ndev);
-> >
->
-> [Severity: Low]
-> The Fixes: tag points at b57dc7c13ea9 ("net/sched: Introduce action
-> ct"), but that commit only added net/sched/act_ct.c and did not touch
-> drivers/net/macsec.c. Is it the right commit to blame here?
->
-> This hunk patches the offloaded multicast clone in handle_not_macsec(),
-> which did not exist at b57dc7c13ea9. It was added later by
-> f428011b90ec ("net: macsec: support multicast/broadcast when
-> offloading"). A stable tree that has act_ct but not f428011b90ec has
-> no such skb_clone() for this hunk to apply to. The stable tooling may
-> still try to pick the patch up there based on the tag.
->
-> The other two clones, the untagged delivery in handle_not_macsec() and
-> the unknown-SCI delivery in macsec_handle_frame(), go back to the
-> original driver, c09440f7dcb3 ("macsec: introduce IEEE 802.1AE
-> driver").
->
-> act_ct is also not the only way an unconfirmed nf_conn can reach these
-> clones. Consider macsec stacked on a bridge with bridge netfilter
-> enabled. br_nf_local_in() and nf_ct_bridge_in() leave the entry
-> unconfirmed on purpose for PACKET_HOST frames. Such a frame can arrive
-> at macsec_handle_frame() with an unconfirmed ct attached, and then be
-> cloned the same way. That points at the macsec clone paths themselves
-> as the origin of the bug, rather than act_ct.
->
-> Would it be more accurate to cite these instead?
->
-> Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
-> Fixes: f428011b90ec ("net: macsec: support multicast/broadcast when offlo=
-ading")
->
-> [Severity: Critical]
-> This isn't a bug introduced by this patch, but can the same double free
-> still be reached through the macvlan multicast and broadcast receive path=
-?
->
-> This series fixes the macsec clones here. It also fixes the macvlan
-> source-mode clones in "macvlan: drop the conntrack entry of source-mode
-> clones to fix a double free". Neither commit changes the external branch
-> of macvlan_handle_frame():
->
-> drivers/net/macvlan.c:macvlan_handle_frame() {
->     ...
->                 hash =3D mc_hash(NULL, eth->h_dest);
->                 if (test_bit(hash, port->bc_filter))
->                         macvlan_broadcast_enqueue(port, src, skb);
->                 else if (test_bit(hash, port->mc_filter))
->                         macvlan_multicast_rx(port, src, skb);
->
->                 return RX_HANDLER_PASS;
->     ...
-> }
->
-> The original goes on up the lower device and keeps the unconfirmed ct
-> that tc act_ct attached at ingress.
->
-> macvlan_broadcast_enqueue() calls skb_clone(), so the clone shares the
-> same _nfct. The clone is queued to bc_work on the unbound system_dfl_wq,
-> so it can run on another CPU even without RPS. Broadcast is always set in
-> port->bc_filter, so no extra macvlan configuration is needed.
->
-> After that, macvlan_broadcast() clones once per vlan:
->
-> drivers/net/macvlan.c:macvlan_broadcast() {
->     ...
->                 nskb =3D skb_clone(skb, GFP_ATOMIC);
->                 if (likely(nskb))
->                         err =3D macvlan_broadcast_one(nskb, vlan, eth,
->                                         mode =3D=3D MACVLAN_MODE_BRIDGE) =
-?:
->                               netif_rx(nskb);
->     ...
-> }
->
-> For externally received frames, mode is a combined mask such as
-> PRIVATE|VEPA|PASSTHRU|BRIDGE or VEPA|BRIDGE. That never equals
-> MACVLAN_MODE_BRIDGE, so local is false. This skips __dev_forward_skb(),
-> which is the only place that would clear the ct:
->
-> drivers/net/macvlan.c:macvlan_broadcast_one() {
->     ...
->         if (local)
->                 return __dev_forward_skb(dev, skb);
->
->         skb->dev =3D dev;
->     ...
-> }
->
-> As a result, each clone reaches netif_rx() on the macvlan device while
-> still holding the shared, unconfirmed ct.
->
-> Suppose an nftables "ct expectation" rule matches on both the lower
-> device and the macvlan device. The original and the clones would then
-> run this chain at the same time:
->
-> nft_ct_expect_obj_eval()
->   nf_ct_helper_ext_add()
->     nf_ct_ext_add()
->       new =3D krealloc(ct->ext, alloc, gfp);
->
-> Would that free the old ct->ext twice, as in the KASAN report in the
-> commit message? With several macvlan devices, the clones could also race
-> with each other.
->
-> The only nf_reset_ct() in drivers/net/macvlan.c is in
-> macvlan_forward_source_one().
->
-> Should this path also get an nf_reset_ct(nskb) before netif_rx() in
-> macvlan_broadcast(), or in the non-local branch of
-> macvlan_broadcast_one()?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261203063745.75353-1-juanagusnicco%40gmail.com
+Performance:
+
+The measurements below cover both patches. Throughput uses vsock_perf as
+the host sender and a custom single-threaded blocking receiver in the
+Guest, with the receiver on CPU0 and the virtio-vsock IRQ/RX worker on
+CPU1. Each row has 16 accepted, balanced AB/BA pairs and a fresh Guest per
+state. The fixed-syscall campaign was collected separately; each table
+compares paired baseline and series runs from its own campaign. The host
+uses vhost-vsock.
+
+Accepted runs also passed byte-integrity, CPU-affinity/migration,
+IRQ-activity, host/Guest steal, I/O-wait and swap, sentinel,
+kernel-diagnostic, and applicable perf-validity checks.
+
+End-to-end RX throughput
+(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+
+Fixed-syscall stress test
+(receiver recv() size = sender write size; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+       recv() calls (baseline/series): 1048577/1048577
+  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+       recv() calls (baseline/series): 1048577/1048577
+  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+       recv() calls (baseline/series): 1048577/1048577
+  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+       recv() calls (baseline/series): 1048577/1048577
+  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+       recv() calls (baseline/series): 537756/525298
+  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+       recv() calls (baseline/series): 276505/263947
+  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+       recv() calls (baseline/series): 147233/132504
+  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+       recv() calls (baseline/series): 50990/33103
+
+Request-response latency
+(ping-pong RTT, 10,000 requests per state):
+
+  payload  baseline mean RTT  series mean RTT  change (95% CI)
+           (us)               (us)
+  64B               121.067           120.977  -0.07% [-2.45%, +2.36%]
+  256B              120.733           120.809  +0.06% [-1.69%, +1.85%]
+  4K                123.161           121.525  -1.33% [-2.87%, +0.24%]
+
+---
+Compared with v5, the performance suite was rerun with stricter validity
+gates, including host/Guest scheduling, steal, I/O-wait and swap
+monitoring, plus QEMU affinity and migration checks. Runs affected by these
+sources of noise were rejected, so the current results better isolate the
+RX batching improvement.
+
+v7:
+  - remove the redundant buf_used + len batch eligibility check and the
+    now-unused len arguments
+  - drop the 64K byte cap and virtio_transport_rx_batch_can_add();
+    the packet count advances by one per packet, so the post-processing
+    check ends the batch at 64
+  - remove the sk_prot and psock eligibility checks left over from the
+    notification-deferral patches, along with the associated single-packet
+    fallback branch
+  - restore the original trace_virtio_transport_recv_pkt() signature now
+    that the batching path adds only one call site
+  - rerun 4K, 8K, 16K and 64K throughput tests after dropping the byte cap;
+    end-to-end RX exceeded the v6 byte-capped results at every size, while
+    fixed-syscall RX exceeded them at 8K-64K and was 0.34% lower at 4K
+v6: https://lore.kernel.org/netdev/20261127062700.29387-1-physicalmtea@gmail.com/
+  - keep patch 1 unchanged apart from Stefano's blank-line nit, and add his
+    Reviewed-by tag
+  - drop the metadata-budget helper and the rx_buf_full() batch boundary
+  - apply Bobby's receive tracepoint refactor in the batching patch
+  - remove the locked helper's batch-specific parameters; return packet
+    validation status and keep the continuation check in the batch caller
+  - keep sockmap eligibility checks at packet boundaries without taking
+    sk_callback_lock
+  - move notification coalescing and deferral to a separate follow-up
+    series
+  - update the performance measurements and add fixed-syscall stress results
+v5: https://lore.kernel.org/netdev/20261103041134.33310-1-physicalmtea@gmail.com/
+
+Jia Jia (2):
+  vsock/virtio: split socket lookup from locked RX processing
+  vsock/virtio: amortize RX socket locking for stream packets
+
+ include/linux/virtio_vsock.h            |  22 ++
+ net/vmw_vsock/virtio_transport.c        |   7 +-
+ net/vmw_vsock/virtio_transport_common.c | 310 ++++++++++++++++++++----
+ 3 files changed, 285 insertions(+), 54 deletions(-)
+
+
+base-commit: 8df0638138d3e0344fd1fb36cf2d1ca1cf5028f0
+-- 
+2.53.0
