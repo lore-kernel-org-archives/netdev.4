@@ -1,63 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348665;
-	b=pi5rIlD84HfkD1iM8OV77pO0AgbeGK5VJcfqtqKYT45JymDo3mOiuMORkUh58ketpRID
-	 ZsMejVgOdPdpE8l0xbxE5WoJxPJN089OW6cMvM43EWU3qH24Wk1roE1F/qopCTQU9vtPH
-	 reTXMT+lFrW2BWJnVpeyzIDFzHOGX/eqrE8Re7+gDvc/z2nMX6DXx81FpzI8CJVqzfGiI
-	 v7i+uD4DdFJCJi5BRj9Flf5dpfVQFrYatEFFu5BzqwNz1IkB8dhJYj3d5RspFhXM5KARz
-	 NZOTTnOxg74sUmnW8R4QTIbb2eDQRkwFipju+xJKNCPbVYvu9a3CXHtMcfo1SbMFYig==
+	t=1796348682;
+	b=xxA6MNIUlC+hEFVJvjuiZZnzmX9BOfARO7JZF9EYdlKFSgxHd4zshiCn+JYBtPXsb5nH
+	 eUvS3SPWDYGbqsXa5H4MgAFFCmunliyIVriWXRNFRpzMoAwXk8FYC7Cpo6eUK2k8n7g8J
+	 R7Af0FMf068qbpA1r9DbPErzuyr49mbt6c9TPTYhbOMaSz9y2kFhiwe7g75V7iSX6uYI6
+	 532Cw7Bc6xy3/8ByEpN1czbk5jda9dGmlgcYo5S5cUAiKkL/fT/QIcp0ex+gKIgGV5QIE
+	 SXOi1sgeBAiQ+A/E6CF3OnrcoSSRpYczzQLYo7Jex2LrrGIA+wEtYXJNrYP74OWuT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348665;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=uiwpBQxz19Ts7Bu3X+x0dTM2OOg4FU5ZQSrEKBMxec4=;
-	b=BImkrH/0o7+vtYCXaI0P2Iy3gCNCXmqpePNi7E1XvEaUXy3Zsky+mD1Nwj2MHetYcy27
-	 r9A/d0HubG8N9VcuG0qYygJ1iv2FlSOezbP8nLYLEe7le3JfFwTMtnFuv5xLEW107aISB
-	 pPODanw315oDmXvufzjhs+cKwzezBauy/Hw242dcZGEinQmC6JI2M0xmMzoUSjWoX4+2j
-	 EUf0tuHYCsQtSFzXoJvUzdAC0htzXzi8iTALwrkDEkyCUSDvlJWMFRTmWkNUAg94UUGSn
-	 sGopUh7u4kFUxoykZOpar3wQvlYStyUugPGPWo2Ny7z7//RFZYBvPI+XuV8GODQm0nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348682;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
+	b=LMIaCbOIQdn2THILE1aehvMR7kCpmY8ApsAGIRt5oJqtUB9HpKocelH5+W9CKEdi/K5r
+	 aOQ68VBHc5hwj4lEBH34O9nXlYXkFj12SVGLwksLkoPQzr9KHYBL90BIV1ILql7mWp1Re
+	 Lr9w4Oe/uMWA5ZCK+bUejjFIf/4n//YcvIZIl3FcNYGULOzk0QQpTRj5n/RIzQy/sghvk
+	 x3zTqWBlZsOMOSSV3RYSdDQwOgxbGEXhiLlGUkOtKJCJj7qH/EOA4KeEOWOnPRQH2cQuw
+	 N+BPgHYSw9T/dtCEQoah92SGDVcC+PvydL10mIWtd37X1rWGo1Lizudn8lpGn1dbiLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A+WSxyPw;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="eZH2U/4x";
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E07606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E07606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FAB606A330
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FAB606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A+WSxyPw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=uiwpBQxz19Ts7Bu3X+x0dTM2OOg4FU5ZQSrEKBMxec4=; b=A
-	+WSxyPw2Y4t6ALskjnpT6F0G+hFxdP03XnvFG/QyHBU8+GdMQ4hrBPuO7+zY1LTA
-	Bd2fRQoDqDLFUk2Vb0uT8IYPNUmwYnhanY5wdYvCFZ8VnXqhYdW1g1p2lWz78g4U
-	7RbpmFkDD3Aev5QS6WIlFrJFkCjwBVj53G3phxetF8=
-Date: Fri, 4 Dec 2026 09:43:41 +0800 (CST)
-From: "Haoxiang Li" <haoxiang_li2024@163.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	horms@kernel.org, tuong.t.lien@dektech.com.au,
-	netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net
-Subject: Re: [PATCH net] tipc: Fix skb leak on multicast synchronization
- failure
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <179631732293.3305.14318869357321366702@kernel.org>
-References: <20261203165440.1053583-1-haoxiang_li2024@163.com>
- <179631732293.3305.14318869357321366702@kernel.org>
-X-NTES-SC: AL_Qu2SBP+ft04p5yWfYekfmUwSj+s8WsO0vf4i245fO5B+jCfp8zsiV2NFGEr73dqwESSpojG4dChuzMtLTYJlcJI0of1wD+mWmkHBgMqgaevowA==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eZH2U/4x
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38355b03cb8so640431eec.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 17:44:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796348681; x=1796953481; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
+        b=eZH2U/4xpxpBrVkj8GbnRTwR8YlIb0Mc+ZZUcIvt09uU8/RnHgdsPWSFM5jAIQk3Jx
+         nGfsz/v4JjOo8Nh7l21WGMHUKGgd6otlfLtzZqoY9e9JeUrVxqv9kx6iZt0oPAdfSZss
+         X3LcZzyqqOGXymM9JhijQ0ZKLwVFjAp49oGMLFQTEteh8uh/P1eGCnhud7YBjE4bdnHK
+         915SWwYd90sY6F35bYEnNyspFMG3oQALpWLkQzCUgulwtoW6Sj1Z+6m98eP5Ohur3xbJ
+         PR6Pn78eYSu1VhHmYvLhcbCoQkFEU8oih+UZ4Ild7yffJ5boHh2zKZlZydPF8kZqVq+J
+         bnfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796348681; x=1796953481;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Zx1TwbMFX1cBjbO6JMZe+5cYxCmRsevxT6p7nuMZJjE=;
+        b=DI3pxyPdEa5TSJQBNUHLNJVnumnKTRstXOqEjR4vPns8bWA1H5Za0asO/yrae1jfQZ
+         nPfRmwCqUPrueEKvD+ADquhXay3GndikRNwNlBE6NjzIdL2WzswJ7P1Vme2qbp6rNmor
+         d5+gKp3HMlv1PGF1cPJzSlFewdeCEKMV5A3nLEn9SbnZw3F7p9/TOREg2mboVbEpgj+C
+         wkJT4Wa5GUdxZGhfp/JXwnG8QdKae3G83wcMdu/JRbMsBTqibAi/+YK1J6Og0nv0ugON
+         4QvFzuU9FpaWamFWIgxktGte5kwrEqVYrFQXI//hqC4/1uz/fXGvaYhV8Ri6u0yu3rJS
+         GTQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbf78Poc23yUUh8WmMJAanSa4sfTav1jAdhgopSu2Npt6i/rPdP2V6V2nkqiV2DQGvdD3/y2k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DHnLXebh2tFtfQWaBjQcvTjVCzaIdfdINh41nPKH0rvyuoFGZ
+	Wxft2tDLeM7kUl7jyuOubfX9QMplDvvynVf+vgZ1t8L3pYHvGyyxHM/KMJykLFW1znyGUFeZtxg
+	1Ww==
+X-Received: from dyckg8.prod.google.com ([2002:a05:7301:d188:b0:383:15bf:9a20])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8a:b0:386:c724:cc68
+ with SMTP id 5a478bee46e88-38751fc4e22mr678780eec.2.1796348680742; Thu, 03
+ Dec 2026 17:44:40 -0800 (PST)
+Date: Fri,  4 Dec 2026 01:44:14 +0000
+In-Reply-To: <179573157826.3135.7446124224703168884@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,20 +78,33 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <32de2f3d.14a0.1a23eb8b30f.Coremail.haoxiang_li2024@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:bigvCgDXf0HNGhJr2KJ7AA--.5157W
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7g0Zh2sSGs3XQgAA3G
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Mime-Version: 1.0
+References: <179573157826.3135.7446124224703168884@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204014414.938480-1-elkin@google.com>
+Subject: Re: [PATCH net] nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
+From: Elkin Cruz <elkin@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, irogers@google.com, 
+	stable@vger.kernel.org, Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-CkhpLAoKQXQgMjAyNi0xMi0wNCAwMTowMjowMiwgbmV0ZGV2LWJvdCtzaW5mb0BrZXJuZWwub3Jn
-IHdyb3RlOgo+Cj4gLSBIb3cgdGhlIGlzc3VlIHdhcyBkaXNjb3ZlcmVkLCBlLmcuIGhpdCBpbiBw
-cm9kdWN0aW9uLCBoaXQgZHVyaW5nCj4gICBkZXZlbG9wbWVudCwgc3l6Ym90IHJlcG9ydCwgbWFu
-dWFsIGNvZGUgaW5zcGVjdGlvbiwgTExNIG9yIHN0YXRpYwo+ICAgYW5hbHlzaXMgdG9vbCBzY2Fu
-Lgo+CgpJIGZvdW5kIGl0IGJ5IGEgc3RhdGljIGFuYWx5c2lzIHRvb2wgSSB3cm90ZS4KCj4gLSBX
-aGV0aGVyIHRoZSBpc3N1ZSB3YXMgYWN0dWFsbHkgdHJpZ2dlcmVkLCBvciBpcyBvbmx5IHRoZW9y
-ZXRpY2FsCj4gICAoZS5nLiBmb3VuZCBieSBMTE0gYW5kIG5vdCBwcm92ZW4gYXQgcnVudGltZSku
-IElmIGl0IHdhcyB0cmlnZ2VyZWQKPiAgIHBsZWFzZSBpbmNsdWRlIHRoZSBzeW1wdG9tcywgbGlr
-ZSB0aGUgc3RhY2sgdHJhY2Ugb3Iga2VybmVsIG1lc3NhZ2VzLgo+CgpJIGRpZG4ndCBoaXQgdGhp
-cyBkdXJpbmcgcmVhbCBydW50aW1lLgoKQmVzdCBSZWdhcmRzLApIYW94aWFuZyBMaQo=
+On 2026-11-26, netdev-bot+sashiko@kernel.org wrote:
+> - [Critical] The patch is incomplete.
+
+Yes Claude (sashiko), you are correct. Gemini confirms this is as a real
+pre-existing double-free (since d3e4dfe060cc).
+
+I will respin as a 2-patch [PATCH net v2 0/2] series fixing both the
+use-after-free in nfp_ccm_mbox_skb_return() and the double-free in the
+timeout path. That way we get rid off two bugs in one hit :).
+
+Thanks,
+Elkin
+
+pw-bot: cr
