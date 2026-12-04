@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354588;
-	b=cp7Y1FSbuXHyAGoq69TzRjQJo3ZlpMq3vEUOFDkF1lcfEbZopxLlofJiiKvRywazpqv0
-	 +YAc1kVjH58pHSsHfue8OCEPZcOpOWeASiFnQW9Gey483RCKZAIGbmTyOBDmP+R7budIn
-	 q/Blw1iA4nRfVHtFy/1Vs4wvh+GCk7PYQShaPzyPRQLV5tupuuruYLXUxEEf35j3137Ho
-	 He33ts4zPvX5ctHTViDzRRrNYzXofQb5LUjOuNByYVVyGyBLmyJiEE2C0oZZ0a1TsGOwm
-	 psFdZ1+fCosG0mZAk21FoFmfqB13+1mXFVl8NUXCjtbl2vZaGGbvZ3nT9vZh5kctnuA==
+	t=1796354845;
+	b=1c/iQf04WZ2DvqEZx/p+MK8QJ+3M3PC7WmNCbyIZQv6PBAQfVUhy7gvfZVIrHRfZH+LZ
+	 BJWqmDDVKIY9qNVbCDmukGAbeXz1sAw2lfTUTc76mOqDsQPqSA/a283rLBMrLtC3L1gMr
+	 x4uK/zSzPwP5q591xRWYiN2CLt4q1/3ePMOhdPT6Bi4Ij/pjzh4Yykm54G4UXHn3yCCrF
+	 qTw4gZfM5x2d2gCuduzR8YykNpPWbq3A3RcQiyUB03L7It63TZhpY/7Rl3zpf3PFh708r
+	 udD3xJgTkGyekDwx3wjr8b/edzzi95eMqDaZvfVHhxfm1bb4cWGVoyQlsRYmzs1bzzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354588;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cgIZc+smUpvc3Cq5FAropJT2832VSMTPyYN2drykR+s=;
-	b=IHhIXnBBiuKS87yEEdjwPGcmQB7yvk4YQk7fE9yd3pmTN0Z2/jHbT1UvElsrF40Q1txQ
-	 MkSgQMJcm/2vTHZSMkecrhYrUbiXOeRrIFkLFeMUZzpZ3w/B+TCv7mDBl9Wnc+hM/n6wO
-	 gwxiIJaALrKkJrtd461SJPtz9vYslKsM8ItIKn3C9hsdMiC4feLfmalo8OoVeTgUa2kua
-	 Sirs3DZ5oXCR+MCIy+5XiNtnBj20xkIiSFbLC7nvgS4DAdXdEmWjAUca+3pxd0K0G9flm
-	 AqZvGriZiXALT/fe/Q9qTmvZ9BH3X2mZ/0lpX5yqPKNZ6FqzochcQFapf5fDy+3rjkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354845;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7jAK6EQcLGdhR3ZECqWFzCgUqudbcVUK3syOPYVIgP0=;
+	b=viJLG42p4o1jzz1BUbKHpI9/WnhHDbH2MpZfcuIZ576L4ZdrCHCbSmNkzTP+EEocK0dm
+	 Gefjj+Tk6qnYx1vpSifcAC6pQMt7ke0vIygYYRMOh6wH7IDnsSlNus6J7SK1QNxs8RH6D
+	 Ui4P3yageKJLdBtRe9wjZN+rfd15dA39pwJJYwx8DrE4CLYXNoAfnBsGEDbYAQJsI+gE4
+	 VYXqIrGy8XvWmJLl3NXQeoVf2V78TRpKhlYmEBUaBOFKV/BQ5Xx8sezNbvZOguhj70mKh
+	 DK7eBxcpfwpA9ZnqNwajkPfMu3LakjmUgts3XoNrDgghsyld+LoWx862epcWDILA+6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=fD6cxrbN;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8446C606A335
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 03:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8446C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=fD6cxrbN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796354585; x=1796613785;
-	bh=cgIZc+smUpvc3Cq5FAropJT2832VSMTPyYN2drykR+s=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=fD6cxrbNaaKgDN+he+bpDcRlu90gdxc6niamYPQRg6AJGOMV3UUBnozA4ZveP/B0T
-	 F+WkEvRiwJF7VHEJ0RySsp9WU2K1BYhP/ovknjU46pIG5rYwYd9oy+7JlsYdPJhTtH
-	 i+GoAV3hgVBAAuiIOzYcBQj2qF+b6eDr//0R2xims6fm1ZnI6+Vy9EcGNJISZABNa7
-	 u6OpKXRxciyWUMvwFIx7xmS0wzszlc2cqLoX2529K26aOhcbJSkhzd3bO67jM48b9c
-	 bvr6zI1fWch6T3uFJ6TGTrytZhODLWH43v2B5MkrqqfY9vBbYbpAazDmv14mq5PTy1
-	 nx1kLxl4G7Npg==
-Date: Fri, 04 Dec 2026 03:23:00 +0000
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, "jiayuan.chen@linux.dev" <jiayuan.chen@linux.dev>, Eric Dumazet <edumazet@kernel.org>
-From: Paul Moses <p@1g4.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me
-Subject: Re: [PATCH bpf] bpf: Check and set TCP congestion control from the same name
-Message-ID: <2R3IejGOudqccITwe2YD7Iz6tMgFlLhGy12eQ3HWVSx-QgFb0uWBGA_WKHCHq0967iKpsbRJL4sEpxGciBlGFKs6kwBBauQLCWEiza-qes8=@1g4.org>
-In-Reply-To: <qVyjBs4fA87qgSvGbo9KspoEi9kwKcz8aWAk0pGKhtcga_57xW_R4fOeieK1HnoWP5TmgZbXBUXzXzk9jFtMvkvoBjLLsuJpnrfIQII52KU=@1g4.org>
-References: <20261130065659.621451-1-p@1g4.org> <DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com> <qVyjBs4fA87qgSvGbo9KspoEi9kwKcz8aWAk0pGKhtcga_57xW_R4fOeieK1HnoWP5TmgZbXBUXzXzk9jFtMvkvoBjLLsuJpnrfIQII52KU=@1g4.org>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 860211a5a16fbc89252b66de6e722ecd9da3e90d
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1F5606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 03:27:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1F5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso565620d50.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 19:27:25 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796354845; x=1796959645;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7jAK6EQcLGdhR3ZECqWFzCgUqudbcVUK3syOPYVIgP0=;
+        b=u7TrAS2MZm/pZEZ+vvDm6kwvt0amnIDs+V3w85oL7VR/5SKibIaDPFAh6hP030WgMH
+         XwLvw5pl3O3C+DvojFyiXdrNrAa0NHoIFSafF4WdPrEEPWeDwqhedsCFvm4FNm8q973C
+         eh7kCeQ9j3WZHQxQVzHPABxRPF49VuVDACOyhaCVso0JDxviODQgdrSPTwDQnge/wVDX
+         HZSUGugbLgDshZI/FuQjHMYkwD47Zpy7UVnJzm/RrZo2uQKuovi4GvwhBYxx+fO6YJSg
+         4Zsd+RSnedCSpbwGWwJXgaiVwMbfnf6RTrhHlX/xAqZ9zZIGr/A6iDk7LF5VlQ1bGNXu
+         hdMA==
+X-Gm-Message-State: APuU4Z/40SUidkRYFEcP/mJIO7xJOr8RI6/9t+RWcxNy529Rp5FAMhjr
+	EE+CsERGcZ9s59OsKjn0Ul7T2uf/vV6kLht0sX7LrKnFrmXCMXhNeAADNsW9QoYD9X0=
+X-Gm-Gg: AZFdTZf0r4CCXVmEaQ7/IWFPlABiyEDMhdbLdmrcOb3nyNuZi5fZJKqycHStbL7UTnG
+	7noFn6nOiplJz3S2yhlJBVG+BkaKanidoBC+zyJWKClkHAEUg4+1FUIl1dRB4XvafstF37zPxeh
+	poyw9lMKyb/yVSvKfNCzZEmxRyQwv0CQrT2iqQw4kVFQ7ArGNVibk8TdJPv/CmuO/zQ27FI8Smx
+	yatwlSxKAEBnhkA7mwjjXJQ7GglFyEoJzTjeMGsiI4ZzZ4bwOnyXTuE8NxuZcmq+x8bmhcPT/EI
+	cRnb/ogouzrU+m4DckiIPkbSbyG5H42EF/ySnz5R28sjuk4gNdna8QZZ7xecPnqnJs6N3N2vDso
+	N35vReqA/mUNMTczfqY57XyYgGi13bv/BwZbxexjBPfmSkPVGVK1xtg38HY/Vv61BmCLNEar6rG
+	GbYzM8qn4+v+dW1IVma8TepLdCZhyAGolLUaDxvPGwc8P459Z/pD3bR+vH5teV/sYiucl1rtrrK
+	mAuf6/7iVoBRGniR/mwax46lu5SsB8BezO0na12BHpvZ7DPm5AjBjo+MMhwaJnNNQUE68oZJJ1k
+	TBixsn3Db3HBXNyp7IQJTGqj5GiK33FX+L4qrYveP7of0o25HeivTfg+W/5DxCMAHaGW6BnQJT1
+	ZKbIkueBcwpYcCyjxsUtqa/hak5Mxx6XQ+C16rA78hEgbWPJDj9iQ
+X-Received: by 2002:a05:690e:140b:b0:67d:c165:7f0c with SMTP id 956f58d0204a3-67f6f54751bmr398685d50.54.1796354844547;
+        Thu, 03 Dec 2026 19:27:24 -0800 (PST)
+Received: from localhost.localdomain ([71.68.170.161])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm502370d50.13.2026.12.03.19.27.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 19:27:23 -0800 (PST)
+From: Joseph Telaak <joseph@telaak.dev>
+To: netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH net-next v2 3/3] net: stmmac: Add Siflower SF19A2890 glue
+Date: Thu,  3 Dec 2026 22:27:22 -0500
+Message-ID: <20261204032722.559-1-joseph@telaak.dev>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,217 +82,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thursday, December 3rd, 2026 at 12:01 AM, Paul Moses <p@1g4.org> wrote:
+The netdev-ai review of this patch [1] raised two points beyond what I
+answered on the sashiko.dev review (NVMEM=n, and the delay flags where
+the lines are left alone), which v3 will fix as said there. I tested
+both on a GL-SFT1200, changing its device tree for each case.
 
-> On Wednesday, December 2nd, 2026 at 9:59 PM, Alexei Starovoitov <alexei.s=
-tarovoitov@gmail.com> wrote:
->=20
-> > On Sun, Nov 29, 2026 at 10:57 PM Paul Moses <p@1g4.org> wrote:
-> > > BUG: KASAN: invalid-free in tcp_cdg_release+0x38/0xac
-> >
-> > A route with "congctl cdg" gives the same splat without a race.
-> > tcp_ca_dst_init() replaces icsk_ca_ops and keeps the state of the old c=
-c:
-> >
-> > =09=09bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
-> > =09=09icsk->icsk_ca_dst_locked =3D tcp_ca_dst_locked(dst);
-> > =09=09WRITE_ONCE(icsk->icsk_ca_ops, ca);
-> >
-> > icsk_ca_priv[2] is ca->gradients in cdg.
-> > With TCP_FASTOPEN_CONNECT and TCP_FASTOPEN_NO_COOKIE:
-> >
-> >   connect()              TCP_SYN_SENT, tcp_connect() is deferred
-> >   setsockopt("bpf_cc")   ->init() sets icsk_ca_priv[2] =3D X
-> >                          icsk_ca_initialized =3D 1
-> >   write()                tcp_ca_dst_init() sets icsk_ca_ops =3D cdg
-> >   SYN-ACK                tcp_init_transfer() skips tcp_cdg_init()
-> >   close()                tcp_cdg_release() does kfree(X)
-> >
-> > tcp_ca_openreq_child() doesn't clear icsk_ca_priv either.
-> > bpf_cc->set_state() can write it in tcp_disconnect() before listen().
-> > The child gets a copy and tcp_cdg_init() doesn't reset ca->tail.
-> > With tail =3D=3D 255 tcp_cdg_grad() writes past the end of ca->gradient=
-s.
-> >
-> > Both should reset icsk_ca_priv and icsk_ca_initialized like
-> > tcp_reinit_congestion_control() does.
-> >
-> > pw-bot: cr
-> >
->=20
-> Oh wow, thanks.
->=20
-> tcp_ca_openreq_child fix looks dependent on this, should it be one series=
- or count on
-> it being merged by the time I finish and describe dependency in cover?
->=20
-> https://lore.kernel.org/bpf/20261130041156.295524-1-jiayuan.chen@linux.de=
-v/
->=20
+> These flags are set whenever the calibration parses, and
+> plat_dat->phy_interface is never checked. Does this make probe fail for
+> any phy-mode other than rgmii-id?
 
-Unless Eric or someone else is still working on this, I'll take a stab
-at it.
+Yes. v3 will leave the delay lines alone for modes other than RGMII,
+and bypass the RX line unless phy-mode asks for an RX delay. With that,
+rgmii-txid passes traffic with the calibration given. rgmii and
+rgmii-rxid cannot work, since the TX line has no bypass, and the binding
+will limit phy-mode to gmii, mii, rgmii-id, rgmii-txid and rmii.
 
-Can we restrict bpf_setsockopt(TCP_CONGESTION) to .init for BPF CAs?
-Does anything need it from the other callbacks?
+> The binding describes byp_ref as the "RGMII transmit reference clock".
+> Here the clock is enabled, but the handle is dropped and never stored
+> in plat_dat->clk_tx_i. No set_clk_tx_rate or fix_mac_speed hook is
+> installed either.
 
-It's not just cubic, I also got the highspeed splat below.
+The SoC divides it itself. With the link to the switch forced to 100
+and 10 Mb/s, both run at line rate (93 and 9.3 Mb/s) with byp_ref at
+125 MHz. Setting byp_ref to 25 MHz stops the 100 Mb/s link, so v3 will
+keep leaving its rate alone, and the commit message will say why.
 
-https://lore.kernel.org/netdev/20261109172356.3113732-1-edumazet@kernel.org=
-/
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/message/20261201-sf19a2890-gmac-v2-3-8d2c513db496%40telaak.dev
 
-Unable to handle kernel paging request at virtual address ffff70011033cb63
-KASAN: probably wild-memory-access in range [0xffff8008819e5b18-0xffff80088=
-19e5b1f]
-Mem abort info:
-  ESR =3D 0x0000000096000005
-  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-  SET =3D 0, FnV =3D 0
-  EA =3D 0, S1PTW =3D 0
-  FSC =3D 0x05: level 1 translation fault
-Data abort info:
-  ISV =3D 0, ISS =3D 0x00000005, ISS2 =3D 0x00000000
-  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
-  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
-swapper pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000042256000
-[ffff70011033cb63] pgd=3D0000000000000000, p4d=3D000000013f5ed003, pud=3D00=
-00000000000000
-Internal error: Oops: 0000000096000005 [#1]  SMP
-Modules linked in:
-CPU: 0 UID: 0 PID: 54 Comm: ca_highspeed Not tainted 7.4.0-rc5+ #10 PREEMPT=
-=20
-Hardware name: linux,dummy-virt (DT)
-pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-pc : hstcp_cong_avoid+0xec/0x898
-lr : tcp_ack+0x2b3c/0x4568
-sp : ffff800084317450
-x29: ffff8000843174a0 x28: 1ffff00010862ec7 x27: ffff800084317638
-x26: 1fffe00001a132b2 x25: ffff00000d099590 x24: ffff800084317620
-x23: ffff00000d098dc0 x22: 0000000000041404 x21: 0000000000000001
-x20: ffff8000821dc680 x19: 0000000000000003 x18: 0000000052efde4c
-x17: 1ffff0011033cb63 x16: 00000000ffffffff x15: ffff8000819e5b20
-x14: 1fffe00001a132bd x13: ffff00000d0995e8 x12: 0000000000000000
-x11: 1fffe00001a132cf x10: ffff00000d09967c x9 : dfff800000000000
-x8 : ffff8008819e5b18 x7 : 0000000000000000 x6 : 0000000000000000
-x5 : ffff800084317620 x4 : 00000000000008a0 x3 : 0000000000041404
-x2 : 0000000000000001 x1 : 000000001dcf62c9 x0 : ffff00000d098dc0
-Call trace:
- hstcp_cong_avoid+0xec/0x898 (P)
- tcp_ack+0x2b3c/0x4568
- tcp_rcv_established+0xe34/0x2250
- tcp_v4_do_rcv+0x198/0xab0
- tcp_v4_rcv+0x15b4/0x1d68
- ip_protocol_deliver_rcu+0xb8/0x2b0
- ip_local_deliver_finish+0x248/0x498
- NF_HOOK+0x18c/0x1f0
- ip_local_deliver+0xfc/0x160
- ip_rcv_finish+0xd8/0xf8
- NF_HOOK+0x18c/0x1f0
- ip_rcv+0x74/0x98
- __netif_receive_skb_one_core+0xb4/0xd8
- __netif_receive_skb+0x28/0x110
- process_backlog+0x3fc/0xed0
- __napi_poll+0x9c/0x420
- net_rx_action+0x3b8/0x850
- handle_softirqs+0x30c/0xc20
- __do_softirq+0x18/0x20
- ____do_softirq+0x14/0x28
- call_on_irq_stack+0x30/0x58
- do_softirq_own_stack+0x20/0x30
- do_softirq+0x88/0xe8
- __local_bh_enable_ip+0x190/0x258
- __dev_queue_xmit+0xaf4/0x1bd8
- ip_finish_output2+0x884/0xaf8
- __ip_finish_output+0xbc/0x238
- ip_finish_output+0x24/0x278
- ip_output+0x1b0/0x2a8
- ip_local_out+0xb0/0xd8
- __ip_queue_xmit+0xa40/0x12e8
- ip_queue_xmit+0x40/0x78
- __tcp_transmit_skb+0x14d8/0x2a90
- __tcp_send_ack+0x1f8/0x4f0
- tcp_send_ack+0x48/0x78
- __tcp_cleanup_rbuf+0x1d4/0x358
- tcp_cleanup_rbuf+0x94/0x430
- tcp_recvmsg_locked+0x157c/0x17e0
- tcp_recvmsg+0x180/0x380
- inet_recvmsg+0xa4/0xc0
- sock_recvmsg+0xc0/0x140
- sock_read_iter+0x128/0x1a0
- vfs_read+0x2f4/0x3e0
- ksys_read+0xac/0x128
- __arm64_sys_read+0x84/0xa0
- do_el0_svc+0x134/0x1e0
- el0_svc+0x40/0x100
- el0t_64_sync_handler+0x40/0x100
- el0t_64_sync+0x154/0x158
-Code: d000250f 912c81ef 8b100de8 d343fd11 (38e96a31)
----[ end trace 0000000000000000 ]---
-Kernel panic - not syncing: Oops: Fatal exception in interrupt
--------------------------------------------------------------------
-watchdog: BUG: soft lockup - CPU#1 stuck for 26s! [swapper/1:0]
-Modules linked in:
-irq event stamp: 65975
-hardirqs last  enabled at (65974): [<ffff800081718834>] arm64_exit_to_kerne=
-l_mode_preempt+0x24/0x30
-hardirqs last disabled at (65975): [<ffff800081716d4c>] el1_interrupt+0x24/=
-0x58
-softirqs last  enabled at (14116): [<ffff8000800102a0>] __do_softirq+0x18/0=
-x20
-softirqs last disabled at (14141): [<ffff8000800102a0>] __do_softirq+0x18/0=
-x20
-CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc5+ #9 PREEMPT=20
-Hardware name: linux,dummy-virt (DT)
-pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
-pc : cubictcp_cong_avoid+0x538/0xb60
-lr : cubictcp_cong_avoid+0x424/0xb60
-sp : ffff800084327430
-x29: ffff800084327450 x28: ffff00000d989608 x27: 0000000000000000
-x26: 1fffe00001b312c1 x25: 0000000000000002 x24: 0000000000000000
-x23: 00000000b33cdfee x22: ffff00000d98960c x21: dfff800000000000
-x20: 0000000000000001 x19: ffff00000d988dc0 x18: 00000000c282dd2b
-x17: 1fffe00001b314a5 x16: 0000000000000007 x15: dfff800000000000
-x14: 0000000000000002 x13: 0000000000000003 x12: ffff8000821bd280
-x11: ffff00000d9895e8 x10: 0000000000000000 x9 : 0000000000000000
-x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
-x5 : ffff800084327620 x4 : 0000000000000155 x3 : 0000000000045706
-x2 : 0000000000000001 x1 : 00000000c283962b x0 : 0000000000000000
-Call trace:
- cubictcp_cong_avoid+0x538/0xb60 (P)
- tcp_ack+0x2b3c/0x4568
- tcp_rcv_established+0x508/0x2250
- tcp_v4_do_rcv+0x198/0xab0
- tcp_v4_rcv+0x15b4/0x1d68
- ip_protocol_deliver_rcu+0xb8/0x2b0
- ip_local_deliver_finish+0x248/0x498
- NF_HOOK+0x18c/0x1f0
- ip_local_deliver+0xfc/0x160
- ip_rcv_finish+0xd8/0xf8
- NF_HOOK+0x18c/0x1f0
- ip_rcv+0x74/0x98
- __netif_receive_skb_one_core+0xb4/0xd8
- __netif_receive_skb+0x28/0x110
- process_backlog+0x3fc/0xed0
- __napi_poll+0x9c/0x420
- net_rx_action+0x3b8/0x850
- handle_softirqs+0x30c/0xc20
- __do_softirq+0x18/0x20
- ____do_softirq+0x14/0x28
- call_on_irq_stack+0x30/0x58
- do_softirq_own_stack+0x20/0x30
- __irq_exit_rcu+0xec/0x2a8
- irq_exit_rcu+0x18/0x78
- el1_interrupt+0x3c/0x58
- el1h_64_irq_handler+0x14/0x20
- el1h_64_irq+0x78/0x80
- default_idle_call+0x98/0xb0 (P)
- do_idle+0xdc/0x1b8
- cpu_startup_entry+0x60/0x80
- secondary_start_kernel+0x1d4/0x208
- __secondary_switched+0x74/0x78
-Kernel panic - not syncing: softlockup: hung tasks
-
-
+Thanks,
+Joseph
