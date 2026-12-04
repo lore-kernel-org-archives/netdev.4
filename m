@@ -1,70 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364954;
-	b=dP2RFe5Zki4r+WYxdM4qK05D4gV0qP//4zr0ix6/e9NUMQqta9xH5JiZIhKBca+pzr4i
-	 s7Dsk5sU8un7wghezsNsOysapuMJQFzXnXswCGaESB8p8AMq18hJAQRsGeete3mk3NkaH
-	 BuguX0PRdcK5UGmO0k97Z+Uvey1t8m5zbjoDQmfhX8x1GurytCQz8ellXROYbWkmm/hgq
-	 Mj5vJ636PSBk2rUrq/W+Lv54GXRBPVV1MY6EoyVFP7h1gcuDyLtxMnWEcQJqNrNaL+M1m
-	 Z55QiRAL7YFCQgdmw7gixqGgIOziyC6zVeQU55DDWuFEt8sivuqZ4bJenFSk8Wt0tkw==
+	t=1796364973;
+	b=ag04FS+ANZNn13QWS31J9sinYHiQDKNrqa8XmvYjA6fglui1uvUs7wWDNlRmm5HY1Zgp
+	 fVRQPy5w9swXXJa//w5eD36rZ+ekm7UmsqstxEM+R432A2uL3wktGnwPceIhRi2HCnYO6
+	 YaQNKDlGJU7+9dLJUbOglWZd9kwre0ghxUwfoTJlQHC/ejlSdaWvskO6M5RwZFFCf/MVq
+	 13dph8LMsaF866APMXhuYV+0tlBxjf7FkrkHaFSxxpSmo+PulB5XRZy6xdWYIRClFqGLy
+	 B6ClIF0v/0I45VQ8HRviCrF/FXWH7rZcmJJrFvesBGrtY90iwsoL2UHE/2t/Er78VtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364954;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Kty5aNeH4sMLe+k8qdIJrn9e+qom94BIRWCuiS9OKk=;
-	b=fxt2ipO+K4GWpxrjjXXPDH4O77Sskv7jXCqdO9PnsMBclqQIjBu2ZPkZum1ZRZSGTNds
-	 I8xNclHXGLPdMrYtM950CgXV08JntPg4HfZb7EWtBA5Iw37TM8AO0ThKukupxy3hx1DB2
-	 mCCiCXLnDi4KY2YKpmA8GtZR7ej4+R8i3bfAVPfQ0LfBxcBhmdBqx0ZVC28GTrRSuzftk
-	 oTjU1chZZJSOj4vAff+ZCnldkNowmzs1T96MmUDFS7OyGbrfBLTSLdA/R84qi73dL8D3X
-	 DyFjRDKL3WKP3zqsXXhdxMP/TalhliquqQycjN8t4zmIy63fC3uY8lIBFLiZckVWTPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364973;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oi9M5NjE0sVDv5KzMtZ0p8UJQXWZVQ2NuUEwJM15rxM=;
+	b=39Wui/23xCzjBJZm/AhMvCkzoDknS8+C4uQ/yQbNw242GsgoyNfY/eriKpr00/Y7I+0f
+	 GZ7chzgzwWbegQWXJbT7VMdThpg9r1xOp5iZgLndkoY+42ObCxO/f7OFgLQwaysRmYIya
+	 ieu3kCl0cC+WWr8uMfojhCu8XLLpGQIztUp9clue2tVMs2AQdyKQKvAOkaQ5mNZ6tDvpP
+	 gQJdjzRwyI0bemJ0w4zYC+tDrUFGC/SFvLWRfhysFa2WMTChy7bvvHtJjSGGUtX4wZptH
+	 SGv220YM8DikHsE88vo9Al542/tGLp7GqCNT3uYboPkhI4FaSoAN+5RGp3xT6DMQSLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nyG31XaO;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8642606A330;
-	Fri,  4 Dec 2026 06:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8642606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grhk6jB9;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34D7606A696
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A34D7606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nyG31XaO
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=grhk6jB9
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so1254082eec.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:16:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nyG31XaOWOlDlIyxg8lebqnsVA1QAlsTYRcAodtEc9GgmdR9Gb2ag8ajCJNmSbJdQKYix3ubqlxA1
-	 R0vP6VJ15QS9wHjnEJmgiRBwM2mZf+B9+z3tbGZnwbeL1mL/HjWkIjdAvzgE5l1MyRBPB4X/ehwF/f
-	 l71EGyS+suZd0XAQ=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b125a9507c-ddf83;
-	Fri, 04 Dec 2026 14:15:49 +0800 (CST)
-X-RM-TRANSID:2ee26b125a9507c-ddf83
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b125a7b4aa-8c651;
-	Fri, 04 Dec 2026 14:15:49 +0800 (CST)
-X-RM-TRANSID:2ee46b125a7b4aa-8c651
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	lvjunyu@cmss.chinamobile.com
-Subject: Re: [PATCH] netfilter: flowtable: update skb csum after pppoe header push
-Date: Thu,  3 Dec 2026 21:51:45 +0800
-Message-ID: <20261203135145.191790-1-lvjunyu@cmss.chinamobile.com>
+        d=gmail.com; s=20260707; t=1796364972; x=1796969772; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oi9M5NjE0sVDv5KzMtZ0p8UJQXWZVQ2NuUEwJM15rxM=;
+        b=grhk6jB9apDbVvY1dWi3dvoykq+HAbSdWV0ePZpa5koz4wV6OqWPDNCWTmv9I9xDhz
+         geo+IBHp1Igcfr7Q6sTL3GzaT/sc3WPqAjtfGM72HMzSW+9FALGs+49J0hcyY+ArFni3
+         K4N6Twizha5gC2JdL9a3uK35ICgXz3AZBj0oNS5a2xlFWOPjUT8GY+W8O89HoQLkfPqR
+         hQBdZ1R5n6dFkVFG1a3yxbLR4MUJWTR6HVNhDV/jeUu09+r1vZ9o+bQwEPIP5aWsjc9k
+         KGl+B5YNQ0teanWMAuIqLjVOxn7yuAMGEJ3PW92j+45Mofd6WhR8JQ26AIcvbed4E+X+
+         1Aig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364972; x=1796969772;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oi9M5NjE0sVDv5KzMtZ0p8UJQXWZVQ2NuUEwJM15rxM=;
+        b=IyyBXXNgVZYXBJzC8ZVwKbuBQgc70DkAbU302TPflnpBHZ8jENEBR3j6+d90wJt3h0
+         YAqjBGjxO2dZs5gT7ZKi0poceg9yosskN5X6SH8HpbVs59w1Xr8AvxLqHVa5cyPGHo7L
+         Nl0wMtu0qOHDBMrsJzDz3j5yyUJpu6putzRXGaW6XY73W4QbKbRm7jHmhCqJpnBFLLH4
+         SS1ExiW9G5tfBq6JcgxSr7ezkkyuOzPYoFSqiKJEca6Ftqs9zerl5pZTjVLU5T+Q9lL3
+         rreo3QGk5VJS/OkWcRSvWfEtoa7i51nGdY9DPpXA0PV3e9Fj9nQCqqv1vlBGPFT40y3D
+         bSYA==
+X-Gm-Message-State: APuU4Z/RRuKSsxMIZyQTV1wDLbNJcqC287Y95oy+HSvs6ymGjB38QqfZ
+	V7QZSIGudmJI152eZwdW8FqEp7FuL3TZhvfFB/7nZIuiiWyKPiknW93I0S1gHFdcGaI=
+X-Gm-Gg: AZFdTZeJY1M6wEVmVn9SXDJoZtDvkV9Xq+GW7vrvTOLD8UhvyAwWs846OJrP+rZfoHG
+	7NhwMwPkhzHLlGXTKDZ4ePiEBePPh69On+vFA4SximHyTFbGipzTPHYnyx8RFRrT38OxH4wi8B0
+	n/uC8z5607i0CLqy9aHlzdZPyaYu5c6bBFi0zTHZwpOXgVGZyXxEbZ7dcwdHQ5BocKMjRvaE42H
+	YW1KSaWQLjAxw3VAUoN9hl8iMZVasFL2tDVSJJRUwIEDaYkhmarNad6nyo2bS9BPo+rdlXD8BP7
+	puerQcULcm6GvKTHVkp9s7JLyexO9UmLIyXs8pgi1hE+GJYMKi94nQ7nEkPGV9WDgFMcYSGGrjn
+	ycVUzZSJOqdO2Hig4SWhJYoJISakcTOOX67WQLLV5yQXtB1I9xnhM+oEeKJkAf1A+F9+fvCpQdL
+	S8SKwIVpAqVeoXE/3JxLpZ05+gsxMHn0w9Zs55us+qEGFAih5b4KqQNNTSaBVhCfWYjJiZH73HN
+	VztshqNy0Ez5H2I/Y4rH6vkN0wqBqDmihGSZHsGVtV19MWkDRqDgrOHqdZKAK1quYMaGt7TGe+d
+	daMgL4MB6pTUKW86ai3HNGH1eq8=
+X-Received: by 2002:a05:7300:33a8:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-387521448d8mr1090161eec.24.1796364971633;
+        Thu, 03 Dec 2026 22:16:11 -0800 (PST)
+Received: from ubuntu.. ([2405:201:8026:213e:aa98:fff:bbd8:cec5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm3983109eec.15.2026.12.03.22.16.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:16:11 -0800 (PST)
+From: mdshahid03@gmail.com
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	Mohammad Shahid <mdshahid03@gmail.com>
+Subject: [PATCH] net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
+Date: Fri,  4 Dec 2026 11:45:48 +0530
+Message-ID: <20261204061548.59242-1-mdshahid03@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203094901.164422-1-lvjunyu@cmss.chinamobile.com>
-References: <20261203094901.164422-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,44 +98,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The issue was found by manual code inspection and has not been
-triggered at runtime yet. Details for both questions:
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-How the issue was discovered:
+Check the return value of _ti_tpi_read before using the value
+read from the MI1 register.
 
-While reviewing the flowtable encapsulation paths in
-nf_flow_table_ip.c I compared nf_flow_pppoe_push() against its
-sibling helpers. Every sibling path keeps skb->csum in sync when
-it moves skb->data:
+When the TPI read fails, the output variable is not initialized.
+Using it to check the MI1 busy bit can result in an uninitialized
+value being accessed.
 
-  - nf_flow_vlan_push() calls skb_postpush_rcsum() after pushing
-    the vlan header
-  - the pop path (nf_flow_encap_pop()) uses skb_pull_rcsum() for
-    both vlan and pppoe
+Return immediately when the TPI read fails to avoid accessing the
+uninitialized variable.
 
-nf_flow_pppoe_push() pushes the 8-byte PPPoE session header
-(__skb_push(PPPOE_SES_HLEN)) but never folds those bytes into
-skb->csum, so for CHECKSUM_COMPLETE skbs the checksum stops
-covering the bytes from skb->data onwards. Checking the history
-(cgit, commit 18d27bed0880) shows the call was missing on the day
-the helper was introduced, so this is a defect since the first
-version, not a regression of a recent refactor.
+Fixes: 8199d3a79c22 ("[PATCH] A new 10GB Ethernet Driver by Chelsio Communications")
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+---
+ drivers/net/ethernet/chelsio/cxgb/subr.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Whether the issue was actually triggered:
-
-Not triggered at runtime so far; the defect was established by
-source inspection, so the runtime evidence is an impact analysis
-rather than a trace:
-
-with a pppoe-offloaded flow and a CHECKSUM_COMPLETE skb, every
-later incremental checksum update on top of skb->csum starts from
-a stale base (the pushed 8 header bytes are missing from it), so
-downstream consumers can compute a wrong final checksum and drop
-valid packets. The fix mirrors the vlan push path and only
-touches the pppoe push path, so the change is limited to keeping
-the existing invariant on one more path.
-
-The patch is build-verified against mainline tip (nf_flow_table_ip.o
-compiled clean) and checkpatch-clean.
-
+diff --git a/drivers/net/ethernet/chelsio/cxgb/subr.c b/drivers/net/ethernet/chelsio/cxgb/subr.c
+index d4488e400bc6..bb42155d273a 100644
+--- a/drivers/net/ethernet/chelsio/cxgb/subr.c
++++ b/drivers/net/ethernet/chelsio/cxgb/subr.c
+@@ -255,7 +255,9 @@ static int mi1_wait_until_ready(adapter_t *adapter, int mi1_reg)
+ 	do {
+ 		u32 val;
+ 
+-		__t1_tpi_read(adapter, mi1_reg, &val);
++		if (__t1_tpi_read(adapter, mi1_reg, &val))
++			return 1;
++
+ 		busy = val & F_MI1_OP_BUSY;
+ 		if (busy)
+ 			udelay(10);
+-- 
+2.43.0
 
