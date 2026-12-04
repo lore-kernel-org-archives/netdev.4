@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360429;
-	b=rn6H6z1HdxNjJFgZptMDkSytNzhUq0tGefCDzzsiiHHW40KZTusEKIaPY59mxjtLTcGZ
-	 mg8njeLq52YooB2EFxgygj37AkrB/evRp8uV01bEM++WpwYWAR4Dp79c0hNeQ18NPhKDP
-	 8Yq9mobT6LSkq5ccqvSdXzXWTaxcxOegONsCw+RTqMhpTm8TsNMJRxid2qU1U1ZocqEDB
-	 F469sFwOYjSv8Zh6/CDXkznzK2m6WdK25Z4umD0rhKtit8EtqMBtCkLjuGctab5EXfUNQ
-	 /p+PQs+G9jT36/mCs3BYgShj4SYs6mgwDtOuKz+PtSIJPnSQNxhZIFhxBk72goCHgcg==
+	t=1796360583;
+	b=yUObcgh8Pq21MGmRaavA715su82ECMSa21FVnGisge0R/gWgFIMzdyW94yjdq+qUsJSl
+	 JEEZlxskZmhn3LM/qUQQG+Q+ioH7/Fcie+vmjVGt1DWU5TvBAELZYIv7QACRiOG07ZzJh
+	 M0txfOSHp2ZRLpkDMaR7xiGBBRxP2LeblrJ91Z4Y9bTypwYlLLZgKBzWLH29v1wNHarN+
+	 FyXbz2rBD2bZbUKGE/sbj7PHeR+G/zs8R9St1dFK6leJm/DIqhMyWS1Q2bud4bUBh5YsF
+	 32ZiutjrAd8wACfd0q57Gnd4F4N7VUl8UO5OzTcIT2I8BlyqV0fTq9HlSdWLqeE1S3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360429;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=FU7LMdhr0LBywtcHmD3nXIB5ez8LpG+jeXplY05T87M=;
-	b=m/oYxdYIgTA4kMYlsf2wLWGJH+syVIOUt+kKpzbPPGaq4bzZ47sZwz5po7fiUOBGR18B
-	 rTp1cQiGaQpUG4mcvv1oozgGEEGp+gpUZMT9FT2XN5582JYfBaby+cqngJuGzqFcszmhE
-	 VAUqnBrMVrGHOdUIKzjb/QjQaev1vIn3ORSqz63dJaqlkvTQPEkywWnFwAsORS6YeQor9
-	 kbSddf/Pxp47SQwLdFNki2yY7miGDzi/kFwLYzPrQ4mq7ZHWNqZnaXQ+UTxHW1g8+25HT
-	 D9t8NZxg2zmlutC9G4WWQ0JfK0KqWkkW9AC4bTv/SC2w2iLOnMwokooqMK2Zr1yBRbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=MSBpPnUryQ2zYr8JIP6OXClyWon93Q3mGL2+Si2DYSg=;
+	b=lVkdjfd0l1PrcGnKC0daMgn827bwJ1hv2V2EenC57zeIdalrQC2ue+W3mxZ4u1EqMwhQ
+	 eR35eG2h6yRs25q7hqFKcl1+psScyLSsJO6gVYmRhpZAq5IpyPsCzttBFcqreDYyhkk29
+	 y4NbFjGOJdiEgxIeiVJhqM9cIscwqdt69fKE/M5byXKGFy8Osh7iIgxU+D2/XMeXQHynM
+	 k4VB+S+DYdgqtWkXvRc51GLN6/tjHX747CuJ6JCIj6ykqfLn1qnT9qNGntFUp3RIw9H4e
+	 TQmPuz1YDWcJ0A0/plz5Bv27xsiALhA5kiSYBeK823s/k5XDFS4VNlpi+J3HKgAAW6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHaXoIgF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Cbout/Wn";
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95493606A6A2;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A834D606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 05:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A834D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHaXoIgF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297671F00933;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360429;
-	bh=FU7LMdhr0LBywtcHmD3nXIB5ez8LpG+jeXplY05T87M=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kHaXoIgFKXeip5yrHvstD6XpWqxNwtvJS+ntu3H99RKypnuU16uPtf5NPQd1J6+92
-	 V03Ad3W8tqK68iqzQWpVSDUd3S7cKv0+mo1NXKclWX+d5pXvRMconG3yAMEcyrf+tJ
-	 kPuhXBbRacxgwzzzyc7wT6JSe861nM7ptgvzA2SAG/HIHePTAWZpzKJqYA98uUyDlJ
-	 XtzDv2J5UwOio95lNI7SRtWV33wwjXCAqgV5EpFtL2g6/oHSZCLJ8BzB03jn3N1YUP
-	 6B4wQjLM1kVnvV4M2vT+gmn48/5b9+6M0EKjmOkaZqnzqKI2YpfE6JRoq5hSooTxTp
-	 p4kDtQydW7fiQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB8B3924A7A;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cbout/Wn
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2f5f1e1dso7421711cf.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 21:03:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796360582; x=1796965382; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MSBpPnUryQ2zYr8JIP6OXClyWon93Q3mGL2+Si2DYSg=;
+        b=Cbout/WnWfLBfRTnduivQMPYnRMzJ71vaoPbNgS42Lvq8cGZeYsWpDQpp35opVdlWs
+         O12akTc4FXUIjuZD4Ve6nZQ0du2iGZzogClIzRBOx+NqOskzRYye+7UCjUq2xtXtg2rA
+         t49wtzDUh1WpT5UjEKmbgEGoTyY9ub7cKtg8lL8MaCEXmmhQsc8bSScGHHx/obCLOiij
+         0/Gs54k/NcX5f1Om3uNwqyCHHVxoXFCHhSGEu+1agYCA0kScz3PcHNGaAZqR6D0sa2JN
+         vs/4wBex1xYiarFNw+H15gOsLfmZ4wJgZFnntkrKNDs5scZq2CUdtBA6cSPsqQZSERIn
+         Eh4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796360582; x=1796965382;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MSBpPnUryQ2zYr8JIP6OXClyWon93Q3mGL2+Si2DYSg=;
+        b=SgUwBz6ryr58rVKoAAUM/dsFO5fwFa4edOkz47DiSsBqugUWtH6ZjXMasNlFCRSMf8
+         jSQf+VG8Hb7wg5ynkkPtAznChlqSCZE0SPvq5fos+tVmjKRAAAyCMvYfBjpGHlZgJRfr
+         3fAEFX7ukq7Ptiykh5+/NZKabAxnYajOQLVAGDpYbr8+LG7sc6XfVwMg/WXq+U18Atuc
+         pg7GPn6p/WY5aSVbr8nMPBsZW0PRPd0UBCIwt9jlR7wYA8cnnlKc+1RvkAMr/Vk38WFt
+         VZjfAw72q8AXiUs40C2uzB/WF4QEbj+6mlF22TEhZneIvzWePg2tkZK5L62ITczhLTZo
+         7/yw==
+X-Forwarded-Encrypted: i=1; AL+hErGxrp1dGM7Uo5bEHSJnhroka4o5Aan6bzckdlQkWmBB4MGr4v3ZKvfpNUHsZplFhPup5dvKkPU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7TDXQHbekF2g92SuiT+jmTe+U6iGYHVit1y8+56Lmvjayb117
+	Gg/ZB/07grv72YgpaUVscTWX4Sq1+Dz0j2mAgysFYf3LbnfcMQASQhwUG6Sja0vu9Rm+oMhkkqg
+	Opzqx0yvQsQ==
+X-Received: from qtqv24.prod.google.com ([2002:ac8:7498:0:b0:536:7013:6443])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1a97:b0:535:a5fb:644f
+ with SMTP id d75a77b69052e-55e38f9dd9dmr13353101cf.73.1796360581483; Thu, 03
+ Dec 2026 21:03:01 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:03:00 -0500
+In-Reply-To: <axDjUdZzsi5OisBe@fedora>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,47 +77,56 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] sctp: improve memory allocation patterns
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179636042765.834438.7023894799623343687.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:27 +0000
-References: 
- <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-In-Reply-To: 
- <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-To: Jamie Bainbridge <jamie.bainbridge@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, kees@kernel.org, gustavoars@kernel.org,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-hardening@vger.kernel.org
+Mime-Version: 1.0
+References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
+ <willemb.21a10875e7797@google.com> <axDjUdZzsi5OisBe@fedora>
+Message-ID: <willemb.320cec3759115@google.com>
+Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave fails
+From: willemb@google.com
+To: Hangbin Liu <hangbin.liu@linux.dev>, willemb@google.com
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hello:
+Hangbin Liu wrote:
+> Hi Willem,
+> On Wed, Dec 02, 2026 at 09:02:01PM -0500, willemb@google.com wrote:
+> > Hangbin Liu wrote:
+> > > From: Hangbin Liu <liuhangbin@kylinos.cn>
+> >
+> > > bond_enslave() can change bond->params.fail_over_mac as a side
+> > > effect: when the first slave cannot set its own MAC address and the
+> > > bond is in active-backup mode, fail_over_mac is forced to "active" so
+> > > bonding never writes the slave MAC. If enslave fails later, the
+> > > forced value stays behind, silently changing a user-configured
+> > > option after a failed operation and affecting subsequent failover
+> > > behaviour.
+> >
+> > > Snapshot fail_over_mac on entry and restore it on the error path.
+> >
+> > > Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> >
+> >     When respinning, please fold the discovery context and the  
+> WireGuard +
+> > XDP
+> >     reproducer from your reply to Paolo into the commit message (per  
+> sinfo),
+> >     and consider adding:
+> >
+> >       Fixes: 3915c1e8634a ("bonding: Add "follow" option to  
+> fail_over_mac")
+> >
+> >     Also if targeting net-next.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+> Sometimes I'm a little confused whether the small/corner fix should be  
+> target
+> to net or next. Usually we post all fix to net. But last time I was told
+> to post none critical, small fix to net-next.
 
-On Tue,  1 Dec 2026 16:39:37 +1100 you wrote:
-> Much of SCTP was written before helpers such as kmalloc_flex() for
-> safely allocating structs with Flexible Array Members.
-> 
-> There are also some instances of allocating an object using the object's
-> literal type as the size, rather than dereferencing the object type.
-> 
-> Use modern alloc wrappers and dereference types where appropriate.
-> 
-> [...]
+Understood. It's a bit of a gray area. That is the guidance. So the
+current target is good.
 
-Here is the summary with links:
-  - [net-next] sctp: improve memory allocation patterns
-    https://git.kernel.org/netdev/net-next/c/2bd980c0dac3
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+I only meant to add that even when redirecting a less critical fix to
+net-next, it's still fine to document the Fixes.
