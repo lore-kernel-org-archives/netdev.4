@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404457;
-	b=g3yUDyVZHAMI6ORhu7kQmh1n45uaKiCBNe+Fboklh3va1vUhiQVBmeBfaxWLbG9dt4ux
-	 GcoZCzjpYUe++JzzKZjxNoLOqNXvSN+vkQHxzxhuz2//VFB1R0KIkl40xtgVkUcGVA6LW
-	 9hdAvzHLCIBzg0FzSGW+9Vw37sNxibAaYEzv4x4ZopReUlyhdcxj+7zL10mbpy7i4k/2J
-	 ZAlMEq9WSk3itcNJLdDu23XjCAvyac++sdkX6TX7MaWyB5mANydxx0MxnWcXnOGhXDKsf
-	 lVl58kXuO7q518vx6SOxU/4xtQ68RlA+gIQEYNgCABsrWAEAJhgtKhaGa7xT9l8DssA==
+	t=1796404606;
+	b=tWeH/MXhm9jjQ0Zf4kvEbVx6uobXyTaYFUA10EAcP0j1EVYtMQ44RyfNtRQh0ZEFohRr
+	 Yqv699l8UrnlAHdsxfPv/zIwBbph85UdvsAQpGBw3X/7M6E9mcVLqNIICW2yLtv2iqv45
+	 zUzXgR1TJMEV/yOH86kxB89kNpWxxJhMJTUNAn4DFlP9kOZl8sHXTpPl9ISHw9gDhhuyt
+	 VQ1Qj8fUJ4KyriDO3OINOvcnS+Lc2zo2rVFuy2Ow+sB3cTtQvUrv4p/BNoK2kWWxqbmR8
+	 diyQwxFcTDZpGu3wBK0+XMNHkxkLWxHxDM2X63AVxAt2otKklqhRbI8GT3LSegK3rcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404457;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:References:In-Reply-To:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 Thread-Index:Content-Language;
-	bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
-	b=IuHdP3VJdMd3iYgi1aAh1BQx2aLMwFXfi9yqeEzEIRIV5b6+JBkVYOrFvk8ah3KEX4lU
-	 MwZU9U/BytxblH1izq0AbigHiYLexkmo5Fintc4Vk9wL/uM58Z8tHA2QLDPkSD4GI6vRD
-	 H32JSb7pTjZngHtK834xWXSl8UvqRVW3EAaK7xk66SL4vxFnBOCF3Xaiix2JkMs8Nb6JH
-	 KDSzNPhue+QEIkRLDNNDOLAhZWQ2Apw/zyzF2MkW0XOISEe9eVucHV1BcFCbWl5KhikuW
-	 RmyztWjVDKdwhJB1QHSZJRFHK7VpTCTnog8p1e3P9UlZ8eQxtTMgiMg+2nOJAO+I1xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404606;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=mxBplWgQxTskP91sYdqrwPyEvqoweUhNLkQaBtmrQ1Q=;
+	b=XH7JHqUT7uuEBAHKO5rixiBqcd5ZWKQ8Z3TENGbhP97a8Pfa1YGAgOaAwZeNLA1j5wrr
+	 xQlcF4qn+1LKMSgWMPezI1fXs6+Uw7p3u0Yd+r7LmVG09ustvual2gRfu1s5NDs0uim1O
+	 YacNJlriTeO4KJ6zksjt8vBlMCp1gUqObi200g0qcKmWtBL8Ke2LpKJO1rf/co6gu4mGP
+	 VsbBEQnHUCghOW++wOxFXu79Hs0wOgrfv/lsQtC3Pfhnh+kettrEbveejjne5T9bSwaaK
+	 x6THX6kG9s3Gnbj29d0vLNZqalooOzsNrrApKpt5S3rAnCNU/d7Bb5VINIviicDVJyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="PhSX/jxZ";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2744F606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2744F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D53F606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:16:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D53F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b60552bebaso11363667b3.3
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 09:14:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796404456; x=1797009256; darn=vger.kernel.org;
-        h=content-language:thread-index:content-transfer-encoding
-         :content-type:mime-version:message-id:date:subject:in-reply-to
-         :references:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
-        b=Nw3cEJQZ8h8bYKaZTtNAogRq0wG1pJQcnCKgDNwaTswLYAMnMqi6/Z6NEXjL1z01ji
-         UpIPmVVgtmwwwaVGmdWcztl9mdIow215NBmkWAsdatJnsjO/g/yoMFt4UNFXihuO7dy5
-         JKsaxSkIjCs/S7OVzQFsQqPbmnoekAluByoxiL+0b+qQly2gYPbtp1VQY75wfLzG0K+i
-         cX5OV+jvR8OQ0ELssK4DEwE4yWVut/i+ffYig5l2Yd+5fCKg3LxMh4hdH9LDlAnEnGmv
-         QDnw1LXxC97F37At9wq+53eGxdB9I/EyGHxaaswecBD+I+IClbJg7CIVuCbvOSrxIb6/
-         Ue8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404456; x=1797009256;
-        h=content-language:thread-index:content-transfer-encoding
-         :content-type:mime-version:message-id:date:subject:in-reply-to
-         :references:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
-        b=JiIVT04SeCYiEIAVPzssfe8vi2FEpXgCD3gU9VYEZrijo9S4JY2Yie6o37EJ7CdOa4
-         fHJawq6U+d/vlsSXUC3E3ux6ADRNn5yMHJVDvjLq+ZGvrE+A9GMofJHWYc1NcC49UajJ
-         4UYL+6EU8cWixmEjRoDXy0NcSayFRJCAn7XDg6wkTtqAy0pSPgTLfKgfjRC8jMPlxEDn
-         /msuRVhbGE2y8kUcHeD9DhcACF6/UFW44MD0iUtAVLMGUlOPBxbXwKupp1oci4Baz01q
-         JVu+Zg5OWiQeBJ2DJIXDz1178bOvCmAqJvhil7jO751GMUAR76sC3KFINOHuuPa+S+rz
-         EsqA==
-X-Forwarded-Encrypted: i=1; AL+hErFVjnzUv9kWoQC1YaTmdC2SLPh8Qj5Kyyhjldam6iPMeXBe9FGK2mTzzAw6TI+qI56n4PKcEgs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwjXBTF2qLe/HcWpVBgMex+WJZQL01bQ2hD8Foe3c/t82eKXwH
-	63L10kwrU1LJnplqouIAINzl7YqWTALGn5jyRmFDBk/EA+lAiIG/J35v
-X-Gm-Gg: AZFdTZeZke3F2qRid2VWHt+QiZ1g2+rGkbtz47Zel51WJw9sFwWx8LKDNkoJEGV7lBR
-	hEnHFQ+JlIl5rq7fvEGDuOdpkM35oaCA0H0/knbGngFABfvFE/+MSldwNIE8rGLnwy2eBt+iolQ
-	QSWfB22Z379A3lrmcq+Lqo+0PmaHf0Yj7NCzSS6/PvilgE7veLbLBDK0Ss6F5ZhpJ6wAOOcObu9
-	ymxlYC/22vf+VYRi0tqN8RfIUfrlq1bRuSSRm3wAW1EOOBYx5waUNyPRZu4CDd9dAgnDdGH38iD
-	CCBQgBPEDlikGwsBMhDunUaVG+C22ePLhc8Sr6i5grs30cePrBOTK2f+53e/tpSnF/pvxvqNPPV
-	XKclnmvrHTzS6Vd6Y9BT1KK5xKCw3/fJXHyeUgUITAWpIz6GYy8UiJrW7bJkWAqlL397uHWzUWa
-	O8A1iXz88TFKxvjxOjsjybj8g64stMcsdvQHpu3NSjLuQv0OkjocT4dA7jpX+GNW0J1rgNhGjuW
-	JbU5wEgQX7C4Nr/VaKCYq2hGn5HPjRGY9zVo7/Dyyc7Ak97v+4lqlGuuSJEQWPBu0moPiHQ0dRw
-	6tS1+cnQPkbAM6ns4TKlKLY9dyadw3A4HYGIxhtbPPbf4wobVNR4N7wjgqQqW9fLTtv8QTkinjS
-	/n+B4mX9f6UTaaev96L8cYHZcA3v5tCicCWaRXEN0
-X-Received: by 2002:a05:690c:692:b0:8b5:341:a113 with SMTP id 00721157ae682-8b660e0da81mr13078017b3.64.1796404455882;
-        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
-Received: from WIN6DK41G9CSL2 (c-73-46-105-104.hsd1.fl.comcast.net. [73.46.105.104])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm12434417b3.1.2026.12.04.09.14.15
-        (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
-From: "Brien Oberstein" <brienpub@gmail.com>
-To: "'Arnau Valls'" <vallsfustearnau@gmail.com>,
-	<netfilter-devel@vger.kernel.org>
-Cc: <pablo@netfilter.org>,
-	<fw@strlen.de>,
-	<phil@nwl.cc>,
-	<coreteam@netfilter.org>,
-	<netdev@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261103222243.445644-1-vallsfustearnau@gmail.com>
-In-Reply-To: <20261103222243.445644-1-vallsfustearnau@gmail.com>
-Subject: RE: [PATCH nf] netfilter: flowtable: remove hw flows before unbinding the flow block
-Date: Fri, 4 Dec 2026 12:14:14 -0500
-Message-ID: <151801dd8412$e3a96470$aafc2d50$@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PhSX/jxZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E34F74E41896;
+	Fri,  4 Dec 2026 17:16:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B060D603C4;
+	Fri,  4 Dec 2026 17:16:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 599F911EA1834;
+	Fri, 04 Dec 2026 18:16:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796404599; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=mxBplWgQxTskP91sYdqrwPyEvqoweUhNLkQaBtmrQ1Q=;
+	b=PhSX/jxZVWayikqs6S2Wtve1ziaQ5U09DdTXMTtH5p6Tlzza2W0CsJBlFUS1m5bIGnP4sH
+	xKZVHhGNGPzsQF46sOP3qIkm9wZp8VR23KyjXG8woIFMXTtbqLjO3O3AndSmgKltoAqjTX
+	LGVx4kaIph9VclwnVZ63rHkhazxrSNeF6jhu1azJiDZiTrfnifcV8rAcDxrcpO7bZdkpoc
+	xy3MZ6FAY3E7msYFUkwM8UjcIF09OKYulmOvVNJh/cZt4+b3MIe8jihNiZ1o2fzpGLRtYF
+	j1N3WUgi9ZF2r6VCUUjYJC5zBoHGPmaZZtFnc4Js6EbbyPCkidGsvLcPTj0a+w==
+Message-ID: <d4eda519-290f-46c3-bb39-51428869ef23@bootlin.com>
+Date: Fri, 4 Dec 2026 18:16:31 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,47 +62,257 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 2/2] net: stmmac: Add glue layer for Synaptics
+ SL2610 SoC
+To: Jisheng Zhang <jszhang@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
+References: <20261204152836.31432-1-jszhang@kernel.org>
+ <20261204152836.31432-3-jszhang@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261204152836.31432-3-jszhang@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQG21iL+zJQTO7IKYslaHJYnX0HiX7eaeBXQ
-Content-Language: en-us
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 3 Nov 2026 23:22:43 +0100, Arnau Valls wrote:
-> +     if (cmd == FLOW_BLOCK_UNBIND) {
-> +             nf_flow_table_gc_cleanup(flowtable, dev);
-> +             nf_flow_table_gc_run(flowtable);
-> +             nf_flow_table_offload_flush(flowtable);
-> +     }
+Hi,
 
-nf_flow_table_gc_run() here can run concurrently with the flowtable's
-gc worker running the same pass. Nothing serializes the two walks, and
-nf_flow_offload_gc_step() frees a torn-down flow (a hardware one once
-NF_FLOW_HW_DEAD is set) with flow_offload_del(), which has no guard
-against the other walk doing the same to the same flow: call_rcu()
-twice on its rcu_head, and its route released twice. Outside the
-worker, the pass runs only on the nf_flow_table_free() path, after
-cancel_delayed_work_sync() has stopped the worker, and
-nf_flow_table_gc_cleanup() runs its own pass by flushing the worker.
+On 12/4/26 16:28, Jisheng Zhang wrote:
+> Add dwmac glue driver to support the DesignWare-based GMAC controllers
+> in the Synaptics SL2610 SoC.
+> 
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+>  drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+>  .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 165 ++++++++++++++++++
+>  3 files changed, 177 insertions(+)
+>  create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+> index c6559e749c0c..79ffebcaba0e 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
+> +++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+> @@ -310,6 +310,17 @@ config DWMAC_SUN55I
+>  	  stmmac device driver. This driver is used for A523/T527
+>  	  GMAC200 ethernet controller.
+>  
+> +config DWMAC_SYNA
+> +	tristate "Synaptics SL2610 DWMAC support"
+> +	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
+> +	select MFD_SYSCON
+> +	help
+> +	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
+> +	  This configures the PHY interface through the system controller.
+> +
+> +	  To compile this driver as a module, choose M here. The module
+> +	  will be called dwmac-syna.
+> +
+>  config DWMAC_THEAD
+>  	tristate "T-HEAD dwmac support"
+>  	depends on OF && (ARCH_THEAD || COMPILE_TEST)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+> index b16a456b730e..d132353e9403 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/Makefile
+> +++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+> @@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
+>  obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
+>  obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
+>  obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
+> +obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
+>  obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
+>  obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
+>  obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> new file mode 100644
+> index 000000000000..b2cb47c0d39e
+> --- /dev/null
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> @@ -0,0 +1,165 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Synaptics DWMAC platform driver
+> + *
+> + * Copyright (C) 2026 Synaptics Incorporated
+> + * Author: Jisheng Zhang <jszhang@kernel.org>
+> + *
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/module.h>
+> +#include <linux/mfd/syscon.h>
+> +#include <linux/of.h>
+> +#include <linux/of_device.h>
+> +#include <linux/of_net.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +
+> +#include "stmmac_platform.h"
+> +
+> +#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
+> +#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
+> +#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
+> +
+> +#define SYNA_RGMII0_CTRL	0xa18
+> +#define SYNA_RGMII1_CTRL	0xa3c
+> +#define SYNA_TW_PORT_CTRL	0xa04
+> +#define SYNA_MDIO_MASTER_SEL	BIT(4)
+> +
+> +struct syna_dwmac {
+> +	struct plat_stmmacenet_data *plat;
+> +	struct regmap *regmap;
+> +	u32 rgmii_ctl;
+> +	struct device *dev;
+> +};
+> +
+> +/* Only one MAC can provide the shared external MDIO bus. */
+> +static unsigned long syna_mdio_claimed;
 
-Running the second pass on the worker avoids it:
+If another SoC with this glue comes up without that muxing logic but instead
+uses one mdio per MAC, this won't work anymore :) But I don't see another
+clean way of doing the validation, let's roll with this for now,
 
-        if (cmd == FLOW_BLOCK_UNBIND) {
-                nf_flow_table_gc_cleanup(flowtable, dev);
-                mod_delayed_work(system_power_efficient_wq,
-                                 &flowtable->gc_work, 0);
-                flush_delayed_work(&flowtable->gc_work);
-                nf_flow_table_offload_flush(flowtable);
-        }
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Requeueing first makes the flush wait for a pass that starts after the
-teardown and offload flush in nf_flow_table_gc_cleanup(), rather than
-for one that may already be under way.
+Maxime
 
-This is from reading the code in the nf tree; I haven't seen the double
-free happen. Your patch has run on a MediaTek router here for several
-weeks, and the change above for a short time so far: in a firewall
-reload test with a flow offloaded, both directions are still
-invalidated and bound again.
+> +
+> +static void syna_dwmac_release_mdio(void *data)
+> +{
+> +	clear_bit(0, &syna_mdio_claimed);
+> +}
+> +
+> +static int syna_dwmac_claim_mdio(struct syna_dwmac *dwmac)
+> +{
+> +	if (!dwmac->plat->mdio_node ||
+> +	    !of_device_is_available(dwmac->plat->mdio_node))
+> +		return 0;
+> +
+> +	if (test_and_set_bit(0, &syna_mdio_claimed))
+> +		return dev_err_probe(dwmac->dev, -EINVAL,
+> +				     "Shared MDIO bus already claimed\n");
+> +
+> +	return devm_add_action_or_reset(dwmac->dev, syna_dwmac_release_mdio, NULL);
+> +}
+> +
+> +static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
+> +{
+> +	struct syna_dwmac *dwmac = bsp_priv;
+> +	u32 phyif;
+> +
+> +	switch (phy_intf_sel) {
+> +	case PHY_INTF_SEL_RMII:
+> +		phyif = CTL_PHY_INTF_RMII;
+> +		break;
+> +	case PHY_INTF_SEL_RGMII:
+> +		phyif = CTL_PHY_INTF_RGMII;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
+> +}
+> +
+> +static int syna_dwmac_init(struct device *dev, void *priv)
+> +{
+> +	struct syna_dwmac *dwmac = priv;
+> +	u32 mdio_sel;
+> +
+> +	/* Only the MAC providing the shared MDIO bus selects its master. */
+> +	if (!dwmac->plat->mdio_node ||
+> +	    !of_device_is_available(dwmac->plat->mdio_node))
+> +		return 0;
+> +
+> +	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
+> +	switch (dwmac->rgmii_ctl) {
+> +	case SYNA_RGMII0_CTRL:
+> +		mdio_sel = 0;
+> +		break;
+> +	case SYNA_RGMII1_CTRL:
+> +		mdio_sel = SYNA_MDIO_MASTER_SEL;
+> +		break;
+> +	default:
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "Unknown Ethernet interface register %#x\n",
+> +				     dwmac->rgmii_ctl);
+> +	}
+> +
+> +	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
+> +				  SYNA_MDIO_MASTER_SEL, mdio_sel);
+> +}
+> +
+> +static int syna_dwmac_probe(struct platform_device *pdev)
+> +{
+> +	struct stmmac_resources stmmac_res;
+> +	struct plat_stmmacenet_data *plat;
+> +	struct syna_dwmac *dwmac;
+> +	int ret;
+> +
+> +	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
+> +	if (ret)
+> +		return dev_err_probe(&pdev->dev, ret,
+> +				     "failed to get resources\n");
+> +
+> +	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
+> +	if (IS_ERR(plat))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
+> +				     "dt configuration failed\n");
+> +
+> +	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
+> +	if (!dwmac)
+> +		return -ENOMEM;
+> +
+> +	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
+> +							     "syna,syscon", 1,
+> +							     &dwmac->rgmii_ctl);
+> +	if (IS_ERR(dwmac->regmap))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
+> +				     "Failed to get syscon regmap\n");
+> +
+> +	dwmac->dev = &pdev->dev;
+> +	dwmac->plat = plat;
+> +	plat->bsp_priv = dwmac;
+> +	plat->init = syna_dwmac_init;
+> +	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
+> +
+> +	ret = syna_dwmac_claim_mdio(dwmac);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
+> +}
+> +
+> +static const struct of_device_id syna_dwmac_match[] = {
+> +	{ .compatible = "syna,sl2610-dwmac" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, syna_dwmac_match);
+> +
+> +static struct platform_driver syna_dwmac_driver = {
+> +	.probe = syna_dwmac_probe,
+> +	.driver = {
+> +		.name = "syna-dwmac",
+> +		.pm = &stmmac_pltfr_pm_ops,
+> +		.of_match_table = syna_dwmac_match,
+> +	},
+> +};
+> +module_platform_driver(syna_dwmac_driver);
+> +
+> +MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
+> +MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
+> +MODULE_LICENSE("GPL");
 
