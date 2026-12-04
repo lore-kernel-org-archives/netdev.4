@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358616;
-	b=RO5XstTCxo39IIYLWthfecqUavqZnNQq+z/UwL3zvBcgBHxHyx3Sh8hw1L7cYF4cBv+v
-	 PJWaWnJTfkBRRkROPzdH+xvxi+AooK157xOQ1tJXXCkOrUT6E/Er7EMxCMqHaGLjBygIq
-	 qvrWxi5za6kb/QqXginuJpB4T1x9ufjlZLDwHdkA84kZxH1UJPkFrlsSZOSzrjre5remT
-	 PMK29HRkJwChs2inSo4eU6AgBwtqC4GUc6LNGg5oGX1s+O8NKupCGo08blSsO+B6kQ8Zq
-	 wWKW3vQMwnFCmj2H339JgCSKi3+TlxFe96dpNBol5O6RVMujq+BFTvfUCRMmCrlgngg==
+	t=1796358823;
+	b=WBkmtSOxK8X50462kz6f9IfJYLyj50SAHu52F5H+ze04SaA+HNcfaySJqW4M2kMUvb5l
+	 iDgyz3aj6k2HGgE72sqI6Wa8zxFv58psfayCsY7w7BlZz/UFH5whuEJsxkfyn4FXtLP/c
+	 F+uhqAQg35befpTI42rzqDsmlBS+1k0siHkyyB22YnAdYlWgJG3tnyihOlfLxUe5FZV04
+	 r21l6x68Je545I8kOGqIAoCRavsjuyaI1FNje5KZ8KrHHBZgeh+l9VAz3/2XAXiMNjZ1+
+	 bn2XL9EspBjNCzTkUafhnzx1apoyUrbK2pLMf+jfNYY78GJ86GQyxrUyLtHu4OqC4Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2RPt/7Zxe3JMmKXxHtL1E1MJsNFHJMqqE1O7dDBX4S8=;
-	b=0vvcJKiXpe5m/hSy2N9E4oAqXJebgrNAb8B2gSFA5DRfQMjuefI6AR4a1/h+M+Apduiz
-	 J2DOhho44/T9QNGnlhqtwx6mNDBTIa6G0ljwMqv8UIRsvIhHmb7wcu1xm5tSchS4jAIfj
-	 opjVIsepNmRgowHvt28IypLmoDq8015vex39HGsTfuEuGWo3UrBpIePsg4mHJ9ZDrnZHp
-	 M+lV1aCP/0uGpwEhK/gonmRipe6rV0SXAg9Za9z2bNfqXjiLL1N05jGETeLJHGVT1bFOY
-	 4sTeR8utUWlpK219q0QLT/RnQU/SyntSqQ2Tq4v+/g1KsNPP/BWZ1XjaTR7e9mTJIuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358823;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=DKm/lVZ8pmombeqppCByA/k81I+aCwCY5yeOFau0rFU=;
+	b=p4bqHiUaeAqFLXRwd8oG411MGizwDY3uz7d87Gy6ABg1twYcyk0wvkvhMXgjyJRaHcmk
+	 0SZ1icx6XwftnsXuCXke3D2MqXGKZJapK+ztGWsCrJgKzFZrmMVbUh/6tLghbTy0oyNhT
+	 nclknRFRqySvDNFVuIKtwP5zoTXxx8tSIImKOin1q8HSEC/ec1ji0tcICmc1e+V2/159Z
+	 HSHEJClRTXWKy5KId1zIKSfxf/IV+Y9POdxt0zGOLLXlsVBgWScjsizGo87gmC4Q2Cd4b
+	 r/g20zAOws4LbCjqD+wN7Ief1+IWXwdYCQRh7lhXL+Igbr7WmTUUbp/aReyIciKMDJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pJKE9F3v;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579EC606A337
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579EC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pJKE9F3v
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so107812685a.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:30:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796358614; x=1796963414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2RPt/7Zxe3JMmKXxHtL1E1MJsNFHJMqqE1O7dDBX4S8=;
-        b=pJKE9F3vTetJ/22tSmid8FgzmQHqi48sXwnKr8/qqp7GaM7Q0vEScaL7CxZ8OHzf26
-         W5TSWSEVCdNYggrxvUCPyAf2kmDsmp+jG/TAVmvq7vzEUqDd3DVBI36TW6uAOjzN1w8n
-         5FT9wL/Jq6rc6eFWFZr75bc+6PpPORBmpHo8yDuzxk1R74DOsSVsrTFAPw3tC8MjB1g3
-         v8LmGTtcAyzZBpKHNXzdm/cnzEisKn1vmTwUJI8SX+HfjeBKDATHX4+dmSHcZtKea/Nh
-         dtxkMtP+rKab9nPnPcX3WcQrPOCw3AmMb8CrqY5ea1xIYeVkjH7cr//bZYbU3meREpqj
-         x3Eg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD280606A68D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD280606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71be386bb06so539377eaf.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:33:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796358614; x=1796963414;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1796358822; x=1796963622;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2RPt/7Zxe3JMmKXxHtL1E1MJsNFHJMqqE1O7dDBX4S8=;
-        b=kSUbUgl0CNvrWY/FSwmOvlM7qNN09BZx8bkCaZTgH8XlW/RjC9JQSKEMTts6nU3buD
-         HLUtSD/U5FPwQKLexPEPAqj9inDYrx42T/8GR9aPl13V8+/gbe29YAaGWe/i+yL1PBYP
-         lKHDyba+fIbydJg+4Ht0sDD+GHADcosCIIcyyU0wYyVFNf/9XDVS8/VJETV6PzXZ9EUi
-         TB+C2QGpOI5E6ORDBvGhneHb926Y4eJl7aB9r53zxuiDbHtqk0vGPAITFg1qnUC0n/BE
-         qXaNuqou2a1+SkOQW8ZnSJoUNZK7tp2WzgHHBF6urvEHjB40+QrZHYbiMIxH9gt5agjY
-         kKkw==
-X-Forwarded-Encrypted: i=1; AL+hErHV5iuUDRrnEfm50Hw/KGzTrJ73RANPURb6jZBXpeQGbssLbkk/ApVFIEqCfMnzAA4PImOSA6s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fdDjEv3xq1Pk8boKCilBK9uQrGWJTaCVaQ6aKUgdsYch7y2FF
-	7u4lVR4tCIHEbjwZzfzkPHDQPTxliIu1D4QWDk7nC1RL1X89xbG8tEb2hYgRcwAbPY3BCup+zCu
-	30Erc3b/t4g==
-X-Received: from qkhb13.prod.google.com ([2002:a05:620a:4ed:b0:949:331c:244d])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2a06:b0:93e:49eb:a274
- with SMTP id af79cd13be357-94a827b94b3mr152197285a.23.1796358614108; Thu, 03
- Dec 2026 20:30:14 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:30:13 -0500
-In-Reply-To: <20261128154953.2664-3-kaloz@kernel.org>
+        bh=DKm/lVZ8pmombeqppCByA/k81I+aCwCY5yeOFau0rFU=;
+        b=OApNFvq58Ox8czrouWW8yITauLpwjH6Qh1rtQAH1FTf0bB9W24MiSaNuWxUic1ApYi
+         EAMS7sq9b5l8GJbwZKfBI96zVqz5mlC87FIGqE3QZF5ndZLafAOQZjpfO1zlsUScrLMk
+         RaDPtSk5Rp/Jngx2cftq5WjUG6pUHpsyycEbby5YfcRY8qWZvucqZXvsB4E6LIVP6Bjr
+         llWx2Esd8FGWGLZfLtF4jh26lkP2/B25Hu2AV92EDGykEfLgkrk3xHoJUF6uYuF40Tc4
+         2c6KIYcpLeBncHBNUNvOyV91kLLmg1r0UeX7WhASyc5OOMrlJBaNgexuQ5zJIsM5xo8B
+         XGhg==
+X-Forwarded-Encrypted: i=1; AL+hErExU0LKtjYQYjkn42h5XJSTZzxe8bao+AWI2WfE0589fl/bydHXwWCuN/JO/CdsP7E9IeMSJXw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/D5Bo/2TcaUesyC1+dWVUuA8xbkiBkbdvGT6HBWK7Tb+zg28uX
+	n3Iw7abDKlRWZ+Wcp8cW1udA8eNeWChlLyTE4b37lIyI54FAoickmz0Vd+/qsSTmcPC/v7Ylb3l
+	c9/J4A6VKWSr1KsMQ2GU5IDN4DRZGG34mQZACzqWGkziBSJ+Nm5VKUPiFyVQ=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,85 +57,56 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261128154953.2664-1-kaloz@kernel.org> <20261128154953.2664-3-kaloz@kernel.org>
-Message-ID: <willemb.1d854c02a7876@google.com>
-Subject: Re: [PATCH net-next v2 2/2] net: sgi: ioc3-eth: do not wait for the
- link timer in ioc3_init
-From: willemb@google.com
-To: Imre Kaloz <kaloz@kernel.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	linux-mips@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-Received: by 2002:a05:6820:c2cc:10b0:71a:f794:49c2 with SMTP id
+ 006d021491bc7-71bf20764eemr543945eaf.55.1796358821977; Thu, 03 Dec 2026
+ 20:33:41 -0800 (PST)
+Date: Thu, 03 Dec 2026 20:33:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1242a5.22b41460.29d412.0205.GAE@google.com>
+Subject: [syzbot] Monthly netfilter report (Dec 2026)
+From: syzbot <syzbot+list1b69d18386a0eb9cf6e5@syzkaller.appspotmail.com>
+To: fw@strlen.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, pablo@netfilter.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-SW1yZSBLYWxveiB3cm90ZToNCj4gaW9jM19pbml0KCkgd2FpdHMgZm9yIHRoZSBsaW5rIHRpbWVy
-IHdpdGggdGltZXJfZGVsZXRlX3N5bmMoKSwgYnV0IGl0DQo+IHJ1bnMgZnJvbSBpb2MzX2Vycm9y
-KCkgaW4gaGFyZGlycSBjb250ZXh0IHdpdGggaW9jM19sb2NrIGhlbGQsIGFuZCBmcm9tDQo+IGlv
-YzNfdGltZW91dCgpIHVuZGVyIHNwaW5fbG9ja19pcnEoKS4gQSBjYWxsYmFjayBpbnRlcnJ1cHRl
-ZCBvbiB0aGlzIENQVQ0KPiBuZXZlciBmaW5pc2hlcywgYW5kIG9uZSBvbiBhbm90aGVyIENQVSBz
-cGlucyBvbiBpb2MzX2xvY2ssIHdoaWNoIHRoZQ0KPiB3YWl0ZXIgaG9sZHMuDQoNCj4gU3RvcCB0
-aGUgdGltZXIgaW4gaW9jM19vcGVuKCkgaW5zdGVhZCBhbmQgbGVhdmUgaXQgcnVubmluZyBhY3Jv
-c3MNCj4gcmVzZXRzLCBzbyB0aGUgbGluayBwb2xsIG5vIGxvbmdlciBzdG9wcyBhZnRlciB0aGUg
-Zmlyc3QgZXJyb3INCj4gaW50ZXJydXB0Lg0KDQo+IFJlcHJvZHVjZWQgYnkgaW5qZWN0aW5nIGFu
-IElPQzMgZXJyb3IgaW50ZXJydXB0IGZyb20gYSBrZXJuZWwNCj4gbW9kaWZpY2F0aW9uOiB3aXRo
-b3V0IHRoaXMgY2hhbmdlLCB0aW1lcl9kZWxldGVfc3luYygpIHdhcm5zIGZyb20NCj4gaGFyZGly
-cSBjb250ZXh0LiBUZXN0ZWQgb24gYW4gU0dJIEZ1ZWwgd2l0aCBERUJVR19TSElSUSBhbmQNCj4g
-U0xVQl9ERUJVR19PTjogbGluayBkb3duL3VwLCBkcml2ZXIgdW5iaW5kL3JlYmluZCBhbmQgYW4g
-aW5qZWN0ZWQNCj4gZXJyb3IgaW50ZXJydXB0Lg0KDQo+IEZpeGVzOiBjZmFkYmQyOThlOGIgKCJb
-UEFUQ0hdIEZpeCB0aW1lciByYWNlIikNCj4gUmVwb3J0ZWQtYnk6IFNhc2hpa28gPHNhc2hpa28t
-Ym90QGtlcm5lbC5vcmc+DQo+IENsb3NlczogIA0KPiBodHRwczovL2xvcmUua2VybmVsLm9yZy9h
-bGwvMTc5NTA0MDU0OTgxLjMxMzYuODUzOTQ3Nzc3OTA1OTE1NDE4MUBrZXJuZWwub3JnLw0KPiBD
-Yzogc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiBTaWduZWQtb2ZmLWJ5OiBJbXJlIEthbG96IDxr
-YWxvekBrZXJuZWwub3JnPg0KPiAtLS0NCj4gICBkcml2ZXJzL25ldC9ldGhlcm5ldC9zZ2kvaW9j
-My1ldGguYyB8IDQgKy0tLQ0KPiAgIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMyBk
-ZWxldGlvbnMoLSkNCg0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvc2dpL2lv
-YzMtZXRoLmMgIA0KPiBiL2RyaXZlcnMvbmV0L2V0aGVybmV0L3NnaS9pb2MzLWV0aC5jDQo+IGlu
-ZGV4IDUwMjNkMDVlN2UzOC4uMGJiMmU3MWJlZmM4IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL25l
-dC9ldGhlcm5ldC9zZ2kvaW9jMy1ldGguYw0KPiArKysgYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9z
-Z2kvaW9jMy1ldGguYw0KPiBAQCAtNzE4LDggKzcxOCw2IEBAIHN0YXRpYyB2b2lkIGlvYzNfaW5p
-dChzdHJ1Y3QgbmV0X2RldmljZSAqZGV2KQ0KPiAgIAlzdHJ1Y3QgaW9jM19wcml2YXRlICppcCA9
-IG5ldGRldl9wcml2KGRldik7DQo+ICAgCXN0cnVjdCBpb2MzX2V0aHJlZ3MgKnJlZ3MgPSBpcC0+
-cmVnczsNCg0KPiAtCXRpbWVyX2RlbGV0ZV9zeW5jKCZpcC0+aW9jM190aW1lcik7CS8qIEtpbGwg
-aWYgcnVubmluZwkqLw0KPiAtDQo+ICAgCXdyaXRlbChFTUNSX1JTVCwgJnJlZ3MtPmVtY3IpOwkJ
-LyogUmVzZXQJCSovDQo+ICAgCXJlYWRsKCZyZWdzLT5lbWNyKTsJCQkvKiBGbHVzaCBXQgkJKi8N
-Cj4gICAJdWRlbGF5KDQpOwkJCQkvKiBHaXZlIGl0IHRpbWUgLi4uCSovDQoNCiAgICAgW3NldmVy
-aXR5OiBtZWRpdW0sIGNvbmZpZGVuY2U6IGhpZ2hdDQogICAgIExlYXZpbmcgaXAtPmlvYzNfdGlt
-ZXIgcnVubmluZyBhY3Jvc3MgcmVzZXRzIGludHJvZHVjZXMgYSBidWcgd2hlbg0KICAgICBpb2Mz
-X2FsbG9jX3J4X2J1ZnMoKSBmYWlscyBpbiBpb2MzX2Vycm9yKCkgb3IgaW9jM190aW1lb3V0KCku
-IEJvdGggZXJyb3INCiAgICAgcGF0aHMgcmV0dXJuIGVhcmx5IGFmdGVyIGlvYzNfc3RvcCgpLCBp
-b2MzX2ZyZWVfcnhfYnVmcygpLCBhbmQgIA0KaW9jM19pbml0KCkNCiAgICAgaGF2ZSBmcmVlZC91
-bm1hcHBlZCBhbGwgUlggc2ticyBhbmQgcmVzZXQgdGhlIGNoaXAsIGJ1dCBpb2MzX3N0b3AoKSBv
-bmx5DQogICAgIHdyaXRlcyAwIHRvIHJlZ3MtPmVtY3Igd2l0aG91dCBjbGVhcmluZyBFTUNSX1RY
-RE1BRU4gfCBFTUNSX1RYRU4gfA0KICAgICBFTUNSX1JYRE1BRU4gfCBFTUNSX1JYRU4gZnJvbSBp
-cC0+ZW1jci4gUHJldmlvdXNseSBpb2MzX2luaXQoKSBzdG9wcGVkDQogICAgIGlvYzNfdGltZXIg
-YmVmb3JlIHRoYXQgZmFpbHVyZSByZXR1cm47IG5vdyBpb2MzX3RpbWVyKCkgZmlyZXMgMS4ycyBs
-YXRlcg0KICAgICBhbmQgaW9jM19zZXR1cF9kdXBsZXgoKSBleGVjdXRlcyB3cml0ZWwoaXAtPmVt
-Y3IsICZyZWdzLT5lbWNyKSwgdHVybmluZw0KICAgICBSWC9UWCBETUEgYmFjayBvbiBhZ2FpbnN0
-IHJlc2V0IHJpbmcgcmVnaXN0ZXJzIGFuZCBmcmVlZCBidWZmZXJzLg0KDQogICAgIENsZWFyaW5n
-IEVNQ1JfVFhETUFFTiB8IEVNQ1JfVFhFTiB8IEVNQ1JfUlhETUFFTiB8IEVNQ1JfUlhFTiBpbiBp
-cC0+ZW1jcg0KICAgICBpbnNpZGUgaW9jM19zdG9wKCkgKHdoaWNoIGFscmVhZHkgcnVucyB1bmRl
-ciBpb2MzX2xvY2sgaW4gYm90aCByZXNldCAgDQpwYXRocywNCiAgICAgd2hpbGUgaW9jM19zdGFy
-dCgpIHVuY29uZGl0aW9uYWxseSBzZXRzIHRoZW0gYWdhaW4pIHByZXZlbnRzDQogICAgIGlvYzNf
-c2V0dXBfZHVwbGV4KCnigJRldmVuIGFuIGFscmVhZHkgaW4tZmxpZ2h0IHRpbWVyIGNhbGxiYWNr
-IG9uIGFub3RoZXINCiAgICAgQ1BV4oCUZnJvbSByZS1lbmFibGluZyBETUEgb24gYSBzdG9wcGVk
-IGNoaXAuDQoNCiAgICAgW3NldmVyaXR5OiBsb3csIGNvbmZpZGVuY2U6IGhpZ2hdDQogICAgIE9u
-IFNNUCBzeXN0ZW1zLCBsZWF2aW5nIGlvYzNfdGltZXIoKSBydW5uaW5nIGFjcm9zcyBpb2MzX2Vy
-cm9yKCkgYW5kDQogICAgIGlvYzNfdGltZW91dCgpIGFsc28gYWxsb3dzIGlvYzNfdGltZXIoKSAt
-PiBtaWlfY2hlY2tfbWVkaWEoKSAtPg0KICAgICBpb2MzX21kaW9fcmVhZCgpICh3aGljaCBkb2Vz
-IG5vdCBob2xkIGlwLT5pb2MzX2xvY2spIHRvIHJhY2Ugd2l0aA0KICAgICBpb2MzX21paV9pbml0
-KCkgKHdoaWNoIGhvbGRzIGlwLT5pb2MzX2xvY2spIG9uIHJlZ3MtPm1pY3IgLyAgDQpyZWdzLT5t
-aWRyX3IuDQogICAgIChNaXNzaW5nIGlvYzNfbG9jayBhcm91bmQgbWlpX2NoZWNrX21lZGlhKCkg
-aW4gaW9jM190aW1lcigpIGlzICANCnByZS1leGlzdGluZw0KICAgICBhZ2FpbnN0IGV0aHRvb2wv
-aW9jdGwsIHRob3VnaCB0aGlzIHBhdGNoIHdpZGVucyBpdCB0byB0aGUgcmVzZXQgcGF0aHMuKQ0K
-DQoNCj4gQEAgLTc4Niw2ICs3ODQsNyBAQCBzdGF0aWMgaW50IGlvYzNfb3BlbihzdHJ1Y3QgbmV0
-X2RldmljZSAqZGV2KQ0KPiAgIAlpcC0+ZWhhcl9oID0gMDsNCj4gICAJaXAtPmVoYXJfbCA9IDA7
-DQoNCj4gKwl0aW1lcl9kZWxldGVfc3luYygmaXAtPmlvYzNfdGltZXIpOw0KPiAgIAlpb2MzX2lu
-aXQoZGV2KTsNCj4gICAJaWYgKGlvYzNfYWxsb2NfcnhfYnVmcyhkZXYpKSB7DQo+ICAgCQluZXRk
-ZXZfZXJyKGRldiwgIiVzOiByeCBidWZmZXIgYWxsb2NhdGlvbiBmYWlsZWRcbiIsIF9fZnVuY19f
-KTsNCj4gQEAgLTExMzEsNyArMTEzMCw2IEBAIHN0YXRpYyB2b2lkIGlvYzNfdGltZW91dChzdHJ1
-Y3QgbmV0X2RldmljZSAqZGV2LCAgDQo+IHVuc2lnbmVkIGludCB0eHF1ZXVlKQ0KPiAgIAl9DQo+
-ICAgCWlvYzNfc3RhcnQoaXApOw0KPiAgIAlpb2MzX21paV9pbml0KGlwKTsNCj4gLQlpb2MzX21p
-aV9zdGFydChpcCk7DQoNCj4gICAJc3Bpbl91bmxvY2tfaXJxKCZpcC0+aW9jM19sb2NrKTsNCg0K
-PiAtLQ0KPiAyLjQ3LjMNCg0KDQoNCg==
+Hello netfilter maintainers/developers,
+
+This is a 31-day syzbot report for the netfilter subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/netfilter
+
+During the period, 0 new issues were detected and 0 were fixed.
+In total, 11 issues are still open and 202 have already been fixed.
+There are also 2 low-priority issues.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 162     Yes   INFO: rcu detected stall in rescuer_thread (2)
+                  https://syzkaller.appspot.com/bug?extid=d5f7a5097c24c7c2dbbb
+<2> 9       Yes   INFO: task hung in nf_tables_valid_genid (3)
+                  https://syzkaller.appspot.com/bug?extid=83439cb981624bd8d068
+<3> 207     Yes   INFO: rcu detected stall in br_handle_frame (6)
+                  https://syzkaller.appspot.com/bug?extid=f8850bc3986562f79619
+<4> 160     Yes   INFO: rcu detected stall in NF_HOOK (2)
+                  https://syzkaller.appspot.com/bug?extid=34c2df040c6cfa15fdfe
+<5> 152     Yes   INFO: task hung in nfnetlink_rcv_msg (5)
+                  https://syzkaller.appspot.com/bug?extid=c4b20b80ee6a7a2f5012
+<6> 112     No    WARNING in nf_conntrack_cleanup_net_list (2)
+                  https://syzkaller.appspot.com/bug?extid=122256c3e2bf6ec9f928
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
