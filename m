@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796421898;
-	b=kNqqPBq/S7h0oDF1riravDx7FPwy1cLzwckS8A2E95/jCXU0CN4QmdsPEynNdqTgyc8q
-	 9pMRrqw6DzapDkqu13QaK/ihXfETpHsm9rGs8qybBnE4unXB0krfEVg7+QZULh6DN4eiq
-	 4Nm2vT+jO7CGzpwQOLoq1GBm3e8YL5Gqcxi/xxOT3XiC8zGPTuIElnpVGH5mFTknlgfLI
-	 67ijOrI9zt809kVZLxS/TPRG3yjLIFuWd/t0IQHncOijedMYlxhnKHfdNJXk6P69TXUzw
-	 qXEZw7ci/6YUxzITybBxqBq/oP7XvKhqr9fXjF5qaXvbWq07WomPcpGaWwQVTum0AVQ==
+	t=1796421900;
+	b=a5Fpwt1k1tyRCk5t60oKb6J0L3cU/znSQHSAIUKsBogaGOsTjhyQ8JX7ZsfhG/q8Ihxz
+	 weabvBsqFCAOZO6Px8n1i2dVNm/X0AEpEb1NkfYFGZ0E6i80NwETa/K7lOqed54Ov6tYc
+	 etYr6pV+M07wZVsMkNNXuxqUzLNwzciuKSdT+62Rx85XPPa0K78WuKi5hmHSvvbAyr4eR
+	 v8BjtvWBHVBH4gLWCGcOxr4vZyzeZET1sf1MrZf+ev27QDaGkOmc++2jRqHIdxK0DZVZ9
+	 L+WfWrf8jSurF7TMgbwfd5p30eptrXdmuKGEau9//LAq1bJ05WvvyBwNctJTRJvOJcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421900;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aa2xv1xcOEbSxbM/FfL8ysHE1oN9+KCceVx/lr7NbqY=;
-	b=EbXhBsahLxLtxYs18JS2UQamHNM0nUXRUIw+nzeuDPoAehJPX82bBSLAlGbmdVvn6gSO
-	 ftc9i/Xg7NBxkDG9T/Htkem1eS+zEVk1RujpEh+ABmyk6aSQUcczbiLDXKTyVSvtznzNA
-	 Rbf80QabvuSZ51OWtHZWEYjaRvQ/MxS7zlDRYLVnvfXE+avXOimsUYgLLyAZ1LfLcMo+r
-	 9zZOL9ArHHcAx3pSQPrhFJxw0uVbLe0FiozrB3izx9xURN0MD0SYMeSO1sCcE+fkyz7uG
-	 GvWRjnlYn2DOsxc5A29lA9l/HrEdeOw8mi4QTlmk/NEsMz6hmKipnmIA/ck+MLk1ong==
+	bh=1I3rqkjplEDp4pmsfVo5F8gHle44FAOgEMId46Cl5Uw=;
+	b=NlSPg+NxB7AULTG6A3rIts5ldvPjHs97tnknhbID6rZTpb5TdZCqAUvjjyd6u6TYM1qn
+	 xkqFeDg0Hf70s6N2V2NFV9jyXSKuCs+KOq2spLq41AcpKpkTV97dYgiI6ZwZUVstatZZD
+	 6tWzly8KGRfysXBZCHDXKoMMmKUxXL5c/xd7LGF5PhD10qTVheUwSAH9jh/5QKNEVpUPX
+	 VLJIHfoK6zBI4CI0SA5EKr3w1dCAy7w6tMaSi+Sxc6k9mxmDAHzr7PL+/meO34pkVHUlh
+	 Hq6iUdyIUoQvUw6FowCZRpMBw0rvYYgOFJJd5vqiKHm0GNOEmUqnjnYMfcEyAzp+lng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P1Wdkx75;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.15
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011015.outbound.protection.outlook.com [40.93.194.15])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=buUD39Ok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.3
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013003.outbound.protection.outlook.com [40.107.201.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A87606A687;
-	Fri,  4 Dec 2026 22:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A87606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE9F606A333;
+	Fri,  4 Dec 2026 22:04:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE9F606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P1Wdkx75
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=buUD39Ok
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JMUy+Zg1i5miF8vn+FXiqbDkAYKIQc0TTMiHuzGWNn9kjuQaEiJGZE+d3Ikf8wXy4siNvgGPCq6OwXby7lqZ4k6NWAupMPWVP78SCwodRlMM3aFFc1t5cP8SWFPM6eDgJFFcu7KUl3MxQCcBMMNSLH0KFaBo90Wz9pD9B/pQLIDIdwX0I+FtuS3H+udG5n9xaLKDraJkFx8hwANT3Iu1AWUb8UsWeyhcBIe4jx3QUrrXR/yV2XqJsB+iN+HCniLlYppJg6/y8ipU6rIVPRFREyzQW2NYNl2XtjVf18/w6I6NYiSNlhUw7pZN8GMMPYtGiDQReWjl7iM88Rfxk29NBg==
+ b=EUm6j6WeszS9sXnAfRHaWsKg27ZOswHwuKdx+h4ajskcIyqrqMIKXAG0cCobGKf4B0aMkNauGNivRj794NMLkvIjObly0p/c0L/wQDw3w73IGE4cPqgv3MG9niuYN6J0E6kGF/e5rKvReZ0cr4vequN9iq5enBAD52ZWZQ9cBqQXriYxgPY1DpYRzL7nbMS+a2ViYszJ8ud3zsaDX8kmUqB+JjwqhaPFSCjt/PqIVE39H2fayDRwFvflppUjP/auBA/m3Oox8ohP/Otd4Lm6dtOA+nTNolgWjICkDZzxXweZuVwIrZxuQTnYmI6VWMaLdRWzhlpAUOcIkaKEb+snGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aa2xv1xcOEbSxbM/FfL8ysHE1oN9+KCceVx/lr7NbqY=;
- b=QvJO4yPf5X5E2iPFR39DgviWPvRYe3/othFG1bOs0EzZqgCIZYw9STsVSZig9Gbugz1iE5pS+cBTUixM/Tlm/rAUP8vjEVt2hJ9T9A++nqTc7to+bkPxH/Lu45BgIcfKaCfK00odgS55QSN8GBjU0Un00Y96gpdQYXLD1W74/pJpzs6LxgwGImNMDhffWh9JibnI2OR0kBWipnTJWBgkVl/XVLeg4cfVeZRSM3RD9FMiFsJw8063j1vMPrHsyuezMP/h0TeV1AYocrlxIAoLTgwBi5SGNqxC+OrqRzcr0uFRt3V8MMprlOKuvw23pO0NQjgC4OaQRjwfblVD1ThcVQ==
+ bh=1I3rqkjplEDp4pmsfVo5F8gHle44FAOgEMId46Cl5Uw=;
+ b=l73zLbejrPf9eGIblJrHnrppsFIXicQalcu6R/tOD7OzG0Iry+/HNMvdyKIWL21kUxWSGO2RSm8TAhH4sxY0752FOmx7Hrb76o6fct6KICY63MlpmDnhK2yERhhnx5gxjODCa6BxFXLFTrVGfvbyOfPoiYNN9g+zdIZtZQlPcP0miK9yuaG2bp72swp+VB7fJmTo4fPlFfiPNtRxBMhErRBz5TsYap/isLQ8tx9maXOg3qIKQ6aiNWE4FMmh9TsDOHZmkPoKQebPrHxI04Ya8JdtBNFYO1yt0LKSqBH+AmZLsvjDpBXt3QHaow+Z5hAW6Mk49mrufF6/AonEztiqGw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aa2xv1xcOEbSxbM/FfL8ysHE1oN9+KCceVx/lr7NbqY=;
- b=P1Wdkx75q2WoE7mTtnRwM6cbIv5EJi4kE1TRYr8BIm+c+7S/sdGrTPUJpSXbzgEsiGTddpfX0etpJ0RIXyCMVJ1R0mTEYXUXkVI5assUHB0CYRRqIgZSzBCU0sEmYCWjBJDz7QNtIZB5Sz+SxD/WnqQmYZohbz+Q9dQv8BU73+U=
-Received: from BL1PR13CA0237.namprd13.prod.outlook.com (2603:10b6:208:2bf::32)
- by DS0PR12MB8573.namprd12.prod.outlook.com (2603:10b6:8:162::15) with
+ bh=1I3rqkjplEDp4pmsfVo5F8gHle44FAOgEMId46Cl5Uw=;
+ b=buUD39OkLg+SIX15Gbr9OPK2uRq/Iij/mtsvffDeYU/vxUuHDDR4IPkMiwznyXFCQguGihG6A6GBA1aegxT1JRT05Dvgp80WPPXP89m7hBEcqzhzuYseidpdxUtUn9OfIpEGgTlTBwIgKo4lyWwsgItTfrg2Jr9V3Fxv/eB+gV0=
+Received: from MN2PR10CA0012.namprd10.prod.outlook.com (2603:10b6:208:120::27)
+ by IA0PR12MB8648.namprd12.prod.outlook.com (2603:10b6:208:486::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 22:04:52 +0000
-Received: from BL4PEPF000003F3.namprd04.prod.outlook.com
- (2603:10b6:208:2bf:cafe::15) by BL1PR13CA0237.outlook.office365.com
- (2603:10b6:208:2bf::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
- Dec 2026 22:04:52 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 22:04:54 +0000
+Received: from BL4PEPF000003F1.namprd04.prod.outlook.com
+ (2603:10b6:208:120::4) by MN2PR10CA0012.outlook.office365.com
+ (2603:10b6:208:120::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 22:04:53 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,17 +80,17 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- BL4PEPF000003F3.mail.protection.outlook.com (10.167.249.7) with Microsoft
+ BL4PEPF000003F1.mail.protection.outlook.com (10.167.249.5) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 22:04:52 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 22:04:53 +0000
 Received: from [10.11.96.223] (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 16:04:50 -0600
+ 2026 16:04:52 -0600
 From: "Nikhil P. Rao" <nikhil.rao@amd.com>
-Date: Fri, 4 Dec 2026 22:04:22 +0000
-Subject: [PATCH net v2 3/5] ionic: fix PHC reads racing the BAR unmap on
- PCI reset
+Date: Fri, 4 Dec 2026 22:04:23 +0000
+Subject: [PATCH net v2 4/5] ionic: fix ethtool coalesce updates racing a
+ reset
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,7 +102,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-b4-pr60-v2-3-9e0b5408a68e@amd.com>
+Message-ID: <20261204-b4-pr60-v2-4-9e0b5408a68e@amd.com>
 References: <20261204-b4-pr60-v2-0-9e0b5408a68e@amd.com>
 In-Reply-To: <20261204-b4-pr60-v2-0-9e0b5408a68e@amd.com>
 To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
@@ -111,199 +111,88 @@ To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
 	<pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>
 CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eric Joyner
 	<eric.joyner@amd.com>, Abhijit Gangurde <abhijit.gangurde@amd.com>, "Allen
- Hubbe" <allen.hubbe@amd.com>, "Nikhil P. Rao" <nikhil.rao@amd.com>
+ Hubbe" <allen.hubbe@amd.com>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
+	<stable@vger.kernel.org>
 X-Mailer: b4 0.15.2
 X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003F3:EE_|DS0PR12MB8573:EE_
-X-MS-Office365-Filtering-Correlation-Id: cad104f6-0e7d-4aa0-494d-08df52529f84
+X-MS-TrafficTypeDiagnostic: BL4PEPF000003F1:EE_|IA0PR12MB8648:EE_
+X-MS-Office365-Filtering-Correlation-Id: ea9b6313-ac97-4ab5-8d0d-08df5252a00a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|1800799024|261028144727099003|22082099003|18002099003|261026140227099003|56012099006|261021135927099003|10067099003|261009223027099003|11063799006|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|376014|36860700016|82310400026|1800799024|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261022075727099003|261021135927099003|261009223027099003|11063799006|5023799004;
 X-Microsoft-Antispam-Message-Info:
-	DZnCcx6UAd/cgtxdgUipVHP+80TJnZ9ITz5eYge6eAJE2S9pILPmnyvAQb4svfnJtDpZxH6Ey36ZIFiP9RNXn6D/UDomXSXUqA74QojeEGQPrMjcB9C7YmvdLQNnOFA64tBY4iuSbert8zwCzLhl7BcwOFkFOPmoZ5fW9D1h9ZqHUBOQ3GtTCBRTpJ0a4RosRTyUKHBG2Ps4p5ulbwRPDpXaTt/b3PxOIbeodj0bvFFWwZZywezEgqWbmdHWYU6RhxKVoZE3/y+twfKomnZX17zt4OCDolzPps/Zzp76LpMfksbj12r2hDdktEgkwRiL9v9ZmY0RH98Ui3ewo2C0ECxmL2eIpN2DoeGvAvfEMB3Jks/RwkdGGfNUEya073MqkjOB52cAFT/U4ry+X4yfsLrLaHrnmle3DsbegKScaKkrFWM2ipdIdJ5t+nR/SsKzRzUdo8YF1EoJXxjeO/M57NwrWLjSzQvicRBwG3PT4/a4Q247AsEOHNaqta5vtaqao/32XIFYFrrpbKPj/JhYb39SKLWrjcvta2+uPu1Qf8FNR6ajNfjyrUX7Nfm/Kjx5ZhfnblZF04hgVtpPvXFRi7tQCxpCGtyWt4EsbwX2C7jrIYCapqNyWn8DhOSEO2ihOFOLT/TJ8U/RmdEeDYkdLAkG1SeL2dnx8UVuW6HgIayRzbxa4eo6DBdSV0Yvk6V3xfjNUMUTFDhC6T77aVd42A==
+	0ezulzh+MCoZukijUA+FlVp83GXK7NkWF/ZI/MiWqVtMtKQk6cJgFzX/SpXsu/glDorW/4v2EKOLTxEbU37Re896e+IBu8ZGr7e1XxSNh2jO0lr/FAgXudRetY7eg0SGlQyZK0ZQQXRLLwLnNxI4NFm7snpYkH4i0UssNwtTHPfSi8/3qvmKT5Z1a2/0D1mtIixDhn2wl5dJygdBPtwAcuy2X/VBCkNJU7NA6Pw9DmgN0/dRIQF2M7xKkSiuaXHpp8CyR204gPXSCzr+NaQMyekCEfpobZklblo6HfIr7i99chRgDmhrJGE6lP/oovJCTgzcVA0efBI7dSo8uJDnI3Vn6jCclOs6/6426BhtYvYb3UA0Erf5+Hhk5Y/KLblfNoUUpXA87BkIHAsYuxjTA61lPlKJm/cfYchKXgx8BTXU6yWRWc9UqrZJUFhsFfBhJwTBMPkmBtAeEw6mIBAQuLIkx0MQrvO5I5ImjkJJRMLB121KwCusm/BW0pcVGw5EazB3EZGZgcf+hh3t+nrQ7T/Gj932WR86PJqjYbENO3DwLVaolmxvF/QeSZltWbOI3dGqR/ggOQbyLFhUsqIPnzt+ohAKo8ro8WVwWJmfp+LRoPXiRGCjSG9DkQ3b/MRMhGiSlcAq9i0bwX7PjC8uOKwubq+F9hsfYdXoz7wQ7Pt5bbV80CN3Ho0W3Bhjn5R3l2vTjlFOzHgGbbBswKpkZg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(1800799024)(261028144727099003)(22082099003)(18002099003)(261026140227099003)(56012099006)(261021135927099003)(10067099003)(261009223027099003)(11063799006)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(376014)(36860700016)(82310400026)(1800799024)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021135927099003)(261009223027099003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tGQJ8/4ARxRYLwretQqemQwyfStJXZKLWJBUM2sW9XL+r0fS7DWhkvGTLMwqT4JWk5V8W29KMdCW4NsYApLsi5eYB3LoKxOLc80mBEYQXJtOkn7dgRrBqK43qJ0Pu+ebYWkByqoRqxToT/MkDJeACLdTgXP/h7kAIr2Ydzx4tfr8bzkfHaoiylfJR7LqPrPC/ubMsaCv+X61ARUoRwaKdyzPLvg8sUuagZFbanfhlpqpWNyfym3+ql5SrI8HGVqwb9Qjf8HcxdvsaKoShA8dEM9GuJCnNDqmdg5XMzlnPfd5wrNcn/q+g/r8GXpih3P5a+juB2TOOTU1juvhjGakGNQ0EzJ5AIiCon5KGcknpydVPDaJ/9z07UdD8wzrdd1GscS0lxsUWjze4vxRn5OdEuBRWgE8lx9t4k2s3NDJdPz0zG3MzyaShMl9E/OYt9Zt
+	jxr0vxFAKz2CVbGboK5mWAkMn3oAgGQj98Fr4pHTl4pfKJlVGL6RGmD2mLrBW86F7G8lLF0fkn+3Yo9UewMCrgteQxVfvkKKp/ru1/zGkXfIu0N/VWyBAM3pcNtURjQGsQc3tmBXKPCWg//zpelrP/CwAZ5ZoNi7zJ5Jwmj4OAdMl18rprtRRpEfGKyLUpOUy2sfQdHcNNBvn/4GBqRMTyjbqWrFHtrLMgr1EsQ9XcSSLGYdWPExmdmK3rMmASu7Q1VIermR9vsEjO8YDfylVyeJBl5xFHD9XU5nhRKZ7Fl5EKEXccFO14ejm9ixgBDBBOKIhHhafeTCyEnoA2PmQ4bhtPjmhH//V6+0CoYlQAs9xBPGWMOvi2SvEoDgJCmsnMV5curwY5urm1ujyZxT/pbI8HArpjy5odgoG6k5gP+bY4PUcwVSrCqrblJdtkNW
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 22:04:52.6515
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 22:04:53.5306
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cad104f6-0e7d-4aa0-494d-08df52529f84
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea9b6313-ac97-4ab5-8d0d-08df5252a00a
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003F3.namprd04.prod.outlook.com
+	BL4PEPF000003F1.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8573
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8648
 
-ionic_dev_setup() points idev.hwstamp_regs into the BAR0 mapping, but a
-PCI reset unmaps BAR0 with the pointer still set. The PHC stays
-registered across the reset, and its operations test FW_RESET without a
-lock before reading the counter, so one that passed the test just before
-the reset reads the unmapped BAR.
+ionic_set_coalesce() runs under rtnl only. It saves the new settings,
+tests LIF_F_UP and writes each queue's interrupt control register in
+BAR0. A PCI reset or a firmware reset clears LIF_F_UP and frees the
+queues without rtnl, and the PCI reset also unmaps BAR0, so an update
+that passed the test just before the reset reads freed queues and can
+write the unmapped BAR. The restart after either reset also programs
+the new queues from the saved settings without rtnl, so it can pick up
+a half-written update.
 
-Make phc->lock protect the pointer. The timecounter reads the counter
-through a callback that cannot report a failure, so each operation has
-to check the pointer before it starts the update, and the pointer must
-not change until the update ends. ionic_dev_setup() no longer sets the
-pointer, since it also runs during reset done, outside phc->lock.
+The teardown and the restart of both resets run under queue_lock, so
+take it for the whole update. ethtool's ring and channel changes
+already take queue_lock under rtnl.
 
-Reproduced on an AMD Pensando NIC, on a kernel with KASAN and lockdep,
-by holding phc_ctl get after the FW_RESET test in ionic_phc_gettimex64()
-with a test-only kprobe module while a PCI reset ran, flushing the local
-TLB so the stale mapping faults: without this patch the counter read
-faults, with it the read finds hwstamp_regs cleared.
+Found by an AI code review of this series and confirmed by reading the
+code. Not reproduced, as there is no call between the test and the
+register write where a test module could hold the update. Tested on an
+AMD Pensando NIC, on a kernel with KASAN and lockdep, with ethtool -C
+running during 30 PCI resets.
 
+Fixes: c672412f6172 ("ionic: remove lifs on fw reset")
 Fixes: a79b559e99be ("ionic: add FLR recovery support")
-Reported-by: sashiko-bot@kernel.org # Running on a local machine
+Cc: <stable@vger.kernel.org> # 5.10.x: 2624d95972db: ionic: widen queue_lock use around lif init and deinit
+Cc: <stable@vger.kernel.org> # 5.10.x
 Reviewed-by: Brett Creeley <brett.creeley@amd.com>
 Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
 ---
- drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c | 16 ++++++++++++++++
- drivers/net/ethernet/pensando/ionic/ionic_dev.c     |  2 --
- drivers/net/ethernet/pensando/ionic/ionic_lif.h     |  2 +-
- drivers/net/ethernet/pensando/ionic/ionic_phc.c     | 20 +++++++++++++++++---
- 4 files changed, 34 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/pensando/ionic/ionic_ethtool.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-index 07bc61d6f964..1c283280ce83 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-@@ -444,6 +444,19 @@ static void ionic_remove(struct pci_dev *pdev)
- 	ionic_devlink_free(ionic);
+diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+index 1360a3dfb7c6..bc0601dbcf63 100644
+--- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
++++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+@@ -555,6 +555,8 @@ static int ionic_set_coalesce(struct net_device *netdev,
+ 	    tx_coal > IONIC_INTR_CTRL_COAL_MAX)
+ 		return -ERANGE;
+ 
++	mutex_lock(&lif->queue_lock);
++
+ 	/* Save the new values */
+ 	lif->rx_coalesce_usecs = coalesce->rx_coalesce_usecs;
+ 	lif->rx_coalesce_hw = rx_coal;
+@@ -598,6 +600,7 @@ static int ionic_set_coalesce(struct net_device *netdev,
+ 			}
+ 		}
+ 	}
++	mutex_unlock(&lif->queue_lock);
+ 
+ 	return 0;
  }
- 
-+static void ionic_phc_set_regs(struct ionic_lif *lif,
-+			       struct ionic_hwstamp_regs __iomem *regs)
-+{
-+	unsigned long irqflags;
-+
-+	if (!lif->phc)
-+		return;
-+
-+	spin_lock_irqsave(&lif->phc->lock, irqflags);
-+	lif->ionic->idev.hwstamp_regs = regs;
-+	spin_unlock_irqrestore(&lif->phc->lock, irqflags);
-+}
-+
- static void ionic_reset_prepare(struct pci_dev *pdev)
- {
- 	struct ionic *ionic = pci_get_drvdata(pdev);
-@@ -452,6 +465,7 @@ static void ionic_reset_prepare(struct pci_dev *pdev)
- 	dev_dbg(ionic->dev, "%s: device stopping\n", __func__);
- 
- 	set_bit(IONIC_LIF_F_FW_RESET, lif->state);
-+	ionic_phc_set_regs(lif, NULL);
- 
- 	timer_delete_sync(&ionic->watchdog_timer);
- 	cancel_work_sync(&lif->deferred.work);
-@@ -480,6 +494,8 @@ static void ionic_reset_done(struct pci_dev *pdev)
- 	if (err)
- 		goto err_out;
- 
-+	ionic_phc_set_regs(lif, &ionic->idev.dev_info_regs->hwstamp);
-+
- 	ionic_debugfs_add_sizes(ionic);
- 	ionic_debugfs_add_lif(ionic->lif);
- 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.c b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-index 5ec5af41141a..ce6944f24734 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
-@@ -418,8 +418,6 @@ int ionic_dev_setup(struct ionic *ionic)
- 	idev->intr_status = bar->vaddr + IONIC_BAR0_INTR_STATUS_OFFSET;
- 	idev->intr_ctrl = bar->vaddr + IONIC_BAR0_INTR_CTRL_OFFSET;
- 
--	idev->hwstamp_regs = &idev->dev_info_regs->hwstamp;
--
- 	sig = ioread32(&idev->dev_info_regs->signature);
- 	if (sig != IONIC_DEV_INFO_SIGNATURE) {
- 		dev_err(dev, "Incompatible firmware signature %x", sig);
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_lif.h b/drivers/net/ethernet/pensando/ionic/ionic_lif.h
-index e790f6b9441e..5def4ae13863 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_lif.h
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_lif.h
-@@ -248,7 +248,7 @@ struct ionic_lif {
- };
- 
- struct ionic_phc {
--	spinlock_t lock; /* lock for state_page, cc and tc */
-+	spinlock_t lock; /* lock for state_page, cc, tc and idev.hwstamp_regs */
- 	struct cyclecounter cc;
- 	struct timecounter tc;
- 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_phc.c b/drivers/net/ethernet/pensando/ionic/ionic_phc.c
-index 388150cbf7e4..2631bc3e9580 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_phc.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_phc.c
-@@ -377,6 +377,10 @@ static int ionic_phc_adjfine(struct ptp_clock_info *info, long scaled_ppm)
- 	adj += phc->init_cc_mult;
- 
- 	spin_lock_irqsave(&phc->lock, irqflags);
-+	if (!phc->lif->ionic->idev.hwstamp_regs) {
-+		spin_unlock_irqrestore(&phc->lock, irqflags);
-+		return -EBUSY;
-+	}
- 
- 	/* update the point-in-time basis to now, before adjusting the rate */
- 	timecounter_read(&phc->tc);
-@@ -437,6 +441,10 @@ static int ionic_phc_settime64(struct ptp_clock_info *info,
- 	ns = timespec64_to_ns(ts);
- 
- 	spin_lock_irqsave(&phc->lock, irqflags);
-+	if (!phc->lif->ionic->idev.hwstamp_regs) {
-+		spin_unlock_irqrestore(&phc->lock, irqflags);
-+		return -EBUSY;
-+	}
- 
- 	timecounter_init(&phc->tc, &phc->cc, ns);
- 
-@@ -466,6 +474,10 @@ static int ionic_phc_gettimex64(struct ptp_clock_info *info,
- 		return -EBUSY;
- 
- 	spin_lock_irqsave(&phc->lock, irqflags);
-+	if (!ionic->idev.hwstamp_regs) {
-+		spin_unlock_irqrestore(&phc->lock, irqflags);
-+		return -EBUSY;
-+	}
- 
- 	tick = ionic_hwstamp_read(ionic, sts);
- 
-@@ -495,6 +507,10 @@ static long ionic_phc_aux_work(struct ptp_clock_info *info)
- 		return phc->aux_work_delay;
- 
- 	spin_lock_irqsave(&phc->lock, irqflags);
-+	if (!phc->lif->ionic->idev.hwstamp_regs) {
-+		spin_unlock_irqrestore(&phc->lock, irqflags);
-+		return phc->aux_work_delay;
-+	}
- 
- 	/* update point-in-time basis to now */
- 	timecounter_read(&phc->tc);
-@@ -576,9 +592,6 @@ void ionic_lif_alloc_phc(struct ionic_lif *lif)
- 	u64 features;
- 	u32 shift;
- 
--	if (!ionic->idev.hwstamp_regs)
--		return;
--
- 	features = le64_to_cpu(ionic->ident.lif.eth.config.features);
- 	if (!(features & (IONIC_ETH_HW_TIMESTAMP | IONIC_ETH_HW_RDMA_TIMESTAMP)))
- 		return;
-@@ -672,6 +685,7 @@ void ionic_lif_alloc_phc(struct ionic_lif *lif)
- 	/* frequency adjustments are relative to the initial multiplier */
- 	phc->init_cc_mult = phc->cc.mult;
- 
-+	ionic->idev.hwstamp_regs = &ionic->idev.dev_info_regs->hwstamp;
- 	timecounter_init(&phc->tc, &phc->cc, ktime_get_real_ns());
- 
- 	/* Update cycle_last at 1/4 the wrap period, or IONIC_PHC_UPDATE_NS */
 
 -- 
 2.43.0
