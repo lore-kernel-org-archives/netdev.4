@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.90.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389357;
-	b=lcrRJBbKi3d9AaOcLrhXr1kNBk57MrzYEp5FPmcsnoMLxRbfUjAgoaf81kBsCIasvECB
-	 MK/j5xfMmHD5gbYv2wlqZu8AwVHlbCHlrXSB84tznsk9Ndn4v645SLDWljwsKBsa4X4x6
-	 ZPxAz5Yez/k81KAiOak6VQT7unJyRsXDnTQB+2YTyZ3tFpo/ieL15RAJWZiwN5+OSioB4
-	 Kn7/x0/jf+1avP+vwcaV8ASNRaWLyRRyWFXxhRvb/3tnWLeTJdOJcpywucEkHalh3geZp
-	 9DnnO8C5WyobYXzQuyvz5VPmFLueRrbIOJi7UZLKSTzXViWBjEKaTa7GFIMywIvd87w==
+	t=1796389364;
+	b=RrS/mcSv8Qz/vF8rHJltt2Wz8LQzZr+kozMx8ZWcZ+R3IWjJNoZf81xjGQ2KljhtFcFG
+	 ANQf55QZUpDZlrJyIqVfSmC3XXJgYizz5vS56wD9/mTi/F/pOAgysPbaUdrETWXS12q0h
+	 AHmmb1U5b9X5k65aKPSVw1ZurhVwEpurFKxLVfBDMo6ItdXQurPgzQKeQ9PXdF373i5UU
+	 pyfV/lWUVZoyRrDntBNWY0e6ygzXeatm7zBiG7CtCCZ850WIpCTSXW1z+2JOkQ+MOSQuz
+	 gCFqGY9i1juYBerSs8ovyPz6gt4zJAuWUQSvhZ++zDG/upa4p9GoBSgZZpfDbQAANQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389357;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-ovh-corplimit-skip:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=6uOcgpjgJvtA6ZUSOrT67gGyVoH/jVOIQNoQF+3/+I8=;
-	b=XI2T0ZLz8yT7XLBCcsxgsqwQrxC7xp8blq6s9GMxb+ClrtzmNL+xfu7Cljl4folrmNEI
-	 szr2q0QWrWaBGx+OiFmrHuRyuv8t2Or6xbfwEIHeqiO92/hALmbN/0EdGpnhjALn2wWsr
-	 t1m0Br8Td7HZnfDrLpaXo73U/G3i6lJpAYJeZB6Od8yIq3JJpvOkJE2bwcw2ZSvMb2wPq
-	 BcAMP/dXuWu+ojdcqR03HMNNZz092xq16WOB4m4RytR9MWEul3SYs/3Pu2mE6bGSi4NeA
-	 AOau8ZtKBS0UWpRXu/4S3LulrxdoE3nEIO+rinMMQw+Ao14YHEYptCo5sudR92XI/qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389364;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=97seJom/mFfLfy1jMrMEF7vUIDAoti0QLJ3ffeRFAQg=;
+	b=vWCesAr3SdmJhGTvRuIAzxzP6B2MnCH8AMZ9MFfvAsMkDaSqxe7NDvygcCpL008BX4GW
+	 G7ssgtc/rvHqm1DgxpcicHmpBTvvUwJF7kRckGD+9Hyhv3E4v9FhIShX3kV8+kV9YWpVg
+	 ASGaXA+diq8uhz1r4f3rG0+u1RhnRJ/8gbjtuoCzbmL07Epo60HMSYCGHVnVTXkK24rzw
+	 wGJ3ZSB7QE0wRM9Y0PWtzlfFAxVHRGys5hSfQkCq2TfnAK64DxIP+VzawXHnn/cqj6alA
+	 y40VDFNhdsb7V2RSnw2DoD7R3GAtHyF/r9iQF1BV5CmXXcLIJh/ka3LEtN03ab4Cmhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovhcloud.com;
-	spf=pass smtp.mailfrom=ovhcloud.com;
-	dkim=pass header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=XT8gUdpE;
-	arc=none smtp.remote-ip=5.135.90.178
-Received: from 1.mo15.mail-out.ovh.net (1.mo15.mail-out.ovh.net [5.135.90.178])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=VQHHDzh+;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E84606A32C;
-	Fri,  4 Dec 2026 13:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E84606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ovhcloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ovhcloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B03B5606A322;
+	Fri,  4 Dec 2026 13:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B03B5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovhcloud.com header.i=@ovhcloud.com header.a=rsa-sha256 header.s=mailout header.b=XT8gUdpE
-Received: from DAGFR11EX3.OVH.local (unknown [10.109.231.203])
-	by mo15.mail-out.ovh.net (Postfix) with ESMTPS id 4jgs8y3tq9z3xfW;
-	Fri,  4 Dec 2026 13:02:26 +0000 (UTC)
-Received: from DAGFR11EX2.OVH.local (172.16.2.112) by DAGFR11EX3.OVH.local
- (172.16.2.113) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 14:02:25 +0100
-Received: from DAGFR11EX2.OVH.local ([fe80::5941:bba3:e8f1:7fd2]) by
- DAGFR11EX2.OVH.local ([fe80::5941:bba3:e8f1:7fd2%8]) with mapi id
- 15.02.2562.057; Fri, 4 Dec 2026 14:02:25 +0100
-From: Nathan Malo <nathan.malo@ovhcloud.com>
-To: "jiayuan.chen@linux.dev" <jiayuan.chen@linux.dev>
-CC: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
-	<daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman
-	<eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
-	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "John
- Fastabend" <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "Willem de
- Bruijn" <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern
-	<dsahern@gmail.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"bpf@vger.kernel.org" <bpf@vger.kernel.org>
-Subject: Re: [PATCH bpf] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-Thread-Topic: [PATCH bpf] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-Thread-Index: AQHdg9pFn4p6wczVQ0qFjbbHcsQsTbdMz9ys
-Date: Fri, 4 Dec 2026 13:02:25 +0000
-Message-ID: <cd5c562452b44d98936b22c561cdd762@ovhcloud.com>
-References: <20261204102812.36739-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261204102812.36739-1-jiayuan.chen@linux.dev>
-Accept-Language: en-150, fr-FR, en-US
-Content-Language: aa
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ovh-corplimit-skip: true
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=VQHHDzh+
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc24d822;
+	Fri, 4 Dec 2026 21:02:36 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: sgoutham@marvell.com
+Cc: gakula@marvell.com,
+	rkannoth@marvell.com,
+	sbhatta@marvell.com,
+	bbhushan2@marvell.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on allocation failure
+Date: Fri,  4 Dec 2026 21:02:35 +0800
+Message-ID: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,26 +62,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-x-ovh-tracer-id: 13394549718611053904
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFgR9K0a+VnCGAcxosVRDqmEPIyi504cdwawVL/5ZgGOwswsyQJo+quXiyBYziiUWh0WQel/WkyXWlkNQCdF+v/om26tG+IIGIS8FCiTNO0HQe1l75L10+FptuZtKLdhqtrO5upFDzaTWQP0ukwqLLht685EqfWOkVYSw6GDRObzJqw84Gua1Qw6SW3wBQ+LQhzZrcXpzrU0XCzEVDsq9yBFbyipZopNN88L8qFQXvffdL9zQdoGjvLNX0etLQtfNssRIFG6ESsvNQJofAaGCrbUykIzrOyzatW4qybchntgd0SKDyLyi47hXoLS0QIfpj4WVFErJzfEzYLsv2+bH1yDtKlLIb6lebzJnoYERu2bJU8YIcltKY2XDpkmjQpNh8IEZaNdW5jefH2v97vj4pNx+2GIFlS7pMNSpk8c81O1O9gjpxd+j4JrU9XAUBzl1UVhYPtpxTNJV9W0BpuJTddT2t34iOAkW2nVMiopf+88XH4Ptd2Un4oYNWEGYE9pMZVc5GdGxgAzGVCbIWLM/T6ZQ0BMrgNSoAB+UrpZ9fHeE5bzyu0Q+ZWajXly+K54QIEU8t6YRCzaVsSIPwYOIhxy2rcd1o7fzUqUEGyqaUPv3gm0DRWAlJo8K3KLANWOnep0aVrptVIKuuxiQ3uSkb7g5NfQCIoPud/TJItjHE7cg
-DKIM-Signature: a=rsa-sha256; bh=6uOcgpjgJvtA6ZUSOrT67gGyVoH/jVOIQNoQF+3/+I8=;
- c=relaxed/relaxed; d=ovhcloud.com; h=From; s=mailout; t=1796389347; v=1;
- b=XT8gUdpEvtCwMl7GHZliv9aRwi7qmk6B2kaim/xxPWlxE7G6ukasULjYDCZHvnvFi/CQ24cc
- dcpDsNWdG65+lUhg6akspOkAHc4MxjQBJjqsJX9iCBG4LwKQyowxKk0bVkdSQWlmRx+dUNR0SgK
- zrRfn9CGxufFUj5M+PYVmDHU=
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24126438703a1kunmf731e0ed4d539
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhoaVh0YGUxMSxkYT08aQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=VQHHDzh+4UdDin7ZPhDd00KygRJjNFhzAC+vabPvJBUpfOrks/+hmYijVcOAnubwszLAuNrkLGafVCSQnj0k4ppR6eQOapsVdHPmNF9rq9Ajr5VjlAVCnCB7/VRqkyEDfSD449fk+zxQRXjxWR7/fe79J/kMPfuvVbfwtssu6YI=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=97seJom/mFfLfy1jMrMEF7vUIDAoti0QLJ3ffeRFAQg=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 4 Dec 2026 at 11:28, Jiayuan Chen wrote:
+SQ aura setup can fail after allocating buffer pointer arrays and
+buffers for earlier queues. Its caller takes the RQ cleanup path and
+does not release these SQ allocations.
 
-> Nathan Malo reported a "hw csum failure" splat on a veth peer when a
-> tc ingress program redirects packets from a NIC with
-> bpf_redirect_neigh().
+Free the recorded SQ buffers and their arrays before returning the
+allocation error. Leave aura and pool teardown to the existing caller.
 
-Thanks for the fix.
+This issue was found by our static analysis tool under development.
 
-Tested on vanilla 6.18.64 with the reproducer from my report (mlx5,
-tc ingress bpf_redirect_neigh() to a veth): the "hw csum failure"
-no longer shows up on the veth peer.
+Fixes: caa2da34fd25 ("octeontx2-pf: Initialize and config queues")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Tested-by: Nathan Malo <nathan.malo@ovhcloud.com>=
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+index b11389a841d1..caccc3b2878f 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+@@ -1610,6 +1610,14 @@ int otx2_sq_aura_pool_init(struct otx2_nic *pfvf)
+ 	}
+ 
+ err_mem:
++	if (err) {
++		otx2_sq_free_sqbs(pfvf);
++		for (qidx = 0; qidx < hw->non_qos_queues; qidx++) {
++			sq = &qset->sq[qidx];
++			kfree(sq->sqb_ptrs);
++			sq->sqb_ptrs = NULL;
++		}
++	}
+ 	return err ? -ENOMEM : 0;
+ 
+ fail:
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
