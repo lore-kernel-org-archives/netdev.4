@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406390;
-	b=VOg2WU2PP8g6BkLflgN7BE8GPFNEAjZbqSW/1t8kpzIUIH1ln28EHCchWbAmCYiXcIH3
-	 N95gdPLqHeXSbY2T6w1iVC44UBzglOR1MWqLzyPTBTMLgwxGUHvL9J4EER8kZH00qWcOg
-	 IBolFD6itjkTct1kCfWS7mV8xu/FAKwvrU01OSMNcW1SMUcEifrfx776+LKwa07E7Dge0
-	 571rrknui6HFwT7YeyzwklgGk2kl443MtE19YKn7nPIUthyCmLQspy5cgYPoUH2mfGaQd
-	 JnjID0hJbVez/xfODIQqwlzyd2kyvFKUyxXRpNvLwnr22BGAxYZkn5K4Ggrfs2JGNIQ==
+	t=1796406452;
+	b=GMQwr0k26MHFCEZmUJrGXZScISluEdWazj4ZrwdeCyXqc7rhdrom7FI+dL83Ngyf5NXc
+	 r9BtfP6z87dWmuCuU6L4FD5+lju0doPgWEMpZ7W15ju/Vvl3MLBgcsDiNSQzpN+jZ86C0
+	 RUwQjPJ68MuuHLLtWhuYHF9SHi/XWi0OGzDl4U3Izm0u8sOWm2vp1FCSFaBXgnzcJqKyj
+	 ungrss5gyCu9+tNIf0pjOLpUWwgDVqGPdiagJS8t/X5Hh/mpCdlVbIOKoIvlgJ06lTYuy
+	 shxrMHzeqAhVd8Y+5jRHjZeMf9iI3RUhSCnlnIo9vmUGox+cSXusxDlaYvSuf0PxIOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406390;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VYuQchBHlwHeF7HLJx+ag25mhnZ+EKER1UmWfCqLAbE=;
-	b=eEBAStQSjEpV5+PRZ0+uVQYJftPIJ21PJm/wmU4VNDs0Dx8likpNqw2NeK47QcgHnFU1
-	 SRUj31qqoJNdQ2YqaBRvkxBorWF2Z2q4TIyNP0QgMAMrmgZoOidez9t/srAWN+b9VF5Wd
-	 AvQRBoA/16h6BfnpqphmffzkFO9E//f6Vss1EDtK2llmBc2YQm0j9Z3zbjXs0wSav6tvP
-	 JHv7TYN9+W2y/5rJvK+X6bb6GVf+nmCDTpwbNVYOojYz8HmcViioyQNPS39JFlSXiwISn
-	 TOPT0fDSduTtvJhTdPgTJj1ZWcr10WE6+0X9PrlxSB1oBdf+lFYQ2gYAKLDvF65mSBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406452;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=orQUvwarKzz78DPDTzByjjv3g6IwfuCgfe8HzK8jNq0=;
+	b=QN/XOCCkj/qOUldCoUOHU89Ib+B1ETmdCOb9q6VXyQkLD+Lnl9htXaQW+quI6ZQvhFYb
+	 cQcGSonXSxUtqqQikgJIcJdflKBUtprkuuma0f9xapGnulFHNuqXWS5WsFnQ2R5ajdtN7
+	 gVPwqQSEP+moOKKrNJdOa3T+pON/K+qSz5XU2GbbICt+fokrf1Jv2nkGvu3O6uKwno2vx
+	 BIhNsFYK2EGPriMNuG+gBbziNWN6HX0NGaK46RWorP30dOn04N5jcKrJ7OiM3458B2mF/
+	 YYi5eGCOl0/WFYpMqvPGs5Ry5uRq1eGpgzCb3aQejBKLizOESlMCUCXUsKLxFJspHwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNmkrdb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vvbi0tey;
+	arc=none smtp.remote-ip=95.215.58.213
+Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB04606A688;
-	Fri,  4 Dec 2026 17:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF818606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF818606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHNmkrdb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D1ED1F00A06;
-	Fri,  4 Dec 2026 17:46:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406390;
-	bh=VYuQchBHlwHeF7HLJx+ag25mhnZ+EKER1UmWfCqLAbE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GHNmkrdb+6l7gFNXdMYjMWaVSjA4Yjm+98DK+CfY8WfHuULxGn0GN9kOZiakrt2DS
-	 k+wa9vO9KWjIvYzVIYvV00sAAH6kdXnqUguZP3huMO8038YUnqjNH709jRw4SGHW1W
-	 Lxt5wcWGcx0AQ9t4N4CDVMUtAKggU8kFWhNYa9MSu9KiYXJcDUBmUQOHxiTZ4OVIOI
-	 Y7qynkMspu0fDze8RnNgWTfKpNPSApDSt9X6MCOQrG13C1Wi2ih/WJZHajLi6XsweD
-	 wlogoav8pQ0OikQ0c4MRRwtCoycV584H7r1mjZISKrAbA21M4fsxPPg16S5vLg3ngz
-	 j7/RcfroV+GRg==
-Subject: Re: [PATCH net] net: qrtr: smd: hold packets that arrive before probe
- has finished
-From: netdev-bot+sashiko@kernel.org
-To: gabin278@gmail.com
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
- netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Date: Fri, 04 Dec 2026 17:46:28 +0000
-Message-ID: <179640638895.3146.13536976927342826919@kernel.org>
-In-Reply-To: <20261203170532.3598521-1-gabin278@gmail.com>
-References: <20261203170532.3598521-1-gabin278@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vvbi0tey
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HBlMQaM3B+N4dca+GxhTRIajappt7qn1wHlXKA2dfRU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796406448; v=1; x=1797011248;
+ b=Vvbi0teytnKjxu4vYpmcEDeFTs8RoCpkH9l73l5AFcgcuzrAddOQ5BNSgGFA9exRqNartR1A
+ QUhQhCGHsP+ZP2JAryvXuVx3B250p5K0tzhemG3nsuSwQW5/C0092uBEmzDKzQZYcaeR2GSQ9/l
+ nfZNuqqQAqgBTABkj+iELao0=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2148cb658fb1e13a;
+	Fri, 04 Dec 2026 17:47:28 +0000
+X-Mizu-Trace-ID: 2148cb658fb1e13a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <860a764d-089c-4fda-919e-740d5b61f095@linux.dev>
+Date: Fri, 4 Dec 2026 17:47:26 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,168 +58,135 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] dpll: do not overwrite extack messages set by drivers
+To: Ivan Vecera <ivecera@redhat.com>, netdev@vger.kernel.org
+Cc: Sashiko <sashiko-bot@kernel.org>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Milena Olech <milena.olech@intel.com>
+References: <20261204155246.425636-1-ivecera@redhat.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261204155246.425636-1-ivecera@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On SMD, a packet held during probe can now be lost, and
-  nothing logs it.
-- [Medium] While drvdata is NULL, the remote can fill the held queue
-  without limit.
-
---
-
-net: qrtr: smd: hold packets that arrive before probe has finished
-
-This patch changes qrtr-smd so that packets arriving before probe has set
-the driver data are held in a devres-backed sk_buff_head. Once the QRTR
-endpoint is registered, the held packets are posted and drvdata is
-published under a global spinlock. The goal is to stop losing the remote's
-HELLO on GLINK, which ignores the callback's return value.
-
-> diff --git a/net/qrtr/smd.c b/net/qrtr/smd.c
-> index 8b30b8275a2d9..e9e984db1e961 100644
-> --- a/net/qrtr/smd.c
-> +++ b/net/qrtr/smd.c
-
-[ ... ]
-
-> @@ -36,6 +49,91 @@ static int qcom_smd_qrtr_callback(struct rpmsg_device *rpdev,
->  	return rc;
->  }
->  
-> +static int qcom_smd_qrtr_hold(struct rpmsg_device *rpdev, void *data, int len)
-> +{
-
-[ ... ]
-
-> +	skb = alloc_skb(len, GFP_ATOMIC);
-> +	if (!skb) {
-> +		rc = -ENOMEM;
-> +		goto out;
-> +	}
-> +	skb_put_data(skb, data, len);
-> +	__skb_queue_tail(held, skb);
-
-[Severity: Medium]
-Is there a limit on how much the remote can queue here while drvdata is
-NULL?
-
-Each packet gets a GFP_ATOMIC copy, which is added to the held queue
-without any check on qlen or total bytes, and the function then returns 0.
-qcom_smd_channel_recv_single() only skips qcom_smd_channel_advance() when
-the callback returns a negative value. So SMD keeps reading from the FIFO.
-What used to be back-pressure in shared memory turns into kernel
-allocations.
-
-The window includes qrtr_endpoint_register(), which does GFP_KERNEL
-allocations and takes qrtr_node_lock. Under memory pressure the window can
-get longer.
-
-The window also seems to open again on unbind. rpmsg_dev_remove() calls
-rpdrv->remove() before rpmsg_destroy_ept(), and qcom_smd_qrtr_remove()
-does:
-
-	dev_set_drvdata(&rpdev->dev, NULL);
-
-Packets that arrive between those two calls are copied, only to be freed
-by devres_release_all().
-
-Later, qcom_smd_qrtr_post_held() drains the whole queue through
-qrtr_endpoint_post(). That is one more GFP_ATOMIC allocation per packet,
-plus sock_queue_rcv_skb() and the wakeups. All of it runs inside
-spin_lock_irqsave() on the global qrtr_smd_held_lock, which every qrtr-smd
-device shares.
-
-Does the time with IRQs off on the probing CPU then grow with the number
-of packets the remote queued?
-
-Would it help to cap the held queue, returning -EAGAIN on SMD when the cap
-is reached? The queue could also be spliced out under the lock, so that
-the posting happens with IRQs enabled.
-
+On 04/12/2026 15:52, Ivan Vecera wrote:
+> When the frequency_set(), esync_set(), ref_sync_set() or
+> phase_adjust_set() pin callback fails, the DPLL core sets its own
+> generic message like "frequency set failed for dpll_id:N" with
+> NL_SET_ERR_MSG_FMT(). This replaces any message set by the driver, so
+> userspace never sees why the driver rejected the request, e.g. the
+> zl3073x reasons for an invalid output frequency or reference sync
+> pair, or the ice admin queue status.
+> 
+> Add NL_SET_ERR_MSG_FMT_WEAK(), a formatted variant of
+> NL_SET_ERR_MSG_WEAK() that sets the message only if none is set yet,
+> and use it for these generic messages. The other set callbacks already
+> return the driver error without a message of their own.
+> 
+> Discovered by an AI code review agent (Sashiko) and confirmed by code
+> inspection. Tested on a GNR-D system with a ZL80132B DPLL by setting
+> the P-pin of an N-div output to 1 Hz, which leaves no valid frequency
+> for its N-pin: the reply carried "frequency set failed for dpll_id:12"
+> before the fix and "OUT8N freq must be at most half of OUT8P freq"
+> with it. The new macro was also checked in a userspace test built
+> from the netlink.h macros: a message set before is kept, otherwise the
+> generic one is set.
+> 
+> Fixes: d7fbc0b7e846 ("dpll: netlink/core: add support for pin-dpll signal phase offset/adjust")
+> Fixes: 20f6677234d8 ("dpll: netlink/core: change pin frequency set behavior")
+> Fixes: cda1fba15cb2 ("dpll: add Embedded SYNC feature for a pin")
+> Fixes: 58256a26bfb3 ("dpll: add reference sync get/set")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-06bba4c1-85c2-43b9-9d63-a2d615540f64
+> Signed-off-by: Ivan Vecera <ivecera@redhat.com>
+> ---
+>   drivers/dpll/dpll_netlink.c | 24 ++++++++++++------------
+>   include/linux/netlink.h     |  7 +++++++
+>   2 files changed, 19 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/dpll/dpll_netlink.c b/drivers/dpll/dpll_netlink.c
+> index e5380d95f238b3..422e3fa3a632a8 100644
+> --- a/drivers/dpll/dpll_netlink.c
+> +++ b/drivers/dpll/dpll_netlink.c
+> @@ -1132,9 +1132,9 @@ dpll_pin_freq_set(struct dpll_pin *pin, struct nlattr *a,
+>   	ret = ops->frequency_set(pin, dpll_pin_on_dpll_priv(dpll, pin),
+>   				 dpll, dpll_priv(dpll), freq, extack);
+>   	if (ret) {
+> -		NL_SET_ERR_MSG_FMT(extack,
+> -				   "frequency set failed for dpll_id:%u",
+> -				   dpll->id);
+> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
+> +					"frequency set failed for dpll_id:%u",
+> +					dpll->id);
+>   		return ret;
+>   	}
+>   	__dpll_pin_change_ntf(pin);
+> @@ -1186,9 +1186,9 @@ dpll_pin_esync_set(struct dpll_pin *pin, struct nlattr *a,
+>   	ret = ops->esync_set(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
+>   			     dpll_priv(dpll), freq, extack);
+>   	if (ret) {
+> -		NL_SET_ERR_MSG_FMT(extack,
+> -				   "embedded sync frequency set failed for dpll_id: %u",
+> -				   dpll->id);
+> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
+> +					"embedded sync frequency set failed for dpll_id: %u",
+> +					dpll->id);
+>   		return ret;
+>   	}
+>   	__dpll_pin_change_ntf(pin);
+> @@ -1250,9 +1250,9 @@ dpll_pin_ref_sync_state_set(struct dpll_pin *pin,
+>   	ret = ops->ref_sync_set(pin, pin_priv, ref_sync_pin, ref_sync_pin_priv,
+>   				state, extack);
+>   	if (ret) {
+> -		NL_SET_ERR_MSG_FMT(extack,
+> -				   "reference sync set failed for dpll_id:%u",
+> -				   dpll->id);
+> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
+> +					"reference sync set failed for dpll_id:%u",
+> +					dpll->id);
+>   		return ret;
+>   	}
+>   	__dpll_pin_change_ntf(pin);
+> @@ -1462,9 +1462,9 @@ dpll_pin_phase_adj_set(struct dpll_pin *pin, struct nlattr *phase_adj_attr,
+>   	ret = ops->phase_adjust_set(pin, dpll_pin_on_dpll_priv(dpll, pin),
+>   				    dpll, dpll_priv(dpll), phase_adj, extack);
+>   	if (ret) {
+> -		NL_SET_ERR_MSG_FMT(extack,
+> -				   "phase adjust set failed for dpll_id:%u",
+> -				   dpll->id);
+> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
+> +					"phase adjust set failed for dpll_id:%u",
+> +					dpll->id);
+>   		return ret;
+>   	}
+>   	__dpll_pin_change_ntf(pin);
+> diff --git a/include/linux/netlink.h b/include/linux/netlink.h
+> index b4eb873850e752..18e05f81e33e0b 100644
+> --- a/include/linux/netlink.h
+> +++ b/include/linux/netlink.h
+> @@ -143,6 +143,13 @@ struct netlink_ext_ack {
+>   		NL_SET_ERR_MSG_MOD((extack), msg);	\
+>   } while (0)
+>   
+> +#define NL_SET_ERR_MSG_FMT_WEAK(extack, fmt, args...) do {	\
+> +	struct netlink_ext_ack *__extack_weak = (extack);	\
+> +								\
+> +	if (__extack_weak && !__extack_weak->_msg)		\
+> +		NL_SET_ERR_MSG_FMT(__extack_weak, fmt, ##args);	\
+> +} while (0)
 > +
-> +out:
-> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-> +
-> +	return rc;
-> +}
-> +
-> +/* Post the packets held during probe, then publish @qdev so the callback
-> + * posts directly. Both happen under the lock, so held packets are posted
-> + * before any packet that arrives later.
-> + */
-> +static unsigned int qcom_smd_qrtr_post_held(struct rpmsg_device *rpdev,
-> +					    struct qrtr_smd_dev *qdev)
-> +{
-> +	struct sk_buff_head *held;
-> +	unsigned int count = 0;
-> +	struct sk_buff *skb;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&qrtr_smd_held_lock, flags);
-> +
-> +	held = devres_find(&rpdev->dev, qcom_smd_qrtr_held_release, NULL, NULL);
-> +	if (held) {
-> +		while ((skb = __skb_dequeue(held))) {
-> +			qcom_smd_qrtr_post(qdev, skb->data, skb->len);
-> +			consume_skb(skb);
-> +			count++;
-> +		}
-> +	}
+>   #define NL_SET_BAD_ATTR_POLICY(extack, attr, pol) do {	\
+>   	if ((extack)) {					\
+>   		(extack)->bad_attr = (attr);		\
+> 
+> base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
 
-[Severity: Medium]
-Can a held packet be lost here with nothing logged? The return value of
-qcom_smd_qrtr_post() is ignored, and the skb is consumed and counted
-whatever happens.
-
-qrtr_endpoint_post() can return -ENOMEM:
-
-	skb = __netdev_alloc_skb(NULL, len, GFP_ATOMIC | __GFP_NOWARN);
-	if (!skb)
-		return -ENOMEM;
-
-Before this patch, a packet that arrived on SMD while drvdata was NULL got
--EAGAIN. qcom_smd_channel_recv_single() then left it in the RX FIFO to be
-delivered again:
-
-	ret = ept->cb(ept->rpdev, ptr, len, ept->priv, RPMSG_ADDR_ANY);
-	if (ret < 0)
-		return ret;
-
-	/* Only forward the tail if the client consumed the data */
-	qcom_smd_channel_advance(channel, len);
-
-Now qcom_smd_qrtr_hold() copies the packet and returns 0. SMD advances the
-tail, and the devres queue holds the only copy. If the GFP_ATOMIC
-allocation fails during this drain, the packet is gone for good. That
-packet is often the remote's HELLO. The "held packets: %u" debug line
-still counts it as passed on.
-
-The commit message doesn't mention that SMD moves from keeping the packet
-in the FIFO for a retry to copying and holding it. Is that change
-intended?
-
-Could rc be checked here, so the code at least warns or keeps the packet?
-Another option would be to keep returning -EAGAIN on SMD.
-
-> +
-> +	dev_set_drvdata(&rpdev->dev, qdev);
-> +
-> +	spin_unlock_irqrestore(&qrtr_smd_held_lock, flags);
-> +
-> +	return count;
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203170532.3598521-1-gabin278%40gmail.com
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
