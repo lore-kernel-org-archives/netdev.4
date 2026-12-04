@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403972;
-	b=CMmQAckkjWKbkdT4RcE/5yfnBNNx7sOD35l5ECFFHzBeeLLTYdQwMnNk0DAxOYkEZfXD
-	 Mmp4b2gZvoPp9zdugHj4FknOPSyqNlnc3L+NQ44FPXWWrjYeM2rPXlaT/K8muA1tXZhea
-	 1p3Hygh5iiatgMtzS24AxJcSofL++Io0KLQpXXjhBVB15cVkEr2tuA2Ny+6hbuVYVcN5Q
-	 qYIyHURxwMZgCOyVu9VPeq4UOo5yI1ZSgps4bO6KRNzA7Rhs8p6sK56GmXuCCXDn8TD2S
-	 ewIP0tHesegMWl68w/UQ+YbBOg97ZlmXK5lU4R0j8RlSq5vtMozkRcZT5uASVjWvrOQ==
+	t=1796404457;
+	b=g3yUDyVZHAMI6ORhu7kQmh1n45uaKiCBNe+Fboklh3va1vUhiQVBmeBfaxWLbG9dt4ux
+	 GcoZCzjpYUe++JzzKZjxNoLOqNXvSN+vkQHxzxhuz2//VFB1R0KIkl40xtgVkUcGVA6LW
+	 9hdAvzHLCIBzg0FzSGW+9Vw37sNxibAaYEzv4x4ZopReUlyhdcxj+7zL10mbpy7i4k/2J
+	 ZAlMEq9WSk3itcNJLdDu23XjCAvyac++sdkX6TX7MaWyB5mANydxx0MxnWcXnOGhXDKsf
+	 lVl58kXuO7q518vx6SOxU/4xtQ68RlA+gIQEYNgCABsrWAEAJhgtKhaGa7xT9l8DssA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403972;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PA/AnJOSAf06SvJF3Fu95n1f+fLKsSno9YXf+FhWUfs=;
-	b=Ezb7+APwQBB1Ssn+kuDTXXA0ZFpKI32Hv36Kvq8gm2FmhyaETk/DC8/xtpCKbWun7Kbk
-	 vJhYHE+TA4XYCdARjYdiAJSV5TjUoZ2YMUjGwQppjpjPdCwVuTH6cE1RCsavr8EY08y4d
-	 trjB0mQCdIk0RHE2fbX7Zi9PwAfkuuVNfCLFvNgNo5uxjEkSB9auAnd3WtJ/+AiPKGskr
-	 gG7Lv6sjUq51QGdo24CRNyZVGdCszwnJF/I4xZlCMCCw26/9TtKhaCkuTIwIl80AnUqIg
-	 eLLfRbqtVhdYTyuFUfv9EGKxnR9JT6w4F5gT/BqbIUUQJIY4nnc+TDm6tNVUlwSCv3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404457;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:References:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 Thread-Index:Content-Language;
+	bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+	b=IuHdP3VJdMd3iYgi1aAh1BQx2aLMwFXfi9yqeEzEIRIV5b6+JBkVYOrFvk8ah3KEX4lU
+	 MwZU9U/BytxblH1izq0AbigHiYLexkmo5Fintc4Vk9wL/uM58Z8tHA2QLDPkSD4GI6vRD
+	 H32JSb7pTjZngHtK834xWXSl8UvqRVW3EAaK7xk66SL4vxFnBOCF3Xaiix2JkMs8Nb6JH
+	 KDSzNPhue+QEIkRLDNNDOLAhZWQ2Apw/zyzF2MkW0XOISEe9eVucHV1BcFCbWl5KhikuW
+	 RmyztWjVDKdwhJB1QHSZJRFHK7VpTCTnog8p1e3P9UlZ8eQxtTMgiMg+2nOJAO+I1xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/utHsax";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE1E606A685;
-	Fri,  4 Dec 2026 17:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2744F606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2744F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/utHsax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8CC1F00A06;
-	Fri,  4 Dec 2026 17:06:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403971;
-	bh=PA/AnJOSAf06SvJF3Fu95n1f+fLKsSno9YXf+FhWUfs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k/utHsaxh6++BLjBiOBgkLsgQ+rPkNT05cNPncGLbkwuwOXQkTy0cbori6V2tEtTM
-	 bqiJYmJ7jtGQ1EpALhNdU4gkcOpfOmmc7j/39uPiSHiIQamtJ4oJzo7GKnKDxftzm4
-	 bWB5qyXZFi+CspRPB63K8UNiDFw4isRUUusoB1Byx8FoC/gSipZ7EcJx9+/xXVndiR
-	 +3Mh+gtIR2LuCQYFpMkXcJC330iXQ6gE1uwpR3y7t5vd2/jrlWpOFnVCW6FvuXDb0R
-	 CFnSwtPO72IRkTn6gYZVAoAzTMacd67PbjZzWmH8ipc+DIb8zcAbU/M6yzdI9WZcrO
-	 QgiKixmXO1lew==
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
-From: netdev-bot+sashiko@kernel.org
-To: vishnu.santhosh@oss.qualcomm.com
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, stephan@gerhold.net,
- loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
- johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- deepak.singh@oss.qualcomm.com
-Date: Fri, 04 Dec 2026 17:06:10 +0000
-Message-ID: <179640397025.3146.150033065893799132@kernel.org>
-In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
-References: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nw3cEJQZ
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b60552bebaso11363667b3.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 09:14:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796404456; x=1797009256; darn=vger.kernel.org;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+        b=Nw3cEJQZ8h8bYKaZTtNAogRq0wG1pJQcnCKgDNwaTswLYAMnMqi6/Z6NEXjL1z01ji
+         UpIPmVVgtmwwwaVGmdWcztl9mdIow215NBmkWAsdatJnsjO/g/yoMFt4UNFXihuO7dy5
+         JKsaxSkIjCs/S7OVzQFsQqPbmnoekAluByoxiL+0b+qQly2gYPbtp1VQY75wfLzG0K+i
+         cX5OV+jvR8OQ0ELssK4DEwE4yWVut/i+ffYig5l2Yd+5fCKg3LxMh4hdH9LDlAnEnGmv
+         QDnw1LXxC97F37At9wq+53eGxdB9I/EyGHxaaswecBD+I+IClbJg7CIVuCbvOSrxIb6/
+         Ue8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404456; x=1797009256;
+        h=content-language:thread-index:content-transfer-encoding
+         :content-type:mime-version:message-id:date:subject:in-reply-to
+         :references:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9jW+aFUSPFJSYKX1lGXc3Ajg8lj+IB+8L9jdipijTw8=;
+        b=JiIVT04SeCYiEIAVPzssfe8vi2FEpXgCD3gU9VYEZrijo9S4JY2Yie6o37EJ7CdOa4
+         fHJawq6U+d/vlsSXUC3E3ux6ADRNn5yMHJVDvjLq+ZGvrE+A9GMofJHWYc1NcC49UajJ
+         4UYL+6EU8cWixmEjRoDXy0NcSayFRJCAn7XDg6wkTtqAy0pSPgTLfKgfjRC8jMPlxEDn
+         /msuRVhbGE2y8kUcHeD9DhcACF6/UFW44MD0iUtAVLMGUlOPBxbXwKupp1oci4Baz01q
+         JVu+Zg5OWiQeBJ2DJIXDz1178bOvCmAqJvhil7jO751GMUAR76sC3KFINOHuuPa+S+rz
+         EsqA==
+X-Forwarded-Encrypted: i=1; AL+hErFVjnzUv9kWoQC1YaTmdC2SLPh8Qj5Kyyhjldam6iPMeXBe9FGK2mTzzAw6TI+qI56n4PKcEgs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwjXBTF2qLe/HcWpVBgMex+WJZQL01bQ2hD8Foe3c/t82eKXwH
+	63L10kwrU1LJnplqouIAINzl7YqWTALGn5jyRmFDBk/EA+lAiIG/J35v
+X-Gm-Gg: AZFdTZeZke3F2qRid2VWHt+QiZ1g2+rGkbtz47Zel51WJw9sFwWx8LKDNkoJEGV7lBR
+	hEnHFQ+JlIl5rq7fvEGDuOdpkM35oaCA0H0/knbGngFABfvFE/+MSldwNIE8rGLnwy2eBt+iolQ
+	QSWfB22Z379A3lrmcq+Lqo+0PmaHf0Yj7NCzSS6/PvilgE7veLbLBDK0Ss6F5ZhpJ6wAOOcObu9
+	ymxlYC/22vf+VYRi0tqN8RfIUfrlq1bRuSSRm3wAW1EOOBYx5waUNyPRZu4CDd9dAgnDdGH38iD
+	CCBQgBPEDlikGwsBMhDunUaVG+C22ePLhc8Sr6i5grs30cePrBOTK2f+53e/tpSnF/pvxvqNPPV
+	XKclnmvrHTzS6Vd6Y9BT1KK5xKCw3/fJXHyeUgUITAWpIz6GYy8UiJrW7bJkWAqlL397uHWzUWa
+	O8A1iXz88TFKxvjxOjsjybj8g64stMcsdvQHpu3NSjLuQv0OkjocT4dA7jpX+GNW0J1rgNhGjuW
+	JbU5wEgQX7C4Nr/VaKCYq2hGn5HPjRGY9zVo7/Dyyc7Ak97v+4lqlGuuSJEQWPBu0moPiHQ0dRw
+	6tS1+cnQPkbAM6ns4TKlKLY9dyadw3A4HYGIxhtbPPbf4wobVNR4N7wjgqQqW9fLTtv8QTkinjS
+	/n+B4mX9f6UTaaev96L8cYHZcA3v5tCicCWaRXEN0
+X-Received: by 2002:a05:690c:692:b0:8b5:341:a113 with SMTP id 00721157ae682-8b660e0da81mr13078017b3.64.1796404455882;
+        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
+Received: from WIN6DK41G9CSL2 (c-73-46-105-104.hsd1.fl.comcast.net. [73.46.105.104])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm12434417b3.1.2026.12.04.09.14.15
+        (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 09:14:15 -0800 (PST)
+From: "Brien Oberstein" <brienpub@gmail.com>
+To: "'Arnau Valls'" <vallsfustearnau@gmail.com>,
+	<netfilter-devel@vger.kernel.org>
+Cc: <pablo@netfilter.org>,
+	<fw@strlen.de>,
+	<phil@nwl.cc>,
+	<coreteam@netfilter.org>,
+	<netdev@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261103222243.445644-1-vallsfustearnau@gmail.com>
+In-Reply-To: <20261103222243.445644-1-vallsfustearnau@gmail.com>
+Subject: RE: [PATCH nf] netfilter: flowtable: remove hw flows before unbinding the flow block
+Date: Fri, 4 Dec 2026 12:14:14 -0500
+Message-ID: <151801dd8412$e3a96470$aafc2d50$@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,178 +105,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQG21iL+zJQTO7IKYslaHJYnX0HiX7eaeBXQ
+Content-Language: en-us
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Tue, 3 Nov 2026 23:22:43 +0100, Arnau Valls wrote:
+> +     if (cmd == FLOW_BLOCK_UNBIND) {
+> +             nf_flow_table_gc_cleanup(flowtable, dev);
+> +             nf_flow_table_gc_run(flowtable);
+> +             nf_flow_table_offload_flush(flowtable);
+> +     }
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+nf_flow_table_gc_run() here can run concurrently with the flowtable's
+gc worker running the same pass. Nothing serializes the two walks, and
+nf_flow_offload_gc_step() frees a torn-down flow (a hardware one once
+NF_FLOW_HW_DEAD is set) with flow_offload_del(), which has no guard
+against the other walk doing the same to the same flow: call_rcu()
+twice on its rcu_head, and its route released twice. Outside the
+worker, the pass runs only on the nf_flow_table_free() path, after
+cancel_delayed_work_sync() has stopped the worker, and
+nf_flow_table_gc_cleanup() runs its own pass by flushing the worker.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Running the second pass on the worker avoids it:
 
-- [Medium] In drivers/net/wwan/qcom_bam_dmux.c, the patch turns on QMAP
-  for every channel whose remote OPEN has signal bit 1 set.
-- [Medium] The QMAP enable bit only reaches the modem in the host OPEN
-  sent by bam_dmux_netdev_open(), the only caller of…
-- [Low] The patch tracks QMAP per channel (dmux->remote_qmap), but
-  bam_dmux_cmd_data() (drivers/net/wwan/qcom_bam_dmux.c:537-548) never…
+        if (cmd == FLOW_BLOCK_UNBIND) {
+                nf_flow_table_gc_cleanup(flowtable, dev);
+                mod_delayed_work(system_power_efficient_wq,
+                                 &flowtable->gc_work, 0);
+                flush_delayed_work(&flowtable->gc_work);
+                nf_flow_table_offload_flush(flowtable);
+        }
 
---
+Requeueing first makes the flush wait for a pass that starts after the
+teardown and offload flush in nf_flow_table_gc_cleanup(), rather than
+for one that may already be under way.
 
-net: wwan: qcom_bam_dmux: enable QMAP if supported by the modem
+This is from reading the code in the nf tree; I haven't seen the double
+free happen. Your patch has run on a MediaTek router here for several
+weeks, and the change above for a short time so far: in a firewall
+reload test with a flow offloaded, both directions are still
+invalidated and bound again.
 
-The commit stores, per channel, the QMAP bit (bit 1 of the signal byte)
-from the modem's OPEN command. It sets the same bit in the OPEN command
-the host sends from ndo_open(), which asks the modem to enable QMAP on
-that channel so rmnet can run on top of the BAM-DMUX netdev.
-
-> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
-> index a7d05b1b8b123..9e82a30b16a68 100644
-> --- a/drivers/net/wwan/qcom_bam_dmux.c
-> +++ b/drivers/net/wwan/qcom_bam_dmux.c
-
-[ ... ]
-
-> @@ -90,6 +93,7 @@ struct bam_dmux {
->  	struct work_struct tx_wakeup_work;
->  
->  	DECLARE_BITMAP(remote_channels, BAM_DMUX_NUM_CH);
-> +	DECLARE_BITMAP(remote_qmap, BAM_DMUX_NUM_CH);
-
-[Severity: Low]
-Should bam_dmux_cmd_data() look at remote_qmap when it sets
-skb->protocol? The RX path still guesses the protocol from the first
-nibble of the payload:
-
-	switch (skb->data[0] & 0xf0) {
-	case 0x40:
-		skb->protocol = htons(ETH_P_IP);
-		break;
-	case 0x60:
-		skb->protocol = htons(ETH_P_IPV6);
-		break;
-	default:
-		skb->protocol = htons(ETH_P_MAP);
-
-include/linux/if_rmnet.h defines the first QMAP byte as MAP_CMD_FLAG
-(BIT(7)), MAP_NEXT_HEADER_FLAG (BIT(6)) and MAP_PAD_LEN_MASK
-(GENMASK(5, 0)). Take a QMAP data frame with the next-header flag set:
-
-  - With pad length 0-15 it starts with 0x40-0x4f and is tagged
-    ETH_P_IP.
-  - With pad length 32-47 it starts with 0x60-0x6f and is tagged
-    ETH_P_IPV6.
-
-Before this patch QMAP was never requested, so these frames could not
-arrive. rmnet_rx_handler() doesn't check skb->protocol. Other consumers
-would see the wrong value: ptype_all taps, tc/BPF ingress, and the IP
-input path when no rmnet link is attached.
-
-On a channel with remote_qmap set, could skb->protocol just be set to
-ETH_P_MAP?
-
->  	struct work_struct register_netdev_work;
->  	struct net_device *netdevs[BAM_DMUX_NUM_CH];
->  };
-> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netdev *bndev, u8 cmd)
->  	hdr->magic = BAM_DMUX_HDR_MAGIC;
->  	hdr->cmd = cmd;
->  	hdr->ch = bndev->ch;
-> +	if (cmd == BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->remote_qmap))
-> +		hdr->signal = BAM_DMUX_OPEN_QMAP;
-
-[Severity: Medium]
-Could this break existing raw-IP users on firmware that already
-advertises QMAP?
-
-The original driver commit 21a0ffd9b38c said that "some newer firmware
-versions support QMAP ... but this is not currently supported by this
-driver". Users of that firmware have been running raw IP directly on
-wwanN.
-
-After this patch, a kernel upgrade alone makes the host request QMAP
-whenever the modem advertises it. There is no module parameter, netlink
-attribute or other opt-in, and nothing reports which mode is active.
-
-bam_dmux_netdev_setup() still sets the netdev up as a raw-IP
-point-to-point device:
-
-	dev->type = ARPHRD_RAWIP;
-	SET_NETDEV_DEVTYPE(dev, &wwan_type);
-	dev->flags = IFF_POINTOPOINT | IFF_NOARP;
-
-bam_dmux_tx_prepare_skb() also forwards any skb, including plain
-IPv4/IPv6 from the stack, without checking for ETH_P_MAP. By contrast,
-ipa_modem_start_xmit() drops such traffic when QMAP is configured:
-
-	if (endpoint->config.qmap && skb->protocol != htons(ETH_P_MAP))
-		goto err_drop_skb;
-
-Suppose the modem switches the channel's framing to QMAP once this bit
-is set. Would uplink IP packets then be parsed as MAP headers? Would
-downlink QMAP frames be dropped when no rmnet link is attached?
-
-The code doesn't show whether the bit alone switches the framing or
-only allows QMAP to be selected later through QMI WDA. The commit
-message says "Firmware that does not set the bit is not affected", but
-it doesn't say what happens with firmware that does set it. Could that
-be clarified?
-
-[ ... ]
-
-> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *dmux, struct bam_dmux_hdr *hdr)
->  {
->  	struct net_device *netdev = dmux->netdevs[hdr->ch];
->  
-> -	dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
-> +	dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
-> +		hdr->signal);
->  
->  	if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
->  		dev_warn(dmux->dev, "Channel already open: %u\n", hdr->ch);
->  		return;
->  	}
->  
-> +	/* Use QMAP on our side of the channel only if the remote supports it */
-> +	assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_OPEN_QMAP);
-
-[Severity: Medium]
-Is the QMAP request ever sent again if the modem closes and re-opens
-the channel while wwanN stays up?
-
-The only host OPEN comes from bam_dmux_netdev_open(), and
-bam_dmux_cmd_close() only detaches the netdev:
-
-	if (netdev)
-		netif_device_detach(netdev);
-
-The interface stays IFF_UP, so ndo_open() does not run again. The next
-remote OPEN updates remote_qmap and calls netif_device_attach(), but no
-host OPEN with BAM_DMUX_OPEN_QMAP is sent.
-
-A modem restart without a CLOSE has a similar problem.
-remote_channels is cleared only in bam_dmux_cmd_close(), not in
-bam_dmux_power_off() or bam_dmux_pc_irq(). The restarted modem's OPEN
-would take the "Channel already open" early return above, before the
-assign_bit().
-
-In both cases, if the modem resets its per-channel QMAP state, would
-rmnet keep sending QMAP frames on a channel the modem no longer treats
-as QMAP, until userspace takes the link down and up again?
-
-The commit message says "The modem always opens a channel before its
-network interface is created, so the bit is known by the time
-ndo_open() sends the OPEN command". That only covers the first
-bring-up.
-
-The host OPEN not being sent again after a remote re-open predates
-this patch. This patch is what makes the QMAP state depend on that
-one-time handshake.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af%40oss.qualcomm.com
