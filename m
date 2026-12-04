@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382327;
-	b=A2EbKyHAANIH6I/ykXN6//K7xjmxIkIhAoLXAbKvHmei0lRDuxe+vDc37229pu6a+vk4
-	 Nrrk9JTkybNkqavH6Gri3Ad+Gc7CZXCJAZzzBgRUC0MjI0lSCnS6iW/svtEMZaM/rprNP
-	 9u6s5IL3gX+FY0Xmg96X695ChVuNPg9UYTXM2yIZSHSzR2m+gTm31tL0++D/BIcscJeAO
-	 2CWfaZ7gm1QEWYOz+hkv/LxW967+hTkCPBdJGDd5z7CoLB1lX8Jcp+HksNEl8u5RwLu4j
-	 HyvoujEIYK0jEV+MJJ+huHVrC6fV36fyXFpv3XnTy300C7OQ86w9YW1DJ8qdTxhP02w==
+	t=1796382411;
+	b=k/gWWz9iUAOBKnnScGi0AAhG5xkwFp0hjwT+cJBNlCFmx1btb/MNKGI5ut1kWFs3+sF8
+	 G0wYJPdMf3qKQ3vlY6WKskA/xk6PvoxLAX7ApLbVa0/Z2BRdmq/d/nl4Ut6eXurZ4oabE
+	 swjrXQmf06VvHR0jzL3fJlmku3J5WFsIMx62WrDmoPgjG++XmlUQWtuEZe3HQGYnMdHKh
+	 CwcnMMVWytYiIZgvZONOecxffWJIhZLKjl90RDtd+1dqqxI1QTbHEbCMvHt750XgnyF0Q
+	 daLIbt5EQKJtFmEFNsS+0WHJG5PpmUVvNxqGR0Ci16Cmt4tsERpqmuNg9vJ67IPm0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382327;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nicV/wZ+ovcR1yO2MU7krXrcRIgvu8KiJJfkFLlaGPM=;
-	b=egppJEkjicZPognbuZNHKFTjU4TduU5Ntx2pinQHi8ZRE6TUbvWMkVCH3uY08s35t0rF
-	 8n+3RNhnu+r9qjTCxUoID6grJJnPpFjf/HavE+K1V1xT15yYUXegs61vPjwAFgtsgNLpY
-	 hPyX9Jq+E5X/GaLQRnSSIWNGyTuCGo9Ng18ekG3onq+tEEONWUUENrME6JR/AIPFjhfpI
-	 Fm5nDd8b7wMFcs/jrPWWOwTnCKyY02xeok0tO0jIpNvr6Awa0dVOu6mNR9ZgdFc/1iP9+
-	 95bbY6ZjRM3YMNfD1ktKGiDvGaOQVrLSbR3+WvS5qtm3NN/hQEsUekSMt81WfJEpawg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382411;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=tFxDvMUvbnhKHLXFWP4iKeKPXovPI/k43jfwfMqUP1WGFcPxOqNnAyNIbX8HRz89IsF7
+	 XNa5aSj7RIfe3W9WNEjYljadlQwwn/rNY8Zj1yNApw0Knqr8rCeFe5I0ihq4l/rWcOm5Q
+	 rNliRCiG6m5juXJDNjl7Ojs+CPq9umBPklzd+XkLdpcoDIecX4Yr7pqZHJQndaAF4d7kH
+	 Ff8Pq8PIs1VPmZBenkllrNmdeqtSUzbVdDsaYjIBUsDAYmerPGCbT47TLNaEyCuv8F9wh
+	 Ic7pxLW7t7WAGsMQ+IH62pWzOIxnGzqbO7jrcHXwGoGVhD0nyfttvI/dGIUTHxQs0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LPd0zg4t;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA38606A32C;
-	Fri,  4 Dec 2026 11:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA38606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05D9606A333;
+	Fri,  4 Dec 2026 11:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05D9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LPd0zg4t
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZNoO1277249;
-	Fri, 4 Dec 2026 11:05:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=nicV/w
-	Z+ovcR1yO2MU7krXrcRIgvu8KiJJfkFLlaGPM=; b=LPd0zg4tbycYfJF+NEcc8f
-	aG5ew5gbco2waTWiy7vWaxj2U9p4Gk7nJDc6O9ybbTOO4mhjk2eeL3CCG8bJ7vlU
-	3rI5UpslSgRqAtiD0gvjWLohkllCPdfIHRACQPJJaHoCjGOVXEnFAAGE/HH/xA4D
-	Cslcmp4n1V7DaLH+b4gwiC4Xj2dUx8OlNCCI/y9kjWQkOebwS3AzxDDaREQm1f+P
-	IdXRthN6wAPXs2Cf7RmpahftAzztZZScrXcbzn79i61+0DCGZBAJG2GlLxYNNaJ7
-	qt3IDw9vVcOZmCHCqivvRSdpF5LnyZ4gSgiD0oBR5RWBRNFSgivRGzZXJfuqevRQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg13vj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:05:17 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Av4sw609966;
-	Fri, 4 Dec 2026 11:05:17 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsjdns-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 11:05:17 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4B5GBr26935842
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 11:05:16 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E08955824B;
-	Fri,  4 Dec 2026 11:05:15 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9F8095823D;
-	Fri,  4 Dec 2026 11:05:10 +0000 (GMT)
-Received: from [9.43.122.157] (unknown [9.43.122.157])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 11:05:10 +0000 (GMT)
-Message-ID: <ac73a755-45d0-4ad7-aff4-936aa730511b@linux.ibm.com>
-Date: Fri, 4 Dec 2026 16:35:08 +0530
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B3A4A4E4185D;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6C58F6088A;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E2E6E11EA187F;
+	Fri, 04 Dec 2026 12:06:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796382402; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=TLTZKgXXcoNSgz5RbGb/U6chjY3o3ksJx5heHbDtmQ8CtCx768MpYr0yYPnt1SB/9KDfSC
+	KXwOpd09JPSTCHlTmu788Qmxe1nUYnVZkRGGMtn4m5F5uOG1ugVMytxMg03HbIO8olXWbh
+	Ljp2AEif3KcMTp3Kb/uV/vr8I3nZFcQ01PDBOJTkfPuQcyJz9Vf0X2nBg3IuaGqiQ41yU7
+	XSn2HjZltvy54f4wiP3rSYN1x5NfB4FZgtfT6j6kTpN7bTSCy2U2hw9hI0h20hti1eUIaY
+	fNjkP9gAuAUOoI89An8gosJcU0jVUIxAmc1guUlTL97kEODHlx6HiFdTjhg2nA==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: davem@davemloft.net,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	thomas.petazzoni@bootlin.com,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	marcin.s.wojtas@gmail.com,
+	Daniel Golle <daniel@makrotopia.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Frank Wunderlich <frank.wunderlich@linux.dev>,
+	Pietro Ameruoso <p.ameruoso@live.it>,
+	Aleksei Sviridkin <f@lex.la>
+Subject: [PATCH net-next 00/12] net: phy: Introduce MII multiplexers
+Date: Fri,  4 Dec 2026 12:06:09 +0100
+Message-ID: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,77 +97,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
-        Simon Horman <horms@kernel.org>,
-        Thorsten Winkler <twinkler@linux.ibm.com>
-References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
-Content-Language: en-GB
-From: Hidayath Khan <hidayath@linux.ibm.com>
-In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: VFcMd4k82BctyAxuJda287dY6kk7foDg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX7p84u4YQlNLR
- FNWqixUVhbonOVgS2KXE/hGw4pMENS/XQw5G45Ddtta3fr/0o9Hjsr+3D0CW//Vz6OYhYTjWl/D
- y9PpsNMoZQbCkTsY4IL95FkyMzul1ig=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX4pwXr4+DxONL
- jj+MNph+o4x7zzZOUPZU1Yz962koZFyRlAWP8e5BmfQP2bTEtJ3BTiZhGeEF9QdLO+v7h09+U0O
- Rlp/qXsZF1TjHzzTMJMz8RetJee8EdZx4Dc3R4+hqClVPA2KFnUuKem6PgIQ7MIG6ZCNCUDS+KJ
- QI9/7khLb5moJ+NIJ6Hzw+SWUJp50orRkbzewvhgBuXzHKwIvqi18FfEdO4pnnMwKLiiK7BUXCw
- 89lqJ1P8Cv+jw/BMBHEcZFQtoq0OdkTHGdxdF4UzLBnl6rU51/+aJG8fcV69aFAuQtOIinv28tq
- GqwEcUgNW5pgimXmAbVhNza9cAl2nIJg8yEtJkpp68C5m7300mVOjnR+63DW3RLOdy4sCEwfzdo
- K4Puo4Cx+pa21HQr0a+B6xIkHRFepov6bauzqaXDhry8HUkFoSOn3sowLmkdUmNl3ILvyzJsk7U
- TQcxlWC69klK8R1eUFA==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b129e6e cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=FciNwKnL41yIX4DMSEYA:9
- a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
-X-Proofpoint-GUID: au3ZKwYRKGrufnXjsB_u6MoOCAEKGAZD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040044
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Bryam,
+Hi everyone,
 
-The v4 patch series was clean on my z/VM runs, as posted. For v5, the 
-plan is a
-full pass on a z/VM guest and on an LPAR, and I would like to hold any 
-respin
-until those numbers and this review are both in.
+3 years after pitching the idea at Netdevconf Vancouver, this is V1 of a
+framework to deal with multiplexed MII interfaces.
 
-Thanks for the two 6/10 changes I asked for: netdev_put() under if (dev),
-and the READ_ONCE()/WRITE_ONCE() pair on sk_max_ack_backlog. Both look
-right to me now.
+ - What we want to do:
 
-On your asks: Alexandra is re-running the two cases she reproduced with
-1/10, and I will take the connect() to a user ID that does not exist - the
-scenario does not exist yet.
+The end-goal is to support multi-port ethernet interfaces. There are
+multiple use-cases for that, the most common one is combo-port:
 
-Let us keep the series to the stage 1 socket locking work, the pre-existing
-and out-of-scope items can be taken up separately once this has landed.
+        /-- RJ45
+MAC ---X
+        \-- SFP
 
-One question on 1/10, for you and Alexandra. A SYN lost with no device
-report leaves a socket that cannot connect again, and af_iucv(7) tells 
-applications
-to retry after -EAGAIN. Should a connect() that times out clear syn_sent?
+To achieve this, we can use several HW designs:
+
+1 : Use a physical switch on the MII path:
+
+           PHY
+    xMII  /
+MAC --- Mux
+          \
+	   SFP
+
+This is what we find on Turris Omnia for instance. Here, the switch is
+driven directly by the onboard electronics, it's connected to the SFP's
+mod_def0 signal, and we can't switch it at all from Linux.
+
+2 : Use a multiplexer in the SoC:
+
+         /-- xMII -- PHY
+MAC -- MUX
+         \-- xMII -- SFP
+
+This is what we have on Banana Pi R4 I believe.
+
+3 : Use a PHY that contains a Mux:
+
+    xMII   /---SFP
+MAC ---- PHY
+           \-- RJ45
+
+This is what we have on Machhiatobin for example.
+
+- What we do here:
+
+To make this "digestable" (well, it's already 12 patches, here goes my
+netdev budget), this series adds the easiest case: The first one.
+
+This allows adding the core mux infrastructure, the bindings, a small
+driver and demonstrating that on upstream supported HW. Because the HW
+does the switching, this series does NOT include the logic to drive a
+mux from userspace. This will come later.
+
+With this series, we can now use both WAN ports on omnia :)
+
+ - What we don't do here, but will do next:
+
+Next step is to add some uAPI path to drive that, this will be done with
+the phy_port API. end users don't care about the HW design, they want to
+select the port to use, and phy_port represents them already.
+
+The example for that will be mcbin.
+
+Finally, we'll add driveable MII muxes (for bpi r4 and others).
+
+This was tested on Omnia.
+
+Note that patch 12 should likely go through the mvebu tree.
 
 Thanks,
-Hidayath
+
+Maxime
+
+
+
+Maxime Chevallier (12):
+  dt-bindings: net: Add Ethernet MII multiplexers
+  net: phy: Introduce phy_mux, a MII multiplexer representation
+  net: phy: Don't create the sysfs links for PHYs behind a mux
+  net: phy: phy_mux: Allow attaching a mux to a net_device
+  net: phy: phy_mux: Add port selection logic
+  net: phy: phy_mux: Support SFP cage ports
+  net: phylink: Factor out phylink_clear_phydev()
+  net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
+  net: phylink: Support PHYs reached through a phy_mux
+  net: phylink: Support an SFP cage behind a phy_mux
+  net: phy: mux: Add the mii-mux-auto driver
+  ARM: dts: turris-omnia: Describe the WAN port multiplexer
+
+ .../bindings/net/ethernet-controller.yaml     |   6 +
+ .../devicetree/bindings/net/mii-mux-auto.yaml |  89 +++
+ .../devicetree/bindings/net/mii-mux.yaml      |  74 ++
+ MAINTAINERS                                   |   9 +
+ .../dts/marvell/armada-385-turris-omnia.dts   |  29 +-
+ drivers/net/phy/Kconfig                       |  10 +
+ drivers/net/phy/Makefile                      |   2 +
+ drivers/net/phy/mux/Kconfig                   |  18 +
+ drivers/net/phy/mux/Makefile                  |   3 +
+ drivers/net/phy/mux/mii_mux_auto.c            |  99 +++
+ drivers/net/phy/phy_device.c                  |   3 +-
+ drivers/net/phy/phy_mux.c                     | 698 ++++++++++++++++++
+ drivers/net/phy/phylink.c                     | 264 ++++++-
+ include/linux/phy.h                           |   3 +
+ include/linux/phy_mux.h                       | 147 ++++
+ 15 files changed, 1423 insertions(+), 31 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux.yaml
+ create mode 100644 drivers/net/phy/mux/Kconfig
+ create mode 100644 drivers/net/phy/mux/Makefile
+ create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
+ create mode 100644 drivers/net/phy/phy_mux.c
+ create mode 100644 include/linux/phy_mux.h
+
+-- 
+2.56.1
+
