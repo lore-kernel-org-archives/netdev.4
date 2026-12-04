@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418772;
-	b=oqj4NhrkojH1DcH537qI/y6budrNJZfyr5jHuU9mYthkEjuC5czv0hzkz+bRXaj87Er7
-	 oK5p2XmX7UOcodxmLQx6xRiN3NNkDmBke8hvM/HjD8sHWS2rHFSlhkZkXVcc36IdNgZV/
-	 xVsQU/qJeIJdlZ/O6JX81zAzMPGlcHL3kX2pc2nj+HWgOaeEYsildRr38VxjhH2/cfMrL
-	 VZHzcvoRZ/MoJAPYNG0AyJHE4FUsXxS8lJR/LwoWSWCtS8zzkEAg43PjCS9B4Pm+EJ2qe
-	 Ypfl5wyoxEzvcWEAV6qMbD9V4SEYfPPV4CxB6V/pQJyj5d0BytM5/2lg4AhOlgzRsJA==
+	t=1796419122;
+	b=EBn/sbX4iyJRaR3ahu+V2iodjzpV7SRpq4Ll8RCqPs4lmN/qyuOz7p27dzf6ENiwByz4
+	 dGLAU9tPo5V7+4liYGWqZz9QgzAfpQaGjVMhr1N9JNcqsF7VMJ6LUNZgeGmT5nAtrfDb5
+	 ftOtiyBkMB1d+TjmxKmRV5nx/6k3sv9G3we00GEWHgd1rRPgYjAfJ+A4IWwJMztrx9ic/
+	 Vey1mYaeQ6voXOr2r4j4RQv3zdM9HoA+h8mGvC30RQ/Vp+QPVe0T5QIWcBw2pPCqV1KXO
+	 lhDANoZX9N0VrFEMEbUcC++j74w7Ivj26axRwXDIt724vG4HOmCn3mo4Cufle7auc2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418772;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a49j/Br5i4avO6bxO0q8PShU4gTOJtcGykIUi2XKwAI=;
-	b=RckBuwPbR3o/HwR5XN5T6vCxuhykgTEentByvaIkRUCdPjPfwXH5PEVUHTVEHCTMRpcW
-	 mWBpL5aU6bUajTY5qtYHd6qvZnb2a9MGh7U9ji/S9NjytuDCOAthkbzCeltwwLLZ0oHO/
-	 1xqU63VYDqYGftziz4ZvZGvGbPXR7UuIFITZO406fqfroxyVKmUTEffvElR0iWovn6XG7
-	 lI62EspCNXJv/iFx2WmnxFInsc85zpfBdG2dKONMOlKkIjW2UytPmFoa4rCs1Aw7z7ehP
-	 ZjK00ZlTQ+XUxwkoZ14ziowu+A1J/JHA8qSEsGa/HEFFsHwiHq5c3OX6OYe2e1f6HXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+	b=kC8oCT8xJjjs4swN3jLtNavDxX+QwvNqe1vlcK1Ngc0pO1aePUeeYBis7WuI+n48H7DF
+	 f5XBGaV0OeUqUahzE8EGTLB/DnQiqwhbLM+U5euUB9mnyfXgs7aEf/TZKBpHC3/Wq0xhf
+	 diwE8TZoevPR5SOjCQWkqX/oVdKbf7eSr4UqTE8QoP3d2KFCBMA1dhlr/P/L7umvO8eu7
+	 lWyFevlmi0IWXw7J3FLjxvKZp8SUbAfwb3FD/UI/sCs8Uc6J6p99aXdUR2bLHd2nwOBQy
+	 ueSERQNJJiiZshCKtHBMBUrX2EuWeJWj0c8xBq9TCRH+zHiaUTn0CoV2ExmAYYesm/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=N6tlIj2w;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="bR/7P9wR";
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="QW/BP3eU";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBE9606A322;
-	Fri,  4 Dec 2026 21:12:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDBE9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700BF606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=N6tlIj2w;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=bR/7P9wR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796418763;
-	bh=X3Z7TcVYzprl4XkUkwdC3ALJ5hH9VwdsNV5Vi58HAcI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=N6tlIj2wdC9Ueck/kvQesTEE5SkTjdhGjrqvwI2BTnqmCECCX7wl841S//MPZ4vGP
-	 2y/NqvPHPzaw9JzLcclafw2vd4dKdDclH4v9BCuHR4c/ggXHLhStoXoKNZAS7Gyxev
-	 NvFrGdhoOy/magGbaIB/KLniO8eBjWzaHKCQ7Chnm253z3gSv+skjzsuyhHBhskJvC
-	 P6BvDaL8lGSigUXTGwPBpsP3mQe5oU8OoRXor+LCxBHIS9uNlqZMmWswmUdKEB6CCa
-	 FZaDn7Y/MeYL+hFZU9XURjo7CWpFz8G2rGTCYeI3Kegiu+6WuC5RIrL94hX+833Hm2
-	 PRkLpfrR2Cc5w==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id D5C294A2B7; Fri,  4 Dec 2026 21:12:43 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796418762;
-	bh=X3Z7TcVYzprl4XkUkwdC3ALJ5hH9VwdsNV5Vi58HAcI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=bR/7P9wRlC3wKaYwIv4WIjoMlEgc9+ZmsCb+E6nT5w04G5RsZD6VsL7kkesU2waGl
-	 bL73uP3kom5UuRxS9kBWzeM2H6NyN+6Fyo2baMSyYbWr5EMozJoY/QlJl8Yy5A2jUf
-	 +bF5YOa+QSvaLitwenqKv541Z7Q+Eh6Duy/j4OQktbZlxEGwmEh5LzOkArQVLxc/m6
-	 2Frlj9g9I1q5n42vcJBeoZUXuxrml6irDRjylLNDcrWgutXRVKuA6rYzUembeOuOe9
-	 ZjIMdcpE0ThQNt64+pAB7lEd1ZMModLEsX/eXaHB87oZJP4WKuYlYG6cMX5+bpo27R
-	 NOLC4ltI7m6mw==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 9D5364A2AF;
-	Fri,  4 Dec 2026 21:12:42 +0000 (UTC)
-Message-ID: <a5667685-b095-4f54-ac05-412e70987c74@birger-koblitz.de>
-Date: Fri, 4 Dec 2026 22:12:28 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QW/BP3eU
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1883322eec.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 13:18:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796419122; x=1797023922; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+        b=QW/BP3eUM9if2lkrv46ngcZtOPvkBceoRYSP/fgoZ2mavWIa9FkTn+gaIgBrWU3aOM
+         bhpW8mIhdov9/Yoo8ZO73UTr9tDO2WXifPVcbPFaGx8hugSizIy/g8+55oeHz5mowLsZ
+         ZjBcqOwoCJdytXsnD0qM9+F09p5SAoLuB+kpdlb2Vy8njENW7ciRCCBNLJ9hWB1mEG6D
+         UieHBZ+M1Mtz0+pOfGUj5tnr5x9uy8x+LbSBTu0zogHCEDVss4qdllabnnH5/9sdTKFP
+         YbDKS+O1cYUW2lCJ8eO16b4YZnb3eIqQv8VbU73SiLjRIYyRL3y31zdj1hNnLiphdqs+
+         8Gqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796419122; x=1797023922;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
+        b=z/DMkaASQL9JPizfGFsQCM4IwxAVuCsSiauNi3jmdEi1yxKkXks97r55+RsP9q5at/
+         WK9mvl62EZk2DeN7jDzGt1sMPurk92VPbd5B4RiNOqHocwXdYHEscEF7gd9uwpgRLnmZ
+         WyXcH6oEb+JL6PXPHRucnGulGr8rYZ11QQBAPMTKak6TXPkMu3O7UyY6PpAVPh/k9erN
+         1lMOI5p5AbV0JUQGiSywJqnSAVM5Qrrp5M/kvbKhGtgcuhkVFNIkG/r9TgBzX0QzaHZs
+         lNvGappF/D3ywArPjSZqsmfvdJ3WGkuVWOBNbyEwZnzvtTQyVqR2wlfFFemr/I2JoAwb
+         g/Ww==
+X-Gm-Message-State: AB4q+uHP3AewKVpCeTxvOb5foMOVOVVUBde32mOclCdqBNe1TZZbfJgX
+	TPnYDofiJc+dLoiitJZOYCWbray2yySDneQPxVgLTBjkGgFR0lbZdO46mV9NrcvCJklg0xZL6Q6
+	qzHWdWQGM6g==
+X-Received: from dybgo28.prod.google.com ([2002:a05:7301:259c:b0:386:d2ec:161a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:42cd:b0:369:fa21:ba0b
+ with SMTP id 5a478bee46e88-387521f20e1mr2841407eec.33.1796419121172; Fri, 04
+ Dec 2026 13:18:41 -0800 (PST)
+Date: Fri,  4 Dec 2026 13:18:37 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,216 +74,72 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
-References: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
- <179637234868.3146.1585314112375922296@kernel.org>
-From: Birger Koblitz <mail@birger-koblitz.de>
-Content-Language: en-US
-In-Reply-To: <179637234868.3146.1585314112375922296@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204211837.4039719-1-irogers@google.com>
+Subject: [PATCH net-next v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR
+ on I2C send failure
+From: Ian Rogers <irogers@google.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, Kory Maincent <kory.maincent@bootlin.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
+but return the raw negative errno from i2c_master_send() on two error
+paths (sending "RST" and sending 'P'), unlike the other I2C error paths
+in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
 
+Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
+receives a valid enum fw_upload_err and reports "read-write-error"
+instead of logging an invalid error code and reporting "unknown-error".
 
-On 04/12/2026 9:19 am, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] ax88179_set_multicast()
->    (drivers/net/usb/ax88179_lib.c:359-365) now picks its starting rxctl…
-> - [Medium] ax88179_set_multicast() now does an unlocked read-modify-write
->    of data->rxctl: READ_ONCE, clear IPE/DROPCRCERR/PRO/AMALL/AM, then…
-> - [Low] For chip_version >= AX_VERSION_AX88179A (AX88179A, AX88772D,
->    AX88279), ax88179_set_multicast()…
-> 
-> --
-> 
-> net: usb: ax88179: Make receiving FCS on AX88179A configurable
-> 
-> This patch changes ax88179_set_multicast() so that AX_RX_CTL_DROPCRCERR is
-> set on the AX88179A only when NETIF_F_RXFCS or NETIF_F_RXALL is enabled.
-> For chips with chip_version >= AX_VERSION_AX88179A, the rxctl value is now
-> built from the cached data->rxctl, not from a fixed baseline. The
-> behaviour of the older AX88179 is meant to stay the same.
-> 
->> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
->> index 821ee9cd8ded1..353b3a7479308 100644
->> --- a/drivers/net/usb/ax88179_lib.c
->> +++ b/drivers/net/usb/ax88179_lib.c
->> @@ -352,14 +352,22 @@ void ax88179_set_multicast(struct net_device *net)
->>   	struct usbnet *dev = netdev_priv(net);
->>   	u8 *m_filter = ((u8 *)dev->data);
->>   	struct ax88179_data *data;
->> -	u16 rxctl = 0;
->> +	u16 rxctl;
->>   
->>   	data = dev->driver_priv;
->>   
->> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
->> +	if (data->chip_version >= AX_VERSION_AX88179A) {
->> +		rxctl = READ_ONCE(data->rxctl);
->> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
->> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-> 
-> [Severity: Medium]
-> 
-> When chip_version >= AX_VERSION_AX88179A, this branch now starts from the
-> cached data->rxctl instead of AX_RX_CTL_START | AX_RX_CTL_AB. It never adds
-> START or AB back. The cache is only initialized by ax88179a_reset(). What
-> happens if this runs on the legacy ax88179_178a.c path?
-> 
-> ax88179_bind() zero-allocates the private data:
-> 
-> drivers/net/usb/ax88179_178a.c:ax88179_bind() {
->      ...
-> 	ax179_data = kzalloc_obj(*ax179_data);
->      ...
-> }
-> 
-> It then reads chip_version from AX_CHIP_STATUS and does not reject values
->> = AX_VERSION_AX88179A. The legacy driver_info is picked only by USB
-> VID/PID. That covers the 0b95:1790 vendor-interface catch-all entry and
-> the OEM entries (D-Link, Sitecom, Samsung, Lenovo, Belkin, Toshiba, MCT,
-> Allied Telesis).
-> 
-> ax88179_reset() starts RX from a stack buffer and never stores the value
-> in ax179_data->rxctl:
-> 
-> 	*tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
-> 		 AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-> 	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
-> 
-> If AX179A-class silicon (chip_version 6 or 7) is bound through this path,
-> would open go like this?
-> 
-> __dev_open()
->    dev_set_rx_mode()
->      ax88179_set_multicast()
->        rxctl = 0 & ~(...);              /* no START, no AB */
->        WRITE_ONCE(data->rxctl, rxctl);
->        ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL, ...);
-> 
-> ax88179_link_reset() would then write the same START-less value back on
-> every link reset:
-> 
-> 		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
-> 				  &ax179_data->rxctl);
-> 
-> Wouldn't that leave the RX engine stopped and broadcast reception off?
-> 
-> Before this patch the legacy path always rebuilt the value with
-> START | AB, whatever chip_version said. The second patch in the series
-> does not seem to change this.
-> 
-> I could not confirm that any shipping device puts AX179A-class silicon
-> behind one of the legacy table entries. Still, nothing in the code
-> prevents it.
-This is wrong from the AI because these devices do not exist, the legacy 
-driver only supported legacy devices.
+Found with Clang's -Wimplicit-int-enum-cast on an x86_64 allyesconfig
+build and confirmed by reading both functions; Gemini helped audit the
+warning and draft the patch. The issue was not triggered at runtime and
+the patch is compile-tested only (LLVM=1 W=1 -Werror) because PD692x0
+hardware is not available.
 
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
 
-> 
-> [Severity: Low]
-> 
-> AX_RX_CTL_AP is not in this mask, so is it intended that AP now stays set
-> on AX179A-family chips? ax88179a_reset() puts it into the cache:
-> 
-> 	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
-> 		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-> 
-> Before this patch, the first ndo_set_rx_mode call rebuilt rxctl from
-> START | AB | DROPCRCERR, which cleared AP. Now AP survives every rx-mode
-> update on the AX88179A, AX88772D and AX88279.
-> 
-> The commit message only covers the DROPCRCERR/FCS change. Could it also
-> mention the switch to a read-modify-write of the cached value, and this
-> change to the filter mode? That switch is also what makes this function
-> depend on data->rxctl being initialized, as noted above.
-> 
->> +	} else {
->> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
->> +	}
->>   	if (data->ip_align)
->>   		rxctl |= AX_RX_CTL_IPE;
->> -
->> +	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
->> +	    data->chip_version != AX_VERSION_AX88179A)
->> +		rxctl |= AX_RX_CTL_DROPCRCERR;
-> 
-Commit message will be modified.
+Notes:
+    v2:
+      - Target net-next and drop the Fixes tag (Kory Maincent).
+      - Restrict the patch to the two return statements in pd692x0_fw_reset()
+        and pd692x0_fw_write(), dropping the unrelated enum conversions and
+        pd692x0_fw_recv_resp() change (Kory Maincent).
+      - Simplify the commit message.
+    
+    v1: https://lore.kernel.org/r/20261119171014.1534691-1-irogers@google.com
 
-> [Severity: Medium]
-> 
-> This is an unlocked read-modify-write of data->rxctl, and DROPCRCERR is
-> derived from net->features. Can it race with ndo_set_features?
-> 
-> Later in this series, the "Support NETIF_F_RXFCS and NETIF_F_RXALL" patch
-> makes ax88179a_set_features() do its own read-modify-write. It calls
-> READ_ONCE() on ax179_data->rxctl, toggles DROPCRCERR, stores the result
-> with WRITE_ONCE() and then does a synchronous AX_RX_CTL write. All of this
-> runs under RTNL only.
-> 
-> ndo_set_rx_mode runs under netif_addr_lock and can be reached without
-> RTNL, for example by an unprivileged IPV6_ADD_MEMBERSHIP:
-> 
-> ipv6_sock_mc_join()
->    dev_mc_add()
->      __dev_set_rx_mode()
->        ax88179_set_multicast()
-> 
-> Also, __netdev_update_features() only updates dev->features after
-> ndo_set_features() returns:
-> 
-> 	err = dev->netdev_ops->ndo_set_features(dev, features);
-> 	...
-> 		dev->features = features;
-> 
-> With "ethtool -K ethX rx-all on", the interleaving could be:
-> 
-> CPU1 (set_features)               CPU2 (ax88179_set_multicast)
-> sets DROPCRCERR in cache and hw
->                                    sees RXALL still clear
->                                    clears DROPCRCERR
->                                    async AX_RX_CTL write lands last
-> dev->features gains RXALL
-> 
-> After that, ax88179a_rx_fixup() sets fcs_trailer = ETH_FCS_LEN and
-> subtracts it from pkt_len because RXFCS is off, but the hardware no
-> longer appends the FCS. Wouldn't every received frame then lose 4 bytes
-> of payload until the next rx-mode change? Turning rx-fcs or rx-all off
-> would hit the reverse case and leave a 4-byte trailer on every frame.
-> 
-> The two read-modify-write paths can also lose each other's PRO/AM/AMALL
-> updates. ax88179a_mac_link_up() then writes the stale cache back to the
-> hardware. It holds medium_status_mutex, which neither writer takes:
-> 
-> 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
-> 
-> The second patch in the series fixes the resume case by deriving
-> DROPCRCERR from the features in ax88179a_reset(). It doesn't seem to fix
-> this race, and it adds the second writer. Should these writers share a
-> lock?
-> 
->>   	if (net->flags & IFF_PROMISC) {
->>   		rxctl |= AX_RX_CTL_PRO;
->>   	} else if (net->flags & IFF_ALLMULTI ||
-> 
-> [ ... ]
-> 
-Locking via a mutex will be added to protect AX_RX_CTL/rxctl.
+ drivers/net/pse-pd/pd692x0.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+index 667e0b818811..665c1aaea981 100644
+--- a/drivers/net/pse-pd/pd692x0.c
++++ b/drivers/net/pse-pd/pd692x0.c
+@@ -1524,7 +1524,7 @@ static enum fw_upload_err pd692x0_fw_reset(const struct i2c_client *client)
+ 		dev_err(&client->dev,
+ 			"Failed to reset the controller (%pe)\n",
+ 			ERR_PTR(ret));
+-		return ret;
++		return FW_UPLOAD_ERR_RW_ERROR;
+ 	}
+ 
+ 	timeout = msecs_to_jiffies(10000) + jiffies;
+@@ -1660,7 +1660,7 @@ static enum fw_upload_err pd692x0_fw_write(struct fw_upload *fwl,
+ 		dev_err(&client->dev,
+ 			"Failed to boot programming mode (%pe)\n",
+ 			ERR_PTR(ret));
+-		return ret;
++		return FW_UPLOAD_ERR_RW_ERROR;
+ 	}
+ 
+ 	ret = pd692x0_fw_recv_resp(client, 100, "TOP\r\n", sizeof("TOP\r\n") - 1);
+-- 
+2.56.1.915.g69d5ec7298-goog
 
