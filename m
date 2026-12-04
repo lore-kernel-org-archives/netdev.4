@@ -1,98 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410624;
-	b=pIZkPu9T3ZpTqrbr9+Pb2xvRbduX84h8VaMvvHWWxgfP/ry2fkB3//HZXH0pnx9LYzIP
-	 3JLL4qGeeamsXT4ezln+xmI7e2Rc/s9jN8wsdOAwPv6OscEgNnYURSg1dauxwAAF2X9fu
-	 q+IOOlx+yrJRfxPOYHMwUtr/reI2I+D7AEVZPFJgUtIifraX5tKm/FeGs7z0toLGSdeHL
-	 qH+Hvtli9WF2XV3MKWUt/o83kH/IaBjyNafnjYqQ00X16QmDiBX4Xz7+tO7s8gtPu6X/7
-	 ShkzJAMH88vb5AjPYtOWP2PR/0Do/4+SgMUKEQYF78SyXqZJ9Pper55tsLyB7REREQg==
+	t=1796410700;
+	b=Pz+Q6HDuweuG3diC137zXuwp8xaQtdL2lm2LAmbl/bZndh5gkhMZlu5LvrIVtHyvmxIv
+	 DEPG2denfZT9XHMm2w/X6/P4ya4+KH6MJjAC+0xrIs3R0V38gLES7Omk3uW+4w4rBfTgY
+	 +2rxeoEBe4ckQaDMOb+tC0XEQF1C55zC2Orx6BBXmDL9mbQqPg1wmsxD9VHM8ZOkYNxU+
+	 PHjQPO9CO6YfyTOhVPb+JqbPFHi3a9eImJqwDlV2xS9fAHGEZK0gTIkplSi101j97EVAt
+	 G6+0c3hed12pliYMJdE9Gk5IenHN79w9TrZlZ8Za/AQ4I0+oKMQtn400Q6X1GwgMp1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410624;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5R+9nsKiQhrbUae34WfPRAMdfEeGJvXOxGsBXSdf3f4=;
-	b=t4LN4GaGElEl71Se8x9F6lYX/eFQ1CVV9MAWn7KkoGk0V/X7y7H8EeBDzTKKkHsVdE5y
-	 xeLmY6kffv2efIdG/Lx5NoeUiZu7l63BKTjJo57xf0N98yQffp9gszgDplE2PhXyTX28u
-	 7wt3VqJw1xRdAbFoZSxGnSnTGOukKkiH0eOwCuAlJ1k2y0e3fjLG5gOtcnJnWQaElChiQ
-	 o4jKtFC4lwaOX1+y7X6qYFSv6oWp+w8zp7MwoWNEVlETMJOmkrEcvhZNWGbaS0NKQYeeX
-	 c7HIFDlL+L6jYWAOhK6QP6J+yzMsYkmlHRim3p9uE/kuHJO5L/+pcO4dwikwkt7d4sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410700;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gsr4uZcgs4juAlNO1zSo2JekB+NvNWM2XT7Bu6QPFKY=;
+	b=NUlJJVP57UgXofIliI9cHXSRWsoJKV7qWXGMTeCEV7UEXoiljiEi8czRBhCotQyS6qFB
+	 sspHoXUY4XC45GD9V3VpS0T4mn2RmujacfvVdseBMhYjS8f555EpjHM+mxyJhympluHzN
+	 Fv29TVx1qRKpG3Flv471ag6ctI6xyUIsZgm44WkmSy5otqAux6H+D3OgFXaP9CtC6VmGe
+	 s//VBpTmfuJGlFkxOY72vnLSl8aTHGYo44CeEdVi0I7dkVkN9dxA1CkLTbW6Z+7hmWrUi
+	 TKtHkZ68Bx354eSA/+g4g4Qf/YRO6pOzkZu+Tk6w8BZlrP5CP1ZtWBFRjAuy+UXSNHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOhQYaw;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DSmsb0gA;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17AD606A69B
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17AD606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CBB606A322;
+	Fri,  4 Dec 2026 18:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1CBB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qeOhQYaw
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so1569616a12.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410622; x=1797015422; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5R+9nsKiQhrbUae34WfPRAMdfEeGJvXOxGsBXSdf3f4=;
-        b=qeOhQYawfX0q9BWB4rXMPds9Xdyt2BE9A11x8RuJMIsDkp7NNEXZTmoJVyvCmG7Zud
-         +2hmycpCsayWZBKFSlnkhv+9Os5bLnCZgLY3EdiYvX7fD2K7vfDHVe+/Oi1nSIHSrvf5
-         GH/af004EiyMN6pgpm0KWJkkVj4qQWax+/YH0MOtoxHi+CnT1VFS8vxgh0xxLhueXUgr
-         8Rl4Aiq2EA4uYBW4lQ5iA6JizgdTfmMIZfqDtZKWfJA/dYnM+elDO5MabXzafct2PGdW
-         mKYFwTRRA7lvzZhdNMrB1bbrfX1m+zkoZilJeWF9j1QO578eesRaoTHtHLktRpP+faoO
-         GHSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410622; x=1797015422;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5R+9nsKiQhrbUae34WfPRAMdfEeGJvXOxGsBXSdf3f4=;
-        b=aty4KLu8GB+WZUVBUnW518MDWLAxuTqy6hi0Yd0tcE1jTFF1Uw9J5G2RYe0gKgVD4l
-         +CMRiQNp7rB+IHKbmiPEBnQfbiWaoxdnffvxfSb2GzJbrTSIpuBrVn5mhKe9p0MayFWA
-         ndN2IB++cAjGn2xqaY9uN/a2yAkNGgqDCHn8/iqi4F7UR1qZ3pzRK03e/ylBcrREhy2F
-         LS8RmYbveJYih+iHytrW8vcRlSUMsFXhJp64FhIQzvm1rUgN2UVjEn73XsSzYa8z8JV6
-         UTHlQRj0z0LXYGVMLSd2uVjeZ119ZNJS8/oqnbJPENyqwLtoYRSkNV1kyMKga55sgBoX
-         xM9Q==
-X-Gm-Message-State: APuU4Z8SUC/gGr14eDn130saIB7nFaUnJasJLI+4+iyRLuru80GnYAdk
-	OXKhGCqqa7TQk5DQPvhI45qjLB1NNvLB2AYnKm217nHf40Z15o4ERuzSmmBGS5IKZAo=
-X-Gm-Gg: AZFdTZdh0qPh2sw2DX4uS3RuTRCEk+yAEiurEYvFElZ3TZx4AlPGt5q/Q2NgOVqWKSi
-	kDim4OZHPVMuP39bUy5bwOGLNWTvmyrSD4gMAS93f/6ByAQYehJ7z0FooL8XpcS1NO0dMNS4wXq
-	f/Nw6kN1afI6ptD8gEqlFgpNtdlwS9jUprE1kskmepA2yybpuw/onbX8EHLz/+64LURmSOYymNF
-	9BtUydCsqpaukmKx8Qmqzd9qc7xb+1sRKMnkNRyTNnbXn/HFK7VOakNR/c0ebbPjcODmJNkLin0
-	gqbVHCoAJT49Kro+0xDZghC6IxaMmYiwXOq+xM9qkuy1w0hAMBzj+zO+7bPz90YjtKxn7XQp2d/
-	caDI3cKIAXt95UT7nL63CMiMocCFAhtO/SYodz4+a0ySnEuBl7dm8nMR9sCPhlflJnQS7uMMhfL
-	vXNIcJyBGutoOVNWTwa5gebystBZBj/MMKKSqQvOtAMzS6vUAlME21jAX8e/bATRPtsyx7H3nBw
-	eclJYCWOPiOmSGmtl91250awc6kdb1qEzD2Jx2G1fxePxh2QsK4GLkGVFcc+djnuVQr3hTHamjx
-	FTTU3d/m2+XbvfqAFwYDO6u+ZMUBQUlsiZ9jmGg9AX7d1lzPUkd5xGKHODPSmb2SG8B8qj8=
-X-Received: by 2002:a05:6402:270c:b0:6bb:2049:ca80 with SMTP id 4fb4d7f45d1cf-6bcc1c14f11mr2100772a12.25.1796410622204;
-        Fri, 04 Dec 2026 10:57:02 -0800 (PST)
-Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00d2b2sm1197070a12.35.2026.12.04.10.57.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:57:02 -0800 (PST)
-From: Magnus Lindholm <linmag7@gmail.com>
-To: netdev@vger.kernel.org
-Cc: pavan.chebbi@broadcom.com,
-	michael.chan@broadcom.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Magnus Lindholm <linmag7@gmail.com>
-Subject: [PATCH net 6/6] tg3: reject an empty standard RX ring
-Date: Fri,  4 Dec 2026 19:54:50 +0100
-Message-ID: <20261204185640.2332668-7-linmag7@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261204185640.2332668-1-linmag7@gmail.com>
-References: <20261204185640.2332668-1-linmag7@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DSmsb0gA
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I6rUY2832522;
+	Fri, 4 Dec 2026 18:58:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=gsr4uZ
+	cgs4juAlNO1zSo2JekB+NvNWM2XT7Bu6QPFKY=; b=DSmsb0gASoAd7uN4kmvcdn
+	gacgZr0dVYjdQ9FSXBbRTlAesvu3xhr8wKQGn201Ryd/5/acF1lx6AEiAjyafIC7
+	ZV+5RF76YRRiBw7c6SUeeXqwy2rGIpkqHJ83M816/ng39P7WPsz5iaO4AyiapPfc
+	ltUQlmCRF4RGABTt+ZnkIeK1fQqJocx86iDosX9regC0yx+NyuX34kjH9cKWU+pw
+	YWCURztjXDES5xNFfcQf1GIGSjsGWqz2wT9HMYSgyrdyQOn3wBQtbzkbe9IH7Qx/
+	eMnSkMuvqVsX8MZtyk32vAFjanAMBQSoIdVY6aIcVPb2WhTxZXSpeYKYbXEEDPtA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgeugng-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 18:58:11 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I8V2H1773715;
+	Fri, 4 Dec 2026 18:58:10 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsmb5b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 18:58:10 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4Iw8Mq48693692
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 18:58:09 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B55865805C;
+	Fri,  4 Dec 2026 18:58:08 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4725158051;
+	Fri,  4 Dec 2026 18:58:06 +0000 (GMT)
+Received: from [9.111.164.170] (unknown [9.111.164.170])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 18:58:06 +0000 (GMT)
+Message-ID: <02be7607-a3f9-4f99-a1ee-85a000939ec4@linux.ibm.com>
+Date: Fri, 4 Dec 2026 19:58:05 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,45 +86,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v5 01/10] net/iucv: record that a HiperSockets
+ socket sent its SYN
+To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Hidayath Khan <hidayath@linux.ibm.com>,
+        Willem de Bruijn
+ <willemb@google.com>,
+        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
+        Simon Horman <horms@kernel.org>,
+        Thorsten Winkler <twinkler@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+ <20261203-b4-disp-8029c32d-v5-1-0bce531e20d0@proton.me>
+Content-Language: en-US
+From: Alexandra Winter <wintera@linux.ibm.com>
+In-Reply-To: <20261203-b4-disp-8029c32d-v5-1-0bce531e20d0@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3NCBTYWx0ZWRfX5y0ZmUR2LTte
+ vq8AA9A4ttpV2BLcmu9P0ZKskHDH6GosEqD+IPP6xqb0Ou6TTj/HZ9x0JJpfNq6NEc3jgw7uEKt
+ +1M1/KQH+miGmP5XUdJsqgikZBVOEMJGVkOtEOMjw1JVB1geHq/hJpaj84k2lU2+boYiKh5THa0
+ Wxugn1StwBQKSUDIpfqZLec7Ck9Kavi8fkJkSbXw4U2hxBFNKkh9XKD2IbLCKoICCf/sHEKMyKP
+ /GegHd90rMRJkeZ8rSZXMlrpwUGkhtM1EhdMbe6PrAVNtPysZI7daFuUH5/ffhKVLsQGWtPdrPH
+ 2sXOakhpx3YTbw21KxA7EFTbpUv//t/2vy6MXunnOa3S31dAb5k/8Xll/9JRYYxtxkMHRqeqyVn
+ 3getbAAdC6OW+EHSgRYecCzM1MSBE/a4Dn49f5sKmW6iGpz+kcWEsjgMfh6Ited+XTd0Jw6wNoy
+ Vdl5K8zlkCt+6fJ61Dg==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b130d43 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=rPg3dwM8zcR5ReQ2otQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: z1M6J-PbGJ40mEQ9iPuteFJRgvMRHhFm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3NCBTYWx0ZWRfX15//6NF/ntYr
+ 0x4PK6l5xP9ybABqUERDEJZad8DVWa9o+oL1cIOhBsU4qov/ijPe7Uq1L2fLRrQBohSqBYbLJrY
+ V8vWmzAUw8CF7ddTRRQRHLVbXFl7tgg=
+X-Proofpoint-ORIG-GUID: 9dL4YUKUdkQ8cTtfwuhPAXX4bzaF7qc_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040074
 
-tg3_set_ringparam() accepts zero standard RX entries. Ring setup then
-skips the RX allocation loop and posts no standard receive buffers.
-Reject zero before stopping the interface.
 
-The ringparam case of ring_reconfig.py exposed this on a BCM5718. With
-the preceding fixes, its traffic check failed at zero RX and 31 TX
-entries. At the same TX depth, 64 RX entries carried traffic in both
-directions. The missing lower bound is present in the initial Git
-import.
 
-With this fix the same BCM5718 returned EINVAL for zero RX entries and
-kept its ring settings and carrier. Changing ring sizes resets the PHY
-on this 5717-class ASIC. The ringparam traffic check timed out at 1 RX /
-31 TX within its nominal five-second startup window. In a separate run,
-peer reachability took 8.7 seconds at that depth. TCP then passed in
-both directions.
+On 04.12.26 04:02, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> A HiperSockets socket is IUCV_BOUND from bind() until the SYN|ACK
+> arrives, with or without a SYN on its way, and nothing tells the two
+> apart:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
----
- drivers/net/ethernet/broadcom/tg3.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Maybe sth like this is even clearer?:
+..until the SYN|ACK arrives. The sk_state is the same whether or not a
+SYN has already been sent. This leads to the following problems:
 
-diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 7ccb78222518..0f4343a79cb7 100644
---- a/drivers/net/ethernet/broadcom/tg3.c
-+++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -12585,7 +12585,8 @@ static int tg3_set_ringparam(struct net_device *dev,
- 	int i, irq_sync = 0, err = 0;
- 	bool reset_phy = false;
- 
--	if ((ering->rx_pending > tp->rx_std_ring_mask) ||
-+	if (!ering->rx_pending ||
-+	    (ering->rx_pending > tp->rx_std_ring_mask) ||
- 	    (ering->rx_jumbo_pending > tp->rx_jmb_ring_mask) ||
- 	    (ering->tx_pending > TG3_TX_RING_SIZE - 1) ||
- 	    (ering->tx_pending <= MAX_SKB_FRAGS) ||
--- 
-2.43.0
+No strong feeling, but as this is still an RFC...
+
+
+> 
+> - SO_MSGLIMIT is accepted after the SYN carried msglimit to the peer as
+>   the receive window, while recvmsg() counts the frames it reads against
+>   the new value. When the limit is lowered, a peer that keeps to its
+>   window has the socket closed on it once the receive buffer is full and
+>   frames wait in backlog_skb_q: WARN_ON(), -EFAULT, the rest of the
+>   stream lost. When it is raised far enough, no window update is sent
+>   and the peer's writer waits for one that only a data frame from us
+>   would carry.
+> - A later connect() sends another SYN: one restarted after a signal, or
+>   one that follows a non-blocking or timed-out connect(). The listener
+>   makes a second child with the same names.
+> - A SYN|ACK or SYN|FIN is accepted by a socket that sent no SYN.
+> 
+> Record that the SYN was handed to the device. From then on SO_MSGLIMIT
+> fails with -EINVAL, as on a connected socket, and connect() sends no
+> other SYN: it waits for the reply to the first, or fails with -EALREADY
+> if it names another peer. A SYN|ACK or SYN|FIN for a socket that sent no
+> SYN is dropped. A SYN that was not sent records nothing.
+> 
+> Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
+> Fixes: 800c5eb7b5eb ("af_iucv: change net_device handling for HS transport")
+> Suggested-by: Alexandra Winter <wintera@linux.ibm.com>
+> Cc: stable@vger.kernel.org # 6.18.x
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
+
+I tested the "SO_MSGLIMIT after connect()" issues and the both went away
+with this fix.
+I also reproduced the "Second SYN after non-blocking connect()", and it
+also went away with this fix.
+
+Tested-by: Alexandra Winter <wintera@linux.ibm.com>
+Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
 
