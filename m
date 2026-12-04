@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342734;
-	b=SzvoL/0Xw6u4Od6Hlm0bn6ho2bs9zoNp4kPnHE+fbfhPjFor/s5+9CqtRSpXBbwzr9vZ
-	 NJbz8Xe3DvOaIpoKz68xNmnaYfrSdDQmauMPHb9cPxo1mp1cuTt9Nj74zM7UDRanxKIgL
-	 qj69akq08Fnv9ahzNRXgaXHnLtUXTzapNjuyAKKGRgmEPOPjFvzEe1GEUsbASDimCXXUL
-	 2fBsxc/gT9n6FP1duJw5/J3iF94BY1fSVS8qqP0lLns3BgD/B2uvUz26t88U948X9/TDg
-	 UM1OvfSJAlxdW/isFUJo+ASTclW4zFWN1zCloItBFDDm8vS5HNNkJyyUj7aLf3Rx5jg==
+	t=1796342740;
+	b=gBwTJdb/BpDFmYxjRvGrcICoBgFw0ypVcQq8+mjOq7psBO2toCAsgr0BcqtKIyYaF8NB
+	 twXBn/zX6VwDTZ7OX4oExad+U0SKP0xDRhx1YJik05aM6VUqh93v1+lHfRXSELiAa5N1q
+	 Fb0u3GpErhkLM8yowq3RnwGQDkB7FgewSuFrvLsDN5CzzNCnE4M8/fohARUMyMJZp5O30
+	 iUTGJIjeqZJgHmYAiTm2MxS6+XfjbC7U27F6eecy1g1jweatzqoptCTlAOVFmp5R2kGrF
+	 4Gwjym31fqWk7BJr7zsNabEGynfYLb5MAebheexrLjofWdKUqCUdz6I2KW6E5bm+ujQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Xf7gUlEXVCnCWrI0oagt1iUWvXpbLutGfg9vCA6xjAk=;
-	b=bJXP9D+eRMU0up62NLMrGQiz4uQJU2CFYxdimkuLOjdEiuLUO1i0aM8G+Q87/ECgbbjR
-	 3w0wX6gc6LhBwZ2EEuJB+dJbLTjYQF9gJu1uGse/JgUGuJNJr2b3rDpd3X9b8ylt44Ccg
-	 YpDPZB1b6PWM9kCVvOqZkySI/I+6fn0Wt9K1WDSL89Zl1a1UlhjwmRxxrKMJad4ZSZ8hj
-	 nyYE6K9in6UcC7qRBwrbtBNCRY1QXat5RzzRr6GsthI8I/xY6lrqDCjl+Dhz3iCzYkDRw
-	 x+2s+lJbuCnKPK2s0TMVNIfmF8hFaE1bcUQCYav9fcaUWvS6LSdUppTPIKMNGm75HGg==
+	bh=NrOCHDMjgbB5KnHiB5/n9+Ppa8bXmsnp6nCqqq7aDXc=;
+	b=wg6gso+EDt424/dv3j0jYubBDJiYc71MB2PT3ncFQaDuANSnFshGn5uAo6hhn81TYRv1
+	 n2Y5NABkXnYO0OGOSuzKch+4HnaED3k/xUTSFtyAOD9FA9VPXgB0fzbY1utuOsGvBOguG
+	 cPPSS1Xad3xBW65h99oVhmZw2BJj7wf0tvrZ+RBZeBiT5tDy+faWb+l6owFa08rX+eHbi
+	 Y+tbMphnngEGqUthaX5r7KxyakBqISYoWAK37ALtyPHxmOzIvDaRYyW8GsOtXa6jdtKQ3
+	 qOenRb4zwtTtywg2JYYcn5uoH/o7O6/TsxH23c3R0AjxGzpnWNHSjW4x8yGJE1A1QMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BMRjJv/b";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xnGr/2VN";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F561606A334
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F561606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91986606A333
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91986606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BMRjJv/b
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so234541f8f.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 16:05:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnGr/2VN
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so2156255e9.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 16:05:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342732; x=1796947532; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796342738; x=1796947538; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xf7gUlEXVCnCWrI0oagt1iUWvXpbLutGfg9vCA6xjAk=;
-        b=BMRjJv/bUc7yGS/YLcVGbswRsUJAMAQkXhe88FroGRFAsam6u7ONhb20G6KvDHLn7f
-         1806j4U+8nbXEbzoclzSiEqjAefNA3CLRTamIveSdU2SBH5ErHXQzIvgLBNTMTzeuHye
-         CmI5uAR3maR3RnxsG9bFJM6hKhcXImH424mr5UsNfRccwReStfHD9gIoHMcpdnKFE/+b
-         Vng+rEdvgIkCBobXk+rr0ZnRsb/k83bGDy6RaOzte1Z5yyQcY7hBSveVd7zCw/VXDApF
-         a654TPA1oAZvXvu10bFL/YXWEZBgdtyw7P0OAAU2BUidL5lGmao/9CEZGNSYeiXB4gU4
-         IPEA==
+        bh=NrOCHDMjgbB5KnHiB5/n9+Ppa8bXmsnp6nCqqq7aDXc=;
+        b=xnGr/2VNuMEFv37oGb54oDozaJp2U4HJe3FuBPcEeqcq75s98J4VHwZHur9kJnQsyN
+         0ph/TGQLJHQaW0vnUQfR1w+rqTRsIS6OCtK6lME554jseDDG7SIvElV8DoeTAEz13Su/
+         Mju17anfIYYQoVolZUeOHBe8SWQZrNzWrFgyuDybo5sJmCAKmw7RW53Fw8Td1+oq422x
+         rJilD6B4LnYSxvJS1ZxjMIGSY+l6D2uRp97Py7kN/h8Na+Tnrm8kgOW4cKilDo5l7ntw
+         QKk1PBBddYgYf6aen+eJ2DUc86j/9GMD+9nNpT8HsSEKggA9v6bS6CgvDG6iXEjtrrfH
+         nzlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342732; x=1796947532;
+        d=1e100.net; s=20260707; t=1796342738; x=1796947538;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xf7gUlEXVCnCWrI0oagt1iUWvXpbLutGfg9vCA6xjAk=;
-        b=P/Z1+V+fv58Uj7kJzBSH9QRSMZ1+MmAsSen8ojgC6z2HISMaOhEflMJ4rlXtfu73go
-         bHqLZRjvt/XY9PWUtbyL5+oGovcD8GO3u/BZbEiYhD9y2VdGFoEAibif9iAyDi+ie53E
-         Z+Em0r+bpSX5uoVaAJba6oWBdNCJ9vywOwJ3f1Be6m2C6PRUa258RDUhcQdCVfXnBcYq
-         dQ2Kdnf+G2P4luK/tKK2RRALUKDXlaR2i4RMvd7s3Cw5T6byOy8kw7n5wY6baruQdGN4
-         W/Vge11qBKmvUcMM9zerYk8StnY6E0l+HqhgsfqecHDxs33NaitQZ5YHA6gSzJiK33qT
-         udXw==
-X-Gm-Message-State: APuU4Z8tzEuCaYiKw2M+GnDxPzSnh2hnRRU36bEPfnAIA8MuBqIPCo6x
-	zjkwa32lcIAUHFi3WYph09+fZzQoX2JXDFqbYxp8RTaa7YtwE7iZoL/ET2uM84rv
-X-Gm-Gg: AZFdTZenTEhIjmf0Ci6/OZaNYgxkgTbHXsGg157ta7HFOiGKxaVLxP9Us+WzZMklkIl
-	Fkf6fDZmsnCXuc6EHdKN4x42IB05kXATKND51f+Rnwuh5UFwlV/n3LIU7Yyuf3QayFXIKgFa+zl
-	2YCoHGcXETwQgT6uXyHl+aJHLF09w/9Mf4+hBlAQDtTHByaCCZ+zpyJB/wZUoKQwRF3rnFyVtIl
-	OmRzJgS3S/NLNJW7+e+TAmh3M/6q6zueZrmiK7Ef2wi6Mll7V8G3yyBChefYQRo872BHXBo2jAI
-	YAgC3EQradTIUHS8E1RAM6NKi6D7eo7TKdfvY5T1TTg3Slb5QqtBgiTr1CG0DnWDbZYazL7kILW
-	1XT+Tr7/jlNsFDNcWsPeOAMx9q0C+WOcRlTZLC/xOvIAomZGjS/8HyE4eGdjyLnAu+bxPjb9gvj
-	lhPvKG9Nu5SqvfOIQPb4p08a6u5TqPnha8loN2z1LbBXdJ7MWfu2F8UCgk1eC/jGmk3gKSfuRcP
-	QqQvxrlv+lNdHjCAlXeZd9jtSaJHheFNEBIi0SLpk0UtRxA64wDN2LyvKAMjH8WkutpFEZ/mVDx
-	RoQA3KJo95j1aYqfY+5P/H6v5C6M
-X-Received: by 2002:a05:6000:4a19:b0:497:9e2a:b1e with SMTP id ffacd0b85a97d-4d1e7999141mr717816f8f.9.1796342732067;
-        Thu, 03 Dec 2026 16:05:32 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:1d::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c8csm1928543f8f.2.2026.12.03.16.05.30
+        bh=NrOCHDMjgbB5KnHiB5/n9+Ppa8bXmsnp6nCqqq7aDXc=;
+        b=vFHe6G48P0XYKJ0Qk18B/IkaXPmMYQ9tdf7493AQKoMEvsDtWVj8N/9cLwVpsSbutg
+         u6IozptV0M+MUKtvN60gQah+iaZTHuQo/kAlrLJp4q7lXuZN1mBDHzRbtPk5gdDRy8wz
+         AEZrNyEgqxhF7G8GZ46AjHN2UCWIM54k2cSnngT0QuMwzwusX48s2YM4SCrwhJD3dtUL
+         FClrmqKEojHWYhGri/cH0E2mb67+LUs7ORE3wrDDSTMm45oy8Se0hxRwhQ0Nl7HbM5sV
+         Pz13b4cun2vGLWVzUn202y9rBmuCvW8jitfuL8tHMUq73+LwLgOqzHwUvx4P2FPWGOfr
+         4zWg==
+X-Gm-Message-State: APuU4Z+XP5v4i0lbhsoRCfSbj+WIBXJ4I76cQXdFzQN7RQeeGyWqa+jd
+	Gyuf2XrYlaKxznt3fehZX9al7c4CgZByVG3A8zU1NFCYjIbtJ0rVlefOGidQ2lXq
+X-Gm-Gg: AZFdTZdYL4TkxnMkuOmx58ApKwiCVOIff49GyZxOsYuPXmNfqX2wxPIBV1dvMDY4AG+
+	T4bM+tvV7AJxDQTC7/qhlRP7P87EWxb+C+9tsBVDT3yXGa+RWBOU4uIcrylokXsVA4eKUUecCW5
+	2mk5m8LBqjirDfNF5wH1/urq8Vz9fp7RphSMJjn7+z/hOc9u5gpHK7SQzzwIL/I7o3nxP4QZMo3
+	/IO7Epp3ALRCZg9YnewlL1Y2EaLx29+Y4oW1EvI3D9Lc1bboNTdqSaJsI5M0vpoBGCcVcMs+5TR
+	XAJ3IyHkcpZRbt9VGGe88LYR0y9WpYhiXTTXOTzJg7HAJ7sWwujeY0rKJ2Eud0ihiR25zv6qVhM
+	UKkd+ZV3O1F/xGp0NmVfhwq71I+E+5DnzGE74JWtkpbvqtUP0ZOnMs7eGyfTxrkpGVpBBs6LIFx
+	/gbvq22CDPSa4pXkOMB25Q9Bq/5/MDm4+BpvDZmsCfruMdLs8MpAy+tUo/9IpSCUs3p6SvQ1xaC
+	He0xTZQkJ3Hx8a37sHFiAPvJqoIwM8WL+2vZNtLnAAiVc0UXYWF0kgQQl5na3l411xcX+Y+MjEv
+	3NufFp2H9e+MLivcn04v02UBC2I=
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr6310155e9.2.1796342738101;
+        Thu, 03 Dec 2026 16:05:38 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:4f::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm1872814f8f.48.2026.12.03.16.05.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:05:31 -0800 (PST)
+        Thu, 03 Dec 2026 16:05:36 -0800 (PST)
 From: Mohsin Bashir <mohsin.bashr@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -87,9 +87,9 @@ Cc: andrew+netdev@lunn.ch,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 03/11] selftests: drv-net: tc_flower_police: Test that rules do not leak
-Date: Thu,  3 Dec 2026 16:05:13 -0800
-Message-ID: <20261204000521.3396802-4-mohsin.bashr@gmail.com>
+Subject: [PATCH net-next 05/11] selftests: drv-net: tc_flower_police: Test destination prefix rules
+Date: Thu,  3 Dec 2026 16:05:15 -0800
+Message-ID: <20261204000521.3396802-6-mohsin.bashr@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
 References: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
@@ -106,109 +106,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Mohsin Bashir <hmohsin@meta.com>
 
-Drivers often reserve a policer or a classifier entry before they know
-whether a rule can be installed. Missing the release on rule removal or
-on a failed install leaks the entry, and the device eventually rejects
-valid rules. Add police_no_leak to fill the device until it refuses a
-rule, flush the rules and verify that it takes the same number again.
+Flower can also match on a destination prefix. A device that ignores
+the mask, or applies a longer one, polices only part of the prefix. Add
+police_dst_prefix to verify that a /120 rule limits traffic to an address
+in the upper half of the prefix and leaves traffic outside it alone.
 
-The test adds at most 1025 rules, each with its own address from
-LOCAL_PREFIX_V6, and skips if the prefix is too small or the device
-accepts all of them. Some devices use the action index as the policer
-slot, so both fills wait for earlier police actions to be freed. Police
-actions still present after 5 seconds skip the test before the first
-fill and fail it after the flush.
+The test skips if LOCAL_PREFIX_V6 is longer than /120 or the device
+rejects the rule.
 
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 ---
- .../drivers/net/hw/tc_flower_police.py        | 66 ++++++++++++++++++-
- 1 file changed, 64 insertions(+), 2 deletions(-)
+ .../drivers/net/hw/tc_flower_police.py        | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-index 86d26314decf..b03a00ad0c0b 100755
+index b42ed22419ad..cdff5cb6b6a3 100755
 --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-@@ -3,7 +3,9 @@
- """Test HW offload of tc-flower rules with a police action on ingress."""
- 
- import ipaddress
--from lib.py import ksft_run, ksft_exit
-+import tempfile
-+import time
-+from lib.py import ksft_run, ksft_exit, ksft_pr
- from lib.py import ksft_eq
- from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
- from lib.py import NetDrvEpEnv
-@@ -91,10 +93,70 @@ def offload_flags(cfg):
-     _check_in_hw(cfg, 11, expect=False)
+@@ -298,6 +298,38 @@ def police_isolation(cfg):
+     _check_unpoliced(got, RATE_MBIT, "other address")
  
  
-+def _count_filters(cfg):
-+    data = tc(f"filter show dev {cfg.ifname} ingress", json=True)
-+    return sum(1 for entry in data if "options" in entry)
-+
-+
-+def _scale_fill(cfg, count, force=False):
-+    with tempfile.NamedTemporaryFile("w") as tmp:
-+        for i in range(count):
-+            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
-+                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
-+                      f"{_police(100)}\n")
-+        tmp.flush()
-+        res = cmd(f"tc {'-force ' if force else ''}-batch {tmp.name}",
-+                  fail=False)
-+    if res.ret and "Command failed" not in res.stderr:
-+        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
-+    return _count_filters(cfg)
-+
-+
-+def _wait_police_freed():
-+    for _ in range(50):
-+        if not tc("actions list action police", json=True):
-+            return True
-+        time.sleep(0.1)
-+    return False
-+
-+
-+def police_no_leak(cfg):
++def police_dst_prefix(cfg):
 +    """
-+    Fill the device with police rules, flush them, and check that it then
-+    takes exactly as many rules again.
++    Check that a destination prefix rule polices traffic to an address in
++    the prefix and leaves traffic to an address outside it alone.
 +    """
 +    _setup_clsact(cfg)
++    if _local_prefix(cfg).prefixlen > 120:
++        raise KsftSkipEx("LOCAL_PREFIX_V6 longer than /120")
++    dst = _add_secondary_addr(cfg,
++                              lambda a: int(ipaddress.IPv6Address(a)) & 0x80)
++    rule = f"protocol ipv6 flower dst_ip {dst}/120"
 +
-+    limit = 1025
-+    # Each rule uses its own address, starting with the second one
-+    if _local_prefix(cfg).num_addresses <= limit:
-+        raise KsftSkipEx(f"LOCAL_PREFIX_V6 too small, need {limit + 1} "
-+                         "addresses")
-+    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
-+    if not _wait_police_freed():
-+        raise KsftSkipEx("Police actions present before the test")
-+    full = _scale_fill(cfg, limit)
-+    if not full:
-+        raise KsftSkipEx("Rule not offloaded")
-+    if full == limit:
-+        raise KsftSkipEx(f"Device accepted all {limit} rules, cannot fill it")
-+    ksft_pr(f"Device full after {full} rules")
++    _check_baseline_rate(cfg)
++    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
++    _check_in_hw(cfg, 10)
 +
-+    cmd(f"tc filter del dev {cfg.ifname} ingress")
-+    left = _count_filters(cfg)
-+    if left:
-+        raise KsftFailEx(f"{left} rules left after the flush")
-+    if not _wait_police_freed():
-+        raise KsftFailEx("Police actions still present after 5 s")
-+    refill = _scale_fill(cfg, full + 1, force=True)
-+    ksft_eq(refill, full, "Rules taken after the flush")
++    got = _iperf3(cfg, dst, OFFERED_MBIT)
++    _check_rate(got, RATE_MBIT, "matching flow")
++    got = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
++    _check_unpoliced(got, RATE_MBIT, "address outside the prefix")
++    if _local_prefix(cfg).prefixlen < 120:
++        # Just outside the /120, for a device that uses a shorter mask
++        near = ipaddress.IPv6Address(int(ipaddress.IPv6Address(dst)) ^ 0x100)
++        if str(near) not in _dev_addrs(cfg):
++            ip(f"-6 addr add {near}/128 dev {cfg.ifname} nodad")
++            defer(ip, f"-6 addr del {near}/128 dev {cfg.ifname}")
++        got = _iperf3(cfg, near, OFFERED_MBIT)
++        _check_unpoliced(got, RATE_MBIT, "address next to the prefix")
++    else:
++        ksft_pr("LOCAL_PREFIX_V6 is a /120, shorter masks not checked")
 +
 +
  def main() -> None:
      """Ksft boilerplate main."""
      with NetDrvEpEnv(__file__, nsim_test=False) as cfg:
--        ksft_run([offload_flags],
-+        ksft_run([offload_flags,
-+                  police_no_leak],
+@@ -306,7 +338,8 @@ def main() -> None:
+                   police_no_leak,
+                   link_baseline,
+                   police_rate,
+-                  police_isolation],
++                  police_isolation,
++                  police_dst_prefix],
                   args=(cfg,))
      ksft_exit()
  
