@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796423336;
-	b=XnECb86NtI9VvkA1Q/1UMWViHs91LJYLuIZJ8g1jDGlFHmVQg9kBxI9lEDSgF55+/sfk
-	 +FVg5qoDgNrdnzMc60nxVo4m3hO4ezG5ho6MG+wjBn64xENAFUcnRAArJ8Ub/CizZzHGD
-	 8EEDdI8NbaEfzvQrc9xOJkQ+ToCOkJUKLtJs3Xzex+hAFWxbUp8b1qqRmYWvRfpTBI8mt
-	 zeMn93JbuutZiFT0Er13U1MhHugMy54AwEfqO/ze+GuAMfh0gL/96sJr9A5UQ9r2caTTP
-	 IpfkZbriBsn+bk3QGr+WzGEflT6Ih2N2qRgkN08DGAl3xsRJw0nPKmekuu5k0f8uqLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423336;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796423501;
+	b=Phr2RNmFHjGtZHuPYoOUo7OyvpG7aeBdElvT0hullPq3GvzuicDHPD6rUJbPVrC0oBS7
+	 1VIQZuXTMHI18TazyV2J9a0qnFW3O5Q3EiqsP4GLiTrfvBnEb0RFarFpC/INYNRxSSd0S
+	 j0KN83aDa6hZOZ555KjN8sQgBEpysbqWMwDRPZe0wlzLCIewiGMnDS3wTlTLlQ8nEKhkG
+	 5ZSuYQdu2AWtEebg7W95LSdDpTdyXDWp9VbVduO/xwatgVwuWzZaQsfKh67tTtnMRFXNv
+	 rI+Qd87XF9bTBFMctHS/Htu1zttATTD4ZMmc+j/UdmuYt0fOcLGV7f9YAfFfq7lHAGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
-	b=sABtcsF4SozJiGCre9o/hj6kzAxKYMoOG68nwns60xEzjaMEmsPmZsEchSSsZPcaO/sq
-	 riInehJE1Ln6Qn8zzJSqPGGf84/Fex1F1U8jl0tb/gZCRY3okgnP7dS8tHg0rerRyBF+B
-	 tfTY8CJrWXbu2GFjO1FNqjrQ0UdPpGbKxoE7qNKzuoIXD3mbWe8mTuIYULiLmFsNTFXEi
-	 MHpMw+aYkoZ8kEsou9egWBKGkahByJ/vVwCPtnz09GaKQTuybSiZ1vI5NXrUyMAqsePEA
-	 EWmcp91leO6Uv7fDhqx0XTBcjRNhLdpQgKcjBNgSqZzVjeUNmwXt7nttDgYDDov+93g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GfcYwwO7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eCpsVY9Gj0YHemyJX63ey+vDBuLVt66RNXQW3GBOHxc=;
+	b=QCzF7yx+NNR1YVmvU0Bo6LC8czZ77Pa84Gv4s170k+aWsowTNA+HaMGscm07QReZ5Z57
+	 I4en52teo5nlR8I2yjzLS743UdV3kQ6EQEHUHQiqhA2gd56Rey6inX8EGl8/oJFfbN3/l
+	 yrbzFLJhkZLMXOssS28E/XSxJS1UGtCEaBjQILRyXgJLLsteAlaYQRyIyhNH5m06ig54j
+	 1CQnFPKut+iqTP4krBzhT7FgOmgnTNYnsQLWmOqvUhUKmDcnbFegHPq8/NkH3xlwZa+KW
+	 Rtp/RyruV1ugs4h+MqA8pibcGm+M3coTFIRhMxyvscoXo0qVq+pFzIeYR/Z5+qq4+NA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aePYCyDF;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7611B606A334
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 22:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7611B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5394E606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 22:31:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5394E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GfcYwwO7
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so1300a12.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 14:28:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796423335; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e6DgSHuJS+nQTfTBzo1ym5TatIixEH/SlJn2uhJFqlUEk4hIe3LFdKYUrWgUwghU1Q
-         lGX0Fr/dGVDM3oB0a/R16NK0J5p5Wip/RMDhmcuP6e+D8DCo/1YROnBU2mvOotxcL7bz
-         4GVq8QiSZ1l7VkO9UZpkEkDfCBuxRskk3dEO9REy8GUKDAQrWhNvwj6I+9ROzpggyIZe
-         HkDTHrtqaZc3W41pWh52K4cKV0MCHfkrM0Hw9A9EwJpxhSJ4i/juGsEgfIfqZrMY3fmK
-         dnRaUaq020ZXFZ77kkShNMARsSOgVwLgEgazqFkaNnx+74AC/WeUcswfI0H99KOCz8h7
-         t7uA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
-        fh=xiAb0BpPtlw5nbO1kfTUyaKKNx59ie45tiZMWK4SZEY=;
-        b=ThzfPiDeerRGKDYHX6z3+AF3QVegJ72chMDJQZI0A/oNdfMKz3KKqUyiU7q8q33LAV
-         UXLagdtqSTYXAYXMiYancuqyzET1BwGRlSgL3PorBI1JzIMLFUxexQfDC15WeI2uSVbz
-         EgSfEOXQIxlieLJbecdy8wRkrOpeM4HJKfjxmuUpgIHY6oVGCltGZOXE7PgWIlIBMyVJ
-         jrhtAUlHKCAHkk8o2uDkeZictY3WRC8T4hZXfBsGnkSBK8y3yXRMj6NcAsidExvbzFup
-         ZDLbpwlyFp9H39EGxAFtc4ZJpebAbQHq7aU8ecTZVXfjtyo+eGv5d9sEEZSdubufIOSt
-         YUOw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aePYCyDF
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c52640e8b95so173895266b.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 14:31:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796423335; x=1797028135; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
-        b=GfcYwwO76dsehdjQMaKgiKVEivZlVKDCsvmG7+uH0TeGOK1p/+6pI2/PIKpUQMU48A
-         96JB8q95esl13BYy3Z0VbDK19ZG3DcnUQFtcCdBuOKm0VRSPUaXhPKdLkZIpxxmaj0Oa
-         8Z2VEvJ2eLS+c9qwKEKzoH2xwVWvc1WxtGTkuG9K2balb6zN3UcDlbo6vXxYT/i8V7U5
-         FUITmUX7admTnMJPGRHJSi6hyDQVkiM2XjVUbdewV8SvFBIFhdkbtyGf+aAdLOU5AtIg
-         qk1USKzCB2rj90Oua4k2g746LEnv28o/pXPuK7/iPDaDADsiElKp5tBGuTqtblqfoSLH
-         EOLw==
+        d=bairaktaris.de; s=google; t=1796423500; x=1797028300; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eCpsVY9Gj0YHemyJX63ey+vDBuLVt66RNXQW3GBOHxc=;
+        b=aePYCyDFlP/yRx+QWRnvWbho9gykysBxpVML2SkqCFNVn7PVaaJSTe0VhLBAhnWN5I
+         KYNlaz1z6bW02yGc+0Kwk06/aEraoK7Qiwdm+sXZYks6pB2+46KbCgYzK5Mhpeu+vVwm
+         dnNNSECqPr95lca1kDMPZmtqMkOcyon8cxZuvwWb8rhBC2XEdTSUcj8YLcNrKhfuanPe
+         k35nFpSplBrF6cpg09pEEICo9ouwjvrJ//vs86u1cvXHZF6tXcbpSV7pQLrhWe2eWvFk
+         M84XgoV9/Tn7k5Jgy07eQPg2D1aDhrS2pimfrr5D9j6UHZSKhRw1sAao3rqfDQPZuJdG
+         BBJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423335; x=1797028135;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
-        b=UCdQU3Q77u3/mNhPpB4PXi8S8KX9O4mZCDRz/+51d3krlLE1UGl7sFSXEozpRdwjMC
-         v/N+eYqmX1z+t3lugMxwm4JMEn9dWqm88UUni/hd0EJ88/LTyw1ixhNQVeh4FbH0twPn
-         5fs+ogbiauVaRfPgYirEiCQBir93p4N5peZ0PswzWMYNgdCROYeG1eCaqOHKbcppi32w
-         GSutYdadQb+8kj00D/tu5QYOHCv85zstWHqGqCjN/xzXzl6isK7py/OsuOq/YDbTOFFd
-         6bsuKpkZRuNl4Wbo+J7gBI218lkcP4OdwyfmzSyUBA96zzy7Q3uAEXip8aOkzwzAyjcV
-         RbKw==
-X-Gm-Message-State: AB4q+uHPhvdoi0W5aU4pqlAIf1fNhd+tbSJSLevVV4GNgcFk4zNLFEm4
-	GB6Geqkvp1imc5fn4OiBE2tjKVwdSiMok+Bqn6lHcq3BpXEGbtXeiqCPVm+B07M+8qGfSpsbMr1
-	lGba9Ii1UHokC2ixNf/LNIYW8j2VkWXY4QOCuu916
-X-Gm-Gg: AZFdTZc7KpjM+RYbvNoR3lF2HWFQMCv6wWjO8unlu4l29LmEfMXualL7WBz/XNZlmJ/
-	uLcbMu5nF1t1EVyioPKeuKF7kQDS6ra7h4JwQCgMk8sBqGHVJnUdXr2xslu7PEg5Gm2b7bZaWhw
-	4YokASg1s/MUMViLS9A+aTVkOiegwSMPLlM1QVgf1V0gMfahxJhgp0av8t1I/kut4+IRJKZzINg
-	erq6BIc2uQkCOYL9btsf6NAhkATH4RlIBEfNJCT8nbj8cspeF3pgFY2XTAgIZq7rbkIzUfm6rXD
-	kXYjArfRrPKuClcQ2cgQQHTZRrOI2NH7qK2KyIj64LGoDyD/dilYAOFoHdB4cAA0861F0klL5/w
-	x/mbPeUvMS6PX50UTUMQvu/apPsELAXw1ow8wXQ==
-X-Received: by 2002:a05:6402:11cd:b0:6bc:ab23:6ff1 with SMTP id
- 4fb4d7f45d1cf-6bce062ce15mr2590a12.9.1796423334473; Fri, 04 Dec 2026 14:28:54
- -0800 (PST)
+        d=1e100.net; s=20260707; t=1796423500; x=1797028300;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eCpsVY9Gj0YHemyJX63ey+vDBuLVt66RNXQW3GBOHxc=;
+        b=DOb7eD6P69BBlZ6WjJ2rFz73F+liBz50CfzKdkU9wizS3c+QIrX2Avplxx4TxdGZrj
+         P9yH+6s1rZ2Mwm265Een7amECJjfDI5aePyckXR4FmR60yvPp/I7u8qjftphuuKhCnEd
+         ZKD8oSZRFzoCktn/iHF0FcLaakkLn1hnMorVsL8XVnaiJXQ16IRqUXincx+xhLnmHBfl
+         B1Jie+zVVwxA8NejzukDyqtZeFiN+dfO943J5N47Rd3H7TZ3GkPOWZmncQvdLlqtjqjt
+         PkvNKMF2+OL1v085B7X+kOB4tSzY7plRsECsPfRqV/2NDjXdfZVqUPYprr6XLvSH7Vpj
+         tOOg==
+X-Gm-Message-State: APuU4Z+0dLXjMBb1iDmp1ialD9Dz/XKMKSLHhpDvxBgQGNqL24CpeSF8
+	91aQWu5hXoWg2/JeDOF79/2Wd872YKV8OG2a1Wf5ooHtObxVgLag5wSLGGjy3gciOQ==
+X-Gm-Gg: AZFdTZcVgK/HfCaVf8GTlg3/y+ym+RdMeQg6mfvrff+dU4/MCxlnG/XYWwWrlgT63Gt
+	LsPicVg4HSiRBYw5zieHp7nVJYlDlTFGkWLEovU1HsD88ecP9vIyyIBwbhd/Dv/6laGkzqzA6fT
+	MWg2DhCPQLm2Ps8F1e9LKeDQ3h3s00Yqv0meUQRLh72YojGcU8ajgcX0TkD1Iq5IKqExbKzfpRK
+	mA+FfRsO03I1JcJvRCe5+97+aIYhIrpmdyEYBn3jPzzts3Tz+AuNEmwq6dA/3GWCrr1Offs2gyH
+	/Tdvuq/6N9XHaDRkOIg0Fdp6t78G02NvnoHgmHN5HzSD1gGLqaGKP/ThNYSJSLQxycBlmZU4DnL
+	M7RGyXDJ0hJPNHzRlWjBMPiMGjMWhPyh5rEu+31KlAZctMiUE02P7HkHe7GEaXAqeRWMcR4JMOH
+	7w4CepliMnX2aLAsGoyaGEN2yAYce9qEXe1cbaVEvHFcXjNrBhY6SWcFSMVGhOdoRvU7qLHSqQF
+	9z/Vx9MYMIfjBZXGffoNK+rw495AJpb17No9OXxtbRr3mgdomIU0QEJnH2h3PV5KdMNH4okgagp
+	Q/3KM1iVqEL/Ug9OgKqn6nxCIhYEjTzDzLi88JQJdCXiHY5OkjgpNnm60BK+3CLKXRwoIhATyaD
+	8b43AiPeoB28xtRVHg4kkyi7uO+RM20ng42PMCzeQoYXpT61KOWq9XCPm9AyBZbzrO/LcAm9Z71
+	qsm8LKSCzpY9ekN+BZtaJH/mt1jDLJRV36jbLesjVaWxyxJctkvobUdaNx+9IMTxoaGYXjQB6tL
+	uUSWCReBZv4HQ46pfuOHwAfr0S+OrJk0ewHU1uhttleMlRLom7mXVnQkRVECDnE9bElcWOZngJ8
+	Homea6XBO7I1pHXNbTg36MHx0zLYIzQ+h/flA59iQw==
+X-Received: by 2002:a17:907:8e08:b0:c52:7182:a6ed with SMTP id a640c23a62f3a-c527182a749mr169710866b.30.1796423499662;
+        Fri, 04 Dec 2026 14:31:39 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64b13esm173241766b.78.2026.12.04.14.31.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:31:39 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: pabeni@redhat.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com
+Cc: netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	willemb@google.com,
+	horms@kernel.org,
+	alvin.sipraga@analog.com
+Subject: Re: [PATCH net] net: dsa: do not run queued FDB events after the port left the bridge
+Date: Fri,  4 Dec 2026 23:31:40 +0100
+Message-ID: <20261204223140.223868-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com>
+References: <20261121185821.1471559-1-julius@bairaktaris.de> <dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,57 +107,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796329894.git.tavip@google.com> <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
- <CAHS8izMK78wmAiYvsLL4XAamu_UwnyCE=y5+YYDBgHEKSzS6dg@mail.gmail.com>
-In-Reply-To: <CAHS8izMK78wmAiYvsLL4XAamu_UwnyCE=y5+YYDBgHEKSzS6dg@mail.gmail.com>
-From: Octavian Purdila <tavip@google.com>
-Date: Fri, 4 Dec 2026 14:28:42 -0800
-X-Gm-Features: Aa3M54pEiemXI_ZobElxMwQqyjnD9i9qtsfELI6fS0HX9w_Bfr5YCY9RKkAYKtQ
-Message-ID: <CAGWr4cSNQp0HHWSviVJXgpFjOAu0J-UPSLBpUB=CQkHhN8j7KA@mail.gmail.com>
-Subject: Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable
- kTLS RX
-To: Mina Almasry <almasrymina@google.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 4, 2026 at 10:49=E2=80=AFAM Mina Almasry <almasrymina@google.co=
-m> wrote:
->
-> On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com=
-> wrote:
-> >
-> > Add an end-to-end devmem.py protocol regression test covering unreadabl=
-e
-> > net_iov skbs on kTLS TLS_RX decryption, verifying that configuring
-> > TLS_RX on a socket with queued unreadable devmem fragments rejects the
-> > record cleanly with EFAULT.
-> >
-> > Bind the devmem RX queue directly from Python rather than via ncdevmem
-> > so the test owns the TCP socket and can install TLS_RX while unreadable
-> > devmem fragments are already queued.
-> >
-> > Assisted-by: LLM
-> > Signed-off-by: Octavian Purdila <tavip@google.com>
->
-> I would drop this. ktLS + unreadable is not an interesting use case
-> worthy of a test case in the tree. It's just an LLM-ism to add a test
-> for everything it does I think.
->
+On 11/30/26 13:05, Paolo Abeni wrote:
+> It's totally unclear to me in-flight notifications can't acquire a
+> reference to the bridge.
 
-Fine with me, I'll drop it.
+They cannot. The refcount is only raised in dsa_port_bridge_create(),
+under RTNL, which dsa_port_bridge_destroy() holds too, so no join picks
+up the bridge while it is torn down. The notifiers and taggers only read
+dp->bridge, inside RCU read sections: after the pointer is cleared,
+synchronize_net() waits for them and the flush waits for the work they
+queued. A work item that runs later reads NULL and drops its event.
 
-> --
-> Thanks,
-> Mina
+v3 says this in the message of 1/3:
+https://lore.kernel.org/all/20261204222045.214014-2-julius@bairaktaris.de/
+
+Julius
