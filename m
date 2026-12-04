@@ -1,58 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420184;
-	b=u3Cyn+vFLm9NbbC6iYpG3hfbO1WrrVDULJDx0etwSeBv5J3CJvR1Y32sh3ZhHWuJac+N
-	 pj9X1kQ2HrSj3nit8Japa6ABDHKwa6hKq70se9gi3hRguRHL+z/eh9DXGYTMcjPq4Jz+S
-	 Me4Y2krM/tFKQJFnZ0e8XpvqI57ntTqvQ9a4zoEx2KCtB2nzgHtBjOmyveYD0UAhx4fpu
-	 qGJeXjLJcVCjfQJrWoPbb1TsbSrfm0fmY0K2Nh5g+TT38mN5c078kdcGoCKaSo7jwePSk
-	 l0kximrsbRoYgjMvXOgizuolIVDl8zMrfUkyyboZOubpeGUQIgTTxwVxjfhldJC/CGw==
+	t=1796420298;
+	b=yj1j2tEeDI7Xbh49KNVIoSvht26sXg1Kga0lU1Q+KEpoWfmskZGBdGHzKmE2O58SjOX6
+	 NlGS4HNKivKPdFFXZNA9Pa96NdkEVnxi/IHxPNmdcmS/Cm3iKRB/rLhk9FgGbtkl3EeUx
+	 uUgqVznruhQnyN2fKRw5PIlMBfAVuiTgGr7GYR5WI2BVaus08Jc53HK3KmEwsAQOAEp8h
+	 Hk78oAyutjQKG+tUSiNh9Be2/FIBHjeZr32Kq6zmUdh6M3aN4omJZqOhPNDGr1MFqpdSp
+	 JteOG2ZEOvjKjBVJMefj32XJpRPE8aW2NhBI6mtBJPTzN5EsyF+IE4kh1GjjLmuL+Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420184;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tHFfTN6/Az+JWlFncnrIxGUFPmydCd18EDewIR2WRm8=;
-	b=uM7dwdkZxAoWZpyjn7NHuNKzAURkVkt99tgWEgsfISweC1i6DazvTXc9b9CEWXwI+4ZG
-	 ho9IwdAbGDaPQY0a9krdk1x9v6hA3OjQxJHsV8WVleI3y9VGj1RKtltGP86kQyLQ76k0H
-	 I0ydTNKNF/6b1Oizu7cf/sbDFle9P1LYyM/TQ8FgyemeXusJ8f5V3cp736zjQNaRTlCR8
-	 0OaBYoK7AiXhmBv4JTig3k73tWvPwYH6jmizm16/AlUMwHZ6F/43VPBtlhqtfiqTrW49m
-	 VKvmzbipASb/zcXmfWn3pBddmDttLPcD9XfXTsIqnDO+qbnDUhcBvQDJkInOUGIrSow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420298;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wIj8/hzGRD6+NZ05TCs83Zx278llAblycmkgfVqzbU8=;
+	b=4x3+SnrtcMN1I/9vS5wQHqainmx0eeNIvOyag1d4HPh5d8hqWKljDqNOm6g2l9gmMkEX
+	 WRywL9hsObPAwCPLCWN9snXMLK6hzJpbfopGZD7U8EJ+o06IbDirAIx8WIvZPipbfbTOs
+	 s81eoM7OSrZxI05cR4A94bPTEkwK0Rrd7gpUsrecQyUBvor48sDbDl46kWymEBRX7Zc3f
+	 hOtJVgHvD11LEP1wMQT8TN3lGsVyAYtXD6ufDbdY2X76tqO3wmSEZjvb+zWefW9HOcAvz
+	 kGFRlUR+MKuz92V6VFB8Zl5Xdg56GEcd9HORPZL1kJnLwJ5kadyRiIk4od5L8HmfVrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odXNWc6M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fdK5O0hS;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C42E606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38D6606A322;
+	Fri,  4 Dec 2026 21:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38D6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odXNWc6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FA3B1F00A06;
-	Fri,  4 Dec 2026 21:36:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420183;
-	bh=tHFfTN6/Az+JWlFncnrIxGUFPmydCd18EDewIR2WRm8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=odXNWc6M/eqDQc+wCS2ea51QAsjvWSiJa/iGghUTHU3d9+XjJruB3m+dTQaYLkqcj
-	 RsDoPjbWT19p2rr0qz3ssj05l/ZkF4iL4/fkyyFEWk0t+weTpgMfnc0OlMXgtDNAMH
-	 vzQ8Kl+/EQo8HDVppukZUhyTMFDZ/pi/Qwt/fb5NXxbFzTkmb2c1jjbSpOz1G1CjLQ
-	 BPxpB/k+s8L9UB+5Te9ZO45QnTWl+QHc8fZjFSmf6bAoQkiUfQDtVBCulaYptXq+d2
-	 nHRiYjTxcMAa8JKWisYkrs1ZrxdC4shUqo52OzXAr7tb5mky1ORMLDZzcpezVWBcWK
-	 KhBnRXmaqAVuA==
-Subject: Re: [PATCH net] macsec: reject lower device type changes
-From: netdev-bot+sashiko@kernel.org
-To: kyuwon.cho@skku.edu
-Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- radu-nicolae.pirea@oss.nxp.com, netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 21:36:22 +0000
-Message-ID: <179642018292.3146.12819606039816109021@kernel.org>
-In-Reply-To: <179633073717.3973710.645966213375260560@skku.edu>
-References: <179633073717.3973710.645966213375260560@skku.edu>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fdK5O0hS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796420297; x=1827956297;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=wIj8/hzGRD6+NZ05TCs83Zx278llAblycmkgfVqzbU8=;
+  b=fdK5O0hSS6XeX+ytJQLsMZwi7AV3+bGrEauVpfV743qlDXAMaWW5lHTx
+   vVar6i12/apHIkn07CFpG8h8CO/sdUjqHVe/WhwU+aeBq4ru8wIlULDRf
+   hr9upgBoi8gVc+uAJYRT54GKz1Ee9am+JEXgupybGpYxxj2aFalE0x4vu
+   Y4uSdu6xFexYKPhJ5ZCna237dakXVc1BINXvb+ZmFb//FeKgnlMDeeVAX
+   pyGU/n4Y1W/viQoGOsumBT/wh2zx3LJBk6ltQkgVC4LfXmqSwyNxo2dN0
+   yVCuJQ9HZVlBEv36O0ykxcWbx/OAkPvHm1pnqafec7QiKkuPsFUyAw1F5
+   Q==;
+X-CSE-ConnectionGUID: JfUJr1PXQ3++6kO0ATPBTA==
+X-CSE-MsgGUID: x7CAUZS5RDSa0+ECPUg4/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5335853"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5335853"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:38:16 -0800
+X-CSE-ConnectionGUID: Q01br2UzR9WCWCV5KeW9ZA==
+X-CSE-MsgGUID: PQVYHc+8SeyKDctXFUxnTA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="15823254"
+Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
+  by fmviesa012.fm.intel.com with ESMTP; 04 Dec 2026 13:38:15 -0800
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+To: davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	netdev@vger.kernel.org
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	mheib@redhat.com,
+	przemyslaw.kitszel@intel.com,
+	jiri@resnulli.us,
+	horms@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v2 0/2][pull request] i40e: add runtime-tunable ATR sample rate
+Date: Fri,  4 Dec 2026 13:38:08 -0800
+Message-ID: <20261204213811.3397760-1-anthony.l.nguyen@intel.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,93 +90,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Mohammad Heib says:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+This series makes the Flow Director ATR sample rate configurable at
+runtime through a devlink parameter.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On systems with many queues and high-rate TCP workloads, the fixed
+default sampling interval can cause frequent Flow Director
+reprogramming and TCP packet reordering. The optimal interval depends
+on the workload and system configuration.
 
-- [Medium] The Fixes: tag and the commit message point at the wrong
-  origin and understate what the change does.
+Patch 1 moves atr_sample_rate from per-ring to PF level, since it is
+a global policy. It also triggers a PF reset when re-enabling ATR via
+ethtool private flags so that fd_ena is reprogrammed in the TX queue
+HW context.
 
---
+Patch 2 exposes atr_sample_rate as a devlink runtime parameter so
+administrators can tune it without rebuilding the driver.
 
-macsec: reject lower device type changes
+Testing with iperf3 -t 60 showed ~7k TCP reordering events at the
+default sample rate (20). Setting atr_sample_rate to 10000 reduced
+reordering to ~769 (~90% reduction).
+---
+v2:
+- Use '|=' instead of '=' when setting reset_needed for the ATR
+  re-enable path, to avoid overwriting unrelated reset requests
+- Folded the PF reset patch into patch 1 for bisect cleanliness
+  (was patch 3/3)
+- Skip PF reset when FD_SB (ntuple) already holds fd_ena high,
+  avoiding unnecessary traffic disruption
+- Fix LLDP EEXIST path to not drop unrelated reset requests
+  (reset_needed &= ~REBUILD_FLAG instead of = 0)
+- Flush existing ATR entries when setting atr_sample_rate to 0 via
+  devlink, so stale filters do not persist on devices without HW
+  ATR eviction
+- Documentation: clarify that the sampling interval is per Tx queue
+  and counts TCP packets only; fix formatting
 
-This patch makes macsec_notify() return NOTIFY_BAD for
-NETDEV_PRE_TYPE_CHANGE on a macsec lower device, which matches what
-macvlan and ipvlan already do. It fixes a KASAN stack out-of-bounds read
-in macsec_set_mac_address(). That read happens after the lower device
-changes to a type with a longer address.
+v1: https://lore.kernel.org/netdev/20260917204541.3072415-1-anthony.l.nguyen@intel.com/
 
-> Fixes: 25a00d0cd691 ("net: macsec: revert the MAC address if mdo_upd_secy fails")
+The following are changes since commit d5cf954cebe4f175dfd834e1dc471a3aa203ec7d:
+  net: pktgen: hold if_lock across pktgen_find_dev() in __pktgen_NN_threads()
+and are available in the git repository at:
+  git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue 40GbE
 
-[Severity: Medium]
-Does this Fixes: tag point at the right commit?
+Mohammad Heib (2):
+  i40e: move ATR sample rate from ring to PF level
+  i40e: add devlink parameter for Flow Director ATR sample rate
 
-The Ethernet-only rule for macsec lower devices comes from commit
-b06d072ccc4b ("macsec: restrict to ethernet devices"). That commit added
-this check to macsec_newlink():
-
-	if (real_dev->type != ARPHRD_ETHER)
-		return -EINVAL;
-
-The check only runs when the macsec device is created. Before this patch,
-nothing stopped the lower device from changing type afterwards. Bond,
-team, tun (TUNSETLINK), qmi_wwan and hdlc all send
-NETDEV_PRE_TYPE_CHANGE, and macsec_notify() did not veto it.
-
-Commit 25a00d0cd691 only added the six-byte old_addr[ETH_ALEN] stack
-buffer in macsec_set_mac_address(). The KASAN read shows up there, in
-dev_uc_del(real_dev, old_addr). That is where the symptom appears, not
-where the bug came from.
-
-Stable trees older than v6.8 do not have 25a00d0cd691, but they still let
-the lower device change type. With only this tag, would those trees miss
-the fix?
-
-On those kernels macsec_handle_frame() can again receive non-Ethernet
-frames. That is the problem b06d072ccc4b was written to fix (a syzbot
-KMSAN report with a phonet lower device).
-
-Here is one way to hit it before this patch:
-
-  1. Create a bond with no slaves, so its type is ARPHRD_ETHER.
-  2. Add a macsec device on top of the bond.
-  3. Enslave a non-Ethernet device to the bond.
-
-bond_enslave() sends NETDEV_PRE_TYPE_CHANGE, macsec_notify() lets it
-through, and the bond's type changes under the macsec device.
-
-Would it make sense to use this tag instead:
-
-Fixes: b06d072ccc4b ("macsec: restrict to ethernet devices")
-
-25a00d0cd691 could stay as a second Fixes: tag.
-
-The commit message only describes the MAC address path. Could it also
-say that the patch makes the Ethernet-only rule hold for the whole
-lifetime of the macsec device?
-
-> diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-> index 240ba0ae07d1e..5dd6f18cd1860 100644
-> --- a/drivers/net/macsec.c
-> +++ b/drivers/net/macsec.c
-> @@ -4508,6 +4508,8 @@ static int macsec_notify(struct notifier_block *this, unsigned long event,
->  	rxd = macsec_data_rtnl(real_dev);
->  
->  	switch (event) {
-> +	case NETDEV_PRE_TYPE_CHANGE:
-> +		return NOTIFY_BAD;
->  	case NETDEV_DOWN:
->  	case NETDEV_UP:
->  	case NETDEV_CHANGE:
+ Documentation/networking/devlink/i40e.rst     | 21 +++++++++
+ drivers/net/ethernet/intel/i40e/i40e.h        |  1 +
+ .../net/ethernet/intel/i40e/i40e_devlink.c    | 46 +++++++++++++++++++
+ .../net/ethernet/intel/i40e/i40e_ethtool.c    | 12 ++++-
+ drivers/net/ethernet/intel/i40e/i40e_main.c   |  9 ++--
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c   |  6 ++-
+ drivers/net/ethernet/intel/i40e/i40e_txrx.h   |  3 +-
+ 7 files changed, 87 insertions(+), 11 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633073717.3973710.645966213375260560%40skku.edu
+2.47.1
+
