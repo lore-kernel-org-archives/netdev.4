@@ -1,65 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393362;
-	b=Pg7E+ERDZ6n1dhhuD/HAu9juxj3xeDnrWUUphXi2AqJ0UZU8AllzuKbJCYHSght1DLfO
-	 7ORmtSF1ELzaPN3XRnM42CujuUmBwB4ojkjdveo+DKAMESFMtuugO/XmGdIPRFNooo61M
-	 prQfJtffTI0KKBl48V8kXBjcstdMA1KDmJx+/KCQh+gIgxr4BmrXAw5Ddh35ZsPF42Xol
-	 6/aaVLR4Th+2TlNngDTQHgvQPRrOMqDh6RXO1CpTZ2GucdslN+7VM2i3uGhLjg6Uxuj9N
-	 99uGCLv+PBuT5Qp2uokW8jfzXDNyBmI4HRvDjTgSYDQVZsqGF+SFaVWZTiNFIhpxupw==
+	t=1796393407;
+	b=ZXm/f1+C1ZfrQ9t5JKTKPl3iTbescELFWZpmHHCT/rt1VQANV1eh7550k4eJYJL8enIk
+	 Iv2Ht/K5w+Tg3DCxkh4ut8wjwqyctMz0wtGgslgdlqWbeMrZVV+A3QfkVA5iGkYUr8/6/
+	 Mb/2vD3ccq7GkrhUYRCqLqenv9Ah/TzXYZy/s4K3YCC2nPZTkZxwKcRVbGsfGWxdmiz9D
+	 aogVvXjN6/xVoyb7vOBLhfk4zXpXr4MH9FH380OlMPToJApagk+B18WHdLKmmDKdCNVxr
+	 tubCM9w1Ld6kSR4NOyx7f/NLvQUub0lxKfPoVzU/QG9ZImmOkw5jU6mTcUnmA9iwI+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393362;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=7JIe9qooc/lfO/4+NeChm4Loli//sQ6SswidSg9qXlc=;
-	b=mB+CpcG13NbUi38C3RUJKMHHavv3wFUsfPjWGKkzvNpxDbyBzE20LnUFv/H2JaZEaLCf
-	 qLEpWUnUMvGWFtxTnnW7IufGZRkdFBCxtfIme4Fov2MXhXBoxakOJjcQBHGeM9esfS8tQ
-	 XsEaManUg8aKOsMXSZLpsMcoMmuAAf7wuffKXJbIALet744Z+acyXcJMK82LndabgYIju
-	 svHUJkOdLyhBrx3cywWjWinNc7U2kUEqHj4IZViFptxGxs1ruqkGsaJoEi3Z9tqg7xfsz
-	 XATUABkC5qTi2wjNabdT9R9TB97zwAJEvmEgySsiJ2zYyZVqM8f0iBvcoVOa20mGweQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vEkyzLCNWv3MmMGgzX0viJXC8lbdT2tJNUlrTEUcLto=;
+	b=GA4iiKANW6Rz0D2caAJ/V8slQQnyYayQYJVSWZUXQmV3gX3OJJdMBBRYvPruuAT4iNEg
+	 RPZgK26E7YzPX90pDFRxQjx4YCn975mSWJdKBVBROMdSmNV5SHsUhj7/Bh0vYPPx5w2Uy
+	 /Oh0M1v49lFMT37Rtsh+JPrbyAS4Ow8wk+pPV2G2YwULuZxPVn68EcfM0y448OPiT6R0A
+	 HAG5ExvnVvA7GHYwIVXrQVHowt6sT+Lr/2S1H0HTRTJ1F12Ti30PfbfcZjhBG1uOhjsom
+	 472imh+KY26Y4oyx4FS8WU0U0IQzSnvvH/moJHlJpqw7Obnldt2b80ohF4k0uljsPzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSCSeix0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dvqM3/tk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C48606A322;
-	Fri,  4 Dec 2026 14:09:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A74E606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSCSeix0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09BA1F000C2;
-	Fri,  4 Dec 2026 14:09:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvqM3/tk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13BF1F000C2;
+	Fri,  4 Dec 2026 14:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393361;
-	bh=7JIe9qooc/lfO/4+NeChm4Loli//sQ6SswidSg9qXlc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=iSCSeix0dayZXmiO50GpZBOc7M29EwOy5f+bJhqOFUzOUWXSwN1KCxeY+//xmBYR/
-	 aWfk9bd/bPPv+L38eEBJXX2JpJlNJ1H/osrItE98rz+Xe+7R+/x7D7qb3A71+5MGQ6
-	 jAGQ/fkojGPhsRJl3Fp+oJoYpgyOsuFmCKgO3qqdvlYADO5IaoTHcjnfdqUtxrp+DZ
-	 2AQLWM3z+MtakZvmjhxIzoa1Ufgm9/IDOJbaxyw+vBYTj0Te4/AR5/35uvjG2lFk9M
-	 a9AEaqlzCvrIHs85/kWqhTyIMIs/mNjWUu6haYjCXU0lT1fFpeuzPoXJKmsaN4bszT
-	 ZYiafLUMXMaVA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
- clecigne@google.com, michal.swiatkowski@linux.intel.com,
- sriram.yagnaraman@ericsson.com, kurt@linutronix.de
-Subject: Re: [PATCH net v3 2/4] xdp: Size zero-copy skbs from the data, not
- the frame size
-In-Reply-To: <179638077683.3146.7227826095174306078@kernel.org>
-References: <20261203095647.3448925-3-bjorn@kernel.org>
- <179638077683.3146.7227826095174306078@kernel.org>
-Date: Fri, 04 Dec 2026 15:09:18 +0100
-Message-ID: <87zeulyw6p.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796393406;
+	bh=vEkyzLCNWv3MmMGgzX0viJXC8lbdT2tJNUlrTEUcLto=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=dvqM3/tkoMTX1v2fcsmc2d4VqryqgNU1R1w2i4oeCIddS41V/NndW/0jk4DsPve76
+	 z6TICjdyUWLUNoW54l6QHqYuVFMKg/I1smOWdChRQTsbhHly7WkrBptt+KcwG4WjZD
+	 9zv1Cl60BAiwBmX11r8oHaj4EBWN3j8xuROsonAubyAAEFSp22pyml34PLOb+v1Laa
+	 ORizYXJGkWRWCrBP3iFQ896ZxoC22ffTYhUaOKE2HXUHdOImeZuEIOV0pPtcpVCXmK
+	 NTOpoEqrbdgr+RWTwEzV8LM+S1lTuKxN5ZaiQt5KwYYI79CH0gIbgLSn+Pk/gKLTGk
+	 6JxRtOugrCzoQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C0C3808236;
+	Fri,  4 Dec 2026 14:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,18 +53,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/2] net: phy: broadcom: fix P2P timestamping
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179639340540.1179749.4153415722177912204.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 14:10:05 +0000
+References: <cover.1795772837.git.jjc@jclark.com>
+In-Reply-To: <cover.1795772837.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: florian.fainelli@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, linux@armlinux.org.uk,
+ bcm-kernel-feedback-list@broadcom.com, jonathan.lemon@gmail.com,
+ netdev@vger.kernel.org
 
-netdev-bot+sashiko@kernel.org writes:
+Hello:
 
-> [Severity: Low]
-> Is "up to 48 bytes" the real upper bound, or only the overflow for this
-> example?
+This series was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-[...]
+On Fri, 27 Nov 2026 16:50:10 +0700 you wrote:
+> On a Raspberry Pi CM4 and CM5, the BCM54210PE PHY sends an incorrect
+> Pdelay_Resp, so a peer using P2P measures a path delay that is tens of
+> microseconds too large. This happens with both two-step and one-step
+> P2P, for different reasons, and the two patches fix them separately.
+> 
+> Users of the Raspberry Pi CM4 and CM5 reported the two-step problem:
+> 
+> [...]
 
-> Could the commit message give the worst case as the whole shared info
-> rather than 48 bytes? The code change closes the whole overflow. Only the
-> stated impact looks understated.
+Here is the summary with links:
+  - [net,1/2] net: phy: broadcom: fix two-step P2P timestamping
+    https://git.kernel.org/netdev/net/c/b784a6d4d4af
+  - [net,2/2] net: phy: broadcom: fix one-step P2P timestamping
+    https://git.kernel.org/netdev/net/c/7446512defef
 
-Fair enough, I'll tweak, since a v4 is coming.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
