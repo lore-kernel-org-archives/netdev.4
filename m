@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417074;
-	b=m7sF2E85y0qdk8AfrKMidnlLkpPz4PJSIQYsZDOGbUBDPvo/W5iXJWOfLpuYpZiKhoE4
-	 Uf2ZQiF8IU0UR8ZEULlKrlwbxcuEdrw9OWEoPRwirDVb6DSShP0mxBJ+le8JI2y6vNnQe
-	 u2nvOX3+1KDtv8fXPkfN8cOLW0rb0wX7e5qG3hNnr6BaX1kTR4hDtoY8GHGLg+adld4AO
-	 O8xuQtJWO6BCdwmXEF8ozh69ThhZg5lEB0G6SjXfBIAff6Tyl6+OmF3jvR7im7tbP6NEz
-	 leWb/CyfcaUogUb2+Ll74WAiCj1r4GvPx2W0WLZY7GaN3+GTx5pMxA6rmtUMkSHNguA==
+	t=1796417654;
+	b=tmCjrWbWqjR2aBtfcmukCjo3hjD88Vd/H4IIY/Gq0ur0vZHblyoJTC8os7c+qfIme0ZL
+	 GOAUl2jWiIUuocvrOsFj5XVXl5PduFKSarQLCyE+N7DogEKVycGUgt3j0ST663C/U1r5a
+	 oOxlINBoIpR5K+HUzMRlGuloKYLqper5Mg6gVoEafr1+AO2OwONOfgC67ABACW0+66FXO
+	 OqtKQemD7gG47fkU+Y5uaK19Rl1aVNEfN3q/6E8XYn77KIygnnZYERvCHx5o0pXxzDEGY
+	 H4iTKTgwVCSc4AYfdJh8yfdxUH2sFkRHkUSbHvx7RLHhkYjguqmqzfWqNXMF7Qkp0Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417074;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=NBipODLpjFZmmlLzZbx6bcHCsZNZSz8OmVmtCWkAfhc=;
-	b=ku2dYdfFkelEpp2hkMP9qeY7ll93VWR73nhKYYCPsd6T9gYgUK674BnwTVDEMy8h5uwO
-	 NAgJnD3HQk0Xzw6jwG067QqLTYRti2yVDtEfbyhOhzX2QJI72paWDRKzlOFQPahowh09m
-	 jWUm2mJa+CI1hUzkIvuY3yLFGky1c+r1Aw8AXEzZgFsFSfP5NqLotZi+aJwDtR+f3+ozD
-	 LfwNezxSo1uajJFMV0FQtwuJ7QLYX7frw37TVvX6qDMywDsPXoRq55jyTaeaINb+frQ/f
-	 KVbyT52CbIDGN3RqaMvs077cBaGaUWu9We0tIFY+8ndYXc1WBpQ11Hav8E/BraCNIOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417654;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+	b=tlQAIwbj89LVwmC0ud2QoUGx8xTd+d9n3tzGt5C79KbwlTIM22RECDXPp7/Ael9BiEcY
+	 19Njx5oBLDq+Rnilxbhtr5JTREagOkhlzg1d12I/XyvnrJXBCRSx92Yv1/Wh8Z4c91cZU
+	 opFz26tMAoPt+TspK3b0t6owvQSI/R6du6MuMeuz3i00nB0cTPcCKTWFFeaA0ar24l6j9
+	 gTnqsC1pkjAuoZuY55dRUWbT1rcCg+67ZVkmQ/Dq1ybkfIgGQr/0rv9VkCL5SCXV0TQ9f
+	 6cdXTx6HLc+tVtkl0UNhP0nKDJJE+9Uyel2hvaUf0IRYDU67YMDKyepb9CS5nAwM0Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206A7606A332;
-	Fri,  4 Dec 2026 20:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206A7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542EB606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542EB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796417074; x=1827953074;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZfqkhERz72J/LnPq/KnLivm5pp9FfBMC1LDyOnBU2Ms=;
-  b=S9SRZNORdP3hcHOShzWluAkFJrskkEz7RUlYXbzH8nsOR7p0j4NnBJSD
-   uyrGtGmIZgySlZgaiMUcNuJb1vCJ1BLxuYaogGnBwIv5W6k0ooFLE7vhY
-   CjR2MUWCNoUGQWnEgBvNXBPS0RrJO3krs/WPAdpP8wi9RO28dQ/65PSfh
-   ctzUcYq02UbQEjiVJCTSR4HfQM4aldmqFDrL8QtvdejNUNN10KvPYUY3d
-   YYvM8KUy5xIHvUes1pr4n9OXTjroGjkSfRYEpf1tqntsc84E12gCQAHD1
-   ukNkJgg8m3zHP6IodjQrnJZKdNiv5m1zeWpx7fY8Ns9kpeocKhwe+8U4u
-   Q==;
-X-CSE-ConnectionGUID: zqw9PwWGQfKaezzLYHHnzg==
-X-CSE-MsgGUID: O1Uxo9hmTA+aD1Go34/skA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="160791"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="160791"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:33 -0800
-X-CSE-ConnectionGUID: KBhiV/sxTviWoWqEGdRCKw==
-X-CSE-MsgGUID: S6HUfg39R/uTxko2sTNJ1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="15921997"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:28 -0800
-Date: Fri, 4 Dec 2026 22:44:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, pmladek@suse.com,
-	john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com
-Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
- name
-Message-ID: <axMmKtBfzEW00KSR@ashevche-desk.local>
-References: <cover.1796410817.git.chris@chrisdown.name>
- <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so958215b3a.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:54:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417654; x=1797022454;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+        b=1fjgZsT0SqDFgDvIzRLyZ4/UXCEp0uK6oW+h89A/mOg7kyFyutw77Qw3x2g94ZwNVU
+         TcspOQvApJZgJ4m5lmnWmVNNbX0xfV1PIrC/IYwWYIG6y0VP9iBeSmHCaedwk9woywai
+         InJi7su9FC8KyyzxfzlfwjHuEO8MRTgwrLO+khTOPFTgY7qPGIueiYE8uZEBcfuPnlXU
+         xM33du/VBCtD5hY7WykscKfoK/WpTJJ0wgwCf/TZFqCJjRG5KQ4jhRMKa2/dSU8TXjIo
+         pl5baOiz/HoUl4Jl6VaByUah3fsAiokEwynYCwaB9QJv6PfeAOnUZxDmhTkfnEAaJ0F+
+         2fPg==
+X-Gm-Message-State: AB4q+uGHBFaLfSg4HfExmT57QspXWYmBn55JVO/BciZn33VvSvrbDTzD
+	SvygJ2nt0PqB/aRhfaWa1b1fCwoFDf1Oyk/fR3OgeCxh51OIbanYSdgFkNZ34mQ7PaCOUUSvdoR
+	HFIe6cxdJX5JiOsTs2rhuh5n5byFw5ThLwHkMwk8X2fRv6gIZRJAY8bxAOTWCPbnIWLaOIAKEsA
+	c9xmqIxoUKhUzHS96uUtMs8W5YgGpCeDBAkKcuJX+yjxyseJvksO8BFWsfsI4IX2x1JunWnQivR
+	JinyCJ4Z4MMovif
+X-Gm-Gg: AZFdTZdEGHN6SD3lJZqCjFsDc12SVmpNwJmO7rU6o5sMk/GWOFh568AT+d2LNmoV0DA
+	oGr2fzaEXzpRAWcs8q4rcTNzgEQHNSffUBQKx7lmBRJ5kK6EHYJLmNrH+LZvc5AMevUXm0Qxlon
+	kDZjZpAzLhTLruHa3olHUYhJbrwSb1CtLTI5Z/OmdPsix+QtdjsD7bsNiVI2tHMXnQjCExdUs8S
+	jKP+twev82xHsYTSDTa7AzBlZY0SovDScjCOJlkyTgMJ+6SgmAF+jkZSWoD8lHU1i972idS9bxn
+	klAiB4lcknIDm0hhaifGdcyF2kBlcric9oVuKvMgfgrxhfuwBuiOCNqDIhxCcq5mclEdih46m6V
+	Bm8FGxnBMxRVCKc4jfrrEme9N6WxlDsEURXgYHo45OBfGy7LTukXJhdoJzJsoYab0Wdsq8veedy
+	5S4+/juh5Aflu+BmvvHHgAtseBdgnrFc/BxVv4jawpnjs=
+X-Received: by 2002:a17:90b:5630:b0:3b1:2810:dfd6 with SMTP id 98e67ed59e1d1-3b5e06c0621mr2817142a91.64.1796417653521;
+        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b6166cc85fsm89078a91.2.2026.12.04.12.54.12
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921d32919a3so32801576d6.2
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:54:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796417652; x=1797022452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+        b=LewhiYgeOsUxRtAbkcv/pygQUterDrfBxu3JoKbnMy1LxnZdmMJLbAAuvRWrxCbl5l
+         1F4PMvwBP9v66f70nhvE5VXdQR+Kcafb9H0WiCugu7uBbdSwFYvxfbml/qwsC0JD3xVT
+         N3L62KloS1XX3kyz9DXJxgNA7A1XrxHTEFJwk=
+X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972886d6.24.1796417651903;
+        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
+X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972496d6.24.1796417651311;
+        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a2469sm30933886d6.33.2026.12.04.12.54.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:54:10 -0800 (PST)
+Message-ID: <093dd092-0af5-46e3-888d-a897dc0b493c@broadcom.com>
+Date: Fri, 4 Dec 2026 12:54:08 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,116 +103,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
+ dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
+ jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bcm-kernel-feedback-list@broadcom.com
+References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+ <179635843084.3146.1303610985327893701@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <179635843084.3146.1303610985327893701@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, Dec 04, 2026 at 12:01:51PM -0800, Chris Down wrote:
-> Since commit 0d97bae9abbe ("netconsole: register one console per
-> target") the console of a target is called netcons_<target name>. Only
-> 15 characters of that fit in the name of a console and a target made
-> through configfs always has index 0, so targets whose names start with
-> the same seven characters get consoles with the same name and index.
-> For example, with targets called target_alpha and target_beta:
+On 12/3/26 20:27, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 9 potential
+> issue(s) to consider.
 > 
->     # grep netcons /proc/consoles
->     netcons_target_0     -W- (E  N   )
->     netcons_target_0     -W- (E  N   )
+> Critical: 0 · High: 0 · Medium: 4 · Low: 5
 > 
-> The targets which netcons_torture.sh creates all register as
-> netcons_netcons0 in the same way. A target called cmdline5 which was
-> not set up by netconsole= is cut to netcons_cmdline0 as well, and that
-> is already the console of the first target from the command line.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> That commit said that names could collide, and on its own all this
-> means is that /proc/consoles can't tell these consoles apart. It
-> becomes a real problem once something is keyed by the name. The
-> per-console loglevel series [0] adds /sys/class/console/<name><index>
-> for each console, which is also where the replay trigger for
-> netconsole is expected to go [1]. With that series applied on top,
-> enabling target_beta above prints a stack trace with
-> 
->     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
-> 
-> and the target is left without a directory in /sys/class/console, so
-> there is no way to set its loglevel.
-> 
-> To fix this, let's give a new target the lowest index which no other
-> target with the same console name has. The targets above become
-> netcons_target_0 and netcons_target_1. A console name shorter than 15
-> characters, like netcons_foo, can only belong to one target, so target
-> foo keeps index 0 and is still netcons_foo0.
-> 
-> The index is chosen when the target is created, and not when its
-> console is registered, so that the console keeps its name while the
-> target is disabled and enabled again. Choosing it means looking at
-> every other target. A target is on target_list or
-> target_cleanup_list, except while process_resume_target() has taken it
-> off both, which it does with dynamic_netconsole_mutex held.
-> make_netconsole_target() thus takes that mutex and
-> target_cleanup_list_lock as well as target_list_lock.
-> 
-> Numbering all the consoles from one counter would be simpler, but then
-> target foo is no longer always netcons_foo0, and target a with index
-> 10 would show up under the same name as target a1 with index 0.
-> 
-> I ran into this while testing the per-console loglevel series on top
-> of net-next, with the two targets above. With this patch they get
-> different names in /proc/consoles and, with that series applied, a
-> directory each in /sys/class/console. The netconsole selftests still
-> pass.
+> - [Medium] The commit message, the block comment over
+>    rt6_strict_router_select() and the sysctl documentation all say strict…
 
-> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
-> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
-> 
+Right, the wording was wrong. Strict mode ranks a router without a 
+neighbour entry below a reachable one whatever its preference, which is 
+the opposite of the "assume reachable" rule that 3630d40067a2 implements 
+from RFC 4191. v2 describes the mode as RFC 4861 host behaviour with the
+RFC 4191 reachability assumption turned off, in all three places.
 
-Convert them to Link tags in a form of Link: $URL [0] and so on...
-With that, drop the blank line.
 
-> Fixes: 0d97bae9abbe ("netconsole: register one console per target")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
+> - [Medium] The commit message says that with probing suppressed,
+>    "unreachable routers are recovered through round-robin and traffic-…
 
-...
+Agreed, and the commit message claim was inaccurate: round-robin and 
+traffic-driven resolution only recover routers while no router is 
+reachable. v2 states that a router which is unreachable while another 
+one is valid carries no traffic and is not solicited, and is used again
+once it sends an RA with a Source Link-Layer Address option or an NS.
 
-> +/* Return the lowest index that no target uses together with the console name
-> + * @name. A target is on target_list or on target_cleanup_list, unless
-> + * process_resume_target() is resuming it under dynamic_netconsole_mutex, so
-> + * the caller holds that mutex and the locks of both lists.
-> + */
+It si correct that probing it would be harmless while a valid router 
+exists, since INCOMPLETE ranks below VALID. v2 keeps probing suppressed
+unconditionally to keep the mode simple, and documents the consequence
+rather than hiding it. When no router is valid, a probe would put the
+probed router in INCOMPLETE, which outranks the round-robin candidates
+and defeats rule 2, which is why it cannot simply be left on.
 
-You should decide consistently which style (network or usual) of multi-line
-comment should this driver use.
+> - [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
+>    (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
 
-...
+The mode is meant for netns whose routers are learned from RAs, which 
+are never ECMP siblings. For legacy multipath routes, v2 documents the
+behaviour in the commit message and in ip-sysctl.rst: a sibling whose 
+score is negative (unresolved or failed) is skipped, and otherwise the
+flow hash decides, so neither the ranking of INCOMPLETE below VALID nor
+the router preference applies among siblings. Nexthop objects keep their 
+existing ipv6_good_nh() behaviour.
 
-> +	lockdep_assert_held(&dynamic_netconsole_mutex);
-> +	lockdep_assert_held(&target_cleanup_list_lock);
-> +	lockdep_assert_held(&target_list_lock);
 
-Would __must_hold() also help compiler to catch some problematic cases at
-compile-time?
+> - [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
+>    VALID) is only added in rt6_score_route() for routes with a gateway…
 
-...
+Same answer: the ranking applies to routes with a gateway and gateway-
+less routes are not ranked, so they lose to any gateway that is 
+reachable or being resolved. This is now stated in the sysctl 
+documentation and in the commit message instead of being implied.
 
->  /*
->   * Group operations and type for netconsole_subsys.
->   */
+> - [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
+>    routers with no Neighbor Cache entry in the same "unknown or suspect"…
+> - [Low] The in-tree documentation and code comment describe value 0 as
+>    "upstream default router selection" (Documentation/networking/ip-…
+> - [Low] The sysctl is documented as "strict default router selection" for
+>    a CPE learning default routers from RAs on its WAN, but the code is…
+> - [Low] The block comment above rt6_strict_router_select() says that
+>    ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
+> - [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
+>    times during a single route lookup: once in ip6_pol_route() to decide…
 
-You see, this is different style.
+- the documentation and comment no longer call value 0 "upstream 
+behaviour", they describe what it does
 
-...
+- the scope (every route with a gateway, not only default routes) and 
+the INCOMPLETE rank (a departure from rule 1, and no rotation while such 
+a router exists) are documented, and the "round-robin" sentence now says 
+"none known reachable and none being resolved"
 
-> +	/* netcons_<name> is cut to fit, so targets can share it. printk shows
-> +	 * the index after the name, which is 0 unless the name is taken.
-> +	 */
+- the comment no longer claims a guarantee under concurrent lookups
 
-Same here.
+- the sysctl is sampled once in ip6_pol_route() and passed down as 
+RT6_LOOKUP_F_STRICT_RTR, which also drops the per-candidate dev_net() 
+lookups and the rt6_probe() early return.
 
+pw-bot: cr
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Florian
