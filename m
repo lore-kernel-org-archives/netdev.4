@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.55
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796344388;
-	b=xG8YB6yk6nRAXlt7UsSvG/0l4dunQJSWOuTb1PeqXJOb8kQgB6yJmfVB6z2AV2BmrilW
-	 OlBsdA7Tq5iREe4lRWicKiMCePOsn7ePP9Tb6bhGoYnlS3gakSzYCFchfPomn0QQjTAmp
-	 E91jKwB/6ePV1SGU6u31WBaJXeQIT4iUDHJFodOt3pqiRWDpmhpfTSFQH73ZlDoseT2Rh
-	 66JUyW2fkZ+HXtCxWaonR3IPpoYgST8ha9WheyPoa3WBLCarYIbfJ0/lYbNHdXTrFZYiU
-	 Ri7ji9T9Pc3WFzWdUUZ/rGdPPMO61vab2wOqOjqB2sxJ4MR1ySHUdzgodrS568kj65Q==
+	t=1796344408;
+	b=pfyPBtM1R5PQZeNydatycehrf3zoFvK8WPC2A8Ducdz9e9e73nadq3xa1M2TPGVsMKQ0
+	 oMvABIIUXJPiNBxNYLHmr+ylUlL7tBLRFvip2wD4EHwi5YIeN6I1O8HA/3CTChXg7zXVL
+	 +ggRvc1cdrLARvHEnGG022CRhP62TagimKuXagCodFg2EI42LG4HVZuvBj6PHMAjVxEqD
+	 QM6BX7bjcOastFywCXOSZSIEMeMtKdfvu+QVmIligjWdIAfcfUKqUjBXtPzcUmzXzAgvl
+	 689JE6pokVH8G6fdGff2Rk7Wc/FrU3XE9sOZUJLah+sP6D5bgEHssrMLufHo/qC6Row==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344388;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344408;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mLiTq+DUhhjyizirOxQw5zhsFDYZ4P33MGb0Xg23/Q8=;
-	b=sPCN2U6Vd9ruuoBWVDg0uemD7Abk3e2zDzsal7QeqS3qfzUIqkHhI5agh+PDYPCikxuY
-	 6yb8skt04UgjUWdcL7BJtWW03kyIVCP4HKkT30GzRn1W9/5HjwoYyOo6RJrooE3Axg+Pd
-	 Y41uVlAZG7cCsaf7V0o8BnxwAxKFgfIZiAdV+Mmk1BZ9GdZwgbIYB5swuY+lZ6jb6TxTO
-	 B0njG2DgG2wRg5w7uNrM2idk+ZpiC8WxkQK1hOCM7+CgP/WnV1XHfIcaC5iRr09GZyJam
-	 0pFyDzWjz2405hXCR6PSvKmHcMUlFn46hzrXbrpsdX0uugonkwoEYZ5kjbtAfdPw19g==
+	bh=+W333njOYVxIwp/knqZG3fN2n9aHZ4pVHjcV5Wm3KHY=;
+	b=HFWOt04+96lcBe4X1yg8uSnbfh9zhUN56tSBycnUuOw+zHO/sMmdbv3g0sW3sdge0VQl
+	 wk9HwaUd3UMeFBwkKbPuxr4i7K1jvyD5MJdQ42cXYBBR5T6dofPxubjD7Rc1xx3MeJyQF
+	 CYLrqPgQWXtkv7GWdxAPFwm+SyX4GdbHGnAVLDN+Gbpqrzc3fzz3LEv2VPZkTX3fqJi41
+	 f26gTpwoNCm58MsYhGTHWz/ESX8GTQ1RqUA11OjCw5ZjvUp+OhMk0J6D+SDLWXzaeFHLi
+	 udZC81a6JtyhNmDS397A8cnxEGEFPRexDbIDSWDhfYvtAntTdFBMJyPWTAq+lQPbT4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=LARmygwP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.0
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013000.outbound.protection.outlook.com [40.107.159.0])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=x5XWlM5L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.55
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012055.outbound.protection.outlook.com [40.107.209.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F321606A336
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F321606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89381606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89381606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=LARmygwP
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=x5XWlM5L
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qMipyhlYJ+HwaxYBsC/nu0ykQymXqCT+iIUYQ0D/XxmQ/Io3YA2Bk6lHrBoKsNkriosff3bjUWckxye3WY89pITpG/WE3PYjIlnIJ7bT9maDLYoMmaQWO2MkbLyrAuVdBiHfI5LMDFj0mUjX0DXcYRqU2BEJKtojDMnx6k1uQ+ytGec+CSeqZD8V7Ms5EYEfSWGXftSd1pf/Ax8GURTcmwjV0bKRBo1GwIddfz6QLUh2PbNtALkrQBEWXiFwNkeq/BGd6dEsHsqOoR5mwonAlPrPAl6gBAA6X/qD1nasJ9XEQgqPjQ4YWCc23aXu3FZOPBFOxDukWOyr0DqDz1KaPw==
+ b=IMdts7QTX1HmhATFVuDdmnLjQGj0Yru+IZmcJYhF2FuIZBqAVuLeLfi/zw5jlW4bb6dXvyIWPEf3uFGSHgzzZ2tnhmuUT5AC6vHIfUANbUnNH2IbwSKfqwMfFki1Lz4cEMt1EPerTykpzZrEZrFIJ20Lzfqw9E7pIYG08NXDUViQhNFn31uSszbGQMWh+6SavzkhGFqTD97QwusMfvhJhM6uEf5UKSSNbTGbjOwYDElF0kK6jp/7nLw3SSRuBER8z8ykD9WUoKEOhd0s+5cyHeWIMDP8zB8ZE2zL1TK23cl8oTX2dUY2VePcFxT4NP4+Wew1GPNgwni+R5NdDDSAIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mLiTq+DUhhjyizirOxQw5zhsFDYZ4P33MGb0Xg23/Q8=;
- b=kNZsj/mZnkhVNbxM1AaUq7ZPHo48erZHmfIXOgD5kXsIXTBtgUythkvXg25N1BVXQIGFiFNMrZbhLzcxI82rdRX5gvMtf1jRSYxw8TNrdtdopOplBphsJGU0i/84iKDsPsKc0LMwwBzNSjZWtKnWPfHXslbwdZ/OIx8ORGhCjLKTo8cIN+sxqF9r2z43UdkB8IwDzHrD0VT4NOg4m1gjY4wJLf5sAbRKa9NaVsbWiDyGNdqhp+nM5KwnNlHz5/Ojs4X86AHWc9VaTDgIW+nHg8lp3rAJlPmGk5wbxyVE3o2BHaUnnD00xoTCpEHzsWCPFl9cEgX0jVzYPdOp7oebng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ bh=+W333njOYVxIwp/knqZG3fN2n9aHZ4pVHjcV5Wm3KHY=;
+ b=y57lUiNZnSWdW088rVDxjyYIE5chY0T/b3gzw7fbhyMN8KltddjTMa0zWdjHS1dlHIt1fUBJkXKTckSk+CpXfTMDhAplfEaKO9XWQ3yWV1LjP+7w5VxGGmpRAzCqMITVyXG7Yug+ntUOKd6+aF7alGNkhchHE6kb32FmiOR0intpsmXeghHrCvg9eus4D3DQe1P3lI3KL0kvTkfNTGvken73njQSFLRJAQbCJEOwvCemnIOW3n0hKAJgT79gQUPbihsryNkiHg3rA0doXO2atzA55PKgjydn8RVA11XRdPtzAj/mxVZjjsBACAjkJXywEeqckSc3W1qXCPEMgAibTA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mLiTq+DUhhjyizirOxQw5zhsFDYZ4P33MGb0Xg23/Q8=;
- b=LARmygwPsWjIPX43oC5egsW8h23KpiOLXPCsuqAxDilBxW4QirY3TqM8uXvTUeba3kVyuMdwAQOOhSgKYViygXghW+bi4hsHNrQhNsH4LniWnfKpRUPU8GKXWaTZs/ChcG5zR7oZefD7aaGLO6GwcpIDHNgQs1n7fbYKdqxdiynadyTWIjBPskMq8TMJdbL4l13B/tCTUpVKQCakQnwh2AjMkIEmUrEX2P1wDj/6v50hp22bks16sXFckqvv4sffiw1gzkJ++Dk4aCa/SxLkN3jjwt3O9v5KH/0X9JqiTtttmQ5gcASvcAPrAvpmOZvSx4dpl3aRi7R1ij1dqQIoPQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:17e::23)
- by DB8P189MB0635.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:122::11) with
+ bh=+W333njOYVxIwp/knqZG3fN2n9aHZ4pVHjcV5Wm3KHY=;
+ b=x5XWlM5LO2Uwd/NyNLJQCQCBGD8dutaUedc7pRrVOLXjAL4cPqKe9YmURUAuf6mlGBt2O93i4wU8c4xwb9OMdNSXrsda2BwthDvK1ZzYthbRkuGn9TFcVz6KBQZxrcRcvK/JdiUFYSxZLglTgvMKdwkd85hR7DEgv57FzLeCd3k=
+Received: from BN8PR04CA0049.namprd04.prod.outlook.com (2603:10b6:408:d4::23)
+ by DM4PR12MB7694.namprd12.prod.outlook.com (2603:10b6:8:102::6) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 00:33:05 +0000
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5]) by AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5%6]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 00:33:05 +0000
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	jmaloy@redhat.com,
-	horms@kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	willemb@google.com,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Andrew Stellman <astellman@stellman-greene.com>
-Subject: [PATCH net v2 2/2] tipc: reject SYN sent from a connection-oriented socket to a datagram server
-Date: Fri,  4 Dec 2026 07:29:55 +0700
-Message-ID: <20261204003240.63452-3-tung.quang.nguyen@est.tech>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 00:33:21 +0000
+Received: from BN7PEPF0000009F.namprd04.prod.outlook.com
+ (2603:10b6:408:d4:cafe::88) by BN8PR04CA0049.outlook.office365.com
+ (2603:10b6:408:d4::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Fri, 4
+ Dec 2026 00:33:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN7PEPF0000009F.mail.protection.outlook.com (10.167.248.151) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 00:33:20 +0000
+Received: from SCSEJOYNER01.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 18:33:19 -0600
+From: Eric Joyner <eric.joyner@amd.com>
+To: <netdev-bot+sinfo@kernel.org>
+CC: Eric Joyner <eric.joyner@amd.com>, <netdev@vger.kernel.org>, Brett Creeley
+	<brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Vadim Fedorenko
+	<vadim.fedorenko@linux.dev>, "Nikhil P. Rao" <nikhil.rao@amd.com>, "Eric
+ Dumazet" <edumazet@kernel.org>
+Subject: Re: [PATCH net-next v7 0/6] ionic: FEC reporting fixes and  .get_fec_stats handler
+Date: Thu, 3 Dec 2026 16:33:06 -0800
+Message-ID: <20261204003309.752649-1-eric.joyner@amd.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204003240.63452-1-tung.quang.nguyen@est.tech>
-References: <20261204003240.63452-1-tung.quang.nguyen@est.tech>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2P153CA0009.APCP153.PROD.OUTLOOK.COM
- (2603:1096:4:140::18) To AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:17e::23)
+In-Reply-To: <179610809356.3305.8085223191172261704@kernel.org>
+References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>  <179610809356.3305.8085223191172261704@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,104 +111,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM7P189MB1137:EE_|DB8P189MB0635:EE_
-X-MS-Office365-Filtering-Correlation-Id: e97b4a34-fb22-42d6-b64b-08df519e29c9
+X-MS-TrafficTypeDiagnostic: BN7PEPF0000009F:EE_|DM4PR12MB7694:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f18ee85-8148-4d1f-ccab-08df519e32c3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|366016|23010399003|376014|1800799024|7416014|11063799006|261009223027099003|3023799007|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|18002099003;
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|36860700016|11063799006|4143699003|6133799003|18002099003|22082099003|56012099006|10067099003|261022105027099003|261021121427099003|261028144727099003|261102123227099003|261026140227099003|261021135927099003;
 X-Microsoft-Antispam-Message-Info:
-	cS+NxU4p/f7+MbVDKWh9vA2abxtzqOfNpwcYZKEmxtwRnbz/2vqnbgj0H7Ai4lBal46klw/qJc6uGaWmKxDHYu0Tp3GqCOI4+BwO14cPJKwxXnifi2AjkDQtb9oloZUofulTglxvTdYZl5F0jZNoPAjRgyU6tLZFVSfTdv50eue/Du0y2tR7jgPT+M9FlixnbHB1RBZoNzA+a0C4zaL2TtGvAYxdkHstTtEVxLlDULbkOd+LRf4M1rQZ3BUQSjnjFukIjoOsweFzoSWZbBIe+GBz1KdVqoXUHk10yLP0PiWUpkPjHKokBz1nUFSub2FPw28KMRyWAULIpAafWob3v88Onx+46Q5y+N3Bxr5MF9FT8k7Q9+k24Z7Mv8Hs0jo5vjp3rIqyLM3ViovDxgmj4ydsYyp1T76XNt24HKiR6PqNQWwHG3DB+DnV05lxKlY3La15SOMz0WHkMeZna2gynUzYcYXEp+jSllnLvecz8/8Y6onC5chskgmmfYgpZVwsuay2H/lqjPFWwbj4upWBspi2AeeQCgJEU+rbkrirojwhX1jWbw/l3QPAIlSjl9IGIte6ZGU515haqV+Wv6jNRmcj4R5J65fWMCOlE3BiJLnxfRgEXgzpVUkesgMccQMp
+	ASs5zWkVsonrpS7GnCNJn0MD40LqYeuHG29BYb53k3HA2icmBc8j39osD0l2/1klrTOFK8zg0RfaKV4iJdAMcfBfwehLUeJavxlXTki4bVCiaIOAeNv7e46nyX8vUroGGg4ReOMl2qlvF8QekW35+3gsGH1vfksaPUl5VBmY2nLMvlMUvl/HkZTa1sCtuiqvEWyONSHSBwYfcrmAbj2xzYTejfdlz8gBtRLywbR42lxzOcjvu4jDXM/SHetPbHRT1bbPqBTm3PkDQgkLAYE1Anx7i6jdr71MbtdypkKr38Ox52Pbvp7PYS/qlQX4/d7+S4wqInIF7n6PUgb2j2BBSHeGfMN4PE0qyE27fcnhIY6bAKoDa084J1vt0mWY+tvsTSnqM22yTdjpSZ9USn6QGKgEZr9RqIzOVQZ+u1Nbahu2P7iIzlW7Rs77vWbbfykvSvOGwbg0+wGsRCb1ar0ejmGfRGCz+GCE1GqnyQbMBrVmaWsso23FWtbFHwK7jtuebprN/w3eCrHTMLM6zHYD7lJQ0XLLzwAelEtClH4aqK6Bnl+RyRgGHLxrSMV9LsKstIiASfGWNWRcdHLVJvWK0+s/KmO6uFq53WH2QZF2+GDls1WoZAQhs8uhBBV3Eict20IumKET+z9AInt6hdCCAfBwB5c98VJrfGdwLPmDzDmCrHgvJ3oBD+OD+Q2l0NWifglP5YfeD3VjdZhrV9T6JA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7P189MB1137.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(366016)(23010399003)(376014)(1800799024)(7416014)(11063799006)(261009223027099003)(3023799007)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?axf3yGt+wmbQ4T5RZP6gn0r2D5LtVVRr/rRqM9mjWAeQ79amMj652kTXvTch?=
- =?us-ascii?Q?qvT5swsNakpaA3hQ8/PBTvaLiI+61txlfYmba3TgFTLnCcRQ29UA9f3hfskE?=
- =?us-ascii?Q?2+698CSF9vQTX6xDdf+mW+BYMYhL8nEcfWFmMzjCfpvBMcuAURPBk4h2WWjd?=
- =?us-ascii?Q?AK8nE4PL4wb0Oyc5qXtdi9EdPVq7/1ZsKRSDl6jBsojkVwFNMkfQac5n2iKO?=
- =?us-ascii?Q?iRZ9OqTZ3ycV7ryp74/dE1p50Pq+RN6Xb5S50Vn8Ap1c+sF0y4/bM2V/e6ib?=
- =?us-ascii?Q?J/LemxGptRACBH7k9r+BKJSXP1cz/3KjhALFkL7bVZr0dqLG69cCIKir6rXa?=
- =?us-ascii?Q?5ssrDkO8uoaztCam5Wdha7g89wTt12lknd41vL0eDOEzLuw9oIN5Np+2MU0e?=
- =?us-ascii?Q?IHW44syshvjVcbGoc8/vBRdiPWpfnu/7VeJS8bKGMByNEVVLB7qA7EZ9BtHT?=
- =?us-ascii?Q?zEvsbmqGbUTCTht0jfFEXdGzaibj6XGkQOr1EUI2xLk7WiTNfSWpJoha6ocu?=
- =?us-ascii?Q?TO9DmcQ9RTdG7j/RQiWbJkuE7JY7GmFfRyWps/xfAjTFbtQKs5Jwmjecg3vD?=
- =?us-ascii?Q?VJJ677hHyIHo/3Wn6icCO16XuZA/O2mcucMUJ/qfAV2UKMHGGpchCVrlLWwK?=
- =?us-ascii?Q?/Kb0+XEnbanq21HuwlBPVQ/Z408MrpWnq+YsSaNI0QCkhOvH/kUK2JFACvgm?=
- =?us-ascii?Q?egimCvnQfrxBjc3D5+RGy3TFLKzdFY2DMoEGEAdGlrRZJ63dMqf9p5Zn34at?=
- =?us-ascii?Q?zX5vTUHNSdzW1IbwgrX3L8X7JJKZuSEUqAvFXtdUjKcUamIxCRFkG3JfBgEh?=
- =?us-ascii?Q?PDMRDoMzC2gkav+wtlrIkf5VDGVleObK0a8zL7PWFIq7mdq7s0kpq1FE05um?=
- =?us-ascii?Q?Rr4FQmfsmRcsO6Y44iLrZM3CkHZLONH18RSVxdzTBk1eAGUWhz1LGS/f6oYu?=
- =?us-ascii?Q?/R7FGhGHfiIH2ytH3PqI1LInfJQPDHsKCyvs53iO4+bK5k2TRBg1uLwXpbok?=
- =?us-ascii?Q?i30NXnj5rBlPmc5SwWJAw3PZKU8sIg1ouX1m2QgQlje9/WqeGw38EaWcuDwk?=
- =?us-ascii?Q?jtcIDEDpgFDy6Xmn5LNNqlxDU3T7rAfUN4k1FI3CMe7o81ocyY5kjGPEafeS?=
- =?us-ascii?Q?fSotn3RvYXlqBXBTr66vSdaN6tshbDJ8B3YIQ+IkvxE2nLcKMN+SyUwg+bai?=
- =?us-ascii?Q?NAVr+3fbNkF1aNAfRuJDnoBIleNaQkChzwqP5+CbaUnksT5WcpCQoblKfQQd?=
- =?us-ascii?Q?lTUihyNfZAgDvaLbki9nDv/ISgPu8o6km9wIpWtkDK9qgdmWrSf4Iw1pI6q4?=
- =?us-ascii?Q?Q3yr2SwFCBS07ryMNO7VQ01dL59gm/yLCjLxoBa/tm/6XRx+X08+90uRnLkG?=
- =?us-ascii?Q?o0EjC78oKBpNDhclRZMh2o25l3y0DFGgbfkNYc09+XZH9ZvXPX3SnLgz49z5?=
- =?us-ascii?Q?v1fYVocuYmiq//OcNbSkhNc6dV62Qf0/mIrVb7XvT5yBum7hivgaBR+OX13H?=
- =?us-ascii?Q?ewDWgmS8hj+yTdSYc4FJ4aGPkQr9f0wUtecJiJLSsyo/Abl8xflJVTE0V6TV?=
- =?us-ascii?Q?9kM6QNbO3sjqtLzXY/g3dgIO9pCFqNTx4t7eQXrzxOexaQgmzcYjwe2ZcI48?=
- =?us-ascii?Q?3UG6TeaGFMFlVjB0PEvCPslHlYLl9ScuSO/6JMxyjyGbX+g3JXNl9bfz0L9o?=
- =?us-ascii?Q?BQgsFFDDLKm7U3BeXLSDya/k7Yd08ilmuZTwR2K87ct6OymyjyuNSVQQ16u9?=
- =?us-ascii?Q?nQINC7QJZrePnkhVDvLlczBHelWzV7nGgjb7rrlknuqx3QNFJP7ldrsYZcXp?=
-X-MS-Exchange-AntiSpam-MessageData-1: /koojTr6AUsXSJvrnO5yfaBMQ7FQ+YQIGHo=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: e97b4a34-fb22-42d6-b64b-08df519e29c9
-X-MS-Exchange-CrossTenant-AuthSource: AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 00:33:05.8223
+	MF8BPcxFBxhhcoxfs/xk+diClHFkym4F43QU0TqxK+n8d1c7Mvcn2ezydXRBYEKOaYz4rXkgjJvO7RvBW2Z24shBOhxs0ECJCecEhYuuEnpf+A+4h1n5giRCRb1FdeHGn+j0hJacabRszU07uD7bpbxXzoYfZ37f46CV1TvV3YVqxWXNoaTcjm5yxe47ij7iApl1i0sHLrprs7Pw7uuCDK69Vlr54OQALZAVzzTrSggWHOt4SsHINjvWg8fwN2shLCM5gDKe256yIXJG/x7Vp7dekJb3se7UQQLu2SjhA0x+oFnkZs7XWKcxOI5+7xVpqpNS3aUOvAPxVDmSk4IJXHC7LyDHBo3nY1QnFUHLtpy14qejU9DTcpam33YA6i/opBwMh/7j9nT06FVHCCpuqhQi8oXGGJcSneA1HGgF4QRB+4qD45Fhr5pPcXK9S0aQ
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 00:33:20.7856
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qvAQx08ji7gy6loeCChJJ3RQViusesA+uXS5Q1cjYZ9yvoaMTjrjdGrc6ni7rX6Q4u5bck2L+HeqclhhksK0segxGsxWxpjqG8y9xs4w76A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P189MB0635
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f18ee85-8148-4d1f-ccab-08df519e32c3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF0000009F.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7694
 
-For connection-oriented messaging, the address types that can be used are
-service addresses or socket addresses on the client side, and service addresses
-or service ranges on the server side.
-
-However, the current implementation allows a server socket that is neither
-SOCK_STREAM nor SOCK_SEQPACKET to receive a SYN or an implicit connection
-message. This violates the TIPC protocol specification.
-
-The issue can be reproduced as follows:
-1. Run a datagram (connectionless) server that binds to a service range.
-2. Run a connection-oriented client that binds to a service address, then sends
-   an implicit connection message to the server using sendto().
-3. Read from the server socket. The server still receives the connection
-   message, which is unexpected behavior.
-
-Fix this by sending a reject message (TIPC_ERR_NO_PORT) when the server socket
-is neither SOCK_STREAM nor SOCK_SEQPACKET.
-
-Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
-Reported-by: Andrew Stellman <astellman@stellman-greene.com>
-Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
----
-v2: correct closed link in Closes tag.
-v1: https://lore.kernel.org/netdev/20261202094607.219027-1-tung.quang.nguyen@est.tech/
-
- net/tipc/socket.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 4ed895b75bf3..e606954fbd2c 100644
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -2379,6 +2379,8 @@ static void tipc_sk_filter_rcv(struct sock *sk, struct sk_buff *skb,
- 		hdr = buf_msg(skb);
- 		limit = rcvbuf_limit(sk, skb);
- 		if ((sk_conn && !tipc_sk_filter_connect(tsk, skb, xmitq)) ||
-+		    (!sk_conn && msg_connected(hdr) &&
-+		    (mtyp == TIPC_NAMED_MSG || mtyp == TIPC_DIRECT_MSG)) ||
- 		    (!sk_conn && msg_connected(hdr)) ||
- 		    (!grp && msg_in_group(hdr)))
- 			err = TIPC_ERR_NO_PORT;
--- 
-2.53.0
-
+On Tue, 01 Dec 2026 06:54:53 +0000, netdev-bot+sinfo@kernel.org wrote:=0D
+> This is an automated message. This series looks like a fix, but its=0D
+> commit messages seem to be missing some information:=0D
+>=0D
+>  - Whether the issue was actually triggered, or is only theoretical=0D
+>    (e.g. found by LLM and not proven at runtime). If it was triggered=0D
+>    please include the symptoms, like the stack trace or kernel messages.=
+=0D
+=0D
+These patches only change what ethtool reports; so there are no=0D
+observed disastrous issues or kernel panics being fixed by this series.=0D
+=0D
+Patch 1 (access the extra_stats counters one at a time): theoretical=0D
+It was raised by the netdev AI review of v5; we have not seen a torn=0D
+counter at runtime.=0D
+=0D
+Patch 2 (report FEC off as a supported link mode): raised by the netdev=0D
+AI review of v3, and confirmed on hardware. Without the series,=0D
+"ethtool <dev>" shows=0D
+=0D
+	Supported FEC modes: RS	 BASER=0D
+=0D
+even though ionic_set_fecparam() accepts FEC off. With the series it=0D
+shows "None RS BASER".=0D
+=0D
+Patch 3 (report the configured FEC mode): triggered. Without the=0D
+series, "ethtool --show-fec <dev>" always shows=0D
+=0D
+	Supported/Configured FEC encodings: Off RS BaseR=0D
+=0D
+with autoneg on, and also after "autoneg off" plus=0D
+"--set-fec encoding rs". With the series it shows "Auto" with autoneg=0D
+on and "RS" in the forced RS case.=0D
+=0D
+Patch 5 (report the operational FEC mode): was found by code inspection=0D
+while writing patch 6, not triggered on the port above. There the=0D
+configured and the operational mode were both RS, so the old and new=0D
+code report the same Active FEC encoding. The bug shows only when=0D
+autoneg decides on an FEC mode that differs from the last configured=0D
+one.=0D
+=0D
+Thanks,=0D
+Eric=0D
