@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385932;
-	b=HuNbZeJf2DeeAi9gE7FKIpHqDkx3ujQHAWauWRmwdOwQoIBU4rxJ4pmTauhzP1CsotLE
-	 qb2Yf2HilK+/RSqCPOZFMqopXP6AxXmqIRmWPk4lmfTV5XmWZc0+H4GEAEJBysJfloH5M
-	 LZTvaNhxUwFXus3XSuhKhZr70YNZWi6ueAx93Jva3jqTlIKA24g0u+2RqEQR89JLnxD8O
-	 5xgBxgDiH5OvRbuM1/KtQ4Y9tb6YpovTZmC3TL/e6PsrzqlWgxObOqQdqQd79zn6fU7Pi
-	 8V0MZE/oc52ugo/QIqJAuqIcpgTdCtDkD2brGY4punAgcpirZ1hUbcUy7N7d/ywz9Vg==
+	t=1796386206;
+	b=jzqTZIRuTYPzzRMQUKz47kLR4toSDOC1tbYZz5wjjSeAU0uKVHk10ckT6MOticNujurX
+	 QJfGkEV3REWrqRodAWW+Za5CJmsF//EzoyxVUiTw3+dcYX5mYa+mte7UgMNaQdk4MDmLh
+	 pH9aEwwK4HUpHRzhYqHENPmK2qQmECfw0/nefKyoG/T21+T0lb7Ln/jxVUY4GIJypazuE
+	 NyHraZcCjpy4KZnBGg9pYnAZACo44z0ZDiryac3cinGJvPevTNmF3KdZY4blPtpJ2Eqjr
+	 QjKje1uDfhL71x3GYocfBsqw/GWxXeUyNMQP7CEtzhmitRB2sESPjXeXgDWh0QE1KZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385932;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=byP4XIPzE5qIrE3Tn+vsOUqoAeYoRyfw9FDlf1ekkRA=;
-	b=NoUuLBYLIMU4xZewfUKn1yxia0dtIKrh0UzYjQ6gwObo0pPIL8PgJeJ11ipXH4qNR/yF
-	 /1I/oO1Jnx9TO6D8V4kQ1mfRV5M7mvDYk8IrsEhMZkO5Htw68LzIw3MupIsgDAUr90nGk
-	 8CLryZD4zG7tXXZGAIzG1BrmPah0srhlfgPzl+fkJS1MquyQD4ZJ06zNI8ZaO7XsYwPst
-	 YBjzZq4fF4F0UEixFvidTrTKnw0v32cCEzCnN9YrF8324B+JU00PLyB5aCWnN77NDou+5
-	 xrc3r72GDGb1A5zBdDjZEi3UiqZM3Y6n1Gn2tuzI0SNQnIOCBasHteJ8dT+1P8M9w5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=dkW9RrroX0+o8rKVOyNGFpUIvksRHo/rzn27+A/pqHo=;
+	b=IF0NyYiXTzw+6D0nP7OGC+ON3Nqe8vEKB9YUrkcQdc76d8evu+VY30I7NUDhBtyjc+Zu
+	 mwjlZIrgRXqWooR+mIl18N4mpj8QS9aA4+UzxBgehl6DzvKeAtVGUJPhSKbTR2wwGq19j
+	 lD4LJYeZsB35VM+dyEU64eHzE+KMgV0W7A69fZipixv2P9QPYCaDtuCsTtQEYmfaiGl/K
+	 vQ8DgnWxhacE5jmsUWJ1hdd64F78ohM0yNJA8TeSx1uRSU+6tzdcY/ldICrNvErIcSKMI
+	 nL0oqwvBup2DKMaHYeQiBMGNYvgdD5b3libpHmAOkEup1EL7eWunoBCFfKwIj/37RSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UQQu/CCa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrEbc9y8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48059606A32F;
-	Fri,  4 Dec 2026 12:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B9606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQQu/CCa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5B51F000CE;
-	Fri,  4 Dec 2026 12:05:29 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrEbc9y8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269E51F000CE;
+	Fri,  4 Dec 2026 12:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385932;
-	bh=byP4XIPzE5qIrE3Tn+vsOUqoAeYoRyfw9FDlf1ekkRA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UQQu/CCanWMZ9ui7s4ChvW++8VSCH5Gc6nIZda768v7pEmIOSc91LlP/RmUVppLak
-	 L6FL1XjU2g18bfHTNNblZKYKUbPgtAIcUeIL1C4FKD5Ck5bbyd6m3sm3QpfJNuy9Z8
-	 c3n4uJ0spHpIakiR0eezQLJU+uJZ4IPKYEzbA77FaQ0NHPbffxitz1sL7VY4xN0DCk
-	 aekn33eHh7zDwyvg+eyeOcm1+jD51i/C1GiEEl+LAtbjJzBlt5tmqCzlj+Xp1AIJc9
-	 isCEhqXl7iGq8xAQE1Utu+FoPbFHnZXsuKKQdDeNM3NowskEIURTGtiM7aJV8hABdX
-	 qwwpp7YkWDHiQ==
-Message-ID: <dde2198b-a6fa-47c6-b927-012312f4a6d8@kernel.org>
-Date: Fri, 4 Dec 2026 13:05:27 +0100
+	s=k20260515; t=1796386206;
+	bh=dkW9RrroX0+o8rKVOyNGFpUIvksRHo/rzn27+A/pqHo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=BrEbc9y8dIusyGMFJPIsB/es5yP8keYDuw83kDLCcVZRwOxa+AevMBSgGUlElPRab
+	 qPGFrCzNbxBMkOIapWVK05w1nxER+YTfHYd+B/VLG+CIGuI5IjSqonkljWKLsirXWu
+	 FYgDbY3E/aty7Ai+UuztF27lUEigbN9ASHibz5c+YgilUSJ3juhHqj5BpHJXZFw0EI
+	 nMdY8jA42KI3nOQo4sxWcukYWcugL7qfCA/KhRUAN47zKE0MER/bSs1znF74XwDX+S
+	 IQ3nwLCjWWj0D9aeRi9vXIip8chbKDeOacX8DswUVhzrphPJMK7k6xFcKK8daikh7S
+	 Ct8Vjj3DGSH9w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CAAB3808236;
+	Fri,  4 Dec 2026 12:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,94 +53,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc7
-Content-Language: fr
-To: netdev@vger.kernel.org
-Cc: Geliang Tang <geliang@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Davide Caratti <dcaratti@redhat.com>, mptcp@lists.linux.dev,
- stable@vger.kernel.org, Yiming Qian <yimingqian591@gmail.com>,
- Chris Mason <mason@kernel.org>, Mat Martineau <martineau@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] net: emac: Unmap emac phy base address and digital block
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179638620490.1070766.7846142602589584951.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 12:10:04 +0000
+References: <20261126154607.4112077-1-fuwh1120@163.com>
+In-Reply-To: <20261126154607.4112077-1-fuwh1120@163.com>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: timur@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
 
-Hello,
+Hello:
 
-On 02/12/2026 22:29, Matthieu Baerts (NGI0) wrote:
-> Here are some unrelated fixes:
-> 
-> - Patch 1: avoid a warning when removing MPTCP endpoints in a specific
->   case. A fix for a fix introduced in v6.18 and backported to v5.15.
-> 
-> - Patches 2-5: do not reset an orphan while it can still send its data,
->   also after a fallback, but limit it with a closed window, and count it
->   as TCP does, so that tcp_max_orphans limits it too. Also return EOF
->   after a DATA_FIN followed by a reset, as TCP does. Fixes for v5.11.
-> 
-> - Patch 6: wake up the senders blocked when the connection is closed
->   without subflows. Fix for another fix introduced in v6.6 and targeting
->   v5.11.
-> 
-> - Patches 7-9: reclaim the forward memory after coalescing skbs, and
->   do not overcharge the memcg at accept(). Fixes for v6.19.
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-TL;DR regarding Clashiko reviews: to me, nothing is blocking, all the
-important points are already fixed on my side, queued for a next batch
-(it is hard to keep series small and have all linked fixes) or small
-improvements for -next.
+On Thu, 26 Nov 2026 23:46:07 +0800 you wrote:
+> Commit 54e19bc74f33 ("net: qcom/emac: do not use devm on internal
+> phy pdev") used ioremap instead of devm_* in emac_sgmii_config().
+> https://lore.kernel.org/all/1474640854-1698-1-git-send-email-timur@codeaurora.org/
+> 
+> The error handling is also added inside emac_sgmii_config() and
+> emac_remove(), but missed in emac_probe(). Add corresponding
+> iounmap() in the error handling path.
+> 
+> [...]
 
-Cheers,
-Matt
+Here is the summary with links:
+  - net: emac: Unmap emac phy base address and digital block
+    https://git.kernel.org/netdev/net-next/c/62ae6527877e
+
+You are awesome, thank you!
 -- 
-Sponsored by the NGI0 Core fund.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
