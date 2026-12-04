@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382316;
-	b=yn/H2CTIEeKmGu9uo3tQ2398IkY3G0cSSoCvbc10GoKnOkfgDkSUXQQplxd9jUW9+oGc
-	 PhrhPlCdcrLA7iK404wvSr/cwRxib1/r+BVmYfxCrPA34G/qGwBU7WVSzZFZJcHS1ib4h
-	 YOpcNbMDlsALSt1+dB0LAXOP6ijcbfHSxxNM1dOX3ZcebtEQpkAaKcevUftQAgaHsHhCf
-	 WIoS0DEjhqMHu60R7KvLUE28xNgAuWMv+etLi1TrbXUJgi8QPP9jqgDuA+g06x+/SpsCu
-	 jrOOuHPYREI3OJPeduioMMVEjufOTWRhJI2ZBTzBYxmRWjpZAon9fjXU+jsZDYR7NWA==
+	t=1796382327;
+	b=A2EbKyHAANIH6I/ykXN6//K7xjmxIkIhAoLXAbKvHmei0lRDuxe+vDc37229pu6a+vk4
+	 Nrrk9JTkybNkqavH6Gri3Ad+Gc7CZXCJAZzzBgRUC0MjI0lSCnS6iW/svtEMZaM/rprNP
+	 9u6s5IL3gX+FY0Xmg96X695ChVuNPg9UYTXM2yIZSHSzR2m+gTm31tL0++D/BIcscJeAO
+	 2CWfaZ7gm1QEWYOz+hkv/LxW967+hTkCPBdJGDd5z7CoLB1lX8Jcp+HksNEl8u5RwLu4j
+	 HyvoujEIYK0jEV+MJJ+huHVrC6fV36fyXFpv3XnTy300C7OQ86w9YW1DJ8qdTxhP02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382316;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
-	b=bhfh4c2GidXn0hL32DngI7uWXLdsvdKBR4pJsWtcIFrVtJCwTq8qqTcu74q6nmtPwapq
-	 xnWNe13hyGlJ4YeC7zDVS8L3jYs7kxK8FmTsxDawUaAoYHTR2tRAtPFCzBnNIUVEOu36+
-	 JBkxCsjC9/F+R7AlOGygMguj0hqEWGBkQGnXEMXuPkAGUPh/As+DAQ3jJ/YkjdMOCv3LU
-	 eaDHbpNhpC2hjNADP6taVjsluNgWLvlWlOygVEk4SKYgQZnahdAQCtT0yXP7F7L3r4UXI
-	 FVhuOagDevm1NL2tyrq3UEcMuZeuQJ8y8jq3SrawFOz+Ys4rP11ZsVCUZz7yT2Bq32A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382327;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nicV/wZ+ovcR1yO2MU7krXrcRIgvu8KiJJfkFLlaGPM=;
+	b=egppJEkjicZPognbuZNHKFTjU4TduU5Ntx2pinQHi8ZRE6TUbvWMkVCH3uY08s35t0rF
+	 8n+3RNhnu+r9qjTCxUoID6grJJnPpFjf/HavE+K1V1xT15yYUXegs61vPjwAFgtsgNLpY
+	 hPyX9Jq+E5X/GaLQRnSSIWNGyTuCGo9Ng18ekG3onq+tEEONWUUENrME6JR/AIPFjhfpI
+	 Fm5nDd8b7wMFcs/jrPWWOwTnCKyY02xeok0tO0jIpNvr6Awa0dVOu6mNR9ZgdFc/1iP9+
+	 95bbY6ZjRM3YMNfD1ktKGiDvGaOQVrLSbR3+WvS5qtm3NN/hQEsUekSMt81WfJEpawg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LPd0zg4t;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA72606A333;
-	Fri,  4 Dec 2026 11:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA38606A32C;
+	Fri,  4 Dec 2026 11:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA38606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjlPKf5F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6551F0092C;
-	Fri,  4 Dec 2026 11:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382315;
-	bh=S8qwLx7mxLMxpnl+QeHH6RxIja/ntT+uIRgZ9opjQx0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FjlPKf5FJcs3+h7wG71DhGvbLJk4LPfoyay68FoMa50w4954hMBXhgEYmGgaAB7ex
-	 lOwAu86cVqHWVtjzla83Gm4Y53GT1fJ+jNXmJox9vbnwQAw2DTGRUMWrzJLADvECvi
-	 2Rc3l+UlgmPeearuWVWpnxs1wwxMaxF9GgVPH753148UbG8me4JY2BcbOyHngVT3QR
-	 7OIWqf1UkkcbjoFe1VJ1h6ZtZFSdKFwyu9H2RDD/iRn+CoPS4/fIrmha2rkM78lWz7
-	 fN+dR91sg1JqBDmnyAWkiPdoprspzuoSM7dmh/jwbo8Ws222K8q7INs1flMSIqun1e
-	 vSxuDzreZ4NFA==
-Message-ID: <d021e6e0-1c96-40f0-8aca-e6096761eb85@kernel.org>
-Date: Fri, 4 Dec 2026 12:05:09 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LPd0zg4t
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZNoO1277249;
+	Fri, 4 Dec 2026 11:05:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=nicV/w
+	Z+ovcR1yO2MU7krXrcRIgvu8KiJJfkFLlaGPM=; b=LPd0zg4tbycYfJF+NEcc8f
+	aG5ew5gbco2waTWiy7vWaxj2U9p4Gk7nJDc6O9ybbTOO4mhjk2eeL3CCG8bJ7vlU
+	3rI5UpslSgRqAtiD0gvjWLohkllCPdfIHRACQPJJaHoCjGOVXEnFAAGE/HH/xA4D
+	Cslcmp4n1V7DaLH+b4gwiC4Xj2dUx8OlNCCI/y9kjWQkOebwS3AzxDDaREQm1f+P
+	IdXRthN6wAPXs2Cf7RmpahftAzztZZScrXcbzn79i61+0DCGZBAJG2GlLxYNNaJ7
+	qt3IDw9vVcOZmCHCqivvRSdpF5LnyZ4gSgiD0oBR5RWBRNFSgivRGzZXJfuqevRQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg13vj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:05:17 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Av4sw609966;
+	Fri, 4 Dec 2026 11:05:17 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsjdns-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:05:17 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4B5GBr26935842
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 11:05:16 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E08955824B;
+	Fri,  4 Dec 2026 11:05:15 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9F8095823D;
+	Fri,  4 Dec 2026 11:05:10 +0000 (GMT)
+Received: from [9.43.122.157] (unknown [9.43.122.157])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 11:05:10 +0000 (GMT)
+Message-ID: <ac73a755-45d0-4ad7-aff4-936aa730511b@linux.ibm.com>
+Date: Fri, 4 Dec 2026 16:35:08 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,148 +85,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: pm: preserve the port when removing ID 0
-Content-Language: fr
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Kalpan Jani
- <kalpan.jani@mpiricsoftware.com>, netdev@vger.kernel.org,
- mptcp@lists.linux.dev
-References: <179633974213.577499.3953204420789445318@skku.edu>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <179633974213.577499.3953204420789445318@skku.edu>
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v5 00/10] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+To: hexlabsecurity@proton.me, Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org,
+        Simon Horman <horms@kernel.org>,
+        Thorsten Winkler <twinkler@linux.ibm.com>
+References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: VFcMd4k82BctyAxuJda287dY6kk7foDg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX7p84u4YQlNLR
+ FNWqixUVhbonOVgS2KXE/hGw4pMENS/XQw5G45Ddtta3fr/0o9Hjsr+3D0CW//Vz6OYhYTjWl/D
+ y9PpsNMoZQbCkTsY4IL95FkyMzul1ig=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX4pwXr4+DxONL
+ jj+MNph+o4x7zzZOUPZU1Yz962koZFyRlAWP8e5BmfQP2bTEtJ3BTiZhGeEF9QdLO+v7h09+U0O
+ Rlp/qXsZF1TjHzzTMJMz8RetJee8EdZx4Dc3R4+hqClVPA2KFnUuKem6PgIQ7MIG6ZCNCUDS+KJ
+ QI9/7khLb5moJ+NIJ6Hzw+SWUJp50orRkbzewvhgBuXzHKwIvqi18FfEdO4pnnMwKLiiK7BUXCw
+ 89lqJ1P8Cv+jw/BMBHEcZFQtoq0OdkTHGdxdF4UzLBnl6rU51/+aJG8fcV69aFAuQtOIinv28tq
+ GqwEcUgNW5pgimXmAbVhNza9cAl2nIJg8yEtJkpp68C5m7300mVOjnR+63DW3RLOdy4sCEwfzdo
+ K4Puo4Cx+pa21HQr0a+B6xIkHRFepov6bauzqaXDhry8HUkFoSOn3sowLmkdUmNl3ILvyzJsk7U
+ TQcxlWC69klK8R1eUFA==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b129e6e cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=FciNwKnL41yIX4DMSEYA:9
+ a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+X-Proofpoint-GUID: au3ZKwYRKGrufnXjsB_u6MoOCAEKGAZD
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040044
 
-Hi Kyuwon,
+Hi Bryam,
 
-Thank you for sharing this patch.
+The v4 patch series was clean on my z/VM runs, as posted. For v5, the 
+plan is a
+full pass on a z/VM guest and on an LPAR, and I would like to hold any 
+respin
+until those numbers and this review are both in.
 
-On 04/12/2026 06:11, Kyuwon Cho wrote:
-> The ID 0 removal path copies the MPTCP socket's local address, then clears
-> its port before looking for a pending ADD_ADDR.  An ID 0 ADD_ADDR that was
-> announced with a port is stored with that port
+Thanks for the two 6/10 changes I asked for: netdev_put() under if (dev),
+and the READ_ONCE()/WRITE_ONCE() pair on sk_max_ack_backlog. Both look
+right to me now.
 
-I think the root cause of your issue is there: an ID 0 ADD_ADDR
-shouldn't be announced with a port: the ID0 is a bit special: it is
-linked to the initial subflow IP address and port. It should then use
-the "default" port (set to 0 then), the one linked to the msk, so the
-initial one.
+On your asks: Alexandra is re-running the two cases she reproduced with
+1/10, and I will take the connect() to a user ID that does not exist - the
+scenario does not exist yet.
 
-> so removal misses the
-> entry.  A later announcement of the same address finds the stale entry and
-> warns:
-> 
->   WARNING: net/mptcp/pm.c:451 at mptcp_pm_announced_alloc
->   RIP: 0010:mptcp_pm_announced_alloc (net/mptcp/pm.c:451)
->   Call Trace:
->    mptcp_pm_create_subflow_or_signal_addr (net/mptcp/pm_kernel.c:377)
->    mptcp_pm_nl_add_addr_doit
->      (net/mptcp/pm_kernel.c:983 net/mptcp/pm_kernel.c:1049)
->    genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-> 
-> Use the port supplied with the removal request.  Portless removals continue
-> to use zero, while port-specific entries can now be found and removed.
-> 
-> Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
-I started working on a fix when this patch was sent upstream. I was
-doing that:
+Let us keep the series to the stage 1 socket locking work, the pre-existing
+and out-of-scope items can be taken up separately once this has landed.
 
-================================= 8< =================================
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index d3014bf57bf3..cd9df9f56d96 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
- 	pernet = pm_nl_get_pernet_from_msk(msk);
- 
- 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
-+	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
- 	rcu_read_lock();
- 	entry = __lookup_addr(pernet, &mpc_addr);
- 	if (entry) {
-@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 
- 		/* Special case for ID0: set the correct ID */
- 		endp_id = local.addr.id;
--		if (endp_id == msk->mpc_endpoint_id)
-+		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
- 			local.addr.id = 0;
- 
- 		/* If the alloc fails, we are on memory pressure, not worth
-@@ -409,7 +410,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
- 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
- 
- 		/* Special case for ID0: set the correct ID */
--		if (local.addr.id == msk->mpc_endpoint_id)
-+		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
- 			local.addr.id = 0;
- 		else /* local_addr_used is not decr for ID 0 */
- 			msk->pm.local_addr_used++;
-@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
- 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
-+		mpc_addr.port = 0; /* entries for ID0 don't have a port */
- 
- 		lock_sock(sk);
- 		spin_lock_bh(&msk->pm.lock);
-================================= 8< =================================
+One question on 1/10, for you and Alexandra. A SYN lost with no device
+report leaves a socket that cannot connect again, and af_iucv(7) tells 
+applications
+to retry after -EAGAIN. Should a connect() that times out clear syn_sent?
 
-Could that help for your case? (Note: not tested, it might break
-selftests / packetdrill tests: you might want to validate the whole
-test suite with: https://github.com/multipath-tcp/mptcp-upstream-virtme-docker)
-
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
-
+Thanks,
+Hidayath
