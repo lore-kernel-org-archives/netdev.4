@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343874;
-	b=LDAqPsORlw/52+jtqm8p+l8yxDRAAsN4VH+cfWF3LRPTl+lBXO3TiYkYRwosF+Yh6yD5
-	 4fkJJ0DcDkwYh1eRcknPb1bsA7KF18wCuVC+8zJPbiuPEYdv/s6jDcG/ZZ1GmImrnfwzS
-	 3L+Eoa3/Popq4LeXQJawZ2mEOug3GUTM4Cu6SpMmQRqyPPiIqBB+J1EgKQVcQYmDJOb+V
-	 Btir14OwZigXRvDAq8gD6hEMyc13Q456V4mSPXq9VLZl+xzseXlqVs//NSOyOeo4ug/e/
-	 F5UVEoxNofMmQdh4hlJfa7GjhC7Y6BzWMEGScCnnL2Wy8tw7sJUA6yP0oMeWrW0VIyg==
+	t=1796343876;
+	b=0hHiMWmiybFYiulpjwPibb9t60kk2Jk8MpPDpOtpzPjjEG3zxC7y5q66ZLypQR1xst72
+	 CFU7dkOJGNTbbTpe3w66fx7fMuGOCIWfGBhijnx1Twi6H25/i2OU4vbhD/S/4GooB1Hst
+	 /N4iKKyBhOnh5CAz5MewGynBsn4YAlXAjllbpqHPcB85zMZKijeXShacabfnDxRvki6/W
+	 Ph0CIUhx5Vj2UpULExhcJcaev/AAJGx+b/wd5kMFaYJF5F0IPI23exEi4Osi94S2wcIOW
+	 DrXL1qhBQghXG/OSRRKddMK/QYHFiwHObr1eF6/KROSWr5zs4KtDTiMAmcyQ4ayjbWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343876;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WxfSZYFD+a+e4i7WtO1t5jHh4TOqXsCM0mNVt9wNpOs=;
-	b=f1aDxcbolX5toFC7w973RlgqRK/w9oVsdgGf5ox7XHlhwcWZK3nfYBjZjIf+Hy+Ru0pJ
-	 PX3tDSn5orLM3+qWVQwNfqxamFdYLA/EoR/jTblHrKkdRJtFKdvC59oRm9WUxA1CfOpiE
-	 KgcR2adn0WpuoM8pDjTVKehcfNf6+srvK0GrLfXeciFCR4kwvg4giv3sJEF6VycmaNx+D
-	 GDw0daRTmHrowVYnhRZg1NB1gyvnXuaHdLFtNeG39H5zZGYoTED8sshmOUUrHc6xvTCfe
-	 L+v8KznKNa9lAEPwiQs4gcDheyEo+32vfym1JDuJC16e5B82SumRGmfnq69KipH6G7w==
+	bh=/cT6wg2yqMWvkBHqwJr19+lDtUE3Uvl/NeUWAxjIA84=;
+	b=0qX8FlvnQmU7OaA0fZ4UqKI5/iSeRiQbqIo7xlR549bK+huvOnW5zKLltSPSe4zGP50Y
+	 NlH+8OytIglw5sEWGztrpnP7bGqh4svpKQpzP3XKDEbK2ZZbe+erTSuav/Z6nIKdScBDh
+	 dV28qXjXBTf+MYt0KljpAD8h8D6YnLgrGixNIRSdRSIEUdM/bz+V3l1MzzCWwi8GNZwgC
+	 Bf1aVRwiykxxvF9cBER2ScunhyAEsSlUyJDAaq2vYZNKxjimlkK8tlUpS5iCTyT7HM2pJ
+	 oNym3geLRvIyCMzBpigqwy/jc9wPiU3cHqBRiTl/NyqH4dUI2DKa5i50GgvK4rTrP7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sr//38Ot";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oc4v1Gwa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6665606A336
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67820606A334
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 00:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sr//38Ot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2CAE1F000C2;
-	Fri,  4 Dec 2026 00:24:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oc4v1Gwa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DDFC1F000CE;
+	Fri,  4 Dec 2026 00:24:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343874;
-	bh=WxfSZYFD+a+e4i7WtO1t5jHh4TOqXsCM0mNVt9wNpOs=;
+	s=k20260515; t=1796343876;
+	bh=/cT6wg2yqMWvkBHqwJr19+lDtUE3Uvl/NeUWAxjIA84=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Sr//38OtlNm0qjIM0KouN6iL3NKH3mxLwcsTaPFf6JN8+EK8BfmgXYEpIV1gdr7NG
-	 WKZifdEbKYZQjWVi7ECO/kSRWqt8iLDF82EvhQZIVKd3aZ4leFYFemiDHoPMGHm47S
-	 lmVqc5ot4MrxOsscu9McS1D/trov1abPslcw16JI2/PQlZbo6f08nzPOpc0IEEp0yt
-	 v99hS26rDED0sMd7MASEa19opwic8WUG68VNVgYc7WAyp+0Diaz4aOKOnR2bw/kwtO
-	 5SsoRylfZY2rYbSU22zJ12mt99YW47SYQYh42uLCArh4aA2t+1iYl+sFo/tUAb5ouh
-	 bS2ml+ZtSls+w==
-Subject: Re: [PATCH net-next 2/4] ice: describe generic DPLL pins from
- firmware pin classification
+	b=oc4v1GwaDXgyM7FWrq0q/2qUoX7q5g1GEpEFI2fpw23ARCE1eyCK2ggcUxVOaFOXW
+	 BYakKuRVpL7qMybcXFeC6R8toP4m8raNQEZFPs0b4VmSRsRsYXSAqR/S53Z8RTCwTC
+	 WV0BMBniPzPwX5KcTyw7UiEU1QhwaFmZ6EfAM7Ad++eWQ3S/sOckFNYwBdgbyagBbA
+	 cEMhVoDrPgEe0Qz1smUvDMBZoXhmcxz/foXHyxWTBnECMxeKKeWAWpOga9znNt2WHU
+	 gjWSDUqSMWp43gtauSpBhmXZ2xoockV0uOlltrzVo8wJeUa46JseaLZZVB0qO9PTKR
+	 ANgrOrDT/KPJg==
+Subject:
+ Re: [PATCH net-next 3/4] ice: translate FW to SW for max num TCs encoding
 From: netdev-bot+sashiko@kernel.org
 To: anthony.l.nguyen@intel.com
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  arkadiusz.kubalewski@intel.com, poros@redhat.com, david.m.ertman@intel.com,
  przemyslaw.kitszel@intel.com, aleksandr.loktionov@intel.com, joe@dama.to,
  patryk.holda@intel.com
-Date: Fri, 04 Dec 2026 00:24:33 +0000
-Message-ID: <179634387333.3146.378020491996477944@kernel.org>
-In-Reply-To: <20261203002248.348492-3-anthony.l.nguyen@intel.com>
-References: <20261203002248.348492-3-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Medium
+Date: Fri, 04 Dec 2026 00:24:34 +0000
+Message-ID: <179634387483.3146.15472779215026410165@kernel.org>
+In-Reply-To: <20261203002248.348492-4-anthony.l.nguyen@intel.com>
+References: <20261203002248.348492-4-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,167 +67,100 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch deletes the `pin_num > ARRAY_SIZE(labels)` (16)
-  bound from ice_dpll_init_info_pins_generic()…
-- [Medium] In the generic path, two independent sources now decide
-  whether an input is a recovered-clock parent.
+- [Low] The commit message says the translated max-TC value "is used for
+  reporting only" and that "no configuration issues are seen due to…
+- [Low] The patch fixes a user-visible defect that dates back to 2019,
+  but it has no Fixes: tag.
 
 --
 
-ice: describe generic DPLL pins from firmware pin classification
+ice: translate FW to SW for max num TCs encoding
 
-This commit changes how generic DPLL pins are described. Their names,
-types and supported frequencies now come from the classification
-returned by firmware in Get CGU Input Config, instead of the shared
-numeric labels "0" to "15". Inputs become GNSS-<n>, RCLK-<n>, EXT-<n> or
-IN-<n>, outputs become OUT-<n>, and the 16 pin limit in the generic path
-is removed.
+The firmware encodes 8 max TCs as 0x0 in its 3-bit field. This commit
+translates that value in ice_parse_ieee_etscfg_tlv(), so 8 is stored
+instead of 0. It also adds the ICE_DCB_MAXTC and ICE_DCB_MAXTC_ENCODE
+defines to ice_dcb.h.
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-> index 1c853fd4a6bda..889d0e40b8bf4 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
+> The driver currently does not translate this value and reports 0 max TCs
+> instead of 8. Add a translation when interfacing with the FW to use 0x0
+> as the value for 8 max TCs. This value is used for reporting only;
+> configuration uses the hardware capabilities so no configuration issues
+> are seen due to this.
 
-[ ... ]
+[Severity: Low]
+Is "used for reporting only" accurate here? etscfg.maxtcs is a field of
+struct ice_dcbx_cfg, and some configuration decisions memcmp() the whole
+struct:
 
-> +static int
-> +ice_dpll_init_info_pin_generic_input(struct ice_pf *pf, struct ice_dpll_pin *pin)
-> +{
-> +	u8 type, caps, num;
-> +	const char *kind;
-> +	int ret;
-> +
-> +	ret = ice_aq_get_input_pin_cfg(&pf->hw, pin->idx, NULL, &type, &caps,
-> +				       NULL, NULL, NULL);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (type & ICE_AQC_GET_CGU_IN_CFG_TYPE_GPS) {
-> +		pin->prop.type = DPLL_PIN_TYPE_GNSS;
-> +		kind = "GNSS";
-> +	} else if (type & ICE_AQC_GET_CGU_IN_CFG_TYPE_PHY) {
-> +		pin->prop.type = DPLL_PIN_TYPE_MUX;
-> +		kind = "RCLK";
-> +	} else if (type & ICE_AQC_GET_CGU_IN_CFG_TYPE_EXTERNAL) {
-> +		pin->prop.type = DPLL_PIN_TYPE_EXT;
-> +		kind = "EXT";
-> +		if (caps & ICE_AQC_GET_CGU_IN_CFG_FLG1_ANYFREQ)
-> +			caps |= ICE_AQC_GET_CGU_IN_CFG_FLG1_1PPS_SUPP |
-> +				ICE_AQC_GET_CGU_IN_CFG_FLG1_10MHZ_SUPP;
-> +	} else {
-> +		pin->prop.type = pin->freq == ICE_DPLL_PIN_GEN_RCLK_FREQ ?
-> +				 DPLL_PIN_TYPE_MUX : DPLL_PIN_TYPE_EXT;
-> +		kind = "IN";
-> +	}
-
-[Severity: Medium]
-
-In the generic path, can this classification disagree with the recovered
-clock parent indexes that the driver works out separately?
-
-ice_get_cgu_rclk_pin_info() in ice_ptp_hw.c still hardcodes the RCLK
-parent inputs based on the device ID. On E810C, for example:
-
-    *base_idx = E810T_CGU_INPUT_C827(phy_idx, ICE_RCLKA_PIN);
-
-Those become pf->dplls.rclk.parent_idx[i] = base_rclk_idx + i.
-
-Later, ice_dpll_init_pin_common() registers the RCLK pin on top of
-inputs[parent_idx[i]]:
-
-    ret = dpll_pin_on_pin_register(parent->pin, pin->pin, ops, pin);
-
-dpll_pin_on_pin_register() requires the parent to be a MUX:
-
-    if (WARN_ON(parent->prop.type != DPLL_PIN_TYPE_MUX))
-        return -EINVAL;
-
-With this change, the ICE_DPLL_PIN_GEN_RCLK_FREQ rule only applies when
-firmware sets no kind bit. Suppose firmware reports GPS or EXTERNAL for an
-input at one of the hardcoded RCLK indexes. That input then becomes GNSS
-or EXT even if it runs at the RCLK frequency, and before this patch it
-would have been MUX.
-
-Would that trigger the WARN_ON and fail ice_dpll_init_rclk_pin()? That
-failure would unwind ice_dpll_init_pins() and leave the PF without DPLL
-support.
-
-Should the firmware type be checked against rclk.parent_idx[], or should
-the known parent indexes always be MUX?
-
-> +	snprintf(pin->label, sizeof(pin->label), "%s-%u", kind, pin->idx);
-> +	pin->prop.board_label = pin->label;
-
-[ ... ]
-
-> @@ -4756,12 +4803,9 @@ static int ice_dpll_init_info_pins_generic(struct ice_pf *pf, bool input)
->  		phase_adj_max = pf->dplls.output_phase_adj_max;
->  		pin_type = ICE_DPLL_PIN_TYPE_OUTPUT;
->  	}
-> -	if (pin_num > ARRAY_SIZE(labels))
-> -		return ret;
->  
->  	for (i = 0; i < pin_num; i++) {
-
-[Severity: Medium]
-
-The commit message says the 16 pin limit "existed only because of the
-static label table". Is that accurate?
-
-ice_dpll_pps_update_phase_offsets() uses a fixed size stack array but
-loops over the input count reported by firmware:
-
-    struct ice_cgu_input_measure meas[ICE_DPLL_INPUT_REF_NUM];
+ice_dcb_lib.c:ice_pf_dcb_cfg() {
     ...
-    ret = ice_aq_get_cgu_input_pin_measure(&pf->hw, DPLL_TYPE_PPS, meas,
-                                           ARRAY_SIZE(meas));
+	if (!memcmp(new_cfg, curr_cfg, sizeof(*new_cfg))) {
+		dev_dbg(dev, "No change in DCB config required\n");
+		return ret;
+	}
     ...
-    for (i = 0; i < pf->dplls.num_inputs; i++) {
-        ...
-            tmp = meas[i].phase_offset[j];
-        ...
-            *phase_offset_pins_updated |= (1 << i);
+}
 
-ICE_DPLL_INPUT_REF_NUM is 10. pf->dplls.num_inputs is taken directly from
-abilities.num_inputs, which is a u8. Without the cap, the generic path
-now accepts up to 255 inputs.
+ice_dcb_lib.c:ice_dcb_process_lldp_set_mib_change() {
+    ...
+	if (!memcmp(&tmp_dcbx_cfg, &pi->qos_cfg.local_dcbx_cfg,
+		    sizeof(tmp_dcbx_cfg))) {
+    ...
+}
 
-If the PPS phase offset monitor is enabled, can ice_dpll_periodic_work()
-read past the end of meas[] here? The stack contents would land in
-p->phase_offset, and ice_dpll_phase_offset_get() reports that value to
-userspace.
+The VF LAG DCB compatibility check in ice_lag.c does the same:
 
-The overread was already possible with 11 to 16 inputs before this
-patch, but removing the cap makes it much larger.
+		if (memcmp(dcb_cfg, peer_dcb_cfg,
+			   sizeof(struct ice_dcbx_cfg))) {
 
-For i >= 31, 1 << i is also a signed int shift with undefined behaviour.
-Separately, a u32 mask can't represent inputs at index 32 and above.
-ice_dpll_pins_notify_mask() does:
+Configs built in software take maxtcs from the hardware caps, in both
+ice_dcb_sw_dflt_cfg() and ice_dcbnl_setets():
 
-    if (phase_offset_ntf_mask & BIT(i))
+	dcbcfg->etscfg.maxtcs = hw->func_caps.common_cap.maxtc;
 
-so those pins would never get notified.
+Before this patch, a config parsed from firmware held 0 here. Now it
+holds 8. The kzalloc'ed err_cfg in the ice_dcb_rebuild() error path still
+holds 0.
 
-Should the generic path keep an upper bound tied to
-ICE_DPLL_INPUT_REF_NUM, or should these users be bounded on their own?
+So comparing a firmware-parsed config with a software-built or zeroed
+config can now give a different result. For example, ice_pf_dcb_cfg() may
+now skip a commit (VSI disable/reconfigure, ice_set_dcb_cfg()) that it
+used to perform. Also, err_cfg no longer matches a parsed config.
 
->  		pins[i].idx = i;
-> -		pins[i].prop.board_label = labels[i];
->  		ice_dpll_phase_range_set(&pins[i].prop.phase_range,
->  					 phase_adj_max);
+The new behavior looks benign. ice_add_ieee_ets_tlv() still masks maxtcs
+with ICE_IEEE_ETS_MAXTC_M, so 8 is still written back to firmware as 0.
 
-[ ... ]
+Could the commit message say that this also changes these memcmp()-based
+no-change decisions, instead of saying the value is used for reporting
+only?
+
+[Severity: Low]
+Should this have a Fixes: tag? ice_dcbnl_getets() passes the parsed
+value straight to userspace:
+
+ice_dcb_nl.c:ice_dcbnl_getets() {
+    ...
+	ets->ets_cap = dcbxcfg->etscfg.maxtcs;
+    ...
+}
+
+When the firmware encodes 8 TCs, IEEE dcbnl tools such as dcb ets show
+or lldptool report an ETS capability of 0.
+
+The untranslated parse in ice_parse_ieee_etscfg_tlv() comes from:
+
+Fixes: 0ebd3ff13cca ("ice: Add code for DCB initialization part 2/4")
+
+The value has been reported through dcbnl since commit b94b013eb626
+("ice: Implement DCBNL support").
+
+Without a Fixes: tag, stable kernels will not pick up this fix.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203002248.348492-1-anthony.l.nguyen%40intel.com
