@@ -1,74 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350377;
-	b=0QqSj1+Vi+NXjuuJsk7fDtT+VFyu9tjvOExP8yyS9wQyyT+43F3p5Dimai7OWYoO06Rx
-	 XPREEoShaxYlsC9cRBdIK9vq0H+o/Ooimhj/Ukfp5rPKbcH2X6oJrTZLkpKaLhpm4vVdi
-	 GWgqx2QJhZXvkztKwiasvtSbghgJhc9qOTVnE0JlJICdO+qY500KnnEHigGGU5oOApFCt
-	 N4+ZP5kFdMNQTWRITULROGD0XogFp7hNvIe9WY0cIchyIOW4SRT2UsrgReng6ymjrMZaN
-	 NqDTSchMZS/YxqNZCxlE5JS65AD//oc1R/sBX7zI0zeltR3GCB9XPkFN9LME51O3Slg==
+	t=1796350476;
+	b=a7f1iIP7+gjqLDJprKNgRkByvbF2u1gm7sJGYmnMbZa2rS53/LYHhOHeKaPJGRGCPZgt
+	 gON8uCFxwdsvJVekpVue1ub+mL5PWk4YHH9RzJ2b9edXDZ7POEKgR+JF5YhBoEvDfWGLO
+	 uwCdhAOtFig2kNFBFYSYcgicM1tnN/FOrfTlNiabvrm3NffzQtdy8EbE7Rp+/2hQCWVmL
+	 PVCQxbXtUi3zfiAbRRTpCHw+lMX2rpGPDPXNpCHrLM+rywAdbi7KPbEbjdc2DSKXG8vXu
+	 KfbH3KltOExelysaTNBodwj4t28VrjDAG2AgW0YDve+oUZ8ukohsl1dpilVDmMOQ+CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350377;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=cRygUaFk4bvPCnh/vmQ4xWXeEb+rnl6Na8FtyBpaTBw=;
-	b=KJcSV+hMOn3UKgQdHItuuADSHLnjOphAABmdubG1tDbh4JQtidSQ90nSZfL2BXVC/nZi
-	 3ie7K9NfWzTNPFMtfSzTVBiv8gMeJH2OKN4FXNAT9//qsquVgc9rYFOOoswckKoOuY2WR
-	 NIomKIqq/XQJHq7RlIJ9QrfWg3eZID54MY+ImwTbFwh18pk0uWOuhqcw4RO4VyBd2Y7QX
-	 AZbM5Ngn5Yft7aC2S+BNH9T5q5aAnhullmch1ukrrc5cVVBVnuQ4x7qtuYvlSHyNoIRzp
-	 GfUQTQ1NFOgB9i6pHgKzKUDkUHC7B8ts0lKLhzUlkI3efKxqigd6OCK5bHEOXA4LKRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
+	b=OeRkj7jBKDjAZpwfI5RbtvhOph2g8+ANlWBpZGkTGA92z8PrTPtvktpJhjW5e3YHLMzz
+	 iKrmRjE2QsAgjgAxl2y+KBU1klS5q63Rb2MHwvsPneI575PZZ4tAOLgBPsuoPIrGlgY61
+	 5jAzjWVF784ygmFNzwNOF3H91CqIj5vempa8oO9RtHYwn21vdWahv2bzTKM+62NaWYiNb
+	 9V7P7v7UeDqf+6lHLVyCbu2eVLnucXMGxDxmB7K2aq9xeGB8tLQaF04naXkWsOAOUk9wB
+	 bxOfMh4WfPZhLfig9R7hGTEYzg7DyX1WepK6mhgCvuKtPDuOe6SM6i4znxFzl5NeyYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=XbnZaNfW;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74390606A336;
-	Fri,  4 Dec 2026 02:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74390606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4050606A685
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4050606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=XbnZaNfW
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B42BJND02474063, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796350279;
-	bh=cRygUaFk4bvPCnh/vmQ4xWXeEb+rnl6Na8FtyBpaTBw=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=XbnZaNfW9URhf+I+zN6tZe4VnzxuTgm7DBYg4gZ7VNy456cQI81vSO7YgoGYP6Ucx
-	 MrmsLobbSESOZHNWPRGDGWP1/oIqu8dWX29ybtwiwqpoM7dVH1VsnpTl7M1wZ93rpm
-	 mAEIuXg45+sU1pB54UiTo6cQbMo66aTdJk0sdyn9gplGiYhCCMtMRVRHtpW7Nd+0te
-	 II+pqbVTBUOkcnf7hZU3M8EVoEwFMTtfKxksL47+/gUXgZc1eiATukacPwEW3NVTa6
-	 ihL7ks3lFkxJaXfMD63nt3Ku6EdRUDpI+SUN7WfW1z9AbY46TYp/462C1AuJDOYAmN
-	 mCXB+jVYNoaQg==
-Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B42BJND02474063
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 10:11:19 +0800
-Received: from RS-EX-MBS2.realsil.com.cn (172.29.17.102) by
- RS-EX-MBS1.realsil.com.cn (172.29.17.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 10:11:18 +0800
-Received: from 172.29.37.154 (172.29.37.152) by RS-EX-MBS2.realsil.com.cn
- (172.29.17.102) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 4 Dec 2026 10:11:18 +0800
-From: javen <javen_xu@realsil.com.cn>
-To: <andrew@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
-	<davem@davemloft.net>, <edumazet@google.com>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <nb@tipi-net.de>, <maxime.chevallier@bootlin.com>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<daniel@makrotopia.org>, <vladimir.oltean@nxp.com>, Javen Xu
-	<javen_xu@realsil.com.cn>
-Subject: [PATCH net-next v6 3/4] net: phy: realtek: add PTP clock support for RTL8127a
-Date: Fri, 4 Dec 2026 10:11:15 +0800
-Message-ID: <20261204021116.66-4-javen_xu@realsil.com.cn>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261204021116.66-1-javen_xu@realsil.com.cn>
-References: <20261204021116.66-1-javen_xu@realsil.com.cn>
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cddc597d062so269067a12.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:14:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796350475; x=1796955275; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
+        b=KWgonbKC/z0vfN9muFBi6ndIa2Rzjr02gcc4HkW5VVovHnMBe/7S25nEjK08HPThre
+         NdlCv7gzA+3m/RpPKhWc+d5az13mTz0S01A2m4Ix3x1t/0Ai+HiTYeFmKelSwRRHU5AK
+         HAMYWpdIv/hV1dKItboeC8bnWHJwhfXB9zKdmH+qit9Mky0j+ZAMQRRMBrXqdyoNgboM
+         Kwc/0yI18B4CxTL9EQU8ywOXxFZsQxy7d9U/2LW1jDUIOFx5D2T72ztmQ2rlmQ4K7bAX
+         ASoOXBvHTaZJ7epR/xReU+2/28Z/bvB/Dyd69poIQ7rbbzYnkZ5OGiu56e8fspvPxJb2
+         imXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796350475; x=1796955275;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
+        b=XK2ECRNHAHM6QB2BrQ15TG/RpEyujlWPB1vr8o1BnynzHe92zSWLUdpNZTW0ZVP7O4
+         3T/8dJx+y2a0AJj83O5qmHdhzF+p90Zd19C0ColBDLt/S4OsURd1tIkeDL7/8K9rY/pF
+         x8k/Mt9BlQ783tgq2MkgPRhsj+QmRoluH5o7EG1+s8G+tsVvY8igBIyMHwWjIpq54dbR
+         LopqfbFRka0ZxGJwbq4xaGUH3XJpi2q75U4zsRMvw2EAUGCCTy3pmCaoOqzI5gRXkcUs
+         pqtwagIgLwRSvK7jD0yXor4jj9de4b8YzqwbMyuPFRnBkwNAuAuXucX2oQcDQY1RZIBz
+         wToA==
+X-Gm-Message-State: APuU4Z8GIIszHy+TXPjFCp7tKxYOpOL77J08nZvHZjlgOP4a2klwj0JA
+	2Ki08hHFamoAOMODk6PT5bwq29mX8dhQXehE71aFMGYjdQhKqWsQqRWItz7xsC+aStA=
+X-Gm-Gg: AZFdTZfb5cisFqVY/OzZbCULq//w4pM+JrwbiOWZHXHntPBcRjW0dStIW0HFttHbPO/
+	SMbkxViSDzbVydmJI8cQUgz2rYgZgPleQaxcWntAfG61nXuwmEfZN5lJYe5Kwo7kXLI+tn5tRsj
+	w309m4B1oqjwmpb42x2vhj1eLLo5tNsuqvDEmh9v5DZldme8giIDBQTxhsTnWS3fZektYR10KIS
+	AMoBHTZsZ0YasJVFJDmmLc8Gw2xVn8Dj4jy8d0U/RETonwuJOUlqNZzwF3AgxD2MCQzrkEuf5ij
+	sgUHnC76jIGvL8mPF9svVIeP0NRaPvxbJDr6ypePoWOIqbo9YC8Ow2aiWZsZ5/YbcsDWCURfI7J
+	3mNOsyefNFekTPJiKg0ve/WpbujYSFroNNlTldgbrZETg6glXusa2O/gjrCfw/qaCBvJFpl67uM
+	m1vlIV7pu+egmL1cf1M+B3k62HjMtZRkiMV2ANBnin/8PN/ByigieupOnvOY2G27YhAUm3Cggdu
+	i6nuQv9yAHGPGjYsUVlcVKaEu4VzxjTUFe+ZEEEozRpGnUbh3/gx5GK7fFC4LHiZyOtylvQb5xx
+	Nf+tIR4Jyrs7IJzn9IBe4DG1kOcuI2O4vfyk1PL0Hjg=
+X-Received: by 2002:a05:6a21:3a46:b0:3f9:ceaa:90e with SMTP id adf61e73a8af0-41561744046mr669366637.23.1796350475143;
+        Thu, 03 Dec 2026 18:14:35 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:5f::])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm373150a12.23.2026.12.03.18.14.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:14:34 -0800 (PST)
+Date: Thu, 3 Dec 2026 18:14:33 -0800
+From: Joe Damato <joe@dama.to>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, prashant@broadcom.com,
+	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
+	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v7 1/4] bnxt_en: return the RING_FREE status to
+ callers
+Message-ID: <axIiCaiuGvJWLY/Q@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
+	netdev@vger.kernel.org, michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, prashant@broadcom.com,
+	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
+	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
+References: <20261202185628.847699-2-joe@dama.to>
+ <179632543122.3146.2991834310660738786@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,538 +110,140 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+In-Reply-To: <179632543122.3146.2991834310660738786@kernel.org>
 
-From: Javen Xu <javen_xu@realsil.com.cn>
+On Thu, Dec 03, 2026 at 07:17:11PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
+> 
+> Low priority / nit picks for your consideration:
+> 
+> - [Low] The commit message says that from hwrm_ring_free_send_msg() and
+>   the TX/RX/AGG ring-free helpers…
+> 
+> Pre-existing issues:
+> - [Low] bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+>   bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id (and for RX also…
+> 
+> --
+> 
+> bnxt_en: return the RING_FREE status to callers
+> 
+> This commit changes hwrm_ring_free_send_msg() to return the errno from
+> hwrm_req_init() or hwrm_req_send() instead of always returning -EIO. It
+> also makes bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
+> bnxt_hwrm_rx_agg_ring_free() return that value. No caller acts on it yet.
+> 
+> > Return the errno instead. -EBUSY means the request was sent but no
+> > response arrived: the wait timed out or was abandoned.
+> 
+> [Severity: Low]
+> Is this always true? __hwrm_send() starts with rc set to -EBUSY. It
+> returns that value from the BNXT_NO_FW_ACCESS() early exit, before
+> anything is written to BAR0:
+> 
+> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
+>     ...
+> 	int rc = -EBUSY;
+>     ...
+> 	if (BNXT_NO_FW_ACCESS(bp) &&
+> 	    (req_type != HWRM_FUNC_RESET && req_type != HWRM_VER_GET)) {
+> 		...
+> 		goto exit;
+> 	}
+>     ...
+> }
+> 
+> hwrm_ring_free_send_msg() runs its own BNXT_NO_FW_ACCESS() check first.
+> The two checks are not atomic, though. BNXT_STATE_FW_FATAL_COND could be
+> set, or pci_channel_offline() could become true, between them. In that
+> case the helper returns -EBUSY for a RING_FREE that was never sent.
+> 
+> The opposite case also exists. After the doorbell has been rung, a device
+> that is no longer enabled makes __hwrm_send() return -ENODEV, not -EBUSY:
+> 
+> 	writel(1, bp->bar0 + doorbell_offset);
+>     ...
+> 	if (!pci_is_enabled(bp->pdev)) {
+> 		rc = -ENODEV;
+> 		goto exit;
+> 	}
+> 
+> The kernel-doc for hwrm_req_send() also gives EBUSY a wider meaning:
+> 
+>  *	EBUSY: The firmware is in a fatal state or the request timed out
+> 
+> Neither case seems to cause a functional problem in the series. A
+> RING_FREE that was never sent leaves the ring owned by firmware, so later
+> treating -EBUSY as stuck is still correct. -ENODEV only happens after
+> pci_disable_device() has already cleared bus mastering.
+> 
+> Could the commit message be reworded so it matches what -EBUSY can
+> actually mean here?
 
-The internal PHY of RTL8127A (RTL8261C, PHY ID 0x001cc890) contains a
-PTP block with a free running clock that can be read, set, stepped and
-frequency adjusted through vendor MMD registers.
+Yea, if I need to respin I can reword the commit message. Not sure it is worth
+a v8 for this though.
 
-Register a PTP hardware clock for it. All register accesses go through
-the normal blocking MDIO path, multi register sequences are serialized
-by a driver mutex. The frequency adjustment is cleared at probe, setting
-the time is left to userspace.
+> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > index 85ce4b2e297ec..c3777e85a6d98 100644
+> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > @@ -7674,55 +7674,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
+> 
+> [ ... ]
+> 
+> > -static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> > -				   struct bnxt_tx_ring_info *txr,
+> > -				   bool close_path)
+> > +static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+> > +				  struct bnxt_tx_ring_info *txr,
+> > +				  bool close_path)
+> >  {
+> >  	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
+> >  	u32 cmpl_ring_id;
+> > +	int rc;
+> >  
+> >  	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+> > -		return;
+> > +		return 0;
+> >  
+> >  	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
+> >  		       INVALID_HW_RING_ID;
+> > -	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> > -				cmpl_ring_id);
+> > +	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+> > +				     cmpl_ring_id);
+> >  	ring->fw_ring_id = INVALID_HW_RING_ID;
+> > +	return rc;
+> >  }
+> 
+> [Severity: Low]
+> This isn't a bug introduced by this patch, but the ring ID is cleared
+> here even when hwrm_ring_free_send_msg() fails. The same happens in
+> bnxt_hwrm_rx_ring_free() and bnxt_hwrm_rx_agg_ring_free(). Those two also
+> clear bp->grp_info[grp_idx].rx_fw_ring_id and agg_fw_ring_id. Does this
+> drop the driver's only handle to a ring the firmware may still own?
+> 
+> After an unanswered (-EBUSY) RING_FREE, the main risk is DMA into memory
+> that has already been freed. Later patches in the series seem to cover
+> that:
+> 
+>   "bnxt_en: stop DMA before releasing rings the firmware did not free"
+>   makes __bnxt_close_nic() call bnxt_stop_dma() before bnxt_free_skbs()
+>   and bnxt_free_mem().
+> 
+>   "bnxt_en: refuse to open a device with stopped DMA" then requires the
+>   driver to be rebound.
+> 
+> That leaves a RING_FREE the firmware rejects, for example with -EAGAIN.
+> It is not counted as stuck, and the ring ID is still thrown away. Is it
+> known whether firmware can keep a rejected ring DMA-active?
 
-Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
----
-Changes in v3:
- - Keep the clock running across PHY re-initializations, only start it
-   from the system time if the counter has been reset
- - Only bracket the latching EXEC write with the system timestamps in
-   gettimex64()
- - Clear phydev->priv in remove()
- - Add defines for the PHY reset register
- - Depend on NETWORK_PHY_TIMESTAMPING from this patch on
-
-Changes in v4:
- - Set the clock from the system time on link up, after a PHY init or
-   link loss
- - Don't fail the PHY probe if PTP setup fails
-
-Changes in v5:
- - Don't set the clock from the system time on link up, leave the time
-   to userspace.
-
-Changes in v6:
- - Drop a stale sentence from the commit message and the unused time_set
- - Use phy_read_mmd_poll_timeout()
- - Move the timestamping enable path to the timestamping patch
- - Use diff_by_scaled_ppm() in adjfine() to keep the full resolution
- - Return -EBUSY from the PHC operations while the MAC is runtime
-   suspend
----
- drivers/net/phy/realtek/Kconfig        |  11 +
- drivers/net/phy/realtek/Makefile       |   1 +
- drivers/net/phy/realtek/realtek.h      |  14 +
- drivers/net/phy/realtek/realtek_main.c |  23 +-
- drivers/net/phy/realtek/realtek_ptp.c  | 382 +++++++++++++++++++++++++
- 5 files changed, 430 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/phy/realtek/realtek_ptp.c
-
-diff --git a/drivers/net/phy/realtek/Kconfig b/drivers/net/phy/realtek/Kconfig
-index a741b34d193e..feb9a7fd1582 100644
---- a/drivers/net/phy/realtek/Kconfig
-+++ b/drivers/net/phy/realtek/Kconfig
-@@ -13,4 +13,15 @@ config REALTEK_PHY_HWMON
- 	help
- 	  Optional hwmon support for the temperature sensor
- 
-+config REALTEK_PHY_PTP
-+	bool "PTP support for Realtek PHYs"
-+	default y
-+	depends on PTP_1588_CLOCK && NETWORK_PHY_TIMESTAMPING
-+	depends on !(REALTEK_PHY=y && PTP_1588_CLOCK=m)
-+	help
-+	  Optional PTP hardware clock support for the internal PHY of
-+	  RTL8127A. The clock is provided by the PHY itself and can be
-+	  read and adjusted through the PTP clock device, no support from
-+	  the MAC driver is needed.
-+
- endif # REALTEK_PHY
-diff --git a/drivers/net/phy/realtek/Makefile b/drivers/net/phy/realtek/Makefile
-index dd21cf87f2f1..450bd05b7ef9 100644
---- a/drivers/net/phy/realtek/Makefile
-+++ b/drivers/net/phy/realtek/Makefile
-@@ -1,4 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
- realtek-y			+= realtek_main.o
- realtek-$(CONFIG_REALTEK_PHY_HWMON) += realtek_hwmon.o
-+realtek-$(CONFIG_REALTEK_PHY_PTP) += realtek_ptp.o
- obj-$(CONFIG_REALTEK_PHY)	+= realtek.o
-diff --git a/drivers/net/phy/realtek/realtek.h b/drivers/net/phy/realtek/realtek.h
-index a39b44fa18a0..d1dc79c396e5 100644
---- a/drivers/net/phy/realtek/realtek.h
-+++ b/drivers/net/phy/realtek/realtek.h
-@@ -7,4 +7,18 @@
- 
- int rtl822x_hwmon_init(struct phy_device *phydev);
- 
-+#if IS_ENABLED(CONFIG_REALTEK_PHY_PTP)
-+int rtl8127a_ptp_probe(struct phy_device *phydev);
-+void rtl8127a_ptp_remove(struct phy_device *phydev);
-+#else
-+static inline int rtl8127a_ptp_probe(struct phy_device *phydev)
-+{
-+	return 0;
-+}
-+
-+static inline void rtl8127a_ptp_remove(struct phy_device *phydev)
-+{
-+}
-+#endif
-+
- #endif /* REALTEK_H */
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index a39ad18382f2..483eaf6fb6b1 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -1839,6 +1839,26 @@ static int rtl822x_probe(struct phy_device *phydev)
- 	return 0;
- }
- 
-+static int rtl_internal_nbaset_probe(struct phy_device *phydev)
-+{
-+	int ret;
-+
-+	ret = rtl822x_probe(phydev);
-+	if (ret)
-+		return ret;
-+
-+	/* Only the internal PHY of RTL8127A has a PTP block. PTP is
-+	 * optional, keep the PHY usable without it.
-+	 */
-+	if (phydev->phy_id == RTL_8261C) {
-+		ret = rtl8127a_ptp_probe(phydev);
-+		if (ret)
-+			phydev_warn(phydev, "PTP support disabled: %d\n", ret);
-+	}
-+
-+	return 0;
-+}
-+
- /* RTL822x cannot access MDIO_MMD_VEND2 via MII_MMD_CTRL/MII_MMD_DATA.
-  * A mapping to use paged access needs to be used instead.
-  * All other MMD devices can be accessed as usual.
-@@ -3413,7 +3433,8 @@ static struct phy_driver realtek_drvs[] = {
- 		.match_phy_device = rtl_internal_nbaset_match_phy_device,
- 		.name		= "Realtek Internal NBASE-T PHY",
- 		.flags		= PHY_IS_INTERNAL,
--		.probe		= rtl822x_probe,
-+		.probe		= rtl_internal_nbaset_probe,
-+		.remove		= rtl8127a_ptp_remove,
- 		.get_features	= rtl822x_get_features,
- 		.config_aneg	= rtl822x_config_aneg,
- 		.read_status	= rtl822x_read_status,
-diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-new file mode 100644
-index 000000000000..16ba3fe9697a
---- /dev/null
-+++ b/drivers/net/phy/realtek/realtek_ptp.c
-@@ -0,0 +1,382 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * PTP hardware clock support for the internal PHY of RTL8127A
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/iopoll.h>
-+#include <linux/math64.h>
-+#include <linux/netdevice.h>
-+#include <linux/phy.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/ptp_clock_kernel.h>
-+#include <linux/timekeeping.h>
-+
-+#include "realtek.h"
-+
-+#define RTL8127A_PTP_CTL		0xe400
-+#define	RTL8127A_PTP_CTL_EN		BIT(0)
-+#define RTL8127A_PTP_INER		0xe402
-+#define	RTL8127A_PTP_INT_RX_TS		BIT(2)
-+#define	RTL8127A_PTP_INT_TX_TS		BIT(3)
-+#define RTL8127A_PTP_SYNCE_CTL		0xe406
-+#define	RTL8127A_PTP_SYNCE_EN		BIT(0)
-+#define RTL8127A_PTP_CLK_CFG		0xe410
-+#define	RTL8127A_PTP_CLK_CFG_EXEC	BIT(0)
-+#define	RTL8127A_PTP_CLK_CFG_MODE	GENMASK(3, 1)
-+#define RTL8127A_PHY_RST_CTL		0xa640
-+#define RTL8127A_PHY_RST		BIT(15)
-+/* Time registers */
-+#define RTL8127A_PTP_CFG_TIME		0xe412
-+#define	RTL8127A_PTP_NS_LO		0x0
-+#define	RTL8127A_PTP_NS_HI		0x2
-+#define	RTL8127A_PTP_S_LO		0x4
-+#define	RTL8127A_PTP_S_MI		0x6
-+#define	RTL8127A_PTP_S_HI		0x8
-+#define	RTL8127A_PTP_NS_HI_MASK		GENMASK(13, 0)
-+#define	RTL8127A_PTP_NSEC_MASK		GENMASK(29, 0)
-+#define	RTL8127A_PTP_SEC_MASK		GENMASK_ULL(47, 0)
-+#define	RTL8127A_PTP_RATE_HI_MASK	GENMASK(21, 16)
-+
-+#define RTL8127A_PTP_MAX_ADJ		488281
-+
-+/* RTL8127A_PTP_CLK_CFG clock adjust modes */
-+enum rtl8127a_ptp_clkadj_mode {
-+	RTL8127A_PTP_DIRECT_READ	= 4,
-+	RTL8127A_PTP_DIRECT_WRITE	= 6,
-+	RTL8127A_PTP_INC_STEP		= 8,
-+	RTL8127A_PTP_DEC_STEP		= 10,
-+	RTL8127A_PTP_RATE_WRITE		= 14,
-+};
-+
-+struct rtl8127a_ptp {
-+	struct phy_device *phydev;
-+	struct ptp_clock_info info;
-+	struct ptp_clock *clock;
-+	struct mutex lock;	/* serializes PTP register access sequences */
-+};
-+
-+static int rtl8127a_ptp_read(struct rtl8127a_ptp *ptp, u16 reg)
-+{
-+	return phy_read_mmd(ptp->phydev, MDIO_MMD_VEND2, reg);
-+}
-+
-+static int rtl8127a_ptp_write(struct rtl8127a_ptp *ptp, u16 reg, u16 val)
-+{
-+	return phy_write_mmd(ptp->phydev, MDIO_MMD_VEND2, reg, val);
-+}
-+
-+/* Unlike phy_modify_mmd() always write the register back, some of the
-+ * bits are commands to the PTP block.
-+ */
-+static int rtl8127a_ptp_modify(struct rtl8127a_ptp *ptp, u16 reg, u16 mask,
-+			       u16 set)
-+{
-+	int val = rtl8127a_ptp_read(ptp, reg);
-+
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8127a_ptp_write(ptp, reg, (val & ~mask) | set);
-+}
-+
-+/* Poll until (reg & mask) is non-zero (set == true) or zero (set == false).
-+ * Returns 0 or a negative error code.
-+ */
-+static int rtl8127a_ptp_poll(struct rtl8127a_ptp *ptp, u16 reg, u16 mask,
-+			     bool set)
-+{
-+	int val;
-+
-+	return phy_read_mmd_poll_timeout(ptp->phydev, MDIO_MMD_VEND2, reg, val,
-+					 !!(val & mask) == set, 1, 1000, false);
-+}
-+
-+static int rtl8127a_ptp_clkadj_sts(struct rtl8127a_ptp *ptp,
-+				   enum rtl8127a_ptp_clkadj_mode mode,
-+				   struct ptp_system_timestamp *sts)
-+{
-+	int val, ret;
-+
-+	val = rtl8127a_ptp_read(ptp, RTL8127A_PTP_CLK_CFG);
-+	if (val < 0)
-+		return val;
-+
-+	val &= ~RTL8127A_PTP_CLK_CFG_MODE;
-+	val |= RTL8127A_PTP_CLK_CFG_EXEC | mode;
-+
-+	/* Only the exec write latches the counter. */
-+	ptp_read_system_prets(sts);
-+	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CLK_CFG, val);
-+	ptp_read_system_postts(sts);
-+	if (ret)
-+		return ret;
-+
-+	return rtl8127a_ptp_poll(ptp, RTL8127A_PTP_CLK_CFG,
-+				 RTL8127A_PTP_CLK_CFG_EXEC, false);
-+}
-+
-+static int rtl8127a_ptp_clkadj(struct rtl8127a_ptp *ptp,
-+			       enum rtl8127a_ptp_clkadj_mode mode)
-+{
-+	return rtl8127a_ptp_clkadj_sts(ptp, mode, NULL);
-+}
-+
-+static int rtl8127a_ptp_read_time(struct rtl8127a_ptp *ptp, u16 base,
-+				  struct timespec64 *ts)
-+{
-+	static const u16 regs[] = {
-+		RTL8127A_PTP_NS_HI, RTL8127A_PTP_NS_LO,
-+		RTL8127A_PTP_S_HI, RTL8127A_PTP_S_MI, RTL8127A_PTP_S_LO,
-+	};
-+	int val[ARRAY_SIZE(regs)];
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(regs); i++) {
-+		val[i] = rtl8127a_ptp_read(ptp, base + regs[i]);
-+		if (val[i] < 0)
-+			return val[i];
-+	}
-+
-+	ts->tv_nsec = (val[0] & RTL8127A_PTP_NS_HI_MASK) << 16 | val[1];
-+	ts->tv_sec = (u64)val[2] << 32 | (u64)val[3] << 16 | val[4];
-+
-+	return 0;
-+}
-+
-+static int rtl8127a_ptp_write_time(struct rtl8127a_ptp *ptp,
-+				   const struct timespec64 *ts)
-+{
-+	u64 sec = ts->tv_sec & RTL8127A_PTP_SEC_MASK;
-+	u32 nsec = ts->tv_nsec & RTL8127A_PTP_NSEC_MASK;
-+	const struct {
-+		u16 reg;
-+		u16 val;
-+	} regs[] = {
-+		{ RTL8127A_PTP_NS_LO, nsec },
-+		{ RTL8127A_PTP_NS_HI, nsec >> 16 },
-+		{ RTL8127A_PTP_S_LO, sec },
-+		{ RTL8127A_PTP_S_MI, sec >> 16 },
-+		{ RTL8127A_PTP_S_HI, sec >> 32 },
-+	};
-+	int i, ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(regs); i++) {
-+		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + regs[i].reg,
-+					 regs[i].val);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int rtl8127a_ptp_hwtstamp_disable(struct rtl8127a_ptp *ptp)
-+{
-+	int ret;
-+
-+	mutex_lock(&ptp->lock);
-+
-+	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_SYNCE_CTL,
-+				  RTL8127A_PTP_SYNCE_EN, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
-+				  RTL8127A_PTP_INT_RX_TS |
-+				  RTL8127A_PTP_INT_TX_TS, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
-+				  RTL8127A_PTP_CTL_EN, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
-+				  RTL8127A_PHY_RST);
-+out:
-+	mutex_unlock(&ptp->lock);
-+
-+	return ret;
-+}
-+
-+/* The PHY is accessed through the MAC, which may be runtime suspended
-+ * while there is no link. Don't resume it for the PHC, fail instead.
-+ * Return > 0 if a reference was token, -EINVAL if runtime PM isn't in
-+ * use, or -EBUSY if the MAC is suspend.
-+ */
-+static int rtl8127a_ptp_pm_get(struct rtl8127a_ptp *ptp)
-+{
-+	int ret = pm_runtime_get_if_active(ptp->phydev->mdio.bus->parent);
-+
-+	return ret ? ret : -EBUSY;
-+}
-+
-+static void rtl8127a_ptp_pm_put(struct rtl8127a_ptp *ptp, int pm)
-+{
-+	if (pm > 0)
-+		pm_runtime_put(ptp->phydev->mdio.bus->parent);
-+}
-+
-+static int rtl8127a_ptp_settime(struct rtl8127a_ptp *ptp,
-+				const struct timespec64 *ts)
-+{
-+	int pm, ret;
-+
-+	pm = rtl8127a_ptp_pm_get(ptp);
-+	if (pm == -EBUSY)
-+		return pm;
-+
-+	mutex_lock(&ptp->lock);
-+	ret = rtl8127a_ptp_write_time(ptp, ts);
-+	if (!ret)
-+		ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_DIRECT_WRITE);
-+	mutex_unlock(&ptp->lock);
-+	rtl8127a_ptp_pm_put(ptp, pm);
-+
-+	return ret;
-+}
-+
-+static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
-+{
-+	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
-+	int pm, ret;
-+	u64 diff;
-+	u32 rate;
-+
-+	if (diff_by_scaled_ppm(1ULL << 32, scaled_ppm, &diff))
-+		rate = -(u32)diff;
-+	else
-+		rate = diff;
-+
-+	pm = rtl8127a_ptp_pm_get(ptp);
-+	if (pm == -EBUSY)
-+		return pm;
-+
-+	mutex_lock(&ptp->lock);
-+	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_LO,
-+				 rate);
-+	if (ret)
-+		goto out;
-+
-+	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_HI,
-+				 FIELD_GET(RTL8127A_PTP_RATE_HI_MASK, rate));
-+	if (ret)
-+		goto out;
-+
-+	ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_RATE_WRITE);
-+out:
-+	mutex_unlock(&ptp->lock);
-+	rtl8127a_ptp_pm_put(ptp, pm);
-+
-+	return ret;
-+}
-+
-+static int rtl8127a_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
-+{
-+	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
-+	struct timespec64 d = ns_to_timespec64(abs(delta));
-+	int pm, ret;
-+
-+	pm = rtl8127a_ptp_pm_get(ptp);
-+	if (pm == -EBUSY)
-+		return pm;
-+
-+	mutex_lock(&ptp->lock);
-+	ret = rtl8127a_ptp_write_time(ptp, &d);
-+	if (!ret)
-+		ret = rtl8127a_ptp_clkadj(ptp, delta < 0 ?
-+						RTL8127A_PTP_DEC_STEP :
-+						RTL8127A_PTP_INC_STEP);
-+	mutex_unlock(&ptp->lock);
-+	rtl8127a_ptp_pm_put(ptp, pm);
-+
-+	return ret;
-+}
-+
-+static int rtl8127a_ptp_gettimex64(struct ptp_clock_info *info,
-+				   struct timespec64 *ts,
-+				   struct ptp_system_timestamp *sts)
-+{
-+	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
-+	int pm, ret;
-+
-+	pm = rtl8127a_ptp_pm_get(ptp);
-+	if (pm == -EBUSY)
-+		return pm;
-+
-+	mutex_lock(&ptp->lock);
-+	ret = rtl8127a_ptp_clkadj_sts(ptp, RTL8127A_PTP_DIRECT_READ, sts);
-+	if (!ret)
-+		ret = rtl8127a_ptp_read_time(ptp, RTL8127A_PTP_CFG_TIME, ts);
-+	mutex_unlock(&ptp->lock);
-+	rtl8127a_ptp_pm_put(ptp, pm);
-+
-+	return ret;
-+}
-+
-+static int rtl8127a_ptp_settime64(struct ptp_clock_info *info,
-+				  const struct timespec64 *ts)
-+{
-+	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
-+
-+	return rtl8127a_ptp_settime(ptp, ts);
-+}
-+
-+static const struct ptp_clock_info rtl8127a_ptp_info = {
-+	.owner		= THIS_MODULE,
-+	.name		= "RTL8127A PHC",
-+	.max_adj	= RTL8127A_PTP_MAX_ADJ,
-+	.adjfine	= rtl8127a_ptp_adjfine,
-+	.adjtime	= rtl8127a_ptp_adjtime,
-+	.gettimex64	= rtl8127a_ptp_gettimex64,
-+	.settime64	= rtl8127a_ptp_settime64,
-+};
-+
-+int rtl8127a_ptp_probe(struct phy_device *phydev)
-+{
-+	struct device *dev = &phydev->mdio.dev;
-+	struct rtl8127a_ptp *ptp;
-+	int ret;
-+
-+	ptp = devm_kzalloc(dev, sizeof(*ptp), GFP_KERNEL);
-+	if (!ptp)
-+		return -ENOMEM;
-+
-+	ret = devm_mutex_init(dev, &ptp->lock);
-+	if (ret)
-+		return ret;
-+
-+	ptp->phydev = phydev;
-+	ptp->info = rtl8127a_ptp_info;
-+
-+	ret = rtl8127a_ptp_hwtstamp_disable(ptp);
-+	if (ret)
-+		return ret;
-+
-+	ret = rtl8127a_ptp_adjfine(&ptp->info, 0);
-+	if (ret)
-+		return ret;
-+
-+	ptp->clock = ptp_clock_register(&ptp->info, dev);
-+	if (IS_ERR(ptp->clock))
-+		return PTR_ERR(ptp->clock);
-+
-+	phydev->priv = ptp;
-+
-+	return 0;
-+}
-+
-+void rtl8127a_ptp_remove(struct phy_device *phydev)
-+{
-+	struct rtl8127a_ptp *ptp = phydev->priv;
-+
-+	if (!ptp)
-+		return;
-+
-+	rtl8127a_ptp_hwtstamp_disable(ptp);
-+	ptp_clock_unregister(ptp->clock);
-+	phydev->priv = NULL;
-+}
--- 
-2.43.0
-
+This predates the series. An error reply means the firmware is alive
+and handled the request, and Broadcom confirmed on v6 that only a
+missing response should count as stuck. Every TX/RX/AGG failure in the
+production logs was a missing response.
