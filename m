@@ -1,106 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351212;
-	b=zo/McqEw/6p29fnnaOQgNT1EGwuZ4VdX3Zqn/fTxMy02XaOuc0ubq0993hAmaDPwRhBN
-	 DcZtK9ZU1A5cpWAyYOkFC5PGRM7OKwPvgzrrDAfu6T69U6WklV0OzhGYD6NFLrFq8raoc
-	 gMj9gJ4eEgO+Wg82UeYTMlhhqzMX4gPRWVvX8tnGXSTITcETa3D63+JNju/IlXE+UTNDu
-	 FQbKs/qncpacruNcNv1z3QoxvM3qhgLzSvz0M7itKv/fmlSoyvG0nQzeIhfva0/4X+gDo
-	 maBXEQuBBwRhOORuxmYhZtbjzCcGXJPcNO+WIXG4NASed3E/Uhw5/Fcz/4ZR4hXj/iA==
+	t=1796351244;
+	b=H2PJDDD0nr/rMgO0AWAB6XKJKKW5YTmegREBQlJrTwIMczW3w4G2Kz6+T60e1VA7TCfx
+	 IBVKv/shOZOuaXVe3QWEVZJa4obTL62FuXtGoqIRCiDY4A0JxE9zQki4fj1Lqnp065Ril
+	 VzI4FaRK00+gYfqLgy+EvwGZqXNS2UZE8q0hzqAC9zeKeI+glxAYVcHd2BYn62eYf+FFJ
+	 OXFhP4IcPnWQpaPVJ1VrhHy8W2cY1APYuSXOrwpU7NF8QCLd29lcreOgU/iWf+chNqVLH
+	 fAtAKlaGx2ucQXwxRNCy58UW4kqcza2/xQEI7XXPEDM0JFxWB7LKGFgRaF4yst9Ogdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=D98D9eDSrWvZP2N+wKDCB6Un+NJo/JyE0QJ+8jJ++yg=;
-	b=cmhPVItAGDvrIokV7jMyPtL6qMMQF1UT74pgNMk57zAD7YR9gN40G8OVdYr89v+gURiK
-	 rOxM7UwbaVeo67UJ6Dqcz6A1o6EUjT+1jnVKZX1p7+Fw34grelTJsvbz3CsBhc4yf7Yps
-	 QcTFu5w2aplj3TYaC0ScLB+I8zvxwGsUqC8tz0y6vwsuRmObtyog95ANHRgQ+OdWwCwGM
-	 uNm1USZHGi0YI9BBKbhlaZOfiyneeliNId3HtbySVaqKy9R3WC51T/CZ/+/yJ0YZwP1Z1
-	 MWEhCWSEHbUsQdej+2Ty0BP56bYI7b0zDeLAHkhtWHr63N/eVrUj4MFj7L5Q5w3ByOQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=FrFRemZ/C/SyitbYC/oAOOWnOPY0YEMveEsfW6W4vRU=;
+	b=xquwJDiPBnDltTPBf06ULH+nfEl0jWVUBS8h7DVvygbAYSelS4/z6UOB+rLpB4vWvUmV
+	 ZIUzKH8HHJ0iDt6IfK61Mq0IWucoAv8k6r5zzYLBOvbyfp5xRM3SH2+DynLj2tuA2+/x8
+	 bSpG1teg3mPYeDREXEyqi0zXcAIZBH44651sWX7V5q8p4OwsO65mHHh8Z3h3pKV9ZBqhI
+	 zckXIVTL+HgjJf2Skke1P1QzVFNdsa/eM3n3b0uBpAAHlIsdXBddCDvxm330lbyihct0N
+	 bJ4bUaVMzUPE4UAKETRyFOzmgPyshfJiEHC6z0iLJg2UyvfSLTxwXomFohrLn6+L6cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="JS9/+5rr";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfowDWtV;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73F6606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73F6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD42606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD42606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JS9/+5rr
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0621eec70so1922335ad.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:26:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfowDWtV
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0464dd6b6so3654335ad.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:27:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796351211; x=1796956011; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D98D9eDSrWvZP2N+wKDCB6Un+NJo/JyE0QJ+8jJ++yg=;
-        b=JS9/+5rrpipvyRWgf/jRlnAHojcog2Z5OhaFVW9tMOWSVAngYvHRTzSmzfpeQPlcSJ
-         zy8D+YBM51apeNFY/nHKkVdBW7Zkl0FEZtSZtOypVoKLmVZd9XojQbIu5KDL5JDCMs/7
-         k8dT1/x25+aiWYhNi7+5ayksZLn6iv3+iVQ/pbXIyuq8g8geJp5KJivb46soPAuQftjC
-         Tiv8cxKwCiEHjmNR/GigD9e8wrU7xxquaTNN4d4GK3t+JxyzicVT8VjKt7h9pWtLAVS7
-         h/n7JzFjmaNtYUKy8Uup3e4kaMGKQ5tiBB4gFeSI2b3T7cp2ofwXRGXvShPEBJEjjeuT
-         bP0g==
+        d=gmail.com; s=20260707; t=1796351243; x=1796956043; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FrFRemZ/C/SyitbYC/oAOOWnOPY0YEMveEsfW6W4vRU=;
+        b=rfowDWtVUWkoYWStHvUuhokO5rFQkQ6EbTYCEkIM+x3tzs5XAdUI8wkXgXnSZLOHZJ
+         FnmZmHSXAKi9gR1QDoMbg15rv/K2CI/U8k+cVDax0uUg3Bsm3uW1wha8apPuRTZtPfcr
+         BgsJ1iIzxNtN6oaHTxJGn1zq/FC5kn+qQ3n+aFZUySuN9DUjFccvpcthLpNVtqsJ/h2n
+         524v8pp9QEDl9nfm9Ofaml5YgI2Rro8C1iiOO5rTnyjPaGDQAJ2IUJeELzooxgliMfFw
+         NxOya3B2L3KEmYUqgEOKrhxUbRGpFrjr1+m7sfdgpGWuvVDh/rtoPNfTjx1l8SIo4YWb
+         FW8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796351211; x=1796956011;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=D98D9eDSrWvZP2N+wKDCB6Un+NJo/JyE0QJ+8jJ++yg=;
-        b=qllQF439Zrf8Yfilk0PpY4Fhg5bGN+Zh7U8cbkCvOtM3Kuv6vanDeNwHTMOINUvvkO
-         hnwKgtfBsuCSWqfmBSJg9g8DRcFr01fihPoDoezoGMNYJKLhrXUTAsi2luXGNc2rU8WQ
-         lwxiOeSG6lzQIne2ElhrUfW74AmtyELz0h6+pjzXyWreabA1VhD4Plr7DOzRn3o/ITnP
-         217jptT8jh+spdInwNsZrB1jwNcUxhIIs0WcVWl/a/L9WscFwGBYItLLERPVSSLZoDO1
-         D0NycBM9CeOCdBZEiaQjvrlJhT1gUIneSTciJQCKp241o6wzK/gmLdXkHSSGUzWlXSat
-         kZAA==
-X-Gm-Message-State: APuU4Z8zvgBuA/nSZvIN6Gm2UrFiCvlnhqx7PgSXChrZOLmYHbXZL1CI
-	R1up+TCMM2D3K/xGXaOUY6nPPaE13X/i4XVwgwfCP5LLTwrnZWidj/zIZ/l7VfjS3lM=
-X-Gm-Gg: AZFdTZcVlztRe8Y+FM3rndsxyT0h4aiJFAhjhJ+ItLj8tCoin/oIMb2eqoGMYrQ5cjI
-	5USG4JTmAcXGYQSD43FIVmbT8uMCIIwDCqI/xK/H8bAUibdRZj3RyzzkdkxSNTteLbKZqlDmAr0
-	1y2BeOKrvaekYhsgBlaXe6yoENbBxRqoItT2MSsiqjTulPk56Y6ExBxA1ih8PrGnmaA4giI0mo5
-	b+d94sCRyHifD2JkOjW7cr/nSn8+Ku7V/yNMJ0OEvjHF4IoAaluOzVuffy3/MnPTmzR2Gh/NFiv
-	XibrdAxbWNN7jc1zEHRTgG0+V291fqei6PYwiBqJlwPNZGb00nhzm/nlSMDeEyguQFgXCoxNTel
-	3pxweiIs3w86Wp2oafzp3VWVHM+sjXi07JUCmjDLPY1jlwKsCDZMaGMRsO9I5MIOOGeFUIrHVGV
-	yGujZ2tHmuj3ywaNNrG6iu0DcxShAogIvLDoZZ5cNR1kqnAkNEr2u1MLlJ3qdzm6TW4iSRRbadR
-	1wZwZcILhn8WM7Poc61am5re0IUqWJyOJ1V9n75PMTkiYqXeEFHecSTsOjrlR82NfH4NpYCsdTz
-	jZZVGT7tiKnHVnyQmi31B3Ro4Yi/lFuKIlTW0MRR6g==
-X-Received: by 2002:a17:90b:184d:b0:3ac:9d14:fe9f with SMTP id 98e67ed59e1d1-3b5e0663607mr490842a91.31.1796351210990;
-        Thu, 03 Dec 2026 18:26:50 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:52::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de29f8easm605881a91.1.2026.12.03.18.26.50
+        d=1e100.net; s=20260707; t=1796351243; x=1796956043;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FrFRemZ/C/SyitbYC/oAOOWnOPY0YEMveEsfW6W4vRU=;
+        b=W9jLFx0b8cdXNCu2stSbx7m0J0OuEca0xvewe4CRwwJJew6CGqNs/aLuUHrk3QwRtN
+         uCagwxDTqBBoHsuRpeeGWArE0yqArSeFW6Gv4AFw/MHlBbD97ugvppLh5O9f7HIwhj8s
+         fnPpf3jjcioFu+4Yte9RbriawPrpJ3lzR1+Qx2IzWv/bucM8sq6EbB2xjnArBFiCUs67
+         F0n/8y9PTkq7vWTUgrkoBfsAT2XO7zrZq2VxnaLdBvYMyPUfQ1APZX4sx9TEzTU91tNk
+         yI/eDH06de6iff//KQej6FVzO6s2fPXVMtBZ/AjuYEFx50zMXMO+hHDNdlyW/PXvrYEa
+         RuGA==
+X-Forwarded-Encrypted: i=1; AL+hErGm4NCbNWhcE2IxbL58IHRFuGDVKm1VYGUEDpCTrBhvbNHOermBkipL5nN/FHD5CVzPNaNxQ3A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tKfxe34k7dQv6SLt8501U2m594Laie/btVaRny4q2RiiuF5bT
+	sRGEaJCX72NI8beN8r+oAhYqLUJmLVeS9uUvziWaZpAmAzVSjhk8gHrN
+X-Gm-Gg: AZFdTZfoeOdK+jhV0oMLTxzSBvWX7/EK+KQrrwRqTxxoQLGXb6Cp70l4L9dwhvGR+yY
+	lVIvgBK7ZLT9rgltAYLI7LbwjwmRry6YzPJcxtzViIyKCNX2Cu8hER5ik2UPbNI/0uxK+uiJVjD
+	hRon3Q4L0uscd/ApoAMm6sxzNOjmwyInPNMgLsTmCE5OuVKahgEj5dJEpd93ITZ/ZFiLqQogtHw
+	H/7af6FyYxNry8ns/YFy0B3YAbIcwsfgbc4Rgp2K9dnRAxqa/9dphf4R6cZdfmSXw9MRbAsYr+V
+	4dQFVUVWOWurCph7Ai9ChVjxMglhshUZbldvMEkkKPE+aDOeszfMFhOIJgqY20Z0uAzdOUSVjUF
+	6T6T8mFhA1lHACd+GjnEf0zRWrX2Xq71XdjypfCh425Z8P4/LHtxfGb7E1aHwfmCQHQO7BhSR7T
+	GDhRUdRh9lSKlry+aWHCQra6aS8ij3dTzaelon7yAy1e9DZRVBI1YbPfXRYu4JdNtgFDWfxxydt
+	gvCvs1V4Q0PSQ+/ncD+m0iMWZBuktkfTquLWSJC7FDjnk7dDiLoMNs6LRQwBQ3EnAO/2m9HRMaA
+	TOPUpw==
+X-Received: by 2002:a17:903:2301:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f1ba1953b9mr4596285ad.37.1796351242618;
+        Thu, 03 Dec 2026 18:27:22 -0800 (PST)
+Received: from [127.0.0.1] ([219.152.236.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791e37fsm2807565ad.40.2026.12.03.18.27.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:26:50 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:26:49 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 4/4] bnxt_en: refuse to open a device with stopped
- DMA
-Message-ID: <axIk6ZWFl0+LLsfc@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-References: <20261202185628.847699-5-joe@dama.to>
- <179632543413.3146.13728964654428418135@kernel.org>
+        Thu, 03 Dec 2026 18:27:22 -0800 (PST)
+Date: Thu, 03 Dec 2026 18:27:22 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: johan@kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] ipv6: reject permanent flag on temporary addresses
+Message-ID: <bf54add17e884aa5853605ca2d8ea6f7@kernelpatch.local>
+In-Reply-To: <axEqL4y2QHIaJ8T2@hovoldconsulting.com>
+References: <20261201122605.8080-1-alex000young@gmail.com>
+ <69abf63fb4834193b3cea20ee57d2151@kernelpatch.local>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,227 +101,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632543413.3146.13728964654428418135@kernel.org>
 
-On Thu, Dec 03, 2026 at 07:17:14PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] bnxt_stop_dma() (bnxt.c:7845) returns without clearing Bus
->   Master Enable and without setting BNXT_STATE_DMA_STOPPED whenever…
-> - [Medium] This series makes 'rebind the driver' the only recovery after
->   bnxt_stop_dma() has run.
-> - [Medium] bnxt_en: pci_set_master() called when BNXT_STATE_DMA_STOPPED
->   is set
-> 
-> --
-> 
-> bnxt_en: refuse to open a device with stopped DMA
-> 
-> This commit adds BNXT_STATE_DMA_STOPPED, sets it in bnxt_stop_dma(), and
-> refuses to open the device while the bit is set. It also adds the bit to
-> BNXT_NO_FW_ACCESS(), so most HWRM commands fail right away after DMA has
-> been stopped. Rebinding the driver is the only way to recover.
-> 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > index c1c58f5c930a0..1f40914610bb8 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > @@ -7848,9 +7848,20 @@ static void bnxt_stop_dma(struct bnxt *bp)
-> >  
-> >  	netdev_err(bp->dev,
-> >  		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
-> > +	set_bit(BNXT_STATE_DMA_STOPPED, &bp->state);
-> >  	pci_clear_master(bp->pdev);
-> >  }
-> 
-> [Severity: Medium]
-> bnxt_stop_dma() clears bus mastering so the device cannot DMA into the
-> ring and RX buffer memory that __bnxt_close_nic() frees next. The new
-> bit is supposed to keep it that way until the driver is rebound.
-> bnxt_resume(), bnxt_fw_reset_task() and bnxt_io_slot_reset() still call
-> pci_set_master() without looking at BNXT_STATE_DMA_STOPPED.
-> 
-> The notes defer those callers to net-next. However, with
-> BNXT_STATE_DMA_STOPPED in BNXT_NO_FW_ACCESS(), these paths now turn bus
-> mastering back on and then fail part way through. The device is left
-> enabled as a bus master with nobody driving it.
-> 
-> Suspend looks like the easiest way to get there. bnxt_suspend() calls
-> bnxt_close(), which returns 0 even when bnxt_shutdown_nic() hits the
-> HWRM_RING_FREE timeout and calls bnxt_stop_dma(). On resume:
-> 
-> bnxt_resume()
->   pci_set_master(bp->pdev)
->   bnxt_hwrm_ver_get()
->   bnxt_hwrm_func_reset()
->   bnxt_hwrm_func_qcaps()     <- -EBUSY from BNXT_NO_FW_ACCESS()
->   goto resume_exit           <- bus mastering left on
-> 
-> The firmware ring state may survive suspend (s2idle, or D3hot without a
-> soft reset). In that case, can the device write into the freed buffers
-> between pci_set_master() and HWRM_FUNC_RESET? That includes the VF
-> bnxt_hwrm_poll() retry loop. If HWRM_VER_GET or HWRM_FUNC_RESET fails
-> on an unresponsive firmware, that window never closes.
-> 
-> bnxt_fw_reset_task() is similar: BNXT_FW_RESET_STATE_ENABLE_DEV calls
-> pci_set_master(), then bnxt_open() refuses with -ENODEV. In
-> bnxt_io_slot_reset(), pci_set_master() runs and bnxt_io_resume() then
-> fails in bnxt_hwrm_func_qcaps().
-> 
-> Could these paths check BNXT_STATE_DMA_STOPPED before pci_set_master()
-> and bail out? Or could they clear bus mastering again on their error
-> exits? This patch is what makes them fail with bus mastering on, so it
-> seems worth handling here rather than in net-next.
+Hi Johan,
 
-idk. I don't think this patch makes it worse.
+Sorry for the mistake. v1 was already public, so v2 should have stayed in
+the same public thread and included Ido and the other maintainers. I
+incorrectly sent v2 only to the security address.
 
-HWRM_VER_GET and HWRM_FUNC_RESET are exempt from BNXT_NO_FW_ACCESS(), so in
-bnxt_resume() the function is reset before bnxt_hwrm_func_qcaps() fails.
+I am resending the v2 patch below and will keep all follow-ups on this
+thread with the original maintainers and lists Cc'd.
 
-After that the firmware no longer holds the old rings. bnxt_fw_reset_task()
-and bnxt_io_slot_reset() only get there after a firmware or slot reset.
+Thanks,
+zhuorao yang
 
-The window between pci_set_master() and HWRM_FUNC_RESET, and the error
-exits after VER_GET or FUNC_RESET fail, exist without this patch.
+From db6f7539c0976c8199553890603d8bd39adc09e1 Mon Sep 17 00:00:00 2001
+From: zhuorao yang <alex000young@gmail.com>
+Date: Wed, 2 Dec 2026 15:02:22 +0800
+Subject: [PATCH net v2] ipv6: reject permanent flag on temporary addresses
 
-> [Severity: High]
-> 
-> bnxt_stop_dma() returns early before it reaches this point:
-> 
-> 	/* A firmware reset resets the device, and the fatal error path
-> 	 * already disables it.
-> 	 */
-> 	if (test_bit(BNXT_STATE_IN_FW_RESET, &bp->state) ||
-> 	    test_bit(BNXT_STATE_FW_FATAL_COND, &bp->state))
-> 		return;
-> 
-> When IN_FW_RESET is set, neither pci_clear_master() nor the new set_bit()
-> runs. Is a reset guaranteed to happen before the device can reach the
-> freed ring memory?
-> 
-> One path where it doesn't seem to: bnxt_fw_reset() with active VFs sets
-> IN_FW_RESET and moves to BNXT_FW_RESET_STATE_POLL_VF, and the device
-> stays open. If the user then closes the device:
-> 
-> bnxt_close()
->   bnxt_close_nic()
->     set_bit(BNXT_STATE_ABORT_ERR, &bp->state);
->     __bnxt_close_nic()
->       HWRM_RING_FREE gets no answer (-EBUSY)
->       bnxt_stop_dma()   <- returns early, bus mastering stays on
->       bnxt_free_mem()
-> 
-> Then the POLL_VF case in bnxt_fw_reset_task() does:
-> 
-> 		netdev_lock(bp->dev);
-> 		if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
-> 			netdev_unlock(bp->dev);
-> 			goto fw_reset_abort;
-> 		}
-> 
-> bnxt_fw_reset_abort() clears IN_FW_RESET and closes the device. It never
-> issues a reset or calls pci_disable_device(). The VF timeout branch in
-> POLL_VF also clears IN_FW_RESET without a reset.
-> 
-> Wouldn't the firmware then still own rings that point at freed memory,
-> with bus mastering on? BNXT_STATE_DMA_STOPPED would also never get set,
-> so the new open-time check would not fire.
-> 
-> The normal non-fatal reset path seems to have a smaller window too.
-> bnxt_fw_reset_close() frees ring memory before bus mastering is cleared:
-> 
-> 	__bnxt_close_nic(bp, true, false);
-> 	bnxt_vf_reps_free(bp);
-> 	bnxt_clear_int_mode(bp);
-> 	bnxt_hwrm_func_drv_unrgtr(bp);
-> 	if (pci_is_enabled(bp->pdev))
-> 		pci_disable_device(bp->pdev);
-> 
-> bnxt_hwrm_func_drv_unrgtr() can wait for a full HWRM timeout if the
-> firmware does not respond. Later, a failed bnxt_reset_all() only logs
-> "Unable to reset FW rc=%d". BNXT_FW_RESET_STATE_ENABLE_DEV then calls
-> pci_set_master() anyway.
-> 
-> Could the IN_FW_RESET skip depend on a reset or pci_disable_device()
-> actually happening? Alternatively, could bus mastering be cleared on
-> these paths as well?
+When userspace omits IFA_CACHEINFO, RTM_NEWADDR initially marks an
+address permanent.  A finite valid lifetime clears that flag before the
+address is modified.  inet6_addr_modify() clears the permanent bit on
+the existing address and then ORs the requested flags back, but leaves
+IFA_F_TEMPORARY set.  In the no-cacheinfo case this creates a temporary
+address with permanent semantics.
 
-Same as my reply to patch 3: this is the early return listed in the
-notes. These paths need a firmware reset to overlap a RING_FREE timeout
-during close, and they behave the same as before the series. The
-ordering in bnxt_fw_reset_close() is not changed by this series.
+If keep_addr_on_down is enabled, addrconf_ifdown() first removes the
+address from tempaddr_list and then preserves it because it is marked
+permanent.  A later RTM_DELADDR calls ipv6_del_addr(), which deletes the
+already poisoned tmp_list node:
 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> > index 41d05efd6307a..50c024dd3c6c4 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-> > @@ -2474,9 +2474,11 @@ struct bnxt {
-> 
-> [ ... ]
-> 
-> > +#define BNXT_STATE_DMA_STOPPED		16
-> >  
-> >  #define BNXT_NO_FW_ACCESS(bp)					\
-> >  	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-> > +	 test_bit(BNXT_STATE_DMA_STOPPED, &(bp)->state) ||	\
-> >  	 pci_channel_offline((bp)->pdev))
-> 
-> [Severity: Medium]
-> 
-> Rebinding is now the only recovery. What clears the firmware's ring
-> state before bus mastering is turned back on at the next probe?
-> 
-> With DMA_STOPPED in BNXT_NO_FW_ACCESS(), bnxt_remove_one() now skips its
-> bnxt_hwrm_func_drv_unrgtr() call right away. The return value is ignored
-> and no FLR follows. bnxt_shutdown() handles the same failure with an FLR:
-> 
-> 	if (bnxt_hwrm_func_drv_unrgtr(bp)) {
-> 		pcie_flr(pdev);
-> 		goto shutdown_exit;
-> 	}
-> 
-> On rebind, the order is:
-> 
-> bnxt_init_one()
->   bnxt_init_board()
->     pci_set_master(pdev);
->   ...
->   bnxt_fw_init_one_p1()
->     bnxt_hwrm_ver_get()
->     (on failure: msleep(100), bnxt_try_recover_fw(), ver_get again)
->     bnxt_hwrm_func_reset()
-> 
-> bnxt_hwrm_ring_free() says:
-> 
-> 	/* -EBUSY means the firmware never answered, so it may still own
-> 	 * the ring.
-> 	 */
-> 
-> Between pci_set_master() and HWRM_FUNC_RESET, could DMA engines that
-> still hold the previous binding's rings read descriptors from, or write
-> packets, completions or stats into, memory the previous instance freed?
-> 
-> bnxt_kdump_reset() already clears bus mastering and runs pcie_flr()
-> before probe to clear pending DMA from a previous instance, but only in
-> the kdump case.
-> 
-> Would either of these close the window: a pcie_flr() in bnxt_remove_one()
-> when BNXT_STATE_DMA_STOPPED is set, or a reset before pci_set_master()
-> at probe?
+  BUG: KASAN: maybe wild-memory-access in range
+  [0xdead000000000108-0xdead00000000010f]
+  Oops: general protection fault
+   ipv6_del_addr
+   inet6_addr_del
+   inet6_rtm_deladdr
 
-See my reply to patch 3. bnxt_remove_one() now skips
-bnxt_hwrm_func_drv_unrgtr() right away, but the outcome is the same as
-before this patch: with DMA off its response can't arrive, so it used to
-fail after the timeout instead.
+Temporary addresses are never permanent.  Clear IFA_F_PERMANENT from
+the requested flags when modifying a temporary address so that the
+existing replace operation remains supported without creating an
+invalid flag combination.
+
+Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
+---
+ net/ipv6/addrconf.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+index d9d13e78bf13..8d7c316f3eb2 100644
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -4928,6 +4928,10 @@ static int inet6_addr_modify(struct net *net, struct i=
+net6_ifaddr *ifp,
+ 	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
+ 		cfg->ifa_flags &=3D ~IFA_F_OPTIMISTIC;
+=20
++	/* Temporary addresses are never permanent */
++	if (ifp->flags & IFA_F_TEMPORARY)
++		cfg->ifa_flags &=3D ~IFA_F_PERMANENT;
++
+ 	if (cfg->peer_pfx &&
+ 	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
+ 		if (!ipv6_addr_any(&ifp->peer_addr))
