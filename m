@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387750;
-	b=XMV4ZbczqhdeXAmDd3tLJfCUB0F3f0/r8tR/LMyCSXDHvu60OskVrhumu14+4A35tYN9
-	 yAqKFak4BphQic4RLSFwyofuswariwWe1q/cmSwgxU3/pBMQg3pigkzR61f9TqxmP1eyQ
-	 M1NYGaCabHKK2iZTqt+9bbHPf6/zz7NZTXpmLxKWaGs6o5KFGoIDydqj+nI52/7uH+BBg
-	 RdnA54ckh+PR0Rnw3Nowajb7uLqx6ivobHrcxMhKEbWU8mf91KDtAgoCMpfG+25XwYaRG
-	 76LM+T2hxQP8bOACGHXO4LiySGsfvtmQwYD/ycuu0nkm00vW899+ig2pr7l/IF89PZA==
+	t=1796387776;
+	b=ycyADUF0tjrEtNPs5E7uXGQdnD1Z1devxPNQbJApB2PMSzz7xHT68uEvERfAoajje58I
+	 +wbxdm+ogW3c451zZ5nTLKHrS+HgrGuuYiCVwZovTC+wineji3+FissCz1RWNOR3lSL5Z
+	 xXrN+YaThPcRY5QYaKeT/i6AjTutjuFcH5yPGX0TetxwHLB04O48z3UaYDHDNLnVGXlaE
+	 0Nrn6O2fkXornfVMMUIVlJTsR98Fhq+Ay72T8yVddVK/joDaUO04z+YuoIaSrlDik8hMo
+	 harMYsGrL9+BokMx3mHjCM7cjVkJwFKOg90N5cdrPkajiF/hvnu2SHEXApEdgmJ9LAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387776;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer;
-	bh=NRT3IunVELiHuEXBxS2zbo0lOxtlB0DS0vPbzMa4q1A=;
-	b=MAEGHHaySvM3iqJL7X+tr9JnXuXZk1aAOmW7LzylLzj1EG7wT+PtS5x0p1afomrlYadT
-	 bSc3VgWCRI8ovhO7ZKIRwz0fbRGiGlEn+uzMlKZ2tXPZVh795lVQMXlTtsZRAy4McmNBf
-	 QHfnPGRfcaU5UPn0XnW4Ba3ONNyW3OvTy3cl4UCeCAwalkhvdeczji4rdM/qCuDlTWy0S
-	 1bIB8JYexm7dGaCaC9oLGfddW0DX8VIFdpCGOFAF4sPK3nDdyidsOobVy/B6Qkoxju8U5
-	 nwODaWrw+fQhBJqyJhw6L3DVtVbYRSXyRTf4J7qSRx1zBRggDRXjFD6laTsAC7ATCyw==
+	bh=qUlMir1FOvGSIlMS9oA2IYFoppFy2sSYgAx87pF8HWQ=;
+	b=mkAWRZqjfBbfmeFMh22l4W/4ACCIntRCSsL0rF2ykLm9HyGXJt4EuhjgPk2urdx5G7ZW
+	 ew+3R1XSF7G08NxiATJ0BZS6mrKVikU4/BZrhA6DOA5y9eHRkHABAfUjSc32RVarBZDLg
+	 eD+Ta5KEM36omn7aKG+iHANHi8ThcUwXtVqoFmJGFnkhkKR/Fawzzi8K/mf8/5kXu2gft
+	 8SeA8IYQcymVIMTu47l9r40gd6dSYcMz/GyHw/F0LnypmXE5Etky66M8nZGWHR0coxD6g
+	 tzyili0/Y+T0q+15aM8W4e08r+11QCJG8C+u2FbQEIbZUG70FTsp79gRhV/p6FML2Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=at3MvIDb;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZlHa1m5w;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC139606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC139606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1B5606A32F
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:36:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E1B5606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=at3MvIDb
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZlHa1m5w
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796387750; x=1827923750;
+  t=1796387776; x=1827923776;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:to:cc;
-  bh=u+Keb/r8bgnygwXiR535YJad9qh6CdbtMNp2xMCxhs8=;
-  b=at3MvIDbzZL36wGZjQ/1s/U356qkHUwd+OwBKSjH+8zJc65AE1uVbu/q
-   QkgUN/TmbcHuXA6DOYmmcqvAcbKePtvApdTygUkGIeVfzYkfnCXr9sqV1
-   6z75fLDtt+R/TOSMSmTjn4wAoKAWX5yr7U3mQAG8nMgXcVlbNu7IBKno1
-   aH/ovhClfrm+e1AfSSaUkNhIqIv8NGZS0LkbIfPD6Rlq7diKq6EzfLsrb
-   g5swWa9uOxjeOR5dYyUxALphFOIoj+4+Pv3wm/nyNgTltB330H0xzv7Mx
-   Xg052wXAmdeeoq+l9/OXlJYNcFyJWuvMLHI8J4IY8PGT6zmcpdG+kR8Dt
-   w==;
-X-CSE-ConnectionGUID: ulbPJsX5QF2jfIhUjS/stg==
-X-CSE-MsgGUID: wzBnb36iS0+CSK/CxUyF3w==
+  bh=BBvU6fnAq33TwCfJG/XmoEtko15oFgBIg2gaj54azoY=;
+  b=ZlHa1m5wfg4XlpDNQc2Tl8ZQUqJBvR8MoehaoG5s890Yha0A6nKx9ZED
+   rd4dphOXWpPbMmSQhjpIs4+KUYom1ZhGNXy2jW6nZWtMT3apudiSWoWKe
+   i8bMVYeNg4Fn9fhe8cfmLOI2wnJ3Pibxl013GBYMbYoUs8CnQT6sGGHKO
+   UTJ1BcGFiedw2k+kdxR+DOnc4oYv7oYoDzZqeEssjSaVxoLq8/7+m4YlQ
+   JvSIW84oSKySf4dYHqMv2h/IbPWci56yyxm675dR5TXecDJ6bCP2QbWGZ
+   GVxzQuGnyDuyy0PZ87Bp6dG4ZTEfXwZ2N7noaYxg3ORTDtHSQYwY21l4o
+   A==;
+X-CSE-ConnectionGUID: 6LEg+JR7SnakBCKlX2sajg==
+X-CSE-MsgGUID: CyYu9WccQzmRyZqYbzcfHg==
 X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="298872375"
+   d="scan'208";a="298872386"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:35:49 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:36:15 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 4 Dec 2026 05:35:48 -0700
+ 15.1.2507.58; Fri, 4 Dec 2026 05:36:14 -0700
 Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 05:35:46 -0700
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 05:36:13 -0700
 From: Daniel Machon <daniel.machon@microchip.com>
-Date: Fri, 4 Dec 2026 13:35:45 +0100
-Subject: [PATCH net-next] net: sparx5/lan969x: hold mact_lock while using a
- MAC table entry
+Date: Fri, 4 Dec 2026 13:36:11 +0100
+Subject: [PATCH net-next] net: sparx5/lan969x: ignore attributes of other
+ bridges
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,40 +76,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
-X-B4-Tracking: v=1; b=H4sIAKCzEmsC/x3MQQrCMBBG4auUWTuQpNWKVxEXIf2rgzotkyCR0
- rsbXH6L9zbKMEGmS7eR4SNZFm3wh47SI+odLFMzBRdOPrie8xqtHvkdU2FosS+/lvTkcUiD66d
- 5PHtQi1fDLPU/vpKisKIWuu37D7lD/A1yAAAA
-X-Change-ID: 20261203-sparx5-mact-entry-lock-74c403df781e
+Message-ID: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
+X-B4-Tracking: v=1; b=H4sIALqzEmsC/x2NwQqDMBAFf0X23AW1NKX9ldJDEp9xQVbZBAmI/
+ 97Q4xxm5qQME2R6dycZDsmyaYPh1lFcvCawTI1p7Ec3jP2d8+6tPvhYvfIsa2m6Jt7KAuNgMiV
+ kdhFP9woh+Ahqpd0wS/1fPqQorKiFvtf1A+XssEh/AAAA
+X-Change-ID: 20261203-sparx5-vlan-filtering-other-bridges-6ce769bbbace
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
 	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
 	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>
-CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, "Kees
- Cook" <kees+treewide@kernel.org>
+CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 X-Mailer: b4 0.14.3
 
-sparx5_add_mact_entry() looks up or adds a software MAC table entry
-under mact_lock, drops the lock, programs the hardware, and only then
-sets MAC_ENT_LOCK in the entry's flags. sparx5_mact_handle_entry() also
-drops the lock after its list walk, and then reads MAC_ENT_MOVED from
-the entry it found.
+sparx5_port_attr_set() is called through switchdev_handle_port_attr_set(),
+which passes the attributes of a bridge and its ports down through the
+uppers of a port. It applies every attribute it handles, without
+checking which bridge or bridge port it comes from.
 
-In the first gap, the MAC table pull can reap the entry as aged,
-because MAC_ENT_LOCK is not set yet. In the second, the FDB work can
-delete it through sparx5_del_mact_entry(). For a host entry, whose port
-is a PGID, the reap also indexes sparx5->ports[] out of bounds.
+The port then also takes attributes from a bridge it is not offloaded
+in. They reach it through a VLAN upper of the port that is a port of
+another bridge, or through a bond with sparx5 members that the switch
+does not offload. The port takes that bridge's VLAN mode and ageing
+time, and the STP state, flood flags and multicast router state of the
+upper. For example, removing the VLAN upper from the other bridge sets
+the port to the disabled STP state, so it stops forwarding in the
+offloaded bridge.
 
-Hold mact_lock in sparx5_add_mact_entry() from the lookup until the
-flags are set, and in sparx5_mact_handle_entry() until it is done with
-the entry. find_mact_entry() now expects the lock to be held.
+Apply the port attributes only when they come from the port itself, and
+the bridge attributes only when they come from the offloaded bridge.
 
-The lock is now also held while the hardware entry is written and while
-the bridge is notified with SWITCHDEV_FDB_ADD_TO_BRIDGE.
-sparx5_del_mact_entry() already writes the hardware, and the reap
-already notifies the bridge, with the lock held. The lock is only taken
-by the FDB work and the MAC table pull, neither of which is on the
-datapath.
+An ignored attribute returns -EOPNOTSUPP, as from any netdev that does
+not offload it, so the other bridge handles the VLAN upper or the bond
+like a software port.
 
 This is in preparation for LAG support, which follows in a later
 series.
@@ -118,103 +116,68 @@ Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
 ---
 This does not fix a regression, so it is targeted at net-next.
 ---
- .../ethernet/microchip/sparx5/sparx5_mactable.c    | 25 ++++++++++++----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ .../ethernet/microchip/sparx5/sparx5_switchdev.c   | 25 ++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-index 57c58a3544714..023039270e2ba 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-@@ -261,7 +261,8 @@ static struct sparx5_mact_entry *find_mact_entry(struct sparx5 *sparx5,
- 	struct sparx5_mact_entry *mact_entry;
- 	struct sparx5_mact_entry *res = NULL;
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+index 322806fbfe2bb..9e85a746414c4 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+@@ -140,18 +140,39 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
  
--	mutex_lock(&sparx5->mact_lock);
-+	lockdep_assert_held(&sparx5->mact_lock);
+ 	switch (attr->id) {
+ 	case SWITCHDEV_ATTR_ID_PORT_PRE_BRIDGE_FLAGS:
++		/* Ignore it from a bridge port other than the port itself */
++		if (attr->orig_dev != dev)
++			return -EOPNOTSUPP;
 +
- 	list_for_each_entry(mact_entry, &sparx5->mact_entries, list) {
- 		if (mact_entry->vid == vid &&
- 		    ether_addr_equal(mac, mact_entry->mac) &&
-@@ -270,7 +271,6 @@ static struct sparx5_mact_entry *find_mact_entry(struct sparx5 *sparx5,
- 			break;
- 		}
- 	}
--	mutex_unlock(&sparx5->mact_lock);
- 
- 	return res;
- }
-@@ -306,6 +306,7 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
- 	 * mact thread to start the frame will reach CPU and the CPU will
- 	 * add the entry but without the extern_learn flag.
- 	 */
-+	mutex_lock(&sparx5->mact_lock);
- 	mact_entry = find_mact_entry(sparx5, addr, vid, portno);
- 	if (mact_entry)
- 		goto update_hw;
-@@ -314,12 +315,12 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
- 	 * SW is pulling again
- 	 */
- 	mact_entry = alloc_mact_entry(sparx5, addr, vid, portno);
--	if (!mact_entry)
--		return -ENOMEM;
-+	if (!mact_entry) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
- 
--	mutex_lock(&sparx5->mact_lock);
- 	list_add_tail(&mact_entry->list, &sparx5->mact_entries);
--	mutex_unlock(&sparx5->mact_lock);
- 
- update_hw:
- 	ret = sparx5_mact_learn(sparx5, portno, addr, vid);
-@@ -331,6 +332,9 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
- 					  dev, true);
- 	}
- 
-+out:
-+	mutex_unlock(&sparx5->mact_lock);
+ 		return sparx5_port_attr_pre_bridge_flags(port,
+ 							 attr->u.brport_flags);
+ 	case SWITCHDEV_ATTR_ID_PORT_BRIDGE_FLAGS:
++		/* Ignore it from a bridge port other than the port itself */
++		if (attr->orig_dev != dev)
++			return -EOPNOTSUPP;
 +
- 	return ret;
- }
- 
-@@ -394,28 +398,27 @@ static void sparx5_mact_handle_entry(struct sparx5 *sparx5,
- 			break;
- 		}
- 	}
--	mutex_unlock(&sparx5->mact_lock);
- 
- 	if (found && !(mact_entry->flags & MAC_ENT_MOVED))
- 		/* Present, not moved */
--		return;
-+		goto out;
- 
- 	if (!found) {
- 		/* Entry not found - now add */
- 		mact_entry = alloc_mact_entry(sparx5, mac, vid, port);
- 		if (!mact_entry)
--			return;
-+			goto out;
- 
- 		mact_entry->flags |= MAC_ENT_ALIVE;
--		mutex_lock(&sparx5->mact_lock);
- 		list_add_tail(&mact_entry->list, &sparx5->mact_entries);
--		mutex_unlock(&sparx5->mact_lock);
- 	}
- 
- 	/* New or moved entry - notify bridge */
- 	sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
- 				  mac, vid, sparx5->ports[port]->ndev,
- 				  true);
-+out:
-+	mutex_unlock(&sparx5->mact_lock);
- }
- 
- static void sparx5_mact_pull_work(struct work_struct *work)
+ 		sparx5_port_attr_bridge_flags(port, attr->u.brport_flags);
+ 		break;
+ 	case SWITCHDEV_ATTR_ID_PORT_STP_STATE:
++		/* Ignore it from a bridge port other than the port itself */
++		if (attr->orig_dev != dev)
++			return -EOPNOTSUPP;
++
+ 		sparx5_attr_stp_state_set(port, attr->u.stp_state);
+ 		break;
+ 	case SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME:
++		/* Ignore it from a bridge the switch does not offload */
++		if (attr->orig_dev != port->sparx5->hw_bridge_dev)
++			return -EOPNOTSUPP;
++
+ 		sparx5_port_attr_ageing_set(port, attr->u.ageing_time);
+ 		break;
+ 	case SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING:
++		/* Ignore it from a bridge the port is not offloaded in */
++		if (!test_bit(port->portno, port->sparx5->bridge_mask) ||
++		    attr->orig_dev != port->sparx5->hw_bridge_dev)
++			return -EOPNOTSUPP;
++
+ 		/* L3 offload requires a VLAN aware bridge. */
+ 		if (!attr->u.vlan_filtering)
+ 			sparx5_rr_bridge_legs_flush(port->sparx5,
+@@ -173,6 +194,10 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
+ 		sparx5_rr_legs_reconcile_schedule(port->sparx5);
+ 		return -EOPNOTSUPP;
+ 	case SWITCHDEV_ATTR_ID_PORT_MROUTER:
++		/* Ignore it from a bridge port other than the port itself */
++		if (attr->orig_dev != dev)
++			return -EOPNOTSUPP;
++
+ 		sparx5_port_attr_mrouter_set(port,
+ 					     attr->orig_dev,
+ 					     attr->u.mrouter);
 
 ---
 base-commit: ffd713dc373629317dc374f71690dae61060ead0
-change-id: 20261203-sparx5-mact-entry-lock-74c403df781e
+change-id: 20261203-sparx5-vlan-filtering-other-bridges-6ce769bbbace
 
 Best regards,
 -- 
