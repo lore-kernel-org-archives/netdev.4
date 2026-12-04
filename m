@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422075;
-	b=jP1y4SSozJKhpF+25zMdB3eooOFARINCfssp1QqtcRGyuu6zVpxlXf66wdBb+H0DGFcL
-	 NXPFaVLbeM1/PJPuFESoj6J0a0V+qAmpxe6q/4IoE2IPLivn80HnkvlaqVs+Oogq9GhX+
-	 AaBwjjPMknNgvZYhN9uHe5Wx0NhgQ6mfgQcL4p5rl22t62WK8MAiVebW/yc5ZmxH7DUq3
-	 swnKz5v5ELV8cG2BJg2um6tcGROZFGdH7sq4pZAjIx6rR3pBBgZ1259pQhnGMUJRr3BuW
-	 9zcWKOj6XKiauTfPj/cRUuYsJtSprqCrNa+t4nKvq99RLLdswcYxpNH+aRKfppTLA8Q==
+	t=1796422071;
+	b=0QVsLOTaDAT1Xih5xqQyGjy/a2RitYf0GnqNhXwWlugar4DyrpUhxyX243vUAHH0xgsI
+	 8b2E4xmPT+v1312y+vbkzEVBytIf+HezW6cfKqp8vMyL/B0qRwAZA36ZYAfjnLbc+NioE
+	 wUyewgeNx8jWpSbmqvTu6dYehSHresBA0AMwXVM+aptikkOWk3YU0+meM7vLlv6bhVlFM
+	 q2t/AUGdw8WM7BonqFBFl5SWpRP2AhNwyZNo1DTOisHrj5PlsP7evWokqQNk77/flZhv4
+	 DVugJF7MNp3ZbzM5FX/b5a1BKGOaiJv8+/fYlsygfsKgpiQtXVNpEWgf9Siff8f2HmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422071;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
-	b=Q2ar9cQ/BKl3IRFMdwAW7vmwl9Y25j5h5aIxJN5R6PAjWTbaz1vtosSEXzBGLD/o970z
-	 KpOXC1CoF5cDb9oGnlMfBlaC+Pa2oUg5gmntW3ClrCAT33wBzd0nfZ6tFlUDjJuymDFzu
-	 ObM7sVUmdpffgpIvOScD6LYjiXuygyXY81Nd/rifRWt78XUGa49Bd8zKKjLa7r5tESFqK
-	 Oj2ssrTsQKdfEaRehhRoyfYZBjgvoDp8oNvgoxGAEF/Rf5rx41ka+4xtGbsYxoqOn/Jwd
-	 dbrg5yiDMYS5jchl5R/Kz7cMgiH5dKF5eEeT/4hcyF3pYx/Q3mcL2p3ImbmvBNhy6QQ==
+	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
+	b=0IOTg1OHYoee2DFYJUSZDdz2LbB8ne5qm1QemK/5N7IiGaZW3z1I+5AnVv+nNDMoSWYG
+	 ZbOa2DmPgZwk35RvgyhGxiiTrn28I5IdPBwrGFYDbuqs22sLIobzsMBhgMLAdcreKp0wj
+	 XEIFRkvSNqj3ft5ds2WgZ8Jh7vAV9HvySjoGytrbyI6MGGX3a27M7POsFUdCzh+/4xI/0
+	 9S96VJWrvYZJzEulh0hAwCFR1OJYu3L18QJlU1xNMcxY51mmPp+OaNt3yBBQ08nDVTTEv
+	 nfTqSTttuoLyrijbTVW+S1y1nLuHkiOJwjounoujrkpOki9J8/rISHWoREnIAZoXoIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65523606A339;
-	Fri,  4 Dec 2026 22:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7788606A322;
+	Fri,  4 Dec 2026 22:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A771F0093B;
-	Fri,  4 Dec 2026 22:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0FE1F0093B;
+	Fri,  4 Dec 2026 22:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422075;
-	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
+	s=k20260515; t=1796422071;
+	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E62ZoV8OaZRC4yoznKlPrzfW26LKynZuFtsiOqUHyyNIXhFjR4S0NJHVWx8IyZ8OE
-	 vVnJEmQ740I8pXW/x5IzLavUTVKmm3kUMh5tfStFpKLUKdm0NaEWvC71+/Gn0eN/tr
-	 NzkuGO26PvigejgQl++avtZYLotXAmwq+T+KCovNpF8a7KR/GHSVjSsb2Wgi5oDKYe
-	 lxZIbX64RZJXxEhaPi6jzwF8VAH1zaZYoSWte0PgdDbGlcEufpVQWyDFyNDscNppJ6
-	 Xbycal3b8VvT4usVRQ682x7qvDft4UwE1ee28HuCkmE5/8N8bOgPTeGadhkE43ivLl
-	 B0ACJYiL68GWQ==
-Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
+	b=Wx14qzUUkfG2UuV5gGkqTKYymga++kwrE7SbxYWP/R8xXp6W6Qlnz1OYviFUMJRQg
+	 1ckaEacovLw7rgI8vc4QSwDRJhrgGAE6K+0bUyC/aBHMaf6LoH8Xf+fB+BbjEiZwrs
+	 I4Bf0/3+dZT0xN8TBYH/QmAcXKcCP7nBIleYZQvCkIt0DB8ncXG2+8cH9XAQHubIAO
+	 8jmrQ/Dv6qb4U6uIqyuYEM2wuS1tJ9lhQIsbSZUXP5p6ZEbEqZuJFBZQ3PFlPx774c
+	 SFjAmvY7SefM8+lFK47eEOvonC2dT/uvZ08iPKXNp/Sm8M5UOUw15+BgMREYheFdKP
+	 ehqA7/XXRPtwg==
+Subject: Re: [PATCH net 03/10] inet: frag: reject fragments with mixed
+ readability in reassembly
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -52,10 +53,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:53 +0000
-Message-ID: <179642207345.3146.9826928279954710925@kernel.org>
-In-Reply-To: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
-References: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+Date: Fri, 04 Dec 2026 22:07:49 +0000
+Message-ID: <179642206934.3146.322907419982921858@kernel.org>
+In-Reply-To: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
+References: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -80,223 +81,175 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch only closes part of the bug class it describes.
-- [Low] After this patch, a NULL return from tls_strp_skb_copy() can mean
-  two things.
-- [Low] tls_strp_check_queue_ok() now also rejects unreadable skbs, but
-  its comment still says only "Make sure there's no duplicate data in…
+- [Medium] The patch propagates head->unreadable to the wrapper skb that
+  inet_frag_reasm_prepare() (net/ipv4/inet_fragment.c) allocates when…
+- [Low] The commit message says the patch will "reject a fragment" when
+  its readability differs from the queue's.
+- [Low] The commit message gives two triggers for mixed readability.
 
 --
 
-tls: reject unreadable skbs in tls_strp
+inet: frag: reject fragments with mixed readability in reassembly
 
-This patch makes tls_strp reject skbs with unreadable (net_iov) frags. It
-adds readability checks to tls_strp_check_queue_ok(), tls_strp_copyin()
-and tls_strp_skb_copy(), and aborts the parser with -EFAULT when it finds
-unreadable data. It also changes the WARN_ON_ONCE() around skb_copy_bits()
-in tls_strp_skb_copy() into a checked failure path.
+This patch makes inet_frag_queue_insert() reject a fragment when its
+readability differs from the fragments already queued, in the same way
+as the existing secpath check. It also copies head->unreadable to the
+wrapper skb that inet_frag_reasm_prepare() allocates when the first
+fragment already carries a frag_list.
 
-> diff --git a/net/tls/tls_strp.c b/net/tls/tls_strp.c
-> index 53d3256d0114a..a9e49384a1692 100644
-> --- a/net/tls/tls_strp.c
-> +++ b/net/tls/tls_strp.c
-> @@ -45,6 +45,11 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
->  	struct sk_buff *skb;
->  	int i, err;
->  
-> +	if (unlikely(!skb_frags_readable(in_skb))) {
-> +		tls_strp_abort_strp(strp, -EFAULT);
-> +		return NULL;
-> +	}
-> +
->  	skb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,
->  				   &err, strp->sk->sk_allocation);
->  	if (!skb)
-> @@ -53,9 +58,13 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
->  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
->  		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
->  
-> -		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
-> +		if (unlikely(skb_copy_bits(in_skb, offset,
->  					   skb_frag_address(frag),
-> -					   skb_frag_size(frag)));
-> +					   skb_frag_size(frag)))) {
-> +			kfree_skb(skb);
-> +			tls_strp_abort_strp(strp, -EFAULT);
-> +			return NULL;
-> +		}
+> Mixing readable and unreadable fragments in the same
+> reassembly queue (for example, when fragments split across a devmem queue
+> and a normal queue, or when a size-threshold spill places only larger
+> fragments in unreadable netmem) produces a mixed-readability reassembled
+> skb that fails on delivery with -EFAULT or -ENODEV.
 
 [Severity: Low]
-With this change, a NULL return from tls_strp_skb_copy() can mean either
-of two things. It can be a transient alloc_skb_with_frags() failure. It
-can also be a permanent fault, where tls_strp_abort_strp(strp, -EFAULT)
-has already set strp->stopped and sk_err.
 
-The callers still turn every NULL into -ENOMEM:
+Can the size-threshold example happen in this tree?
 
-tls_strp_copyin_skb():
-	nskb = tls_strp_skb_copy(strp, in_skb, offset, chunk);
-	if (!nskb)
-		return -ENOMEM;
+Both devmem and io_uring zcrx bind through
+netif_mp_open_rxq()->__netif_mp_open_rxq(), and that function refuses a
+non-zero header-data-split threshold:
 
-tls_strp_msg_cow():
-	skb = tls_strp_msg_make_copy(strp);
-	if (!skb)
-		return -ENOMEM;
-
-tls_device_reencrypt() passes the tls_strp_msg_cow() error up. Also,
-tls_rx_one_record() in tls_sw.c returns -ENOMEM when
-tls_strp_msg_detach() returns NULL. Could recvmsg then report ENOMEM while
-sk_err on the lower socket holds EFAULT?
-
-In copy mode, tls_strp_check_rcv() also treats this as memory pressure:
-
-	if (tls_strp_read_sock(strp) == -ENOMEM)
-		queue_work(tls_strp_wq, &strp->work);
-
-The queued work only exits because strp->stopped happens to be set.
-
-In practice, the new !skb_frags_readable(in_skb) check here doesn't seem
-reachable:
-
-- From tls_strp_copyin_skb(), tls_strp_copyin() checks first.
-- From tls_strp_msg_make_copy(), the anchor's unreadable bit is copied
-  from first, which tls_strp_check_queue_ok() has already validated.
-
-That leaves only the skb_copy_bits() failure branch, i.e. the nested
-frag_list case described below.
-
-Would returning ERR_PTR(-EFAULT), or passing the error back through an int
-pointer, better match the commit message's "abort stream parsing cleanly
-with -EFAULT"?
-
->  		offset += skb_frag_size(frag);
->  	}
->  
-
-[ ... ]
-
-> @@ -349,6 +358,12 @@ static int tls_strp_copyin(read_descriptor_t *desc, struct sk_buff *in_skb,
->  	if (strp->msg_ready)
->  		return 0;
->  
-> +	if (unlikely(!skb_frags_readable(in_skb))) {
-> +		tls_strp_abort_strp(strp, -EFAULT);
-> +		desc->error = -EFAULT;
-> +		return 0;
-> +	}
-> +
-
-[Severity: Medium]
-This only checks the unreadable bit on the head in_skb. Can a readable
-head skb still carry unreadable skbs on its own frag_list?
-
-skb_copy_bits() recurses into frag_list members and returns -EFAULT for
-any member where !skb_frags_readable() is true. tls_strp_copyin_frag()
-still ignores that return value, both in the header copy and in the "Load
-up more data" loop:
-
-tls_strp_copyin_frag() {
+net/core/netdev_rx_queue.c:__netif_mp_open_rxq() {
     ...
-		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
-					   skb_frag_address(frag) +
-					   skb_frag_size(frag),
-					   chunk));
-
-		skb->len += chunk;
-		skb->data_len += chunk;
-		skb_frag_size_add(frag, chunk);
+	if (dev->cfg->hds_thresh) {
+		NL_SET_ERR_MSG(extack, "hds-thresh is not zero");
+		return -EINVAL;
+	}
     ...
 }
 
-If that happens, isn't this still the case the commit message describes:
-"triggers warnings and advances skb lengths over uninitialized memory when
-skb_copy_bits() fails"?
+With hds_thresh == 0, the payload of every packet on a memory provider
+queue goes to net_iov frags. Drivers also cannot copybreak net_iov
+memory. So a threshold-based mix within one queue does not look possible
+upstream, and only the cross-queue case seems to apply to current
+kernels.
 
-The pages come from alloc_page() in tls_strp_read_copy() and are not
-zeroed. tls_rx_msg_size() would parse those bytes, and they would then be
-passed to decryption. For a record with decrypted set and mixed_decrypted
-== 0, which goes through tls_strp_copyin_frag(), the bytes would be
-treated as plaintext.
+That example may come from the per-socket devmem RX work mentioned
+later in the message. Could it be dropped or qualified, so stable
+backporters get an accurate picture of the exposure?
 
-The path would be:
-
-tls_strp_read_copy()
-  tls_strp_read_copyin()
-    tcp_read_sock()
-      tls_strp_copyin()            <- head check passes
-        tls_strp_copyin_frag()
-          skb_copy_bits()          <- -EFAULT on a frag_list child, ignored
-
-tls_strp_check_queue_ok() has the same gap. It checks each top-level queue
-skb, but not the skbs on their frag_list.
-
-As far as I can tell, the merge path in skb_gro_receive() and
-tcp_gro_receive() doesn't compare unreadable between p and skb before
-chaining onto frag_list. It checks pp_recycle, zcopy and decrypted, but not
-readability. The series adds a mixed-readability rejection for IP defrag,
-but I couldn't find an equivalent for GRO.
-
-I also couldn't find a concrete in-tree producer of a readable head with an
-unreadable child, since devmem RX needs tcp-data-split with hds-thresh=0.
-So this may be theoretical.
-
-This patch already converts the same pattern in tls_strp_skb_copy().
-Should the two skb_copy_bits() calls in tls_strp_copyin_frag() also abort
-with -EFAULT and return an error, without advancing skb->len,
-skb->data_len and the frag size?
-
-[ ... ]
-
-> @@ -438,6 +453,8 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
->  	u32 seq;
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> index f330d0a398233..caf07cf1a411c 100644
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
+> @@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+>  {
+>  	struct sk_buff *last = q->fragments_tail;
 >  
->  	first = skb_shinfo(strp->anchor)->frag_list;
-> +	if (unlikely(!skb_frags_readable(first)))
-> +		return false;
->  	skb = first;
->  	seq = TCP_SKB_CB(first)->seq;
->  
-> @@ -449,6 +466,9 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
->  		remaining -= skb->len;
->  		skb = skb->next;
->  
-> +		if (unlikely(!skb_frags_readable(skb)))
-> +			return false;
-> +
+> -	/* The reassembled skb keeps the first fragment's secpath. */
+> -	if (last && !secpath_equal(last, skb))
+> -		return IPFRAG_MIXED_SECPATH;
+> +	/* The reassembled skb keeps the first fragment's secpath and
+> +	 * readability state.
+> +	 */
+> +	if (last) {
+> +		if (!secpath_equal(last, skb))
+> +			return IPFRAG_MIXED_SECPATH;
+> +		if (skb_frags_readable(last) != skb_frags_readable(skb))
+> +			return IPFRAG_MIXED_READABILITY;
 
 [Severity: Low]
-This isn't a bug, but the comment in tls_strp_check_queue_ok() still only
-mentions the old checks:
 
-	/* Make sure there's no duplicate data in the queue,
-	 * and the decrypted status matches.
-	 */
+The commit message says this will "reject a fragment". Don't the
+callers end up discarding the whole datagram instead?
 
-Should it also mention the readability check?
+In ip_frag_queue(), every error except IPFRAG_DUP falls through to
+discard_qp:
 
-A false return now has two meanings. It can mean the zero-copy anchor isn't
-usable but copy mode will work, as before. It can also mean the data is
-unreadable and copy mode can't help. Both callers in tls_strp_read_sock()
-still handle it the same way:
+net/ipv4/ip_fragment.c:ip_frag_queue() {
+    ...
+insert_error:
+	if (err == IPFRAG_DUP) {
+		SKB_DR_SET(reason, DUP_FRAG);
+		err = -EINVAL;
+		goto err;
+	}
+	if (err == IPFRAG_OVERLAP)
+		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
+	err = -EINVAL;
+discard_qp:
+	inet_frag_kill(&qp->q, refs);
+	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
+    ...
+}
 
-	if (!tls_strp_check_queue_ok(strp, strp->stm.full_len))
-		return tls_strp_read_copy(strp, false);
+ip6_frag_queue() and nf_ct_frag6_queue() also treat any non-DUP error
+as a failure.
 
-With qshort == false, tls_strp_read_copy() allocates up to
-TLS_MAX_PAYLOAD_SIZE + PAGE_SIZE worth of pages and switches to copy mode.
-It then calls tls_strp_read_copyin() and ignores the return value.
+So a single fragment that lands on a queue with different readability
+kills the queue and drops every fragment already queued. One example
+is a non-first fragment that RSS hashes away from the devmem queue.
 
-Only after that does tls_strp_copyin() abort on the unreadable skb, and the
--EFAULT is only visible through strp->stopped and sk_err. The pages are
-freed later on tls_strp_done(), so nothing leaks.
+Dropping the datagram matches IPFRAG_MIXED_SECPATH. However, the skb is
+freed with the default NOT_SPECIFIED drop reason, and there is no
+dedicated counter like IPSTATS_MIB_REASM_OVERLAPS. Only REASMFAILS goes
+up.
 
-Would it be cleaner to abort directly from tls_strp_read_sock() in the
-unreadable case, rather than setting up copy mode first?
+Would a specific drop reason or counter be worth adding? Could the
+commit message also say that the whole datagram is discarded?
 
->  		if (TCP_SKB_CB(skb)->seq != seq)
->  			return false;
->  		if (skb_cmp_decrypted(first, skb))
+> +	}
+>  
+>  	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
+>  		return IPFRAG_TOOBIG;
+> @@ -639,6 +645,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+>  		head->truesize += clone->truesize;
+>  		clone->csum = 0;
+>  		clone->ip_summed = head->ip_summed;
+> +		clone->unreadable = head->unreadable;
+>  		add_frag_mem_limit(q->fqdir, clone->truesize);
+>  		skb_shinfo(head)->frag_list = clone;
+>  		nextp = &clone->next;
+
+[Severity: Medium]
+
+With this propagation, can the devmem receive path actually deliver
+the nested layout built here? After this branch the chain is:
+
+  head->frag_list  = clone
+  clone->frag_list = original frag_list of the first fragment
+  clone->next      = later fragments (nextp = &clone->next is used by
+                     inet_frag_reasm_finish())
+
+tcp_recvmsg_dmabuf() moves to the next skb with:
+
+net/ipv4/tcp.c:tcp_recvmsg_dmabuf() {
+    ...
+		skb = skb_shinfo(skb)->frag_list ?: skb->next;
+    ...
+}
+
+>From the clone, it goes down into clone->frag_list and follows that
+chain to NULL. It never comes back to clone->next.
+
+The bytes of the later fragments are never reached, and remaining_len
+stays non-zero. The result is -EFAULT, or a short read followed by
+-EFAULT on the next call.
+
+Before this patch, the readable clone failed earlier with -ENODEV:
+
+	if (skb_frags_readable(skb)) {
+		err = -ENODEV;
+		goto out;
+	}
+
+So this input is not a regression. But it also doesn't seem to deliver
+the "uniformly unreadable fragments to reassemble" case described in
+the commit message.
+
+The readable path, __skb_datagram_iter() via skb_walk_frags(), handles
+nested frag_lists, so only the devmem consumer disagrees with this
+layout. The accompanying KUnit test only checks the readability flag on
+the wrapper, not delivery.
+
+Hitting this needs an unreadable first fragment that already has a
+frag_list. One example is the inner first fragment of a tunnelled
+datagram that was reassembled itself, so it may be uncommon.
+
+Should tcp_recvmsg_dmabuf() walk nested frag_lists? Or should
+reassembly avoid building this layout when the head is unreadable?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
