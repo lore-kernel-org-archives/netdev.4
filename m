@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796383712;
-	b=XHcuQ35J6DGFyXKR/wzPLlf0qPK9aI+2RRnh331IuMZ1YuaKndCtrN9Foom/9zxBYcHP
-	 94fNx/DWKMFdRdsmjsEyJe/pULL5jY9z69PJtb+OIvW+4TCXtLav4zPQjZVM5myTJRv5m
-	 ZFvDK3f08CRKm7Idz/Z2tRJ+uj/QBrck72DV5Mqz6TBZx0hAGNJBS/zExEYd7eCPCTkRg
-	 Okwo3dxwhR6Zgy6Fp7qaYJHE0SEpP/HTIytnEOaQziAXUxhjBe7iWR0QE1XY5r46r/t8D
-	 Sv4NTnTz1XeXxC78j1/HUifPRnn6bUknNoxfAbFlyUyPwv3mylR625JDVJvAa8hvj9A==
+	b=rlu+ZjbOhTX0o4OfGmsTr/kqm5eQq5IdTCoIl7Zrgag3y8E1/5WSlAJXJBjilJkrN/ab
+	 sM8a8kvb6wBq5yTS7GIytKZLM8wNOtB4Qj51mCz0i2bZTvRrUR/IYxB/lQ1jJKjfS2ClS
+	 ojUlhjUQQIPE0F/PBdODnsMTzQieCX2dowln9BK4sumBFYOevzTrdp3YXiQ6oAaUsonor
+	 Yb/mTW9xq3StQI87z488KUlDXH3+nL2Mq8AFNnuT/JF/GUfVTBeBS7+TG+wfnI6Fx4GxN
+	 1bSd8yjs65jb9mSvozlrhtCppOJ0kL8Ayrd4N4ZLDS/NeP8u51txarIZD5crh+S+MJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796383712;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=u0AQVXAHY5HQBnxteID2Byy7SANe09Y7HqIRZA9dtlI=;
-	b=XM+2HDcSg2ai8OKlFYLcDN0dCuYr4bOUXeGkS20TMCh0Yfl3gKkTvU+5XB37CZE4bCqn
-	 04Gv33WruTBzsKLcJkvxDPSGIj5bPhM5fQ+LukMSbVxw7CuCBm0+5vWnwGDo/0xrRP7hm
-	 HryOwdo40mwpPi3as3lzr+/vUKnie/eo+Grd2r+iDYOy9xr5kyUq805ChVOBFwDaSTsCy
-	 uX6KDOSfkMm3V334++ROl4v0XTX+AklRmyPpS5nfi8gK2reNlpYu8etxAsQE9SdPK/d0I
-	 dDTWFFkw9Yk5HSelqSgUBWZhFHg+oxkS+LuHc7wOP+SCnOIYm9oLEr5/NtIPQRpbryw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=m1jipmCzfHsxClG17eA3xWSfJYg0CvPPZe0cX1HG0/A=;
+	b=ivhDMu9wEP7UaGNFV4yCpLbdq52eHk95XfaRK5qp/PrYvsSQiiu+ZiaoNdEfXeXmUI82
+	 TMsmuP0h2U1cM/Gzt6MCV5HA2Sxz7TmsoEFTyZKRal78xBZkz2fGLmh2LcCfFNsFY9ut9
+	 lQp90X9q7zPkOl0AqzCqYrrqewAq8zxzFwY4ofqQDyNnG5Ir9Bj/mzAHOz8PCCUXLa/Qd
+	 YcjXEVnGcGcGvUPycf/rnRf4sdT/eqHk9Kw7gC6zv79C5Pvo8wgSPyn2sE7x6APGRRO0D
+	 bkCssr1HT5CMbLnFbRq6KfmA67wbSxxXqaf/DdtZnleEEWAedSmr7msd6aKpSIKQAYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=vq7hsaP2;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="LG7Sw/gh";
+	arc=none smtp.remote-ip=195.10.208.52
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E07C606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7244F606A332;
 	Fri,  4 Dec 2026 11:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E07C606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7244F606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=vq7hsaP2
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LG7Sw/gh
 Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jgq4M4MdMzjP;
-	Fri, 04 Dec 2026 12:28:19 +0100 (CET)
+	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jgq4P28KyzLmPX;
+	Fri, 04 Dec 2026 12:28:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796383699;
+	s=MBO0001; t=1796383701;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=u0AQVXAHY5HQBnxteID2Byy7SANe09Y7HqIRZA9dtlI=;
-	b=vq7hsaP2QdexsjiaRb1fT4f6fmICV4FCS6CAc7dwpic5C+wwkvwRqBT283NTazuIToS28d
-	BiuLVc02A1gOnl8aiMQl3UYtEOFC0Bzp7w1FIH+2P9M3xKDARVXlWPZH3DdDbkzxs17apy
-	k9peaZXbHlwzUM8xxVMzdjVswQe0FOTqZcDZSSmM3iLjBVgh10cKMhIpqc8rm8IX+J1BMF
-	o3x1MIn0VdHBuP/tmNoACip72152WjSyHQI0p/eQOuc2QhY/b/y8fQRNpehSpcDikbSN1F
-	cem7QZUqAvObp9pw3pqik/VwJntwR8Qj/3xpOYZMx1OiysigdLBw+LdhSGdhqw==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m1jipmCzfHsxClG17eA3xWSfJYg0CvPPZe0cX1HG0/A=;
+	b=LG7Sw/ghhLIEwWTk6HM2Tw8vrWOqqACkU0JTGxSCjhWcz34SoanijdnFKkggBC3RE1XySP
+	RxAKGy7VkjOOikYqh8htDDdNWjxCTWvCezBmaa9VD5wd8Ac46RfwXsW5QtLUhRhlaHIlAu
+	d/2sXMaNZqJMBSL775aFVU1n91+BYrmHK0rbW//EiZ/TiKrAub+6x0ZJJRm9vpBE3l1adY
+	zaiTTEigIAIh1VNOYN3zkRGAApefk+yG1TExy8tW50N2kAzHAT4Jsbhr+EeZia1iSRsXqB
+	BUTedWhr7q2YkjVWeaRIabzpFn2M9nGw0Mir0gcymbbggxeCB/bA9ShZh+6jVQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -65,10 +66,12 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Simon Horman <horms@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH net-next 0/2] ipv6: keep fib6 node serials from going backwards
-Date: Fri,  4 Dec 2026 12:28:02 +0100
-Message-ID: <cover.1796382778.git.ralf@mandelbit.com>
+Subject: [PATCH net-next 2/2] ipv6: allocate the flush serial under each table's lock
+Date: Fri,  4 Dec 2026 12:28:04 +0100
+Message-ID: <97a514831d146250ac95222f55ee5a9334b624d1.1796382778.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796382778.git.ralf@mandelbit.com>
+References: <cover.1796382778.git.ralf@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,48 +82,71 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jgq4M4MdMzjP
+X-Rspamd-Queue-Id: 4jgq4P28KyzLmPX
 
-Hi,
+fib6_flush_trees allocates one serial and then walks the tables with
+__fib6_clean_all, which takes each table's tb6_lock in turn. A route
+change in a table the walk has not reached yet stamps its nodes with a
+newer serial, which the walk then overwrites with the older one, so the
+node's serial goes backwards.
 
-Two writers can give a fib6 node a serial older than the one it had,
-or one that fib6_new_sernum never allocates: ip6_link_failure writes -1
-into the node of a default route, and fib6_flush_trees allocates its
-serial before walking the tables, so it can overwrite a newer serial
-stamped by a concurrent route change.
+Allocate a fresh serial for each table once its tb6_lock is held, so
+that no writer can stamp a newer serial in that table before the walk
+does.
 
-Validating dsts by comparing serials by age, as Ido suggested [1],
-needs node serials to only move forward, so both writers have to be
-fixed before the respin of "ipv6: tie dst validation to the lookup that
-returned the dst" [2].
+This is a preparation for validating dsts by comparing serials by age,
+which needs node serials never to go backwards.
 
-Patch 1 stamps the default route node with a fresh serial on link
-failure, and patch 2 allocates the flush serial under each table's
-lock.
-
-[1] https://lore.kernel.org/netdev/20261203153447.GA3201592@shredder/
-[2] https://lore.kernel.org/netdev/cover.1795537128.git.ralf@mandelbit.com/
-
-Thanks,
-
-Ralf Lici
-Mandelbit Srl
-
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since v5 of "ipv6: tie dst validation to the lookup that returned the dst" [2]
-- Send 1/4 separately, without the Fixes tag. (Ido)
-- Add the fib6_flush_trees fix. (Ido)
-
-Ralf Lici (2):
-  ipv6: stamp the default route node with a fresh serial on link failure
-  ipv6: allocate the flush serial under each table's lock
-
  net/ipv6/ip6_fib.c | 13 ++++++++-----
- net/ipv6/route.c   | 18 ++++++++++--------
- 2 files changed, 18 insertions(+), 13 deletions(-)
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-
-base-commit: 8a3d0368f58e34e34d402718c7655811902a6bd4
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index c2ed54d39f9d..7a31490890d3 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -139,6 +139,8 @@ static int fib6_new_sernum(struct net *net)
+ 
+ enum {
+ 	FIB6_NO_SERNUM_CHANGE = 0,
++	/* A fresh serial for each table, allocated under its tb6_lock */
++	FIB6_NEW_SERNUM = -1,
+ };
+ 
+ void fib6_update_sernum(struct net *net, struct fib6_info *f6i)
+@@ -2337,6 +2339,7 @@ static void __fib6_clean_all(struct net *net,
+ {
+ 	struct fib6_table *table;
+ 	struct hlist_head *head;
++	int table_sn = sernum;
+ 	unsigned int h;
+ 
+ 	rcu_read_lock();
+@@ -2344,8 +2347,10 @@ static void __fib6_clean_all(struct net *net,
+ 		head = &net->ipv6.fib_table_hash[h];
+ 		hlist_for_each_entry_rcu(table, head, tb6_hlist) {
+ 			spin_lock_bh(&table->tb6_lock);
+-			fib6_clean_tree(net, &table->tb6_root,
+-					func, sernum, arg, skip_notify);
++			if (sernum == FIB6_NEW_SERNUM)
++				table_sn = fib6_new_sernum(net);
++			fib6_clean_tree(net, &table->tb6_root, func,
++					table_sn, arg, skip_notify);
+ 			spin_unlock_bh(&table->tb6_lock);
+ 		}
+ 	}
+@@ -2367,9 +2372,7 @@ void fib6_clean_all_skip_notify(struct net *net,
+ 
+ static void fib6_flush_trees(struct net *net)
+ {
+-	int new_sernum = fib6_new_sernum(net);
+-
+-	__fib6_clean_all(net, NULL, new_sernum, NULL, false);
++	__fib6_clean_all(net, NULL, FIB6_NEW_SERNUM, NULL, false);
+ }
+ 
+ /*
 -- 
 2.56.1
 
