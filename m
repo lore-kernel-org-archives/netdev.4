@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372723;
-	b=a1ihR9dsNGOi/Q9C0Xtz4Eo15+2ESJICKZTop0O1j92tiALvbJ521ZyfVa1H14jLG1Md
-	 w4p5Xo1FirhYxS8//579wrgUBxZI5i4P6iiFrMvqvyowA69SB0L9W7TMhxEmtxQz+lkd6
-	 mgBhb7c9aJ/p5QpWcfnsDFR2vvRAr3g1+ADJM4JGX43YlN2/THRh5UQZPGmCV8s7xIbMd
-	 odYOUfGLxCLEsAY3fG/4QZ3Hl4a1rZRQOrk5mvf38uJrKDAl5iykJR15Xe84LMrmxn3+F
-	 AyNy0zKqgiiTfeyzRVSsd/Lcaa2pD+AhGnAvk/Jh6ZTSuDmPy/KpWh362k8jzJCgtfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372723;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-	b=bGSwN1nvaP0aDBcYOMMFNWeU5kfvpSL4WkeZ9IusCKwOu/JhVeuy5bJkbut4XPKKGyKl
-	 uUs2Ny/VkSY6Po5iiN+DqH8x7HdGhzGPF9DYYCA/aofe71PPtNlHKt5Tr9oKkUN3BHhG8
-	 ME2+VUDMViooCisMhKLZyb4A2LjL2MgNTc8w3eImbZpai29dl+h8R18DBb8mbJdjeJpLg
-	 XmgEm1WJLHDc19jR0GTRjN76p+3xxcsKLMSrctV8DYFz15aIzF8l09yXTF6xa9OIT/5Um
-	 sA1vmBT4+NsGgn8/QBcI447DOcwHSel1cb/sTWVXmmTi3pgsZSobtwKkTPba+6vV9Zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XE32gSGL;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=knSz6xvf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.161])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796374029;
+	b=Mul0DdOPW2MaDiEaoOJU/e98en9Ntib1FzOdkF3qgJmby6KhFts9VVPUc+BHUVRDFhaw
+	 NUTQza2a4tOui/DaRRqp4eLwTIdiJc1qGhMGN84ehbARTSqPBv5RJiFvYpQuh5aerrLTX
+	 xc7rKe9aV6rgwHpqWWtQPUyn+5pUnbEeX4HkACpHwRpZmYCLXQRiaRI3yJSraYcP/HeBL
+	 +En/CERPS7UAZoRuQSGlQNFC+aYxmdUkp24iCGBtDqjUP9XtshjvLX7fgKA8ZDgNNlUsU
+	 ivQT5MT93um9uVG/33Vf4ijVD4Kbk10tfKum9TktwZnwrqd+PpJDDnmmzK57cYzif/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374029;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Xwi0G/VJTaJpVhIDoPpohCK1QvPx1LEnAwH1lIofpFg=;
+	b=lw96QTEFgXlPTK3hfLJbH10RDEvp8N0e3/d56MKDTk1xS1wcO0BUHguTFGixHgwkPbF1
+	 vZcj3f8FwL87MKZjhRr7BsVsm6EOoDwL8kHAECjXiAXe9a0XPoGFjYrzx9/0abIbcowkv
+	 vBzqJRYaGFFoRLFRDyvkeM7F/DllEOWi6qsbBDruyrlNcQvqVyvig1f0yik6op1PmUOq3
+	 mThOUqxZjU5o1iL7FsmcvYnTlef0qGiSU2tssq2khkRDOb2LrMcp+vreRVKcIzCJZwCZ+
+	 YDKgDNf6+m8L2lkTv7xlu1zGbu+wzZ7iVNbK7DsATxMmTB2j9XaglHpPV/d1gA/4CdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYLk+B8b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12972606A32D;
-	Fri,  4 Dec 2026 08:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12972606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA3A606A681
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XE32gSGL;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=knSz6xvf
-ARC-Seal: i=1; a=rsa-sha256; t=1796372713; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=c4JPdNKjwbRvzQUqIDrkaQBnkj/PSaciC6X2nCWueC7gNu40gUSu6yx3ISBs1wbRgt
-    jtCuCGH5MZ6Bfm3+kQ8hajLVEOiJfiS6dK/EMzGdh/aT6rsjZHm/iAyZ8bS0KRpPl5dN
-    q+Q7+S47fz34vPVvHuyodjRSQPxeVoztjpD0h+hhDY8zReTKgtjsHYdXJzGqSak2oBU3
-    lxZ5luFg9S2LU7VSopTI0WnNvyZh/cuTbt731QgEDLj/YIuHfZ0VO9YGHACBXXxK0IHM
-    YiftzHVjtxvpdT6rcheNiRqAZ2KL6RzMlTYjEINlwRwsJBUpdg6jxwrwj0eZw8aVWxZS
-    QG2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=rBfzLAf0rQdDxhsYaNe8boty25UIPg+DJfn8hvpgmOexeQaL0KbqJXbiKepJFbk0a+
-    pbGbSbSoJukecfW7IgvcsPFIL3SQ2Qv8vAMldvn/8uibLPMMJwsrtn4LCBqgHWamQ/oD
-    aeFYq19bQJ6jhydqi15EbXF0qAM9euJFwd+J9GZq5eJmfdNrhMpw37CbxrFbBPMYm2J+
-    AHtApdnzU2YqdywXbw21GX/QW9zgCwOP1xH1fp7l70PgbZ+R2ZhfPvgACMCdDAd8lg/b
-    K/G+GaYRpsh0OkCRDGBVJJrL5FFlY+5IqfBnI/sKFtp4CocgGqEczDRv6dpweyGT1Lv1
-    xIOg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=XE32gSGLz6v6Re7EDwWgCpFGDbUaz6r03cUUuaZQ9E0BrqZfZHCNML7OdGM7WvSqbG
-    G6+M7lWMqqgdZA4ZTBhe1Ns8E5OfsXlXVwgTUqejIkJRh0G4XNw+WahHD+0c6YlSFCdK
-    km4/9uOknhKYmI/SMhl9T92/2RN0JxwSxQHPWvbBy7xoI52xU2eWliTtQVgmhheB9cTs
-    eaNKPhN75Xl4Nc9284nlKiCzsfAh5qFqrXpL5bdwzvPmrNPd16l0mcHL1JYASnKt54HI
-    teix1zL6pw4m6ZOIF41tNPnf4NiyAn8KUbnvKpJTW4qbEUj0fDj+UutX77J2tZdjUy7P
-    0aXw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=knSz6xvfSHFNirlkqL9fhGhNDBM+oZ8oprkOk6sLIWbu/vxCZzCRzpG4Vr7jG3+dqh
-    mDKUM8Bf1CFfKz6EylCA==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B48PDW81
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Fri, 4 Dec 2026 09:25:13 +0100 (CET)
-Message-ID: <a6792ccb-6edd-4dd1-88c2-c98dc878f1c3@hartkopp.net>
-Date: Fri, 4 Dec 2026 09:25:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYLk+B8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B041F000C2;
+	Fri,  4 Dec 2026 08:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374029;
+	bh=Xwi0G/VJTaJpVhIDoPpohCK1QvPx1LEnAwH1lIofpFg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fYLk+B8bx5ek1RneGeNPVQIIbeOK2OllO6aH+8Uic8CR7terFbwepmBwdKAZhpCl2
+	 g5z2nYMPrwoys3HD5t3n/8KsIDtjXTf0maHIZU+mMvDe7/kku7jxAu7wgIAQdIBVNu
+	 2/t5U/a8d8ykvWQbpbjWB1XMzfAbgt7qDgwiymh0m69ip/CCELZXcHRdSHYgSo6Sy0
+	 fI5TJjBp7s/KHq8QSOAtPoZe/qG04k0BgDVVytgtkqA9A/6MiuITKq8f09naiFXnsr
+	 oQIJEvB8b/RyrBX6MYwUNlyy9azGuzcBjptQbHIhaSBncIOSZLnTdVCnSa1j9cdk2C
+	 uoWDtwP946/0Q==
+Subject: Re: [PATCH net] iavf: restore queues after failed VF reset
+From: netdev-bot+sashiko@kernel.org
+To: cldlss@gmail.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Fri, 04 Dec 2026 08:47:08 +0000
+Message-ID: <179637402858.3146.6755658258482535238@kernel.org>
+In-Reply-To: <20261203083936.79920-1-cldlss@gmail.com>
+References: <20261203083936.79920-1-cldlss@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,79 +63,328 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] can: gw: reject frame format changes in UID
- updates
-To: Hungyu Lin <dennylin0707@gmail.com>, mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org
-References: <20261204070726.53955-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261204070726.53955-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hello Hungyu,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-On 04.12.26 08:07, Hungyu Lin wrote:
-> UID updates replace only the modification rules of an existing gateway
-> job. The job keeps its original flags, while cgw_parse_attr() selects
-> modification functions using the flags supplied with the update. A
-> request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
-> operations on a Classical CAN job.
-> 
-> Require all flags to match when updating a job by UID. Changes to the
-> other flags are equally ineffective because the job keeps its original
-> settings.
-> 
-> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+Critical: 0 · High: 0 (1) · Medium: 5 · Low: 1
 
-Please add
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cc: stable@vger.kernel.org
+- [Medium] The patch replays the uc/mc addresses that iavf_disable_vf()
+  discards, but not the VLAN filters it frees in the same block.
+- [Medium] If iavf_start_queues() fails when called from
+  iavf_finish_config(), the error is only logged with netdev_err() and…
+- [Medium] iavf_disable_vf() now calls
+  netif_addr_lock_bh(adapter->netdev) and walks dev->uc/dev->mc whether…
+- [Medium] On resume, the new queue restart can be skipped and never
+  retried.
+- [Medium] iavf: iavf_add_filter() can miss re-arming MAC filter AQ after
+  VF recovery
+- [Low] The commit message misdescribes the history it cites.
 
-here.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  iavf_clear_mac_filters(), called from iavf_down(), runs…
 
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
-> Changes in v2:
-> - Reject changes to all flags, as suggested by Oliver Hartkopp.
-> 
->   net/can/gw.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/can/gw.c b/net/can/gw.c
-> index 8a5327d8a00e8..14fa2e5ef505c 100644
-> --- a/net/can/gw.c
-> +++ b/net/can/gw.c
-> @@ -1123,7 +1123,8 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
->   				continue;
->   
->   			/* interfaces & filters must be identical */
-> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
-> +			if (gwj->flags != r->flags ||
-> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+--
 
-I've looked into cgw_remove_job() where limit_hops is also checked to 
-identify the gw job:
+iavf: restore queues after failed VF reset
 
-         if (gwj->flags != r->flags)
-                 continue;
+This patch moves the queue start sequence out of iavf_open() into a new
+iavf_start_queues(). iavf_finish_config() now calls it when a registered
+netdev is still IFF_UP but the adapter is in __IAVF_DOWN after a failed
+reset. The patch also clears the uc/mc sync state in iavf_disable_vf() so
+the addresses can be replayed, and iavf_reset_step() reschedules
+finish_config when the netdev is running.
 
-         if (gwj->limit_hops != limhops)
-                 continue;
+> The 2023 revert removed dev_close() from reset failures while retaining
+> the removal of direct IFF_UP updates. Reopening the preserved interface
+> after successful reinitialization restores the missing recovery step.
 
-Therefore I would suggest to be consistent in the UID update:
+[Severity: Low]
+Is this description of the history accurate?
 
-	if (gwj->flags != r->flags ||
-	    gwj->limit_hops != limhops ||
-	    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+Commit 08f1c147b726 removed the direct IFF_UP clear from iavf_disable_vf()
+and added dev_close() on both reset failure paths. The revert d916d273041b
+then removed those dev_close() calls and kept the removal of the IFF_UP
+update.
 
+So the revert dropped a close. That close cleared IFF_UP and left it to
+the administrator to bring the interface up again. As far as I can tell,
+the driver never restarted the data path by itself after a VF disabled
+event.
 
->   				err = -EINVAL;
->   				goto out_free_cf;
->   			}
+Would it be more accurate to call the automatic restart new recovery
+behaviour, rather than a missing step being restored? The Fixes tag itself
+looks reasonable, since d916d273041b is where IFF_UP started to persist
+without queues.
 
-Many thanks,
-Oliver
+> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+> index 4de3ea8525b3f..c235c408f0a5b 100644
+> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
+> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
 
+[ ... ]
+
+> @@ -2027,33 +2030,44 @@ static void iavf_finish_config(struct work_struct *work)
+
+[ ... ]
+
+> +		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
+> +			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
+> +					       IAVF_FLAG_RESET_PENDING |
+> +					       IAVF_FLAG_RESET_NEEDED)) &&
+> +			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
+
+[Severity: Medium]
+Can this restart be skipped on resume and then never retried?
+
+iavf_resume() queues the reset task before it marks the device present:
+
+iavf_resume() {
+    ...
+	queue_work(adapter->wq, &adapter->reset_task);
+
+	netif_device_attach(adapter->netdev);
+    ...
+}
+
+netif_device_attach() takes neither RTNL nor the netdev lock.
+
+Suppose the VF was suspended with the adapter in __IAVF_DOWN and the
+netdev IFF_UP. On resume, iavf_reset_step() takes the !running branch, and
+the new iavf_schedule_finish_config() call queues finish_config.
+
+If iavf_finish_config() gets the locks before the resume thread reaches
+netif_device_attach(), netif_device_present() is false here. In that case
+iavf_start_queues() is skipped without any message.
+
+Nothing requeues finish_config after the attach. Would the interface then
+stay up with no data queues?
+
+> +			/* The netdev kept IFF_UP while the VF was down. */
+> +			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
+> +			err = iavf_start_queues(adapter);
+> +			if (err)
+> +				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
+> +					   err);
+>  		}
+
+[Severity: Medium]
+What happens if iavf_start_queues() fails here?
+
+It can fail in iavf_setup_all_tx_resources(),
+iavf_setup_all_rx_resources() or iavf_request_traffic_irqs(). The unwind
+frees the traffic IRQs and the Tx/Rx rings, and the adapter stays in
+__IAVF_DOWN. IFF_UP and __LINK_STATE_START stay set, because nothing calls
+dev_close().
+
+Nothing tries again after that:
+
+- finish_config is not requeued.
+- No reset is scheduled.
+- The watchdog does not restart queues in __IAVF_DOWN.
+
+Doesn't that leave the interface up with no traffic until a manual
+down/up, which is the state this patch is trying to fix?
+
+The running branch in iavf_reset_step() handles the same allocation
+failures by going to reset_err and iavf_disable_vf(), which leads to
+another watchdog reinit. Should this path have a similar retry?
+
+[ ... ]
+
+> @@ -3068,7 +3082,11 @@ static void iavf_disable_vf(struct iavf_adapter *adapter)
+>  		iavf_free_all_rx_resources(adapter);
+>  	}
+>  
+> +	/* Startup must be able to replay addresses whose VF filters are lost. */
+> +	netif_addr_lock_bh(adapter->netdev);
+
+[Severity: Medium]
+Can this take addr_list_lock before it has been initialized?
+
+dev->addr_list_lock is only initialized in register_netdevice():
+
+register_netdevice() {
+    ...
+	spin_lock_init(&dev->addr_list_lock);
+	netdev_set_addr_lockdep_class(dev);
+    ...
+}
+
+iavf_disable_vf() can run before the netdev is registered.
+
+During first probe, iavf_poll_virtchnl_msg() can schedule reset_task on
+VIRTCHNL_EVENT_RESET_IMPENDING. iavf_reset_step() then calls
+iavf_disable_vf() on the "Reset never finished" path, before the
+early-restart check:
+
+iavf_reset_step() {
+    ...
+	if (i == IAVF_RESET_WAIT_COMPLETE_COUNT) {
+		dev_err(&adapter->pdev->dev, "Reset never finished (%x)\n", reg_val);
+		iavf_disable_vf(adapter);
+		return;
+	}
+
+continue_reset:
+	/* If we are still early in the state machine, just restart. */
+	if (adapter->state <= __IAVF_INIT_FAILED) {
+    ...
+}
+
+A reset can also reach reset_err after iavf_init_config_adapter() sets
+__IAVF_DOWN but before iavf_finish_config() calls register_netdevice().
+That path ends up here too.
+
+With CONFIG_DEBUG_SPINLOCK this reports a spinlock with bad magic. With
+lockdep it reports "trying to register non-static key".
+
+Should the address lock and the unsync be skipped when netdev->reg_state
+is not NETREG_REGISTERED?
+
+>  	spin_lock_bh(&adapter->mac_vlan_list_lock);
+> +	__dev_uc_unsync(adapter->netdev, NULL);
+> +	__dev_mc_unsync(adapter->netdev, NULL);
+
+[Severity: Medium]
+Can the uc/mc addresses that are unsynced here get stuck on
+adapter->mac_filter_list without ever being sent to the PF?
+
+After iavf_disable_vf() the netdev keeps IFF_UP and stays present, so
+the core rx mode path (netif_rx_mode_run()) can still call
+iavf_set_rx_mode() while the watchdog sits in __IAVF_COMM_FAILED.
+iavf_set_rx_mode() has no IAVF_FLAG_PF_COMMS_FAILED or state check.
+Because the entries in netdev->uc and netdev->mc now have sync_cnt of
+0, __hw_addr_sync_dev() calls iavf_addr_sync()->iavf_add_filter() for
+each of them. They land on mac_filter_list with f->add set,
+IAVF_FLAG_AQ_ADD_MAC_FILTER is set, and the core lists are marked
+synced again.
+
+The next watchdog tick in __IAVF_COMM_FAILED then does:
+
+	adapter->aq_required = 0;
+	adapter->current_op = VIRTCHNL_OP_UNKNOWN;
+
+This drops IAVF_FLAG_AQ_ADD_MAC_FILTER but leaves the entries pending
+on the list. The polled init states up to __IAVF_INIT_CONFIG_ADAPTER do
+not set the flag again.
+
+When iavf_finish_config() later calls iavf_start_queues(), the
+iavf_add_filter() call for adapter->hw.mac.addr only re-arms the flag
+when it creates a new entry. If hw.mac.addr was already pulled in from
+netdev->uc, it takes the existing-entry branch:
+
+	} else {
+		f->remove = false;
+	}
+
+A bridge static FDB, a macsec upper device or PACKET_MR_UNICAST can
+put dev_addr into netdev->uc, and iavf_addr_unsync() already
+special-cases that.
+
+iavf_configure()->iavf_set_rx_mode() is then a no-op because every
+address is already synced, and iavf_up_complete() moves the adapter to
+__IAVF_RUNNING with the flag still clear. iavf_add_ether_addrs() is
+never called, so the multicast filters, including the IPv6
+solicited-node groups needed for neighbour discovery, and any secondary
+unicast filters are never programmed on the PF. Traffic for them is
+dropped until an unrelated address change sets the flag again or the
+interface is cycled down and up.
+
+Before this patch the core lists stayed synced across
+iavf_disable_vf(), so only addresses added in that window could hit
+this.
+
+Should iavf_add_filter() set IAVF_FLAG_AQ_ADD_MAC_FILTER whenever the
+existing entry still has f->add set? Or should iavf_set_rx_mode() avoid
+syncing while IAVF_FLAG_PF_COMMS_FAILED is set, so the replay happens
+from iavf_start_queues() as intended?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but there is a related
+locking problem. This hunk takes netif_addr_lock_bh() around
+__dev_uc_unsync() and __dev_mc_unsync(). iavf_clear_mac_filters(), called
+from iavf_down(), does the same unsync with only mac_vlan_list_lock held:
+
+iavf_clear_mac_filters() {
+	spin_lock_bh(&adapter->mac_vlan_list_lock);
+	/* clear the sync flag on all filters */
+	__dev_uc_unsync(adapter->netdev, NULL);
+	__dev_mc_unsync(adapter->netdev, NULL);
+    ...
+}
+
+Some writers of the address lists hold only addr_list_lock and not RTNL.
+One example is this path, reachable by an unprivileged
+IPV6_ADD_MEMBERSHIP:
+
+__ipv6_sock_mc_join()->__ipv6_dev_mc_inc()->igmp6_group_added()->
+dev_mc_add()
+
+Upper devices can also call dev_uc_sync() or dev_mc_sync() on iavf with
+only its address lock held.
+
+Can __hw_addr_unsync_dev() from iavf_down() race with these writers? The
+race would be on the netdev_hw_addr list and rbtree, and on the
+non-atomic sync_cnt and refcount updates.
+
+Should iavf_clear_mac_filters() also take netif_addr_lock_bh(), like the
+new code here?
+
+>  
+>  	/* Delete all of the filters */
+>  	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
+> @@ -3083,6 +3101,7 @@ static void iavf_disable_vf(struct iavf_adapter *adapter)
+>  	adapter->num_vlan_filters = 0;
+>  
+>  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+> +	netif_addr_unlock_bh(adapter->netdev);
+
+[Severity: Medium]
+The uc/mc addresses are now unsynced so that iavf_configure()->
+iavf_set_rx_mode() can replay them. What restores the VLAN filters that
+are freed in the same locked section?
+
+iavf_disable_vf() frees every entry on adapter->vlan_filter_list and sets
+num_vlan_filters to 0.
+
+In iavf_virtchnl_completion(), the VLAN replay for
+VIRTCHNL_OP_GET_VF_RESOURCES and VIRTCHNL_OP_GET_OFFLOAD_VLAN_V2_CAPS only
+re-marks entries that are already on that list:
+
+	if (!list_empty(&adapter->vlan_filter_list)) {
+		/* re-add all VLAN filters over virtchnl */
+
+Only iavf_add_vlan() creates new entries, and it is reached only from
+ndo_vlan_rx_add_vid(). The stack won't call that again for VIDs it already
+considers installed.
+
+netdev_update_features() in iavf_finish_config() doesn't push them either,
+because NETIF_F_HW_VLAN_CTAG_FILTER doesn't toggle.
+
+Cloud filters on adapter->cloud_filter_list are freed the same way, while
+tc still holds them.
+
+After the automatic restart in iavf_finish_config(), the primary MAC, the
+uc/mc addresses and the FDIR filters are restored. Would VLAN
+sub-interfaces and ADq filters be left with no matching VF filters?
+
+On a PF that enforces VLAN pruning, VLAN traffic would be dropped. On
+i40e, the forgotten VIDs would start being dropped once any new VLAN is
+added.
+
+Freeing the VLAN list predates this patch, and a manual down/up never
+restored it either. The commit message does say that reinitialization can
+replay the filters that were discarded.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203083936.79920-1-cldlss%40gmail.com
