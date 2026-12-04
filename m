@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411182;
-	b=T2fpVbfgRW7AO71i6MBMebcIjpqMY2ZqazbKS9L+iQPsfRFe0VmmlQLocPNyS1nlKe5A
-	 DzU7NRm+A11Vn8oCgqdG6njo0hm3JRtG4Ir8IPOQIg0MqGvAr2nTY/DDmqGC9LI/iB+Nv
-	 R8UoPX8wy4yjTYhgZ3/sIzIvM2F5X0q3FjlHUxlss+ZkxLItMwZrCTyyEX9Tq4J3b5X3g
-	 B+x7bjIYOK9AzEECtheRkGl1yBrwSaes1+6roq7vLPf6NRl+nMSfTorFY3hdMSoNCqoat
-	 ZKgAowv0dyzcE54moH762bVrfZJf6PjSZZhxSe17oauIKEgYfqzpX7r/J5rjB0xBU9g==
+	t=1796411224;
+	b=mQDcq8Iau/mNO9qlCSNEpMXqDhsqGPgIgvwcyayliFdX35vmOm8HezLFr5WU5Jo6TeSO
+	 fFi9YJPGI7sUijUCnCKhiJ0+eYnKxgyGxAjJWJ4NknbP1cG2f1vqei5I/TWKoBAdb2mLk
+	 B7Nns4kGj//E41xCpuOslLgeAXFrwwwdMyYLF2p46yRyqnPzU/epxjKDh6fgPp3PC0HN8
+	 ZRKMdVWDDvhrUhBAOkf9NGyTuf2cmeCci8jiWj4cT/qt1Jj1pv2LrCSxO8ds8yzA/gwth
+	 me0ziwYsCrEHRgrW9uKlg9iDIU116esP/379kRF0wRaKu8glo8yAjl4Ffzgc8DdDBzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-	b=fS/6SGY7RcM8zofghKvnvIeN9LKY7B7TVoF6ooLg9+/cVzwXEoFkHCZNcRPrI5oGeWTe
-	 zR0hmWHeBPC/mHiVMWBr3vEk51O5xIy/0HRACAC9sbIrwCSrACoqr4kOdasy9VOZZezHP
-	 7b1hLGBI6b/1+/MD8h6rsuS+FoO2EWaMV5b9L1sWP0aXQvzh7xsPAgPYXO2mOJkb5pg8L
-	 H7ICYNYPrbSEkntSFkgkp5V2VehPTCeQGb1WyT/0gEyVFIemZDh+WGXJBXqrnV/VGcR0N
-	 y5hLEFG7UR/XzuebLpRZXXFnYHWd00erpPQUfW4jXIuDJ/8vxkBsZ2waupheVm2athw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411224;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
+	b=ifZQgql9K5yGFSrpZmoQEsgif7IyOVTDA+uxZFescfP5w9xUIog5F+jEcPJBywLQGGoM
+	 uUQuBwae8Sm85gI5QaRWvbYwIhnA2E26s/AuXzguD5gbX0nSMak5LKgtmwtQOtPmDNCnP
+	 E2V8OyrOzA/uqF6Mp6ZJZJoqabR920EHQZyzMjxS9KtFG/xjn0ibR+FiwR5cefVayzRJ1
+	 nAFV9bVMvG5fmao1wv/sUs/wX+El/HPE9is+gqc1RFd5abROljTtd83Zd/5t1FNj88oz5
+	 eq/38oTgDUe63c2gdGsnzpum60OgDHlnYMRHcA2ZsvhvM1YQ8weMpeIGrS5Jru0UAKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+TluDa0;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA8C606A685
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 19:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EA8C606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3312606A339;
+	Fri,  4 Dec 2026 19:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3312606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+TluDa0
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385c497bf94so2911035eec.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 11:06:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411179; x=1797015979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-        b=e+TluDa0YWXBFu4ETHGE4MsRs48Tz6PSuHLjh9aKBKhJ6RVhtv7JVAsFBjctRjmhV0
-         0IlGursjcVZxMnt5L9PGdUUnN9toYXz7B3Xe9DyAVPGujCkdOEUm9vF9Dxcaq214OEhU
-         txfUFzy8XwFEcyxyRB3Cj4G45I8qxCJShvTnAl7nwGUg/v9yeeUQk//5rbW2dP34NNMN
-         DfpT6izP/AgtTSbb6f9CvRpW/bCjXIXTXQ5Xw5aUoLuNMlHtbC1V7osd2HLSbGFzI/Wv
-         vLlMpM/gMqJY1pM3sKx0xEPRA/8bUD7Xff9secsEourR95bA41YeZfc8BRB/InWIcPKL
-         O5Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411179; x=1797015979;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-        b=tNgqU8Jan2nJv4/BuCeW18gBwq26oX7pePGAqTi0pBCh4oy4t3UPJFukaWt/hF6zUl
-         RZjRmPoyTVlUIPOR3suTxR8OiIegJaguKP8bM4hdgjDi3e41/Q2RyvutdfG2jcP9ihTy
-         yIlLOrbX2hzGZ2Q1bg9kzg/2bwA7au+z3c7LTJ2/TpsLZXB2Ja8YCaQ6KAH/U/9MIPaQ
-         F1gFvO8CTCOBsOr5AmuwFyRV8tpv0XVKJWjOba4VBTLWHakLC/mjQgfZQMu4u51O8oos
-         Lh4J5JlgvepD8FNDDVt4LHS6hf/MOoCet+ZM7utSgZnvT+UT8ZNbiTC362rEGw8mBQxH
-         myIQ==
-X-Gm-Message-State: AB4q+uHg28Q1J8rfIRXrE7XLDTxqFesfj+mso353syooeT5+VQPnecAX
-	HA244YNklyQnc3rQD5FTokoK56A+WHJZVnv/KOlruhExgGJNcvryJsJdzHl6+SD1
-X-Gm-Gg: AZFdTZd8PQZe5c5PE5gNc9q7YevCgjC3Eg2nENGTAU/XFJfaPF+uQt1UMH90B2e2AO8
-	5jJJn2XWfxZRlgdd9ZGEEez7OZy/bgqakjtofsmzeTH7x+IfNNOEEt8Z3GCW4GqOSHn65W2Cz1b
-	0IwBJER2u9aac4SzAMCsLPBOEqFH0+3AXf6ACyi8v8Ic+bWkYAiGgSE6rJ5SVOgv+J3Jig2URlh
-	qR2lEz9AQOxl5KSawuayGGC8c+4QY+TBvpcbSkkMxjJpZPqqsPZISfI6GdNwL4Kl9rDvRspyuhU
-	1UcSboMvxEXZ6xw10VifgZEL9Us+E14cxwM2SnIWoAIpMSu5hspTcEOwYXdiszvgmc71+HgKaYL
-	ZBxbNssMVt5crCmU2sydPvAHk9qfkRF2+PuRoFQVH2FEWUQJj6FdZULIBf3wOz5AdtKvxuXJ/IQ
-	t1oyfL7QiAvyE/t5Me1dma8Gz7ZULo12Isl6Wz+64VSpnbpI1pbUMa1gP0G3Y5JbPcMgfeFmLdh
-	7qeHE9At++RIRK4Pl6jkL0w8m/l1Os5tT0ZReDTBaQv6hjjDQao0SLmDBmQMAzmlW1XBSB17V68
-	UxLhM+++EpAJJxFJcfDByfWzZxzYyRwtcNvbQ//KTwYdlOLInnqBhUnQsJ6EyXKRvAIqd5lElGM
-	mglzBvCwqUCr03ov/EY5HNJnp8bdP
-X-Received: by 2002:a05:7301:7109:b0:387:5351:9efb with SMTP id 5a478bee46e88-38753519f56mr2493650eec.32.1796411179053;
-        Fri, 04 Dec 2026 11:06:19 -0800 (PST)
-Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:ac2:3b38:fcf4:51a7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10400518eec.5.2026.12.04.11.06.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:06:18 -0800 (PST)
-From: "Hemendra M. Naik" <hemendranaik@gmail.com>
-To: netdev@vger.kernel.org
-Cc: jiri@resnulli.us,
-	jhs@mojatatu.com,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	vishy0777@gmail.com,
-	tahiliani@nitk.edu.in,
-	"Hemendra M. Naik" <hemendranaik@gmail.com>
-Subject: [PATCH iproute2-next v10 2/2] tc: pie: print avg_dq_rate in human-readable format
-Date: Sat,  5 Dec 2026 00:35:38 +0530
-Message-Id: <20261204190538.642275-3-hemendranaik@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204190538.642275-1-hemendranaik@gmail.com>
-References: <20261204190538.642275-1-hemendranaik@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcL-004wbY-Lc; Fri, 04 Dec 2026 20:06:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
+	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
+	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
+	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
+	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
+	Yf5YIeqQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZYc9-0044Vm-TQ;
+	Fri, 04 Dec 2026 20:06:38 +0100
+Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+Date: Fri, 4 Dec 2026 20:06:36 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,53 +66,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Print avg_dq_rate using tc_print_rate() instead of displaying the
-raw bytes/second value.
+On 12/1/26 02:06, Bobby Eshleman wrote:
 
-This converts the kernel-provided rate to a human-readable bits/second
-string (for example, 10742Kbit), consistent with how other tc
-schedulers display rate statistics.
+>  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+>  {
+> -	return vsock_net_mode_global(vsk);
+> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+>  }
 
-Update the tc-pie(8) example to match the new output format.
+> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+>  	struct virtio_vsock *vsock;
+>  	bool seqpacket_allow;
+>  
+> -	if (!vsock_net_mode_global(vsk))
+> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+>  		return false;
 
-Signed-off-by: Hemendra M. Naik <hemendranaik@gmail.com>
-Signed-off-by: Vishal Kamath <vishy0777@gmail.com>
-Signed-off-by: Mohit P. Tahiliani <tahiliani@nitk.edu.in>
----
- man/man8/tc-pie.8 | 2 +-
- tc/q_pie.c        | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+I was comparing this with other transports and noticed
 
-diff --git a/man/man8/tc-pie.8 b/man/man8/tc-pie.8
-index 5a8c7820..ec0d4af2 100644
---- a/man/man8/tc-pie.8
-+++ b/man/man8/tc-pie.8
-@@ -115,7 +115,7 @@ is turned off.
-    qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20
-     Sent 63947420 bytes 42414 pkt (dropped 41, overlimits 0 requeues 0)
-     backlog 271006b 179p requeues 0
--     prob 0.000092 delay 22200us avg_dq_rate 12145996
-+     prob 0.000092 delay 22200us avg_dq_rate 10742Kbit
-      pkts_in 41 overlimit 343 dropped 0 maxq 50 ecn_mark 0
- 
-  # tc qdisc add dev eth0 root pie limit 100 target 20ms tupdate 30ms ecn
-diff --git a/tc/q_pie.c b/tc/q_pie.c
-index 04c9aa61..97690d49 100644
---- a/tc/q_pie.c
-+++ b/tc/q_pie.c
-@@ -220,8 +220,8 @@ static int pie_print_xstats(const struct qdisc_util *qu, FILE *f,
- 	print_string(PRINT_FP, NULL, " delay %s", sprint_time(st->delay, b1));
- 
- 	if (st->dq_rate_estimating)
--		print_uint(PRINT_ANY, "avg_dq_rate", " avg_dq_rate %u",
--			   st->avg_dq_rate);
-+		tc_print_rate(PRINT_ANY, "avg_dq_rate", " avg_dq_rate %s",
-+			      st->avg_dq_rate);
- 
- 	print_nl();
- 	print_uint(PRINT_ANY, "pkts_in", "  pkts_in %u", st->packets_in);
--- 
-2.34.1
+static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
+					u32 port)
+{
+	return true;
+}
 
+static bool
+vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+{
+	return vsock_net_mode_global(vsk);
+}
+
+If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
+seqpacket is not. Just checking, was this the intention?
+
+thanks,
+Michal
