@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400267;
-	b=r1L1FV5Is0DaS5lkB/D9YP2I4TDyQ4tiu3DPbthwsVIJe/xN24aFaF2lm2fDPRjvxfpp
-	 GLXA2ZCiDYU+J9/wPg4QuV/34PnclZeSYAyHu3IQlYNTyySWHWWdFZdEAeLlJLY/+49Y1
-	 U6NqNMSEM+yjPpOrEfud/WPnURrs3qrZSboeeE5MRhkDIL1BIBORD+P7E+URYjVzw0URM
-	 uquve7+ONilKTjTIq2yexetMQlnCuJbm/Nil0Q4nSqh/ZLzgjBD+2YiABSaxl9ikPYpC0
-	 BbOmazR9+L3fQOXeBvlHUpyUVb5t5xSloy5iWMDDHA6M50Zz2KyBN/NHPz4ohy6aSgA==
+	t=1796400275;
+	b=T5EIj0ZNY3noWQ9X3Ji99AbnCprXOjTZTfkl9EMkq6pAx1BLge4uP73Jmo8u15z3lA84
+	 YpzkgG/szPBlJFAIcSHquxc7+zxoMSzGVjnktBf1YrJ13OhEeQIjlTZKCGaaM9/xfjmIv
+	 zPEGZlxf0Yd0pP9Zml+xKMvLQsSbWRvTXCN/PvZFjYd+ipORJ8xK3eRwj3yew7iIkl3Q5
+	 k24VPQxz+6vdXJBGjRYzJ1vzoiZFcP5YM326bSp8a2HgFgJlW2H0FO57/0xNCb90T3GOp
+	 kKSVWWQeMiKdr1tgHTdzERkLYODW3d53HRzj5MCK/B03ia28EUaFRfxshIDbFFf3cvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400267;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=x9OqIc+tSjqdCxVY1v8EzUpC8yItTb4jAcC14xfZrzM=;
-	b=1YcozIkw+nB6g/MaHv8Zp9iicKFiyaUhg6e9cYfFVomquG1nmnUh+sf7vjXiSEi1p3aK
-	 9VDSqSKVr0YU90h+ZMtBOPVAIgC4w9QWBWQ+Dvk2a1QfZ3AqHaZrpGRP2asizuR92MgFg
-	 BUkBv02szeBxY6C+HKGe+cwPuC6TGDr6bxXI3pmbTFuB+HyT9r8Z1Fl0+0kL3d68S4tYd
-	 PqAT8zEqrhDZngfWlBU9Gq9jrtcgKyLfBPFFR4MxLlv+BUJ60thEd/Tt7dsHupsFKLPBT
-	 da8Tk3TkA3+xTcpOtJtAC/4xPNCFBvbrgzzrBEJSVUP2Rcwkj4TrAfX+Ap4a5c9FJSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
+	b=HWozhLPjehCTgQ1GbBh7Fx/Gxp70sh9jERRenOLyMRezr8uQG0a4DTYf/RCY+38ZfDh+
+	 f+ZAAGDE0y2KbG3K9AQkH1ZSm3yDBKGxJlQjDsXdVLv7PxalqqBAy9pzsm0fiHq6avFWQ
+	 tSCOHEJWsdWAsDOojM+BQKRufdG5s9ScslwnzrvxZrxnmEXE0MAmD/LuVY08yaBgINXTH
+	 Gp9+D/uWrIt4J0Gek+W3EnWJR/sYLSDM5MeH+7CNX5u6o75lsX2jVMx2sainfpMXIR2IY
+	 b2cVCTKoDxHHh9OJpC9ZHRFEUNunzOe0Z3Llu87nA6og7wvBSM1drC/v5gEZPyDqSrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E0pTU3Hc;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NO4CGWjD;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333C1606A338
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 16:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 333C1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD0A606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 16:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD0A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E0pTU3Hc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796400267; x=1827936267;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=vj0a+WGsIE2te8RIrO+vgFA7cWq4GlU7haMGhJ/8GYE=;
-  b=E0pTU3Hc/La5cvRqfqc+s/FUp9lh7FuAks5KyB0PuFJTJNAi8V9IAQML
-   /o1/hqum2Li+xdssYobhYVs3vStojzKVg65e+aToHSqsooBxHoIGe9A0A
-   AFh9nVakUbkrPjVRbqHBBtW3/jx+x5ytFjw4nR4HeKiZHkOLH/Oo1uZXj
-   fUTKklxniEHuDW2vPkqwXl6SIJH5QORBu7AlgUOOqWa/Qs4Ej0uU5sSbH
-   IvwIKufCpRIQXrxhI/icEYDrhdKRK+deFcgVYQTvLKf8HnYNINORlzH9K
-   2ZRmgPN/2IUydJC1w0/fYCbhVJSdjj2dZxYulsYUOkAh0T0vbKo/Nt25w
-   A==;
-X-CSE-ConnectionGUID: wYjVjpQoTWyRUXUIZsZIlw==
-X-CSE-MsgGUID: 8aO7XqB+Q1yi87i8X5cN4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="17542"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="17542"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:04:26 -0800
-X-CSE-ConnectionGUID: CmDaD18IR2e1howH3GOOmA==
-X-CSE-MsgGUID: T9rvUD1ESr6BjnW7qq+49w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13924968"
-Received: from boxer.igk.intel.com ([10.102.20.173])
-  by orviesa004.jf.intel.com with ESMTP; 04 Dec 2026 08:04:24 -0800
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: netdev@vger.kernel.org
-Cc: magnus.karlsson@intel.com,
-	stfomichev@gmail.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	matttbe@kernel.org,
-	bjorn@kernel.org,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Subject: [PATCH net] xsk: don't call virt_to_netmem() on vmapped UMEM addresses
-Date: Fri,  4 Dec 2026 17:04:11 +0100
-Message-Id: <20261204160411.1167875-1-maciej.fijalkowski@intel.com>
-X-Mailer: git-send-email 2.38.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NO4CGWjD
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so10871245e9.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 08:04:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796400274; x=1797005074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
+        b=NO4CGWjD5mx7Pgd4Txi3NHoi6BLb/hJjGU1IgIfqeR5FI95Yd2VUoiH6PfwlxnHM+T
+         0Ll4WEMwYW8b+oV94fB43PZtqKhGBYqCJod/erSU9TcKDT7CrnKx59/lUc61ghq4tHy9
+         lfNJzdWnEW9b2s17S9riGOBBrY5TxaIQ8HQgpW96srXlp55TUIg4KhQ4c3nvMUTKH5Lt
+         gmFRE+SMD+/hM34T50eXBxFOK0JorpZS4UliXyAjCdYRPqJXSM+ZMXW15uWDGIby2TxS
+         xP/df6fDDWsJVzYLcxLgowdbfVsHKddCYNHc1C0W+hwAYKsVulIyTVB/mmOGJ/qF1Dc6
+         HX7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796400274; x=1797005074;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
+        b=yfmck/+U4zG3X55/tj4xcLDXdMEb2GrBY8BHiynJ8Qk+Nx8YBZsFtS4J7bgitF8Sku
+         YzCTkgtQ1Gg5lWNsxinQAWXCGV6aMES0Zmb8kZWuPl44i0kJMkclxG6Ar5czuRYLE46b
+         C1paQFxp3cy27AyORZVrKgoeaWZBI+Tlqm1o3Kw1+3kD5SwBNmt6vnJVJYVq9SNuZc9A
+         LVj+vw/xbKYkusxzqbJDcEKqN4cVJ1kv5Ua4/8cq9vBt0KyszcX8K3K24nbWwLeWnaKk
+         Z71Ksp9iHulzWfH+Ht+l1RjePvTc1I6zLfKp+4lo9Ccw9Q+icgmIWCH/JVDBU2Ckwh90
+         UsGg==
+X-Forwarded-Encrypted: i=1; AL+hErGSw/dmTYwNPvak7+Di1yRCCcvNCSdDby/tP1dU4E/xdkJ8hYbJUrJfMPqf97+mU9UPKcmDdSA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9k7hsw522c68/o6dOq7K9CEb6wyZmeOKmfnOZHvw4LunByu0q2
+	i/sFlz0raAYZwvxFdtZThjx3AcK+seEz/0zLjZhFPpV4IfG2ppMWNmxb4KPkPJ6Y2lA=
+X-Gm-Gg: AZFdTZfHVqokRlxhMzY0Gpyb5Q/7YCjumzYgwONT9fbpBUjJwUEmpSSWnkUa040wCVk
+	1vyDfl+hP+aIKLz0S1lxZPZ8YKGtD94jH/QafJ02/DOjfYxf33ofUwf9Q5Vh9MruaPeIxanZ4Mf
+	j/G+WcX6hM9Q1/kkidfYogbAZS+xYfLiqfgPAIAaOAPQrIVR+0ybTho5mYvvFZPlcmRuIABlSGn
+	VpvLBVbXzbuxhLXXs3qZU6Tmb0HqxJfxQWQgR4d2cdlEuRPz64duzVclL1amDPNRQT8ySBxgP6c
+	VWAKOnAzOZ/gA3Qxwe061s+mrvyL5sEfosCelJ0f9F5et5vtuCMM2nB4h39SD9F9u2IBZdAnEdo
+	5orahlw77nL3M4fOSZU4Kw5JRRpRkyMG8TM4gcZmpfIItCDAiqmFpb+cf2Kmd9KhES31Jw4goq5
+	s+6gKD5Cs00CyM6cKD4FnHzJKGOpopByfpTakIZ3tm0Llc6YBUblk3zm2TGydm9rkDhSWFDANg9
+	a3//pYYBTnqT0sUzH4uVeBDWmBvRHi5rBguzdVBrflw51P0tADQqcIV+zL5O3vBQ6veEbFCsgim
+	Kd5OUQOf6GX/iWueNCKdnMVTBvL6bGoFF8KjujM=
+X-Received: by 2002:a05:600c:4fd1:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bbeb8bf3e4mr49921045e9.9.1796400273721;
+        Fri, 04 Dec 2026 08:04:33 -0800 (PST)
+Received: from debian-ql.TELEVIC.com ([84.199.255.188])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm158369685e9.15.2026.12.04.08.04.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:04:33 -0800 (PST)
+From: Qing Lee <l.qing95@gmail.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: ipset: do not exceed maxelem when reusing a deleted slot
+Date: Fri,  4 Dec 2026 17:04:22 +0100
+Message-ID: <20261204160422.181200-1-l.qing95@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179639924046.3305.14799040042850658552@kernel.org>
+References: <179639924046.3305.14799040042850658552@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,136 +104,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xsk_buff_add_frag() gets the page of an RX frag via
-virt_to_netmem(xdp->data). The UMEM is vmap()ed, so xdp->data is a
-vmalloc address and virt_to_page() is not valid for it. With
-CONFIG_DEBUG_VIRTUAL, __phys_addr() catches this on the first frame
-that spans more than one buffer, in NAPI context:
+Hi,
 
- kernel BUG at arch/x86/mm/physaddr.c:28!
- Oops: invalid opcode: 0000 [#1] SMP NOPTI
- RIP: 0010:__phys_addr+0x3a/0x50
- Call Trace:
-  <IRQ>
-  ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
-  ice_napi_poll+0x2b3/0xfa0 [ice]
-  __napi_poll+0x2c/0x1e0
-  net_rx_action+0x122/0x2a0
-  handle_softirqs+0x104/0x360
-  __irq_exit_rcu+0xb5/0xf0
-  common_interrupt+0x81/0xa0
-  </IRQ>
- Kernel panic - not syncing: Fatal exception in interrupt
+This bug was observed during real-world testing on an embedded Linux 6.18
+system running an iptables rule with a hash:ip ipset configured with a
+small maxelem (5) and a timeout.
 
-ice, i40e and idpf (through libeth) are affected. This was triggered in
-netdev CI, where the debug hosts hit it on E810 and X710 running
-drivers/net/xsk.py, added to net-next by commit 4c810fcd484d
-("selftests: drv-net: run the AF_XDP tests over veth or a NIC"). Its
-rx_SEND_RECEIVE_9K_PACKETS case reproduces it on E810 with
-CONFIG_DEBUG_VIRTUAL=y, without kernel changes or error injection.
+After a previously inserted entry expired/was removed from a bucket and
+5 other IPs subsequently filled the set to maxelem, inserting another IP
+that hashed into the bucket with the deleted slot succeeded, resulting in
+`ipset list` reporting 6 entries with `maxelem 5`.
 
-Without DEBUG_VIRTUAL nothing checks the translation. The frag ends up
-with a struct page that does not back the buffer, but on x86-64
-page_address() of it yields the original address again, so this went
-unnoticed. ice and i40e had the same virt_to_page() open-coded since
-v6.6, before the commit below moved it into the helper, so kernels
-older than v6.14 need a separate fix in those drivers.
+From there, I traced the issue to mtype_add() in
+net/netfilter/ipset/ip_set_hash_gen.h, verified it is still present in
+nf.git, and compile-tested the patch with W=1.
 
-Take the page from the UMEM page array instead, indexed by the offset of
-the buffer in the vmap() area. Unlike vmalloc_to_page(), this does not
-walk the page tables for every frag. I have not benchmarked whether the
-latter would be cheaper or not when compared to proposed solution.
-
-page_address() of the real page points into the linear map, so a frag
-that runs into the next page is only accessed correctly if the two
-pages are physically contiguous. Aligned chunks never cross a page.
-Unaligned ones may cross only where xp_check_dma_contiguity() set
-XSK_NEXT_PG_CONTIG_MASK, and it does so by comparing DMA addresses
-alone. With a translating IOMMU those say nothing about physical
-contiguity, so compare the PFNs as well.
-
-Tested on E810 (ice) with CONFIG_DEBUG_VIRTUAL=y: the 9K case no longer
-hits the BUG and the whole xsk.py run passes. i40e and idpf were only
-build-tested, and the PFN check was not exercised with a translating
-IOMMU.
-
-Fixes: 51205f841a49 ("xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()")
-Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
----
- include/net/xdp_sock_drv.h |  8 ++++++--
- net/xdp/xsk_buff_pool.c    | 16 +++++++++++-----
- 2 files changed, 17 insertions(+), 7 deletions(-)
-
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index a40ad3f90f13..0e1b9bb72b8c 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -162,18 +162,22 @@ static inline bool xsk_buff_add_frag(struct xdp_buff *head,
- 				     struct xdp_buff *xdp)
- {
- 	struct xdp_buff_xsk *frag = container_of(xdp, struct xdp_buff_xsk, xdp);
-+	struct xsk_buff_pool *pool = frag->pool;
- 	const void *data = xdp->data;
-+	struct page *page;
- 
- 	/* Duplicate fill ring entries map to the same xskb in aligned mode */
- 	if (unlikely(xdp == head || !list_empty(&frag->list_node)))
- 		return false;
- 
--	if (!__xdp_buff_add_frag(head, virt_to_netmem(data),
-+	/* data points into the vmap() of the UMEM, not the linear map */
-+	page = pool->umem->pgs[(data - pool->addrs) >> PAGE_SHIFT];
-+	if (!__xdp_buff_add_frag(head, page_to_netmem(page),
- 				 offset_in_page(data), xdp->data_end - data,
- 				 xdp->frame_sz, false))
- 		return false;
- 
--	list_add_tail(&frag->list_node, &frag->pool->xskb_list);
-+	list_add_tail(&frag->list_node, &pool->xskb_list);
- 
- 	return true;
- }
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..5891ac6b1f01 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -459,15 +459,21 @@ void xp_dma_unmap(struct xsk_buff_pool *pool, unsigned long attrs)
- }
- EXPORT_SYMBOL(xp_dma_unmap);
- 
--static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map)
-+static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map,
-+				    struct page **pages)
- {
-+	dma_addr_t *dma = dma_map->dma_pages;
- 	u32 i;
- 
-+	/* The CPU reaches RX frags through page_address(), so pages also
-+	 * need to be physically contiguous when an IOMMU translates.
-+	 */
- 	for (i = 0; i < dma_map->dma_pages_cnt - 1; i++) {
--		if (dma_map->dma_pages[i] + PAGE_SIZE == dma_map->dma_pages[i + 1])
--			dma_map->dma_pages[i] |= XSK_NEXT_PG_CONTIG_MASK;
-+		if (dma[i] + PAGE_SIZE == dma[i + 1] &&
-+		    page_to_pfn(pages[i]) + 1 == page_to_pfn(pages[i + 1]))
-+			dma[i] |= XSK_NEXT_PG_CONTIG_MASK;
- 		else
--			dma_map->dma_pages[i] &= ~XSK_NEXT_PG_CONTIG_MASK;
-+			dma[i] &= ~XSK_NEXT_PG_CONTIG_MASK;
- 	}
- }
- 
-@@ -531,7 +537,7 @@ int xp_dma_map(struct xsk_buff_pool *pool, struct device *dev,
- 	}
- 
- 	if (pool->unaligned)
--		xp_check_dma_contiguity(dma_map);
-+		xp_check_dma_contiguity(dma_map, pages);
- 
- 	err = xp_init_dma_info(pool, dma_map);
- 	if (err) {
-
-base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
--- 
-2.43.0
-
+Thanks,
+Qing
