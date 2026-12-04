@@ -1,106 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350476;
-	b=a7f1iIP7+gjqLDJprKNgRkByvbF2u1gm7sJGYmnMbZa2rS53/LYHhOHeKaPJGRGCPZgt
-	 gON8uCFxwdsvJVekpVue1ub+mL5PWk4YHH9RzJ2b9edXDZ7POEKgR+JF5YhBoEvDfWGLO
-	 uwCdhAOtFig2kNFBFYSYcgicM1tnN/FOrfTlNiabvrm3NffzQtdy8EbE7Rp+/2hQCWVmL
-	 PVCQxbXtUi3zfiAbRRTpCHw+lMX2rpGPDPXNpCHrLM+rywAdbi7KPbEbjdc2DSKXG8vXu
-	 KfbH3KltOExelysaTNBodwj4t28VrjDAG2AgW0YDve+oUZ8ukohsl1dpilVDmMOQ+CQ==
+	t=1796350688;
+	b=qp1pRcS4fNNGCkKqGUv7qJry7ndwzA3mVwM+sICe/jZp56zZ6GHB5jzSwMLlUV0tyNSo
+	 wOEoitboATU/lRoTkWFade6TIj+HNP4d69bodUnC/UYIAvNSn3UflEot/KSJB4wYQpHl8
+	 6TMKx24C5vNIhz8qKPY2/bf6mApdgmnwJLRim4fGJvsFESJ/L/8ngmBxrmZaaW0NIXyQ1
+	 Ls37CzG2LNU8yw4rJtK+aaPc1bz07Hc0o4/GgzYK70ywT4BurEkSAU0UHm+03F+YMgo4r
+	 N4NQZBcf3Q3fsRaslRFmVZdWZqcDk4/SbuOvqChtf7b7FwbJzhGPLYD19JSwcfou/cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-	b=OeRkj7jBKDjAZpwfI5RbtvhOph2g8+ANlWBpZGkTGA92z8PrTPtvktpJhjW5e3YHLMzz
-	 iKrmRjE2QsAgjgAxl2y+KBU1klS5q63Rb2MHwvsPneI575PZZ4tAOLgBPsuoPIrGlgY61
-	 5jAzjWVF784ygmFNzwNOF3H91CqIj5vempa8oO9RtHYwn21vdWahv2bzTKM+62NaWYiNb
-	 9V7P7v7UeDqf+6lHLVyCbu2eVLnucXMGxDxmB7K2aq9xeGB8tLQaF04naXkWsOAOUk9wB
-	 bxOfMh4WfPZhLfig9R7hGTEYzg7DyX1WepK6mhgCvuKtPDuOe6SM6i4znxFzl5NeyYQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
+	b=gNv05xuT7VG0Gazol/Xfmq2bB10cJcEmFiREn7A9jeQiYmUnlmsPr+ZY1bhhpe/irtL7
+	 Rcs9DR3NBDO0uw9Ig6vV4FJD/m4jN1RLRHPWCBQ+eFnoE+OOxsQ238nMtPbU6DUPd05xF
+	 Cp3NTYytn2u4ctLT7I/Vsft6cgDmoR47FtBneEQNGI2gIEgeLGiz/8jGNYaHFi71dYf1N
+	 IjvNT/hSYqM3Mz3xknGDq9rrZOqGb7i5cK1JFHJF7GUyel6pNAVl3Hd+uEC1veKEv9+jf
+	 237LLaK1b4L2W0sdA1VEq6eZG16YQf+rfBS2zhJyDOY0VgitcCsC24izzSxpuew1Aag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dmarc=none header.from=pardini.net;
+	spf=pass smtp.mailfrom=pardini.net;
+	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=TR0+WV6i;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4050606A685
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4050606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA84606A32F
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 02:18:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA84606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cddc597d062so269067a12.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:14:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=TR0+WV6i
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso506581a12.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 18:18:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796350475; x=1796955275; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=pardini.net; s=google; t=1796350686; x=1796955486; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-        b=KWgonbKC/z0vfN9muFBi6ndIa2Rzjr02gcc4HkW5VVovHnMBe/7S25nEjK08HPThre
-         NdlCv7gzA+3m/RpPKhWc+d5az13mTz0S01A2m4Ix3x1t/0Ai+HiTYeFmKelSwRRHU5AK
-         HAMYWpdIv/hV1dKItboeC8bnWHJwhfXB9zKdmH+qit9Mky0j+ZAMQRRMBrXqdyoNgboM
-         Kwc/0yI18B4CxTL9EQU8ywOXxFZsQxy7d9U/2LW1jDUIOFx5D2T72ztmQ2rlmQ4K7bAX
-         ASoOXBvHTaZJ7epR/xReU+2/28Z/bvB/Dyd69poIQ7rbbzYnkZ5OGiu56e8fspvPxJb2
-         imXA==
+        bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
+        b=TR0+WV6iT5N0u/Xl5lltyBiCEVsKgmA1RGilNM3hzZqhFXFwqLCP5Ald7lIjxP31qu
+         9Ez1qHgJNKAH39IFgvIPhQyMCN9nsIwdwLciNFYU0lzu9BMNZ7Newx1/wiVZT1dmbezk
+         0om3CYBsUsv+14U3uyVGmiZBVec1cGTEjkVSYYWinuwwMieT62Zf9/vc8ExKEE7fZLvm
+         wPmjVmhW8RJFNMf2fR9n1R3ei2lMUANhZS5RxE68abqinhAeMC8jEODYy6HD6PZGmvCH
+         TTcCR2trHweSfv++rfDymJSc+MFCuiAZF2QTEO0q81dHyPhULP0cq22Y9ldMx+c7D7mh
+         BLEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350475; x=1796955275;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-        b=XK2ECRNHAHM6QB2BrQ15TG/RpEyujlWPB1vr8o1BnynzHe92zSWLUdpNZTW0ZVP7O4
-         3T/8dJx+y2a0AJj83O5qmHdhzF+p90Zd19C0ColBDLt/S4OsURd1tIkeDL7/8K9rY/pF
-         x8k/Mt9BlQ783tgq2MkgPRhsj+QmRoluH5o7EG1+s8G+tsVvY8igBIyMHwWjIpq54dbR
-         LopqfbFRka0ZxGJwbq4xaGUH3XJpi2q75U4zsRMvw2EAUGCCTy3pmCaoOqzI5gRXkcUs
-         pqtwagIgLwRSvK7jD0yXor4jj9de4b8YzqwbMyuPFRnBkwNAuAuXucX2oQcDQY1RZIBz
-         wToA==
-X-Gm-Message-State: APuU4Z8GIIszHy+TXPjFCp7tKxYOpOL77J08nZvHZjlgOP4a2klwj0JA
-	2Ki08hHFamoAOMODk6PT5bwq29mX8dhQXehE71aFMGYjdQhKqWsQqRWItz7xsC+aStA=
-X-Gm-Gg: AZFdTZfb5cisFqVY/OzZbCULq//w4pM+JrwbiOWZHXHntPBcRjW0dStIW0HFttHbPO/
-	SMbkxViSDzbVydmJI8cQUgz2rYgZgPleQaxcWntAfG61nXuwmEfZN5lJYe5Kwo7kXLI+tn5tRsj
-	w309m4B1oqjwmpb42x2vhj1eLLo5tNsuqvDEmh9v5DZldme8giIDBQTxhsTnWS3fZektYR10KIS
-	AMoBHTZsZ0YasJVFJDmmLc8Gw2xVn8Dj4jy8d0U/RETonwuJOUlqNZzwF3AgxD2MCQzrkEuf5ij
-	sgUHnC76jIGvL8mPF9svVIeP0NRaPvxbJDr6ypePoWOIqbo9YC8Ow2aiWZsZ5/YbcsDWCURfI7J
-	3mNOsyefNFekTPJiKg0ve/WpbujYSFroNNlTldgbrZETg6glXusa2O/gjrCfw/qaCBvJFpl67uM
-	m1vlIV7pu+egmL1cf1M+B3k62HjMtZRkiMV2ANBnin/8PN/ByigieupOnvOY2G27YhAUm3Cggdu
-	i6nuQv9yAHGPGjYsUVlcVKaEu4VzxjTUFe+ZEEEozRpGnUbh3/gx5GK7fFC4LHiZyOtylvQb5xx
-	Nf+tIR4Jyrs7IJzn9IBe4DG1kOcuI2O4vfyk1PL0Hjg=
-X-Received: by 2002:a05:6a21:3a46:b0:3f9:ceaa:90e with SMTP id adf61e73a8af0-41561744046mr669366637.23.1796350475143;
-        Thu, 03 Dec 2026 18:14:35 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm373150a12.23.2026.12.03.18.14.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:14:34 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:14:33 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 1/4] bnxt_en: return the RING_FREE status to
- callers
-Message-ID: <axIiCaiuGvJWLY/Q@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-References: <20261202185628.847699-2-joe@dama.to>
- <179632543122.3146.2991834310660738786@kernel.org>
+        d=1e100.net; s=20260707; t=1796350686; x=1796955486;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rRo+bxhoPfN/3D69ZpgUhDT5DaatId3qIH16kABOoxc=;
+        b=G8Z0aRaBEC9kfFpf4OXD1fW85x4XExNzoFTF0lPsq+CA4quSU+IF4S9YkqUbPZr4j6
+         SO4ik+auIzjv6+Fe/8Zttp3GCQNjCuoTNFtKnan8S6XUOuHL2xycYD+Y/2pcJMhvZyGU
+         qpqsDIWu1ErcWDLNb/nxEoUndEA/JRkubN8fsv3pUU1vQwiDP53AoRESCrf4GFiagWbH
+         gJETtI6cPOvQ6G1iF8t9z7Voq1iWzZK3k2lxUP8+Lg+YTdKDS91caxCD3rWUgdte63q9
+         vCp7z4JJp/i3u3h7cdkcmQSqb3eMdZmxos7hVRvNm+YgWRrE1oCkfeTWELy9L9yLYkgp
+         avsA==
+X-Forwarded-Encrypted: i=1; AL+hErFBy3FYCZAZ9x0+gruN0ItIHm/VY1MVysl3LWSHp5tNRjCBjA66mgu0O2v21XpqzU56b1vH88U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d/nzeNZa2SoV1kTIjepU872XbL2D0uI4eozqkPpTkTzL7MMjZ
+	XG7JGsNRTqQy5PfaT5otBFyr/BHmiXrtw9JuFMvJyIC8IQin/Xynpv5MSfDa45gGgw==
+X-Gm-Gg: AZFdTZdhwMWM8R2izbZAnPE43TUrz6Sl+9N23Y31MxvKIpD3LZl8F1P0U7UC+mUeqHm
+	7uZOXkqXBtVr4ngba8Cdi/UAEX1s9QAaYiDUyTPEMzwLaXfnMIDEcSnxEuKc8H2Zas+fIIFVcg7
+	xVSwl4KE93RY6kAw0/siCHBP6O+vQ0UdAodftRrQzAX9bq1lOQ48dKFe5bXCSiLtJqoGK7ufs8V
+	jLyfwqoQ2NTM6MqAdVY7sUfEjQlWYx28n8Ev4h/l6mgJpwF+wuqpQru9+8LDp1ZpNbM2OAEgUrD
+	i5krnfPNWEY4dq+JUcLgYEb+/gQvf0E+qnZALCltG69WmB88w8cFgaPujeIIKQJLip38dIpUO3x
+	aO8PcD0vo9L6whjoKDSKK+pOwGSL989ibMwWvu5jZq4Fl5FMaa2vm1E0ybTQfBb02QO9onTZQEw
+	PR9SEOZCqmTjCbaCSCNKUUtcK8f0GOWp4I/xO2iJpnq3SJHVP/jmzw3WrnD3mRAb5MgoHej2ywl
+	cFvjJpus4pYrN4QJj+uH0yDuQnELj9Yl1XWiGlqJtO6H6lVjejEt+B/ju+vuw6Iv0tlyvYsoNnV
+	OePhyESvGZbr39gUKixvVL8FaZ84TNu3PnuprhWVCG7AHMd5Kds4Ou1g5G+OpmH4mqs8Skblyhk
+	vDqfj3yHjx/K5mfwafvvRfiyh4zxemI+Tgi3uc2F8MfhNmmmECXB8ZM9HuGnkGm7Pvw47umuyFi
+	UVEhzt7yhvm6gL3b13ONay
+X-Received: by 2002:a05:6402:eaa:b0:6b7:221c:beb with SMTP id 4fb4d7f45d1cf-6bcbee5892fmr425271a12.0.1796350685740;
+        Thu, 03 Dec 2026 18:18:05 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:e97d:7def:c516:347a? (2a02-a466-4d7a-0-e97d-7def-c516-347a.fixed6.kpn.net. [2a02:a466:4d7a:0:e97d:7def:c516:347a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa1eb9sm351968a12.12.2026.12.03.18.18.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 18:18:04 -0800 (PST)
+Message-ID: <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
+Date: Fri, 4 Dec 2026 03:18:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,140 +94,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632543122.3146.2991834310660738786@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/5] net: Derive stable MAC addresses from a unique
+ device ID
+To: Alexey Charkov <alchark@flipper.net>,
+ Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>
+Cc: Ryan Leung <untilscour@protonmail.com>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 07:17:11PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in case
-> you want to address the nit picks below when you respin.
+On 25/11/2026 20:36, Alexey Charkov wrote:
+> Rockchip SoCs are shipped with a unique CPU ID in their internal OTP
+> memory, and Rockchip bootloaders use it to give boards which have no
+> dedicated storage for a MAC address a stable one anyway: they hash the CPU
+> ID and patch the resulting addresses into the device tree they hand over.
 > 
-> Low priority / nit picks for your consideration:
+> Kernels started without that fixup, e.g. straight from the SPL in Falcon
+> mode or by any other loader which does not implement Rockchip's derivation,
+> fall back to random MAC addresses which change on every boot.
 > 
-> - [Low] The commit message says that from hwrm_ring_free_send_msg() and
->   the TX/RX/AGG ring-free helpers…
-> 
-> Pre-existing issues:
-> - [Low] bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
->   bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id (and for RX also…
-> 
-> --
-> 
-> bnxt_en: return the RING_FREE status to callers
-> 
-> This commit changes hwrm_ring_free_send_msg() to return the errno from
-> hwrm_req_init() or hwrm_req_send() instead of always returning -EIO. It
-> also makes bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
-> bnxt_hwrm_rx_agg_ring_free() return that value. No caller acts on it yet.
-> 
-> > Return the errno instead. -EBUSY means the request was sent but no
-> > response arrived: the wait timed out or was abandoned.
-> 
-> [Severity: Low]
-> Is this always true? __hwrm_send() starts with rc set to -EBUSY. It
-> returns that value from the BNXT_NO_FW_ACCESS() early exit, before
-> anything is written to BAR0:
-> 
-> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
->     ...
-> 	int rc = -EBUSY;
->     ...
-> 	if (BNXT_NO_FW_ACCESS(bp) &&
-> 	    (req_type != HWRM_FUNC_RESET && req_type != HWRM_VER_GET)) {
-> 		...
-> 		goto exit;
-> 	}
->     ...
-> }
-> 
-> hwrm_ring_free_send_msg() runs its own BNXT_NO_FW_ACCESS() check first.
-> The two checks are not atomic, though. BNXT_STATE_FW_FATAL_COND could be
-> set, or pci_channel_offline() could become true, between them. In that
-> case the helper returns -EBUSY for a RING_FREE that was never sent.
-> 
-> The opposite case also exists. After the doorbell has been rung, a device
-> that is no longer enabled makes __hwrm_send() return -ENODEV, not -EBUSY:
-> 
-> 	writel(1, bp->bar0 + doorbell_offset);
->     ...
-> 	if (!pci_is_enabled(bp->pdev)) {
-> 		rc = -ENODEV;
-> 		goto exit;
-> 	}
-> 
-> The kernel-doc for hwrm_req_send() also gives EBUSY a wider meaning:
-> 
->  *	EBUSY: The firmware is in a fatal state or the request timed out
-> 
-> Neither case seems to cause a functional problem in the series. A
-> RING_FREE that was never sent leaves the ring owned by firmware, so later
-> treating -EBUSY as stuck is still correct. -ENODEV only happens after
-> pci_disable_device() has already cleared bus mastering.
-> 
-> Could the commit message be reworded so it matches what -EBUSY can
-> actually mean here?
+> Derive the addresses in of_get_mac_address() instead, as the last resort
+> after any stored address, from a "unique-id" NVMEM cell referenced by
+> the Ethernet controller, so that a Linux image can use the same stable
+> addresses regardless of the boot flow.
+> [...]
+Hi Alexey,
 
-Yea, if I need to respin I can reword the commit message. Not sure it is worth
-a v8 for this though.
+I tested the whole series on v7.4-rc5 on a Seeed reComputer RK3576 Dev Kit
+(both GMACs, ethernet0/1; DT for the board is submitted with an upcoming 
+v2).
 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > index 85ce4b2e297ec..c3777e85a6d98 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > @@ -7674,55 +7674,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
-> 
-> [ ... ]
-> 
-> > -static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
-> > -				   struct bnxt_tx_ring_info *txr,
-> > -				   bool close_path)
-> > +static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
-> > +				  struct bnxt_tx_ring_info *txr,
-> > +				  bool close_path)
-> >  {
-> >  	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
-> >  	u32 cmpl_ring_id;
-> > +	int rc;
-> >  
-> >  	if (ring->fw_ring_id == INVALID_HW_RING_ID)
-> > -		return;
-> > +		return 0;
-> >  
-> >  	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
-> >  		       INVALID_HW_RING_ID;
-> > -	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
-> > -				cmpl_ring_id);
-> > +	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
-> > +				     cmpl_ring_id);
-> >  	ring->fw_ring_id = INVALID_HW_RING_ID;
-> > +	return rc;
-> >  }
-> 
-> [Severity: Low]
-> This isn't a bug introduced by this patch, but the ring ID is cleared
-> here even when hwrm_ring_free_send_msg() fails. The same happens in
-> bnxt_hwrm_rx_ring_free() and bnxt_hwrm_rx_agg_ring_free(). Those two also
-> clear bp->grp_info[grp_idx].rx_fw_ring_id and agg_fw_ring_id. Does this
-> drop the driver's only handle to a ring the firmware may still own?
-> 
-> After an unanswered (-EBUSY) RING_FREE, the main risk is DMA into memory
-> that has already been freed. Later patches in the series seem to cover
-> that:
-> 
->   "bnxt_en: stop DMA before releasing rings the firmware did not free"
->   makes __bnxt_close_nic() call bnxt_stop_dma() before bnxt_free_skbs()
->   and bnxt_free_mem().
-> 
->   "bnxt_en: refuse to open a device with stopped DMA" then requires the
->   driver to be rebound.
-> 
-> That leaves a RING_FREE the firmware rejects, for example with -EAGAIN.
-> It is not counted as stuck, and the ring ID is still thrown away. Is it
-> known whether firmware can keep a rejected ring DMA-active?
+With U-Boot (mainline v2026.07) the fixed-up local-mac-address still wins,
+as intended. Without u-boot proper, it gives both GMACs exactly the 
+addresses U-Boot would assign, and both links come up. Thus:
 
-This predates the series. An error reply means the firmware is alive
-and handled the request, and Broadcom confirmed on v6 that only a
-missing response should count as stuck. Every TX/RX/AGG failure in the
-production logs was a missing response.
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Seeed reComputer RK3576 Dev Kit
+
+I also carried the approach over to RK3588 and RK356x, and it fits them
+well:
+
+- the RK3588 OTP cells move into a fixed layout without trouble, the same
+  as your RK3576 patch; RK356x already had one
+- the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
+  (id@a) CPU ID cells as is
+- the GMAC "unique-id" references apply the same way. On a Mekotronics
+  R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
+  addresses, and so did the single GMAC (gmac1) on a Mixtile Edge 2 (RK3568)
+- it also works for PCIe NICs: on a Mixtile Blade 3 (RK3588, not submitted yet), 
+  the two RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
+  "unique-id" reference each, and r8169 picks the derived addresses up
+  through of_get_mac_address() with no driver changes.
+
+So all in all, the approach works and carries over nicely to RK356x/88. I
+can send the RK3588 and RK356x DT patches once this lands, unless you'd
+rather carry them, just let me know; they'd be:
+
+- arm64: dts: rockchip: Derive GMAC MAC addresses from OTP on RK356x
+- arm64: dts: rockchip: Derive GMAC MAC addresses from OTP on RK3588
+- arm64: dts: rockchip: Move RK3588 OTP cells into a fixed layout
+Plus a few different instances of
+- arm64: dts: rockchip: Derive RTL8125 MAC addresses from OTP on Foo
+
+Thanks,
+Ricardo
