@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364731;
-	b=tjRm9thJ/DOSQCi4pKDgd0UxEwUpHc0BLZ0CD62Moy4dB6yXM+ZBaHvt3Eq/q/aEG29N
-	 mCL4/0glVTt+uNZnRNg5XtTJytAqy6t1iW4w8eEcj5HKk5LZ9LvuPcWSa8gb60Qx9Aplf
-	 RntcD3dO0ls/rfmTkzjkdpiN9k/Y1tJyMo3xuTRfawFZWq+wJUwk1xe3L13X5sS3PRc2U
-	 HrACB5cJHHEUWcWSzzia3fVag/Z9fKVyxHxMl5CFcHlE0F7b7AqCdMYt4Yti4zi+VatPN
-	 v1OR4nfey7qJteEh4IwVp6Wp8USXYZBqE0grzoroaQlD4oS3Awr8xrRD8ZQta9yAXfg==
+	t=1796364737;
+	b=KfX7p9foMQRB+RjsM9q2AmLIrr1ERJL4MoMlV8oGE4Jfgb2nYrm/NNufQCDjw0lbrmiU
+	 3LwKD7N0nkbDdmZt1l8oQWvVOByHH5x1TZBaq+y9auWOLbQEt0bVxoyhsAzwKrrcgR9yv
+	 9KLiSjy84jIpOnvyk7eRsppDStf/ya5Fnertz95N8guUYlk8o4LLb+B3CCffqavbymTCa
+	 XqgL8UYNQLLpEWz/MchQT7tB9vjLzxH+EnmbSc9h2XhvKSXW/1b/ge2u/kkwOCOt/3Syo
+	 DbNCsqTNrMJnZci87AEQQtDdg7wAR6ra2+NFs3vQCtY361bfS9uakpPm2uyhG0GxVwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R+Gir3Y5n936U5HTtzR05tAI3LUTfgmVlhHDA/+5iN4=;
-	b=W58SBpG+T1i3/+9qenTdzkuDhxF9s/pjEe/fGkSi859zEmo8ZfKxA+DjiJM2jo0BNswU
-	 AVd5kxYTdbIpTTCY34FvxUTzCVsUdU02SLSfJ2n8Xa8yen/4eMmWpRDc9BMgQzDuun/Oe
-	 KVWeQRObRY2D9fwf5NT3hXMMdjcregNvR5TDtIHAEhwzErfo7uJPLYFAfWfM+az5jGgWR
-	 7MNp8HT2TbWHXOfM3rhQrS111q9Kz8Xoif6de5CGfW23en5aBTveKuHz1UMbxdH5B9db0
-	 y8rSMmQmRjhtHDjB7iO7wXUDGPbHCKW0yvDZzeMiU1Tt7Fp3yHLrpewj7NzHEvVQjXQ==
+	bh=+/YlR42i4Q4hmLqFoFK3Nst8oPnT9hzYVepwJxOaYOE=;
+	b=F1AiQkw6+4WN+qGIurzdSHoVZ5F6z+Rk0fj3cXUP/84V6eujFeEUeIz7dZuz+UQBAZ7C
+	 oINPPSLyd31BZA6jdcIDayYUxP541ov8qAteodtOVoYigtkiEGtPN3jrRxzezy0aUqjkP
+	 95NhVcRND+gidGvTUozTeIH/tmwuXs9wmhVZj8FPfTiHddCnakb7oJPGMEyMwaen+ZPKZ
+	 HDZT2knbeo0Du+U6KBhwWBZW/GAI+JpVPEHcvIQHH1Qx4ulrcQSBdbGUzwHcafKRu+UtJ
+	 PKjJ/wWuPycOOyaCjoEFUblxa/gBGQuEnaabMxfEnyyLcQlUxPfYRMSgBJmXbLn7s7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YvrRiTv3;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFqgtUJx;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63888606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63888606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2624606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2624606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YvrRiTv3
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d60183f9so643079c88.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:12:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFqgtUJx
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so1410529c88.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364729; x=1796969529; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796364736; x=1796969536; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R+Gir3Y5n936U5HTtzR05tAI3LUTfgmVlhHDA/+5iN4=;
-        b=YvrRiTv34mIjg4UUDY9fT8Ojwk/fS5ffoYi+iCjYtFjAUq+xe1vyzvwpAtyiGOUDbc
-         1XIS7mrGseR0DkqCPBf8Q/jvh4xtrSgS/IouTjPpIAVlndQP+4xoFG+Bhg791R+XXYFz
-         2oz/6ZhjJP0oYU1pjz1kYB7oLVZUWzF7Ab0sgpCfv5YQSSRK/y6uAE/FqnfaUybhCiYX
-         YxMwtm5RD6sDUQjKYF/Xc/il4e4w6v8H9YnNce0u8AWkz+M/tTM984+9yu2x9wQjARig
-         gVulyC0EKm4Z72m7u09gO4o9lJG5vgB/YZTo2GLh4B70Gyzt22CVdeCzn4ElfozQ2UxQ
-         r0Ig==
+        bh=+/YlR42i4Q4hmLqFoFK3Nst8oPnT9hzYVepwJxOaYOE=;
+        b=AFqgtUJx3raFJMLAYcvwfRN1cFauEoNy8CMSxTGffqdwuoVt0eJADZgcczjgIiP/9j
+         zFokFBIT7Et3pYK1RvD0Wzby9ex3IpWkjwnd/Wf8poEzUbgwPi72DxTbECSIqjR6REZB
+         p5vKaaunn+VpY5mnyu15Y2A9TwxJWSYxqjaJSdC2I4frv4GX/U9I8X8i4/uJyTiLi5hH
+         ccmGaUiiElDcOiZ7VO8p++1P1eD8kEsMWv5I+7pSf1qNXe0dRwOc+WOAFVXGIlm4BTjU
+         bkoUUq6+9SRHm6Eoop81tbUmGVE+cOI8Tba1UF5PfQGQMiWqrsbDw1ZFz9gcpAnWh+s/
+         c1SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364729; x=1796969529;
+        d=1e100.net; s=20260707; t=1796364736; x=1796969536;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R+Gir3Y5n936U5HTtzR05tAI3LUTfgmVlhHDA/+5iN4=;
-        b=VE52sG7wX3qddBkpxnHh66p6p/rbWValeHnV89YyQbEkjaXVAHCO6wVBa9Ma/jp82y
-         KM5+eJBl43sdQeSfYXDJxQmoOmxZ9iQnJsPJa2Vopi7J8kZkcosN9ZcPKjZmAcck00v5
-         M5+X/pVuh/ndAEnpFQdbmfXygFO9G/+chd/h6CTWz8gnxcdiud6qbtT2XoUb4BzvPWAH
-         IJ3FmS6uUItMCMs6NA8ytdaTOk49zY4gNuDS9hNxBLO7RX69PDaBz8BGvuvXUGVsfS7G
-         uw3Go5Llb2M10fbV4WV1lGmQSmHWNwt/MkaJDS3ZhAnc1hbwJf+zK97Y65Opf6HU9lpZ
-         9AnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPEy60Y1uLyLfQY5obBThiWTjAk1EGargQatB03hwUeYcFsIY1giAr7RCJQpP0RuOB6xakCtA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oV48lYb0rpG/p9nb6NsGqcE8ctuPMAO2A/dxdrk7iKu+/mMfR
-	ZFH7tkEO20YEIxWSW91EnZVYaKcBIfZfkxkBnz+iCAjUeTKthWAw5KAE
-X-Gm-Gg: AZFdTZfaXeeUb5Ao3Szwpv6Rxm/rUxpkaGqHK4z0Yv92ZkrRPSvP58Db8ZzGdtdEoIj
-	lrDqIm2278l1EX5r70PMBGUsdjou8tUC7kOt+BQQh8ewPWmgMdZSMW7ZOtLKj5Gzn/FSOkBJUl8
-	ZfaqGkB+PNMleYRanXkDjIjszBkNqLUDLeYFokhabLrDbaB3lL9DeRdMS2FwYThvk8BVoWuDFAk
-	2+ayTBCOaSgVlGQnHlStTH69/CjI4ch9vVFMxpP7NeUKThYrhQQ9kF0B2sypvUK1++8DjO2a8v9
-	98HlunEaKedNvJM0mDFRmXf3zE3GSMjed0oH26pMOE1eJXPaI5zNlQ9UXRoN7oxAC5nIcB3fV14
-	zVO+suUmoQwjzHWhHOMcNWuyJ9dszlvr9hjz7/fQ9q1HOe5iV9Ht6BDBd0b5ulasOhRxTRz7SLP
-	dbK+d3jvuWVKAYSUTTK7hNjUGBghctRN0aj2fhImjH+6ApAjT0ii13EG4PASjK+uATrLl6FJLWn
-	L1ud4GQxoEx4EK01sVtW/CzeOo2cVJ50EGfZxFsu65xgNdBg7kCSCuLQ0Pyp4DBuIctCT0SXSCk
-	Ffn2EJlLfk2Ga6sPPy3vECvTFNxcEpek7R6m9//1NPyDlcg+wFzALZ4Xp5CGBLrz
-X-Received: by 2002:a05:7022:1507:b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b5d725cf73mr1322546c88.30.1796364729394;
-        Thu, 03 Dec 2026 22:12:09 -0800 (PST)
+        bh=+/YlR42i4Q4hmLqFoFK3Nst8oPnT9hzYVepwJxOaYOE=;
+        b=mVur8mAwoMpGqP5cSLbF2pIpr5aJlIXOV2y8x7u86wh3wjGfJ97/CbDxqC0aG61QEL
+         jpvsHwjhtKUJe8t1/wqpLkGcD4QKlAUbBk6a99C9eQxv0xWgzowXtKMyFYXUSSaiXLOc
+         EMM3x4BgXXXZDxKPeJakAk9FPI53yhC+JNeSp1ZN4C8sM2u8lJJ1UiMG9aS/ntt/UMJ5
+         cmqS3uOITTqvMilpbCoqYoDPZbkLgMw1KAYn/yLHtEAyuxbzj2OqTj9Ohc3kRBiE61Kh
+         8jjJXbIcpP/IiWPHDz6Id6gn7hAbOOfLktFa6F7MKwx4zY11696sbrjlsOtDMCgRmcRP
+         yI2A==
+X-Forwarded-Encrypted: i=1; AL+hErEJgbZcyO895o21J417zW1wdmlDS/8q4z3Q28XMXUhgfMfL4bAOVTyABeOcQ27WIfnp56Ka9ts=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/8olHkO8sAFuBvXexxNKl4l6LqbvVOmdWkln9cdFFApvZ4DBe
+	IMUByjqP1P1C5H9aMXVaJXeTpRPdLb3nE5T/CWCrmI5yd82Rnyecx3HN
+X-Gm-Gg: AZFdTZfLASSD9go7hOLg6Ii2NcyjtfZcrYe43u6Fb2GxUsYV0vJvmJ6yVxlxwka1KR4
+	5sc8eTBGmBwQXQY71ZZlBJKj0D/lAtJ935SJ67pf1MCH32lkcY7zubxFf03Gdn9GU1rvBHeO2tn
+	VksMRH40kvduLoqic1GvbYra2F0vRmkZZY8f6qM0gcJVPYxR3ol5cLQt0hDDoT4mnbx7FV61Qe0
+	R9u/nvpNQwbp9b+u09NSMx6ZKujsdBOnrY/yHovxAKLEOOJS0HYpj21Qkf34v2hhFTQ7PNi2OMC
+	NoJ5OviuIJhvA+k8bgR8mQmhrLI/n3mcy2yqXT2bDqfLp05B7DcTZVo6zPbn3BREtAjf/azVW6J
+	rBD5ou6RpWa4prglA2XhQ+jVgYrLfv1kL5oNsjWnSjXabFxlhYKUDod+1bov7Zp0DpQdCxXcvuM
+	PPebwlO+If2b6A20AJS8kmtan66bA94id+yB2DkPC9WGlkKzVcPHOwK1Q0dg6NLrvtM2U2nymLx
+	Dk8+xSuvW2DWRVeFT/e4FPYgZPFnC43vHHvSX7hLPSQyH25wgXyWCL98PEXHdWvFaLh0A83sl87
+	nhdijZx9pDJtGNCOkYCl9Ap2/tQ7VcQoR/Qd7Ntebc1yOxUvmJOFGsfch7Jrtrwg
+X-Received: by 2002:a05:701a:cc95:20b0:1b5:b713:5863 with SMTP id a92af1059eb24-1b5d70f9515mr1158991c88.20.1796364735815;
+        Thu, 03 Dec 2026 22:12:15 -0800 (PST)
 Received: from cps-manycore-1 ([147.46.174.222])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm4721668c88.0.2026.12.03.22.12.03
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm4721668c88.0.2026.12.03.22.12.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:12:09 -0800 (PST)
+        Thu, 03 Dec 2026 22:12:15 -0800 (PST)
 From: Sechang Lim <rhkrqnwk98@gmail.com>
 To: bpf@vger.kernel.org,
 	netdev@vger.kernel.org
@@ -104,9 +104,9 @@ Cc: ast@kernel.org,
 	jolsa@kernel.org,
 	emil@etsalapatis.com,
 	ihor.solodrai@linux.dev
-Subject: [PATCH bpf v2 1/2] bpf, sockmap: Reject a ULP on a socket with a psock
-Date: Fri,  4 Dec 2026 06:11:01 +0000
-Message-ID: <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
+Subject: [PATCH bpf v2 2/2] selftests/bpf: Expect TCP_ULP to fail on a socket in a sockmap
+Date: Fri,  4 Dec 2026 06:11:02 +0000
+Message-ID: <20261204061110.1929596-3-rhkrqnwk98@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204061110.1929596-1-rhkrqnwk98@gmail.com>
 References: <20261204061110.1929596-1-rhkrqnwk98@gmail.com>
@@ -121,192 +121,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A socket in a sockmap can't get TLS keys since commit 460e6486617c
-("tls: reject the combination of TLS and sockmap"), but it can still
-get the TLS ULP. When the socket then leaves the map, sk_write_space
-is not restored. If the map has an sk_skb program, sk_prot isn't
-either, and close() spins in sock_map_close() forever.
+setsockopt(TCP_ULP) now fails on a socket in a sockmap. Check that
+instead of setsockopt(TLS_TX).
 
-Reject the ULP with -EBUSY on a socket with a psock. A BPF program can
-add the socket to a sockmap without lock_sock(), so set icsk_ulp_ops
-before ->init(), under sk_callback_lock and only if there is no psock.
-sk_psock_init() checks for a ULP under the same lock.
-
-Remove tls_update(), tcp_update_ulp() and the psock check in TLS,
-which are now dead.
-
-Fixes: e34a07c0ae39 ("sock: redo the psock vs ULP protection check")
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
 ---
- include/net/tcp.h  |  5 -----
- net/ipv4/tcp_bpf.c | 16 +++-------------
- net/ipv4/tcp_ulp.c | 29 ++++++++++++++++++-----------
- net/tls/tls_main.c | 30 ------------------------------
- 4 files changed, 21 insertions(+), 59 deletions(-)
+ .../selftests/bpf/prog_tests/sockmap_ktls.c        | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index c5348b358290..d2a791810e65 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -2881,9 +2881,6 @@ struct tcp_ulp_ops {
+diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c b/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c
+index 34737e8df6ea..749b41b743df 100644
+--- a/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c
++++ b/tools/testing/selftests/bpf/prog_tests/sockmap_ktls.c
+@@ -118,12 +118,6 @@ static void test_sockmap_ktls_update_fails_when_sock_has_ulp(int family, int map
  
- 	/* initialize ulp */
- 	int (*init)(struct sock *sk);
--	/* update ulp */
--	void (*update)(struct sock *sk, struct proto *p,
--		       void (*write_space)(struct sock *sk));
- 	/* cleanup ulp */
- 	void (*release)(struct sock *sk);
- 	/* diagnostic */
-@@ -2901,8 +2898,6 @@ void tcp_unregister_ulp(struct tcp_ulp_ops *type);
- int tcp_set_ulp(struct sock *sk, const char *name);
- void tcp_get_available_ulp(char *buf, size_t len);
- void tcp_cleanup_ulp(struct sock *sk);
--void tcp_update_ulp(struct sock *sk, struct proto *p,
--		    void (*write_space)(struct sock *sk));
- 
- static inline bool tcp_kcm_attached(const struct sock *sk)
+ static void test_sockmap_ktls_enable_fails_when_in_sockmap(int family, int map)
  {
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 788ce08eef4d..2fd10b003ec3 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -794,19 +794,9 @@ int tcp_bpf_update_proto(struct sock *sk, struct sk_psock *psock, bool restore)
- 	}
+-	struct tls12_crypto_info_aes_gcm_128 crypto = {
+-		.info = {
+-			.version     = TLS_1_2_VERSION,
+-			.cipher_type = TLS_CIPHER_AES_GCM_128,
+-		},
+-	};
+ 	struct sockaddr_storage addr = {};
+ 	socklen_t len = sizeof(addr);
+ 	struct sockaddr_in6 *v6;
+@@ -165,14 +159,8 @@ static void test_sockmap_ktls_enable_fails_when_in_sockmap(int family, int map)
+ 	if (!ASSERT_OK(err, "sockmap update elem"))
+ 		goto close;
  
- 	if (restore) {
--		if (inet_csk_has_ulp(sk)) {
--			/* TLS does not have an unhash proto in SW cases,
--			 * but we need to ensure we stop using the sock_map
--			 * unhash routine because the associated psock is being
--			 * removed. So use the original unhash handler.
--			 */
--			WRITE_ONCE(sk->sk_prot->unhash, psock->saved_unhash);
--			tcp_update_ulp(sk, psock->sk_proto, psock->saved_write_space);
--		} else {
--			WRITE_ONCE(sk->sk_write_space, psock->saved_write_space);
--			/* Pairs with lockless read in sk_clone_lock() */
--			sock_replace_proto(sk, psock->sk_proto);
--		}
-+		WRITE_ONCE(sk->sk_write_space, psock->saved_write_space);
-+		/* Pairs with lockless read in sk_clone_lock() */
-+		sock_replace_proto(sk, psock->sk_proto);
- 		return 0;
- 	}
- 
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index b58045df101e..b50ca0576352 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -12,6 +12,7 @@
- #include <linux/types.h>
- #include <linux/list.h>
- #include <linux/gfp.h>
-+#include <linux/skmsg.h>
- #include <net/tcp.h>
- 
- static DEFINE_SPINLOCK(tcp_ulp_list_lock);
-@@ -100,15 +101,6 @@ void tcp_get_available_ulp(char *buf, size_t maxlen)
- 	rcu_read_unlock();
- }
- 
--void tcp_update_ulp(struct sock *sk, struct proto *proto,
--		    void (*write_space)(struct sock *sk))
--{
--	struct inet_connection_sock *icsk = inet_csk(sk);
+-	/* Installing the TLS ULP is allowed, it does not touch the datapath. */
+ 	err = setsockopt(s, IPPROTO_TCP, TCP_ULP, "tls", strlen("tls"));
+-	if (!ASSERT_OK(err, "setsockopt(TCP_ULP)"))
+-		goto close;
 -
--	if (icsk->icsk_ulp_ops->update)
--		icsk->icsk_ulp_ops->update(sk, proto, write_space);
--}
--
- void tcp_cleanup_ulp(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
-@@ -147,11 +139,26 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
- 		goto out_err;
+-	/* Enabling the TLS crypto datapath must be rejected. */
+-	err = setsockopt(s, SOL_TLS, TLS_TX, &crypto, sizeof(crypto));
+-	ASSERT_ERR(err, "setsockopt(TLS_TX)");
++	ASSERT_ERR(err, "setsockopt(TCP_ULP)");
  
--	err = ulp_ops->init(sk);
-+	/* A ULP and a psock exclude each other. sk_psock_init() checks
-+	 * icsk_ulp_ops and sets the psock under the same lock.
-+	 */
-+	err = -EBUSY;
-+	write_lock_bh(&sk->sk_callback_lock);
-+	rcu_read_lock();
-+	if (!sk_psock(sk)) {
-+		icsk->icsk_ulp_ops = ulp_ops;
-+		err = 0;
-+	}
-+	rcu_read_unlock();
-+	write_unlock_bh(&sk->sk_callback_lock);
- 	if (err)
- 		goto out_err;
- 
--	icsk->icsk_ulp_ops = ulp_ops;
-+	err = ulp_ops->init(sk);
-+	if (err) {
-+		icsk->icsk_ulp_ops = NULL;
-+		goto out_err;
-+	}
- 	return 0;
- out_err:
- 	module_put(ulp_ops->owner);
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index d24e86e7f42d..ac729b569180 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -631,17 +631,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
- 	int rc = 0;
- 	int conf;
- 
--	/* TLS and sockmap are mutually exclusive. A socket already in a
--	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
--	 * sockmap rejects TLS sockets already (see sk_psock_init()).
--	 */
--	rcu_read_lock();
--	if (sk_psock(sk)) {
--		rcu_read_unlock();
--		return -EINVAL;
--	}
--	rcu_read_unlock();
--
- 	if (sockptr_is_null(optval) || (optlen < sizeof(*crypto_info)))
- 		return -EINVAL;
- 
-@@ -1087,24 +1076,6 @@ static int tls_init(struct sock *sk)
- 	return rc;
- }
- 
--static void tls_update(struct sock *sk, struct proto *p,
--		       void (*write_space)(struct sock *sk))
--{
--	struct tls_context *ctx;
--
--	WARN_ON_ONCE(sk->sk_prot == p);
--
--	ctx = tls_get_ctx(sk);
--	if (likely(ctx)) {
--		ctx->sk_write_space = write_space;
--		ctx->sk_proto = p;
--	} else {
--		/* Pairs with lockless read in sk_clone_lock(). */
--		WRITE_ONCE(sk->sk_prot, p);
--		sk->sk_write_space = write_space;
--	}
--}
--
- static u16 tls_user_config(struct tls_context *ctx, bool tx)
- {
- 	u16 config = tx ? ctx->tx_conf : ctx->rx_conf;
-@@ -1234,7 +1205,6 @@ static struct tcp_ulp_ops tcp_tls_ulp_ops __read_mostly = {
- 	.name			= "tls",
- 	.owner			= THIS_MODULE,
- 	.init			= tls_init,
--	.update			= tls_update,
- 	.get_info		= tls_get_info,
- 	.get_info_size		= tls_get_info_size,
- };
+ close:
+ 	close(s);
 -- 
 2.56.1
 
