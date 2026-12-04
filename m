@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360425;
-	b=tPqUjkVgPwvM7pU9jSGHyBQzsBlVpiYIOva3COUV9lWxSShPS69ps5Jv1Wllm/UKupdt
-	 f5BiNf/mnAeBF8qDjS8as8bFMt0R2RQoZH225nGsdXTU6cJg+/yZkWgD7UFAtPredHN6m
-	 STS0TzNnfbbhHjp8d15XWsHaKUb8QqpizLJZySuJwdeCMBGPPUMDK+s5MqUYj9B2BN/js
-	 cBJTJEdd/aHWR/PkBUjEj1jBUwYdGHiQG4GbMbetnLcpwUWtJONQJr0CwWrFxESpIUrBW
-	 DTPizdIm0qXythCi/XWPJmfkFjHws4oVDY/dKmShQVri/4/qSGXHZ8aEorPuRBXP2/w==
+	t=1796360426;
+	b=vNnNFMC+4fFJACC6us50pZHfJydpSz8kx3QzArmqef6bwuOZb9vBGtb+ELKQxmNip9dT
+	 vLC6ybKbhhNNsbrbEcvSX9UHi059GFvB6ofQFloDuecukmdswLxgYIbPerk+Fhjw2bvAR
+	 oI1Ng1rk2/8QdnmjuE4cvLj0ZfSYrlxTyzuAHlL6s/pWnBb1hW7csQIXC9kIMJ9IsXZn4
+	 D8JAEyyfvy0IM2Bky/tedb6Ktpo53TNXDmYnzx8PJ+H+20c2WLGtDK+eCWzJ4Sw1+el28
+	 mZ0eUUwkmAlUvNeSQYbMIvtN9yf8rlN7jvUrr+GeMObdnXCsrdLFp8/WmXV27yRj/jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360426;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=cW67Fjqkq75W1Zuj50VhM7tKod1G/E+slTulneGviPU=;
-	b=j0LpLMXDsJXe4gWcecUdJh1CmLhthPN+VT8+qJf2eSaCQWyyU2Ab82Wl/ksCZ78IRzMQ
-	 hlFNls+j0R2+qFMVJVQOMAKeeZ8hYKmpcv60eMYGzfRZgnIE9CrI/MaMHP4jDVsW9qGv0
-	 DtJG823HBtQ5AIJPjm9m8Gsez3l5nNWM5KYcyLpQTbxUFdPxWjVflSAcI/h9rGhJmSDZ2
-	 wwkJRuPoDQ//hcaawC3L/AT2mAvYU67W3ANiw3GSDEKZvgeZz2XVYIDTldvYwfzaDswf+
-	 nwIws01k8XYLuGtkUg4ETiD+r9MNbBGfuC4tXga9BJ9scbtBU5o1ZgyZVCMd0sXYWdw==
+	bh=6fMNZJRtKTg93iBWzIJ7BfiPntRd6MZE3iNBzl2fQts=;
+	b=VGLe0cqn1LIEP2b7h61V2kCHS11TUvvUsr6fZgwnnr2OTLCf/GqXnMXQk46SZVzjCuRQ
+	 hbZAGsHudSRSaTwxe4jyTZxd0xJZsQEGmXL8B6ML7BuEXQNddKeSnsn5fFbX6rFLO25od
+	 0R0L99P5rgmWgoGWti7LcRKEZmkQGArZ0hzYxoBHPOCjkKwrc7/GQ2YPcBnEAhQRhuq27
+	 uhLDgiPqNNVS3EbYFjtpgNyR/YtgSwCeYgGMnlAHbLgyItz9t3+TlT9smj5Sqxfu98/FW
+	 ddLkmj6aX8Ad98ueetzBq4kzUiIxmze63jFUVLHiTEyGZNOykRMw1zvd7Vh/lvBc7sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzC5fvBy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rmb+OPtP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C3060A263F
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 05:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43B3606A69E;
+	Fri,  4 Dec 2026 05:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzC5fvBy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3E711F00A0C;
-	Fri,  4 Dec 2026 05:00:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rmb+OPtP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294AF1F00A11;
+	Fri,  4 Dec 2026 05:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360424;
-	bh=cW67Fjqkq75W1Zuj50VhM7tKod1G/E+slTulneGviPU=;
+	s=k20260515; t=1796360426;
+	bh=6fMNZJRtKTg93iBWzIJ7BfiPntRd6MZE3iNBzl2fQts=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bzC5fvBy9ZaH2mfrXG4t1IF2HKFdsfpfH/mJz5ryD5E5uu9PiT48NUvCngO5CZlm5
-	 6B4YdbKh+smLfNvd0ipG7OzZfuOaN4jywY0WS3PPE7K79Uw6n9oVzA0w8LXRDukmv0
-	 8H06eSKhwQXUB7Vdq9rvvPRGzufnLTb0cuC0CMLIih751CxoW/qvYLCwEs+obGqHo5
-	 AtXDu5e2yO5sg9R1YEhwpGnL+nbrfA5pwN5uvtaak3g5v50PSpHncXsZ8IpZ3aGXeO
-	 odMJSAqrmQYHIF9isiTk2fZDEm3lIjsATXTQBZCbWGsfbRtFrtJRgIydUjMYhjQqyX
-	 XYKkwhg7uV9jg==
+	b=Rmb+OPtPQ8dnMNcgyXBvCJjKryUYTwrRPo54eEFYzaYw1xck3T/lJle/gHVcoyg2U
+	 2Rj5wizdd2Vpc24Ti+rIe3HJERcsodki+1NCNaXAdb1vkQtiZgRshCz4kflxb/1bzc
+	 LQL+5/eIh+xEKwxZibkE8FvccLxmiou4Zov5ibCwi1IKK0CEtiGZ2X+cHzISlFBljs
+	 Rbm5+jnEl6QHTUt2+R8hV+UzPrgONyebpK7GuIopI3YKt0Wr7MbpV+wCCkvhO3kEES
+	 dclJn65Bw149HpmfA95zTnvlurG+ZMeB2q1xhObaInbh2XpRtLMnJA4NYni9JW8rHA
+	 at77kjb6270cg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A483924A7A;
-	Fri,  4 Dec 2026 05:00:24 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA4F3924A7A;
+	Fri,  4 Dec 2026 05:00:26 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v6 0/1] net: phy: motorcomm: add YT8831 2.5G PHY
- basic support
+Subject: Re: [PATCH net-next v2] lib: objagg: Fix stats imbalance on
+ hinted-parent
+ error path
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179636042314.834438.13696134129740435786.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:23 +0000
-References: <20261130083253.3367566-1-frank.sae@motor-comm.com>
-In-Reply-To: <20261130083253.3367566-1-frank.sae@motor-comm.com>
-To: Frank.sae <Frank.Sae@motor-comm.com>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, lingyu.zou@motor-comm.com,
- xiaoyong.li@motor-comm.com, jie.han@motor-comm.com
+ <179636042464.834438.17738191030813731972.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 05:00:24 +0000
+References: <20261127071449.551-1-tongzhiwei@cmss.chinamobile.com>
+In-Reply-To: <20261127071449.551-1-tongzhiwei@cmss.chinamobile.com>
+To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+Cc: jiri@resnulli.us, akpm@linux-foundation.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, jiri@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 08:32:52 +0000 you wrote:
-> Hi Andrew,
-> 
-> Thanks for your review.
-> YT8831 uses C22 for auto-negotiation itself.
-> The C45 MMD space is only used to configure 2.5G capability bits, not for Clause45 autoneg.
-> Calling genphy_c45_config_aneg() was wrong and caused AN restart twice.
-> This v6 fixes that issue, we keep __genphy_config_aneg() for C22 AN, and use explicit
-> phy_write_mmd() to set 2.5G advertisement capability which is following `rtl822x_config_aneg`
+On Fri, 27 Nov 2026 15:14:45 +0800 you wrote:
+> This issue was discovered by an AI code review agent during static
+> inspection of the hinted-parent error path.  It has not been
+> triggered or observed at runtime; the analysis was confirmed by
+> inspecting the code, pairing __objagg_obj_get() with
+> __objagg_obj_put() on the success path.  The fix has not been
+> runtime-tested.  Its only build validation is the automated netdev
+> build tests run on the v1 submission (identical diff), which passed
+> with no new warnings.  The fix and this commit message were
+> prepared by the same LLM agent and reviewed by the human submitter.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v6,1/1] net: phy: motorcomm: add YT8831 2.5G PHY basic support
-    https://git.kernel.org/netdev/net-next/c/38150a87d4fc
+  - [net-next,v2] lib: objagg: Fix stats imbalance on hinted-parent error path
+    https://git.kernel.org/netdev/net-next/c/9f21f1f7c311
 
 You are awesome, thank you!
 -- 
