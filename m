@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394058;
-	b=FLDm0Gs5KXDZztklS+in9mhzDe7WuJSPqJtJ5YRf+6CuDW1Qi6Cf54NQ9JrCvQu+Lpjf
-	 63uEOq17PwhPAcmrx/VZAlPkSEE4YOjPZn1Az2VfmhPgMjTgs+LLTV4VYMrlhKABp0XEu
-	 MAMQT/kbOuv/kJ9D+tnTd8n4rAWSVEm2oLQV6gAMk2qbixqM+NmwDC8zFVjRXIJDENqhe
-	 /nt8B5xW/9aC29k0SW8JkDvbCpg4yV8BxwkZ6fi7hFULBliB+mB7Ejw6rO+3rOWcJ4Pfw
-	 Z/eKANLRV59HMh/g2WCJ+V5Bssx2NtyvF1B63Hx21Ztx/TF+nsMHLdd+ZCETkw0EmMA==
+	t=1796394073;
+	b=wuO6LXx+y7IDPpGxlRISsIWcUyFN+KsE8eKacY9Gx04YjWpLAWxHwXLSC5i+dv2gUMUm
+	 JKGyfvWw8IWvsHAxr6M0/qit7fwiinR8gBzIGPAEAeBdca58LNMxaissHtptxsswSTjz6
+	 mMXjNDeGXVVijPsjKGmRL7JK1oI8m3TsQ7YHIq6TLl/KWSTHaXL0T5awlb/gND8neZMYY
+	 SpKSGxpZN3v/NZwMStsbB5zjN5k78rubWeuX2mm667X6RZ6dkWaPQw2f9+aoaBnM07u3l
+	 JTPlxvcoR965Cmp98QPGNtg820yOOFuVI8dCefbOsTOy4+wURI3jMsOggXmPT9mfbxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
-	b=RVZUm+r0CQw7VwssQo753QqH/bcwN74ivaqWsd8dynrUkzB09jR6g28++HJNTOylL53Y
-	 JZYnckQFzhDaefSChcX3Q8sZeiDoVJwJAqn7MipHi0ZZgi/6dKFZUuYV2204eARl6jzxh
-	 VXtA80aMPd3QJrZnnUd+Ru6mxWBHHEoDzctWycrQBop6lWPpG7OhKLqA7DGPb09GRbS+G
-	 zYUtxhKIXM8LyQBEDw3VFKXdXLjbqNd5Rap/rfH5WSrRLNwUiG1xxU6QTGcB4n9J57Orf
-	 wOgUQ00SCvywP048iSELTtIBAhLr4n/yc6gJQSybt1XyQ6JCkTEjttgwt6L0DoStwzg==
+	bh=+3tb7Dnp6paNpzvXf7dB7IJJ4MYHToj6PZ7fwpGTNSo=;
+	b=rlyRCAoBEqJ/m/iRwuMoNPPsoDqPKeCjdECF+6JPTWXlrcF3+VGCGZXFnzDP7PPZpf9h
+	 JfyEBmPf7X8nu8M+5ZQXysRpLySGj9ZsgP4XHBxcZschXMVFIgh/PhiGA/j1WLHbHmUU8
+	 WbWTmgDNRiHUNFFGkt7nXWNUfXMuxBhf8AXwvh8PF/oLgZdHsjiu6niZb7UU9LW1YuMeo
+	 NstDn97IaYuZHGz92kzjZ3djjkRVCvZfOsoKwnsnnzSxmbscNTekhs/fsBRK2jPuw9DzU
+	 jk78xtL97Rp1nB9QpYVmdLMFEvlBEPQfh9XEVo1OqKiTl2/IRv8UyxuEwfETz+sMdGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jHf/p5Oj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iv4CaInB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F7606A322;
-	Fri,  4 Dec 2026 14:20:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA0D606A32F;
+	Fri,  4 Dec 2026 14:21:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHf/p5Oj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E958B1F00897;
-	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iv4CaInB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C847B1F00897;
+	Fri,  4 Dec 2026 14:21:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394058;
-	bh=xDHEh8w4J3/ULuK3BatF43bmWU5B4/DVxAqmRcJCAVw=;
+	s=k20260515; t=1796394072;
+	bh=+3tb7Dnp6paNpzvXf7dB7IJJ4MYHToj6PZ7fwpGTNSo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHf/p5Oj4+wLMWz1sr3iupSQtpdgsW/JU7mjeqMvUsFf+WpL3YMjuxzCnbwyLkV1r
-	 /zWnISXwVJXbYjmT+XgpbVvN3o67scEfotLLeXlksx7ITir1u70f8uUUOZRHdRBa8C
-	 4yp2x0GIVUDFWUiKuOS3WAtO7AeSBG/98lbdmIA6ZmwNm4VXLh1TQMjmLVvWPCJ0aW
-	 86R+yKc7o5kRbJQJZqq9QcZPtXt3e0CCvN7o89JQ2eJiPkwfoLrGY1Eke3g7ScyYr7
-	 iMHw+DiAGssFMJ74ILpkuZg3eq94Cj2/ncL4bQTjHLXE9aCLnDRL4q+x4AcLWPSjhf
-	 FAR/7CNs8/acg==
+	b=Iv4CaInB4io0zl8tdZiiCHiUeUNWfaijd4oQn2VZuw9eFSKTrjHFjGALgxml0jlyK
+	 UokLHACeXercm8W8y0zeJxCT61KwEVhQ8z/mFlRwDU/XYmq1gg0MtbJmrL/JIQYXKm
+	 IkahLZaubcX7ZOVMPehSHV9dtGddsfUoGKto7/VKgfyiO0T/MJ15Pr+/N5vHBSd65E
+	 e3sj9Tr4MCAUnrCxxCOH78TKpIYwnI9be8Dgqd7hodZRsiXHM3ZXu5s1xfIwXZ72wk
+	 uwviF93aUco2QTjndZgOAI7hgDegqM9MWeOq6LkmqHwrQPveoLz7Geg2a6sENpxXdx
+	 hTnANWiYJ1fQQ==
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
 To: Magnus Karlsson <magnus.karlsson@intel.com>,
 	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
@@ -76,9 +76,9 @@ Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
 	Kurt Kanzenbach <kurt@linutronix.de>,
 	Michal Kubiak <michal.kubiak@intel.com>
-Subject: [PATCH net v4 2/5] libeth: xsk: Count each XDP_TX buffer on its own
-Date: Fri,  4 Dec 2026 15:20:22 +0100
-Message-ID: <20261204142030.626820-3-bjorn@kernel.org>
+Subject: [PATCH net v4 4/5] intel: Copy the exact length of XSk packets to skbs
+Date: Fri,  4 Dec 2026 15:20:24 +0100
+Message-ID: <20261204142030.626820-5-bjorn@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204142030.626820-1-bjorn@kernel.org>
 References: <20261204142030.626820-1-bjorn@kernel.org>
@@ -94,112 +94,101 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libeth counts the completed buffers of an XSk XDP_TX frame from its
-shared info, which it reads at the bulk flush, not when it queues the
-frame. A zero-copy buffer keeps its shared info in the UMEM, which
-userspace may write at any time. Once the last patch of this series
-moves it into the buffer pool, the next multi-buffer frame of the poll
-can overwrite it first.
+i40e, igb, igc and ixgbe copy an XSk zero-copy packet that the XDP
+program passes into a new skb, and round the length of the copy up to
+a multiple of 8 bytes. The copy then reads up to 7 bytes past the end
+of the data. When the data ends at the end of the last chunk of the
+UMEM, the read hits the guard page after the UMEM mapping and faults.
 
-It also goes wrong without userspace. When the XDPSQ fills up inside a
-multi-buffer frame, libeth sends the first buffers, drops the rest,
-and still reports the whole frame.
+On i40e the device can already fill a single-buffer chunk to its end.
+The last patch of this series lets multi-buffer pools and
+bpf_xdp_adjust_tail() reach the end of a chunk on all four.
 
-That breaks the in-flight XDP_TX count that idpf keeps on its XSk
-queues, and idpf may then complete XDP_TX buffers as XSk xmit frames.
+Copy the exact length.
 
-Make libeth count each buffer on its own SQE, and the packet on the
-head. A partly sent frame now counts the bytes of the buffers sent.
-Stats stay the same for frames sent in full.
+Found by an AI code review agent in review of this series. Reproduced
+on igb in QEMU. An AF_XDP socket in zero copy with 4K chunks and only
+the last chunk of the UMEM in the FILL ring, and an XDP program that
+adds 4 bytes of metadata, grows the tail to the end of the chunk and
+passes the packet:
 
-Found by an AI agent while reviewing this code. Not triggered at
-runtime.
+  BUG: unable to handle page fault for address: ffa0000001048000
+  RIP: 0010:memcpy+0xc/0x30
+   igb_clean_rx_irq_zc+0x8a7/0x1520
+   igb_poll+0x1039/0x4f50
 
-Fixes: b3ad8450b4dc ("libeth: xsk: add XSk XDP_TX sending helpers")
+With this patch the same test passes.
+
+Fixes: 6dba29537c0f ("i40e: respect metadata on XSK Rx to skb")
+Fixes: f322a620be69 ("ixgbe: respect metadata on XSK Rx to skb")
+Fixes: f9e61d365baf ("igc: don't reserve excessive XDP_PACKET_HEADROOM on XSK Rx to skb")
+Fixes: 2c6196013f84 ("igb: Add AF_XDP zero-copy Rx support")
 Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- include/net/libeth/tx.h  | 8 +++++---
- include/net/libeth/xdp.h | 9 ++++++++-
- include/net/libeth/xsk.h | 6 ++++--
- 3 files changed, 17 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   | 3 +--
+ drivers/net/ethernet/intel/igb/igb_xsk.c     | 3 +--
+ drivers/net/ethernet/intel/igc/igc_main.c    | 3 +--
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c | 3 +--
+ 4 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/include/net/libeth/tx.h b/include/net/libeth/tx.h
-index 622c26059cb9..21c7fd7803df 100644
---- a/include/net/libeth/tx.h
-+++ b/include/net/libeth/tx.h
-@@ -22,7 +22,8 @@
-  * @LIBETH_SQE_XDP_XMIT: &xdp_frame, unmap and xdp_return_frame_bulk(), stats
-  * @LIBETH_SQE_XDP_XMIT_FRAG: &xdp_frame frag, only unmap DMA
-  * @LIBETH_SQE_XSK_TX: &libeth_xdp_buff on XSk queue, xsk_buff_free(), stats
-- * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free()
-+ * @LIBETH_SQE_XSK_TX_FRAG: &libeth_xdp_buff frag on XSk queue, xsk_buff_free(),
-+ *			    stats
-  */
- enum libeth_sqe_type {
- 	LIBETH_SQE_EMPTY		= 0U,
-@@ -50,9 +51,10 @@ enum libeth_sqe_type {
-  * @xsk: XSk Rx frame from XDP_TX action
-  * @dma: DMA address to unmap
-  * @len: length of the mapped region to unmap
-- * @nr_frags: number of frags in the frame this buffer belongs to
-+ * @nr_frags: number of frags in the frame this buffer belongs to, not for XSk
-  * @packets: number of physical packets sent for this frame
-- * @bytes: number of physical bytes sent for this frame
-+ * @bytes: number of physical bytes sent for this frame, or for this buffer
-+ *	   on XSk
-  * @priv: driver-private scratchpad
-  */
- struct libeth_sqe {
-diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-index 38fcd3fdff70..12284ed9fb48 100644
---- a/include/net/libeth/xdp.h
-+++ b/include/net/libeth/xdp.h
-@@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
- 	switch (type) {
- 	case LIBETH_SQE_XDP_TX:
- 	case LIBETH_SQE_XDP_XMIT:
--	case LIBETH_SQE_XSK_TX:
- 		cp->xdp_tx += sqe->nr_frags;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+index 5f5f33b2a097..03dd949a16b5 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+@@ -308,8 +308,7 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
+ 	if (unlikely(!skb))
+ 		goto out;
  
- 		cp->xss->packets++;
- 		cp->xss->bytes += sqe->bytes;
- 		break;
-+	case LIBETH_SQE_XSK_TX:
-+		cp->xss->packets++;
-+		fallthrough;
-+	case LIBETH_SQE_XSK_TX_FRAG:
-+		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-+		cp->xdp_tx++;
-+		cp->xss->bytes += sqe->bytes;
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/include/net/libeth/xsk.h b/include/net/libeth/xsk.h
-index 249b1c740788..2cd4252a3445 100644
---- a/include/net/libeth/xsk.h
-+++ b/include/net/libeth/xsk.h
-@@ -129,6 +129,10 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
- 	sqe = &sq->sqes[i];
- 	sqe->xsk = xdp;
-+	/* Count each buffer on its own SQE. The shared info of the frame
-+	 * may change before the bulk is flushed.
-+	 */
-+	sqe->bytes = desc.len;
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b58cad2..aa00c36fe63f 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -280,8 +280,7 @@ static struct sk_buff *igb_construct_skb_zc(struct igb_ring *rx_ring,
+ 	if (timestamp)
+ 		skb_hwtstamps(skb)->hwtstamp = timestamp;
  
- 	if (!(desc.flags & LIBETH_XDP_TX_FIRST)) {
- 		sqe->type = LIBETH_SQE_XSK_TX_FRAG;
-@@ -136,8 +140,6 @@ libeth_xsk_tx_fill_buf(struct libeth_xdp_tx_frame frm, u32 i,
- 	}
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
  
- 	sqe->type = LIBETH_SQE_XSK_TX;
--	libeth_xdp_tx_fill_stats(sqe, &desc,
--				 xdp_get_shared_info_from_buff(&xdp->base));
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index 1fb5f3cbe93c..a3b153bbb081 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -2749,8 +2749,7 @@ static struct sk_buff *igc_construct_skb_zc(struct igc_ring *ring,
+ 	if (unlikely(!skb))
+ 		return NULL;
  
- 	return desc;
- }
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
+ 
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+index 89f96c463f02..0d56466956c1 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c
+@@ -224,8 +224,7 @@ static struct sk_buff *ixgbe_construct_skb_zc(struct ixgbe_ring *rx_ring,
+ 	if (unlikely(!skb))
+ 		return NULL;
+ 
+-	memcpy(__skb_put(skb, totalsize), xdp->data_meta,
+-	       ALIGN(totalsize, sizeof(long)));
++	memcpy(__skb_put(skb, totalsize), xdp->data_meta, totalsize);
+ 
+ 	if (metasize) {
+ 		skb_metadata_set(skb, metasize);
 -- 
 2.53.1
 
