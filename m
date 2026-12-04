@@ -1,97 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418297;
-	b=D9qvP9CfLckBJiuY1EahQiDi4uTVJfaI+ab/w9VlCbKSKcFAg/Y9HrZJJo8zbDjbQMBW
-	 FRu8CDXYJ0sFc0RexyDin+0o9J5VmemaYsEqWcsjwjUmDZAB/8ZvKRC55EDSOQ09gKRhv
-	 wrlxihowl0Ihipnyy2Bnq/2HjKZhs1pyYgNwvv424zeqhIQ48SLeNsIXFl0q21aSl6TxQ
-	 0xH0ZJfFJl12J92xqn6yCL9aFc0SsNtkwtGsWQYPrwkgBJFND2+bx5/+XZAarbqqiOdhD
-	 qIVJC5RoRxlPsKQNt2mYrTmHD8WYMW2jIeF/fay8gZCPZ66dRQ/S8K82F+mjgVYexTw==
+	t=1796418377;
+	b=h9qlrttrUnJl2BgPMxA9chrkl1IZ8KU1g5Vk5vymKtrHjCqO9/O7sV/n2jBAUurufyhr
+	 na7l6Z7/24qlQmaZFtxi8VQkxH+0KarWHdymDuU4F2vC5vttWl5JLylo7AZo0r8JueADX
+	 qVsJOG5w45r753hW8dkEUUkQXGgGTe4OLZDDDCadA2EEW8RSbdyV3dT/QB48cP7qPUOyq
+	 rwkgngFFXuAaMOb6JljjBAIz6C99ccZT5jsIH6yW+QXwKtnYdhT40xdRvF5sSZ8grl/1D
+	 9tZwffmAY5obO+KV7NcUw0avh7G8fVeoPlB/AkNjTb5zKKl/+0tufhTolrcyfiasrBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418377;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
-	b=wIhkZ2SgriO/nMPzxKrNfT2DXTEy6Y3/gfMoU/1n8vIJYfjyfyqpUXFeTp8TIeGhSKOi
-	 UGu3H65vgj+yzLQ0WFiehP33+Kn0EZeIUxv8ILW9g25FPY3gnIiq8dRr2jz4PP+jH7y88
-	 D0ZmexrJ2hl0iSPxLmtY/H1u/BELF3yR7y7pWtuqLfdKQoi3eXD2F18eSKv/i3Pk7JVWr
-	 myTupHRckWesiETpJVqgRGCXI6OPjf5V85ebHnbi/xvf8VAVJSWdrnm4RAjmkRaHhMKTD
-	 Cq7tWcZRJsa3Pvb7903VeZBJWCm/PWTMV91h7mrlveTcx1AqD7NwBvQzNa7HlaXX0+Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0HpjWrkiVhGt1cbYsy24rpFnrICm096sb99CjPSWTo8=;
+	b=2WklRr0VZ7wiSlOzRrooJfGIAspTj1cX8HAkvau+pvk/mkkPUvTCi1uQeNVJ7k5WcD99
+	 vYjo2BccJLryGcySY2BCHcIJaI2vbIzvSunzxcdpVdEbJv5oHOwoe0/zYWU2qMyn7Ctd8
+	 d4v71VhARwfcSBJgEGnjSDIqe8CV7WZM1URdbwXJTAQzQJS9q+XVYYOeR8vsF2iZqfQji
+	 NWYpoby1Pl9WD/1Fbj96gpylN6HezUAM/mwo87tLcKjtCKWEkwMR7fi70vZd73bHMd6+y
+	 JB/tKmV6jLaJcmy82HfdXkXji81qQLSXw12/9NENmzEC7YZcO4LNDJ19mKWjzS3uF/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ed/bzmXT";
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A47606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A47606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D6606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:06:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 937D6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oCnMx6ni
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so242860a12.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 13:04:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ed/bzmXT
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3affe51d18aso11905361fa.2
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 13:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796418296; x=1797023096; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
-        b=oCnMx6nivH9paVLU23TCV0MS0N2eohfAw48jVg9GDZkxlZKK9dzyICuW3zAUziEkqe
-         8FTaB0pW9tCNfVwsMFYNcMGsyB5xXIqUvpChouSi2XIhmNrghrZNhJq+WFEv+wfFQBxv
-         VTQkDRmIfywMaEm4M7QacUSg0BsSUgWvB/ttNx/sYh9Acb4rlCh2ZPfQbKEqBhXBJhK4
-         TrH6P2lfwm3ZTILNZA3kZ/mDTpHxYyw8HIdFaVXEu33MXkKY8q4KelRFi6ZwdhQQLsN8
-         rGbT+LivybMD+J1dXGTjj1g11GIkghmMZY3e4UbeCcMWptwjcf/5Jl1mqC/iX8ygQUmS
-         3jiw==
+        d=gmail.com; s=20260707; t=1796418376; x=1797023176; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0HpjWrkiVhGt1cbYsy24rpFnrICm096sb99CjPSWTo8=;
+        b=Ed/bzmXT/tjvJ7o17lxme20JVRzjkmGJaAwBAYZcwRjC4bz7TCIXmfgULBkj93WQvm
+         1VZ8NaVHOmpanJy0/5F/n+7eCavjNnljL46Ld5VYMYpTOAuNAnjtrUGqJVLjIMwIGf2Q
+         SDGr1sNHi0LVPinWLpJ54s/D1EgkGmBUVDeYaM4udf2K5Ej/jSUtyYCpF8i3/bVDKbja
+         yfj4b5xLvkmvYlg5yT2PvJtfgnj3TfbHOVNu9ORZRHADLegeB+VKP875kHOYmx6r1Gob
+         ZWljKfFBhnerarZ9Vha8++KiY+bLcfCXuTPLbznP+eZ8H+WEro56H97BiFRQi33rTaxf
+         ZBVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418296; x=1797023096;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WX2T7InjrSW7Ibwrtae9AEohU+dA4LMlZ8VwDM5eEKg=;
-        b=LdUh2uKOGS8OFIu5f1v5fKve78QoVhOKsCWJGI0Qpqf51IY7CunOuWgXkxLt9Lb0oF
-         +rJui+PVTNSEARxoZx0x36ZqcDMnUvEMbqhttNIWNAnvFWcfOjfn13Hg1/gGIhQ319Aw
-         68kL6DOqt1BJFSmjp6lzMJl42YxLboUrHE0rNeZyL1UM5JMnFLbHJQwiFmmkQVyzwoNm
-         /ldwMIc95eMHiPokz0Q8YaVnfbCyfMrCz1eDIZ+mgfA7XOqP85zBHF1bbSypgY6XyPfK
-         sjMIJ/aTGkL75V9VpMpKuHmMB91fwrrwhSb9vdxOgdnnEEtpS5KysG4HSoqm4+wYZn+G
-         fzuw==
-X-Gm-Message-State: AB4q+uEOPERzRyYKuvGMjox2U4TkrO9O5XSsjr2KfNaNAxbS+UnfMdm9
-	89wB4Ay44MLaU1djJchUpArRiMdObD8T+RUxGOtK9AmDnVS8WhR7nUqc
-X-Gm-Gg: AZFdTZdsqoTaQc/SXIlfUPLgcDBZBdadhbZftT2Za3RQcmqGSn/W2uQqFLMYtN4d5vA
-	TOh/vUfm0qvhdZgb0zmR8LPTrdOfH7DsquyyoTFFSmb0mR/Bhlm+lVU1hE/lSwd3VHQ956pIDwe
-	sLTAl5zuAemPtLv3S9OjYFFoezDO2FHYj8lz6QVsSUmTFQ5L8dv/wov/cuGHv1ho1GD9jgoPMub
-	5DxCTaS3JwcR9byYQBC+q9C0TUPT3K1vNK86qUXUptAVgfN5Up/oVZiYUmxJyY9jfTrw1v/Vs2b
-	dmoZSJOrKedXXkPlrnVEb901hOG/1dLmKAKEPF30fEwWMbUFji+ODZCe8ITe5r7UICfGjvbQpRi
-	SIuurfXgH3VEKYyOQ94ankRtogZEXEXMt1kci49UHi86XH9BswxPiH7PCb8h/DHGEIZh98yiix/
-	Vv48FGi7F0sSjZDWxDiHhXnatIzRdX0PHPkXOTolKQlxqxGIEcggpF2WI1SVFPh8F2IguHf5Ma/
-	Ou1VsHmBiFRwAwzVQWZjWs1IbfxM5mNkzOpRH9D8hDWdvJFH6AkFCksS/9xLtpqhzV7+gqa2uHQ
-	E+3gTafJOi/2+c19oq7lltW0U3xWW3ZkDsid/Ap+EbiBAiiyur/UCanFvzKeVpE1SWsbKTamMW2
-	8krORchuPxZHwfRMSdz7j8t83jLVlnK9Seg==
-X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr1763928a91.13.1796418296281;
-        Fri, 04 Dec 2026 13:04:56 -0800 (PST)
-Received: from localhost ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm11003014a91.11.2026.12.04.13.04.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 13:04:55 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:04:55 +0000
-Message-Id: <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com>
-Cc: <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
- <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
- <kuniyu@google.com>, <jiayuan.chen@linux.dev>
-Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
- TCP_CONGESTION name check
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Paul Moses" <p@1g4.org>, <bpf@vger.kernel.org>
-In-Reply-To: <cover.1796374535.git.p@1g4.org>
-References: <cover.1796374535.git.p@1g4.org>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796418376; x=1797023176;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0HpjWrkiVhGt1cbYsy24rpFnrICm096sb99CjPSWTo8=;
+        b=KdCnRRryvaW5a/BLqj9jXOg8b3IVX0oxudUqRZ4zbQ+XxRfufTp4ewFWf/1eyS95/U
+         sO4KgKGpw+ByjvMegJR1neWmolA8G9EKbHNudjMU2E0L3XD08csFlxBuTIzG2eokvdnK
+         dl4fT6QAvYJQNhQIHVGOO/XiTKw5juuudZ4/1WM9XemntzKdoCwnEjOwwPU2czaJsWPE
+         ivFvMQ1llKOHQ/gZqVC2MR/22GcbeUG5ub75WYdIYwnBmbfQSL1r9h/3m/kPgHo3lEA0
+         Dh4uFRkJwj5E21zKBMUEnmCW1qxzzzR9Com8oINQGYKS48ePbwpMeqVoGYFjnd2VAzH8
+         cLGA==
+X-Forwarded-Encrypted: i=1; AL+hErGVG0xIMBinczL3StSO8T+hIeh/FqbLpecjHnPnsFzKoqj+GMwIKWl/POGOs3FxKG/CL6EKq7I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82sPdUM6kF9xIZbOE6aE2M6dpMQaQ670xlK0OpMPh39nTiy5Oj
+	iUij7avpwQKXO/EgIO19cT+8ReQJRU5qj3J5zypRYgh5WgSB1JWwEpMj
+X-Gm-Gg: AZFdTZf3MuLONdcWFX8FUm6nDSgFhuyLPrgra4lUco/AwLef0mzNgJfhu/oPl3p/ET+
+	ye7C/JeIZ/RGLH+5t9N/JA0ADDtxkD5mbzSfcRgJME9JpZRX3T0Z8x5erpcSMwW8P+BDo4wInl4
+	cq+H1nrqCnKwNGDL/YY7Tfp7V/u4u72Ax/g0UegEiBkZ5Nl/nVZG1mENqEVC7gAomrbPMWn69/+
+	uKzqGszYz03kTYBq9IgqxcgJ7SSdeCwMZYMzcam1roWmkoq/tK0BTcJzo1tLObrKT905/t6qFBU
+	UEOmH5LpK35xXhbC/DDC/V2UXKZmuEgIfeDLj8W6ZTOjaQVWQoDlOsfQglab2klcmm8E2cSRrT3
+	ZQ2Z9mF9e9Wf75934qkFHbNImuPIRH6NKrfqpBuMgAeJRtcVGvsNFTEDEYFGMiuUlojB6aGIW0u
+	QS7LsAj/rsb3qywvLQWeyLtlGfyXIG7wrccbXGeQiB0tAuOkgvQcd1rIQqreFye+jcjnjiOwx8Q
+	uI7yFL9TtMzvImcpFM4n8vJIw+gHyHCT0HzvhVBImoPcFzkdzvffh7Y2g9eewfQWAKkLX0Z1fFH
+	7ak11aBn9TT/t5A7CsrlBKcgUYO95D3NaiXxa1Utvfms6mXl08fq9Wa52V0VIISUTu3lUIfDcTx
+	aINXq638n5tj4czoKq1jkY2Tksdj86nUaW4wGdSlorxl1A5NRrbJUFLz1V5b+Li4KKtUHg+VSAJ
+	gLlnM1dPxljYACF1jcjG6T1Ru1c6jEL/o=
+X-Received: by 2002:a05:651c:1992:b0:3ae:8776:85b0 with SMTP id 38308e7fff4ca-3b003f496damr8594281fa.0.1796418375492;
+        Fri, 04 Dec 2026 13:06:15 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb21sm11144921fa.32.2026.12.04.13.06.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 13:06:15 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH net] net: qrtr: smd: hold packets that arrive before probe has finished
+Date: Fri,  4 Dec 2026 23:06:06 +0200
+Message-ID: <20261204210606.534656-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179640638895.3146.13536976927342826919@kernel.org>
+References: <20261203170532.3598521-1-gabin278@gmail.com> <179640638895.3146.13536976927342826919@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,41 +107,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:01 AM Paul Moses <p@1g4.org> wrote:
-> Patches 1 and 2 fix the cases Alexei reported [1]: stale CA state
-> when a route changes the algorithm or a child inherits the listener's
-> private state. Patch 3 uses the same name for the CDG check and lookup.
+On Fri, 04 Dec 2026 17:46:28 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] On SMD, a packet held during probe can now be lost, and
+>   nothing logs it.
 
-tcp fixes go via net tree.
-Patch 1 fixes a tcp bug. bpf is not needed to hit it.
-Use setsockopt("vegas") instead of bpf_cc in the sequence from [1].
-tcp_vegas_init() sets minRTT and baseRTT to 0x7fffffff.
-They are at offsets 16 and 20 of icsk_ca_priv.
-cdg keeps ca->gradients there.
-tcp_init_transfer() skips tcp_cdg_init(), so tcp_cdg_grad() and
-tcp_cdg_release() see ca->gradients == 0x7fffffff7fffffff.
+Agreed. Before this patch SMD left such a packet in the FIFO, and
+qcom_smd_announce_create() delivered it right after probe, so SMD
+doesn't need the hold and only gains this failure case. In v2,
+qcom_smd_qrtr_post_held() checks the return value, counts posted and
+dropped packets, and warns when a held packet is dropped. The commit
+message now says that SMD holds the packet instead of leaving it in
+the FIFO.
 
-> Patch 2 needs Jiayuan's fix [2] so the clone hook runs after the
-> child's CA state is cleared.
+> - [Medium] While drvdata is NULL, the remote can fill the held queue
+>   without limit.
 
-It doesn't.
-Without [2] the lsm prog can init a cc on the child before
-tcp_ca_openreq_child() runs.
-The reset drops that state without ->release().
-cdg is the only in-tree cc with ->release(), and bpf_setsockopt()
-refuses cdg. So there is nothing to free.
-A bpf cc gets ->init() twice. That's all.
-Patches 1 and 2 don't depend on [2]. The backports don't either.
-
-> I left the callback issue [3] out after reading more historical context.
-
-In [3] you asked whether bpf_setsockopt(TCP_CONGESTION) can be limited
-to .init.
-No. It doesn't help.
-.init of a bpf cc can write icsk_ca_priv after bpf_setsockopt() returns.
-
-Pls resend patches 1 and 2 as [PATCH net].
-Pls resend patch 3 alone as [PATCH bpf v3]. It doesn't depend on them.
+Agreed. In my tests at most 3 packets were held (the modem's HELLO and
+two NEW_SERVER). v2 caps the queue at 32 packets. Once it is full,
+the callback returns -EAGAIN, so SMD leaves the rest in the FIFO and
+GLINK drops them, both as before the patch. The cap also bounds the
+time spent posting under the lock. I kept the posting under the lock
+so the held packets stay ahead of later ones; the callback already
+runs in hard IRQ context on both SMD and GLINK.
 
 pw-bot: cr
