@@ -1,82 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410623;
-	b=vzm2/E4FcFdrUhg7Z7UD1zv/NRLH6zNfr6J7yfLWvqkDmVRgCKvajaQrEs42D7G9u9Ti
-	 FXrbUH7FoNQucpTAj3W5Y3v7CgXGlwU0xG0bVaZfQyxscqG8iPex5QJOGPS1tvLavh1KF
-	 bk9xneKoI9zg3+r+ZgP4DEvZ43I0oHUc5Jk7vTdfAuWWNfgTc92CtIUhHGkEqmHah02T3
-	 liI9tL25VL09QSViBvahrWldEHG0QjhZ+0I/bfAO1/gODjSdup1utRcARpgeAvimEU2Cv
-	 dqgPAD3fOPAmJFmqJv/2MbkdEPc3SqPqYgV4O4ap/yb4WiL+GphuvoYpXLK3GCZKSnA==
+	t=1796410618;
+	b=Mvucss3oI9SB2cqwXw2Ad+odEhlrVXOcyWVS2AgAee0uK7S1Q5jA9lJIw1mcCTnP2un3
+	 btjeYJOpgsTzuZeWcjyp+KosQcgcWlv0OABiiiy15KVZiZ63+pHHs6X8kML9lZTpUm5dF
+	 8BcLEMa0pnQYfEcinB1Tm+sAVL0pJm5mefhK8f4+CSVZY7D9zxJm63jQd/YvhB1HFdgUt
+	 6gIjFqDr3DcOEMcMIQPcb8A9M01wuHA2mNMUpx6PcU6BC4/luVPBfZVNuNcNQJqEiQvug
+	 GIclPtZtkgEKug4/H8l5SKSQs8P/F9QGlyEN38LdrvKHEcxA7nYRq47D8omNjYqsjig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+7tIRrbgPEqJmZsF+dPoJ7u6YlBsitgh5pprWruhIj4=;
-	b=lcOW2Dp0iSwzain/0MYpmGj6N7yhoEaFFekH3CIsD5eu3g8/I6a3RO3K5OygiKLcmJeA
-	 uoDL8npRIBE/5Qq9MZeR3WQ81X+v4GhTY7Lxv5NCe5duCb1j4Ukm/ZTTD9DXkLQ0+UqHL
-	 OTdjhGqz/YHXGUY5YBZXe2PqaDX2dxrYUqJyvOCpJm/BbMHMhoemXdBRj34+sGAzAgZbP
-	 EY5X+bzq+CCayMwgUd/5Y46Cf8zeEiNQAUzx3YRxSsqL8OBe0LolNTX13WYfmVxPWJzIp
-	 yIiTkxlnUx0GD6yBTuwrTS78bJWVOTPD/H2C+pVdfgTj0aedSB6GrVKPTYrvtvFGz3A==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=J3bwi883YZGym/fjv5PLPx4g/DLpIZDLOZ0v+EUAp/E=;
+	b=2Sq4HuK+MPpMFpwAYepE+1ltQ/DdhfPiLCP9YVBAn1GU4ZFIr/FOcKf6t4Uszci4So2j
+	 KQNEb2e7EPv5Q742r1p00sAzkZT5plxg+1h8OcimefQ4TeVf1dQ5iEB5F1NLrLUhbp0xN
+	 FFdH52Ml6Fdyfw5HG78Jo495rlM4ulBUh6DqlMXPAYB9nxR0uOX6YJsbsI1iVniyD2hYt
+	 ybD5cSvwTGcWWtnKFQU6hujEV22sAEozIiBkajmTDC1PLEDY9qd7Me7pvwY4m9qeV7F08
+	 1bY8jxHzwzaStRXPXrJAvHLPc5khiTAoi93kgZEQqBMplT5wbP+Z14T5Gp63+UwSG6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjwoHxjY;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gp4Vx+Rp;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05760606A695
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05760606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156F4606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 156F4606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjwoHxjY
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso1597121a12.3
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:57:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gp4Vx+Rp
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so1341463a12.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410621; x=1797015421; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+7tIRrbgPEqJmZsF+dPoJ7u6YlBsitgh5pprWruhIj4=;
-        b=EjwoHxjYMP7Xfv2Qp5d40NcdpAfk5o98/CsH+LdkWqN6VxrlOg06PdIurer7KLvRQa
-         IETTqZpe38c4eFLHVlLAjsdmSqDty84MUdEck7uY0829Yuws5tGjh2Mbc4UJIDFa0KGz
-         63RT7rjLfzR9mFeWZKSLd9wlrPS+z9Ccoeh3eMR7jzgB8lyiWkNft1Kr0y00pC/3ip+V
-         mfINvPSjQZ2Elh98aXBvkiAs05FvwUtZcFHSDo9tQPeD7dspRUB6+XDYKf9RdRiOmBTW
-         KVxM544qVzZWicbrPYPgaJ+3U1AKN3uGEpVsUmFPMR72IDt9683kU3KMVoMOGZRrJ3Cg
-         DwqQ==
+        d=gmail.com; s=20260707; t=1796410616; x=1797015416; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J3bwi883YZGym/fjv5PLPx4g/DLpIZDLOZ0v+EUAp/E=;
+        b=gp4Vx+RpH+kuSck5HyzRPrvMcpg2tIleChrjI1bMeUEaHBBVFAuJVlHac/bpZP2Dlg
+         36TCfURrP8kxbtow8mcV97Z1xU8ueueKhTbq+J7iFMxcHxKxEWlFBWNpSIVJUsO3jse6
+         iuWwVMCz442XnpiQZg9z8MzPMwgDWrXgEUEVnaZxmZrl6vmTcV/wGuzwKJ1ppkueh4MO
+         pxRJWShW/Mq/uiaqfih6N3KQXhURufmMFtoDDCywlWaVt+7k/HykPShEQWnqoJFkDiah
+         1aZmWPz7KCKLOV1P56FAuRUsXu2A84PpWJTNWzbqMPB09Ie38VS37/gFrkIfSNjVvmEk
+         MCLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410621; x=1797015421;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+7tIRrbgPEqJmZsF+dPoJ7u6YlBsitgh5pprWruhIj4=;
-        b=Rh69iWX8+0EHuUlMkYgDz2HUQNPkvlEGaKPyONAdzLgJeVKINFMWJqdvN2alvQKj3i
-         bjD/Pq5iU1LDh4Ygmq0Ra9vAjNfEY7j8N7WmKfHcTn7PbALf0HGy7/fOwI24CstZSk7+
-         cHCS4/xwAoTZl+97MIHQwqf8VzRaZWtmWZ8WRTasBt6KhWfNoFhiyeB4FKzDhHXHy5MF
-         t+FYPbIY7bBG19aFC3FxaG8ZezKZZiMNFLI1XMnq7+Cz3FiEeDt9GLacE1Cfxd+aLwI1
-         Eqq9yhHku3+9X5cj74YrrfabmYH4njhY4ZaZxvR0I1ILR2dX9OwMuS/NOJsAkhAd/ILS
-         siAw==
-X-Gm-Message-State: APuU4Z97SRuFN7tvmO4rUrgR//xbN3eDCm2SrhclMWI08k4yvr72ZFEJ
-	G8+GapVB2pf3m/m/KRN5AAEZhmtqvxveO9nYGukYp69FeUZJYnHV3huE97KNuZiJ0QM=
-X-Gm-Gg: AZFdTZf8yUOufmH11aU89c599sC9FoBPQbp+qyAUQ0qBgQrLITjptGGJodIZslvwwRQ
-	yez3LO/pPiVVEaHaAzqeZWz5rAp0AszXpRkJ+eYnNvGPE+9y++rnA50mMcOCLCr2VTYb/WG64RA
-	1LB4KnhBCm6yPHoYmaNrV6/fLkOT/ZfMX7iZlEuC2odeWraElyFPzmpAF8bCffaFZoJICYFSDpA
-	9l8kjGANymuxDdWOLVpDG+bOE7cu2Dz632ZJw3+2yYEuo69Zaf/rtyQPFKOYWOSdZ0TNz3KJX1D
-	LcY58896vdfwvwTqQlhaOnrPPCmeiPE5lqtDkgOgQOicL96FS2pkaUM489H9Ge8Q8Y+u36Ur/gb
-	Pl11mhDC/Y/Mug46PZeE9Uv4Dc0MSPw5ynfHNFHn4gVc2UpbYyREHWLRaKhO3KBuGWSNc2U3+8x
-	nvMJLXsrHMyoEDAV56Ie/UMI28FYKvDSRw9Sw1KNtJMxJkEy3+4CxtCo+VmMJWECWUrU9F0K2WW
-	Q85kF/joEO36LEWtSF5wlT61+GJ/OrQfRhLwF/fgQOUegdYOoSa6WRRjrU7iotdvOk1SZ9ogrGc
-	9ERQw+1zscYwdhmsr2L8r2UpVWEB4eXzyKaUYr8O3bRjzb0AhFmf8dzzchiQTZV4jx1BsWCp
-X-Received: by 2002:a05:6402:1e8e:b0:6b8:8638:4e58 with SMTP id 4fb4d7f45d1cf-6bcc224adfdmr1944765a12.33.1796410621292;
-        Fri, 04 Dec 2026 10:57:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796410616; x=1797015416;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J3bwi883YZGym/fjv5PLPx4g/DLpIZDLOZ0v+EUAp/E=;
+        b=JXv740dUBK5lNZCLVQ7gCtiTDpzYDp1JavAg/8H+M2qKjnp5oYyD2S1eiY8swDL4C1
+         n6fW3AsdQHv3+S28nxIZV+epDyqYMbEFfb9Q9Rj5CJTecyKGyrFBUOtseksfUmjAzZEZ
+         aG3GEaFwCkSR6W8Bb1N2Cc8Cc9vGQfAvgTmbvJ0AKzLSdFMmpOxamivT65IlC5ms16VI
+         OwyJNRSk5u1eY2szvYDFz0NvzBvQlVb/hJuRGVr/5Zak/tFKp4H1IGt53tfiiTnoL5ws
+         ZSVZkaI86Jgtto4vrlJ0hoUAGU++7rZ9tuTUBXFNxJrgRyf/NdMZ7LqNrEwcKX9wNAa7
+         AM2A==
+X-Gm-Message-State: APuU4Z/jA7G+We/506zrOEpE74r+lnguBdR/nCZ6xEVi24J6CYnnRRY8
+	8NfxS5+6Z8ER9PKyyEAQ6ppXggazabf2YEzSJG8atZ8wUqddoBrRE6V/CQXm7oZFeLo=
+X-Gm-Gg: AZFdTZexldYmU9uhXsTT/b8DY4k6wOw5AYkGijKk3UKX0WL/g4IhkMl2gQO+J3RyOZK
+	zkwGHnN++brcqy0wIx54ih1AYyvvbevokpg23syD70m0ZuU8tRprblTceTkkfM/5fNsvF+/0Hpk
+	7ZMK1F+gVIqsXJKOLxykA87revMWJxZnJHp13POxd7oJdKESLzUD0IkVnNFVgi+cRzg8peNknoh
+	WxVK+XYfx3QVF8onCL72/x6kUusskAN55z4jaYoY3sB53eP0SlaGW7vLQVOORDX8jxkga3k4LJa
+	/rH7xwnaMv9zlIpzmyTEl2TOD1zRxA/QNYgBGj8DFyNQYmW4Tg15pWjTLq9lijK46mq2TZ1jhx4
+	02XaehcRRBzlzz4sy7y3nYCV6ZsuVs2Rqag1L5FqlSnEJJO1AEKSSm8j81VQz74fVYevp9zKYsJ
+	XVN39ndstDuSSMcn70DytF7TLJR783Yvh3qy+wZKEKleWDlvWMSLsq/6h9/xwoM9qAvA0s/E5pW
+	ykzC1r9mWBjKTpoifQBY6MccKvX64VDY5+asE8q2kVyA7ez84PAaxxEGu2hApdL4xM+mP/t+1r0
+	OJRE7zkp+ZJDd6VgSr6YzXvtWT0dAqOa6wA2R9XxE1DETjdiDgdBYGV8k9psn2j2s/wGYs4=
+X-Received: by 2002:a05:6402:501e:b0:6b7:6485:23cf with SMTP id 4fb4d7f45d1cf-6bcc203d263mr1806566a12.42.1796410616291;
+        Fri, 04 Dec 2026 10:56:56 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00d2b2sm1197070a12.35.2026.12.04.10.57.00
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00d2b2sm1197070a12.35.2026.12.04.10.56.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:57:01 -0800 (PST)
+        Fri, 04 Dec 2026 10:56:56 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: netdev@vger.kernel.org
 Cc: pavan.chebbi@broadcom.com,
@@ -86,16 +84,11 @@ Cc: pavan.chebbi@broadcom.com,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Satish Baddipadige <satish.baddipadige@broadcom.com>,
-	Siva Reddy Kallam <siva.kallam@broadcom.com>,
-	Prashant Sreedharan <prashant.sreedharan@broadcom.com>
-Subject: [PATCH net 5/6] tg3: wait for NAPI poll callbacks before resetting hardware
-Date: Fri,  4 Dec 2026 19:54:49 +0100
-Message-ID: <20261204185640.2332668-6-linmag7@gmail.com>
+	Magnus Lindholm <linmag7@gmail.com>
+Subject: [PATCH net 0/6] tg3: fix reset and NAPI ordering and reject empty RX rings
+Date: Fri,  4 Dec 2026 19:54:44 +0100
+Message-ID: <20261204185640.2332668-1-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261204185640.2332668-1-linmag7@gmail.com>
-References: <20261204185640.2332668-1-linmag7@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,55 +100,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After NAPI completion a poll callback can still write the interrupt
-mailbox or the APE heartbeat. As described under "Call sequence" in
-Documentation/networking/napi.rst, napi_disable() waits for release of
-NAPI ownership. A callback can therefore still be running when reset
-masks interrupts. Wait for a network grace period after disabling NAPI
-and stopping TX.
+This is a series for the tg3 driver, which I stared working on while
+adding support for M3000 sparc VII+. The box uses the tg3 driver.
+My main objective was to get Linux running on the M3000.
 
-The Broadcom NetXtreme/NetLink BCM5718 Family Programmer's Guide
-(5718-PG107-R), pp. 148-149, describes masking interrupts at the start
-of device close. Pages 232 and 234 describe tagged mailbox rearm.
+Close and suspend can wait under RTNL for a reset worker that also needs
+RTNL. Reset producers can also queue work after teardown has drained it,
+and NAPI poll callbacks can still access registers after reset masks
+interrupts.
 
-A driver audit with Codex identified the window. A modified QEMU guest
-used memory-backed device registers to record write order. Holding a
-poll callback after NAPI completion let mailbox and heartbeat writes
-follow the modeled reset mask. With the fix the writes preceded the
-mask. Loaded watchdog resets on a BCM5718 showed no late writes on
-either build.
+The first three patches let the worker retry if RTNL is busy, gate new
+reset work during teardown and unregister the netdevice before freeing
+its resources. Patches 4 and 5 honor the result of napi_complete_done()
+and wait for poll callbacks to finish their final register accesses. The
+ringparam selftest also showed that tg3 accepted an empty standard RX
+ring and stopped receiving traffic. Patch 6 rejects that setting before
+stopping the interface and can also be applied directly to net.
 
-With all six patches on a BCM5718, ring_reconfig.py passed channels and
-skipped reconfig_tx_stall (no combined channels). Changing ring sizes
-resets the PHY on this 5717-class ASIC. The ringparam traffic check
-timed out at 1 RX / 31 TX with a nominal five-second startup window.
-Peer reachability took 8.7 seconds at that depth in a separate run. TCP
-then passed in both directions.
+I tested GLAN2 on a Fujitsu M3000 with a BCM5718 and three MSI-X
+vectors. The hardware kernels carried Oberon MSI-X support and a tg3
+delivery-loss callback [1]. The recovery code gates reset enable and TX
+restart after a terminal MSI failure. These tests used normal MSI-X
+delivery. The series applies in order to net without those changes.
 
-Fixes: 38f3843ed6bd ("[TG3]: Use status tag to check for new events")
-Fixes: 506b0a395f26 ("tg3: APE heartbeat changes")
-Cc: Satish Baddipadige <satish.baddipadige@broadcom.com>
-Cc: Siva Reddy Kallam <siva.kallam@broadcom.com>
-Cc: Prashant Sreedharan <prashant.sreedharan@broadcom.com>
-Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
----
- drivers/net/ethernet/broadcom/tg3.c | 3 +++
- 1 file changed, 3 insertions(+)
+With patch 6, requesting zero RX entries returned EINVAL and preserved
+the settings and carrier. On all three runs of ring_reconfig.py,
+channels passed, reconfig_tx_stall skipped (no combined channels), and
+ringparam failed to start traffic at one RX entry and 31 TX entries.
 
-diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 88f2062f062a..7ccb78222518 100644
---- a/drivers/net/ethernet/broadcom/tg3.c
-+++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -7500,6 +7500,9 @@ static inline void tg3_netif_stop(struct tg3 *tp)
- 	tg3_napi_disable(tp);
- 	netif_carrier_off(tp->dev);
- 	netif_tx_disable(tp->dev);
-+
-+	/* Let pollers that completed NAPI finish their last MMIO. */
-+	synchronize_net();
- }
- 
- /* tp->lock must be held */
+On this 5717-class ASIC, tg3_set_ringparam() resets the PHY on a ring
+change while the interface is up. The test starts traffic immediately
+and samples RX packets 50 times at 100 ms intervals. Carrier was down
+during part of that window. In separate runs, two consecutive pings
+succeeded after 8.7 seconds at 1 RX / 31 TX and 8.9 seconds at 2047 RX /
+511 TX. Starting the same traffic generator then delivered over 10,000
+packets at each size. TCP passed in both directions with one RX entry.
+
+On the same BCM5718, stopping an idle TX queue triggered the real
+watchdog. Close and PCI unbind each canceled delayed reset work. With a
+reset already in progress, two closes and two unbinds requested RTNL
+after the first chip-reset flush and acquired it after hardware
+reinitialization. Nine transfer pairs passed SHA-256 checks in both
+directions across the watchdog tests.
+
+I also reran the earlier x86-64 QEMU fixture. It runs both tg3 poll
+callbacks on a synthetic netdevice and records writes to memory-backed
+registers. All 22 cases passed with both lazy and full preemption,
+including busy-poll completion refusal and mailbox and heartbeat
+ordering around the modeled reset mask. I have not measured an IRQ-rate
+change on the BCM5718 or exercised hardware suspend/resume or PCI error
+recovery.
+
+Each patch built tg3.o with W=1 and -Werror for x86-64 allmodconfig and
+SPARC64. I used Codex to help audit the driver, prepare the patches and
+run the tests.
+
+[1] https://github.com/linmag7/linux-sparc/commit/5b6eaad22926a8158e04f0d209900f666a293382
+
+Magnus Lindholm (6):
+  tg3: defer reset work when RTNL is busy
+  tg3: gate reset work across device teardown
+  tg3: unregister the netdevice before releasing its resources
+  tg3: honor NAPI completion before rearming interrupts
+  tg3: wait for NAPI poll callbacks before resetting hardware
+  tg3: reject an empty standard RX ring
+
+ drivers/net/ethernet/broadcom/tg3.c | 98 +++++++++++++++++++++--------
+ drivers/net/ethernet/broadcom/tg3.h |  5 +-
+ 2 files changed, 77 insertions(+), 26 deletions(-)
+
+
+base-commit: af6737b9066832a2017c281159950ba92385ce00
 -- 
 2.43.0
 
