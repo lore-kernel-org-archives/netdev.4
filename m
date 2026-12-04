@@ -1,68 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380776;
-	b=C3kmOZZp+ATZ+bYEL7l2fb6LzEOPRkNfq5yGU0ZhVE/ifrZFtXvHbR3isRMpxIq0RD9D
-	 RtR2fkPBgSWE1lNYR4IoluS6tHP+5KeuMeMdCpg/boAbTLixXB60uB45mLrHUDfIW6u7o
-	 fQ4/swyaSt+KpCc21aycbGqKZcIYL9SzC2hUQoLOG65+EeGbgEsYeYgnn/Lgdn3P3XdUl
-	 hMOCoPUehL5DsjSoNzr9WIWBGw6SIobhhbxBwnhHCA+/JjDe7i8l3d+ACYZ8jTmdJf3JU
-	 O0FRntabXvjXPqXs/ZfWw3DR2cOx3wNJ5lFIQiGDEm9Wy7qLbma+Qn+NjNBtdIjd3IQ==
+	t=1796380801;
+	b=XnPpZ3F/G5FdiWXpcgd6/Dk5nYBKo0KckXNgSojm/Yd31nS2ei6v5XwHkjiHCPXaXpry
+	 DGjPtzs/VDWc9SGrMmIoFPPxz6oC7/idNBhN54PlorNZsrsdeNpBGeYry6SneHP3FvuhJ
+	 E64l2VnamUV7T177HIi4l4NCos2ufRU3ch4sftxPrglOhN/iHzhl5R7t/B6VoLyss6zUf
+	 4r6OlGmpUcdNULZ5uJNz51uFv33DpEoLTNvjc4I74FQr2gAZv1+8m75OL4H60GFQtTdPx
+	 q4Gq/ALN9SxpzDA3GT0bwBwV+EKD0F4oRCXkhkZagOvfhpLOlbYSTEWHIUWdbzbt3CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380776;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=01GPd3po7dauFBY70VCg6ZoG1f2PpPQfMizTEnfy6zc=;
-	b=sPHf/AG4vx8XxAA7liTGqvlutTaIaL/8v5VpB6m1tHpOeunKtH4v9mLrEiukcCxEa+HH
-	 sx/I4R6pbZlisFDmU6OsSeCE73aOPJGfgzjL7MFNVFnrKrdu1WimBP+WjXZnuoiLcSfOQ
-	 DYyA1gDMrQegAcuJDKrFQOBt4ByLxrYHCNrn6GVYpcasLySn23ZvqMZs/MhGIh/fj+AxJ
-	 bkwD8gq4LFuukJuqoS3/dKyyUYVFKSKiOh8Tv7Gdl6202SlRe6kM+Ro0JVEZfz2vZQpKF
-	 /SZJnmDpdvoS3Av5ZCAPQdEGXKdhEEWJCIPnXbtSthbIB/VHf3GkBDKkJ4CNz8plBdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380801;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=i7JZyXlrS1aO3AU82qj8cT9Jt8ZUCFjrdcRv0L+9e/c=;
+	b=yqofD7Qs4czaCobOJqze6P5QnI1D9alguS3sGlvx6cSq+9sfMArjkCWvISgj/rAwcU1W
+	 0j07LK2Wb7OpUH6nC/+8lb9lHcJU8GmD5qEdTMFdYEQjnyq/zDheHUo3kTfd/EEPsdYgR
+	 vVGpaTp/IBYrNkeuTxSMEqZ87FiKzIs4d7ohchKyFu6lo9RMTF2VI6y12NPXW62A1FfVR
+	 PyDKT7qU17qxsHhsGVPaAJ7RnNglffc4tSCnzjEuku0aM1OrrEx6qvZHUWjEfhsuYnd+c
+	 GcmILz61/v9/HwZiIYsMo2/VgmULiRuKuc6pXcHDuEHbVEoAw9iLn5V1xLTVauIcS/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy+ILzf4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC75606A32D;
-	Fri,  4 Dec 2026 10:39:36 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fgp3+8bP;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60F34606A322;
+	Fri,  4 Dec 2026 10:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F34606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy+ILzf4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B411F000CE;
-	Fri,  4 Dec 2026 10:39:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380776;
-	bh=01GPd3po7dauFBY70VCg6ZoG1f2PpPQfMizTEnfy6zc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Oy+ILzf4XJiJcj1m9DFdFGOgA9RBskLZg3p5ogGXD9z3KTPhnQRP0N8hNMTYUwnfj
-	 UR0DE4vVWBPncCsCJ0uh3/h6icOUmGxz3fK1CV58Lreefs5sfoblbL1mIQgFrKhjZC
-	 6qD1CBe8R7qx11EAwlinxRVjcZxLbfiOBc/YglO2MbKFMm5fQG02KQrKgrGDRMUgih
-	 glCapiw09FF/fSLYzGUk5SsRuCmiT3a+CP3SlseqwTXJgtPAz5nQByLOJX56gPM5nr
-	 eNfAVTwTt70WkZJs//kILfiYHeYnga3J/UOochzKY9UiPFA1pEZqnej9VNIYMivtc+
-	 VhGu2ukiHvSOQ==
-Subject:
- Re: [PATCH net v3 1/4] libeth: xsk: Count each XDP_TX buffer on its own
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
- eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
- anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
- sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
- clecigne@google.com, michal.swiatkowski@linux.intel.com,
- sriram.yagnaraman@ericsson.com, kurt@linutronix.de
-Date: Fri, 04 Dec 2026 10:39:34 +0000
-Message-ID: <179638077454.3146.35797073950689629@kernel.org>
-In-Reply-To: <20261203095647.3448925-2-bjorn@kernel.org>
-References: <20261203095647.3448925-2-bjorn@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fgp3+8bP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=fgp3+8bP787t8CWvX/r/qHSgiWX0deDq/2oF3a56vyq7R+ZjN38Yp9qL9D2XcYEZENJ4oq1FXo3sj
+	 jk3PEsSXHf+kY3Ar9uuZPoYvM8L0OxwMK1dmgzQ/2Y9XvuA0w9mCzRTTEPQ+u9yR95eYy1WIsYSBCX
+	 Mno0R8lQJSmMThIw=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b12987cc85-46bb3;
+	Fri, 04 Dec 2026 18:39:57 +0800 (CST)
+X-RM-TRANSID:2ee46b12987cc85-46bb3
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b12987bf45-962d7;
+	Fri, 04 Dec 2026 18:39:56 +0800 (CST)
+X-RM-TRANSID:2ee96b12987bf45-962d7
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v8] net/rds: check the loopback address directly
+Date: Fri,  4 Dec 2026 18:39:54 +0800
+Message-ID: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,169 +67,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+__rds_conn_create() decides whether a connection is loopback by calling
+rds_trans_get_preferred() with the destination address.  That runs from
+the rdma_cm handler path, where cma_ib_req_handler() already holds
+rdma_cm's handler_mutex, so the check either takes that mutex again
+through the IB transport's ->laddr_check()/rdma_destroy_id() or holds
+rds_trans_sem under it, which lockdep reports as circular or recursive
+locking once a connection is established.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+All the decision needs is whether the destination is a local address, so
+check that directly instead of probing every transport: compare against
+the loopback network for IPv4-mapped addresses, inet_addr_type() for
+IPv4 and ipv6_chk_addr() for IPv6.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This is the same answer rds_tcp_laddr_check() gives, without taking any
+transport lock in the rdma_cm handler context.
 
-- [High] The in-flight XDP_TX count uses opposite signs on the two sides,
-  so this patch does not fix the count it is meant to fix.
-- [Low] The commit message names two causes for the wrong XSk XDP_TX in-
-  flight count: userspace rewriting the shared info in the UMEM, and a…
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
+can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
+---
+ net/rds/connection.c | 42 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
---
+diff --git a/net/rds/connection.c b/net/rds/connection.c
+index c752a8623..e4143907f 100644
+--- a/net/rds/connection.c
++++ b/net/rds/connection.c
+@@ -35,6 +35,7 @@
+ #include <linux/slab.h>
+ #include <linux/export.h>
+ #include <net/ipv6.h>
++#include <net/route.h>
+ #include <net/inet6_hashtables.h>
+ #include <net/addrconf.h>
+ 
+@@ -169,6 +170,42 @@ static void __rds_conn_path_init(struct rds_connection *conn,
+  * For now they are not garbage collected once they're created.  They
+  * are torn down as the module is removed, if ever.
+  */
++/*
++ * Check whether addr is a local address without going through the
++ * transports: this runs from the rdma_cm handler path, where asking a
++ * transport's ->laddr_check() would take rdma_cm's handler_mutex again
++ * or call into RDS transports under rds_trans_sem.
++ */
++static bool rds_conn_addr_is_local(struct net *net,
++				   const struct in6_addr *addr, int dev_if)
++{
++	bool ret = false;
++
++	if (ipv6_addr_v4mapped(addr)) {
++		if (*(u8 *)&addr->s6_addr32[3] == IN_LOOPBACKNET)
++			return true;
++		return inet_addr_type(net, addr->s6_addr32[3]) == RTN_LOCAL;
++	}
++
++	if (ipv6_addr_loopback(addr))
++		return true;
++
++#if IS_ENABLED(CONFIG_IPV6)
++	if (ipv6_mod_enabled()) {
++		struct net_device *dev = NULL;
++
++		rcu_read_lock();
++		if (dev_if)
++			dev = dev_get_by_index_rcu(net, dev_if);
++		if (!dev_if || dev)
++			ret = ipv6_chk_addr(net, addr, dev, 0);
++		rcu_read_unlock();
++	}
++#endif
++
++	return ret;
++}
++
+ static struct rds_connection *__rds_conn_create(struct net *net,
+ 						const struct in6_addr *laddr,
+ 						const struct in6_addr *faddr,
+@@ -179,7 +216,6 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ {
+ 	struct rds_connection *conn, *parent = NULL;
+ 	struct hlist_head *head = rds_conn_bucket(laddr, faddr);
+-	struct rds_transport *loop_trans;
+ 	struct rds_conn_path *free_cp = NULL;
+ 	unsigned long flags;
+ 	int ret, i;
+@@ -249,9 +285,7 @@ static struct rds_connection *__rds_conn_create(struct net *net,
+ 	 * can bind to the destination address then we'd rather the messages
+ 	 * flow through loopback rather than either transport.
+ 	 */
+-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-	if (loop_trans) {
+-		rds_trans_put(loop_trans);
++	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+ 		conn->c_loopback = 1;
+ 		if (trans->t_prefer_loopback) {
+ 			if (likely(is_outgoing)) {
 
-libeth: xsk: Count each XDP_TX buffer on its own
 
-This commit changes libeth so that each XSk XDP_TX SQE counts one
-completed buffer and its own byte length. It no longer reads the frame's
-shared info at bulk flush time, because that shared info lives in the UMEM
-and can change before the flush. The goal is to keep the idpf in-flight
-XDP_TX count on XSk queues correct.
-
-> libeth takes the number of buffers of an XSk XDP_TX frame from its
-> shared info, and reports that many completed buffers to the driver. It
-> reads the shared info when it flushes the bulk, not when it queues the
-> frame. The shared info of a zero-copy buffer lives in the UMEM, which
-> userspace may write at any time, so a rewritten count makes libeth
-> report a wrong number.
-
-[ ... ]
-
-> Make libeth count each buffer on its own SQE. Head and fragments each
-> count one completed buffer, and the head counts the packet. Stats stay
-> the same for frames sent in full.
->
-> Found by an AI agent while reviewing this code. Not triggered at
-> runtime.
-
-[Severity: Low]
-This isn't a bug, but should the message mention another trigger? It needs
-no userspace action and was reachable before this patch: a multi-buffer
-XSk XDP_TX frame that is only partly sent when the XDPSQ ring is full.
-
-libeth_xdp_tx_xmit_bulk() limits the send to the free ring space and only
-counts what it wrote:
-
-	n = min(n, prep(xdpsq, &sq));
-	...
-	if (sq.xdp_tx)
-		*sq.xdp_tx += n;
-
-__libeth_xdp_finalize_rx() then does the final flush with drop set:
-
-	if (bq->count)
-		flush_bulk(bq, flags | LIBETH_XDP_TX_DROP);
-
-libeth_xdp_tx_exception() then drops the unsent tail through
-libeth_xsk_tx_return_bulk(). That tail can include trailing frags of a
-frame whose head was already sent.
-
-Before this patch, the head SQE's nr_frags covered the whole frame
-(1 + sinfo->nr_frags), and frag SQEs counted nothing. So the in-flight
-count was off by the number of dropped frags.
-
-The per-SQE counting in this patch also covers that case. The message only
-hints at it with "Stats stay the same for frames sent in full". Bytes
-reported for a partly sent frame also change, from the full frame size to
-the sum of the buffers that were sent.
-
-Could the message describe this path, since normal load can reach it?
-
-> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
-> index 898723ab62e81..66a3c4ec9967e 100644
-> --- a/include/net/libeth/xdp.h
-> +++ b/include/net/libeth/xdp.h
-> @@ -1794,12 +1794,19 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
->  	switch (type) {
->  	case LIBETH_SQE_XDP_TX:
->  	case LIBETH_SQE_XDP_XMIT:
-> -	case LIBETH_SQE_XSK_TX:
->  		cp->xdp_tx -= sqe->nr_frags;
->
->  		cp->xss->packets++;
->  		cp->xss->bytes += sqe->bytes;
->  		break;
-> +	case LIBETH_SQE_XSK_TX:
-> +		cp->xss->packets++;
-> +		fallthrough;
-> +	case LIBETH_SQE_XSK_TX_FRAG:
-> +		/* One buffer per SQE, see libeth_xsk_tx_fill_buf() */
-> +		cp->xdp_tx--;
-
-[Severity: High]
-Does this decrement move the idpf in-flight count the wrong way?
-
-cp.xdp_tx is a u32, and idpf starts it at 0 because its initializer does
-not set the field. idpf then expects a positive count of completed
-buffers:
-
-drivers/net/ethernet/intel/idpf/xsk.c:idpf_xsksq_complete_slow() {
-	struct libeth_cq_pp cp = {
-		.dev	= xdpsq->pool->dev,
-		.bq	= &bq,
-		.xss	= &ss,
-		.napi	= true,
-	};
-    ...
-	xdpsq->xdp_tx -= cp.xdp_tx;
-}
-
-idpf_xdpsq_complete() in idpf/xdp.c works the same way. The kernel-doc
-for struct libeth_cq_pp also describes @xdp_tx as "number of XDP-not-XSk
-frames processed".
-
-After k XSk XDP_TX completions, cp.xdp_tx is 2^32 - k. The subtraction in
-idpf therefore adds k to xdpsq->xdp_tx. The send side in
-libeth_xdp_tx_xmit_bulk() also adds to it:
-
-	if (sq.xdp_tx)
-		*sq.xdp_tx += n;
-
-So the count goes up by two for each XDP_TX buffer and does not get back
-to 0.
-
-Would that stop idpf_xsksq_complete() from ever taking its fast path
-again?
-
-	if (likely(!xdpsq->xdp_tx)) {
-		...
-		xsk_frames = done_frames;
-
-		goto finalize;
-	}
-
-After about 2^31 XDP_TX buffers the u32 can wrap to exactly 0 while
-XDP_TX SQEs are still in flight. In that case, can those SQEs be reported
-through xsk_tx_completed() as XSk xmit frames? libeth_xdp_complete_tx()
-would never be called for them.
-
-Their UMEM buffers would not be freed. The SQEs would keep
-LIBETH_SQE_XSK_TX as their type and a stale xsk pointer. That seems to be
-the same "idpf may then complete XDP_TX buffers as XSk xmit frames" result
-the commit message says this patch prevents.
-
-The existing cp->xdp_tx -= sqe->nr_frags for LIBETH_SQE_XDP_TX and
-LIBETH_SQE_XDP_XMIT uses the same sign, and the new branch copies it.
-
-Should this fix change the sign on one side, either in the libeth
-completion code or in the idpf consumers? No later patch in the series
-appears to touch include/net/libeth/ or drivers/net/ethernet/intel/idpf/.
-
-> +		cp->xss->bytes += sqe->bytes;
-> +		break;
->  	default:
->  		break;
->  	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203095647.3448925-1-bjorn%40kernel.org
