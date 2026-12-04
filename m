@@ -1,72 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385783;
-	b=MqHJVtLoAU66fWe6R8RSFfuQlmxZKZwqXE7A7lvsesNWw5mjrp1KYxFno7ipWTQXmaP1
-	 /4lxp0+tu+MzlQlKUFTpOqPJB8VNsgBj4ovvkkiWNLs6B7XrWNyb7/SLH+8i2GH2eSwxJ
-	 oaSoBxYFH4I4QuaF4cLk9iTb9k3++QhB4Fsc1/BX7YHuk+Q+7CtfI5J2lTF4x3qd09j6G
-	 yxdPfeiJbyx6RE3fEfQXT2cAKR89GsTiMfg6XiFesF37eXlswr1nJhaAoDrq1wYmFG2rW
-	 sqid1/McMQpkEQM4rg7rwpEAhxCiwpMIJ5z0TSGmHxl1VFnaXC6kfrzYvzLcSWvOw5g==
+	t=1796385870;
+	b=j5d8b4NJTGFD+bz9bP1NPwZo9AD5ITr43QXk7QkSLp6yPIn+lisw51wp0QFgKv5AWn0h
+	 dzw5FcafqU43qHeSsm/UZcDgI20xEtVOpCFHmavBI25nVetulHbnB5l/ZfPH8UEftdarK
+	 xHQUsem6Har72RQ6y5AGnR8sQQ19+Ssfb85Hnxyw+M8AW30KiPg3vCZVOQSheVLD+h3PV
+	 yCiprUqsaa3ZDXOXLVMgLU18B2NRCdIkYFSbirza7a2VkLZ6L7mpoBY/EVIRPi4cqPs/4
+	 NV57ttkiHZnv5XPWGf2WhllVxmskdUPzKrOEN9l5VgNWVdjxBZJfS5kfIsUTbrpFnvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385783;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=+7bgzgGaSm89QRYmEgBRoytz2wQBe/2ALE8AZSv7iBU=;
-	b=eebaKiz+12sFP5/kT2HueCVZjbiyac+/c3rFqsBLsXBWY1j4x8LAFPy071DiLKyS3Vjy
-	 FgOPN0RaWpFBMkMcLJnSdjgAUhfkQM/7Tm2tBYPvIcJQOMwQqHw5cy3DhI+NEizLxKBz/
-	 1WOFzzxe7UIRLznCgVbbJ6y1ojU3BiyIhmY8JQ8AGLHyMXlCmKEwqm4NesyaLq//am90w
-	 4R4hiX6JSHjVOjpwdwBVlTVM8/+cwb0oTy+8D4lCRine94o8hLucGjBk4V/vSJMQVdTIX
-	 TR/6efxM9vZltn9ZBwuTwnDu4tLzfuj49VuLPg+KBU9VBRdxl2vlbzTq+6KQasHI4FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385870;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
+	b=46+bUWRq4iraL7i0Ltme0azGVi6bzi1DJ+4L5co24VYvDyDEMYb/nSXq4LrgPSBm/LXV
+	 BzWjQZ2zN52BCWvBKGUl1DHRcv9Pv3RTXH6erpzKahoEPZE3AZDSBovHi4fRZgH3WTvfZ
+	 T1IeVgfeCCFZEPHxlD9cvYqlecVRBtM3CcL2+aJ+p8bgukUSYed1RSqObJzE44OpwVC93
+	 UBL2Pcfk7WdGGIflb/e57Qqn45F3YxQpSEBXDRpr6IxI5i9Qtx//kieUxBtwhUVQJossv
+	 W4eOVF9K0Xk2TqC3+V+XWYDM61ltOhSJERX0JmYVi9wjD+9gNDcJ4/aFXEkYcvVFMpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xqQtP+e2;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE135606A333;
-	Fri,  4 Dec 2026 12:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE135606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4116E606A32C;
+	Fri,  4 Dec 2026 12:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xqQtP+e2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796385783; x=1827921783;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=CqTKVLfH7xb+vWNNIhe4FEbCol8l3HxNfyquKjpMpuw=;
-  b=xqQtP+e2UOCnFgVdFbysdS/z1CgDUWmKTxj0yx+Mwp1SGWT9D9S1Mx43
-   SB8mHtQaeLRJahLqL3ojAROxVh05eniMnFE888zT4rKGOM5BGVdmbkty9
-   G0ArCV0wZIipZ0fm4gjg9ezMeL0LVdY85f2TL8eXbsXrNJkPS57sH3yNX
-   6BgeI+rT85xqLttsxm3pzP/zPrqrT1QdeYpyVOxj+SdiLqidnblyV40mG
-   OXj6MyNvT1BmVY2iXLhFk12XNz+wTAMKRbi12wqqjAm2N/vCG2xgoacPm
-   ryGP0LyKPvx0MQbJBD7iXJIUn866unhuarhEEqnyevLrhCO8pBTjaJDvy
-   A==;
-X-CSE-ConnectionGUID: oUjOLyK4QDOp69/aiBVP4A==
-X-CSE-MsgGUID: +V1B1M2GQoiJ8E79tlunMA==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="67465249"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:03:02 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:03:01 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 4 Dec 2026 05:02:59 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Fri, 4 Dec 2026 13:02:40 +0100
-Subject: [PATCH v2 5/5] mfd: ocelot: Read LAN9645x registers in a single
- SPI transfer
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNwZfmQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E61F000CE;
+	Fri,  4 Dec 2026 12:04:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385870;
+	bh=Vyeopx/wMdx3hzouoHe8gR6DXh4KpMLHGyT5SIdIg80=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=XNwZfmQ1ygSRMpteTgPNwz3G8wmA8Er9cFsdRTyCLUgvcg0Msjcl7wYMF/ncFi4mo
+	 BdjOxTiQevkT/Zpt4Dh9ZAk8lgGccygEGY22irrC+54QroI1YYilm49DySJDZ+4FW5
+	 OX4wLJJqIFuy0Y3v8ic69KaBhKF5fjgFCo7jkYxrio1d328LYUa1yR7LSJSSquZwNt
+	 wx15zrPcsg1bMeJbkHlOmNzkJ2rA94+Kv0lnkcuqKtJuG1VJXqWs/sZTgy1wGsZ1I2
+	 E5Ak4CPCy51COHnWks2CmBS46DMVVZaIWypyZWS1reX3wLssK0Ro1ojD56QpCeLDhu
+	 Nb6nULRGDutfw==
+Message-ID: <45598bd4-f7b7-46ff-a937-6996cb6ae8b9@kernel.org>
+Date: Fri, 4 Dec 2026 13:04:24 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,228 +51,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261204-mfd-ocelot-add-lan9645x-support-v2-5-d0b811aebfbf@microchip.com>
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>
-CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net 2/9] mptcp: keep an orphan while it can send its data
+Content-Language: fr
+To: netdev-bot+sashiko@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
+References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org>
+ <179633470902.3146.5343522154219240904@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179633470902.3146.5343522154219240904@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-A register read is three SPI transfers: the address, the padding bytes
-and the value. The SPI controller handles each transfer separately, with
-its own setup and interrupt.
+Hello,
 
-Read the address, the padding bytes and the value of a LAN9645x register
-in one full duplex transfer instead, which removes the handling of two
-transfers from every read. The three transfer read works on the
-LAN9645x as well, this only reduces the cost of a read. The transmit
-and receive buffers are allocated per regmap, so the regmap lock
-serializes their use. The transmit buffer stays zero after the
-address, so a read only copies the address into it.
+On 03/12/2026 22:51, netdev-bot+sashiko@kernel.org wrote:
 
-With the interrupt driven Atmel SPI controller of a LAN966x host at
-25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
-62.2 us, with a standard deviation below 0.1 us over seven runs of
-13800 reads.
+(...)
 
-Half duplex controllers and devices in 3-wire mode cannot transmit and
-receive in one transfer, so fall back to the three transfer read for
-them.
+> [Severity: High]
+> Does this cover connections that fell back to plain TCP? 
 
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
----
-Changes in v2:
-- Use separate transmit and receive buffers, so a read no longer clears
-  the padding bytes (Lee)
-- Copy the address and the value with memcpy() (Lee)
-- Comment the three transfer read and the dummy buffer allocation (Lee)
-- Decide on the single transfer read once in the probe instead of
-  looking up the match data per regmap
----
- drivers/mfd/ocelot-spi.c | 87 ++++++++++++++++++++++++++++++++++++++++++++++--
- drivers/mfd/ocelot.h     |  7 +++-
- 2 files changed, 91 insertions(+), 3 deletions(-)
+(...)
 
-diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
-index eb040be91204..dd586f477339 100644
---- a/drivers/mfd/ocelot-spi.c
-+++ b/drivers/mfd/ocelot-spi.c
-@@ -13,6 +13,7 @@
-  * Author: Colin Foster <colin.foster@in-advantage.com>
-  */
- 
-+#include <linux/cache.h>
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
-@@ -45,7 +46,12 @@
- #define LAN9645X_RESET_PADDING_BYTES	15
- #define LAN9645X_REG_ACCESS_TIME_US	2
- 
-+#define OCELOT_SPI_ADDR_SIZE		3
- #define OCELOT_SPI_MAX_PADDING_BYTES	15
-+#define OCELOT_SPI_VAL_SIZE		4
-+#define OCELOT_SPI_XFER_BUF_SIZE	(OCELOT_SPI_ADDR_SIZE + \
-+					 OCELOT_SPI_MAX_PADDING_BYTES + \
-+					 OCELOT_SPI_VAL_SIZE)
- 
- static const struct resource vsc7512_dev_cpuorg_resource =
- 	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
-@@ -61,6 +67,12 @@ static const struct resource lan9645x_gcb_resource =
- 	DEFINE_RES_REG_NAMED(LAN9645X_GCB_RES_START, LAN9645X_GCB_RES_SIZE,
- 			     "devcpu_gcb");
- 
-+struct ocelot_spi_regmap_ctx {
-+	struct device *dev;
-+	u8 tx[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 rx[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+};
-+
- static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
- {
- 	if (max_speed_hz <= 500000)
-@@ -217,8 +229,60 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
- 	.read = ocelot_spi_regmap_bus_read,
- };
- 
-+static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
-+				       size_t reg_size, void *val,
-+				       size_t val_size)
-+{
-+	struct ocelot_spi_regmap_ctx *ctx = context;
-+	struct ocelot_ddata *ddata = dev_get_drvdata(ctx->dev);
-+	struct spi_transfer xfer = {};
-+	size_t off;
-+	int err;
-+
-+	if (reg_size != OCELOT_SPI_ADDR_SIZE || val_size != OCELOT_SPI_VAL_SIZE ||
-+	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
-+		return -EINVAL;
-+
-+	off = OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
-+
-+	memcpy(ctx->tx, reg, OCELOT_SPI_ADDR_SIZE);
-+
-+	xfer.tx_buf = ctx->tx;
-+	xfer.rx_buf = ctx->rx;
-+	xfer.len = off + OCELOT_SPI_VAL_SIZE;
-+
-+	err = spi_sync_transfer(to_spi_device(ctx->dev), &xfer, 1);
-+	if (err)
-+		return err;
-+
-+	memcpy(val, &ctx->rx[off], OCELOT_SPI_VAL_SIZE);
-+
-+	return 0;
-+}
-+
-+static int ocelot_spi_regmap_xfer_write(void *context, const void *data,
-+					size_t count)
-+{
-+	struct ocelot_spi_regmap_ctx *ctx = context;
-+
-+	return spi_write(to_spi_device(ctx->dev), data, count);
-+}
-+
-+static const struct regmap_bus ocelot_spi_regmap_xfer_bus = {
-+	.write = ocelot_spi_regmap_xfer_write,
-+	.read = ocelot_spi_regmap_xfer_read,
-+};
-+
-+static bool ocelot_spi_full_duplex(struct spi_device *spi)
-+{
-+	return !(spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) &&
-+	       !(spi->mode & SPI_3WIRE);
-+}
-+
- struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource *res)
- {
-+	struct ocelot_ddata *ddata = dev_get_drvdata(dev);
-+	struct ocelot_spi_regmap_ctx *ctx;
- 	struct regmap_config regmap_config;
- 
- 	memcpy(&regmap_config, &ocelot_spi_regmap_config, sizeof(regmap_config));
-@@ -227,7 +291,20 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource
- 	regmap_config.max_register = resource_size(res) - 1;
- 	regmap_config.reg_base = res->start;
- 
--	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-+	/*
-+	 * Without single transfer reads, the address, the padding bytes and
-+	 * the value of a read are sent as three transfers.
-+	 */
-+	if (!ddata->single_xfer_read)
-+		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-+
-+	ctx = devm_kzalloc_obj(dev, *ctx);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ctx->dev = dev;
-+
-+	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap_config);
- }
- EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
- 
-@@ -260,6 +337,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
- 		gcb_res = &lan9645x_gcb_resource;
- 		ddata->if_ctrl = LAN9645X_IF_CTRL;
- 		ddata->if_cfgstat = LAN9645X_IF_CFGSTAT;
-+		ddata->single_xfer_read = ocelot_spi_full_duplex(spi);
- 		reset_padding = LAN9645X_RESET_PADDING_BYTES;
- 		padding = lan9645x_spi_padding_bytes(spi->max_speed_hz);
- 		break;
-@@ -274,8 +352,13 @@ static int ocelot_spi_probe(struct spi_device *spi)
- 				     "SPI clock of %u Hz needs more than %d padding bytes\n",
- 				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
- 
-+	/*
-+	 * A single transfer read sends the padding bytes from the transfer
-+	 * buffer of its regmap, so the dummy buffer is only needed for reads
-+	 * in three transfers.
-+	 */
- 	dummy_len = max(padding, reset_padding);
--	if (dummy_len) {
-+	if (!ddata->single_xfer_read && dummy_len) {
- 		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
- 		if (!ddata->dummy_buf)
- 			return -ENOMEM;
-diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
-index 802a7db1722e..99909a109e1d 100644
---- a/drivers/mfd/ocelot.h
-+++ b/drivers/mfd/ocelot.h
-@@ -35,9 +35,13 @@ enum ocelot_chip {
-  *			read data gets returned. This is calculated during
-  *			initialization based on bus speed, or set to the
-  *			reset default of the chip around a chip reset.
-+ * @single_xfer_read:	Read a register in one full duplex SPI transfer instead
-+ *			of separate transfers for the address, the padding
-+ *			bytes and the value.
-  * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
-  *			The dummy bytes that will be sent out between the
-- *			address and data of a SPI read operation.
-+ *			address and data of a SPI read operation. Not
-+ *			allocated when reads are done in a single transfer.
-  */
- struct ocelot_ddata {
- 	enum ocelot_chip chip;
-@@ -47,6 +51,7 @@ struct ocelot_ddata {
- 	unsigned int if_cfgstat;
- 	u32 if_cfgstat_si;
- 	int spi_padding_bytes;
-+	bool single_xfer_read;
- 	void *dummy_buf;
- };
- 
+> Should the keep check also account for data queued in the subflows on
+> fallback, or should fallback orphans be left to TCP's orphan handling?
 
+The latter. This is a separate issue, since v6.1, so a different patch:
+after a fallback, these orphans were already reset before this patch. It
+is fixed by a patch already in the MPTCP tree, but with the "please send
+smaller series" request, I couldn't add it here:
+
+
+https://lore.kernel.org/20261124-mptcp-cmason-fixes-v3-5-416c0920c73f@kernel.org
+
+>> +
+>> +	mptcp_for_each_subflow(msk, subflow) {
+>> +		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
+>> +
+>> +		/* a live peer acks at least the probes, every TCP_RTO_MAX */
+>> +		if (__mptcp_subflow_active(subflow) &&
+>> +		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
+>> +		    2 * TCP_RTO_MAX)
+>> +			return true;
+> 
+> [Severity: Low]
+> Can this unsigned subtraction underflow?
+
+(...)
+
+> Would taking a single tcp_jiffies32 snapshot and using a signed
+> comparison avoid this? mptcp_close_tout_expired() just above already
+> uses time_after32().
+
+Yes, as in tcp_rtx_probe0_timed_out(). In this rare case, the orphan is
+reset, as before this patch: this can be improved in net-next.
+
+> [Severity: Medium]
+> With only this patch applied, what limits how long an orphan can be
+> kept?
+
+(...)
+
+> Since this patch has Cc: stable, could it be backported without those
+> follow-ups?
+
+No: the next two patches have the same Fixes tag, and the next one has a
+note for the backports about that.
+
+> [Severity: Low]
+> Can this restart overwrite a close timeout that was backdated on
+> purpose? 
+
+(...)
+
+> Would the orphan then stay around for another TCP_TIMEWAIT_LEN with no
+> usable subflow, instead of being destroyed in this worker run as it
+> was before?
+
+Yes, in this rare case, the orphan is freed one close timeout later.
+This can be improved in net-next too.
+
+Cheers,
+Matt
 -- 
-2.52.0
+Sponsored by the NGI0 Core fund.
 
