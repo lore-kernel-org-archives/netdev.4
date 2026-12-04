@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407889;
-	b=g8uqhaMxYEI+eoQPquelKWpDLe8HXidptK0tfQ9D8YGczs98MeCCComz6rvi/bU5zxDj
-	 cCenVltAQ9CsCpQZBhdwZGLzVZhKQpo/BlAmN7ANTa2T7/FeOcj+G1BPfkA6KMpXKn4TX
-	 ikdSTzYd1AiZEH47QpZLqibqkWsVjH3BI+kzCOf3nsbEwE15sBrdzydDSE/4ssoBrCzFf
-	 VcK1mjZLr61+K4Tj/ZhtxlXPD5vtNv8Hw4tRWrbSZH4Q/643PDbscOiHonm0/NE1GaEWc
-	 5Pe1WR4NlAdG0adKb+QmT2+jpkKCcrQfw3w0R1wFe577gxi0RU4DNUZEg4vMgDT5DcA==
+	t=1796408029;
+	b=ndSzXquX7tVPlKA+bpDmEPlWc4W6/428QjBNfLi/CS1ouIfc0bZSx0GguKwEMMSJ+cd+
+	 yo73KNPo8xzJmD+rxnyC3anFp6IW9aXMtpCjG7Ze2OGSxF9rNCRxoEidR/VsFA5Py72c8
+	 bIkXYDPP2cC4Dk3dNvqlBptPSfZ1Ffnac1p5ouPOPpiehi7ecrBhaESn1MWX37WqXce2p
+	 o9eCpmwggVg6skGDDc882A/dqR1cNplXCCmrQ642C3Nq5M/P4Kko97ZSIgaZuBa1v5WA2
+	 l49bnsTBb55ChxrGN2aCT36Wi9f6duVf4N2fVjXl/pyqPU7FahBfsffwJmvfHcz1QMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407889;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KGulyHxoGGJDCDtfvobtYVUtyC+5DmaRRvBFSAcpbqs=;
-	b=H5TmQFUoiapcTZEJeWJm8sI/S+7JAYgMGk90LT0Cj7cyhAoIwGPlvCk819JssR/ZDfM5
-	 vgAP84hmOlI/pxO1ojEQKLSSYobHoesMxtKGBpEvT0Acmtlh4figMuBg0dMrdXr/l0pSj
-	 nS96hp4A01V2MZoF20fjA2n9Fauu36Kww3g64p9N+VD/2GNMcbsnKFxO6n+uqWA4T7iTO
-	 Yupl/Bp0CxKV7kJ26kIBhjMEUgNFC6Cqlh3CD/faPnAYoMNqNhlfT4SooudItB7tNKEAj
-	 N+6gxSm4OFDv6xtlulkBNaWi6VwA1fXY7jbGqhXwnMIqkpuLd/rdYG0zqOy9dYdvT8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408029;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vFm0cq+jdo5aWkMZtk7hv1Gdyg4t1Cea+ccAfvUywk0=;
+	b=NJjQoDsYWdTI5qTv9KEAyRdbYDtLdJOOVNom52Gzoi5A0Lat0QHf3zndu30/JneGzeKT
+	 czlp79wKbKgsuBFENoQwj9r4DMOCP+iUOIpkB9LxC7CzkW1aIsTwpPmh1IZVvAiHgvPuH
+	 pwepRVYNJxWPu/PBxdcxE5MbtipHrvTnOPgWYIgASajZVjxAyBtrfD3kPUpOhrjrKj5A0
+	 uqtTKcuYp8yzNJbML+CN195v7W9rmYyGGeqOp0JWemlVflIxpMrYIt0DlfJiytfMjgBiy
+	 M94KEiRcub9dy/PTroAQelgPRelktrG0a2tPalKC0xGZ9jvzJGnPbxKyoPdUPff6j2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVZAVUVR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpcK+3LX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CBD606A322;
-	Fri,  4 Dec 2026 18:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AF5606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVZAVUVR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6D0A1F00A13;
-	Fri,  4 Dec 2026 18:11:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpcK+3LX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4911F00A11;
+	Fri,  4 Dec 2026 18:13:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407889;
-	bh=KGulyHxoGGJDCDtfvobtYVUtyC+5DmaRRvBFSAcpbqs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UVZAVUVRndo7fOmhpEkTnfn7wBzgwddnDER1yFKRBIVEM7349Ymdhueb7KuG+si9M
-	 H69v2BKqDwfcq+wjy0z45b5EYow/ZnBsmUkxh3Fb0mk1oFscJaUeEsYwZpNxuFk/6l
-	 lDB/26Er9L/fPQI5wV1jBnFCwHvLJ0AiD6EYtCnFjArO+TH41YZzkAuSkSc9XvTicb
-	 UuGpcu01XVOdJEhUPm4JdF/rNUI1GaqZZaDkoRL2OwhL43F/g1PCYqyQQOKtckM+uD
-	 ZAfI99d7wT0nnbByL9FoNHELns8OI7UlapJyBNUnsfsCcMlTjIvSLYYkL+KfED16hJ
-	 Kpu9wWjyZxW9Q==
-Subject: Re: [PATCH net-next v2] eth: fbnic: Support XDP redirect
-From: netdev-bot+sashiko@kernel.org
-To: bjorn@kernel.org
-Cc: alexanderduyck@fb.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- willemb@google.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
- kernel-team@meta.com, sdf@fomichev.me, horms@kernel.org,
- dimitri.daskalakis1@gmail.com, bobbyeshleman@meta.com, daniel.zahka@gmail.com,
- mike.marciniszyn@gmail.com, hmohsin@meta.com, leitao@debian.org
-Date: Fri, 04 Dec 2026 18:11:27 +0000
-Message-ID: <179640788740.3146.6062961675841789495@kernel.org>
-In-Reply-To: <20261203180924.3862144-1-bjorn@kernel.org>
-References: <20261203180924.3862144-1-bjorn@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796408028;
+	bh=vFm0cq+jdo5aWkMZtk7hv1Gdyg4t1Cea+ccAfvUywk0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=GpcK+3LXM/TzIvp0dCeKTnHphPOlESu6gIv4hHSmM3WOiFLS13VXS17ZCUYoJz1Xa
+	 NS8CsgVTAo3tgMNBiswGPysBgQjzFsOj8EmNrj6HlsnzXCeGMhoXZCR9JmQH3xYD9a
+	 0TVGmIcXbFzLt+z/t8ZITKP7ycrsiu/XDYojxl435QoxxBoitutGtKw5h5Tb8YzUkQ
+	 kwxB3y4ipqw6UxcDSE1ej33Wqpc27QUNlIIvYYbD4VhNriqD0sn/zmF6lhAIAUpbEe
+	 On4gpR+UQ0oy+ks/Uhcj1FbuYh0rWY+CedpQDK4bcsC+UIkXFNeoZahafH+tVN4oxn
+	 JL7ufEh7agEHQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>, netdev@vger.kernel.org
+Cc: magnus.karlsson@intel.com, stfomichev@gmail.com, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, matttbe@kernel.org, Maciej
+ Fijalkowski <maciej.fijalkowski@intel.com>
+Subject: Re: [PATCH net] xsk: don't call virt_to_netmem() on vmapped UMEM
+ addresses
+In-Reply-To: <20261204160411.1167875-1-maciej.fijalkowski@intel.com>
+References: <20261204160411.1167875-1-maciej.fijalkowski@intel.com>
+Date: Fri, 04 Dec 2026 19:13:45 +0100
+Message-ID: <87ld64zzfq.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,116 +59,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> xsk_buff_add_frag() gets the page of an RX frag via
+> virt_to_netmem(xdp->data). The UMEM is vmap()ed, so xdp->data is a
+> vmalloc address and virt_to_page() is not valid for it. With
+> CONFIG_DEBUG_VIRTUAL, __phys_addr() catches this on the first frame
+> that spans more than one buffer, in NAPI context:
+>
+>  kernel BUG at arch/x86/mm/physaddr.c:28!
+>  Oops: invalid opcode: 0000 [#1] SMP NOPTI
+>  RIP: 0010:__phys_addr+0x3a/0x50
+>  Call Trace:
+>   <IRQ>
+>   ice_clean_rx_irq_zc+0x16a/0xba0 [ice]
+>   ice_napi_poll+0x2b3/0xfa0 [ice]
+>   __napi_poll+0x2c/0x1e0
+>   net_rx_action+0x122/0x2a0
+>   handle_softirqs+0x104/0x360
+>   __irq_exit_rcu+0xb5/0xf0
+>   common_interrupt+0x81/0xa0
+>   </IRQ>
+>  Kernel panic - not syncing: Fatal exception in interrupt
+>
+> ice, i40e and idpf (through libeth) are affected. This was triggered in
+> netdev CI, where the debug hosts hit it on E810 and X710 running
+> drivers/net/xsk.py, added to net-next by commit 4c810fcd484d
+> ("selftests: drv-net: run the AF_XDP tests over veth or a NIC"). Its
+> rx_SEND_RECEIVE_9K_PACKETS case reproduces it on E810 with
+> CONFIG_DEBUG_VIRTUAL=3Dy, without kernel changes or error injection.
+>
+> Without DEBUG_VIRTUAL nothing checks the translation. The frag ends up
+> with a struct page that does not back the buffer, but on x86-64
+> page_address() of it yields the original address again, so this went
+> unnoticed. ice and i40e had the same virt_to_page() open-coded since
+> v6.6, before the commit below moved it into the helper, so kernels
+> older than v6.14 need a separate fix in those drivers.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Ha! Fun times! You ended up in the direct map on the way back!
 
-- [High] This patch lets fbnic hand multi-buffer XDP frames to redirect
-  targets.
+[...]
 
---
+> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+> index 5ec092f7cb6f..5891ac6b1f01 100644
+> --- a/net/xdp/xsk_buff_pool.c
+> +++ b/net/xdp/xsk_buff_pool.c
+> @@ -459,15 +459,21 @@ void xp_dma_unmap(struct xsk_buff_pool *pool, unsig=
+ned long attrs)
+>  }
+>  EXPORT_SYMBOL(xp_dma_unmap);
+>=20=20
+> -static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map)
+> +static void xp_check_dma_contiguity(struct xsk_dma_map *dma_map,
+> +				    struct page **pages)
+>  {
+> +	dma_addr_t *dma =3D dma_map->dma_pages;
+>  	u32 i;
+>=20=20
+> +	/* The CPU reaches RX frags through page_address(), so pages also
+> +	 * need to be physically contiguous when an IOMMU translates.
+> +	 */
+>  	for (i =3D 0; i < dma_map->dma_pages_cnt - 1; i++) {
+> -		if (dma_map->dma_pages[i] + PAGE_SIZE =3D=3D dma_map->dma_pages[i + 1])
+> -			dma_map->dma_pages[i] |=3D XSK_NEXT_PG_CONTIG_MASK;
+> +		if (dma[i] + PAGE_SIZE =3D=3D dma[i + 1] &&
+> +		    page_to_pfn(pages[i]) + 1 =3D=3D page_to_pfn(pages[i + 1]))
+> +			dma[i] |=3D XSK_NEXT_PG_CONTIG_MASK;
+>  		else
+> -			dma_map->dma_pages[i] &=3D ~XSK_NEXT_PG_CONTIG_MASK;
+> +			dma[i] &=3D ~XSK_NEXT_PG_CONTIG_MASK;
 
-eth: fbnic: Support XDP redirect
+Hmm, aren't we being overly pessimistic for the Tx side now? Tx needs
+DMA contig, but the requirement of contig pfn is only for the odd frag
+behavior.
 
-This commit adds the XDP_REDIRECT verdict to fbnic_run_xdp() and
-advertises NETDEV_XDP_ACT_REDIRECT. Each RX queue flushes its pending
-redirects once per poll, and a flag in the NAPI vector records when a
-flush is needed.
+Would it be possible to do the pfn config check in the fill ring
+validation, or would this have effect on the performance more than here?
 
-> diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-> index 381831b7e1080..9525ad2f7e14d 100644
-> --- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-> +++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+I'm OK with this, but I think we might be regressing on a case that used
+to work for Tx. OTOH, we'll get a weird asymmetry.
 
-[ ... ]
+Then again, who uses unaligned! ;-)
 
-> @@ -1211,10 +1212,15 @@ static struct sk_buff *fbnic_run_xdp(struct fbnic_napi_vector *nv,
->  		return fbnic_build_skb(nv, pkt);
->  	case XDP_TX:
->  		return ERR_PTR(fbnic_pkt_tx(nv, pkt));
-> +	case XDP_REDIRECT:
-> +		if (xdp_do_redirect(nv->napi.dev, &pkt->buff, xdp_prog))
-> +			goto xdp_exception;
-> +		return ERR_PTR(-FBNIC_XDP_REDIRECT);
+(Let's see what Sashiko says -- I'm leaning towards being happy with
+this!)
 
-[Severity: High]
-Can multi-buffer frames redirected from fbnic end up as skbs whose
-truesize is much smaller than the memory they hold?
 
-REDIRECT is now advertised together with NETDEV_XDP_ACT_RX_SG. That means
-a header-split frame with payload frags can reach a cpumap (or veth).
-There, cpu_map_kthread_run() builds the skb with
-__xdp_build_skb_from_frame(), which ignores sinfo->xdp_frags_truesize:
-
-net/core/xdp.c:__xdp_build_skb_from_frame() {
-    ...
-	if (unlikely(xdp_frame_has_frags(xdpf)))
-		xdp_update_skb_frags_info(skb, nr_frags, sinfo->xdp_frags_size,
-					  nr_frags * xdpf->frame_sz,
-					  xdp_frame_get_skb_flags(xdpf));
-    ...
-}
-
-In fbnic, frame_sz only covers the header chunk:
-
-drivers/net/ethernet/meta/fbnic/fbnic_txrx.c:fbnic_pkt_prepare() {
-    ...
-	frame_sz = hdr_pg_end - hdr_pg_start;
-	xdp_init_buff(&pkt->buff, frame_sz, &qt->xdp_rxq);
-    ...
-}
-
-With FBNIC_RX_HROOM and FBNIC_RX_TROOM, that comes to roughly 704 bytes
-for a split TCP header.
-
-The payload frags are added in fbnic_add_rx_frag() with their real
-truesize, which can be up to FBNIC_BD_PAGE_SIZE - pg_off:
-
-	added = xdp_buff_add_frag(&pkt->buff, netmem, pg_off, len, truesize);
-
-xdp_buff_add_frag() can also coalesce adjacent device pages into one
-frag. So a 9000-byte jumbo payload could end up as nr_frags == 1 with
-about 9 KiB of real truesize, yet it would be charged only frame_sz.
-
-The XDP_PASS path avoids this, because xdp_build_skb_from_buff() prefers
-sinfo->xdp_frags_truesize. The redirect-to-cpumap path does not.
-
-If skb->truesize ends up below skb->len, socket rcvbuf and tcp_mem
-accounting would be under-charged by a large factor. A remote sender
-could exploit that to pin far more memory than the limits allow.
-
-It would also trigger this warning when TCP coalesces into the
-receive-queue tail via tcp_queue_rcv()->tcp_try_coalesce()->
-skb_try_coalesce():
-
-	if (WARN_ON_ONCE(delta < 0 || delta < len))
-		return false;
-
-Would it make sense to have __xdp_build_skb_from_frame() use
-sinfo->xdp_frags_truesize? That field should still be valid, since
-xdp_convert_buff_to_frame() does not touch it.
-
-Alternatively, could frames with frags be kept off the redirect path
-until the core accounts for them correctly?
-
->  	default:
->  		bpf_warn_invalid_xdp_action(nv->napi.dev, xdp_prog, act);
->  		fallthrough;
->  	case XDP_ABORTED:
-> +xdp_exception:
->  		trace_xdp_exception(nv->napi.dev, xdp_prog, act);
->  		fallthrough;
->  	case XDP_DROP:
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203180924.3862144-1-bjorn%40kernel.org
+Happy weekend!
+Bj=C3=B6rn
