@@ -1,121 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380173;
-	b=EomIstHuO4GzO/+4Ml3SNp/OkGe2iBeXv0vCdxq5tHKTrveapLyFhfWeSyFO86q7Argw
-	 DOWawjWsLcYvMw2gjnsEu23uSWmdRiCgUm7S8pCvRwqFEN5WtKMKFnNQMNjkvsXuxBVEJ
-	 OqzZFi3oz8Y1rCc120DH4qcKpHhvfWw8m4XdjClIYPc3KX5dLNfMxgAt5rStEJwHAMhTx
-	 W6W2j/xrYsSZMNw3cw6ha/ICdVtX7ZhyVGvh5ZBJXKWn0tODjGt3ysbIZ40XdbZqWkKsO
-	 3em+GkpphWgdYuh3vaImwhnwajQ/ZM1mJRLE5ifrlwoHLH/b4tChakD+wr160ye5qzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380173;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uL7xTBbnUiX0MMO7zsFkbWrcazRT7TxvtdhHgLy+WVQ=;
-	b=RtIRBcO/NDAAZmhlqtLomJzB2llvRWxRuGkuUokwsGJsGymg0XBR8/3NsKle3TeO7ftF
-	 Ru9ZV9U9s+2vLfwPOfQEs/D8M2gmIWXdUL0LRC2e+fQaE3UEOZTOj+Vs3up4UoPyEkk8f
-	 qIHcBHuhbYAqtH6cZLxa/uCnKTVVur+6F8cevVdwXEgvpoWGy1Aifws1FuYv7UPQVxY1q
-	 nOTjmm6Ewizurf8WtlYV56jERn3GatKPcIL34nry0f7+6FqzdPB2SdABnqmzfv6PzhWRH
-	 epkM5Hy80DrRCh8zDMWjdJ/3b8vNO/YxoU6zzR7FsjcnBt2pkgsR184oNi/AeKU6puw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5NvzzSXa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.7
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010007.outbound.protection.outlook.com [52.101.56.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796380458;
+	b=Pz6Pe81Okhv9f3jLbIKDx+EuibmtFbRlMUPoROnxyJjWzmFb0h/ulRQ1vzRLmKNE5/n7
+	 NncqHKnskXfPuP6T7YuJk1soG8OrjbBtotun3BNheUGdyhJXYeg5QdVB1tBO4JoEHJ88I
+	 qzPADVrJ8NW3xnvlW49S3Q5vAz1hawK3KEKvllmvVwahTuyDbmo9GATbfJ1XVguiqdgyd
+	 k+15SGxfn0Xu1ad+MWyo85R1rC47JjKmYpFWUuzGJ1FslfMBE5278kCXs3ZRCAOvLudW1
+	 cfSyty3T32ET3SO1ACVFnKz7670OpsBIN/8a9kx9/GDzYsSXDbrMtlfkmXmRF6FQF8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380458;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WMCtKZZCxgXjERJ3OIScxi2bJ0rfwvV6qrAcJTJP1xY=;
+	b=Bvwy6a7rQJpzh+aRvLh4HRgZJ8ij+yMwIZIDaMce0uQbZ4alvw8h0GshICILts1SCrqS
+	 A1vP+DvqKXxR82AFAT5n4wsESVJr/y6EzTQi26a04qkTiDjfQBZ3nUMl3bBuHjZ0JQlPa
+	 t6NQ+uYa2jOBahsDrwcT4KUB64HJiGiFHZjVu1qLwLRp0kMJkFptp0LtBb8XZyQfkEvA2
+	 jgvSVRX8tKHEAJgVOuOBM8R58kKcTugno+FkANmTgZPLSibyEqWPHbWPJNy0sA9iMRUeH
+	 w9ukKHGnchVGXSNKDUa6uDEx9tNsr9bEMpJdx3/wTvlRXm/KduBG+pdtKWl72dTxIyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5WMeGkL;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E226F606A334;
-	Fri,  4 Dec 2026 10:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E226F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C77606A680
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C77606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5NvzzSXa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H7RSGqAXhm9HwXYMQ1X5QB26hfThnSYyKwqslB9G68DXq0xiK9RNR9s390n7HSkJANCzvur3TmPz2ghWcXVFUTCcH/RthmNBnpiFO+NjawuOA+lBhOM5NZs7z2yWiLe3cx8YcYGxnHTgWDGmv5aKjOWlX7Ri6a5tsQgZ1IkmkNwF5u9Mv8ifxa7uysDBYR6/211FN/O4VMqjhavumjoFqTTiBreLNPrNMIuYIAIf3Eg4Rto91k1Y2u62SCjndvOnSNcBS6u2WU71hN1sYrmWAw3n+q4m155/9xL12zJIpJRzDuz66cuNL72JSSLxSDRH8n5LBgrIkv+LXu83QyFbVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uL7xTBbnUiX0MMO7zsFkbWrcazRT7TxvtdhHgLy+WVQ=;
- b=LTKisI3JPUhHJfrghf1yhdrbcujI5iHC1WFuYdTuU2PBy6cqV48J+g91Ufi2crxx7uXLOTzYFtDZ2xrggY1p2Ebyx611KtFucLrtgvDigQy+CkKO+kDKG2Piaiju6kDTFIdu/LvP46UX2Pphi64gW8Yag/9IMNfdAZPKDTSC5UuZ3PMhVLIDzSPohvcd3XeO4OE8qbv+qYwgxE1DJx7+i/kusmgVY4eEE5jzbsAVvkgN7rffLALTiOK4SvWSuTisj/yoL+TJv+HnKggIlz09iV2IF0WQDNq0m+EIXwFJ0uPbxUTy63V8mRjlJYGYKXX5SoqqJZnbNJFgSboonf9Isg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uL7xTBbnUiX0MMO7zsFkbWrcazRT7TxvtdhHgLy+WVQ=;
- b=5NvzzSXay2+RDBmtQQsUY8YtB8XVU4Lk3m22RwOlDXdKiHPq1WnRT8poDOZ+vHgCNT5wd9+SILqF5pICS0x2daevmCXm8b41mn7pIK7QY9v5S91vZLArR0MswLDA2qUt//C/Pp5ikZjo+V9sjRgG2w4YwpMRlBBoPU805tVgfoY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS8PR12MB701141.namprd12.prod.outlook.com (2603:10b6:8:447::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:29:26 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:29:24 +0000
-Message-ID: <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
-Date: Fri, 4 Dec 2026 11:29:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Alistair Popple <apopple@nvidia.com>,
- Dave Airlie <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal> <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT1PR01CA0154.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2f::33) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5WMeGkL
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso6114935e9.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 02:34:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380455; x=1796985255; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WMCtKZZCxgXjERJ3OIScxi2bJ0rfwvV6qrAcJTJP1xY=;
+        b=R5WMeGkL2vOpmFJOTYj/uQX9hH4gJA6WcJ5y7n9c3zZpgjbXcI6Zp9J8pNrCYWzDAb
+         pSO5wCTUJENS3705UVsn4/dz1ib6mQ1GRkHDLrx1n4Zko8iLLRdOwQMrSanmq9vapJ3f
+         cfgqFW+67Y0PZl5WF0HjFgYiACtp+JT8D5bRXTUCUqqr/Cx/rro0Sdo3Q1UYxH0z+8r0
+         YScQy2vrj7KsbEJ1blSlXVVuLfjQtGCmgTc2SNxFRA5GMnm9rdaC/uDEIgK4WILmV/4Z
+         tzldcGVRlarSnLoowWi/GbNIq7rrBkrWTMQxE75JZMojXSvQsmU8N8GkEnQspYfQ1GiG
+         tkcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380455; x=1796985255;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WMCtKZZCxgXjERJ3OIScxi2bJ0rfwvV6qrAcJTJP1xY=;
+        b=EVAb+uKeR6kxw6nbpssrmEChlZ4h/sxr4H9F0Ic7sxK20cXnuLMZ9mpua0gAwo126p
+         SLMZN2QM/pjIrpH1oGRA1xCFLBDwJWKuO1IuyUPH7qkleh2CU8P1iYyaXRkGJAElb/S1
+         3R40wN7ciDfGtPFyuejMkFgOMu8o/U74xNGDA/u0VY8sefs2sDcgcvQjqfnfLoZPPu2I
+         vEH8XAXLclfVP25LevRz08teAQC1R1BtFGzzU6cPXXUB/8Ph4RnXznt/fzIVA3ulH6lf
+         mZpPMPkKdkR3zCu87ZlPH5Uk4vLNJYkuMJqaZyQmlGEIHQUHYbB7ncHja6qVcICqrw/q
+         d7nQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLhq0OMneFudL/033zKkQzT/IZonx+cbZEAYxV/AAVXS7QESJKhns8BKdhULn5LcCJqEbn4rk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KuL76FXf6TSR0XbtUQ+j20xvIpnHx1mlo5fY/ty1Gz3rMxw+v
+	oN5tzoQLPScVxlQiUWX3Uo/oOlCUNDy/9y+ZW2ZFPjx6k0TSD/7u3bPw
+X-Gm-Gg: AZFdTZckx0pkDo7UgqsWCP4zrSS7BWf7QlaDP0+l9dqdc751USBtY8Z2vcAkj76IhG7
+	PQPkAE7loMgGAcF40oewN/eXSePaP+fVYjyY7qWkLMEdVNGRViK8/QNOEsZS/PVJ8ZDUhoUZvoE
+	h9iHX9V87+Ljlxm5QsVcOknyDSU3wdSEtxrhovpZxkF2FLlsQfTk6MdEgN9SBBF8ReMgpODCyF1
+	4Oy28h5WxDAplgKd2ztfBvQNIpOZWmuzZJsJ3NJolpTB1/M5njyJmrdVCPTPDXxnP5NUfuT9N0A
+	BmZsYqDDNAz2RGorm/J3BiIS6FIhTfIYGD3zs5T9cd8d8xnGicihquM/bmwXuI/4Iw1ReV+lPN7
+	bwB8M1MaFrZ6hYgYC3wbCeO2lZXsjS64iHVtbwdVl4ikT/CHVW6WZAWIE+jKYAc4yydmudC5/bx
+	DhKYrrQUFHAyhbizx8hYmHMGPWW60j3AhRd9OyXr62lfFA2DyW9cbmpbRgiyi2ryolwo1bb/gIK
+	+TETvp7MVCyTdJ2r6zRuq9Yacvcr9dAXLjRBm+8uCtbv+5sk1/eMOGyj8s4VxEoiWcJZkTF+4Pg
+	509a20HYoNUyGtlnGCCB+6jxZzvUAe+5aAHaOMeyU9cER3IMBxGMAKVVq+WzHcJbL/H8PCn1uAV
+	ceffZ09/d4g==
+X-Received: by 2002:a05:600c:1384:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bbeb8b930emr30607175e9.18.1796380454931;
+        Fri, 04 Dec 2026 02:34:14 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm4803082f8f.37.2026.12.04.02.34.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:34:14 -0800 (PST)
+Date: Fri, 4 Dec 2026 10:34:13 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell
+ <ncardwell@google.com>, "David S . Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
+ Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Yuchung Cheng
+ <ycheng@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH v1 net-next 03/10] tcp: Move struct tcp_plb_state to
+ struct tcp_sock.
+Message-ID: <20261204103413.42cea795@pumpkin>
+In-Reply-To: <20261204085551.1518105-4-kuniyu@google.com>
+References: <20261204085551.1518105-1-kuniyu@google.com>
+	<20261204085551.1518105-4-kuniyu@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -125,137 +105,298 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS8PR12MB701141:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5f257473-f8c7-400e-10c7-08df51f1772f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261102123227099003|261021135927099003|261021121427099003|261102130727099003|261026140227099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	IAn6kHDOMIaGOILgy3/Ir+Y4G3bsK/ED0El0t4+zO1iVxKkDjkIjHl+9hRbjW5yWXMZuX8MeWYpk/elU5L5h+R7tuuyhZGthfeB5KwNKe6Bht8QAPHYd6o5eUD2yN0L7gb9YJUV1LIbfo6XU1md6H8E67Ido/DkMArBtJ+F0UXyH8J6eKP8RttDcuL21nbbghNABFxH6OG/YIcfTYISlU1BTb+TaEw5WFnohJVMxvqTu2LDw8knEERnPeiJr6zYTBXpsx2NNIQroUMaBxaaVvnDoEyRIHfULQSYcVNfv7sBDbMb89rjiHLwqMNZxLf19finNe9E5MiyRHbsYQxwe5zduXTry1rZG28nWuaA26AoToK3xhf8LClrZpWEbDLKivU5Dc3fFr+Q7lPQmPnWN0GHsis0eVjcS5YJTNHPFigzh5m3HGfNWS7DSqNDqWdBvwF6w9dTYfFv9DDTN/EFG5udt0vVDvseciq7qkGnVqzSgyS0NMSP2PKMV0Gk7i5eLNkHmZ5jimN/NBEQAzkzoNs17+t1sj/RuhMpJVn6TgtR8VmNb2Hqt6S1d6bkerm7F03BHdjleQRUaa5i7hC8N+a8DY2bz+1L92Pyzjdkuj/cz1AwKaA7RYoOnZKunlGVnAM9ofrEPGpkwTbrBcyRbWEHAbr1ZMyzmarBcOk9TGOA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021135927099003)(261021121427099003)(261102130727099003)(261026140227099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N2FSdzdIcjJaOHhZZEhRdXV3eHdOVCtDUFNsWVpXY1g1K3RubFZHTXNuRFNE?=
- =?utf-8?B?OUtIZ3hOS1ZHYmp6M203cVE1RzdpRElGaHRCZnhIREdoR2ljalpWSFowV0hF?=
- =?utf-8?B?bDBFV3JSRk9TUEIvRFp0TCs0b05pYzg4SzBRc0oxNWRKMllQT0lLUDRxR2JQ?=
- =?utf-8?B?VVdnSTlPRTEvbFQrRzNXYldVd1RNbVM2VTlHV1B5aTROWGVnTXZJS1RJSTZG?=
- =?utf-8?B?VHBMM2FUOGVXckRvQjF6YUd4Y0tCN01FOFBIVHJEeXJLb0dnNTBzY1E5SlRY?=
- =?utf-8?B?dHAzQ1ZDVC9NM1dVekJnSHJpZXZ0S0R2dWRmaGlkMmg5eVQzWE1CUlUvS3Ix?=
- =?utf-8?B?aEQ5Q2o4Tk9HWUVCcTF0L1FSU3hwQVBBN0hGNi90RG9RS3MvVzNkQTJiOFFG?=
- =?utf-8?B?Zk9YS1Izdm5VL29pWk5obkFTNTZJam9sNVZPM3pJNHBUTnF5cUkraUZJM2Z5?=
- =?utf-8?B?UGRtRkpmZHphNzhLYlowVTBFRHlPVTVrSnBSNEVZZnlnQWdIZFZNM1pzQ0wz?=
- =?utf-8?B?QVpNbU5sdTcxeDQ1UGJXV3JqbWc5NGk3bG95STRDOXYySlJtdVdyVUllNzBm?=
- =?utf-8?B?Vk9mNmFZZ214TGdIdGdyV3l5bUE0eGJZQ1Vlc0k2bHYxQU5od1gwM0lpb01v?=
- =?utf-8?B?SkpqUG5MMDIwVEdnZ3B3Y1VEZHVuYnNyNFhpQnlsekowb2tCRFNqcERBN0pr?=
- =?utf-8?B?S3BXTERtTEZScURPdGc0OGdWWDZKSHAwV29sWVRoTG9WY2VwY0VpRmExbVZK?=
- =?utf-8?B?NW5ReEF1cU9GK2k5eitjNGpvM242eSsyOHB3cXk3RHU2Uk9rRWhWRmhKenhn?=
- =?utf-8?B?KzI0TDFVNWNvQVRzcHJVN1FocTRSMkxzaEQ4K0Y1ZjZSdnEwZmRaeEptS2Vz?=
- =?utf-8?B?TmJUTUNDT0tFRDlOc2xESVl6MGg5YVFFVzByeXVOd0dCbmVtZ3prU3IzTVRk?=
- =?utf-8?B?M3NDWm9uU2krTWJqMk1wNVZrOVl5eHdXbmw0cytSSFVUd3ZGRm9HSmlWZm1v?=
- =?utf-8?B?UVMrSTM3UVgvSnNoMjhiTkNaS3pMWk13MnNJbkpGeWNEd2FlVzJMOERmcjl6?=
- =?utf-8?B?anZHZzhUejZVZ3hPaDMyeDBaekZRZmZTdGdCRzNlMThMU1lNL0ozYmtYNDgw?=
- =?utf-8?B?WVVGbGR2bm9SNlgxa1JYY3NGcGpUQUYrVkp6aWJTSGt3T3JJZWVBWm1vSkN2?=
- =?utf-8?B?V1VWMUNxeGxqQ1BuVlY5WU4rcE9LbEY5ZnFKSWtMSlJtU1VaK3VLeEp5SUNl?=
- =?utf-8?B?c2cwNWhvaElZTmtTcTh6UEpTNnVpN2tUMk1ZakpkYkZKOGFvanNlRWNVYTVl?=
- =?utf-8?B?TlR3QUEydHNCaStEKzh6ZFc0OERrQkVFekd3emRCWHA4anU0RjFkSWtwMk52?=
- =?utf-8?B?emliSEx3WWxwdHdtWnRYcW8xbG1qYU5CbmNkYS95b3ZOc25TemFhZVg5QlJW?=
- =?utf-8?B?VHdDZjhaRVpIclIxdncrWDlSSWQ0Sk9wKzlvT0xRV2dzVmwxMzczeXRHTC91?=
- =?utf-8?B?ZTBLVFYwRUkzZDl2L3FjVnJUaXZqK1BnMmp4U2Nmc2FiVGo5NEIzRjdIQm1F?=
- =?utf-8?B?NGpjdFRMRStJSlIyZTJaN3ErQWVQK283VXNMdllPU3g0N2h5dzNzMC9kZ2Rt?=
- =?utf-8?B?cFBlMmJZaUxLNWpTcUhtSWp2NEd3Rk04T0sxdXlYeWhncmJ2RzUralR6dDRV?=
- =?utf-8?B?ZWJUb3JvQVFqSnlqOUZzdk9ucURCUC91M3M3RDB6U3JsZjFTaW45VzJKekJ1?=
- =?utf-8?B?TEhuWkNwb2JiWHBjZEJVbzJzQllOeTRNTm4xeDZKck1Rb3JlYkJaMlMxcWxN?=
- =?utf-8?B?NnE4UHQrVE1iOEpIN3pvcUU0aGJJdThVYUU3dk9maHdtbHgyN1k2M3NXaUFD?=
- =?utf-8?B?T2lUM3l3dEd0Um5idVRXWHlCR2NuT1hTZTlMTWRhRGREd1E3UDZqTVpDZElt?=
- =?utf-8?B?SlZyemxpWmZFK2ZNa1lqOGlCS0lkWWV6aGRVU1pvNDRsT0szcmpkd3d3dENj?=
- =?utf-8?B?TmFzVExYbW9mblUyQ2dVWEs5ZXBPejRXeXAxWWRKSVlQekk4M2ExSU91YVRO?=
- =?utf-8?B?bUdadkhzcE12Nm8xTjBJWm1yRFROVFhOY055dlYvTnE1VlNObnduU2EzZEhx?=
- =?utf-8?B?QnpFYW9MeGJKQUROUjdyK1NkcFJwNmtyWHRubS96Z09vVmVNcExOZXF0U2pY?=
- =?utf-8?B?c09mTVZOMjMzTGtjSHF5TXYrWit0U0NLY2lSSlJNZ0V3NGRKVFRWMndlOXZC?=
- =?utf-8?B?bkgrdlNPc21TeVZwNXF0cE41QWVjNGVaYW4reVlsTXdERENPSmlvQUxkYzlN?=
- =?utf-8?B?NG5aWHVHMFNlYXF5dW5waDhPcnlITlljUGJPb2piYTRJQ2kvRWQvdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f257473-f8c7-400e-10c7-08df51f1772f
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:29:24.3802
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: G3PCZ44wxCnwwsXEKHZRZ8nvUHN1Zm2Gijs1PIgNHqrmLolhVJEahg9LRKdkYvOI
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB701141
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Fri,  4 Dec 2026 17:54:33 +0900
+Kuniyuki Iwashima <kuniyu@google.com> wrote:
 
-
-On 12/4/26 10:09, Matthew Brost wrote:
-> On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
->> On 12/2/26 14:28, Jason Gunthorpe wrote:
->>> On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
->>>
->>>> So what I'm hearing is that the exporter should be unmapping as a defense
->>>> against bad importers. I can definitely understand why that might be useful,
->>>> especially as some kind of debug thing, but I don't think we should be basing
->>>> the whole API design around the concept we can't trust importer to implement the
->>>> contract correctly. Especially as that defense might not actually exist in a lot
->>>> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
->>>> trust the importer got things right.
->>>
->>> +1
->>>
->>>> I also sense there might be a deeper belief that the mapping of a resource
->>>> (ie. the IOVA) is something owned by the resource rather than the user of that
->>>> resource. 
->>>
->>> Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
->>> API is owned by its bound driver. In the kernel it is *never* owned by
->>> the memory object being mapped by it.
->>
->> Yeah I think that pretty much nailed the disagreement.
->>
->> IOMMU was invented in the first place because both HW as well as it's SW driver is not trustworthy.
->>
->> So for system memory the IOVA should be owned by the core memory management and not the SW driver who wants to use it.
->>
->> The same is true for P2P mappings where the exporter who provides the backing store should handle the lifetime of the IOVA for an importer.
->>
->> Letting the importer manage the lifetime is like putting the fox in charge of the henhouse and IOMMU pretty much looses its purpose.
->>
+> Currently, PLB is only used by DCTCP, but we will generalise
+> it for other CCs.
 > 
-> Yes, but that isn't how it works when exporting hands off a physical
-> address. For example, this is how scale-up fabrics operate unless you
-> want translation on fabric ingress, a TLB miss, and network
-> backpressure, none of which is desirable.
+> struct tcp_plb_state is 5 bytes and moving it to tcp_sock
+> creates a hole after the struct without __packed.
 > 
-> In the case of a physical address, the exporter literally cannot revoke
-> it unless the importer behaves according to our cross-driver contract.
+> Let's inline consec_cong_rounds and pause_until to tcp_sock.
 > 
-> Given that, I'm really unsure what this entire thread has devolved
-> into - I don't have solution but I will say: 
+> plb_consec_cong_rounds uses 8 bits because compilers had to
+> generate inefficient RMW for consec_cong_rounds:5 to preserve
+> unused:3.
 > 
-> The repeated "I'll nack this" responses, are beyond disappointing and,
-> in my opinion, not how a reasonable maintainer should behave.
-
-Yeah, I have to admit that I have a communication problem when working purely with mails and this is not the first occasion.
-
-In the meantime we had a call with a couple of people and that helped quite a bit to exchange the different views.
-
-I mean mails are great to let everybody participate in a discussion even across multiple times zones, but they are sometimes just not direct enough.
-
-I'm going to keep that in mind and will try to improve here.
-
-Thanks for the feedback,
-Christian.
-
+> Note that dctcp_init() no longer clears plb_pause_until so that
+> an active RTO pause is preserved across handshake SYN RTOs and
+> CC changes.  tcp_disconnect() clears both fields.
 > 
-> Matt
+> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> ---
+>  .../networking/net_cachelines/tcp_sock.rst    |  2 +
+>  include/linux/tcp.h                           |  4 ++
+>  include/net/tcp.h                             | 20 ++--------
+>  net/ipv4/tcp.c                                |  2 +
+>  net/ipv4/tcp_dctcp.c                          | 18 ++++-----
+>  net/ipv4/tcp_plb.c                            | 40 ++++++++++---------
+>  6 files changed, 39 insertions(+), 47 deletions(-)
 > 
->> Christian.
->>
->>>
->>> Jason
->>
+> diff --git a/Documentation/networking/net_cachelines/tcp_sock.rst b/Documentation/networking/net_cachelines/tcp_sock.rst
+> index 78f74eb76990..6eb058478665 100644
+> --- a/Documentation/networking/net_cachelines/tcp_sock.rst
+> +++ b/Documentation/networking/net_cachelines/tcp_sock.rst
+> @@ -158,6 +158,8 @@ u32                           bpf_tcp_ops_flags       read_mostly         read_m
+>  u8                            bpf_sock_ops_cb_flags
+>  u8:1                          bpf_chg_cc_inprogress
+>  u16                           timeout_rehash
+> +u8                            plb_consec_cong_rounds
+> +u32                           plb_pause_until
+>  u32                           rcv_ooopack
+>  u32                           rcv_rtt_last_tsecr
+>  struct                        rcv_rtt_est                                 read_write          tcp_rcv_space_adjust,tcp_rcv_established
+> diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+> index 3d6eb6c8681d..3f275ac8e512 100644
+> --- a/include/linux/tcp.h
+> +++ b/include/linux/tcp.h
+> @@ -506,6 +506,10 @@ struct tcp_sock {
+>  
+>  	u16 timeout_rehash;	/* Timeout-triggered rehash attempts */
+>  
+> +	/* State for PLB (Protective Load Balancing) for a single TCP connection. */
+> +	u8	plb_consec_cong_rounds; /* consecutive congested rounds */
+> +	u32	plb_pause_until; /* jiffies32 when PLB can resume rerouting */
+> +
+
+There are probably better places to put those fields to avoid the 3 byte pad.
+Possibly reorder the fields so that plb_consec_cong_rounds can share a byte
+with bpf_chg_cc_inprogress?
+
+David
+
+>  	u32 rcv_ooopack; /* Received out-of-order packets, for tcpinfo */
+>  
+>  /* TCP-specific MTU probe information. */
+> diff --git a/include/net/tcp.h b/include/net/tcp.h
+> index 68a60268d19d..bcff640c16a1 100644
+> --- a/include/net/tcp.h
+> +++ b/include/net/tcp.h
+> @@ -2735,23 +2735,9 @@ extern void tcp_rack_reo_timeout(struct sock *sk);
+>   */
+>  #define TCP_PLB_SCALE 8
+>  
+> -/* State for PLB (Protective Load Balancing) for a single TCP connection. */
+> -struct tcp_plb_state {
+> -	u8	consec_cong_rounds:5, /* consecutive congested rounds */
+> -		unused:3;
+> -	u32	pause_until; /* jiffies32 when PLB can resume rerouting */
+> -};
+> -
+> -static inline void tcp_plb_init(const struct sock *sk,
+> -				struct tcp_plb_state *plb)
+> -{
+> -	plb->consec_cong_rounds = 0;
+> -	plb->pause_until = 0;
+> -}
+> -void tcp_plb_update_state(const struct sock *sk, struct tcp_plb_state *plb,
+> -			  const int cong_ratio);
+> -void tcp_plb_check_rehash(struct sock *sk, struct tcp_plb_state *plb);
+> -void tcp_plb_update_state_upon_rto(struct sock *sk, struct tcp_plb_state *plb);
+> +void tcp_plb_update_state(struct sock *sk, const int cong_ratio);
+> +void tcp_plb_check_rehash(struct sock *sk);
+> +void tcp_plb_update_state_upon_rto(struct sock *sk);
+>  
+>  static inline void tcp_warn_once(const struct sock *sk, bool cond, const char *str)
+>  {
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 58767b3b1b9a..002eaca58c46 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -3488,6 +3488,8 @@ int tcp_disconnect(struct sock *sk, int flags)
+>  	tp->tlp_high_seq = 0;
+>  	tp->last_oow_ack_time = 0;
+>  	tp->plb_rehash = 0;
+> +	tp->plb_consec_cong_rounds = 0;
+> +	tp->plb_pause_until = 0;
+>  	/* There's a bubble in the pipe until at least the first ACK. */
+>  	tp->app_limited = ~0U;
+>  	tp->rate_app_limited = 1;
+> diff --git a/net/ipv4/tcp_dctcp.c b/net/ipv4/tcp_dctcp.c
+> index 5b457f68a581..bc3724d1da90 100644
+> --- a/net/ipv4/tcp_dctcp.c
+> +++ b/net/ipv4/tcp_dctcp.c
+> @@ -54,7 +54,6 @@ struct dctcp {
+>  	u32 next_seq;
+>  	u32 ce_state;
+>  	u32 loss_cwnd;
+> -	struct tcp_plb_state plb;
+>  };
+>  
+>  static unsigned int dctcp_shift_g __read_mostly = 4; /* g = 1/2^4 */
+> @@ -88,7 +87,7 @@ static void dctcp_reset(const struct tcp_sock *tp, struct dctcp *ca)
+>  
+>  __bpf_kfunc static void dctcp_init(struct sock *sk)
+>  {
+> -	const struct tcp_sock *tp = tcp_sk(sk);
+> +	struct tcp_sock *tp = tcp_sk(sk);
+>  
+>  	if (tcp_ecn_mode_any(tp) ||
+>  	    (sk->sk_state == TCP_LISTEN ||
+> @@ -103,8 +102,7 @@ __bpf_kfunc static void dctcp_init(struct sock *sk)
+>  		ca->ce_state = 0;
+>  
+>  		dctcp_reset(tp, ca);
+> -		tcp_plb_init(sk, &ca->plb);
+> -
+> +		tp->plb_consec_cong_rounds = 0;
+>  		return;
+>  	}
+>  
+> @@ -126,8 +124,8 @@ __bpf_kfunc static u32 dctcp_ssthresh(struct sock *sk)
+>  
+>  __bpf_kfunc static void dctcp_update_alpha(struct sock *sk, u32 flags)
+>  {
+> -	const struct tcp_sock *tp = tcp_sk(sk);
+>  	struct dctcp *ca = inet_csk_ca(sk);
+> +	struct tcp_sock *tp = tcp_sk(sk);
+>  
+>  	/* Expired RTT */
+>  	if (!before(tp->snd_una, ca->next_seq)) {
+> @@ -145,8 +143,8 @@ __bpf_kfunc static void dctcp_update_alpha(struct sock *sk, u32 flags)
+>  			 */
+>  			if (delivered_ce > 0)
+>  				ce_ratio = (delivered_ce << TCP_PLB_SCALE) / delivered;
+> -			tcp_plb_update_state(sk, &ca->plb, (int)ce_ratio);
+> -			tcp_plb_check_rehash(sk, &ca->plb);
+> +			tcp_plb_update_state(sk, (int)ce_ratio);
+> +			tcp_plb_check_rehash(sk);
+>  		}
+>  
+>  		/* alpha = (1 - g) * alpha + g * F */
+> @@ -200,7 +198,7 @@ __bpf_kfunc static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
+>  		dctcp_ece_ack_update(sk, ev, &ca->prior_rcv_nxt, &ca->ce_state);
+>  		break;
+>  	case CA_EVENT_LOSS:
+> -		tcp_plb_update_state_upon_rto(sk, &ca->plb);
+> +		tcp_plb_update_state_upon_rto(sk);
+>  		dctcp_react_to_loss(sk);
+>  		break;
+>  	default:
+> @@ -211,9 +209,7 @@ __bpf_kfunc static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
+>  
+>  __bpf_kfunc static void dctcp_cwnd_event_tx_start(struct sock *sk)
+>  {
+> -	struct dctcp *ca = inet_csk_ca(sk);
+> -
+> -	tcp_plb_check_rehash(sk, &ca->plb); /* Maybe rehash when inflight is 0 */
+> +	tcp_plb_check_rehash(sk); /* Maybe rehash when inflight is 0 */
+>  }
+>  
+>  static size_t dctcp_get_info(struct sock *sk, u32 ext, int *attr,
+> diff --git a/net/ipv4/tcp_plb.c b/net/ipv4/tcp_plb.c
+> index d101a424c444..26ca53d6fb9d 100644
+> --- a/net/ipv4/tcp_plb.c
+> +++ b/net/ipv4/tcp_plb.c
+> @@ -23,9 +23,9 @@
+>  #include <net/tcp.h>
+>  
+>  /* Called once per round-trip to update PLB state for a connection. */
+> -void tcp_plb_update_state(const struct sock *sk, struct tcp_plb_state *plb,
+> -			  const int cong_ratio)
+> +void tcp_plb_update_state(struct sock *sk, const int cong_ratio)
+>  {
+> +	struct tcp_sock *tp = tcp_sk(sk);
+>  	struct net *net = sock_net(sk);
+>  
+>  	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
+> @@ -33,10 +33,10 @@ void tcp_plb_update_state(const struct sock *sk, struct tcp_plb_state *plb,
+>  
+>  	if (cong_ratio >= 0) {
+>  		if (cong_ratio < READ_ONCE(net->ipv4.sysctl_tcp_plb_cong_thresh))
+> -			plb->consec_cong_rounds = 0;
+> -		else if (plb->consec_cong_rounds <
+> +			tp->plb_consec_cong_rounds = 0;
+> +		else if (tp->plb_consec_cong_rounds <
+>  			 READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds))
+> -			plb->consec_cong_rounds++;
+> +			tp->plb_consec_cong_rounds++;
+>  	}
+>  }
+>  EXPORT_SYMBOL_GPL(tcp_plb_update_state);
+> @@ -44,21 +44,22 @@ EXPORT_SYMBOL_GPL(tcp_plb_update_state);
+>  /* Check whether recent congestion has been persistent enough to warrant
+>   * a load balancing decision that switches the connection to another path.
+>   */
+> -void tcp_plb_check_rehash(struct sock *sk, struct tcp_plb_state *plb)
+> +void tcp_plb_check_rehash(struct sock *sk)
+>  {
+> +	bool forced_rehash = false, idle_rehash = false;
+> +	struct tcp_sock *tp = tcp_sk(sk);
+>  	struct net *net = sock_net(sk);
+>  	u32 max_suspend;
+> -	bool forced_rehash = false, idle_rehash = false;
+>  
+>  	if (!READ_ONCE(net->ipv4.sysctl_tcp_plb_enabled))
+>  		return;
+>  
+> -	forced_rehash = plb->consec_cong_rounds >=
+> +	forced_rehash = tp->plb_consec_cong_rounds >=
+>  			READ_ONCE(net->ipv4.sysctl_tcp_plb_rehash_rounds);
+>  	/* If sender goes idle then we check whether to rehash. */
+>  	idle_rehash = READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds) &&
+>  		      !tcp_sk(sk)->packets_out &&
+> -		      plb->consec_cong_rounds >=
+> +		      tp->plb_consec_cong_rounds >=
+>  		      READ_ONCE(net->ipv4.sysctl_tcp_plb_idle_rehash_rounds);
+>  
+>  	if (!forced_rehash && !idle_rehash)
+> @@ -70,19 +71,19 @@ void tcp_plb_check_rehash(struct sock *sk, struct tcp_plb_state *plb)
+>  	 * RTO event that constrains PLB rehashing.
+>  	 */
+>  	max_suspend = 2 * READ_ONCE(net->ipv4.sysctl_tcp_plb_suspend_rto_sec) * HZ;
+> -	if (plb->pause_until &&
+> -	    (!before(tcp_jiffies32, plb->pause_until) ||
+> -	     before(tcp_jiffies32 + max_suspend, plb->pause_until)))
+> -		plb->pause_until = 0;
+> +	if (tp->plb_pause_until &&
+> +	    (!before(tcp_jiffies32, tp->plb_pause_until) ||
+> +	     before(tcp_jiffies32 + max_suspend, tp->plb_pause_until)))
+> +		tp->plb_pause_until = 0;
+>  
+> -	if (plb->pause_until)
+> +	if (tp->plb_pause_until)
+>  		return;
+>  
+>  	if (!__sk_rethink_txhash_reset_dst(sk))
+>  		return;
+>  
+> -	plb->consec_cong_rounds = 0;
+> -	WRITE_ONCE(tcp_sk(sk)->plb_rehash, tcp_sk(sk)->plb_rehash + 1);
+> +	tp->plb_consec_cong_rounds = 0;
+> +	WRITE_ONCE(tp->plb_rehash, tp->plb_rehash + 1);
+>  	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPPLBREHASH);
+>  }
+>  EXPORT_SYMBOL_GPL(tcp_plb_check_rehash);
+> @@ -91,8 +92,9 @@ EXPORT_SYMBOL_GPL(tcp_plb_check_rehash);
+>   * balancing decisions switch traffic to a black-holed path that was
+>   * previously avoided with a sk_rethink_txhash() call at RTO time.
+>   */
+> -void tcp_plb_update_state_upon_rto(struct sock *sk, struct tcp_plb_state *plb)
+> +void tcp_plb_update_state_upon_rto(struct sock *sk)
+>  {
+> +	struct tcp_sock *tp = tcp_sk(sk);
+>  	struct net *net = sock_net(sk);
+>  	u32 pause;
+>  
+> @@ -102,13 +104,13 @@ void tcp_plb_update_state_upon_rto(struct sock *sk, struct tcp_plb_state *plb)
+>  	pause = READ_ONCE(net->ipv4.sysctl_tcp_plb_suspend_rto_sec) * HZ;
+>  	if (pause) {
+>  		pause += get_random_u32_below(pause);
+> -		plb->pause_until = tcp_jiffies32 + pause;
+> +		tp->plb_pause_until = tcp_jiffies32 + pause;
+>  	}
+>  
+>  	/* Reset PLB state upon RTO, since an RTO causes a sk_rethink_txhash() call
+>  	 * that may switch this connection to a path with completely different
+>  	 * congestion characteristics.
+>  	 */
+> -	plb->consec_cong_rounds = 0;
+> +	tp->plb_consec_cong_rounds = 0;
+>  }
+>  EXPORT_SYMBOL_GPL(tcp_plb_update_state_upon_rto);
 
