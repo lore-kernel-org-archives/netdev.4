@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377775;
-	b=KYnFnRr4VwAO37kG3AwUWqkcBwdVccUuwqvdjkuOIhncRyHWGvRf3SHIVrEMMLdzbVTt
-	 7Ab8Y0ZvDJNGge5zfulF2bpk4GIxBL2zp09moaiv4O+rYWhdBzRe7TjWMSA+lDuu3GS6u
-	 kRIOWJdekxk9rcqAiCNQpsN1JivnkLxfvHeIe1kBoWtSL4LyRqz52AhkmROMRXpy4ZwqY
-	 qku3/KTKfteW0dNPb55n2SmVc3jA6tdbn7S//hokde5Uekv/nrn83i+c1uU/hIjb11Ar6
-	 4tm8wNULmC9O7PV7MFgvDo6mhnZpPS7eeWZci5emXXP0BdcJNA1XZCce+OIKo5M5/nw==
+	t=1796378363;
+	b=EA99nQd0OUzCIpf+3NhuNN+Hw/Q4dc9o+CtbLh2RuTnDhTCn4EvL4FsKdbx0ME/d6nMh
+	 ShFYPIz4D4cctgigt4kJSpLNruwqXXqB2qufBOnAz2P4HLEwJCsyWRZzoY6y5pouXJEyC
+	 WGkMPXHuVbN7c/9Yym7YFfmbpCTcqX4sBVvfffDGbakM4gnSY68/k0xJRMJvcKAU2ZzGr
+	 Gdp9dvbVV5Eaf1Kboq3Ro0xMfmWZoEdZ97IDIVeWUCfC38MUg0MriJR49DZDvbvcL0TyM
+	 +k14RGJovkvBdwWWfG7HTWCL6+l7syjYXvbok/4hnHQfdlk3p6BCc3kxPnYWu4WOXAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377775;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
-	b=Ak9MEZ2GECWzRJJf0wVV56gAXU06VfPYsO2OknMlR49p1oqPqhqKIQwSwH/BVR3Vfj45
-	 K5owKwDiWPPJmyeoLSzZ8kRNYVUhohmaG3tsvL1PsuDSP3RiUrxTUxLgfrWETrq2AoLTO
-	 35hIlE6y+DuSQK0D6ehB5sje/M+U6IG1g1DL/vuKBcZ6Df1aGXwuoHcb7iHTXvhkP27n+
-	 EoEr+vczWsMjxQCIvbSLGySiQRJCcGtNsK1C46AR2a7oyCKWwoJMFUXLz3qVnPZqiw1aQ
-	 PxfZOzXUiuRvHQqU05NqqppAU+W3Ecb1/XZBSec639Zc584m1QyEoVBk+akOSvCHPuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378363;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=304xX58fmQzt1EZs5taseo+sZo8xkKgD/qKzQ1AhYso=;
+	b=3CmI4TjWM940R95oYHKZpOkNUP9m+8eTmminSOZpAGscRZCYBBLgP+ZNg1aZpfRcXsD1
+	 I6Q4r/ikbphhuBZsQ9BBZzu5HabphVRrYYSvhp9/migTyIwvekFRRa6l/GkcTQRNhOpYg
+	 q7Dqt2aZcmqMkPhIVwE8uJMpto/5A91GqMaFMmupoR/bDjUsdJVJTGGeVlQ493D7iV2kS
+	 U5uJhe3t3gsZtcFYq3leVBPKb9QZ9XZBiB7k2roV1Lt/Snk11uoVn9VrpxJ6hnnehlrLV
+	 ZG5d0Su5xtgWUw6NltmTvMWzwE7GXE4GNGBPzFpGYJhNfZn/xHF/HaWjcPWL8zpozPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kvQJ9z1P;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2096606A33A;
-	Fri,  4 Dec 2026 09:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D740606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 09:59:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D740606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65AEE1F000CE;
-	Fri,  4 Dec 2026 09:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377774;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fLllmhFlSFhOzKPDrymvDk0ULekQlNHNzIuC5GYE7rvn46YlzuZGnoW5lK/AoeyJP
-	 oZEPg44jzpyFjwwuMIu6kUbCNjjIjILXtgtPv4Ilvntn4khgkJnLY51evetixEwhRk
-	 yOUU1cycRaY1w7vLZnZiSPPnjdY9QQpwHZUmyQrsA7UoO0oCkxhILN4A9mm2TAdmtB
-	 PgLeG5cqd4v2SgpT/fjXgF/8y2rD7Esw8NqXv2W15wmdIbeRXK+IFntsbs4U+l/mx3
-	 KFTd/eAUtP6M4Wf4iMXfm0xkC+9nT5hzlc4VR0FbY7cr1T0l+myLEt2rnGFXkkzJ9h
-	 rpDgthFN8uOxQ==
-Subject: Re: [PATCH net v3 7/7] net/smc: skip the urgent byte when it is the
- next unread byte
-From: netdev-bot+sashiko@kernel.org
-To: hexlabsecurity@proton.me
-Cc: edumazet@kernel.org, pabeni@redhat.com, davem@davemloft.net,
- kuba@kernel.org, mjambigi@linux.ibm.com, sidraya@linux.ibm.com,
- alibuda@linux.alibaba.com, willemb@google.com, dust.li@linux.alibaba.com,
- guwen@linux.alibaba.com, guangguan.wang@linux.alibaba.com,
- tonylu@linux.alibaba.com, ubraun@linux.ibm.com, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, hidayath@linux.ibm.com, horms@kernel.org,
- wenjia@linux.ibm.com, linux-kernel@vger.kernel.org, raspl@linux.ibm.com,
- netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 09:49:32 +0000
-Message-ID: <179637777294.3146.2610356583355852527@kernel.org>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kvQJ9z1P
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 131FAC026D7;
+	Fri,  4 Dec 2026 09:59:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 29D75603C4;
+	Fri,  4 Dec 2026 09:59:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DF6A811EA187F;
+	Fri, 04 Dec 2026 10:59:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796378355; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=304xX58fmQzt1EZs5taseo+sZo8xkKgD/qKzQ1AhYso=;
+	b=kvQJ9z1PNUPqUIwCmv1CvfcVUF+/Uz+iTRgIja8s9ZAbuh0n9RR/HeY/SqOkszB7EzZCy6
+	cSn1sTsCRScqWygvlRBGQY++GQHI3hyh29OS+wSSXayYESebJuGSsCkToTY/JMnEj2KOFM
+	CMHuVzlqYHqjJ2JO9jOd1zaUHytF82H39i3YmeD3aS7Kx52VsJbfJ6DJkMHUF+sS0KcL9t
+	s5nIMYWT93aaqP/cADHSfY0Q2GeCtic42LES9HK+rSrD7Cle7dVmVX84PRf6yezhEmkGtw
+	mQtHObUrlmCarzSXOkt2jqfe9hj5gKS7BKJB4AtQbYkuokGLuUl/moDnqa8Srw==
+Message-ID: <d6552070-3d02-40db-ae3e-a2637d8bc44b@bootlin.com>
+Date: Fri, 4 Dec 2026 10:59:07 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,99 +62,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net] ethtool: tsinfo: avoid holding a netdev reference
+ across dumps
+To: Zhao Gongyi <zhaogongyi@bytedance.com>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Hui Peng <benquike@gmail.com>, stable@vger.kernel.org
+References: <20261130101120.71070-1-zhaogongyi@bytedance.com>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261130101120.71070-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
 
-- [Low] The stable backport prerequisites are not stated.
-- [Low] The patch changes what urg_rx_skip_pend means but leaves its
-  definition comment alone.
+On 11/30/26 11:11, Zhao Gongyi wrote:
+> A syzkaller workload issuing filtered TSINFO dumps reproduced a device
+> unregister stall on arm64. A reduced six-call syzkaller program also
+> reproduced the stall. With CONFIG_NET_DEV_REFCNT_TRACKER enabled, the
+> remaining tracked reference was attributed to ethnl_tsinfo_start():
+> 
+>    unregister_netdevice: waiting for syz_tun to become free. Usage count = 2
+>    ref_tracker: netdev@0000000068a552dd has 1/1 users at
+>         netdev_get_by_index+0x54/0x98
+>         ethnl_parse_header_dev_get+0xb0/0x2d4
+>         ethnl_tsinfo_start+0x7c/0x164
+>         genl_start+0x124/0x1a8
+>         __netlink_dump_start+0x17c/0x2bc
+> 
+> Filtered dumps retain this reference from .start() until .done(), making
+> device removal depend on dump completion or socket teardown. This does
+> not require a multi-skb reply: the initial netlink_dump() can fail its
+> allocation or receive-buffer checks before calling .dumpit(), leaving
+> the dump active for a later recvmsg() or socket release.
+> 
+> Save the requested ifindex and release the parsed reference in .start().
+> Look up the device under the ops compat lock for each dump callback,
+> validating registration and namespace state before accessing it. Return
+> -ENODEV if the device is no longer available.
+> 
+> On the older arm64 test kernel, replays of the reduced syzkaller
+> program with this fix reported no crash in a 30-second run and a
+> six-minute run.
 
---
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
 
-net/smc: skip the urgent byte when it is the next unread byte
-
-With this patch, smc_rx_recv_urg() sets urg_rx_skip_pend whenever the
-reader has not yet passed the urgent byte. Before, it was set only when
-regular data was in front of that byte. The patch also calls
-smc_rx_update_consumer() for a zero-length recv(MSG_OOB), so the urgent
-byte is skipped and the sender does not stall.
-
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-Should this stable tag name the patches this one depends on?
-
-The hunk in smc_rx_recv_urg() only applies on top of two earlier patches
-in this series:
-
-  "net/smc: update the urgent state under the socket spinlock" adds the
-  valid and byte locals, the bh_lock_sock() block and the if (len > 0)
-  layout that this patch rewrites.
-
-  "net/smc: order the urgent mark across the cursor wrap rollover" adds
-  the smc_curs_sdiff(...) > 1 test that this patch changes to > 0.
-
-At the baseline, smc_curs_sdiff() does not exist anywhere in net/smc/.
-
-The cursor wrap patch already marks its own dependencies with
-"Cc: stable@vger.kernel.org # depends on 2/7 and 4/7". Could this patch
-carry a similar note? Without one, anyone who backports it alone based on
-the Fixes: tag will hit a context conflict and won't know which patches
-to take first.
-
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 2680b91e882b9..579ee008900ce 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -342,12 +342,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  	valid = conn->urg_state == SMC_URG_VALID;
->  	if (valid) {
->  		byte = conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend = true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
-> +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend = true;
-
-[Severity: Low]
-This isn't a bug, but should the comment on urg_rx_skip_pend in struct
-smc_connection in net/smc/smc.h be updated as well? It still reads:
-
-	bool			urg_rx_skip_pend;
-					/* indicate urgent oob data
-					 * read, but previous regular
-					 * data still pending
-					 */
-
-With the old > 1 test, the flag meant at least one regular byte was in
-front of the urgent byte, which matched that comment.
-
-With the new > 0 test, which no longer depends on len, the flag is also
-set when sdiff == 1. In that case the urgent byte is itself the next
-unread byte and no regular data is pending, for example after
-recv(MSG_OOB|MSG_PEEK) at the mark.
-
-The SIOCATMARK handling in af_smc.c checks urg_rx_skip_pend together with
-sdiff == 1, and smc_rx_update_consumer() is gated on the flag. From the
-smc.h text, someone could conclude that this combination cannot occur,
-but after this patch it happens routinely.
-
-[ ... ]
-
+Thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0%40proton.me
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
