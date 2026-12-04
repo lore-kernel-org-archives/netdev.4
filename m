@@ -1,62 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364169;
-	b=X3xY+l8/qR74dxuJES7l63EF+Pe0m52O3ETgiZitKRg1BZCLjpx1PR9tCBLh2aN6NwmW
-	 vIOqjoQUfNdbUvaoXtY5uhhWr2FBPX6SLxOrrVb8M+17GsEri8bhjAcLdWQxSHEAEEg9D
-	 WxoshsfnJPL0QmTHSq4SX931R85oZF6xtAO1xhMRk35IHjoPKavLmJg3PqnlORhtBqDad
-	 h7FdXbFR1YoEUCcqlsDeCVGFpOZW3Y7g3lrcAe2fnssZ1PEVHBiDqGPJujhETroibbWFf
-	 uNM/mfCnIG9vS9j4aNG2s/Tt8APkChe4RxTxmJQhW4I9XuPhbr85sQPsG6E9daLmgRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364169;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=3FqJ/4n91QZcI+XoYyROXLpTrvkOEimt8qFD0h0HC+GhCN8GAhHiZbt/uzH0/M7EzrpG
-	 mnAeu4NedUy990aoVSzQzEE/shO68mBjKxOA/STW5Q+3cYcsAbAE4CBrp2PbixINDonMF
-	 0tqdQCudoRxRj7aa9DhpJHx4zhnp5RIXE7FANv3eISjvGKaI48ffndsMBecIqusaBu3Ct
-	 U7SGnWTtWljiOabSyVfxQGiZb042KrmXGiA3Mio+C/tC60i7yi0trgil+t4r2jEfZ56G+
-	 L1RzIjHPn6VzqSZ9MYoCerLuYx63kUGAO9dAWhTqM/7kmxacWJgzBeTdce5M2ldEqxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcKInilX;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364420;
+	b=A0pYLvA8xcc9nZH/vfawFfrl7BIBZFVnVt91yvPjWHMC69maFmstDJ5Ugk1bfOJVb3YI
+	 ofB3iMidI7ICIYrhuFoYVKUciDfLsMR5Q79vG/wSFIVUmaALI8+apssA0LaJsp1AR937L
+	 cYUpHlSuKDT6bAQWAJmw8LPJC9bIecS5VtuFLiCRXh1C4qbTBxVAz/GehkfO/gVAdkZnS
+	 u/bA1+CY2I/eZUbhFJRjGywuwcNAPxZ93kdzYUlMRHM1gPwhbOuM5xOz9HxIbQNVt5g/o
+	 3f2WrQcwLoDxSGQ2zWvqu199fKIj2U0F/s7zt40n5YiEhL2w5J+ri1hQVqa9V1iX4Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364420;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	b=kpnbLKE2Mgv4g23CqXmqwae9BQae+xFGIYl1+Okj90bHQ2Y0IcH1EpYJwcy/1jqqAm5I
+	 DVI0JHu1yooTgEKcFkJkMiKjhUM0U8g63kE9E3mdlZKknx7DQ/h0X2G1rtTLBOCWIXPkb
+	 N+ANtV0Y6e+nErZfWYO3+jP/7x9odrpe6Mwfri7ZTzuJMIVFWSymN8TQW1ql78N/g9hjI
+	 BBr+3cZrWT+U+tK9n6MZwk/gnBRf6b8lLlZZTh7+edvllp0Q44m1qrXzMjCjV5fiTqNDk
+	 iGSTQ0jWTFyq25LcvWNbhxQOJ/PyevqwtXAMt9Jc2+/4NNg6+pt0Skd2h4YT4xIpdNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWapoNiW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D1E606A32F;
-	Fri,  4 Dec 2026 06:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3767D60A3833;
+	Fri,  4 Dec 2026 06:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcKInilX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72CE41F000CE;
-	Fri,  4 Dec 2026 06:02:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWapoNiW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796364420;
+	b=yCu66Lj3+s6BMtbfPYDNpkbDyP/gQubu4qn3k7M3lYkG4b4tEWMwKd0PSHZWLcFF9z1Z
+	 V/9+CbJReaaozRfySGPvLfC9xM8yxB/RCv8VO9jwHJlbx8HnQjtpePOyLJNyLWRa9Nmyj
+	 nDtQi2393JXQ3GhTw6i/kAud+KozQM3Ifq7PGvV4DE0t9gYfHASAI7udnRHgrB6CUcNmj
+	 6LgK52lnxvGCqZg2ajOOxU7VcYjWS1AGpJLmQoraL4drjUuyCC7Q0b5PE9rUvZZz1Rk8I
+	 lA/yqnT07JxOmQs0Rvqe9gyn56RDntD2KI9wv6OGa2Ri4cqJr9LuyFARb7ndE84NVWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796364420;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	b=itvl/pvQ24Uc1cyPtuDPtBEHg6rW9OZzPdsheNSzDfqyu+Ly0nj5tZkxcMJg/F6Vgs42
+	 PCX9tcalsFdo2Mfyj3Kx1L0RHk2WjX9+dIjy9OM9+H037mK3jIid4n3DuoR0Q8IbO4SSd
+	 Q3jhVbkWi49pdEvR6XjieSEIJl0W6DpR2kTKUuve/+tB1w0bQbhSdzR0hoMu1OMmgXT3w
+	 benGnEwRnrQuj1+XzTh5qiNsp3IXcyIVeQIshK0GdjmK8ODjA+BNfIu/fHL6YFmDt+YB2
+	 QMawpKUSkkURVojGV0ugVZBfzOcOitj8VL0VJdrvg7yNa+WCwsSwsIdtSrRtByMHzfw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 748821F00A11;
+	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364168;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BcKInilX7Xt4DZ2wmcar/M8y4x7d114qFFWQZ7wNFk1Y1AaYSBMB3Zq9RZ0nJJZoF
-	 R8E0wrsD1OVgAj2T98lKW+bScLZZsvZO+zD6zFQfIhSpUCUq0jnHrbumLw4/2iQ1Q/
-	 u8ZPZe5uXUw7KFZ9c2NXe7ov1/0A/y1SsWOEIN5h/5aJ+cxwajRueHF2+T2qg2YsiD
-	 Jv5TDr5383oyBsGdL+aj8Ykd3IiOewXwHmt6oikDl+4kbulJmy+oj/OVrIEjrRpo/P
-	 oyCS+wAt0I2GGdm09P8qWGMCZ2zTutetDV7TwqUfuX4fipxneHaiiaHC8Xy9NEBqWH
-	 IR9+1AAfLb7Qg==
-From: netdev-bot+sinfo@kernel.org
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
- dust.li@linux.alibaba.com, sidraya@linux.ibm.com, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
- coalesces entries
-Date: Fri, 04 Dec 2026 06:02:46 +0000
-Message-ID: <179636416694.3305.5473995478225734389@kernel.org>
-In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
-References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796364420;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=WWapoNiWpb+AXE/wZ4ZIVu8UDsnCStUgFNUv4nWD68r2nOE1ITQWifpTHCcIUxsWh
+	 NO9Rm9u+uzdhWDoH40LQrF6U+cZIfCa2oNL+tlWgaaY4hBVY4t7VkzYHI6U7vZMI//
+	 Phv/9vpfMgMryXWCVeFGzSJPW7/tTmMh2LMRb7Y6SDimtV6+E5V87ehfgNZ/jUAykL
+	 TArPjpcU/RTp37A9RS3qVv5+GUfrsAs9MtRHXSm2w1bwbhqKUDSanrMEc9kqMQCMXh
+	 x7tb1suta3DyHQj+GWEeSr+vurI8ptCWvjde5lfRlHe8N55H7ZIVbUIo1VZYxWhez4
+	 viuCip/J43+Cw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 09DDE4D932;
+	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/3] nfc: fix LLCP, nfcsim, and digital device
+ teardown ordering
+Date: Fri, 04 Dec 2026 14:06:56 +0800
+Message-ID: <20261204060656.503-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +92,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364416; l=1926;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=twPyy6AXrP9ZyzJcvw3Cc9XaEOo3O650le4VR5hAArg=;
+ b=dVwY1CHX9Fjz70PiRKIWbTXuxfkU05xdrhpQqmX5q14jEoydHi34dCEhPEtTNFAjmFVCSVlJr
+ dWVU/L0q/kGArY7FLKos2EeFYexi6iMJzsh527jpV8b9poaEseZf8FL
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hi!
+This series fixes three teardown ordering issues across LLCP, nfcsim,
+and the NFC Digital stack:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+1. Patch 1/3 fixes local_cleanup() in net/nfc/llcp_core.c so work items
+   and timers are shut down in producer-to-consumer order using
+   disable_work_sync() and timer_shutdown_sync(), and purges tx_queue
+   after tx_work is disabled so an skb put back via skb_queue_head() is
+   not leaked.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+2. Patch 2/3 completes commit 5e7b30d24a5b ("nfc: nfcsim: fix use after
+   free during module unload") by marking dev->up = false, shutting
+   down link_in, and disabling send_work/recv_work before calling
+   nfc_digital_unregister_device(), fixing a KASAN slab-use-after-free
+   write in digital_send_cmd_complete() triggered during nfcsim unload.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+3. Patch 3/3 aligns nfc_digital_unregister_device() with
+   nci_unregister_device() by calling nfc_unregister_rfkill() first,
+   disabling poll_work/cmd_work/cmd_complete_work, draining cmd_queue
+   while struct nfc_llcp_local is still registered, and calling
+   nfc_remove_device() last.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Changes in v2:
+- Resend via b4 web relay (v1 had broken diff lines from Gmail wrapping)
+  and send all three teardown fixes together as a threaded series.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS_TIMERS,
+DEBUG_OBJECTS_WORK) across 200 nfcsim load/unload cycles with 32
+concurrent raw LLCP sockets and active LLCP traffic, and passed
+tools/testing/selftests/nci/nci_dev (8/8).
+
+Bin Luo (University of Electronic Science and Technology of China) (3):
+  nfc: llcp: fix work and timer teardown order in local_cleanup()
+  nfc: nfcsim: stop link and works before unregistering digital device
+  nfc: digital: stop works and drain commands before nfc_remove_device()
+
+ drivers/nfc/nfcsim.c   |  8 ++++----
+ net/nfc/digital_core.c | 10 ++++++----
+ net/nfc/llcp_core.c    | 12 ++++++------
+ 3 files changed, 16 insertions(+), 14 deletions(-)
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
+
