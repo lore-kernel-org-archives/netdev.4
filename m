@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382496;
-	b=f1hlWd0jVd98RzQqDbWxkAXgLXVSAo8Ta2XnhtVUl4qxhYvCJgkEgQ9vnpQ8a/oD/PiH
-	 hK499Zl5sY1KQC1DRTQa6YuY5lQ5AJK2ZoZHHP9GjDchHKbCmu7BOMfkPfegeaMD9m+9w
-	 4cSkzkNeOkLpjMun5REdzNIUjuHqLtNWS5Fx8pkPmZs+4xArZrfVXOMDEUADVhjwE+RLB
-	 g1rzw51pg2YOdDhyOcWqmbqc14WgSYmonRLGWMDXG6ab3TlBkNSXB2fyw4weg0h+ACttt
-	 NK1avMEXtl/2khGQagihFe7YLBylGyp8ae7PL0O0hTfQCpnGE2k2dcujqGEGPgrQDmg==
+	t=1796382504;
+	b=hJBIpfHY6OQzKRhC9nPpkNHZP7Mn4qXVkFJbM/mMqbBRkLVHOWwg7x1i8tgRu7t9Prx8
+	 zp3LQYdq6tZcS4ZCBBGcte0ZXXHb06AJQWpNJsBQXa2ErcWdzHh8YsjEZ7DzS0pM0f6tm
+	 a105rPxff/tH0MzrkPQOd0KkfAR/HFubO9KpLVyUz/+RZpWfuTkv3x04eF02kHOTR3zZa
+	 p67MwYMxqAWjtM6Ea/n7/ckkLIQ/NXviUdnGS9oPAMUOD0zhDZdjToFBlOIaZkGShHzQt
+	 hc2o/lEMfwSHi7N+Sy1a+UViAs66XWqtX2Sjp/QVrK4ZBT3OQZCTBgu8EIYUEnxxc4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382504;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=7z04IZ+/FjHnhqx+apRahTycQXBb+FbnziBrOWtrxKk=;
-	b=fo1+Vf7MHKQjR6qpsTQ5yHH42kh562EiMAPU4ty4ICRlCCWBrUOgzQJVesKiP/P8EDqd
-	 3Ia4FRZzwPDIMJYcTcL4j+fMOxG+xPWnHc1wxD7mtV8JtpXNrmwurRIeOFoULO7vmbNag
-	 7odgN8kooq7gJ+WsXALWEWszwrIliUPbVVlsh/ee1eKUjqA9puq1IVRo2pWqFrhYBmxCv
-	 ux4C0zc4y5gKYi6CBXdrKFkudDcWFeRLwRSBQdCEbzCymPI4OQRaRMlZaPdv/PfKQy3Kh
-	 BBaGQeJ/q2LCO+5FfsT63yYgzSWY5wlcCxyl9DxEP7TpPhZjb19jXzDMDy3OAjq0I2g==
+	bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=;
+	b=0Ob1nEikpVeMgj/w14g6yfZq2tPQFpXHGgBU0cbWYKUWBV6LngI1LGi3o35hi8QTDgRJ
+	 0cBP9/fVleHaHcAmzZM02wyGVssoeANLXQq4rhziAP/HanttEBTF/Fy6NYSiaRRYjqLxT
+	 kGZL1N/EG9vK1csM1w+OIy6UkOBI4ZVnCRYAxUCj5TslWbcgqUBqTLJZyPAW3kqlWpde5
+	 5fi1ZUbJZzQab5qxwOk7tw9mlTpXVrfjpSlSbzFbm0vOL3iwauvh/MjpJ57oMJEDQIaQB
+	 Z5HFrxlnYKbQPlU7AJLxotP+ZCNG9/ndmz4AwrcRQsN1Rz5Wa30JXlqlXof3HJ5KvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JbZuqsDY;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Et/3MeY8";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCFC606A330;
-	Fri,  4 Dec 2026 11:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCFC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074B1606A334;
+	Fri,  4 Dec 2026 11:08:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074B1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JbZuqsDY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Et/3MeY8
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E36A8C026D7;
-	Fri,  4 Dec 2026 11:08:25 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B3DC61A1947;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 19DEF603C4;
-	Fri,  4 Dec 2026 11:08:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D83F411EA196C;
-	Fri, 04 Dec 2026 12:07:57 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 81667603C4;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C747411EA193F;
+	Fri, 04 Dec 2026 12:08:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382486; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796382498; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=7z04IZ+/FjHnhqx+apRahTycQXBb+FbnziBrOWtrxKk=;
-	b=JbZuqsDYDEaqjKhbiE7ZLKSP62obfmjKzQYEsUqH8JOBEtaBwaPIM3b1YM+gUMRFz96GrC
-	Hk4luJWmBTfg74xOSzxE4l3DYCri7+jkRpXrl8Z6l7MiMUyORXdmaPzCJrgFY2Tn08YXtg
-	I+j9MJ5HA6RzhN5HK/HM62Rbq+tNdWT2uM6UJJ4KINeWZyQx+P9jR0RTSQIo+UTjBSIy6v
-	9VcTX4CSCN5Ff55d81cc/ryRYlHl808xsfDa2Yh22V9VK0JQZqDrhBB1ajqDx4DCl2md1q
-	7xgq4x2hznxvU8ZGAD+CgyftPW/R+6v30/MOTBBIkQADaJF+L/a1QNQ415CC3Q==
+	bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=;
+	b=Et/3MeY8QqRaYzGAAgUMPEqkuGvYdVFlJ2wAfXIheuLi+Pjb6ehrzAHOa/z/+jqCqMo+uC
+	Y044nUdeOSstwlD1F/XPsbQ72tgiM2QvK5HVg8t32de4VOwXa667zOdGVWioyLHG2urIIz
+	UH0SJTpwYl/z9WEhh98f00EeVsNaZPfnggQntacVC2umxfLjdMPozJB9C5vFizy1srFo3H
+	3BOtmD8M4GF3XGcds1yeBBpF5TO/Qp4QwMhyimqfgFR13lZWujMoAydZCNgM49xX0YIa6N
+	WGUTn+jTAlpqlQJR8sEJiCs672HF5w6HwKZlVCzLIVzA94U8B8AAzdQOXb8Sdg==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -85,9 +85,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 10/12] net: phylink: Support an SFP cage behind a phy_mux
-Date: Fri,  4 Dec 2026 12:06:19 +0100
-Message-ID: <20261204110622.1106492-11-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 11/12] net: phy: mux: Add the mii-mux-auto driver
+Date: Fri,  4 Dec 2026 12:06:20 +0100
+Message-ID: <20261204110622.1106492-12-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
@@ -103,260 +103,205 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-With a mux, the SFP cage isn't described in the MAC's node but in one of
-the mux ports. phylink is still the upstream of that cage, so let's look
-for it there as well.
+Add a driver for the simplest kind of mux, the ones that are switched by
+the hardware without any control from software, described with the
+mii-mux-auto binding.
 
-From there, modules are handled the same way as with any other
-MAC-driven cage. What phylink needs to do on top of that is tell the mux
-when a module is there, with phy_mux_port_set_available(), so that the
-mux can select the SFP port, and go back to the PHY port when the module
-is removed.
+That's what we have on the Turris Omnia's WAN port, where the mux's
+select line is tied to the SFP cage's mod_def0 signal.
 
-There's one limitation for now, we only report the modules that phylink
-accepted. On the Turris Omnia the mux switches for any module though, so
-with an unsupported module we're left with the PHY port selected while
-the MAC is wired to the cage. Handling that needs a new SFP upstream
-callback to follow the raw module presence, this is left for later.
+There's not much to do in the driver: it registers the ports, and looks
+for the takes-precedence property to tell the core which port the
+hardware is going to switch to.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/phy/phylink.c | 94 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 89 insertions(+), 5 deletions(-)
+ MAINTAINERS                        |  1 +
+ drivers/net/phy/Kconfig            |  2 +
+ drivers/net/phy/Makefile           |  1 +
+ drivers/net/phy/mux/Kconfig        | 18 ++++++
+ drivers/net/phy/mux/Makefile       |  3 +
+ drivers/net/phy/mux/mii_mux_auto.c | 99 ++++++++++++++++++++++++++++++
+ 6 files changed, 124 insertions(+)
+ create mode 100644 drivers/net/phy/mux/Kconfig
+ create mode 100644 drivers/net/phy/mux/Makefile
+ create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
 
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 702614adcb94..6d62bd37f95a 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -93,12 +93,17 @@ struct phylink {
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b2b02a1dbd3a..59017b0f9f86 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10086,6 +10086,7 @@ M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
++F:	drivers/net/phy/mux/
+ F:	drivers/net/phy/phy_mux.c
+ F:	include/linux/phy_mux.h
  
- 	struct sfp_bus *sfp_bus;
- 	bool sfp_may_have_phy;
-+	bool sfp_mod_present;
-+	bool sfp_behind_mux;
-+	bool sfp_selected;
-+	bool sfp_link_down;
- 	DECLARE_PHY_INTERFACE_MASK(sfp_interfaces);
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(sfp_support);
- 	u8 sfp_port;
- 	struct phy_port *sfp_cage_port;
- 	struct phy_port *mod_port;
- 	struct phy_mux *mux;
-+	struct phy_mux_port *mux_sfp_port;
+diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+index d8a0131d2aa2..f6397dab2304 100644
+--- a/drivers/net/phy/Kconfig
++++ b/drivers/net/phy/Kconfig
+@@ -29,6 +29,8 @@ config PHY_MUX
+ 	  time. This adds the infrastructure to represent such multiplexers
+ 	  and to select which port carries the link.
  
- 	struct eee_config eee_cfg;
++source "drivers/net/phy/mux/Kconfig"
++
+ config SWPHY
+ 	bool
  
-@@ -1876,6 +1881,30 @@ static int phylink_register_sfp(struct phylink *pl,
- 	return ret;
- }
+diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
+index b3ec2933fec4..b26b34c93dbc 100644
+--- a/drivers/net/phy/Makefile
++++ b/drivers/net/phy/Makefile
+@@ -21,6 +21,7 @@ obj-$(CONFIG_PHYLINK)		+= phylink.o
+ obj-$(CONFIG_PHYLIB)		+= libphy.o
+ obj-$(CONFIG_PHYLIB)		+= mdio_devres.o
+ obj-$(CONFIG_PHY_PACKAGE)	+= phy_package.o
++obj-$(CONFIG_PHY_MUX)		+= mux/
  
-+static int phylink_register_mux_sfp(struct phylink *pl,
-+				    const struct fwnode_handle *fwnode)
+ obj-$(CONFIG_NETWORK_PHY_TIMESTAMPING) += mii_timestamper.o
+ 
+diff --git a/drivers/net/phy/mux/Kconfig b/drivers/net/phy/mux/Kconfig
+new file mode 100644
+index 000000000000..cbfd49fab2ea
+--- /dev/null
++++ b/drivers/net/phy/mux/Kconfig
+@@ -0,0 +1,18 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++if PHY_MUX
++
++config MII_MUX_AUTO
++	tristate "MII multiplexer switched by the hardware"
++	help
++	  Support for the two-port MII multiplexers that the hardware
++	  switches by itself, without any software control.
++
++	  This is typically found on combo ports, where a MAC is wired to
++	  either a PHY or an SFP cage depending on whether a module is
++	  plugged in the cage.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called mii_mux_auto.
++
++endif # PHY_MUX
+diff --git a/drivers/net/phy/mux/Makefile b/drivers/net/phy/mux/Makefile
+new file mode 100644
+index 000000000000..23e8c5029507
+--- /dev/null
++++ b/drivers/net/phy/mux/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++obj-$(CONFIG_MII_MUX_AUTO)	+= mii_mux_auto.o
+diff --git a/drivers/net/phy/mux/mii_mux_auto.c b/drivers/net/phy/mux/mii_mux_auto.c
+new file mode 100644
+index 000000000000..980cc2c242ba
+--- /dev/null
++++ b/drivers/net/phy/mux/mii_mux_auto.c
+@@ -0,0 +1,99 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <linux/module.h>
++#include <linux/phy_mux.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++
++static int mii_mux_auto_init_port(struct phy_mux_port *port,
++				  struct fwnode_handle *child)
 +{
-+	struct fwnode_handle *mux_fwnode, *sfp_fwnode;
-+	int ret;
++	port->has_precedence = fwnode_property_read_bool(child,
++							 "takes-precedence");
 +
-+	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
-+	if (IS_ERR(mux_fwnode))
-+		return phylink_register_sfp(pl, fwnode);
-+
-+	sfp_fwnode = fwnode_phy_mux_find_sfp_port(mux_fwnode);
-+	fwnode_handle_put(mux_fwnode);
-+	if (!sfp_fwnode)
-+		return phylink_register_sfp(pl, fwnode);
-+
-+	pl->sfp_behind_mux = true;
-+	pl->sfp_link_down = true;
-+
-+	ret = phylink_register_sfp(pl, sfp_fwnode);
-+	fwnode_handle_put(sfp_fwnode);
-+
-+	return ret;
++	return 0;
 +}
 +
- /**
-  * phylink_set_fixed_link() - set the fixed link
-  * @pl: a pointer to a &struct phylink returned from phylink_create()
-@@ -2128,7 +2157,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 
- 	pl->req_link_an_mode = pl->cfg_link_an_mode;
- 
--	ret = phylink_register_sfp(pl, fwnode);
-+	ret = phylink_register_mux_sfp(pl, fwnode);
- 	if (ret < 0)
- 		goto release_link_gpio;
- 
-@@ -2150,6 +2179,7 @@ static void phylink_detach_mux(struct phylink *pl)
- 
- 	phy_mux_detach(pl->mux);
- 	pl->mux = NULL;
-+	pl->mux_sfp_port = NULL;
- }
- 
- /**
-@@ -2766,6 +2796,9 @@ void phylink_start(struct phylink *pl)
- 		phy_start(pl->phydev);
- 	if (pl->sfp_bus)
- 		sfp_upstream_start(pl->sfp_bus);
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port,
-+					   pl->sfp_mod_present);
- 	if (pl->mux)
- 		phy_mux_start(pl->mux);
- }
-@@ -3842,7 +3875,8 @@ int phylink_speed_down(struct phylink *pl, bool sync)
- 
- 	ASSERT_RTNL();
- 
--	if (!pl->sfp_bus && pl->phydev)
-+	if (pl->phydev &&
-+	    (!pl->sfp_bus || (pl->sfp_behind_mux && !pl->sfp_selected)))
- 		ret = phy_speed_down(pl->phydev, sync);
- 
- 	return ret;
-@@ -3865,7 +3899,8 @@ int phylink_speed_up(struct phylink *pl)
- 
- 	ASSERT_RTNL();
- 
--	if (!pl->sfp_bus && pl->phydev)
-+	if (pl->phydev &&
-+	    (!pl->sfp_bus || (pl->sfp_behind_mux && !pl->sfp_selected)))
- 		ret = phy_speed_up(pl->phydev);
- 
- 	return ret;
-@@ -3884,6 +3919,10 @@ static void phylink_sfp_detach(void *upstream, struct sfp_bus *bus)
- 	struct phylink *pl = upstream;
- 
- 	pl->netdev->sfp_bus = NULL;
-+
-+	pl->sfp_mod_present = false;
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port, false);
- }
- 
- static phy_interface_t phylink_choose_sfp_interface(struct phylink *pl,
-@@ -4082,11 +4121,19 @@ static int phylink_sfp_config_optical(struct phylink *pl)
- 	return 0;
- }
- 
-+static void phylink_sfp_set_present(struct phylink *pl, bool present)
++static int mii_mux_auto_check_ports(struct fwnode_handle *fwnode)
 +{
-+	pl->sfp_mod_present = present;
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port, present);
-+}
++	struct fwnode_handle *child;
++	int n_sfp = 0, n_phy = 0, n_prec = 0, n_sfp_prec = 0;
 +
- static int phylink_sfp_module_insert(void *upstream,
- 				     const struct sfp_eeprom_id *id)
- {
- 	const struct sfp_module_caps *caps;
- 	struct phylink *pl = upstream;
-+	int ret;
- 
- 	ASSERT_RTNL();
- 
-@@ -4096,18 +4143,27 @@ static int phylink_sfp_module_insert(void *upstream,
- 	pl->sfp_may_have_phy = caps->may_have_phy;
- 	pl->sfp_port = caps->port;
- 
-+	phylink_sfp_set_present(pl, true);
++	fwnode_for_each_available_child_node(fwnode, child) {
++		if (fwnode_property_read_bool(child, "takes-precedence"))
++			n_prec++;
 +
- 	/* If this module may have a PHY connecting later, defer until later */
- 	if (pl->sfp_may_have_phy)
- 		return 0;
- 
--	return phylink_sfp_config_optical(pl);
-+	ret = phylink_sfp_config_optical(pl);
-+	if (ret)
-+		phylink_sfp_set_present(pl, false);
++		if (!fwnode_property_present(child, "sfp")) {
++			n_phy++;
++			continue;
++		}
 +
-+	return ret;
- }
- 
- static void phylink_sfp_module_remove(void *upstream)
- {
- 	struct phylink *pl = upstream;
- 
-+	ASSERT_RTNL();
-+
- 	phy_interface_zero(pl->sfp_interfaces);
-+	phylink_sfp_set_present(pl, false);
- }
- 
- static int phylink_add_sfp_mod_port(struct phylink *pl)
-@@ -4211,6 +4267,10 @@ static void phylink_sfp_link_down(void *upstream)
- 
- 	ASSERT_RTNL();
- 
-+	pl->sfp_link_down = true;
-+	if (pl->sfp_behind_mux && !pl->sfp_selected)
-+		return;
-+
- 	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_LINK);
- }
- 
-@@ -4220,6 +4280,10 @@ static void phylink_sfp_link_up(void *upstream)
- 
- 	ASSERT_RTNL();
- 
-+	pl->sfp_link_down = false;
-+	if (pl->sfp_behind_mux && !pl->sfp_selected)
-+		return;
-+
- 	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
- }
- 
-@@ -4268,6 +4332,7 @@ static void phylink_mux_attach(struct phy_mux *mux, void *priv)
- 		phy_mux_set_mac_managed_pm(mux);
- 
- 	pl->mux = mux;
-+	pl->mux_sfp_port = phy_mux_get_sfp_port(mux);
- }
- 
- static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
-@@ -4277,6 +4342,19 @@ static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
- 	struct phy_device *phy;
- 	int ret;
- 
-+	if (port->type == PHY_MUX_PORT_SFP) {
-+		if (!pl->sfp_bus)
-+			return -ENODEV;
-+
-+		pl->sfp_selected = true;
-+		if (pl->sfp_link_down)
-+			phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_LINK);
-+		else
-+			phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
-+
-+		return 0;
++		n_sfp++;
++		if (fwnode_property_read_bool(child, "takes-precedence"))
++			n_sfp_prec++;
 +	}
 +
- 	if (port->type != PHY_MUX_PORT_PHY)
- 		return -EOPNOTSUPP;
- 
-@@ -4291,7 +4369,10 @@ static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
- 		return ret;
- 	}
- 
-+	clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state);
++	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
++		return -EOPNOTSUPP;
 +
- 	pl->link_config.interface = port->interface;
-+	pl->req_link_an_mode = pl->cfg_link_an_mode;
- 	phylink_mac_initial_config(pl, false);
- 	phy_start(phy);
- 
-@@ -4304,7 +4385,10 @@ static void phylink_mux_deselect(struct phy_mux *mux,
- 	struct phylink *pl = priv;
- 	struct phy_device *phy;
- 
--	if (pl->phydev != port->phydev)
-+	if (port->type == PHY_MUX_PORT_SFP)
-+		pl->sfp_selected = false;
++	return 0;
++}
 +
-+	if (port->type != PHY_MUX_PORT_PHY || pl->phydev != port->phydev)
- 		return;
- 
- 	phy = port->phydev;
++static int mii_mux_auto_probe(struct platform_device *pdev)
++{
++	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
++	struct phy_mux *mux;
++	int ret;
++
++	ret = mii_mux_auto_check_ports(fwnode);
++	if (ret)
++		return ret;
++
++	mux = phy_mux_alloc(&pdev->dev, 2);
++	if (IS_ERR(mux))
++		return PTR_ERR(mux);
++
++	ret = phy_mux_fwnode_add_ports(mux, fwnode, mii_mux_auto_init_port);
++	if (ret)
++		goto err_free;
++
++	ret = phy_mux_register(mux);
++	if (ret)
++		goto err_free;
++
++	platform_set_drvdata(pdev, mux);
++
++	return 0;
++
++err_free:
++	phy_mux_free(mux);
++	return ret;
++}
++
++static void mii_mux_auto_remove(struct platform_device *pdev)
++{
++	struct phy_mux *mux = platform_get_drvdata(pdev);
++
++	phy_mux_unregister(mux);
++	phy_mux_free(mux);
++}
++
++static const struct of_device_id mii_mux_auto_of_match[] = {
++	{ .compatible = "mii-mux-auto" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mii_mux_auto_of_match);
++
++static struct platform_driver mii_mux_auto_driver = {
++	.probe = mii_mux_auto_probe,
++	.remove = mii_mux_auto_remove,
++	.driver = {
++		.name = "mii-mux-auto",
++		.of_match_table = mii_mux_auto_of_match,
++	},
++};
++module_platform_driver(mii_mux_auto_driver);
++
++MODULE_DESCRIPTION("Ethernet MII multiplexer switched by the hardware");
++MODULE_AUTHOR("Maxime Chevallier <maxime.chevallier@bootlin.com>");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
