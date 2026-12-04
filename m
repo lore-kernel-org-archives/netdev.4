@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413615;
-	b=Il0j3VWQpf/MeX8WaMtnbvp1YrINWWcY+vMRevCf8yvbXkffwJ1pyTBH4rJN+vP1Yx8c
-	 e9FV63+LMPUEkmDph3RWxHJ5q77B3QZUtaJWWaJR/6YPu/vdG2gngeEauzmnn6yi0bXLO
-	 ZtFjO+C4HV8kgEWY8riJMzJz6WpTRVlV/uFtGPmVrmFu0kHKNjUIzLrwhFga55BenPRrb
-	 nIuH/frVWRIdA/ItS8syKDT3eCndI51SZ5DKjIFMGbgP8ahaFKecrJLZXnQY6DIV4noga
-	 7fbAc3s9Qpy5IzAWCdH/ui2Qot+I3FOZmv60jwyKoWtyEyO8TfXLo48XNf4WS0Rx0+g==
+	t=1796413643;
+	b=D+B+gQfnVPnwXnPmxSr9fR/Q7DJ2zKS20TX3Ubn/7WP0FTffPUi2ZYAI35l26okiks8F
+	 VOcCYmYqro3IhdemWpQiqquT7NxfQwKJN1n60ukKavApgtUMav94yL5U8FsLGO7+FYkXE
+	 /jq1BmVo9/j9bXYnNoUo1PzDcr1Bdec0y5vdgqUgzmQy2a0PxVijSgusnntC1wq7pnx7B
+	 dkYgIKs0YctLunb3F9oY18grdBOStltGoAvJeBElUsRcpqA3QFTJFresgIgDG0p+7F29v
+	 OTNQPGYNgLF22cbWL4juhhL/gTKxV7bRTmTr7ASsQofeXFnqmmuZcNGCtOR2x5+E78A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413615;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lL9hw+IR+AsTGtPTwf9R+JgSVV6KkFIrNc6QulH/3ng=;
-	b=nrKdduyvApq65roz+7lswLvTjInyuMMXr3tTBEts9nek2cFwuteoYrezTJWSRB5n4K3J
-	 Z906vfRrcjnJYVgqvJR3vHGxtadP0RmawCWI0gCtEZaz+mbGk0edeHJKaMIQwvv1Y9Uof
-	 5ch3JZHZ3+aLr4TqX+FXdUHKQmmkAxXM/z9AkKVOH/IQO9vTP1nyKabI4nv/r2OA2gmP4
-	 1uw902wbth5j/BpAC0OeNi4S8rcYo2Fb7Oc0ZkOs7qsFd4HgpHOvh3b+opNjJAOJleli/
-	 dq8n7PWq0i8Is9hGA4cs0GVxcj7c6iuyviVXDH8RSV0rjE9jacSkuRgb0Gzb/y2rITA==
+	bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
+	b=PCVhF7b/WqRqsRwYDhIq4OiFX52oHsgwnLkbmNmiSsFuV4yqHdi+qMM33IA5bWv7QCnk
+	 uj8Q9WUFInrzBGQanGmOdxWQUy+htIm2D4CrN2Fb8dYdeLL+Ew7mzDvfW2H9lZToLLN/t
+	 PTB94ujjQgrLaZfeHjBTmmiMUrThVbGJr/1qAoLli/TR8E7XAOIwAQNFYGnetCCGvvTUV
+	 l3gePB9sZDWEjEppS+yNC0Afca+RQ/18UTD9Ju6aIcm85P3p4LZ8jEtB6yBX22d9N6PZO
+	 SZAP3g4HELoGw9EJPWNSdHyZkmStBd+c/QPLbeD+5nhNbKx/WPKNmkkfJK35HMXnLQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4QDa4vz;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K/eI6QvC";
+	arc=none smtp.remote-ip=209.85.219.65
+Received: from mail-qv1-f65.google.com (mail-qv1-f65.google.com [209.85.219.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D60606A334;
-	Fri,  4 Dec 2026 19:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D60606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FA2606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 19:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FA2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S4QDa4vz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K/eI6QvC
+Received: by mail-qv1-f65.google.com with SMTP id 6a1803df08f44-921d556c05dso26474786d6.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 11:47:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413616; x=1827949616;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=lL9hw+IR+AsTGtPTwf9R+JgSVV6KkFIrNc6QulH/3ng=;
-  b=S4QDa4vzd7xUtUEYxht5DXffGwbD2XBzZRKEIs9B4kggPYLmckdo0ESR
-   3DIBbVvi9uak+ZDsojHkcUmm6J0h0eCBQdOuZqKTfDf+iFl3whjqpF0qo
-   wFsf3xiIZxlWlkV15DtE5b7TFx/tyBS6Y1Dpk2YMXCKvAJ7HpvOPHcQH/
-   fk4JNJ+/RHqIAYZ3RPGYPYPOp1qjnXLsLX+p6MXRjK0Qumf6a3DFEThN8
-   VBz6QXec3OuDZEPnrnRolG9Is0uC4qhHcphXzZol45/7KsVZb6I67rNVQ
-   KUKhOJTqzWYphog7RGYJTIVt6DQrHKgx+MXbAJ8GYj2NgAYa1bOEjdZ/R
-   g==;
-X-CSE-ConnectionGUID: xGXCpFDLSSCVc/ZP8yh6BQ==
-X-CSE-MsgGUID: mJgROD4hRRytLxnIVtfhNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5267126"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5267126"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:46:54 -0800
-X-CSE-ConnectionGUID: pNfdYdZJRKKrYC+kZ60nKw==
-X-CSE-MsgGUID: uluMx4tCTuWqFmdhU4vF/A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5635514"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by orviesa010.jf.intel.com with ESMTP; 04 Dec 2026 11:46:53 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	netdev@vger.kernel.org
-Cc: Tian Xun Ng <tianxun.ng@bytedance.com>,
-	anthony.l.nguyen@intel.com,
-	oss.patchbox@gmail.com,
-	luckilystar08@gmail.com,
-	emil.s.tantilov@intel.com,
-	richardcochran@gmail.com,
-	milena.olech@intel.com,
-	konstantin.ilichev@intel.com,
-	stable@vger.kernel.org,
-	Samuel Salin <Samuel.salin@intel.com>
-Subject: [PATCH net v2 2/6] idpf: ignore Tx timestamp replies once removal has started
-Date: Fri,  4 Dec 2026 11:46:37 -0800
-Message-ID: <20261204194642.3048406-3-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-1-anthony.l.nguyen@intel.com>
+        d=gmail.com; s=20260707; t=1796413642; x=1797018442; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
+        b=K/eI6QvCyunVPNnfqJpynJah9A9W/QsCuZMXSt2hVpZx0wFv88QVSP42Z80synhM2r
+         /bch55Dmz7ImLTJh4jys6sXaQuyoYRISlEVUj4pcNZHNHrvzSrkTs2bYbwcy3/r6BxQi
+         lQf8wzTfz3aJACyFVyQsNLb1EVdDNqd8loBut15d+ScagWZZ4Lp1erH5IvdafDFK+//A
+         aYEh7NVBns5zQTqb46NwVFdd3zsut8YlrbyLYuyyjtMZiS0z5nto7BYPpReSXdcKu34J
+         6+7K/S+hsGNClkRTSYIwtuYJnFf+oEAOOtQ1t0CMs6cXmWaDe3+pIdwBNu8LVFO6MqZq
+         QzOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413642; x=1797018442;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
+        b=zsQn+w4OP0P1VhicI7ue4Jaokz6JHqRGdMyM55dsayrYP0xXqYr1Rqf74Yb9gEH9il
+         BiCsDsFM5tXKewoYbIngZklaeo240BuxR8yByjlJRMC+0C9ELdr3zJm0x+KBctSvp593
+         h/gfZbSDMRUj+PTHDhtrsS43WVqikoz9eT/ad/XydbYDxiloFCDMxD/9gA8pRPqcHnr3
+         wyBRsqSLlEnG9VjENCExHPNmVEwOnZF2Jb1JKp3//THsBaN2P/VQB6kzoH/QiJ3n1RS/
+         pBmqKPP029f8/YQH5pQXieGTj/G5IpCAlYNXyzx1HDBKzlxjkloWlC48wZ3QFJpgoR1E
+         Enzw==
+X-Forwarded-Encrypted: i=1; AL+hErEjfKwJF4NvN0DQjKMlMV1/BEjAG9emSIHUZ2EoDdS3CTBwXfP1ifrND766g1rUSELQVl7F9cg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gGoto2Tf+j2EHMJKpkAuqy9Zil6ZHqHbgKpHNbujdu+DeAnuW
+	8ebuK+HeQz62qURp2VXNBN+QYB0UfD/jq54FYtuPCOb3rHKGemCQQVpS
+X-Gm-Gg: AZFdTZc1K+pikM5Q21zktWHPjAUqajAXlBodIF2jueot2r1blEYQjO/nBTpny9eABzd
+	n92KgYeGVmRdJYA6NZjvKmmdNfiogqgT7pao5adxeLi0qpIsmnc+cqifPMmmG+noso/a9ktTJKn
+	l8AMMVyrc/yIS6Nrry5g6c1DUr6WjjPTpbnwmuoAbuK1hVuOC7ZQHfWHlC5RkNG3ucGSkXMgKmX
+	r3uHM7rrgPL4PA65kydZeWToqPa0PVMtgPSXyWcp11oFkUNCqXf9VQ/hstIXZbCZTQEFo03NnGk
+	BbkIFuxVEIVvaraRsXwC24lB6/IYts8HZIMF0SwsIpb31BNrDFEwgqbDior7vLs0Eo2Q6lgb+67
+	TsTrf9VeAGaQHXbr0ff9XRptQsTxa3iLa3s1eRHcPamEKWeUSX94BXlKGgCbeUOQbQ9ApX28cd+
+	jHTxM9wer8TTJMCysdo/VlsShwRn1Ht1ywihy5fxIazu4EnhBzINlwy1h4XtKuxTuMpxzlczL/t
+	wq9TxD6vCJ3pCye7LleN8cgQDjXJV4+6s9ZYpOkkdq3AzopN3R6/H2od+08Gck13MsZcnzwAPD+
+	uXkUsTJ6+zt9orTkrj8SOTft5+D4TwBsj/Y=
+X-Received: by 2002:a05:622a:c01:b0:547:9b43:b1b1 with SMTP id d75a77b69052e-55e28256518mr101596481cf.12.1796413642257;
+        Fri, 04 Dec 2026 11:47:22 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e366710d8sm27347851cf.21.2026.12.04.11.47.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 11:47:21 -0800 (PST)
+Message-ID: <53800e01-0902-4dd2-b609-12e797734c55@gmail.com>
+Date: Fri, 4 Dec 2026 14:47:20 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,76 +92,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Chuck Lever <cel@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+ <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com> <axL2iyuw7WxHz3Zp@krikkit>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <axL2iyuw7WxHz3Zp@krikkit>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Tian Xun Ng <tianxun.ng@bytedance.com>
+Hi Sabrina,
 
-On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
-up until the vports have been torn down, so mbx_task keeps processing
-replies while idpf_ptp_release() frees the Tx timestamp trackers. An
-async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
-reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
-vport->tx_tstamp_caps and takes its lock after
-idpf_ptp_release_vport_tstamp() may already have freed it.
+On 12/4/26 12:21, Sabrina Dubroca wrote:
+> This is in (slow) progress, and includes KeyUpdate support, which is
+> quite complex:
+>
+https://lore.kernel.org/all/20260917224355.2288021-1-rjethwani@purestorage.com/
+>
+> Since TLS offload is currently transparent to users, we want it to
+> also be transparent for 1.3.
 
-Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
-running a callback before releasing anything, and make the Tx timestamp
-callback return when the bit is set. Matched replies to synchronous
-transactions are not affected, so the vport teardown still receives
-them; mbx_task is requeued straight away for that.
+Thank you, I had missed this series. It corrects what I wrote to
+Chuck: the device path does not need a new driver op. In v17 the
+rekey goes through the TLS_TX/TLS_RX setsockopt update, and the
+device code installs the key.
 
-The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
-which would otherwise expose shutdown to the same window.
+The in-kernel KeyUpdate will install its keys through the same path
+as that update, instead of calling tls_set_sw_offload() directly.
+Then an offloaded socket gets KeyUpdate without extra code, and
+offload stays transparent.
 
-Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
-Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
-Tested-by: Samuel Salin <Samuel.salin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
----
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     | 12 +++++++++++-
- drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |  3 ++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+> If you have time, you could run some tests using those patches.
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index c89783966bae..348c7875134a 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3262,8 +3262,18 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 
- 	/* Avoid transaction timeouts when called during reset */
- 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
--	if (!remove_in_prog)
-+	if (!remove_in_prog) {
- 		libie_ctlq_xn_shutdown(adapter->xnm);
-+	} else {
-+		/* The transaction manager stays up for the teardown below, so
-+		 * async replies can still arrive. Wait for a mailbox task that
-+		 * may be running an async callback; callbacks that run later
-+		 * see IDPF_REMOVE_IN_PROG and leave the state released below
-+		 * alone.
-+		 */
-+		cancel_delayed_work_sync(&adapter->mbx_task);
-+		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-+	}
- 
- 	idpf_ptp_release(adapter);
- 	idpf_deinit_task(adapter);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-index 14dba40a993f..1422b30d09a3 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-@@ -550,7 +550,8 @@ idpf_ptp_get_tx_tstamp_async_handler(void *ctx, struct kvec *mem, int status)
- 	u16 num_latches;
- 	u32 vport_id;
- 
--	if (status)
-+	/* The Tx timestamp trackers are released on remove and shutdown */
-+	if (status || test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
- 		return;
- 
- 	recv_tx_tstamp_msg = mem->iov_base;
--- 
-2.47.1
+I do not have a NIC with TLS offload at the moment. If I get access
+to one, I will test the series.
 
+Martin
