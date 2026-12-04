@@ -1,106 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417057;
-	b=2EVMap+Ds83/d1dC1LyaOK9rMWHntmuBVWRXmCzjEYDddQGPFjf/oj1WCW2tHTnpEb7S
-	 H9OWDBAs/29+Hi0uXJur8dGCCEfsSDBBGLq7sdGOTJgtLc0mrA9W7m2F9VvoKX76hqJB0
-	 PoosjpKTSrYIetGEzZJ2zveqo5tnACu/ZFoh6EdcYY+mhU3HURlJwAZR3a1PTNn8bonTd
-	 i7JDWCR9fVz4VQPB0F+5wds9UuWZV1iYnME/vaH4SxPe8oOWs62cIrtBR4dhbtfbtUAK7
-	 Kz9YdFiAdAU9oBaylLdwEbQgcV4BVoq41ELx1IaXOhoml4zGDxn7HPdqSRaPjsvAveg==
+	t=1796417074;
+	b=m7sF2E85y0qdk8AfrKMidnlLkpPz4PJSIQYsZDOGbUBDPvo/W5iXJWOfLpuYpZiKhoE4
+	 Uf2ZQiF8IU0UR8ZEULlKrlwbxcuEdrw9OWEoPRwirDVb6DSShP0mxBJ+le8JI2y6vNnQe
+	 u2nvOX3+1KDtv8fXPkfN8cOLW0rb0wX7e5qG3hNnr6BaX1kTR4hDtoY8GHGLg+adld4AO
+	 O8xuQtJWO6BCdwmXEF8ozh69ThhZg5lEB0G6SjXfBIAff6Tyl6+OmF3jvR7im7tbP6NEz
+	 leWb/CyfcaUogUb2+Ll74WAiCj1r4GvPx2W0WLZY7GaN3+GTx5pMxA6rmtUMkSHNguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Qds+Zin9yQWTNvSgukRhknEnNHdBboiJNulsf5tWjZ4=;
-	b=2JbQ/T9SkyPj4VimvD0OR237V8/jMcina0Tq0PbWV1+ey9pqZgbSxWFnPi4Dqh8XPttN
-	 b55VYMyWstHZjAypbeJRLpAdaVq8CSocWwqecLCf0xgIKPbPTCecF4ZUiiEJPc9EHx9x/
-	 ujNVjGd3CPsJE4p5KOaukrPtHkJ/poCpr7y1FenGj5wM6eL8XVE+lrr6ILQ/jQSII4i66
-	 XkqJzbPvjlpJaKrArL4ubgQhdXAXA0ru6OnNE5QBkQJjeC0loJav81H2/iwIrgCLd8ATO
-	 C3XC8GY1ync89pRuYXggRxJIVX/QCnPjwFXnoDzxGLR/WI1+VlSrp2bz63Oa4fOThiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417074;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NBipODLpjFZmmlLzZbx6bcHCsZNZSz8OmVmtCWkAfhc=;
+	b=ku2dYdfFkelEpp2hkMP9qeY7ll93VWR73nhKYYCPsd6T9gYgUK674BnwTVDEMy8h5uwO
+	 NAgJnD3HQk0Xzw6jwG067QqLTYRti2yVDtEfbyhOhzX2QJI72paWDRKzlOFQPahowh09m
+	 jWUm2mJa+CI1hUzkIvuY3yLFGky1c+r1Aw8AXEzZgFsFSfP5NqLotZi+aJwDtR+f3+ozD
+	 LfwNezxSo1uajJFMV0FQtwuJ7QLYX7frw37TVvX6qDMywDsPXoRq55jyTaeaINb+frQ/f
+	 KVbyT52CbIDGN3RqaMvs077cBaGaUWu9We0tIFY+8ndYXc1WBpQ11Hav8E/BraCNIOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iM4hMyoh;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C471606A6B0
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C471606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206A7606A332;
+	Fri,  4 Dec 2026 20:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206A7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iM4hMyoh
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so1389787f8f.3
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:44:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417055; x=1797021855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qds+Zin9yQWTNvSgukRhknEnNHdBboiJNulsf5tWjZ4=;
-        b=iM4hMyohLiRH0t9XDpTKfl0iFBf5/MwJTadNQI7JSM66f1jItMu2n+zyWH/3gcJBX7
-         tsjDdw21HzwtaHcRCVUo1Phog4OEuje6+404vxLi+UuKSRDctTjq9pUzQQjywNmuWCic
-         imntUwPzOBY12m2VynKbqQlF613KmoPQjSwTTCe47ra4DJDcxydagbaE9nsmzbltybJM
-         NgZQEc0VbJCqOABq+nCT8ftAX0sN9NpTbHBUhxe6k0jauj3j6LWrr6ch98Xnwzke5i59
-         /jEJI91Fvh8Vp+6OE5NKy3gTNfRSk87OR/ON43BYSLzZdoyi/OVWowm5BT2+EJ5U/7Tj
-         B+yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417055; x=1797021855;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qds+Zin9yQWTNvSgukRhknEnNHdBboiJNulsf5tWjZ4=;
-        b=giMFkC4R1RFbH4/hR0XbzntpHSQ9o4JtBokHtUapCG8SSPGChlZYDpM09yk0INP10F
-         OLMG+m9zR/yPUrItq3Pdqn8cJepUHaoHhGFBlRqhidetXSdwBi0ZnmYh2JNwZKmvN5et
-         kgNoxuL8E5Bs/uEpCzvrQTom3pKaxoIZN0jcVDSslJNRKICn5eJ7XLwM5Rt1a5ezevDl
-         KNms0VgtfK9blM8kVJgcawmEU+am9h7R/05BgV+6xBnzSDctOSf0214cg/LIeVTjmF+E
-         jaG7Zm5/ErJgoVnAl/KfgNvQPNka6g84TufLYCWRi3fgwhwwOC7n/zh8U7tK4DqU6RWz
-         DBIQ==
-X-Gm-Message-State: AB4q+uHN9f7/IFDHpYDw4rVeKn2Q1coOC7lJigr8b/JDtL1hIHp6uF5F
-	QkQGprf113+x4GxgwKhnNzXWjn7mZ/UOKdWZQKTuyPsMJQBIjkDP1CG2
-X-Gm-Gg: AZFdTZczPUrxiroo2mcjI5VAUIbNr8I/z6HQ+swKhvNKAljNxM1/cdAqHwiom47BIzh
-	oB7pP866s9gVW2H0bKL+RFLORxgcuM9ooEmoRa+vVREZk+5gvdmyYck5IAG1DDfau86D4UO1/B8
-	2wmzQZg+xMRr6BcHkiqER7/9CiadYpDcZUHDNyd7+JTaPHftUOuwX///9t8hJkzB25gDmhfkbKn
-	JmO7o6jHjzOLZDEwfX5ekBwwVOEFa/uY3vr48kY9I7QPvHqMseO2lwRJ4Xyhe2U+jX4OgQ9BJa4
-	eCvQ0ZI99bRqgBBD6tCKVpmHrmTA8RtzYfmuDFA2E3oMuloBApAm+icFq8Bv2sFY0savDZe+P1a
-	lYB8PZF4hVhnwEoqhcJZjtu+mcsCLqZbbge7B6kkD3RsIuiIrIpag4frGWkJW+xp77JhJm/vCoS
-	1YoHoPxNRGGQLMWQNJzKqYkPndIF9YixlwDC16fFKeC5hUb2lQpmF2OP6ND8qBooJ4trBY7JI/T
-	xmcsxuN342JiRsfGznttFgtjAYcO7gBo8KZc9CajW4Z2YR2gMJWyjWJ9MX0IL7He/muTn4bd7Ig
-	tA9zMZrUJ9cge5GbtI+cK3cS7NqrsvnLYcxAaF2+KoK+XUDy0G2MZXD82xTxq6LAIgI=
-X-Received: by 2002:a05:6000:4311:b0:4d0:6f3e:382b with SMTP id ffacd0b85a97d-4d1dd3aed96mr5849326f8f.0.1796417054908;
-        Fri, 04 Dec 2026 12:44:14 -0800 (PST)
-Received: from turbo.teknoraver.net ([195.182.211.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:14 -0800 (PST)
-From: Matteo Croce <technoboy85@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796417074; x=1827953074;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZfqkhERz72J/LnPq/KnLivm5pp9FfBMC1LDyOnBU2Ms=;
+  b=S9SRZNORdP3hcHOShzWluAkFJrskkEz7RUlYXbzH8nsOR7p0j4NnBJSD
+   uyrGtGmIZgySlZgaiMUcNuJb1vCJ1BLxuYaogGnBwIv5W6k0ooFLE7vhY
+   CjR2MUWCNoUGQWnEgBvNXBPS0RrJO3krs/WPAdpP8wi9RO28dQ/65PSfh
+   ctzUcYq02UbQEjiVJCTSR4HfQM4aldmqFDrL8QtvdejNUNN10KvPYUY3d
+   YYvM8KUy5xIHvUes1pr4n9OXTjroGjkSfRYEpf1tqntsc84E12gCQAHD1
+   ukNkJgg8m3zHP6IodjQrnJZKdNiv5m1zeWpx7fY8Ns9kpeocKhwe+8U4u
+   Q==;
+X-CSE-ConnectionGUID: zqw9PwWGQfKaezzLYHHnzg==
+X-CSE-MsgGUID: O1Uxo9hmTA+aD1Go34/skA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="160791"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="160791"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:33 -0800
+X-CSE-ConnectionGUID: KBhiV/sxTviWoWqEGdRCKw==
+X-CSE-MsgGUID: S6HUfg39R/uTxko2sTNJ1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="15921997"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:28 -0800
+Date: Fri, 4 Dec 2026 22:44:26 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>,
-	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 6/6] e1000e: add .ndo_xdp_xmit support
-Date: Fri,  4 Dec 2026 21:44:00 +0100
-Message-ID: <20261204204400.87468-7-technoboy85@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
-References: <20261204204400.87468-1-technoboy85@gmail.com>
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, pmladek@suse.com,
+	john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
+ name
+Message-ID: <axMmKtBfzEW00KSR@ashevche-desk.local>
+References: <cover.1796410817.git.chris@chrisdown.name>
+ <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,252 +89,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Allow the device to be the target of XDP_REDIRECT, by implementing
-.ndo_xdp_xmit, including frames spanning multiple buffers.
+On Fri, Dec 04, 2026 at 12:01:51PM -0800, Chris Down wrote:
+> Since commit 0d97bae9abbe ("netconsole: register one console per
+> target") the console of a target is called netcons_<target name>. Only
+> 15 characters of that fit in the name of a console and a target made
+> through configfs always has index 0, so targets whose names start with
+> the same seven characters get consoles with the same name and index.
+> For example, with targets called target_alpha and target_beta:
+> 
+>     # grep netcons /proc/consoles
+>     netcons_target_0     -W- (E  N   )
+>     netcons_target_0     -W- (E  N   )
+> 
+> The targets which netcons_torture.sh creates all register as
+> netcons_netcons0 in the same way. A target called cmdline5 which was
+> not set up by netconsole= is cut to netcons_cmdline0 as well, and that
+> is already the console of the first target from the command line.
+> 
+> That commit said that names could collide, and on its own all this
+> means is that /proc/consoles can't tell these consoles apart. It
+> becomes a real problem once something is keyed by the name. The
+> per-console loglevel series [0] adds /sys/class/console/<name><index>
+> for each console, which is also where the replay trigger for
+> netconsole is expected to go [1]. With that series applied on top,
+> enabling target_beta above prints a stack trace with
+> 
+>     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
+> 
+> and the target is left without a directory in /sys/class/console, so
+> there is no way to set its loglevel.
+> 
+> To fix this, let's give a new target the lowest index which no other
+> target with the same console name has. The targets above become
+> netcons_target_0 and netcons_target_1. A console name shorter than 15
+> characters, like netcons_foo, can only belong to one target, so target
+> foo keeps index 0 and is still netcons_foo0.
+> 
+> The index is chosen when the target is created, and not when its
+> console is registered, so that the console keeps its name while the
+> target is disabled and enabled again. Choosing it means looking at
+> every other target. A target is on target_list or
+> target_cleanup_list, except while process_resume_target() has taken it
+> off both, which it does with dynamic_netconsole_mutex held.
+> make_netconsole_target() thus takes that mutex and
+> target_cleanup_list_lock as well as target_list_lock.
+> 
+> Numbering all the consoles from one counter would be simpler, but then
+> target foo is no longer always netcons_foo0, and target a with index
+> 10 would show up under the same name as target a1 with index 0.
+> 
+> I ran into this while testing the per-console loglevel series on top
+> of net-next, with the two targets above. With this patch they get
+> different names in /proc/consoles and, with that series applied, a
+> directory each in /sys/class/console. The netconsole selftests still
+> pass.
 
-The redirected frames are placed on the Tx ring with the Tx queue lock
-held, as it is shared with the regular transmit path, and are returned
-on Tx completion. As the Tx ring is always available when the interface
-is up, the feature doesn't depend on an XDP program being attached.
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
 
-To make sure the Tx ring is not cleaned while frames are being placed on
-it, e1000e_down() now takes the Tx queue lock when stopping the queue,
-after flagging the device as down.
+Convert them to Link tags in a form of Link: $URL [0] and so on...
+With that, drop the blank line.
 
-Signed-off-by: Matteo Croce <technoboy85@gmail.com>
----
- drivers/net/ethernet/intel/e1000e/e1000.h  |   9 +-
- drivers/net/ethernet/intel/e1000e/netdev.c | 158 +++++++++++++++++++--
- 2 files changed, 156 insertions(+), 11 deletions(-)
+> Fixes: 0d97bae9abbe ("netconsole: register one console per target")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
 
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index b11b0bb38d5e..fd33ed337248 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -129,6 +129,7 @@ enum e1000_boards {
- enum e1000_tx_buf_type {
- 	E1000_TX_BUF_SKB = 0,
- 	E1000_TX_BUF_XDP_TX,
-+	E1000_TX_BUF_XDP_XMIT,
- };
- 
- /* wrappers around a pointer to a socket buffer,
-@@ -137,8 +138,12 @@ enum e1000_tx_buf_type {
- struct e1000_buffer {
- 	dma_addr_t dma;
- 	struct sk_buff *skb;
--	/* XDP_TX buffer, returned to its page_pool on completion */
--	netmem_ref netmem;
-+	union {
-+		/* XDP_TX buffer, returned to its page_pool on completion */
-+		netmem_ref netmem;
-+		/* frame from .ndo_xdp_xmit(), set on its first buffer */
-+		struct xdp_frame *xdpf;
-+	};
- 	unsigned long time_stamp;
- 	u16 length;
- 	u16 next_to_watch;
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 9926cd84ce21..607da8121d42 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -987,13 +987,21 @@ static void e1000_put_txbuf(struct e1000_ring *tx_ring,
- 			dev_consume_skb_any(buffer_info->skb);
- 		buffer_info->skb = NULL;
- 	}
--	if (buffer_info->type == E1000_TX_BUF_XDP_TX) {
--		netmem_ref netmem = buffer_info->netmem;
--
--		page_pool_put_full_netmem(netmem_get_pp(netmem), netmem, false);
-+	switch (buffer_info->type) {
-+	case E1000_TX_BUF_XDP_TX:
-+		page_pool_put_full_netmem(netmem_get_pp(buffer_info->netmem),
-+					  buffer_info->netmem, false);
- 		buffer_info->netmem = 0;
--		buffer_info->type = E1000_TX_BUF_SKB;
-+		break;
-+	case E1000_TX_BUF_XDP_XMIT:
-+		if (buffer_info->xdpf)
-+			xdp_return_frame(buffer_info->xdpf);
-+		buffer_info->xdpf = NULL;
-+		break;
-+	default:
-+		break;
- 	}
-+	buffer_info->type = E1000_TX_BUF_SKB;
- 	buffer_info->time_stamp = 0;
- }
- 
-@@ -3790,7 +3798,8 @@ void e1000e_down(struct e1000_adapter *adapter, bool reset)
- 		ew32(RCTL, rctl & ~E1000_RCTL_EN);
- 	/* flush and sleep below */
- 
--	netif_stop_queue(netdev);
-+	/* also waits for .ndo_xdp_xmit() to release the Tx ring */
-+	netif_tx_disable(netdev);
- 
- 	/* disable transmits in the hardware */
- 	tctl = er32(TCTL);
-@@ -6875,6 +6884,138 @@ static int e1000_xdp(struct net_device *netdev, struct netdev_bpf *xdp)
- 	}
- }
- 
-+/**
-+ * e1000_xdp_xmit_frame - place a redirected XDP frame on the Tx ring
-+ * @tx_ring: Tx descriptor ring
-+ * @xdpf: frame to transmit
-+ *
-+ * Must be called with the Tx queue lock held, as the ring is shared with
-+ * the regular transmit path.
-+ *
-+ * Return: true on success, false if the frame was not placed on the ring.
-+ **/
-+static bool e1000_xdp_xmit_frame(struct e1000_ring *tx_ring,
-+				 struct xdp_frame *xdpf)
-+{
-+	struct device *dev = &tx_ring->adapter->pdev->dev;
-+	const struct skb_shared_info *sinfo = NULL;
-+	u32 i, first, last, nr_frags = 0;
-+	struct e1000_buffer *buffer_info;
-+
-+	if (unlikely(xdp_frame_has_frags(xdpf))) {
-+		sinfo = xdp_get_shared_info_from_frame(xdpf);
-+		nr_frags = sinfo->nr_frags;
-+	}
-+
-+	if (unlikely(e1000_desc_unused(tx_ring) < nr_frags + 1))
-+		return false;
-+
-+	first = tx_ring->next_to_use;
-+	i = first;
-+
-+	for (u32 f = 0; f <= nr_frags; f++) {
-+		dma_addr_t dma;
-+		u32 len;
-+
-+		if (!f) {
-+			len = xdpf->len;
-+			dma = dma_map_single(dev, xdpf->data, len,
-+					     DMA_TO_DEVICE);
-+		} else {
-+			const skb_frag_t *frag = &sinfo->frags[f - 1];
-+
-+			len = skb_frag_size(frag);
-+			dma = skb_frag_dma_map(dev, frag);
-+		}
-+
-+		if (dma_mapping_error(dev, dma))
-+			goto unmap;
-+
-+		buffer_info = &tx_ring->buffer_info[i];
-+		buffer_info->type = E1000_TX_BUF_XDP_XMIT;
-+		buffer_info->xdpf = f ? NULL : xdpf;
-+		buffer_info->dma = dma;
-+		buffer_info->length = len;
-+		buffer_info->mapped_as_page = !!f;
-+		buffer_info->time_stamp = jiffies;
-+		buffer_info->next_to_watch = i;
-+		buffer_info->segs = 0;
-+		buffer_info->bytecount = 0;
-+
-+		e1000_xdp_tx_desc(tx_ring, i, dma, len, f == nr_frags);
-+
-+		last = i;
-+		if (unlikely(++i == tx_ring->count))
-+			i = 0;
-+	}
-+
-+	/* the frame is completed when its last descriptor is done */
-+	tx_ring->buffer_info[first].next_to_watch = last;
-+	tx_ring->buffer_info[last].segs = 1;
-+	tx_ring->buffer_info[last].bytecount = xdp_get_frame_len(xdpf);
-+
-+	tx_ring->next_to_use = i;
-+
-+	return true;
-+
-+unmap:
-+	/* the frame is freed by the caller */
-+	tx_ring->buffer_info[first].xdpf = NULL;
-+
-+	while (i != first) {
-+		if (i-- == 0)
-+			i = tx_ring->count - 1;
-+
-+		e1000_put_txbuf(tx_ring, &tx_ring->buffer_info[i], false);
-+	}
-+
-+	return false;
-+}
-+
-+/**
-+ * e1000_xdp_xmit - transmit XDP frames redirected from other devices
-+ * @netdev: network interface device structure
-+ * @n: number of frames to transmit
-+ * @frames: frames to transmit
-+ * @flags: XDP_XMIT_* flags
-+ *
-+ * Return: the number of frames placed on the Tx ring, negative on failure.
-+ **/
-+static int e1000_xdp_xmit(struct net_device *netdev, int n,
-+			  struct xdp_frame **frames, u32 flags)
-+{
-+	struct e1000_adapter *adapter = netdev_priv(netdev);
-+	struct e1000_ring *tx_ring = adapter->tx_ring;
-+	struct netdev_queue *nq;
-+	int nxmit = 0;
-+
-+	if (unlikely(flags & ~XDP_XMIT_FLAGS_MASK))
-+		return -EINVAL;
-+
-+	nq = netdev_get_tx_queue(netdev, 0);
-+	__netif_tx_lock(nq, smp_processor_id());
-+
-+	/* e1000e_down() takes the lock after setting the flag, so the Tx ring
-+	 * can't be cleaned while the frames are being placed on it
-+	 */
-+	if (unlikely(test_bit(__E1000_DOWN, &adapter->state))) {
-+		__netif_tx_unlock(nq);
-+		return -ENETDOWN;
-+	}
-+
-+	txq_trans_cond_update(nq);
-+
-+	while (nxmit < n && e1000_xdp_xmit_frame(tx_ring, frames[nxmit]))
-+		nxmit++;
-+
-+	if (flags & XDP_XMIT_FLUSH)
-+		e1000_xdp_ring_update_tail(tx_ring);
-+
-+	__netif_tx_unlock(nq);
-+
-+	return nxmit;
-+}
-+
- static const struct net_device_ops e1000e_netdev_ops = {
- 	.ndo_open		= e1000e_open,
- 	.ndo_stop		= e1000e_close,
-@@ -6894,6 +7035,7 @@ static const struct net_device_ops e1000e_netdev_ops = {
- #endif
- 	.ndo_set_features	= e1000_set_features,
- 	.ndo_bpf		= e1000_xdp,
-+	.ndo_xdp_xmit		= e1000_xdp_xmit,
- 	.ndo_fix_features	= e1000_fix_features,
- 	.ndo_features_check	= passthru_features_check,
- 	.ndo_hwtstamp_get	= e1000e_hwtstamp_get,
-@@ -7109,9 +7251,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	netdev->features |= NETIF_F_HIGHDMA;
- 	netdev->vlan_features |= NETIF_F_HIGHDMA;
- 
--	xdp_set_features_flag(netdev, NETDEV_XDP_ACT_BASIC |
--			      NETDEV_XDP_ACT_REDIRECT |
--			      NETDEV_XDP_ACT_RX_SG);
-+	libeth_xdp_set_features(netdev);
- 
- 	/* MTU range: 68 - max_hw_frame_size */
- 	netdev->min_mtu = ETH_MIN_MTU;
+...
+
+> +/* Return the lowest index that no target uses together with the console name
+> + * @name. A target is on target_list or on target_cleanup_list, unless
+> + * process_resume_target() is resuming it under dynamic_netconsole_mutex, so
+> + * the caller holds that mutex and the locks of both lists.
+> + */
+
+You should decide consistently which style (network or usual) of multi-line
+comment should this driver use.
+
+...
+
+> +	lockdep_assert_held(&dynamic_netconsole_mutex);
+> +	lockdep_assert_held(&target_cleanup_list_lock);
+> +	lockdep_assert_held(&target_list_lock);
+
+Would __must_hold() also help compiler to catch some problematic cases at
+compile-time?
+
+...
+
+>  /*
+>   * Group operations and type for netconsole_subsys.
+>   */
+
+You see, this is different style.
+
+...
+
+> +	/* netcons_<name> is cut to fit, so targets can share it. printk shows
+> +	 * the index after the name, which is 0 unless the name is taken.
+> +	 */
+
+Same here.
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
