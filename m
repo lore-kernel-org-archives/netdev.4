@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425839;
-	b=bQ+y3js+RXB3OClRfpi88VWq73htvg+FRCAft3UDkyynXqukQDQS3fPPbyvPx3IzJ8K4
-	 L9R8oTIbtGNiD1GzffDMWpB/TEsWJDVtAymIafAE25EBaGA45vYrzRuUgHtIwtvaVCkHk
-	 0CF1ft6fjKJ7F4u9rH1eJkX4Tr5r8wE7Aed42bCI16KdP0OVbAONuiOHQuBp1jfvJwYLj
-	 1O8w3PywtaO0RdxYh+T9oHGvdcMVq5x9LyHw/cI04Dml6K5LW6UiZRfm20jM4LvfaXhyK
-	 fDJ8EZQUWrS3wYtSqZa1AZgO1L+yZ9qePJRRCdaNhPX0PIL9AzzREGHRcnQCTyhjGbA==
+	t=1796426069;
+	b=aWAUNbvcitB/6e0wHlb2pYBY0rHSE9jIh7+HigSrXMoLSV716fn1gaYQs21srFgLWIBU
+	 j9S40FjFKEjhNHxb16d+PGBo4V97m/TjbTAdXv/veL6dHOvMLxmsHKSnfLsjY89eGkf/g
+	 TeHsGGVaVpYUEqC0StPE2VvwQYHjTJTJxbUxuT/dtKKCxVlW5iPTVRMUZ/eGi3bn0m0Mk
+	 rs129z4dxnnuEdsIPTpU4KKhdK9OPn/CnWeTeazYu1fugfKN64J90ps+98eWm8BxmJcwM
+	 0icvCpzWksmdEpQdemM34cEE7ZLP2KWazFowtDsnhlfe/HKY+Wgn5VDMzGrXW7+HISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
-	b=4NN9wXCIp1ugZCYDF1NKYWHA8tpTs+GQtSf9TeCDPbSUZ565g5YwCBESWKtq9SZIoq1m
-	 MDac+WrgNC2mCP2MMY29V8wWGgqVPSQa/zvoCA87G7GY+nJ/6HApDm+mvWs0VkZy8QirT
-	 8zBMaZxgia7rQ88OrA04uIDD7rdXEBDOBejfP+8qOF92etNdWvRYoWI0zOfkQCLe++L2o
-	 8DtQMjpa/ft6MBJBjLHsquQ3ReRJ3Ilo7n5RxnHnOz5paAIEtZIeE9lSvCNNEb1NUfs3q
-	 CLPBtieL1GhbU9x+9ykoNZOmGZNZcrF60R39eEzavKQfxBtj56C4YvNC1/4PLSytLoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426069;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=M/MqrooIsFSGtDiRMZzA7SeKv2eAUGquWHIgW3hfPWU=;
+	b=h0QaaroA+TTL5OzKIsBhtaQmZGw1DNmIy/HNhfKCw3LDdO+zDoSonjiUSh4O36zC1/k5
+	 d3udqx4iV6CQTZ/hl2jNLbj9xvu0m6hD1h9Q55/Bp5G0zRmIy7ey482yQ2WT9ObUeGbc4
+	 lUoQVBzCXThWIFvRPvBlNpX9crDx6Rin689mSInYegBhSS6vzw7Wl1woh0AyvNuKsk7zb
+	 EdPyAfRBwTR+svSs/r5ADUHGF08ExTtqKe8OA8jg/Y3dq8kPFgmQP5kZJS4D6+yJW5VKp
+	 RZKm1HdqEDASwcHnckFWwO+mqqmmJBhYXhYSLCbxApcDCjVtIKwVi1m42EKAnhO2dwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aGiKzKTd;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HPxgaB27;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB4B606A33C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 23:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBB4B606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8B0606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 23:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8B0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aGiKzKTd
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5fe5174so2344137c88.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 15:10:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425838; x=1797030638; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
-        b=aGiKzKTdTlnc7HRkMCDnBzaF0lLoWZ37xV6KStZZoTF8wKFIDblIEO1H9iQ8JAzLpR
-         0Q3H1h2+WAwhRxx3LluNsP77BZTsGz4fxB34zbgp0CGEL2lGlayb0iK6XsMdumAbcUsq
-         3ia9bmfRM02TgDWBV0u3fhIXWvfsKqHWmGVQDb++XfaQXT4FOcJrjN7z8M8cxgWKeZ9j
-         Q68yCxPbkECHY/w9INGDKvdNlS742MmSktIxSSWqNlotUj9HtqYWlkyxxtnmda7Nda+a
-         ww1S8HsvjWiGRNRnP6rrALrGXZSvAl39KA9clKY339bb7JZQngs6MASRKRwTjovdrR2K
-         9otg==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HPxgaB27
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3874cf36e63so2013219eec.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 15:14:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425838; x=1797030638;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+4ZUHr/ODbcGpgVCJ2dkRO9bcWefxP6ynR0Sp7R3UsE=;
-        b=n3UZX2dXKdj/zJStRSUtKMnpmDfQ8PtPPKFSGA2G+2Go1+It9IgDK1QEESwxbp83CX
-         4PcCLjeNk9rdPmB0UoAg/FpNomVMu0VwfOHcTnHQCGQXA79023DrR+O4NTpNmub6cT6X
-         5eI7i/JfTpmce1NKdEnLIOrHjQ3pmh/JWiJgMwvMSLpR6HjOj5+x4lWlu+Ui776WZkO1
-         tQ5kzhMyMNQlqwAnqOcwjL00NFUyQ8hfzIqDW+K1L6ao2vBtFeVaSnbJn4Vphmz4sE56
-         PSASTHoMIMXNKNfDuai02k5CL/sGSy5jyL8IFO68En5zZInwBQBwWTp3UJmr8PGPfQ+T
-         TmAQ==
-X-Gm-Message-State: APuU4Z8WIYQoU6BxLtUjqLPfFUolA7Bnw9xSd6wDnaoxoIclrcL6B7Kk
-	Ce4OIJZsN1cfoStQYRLBMzArjx1QUSCqvOG9nRgDN1g6PN1oLaCxVy86gBnNntW8Qu7UWFwys35
-	wXYcg5dEHyWFZdbXgh7mb8/oy1oSo5UXwp/guBqrAPnF1vQv9iYVq6bn5TM2bcooviaNuG39lhs
-	b4+EH4bjgomSrAQZjG0XRtxmGPJy/oWu1XPyBIwB8EytLlqGNLX2JKqMKuRnFYEAs=
-X-Received: from dlea12-n1.prod.google.com ([2002:a05:701b:420c:10b0:1a2:fac5:d706])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:ccd5:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1b5d724773bmr2613144c88.29.1796425837778;
- Fri, 04 Dec 2026 15:10:37 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:10:30 +0000
-In-Reply-To: <20261204231030.3815575-1-almasrymina@google.com>
+        d=1e100.net; s=20260707; t=1796426067; x=1797030867;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=M/MqrooIsFSGtDiRMZzA7SeKv2eAUGquWHIgW3hfPWU=;
+        b=kS9L6Z+XGKaGdF+4xA7dlTUGD8Tcq8FY1VlJy/PyuZWgi0MUP1LH4FL3ZAJHJCc1FP
+         MkkzNKayK5PXjx0Cpf14i20JrtFKcXaxGhbA1qOpK5I/Q4Lwiqf7SztDWbqFIBEs7/OH
+         6jgIltkOi6nrncyjs5Q3oHIpAC6K7oNK4vkOE8YXQNj9tmWlA7Ew4i+T5s0e0AFFTK4s
+         WlLvZTNfxYw0K8z0H/fBRSChor0TIyXnXr2BGOO0icsryCwtydafPSkaNlCOzSXGfAvt
+         2eGkykLk+rzbovoZpCP+I37gNdkprz82HKDGMs6OinDnXcGgZlp/KT+L0nPW2QXdXdgU
+         H3bQ==
+X-Gm-Message-State: AB4q+uEtlfK58spCj9SNA2zF07gaC1iZDEHO0g6AIR00bvEjyG3WMEiZ
+	bOmXUkVrgNlARJ6Yrkc2bsqYHh2N71vZbR8n68/bjYXBjbaj7kHD4eGuZAZVLhFtWUShy3wN92w
+	TE45yvFE6iFFKdgDgWYhu2bSJ3glL9SO+eeydWD3qlI3DiX8D6ujBgWCVNR+xOvBE/kazd00obC
+	xG8foT+CCoLBcLCyKKCdiOe1DSx2AQlVmBmOflIlbquO81p/lb32JLtV/i+DgfNGQFenstMs+d/
+	sSOvrF60Z1A3hWX
+X-Gm-Gg: AZFdTZf9HcfFfhFR+r7Bn+b8SaVPN2ks0zaZdeR9nihMex7s+q6acOj7jJA03L6Ixbf
+	yFEf0b+ILt9Brn9PBG3nlX1ITP99qXPPiTidx437Lp64UWL8IJtwZIHKb5//5yO4QfcstfqIrom
+	hhDhyx/NtyxUlimI78smMyD8xmfxMm7lTyLcCkYrqUgFn7m//FjcAmGJNkaW5zm0d3/vBqAy1lO
+	A4Z52TRiJkQxWgmBtZEZF+pCokN4IlX+BGbiLL2+UZiUDr8AKhPoiySGRdXoVBqVZzOop1HLHPA
+	ephNXgOGUjISGOjs0/NUdCEReo/3WmZjqaX0nnxV18rF4YcnburaVJcoaLmrqUe1QfNkIoBOuYT
+	BHDsRNc6tATreRVwWRfmOLYtFKqSU+Chf1po4Bnrg4h01zKml12VQ0pyGL6Qi+mNrYthQfZtmBK
+	owGkD7svmqTEG7uZiTTalsdpHkcCYP5YIYSS09VXij
+X-Received: by 2002:a05:7300:828c:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3875216e324mr2914070eec.28.1796426067142;
+        Fri, 04 Dec 2026 15:14:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38752203400sm478508eec.23.2026.12.04.15.14.26
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 15:14:27 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdec55db650so801939a12.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 15:14:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796426065; x=1797030865; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M/MqrooIsFSGtDiRMZzA7SeKv2eAUGquWHIgW3hfPWU=;
+        b=HPxgaB27KsoG1WtpREorRUrVqEOlllCxGcDMbZKUBxH63rlGHwJtOnT5SNHgUrPeNY
+         PEyvfRbDRq1CXJnGAvGc7Re+t+XI2kBxMUqzc1H64ucQeGSzHJvhmEZ6Osl8zjj4DnRG
+         3v+5MjJncOs/0SKOMhKs/w9b/rbOAU8/ChwzQ=
+X-Received: by 2002:a05:6a20:6a0f:b0:3f5:ef59:3aaa with SMTP id adf61e73a8af0-4156163a53fmr3831963637.16.1796426065261;
+        Fri, 04 Dec 2026 15:14:25 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a0f:b0:3f5:ef59:3aaa with SMTP id adf61e73a8af0-4156163a53fmr3831940637.16.1796426064724;
+        Fri, 04 Dec 2026 15:14:24 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123564cc0sm2066467a12.10.2026.12.04.15.14.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 15:14:23 -0800 (PST)
+Message-ID: <5258365b-144e-4e45-8b2f-430477375384@broadcom.com>
+Date: Fri, 4 Dec 2026 15:14:20 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,317 +102,236 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204231030.3815575-1-almasrymina@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204231030.3815575-7-almasrymina@google.com>
-Subject: [PATCH net-next v5 6/6] selftests: net: add leased devmem RX and TX
- netdev unregister tests
-From: Mina Almasry <almasrymina@google.com>
-To: netdev@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
-	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
-	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/3] net: phy: broadcom: Implement cable test
+ initialization
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, nb@tipi-net.de, f.fainelli@gmail.com,
+ bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+References: <20261203004802.85707-2-florian.fainelli@broadcom.com>
+ <179634776647.3146.2322254136336511605@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <179634776647.3146.2322254136336511605@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Extend nl_netdev.py to cover netdev unregistration and validation for
-devmem RX and TX bindings on a virtual netkit device leasing an RX queue
-from netdevsim:
+On 12/3/26 17:29, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] _bcm_phy_cable_test_start() in drivers/net/phy/bcm-phy-lib.c
+>    (lines 827-829) now calls __bcm_phy_cable_test_init() every time, for…
+> - [Medium] The commit message only describes adding an ECD initialization
+>    sequence.
+> - [Low] In _bcm_phy_load_values() (drivers/net/phy/bcm-phy-
+>    lib.c:665-709), the 0xEF write is commented "Specify the number of E*…
+> 
+> --
+> 
+> net: phy: broadcom: Implement cable test initialization
+> 
+> This patch adds an ECD initialization sequence to bcm-phy-lib. Before
+> every cable test starts, the sequence loads a fixed set of vendor values
+> into the expansion registers. It also moves per-pair result reporting into
+> bcm_phy_cable_test_report_pair() and adds a new
+> BCM54XX_ECD_LENGTH_RESULTS_FAILED sentinel.
+> 
+>> diff --git a/drivers/net/phy/bcm-phy-lib.c b/drivers/net/phy/bcm-phy-lib.c
+>> index b64beade8dd93..9571928db0291 100644
+>> --- a/drivers/net/phy/bcm-phy-lib.c
+>> +++ b/drivers/net/phy/bcm-phy-lib.c
+>> @@ -657,6 +657,154 @@ static int __bcm_phy_enable_legacy_access(struct phy_device *phydev)
+>>   				   BCM54XX_ACCESS_MODE_LEGACY_EN);
+>>   }
+>>   
+>> +struct __bcm_phy_regs {
+>> +	u16 reg;
+>> +	u16 val;
+>> +};
+>> +
+>> +/* Load values from an array of registers and then restores those registers back to 0 */
+>> +static int _bcm_phy_load_values(struct phy_device *phydev,
+>> +				const struct __bcm_phy_regs *regs,
+>> +				size_t num_regs,
+>> +				u16 page_num)
+>> +{
+>> +	unsigned int i;
+>> +	int ret;
+>> +
+>> +	/* Load the registers into the expansion E* registers */
+>> +	for (i = 0; i < num_regs; i++) {
+>> +		ret = __bcm_phy_write_exp(phydev, MII_BCM54XX_EXP_SEL_ER +
+>> +					  regs[i].reg, regs[i].val);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +	}
+>> +
+>> +	/* Specify the number of E* registers to write and the page number */
+>> +	ret = __bcm_phy_write_exp(phydev, MII_BCM54XX_EXP_SEL_ER + 0xef,
+>> +				  page_num << 14 | GENMASK(num_regs - 1, 0));
+> 
+> [Severity: Low]
+> This isn't a bug, but the comment says this writes the number of E*
+> registers. The value written is actually a bitmask built only from
+> num_regs:
+> 
+>      page_num << 14 | GENMASK(num_regs - 1, 0)
+> 
+> The regs[i].reg offsets are not used here. That means this is only correct
+> when regs[] covers 0xe0, 0xe1, ... in order with no gaps.
+> 
+> Both current callers meet that requirement: page 1 is 0xe0-0xe7 and page 2
+> is 0xe0-0xe2. The page0_init_regs table in __bcm_phy_cable_test_init()
+> does not (0xe0-0xe4, 0xe8-0xea). If that table were passed to this helper,
+> it would enable E5-E7 instead of E8-EA.
+> 
+> Could this comment, and the one above _bcm_phy_load_values(), call the
+> value an enable mask and state the contiguity requirement?
+> 
+> [ ... ]
+> 
+>> @@ -676,6 +824,10 @@ static int _bcm_phy_cable_test_start(struct phy_device *phydev, bool is_rdb)
+>>   			goto out;
+>>   	}
+>>   
+>> +	ret = __bcm_phy_cable_test_init(phydev);
+>> +	if (ret < 0)
+>> +		goto out;
+> 
+> [Severity: Medium]
+> This now runs the vendor init sequence every time, for every PHY that uses
+> the shared ECD helpers. There is no PHY ID, revision or flag check.
+> 
+> At this point in the series, the only in-tree user is the BCM54140
+> (bcm54140_drivers in bcm54140.c, via bcm_phy_cable_test_start_rdb()). Its
+> cable test already worked without this sequence:
+> 
+> ethtool --cable-test
+>    phy_start_cable_test()
+>      bcm_phy_cable_test_start_rdb()
+>        _bcm_phy_cable_test_start(phydev, true)
+>          __bcm_phy_cable_test_init()
+> 
+> The commit message only says "a number of PHYs" and does not name them.
+> 
+> Were the register tables in __bcm_phy_cable_test_init(), and the new
+> 0x47ae failed value, validated on the BCM54140? The later patch that wires
+> up the BCM54210E says it was tested on that PHY (RPi 4B). Nothing seems to
+> cover the BCM54140, and no later patch in the series gates this init.
+> 
+> Should this be limited to the PHYs it is known to apply to? If not, could
+> the commit message say which PHYs it was verified on?
+> 
+> [ ... ]
+> 
+>> @@ -722,21 +874,26 @@ static bool bcm_phy_distance_valid(int result)
+>>   	return false;
+>>   }
+>>   
+>> -static int bcm_phy_report_length(struct phy_device *phydev, int pair)
+>> +static void bcm_phy_cable_test_report_pair(struct phy_device *phydev, u8 pair,
+>> +					   int fault)
+>>   {
+>> -	int val;
+>> +	int code = bcm_phy_cable_test_report_trans(fault);
+>> +	int len = -ENODATA;
+>>   
+>> -	val = __bcm_phy_read_exp(phydev,
+>> -				 BCM54XX_EXP_ECD_PAIR_A_LENGTH_RESULTS + pair);
+>> -	if (val < 0)
+>> -		return val;
+>> +	if (bcm_phy_distance_valid(fault))
+>> +		len = __bcm_phy_read_exp(phydev,
+>> +					 BCM54XX_EXP_ECD_PAIR_A_LENGTH_RESULTS +
+>> +					 pair);
+>>   
+>> -	if (val == BCM54XX_ECD_LENGTH_RESULTS_INVALID)
+>> -		return 0;
+>> +	/* The fault type is not valid either when the engine failed */
+>> +	if (len == BCM54XX_ECD_LENGTH_RESULTS_FAILED)
+>> +		code = ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
+>>   
+>> -	ethnl_cable_test_fault_length(phydev, pair, val);
+>> +	ethnl_cable_test_result(phydev, pair, code);
+>>   
+>> -	return 0;
+>> +	if (len >= 0 && len != BCM54XX_ECD_LENGTH_RESULTS_INVALID &&
+>> +	    len != BCM54XX_ECD_LENGTH_RESULTS_FAILED)
+>> +		ethnl_cable_test_fault_length(phydev, pair, len);
+>>   }
+> 
+> [Severity: Medium]
+> The commit message only describes the new ECD initialization sequence.
+> This hunk also changes what gets reported to user space.
+> 
+> When a pair's length register reads 0x47ae, the fault code from the
+> hardware (OPEN, SAME_SHORT or CROSS_SHORT) is now replaced with
+> ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC, and no length is reported.
+> 
+> Before this patch, the translated fault code was always reported. The
+> length was skipped only for 0xffff, so 0x47ae reached user space as a
+> fault length of 18350 cm.
+> 
+> This changes ethtool --cable-test output on hardware that is already
+> supported, such as the BCM54140.
+> 
+> Could the commit message describe this change and say where the 0x47ae
+> value comes from? Would it make sense to split it into its own patch,
+> possibly with a Fixes: tag?
 
-1. devmem_lease_bind_rx_unregister_check: verifies direct bind-rx on a
-   leased-out physical queue and mixed unleased/leased bitmaps on netkit
-   are rejected with EOPNOTSUPP, and verifies clean immediate dmabuf
-   detach both when netkit is deleted first (while netdevsim stays up)
-   and when netdevsim is unregistered directly (cascading unregistration
-   to netkit).
-2. devmem_lease_bind_rx_netns_check: binds a leased RX dmabuf, moves
-   netkit into a child netns, and verifies clean dmabuf detach and
-   physical queue cleanup when the netns exits while the netlink socket
-   remains open.
-3. devmem_lease_bind_tx_unregister_check: binds a TX dmabuf to a netkit
-   device backed by a leased netdevsim queue and verifies the physical
-   TX mapping remains attached when netkit is deleted first and detaches
-   immediately when netdevsim is unregistered.
+I split the 0x47ae handling into a preliminary patch which was 
+originally Nicolai as a fixup sent separately. It documents the 
+saturated ECD failure value and reports the affected pair as unspecified 
+without a distance. The initialization patch now limits the vendor 
+sequence to BCM54210E, which was tested on a Raspberry Pi 4B. BCM54140 
+keeps its existing initialization path. I also clarified the enable mask 
+and its requirement for consecutive registers starting at 0xe0.
 
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
-v4 -> v5:
-- Add negative checks for direct bind-rx on leased-out physical queues
-  and mixed unleased/leased bitmaps on netkit.
-- Add devmem_lease_bind_rx_netns_check for netkit netns exit teardown.
-- Update devmem_lease_bind_tx_unregister_check to verify the physical TX
-  mapping remains attached when netkit is deleted first.
-
----
- tools/testing/selftests/net/nl_netdev.py | 223 ++++++++++++++++++++++-
- 1 file changed, 219 insertions(+), 4 deletions(-)
-
-diff --git a/tools/testing/selftests/net/nl_netdev.py b/tools/testing/selftests/net/nl_netdev.py
-index dd0321c0b463a..bfc1e165df633 100755
---- a/tools/testing/selftests/net/nl_netdev.py
-+++ b/tools/testing/selftests/net/nl_netdev.py
-@@ -12,8 +12,10 @@ import os
- import struct
- from os import system
- from lib.py import ksft_run, ksft_exit, KsftFailEx, KsftSkipEx
--from lib.py import ksft_eq, ksft_ge, ksft_ne, ksft_raises, ksft_busy_wait
--from lib.py import EthtoolFamily, NetdevFamily, NetdevSimDev, NlError, defer, ip
-+from lib.py import ksft_eq, ksft_ge, ksft_in, ksft_ne, ksft_not_in
-+from lib.py import ksft_raises, ksft_busy_wait
-+from lib.py import EthtoolFamily, NetdevFamily, NetdevSimDev, Netlink
-+from lib.py import NetNS, NlError, RtnlFamily, cmd, defer, ip
- 
- 
- def empty_check(nf) -> None:
-@@ -423,12 +425,22 @@ def _dmabuf_attach_count(dmabuf_fd) -> int:
-     raise KsftFailEx(f"dma-buf {ino} not found in {path}")
- 
- 
--def _devmem_bind(bind, attrs) -> None:
-+def _devmem_bind(bind, attrs, phys_attrs=None) -> None:
-     """Run a devmem bind op, skip the test if the device can't do devmem."""
-     try:
-         bind(attrs)
-     except NlError as e:
-         if e.error == errno.EOPNOTSUPP:
-+            if phys_attrs is not None:
-+                try:
-+                    bind(phys_attrs)
-+                except NlError as probe_e:
-+                    if probe_e.error == errno.EOPNOTSUPP:
-+                        raise KsftSkipEx(
-+                            f"devmem binding not supported: {probe_e}"
-+                        ) from probe_e
-+                    raise e from probe_e
-+                raise
-             raise KsftSkipEx(f"devmem binding not supported: {e}") from e
-         raise
- 
-@@ -483,6 +495,206 @@ def devmem_bind_tx_unregister_check(_nf) -> None:
-     nf_priv.close()
- 
- 
-+def _create_netkit_single(rxqueues=2):
-+    """Create a single-device netkit interface for queue lease tests."""
-+    ifname = f"nk{os.getpid()}"
-+    try:
-+        with RtnlFamily() as rtnl:
-+            rtnl.newlink(
-+                {
-+                    "ifname": ifname,
-+                    "linkinfo": {
-+                        "kind": "netkit",
-+                        "data": {
-+                            "mode": "l2",
-+                            "pairing": "single",
-+                        },
-+                    },
-+                    "num-rx-queues": rxqueues,
-+                },
-+                flags=[Netlink.NLM_F_CREATE, Netlink.NLM_F_EXCL],
-+            )
-+    except NlError as e:
-+        if e.error in (errno.EOPNOTSUPP, errno.ENOENT):
-+            raise KsftSkipEx(f"netkit single mode not supported: {e}") from e
-+        raise
-+    defer(cmd, f"ip link del dev {ifname}", fail=False)
-+
-+    link = ip(f"-d link show dev {ifname}", json=True)[0]
-+    return ifname, link["ifindex"]
-+
-+
-+def _queue_lease(nf, nk_ifindex, phys_ifindex, phys_qid=1):
-+    try:
-+        return nf.queue_create({
-+            "ifindex": nk_ifindex,
-+            "type": "rx",
-+            "lease": {
-+                "ifindex": phys_ifindex,
-+                "queue": {"id": phys_qid, "type": "rx"},
-+            },
-+        })
-+    except NlError as e:
-+        if e.error == errno.EOPNOTSUPP:
-+            raise KsftSkipEx(f"queue lease not supported: {e}") from e
-+        raise
-+
-+
-+def devmem_lease_bind_rx_unregister_check(nf) -> None:
-+    """Verify leased RX devmem bindings detach cleanly on virt/phys unregister."""
-+    for remove_virt_first in (False, True):
-+        dmabuf_fd = _create_udmabuf()
-+        defer(os.close, dmabuf_fd)
-+        nf_priv = NetdevFamily()
-+        defer(nf_priv.close)
-+        nsimdev = NetdevSimDev(queue_count=2)
-+        defer(nsimdev.remove)
-+        nsim = nsimdev.nsims[0]
-+
-+        ip(f"link set dev {nsim.ifname} up")
-+        with EthtoolFamily() as ef:
-+            ef.rings_set({"header": {"dev-index": nsim.ifindex},
-+                          "tcp-data-split": "enabled"})
-+
-+        nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
-+        ip(f"link set dev {nk_ifname} up")
-+
-+        res = _queue_lease(nf, nk_ifindex, nsim.ifindex)
-+
-+        _devmem_bind(nf_priv.bind_rx, {
-+            "ifindex": nk_ifindex,
-+            "fd": dmabuf_fd,
-+            "queues": [{"id": res["id"], "type": "rx"}],
-+        }, phys_attrs={
-+            "ifindex": nsim.ifindex,
-+            "fd": dmabuf_fd,
-+            "queues": [{"id": 0, "type": "rx"}],
-+        })
-+        ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
-+        phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1, "type": "rx"})
-+        ksft_in("dmabuf", phys_q)
-+        ksft_in("lease", phys_q)
-+
-+        if not remove_virt_first:
-+            # Reject direct bind-rx on a leased-out physical queue.
-+            with ksft_raises(NlError) as e:
-+                nf_priv.bind_rx({
-+                    "ifindex": nsim.ifindex,
-+                    "fd": dmabuf_fd,
-+                    "queues": [{"id": 1, "type": "rx"}],
-+                })
-+            ksft_eq(e.exception.error, errno.EOPNOTSUPP)
-+
-+            # Reject mixed unleased + leased queue bitmaps on the virtual device.
-+            with ksft_raises(NlError) as e:
-+                nf_priv.bind_rx({
-+                    "ifindex": nk_ifindex,
-+                    "fd": dmabuf_fd,
-+                    "queues": [
-+                        {"id": 0, "type": "rx"},
-+                        {"id": res["id"], "type": "rx"},
-+                    ],
-+                })
-+            ksft_eq(e.exception.error, errno.EOPNOTSUPP)
-+
-+        if remove_virt_first:
-+            ip(f"link del dev {nk_ifname}")
-+            phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1,
-+                                   "type": "rx"})
-+            ksft_not_in("dmabuf", phys_q)
-+            ksft_not_in("lease", phys_q)
-+            ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
-+            nsimdev.remove()
-+        else:
-+            nsimdev.remove()
-+            ksft_ne(cmd(f"ip link show dev {nk_ifname}", fail=False).ret, 0)
-+            cmd(f"ip link del dev {nk_ifname}", fail=False)
-+        ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
-+
-+        nf_priv.close()
-+
-+
-+def devmem_lease_bind_rx_netns_check(nf) -> None:
-+    """Verify leased RX devmem bindings detach cleanly on netns teardown."""
-+    dmabuf_fd = _create_udmabuf()
-+    defer(os.close, dmabuf_fd)
-+    nf_priv = NetdevFamily()
-+    defer(nf_priv.close)
-+    nsimdev = NetdevSimDev(queue_count=2)
-+    defer(nsimdev.remove)
-+    nsim = nsimdev.nsims[0]
-+
-+    ip(f"link set dev {nsim.ifname} up")
-+    with EthtoolFamily() as ef:
-+        ef.rings_set({"header": {"dev-index": nsim.ifindex},
-+                      "tcp-data-split": "enabled"})
-+
-+    nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
-+    ip(f"link set dev {nk_ifname} up")
-+
-+    res = _queue_lease(nf, nk_ifindex, nsim.ifindex)
-+    _devmem_bind(nf_priv.bind_rx, {
-+        "ifindex": nk_ifindex,
-+        "fd": dmabuf_fd,
-+        "queues": [{"id": res["id"], "type": "rx"}],
-+    }, phys_attrs={
-+        "ifindex": nsim.ifindex,
-+        "fd": dmabuf_fd,
-+        "queues": [{"id": 0, "type": "rx"}],
-+    })
-+    ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
-+
-+    with NetNS() as netns:
-+        ip(f"link set dev {nk_ifname} netns {netns.name}")
-+        ip(f"link set dev {nk_ifname} up", ns=netns)
-+
-+    ksft_busy_wait(lambda: _dmabuf_attach_count(dmabuf_fd) == 0, deadline=10)
-+    phys_q = nf.queue_get({"ifindex": nsim.ifindex, "id": 1, "type": "rx"})
-+    ksft_not_in("dmabuf", phys_q)
-+    ksft_not_in("lease", phys_q)
-+    nf_priv.close()
-+
-+
-+def devmem_lease_bind_tx_unregister_check(nf) -> None:
-+    """Verify leased TX devmem bindings detach cleanly on virt/phys unregister."""
-+    for remove_virt_first in (False, True):
-+        dmabuf_fd = _create_udmabuf()
-+        defer(os.close, dmabuf_fd)
-+        nf_priv = NetdevFamily()
-+        defer(nf_priv.close)
-+        nsimdev = NetdevSimDev(queue_count=2)
-+        defer(nsimdev.remove)
-+        nsim = nsimdev.nsims[0]
-+
-+        ip(f"link set dev {nsim.ifname} up")
-+
-+        nk_ifname, nk_ifindex = _create_netkit_single(rxqueues=2)
-+        ip(f"link set dev {nk_ifname} up")
-+
-+        _queue_lease(nf, nk_ifindex, nsim.ifindex)
-+
-+        _devmem_bind(nf_priv.bind_tx, {
-+            "ifindex": nk_ifindex,
-+            "fd": dmabuf_fd,
-+        }, phys_attrs={
-+            "ifindex": nsim.ifindex,
-+            "fd": dmabuf_fd,
-+        })
-+        ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
-+
-+        if remove_virt_first:
-+            ip(f"link del dev {nk_ifname}")
-+            ksft_ge(_dmabuf_attach_count(dmabuf_fd), 1)
-+            nsimdev.remove()
-+        else:
-+            nsimdev.remove()
-+            ksft_ne(cmd(f"ip link show dev {nk_ifname}", fail=False).ret, 0)
-+            cmd(f"ip link del dev {nk_ifname}", fail=False)
-+        ksft_eq(_dmabuf_attach_count(dmabuf_fd), 0)
-+
-+        nf_priv.close()
-+
-+
- def main() -> None:
-     """ Ksft boiler plate main """
-     nf = NetdevFamily()
-@@ -498,7 +710,10 @@ def main() -> None:
-               page_pool_ifindex_leak_check,
-               page_pool_stats_ifindex_check,
-               devmem_bind_rx_unregister_check,
--              devmem_bind_tx_unregister_check
-+              devmem_bind_tx_unregister_check,
-+              devmem_lease_bind_rx_unregister_check,
-+              devmem_lease_bind_rx_netns_check,
-+              devmem_lease_bind_tx_unregister_check
-               ],
-              args=(nf, ))
-     ksft_exit()
+pw-bot: cr
 -- 
-2.56.1.915.g69d5ec7298-goog
-
+Florian
