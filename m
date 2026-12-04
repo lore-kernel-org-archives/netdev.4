@@ -1,59 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399242;
-	b=zKqtqFwHGBw2t599mjNBYn5jL1ZLpPimwemzvYS/7Zr4AK8amiZYh3CL4iCEc/tGO4ZT
-	 Xf800RBGK3PXOtU8ahw+38CxfHP1UpAA2p7/CLVLMBTbWJWSR4+8ZCjEnmMj78lPua2wK
-	 y7cj2BCVCB6gpmYKtVTR3cV3BKaEgWd0TbuP+6R1AuoyxUYW3CiCu+0SnjRiZk9q7rtsf
-	 jRB9k8W5WhHlFjm+AM6rdWuZykGdmmbny6eZFPcD8BV144jexDAbH+y7kusPoXFjKr8x4
-	 Ii7GDgnS5JY8OIvbusXC7UXyq884j9HamDW8EATqTU+iLYU0P9G2Peax4BmbU37cL4Q==
+	t=1796399340;
+	b=UOK/cTb9gGD+VScbz3TK/wZ6yKs0Juk8yig1dwcfw8SwPGmjHqfES0PxkG0vSl0Lbkw7
+	 tjWS8HA6AuBT0FKd+aPcUJUe1PoXtTMhloV8p186nozP7PBF62g0BCHo8t/jFVb1KIFMn
+	 s0qQnFyyOIOYUETr6J6K4KPGa4hb8kWKfiBx9Dwla2hVl5Du3ZNYEHIDwmZyrUWEElRYE
+	 V/koqtFHaZss8JN3iM7Ds+BtazdjkbtmrLvlFLNuFlhQm8hS8UYh1lHwTNmMSjJ3iHvCL
+	 hmWaknaxCkMWXHr/RaoqhoX2zuHjaS6RdrgyFEYJPoDtPnbfH1c0vEs4rco/lT40goQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399242;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=CiCPB5OF7Qb6wNMtxzpzg+kZx8619IIqlWp2SjOtUrQ5uOFI6pyXgjXB5VF26ZxOkn5E
-	 T8Gk/ZWwRVSAovyg3C1aSHdtWAXIzt1OtBDxmOJrGAMO/Fhztu6/cN+66tZPSRWjAXtQ4
-	 ExjXWcX7vNedCcUbMkecfqER4/xBudHCKf4ilraymLD272nujdPRRYKaSAvp9c+gzIotu
-	 cg6TFs6q6Tl+CHv1EFLBWzGJVnoe/xeWJEAEtIYwxCBt9JRFrB5AXotU5QGdCRMmxHIzj
-	 Hug0H9frvl/FeQpzVV2btj6I96zGFivDcOP1E8kzFGDoptI6n9egCfLpTj005vfgirw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SoJZeZyBXBX+hlNACxFkjWZZSsEMnodZIYo/VvPeZD0=;
+	b=E/dIibvWQNeq7Mck34XabmwOdsa302tGSc3l1gOVNneuidr8bIKqiblPcElnp5GiUUBK
+	 Rwh/5OTdWtCon/1Rz41SiPUCebvQdvCJ38zndE/POdDcX2NwRUDDb/fc40oKYEZzjVkF3
+	 WL3xG650TYHKVOjQxN6PUA2EwwetL0GQTjHH3fzXGUxx3ESmfiV8PTOUj8RZ8ku4stknR
+	 JuTqJDTqfWYwoMJq1JElkDiuBKifoyI23E0fDiHl6YeveYna2Em+1Tj1mdk0hN9y5hSi3
+	 flxbhwdOhDsIRsXSBKuQBtGYG//FMcHmOiBsITyylRG8nKPH/K2GlWvlqYElyZrUOEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFVGBQ9W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1DTAp5j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A33606A322;
-	Fri,  4 Dec 2026 15:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEECC606A322;
+	Fri,  4 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFVGBQ9W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28CA1F0092C;
-	Fri,  4 Dec 2026 15:47:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1DTAp5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89EF31F0092C;
+	Fri,  4 Dec 2026 15:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399241;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MFVGBQ9WxfUcRGJoUVCeFplXFsul7IU2dNdir4jfl+hAiSPX7O2rpah/00asqwMc3
-	 uDLryiXgbL/pJRurLsd+ZMqo8V8AJVefEcg1RIaQyhN0Tf3z7EqwFg/4qWSyUoWOVK
-	 QzkDM2ZMtmO/oUCXHEsNUbcdskMClsEvnojaAUlJWT9XN9ke1bfx/HY7nqPY84KYgg
-	 FBhNl5BOoqqnzy2cVTIv4oXZuIvZocSqUy5SbsCFjevRmgu0cWrAgUh60OxQR5AQhg
-	 8hH3CdQQWhIImQVcdlETADvr9HTtJjE4L88dfZSlmFrU1m1FPQb/gm7DwiN9wwjdlC
-	 2ejQC70AnAHhw==
-From: netdev-bot+sinfo@kernel.org
-To: Qing Lee <l.qing95@gmail.com>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: ipset: do not exceed maxelem when reusing a
- deleted slot
-Date: Fri, 04 Dec 2026 15:47:20 +0000
-Message-ID: <179639924046.3305.14799040042850658552@kernel.org>
-In-Reply-To: <20261204154307.178115-1-l.qing95@gmail.com>
-References: <20261204154307.178115-1-l.qing95@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796399340;
+	bh=SoJZeZyBXBX+hlNACxFkjWZZSsEMnodZIYo/VvPeZD0=;
+	h=From:To:Cc:Subject:Date;
+	b=g1DTAp5jVCf5SD1coDodPZargWRp7lBsHM3XmfhQYStxezqAVdjnrt74MytAVedfA
+	 rQ/GvSB4bUMAxAe65TycKjXxUp+JYV9oW/ME8pOhAaJJmocjSJ6oeChobqnGeoMuRK
+	 801EEDgLJhz/ay6qNhLW4iDUHZBaWDSZKicuzPpSuwJAzZx/jm9V4otztIFSaqkQwd
+	 rttSlhsPSAIfywaeO8CVjOcU4TZRp5T+22fbYLm9CVT0fS/mmxhboKBt6bMBkUWnGC
+	 JA+EvnkfMtWpCt89iFcZyGDln5c3QfW07yzMPhXCJWOz3zQnzrXtLwNehIKSPH5fe5
+	 eUuUz9l2vw4PA==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	richard.genoud@bootlin.com
+Subject: [PATCH net-next v5 0/2] net: stmmac: add SL2610 ethernet support
+Date: Fri,  4 Dec 2026 23:28:34 +0800
+Message-ID: <20261204152836.31432-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,26 +72,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+This series add Synaptics SL2610 ethernet support.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+since v4:
+  - fix sashiko issues
+  - address Rob's review comments
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
+
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 122 +++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 165 ++++++++++++++++++
+ 5 files changed, 300 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.55.0
+
