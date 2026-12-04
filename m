@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357418;
-	b=MvTSMI28QOD53LOTKF9IGXwi0W517THbYErN3X6JcQLbK9JCoMORqhsv/BFK3ifHuzhz
-	 bNVgwJMSP50Ab1j0HcrFsAykhQXTDPMxAbZyZEL1qmPvHwadvsQRFETqrdMPtEH4ilG0r
-	 +64+Jjq1Pl6z+kP6pXWaOswB11L7i1kRVGsK2irKa/Spqz1qVMc28MgSHAH5LxMobKhjh
-	 3jGEe1kQdQ6tQMM+vyt7qHmbslMTrHXA3jXQ2V98AVggQySu5oiXgYPoSxh+bu18LA+eu
-	 sn5boXLET30w2PL9IvqhK+vmXUfrfNOQl1yfVOiwYVxeg/5OAvBqLKP807FuiZoSlOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357418;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796357786;
+	b=DFPiDHPj7UP4VpQfZy7owU9NpF9Vq+soWMSxK+B5CpryxxZohx47xGCL/JuPKm/WzEbT
+	 J1YaJ+gLp5MhU5xXXHaCSUlpWZ0RuYMMAS87gZazb06GsPOXhg3vwPfyxHvAKHkC5vNq/
+	 oG2kxBIDLtbqidWL7qwAAvdn95XopnuTD9ZRAsCgvk/8YGw7LlSPygrMPplt45JLpwM7P
+	 LpyN/hZ4moyFCA7Iet8tNregX3pUbvmha7pGsM8vK8glhjJUyETYbkgJJs4EuZN3o2fvp
+	 0dq6tLW2J5HuqOqsrdZ2n1swFy3BnN/b4KtQ7DGISdrr+pgN7lwkMA9Jzb2OyxnJ6jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-	b=AlVxbD59uRRBw/96MFnHlM8VbNWhcR7wR3qFewMy7d4qZfe0OQN7AeHxyt+4Nv/s6rh0
-	 mly1rlPLRsXiHsZkno4/KGrF9HmNNVpI9hYV2HPzkKLdXgc7kAX82coqBrLd1EWiWxOby
-	 ApCP1s6a4K67auHgZfzO3/Tk9HwokRxeGWIbDJ6aDPBLrAivEECJwDH0tja0iRYHH/ofm
-	 fPNaVb6wIYspugODmFRcUpfH1g/mDCginkbkxlJ4gsU1pDg9gGBmXC7W26hd7xQxkGJ4d
-	 GdO9/FHkpmd2gf9Dd08VSNDBIGxcRAwE0QMkU/O3SJ1TDDEYnqQ37CoRiNnkE6f8Xog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1;
-	arc=none smtp.remote-ip=209.85.160.197
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
+	b=KPJKIUSzteVXf0ttZF2eqL+k6n2kgHwZWKqgh0ZC94jwQEEQFGphd7jl9WaZASf3Ecf/
+	 ++VhWUVqbfTLfTMGg93xSTRwJjIh8fe2zsTM/0Oyrt+7QQPC/+MEpVFyBuiKouwzKCcsW
+	 f7f1tuUib7SVwbH4ApTg3TyVdP3vMCrWs+SRYHFma0D0Pnb5N1Se61Nrb8L02ldX2ISj5
+	 e9S0rbTanmqs2kguTFlMKnktKUkaLC0u70b+4+z5n2VUzO640TRkJxWGKDiWODmIqfm5g
+	 yhG8e3ygA2FjOacGUdEeeERdJEAsYSBeKU8qu05SstgNcS0aev4M/5xN4yjfsfUcIZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTs5zRig;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32CB606A332
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:10:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F32CB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5698D606A336
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5698D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55e2a69fd42so9356621cf.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:10:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTs5zRig
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f2f2edb19so38289485a.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 20:16:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796357785; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K1dUSv3s7+0JtNPS8dVjgL7xylR9e7EiTVsNMxykcetcU8YGxjgQF4n0zQqKbxXni4
+         Q3KTFfDaOFNp5SOzER70KJlS2p08eMYAksHdUG+CdndGyCy4ZhcEpcNSEU4Vt7rRN95l
+         x9gwfWo+e2a0i0N1i81scmcb1fZo9XJ9hgN4eDw5mmCOEOTbSARiLqGH8gQPVLCnEOkK
+         VAkYWRUsbtDLP0QEzmgK3gnas1o9xADwg6vLz8LKAEBGbSf6CGm96eJrC0Zqlqko8dMc
+         AhZVVs+JHjds6zrWsVJLBipixSLuGFy6dHEY0w8TsJsypCjCTLgv6MNNL02Y+KX1JRZ/
+         lbRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
+        fh=U3bs++11aIaE+2mEP55vNrhfgqEEmhPoYtpZVhCLT1c=;
+        b=lWhv9tjL0w5LZthGZuiLkjcOYNsJ1MYKWIyior5NKt3r/ecMu08O25r6xo0HpKeCWK
+         gbTJGtTAyeoyof8OkWW7lDUA9wGYqTRC5o1hQCZSNp0Fu9TiezDd0U/YkfrWVPCRa+CO
+         Vg66MixU7/JtwNkuUbJ+7fhPx5H6/IsPWjRzKUk4S/MsFBWHfIL+SvGrc57y+077JwSS
+         +jeiMFv8t1bn7yve8+W88daMsuvWY7DujNvcuE9bgWcAsrMEHwXMDZGROW6+FkRIwsE+
+         E/DAvt4UbF1ywuqd4Yb33C38mWzYO3cTOO98EQ0eDASlKCcFVbXdJGk3q29PX8CnRM6e
+         n78w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796357417; x=1796962217; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796357785; x=1796962585; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-        b=ZzAKKvj1pISfcKoEn35KhgYBmi8cLfEx/JNusyxF2CcjR/QvBFPIwCJe4afI8kCTMH
-         d4edjlk0NhSzT1PH4xJDVy8T58sPgmTdJmGWcXZo0SW2Zy/QrbW4c/GHJwWmJ+RbEs3S
-         zxFfJeyf1DChiOZgNN4lCf7HIspJjUUzKRW7+uGaL4rm/phtVjRZxu0nqsLgkmxrh+7L
-         rFAC6CTk4Hng8EoGbggrj6rPSCyjPSDjUNzY9upPfRjW4hOWpsCVywxPAEdl5hgPu9pm
-         pZD5IOwHC1x5dNqjQ6IzSrK3WPDaIqu4B+dkpRitLkuVxP8whdkmC6KDi8Y+XLhI//3K
-         ammg==
+        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
+        b=kTs5zRigOp9N7NdC/AYerOVUeOKw3uYGqQfEWfMM/7GCY9uzSjje60uXlWf2MAcBZ3
+         0dppS8QEZ6lFj5exozW6MyR4QfmcxVp5jZy71+jhFZCdEhkAWgoRF4NosUvxBuP+7jB+
+         zD2hN69n8RLhMYEFW/FGwjGRorZjdGWyqbuVHnwCXwCdw+wYDEGhEs6HjqcDF3ua0Lcz
+         dj5Dsk9xhd+ejl65s23qPqHtdfRHeRTYewC3qlGTOFiJtHB0jG55ZObRfTf36YDeLBTY
+         1iMT9YeXiD+IyoxJdkoyFxoqtYB1nJ2X2DIKIdDO4QvGOWjA+cNNfVsAY7zFKal8LUz7
+         KE/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357417; x=1796962217;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
-        b=U9gTKE9WivsFeT/qA1BEQqeH4noLjm8LBBBlPNT1JvGx6ddV9ggZ+N2+2IROl/KmNC
-         WOhv0Vu2ZkdbUJgkswaKA/Ku+7r/lsx4AIHkqv/9iGs1st24SGXTp8okF6sy2do0KvxH
-         vWE0LJnhwZ9H7C/qYVVwTrQk7jMV227Zh8Vw4YU76TIWeM5+yuBwBGe8dw0TalYdtqH3
-         ry1idA9y/op2BhGi8Lf+qjOa0BowFgnqESYDyDoI9ZHL/IclxItoda6i8gix9GE1eClE
-         G19GtT9OU4E9LgAXO3zrapSkxxf0p8BL0ZAjIA+SxDL6YCz9E6ehHogS22IFLb62HppK
-         ZI6A==
-X-Forwarded-Encrypted: i=1; AL+hErHxLkOmAhWmW7hPF3pLjA+ERfYy3+huhjbLSSbeeVkZNq/X0s5wZAfnVjofB/X4+hizM3Kz6ts=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RnTK1b/XRulB4WjreGuG4iRoL93+FbjpFgRxNkMPhQ9hYH52L
-	s++XjGvep+EBr7OhS8I7WsDYb8ZGeReHfKHcnY4X1KaBQi0Qitw9bY/sIIWEYIJU2FpUrN7fbNc
-	Vyd9rpqAiOw==
-X-Received: from qvoj16.prod.google.com ([2002:a0c:f9d0:0:b0:921:d63c:3527])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:986:b0:55d:1944:a2ab
- with SMTP id d75a77b69052e-55e38d6821fmr10377671cf.49.1796357416363; Thu, 03
- Dec 2026 20:10:16 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:10:15 -0500
-In-Reply-To: <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1796357785; x=1796962585;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=j2j64tcmDtrVgIwzq9YHlxUQ003rymOEZCw7FnuvwpM=;
+        b=TB6iu7A/MxYv/PCU1Ktuhhdr3gujVYxidTsNhs8OT3028bmeJ8fKjBktsJeMuUelMA
+         szVmfKG1OgmilFu7atZkdcrn8BbzvJttZqygeb47L3RVczfrMGNL325dwqKIz5jWhVjE
+         gPjhR8dj/hfGh9hM4OSEkr67HvqBo05zJ3vU1Exvg/E5aZHBe4IBt3g1O1VF2qbU5sCd
+         p5p4uy7UEbaMJZAfvu+as9xzUheeT17ocjYTnUGLVoLJ/PgXGCp9Arc78rA8yqSxA1Pd
+         nkePCDwIMAXRrTURs7vQu1Dh95JNEgvXv04FFwo9dPotZk9gA3tc1VoV7Rz0XmxSB3oS
+         Na6g==
+X-Forwarded-Encrypted: i=1; AL+hErGl/NEf8+o8mCso4hZf/5V26wuyvpOWfIJ1qsie1KgITmgjHUKCpQXUiHrHlICZlZW693cp32o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bTsax1IAboqlw0Uwn9sigVZy0ZS/2ZQx+mRSwboHufJc12gVy
+	2eV/1IWK4zhbrea3xLFzhgmpEHqiH6cVt1VZC4OGn/W8XM4iDP71RMi5kEti+rQN/F0DrF0hdWE
+	vjNlPMvi/LmPeMUMEU6JPXrTz1YmuTT8=
+X-Gm-Gg: AZFdTZe8y/FWZH6t0S0NboYX8ZO7TYGqmDRfTWl2yiz2a3KA2yohKdQb12vP22FcP70
+	ljgX4maX4xTnS8/R3f7AUpf5jFTFZLgvg2YD29kVz9T7wKx3ZJJ3fzM4iCV/HtkNG9T6ofTyAJY
+	Vw82LiMocQA10GGPIqeXqMfblAqBY+xUB/el9UpX3seoccC9LCcQWmM8gjzuTKoT3iu9eCjXN49
+	dNqsHrZwNdlSIkaCxwnnyO7N2pTBbiia9mEZNiJaWH6lalEb3n7a1N8qcNT4FUJdioKluRyQf3w
+	AmX2ypqhBF2EaDGBkg2K3StlieL114k6yEZpyWq2p1vArFZNHAymsK7dPuThDn8/qn/ozqoo/C+
+	nHqk+HvmSBQ9IAhnjXUzbLiXTyvBvmmvSZXOZ7d/pVm0yqQsXGJtPWV/ga82Ecu8hgjwJqg==
+X-Received: by 2002:a05:620a:31a3:b0:949:b7e9:5d18 with SMTP id
+ af79cd13be357-94a827e2b83mr120070585a.16.1796357784760; Thu, 03 Dec 2026
+ 20:16:24 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,459 +102,520 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
-Message-ID: <willemb.26a81c70aad48@google.com>
-Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the
- header they describe
-From: willemb@google.com
-To: Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com, 
-	ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com, 
-	herbert@gondor.apana.org.au, richardbgobert@gmail.com, ecree.xilinx@gmail.com, 
-	andy.moreton@amd.com, alex.austin@amd.com, linux-net-drivers@amd.com, 
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org, 
-	linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
-	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
-	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
-	john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com, 
-	zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org, 
-	ipsec@lists.linux.dev, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+References: <20261127062700.29387-1-physicalmtea@gmail.com>
+ <20261127062700.29387-3-physicalmtea@gmail.com> <axAa3U8J1jviZ0y1@sgarzare-redhat>
+ <CAJwVaM+pnmwSxhWkGWS73+4RSr04yUOHxrs3kBk8ZGKRJQ4-JQ@mail.gmail.com> <axGXfT2fya5jtZCt@devvm29614.prn0.facebook.com>
+In-Reply-To: <axGXfT2fya5jtZCt@devvm29614.prn0.facebook.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Fri, 4 Dec 2026 12:15:47 +0800
+X-Gm-Features: Aa3M54p3TxB42yViiU51xoZ7QN96Lszvp4HszRwA2HRDXfDdF6LzEr8HfIXX5Cw
+Message-ID: <CAJwVaM+qHrSH3DMbKeSKXuLfAt9_ExTtA7E3+cDwjE0mkiZqig@mail.gmail.com>
+Subject: Re: [PATCH net-next v6 2/2] vsock/virtio: amortize RX socket locking
+ for stream packets
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>, "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Julius Bairaktaris wrote:
-> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
-> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
-> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
-> encapsulated packet. Every path that adds or removes a header then has to
-> move the flags, and none does. A TCP stream that GRO merged with fixed
-> IDs and that is forwarded into an IPIP tunnel, or into an ESP tunnel mode
-> SA with crypto offload, is segmented with one outer ID for all segments
-> and with incrementing inner IDs. A tunnel that decapsulates such a packet
-> in iptunnel_pull_offloads() leaves the state of the removed outer header
-> on the new outer one, and the inner header of a GRE or UDP tunnel, which
-> segmentation reads at encap_level 0, gets the state of the outer header.
+>
+> On Thu, Dec 03, 2026 at 11:30:40AM +0800, Jia Jia wrote:
+> > >
+> > > On Fri, Nov 27, 2026 at 06:27:00AM +0000, Jia Jia wrote:
+> > > >The virtio-vsock RX worker looks up a socket and takes its lock for every
+> > > >packet. Retain the connected lookup reference and socket lock across a
+> > > >bounded run of STREAM/RW packets for one established native socket.
+> > > >
+> > > >Reuse the locked socket while packets match the same flow. Finish the
+> > > >batch on a malformed packet, flow change, non-RW traffic, or a change to
+> > > >the socket state, transport, protocol, sockmap state, or receive buffer
+> > > >limits. A connected lookup miss falls back to the existing receive path,
+> > > >which can still find a bound socket.
+> > > >
+> > > >Limit an uninterrupted socket-lock ownership interval to 64 packets and
+> > > >64 KiB of payload. The payload limit is one
+> > > >VIRTIO_VSOCK_MAX_PKT_BUF_SIZE. Small or zero-length packets still incur
+> > > >per-packet work, so an independent packet limit is needed. The 64-packet
+> > > >limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
+> > > >than a protocol limit.
+> > > >
+> > > >Beyond these limits, a larger batch would only further amortize socket
+> > > >lookup and lock/unlock operations, while virtqueue work, validation,
+> > > >tracing, skb ownership, credit update, and queueing remain per-packet. I
+> > > >therefore expect diminishing returns while the uninterrupted socket-lock
+> > > >interval continues to grow, but I have not measured larger limits yet.
+> > > >
+> > > >Only the guest virtio RX worker is changed. The benchmark exercises the
+> > > >host-sender-to-guest-receiver direction, where this worker is on the
+> > > >receive path. I have not measured the corresponding worker and socket-lock
+> > > >overhead in vhost-vsock or vsock_loopback, and they use different worker
+> > > >and locking models. Leave those paths unchanged pending separate policy
+> > > >and validation. I plan to evaluate vhost-vsock separately as follow-up
+> > > >work.
+> > > >
+> > > >Performance:
+> > > >
+> > > >These results cover both patches in this series.
+> > > >
+> > > >Tested on a single-stream vsock connection (one Guest receiver thread on
+> > > >CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
+> > > >accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+> > > >
+> > > >For throughput, vsock_perf runs on the host as the
+> > > >sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
+> > > >using blocking recv(). The table uses a 64K buffer. The virtio-vsock
+> > > >IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
+> > > >payloads into a bounded, deterministic window and avoid long runs being
+> > > >skewed by host background noise or virtualization scheduling jitter,
+> > > >transfer sizes scale proportionally with the request size (64B/64M,
+> > > >256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
+> > > >recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> > > >
+> > > >End-to-end RX throughput
+> > > >(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+> > > >
+> > > >  payload  baseline RX  series RX  throughput change (95% CI)
+> > > >           (Gbit/s)     (Gbit/s)
+> > > >  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+> > > >  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+> > > >  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+> > > >  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+> > > >  4K           3.5175      6.3239  +79.78% [+72.79%, +87.06%]
+> > > >  8K           4.1183      5.6867  +38.08% [+31.06%, +45.48%]
+> > > >  16K          5.0155      6.8346  +36.27% [+31.12%, +41.62%]
+> > > >  64K          5.0541      5.8403  +15.56% [+11.12%, +20.17%]
+> > > >
+> > > >Fixed-syscall stress test
+> > > >(receiver recv() size = sender write size; Gbit/s):
+> > > >
+> > > >  payload  baseline RX  series RX  throughput change (95% CI)
+> > > >           (Gbit/s)     (Gbit/s)
+> > > >  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+> > > >       recv() calls (baseline/series): 1048577/1048577
+> > > >  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+> > > >       recv() calls (baseline/series): 1048577/1048577
+> > > >  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+> > > >       recv() calls (baseline/series): 1048577/1048577
+> > > >  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+> > > >       recv() calls (baseline/series): 1048577/1048577
+> > > >  4K           2.9234      6.3365  +116.75% [+110.78%, +122.89%]
+> > > >       recv() calls (baseline/series): 538537/525565
+> > > >  8K           4.0430      7.1193  +76.09% [+69.04%, +83.44%]
+> > > >       recv() calls (baseline/series): 276901/264412
+> > > >  16K          4.9182      7.7688  +57.96% [+54.40%, +61.60%]
+> > > >       recv() calls (baseline/series): 147674/132088
+> > > >  64K          5.6683      7.1636  +26.38% [+20.49%, +32.56%]
+> > > >       recv() calls (baseline/series): 50615/33343
+> > > >
+> > > >Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+> > > >---
+> > > > include/linux/virtio_vsock.h                  |  23 ++
+> > > > .../events/vsock_virtio_transport_common.h    |  40 +--
+> > > > net/vmw_vsock/virtio_transport.c              |   7 +-
+> > > > net/vmw_vsock/virtio_transport_common.c       | 268 +++++++++++++++++-
+> > > > 4 files changed, 297 insertions(+), 41 deletions(-)
+> > > >
+> > > >diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
+> > > >index f91704731057e..748633aa0cc81 100644
+> > > >--- a/include/linux/virtio_vsock.h
+> > > >+++ b/include/linux/virtio_vsock.h
+> > > >@@ -282,6 +282,29 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+> > > >
+> > > > void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > > >                              struct sk_buff *skb, struct net *net);
+> > > >+
+> > > >+/*
+> > > >+ * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
+> > > >+ * lock and the reference returned by vsock_find_connected_socket_net(). The
+> > > >+ * caller retains both until it calls virtio_transport_rx_batch_finish(). An
+> > > >+ * empty batch owns neither.
+> > > >+ */
+> > > >+struct virtio_transport_rx_batch {
+> > > >+      struct sock *sk;
+> > > >+      unsigned int pkts;
+> > > >+      size_t bytes;
+> > > >+};
+> > > >+
+> > > >+static inline bool
+> > > >+virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
+> > > >+{
+> > > >+      return !batch->sk;
+> > > >+}
+> > > >+
+> > > >+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > > >+                                   struct sk_buff *skb, struct net *net,
+> > > >+                                   struct virtio_transport_rx_batch *batch);
+> > > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
+> > > > void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
+> > > > u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
+> > > > void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
+> > > >diff --git a/include/trace/events/vsock_virtio_transport_common.h b/include/trace/events/vsock_virtio_transport_common.h
+> > > >index f1ebe36787c3d..53a4c9ec47dae 100644
+> > > >--- a/include/trace/events/vsock_virtio_transport_common.h
+> > > >+++ b/include/trace/events/vsock_virtio_transport_common.h
+> > > >@@ -88,24 +88,12 @@ TRACE_EVENT(virtio_transport_alloc_pkt,
+> > > >
+> > > > TRACE_EVENT(virtio_transport_recv_pkt,
+> > > >       TP_PROTO(
+> > > >-               __u32 src_cid, __u32 src_port,
+> > > >-               __u32 dst_cid, __u32 dst_port,
+> > > >-               __u32 len,
+> > > >-               __u16 type,
+> > > >-               __u16 op,
+> > > >-               __u32 flags,
+> > > >-               __u32 buf_alloc,
+> > > >-               __u32 fwd_cnt
+> > > >+               const struct virtio_vsock_hdr *hdr,
+> > > >+               const struct sockaddr_vm *src,
+> > > >+               const struct sockaddr_vm *dst
+> > > >       ),
+> > > >       TP_ARGS(
+> > > >-              src_cid, src_port,
+> > > >-              dst_cid, dst_port,
+> > > >-              len,
+> > > >-              type,
+> > > >-              op,
+> > > >-              flags,
+> > > >-              buf_alloc,
+> > > >-              fwd_cnt
+> > > >+              hdr, src, dst
+> > > >       ),
+> > > >       TP_STRUCT__entry(
+> > > >               __field(__u32, src_cid)
+> > > >@@ -120,16 +108,16 @@ TRACE_EVENT(virtio_transport_recv_pkt,
+> > > >               __field(__u32, fwd_cnt)
+> > > >       ),
+> > > >       TP_fast_assign(
+> > > >-              __entry->src_cid = src_cid;
+> > > >-              __entry->src_port = src_port;
+> > > >-              __entry->dst_cid = dst_cid;
+> > > >-              __entry->dst_port = dst_port;
+> > > >-              __entry->len = len;
+> > > >-              __entry->type = type;
+> > > >-              __entry->op = op;
+> > > >-              __entry->flags = flags;
+> > > >-              __entry->buf_alloc = buf_alloc;
+> > > >-              __entry->fwd_cnt = fwd_cnt;
+> > > >+              __entry->src_cid = src->svm_cid;
+> > > >+              __entry->src_port = src->svm_port;
+> > > >+              __entry->dst_cid = dst->svm_cid;
+> > > >+              __entry->dst_port = dst->svm_port;
+> > > >+              __entry->len = le32_to_cpu(hdr->len);
+> > > >+              __entry->type = le16_to_cpu(hdr->type);
+> > > >+              __entry->op = le16_to_cpu(hdr->op);
+> > > >+              __entry->flags = le32_to_cpu(hdr->flags);
+> > > >+              __entry->buf_alloc = le32_to_cpu(hdr->buf_alloc);
+> > > >+              __entry->fwd_cnt = le32_to_cpu(hdr->fwd_cnt);
+> > > >       ),
+> > > >       TP_printk("%u:%u -> %u:%u len=%u type=%s op=%s flags=%#x "
+> > > >                 "buf_alloc=%u fwd_cnt=%u",
+> > > >diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > > >index 4f9aa9c4c3aa5..9af85712bd387 100644
+> > > >--- a/net/vmw_vsock/virtio_transport.c
+> > > >+++ b/net/vmw_vsock/virtio_transport.c
+> > > >@@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > > > {
+> > > >       struct virtio_vsock *vsock =
+> > > >               container_of(work, struct virtio_vsock, rx_work);
+> > > >+      struct virtio_transport_rx_batch batch = {};
+> > > >       struct virtqueue *vq;
+> > > >
+> > > >       mutex_lock(&vsock->rx_lock);
+> > > >@@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > > >                       /* Drop short/long packets */
+> > > >                       if (unlikely(len < sizeof(*hdr) ||
+> > > >                                    len > virtio_vsock_skb_len(skb))) {
+> > > >+                              virtio_transport_rx_batch_finish(&batch);
+> > > >                               kfree_skb(skb);
+> > > >                               continue;
+> > > >                       }
+> > > >@@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > > >                       hdr = virtio_vsock_hdr(skb);
+> > > >                       payload_len = le32_to_cpu(hdr->len);
+> > > >                       if (unlikely(payload_len > len - sizeof(*hdr))) {
+> > > >+                              virtio_transport_rx_batch_finish(&batch);
+> > > >                               kfree_skb(skb);
+> > > >                               continue;
+> > > >                       }
+> > > >@@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > > >                       /* Force virtio-transport into global mode since it
+> > > >                        * does not yet support local-mode namespacing.
+> > > >                        */
+> > > >-                      virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> > > >+                      virtio_transport_recv_pkt_batch(&virtio_transport, skb,
+> > > >+                                                      NULL, &batch);
+> > > >               }
+> > > >       } while (!virtqueue_enable_cb(vq));
+> > > >
+> > > > out:
+> > > >+      virtio_transport_rx_batch_finish(&batch);
+> > > >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
+> > > >               virtio_vsock_rx_fill(vsock);
+> > > > out_nofill:
+> > > >diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > > >index bebf63115b263..34d6864917bc9 100644
+> > > >--- a/net/vmw_vsock/virtio_transport_common.c
+> > > >+++ b/net/vmw_vsock/virtio_transport_common.c
+> > > >@@ -33,6 +33,15 @@
+> > > > #define MAX_COLLAPSE_LEN \
+> > > >       SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
+> > > >
+> > > >+/*
+> > > >+ * Bound the interval that an RX worker owns a socket lock. One maximum packet
+> > > >+ * buffer (64 KiB) bounds payload in one uninterrupted ownership interval.
+> > > >+ * Small and zero-length packets need a packet limit to bound per-packet work;
+> > > >+ * the 64-packet policy uses VHOST_NET_BATCH as a reference.
+> > > >+ */
+> > > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS    64
+> > > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES   VIRTIO_VSOCK_MAX_PKT_BUF_SIZE
+> > > >+
+> > > > static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
+> > > >                                              bool cancel_timeout);
+> > > > static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
+> > > >@@ -1787,10 +1796,70 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
+> > > >       return sk;
+> > > > }
+> > > >
+> > > >+static bool
+> > > >+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
+> > > >+{
+> > > >+      if (skb_set_owner_sk_safe(skb, sk))
+> > > >+              return true;
+> > > >+
+> > > >+      WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > > >+      return false;
+> > > >+}
+> > > >+
+> > > >+static bool
+> > > >+virtio_transport_sock_has_psock(const struct sock *sk)
+> > > >+{
+> > > >+      return (uintptr_t)rcu_access_pointer(__sk_user_data(sk)) &
+> > > >+             SK_USER_DATA_PSOCK;
+> > > >+}
+> > > >+
+> > > >+/* The caller holds sk's socket lock. */
+> > > >+static bool
+> > > >+virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
+> > > >+                                     struct sock *sk, u32 len)
+> > > >+{
+> > > >+      struct virtio_vsock_sock *vvs;
+> > > >+      struct vsock_sock *vsk;
+> > > >+
+> > > >+      vsk = vsock_sk(sk);
+> > > >+      vvs = vsk->trans;
+> > > >+
+> > > >+      /*
+> > > >+       * Keep a connected lookup reference only for the native, established
+> > > >+       * STREAM path. Sockets outside ESTABLISHED can change table membership;
+> > > >+       * a completed or reassigned socket must resume the per-packet path.
+> > > >+       */
+> > > >+      if (sk->sk_state != TCP_ESTABLISHED ||
+> > > >+          sk->sk_type != SOCK_STREAM ||
+> > > >+          sock_flag(sk, SOCK_DONE) ||
+> > > >+          vsk->transport != &t->transport || !vvs)
+> > > >+              return false;
+> > > >+
+> > > >+      return (u64)vvs->buf_used + len <= vvs->buf_alloc;
+> > >
+> > > Should we remove this, since it will be checked in
+> > > virtio_transport_inc_rx_pkt() in any case?
+> > >
+> >
+> > I originally added this for the same kind of boundary
+> > case discussed in v5. The v5 case checked the skb
+> > metadata budget, while this checks the payload
+> > against buf_alloc.
+> >
+> > Given that, this special handling probably isn't necessary,
+> > so I'll remove it in the next version.
+> >
+> > > >+}
+> > > >+
+> > > >+/* The caller holds sk's socket lock. */
+> > > >+static bool
+> > > >+virtio_transport_rx_batch_can_receive(struct virtio_transport *t,
+> > > >+                                    struct sock *sk, u32 len)
+> > > >+{
+> > > >+      if (!virtio_transport_rx_batch_can_continue(t, sk, len))
+> > > >+              return false;
+> > > >+
+> > > >+      /*
+> > > >+       * Sockmap can replace sk_prot and publish a psock without the socket lock.
+> > > >+       * Check both at each packet boundary; a boundary that sees a replacement
+> > > >+       * returns to the existing per-packet path.
+> > > >+       */
+> > > >+      return READ_ONCE(sk->sk_prot) == sk->sk_prot_creator &&
+> > > >+             !virtio_transport_sock_has_psock(sk);
+> > >
+> > > Is this a leftover or we really need this check?
+> > >
+> >
+> > Yes, virtio_transport_sock_has_psock() is no longer
+> > needed either. I'll remove it in the next version. Thanks.
+> >
+> > > >+}
+> > > >+
+> > > > /*
+> > > >- * The caller holds sk's socket lock.
+> > > >+ * The caller holds sk's socket lock. Return false if socket/source validation
+> > > >+ * rejects the packet.
+> > > >  */
+> > > >-static void
+> > > >+static bool
+> > > > virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > > >                                struct sk_buff *skb, struct sock *sk,
+> > > >                                struct net *net)
+> > > >@@ -1813,7 +1882,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > > >            !vsock_check_source(vsk, &t->transport, &src))) {
+> > > >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> > > >               kfree_skb(skb);
+> > > >-              return;
+> > > >+              return false;
+> > > >       }
+> > > >
+> > > >       space_available = virtio_transport_space_update(sk, skb);
+> > > >@@ -1846,6 +1915,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > > >               kfree_skb(skb);
+> > > >               break;
+> > > >       }
+> > > >+
+> > > >+      return true;
+> > > > }
+> > > >
+> > > > /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
+> > > >@@ -1863,14 +1934,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > > >       vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> > > >                       le32_to_cpu(hdr->dst_port));
+> > > >
+> > > >-      trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
+> > > >-                                      dst.svm_cid, dst.svm_port,
+> > > >-                                      le32_to_cpu(hdr->len),
+> > > >-                                      le16_to_cpu(hdr->type),
+> > > >-                                      le16_to_cpu(hdr->op),
+> > > >-                                      le32_to_cpu(hdr->flags),
+> > > >-                                      le32_to_cpu(hdr->buf_alloc),
+> > > >-                                      le32_to_cpu(hdr->fwd_cnt));
+> > > >+      trace_virtio_transport_recv_pkt(hdr, &src, &dst);
+> > >
+> > > Why we are doing these changes in this patch?
+> > >
+> >
+> > In v5, I initially added a helper around this tracepoint for the new
+> > batching call site. Bobby suggested refactoring the tracepoint directly
+> > instead, since the helper was unnecessary. Since this patch has two call
+> > sites for the tracepoint, I kept that refactoring.
+>
+> FTR, between the refactoring and my very first suggestion of not
+> changing the trace calls at all, I still prefer my very first suggestion
+> of not changing them.
+>
 
-> Let SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header again, as it
-> did before that commit, and replace SKB_GSO_TCP_FIXEDID_INNER with
-> SKB_GSO_TCP_FIXEDID_OUTER for the outermost header of an encapsulated
-> packet. Where a header is added in front of a GSO packet, in
-> iptunnel_handle_offloads() and in the BPF LWT encapsulation, clear the
-> outer flag, so that the new header gets incrementing IDs as it does on a
-> packet that was not encapsulated before. Clear it as well where
-> iptunnel_pull_offloads() and bpf_skb_net_shrink() remove the outer
-> header. ESP transport and BEET mode with crypto offload set
-> skb->encapsulation but keep the IPv4 header and its ID, so xfrm_output()
-> copies the inner flag to the outer one for them. Convert mlx5 and sfc,
-> the two drivers that use the inner flag.
+Understood, Thanks
 
-> GRO of an IPv6 TCP stream in an IPv4 tunnel (SIT, or VXLAN over IPv4)
-> records fixed outer IDs as it does for an IPv4 stream, but
-> tcp6_gro_complete() never turned that into a flag: set
-> SKB_GSO_TCP_FIXEDID_OUTER there as tcp4_gro_complete() does. As for an
-> IPv4 stream, a device without NETIF_F_TSO_MANGLEID then leaves such a
-> packet to software segmentation.
+> >
+> > > >
+> > > >       if (!virtio_transport_valid_type(le16_to_cpu(hdr->type))) {
+> > > >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> > > >@@ -1892,10 +1956,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > > >               goto free_pkt;
+> > > >       }
+> > > >
+> > > >-      if (!skb_set_owner_sk_safe(skb, sk)) {
+> > > >-              WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > > >+      if (!virtio_transport_recv_pkt_set_owner(skb, sk))
+> > > >               goto free_pkt;
+> > > >-      }
+> > > >
+> > > >       lock_sock(sk);
+> > > >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> > > >@@ -1912,6 +1974,184 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > > > }
+> > > > EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
+> > > >
+> > > >+/*
+> > > >+ * Release an active RX batch. A non-empty batch holds the socket lock and the
+> > > >+ * reference returned by vsock_find_connected_socket_net(). An empty batch
+> > > >+ * holds neither.
+> > > >+ */
+> > > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
+> > > >+{
+> > > >+      struct sock *sk = batch->sk;
+> > > >+
+> > > >+      batch->sk = NULL;
+> > > >+      batch->pkts = 0;
+> > > >+      batch->bytes = 0;
+> > > >+
+> > > >+      if (!sk)
+> > > >+              return;
+> > > >+
+> > > >+      release_sock(sk);
+> > > >+      sock_put(sk);
+> > > >+}
+> > > >+EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
+> > > >+
+> > > >+static bool
+> > > >+virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
+> > > >+                                const struct sockaddr_vm *src,
+> > > >+                                const struct sockaddr_vm *dst,
+> > > >+                                struct net *net)
+> > > >+{
+> > > >+      struct vsock_sock *vsk = vsock_sk(batch->sk);
+> > > >+
+> > > >+      /* The connected table is keyed by peer address and local port. */
+> > > >+      return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
+> > > >+             dst->svm_port == vsk->local_addr.svm_port &&
+> > > >+             vsock_net_check_mode(sock_net(batch->sk), net);
+> > > >+}
+> > > >+
+> > > >+static bool
+> > > >+virtio_transport_rx_batch_can_add(const struct virtio_transport_rx_batch *batch,
+> > > >+                                u32 len)
+> > > >+{
+> > > >+      if (batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS ||
+> > > >+          batch->bytes >= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES)
+> > >
+> > > Why putting a limit to the total bytes in a batch?
+> > >
+> >
+> > My thinking is that the two limits bound different things: the 64-packet
+> > limit bounds per-packet work for small or zero-length packets, while the
+> > 64 K limit bounds how much data can be queued while the reader is unable
+> > to acquire the socket lock.
+> >
+> > A single packet can carry up to 64K, so a packet-only limit could let one
+> > batch cover up to 4M. Since the receive buffer can be enlarged, the
+> > default 256K buffer is not a substitute for that bound. Keeping the byte
+> > limit also bounds the delay before the reader can dequeue data and return
+> > credit to the peer, since that cannot happen while the batch holds the
+> > socket lock.
+> >
+> > I would therefore prefer to keep both limits.
+>
+> I'm still not sure I entirely understand this point. Bounding the byte
+> count bounds the delay before a reader can dequeue data? Can you point
+> to the part of the code that sees increased delay because of high byte
+> counts? I think my mental model must be missing something.
+>
 
-> xfrm_output() segments a GSO packet for a tunnel mode SA with crypto
-> offload before ESP when skb->inner_protocol is set, as an encapsulated
-> packet, but a tunnel that decapsulated the packet leaves inner_protocol
-> set, and segmentation then reads the outer flag for its only IPv4
-> header. Take that path only for a packet that is still encapsulated.
+You're right to question that. Looking closer at the RX path, for larger
+packets, normal enqueue mainly does per-packet accounting and queuing,
+while copying the payload to userspace happens in the reader after it
+acquires the socket lock. So that doesn't justify a separate byte limit.
 
-> Two flags cannot describe a header between the outermost and the
-> innermost one of a packet with three IPv4 headers: software segmentation
-> uses SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER
-> before.
+I also overlooked that virtio_vsock_rx_fill() posts buffers smaller than
+4K (VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE) and vhost splits larger
+packets tofit them, so my 4M (64 * 64K) estimate was wrong for this path.
 
-> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> v4:
-> - Set the outer flag in tcp6_gro_complete() for an IPv4 outer header
->    with fixed IDs in front of an IPv6 TCP stream (Sashiko).
-> - Take xfrm_output_gso() for a tunnel mode SA only for a packet that is
->    still encapsulated; a decapsulated one kept inner_protocol (Sashiko).
-> - Target net-next (Paolo), Fixes: tag dropped.
-> v3:
-> - Clear SKB_GSO_TCP_FIXEDID_OUTER in iptunnel_handle_offloads() and in
->    the BPF LWT encapsulation, where a header goes in front of an
->    encapsulated packet (Sashiko).
-> - Copy the inner flag to the outer one in xfrm_output() for ESP transport
->    and BEET mode with crypto offload (Sashiko).
-> - Name the paths that change the outer flag and the middle-header limit
->    in skbuff.h, segmentation-offloads.rst and the message; list the outer
->    flag in the bpf_skb_adjust_room() decap flags of the uAPI header
->    (Sashiko).
-> - Wrap lines at 80 columns (NIPA).
-> v2:  
-> https://lore.kernel.org/netdev/f7d096c63c6a0b7a23a4dcea9a3de0915a48ac56.1794139176.git.julius@bairaktaris.de/
-> v3:  
-> https://lore.kernel.org/netdev/7c74b2076dc7dee1d481d39a135e0946d5e04145.1795284858.git.julius@bairaktaris.de/
+I'll drop the 64K limit and keep only the 64-packet limit in v7.
 
->   .../networking/segmentation-offloads.rst       |  8 +++++---
->   .../net/ethernet/mellanox/mlx5/core/en_rx.c    |  8 ++------
->   drivers/net/ethernet/sfc/ef100_tx.c            | 12 +++---------
->   include/linux/netdevice.h                      |  2 +-
->   include/linux/skbuff.h                         | 12 +++++++++++-
->   include/net/ip_tunnels.h                       |  1 +
->   include/uapi/linux/bpf.h                       | 16 +++++++++-------
->   net/core/filter.c                              |  1 +
->   net/core/lwt_bpf.c                             |  2 ++
->   net/ipv4/af_inet.c                             |  9 ++++++---
->   net/ipv4/ip_tunnel_core.c                      |  2 ++
->   net/ipv4/tcp_offload.c                         |  7 +++++--
->   net/ipv6/tcpv6_offload.c                       |  5 ++++-
->   net/xfrm/xfrm_output.c                         | 18 +++++++++++++++++-
->   tools/include/uapi/linux/bpf.h                 | 16 +++++++++-------
->   15 files changed, 78 insertions(+), 41 deletions(-)
+Thanks again for pointing this out!
 
-> diff --git a/Documentation/networking/segmentation-offloads.rst  
-> b/Documentation/networking/segmentation-offloads.rst
-> index 25a8b7eca847..45c1703d68b8 100644
-> --- a/Documentation/networking/segmentation-offloads.rst
-> +++ b/Documentation/networking/segmentation-offloads.rst
-> @@ -49,9 +49,11 @@ The default behavior is to increment the IP ID with  
-> every segment.  If the
->   GSO type SKB_GSO_TCP_FIXEDID is specified then we will not increment the  
-> IP
->   ID and all segments will use the same IP ID.
-
-> -For encapsulated packets, SKB_GSO_TCP_FIXEDID refers only to the outer  
-> header.
-> -SKB_GSO_TCP_FIXEDID_INNER can be used to specify the same for the inner  
-> header.
-> -Any combination of these two GSO types is allowed.
-> +For encapsulated packets, SKB_GSO_TCP_FIXEDID describes the innermost  
-> header
-> +and SKB_GSO_TCP_FIXEDID_OUTER the outermost header. Any combination of  
-> these
-> +two GSO types is allowed. A header added in front of a packet gets  
-> incrementing
-> +IDs. A header between the outermost and the innermost one has no flag of  
-> its
-> +own; software segmentation uses SKB_GSO_TCP_FIXEDID for it.
-
->   If a device has NETIF_F_TSO_MANGLEID set then the IP ID can be ignored  
-> when
->   performing TSO and we will either increment the IP ID for all frames, or  
-> leave
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c  
-> b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 1586cb2404c0..e47b1232130c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -1175,12 +1175,8 @@ static void  
-> mlx5e_shampo_update_ipv4_tcp_hdr(struct mlx5e_rq *rq, struct iphdr *
->   	tcp->check = ~tcp_v4_check(skb->len - tcp_off, ipv4->saddr,
->   				   ipv4->daddr, 0);
->   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4;
-> -	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id) {
-> -		bool encap = rq->hw_gro_data->fk.control.flags &  
-> FLOW_DIS_ENCAPSULATION;
-> -
-> -		skb_shinfo(skb)->gso_type |= encap ? SKB_GSO_TCP_FIXEDID_INNER :
-> -						     SKB_GSO_TCP_FIXEDID;
-> -	}
-> +	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id)
-> +		skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID;
-
->   	skb->csum_start = (unsigned char *)tcp - skb->head;
->   	skb->csum_offset = offsetof(struct tcphdr, check);
-> diff --git a/drivers/net/ethernet/sfc/ef100_tx.c  
-> b/drivers/net/ethernet/sfc/ef100_tx.c
-> index 03005757c060..162cfa54f2d0 100644
-> --- a/drivers/net/ethernet/sfc/ef100_tx.c
-> +++ b/drivers/net/ethernet/sfc/ef100_tx.c
-> @@ -201,16 +201,10 @@ static void ef100_make_tso_desc(struct efx_nic *efx,
->   	bool outer_csum;
->   	u32 paylen;
-
-> -	if (encap) {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_INNER)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	} else {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> +		mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (!encap || (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_OUTER))
->   		mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	}
-
->   	if (efx->net_dev->features & NETIF_F_HW_VLAN_CTAG_TX)
->   		vlan_enable = skb_vlan_tag_present(skb);
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index 694b6d29f680..9e0992afbbed 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -5545,7 +5545,7 @@ static inline bool net_gso_ok(netdev_features_t  
-> features, int gso_type)
->   {
->   	netdev_features_t feature;
-
-> -	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_INNER))
-> +	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_OUTER))
->   		gso_type |= __SKB_GSO_TCP_FIXEDID;
-
->   	feature = ((netdev_features_t)gso_type << NETIF_F_GSO_SHIFT) &  
-> NETIF_F_GSO_MASK;
-> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-> index c609cafc7a14..caf374b452ca 100644
-> --- a/include/linux/skbuff.h
-> +++ b/include/linux/skbuff.h
-> @@ -724,9 +724,19 @@ enum {
-
->   	/* These indirectly map onto the same netdev feature.
->   	 * If NETIF_F_TSO_MANGLEID is set it may mangle both inner and outer  
-> IDs.
-> +	 * SKB_GSO_TCP_FIXEDID describes the innermost IPv4 header and
-> +	 * SKB_GSO_TCP_FIXEDID_OUTER the outermost one. Adding a header in
-> +	 * iptunnel_handle_offloads() or with BPF LWT clears the outer flag, and
-> +	 * so does removing one in iptunnel_pull_offloads() or in
-> +	 * bpf_skb_adjust_room() with a BPF_F_ADJ_ROOM_DECAP_L4_* or
-> +	 * BPF_F_ADJ_ROOM_DECAP_IPXIP* flag. xfrm_output() sets it from the
-> +	 * inner flag for ESP transport and BEET mode offload, which keep the
-> +	 * header.
-> +	 * Software segmentation uses SKB_GSO_TCP_FIXEDID for any header in
-> +	 * between.
->   	 */
->   	SKB_GSO_TCP_FIXEDID = 1 << 30,
-> -	SKB_GSO_TCP_FIXEDID_INNER = 1 << 31,
-> +	SKB_GSO_TCP_FIXEDID_OUTER = 1 << 31,
->   };
-
->   #if BITS_PER_LONG > 32
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 5cccf4c0e691..a8e1cd7021fc 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -667,6 +667,7 @@ static inline int iptunnel_pull_offloads(struct  
-> sk_buff *skb)
->   			return err;
->   		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
->   					       NETIF_F_GSO_SHIFT);
-> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   	}
-
->   	skb->encapsulation = 0;
-> diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
-> index 8d7228834305..e5aae5320af9 100644
-> --- a/include/uapi/linux/bpf.h
-> +++ b/include/uapi/linux/bpf.h
-> @@ -3097,20 +3097,22 @@ union bpf_attr {
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_L4_GRE**:
->    *		  Clear GRE tunnel GSO flags (SKB_GSO_GRE and SKB_GSO_GRE_CSUM)
-> - *		  when decapsulating a GRE tunnel.
-> + *		  and SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a GRE tunnel.
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_L4_UDP**:
->    *		  Clear UDP tunnel GSO flags (SKB_GSO_UDP_TUNNEL and
-> - *		  SKB_GSO_UDP_TUNNEL_CSUM) when decapsulating a UDP tunnel.
-> + *		  SKB_GSO_UDP_TUNNEL_CSUM) and SKB_GSO_TCP_FIXEDID_OUTER when
-> + *		  decapsulating a UDP tunnel.
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP4**:
-> - *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) when decapsulating
-> - *		  a tunnel with an outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
-> + *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) and
-> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
-> + *		  outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
->    *
->    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP6**:
-> - *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) when
-> - *		  decapsulating a tunnel with an outer IPv6 header (IPv6-in-IPv6
-> - *		  or IPv4-in-IPv6).
-> + *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) and
-> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
-> + *		  outer IPv6 header (IPv6-in-IPv6 or IPv4-in-IPv6).
->    *
->    *		When using the decapsulation flags above, the skb->encapsulation
->    *		flag is automatically cleared if all tunnel-specific GSO flags
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index d6a6dd9c9547..5a7957c21d17 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
-> @@ -3856,6 +3856,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb,  
-> u32 off, u32 len_diff,
->   		/* Clear encapsulation flag only when no tunnel GSO flags remain */
->   		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
->   			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
-> +			shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
->   						  SKB_GSO_UDP_TUNNEL_CSUM |
->   						  SKB_GSO_GRE |
-> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-> index 484cd3b53dea..a7d6fda69f60 100644
-> --- a/net/core/lwt_bpf.c
-> +++ b/net/core/lwt_bpf.c
-> @@ -585,6 +585,8 @@ static int handle_gso_type(struct sk_buff *skb,  
-> unsigned int gso_type,
->   	struct skb_shared_info *shinfo = skb_shinfo(skb);
-
->   	gso_type |= SKB_GSO_DODGY;
-> +	/* The outer flag described the header below the new one. */
-> +	shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   	shinfo->gso_type |= gso_type;
->   	skb_decrease_gso_size(shinfo, encap_len);
->   	shinfo->gso_segs = 0;
-> diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-> index 5d03a9149b40..c4541c924aaf 100644
-> --- a/net/ipv4/af_inet.c
-> +++ b/net/ipv4/af_inet.c
-> @@ -1404,10 +1404,13 @@ struct sk_buff *inet_gso_segment(struct sk_buff  
-> *skb,
-
->   	segs = ERR_PTR(-EPROTONOSUPPORT);
-
-> -	fixedid = !!(skb_shinfo(skb)->gso_type & (SKB_GSO_TCP_FIXEDID <<  
-> encap));
-> -
-> -	if (!skb->encapsulation || encap)
-> +	if (!skb->encapsulation || encap) {
->   		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
-> +		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
-> +	} else {
-> +		fixedid = !!(skb_shinfo(skb)->gso_type &
-> +			     SKB_GSO_TCP_FIXEDID_OUTER);
-> +	}
-
->   	ops = rcu_dereference(inet_offloads[proto]);
->   	if (likely(ops && ops->callbacks.gso_segment)) {
-> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
-> index 6c2855adff28..dbf6bbf25114 100644
-> --- a/net/ipv4/ip_tunnel_core.c
-> +++ b/net/ipv4/ip_tunnel_core.c
-> @@ -193,6 +193,8 @@ int iptunnel_handle_offloads(struct sk_buff *skb,
->   		err = skb_header_unclone(skb, GFP_ATOMIC);
->   		if (unlikely(err))
->   			return err;
-> +		/* The outer flag described the header below the new one. */
-> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->   		skb_shinfo(skb)->gso_type |= gso_type_mask;
->   		return 0;
->   	}
-> diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
-> index 7691be01da4d..93ea20b90550 100644
-> --- a/net/ipv4/tcp_offload.c
-> +++ b/net/ipv4/tcp_offload.c
-> @@ -463,6 +463,8 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
-> sk_buff *skb, int thoff)
->   {
->   	const u16 offset =  
-> NAPI_GRO_CB(skb)->network_offsets[skb->encapsulation];
->   	const struct iphdr *iph = (struct iphdr *)(skb->data + offset);
-> +	const u8 fixedid = NAPI_GRO_CB(skb)->ip_fixedid;
-> +	const u8 encap = skb->encapsulation;
->   	struct tcphdr *th = tcp_hdr(skb);
-
->   	if (unlikely(NAPI_GRO_CB(skb)->is_flist)) {
-> @@ -477,9 +479,10 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
-> sk_buff *skb, int thoff)
->   	th->check = ~tcp_v4_check(skb->len - thoff, iph->saddr,
->   				  iph->daddr, 0);
-
-> -	BUILD_BUG_ON(SKB_GSO_TCP_FIXEDID << 1 != SKB_GSO_TCP_FIXEDID_INNER);
-> +	/* Bit 0 of ip_fixedid is the outermost header, bit 1 the inner one. */
->   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4 |
-> -			(NAPI_GRO_CB(skb)->ip_fixedid * SKB_GSO_TCP_FIXEDID);
-> +		(((fixedid >> encap) & 1) * SKB_GSO_TCP_FIXEDID) |
-> +		((fixedid & encap) * SKB_GSO_TCP_FIXEDID_OUTER);
-
->   	tcp_gro_complete(skb);
->   	return 0;
-> diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
-> index 71feb92aeac2..f232d5b38bbf 100644
-> --- a/net/ipv6/tcpv6_offload.c
-> +++ b/net/ipv6/tcpv6_offload.c
-> @@ -96,7 +96,10 @@ static __always_inline int tcp6_gro_complete(struct  
-> sk_buff *skb, int thoff)
-
->   	th->check = ~tcp_v6_check(skb->len - thoff, &iph->saddr,
->   				  &iph->daddr, 0);
-> -	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6;
-> +	/* Only an IPv4 outer header sets bit 0 of ip_fixedid. */
-> +	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6 |
-> +		((NAPI_GRO_CB(skb)->ip_fixedid & skb->encapsulation) *
-> +		 SKB_GSO_TCP_FIXEDID_OUTER);
-
->   	tcp_gro_complete(skb);
->   	return 0;
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index f1f612cd7b43..e5bcb845e9ac 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-> @@ -791,6 +791,7 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->   	secpath_reset(skb);
-
->   	if (xfrm_dev_offload_ok(skb, x)) {
-> +		bool encap = skb->encapsulation;
->   		struct sec_path *sp;
-
->   		sp = secpath_set(skb);
-> @@ -805,10 +806,25 @@ int xfrm_output(struct sock *sk, struct sk_buff  
-> *skb)
->   		xfrm_state_hold(x);
-
->   		xfrm_get_inner_ipproto(skb, x);
-> +		/*
-> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
-> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
-> +		 * one as well.
-> +		 */
-> +		if (!encap &&
-> +		    (x->props.mode == XFRM_MODE_TRANSPORT ||
-> +		     x->props.mode == XFRM_MODE_BEET) &&
-> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
-> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
->   		skb->encapsulation = 1;
-
->   		if (skb_is_gso(skb)) {
-> -			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
-> +			/*
-> +			 * inner_protocol is only valid on an encapsulated skb:
-> +			 * a tunnel that decapsulated the packet leaves it set.
-> +			 */
-> +			if (encap && skb->inner_protocol &&
-> +			    x->props.mode == XFRM_MODE_TUNNEL)
->   				return xfrm_output_gso(net, sk, skb);
-
->   			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
-
-Please respond to the sashiko finding:
-
-[Severity: Medium]
-When !encap and a stale skb->inner_protocol remains from an earlier tunnel
-decapsulation, does skipping xfrm_output_gso() without clearing
-skb->inner_protocol cause xfrm4_tunnel_encap_add() and
-xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
-
-net/xfrm/xfrm_output.c:xfrm4_tunnel_encap_add() {
-	...
-	if (!skb->inner_protocol) {
-		skb_set_inner_network_header(skb, skb_network_offset(skb));
-		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
-	}
-	...
-}
-
-For a decapsulated SKB_GSO_FRAGLIST GRO packet (where inet_gro_complete()  
-set
-skb->inner_protocol, while tcp4_gro_complete() returned early on is_flist
-without calling tcp_gro_complete() to set inner_transport_header),
-inner_transport_header is left unset when xfrm4_tunnel_encap_add() pushes  
-the
-outer IP header.  qdisc_pkt_len_segs_init() then sees a negative or invalid
-skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and  
-drops
-it with SKB_DROP_REASON_SKB_BAD_GSO.
-
-https://lore.kernel.org/all/sashiko-outbox-239682@kernel.org/#t
-
+> Best,
+> Bobby
