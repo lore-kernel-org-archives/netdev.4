@@ -1,41 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368865;
-	b=avJQcQJBmmICay9jGWNmSvpy621wZo8+2nDVPNGfP557+IDab+de0Szb/O5QRz1vQFzM
-	 az/ps5CTcZNajGC6TTRVz3IFfmfLJeGluOEv4vOQGWPRUJRMrMQpaOIKlHqxmSVZ0bDQP
-	 6ud3UJxc3zscWwC1gTS3WgL80aBjYynHQhFKdZkfvTy/7OkY0mlko2gqagU7eYzgBfYg4
-	 qa+5iW4ZqRfdRlvVZiAcAOw83O0EgHsDmEcoUbWhRlTSv3w6n3j4metHMYsqpG5XNPniU
-	 s2Kj/xDwI10lcqvulVtW4svbZ861FTf5s2noxOS3m0lCxpanYO/dgeYN62qmwnLLx1A==
+	t=1796368880;
+	b=UsWr62HVzkJEQcUeZBx3yVxmp85jRWGZcFQGviYcmI5mz8PwUkuerZg+oR6LV0d6WOtr
+	 dmFfT/5uvSI7zyE6dtqn2mgDFdEloJmkb+rk/cXz/8dVJDYr/ekJG8HXB6Yp8nVTEWJ/L
+	 W2OHOTwpmuRkLP3AUulwxAfOCABYNvD+fRdmteZbyf7cT+FkVPBH3dPwZn7KQXu6hVeWh
+	 lX+vQ8ryQXOw1TpMFX5xyoeg05Z/Zic0S7CF2H37K7LrBWCWanBfH/1qpsrs7+dc9WPbG
+	 NDFCKeEygG4GAtI49uaT8ogpQWrgJXpay1acSVrM0bd3isHcLPMoluqjNXpxuTaxDSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368865;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=98r7bTwqsn6zp7jSTN/xyCXrHD0Rk4sOmk9bRDcERZE=;
-	b=j0ix4rhg9ICBubOSWPs2RHtj0swUq+8UtJKbA4JXRYelFM5p++chwR3XKtu7STKINnq7
-	 vWrc6G/IsWaArPQrlRq7TlmW+whmCw7CEN91jWc13CXjJX1N0OCv6RgSf9tgJop9CgMR/
-	 oz7nuRjTXGLUcf/tilUOwfAAkDt8C+nN0qBqcAbJatarqgcdXKgt9NyNwWDF5mwnFQZMC
-	 Ub7/ffHGxCErwy90EhcUpgqWRe+S8r+aP4b3k+lpBBTLvGM+mkr+Ndg3Gd7WgO4EL2OsZ
-	 01Md76FY1akQTjFyIFwrHNxx6Fedes7uUF0UcNROtPz3Gnung2knAlPc/ysAUfB95Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368880;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0zvOSq/0M2yTd57kOj8gcpktp0NXonE8SLwXDejid6A=;
+	b=DsfCsKxn/qGofUex3BCdGBHak+bNVYXM7O4N2+TZcR52exD8lvbaSc2jwBObrjKH828F
+	 hSRPM57r3Rgs9wfhdXsNTWKnjPvBft83/REjI5NcW0mCuOkhc9taNlXUvSSnLoJgcoUTk
+	 TX4oY/azSI/+k0qa96rKXfr1Vv+QndWUSuCAEm/boO3NWro7/Oovu4243gpTFFRDG5JBg
+	 27xcW7AAJer1IXaPA7EoBN7bScrpz1Dt1BKE0tY8gH+xt53WguSxF5fnpzTbt/59qG9c2
+	 B9KGFKQbh4Oj15FmqoU4E734nT2dPh+iuHtX7ThY98YLUoxaLXOT9W4fKW+FFsvPR3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.52
-Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fJsDYLFD;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F91606A322;
-	Fri,  4 Dec 2026 07:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F91606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07449161|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.01635-0.000836693-0.982813;FP=16204260130053686007|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kGRZPLa_1796368850;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGRZPLa_1796368850 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 15:20:52 +0800
-Message-ID: <55fa1201-f1c1-49f0-a9b5-fca1efc95f5e@motor-comm.com>
-Date: Fri, 4 Dec 2026 15:20:49 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D378606A333
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D378606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fJsDYLFD
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0zvOSq/0M2yTd57kOj8gcpktp0NXonE8SLwXDejid6A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796368877; v=1; x=1796973677;
+ b=fJsDYLFDSYCvq/eEFNOHUyuUVyo8xZy8ROa90+m+n8Q7sR3kziLubTTL2j+JO0IsQ5FoJOms
+ OdN3krdGMKQ3XGZi/gQ9hI0Y2iOnRDeuJyUJfOUVWp1yQ+cmcXDLJux7aqhmzU71dySQvfORObN
+ ijV74QLv48OMtQ3/S//N8OKk=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c485b875999002de;
+	Fri, 04 Dec 2026 07:21:17 +0000
+X-Mizu-Trace-ID: c485b875999002de
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
+Date: Fri, 4 Dec 2026 15:21:08 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -45,130 +58,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm
- YT8824 PHY package
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com
-References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
- <179635601335.3146.13283218503536356094@kernel.org>
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay arithmetic
+To: Alireza Asgari <alireza@asgari.net>
+Cc: netfilter-devel <netfilter-devel@vger.kernel.org>,
+ linux-mm <linux-mm@kvack.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Pablo Neira Ayuso
+ <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Shuah Khan <shuah@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Vladimir Davydov <vdavydov.dev@gmail.com>,
+ Chris Down <chris@chrisdown.name>,
+ Zhang Jiao <zhangjiao2@cmss.chinamobile.com>, Song Hu <husong@kylinos.cn>,
+ cgroups <cgroups@vger.kernel.org>, netdev <netdev@vger.kernel.org>,
+ linux-kselftest <linux-kselftest@vger.kernel.org>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net>
+ <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
+ <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
 Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <179635601335.3146.13283218503536356094@kernel.org>
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
-On 12/4/26 11:46, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+2026/12/3 10:19, Alireza Asgari:
+> Hi Hui and Zhang Jiao,
 >
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> I saw your discussion about combining the memory.high fixes here:
+> https://lists.openwall.net/linux-kernel/2026/11/18/558
 >
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> I worked on the same delay calculation in my NFQUEUE RFC. One case
+> that might be useful for your combined fix is a task with one page of
+> deferred debt when usage is three times memory.high. At HZ=250 the
+> expected delay after the final clamp is 500 jiffies (two seconds).
 >
-> - [Medium] In motorcomm,yt8824.yaml, the description of the external
->    (10g-qxgmii) mode says the address can vary, but the schema fixes it.
+> The case is in memcg_high_test_delay() in patch 3 of my RFC.
+> https://lore.kernel.org/all/20261115-b4-nfqueue-memory-accounting-v1-3-b9cc30819997@asgari.net/
 >
-> --
+> Would it be useful if I adapted that test for your series?
 >
-> dt-bindings: net: Document Motorcomm YT8824 PHY package
+> Thanks,
+> Alireza
 >
-> This patch adds a binding for the Motorcomm YT8824 quad PHY package. It
-> builds on ethernet-phy-package.yaml and adds a new
-> motorcomm,package-mode property to choose internal or 10g-qxgmii mode.
-> It also adds a maintainer and an F: entry to the MOTORCOMM PHY DRIVER
-> section in MAINTAINERS.
->
->> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
->> new file mode 100644
->> index 0000000000000..1065e5382670f
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-> [ ... ]
->
->> +  motorcomm,package-mode:
->> +    description: |
->> +      PHY package can be configured in 2 modes:
->> +      - internal: YT8824 is embedded in the switch, using
->> +        an internal interface to the MAC. The member PHYs are
->> +        fixed at MDIO addresses 4..7 and the shared top
->> +        extended register block is at address 9.
->> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
->> +        connected via 10G QXGMII. The member PHYs start at
->> +        the base MDIO address and the shared top extended
->> +        register block is at base + 4.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [ internal, 10g-qxgmii ]
->> +
->> +  reg:
->> +    description:
->> +      The absolute MDIO address of the YT8824 shared top extended
->> +      register block.
->> +      For internal mode, this is fixed at 9;
->> +      For external mode, it is the base MDIO address of the four
->> +      member PHYs plus 4, where base is typically 0x0.
->> +      Note that this is NOT the reg of the first member PHY.
-> [ ... ]
->
->> +  - if:
->> +      properties:
->> +        motorcomm,package-mode:
->> +          const: 10g-qxgmii
->> +    then:
->> +      properties:
->> +        reg:
->> +          const: 4
-> [Severity: Medium]
-> Do the text and the schema agree for the 10g-qxgmii case?
->
-> The motorcomm,package-mode description says the member PHYs "start at the
-> base MDIO address" and the top block is "at base + 4". The reg description
-> says base is "typically 0x0". Both suggest the base can be something other
-> than 0.
->
-> This branch sets reg to const 4, so 0 is the only base that passes the
-> schema. The parent ethernet-phy-package.yaml allows any reg from 0 to 31:
->
->    reg:
->      minimum: 0
->      maximum: 31
->
-> So the limit to 4 comes only from this binding.
->
-> Suppose an external YT8824 is strapped to a non-zero base, for example
-> PHYs at 8..11 with the top block at 12. Would its DT fail
-> dt_binding_check? It also seems that two external YT8824 packages could
-> never share one MDIO bus in a schema-valid DT.
->
-> The driver patch later in this series ("net: phy: Add driver for
-> Motorcomm Quad 2.5GbE phy") makes the same assumption.
-> yt8824_utp_shared_group() in drivers/net/phy/motorcomm.c hard-codes a base
-> of 0 for non-internal mode:
->
-> 	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
-> 		base = 4;
-> 	else
-> 		base = 0;
->
-> 	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
-> 		return -EINVAL;
->
-> The schema and the driver match each other, but neither matches the
-> binding text. The binding is unchanged at the end of the series.
->
-> This is new DT ABI, so which one is intended? If the hardware supports a
-> variable base, could reg be a range, with driver support for that base?
-> If the external base is hard-wired to 0, could the text say so and drop
-> the "base" and "typically 0x0" wording?
-okay, will be fixed in next patch.
+Hi Alireza,
+
+Yes, please -- that would be very useful. Your case (nr_pages=1, usage=3x
+high, 500 jiffies at HZ=250) is a good baseline for the normal path and the
+final clamp, and would catch any unintended behaviour change from the
+rework.
+
+Could you also add a case that triggers the u64 overflow, which is what 2/2
+fixes? Once usage is far enough over high, max_overage * max_overage * HZ
+wraps and the penalty can come out small or even zero. The changelog's
+example is memory.high = 1 page with usage = 2049 pages (max_overage =
+2^31); the unpatched code wraps there, while the fix should saturate at
+MEMCG_MAX_HIGH_DELAY_JIFFIES. Asserting the delay is 2*HZ for that case
+would cover the overflow directly.
+
+I've just sent v2 of the series and Cc'd you on it. Happy to review the
+adapted test.
+
+Best,
+Hui
