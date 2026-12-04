@@ -1,126 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347051;
-	b=sqpmJtAzm3s6n6IvvgrPfxSbeb3duj5DIKdUDbK+PcyGZ9q0lNGz2dvEsLgaTYO6cATs
-	 L4ioIDc51CleXfZdMAExj+uH+BkBCAxV4iijccAJ15v3K2Ii4XMIsy2oie2to3urj7ASO
-	 vpZNCpeJnyHpm2FKjWG/3DGXs9jf/xCjZl1/NAtIJEx5mGvdEFNXF34mTUf/4Dg3Yq5KD
-	 TwWcjeL7FSXtdY8EtmMCMbevP4eE+kdaq2GlXk6E560M8Ik4z0AjjHqyIXnIfwzFMEHkH
-	 138lAZgB5DK5lboxtTIM2DxuNLl6L3snUZkxfl4k+5cfpnNBjk6s2XDFipjBNGM34Rw==
+	t=1796347397;
+	b=VGeNWjedJMnlhe8Fm8r7W3rULfOkoT0MzYkOQ+tm4I+hooBgV/ofPUuQiG0Y8wVT10FT
+	 /LWceCco8lxijKrep0gpilJEqUP7RnW0blzsjJJ1+vciEZEvUg/UUU1gmjg61dSwZqwhf
+	 6wFC2T7Z8u8F1sZw6uGecYmZ5HKv5tNcGuJ8eBJDeMvXraMk8RlW7AYt8JhxWjJc8aIZU
+	 UQnjp8yfXsU2OxUdexStyVaEQbq9E5Ro+PCFrcyYwl2ord53rBHGCrxWYLeg0OuCNpOYi
+	 v1LU+pDw1LZIQNeiV2yu2pQ6HGwNNPxEpFZWUNeWjPw6Ct0qrsu/IBIpI579wTtwtSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347051;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 References:In-Reply-To:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:Thread-Index:
-	 Content-Language:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KQlfF8zus8ZXjmExdT28OzauUcxc14Y1UuVamFq/ncQ=;
-	b=QlGVlmXUfUNltFHIu+Ab5PUsQp0lFknYlD0j2louUYIk8IIrCYkhQBTa1buv5tKxDxIN
-	 IMXxfBY9upSe7bp1hXz6lOSbKwvSt8PM0Mnkt8KccOVEH8yauYlDurs/xW8Cq6fbZusgr
-	 VTk0HAOEjtmMNw/mMEbbUv6BuyOBd8SoDKVwoB+51Va9PZyfkHl7tmtiEdf9RGFW8R3Bf
-	 JblwN6JmzkK+bPqwqywCF5AlGjZFnBlPstEovePI1Hh0v1FJ6XwRm+zEkLyELjaHYaWJc
-	 LICNMdFsHYSSatdIQ/w1XQVxZneWCtN/6EJN01QNFiXRUQBiSOO2P6hpiVcSugJguDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347397;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=c6iXZTbIGwPnr8nrsDrdbA0jTMs0w8KQiV3Lmg/N1xg=;
+	b=nIhFkqkv/xcdG09mGUHOBOmwsTpUwKymUfYPyBUKKSa+PIVKweYRkswtjSTrqwdcI0k5
+	 qBYGjz4IdbQdXNrFdUxnXSjcERmzHcjpva14GixA8u8bPmngHpbqBbTbLClKRCGkr8yPx
+	 9siKK2lEzRO8ygFD1ZthbrJZmHVm2BBS4JgZXbCqcGxiEZnrL/NPZI/2zHncMkgEZJJNz
+	 L4H/5JX+mQH7Bk0KjbZ3eoawwKNw6h3OSnEE2toOELnOURjIK77o75suU4oXpUS5f4uog
+	 EZWUaQkCh5PpFUVztHrbVdVQG8yJTp8kUYv4qMLxgBjlnq5imMFm3eBnO9xhlX4rhKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ldwUZT5E;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G0tBlTGb;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBn9DFE0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B58606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B58606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC40606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 01:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ldwUZT5E;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G0tBlTGb
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40l6kQ3060916
-	for <netdev@vger.kernel.org>; Fri, 4 Dec 2026 01:17:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KQlfF8zus8ZXjmExdT28OzauUcxc14Y1UuVamFq/ncQ=; b=ldwUZT5EJ4crovW8
-	OkDSMPw4O7qMOAE3cuybEGqap7ijXps9uGNc7RVjG/pTQIns1m8revk/5wOoPArc
-	z6E8CI/qZV/HnI715NzpVEGCSCu/fQeGMKB4qsFIkDPwDsb+W7Ne8QkoCyouiJeh
-	pRk1i74tp831mrHCVz0af42Kss2n8ggh5xcFXKzJkonzRpVHZTfdMNsYiY/L6Bm4
-	cfPdGT13b2z+49yLz9yaarQPgG+QgOnaz/oiJHCTV7autfZFT27NFPI/wPMccoUe
-	qppW/CA4RepKcRjE1wHDVfWIKABs4xVYdsUIWuY5YfHFH62opOJarUXmV87H2AmR
-	U1Opbw==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg250wq0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 01:17:29 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f81059so230980c88.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 17:17:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796347049; x=1796951849; darn=vger.kernel.org;
-        h=content-language:thread-index:content-transfer-encoding
-         :content-type:mime-version:message-id:date:subject:in-reply-to
-         :references:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KQlfF8zus8ZXjmExdT28OzauUcxc14Y1UuVamFq/ncQ=;
-        b=G0tBlTGbZlpjZnGJLaGJpw9AMduuKaWwD983FkBASLn4cRM3H2g7jfph4Qs0bZs5EF
-         RqhUA8X8gQiZ0Tt5SjRsdy+/INUy9hjt/2yYobunN9Y6PNsaYDT6Sg0XqLX5P6alB8ij
-         tLcccjQ37GV2Hq7uKkczC6KM69ydLmLiNm9XpQItVwGcjI9MSfaZofj0YMo98bkvdb08
-         /pKVtejsbVYLtgEAwZPCruVkDJq0WuZn4Px309HvQ82XPelkrvMBryhZvd/lbEmQM4e8
-         xviRySLr2gAsJiqUUgdS0prYtJqppj2gel8oDl0IHWYJ0guyWQX0ya06g9vDpHaxvYMb
-         BNRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796347049; x=1796951849;
-        h=content-language:thread-index:content-transfer-encoding
-         :content-type:mime-version:message-id:date:subject:in-reply-to
-         :references:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KQlfF8zus8ZXjmExdT28OzauUcxc14Y1UuVamFq/ncQ=;
-        b=pAj1yDt0Cz8n/7Lt6FxKNy+x3gCkfsHesjqlwEyveXh6DwjDKZja9GTAm84wp5Q/CA
-         eqOPFM1n4gXX7YLI08BgFQDvNZcueKp8E0knYf/Fi2vJYPDl9tpNyDUPrtA8X+QkuX/1
-         2/sY1Id82d2PDZ1K2um2rOHMpfhg8BSQ+pOvBPV3EmRW6akstQgENW5B38L1HC7bwkDJ
-         dYTXfJ2Ak+6I3djIfgTDDuUFAQORwdspuLq7nZn8lsefpSSaZtfBmXglxG/pvVs/jxnv
-         i2uz9j9PXK60I1kKfGwIUqNfVAUJ2FszvVijHxBr7U24CKu8a9x9kmSGW/sdi/bP4Khh
-         0nPA==
-X-Forwarded-Encrypted: i=1; AL+hErEH9OcsfoztG/Xab+Q5BO53KSo1gIJgT7V0X6uX44sLU3l5SpKtK6KwQ6BeJNgG5werWOBl8vA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80YTBKJB7mtjCAGy6hGwRuabOrJW0whzEClyp4JG00Y1X4ja1Y
-	hfkbEh81BQjCqOUs6vLbGfJ36FUNtXmXhGy+t8g3A0KZzDddAh174B2w/M8CTdf8mrhndNkZqIJ
-	fjyQvxbTEwgB/XHJN32+VAX49l3my1axOyAWRMWNKAP/FOangVL/r9obRZMA=
-X-Gm-Gg: AZFdTZcm0QftwA1wPxJfzhi98uZFsates3+MxZON/KTM0ziysdd6X7XqF/XA5A0rzLR
-	xdntBueLxPKUdUDdJdla5L36GGd4CQD7kufZQVVAS0w6l+wGtDmHSJcFFBUAFcRh3oOtx+rvYCG
-	BfsfZ2pywtJ2AqWEcCwnL7PC9iIKZ6mdSJ/RXLQ16LP3ZFSl4rIwlWAsuyJSsJiSn+WaHwH9dDs
-	eMzvNZg5rTk5j7wiZbwUXilBTNK4w255Du66DjqP/I+w51g13QAKv5PZOUjuP7OiwCCYCPX2h74
-	SCH286Ia/YTaEAWKqeHOpTUXw4nFVBor7J3luj92BTzOJHofaCvlf4hQdH3wXWhccii9luniy08
-	uPn3SVTLF4e7g6o3wkJvkmEXBfVtCkSXclKlG+EmP2ok1NH3YjzTst8G6vxNFGqBgj/y051TYxk
-	yQoBE0IV3AZ5TkzZ4hHXFFqJQKVB7q2mzvr1/JwFnt
-X-Received: by 2002:a05:701a:cc95:20b0:1b5:bcda:2c7e with SMTP id a92af1059eb24-1b5d7114b2dmr555844c88.16.1796347048498;
-        Thu, 03 Dec 2026 17:17:28 -0800 (PST)
-X-Received: by 2002:a05:701a:cc95:20b0:1b5:bcda:2c7e with SMTP id a92af1059eb24-1b5d7114b2dmr555814c88.16.1796347047734;
-        Thu, 03 Dec 2026 17:17:27 -0800 (PST)
-Received: from QCOMk1gASIiYhG (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm2215898c88.4.2026.12.03.17.17.26
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 17:17:27 -0800 (PST)
-From: <subash.a.kasiviswanathan@oss.qualcomm.com>
-To: "'Antonio Quartulli'" <antonio@mandelbit.com>, <netdev@vger.kernel.org>
-Cc: "'Sean Tranchetti'" <sean.tranchetti@oss.qualcomm.com>,
-        "'Andrew Lunn'" <andrew+netdev@lunn.ch>,
-        "'David S. Miller'" <davem@davemloft.net>,
-        "'Eric Dumazet'" <edumazet@kernel.org>,
-        "'Jakub Kicinski'" <kuba@kernel.org>,
-        "'Paolo Abeni'" <pabeni@redhat.com>,
-        "'Daniele Palmas'" <dnlplm@gmail.com>,
-        "'Koen Vandeputte'" <koen.vandeputte@citymesh.com>,
-        =?utf-8?Q?'J=C3=A9r=C3=A9my_Jean'?= <Jeremy.Jean@oss.cyber.gouv.fr>
-References: <20261130220200.3378310-1-antonio@mandelbit.com>
-In-Reply-To: <20261130220200.3378310-1-antonio@mandelbit.com>
-Subject: RE: [PATCH net-next v3 0/3] net: qualcomm: rmnet: fix TX aggregation bugs
-Date: Thu, 3 Dec 2026 18:17:26 -0700
-Message-ID: <000101dd838d$39b4cac0$ad1e6040$@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBn9DFE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192FB1F000C2;
+	Fri,  4 Dec 2026 01:23:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796347397;
+	bh=c6iXZTbIGwPnr8nrsDrdbA0jTMs0w8KQiV3Lmg/N1xg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PBn9DFE03YkoSH+dmMo0kKjcacjNmabufpUpegMdvTDR6FyjR5QSpOV9aR4+6978e
+	 ar0msw5teKGF41Le00JW/ozN347M0bE9RZnSoXx6XQV6b3wI4BA4yhWim7JvCC0FmM
+	 85bw+NL0BJZknqLotMtlVTLMVrmQOyBNIHNp7ouT2dW09knASQ8h3Vk6BkO8R9OcKW
+	 PEyqZt8YiQhW0NndcyAosHRa8pHOjJcwbFREG8/OrwmKZ2DCFZOncY4PJ7WCSQMUm0
+	 XcZvk9WwxWppqTyeHGIlErqAJVXElZ+drIJ5b1xDxK8oaCOhpbyNU8Yy6l1yymMJDg
+	 UNlGwfnYGk5UQ==
+Subject:
+ Re: [PATCH v2 3/3] net: use dev_err_probe() for MDIO bus registration errors
+From: netdev-bot+sashiko@kernel.org
+To: 18255117159@163.com
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, netdev@vger.kernel.org
+Date: Fri, 04 Dec 2026 01:23:16 +0000
+Message-ID: <179634739656.3146.5446342040655643355@kernel.org>
+In-Reply-To: <20261201042302.846523-4-18255117159@163.com>
+References: <20261201042302.846523-4-18255117159@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,106 +63,285 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQGWj1dnFdTy5cQ6gTL5NdLOT2q1MLfZ+yDQ
-Content-Language: en-us
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAwNCBTYWx0ZWRfX08YSDIOtUhLt
- zTD0PpDexzWHeZ1T1tQADGWguYEUBlz6kJr6Ec5zdI6d3amJY7Cyu+awmoZmmVwmzevRyzd//XJ
- shR1HtDG6RClTDPwlprIQA8alvEu6QI=
-X-Authority-Analysis: v=2.4 cv=Z655j3RA c=1 sm=1 tr=0 ts=6b1214a9 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=R7-U5TooAAAA:8 a=EUspDBNiAAAA:8 a=J1Y8HTJGAAAA:8
- a=20KFwNOVAAAA:8 a=pGLkceISAAAA:8 a=QFAKVwsTAAAA:8 a=0QSgLu1HZP6B0CLXhm0A:9
- a=QEXdDO2ut3YA:10 a=vBUdepa8ALXHeOFLBtFW:22 a=0qitgU11kHl69ATa7WPA:22
- a=y1Q9-5lHfBjTkpIzbSAN:22 a=wXmVC0lu8MC-e5yWuEYI:22
-X-Proofpoint-ORIG-GUID: uNi2cHq3q_C25SHEFJbPClvnjcfWEMp_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAwNCBTYWx0ZWRfX5GihZBUr/g0w
- wzI2aemCEd4QFaCPTX567VSeL9BJayBKZUwieuzuO/v1UlwItQaajPN+STq0Hhe0dhUMdV3pOgV
- RJz/veACrSuSQOpPrKEsOWGIFlHho4eY75HRD9ZynirI7/VPr9AK3InEo5UpNHNeYkUVism4Fx5
- 9L2WcYl/eqFxuID1Ymx0HZBwDQcDWlwG/2yoYcZbumiINYxle4lLdjETO6wNL880gYIuDlkKttc
- i9eM9GVfDVMVuKzDrVrQj5w3TaoNUCS4BOuqxZESgyuW+MPsz5hpCyw3wlIJwSmhrMC2cvtQXf7
- U2i5zyV7ubOpkW5vB4ciCIgaTgxwhbpFjYGPHIOd9a6iUSBc9CzoCB/NxXNrt6UQuZGGAKb8Zt+
- hv33qAkE5F2+5hrPJY+8ybrDMjUisynklZgwm+7UcuNcQC7+vS/grZo0bSuEo8JpnAnASK+hxTj
- GUWCLp5lIlBLQ1aF4Fg==
-X-Proofpoint-GUID: uNi2cHq3q_C25SHEFJbPClvnjcfWEMp_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 clxscore=1015 suspectscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612040004
 
-> -----Original Message-----
-> From: Antonio Quartulli <antonio@mandelbit.com>
-> Sent: Monday, November 30, 2026 3:02 PM
-> To: netdev@vger.kernel.org
-> Cc: Subash Abhinov Kasiviswanathan
-> <subash.a.kasiviswanathan@oss.qualcomm.com>; Sean Tranchetti
-> <sean.tranchetti@oss.qualcomm.com>; Andrew Lunn
-> <andrew+netdev@lunn.ch>; David S. Miller <davem@davemloft.net>; Eric
-> Dumazet <edumazet@kernel.org>; Jakub Kicinski <kuba@kernel.org>; Paolo
-> Abeni <pabeni@redhat.com>; Daniele Palmas <dnlplm@gmail.com>; Koen
-> Vandeputte <koen.vandeputte@citymesh.com>; J=C3=A9r=C3=A9my Jean
-> <Jeremy.Jean@oss.cyber.gouv.fr>; Antonio Quartulli
-> <antonio@mandelbit.com>
-> Subject: [PATCH net-next v3 0/3] net: qualcomm: rmnet: fix TX =
-aggregation
-> bugs
->=20
-> Fixes for rmnet TX aggregation bugs still present in net-next. Each =
-commit
-> message includes a reproducer; all three were reproduced in a VM =
-(KASAN,
-> kmemleak, DEBUG_OBJECTS) before the fix and are gone after it.
-> Patch 2 needs a debug udelay() to widen the race window, patch 3 a =
-32-bit
-> kernel. The bugs were found while reviewing [1] and reproduced with AI
-> assistance.
->=20
-> Patches 1 and 2 build on 7bcccc40cdb5 ("net: qualcomm: rmnet: bound TX
-> aggregates on byte-limit update"), which touches the same lines.
->=20
-> Changes in v3:
-> - patch 1: refresh the timestamps on retry and flush at most once per
->   skb (Sashiko)
->=20
-> Changes in v2:
-> - drop patches 4-6, already fixed in net-next by 0af0e210b5bd and
->   4f89bcfa1e16
-> - rebase on net-next, retarget to net-next like the related fixes
->=20
-> [1] https://lore.kernel.org/netdev/20261002143529.3217189-1-
-> koen.vandeputte@citymesh.com/
->=20
-> v2: https://lore.kernel.org/netdev/20261127150827.785753-1-
-> antonio@mandelbit.com/
-> v1: https://lore.kernel.org/netdev/20261126163219.1744750-1-
-> antonio@mandelbit.com/
->=20
-> Antonio Quartulli (3):
->   net: qualcomm: rmnet: recheck the aggregate after flushing it
->   net: qualcomm: rmnet: always arm the flush timer for a new aggregate
->   net: qualcomm: rmnet: fix TX aggregation timeout overflow on 32-bit
->=20
->  .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 19 ++++++++++++++---
-> --
->  1 file changed, 14 insertions(+), 5 deletions(-)
->=20
->=20
-> base-commit: 02e8a63b4685a4321c60d562edabecc097f4a0d9
-> --
-> 2.56.1
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-For the series -
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
-Reviewed-by: Subash Abhinov Kasiviswanathan =
-<subash.a.kasiviswanathan@oss.qualcomm.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] The commit message says the patch stops callers that propagate
+  the error from printing a misleading message on every -EPROBE_DEFER.
+- [Medium] The patch converts xemaclite_mdio_setup() to dev_err_probe(),
+  but its only caller, xemaclite_of_probe(), ignores the return value:…
+- [Medium] eth: fbnic: dev_err_probe() in fbnic_mdiobus_create() with
+  dropped error
+- [Medium] net: hns3: dev_err_probe() in hclge_mac_mdio_config() outside
+  probe
+- [Low] rtl83xx_setup_user_mdio() is a shared helper, and this patch
+  converted its error print to dev_err_probe().
+- [Low] Several converted DSA call sites run from ds->ops->setup rather
+  than from their own device's probe: mv88e6xxx_mdio_register() via…
 
+--
+
+net: use dev_err_probe() for MDIO bus registration errors
+
+This converts the error prints after mdiobus_register(),
+of_mdiobus_register() and devm_mdiobus_register() in many network
+drivers to dev_err_probe(). The goal is that -EPROBE_DEFER no longer
+produces an error-level message on every deferral. Callers that run
+before netdev registration, or that drop the error, are meant to keep
+their existing prints.
+
+> net: use dev_err_probe() for MDIO bus registration errors
+>
+> Several callers of mdiobus_register(), of_mdiobus_register() and
+> devm_mdiobus_register() log the error with dev_err()/netdev_err() or
+> similar.  When __mdiobus_register() returns -EPROBE_DEFER, the callers
+> that propagate the error would otherwise print a misleading message on
+> every defer.
+
+[Severity: Medium]
+Is this goal met for all the helpers converted here? Several of them are
+wrapped by a caller that prints its own unconditional dev_err() when the
+helper fails. A deferred probe therefore still logs at error level on
+every retry, and only the inner, more detailed message is silenced.
+
+The ksz_mdio_register() callers are ksz8463_setup() and ksz8_setup() in
+ksz8.c, and ksz9477_setup() in ksz9477.c:
+
+	ret = ksz_mdio_register(dev);
+	if (ret < 0) {
+		dev_err(dev->dev, "failed to register the mdio");
+
+lan937x_setup() does the same after lan937x_mdio_register().
+
+rtl8365mb_setup() after rtl83xx_setup_user_mdio():
+
+	ret = rtl83xx_setup_user_mdio(ds);
+	if (ret) {
+		dev_err(priv->dev, "could not set up MDIO bus\n");
+
+mlxbf_gige_probe() after mlxbf_gige_mdio_probe(), which also prints the
+-EPROBE_DEFER value:
+
+	dev_err(priv->dev, "probe: mdio_probe failed: %pe\n", ERR_PTR(err));
+
+spl2sw_probe() after spl2sw_mdio_init():
+
+	dev_err(&pdev->dev, "Failed to initialize mdio bus!\n");
+
+tn40_probe() after tn40_mdiobus_init():
+
+	dev_err(&pdev->dev, "failed to initialize mdio bus.\n");
+
+-EPROBE_DEFER can reach these callers in two ways:
+
+- ksz_mdio_register() returns it when of_mdio_find_bus() fails.
+- __mdiobus_register() returns it when devm_gpiod_get_optional(&bus->dev,
+  "reset") defers, for a DT bus whose GPIO provider has not probed yet.
+
+For OF buses, __of_mdiobus_register() also passes through child PHY
+registration errors other than -ENODEV.
+
+Should these outer dev_err() calls be converted to dev_err_probe() as
+well, or dropped now that the helper reports the error?
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
+> index 425fd2d22c289..bbbe524016077 100644
+> --- a/drivers/net/dsa/mv88e6xxx/chip.c
+> +++ b/drivers/net/dsa/mv88e6xxx/chip.c
+> @@ -3896,7 +3896,7 @@ static int mv88e6xxx_mdio_register(struct mv88e6xxx_chip *chip,
+>  
+>  	err = of_mdiobus_register(bus, np);
+>  	if (err) {
+> -		dev_err(chip->dev, "Cannot register MDIO bus (%d)\n", err);
+> +		dev_err_probe(chip->dev, err, "Cannot register MDIO bus\n");
+>  		mv88e6xxx_g2_irq_mdio_free(chip, bus);
+>  		goto out;
+>  	}
+
+[Severity: Medium]
+The commit message says callers that "drop the error and continue"
+keep their existing dev_err() calls. Isn't fbnic_mdiobus_create() one
+of those? Its only caller, fbnic_probe(), does not propagate the
+error:
+
+	if (fbnic_mdiobus_create(fbd))
+		goto init_failure_mode;
+
+and init_failure_mode always returns 0, so that devlink stays
+registered for firmware updates:
+
+init_failure_mode:
+	dev_warn(&pdev->dev, "Probe error encountered, entering init ...");
+	...
+	return 0;
+
+A deferral here therefore never leads to a retry. With dev_err_probe(),
+an -EPROBE_DEFER from devm_mdiobus_register() is logged only at debug
+level, and -ENOMEM is not logged at all. That leaves only the generic
+init failure mode warning, with nothing saying that the MDIO bus is
+the reason networking is unavailable. The old message also printed the
+errno, which is now gone for those cases.
+
+On -EPROBE_DEFER, dev_err_probe() also kasprintf()s a reason into
+fbd->dev->p->deferred_probe_reason. fbnic_probe() returns 0, so the
+device is never on the deferred list and driver_deferred_probe_del()
+never clears the reason. device_release() does not free it either, so
+the string leaks.
+
+Should fbnic_mdiobus_create() keep dev_err() with the errno, in line
+with the exclusion described in the commit message?
+
+[Severity: Low]
+Does dev_err_probe() attach the deferral reason to the right device
+here? mv88e6xxx_mdio_register() runs from mv88e6xxx_setup(), which is
+ds->ops->setup, not from the probe of chip->dev itself.
+
+The same applies to ksz_mdio_register(), lan937x_mdio_register(),
+mt7530_setup_mdio(), vsc9959_mdio_bus_alloc(), vsc9953_mdio_bus_alloc()
+and rtl83xx_setup_user_mdio().
+
+In a multi-switch DSA tree, dsa_tree_setup() runs setup for every switch
+from the probe of whichever switch completes the tree last:
+
+dsa_switch_probe(B)
+  dsa_tree_setup()
+    A's ds->ops->setup()
+      dev_err_probe(A's dev, -EPROBE_DEFER, ...)
+
+The driver core defers only B, but device_set_deferred_probe_reason()
+kasprintf()s a reason string onto the private data of A's device. A is
+never on the deferred list, so driver_deferred_probe_del() never clears
+the string. device_release() also frees the device private data without
+freeing deferred_probe_reason.
+
+Each retry frees the previous string before storing a new one, but the
+last string is leaked. devices_deferred also shows B with no reason,
+while the reason is stored on A.
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
+> index ad42c05d0a88d..913220827fae7 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx.c
+> @@ -120,8 +120,8 @@ int rtl83xx_setup_user_mdio(struct dsa_switch *ds)
+>  
+>  	ret = devm_of_mdiobus_register(priv->dev, bus, mdio_np);
+>  	if (ret) {
+> -		dev_err(priv->dev, "unable to register MDIO bus %s\n",
+> -			bus->id);
+> +		dev_err_probe(priv->dev, ret, "unable to register MDIO bus %s\n",
+> +			      bus->id);
+>  		goto err_put_node;
+>  	}
+
+[Severity: Medium]
+Is hclge_mac_mdio_config() always reached from the probe of
+mdio_bus->parent? It is called from hclge_init_ae_dev(), which is the
+init_ae_dev callback of the hclge ae_algo, and hns3.ko and hclge.ko
+are separate modules.
+
+Suppose hns3_probe() runs before hclge.ko is loaded. Then
+hnae3_register_ae_dev() only adds the ae_dev to hnae3_ae_dev_list,
+and the PCI probe completes. Later, hclge_init() calls
+hnae3_register_ae_algo(), which runs init_ae_dev() for the pending
+devices from module_init and drops the error:
+
+		ret = ae_algo->ops->init_ae_dev(ae_dev);
+		if (ret) {
+			dev_err(&ae_dev->pdev->dev,
+				"init ae_dev error, ret = %d\n", ret);
+			continue;
+		}
+
+On that path an -EPROBE_DEFER from mdiobus_register() never leads to
+a retry. dev_err_probe() still demotes the message naming the MDIO
+bus to debug level, and for -ENOMEM it logs nothing. Only the outer
+generic message with the errno remains.
+
+On -EPROBE_DEFER, dev_err_probe() also kasprintf()s a deferred probe
+reason onto hdev->pdev->dev. That device is already bound and is never
+placed on the deferred list. driver_deferred_probe_del() never clears
+the reason and device_release() does not free it, so the string leaks
+and never shows up in devices_deferred.
+
+Should this call site keep dev_err(), since hclge_init_ae_dev() is not
+guaranteed to run in the probe context of this device?
+
+[Severity: Low]
+rtl83xx_setup_user_mdio() is also called from rtl8366rb_setup(), which
+turns any failure into -ENODEV:
+
+	ret = rtl83xx_setup_user_mdio(ds);
+	if (ret) {
+		dev_err(priv->dev, "could not set up MDIO bus\n");
+		return -ENODEV;
+	}
+
+Suppose devm_of_mdiobus_register() returns -EPROBE_DEFER, for example
+because the reset-gpios provider on the mdio node has not probed yet.
+The driver core sees -ENODEV and never retries.
+
+dev_err_probe() now logs the message naming the bus only at debug level.
+It also stores a deferred-probe reason on priv->dev. That device is never
+on the deferred list, so the reason never appears in devices_deferred.
+
+Could this leave a permanent probe failure with only the generic "could
+not set up MDIO bus" line, and nothing showing that a deferral caused it?
+The -ENODEV conversion predates this patch, but losing the error-level
+message on that path is new.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/xilinx/xilinx_emaclite.c b/drivers/net/ethernet/xilinx/xilinx_emaclite.c
+> index 4719d40a63ba3..8c24690f26b56 100644
+> --- a/drivers/net/ethernet/xilinx/xilinx_emaclite.c
+> +++ b/drivers/net/ethernet/xilinx/xilinx_emaclite.c
+> @@ -862,7 +862,7 @@ static int xemaclite_mdio_setup(struct net_local *lp, struct device *dev)
+>  	rc = of_mdiobus_register(bus, np);
+>  	of_node_put(np);
+>  	if (rc) {
+> -		dev_err(dev, "Failed to register mdio bus.\n");
+> +		dev_err_probe(dev, rc, "Failed to register mdio bus.\n");
+>  		goto err_register;
+>  	}
+
+[Severity: Medium]
+The commit message says callers that "drop the error and continue; those
+keep their existing dev_err()/netdev_err() calls". However, the only
+caller of xemaclite_mdio_setup() ignores its return value:
+
+xemaclite_of_probe() {
+    ...
+	xemaclite_mdio_setup(lp, &ofdev->dev);
+    ...
+}
+
+of_mdiobus_register() can return -EPROBE_DEFER here, either from a
+deferred reset GPIO in __mdiobus_register() or from a child PHY
+registration in __of_mdiobus_register(). In that case the probe
+continues and the netdev is registered without its MDIO bus. The only
+error-level message about this is now dev_dbg.
+
+dev_err_probe() also kasprintf()s a reason into
+ofdev->dev.p->deferred_probe_reason. The probe succeeds, so the device is
+never on the deferred list and driver_deferred_probe_del() never clears
+the reason. device_release() does not free it either, so the string
+leaks.
+
+Should this call site keep dev_err(), in line with the exclusion
+described in the commit message?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201042302.846523-1-18255117159%40163.com
