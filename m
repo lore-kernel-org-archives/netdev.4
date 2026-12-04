@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379899;
-	b=y78TbcMxYbMg85U00LmAx/Tmy2B2UxBVIaAVCMGbGUaByNwAqXkbvvB8TfWEltA1Sqak
-	 8lv1n6EZ/A/YmnSr1pf8Eiia3JYOAv+AVQc0DOmaq+dlw90aA1+OAWtdGbRQ95XkOoxZK
-	 g3yoiVAq5JBFHqG8qMAShdqwBOoioAwUDeMLM/bDBkViMJauy/bQx5tNsRYAZEI9RQGvr
-	 28/LNgaZIGhs9fkKHgdHQhQ7N93fEkk92TbW/4NmdmJc48cfwgv/qZ49VgD0JPmcZ6mwv
-	 fkqgatCVdOgCgy7cNFcSoKLHpKB/Cq++PILAA5ATjoGuiKJu5xnLtRO5fLEW0onkYTg==
+	t=1796380115;
+	b=qPltsmQSuUQMWqHk7yq82HaJotJSS5W0i/U72yJTkQpdcCQ+/CIXQHF+tVJZ36h/TAFT
+	 /KB9rVtVkKw0zHSRWJ8dhJoWLHAxEU29YsIFPZM0cNEfOn9eYigSNo9YzhP7yneGx1KxY
+	 iV64Qm4xgbua+2RUBRLuE7src0BmO5Mmb9mR+2QvOBCUko59sRudjBK51pGqfDB9gXpDr
+	 UTIm0Or+VS+77G5SbI0oAzxVxikD97rSzGWdRl8m/am3N/Lpe4c/uh1+/l2W5a3Biik6y
+	 Ff4XmIzAlq+gnpLdvhzeF9sJm161ZKJlHEzji5DbQ7oU9PsM/KLyL9xYmvMgy6DNDjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379899;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Q8mHt4IMm52gbv64y/qDTvQUtXItMmkS1Q52t2MpML0=;
-	b=5UuGQTMdSCthKN+BkFf0NXydnHNM0uDjjCF8NSCKyA8yey5zcM6PnWaJMb9Ko7bhXnd6
-	 ubkJUSbloXwSOc39LXNEbjYiKwI20WrY5e4uD4Cd0XeSEFbmRkoIH4elKXDQNaZRUNR9R
-	 zlS1KLP4/Gj/pyv55VT84WV8kSCm2TN9QkPUmma8quKLmAknva/9WUxfvsvIWw8TBbuAW
-	 m/TEBo2/R4RiJJTID0bPgzp9iCvVE9bB8s+glSkDhHT+U0zzePDyJa/McW+dPiJikwUCL
-	 YRaPhqVQSU1yJtSuvnD2uoQkhH9gR+QUn4RkgenROHztmUnvavNJpqOPGmCp5ald6gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380115;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=E8nNZ245+Ytk/bW0hUKGnJjVfRSEQDYUEfIer0DrdyM=;
+	b=rT+zhmJnRrNs/rS5+T0RUQiYDX4cIydWtzSGlZhN8xu9jUyEQmARZAZh6TXH91kZuDh6
+	 wxy+F70YFEmElv8sl67UJ4cBDGLcywDF2TF0KtU07bzY01nmrVqWFv51I3I7r1PwjqLAI
+	 bpQgi4zVL/8EahLD//BeJHL9ET3F3GfRIjzXgwhRJd5Nb1nYC4KtRpG673H9M/+Xm+e7t
+	 Vs9aDGVi4f0YtMgOVDUzO/XnAhw6OYKzCUCSw7EOGr38Z5/5Nz3TGn9b+skHnOFw8UPAN
+	 Ilb9x/EpvoFqDCGJlAhVzr51qKaoewGoDPMtjfO9qdcr09iS6Nni0lKfhvOPaiP1+Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="Ejq/iDXq";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cfR3hOFJ;
+	arc=none smtp.remote-ip=91.218.175.111
+Received: from mta0.migadu.com (out-111.mta0.migadu.com [91.218.175.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C83C606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C83C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED8606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Ejq/iDXq
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261204102456euoutp020477b5e227de9cb522f643394f5e511f~uBf_ApB4L3217132171euoutp02g
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:24:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261204102456euoutp020477b5e227de9cb522f643394f5e511f~uBf_ApB4L3217132171euoutp02g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796379896;
-	bh=Q8mHt4IMm52gbv64y/qDTvQUtXItMmkS1Q52t2MpML0=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=Ejq/iDXqLkQu7DcvsXMGnvXlnrlq8yUaJ7jrD/sCuOjivGR/vw3qIfNHqDf+wDsj+
-	 VCcDQNVuhRGH2H5/kiiHi4ffRJkx+EvPKUWcIG5opcR0yreZbvqldLGJQGgH9nVRv8
-	 YtHIqZhCp+tLsWmWyh+E5B/hBYrN2uj37fVkkLIU=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261204102455eucas1p15b1f1bdc59e3bbc6d67eb44199113eaa~uBf9DApld1986319863eucas1p1o;
-	Fri,  4 Dec 2026 10:24:55 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261204102454eusmtip1d24dae09c6c5d64bcb48610cbd052dbf~uBf8mPl1e2149221492eusmtip12;
-	Fri,  4 Dec 2026 10:24:54 +0000 (GMT)
-Message-ID: <21ddc233-c57e-458f-97f3-63771d7fc6ea@samsung.com>
-Date: Fri, 4 Dec 2026 11:24:54 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cfR3hOFJ
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=G4TrltV0ZTcvTGflhXX4oLB4xfM9VzMIxaT1BLW8L9I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796380112; v=1; x=1796984912;
+ b=cfR3hOFJgvsIHO6+3rrEXpNGwRxMqG+tactanpPsERmHAw9ywjIeJCn8kxENj37T+ATVsGfU
+ H9QV+dmGGAqhcMUVjO8Us3YyB9SRbAcjBxfUuw0DBuXSKPrjVxpaYMBF+o5CP8TmOlahWsZ1Rr1
+ 3tUt5+gGbIY+hnjkt/DiCbTg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5ac78806ef01ef47;
+	Fri, 04 Dec 2026 10:28:32 +0000
+X-Mizu-Trace-ID: 5ac78806ef01ef47
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Nathan Malo <nathan.malo@ovhcloud.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH bpf] bpf: Fix stale skb->csum in bpf_redirect_neigh()
+Date: Fri,  4 Dec 2026 18:28:11 +0800
+Message-ID: <20261204102812.36739-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,91 +84,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] ice: Do not free a preallocated node in
- ice_sched_add_node()
-To: Przemek Kitszel <przemyslaw.kitszel@intel.com>, Yuqiang Sun
-	<izaiahsun@gmail.com>, anthony.l.nguyen@intel.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <66f02676-a5ce-4e5d-9bda-26e23fe91418@intel.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261204102455eucas1p15b1f1bdc59e3bbc6d67eb44199113eaa
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d
-X-EPHeader: CA
-X-CMS-RootMailID: 20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d
-References: <20261119055731.55798-1-izaiahsun@gmail.com>
-	<CGME20261127100723eucas1p278389983a51a1f070f5b3944b753ca8d@eucas1p2.samsung.com>
-	<66f02676-a5ce-4e5d-9bda-26e23fe91418@intel.com>
+Content-Transfer-Encoding: 8bit
 
+Nathan Malo reported a "hw csum failure" splat on a veth peer when a
+tc ingress program redirects packets from a NIC with
+bpf_redirect_neigh().
 
+A CHECKSUM_COMPLETE skb carries the checksum of the whole packet in
+skb->csum, as computed by the NIC. When such a skb is redirected with
+bpf_redirect_neigh() from tc ingress, skb->csum ends up wrong:
 
-On 11/27/26 11:04, Przemek Kitszel wrote:
-> On 11/19/26 6:57 AM, Yuqiang Sun wrote:
->> ice_devlink_rate_node_new() allocates a scheduler node and stores it in
->> the devlink rate as priv. When the parent is set, ice_devlink_set_parent()
->> passes it to ice_sched_add_node() as prealloc_node. If allocating
->> node->children fails, ice_sched_add_node() frees the node with
->> devm_kfree(), but priv still points to it, and later rate operations
->> (setting tx_max or tx_share, or setting the parent again) use the freed
->> node.
-> 
-> nit: commit msg is too verbose
-> 
->>
->> Only free the node when ice_sched_add_node() allocated it.
->>
->> Fixes: bdf96d965a20 ("ice: Add an option to pre-allocate memory for ice_sched_node")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Yuqiang Sun <izaiahsun@gmail.com>
-> 
-> Thank you for the patch, and props for resolving Michal email to his
-> current company :)
+- __bpf_redirect_neigh() calls bpf_push_mac_rcsum(), which adds the
+  received L2 header to skb->csum, and then drops that header with a
+  plain skb_pull(), so it is never subtracted again.
 
-AI agents are getting good these days :-).
+- neigh_output() then pushes the new L2 header without adding it to
+  skb->csum.
 
-> 
->> ---
->>
->> Notes:
->>      Bug was found by kbound, an internal static analysis prototype.
->>      The fix was written with the help of Claude Opus 5.5.
->>           Compile-tested only (x86_64 and arm64 allmodconfig, W=1, sparse): I do
->>      not have E800 hardware.
->>
->>   drivers/net/ethernet/intel/ice/ice_sched.c | 3 ++-
->>   1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/ethernet/intel/ice/ice_sched.c b/drivers/net/ethernet/intel/ice/ice_sched.c
->> index a5c7a4e1ceba..dba6cc912b7b 100644
->> --- a/drivers/net/ethernet/intel/ice/ice_sched.c
->> +++ b/drivers/net/ethernet/intel/ice/ice_sched.c
->> @@ -210,7 +210,8 @@ ice_sched_add_node(struct ice_port_info *pi, u8 layer,
->>                              *node->children,
->>                              hw->max_children[layer]);
->>           if (!node->children) {
->> -            devm_kfree(ice_hw_to_dev(hw), node);
->> +            if (!prealloc_node)
-> 
-> this is correct in machine-code way, and shortest possible C code, but
-> semantically wrong
-> the condition should be `if (node != prealloc_node)`
-> 
->> +                devm_kfree(ice_hw_to_dev(hw), node);
->>               return -ENOMEM;
->>           }
->>       }
->>
->> base-commit: 6055ab4d82e42de89871db03045b568ed706ef50
-> 
-> 
+The packet itself is fine, only skb->csum no longer matches it. This
+is a transmit path and nobody validates a packet against skb->csum
+there, so nothing notices as long as the target is a real NIC.
 
-With Przemek comment addressed:
+A veth target is different, the skb is received by the peer as is,
+still marked CHECKSUM_COMPLETE. The peer then validates the packet
+against the stale skb->csum:
 
-Reviewed-by: Michal Wilczynski <m.wilczynski@samsung.com>
+  v1: hw csum failure
+  csum(0x401e814 start=59412 offset=1025 ip_summed=2 complete_sw=0 valid=0 level=0)
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   netdev_rx_csum_fault+0x6c/0x80
+   __skb_checksum_complete+0x285/0x2f0
+   udp_rcv+0x125b/0x2e80
+   ip_protocol_deliver_rcu+0x23b/0x4a0
+   ip_local_deliver_finish+0x369/0x5c0
+   ip_local_deliver+0x165/0x1d0
+   ip_rcv+0x284/0x320
+   __netif_receive_skb_one_core+0x16b/0x1c0
+   __netif_receive_skb+0x21/0x150
+   process_backlog+0x3ec/0x14d0
+   __napi_poll.constprop.0+0xa5/0x5e0
+   net_rx_action+0x4ed/0xeb0
+   handle_softirqs+0x251/0xa70
+   __do_softirq+0x10/0x18
+   do_softirq.part.0+0xab/0x100
+   </IRQ>
+
+The NIC driver is not at fault here, the value is broken by
+bpf_redirect_neigh().
+
+Keeping skb->csum correct is not really an option, the new L2 header
+is pushed deep inside neigh_output(). This is a forwarding path, so do
+what ip_forward() does and call skb_forward_csum(). skb->csum is not
+used after that, so drop the bpf_push_mac_rcsum() call as well.
+
+Fixes: b4ab31414970 ("bpf: Add redirect_neigh helper as redirect drop-in")
+Reported-by: Nathan Malo <nathan.malo@ovhcloud.com>
+Closes: https://lore.kernel.org/netdev/F6F168C5-A1C7-4029-90D3-CD402BC11E33@corp.ovh.com/
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ net/core/filter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 7f90099ae99c..992dc5c6b594 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2469,13 +2469,13 @@ static int __bpf_redirect_neigh(struct sk_buff *skb, struct net_device *dev,
+ 	if (unlikely(skb_network_offset(skb) < ETH_HLEN ||
+ 		     !pskb_may_pull(skb, ETH_HLEN)))
+ 		goto out;
+-	bpf_push_mac_rcsum(skb);
+ 	if (is_multicast_ether_addr(eth_hdr(skb)->h_dest))
+ 		goto out;
+ 
+ 	skb_pull(skb, ETH_HLEN);
+ 	skb_unset_mac_header(skb);
+ 	skb_reset_network_header(skb);
++	skb_forward_csum(skb);
+ 
+ 	if (skb->protocol == htons(ETH_P_IP))
+ 		return __bpf_redirect_neigh_v4(skb, dev, nh);
+-- 
+2.43.0
 
