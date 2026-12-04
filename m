@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388454;
-	b=zwEy7RpV9MrVYZ2yWcDfbTFnC1ohzQ/EqS4JVOFncwio8dGdCJS4g2GsY4TVmg+a9d21
-	 mlM1xT4SdnZKkMCcv78ivQGPrzzFpA1iNuVCRRNRCiKVFlhaoJAL7NaCo4DIHW7gsnQPC
-	 RiSQv1eryIX7103Zk/EuAoafmuSamZBQhf9XgGKY4CZZCOqiVo3pAXZ/drkiRe0wUehod
-	 nJrWlYoH3WFudAn+emN2ZCCTeAqc77GplcoAPl3i2UMDHVN4I/b/Y2THfY4FyarO6ly4g
-	 tRQJZElW3sFKxUjUned7/3z8klmHzNBqG/LX0Bd81MwPjkB5I/JD6hP6skPQLUEU9tw==
+	t=1796388525;
+	b=FBENizbr2+px+3jzAdZZWXDhze6cFZCt4fPIwdzeSns6dH6DtJgCqpBKgbO3jMxzyxEk
+	 EAnH83MSK/dGVf8vf8pG1AMf7s8P8IwKuot6Z5r+LgRDtlhuyPKYg/Vm8FgEhmrRq9Pxm
+	 JCHzT53BLevqC9KsyDvDXCHS6nY0fFNPWwe2qLF0iqjAnyoRmZ6zd5rilLeEBbDGbXDUA
+	 aylIKo+FPNjy4JnvXgIij0ThZk1vsyCSSO9Cl4XqjajE/17Wi9dVrNnocLJwCqlEl/CK5
+	 GIzq4ozifv568DlJNpCI9qrbrb0GQp/cFQ2M2QZx0NR6Ty9SdT5HCrDHfUUcmxzEiKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388454;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rvNgTevriWKbKctKh7odqcIs/12l0Cpdpdssu5zIsSk=;
-	b=OHVuxoQq0uP4353Qlz0ReQcUC5MUGLZd3HcqeFe7iFNMJbzDIvXEndYmzeFP8x/mWEoM
-	 YSpvoy1vq4A7cRz3xY9MocpG8DQV4PvbEa4ignoge8+uTTINT/YaCPxIKF8CxUDzlgsf6
-	 2fafsVVu5Ohp29XZhyaia4TePmMJK4/M8fozYV3evBDSR6y9NpBgEjQMd1ss/C+Ongyap
-	 ETHY/WTG+MAuofISzk0JIHooXMqQhtBi05TqjsOkVxlSC+vx2wZ5ZxGybpN80uZ4C4rYS
-	 TPdikK0x9oI29Af7R+VI4o3NbEazIDvmWxevpvjAJLvK9Pd1k1Ieu4b4idcHB4w8org==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388525;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
+	b=U/ZUUQ0wIrxrbJBL+91ByCIraqBRo7vJxI8HT2ujRxYGL18aznXNvCRjxSe17rqFlbHX
+	 LsunUTfrdCWnDruLbVxU3p18IAM96Q5onRPQAtOMUldEtjaFS97TcQMcM9XY2aLTf5CLC
+	 mbt/Q2mvU3t7/8OossRfdANNURyWSMW0N9GAgcjEgmO+3tH+Tl/7sOhsFXe2hNvuRXU8t
+	 EbKcpaadyrc43bwpR50iLE1eyNyjLv+sfsHwOr7YZa8nHai875vNMkVIqto3JBZotxBZJ
+	 GkcMbSlyRSFMRI9VoZH0IeD4BPdxBnXAJotAgGj1TlzDLrIXhb/pK9A1QDV8CsQEJiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcJKsxB5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkykxKPX;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0225606A332;
-	Fri,  4 Dec 2026 12:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C8F606A32C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C8F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcJKsxB5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB7F1F000CE;
-	Fri,  4 Dec 2026 12:47:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388454;
-	bh=rvNgTevriWKbKctKh7odqcIs/12l0Cpdpdssu5zIsSk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CcJKsxB5ETLmO46BsLMXSe7OtDs4eEFVVU9D7BwbJLAqI0D8SQxIEI4yFowkuYCaY
-	 Eiqs+vtPpkRi5AwG4FouBeEg58ppVbTrR7Mo4/xo8FKvapwlU7OjZu8K59XW6hlUQx
-	 cM1XvzU9lb3Ewevt83DrrJrBuvaIS4g56hOVSHdgPwKWKCtsPTE61R2jk31UNz9y1B
-	 /BKmRewwY4Vk221DuvzQ01NAIk8Fjm4tPaa43rGLRRRqfKaA/wqykkbTLgrUJuf6NQ
-	 3VEGn8s1vndVXNWHqtHNxjXdsl3mUF3UH4buYZqYEFCl6B3LZtDeVdKbO9H1MjtoRt
-	 TtU3enQ4SimBw==
-Subject:
- Re: [PATCH net v4 4/4] net: ethernet: ti: cpsw_ale: verify ALE table reads
-From: netdev-bot+sashiko@kernel.org
-To: manuel.janocha@amperfied.com
-Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- vigneshr@ti.com, linux-omap@vger.kernel.org, netdev@vger.kernel.org,
- kuniyu@google.com
-Date: Fri, 04 Dec 2026 12:47:33 +0000
-Message-ID: <179638845330.3146.9315395558299268483@kernel.org>
-In-Reply-To: <20261203-cpsw-ale-lock-v4-4-4ecfbc4bb042@amperfied.com>
-References: <20261203-cpsw-ale-lock-v4-4-4ecfbc4bb042@amperfied.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OkykxKPX
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde84cb8803so383199a12.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 04:48:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796388524; x=1796993324; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
+        b=OkykxKPX/ngcAF+KW1++SM8jb0x3WWvAMxy9F//hLEk6qqT85+VRqi/tNeD3HTKfDr
+         8c15ivd3mPxUyP6SM3I4tyOOnqLIA8FKDtxZNHbiehOQcFeGr01pX6xC9f9xorsTs8qE
+         Ll2iLmRQ/F4N4pMQZ0o/XO8tRPYC/1EyB5nBFIhh9IBRu3PcBIz0RT8JG8nnN9kv2kRp
+         17NEtLk+WIlFJ6JTc32DXO4tanCoLLNyALxbNHfgmog8r9T4YhN9KQ2iX3c1nwmXRvma
+         Uo7lIUfdq+GJ7itncHbtHXtOXC2xFU5zFsG81V2asy2QsvGH+QsviBaQvFA0ScPYSjP0
+         Mj7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388524; x=1796993324;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Jsbh7EKOo4RTlC/gN/9vBserzRn0aCLLunPeEHlL7Wo=;
+        b=m3QHqBQcNhyaOpH7EhsNCarKe2FvSwYotOhryqwrRl6uPzmeW5jVXalfVG8jfBnJe1
+         fAnJKLgv4aFDhgB4tfV51nY3YTG7IlpMgd3tKK8q0LTFEX5+DwN8X2eRuDo/HUEInxDV
+         updrXbXKki0ys2ipQ6e2f4YZHrWjj8/24M5v4XlEKGtufviZjfm3qiurAq6koKaQp0wb
+         R3GxelH5qmZrPm0nODavN5O2VqWRBb18IU44eXE31VOAreVKZk8G4w07WsqiluSzl+jV
+         x2Voi22AIj+KC1Lk/jLOocXobK8UEyK7LudBXqThXx85L4Lln3Ec+Wr3jHuh3ApLmgu6
+         CUGA==
+X-Forwarded-Encrypted: i=1; AL+hErFh7c8opsKX2aaqfE1WxWOoeQNlmc4RMScOnKP3foPDlxlnpzODD8/0/n7ficqTrT10JGcqhLc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Fwh3bJQfxS5KamFeVXA05NMmRi39VVdLf76mR7M+uuuR9+Ak+
+	rzAWIkVtXIcvOuXTVoElrHxa9jvaIvx/th/Ufy11SKius88WcChq4bmHVMPonAyy+A==
+X-Gm-Gg: AZFdTZc5XuWondJeSu+rCNda/1OaTfD40+4UQiPqDq3b6eLEPNGjJE2xVoi3m26xg5T
+	pGbjUrSyqIV+OXwZeIfteBWqdr082hxiyug+gZrWGw9SrSdoo/GnZHdzQn0YC1xnarUYfsKLPno
+	+YMpYQNDdyWFXN5CfObG65L1RFxwuQhOs992xN2y1HIQHPFeavn+ldTUwmoVa632LdN/TQ7GdEM
+	AqYNSqgv+4Z8bUpO2/+eDmDRV3MGuxzb/ucZYTPpK6ZSX1Y44RPOvfwVjE0o7tDhj+yL727BPhE
+	IJ6y7iJRvWJNyeCfFM3bTYxzpApnjyjOt+mz9yAehzMe1pHaxHjvCKeUdsdAq4RWClcpF915Jvi
+	AvqTmiYtpxUMV1ErjdceCOQm6wnYu1Tf96GUTiyj4Kk5uwdEzODoIdwG07x4fQycS8fTs6r7Mze
+	xwucZoH5orCFlufkLgbv6YIGqFupc1vup8dn+JriK/uKZLt5B2JPaN/RTSdrHHLpi6ZP7GhdUPh
+	n6+Wcw/tc+VoJRaGhiq8t3Bxq8aNcXRYgZRUlMXZYTDauu6k0HulDICqqXahU8uw5lSb9Q53jVc
+	tkbb0fQ+uhNf/qeziJX+zpROMzXz/PKrQNTI1Cw6ZLp2cxljAFC7rW0qVXemWCpSA48D8HyeIdF
+	mDpGPbfiID+H0mIPUvvI=
+X-Received: by 2002:a05:6a21:178a:b0:3e2:7643:3098 with SMTP id adf61e73a8af0-41562b1536cmr2071526637.67.1796388524334;
+        Fri, 04 Dec 2026 04:48:44 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1234649eesm1345405a12.4.2026.12.04.04.48.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:48:43 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: maxime.chevallier@bootlin.com
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	richardcochran@gmail.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
+Date: Fri,  4 Dec 2026 19:48:37 +0700
+Message-ID: <20261204124837.4080821-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
+References: <cover.1796106489.git.jjc@jclark.com> <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com> <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,167 +111,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Maxime,
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+On 12/4/26 13:35, Maxime Chevallier wrote:
+> Do you know if this is "gen 10" specific, or just for the AgileX5 series?
+>
+> Because if it's only agilex5, then you shoud create a .set_phy_mode()
+> specific to agileX5 that could call the gen_10 one, then do this pps
+> trigger config.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I checked the HPS TRMs for Arria 10, Stratix 10 and Agilex 7, and your
+suspicion is correct: this is Agilex 5 only.
 
-- [Medium] This patch adds a new -EIO return to the cpsw_ale add, delete
-  and modify paths for the case where a verified read never stabilizes.
+I will do a v2 with a .set_phy_mode() specific to Agilex 5.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  am65_cpsw_nuss_probe() allocates common->ale_context with…
-
---
-
-net: ethernet: ti: cpsw_ale: verify ALE table reads
-
-The commit adds the feature flag CPSW_ALE_F_TBL_READ_VERIFY for the
-am64-cpswxg ALE. With the flag set, every table read is done twice and
-retried until both reads match. After four failed tries cpsw_ale_read()
-returns -EIO, and the add, delete, modify and dump paths in cpsw_ale.c
-now pass that -EIO back to their callers.
-
-> diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> index 0ad6145822445..9c969f5af1b64 100644
-> --- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> +++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-> @@ -3723,7 +3723,10 @@ static int am65_cpsw_nuss_suspend(struct device *dev)
->  	struct net_device *ndev;
->  	int i, ret;
->  
-> -	cpsw_ale_dump(common->ale, common->ale_context);
-> +	ret = cpsw_ale_dump(common->ale, common->ale_context);
-> +	if (ret)
-> +		return ret;
-> +
-
-[Severity: High]
-This is a pre-existing issue, but now that the suspend result depends
-on this dump: can common->ale_context be NULL here?
-
-am65_cpsw_nuss_probe() allocates it and does not check the result:
-
-drivers/net/ethernet/ti/am65-cpsw-nuss.c:am65_cpsw_nuss_probe() {
-    ...
-	common->ale_context = devm_kzalloc(dev,
-					   ale_entries * ALE_ENTRY_WORDS * sizeof(u32),
-					   GFP_KERNEL);
-	ret = am65_cpsw_init_cpts(common);
-    ...
-}
-
-If that allocation fails, probe still completes. On the next system
-suspend, this call chain writes through the NULL pointer:
-
-am65_cpsw_nuss_suspend()->cpsw_ale_dump()->cpsw_ale_read()->cpsw_ale_read_entry()
-
-On resume, cpsw_ale_restore(common->ale, common->ale_context) would also
-read through it.
-
-Should probe return -ENOMEM when this allocation fails?
-
-> diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
-> index 69861d451ce41..9d0d9fdb716c0 100644
-> --- a/drivers/net/ethernet/ti/cpsw_ale.c
-> +++ b/drivers/net/ethernet/ti/cpsw_ale.c
-
-[ ... ]
-
-> @@ -397,7 +430,8 @@ static int cpsw_ale_match_vlan(struct cpsw_ale *ale, u16 vid)
->  	int type, idx;
->  
->  	for (idx = 0; idx < ale->params.ale_entries; idx++) {
-> -		cpsw_ale_read(ale, idx, ale_entry);
-> +		if (cpsw_ale_read(ale, idx, ale_entry) < 0)
-> +			return -EIO;
->  		type = cpsw_ale_get_entry_type(ale_entry);
->  		if (type != ALE_TYPE_VLAN)
->  			continue;
-
-[ ... ]
-
-> @@ -667,8 +717,10 @@ static int __cpsw_ale_add_vlan(struct cpsw_ale *ale, u16 vid, int port_mask,
->  	int idx;
->  
->  	idx = cpsw_ale_match_vlan(ale, vid);
-> -	if (idx >= 0)
-> -		cpsw_ale_read(ale, idx, ale_entry);
-> +	if (idx == -EIO)
-> +		return -EIO;
-
-[Severity: Medium]
-Does this -EIO reach anything that acts on it?
-
-cpsw_ale_match_vlan() and cpsw_ale_match_addr() stop at the first
-index whose read fails. That index does not have to be the entry being
-looked up. When that happens, __cpsw_ale_add_vlan(), cpsw_ale_add_ucast()
-and cpsw_ale_add_mcast() return before cpsw_ale_match_free() or
-cpsw_ale_write() runs, so nothing is written to the table.
-
-The am65-cpsw-nuss callers that program the entries the port needs
-ignore the return value. For example, in am65_cpsw_nuss_common_open():
-
-	cpsw_ale_add_vlan(common->ale, 0, port_mask,
-			  port_mask, port_mask,
-			  port_mask & ~ALE_PORT_HOST);
-
-If this fails, no VID 0 entry exists and untagged receive is dead, but
-open still returns 0. That is the symptom the commit message describes
-as its motivation.
-
-am65_cpsw_nuss_ndo_slave_set_mac_address() ignores both results. It then
-commits the new MAC and returns 0:
-
-	cpsw_ale_del_ucast(common->ale, ndev->dev_addr,
-			   HOST_PORT_NUM, 0, 0);
-	cpsw_ale_add_ucast(common->ale, sockaddr->sa_data,
-			   HOST_PORT_NUM, ALE_SECURE, 0);
-
-am65_cpsw_nuss_ndo_slave_set_rx_mode() flushes the port from every mcast
-entry first and then ignores the result of each re-add:
-
-	cpsw_ale_flush_multicast(common->ale, port_mask, -1);
-	...
-			cpsw_ale_add_mcast(common->ale, ha->addr,
-					   port_mask, 0, 0, 0);
-
-When a re-add fails, that group is gone from hardware and nothing retries
-it.
-
-am65_cpsw_init_port_emac_ale(), am65_cpsw_init_port_switch_ale() and
-am65_cpsw_init_stp_ale_entry() also ignore the add_ucast/add_mcast
-results for the host MAC, broadcast and STP entries.
-
-The commit message says:
-
-    After four unsuccessful tries warn (ratelimited) and return -EIO. The
-    callers leave the hardware entry alone in that case:
-    ...
-       The add functions return -EIO without allocating a free slot or
-       writing, the delete functions return -EIO instead of
-       -ENOENT.
-
-That is true inside cpsw_ale.c. In am65-cpsw-nuss.c, where these entries
-are actually programmed, the error is dropped and the driver reports
-success.
-
-Should these callers propagate or retry on -EIO? Alternatively, should
-the match functions skip the unreadable index when it cannot be the
-entry being looked up?
-
-> +	if (idx >= 0 && cpsw_ale_read(ale, idx, ale_entry) < 0)
-> +		return -EIO;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042%40amperfied.com
+James
