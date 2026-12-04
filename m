@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796356676;
-	b=FCq81tTPxbcdpaeMlpBOuz+2CJZE7TQjdtsqnEe9C6IFZP/Im3LVQWKA0y+ug1BlnMWk
-	 1cc4C7TmF6BwuWDITK1Za09uuO1WL42KMSfV+P96xUFiftx7j6Ho+uOlu4m207KZqLXS2
-	 NBdKoy/d1Gdy98yvqy8o2MeoZ6fsbus31lMi9rLxA2V4r3Vp60enIKUBojqi6c94xR0Zy
-	 1aXwu7jLbJGZUdtxOE1a/X2RH9RMAGRYiwJy1ZugP0yB52RpxERSyiUT5L/dMqYqA4ABR
-	 CBEHM4fF//RmBmCY5U6vnLcmPaPnrA0Hb2Z9fML4c0rgvV22NYjPmDelHlOEM3+zB+g==
+	t=1796356680;
+	b=Z4mzho7kx1IX9uq5R7ScvVkpoo3HWgSjLMsf+MP26qMVdI+nsxE7htkiC5WK4NMzQXbL
+	 Ql2WfLU8TkPSZapeqZqOByMY/+RPvlAFFhFzQA742Ilo61uTClvYcXqdOtIEGLLNaQ0RV
+	 i5U4jrE4VasEiyl0bf1Idbghdtjm7PBZ4jCp7504rC60kb+VfYlebjjFyxjaz2lPubxfI
+	 RBIyRD9sVhsHfuZa9Dm6gCSlkoILNsbGYSDL4pjM3Fp3+UvQCbXybphPRfRowxV1+Ymm9
+	 xMZ+9gc1BTmIBtmpUSwxXRT6VieMgPGHOR1DR/mI5WSKFzzrtujhromnZmYBIWy8gDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356676;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LS4f1Cd4bLbb0/HsGMQvPcPEDRVRzIDm/rqsIq31Wjs=;
-	b=BIgXOuwLpO2BxPD8yBPnTVC25Mb1TpYvhkEHsFdYXyt3sUnfzYAaXkKkyJANU6TffsId
-	 m/tY89d+DSwNR7ypYzTRLNtxIjo/+REWYysOYAytEwwz0vGNpKHjmel09H0sfjrInSs+q
-	 PLheGgTLY6xsYphpBLB8tPzMSZkOAYrBXiWydYdUmxN9Y5RWgc5VRm7bAF3iVSbIcFJcL
-	 5/JoQzYnZIG9W5xEbRugtZy+cZkZJ8kUmKUMcn04OLA8EmQ2pFrM1xMPl+GBwrERQsOmY
-	 5BOD8NNQm0jW+477yEZ8Ao95CFn7pniO2FkuYUX+RV2oxlnPbDvSXgONty0MwrnfKOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356680;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=;
+	b=oKbYGvHV5MA3QDd0z8fqDgxAlveMlHqvmDF7JpvjbYgLd1gO3zBgtP140I4VNHD+7Ll7
+	 XIjziM/KSuDTN7RHRn0f9eZbglSo6bDXsReQg4gvqnKMTzR2SmRbhdSvKZGRQHKkuQVoM
+	 1VoQs9J7+Tz8WlyD4cdI4+jSUZ3BKlmAFD9OzTiSR3JD9jot5k/rXH/R9brY5p1uCI8jk
+	 2mUrTuAFZiANz/9R5C86bMzvijX4wfZfAG3gT5UPKMYnTkumbHOtHeWWWJWT4iYnEwO75
+	 VARRN5je7V+vcOYgVyxFeO4HIokPy6O788hZVbtEY46tC5XuBTXq0o71CCRqzhJOYHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fB9V9P/N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMdPR9y;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BD1606A33C;
-	Fri,  4 Dec 2026 03:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2754606A690;
+	Fri,  4 Dec 2026 03:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB9V9P/N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMdPR9y
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796356676;
-	b=DuqCDtpXzouofZvvxYv0IcCKfg3deplmXti/dCwwZ7Mp4PHRjHb+kTBr1KIf24IdV0tX
-	 RN8IJKOmTXGxmFleHI0h+pk3RxRoC+23Xu4oXXtH6+J1qtNjOJofFt8djJ+l/dslsXCWT
-	 HPBO1Idj9nNLL8fJPEsYHZd3ZLUUe4kzgs97RZAR2CLb7x8Hd7e45tNS8h+CHrdCeYGBh
-	 zIligULankgkKjnfOL8BO8zv22Lu8UpxR2h2iNeYIsvr986zE4ZcCk/PylqNQ4/e/YBG2
-	 1Kkt/1v09f0CXFuOo87pBAzN2HOqqTlypP1CC6hYkYUoxr/bZonVEb0tAd4oqOjFO8A==
+	t=1796356679;
+	b=MjmSaiP4LeywD5FNdHeIbtug1rQ4LxTHXmbuZTeSkHQM0+qhoY4HUs9IsCcdXQpfD7vX
+	 JSKmzoXUWzjeyRprwxws5P4Im9y6DUFGZn2tD3cx8uVcc1a7gDIm7YddiZNb/MWWGiAc2
+	 xuPIlHk9Hz+sE8srUpD75gcOna7Nk5gdj5vwjagqhkr2ANzFfM2wgTkqCGIrsNGy4q5kv
+	 Sc+5XNqWVUHDZ8/x1VjUuoR7CRDDTgwtftZNTb13NDI+ZZApAbXy1jQgjJP5hrNipGD4k
+	 QCMSAUS+HpSzp36JaCw+Cl5PMXVBMFgDB0dFSHUh7ajwofx39QwlYwKFXZq5pLAbDcw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796356676;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LS4f1Cd4bLbb0/HsGMQvPcPEDRVRzIDm/rqsIq31Wjs=;
-	b=0XrTI8uWGU8d7MB5gTbM3RpurmMMuT5cb5+WHAr5lwsa+zQBeZp6uVk2Ox5BPNqfkQ2a
-	 GMIzv5HPRMPUqQWLBFdpLFjHO+5amH9yDU+nZsDIxuEb1rwE65qvt7v3JZU/XFr7xi7qD
-	 wD7DyfjCrFS7oKnaQN9Ou5K8Ab22P4u2dffLPunfx3dhLpj/7beAmHIziYs6U6Dm8s85y
-	 5zGGmQK7Qy6QMGWyP2Z6QKAAu61DdVLouF4gCQ81F34yGE9dc6P1f8l4dfk86mufOd+9S
-	 u0l18AChlYqPpUwQewfNkGKVwg9SeyjexbgjTMJJHr+P+7S0QA8x2/Viep3EHWcFxaQ==
+	c=relaxed/relaxed; t=1796356679;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=;
+	b=DbZGhvi2A/ZzoVlpekJ7feXLtz/5DhBs97d8QSeaXQB7XwSy7oMwdNVPnqvcXf9mPeDJ
+	 CC4Znv682Dl6psEC0oIROG02H1Duuw87sa9GttdWPqYiXnx5ukPs9EpEbGdGrR9Cn5VMa
+	 utQsovknEkWU/Uvk9YlHU9XYsTZmzWsxnCe2Uxn2lCtE7zMihcxbt5r4GUR68e9f7cBuU
+	 i+a4ypA1nJ85lA9sEsCcyVjWSO8LPmTz9IAzxSDxhUZ2ZpaXRNxNPoVooZ4N93sLL4LmR
+	 IhjOAnckoEBmXvx5vkGYU/jlzt/Gz5MTf4pwMcEJqg8LrI+nUkk3K1n98a1XO3ejT2A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 067E01F00897;
-	Fri,  4 Dec 2026 03:57:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 92D511F000CE;
+	Fri,  4 Dec 2026 03:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356676;
-	bh=LS4f1Cd4bLbb0/HsGMQvPcPEDRVRzIDm/rqsIq31Wjs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fB9V9P/NeIo/Y3eUrS0duyzJvfBs9SNo2zlfiAaDPeYYe/m4ZtTzXgAdLL53ndOri
-	 B7PfzHWuncMQ8SxHTEsYh2l38837MSDIdkk9oDlO1uoj8Q9i2xchJJWItWyvQmTx6R
-	 I+LUXiDNP62U2mgrx3w6uNHZKG7ySzjNWm2byN8nJtDuBo9Lo028aHj3XQruLsa5pV
-	 /0xFqNrP0xZeDdeKQGgxsB3JBgmGpVZQX6LISGVDr5Hmi8zlwmw6j2nRa9m2Zz1/TU
-	 1I5bwcZbrJ1enU7P9n6y1m+WEstp6MOed22tkU0FsizajLg5l7G3VBjg2BPjgRS4iH
-	 /wjuVPpopxTug==
+	s=k20260515; t=1796356679;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=faMdPR9ywyUCwaLl2grj2n7d7/tu1uSqzXD05BZs5ZipHgx2wysj/cy2529l4Owt7
+	 1vG2MtQ5qxwaGbWATEPpMxSD387Ox7O+83uzTtaNRfPBBYZUwnxoud/M/QIk6WCY81
+	 ArnQkhxumLqzhM225dx9I9TW0zrojZTlmy2broAHXi9G3FPHa+vXawYIAL+ef0KqSN
+	 HmoPESUWs/mNf+vrBBeUxrWY7UB9Iybn3kEcCYHBDgk0FrAuCWSH7Q6f4eZ+t7/45a
+	 13HSz5z7M9xKBicF+ANwYbCJJ7+b7qj/hYilq9f4kgkJx9JbDiqbye5J75QSt9HOep
+	 /vMJloa3mLV9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8257A4D8DC;
-	Fri,  4 Dec 2026 03:57:54 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1EE2E4D8D0;
+	Fri,  4 Dec 2026 03:57:58 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:57:54 +0300
-Subject: [PATCH net-next v5 2/3] net: mdio: Add Cortina CS7542 bus
- controller
+Subject: [PATCH net-next v8 0/3] Add Cortina Systems CS7542 network engine
+ support
+Date: Fri, 04 Dec 2026 06:57:56 +0300
+Message-Id: <20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,224 +85,169 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
-References: <20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d@gmail.com>
-In-Reply-To: <20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33R3U7DIBQH8Fdpei0GKF9djPE9jBdwOGwY22rpm
+ i3L3l1aZ9bUxssTOD/+h3MpE/YRU7krLmWPY0yxa3NhHooSDrbdI4k+1yWnXDHGK+IEgaSl4AS
+ HA/YtDkTWwKR3oFFjmRs/ewzxNKOv5XShxdNQvv2cpKN7Rxgm83a3x69jfne4NTibkEDXNHHYF
+ Rat8miDchUYy6ngglsBlgXvuEKDWniUASaqwZTsHHhXPN3y1r9h0zlB15JREUqkrDwIoEwo+rJ
+ vbPx4zO89zwkPMQ1df57/Y2RzoP9GH1n2chaJBriX1Ny9mRv5kpCbBM+Ep2grUOgqLddEtSTUJ
+ lFNU+UUvtIcmfNrQiwJvUmITKAV3oBXGNifQeSd4JRtEjITFKiuQw3GMbcm1JLgm8S0HmuA1VR
+ isHVYE3pJbG9Ez39RWxWCdlCrJXG9Xr8B0IbaJ/ICAAA=
+X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796356673; l=6226;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796356676; l=7176;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=7fze/pphOlrrgX9WYUJGhQtnnDrjApjR86Gw+Qt/jQ0=;
- b=A2ww4wZRbUXFsruY2iLGCrjeocOTs4Ev+RjXb3MgaOwea24iCUV3dusJ9EqiWWp6klmFFBNQz
- XgEwQaV4lOmCt/u52aFZc6nMbduTOtIve0dFgrvqHNg0Rp8LpX6vYjR
+ bh=uiEPYWzGodz/VoktOk/aC4O4ojqOg3FJ6JasruE6SCM=;
+ b=fksBkmiXA7Ltkbfqbez1HeqW4ZY+hYOYgmIg779kppS3MW6Ak3JgVOtYuYdTuz989eG9GXlYg
+ W+WrxfCtcVxDsB84MhcbLjwUrQaCGIRm4Q2r0bkDnshKgxLS95U/wDC
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Add the CS7542 CPU network datapath with phylink for three GMACs.
+Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
 
-Support Clause 22 reads and writes through the CS7542 management
-interface. Retain the firmware-configured prescaler and unrelated
-configuration bits while enabling manual operation.
+This series depends on the combined CS7542 global controls v6 series.
+The six prerequisite patches apply on the current net-next base. The consumer acquires the NI, FE, TM, SCH, QM, DMA and
+NI-XRAM reset controls exclusively. Board DTS
+support is separate. The verified 64 MiB no-map queue-manager reservation
+is required. NAND uses PIO; a separate SSP DMA consumer cannot run
+concurrently with the shared DMA reset domain.
 
-Use sleepable polling for the bounded wait in the MDIO bus callbacks.
-Report timeout errors directly without tracking a pending transaction.
-Use managed bus allocation and registration to cover probe failures
-and removal.
+Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
+parameters. Support scatter-gather TX and multi-buffer RX, bounded
+initialization, tracked DMA ownership, shared NI register serialization
+and protective reset before freeing active mappings. No checksum/NAT
+offload or performance capability is added.
 
-Acquire and enable the required APB input before accessing registers,
-and retain it for the lifetime of the registered bus. Managed bus teardown
-runs before the managed clock is disabled. The firmware MDC prescaler is
-preserved; no clock-rate or divisor programming is introduced.
+The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
+Use the network core's 64-bit per-CPU totals and preserve the existing
+error and drop counters. Allow independent MAC addresses on each
+netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
+frames stopped transmission on both GMACs with different addresses.
+Cortina did not generate PAUSE frames under offered line-rate traffic
+or when NAPI stopped draining the RX ring, so this series leaves hardware
+flow control disabled.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+The driver exposes no MAC-level Wake-on-LAN support. The NI
+magic-packet comparator uses the
+shared MAC prefix and cannot follow arbitrary independent netdev MAC
+addresses. PHY-based wake support can be considered separately once
+the PHY capability and board wake path are verified.
+
+The driver compiles for ARM with warnings as errors. On Almond+ an
+OpenWrt RAM build exercised LAN1 over each of the two QCA8337 CPU
+ports with the standard two-byte QCA tag. Five two-packet ICMP
+exchanges succeeded while assigning and changing different MAC
+addresses for the two GMACs. RX/TX counters increased on the
+selected GMAC in each case. All MTD partitions were read-only and
+the watchdog returned to OpenWrt.
+
+Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
+protected-data transfers and automatic watchdog return to normal OpenWrt.
+Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
+448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
+matched; unrelated concurrent settings activity was excluded from any
+unchanged-settings claim. These observations predate the new retry/context
+fixes and are integration/functional checks, not throughput or offload
+results.
+
+Changes in v8:
+- Rebase onto current net-next (Willem de Bruijn).
+- Anchor MAINTAINERS independently of the global-controls entry.
+- Pick up Rob Herring's Reviewed-by on the unchanged binding.
+- Link to v7: https://patch.msgid.link/20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com
+
+Changes in v7:
+- Address Andrew Lunn's review. Simplify the FE return path and order
+  local declarations. Separate RX packet handling from the NAPI loop.
+- Allow independent MAC addresses, retain NVMEM probe deferral and
+  leave hardware pause disabled.
+- Link to v6: https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
+
+Changes in v6:
+- Keep zero-budget NAPI polling limited to TX completions.
+- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
+
+Changes in v5:
+- Use the network core's 64-bit per-CPU packet and byte totals.
+- Pack the MAC register value with get_unaligned_le32().
+- Update the global-controls dependency to v6.
+- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
+
+Changes in v4:
+- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
+- Schedule NAPI with bottom halves disabled from process context.
+- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
+
+Changes in v3:
+- Include FCS in RX buffer recycling and retry transient descriptor ownership.
+- Validate the shared MAC prefix and reject sibling-clobbering changes.
+- Drop the RESET_CONTROLLER select from the Ethernet consumer.
+- Rely on reset provider error propagation instead of redundant status reads.
+- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
+- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
+
+Changes in v2:
+- Use the common parent provider and all seven exclusive reset lines;
+  remove the virtual reset child, duplicate provider and consumer hook.
+- Assert and verify every line without protective-assert rollback;
+  retain active DMA allocations on any error and deassert in reverse order.
+- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
+- Remove module parameters and unused internal-buffer mode; retain the
+  previous default external-DDR initialization policy.
+- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
+  retain the lock-protected publication and stopping gates.
+- Serialize shared NI RMW and stop on the first scheduler command error.
+- Keep MAC preflight before hardware cleanup registration and preserve
+  a late NVMEM probe defer instead of replacing it with a random MAC.
+- Recycle bounded RX fragments also when the frame is dropped.
+- Poll already queued RX after open and retain safe closed-port TX reaping.
+- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
+  temporary BM initialization bypass clearing follows the vendor sequence.
+- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
+
 ---
- drivers/net/mdio/Kconfig       |  12 ++++
- drivers/net/mdio/Makefile      |   1 +
- drivers/net/mdio/mdio-cs75xx.c | 126 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 139 insertions(+)
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 network engine
+      net: cortina: Add CS7542 CPU network datapath
+      MAINTAINERS: Add CS7542 network engine support
 
-diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-index 6f272fae4..3fd35d6be 100644
---- a/drivers/net/mdio/Kconfig
-+++ b/drivers/net/mdio/Kconfig
-@@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
- config MDIO_CAVIUM
- 	tristate
- 
-+config MDIO_CS75XX
-+	tristate "Cortina Systems CS7542 MDIO controller"
-+	depends on OF_MDIO && HAS_IOMEM
-+	help
-+	  Support Clause 22 PHY register access through the CS7542 MDIO
-+	  controller, retaining the prescaler configured by platform firmware.
-+	  Transactions use bounded polling.
-+	  Device Tree describes the PHYs sharing this management bus.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called mdio-cs75xx.
-+
- config MDIO_GPIO
- 	tristate "GPIO lib-based bitbanged MDIO buses"
- 	depends on MDIO_BITBANG
-diff --git a/drivers/net/mdio/Makefile b/drivers/net/mdio/Makefile
-index e02c66a02..3680c781c 100644
---- a/drivers/net/mdio/Makefile
-+++ b/drivers/net/mdio/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_MDIO_BCM_IPROC)		+= mdio-bcm-iproc.o
- obj-$(CONFIG_MDIO_BCM_UNIMAC)		+= mdio-bcm-unimac.o
- obj-$(CONFIG_MDIO_BITBANG)		+= mdio-bitbang.o
- obj-$(CONFIG_MDIO_CAVIUM)		+= mdio-cavium.o
-+obj-$(CONFIG_MDIO_CS75XX)		+= mdio-cs75xx.o
- obj-$(CONFIG_MDIO_GPIO)			+= mdio-gpio.o
- obj-$(CONFIG_MDIO_I2C)			+= mdio-i2c.o
- obj-$(CONFIG_MDIO_IPQ4019)		+= mdio-ipq4019.o
-diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-new file mode 100644
-index 000000000..0405723eb
---- /dev/null
-+++ b/drivers/net/mdio/mdio-cs75xx.c
-@@ -0,0 +1,126 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_mdio.h>
-+#include <linux/phy.h>
-+#include <linux/platform_device.h>
-+
-+#define PER_MDIO_CFG			0x00
-+#define   MDIO_CFG_MANUAL		BIT(0)
-+#define PER_MDIO_ADDR			0x04
-+#define   MDIO_ADDR_PHY			GENMASK(4, 0)
-+#define   MDIO_ADDR_REG			GENMASK(12, 8)
-+#define   MDIO_ADDR_READ		BIT(15)
-+#define PER_MDIO_WRDATA			0x08
-+#define PER_MDIO_RDDATA			0x0c
-+#define PER_MDIO_CTRL			0x10
-+#define   MDIO_CTRL_DONE		BIT(0)
-+#define   MDIO_CTRL_START		BIT(7)
-+
-+#define CS75XX_MDIO_TIMEOUT_US		10000
-+
-+struct cs75xx_mdio {
-+	void __iomem *base;
-+};
-+
-+static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
-+				 val & MDIO_CTRL_DONE, 1, CS75XX_MDIO_TIMEOUT_US);
-+	if (!ret)
-+		writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	return ret;
-+}
-+
-+static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
-+{
-+	struct cs75xx_mdio *priv = bus->priv;
-+	int ret;
-+
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	writel(MDIO_ADDR_READ | FIELD_PREP(MDIO_ADDR_REG, reg) |
-+	       FIELD_PREP(MDIO_ADDR_PHY, phy), priv->base + PER_MDIO_ADDR);
-+	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-+	ret = cs75xx_mdio_wait(priv);
-+	if (ret)
-+		return ret;
-+	return readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
-+}
-+
-+static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
-+{
-+	struct cs75xx_mdio *priv = bus->priv;
-+
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	writel(FIELD_PREP(MDIO_ADDR_REG, reg) | FIELD_PREP(MDIO_ADDR_PHY, phy),
-+	       priv->base + PER_MDIO_ADDR);
-+	writel(val, priv->base + PER_MDIO_WRDATA);
-+	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-+	return cs75xx_mdio_wait(priv);
-+}
-+
-+static int cs75xx_mdio_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs75xx_mdio *priv;
-+	struct mii_bus *bus;
-+	struct clk *clk;
-+	u32 cfg;
-+
-+	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
-+	if (!bus)
-+		return -ENOMEM;
-+
-+	priv = bus->priv;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable APB clock\n");
-+
-+	/*
-+	 * Select software-initiated accesses instead of automatic PHY polling.
-+	 * Read-modify-write preserves the firmware MDC prescaler in bits 31:16.
-+	 */
-+	cfg = readl(priv->base + PER_MDIO_CFG);
-+	cfg |= MDIO_CFG_MANUAL;
-+	writel(cfg, priv->base + PER_MDIO_CFG);
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+
-+	bus->name = "cs75xx-mdio";
-+	bus->read = cs75xx_mdio_read;
-+	bus->write = cs75xx_mdio_write;
-+	bus->parent = dev;
-+	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
-+
-+	return devm_of_mdiobus_register(dev, bus, dev->of_node);
-+}
-+
-+static const struct of_device_id cs75xx_mdio_of_match[] = {
-+	{ .compatible = "cortina,cs7542-mdio" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cs75xx_mdio_of_match);
-+
-+static struct platform_driver cs75xx_mdio_driver = {
-+	.probe = cs75xx_mdio_probe,
-+	.driver = {
-+		.name = "cs75xx-mdio",
-+		.of_match_table = cs75xx_mdio_of_match,
-+	},
-+};
-+module_platform_driver(cs75xx_mdio_driver);
-+
-+MODULE_DESCRIPTION("Cortina CS75xx MDIO bus driver");
-+MODULE_LICENSE("GPL");
+ .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+ MAINTAINERS                                        |    7 +
+ drivers/net/ethernet/cortina/Kconfig               |   13 +
+ drivers/net/ethernet/cortina/Makefile              |    3 +
+ drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+ drivers/net/ethernet/cortina/cs752x_ne.c           | 1893 ++++++++++++++++++++
+ drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+ drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  688 +++++++
+ 8 files changed, 3254 insertions(+)
+---
+base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
+change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
+prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
 
--- 
-2.53.0
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
