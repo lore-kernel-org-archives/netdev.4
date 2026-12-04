@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360420;
-	b=ZAVyX6eSYprOG+ifivUsVmkMlBf+gdov1SAMKzAto3gS/WwyfnrjvBGPgEfZybooa0bz
-	 VKSVBKpRdEnpu2Smw7Y3cH04LmVLmtHEJZb3tvyEP3+8LSJkb0VBQbhFZVLOlkYIOxlZ+
-	 FbpFLk/lwmWX/BSzB8vx0NmVas/DA0GbW45T+IjBT0Io2I8YtmGRUa7voROIzXpUi8eY+
-	 q3WLNaVPbup3GDoHSKLl/k5Y8c6HJdVf1hka+MRp817cJknUNpjiaz320kacQA8/k3wSH
-	 QVArKhXMkZ1Wo4Ic7Vzqdqw7dzAlcbAQ39TSJzy6AeWg6jj0gD+7KO4wyGEko7ETsqQ==
+	t=1796360419;
+	b=bwFNHP+qMxRZ6riaIIlx4h9amcPxvcfFdzaSksIb8CcXXHhy8neuwNLhGZq7XrPfVdsL
+	 KkRta8arhaEg893XtHyhFkbd/PxX0NajVSwEk4nTmZ3WdZFXOHgsOGUODCAGQjmW1bw9+
+	 4hWWCbPfeG1QUvQPYpQSHIHPlsCuVRvgfYW7Uk72SippP9df+nRIMwOPshfrzbhrf45G6
+	 A84pRhD+jc8Op9uHk29kUw/KAoArdVfcoDfNRBuY/2E2zUodQ2PjCVd/NBTmuTOa6qech
+	 6z9RTh6v336TCygkom1bgpqs0Huaa8Ez483yy57XG2r7siX3c8C/IHPQQL2uJvjT3MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360419;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=q83GT0JnFEDGA7TCn929aZdil0CJLnA2KzdZ10qMN+I=;
-	b=qdoRZTlvTXoG9MxwGZe247KSyyxWeNuZsncmV/uqiv7c1qP876ts/CmMf1pMRtQHG5OT
-	 acmWQnZqrCKmT0KBj5/hBjeXmI4t6/zOaVUESVND14zr0R4M1QS3uVwSbADPZRpsYvGbv
-	 UlDvFm+eLKIlYIla8IcV4hN8M/8xDOzLSjhBGPAYjZ+dsEH2+UB3TsjRqT1mVjMLKa811
-	 U9z1EEu+zz2RsEnuQQtPhljPGBB54bPoQH+y5Hg89gl6y3xMJaqw6fuNL9mcUQwNRulcs
-	 cQ0jz4tD0pXbNCBYkFb+X3UZl9ZyIBi01jQHm7yD4IyHr20upVbnGQO07SLbPobsW0w==
+	bh=eJCwDuhqS+WgeIQ3UTvdZCGTETqcuqKxGauvV0rm1hM=;
+	b=bDlcSNAko2wTocGYw+YGq0mQ0oJDIOaKikJzY+zKXIan6C/31vRodzfJ7k3stDos0IOA
+	 w4ikRvdYIPYy+Mtj11UqUqluxI5E8a6lLpTBJ3/I9DBAHG7yFoZGjfd7eonwDvgCBomZh
+	 Ffu62m1adZ0s9YHyR4G93113QXfRYmPvCkev9FKiDjph7PVZZ9/Lc+hPnvZ6dfsowi5L7
+	 +YxEc1YNqZASMElSAGOImIH90OmbE4638zf9nPQHAZZxfdgy3QKIYnwqEkdLAIgJdZ1pN
+	 dkBHEpxmkLHSZVgWOH5ITlStLDUHHbloyeilOpkXklAxT98BrrWNLSKMlUXJFf8Ic7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK6GTAi1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaKMZirE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A436660A2604
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 05:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A57B606A69E;
+	Fri,  4 Dec 2026 05:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK6GTAi1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3061F00934;
-	Fri,  4 Dec 2026 05:00:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaKMZirE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2C5D1F00934;
+	Fri,  4 Dec 2026 05:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360420;
-	bh=q83GT0JnFEDGA7TCn929aZdil0CJLnA2KzdZ10qMN+I=;
+	s=k20260515; t=1796360418;
+	bh=eJCwDuhqS+WgeIQ3UTvdZCGTETqcuqKxGauvV0rm1hM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=oK6GTAi1RPyY6FLwIywaiaIKNv8q0XRxYXZGJAYLjdyBFkC+DXoFjJc6C7ZgjHxaR
-	 D4izg3/gtpUiFhPx9NactAC86kvhpRYzge4z/oSfIWbMzpzenwyw/hNn63Mm2uVqXf
-	 2TiKIGCpwi6y9/wg7OuvLycsyslTI2f3eUeqmSoidmSW2iirHx3JFEKy7icelADmwz
-	 H5tdbZ4jIMHT41jVGsulY8pIRttqV2bgU4K7NzxSYrHTp/xaOESKMpVN9ftHPEaQVH
-	 /c6rOx6wNA73YoWv4Z9O6CAp0k4hJu/3bV3rjF01cswo+890OH0VsMovtLg7Dwfkup
-	 eXpzrCxfL3urg==
+	b=FaKMZirEsHAvz6Ig0dxRlaE1sFV5xHByF4gonMPglPpKa5e+AitlCGx6DzjpWv+Up
+	 62NVr/drSpBgxLfEqPkY5A5v7pkJDgbbW7U4DSiW4+YtobZ4s13aujDkcKyp/l8Guo
+	 xYkfq4IFlhWQyHSWk0I962SC+Ml7gz3BUtw4pptw38vk1a6/ox5CPE15zxlNS/4Hn7
+	 B6SqJPZd2HYgy1dAahdEUVzldQM9C1Umn7FxfT0j4KJg+/Bd45yZa2xvFxsloc0wFR
+	 vtPVdt7JOpQqqo0rk5/IfGYjbf/paL3y2Ar6YQl/25EEg6GSr1nONp3EKtiUu44SSJ
+	 qXIFYpbDIBx1w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB113924A7A;
-	Fri,  4 Dec 2026 05:00:20 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96CB53924A7A;
+	Fri,  4 Dec 2026 05:00:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,80 +54,56 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v6 net-next 00/15] selftests: net: adjust xskxceiver to
- drv-net
+Subject: Re: [PATCH net-next V5 0/7] net/mlx5e: Prepare for PSP decapsulation
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179636041864.834438.17651518739467774803.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:18 +0000
-References: <20261127150527.1122049-1-maciej.fijalkowski@intel.com>
-In-Reply-To: <20261127150527.1122049-1-maciej.fijalkowski@intel.com>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: netdev@vger.kernel.org, magnus.karlsson@intel.com, stfomichev@gmail.com,
- kuba@kernel.org, pabeni@redhat.com, tushar.vyavahare@intel.com,
- kerneljasonxing@gmail.com, bjorn@kernel.org
+ <179636041714.834438.13307899062221737519.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 05:00:17 +0000
+References: <20261129120331.1910180-1-tariqt@nvidia.com>
+In-Reply-To: <20261129120331.1910180-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ sd@queasysnail.net, willemb@google.com, aleksandr.loktionov@intel.com,
+ parri.andrea@gmail.com, borisp@nvidia.com, cjubran@nvidia.com,
+ lcy8047@gmail.com, cratiu@nvidia.com, daniel.zahka@gmail.com,
+ davem@davem-thinkpadp1gen8.ibmlond.csb, doruk@0sec.ai, dtatulea@nvidia.com,
+ gal@nvidia.com, jianbol@nvidia.com, joasantonio108@gmail.com,
+ leon@kernel.org, linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, phaddad@nvidia.com, ralf@mandelbit.com, saeedm@nvidia.com,
+ horms@kernel.org
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 27 Nov 2026 16:05:12 +0100 you wrote:
-> v5:
-> https://lore.kernel.org/netdev/20261119164636.1071385-1-maciej.fijalkowski@intel.com/
-> v5->v6:
+On Sun, 29 Nov 2026 14:03:24 +0200 you wrote:
+> Hi,
 > 
-> - new patch 1: stack overrun fix split out of patch 9 (Sashiko)
-> - new patch 11: poll the RX stats, a single read was flaky in CI (Jakub),
->   and retry a busy queue bind for up to --timeout seconds
-> - new patch 13: rename nsim_test to sw_test (Jakub)
-> - drop the README patch (Jakub)
-> - use NetDrvEpEnv(sw_drv="veth") (Jakub)
-> - busy poll over veth too (Jakub)
-> - set up huge pages, RSS, ntuple and busy poll per case (Jakub)
-> - reset RSS over netlink, drop the queue-out-of-RSS check (Jakub)
-> - use ctl_file_write(), set_ethtool_feat(), ethtool(), ksft_pr() (Jakub)
-> - steer the control connection to DUT queue 0 (Sashiko)
-> - fall back to IPv4 if IPv6 ntuple rules are rejected (Sashiko)
-> - detach XDP and restore MTU after every case (Sashiko)
-> - mark the tests disruptive (Sashiko)
-> - xskxceiver fixes: multi-buffer in SKB mode (if max MTU allows), link
->   wait, MTU restore, XDP cleanup, POLL_TXQ_FULL, --udp-port and --queue
->   checks, huge page probe, TX bind before READY (Sashiko)
+> This series by Cosmin adds mutual exclusion between mlx5e features which
+> won't be able to coexist (TC vs. accel protocols) and refactors accel
+> protocol packet markers away from cqe.ft_metadata into flow_tag to allow
+> for future decapsulation of PSP and handing off the SPI via
+> cqe.ft_metadata.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v6,net-next,01/15] selftests: xsk: fix the stack overrun in is_adjust_tail_supported()
-    https://git.kernel.org/netdev/net-next/c/22a96674d243
-  - [v6,net-next,02/15] selftests: xsk: factor endpoint work out of pthread wrappers
-    https://git.kernel.org/netdev/net-next/c/8af9661cab73
-  - [v6,net-next,03/15] selftests: xsk: size the TX UMEM in HW_SW_MAX_RING_SIZE
-    https://git.kernel.org/netdev/net-next/c/362c5551dde8
-  - [v6,net-next,04/15] selftests: xsk: drop the single-interface loopback mode
-    https://git.kernel.org/netdev/net-next/c/0fa1ccb2ab0e
-  - [v6,net-next,05/15] selftests: xsk: collect interface capabilities in struct xsk_caps
-    https://git.kernel.org/netdev/net-next/c/baa1d24a1be0
-  - [v6,net-next,06/15] selftests: xsk: split xskxceiver main() into setup, run and cleanup
-    https://git.kernel.org/netdev/net-next/c/da548d9ec810
-  - [v6,net-next,07/15] selftests: xsk: run one test case per xskxceiver invocation
-    https://git.kernel.org/netdev/net-next/c/11d8036a9031
-  - [v6,net-next,08/15] selftests: xsk: run the RX and TX endpoints in separate processes
-    https://git.kernel.org/netdev/net-next/c/17c26ed3a749
-  - [v6,net-next,09/15] selftests: xsk: send UDP over IPv4 or IPv6 between the interface MACs
-    https://git.kernel.org/netdev/net-next/c/78ed4d6c087a
-  - [v6,net-next,10/15] selftests: xsk: prepare xskxceiver for endpoints on two hosts
-    https://git.kernel.org/netdev/net-next/c/48b98ca9098a
-  - [v6,net-next,11/15] selftests: xsk: wait up to --timeout for the RX stats and a busy bind
-    https://git.kernel.org/netdev/net-next/c/2bdba05876a2
-  - [v6,net-next,12/15] selftests: xsk: list the endpoint roles of the test cases
-    https://git.kernel.org/netdev/net-next/c/e7f1e960a25c
-  - [v6,net-next,13/15] selftests: drv-net: rename nsim_test to sw_test
-    https://git.kernel.org/netdev/net-next/c/4a8b57fed52a
-  - [v6,net-next,14/15] selftests: drv-net: decouple local link setup from netdevsim
-    https://git.kernel.org/netdev/net-next/c/72530842fd1e
-  - [v6,net-next,15/15] selftests: drv-net: run the AF_XDP tests over veth or a NIC
-    https://git.kernel.org/netdev/net-next/c/4c810fcd484d
+  - [net-next,V5,1/7] net/mlx5e: Generalize TC <-> IPsec mutual exclusion
+    https://git.kernel.org/netdev/net-next/c/94000ee4029b
+  - [net-next,V5,2/7] net/mlx5e: ipsec: Block TC offload when IPsec is enabled
+    https://git.kernel.org/netdev/net-next/c/4559350e0186
+  - [net-next,V5,3/7] net/mlx5e: psp: Block TC offload when PSP is enabled
+    https://git.kernel.org/netdev/net-next/c/e6e1c926cd3c
+  - [net-next,V5,4/7] net/mlx5e: macsec: Block TC offload when MACsec is enabled
+    https://git.kernel.org/netdev/net-next/c/b6cb4997e6f7
+  - [net-next,V5,5/7] net/mlx5e: psp: Move RX marker from ft_metadata to flow_tag
+    https://git.kernel.org/netdev/net-next/c/04ba50720454
+  - [net-next,V5,6/7] net/mlx5e: ipsec: Move RX marker from ft_metadata to flow_tag
+    https://git.kernel.org/netdev/net-next/c/95a4108c07a8
+  - [net-next,V5,7/7] net/mlx5e: macsec: Move RX marker from ft_metadata to flow_tag
+    https://git.kernel.org/netdev/net-next/c/1726524d5bb4
 
 You are awesome, thank you!
 -- 
