@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406452;
-	b=GMQwr0k26MHFCEZmUJrGXZScISluEdWazj4ZrwdeCyXqc7rhdrom7FI+dL83Ngyf5NXc
-	 r9BtfP6z87dWmuCuU6L4FD5+lju0doPgWEMpZ7W15ju/Vvl3MLBgcsDiNSQzpN+jZ86C0
-	 RUwQjPJ68MuuHLLtWhuYHF9SHi/XWi0OGzDl4U3Izm0u8sOWm2vp1FCSFaBXgnzcJqKyj
-	 ungrss5gyCu9+tNIf0pjOLpUWwgDVqGPdiagJS8t/X5Hh/mpCdlVbIOKoIvlgJ06lTYuy
-	 shxrMHzeqAhVd8Y+5jRHjZeMf9iI3RUhSCnlnIo9vmUGox+cSXusxDlaYvSuf0PxIOA==
+	t=1796406951;
+	b=ShOJaX5qFWzgHPdGXwvA/2EWJ7XxI2lBG7BOdfhbxTOjEfKzuviqqzUUc/QeosZ+kvQh
+	 mU/87kkF7v48aIAuF5iggPuWygHaITFCajv1L0EeK2scplAlrBVcI47togZJi0PSoz2iO
+	 S+fC0RhcticNzjZKOACleqm/31l9cG9BhnLx0gO8zWu5Vp/frKDtCTLwdI7uOxlq6wJyg
+	 XfYrFHtE34G8xK1J2K+vgOWVxBJHAvUTRy4TXRx5d+3cQBIP10PeYAX9G8pt8lQ4tR9Z4
+	 +e7TU7pBz03QaAnpPHIOaIwSabmzQimVY+SIQueGz2sSAwiix1f3SmbVwd9PmSr31yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406452;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=orQUvwarKzz78DPDTzByjjv3g6IwfuCgfe8HzK8jNq0=;
-	b=QN/XOCCkj/qOUldCoUOHU89Ib+B1ETmdCOb9q6VXyQkLD+Lnl9htXaQW+quI6ZQvhFYb
-	 cQcGSonXSxUtqqQikgJIcJdflKBUtprkuuma0f9xapGnulFHNuqXWS5WsFnQ2R5ajdtN7
-	 gVPwqQSEP+moOKKrNJdOa3T+pON/K+qSz5XU2GbbICt+fokrf1Jv2nkGvu3O6uKwno2vx
-	 BIhNsFYK2EGPriMNuG+gBbziNWN6HX0NGaK46RWorP30dOn04N5jcKrJ7OiM3458B2mF/
-	 YYi5eGCOl0/WFYpMqvPGs5Ry5uRq1eGpgzCb3aQejBKLizOESlMCUCXUsKLxFJspHwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406951;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=n3p252oWJ8CcNEk08Skmx5YTJvTTiomG8GGTXjMMiwg=;
+	b=NVhiewcUqYhi9a9Pcd70EbLjaBDaEIM7QLSu5174ed7uZxeDIqoHvM+l714B2tIpXC2+
+	 F1EP40VmTzkT897J+d3mKSHWRwJv84DHBNJMb2wFoN6Qu1mX5m55kTP/sMgxc8nBdzhtB
+	 i0VT/MTsSFxt9kjZz1Ts69Iz4RQBt/diaNO427YGKKMB9mZLYwAIJQRRjLrDkEcHPJrri
+	 TwczWKBUlVY2vdDni2y7/3Tjel76ymCRIcM93kVrcU77b0pxM+w7iUlV0llm6zsny7HTX
+	 rEo3UC21uOz44BF58c9TZh38RJuPJgJc5Dhhv/xtWtd3tS65klJZ0Fe47OP+Yz2xW1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vvbi0tey;
-	arc=none smtp.remote-ip=95.215.58.213
-Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1s6DrXg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF818606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF818606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63C2606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vvbi0tey
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HBlMQaM3B+N4dca+GxhTRIajappt7qn1wHlXKA2dfRU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796406448; v=1; x=1797011248;
- b=Vvbi0teytnKjxu4vYpmcEDeFTs8RoCpkH9l73l5AFcgcuzrAddOQ5BNSgGFA9exRqNartR1A
- QUhQhCGHsP+ZP2JAryvXuVx3B250p5K0tzhemG3nsuSwQW5/C0092uBEmzDKzQZYcaeR2GSQ9/l
- nfZNuqqQAqgBTABkj+iELao0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2148cb658fb1e13a;
-	Fri, 04 Dec 2026 17:47:28 +0000
-X-Mizu-Trace-ID: 2148cb658fb1e13a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <860a764d-089c-4fda-919e-740d5b61f095@linux.dev>
-Date: Fri, 4 Dec 2026 17:47:26 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1s6DrXg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6121F00A06;
+	Fri,  4 Dec 2026 17:55:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406951;
+	bh=n3p252oWJ8CcNEk08Skmx5YTJvTTiomG8GGTXjMMiwg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=b1s6DrXgLbqj2A4ZoB5qn0LzcolNZ3kpvoy4wzHrCIb8LCymz7a3o3RHlRui8prGF
+	 oggThp1HvmCde/t7Fv7nAmmCJzlTsJKDiiktwK49oJML0cACJrzpIytz++Zqo7ikB6
+	 NILKyxCiKJEMeHNQuY7wxLT2fFPW4LY3e0rs2WovLLqEBEiugho+MtVcxcwDCaSHU/
+	 o9z+5i9JSeQ/OpKrt0hhUreWwOuOoHXv94Z7PqPmOic8IS/GLXHytoYNCuyc32gcpj
+	 ghL6iYBSH25HCWTlof5oyyt3xYFEas8topd+yeYgF5cxl5Kh+IeU2Q+T2YFMxCkxBv
+	 eB9NF1FLkODZQ==
+Subject:
+ Re: [PATCH net-next v14 2/8] hsr: Use skb_clone() while adding the HSR header
+From: netdev-bot+sashiko@kernel.org
+To: bigeasy@linutronix.de
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+ danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
+ kuba@kernel.org, neelima@ti.com, pabeni@redhat.com, praneeth@ti.com,
+ pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+ willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+ edumazet@kernel.org
+Date: Fri, 04 Dec 2026 17:55:49 +0000
+Message-ID: <179640694996.3146.70057174470778615@kernel.org>
+In-Reply-To: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
+References: <20261203-hsr_ptp-v14-2-1511ffd4c362@linutronix.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,135 +66,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] dpll: do not overwrite extack messages set by drivers
-To: Ivan Vecera <ivecera@redhat.com>, netdev@vger.kernel.org
-Cc: Sashiko <sashiko-bot@kernel.org>,
- Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
- Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Milena Olech <milena.olech@intel.com>
-References: <20261204155246.425636-1-ivecera@redhat.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261204155246.425636-1-ivecera@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 15:52, Ivan Vecera wrote:
-> When the frequency_set(), esync_set(), ref_sync_set() or
-> phase_adjust_set() pin callback fails, the DPLL core sets its own
-> generic message like "frequency set failed for dpll_id:N" with
-> NL_SET_ERR_MSG_FMT(). This replaces any message set by the driver, so
-> userspace never sees why the driver rejected the request, e.g. the
-> zl3073x reasons for an invalid output frequency or reference sync
-> pair, or the ice admin queue status.
-> 
-> Add NL_SET_ERR_MSG_FMT_WEAK(), a formatted variant of
-> NL_SET_ERR_MSG_WEAK() that sets the message only if none is set yet,
-> and use it for these generic messages. The other set callbacks already
-> return the driver error without a message of their own.
-> 
-> Discovered by an AI code review agent (Sashiko) and confirmed by code
-> inspection. Tested on a GNR-D system with a ZL80132B DPLL by setting
-> the P-pin of an N-div output to 1 Hz, which leaves no valid frequency
-> for its N-pin: the reply carried "frequency set failed for dpll_id:12"
-> before the fix and "OUT8N freq must be at most half of OUT8P freq"
-> with it. The new macro was also checked in a userspace test built
-> from the netlink.h macros: a message set before is kept, otherwise the
-> generic one is set.
-> 
-> Fixes: d7fbc0b7e846 ("dpll: netlink/core: add support for pin-dpll signal phase offset/adjust")
-> Fixes: 20f6677234d8 ("dpll: netlink/core: change pin frequency set behavior")
-> Fixes: cda1fba15cb2 ("dpll: add Embedded SYNC feature for a pin")
-> Fixes: 58256a26bfb3 ("dpll: add reference sync get/set")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-06bba4c1-85c2-43b9-9d63-a2d615540f64
-> Signed-off-by: Ivan Vecera <ivecera@redhat.com>
-> ---
->   drivers/dpll/dpll_netlink.c | 24 ++++++++++++------------
->   include/linux/netlink.h     |  7 +++++++
->   2 files changed, 19 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/dpll/dpll_netlink.c b/drivers/dpll/dpll_netlink.c
-> index e5380d95f238b3..422e3fa3a632a8 100644
-> --- a/drivers/dpll/dpll_netlink.c
-> +++ b/drivers/dpll/dpll_netlink.c
-> @@ -1132,9 +1132,9 @@ dpll_pin_freq_set(struct dpll_pin *pin, struct nlattr *a,
->   	ret = ops->frequency_set(pin, dpll_pin_on_dpll_priv(dpll, pin),
->   				 dpll, dpll_priv(dpll), freq, extack);
->   	if (ret) {
-> -		NL_SET_ERR_MSG_FMT(extack,
-> -				   "frequency set failed for dpll_id:%u",
-> -				   dpll->id);
-> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
-> +					"frequency set failed for dpll_id:%u",
-> +					dpll->id);
->   		return ret;
->   	}
->   	__dpll_pin_change_ntf(pin);
-> @@ -1186,9 +1186,9 @@ dpll_pin_esync_set(struct dpll_pin *pin, struct nlattr *a,
->   	ret = ops->esync_set(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
->   			     dpll_priv(dpll), freq, extack);
->   	if (ret) {
-> -		NL_SET_ERR_MSG_FMT(extack,
-> -				   "embedded sync frequency set failed for dpll_id: %u",
-> -				   dpll->id);
-> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
-> +					"embedded sync frequency set failed for dpll_id: %u",
-> +					dpll->id);
->   		return ret;
->   	}
->   	__dpll_pin_change_ntf(pin);
-> @@ -1250,9 +1250,9 @@ dpll_pin_ref_sync_state_set(struct dpll_pin *pin,
->   	ret = ops->ref_sync_set(pin, pin_priv, ref_sync_pin, ref_sync_pin_priv,
->   				state, extack);
->   	if (ret) {
-> -		NL_SET_ERR_MSG_FMT(extack,
-> -				   "reference sync set failed for dpll_id:%u",
-> -				   dpll->id);
-> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
-> +					"reference sync set failed for dpll_id:%u",
-> +					dpll->id);
->   		return ret;
->   	}
->   	__dpll_pin_change_ntf(pin);
-> @@ -1462,9 +1462,9 @@ dpll_pin_phase_adj_set(struct dpll_pin *pin, struct nlattr *phase_adj_attr,
->   	ret = ops->phase_adjust_set(pin, dpll_pin_on_dpll_priv(dpll, pin),
->   				    dpll, dpll_priv(dpll), phase_adj, extack);
->   	if (ret) {
-> -		NL_SET_ERR_MSG_FMT(extack,
-> -				   "phase adjust set failed for dpll_id:%u",
-> -				   dpll->id);
-> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
-> +					"phase adjust set failed for dpll_id:%u",
-> +					dpll->id);
->   		return ret;
->   	}
->   	__dpll_pin_change_ntf(pin);
-> diff --git a/include/linux/netlink.h b/include/linux/netlink.h
-> index b4eb873850e752..18e05f81e33e0b 100644
-> --- a/include/linux/netlink.h
-> +++ b/include/linux/netlink.h
-> @@ -143,6 +143,13 @@ struct netlink_ext_ack {
->   		NL_SET_ERR_MSG_MOD((extack), msg);	\
->   } while (0)
->   
-> +#define NL_SET_ERR_MSG_FMT_WEAK(extack, fmt, args...) do {	\
-> +	struct netlink_ext_ack *__extack_weak = (extack);	\
-> +								\
-> +	if (__extack_weak && !__extack_weak->_msg)		\
-> +		NL_SET_ERR_MSG_FMT(__extack_weak, fmt, ##args);	\
-> +} while (0)
-> +
->   #define NL_SET_BAD_ATTR_POLICY(extack, attr, pol) do {	\
->   	if ((extack)) {					\
->   		(extack)->bad_attr = (attr);		\
-> 
-> base-commit: 3c8881ee98069d3c8a1a0ad1fd6efd726e466297
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] hsr: hsr_create_tagged_frame() retains TX timestamp flags on
+  unowned clones
+- [Low] prp_create_tagged_frame() (net/hsr/hsr_forward.c) still builds
+  tagged frames with skb_copy_expand().
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  hsr_create_tagged_frame() returns a bare skb_clone() in two places…
+
+--
+
+hsr: Use skb_clone() while adding the HSR header
+
+This commit replaces __pskb_copy() in hsr_create_tagged_frame() with
+skb_clone() followed by skb_cow_head(). This keeps skb_shared_info, and any
+timestamp request in it, on the HSR tagged frame. The NETIF_F_HW_HSR_TAG_INS
+case now shares the same clone path, and skb_postpush_data_move() and
+skb_reset_mac_len() move the header and metadata and update mac_len.
+
+> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+> index 44f6d9c83180a..b183358207506 100644
+> --- a/net/hsr/hsr_forward.c
+> +++ b/net/hsr/hsr_forward.c
+
+[ ... ]
+
+> @@ -342,33 +341,40 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
+>  		/* set the lane id properly */
+>  		hsr_set_path_id(frame, hsr_ethhdr, port);
+>  		return skb_clone(frame->skb_hsr, GFP_ATOMIC);
+> -	} else if (port->dev->features & NETIF_F_HW_HSR_TAG_INS) {
+> -		return skb_clone(frame->skb_std, GFP_ATOMIC);
+>  	}
+>  
+> -	/* Create the new skb with enough headroom to fit the HSR tag */
+> -	skb = __pskb_copy(frame->skb_std,
+> -			  skb_headroom(frame->skb_std) + HSR_HLEN, GFP_ATOMIC);
+> +	skb = skb_clone(frame->skb_std, GFP_ATOMIC);
+>  	if (!skb)
+>  		return NULL;
+> -	skb_reset_mac_header(skb);
+>  
+> -	if (skb->ip_summed == CHECKSUM_PARTIAL)
+> -		skb->csum_start += HSR_HLEN;
+> +	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
+> +		return skb;
+
+[Severity: Medium]
+Before this patch, __pskb_copy() went through skb_copy_header(), which
+only carries over the gso fields of skb_shared_info. The software
+tagged frames handed to the slaves therefore never had any SKBTX_* bits
+set. With skb_clone() that changes.
+
+__skb_clone() sets n->sk to NULL. Since frame->skb_std is still alive,
+skb_header_cloned() is true here, so skb_cow_head() always ends up in
+pskb_expand_head(). That copies the old skb_shared_info, tx_flags and
+tskey included, into the new private one.
+
+So the frames for SLAVE_A and SLAVE_B now reach the slave drivers with
+SKBTX_HW_TSTAMP still set and skb->sk == NULL. Drivers such as igb only
+look at the flag:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_xmit_frame_ring() {
+    ...
+	if (unlikely(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP)) {
+		...
+		if (adapter->tstamp_config.tx_type == HWTSTAMP_TX_ON &&
+		    !test_and_set_bit_lock(__IGB_PTP_TX_IN_PROGRESS,
+					   &adapter->state)) {
+    ...
+}
+
+The timestamp they eventually report is then thrown away by the !sk
+check in __skb_tstamp_tx(). Requesting SOF_TIMESTAMPING_TX_HARDWARE
+needs no privileges, so any socket sending over hsr0 can now take the
+single TX timestamp slot on both slaves for nothing. A ptp4l frame sent
+at the same time can then be skipped (tx_hwtstamp_skipped).
+
+"hsr: Assign a socket for cloned skbs" later in the series only calls
+skb_set_owner_w() when frame->req_tx_port != HSR_PT_NONE.
+hsr_dev_xmit() sets that only for ETH_P_1588 frames carrying the
+HSR_INLINE_HDR magic header. All other traffic still ends up with this
+combination at the end of the series.
+
+This path already owns a private skb_shared_info after skb_cow_head().
+Would it make sense to clear SKBTX_ANY_TSTAMP there when the clone has
+no socket?
+
+Also, the commit message says skb_shared_info is shared via skb_clone()
+and skb_cow_head(). On this path pskb_expand_head() makes a private
+copy of it instead. Could that sentence be reworded?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the clone returned here
+still shares its head with frame->skb_std and with the clone made for the
+other port. The same applies to skb_clone(frame->skb_hsr) above. Is that
+safe, given what hsr_xmit() writes into the header afterwards?
+
+When frame->port_rcv is the master, hsr_xmit() does:
+
+net/hsr/hsr_forward.c:hsr_xmit() {
+    ...
+	if (frame->port_rcv->type == HSR_PT_MASTER) {
+		hsr_addr_subst_dest(frame->node_src, skb, port);
+		...
+		ether_addr_copy(eth_hdr(skb)->h_source, port->dev->dev_addr);
+	}
+    ...
+}
+
+hsr_addr_subst_dest() rewrites h_dest for only one of the ports:
+
+net/hsr/hsr_framereg.c:hsr_addr_subst_dest() {
+    ...
+	if (port->type != node_dst->addr_B_port)
+		return;
+
+	if (is_valid_ether_addr(node_dst->macaddress_B))
+		ether_addr_copy(eth_hdr(skb)->h_dest, node_dst->macaddress_B);
+}
+
+The h_source writes look harmless, because hsr_dev_finalize() gives both
+slaves the same MAC address. The h_dest substitution is per port, though.
+
+Take a slave with NETIF_F_HW_HSR_TAG_INS but without NETIF_F_HW_HSR_DUP,
+and a unicast destination node with a valid macaddress_B on SLAVE_B. Could
+port A's frame, still queued, go out with port B's macaddress_B as its
+destination? Taps that share the head would also see the rewritten
+addresses.
+
+The comment above hsr_create_tagged_frame() says "Otherwise, create a
+private frame especially tagged for 'port'", but only the non-offloaded
+path provides that. Should these clones also get a private header before
+they are returned?
+
+[ ... ]
+
+>  	/* skb_put_padto free skb on error and hsr_fill_tag returns NULL in
+>  	 * that case
+>  	 */
+>  	return hsr_fill_tag(skb, frame, port, port->hsr->prot_version);
+> +err:
+> +	kfree_skb(skb);
+> +	return NULL;
+>  }
+>  
+>  struct sk_buff *prp_create_tagged_frame(struct hsr_frame_info *frame,
+
+[Severity: Low]
+prp_create_tagged_frame() still builds its tagged frame with
+skb_copy_expand():
+
+	skb = skb_copy_expand(frame->skb_std, skb_headroom(frame->skb_std),
+			      skb_tailroom(frame->skb_std) + HSR_HLEN,
+			      GFP_ATOMIC);
+
+skb_copy_expand() ends in skb_copy_header(), which copies only gso_size,
+gso_segs and gso_type from skb_shared_info. Doesn't that mean PRP frames
+still lose the SKBTX_* tx_flags and tskey, the same loss this commit fixes
+for HSR?
+
+A later patch in the series, "hsr: Assign a socket for cloned skbs", says
+PRP is left out on purpose:
+
+  "This does not consider PRP part of the stack. The specification says
+  that PTP-PRP packets do not have the RCT therefore these packets can be
+  sent directly from userland skipping the stack."
+
+PRP also adds an RCT trailer rather than an HSR header, so it is outside
+the scope of this patch. Could the commit message say that PRP is
+intentionally left unchanged?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-hsr_ptp-v14-0-1511ffd4c362%40linutronix.de
