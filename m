@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409782;
-	b=h7ZgiHen9LyWrcZ8YegurIqQXtalF78l8r1/Uq3U8ZRdVyfnsMuBcd+5lJf2ciGbKzGI
-	 td/7aQa54g+xCnKwNoXBnzer9k460IO9wYRBIFU/eWM65zm4NdB0+JRP7DopHzLl+/5DR
-	 RJ5ZunmNvD+J7yE51nqYpNIVvFYw+Hwc9dIUIfl272KK3eAD4KgzWdyaPohylODZV8Z9y
-	 jbJ4AhFIzsNLF3GWtJ1Ckg394jjtFqF07zvPJ1tziCEyY+Q0rsBM/Ywg5lRlCcWF0dFo5
-	 nDKyN08X/bS+U5PaWkPfAtQrhOmJKwghDmevTFpi25k6lU9AL+VkoSEdqgHcnuO8lzQ==
+	t=1796409785;
+	b=kjxqYMleYNYA08qq7a0mZ3EoyuQRvBWStQ2Wb7siXmbaoRq4/jpvbArSAqEF80jEIVTm
+	 I9J2KyM7QfSqMeFDU8ge/WqWoRkVegHb+z6zzrMxqso6C2HNFw1woo8eafnSGReHOMIYz
+	 TFN/lT8xYKQtMQwVhidrcNPoW8UUcm49yZNOmb28EeFwxnU5g471sEwDAzAgDhq0/BNZr
+	 Fg+PDASshuN3t38ymoHYLHBwaEEFmPKOX7OBw3Jzrid+30tx93qjO5L+R4RM7KrP9wHKc
+	 D+b9/p9mrhDhnvEk9PBOrxQhBJM82CrcPw4P2TN3YEWs/3tHdzcvAmWDWhd75nfH7VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oCWzZLd3ryjTkqTmum1V2St98KwSIQkCytVTzpFrsA0=;
-	b=WIkmpRle++g46iWjaoQt9+yNDTaDD+FX4mRSfDDK5EkVsUoRDbF/CnhqyzPkp0altN82
-	 eXib8itxBh5Dc5g6Lfk3uH8vTM3vgjgxMtW2YN0+hFzxWgXdR7AI+2xa/GX1+hY62he2+
-	 PbVwEKbTmuX+ga3wZkl1Aahfqm5ROhqemHz2oTQuIf0L2xNHhshLmZDMoj55HfPtvr3c2
-	 tlvnhcSLZczzO4x5qBAfGh7k5M+HJMneYjjZTee5YzfFr11pHWp1Dgo1EJEYj6CEWC/Jt
-	 zb4Rqi6DNZivX6cIBKansXxu8mHWxGfBUYbYLEALX9xDIavoJpDP0dwfB8h5ackIsRg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
+	b=JkWSSKZmjNRrcsrz4K4lbaZE6o3GyIXXtqC8Szq6NbsaAUF/PtEw0XmDaQiGtlhZJabS
+	 q2tcOKwIO49KHWeCFLbVWziPtOtIfANEGNemYwMtgljDV/gAD1O6Ay2HM2pY1UvTgw9As
+	 gtZbFjWfCZbiYYqgqsbArIHSCLRXHki1whgINsHlK5KxPfwOETB8UREnDq8x3FuHEFy30
+	 /G1CW5CSMZ6G4obfyfnaOH2+ag0GkxVQyC0jYlpMRTow3lbRlIVmvmQho9CsVXJScqoVg
+	 CkON5vuMRAIHPjTTV29HV2CIrsxNmPvZOGxtcs7G6ETSTqFEhM9FnlhkS3dS9wxX1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=r7NCeOwR;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=peVNkRZH;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C67606A680
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:43:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C67606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E732C606A696
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E732C606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=r7NCeOwR
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53664b4860bso12928031cf.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:43:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=peVNkRZH
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ade1de0b4so11182641cf.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:43:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796409781; x=1797014581; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oCWzZLd3ryjTkqTmum1V2St98KwSIQkCytVTzpFrsA0=;
-        b=r7NCeOwRyxA6rEueg9/2TjDROHciY+21t/e0nSn5Bd/OBwM83iE60g8GFCTL5vh53w
-         eegZXyt4ktEWV+2CEeZDs34Cz4LNP/JPHJdcfLV3tcfX/+K3UKks+f3fETCBqRyrR6dz
-         wfq2EZXch4DTzvcowYY0JB3To1cx1yWDqBJZT+gjkZ/4UMWIJFzaihsdYJ3HRxWW8RgD
-         psBehF95hygmqy8O5oumCBqPI+2RafJZHVNzM19M3NjNWd4s9mJ4W2+LWDNra5P76Ey0
-         SItMpzzlllUkHPJKUzVoMWgbC4bOq8Fr2BlphXVPks18g4iUbDijreT/XTY4/acNI//s
-         I25A==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796409784; x=1797014584; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
+        b=peVNkRZHbHvtaiF2fZu+iAIj5Ok4Fr4QlAJjfP0rFoyhPcGl1u2RZ2JP8i/DoLF0aS
+         ltuAY4XdrvYjEVLdSMza3KEc/W0ukISfEFhY030UtlWxL9qgDAOk+4TpV5EjcU7ywcMo
+         Row8RHc6Vby6NgxZvvZRu2AYcdRtHnUb3QIC1u1aulixRy0I9VnCD7HOC7r++73aiFZY
+         /xWs/drD5Fr+28FpKbI85lpGzvig9O0Fk6AL8iLXd3AqPu1o4of22bMnQkvElmLffi0J
+         sl2f8z8+abB1Zm6hXctmyOMOHgYhG/h10pMfbaap38qTs4mVqdrmFvx8ifLvzHz9YPnZ
+         LOsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409781; x=1797014581;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oCWzZLd3ryjTkqTmum1V2St98KwSIQkCytVTzpFrsA0=;
-        b=K0swk6zub71alA6/fdiMxn29xlw4AkaM3S4nO9/3gbddTd1pL6dT2Pls98xoM763eC
-         HUGRuC1Fwsy8LHXDV08Gqu0nnnJgwlDus72uxN8Ltz2A/3EOzzRSrESXZMAlrgP8rrX+
-         UT/edSvmIKjTU6aFRKp1FDCPETK0IxlF51zlZHJej8RQ9AQRztp6TX9YcBPZRXVdf7Rg
-         uk+mscVYLeMVZvTIvkWF1MohOW+mtD/mIUXA+ysgiIiUY1hoUV+4YY8nvKxSEI0xKBUd
-         6rWtOaXYDjyxiYFIwIk12mlYrzMgOsT0ZryrHCIh7ora+4sfqvodyDnLrF99EqOpRo12
-         8daQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqZw7K5h4OJHHLQOzf2fLglT8PdBGiXgvdx3nuVTE8XTA91amhhFsL9JSS8hxjwX9Ftu7NUGY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q0uR3LZQAxaT7n9TLPBXQ5oDUChUt+s2WqnTgWg1s+Xt74RB2
-	zxdWgYYdffYTZIzkPaTQc4P9O/6Hs79u+uHsxt8s39kTBAi0Qqyt4jPjOvjDmVNRLWI=
-X-Gm-Gg: AZFdTZez+A7UZ7DBSn98lPWPcQFjCDWndq10gFpou712yIp6WMNA+Hnn6FKSbEuGAEE
-	RcaZPs29T9GcwaMzAgEagT8lew3iuhLYd/IVGpnf0Nkz5bh9RmP+GdDN3NeUxZ1YA6MnB5RpZm4
-	OAFJ5ixWc9pU7kLfaTsw/pIbmeIqzwwU3q1h4T4v065PFTxlCYe2l+clz+hK8S+B9j7AYO6qFlQ
-	15wPGcWl4tlHyRmQMUNX3kSpaQcq9izuPl/30je6QRGKiKGpGZ6YEiDJtrGP+TuZOrJtzAqBPMT
-	t6Kr0G4oe+lCdEAAYStChZ9XvUYh2yWXOcYKz9g426RQ599M/yG42xPI7UkvrVICx7l0AecPPUW
-	lVjWFipA8yf1F0JCpccQUqo4nezNSXUuFT+UYoWScKnoZ7khe8/B94vSCKmtyuNPRlwAnm5gaMR
-	QAXcldLwpCkEz13JwLnVLI+9Yp5sMdlc60/c8rCLwHiaxb2Gyx6kYoDLoALfl3zVl10Ztorcrth
-	YJUiXOEKb4pqMSpctr/LZ7DYcTqOUl26jDxWCcfrVYxbV/KdfcLeHb8qnFmvWaVQwz8f9ErVs8E
-	ZCWZQxKxh6XRIv00TqhaUXIZxGICKJ4zn+E/nkLmvOES+YEI0lXYUtvZDy2oea2nWMhzVNHYw9g
+        d=1e100.net; s=20260707; t=1796409784; x=1797014584;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
+        b=k+snare6a+gJ8D8lFuVlV4JJFQ0oQjS9sQgyoMlYa7bRA1vkyQ0UHo3nvCbfoCUWq4
+         b5KhWF0AC/RDYiyFDNciNvf4pMa9sLgYelwhREN0Xbjok25SRoSsJ//XUa+6abPWd63b
+         DPHFMfCCeZB8CU1buRUYeKLo6v0HHzqvan8n8tBiHMwwjRnqRKiJnJZiRftWqbWAc/59
+         tSYP0/bLedBlOgXN50m/72V6zhNfKl2VlY8EorxGwyT1KpI+zKHkk5jpC6IFHr7lH/ma
+         VGr5IfdDk+8dxcLb36l6mT2BhFQ0eGT14vmxlUvwPlFsHALZz2il8iPN486irwsda9fO
+         VaDg==
+X-Forwarded-Encrypted: i=1; AL+hErFJyZZRWvoGmgOcgFcVbrjwiKB8hk19AS1WsXp4RqupNtCc7hi8Q3yU0hhmGihoV+7c3kRUOCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9s/+phPesyrqMHhQ0cmiZWntZkX7xhRo1+hd4z2YyGo6NmGG0p
+	eKLTNzWVRXGADuOFQpzZnSfJmdBvwB5zS44oOIgMWJm+LVT8Sy83318KZ6xuqmhmTao=
+X-Gm-Gg: AZFdTZfK2TcdVQxCPiqbRdb811G4QRjRYO8+hjkF1HnXxbrmRyn4sRKsVz7FSncVTxb
+	+786OVrhAbni597MFsBbbijphHwGP1JniKVWR2QL1cpGF3CM2wMfut15n4iIjFICbnq+VKm98Oj
+	GpBUvBQ4Lte+Y5L90h1lOS2RBJbU6Ofq3MKOobclpi4n4oqJG10OqHaH9FrMpXFPa1a0ZDMWOG6
+	96qiCe/XSK2M44+CIiOofgs/wagaGe8bOb+d8aT7F6X1Fh1RFDTtsPvERCtN3rJrHfUpkLRZJT1
+	Ezu87Odfc9CMqiRswcFOjIHkOjWphIqqgsVsFmaxz1b4LqyNJqJDoTvob2xxBS643htbTBt2kq0
+	c4Xi3x2475BxgJR+V3AqZR7xs4j4Z/Swu1BtnAGjv3tviG9XQmgH1LDsHp0O1qWZSaVP4ILkf+X
+	ej/t9/oHE2DtMlx5KXhhZRrbCOnqqia+UfQr6j5MkhcVmyTwk5+tg8e3JUUkZv5179vlWvBO0GK
+	SXWUCF1kQJAfuonUYHQ723toXTVSurp30M7g1072X5tpDddL6HscJGiSqgSDtfGsjaZ2HbrdYR5
+	ffD2/DZczGjOzct6kN3lbF56CXQE5xXKuEeTC6JIVS4Go8HebYYqPN8WoW22oJY6LCT1ZJ5USuI
 	=
-X-Received: by 2002:a05:622a:4cb:b0:536:35e1:b5 with SMTP id d75a77b69052e-55e384a2f73mr43780961cf.1.1796409780627;
-        Fri, 04 Dec 2026 10:43:00 -0800 (PST)
+X-Received: by 2002:ac8:59cc:0:b0:542:d089:7b11 with SMTP id d75a77b69052e-55e38fa7ba3mr45622491cf.77.1796409783811;
+        Fri, 04 Dec 2026 10:43:03 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:62:766c:1c4a:276e])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05801f1sm28228006d6.23.2026.12.04.10.43.00
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627a5sm28540906d6.10.2026.12.04.10.43.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 10:43:00 -0800 (PST)
+        Fri, 04 Dec 2026 10:43:03 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: Jeremy Kerr <jk@codeconstruct.com.au>,
 	Matt Johnston <matt@codeconstruct.com.au>
@@ -89,12 +88,10 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] net: mctp: test route input with a zero-refcount socket
-Date: Fri,  4 Dec 2026 13:42:58 -0500
-Message-ID: <20261204184258.70828-3-bugs@stellman-greene.com>
+Subject: [PATCH net v2] net: mctp: Reject duplicate wildcard-peer binds
+Date: Fri,  4 Dec 2026 13:43:02 -0500
+Message-ID: <20261204184302.70865-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204184258.70828-1-bugs@stellman-greene.com>
-References: <20261204184258.70828-1-bugs@stellman-greene.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,69 +105,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-Add a KUnit case for the zero-refcount socket path in
-mctp_key_alloc(). Send a start-of-message packet without EOM
-while the bound socket is RCU-visible with no references, and check
-that its count stays zero.
+mctp_sk_hash() hashes an unconnected socket and one connected to
+MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
+matches both against any source EID. The duplicate check treats them
+as different peers, so a second bind() with the same net, local EID
+and type succeeds when only one socket is connected to ANY.
 
-The issue was found by Claude Opus 5.5 and Claude Fable 5.2
-running Quality Playbook, an LLM-driven code review tool:
+Compare effective peers (MCTP_ADDR_ANY if bind_peer_set is clear). A
+duplicate bind() now fails with -EADDRINUSE when only one of the two
+sockets is connected to ANY; it previously succeeded.
+
+The issue was found by Claude Opus 5.5 and Claude Fable 5.2 running
+Quality Playbook, an LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
-The test was drafted with OpenAI GPT-6 (Codex), this changelog with
-OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+The fix and this changelog were drafted with OpenAI GPT-6 (Codex) and
+reviewed by me.
 
+Fixes: 3549eb08e550 ("net: mctp: Allow limiting binds to a peer address")
 Suggested-by: Jeremy Kerr <jk@codeconstruct.com.au>
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on net 3c8881ee9806 (7.4.0-rc5) in arm64 QEMU with KASAN: this
-case failed without 1/2 and passed with it, and both MCTP KUnit suites
-passed with the series.
+v2: Restructure the check as Jeremy Kerr suggested.
+v1: https://lore.kernel.org/netdev/20261202165000.49967-1-bugs@stellman-greene.com/
 
- net/mctp/test/route-test.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+Tested on net 3c8881ee9806 (7.4.0-rc5) in arm64 QEMU with KASAN: a
+duplicate bind() succeeded in both orders before the fix and returned
+EADDRINUSE with it.
+A reproducer is available on request.
 
-diff --git a/net/mctp/test/route-test.c b/net/mctp/test/route-test.c
-index f05f75bf9..6864dc732 100644
---- a/net/mctp/test/route-test.c
-+++ b/net/mctp/test/route-test.c
-@@ -1717,7 +1717,37 @@ static void mctp_test_route_output_extaddr_no_eids(struct kunit *test)
- 	mctp_test_destroy_dev(dev);
- }
+ net/mctp/af_mctp.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
+index aa22c0860712..ff4adcc12967 100644
+--- a/net/mctp/af_mctp.c
++++ b/net/mctp/af_mctp.c
+@@ -728,13 +728,12 @@ static int mctp_sk_hash(struct sock *sk)
+ 	sk_for_each(existing, &net->mctp.binds[hash]) {
+ 		struct mctp_sock *mex =
+ 			container_of(existing, struct mctp_sock, sk);
+-
+-		bool same_peer = (mex->bind_peer_set && msk->bind_peer_set &&
+-				  mex->bind_peer_addr == msk->bind_peer_addr) ||
+-				 (!mex->bind_peer_set && !msk->bind_peer_set);
++		mctp_eid_t ex_remote = mex->bind_peer_set ?
++				       mex->bind_peer_addr : MCTP_ADDR_ANY;
  
-+static void mctp_test_route_input_sk_zero_ref(struct kunit *test)
-+{
-+	const struct mctp_hdr hdr = RX_HDR(1, 10, 8, FL_S | FL_TO);
-+	struct mctp_test_dev *dev;
-+	struct mctp_dst dst;
-+	struct socket *sock;
-+	struct sk_buff *skb;
-+	struct sock *sk;
-+	int refs, rc;
-+
-+	__mctp_route_test_init(test, &dev, &dst, &sock, MCTP_NET_ANY);
-+	sk = sock->sk;
-+	refs = refcount_read(&sk->sk_refcnt);
-+	skb = mctp_test_create_skb(&hdr, 10);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, skb);
-+	mctp_test_skb_set_dev(skb, dev);
-+
-+	/* Model a socket still visible to RCU lookup after its last put. */
-+	sock_set_flag(sk, SOCK_DEAD);
-+	refcount_set(&sk->sk_refcnt, 0);
-+	rc = mctp_dst_input(&dst, skb);
-+	KUNIT_EXPECT_NE(test, rc, 0);
-+	KUNIT_EXPECT_EQ(test, refcount_read(&sk->sk_refcnt), 0);
-+	refcount_set(&sk->sk_refcnt, refs + (rc == 0));
-+	sock_reset_flag(sk, SOCK_DEAD);
-+
-+	__mctp_route_test_fini(test, dev, &dst, sock);
-+}
-+
- static struct kunit_case mctp_test_cases[] = {
-+	KUNIT_CASE(mctp_test_route_input_sk_zero_ref),
- 	KUNIT_CASE_PARAM(mctp_test_fragment, mctp_frag_gen_params),
- 	KUNIT_CASE_PARAM(mctp_test_rx_input, mctp_rx_input_gen_params),
- 	KUNIT_CASE_PARAM(mctp_test_route_input_sk, mctp_route_input_sk_gen_params),
+ 		if (mex->bind_type == msk->bind_type &&
+-		    mex->bind_local_addr == msk->bind_local_addr && same_peer &&
++		    mex->bind_local_addr == msk->bind_local_addr &&
++		    remote == ex_remote &&
+ 		    mex->bind_net == msk->bind_net) {
+ 			rc = -EADDRINUSE;
+ 			goto out;
 -- 
 2.53.0
 
