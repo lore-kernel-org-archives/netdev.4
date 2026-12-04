@@ -1,87 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394079;
-	b=oh7jVm4qqSZWQgG6XaYJZOu3+iEvrPIJFRVn5o8h15/fedae2DfCJ2tuK4uiuOE5sLyq
-	 L7ZX13s3kKbbge1DcE7STZxOFee0KtNK+yKKrRSMnESSoZUHmJP6EbDeRZC5276RnVwb4
-	 1RKdzZz1pb3VXoiNGZrJ28bbDeIDvoRMERFX35Uub3BpA6gCY6dYuwdDQ9taA+eAOPhAe
-	 xPe5rkRT10VOMuOaXhh0uvn4wVBK10anI6TsTYbWQxpRRyuTJohPYMBHOrDodCW9QqIW0
-	 uBJipnC37cXcVT4E4PaYMaYc/x1tkV8HFr6RZhidIRQJQpalGLRnfUav0SNI4RRKmaA==
+	t=1796394420;
+	b=SnHJk2au8Sr5Q2r9An4HqTGm2N6h8J4ILoZvxSrASoheL6wdamEQ2uqozedzfnlS+vZP
+	 jh9ho2FJ7Ygf+93ZdwEQLZL0LaK85D+3GZVe4okjXDM/GBs2dVal1koyaZUZwoHXP7w6j
+	 pm6Bya/RSK/E4PLygMBB/LNvcc+2i+AkuwLBNrkVzqJ7zp4GdQ5j7hE2d6tLJkZtmqI3b
+	 O5iyuM1kiT1S0uNWl0fgaxKa+vm5W1ENgyrPBl1ib2o6yKiijVkYAEeVmztuSbp893Dxn
+	 dN5XshRHGC5h018Lmc6N54DbTWmeFOTpd0qpVSLy2TavQXXD5e2EMiIbSqcGAkp78TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394079;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394420;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7huKDKhxH+ZYlOqSWo7WmpVKHO6FEq64BQG6tO5BMsQ=;
-	b=LT6FlWFqboshIeJFnpmkZpf7pB/LU0B0i6W50OLBVn/UUOxsQKaV/yxOZfxFdviueDq6
-	 o86nTErpRxnZcj+S5Frap8rmi7R8+wpXthffvMZfuCgOJdSBcIc/WW2WmHVAOA8e604WA
-	 wTTcQoOoQLUAvKY9OBUmLceDeQhN85QK96+R6CqEMaBZITzq2Tc0CQFxR43YlRvS+M7od
-	 /6QxhEQisUrGKhWmNU/pDaLqqzL22u8+1lkDzfIioKrKPfleGFxLPJnJrTbmB5ajYLXCl
-	 D8KAYXSAVaBQk80NEFQL/irPrG2F2w5t4A/HkWFeMZV4Qtwlb4xnWgIHQgo3LAer9NA==
+	bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
+	b=y3LPhNxndfwRluJWQWy+Jt35raKwzZurM1l2+BasqgY47LS0ftgqdkMW6a3LtjBlrJ8e
+	 DKu0vhvxbluLEo8VEwzAFYxhtH4JpV4ZgauOpyIeWAFZm7f5aYVwMjckd0d9k1RD9N2Kp
+	 vXbvLUInd6zfCdhzg/asO5SPgPXbYLKnKvedy1IS+xzEsjh+yktqwnV+RQI8xY1C4p0h6
+	 dDypcAxqBa1/zLgU5Hy87ZQArt5oHmvorKHunktDvXJ20rS5k/OUiMRjo5BAUTfCr4LJp
+	 o8YVQ1QHc8bVQa9/D4HdJsIY5K1TBuU+AL6E7irE70DT8Gf3Em81MgOj+vuh2spbxKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXnbPHAc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG3WuT2C;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jsfsd5FL;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468E0606A322;
-	Fri,  4 Dec 2026 14:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DFA606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DFA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXnbPHAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8D91F000CE;
-	Fri,  4 Dec 2026 14:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394079;
-	bh=7huKDKhxH+ZYlOqSWo7WmpVKHO6FEq64BQG6tO5BMsQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TXnbPHAcv3hvDegQMnu27mXmplr/6chg/ksTtTiGP3GELbTbnr+PqIBdcGq+arxCq
-	 09ds7sUYwS7tv4haUqSOm5J6pmjE8TWWPuFJ1OvDPF7odYxLgwBIXbE4BflGNvfHjp
-	 bYGHcXxQgCr7faBQb9hjAmS2ERaYivUs8LyQmeFuKVv8fxk4oVUO4AGNuVaWser3lv
-	 gxcrCCXjp+7xAADLR7XHGmWttk9isfseUN7aB8tAbGaYIp1RighOQBaT6tXGwJR7P2
-	 g6PaJe7mVzlyw5nrUWG9nQOSzU4Am39u21rzAB73UbHdYyIGnS2ocJzELtx5ShpEzC
-	 m951Je9GLtPQQ==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	intel-wired-lan@lists.osuosl.org,
-	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Michal Kubiak <michal.kubiak@intel.com>
-Subject: [PATCH net v4 5/5] xsk: Keep the shared info of zero-copy buffers in kernel memory
-Date: Fri,  4 Dec 2026 15:20:25 +0100
-Message-ID: <20261204142030.626820-6-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204142030.626820-1-bjorn@kernel.org>
-References: <20261204142030.626820-1-bjorn@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG3WuT2C;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jsfsd5FL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796394418;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
+	b=bG3WuT2CkuD/tgmviH269RNDo2F81rhNKdW7wEyR1+jqX/Tlm6ZdE1G6asEpuf5eMWQ/4U
+	Jz6wdftEAEz/mqaFngDdq1+AL+c8bqgLN+Ko+7hDcIjvmuKhCTtj+ur3PmcGwIMBxGf3es
+	dOBOQ0LoEfPqOI0tzy04Gw/EBqhwrPY=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-67-uyqNScSkMQSheBxRihNtTw-1; Fri, 4 Dec 2026 14:26:56 +0000
+X-MC-Unique: uyqNScSkMQSheBxRihNtTw-1
+X-Mimecast-MFC-AGG-ID: uyqNScSkMQSheBxRihNtTw_1796394415
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so8968575e9.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 06:26:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796394415; x=1796999215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
+        b=jsfsd5FLzc1L4nnT8SyKYWd3z/uZGfiKjFq+MEidFQwamengKmccDmujFIkdnHnwID
+         eCTnIURKa11pSqelp9fUE+xi0jdVPwa35uYDsRi52wGvm6fQinKomHa6b40Wlmyp/CFI
+         Vn54Wy5yMCtKAUe0Rmg3ItAO9dGs/X41yTGvI/uMHkTdubKQ7vJ++ukr+PSYpFT7m9RN
+         WkavmpC/HKxRkJJBc2KHnlEe7h/8LYVdM0uhs6CKn66GTuY+xM0iaaGtfu0qso2fwOEI
+         WrNKNonSRRiHi8mVCk8n4wHnIKR4Iycu5rg5Iy3UdjyJkOvLLTQGBOjH11All65N5cdP
+         Z6pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394415; x=1796999215;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2R8NAjyUDKpE0yIjZuxdJ7OdBfi0ii/vqMDRjnlmZ6I=;
+        b=AkDz9G/M8v7j4W5YhCXmPzhqFlHHsKw8lA3tCtouB0Je/f80iYIgab9X8rQ1ecDHAA
+         iNOSsSwqMVU+Hc6DtnMDWC+hEyoPbgzqzSXvih8L29IKsbIZAeoRO9no6FTCclrZHXVb
+         xqiFfpLsrgLZFPH3JpujneNSDYDIdSRpjXTDMyg1oWDQi8OGmNKbAUU9VVwtEH1D5pPc
+         KlxMbTbXv2F++4GR1wLIEVqFZ3+/9KVbuH8G8sAkKg4iEQsKzZF4jaXIwQ6Uqs8JXUlA
+         UP6YGYhi6MK3rZnuQusDh0lAqQgm3WztwJuhaZ/dJK9HOGdbKtMmrQb7XZsjfn0IoWvT
+         Wtgw==
+X-Forwarded-Encrypted: i=1; AL+hErG4sV7L4nPQn7NlVAK3fgxFC4/syYUeaAmGqSZe+jwgocY7SDUaxBfD/rHoDnSaPpNGXp4dKBc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BQzSbIUsBHuOi/iiDHIR4YpssHr38ALUA5BAR8eD6/q+6RUIg
+	YP4Qt22JhgHJtN7KWsb/Fijwv3X0FBc0jXZX9IWUItNAYsk/O4qmdmy4fbmCWlwNpQZSCR9pXyS
+	CW/s2Ay553+WPcJniyRNh032MfF/niIPsgbRJz/cMrrU8+SDdIdEA2jkeVg==
+X-Gm-Gg: AZFdTZdFabJ1uMY/+55OoChJsJRhsOdy4qNzjnbVt1IzB3oQAU9ES/wB0H2xQUi51yp
+	LfHdBT50hyLjagI5JoqM0f+zM9KtyaUtrRwyshd6w1Rha5caXL5CtvXNiW6kJMwd0+tPjcygspo
+	OkqHwlpOvefOcyC5HxcCvTAnIXZF/AWeyH19uEVD5M4zc5b9SF2aET7XpPu982T/TY8R+QIFfBB
+	8luX73xnIsEvBnAJx7j4ZzVIVZ2PUJv9j2mBp9f4ylUXFWEtBh1FHnnKWoO+emaRNT80dooe+Ic
+	HWVMeI0n1agDTMmX4c/n8tEpu2vK9znI+VxCTzZLEgA2Hh/Bl0Bo9dfgzYVzkH3cxogJxWihTSH
+	swFhvduIxHXnInavT7Y8KqZKSfHjwNXvNvxkaV3DA6MNJ7fLkrgwa4C2XljWBRIdGTA0rrD2t0T
+	zTKAU6azVIcrjaFRwzbd2ouzod9NzPFJIWTym0/ftRzgo=
+X-Received: by 2002:a05:600c:8b5c:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bbeb8b9243mr43055335e9.23.1796394415196;
+        Fri, 04 Dec 2026 06:26:55 -0800 (PST)
+X-Received: by 2002:a05:600c:8b5c:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bbeb8b9243mr43054635e9.23.1796394414737;
+        Fri, 04 Dec 2026 06:26:54 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm257176265e9.11.2026.12.04.06.26.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:26:54 -0800 (PST)
+Message-ID: <d4163dbc-4bf4-4aa9-aac7-818d15e06c6a@redhat.com>
+Date: Fri, 4 Dec 2026 15:26:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,260 +112,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 1/1] net: kcm: check sndbuf space while building a
+ message
+To: Zihan Xi <zihanx@nebusec.ai>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, willemb@google.com,
+ horms@kernel.org, brauner@kernel.org, runyu.xiao@seu.edu.cn,
+ jiayuan.chen@shopee.com, leitao@debian.org, rjethwani@purestorage.com,
+ tom@herbertland.com, vega@nebusec.ai
+References: <cover.1795676623.git.zihanx@nebusec.ai>
+ <bba172167bf15db0cd19226541324db7bae1a86d.1795676623.git.zihanx@nebusec.ai>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <bba172167bf15db0cd19226541324db7bae1a86d.1795676623.git.zihanx@nebusec.ai>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-A multi-buffer packet received in zero copy keeps its shared info, the
-fragment list and its count, in the tailroom of the UMEM chunk of its
-head. Userspace may write the UMEM at any time. A forged page, offset
-and length of a fragment make xdp_copy_frags_from_zc() copy kernel
-memory at an address userspace picks into an skb, and
-bpf_xdp_frags_increase_tail() clear memory there. A forged count makes
-the next fragment land up to 4 KB past the chunk. This needs
-CAP_NET_RAW in the user namespace of the netns, a zero-copy device and
-a socket bound with XDP_USE_SG.
+On 11/26/26 09:25, Zihan Xi wrote:
+> @@ -771,11 +786,24 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+>   		goto out_error;
+>   
+>   	if (kcm->seq_skb) {
+> +		unsigned int queued;
+> +		size_t sndbuf = READ_ONCE(sk->sk_sndbuf);
+> +
+>   		/* Previously opened message */
+>   		head = kcm->seq_skb;
+>   		skb = kcm_tx_msg(head)->last_skb;
+> +		queued = kcm_skb_frags_len(head);
+> +		if (queued > sndbuf || msg_data_left(msg) > sndbuf - queued) {
+> +			err = -EMSGSIZE;
+> +			goto out_error;
+> +		}
+>   		goto start;
+>   	}
+> +	/* A message larger than sndbuf can never be completed. */
+> +	if (msg_data_left(msg) > sk->sk_sndbuf) {
+> +		err = -EMSGSIZE;
+> +		goto out_error;
+> +	}
 
-Keep the shared info in the buffer pool, which outlives its buffers
-and the queues that point to it. One shared info per pool is enough,
-as a pool builds one multi-buffer packet at a time. Buffers carry a
-flag for this, set again on every reuse, as drivers may clear it.
+Inconsistent usage of sk->sk_sndbuf. Please always READ_ONCE() it.
 
-Multi-buffer pools now give the device the whole chunk, as
-single-buffer pools already do. Every UMEM accepts a larger headroom,
-also in copy mode, and bpf_xdp_adjust_tail() can grow a zero-copy
-packet up to the end of its chunk.
+If you let kcm_skb_frags_len() handle NULL skb, you can consolidate
+the 2 checks in a single one before the `if (kcm->seq_skb)` statement.
 
-A backport needs the earlier patches of this series.
+> @@ -964,6 +997,12 @@ static int kcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+>   		if (head != kcm->seq_skb)
+>   			kfree_skb(head);
+>   	} else {
+> +		if (head) {
+> +			int queued = kcm_skb_frags_len(head);
+> +
+> +			sk_wmem_queued_add(sk, -queued);
+> +			sk_mem_uncharge(sk, queued);
 
-Found by an AI code review agent, in its review of another series. Not
-triggered at runtime.
+This last chunk looks unrelated. Should go in separate patch.
 
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Fixes: 24ea50127ecf ("xsk: support mbuf on ZC RX")
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
- include/net/xdp.h           | 32 ++++++++++++++++++++++++++------
- include/net/xdp_sock_drv.h  | 26 ++++++--------------------
- include/net/xsk_buff_pool.h |  2 ++
- net/core/filter.c           |  2 +-
- net/xdp/xdp_umem.c          |  3 +--
- net/xdp/xsk_buff_pool.c     | 20 ++++++++++++--------
- 6 files changed, 48 insertions(+), 37 deletions(-)
+Also note all of this is net-next material, as broken from
+day-1 and it changes the kernel behavior.
 
-diff --git a/include/net/xdp.h b/include/net/xdp.h
-index 07231adfb5f8..052402766988 100644
---- a/include/net/xdp.h
-+++ b/include/net/xdp.h
-@@ -65,6 +65,10 @@ struct xdp_rxq_info {
- 	u32 reg_state;
- 	struct xdp_mem_info mem;
- 	u32 frag_size;
-+	/* Shared info of buffers with %XDP_FLAGS_SINFO_EXT, in the XSk buffer
-+	 * pool, set by xsk_pool_set_rxq_info().
-+	 */
-+	struct skb_shared_info *ext_sinfo;
- } ____cacheline_aligned; /* perf critical, avoid false-sharing */
- 
- struct xdp_txq_info {
-@@ -81,6 +85,13 @@ enum xdp_buff_flags {
- 	 * XDP program is not attached.
- 	 */
- 	XDP_FLAGS_FRAGS_UNREADABLE	= BIT(2),
-+	/* The shared info lives in &xdp_rxq_info.ext_sinfo, not at the end of
-+	 * the frame, as userspace may write the frame. The frame reserves no
-+	 * tailroom, so the data may reach its end. The pool builds one such
-+	 * buffer at a time, so a consumer that uses the shared info later
-+	 * must copy what it needs.
-+	 */
-+	XDP_FLAGS_SINFO_EXT		= BIT(3),
- };
- 
- struct xdp_buff {
-@@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned char *hard_start,
- 
- /* Reserve memory area at end-of data area.
-  *
-- * This macro reserves tailroom in the XDP buffer by limiting the
-- * XDP/BPF data access to data_hard_end.  Notice same area (and size)
-- * is used for XDP_PASS, when constructing the SKB via build_skb().
-+ * This reserves tailroom in the XDP buffer by limiting the XDP/BPF data
-+ * access to data_hard_end.  Notice same area (and size) is used for
-+ * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
-+ * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve none.
-  */
--#define xdp_data_hard_end(xdp)				\
--	((xdp)->data_hard_start + (xdp)->frame_sz -	\
--	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-+static __always_inline void *xdp_data_hard_end(const struct xdp_buff *xdp)
-+{
-+	u32 tailroom = SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		tailroom = 0;
-+	return xdp->data_hard_start + xdp->frame_sz - tailroom;
-+}
- 
- static inline struct skb_shared_info *
- xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
- {
-+	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
-+		return READ_ONCE(xdp->rxq)->ext_sinfo;
-+
- 	return (struct skb_shared_info *)xdp_data_hard_end(xdp);
- }
- 
-diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
-index a40ad3f90f13..ec74bf3ffa51 100644
---- a/include/net/xdp_sock_drv.h
-+++ b/include/net/xdp_sock_drv.h
-@@ -41,11 +41,6 @@ static inline u32 xsk_pool_get_headroom(struct xsk_buff_pool *pool)
- 	return XDP_PACKET_HEADROOM + pool->headroom;
- }
- 
--static inline u32 xsk_pool_get_tailroom(bool mbuf)
--{
--	return mbuf ? SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) : 0;
--}
--
- static inline u32 xsk_pool_get_chunk_size(struct xsk_buff_pool *pool)
- {
- 	return pool->chunk_size;
-@@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
- 
- static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
- {
--	u32 frame_size =  __xsk_pool_get_rx_frame_size(pool);
--	struct xdp_umem *umem = pool->umem;
--	bool mbuf;
--
--	/* Reserve tailroom only for zero-copy pools that opted into
--	 * multi-buffer. The reserved area is used for skb_shared_info,
--	 * matching the XDP core's xdp_data_hard_end() layout.
--	 */
--	mbuf = pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
--	frame_size -= xsk_pool_get_tailroom(mbuf);
--
--	return ALIGN_DOWN(frame_size, 128);
-+	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
- }
- 
- static inline u32 xsk_pool_get_rx_frag_step(struct xsk_buff_pool *pool)
-@@ -152,7 +136,6 @@ static inline void xsk_buff_free(struct xdp_buff *xdp)
- 		xp_free(pos);
- 	}
- 
--	xdp_get_shared_info_from_buff(xdp)->nr_frags = 0;
- 	xdp_buff_clear_frags_flag(xdp);
- out:
- 	xp_free(xskb);
-@@ -226,8 +209,11 @@ static inline void xsk_buff_set_size(struct xdp_buff *xdp, u32 size)
- 	xdp->data = xdp->data_hard_start + XDP_PACKET_HEADROOM;
- 	xdp->data_meta = xdp->data;
- 	xdp->data_end = xdp->data + size;
--	/* Frags flag is cleared when the frags of a head are released */
--	xdp->flags &= XDP_FLAGS_HAS_FRAGS;
-+	/* Frags flag is cleared when the frags of a head are released. The
-+	 * shared info stays in the pool, see xp_set_rxq_info(), also for a
-+	 * buffer whose flags a driver cleared.
-+	 */
-+	xdp->flags = (xdp->flags & XDP_FLAGS_HAS_FRAGS) | XDP_FLAGS_SINFO_EXT;
- }
- 
- static inline dma_addr_t xsk_buff_raw_get_dma(struct xsk_buff_pool *pool,
-diff --git a/include/net/xsk_buff_pool.h b/include/net/xsk_buff_pool.h
-index 02e89350faf9..ef4bbf7f66b9 100644
---- a/include/net/xsk_buff_pool.h
-+++ b/include/net/xsk_buff_pool.h
-@@ -95,6 +95,8 @@ struct xsk_buff_pool {
- 	 * destructor callback.
- 	 */
- 	spinlock_t cq_prod_lock;
-+	/* Own cache lines, as zero-copy multi-buffer Rx writes it per packet */
-+	struct skb_shared_info sinfo ____cacheline_aligned_in_smp;
- 	struct xdp_buff_xsk *free_heads[];
- };
- 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index b7d38b075ef3..d1c618a546fb 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4522,7 +4522,7 @@ BPF_CALL_2(bpf_xdp_adjust_tail, struct xdp_buff *, xdp, int, offset)
- 		return bpf_xdp_frags_increase_tail(xdp, offset);
- 	}
- 
--	/* Notice that xdp_data_hard_end have reserved some tailroom */
-+	/* Notice that xdp_data_hard_end may have reserved some tailroom */
- 	if (unlikely(data_end > data_hard_end))
- 		return -EINVAL;
- 
-diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-index ad72bd96905c..de8a2747ac9f 100644
---- a/net/xdp/xdp_umem.c
-+++ b/net/xdp/xdp_umem.c
-@@ -195,8 +195,7 @@ static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
- 	if (!unaligned_chunks && chunks_rem)
- 		return -EINVAL;
- 
--	if (headroom > chunk_size - XDP_PACKET_HEADROOM -
--		       SKB_DATA_ALIGN(sizeof(struct skb_shared_info)) - 128)
-+	if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
- 		return -EINVAL;
- 
- 	if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
-diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
-index 5ec092f7cb6f..28bdc63551bf 100644
---- a/net/xdp/xsk_buff_pool.c
-+++ b/net/xdp/xsk_buff_pool.c
-@@ -107,6 +107,7 @@ struct xsk_buff_pool *xp_create_and_assign_umem(struct xdp_sock *xs,
- 		xskb = &pool->heads[i];
- 		xskb->pool = pool;
- 		xskb->xdp.frame_sz = umem->chunk_size - umem->headroom;
-+		xskb->xdp.flags = XDP_FLAGS_SINFO_EXT;
- 		INIT_LIST_HEAD(&xskb->list_node);
- 		if (pool->unaligned)
- 			pool->free_heads[i] = xskb;
-@@ -125,8 +126,15 @@ void xp_set_rxq_info(struct xsk_buff_pool *pool, struct xdp_rxq_info *rxq)
- {
- 	u32 i;
- 
-+	/* Userspace may write the UMEM. Keep the shared info in the pool,
-+	 * and let the device write up to the end of each chunk. A NAPI may
-+	 * still run on the buffers, so publish the shared info first.
-+	 */
-+	rxq->ext_sinfo = &pool->sinfo;
-+	/* Pairs with READ_ONCE(xdp->rxq) in xdp_get_shared_info_from_buff() */
-+	smp_wmb();
- 	for (i = 0; i < pool->heads_cnt; i++)
--		pool->heads[i].xdp.rxq = rxq;
-+		WRITE_ONCE(pool->heads[i].xdp.rxq, rxq);
- }
- EXPORT_SYMBOL(xp_set_rxq_info);
- 
-@@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
- 		segs = 1;
- 	}
- 
--	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
--	 * set yet at this point; we are before getting down to driver
--	 */
--	frame_size = __xsk_pool_get_rx_frame_size(pool) -
--		     xsk_pool_get_tailroom(mbuf);
--	frame_size = ALIGN_DOWN(frame_size, 128);
-+	frame_size = xsk_pool_get_rx_frame_size(pool);
- 
- 	if (needed > frame_size * segs) {
- 		err = -EINVAL;
-@@ -629,7 +632,8 @@ struct xdp_buff *xp_alloc(struct xsk_buff_pool *pool)
- 
- 	xskb->xdp.data = xskb->xdp.data_hard_start + XDP_PACKET_HEADROOM;
- 	xskb->xdp.data_meta = xskb->xdp.data;
--	xskb->xdp.flags &= XDP_FLAGS_HAS_FRAGS;
-+	xskb->xdp.flags = (xskb->xdp.flags & XDP_FLAGS_HAS_FRAGS) |
-+			  XDP_FLAGS_SINFO_EXT;
- 
- 	if (pool->dev)
- 		xp_dma_sync_for_device(pool, xskb->dma, pool->frame_len);
--- 
-2.53.1
-
+/P
