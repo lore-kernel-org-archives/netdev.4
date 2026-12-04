@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358434;
-	b=cwNwN9+/ZsW2W5i/oTfgg9HEV1fmrVKWyUcq8k5wIaEePVEzZ3bnGD9uAvuaIQCVARd/
-	 JDGeHG8YxNQeTZDhlzpXCBNpBQ61fVThFPL3ehQyT9y7VsaD9SKlZVPb0d/IqgoSjX0C1
-	 5o+MIBk9WeJLk81OTir60JlLDj70KX//K+f5OLuFgr3VdNemZTp5jcHtgznP5Pf1EKmru
-	 pGNhUztg7rgfH+JG3kqLZLbYHWxo/+6wnzRzR0YZz4eFFIv1dZwCu0vqLps5nncysPiLz
-	 YFHvM/XlVlYkU2zP8yuQq8s0W9Uy/obvLNuDs4q2sdfA6rm80VaNJC6P1MLpwtXaFZQ==
+	t=1796358436;
+	b=jv7l7BRL9ZCkSzgkChVFl0ExzTiKgFwibxYDvAMNLkjSSGJBpPqFhphAM6Fysnf1yYBh
+	 +jPE2BYMFUpnk08ZhiLN/XSMCvgc6AaF/Nl91Vk9lwj0qvUi5yg0Eu9YnpUV6Z1roHXZA
+	 7pxXD+oc/cHEgiCEtFhXnmAxwlHEjt5kf5OgEceRhjBm/CO4SbbOa41CrT44lq8i7EkKV
+	 htnos3ncdjDFPXb+iQRU8vvBR1xfizZAZLJHM9WBzvjT4VIpU5GmP6ixWOMizQoflaRHO
+	 LOearfyxnx8oexTqCNtXIAC0Sq/nfDcRmJFitdXnGpJO4ici1Ol6Jt5fbKsvSTcDelQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358436;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7WGbkUCcsThLW4FGd9KxaZeyquCpk+U8ZtMEnnDvpsQ=;
-	b=FQzmsRD92zVGp08seM16rG3MM/b0ZN/h5eUmIXyUfZyHxs4t8R6wcwvd0FW+8FJOmhAg
-	 AIIgERyTQd0qPsEYG+VeHBZjAnjUlTZMGMpDhjUgQsIJDz7flE262x0SGPpzjPQcDt6r9
-	 2gfUs90JMkAahuMsLhcS370854X3xhNcNrIoisFn+9rqenCevqEBTTvbSxlEMnobHgxQz
-	 egog/DFDrMk1xzVB6Izqb/wyFp5hBMhcgv00jJvpMGGuOP2PWHYl1crOHQSzYOlt31lsO
-	 KqRllCefI+WeGF7LhnHgcbekcJS1o3CjHv4ZoFA4n4rvmIUjTtGemUie7kCPvXgU0jA==
+	bh=XsZjpz2Bj4VGYOSRiktEdn50kjwXyz6y6M0B1XN8RrE=;
+	b=OfX912Iog1yWQP6RVToM7HTNdY+169ZgsmE0DmOpwNmvlw+zmaTrnavByxfyY2b7kV+0
+	 4g8k6Qyt2e5S9Y7l5TMr1UruPWzHfFAeIEJcZdbovvV1gfM2DURKywLcqvOuoSVO3lklx
+	 RaQgYfd6E1uypspyQk7jbAk0yNRljsM4JpgwYZiZjk3tPNo4mKm0Kj/BGEfqXCjf9hvek
+	 S3IkMd2C2wcKIM41YxT2tKFkXF2GqvD7m6XZOk+lvMbHzt8PGaTDQolhdQpAvv9ZkD2vJ
+	 WbZ/8GpZS+uuZh4CSKpPpBI9H5h1Xh1JYys/2VxKjrQNk2tnoKRakGPvSMo3AU8tRUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1xVeiBr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWfUw1T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C05F606A330;
-	Fri,  4 Dec 2026 04:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116DA606A339
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 04:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1xVeiBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E30461F000C2;
-	Fri,  4 Dec 2026 04:27:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSWfUw1T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED2EF1F00933;
+	Fri,  4 Dec 2026 04:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358433;
-	bh=7WGbkUCcsThLW4FGd9KxaZeyquCpk+U8ZtMEnnDvpsQ=;
+	s=k20260515; t=1796358435;
+	bh=XsZjpz2Bj4VGYOSRiktEdn50kjwXyz6y6M0B1XN8RrE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a1xVeiBrEajZcFGuv0Wy/YJPPwAIArbt6+E8IS7xM5PVr9e8uNLRMULTRI7IeXYve
-	 dBLSY6JD2oVVGeRLfSX+vjwY3dWDjxvXgwTYaUegicYeHTuXTDOZ6Wv06x+nr+ouDz
-	 lGkUnbSjhP8PkSG1n+QaSjSdhLntupzgnIYqvAo8y5PSOoHKXaCXQw7IQETMLbxTGD
-	 CFpOxS+eaG5Ie9hy/CpvX6zvkHxbbhpSOQjxBwveIMnpV3pKFHmGL8ChfUh2hcNkyI
-	 NbKhICXuz1DYchuYMdVkVH449rlCczaNGOwD7oQhlCNDd1wDM6sd0oc1bRoLU36HPd
-	 oGrBK2pRCfJbw==
-Subject: Re: [PATCH net-next 2/2] selftests: net: add test for ipv6
- strict_router_selection
+	b=KSWfUw1Tr89UQxmkOgya2/2TXuKjtww8VTkAARx+aBLpTzgLURbHQh666oOxpAb7y
+	 0rilUo3+ll6u2QTHHgD0Tkka/40LmdaxVVbDCvnNJcdSk6G2lv6AI9t6MncYtiA+s3
+	 NBVKG6CWZdZfPH1Up0HW57wgKf5ZJ+4El5w91YlSwa03SHE6T27Qnu0gEwXkix/vjv
+	 hqfEpTdh3X2FH0F4ZJjMdXGWHFwxVRziD4/jG0R+lL9oEYIf+S7lIhRovA2yiVb9Pq
+	 blp8HYXdvx7d+Pgqg0yNjy0VzHtMTqhMR7P8+9jxbaUZXR/G8nRHYKlj7MB3oohm3g
+	 cWOhwqSPbGtQw==
+Subject: Re: [PATCH net v3 1/2] ice: restore DDP state during PFR recovery
 From: netdev-bot+sashiko@kernel.org
-To: florian.fainelli@broadcom.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
- dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
- jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bcm-kernel-feedback-list@broadcom.com
-Date: Fri, 04 Dec 2026 04:27:12 +0000
-Message-ID: <179635843244.3146.11978347577706164720@kernel.org>
-In-Reply-To: <20261130222631.1786545-3-florian.fainelli@broadcom.com>
-References: <20261130222631.1786545-3-florian.fainelli@broadcom.com>
-X-sashiko-severity: Medium
+To: aaron.ma@canonical.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ henry.w.tieman@intel.com, intel-wired-lan@lists.osuosl.org
+Date: Fri, 04 Dec 2026 04:27:14 +0000
+Message-ID: <179635843450.3146.2932853121277793586@kernel.org>
+In-Reply-To: <20261203035320.187412-1-aaron.ma@canonical.com>
+References: <20261203035320.187412-1-aaron.ma@canonical.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 3
+Critical: 0 · High: 2 · Medium: 6 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,299 +75,468 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dut_has_lladdr() in
-  tools/testing/selftests/net/ipv6_strict_router_select.sh (line 115)…
-- [Medium] reset_state() (lines 135/137) creates the two default routes
-  with `ip -6 route append default via fe80::N dev rN`.
-- [Medium] The strict-mode ranking added by commit "net: ipv6: add strict
-  RFC 4861 6.3.6 default router selection" does not hold for ECMP…
-- [Medium] pref_supported() and the positive control in
-  test_enabled_no_probing() infer the kernel config from runtime…
-- [Medium] setup() writes net.ipv6.conf.default.router_probe_interval=1
-  in the same sysctl command as the required…
-- [Low] The setup() comment (line 83) says router_probe_interval=1 second
-  is "the smallest the sysctl allows".
-- [Low] ip-sysctl.rst and the RT6_STRICT_RANK_* constants (VALID 0x200 >
-  PROBING 0x100 > UNREACH 0) define three reachability tiers.
-- [Low] test_enabled_incomplete_sticky() starts the resolver with `dut
-  ping -6 -c 1 -W 1 -I r2 "$GW2" &>/dev/null &` (line 364).
+- [High] When PFR is promoted to CORER, UDP tunnel ports are never
+  replayed.
+- [High] Teardown still frees hw and netdev state before the service task
+  is stopped, and the new PFR rebuild code uses that state.
+- [Medium] The adapter-lifetime fix carries the wrong Fixes: tag.
+- [Medium] Every PFR now re-runs DDP initialisation and can hard-fail the
+  rebuild, which the commit message does not say.
+- [Medium] The "restore DVM mode" branch in ice_reload_pkg_pfr() probably
+  cannot restore device DVM.
+- [Medium] If ice_reload_pkg_pfr() fails, ice_rebuild() leaves the
+  driver's tunnel ports zeroed while the udp_tunnel_nic core still holds…
+- [Medium] During a successful PFR, a tunnel delete can race with the
+  window in which ports are zeroed.
+- [Medium] ice_rebuild() checks vsi->netdev before taking rtnl but uses
+  it after.
+- [Low] The permanent commit body omits several behaviour changes outside
+  PFR; they appear only in the v2->v3 notes below '---'.
+- [Low] The failure log quoted in the commit message cannot come from the
+  pre-patch PFR path that the message blames.
+- [Low] Two kernel-doc blocks no longer match their functions.
+- [Low] The new PFR path rewrites device-global default recipes without
+  any firmware lock.
+- [Low] On a PFR package-load error, the wait for the firmware-initiated
+  reset is skipped.
 
 --
 
-selftests: net: add test for ipv6 strict_router_selection
+ice: restore DDP state during PFR recovery
 
-This adds a selftest for net.ipv6.route.strict_router_selection. It builds
-a namespace with two same-metric default routes via fe80::1 and fe80::2
-and sets the neighbour entries by hand. It then reads back the selected
-router with "ip route get" on the output and input paths.
+This patch adds a per-adapter rebuild_lock in ice_rebuild() that
+serializes ice_clear_pf_cfg(), the DDP reload and the UDP tunnel replay.
+On PFR, a new ice_reload_pkg_pfr() helper reloads the cached DDP package
+and restores DVM mode and default recipes, and ice_rebuild() then replays
+the UDP tunnel ports with udp_tunnel_nic_reset_ntf(). The patch also moves
+ice_adapter_put() after ice_deinit_dev() in the ice_probe() unwind and in
+ice_remove().
 
-> diff --git a/tools/testing/selftests/net/ipv6_strict_router_select.sh b/tools/testing/selftests/net/ipv6_strict_router_select.sh
-> new file mode 100755
-> index 0000000000000..54500b25c9674
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/ipv6_strict_router_select.sh
-> @@ -0,0 +1,507 @@
-
-[ ... ]
-
-> +setup()
-> +{
-> +	setup_ns DUT PEER || exit $ksft_skip
-> +
-> +	# No DAD, no RA/RS, no autoconf: the only NS sent on r1/r2 must be the
-> +	# ones we trigger ourselves. Shorten the router probe interval (in
-> +	# seconds, the smallest the sysctl allows) so that probing can be
+> During system suspend and resume, affected adapters lose firmware DDP,
+> DVM, and UDP tunnel state, while PFR recovery only rebuilds software
+> tables and runs concurrently across PFs of the same adapter:
+>
+>   ice 0000:04:00.0: Update pkg failed: err -5
+>   ice 0000:04:00.0: package load failed, -12
+>   ice 0000:04:00.0: Rebuild failed, unload and reload driver
 
 [Severity: Low]
-This isn't a bug, but is "the smallest the sysctl allows" accurate? The
-router_probe_interval entry in net/ipv6/addrconf.c uses
-proc_dointvec_jiffies with no extra1/extra2 bounds, so 0 is also accepted.
-1 is only the smallest non-zero value the seconds interface can express.
+Could this log have come from the PFR path described here?
 
-> +	# observed without waiting a minute. Set the defaults before the devices are
-> +	# created or moved so that they apply to them.
-> +	dut sysctl -qw net.ipv6.conf.default.dad_transmits=0 \
-> +		       net.ipv6.conf.default.accept_ra=0 \
-> +		       net.ipv6.conf.default.router_solicitations=0 \
-> +		       net.ipv6.conf.default.autoconf=0 \
-> +		       net.ipv6.conf.default.router_probe_interval=1 || exit $ksft_skip
+"Update pkg failed" and "package load failed" are ice_debug() prints from
+the package download path and ice_init_pkg(). Before this patch,
+ice_rebuild() only reached ice_init_pkg() for non-PFR resets:
 
-[Severity: Medium]
-Will this skip the whole suite on kernels without CONFIG_IPV6_ROUTER_PREF?
+	if (!ice_is_safe_mode(pf)) {
+		/* reload the SW DB of filter tables */
+		if (reset_type == ICE_RESET_PFR)
+			ice_fill_blk_tbls(hw);
+		else
+			/* Reload DDP Package after CORER/GLOBR reset */
+			ice_load_pkg(NULL, pf);
+	}
 
-In net/ipv6/addrconf.c the router_probe_interval ctl_table entry is only
-registered under #ifdef CONFIG_IPV6_ROUTER_PREF. On those kernels this
-sysctl write fails and setup() exits with $ksft_skip.
+So the log seems to come from a CORER/GLOBR/EMPR rebuild, or from an
+earlier version of this patch. One example would be a resume PFR that was
+promoted to CORER on a bonded PF. With this patch, a PFR failure would
+print "failed to reload DDP package during PFR" instead.
 
-That also skips the sysctl range, prefers-reachable, round-robin and
-incomplete-sticky tests, none of which need ROUTER_PREF. Strict mode on
-ROUTER_PREF=n kernels, where the non-strict rt6_check_neigh() behaviour
-is different, is never tested either.
-
-The commit message says:
-
-    The preference and probing tests need CONFIG_IPV6_ROUTER_PREF and are
-    skipped at runtime when it is not enabled.
-
-Those per-test skips can't be reached in that configuration. Could the
-router_probe_interval write be done separately, without the exit?
-
-[ ... ]
-
-> +	# Make sure link-local addresses are in place before routes use them
-> +	slowwait 5 dut_has_lladdr r1 || exit $ksft_skip
-> +	slowwait 5 dut_has_lladdr r2 || exit $ksft_skip
-> +}
-> +
-> +dut_has_lladdr()
-> +{
-> +	dut ip -6 addr show dev "$1" scope link | grep -q "inet6 fe80:.*scope link$" &&
-
-[Severity: Medium]
-Can the "scope link$" pattern ever match? iproute2 prints the scope as
-"scope %s ", which leaves a trailing space. The kernel also sets
-IFAPROT_KERNEL_LL on autoconfigured link-local addresses and emits it:
-
-net/ipv6/addrconf.c:inet6_fill_ifaddr() {
-    ...
-	if (proto && nla_put_u8(skb, IFA_PROTO, proto))
-    ...
-}
-
-So the line reads "inet6 fe80::x/64 scope link proto kernel_ll ", or
-"... scope link " with older iproute2. Neither ends in "scope link".
-
-If that's right, slowwait 5 dut_has_lladdr r1 always times out. setup()
-then exits with $ksft_skip before strict_supported() or any test in
-ALL_TESTS runs.
-
-Doesn't that mean the script always reports a skip without giving a
-reason, so none of the new cases ever run?
-
-> +	! dut ip -6 addr show dev "$1" scope link | grep -q tentative
-> +}
-
-[ ... ]
-
-> +	# "append" is needed to get two same-metric default routes
-> +	# shellcheck disable=SC2086
-> +	dut ip -6 route append default via "$GW1" dev r1 $r1_opts || return 1
-> +	# shellcheck disable=SC2086
-> +	dut ip -6 route append default via "$GW2" dev r2 $r2_opts || return 1
-> +}
-
-[Severity: Medium]
-Do these two routes become ECMP siblings instead of independent routes in
-leaf order? Both are static gateway routes with the same metric and no
-nexthop object. So rt6_qualify_for_ecmp() is true and fib6_add_rt2node()
-links them:
-
-net/ipv6/ip6_fib.c:fib6_add_rt2node() {
-    ...
-			if (rt_can_ecmp &&
-			    rt6_qualify_for_ecmp(iter))
-				WRITE_ONCE(rt->fib6_nsiblings,
-					   rt->fib6_nsiblings + 1);
-    ...
-}
-
-In ip6_pol_route(), have_oif_match is false on both the output path and
-the iif path. fib6_select_path() therefore hashes the flow with a seed
-picked at random once per boot. Whenever the hashed sibling's score is
-non-negative, it replaces the rt6_select() choice:
-
-net/ipv6/route.c:fib6_select_path() {
-    ...
-		if (rt6_score_route(nh, sibling->fib6_flags, oif, strict) < 0)
-			break;
-		match = sibling;
-    ...
-}
-
-With this, the following expectations depend on the hash and not on
-leaf order:
-
-  test_disabled_forwarding_ignores_neigh(): GW1, and GW1 four times
-  test_enabled_prefers_reachable(): "permanent permanent $GW1"
-  pref_supported(): the out path must return GW2
-  test_enabled_preference_tiebreak(): GW2 on both paths, both valid
-
-The out flow and the in flow each land in one half for the whole boot.
-The disabled test needs both flows in r1's half, and the preference tests
-need both in r2's half.
-
-On a CONFIG_IPV6_ROUTER_PREF=y kernel, wouldn't the suite fail on most
-boots? On the others, it would pass only because pref_supported() skips
-the preference test.
-
-Strict-mode cases with one unreachable sibling are not affected, because
-RT6_NUD_FAIL_DO_RR is negative and keeps the rt6_select() result.
-
-The commit message says:
-
-    The test builds a single namespace with two same-metric default
-    routes, via fe80::1 on r1 and fe80::2 on r2, with r1 first in FIB leaf
-    order.
-
-and:
-
-     - disabled: with forwarding on, neighbour state is ignored, FIB leaf
-       order decides and there is no round-robin
-
-Neither seems to hold for this topology. The topology also doesn't model
-the RA-learned (RTF_ADDRCONF) routes the feature targets, since those
-never become ECMP siblings.
-
-Could the routes be built so that they can't coalesce, for example with
-separate nhid nexthop objects, or as RA-learned routes?
-
-[ ... ]
-
-> +	# Start resolving r2's address: NS goes out, nobody answers
-> +	dut ping -6 -c 1 -W 1 -I r2 "$GW2" &>/dev/null &
-> +	ping_pid=$!
+> Serialize PF configuration clearing, package reload, and PFR UDP tunnel
+> replay per adapter in ice_rebuild(). On PFR, reload the cached package
+> without rescanning hints, restore DVM mode and default recipes, and
+> reprogram offloaded UDP tunnel ports under rtnl_lock(). Release the
+> adapter reference after stopping the service task in probe error unwind
+> and driver removal, found by code inspection.
 
 [Severity: Low]
-Is ping_pid really ping's PID? dut is a shell function, so backgrounding
-it forks a bash subshell that runs the function body. $! is that
-subshell's PID, and ip netns exec (and then ping) runs as its child.
+This isn't a bug, but the commit message leaves out several changes that
+go beyond PFR. They only appear in the v2->v3 notes below the --- line:
 
-If so, the kill "$ping_pid" calls on the skip path, on the normal path
-and in cleanup() only signal the subshell. The cleanup() comment "Kill
-any background ping before dropping the namespaces" would then be
-inaccurate.
+- ice_clear_pf_cfg() now runs before the DDP reload for every reset type,
+  including CORER/GLOBR/EMPR. Before, ice_load_pkg() ran first.
 
-The impact is small, since ping exits on its own after -W 1 and
-cleanup_ns() kills any processes left in the namespace.
+- The hint-skip and tunnel port clear logic lives in the shared
+  ice_init_pkg(), so CORER/GLOBR reloads through ice_load_pkg(NULL, pf)
+  also take the new hw->seg == seg branch. It is not limited to PFR.
 
-> +
-> +	if ! busywait "$BUSYWAIT_TIMEOUT" dut_neigh_incomplete r2 "$GW2"; then
+- ice_update_recipe_lkup_idx() now skips the Add Recipe write when the
+  recipe already matches. This changes ice_set_dvm() on every package
+  download, including at probe.
+
+Could these be described in the commit message?
+
+> Fixes: 462acf6aca85 ("ice: Enable DDP package download")
+
+[Severity: Medium]
+Is this the right Fixes: tag for the ice_adapter_put() reordering?
+
+That part looks like a fix for 8a37f9e2ff40 ("ice: move ice_deinit_dev()
+to the end of deinit paths"). That commit moved ice_service_task_stop() out
+of the early part of ice_remove() and into ice_deinit_dev(), which runs
+after ice_adapter_put(). The service task could then use pf->adapter after
+the last PF had freed it.
+
+Also, struct ice_adapter was only added by 0e2bddf9e5f9 in 2024. Stable
+trees selected by 462acf6aca85 have no adapter to hold the new
+rebuild_lock.
+
+Should 8a37f9e2ff40 be referenced in a Fixes: tag here?
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_ddp.c b/drivers/net/ethernet/intel/ice/ice_ddp.c
+> index d50c555851fbd..bedb9362d4098 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_ddp.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_ddp.c
 
 [ ... ]
 
-> +	# r1 (first in leaf order) has no neighbour entry, r2 is being resolved:
-> +	# r2 must be selected every time, not rotated away.
-> +	for path in $PATHS; do
-> +		seq=$(selected_gws "$path" 4)
-> +		if [ "$seq" != "$GW2 $GW2 $GW2 $GW2 " ]; then
+> @@ -2234,7 +2235,14 @@ enum ice_ddp_state ice_init_pkg(struct ice_hw *hw, u8 *buf, u32 len)
+>  		return state;
+>  
+>  	/* initialize package hints and then download package */
 
 [Severity: Low]
-This only compares a missing entry with an INCOMPLETE one. No case in the
-script puts a valid router against an INCOMPLETE one. Would the test still
-pass if RT6_STRICT_RANK_PROBING were ranked equal to or above
-RT6_STRICT_RANK_VALID?
+This isn't a bug, but this comment no longer matches the code. The
+ice_init_pkg() kernel-doc ("Next, the function will cache any hints from
+the package, followed by downloading the package itself") is also out of
+date.
 
-A case with r1 INCOMPLETE and r2 permanent, expecting r2, would cover the
-middle rank.
+Both describe unconditional hint caching. Hints are now cached only when
+hw->seg != seg. Otherwise the tunnel ports are zeroed, and neither comment
+mentions that.
+
+The ice_update_recipe_lkup_idx() kernel-doc ("Finally, use the add recipe
+AQ to update the pre-existing recipe with the modifications") also doesn't
+mention the new early return when the lookup index and mask already match.
+
+> -	ice_init_pkg_hints(hw, seg);
+> +	if (hw->seg != seg) {
+> +		ice_init_pkg_hints(hw, seg);
+> +	} else {
+> +		mutex_lock(&hw->tnl_lock);
+> +		for (i = 0; i < hw->tnl.count; i++)
+> +			hw->tnl.tbl[i].port = 0;
+> +		mutex_unlock(&hw->tnl_lock);
+> +	}
 
 [Severity: Medium]
-Related to the ECMP question above: does the strict-mode ranking from
-"net: ipv6: add strict RFC 4861 6.3.6 default router selection" hold for
-sibling routes? rt6_score_route() gives an INCOMPLETE neighbour a
-non-negative score:
+Can a tunnel delete race with this window during a PFR that succeeds?
 
-net/ipv6/route.c:rt6_score_route() {
-    ...
-			if (!rank)
-				return RT6_NUD_FAIL_DO_RR;
-			return m | rank;
-    ...
-}
+The ports are zeroed here under hw->tnl_lock only. At this point
+ice_rebuild() holds adapter->rebuild_lock but not rtnl.
 
-fib6_select_path() only rejects the hashed sibling when the score is
-negative. With r1 valid and r2 INCOMPLETE as siblings, rt6_select() picks
-r1. Wouldn't every flow that hashes into r2's half still go to the
-unresolved r2?
+The udp_tunnel_nic core isn't resynced until much later. That only happens
+after the download, the pkg info query, the table fill, the DVM restore and
+the recipe read-back, when ice_rebuild() calls udp_tunnel_nic_reset_ntf()
+under rtnl_lock().
 
-That seems to contradict Documentation/networking/ip-sysctl.rst:
+If a VXLAN or Geneve device is removed in that window, the sync work takes
+rtnl and utn->lock and calls:
 
-    Candidate routers are ranked by neighbour state first: routers
-    with a valid neighbour entry come first, then routers whose
-    address resolution is in progress
+udp_tunnel_nic_device_sync_work()
+  ice_udp_tunnel_unset_port()
+    ice_destroy_tunnel()
+        if (WARN_ON(!hw->tnl.tbl[index].valid ||
+                    hw->tnl.tbl[index].type != type ||
+                    hw->tnl.tbl[index].port != port)) {
 
-RFC 4191 preference between two valid siblings is also ignored, because
-the hash decides. The wrong choice only lasts until resolution completes
-or fails. It also needs a static ECMP setup, since RA-learned routes are
-not ECMP-eligible.
+valid and type still match, but port is now 0. Wouldn't this WARN_ON fire
+and the removal fail with -EIO?
 
-Neither the commit message nor ip-sysctl.rst mentions this limitation.
-Should it be handled in fib6_select_path(), or at least be documented?
+>  	state = ice_download_pkg(hw, pkg, seg);
 
 [ ... ]
 
-> +test_enabled_preference_tiebreak()
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+> index 9644b25e79355..179516e4c419c 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+> @@ -4296,6 +4296,49 @@ ice_load_pkg(const struct firmware *firmware, struct ice_pf *pf)
+>  	set_bit(ICE_FLAG_ADV_FEATURES, pf->flags);
+>  }
+>  
+> +static int ice_reload_pkg_pfr(struct ice_pf *pf)
 > +{
-> +	local path
+
+[ ... ]
+
+> +	dvm = ice_is_dvm_ena(hw);
+> +	state = ice_init_pkg(hw, hw->pkg_copy, hw->pkg_size);
+> +	if (!ice_is_init_pkg_successful(state)) {
+> +		dev_err(dev, "failed to reload DDP package during PFR: %d\n",
+> +			state);
+> +		return -EIO;
+> +	}
+
+[Severity: Low]
+If ice_init_pkg() returns ICE_DDP_PKG_LOAD_ERROR here, is the wait for the
+firmware-initiated reset skipped? ice_log_pkg_init() is the only code that
+handles that state:
+
+	case ICE_DDP_PKG_LOAD_ERROR:
+		dev_err(dev, "An error occurred on the device while loading the DDP package.  The device will be reset.\n");
+		/* poll for reset to complete */
+		if (ice_check_reset(hw))
+
+Returning -EIO before that call sends ice_rebuild() straight to
+err_init_ctrlq. ice_shutdown_all_ctrlq() then runs while the firmware reset
+may still be in progress.
+
+The CORER/GLOBR path through ice_load_pkg() still does the poll.
+
+> +	ice_log_pkg_init(hw, state);
 > +
-> +	RET=0
-> +
-> +	if ! pref_supported; then
-> +		log_test_skip "strict_router_selection: enabled, preference breaks ties only" \
-> +			"CONFIG_IPV6_ROUTER_PREF not enabled"
-> +		return
-> +	fi
+> +	if (state != ICE_DDP_PKG_SUCCESS && dvm && !ice_is_dvm_ena(hw)) {
+> +		err = ice_aq_set_port_params(hw->port_info, true, NULL);
+> +		if (!err)
+> +			ice_post_pkg_dwnld_vlan_mode_cfg(hw);
+> +	}
 
 [Severity: Medium]
-Does a pref_supported() failure always mean the config is missing? Any
-lookup that doesn't return GW2 is reported as a skip with this reason.
-That includes a real regression in preference scoring, or the ECMP hash
-landing on r1.
+Can this branch actually restore DVM on the device?
 
-The positive control in test_enabled_no_probing() has the same problem:
+It only sends Set Port Params. After that,
+ice_post_pkg_dwnld_vlan_mode_cfg()->ice_cache_vlan_mode() reads the device
+mode again with Get VLAN Mode:
 
-	if ! slowwait 3 ns_nsol_increased r1 "$before"; then
-		log_test_skip "strict_router_selection: enabled, router probing suppressed" \
-			"router probing not available (CONFIG_IPV6_ROUTER_PREF)"
+	hw->dvm_ena = ice_aq_is_dvm_ena(hw) ? true : false;
 
-Here, if no NS goes out within 3 seconds for any reason, including an
-rt6_probe() regression, the test reports a skip.
+The existing DVM bring-up in ice_set_dvm() calls ice_aq_set_vlan_mode(),
+ice_dvm_update_dflt_recipes(), ice_aq_set_port_params() and
+ice_set_dvm_boost_entries(). It does this under the global config lock on
+the PF that downloads the package. This path never sends Set VLAN Mode and
+skips the boost entries.
 
-tools/testing/selftests/net/config sets CONFIG_IPV6_ROUTER_PREF=y, so on
-CI kernels these real failures would show up as skips. The code also
-doesn't match the commit message, which says these tests are skipped only
-when CONFIG_IPV6_ROUTER_PREF is not enabled.
+If firmware reports SVM, won't the re-read still report SVM? The check
+below would then return -EIO and the rebuild would fail, and the port
+DOUBLE_VLAN_ENA write would stay in place.
 
-Could these checks report a failure when the config is enabled?
+ice_aq_is_dvm_ena() also returns false when the AQ command fails, so an AQ
+error is treated the same as firmware being in SVM.
+
+ice_rebuild() also calls ice_aq_set_port_params(pf->hw.port_info, dvm, NULL)
+later, so the extra port params write here doesn't seem to add anything.
+
+> +
+> +	if (dvm && !ice_is_dvm_ena(hw)) {
+> +		dev_err(dev, "failed to restore DVM mode during PFR\n");
+> +		return -EIO;
+> +	}
+
+[Severity: Medium]
+What happens to the tunnel state if this return, or another error return
+in ice_reload_pkg_pfr(), is taken?
+
+By then ice_init_pkg() has already zeroed hw->tnl.tbl[].port, but
+ice_rebuild() skips udp_tunnel_nic_reset_ntf() because of its !err check.
+The udp_tunnel_nic core still has these entries in use, while the driver
+now has port 0 for them.
+
+The "Rebuild failed, unload and reload driver" message tells the user to
+unload the driver, which gives:
+
+ice_unload()
+  unregister_netdev()
+    udp_tunnel_nic_unregister()
+      udp_tunnel_nic_flush()
+        __udp_tunnel_nic_device_sync()
+          ice_udp_tunnel_unset_port()
+            ice_destroy_tunnel()
+
+Wouldn't the WARN_ON(hw->tnl.tbl[index].port != port) in
+ice_destroy_tunnel() then fire once for each offloaded tunnel port?
+
+> +
+> +	/* PFR can lose DVM recipes after system suspend when the
+> +	 * package itself remained loaded in firmware.
+> +	 */
+> +	if (state != ICE_DDP_PKG_SUCCESS && ice_is_dvm_ena(hw)) {
+> +		err = ice_dvm_update_dflt_recipes(hw);
+
+[Severity: Low]
+Should this recipe update hold a firmware lock?
+
+On this path ice_download_pkg() returned an already-loaded state because
+the global config lock wasn't granted, so no firmware lock is held.
+ice_dvm_update_dflt_recipes() does a Get Recipe / Add Recipe
+read-modify-write through ice_update_recipe_lkup_idx().
+
+Normally this runs from ice_set_dvm() under the global config lock. Also,
+ice_add_sw_recipe() wraps ice_aq_add_recipe() in ice_acquire_change_lock().
+
+adapter->rebuild_lock only covers PFs owned by this driver instance. A
+function driven elsewhere, such as one passed through to a guest, could
+write the same recipes at the same time.
+
+> +		if (err) {
+> +			dev_err(dev, "failed to restore default DVM recipes: %d\n",
+> +				err);
+> +			return err;
+> +		}
+> +	}
+
+[ ... ]
+
+> @@ -5292,11 +5335,13 @@ ice_probe(struct pci_dev *pdev, const struct pci_device_id __always_unused *ent)
+>  unroll_dev_init:
+>  	need_dev_deinit = true;
+>  unroll_adapter:
+> -	ice_adapter_put(pdev);
+> -unroll_hw_init:
+>  	ice_deinit_hw(hw);
+>  	if (need_dev_deinit)
+>  		ice_deinit_dev(pf);
+> +	ice_adapter_put(pdev);
+> +	return err;
+> +unroll_hw_init:
+> +	ice_deinit_hw(hw);
+>  	return err;
+>  }
+>  
+> @@ -5405,10 +5450,10 @@ static void ice_remove(struct pci_dev *pdev)
+>  	ice_setup_mc_magic_wake(pf);
+>  	ice_set_wake(pf);
+>  
+> -	ice_adapter_put(pdev);
+>  	ice_deinit_hw(&pf->hw);
+>  
+>  	ice_deinit_dev(pf);
+> +	ice_adapter_put(pdev);
+
+[Severity: High]
+This keeps pf->adapter alive until ice_deinit_dev() stops the service
+task. Isn't the other state that the new PFR code uses still freed before
+that point?
+
+In ice_remove(), ice_unload()->ice_decfg_netdev() frees vsi->netdev. Then
+ice_deinit_hw() calls ice_free_seg() (which frees pkg_copy),
+ice_free_hw_tbls() and mutex_destroy(&hw->tnl_lock). All of this happens
+before ice_deinit_dev()->ice_service_task_stop().
+
+The new PFR path uses exactly these objects:
+
+ice_rebuild()
+  ice_reload_pkg_pfr()
+    ice_init_pkg(hw, hw->pkg_copy, hw->pkg_size)
+      mutex_lock(&hw->tnl_lock)
+      ice_fill_blk_tbls()
+  udp_tunnel_nic_reset_ntf(vsi->netdev)
+
+ice_remove() only waits ICE_MAX_RESET_WAIT x 100ms for a reset in
+progress. A reset can also start after that wait and before ice_deinit()
+sets ICE_SERVICE_DIS and ICE_DOWN. ice_rebuild() only checks ICE_DOWN on
+entry.
+
+Can a rebuild that is already running then use pkg_copy, the HW tables or
+the netdev after they are freed? The probe unroll_adapter path above has
+the same ordering, with ice_deinit_hw() before ice_deinit_dev().
+
+Running ice_deinit_hw() before the service task stop predates this patch.
+However, the patch targets this window and adds new accesses inside it.
+Would stopping the service task before teardown be a better fix?
+
+>  	ice_aq_cancel_waiting_tasks(pf);
+>  	set_bit(ICE_DOWN, pf->state);
+>  }
+> @@ -7684,21 +7729,28 @@ static void ice_rebuild(struct ice_pf *pf, enum ice_reset_req reset_type)
+>  		goto err_init_ctrlq;
+>  	}
+>  
+> +	mutex_lock(&pf->adapter->rebuild_lock);
+> +	err = ice_clear_pf_cfg(hw);
+> +	if (err)
+> +		dev_err(dev, "clear PF configuration failed %d\n", err);
+> +
+>  	/* if DDP was previously loaded successfully */
+> -	if (!ice_is_safe_mode(pf)) {
+> -		/* reload the SW DB of filter tables */
+> -		if (reset_type == ICE_RESET_PFR)
+> -			ice_fill_blk_tbls(hw);
+> -		else
+> +	if (!err && !ice_is_safe_mode(pf)) {
+> +		if (reset_type == ICE_RESET_PFR) {
+> +			err = ice_reload_pkg_pfr(pf);
+> +			if (!err && vsi && vsi->netdev) {
+> +				rtnl_lock();
+> +				udp_tunnel_nic_reset_ntf(vsi->netdev);
+> +				rtnl_unlock();
+> +			}
+
+[Severity: Medium]
+Is vsi->netdev stable across rtnl_lock() here? It is checked before rtnl
+is taken and read again afterwards.
+
+ice_decfg_netdev() runs from ice_unload() without rtnl or rebuild_lock.
+That covers ice_remove() and devlink DRIVER_REINIT:
+
+	free_netdev(vsi->netdev);
+	vsi->netdev = NULL;
+
+ice_unload() calls unregister_netdev() first, and that holds rtnl. This
+thread can therefore block in rtnl_lock() just as teardown is about to
+free the netdev.
+
+Once rtnl is released, couldn't udp_tunnel_nic_reset_ntf() get a NULL or
+freed net_device? ice_devlink_reload_down() doesn't check for a reset in
+progress either.
+
+> +		} else {
+>  			/* Reload DDP Package after CORER/GLOBR reset */
+>  			ice_load_pkg(NULL, pf);
+> +		}
+
+[Severity: High]
+Does the CORER/GLOBR/EMPR branch need the same UDP tunnel replay?
+
+ice_load_pkg(NULL, pf) calls ice_init_pkg(hw, hw->pkg_copy, ...), where
+hw->seg == seg, so the new else branch zeroes every hw->tnl.tbl[i].port.
+The full re-download also drops the boost TCAM tunnel entries. Nothing
+notifies the udp_tunnel_nic core, which still counts those ports as
+offloaded.
+
+This branch is also reached on resume. ice_resume() schedules a PFR, but
+ice_do_reset() promotes it to CORER on a bonded PF:
+
+	if (pf->lag && pf->lag->bonded && reset_type == ICE_RESET_PFR) {
+		dev_dbg(dev, "PFR on a bonded interface, promoting to CORER\n");
+		reset_type = ICE_RESET_CORER;
+	}
+
+In that case, isn't VXLAN/Geneve offload silently lost after resume? A
+later tunnel delete or netdev unregister would then hit the
+WARN_ON(hw->tnl.tbl[index].port != port) in ice_destroy_tunnel() and
+return -EIO.
+
+The global reset gap existed before this patch, because
+ice_init_pkg_hints() memsets hw->tnl. But the commit message says this
+patch restores the UDP tunnel state lost across suspend/resume. Should the
+replay run after every package reload, not only for PFR?
+
+>  	}
+> -
+> -	err = ice_clear_pf_cfg(hw);
+> -	if (err) {
+> -		dev_err(dev, "clear PF configuration failed %d\n", err);
+> +	mutex_unlock(&pf->adapter->rebuild_lock);
+> +	if (err)
+>  		goto err_init_ctrlq;
+> -	}
+
+[Severity: Medium]
+With this change, every PFR runs ice_reload_pkg_pfr() instead of the void
+ice_fill_blk_tbls(). That includes TX timeout recovery, ethtool and
+devlink resets and VF-driven resets, not only resume. It reruns
+ice_init_pkg(), the VLAN mode query, the DVM recipe read-back and the
+tunnel replay.
+
+Any failure in those steps now jumps to err_init_ctrlq, which sets
+ICE_RESET_FAILED and ICE_NEEDS_RESTART, so the driver has to be reloaded.
+Possible failures include a transient AQ error reported as
+ICE_DDP_PKG_ERR, a VLAN mode mismatch, or a recipe read or write error.
+The CORER path falls back to Safe Mode instead.
+
+Is it intended that a routine PFR, which used to recover the device, can
+now leave it unusable until a driver reload? The commit message doesn't
+mention this change in behaviour.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130222631.1786545-1-florian.fainelli%40broadcom.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203035320.187412-1-aaron.ma%40canonical.com
