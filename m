@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796370749;
-	b=ZDQTl6a1mTbmXbTHghMe0zMEL4/RxD7gFb8mmDR0jRR9paPEcZYsuOZrFUta/ujPVi8n
-	 GJ2GCfLf3FiW+2uFAQW9zuimY/jqveU9hhe7Jo2WgevFzG6u7a+biMq/CrhmSUzSW6yd+
-	 SnuhMoIEUybjCV3fkgR8d9/Up6YcUHX2fLZANlQEbkd6DMWgH0VKMmOiGssjr8aNYDPEw
-	 PQcbCBd7wUA/IJ0lazNoAOE5hIpQEhjj0iNTaDF6MVA3PbBRLShob2HMLXuJeKnZtuWup
-	 dDP2D9wsgjQuH6qvZV5Jwce05hofcWMG+3C+sQQFpytk0JEl7RcNDQiBLOkZQvGCDyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370749;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	b=DPV+TLsVBOFncZppGfYNGSdcMqv5niYT0UfRMOiMBXJz76YjGXx0p+Ti8wt2Yz7gg5MI
-	 zi6Oh3/MeWRU6qVJoHlQ2CrYrnJMVnE4RyKlLJbOxmLAR5LNafF0wveocF0mLsSuOs4ZR
-	 A74QoW5WAKeXJC/a7GLNPmHmFs0RpctU7yDKfuJXhBkOm3fhvVGgInmXgSJL7Q+ZDjQdP
-	 VJln4iiDG2fGdB0QXk9P8RpRoLJ90WRsiDB8GwWxRheqH/+ZntOFRpK/H9il1nB1oDF9/
-	 ZzawOSvQZHvQ+MAK5jrgOohDOC70eIfF0D9VXbnoRtbF70VR4a/EWWf+JZUCYSJGF6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796371039;
+	b=dQFK8HJck3HhlJP3jLLUh1DP9a63w98T2cwLW2qtKFpAUCvRD2iLKGKJZc96suXBUCnv
+	 PUL63X67rJCvWhCvNofkcpT6neFizaT4PJVEiCXhrGgPJahUCEw8JgXvddiwk+hUHfvgO
+	 53HHihCHbL4JK5qlWeniETzNrX2W4MVdoqZZsdaQeI97JRT4/4IKA5LnlmedP15L5OUBQ
+	 doxh0uToyZmyr+o6oqgoF22wDVaITUk0y15Eg/+kvhoLZUrR9UbEeiWQDkuU2jh4NeGvm
+	 Dyhxl6vEV+LlG4/13fnNWIIh4V1UgC+8NUsSceAEh3T62xKB9QHuF3hupnE2invNg9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371039;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YYXXNeQ6E8JL0umgTRGa/Jqxij1nTWEA7JJg8YIch7Y=;
+	b=AqGCop72ZInXDPddiWOecW4D1jJ8i8uR9CmJFFMvyl4mmcV5XtH87JrliXEm4iu3YTq4
+	 YlYsgCxZZW5OiGWEqjmna3nWfhytrH46Rx02YViHJ0LuW07KbJqEdt4AUXvZc54xYzumW
+	 eqYuDmwAu3+CkZwefFeUqPj4S8Sh0TVS5ww3eL944Lyw3gA6taT0Y0k5OvAFuNrkT0WSn
+	 EEjGcwWZcHQC+2xuF+caMKU4ZR9dy6YMDm9ZAzw+kwDcnxxhcfa9i9aqawqQyjSqAqt57
+	 +jkTZtY906rhKFpZEdifOn8EqtXXPmb9If6qKzjLtaGaEu3HIfzmkMJkWEuts+aVAEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNddoJL9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7B8606A32D;
-	Fri,  4 Dec 2026 07:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC32606A32D;
+	Fri,  4 Dec 2026 07:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQQBcNCS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796370749;
-	b=08s3eM7B6THN6NrsS8u1RFcLRvMAT/HY5jmBEV8fwyOu4DYgqzR3+smXiyBogWIBKByn
-	 uoNjF14YJW8wKt4sNJHadYD+X8QlPZkmeKGya6GEL1A94mNZIJVZ5JM6j/iK23ju9+c9c
-	 lV3awPUMkLJBpaRUitCy9JEPydCly6Erb+d9Flbtg0r0gOcrFj9UrdYnXNz6U1u4SY6iz
-	 swBvUln98LqNUj/YbhWxJiWfIJMBj4kZ1WYWl2OAF+RdieNurhJnrn3/0mwVlmn+iMFL8
-	 yD5pYwFpPc4fxkqB6GhvhVTfxGArAkTi5MygI70nS17tjoQ37ugl+CuUdg88Xj1ZTYQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796370749;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	b=udFqcCBVRsnZMZdQLD0i+sJp2CEnggKvuy9I54u74img9IFNc+wgHIbAR1e/VZom+s0s
-	 vdhP81fLA0vCSTqb5NCKOLqTI2t5OQNo0bmdgwaBVQegygaR6tHz6KJ6FPRIyy+CawvMS
-	 MUGGfls9v9N/Qkrwex/XkRAVWXOIlb0H5IuBn6MTnourryGJb/zBofJyaRBSJ8rscDC1E
-	 jpuScfgcFN5aQcFw0v9DGcEig5h0w6bwbl4fU41InXsdyOesDwh0vbSLOUuS8GCcDdSw5
-	 C0mXj67NQ80p4bGWBIH4Cif4j5POx4vZHc1N09oeGT1JqY5XTeaZrJ9EJZsvTvJD3qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 90E491F000CE;
-	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNddoJL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3949C1F000C2;
+	Fri,  4 Dec 2026 07:57:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370749;
-	bh=lFb85jbBu8wDonhlsosHS7ZUgKAgeAbYlqCCqJPU+Dk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fQQBcNCSGaspL1OkIUasRLVanxMlDOcBlOeNZKdpJm1WRYEMUmcQwly00gA5BdWxO
-	 g9c2xFonitUSEdTKO2BV9M8JZXMaPFdfw4eWE98BZN+HDSfqWWX7soEzCrOjqCsOz7
-	 eLDCje9WLiSlc12ZMJVp7WYQyN14gwU2hhNcGELcnZOYFJIUReVZZdEq2gD0A0rA08
-	 zp3fdeyBwWFV+erv+lzJkosuI3Qn4KNNQhp61BMIjFCcAkrZRhyfQ2HR0TZdlJ3Z9B
-	 /ec6n7RRd5lK0VMZJ/3C3p7Gz4VHD9eWr6Re1ng1OevaXdmUqKlCvb9jRz91openRT
-	 cxrOeQMsKSzeQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E16F4D9B0;
-	Fri,  4 Dec 2026 07:52:28 +0000 (UTC)
-From: Florent Carli via B4 Relay <devnull+fcarli.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 08:51:52 +0100
-Subject: [PATCH net] veth: disable preemption between the NAPI mark and its
- wake-up
+	s=k20260515; t=1796371039;
+	bh=YYXXNeQ6E8JL0umgTRGa/Jqxij1nTWEA7JJg8YIch7Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cNddoJL9ttAnSReNF40vc8NKb0+pbA9NYj8HaWvHS/EFR3pAVUIJcJD2RCge1Wetu
+	 EpgLn1YaXV6OaHpfUl/WrMrtQdWcGjBIW7kwzNvbBeb0VBJk08mWQvwdrKyMOVHBAW
+	 ATyvy4TJTCyt090ceCs9vu1Ssm8CSjKEU+l8fUkH1WpHs1N8l82R/vDwZsgFPl5z/x
+	 ExTVzez4SeNG9QKddympqR7s6+HAcrUm46sASsnX0bzEtR5xn1gYvjY7QZ94je1epp
+	 E4EewDl1LNAu1pfO47SIx2zQo2Mi02pQ15ebuF5RnPas6SZFfWTlw7qKn+5yiJtnR8
+	 3mRJCYFD4O0MA==
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+From: netdev-bot+sashiko@kernel.org
+To: maxime.chevallier@bootlin.com
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux@armlinux.org.uk, lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Date: Fri, 04 Dec 2026 07:57:17 +0000
+Message-ID: <179637103775.3146.6270261810238093842@kernel.org>
+In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,173 +68,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABdxEmsC/x3MTQqAIBBA4avIrBtQC/u5SrSQHHM2JioRRHdPW
- n6L9x4olJkKLOKBTBcXPmOD6gTswcaDkF0zaKmN0rLHi2rAaBNjrqj8bMbJO1J2gJakTJ7vf7d
- CpArb+37UVWB+YwAAAA==
-X-Change-ID: 20261203-veth-napi-rt-1f9678fde1a4
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, 
- stable@vger.kernel.org, Florent Carli <fcarli@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370747; l=5935;
- i=fcarli@gmail.com; s=20261204; h=from:subject:message-id;
- bh=62HU5rw5vt2qm+A9AZ7Z6beck0FqlsYlSKLpL+jZdZs=;
- b=yRALK0HfblqIlFMRqiPBRjG5mY24KpHa55OAbFfxUFL6tjXN7H8WQBcruj/wHQA5yfxn5sxCl
- D9C5fTR9zMBBs24pYBvRSgJZv45nz6HLkcuRhi1Ui3PbheNAYtvDftO
-X-Developer-Key: i=fcarli@gmail.com; a=ed25519;
- pk=LtXAbmnVRRI6IWayDMMvVruZ5HRJ3iDEu1u1zxGXq1Q=
-X-Endpoint-Received: by B4 Relay for fcarli@gmail.com/20261204 with
- auth_id=1740
-X-Original-From: Florent Carli <fcarli@gmail.com>
-Reply-To: fcarli@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Florent Carli <fcarli@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-BH-disabled sections of the transmit path do not disable preemption
-there. A producer can be preempted after napi_schedule_prep() has
-marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-up. Every later producer then sees rx_notify_masked or
-NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns,
-and the NAPI sleeps until the preempted producer runs again. No lock is
-held across that window, so priority inheritance cannot shorten it.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-A low priority sender can thus hold the packets of every higher
-priority sender of the same veth for as long as it stays preempted. We
-hit this with IEC 61850 sampled values delivered through a veth whose
-peer runs threaded NAPI, to a real-time reader on an isolated CPU: a
-nice 19 sender was preempted for 4.33 ms between the two calls, the
-peer's NAPI thread was not woken during that time, then was woken 4 us
-after the sender ran again and polled 23 packets at once.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Mark and wake with preemption disabled, in a helper used by both
-places that schedule the NAPI: __veth_xdp_flush() and the re-schedule
-at the end of veth_poll(), which without threaded NAPI runs in whatever
-task processes the softirq and has the same window on PREEMPT_RT.
-__napi_schedule() takes raw locks only and masks interrupts itself, so
-this is fine on PREEMPT_RT. Without PREEMPT_RT the callers already run
-with BH, hence preemption, disabled and nothing changes.
+- [Medium] The patch changes behaviour without saying so, and the commit
+  message is inaccurate.
+- [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
+  dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
 
-Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
-own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
-its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
-timestamped packet every 250 us from CPU 1; a nice 19 task sends
-100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
-runs 1 ms out of every 1.2 ms; a SCHED_FIFO 60 packet socket reader on
-the peer measures the delay of each periodic packet, 480000 per run.
-To make the race frequent, the test kernels also delay 50 us between
-napi_schedule_prep() and __napi_schedule() (not part of this patch):
+--
 
-                                     > 1 ms   0.5-1 ms   max
-  window widened, before             20744     182358   4.5 ms
-  window widened, after                  0          0   0.34 ms
-  window widened, no preemption, before  0          0   0.14 ms
-  actual window, before                  2          7   1.2 ms
-  actual window, after                   0          3   0.97 ms
+net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
 
-The guest alone, without the other senders, showed 0 to 8 packets
-over 1 ms in the same time.
+This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
+out of sun8i_dwmac_flow_ctrl() and into
+sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
+does a read-modify-write of the register that also holds the RX DMA
+start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
+unconditionally.
 
-Tested on this tree with PREEMPT_RT: the reproducer above, and
-tools/testing/selftests/net/veth.sh in a 4-vCPU guest (all 60 checks
-pass).
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 613199da57c1b..5a660d22b219f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+>  		else if (mode < 128)
+>  			v |= EMAC_RX_TH_128;
+>  	}
+> +
+> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
+> +	v |= EMAC_RX_FIFO_FLOW_CTL |
+> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
+> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
 
-Fixes: 948d4f214fde ("veth: Add driver XDP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Florent Carli <fcarli@gmail.com>
----
-Notes (not part of the commit message):
+[Severity: Medium]
+Is this change in behaviour intended? Before this patch,
+sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
+was set:
 
-- napi_schedule() chains the same two steps and has the same window
-  when called from a preemptible context on PREEMPT_RT. Fixing it there
-  would cover other drivers too; this patch keeps to veth, whose
-  producers run in task context. I can look at the generic helper
-  instead if that is preferred.
-- Also tested on the system where we hit it: the Debian 7.3.4
-  PREEMPT_RT kernel with only veth.ko rebuilt with this patch, and a
-  nice 19 task sending 2000 packets/s through the same veth as the
-  sampled values. Without the patch: 6 late (3 over 3 ms) and 2 lost
-  sampled values in 30 min, the first after 14 min. With it: none in
-  60 min.
-- The reproducer (a small C program and the scripts that build and boot
-  the guest) can be posted if useful.
-- The analysis, the reproducer and this patch were prepared with an AI
-  coding assistant (Claude); I reviewed and tested them and stand by
-  them.
----
- drivers/net/veth.c | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+    v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+           EMAC_RX_FLOW_CTL_TH_DEACT);
+    if (fc & FLOW_TX)
+        v |= EMAC_RX_FIFO_FLOW_CTL | ...
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index faa837acea7b7ec14445ce54708bb4dd2b9d7fd7..a67a608e9ed1afe999be6d2cc7107a8bad40593b 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -299,15 +299,26 @@ static void veth_ptr_free(void *ptr)
- 		kfree_skb(ptr);
- }
- 
--static void __veth_xdp_flush(struct veth_rq *rq)
-+/* Mark the NAPI scheduled and wake it up. Once it is marked, the other
-+ * producers leave the wake-up to this caller. On PREEMPT_RT the callers
-+ * are preemptible: do not let a preemption hold the wake-up back.
-+ */
-+static void veth_napi_schedule(struct veth_rq *rq)
- {
--	/* Write ptr_ring before reading rx_notify_masked */
--	smp_mb();
--	if (!READ_ONCE(rq->rx_notify_masked) &&
--	    napi_schedule_prep(&rq->xdp_napi)) {
-+	preempt_disable();
-+	if (napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
- 		__napi_schedule(&rq->xdp_napi);
- 	}
-+	preempt_enable();
-+}
-+
-+static void __veth_xdp_flush(struct veth_rq *rq)
-+{
-+	/* Write ptr_ring before reading rx_notify_masked */
-+	smp_mb();
-+	if (!READ_ONCE(rq->rx_notify_masked))
-+		veth_napi_schedule(rq);
- }
- 
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-@@ -999,12 +1010,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
- 	if (done < budget && napi_complete_done(napi, done)) {
- 		/* Write rx_notify_masked before reading ptr_ring */
- 		smp_store_mb(rq->rx_notify_masked, false);
--		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
--			if (napi_schedule_prep(&rq->xdp_napi)) {
--				WRITE_ONCE(rq->rx_notify_masked, true);
--				__napi_schedule(&rq->xdp_napi);
--			}
--		}
-+		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
-+			veth_napi_schedule(rq);
- 	}
- 
- 	/* Release backpressure per NAPI poll */
+Now this code always sets the bit, and the clear mask here does not
+include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
+The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
+in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
+after.
 
----
-base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
-change-id: 20261203-veth-napi-rt-1f9678fde1a4
+When TX pause is disabled (ethtool -A tx off, or a link partner without
+pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
+pause.
 
-Best regards,
+If the sun8i EMAC does not gate RX FIFO threshold flow control on
+EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
+or apply back-pressure in half duplex, while TX pause is off?
+
+The other Synopsys cores do set the equivalent bit unconditionally in the
+rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
+XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
+Allwinner EMAC behaves the same way.
+
+The commit message also says:
+
+    Let's move the threshold setup in the DMA configuration path, making it
+    the only piece of code that touches this register. This is OK, as we
+    just set the thresholds, we don't change the FC status.
+
+EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
+
+sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
+sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
+
+sun8i_dwmac_dma_start_rx() {
+    v = readl(ioaddr + EMAC_RX_CTL1);
+    v |= EMAC_RX_DMA_START;
+    v |= EMAC_RX_DMA_EN;
+    writel(v, ioaddr + EMAC_RX_CTL1);
+}
+
+Could the commit message say that the flow control path no longer writes
+EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
+
+[ ... ]
+
+> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+>  		v &= ~EMAC_RX_FLOW_CTL_EN;
+>  	writel(v, ioaddr + EMAC_RX_CTL0);
+>  
+> -	v = readl(ioaddr + EMAC_RX_CTL1);
+> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
+> -	if (fc & FLOW_TX)
+> -		v |= EMAC_RX_FIFO_FLOW_CTL |
+> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
+> -				EMAC_RX_FLOW_CTL_TH_2K) |
+> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
+> -				EMAC_RX_FLOW_CTL_TH_4K);
+> -	writel(v, ioaddr + EMAC_RX_CTL1);
+> -
+
+[Severity: Low]
+This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
+commit 22fc89783468 added. The commit message already names that commit
+as the source of the race. Should this carry a Fixes: tag?
+
+Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
+
+The race comes from the phylink resolve worker calling
+stmmac_mac_link_up()->stmmac_mac_flow_ctrl()->sun8i_dwmac_flow_ctrl()
+without rtnl. That path can run at the same time as
+sun8i_dwmac_dma_start_rx() or sun8i_dwmac_dma_stop_rx(), which modify the
+same register.
+
+[ ... ]
+
 -- 
-Florent Carli <fcarli@gmail.com>
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203073137.958539-1-maxime.chevallier%40bootlin.com
