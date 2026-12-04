@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796417052;
-	b=sRpZJnpcaugf9ibnss/GGGPP24WEfBFkm4+g1wnBTl6nYGZTGRyMPHIgQcx7JkhmuEAX
-	 9dWvHfUD4RoIAckmt3fqD/R4wxXWpC40MTRjwBXtTcEDXZuDv8bCiO+VKyuMy6ImBlqKO
-	 KZ96XLSYp7tOZih04r0+d+Zv4TlE8gIbfT0Q93wsNXqF3Vik5ly8o8UNM/wv30G/tNS9d
-	 I0JKMW1w9dnaxEEEPPSSrlerTF5VO0NunCnP1kAsmSp2AC1Jr664bj3MOQowT3g69u8gG
-	 F+g3+FVWELKTwJAu8jheHAHSH9zBI/VkSaW8akHTO4MkbgxAzIzRKwaE5Y81YqkWrvQ==
+	b=n/NyOfs7f/RypF8em1ElCQqjoQ2HrF9bCuacl2s+LILFGCVpufVG7lP1yT54hBme0D80
+	 H3VS/zPdAOOVbEDMiuZe+gcc9ZGvcciU6cC7AyUVezjF/MWuTlLxQjDFQ4IPa6xYcX8Yj
+	 XXrEKTKFTasL7PQ/CBn35aPK8MsQ5+EU9lv9ORCQni0dKr819c+Hx/PUCxBFK0XZ9c/XP
+	 V3aNbqg1mIUCp6F8C1U0wXxuZIfiwZGk/wCQ8ESglErK6n3masXeaEr3uTs4qydXd9O00
+	 ZntH/PQ4kE48taFoKTu6y/UPIIjec1v6np7RywsFh0QtRlpfu0zADuOgDWPx1AvdTLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796417052;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
-	b=edpYzT186WZDEUVAUamimphUaLIjS5K9mOgPu2gPRAjumxVvEJZhRBpnUnDje1jER4Uw
-	 9wfrqNyPxmtcLu0Q7T38qmNlOhyQDdxENWvzlcKm5fklwbCbYToQy1Rm1vH/fKDCcMhuC
-	 rj1JuxoUHDFeBC6ZyTZK8Xe1ovHLJFcL8QgL5/cN5WmS5B0lmAMc2FTWFEptOyduYIgW6
-	 u9oJA9YZPKO4FfQSzh1F94Dj/2+xmyQnsuwcYeTWgBuH2pyVu2Unyemb3nNrHC2mwHHUl
-	 yiek+AR2PNKhJiESA4fvajRHcr6rQuIgPrM+VP2nnpiGyNgshpyyk/Q8VvhR+9nYm0w==
+	bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
+	b=sIIAhphjrHeIbMJUEgohJX6TeIoBH4OhaxOgGrJeiPn+3XL2AIrgBrDNhFIiewf9R/8D
+	 kthJ51owRJyT8jnMenrBfKKDDgp2U1tnInPkVFqNMX74+66CZxwuBojYzssFBV79Vc2WA
+	 63X4w7NJVI8eIrOyKGZP4rcSe07UnpCiNgC9Fdo7ln7FbWScDsRPz7TKIk+SvRLiU3iwZ
+	 hTgkG+IrBN2xqvgz2Ezz3zhRDKk7Wt2wk1ewUzREaWCKjeDA2gl89EZzW2R+Tw3Y29Utp
+	 mr8L7x8HWV0/S5BD7lWPotYDbvM0zjAIjG5OLO4eCMg9XKtDANeoZNCt3pTL38TFQLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErH8c+nr;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78870606A334
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78870606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F43606A33B
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:44:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F43606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e47347279so953272f8f.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:44:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErH8c+nr
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so1389741f8f.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:44:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796417050; x=1797021850; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796417051; x=1797021851; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
-        b=pF6NHaF9RmUIt+ZaCYOTHgs/gTCEcItidrspSyMtCfdruUpuVgP1igx6MYPPmjKm8+
-         61Ut8/jeljLr41BCT5YMLjWOQppvCmz4KzFJizSsQ/HXJFbu0jgv61uJ9eRaX7OZw1Hd
-         Omc8KvdajdL0PjK9Zw+Y1yYR0sgY7EH184mkSTgmwbTnaPN3Ie2DY+Vnx0/4u/v1VRqr
-         zNsoeIX1hn3wrm3ciTQVoRB7Ew8tIthYD6o7drl3K1NrVfnIGwabBUllPHOqds5ZdFXJ
-         DCfNmZPzuTWOnPPBIeGtvcifjLcCp3zn8qy5o+1EsR4EpW4liEdlHpAXEitTMv8zjnCR
-         D6aA==
+        bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
+        b=ErH8c+nrhUrXJyTDDqOOdxZcZhNeHZzyuW+UhE71PRsaGK53+1hlUZ6sMlMmeuYkos
+         dmVEnWjlR0dzpwtjaEIzCCDy9p39VO8SbpK/03TmmjpwcwThT9SfFyMBNi7SZ4UykqiA
+         q7a2Z3GyGXDKUOxRcmk0LNu1PJ5/qV+5PWfwlAUKa1UhDwtOXkn0Q/8H3qFP7i/4YgT5
+         gAuNAU8dLxFv/HBOYvX04VyTQxCFSeNN6Zbx3yT+lqKirbijwUKvKjOVOSlKIPDGrwxV
+         dajINZU/Sv4B4vN9EEo8I6JpeuDiKY0gdfms75hMBayvijHfGqa1VASlJEFAnZYZm9w1
+         I+hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417050; x=1797021850;
+        d=1e100.net; s=20260707; t=1796417051; x=1797021851;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
-        b=ZV38aX4qAuEYkQ6iVIMqzAVYqnjq7XW7HOJCqRnDZmxra9hi/l3QAVV2t9mrNHghxf
-         SI9HmXK/G4nLoThjXQOnlIXw5gP7l1PLJklkMZwvMuJKQMLIApQuHfIkaNWvSZUHpYnB
-         P9j3F8iEdlp7oHdhnKZSvz8pgw6tTa/QvuQZ6rs6sS1YEODD0Sk/bgJhmN3CTgf88Bkn
-         WTkj0CIDhvbUED5PzZff8vrhO/GSMItU23x43E1axTucVsrilrX8yShbGdNAgvg6zMwH
-         0rtNb4L/s1x98jeTVMykR+jtjxTSBE1WpuDdO1rfFS/pHnnF1zVCTiE9t5GTsLAFgJky
-         aCjw==
-X-Gm-Message-State: AB4q+uFuqiCVCYutmm5gkCwlfp7z2DO7b5ARAZ2FzPFewjB3/iJjZhQc
-	yLNr5nwVeeVh76bCK1lo1PqlnZg1UIcsTRAMkaq/DxhsjQVBJ29Cp8oU
-X-Gm-Gg: AZFdTZeXdNeIygfcP7WiMDVe6kG3OPeDD/bkNPXumjQyqwXFbdp1z/X4oFhF/88mtPK
-	rVWs4M5/MZ1TUMqU04x4g7S2a8c1ajkne5366Vow5c96I/bLCeRVVsFk5StFOlLs91AcPXQDHAM
-	lGmBed9UJD71tos5zGuTo4h5ZC3HhHEpl8FvW1mAIoVACzMJrG19riymfEDZm3c+ZVVs0dM3a1b
-	f2pQLF/tFRAxezJYvIFBkw6b9ZX4B6O7MvUz4JQW/QiC81Z3RF1TXW7F6ejuiv6jJzOGwpPR7jk
-	OEWRSLui3vDFTt3OykXOzYUx4z8mo006oyzYi1QKAWLc+hKTU7z+idwRG43Rk4taXIgDnNSPb72
-	+vdqvHl9bCbVc/tc0coBishpdiJlOH9/cnAjesVtCNbbTJ1Ci0rahZOCE51us8pg+h7aDTn3j7q
-	04lk1lpeLKjIr860glJUSScw33jgTKk4YSKb9coSAn2Lpuw+oL4DbV4RT0DE7Y7TUQA5ybmdVme
-	almwuMTVGdSjZi/fuWtdmRvWQkNfpqdlCFXTV4dx12dyPGNiKMm4/CEkCTlX0qZ1msgnshTXyQx
-	O/Q7ZyTvEpwJBeRqQ9SCkfclNQQiAvmcRhs3HpXRpRKn
-X-Received: by 2002:a05:6000:4310:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4d1e909af5cmr6429232f8f.33.1796417049882;
-        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
+        bh=1nHvncONeo3rHd30Yga2WFzz0P9+1lXsPxXCu+wHu3M=;
+        b=nkvrFQFNm8TFW8dyLrtON+rzRZUywId1gJfhQ+gTTFjc1pDltV64stNVaIWdYfrebO
+         530u9a/xXGURk/08mhi+9G5XgZZBnjDh4REhzu1JDpj4roFMOyvfREgoQIrIL3gJ3Nyk
+         mXE5BxCnrZTKnZbgCj5r3p/R9hWHG0zS/p2zudah8KysrdhPz/9y/pGWJdiiH5wTfYrR
+         I8W8cVfLQc1iV6xZMU3eMhRhMDGl2dP7ZP1YHMBc8obDDL0USVYKscQC/gr8Q0+ewsTH
+         Ph1FlsBGmYB+CafzP8BEjLq6is6T6JKI2OuvAMw39pTrqZrnvGKe3X3xJ642oEeHyWR6
+         c9nQ==
+X-Gm-Message-State: AB4q+uFtdYhCNkE4HqvY0rG4+q5gxEDx9N1gNaJXSLE/aPhrN1OY2+b5
+	bc6J5+IPhgr8MYIjMG4O+vT4CSMg+13YuZ4+QHAVQlhquCjuZIMo7Nf1
+X-Gm-Gg: AZFdTZf9Nqu/Ce+DPGj5ZOBMLqnfVEWFP7mNbTyBnzWcZw6sRf8+idYRSTTyao9dpR2
+	1dwGqgci5KGdfVnJceGu9s3nOYbU+ePfhuCUak7jn7N6jV+NE21Ro9v9xWM0ft00wIZZeR54MTs
+	MNwORFfDvNqfHBwCIBhkmF5nxCFhLTzd7O2wzn/+GeYUqrflQq2jiIYJ+76DJHW9Nb7T1e2q+YP
+	AGtHrT7vVYFjnrZQH3g6C4QOeCbNuLz5viTZAkLrnJf80+FB12IkUZ/HPzYnKoU++BjvW1gz6CZ
+	JYL3kU7Oapg5bl2XncQj6xce0hBkvTMKP88SMgZJsVymah3V90GzDL54lm3MsWxDCv9wUCnSFgn
+	VwmTXg6tQb/9QKOl8BulP6lvMGpm+zgSeJUHkjCKoSDa9F8m0Z9Gk95kvUsmK3fG50sXpmSgce9
+	jFbTojRs01c9z97lrdFW38HG+kg4us5qn0yOwuU5rJSL56YQa2q8NCIgdHbHStC9BDQJTANd/tH
+	evulQ1CFPcBMH97lWck7/t+keWXhP2k2gP3KmWcZ9OPASYnpPGQNbQL05FsfZaI7p6MnCpkzmi9
+	nWxywv5fNeVNdbgZinw998zH5bR69lt2j57RQHjlVlkj
+X-Received: by 2002:a05:6000:4510:b0:48b:118e:7454 with SMTP id ffacd0b85a97d-4d1ea4b34e5mr4004167f8f.31.1796417050770;
+        Fri, 04 Dec 2026 12:44:10 -0800 (PST)
 Received: from turbo.teknoraver.net ([195.182.211.216])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
+        Fri, 04 Dec 2026 12:44:10 -0800 (PST)
 From: Matteo Croce <technoboy85@gmail.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
@@ -95,9 +95,9 @@ Cc: netdev@vger.kernel.org,
 	bpf@vger.kernel.org,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v5 1/6] e1000e: clean the Tx ring from NAPI in MSI-X mode
-Date: Fri,  4 Dec 2026 21:43:55 +0100
-Message-ID: <20261204204400.87468-2-technoboy85@gmail.com>
+Subject: [PATCH net-next v5 2/6] e1000e: disable NAPI when bringing the interface down
+Date: Fri,  4 Dec 2026 21:43:56 +0100
+Message-ID: <20261204204400.87468-3-technoboy85@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
 References: <20261204204400.87468-1-technoboy85@gmail.com>
@@ -112,90 +112,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In MSI-X mode, which is only used by 82574, Tx completions are processed
-directly in the Tx hard interrupt handler, while in MSI and legacy
-interrupt modes they are processed by the NAPI poll routine.
+e1000e_down() only synchronizes with a running NAPI poll, leaving NAPI
+enabled, and NAPI is only disabled in e1000e_close().
 
-Freeing buffers coming from a page_pool, as it will happen with XDP_TX,
-is not allowed from hard interrupt context.
+A page_pool tied to a NAPI instance can only be destroyed when the NAPI
+is disabled, as there must be no concurrent users of the pool's direct
+recycling cache. This is needed to allocate the Rx buffers from a
+page_pool which is created and destroyed when the interface is brought
+up and down, e.g. on MTU changes.
 
-Make the MSI-X Tx interrupt schedule NAPI as the Rx one does, always
-clean the Tx ring from the poll routine, and re-enable both the Rx and
-Tx interrupt causes when polling is complete.
+Disable NAPI in e1000e_down() and enable it in e1000e_up(), as most
+drivers do. e1000e_close() no longer needs to disable it, as when the
+device is present it calls e1000e_down(), and when it is not present it
+was already brought down when it was detached.
 
 Signed-off-by: Matteo Croce <technoboy85@gmail.com>
 ---
- drivers/net/ethernet/intel/e1000e/netdev.c | 32 +++++++++++-----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/intel/e1000e/netdev.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c55c..996bd6f5fa83 100644
+index 996bd6f5fa83..4badd502f3ce 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -1934,18 +1934,17 @@ static irqreturn_t e1000_intr_msix_tx(int __always_unused irq, void *data)
- {
- 	struct net_device *netdev = data;
- 	struct e1000_adapter *adapter = netdev_priv(netdev);
--	struct e1000_hw *hw = &adapter->hw;
--	struct e1000_ring *tx_ring = adapter->tx_ring;
--
--	adapter->total_tx_bytes = 0;
--	adapter->total_tx_packets = 0;
--
--	if (!e1000_clean_tx_irq(tx_ring))
--		/* Ring was not completely cleaned, so fire another interrupt */
--		ew32(ICS, tx_ring->ims_val);
+@@ -4257,6 +4257,8 @@ void e1000e_up(struct e1000_adapter *adapter)
  
--	if (!test_bit(__E1000_DOWN, &adapter->state))
--		ew32(IMS, adapter->tx_ring->ims_val);
-+	/* Tx completions are processed in NAPI context, the Tx interrupt is
-+	 * re-enabled when polling is done.
+ 	clear_bit(__E1000_DOWN, &adapter->state);
+ 
++	napi_enable(&adapter->napi);
++
+ 	if (adapter->msix_entries)
+ 		e1000_configure_msix(adapter);
+ 	e1000_irq_enable(adapter);
+@@ -4329,7 +4331,7 @@ void e1000e_down(struct e1000_adapter *adapter, bool reset)
+ 
+ 	e1000_irq_disable(adapter);
+ 
+-	napi_synchronize(&adapter->napi);
++	napi_disable(&adapter->napi);
+ 
+ 	timer_delete_sync(&adapter->watchdog_timer);
+ 	timer_delete_sync(&adapter->phy_info_timer);
+@@ -4774,6 +4776,9 @@ int e1000e_close(struct net_device *netdev)
+ 
+ 	pm_runtime_get_sync(&pdev->dev);
+ 
++	/* A device which is not present was already brought down, and its
++	 * NAPI disabled, when it was detached.
 +	 */
-+	if (napi_schedule_prep(&adapter->napi)) {
-+		adapter->total_tx_bytes = 0;
-+		adapter->total_tx_packets = 0;
-+		adapter->total_rx_bytes = 0;
-+		adapter->total_rx_packets = 0;
-+		__napi_schedule_irqoff(&adapter->napi);
-+	}
+ 	if (netif_device_present(netdev)) {
+ 		e1000e_down(adapter, true);
+ 		e1000_free_irq(adapter);
+@@ -4784,7 +4789,6 @@ int e1000e_close(struct net_device *netdev)
  
- 	return IRQ_HANDLED;
- }
-@@ -1968,6 +1967,8 @@ static irqreturn_t e1000_intr_msix_rx(int __always_unused irq, void *data)
- 	}
+ 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+ 	netif_queue_set_napi(netdev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+-	napi_disable(&adapter->napi);
  
- 	if (napi_schedule_prep(&adapter->napi)) {
-+		adapter->total_tx_bytes = 0;
-+		adapter->total_tx_packets = 0;
- 		adapter->total_rx_bytes = 0;
- 		adapter->total_rx_packets = 0;
- 		__napi_schedule_irqoff(&adapter->napi);
-@@ -2683,13 +2684,11 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
- 						     napi);
- 	struct e1000_hw *hw = &adapter->hw;
- 	struct net_device *poll_dev = adapter->netdev;
--	int tx_cleaned = 1, work_done = 0;
-+	int tx_cleaned, work_done = 0;
- 
- 	adapter = netdev_priv(poll_dev);
- 
--	if (!adapter->msix_entries ||
--	    (adapter->rx_ring->ims_val & adapter->tx_ring->ims_val))
--		tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
-+	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
- 
- 	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
- 
-@@ -2704,7 +2703,8 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
- 			e1000_set_itr(adapter);
- 		if (!test_bit(__E1000_DOWN, &adapter->state)) {
- 			if (adapter->msix_entries)
--				ew32(IMS, adapter->rx_ring->ims_val);
-+				ew32(IMS, adapter->rx_ring->ims_val |
-+					  adapter->tx_ring->ims_val);
- 			else
- 				e1000_irq_enable(adapter);
- 		}
+ 	e1000e_free_tx_resources(adapter->tx_ring);
+ 	e1000e_free_rx_resources(adapter->rx_ring);
 -- 
 2.56.1
 
