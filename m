@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393410;
-	b=ivuCEFgA60GqAzBhKFE6ypWHegbnCHMDTUkdNmacAoTQOpcQPB+eNsYHcMl0XfauN5R5
-	 10WNdiKJG5WStuar32QjrcPLmvIAk4k66DXU8OAjWxVfLIeHlJv2MykX16+y80kBLbFaC
-	 tegMAu5USNRjQJ7MO8ePbhvBY30CsxH/AGru7g8kbQ7rIJdLVMkImFgzGul8MGhLOjpHE
-	 3gdHTLrJrmlDMjXCrfwvDZxITTi2YOlUyVCM8vzkXgTPDZPtdpMvqDBaPt1Tl5Kfmwqxl
-	 8m1vX9SJB8O5lR7ieaSbQj9OJCKqN5SWlIoc7v071B/BMApzDpK7UC85nlNp3zwIg7w==
+	t=1796393523;
+	b=b9d2jmjaa5VWInKBL9z/yUVoiIiJqpJ/IpcqyXx6U3gGyneDQsJs7AV940Jo4pjXyvLD
+	 L/KJ7SDADrF7PZ/f56ipz+1LG+7hXlcgcEDSqSCKyWGYO/UHTudv9R30ofzQ86QVYVwb7
+	 416kTkR0knlhJbI0Mw4+BilkUObVIXtRIqRZxGTDhGaL0SFxpe4esU40V6g1VrQQWf3OC
+	 LjZOnqpCr8iqEMRa3csd8ffvBfFFvWmoTU5ivVP4wwapOKP3MSeGKl0ouvZ4MEJiK+heF
+	 fIk+ElLAyq6y4oOxFi4k8ZxU9Qtves+fEitTqXbE5pSlW8s2DRoOSrKNhD2cJI61cZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393410;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=c9NQOiZ/dDbZQm6zDCTn7AH0RZUvxYf2frWk5TmpZxI=;
-	b=ZSjbRCogjDSevWlqZfol0OCQIZttohN1eVNrTRaF5wV3QJ2waz8Y9BQ85CPvPp4ra0TK
-	 kvu83xcRRjvsU/RtT/Y9bVgYuchwtAfIzCpP3dfFX8SZtT1Etkp9TDIU+iHpaRuoVrrtI
-	 NMBaGyBMmDdDay2j4Sq6nDiIziFdWuqBLS652lS6aeBoIBMjmt47/JEn60rSSAI31REV8
-	 i11zylQ0w+WEdF+NCWIk2+8fW5fVp5Jn1ELpmAryLXvw8aAI7jtt82i1cFiqvD1nPaRuM
-	 5Hs1Ai8kZbNSk1MOWzG9+DKThWbuzwBHMtfzsroTaLIkrEAQCBGpBScdz3hUkGFy5fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393523;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mEW4i4oonWTwPmb0a03nwCWrEWVtoFx+0DuqbI9i6sA=;
+	b=0fs53Rz/bkGUL6h1+ZIRU+E99sn3vmYVeNMgwMNW77ilp83JfYmwAZ5g+HvN/3kJ5ZOF
+	 Lr5c6RIulsS3DfJpdkEqf2cXotTNnTRyy4RFPQMnvTTVjlfikDxT086AuMvyToCPV6HSM
+	 w/J/fwMzMlOyoDoerDV5ON8hV2MZ/C4zWkEbK0wyryGHy6pGvfBsyym+wpwT02GnLw+bL
+	 +cCkhdyKTBmGV2fTlGlv9Gzm9ElW9hE+H8nmXijt+0yAkndhu/4Xc8r0aiR0JOS8YTv3b
+	 zxr1MIHSsuF5Qxi2gmPpmpfPTkW2DS/+2ZKlHebBY43nv8D/AS1dS/yiF3X3sjUfDkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBixvwwT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nl2DobWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F40606A322;
-	Fri,  4 Dec 2026 14:10:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6268606A322;
+	Fri,  4 Dec 2026 14:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBixvwwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277CA1F000CE;
-	Fri,  4 Dec 2026 14:10:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nl2DobWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A391F000C2;
+	Fri,  4 Dec 2026 14:12:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393410;
-	bh=c9NQOiZ/dDbZQm6zDCTn7AH0RZUvxYf2frWk5TmpZxI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DBixvwwTeJar3kiP6H80pFeWeKhV+7YoA68KfHAKl5A6E1Yurkr6tkfK/T9/NLZJd
-	 Cnwc4fQGqCzMNV036Kn9hsI9cfkJ1cIbL9TwrWj93BFsJxYSxCauF0D8kgtDb7mV5F
-	 Asr89yYowMaPkzS5iEPM9ekhSmTiWUilaCDTA7znttvr2F1dlS6/Va92QU4r5jenYS
-	 2vyzIGcrVA4AvEouEz8/FfJsggDA9HVxCl0WHLGxC9ZhROcClPNsgqQirkF/Al/Q+d
-	 w5h6hGL3nUMxa8CqOnCvLlHvsCytUVEJbNcDHjQzElPyP4d+AKRGoSD+CjzI8lV3O0
-	 uz5rsaNO7PYZg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA983808236;
-	Fri,  4 Dec 2026 14:10:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796393523;
+	bh=mEW4i4oonWTwPmb0a03nwCWrEWVtoFx+0DuqbI9i6sA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Nl2DobWryes7lnq/u92NCo4MMw6juLvZ0BNm3Lm10se8VVtqr4nVc36gyolehNPMB
+	 3mjo+VhYT1GsAbTcFtabtfkk98RlZQiwaDPFV9pP4No2ULFrlGSW93YatsZv0Ug65q
+	 fWl4CMlZqo+TrFGe1M+1CFRGkjzPz3XlQozSTfSfOUvKJHocIj2pQXHnzk6IXvLJNk
+	 kin+HThvHst+kAcnNSnawX8qmy9IZEJa2OdCuzyHHBFqJ9Hefe1B/HZSZ/rQA7ahp7
+	 N8YV6piiMoth0ZUyN/DWdlu4vKVs5j+rOqOMWmkwAWT9w+QuxT74DdzaDRZhbzuFlR
+	 JYULhxJbSL+yQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, andrew+netdev@lunn.ch, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ horms@kernel.org, sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de
+Subject: Re: [PATCH net v3 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <179638077906.3146.4204032299868924468@kernel.org>
+References: <20261203095647.3448925-5-bjorn@kernel.org>
+ <179638077906.3146.4204032299868924468@kernel.org>
+Date: Fri, 04 Dec 2026 15:12:01 +0100
+Message-ID: <87tsktyw26.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,42 +69,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: pse-pd: tps23881: fix the disconnect event
- decode
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179639340864.1179749.172091750491327627.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 14:10:08 +0000
-References: <20261128100648.3237097-1-github@szelinsky.de>
-In-Reply-To: <20261128100648.3237097-1-github@szelinsky.de>
-To: Carlo Szelinsky <github@szelinsky.de>
-Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+netdev-bot+sashiko@kernel.org writes:
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+> [Severity: Low]
+> Should the AF_XDP selftests be updated along with this layout change?
 
-On Sat, 28 Nov 2026 11:06:48 +0100 you wrote:
-> tps23881_irq_event_handler() reads the fault register into ret, and
-> then overwrites ret with the return value of
-> tps23881_irq_event_over_current(). That value is 0 when
-> tps23881_irq_event_disconnection() runs, so the disconnect bits of the
-> fault register are never decoded, and no disconnect event is reported
-> from them. The read clears the register, so these bits are lost.
-> 
-> [...]
+[...]
 
-Here is the summary with links:
-  - [net] net: pse-pd: tps23881: fix the disconnect event decode
-    https://git.kernel.org/netdev/net-next/c/fa9460672077
+> Wouldn't these tests pass just the same if the kernel still reserved the
+> tailroom?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+They would, yes. They're conservative, so they pass on both layouts.
+We'll add selftest update goes to net-next once this is in net, like
+Maciej asked back in v2. It drops the old tailroom math and adds a
+zero-copy bpf_xdp_adjust_tail() grow up to the end of the chunk, plus a
+UMEM headroom above the old limit.
 
 
+Bj=C3=B6rn
