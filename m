@@ -1,107 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383924;
-	b=IBqGlOc9dEJq0gtEYKdZX1ADhd9zQWsoV1oK+ewMtl54znwqgPlvO8QiG3OO0E31uv0j
-	 oGS0X+5krO40QKT1SA8EUmTNsqdWbHkBO0Hk3IRrpFlnt4UBVqzknee9l8tPE33Wza2Cs
-	 PgIgodjzHm2vwLKqmb9Wlu5OAKgohvHu0b6o6uj4LS4AU4uOts5PDxYpK7Mr/ki5etwm3
-	 bkfA+hGpOBzc3hQipsnXQf77Q3cERUQGvnRH+Pcs9ssl2wyOssPjPLf1Y0zIE+CnF0S3R
-	 UPKgezuN5VNT51kwaZAZ9ydI9hJ7vbZYn+f9s5rQApf2cLIFhBzN31QLFX/ao8xGeQA==
+	t=1796383965;
+	b=LFb0YfaAJgh4PTPI7hiL+3FqJWqmqT8xl1hs29Ob+EqGMrExPfGozkRMAEckeU0rn24R
+	 c5QnyT4GS6JMO8Htyr2DnArP3hvYAHrATW74expW2Xw36wP6tqm3dK3xbC4esqZLz6Apu
+	 jfu3H71s16n0LCnsu8F2VcwphBst8TF/dPE6QD3YRKSn0/QpnZ1NcwWvl7qWN8Ex+M5bm
+	 nbwWzDV+EMVxjk7woArV3FExN20umgfBQ+++AU887jTYf72p2306UHRwCoi6ExFx5Ly8i
+	 /JFSynizl1tVh0++WsOZcp88IzXvlbq24I6JFv33m8/j3hlvs/kyWrM+2X+CXIOO6ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383924;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=A8/8xCkTzLHGU4WSktH7WYq1We0n5pcfp2I67KP5uJg=;
-	b=pvsRLP/N8AF7wV3hs0bwmATDb4sqjjnBF+b1eRIf6aZBV0v8gYh4jcBfwfm1zYkhdhV4
-	 cTB/f1oGXKuwANdE2YJPZ1ikSjyjqxPodwKQcOu2tN9rxqDBecvy7y6JidFof/CtEgLSL
-	 GH7Aq5IIP0PvnY9hyxa0QAqdUEDhUNfcyujVKm0vAe1HUuyCN4nzde1ExrqqcFg7oJoTu
-	 omZUqrFaDjYBhZnl3/U6lXXm9mKZFntveS0uf7DYPibbPlEhmxkvTN3SX9/dHQFtQ0pxE
-	 ugCMosjBlzxngM5Q+E1qpmgwa+Fsl0ZTyjiWsJ5AlpO3omAEJfDcd+lgmHQlBPUFi7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383965;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7a3Z+Wrxuvnbx/0EHMek3+kmobawpjO5UbNr++8k2n4=;
+	b=PjshSjI1LUG78LLL03ahiterGC7E68D7KsCj4QBkytH043ofA/jvYisM4G1qSnFDsssY
+	 t2azUqcK+/3sP1ie4chjdU5QtA5yXoDOBBmVjqExWwpG7VEbBwy/Wggjdif8dZJ+AzqDe
+	 PB7AwOKftaSNEAsdfw4sBm4Reiv3WvV3lXcWbWdgGene5KaT8KFHamrzP1kP1uOmrZNv/
+	 yMGibL9cCzQ9qIpXvz8XqyeX81QNereUxODcJYU2GFSfsyJj3afFzG6V6FqqxpbH64xUj
+	 ew4OGM+FjLqSY4c8EpqYmZlSeTBJmby1KHDaEIwiRO5b3kJQO+yS8BP1UdASIV+LkxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Xl/PXQvq";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EzpfXPSC;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5cwnlK7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443DC606D58D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 11:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 443DC606D58D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0750A606A688
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 11:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xl/PXQvq;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EzpfXPSC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796383922;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=A8/8xCkTzLHGU4WSktH7WYq1We0n5pcfp2I67KP5uJg=;
-	b=Xl/PXQvqwsWBofxfv3j0HMGAQEtjXYFb9XG13nLz5mlS+EzDa7HM+FjgH5UDuIfZdz5urR
-	LwvEMbH1A3IW11R9T+9wb1SBj426wjXyti6ms40pcPxIN+Std90UIybT29G8lZd1BgTuQM
-	PXhHsQ0VKElbHJ65VecXOUouqcRH13k=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-592-Xy-50KP6PGity8sM73SEYw-1; Fri, 4 Dec 2026 11:32:00 +0000
-X-MC-Unique: Xy-50KP6PGity8sM73SEYw-1
-X-Mimecast-MFC-AGG-ID: Xy-50KP6PGity8sM73SEYw_1796383920
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4beee84c431so619577f8f.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 03:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796383919; x=1796988719; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A8/8xCkTzLHGU4WSktH7WYq1We0n5pcfp2I67KP5uJg=;
-        b=EzpfXPSCGHZvaDHCw7r53Sxb3SNHSCj5dYrmouUTiePHD2UekaKFC41wTKUMOxFee1
-         Pb+xcBZh6QY1/YTgVwmojcVE7Sa54/nG1qSSXe8A0mP7bhYnKDkvifBBpiwZA2dcDDgX
-         O1MyeURfuGWd41089yWAA2AgxkZbv+1bySCR/9mzd8KZ7P/vSU6zwANqgrv2pUJ3Uc53
-         KIJYSHtM+iX9uQpdY6GG7BzsN1ccpb2vgZqV0qPc2nvhRQFnBb6m90uigWMFlAHPzVL/
-         5DZfXckQNncFKgKRo2Cw7BF+QOlmtbL7CTEDUkBgznbosiO9afueXta65YswBme+7RnJ
-         l+Xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383919; x=1796988719;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A8/8xCkTzLHGU4WSktH7WYq1We0n5pcfp2I67KP5uJg=;
-        b=O+PFn+O1SjAv0uLRIBYFahAZ4KYmzoZlPkygAxNrM/KYBqEXIIhDGfM7nyJRH6yFUD
-         qIxZl/oyMTujFIqBPHAGzreyw6OAz5/JUSr8IsaX8JYq4Z/OFx+J8EH8hwZO5+Sk+9ro
-         tz+jnH/qNINIve/VAOUM1VskEomW1UIr1lrLZO3ftrQ3HoPCfGJ9JXhSoPQ8mxeiII9R
-         zXZ/OU1iXL9RkCToOKyGdDuBadPgVKTsAKH72ce6N6HgNoXNouKpp12UHCSqT123w4mA
-         zM3MH8BbneJSE/QUkAgNIe+XD2WdjoeVLaHqejKGsa0/UYLHXNIhMUPWifDm/500tQJh
-         5Ohg==
-X-Gm-Message-State: APuU4Z+xIJIwUeADfUXikyzzIh6Oldn0Qt48svxx5NZU6iGSbGKSRGTC
-	10vamrSL8njXokKGpi7B5TiKiorM4/mDxbH+beUem0gg9EeJUwEJ1J7Sq/ugsLMBzLoHrwmG6pL
-	5bbP/LNvLY3J/lOLHHIRo9ekpCdc7KS01HI/voSseP9vhmyafFwRy5VGl2A==
-X-Gm-Gg: AZFdTZeAz5KCmat0FnC8AmhOdQk/jxweEfGDHPrpQSfqQ44/zFUCp3xTjwEipESLegW
-	Uin2KTek+TMlpZBkauUR0mx/PYAkDal1JGUQe8cQMAeOlWPEQk/0ixmqeXaGA4BnagvXxIuUa6k
-	3nGuJ10r3Mwh+PfwBElkLXvtLp35ldVnVGebSGLbELSJzis2kClykDuIIQ6JorkdqZhzjui/Naa
-	t2AKlJL4ej6zlOrAQhwXAwcf/8Zx1vloifRzXbGqkxJGbWAqsrzTe5EV9o/o3sVvz4lPEE0hcFV
-	jK1t3rwbESuhM75zZjZnNGoISdh39UmGwr1g4oLBYmQGodkzYL+TxAE/YVTGg71pOTwwQ2Peu9m
-	U0HcQ65AHlOkp+u80OksWHofQzk+dN+kQoxFXDlkbsUotMwWU7YJc241iRpcARXo9qSRNcC/4Gu
-	BC2OaEQdgyctcPEx/LLzB3jlCVSK1yTppma4vIh3miPYs=
-X-Received: by 2002:a05:6000:4209:b0:4d1:3fc4:c6cc with SMTP id ffacd0b85a97d-4d1ea3be936mr4030017f8f.15.1796383919639;
-        Fri, 04 Dec 2026 03:31:59 -0800 (PST)
-X-Received: by 2002:a05:6000:4209:b0:4d1:3fc4:c6cc with SMTP id ffacd0b85a97d-4d1ea3be936mr4029973f8f.15.1796383919243;
-        Fri, 04 Dec 2026 03:31:59 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm4745646f8f.58.2026.12.04.03.31.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:31:58 -0800 (PST)
-Message-ID: <b8d8c7ff-1847-4f8b-8219-5f7d34560f7e@redhat.com>
-Date: Fri, 4 Dec 2026 12:31:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5cwnlK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70ACA1F00897;
+	Fri,  4 Dec 2026 11:32:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796383964;
+	bh=7a3Z+Wrxuvnbx/0EHMek3+kmobawpjO5UbNr++8k2n4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=n5cwnlK7kq+vkjD7g6gZKTJT7RCnvM016NqgyyezdXpNnq5cou9NKOTj0Ty1/bdnd
+	 iDeMxdtkS16R5qt7M9bRslGv8K4gAJocC+4BEMiAQyYkFdZGilBsOk/zUAs22qU7vM
+	 BJhzuEAWx2XXJwXhnfK0G642AZcgVVQprkz5EEQ8iqc4YKEDh+bJZnFCMCP8/Voxk5
+	 QB9+ufZyuGBc+BvwKWlY5Nm2nGDD5TAkR0QVkZNEzTgP0t8YdP+588TLQfc6mHwKSt
+	 Bpb0en7aSk4H+GGs343vKGJz/jrmFJTFNxhqfoiABBVpvQ5OH3H8Xu6hmrZtRCj2E9
+	 6Jd7fCkkhNwIA==
+Subject: Re: [PATCH net-next 2/2] net: phy: realtek: add support for the
+ RTL8251B 5Gbps PHY
+From: netdev-bot+sashiko@kernel.org
+To: jmulesa@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, markus.stockhausen@gmx.de
+Date: Fri, 04 Dec 2026 11:32:42 +0000
+Message-ID: <179638396294.3146.4583844668584020212@kernel.org>
+In-Reply-To: <20261201203114.1274260-3-jmulesa@gmail.com>
+References: <20261201203114.1274260-3-jmulesa@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,53 +63,157 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] bonding: check slave xdp_features in bond_xdp_xmit
-To: Hangbin Liu <hangbin.liu@linux.dev>, Jay Vosburgh <jv@jvosburgh.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Jussi Maki <joamaki@gmail.com>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-References: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261127-bond_xdp_xmit-v1-1-c2a7b622b95d@kylinos.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 11/27/26 04:08, Hangbin Liu wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
-> 
-> bond_xdp_xmit() may select a slave that bond_enslave() made visible
-> before bond_xdp_set_features() republished the bond's xdp_features.
-> Frames enqueued in that window pass __xdp_enqueue()'s bond-level
-> checks, and the bulk-queue flush later calls bond_xdp_xmit() without
-> rechecking anything. The selected slave may be unable to transmit
-> XDP frames:
-> 
->    - NETDEV_XDP_ACT_NDO_XMIT appears only once the driver's XDP TX
->      queues are up.
->    - a linear-only slave receives multi-buffer frames enqueued while
->      the bond still advertised NETDEV_XDP_ACT_NDO_XMIT_SG.
->    - with no bond->xdp_prog, bond_enslave() skips the capability
->      check: a slave without XDP joins while the bond still
->      advertises NETDEV_XDP_ACT_NDO_XMIT (built from the other
->      slaves; __xdp_enqueue() never looks at dev->xdp_prog) and
->      bond_xdp_set_features() drops the flag only afterwards.
-> 
-> Apply the __xdp_enqueue() contract to the selected slave at xmit
-> time: require NETDEV_XDP_ACT_NDO_XMIT and, for fragmented frames,
-> NETDEV_XDP_ACT_NDO_XMIT_SG, failing with -ENXIO otherwise (the
-> caller frees the frames).
-> 
-> Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-> Cc: stable@vger.kernel.org # b9d460c92455 ("bpf: devmap: check XDP features in __xdp_enqueue routine")
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Given the 'broken from day-1' status, and the mostly theoretical
-nature of the issue, I think this is net-next material.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-/P
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch fixes the configure-autoneg path but not the
+  restart-autoneg path.
+- [Medium] The new RTL8251B entry in realtek_drvs[] neither programs nor
+  tracks the PHY's host-side SerDes mode.
+- [Low] The changelog says an AI assistant drafted the code and the
+  changelog, but it never says the new driver entry was tested on…
+
+--
+
+net: phy: realtek: add support for the RTL8251B 5Gbps PHY
+
+This adds a Clause 45 phy_driver entry for the mass production RTL8251B
+(PHY ID 0x001cc86a). It matches on the C45 device ID and reuses the
+RTL8224 helpers for features, autoneg configuration, link status, suspend
+and resume.
+
+> The code and this changelog were drafted with the help of an AI coding
+> assistant (Claude, claude-opus-5-5).
+
+[Severity: Low]
+This isn't a bug, but could the changelog say how the new entry was tested
+on the SR-S5G3008?
+
+The changelog describes the failure before the patch. It doesn't say
+whether the link then came up at 5G/2.5G/1G with the correct speed read
+from PHYSR.
+
+Documentation/process/generated-content.rst suggests saying how the
+submission was tested. For longer sessions it also suggests a summary of
+the prompts and of the kind of help the assistant gave.
+
+> diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+> index ece327d3cfc37..1a91b62a845a2 100644
+> --- a/drivers/net/phy/realtek/realtek_main.c
+> +++ b/drivers/net/phy/realtek/realtek_main.c
+
+[ ... ]
+
+> @@ -3409,6 +3416,14 @@ static struct phy_driver realtek_drvs[] = {
+>  		.resume		= rtlgen_resume,
+>  		.read_page	= rtl821x_read_page,
+>  		.write_page	= rtl821x_write_page,
+> +	}, {
+> +		.match_phy_device = rtl8251b_c45_match_phy_device,
+> +		.name		= "RTL8251B 5Gbps PHY",
+> +		.get_features	= rtl822x_c45_get_features,
+> +		.config_aneg	= rtl822x_c45_config_aneg,
+
+[Severity: Medium]
+This entry moves config_aneg and read_status to Clause 45. Does restarting
+autoneg still go over Clause 22 on this PHY?
+
+There is no driver hook for restarting autoneg, so phy_restart_aneg()
+chooses the access method itself:
+
+drivers/net/phy/phy.c:phy_restart_aneg() {
+	...
+	if (phydev->is_c45 && !(phydev->c45_ids.devices_in_package & BIT(0)))
+		ret = genphy_c45_restart_aneg(phydev);
+	else
+		ret = genphy_restart_aneg(phydev);
+	...
+}
+
+The commit message says devices-in-package bit 0 is set on the RTL8251B.
+That means this takes the genphy_restart_aneg() branch, which does a
+read-modify-write of MII_BMCR over Clause 22. The commit message says that
+kind of access fails on the RTL9303 MDIO buses.
+
+Two user-reachable paths end up here:
+
+ethtool -r:
+  phy_ethtool_nway_reset() or phylink_ethtool_nway_reset()
+    phy_restart_aneg()
+      genphy_restart_aneg()
+
+ethtool --set-eee:
+  phy_ethtool_set_eee()
+    genphy_c45_ethtool_set_eee()
+      genphy_c45_an_config_eee_aneg()   <- writes MMD 7 over C45
+      phy_restart_aneg()                <- fails over C22
+
+In the EEE case, the new advertisement is already in MMD 7 when
+phy_restart_aneg() fails. After that, phy_ethtool_set_eee() restores
+phydev->eee_cfg to old_cfg.
+
+Wouldn't the PHY then keep advertising the new EEE modes, without
+renegotiating, while phydev->eee_cfg holds the old configuration?
+
+Normal link bring-up through the state machine doesn't call
+phy_restart_aneg(), so this shouldn't put the PHY in the error state. The
+problem is that ethtool -r and EEE changes would fail on this board.
+
+> +		.read_status	= rtl822x_c45_read_status,
+
+[Severity: Medium]
+Does this entry need to program or track the host-side SerDes mode?
+
+These helpers come from the RTL8224, which has a fixed USXGMII-QXGMII host
+interface. This entry has no config_init, inband_caps/config_inband or
+get_rate_matching. Also, rtl822x_c45_read_status() only decodes PHYSR for
+the copper speed and never updates phydev->interface.
+
+The RTL8221B entries in the same driver handle a configurable SerDes in
+three places:
+
+  - rtl822xb_config_init() calls rtl822x_set_serdes_option_mode(), which
+    sets the SerDes option, possible_interfaces and rate_matching.
+  - rtl822xb_get_rate_matching() reports the rate matching mode.
+  - The read_status callback follows the SerDes mode:
+
+static int rtl822xb_c45_read_status(struct phy_device *phydev)
+{
+	...
+	ret = rtl822x_c45_read_status(phydev);
+	if (ret < 0)
+		return ret;
+
+	rtl822xb_update_interface(phydev);
+	...
+}
+
+Straps or the bootloader might set the RTL8251B SerDes to switch modes
+with link speed. In that case phydev->interface would stay at the DT
+phy-mode. The MAC/PCS would not be reconfigured when the link comes up at
+2.5G/1G/100M.
+
+The SerDes might instead be set up for pause-based rate adaptation. Then
+phylink would assume RATE_MATCH_NONE and configure the MAC for the copper
+speed.
+
+Is the SerDes mode on this PHY known to be fixed? Or does this entry rely
+on strap or firmware state being set up a certain way?
+
+> +		.suspend	= genphy_c45_pma_suspend,
+> +		.resume		= rtlgen_c45_resume,
+>  	}, {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201203114.1274260-1-jmulesa%40gmail.com
