@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389633;
-	b=YARqCdQu+Cn3dBUk5/oMHQrNgKWmFFVLsSrobZGli43lc6bfMTsJ1m+lFGXASSVCtBmQ
-	 Ib3/HSRFZ7Aaa5fJlLIozyrZzo4Cc+DUnSoMaiyOZhzyvEm4yfOF8L75eqw2X7I3plCZr
-	 eDpCdT485p0WTfYH4aFOgtnGInOXy3MIAZC0Qr8DUJhIoKDESR2+bvoBZpDU00vdr/ri2
-	 pdqakcrKJMtzE2K6HwzjvS9a3GRODdsh2ZDamMvujhu+zzcI6KtRtgQOuTZsqnElR7Qg7
-	 QWSF2v3aE/xp7Rba4VNwyy4LDhSKyDj9sZpPR0WD2ksXxE2U58r5gsMrV+IpcEb9Qvw==
+	t=1796389641;
+	b=k0iNgi22wOgNKhxgLnXp057s60YN0lh6OgM12F+Tp8CKLlQ7cafcHVR+VgWJB/BnqiAo
+	 Pel/AjRBI1JT8DurDdSiGtBcD+SCkwydZphBijvG8wqms3GuxzyQFVbwubgi+mNedg2Uv
+	 feaLUuPKRJzPFrnSCx44fpRU0x8DnEMWeT/4LmNM7vMb61zuOnTTtL7PNkJLJZVLlc7B8
+	 JYotk/kLijVGU6OfzKqIjd1daDsfaGOzj8f0+oLstbxYp7t2mFoBfpkyJlLWwFYUsCtLE
+	 akzij/6vcMQGs/DH1eyErBTprlaZEpZatiiVwWJqeD1DJwihypiI4tcUhvmWCyQnMJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=jdo/QhjdeilNOFl/6Mvb95vGKGBSeWSIudc1jfq/gBcIygM2Cfsq3MJd7qflIXgVW77H
-	 vuG5QHqh5kI2cmV4Hk9JeJA4PQEMAN0mcguHfE/plc80Ok6v8YUwAbHuG61VAOyaDWHql
-	 Afdxc/O1bMy0p7AcD4/TPs+vDmUbPmj1LbJGiWNOyaOGVAVMles9jufql41bpPGwi3Bp2
-	 U69z++WiJ5aEw6QrOtQkqhqvgfeendVOJxZvi+vLlJPYJtSmQWuJHVgWhm+dQ70kK3saw
-	 W6RTF6i8zc5YaEWCoY/tk4mztVdA1zm4QXvSmugcijMEJoCbiRweurCazsH/56L6Qag==
+	b=ehs9Wn/PIO06cHENh251FlebaCS4TJAMH/l+46pcRduDC5cDwVZDb9NzNGWN405yAQ2z
+	 7btBvNNXI5xR0T8nQhbqSyi62RNV//WSm0HAfZIGHqmQy+LBVcqVFhUvrBtyZqFxp6/uz
+	 HBtGaHLs42pCiTX3+RvhGKVeNbG2Jp/xubh+zYjYI0um6+1vCCBflZGmnovNsSgCPUxWr
+	 WbT/PmBAfQZPa2LmCByjHBvZKaGOFdov6sbM+3VG9C2RuaAW/3GEu230MrFkTr/HPsHkZ
+	 PdspXiYIeqFrymNlG6urJyiFfIGwY7HIBhroUcruWgHi3xRsl7FXWkkRD7Q3RtPvgSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlskHLaa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1D9606A32C;
-	Fri,  4 Dec 2026 13:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB34606A322;
+	Fri,  4 Dec 2026 13:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlskHLaa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792F31F00931;
-	Fri,  4 Dec 2026 13:07:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00A0A;
+	Fri,  4 Dec 2026 13:07:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389633;
+	s=k20260515; t=1796389640;
 	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dlskHLaahg9wkEbUxBotVVeuGPkkF3VkXBAL/Y0ZSVmPI0HOeyjWPBPYz+ITj+YDg
-	 Xvh6SoSHyVN7Xtcdulkxy6UZBQxr4nc4fOwJgeCMMySA/60X4j6bU1p6rAOjoiwzIU
-	 9Zxl+UUcIi4v/OACdgDw1XxWgcv+4fE9lRwAiH0KW8HXNykE0FCBZJqgthb/sADiys
-	 wIwGIaoL68eSt2TqJs1RPaFhngpRKs5o7/lYXQzVCrCvFyvpzcV2LDzK7SUAcHG3Bd
-	 guRLAEJmrGOFHWDBRW0h5FiSs6OYNfxKsfOKQd434BLWZBeI/16RAzTxFGtYasAxcK
-	 kA4tY+9lbhgbw==
+	b=WsgekAyKuHZ7hgqd4IoxYZRcilCnNm5papM6lLL3r9scGI+yZRzF/R/h9rysFW/i3
+	 TGQL9ttKINnG7CohEpVsufw5HN2SLsRqD3z3TKX2fQfxmiyGzrdY8ipe666Z2kx7AX
+	 pLM0RbEYfFEg07PXuIPuzK8sSLSNt59aavFvwr9imSTicrxHmtLeXNrzMOFH+ZBsWU
+	 Hu3KTTy/R2rwGMB84UY/K//WSken+IHn2ErDCUXcM+H6hK7GTYbJogNLkYkELZyNNr
+	 IZylyf/SNLcJhKYP8/d57a7vI8xK9+i/bw32iTl7Eyp4ouDhY6cPOciQI0sSMpty20
+	 +ehtW1lQWCMUA==
 From: netdev-bot+sinfo@kernel.org
 To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+Cc: shshaikh@marvell.com, manishc@marvell.com, gr-linux-nic-dev@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, himanshu.madhani@qlogic.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on
- allocation failure
-Date: Fri, 04 Dec 2026 13:07:12 +0000
-Message-ID: <179638963199.3305.6766887913817686900@kernel.org>
-In-Reply-To: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
+Subject: 
+ Re: [PATCH net] qlcnic: Fix potential interrupt table leak on setup failure
+Date: Fri, 04 Dec 2026 13:07:19 +0000
+Message-ID: <179638963962.3305.15427604240882223802@kernel.org>
+In-Reply-To: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
