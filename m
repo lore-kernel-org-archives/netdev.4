@@ -1,108 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381247;
-	b=NAs+BT7x7970pzcwSF7rtCQ+FehpkbJDa3f3cG3ByCwqDDMKIl9dd0W/QzSdeLLIJLxu
-	 gE1fpNS6Ei0/WJqacD1Rx29r4lQsdMXeG9jcrtsfLNkUQeN5SUv+O8trOn4JKXxj5hbHQ
-	 GiXu+M8qJLciV6eQoxCnJyrj7k+F+z23ZZE4It/WYPLLov986J9B54B//0lT53PTbek5L
-	 RNTJqCn9KF0azY+ytSCnvZIhTGeQJY1IOwGexw8JJFrOdKQn+duvXr7EJSi48FFYihjgB
-	 WmGi4UoECQ/JAQnDpTKpgtgEdW2qjR+Hgpp0Kt4yL1EZ1Ef+P5xstG3K/U+d97wCnOA==
+	t=1796381261;
+	b=gBCPVDRa8mfsyv5z2vK3KY0Zbuwcx0RnQoqVJ/ZY1A4L/2Az0UFDH1z9Gzc4mWIJ/npw
+	 Vhpxw2mMm3NGOO2wBk5GxrqbzU7YzOELByioLXMMTqKBL0u1ewoRD43AGUbboYMxtuusd
+	 DzuMr8uhVHXCV018O5Tpt2ge6EkOZ9Ef+7CAWiQefrXp9QJdu5VYNWcx1bYC1jHVCAzpS
+	 B9e9nBavKuxdTQsxW2equ6iRyu65n8zKdA/e5cVj7ZoSv/HwJ73acaJI0QW0fOSYOmRYm
+	 n/yum9MK5EDCou8P/z1HtxBd2osVhrHExouFSnCze/j9EN+Als9vK0Fvp8gDzaHf0hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381247;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
-	b=SwLCaLVjVxWiCkbEVclQmjQH8sWGa4BbLjLHUu3pFArPCrKX8q3q+AA9DG4RQMdrI+E3
-	 DfnI5cz0Ldr6JMQPTZkUd8rH2/zxuWFXXxsTDVB8w4E6oW1hLta2KbTHKMHdYxnUy/GT1
-	 OnLgInJ+X6Z+3RPirJLTP10UV/Jrmr4TcrROd5p743sMgKLXJqyjlwPIQVvN5iX1HU8Xi
-	 Kz1qXouQu5DExd1hfbazrW2eRHu07qlxIVUNuye4coFc71HE29ti28/PSPcMq6TkYNNCo
-	 kN0c/r7SW/ylLW/6+3pfNS7/L8Xp6Ull5MIiPaz+ylKVnJ3benqcsrSiY1uYBVE7SUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381261;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
+	b=HwkMFKaQONedBQm3HHrT3ARDa3eTtMFsWdB6p1+i44dnFOQHLik7uJ8ux7hdEEAJJvD5
+	 s3oKgjBkJEdBfWQoKC5bFtvE+1ho+/WdPK2VM/mNR0SQ4ZLgMyjz2VAXEcyTz+ceTi7O7
+	 PFknnEeuZM+DQ92xVif4MUSk1Wqg1dHSDxEq4ghTpnTZGbLZK7lxdzyDA/ObItwI0SdkM
+	 Zptq6fozg7m0+u8qoZHeXPlxXo9s1NHE13hA/KvGX0bMn2IyrllP9k0N7n8pHPB0apGBE
+	 cytXMzEuid6foqGo07Z8zowWVgckizmxOsc17r89d2bG6KUCfkhcKe3jVkGpGs5m3sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=blc65BrB;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hGhXBGmd;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF9F606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 10:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF9F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D488606A337;
+	Fri,  4 Dec 2026 10:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=blc65BrB;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hGhXBGmd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796381246;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
-	b=blc65BrB87AuO+amRTH/HaM1mBrykbm+qw5/RDzWMlEDAAAL9uSqiLRGgP+umYb3wCsbSQ
-	qE1rHn5dwxNZZ1XUIEfpfzkbaV6+GloWaNxGBhwcEiULizDS5FkucQuoCX6POjj5M30yvz
-	JspjZ7cPc5zjbgHrZKOZveRbQDrhLbw=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-139-BRkVRO1IN9SVHc5DN0cP0w-1; Fri, 4 Dec 2026 10:47:24 +0000
-X-MC-Unique: BRkVRO1IN9SVHc5DN0cP0w-1
-X-Mimecast-MFC-AGG-ID: BRkVRO1IN9SVHc5DN0cP0w_1796381243
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso462117f8f.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 02:47:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796381243; x=1796986043; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
-        b=hGhXBGmdcCFpikCtDaxrCITkyDDhpRJ7JWLSzAZThWRO4sAST1ximRwcIqHJM2xmM5
-         YmECt8YIYcjufqmqNHHCBRu4m1571WSwNVEIs4b8cuyutB5aItoV/hK8oWmGfQPk6McO
-         8oGajDLtJOymKumG25QoJx3x8T35VEn6jXsLUahztcn0mfnINdPOUfyY2OHtqve2tGcI
-         p0hKaWJiOUISdjKkLzdY+wLUdwyJ1QlGelKWMh6fZjHn9NJjiMs5rb9BPUvwhe8cW0lx
-         3f6NHNalhZmmqJ89qzpLqSzuWGL3BHSEepeMF4LMk5FP6irsNKAKiOfoDzohGGlvAQA4
-         VjXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381243; x=1796986043;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
-        b=kkUkhFvOUh7VtKWYXfqGSLelOOf3z/Yzb8bo2ouS2wIeB9qLL01mVGlKovxu2fF73I
-         EBPIlSv2s3zVru3DcfbCcVE24kk7VJackmeO7kEOUTA35zrTiFDPOAdEtKWJcPSQYqqo
-         CYNs8096tKV/fmr6kniqoLSrNpqUpVsPhzlTce0DSHXa5f28OJD6NWCyr9nwailiFqcK
-         bWw8zMUxvVI3DlHq4Myb6Siz6j6MVuRditGpPfuvA8HMWY8kfB3pxuQRP9nyEG0URKRL
-         ICR95KpL81B7gQgBd+bmluC+uWXa1a+DZ7M1Fievyolae8sqs2mGEsftv64hPzjnAKma
-         Vj3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGQuChVmDJzSxXlDjkEXEt2bTEQ+Sw0et5/b6TpBJlkZkCs3Z+CYBflkS5FaH5GuHE8sb5P3Ws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2pAaD4Gu0E3KhBVB3Y4DDrU8mNFOhqB/yR/qPQOaG2/9uKUAF
-	nEpf/evuBrHA9qkKFTjRqOOQeTEaFLboZ6J5POZUy+ziM0N44BgeBmBJ7y4DjacOXx2+7Yriho7
-	eUyl3iOYAw45232gkL+Euk4ULxO/n8nG3NfICyDfKc48YpVrwDkpyvFrSNw==
-X-Gm-Gg: AZFdTZczKpdwM3V/nrKHx8w0pBLJyJlaawYH9xgIYTN9MOoKCZXXfwlWnzGeu5EJqJn
-	YuJLsAL0vEhqitggXWgaSRldXqLDOxX3wb13Fdw4EMRncFO2UF6CqBuMJefiTll/sdHHnzqFICx
-	Q7QCI5/UBZLRGA3sjvRG727kcy5hD/xs6GLtVd5D65NAWulrS5S7W+mbCAv5fzzblXh+TKwtX0R
-	srEPAnkl3PbAaYnfdwG4OOvdT61wNtlaUIiv4z/gyrx4PvZXXdnCHFkdcD1Vx+AMm+OzaokJ15X
-	uSGXY5hGaZlR4rbt0yV5JhTiBxVSRRTu542NkNYShN/Yn/jitambThwK6TV8sIRIbVjHuZBTG1/
-	0FIqaYRr4oOS7GvgWXGh1Eu1JREy23TVKJbS+KJGHtY2sItfUods2AOZ+oqOVsmhm0zDLc0X766
-	Tzmn3IYcw2mjeY3ZbKIhM9E+ri9Clf3ta3qiA8PNadTWg=
-X-Received: by 2002:a5d:5f08:0:b0:48c:4658:602b with SMTP id ffacd0b85a97d-4d1e8db79edmr2935846f8f.10.1796381243396;
-        Fri, 04 Dec 2026 02:47:23 -0800 (PST)
-X-Received: by 2002:a5d:5f08:0:b0:48c:4658:602b with SMTP id ffacd0b85a97d-4d1e8db79edmr2935788f8f.10.1796381242863;
-        Fri, 04 Dec 2026 02:47:22 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm4395527f8f.40.2026.12.04.02.47.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:47:22 -0800 (PST)
-Message-ID: <bfedd4dc-1d1e-427b-857f-74ebf950c0d7@redhat.com>
-Date: Fri, 4 Dec 2026 11:47:21 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4C71F000CE;
+	Fri,  4 Dec 2026 10:47:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796381261;
+	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V9ocCHYptXEyuFNNwaskRJ+9yAGZGmxbS1hu6qcc0VzDv4uKSVlGl8YxXDHDRYCOG
+	 NmVHgK4aJTiKDYaehC2JsvcFLZqC5Z3OUsrXTfS2KySeptZHDH8Qo3C3zYYSVnrcbX
+	 katikzx0RYEG2YFPmnCig7fqbSHXe076J8fKnXc04lgT7rKYy3oecegkibq6b8BJ/7
+	 Ign93ora+T2qgL4XrxVjGTgZpS9Ft9yT6pjGv5iFnbRmvXU0eReyUeKFVB68sTVxnU
+	 Ydj8Tv8wBtUJkOMZ96FdXQy4vQpat1Wgaj1Mmaw1co9Z5j0AQIuVgO1tsJaSk8TmY4
+	 E8Gcv9nxDWmxw==
+Message-ID: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
+Date: Fri, 4 Dec 2026 11:47:35 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,47 +52,187 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 2/2] net: net_test: add tests for
- netif_tx_stop_queue() trans_start
-To: Curtis McBurney <cmcburney@telcobridges.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- horms@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- toke@redhat.com, daniel@iogearbox.net, almasrymina@google.com,
- linux-kernel@vger.kernel.org
-References: <20261119141633.3118789-1-cmcburney@telcobridges.com>
- <20261119141633.3118789-3-cmcburney@telcobridges.com>
+Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
+To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
+Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
+ "K . Y . Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>
+References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
 Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261119141633.3118789-3-cmcburney@telcobridges.com>
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/19/26 15:16, Curtis McBurney wrote:
-> Add KUnit tests for the txq->trans_start handling of
-> netif_tx_stop_queue(), which dev_watchdog() uses to detect a stuck
-> queue:
-> 
->    - a stop on a running queue writes trans_start
->    - a stop on a queue already stopped by the driver keeps trans_start
->    - a stop after netif_tx_start_queue() writes trans_start again
->    - a stop on a queue stopped only by BQL (__QUEUE_STATE_STACK_XOFF)
->      writes trans_start
-> 
-> txq_stop_keeps_stamp_stopped_queue fails without the previous patch.
-> 
-> The tests run on a single thread and do not cover a wake that races
-> with a stop. The previous patch removes that race by construction: a
-> stop that finds the bit set writes neither trans_start nor the bit.
-> 
-> Tested on UML with CONFIG_KUNIT, CONFIG_NET and CONFIG_NET_TEST:
-> 
->    tools/testing/kunit/kunit.py run --kunitconfig=<cfg> 'net_core.txq_*'
-> 
-> Claude Code (Anthropic) wrote these tests and this changelog.
-> 
-> Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
-No additional test-case for net at this point of the cycle. I'm applying
-patch 1/2 to the net tree. This one need to be re-submitted after
-next week net PR, but I'm not sure it's worthy the additional CI usage.
 
-/P
+
+On 12/3/26 12:30, Shradha Gupta wrote:
+> XDP programs attached to a MANA netdevice currently cannot access the
+> receive RSS hash or its protocol type. They must either recompute the
+> hash or operate without metadata that the hardware has already
+> provided.
+> 
+> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+> programs can use the same receive-hash information as the skb path.
+> Keep the hash value packet-local for coalesced receive completions, and
+> decode the NDIS hash-type bitmask with protocol-specific L4 types
+> taking precedence over L3-only types. Return -ENODATA when no
+> recognized hash type is present.
+> 
+> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> ---
+>   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
+>   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
+>   include/net/mana/mana.h                       |  7 +++
+>   3 files changed, 63 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> index 494267b30..5aec18b19 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> @@ -10,6 +10,54 @@
+>   
+>   #include <net/mana/mana.h>
+>   
+> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> +{
+> +	if (hash_type & NDIS_HASH_TCP_IPV4)
+> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
+> +	if (hash_type & NDIS_HASH_UDP_IPV4)
+> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
+> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
+> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
+> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
+> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
+> +	if (hash_type & NDIS_HASH_TCP_IPV6)
+> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
+> +	if (hash_type & NDIS_HASH_UDP_IPV6)
+> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
+> +	if (hash_type & NDIS_HASH_IPV4)
+> +		return XDP_RSS_TYPE_L3_IPV4;
+> +	if (hash_type & NDIS_HASH_IPV6)
+> +		return XDP_RSS_TYPE_L3_IPV6;
+> +	if (hash_type & NDIS_HASH_IPV6_EX)
+> +		return XDP_RSS_TYPE_L3_IPV6_EX;
+
+Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
+
+Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over 
+NDIS_HASH_TCP_IPV6.
+
+Other drivers have a lookup table to avoid this kind of if-statements,
+but I assume you have some good reason for not doing a lookup table(?)
+
+--Jesper
+
+> +
+> +	return XDP_RSS_TYPE_NONE;
+> +}
+> +
+> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+> +			    enum xdp_rss_hash_type *rss_type)
+> +{
+> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+> +	enum xdp_rss_hash_type hash_type;
+> +
+> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
+> +	    !mxdp->cqe->rx_hashtype)
+> +		return -ENODATA;
+> +
+> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
+> +	if (hash_type == XDP_RSS_TYPE_NONE)
+> +		return -ENODATA;
+> +
+> +	*hash = mxdp->pkt_hash;
+> +	*rss_type = hash_type;
+> +
+> +	return 0;
+> +}
+> +
+> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
+> +	.xmo_rx_hash		= mana_xdp_rx_hash,
+> +};
+> +
+>   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+>   {
+>   	u16 txq_idx = skb_get_queue_mapping(skb);
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3..6bfc3cff1 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	struct net_device *ndev = rxq->ndev;
+>   	u16 rxq_idx = rxq->rxq_idx;
+>   	struct napi_struct *napi;
+> -	struct xdp_buff xdp = {};
+> +	struct mana_xdp_buff mxdp = {
+> +		.cqe = cqe,
+> +		.pkt_hash = pkt_hash,
+> +	};
+> +	struct xdp_buff *xdp = &mxdp.xdp;
+>   	struct sk_buff *skb;
+>   	u32 act;
+>   
+> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   		return;
+>   	}
+>   
+> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
+> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+>   
+>   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+>   		return;
+> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	if (act != XDP_PASS && act != XDP_TX)
+>   		goto drop_xdp;
+>   
+> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
+> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+>   
+>   	if (!skb)
+>   		goto drop;
+> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+>   
+>   	ndev->netdev_ops = &mana_devops;
+>   	ndev->ethtool_ops = &mana_ethtool_ops;
+> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+>   	ndev->mtu = ETH_DATA_LEN;
+>   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+>   	ndev->min_mtu = ETH_MIN_MTU;
+> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+> index 84afc4199..1085266e3 100644
+> --- a/include/net/mana/mana.h
+> +++ b/include/net/mana/mana.h
+> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+>   	u32 rx_wqe_offset;
+>   }; /* HW DATA */
+>   
+> +struct mana_xdp_buff {
+> +	struct xdp_buff xdp;
+> +	const struct mana_rxcomp_oob *cqe;
+> +	u32 pkt_hash;
+> +};
+> +
+>   struct mana_tx_comp_oob {
+>   	struct mana_cqe_header cqe_hdr;
+>   
+> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+>   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+>   
+>   extern const struct ethtool_ops mana_ethtool_ops;
+> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+>   extern struct dentry *mana_debugfs_root;
+>   
+>   /* A CQ can be created not associated with any EQ */
+> 
+> base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
+
