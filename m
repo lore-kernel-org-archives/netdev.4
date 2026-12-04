@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412253;
-	b=niQqOsuRdCR7uX/nTFPQno8O4lTOV2fVdcO7cG6e0rleq6pJnyLLzOCIaMsb07CFx0sK
-	 RnJ6GmcFq2x6fIRG2+H5E5SVQRgUbLhzpHoe8hNtKgAlj3hr4ME7VGH585y/pocUq8FVi
-	 3wynczWtO7Ix+/j5fyWfAQb1D7qSWgyUphoFVAU+oLmlnSNT84mU1RI9l5XFAVVE2tZeG
-	 nd0x9SSkk6THtKCzRIBWmqaFtycMz5uHlc/QgVQiuVEIvhNWQ0z1k8m/lIRUFzj9+dl4G
-	 bJ5Y728Ciecw9GPdtT+QRRS6zWHnRdW+2FMGVb7YYfW1l5XVlAicfgectdvJ+O8udMQ==
+	t=1796412459;
+	b=Da4jkJ7PQjr+sn+S+chQnLBr14CkAfucrszZb/dr00sLvZK3nYaB+wuzalceqnMNAahb
+	 zCWzfh18VZKvZrS+9WC8O+DG0kdH7QCMIDUxWQ00DsH/AQ33FlaxDKEU/bEs+Vm0Y/Aoy
+	 ZJ0qr4PmyuZfIqfr3F02wvvX34ZDzPPKRyNANm6LDHtnZnQasoJK4bczkqlSyiE63GpU3
+	 941N3qUZNFdtqOO9VjkX9WnYFbSmeSYn0Y2TpqWnjSEwo8lQMUVlQDhqwn5f8Z6B4SWMA
+	 SHZ0rqwOzFc5YVCUh6+2AflbMyIBRyVpwh3PMhxOFi4HuJu1C2GY9Yv6NdwyBqx6wGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412253;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dnnG63rl7losuSKuOYHWLhyguYal0e2KrgFhcQoUfvc=;
-	b=bR4DmLN7rFqcSO4UMFufCWAYXsAFvn3Jpd7+1WJUVvyDPhTQvIvLhLvIGFHVdb+vjL3J
-	 l1X37IOnl2mG25jv3e/TocSYeWAVxrv2gHMuc6xnh9mdNbeCapPiBKjiBI9lgJuBi5c+/
-	 V/wCtrcLrijDLpAZ6nn40tyJA8M3UdxEew3tgdVNmsmUEwcY/WNHaUDCXTpQjwVuubwDx
-	 AaA3xASCTiqmKmI9+GlfVMVNfMs4/Ndu44MqqqfkALthxS0G+A+0L0tNFZDfzPnj/uG+i
-	 dyN0YstDxZXzsDV2sYr+cpc1zqxCiG60lJqatBZjKyvmuLA7fWt3pleXwOTSyRsM6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412459;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=G5Dr77alHupzr5LGit7sNmbcBnMJlw3SdHcMNEsktBs=;
+	b=vF8+ieiLSRvKgVfZXo/HrT5+JK4wDXr+5CjZs3nWeukAGG75JQT8enM96ZU/9FWNFPfH
+	 10m0L5KkOGB7cBwR+iup15A1m9k0V2uLExXEDnLDWPpDnfulp9GTx7OQt6ZPCn8HKfYsv
+	 EZKCiAnxSSf/QO7ZtWO20boL1BI6ItQUB/SFGazeWn11XIcorMlg4aXZF7odRi4BHr2jS
+	 xyekAhL2mTXZyFaW0MYUMHdCfGv1X+UWZG9VP1/XVycaVzkTOzNWgd5kYTj8DvLUDaF7G
+	 uLaU7Y+uslpwZ61RWT5vqQAA5Fq9MaH7ft8yCBBi5ENXnPDA1GmCSzIXMHoL3Nirp6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=od0Ii05z;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekRyBidC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF6A606A32D;
-	Fri,  4 Dec 2026 19:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF6A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB92606A322;
+	Fri,  4 Dec 2026 19:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=od0Ii05z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=dnnG63rl7losuSKuOYHWLhyguYal0e2KrgFhcQoUfvc=; b=od0Ii05zLcETH1B/LTy4tzZ+FT
-	DBpOe5Zl75nWfmNWi7Nr95rW7RM5oeuhT6G6TEl8vlb6Gr7HlZEeROS8nmtjn9G9T/9sVHgm09gBo
-	/3o7KrznC7EjJoHevyvvlr5C0pROPKaIez9boW0h/2jOPrMVa6xZH0Sq/Qpvx8t4U06g=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZYsu-003IOi-Ay; Fri, 04 Dec 2026 20:23:56 +0100
-Date: Fri, 4 Dec 2026 20:23:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Javen <javen_xu@realsil.com.cn>
-Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Message-ID: <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
- <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
- <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
- <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekRyBidC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1801F00936;
+	Fri,  4 Dec 2026 19:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796412459;
+	bh=G5Dr77alHupzr5LGit7sNmbcBnMJlw3SdHcMNEsktBs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ekRyBidC1GCyktlrWMaK+Dkb0geSNopxbmGMRxd9Euq4w6aPSZXEHXo4rRJIyy7we
+	 GvFmwdlbu8DVkKVCEXmcdDqVExI20eky6UKJfdS30oe7kSg2Jqv2dxtf0OHUH4dS6Z
+	 QtcaUnxLSksO90VGVnAMB2LVqFhExHcsZW+P/vEXENbpIFbXBjlRlqQfCZiBjGGC4L
+	 O1bgVoUDMdpCH8H+ZFUbS+irMKZ1JMb2m+Q1XRXCSeXHaivsRi6oD3bvO7xhLyU74B
+	 emlc91hWKi3MCeVW3LqtvRd9Zsffc1X1ugJEhiHBFliy0Gd2G5GDzSEt9BUSSrK7Nk
+	 lJXvItWUHGxTQ==
+Date: Fri, 4 Dec 2026 19:27:34 +0000
+From: Simon Horman <horms@kernel.org>
+To: Henry Martin <bsdhenrymartin@gmail.com>
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH nfc v3] nfc: llcp: reject bind and connect while the
+ socket is still linked
+Message-ID: <20261204192734.GC192805@horms.kernel.org>
+References: <20261125080706.648722-1-bsdhenrymartin@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,19 +60,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+In-Reply-To: <20261125080706.648722-1-bsdhenrymartin@gmail.com>
 
-> But for single chip, the firmware contains mixed configurations for
-> both MAC and PHY. It has strict timing requirements. During
-> execution, it uses PHY_MDIO_CHG to dynamically switch the access
-> target. The sequence is interleaved and cannot be split to into two
-> separated phases.
+On Wed, Nov 25, 2026 at 04:07:06PM +0800, Henry Martin wrote:
+> llcp_sock_connect() only rejects LLCP_CONNECTED and LLCP_CONNECTING, so a
+> socket that is still linked in local->sockets can be linked a second time
+> into local->connecting_sockets.  That covers bound and listening sockets,
+> and sockets that a peer moved to LLCP_CLOSED with DISC or DM.
+> 
+> Both lists use sk->sk_node.  When the peer answers with CC,
+> nfc_llcp_recv_cc() removes the node from the connecting list and links it
+> back into local->sockets, where the stale bind-time entry makes the node
+> point to itself.  Every later sk_for_each() over local->sockets then spins
+> forever with the read lock held, which pins the CPU and stalls RCU, and
+> the socket is never freed.
+> 
+> The same stale-link case reaches llcp_sock_bind(): nfc_llcp_recv_disc()
+> and the non-connecting branch of nfc_llcp_recv_dm() move a socket to
+> LLCP_CLOSED without unlinking it, and bind() only checked sk_state, so
+> it would link sk_node into local->sockets a second time.
+> 
+> Reject connect() and bind() while sk_node is still linked.  A socket
+> has to be closed before it can be connected or bound again.
+> 
+> Reproduced on v7.4-rc3 as uid 1000: a soft lockup / RCU stall in
+> nfc_llcp_sock_from_sn() while walking local->sockets.
+> 
+> This issue was discovered by Tencent CodeBuddy Security.
+> 
+> Link: https://lore.kernel.org/all/20261009092338.3146149-1-bsdhenrymartin@gmail.com/
+> Fixes: a69f32af86e3 ("NFC: Socket linked list")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+> ---
+> v2 -> v3: apply the same sk_hashed() guard to llcp_sock_bind(): a socket
+>           that a peer moved to LLCP_CLOSED with DISC or DM stays linked
+>           in local->sockets, and bind() only checked sk_state, so it
+>           could link sk_node a second time (reported by sashiko's
+>           review of v2).
+> v1 -> v2: reject any socket that is still hashed (sk_hashed) instead of only
+>           LLCP_BOUND, covering bind()+listen()+connect() and sockets left
+>           linked after DISC/DM.
 
-I can understand the sequence is interleaved in the firmware file. But
-what it not clear to me is why you cannot do the split at runtime? The
-PHY ignores all requests to the MAC. The MAC ignores all requests to
-the PHY.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-What goes wrong when you do split it?
-
-     Andrew
