@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796423897;
-	b=IbP6nCbiFPX/CCA0dn0LVoSU+ojOAXlxOh+9q0/OCJvU2HIhhVQ6WuHtOkBZnRxoG4lH
-	 W04Do+77d+0dGi59TUrfowBK6wzV1R8C0htb8N7WuFRdqmFLq6Gq0Uzj8jQ/dDwnXVbF2
-	 CSSEpCC9RrwRG8IYCtReyBNQXnB0KM1hpS/CUxDVUH3XLbRqlhyuQrraa55QtdaOCSA+5
-	 V6JpApZ/x5AYU9QM7E1ptmK4XfBDIqpVxEWrMkH6pgH5ctiq+s5tc48/MUMV6I5kfmHkB
-	 3mIYgYgRjD6eFwz5WjdJr4M2+Zy2Ia2XEk7NU11tlCCTVJZvUkfL/FS6TK13eG6q9cA==
+	b=r6trb8UbHVTRVv1sRQwap+GwquXQUOq8CyiW3a18T12isCEU2EQqWkL4AdKtUUUbX1zW
+	 vUH8T9gma4Wfj0rJ602WOjSJnWjeBYvQVVcao2eobxJjP/Smt0P2CU0D8j4tplcuY6Uca
+	 wvWqE4vBRAEBww5+oqS7o3WSusR2ihjHaFsWC79VKG/we2fJ0ON4bse2RM8sLVdgzIllU
+	 JHQ4CethUMYQldDtJLxuZxIJDFKYtB+Q6Nql2pAArJeoG2RbLoQOHMb2C6pU5L5w2ZpEx
+	 9qRK1bI/u7dDQBzhsOqXQ8DnsX6ZdFqz+aCOuYc2wecA+z5QF4nyIqpqjmRQDDqaW9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796423897;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RJ34zy7JHgSHl/Q4q558RB068dEE3+dCB8GMX5fsf/s=;
-	b=p789HJirdkfqzzGr0YSPnCjuxexvVjZ5kR5kiqrJBJsDiBcyzUzHUqT3P8VaFtCA5lo4
-	 h5s5eQpTayc4MXSMlW4E/02Azx6H2ONFrZf0VNLebSfp/b8RYOxwElPXAeL+0gxT1X3qP
-	 ngT+mnBXxcSVYPe+Nx5f7Ow+P2V3cl+SltZaHnUC013j0C6DZxxDv/cRSl8KodOwnCUH+
-	 sXQRBjeOLfam38jIzrML8sH71Q18R7ULXtLSdMPlc5UcSC0ONShVAHRa9OAmHYRN0frle
-	 webyHwTgkfADrL7O1WOVTuMxgHq2VA7Y4UafsvbM29Ny6/qxouXDZOMoesSOIchT+ZQ==
+	bh=++vNCMc8X4mdRb43AU4bAazpakioYh2L0w7skykpuOo=;
+	b=ftDu7edklyJxJIU46ScjnkSabALxvDC2x59v2AyIJE0iyIxuYvoxB1j5VVAucP5qlJe+
+	 ZxgOEtEANBRbfXccGaJBCCleN4C5weDTyQDubcwgieTcgKQWlyVn/msNsL/pIZiKPrbmX
+	 VnZq9a44hhrVcc7jy8IDYD7Aqmk6tACzqY4p6Gkq1vxdN+g5jeDVmyIb51vDvSgCgFYfD
+	 txQrzqs5OA4J4YY7J9azt2KPXO5tEg+sY9eF8qnIqeWYva2J3eQUaQBM56gOvAwH21KPD
+	 2Ed8sAl6tF+/LpI0yj5/dbCOKktJ7USoUhVuf/o7jsI2bhjmk2KeQKv1PFE3p86H/aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zbn5rRFi;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eh7jBExv;
 	arc=none smtp.remote-ip=198.175.65.11
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328EC606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3A8606A680
 	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 22:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 328EC606A33A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3A8606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zbn5rRFi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eh7jBExv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796423897; x=1827959897;
+  t=1796423898; x=1827959898;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=RJ34zy7JHgSHl/Q4q558RB068dEE3+dCB8GMX5fsf/s=;
-  b=Zbn5rRFiQ9LfkVuGgaTY2FaEFerImOqpklIAe7xeeYRektcfwT82iSHr
-   19T816W9DF8XNFVquItanha5EEz8ewGPd+mwsYx9EIFHapoDJ5DwNtKVH
-   eI0LuAFcTkto3M8ITrW95gmJq0IeDWh4YiESvABtiJVYteD06K2F4RDjk
-   zR946eeGfiJWWWEvez/J3ix9b86HEZKtm0BJj/e+2s5+ivjes1WxcbZcq
-   218BrG7Jca+dK7FoNvgSiHBtwsHcJCeTeC3FuUVIoYXRGjttNXPC3OAAF
-   qFYz0fzR7FYXNsXqJ1lvNmI1HoRQ+LSgNM7smotHhbsbLopJMAC3j9ova
-   w==;
-X-CSE-ConnectionGUID: ednYg/q8R4+hoi2v92Y9nw==
-X-CSE-MsgGUID: DZllXok5Suy+oc9myZCYow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5316114"
+  bh=++vNCMc8X4mdRb43AU4bAazpakioYh2L0w7skykpuOo=;
+  b=eh7jBExvJYZYx73i7VR0F5447d/60Vcan6F1tpIgzbTiEGTobbS+63NB
+   VLdZje4TZXQLKS4MBR3GtxDLtMM/brtPTMSuJxyr3H3mqo98Gyw38Hkva
+   yr1QlUnkbtkQezSeOrIa/IutYxV6ZSkxmN8VBD4w/fOEl4H9y4kAqvxsV
+   UGJGqh07qyWrLbAndfpOx3uiNviHgcx6c6/ac/3sw4V5i4ZSnNm82+JZ9
+   FIJJpXNtvtTcmynqtkqJHK1XvunFzEsWv7PDrjKEqBY9lNHJ4f6/9Jv8+
+   xmKddrbJkusbfR98m428mim2Cawzo+AnyrF9w6Xawl+bvyLS8HgNrFMD7
+   A==;
+X-CSE-ConnectionGUID: i14SOX8STHaSy42ND6ZLWg==
+X-CSE-MsgGUID: KNu1ByELT5yV3Z4CgxlQlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5316121"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5316114"
+   d="scan'208";a="5316121"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
   by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 14:38:15 -0800
-X-CSE-ConnectionGUID: 7TsLRoLqRjarPG3CRMPNew==
-X-CSE-MsgGUID: quXEwxxoSe2B9O9oZgN5Ug==
+X-CSE-ConnectionGUID: +2Z9XJPqRjiRr0up/QGXpg==
+X-CSE-MsgGUID: Nss7X4dySk23hkhFPsNRrg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="13966842"
+   d="scan'208";a="13966845"
 Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
   by orviesa008.jf.intel.com with ESMTP; 04 Dec 2026 14:38:14 -0800
 From: Tony Nguyen <anthony.l.nguyen@intel.com>
@@ -69,15 +69,15 @@ To: davem@davemloft.net,
 	andrew+netdev@lunn.ch,
 	willemb@google.com,
 	netdev@vger.kernel.org
-Cc: Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+Cc: Aadityarangan Shridhar Iyengar <adiyenga@cisco.com>,
 	anthony.l.nguyen@intel.com,
+	jedrzej.jagielski@intel.com,
 	jacob.e.keller@intel.com,
 	aleksandr.loktionov@intel.com,
-	adiyenga@cisco.com,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net-next 4/5] ixgbe: LinkSec deprecated macros cleanup
-Date: Fri,  4 Dec 2026 14:38:04 -0800
-Message-ID: <20261204223807.3920143-5-anthony.l.nguyen@intel.com>
+	Rafal Romanowski <rafal.romanowski@intel.com>
+Subject: [PATCH net-next 5/5] ixgbevf: Warn when mailbox API negotiation fails
+Date: Fri,  4 Dec 2026 14:38:05 -0800
+Message-ID: <20261204223807.3920143-6-anthony.l.nguyen@intel.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <20261204223807.3920143-1-anthony.l.nguyen@intel.com>
 References: <20261204223807.3920143-1-anthony.l.nguyen@intel.com>
@@ -92,90 +92,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+From: Aadityarangan Shridhar Iyengar <adiyenga@cisco.com>
 
-There are some unused LinkSec macros. Get rid of them.
+ixgbevf_negotiate_api() tries supported mailbox API versions from newest
+to oldest. If all attempts fail, it continues without reporting the
+failure, leaving the API version at its reset default. This makes mailbox
+communication failures difficult to diagnose.
 
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
+Warn when the version list is exhausted and include the error from the
+final attempt. Do not warn about individual failed attempts, since a PF
+rejecting a newer version before accepting an older one is expected.
+
+This is a diagnostic improvement only; negotiation, fallback and recovery
+behavior remain unchanged.
+
+This is a diagnostic improvement only.
+
+Signed-off-by: Aadityarangan Shridhar Iyengar <adiyenga@cisco.com>
+Tested-by: Rafal Romanowski <rafal.romanowski@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 ---
- drivers/net/ethernet/intel/ixgbe/ixgbe_type.h | 61 -------------------
- 1 file changed, 61 deletions(-)
+ drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_type.h b/drivers/net/ethernet/intel/ixgbe/ixgbe_type.h
-index a461b6542f96..4875f7209891 100644
---- a/drivers/net/ethernet/intel/ixgbe/ixgbe_type.h
-+++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_type.h
-@@ -620,67 +620,6 @@ struct ixgbe_nvm_version {
- #define IXGBE_SECRXSTAT_SECRX_OFF_DIS   0x00000002
- #define IXGBE_SECRXSTAT_ECC_RXERR       0x00000004
+diff --git a/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c b/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
+index 7eb4acf59dab..52670b616abc 100644
+--- a/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
++++ b/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
+@@ -2344,6 +2344,10 @@ static void ixgbevf_negotiate_api(struct ixgbevf_adapter *adapter)
+ 		idx++;
+ 	}
  
--/* LinkSec (MacSec) Registers */
--#define IXGBE_LSECTXCAP         0x08A00
--#define IXGBE_LSECRXCAP         0x08F00
--#define IXGBE_LSECTXCTRL        0x08A04
--#define IXGBE_LSECTXSCL         0x08A08 /* SCI Low */
--#define IXGBE_LSECTXSCH         0x08A0C /* SCI High */
--#define IXGBE_LSECTXSA          0x08A10
--#define IXGBE_LSECTXPN0         0x08A14
--#define IXGBE_LSECTXPN1         0x08A18
--#define IXGBE_LSECTXKEY0(_n)    (0x08A1C + (4 * (_n))) /* 4 of these (0-3) */
--#define IXGBE_LSECTXKEY1(_n)    (0x08A2C + (4 * (_n))) /* 4 of these (0-3) */
--#define IXGBE_LSECRXCTRL        0x08F04
--#define IXGBE_LSECRXSCL         0x08F08
--#define IXGBE_LSECRXSCH         0x08F0C
--#define IXGBE_LSECRXSA(_i)      (0x08F10 + (4 * (_i))) /* 2 of these (0-1) */
--#define IXGBE_LSECRXPN(_i)      (0x08F18 + (4 * (_i))) /* 2 of these (0-1) */
--#define IXGBE_LSECRXKEY(_n, _m) (0x08F20 + ((0x10 * (_n)) + (4 * (_m))))
--#define IXGBE_LSECTXUT          0x08A3C /* OutPktsUntagged */
--#define IXGBE_LSECTXPKTE        0x08A40 /* OutPktsEncrypted */
--#define IXGBE_LSECTXPKTP        0x08A44 /* OutPktsProtected */
--#define IXGBE_LSECTXOCTE        0x08A48 /* OutOctetsEncrypted */
--#define IXGBE_LSECTXOCTP        0x08A4C /* OutOctetsProtected */
--#define IXGBE_LSECRXUT          0x08F40 /* InPktsUntagged/InPktsNoTag */
--#define IXGBE_LSECRXOCTD        0x08F44 /* InOctetsDecrypted */
--#define IXGBE_LSECRXOCTV        0x08F48 /* InOctetsValidated */
--#define IXGBE_LSECRXBAD         0x08F4C /* InPktsBadTag */
--#define IXGBE_LSECRXNOSCI       0x08F50 /* InPktsNoSci */
--#define IXGBE_LSECRXUNSCI       0x08F54 /* InPktsUnknownSci */
--#define IXGBE_LSECRXUNCH        0x08F58 /* InPktsUnchecked */
--#define IXGBE_LSECRXDELAY       0x08F5C /* InPktsDelayed */
--#define IXGBE_LSECRXLATE        0x08F60 /* InPktsLate */
--#define IXGBE_LSECRXOK(_n)      (0x08F64 + (0x04 * (_n))) /* InPktsOk */
--#define IXGBE_LSECRXINV(_n)     (0x08F6C + (0x04 * (_n))) /* InPktsInvalid */
--#define IXGBE_LSECRXNV(_n)      (0x08F74 + (0x04 * (_n))) /* InPktsNotValid */
--#define IXGBE_LSECRXUNSA        0x08F7C /* InPktsUnusedSa */
--#define IXGBE_LSECRXNUSA        0x08F80 /* InPktsNotUsingSa */
--
--/* LinkSec (MacSec) Bit Fields and Masks */
--#define IXGBE_LSECTXCAP_SUM_MASK        0x00FF0000
--#define IXGBE_LSECTXCAP_SUM_SHIFT       16
--#define IXGBE_LSECRXCAP_SUM_MASK        0x00FF0000
--#define IXGBE_LSECRXCAP_SUM_SHIFT       16
--
--#define IXGBE_LSECTXCTRL_EN_MASK        0x00000003
--#define IXGBE_LSECTXCTRL_DISABLE        0x0
--#define IXGBE_LSECTXCTRL_AUTH           0x1
--#define IXGBE_LSECTXCTRL_AUTH_ENCRYPT   0x2
--#define IXGBE_LSECTXCTRL_AISCI          0x00000020
--#define IXGBE_LSECTXCTRL_PNTHRSH_MASK   0xFFFFFF00
--#define IXGBE_LSECTXCTRL_RSV_MASK       0x000000D8
--
--#define IXGBE_LSECRXCTRL_EN_MASK        0x0000000C
--#define IXGBE_LSECRXCTRL_EN_SHIFT       2
--#define IXGBE_LSECRXCTRL_DISABLE        0x0
--#define IXGBE_LSECRXCTRL_CHECK          0x1
--#define IXGBE_LSECRXCTRL_STRICT         0x2
--#define IXGBE_LSECRXCTRL_DROP           0x3
--#define IXGBE_LSECRXCTRL_PLSH           0x00000040
--#define IXGBE_LSECRXCTRL_RP             0x00000080
--#define IXGBE_LSECRXCTRL_RSV_MASK       0xFFFFFF33
--
- /* IpSec Registers */
- #define IXGBE_IPSTXIDX          0x08900
- #define IXGBE_IPSTXSALT         0x08904
++	if (api[idx] == ixgbe_mbox_api_unknown)
++		netdev_warn(adapter->netdev,
++			    "Mailbox API negotiation with PF failed: %d\n", err);
++
+ 	ixgbevf_set_features(adapter);
+ 
+ 	if (adapter->pf_features & IXGBEVF_PF_SUP_ESX_MBX) {
 -- 
 2.47.1
 
