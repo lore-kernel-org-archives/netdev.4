@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422071;
-	b=0QVsLOTaDAT1Xih5xqQyGjy/a2RitYf0GnqNhXwWlugar4DyrpUhxyX243vUAHH0xgsI
-	 8b2E4xmPT+v1312y+vbkzEVBytIf+HezW6cfKqp8vMyL/B0qRwAZA36ZYAfjnLbc+NioE
-	 wUyewgeNx8jWpSbmqvTu6dYehSHresBA0AMwXVM+aptikkOWk3YU0+meM7vLlv6bhVlFM
-	 q2t/AUGdw8WM7BonqFBFl5SWpRP2AhNwyZNo1DTOisHrj5PlsP7evWokqQNk77/flZhv4
-	 DVugJF7MNp3ZbzM5FX/b5a1BKGOaiJv8+/fYlsygfsKgpiQtXVNpEWgf9Siff8f2HmQ==
+	t=1796422081;
+	b=eJ0NWDCGxlBbzbvfMRiZ3bLYaPiD/+EE/Y9W8D+wZxi9G0Fkltw0G4qh7sWmTRJiDT/d
+	 X0W8lKjBTuHgEVOP61056cfW7nCJBTq1LaHj6AmHMApTaCkJ+vK8N/We4GjwLPcDqmVId
+	 9jI9dQz9s2ABwAp0VGNgFuNUUZRoHYE+Ck46gC8bRPQsb1XZ/8vdIyTqoaa6eZmsGbVny
+	 81zi+IoH/vrtu6gdqBMUTHg4mwwnmLnux4CEk9w/sp9bx0JzJlmBtp2usOIfJRj3x/9YO
+	 NH8osrAVWn1dGrFGSGnhynd395L9naY90x3uoNgToS9c3D8PW5ebRNKvcjq8krpzdvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422081;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
-	b=0IOTg1OHYoee2DFYJUSZDdz2LbB8ne5qm1QemK/5N7IiGaZW3z1I+5AnVv+nNDMoSWYG
-	 ZbOa2DmPgZwk35RvgyhGxiiTrn28I5IdPBwrGFYDbuqs22sLIobzsMBhgMLAdcreKp0wj
-	 XEIFRkvSNqj3ft5ds2WgZ8Jh7vAV9HvySjoGytrbyI6MGGX3a27M7POsFUdCzh+/4xI/0
-	 9S96VJWrvYZJzEulh0hAwCFR1OJYu3L18QJlU1xNMcxY51mmPp+OaNt3yBBQ08nDVTTEv
-	 nfTqSTttuoLyrijbTVW+S1y1nLuHkiOJwjounoujrkpOki9J8/rISHWoREnIAZoXoIw==
+	bh=bxTy/041PuY3NXICmumZpsXV0j0OBEGQvdekK+dgdec=;
+	b=rocD6LF0JEnjqSi0hor//q1Re01rLTD4VWACHACHY0DN7xQlGKPWurw+DprhdAPtdTrO
+	 pJXPEoigCbt3yTAnXcXNaw2vxnzErXojbXnX556+1y+hE5WFyk8a/+gbFXNkvq5u31tE/
+	 mhWgz1Nh+SJqy15x4V8j3VmXD8Xuu9uQSVhpbQQyIkDRwudasQIUVuDu+llaG8PaWfeb4
+	 yq7IrzqepdCgoP6MYTtom6Ya6lIXgPKhWG5F1DN6xf932vizykFT2wIUDcciQZ4EqzKT0
+	 8eTaSxAVvj+VrR5++CpBoa2jMt5NL0ys0Vs36KsXAqZfCH6yiBl0G29PcCIVmAQoTXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULReVywO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7788606A322;
-	Fri,  4 Dec 2026 22:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A82C606A337;
+	Fri,  4 Dec 2026 22:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx14qzUU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0FE1F0093B;
-	Fri,  4 Dec 2026 22:07:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULReVywO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B770C1F00A07;
+	Fri,  4 Dec 2026 22:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422071;
-	bh=m6acV20pWAd5PoEMOuNwvFBzxqUeosrEK0QUel5t13w=;
+	s=k20260515; t=1796422081;
+	bh=bxTy/041PuY3NXICmumZpsXV0j0OBEGQvdekK+dgdec=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Wx14qzUUkfG2UuV5gGkqTKYymga++kwrE7SbxYWP/R8xXp6W6Qlnz1OYviFUMJRQg
-	 1ckaEacovLw7rgI8vc4QSwDRJhrgGAE6K+0bUyC/aBHMaf6LoH8Xf+fB+BbjEiZwrs
-	 I4Bf0/3+dZT0xN8TBYH/QmAcXKcCP7nBIleYZQvCkIt0DB8ncXG2+8cH9XAQHubIAO
-	 8jmrQ/Dv6qb4U6uIqyuYEM2wuS1tJ9lhQIsbSZUXP5p6ZEbEqZuJFBZQ3PFlPx774c
-	 SFjAmvY7SefM8+lFK47eEOvonC2dT/uvZ08iPKXNp/Sm8M5UOUw15+BgMREYheFdKP
-	 ehqA7/XXRPtwg==
-Subject: Re: [PATCH net 03/10] inet: frag: reject fragments with mixed
- readability in reassembly
+	b=ULReVywOwK35nT8p5CiIr22HnP6T9g6VyCLP5Rt5SXpnJDUeb0bUbFDYn8lYcZ9mA
+	 CesPa/lnDch/JjuPCuoBDIKAxKYvXLaKbOy791R4KZ6GTRBMlvJ2ASTtcIrXSXR58X
+	 I0OZNEJyUo9w1Q2KUByEM0c/1ndxexwd9ckEOm8gjoXWpnN+W4jDkHQ+cquBAlUezs
+	 xwoFy7wtpAMFILV+rLuNvzw7mdzupeg00gyQhfR0eate7f3Fi2zMeNfm4pjyF2dGN8
+	 AmlzT8Fhy3oiCHquvsyhatIX3gedP68Y0M07jaPesLGF0sFt7gN7PjMyUbbSLPfOmv
+	 qzOTjbbwgi6xQ==
+Subject: Re: [PATCH net 08/10] net: kunit: test unreadable net_iov defrag and
+ skb helpers
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -53,10 +53,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:49 +0000
-Message-ID: <179642206934.3146.322907419982921858@kernel.org>
-In-Reply-To: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
-References: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
+Date: Fri, 04 Dec 2026 22:07:59 +0000
+Message-ID: <179642207933.3146.17718828051155213496@kernel.org>
+In-Reply-To: <7cd1ee7c97bba0d276b9a09aa7cdfa38b08c96cc.1796329894.git.tavip@google.com>
+References: <7cd1ee7c97bba0d276b9a09aa7cdfa38b08c96cc.1796329894.git.tavip@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,10 +70,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,175 +81,176 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch propagates head->unreadable to the wrapper skb that
-  inet_frag_reasm_prepare() (net/ipv4/inet_fragment.c) allocates when…
-- [Low] The commit message says the patch will "reject a fragment" when
-  its readability differs from the queue's.
-- [Low] The commit message gives two triggers for mixed readability.
+- [Medium] netmem_unreadable_test_ip_defrag() (net/core/net_test.c) puts
+  fragment skbs into the global init_net reassembly queues: the IPv4…
+- [Low] The commit "net: skbuff, skmsg, strparser: reject unreadable
+  frags" says it was "reproduced and verified with the accompanying…
+- [Low] The Netfilter IPv6 sub-cases of
+  netmem_unreadable_test_ip_defrag() are wrapped in `#if…
+- [Low] The IPv4 part of netmem_unreadable_test_ip_defrag() reassembles
+  in the live init_net ipfrag fqdir with fixed keys.
 
 --
 
-inet: frag: reject fragments with mixed readability in reassembly
+net: kunit: test unreadable net_iov defrag and skb helpers
 
-This patch makes inet_frag_queue_insert() reject a fragment when its
-readability differs from the fragments already queued, in the same way
-as the existing secpath check. It also copies head->unreadable to the
-wrapper skb that inet_frag_reasm_prepare() allocates when the first
-fragment already carries a frag_list.
+This commit adds KUnit tests to net_test for unreadable net_iov handling
+in IPv4 and Netfilter IPv6 fragment reassembly, skb_to_sgvec(),
+skb_send_sock_locked() and strparser. The tests also check that the
+page_pool and binding reference counts stay balanced.
 
-> Mixing readable and unreadable fragments in the same
-> reassembly queue (for example, when fragments split across a devmem queue
-> and a normal queue, or when a size-threshold spill places only larger
-> fragments in unreadable netmem) produces a mixed-readability reassembled
-> skb that fails on delivery with -EFAULT or -ENODEV.
+> diff --git a/net/core/net_test.c b/net/core/net_test.c
+> index b939cc93e9050..8da6c5ab4430c 100644
+> --- a/net/core/net_test.c
+> +++ b/net/core/net_test.c
+
+[ ... ]
+
+> @@ -1962,6 +1971,377 @@ static void netmem_unreadable_test_napi_reuse(struct kunit *test)
+
+[ ... ]
+
+> +static struct sk_buff *alloc_ipv4_frag_skb(u16 id, u16 frag_off)
+> +{
+
+[ ... ]
+
+> +	iph->id = htons(id);
+> +	iph->protocol = IPPROTO_UDP;
+> +	iph->saddr = htonl(0x7f000001);
+> +	iph->daddr = htonl(0x7f000001);
 
 [Severity: Low]
+These fragments go into the live init_net ipfrag fqdir with a fixed key.
+The key is saddr = daddr = 127.0.0.1, protocol UDP, IDs 0x4242 to 0x4245,
+and user IP_DEFRAG_LOCAL_DELIVER. Also, netmem_unreadable_test_ip_defrag()
+re-enables BH between the two ip_defrag() calls.
 
-Can the size-threshold example happen in this tree?
+Can real local-delivery fragments with the same key join or disturb the
+test's queue in that window? Loopback UDP with a reduced lo MTU or locally
+injected raw fragments could do this.
 
-Both devmem and io_uring zcrx bind through
-netif_mp_open_rxq()->__netif_mp_open_rxq(), and that function refuses a
-non-zero header-data-split threshold:
+If a readable real fragment lands in one of the test's unreadable queues,
+the mixed-readability check drops the real packet and the test result is
+wrong. A queue left over from an earlier failed run with the same ID could
+also break the next run.
 
-net/core/netdev_rx_queue.c:__netif_mp_open_rxq() {
-    ...
-	if (dev->cfg->hds_thresh) {
-		NL_SET_ERR_MSG(extack, "hds-thresh is not zero");
-		return -EINVAL;
-	}
-    ...
-}
+The IPv6 sub-cases don't seem to have this problem. The in-tree callers of
+nf_ct_frag6_gather() all use conntrack-range users rather than 0.
 
-With hds_thresh == 0, the payload of every packet on a memory provider
-queue goes to net_iov frags. Drivers also cannot copybreak net_iov
-memory. So a threshold-based mix within one queue does not look possible
-upstream, and only the cross-queue case seems to apply to current
-kernels.
+Would a dedicated netns, or less predictable addresses or IDs, isolate
+these tests?
 
-That example may come from the per-socket devmem RX work mentioned
-later in the message. Could it be dropped or qualified, so stable
-backporters get an accurate picture of the exposure?
+> +#if IS_REACHABLE(CONFIG_NF_DEFRAG_IPV6)
+> +static struct sk_buff *alloc_ipv6_frag_skb(u32 id, u16 frag_off)
 
-> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-> index f330d0a398233..caf07cf1a411c 100644
-> --- a/net/ipv4/inet_fragment.c
-> +++ b/net/ipv4/inet_fragment.c
-> @@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
->  {
->  	struct sk_buff *last = q->fragments_tail;
->  
-> -	/* The reassembled skb keeps the first fragment's secpath. */
-> -	if (last && !secpath_equal(last, skb))
-> -		return IPFRAG_MIXED_SECPATH;
-> +	/* The reassembled skb keeps the first fragment's secpath and
-> +	 * readability state.
+[ ... ]
+
+> +static void netmem_unreadable_test_ip_defrag(struct kunit *test)
+> +{
+> +	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
+> +	struct sk_buff *frag1, *frag2, *child;
+> +	int err;
+> +
+> +	/* IPv4: readable first fragment + unreadable second fragment must fail
+> +	 * and tear down the fragment queue.
 > +	 */
-> +	if (last) {
-> +		if (!secpath_equal(last, skb))
-> +			return IPFRAG_MIXED_SECPATH;
-> +		if (skb_frags_readable(last) != skb_frags_readable(skb))
-> +			return IPFRAG_MIXED_READABILITY;
 
-[Severity: Low]
+[ ... ]
 
-The commit message says this will "reject a fragment". Don't the
-callers end up discarding the whole datagram instead?
-
-In ip_frag_queue(), every error except IPFRAG_DUP falls through to
-discard_qp:
-
-net/ipv4/ip_fragment.c:ip_frag_queue() {
-    ...
-insert_error:
-	if (err == IPFRAG_DUP) {
-		SKB_DR_SET(reason, DUP_FRAG);
-		err = -EINVAL;
-		goto err;
-	}
-	if (err == IPFRAG_OVERLAP)
-		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
-	err = -EINVAL;
-discard_qp:
-	inet_frag_kill(&qp->q, refs);
-	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
-    ...
-}
-
-ip6_frag_queue() and nf_ct_frag6_queue() also treat any non-DUP error
-as a failure.
-
-So a single fragment that lands on a queue with different readability
-kills the queue and drops every fragment already queued. One example
-is a non-first fragment that RSS hashes away from the devmem queue.
-
-Dropping the datagram matches IPFRAG_MIXED_SECPATH. However, the skb is
-freed with the default NOT_SPECIFIED drop reason, and there is no
-dedicated counter like IPSTATS_MIB_REASM_OVERLAPS. Only REASMFAILS goes
-up.
-
-Would a specific drop reason or counter be worth adding? Could the
-commit message also say that the whole datagram is discarded?
-
-> +	}
->  
->  	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
->  		return IPFRAG_TOOBIG;
-> @@ -639,6 +645,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
->  		head->truesize += clone->truesize;
->  		clone->csum = 0;
->  		clone->ip_summed = head->ip_summed;
-> +		clone->unreadable = head->unreadable;
->  		add_frag_mem_limit(q->fqdir, clone->truesize);
->  		skb_shinfo(head)->frag_list = clone;
->  		nextp = &clone->next;
+> +	local_bh_disable();
+> +	err = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
+> +	local_bh_enable();
+> +	KUNIT_EXPECT_EQ(test, err, -EINVAL);
+> +	if (!err)
+> +		consume_skb(frag2);
 
 [Severity: Medium]
+What happens to the queued fragments if this second ip_defrag() call
+returns -EINPROGRESS?
 
-With this propagation, can the devmem receive path actually deliver
-the nested layout built here? After this branch the chain is:
+KUNIT_EXPECT_EQ() doesn't abort the test. The live queue still owns
+fragments that hold page_pool references to env->niov, and nothing in the
+test kills that queue. At teardown, netmem_unreadable_env_cleanup() runs:
 
-  head->frag_list  = clone
-  clone->frag_list = original frag_list of the first fragment
-  clone->next      = later fragments (nextp = &clone->next is used by
-                     inet_frag_reasm_finish())
+	netmem_clear_pp_magic(env->niov_nm);
+	netmem_set_pp(env->niov_nm, NULL);
+	page_pool_destroy(env->pool);
+	percpu_ref_exit(&env->binding.ref);
 
-tcp_recvmsg_dmabuf() moves to the next skb with:
+KUnit then frees env, and with it the embedded struct net_iov.
 
-net/ipv4/tcp.c:tcp_recvmsg_dmabuf() {
-    ...
-		skb = skb_shinfo(skb)->frag_list ?: skb->next;
-    ...
-}
+When the frag queue timer fires later (ipfrag_time for IPv4,
+IPV6_FRAG_TIMEOUT for nf IPv6), the purge path would run:
 
->From the clone, it goes down into clone->frag_list and follows that
-chain to NULL. It never comes back to clone->next.
+  inet_frag_rbtree_purge()
+    kfree_skb()
+      skb_release_data()
+        napi_pp_put_page()
 
-The bytes of the later fragments are never reached, and remaining_len
-stays non-zero. The result is -EFAULT, or a short read followed by
--EFAULT on the next call.
+Wouldn't that read the freed niov and binding memory from softirq context,
+possibly after net_test.ko has been unloaded?
 
-Before this patch, the readable clone failed earlier with -ENODEV:
+This doesn't need a kernel regression to happen. ip_frag_queue() checks
+ip_frag_too_far() before the readability check:
 
-	if (skb_frags_readable(skb)) {
-		err = -ENODEV;
-		goto out;
-	}
+	if (!(IPCB(skb)->flags & IPSKB_FRAG_COMPLETE) &&
+	    unlikely(ip_frag_too_far(qp)) &&
+	    unlikely(err = ip_frag_reinit(qp))) {
 
-So this input is not a regression. But it also doesn't seem to deliver
-the "uniformly unreadable fragments to reassemble" case described in
-the commit message.
+Suppose more than ipfrag_max_dist fragments from 127.0.0.1 are processed
+between the two calls. ip_frag_reinit() then resets the queue, frag2 is
+queued alone, and ip_frag_queue() returns -EINPROGRESS. A regression in
+the reassembly code under test that leaves the queue incomplete would have
+the same result.
 
-The readable path, __skb_datagram_iter() via skb_walk_frags(), handles
-nested frag_lists, so only the devmem consumer disagrees with this
-layout. The accompanying KUnit test only checks the readability flag on
-the wrapper, not delivery.
+The other IPv4 sub-cases that expect 0 and the nf_ct_frag6_gather()
+sub-cases follow the same pattern. Could the test make sure any remaining
+queue is killed before the env is torn down?
 
-Hitting this needs an unreadable first fragment that already has a
-frag_list. One example is the inner first fragment of a tunnelled
-datagram that was reassembled itself, so it may be uncommon.
+[ ... ]
 
-Should tcp_recvmsg_dmabuf() walk nested frag_lists? Or should
-reassembly avoid building this layout when the head is unreadable?
+> +#if IS_REACHABLE(CONFIG_NF_DEFRAG_IPV6)
+> +	/* Netfilter IPv6: mixed readability must fail and kill the queue. */
+
+[Severity: Low]
+NF_DEFRAG_IPV6 is a promptless tristate. With NET_TEST=y and
+NF_DEFRAG_IPV6=m, IS_REACHABLE() is false and this block is compiled out.
+NET_TEST in net/Kconfig only depends on KUNIT and selects neither option.
+
+The CONFIG_STREAM_PARSER block in netmem_unreadable_test_sg_and_strp() has
+the same issue. STREAM_PARSER is def_bool n and is only enabled when
+BPF_STREAM_PARSER, AF_KCM or ESPINTCP selects it.
+
+In those configs, netmem_unreadable_test_ip_defrag() and
+netmem_unreadable_test_sg_and_strp() still report PASS without running the
+IPv6 or strparser checks. Would an #else branch with kunit_mark_skipped(),
+or a Kconfig dependency for NET_TEST, make that visible?
+
+[ ... ]
+
+> +static void netmem_unreadable_test_sg_and_strp(struct kunit *test)
+> +{
+
+[Severity: Low]
+This isn't a bug in this patch. It concerns the earlier commit in the
+series, "net: skbuff, skmsg, strparser: reject unreadable frags", which
+says it was:
+
+  "reproduced and verified with the accompanying net_test KUnit tests"
+
+This test covers skb_to_sgvec(), skb_send_sock_locked(), and strp_recv()
+through strp_data_ready(). It doesn't reach the skmsg changes in that
+commit:
+
+- the new reject branch in sk_psock_verdict_apply(), which reports EFAULT
+  and clears SK_PSOCK_TX_ENABLED
+- the new -EMSGSIZE propagation in sk_psock_skb_ingress_enqueue()
+
+No psock is created anywhere in net/core/net_test.c.
+
+Should that commit message say what the tests actually cover, or should
+sockmap coverage be added here?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
