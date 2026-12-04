@@ -1,123 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393899;
-	b=ObozewUTyCL/mXhs8hgb6B8upZKot11rm7Suawmp5csuRfGZWo8Q4k82wIThpGvStQqu
-	 zzO4Ohj5+Bc1DhtCXPGYVJxAiJWJ4fWVwdxusTuTCn7ifsRIYMXSkPwkjejtEy0Xlpz5w
-	 PMrbaw5rX9px/doxylR8YySbRX1mRxkJF+Y/00ywc4+y/cY11gU5GlYdrQIkENn6gGKRF
-	 3oKfBJRa/LoEM99dcRtaJzmZFcFy5xHsCs5i9kJYoSosmQvw7JIdV6mR/A89Rp+ZRalJt
-	 P3QojegZCG6nKbThG8Gh/afOzVmhxBY/Lo0ADnM21xcdZwWzIF8cHf0dXHpJqn8vVew==
+	t=1796393947;
+	b=aGwn0PQSnHFfSaSJHd0iHUCSHI8lWM2OeG7IIVrzQ/3i/vkioPrCTVZFZTwvWp80SliG
+	 Sk9wEdWGm6w48BA6DPwOGl7b/N/zdy3qAxWjDcUNLryotkHI7ECwvMlVG0knMVRbbKmMa
+	 RstzC/bWlQAsrVD9s2lEGwRdzSTkSR/74tAoof08Vnr9g3q0g4ahvqZYCI1pp4tKuBuJy
+	 V2Sw7cMSY8JXnlFpnngNOeYEPACRX6wuTlXEbNe8ILhW/H8NC0CeMVNvgUKHFen6tif15
+	 IchTJoIuDDZRMuqCUtLRUM1BhzHdxs7EjSwwSs3ACaOmQByEsvdGiUN5U9aRjh0p5hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393899;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cPzaEVH3bzXj+5W0hH+DCerC+yU1bDDoEx0rsP4rD4A=;
-	b=IH2x1aPTuXcoBj13qOQmAZFpLjCUHsLg7wGUrPB0FmLbTncAUaDUP2oYi7vrcYIZHhFv
-	 hbczKT5o9VrQJ2aNkQImRaBcRaJNCJHqMwpsCa0jyMP5BeDJnWj9/YMZ9oozuDMaqcmzO
-	 lBQdBO/VSfaSRX5KVAzHHrrNQkq9DvcAxG9dKhyQQeB8uiESAttLl1rzBR+B6BtXAFWC9
-	 gPrWk3b8qazWxxxvT2kteN4o7eRYlBKlUCTPaF+CVAomVNeS2rMUo/pcrIPDgqQxLM56y
-	 fUiLX/yC6i/ZEgCIZl1CZF3npd8rZkJaBxCw+on7V2td6+YaCMXkAAcjBoJzvi0kuCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+	b=icsXGtFX31QVswpYTgdC6r4SNYZZDDQ5I8BBi3KWgPzq5HZsZjA/q5bh5f22hFFhfG3r
+	 clr30xw2WbqZLpr+/P0r71Bgnh5ucrrdmQffWhusgvuMc1CdtCcg25Un6bHjVgwNNhrqp
+	 t4beM7r96ADyAZ6VwkIcD9gPKV22HcYoykrb3o3mzQ+3GcFyajpnskQiOYbZsX1viuMvS
+	 OqTAzzk8Ew2TFpkMk3XGtz7jSpRDZuFsWbb5f56mp61xunlAQODlTC7yiyCz9XNxtKMSR
+	 vGtrKmqCM04wlVCliF3kwEQRz3IMzc/UE8Hyf+7BJZDAcfdKW+BpUYEmFVOF4lYHsDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=2cHIyhfi;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yc38Zj6z;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E66606A332
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E66606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585D2606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585D2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=2cHIyhfi;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yc38Zj6z
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0B612EC0388
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 09:18:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 09:18:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796393898; x=
-	1796480298; bh=cPzaEVH3bzXj+5W0hH+DCerC+yU1bDDoEx0rsP4rD4A=; b=2
-	cHIyhfiTrAiQnzXdzMXOoGyY5awGsd8nY0cLKFnoH2pNjH+oTGGizeX2gL5Q1d2f
-	JUJXHpkX/DCr2ZMdn7whukqLEzSXTtEluAFl8SNOxEZBnr5l3/OlEXPYzOsI3HPd
-	btm8vYPvnaHRR/kgBZSn02hdKB9k/OunEFp/wtk+czIWUL5jqOrlA0YP8cjGC5pG
-	RuV7uBHF2PzSY10QuiWZLLlHsExwmndCd6eeYi7hOibjomzF6ucZEvnKbvK10acJ
-	WFw65XZzMxsiTXWfIRdYNwgTrOc0nwtl66evERv7ZVdXMe1QxtW9O430vZXi9sJ3
-	7sshzhxluG/jl+Cpo3QnQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796393898; x=1796480298; bh=cPzaEVH3bzXj+5W0hH+DCerC+yU1bDDoEx0
-	rsP4rD4A=; b=yc38Zj6zrTS611zoiXEpanTI2LA0hTGGPqO1JIKPLdx+aNH1d6J
-	4z6x4vDrGZLtJg8Xuj+Jeb/aZ2K8LMaf3H3knCdLwad46pHiT0bIVJIQGO5J/B6D
-	zGVfHDTiprYANRLS0PSR4TMzEil3JtcMEU733usUDiwXLBZNLyNznAjxQweCrtzS
-	I38ZhEN/FguktlXIeyYnjwQDTEdt7gLTCsCn53hSx0FzEm5DD31B1UzB51iCAfSe
-	fLE5Pf8gjj1I3LEqed5brdiJe/LhSRktzDidfZZgr7KR2BNSnFK99qq3pKt7HFgE
-	/YVvw9J/5PFHalvWSEodCLMNfvNV8pxS6ag==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796393898; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:cGBCpGIdQwSe1b6FtmLgaDBWr+4PTSynQUUIuDSSn7WvyYF
-	14ktqifncHjIVbeTHPTcF/SuvFLOj3KEVFM0yFxvcz9lbEev1hY2h2WJ3MJVADDy
-	rq97m6d7HVO/pfWAA1maZWGceyJ2ZkSOodvrZffgjp4D0p0TiRPzIgWa8sOSJ+Ca
-	ujCwv0lcZf+rAu4/0QD6BObwRlZRdwZV28oeHRSWMrRmuoZqoDj5UV8K2qtBvkgK
-	93RsHYbRcYS3uuGJISSwNzl0jWP1hzmxdLY9+BxR9m4bumrzaBUR/ZqvJrfu/BAQ
-	yu59xEQbmnQWiE+1WHK70F9MkvJ3KGg0HxfkS1Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:NZYYGzxDGhw+TnDj7ZOWEm6zUv/SCBs2iFphdQkybxw=:zfZmyHuFc5wonvQXjYGyM5Yb8Z7uVyUe6xQp9Sr0kjs=;
-X-ME-Sender: <xms:qcsSa0UKCg3jNXs7TnKLSwYKDXp_uLUMvxhpW0k8ZwQwQTheCrzL-A>
-    <xme:qcsSa7I90BJPACa11wIVit0m1st65Y1YilQvq9WuQGTYyR99yK1aFqETUfilTk0za
-    g5yDLAQozIvNi-DhZK20gV03mpZtFKTwITN39we-IPv4dUzxjDqgF9QpA>
-X-ME-Received: <xmr:qcsSa8AFTt1mf6ZHLzggb7wcuPZaH--7u1AL8eiyE0RMr6Pp6abAH2nBb50>
-X-ME-Proxy-Cause: dmFkZTEpRL/rRO2GPqKLuBCIr4SJ7mU9ia9XALfsUSsm18Wwl6sN90gojmDHUuRRJmgq22
-    JvMI3l7wJrfJhNdA9Ku9yRqKIV1bNjmwUWWytfQZGUU+U4R/L74mmWmU7CD/b1Ri5zAeGv
-    8IvA2Vdj00H61ja8uyPRMEkZ6DOhS8e3xijdUGau81LmxIEPWKFAptjLXPSocam4apsa8I
-    X82n+ljW70uarMYUmUQNua2ds90OLpeIfl2wucKVDEcHbm/i4nN3zNKA51xN2Liw8DgGK2
-    B1W90h0Jy5wEDM5n4oJz0rTbc7BfibmoioO+GsAZSlYMBuZRM587N/upSoDaRessgVCJBy
-    uaQRursRUyBExm47Hkc+GKRlhPSsLbbRCyBQt4ac5zcLB5+jH2UMWrsTAC3J30taLju7t4
-    BpBUsMn/mushl1HEIE3TTsHJfJ3IPxqD94P8m0a0UY/KphUZ6j5guLqBKn1QXUZYD96+23
-    JuvebtiQkCDRQ9rTzXQJoUWVF+kRWyvfw9zl7Kbfy7yKzZkHexKKZcawt8vc9DHya/Th0n
-    1vFe+91GqP0Sy7lsDS6/PwFpBknvCQU8jjD1PafvDIqtgBEu5NI7Evg8rH+1bJqqQrEl8R
-    ttoaH9B2+Z7eJnbVko/xjxSjJR8TZ6BiaP4sbWcgypqPyy2KpV0o6h4l5GDQ
-X-ME-Proxy: <xmx:qcsSazeo7y30BUcGLyF3K5GdG_fYO07iV5LnIWz9mfnQjf5PkU5xjQ>
-    <xmx:qcsSaz05YCbidobH_J7TgcAY4t5FhrH6Ra25QcNDMUIJ7klORi3MjQ>
-    <xmx:qcsSayjjQoZwLZouUSasVCkZ2N5kL47m4HslW0blPXr10Gs3lUhzXw>
-    <xmx:qcsSa0mkdyRbN6qhO4k4NtNm5aUlRfuNPONoOXH4INtZ_3K7rADgXA>
-    <xmx:qssSawAl_a3iusSpl3aiL1UYLz4-RNtBUAE3KAwXDMZsoI2wrQwOgdcX>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 09:18:16 -0500 (EST)
-Date: Fri, 4 Dec 2026 15:18:15 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v2] tls: avoid recursion in tls_rx_rec_wait()
-Message-ID: <axLLpy5qrG5TmFgV@krikkit>
-References: <20261127-ktls-recwait-v1-1-81155599e61e@certik.com>
- <20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so6642845e9.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 06:19:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796393946; x=1796998746; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+        b=vaHQtzGEoB14HFqp35yNNBi54ODSRn/sucqHvRFMDjb8mtpurO8cUt/03Y2MCKHQjw
+         k5ctiKOjH2ReWbrwc8A8UZKu2aCP/cP5LcwMFULXgi/Ltp4ZpArXaFCRYthWEHfzsi2I
+         FAjEZjnapKiBq9VjDAyEMEiXGaqRDpvR2rIUQVxgKzMXyJp04OXRH32QLV/uoMKR2jOn
+         hVPLuJWnj1aJX9Wkz/ZM0XZ1nOd2P8TiJ2/h+em+mynAOwk0uUOD4BbDqUrBQC+ZPtwb
+         W9rDP3jsmJdAVzYM95j7mQWbXC5RU3wKOBzSkw21tqyUdxQJ3hBHuQO9FLEgmQ/qgRYG
+         4WdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796393946; x=1796998746;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+        b=jyJXwr2jzXc79cahLNOf7wHidrvJvkqJUGDZksVZC4irajOzQ+liXFboFG/r7k7Xp1
+         xCWBD8c1Cgrz1j1mJyF0EZA3Fl8du8bXXQp+6psozlKU8opFzqL//vQ2jSsNXo4mbzcn
+         vtFNjxPmMJ/KpigBIlJOaKWyVIbT4Q95/+tEi96aq6wNpQmEDrlZ3dv3J8NFcRJEFAJn
+         HID6wcKnmh4/2z4zrxVLbTjqvpOmnZj9aqrjaDCcFUKUzFkEInZ0HqTFHQ+44ouOM9CR
+         9fiJlUSImwtTSpBDGGMSlEymONem2UUPNzlG2Z59lB6b+Byt9dG7NsFLAhz2MtSaF8Th
+         zyBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHofeJA3ggDN0yxFEk/OBRQlSViI2Vl2ZRm78LjPARN3OR8jaSwjxodTp7jSI9GP8FELuPMOHg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9eMh4M5+zj7WZEk8DDF7Y407yKRvR4Iav8IW9wK2eyl7kMzf0s
+	NOtzVeFFniwSabl1RqKfnIS+kJo+KTj14dCv5cb662OwMz7ul8IH7G+x
+X-Gm-Gg: AZFdTZcZWtnSi4YUxcX4YCc9m8B4Jb73fQ3nukLNNazgemDLUPAr7a/ydhN4d5H2U2F
+	66TtnDZBwVcQBQ7VhPM7Xfz61XJysRXodNb2w/wsTwJIGXzuThcuub75OJ6e2RyvfVor48q9usu
+	8H4NZ5HrVP8V8S5rDBkh4UF1S+UaPlAz0KSbvxyqKiYi3MEXXTXV4TdIdT+0HEP31yWSKEfLwO7
+	zzQI/BcR/3BAycjCMx6s7sWyLbOFxAboNJf9s7XxisD6yBFbMIYLIKoK3gYNsAUb/FLEoBfcY57
+	k0oRqFEhEMXdhtZrsKfq6htATEgvpyh31j7uk1hcjROMO1Tb51oNLfwo2xdlAW6aVnCASmtud1q
+	CmwI0amRbV+azdbeXPqLQVgTWhX2P9ftIXQLqYqgdDFgdmm1q2ZIa/81a6YRMIpvBlPfw7UUgCm
+	534CpiX1aEM4iQnYhC3dg66RS1kDw+37OXrR31fX+pU5JSMf1KI5Lg3qNSOU3HplsLkWSqLl0SQ
+	2NwGbdSb4PJDS4BD28+YPyRmzptnKUTjZIadQwdpl2Uw1PmX4XU1gPvGkzrLEVgktrhIBP6EQsw
+	a1T21baYmUGGbqZkY2yIZElXadILmbSdd7Za5idG
+X-Received: by 2002:a05:600c:8888:b0:4a2:1612:6367 with SMTP id 5b1f17b1804b1-4bbeb8cdd71mr32404555e9.15.1796393945489;
+        Fri, 04 Dec 2026 06:19:05 -0800 (PST)
+Received: from runham-think.mpi-sp.org ([141.5.46.6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm54627025e9.10.2026.12.04.06.19.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:19:04 -0800 (PST)
+From: MahnurA <s.mahnur.a@gmail.com>
+To: alexei.starovoitov@gmail.com,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	jolsa@kernel.org,
+	martin.lau@linux.dev,
+	s.mahnur.a@gmail.com,
+	sdf@fomichev.me,
+	song@kernel.org,
+	yonghong.song@linux.dev
+Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on sk_common_release
+Date: Fri,  4 Dec 2026 15:19:02 +0100
+Message-ID: <20261204141902.605584-1-s.mahnur.a@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
+References: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -127,59 +111,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com>
+Content-Transfer-Encoding: 8bit
 
-2026-12-01, 20:37:45 +0000, Dickson Wu via B4 Relay wrote:
-> From: Dickson Wu <dickson.wu@certik.com>
-> 
-> When a ready record disappears from the TCP receive queue while the
-> socket lock is released, tls_strp_msg_load() returns false and
-> tls_rx_rec_wait() retries by calling itself.
-> 
-> The wait-queue helpers receive a pointer to a wait entry on this
-> function's stack. The compiler cannot tell whether they still have
-> that pointer after the entry is removed, so it keeps the stack frame
-> when the function calls itself again. GCC 14.2.0 and 15.3.0 and Clang
-> 19.1.7 and 20.1.8 all emit a call on x86_64 defconfig with CONFIG_TLS=y,
-> both with and without KASAN. Each retry adds 128 to 288 bytes to the
-> kernel stack.
-> 
-> A local user can keep draining the queue with TCP_ZEROCOPY_RECEIVE while
-> a reader waits and overflow the kernel stack. With CONFIG_VMAP_STACK
-> that hits the guard page and panics.
-> 
-> Go back to the top of the function instead, as suggested when the
-> retry was added, resetting released and ret to what the recursive call
-> used.
-> 
-> Suggested-by: Paolo Abeni <pabeni@redhat.com>
-> Link: https://lore.kernel.org/netdev/b3a83032-8ed4-4d5d-9df9-6dbd02acac1c@redhat.com/
-> Fixes: 6db015fc4b5d ("tls: handle data disappearing from under the TLS ULP")
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-> ---
-> Changes in v2:
-> - Order the local declarations from longest to shortest.
-> - Explain why the compiler keeps the wait entry's stack frame.
-> - Report GCC 14/15 and Clang 19/20 results with and without KASAN.
-
-Thanks.
-
-Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
-
-> @@ -1101,12 +1101,13 @@ unlock:
->  static int
->  tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
+On Fri Aug 21, 2026 at 7:30 PM CEST, Andrii Nakryiko wrote:
+> +/* Functions that can free the socket that they take as an argument */
+> +static const char * const sk_free_funcs[] = {
+> +	"__sk_free",
+> +	"__vsock_release",
+> +	"dgram_close",
+> +	"l2tp_ip6_close",
+> +	"l2tp_ip_close",
+> +	"mctp_sk_close",
+> +	"pep_sock_close",
+> +	"ping_close",
+> +	"pn_sock_close",
+> +	"raw_close",
+> +	"rawv6_close",
+> +	"sctp_close",
+> +	"sk_common_release",
+> +	"sk_destruct",
+> +	"sk_free",
+> +	"sk_prot_free",
+> +	"sock_gen_put",
+> +	"udp_lib_close",
+> +	"unix_release_sock",
+> +};
+> +
+> +bool bpf_prog_args_freed(const struct bpf_prog *prog)
+> +{
+> +	enum bpf_attach_type atype = prog->expected_attach_type;
+> +
+> +	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
+> +	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
+> +		return false;
+> +	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
+> +			    prog->aux->attach_func_name) >= 0;
+> +}
+> +
+>  int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
+>  		       u32 arg_no)
 >  {
-> -	struct tls_context *tls_ctx = tls_get_ctx(sk);
-> -	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
-> +	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_get_ctx(sk));
+> @@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+>  	info->reg_type = PTR_TO_BTF_ID;
+>  	if (prog_args_trusted(prog))
+>  		info->reg_type |= PTR_TRUSTED;
+> +	else if (bpf_prog_args_freed(prog))
+> +		info->reg_type |= PTR_UNTRUSTED;
+>  
+>  	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
+>  		info->reg_type |= PTR_MAYBE_NULL;
 
-Sorry, I meant only for the "int ret" change. xmas tree ordering for
-tls_ctx is not really possible in many functions.
+This plugs the hole temporarily. Not sure if this is the right way or what could be a better way. The list of functions is probably not exhaustive(?), and will need to be updated in line with the kernel. I also think that a bunch of such untrusted pointers probably occur in some way with other helpers and normal kernel functioning so it is a bit of a whack-a-mole situation. The verifier is correctly rejecting the program, but now the error message is not clear enough I think to highlight that this is an attachment point issue specifically. An example below:
 
-(no need to resend)
+libbpf: prog 'bpf_prog0': -- BEGIN PROG LOAD LOG --
+0: R1=ctx() R10=fp0
+; int BPF_PROG(bpf_prog0, struct sock *sk) { @ bpf_prog0.c:7
+0: (79) r1 = *(u64 *)(r1 +0)
+func 'sk_common_release' arg0 has btf_id 145052 type STRUCT 'sock'
+1: R1=untrusted_ptr_sock()
+; bpf_skc_to_tcp_sock(sk); @ bpf_prog0.c:11
+1: (85) call bpf_skc_to_tcp_sock#137
+R1 type=untrusted_ptr_ expected=sock_common, sock, tcp_sock, xdp_sock, ptr_, trusted_ptr_
 
--- 
-Sabrina
+Verification failed: Call Type Safety: Invalid call argument
+
+Reason:
+  The first argument (R1) to bpf_skc_to_tcp_sock does not satisfy the verifier contract: it has type
+  untrusted_ptr_, but this argument accepts sock_common, sock, tcp_sock, xdp_sock, ptr_,
+  trusted_ptr_.
+
+At:
+  bpf_prog0 @ bpf_prog0.c:11:5
+  Source context:
+       9 | ...
+      10 | ...
+  >>> 11 |     bpf_skc_to_tcp_sock(sk);
+         |     ^-- error: invalid first argument (R1) for bpf_skc_to_tcp_sock
+      12 | ...
+      13 | ...
+  Instruction context:
+      0 | (79) r1 = *(u64 *)(r1 +0)
+  >>> 1 | (85) call bpf_skc_to_tcp_sock#137
+      2 | (b7) r0 = 0
+      3 | (95) exit
+
+Causal path:
+  bpf_prog0 @ bpf_prog0.c:7:5
+  Source context:
+      5 | ...
+      6 | ...
+  >>> 7 | int BPF_PROG(bpf_prog0, struct sock *sk) {
+        | ^-- update: R1 changed from context pointer at offset 0 to untrusted_ptr_ type=(struct
+        |     sock) at offset 0
+      8 | ...
+      9 | ...
+  Instruction context:
+  >>> 0 | (79) r1 = *(u64 *)(r1 +0)
+      1 | (85) call bpf_skc_to_tcp_sock#137
+      2 | (b7) r0 = 0
+
+Suggestion:
+  Pass a value with one of the accepted pointer or scalar types for this call.
+
+
