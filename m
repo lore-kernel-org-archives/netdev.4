@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796374268;
-	b=kYKgIHytzj02Ej3jXK9osA+9i8DGzcUbzx7mB8kyjZ0e29H/zzVDhysmcYBhr5WtxA99
-	 9dJH1Ozq9Zu2L52iki/xMZsL/n8dDOiskZC/VctLyL2w33k2qbrvEbicVtsZ/VVJ2+rzk
-	 nEu0GLPx56UjxHefNiNJQcXHCEwPZMtJ7XibwXZylWAJ9Ypa6gORLQxQtiqq/8mcQbLWM
-	 UvXjOAxpKXb4EIGsi6VuSJhQ7b/ohmKA1rRFlQyWtc6svu3hAdc7wSdIb9DZh87LDHpsa
-	 xTyHGXw7RJhhruClYx9uBDLr9SaYRlaiQCgA7a+tfGlbwAZu6doBgKliPCmmOaClqtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374268;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
-	b=AxGRUQn9Hwp/Nj05yUQvv1cB+BkoJ50CtEbQTmeBRo3l2pOmGQgt4fjWK3zaJz1tEmV2
-	 xXrGt5XyEHD0Mr2YhNucYYy5OSTKOep/Np9B74EpEsNHNwKC6BJoFrX8NacoACWD8RxlY
-	 GtovL30F3serOYfu7ucwYDepUdoNn+nA+689Nyk72eYMdEqy+3M2c8yszv69JWATVaCR/
-	 ArsBHFDMse165D2R5clDDYL3de2JJxMoSNQOzJcxSXvOPqbyjpj6Z7h13iuvkH35bI7OF
-	 CR5PcugD9ZMOH0g+kmKMUuq8hA6Ldy+3i++r6Cza0v4m8TmFZuM3oz1AHHdkDDHFC1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cQcbmnFq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796374416;
+	b=AXbV90CfK4UOrKWDpTIis2oRMkmf3+Nak9NL3nHbSe+S8xxjwXocV3BaB2timp6VPMYN
+	 wtoNB3qRJmLVolS2XvKvCJ1npxStW951z5NXObuASzdxm+3UndWuOONErhhnnzY8IX+l8
+	 EVPzLYrTY0vc1OfP0xV70p6sGt3kYUEJKQ8CSfFfUFEPUXyyajshiA018aINwT97r6odA
+	 XDZcyuaW/vNTUOkt1JSwZz4EHP0BAxOXaIjkxgAN8wpVKP9IqG3v/cMrbGoTanwHIZbso
+	 ZOxvy6oEqbFWkh8V2M85bzcizk18kanY55krYbpkFbo7Ni9zxgBw7d4OtylUXaNQ2Vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374416;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
+	b=mTMNVSaD03JKPx/vJtCDI5jEossJ9TA4C3KztQ7VRIVhH1I0G/zmK4YGHnSyC6zJlFRZ
+	 OcdzNNiH1f46f1fUDLSQ/PhGgSGFRPmlIcIMC/YZ5VMNw4E/z3XbeFSO2g14ydf0MI36x
+	 hRiwR5yNxWJtfTGFREiVcOUgajyXttzT/8w8AfHod2Zow4MOGWZ8bv5UEMMxylf5z1dqV
+	 j4sNo7gz61zs5XQfm20nSwOFvNd0cN/XrLvfCShslxFxmugG6ByJ/vlQGkVGuWvVYckrl
+	 wFmwAzII/81FJBy5D2O+kQrVeBD3lZgrnqmhasHCQd8DkUUkymTdUsjD0hKctpQftOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7130606A682
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7130606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A167A606A332;
+	Fri,  4 Dec 2026 08:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cQcbmnFq
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so64058066b.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 00:51:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796374266; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r+cnp/92lIZBJ165pUGOflvODbAmUPY+GyqoVCJ04cVcUHd+o4erB/5M+oKNQtp+YW
-         iXHtEsG8x3ZP1zx2X4V6dgAfKv5yC3iG1nSdGDowU65oUaBQWnFlG/6QJyGas5RGoVmA
-         XagDcNtuUenLMgVSNOTAwlWTedzl3H4vN1DzsOfWLFGZ9rHd8minAZ7x60agfMcEHHJO
-         pYDTXzYel8V+3+cuQXueMhO6XP/LbA4tXq/lobp33+FkEJvqoMuoceu2Z2A/Xi9CkZ/x
-         yTMFSGla06H9Ovjy6nuljjSYy1Stg1drTjYwX5Q4mQv6Qb6BhKGHbHpVOPawDMBhLnYl
-         rPkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
-        fh=NQnq+2e4ItwRNShmtOVBpelTBtWSFSFxfUZMBVOVjtw=;
-        b=RDdVPcnu53GCwCrWe0asCX++xUMQ/4r1e88j0o6lzVSAdM8Faao0Dx4pqax1LyLGQE
-         vN2vEuwJz13tipYsN0G/WHQpr5pF5o8PbqmVtBHz4RY7eHMRMioKaKXMIHtdjkSkKh3e
-         y87oc3eakCeOKEbOM5YiOeunOFuWhkbrg8RZy/cB8ZyHVybJ1uxiE5ZdfFRviAPiS0Kr
-         wft96R5fg7/T5AFHYR/OscfLDZIOZGyy7824zkihIV0DQdGuHMFwoRyWcBN8WLmkVaOd
-         fwjWuqPXQFiBnf7Wgy1s8VreCGpP+NFZ7I2Xvm/6hZqAiVa5ZEtXneghz+ftDmsiqwc7
-         bNqg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796374266; x=1796979066; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
-        b=cQcbmnFqeowuKp4rZm8BZ49As/f2p3LX1ewfeBFB6Q6366dqShCrh7FCpMgomiPwPD
-         QsUq68UGg+I22SFZaRaC0K5URbdUWL7XI7rdcIcFBWvEqVllf9TmSN1CKd9l6/PUMWsE
-         nY98d6IsbY4/Kgngp2qIMAbHbNDxjOgIgowJE+TBb1HagwZXUXM0H691Kz9SiL+GCA7R
-         NpStPuEVKsaDmLccqeLRh3ptFMw2ZC52bdvmVNGAzfiNRuQMSIeNtXYmLhKsqiqEN6E9
-         zMdGMMofPcPX/gXB5/9y3rJz+mQHudPuoUA/i2bGdtIe2VGij3cFgkm4tBZstf80XpvU
-         AhLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374266; x=1796979066;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
-        b=vgHn98nIxm5Ay7FWiUKmPaflAGUAJKdkU2dgGB5SigR9U1Rx1yKHTGJ8XrnVmm2nnz
-         ZaTXJujXUXe+zxlkrDzHtrWx58H29yxsH33jo0uF0KdQ40HC3gUnI+UYqm7Mi0PPCM1X
-         02+gCLyuc6lY03HMdwVJIQcoHKuDQo2qkyKFXsiwwndfA2iZIkMBXnUZA+QBoW3N2/6z
-         OFiviWLK5flILhubPyBN//Gpo7q+rKLkw9oMNjBC+PUi0vWNIm5GY8Fpwt2d4selrUrg
-         R70bJfWXFgP3dXr36zehx9mqYNAb3Mafx0xlt8el0fFn6mLI4E9juQDs9P9fx8bJ/Dfe
-         2WkQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+VnYKgk6dpx/UF0izNkghcU31MCnP57zkvfBJ+X2NhjA+ifCaZ7sGBW4Oo8ShlHhUOyMzil4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jj7CHVEldMw5+OAWlQUOVo6g2pMbWA6LUqXmW5Jl5lkOMDvZl
-	nFBAzqiQsCDZlhn4cv1EuTG+ovDRt72e4YdUBIernNewdN88MbP1e6wedh87oKPYB4PFnMjGzQS
-	Dl1jp1Ka7OhWTmb9KsSezMutl4+6CvPJYkUWU09YPAw==
-X-Gm-Gg: AZFdTZd/ccwzYjCPZcza+dzXv6ZknYSaQQVSGEvEehaSeYKjNj02BtJDSUYl0gpGuRQ
-	LTFabWMWYCspAWOoNBJw0kQcBmelyr6zjrXoYH06gWM8Et+xaC7m1W0Loc+sA0COapGPtfqdMMp
-	/mKmWvtgC7NvfgiCvlJwmySNrc5p1E8Dlj/xAC8h/PTflGP7v4ZsKI7bQ8pqN5OalbUkKzIbHLY
-	7dK5uFdx5/odOKN/Jb7ObAEblvy+zm2RG8K3Njc3bWPGeh5+MzgmAhI5r2dYOzh1V8P0Xi3dSz1
-	v8AfXEZw8eYdWsvKM/wxDjgx/us8GhuvqulFbCzu2QPmKaol6sGEHAGnaD/Sv/HOqLXQpNlQr8g
-	ESLouauRERNba6BtjqLbLAbbwnxLyxzmF4TyNWr2JGLe2b8qVXIm9Oui3kANmZy8je0kV
-X-Received: by 2002:a17:906:ef03:b0:c50:8d2b:4392 with SMTP id
- a640c23a62f3a-c5262545a9amr69143466b.49.1796374266289; Fri, 04 Dec 2026
- 00:51:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH6idouo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363261F0092C;
+	Fri,  4 Dec 2026 08:53:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796374416;
+	bh=cIWu3a/joKxGoD49JFCxIDTtaTTOI9olxW0glxfhKAQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mH6idouoQnk2BU4xv2X/G6ecYltvBd9lCRHf1wSs5UN6PHhf57+ReiaUO0c6qAfdC
+	 Bfue+B1oNVmTpp2L8eG7mojjLm7ca7ugy/3HOj+CZg/s2TfphgL4PAs7/UQjGeDM0X
+	 DLbs7N6nfg7Ix86eRZX1STOG441Xz21OM7syrfKEJQWc7ZAnYI0ExpAhRkGGKqwYWy
+	 oo3+8j5hB6A1Tog9ebKmv8Yh8CaxkAOrDtoyVmiJYYLKtUBN6Va9NtCtCYvPpdIxlO
+	 3FBZ6F2Ta5JYV/vVlVs9hVMxjQXPVb/WyX6tJP+yOsMmqifNL1KpMZkmXmWTbFOGMy
+	 JI/3VIlN+Yd5g==
+Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
+ promiscuous mode
+From: netdev-bot+sashiko@kernel.org
+To: alexander.sverdlin@siemens.com
+Cc: netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kmehltretter@gmail.com,
+ haokexin@gmail.com, lgs201920130244@gmail.com, aleksandr.loktionov@intel.com,
+ ilias.apalodimas@linaro.org, m-karicheri2@ti.com, grygorii.strashko@ti.com,
+ mugunthanvnm@ti.com, linux-omap@vger.kernel.org, lukas.stockmann@siemens.com
+Date: Fri, 04 Dec 2026 08:53:34 +0000
+Message-ID: <179637441476.3146.34017527871295106@kernel.org>
+In-Reply-To: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+References: <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,93 +66,254 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net> <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
-In-Reply-To: <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 4 Dec 2026 12:50:55 +0400
-X-Gm-Features: Aa3M54pq9MU_5KFOQ-ycMbeFi0xwsWRAg_XJjyhO_j3aum571I_S39E8Sr4sE5U
-Message-ID: <CAKTNdwELt+WfahUyM9sc6CsAdynvC+wfVWciS877e=d5HQcGaQ@mail.gmail.com>
-Subject: Re: [PATCH v5 0/5] net: Derive stable MAC addresses from a unique
- device ID
-To: Ricardo Pardini <ricardo@pardini.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Ryan Leung <untilscour@protonmail.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Ricardo,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-On Fri, Dec 4, 2026 at 6:18=E2=80=AFAM Ricardo Pardini <ricardo@pardini.net=
-> wrote:
->
-> On 25/11/2026 20:36, Alexey Charkov wrote:
-> > Rockchip SoCs are shipped with a unique CPU ID in their internal OTP
-> > memory, and Rockchip bootloaders use it to give boards which have no
-> > dedicated storage for a MAC address a stable one anyway: they hash the =
-CPU
-> > ID and patch the resulting addresses into the device tree they hand ove=
-r.
-> >
-> > Kernels started without that fixup, e.g. straight from the SPL in Falco=
-n
-> > mode or by any other loader which does not implement Rockchip's derivat=
-ion,
-> > fall back to random MAC addresses which change on every boot.
-> >
-> > Derive the addresses in of_get_mac_address() instead, as the last resor=
-t
-> > after any stored address, from a "unique-id" NVMEM cell referenced by
-> > the Ethernet controller, so that a Linux image can use the same stable
-> > addresses regardless of the boot flow.
-> > [...]
-> Hi Alexey,
->
-> I tested the whole series on v7.4-rc5 on a Seeed reComputer RK3576 Dev Ki=
-t
-> (both GMACs, ethernet0/1; DT for the board is submitted with an upcoming
-> v2).
->
-> With U-Boot (mainline v2026.07) the fixed-up local-mac-address still wins=
-,
-> as intended. Without u-boot proper, it gives both GMACs exactly the
-> addresses U-Boot would assign, and both links come up. Thus:
->
-> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Seeed reComputer RK357=
-6 Dev Kit
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
-Brilliant, thanks a lot for testing and reporting back!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> I also carried the approach over to RK3588 and RK356x, and it fits them
-> well:
->
-> - the RK3588 OTP cells move into a fixed layout without trouble, the same
->   as your RK3576 patch; RK356x already had one
-> - the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
->   (id@a) CPU ID cells as is
-> - the GMAC "unique-id" references apply the same way. On a Mekotronics
->   R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
->   addresses, and so did the single GMAC (gmac1) on a Mixtile Edge 2 (RK35=
-68)
-> - it also works for PCIe NICs: on a Mixtile Blade 3 (RK3588, not submitte=
-d yet),
->   the two RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
->   "unique-id" reference each, and r8169 picks the derived addresses up
->   through of_get_mac_address() with no driver changes.
->
-> So all in all, the approach works and carries over nicely to RK356x/88. I
-> can send the RK3588 and RK356x DT patches once this lands, unless you'd
-> rather carry them, just let me know
+- [Medium] The patch leaves two owners of the global ALE_BYPASS bit and
+  only handles one direction of the conflict.
+- [Medium] ALE_BYPASS is a global ALE_CONTROL bit
+  (ale_controls[ALE_BYPASS] has port_offset=0 and port_shift=0, so the…
+- [Medium] Promiscuous-originated ALE_BYPASS can survive a switch-mode
+  transition made while all interfaces are down.
+- [Medium] After this patch, two paths read and write the ALE_BYPASS bit
+  and its shadow cpsw->ale_bypass, and no common lock serializes them.
+- [Low] The commit message's root cause is incomplete.
+- [Low]…
 
-I believe it would be better if you send them directly, given that you
-have the hardware for tests, while I don't :)
+--
 
-Best regards,
-Alexey
+net: ethernet: ti: cpsw_new: bypass ALE in promiscuous mode
+
+This commit changes cpsw_set_promiscious() in the cpsw_new driver so that
+a promiscuous dual-MAC port enables ALE_BYPASS instead of
+ALE_P0_UNI_FLOOD. With that, frames tagged with VIDs the ALE doesn't know
+reach the host. On leaving promiscuous mode the devlink-configured bypass
+value is restored, and cpsw_dl_switch_mode_set() re-applies rx mode after
+a switch mode change.
+
+> In dual-MAC mode the ALE is VLAN-aware and the Unknown VLAN register is
+> left at its reset value, so frames tagged with a VID the ALE doesn't know
+> are dropped even if the interface is promiscuous. ALE_P0_UNI_FLOOD only
+> helps with unknown unicast in known VLANs.
+
+[Severity: Low]
+Is this root cause description complete? In dual-MAC mode
+cpsw_port_add_dual_emac_def_ale_entries() also sets the per-port
+drop-unknown-VLAN bit explicitly:
+
+drivers/net/ethernet/ti/cpsw_new.c:cpsw_port_add_dual_emac_def_ale_entries() {
+    ...
+	cpsw_ale_control_set(cpsw->ale, priv->emac_port,
+			     ALE_PORT_DROP_UNKNOWN_VLAN, 1);
+    ...
+}
+
+So programming the Unknown VLAN register alone would not be enough in
+dual-MAC mode. In switch mode, cpsw_port_add_switch_def_ale_entries()
+clears this bit.
+
+Could the commit message mention this as well?
+
+> diff --git a/drivers/net/ethernet/ti/cpsw_new.c b/drivers/net/ethernet/ti/cpsw_new.c
+> index 9ea7b6ffc992b..5f0fe96814f0c 100644
+> --- a/drivers/net/ethernet/ti/cpsw_new.c
+> +++ b/drivers/net/ethernet/ti/cpsw_new.c
+> @@ -100,15 +100,13 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+>  	}
+>  
+>  	if (enable) {
+> -		/* Enable unknown unicast, reg/unreg mcast */
+> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+> -				     ALE_P0_UNI_FLOOD, 1);
+> +		/* Bypass also delivers frames of VLANs unknown to the ALE */
+> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS, 1);
+
+[Severity: Medium]
+ALE_BYPASS is a global ALE_CONTROL bit, and the port argument is ignored:
+
+drivers/net/ethernet/ti/cpsw_ale.c:
+	[ALE_BYPASS]		= {
+		.name		= "bypass",
+		.offset		= ALE_CONTROL,
+		.port_offset	= 0,
+		.shift		= 4,
+		.port_shift	= 0,
+		.bits		= 1,
+	},
+
+If one dual-MAC port becomes promiscuous, does this also switch off
+hardware filtering for the other, non-promiscuous port? Unicast
+destination, multicast and VLAN membership filtering would all be
+bypassed.
+
+For example, with the DSA conduit on port 1 in promiscuous mode, the port
+2 netdev would receive every frame on its wire and have to drop them in
+software. Before this patch, the only setting shared between the ports
+was P0_UNI_FLOOD.
+
+The commit message says port separation is preserved. That holds for
+forwarding. Should it also say that the sibling port loses its hardware
+filtering?
+
+[Severity: Low]
+The documentation now contradicts this. The Dual mac mode section of
+Documentation/networking/device_drivers/ethernet/ti/cpsw_switchdev.rst
+still says:
+
+ - optimized promiscuous mode: The P0_UNI_FLOOD (both ports) is enabled in
+   addition to ALLMULTI (current port) instead of ALE_BYPASS.
+   So, Ports in promiscuous mode will keep possibility of mcast and vlan
+   filtering, ...
+
+Should that text be updated together with this change?
+
+>  
+>  		dev_dbg(cpsw->dev, "promiscuity enabled\n");
+>  	} else {
+> -		/* Disable unknown unicast */
+> -		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM,
+> -				     ALE_P0_UNI_FLOOD, 0);
+> +		cpsw_ale_control_set(cpsw->ale, HOST_PORT_NUM, ALE_BYPASS,
+> +				     cpsw->ale_bypass);
+
+[Severity: Medium]
+This restores the devlink value when leaving promiscuous mode. What about
+the other direction? cpsw_dl_ale_ctrl_set() still writes the register
+directly:
+
+drivers/net/ethernet/ti/cpsw_new.c:cpsw_dl_ale_ctrl_set() {
+    ...
+	case CPSW_DL_PARAM_ALE_BYPASS:
+		ret = cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS,
+					   ctx->val.vbool);
+		if (!ret) {
+			cpsw->ale_bypass = ctx->val.vbool;
+			cpsw_port_offload_fwd_mark_update(cpsw);
+		}
+    ...
+}
+
+Suppose ale_bypass is set to false through devlink while a dual-MAC port,
+such as the DSA conduit, is promiscuous. Wouldn't that clear ALE_BYPASS
+while IFF_PROMISC stays set? Frames with unknown VIDs would then be
+dropped again until a later rx_mode event re-runs
+cpsw_set_promiscious().
+
+cpsw_dl_ale_ctrl_get() also reports the hardware bit, not
+cpsw->ale_bypass:
+
+	ctx->val.vbool = cpsw_ale_control_get(cpsw->ale, 0, ALE_BYPASS);
+
+Would devlink param show now report ale_bypass as true whenever a
+dual-MAC port is promiscuous, even though it was never enabled through
+devlink? Documentation/networking/devlink/ti-cpsw-switch.rst describes
+this parameter as a bypass mode that the user enables for debugging.
+
+The patch already re-applies rx mode after the switch_mode writer of
+ALE_BYPASS. Could cpsw_dl_ale_ctrl_set() do the same, or write the
+effective value (cpsw->ale_bypass or any promiscuous dual-MAC slave)?
+The getter could then return cpsw->ale_bypass.
+
+The later patches in this series don't appear to touch cpsw_new.c, so
+this would remain in the final state.
+
+[Severity: Medium]
+Is anything serializing this read of cpsw->ale_bypass with
+cpsw_dl_ale_ctrl_set()?
+
+cpsw_ndo_set_rx_mode_work() holds rtnl_lock and netif_addr_lock_bh.
+devlink_param_set() calls param->set() under the devlink instance lock
+only, and cpsw_dl_ale_ctrl_set() doesn't take rtnl, unlike
+cpsw_dl_switch_mode_set().
+
+One possible interleaving:
+
+rx_mode work (leaving promisc)          devlink set ale_bypass=false
+cpsw_set_promiscious(ndev, false)
+  reads cpsw->ale_bypass == true
+                                        cpsw_dl_ale_ctrl_set()
+                                          ALE_BYPASS = 0
+                                          cpsw->ale_bypass = false
+  cpsw_ale_control_set(..., ALE_BYPASS, 1)
+
+Wouldn't the hardware then stay in bypass while cpsw->ale_bypass is
+false? The getter would also report true right after the parameter was
+set to false.
+
+The unlocked read-modify-write of ALE_CONTROL already existed through
+ALE_P0_UNI_FLOOD. What's new is that both paths now share the same bit
+and the same shadow variable. Taking rtnl_lock in cpsw_dl_ale_ctrl_set()
+and re-applying rx mode there might address both this and the issue
+above.
+
+[ ... ]
+
+> @@ -1769,6 +1767,14 @@ static int cpsw_dl_switch_mode_set(struct devlink *dl, u32 id,
+>  		cpsw_ale_control_set(cpsw->ale, 0, ALE_BYPASS, 0);
+>  		cpsw->data.dual_emac = true;
+>  	}
+> +
+> +	/* ALE_BYPASS has been reset above, re-apply promiscuity */
+> +	for (i = 0; i < cpsw->data.slaves; i++) {
+> +		struct net_device *sl_ndev = cpsw->slaves[i].ndev;
+> +
+> +		if (sl_ndev && netif_running(sl_ndev))
+> +			cpsw_ndo_set_rx_mode(sl_ndev);
+> +	}
+>  exit:
+>  	rtnl_unlock();
+
+[Severity: Medium]
+What happens if the switch mode is changed while all interfaces are
+down? The !if_running path jumps straight to exit:
+
+	if (!if_running) {
+		/* all ndevs are down */
+		cpsw->data.dual_emac = !switch_en;
+		...
+		goto exit;
+	}
+
+That skips both the ALE_BYPASS reset and this new loop.
+
+The sequence would be:
+
+1. A dual-MAC port is promiscuous, so ALE_BYPASS is 1.
+
+2. All ports are brought down. cpsw_ndo_stop()->cpsw_ale_stop() only
+   sets ALE_CLEAR and clears ALE_ENABLE.
+
+3. devlink switch_mode is set to true, which takes the !if_running path.
+
+4. A port is opened. cpsw_ale_start() and cpsw_init_host_port_switch()
+   don't write ALE_BYPASS. cpsw_set_promiscious() returns early because
+   cpsw_is_switch_en() is true.
+
+If ALE_CONTROL survives the soft reset or runtime PM idle, could the
+switch end up running with ALE bypass on while cpsw->ale_bypass is
+false?
+
+Once both ports are bridged, cpsw_port_offload_fwd_mark_update() decides
+from the software flag:
+
+	if (!cpsw->ale_bypass &&
+	    (cpsw->br_members == (ALE_PORT_1 | ALE_PORT_2)))
+		set_val = 1;
+
+With offload_fwd_mark set, the software bridge would not forward, and the
+hardware would not forward either. Before this patch the leftover state
+was only P0_UNI_FLOOD, and cpsw_init_host_port_switch() sets that anyway.
+
+I haven't confirmed whether the hardware resets ALE_CONTROL here.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203080514.577407-1-alexander.sverdlin%40siemens.com
