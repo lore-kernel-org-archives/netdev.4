@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364541;
-	b=r3mUJr/gSoDqqlfzQ7QikkOJlh9y4UP9pE2IkAg+/V5O8ie4bpUabxOXaybi43vTQD9I
-	 +P1/039PtNlEQrHnZy051NjXf9dvym51v2yYXheFLm5WX0xHAX5t3XRkfXJYByK3YzN+B
-	 r9vukle2+CVoAZ9PUNL2L+zqbZxIzRvLmlZDj0yhgPJ+Qj9vyxhPNtXGpiCN+q/857klO
-	 /os2I3gVMgFF4Sc5Nkhze+fvJqDbOr15vRweBntTNIM9tPCLiLdxypreB3quYt027lNSF
-	 ZRfSi2CCVdnCeDmoYQ61E30w+egPXxs6wa2g/8e1TTRXljUlUJQi/1TGvACXn75TzfA==
+	t=1796364589;
+	b=vwPjEajLzSU+qwVbt1EelWTZfg28Yq7X1GkFn2d0V6/IIRozdkQvy4hnUbVjUW5EqYyJ
+	 YlRea8RdIS4FZSv/Pz6YGY2NE6RPUYy9NhpYeKrtKfKx92ju3mYQTzR4aeoZbTtvAYHky
+	 u9Kp9AxRwc6Uk77OnNlH2MzKjEaxSn2WMrfMP3uRzL+WRwX9CvOrJ1g6Lm7XPjXEwWgF5
+	 pYwnK0ZoAsADlFJhYdZN1zgFBUCbVm0K+LiCaDJbREUQ4XbeBKNxCu00BNcNsh47jiVgo
+	 SXStvZ/7/BNiVkpd8aNHoZB9QfantIoMlAoPWqhOL/qJQH9ke/aIS/jtPSUXeCK4JRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364541;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
-	b=bAMtX/2I7kOI2lrQbhzwXsvm1aDgT8QR+qc+UI0zvXkC91fUJf7O0sUFo5Cd7s5j1pgQ
-	 8dOdmcr8Z5NPZDwdhyG3a8+EFUWB1Z/s4i5v2QDjuqDN3/KLHLS2A2VA7FtRFJgYTfG3s
-	 ulfkJTsjbNaIp2hezXK593MO8ztPrb8BBSVJVzHZjF/a7qrHIIXsacyyOjwFIXcZXKkBX
-	 7zNMRXW4WsNhdgryZATvLii9E3tV63g2baLNbvF044UsjegtFRzVSDv3LyhNExkItu2wT
-	 2xynRqHfoigrjujU019qGEw7FCfOmnbzLRdmIQG4vqQri+BsYxqtACkM6JP1ddw0rFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364589;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YC64yks4GzCAeKBaYaKlUAnDvuqpS1vzwmEineAX0uw=;
+	b=FF54DYiM6C46FokRRMdqDnZGe5VPGWAxiFF3dZ+gTJ9Uq1nDSbgpgbOvfw6YnBpw5Y4g
+	 84BXbd2jNw1i2/u3lcCOOUhzxfQd5E2BElhyhrTwegKi2s000bKiAhal39jQG4dmZiJke
+	 pt5pFJ2FXhh/snscSJYnHDyOXzaK8AdFP2NTwbJkQLFlEMoqD41OnNrIvKZGnfnCkgL5A
+	 LnL/R8fJAASgdJ1ZztMoVCCg6GxesH2vi+xC6P5DKhOO4pGbCdqtIlat8vVbIRn1B/aoC
+	 5H52G9rcZBfRsCuHca/YkKgyHn7b7DdBVh0LfcXekIcG87ogpeBA981uqv11VbYQMdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n/04j8AX";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LWk6f89v;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B4606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 06:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 316B4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5D8606A322;
+	Fri,  4 Dec 2026 06:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n/04j8AX
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-385d8a00598so807276eec.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 22:09:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364540; x=1796969340; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
-        b=n/04j8AXEShg+OZM694MzfpIPM2iTBQ5UJLylJXqL6Tq5PJpthXsoLA7/gwl0kFwIs
-         6UepbmpsZ6PqJjBqxRyS5wpMuHpgZouKPgxekIkx4cWd3Q6yrdobllKyH1icpb26ZmEc
-         Lk7BCaYis4as6HA83zL4p1NDXdCR3G6udn2AM2IK11IRxyFZwc8fFxL6oHVN5J1uC8aZ
-         eb9tdbK/5KNUSpcnSzl0rJAIYKPgDAnHZ6nMn5S0kNf4hNiW3TV76PHceckWvg+GDgJx
-         BEn28qj9JO28fUtkokmJggnQIVHj1UhIolYXH+8CyLBUkIGTzpjJun+bPM6doXMAz+fL
-         +daw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364540; x=1796969340;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ey674AOnPJXtFVLB83viOgrFZZhWSFD4Dq0jzzRsZQg=;
-        b=xxR361z3IOL7dTqrPxpVJ6+ruqnsups2mbMqArJCSevmAjVdSMIzbi0VQSq2vvGwcs
-         RuUZnbIYIeV8V4KC+4MKhjngB5jfrCOU9ndgdWqBsCWJbQX4HLy3gbI1f2JZzznrxl5w
-         gZfo1JR0ZDckD4EzF/hDlVLRuom4dBfNsdVlSUgmtx2PeYUN5rK+BcJ8pxmd9V4nckd2
-         XHLjBqknB6fyrY2m2zAADbE9+RNaa7PmzKvk+SsH+MrFtxIdMfi0OaD6IFIK5aV8ayUV
-         wBkse+CYgXUqzrsrpm88ThmmjPwSuNcInwZJEKJTqZ3201mzVW+oTDDYdQHHd9TjFsXc
-         XL1w==
-X-Forwarded-Encrypted: i=1; AL+hErFRoxsFhSaPzOOp3Fr3EySAQ7rilPBQ41r19JSWAR5Jm0rphQznRf8hwn8xOtN5PkO1raUVbmw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++qE4TVc+DfjYImVyXfLeZ/q+GnltX7NPznOhlEZVXz2xhcx3m
-	bR3E600rekNeoRqPm8taU01DQYU3cUepOgC98qIkZgkzxKjSCWpttcQSYRYBCg==
-X-Gm-Gg: AZFdTZdeFBJZ0+5fTf5obZJGkGZ3EqIC8KdkFSO0of3jPwCtS5jLsMos77cIMxeeqvn
-	Nl7kXJ9/lKkflMYJiD0UtDp2HKM/8CMhf6hpmIFDVQLTSNL4YM4ZjefmZEb7T//F3F91B6pR1fz
-	J744dH6rzV6PX9Jgnp0YV6hxohwkEVxuaX+RhW6L1fSkTKIJ/NZmx5QOHy7ofjHPx9YtMJ/+6gi
-	nGPtHSmCGWSX/VT5p7wjnoSliHEMYaKeihMPmHeb4E7v6cVCZHQnvtV1/VvhCCbzyfnRXIz+HrK
-	i1nYyC6t01pue7VOobzUr4Q/ekrPPy7cT94EINC/fq5/K5hU93RcowUqZD46Z5hz/YjVRc2upvU
-	GOBhUseQo4MYFZPANsR4/dT5XLJD8epJd70a7rcyWVKnQzBud9/VYfYtdD3u0gCJaG5HUmvFCb3
-	te6r0c2pa+O1tBEY7tuAp6Ai1g9ssDITu6anM9srXF7KCPY+0h1Ph2lshsULCxlFzOtB5+3EsuQ
-	9HE+qVRJDCXpD5RPvjjMII5KclmkylDps+zfrYROAL4z6u2y6pjuDxm258NKBlZ28RKA+6MARpS
-	xlon0k1Uuug8WE+N0H/cYIQUi5i9bSEJd1BdqWlHFRsdEse/Sw==
-X-Received: by 2002:a05:693c:60c6:b0:366:83dd:46f7 with SMTP id 5a478bee46e88-38752164c42mr1283762eec.17.1796364540096;
-        Thu, 03 Dec 2026 22:09:00 -0800 (PST)
-Received: from gmail.com ([2a03:2880:9ff:60::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm5351712eec.10.2026.12.03.22.08.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:08:59 -0800 (PST)
-Date: Thu, 3 Dec 2026 22:08:29 -0800
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
-To: Joe Damato <joe@dama.to>, Narcisa Vasile <narcisav.kernel@gmail.com>,
-	Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Coco Li <lixiaoyan@google.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] eth: bnxt: split TX buffers that don't fit in a
- single BD
-Message-ID: <axJY3Zv8FehWrVQV@gmail.com>
-References: <20261201030158.28732-1-narcisav.kernel@gmail.com>
- <aw8hd3g3MPOv72O2@devvm20253.cco0.facebook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LWk6f89v
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZNjf1281910;
+	Fri, 4 Dec 2026 06:09:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=YC64yk
+	s4GzCAeKBaYaKlUAnDvuqpS1vzwmEineAX0uw=; b=LWk6f89vTDyj7wPWZ2MoXG
+	KwkINuJfw0IVpB0xaxZrrWh0WGr80lh3WSUWROIc9p99oCB0yTiuQ7dgO0qysvSI
+	WA0UJpZBvCbx/DHdwQeWupGEhab2aHRyJtwgShMyOLxGKmI3hZUyi1qUc1frz/fB
+	KWWAkqiHNNDCjh4u5ruc0ORjNqqtMYP6XneWtASv5zlFW2LcRQwhWnD2qfgXS6Am
+	R8HBcIDCSKi88PeQePtmRW4oDRVkf3ev7JdCOqybEq6vmVIOryxZEZrJ0i64pOng
+	TKef24uqnbpyz/Bx5bF/t+NwmVSoCaxVAKg3X18ra/vebHc4vuNjKx5qzzCEG35g
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqger3bc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 06:09:42 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B40nFS21366245;
+	Fri, 4 Dec 2026 06:09:42 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9bg0m-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 06:09:41 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B469fwC16908880
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 06:09:41 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2FB515806A;
+	Fri,  4 Dec 2026 06:09:41 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D96DE58059;
+	Fri,  4 Dec 2026 06:09:00 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 06:08:58 +0000 (GMT)
+Message-ID: <badece4a-41e1-4830-a3b4-9cf0f4e71daf@linux.ibm.com>
+Date: Fri, 4 Dec 2026 11:38:52 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,30 +86,182 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8hd3g3MPOv72O2@devvm20253.cco0.facebook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net/smc: close non-accepted sockets without
+ holding the listen lock
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        Tony Lu
+ <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+        linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+        syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com,
+        syzkaller-bugs@googlegroups.com
+References: <20261204055158.1897592-1-zhangjiayi1014@gmail.com>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <20261204055158.1897592-1-zhangjiayi1014@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX3teI1i5AESdv
+ VdIKZk23WdtkCPfWt1PaiVZk6GuYT4musMSqp4ob1tyxRQJ0VMJ4PXNiYN1ThELF2JU0fzCQaIk
+ aFHpmdw+vuemMLeltNCjdQXDO0o4PTUw+x9PNQgZzYVmW+C4hD+GXupuvpD01YRuUt4zfytMiyz
+ 6gjgue+tlH8DsT9gk3/ZuMlksky0Uu+zWKcGyczNVv/dlLmx9vjYYVwxbGCmDPPPVZD6r3oJnlJ
+ GzbQfgA5MLKfZ/WabXyPK3pMS6jApUqHFPv+tVtJYtTsLHQgRQwf5WwpCPF/X81bKJbME9Cae2c
+ p1xqKpBdFUsz+nnRVMdN4hHFBHCGNHondErLwUbd0FFa0heLjIDq6ilwDlX9vgfy3EaLkA1EWa5
+ +XY4SNhaQrOTObaotFzScGgzzE5NRApXfpMK8cOjI9BiCUM21bZgggNZNAjyPdb5gANbeLYegPo
+ ytrZ19lidfOHpxmYmfw==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b125927 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=edf1wS77AAAA:8
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=VnNF1IyMAAAA:8 a=hSkVLCK3AAAA:8
+ a=qzb9SkrLV0g1AoguoWYA:9 a=QEXdDO2ut3YA:10 a=DcSpbTIhAlouE1Uv7lRv:22
+ a=cQPPKAXgyycSBL8etih5:22
+X-Proofpoint-GUID: gUGj8EK1jXxqDYZv1itkq0CULgGj5vVv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfXzq3/UKmM9jg0
+ Zuug5E/P0MMtMpeWmugS0cJyG2T1K14j6Eh+oa68AGpOpEWlbBhvghganw4Db00sYFDsyvaZ4rP
+ NN1ahPoLUJ7HrPNTIZXjOfpzqljHPPA=
+X-Proofpoint-ORIG-GUID: 5EypXnPvYWOW_4Z3akjLJIKxfa7y3v1I
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040024
 
-On Tue, Dec 01, 2026 at 11:35:19AM -0800, Joe Damato wrote:
-> > Fixes: b6488b161ab2 ("bnxt: Use generic HBH removal helper in tx path")
-> 
-> idk how backports work but IIUC the patch relies on behavior introduced by
-> commit 3cb430e62c83 ("net: bnxt: Use dma_unmap_len for TX completion
-> unmapping"), so i think if this is backported to trees before that commit it
-> might introduce a new bug.
-> 
-> so i think (?) it can only be backported to 7.1 but not further back.
-> 
-> maybe the commit message should say that and add a CC line for stable to
-> let them know it can only be backported as far back as 7.1.
-> 
-> As an example check [1].
-> 
-> [1]: https://lore.kernel.org/netdev/20260518-b4-unix-recv-wait-hotfix-v2-1-83e29ce8ad31@google.com/
-> 
-> All the above said:
-> 
-> Reviewed-by: Joe Damato <joe@dama.to>
+LGTM.
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-Fixed in v3. Thanks for pointing this out and for the example, Joe!
+On 04/12/26 11:21 am, Jiayi Zhang wrote:
+> syzbot reports a possible deadlock when a listening SMC socket is
+> closed:
+> 
+>   WARNING: possible circular locking dependency detected
+>   ...
+>   is trying to acquire lock:
+>   ((work_completion)(&new_smc->smc_listen_work)), at: __flush_work
+>   but task is already holding lock:
+>   (sk_lock-AF_SMC/1), at: smc_release+0x3a5/0x620 net/smc/af_smc.c:353
+>   ...
+>   -> #1 (sk_lock-AF_SMC/1):
+>          lock_sock_nested+0x41/0xf0 net/core/sock.c:3909
+>          smc_listen_out+0xf2/0x4b0 net/smc/af_smc.c:1941
+>          ...
+>          smc_listen_work+0x445/0x5040 net/smc/af_smc.c:2595
+>   -> #0 ((work_completion)(&new_smc->smc_listen_work)):
+>          ...
+>          cancel_work_sync+0xcc/0xf0 kernel/workqueue.c:4795
+>          smc_clcsock_release+0x5f/0xe0 net/smc/smc_close.c:29
+>          __smc_release+0x5c2/0x880 net/smc/af_smc.c:318
+>          smc_close_non_accepted+0xda/0x200 net/smc/af_smc.c:1871
+>          smc_close_cleanup_listen net/smc/smc_close.c:45 [inline]
+>          smc_close_active+0x4ff/0x11a0 net/smc/smc_close.c:228
+>          __smc_release+0x634/0x880 net/smc/af_smc.c:294
+>          smc_release+0x1fc/0x620 net/smc/af_smc.c:361
+> 
+> smc_close_active() closes the sockets left on the accept queue of a
+> listening socket with smc_close_cleanup_listen() while it holds the lock
+> of the listening socket. Closing such a socket ends in
+> smc_clcsock_release(), which waits for the socket's smc_listen_work
+> with cancel_work_sync(). smc_listen_work() takes the lock of the
+> listening socket in smc_listen_out(). Commit fd57770dd198 ("net/smc: wait
+> for pending work before clcsock release_sock") added the
+> cancel_work_sync(). Because smc_listen_work() holds the lock of the new
+> socket, that commit made __smc_release() drop the socket's own lock
+> before smc_clcsock_release(). smc_close_cleanup_listen() still calls it
+> with the lock of the listening socket held.
+> 
+> A socket on the accept queue has already passed that point:
+> smc_listen_out() puts it on the queue under the listen lock and does not
+> take that lock again. So this does not deadlock today, but lockdep
+> cannot tell the listen works apart and reports the dependency on every
+> such close.
+> 
+> Close the non-accepted sockets after the listen lock is released,
+> together with the flush of tcp_listen_work that is already done there,
+> and take the lock again afterwards.
+> 
+> smc_close_cleanup_listen() then walks the accept queue and updates
+> sk_ack_backlog of the listening socket without the listen lock. The
+> list is protected by accept_q_lock in smc_accept_enqueue() and
+> smc_accept_unlink(), but sk_acceptq_added() and sk_acceptq_removed()
+> rely on the listen lock, and smc_accept_dequeue() walks the list
+> without accept_q_lock. This is safe because nothing else adds to or
+> removes from the queue at this point:
+> 
+> - Nothing is added. smc_close_active() has set the listening socket to
+>   SMC_CLOSED under the listen lock, and smc_listen_out() checks the
+>   state under the listen lock and closes a new socket itself instead
+>   of queueing it.
+> 
+> - Nothing is removed by accept(). The SMC_LISTEN case of
+>   smc_close_active() is only reached from smc_release(), after the
+>   last file reference is gone: smc_shutdown() returns -ENOTCONN for a
+>   socket in SMC_LISTEN, and the other caller of __smc_release(),
+>   smc_close_non_accepted(), only closes sockets created for incoming
+>   connections, which are never in SMC_LISTEN. So accept() and poll()
+>   cannot run on the listening socket any more.
+> 
+> smc_listen_out() has checked the state under the lock since
+> commit 185a4caeecab ("net/smc: fix TOCTOU race between
+> smc_listen_out() and listener close"). A backport needs that commit
+> as well: without it, smc_listen_out() can queue a new socket after
+> the listening socket is closed, and that would race with the
+> unlocked walk.
+> 
+> Fixes: fd57770dd198 ("net/smc: wait for pending work before clcsock release_sock")
+> Reported-by: syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=621fd56ba002faba6392
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> ---
+> v2:
+> - changelog only, the code is unchanged: say why the accept queue
+>   and sk_ack_backlog can be emptied without the listen lock, why
+>   shutdown() cannot reach this path, and that a backport needs
+>   185a4caeecab (Mahanta Jambigi)
+> v1: https://lore.kernel.org/all/20261202175908.4136866-1-zhangjiayi1014@gmail.com/
+> 
+> Tested with the syzbot C reproducer and the kernel config of the
+> report, 5 QEMU instances of 10 minutes each: without the patch all 5
+> report the lockdep splat; with the patch none of the 5 reports anything.
+> The net selftests were not run.
+> 
+> Mahanta Jambigi's series "net/smc: keep clcsock until socket release"
+> (net-next v3, posted 2026-12-01) adds a comment to
+> smc_accept_dequeue() saying that the child and listener locks are held.
+> With this patch that is no longer true on the cleanup path from
+> smc_close_active(); Mahanta will adjust that comment in the series.
+> The two do not conflict textually.
+> 
+> AI tools assisted with the analysis, the code and the changelog.
+> 
+>  net/smc/smc_close.c |    2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
+> index 736abfb..2c98b77 100644
+> --- a/net/smc/smc_close.c
+> +++ b/net/smc/smc_close.c
+> @@ -225,9 +225,9 @@ again:
+>  			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
+>  			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
+>  		}
+> -		smc_close_cleanup_listen(sk);
+>  		release_sock(sk);
+>  		flush_work(&smc->tcp_listen_work);
+> +		smc_close_cleanup_listen(sk);
+>  		lock_sock(sk);
+>  		break;
+>  	case SMC_ACTIVE:
 
