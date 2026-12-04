@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366978;
-	b=tlmH90XeMl2vqGlMl7DOAzPK/euPrJ9aKdjEqE8fSNfCVkMtcel92JJczFS8zfS3mUtV
-	 Lu3GhER/8q6e8/L1Z9pqE8EzcWMrCYAHnWz8/s7oNMd0bKq0WUlzt/5NcBowkVVV74Eoz
-	 +t1LiqLYfeOBXwjVzq/a5DdYxD3fz5YOroaFb9fs1loxHhNc3NN5prWel4Si5QvWxXszj
-	 iKpns1iYLTIdpeuScX9/7zgs0V5dkrokg8tzweWBveEATpRNDV0ZksEaIUDhK68DSy0QU
-	 pXIY/DTd9zClfeoXW9R810g60HUvCS4gY/acgvW8HxgTzK+jrxJrVBNev2OKzOpJDNQ==
+	t=1796367185;
+	b=Nn5Thft4/f1EuOAKz71+kLbF3/xx+VE5GIju1XmE5NvTyKpnEuu05u18I8nkC1AEnd2C
+	 KUzOjBMOlQPyanL1+VkqdE08282gzIORQE/U4VvdBbB8gf/pifrWCBeJTc1fLXTfhD5X6
+	 hfIZwplWW0EhNpE0HBN578rIt0KkskO0aY3CyJeylJGKnUvSYatQb/pBIHjTQYCXJH/bm
+	 Dp5FUQorQQyfmVsv0I05VAtt/h89E/LB7FtR5Kjt1nU9EMwLcgfScTqZDVz0WlSE9md+f
+	 TmofH3uMCX8e6kIUGJVd0aBk5F6D/AS6dbvpDM7PAhJe09N68/kOhMDwi6V0PB16Z/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366978;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
-	b=MMU2uMCSM3c4hG70Crs+m2oA8bG/phf468rtWKJ/uEPqMBZaYjohti0ggAWWycrNmH1E
-	 AsJnjNjPvRSbnweyjr0VX27Q9kf0fVW+QAETaJ9oKHdsuXHYBKFI3hIBn2WYHULu9gYxy
-	 YBYjANJ8uI6eu63xO8ksKwZfePPhDANudoUde7Z78NSWABfRZMF2H630sFUWwrl/GPvmS
-	 lpUjcwnNrWozXZIa8NwJDAkM+uDh0TLNDef7xZCR4DSDtYy1utg8/QT1ZIb3fCN3X46zr
-	 13jQbUqjZ44a788kdw7/wsx2J7i9jvL2T2zU2DEKKnCIiTRbwrz4qDngfPsxqC63bSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367185;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status;
+	bh=RPRiJWDzUv/4V4G7QPsCYtKIdT/avYRtwH4OivJsfKI=;
+	b=bih1BH9QD0DIE61tw0zN21Fkahm94wibjuLtGfiEu1Y5k+0ygAccPPXn9Z/3It6YEJya
+	 u3JkC53tfXb0l4lk7hdQhiU3GCw9g87epuiOAQJ5sdYiW9HjcbqwSkOO8GQWNq7S35Mcu
+	 O+PJ3sw4aerpimS0nsvJgv4lamYOQBfDZGI41jZYRhC4fXt6p0Dwd3Wt4BSZ/wQ53z+CK
+	 hSGtUMadYAEcLhlaEfgY/xtNHrHJ8BYcwGtU/nQSdSaIxAOJfo3OV8KjcnNN1krQkGfYl
+	 lSzxVjEMH+HTuwLIPCRgMMKPGXsfojyBWWb4xP7AzFpo15rrOX/4ZE1zFJS7tha27cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1g4.org;
-	spf=pass smtp.mailfrom=1g4.org;
-	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dmarc=pass header.from=jmu.edu.cn;
+	spf=pass smtp.mailfrom=jmu.edu.cn;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF258606A32C;
-	Fri,  4 Dec 2026 06:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF258606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=G7aThqcx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
-	s=protonmail; t=1796366975; x=1796626175;
-	bh=mWgOF1RmDuD9QWCicwYjd2zI0ye5UP/uyWRGMmTNmJE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=G7aThqcxZevBPkKgaBB/hhMqHejpdp6U6knWaooI+E5Whf06L7cBIYy/EZZJ83Cq8
-	 nsawHosXUum1UQTGkXcrOWpeQyW4YtwKKTUqYwp+9TpKENhd8jXhl6det56y/P6zXt
-	 O0gHWo3WfckrYAaQecb+HNOd+42Te7xjxUGa++D6ITbjA0AG517wUw4R8Ni38pm/NM
-	 Jglwz7NGjOHuLcPyddXkAswewP6mKXGkc0oBScA1jOErFWbyfoOVAG7hiLKi8vjESK
-	 aAYxnEwa/lUo/fPPxELWI5RKc0AKdv5C5r2fffiHmniMC9UKocotPAQOkf+vWxzhom
-	 Gls2GSeewPD1g==
-Date: Fri, 04 Dec 2026 06:49:32 +0000
-To: netdev-bot+sinfo@kernel.org
-From: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, martin.lau@kernel.org, kuifeng@meta.com, Alexei Starovoitov <ast@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same instance
-Message-ID: <bLP1Wf39iCbr7qojSmxLVPMZ3f_gVM18NMbCCC4o1pEpcAxhGptWg3hOaDZE0TuItDdsysv1cjFPS1vMQnht5rDfADViIf6AAabgwykKavM=@1g4.org>
-In-Reply-To: <179636681177.3305.6291918735910856287@kernel.org>
-References: <20261204064347.1236840-1-p@1g4.org> <179636681177.3305.6291918735910856287@kernel.org>
-Feedback-ID: 8253658:user:proton
-X-Pm-Message-ID: 2bf161da7abb53b86a7e260bc1384ce88026c7dc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D073606A322;
+	Fri,  4 Dec 2026 06:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D073606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
+Received: from Vostro-3710.lan (unknown [14.220.232.40])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 5716640ba;
+	Fri, 4 Dec 2026 14:52:57 +0800 (GMT+08:00)
+From: Chukun Pan <amadeus@jmu.edu.cn>
+To: netdev-bot+sashiko@kernel.org
+Cc: Frank.Sae@motor-comm.com,
+	amadeus@jmu.edu.cn,
+	andrew@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	hkallweit1@gmail.com,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com
+Subject: Re: [PATCH net-next v3 1/2] net: phy: motorcomm: add led_brightness_set for YT8521
+Date: Fri,  4 Dec 2026 14:50:50 +0800
+Message-Id: <20261204065050.1106590-1-amadeus@jmu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179612268917.3146.3443593330313080426@kernel.org>
+References: <179612268917.3146.3443593330313080426@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,30 +60,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa23fd3d8a903a2kunm693b678f331b1
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGhpJVk5JQ0NIGEhMGU4aT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
 
-On Friday, December 4th, 2026 at 12:46 AM, netdev-bot+sinfo@kernel.org <net=
-dev-bot+sinfo@kernel.org> wrote:
+Hi,
 
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
->=20
+> [Severity: High]
+> Is the MDIO bus lock held on this path? ytphy_read_ext() and
+> ytphy_write_ext() are both documented with:
+>
+>  * NOTE:The caller must have taken the MDIO bus lock.
 
-Found while auditing/modifying tcp cong.
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. The
+> existing LED hw_control callbacks also access the extended registers
+> without the MDIO bus lock.
+
+Actual testing shows that MDIO bus lock is not needed here.
+During testing, this error was only triggered when the
+LED0/LED1/LED2_CFG registers were written simultaneously.
+The current code only writes to one register at a time.
