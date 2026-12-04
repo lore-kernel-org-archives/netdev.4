@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409785;
-	b=kjxqYMleYNYA08qq7a0mZ3EoyuQRvBWStQ2Wb7siXmbaoRq4/jpvbArSAqEF80jEIVTm
-	 I9J2KyM7QfSqMeFDU8ge/WqWoRkVegHb+z6zzrMxqso6C2HNFw1woo8eafnSGReHOMIYz
-	 TFN/lT8xYKQtMQwVhidrcNPoW8UUcm49yZNOmb28EeFwxnU5g471sEwDAzAgDhq0/BNZr
-	 Fg+PDASshuN3t38ymoHYLHBwaEEFmPKOX7OBw3Jzrid+30tx93qjO5L+R4RM7KrP9wHKc
-	 D+b9/p9mrhDhnvEk9PBOrxQhBJM82CrcPw4P2TN3YEWs/3tHdzcvAmWDWhd75nfH7VA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409785;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796409872;
+	b=q0s7io4WTlPg1p3aiOYH0wZxRLEikJGiYuOf5qpCeOo37lz7UmySubcFEbVis06OX8Dx
+	 uuzmALCIArX2zpyvE0Qx20vbzVBR3g9aZNZEnqxGeRnazYNktWNU+B493coqDOw5cYhVq
+	 UJChj30Ii/xofDGUruYxr7W6d1TwgLfkLuMq0I34n5dUkrs6BaEbEQN9iwhzMIjH5t0Cq
+	 vf2eVFuBRfxYiLnjpWef+ea/Zc966fi1LD5pXfpBlVVs2ZibWMhvb9mbLo8bORVEgqwG1
+	 vhovXOT77FvhPpdfXu5dOPxN9hFoy6CKwPgTrbRgyY0tKb5ztVbAdU265l9rQb7TQUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
-	b=JkWSSKZmjNRrcsrz4K4lbaZE6o3GyIXXtqC8Szq6NbsaAUF/PtEw0XmDaQiGtlhZJabS
-	 q2tcOKwIO49KHWeCFLbVWziPtOtIfANEGNemYwMtgljDV/gAD1O6Ay2HM2pY1UvTgw9As
-	 gtZbFjWfCZbiYYqgqsbArIHSCLRXHki1whgINsHlK5KxPfwOETB8UREnDq8x3FuHEFy30
-	 /G1CW5CSMZ6G4obfyfnaOH2+ag0GkxVQyC0jYlpMRTow3lbRlIVmvmQho9CsVXJScqoVg
-	 CkON5vuMRAIHPjTTV29HV2CIrsxNmPvZOGxtcs7G6ETSTqFEhM9FnlhkS3dS9wxX1+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=peVNkRZH;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kc0qguF6R9VVnJDgzq57H8c4g/zM+nIBF7Vx8OgVwCg=;
+	b=M4bWHX9PdKc/YiL2/dpRqo0mJ64d6xOHPkNxtQ2HHjDOj76RoQK+1eYVz05cDLkx2fBW
+	 XEsSog+bACt1sD9uWtaOmGTUtJuoB0iIWkU56NjpZMd2ADUvkNG7JURJ82uzfLRiZD9Ou
+	 QlX9YfTBUTeYOkAiVY9u+bYP5xb/79LaiZExHuxj34VTcFDR6BrHnoIAz2UUZgx7dJDUP
+	 ION8nav3ML+gzuz+CYHPD6vvHyCjqKUmUYZauzOuYnDFRTL2+TiSvjISnBLBh8AEXwa/i
+	 AfBXNta4wyWubm5sp1SXpMCzH6RDbK1+SRckqYbUOcCei5aTM1AMSf03qTPLgFEr4QQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dw5KeOah;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E732C606A696
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E732C606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53939606A332
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 18:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53939606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=peVNkRZH
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55ade1de0b4so11182641cf.3
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:43:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dw5KeOah
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so766a12.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 10:44:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796409871; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p6IkRbLbU9XyAI0jhyFSMG7j8rfpafxJ482d+DF/kCB2qJQ5azY7dXof7aRikglbuP
+         ZrhbuCNKdp+W9UMjW3ercr+Dc6sMI4NghbY+A1mgOBNA9enGHPK4Weg4WYqV7R2LbGHd
+         32TH9Kzo1C8k5QzD1dMNEFp3DCXWc5o5jM0l+gKMNetIb0Kf3NEDO8vsQcDokSytL50k
+         MsogKAnXNfLL80X/u96hATDgHk+pfMFOXxSTgL2npErGNIjRedB/jl3/ogaqQvxjFeLT
+         jLIEyreo6gK3W6UKgxdtziJ2C6MsptoLzWGAivX7qfFIKc4U6qYiq+eM/6ooEiFC5Ayo
+         lDWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kc0qguF6R9VVnJDgzq57H8c4g/zM+nIBF7Vx8OgVwCg=;
+        fh=11bw4lRRNZ9t72EeX5ACafCpgbysXkIgLqkBoNJtylc=;
+        b=WggP8RV/uL6eGd1tk5YSpYToXeY0A/nW8mkqXli61zGTMDPpKnr3zK6xIigxy+S6j3
+         0StN35FcMiiNReoFgq+WKg8ZqzFi2VBqj9JzwKPTaZnP1m8cH8BOZRnDlJjtxEsmt0fw
+         qbApBcrisvFGDUQIEliHCyzzRVmEmM/8rChcRz+xB5aRA8AYdhkX0xKT5lB0ojG92KRN
+         idQmSaPXaUYnlN1qFHQXcCfs/odou5ecoAkymqCinsx1kRpi9LxPCR4L83OyK7hMsfZU
+         skUIdFYdsQcmlx9u0V/mvUrm0loRrYt4Wx7hKhrU8/OMr8t8taIfHrtMxYqmvqYS4UQM
+         xOiA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796409784; x=1797014584; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
-        b=peVNkRZHbHvtaiF2fZu+iAIj5Ok4Fr4QlAJjfP0rFoyhPcGl1u2RZ2JP8i/DoLF0aS
-         ltuAY4XdrvYjEVLdSMza3KEc/W0ukISfEFhY030UtlWxL9qgDAOk+4TpV5EjcU7ywcMo
-         Row8RHc6Vby6NgxZvvZRu2AYcdRtHnUb3QIC1u1aulixRy0I9VnCD7HOC7r++73aiFZY
-         /xWs/drD5Fr+28FpKbI85lpGzvig9O0Fk6AL8iLXd3AqPu1o4of22bMnQkvElmLffi0J
-         sl2f8z8+abB1Zm6hXctmyOMOHgYhG/h10pMfbaap38qTs4mVqdrmFvx8ifLvzHz9YPnZ
-         LOsQ==
+        d=google.com; s=20260707; t=1796409871; x=1797014671; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kc0qguF6R9VVnJDgzq57H8c4g/zM+nIBF7Vx8OgVwCg=;
+        b=Dw5KeOahmnGi+Wz1EJICH1Tx+3BuEPg4q3MuxZY0YkM6/Kb0tueLpn1KcEbhuq8e9K
+         riazOCfyYGwTGWca++QFw7WSfWJr0sTOlLj6h+vk7Bn/onzU9TE0NslEvzICue6mId2f
+         Lwcyd7buOJyr6cpnrWVXH2RnVI6puY+CF76jRMqAdJV4msW+cm3D+X6N+jHkpqQH9XqW
+         HquXwqngrqDZj0GTndubnjYxToSUYWADCTh82HUqI5fKxGkByx7P7yiw7Y00vEOjK34B
+         vWX0CruCk1hnENqO4HLQoIQ4ZmoG0MNvpCDewfEOr8b+JOS0nJrJCi9fHInhLGYWFshT
+         Vsug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409784; x=1797014584;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yl9NdLQ4WiWq3UHqLJuqH6oea88he00CabNlFVYEVXI=;
-        b=k+snare6a+gJ8D8lFuVlV4JJFQ0oQjS9sQgyoMlYa7bRA1vkyQ0UHo3nvCbfoCUWq4
-         b5KhWF0AC/RDYiyFDNciNvf4pMa9sLgYelwhREN0Xbjok25SRoSsJ//XUa+6abPWd63b
-         DPHFMfCCeZB8CU1buRUYeKLo6v0HHzqvan8n8tBiHMwwjRnqRKiJnJZiRftWqbWAc/59
-         tSYP0/bLedBlOgXN50m/72V6zhNfKl2VlY8EorxGwyT1KpI+zKHkk5jpC6IFHr7lH/ma
-         VGr5IfdDk+8dxcLb36l6mT2BhFQ0eGT14vmxlUvwPlFsHALZz2il8iPN486irwsda9fO
-         VaDg==
-X-Forwarded-Encrypted: i=1; AL+hErFJyZZRWvoGmgOcgFcVbrjwiKB8hk19AS1WsXp4RqupNtCc7hi8Q3yU0hhmGihoV+7c3kRUOCA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9s/+phPesyrqMHhQ0cmiZWntZkX7xhRo1+hd4z2YyGo6NmGG0p
-	eKLTNzWVRXGADuOFQpzZnSfJmdBvwB5zS44oOIgMWJm+LVT8Sy83318KZ6xuqmhmTao=
-X-Gm-Gg: AZFdTZfK2TcdVQxCPiqbRdb811G4QRjRYO8+hjkF1HnXxbrmRyn4sRKsVz7FSncVTxb
-	+786OVrhAbni597MFsBbbijphHwGP1JniKVWR2QL1cpGF3CM2wMfut15n4iIjFICbnq+VKm98Oj
-	GpBUvBQ4Lte+Y5L90h1lOS2RBJbU6Ofq3MKOobclpi4n4oqJG10OqHaH9FrMpXFPa1a0ZDMWOG6
-	96qiCe/XSK2M44+CIiOofgs/wagaGe8bOb+d8aT7F6X1Fh1RFDTtsPvERCtN3rJrHfUpkLRZJT1
-	Ezu87Odfc9CMqiRswcFOjIHkOjWphIqqgsVsFmaxz1b4LqyNJqJDoTvob2xxBS643htbTBt2kq0
-	c4Xi3x2475BxgJR+V3AqZR7xs4j4Z/Swu1BtnAGjv3tviG9XQmgH1LDsHp0O1qWZSaVP4ILkf+X
-	ej/t9/oHE2DtMlx5KXhhZRrbCOnqqia+UfQr6j5MkhcVmyTwk5+tg8e3JUUkZv5179vlWvBO0GK
-	SXWUCF1kQJAfuonUYHQ723toXTVSurp30M7g1072X5tpDddL6HscJGiSqgSDtfGsjaZ2HbrdYR5
-	ffD2/DZczGjOzct6kN3lbF56CXQE5xXKuEeTC6JIVS4Go8HebYYqPN8WoW22oJY6LCT1ZJ5USuI
-	=
-X-Received: by 2002:ac8:59cc:0:b0:542:d089:7b11 with SMTP id d75a77b69052e-55e38fa7ba3mr45622491cf.77.1796409783811;
-        Fri, 04 Dec 2026 10:43:03 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:62:766c:1c4a:276e])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627a5sm28540906d6.10.2026.12.04.10.43.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 10:43:03 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net: mctp: Reject duplicate wildcard-peer binds
-Date: Fri,  4 Dec 2026 13:43:02 -0500
-Message-ID: <20261204184302.70865-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796409871; x=1797014671;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kc0qguF6R9VVnJDgzq57H8c4g/zM+nIBF7Vx8OgVwCg=;
+        b=j5W2ZToNGws1FfENG36xxp/GGyiUcRJDM2MkSMTUSeMX2zV/+rvvL7k4uVzy1HkLm8
+         NbK55m6gFUX/1Lp5FyH+xQAhspZ2U17V5Ldhs9nctK+BUp+NnHccB4sk0s0PQfBme+gz
+         nfgVrTYnA7fLv8YxdrKktidQu99dDViO+ajX8LHJb1NOT96iUI6ZD8/J+AZtl0HmstWO
+         xR+PsCq59xYE73cEFbPZusKTPs1gBnxA19aK0lFvDIbxm144VTYrQiND2zTf/h8WmnzC
+         yYKlj4CBZURqgGKWUggbYvrJeYdcqnMX0ph0QaXml5vpKRBl1H1Hf1eMeHOQY7T2XUGw
+         nKhA==
+X-Gm-Message-State: APuU4Z+lHmwKa0j8je2tkWiK9nljsLDLAkkIxD0S4zbMY7As9zvRH8c8
+	9HA6i0XUo7sW0VQbAE9XGD3ymK5o6qqLcBeCVyVykqIWVAS/Gg4mu9mjR8CRkUYmMIFfZxXVMCV
+	cUiFcGmM9ULd7+6SaIAzGrA7oo1gWP6N1WcpJxqo/
+X-Gm-Gg: AZFdTZfQYmIO8+h3JtdSNMwWpnoJKxFDOI/lAVkSwgAmBA7Qz2q8fEhDmn4DjmHij8F
+	qZirYgO+U7muL49P3+TpP2vc1NSiAmcEld4mBeQOOw4iNkKaQDNwosSKA41V2Ha7WPmVsr0X4t1
+	nalSaFhrjpWVt4sG5ejEPXxObSvdY89DvwZRdaNkiTMNbgguHuNdw5YbQxphbkYJ/tvbxesb4Tv
+	80KfE7+VyBtmJcR1WJY8QUp5UfxhXfr4Dbg63+HkF40wJ5SMLNMKL96h122zmLzM5C6WDqugQLS
+	B3o3pSZF3da1x5Rpj319/nIr/6otzYbgcdkLARCWOXE3Kh4lLQwZjA44KzQxHs5BqUicYqUx+h2
+	T/DOdmurWwxSng+qipJGK9UkQLslS8HFrMVDYehfhYS5q75xaIN5Uu79ABn7mrQu8jJEYrGAWoZ
+	4O/H25YdFXizmy5KfTyeWTAV4nr7Qv5LXOpWBuuNQII4COr2Q=
+X-Received: by 2002:a05:6402:c9e5:b0:6b7:91a7:a637 with SMTP id
+ 4fb4d7f45d1cf-6bcd92cda85mr1446a12.6.1796409870239; Fri, 04 Dec 2026 10:44:30
+ -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,63 +104,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796329894.git.tavip@google.com> <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+In-Reply-To: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+From: Mina Almasry <almasrymina@google.com>
+Date: Fri, 4 Dec 2026 10:44:18 -0800
+X-Gm-Features: Aa3M54qqU9hYHbRwXzCOGPR3xL6m6v6JFIFOHjLGE62Zd1q_XcWkTLonkXePz1M
+Message-ID: <CAHS8izMXVVtucxWrAn5RWsV8Rw2=SNep8JWtp3b16yjqUEh=yw@mail.gmail.com>
+Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com> =
+wrote:
+>
+> Software kTLS receive parses and decrypts TLS records on the CPU,
+> assuming queued fragments are readable struct pages. If TLS_RX is
+> configured on a socket with unreadable net_iov data in its receive queue
+> (or receiving from a devmem RX queue), tls_strp either anchors unreadable
+> skbs for CPU decryption or triggers warnings and advances skb lengths
+> over uninitialized memory when skb_copy_bits() fails.
+>
+> Reject unreadable skbs in tls_strp queue validation and abort stream
+> parsing cleanly with -EFAULT if unreadable fragments are encountered.
+>
+> This issue was found by code inspection while developing per-socket
+> devmem RX and reproduced and verified with the accompanying devmem.py
+> selftests.
+>
+> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
+> Assisted-by: LLM
+> Signed-off-by: Octavian Purdila <tavip@google.com>
+> ---
+>  net/tls/tls_strp.c | 24 ++++++++++++++++++++++--
+>  1 file changed, 22 insertions(+), 2 deletions(-)
+>
+> diff --git a/net/tls/tls_strp.c b/net/tls/tls_strp.c
+> index 53d3256d0114a..a9e49384a1692 100644
+> --- a/net/tls/tls_strp.c
+> +++ b/net/tls/tls_strp.c
+> @@ -45,6 +45,11 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct s=
+k_buff *in_skb,
+>         struct sk_buff *skb;
+>         int i, err;
+>
+> +       if (unlikely(!skb_frags_readable(in_skb))) {
+> +               tls_strp_abort_strp(strp, -EFAULT);
+> +               return NULL;
+> +       }
+> +
 
-mctp_sk_hash() hashes an unconnected socket and one connected to
-MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
-matches both against any source EID. The duplicate check treats them
-as different peers, so a second bind() with the same net, local EID
-and type succeeds when only one socket is connected to ANY.
+Honestly I think these explicity checks in relatively high-level
+functions, I don't like.
 
-Compare effective peers (MCTP_ADDR_ANY if bind_peer_set is clear). A
-duplicate bind() now fails with -EADDRINUSE when only one of the two
-sockets is connected to ANY; it previously succeeded.
+I think in this case for example the real problem is that
+skb_copy_bits is failing. Lets make this call site handle a generic
+failure instead of explicitily checking readability.
 
-The issue was found by Claude Opus 5.5 and Claude Fable 5.2 running
-Quality Playbook, an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix and this changelog were drafted with OpenAI GPT-6 (Codex) and
-reviewed by me.
+Probably something similar should happen in all the other callers. I
+think the call site should detect some skb helper failing, not
+checking explicitly for readability.
 
-Fixes: 3549eb08e550 ("net: mctp: Allow limiting binds to a peer address")
-Suggested-by: Jeremy Kerr <jk@codeconstruct.com.au>
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-v2: Restructure the check as Jeremy Kerr suggested.
-v1: https://lore.kernel.org/netdev/20261202165000.49967-1-bugs@stellman-greene.com/
-
-Tested on net 3c8881ee9806 (7.4.0-rc5) in arm64 QEMU with KASAN: a
-duplicate bind() succeeded in both orders before the fix and returned
-EADDRINUSE with it.
-A reproducer is available on request.
-
- net/mctp/af_mctp.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-index aa22c0860712..ff4adcc12967 100644
---- a/net/mctp/af_mctp.c
-+++ b/net/mctp/af_mctp.c
-@@ -728,13 +728,12 @@ static int mctp_sk_hash(struct sock *sk)
- 	sk_for_each(existing, &net->mctp.binds[hash]) {
- 		struct mctp_sock *mex =
- 			container_of(existing, struct mctp_sock, sk);
--
--		bool same_peer = (mex->bind_peer_set && msk->bind_peer_set &&
--				  mex->bind_peer_addr == msk->bind_peer_addr) ||
--				 (!mex->bind_peer_set && !msk->bind_peer_set);
-+		mctp_eid_t ex_remote = mex->bind_peer_set ?
-+				       mex->bind_peer_addr : MCTP_ADDR_ANY;
- 
- 		if (mex->bind_type == msk->bind_type &&
--		    mex->bind_local_addr == msk->bind_local_addr && same_peer &&
-+		    mex->bind_local_addr == msk->bind_local_addr &&
-+		    remote == ex_remote &&
- 		    mex->bind_net == msk->bind_net) {
- 			rc = -EADDRINUSE;
- 			goto out;
--- 
-2.53.0
-
+--=20
+Thanks,
+Mina
