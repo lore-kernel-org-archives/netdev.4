@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.215.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796402150;
-	b=RLPwDQaMjXZdIaPezGi91dO+3zLuCQymQ5/DN/lIxzEarOLQG5erLkpxKl0/pdqvrng/
-	 28hbkaFdK2+XYFQrCHDyf3t4+Ih8ngqL97CKcFvYz44fkFxM6ddaNJ6cgptRFJBPlnguC
-	 n/0sTG3Xy1Fa0/ShB/ulsMrEJ3DIJTuh6PqsYThHnhWsyJAMmL8xcB6PyAAucZZZyLs7Z
-	 U/MuwiiqsWIoBthmpbMj3lRR/8HVz1pIrUYLb/tqKtQ9nYeIQn9OMZHmj8ah9Olyzv8RE
-	 zGTEz3iCr45Ba3l4/kj0y8p4H8FjsD57ZNIW/njHxE8V5epfQH6Vaf3Ss6XEcrikimg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=+gD/CyMyEe2Z8imrKCvdE4wgEXSyM4BmfFtbDGJ8WJk=;
-	b=CJSEvF9qlA1FIIMp7S8ZGK3Jdd3VDD7O7jSDwlENCxLKvPNhkZ2ZF/azvw0hkMXczsKq
-	 5ZpSEfFmGBOFIJkelzh927HcOEoakdxvJzSyNw5eJkby/6gwsKgu1yfsdftzNTeZoBfUB
-	 PLQ+Ui4rYHnxJYkxT+6PASPlBeIc4yy215HxYjQ67yvl6btvL/aXjr9Tck/SFjr+xnqah
-	 ifE9z0eycQcR2eU/FWYr07OwwL3BCpxa5Q+g7nbgWeIZcyRHEsk6z+ZmtM5bblMv0dRfR
-	 YrxdpuNgiW/B0OWcP4YBcNHFLbVw8hyDK0LsQhTo2S4DAk2Ds7COH7JxGJGTBzjJQyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ikotaslabs.com;
-	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=KXOm2DCR;
-	arc=fail smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796402244;
+	b=afadRkM2bUHfRVy6mnQsbVbeV1FoeWaPwcp3+4+sGoh1JevYAgfAF3HGdTqSxyLrycCN
+	 vQrkQPzKyr7KhyA7/L8Lrqji3s24jT7ZTJS/SHqNWiwZnimDnWafGA6krqlarRKorz76l
+	 eSETyHFB+/ZAnL5wthZfebpR7+J8F5b0Lv1H15ZCS8KcxvBnuKNnJWcpEelg9kQ/ZjE/s
+	 mBTL1ZNq6rgNK7+MonF9mdTft+95KYVLcopak6i7s6U/aVjamy+2C1il/N6T9YYPOlrml
+	 +egslo/gHMTk9W3fFyF0Dh2xm+NFkifq3y926SAMEJAIiX21R84f/rvXk4e2Ix30C2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402244;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=sc7fh/e0LNjp2F/zMdpy6Gr2WgVgUz+jvT6usxZio2ZcQtiO9sF/21Fti25HEJhlNu0f
+	 2EQYwrjwPudFRuS04ABewecXqS1R6qJ3RHz4OrQdMn6+gUclmEhQP7ucVxD4Uw621bYIb
+	 /VO/WqWuGa55MTOx7DVe2IePW70WcdXgKZGgmYLCEC/SgywGXN7R3GpFHeVIzvopCB+yO
+	 3pkWcj5GjidWgV8A33i9w+hdfJTizZ6xqskY6NnJI9hc20UbjFHTzjrg286j0p9LeQ9Nf
+	 gKA3Jdr/GDijN/IY0WbzZhXTR+fiEpit5ZAg2VoGnPdK6KFu0WQoPNa8MOy2MwCceag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ioE/469T";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CFD606A333
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 16:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CFD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D14606A336;
+	Fri,  4 Dec 2026 16:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=KXOm2DCR
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso901798a12.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 08:35:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796402149; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HKwCjgjR6NPlMeW2bCXHe63RsbzAYXnHX7DF2ErXeqbHZav75zjyTXgr7OGINE46d1
-         B5NpUHVxsFpkJfD3vjmQnveKKtTNG7zXEm9cqiGu8JHR9x/nxIbACFM+AO42WzPtu8lX
-         p3uFGCHBt2MpzNc6X6Jqj9QDiCkCuhhhwEHtXSqf6lim4alJpuGT2ZHgPsbAzbH7OMlF
-         5bLII7UAF6VsPsRuXIsx13h0pcLRNjskVs2od+s0U89Vi7HJ99YvBr6xL1+wA03OmwW3
-         V/EgM9hnpJ1Y5JjgtTTQGv9LceoWq4Etq++FCVSi6NztJ2q1NHqEFTCpXiHjtTIh2g5V
-         dp8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=+gD/CyMyEe2Z8imrKCvdE4wgEXSyM4BmfFtbDGJ8WJk=;
-        fh=ZJm6C19/hijHkpm/DOeW7dmXCfClaLPlzyvR5Lj9IXE=;
-        b=fgYc3iWQmkmC0REMj+xe5uweY3olhm1yz5atq5Un7jvHupJVzbx1kwOMLYzK0ymiNy
-         8dthjE7c5rMjeeLIYCBHB7xMXEK0S1jKsVMRZR9J1mftTMI6X3h6/RmLAtkODhrhoeEV
-         oURTwPRWQsid+utRa3QA2q1iUy7s0ZrQCvc23puyDSORbrFALPUuLKj9A2eKNqiCAieD
-         tN4HDVt/HSJk3MpfNXj6m8BOSc6NUtdncXzRibfeqjuHZj3kIygEiV67mbTSMcg1Qutf
-         Cu9T1YSe4nSlNw8pAY6vFXFtbqlXmzzUx5YkKZ4IEBdIRN54qBuq6SlPbsBONKcfQ7bd
-         iPPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1796402149; x=1797006949; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+gD/CyMyEe2Z8imrKCvdE4wgEXSyM4BmfFtbDGJ8WJk=;
-        b=KXOm2DCRkEB3N8MTSjGzNUkBlVf5LmJYeznvq+7Xzva6jM00IY7IKeV7dkSCPDuX5m
-         NlxeFuwE2MYKxpr4pCTOSQ80nT/KnKY0Sgg3zF8A+s2DT9fxDsAlS/p9MCAb8o/cNhsY
-         ErPqfhDYwhczY5RiEgxL4ImFoHOMan9BSJ+8aE5E5ocMUj88w+vVQMKZRzr8UETK0eQ6
-         /PoBzXtSPbfPbrCRL2Vh8QAzGMkdAqqLWJ8g/JJWLzpmbP48dWqQgp+nAZ7PhadfRKUN
-         dBJyuI76b6SfZ+F4zcCKe3I+Mk212TYPWZCG4OCqSdeR4SVc/ToCW658bDtn3T0QhQ2R
-         0DGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796402149; x=1797006949;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+gD/CyMyEe2Z8imrKCvdE4wgEXSyM4BmfFtbDGJ8WJk=;
-        b=C+lk7S89m56ghr1H5uD5vRy/3QVf9WKwOhICyQETad1u5VYDpKKHDRr1RHRBm6tJPL
-         wbAncTZ6YbURF/AUG1VVJsNYVrk9IKauPj7/ohr7U62dwY516SWWfQLWfnj6m5OBWrdC
-         YzAkOh8BfQnhFXZsGgzhlVrPsfyPL4pofkxRivr4MNZtWXuNRQuLK13ZIVeLq8oLaKOf
-         LsFFrPWaCzkhPwWDkOP6Y9uzC8GNGWaPExN8rRAOZOlBcMstAdX3cp8ThBlRgoLRr0W5
-         D0C3/voYkO0RGXXRCB2MAaeOkMtAhN5P4i2uyzzJ39sudFkmGDW4UYABTz1sUUcI4lyT
-         W6sQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJqMK1lRMLbT3SLZ1E2/XNpMYA9foh1HxZwsDX2Tk9KGINq+wXGS2Me/9E/5BXCl1lHxBt/Gk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOckF4ZneWmVSP4rNwW9PWiHkJr09rmxEKAhdjRgqv6Xiy/j9y
-	Za2MAo6C3WV3o5hX1KJWLQcK4Erurs4VCLsZ8GpxeuiVkd7wa9eIDUkXwj5/K2bm2FKNYpg9qYj
-	mkaP4nqeQDGpVU0soc2jm97y2fHQ6y4S40re7VxlP1OA=
-X-Gm-Gg: AZFdTZcgMqb8Di9LztwvFj1o9Y+BLtupL13ZEE2DfgcT78z1vOAOq0P1TX19/UE9E8i
-	GdnMtlIyqdMzt7LTdDNOibrIuJNJ0FJ1SJiIgH1vIN5rursxJct0+AqSCVKcpBJmeSSBy2h4Gkw
-	gTcIpyK8CFl9J+WC6hWwUvNWwsqleYQrhtT8fKPQQlp97I9jaCuUbcpdJc+5KhtAy6hRwsywxiJ
-	2bKRS7GpZB+tQFp5c0kTFiuMospsL9RbD1sTWODtkZAXpZW5cQIcqhrgR39xmtgDA7oBoAuRS5I
-	oxvLmLakrA50a/HM0bhVlwte7yxeLmvtKop1OsSeEpiMaSjNYVn5j0OCAwFopKULKIoP+ioT5bG
-	np8Z+mZRaixjTZdOaNhJ+WVRK06lDw7T1Jrm6NrPlEwfpWhLuMHN2cli+QY95mK1Ow60t2eJaZP
-	KWgIBlqf+qnMRNb1VtI7ld1WcG/B/8KpllUAFvtzXTG/UFx8rz5AmG
-X-Received: by 2002:a17:90b:3f0c:b0:3b3:fc1f:a5ba with SMTP id
- 98e67ed59e1d1-3b5e0694e09mr2321034a91.44.1796402148697; Fri, 04 Dec 2026
- 08:35:48 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 10:35:46 -0600
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 4 Dec 2026 10:35:36 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioE/469T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8C41F0092C;
+	Fri,  4 Dec 2026 16:37:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796402243;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ioE/469TIXA/3ZNLUp2W5zL8NbpA38N1FUBPo6i1yT0j6hiIxObsWhQP2zuwSNPyJ
+	 +fG7sINYTo7tW+Ik7uJfwBZu6rGPVXUCzf9Nx1ghYUPL2KfsFIJl5DwSt6wogNlMwW
+	 i1FcZaRzludagaPtzeZhsZKFcXGGG57QNzIqSACbdU5mExUmH8uBRHdKe+2RGDDDQt
+	 YdCY+2xNPFU+okccgAHIPJ4Z85yVawHgOBl+pYXlyb6Pw+c31jzGRw5CiLsiRA5imm
+	 H6Hkd3zJ2HKPpR3jbR0e0MM29XzsTQ3syeBRT01Sm/xKsrI1uLU7TvzQZpePaCpU8L
+	 mboSazLEgGFnQ==
+From: netdev-bot+sinfo@kernel.org
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ arseny.krasnov@kaspersky.com
+Subject: 
+ Re: [PATCH net] vsock: avoid narrowing the receive queue length to int
+Date: Fri, 04 Dec 2026 16:37:22 +0000
+Message-ID: <179640224249.3305.2809250812772533091@kernel.org>
+In-Reply-To:
+ <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+References:
+ <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,43 +66,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Date: Fri, 4 Dec 2026 10:35:46 -0600
-X-Gm-Features: Aa3M54rJG6KgIoEAYzy1v0UGuPhrAnvTXc5oNvBY3yZTr2PJmwu6VlZYcol6xb0
-Message-ID: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
-Subject: [PATCH net] vsock: avoid narrowing the receive queue length to int
-To: sgarzare@redhat.com
-Cc: bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	arseny.krasnov@kaspersky.com
-Content-Type: text/plain; charset="UTF-8"
 
-For virtio stream sockets, vsock_connectible_has_data() returns the
-number of queued bytes as an s64. If the receive queue grows beyond
-INT_MAX, vsock_connectible_wait_data() can narrow that count to a
-negative int. Its callers then report an error even though data is
-available.
+Hi!
 
-Both callers only test whether the return value is positive. Return
-one when data is available, preserving the zero and error cases.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Fixes: b3f7fd54881b ("af_vsock: separate wait data loop")
-Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
----
- net/vmw_vsock/af_vsock.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 1d7d53542724..3bfc0bf9bd1d 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -2468,7 +2468,7 @@ static int vsock_connectible_wait_data(struct sock *sk,
- 	if (data < 0)
- 		return -ENOMEM;
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
--	return data;
-+	return data > 0;
- }
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
- static int __vsock_stream_recvmsg(struct sock *sk, struct msghdr *msg,
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
