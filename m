@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416847;
-	b=P39B3pL1SZz2VmtfC/8sHuUYWjzJ3MpdLF23kJnkaIeJaZ5R1eRylh4rbckVG9C9Fs9J
-	 pA66KvXyxqMe1vuu+2DnWgyiv8EPhfrLNlAF+Y9yt2Ctvhu45vejTWlEp6ANLnWPPNz4F
-	 gAAYClCpIL4WPgfuXSeojkhCO04Y4TDVGyMTQBh7d88BbDly5mWQsEhxxDJVsxkDnQsbF
-	 lRwMJA2gjQwx/bQ21HkLNUfxctPNQyou55T7mJG+Hd7jZ7HO8Qyor4LvXtApPq/IyELD3
-	 hPQImVWPcFF2CGiGAayYfnr7Fu9wbik4gBx6uhdYZ5v6cNo2ZAKqRh/O800M0STTMoQ==
+	t=1796417052;
+	b=sRpZJnpcaugf9ibnss/GGGPP24WEfBFkm4+g1wnBTl6nYGZTGRyMPHIgQcx7JkhmuEAX
+	 9dWvHfUD4RoIAckmt3fqD/R4wxXWpC40MTRjwBXtTcEDXZuDv8bCiO+VKyuMy6ImBlqKO
+	 KZ96XLSYp7tOZih04r0+d+Zv4TlE8gIbfT0Q93wsNXqF3Vik5ly8o8UNM/wv30G/tNS9d
+	 I0JKMW1w9dnaxEEEPPSSrlerTF5VO0NunCnP1kAsmSp2AC1Jr664bj3MOQowT3g69u8gG
+	 F+g3+FVWELKTwJAu8jheHAHSH9zBI/VkSaW8akHTO4MkbgxAzIzRKwaE5Y81YqkWrvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416847;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=BBLJlOaaj8TQ+9+OEBQZBE8b0MZf5DZ5xc4fGZ2uh58=;
-	b=ypX2MGjQfPploZwjiH+5BPqHem7s5IRCn9h3RFrBj6dCn55PoxtddVuV7kEV3M9ebmRf
-	 k228uOFGpUct3aNhcbM3C0JYqNr5DcEjL7xhjqK2wJKEoSTULULbflKdmS9DAoe0939Yf
-	 W996KJMx716JpOtOYmq5v2RwbPRWHWChIAA5RvxWX7pvU4Rfm1z4wBsCejH+yvCBLxIw/
-	 V7Fnq/Ik32kI+9nq2yRuA8/cXfAEpcjRxEo+4vsN4Z3rtha32cRcunjDdVtM28KBP5FJr
-	 ssnnloOLEiP2Q2ZsZAMZjC7eXuHcBjJPSqBkJDN3uC8XHeZHoFxnrKeLOnLae70u5bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+	b=edpYzT186WZDEUVAUamimphUaLIjS5K9mOgPu2gPRAjumxVvEJZhRBpnUnDje1jER4Uw
+	 9wfrqNyPxmtcLu0Q7T38qmNlOhyQDdxENWvzlcKm5fklwbCbYToQy1Rm1vH/fKDCcMhuC
+	 rj1JuxoUHDFeBC6ZyTZK8Xe1ovHLJFcL8QgL5/cN5WmS5B0lmAMc2FTWFEptOyduYIgW6
+	 u9oJA9YZPKO4FfQSzh1F94Dj/2+xmyQnsuwcYeTWgBuH2pyVu2Unyemb3nNrHC2mwHHUl
+	 yiek+AR2PNKhJiESA4fvajRHcr6rQuIgPrM+VP2nnpiGyNgshpyyk/Q8VvhR+9nYm0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mnLg+kpu;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83C9E606A322;
-	Fri,  4 Dec 2026 20:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78870606A334
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 20:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78870606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mnLg+kpu
-Received: from [192.168.1.70] (unknown [103.172.5.150])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 2BE2420B7178;
-	Fri,  4 Dec 2026 12:40:40 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2BE2420B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796416845;
-	bh=BBLJlOaaj8TQ+9+OEBQZBE8b0MZf5DZ5xc4fGZ2uh58=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mnLg+kpuVgBW0rkuwiwQXbfXFpE3kJQAl8PKXTtjGPMr10jpXe3vEILpMpxVK4uMW
-	 sFf7CB92Ol4Wd8UEYI2+LHbTw8XXRxDhXbgsxFHeiTWzb16eEUVeJirozKwuX2dWPH
-	 c8KnSPg9c9we+HM3j9+NnrTICDXc1aDak0jObNls=
-Message-ID: <f8fc8b16-45bf-4476-aed7-bba3535f84c1@linux.microsoft.com>
-Date: Sat, 5 Dec 2026 02:10:37 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pF6NHaF9
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e47347279so953272f8f.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 12:44:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796417050; x=1797021850; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+        b=pF6NHaF9RmUIt+ZaCYOTHgs/gTCEcItidrspSyMtCfdruUpuVgP1igx6MYPPmjKm8+
+         61Ut8/jeljLr41BCT5YMLjWOQppvCmz4KzFJizSsQ/HXJFbu0jgv61uJ9eRaX7OZw1Hd
+         Omc8KvdajdL0PjK9Zw+Y1yYR0sgY7EH184mkSTgmwbTnaPN3Ie2DY+Vnx0/4u/v1VRqr
+         zNsoeIX1hn3wrm3ciTQVoRB7Ew8tIthYD6o7drl3K1NrVfnIGwabBUllPHOqds5ZdFXJ
+         DCfNmZPzuTWOnPPBIeGtvcifjLcCp3zn8qy5o+1EsR4EpW4liEdlHpAXEitTMv8zjnCR
+         D6aA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417050; x=1797021850;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhnXq8aeB0U0C6OnQQDMbtvyJ7nsiEuH2v7qbA9Mctc=;
+        b=ZV38aX4qAuEYkQ6iVIMqzAVYqnjq7XW7HOJCqRnDZmxra9hi/l3QAVV2t9mrNHghxf
+         SI9HmXK/G4nLoThjXQOnlIXw5gP7l1PLJklkMZwvMuJKQMLIApQuHfIkaNWvSZUHpYnB
+         P9j3F8iEdlp7oHdhnKZSvz8pgw6tTa/QvuQZ6rs6sS1YEODD0Sk/bgJhmN3CTgf88Bkn
+         WTkj0CIDhvbUED5PzZff8vrhO/GSMItU23x43E1axTucVsrilrX8yShbGdNAgvg6zMwH
+         0rtNb4L/s1x98jeTVMykR+jtjxTSBE1WpuDdO1rfFS/pHnnF1zVCTiE9t5GTsLAFgJky
+         aCjw==
+X-Gm-Message-State: AB4q+uFuqiCVCYutmm5gkCwlfp7z2DO7b5ARAZ2FzPFewjB3/iJjZhQc
+	yLNr5nwVeeVh76bCK1lo1PqlnZg1UIcsTRAMkaq/DxhsjQVBJ29Cp8oU
+X-Gm-Gg: AZFdTZeXdNeIygfcP7WiMDVe6kG3OPeDD/bkNPXumjQyqwXFbdp1z/X4oFhF/88mtPK
+	rVWs4M5/MZ1TUMqU04x4g7S2a8c1ajkne5366Vow5c96I/bLCeRVVsFk5StFOlLs91AcPXQDHAM
+	lGmBed9UJD71tos5zGuTo4h5ZC3HhHEpl8FvW1mAIoVACzMJrG19riymfEDZm3c+ZVVs0dM3a1b
+	f2pQLF/tFRAxezJYvIFBkw6b9ZX4B6O7MvUz4JQW/QiC81Z3RF1TXW7F6ejuiv6jJzOGwpPR7jk
+	OEWRSLui3vDFTt3OykXOzYUx4z8mo006oyzYi1QKAWLc+hKTU7z+idwRG43Rk4taXIgDnNSPb72
+	+vdqvHl9bCbVc/tc0coBishpdiJlOH9/cnAjesVtCNbbTJ1Ci0rahZOCE51us8pg+h7aDTn3j7q
+	04lk1lpeLKjIr860glJUSScw33jgTKk4YSKb9coSAn2Lpuw+oL4DbV4RT0DE7Y7TUQA5ybmdVme
+	almwuMTVGdSjZi/fuWtdmRvWQkNfpqdlCFXTV4dx12dyPGNiKMm4/CEkCTlX0qZ1msgnshTXyQx
+	O/Q7ZyTvEpwJBeRqQ9SCkfclNQQiAvmcRhs3HpXRpRKn
+X-Received: by 2002:a05:6000:4310:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4d1e909af5cmr6429232f8f.33.1796417049882;
+        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:44:09 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>,
+	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 1/6] e1000e: clean the Tx ring from NAPI in MSI-X mode
+Date: Fri,  4 Dec 2026 21:43:55 +0100
+Message-ID: <20261204204400.87468-2-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+References: <20261204204400.87468-1-technoboy85@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,212 +110,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-References: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
- <179637046957.3146.6988724081260927365@kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <179637046957.3146.6988724081260927365@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 04-12-2026 13:17, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] When netvsc_attach() hits its multi-queue error fallback, it
->    zeroes the only cached copy of the RSS Toeplitz key.
-> - [Medium] If rndis_set_subchannel() succeeds and only the new
->    rndis_filter_set_rss_param() call fails, netvsc_attach() zeroes…
-> 
-> --
-> 
-> net: hv_netvsc: Preserve RSS indirection table across device recreation
-> 
-> This patch saves a user-configured RSS indirection table in
-> netvsc_device_info before the RNDIS device is recreated. The table is
-> restored after subchannel negotiation if it is still valid. Otherwise
-> defaults are used and the loss is reported with ethtool_rxfh_indir_lost().
-> On subchannel or RSS programming failure in netvsc_attach(), the patch
-> also clears the cached table and key.
-> 
-> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-> 
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f1..4df17d7baa30c 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
-> 
-> [ ... ]
-> 
->> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d).\n",
->> +				   ret);
->> +			/* Do not report the saved parameters as restored. */
->> +			memset(ndev_ctx->rx_table, 0,
->> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-> 
-> [Severity: Medium]
-> 
-> Suppose rndis_set_subchannel() succeeds and only the new
-> rndis_filter_set_rss_param() call fails. This memset then zeroes rx_table,
-> but nvdev->num_chn is still greater than 1, and rndis_set_subchannel() has
-> already set the real rx queue count to num_chn. Is an all-zero table the
-> intended state for a multi-queue device here?
-> 
-> If the table was user-configured, the check further down calls
-> ethtool_rxfh_indir_lost(). That clears rss_indir_user_size, so the ethtool
-> core treats the device as using the default table. The driver, however,
-> holds all zeros, not ethtool_rxfh_indir_default(i, num_chn). The same
-> all-zero table is left behind when no custom table was configured.
-> 
-> A later key-only update such as "ethtool -X ethX hkey ..." reaches
-> netvsc_set_rxfh() with rxfh->indir == NULL. It leaves rx_table untouched
-> and programs it to the host:
-> 
-> drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
->      ...
-> 	rndis_dev = ndev->extension;
-> 	if (rxfh->indir) {
-> 	    ...
-> 	}
->      ...
-> 	return rndis_filter_set_rss_param(rndis_dev, key);
-> }
-> 
-> rndis_set_rss_param_msg() then copies ndc->rx_table straight into the
-> request:
-> 
-> 	for (i = 0; i < ndc->rx_table_sz; i++)
-> 		itab[i] = ndc->rx_table[i];
-> 
-> Wouldn't that enable RSS with every entry pointing at queue 0? ethtool -x
-> would also show an all-zero table on a multi-queue device that the core
-> reports as unconfigured.
-> 
-> Before this patch, rndis_set_subchannel() ignored set_rss_param failures
-> here and rx_table kept valid entries. An all-zero table matches the
-> num_chn == 1 case on the out: path of rndis_filter_device_add(), but this
-> branch keeps the subchannels.
-> 
-> When only RSS programming failed, should rx_table be filled with defaults
-> for num_chn instead?
->
+In MSI-X mode, which is only used by 82574, Tx completions are processed
+directly in the Tx hard interrupt handler, while in MSI and legacy
+interrupt modes they are processed by the NAPI poll routine.
 
-The caches are cleared deliberately. Once RSS restoration fails,
-retaining the saved values would misleadingly report them as restored.
+Freeing buffers coming from a page_pool, as it will happen with XDP_TX,
+is not allowed from hard interrupt context.
 
-Substituting defaults would be no more accurate and could suppress
-matching netlink retries before they reach the driver.
+Make the MSI-X Tx interrupt schedule NAPI as the Rx one does, always
+clean the Tx ring from the poll routine, and re-enable both the Rx and
+Tx interrupt causes when polling is complete.
 
-The failure is logged. Recovery under this policy requires explicitly
-configuring both the key and table again.
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
+---
+ drivers/net/ethernet/intel/e1000e/netdev.c | 32 +++++++++++-----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 6f85dab5c55c..996bd6f5fa83 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -1934,18 +1934,17 @@ static irqreturn_t e1000_intr_msix_tx(int __always_unused irq, void *data)
+ {
+ 	struct net_device *netdev = data;
+ 	struct e1000_adapter *adapter = netdev_priv(netdev);
+-	struct e1000_hw *hw = &adapter->hw;
+-	struct e1000_ring *tx_ring = adapter->tx_ring;
+-
+-	adapter->total_tx_bytes = 0;
+-	adapter->total_tx_packets = 0;
+-
+-	if (!e1000_clean_tx_irq(tx_ring))
+-		/* Ring was not completely cleaned, so fire another interrupt */
+-		ew32(ICS, tx_ring->ims_val);
+ 
+-	if (!test_bit(__E1000_DOWN, &adapter->state))
+-		ew32(IMS, adapter->tx_ring->ims_val);
++	/* Tx completions are processed in NAPI context, the Tx interrupt is
++	 * re-enabled when polling is done.
++	 */
++	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
++		adapter->total_rx_bytes = 0;
++		adapter->total_rx_packets = 0;
++		__napi_schedule_irqoff(&adapter->napi);
++	}
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -1968,6 +1967,8 @@ static irqreturn_t e1000_intr_msix_rx(int __always_unused irq, void *data)
+ 	}
+ 
+ 	if (napi_schedule_prep(&adapter->napi)) {
++		adapter->total_tx_bytes = 0;
++		adapter->total_tx_packets = 0;
+ 		adapter->total_rx_bytes = 0;
+ 		adapter->total_rx_packets = 0;
+ 		__napi_schedule_irqoff(&adapter->napi);
+@@ -2683,13 +2684,11 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 						     napi);
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	struct net_device *poll_dev = adapter->netdev;
+-	int tx_cleaned = 1, work_done = 0;
++	int tx_cleaned, work_done = 0;
+ 
+ 	adapter = netdev_priv(poll_dev);
+ 
+-	if (!adapter->msix_entries ||
+-	    (adapter->rx_ring->ims_val & adapter->tx_ring->ims_val))
+-		tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
++	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
+ 
+ 	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
+ 
+@@ -2704,7 +2703,8 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 			e1000_set_itr(adapter);
+ 		if (!test_bit(__E1000_DOWN, &adapter->state)) {
+ 			if (adapter->msix_entries)
+-				ew32(IMS, adapter->rx_ring->ims_val);
++				ew32(IMS, adapter->rx_ring->ims_val |
++					  adapter->tx_ring->ims_val);
+ 			else
+ 				e1000_irq_enable(adapter);
+ 		}
+-- 
+2.56.1
 
->> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-> 
-> [Severity: Medium]
-> 
-> This memset runs on both the subchannel failure path and the RSS
-> programming failure path, whether or not netif_is_rxfh_configured() is
-> true. Is it safe to clear rdev->rss_key here, when the same cache is the
-> source for later host programming?
-> 
-> On the next recreation (MTU change, ethtool -L, ringparam change or
-> suspend/resume), netvsc_devinfo_get() copies the zeroed key into dev_info:
-> 
-> 	memcpy(dev_info->rss_key, nvdev->extension->rss_key,
-> 	       NETVSC_HASH_KEYLEN);
-> 
-> The new memcpy in rndis_filter_device_add() carries that key into the new
-> rndis_device:
-> 
-> 	memcpy(rndis_device->rss_key, device_info->rss_key,
-> 	       NETVSC_HASH_KEYLEN);
-> 
-> netvsc_attach() then calls rndis_filter_set_rss_param(nvdev->extension,
-> dev_info->rss_key). rndis_set_rss_param_msg() copies the 40 zero bytes into
-> the Toeplitz OID_GEN_RECEIVE_SCALE_PARAMETERS request:
-> 
-> 	memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
-> 
-> A table-only retry such as "ethtool -X ethX equal N" without hkey takes
-> this fallback in netvsc_set_rxfh(), so it also programs the zero key:
-> 
-> 	if (!key) {
-> 		if (!rxfh->indir)
-> 			return 0;
-> 
-> 		key = rndis_dev->rss_key;
-> 	}
-> 
-> A Toeplitz hash with an all-zero key is 0 for every input. If the host
-> accepts the key, wouldn't every flow land on rx_table[0]? That is the
-> all-RX-on-queue-0 symptom this patch is meant to fix. If the host rejects
-> the key, RSS programming would fail on every recreation and the device
-> would stay single-queue.
-> 
-> rndis_set_rss_param_msg() refreshes rdev->rss_key only when the host
-> reports success. netvsc_hash_key is used only on the probe path, where
-> dev_info is NULL. So nothing seems to restore a valid key unless the user
-> supplies an explicit hkey.
-
-The same reasoning applies to the key as explained above: the failed
-request does not tell us whether the host accepted either parameter.
-Yes, a table-only update or a later recreation can reuse the zero key;
-recovery under this policy requires explicitly reconfiguring both
-parameters, as noted above.
-
-> 
-> The commit message says:
-> 
->      Preserve the cached RSS key and zero table entries on single-queue error
->      fallbacks.
-> 
-> The out: single-queue fallback in rndis_filter_device_add() keeps the key.
-> The single-queue fallback here, after a subchannel failure, clears it.
-> Should these two paths behave the same way?
-> 
-
-Agreed, these single-channel fallback paths should behave consistently.
-I will clear the cached RSS hash key in both paths in v3, alongside the
-zeroed indirection table.
-
-After device teardown and reinitialization, the driver cannot assume
-that the host retained the previous key. Preserving it in the cache
-could also cause a same-key netlink request to be treated as a no-op
-without programming the host.
-
->> +			rss_failed = true;
->>   		}
->>   	}
-> 
-> [ ... ]
-> 
-
-pw-bot: cr
