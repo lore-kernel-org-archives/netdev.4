@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374029;
-	b=Mul0DdOPW2MaDiEaoOJU/e98en9Ntib1FzOdkF3qgJmby6KhFts9VVPUc+BHUVRDFhaw
-	 NUTQza2a4tOui/DaRRqp4eLwTIdiJc1qGhMGN84ehbARTSqPBv5RJiFvYpQuh5aerrLTX
-	 xc7rKe9aV6rgwHpqWWtQPUyn+5pUnbEeX4HkACpHwRpZmYCLXQRiaRI3yJSraYcP/HeBL
-	 +En/CERPS7UAZoRuQSGlQNFC+aYxmdUkp24iCGBtDqjUP9XtshjvLX7fgKA8ZDgNNlUsU
-	 ivQT5MT93um9uVG/33Vf4ijVD4Kbk10tfKum9TktwZnwrqd+PpJDDnmmzK57cYzif/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374029;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Xwi0G/VJTaJpVhIDoPpohCK1QvPx1LEnAwH1lIofpFg=;
-	b=lw96QTEFgXlPTK3hfLJbH10RDEvp8N0e3/d56MKDTk1xS1wcO0BUHguTFGixHgwkPbF1
-	 vZcj3f8FwL87MKZjhRr7BsVsm6EOoDwL8kHAECjXiAXe9a0XPoGFjYrzx9/0abIbcowkv
-	 vBzqJRYaGFFoRLFRDyvkeM7F/DllEOWi6qsbBDruyrlNcQvqVyvig1f0yik6op1PmUOq3
-	 mThOUqxZjU5o1iL7FsmcvYnTlef0qGiSU2tssq2khkRDOb2LrMcp+vreRVKcIzCJZwCZ+
-	 YDKgDNf6+m8L2lkTv7xlu1zGbu+wzZ7iVNbK7DsATxMmTB2j9XaglHpPV/d1gA/4CdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYLk+B8b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796374268;
+	b=kYKgIHytzj02Ej3jXK9osA+9i8DGzcUbzx7mB8kyjZ0e29H/zzVDhysmcYBhr5WtxA99
+	 9dJH1Ozq9Zu2L52iki/xMZsL/n8dDOiskZC/VctLyL2w33k2qbrvEbicVtsZ/VVJ2+rzk
+	 nEu0GLPx56UjxHefNiNJQcXHCEwPZMtJ7XibwXZylWAJ9Ypa6gORLQxQtiqq/8mcQbLWM
+	 UvXjOAxpKXb4EIGsi6VuSJhQ7b/ohmKA1rRFlQyWtc6svu3hAdc7wSdIb9DZh87LDHpsa
+	 xTyHGXw7RJhhruClYx9uBDLr9SaYRlaiQCgA7a+tfGlbwAZu6doBgKliPCmmOaClqtg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
+	b=AxGRUQn9Hwp/Nj05yUQvv1cB+BkoJ50CtEbQTmeBRo3l2pOmGQgt4fjWK3zaJz1tEmV2
+	 xXrGt5XyEHD0Mr2YhNucYYy5OSTKOep/Np9B74EpEsNHNwKC6BJoFrX8NacoACWD8RxlY
+	 GtovL30F3serOYfu7ucwYDepUdoNn+nA+689Nyk72eYMdEqy+3M2c8yszv69JWATVaCR/
+	 ArsBHFDMse165D2R5clDDYL3de2JJxMoSNQOzJcxSXvOPqbyjpj6Z7h13iuvkH35bI7OF
+	 CR5PcugD9ZMOH0g+kmKMUuq8hA6Ldy+3i++r6Cza0v4m8TmFZuM3oz1AHHdkDDHFC1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cQcbmnFq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA3A606A681
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7130606A682
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 08:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7130606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYLk+B8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B041F000C2;
-	Fri,  4 Dec 2026 08:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374029;
-	bh=Xwi0G/VJTaJpVhIDoPpohCK1QvPx1LEnAwH1lIofpFg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fYLk+B8bx5ek1RneGeNPVQIIbeOK2OllO6aH+8Uic8CR7terFbwepmBwdKAZhpCl2
-	 g5z2nYMPrwoys3HD5t3n/8KsIDtjXTf0maHIZU+mMvDe7/kku7jxAu7wgIAQdIBVNu
-	 2/t5U/a8d8ykvWQbpbjWB1XMzfAbgt7qDgwiymh0m69ip/CCELZXcHRdSHYgSo6Sy0
-	 fI5TJjBp7s/KHq8QSOAtPoZe/qG04k0BgDVVytgtkqA9A/6MiuITKq8f09naiFXnsr
-	 oQIJEvB8b/RyrBX6MYwUNlyy9azGuzcBjptQbHIhaSBncIOSZLnTdVCnSa1j9cdk2C
-	 uoWDtwP946/0Q==
-Subject: Re: [PATCH net] iavf: restore queues after failed VF reset
-From: netdev-bot+sashiko@kernel.org
-To: cldlss@gmail.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Fri, 04 Dec 2026 08:47:08 +0000
-Message-ID: <179637402858.3146.6755658258482535238@kernel.org>
-In-Reply-To: <20261203083936.79920-1-cldlss@gmail.com>
-References: <20261203083936.79920-1-cldlss@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=cQcbmnFq
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so64058066b.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 00:51:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796374266; cv=none;
+        d=google.com; s=arc-20260327;
+        b=r+cnp/92lIZBJ165pUGOflvODbAmUPY+GyqoVCJ04cVcUHd+o4erB/5M+oKNQtp+YW
+         iXHtEsG8x3ZP1zx2X4V6dgAfKv5yC3iG1nSdGDowU65oUaBQWnFlG/6QJyGas5RGoVmA
+         XagDcNtuUenLMgVSNOTAwlWTedzl3H4vN1DzsOfWLFGZ9rHd8minAZ7x60agfMcEHHJO
+         pYDTXzYel8V+3+cuQXueMhO6XP/LbA4tXq/lobp33+FkEJvqoMuoceu2Z2A/Xi9CkZ/x
+         yTMFSGla06H9Ovjy6nuljjSYy1Stg1drTjYwX5Q4mQv6Qb6BhKGHbHpVOPawDMBhLnYl
+         rPkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
+        fh=NQnq+2e4ItwRNShmtOVBpelTBtWSFSFxfUZMBVOVjtw=;
+        b=RDdVPcnu53GCwCrWe0asCX++xUMQ/4r1e88j0o6lzVSAdM8Faao0Dx4pqax1LyLGQE
+         vN2vEuwJz13tipYsN0G/WHQpr5pF5o8PbqmVtBHz4RY7eHMRMioKaKXMIHtdjkSkKh3e
+         y87oc3eakCeOKEbOM5YiOeunOFuWhkbrg8RZy/cB8ZyHVybJ1uxiE5ZdfFRviAPiS0Kr
+         wft96R5fg7/T5AFHYR/OscfLDZIOZGyy7824zkihIV0DQdGuHMFwoRyWcBN8WLmkVaOd
+         fwjWuqPXQFiBnf7Wgy1s8VreCGpP+NFZ7I2Xvm/6hZqAiVa5ZEtXneghz+ftDmsiqwc7
+         bNqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796374266; x=1796979066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
+        b=cQcbmnFqeowuKp4rZm8BZ49As/f2p3LX1ewfeBFB6Q6366dqShCrh7FCpMgomiPwPD
+         QsUq68UGg+I22SFZaRaC0K5URbdUWL7XI7rdcIcFBWvEqVllf9TmSN1CKd9l6/PUMWsE
+         nY98d6IsbY4/Kgngp2qIMAbHbNDxjOgIgowJE+TBb1HagwZXUXM0H691Kz9SiL+GCA7R
+         NpStPuEVKsaDmLccqeLRh3ptFMw2ZC52bdvmVNGAzfiNRuQMSIeNtXYmLhKsqiqEN6E9
+         zMdGMMofPcPX/gXB5/9y3rJz+mQHudPuoUA/i2bGdtIe2VGij3cFgkm4tBZstf80XpvU
+         AhLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796374266; x=1796979066;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QyD/St6digQmIklhZETzXl93st5tQMFiaeLW+Lu0VlQ=;
+        b=vgHn98nIxm5Ay7FWiUKmPaflAGUAJKdkU2dgGB5SigR9U1Rx1yKHTGJ8XrnVmm2nnz
+         ZaTXJujXUXe+zxlkrDzHtrWx58H29yxsH33jo0uF0KdQ40HC3gUnI+UYqm7Mi0PPCM1X
+         02+gCLyuc6lY03HMdwVJIQcoHKuDQo2qkyKFXsiwwndfA2iZIkMBXnUZA+QBoW3N2/6z
+         OFiviWLK5flILhubPyBN//Gpo7q+rKLkw9oMNjBC+PUi0vWNIm5GY8Fpwt2d4selrUrg
+         R70bJfWXFgP3dXr36zehx9mqYNAb3Mafx0xlt8el0fFn6mLI4E9juQDs9P9fx8bJ/Dfe
+         2WkQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+VnYKgk6dpx/UF0izNkghcU31MCnP57zkvfBJ+X2NhjA+ifCaZ7sGBW4Oo8ShlHhUOyMzil4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jj7CHVEldMw5+OAWlQUOVo6g2pMbWA6LUqXmW5Jl5lkOMDvZl
+	nFBAzqiQsCDZlhn4cv1EuTG+ovDRt72e4YdUBIernNewdN88MbP1e6wedh87oKPYB4PFnMjGzQS
+	Dl1jp1Ka7OhWTmb9KsSezMutl4+6CvPJYkUWU09YPAw==
+X-Gm-Gg: AZFdTZd/ccwzYjCPZcza+dzXv6ZknYSaQQVSGEvEehaSeYKjNj02BtJDSUYl0gpGuRQ
+	LTFabWMWYCspAWOoNBJw0kQcBmelyr6zjrXoYH06gWM8Et+xaC7m1W0Loc+sA0COapGPtfqdMMp
+	/mKmWvtgC7NvfgiCvlJwmySNrc5p1E8Dlj/xAC8h/PTflGP7v4ZsKI7bQ8pqN5OalbUkKzIbHLY
+	7dK5uFdx5/odOKN/Jb7ObAEblvy+zm2RG8K3Njc3bWPGeh5+MzgmAhI5r2dYOzh1V8P0Xi3dSz1
+	v8AfXEZw8eYdWsvKM/wxDjgx/us8GhuvqulFbCzu2QPmKaol6sGEHAGnaD/Sv/HOqLXQpNlQr8g
+	ESLouauRERNba6BtjqLbLAbbwnxLyxzmF4TyNWr2JGLe2b8qVXIm9Oui3kANmZy8je0kV
+X-Received: by 2002:a17:906:ef03:b0:c50:8d2b:4392 with SMTP id
+ a640c23a62f3a-c5262545a9amr69143466b.49.1796374266289; Fri, 04 Dec 2026
+ 00:51:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,328 +104,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 5 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch replays the uc/mc addresses that iavf_disable_vf()
-  discards, but not the VLAN filters it frees in the same block.
-- [Medium] If iavf_start_queues() fails when called from
-  iavf_finish_config(), the error is only logged with netdev_err() and…
-- [Medium] iavf_disable_vf() now calls
-  netif_addr_lock_bh(adapter->netdev) and walks dev->uc/dev->mc whether…
-- [Medium] On resume, the new queue restart can be skipped and never
-  retried.
-- [Medium] iavf: iavf_add_filter() can miss re-arming MAC filter AQ after
-  VF recovery
-- [Low] The commit message misdescribes the history it cites.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  iavf_clear_mac_filters(), called from iavf_down(), runs…
-
---
-
-iavf: restore queues after failed VF reset
-
-This patch moves the queue start sequence out of iavf_open() into a new
-iavf_start_queues(). iavf_finish_config() now calls it when a registered
-netdev is still IFF_UP but the adapter is in __IAVF_DOWN after a failed
-reset. The patch also clears the uc/mc sync state in iavf_disable_vf() so
-the addresses can be replayed, and iavf_reset_step() reschedules
-finish_config when the netdev is running.
-
-> The 2023 revert removed dev_close() from reset failures while retaining
-> the removal of direct IFF_UP updates. Reopening the preserved interface
-> after successful reinitialization restores the missing recovery step.
-
-[Severity: Low]
-Is this description of the history accurate?
-
-Commit 08f1c147b726 removed the direct IFF_UP clear from iavf_disable_vf()
-and added dev_close() on both reset failure paths. The revert d916d273041b
-then removed those dev_close() calls and kept the removal of the IFF_UP
-update.
-
-So the revert dropped a close. That close cleared IFF_UP and left it to
-the administrator to bring the interface up again. As far as I can tell,
-the driver never restarted the data path by itself after a VF disabled
-event.
-
-Would it be more accurate to call the automatic restart new recovery
-behaviour, rather than a missing step being restored? The Fixes tag itself
-looks reasonable, since d916d273041b is where IFF_UP started to persist
-without queues.
-
-> diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-> index 4de3ea8525b3f..c235c408f0a5b 100644
-> --- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-> +++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-
-[ ... ]
-
-> @@ -2027,33 +2030,44 @@ static void iavf_finish_config(struct work_struct *work)
-
-[ ... ]
-
-> +		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
-> +			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
-> +					       IAVF_FLAG_RESET_PENDING |
-> +					       IAVF_FLAG_RESET_NEEDED)) &&
-> +			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
-
-[Severity: Medium]
-Can this restart be skipped on resume and then never retried?
-
-iavf_resume() queues the reset task before it marks the device present:
-
-iavf_resume() {
-    ...
-	queue_work(adapter->wq, &adapter->reset_task);
-
-	netif_device_attach(adapter->netdev);
-    ...
-}
-
-netif_device_attach() takes neither RTNL nor the netdev lock.
-
-Suppose the VF was suspended with the adapter in __IAVF_DOWN and the
-netdev IFF_UP. On resume, iavf_reset_step() takes the !running branch, and
-the new iavf_schedule_finish_config() call queues finish_config.
-
-If iavf_finish_config() gets the locks before the resume thread reaches
-netif_device_attach(), netif_device_present() is false here. In that case
-iavf_start_queues() is skipped without any message.
-
-Nothing requeues finish_config after the attach. Would the interface then
-stay up with no data queues?
-
-> +			/* The netdev kept IFF_UP while the VF was down. */
-> +			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
-> +			err = iavf_start_queues(adapter);
-> +			if (err)
-> +				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
-> +					   err);
->  		}
-
-[Severity: Medium]
-What happens if iavf_start_queues() fails here?
-
-It can fail in iavf_setup_all_tx_resources(),
-iavf_setup_all_rx_resources() or iavf_request_traffic_irqs(). The unwind
-frees the traffic IRQs and the Tx/Rx rings, and the adapter stays in
-__IAVF_DOWN. IFF_UP and __LINK_STATE_START stay set, because nothing calls
-dev_close().
-
-Nothing tries again after that:
-
-- finish_config is not requeued.
-- No reset is scheduled.
-- The watchdog does not restart queues in __IAVF_DOWN.
-
-Doesn't that leave the interface up with no traffic until a manual
-down/up, which is the state this patch is trying to fix?
-
-The running branch in iavf_reset_step() handles the same allocation
-failures by going to reset_err and iavf_disable_vf(), which leads to
-another watchdog reinit. Should this path have a similar retry?
-
-[ ... ]
-
-> @@ -3068,7 +3082,11 @@ static void iavf_disable_vf(struct iavf_adapter *adapter)
->  		iavf_free_all_rx_resources(adapter);
->  	}
->  
-> +	/* Startup must be able to replay addresses whose VF filters are lost. */
-> +	netif_addr_lock_bh(adapter->netdev);
-
-[Severity: Medium]
-Can this take addr_list_lock before it has been initialized?
-
-dev->addr_list_lock is only initialized in register_netdevice():
-
-register_netdevice() {
-    ...
-	spin_lock_init(&dev->addr_list_lock);
-	netdev_set_addr_lockdep_class(dev);
-    ...
-}
-
-iavf_disable_vf() can run before the netdev is registered.
-
-During first probe, iavf_poll_virtchnl_msg() can schedule reset_task on
-VIRTCHNL_EVENT_RESET_IMPENDING. iavf_reset_step() then calls
-iavf_disable_vf() on the "Reset never finished" path, before the
-early-restart check:
-
-iavf_reset_step() {
-    ...
-	if (i == IAVF_RESET_WAIT_COMPLETE_COUNT) {
-		dev_err(&adapter->pdev->dev, "Reset never finished (%x)\n", reg_val);
-		iavf_disable_vf(adapter);
-		return;
-	}
-
-continue_reset:
-	/* If we are still early in the state machine, just restart. */
-	if (adapter->state <= __IAVF_INIT_FAILED) {
-    ...
-}
-
-A reset can also reach reset_err after iavf_init_config_adapter() sets
-__IAVF_DOWN but before iavf_finish_config() calls register_netdevice().
-That path ends up here too.
-
-With CONFIG_DEBUG_SPINLOCK this reports a spinlock with bad magic. With
-lockdep it reports "trying to register non-static key".
-
-Should the address lock and the unsync be skipped when netdev->reg_state
-is not NETREG_REGISTERED?
-
->  	spin_lock_bh(&adapter->mac_vlan_list_lock);
-> +	__dev_uc_unsync(adapter->netdev, NULL);
-> +	__dev_mc_unsync(adapter->netdev, NULL);
-
-[Severity: Medium]
-Can the uc/mc addresses that are unsynced here get stuck on
-adapter->mac_filter_list without ever being sent to the PF?
-
-After iavf_disable_vf() the netdev keeps IFF_UP and stays present, so
-the core rx mode path (netif_rx_mode_run()) can still call
-iavf_set_rx_mode() while the watchdog sits in __IAVF_COMM_FAILED.
-iavf_set_rx_mode() has no IAVF_FLAG_PF_COMMS_FAILED or state check.
-Because the entries in netdev->uc and netdev->mc now have sync_cnt of
-0, __hw_addr_sync_dev() calls iavf_addr_sync()->iavf_add_filter() for
-each of them. They land on mac_filter_list with f->add set,
-IAVF_FLAG_AQ_ADD_MAC_FILTER is set, and the core lists are marked
-synced again.
-
-The next watchdog tick in __IAVF_COMM_FAILED then does:
-
-	adapter->aq_required = 0;
-	adapter->current_op = VIRTCHNL_OP_UNKNOWN;
-
-This drops IAVF_FLAG_AQ_ADD_MAC_FILTER but leaves the entries pending
-on the list. The polled init states up to __IAVF_INIT_CONFIG_ADAPTER do
-not set the flag again.
-
-When iavf_finish_config() later calls iavf_start_queues(), the
-iavf_add_filter() call for adapter->hw.mac.addr only re-arms the flag
-when it creates a new entry. If hw.mac.addr was already pulled in from
-netdev->uc, it takes the existing-entry branch:
-
-	} else {
-		f->remove = false;
-	}
-
-A bridge static FDB, a macsec upper device or PACKET_MR_UNICAST can
-put dev_addr into netdev->uc, and iavf_addr_unsync() already
-special-cases that.
-
-iavf_configure()->iavf_set_rx_mode() is then a no-op because every
-address is already synced, and iavf_up_complete() moves the adapter to
-__IAVF_RUNNING with the flag still clear. iavf_add_ether_addrs() is
-never called, so the multicast filters, including the IPv6
-solicited-node groups needed for neighbour discovery, and any secondary
-unicast filters are never programmed on the PF. Traffic for them is
-dropped until an unrelated address change sets the flag again or the
-interface is cycled down and up.
-
-Before this patch the core lists stayed synced across
-iavf_disable_vf(), so only addresses added in that window could hit
-this.
-
-Should iavf_add_filter() set IAVF_FLAG_AQ_ADD_MAC_FILTER whenever the
-existing entry still has f->add set? Or should iavf_set_rx_mode() avoid
-syncing while IAVF_FLAG_PF_COMMS_FAILED is set, so the replay happens
-from iavf_start_queues() as intended?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but there is a related
-locking problem. This hunk takes netif_addr_lock_bh() around
-__dev_uc_unsync() and __dev_mc_unsync(). iavf_clear_mac_filters(), called
-from iavf_down(), does the same unsync with only mac_vlan_list_lock held:
-
-iavf_clear_mac_filters() {
-	spin_lock_bh(&adapter->mac_vlan_list_lock);
-	/* clear the sync flag on all filters */
-	__dev_uc_unsync(adapter->netdev, NULL);
-	__dev_mc_unsync(adapter->netdev, NULL);
-    ...
-}
-
-Some writers of the address lists hold only addr_list_lock and not RTNL.
-One example is this path, reachable by an unprivileged
-IPV6_ADD_MEMBERSHIP:
-
-__ipv6_sock_mc_join()->__ipv6_dev_mc_inc()->igmp6_group_added()->
-dev_mc_add()
-
-Upper devices can also call dev_uc_sync() or dev_mc_sync() on iavf with
-only its address lock held.
-
-Can __hw_addr_unsync_dev() from iavf_down() race with these writers? The
-race would be on the netdev_hw_addr list and rbtree, and on the
-non-atomic sync_cnt and refcount updates.
-
-Should iavf_clear_mac_filters() also take netif_addr_lock_bh(), like the
-new code here?
-
->  
->  	/* Delete all of the filters */
->  	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
-> @@ -3083,6 +3101,7 @@ static void iavf_disable_vf(struct iavf_adapter *adapter)
->  	adapter->num_vlan_filters = 0;
->  
->  	spin_unlock_bh(&adapter->mac_vlan_list_lock);
-> +	netif_addr_unlock_bh(adapter->netdev);
-
-[Severity: Medium]
-The uc/mc addresses are now unsynced so that iavf_configure()->
-iavf_set_rx_mode() can replay them. What restores the VLAN filters that
-are freed in the same locked section?
-
-iavf_disable_vf() frees every entry on adapter->vlan_filter_list and sets
-num_vlan_filters to 0.
-
-In iavf_virtchnl_completion(), the VLAN replay for
-VIRTCHNL_OP_GET_VF_RESOURCES and VIRTCHNL_OP_GET_OFFLOAD_VLAN_V2_CAPS only
-re-marks entries that are already on that list:
-
-	if (!list_empty(&adapter->vlan_filter_list)) {
-		/* re-add all VLAN filters over virtchnl */
-
-Only iavf_add_vlan() creates new entries, and it is reached only from
-ndo_vlan_rx_add_vid(). The stack won't call that again for VIDs it already
-considers installed.
-
-netdev_update_features() in iavf_finish_config() doesn't push them either,
-because NETIF_F_HW_VLAN_CTAG_FILTER doesn't toggle.
-
-Cloud filters on adapter->cloud_filter_list are freed the same way, while
-tc still holds them.
-
-After the automatic restart in iavf_finish_config(), the primary MAC, the
-uc/mc addresses and the FDIR filters are restored. Would VLAN
-sub-interfaces and ADq filters be left with no matching VF filters?
-
-On a PF that enforces VLAN pruning, VLAN traffic would be dropped. On
-i40e, the forgotten VIDs would start being dropped once any new VLAN is
-added.
-
-Freeing the VLAN list predates this patch, and a manual down/up never
-restored it either. The commit message does say that reinitialization can
-replay the filters that were discarded.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203083936.79920-1-cldlss%40gmail.com
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net> <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
+In-Reply-To: <7fcf8e87-fe69-469a-a116-2eede651f843@pardini.net>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Fri, 4 Dec 2026 12:50:55 +0400
+X-Gm-Features: Aa3M54pq9MU_5KFOQ-ycMbeFi0xwsWRAg_XJjyhO_j3aum571I_S39E8Sr4sE5U
+Message-ID: <CAKTNdwELt+WfahUyM9sc6CsAdynvC+wfVWciS877e=d5HQcGaQ@mail.gmail.com>
+Subject: Re: [PATCH v5 0/5] net: Derive stable MAC addresses from a unique
+ device ID
+To: Ricardo Pardini <ricardo@pardini.net>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Ryan Leung <untilscour@protonmail.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Ricardo,
+
+On Fri, Dec 4, 2026 at 6:18=E2=80=AFAM Ricardo Pardini <ricardo@pardini.net=
+> wrote:
+>
+> On 25/11/2026 20:36, Alexey Charkov wrote:
+> > Rockchip SoCs are shipped with a unique CPU ID in their internal OTP
+> > memory, and Rockchip bootloaders use it to give boards which have no
+> > dedicated storage for a MAC address a stable one anyway: they hash the =
+CPU
+> > ID and patch the resulting addresses into the device tree they hand ove=
+r.
+> >
+> > Kernels started without that fixup, e.g. straight from the SPL in Falco=
+n
+> > mode or by any other loader which does not implement Rockchip's derivat=
+ion,
+> > fall back to random MAC addresses which change on every boot.
+> >
+> > Derive the addresses in of_get_mac_address() instead, as the last resor=
+t
+> > after any stored address, from a "unique-id" NVMEM cell referenced by
+> > the Ethernet controller, so that a Linux image can use the same stable
+> > addresses regardless of the boot flow.
+> > [...]
+> Hi Alexey,
+>
+> I tested the whole series on v7.4-rc5 on a Seeed reComputer RK3576 Dev Ki=
+t
+> (both GMACs, ethernet0/1; DT for the board is submitted with an upcoming
+> v2).
+>
+> With U-Boot (mainline v2026.07) the fixed-up local-mac-address still wins=
+,
+> as intended. Without u-boot proper, it gives both GMACs exactly the
+> addresses U-Boot would assign, and both links come up. Thus:
+>
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Seeed reComputer RK357=
+6 Dev Kit
+
+Brilliant, thanks a lot for testing and reporting back!
+
+> I also carried the approach over to RK3588 and RK356x, and it fits them
+> well:
+>
+> - the RK3588 OTP cells move into a fixed layout without trouble, the same
+>   as your RK3576 patch; RK356x already had one
+> - the "rockchip,cpuid" compatible goes onto the RK3588 (id@7) and RK356x
+>   (id@a) CPU ID cells as is
+> - the GMAC "unique-id" references apply the same way. On a Mekotronics
+>   R58X-Pro (RK3588, gmac0 + gmac1) both GMACs got exactly U-Boot's
+>   addresses, and so did the single GMAC (gmac1) on a Mixtile Edge 2 (RK35=
+68)
+> - it also works for PCIe NICs: on a Mixtile Blade 3 (RK3588, not submitte=
+d yet),
+>   the two RTL8125B behind the PCIe switch get ethernet0/1 aliases and a
+>   "unique-id" reference each, and r8169 picks the derived addresses up
+>   through of_get_mac_address() with no driver changes.
+>
+> So all in all, the approach works and carries over nicely to RK356x/88. I
+> can send the RK3588 and RK356x DT patches once this lands, unless you'd
+> rather carry them, just let me know
+
+I believe it would be better if you send them directly, given that you
+have the hardware for tests, while I don't :)
+
+Best regards,
+Alexey
