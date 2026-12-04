@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350377;
-	b=y7nlruNEHVt+oEYu8gJfK2tjSNxrPyBYxKktZw+wocR6paarWjBP6dP34vKAUtGVxHOr
-	 DdYJbYBAiJdnqobY41bk+j8qkbF7d9hLbfOuQa2JWBKh2NBrkJnaujkkYGEl7G0WTIyqm
-	 B1oVoz1iJgm1Fihe1zZKAENpE5fU9Q7Vj4eKVr2nQj+W6l4dJe4cJkGT01X8mpZDJghap
-	 92vRdlz12TjEzEfm7J9bA6P9M9BAUcW36ETU9BLVt70MDP4fBxq6GWq6LFzJbbPUSuAKz
-	 NDgQElXcUUr248HlutNfdIcvy8wQugWED5VpDfQtUccxb6gbShw8YJGH+CJYeaf5J9A==
+	t=1796350378;
+	b=dHPW6JZAL5z05gKZ74yE0vb2kJOorXhdxsJYv03dSuRpuCi3aOQGr0SRnczWRow1Wcgh
+	 R1XgBKLXPZ7LfbGgvcQ2byirzuJNYNNX7mEfYTE5RPxJ4FlG4K+4SFjL58IWsJfvyXxwv
+	 TsMTlOoM1UIP91ALZ3elTfjfh9Q/buamE2WcrXjGmPM0K1BpfX/TVguNrYOfSM+24OjWH
+	 ic4jIo7UpeYz4jnxLvIBksz0ul9XqBgB1xF97jZiZjB/gBq2F0ndN0An5eCiHFdHHvKjQ
+	 iRwPRin8nKR6/JgxoM4hbPNCaWj+znilhajNM+hSq2CquTDZ9bb9ddonhFAGEb1kAkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350378;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=QNKr3HChoxfRy1VV9E2QST9GvzoVMvQZoh4lAoMjpHw=;
-	b=INyCZA4Hypc11m34rS1uAqfVaGxNNz4XVtf4mi5yxBDEOzxgPpaL0oUkXbij5undh/Wt
-	 siDTuuNcfNaw/As0/JpoFONhiT3lUWTDDMx2alFXsXMSI+8eI0U7Z64BWhgPrRiEYQCEH
-	 ttgabaiCztn7oqakxyEdTHiHZATivaRNObpj3CgrbV8q1A/g3gQ19FKwnEdpMOeMK3qWA
-	 a0zoDuVBJWJ238Wigm4c5pszM+OnpHYPyaKkTIUZGLj+EYVD89Xa1lCJKyCV8Whb11FJG
-	 A7ejFcc0v6GAnoMGzktQgYRjjSK7X5otcRvJ1UmmifuAno1JL0Gcjer4UI7jSKGVqMQ==
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=qqi5NT1gA9UMKMTdeH+VUL2n5F6/WtiWdXjLGvoYFP0=;
+	b=XlVv3o7Wkj4IlENfhPfXrODWjTYpqTYuGyQBWBZ/NNEnRMa38uHVsLf8C8c6yRovTr2/
+	 PlIEfhGT/FxJN05gkcZGr7NehR0oLgccbPYuvtJ2p0M5NxqglstLFT1Rr7znkeD6hSKMH
+	 hdhjbdBOoj7fpgiwNV3qT10TRRBTGZ3b/E0q8nV3yo5q+QO5Uiufp+l/q3ixuiqu9vXGt
+	 2prGrQEPgNdMR/x6NUAR24NNgAOgDGe7dRiqDS/1S8g1V0sOEyFH+lJPTsqzFSCCGs9FF
+	 l6x5bbHdmwwWDmgDxRgMJ4hqyz/Wx0gtDInoh5pwmoKLHY3uOpo3nyPv1e/MOCNVGOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realsil.com.cn;
 	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=GMIJH9Pi;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=PApSy6Ih;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744FD606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743D2606A337;
 	Fri,  4 Dec 2026 02:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744FD606A33A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743D2606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=GMIJH9Pi
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B42BINC02474063, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=PApSy6Ih
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B42BINE02474063, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1796350278;
-	bh=QNKr3HChoxfRy1VV9E2QST9GvzoVMvQZoh4lAoMjpHw=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=GMIJH9PiqU5CzpKrs2XfvRbjGXK148obYj84658XkIUTgjaXWXgzqv8p8hzQP/liE
-	 49C5DMks3OieNQ6BemPnHIMkpVoeNwiSn0l7t+1vyExcarnhJfUfsPnRHujdahHWOr
-	 m/xliN0Jknt/9LMuQczAptGK4dX8J/htsvzJ4+A5J94tzu+6xK2lOKOLymy0lt0PaT
-	 tyxVgh8sRCuAp44wTVUHXNccL35q/C9hu7XVnvDDm3dYrWvQRVF5MS7jjLBR36Hjx9
-	 3Sbp+oNhI4PcYOURyKUMjK3S0Zqfxw5GpBphnl6v/MrUZCklf0Y4U9dOgUbnCy7utz
-	 F6V119z6m06Og==
+	s=dkim; t=1796350279;
+	bh=qqi5NT1gA9UMKMTdeH+VUL2n5F6/WtiWdXjLGvoYFP0=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=PApSy6Ih16wGOf1TPt6TltYGyAngvu05jUGmwjJ0S4srsAQ/HlHmQsThFmS4RwGKO
+	 TSiaUoSu2rC1QUCvhNZcrfFF8CvasnklzLV28F5m4FcnxU8YvQQ3fEuvR+OtGWj8eT
+	 xYfBIZjaINBpARyxoJDVIzu/Ngz9wWMaiv5nGBE9SaeXRGyxESNPYGZKClL9RrUiO6
+	 Bj6nkkRG2chJPmkC0ik6TSRg0xF/zZjxY5WODHRew0MC8Iisku2x/dVF5kID+Ygsin
+	 PYK5ieOVZpcOrrY1CIgFFt9Si5pDEyWD2EUqN2vqLXuqIDEIMEPFmKv5eoDUqWEy4w
+	 yt0RG2QY6PANQ==
 Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B42BINC02474063
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B42BINE02474063
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Fri, 4 Dec 2026 10:11:18 +0800
 Received: from RS-EX-MBS2.realsil.com.cn (172.29.17.102) by
@@ -61,12 +61,14 @@ To: <andrew@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
 	<davem@davemloft.net>, <edumazet@google.com>, <kuba@kernel.org>,
 	<pabeni@redhat.com>, <nb@tipi-net.de>, <maxime.chevallier@bootlin.com>
 CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<daniel@makrotopia.org>, <vladimir.oltean@nxp.com>, Javen
+	<daniel@makrotopia.org>, <vladimir.oltean@nxp.com>, Javen Xu
 	<javen_xu@realsil.com.cn>
-Subject: [PATCH net-next v6 0/4] net: phy: realtek: add PTP support for RTL8127a
-Date: Fri, 4 Dec 2026 10:11:12 +0800
-Message-ID: <20261204021116.66-1-javen_xu@realsil.com.cn>
+Subject: [PATCH net-next v6 1/4] net: ethtool: tsconfig: allow selecting a provider
+Date: Fri, 4 Dec 2026 10:11:13 +0800
+Message-ID: <20261204021116.66-2-javen_xu@realsil.com.cn>
 X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261204021116.66-1-javen_xu@realsil.com.cn>
+References: <20261204021116.66-1-javen_xu@realsil.com.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,30 +81,69 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-From: Javen <javen_xu@realsil.com.cn>
+From: Javen Xu <javen_xu@realsil.com.cn>
 
-The PTP block of the RTL8127A resides in its internal PHY (RTL8261C).
-Therefore, this series adds PTP support to the Realtek PHY driver
-instead of the r8169 MAC driver.
+A hwtstamp provider can only be selected with ETHTOOL_MSG_TSCONFIG_SET
+when the device already has an active time stamping source: a MAC
+implementing ndo_hwtstamp_set(), a PHY flagged as default_timestamp, or
+a previously selected dev->hwprov.
 
-Javen (1):
-  net: ethtool: tsconfig: allow selecting a provider
+This patch makes it possible to select a PHY time stamper on a MAC
+without time stamping support. New phy drivers are expected to rely on
+dev->hwprov rather than default_timestamp.
 
-Javen Xu (3):
-  r8169: hold MDIO bus lock while loading firmware
-  net: phy: realtek: add PTP clock support for RTL8127a
-  net: phy: realtek: add hardware timestamping for RTL8127a
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
+---
+Changes in v5:
+ - new file.
 
- drivers/net/ethernet/realtek/r8169_main.c |   5 +
- drivers/net/phy/realtek/Kconfig           |  13 +
- drivers/net/phy/realtek/Makefile          |   1 +
- drivers/net/phy/realtek/realtek.h         |  14 +
- drivers/net/phy/realtek/realtek_main.c    |  23 +-
- drivers/net/phy/realtek/realtek_ptp.c     | 836 ++++++++++++++++++++++
- net/ethtool/tsconfig.c                    |  17 +-
- 7 files changed, 902 insertions(+), 7 deletions(-)
- create mode 100644 drivers/net/phy/realtek/realtek_ptp.c
+Changes in v6:
+ - modify spelling mistakes
+---
+ net/ethtool/tsconfig.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
+diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
+index 2db0e7ba8b9f..9c983666a1b0 100644
+--- a/net/ethtool/tsconfig.c
++++ b/net/ethtool/tsconfig.c
+@@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
+ 	struct hwtstamp_provider *hwprov = NULL;
+ 	struct net_device *dev = req_base->dev;
+ 	struct nlattr **tb = info->attrs;
++	bool has_hwts;
+ 	int ret;
+ 
+ 	if (!netif_device_present(dev))
+ 		return -ENODEV;
+ 
+-	if (!dev->netdev_ops->ndo_hwtstamp_set &&
+-	    !phy_is_default_hwtstamp(dev->phydev) &&
+-	    !netdev_ops_lock_dereference(dev->hwprov, dev))
++	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
++		   phy_is_default_hwtstamp(dev->phydev) ||
++		   netdev_ops_lock_dereference(dev->hwprov, dev);
++	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
+ 		return -EOPNOTSUPP;
+ 
+ 	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
+@@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
+ 		/* Disable current time stamping if we try to enable
+ 		 * another one
+ 		 */
+-		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
+-		if (ret < 0)
+-			goto err_free_hwprov;
++		if (has_hwts) {
++			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
++						      info->extack);
++			if (ret < 0)
++				goto err_free_hwprov;
++		}
+ 
+ 		/* Change the selected hwtstamp source */
+ 		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
 -- 
 2.43.0
 
