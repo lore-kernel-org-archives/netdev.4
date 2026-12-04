@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381405;
-	b=xaGPD3TjyliP4U9UZgOfOYcpG853aXLGdgAZCab2F4NPR695vJbqzuiUuPKJBb5IqzHI
-	 dPmThzZ7Wpy1t6OaYDrZ+YylKQA/meb2CzUEllmHwFal+z7Fu6ykg0wAWTbN6U134gR/L
-	 S1y6nJPYqOyB/vNRFEQ/h1wqFjDFdoKa3GkFCl0vZw1pnp26RQr9xBCuYsW54iIEA0iBb
-	 EemQq0eCDT0d+ZmeFkLHNaN1MJyEVECE48VUjtwfSN5/Y+GA6v4nlXVN0nNNgjwOmik+9
-	 lkONQnvYV+E3Bir57QvvWJFbvjvJx8e19Lh2uD5HQjhosAxAu6tL8avEJFjv4neQJhQ==
+	t=1796381562;
+	b=GI2eF/QMSI7WNS8iVjujHSdxA2tOt1q4tsZIZu8ZcVPMDVpqXMQpJ4EUULXNGQuVsobb
+	 6FiANhC+BeQKoQTeJxc5MfOJ7GAMpSuSU5kqz24HgLsYLxVkpvDRHZGjHevmg59LYnRPu
+	 DrRDeLHjq3j7T8Ybc6TCdodtAM9UjZd3eDbVAKB4Fq4Lju0F5KU3VAWtLC7+pk269Mt1g
+	 mRolGXaDMTtYpGdKR6QGy9/TXoWy4hlwKbzGz7DFN/7agryYvuGc+2GYgfMT00WERQjPT
+	 qYg+iBU0EgywpDaPeuELhR740SUYNdwpQ8PSu+pBtiKQPO3G5r5GtoZd+nV/M7UhJBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381405;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=/yYz3PWAH7C463TnTebb8vRlrHi0yEn8oyozm/y5lw4=;
-	b=VD5NYN5EGZ6dN6lCQAC2nsdq94KhwsoyY6ZokX7vvBXg0uQjXLPzl+PbEHib9qLso8/j
-	 Yw8l/ggBrl5+RV02/I3Nv7SqavKz2b63kdAm6RkFKkxdh1dt33l0XKnVJDBIuzPcYJiCb
-	 W6eVuzRp+xNql4e6JdeOMqHoA3FficH+7zMjj0OYVqeqARNcFDQdikCd7t8idH/9Ej/fH
-	 cDryoTP6fu9cBukLpVusSZWklFy0OIUYocjAmKk7RLYeYrbZjcMnZnUBtMXFpmvT2LruM
-	 F2Ipo4Gz5eNp5/XsXE1npmcv/mHtvzR21gGhX3OIO+exu+rh7z4EmeUQo+/Wnd3Es5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381562;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=K//MThOpdSuAFTwFrHebMID1DMuKY6p1F9xzbSbSdNw=;
+	b=5aOqKVaHKhFK6a8nUKV75XZcJDOfuARR+m1XuM/QaDFHzmA91tTdkX7Ltyqu3kWds6+O
+	 piNcNySEVmGLDLYszS+EA0yK3Xi/M9kgrSW1121uRLqLboJ85Gxmsk1hswOiEaXk1I9n5
+	 idaWGSWzCY6eAfcO8BlcICEH0443y5uNqyBjIaYiBg7XPGAuTADdQ1od3JH476fOA6cKB
+	 ggufD75osD/8JABvJgL0hrTNCfAohkGteZWMaNRJxNuNavu3fQTLeymSY4C4EeSYnw64k
+	 Ks6XE9HhxkaIzfeQVFJo+WDkN6px1dc+XIyWT8mIHzTS17jiNHu4vJM/0BOQyZfFj7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SpydshQ/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b="tEAM/zXz";
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CCE606A333;
-	Fri,  4 Dec 2026 10:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68447606A32C;
+	Fri,  4 Dec 2026 10:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68447606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpydshQ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637FB1F00935;
-	Fri,  4 Dec 2026 10:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381405;
-	bh=/yYz3PWAH7C463TnTebb8vRlrHi0yEn8oyozm/y5lw4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SpydshQ/5wS8GzGW72PkS43WRMvsn+2EnOoVCDIqRKp59vlVNvZG4K8xWsTP/Rs+d
-	 CQ11N4u2kLdhuK7DgqGYUdthRCsirNtoCA3Wj613afMUKQfu6tj15AWc+FZwyHCO6U
-	 CK0UGxBYRX1oLL+3OOvOHNDfitsxn39ENCrHpaSDJpVQbYYzyGn82YUdSOOL+iKaka
-	 wtsxE82w7AbMDbN7IUiOL9txY1BmVdopldE5OaMlXxp9VfWuNqFylteySBDc6vmVrq
-	 WOj2fqA6Ppo/K1F4xpo2xPm+oOUHjiMktkmJTKVmOKpqz/AQdZ2VJ9wDJfZetdhQXK
-	 RAaBleHi6UJEw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BDF3808236;
-	Fri,  4 Dec 2026 10:50:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=tEAM/zXz
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1D32CA03F0;
+	Fri, 04 Dec 2026 11:52:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796381558; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=K//MThOpdSuAFTwFrHebMID1DMuKY6p1F9xzbSbSdNw=;
+	b=tEAM/zXz3oFqSJl2BJFpLaSDpxJdkuzJ/SmypE2LD3gWplQlCF75ggI8nvouKSsD8+qP9Y
+	rwGVJz1Ho1tVZWYKwBFsdh5ciBZ1rzrsW8MI/U8A9IfKrwbCvYIgZxRbJ+1ExyqMyN3X+j
+	5rnpAu354gd6n2Cdqziw/16eof1EWMpkNMzWDnPg5GJqxFpzNrTh+la2jl/qAOW7Jkw/vy
+	k8L7CuFAZZy+H2eozLKPI4iZA5+25adklCRTCchAnZc1s5R+qrO25thGkATYDce5J4RkAq
+	MKmXXXlHVOXZ0qP6MPEEuuNoHkuGq1UlJLCyXi+ZiNUfxiNG5qyP3F25B4EG/g==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,47 +53,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] geneve: fix out-of-bounds read in the DF inherit path
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179638140415.1010180.4536316909640870809.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 10:50:04 +0000
-References: <20261125235524.4139551-1-xmei5@asu.edu>
-In-Reply-To: <20261125235524.4139551-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- co+80332c538f1d1a9d@bugs.sh
+Date: Fri, 04 Dec 2026 11:52:35 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: willemb@google.com
+Cc: Doug Berger <opendmb@gmail.com>, Florian Fainelli
+ <florian.fainelli@broadcom.com>, Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Pierre-Marin Leclercq
+ <pierremarinleclercq88@gmail.com>, Dave Stevenson
+ <dave.stevenson@raspberrypi.com>, Justin Chen <justin.chen@broadcom.com>
+Subject: Re: [PATCH net-next v10 0/8] net: bcmgenet: support larger MTUs
+In-Reply-To: <willemb.137465a1f51df@google.com>
+References: <20261127-nb-genet-mtu-nn-v2-v10-0-749c7cc45d97@tipi-net.de>
+ <willemb.137465a1f51df@google.com>
+Message-ID: <ad81c86d6c3846d386874ece3080339b@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
+Hoi Willem
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+On 4.12.2026 02:55, willemb@google.com wrote:
 
-On Wed, 25 Nov 2026 16:55:24 -0700 you wrote:
-> The GENEVE_DF_INHERIT branch of geneve_xmit_skb() decides the inner
-> packet is IPv4 from skb_eth_hdr(skb)->h_proto and then reads
-> ip_hdr(skb)->frag_off, but skb_vlan_inet_prepare() only pulled an IPv4
-> header if skb_protocol(skb, true) is ETH_P_IP. For AF_PACKET/SOCK_RAW the
-> two are independent: a 14-byte frame with h_proto 0x0800 sent with
-> sll_protocol ETH_P_ARP passes the pull with only ETH_HLEN and the DF test
-> reads 6 bytes past skb->tail. The stale tailroom bit is copied into the
-> outer IPv4 DF bit on the wire, leaking one bit of slab memory per packet
-> to a user holding CAP_NET_ADMIN/CAP_NET_RAW in a user namespace. With
-> inner_proto_inherit there is no inner Ethernet header at all, so the
-> h_proto test is wrong there too.
-> 
 > [...]
 
-Here is the summary with links:
-  - [net] geneve: fix out-of-bounds read in the DF inherit path
-    https://git.kernel.org/netdev/net-next/c/e5ba10df689a
+>> Only v5 gets the larger MTU in this version. The TBUF sizing and the
+>> transmit length width on v2 to v4 are unconfirmed, so those keep the
+>> default until someone with the hardware or the RTL can say.
+> 
+>     Although max_mtu is kept at ETH_DATA_LEN on v2-v4, patches 4 and 5 
+> still
+>     write RBUF_PKT_RDY_THLD and TBUF_PKT_RDY_THLD (0x80) on v2-v4 
+> (skipping
+>     only v1), while only confirming 0x80 as the reset value on v5. 
+> Given that
+>     v2 does not even set RBUF_TBUF_SIZE_CTRL in init_umac(), gating the
+>     RBUF/TBUF threshold writes to GENET_IS_V5() (until v2-v4 
+> offsets/defaults
+>     are confirmed) would avoid touching unverified registers on older 
+> parts.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I'll make it so.
 
+> [...]
 
+Regards
+Nicolai
+
+--
+pw-bot: cr
