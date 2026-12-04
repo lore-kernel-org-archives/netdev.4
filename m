@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370473;
-	b=S/9VEWdWa6gyRQKcQGCDVfTlRe7R6SRZb/3VAqxnUVcIS1G7b9mfACACDQLdnBgnJneE
-	 5+skKxq67vwq8SOmfNpFeHoZGjpvTg2nhP81DmZxgWuVqH36iSN35JNjVD3rw2zkaqZwA
-	 sbujx1S3nTihJr3QY4azW33f3YFvf1aUDkgtZ0IHA7daAtPpiuStTOvDROzn69VBYY7XH
-	 2vnFezhl5uqMyN6IdS1W8irRRUj5xU71LqZPSlIE/NhUCarsVJdC2GHLv4sc7nAotCw2q
-	 /g9SUH5xs5cCj3Io6/zHiw6uhSJkXK41D91OAFOAtZUHrsjCLqVI17RkgVABqBY1NiA==
+	t=1796370471;
+	b=UFSD/tduNFY01p4JDJWGGI4A4xK3Hx0zQbQoxd9fz7vUmYGyCaKeR33ImHS5MIMINRNz
+	 IXpG0a/594lEUB6wK15lvqgH+GJ+E7KPvYKNEaRmll2MYpJODEHoWRlfMlYQDCX9MW7B+
+	 tdg+EB3Q1XtoczM0BpiI9o6/INYMKtuEKassIY5BwxPuiPdRwTOOv5jsRc9QywDrmG3J4
+	 J4jOdi3ivxE+03ZOVbJ+3w+DAM+4Id5vqxFHsfu+npEDJGkaQSmszNVjYKaNEftpxz3Al
+	 /rSqFxgOw0jE+lyOnIQc8m40ew3tfvCe9DRbsZAEfU5ySaAMIEeXGHgXFrkQEt1hapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370471;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Qr1nLY0YB6u2BwKKi65IQ65kX1oc/D6LUvyLwesM2nE=;
-	b=xzI1NDsnXRN740CekPtP/V1H/IIcMAwaw+hc6IdamGOzDtsh0AnMscCp/pIKMorh6x0J
-	 DflWs6vkL64aVUvooDCfGtdjs8hyrJNN2L8lIByVfDkcKke6pTpVdotY2/G3Abrdzjkhi
-	 TvA9haQ++HDaYS6VGqHnFnFIhqD8ySr4gVhAGuHMp3NfiOH41IB8v9MyLr7XiHfkMLcaO
-	 gggDOVgcmaNxDzSBwtmOL++utc5480e6kb6h4kvGQPyBxOkZt0ZT8VpNjVYNMEptfmotk
-	 Gm/DSWZxWRpn85ePb7q7yRVkqv3Y8XAlz+RHbENOWIh/qzUgdsk8KNRBmPBGwRhplUg==
+	bh=WXnaABr5M93Sa05PoWrmeWBNhbUw6fYT8XnDOSRmuVg=;
+	b=D3F0ILWgjtm5fVkADSHOTI6uj/Jg+4p/fDNmmF9i0cYsiMbftdXJIEVPDIa/WFY7MIUi
+	 pcCD4KR9vQJdRbtCBDJm04aJ9FsGBKjE6gQm7ciB4foFrS5SgQGp1Jh8+REi7DIJRmctD
+	 4k0d/cFQECVXMFcZfszsx/FjZE5RkLT/hvm7Bzr51nP/PL5l1tdf9ausJZJwxP6GofcWD
+	 rjgUb20eC4z1yWPoGZEahdxH+6w0CGIDUksnGyZLu7dDbBr3WtBarW72yBR4IHMBnyJaX
+	 yGfhr6WnuQH/o1CQ6U0b8ESPlpgIsJnKIgUmWTplQ44QBHh6P4LRstM7OoYhA+5wzKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyAWoUpk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENzc9l+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A26606A32F
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:47:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyAWoUpk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E101F00931;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F1D606A322;
 	Fri,  4 Dec 2026 07:47:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENzc9l+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C0E1F00897;
+	Fri,  4 Dec 2026 07:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370472;
-	bh=Qr1nLY0YB6u2BwKKi65IQ65kX1oc/D6LUvyLwesM2nE=;
+	s=k20260515; t=1796370470;
+	bh=WXnaABr5M93Sa05PoWrmeWBNhbUw6fYT8XnDOSRmuVg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WyAWoUpkNMVzPpbZd8IWr+enukoDa9IM1es5HBO/H7NOqIpFVH04/zho+7rClLuSh
-	 zRRAU3ykYS5KNMSvwqLCxNukcr6v2KnifhdXDm+T+b8Omdp0yJCu9aDcaUil8xYywV
-	 W1E6jbNkKm4L+FM7bhApdtk96ARFe8ZK2+K0aft4pWfKnl2axj/lCLvg2mbnwH7lls
-	 dgmXRUH6SEibbnaJEzGn74DHifOPT5ryCLsrih8yBonNSaEnWUw0uS7j5Z9lx4aD+H
-	 g8j5m1LfCUvxC2ULebHH8BmFOvn8u4o2lL+6Q354VXAcuJwcVtez0PkeL4IU+KsPax
-	 a8kmS+hidR0CQ==
-Subject:
- Re: [PATCH net-next V5] net: dsa: b53: prefer CPU port 8 when available
+	b=cENzc9l+EIC+ezeDCi7ugczqy/+NW8Jy+qeBhpxh8QrBiBRnnntF8H1PPmV4nYfHK
+	 SO0e9wSSEAk0F3XA/OAClb5FtMhxD62+Ela5qRuZ1nPOg3YwEW6b0C1pLezkeu3tl0
+	 qSybBKvA7Huk2CDL8u5bnS4+u4HFaMjf8X0uxO0yOKyXYYBKeksKx7iprtRUmtPnuQ
+	 Srv7Pqo4wgHhevzkJTj8cijgahADyNYnd7YOQ4r0mV//TZU2qqM9/kZTtu0UQ//tit
+	 5wxvVgvK2Z8gV1hdk+0ZdAOXGtQsDJ+GAknGFSKRp4kkL1K81ofg6oG5/G14LxMM0M
+	 PKg/0ab3+RbSQ==
+Subject: Re: [PATCH net v2] net: hv_netvsc: Preserve RSS indirection table
+ across device recreation
 From: netdev-bot+sashiko@kernel.org
-To: zajec5@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, andrew@lunn.ch, olteanv@gmail.com,
- florian.fainelli@broadcom.com, jonas.gorski@gmail.com, netdev@vger.kernel.org,
- rosenp@gmail.com, rafal@milecki.pl
-Date: Fri, 04 Dec 2026 07:47:51 +0000
-Message-ID: <179637047136.3146.733165222481715326@kernel.org>
-In-Reply-To: <20261203074627.15461-1-zajec5@gmail.com>
-References: <20261203074627.15461-1-zajec5@gmail.com>
+To: gargaditya@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
+Date: Fri, 04 Dec 2026 07:47:49 +0000
+Message-ID: <179637046957.3146.6988724081260927365@kernel.org>
+In-Reply-To: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
+References: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,126 +77,155 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message doesn't mention that existing upstream
-  boards will move to a different conduit.
-- [Low] The comment in b53_preferred_default_local_cpu_port() was written
-  for Northstar but the code covers far more chips.
+- [Medium] When netvsc_attach() hits its multi-queue error fallback, it
+  zeroes the only cached copy of the RSS Toeplitz key.
+- [Medium] If rndis_set_subchannel() succeeds and only the new
+  rndis_filter_set_rss_param() call fails, netvsc_attach() zeroes…
 
 --
 
-net: dsa: b53: prefer CPU port 8 when available
+net: hv_netvsc: Preserve RSS indirection table across device recreation
 
-This adds a preferred_default_local_cpu_port callback to the b53 driver.
-On every chip except BCM5325/5365, it returns port 8 when that port is
-declared as a CPU port. DSA then uses port 8 as the default CPU port for
-user ports instead of the first CPU port in the list.
+This patch saves a user-configured RSS indirection table in
+netvsc_device_info before the RNDIS device is recreated. The table is
+restored after subchannel negotiation if it is still valid. Otherwise
+defaults are used and the loss is reported with ethtool_rxfh_indir_lost().
+On subchannel or RSS programming failure in netvsc_attach(), the patch
+also clears the cached table and key.
 
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..da78185fec11d 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-> @@ -758,6 +758,34 @@ void b53_disable_port(struct dsa_switch *ds, int port)
->  }
->  EXPORT_SYMBOL(b53_disable_port);
->  
-> +static struct dsa_port *b53_preferred_default_local_cpu_port(struct dsa_switch *ds)
-> +{
-> +	struct b53_device *dev = ds->priv;
-> +	struct dsa_port *cpu_dp;
+Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+> index 1d43c73fd73f1..4df17d7baa30c 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
+
+[ ... ]
+
+> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
+>  		if (ret) {
+>  			nvdev->max_chn = 1;
+>  			nvdev->num_chn = 1;
+> +		} else {
+> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
+> +		}
 > +
-> +	/* BCM5325/5365 only have CPU port 5 (port 8 is an alias) */
-> +	if (is5325(dev) || is5365(dev))
-> +		return NULL;
-> +
-> +	/*
-> +	 * Most devices have 3 CPU ports: 5 (IMP1), 7, 8 (IMP0). They are
-> +	 * connected to separated Ethernet controllers. This design allows e.g.
-> +	 * dual IMP setups where WAN traffic goes to port 5 and LAN traffic goes
-> +	 * to port 8.
-> +	 *
-> +	 * Port 8 (IMP0) is the fully featured CPU port. Ports 5 and 7 support
-> +	 * Broadcom header but don't support features that relay on trapping to
-> +	 * CPU (e.g. EAP, STP).
-
-[Severity: Low]
-Does this comment hold for all the chips the callback now covers? Since
-V5 it applies to every chip except BCM5325/5365. However, several entries
-in b53_switch_chips[] have no port 5 or port 7, for example:
-
-	.chip_id = BCM53115_DEVICE_ID,
-	.dev_name = "BCM53115",
-	.vlans = 4096,
-	.enabled_ports = 0x11f,
-
-BCM5389/5395/5397/53101/53115 use enabled_ports = 0x11f, and BCM583xx
-uses 0x103. BCM53134 (0x12f) and BCM5398 (0x17f) have no port 7. Only
-the Northstar/4908/58xx-class chips seem to match "Most devices have 3
-CPU ports".
-
-The comment says ports 5 and 7 can't trap to the CPU. Has that been
-checked for the non-Northstar families now included, such as the
-BCM53125?
-
-There are also a few typos. In the comment, "relay" should be "rely" and
-"separated" should be "separate". In the commit message, "as in opposite
-to" probably should be "as opposed to".
-
-> +	 *
-> +	 * Prefer CPU port 8 if available.
-> +	 */
-> +	cpu_dp = dsa_to_port(ds, B53_CPU_PORT);
-> +	if (cpu_dp && dsa_port_is_cpu(cpu_dp))
-> +		return cpu_dp;
+> +		if (ret) {
+> +			netdev_err(ndev,
+> +				   "unable to restore RSS parameters (ret %d).\n",
+> +				   ret);
+> +			/* Do not report the saved parameters as restored. */
+> +			memset(ndev_ctx->rx_table, 0,
+> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
 
 [Severity: Medium]
-Will existing boards switch to a different conduit after a kernel
-upgrade? In dsa_tree_setup_cpu_ports(), every CPU port other than the
-preferred one is skipped:
 
-net/dsa/dsa.c:dsa_tree_setup_cpu_ports() {
+Suppose rndis_set_subchannel() succeeds and only the new
+rndis_filter_set_rss_param() call fails. This memset then zeroes rx_table,
+but nvdev->num_chn is still greater than 1, and rndis_set_subchannel() has
+already set the real rx queue count to num_chn. Is an all-zero table the
+intended state for a multi-queue device here?
+
+If the table was user-configured, the check further down calls
+ethtool_rxfh_indir_lost(). That clears rss_indir_user_size, so the ethtool
+core treats the device as using the default table. The driver, however,
+holds all zeros, not ethtool_rxfh_indir_default(i, num_chn). The same
+all-zero table is left behind when no custom table was configured.
+
+A later key-only update such as "ethtool -X ethX hkey ..." reaches
+netvsc_set_rxfh() with rxfh->indir == NULL. It leaves rx_table untouched
+and programs it to the host:
+
+drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
     ...
-		preferred_cpu_dp = dsa_switch_preferred_default_local_cpu_port(cpu_dp->ds);
-		if (preferred_cpu_dp && preferred_cpu_dp != cpu_dp)
-			continue;
+	rndis_dev = ndev->extension;
+	if (rxfh->indir) {
+	    ...
+	}
     ...
+	return rndis_filter_set_rss_param(rndis_dev, key);
 }
 
-Before this patch, user ports took the first CPU port in dst->ports
-order, which is port 5.
+rndis_set_rss_param_msg() then copies ndc->rx_table straight into the
+request:
 
-Two upstream boards declare port 8 together with port 5 and/or port 7.
+	for (i = 0; i < ndc->rx_table_sz; i++)
+		itab[i] = ndc->rx_table[i];
 
-bcm47094-asus-rt-ac3100.dtsi marks ports 5, 7 and 8 as "cpu". In
-bcm-ns.dtsi these map to gmac0, gmac1 and gmac2, so the default conduit
-moves from gmac0 to gmac2.
+Wouldn't that enable RSS with every entry pointing at queue 0? ethtool -x
+would also show an all-zero table on a multi-queue device that the core
+reports as unconfigured.
 
-bcm47189-tenda-ac9.dts uses the BCM53125 switch from bcm53573.dtsi:
+Before this patch, rndis_set_subchannel() ignored set_rss_param failures
+here and rx_table kept valid entries. An all-zero table matches the
+num_chn == 1 case on the out: path of rndis_filter_device_add(), but this
+branch keeps the subchannels.
 
-	port@5 {
-		reg = <5>;
-		ethernet = <&gmac1>;
-	...
-	port@8 {
-		reg = <8>;
-		ethernet = <&gmac0>;
-	};
+When only RSS programming failed, should rx_table be filled with defaults
+for num_chn instead?
 
-Here the conduit moves from gmac1 to gmac0. This board is affected only
-because V5 extended the callback to all chips except BCM5325/5365.
+> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
 
-Anything tied to the old conduit, such as MTU or offload settings, VLANs
-on the conduit, network scripts or monitoring, could change without
-notice.
+[Severity: Medium]
 
-Could the commit message say that existing multi-CPU-port setups get a
-new default conduit? Could it also explain why non-Northstar chips like
-the BCM53125 are included?
+This memset runs on both the subchannel failure path and the RSS
+programming failure path, whether or not netif_is_rxfh_configured() is
+true. Is it safe to clear rdev->rss_key here, when the same cache is the
+source for later host programming?
 
-> +
-> +	return NULL;
-> +}
+On the next recreation (MTU change, ethtool -L, ringparam change or
+suspend/resume), netvsc_devinfo_get() copies the zeroed key into dev_info:
+
+	memcpy(dev_info->rss_key, nvdev->extension->rss_key,
+	       NETVSC_HASH_KEYLEN);
+
+The new memcpy in rndis_filter_device_add() carries that key into the new
+rndis_device:
+
+	memcpy(rndis_device->rss_key, device_info->rss_key,
+	       NETVSC_HASH_KEYLEN);
+
+netvsc_attach() then calls rndis_filter_set_rss_param(nvdev->extension,
+dev_info->rss_key). rndis_set_rss_param_msg() copies the 40 zero bytes into
+the Toeplitz OID_GEN_RECEIVE_SCALE_PARAMETERS request:
+
+	memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
+
+A table-only retry such as "ethtool -X ethX equal N" without hkey takes
+this fallback in netvsc_set_rxfh(), so it also programs the zero key:
+
+	if (!key) {
+		if (!rxfh->indir)
+			return 0;
+
+		key = rndis_dev->rss_key;
+	}
+
+A Toeplitz hash with an all-zero key is 0 for every input. If the host
+accepts the key, wouldn't every flow land on rx_table[0]? That is the
+all-RX-on-queue-0 symptom this patch is meant to fix. If the host rejects
+the key, RSS programming would fail on every recreation and the device
+would stay single-queue.
+
+rndis_set_rss_param_msg() refreshes rdev->rss_key only when the host
+reports success. netvsc_hash_key is used only on the probe path, where
+dev_info is NULL. So nothing seems to restore a valid key unless the user
+supplies an explicit hkey.
+
+The commit message says:
+
+    Preserve the cached RSS key and zero table entries on single-queue error
+    fallbacks.
+
+The out: single-queue fallback in rndis_filter_device_add() keeps the key.
+The single-queue fallback here, after a subchannel failure, clears it.
+Should these two paths behave the same way?
+
+> +			rss_failed = true;
+>  		}
+>  	}
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203074627.15461-1-zajec5%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203071129.396360-1-gargaditya%40linux.microsoft.com
