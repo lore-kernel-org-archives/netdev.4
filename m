@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368886;
-	b=Orp4qUe9qcrJofrHcqZO1iFX5W/OfvujgOzLi5efMCprTxV3hRqSb/KOLgEMMemRUd87
-	 6xweZ8TNNcTLrdEofT+vucUOJy0SE6pX9nKC6mj8jwgxmoqW70dDRMZgggxI9JLDn2qw/
-	 WcSL/GUx6ENiKJuU70cv/3J5PHWpCNVRjUBbIjQQBhKu45aMRDpdp6Wv86kSR+ap1/hnU
-	 Al2XcSSP2MuZsLP3WNddZ6HONLzDjfqV6dYRs0NUM9lao/9wF/opB8XAG9ZBjgtMLbaQc
-	 b82UAdnf9rKB7XgXq1mUastB0NtoqwYxVndG69N/1fy/GkI106Frf/mWXsaqoFbo3Gg==
+	t=1796368887;
+	b=Gs3p23vY4KVPGDBqj6u4dMMk/e6w6zXdQuVgAi2mVt3d2rVNJ7AXWwOyABuwd5GqpCrN
+	 E5Ivm9guvl3lbbxVOwnt1krEFc1qIgCLHs+i10i+RCyUxuFXTVrOoARzehYTo+3C3Z/4/
+	 0+2Vctn0vQDzZoz1aTX6NCBaeit+DpwND1qmcaIgG1Xag3c62yJ3LjGi7kVqscDc6+lHs
+	 uDnancbf3tTTJcV380V+TfT2tfHUJ+jPHCuhTrOb+X3OJusWPMcVHSg6qCX/TYJ+A4NPe
+	 VjHcIRqgiW3kcFekLxdNED4qIl1Pam4UNDC/AwmjOeBlJ5qZHC80P/jGshxoGlf6W5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368887;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fvfpvKSpdwZmCBzqBZgQ/ebHieB831+Hzb076GbANWE=;
-	b=W3Xb2960eeyOG8Z3cHlHQraowDnP7mP/t2IIZpgquEH/mLlx3FdBY8rYexz9LzVNoiNE
-	 93Kw54WrFYMwKYnksYf8xRjnw5ABFbqUH3DqZWUZbHQAChW374lnnHH5sQxd3xbiyWquS
-	 95vQrynoDl7T5j8Er50nCVq+jRZljKKw5pTvN/LCha+Um0JHWEAJSNn3jv2/CHdxd7QLz
-	 YoVo+oQ5IS7nCirqC+u9gwfAsyiNzlkbMyTOtjq/ceoc54bg32cdxS9W939kn+xzI4PQY
-	 cFINMYzQqVsLEJfG3f/HzQEuFiky93vE4vn80NZecWPj/rMCc3GfyCFu4iB85dE9+Ag==
+	bh=lWyjBQ+WCEhroJ6Kho2jtBzP5Y1g2KYY1AklLmG5K1c=;
+	b=OaANtU3bUx8y8PtVqORnmJ1xDfarsS8k0Gf5KO7/j/Y87o1pk4lI70Iz6TOkcgUPGa+I
+	 h4d0RJi+5cvSyC/rRlkYQPOL7YyYqwDq9TxEPjeTSxOOgkM/WHhVaPXYeq0Hbyw4qzw0z
+	 /yxsNQrF1WTvfMatTRQwEtT0EGHd6LSxRJee9PTQPzwvwy8Lr02by8dStbZ2ZZv/5a4ML
+	 5hsyGng2yZkCQp+bY1FdILVUi/gwfq7CulFrI8nJ7vW7p6sNCInM8Az+zW0GKc1eYhq0i
+	 erp9OWuAvoGWC38Adv/d6dEsKQqoUfx3HAtSJ/cQYnXMfz5IOGw86ByFM9dGXdW8K8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJu4XuYd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QD3Hd6b3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687C1606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC9F606A33C
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJu4XuYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3809C1F000CE;
-	Fri,  4 Dec 2026 07:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QD3Hd6b3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6C931F000C2;
+	Fri,  4 Dec 2026 07:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796368886;
-	bh=fvfpvKSpdwZmCBzqBZgQ/ebHieB831+Hzb076GbANWE=;
+	s=k20260515; t=1796368887;
+	bh=lWyjBQ+WCEhroJ6Kho2jtBzP5Y1g2KYY1AklLmG5K1c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TJu4XuYdUlsKJJwcR6UYoS4Ry22JRjnsfVZGMUaPI0Luz8/nz1qDYPNdCwMvIq9ac
-	 bDPdw7IbSuoFe7itWTN0eNuxGdawrTMP8I/AQWAM0P9ezzQBwGAFrgbdIkFoGfJGxv
-	 dQkH6zuLpgjnv+97pvW8YMdUPweA5fuVR23sgKhcR/NdLcc8fbiQC88XKramV45pTq
-	 eUfIvddz2kOQZT6TesZb0wmPoEeYsPzDgR5rHrJk3yFfDZMTEqagcZUZByXICftX6h
-	 u3a9bOToh1l+SKfSaW0d8QSMDAEDEVItr1nRgyY6wLoIuK9Sn9crVvrt0POPcnIIiB
-	 6dPZhIWcImdbA==
-Subject: Re: [PATCH net 1/2] macvlan: drop the conntrack entry of source-mode
+	b=QD3Hd6b38nCSDBuw73seV02FZ+PuJVYLC3u9akW4W2JWCYLlNEUjfUuN+HDSgkRcf
+	 LqXO7D4ZvsZ37zlCf9kYRNlx0fKDtM+BFq+SY2vZLZBKCRZtiRUyJVtVOrq/SPR+OK
+	 o6Nm9BaxEVxpIH7qR4SUA3/BJ7odbJI0ab7KxQBUR2YsTlcgXKZ80ufLbbNtH+9MVg
+	 8kJVaakHi2qkbYUOKIGxhEYU9GurAuuN7ggDx9w5sTuYQapgOuZZlreR9EedJgPg4V
+	 xAvht3zhDAuXvtFAW0+hyBHx+DtP96ZG5MFqfI9oyHrrO5tTMogvuScXAM8EM2aq2x
+	 6P23V/tSVwSbg==
+Subject: Re: [PATCH net 2/2] macsec: drop the conntrack entry of delivered
  clones to fix a double free
 From: netdev-bot+sashiko@kernel.org
 To: juanagusnicco@gmail.com
@@ -49,11 +49,11 @@ Cc: sd@queasysnail.net, andrew+netdev@lunn.ch, davem@davemloft.net,
  netdev@vger.kernel.org, kyuwon.cho@skku.edu, cratiu@nvidia.com,
  haseebulhaq55@gmail.com, paulb@mellanox.com, marcelo.leitner@gmail.com,
  yossiku@mellanox.com, jiri@resnulli.us
-Date: Fri, 04 Dec 2026 07:21:24 +0000
-Message-ID: <179636888470.3146.9085451232838721319@kernel.org>
-In-Reply-To: <20261203063745.75353-2-juanagusnicco@gmail.com>
-References: <20261203063745.75353-2-juanagusnicco@gmail.com>
-X-sashiko-severity: High
+Date: Fri, 04 Dec 2026 07:21:26 +0000
+Message-ID: <179636888625.3146.13455568232369265321@kernel.org>
+In-Reply-To: <20261203063745.75353-3-juanagusnicco@gmail.com>
+References: <20261203063745.75353-3-juanagusnicco@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,107 +66,102 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] macsec: Fixes trailer cites act_ct instead of macsec clone-path
+  commits
 
-- [High] The fix is incomplete.
-- [Low] macvlan: Fixes tag cites act_ct instead of macvlan source-mode
-  commit
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the double
+  free it fixes in macsec can still be triggered through macvlan's…
 
 --
 
-macvlan: drop the conntrack entry of source-mode clones to fix a double free
+macsec: drop the conntrack entry of delivered clones to fix a double free
 
-This patch calls nf_reset_ct() on the clone that
-macvlan_forward_source_one() creates. The clone handed to a source-mode
-macvlan device then no longer shares the original skb's unconfirmed
-conntrack entry. Without this, the original and the clone can both run
-nf_ct_ext_add() on the same entry from different CPUs and double free
-ct->ext.
+This patch adds nf_reset_ct() to the skb clones that macsec delivers to
+its upper devices, in handle_not_macsec() and in the unknown-SCI path of
+macsec_handle_frame(). Without it, the clone and the original share one
+unconfirmed conntrack entry. Concurrent nf_ct_ext_add() calls on that
+entry can then double free ct->ext through krealloc().
 
-> diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-> index 4f8416bb5169b..7fb584621fa06 100644
-> --- a/drivers/net/macvlan.c
-> +++ b/drivers/net/macvlan.c
-> @@ -422,6 +422,7 @@ static void macvlan_forward_source_one(struct sk_buff *skb,
->  		return;
+> diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
+> index 240ba0ae07d1e..a50266490f4a2 100644
+> --- a/drivers/net/macsec.c
+> +++ b/drivers/net/macsec.c
+> @@ -1090,6 +1090,7 @@ static enum rx_handler_result handle_not_macsec(struct sk_buff *skb)
+>  				if (!nskb)
+>  					break;
 >  
->  	len = nskb->len + ETH_HLEN;
-> +	nf_reset_ct(nskb);
->  	nskb->dev = dev;
+> +				nf_reset_ct(nskb);
+>  				nskb->dev = ndev;
+>  				eth_skb_pkt_type(nskb, ndev);
 >  
->  	if (ether_addr_equal_64bits(eth_hdr(skb)->h_dest, dev->dev_addr))
 
 [Severity: Low]
-Is b57dc7c13ea9 the right commit for the Fixes tag?
+The Fixes: tag points at b57dc7c13ea9 ("net/sched: Introduce action
+ct"), but that commit only added net/sched/act_ct.c and did not touch
+drivers/net/macsec.c. Is it the right commit to blame here?
 
-That commit introduced net/sched/act_ct.c and did not touch
-drivers/net/macvlan.c. The clone that this patch resets is created in
-macvlan_forward_source_one(). That function came in with 79cf79abce71
-("macvlan: add source mode"), and it has never dropped the clone's
-_nfct.
+This hunk patches the offloaded multicast clone in handle_not_macsec(),
+which did not exist at b57dc7c13ea9. It was added later by
+f428011b90ec ("net: macsec: support multicast/broadcast when
+offloading"). A stable tree that has act_ct but not f428011b90ec has
+no such skb_clone() for this hunk to apply to. The stable tooling may
+still try to pick the patch up there based on the tag.
 
-The bridge path below does not depend on act_ct at all. Take a
-source-mode macvlan stacked on a bridge with br_netfilter enabled.
-Conntrack is attached at the bridge's prerouting hook. For a unicast
-PACKET_HOST frame, br_nf_local_in() then returns early:
+The other two clones, the untagged delivery in handle_not_macsec() and
+the unknown-SCI delivery in macsec_handle_frame(), go back to the
+original driver, c09440f7dcb3 ("macsec: introduce IEEE 802.1AE
+driver").
 
-net/bridge/br_netfilter_hooks.c:br_nf_local_in() {
-	...
-	if (!nfct || skb->pkt_type == PACKET_HOST)
-		return NF_ACCEPT;
-	...
-}
+act_ct is also not the only way an unconfirmed nf_conn can reach these
+clones. Consider macsec stacked on a bridge with bridge netfilter
+enabled. br_nf_local_in() and nf_ct_bridge_in() leave the entry
+unconfirmed on purpose for PACKET_HOST frames. Such a frame can arrive
+at macsec_handle_frame() with an unconfirmed ct attached, and then be
+cloned the same way. That points at the macsec clone paths themselves
+as the origin of the bug, rather than act_ct.
 
-br_netif_receive_skb() then hands the skb to netif_receive_skb() on
-the bridge device. The unconfirmed _nfct is still attached, and the
-bridge device's rx_handler is macvlan_handle_frame(). From there,
-macvlan_forward_source_one() clones it just as in the act_ct case.
-The original and the clone then share the same unconfirmed nf_conn,
-with no tc involved.
+Would it be more accurate to cite these instead?
 
-Stable tooling uses the Fixes tag to decide which trees get the
-backport. Pointing it at act_ct suggests the problem only exists
-once act_ct is present, and that does not seem to be the case.
-Should this be Fixes: 79cf79abce71 ("macvlan: add source mode")
-instead?
+Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
+Fixes: f428011b90ec ("net: macsec: support multicast/broadcast when offloading")
 
-[Severity: High]
-Can the broadcast/multicast RX path in this driver still hit the same
-double free?
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the same double free
+still be reached through the macvlan multicast and broadcast receive path?
 
-In macvlan_handle_frame(), a broadcast or multicast frame is cloned, and
-then the original keeps going up the lower device:
+This series fixes the macsec clones here. It also fixes the macvlan
+source-mode clones in "macvlan: drop the conntrack entry of source-mode
+clones to fix a double free". Neither commit changes the external branch
+of macvlan_handle_frame():
 
 drivers/net/macvlan.c:macvlan_handle_frame() {
     ...
-	hash = mc_hash(NULL, eth->h_dest);
-	if (test_bit(hash, port->bc_filter))
-		macvlan_broadcast_enqueue(port, src, skb);
-	else if (test_bit(hash, port->mc_filter))
-		macvlan_multicast_rx(port, src, skb);
+		hash = mc_hash(NULL, eth->h_dest);
+		if (test_bit(hash, port->bc_filter))
+			macvlan_broadcast_enqueue(port, src, skb);
+		else if (test_bit(hash, port->mc_filter))
+			macvlan_multicast_rx(port, src, skb);
 
-	return RX_HANDLER_PASS;
+		return RX_HANDLER_PASS;
     ...
 }
 
-The broadcast address is always set in port->bc_filter (see
-macvlan_compute_filter()). macvlan_broadcast_enqueue() uses skb_clone(),
-and skb_clone() keeps _nfct.
+The original goes on up the lower device and keeps the unconfirmed ct
+that tc act_ct attached at ingress.
 
-macvlan_process_broadcast() then handles the clone on the unbound
-system_dfl_wq. That worker can run on another CPU even without RPS.
+macvlan_broadcast_enqueue() calls skb_clone(), so the clone shares the
+same _nfct. The clone is queued to bc_work on the unbound system_dfl_wq,
+so it can run on another CPU even without RPS. Broadcast is always set in
+port->bc_filter, so no extra macvlan configuration is needed.
 
-macvlan_process_broadcast()->macvlan_multicast_rx()->macvlan_broadcast()
-then clones once for each matching vlan:
+After that, macvlan_broadcast() clones once per vlan:
 
 drivers/net/macvlan.c:macvlan_broadcast() {
     ...
@@ -178,53 +173,42 @@ drivers/net/macvlan.c:macvlan_broadcast() {
     ...
 }
 
-On RX, mode is a mask such as MACVLAN_MODE_VEPA | MACVLAN_MODE_BRIDGE.
-That makes local false, so macvlan_broadcast_one() never calls
-__dev_forward_skb():
+For externally received frames, mode is a combined mask such as
+PRIVATE|VEPA|PASSTHRU|BRIDGE or VEPA|BRIDGE. That never equals
+MACVLAN_MODE_BRIDGE, so local is false. This skips __dev_forward_skb(),
+which is the only place that would clear the ct:
 
 drivers/net/macvlan.c:macvlan_broadcast_one() {
-	...
+    ...
 	if (local)
 		return __dev_forward_skb(dev, skb);
 
 	skb->dev = dev;
-	...
-}
-
-Each clone therefore reaches netif_rx() still pointing at the shared
-unconfirmed nf_conn.
-
-In prerouting, the original on the lower device and the clones on the
-macvlan devices can then call nf_ct_ext_add() on the same ct at the same
-time. One way in is nft "ct expectation" -> nf_ct_helper_ext_add(), which
-only requires !nf_ct_is_confirmed(ct). Both paths end up here:
-
-net/netfilter/nf_conntrack_extend.c:nf_ct_ext_add() {
-    ...
-	new = krealloc(ct->ext, alloc, gfp);
     ...
 }
 
-No lock is held there. This is the double free the commit message
-describes, reached with broadcast traffic instead of source mode.
+As a result, each clone reaches netif_rx() on the macvlan device while
+still holding the shared, unconfirmed ct.
 
-The commit message names __dev_forward_skb() as the model for this fix.
-However, only the local (TX bridge) branch of macvlan_broadcast_one() uses
-it.
+Suppose an nftables "ct expectation" rule matches on both the lower
+device and the macvlan device. The original and the clones would then
+run this chain at the same time:
 
-The later patch in this series, "macsec: drop the conntrack entry of
-delivered clones to fix a double free", only touches drivers/net/macsec.c.
-The macvlan broadcast path is therefore still unfixed at the end of the
-series.
+nft_ct_expect_obj_eval()
+  nf_ct_helper_ext_add()
+    nf_ct_ext_add()
+      new = krealloc(ct->ext, alloc, gfp);
 
-Could nf_reset_ct() also be called at one of these points?
+Would that free the old ct->ext twice, as in the KASAN report in the
+commit message? With several macvlan devices, the clones could also race
+with each other.
 
-  - on the clone in macvlan_broadcast_enqueue()
-  - on each clone in macvlan_broadcast()
-  - in macvlan_broadcast_one() when !local
+The only nf_reset_ct() in drivers/net/macvlan.c is in
+macvlan_forward_source_one().
 
-These clones also carry a conntrack entry owned by the lower device's
-netns into macvlan devices that may be in another netns.
+Should this path also get an nf_reset_ct(nskb) before netif_rx() in
+macvlan_broadcast(), or in the non-local branch of
+macvlan_broadcast_one()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203063745.75353-1-juanagusnicco%40gmail.com
