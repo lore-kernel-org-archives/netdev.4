@@ -1,60 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374984;
-	b=sHTWlVZ4liuiaPle+679aCHKH4Eu8p1neQYpSH4pCR2mDH9ueL7NXk+E12ZFrnqDLASr
-	 AW7G54f/JFa8nWG84xa2GiLdBSsGyZkKPIV7sh5NfKph0tk1kHlyPBFi6zXDtlT946xpz
-	 HLSBhlv1H/ljgnb1Bag0ZSJOMgGVLW6Lfh7eaTTSC+oPeEUbArNB5soqagLyr9iJQyT6v
-	 4UqifxLU/FDcK/vejAmPsRA7AeTY+Yc9NbnACRyTr3SPqfTlwD0FLmBRz1Xe27LQus9U1
-	 233tnrSv7Ovbq6fbrtt3DQSrJi6wuETFjkJR1z35vsKWAWzlNfBGYtbmBhL2xfMe7yw==
+	t=1796375351;
+	b=njoR7sXHuh57Wz8cgO8XBA5z7JD3xBbLm97iAkSz8v8/O/e7a0su0lA2yncOf5G+JUH6
+	 BgKeobMtM+ykQh0U7lPS9MVIedLy/mk71eM8NIW+juv0/Hq7sSaSrxIcg+QjgJ18ZKJyD
+	 9hUgANLiDzACN1jj9Mmdl49/3sYf3fxK2k7hRBw7/u8R62UzooBLwqhhjRAy8b0VNHqV8
+	 pFaMir8KkwEnjzqKyEdMMog9+ixHy3vHgG2NOZux+Di1IOf/nwOuTsMmHeM+qZZ9m9kst
+	 PfHgCgl0GOSUTdlLrColnPdQyqXiJJpfWQMvj/Rk14q6vg2kximVGo0xu0WFkmpl1PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374984;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=i37BLhTyNtcriaQZ5PX7tza3Rx+tTQXcGtKTtMJ9/55vUJg4guWMSI5U8qiFDpLQFYIi
-	 DNii2SoCb0JU/LEOVi0KVOliVjnKVbG7GA5QJCaN4bIrggT+lZMmSFmBDCU/1e713YIL1
-	 WggFV2D8qxEZ89poKzc263fDffry+R9hgYPfi9Qes47WgX6UKYPF6P3pDZlz+qrGqn4ju
-	 xCT45uc7Flk6fI8VRpeOcfyQa3q8IB5BUzaXXzvFUWufMAw2nga9lxZ8PvU2u7+tOd+qn
-	 I7B5Cn+zvIi4yrXEgRzljQ1aUuZbXv5STt8UIB0w3WcNDJbphwIEb/y2maqrUPkkPRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375351;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=50G/Q9vCFx4BF8eA8pGXilX38nYpKCduae++dkSPa7M=;
+	b=z7afaZPUuEy1YEBIqF4jImjBEmdKH7dw9d2PcEqfkwSgFcG0wFeTdWKZfH6JVrmzz9aK
+	 jbc7/D7YoeJTbDyi22YEAp+kcoOu0QsxNtScwlodtFjDpjhsxR0KZEyKQUwGjoDbvLYBY
+	 Siy5F9MA/YZV4K4GF5PuhR2w4HIdL8Vc+AkYOXJCFhCPUgDgofC4dhr3m0qkXxizpu/mQ
+	 b4wlM/V4SVxefwbS6buoYe7XfGUSMAYupgv3fHzlgXhRwPT+lGOJxx+ejPLVCL6tp+hT8
+	 ldS3gq02epw359/oX6ofO0vuxf21qOpTe+gdoTe1uA+dFvP+sC9kP8YB4mhZPwJv19w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xx+Q/2Yn";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lymPCHnp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RmQ+BPXH;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847EB606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 09:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78C0606A32F
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 09:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78C0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx+Q/2Yn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5C61F000C2;
-	Fri,  4 Dec 2026 09:03:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374984;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xx+Q/2Yn1CD4rGlTGovZ84+15qBB4AVzD/l1oc4+LUFx5dDRoO09q/awCuNPuKe/6
-	 YBMvFVkHv515IV2FTOAdGptWVkUEMzOlCePEpuwrAbg1y4K/lhMDBQ1N915X+2c8d8
-	 VwXGEld4+HWNonBflWsYF/iQwyp7QzANXFWpuPZeIQYS4U43vuM+hKnqi1GyXFJNeh
-	 Y9eGaOnRDICKrit8/y70QIUtSLWss7Bbv9vEjjciTvwsyryPFvxT4+Rx+ZVMx3M+7Y
-	 IUX3++HMnznU8McwehTfcswJkFq342UBpQptvpk9XuiJiekWytI3D/PIeNISMbV0YO
-	 PdAjs7Ln7OXkw==
-From: netdev-bot+sinfo@kernel.org
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>,
- Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH v1 net-next 00/10] tcp: Introduce Generic PLB.
-Date: Fri, 04 Dec 2026 09:03:02 +0000
-Message-ID: <179637498290.3305.10993390163216673188@kernel.org>
-In-Reply-To: <20261204085551.1518105-1-kuniyu@google.com>
-References: <20261204085551.1518105-1-kuniyu@google.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lymPCHnp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RmQ+BPXH
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GQcw1440663
+	for <netdev@vger.kernel.org>; Fri, 4 Dec 2026 09:09:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=50G/Q9vCFx4BF8eA8pGXilX3
+	8nYpKCduae++dkSPa7M=; b=lymPCHnpb1+G91OwbVo9WO4zYAmXLzgFpJMe95g/
+	PM/6lUKOUfWnnvgZUrmbECe3vCNvt0bXJtaqQL3yIkN42pmKcp0YW2S1eVLBkFMp
+	wcn/RqdaIT1S3Nq5u9wKHnPQqnoaMbWccbi866Jav2LpL9ET8c3SkbEpKfk83xNn
+	fvkyYe6DW+4gHGR75H4Xi7Xv1h7JV/4oc2YEZUWfeBJLGq2ZW4RbQ3Aflzhs/igv
+	QN7HBb/wy5aUuCfQSZmftHHYVvIpaQcdZR4DRejakz4YzmYByRvlLpsmDuBz41cy
+	8s4Cupmcc+OtOyFjyIWpMMnJXEhoRaVk6UGw11lMSfXgzw==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7rgnn5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 09:09:10 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949b0d3232fso96333885a.1
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 01:09:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796375349; x=1796980149; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=50G/Q9vCFx4BF8eA8pGXilX38nYpKCduae++dkSPa7M=;
+        b=RmQ+BPXHFXmNxoMDrhvs4yzvJcJWOfUFDUQdIH0V63aQsJci76uUCLQy/Rcxd+zY+p
+         6KkK5iub442gzPqChNFtctuDRq5Zot/M60Nni3PrembhtxCYazHklXc/gzMvFfsV2kXc
+         lLpW98UX6wdEl65dAXu8cdh8YswmhiWhGVLApoqIjVQ2g818rXaeY8ThTdwKJBMWeoae
+         NdYQ+W+8mFfy8T2aiFHdbeKm5ICFlvOfvBXU5zfNi5krYXt0asFbV4+gIZHFml3tw5yk
+         NWUcR17rfWatYo1jDSvbl0VzmL8BCYik7ppS0NJc+8FxlmlMrxreH1/aXEK/aZ2o+mzN
+         +8Pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796375349; x=1796980149;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50G/Q9vCFx4BF8eA8pGXilX38nYpKCduae++dkSPa7M=;
+        b=2FT/n8h7I7VMHWdQ/3lbSlJRbN5PybY0q3OOm0dfjmBPrXNxVZcQKoI2RZE2h6rVdH
+         WMP0yzhRicwwz8zOdANYXKHHrnq+i0E1hnKCyBmOaqacGJhWY9ULk7iwQXSR3ZRp3uKC
+         NmdzNrmpzj5uSgO9M5ylsPkMgpbXbwRMK/djp/Bo39qNwuF4IT8mpEZD3e0c3H3qTHRO
+         jvwsdtviF96TLnroXd+KReHQlAPfnim7bY7L8IzBd7vbHTrphFb58eFUodZb4qdNas+B
+         yjPr5j8PML7807fJDLyqj74ndFilI3bFqaT/3Ceevq0uRY7cKvyXnjOA9ByDFUMj+Xwf
+         jFhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGAl5rzBEocf9vyprKBV2pUgBh5b4nvBzfCKY3nzTS4F9H+sUKkX3kWQlRiCoeHCEUQVIyitbM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9avVAjOBmgI1apngt0oghhFJZFtlv+5o8mXrR1Evem3WAH0Tu
+	wLxdRiwMp69B/Fu74qBPPxrAY5Cz66Mb8BSq+sGRwGKSiWT14Ay5e/1SE61xniZ31OOmsBWS6HO
+	YPgfsuZ+t4MNMNJOw1CZG02HFv/7y2B4MVea7i7QtfCKClBPoIIvYQcjSmzg=
+X-Gm-Gg: AZFdTZcW4YkP+1ef/ZUnmsWlTXuOwS4x2oKd/nY246I+nPeo+Ip98QLY7QMT/AbF5PO
+	JGLySV7NlkVp5OeQ9Xkz+KESuDrVCm+hRkaJibiUup3n/uZcAbzSha9YyzsTZYKcDIcqBOwKcvb
+	yYLBYhtbyFISBQyko2vXt/Jp40EljtvVYZssbHbUvGISv2MNNMhqdbcBm8bInOGgmLdccRTQmTR
+	lOKcNYS/Hc+0ykSKLOxH0sUSFiaBRqXPy6ZRatiOOHSahkre9iMdOW8F+/gQHIlEN3ztguIa3mP
+	b8G58Bo6c35pxhwxBSyR7Lu8odsbnovf1C7WRhAVp4dcHoWIbQX+P+4ECXMSu9mqhQPU4/1RT/7
+	Tj4k8GVAEb1KxgU9v4vHavnWIpduWnyFs5PSkZeTNoaw8v/O5fWPU6iFvrHr3XQ==
+X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id af79cd13be357-94a827e24b0mr192978385a.14.1796375348458;
+        Fri, 04 Dec 2026 01:09:08 -0800 (PST)
+X-Received: by 2002:a05:620a:459e:b0:949:5c62:e77e with SMTP id af79cd13be357-94a827e24b0mr192974185a.14.1796375347717;
+        Fri, 04 Dec 2026 01:09:07 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm144570335e9.8.2026.12.04.01.09.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:09:04 -0800 (PST)
+Date: Fri, 4 Dec 2026 10:09:03 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Zxyan Zhu <zxyan0222@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        "David S . Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Jose Abreu <Jose.Abreu@synopsys.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        ClarkWilliams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+        bpf@vger.kernel.org
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+Message-ID: <axKDL2SQzua5MIH3@lore-desk>
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,26 +135,265 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="njy6SjcLUqM3dG3C"
+Content-Disposition: inline
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+X-Proofpoint-ORIG-GUID: LOzT4EG_TVejHkfkLyT2z_z2kBd37U7C
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX7QwisWkwjSu3
+ ipxHX+yaJ0cRxS8pZZQcD834hq3fsrt8AHznsdeg3VHQtY+Oat3L1QqLGnQ56+eNPhgFJQW/Rqu
+ zyk9/yn+s3doijElSSPLN5Y4DBrdEuQ=
+X-Authority-Analysis: v=2.4 cv=PtEG/AM3 c=1 sm=1 tr=0 ts=6b128336 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=icsG72s9AAAA:8 a=P-IC7800AAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=OpNRSnF71uYn7RV7dREA:9 a=CjuIK1q_8ugA:10 a=W3BaX6b-MBztgYQyYMUA:9
+ a=IoWCM6iH3mJn3m4BftBB:22 a=T89tl0cgrjxRNoSN2Dv0:22 a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-GUID: LOzT4EG_TVejHkfkLyT2z_z2kBd37U7C
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX0riUTuJU4WGu
+ bHEZvUS7vgpPAf5qoPHDizHkbvfKVwLcsKq+4dviVW+sZxdjID295ExVJkYy2JSD15PT9680i4Q
+ wGpR6AQzz/CAV/yeEd6hvS+v4UJk+rCrPCMfosPuZzLYZyQfOjEsQePJHDvGBzp0nSr+Zvi0gJS
+ qpw/XR0uL9hKMm9yzY8g25T455vxk4w4ySap4QSrcA2jJFUwSb3UAshICgGwfmH5vOwn5T3aQN0
+ 5mlqDvL8hJv/0l4QKsrHpsQGKWPcRiUhv/UdR/nGTpegOGhJA43dKEbHHGKmsd0TQF8y/pNJQLi
+ hu+O9ShFm7PRzX9TnVlfSmtn4zKDqxOYrXWm6a94rJ/DU1bxzufzSp3fiC+vPK3euHzutkyQuAl
+ Bju/u2tphYtKCSAWqzxAwLXRSpH+R8r1CMaHC3qyk4r7ij5jrzjKaoFSaYk6GAyzl0uMUmONlof
+ 1zeKAfznqNGhnbJNh3g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040036
 
-Hi!
+--njy6SjcLUqM3dG3C
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> STMMAC_DOWN was introduced by commit 34877a15f787 ("net: stmmac: Rework a=
+nd fix
+> TX Timeout code") to mark the window where stmmac_reset_subtask() runs
+> dev_close()/dev_open().  However, the flag is only ever set and cleared
+> inside stmmac_reset_subtask(), yet most of its call sites treat it as if
+> it meant "interface is down".  That mismatch is not just misleading, it
+> is the source of an interrupt storm.
+>=20
+> On a PREEMPT_RT system, fault-injecting an uncorrectable dwxgmac2 safety
+> error (src3 FSM RX parity) while traffic is running makes
+> stmmac_global_err() schedule stmmac_reset_subtask(), which does
+> dev_close()/dev_open().  While dev_close() blocks in synchronize_net()
+> waiting for an RCU grace period, a pending level-triggered DMA interrupt
+> makes the handlers bail out early:
+>=20
+>         /* Check if adapter is up */
+>         if (test_bit(STMMAC_DOWN, &priv->state))
+>                 return IRQ_HANDLED;
+>=20
+> without clearing any interrupt status.  The level IRQ stays asserted, the
+> interrupt counter storms from ~2.7k to ~14M in about 28 s (~500k irqs/s),
+> starving the rcuc kthread so the RCU grace period never completes:
+>=20
+>         rcu: INFO: rcu_preempt self-detected stall on CPU
+>         rcu:     0-....: (7499 ticks this GP) ... rcuc=3D7499 jiffies(sta=
+rved)
+>=20
+>         __wait_rcu_gp
+>         synchronize_rcu_normal
+>         synchronize_rcu_expedited
+>         synchronize_net
+>         dev_deactivate_many
+>         __dev_close_many
+>         netif_close_many
+>         netif_close
+>         dev_close
+>         stmmac_service_task
+>=20
+> The board then panics on panic_on_rcu_stall.
+>=20
+> The STMMAC_DOWN early-returns do not actually protect anything: the
+> concurrent teardown is already serialized by free_irq(), which
+> synchronizes with in-flight handlers before freeing the DMA descriptors,
+> so the interrupt handlers can run normally during the reset window.
+> Remove the flag entirely and let the handlers clear the interrupt status
+> as they normally do.  This matches the direction suggested by the stmmac
+> maintainer: the flag only causes problems while the call sites already
+> work without it.
+>=20
+> The remaining uses are covered by existing mechanisms instead of a
+> dedicated flag: stmmac_service_event_schedule() is already guarded by
+> STMMAC_SERVICE_SCHED; stmmac_xdp_xmit() and stmmac_xsk_wakeup() now test
+> STMMAC_RESETING, which stmmac_reset_subtask() sets before dev_close() and
+> clears after dev_open(), so the whole reset window (including the
+> ndo_open() half, where netif_running() is already true before the DMA
+> rings are rebuilt) is rejected; and stmmac_reset_subtask() is guarded by
+> STMMAC_RESET_REQUESTED plus STMMAC_RESETING.
+>=20
+> With the fix, on a local board (dwxgmac2), injecting the same safety
+> error while traffic is running completes the reset cleanly and the main
+> IRQ counter no longer storms.
+>=20
+> Fixes: 34877a15f787 ("net: stmmac: Rework and fix TX Timeout code")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@un=
+isoc.com/
+> Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac.h  |  1 -
+>  .../net/ethernet/stmicro/stmmac/stmmac_main.c | 32 ++-----------------
+>  2 files changed, 3 insertions(+), 30 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/e=
+thernet/stmicro/stmmac/stmmac.h
+> index b76acfe0d958..f5c0ff3af1d2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -397,7 +397,6 @@ struct stmmac_priv {
+>  };
+> =20
+>  enum stmmac_state {
+> -	STMMAC_DOWN,
+>  	STMMAC_RESET_REQUESTED,
+>  	STMMAC_RESETING,
+>  	STMMAC_SERVICE_SCHED,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f6..7f7be965604e 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -337,8 +337,7 @@ static void stmmac_enable_all_queues(struct stmmac_pr=
+iv *priv)
+> =20
+>  static void stmmac_service_event_schedule(struct stmmac_priv *priv)
+>  {
+> -	if (!test_bit(STMMAC_DOWN, &priv->state) &&
+> -	    !test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+> +	if (!test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+>  		queue_work(priv->wq, &priv->service_task);
+>  }
+> =20
+> @@ -6487,10 +6486,6 @@ static irqreturn_t stmmac_interrupt(int irq, void =
+*dev_id)
+>  	struct net_device *dev =3D (struct net_device *)dev_id;
+>  	struct stmmac_priv *priv =3D netdev_priv(dev);
+> =20
+> -	/* Check if adapter is up */
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return IRQ_HANDLED;
+> -
+>  	/* Check ASP error if it isn't delivered via an individual IRQ */
+>  	if (priv->sfty_irq <=3D 0 && stmmac_safety_feat_interrupt(priv))
+>  		return IRQ_HANDLED;
+> @@ -6509,10 +6504,6 @@ static irqreturn_t stmmac_mac_interrupt(int irq, v=
+oid *dev_id)
+>  	struct net_device *dev =3D (struct net_device *)dev_id;
+>  	struct stmmac_priv *priv =3D netdev_priv(dev);
+> =20
+> -	/* Check if adapter is up */
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return IRQ_HANDLED;
+> -
+>  	/* To handle Common interrupts */
+>  	stmmac_common_interrupt(priv);
+> =20
+> @@ -6527,10 +6518,6 @@ static irqreturn_t stmmac_safety_interrupt(int irq=
+, void *dev_id)
+>  	struct net_device *dev =3D (struct net_device *)dev_id;
+>  	struct stmmac_priv *priv =3D netdev_priv(dev);
+> =20
+> -	/* Check if adapter is up */
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return IRQ_HANDLED;
+> -
+>  	/* Check if a fatal error happened */
+>  	stmmac_safety_feat_interrupt(priv);
+> =20
+> @@ -6548,10 +6535,6 @@ static irqreturn_t stmmac_msi_intr_tx(int irq, voi=
+d *data)
+>  	dma_conf =3D container_of(tx_q, struct stmmac_dma_conf, tx_queue[chan]);
+>  	priv =3D container_of(dma_conf, struct stmmac_priv, dma_conf);
+> =20
+> -	/* Check if adapter is up */
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return IRQ_HANDLED;
+> -
+>  	status =3D stmmac_napi_check(priv, chan, DMA_DIR_TX);
+> =20
+>  	if (unlikely(status & tx_hard_error_bump_tc)) {
+> @@ -6574,10 +6557,6 @@ static irqreturn_t stmmac_msi_intr_rx(int irq, voi=
+d *data)
+>  	dma_conf =3D container_of(rx_q, struct stmmac_dma_conf, rx_queue[chan]);
+>  	priv =3D container_of(dma_conf, struct stmmac_priv, dma_conf);
+> =20
+> -	/* Check if adapter is up */
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return IRQ_HANDLED;
+> -
+>  	stmmac_napi_check(priv, chan, DMA_DIR_RX);
+> =20
+>  	return IRQ_HANDLED;
+> @@ -7150,7 +7129,7 @@ static int stmmac_xdp_xmit(struct net_device *dev, =
+int num_frames,
+>  	int i, nxmit =3D 0;
+>  	int queue;
+> =20
+> -	if (unlikely(test_bit(STMMAC_DOWN, &priv->state)))
+> +	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
+>  		return -ENETDOWN;
+> =20
+>  	if (unlikely(flags & ~XDP_XMIT_FLAGS_MASK))
+> @@ -7418,7 +7397,7 @@ int stmmac_xsk_wakeup(struct net_device *dev, u32 q=
+ueue, u32 flags)
+>  	struct stmmac_tx_queue *tx_q;
+>  	struct stmmac_channel *ch;
+> =20
+> -	if (test_bit(STMMAC_DOWN, &priv->state) ||
+> +	if (test_bit(STMMAC_RESETING, &priv->state) ||
+>  	    !netif_carrier_ok(priv->dev))
+>  		return -ENETDOWN;
+> =20
+> @@ -7527,9 +7506,6 @@ static void stmmac_reset_subtask(struct stmmac_priv=
+ *priv)
+>  {
+>  	if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
+>  		return;
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return;
+> -
+>  	netdev_err(priv->dev, "Reset adapter.\n");
+> =20
+>  	rtnl_lock();
+> @@ -7537,10 +7513,8 @@ static void stmmac_reset_subtask(struct stmmac_pri=
+v *priv)
+>  	while (test_and_set_bit(STMMAC_RESETING, &priv->state))
+>  		usleep_range(1000, 2000);
+> =20
+> -	set_bit(STMMAC_DOWN, &priv->state);
+>  	dev_close(priv->dev);
+>  	dev_open(priv->dev, NULL);
+> -	clear_bit(STMMAC_DOWN, &priv->state);
+>  	clear_bit(STMMAC_RESETING, &priv->state);
+>  	rtnl_unlock();
+>  }
+> --=20
+> 2.34.1
+>=20
+>=20
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+--njy6SjcLUqM3dG3C
+Content-Type: application/pgp-signature; name=signature.asc
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxKDLwAKCRA6cBh0uS2t
+rNOJAQCkWC2z0Zr237SjRVjtsP4Ec5KHRShhw8sSXTKgBhdelgD/WmpceB0Z7vwO
+cmz7dkYUriEKbBBHZeSKF5rJjorrAgY=
+=JTel
+-----END PGP SIGNATURE-----
+
+--njy6SjcLUqM3dG3C--
