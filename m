@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387739;
-	b=FxNjHnqOOtDxQi3Xg4HYXjDS8AnyqkTMKpkpGFdhTOFr0+Oj5Od3spnLKbpUcGcous/N
-	 KDQY4vJ6GxCRFpsGBaurm/EivUBiAKsgeL5dQMs6kg8wBEEgSeDXNuHNpKb2lmeusRlY8
-	 399zPdMr5MsBECt+YxgO62nARKpKNaGNEQypdFbS5VY9nT1IlbmcAhIkW1zGYCYSCudHT
-	 Tjk9K4AZKG+ROo8Cfl0SOg7BoCy0vxNQRLY/MS+5d0KODR1Zj2i+hvc8fdXQ9m4BdIzM/
-	 KjNXdWkXHxo3WCn5kWC0vMCkElp4i+39fa1vBfamyNOaCh7yuRxR9P+KyB8CBM9T3SQ==
+	t=1796387750;
+	b=XMV4ZbczqhdeXAmDd3tLJfCUB0F3f0/r8tR/LMyCSXDHvu60OskVrhumu14+4A35tYN9
+	 yAqKFak4BphQic4RLSFwyofuswariwWe1q/cmSwgxU3/pBMQg3pigkzR61f9TqxmP1eyQ
+	 M1NYGaCabHKK2iZTqt+9bbHPf6/zz7NZTXpmLxKWaGs6o5KFGoIDydqj+nI52/7uH+BBg
+	 RdnA54ckh+PR0Rnw3Nowajb7uLqx6ivobHrcxMhKEbWU8mf91KDtAgoCMpfG+25XwYaRG
+	 76LM+T2hxQP8bOACGHXO4LiySGsfvtmQwYD/ycuu0nkm00vW899+ig2pr7l/IF89PZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387739;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
-	b=TdMgOS0Bqk3wC8rpdrcmAUXeCicsdCM0UrtFNQ9xZ/5RpRxi86ZA8RTu2AXO9oNboJ8R
-	 3FNypPB2kwg6WYI1/9YSNYMtnRgD4YemHhdZ5IonUb9FVJv9sUgSlvglchNm+H4i93tB1
-	 IYH2DpfjQNs/I9YdjqM65C+U6SG42CL47CRuF/nDOnFhvcbl617TJ230hGHJdb/85RZWw
-	 dDhaE6MJ+/3zfKJo3l5A9t84mBGGXjheIb+9OCo+kAj6zq+gOj2uQbH/LqCT4gtNgj1/J
-	 dczOD+ii55X4PgznTDT9utPeocXfUHFhaPGOZZNrFs1MdfAfI+DhFham+cW1gbHFFKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387750;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer;
+	bh=NRT3IunVELiHuEXBxS2zbo0lOxtlB0DS0vPbzMa4q1A=;
+	b=MAEGHHaySvM3iqJL7X+tr9JnXuXZk1aAOmW7LzylLzj1EG7wT+PtS5x0p1afomrlYadT
+	 bSc3VgWCRI8ovhO7ZKIRwz0fbRGiGlEn+uzMlKZ2tXPZVh795lVQMXlTtsZRAy4McmNBf
+	 QHfnPGRfcaU5UPn0XnW4Ba3ONNyW3OvTy3cl4UCeCAwalkhvdeczji4rdM/qCuDlTWy0S
+	 1bIB8JYexm7dGaCaC9oLGfddW0DX8VIFdpCGOFAF4sPK3nDdyidsOobVy/B6Qkoxju8U5
+	 nwODaWrw+fQhBJqyJhw6L3DVtVbYRSXyRTf4J7qSRx1zBRggDRXjFD6laTsAC7ATCyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=at3MvIDb;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B83606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B83606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC139606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC139606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 38755C026D7;
-	Fri,  4 Dec 2026 12:35:48 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 54974603C4;
-	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0413B11EA16A7;
-	Fri, 04 Dec 2026 13:35:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796387735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
-	b=dA17qlsFSA+6IzDlbc4SI796AFce3kyujxMa00ZaLWlPVRVtHigaM7OWJPcABvEQ3NmhCH
-	NVYvzmim5z8kFssJaEfe7u90AY54N1O1auQ+B4Rt/oa/0N080WhZEdTK23bjJ9rwT7wL5T
-	A0NaqXQ6QRz3nkbZHaDe86FPmXm3G5mi5fVcI7a+cNczAN3jlfors+rp/ALf/PApImeHvC
-	tvFArlBQ848QilhBQlLuWZWAEqrRh8pQzl6XakbIoMeL9s2i6hPAWT64AXz+uPGm/mj2nL
-	hAZYRT2Vr2G1k2WqdPlOdSyupWRGRwO7CxlBxf8bA75JkrbsWmWg97PIBP6qug==
-Message-ID: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
-Date: Fri, 4 Dec 2026 13:35:18 +0100
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=at3MvIDb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796387750; x=1827923750;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=u+Keb/r8bgnygwXiR535YJad9qh6CdbtMNp2xMCxhs8=;
+  b=at3MvIDbzZL36wGZjQ/1s/U356qkHUwd+OwBKSjH+8zJc65AE1uVbu/q
+   QkgUN/TmbcHuXA6DOYmmcqvAcbKePtvApdTygUkGIeVfzYkfnCXr9sqV1
+   6z75fLDtt+R/TOSMSmTjn4wAoKAWX5yr7U3mQAG8nMgXcVlbNu7IBKno1
+   aH/ovhClfrm+e1AfSSaUkNhIqIv8NGZS0LkbIfPD6Rlq7diKq6EzfLsrb
+   g5swWa9uOxjeOR5dYyUxALphFOIoj+4+Pv3wm/nyNgTltB330H0xzv7Mx
+   Xg052wXAmdeeoq+l9/OXlJYNcFyJWuvMLHI8J4IY8PGT6zmcpdG+kR8Dt
+   w==;
+X-CSE-ConnectionGUID: ulbPJsX5QF2jfIhUjS/stg==
+X-CSE-MsgGUID: wzBnb36iS0+CSK/CxUyF3w==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
+   d="scan'208";a="298872375"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:35:49 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.85.144) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 4 Dec 2026 05:35:48 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 05:35:46 -0700
+From: Daniel Machon <daniel.machon@microchip.com>
+Date: Fri, 4 Dec 2026 13:35:45 +0100
+Subject: [PATCH net-next] net: sparx5/lan969x: hold mact_lock while using a
+ MAC table entry
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,71 +74,149 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796106489.git.jjc@jclark.com>
- <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
+X-B4-Tracking: v=1; b=H4sIAKCzEmsC/x3MQQrCMBBG4auUWTuQpNWKVxEXIf2rgzotkyCR0
+ rsbXH6L9zbKMEGmS7eR4SNZFm3wh47SI+odLFMzBRdOPrie8xqtHvkdU2FosS+/lvTkcUiD66d
+ 5PHtQi1fDLPU/vpKisKIWuu37D7lD/A1yAAAA
+X-Change-ID: 20261203-sparx5-mact-entry-lock-74c403df781e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
+	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>
+CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, "Kees
+ Cook" <kees+treewide@kernel.org>
+X-Mailer: b4 0.14.3
 
-Hi James,
+sparx5_add_mact_entry() looks up or adds a software MAC table entry
+under mact_lock, drops the lock, programs the hardware, and only then
+sets MAC_ENT_LOCK in the entry's flags. sparx5_mact_handle_entry() also
+drops the lock after its list walk, and then reads MAC_ENT_MOVED from
+the entry it found.
 
-On 12/1/26 09:29, James Clark wrote:
-> On Agilex 5, an external timestamp trigger driven by the FPGA design
-> never reaches the EMAC.
-> 
-> The EMAC's trigger input takes its signal from an HPS pin unless the
-> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
-> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
-> 
-> Set the bit when the device tree has altr,f2h-ptp-aux-trig, and clear
-> it otherwise. It has to be written while the EMAC is in reset, which is
-> where the PHY mode is written to the same register.
-> 
-> Tested on a Terasic DE25-Nano, with a separate series that makes
-> external timestamps work on XGMAC: with the property, external
-> timestamp channel 1 reports one event per pulse from a header pin.
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
+In the first gap, the MAC table pull can reap the entry as aged,
+because MAC_ENT_LOCK is not set yet. In the second, the FDB work can
+delete it through sparx5_del_mact_entry(). For a host entry, whose port
+is a PGID, the reap also indexes sparx5->ports[] out of bounds.
 
-[...]
+Hold mact_lock in sparx5_add_mact_entry() from the lookup until the
+flags are set, and in sparx5_mact_handle_entry() until it is done with
+the entry. find_mact_entry() now expects the lock to be held.
 
-> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
->  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
->  	}
->  
-> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-> +	 * from the HPS I/O pin multiplexer
-> +	 */
-> +	if (dwmac->ops->has_ppstrig_sel) {
-> +		if (dwmac->f2h_ptp_aux_trig)
-> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +		else
-> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +	}
-> +
+The lock is now also held while the hardware entry is written and while
+the bridge is notified with SWITCHDEV_FDB_ADD_TO_BRIDGE.
+sparx5_del_mact_entry() already writes the hardware, and the reap
+already notifies the bridge, with the lock held. The lock is only taken
+by the FDB work and the MAC table pull, neither of which is on the
+datapath.
 
-Do you know if this is "gen 10" specific, or just for the AgileX5 series?
+This is in preparation for LAG support, which follows in a later
+series.
 
-Because if it's only agilex5, then you shoud create a .set_phy_mode()
-specific to agileX5 that could call the gen_10 one, then do this pps
-trigger config.
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+---
+This does not fix a regression, so it is targeted at net-next.
+---
+ .../ethernet/microchip/sparx5/sparx5_mactable.c    | 25 ++++++++++++----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-Maxime
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+index 57c58a3544714..023039270e2ba 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+@@ -261,7 +261,8 @@ static struct sparx5_mact_entry *find_mact_entry(struct sparx5 *sparx5,
+ 	struct sparx5_mact_entry *mact_entry;
+ 	struct sparx5_mact_entry *res = NULL;
+ 
+-	mutex_lock(&sparx5->mact_lock);
++	lockdep_assert_held(&sparx5->mact_lock);
++
+ 	list_for_each_entry(mact_entry, &sparx5->mact_entries, list) {
+ 		if (mact_entry->vid == vid &&
+ 		    ether_addr_equal(mac, mact_entry->mac) &&
+@@ -270,7 +271,6 @@ static struct sparx5_mact_entry *find_mact_entry(struct sparx5 *sparx5,
+ 			break;
+ 		}
+ 	}
+-	mutex_unlock(&sparx5->mact_lock);
+ 
+ 	return res;
+ }
+@@ -306,6 +306,7 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	 * mact thread to start the frame will reach CPU and the CPU will
+ 	 * add the entry but without the extern_learn flag.
+ 	 */
++	mutex_lock(&sparx5->mact_lock);
+ 	mact_entry = find_mact_entry(sparx5, addr, vid, portno);
+ 	if (mact_entry)
+ 		goto update_hw;
+@@ -314,12 +315,12 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	 * SW is pulling again
+ 	 */
+ 	mact_entry = alloc_mact_entry(sparx5, addr, vid, portno);
+-	if (!mact_entry)
+-		return -ENOMEM;
++	if (!mact_entry) {
++		ret = -ENOMEM;
++		goto out;
++	}
+ 
+-	mutex_lock(&sparx5->mact_lock);
+ 	list_add_tail(&mact_entry->list, &sparx5->mact_entries);
+-	mutex_unlock(&sparx5->mact_lock);
+ 
+ update_hw:
+ 	ret = sparx5_mact_learn(sparx5, portno, addr, vid);
+@@ -331,6 +332,9 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 					  dev, true);
+ 	}
+ 
++out:
++	mutex_unlock(&sparx5->mact_lock);
++
+ 	return ret;
+ }
+ 
+@@ -394,28 +398,27 @@ static void sparx5_mact_handle_entry(struct sparx5 *sparx5,
+ 			break;
+ 		}
+ 	}
+-	mutex_unlock(&sparx5->mact_lock);
+ 
+ 	if (found && !(mact_entry->flags & MAC_ENT_MOVED))
+ 		/* Present, not moved */
+-		return;
++		goto out;
+ 
+ 	if (!found) {
+ 		/* Entry not found - now add */
+ 		mact_entry = alloc_mact_entry(sparx5, mac, vid, port);
+ 		if (!mact_entry)
+-			return;
++			goto out;
+ 
+ 		mact_entry->flags |= MAC_ENT_ALIVE;
+-		mutex_lock(&sparx5->mact_lock);
+ 		list_add_tail(&mact_entry->list, &sparx5->mact_entries);
+-		mutex_unlock(&sparx5->mact_lock);
+ 	}
+ 
+ 	/* New or moved entry - notify bridge */
+ 	sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
+ 				  mac, vid, sparx5->ports[port]->ndev,
+ 				  true);
++out:
++	mutex_unlock(&sparx5->mact_lock);
+ }
+ 
+ static void sparx5_mact_pull_work(struct work_struct *work)
+
+---
+base-commit: ffd713dc373629317dc374f71690dae61060ead0
+change-id: 20261203-sparx5-mact-entry-lock-74c403df781e
+
+Best regards,
+-- 
+Daniel Machon <daniel.machon@microchip.com>
 
