@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796354328;
-	b=QVL/1GcF9lgX+FSADa1L6tpP6QIzVAD7cZwvLkSbrDVnYvOx1gkMKA0ULc1fmUJfu6Rw
-	 Y/W24saf7lomKQsovxLLjABhC6k8gUQ829ilqRxQr/lIijYOvtTZODGWdpeozJOQ8NFXv
-	 S3k0gui95OwUu8qAftKoLbzA67jxVk/RuKSFk2DRg+78n/iuIN71EA4Ui5GF8cVamfvau
-	 D2UK5vIAhBWWshmbP9boyskUmzFUGqZ1PNNPSu+iS1qX16MvswwFUvNeenxi44JmOiw8u
-	 T+0au8jsOAyY85I6bXfVuBShd6MlVsuaT0EeU6DHw2aLSZOljIwSPC5ZQNAb2FP4IdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=3yd4+HBox0aQxyJpv71ypgVUt2SSAFLBSNuvQp2pvpQ=;
-	b=kS1/D7DDoApT8OoLg3jk4l65Lf3HTeYg9IdzKloLWOiGie3loYeJ01/k4llbqaR2l4Ai
-	 ueY3Pc+zkMDTvBkm0jt1ZmXeCIWTITeia0BZKFZFo9ipnNBIe712U1nSQA1sPE8iAFVLS
-	 j49TrQQozkyX2nIfLyh/m6IWtrzaTau7HiN1MIxbCrDY991rrXEwZu3cmi84IXuz0MkaO
-	 s5ITvnk/n2VwAnIp1YiWfzShagg1unlYLDGEyM65FpxVqibzCKI6WhlJRN/F5BbtowhRG
-	 WzYj4s3uMmUgmRs1NPq210kYzNh5xrEDCPLLi+FCbv+AhwbGYIY6cY6dp1cv5S/Mopg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqCQVX0P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796354588;
+	b=cp7Y1FSbuXHyAGoq69TzRjQJo3ZlpMq3vEUOFDkF1lcfEbZopxLlofJiiKvRywazpqv0
+	 +YAc1kVjH58pHSsHfue8OCEPZcOpOWeASiFnQW9Gey483RCKZAIGbmTyOBDmP+R7budIn
+	 q/Blw1iA4nRfVHtFy/1Vs4wvh+GCk7PYQShaPzyPRQLV5tupuuruYLXUxEEf35j3137Ho
+	 He33ts4zPvX5ctHTViDzRRrNYzXofQb5LUjOuNByYVVyGyBLmyJiEE2C0oZZ0a1TsGOwm
+	 psFdZ1+fCosG0mZAk21FoFmfqB13+1mXFVl8NUXCjtbl2vZaGGbvZ3nT9vZh5kctnuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354588;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cgIZc+smUpvc3Cq5FAropJT2832VSMTPyYN2drykR+s=;
+	b=IHhIXnBBiuKS87yEEdjwPGcmQB7yvk4YQk7fE9yd3pmTN0Z2/jHbT1UvElsrF40Q1txQ
+	 MkSgQMJcm/2vTHZSMkecrhYrUbiXOeRrIFkLFeMUZzpZ3w/B+TCv7mDBl9Wnc+hM/n6wO
+	 gwxiIJaALrKkJrtd461SJPtz9vYslKsM8ItIKn3C9hsdMiC4feLfmalo8OoVeTgUa2kua
+	 Sirs3DZ5oXCR+MCIy+5XiNtnBj20xkIiSFbLC7nvgS4DAdXdEmWjAUca+3pxd0K0G9flm
+	 AqZvGriZiXALT/fe/Q9qTmvZ9BH3X2mZ/0lpX5yqPKNZ6FqzochcQFapf5fDy+3rjkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=fD6cxrbN;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BFB606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 03:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BFB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8446C606A335
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 03:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8446C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqCQVX0P
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94a7abed56aso44318185a.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 19:18:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796354327; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JWwWDnans8G8yWXG8hjEKq1RTm1xcloM5gyfhwylEbOrXT1viA8T6SlVBTqb+dtPDW
-         AZOOJFnKhUFHPG8zba/Q1orTW77tHtSsBmpkTQjrgPcAPAawkbMviz072BxQ/1rJOpck
-         S1i25tfffp92K+b7nxYxNZ2HCygD9Perekxxt4LAZcBF8wk2vN/HmqKrGjs1oFb7eQ0T
-         F+wF0KiLPRqPfeurrqySohnxmoZvaxKobKBdGpi5A7n9tx8dqy6b3ozD+YD0ZLpj8JCv
-         Ta4OLCB/fVJIsAKgH+mqLZIv/x1cySJQBD4whquMKhi7SPCJ2l1vD5/2YnAVCG2ivoNQ
-         wh3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=3yd4+HBox0aQxyJpv71ypgVUt2SSAFLBSNuvQp2pvpQ=;
-        fh=OJuf4ixOwgLNFo10TZz34qQ0N2oQYzWwQEnMwASXtJs=;
-        b=kdkwxfQYmcWG8FdhcL1MUTOCZqEg8npPSFC1AOMHJJAWJkvdGpS7UjLfopWdTM/0WY
-         n/3yZkWMiYgVQ6QXSdYCZM5+1M7Tuu/sm/43+JLpYDDOh9XqqsTMTVd/WUHMm0NZz0dC
-         djzOWRook3fGeuIuZ31pBc79mdNXauyzrSzYp90b8QZXenObNFdty3xnEr65v9F9wWnf
-         R5w0XtR4THKKCDq9b0zaDCBMwLaUJoGaK6tYwQuCK783vww9IJafNyTAVC9trQbOvKRC
-         oeAqD7tWPVMGZUIIwU0OQS0CsreBI5BxzSen+lKrkRbQ30Lg0r082iSWuhqMko5DgeBg
-         CKQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796354327; x=1796959127; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3yd4+HBox0aQxyJpv71ypgVUt2SSAFLBSNuvQp2pvpQ=;
-        b=zqCQVX0P1C311w8EDE0lkny9JGCOrg/60mq6gQ+8IPXdKRWJ9WLjARE75RC2OI3mJc
-         6F16yTO5RzjKC6k5gjYZe5RTSM7ZKH0DS2CMnOCe6FORmjub039i//UJAplh4sjs7958
-         FtvnKu7uMflELjB9jUhzDVeytJ51DyIWQRt21PJNnpLhkWd1O6QT9aNFMoccFhndONo0
-         9y5sB4CquqDUHBVrJx9NbrdEjbWqHaM1lN/R3FZ8tclFev8qfT2MsOHTTG/NKT8Rk2XX
-         DC0GuM4TVzmTnQMKrCnEt1FsbY8GEQXt4KCMP8LO2ELSevRflO8fJRGUzMl8a51WS6jA
-         iB/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354327; x=1796959127;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3yd4+HBox0aQxyJpv71ypgVUt2SSAFLBSNuvQp2pvpQ=;
-        b=LmgKoyUqjt0sgNzMRtSJowM2DxwsM0jLaYfous8Vd7aKs6rx87h+QQh7DzYnt4zajc
-         dil1vwXET9vHd0uypjNGOP6ia2L8fi6BK9uRg1BrMiZqiShauHEWV1GuDR3Sk+c4hy5R
-         AvL7AOcD/VZ93qtWzSkzQZ3h7g4SGhKMHKkYmErd5OsHxVCQemSKVvOtl+nEjqDcUcPH
-         tRqCsgbTAtaLL1Jd1ftdiiWGoKrpqdvDJWKmUiv2xkqSBjavxl2OCHZ3sr1t3DWGT15R
-         YOj7Czut8VHslN3eaLN4n96xV5auFvIOOQlCriAuewqRf8zwB5vvKa37pwPgJ/WnAHzc
-         mNOw==
-X-Forwarded-Encrypted: i=1; AL+hErG84Y07XKgMRec3d+v1eNVvVi9Z0qGzdt/f3wsyDpubslGDY0lovDJldRyZNw64gUBM9Nioto4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hgd8wLbZi7Hnw3TNTO+vwkzglbp6Jyv7YIEoeS5Wrn+mi0XP4
-	1xiVWA2Xr6ROci1VeC4n+oH9g18KgwsDG06MCZOh40sHTchWCPMpOrCs2Eupenq2Dyg8ESEKHNb
-	YZiCkqAEiicwcf5HjNeGbX3tuGxodECg=
-X-Gm-Gg: AZFdTZcehI0HGZHgXshJ1uD2PVyLxFnlPaRxQwAYvw1jEKzYOCdqH08jzFvhpX01z0s
-	vyvFMlYaluvzAZtdxjFVQNLdcxytIziLMNE/okqLFY4Zg7K3z/Qf1z2dumHDzPuh9TB1Vh+8f2O
-	vjKJBy9z7dr0DLtvDnQhXDfDll8jRlRopOKg68L0q78OOxiLcNtvqidkeZ85eYPvCq7YK2ZYX+Z
-	WWZ5IjIrDy7dkT5HixqGQHP6hl+nh4pmqR6C1JbbnsAfU33th3p32xIHDRx2g8EEXbeMkHi2ys0
-	DbFUqzObXQ5LXRmVIv4VFx9xDmcgNhjlNW9/DW3xymh18LEXGOaIOc5Q8T8US0OpcsfLe/GJHF7
-	V/0NxgibqXkDOmKvMd/fAE8kHDVD87xyuo38Rbw==
-X-Received: by 2002:a05:620a:1999:b0:949:9926:868f with SMTP id
- af79cd13be357-94a827bae21mr105395085a.17.1796354326769; Thu, 03 Dec 2026
- 19:18:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=fD6cxrbN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796354585; x=1796613785;
+	bh=cgIZc+smUpvc3Cq5FAropJT2832VSMTPyYN2drykR+s=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=fD6cxrbNaaKgDN+he+bpDcRlu90gdxc6niamYPQRg6AJGOMV3UUBnozA4ZveP/B0T
+	 F+WkEvRiwJF7VHEJ0RySsp9WU2K1BYhP/ovknjU46pIG5rYwYd9oy+7JlsYdPJhTtH
+	 i+GoAV3hgVBAAuiIOzYcBQj2qF+b6eDr//0R2xims6fm1ZnI6+Vy9EcGNJISZABNa7
+	 u6OpKXRxciyWUMvwFIx7xmS0wzszlc2cqLoX2529K26aOhcbJSkhzd3bO67jM48b9c
+	 bvr6zI1fWch6T3uFJ6TGTrytZhODLWH43v2B5MkrqqfY9vBbYbpAazDmv14mq5PTy1
+	 nx1kLxl4G7Npg==
+Date: Fri, 04 Dec 2026 03:23:00 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, "jiayuan.chen@linux.dev" <jiayuan.chen@linux.dev>, Eric Dumazet <edumazet@kernel.org>
+From: Paul Moses <p@1g4.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, john.fastabend@gmail.com, sdf@fomichev.me
+Subject: Re: [PATCH bpf] bpf: Check and set TCP congestion control from the same name
+Message-ID: <2R3IejGOudqccITwe2YD7Iz6tMgFlLhGy12eQ3HWVSx-QgFb0uWBGA_WKHCHq0967iKpsbRJL4sEpxGciBlGFKs6kwBBauQLCWEiza-qes8=@1g4.org>
+In-Reply-To: <qVyjBs4fA87qgSvGbo9KspoEi9kwKcz8aWAk0pGKhtcga_57xW_R4fOeieK1HnoWP5TmgZbXBUXzXzk9jFtMvkvoBjLLsuJpnrfIQII52KU=@1g4.org>
+References: <20261130065659.621451-1-p@1g4.org> <DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com> <qVyjBs4fA87qgSvGbo9KspoEi9kwKcz8aWAk0pGKhtcga_57xW_R4fOeieK1HnoWP5TmgZbXBUXzXzk9jFtMvkvoBjLLsuJpnrfIQII52KU=@1g4.org>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: 860211a5a16fbc89252b66de6e722ecd9da3e90d
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,58 +64,217 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Ruide Cao <caoruide123@gmail.com>
-Date: Fri, 4 Dec 2026 11:18:36 +0800
-X-Gm-Features: Aa3M54qqMRSGK2B1UrQARh_4CiskU8DFWGZrW3ESvDSbr3YE-Az4I6BUkukglC0
-Message-ID: <CACveakQ2e2zmNdMZgE_LMy_p3EKCXOSXqFRDYcGWN0YqXW3h5g@mail.gmail.com>
-Subject: Re: [PATCH net v2] l2tp: bound the reorder queue
-To: willemb@google.com
-Cc: Ren Wei <weir@nebusec.ai>, netdev@vger.kernel.org, edumazet@kernel.org, 
-	davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	gnault@redhat.com, kuniyu@google.com, michael.bommarito@gmail.com, 
-	alice.kernel@fastmail.im, nicoyip.dev@gmail.com, hengyul@cs.unc.edu, 
-	jchapman@katalix.com, Vega <vega@nebusec.ai>, netdev-bot+sashiko@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> Please address the Sashiko High finding regarding repeating stalls under
-> the fixed 64-entry reorder cap (and the two Medium findings), and answer
-> the sinfo discovery/testing questions before respinning.
+On Thursday, December 3rd, 2026 at 12:01 AM, Paul Moses <p@1g4.org> wrote:
 
-Thanks Willem.
+> On Wednesday, December 2nd, 2026 at 9:59 PM, Alexei Starovoitov <alexei.s=
+tarovoitov@gmail.com> wrote:
+>=20
+> > On Sun, Nov 29, 2026 at 10:57 PM Paul Moses <p@1g4.org> wrote:
+> > > BUG: KASAN: invalid-free in tcp_cdg_release+0x38/0xac
+> >
+> > A route with "congctl cdg" gives the same splat without a race.
+> > tcp_ca_dst_init() replaces icsk_ca_ops and keeps the state of the old c=
+c:
+> >
+> > =09=09bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
+> > =09=09icsk->icsk_ca_dst_locked =3D tcp_ca_dst_locked(dst);
+> > =09=09WRITE_ONCE(icsk->icsk_ca_ops, ca);
+> >
+> > icsk_ca_priv[2] is ca->gradients in cdg.
+> > With TCP_FASTOPEN_CONNECT and TCP_FASTOPEN_NO_COOKIE:
+> >
+> >   connect()              TCP_SYN_SENT, tcp_connect() is deferred
+> >   setsockopt("bpf_cc")   ->init() sets icsk_ca_priv[2] =3D X
+> >                          icsk_ca_initialized =3D 1
+> >   write()                tcp_ca_dst_init() sets icsk_ca_ops =3D cdg
+> >   SYN-ACK                tcp_init_transfer() skips tcp_cdg_init()
+> >   close()                tcp_cdg_release() does kfree(X)
+> >
+> > tcp_ca_openreq_child() doesn't clear icsk_ca_priv either.
+> > bpf_cc->set_state() can write it in tcp_disconnect() before listen().
+> > The child gets a copy and tcp_cdg_init() doesn't reset ca->tail.
+> > With tail =3D=3D 255 tcp_cdg_grad() writes past the end of ca->gradient=
+s.
+> >
+> > Both should reset icsk_ca_priv and icsk_ca_initialized like
+> > tcp_reinit_congestion_control() does.
+> >
+> > pw-bot: cr
+> >
+>=20
+> Oh wow, thanks.
+>=20
+> tcp_ca_openreq_child fix looks dependent on this, should it be one series=
+ or count on
+> it being merged by the time I finish and describe dependency in cover?
+>=20
+> https://lore.kernel.org/bpf/20261130041156.295524-1-jiayuan.chen@linux.de=
+v/
+>=20
 
-The bug was found by an LLM scan. It was also triggered at runtime, not
-only in theory. In a 2 GB x86 QEMU guest running 6.12.95, the PoC floods
-one L2TPv3 session with copies of a future Ns, and the expected Ns is
-never sent. With panic_on_oom=2 the guest panicked:
+Unless Eric or someone else is still working on this, I'll take a stab
+at it.
 
-Kernel panic - not syncing: Out of memory: compulsory panic_on_oom is enabled
+Can we restrict bpf_setsockopt(TCP_CONGESTION) to .init for BPF CAs?
+Does anything need it from the other callbacks?
 
-The same setup also works as an unprivileged user inside unshare -Urn.
+It's not just cubic, I also got the highspeed splat below.
 
-Sashiko is right about the High. If one Ns is lost, the next 64 packets
-fill the queue and later ones are dropped at the cap. When the head
-expires, nr jumps to the next held packet, then to a sequence that was
-already dropped, and the queue stalls again. We reproduced that on v2. In
-v3, when the queue is full and the head is still waiting for a missing Ns,
-nr skips to the earliest held packet and the new packet takes one extra
-slot, so the queue never holds more than 65. The same test then delivers
-every packet after the gap, with no cap drops.
+https://lore.kernel.org/netdev/20261109172356.3113732-1-edumazet@kernel.org=
+/
 
-The two Mediums are also fixed in v3. Both enqueue helpers now return
-false and leave the skb to the caller, so cap and duplicate drops are
-counted once in rx_seq_discards and once in rx_errors. A drop on a dead
-session is counted in rx_errors only, on both paths.
+Unable to handle kernel paging request at virtual address ffff70011033cb63
+KASAN: probably wild-memory-access in range [0xffff8008819e5b18-0xffff80088=
+19e5b1f]
+Mem abort info:
+  ESR =3D 0x0000000096000005
+  EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+  SET =3D 0, FnV =3D 0
+  EA =3D 0, S1PTW =3D 0
+  FSC =3D 0x05: level 1 translation fault
+Data abort info:
+  ISV =3D 0, ISS =3D 0x00000005, ISS2 =3D 0x00000000
+  CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
+  GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000042256000
+[ffff70011033cb63] pgd=3D0000000000000000, p4d=3D000000013f5ed003, pud=3D00=
+00000000000000
+Internal error: Oops: 0000000096000005 [#1]  SMP
+Modules linked in:
+CPU: 0 UID: 0 PID: 54 Comm: ca_highspeed Not tainted 7.4.0-rc5+ #10 PREEMPT=
+=20
+Hardware name: linux,dummy-virt (DT)
+pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : hstcp_cong_avoid+0xec/0x898
+lr : tcp_ack+0x2b3c/0x4568
+sp : ffff800084317450
+x29: ffff8000843174a0 x28: 1ffff00010862ec7 x27: ffff800084317638
+x26: 1fffe00001a132b2 x25: ffff00000d099590 x24: ffff800084317620
+x23: ffff00000d098dc0 x22: 0000000000041404 x21: 0000000000000001
+x20: ffff8000821dc680 x19: 0000000000000003 x18: 0000000052efde4c
+x17: 1ffff0011033cb63 x16: 00000000ffffffff x15: ffff8000819e5b20
+x14: 1fffe00001a132bd x13: ffff00000d0995e8 x12: 0000000000000000
+x11: 1fffe00001a132cf x10: ffff00000d09967c x9 : dfff800000000000
+x8 : ffff8008819e5b18 x7 : 0000000000000000 x6 : 0000000000000000
+x5 : ffff800084317620 x4 : 00000000000008a0 x3 : 0000000000041404
+x2 : 0000000000000001 x1 : 000000001dcf62c9 x0 : ffff00000d098dc0
+Call trace:
+ hstcp_cong_avoid+0xec/0x898 (P)
+ tcp_ack+0x2b3c/0x4568
+ tcp_rcv_established+0xe34/0x2250
+ tcp_v4_do_rcv+0x198/0xab0
+ tcp_v4_rcv+0x15b4/0x1d68
+ ip_protocol_deliver_rcu+0xb8/0x2b0
+ ip_local_deliver_finish+0x248/0x498
+ NF_HOOK+0x18c/0x1f0
+ ip_local_deliver+0xfc/0x160
+ ip_rcv_finish+0xd8/0xf8
+ NF_HOOK+0x18c/0x1f0
+ ip_rcv+0x74/0x98
+ __netif_receive_skb_one_core+0xb4/0xd8
+ __netif_receive_skb+0x28/0x110
+ process_backlog+0x3fc/0xed0
+ __napi_poll+0x9c/0x420
+ net_rx_action+0x3b8/0x850
+ handle_softirqs+0x30c/0xc20
+ __do_softirq+0x18/0x20
+ ____do_softirq+0x14/0x28
+ call_on_irq_stack+0x30/0x58
+ do_softirq_own_stack+0x20/0x30
+ do_softirq+0x88/0xe8
+ __local_bh_enable_ip+0x190/0x258
+ __dev_queue_xmit+0xaf4/0x1bd8
+ ip_finish_output2+0x884/0xaf8
+ __ip_finish_output+0xbc/0x238
+ ip_finish_output+0x24/0x278
+ ip_output+0x1b0/0x2a8
+ ip_local_out+0xb0/0xd8
+ __ip_queue_xmit+0xa40/0x12e8
+ ip_queue_xmit+0x40/0x78
+ __tcp_transmit_skb+0x14d8/0x2a90
+ __tcp_send_ack+0x1f8/0x4f0
+ tcp_send_ack+0x48/0x78
+ __tcp_cleanup_rbuf+0x1d4/0x358
+ tcp_cleanup_rbuf+0x94/0x430
+ tcp_recvmsg_locked+0x157c/0x17e0
+ tcp_recvmsg+0x180/0x380
+ inet_recvmsg+0xa4/0xc0
+ sock_recvmsg+0xc0/0x140
+ sock_read_iter+0x128/0x1a0
+ vfs_read+0x2f4/0x3e0
+ ksys_read+0xac/0x128
+ __arm64_sys_read+0x84/0xa0
+ do_el0_svc+0x134/0x1e0
+ el0_svc+0x40/0x100
+ el0t_64_sync_handler+0x40/0x100
+ el0t_64_sync+0x154/0x158
+Code: d000250f 912c81ef 8b100de8 d343fd11 (38e96a31)
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Oops: Fatal exception in interrupt
+-------------------------------------------------------------------
+watchdog: BUG: soft lockup - CPU#1 stuck for 26s! [swapper/1:0]
+Modules linked in:
+irq event stamp: 65975
+hardirqs last  enabled at (65974): [<ffff800081718834>] arm64_exit_to_kerne=
+l_mode_preempt+0x24/0x30
+hardirqs last disabled at (65975): [<ffff800081716d4c>] el1_interrupt+0x24/=
+0x58
+softirqs last  enabled at (14116): [<ffff8000800102a0>] __do_softirq+0x18/0=
+x20
+softirqs last disabled at (14141): [<ffff8000800102a0>] __do_softirq+0x18/0=
+x20
+CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc5+ #9 PREEMPT=20
+Hardware name: linux,dummy-virt (DT)
+pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : cubictcp_cong_avoid+0x538/0xb60
+lr : cubictcp_cong_avoid+0x424/0xb60
+sp : ffff800084327430
+x29: ffff800084327450 x28: ffff00000d989608 x27: 0000000000000000
+x26: 1fffe00001b312c1 x25: 0000000000000002 x24: 0000000000000000
+x23: 00000000b33cdfee x22: ffff00000d98960c x21: dfff800000000000
+x20: 0000000000000001 x19: ffff00000d988dc0 x18: 00000000c282dd2b
+x17: 1fffe00001b314a5 x16: 0000000000000007 x15: dfff800000000000
+x14: 0000000000000002 x13: 0000000000000003 x12: ffff8000821bd280
+x11: ffff00000d9895e8 x10: 0000000000000000 x9 : 0000000000000000
+x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+x5 : ffff800084327620 x4 : 0000000000000155 x3 : 0000000000045706
+x2 : 0000000000000001 x1 : 00000000c283962b x0 : 0000000000000000
+Call trace:
+ cubictcp_cong_avoid+0x538/0xb60 (P)
+ tcp_ack+0x2b3c/0x4568
+ tcp_rcv_established+0x508/0x2250
+ tcp_v4_do_rcv+0x198/0xab0
+ tcp_v4_rcv+0x15b4/0x1d68
+ ip_protocol_deliver_rcu+0xb8/0x2b0
+ ip_local_deliver_finish+0x248/0x498
+ NF_HOOK+0x18c/0x1f0
+ ip_local_deliver+0xfc/0x160
+ ip_rcv_finish+0xd8/0xf8
+ NF_HOOK+0x18c/0x1f0
+ ip_rcv+0x74/0x98
+ __netif_receive_skb_one_core+0xb4/0xd8
+ __netif_receive_skb+0x28/0x110
+ process_backlog+0x3fc/0xed0
+ __napi_poll+0x9c/0x420
+ net_rx_action+0x3b8/0x850
+ handle_softirqs+0x30c/0xc20
+ __do_softirq+0x18/0x20
+ ____do_softirq+0x14/0x28
+ call_on_irq_stack+0x30/0x58
+ do_softirq_own_stack+0x20/0x30
+ __irq_exit_rcu+0xec/0x2a8
+ irq_exit_rcu+0x18/0x78
+ el1_interrupt+0x3c/0x58
+ el1h_64_irq_handler+0x14/0x20
+ el1h_64_irq+0x78/0x80
+ default_idle_call+0x98/0xb0 (P)
+ do_idle+0xdc/0x1b8
+ cpu_startup_entry+0x60/0x80
+ secondary_start_kernel+0x1d4/0x208
+ __secondary_switched+0x74/0x78
+Kernel panic - not syncing: softlockup: hung tasks
 
-The timer and the receive path could previously both unlink under the
-lock and then deliver out of order. v3 adds a reorder_busy flag so only
-one context drains the queue. v3 also drops an already-queued packet in
-l2tp_recv_dequeue() if its Ns has already been passed. That drop is
-counted like an expiry drop. It does not clear reorder_skip, and it does
-not move nr backwards.
 
-The noref dst issue is pre-existing and is not in this series.
-
-I will send v3 shortly. The commit message has the discovery and testing
-details.
-
-Ruide
