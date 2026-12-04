@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418706;
-	b=vEWmgas3nlxDoID1vicjuNpsfTxn/HBykZX/7LtcrqA6fIUWFLR0pSEldbUuOoFacmF3
-	 FDXCfcPTE8QrBXiVXgyy1YH0Xs3USjnH+bijaNY2tcMSQNKX4PvE3Hp6wARUIsDvBBTMi
-	 iH1CqpLdSb7OKbi9MLMCH6F++2IjTvHAmwNszFEIfJd92PJbOS5uKMPJSLkseFOicDYGa
-	 A4HlcCX0QdYr1J7g5qMC6BWuh7Cmm8e5E9g+JU1nzJvz/gZ5T1LvsuzAIHWg4DoNm8N5K
-	 V6D5dGtfmhFcMPpWc7NC2BoTo7mok5QEaIeZ2WcHWeCFTwQukdT6d8KVxc7yI3iqfJw==
+	t=1796418772;
+	b=oqj4NhrkojH1DcH537qI/y6budrNJZfyr5jHuU9mYthkEjuC5czv0hzkz+bRXaj87Er7
+	 oK5p2XmX7UOcodxmLQx6xRiN3NNkDmBke8hvM/HjD8sHWS2rHFSlhkZkXVcc36IdNgZV/
+	 xVsQU/qJeIJdlZ/O6JX81zAzMPGlcHL3kX2pc2nj+HWgOaeEYsildRr38VxjhH2/cfMrL
+	 VZHzcvoRZ/MoJAPYNG0AyJHE4FUsXxS8lJR/LwoWSWCtS8zzkEAg43PjCS9B4Pm+EJ2qe
+	 Ypfl5wyoxEzvcWEAV6qMbD9V4SEYfPPV4CxB6V/pQJyj5d0BytM5/2lg4AhOlgzRsJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=txW2nl8b2Lgb2bgYp9ROqEO//p/gtve8cch7FCy4R20=;
-	b=35fHapN+r3tsqYbdCHyiXRVP1aYyz3E/hW0OAVCpRlCiXSEMTRSnMUo5h6Xg1ke/1piC
-	 5uoUJvqan0pbfosWvL8zH7SYLz1a3X4CmYVY9lEj8ssbBFEBjeRTBV9Y/zddG2Ch7EDXI
-	 TUR6AZg72cnJXeHE8Jcf4Z3bh5E0RNzAnszM5cQFZ/fU5albAdlt9xh6QjhYsePyuWtrW
-	 xpDoGSa1l0Rsc6rGejnkrPpPcrRBSmd4uoixuf3OmwiEqW1NZZfP2OWLbadeQ7ui9tcNF
-	 ZUgbuUAVfexP4GZmMQE4in2nf+AeOvqJ6yV4wuGxyGDf4T3IzvzdWVBSlgsNU38/cxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418772;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a49j/Br5i4avO6bxO0q8PShU4gTOJtcGykIUi2XKwAI=;
+	b=RckBuwPbR3o/HwR5XN5T6vCxuhykgTEentByvaIkRUCdPjPfwXH5PEVUHTVEHCTMRpcW
+	 mWBpL5aU6bUajTY5qtYHd6qvZnb2a9MGh7U9ji/S9NjytuDCOAthkbzCeltwwLLZ0oHO/
+	 1xqU63VYDqYGftziz4ZvZGvGbPXR7UuIFITZO406fqfroxyVKmUTEffvElR0iWovn6XG7
+	 lI62EspCNXJv/iFx2WmnxFInsc85zpfBdG2dKONMOlKkIjW2UytPmFoa4rCs1Aw7z7ehP
+	 ZjK00ZlTQ+XUxwkoZ14ziowu+A1J/JHA8qSEsGa/HEFFsHwiHq5c3OX6OYe2e1f6HXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KhtlJISx;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=N6tlIj2w;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="bR/7P9wR";
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A239A606A322
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 21:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A239A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBE9606A322;
+	Fri,  4 Dec 2026 21:12:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDBE9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KhtlJISx
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1873794eec.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 13:11:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796418705; x=1797023505; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=txW2nl8b2Lgb2bgYp9ROqEO//p/gtve8cch7FCy4R20=;
-        b=KhtlJISxfIYvNoC7CJEri/gVqoL45PF3pHRqCdgNDdC5OlBFWwtlO22HjRjcgJy2jY
-         v2Jb2B3XuePsTYNE1+XBuO/BgnXcRAe2GypnYVaamiwvW89DtxsPL+cMPLrIxwGU5TeX
-         /Zj7/hdAZdMnQM33+xPxuaulmZDP3ZG/pZcSsIRESYqVrVDSxyQGnb3PZoy6D4IVi97e
-         lsdJMcdgXRpNtoT7TEcmCbh6d8PGeLRcJF2Ry2pkLU6QgZEGE1USweDxWTRNq3TUT/Lp
-         lxbh22tE93H5VeteAG5wvulpuPKcjAlSOcYwr1mwTg7s9tykEytR7tSOxD/jFAGwzBhw
-         5r9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418705; x=1797023505;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=txW2nl8b2Lgb2bgYp9ROqEO//p/gtve8cch7FCy4R20=;
-        b=DXECQirlA7RsG4FZk03ZTKGJRuAxEWK3JJ5waRnvb53HcTKQT6aom1fGp341zUmsfg
-         XiBRYKvvaQnr+8YpXiYCY771R29PrYTpUQo6w6eOk2rZJokVwSH9ODK+W5Zq6Chz9sfd
-         YRyebCbyEQ76LFkUdn3RgjXicQXtAvvA01sEFwx2Eq0S5dNwfC87ig1hLNRXdKd/e1H6
-         /j+H2iZNjUk+o0YlsPbFr6l1Qv6a7aDA7HpFrk6hjVI24o1AenOy0OrPAgi4WtKj/E0W
-         lpFMYscj/6KtZBdK6aXFhcatH4ElP225HRGHn4zzOpnFl1S5M6tH8OCoP6fCthsPzqyS
-         a9Sw==
-X-Gm-Message-State: AB4q+uFF3qmmvy1YXYWCQZTZZ+YHbxnnADvUY+OOObhIlqaxAwmQeMMr
-	Qs28ZSVIpxIbGDxr4yxmtNU9pbadjm8EFvN2zNvKzVR+APPfpPEzwOA//bBjF6GwQn1OWV2+x62
-	zxryLV31tYQtFmeF1aeVu6egL10vr2LqStwvRo7cWSjUtdc3s0CtKR1hAvOrP845JFCHUOH6gv6
-	8OKi7bcjsyGi532KLRnrtIPZORJo942MDU8QJN3poW+PAZ+gGSUkBVyOB5S9Kd90A=
-X-Received: from dybvu13.prod.google.com ([2002:a05:7300:f80d:b0:387:48a0:a074])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:693c:220b:20b0:387:49fa:acd with SMTP id 5a478bee46e88-387522431admr2766001eec.41.1796418704354;
- Fri, 04 Dec 2026 13:11:44 -0800 (PST)
-Date: Fri,  4 Dec 2026 21:11:43 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=N6tlIj2w;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=bR/7P9wR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796418763;
+	bh=X3Z7TcVYzprl4XkUkwdC3ALJ5hH9VwdsNV5Vi58HAcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=N6tlIj2wdC9Ueck/kvQesTEE5SkTjdhGjrqvwI2BTnqmCECCX7wl841S//MPZ4vGP
+	 2y/NqvPHPzaw9JzLcclafw2vd4dKdDclH4v9BCuHR4c/ggXHLhStoXoKNZAS7Gyxev
+	 NvFrGdhoOy/magGbaIB/KLniO8eBjWzaHKCQ7Chnm253z3gSv+skjzsuyhHBhskJvC
+	 P6BvDaL8lGSigUXTGwPBpsP3mQe5oU8OoRXor+LCxBHIS9uNlqZMmWswmUdKEB6CCa
+	 FZaDn7Y/MeYL+hFZU9XURjo7CWpFz8G2rGTCYeI3Kegiu+6WuC5RIrL94hX+833Hm2
+	 PRkLpfrR2Cc5w==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id D5C294A2B7; Fri,  4 Dec 2026 21:12:43 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796418762;
+	bh=X3Z7TcVYzprl4XkUkwdC3ALJ5hH9VwdsNV5Vi58HAcI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bR/7P9wRlC3wKaYwIv4WIjoMlEgc9+ZmsCb+E6nT5w04G5RsZD6VsL7kkesU2waGl
+	 bL73uP3kom5UuRxS9kBWzeM2H6NyN+6Fyo2baMSyYbWr5EMozJoY/QlJl8Yy5A2jUf
+	 +bF5YOa+QSvaLitwenqKv541Z7Q+Eh6Duy/j4OQktbZlxEGwmEh5LzOkArQVLxc/m6
+	 2Frlj9g9I1q5n42vcJBeoZUXuxrml6irDRjylLNDcrWgutXRVKuA6rYzUembeOuOe9
+	 ZjIMdcpE0ThQNt64+pAB7lEd1ZMModLEsX/eXaHB87oZJP4WKuYlYG6cMX5+bpo27R
+	 NOLC4ltI7m6mw==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 9D5364A2AF;
+	Fri,  4 Dec 2026 21:12:42 +0000 (UTC)
+Message-ID: <a5667685-b095-4f54-ac05-412e70987c74@birger-koblitz.de>
+Date: Fri, 4 Dec 2026 22:12:28 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,97 +72,216 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204211143.3017484-1-almasrymina@google.com>
-Subject: [PATCH net-next v1] page_pool: make page_pool_alloc_pages() static inline
-From: Mina Almasry <almasrymina@google.com>
-To: netdev@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 1/2] net: usb: ax88179: Make receiving FCS on
+ AX88179A configurable
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+References: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
+ <179637234868.3146.1585314112375922296@kernel.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <179637234868.3146.1585314112375922296@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-page_pool_alloc_pages() is a one-line wrapper around
-netmem_to_page(page_pool_alloc_netmems(pool, gfp)). Keeping it as an
-out-of-line exported symbol adds an unnecessary call/return hop on
-every page allocation, since the trailing netmem_to_page() check
-prevents tail-calling page_pool_alloc_netmems().
 
-Make page_pool_alloc_pages() a static inline wrapper in
-include/net/page_pool/types.h (where callers such as xen-netfront.c
-that only include types.h can reach it) and remove the out-of-line
-definition from net/core/page_pool.c. Callers now call
-page_pool_alloc_netmems() directly with the net_iov check inlined
-(placing the WARN_ON_ONCE trap out-of-line in the cold path), and
-ALLOW_ERROR_INJECTION(page_pool_alloc_netmems, NULL) continues to apply.
 
-Benchmarked with tools/testing/selftests/net/bench/page_pool
-(bench_page_pool_simple.c: time_bench_page_pool01_fast_path,
-time_bench_page_pool02_ptr_ring, and time_bench_page_pool03_slow) on an
-Intel Xeon Platinum 8581C host under hardware KVM (cloud-hypervisor)
-with vCPU 0 pinned to a dedicated physical core (SMT sibling offlined),
-core clock locked to the nominal 2.1 GHz TSC clock (1 TSC tick = 1
-exact core cycle, no HWP/Turbo stepping), guest memory bound to NUMA
-node 0, nokaslr, CONFIG_DEBUG_NET=n, 2x10M warmup runs, and 3
-interleaved passes (forward, reverse, forward) x 11 runs = 33 runs at
-loops=20000000 (median [IQR], core cycles per element):
+On 04/12/2026 9:19 am, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] ax88179_set_multicast()
+>    (drivers/net/usb/ax88179_lib.c:359-365) now picks its starting rxctl…
+> - [Medium] ax88179_set_multicast() now does an unlocked read-modify-write
+>    of data->rxctl: READ_ONCE, clear IPE/DROPCRCERR/PRO/AMALL/AM, then…
+> - [Low] For chip_version >= AX_VERSION_AX88179A (AX88179A, AX88772D,
+>    AX88279), ax88179_set_multicast()…
+> 
+> --
+> 
+> net: usb: ax88179: Make receiving FCS on AX88179A configurable
+> 
+> This patch changes ax88179_set_multicast() so that AX_RX_CTL_DROPCRCERR is
+> set on the AX88179A only when NETIF_F_RXFCS or NETIF_F_RXALL is enabled.
+> For chips with chip_version >= AX_VERSION_AX88179A, the rxctl value is now
+> built from the cached data->rxctl, not from a fixed baseline. The
+> behaviour of the older AX88179 is meant to stay the same.
+> 
+>> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+>> index 821ee9cd8ded1..353b3a7479308 100644
+>> --- a/drivers/net/usb/ax88179_lib.c
+>> +++ b/drivers/net/usb/ax88179_lib.c
+>> @@ -352,14 +352,22 @@ void ax88179_set_multicast(struct net_device *net)
+>>   	struct usbnet *dev = netdev_priv(net);
+>>   	u8 *m_filter = ((u8 *)dev->data);
+>>   	struct ax88179_data *data;
+>> -	u16 rxctl = 0;
+>> +	u16 rxctl;
+>>   
+>>   	data = dev->driver_priv;
+>>   
+>> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+>> +	if (data->chip_version >= AX_VERSION_AX88179A) {
+>> +		rxctl = READ_ONCE(data->rxctl);
+>> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
+>> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
+> 
+> [Severity: Medium]
+> 
+> When chip_version >= AX_VERSION_AX88179A, this branch now starts from the
+> cached data->rxctl instead of AX_RX_CTL_START | AX_RX_CTL_AB. It never adds
+> START or AB back. The cache is only initialized by ax88179a_reset(). What
+> happens if this runs on the legacy ax88179_178a.c path?
+> 
+> ax88179_bind() zero-allocates the private data:
+> 
+> drivers/net/usb/ax88179_178a.c:ax88179_bind() {
+>      ...
+> 	ax179_data = kzalloc_obj(*ax179_data);
+>      ...
+> }
+> 
+> It then reads chip_version from AX_CHIP_STATUS and does not reject values
+>> = AX_VERSION_AX88179A. The legacy driver_info is picked only by USB
+> VID/PID. That covers the 0b95:1790 vendor-interface catch-all entry and
+> the OEM entries (D-Link, Sitecom, Samsung, Lenovo, Belkin, Toshiba, MCT,
+> Allied Telesis).
+> 
+> ax88179_reset() starts RX from a stack buffer and never stores the value
+> in ax179_data->rxctl:
+> 
+> 	*tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
+> 		 AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+> 	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
+> 
+> If AX179A-class silicon (chip_version 6 or 7) is bound through this path,
+> would open go like this?
+> 
+> __dev_open()
+>    dev_set_rx_mode()
+>      ax88179_set_multicast()
+>        rxctl = 0 & ~(...);              /* no START, no AB */
+>        WRITE_ONCE(data->rxctl, rxctl);
+>        ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL, ...);
+> 
+> ax88179_link_reset() would then write the same START-less value back on
+> every link reset:
+> 
+> 		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
+> 				  &ax179_data->rxctl);
+> 
+> Wouldn't that leave the RX engine stopped and broadcast reception off?
+> 
+> Before this patch the legacy path always rebuilt the value with
+> START | AB, whatever chip_version said. The second patch in the series
+> does not seem to change this.
+> 
+> I could not confirm that any shipping device puts AX179A-class silicon
+> behind one of the legacy table entries. Still, nothing in the code
+> prevents it.
+This is wrong from the AI because these devices do not exist, the legacy 
+driver only supported legacy devices.
 
-  Benchmark                   Before [IQR]    After [IQR]           Delta
-  -----------------------------------------------------------------------
-  fast_path (direct recycle)  25.45 [1.33]   19.10 [0.08]  -6.35 (-25.0%)
-  ptr_ring (ring recycle)     49.56 [0.07]   48.48 [0.01]  -1.07 ( -2.2%)
-  slow_path (page allocator) 175.42 [0.22]  174.47 [0.14]  -0.95 ( -0.5%)
 
-perf stat on fast_path (50M loops): 79.1 -> 76.1 insns/iter (-3.0),
-23.0 -> 21.0 branches/iter (-2.0), IPC 2.93 -> 4.02 (+37%).
+> 
+> [Severity: Low]
+> 
+> AX_RX_CTL_AP is not in this mask, so is it intended that AP now stays set
+> on AX179A-family chips? ax88179a_reset() puts it into the cache:
+> 
+> 	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+> 		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+> 
+> Before this patch, the first ndo_set_rx_mode call rebuilt rxctl from
+> START | AB | DROPCRCERR, which cleared AP. Now AP survives every rx-mode
+> update on the AX88179A, AX88772D and AX88279.
+> 
+> The commit message only covers the DROPCRCERR/FCS change. Could it also
+> mention the switch to a read-modify-write of the cached value, and this
+> change to the filter mode? That switch is also what makes this function
+> depend on data->rxctl being initialized, as noted above.
+> 
+>> +	} else {
+>> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+>> +	}
+>>   	if (data->ip_align)
+>>   		rxctl |= AX_RX_CTL_IPE;
+>> -
+>> +	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+>> +	    data->chip_version != AX_VERSION_AX88179A)
+>> +		rxctl |= AX_RX_CTL_DROPCRCERR;
+> 
+Commit message will be modified.
 
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
- include/net/page_pool/types.h | 8 +++++++-
- net/core/page_pool.c          | 6 ------
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/include/net/page_pool/types.h b/include/net/page_pool/types.h
-index 5306e34105eb..26d4246f049e 100644
---- a/include/net/page_pool/types.h
-+++ b/include/net/page_pool/types.h
-@@ -263,8 +263,14 @@ struct page_pool {
- 	} user;
- };
- 
--struct page *page_pool_alloc_pages(struct page_pool *pool, gfp_t gfp);
- netmem_ref page_pool_alloc_netmems(struct page_pool *pool, gfp_t gfp);
-+
-+static inline struct page *page_pool_alloc_pages(struct page_pool *pool,
-+						 gfp_t gfp)
-+{
-+	return netmem_to_page(page_pool_alloc_netmems(pool, gfp));
-+}
-+
- struct page *page_pool_alloc_frag(struct page_pool *pool, unsigned int *offset,
- 				  unsigned int size, gfp_t gfp);
- netmem_ref page_pool_alloc_frag_netmem(struct page_pool *pool,
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index d7c88c0b67e5..23855275fffc 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -691,12 +691,6 @@ netmem_ref page_pool_alloc_netmems(struct page_pool *pool, gfp_t gfp)
- EXPORT_SYMBOL(page_pool_alloc_netmems);
- ALLOW_ERROR_INJECTION(page_pool_alloc_netmems, NULL);
- 
--struct page *page_pool_alloc_pages(struct page_pool *pool, gfp_t gfp)
--{
--	return netmem_to_page(page_pool_alloc_netmems(pool, gfp));
--}
--EXPORT_SYMBOL(page_pool_alloc_pages);
--
- /* Calculate distance between two u32 values, valid if distance is below 2^(31)
-  *  https://en.wikipedia.org/wiki/Serial_number_arithmetic#General_Solution
-  */
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
--- 
-2.56.1.915.g69d5ec7298-goog
+> [Severity: Medium]
+> 
+> This is an unlocked read-modify-write of data->rxctl, and DROPCRCERR is
+> derived from net->features. Can it race with ndo_set_features?
+> 
+> Later in this series, the "Support NETIF_F_RXFCS and NETIF_F_RXALL" patch
+> makes ax88179a_set_features() do its own read-modify-write. It calls
+> READ_ONCE() on ax179_data->rxctl, toggles DROPCRCERR, stores the result
+> with WRITE_ONCE() and then does a synchronous AX_RX_CTL write. All of this
+> runs under RTNL only.
+> 
+> ndo_set_rx_mode runs under netif_addr_lock and can be reached without
+> RTNL, for example by an unprivileged IPV6_ADD_MEMBERSHIP:
+> 
+> ipv6_sock_mc_join()
+>    dev_mc_add()
+>      __dev_set_rx_mode()
+>        ax88179_set_multicast()
+> 
+> Also, __netdev_update_features() only updates dev->features after
+> ndo_set_features() returns:
+> 
+> 	err = dev->netdev_ops->ndo_set_features(dev, features);
+> 	...
+> 		dev->features = features;
+> 
+> With "ethtool -K ethX rx-all on", the interleaving could be:
+> 
+> CPU1 (set_features)               CPU2 (ax88179_set_multicast)
+> sets DROPCRCERR in cache and hw
+>                                    sees RXALL still clear
+>                                    clears DROPCRCERR
+>                                    async AX_RX_CTL write lands last
+> dev->features gains RXALL
+> 
+> After that, ax88179a_rx_fixup() sets fcs_trailer = ETH_FCS_LEN and
+> subtracts it from pkt_len because RXFCS is off, but the hardware no
+> longer appends the FCS. Wouldn't every received frame then lose 4 bytes
+> of payload until the next rx-mode change? Turning rx-fcs or rx-all off
+> would hit the reverse case and leave a 4-byte trailer on every frame.
+> 
+> The two read-modify-write paths can also lose each other's PRO/AM/AMALL
+> updates. ax88179a_mac_link_up() then writes the stale cache back to the
+> hardware. It holds medium_status_mutex, which neither writer takes:
+> 
+> 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
+> 
+> The second patch in the series fixes the resume case by deriving
+> DROPCRCERR from the features in ax88179a_reset(). It doesn't seem to fix
+> this race, and it adds the second writer. Should these writers share a
+> lock?
+> 
+>>   	if (net->flags & IFF_PROMISC) {
+>>   		rxctl |= AX_RX_CTL_PRO;
+>>   	} else if (net->flags & IFF_ALLMULTI ||
+> 
+> [ ... ]
+> 
+Locking via a mutex will be added to protect AX_RX_CTL/rxctl.
 
