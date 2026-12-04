@@ -1,59 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388261;
-	b=NxTn28Eqjvx8ivhlq4cEdHgeJzzLNCW9jlxPVXJFmUOkBFelpXjGuh0hTGiR5/AwG0ig
-	 JsBSU/VNZVHs/pKUXAHKOEJyDZPOsqn8jOud+KHeyskXrGPfZ5nbS+G8SmMKJEU8Q98c5
-	 K9cbu9cAurzL43OtA4j6c1q4u9SyZ1tS1HS3yKNX+IgCK8C0hLVEb43k48azTQY0OydFp
-	 cNHrcDU3o7GXRK4rbG4LNxwEvwFZ2cpxswjBBqaUj+wew6sCHZcZxETcd4buG+7fN/UAN
-	 yY0qmmaD9pKT+bqD1xKF8KMOvYEkJqAR6W9Zlx2pb+Gq+KOGZNYZ0Ejm7Fzyckz3j3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388261;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JlcKtNzkdtL3cd19OeqiDx1fNt4YDoUAZDzvTkjkgR4=;
-	b=ayr+7DxChw6zYygKsvZbuVq1pQhH/g70teDOLSDbjaGDPp0+XOb3hDDhLnwJlzyVf12p
-	 DOs63xvtlbFx5yvWwHumjOlCbQqrVCBAbrntt874GXMoUpN1vvxAqGbfOX66bL8pZys7g
-	 KPjqdBqiZVRJsVD/K4NzwLilWx/5grmnHmSTh1OBmQmaZtLzkUfmt8+XHIadgrqR2XHjq
-	 ttQIA5+OZ8MAkmScEXuIv4vzvpDnXYJ7f+KoY8+sbJ7UH3ymeT8WyFsV3aIQJKHxPVIRL
-	 XoYSMb5qg+UPKOdseIerwJLQV/70H0BRpm5ejI8pDCrpmdrSbrCF5P4ORByapvshfaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3iKOhYy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796388279;
+	b=zU4T8JS1ZhrgSwi0YccTzHpVL4K8pRgUPVx3DTyHSkWiZhiWeZMu43EM/Hujl/d8rJBv
+	 O2ys46fcyFCEUdYmAtIlmz00abkTOuULUwvs7dasHWS1slGFAd59XFI+EDy6MuHLCMU3+
+	 zhOBhHIZNG6NLhRphWwYfgCSVIkv0tpyz8RZJVWjnZPdPobwjl+tJIYwcNSqxPFnaADhC
+	 eikxFrlzFPez0Gy5ggU1u+9+4ZYgky/5dUAc58mcVs8uM3bhMU7xi3K9KRS3YyGoLZUsi
+	 mH3nQomEkgeBB75A08n4EUAg7SEQvg3/vocWw5qnKLP/bcf4FcpIcmHXnhOZ24j6YQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388279;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3qwBy5vhAbDzjwTviIYjHgVWcRnmbeaxp7ZFVXq3QoI=;
+	b=gIGqTeBqRK0Vj2mTCcgEi72X3WW1TaGhzrrqhmyT5KcxzyYMbcwcnJn7X6/nScWvNlgm
+	 B0Vysy4qGXiAma9HgPWH6sNT2C94/RPTKYkSBRIvoe8+63e7jHUVXkPX898LA7pwLT79+
+	 a1/cRp0JiNjwPVSalTvFqypjrKWixQu7IwCcm7skjgDUTFD/XEQWojaF5xXgG9k/gI5jl
+	 JwBQYKDZewt9TNP/BiOeSTMMMbpbYb304yZVA7crVaRg2KFNH0TZ/N+7QAmD0QbNC1Glp
+	 a0cri0wybV1JLcKVfxGJra8+Rh8tBLxGY1ckL6UESWwBl7Zh6dSU7l1VteisRR6fxag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="hz8oN/jl";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.40
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010040.outbound.protection.outlook.com [52.101.61.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56A5606A332;
-	Fri,  4 Dec 2026 12:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D7606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 12:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3D7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3iKOhYy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 109B41F000CE;
-	Fri,  4 Dec 2026 12:44:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388261;
-	bh=JlcKtNzkdtL3cd19OeqiDx1fNt4YDoUAZDzvTkjkgR4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c3iKOhYyZ6seIuvjXTS4TIcJhhU+tRf6D7Kc67VfCyQcqdx9Hn5dFuNrnF4JQeGc5
-	 mALHoOHBFJObfMzjql736Si7fHWn4E+u+bli6QdUlMAHnP+0LXyM2gH1Z5N8lZbQpq
-	 aGBfFUTQMWxu/qveB9dLwx/WQPHu5gfyBVdYbLXcFYJ7Zjlpm9H+x9k1TSO9kA8Ofn
-	 +WQyzZchutshJEEl3qr3os6fJtKRmHwo5S9GGtJ3G/sNpLutGyDBfFEZhz3dJd/wC9
-	 9AIb+4gx9rEFS6N+t1U69EUVit3D7COXs0qfSr8J9Tr/iWVEDiI3dfKiy4d2Qjy3H5
-	 9uM/CCVp2Q5Xw==
-Subject: Re: [PATCH net] ip_tunnel: fragment IPv6 payload when the tunnel MTU
- is below IPV6_MIN_MTU
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 12:44:20 +0000
-Message-ID: <179638826057.3146.10849891210543072271@kernel.org>
-In-Reply-To: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-References: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hz8oN/jl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iGeaRBtazHvl9gX4A5fmJE2IVSxx5NXPXHHXOMoANPyJ/AP20ewzvARalQNmxdDIHov4RydxBaBF3JUK4Xw8JLPSU0bJ6HYP2iWpTmX6o6XSN4BNTTnb1hovpCm81wrRWWdzetSxt2CFvABM1to6iBl4Pq0mlNssqpZSzm3BjT/HcKYBUWdaTFtHEEwv5sBxDOyYBwXprjpzpUtFku6qESsllydT3CjOm8iGLEIquWwgjV6X80Lhx4lSBzlegP0RSe2xBNIPqbS16DAmbEV0adKKfz5WqCZEh7bn9XdiyWCv5+WWRQ24YpyD+LMFyuUzGIs1nbUA6aH4W3yGP1zJMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3qwBy5vhAbDzjwTviIYjHgVWcRnmbeaxp7ZFVXq3QoI=;
+ b=ZQ28TPhJC0ANRoRpggoGyZMf+76mislhg/FoNFpA6EQ/VIbevsZbH6UxebmDsyRda1+2yh7AzKKDCRS3PBszs+k9fWTTMW5u3MQYuI/9wG3cVvPzttNOAP0pDGjmI/h+Y0AZJjhqTC+UwyecTAw4TiZpGaWpIRkuWXPQxFjDgHhqRU1iduGxExIvWqBJcJEIB5mxhG0soAa3VF3IHuGyZvtlFo2zMqAHZMqA4+StpwC5ZZO7Psl39mEx0SPYnRmpG8gH0vNSzF4ARmmN2D1V9oMCrrkZOVzT5Jgpu/qoR8Z6OnWtoRqJRDELF9o4Yq7yFKx+Fc4xeVx0XZGaIRUGPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3qwBy5vhAbDzjwTviIYjHgVWcRnmbeaxp7ZFVXq3QoI=;
+ b=hz8oN/jlc9HcqYO0CK8h4WMZmJoAIF7lUno2jhb/ecgOem1OoJr44fN0wjf0LDVFFOLdloslnSWCp3bBbOxmZDqQ5jHyrKSwGmTQnjEUB1GI6zHZ2PPIE5dMI1cATP7FWJ5UWcjr52/yhYi2o+qRq0MgCDJ1iWo6jUVocZkTSH92OI3VrLt418GsezbroklD9MQeyvTxMZu6EXDwd/cCAVGU93GtfaK2UWRM9x8t2KDVPbxBIBQZKhMquHpI4F02AupN9kLYAEzXlwKSBePzPIk9IjIkEVuIqDNwpy3neI54qczX3Ia6v+jUYdaYOiIlhvOR7YyaKhJX9gjG0smkkg==
+Received: from BN9PR03CA0270.namprd03.prod.outlook.com (2603:10b6:408:ff::35)
+ by SA1PR12MB8985.namprd12.prod.outlook.com (2603:10b6:806:377::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 12:44:32 +0000
+Received: from BN5PEPF0004698E.namprd02.prod.outlook.com
+ (2603:10b6:408:ff:cafe::ad) by BN9PR03CA0270.outlook.office365.com
+ (2603:10b6:408:ff::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 12:44:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ BN5PEPF0004698E.mail.protection.outlook.com (10.167.245.43) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:44:32 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:44:13 -0800
+Received: from tuxedo.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:44:08 -0800
+From: Petr Machata <petrm@nvidia.com>
+To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	<netdev@vger.kernel.org>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
+	<razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
+	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
+	<aroulin@nvidia.com>, <mlxsw@nvidia.com>
+Subject: [PATCH net-next v3 00/13] net: Report requester's port ID in FDB notifications
+Date: Fri, 4 Dec 2026 13:43:43 +0100
+Message-ID: <cover.1796387296.git.petrm@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,154 +114,173 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN5PEPF0004698E:EE_|SA1PR12MB8985:EE_
+X-MS-Office365-Filtering-Correlation-Id: fca1ed45-478d-4f11-1f4d-08df5204582a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|18002099003|6133799003|261009223027099003|3023799007|56012099006|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261022115727099003|261021123027099003|261021135927099003|261022113327099003|261022075727099003|261028144727099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	ePGqHXpuRQuwGPUWd6RiGNhXqTd3Xx5PSAhok3pfBa88uPyKxUQ5yrdPKNgukMVvMnEjPg4pjaMNglTtpP+N6oQkE6fN5fMydG8T+p333ZDemKmS4KnkWWBC+01Q+fEF40qMqvfoR6eHSU+fBvH7Pn8zV4ohT3saC6tYBrlHGmxImBm0hESdAChQ9h1FmJ8CmP4bN+hWEOHuPghdkVwtsYukUfT18DW+0YWQP1kYITLrvmisyPZ70WiYQo3MpVSlJNrF6UL9E3kn00gbePamvFwculmnXl387vGrDrUvWL7ci1Jvo3bb5k15OU8BYkXfvapfMUP6BQxElKDvv/R5dSHmBcluK72RM1sXBS6LYVWCy6X0/msR5iCT9K+p7VCc8ZFF7aXhmjLwigf2McJ2RbpfKat79HcQsx7UcNH83CReJUA4H1BI9ZzzwyUd9O3aTnCypa2GpLma6AZPz0ZxnjDrcfQcT2v8Ryrz+RFI6TW0ROXs2SGTP31ViAAlUEcbxNB7sdP5yiR3OPHm5PGc1kZBvaIiC0PH6btTnOh5GKJKz4ah+M4f1zNcuuCG0KC18Gu3b/0R0bB8um8nFKIstqT5/r72qWwo5G/fQIXDg3z8a3PymGUZO06NB8GQctcL7UoMs9cJzkCh9lyt37ty3VG3fRGJi0PTc/ZlBzbk9yrgr7PZaYj8wqmo5e+xyHPKlpFIon9Ra8OCHJMCVTlPYQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(18002099003)(6133799003)(261009223027099003)(3023799007)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022115727099003)(261021123027099003)(261021135927099003)(261022113327099003)(261022075727099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	RydLkZszVwgiwT7J8kzgsJ22mJwtLF5PuBQdZwaZWH2kVZjE8yAPPvhg5HhIMmqrDbui2+hJj00FduxAnyWSK9k4urs1EClNkkariXPSvID+rHIsabxRw+uWoBDD9rNcxp1fcVc7DDsgH2ozm79i1in4cP2Q2jXPo74FraKzO9U1B5qOwjD7/iPWOkxo5rrN7gZ9V97uwXtf5I02faVompkIIbeXkxYQOWjhItvPhTxJPYh/ln9MbVi0ZzCk/rsKMoILw20/F7x0NaPjwZipvkYl4Ujhd4r497F3zWe+OzvsF43bsXt0h4AVyHxCDuzEEb4cHHuAT0bhhT91CUqNXJmA2PnAB7NX1igGH5/2YmV4fFwyZWWvvBeKtgbDfvtrDK5HfdrEDHf3YD9rOK5MBvsVsdQa2577W7kpj+xqvQ+7uEcC7bHtj15egwmB45uU
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:44:32.0669
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: fca1ed45-478d-4f11-1f4d-08df5204582a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN5PEPF0004698E.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8985
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Every netlink message carries a port ID in the nlmsg_pid header field. The
+port ID identifies a netlink socket. In a request it is the port ID of the
+socket that sent it. When a change that results from a request is
+announced to the multicast listeners, the kernel puts the port ID of the
+requester in nlmsg_pid of the notification. For changes that the kernel
+initiates by itself, such as aging, nlmsg_pid is zero.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+This is used by applications that both configure the kernel and listen to
+notifications from it. By comparing nlmsg_pid to the port ID of their own
+socket, they can tell their own changes apart from those made by someone
+else, and ignore the former. Commit 7b8f7a402d4c ("neighbour: fix nlmsg_pid
+in notifications") fixed this for IP neighbours, citing quagga as one such
+application. Routes and nexthops report the port ID as well.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+For FDB entries, the notifications (RTM_NEWNEIGH and RTM_DELNEIGH with the
+AF_BRIDGE family) always carry zero, whoever caused them, so applications
+that manage FDB cannot do this sort of filtering. Hence this patchset.
 
-- [Medium] The commit message and the new comment in tnl_update_pmtu()
-  (net/ipv4/ip_tunnel.c:556-561) both say the change matches sit.
-- [Medium] For collect_md GRE/IPIP, ip_md_tunnel_xmit()
-  (net/ipv4/ip_tunnel.c:640-646) sets `df = htons(IP_DF)` from…
+The patchset goes through the following steps:
 
---
+- FDB notifications are generated in two places. The bridge and VXLAN
+  drivers send their own from ndo_fdb_add, _del and _del_bulk, but these
+  NDOs are not given the port ID of the requester. For other drivers that
+  implement ndo_fdb_add / _del, the rtnetlink core sends a default
+  notification on their behalf. It has the port ID at hand, but does not
+  pass it on.
 
-ip_tunnel: fragment IPv6 payload when the tunnel MTU is below IPV6_MIN_MTU
+  The obvious way to get the port ID to the bridge and VXLAN is to add it
+  to the NDO prototypes. But ndo_fdb_add and _del already carry many
+  arguments, and one more would further complicate the already unwieldy
+  prototypes, as well as require adjustments in every driver. Instead, in
+  patch #1, convert the prototypes of ndo_fdb_add, _del and _get to take a
+  new struct ndo_fdb_parms. ndo_fdb_get already has the port ID, but it
+  shares most of its arguments with the other two, so it makes sense to
+  treat them alike.
 
-This patch changes tnl_update_pmtu() to take df by reference. For IPv6
-payloads it now clears df when the computed tunnel MTU is below
-IPV6_MIN_MTU, so the outer IPv4 packet is fragmented instead of dropped.
-ip_tunnel_xmit() and ip_md_tunnel_xmit() are both updated to pass &df.
+  A dedicated structure has the advantage that both callers and callees
+  can refer to individual arguments by name instead of by position. Any
+  future additions boil down to a new field in the structure.
 
-> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-> index 0875474a578a4..6ea2bf14047b3 100644
-> --- a/net/ipv4/ip_tunnel.c
-> +++ b/net/ipv4/ip_tunnel.c
+  In patch #2, have ndo_dflt_fdb_add and ndo_dflt_fdb_del take the
+  structure as well. That simplifies the drivers that use the helper, which
+  can now just pass the structure pointer right through.
 
-[ ... ]
+  In patch #3, move the port ID of ndo_fdb_get from an argument into the
+  structure and adjust drivers.
 
-> @@ -553,6 +553,13 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
->  					   NULL;
->  		daddr = md ? dst : tunnel->parms.iph.daddr;
->  
-> +		/* IPv6 cannot signal a path MTU below IPV6_MIN_MTU, so no
-> +		 * Packet Too Big can be sent below. Fragment the outer packet
-> +		 * instead of dropping it, as sit does.
-> +		 */
-> +		if (mtu < IPV6_MIN_MTU)
-> +			*df = 0;
+- Now that the structure argument is available to the bridge driver, make
+  use of the fact in patch #4. Instead of unpacking the structure fields
+  and passing them on one by one, propagate the structure itself further
+  into the driver.
 
-[Severity: Medium]
-Does this fully match what sit does? The comment and the commit message
-both cite sit, but ipip6_tunnel_xmit() also raises mtu to IPV6_MIN_MTU
-before using it:
+  Then in patch #5, propagate the port ID all the way to where bridge
+  notifications are generated.
 
-net/ipv6/sit.c:ipip6_tunnel_xmit() {
-    ...
-		if (mtu < IPV6_MIN_MTU) {
-			mtu = IPV6_MIN_MTU;
-			df = 0;
-		}
+  It is tempting to somehow use the parms structure more extensively in
+  VXLAN as well, but VXLAN has its own large set of protocol-specific
+  parameters. Passing the structure as such is not going to help that much.
+  It looks like VXLAN would ideally need its own VXLAN-specific parms
+  structure. But since the complexity damage here is limited to VXLAN,
+  leave the status quo and in patch #6, just add the new parameter. The
+  patchset is large enough as it is.
 
-		if (parms->iph.daddr)
-			skb_dst_update_pmtu_no_confirm(skb, mtu);
+- Patch #7 is where the port ID in struct ndo_fdb_parms is initialized from
+  the request. With that, notifications that the bridge and VXLAN send as a
+  result of adding, replacing and deleting an entry carry the port ID.
+  Notifications that are not a result of a request still carry zero.
 
-		if (skb->len > mtu && !skb_is_gso(skb)) {
-			icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
-    ...
-}
+  Patch #8 then adds the port ID argument to ndo_fdb_del_bulk, which does
+  not use the newly-introduced parms structure, and has the bridge and
+  VXLAN drivers use the now-available port ID for notifications.
 
-Here mtu stays below 1280. Earlier in tnl_update_pmtu() this call runs
-with that value:
+  Finally, patch #9 converts the rtnetlink fallback helper, so that the
+  notifications it sends on behalf of drivers that do not emit their own
+  carry the port ID as well.
 
-	if (skb_valid_dst(skb))
-		skb_dst_update_pmtu_no_confirm(skb, mtu);
+- Patches #10 to #13 add a selftest. Patches #10 to #12 extend the rt-neigh
+  spec with attributes needed to build FDB delete requests, add the
+  NLM_F_BULK flag to the YNL Python library and add an RtnlNeighFamily
+  wrapper to the selftest library. Patch #13 then adds the test itself. The
+  test is written in Python with YNL, because the usual shell tools cannot
+  show nlmsg_pid.
 
-__ip6_rt_update_pmtu() returns early when mtu < IPV6_MIN_MTU, so the
-inner route PMTU is never lowered.
+v3:
+- Rebase to address an apply conflict. While at it, fix a sashiko citation:
+- Patch #13:
+    - Close the sockets explicitly: register YnlFamily.close() with
+      defer() in Env._socket(), and do the same for the raw socket.
+      Retain the pre-existing R-b and A-b for the fix.
 
-The rt6 metric update and the ICMPV6_PKT_TOOBIG branch just below this
-hunk both require mtu >= IPV6_MIN_MTU, so neither of them runs either.
+v2:
+- Rebase to address an apply conflict.
 
-That seems to leave every inner IPv6 packet from 1281 bytes up to the
-tunnel device MTU (about 1476 for plain GRE) going out as outer IPv4
-fragments while the reduced PMTU lasts. This includes full-size TCP and
-GSO segments, and the sender is never told to use 1280. Is that intended?
+Petr Machata (13):
+  net: Introduce struct ndo_fdb_parms
+  net: Pass struct ndo_fdb_parms to ndo_dflt_fdb_{add,del}()
+  net: Pass portid to ndo_fdb_get through the structure
+  net: bridge: Pass struct ndo_fdb_parms a bit further
+  net: bridge: Pass portid through FDB notifications
+  net: vxlan: Pass portid through FDB notifications
+  net: rtnetlink: Report port ID in bridge and VXLAN FDB notifications
+  net: rtnetlink: Report port ID in bulk FDB delete notifications
+  net: rtnetlink: Report port ID in fallback FDB notifications
+  netlink: specs: rt-neigh: Extend the delneigh request attributes
+  tools: ynl: Add NLM_F_BULK
+  selftests: net: lib: py: Add RtnlNeighFamily
+  selftests: net: Add a test for port ID in FDB notifications
 
-With sit, only packets of 1280 bytes or less are fragmented. Larger ones
-get a PTB(1280).
-
-The tests in the commit message used 1232-byte UDP payloads, which are
-exactly 1280-byte IPv6 packets. At that size the two behaviours are the
-same.
-
-Should this also set mtu = IPV6_MIN_MTU before the
-skb_dst_update_pmtu_no_confirm() call, so the existing PMTU update and
-PTB paths run as they do in sit? If not, the comment and the commit
-message should probably not claim parity with sit.
-
-[ ... ]
-
-> @@ -632,7 +639,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
->  
->  	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
->  		df = htons(IP_DF);
-> -	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
-> +	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
->  			    key->u.ipv4.dst, true)) {
->  		ip_rt_put(rt);
->  		goto tx_error;
-
-[Severity: Medium]
-For collect_md GRE/IPIP tunnels, can the outer packet now go out without
-DF even though the tunnel key asked for it?
-
-When IP_TUNNEL_DONT_FRAGMENT_BIT is set, df becomes htons(IP_DF). For
-IPv6 payloads below 1280, the new "*df = 0" in tnl_update_pmtu() then
-clears it, and iptunnel_xmit() writes the result into iph->frag_off.
-
-The uAPI for this flag doesn't mention an exception:
-
-include/uapi/linux/openvswitch.h:
-	OVS_TUNNEL_KEY_ATTR_DONT_FRAGMENT,      /* No argument, set DF. */
-
-include/uapi/linux/bpf.h:
- *		**BPF_F_DONT_FRAGMENT**
- *			Add a flag to tunnel metadata indicating that the
- *			packet should not be fragmented.
-
-TCA_TUNNEL_KEY_NO_FRAG is also a plain flag.
-
-geneve_xmit_skb() still honours the same key flag as given:
-
-drivers/net/geneve.c:geneve_xmit_skb() {
-    ...
-		df = test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags) ?
-		     htons(IP_DF) : 0;
-    ...
-}
-
-So the same request would now give DF on geneve but no DF on GRE/IPIP.
-
-The commit message says:
-
-    For collect_md tunnels this also overrides
-    IP_TUNNEL_DONT_FRAGMENT_BIT in this one case, as sit does.
-
-However, sit has no collect_md path for IPv6 payloads and never reads
-IP_TUNNEL_DONT_FRAGMENT_BIT. The sit precedent doesn't seem to cover the
-md case.
-
-The notes below the commit message raise this as an open question. Would
-it be better to limit the override to !md? The other option is to
-document the exception for IPv6 payloads below 1280.
+ Documentation/netlink/specs/rt-neigh.yaml     |   4 +
+ drivers/net/ethernet/intel/i40e/i40e_main.c   |  29 +-
+ drivers/net/ethernet/intel/ice/ice_main.c     |  43 ++-
+ drivers/net/ethernet/intel/igb/igb_main.c     |  14 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  14 +-
+ drivers/net/ethernet/mscc/ocelot_net.c        |  19 +-
+ .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  |  38 ++-
+ drivers/net/macvlan.c                         |  33 +-
+ drivers/net/vxlan/vxlan_core.c                | 118 +++----
+ drivers/net/vxlan/vxlan_private.h             |   5 +-
+ drivers/net/vxlan/vxlan_vnifilter.c           |   6 +-
+ include/linux/netdevice.h                     |  43 ++-
+ include/linux/rtnetlink.h                     |   9 +-
+ net/bridge/br.c                               |   2 +-
+ net/bridge/br_fdb.c                           | 177 +++++-----
+ net/bridge/br_netlink.c                       |   4 +-
+ net/bridge/br_private.h                       |  20 +-
+ net/bridge/br_sysfs_br.c                      |   2 +-
+ net/core/rtnetlink.c                          |  98 +++---
+ tools/net/ynl/pyynl/lib/ynl.py                |   2 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/config            |   1 +
+ .../selftests/net/fdb_notify_portid.py        | 301 ++++++++++++++++++
+ .../testing/selftests/net/lib/py/__init__.py  |   6 +-
+ tools/testing/selftests/net/lib/py/ynl.py     |  10 +-
+ 25 files changed, 673 insertions(+), 326 deletions(-)
+ create mode 100755 tools/testing/selftests/net/fdb_notify_portid.py
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5%40jamessawyer.co.uk
+2.56.1
+
