@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406955;
-	b=WWErr0sqqZ0zLwlbEgQMdP4siKi38Lv6KM6gCdXZ3AfYAAd4eC3IwmFoggQ0Pd9x0sRX
-	 YY33x0b3N4g9BkBNNWBRN39iDd8291tShiPXNnp/16zXb4hfz0E1b4CJJ3FOcRKeIzBV4
-	 YL32we/tF0Yf1G54iVnapRvBRwSt+AIYNTql1r4WdzL/EmcPZNtBZuwQAujzjdmmaDNTM
-	 IrejU/j89adpXXWiRgM2w5vjbtENpjTFVDnULA9jaIAuf+ey3v5UpSkQDw33trvvPjEmr
-	 noGBy+UFGqhhQTjkUF7tR5+HypBD7vVqfXdpVhJ5feAn+1Pt3l5zp9GI/HOjhgUJWIQ==
+	t=1796406957;
+	b=lV79hebZ92bDScFhmVgTnJucFI/egGYyUNK2ss7Bsa1h+qioFmClB0+yBoF/8rM/TpSX
+	 qa+dpvCJyRSAtnj1aIL95nfvyHtBn2tXqz7HGl2AhJhmCG9eZiTM2xttHVtfEBLUxgT4w
+	 U9F8p/b62MsI/LSxbKs3CmPpRNSg33DDV/zSVIX8faBJGRYYmr+xCGo9816a2XfaKnnNr
+	 EX3GhdhLQwMspqPQI6ktL7Q+ra5UvViERPrz+oq97B86mAmdQPIfjQK3A/9+0JJn4nTTv
+	 Mn3IiBFiDL8cHbSBplnrygHhwdOJ8N+BGQyLDUaVTztxZXZMu1W0iOOsaZM2lp3jsXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406957;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=o1mPc2+HCqmNQ+kJuVIR0c2yc2H9kZEPKjeUBf86KmY=;
-	b=3B5TjbRB8rwnhYqxQ6Km264S8zRV3rXy2trr7e/j4MBhFw2nU95gXqLb7NKGyzuKTdK2
-	 kN9MSlewGzXxKGgyq9w6omLLWO4jxJbSRsQvx6FkRxXv9f9wFInNAPNJ+bU5F3ySVkYFq
-	 67exWuYjag9cZx6XASZHiAF6R7MLUOFJh31bz1G/auCDlsMpzjOvUNF7bNnGCoB6xbiER
-	 m6JoP+6y38Ofs0/g/XWmq35fN4SlzhF3CYIrrdbZx+t8XqpTbXMxJxD+Mjw/0JdmoO2/x
-	 +PBa8DWIDN3aYgPHX4SJ3Kt6ewRQn5qcmb1YjEKY8PjZ/OZIvdEh2HhtvqShugyfzgg==
+	bh=D8I8oTNf0zhOX6+fvKWfJjlRDfSgFOnvGsg24ZFnVbY=;
+	b=pmnAr/wd67PgEpC7YOq4sfooWcNVGBWkgmyNAPrHM59pvmJGW+UMJ7A6BcZwnqTqkWZ8
+	 mqzf8SOyZrc5YAzkcWG7TvFKdfLUQf1GnvaJybXD5TfrfwevZJP1Vchl71/BwUhlsAXBU
+	 l15R5LoC3xX2RXzW6pmKRCmb07uuuNgoHIjy13IETuFRfroPh79YCL8h09LKuUFISeBa4
+	 jnjllBD05FW/zfBBExOQ67Yu6ooOu8lcoTZ+8Qh88oVrYPZ0TLCKpKbhWkrj5k49Fu06T
+	 UERyphmidE4+0/uioq+fPpTL1yR429po0zfJCKhk+LGWWq2E0/5FauSTWi+NDqnjSyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTbCp+bu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8iOvrK8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65889606A332
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F27606A335
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 17:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTbCp+bu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7141F00936;
-	Fri,  4 Dec 2026 17:55:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8iOvrK8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932201F00936;
+	Fri,  4 Dec 2026 17:55:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406955;
-	bh=o1mPc2+HCqmNQ+kJuVIR0c2yc2H9kZEPKjeUBf86KmY=;
+	s=k20260515; t=1796406956;
+	bh=D8I8oTNf0zhOX6+fvKWfJjlRDfSgFOnvGsg24ZFnVbY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XTbCp+bue5U6II6iaVBfBqZwP/VlvEr0JOQROVDJn5iuHC8Hy0RhHwBeNNfSEB9Be
-	 p9+fJT8mJGktVCPLQdVBpzjLSrsXcyMiwyU4b4Ib4Q4K1tBQ8Ry3I3MHj/RuUl3+aa
-	 mwvn5JZbbpL+FikWDWxkRXknF4cXNVZZHLo6GzLQ3mk5IlxuS/o3U0FG0AeR3FYgbs
-	 4pNUyPlzdXUX5dgxCvSwMTuEwfby+zOCMRfJrMBJYRmunU60PbZ1I3WQmTM2jYlYCa
-	 9OwAKTJnnHO0HS307hScm1uPRy+mmROH9pqCMxbmBbYJM+rzPzTHiUhs0m9GpE1Tus
-	 Z4hmMVEa+kK7A==
-Subject: Re: [PATCH net-next v14 5/8] hsr: Use the port and header information
- in hsr_forward_skb()
+	b=G8iOvrK8LDO2zwzi6c/5+Kb2lMaiAYCQHt7p+nFeBH/mmRXLeddk0AWLlnKML/1jg
+	 4XnDs1F/egmyrYB6PDoHkYhJzqYgwOMrhWFmxFUpjYPPmt3iZ72039fmGJyyzQIebf
+	 nxUjn8Zvk5/igHoCkCbAq8nVxawsOJ0Vxja9NEQ5GCKXO8hPJ3/dPI0xfk6oZ8cpSx
+	 XS4KYKgKgpenGDgUNMsmqZRO6umKNVEeGMOpm6eyGWrPrUcNxrINkJ1b+Rj9UGxpQa
+	 kV03LWtSYmmnW4yRHd60OzeZ+kdnvvMt3wLFKqE64++kuCK+Ki87XnttTfjZB5O/Ih
+	 DEYetAqX0psgg==
+Subject: Re: [PATCH net-next v14 6/8] hsr: Assign a socket for cloned skbs
 From: netdev-bot+sashiko@kernel.org
 To: bigeasy@linutronix.de
 Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
@@ -50,10 +49,10 @@ Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
  pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
  willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
  edumazet@kernel.org
-Date: Fri, 04 Dec 2026 17:55:53 +0000
-Message-ID: <179640695343.3146.6076172404925884597@kernel.org>
-In-Reply-To: <20261203-hsr_ptp-v14-5-1511ffd4c362@linutronix.de>
-References: <20261203-hsr_ptp-v14-5-1511ffd4c362@linutronix.de>
+Date: Fri, 04 Dec 2026 17:55:55 +0000
+Message-ID: <179640695518.3146.18120858440869969765@kernel.org>
+In-Reply-To: <20261203-hsr_ptp-v14-6-1511ffd4c362@linutronix.de>
+References: <20261203-hsr_ptp-v14-6-1511ffd4c362@linutronix.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,159 +77,134 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says the new behaviour "is only used in the
-  pure software version" and that HW offload "need[s] to be addressed…
-- [Low] Only hsr_fill_frame_info() (net/hsr/hsr_forward.c:680-686)
-  handles the new has_hsr_header flag.
+- [Medium] A PRP device now delivers a TX timestamp for a PTP frame only
+  when has_hsr_header=1; with has_hsr_header=0 it silently drops it.
+- [Low] Both call sites added by this patch give clones a socket only
+  when the frame came through the new PTP inline header.
 
 --
 
-hsr: Use the port and header information in hsr_forward_skb()
+hsr: Assign a socket for cloned skbs
 
-With this patch, hsr_forward_skb() honours an egress port and an existing
-HSR header supplied by the upper layer. A frame with a requested port is
-sent only on that port. A frame that already carries an HSR header is
-cloned and sent unchanged, skipping sequence number assignment, source
-address substitution and the node_db lookup.
+This patch gives skbs cloned in hsr_create_tagged_frame() and in the
+has_hsr_header branch of hsr_forward_do() the socket of the original skb.
+skb_clone() clears skb->sk and hsr_forward_skb() frees the original.
+Without this change, skb_tstamp_tx() has no socket to report the requested
+TX timestamp to.
 
 > diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index f49d962337f8b..1d1d75ed8cd06 100644
+> index 1d1d75ed8cd06..9cb3297a8640a 100644
 > --- a/net/hsr/hsr_forward.c
 > +++ b/net/hsr/hsr_forward.c
 
 [ ... ]
 
-> @@ -570,6 +571,20 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
->  		if ((port->dev->features & NETIF_F_HW_HSR_DUP) && sent)
->  			continue;
+> @@ -347,6 +348,9 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
+>  	if (!skb)
+>  		return NULL;
 >  
-> +		/* If this frame has a specific outgoing port specified (by the
-> +		 * sender) then send it on this port only.
-> +		 */
-> +		if (frame->req_tx_port != HSR_PT_NONE &&
-> +		    frame->req_tx_port != port->type)
-> +			continue;
-> +		/* If this TX frame already has a HSR header then forward the
-> +		 * frame with it and don't add one.
-> +		 */
-> +		if (frame->has_hsr_header && frame->skb_std) {
-> +			skb = skb_clone(frame->skb_std, GFP_ATOMIC);
-> +			goto inject_into_stack;
-> +		}
+> +	if (frame->req_tx_port != HSR_PT_NONE && frame->skb_std->sk)
+> +		skb_set_owner_w(skb, frame->skb_std->sk);
 > +
 
-[Severity: Medium]
-The commit message says "This is only used in the pure software version",
-but is that enforced anywhere in the code?
+[Severity: Low]
+This isn't a bug, but the subject ("hsr: Assign a socket for cloned
+skbs") and the last paragraph ("Assign the socket of the original skb to
+the clone") suggest that every HSR clone is now owned by a socket.
 
-hsr_dev_xmit() parses the inline header for every ETH_P_1588 skb. It does
-not look at hsr->fwd_offloaded or at the NETIF_F_HW_HSR_* features of the
-slaves:
+The socket is only assigned when the frame came in through the new PTP
+inline header. Normal HSR traffic still gets clones with no owner. Could
+the changelog mention that restriction?
 
-net/hsr/hsr_device.c:hsr_dev_xmit() {
-    ...
-	if (skb->protocol == htons(ETH_P_1588) &&
-	    hsr_ptp_parse_header(skb, &has_hsr_header, &req_tx_port))
-		goto drop;
-    ...
-	hsr_forward_skb(skb, master, req_tx_port, has_hsr_header);
-    ...
-}
+The two sites also use different conditions. This one checks
+frame->req_tx_port, while the hsr_forward_do() site below checks
+frame->has_hsr_header. Both are meant to cover frames from the PTP inline
+header.
 
-The req_tx_port filter above then leaves only one slave. On a DSA user
-port with NETIF_F_HW_HSR_DUP, though, the tagger adds the other HSR port
-back:
+That only works because hsr_ptp_parse_header() is the only place that sets
+either field. It rejects frames without skb->sk, and it rejects any
+req_tx_port other than HSR_PT_SLAVE_A or HSR_PT_SLAVE_B:
 
-net/dsa/tag.h:dsa_xmit_port_mask() {
+net/hsr/hsr_device.c:hsr_ptp_parse_header() {
     ...
-	if (IS_ENABLED(CONFIG_HSR) &&
-	    unlikely(dev->features & NETIF_F_HW_HSR_DUP)) {
-		...
-		dsa_hsr_foreach_port(other_dp, dp->ds, hsr_dev)
-			mask |= BIT(other_dp->index);
-	}
+	if (!skb->sk)
+		return -EINVAL;
+    ...
+	*has_hsr_header = !!hsr_inline_hdr->has_hsr_header;
+	*req_tx_port = hsr_inline_hdr->req_tx_port;
+	if (*req_tx_port != HSR_PT_SLAVE_A && *req_tx_port != HSR_PT_SLAVE_B)
+		return -EINVAL;
     ...
 }
 
-The full path is:
+If a later change sets one of these fields without the other, the two
+checks would no longer agree. Would a single shared condition be easier
+to keep consistent?
 
-hsr_dev_xmit()->hsr_forward_skb()->hsr_forward_do()->hsr_xmit()->
-    dev_queue_xmit()->DSA tagger->dsa_xmit_port_mask()
-
-Would a PTP frame requested for port A only then go out on both ring
-ports, with a TX timestamp reported for only one of them?
-
-Slaves with NETIF_F_HW_HSR_TAG_INS raise a similar question. A frame with
-has_hsr_header set skips hsr_create_tagged_frame() and is handed to
-hardware that may insert its own tag. This depends on the hardware, but
-could the frame end up with two HSR tags?
-
-Nothing in this commit or later in the series appears to reject the
-inline header when offload is active. The follow-up commit "hsr: Move
-struct hsr_ethhdr to a global header" only exports the header so drivers
-can handle this later.
-
-Should hsr_dev_xmit() reject the request when the slaves have HSR offload
-features, rather than quietly giving it different semantics?
+>  	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
+>  		return skb;
+>  
 
 [ ... ]
 
-> @@ -661,6 +677,13 @@ int hsr_fill_frame_info(__be16 proto, struct sk_buff *skb,
->  	struct hsr_port *port = frame->port_rcv;
->  	struct hsr_priv *hsr = port->hsr;
->  
-> +	if (frame->has_hsr_header) {
-> +		frame->skb_std = skb;
-> +
-> +		WARN_ON_ONCE(port->type != HSR_PT_MASTER);
-> +		WARN_ON_ONCE(skb->mac_len < sizeof(struct hsr_ethhdr));
-> +		return 0;
-> +	}
+> @@ -582,6 +586,8 @@ static void hsr_forward_do(struct hsr_frame_info *frame)
+>  		 */
+>  		if (frame->has_hsr_header && frame->skb_std) {
+>  			skb = skb_clone(frame->skb_std, GFP_ATOMIC);
+> +			if (skb && frame->skb_std->sk)
+> +				skb_set_owner_w(skb, frame->skb_std->sk);
+>  			goto inject_into_stack;
+>  		}
 
-[Severity: Low]
-Only the HSR fill_frame_info op handles has_hsr_header. What happens on a
-PRP device? prp_fill_frame_info() has no matching branch:
+[Severity: Medium]
+The changelog says:
 
-net/hsr/hsr_forward.c:prp_fill_frame_info() {
-	struct prp_rct *rct = skb_get_PRP_rct(skb);
+    This does not consider PRP part of the stack. The specification says
+    that PTP-PRP packets do not have the RCT therefore these packets can be
+    sent directly from userland skipping the stack.
 
-	if (rct &&
-	    prp_check_lsdu_size(skb, rct, frame->is_supervision)) {
-		frame->skb_hsr = NULL;
-		frame->skb_std = NULL;
-		frame->skb_prp = skb;
-		frame->sequence_nr = prp_get_skb_sequence_nr(rct);
-		return 0;
-	}
-	handle_std_frame(skb, frame);
+Is that accurate? This branch of hsr_forward_do() runs for both HSR and
+PRP devices.
+
+Neither hsr_dev_xmit() nor hsr_ptp_parse_header() checks
+hsr->prot_version. A PRP device therefore accepts struct
+hsr_inline_header with req_tx_port set to port A or B. For ETH_P_1588 it
+also requires that header.
+
+With has_hsr_header=1 on a PRP device, prp_fill_frame_info() finds no RCT
+and calls handle_std_frame(). That sets skb_std, so this branch is taken.
+The clone gets skb_set_owner_w() and the timestamp reaches the user.
+
+With has_hsr_header=0 on the same device, hsr_forward_do() calls
+hsr->proto_ops->create_tagged_frame(), which is prp_create_tagged_frame():
+
+net/hsr/hsr_forward.c:prp_create_tagged_frame() {
     ...
+	} else if (port->dev->features & NETIF_F_HW_HSR_TAG_INS) {
+		return skb_clone(frame->skb_std, GFP_ATOMIC);
+	}
+
+	skb = skb_copy_expand(frame->skb_std, skb_headroom(frame->skb_std),
+			      skb_tailroom(frame->skb_std) + HSR_HLEN,
+			      GFP_ATOMIC);
+	return prp_fill_rct(skb, frame, port);
 }
 
-hsr_dev_xmit() passes has_hsr_header down without checking
-hsr->prot_version. fill_frame_info() also skips hsr_get_node() for these
-frames whatever the protocol is. On PRP, the outcome therefore seems to
-depend on the payload.
+Neither of these paths assigns an owner. skb_tstamp_tx() then has no
+socket, so the requested timestamp is silently lost. The frame also gets
+an RCT appended, and the changelog says PTP-PRP frames should not carry
+one.
 
-If the payload does not end in a valid RCT, handle_std_frame() uses up a
-sequence number (hsr->sequence_nr++) that the transmitted frame never
-carries. The clone shortcut in hsr_forward_do() then sends the frame
-unmodified.
+After this patch, hsr_create_tagged_frame() and the shared has_hsr_header
+branch both set the owner for req_tx_port frames.
+prp_create_tagged_frame() is the only req_tx_port transmit path that
+doesn't. On PRP, whether the timestamp arrives therefore depends on the
+HSR-named has_hsr_header flag.
 
-If the payload does end in a valid RCT, skb_std is NULL, so the
-"frame->has_hsr_header && frame->skb_std" shortcut is skipped. The frame
-goes through prp_register_frame_out()->prp_drop_frame()->
-prp_create_tagged_frame(), and prp_set_lan_id() rewrites the trailer that
-the user supplied.
-
-This does not crash: node_src is NULL, but none of the PRP paths
-dereference it. Still, the "header already present, send untouched"
-behaviour described in the commit message only holds for HSR. The
-follow-up commit "hsr: Assign a socket for cloned skbs" says PRP is not
-considered, yet the PRP device still parses the inline header and acts on
-it.
-
-Should has_hsr_header be rejected for PRP devices, or should
-prp_fill_frame_info() handle it the same way as hsr_fill_frame_info()?
+Should hsr_ptp_parse_header() reject the inline header on PRP_V1 devices?
+Alternatively, should prp_create_tagged_frame() handle req_tx_port frames
+the same way hsr_create_tagged_frame() now does? If neither, could the
+changelog at least describe what happens on PRP?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-hsr_ptp-v14-0-1511ffd4c362%40linutronix.de
