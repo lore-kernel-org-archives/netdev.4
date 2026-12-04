@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397128;
-	b=AMDOSwa+3c+xmROzalfSFEDcVE+5ndQLLIlJdLcBzLrVNoBqeg489E3WEZ8ClmQpJ36u
-	 XcGTtIGyEcVd0bn16XI3g9Lsf64jE4icxW+qBTnwhbhTh+tTiHTnvQdnLEcZD7ralNWsR
-	 Y+7bX+haVLq8xLLr9YXRy29FwS7HwTYH4PbCQGcsgaMnxk/t0W6g4BD4FjnjuFafNO9yV
-	 h56SRzsM/W8nfb30MmuqkE8PXSCyrcEBeZpuFKoTxqAww3/VrtOeoAX79eziXNvM/jtzm
-	 5TTBCQQ8bq07BmdADiaoaqxsDXakvXkGud/SGRJS7PmkMoKXyh2qMldkwzDOFPJyefA==
+	t=1796397238;
+	b=Alq6y+YB6U9o3ZsZozglf9ojCgqsE0scTh06+KT0y6YUMRxVxxHJYgySKhn9KxfNF3TD
+	 zplQPJkmwxMCJMHh14oVFxmRN2DzYu0ST+iqKaUk0Adev5LHtQY+gEk6NKzmdZRrbIAyJ
+	 bwNidZ9iFky/d6ASfGFdw2by9v7t244TCPbSiWdfwaIR+N1ariPpQqLwbVWN4M2czCRIl
+	 Lc0094yeObWmLAtsM9fPD2gmILEBFa3o8LCBAUQan4t9uj0ndlpgOImCUjmTe2p+z125b
+	 vc0F+4jXnO27UkYvcGOnGKfW13m2etmAeMVW2D2qyytvGhT8YNtgkgSVUesR5np6F7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tpOzBed3hCmUCv83eXvhnuqQYT88hNdGIIqEfIYK7rE=;
-	b=a2MeV7t3Ka8P36TToCcI8z8XS/vY243mmvo7gS/h3ObVD3sYR8DI6NI7GdyRi/q3IiLb
-	 WucNp5ngjomQ9CIhmHdpdROdv8kW4Hlzd1ZQK6erYON8uprxJJeRzFvkfjEt1wY0sX0vi
-	 7sNIcnF8uiCnJ5IymvDngGKsL62359QUESVcX4+Q61B68li50uxxGzXMxGL5I2eYTu0/X
-	 6sAYVFweUzH4KYiBUiOZawa/wKPjPqXCzrU2wc3V6bKCsqeOC4iOKzS4PsYsHOyX0nY3d
-	 SFCmjJ26iHFDQHYwPwSGyMHDnMbISz3/YJ+g/m10r/IJAuP+2sSgxsRXwRFQyCcL3mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397238;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nIffP/L4CE0Ole8Jehs07SQIOA5vwUmH88+TO6xhucU=;
+	b=fEskE++R1G9wjdihsQcQ4hGiOw94AKsfrG3tXzlYvp+k3haunVC9OOOE484imghGZRmH
+	 470p3USVtZn5sPylwA/nm5pjm+hw90vQOEZysJxO1orkjpEXnnr0W2ZnIecM5xt6EsV+U
+	 vDVI8Ag/j/UUk/BCKFNDVAfV4J3OBxd3WxzWJU87oc/SdL/KR8FofHelHad0gGrcrpYBE
+	 qy5IngpR3y9Qtc9a4u5XQFM3gh+gZWl+rBdMQ/otylpH8Wb+geznhCaOJQKFnMci3fKaD
+	 zgruWtYX2e447BjWUPdSW9mffPn8dCGjY0twF3FIjCKeph93ABdCfhQsuav3dFdFc7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL6nmCka;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gESz7nKD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03806606A333
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 15:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03806606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9795606A322
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 15:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GL6nmCka
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2e9ae391a05so7904315ad.1
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 07:12:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796397127; x=1797001927; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tpOzBed3hCmUCv83eXvhnuqQYT88hNdGIIqEfIYK7rE=;
-        b=GL6nmCkaexZYM3L6bCQcaDDNSjCg9PYptzzGLXmvemUpp5B0fJWPHoVeKc0MifRYpS
-         6qOx14yKqpEorx5hR24RIAj54VItwHPnqxO6nX47yuNAkuw0NxYJxVSYkDQf61ym3+yt
-         SaOnOWMvxddrzbvmIK+UEFd6zSLYYJlICESC4yEs/H3FzvtSiKpXsCRQzydXur6ESgeW
-         fW9zYgzpLfvabM+scQCakR5TcoSn9KRB0Rh2foRPbM3xJ0bLP8EvgQvTjmvyKMBuytVe
-         IK+/85KhWyvIm2Uv93utRCVWpRIVt/bxB+PK6gTZ/VwqYdWPOgRCXyuWJhqe8hxq39Yf
-         M3mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397127; x=1797001927;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tpOzBed3hCmUCv83eXvhnuqQYT88hNdGIIqEfIYK7rE=;
-        b=qPVTrVFc8U9DMNNdpb/9CBFmeRuAkJ6gpCKn0DWWfvD9xLE5wuHsSG3gkrG0QBnKbW
-         A1qfZFaDVYAYvMP5Rz9Vh1/Bpy0jakA837rRkEgBC9iyb0KXaDzG/i4n4teMSF4RRhRH
-         eTlcKLHavnbztcWEsRLbLSj34px4QlW2XYsHjHdkhGAVDX5ZX8MS6HZ47h53utS2lWms
-         0gsp0mCsNgeTO56d5JcqNESshDDChkL+LeAB1OWSv7Izlfsi/fVIiIbmlM+wZLClCY+4
-         orTQxoSwRF+hUBSzNVvhsbgWg4drOppLMB4u9VuOnNy4aPZjbtnmg5B4Pvze7usobdsJ
-         WfTg==
-X-Forwarded-Encrypted: i=1; AL+hErGKKEYcRECdlU0I5afYwukYqM9HqVo5yORFUQpBDIcNXI3+wD4ejHA7/E95ia6RzeMRxVfIvIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHbT3fL+mt1eC1v0rk22a1Av+Tn25szjOia9Awq04nBUydQJdi
-	04TIqRKJTIzjbiA19dELocQuDtq8/3Qi2tQfYCCb07Q4vNCjaxbVeBGO
-X-Gm-Gg: AZFdTZe+xqml2ApjplsJCxtJ9y0amrN3qFxYKxzqD8HaMNyjCYsT4migpM5llLmO7v4
-	grT2pbzrjeO09LV9b+xobQof/oIW3R3oAoHVRHKmsZ8cMG8zOZmLrybXmkLKIJNnNJJoDPBZF41
-	9KhWmPJSGrjbFfrTZTFgHakzJTebFBZydg5V8IU5Mgahqa7kVeD3ya8HLVPIcAnjs7jK9snuBp0
-	sVdiXfQRPj3PXIQS/mFSj9mTxeSYDE5BAcgKBRSTWLGZOzzqXttgHOnO8IF75VvlH7BF4B22Cmc
-	BQ0JN7pBy7HqrR2w5Vev1vR61uWVZm9vtu0n+DuQZUe9URzo4wfDXIbl4hoJD7Klv/7iTQRwPnD
-	MBC4MVz4h+lm2NMq6eUTVQfCskqsc7CUmLINLyxIZYV16FhAYmBNXexTSx967SomKygyWWCGCk0
-	jqrW9KMvRAV/VuG7oa+ag7ekRRTIkK3RYgEPKpEOAjqq2uk4xBvELg4PdwGDQ70IVZZPTa76GRM
-	mYbLaB6FXPEQ25SBRiQNGoE7fYUYdDGv2tZpZLgext1+rRHhCX9cvWa28Ju8UUppNpppXdjWuJf
-	rdjiFzZBgt3RfafCIGjaYFFoGong
-X-Received: by 2002:a17:903:11c7:b0:2ea:10e9:7db6 with SMTP id d9443c01a7336-2f197074f50mr42791845ad.3.1796397126668;
-        Fri, 04 Dec 2026 07:12:06 -0800 (PST)
-Received: from dbg-srv ([111.194.74.218])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7964777sm14078995ad.67.2026.12.04.07.12.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:12:06 -0800 (PST)
-From: Jia Jia <physicalmtea@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jia Jia <physicalmtea@gmail.com>
-Subject: [PATCH net-next v7 2/2] vsock/virtio: amortize RX socket locking for stream packets
-Date: Fri,  4 Dec 2026 15:11:03 +0000
-Message-ID: <20261204151103.113676-3-physicalmtea@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204151103.113676-1-physicalmtea@gmail.com>
-References: <20261204151103.113676-1-physicalmtea@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gESz7nKD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A401F000C2;
+	Fri,  4 Dec 2026 15:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397238;
+	bh=nIffP/L4CE0Ole8Jehs07SQIOA5vwUmH88+TO6xhucU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gESz7nKDg1H7lHEAjqZ2njR0wfE/Xyu+awlBwXcNA+UIKZLBbgVCtEKqc9UZdDkUA
+	 NMP9StgCkWa/lRMS4zRVrTQoj251UNWjeIU3lCiU+OEaw9vbypAkJh7b2TPQxfCvLS
+	 SYQrggu0WZ6rQ50smFcp4O3dQn7f9rAJB59RLI3PdP+c0pX8qjffYjTukpptWcxUPi
+	 HBicA9oQW9xqd+ZB0I2rQ4vymwtLbKUfV6ppWUrOyEcF5dfIGEVoC8YOldiSvxmVj6
+	 RkoMiIcTQaMgLMmHNj/ciH6cSLOnxQAS9iFiINq/YmbMTsC8Cht1SqGHcE1P/Pwgxf
+	 qJjrj0t+tb6kA==
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+From: netdev-bot+sashiko@kernel.org
+To: daniel.machon@microchip.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ UNGLinuxDriver@microchip.com, casper.casan@gmail.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, haoxiang_li2024@163.com
+Date: Fri, 04 Dec 2026 15:13:57 +0000
+Message-ID: <179639723737.3146.2801107171885145585@kernel.org>
+In-Reply-To: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,412 +64,194 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The virtio-vsock RX worker looks up a socket and takes its lock for every
-packet. Retain the connected lookup reference and socket lock across a
-bounded run of STREAM/RW packets for one established socket.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Reuse the locked socket while packets match the same flow. Finish the
-batch on a malformed packet, flow change, non-RW traffic, or a change to
-the socket state or transport. A connected lookup miss falls back to the
-existing receive path, which can still find a bound socket.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
 
-Limit an uninterrupted socket-lock ownership interval to 64 packets. The
-limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
-than a protocol limit.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Beyond this limit, a larger batch would only further amortize socket
-lookup and lock/unlock operations, while virtqueue work, validation,
-tracing, skb ownership, credit update, and queueing remain per-packet. I
-therefore expect diminishing returns while the uninterrupted socket-lock
-interval continues to grow, but I have not measured larger limits yet.
+- [Medium] The patch flushes all MDB entries, host groups included, on
+  the last bridge leave (sparx5_port_bridge_leave(),…
 
-Only the guest virtio RX worker is changed. The benchmark exercises the
-host-sender-to-guest-receiver direction, where this worker is on the
-receive path. I have not measured the corresponding worker and socket-lock
-overhead in vhost-vsock or vsock_loopback, and they use different worker
-and locking models. Leave those paths unchanged pending separate policy
-and validation. I plan to evaluate vhost-vsock separately as follow-up
-work.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sparx5_register_notifier_blocks() registers the atomic switchdev…
+- [Low] The new ctx filter in sparx5_handle_port_obj_add() (`if
+  (info->info.ctx && info->info.ctx != netdev_priv(dev)) return 0;`,…
 
-Performance:
+--
 
-These results cover both patches in this series.
+net: sparx5/lan969x: remove MDB entries on last bridge leave
 
-Tested on a single-stream vsock connection (one Guest receiver thread on
-CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
-accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+This patch flushes all MDB entries when the last sparx5 port leaves the
+bridge, before hw_bridge_dev is cleared. It also ignores MDB add/del while
+no bridge is offloaded. To restore host groups, it has the bridge replay
+its MDB on join and filters out replayed objects that belong to other
+ports.
 
-For throughput, vsock_perf runs on the host as the
-sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
-using blocking recv(). The table uses a 64K buffer. The virtio-vsock
-IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
-payloads into a bounded, deterministic window and avoid long runs being
-skewed by host background noise or virtualization scheduling jitter,
-transfer sizes scale proportionally with the request size (64B/64M,
-256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
-recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> index dac4dd833127a..5bd5d3474e54a 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
 
-End-to-end RX throughput
-(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+[ ... ]
 
-  payload  baseline RX  series RX  throughput change (95% CI)
-           (Gbit/s)     (Gbit/s)
-  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
-  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
-  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
-  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
-  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
-  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
-  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
-  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+> @@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+>  	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
+>  
+>  	clear_bit(port->portno, sparx5->bridge_mask);
+> -	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
+> +	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+> +		sparx5_mdb_flush(sparx5);
+>  		sparx5->hw_bridge_dev = NULL;
+> +	}
 
-Fixed-syscall stress test
-(receiver recv() size = sender write size; Gbit/s):
+[Severity: Medium]
+This flush also removes the host groups. The commit message relies on the
+MDB replay at the next join to bring them back. Is the replay guaranteed
+to happen?
 
-  payload  baseline RX  series RX  throughput change (95% CI)
-           (Gbit/s)     (Gbit/s)
-  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
-       recv() calls (baseline/series): 1048577/1048577
-  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
-       recv() calls (baseline/series): 1048577/1048577
-  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
-       recv() calls (baseline/series): 1048577/1048577
-  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
-       recv() calls (baseline/series): 1048577/1048577
-  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
-       recv() calls (baseline/series): 537756/525298
-  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
-       recv() calls (baseline/series): 276505/263947
-  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
-       recv() calls (baseline/series): 147233/132504
-  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
-       recv() calls (baseline/series): 50990/33103
+br_switchdev_mdb_replay() returns early when multicast snooping is off:
 
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
----
- include/linux/virtio_vsock.h            |  22 +++
- net/vmw_vsock/virtio_transport.c        |   7 +-
- net/vmw_vsock/virtio_transport_common.c | 192 +++++++++++++++++++++++-
- 3 files changed, 214 insertions(+), 7 deletions(-)
+net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+    ...
+	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+		return 0;
+    ...
+}
 
-diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-index f91704731057e..6eb3167c7ec8b 100644
---- a/include/linux/virtio_vsock.h
-+++ b/include/linux/virtio_vsock.h
-@@ -282,6 +282,28 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
- 
- void virtio_transport_recv_pkt(struct virtio_transport *t,
- 			       struct sk_buff *skb, struct net *net);
-+
-+/*
-+ * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
-+ * lock and the reference returned by vsock_find_connected_socket_net(). The
-+ * caller retains both until it calls virtio_transport_rx_batch_finish(). An
-+ * empty batch owns neither.
-+ */
-+struct virtio_transport_rx_batch {
-+	struct sock *sk;
-+	unsigned int pkts;
-+};
-+
-+static inline bool
-+virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
-+{
-+	return !batch->sk;
-+}
-+
-+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct virtio_transport_rx_batch *batch);
-+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
- void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
- u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
- void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-index 4f9aa9c4c3aa5..9af85712bd387 100644
---- a/net/vmw_vsock/virtio_transport.c
-+++ b/net/vmw_vsock/virtio_transport.c
-@@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
- {
- 	struct virtio_vsock *vsock =
- 		container_of(work, struct virtio_vsock, rx_work);
-+	struct virtio_transport_rx_batch batch = {};
- 	struct virtqueue *vq;
- 
- 	mutex_lock(&vsock->rx_lock);
-@@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			/* Drop short/long packets */
- 			if (unlikely(len < sizeof(*hdr) ||
- 				     len > virtio_vsock_skb_len(skb))) {
-+				virtio_transport_rx_batch_finish(&batch);
- 				kfree_skb(skb);
- 				continue;
- 			}
-@@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			hdr = virtio_vsock_hdr(skb);
- 			payload_len = le32_to_cpu(hdr->len);
- 			if (unlikely(payload_len > len - sizeof(*hdr))) {
-+				virtio_transport_rx_batch_finish(&batch);
- 				kfree_skb(skb);
- 				continue;
- 			}
-@@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			/* Force virtio-transport into global mode since it
- 			 * does not yet support local-mode namespacing.
- 			 */
--			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-+			virtio_transport_recv_pkt_batch(&virtio_transport, skb,
-+							NULL, &batch);
- 		}
- 	} while (!virtqueue_enable_cb(vq));
- 
- out:
-+	virtio_transport_rx_batch_finish(&batch);
- 	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
- 		virtio_vsock_rx_fill(vsock);
- out_nofill:
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index bebf63115b263..66ba3d0acc249 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -33,6 +33,12 @@
- #define MAX_COLLAPSE_LEN \
- 	SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
- 
-+/*
-+ * Bound the number of packets processed while an RX worker owns a socket
-+ * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
-+ */
-+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS	64
-+
- static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
- 					       bool cancel_timeout);
- static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
-@@ -1787,10 +1793,46 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
- 	return sk;
- }
- 
-+static bool
-+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
-+{
-+	if (skb_set_owner_sk_safe(skb, sk))
-+		return true;
-+
-+	WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-+	return false;
-+}
-+
-+/* The caller holds sk's socket lock. */
-+static bool
-+virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
-+				       struct sock *sk)
-+{
-+	struct virtio_vsock_sock *vvs;
-+	struct vsock_sock *vsk;
-+
-+	vsk = vsock_sk(sk);
-+	vvs = vsk->trans;
-+
-+	/*
-+	 * Keep a connected lookup reference only for the established
-+	 * STREAM path. Sockets outside ESTABLISHED can change table membership;
-+	 * a completed or reassigned socket must resume the per-packet path.
-+	 */
-+	if (sk->sk_state != TCP_ESTABLISHED ||
-+	    sk->sk_type != SOCK_STREAM ||
-+	    sock_flag(sk, SOCK_DONE) ||
-+	    vsk->transport != &t->transport || !vvs)
-+		return false;
-+
-+	return true;
-+}
-+
- /*
-- * The caller holds sk's socket lock.
-+ * The caller holds sk's socket lock. Return false if socket/source validation
-+ * rejects the packet.
-  */
--static void
-+static bool
- virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 				 struct sk_buff *skb, struct sock *sk,
- 				 struct net *net)
-@@ -1813,7 +1855,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 	     !vsock_check_source(vsk, &t->transport, &src))) {
- 		(void)virtio_transport_reset_no_sock(t, skb, net);
- 		kfree_skb(skb);
--		return;
-+		return false;
- 	}
- 
- 	space_available = virtio_transport_space_update(sk, skb);
-@@ -1846,6 +1888,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
- 		kfree_skb(skb);
- 		break;
- 	}
-+
-+	return true;
- }
- 
- /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-@@ -1892,10 +1936,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- 		goto free_pkt;
- 	}
- 
--	if (!skb_set_owner_sk_safe(skb, sk)) {
--		WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-+	if (!virtio_transport_recv_pkt_set_owner(skb, sk))
- 		goto free_pkt;
--	}
- 
- 	lock_sock(sk);
- 	virtio_transport_recv_pkt_locked(t, skb, sk, net);
-@@ -1912,6 +1954,144 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- }
- EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
- 
-+/*
-+ * Release an active RX batch. A non-empty batch holds the socket lock and the
-+ * reference returned by vsock_find_connected_socket_net(). An empty batch
-+ * holds neither.
-+ */
-+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
-+{
-+	struct sock *sk = batch->sk;
-+
-+	batch->sk = NULL;
-+	batch->pkts = 0;
-+
-+	if (!sk)
-+		return;
-+
-+	release_sock(sk);
-+	sock_put(sk);
-+}
-+EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
-+
-+static bool
-+virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
-+				  const struct sockaddr_vm *src,
-+				  const struct sockaddr_vm *dst,
-+				  struct net *net)
-+{
-+	struct vsock_sock *vsk = vsock_sk(batch->sk);
-+
-+	/* The connected table is keyed by peer address and local port. */
-+	return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-+	       dst->svm_port == vsk->local_addr.svm_port &&
-+	       vsock_net_check_mode(sock_net(batch->sk), net);
-+}
-+
-+static void
-+virtio_transport_rx_batch_process(struct virtio_transport *t,
-+				  struct sk_buff *skb, struct net *net,
-+				  struct virtio_transport_rx_batch *batch,
-+				  const struct sockaddr_vm *src,
-+				  const struct sockaddr_vm *dst)
-+{
-+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-+
-+	trace_virtio_transport_recv_pkt(src->svm_cid, src->svm_port,
-+					dst->svm_cid, dst->svm_port,
-+					le32_to_cpu(hdr->len),
-+					le16_to_cpu(hdr->type),
-+					le16_to_cpu(hdr->op),
-+					le32_to_cpu(hdr->flags),
-+					le32_to_cpu(hdr->buf_alloc),
-+					le32_to_cpu(hdr->fwd_cnt));
-+
-+	if (!virtio_transport_recv_pkt_set_owner(skb, batch->sk)) {
-+		virtio_transport_rx_batch_finish(batch);
-+		kfree_skb(skb);
-+		return;
-+	}
-+
-+	if (!virtio_transport_recv_pkt_locked(t, skb, batch->sk, net) ||
-+	    !virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-+		virtio_transport_rx_batch_finish(batch);
-+		return;
-+	}
-+
-+	if (++batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS)
-+		virtio_transport_rx_batch_finish(batch);
-+}
-+
-+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct virtio_transport_rx_batch *batch)
-+{
-+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-+	struct sockaddr_vm src, dst;
-+	struct sock *sk;
-+
-+	/*
-+	 * Batch only STREAM data packets. Control packets can change connection
-+	 * state or send a reply. Keep SEQPACKET on its existing path: its EOM/EOR
-+	 * record-boundary semantics have not been separately evaluated for batching.
-+	 */
-+	if (le16_to_cpu(hdr->type) != VIRTIO_VSOCK_TYPE_STREAM ||
-+	    le16_to_cpu(hdr->op) != VIRTIO_VSOCK_OP_RW) {
-+		virtio_transport_rx_batch_finish(batch);
-+		goto recv_pkt;
-+	}
-+
-+	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-+			le32_to_cpu(hdr->src_port));
-+	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-+			le32_to_cpu(hdr->dst_port));
-+
-+	if (!virtio_transport_rx_batch_empty(batch)) {
-+		if (!virtio_transport_rx_batch_matches(batch, &src, &dst, net)) {
-+			virtio_transport_rx_batch_finish(batch);
-+		} else if (!virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-+			virtio_transport_rx_batch_finish(batch);
-+			goto recv_pkt;
-+		}
-+	}
-+
-+	if (!virtio_transport_rx_batch_empty(batch)) {
-+		virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-+		return;
-+	}
-+
-+	sk = vsock_find_connected_socket_net(&src, &dst, net);
-+	if (!sk) {
-+		/*
-+		 * A connected lookup miss can still match a bound socket in
-+		 * virtio_transport_recv_pkt().
-+		 */
-+		goto recv_pkt;
-+	}
-+
-+	if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
-+		/* Let the regular receive path send the type-mismatch reset. */
-+		sock_put(sk);
-+		goto recv_pkt;
-+	}
-+
-+	lock_sock(sk);
-+	if (!virtio_transport_rx_batch_can_continue(t, sk)) {
-+		/* State or transport changes keep the regular lookup path. */
-+		release_sock(sk);
-+		sock_put(sk);
-+		goto recv_pkt;
-+	}
-+
-+	batch->sk = sk;
-+	virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-+	return;
-+
-+recv_pkt:
-+	virtio_transport_recv_pkt(t, skb, net);
-+}
-+EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
-+
- /* Remove skbs found in a queue that have a vsk that matches.
-  *
-  * Each skb is freed.
+Turning snooping back on in br_multicast_toggle() only calls
+br_multicast_open() and br_multicast_enable_all_ports(). Nothing replays
+the MDB to switchdev.
+
+For example:
+
+  bridge mdb add dev br0 port br0 grp 239.1.1.1 permanent
+  ip link set br0 type bridge mcast_snooping 0
+  ip link set <last sparx5 port> nomaster   -> sparx5_mdb_flush()
+  ip link set <port> master br0             -> replay skipped
+  ip link set br0 type bridge mcast_snooping 1
+
+After this, the bridge MDB still has the host group, but the switch has no
+PGID/MAC entry and no CPU copy for it. sparx5_port_bridge_join() unsyncs
+the standalone mc list. Would the host then stop receiving this group's
+traffic from the sparx5 ports?
+
+Before this patch, the host group's hardware entry was not touched on
+leave, so this sequence kept working.
+
+>  
+>  	/* Clear bridge vlan settings before updating the port settings */
+>  	port->vlan_aware = 0;
+
+[ ... ]
+
+> @@ -647,6 +677,9 @@ static int sparx5_handle_port_obj_add(struct net_device *dev,
+>  	const struct switchdev_obj *obj = info->obj;
+>  	int err;
+>  
+> +	if (info->info.ctx && info->info.ctx != netdev_priv(dev))
+> +		return 0;
+> +
+
+[Severity: Low]
+This is a pre-existing issue rather than one introduced by this patch,
+but this ctx check also drops replayed objects whose dev is the bridge
+master.
+
+br_switchdev_vlan_replay() replays the bridge's own VLAN group with dev
+set to the bridge and ctx set to the port:
+
+	err = br_switchdev_vlan_replay_group(nb, br_dev, br_vlan_group(br),
+					     ctx, action, extack);
+
+netdev_priv() of the bridge is a struct net_bridge, which never matches
+ctx. As a result, replay can never reach this branch in
+sparx5_handle_port_vlan_add():
+
+	if (netif_is_bridge_master(dev)) {
+		...
+		sparx5_mact_learn(sparx5, sparx5_get_pgid(sparx5, PGID_BCAST),
+				  dev->broadcast, v->vid);
+		return 0;
+	}
+
+Normal notifications have a NULL ctx, so they still pass the check.
+Before this patch there was no replay at all, so the broadcast entries for
+bridge VLANs that existed before the blocking notifier was registered were
+already missing.
+
+Could bridge master objects be let through here, for example by checking
+netif_is_bridge_master(dev) before the ctx comparison?
+
+>  	switch (obj->id) {
+>  	case SWITCHDEV_OBJ_ID_PORT_VLAN:
+>  		err = sparx5_handle_port_vlan_add(dev, nb,
+> @@ -748,6 +781,7 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+>  	int err;
+>  
+>  	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
+> +	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+>  	err = register_netdevice_notifier(&s5->netdevice_nb);
+>  	if (err)
+>  		return err;
+> @@ -757,7 +791,6 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+>  	if (err)
+>  		goto err_switchdev_nb;
+>  
+> -	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+>  	err = register_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+>  	if (err)
+>  		goto err_switchdev_blocking_nb;
+
+[Severity: High]
+This bug isn't introduced by this patch, but it sits in the ordering this
+hunk touches. sparx5_register_notifier_blocks() registers switchdev_nb
+before it allocates sparx5_owq. In the other direction,
+sparx5_unregister_notifier_blocks() destroys sparx5_owq before it
+unregisters switchdev_nb:
+
+void sparx5_unregister_notifier_blocks(struct sparx5 *s5)
+{
+	destroy_workqueue(sparx5_owq);
+
+	unregister_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+	unregister_switchdev_notifier(&s5->switchdev_nb);
+	...
+}
+
+sparx5_switchdev_event() does not check that the device belongs to
+sparx5. For SWITCHDEV_FDB_ADD_TO_DEVICE and SWITCHDEV_FDB_DEL_TO_DEVICE it
+allocates a work item, takes dev_hold(), and calls:
+
+static void sparx5_schedule_work(struct work_struct *work)
+{
+	queue_work(sparx5_owq, work);
+}
+
+br_switchdev_fdb_notify() sends these events for FDB learning and ageing
+on any bridge in the system, including software-only bridges.
+
+During probe, can an FDB event between register_switchdev_notifier() and
+alloc_ordered_workqueue() call queue_work() with a NULL sparx5_owq? The
+window includes register_switchdev_blocking_notifier(), which can sleep.
+mchp_sparx5_probe() has already registered the netdevs by then, so ports
+can be in use.
+
+During remove, can an FDB event between destroy_workqueue() and
+unregister_switchdev_notifier() queue work on the freed workqueue? That
+would also leak the work item and the device reference.
+
+There is a related gap. The blocking notifier is still registered after
+the netdevice notifier. If a port joins a bridge inside that window, could
+objects that are not replayed be missed, such as the PVID VLAN added by
+nbp_vlan_init()?
+
 -- 
-2.53.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628%40microchip.com
