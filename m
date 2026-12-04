@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392961;
-	b=ipNRgtP3ND9ML6bQppMmSclOSSRsT1S4+l083khPjYJ285KqjLUQnNvZ6Q9w4+1WjRZC
-	 /oWeyZfApaGDI9FSzC18qI1d8Q2yLifNsGZYTkOwqP/catIidZ1smdrekNe0xeNuaxH9d
-	 2rgDnYqzd2EtoQavCoWynj4MB/bwxPjLn2eTOmUABQqUnIQitKMkoetpxX4O6yKznH/9X
-	 Swunauspri4jMk+dWsNt7lMSXktrkJHYgSKtMs5LSFGJmr2wcceVSxeaxavUHVkOfgiMW
-	 T+vC9hDillEeEbp5RdxulEr8L2YkbLA+Zof1ELdLnQ7xoS3VOR7NBSm9JyDI5vT4c1A==
+	t=1796392963;
+	b=ODoLZJQNdh2JY2+n+bVP9Mm7VgQV5tLEwiHHS5Kn0xRdEQ3lWulSE2Jf3FFKywGMsQ9+
+	 Umwmnl1cRQo7ZzXsgKbCjahI/QrfZHq3scKxrIYeqScgzwsuIVAeJeCWdoNae3Cwgg7GV
+	 4rk90nsMt3xD0cx20csRCeKZCMR6NUMk1SpYwwuNLqZQjkC4pyYlYOcv1eyQqBWIqxaBI
+	 CPIlBX/J4ek+TFugk228CO41o2ynXcyeA7zpctqZrUjSzeLbYVeKOtVPbM2ZtFrE9POUi
+	 VmOp+iAHGEWjSa37ehwXcBMoFEp9hvbIcm8USPmXOVPkoIPwBFewpnLv8GLCJ/z8TeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392963;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=x1Z0vCI6vWvnV2rQQ2M6tenE57iAHev1R24DlpDr0Sg=;
-	b=WdD7VpVsPYDP+BHG9gxQQZsFC9Q/VuHATcSKd9GxVKmXk485ga1WZVh6sFn4qXdd2MJq
-	 0jVanT3eGgznev85JOzwSPRAZBWJlTR6cApTDHKPjTs6Vw5HwxGDUuBH8Sk7NfDF0pIsG
-	 xReINKPNO+KX+9vX0pr0oB80dKGKLxdQPh7jguEDqQhQA7168AR4tBJNolaptbD1OU3Xf
-	 hUcf29nwlon2/XmCU97k76161TqWymzFK2uYwUgooq4iHmeHv+VTZp/fA+EdFQUVLrVoS
-	 8SZ654ARTQ0Wo067zOysb2HqpArJJJOJXmucoEIb+RG7z2EI2u2//2eWb4iKP7pPfog==
+	bh=D4p3X6UVd5R8HMpBdzI9Zrp1532uZNhye8KhvaCl7CI=;
+	b=BZq5P7hB4W5tlVzhspxXQi7e/arIhCi+lt5Vgh2cLbcnOj1TgbCo9HHvYcY5Dex5hSgd
+	 a4VxhucI5wa5q3pnFBRf3jnuku/5iGKbsbOoa8nhHmLyPKIP66BZ96MXJYmFyw4Nkqq5j
+	 W8oKWMgRIhX6lZtR0WvCNE/iTeUU7M9m37BgUfYrzRnAVz908F0BOHogzRXve8bFzVkAC
+	 tVwZ/MyZb0hGvRgdDUKldFAxWBw8HrOax5XBGJqPXLel4ByfEle0FO5eDtBDEefwkqnwU
+	 8BneJFFqzbA8X7HbDntNML2+nLQxXqsmQQ9i+lwtRgtP0VCG1Pn1Lf+4g2Px4eG4TOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtyYTqpi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkltB769;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB2D606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5810606A330
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 14:02:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtyYTqpi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3291F000CE;
-	Fri,  4 Dec 2026 14:02:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkltB769
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190D01F00897;
+	Fri,  4 Dec 2026 14:02:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392961;
-	bh=x1Z0vCI6vWvnV2rQQ2M6tenE57iAHev1R24DlpDr0Sg=;
+	s=k20260515; t=1796392962;
+	bh=D4p3X6UVd5R8HMpBdzI9Zrp1532uZNhye8KhvaCl7CI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PtyYTqpi9NNK/b2KZcC0p/iA/AvHkLU+SHXL5BwjCIJ5JJEjc/7Fueben8pRtd40/
-	 fFkDO/5S9Goh7abN1gXbKFS39O4/3pA2Ojtdrp/en06l8yBBmvhrYzQEvYrDqVGQwR
-	 rZ3d8prUBIO3Bxp07/FoKOBHnR3szcVnqv8lNeSz1uEZcgp4dQ+5rz7cyIqoQ7B8qs
-	 pt3VtAzmc7MkEYHTXf6iOiySWuUAedrSSSWVMV8Z5dUI2jydHb+V2hW03zSeDpHKzB
-	 ptIL+mamC11DEyk7sAgKplZUnaRyJxG4B4Ft1+PQewU+q2p/fU+lCeDsOAufX6yJxg
-	 vJZMEt9bD/9tQ==
-Subject:
- Re: [PATCH net v4 2/5] net/sched: cls_u32: remove erroneous refcount_inc()
+	b=SkltB769GOqkfG7SlBC+dNbhKx82w2UzzxPISvU2mNV5ZGVNL7YEZrJmt89M7UgRm
+	 0N6zux0+s70CSNB0fUgNd9Oc5ckVSTIJi2HsQkLg+jtRO+YVn/GumJws1xBKzTMcSt
+	 gPMa5X1xSDPFDJDFmrJVGkqTiUVIV2OY8BpTkcTw+O1kVzy8GV2GFtoRs35Yi32SB2
+	 a+0khzoVmbaOYU60aPY/HgO3qiXOYFzokLOxlEReJFJfnGy23oAh1BauX/RfR1I5op
+	 uOH+jPO5YEUb0y8+zIh6pscF6LNbcn45vs6BQ0FmDsxJwVwKyaXqnb0vVjp1bzsHuS
+	 GtkFphx/9xjzQ==
+Subject: Re: [PATCH net v4 3/5] net/sched: cls_u32: don't remove old HW rule
+ on failed knode replace
 From: netdev-bot+sashiko@kernel.org
 To: jedrzej.jagielski@intel.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org,
  jhs@mojatatu.com, jiri@resnulli.us, edumazet@google.com
-Date: Fri, 04 Dec 2026 14:02:40 +0000
-Message-ID: <179639296014.3146.10241070479974790312@kernel.org>
-In-Reply-To: <20261203124056.547555-3-jedrzej.jagielski@intel.com>
-References: <20261203124056.547555-3-jedrzej.jagielski@intel.com>
-X-sashiko-severity: Low
+Date: Fri, 04 Dec 2026 14:02:41 +0000
+Message-ID: <179639296163.3146.1203206789038840466@kernel.org>
+In-Reply-To: <20261203124056.547555-4-jedrzej.jagielski@intel.com>
+References: <20261203124056.547555-4-jedrzej.jagielski@intel.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,66 +63,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message describes the removed refcount_inc() as "a
-  forward fix for currently dead code, which will be uncovered by the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In the final state of the series, u32_replace_hw_knode() in
+  net/sched/cls_u32.c no longer rolls back hardware when a knode replace…
 
 --
 
-net/sched: cls_u32: remove erroneous refcount_inc()
+net/sched: cls_u32: don't remove old HW rule on failed knode replace
 
-This patch removes the refcount_inc() on the old linked tc_u_hnode in the
-u32_replace_hw_knode() error path of u32_change(). The decrement done by
-u32_set_parms() is already balanced by the increment in u32_init_knode(),
-so the extra refcount_inc() leaks the hash table.
+The commit adds a new_handle parameter to u32_replace_hw_knode(). When
+offloading a replacement knode fails, it no longer sends
+TC_CLSU32_DELETE_KNODE for the handle that the new knode shares with the
+old one, which is still installed. In that case it sets a weak extack
+message saying the hardware rollback was skipped, unless the block has a
+netdev that cannot offload.
 
-Closes: https://sashiko.dev/#/patchset/20260807100356.1083774-1-jedrzej.jagielski%40intel.com
+> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+> index ae1b6476f921d..7ec05629e8604 100644
+> --- a/net/sched/cls_u32.c
+> +++ b/net/sched/cls_u32.c
 
-> This is a forward fix for currently dead code, which will be uncovered
-> by the upcoming patch "net/sched: cls_u32: feed u32_replace_hw_knode()
-> with correct set of flags".
+[ ... ]
 
-[Severity: Low]
-This patch has Cc: stable and Fixes: e8d3d78c19be. Is "currently dead
-code" true for every stable tree it is meant for?
+> @@ -576,7 +577,11 @@ static int u32_replace_hw_knode(struct tcf_proto *tp, struct tc_u_knode *n,
+>  	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
+>  			      &n->flags, &n->in_hw_count, true);
+>  	if (err) {
+> -		u32_remove_hw_knode(tp, n, NULL);
+> +		if (new_handle)
+> +			u32_remove_hw_knode(tp, n, NULL);
+> +		else if (!block->nooffloaddevcnt)
+> +			NL_SET_ERR_MSG_WEAK_MOD(extack,
+> +						"Replace failed, hardware rollback was skipped");
 
-The branch only became unreachable with 695176bfe5de ("net_sched: refactor
-TC action init API") in v5.14. That commit renamed the TCA_U32_FLAGS local
-in u32_change() from flags to userflags. It then reused flags for the
-kernel TCA_ACT_FLAGS_* word but left the knode call unchanged:
+[Severity: Medium]
+Will this message reach userspace in the multi-callback case that the
+commit message calls a trade-off? NL_SET_ERR_MSG_WEAK_MOD() writes only
+when no message has been set yet:
 
-    err = u32_replace_hw_knode(tp, new, flags, extack);
+include/linux/netlink.h:
+#define NL_SET_ERR_MSG_WEAK_MOD(extack, msg) do {	\
+	if ((extack) && !(extack)->_msg)		\
+		NL_SET_ERR_MSG_MOD((extack), msg);	\
+} while (0)
 
-Since then, skip_sw has been ignored on this call.
+tc_cls_common_offload_init() passes extack to drivers only when
+tc_skip_sw(flags) is set. Because err_stop is skip_sw, that is also the
+only case in which tc_setup_cb_add() can return an error here. So the
+driver that rejects the rule always holds this same extack.
 
-Before v5.14, flags still holds the user's TCA_U32_FLAGS value. Take a
-pre-5.14 stable tree that picked up e8d3d78c19be. There, a skip_sw replace
-with TCA_U32_LINK that fails to offload would reach this error branch.
+u32 offload drivers usually fill it in when they reject a rule, for
+example:
 
-Each such failure would raise the old linked tc_u_hnode refcnt by one and
-never drop it. A later u32_delete() of that table would then return -EBUSY,
-and the table would never be freed.
+iavf_add_cls_u32():
+	NL_SET_ERR_MSG_MOD(extack, "Linking not supported");
 
-I can't tell from here whether e8d3d78c19be was actually backported to
-pre-5.14 trees, so this part depends on that.
+cxgb4_config_knode():
+	NL_SET_ERR_MSG_MOD(extack,
+			   "No free LETCAM index available");
 
-The follow-up flags patch carries Fixes: 695176bfe5de and would not apply
-to those older trees.
+Take a shared block where an earlier callback accepts REPLACE_KNODE and a
+later one rejects it. __tc_setup_cb_call() stops at the failing callback,
+so the earlier devices keep the new rule. That rule may carry a
+link_handle to an hnode that software stops referencing after
+u32_change() calls __u32_destroy_key(new). Software keeps the old knode,
+and userspace sees only the driver's reject reason.
 
-Could the commit message say that the path is live in pre-v5.14 trees that
-contain e8d3d78c19be? Otherwise this patch might be skipped there as only
-mattering together with the flags patch.
+The commit message says:
 
-The refcount change itself looks correct:
+  Unless a netdev sharing the block is not offload-capable
+  let userspace know via extack that the hardware rollback was skipped.
 
-- u32_init_knode() takes a reference on the old ht_down.
-- u32_set_parms() takes one on the new table and drops one on the old.
-- __u32_destroy_key(new) drops the one on the new table.
+Is that statement reliably true, given that the macro is the weak
+variant?
+
+The opposite case happens too. ixgbe_configure_clsu32() never sets
+extack. If ixgbe is the first or only callback and rejects the replace,
+userspace gets "Replace failed, hardware rollback was skipped" even
+though no hardware state changed.
+
+At this commit the path is still dead, because u32_change() passes flags
+instead of userflags. It becomes reachable with the follow-up patch
+"net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of
+flags".
+
+>  		return err;
+>  	}
+>  
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203124056.547555-1-jedrzej.jagielski%40intel.com
