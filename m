@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350727;
-	b=oA40LjvyNOSqd4Sqs1pzRvSvJHucE0BMz+MmthFHfi/WfI8fUQiQXmMl/eLEdj/1Kbgi
-	 Ghh6WfeDbHUBE4l8p4GrLV2V3NLOfbsLEAZO5hjtMX7LqgRkqFFKPykB5vKVolengjt/b
-	 MJcOQJ8U4oqZQ/cLhmUb0LNHV0SxYLC4yxy+hdzwAP3vjP8snmJK6zmKVZb/HrIQkJ9eW
-	 ZGftlCnXqQU7AXFfUUOlud3wH7RYqJseNmY1gjKrZz3MQg7xe1u3+7gDkY0tX5kvP3w9f
-	 2P7PXZ6ItxN+kobBtdMFmpJlmLG7NshcV7rIzOaN+DPvBjY6VvBXQTkKtFV/OgntP2w==
+	t=1796350733;
+	b=DQHB1IKyVnkjKR/x8Euo10Puk/pFifbgG6o57nHNeBi6W2Mc4CaSjzQJpXaYzZhVlSUi
+	 L6K3EE6v9t85fl8Lz3JUaIeHAb6BAzyG5T3dNjgtFiaRQhbvegYmUU/beCT876Y0JRg/r
+	 ET+2NxP8n5ZTYbJC0Lyvi+2/uxqM1tteV/fMo1jNwgc3Y+pxyVvc+qTd+y+VTJBAuBBlZ
+	 eXMOwxXPbThRXDuvT+2qOn4FlpQ2Ss2HDqD44/Ht6Q64XZRbjVbRVU7vkwJ0sDk5iWWJy
+	 k8M272WzIO19cHacuIwrhLMENDvi5qk3qCHGEOq0t69B2ipwoPMSNAtzCyZirHRJDdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350733;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=VQsHSmTwo/9vPkAhyeRqnOC92c67151SFA1QOqdWXik=;
-	b=HGk96qSeG2B2RVrTRnBsN+FtaV2mOjlxzVqAqYRddwGkY8mhj4oih4i+nCqA8at3Paey
-	 tWH0QQzrXq423EZQuVnAbfgqrOwSOW9qrPwxGkk30KxQsz/EaMcdNSmS6vMD8u1m5qEJC
-	 167l8puz92PqWEPYxB4eMRTHOFVOh+azJnEBXVL7jZ9JBgpg3Ke3ysMEJBJalebfN4tg+
-	 lD4V+yZTFuR8lOHJbc9s7A6Uv0y6V//WlesLxfj7J6ZQ2dvBflYtBQbmFfN7KuGPH9VLW
-	 IZhwAIkAFksFGTt2w8JPjHq/Z7kMYBFIWrowtdll96lW96PvIcTkbabegEh1J4FuXUw==
+	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
+	b=IFEfSK/nu3IxMhl/O4tcPYc8t04PAltuh82RQhYtB3pGklTWFkdh+rumoKA2u/c+hOXP
+	 M8y5wT1NsVkWMocj8cZSKlSCCd+bS0GueTxs7h9Be50YOIR2S8ijbNwU3JEgfWL8Qy2j4
+	 JIRhmljHCTH03m1e653na8DM2XNjzAQUSBKZTdk4S2qNDEqNavyORGosnu4f1iQ+Qk8gi
+	 GGp1r8529Xi1t9EMdmSDrDonIUwsxro0BpdiDDLBWS1Xmg/wb/uAC7JX0tHBmKur1MuWt
+	 Dq0couDBKrszCXvDph3n5LCeUFHg4KLzhmMrgmY/A5KtpgwiqrrCk44JuWIgXJuzUJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0bUPeMS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A535D606A32C;
-	Fri,  4 Dec 2026 02:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598E7606A334;
+	Fri,  4 Dec 2026 02:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0bUPeMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6F751F000C2;
-	Fri,  4 Dec 2026 02:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2C81F000C2;
+	Fri,  4 Dec 2026 02:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350727;
-	bh=VQsHSmTwo/9vPkAhyeRqnOC92c67151SFA1QOqdWXik=;
+	s=k20260515; t=1796350732;
+	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=b0bUPeMSTfTmIDIz9xFymbP6NtWWVvqUA2pLc83czWwq1Xw6k56+SJRuNyr41zWPo
-	 RYGTerspI65QceoxgqEIFOh+cAM61mNLexKEdQrMLWbCpKNHRJm5dUXGAYV1GXf0P5
-	 0w8pkGdIfqCW2PUjkvwwoNSdQyWq13qXsJ5AXCq01u53lGzbY94NcKAeyF6n+/lhW0
-	 Cw0UzxTPDst+rLjLRxelJZjZsdojrKzlQG4bPk0t6Ukse4miMYL6icW3bywYMq7tv6
-	 j7Mx86FDS7VKsS/YORTBwLGNuVGo8VLp5a+rrEP8635OoymEhNbJAkkOzUaHkn5327
-	 85DwHNs2UI27A==
-Subject: Re: [PATCH net] sctp: validate SACK gap-ack block ranges
+	b=ek2JhzhBpi51rQL3ZZ98bPSDm00AGdCNheB9xu8+gakJoBQ79ETQANA6154zpATCa
+	 UV9gH6mxH3dGngWSFYSwxfZwCunW988gIkxbPfb4RQlzW8WLJeeHockxt6RUUWaGJz
+	 zYsR6l3aud6+tMJ9C9pn6BwxwAzBZtP/uGXDAf0zN5biyGxfLFSBCB+gI0YTbFiJAp
+	 PVeN9Obv2XEqM7ETRviKbfNQIF3tBfy22/nqixNtWPDBnedKK2h7mlWgkcZJbX2Wsl
+	 K/1lw1ZkEpNd6VIUPcOYTl/YXGjF4vrkZNBY8bauLRzbPe9SmTz4DyyStL1WMm+XMd
+	 382M9Pzdbn1Ug==
+Subject: Re: [PATCH net-next v19 15/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
 From: netdev-bot+sashiko@kernel.org
-To: shawnq1@163.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 02:18:46 +0000
-Message-ID: <179635072618.3146.12542354371056584235@kernel.org>
-In-Reply-To: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
-References: <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Fri, 04 Dec 2026 02:18:51 +0000
+Message-ID: <179635073149.3146.8834479666757845007@kernel.org>
+In-Reply-To: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
+References: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +68,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,169 +79,97 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message understates what the new check does, and
-  the drop behaviour it chose has costs.
-- [Low] The patch fixes a bug that a remote peer can trigger.
-- [Low] The commit message gives 'RFC 9260, Section 12.4' as the
-  requirement for the new abort in sctp_sf_eat_sack_6_2()…
-- [Low] The commit body is formatted as an email and would end up in git
-  history that way.
+- [Medium] In rtl8365mb_pcs_config()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c), DIGITAL_INTERFACE_SELECT…
 
 --
 
-sctp: validate SACK gap-ack block ranges
+net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
 
-This patch adds a check of the Gap Ack Blocks to sctp_sf_eat_sack_6_2(),
-run before the SACK is queued for processing. A block with a zero start,
-an inverted range, or a start at or below the previous block's end causes
-the packet to be discarded. A block that ends past the last sent TSN
-aborts the association.
+This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
+chip table as the first family D chip. That makes the family D code paths
+from the earlier patches reachable. The new rtl8365mb_family_d leaves
+jam_table unset and maps the SerDes to port 6 / EXT0 and the RGMII
+interface to port 7 / EXT1.
 
-> The patch validates Gap Ack Blocks before processing the SACK. It
-> discards zero, inverted, overlapping, or out-of-order ranges. If a
-> well-formed block acknowledges a TSN that has not been sent, the
-> association is aborted as required by RFC 9260, Section 12.4.
-
-[Severity: Low]
-Is RFC 9260, Section 12.4 the right reference for this abort? As far as I
-can tell, that section is "Protection of Non-SCTP-Capable Hosts" in the
-Security Considerations. It doesn't seem to require an abort when a Gap
-Ack Block acknowledges a TSN that hasn't been sent. I haven't been able to
-check the RFC text directly, so this needs confirming.
-
-SACKs that used to be tolerated now tear down the association with
-ECONNABORTED. Could the commit message cite the normative text that
-requires this? If that text is only a SHOULD or MAY, could the message
-say so?
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index b3fc6fbfac7c8..2b7b364542a6c 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> Apply the supplied fix.patch and rebuild the kernel:
->
->     git -C linux apply --check sctp.patch
->     git -C linux apply sctp.patch
-
-[Severity: Low]
-This isn't a bug, but the script downloads fix.patch and then applies
-sctp.patch, so it won't work as written.
-
-The commit body is also formatted as an email. It opens with "Hello," and
-has "Thanks, Shawn Shao" after the Signed-off-by line, and both would end
-up in git history. Could the greeting, the closing and the long
-reproduction script move below the --- line, or be trimmed?
-
-The tested version string "v7.3-23903-g7cd8495c0f162 (Linux 7.4.0-rc4)"
-also looks inconsistent.
+> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+>  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
+>  };
+>  
+> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
+> +	.family = RTL8365MB_FAMILY_D,
+> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
 
 [ ... ]
 
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-
-[Severity: Low]
-Should this have a Fixes: tag? The unchecked subtraction being guarded
-against dates back to the initial git import:
-
-net/sctp/outqueue.c:sctp_sack_update_unack_data() {
-    ...
-	for (i = 0; i < ntohs(sack->num_gap_ack_blocks); i++) {
-		unack_data -= ((ntohs(frags[i].gab.end) -
-				ntohs(frags[i].gab.start) + 1));
-	}
-    ...
-}
-
-sctp_outq_sack() has long assumed that the last block holds the highest
-end, which the new ordering check now enforces:
-
-	highest_tsn += ntohs(frags[gap_ack_blocks - 1].gab.end);
-
-Something like this would help stable backporters pick up the fix:
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> index 6a4205de0aa69..79d297af661d4 100644
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-
-[ ... ]
-
-> @@ -3497,6 +3501,24 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
->  		return SCTP_DISPOSITION_DISCARD;
->  	}
->
-> +	/* Gap Ack Blocks must describe sent TSNs in ascending order. */
-> +	frags = (union sctp_sack_variable *)(sackh + 1);
-> +	num_blocks = ntohs(sackh->num_gap_ack_blocks);
-> +	max_offset = asoc->next_tsn - ctsn - 1;
-> +	for (i = 0; i < num_blocks; i++) {
-> +		start = ntohs(frags[i].gab.start);
-> +		end = ntohs(frags[i].gab.end);
-> +		if (!start || start > end || (i && start <= last_end))
-> +			return sctp_sf_pdiscard(net, ep, asoc, type, arg,
-> +						commands);
+> @@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
+>  		},
+>  		.num_tx_queues = 8,
+>  	},
+> +	{
+> +		.name = "RTL8367S-VB",
+> +		.chip_id = 0x6642,
+> +		.chip_ver = 0x0010,
+> +		.family_info = &rtl8365mb_family_d,
+> +		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
+> +		.extints = {
+> +			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
+> +			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
+> +				PHY_INTF(RMII) | PHY_INTF(RGMII) },
+> +		},
+> +		.num_tx_queues = 8,
+> +	},
+>  };
 
 [Severity: Medium]
-Should a single bad block discard the whole packet here?
-sctp_sf_pdiscard() queues SCTP_CMD_DISCARD_PACKET, and
-sctp_cmd_interpreter() handles that command by marking the entire packet:
+This entry puts the SerDes on EXT0, and rtl8365mb_family_d has no
+jam_table. On family D, does anything ever program the EXT0 mode field
+(bits[3:0]) of DIGITAL_INTERFACE_SELECT (0x1305)?
 
-net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
-    ...
-		case SCTP_CMD_DISCARD_PACKET:
-			/* We need to discard the whole packet.
-			 * Uncork the queue since there might be
-			 * responses pending
-			 */
-			chunk->pdiscard = 1;
-    ...
-}
+In rtl8365mb_pcs_config(), the only write to that register is skipped on
+family D:
 
-After that, sctp_inq_peek() and sctp_inq_pop() stop returning the
-remaining chunks of the packet:
-
-net/sctp/inqueue.c:sctp_inq_peek() {
+drivers/net/dsa/realtek/rtl8365mb_main.c:rtl8365mb_pcs_config() {
     ...
-	if (chunk->singleton ||
-	    chunk->end_of_packet ||
-	    chunk->pdiscard)
-		    return NULL;
+	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
+	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
+	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
+	 * its power-on or strap default; whether the vendor sequence sets it
+	 * for the SerDes was not verified, but the link came up on all tested
+	 * boards.
+	 */
+	if (!is_d) {
+		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+		ret = regmap_update_bits(priv->map,
+					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
     ...
 }
 
-So SCTP_CMD_PROCESS_SACK is never queued, and the SACK's otherwise valid
-Cumulative TSN Ack and a_rwnd are ignored. ctsn_ack_point doesn't
-advance, the peer rwnd isn't updated, and the transmitted queue isn't
-freed. Any DATA or control chunks bundled after the SACK in the same
-packet are dropped too.
+On family C, the jam table in rtl8365mb_setup() also writes
+{ 0x1305, 0xC000 }. Here fi->jam_table is NULL, so that write is skipped
+as well. On family D, rtl8365mb_ext_config_rgmii() only writes the EXT1
+nibble (bits[7:4]) for port 7.
 
-Suppose a peer always sends blocks in this form. Would its SACKs then
-always be ignored? The cumulative ack would never move, and the
-association would eventually fail on the T3-rtx retransmission limits.
+That leaves the EXT0 field and bits[15:14] at whatever value they have
+after rtl8365mb_reset_chip(), which is the power-on or strap value.
 
-Before this patch, sctp_check_transmitted() and sctp_acked() matched each
-block on its own, so these SACKs were still processed.
+What happens on a board where that default leaves EXT0 in a non-SerDes
+or disabled mode? rtl8365mb_d_ext_config_forcemode() would still force
+MAC6 up from mac_link_up(), and pcs_get_state() only reads the SerDes
+link bit. Could the CPU port then report link up but pass no traffic,
+with no error logged?
 
-The out-of-order cumulative ack check just above returns
-SCTP_DISPOSITION_DISCARD, which drops only this chunk. Would that, or
-skipping the bad block, fit better here?
-
-The commit message says the patch "discards zero, inverted, overlapping,
-or out-of-order ranges". In practice the whole packet is dropped. RFC
-9260 Section 3.3.4 also seems to say only that Gap Ack Blocks SHOULD be
-isolated. Is strict ascending, non-overlapping order actually required?
-
-> +		if (end > max_offset)
-> +			return sctp_sf_abort_violation(net, ep, asoc, chunk,
-> +						       commands, err_str,
-> +						       sizeof(err_str));
-> +
-> +		last_end = end;
-> +	}
-> +
->  	/* Return this SACK for further processing.  */
->  	sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK, SCTP_CHUNK(chunk));
->
+If the hardware ignores the EXT0 nibble once SDS_MISC selects
+RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0, there is no problem. Can that be
+checked against the vendor RTL8367D sequence? If not, should the EXT0
+field be programmed explicitly for the SerDes on family D?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1%40163.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/59c7992d-1c83-4bf1-a2f4-c853d4777190%40yahoo.com
