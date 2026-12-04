@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796369716;
-	b=UekXbRgis0LogErrQpBY4ZWhNYBy4xWuxpR9295u14mpbrtD9TXggpoFvxZIk+i/Xq6E
-	 jmNG5yhcOxDZv0DyS53aXL+HIgRpXh/rS2gR9u4c5nKF6aKV6Qh3wP1yrqUScNxcFfrAn
-	 45mfXfkX7rft4wEDysB+vrlkymWEFO9ch+LyWuzhK/7OP8LWJZRxD3zwIV1+zyGUcTi+v
-	 bUmmDalgQqcORFhA7jDlMGvzKiJsHUswyTJ9p180qfXWEbk589FmVe4dL4WZJHQ3idwKB
-	 tlqXR0HyBBHFGIzoFYI2PTx3sw6NFVjF37uv7FRgAI+OPG/7kfWqy8EBXz2/8aPBE7A==
+	b=zvSG86TiJBGeT/sziAyU7uMt7aS834RFWGbNcgj8yu0CyIGKMsfj+odbWb/UXWVj7b4a
+	 7OmHwEiFl+YFiY0WQoZe2/H9892aqgCQU8Pt+MfPhGIVlYHBnH6u+QF7CFLEA8Sef5HAM
+	 reHIg8oXAprhHj3k10blZVhvM6Lv6ipjZyBXPSwcPYPH7oHEnDRFvc0/rKkc5ZSQzGhH9
+	 33MhRxsNq/djtNbK7RHr6+NzN01pl/Ck5ZJIf2B9ENDYzaof5OADsQt66nKzZ9PudW+o9
+	 3/bZtndCagqO2Xpiq8zS77E78m8NOSae1+gHTS+1OhtVvSucTdk4mEdhKNsXrOh93lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796369716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VrXlHHGVnf9++1N7KMq+tjKa9qi9TZ74Y/e15tLVolQ=;
-	b=etUnTIYcGmxCSN9KofDsqTOhUAsib8AoZmx4Sl1yJHXZCD0S5/TSz1934cfg0cpLvfCr
-	 6cxpjgcTj+tPq+ALEjcRmiwx5A9SToc674rA8MVpSHW8M4JmuH6tb3lg+Odxuy0I5Tm1D
-	 uu1PieRcU0mDjLc4fvwLRMH/deKdJPNR9VjUVY5Bmayoyax7yTi0Cok+gFwv0x+ZMnmj5
-	 nUZfbyrplc8oLocoR6Q/nZ99U+wUs6CRdrbxq6jb0+Pk5IuDyNV7Koqhef2coPOeRCjTw
-	 moNSXk/TSqImD+qRwvog4PdK92xYDa8u5vQR7mWwsz5lgjICwsCh4Tnsk/FSy66HzwQ==
+	bh=KIY8+5FJ/PdZv+4GxU59PRAlseY0f0gzmCpXe96kzl0=;
+	b=sGl9vu6n/lYJQEBNHdfxEnkQTUCHlPFC83UQVYtj/WAZMJids0ET0Teii+nt+rV9Ig65
+	 o05u7SXxBzdmLSrS+INEZ63iRNwVSBESZ+3gy6FO1hP30Q4s6g9FuymgYM/ZtTZi8CPS1
+	 6fk3TkUXPO0ONMP79YM1CXCF63gO2g7SJCpnHxnVdU+cEQTLCGCRF27cTKWlLqlRXyJB9
+	 jO+BWuqgcN/74BkbHMCdymqC9Uv0JBZMyFsChrnVTZL/IAasYI8u4Loj7Oyj0NZfTL0CN
+	 P5OECoAkxGRcVvdc4Wlu20UaGDA82Vg88IgbZ3cVExWNzpMn/VoklnLMBVh4wOwQpVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=EH4vpJMA;
-	arc=none smtp.remote-ip=209.85.210.228
-Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=SxWQGywx;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5451606A333
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5451606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CC3606A32D
+	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:35:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CC3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=EH4vpJMA
-Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8d1aec63541so317471b3a.3
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=SxWQGywx
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b413997581so462403a91.2
         for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 23:35:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=andrii.net; s=gmail-2025; t=1796369715; x=1796974515; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VrXlHHGVnf9++1N7KMq+tjKa9qi9TZ74Y/e15tLVolQ=;
-        b=EH4vpJMAJewBUOrv7jvLpddq9jR+mgQodd+pvgsUD9C3EB3JeA08P5QEQZ+kwwmCoA
-         s2hIvsNIkZrrm0+W6bxlLa7ln8pc1AfAqVP3NKZ+iLOan25kwG6bGOdI4tOroPmjTMXm
-         FM5AqQjlXUT0Io9gfKmHhmZdWFxnfLCds+DDEkeoEcdwxLTK7YmQBnnEfPllCyP3+Z3p
-         LKNWiNi/EZkFJ9IyFQAMRKXxiQcwm2lNClq6ExIfVxHz071YPQ65QVKhZQZckIQXUQY5
-         FS04CUOxyw14uOcYIGz7pqqhnTjtuBM8cnQ0a2icQ1tcjAqdWEM75u2eDJWVYzCpVDmZ
-         8i+A==
+        bh=KIY8+5FJ/PdZv+4GxU59PRAlseY0f0gzmCpXe96kzl0=;
+        b=SxWQGywxJS6mk248XIcN5tD/QAQP/ATfHshptpk8DXmApKhWtdl1qZNFdXAzcavbPT
+         gX9cIZbj9bZRmJATABw4jZLWBzuXFXPcrHnSg+lZJvG+CqAU+i+pwlnbKQiCjeDN1hc2
+         WpiizLBBbbIQIZO6YavRdnazzEMSSsDglW/Tt3xAclPU6mjyvkgWWsCcVB9NjwGuvJyH
+         ilhtS4uDDirdwe1ZuvCGRxtRAO7fTMvzk/exoWGLin1JZk7Q7do+z3bbSsAiRZqYbYvK
+         cz3X7N9QOpfIms8Zh02aAk+O/3ybSHn6/eODCYJ9Epb+jbC9YREtXL9UHV6PrgLknPPs
+         6orQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796369715; x=1796974515;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VrXlHHGVnf9++1N7KMq+tjKa9qi9TZ74Y/e15tLVolQ=;
-        b=bBG72qGi4a2I9zU+xbfXovN87vbnqqXvMDckSpoy7cCoig1DIQnxd1ZEUU4CuwbN66
-         JzZgsxwgIX8VBRYHXNH0fDT+HhQM94QkOUceHDyIS1g2hVl+aHSVu+GW5ft+RZ/9VoLJ
-         zAJ5l8WJwQrZ0XUxG8DzBtWVbYk2/H0D/uO3xo6JdotHEsbyVkxWZhpDR5tiIzq8N80e
-         GR42FSOQxsMFdvaJzeyavr9vTdKdsBG1Z8uhd8KkYyHnwIlktBmBv6QDH4Mb3zTB1CgQ
-         EKkoxAdezMrjSa99W5gL6jdfJZrndULQNPMhq4yRPMHD1HcrmN6rjQIbHfMD5JctD0c9
-         ShBg==
-X-Forwarded-Encrypted: i=1; AL+hErHjDzop+vesZ+QDSQ+bYAff58FoKg88xFcfUa0vi6k1tyD1J05MyPVFyebSM7XpXJlJl5O7jp4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BP9eglGkemyvCiTbWCgSGDBIkaNRc08vqv+KQN9TyQWMprr1m
-	IYoUuReSO80JZAzXtiVlUJRJzxu2Co12xKQ0SKv/ggxY2txD/e9+V+yR2eugVuI5NKRFqIBt+XZ
-	IwhdLAXndrdr5BIibKi5yVq2zPb88fXvESIY8wjr6OnlpvjvSqHZO
-X-Gm-Gg: AZFdTZcGjuM0AIqrN54aGgvRPGF+9hJnK4sFCTLsMCoQKN9KWj6+O1WVDlDTAVBwlHi
-	Vz+DBHrQrdXEUTerm/WLmFGHZKA0lc1XDcwbDr9VqMh1TI75mJOf+IHM2HNsWynOYeWh91i8plg
-	pQs02Nw5Jl7s0YKVrf3/NHMhwyITX2qMRfPDdDPZFsRJ6ikbVYFNh4oa3NkO/XNg1cufilbB0FJ
-	1B4ysBcmy5VRWsZb+3PFASkwEYiX4Bcbbp5jzT4pJygAUZCyhq+dGvCPVBydzifEGyBrMqj4e6Z
-	vsIX/A41fXMPJnv8518+yvIYSfyxgo320pSGkMRScNIPEOyjAhda3eOcL6Nc7J4ySigQlNs1npc
-	VZHPEronE+ejLGTTqzQ+ZNzzOjZbU+U7V5ojSJ22vZFn5CQ==
-X-Received: by 2002:a17:90b:4a8b:b0:3a8:7096:9b48 with SMTP id 98e67ed59e1d1-3b5e054f18cmr1052427a91.1.1796369715101;
+        bh=KIY8+5FJ/PdZv+4GxU59PRAlseY0f0gzmCpXe96kzl0=;
+        b=TlBeBu+YbhrjaZ2SaGFhrVHKF/ZqLMqoRAueqPb/9HHCfllbFIn9YgOPvkYf8Y/PXR
+         aZ+ZZToBsazzUPi53sqEnRsrZcdYSDmghBeC18QFKdI98iDlaq1qmoxPW/ggn/vIA1wi
+         H85ogiPRXMeoL1xRoUGIJ8NNsaOprUds3ZYAcpIPpVhRHjtUpLOoSxaeZur+zAEzq0Hv
+         kg1kYSIdi8Ru354yxQ6MW29dqjvoIElxcqNT+cCSZ093+hvtDRn1N1PTkCVtHrWJgyNR
+         eAJoBqVOLzBG16wwRwV+ifSxn6Vtv3Utwt3kG5fuVaGhv6a1vDssR2U/ZB0Z+dMPIibT
+         pgWg==
+X-Forwarded-Encrypted: i=1; AL+hErHLF9abaHBUFmNNulYnEF2SVaKPEMd2vzKCXEBi3RhlsKJMCLjPM9C0Ut3TCkeAtbzdXF5zi58=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cXze9JSgZ/uTliuNLmlLRdUd4DP3TGJWPEBKo5WZYf9YH25gh
+	bELWU/TP4xCP1Cs03diQAp/eSZR7EGtosB+GmbSx/Hmx7zQ61+oG4ozhPPu/m/6lSOZSl9oVgdf
+	1ZVFsFxRFodTEXrn26oZUIQouVAp512pwhCkPOoM2/CBWldVQBgYy
+X-Gm-Gg: AZFdTZdUMFomz3phh4LirpQ2Y+3f8eLiW6E05v4Imt7qpclvxjc88t2r/RDtu53MXlw
+	gXzRMwaZOqKgFdUZh3HgrbmfWqDTwBAmDefKao1Q/AcMHQ+kdQIKaPsa3Tihb6RsIOpMvH14qYf
+	MKdYaC61XpxZL7nV2gxcIOFtGs0+hgV8gxyHod88xEtZ8RYCqq32GsvitYhGxTGkZ8limJ32pwW
+	vUxKBZtfeMW24+k5TNoG6JtDQj7CqOvHZWf0fs9O2mzsE5ZdhFhCDlt5fXfHCJcXqz0ycDudLII
+	CSl19r7WLwtaK1Q5LZ45ctKPNQ3RwL8qkXzZWSIrge+9EHJCDQ4RUEDqa4H+npni3d2jMjzvrvr
+	lT4N7hXJPO+7dYxBvfPQSvs7ArPg2bVoND265atO9Vi4wIw==
+X-Received: by 2002:a17:90b:3909:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b5e063ee26mr922476a91.24.1796369715421;
         Thu, 03 Dec 2026 23:35:15 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm3381928a91.5.2026.12.03.23.35.14
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm3381928a91.5.2026.12.03.23.35.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Thu, 03 Dec 2026 23:35:15 -0800 (PST)
 X-Relaying-Domain: andrii.net
@@ -81,9 +81,9 @@ From: Andrii Tereshchenko <opensource@andrii.net>
 To: David Ahern <dsahern@kernel.org>
 Cc: Stephen Hemminger <stephen@networkplumber.org>,
 	netdev@vger.kernel.org
-Subject: [PATCH iproute2-next v2 3/9] ip: refuse overflowing rtt and rttvar
-Date: Thu,  3 Dec 2026 23:35:09 -0800
-Message-ID: <5756b476-a4df-4fe7-b8f7-98223099ec2f@mid.andrii.net>
+Subject: [PATCH iproute2-next v2 4/9] ip: fix the encaplimit check
+Date: Thu,  3 Dec 2026 23:35:10 -0800
+Message-ID: <8eda82be-8115-492f-840a-007cf523c0d9@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
 References: <3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net>
@@ -98,51 +98,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-ip scales rtt by 8 and rttvar by 4 without checking the product, so
-"rtt 536870912ms" sends 0.
+get_u8() returns -1 on failure, so the "< -1" test never fires and
+"encaplimit 300" stores an uninitialised byte.
 
-Refuse values that do not fit after scaling.
+Test for any error.
 
-Fixes: 54e0b2e71d72 ("rto support for ip command")
+Fixes: 288384f22ffa ("TUNNEL: IPv6-over-IPv6 tunnel support.")
+Fixes: 9d0efc10487b ("ip: add support of 'ip link type ip6tnl'")
 Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
-rtt 536870912ms: was rtt 0, now "rtt" value is invalid.
+encaplimit 300: was an uninitialised byte, now invalid ELIM.
 
- ip/iproute.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ ip/ip6tunnel.c   | 2 +-
+ ip/link_ip6tnl.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ip/iproute.c b/ip/iproute.c
-index ce7c9ef2..ce92c7df 100644
---- a/ip/iproute.c
-+++ b/ip/iproute.c
-@@ -19,6 +19,7 @@
- #include <linux/in_route.h>
- #include <linux/icmpv6.h>
- #include <errno.h>
-+#include <limits.h>
+diff --git a/ip/ip6tunnel.c b/ip/ip6tunnel.c
+index 347bd46a..68517b40 100644
+--- a/ip/ip6tunnel.c
++++ b/ip/ip6tunnel.c
+@@ -181,7 +181,7 @@ static int parse_args(int argc, char **argv, int cmd, struct ip6_tnl_parm2 *p)
+ 			} else {
+ 				__u8 uval;
  
- #include "rt_names.h"
- #include "utils.h"
-@@ -1332,7 +1333,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTT);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&rtt, *argv, &raw))
-+			if (get_time_rtt(&rtt, *argv, &raw) ||
-+			    (!raw && rtt > UINT_MAX / 8))
- 				invarg("\"rtt\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTT,
- 				(raw) ? rtt : rtt * 8);
-@@ -1432,7 +1434,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTTVAR);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&win, *argv, &raw))
-+			if (get_time_rtt(&win, *argv, &raw) ||
-+			    (!raw && win > UINT_MAX / 4))
- 				invarg("\"rttvar\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTTVAR,
- 				(raw) ? win : win * 4);
+-				if (get_u8(&uval, *argv, 0) < -1)
++				if (get_u8(&uval, *argv, 0))
+ 					invarg("invalid ELIM", *argv);
+ 				p->encap_limit = uval;
+ 				p->flags &= ~IP6_TNL_F_IGN_ENCAP_LIMIT;
+diff --git a/ip/link_ip6tnl.c b/ip/link_ip6tnl.c
+index c2a05cee..1809c8c1 100644
+--- a/ip/link_ip6tnl.c
++++ b/ip/link_ip6tnl.c
+@@ -195,7 +195,7 @@ static int ip6tunnel_parse_opt(struct link_util *lu, int argc, char **argv,
+ 			} else {
+ 				__u8 uval;
+ 
+-				if (get_u8(&uval, *argv, 0) < -1)
++				if (get_u8(&uval, *argv, 0))
+ 					invarg("invalid ELIM", *argv);
+ 				encap_limit = uval;
+ 				flags &= ~IP6_TNL_F_IGN_ENCAP_LIMIT;
 base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
 -- 
 2.53.0
