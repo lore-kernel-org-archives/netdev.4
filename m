@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354845;
-	b=1c/iQf04WZ2DvqEZx/p+MK8QJ+3M3PC7WmNCbyIZQv6PBAQfVUhy7gvfZVIrHRfZH+LZ
-	 BJWqmDDVKIY9qNVbCDmukGAbeXz1sAw2lfTUTc76mOqDsQPqSA/a283rLBMrLtC3L1gMr
-	 x4uK/zSzPwP5q591xRWYiN2CLt4q1/3ePMOhdPT6Bi4Ij/pjzh4Yykm54G4UXHn3yCCrF
-	 qTw4gZfM5x2d2gCuduzR8YykNpPWbq3A3RcQiyUB03L7It63TZhpY/7Rl3zpf3PFh708r
-	 udD3xJgTkGyekDwx3wjr8b/edzzi95eMqDaZvfVHhxfm1bb4cWGVoyQlsRYmzs1bzzg==
+	t=1796356015;
+	b=s2A/sLhsIrHNMVvYscdkrTdZzxU94SgCjP/l/MvEdyw2syMIr0sxF1uvyCWYJqjuknyL
+	 llnq07A7Xc7gJEl3tV4o0wXtdKY9yu77bLXZR2rwlJJzkv4+rvC2QCM0gldsPkRxurp/K
+	 ha3NkI32ok4Gbu2sjnoWvxT15pqDdaYbVjT/zmlxWeqMf5VlJT3cGnK0W+YvRDqKuFq/2
+	 i9QMgcD+kM8URiEoIsWS8Sz2v1fc38mpLkyIZ6//OPgq2RpvguRp0T4qaohbwroaCriAK
+	 o9mYJmjY1PyyLl0MrTs8SBpyRBBafsP8Y3BJMgMMeDetxXS4C/XNUG/Yt5usZP0JkzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354845;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7jAK6EQcLGdhR3ZECqWFzCgUqudbcVUK3syOPYVIgP0=;
-	b=viJLG42p4o1jzz1BUbKHpI9/WnhHDbH2MpZfcuIZ576L4ZdrCHCbSmNkzTP+EEocK0dm
-	 Gefjj+Tk6qnYx1vpSifcAC6pQMt7ke0vIygYYRMOh6wH7IDnsSlNus6J7SK1QNxs8RH6D
-	 Ui4P3yageKJLdBtRe9wjZN+rfd15dA39pwJJYwx8DrE4CLYXNoAfnBsGEDbYAQJsI+gE4
-	 VYXqIrGy8XvWmJLl3NXQeoVf2V78TRpKhlYmEBUaBOFKV/BQ5Xx8sezNbvZOguhj70mKh
-	 DK7eBxcpfwpA9ZnqNwajkPfMu3LakjmUgts3XoNrDgghsyld+LoWx862epcWDILA+6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356015;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sVgOLF5Z1x4zeH1cRDfpZVm/mLMT5QhDeD38YKGLq7Y=;
+	b=5rNwrKiSKcXTy5WcXwAqv3jazKUUkuuKccru1XMD/IOF2yL6fg24G4brZuhNtgDNUhhz
+	 rCxDNwxR/caZUv26NjmFOSndb9u7teH6wkzrh4lJC9sMdKtcMWJ87yeav81c4/vUq0yt8
+	 96ZiTcX0z4cm68auKOVYeKlQP3w/l6DSo2wuQRztr65m5xbJAOiENC2YyjiF/xiBD7LQ1
+	 0x3EFP+6EfJ5MoMAIQLkPqSGwk/+MSqvUkG6+pvh4nf9e+cH0rnIn3xJtkYqnBeXrXoAo
+	 VkOtxcMFKwx+AU8KxDE8Jm8x3YTgOSFCRDZLd2+3Aa3IInzXI3igO+icnNaXG+m4GzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQfihxA1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1F5606A32D
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 03:27:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso565620d50.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 19:27:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354845; x=1796959645;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7jAK6EQcLGdhR3ZECqWFzCgUqudbcVUK3syOPYVIgP0=;
-        b=u7TrAS2MZm/pZEZ+vvDm6kwvt0amnIDs+V3w85oL7VR/5SKibIaDPFAh6hP030WgMH
-         XwLvw5pl3O3C+DvojFyiXdrNrAa0NHoIFSafF4WdPrEEPWeDwqhedsCFvm4FNm8q973C
-         eh7kCeQ9j3WZHQxQVzHPABxRPF49VuVDACOyhaCVso0JDxviODQgdrSPTwDQnge/wVDX
-         HZSUGugbLgDshZI/FuQjHMYkwD47Zpy7UVnJzm/RrZo2uQKuovi4GvwhBYxx+fO6YJSg
-         4Zsd+RSnedCSpbwGWwJXgaiVwMbfnf6RTrhHlX/xAqZ9zZIGr/A6iDk7LF5VlQ1bGNXu
-         hdMA==
-X-Gm-Message-State: APuU4Z/40SUidkRYFEcP/mJIO7xJOr8RI6/9t+RWcxNy529Rp5FAMhjr
-	EE+CsERGcZ9s59OsKjn0Ul7T2uf/vV6kLht0sX7LrKnFrmXCMXhNeAADNsW9QoYD9X0=
-X-Gm-Gg: AZFdTZf0r4CCXVmEaQ7/IWFPlABiyEDMhdbLdmrcOb3nyNuZi5fZJKqycHStbL7UTnG
-	7noFn6nOiplJz3S2yhlJBVG+BkaKanidoBC+zyJWKClkHAEUg4+1FUIl1dRB4XvafstF37zPxeh
-	poyw9lMKyb/yVSvKfNCzZEmxRyQwv0CQrT2iqQw4kVFQ7ArGNVibk8TdJPv/CmuO/zQ27FI8Smx
-	yatwlSxKAEBnhkA7mwjjXJQ7GglFyEoJzTjeMGsiI4ZzZ4bwOnyXTuE8NxuZcmq+x8bmhcPT/EI
-	cRnb/ogouzrU+m4DckiIPkbSbyG5H42EF/ySnz5R28sjuk4gNdna8QZZ7xecPnqnJs6N3N2vDso
-	N35vReqA/mUNMTczfqY57XyYgGi13bv/BwZbxexjBPfmSkPVGVK1xtg38HY/Vv61BmCLNEar6rG
-	GbYzM8qn4+v+dW1IVma8TepLdCZhyAGolLUaDxvPGwc8P459Z/pD3bR+vH5teV/sYiucl1rtrrK
-	mAuf6/7iVoBRGniR/mwax46lu5SsB8BezO0na12BHpvZ7DPm5AjBjo+MMhwaJnNNQUE68oZJJ1k
-	TBixsn3Db3HBXNyp7IQJTGqj5GiK33FX+L4qrYveP7of0o25HeivTfg+W/5DxCMAHaGW6BnQJT1
-	ZKbIkueBcwpYcCyjxsUtqa/hak5Mxx6XQ+C16rA78hEgbWPJDj9iQ
-X-Received: by 2002:a05:690e:140b:b0:67d:c165:7f0c with SMTP id 956f58d0204a3-67f6f54751bmr398685d50.54.1796354844547;
-        Thu, 03 Dec 2026 19:27:24 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm502370d50.13.2026.12.03.19.27.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 19:27:23 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH net-next v2 3/3] net: stmmac: Add Siflower SF19A2890 glue
-Date: Thu,  3 Dec 2026 22:27:22 -0500
-Message-ID: <20261204032722.559-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
-References: <20261201-sf19a2890-gmac-v2-3-8d2c513db496@telaak.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FA3606A330;
+	Fri,  4 Dec 2026 03:46:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQfihxA1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5E11F00936;
+	Fri,  4 Dec 2026 03:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796356014;
+	bh=sVgOLF5Z1x4zeH1cRDfpZVm/mLMT5QhDeD38YKGLq7Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fQfihxA1G+t6eXrTaHW6G0t7iL9o4N/MajM95vUIMWkC4TgMaJqTQPB8DpOQbCo1A
+	 RRokdrB+PSSTAQ9OxPZz+yZGP65AI9ezU8SM5v5IK3KcDbVdJAjbwf4DCWkljq57hI
+	 Xx17r7RmFBnc1JuRJihNsrFpkiY4WadMi5glXeqh0XpTQYOG2gtxwQn1X4NoiXaNPe
+	 THOWe7jbMr3fMfj8mQI6RoEdi3BJPtDEfnKnmE+r1AdgvXICymWM5RxEaQw+0GAFav
+	 tB66QyAyy672K6emvRH7/cXPZx2jFoOsTZ8UWTbwWeDYvPMgvBOGQJ0s3MaO+2VcIG
+	 KWFYIF03zlTAQ==
+Subject: Re: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm
+ YT8824 PHY package
+From: netdev-bot+sashiko@kernel.org
+To: kyle.switch@motor-comm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+Date: Fri, 04 Dec 2026 03:46:53 +0000
+Message-ID: <179635601335.3146.13283218503536356094@kernel.org>
+In-Reply-To: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,34 +67,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The netdev-ai review of this patch [1] raised two points beyond what I
-answered on the sashiko.dev review (NVMEM=n, and the delay flags where
-the lines are left alone), which v3 will fix as said there. I tested
-both on a GL-SFT1200, changing its device tree for each case.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> These flags are set whenever the calibration parses, and
-> plat_dat->phy_interface is never checked. Does this make probe fail for
-> any phy-mode other than rgmii-id?
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Yes. v3 will leave the delay lines alone for modes other than RGMII,
-and bypass the RX line unless phy-mode asks for an RX delay. With that,
-rgmii-txid passes traffic with the calibration given. rgmii and
-rgmii-rxid cannot work, since the TX line has no bypass, and the binding
-will limit phy-mode to gmii, mii, rgmii-id, rgmii-txid and rmii.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> The binding describes byp_ref as the "RGMII transmit reference clock".
-> Here the clock is enabled, but the handle is dropped and never stored
-> in plat_dat->clk_tx_i. No set_clk_tx_rate or fix_mac_speed hook is
-> installed either.
+- [Medium] In motorcomm,yt8824.yaml, the description of the external
+  (10g-qxgmii) mode says the address can vary, but the schema fixes it.
 
-The SoC divides it itself. With the link to the switch forced to 100
-and 10 Mb/s, both run at line rate (93 and 9.3 Mb/s) with byp_ref at
-125 MHz. Setting byp_ref to 25 MHz stops the 100 Mb/s link, so v3 will
-keep leaving its rate alone, and the commit message will say why.
+--
 
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/message/20261201-sf19a2890-gmac-v2-3-8d2c513db496%40telaak.dev
+dt-bindings: net: Document Motorcomm YT8824 PHY package
 
-Thanks,
-Joseph
+This patch adds a binding for the Motorcomm YT8824 quad PHY package. It
+builds on ethernet-phy-package.yaml and adds a new
+motorcomm,package-mode property to choose internal or 10g-qxgmii mode.
+It also adds a maintainer and an F: entry to the MOTORCOMM PHY DRIVER
+section in MAINTAINERS.
+
+> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+> new file mode 100644
+> index 0000000000000..1065e5382670f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+
+[ ... ]
+
+> +  motorcomm,package-mode:
+> +    description: |
+> +      PHY package can be configured in 2 modes:
+> +      - internal: YT8824 is embedded in the switch, using
+> +        an internal interface to the MAC. The member PHYs are
+> +        fixed at MDIO addresses 4..7 and the shared top
+> +        extended register block is at address 9.
+> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
+> +        connected via 10G QXGMII. The member PHYs start at
+> +        the base MDIO address and the shared top extended
+> +        register block is at base + 4.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [ internal, 10g-qxgmii ]
+> +
+> +  reg:
+> +    description:
+> +      The absolute MDIO address of the YT8824 shared top extended
+> +      register block.
+> +      For internal mode, this is fixed at 9;
+> +      For external mode, it is the base MDIO address of the four
+> +      member PHYs plus 4, where base is typically 0x0.
+> +      Note that this is NOT the reg of the first member PHY.
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        motorcomm,package-mode:
+> +          const: 10g-qxgmii
+> +    then:
+> +      properties:
+> +        reg:
+> +          const: 4
+
+[Severity: Medium]
+Do the text and the schema agree for the 10g-qxgmii case?
+
+The motorcomm,package-mode description says the member PHYs "start at the
+base MDIO address" and the top block is "at base + 4". The reg description
+says base is "typically 0x0". Both suggest the base can be something other
+than 0.
+
+This branch sets reg to const 4, so 0 is the only base that passes the
+schema. The parent ethernet-phy-package.yaml allows any reg from 0 to 31:
+
+  reg:
+    minimum: 0
+    maximum: 31
+
+So the limit to 4 comes only from this binding.
+
+Suppose an external YT8824 is strapped to a non-zero base, for example
+PHYs at 8..11 with the top block at 12. Would its DT fail
+dt_binding_check? It also seems that two external YT8824 packages could
+never share one MDIO bus in a schema-valid DT.
+
+The driver patch later in this series ("net: phy: Add driver for
+Motorcomm Quad 2.5GbE phy") makes the same assumption.
+yt8824_utp_shared_group() in drivers/net/phy/motorcomm.c hard-codes a base
+of 0 for non-internal mode:
+
+	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
+		base = 4;
+	else
+		base = 0;
+
+	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
+		return -EINVAL;
+
+The schema and the driver match each other, but neither matches the
+binding text. The binding is unchanged at the end of the series.
+
+This is new DT ABI, so which one is intended? If the hardware supports a
+variable base, could reg be a range, with driver support for that base?
+If the external base is hard-wired to 0, could the text say so and drop
+the "base" and "typically 0x0" wording?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201094405.3036391-1-kyle.switch%40motor-comm.com
