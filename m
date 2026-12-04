@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370660;
-	b=P+dJBvNYF4TUpjiWiCfJX/9VYJdfVCYr5yYkjjWEB+VP44onVVL8qb9uPw8ndgqmu4f7
-	 zwQNxM1KHqFk1ItQ0kviN3ELY5IllgKXg/R+Y8pZBVqEMzWuA2x8JcVq8o2V52hJy/jRF
-	 gMqkVKGcezE9xnqAl1Q8lc5SjPta86p8XqLXHV6AnDhOiYMwIXYScPA3AGSvt5wSRvF7X
-	 2ra9QOk4Le11ma4rtoKNKxH2BX8Jx/YbKtIdXKqrKVBjtC/8xMxAr8NxiA1VScjYiU1AV
-	 ASsUZfonr17IAdzzL+xdQGV6ChLlI8ht9GA/2Fi+DJ1h9gIUe10FlchcPl0FFszN7AQ==
+	t=1796370664;
+	b=HGTTe8Sy7x28Sw/9y8WJokgsJ038kB9AMFLMn4Py2zbhoWJsSgKCMuYEbTVm1CPKHlX0
+	 sSCY3thHgI8cUqwm+s6cdktYrp6AvgOQ+pbGc5yhgHE1Gl8DorbuEch/aDXwpMbUS64B4
+	 +62XrBdZ3iNrPchBAwfHfp/3pYa+78qBUIK4j2eULOjpD7na6l+KA/NvTe4XCXt6jNkii
+	 DehypyAUfaYgCU9BAR5VfANYSZ7WSpno3gil0SF03dM9JJ4rOtX/u02Q9h/XJEOyzrjth
+	 fAuZG1tEqSP48Tzra1475XmgMeoGhfCEqUZh++sL8g+aPj++aEInNCIAfV8depgXj4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370664;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vd6HvPEYo2xw0R6JupJJGIEclV+oUQdN+8pC9vZg3M8=;
-	b=tyqwO1sYP9eTBQ1r9cuu6hlv7Tp8qlM2VxWIgXCvqIffUsy3V9K0nE6nFpGBngruBhW2
-	 y+Ngcv6F4wgtMy0NOulDKWqCok0ajKdCE6CuojxFvPDUjJQArZL7du4ULS+OyVJvB9dKp
-	 w8WWu1dfeRl/WD2WGaF5DFCROxgDRB9+Xi62B4rReZlDqP9k6yLRtKRVsINCy/cggwkPH
-	 ldq5OMICHPRK1Cf7/9Idtn7vCPonAfl9+n1IY2VPPWM9OO0dZAJIXW6fflx+EyGQ16lvp
-	 OaxN86Vk+7k2dZCZKxbCB1101IO9fmHGMP9MIiGho2toj6n+8acP9fMBGPb/SqxO6ZA==
+	bh=G9z7vQdtiilFal7euhzbX6rf6GLtn2E7YfFH8h/rCEo=;
+	b=qyB1cG9hyc0Qws+eql6jORRowXUNi79d8wVySI1dAivPfOlMLmRV1WF4Ob5Qk6rIk8o5
+	 Kr2nH0QVpsnvv7wv3gT9ocYkD6/SMfJiSJfrKz7IiI2Hk+/0dnSbh9y0hYCCu/+9YFxK3
+	 il44ZFVDgnq0/EBE4fG+Hcbqzw2i4cP0xa2LUX8gRsmnYifB2e1kI1mcRBzfPVgmQSFev
+	 G2mtIJVQh8sWaqM5X2WbIB4cdj+Y7WGIdS85Au2Y3Rz1wLlG9up3vxeaO4mu/UhIhL+1r
+	 IVjZaiyuRbOM1dJv9wZc0Fu4Sbz07DJnNmqkl/CjltNXjKOFrVTdS3Rk2UCDUibuLMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW3SN0rT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi+vzZQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7B0606A32C
-	for <netdev@vger.kernel.org>; Fri,  4 Dec 2026 07:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4769D606A330;
+	Fri,  4 Dec 2026 07:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QW3SN0rT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BEAE1F000C2;
-	Fri,  4 Dec 2026 07:50:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi+vzZQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03A831F000C2;
+	Fri,  4 Dec 2026 07:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370659;
-	bh=vd6HvPEYo2xw0R6JupJJGIEclV+oUQdN+8pC9vZg3M8=;
+	s=k20260515; t=1796370663;
+	bh=G9z7vQdtiilFal7euhzbX6rf6GLtn2E7YfFH8h/rCEo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QW3SN0rTQIEt0fMZpkit6XzCs6kfpY22kjajy+42NaQIMbzOiTXeuoKYntBQKFBQS
-	 sMGKUtH3lkJ47CvdNz+JHrYwa/RgitRKQmFf5vbjNrq1vbFsFG81mmQQbx3VCKJQFW
-	 lwHgWl2xbfNgXRz7gFE70C27Nvh1FfbsyZoZGZly8C9pM3fkhK4q7mDjQRftqxVGPU
-	 2Y9S6eQ+sox4PQ3aKCgE4Tp7ACVxKOuV0oUZetJx1WKmWKjxJR+idwMXvwCX3yo4D7
-	 6qAJZHLVzlO8hhsuXpVJSUIL78+I+qaepzWLrKiBrJV7JdyBvLtYSm+kW7lpSeEgRS
-	 R1btTIUjn6A6w==
-Subject: Re: [PATCH net] net/sched: cls_u32: fix hnode UAF in u32_change
+	b=fi+vzZQMT9W8TdCaRNtJsWmLWDekrpJVmswkOxwqVXPXHSQ9Lp358OW4Q/YH7rYUA
+	 vF5iNxaTUlp2HMIvYS/tmCupGQJ0CwUM5hOAqULWOy5dK9aO8XOP42QzDssPzdgkh2
+	 bQRO61YRZxjEI0zOuqDTGk+MIeoRsVGFV4+hpB9iSIDT/uEHev2mel5SQAblJfOT+L
+	 Lj6WyjPW57aLHxqymBkPmE/xL7xptKOgPVDz1a0w5AaivpQlIbT1X7y2vGu26LwTMv
+	 wuvpudcuWsOnbQ+EyL1G3m4njPrd69dKX7e2zmXpXbg6H3TKFxdQthd0DxQQ5x8naD
+	 G2RIkDuxy3cKg==
+Subject: Re: [PATCH net-next v2 3/5] net: dsa: mt7530: register the GPIO
+ controller last in setup
 From: netdev-bot+sashiko@kernel.org
-To: alex000young@gmail.com
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 07:50:58 +0000
-Message-ID: <179637065896.3146.17927365221769258223@kernel.org>
-In-Reply-To: <20261201075058.64049-1-alex000young@gmail.com>
-References: <20261201075058.64049-1-alex000young@gmail.com>
-X-sashiko-severity: Critical
+To: wanghr2026@mail.zgclab.edu.cn
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 07:51:02 +0000
+Message-ID: <179637066256.3146.15251240010012967643@kernel.org>
+In-Reply-To: <179628050300.1224.1177004205751897262@mail.zgclab.edu.cn>
+References: <179628050300.1224.1177004205751897262@mail.zgclab.edu.cn>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 1 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,141 +78,128 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Critical] In u32_change() (net/sched/cls_u32.c), the patch adds an
-  unconditional `refcount_dec(&ht->refcnt)` under the shared `erridr`…
-- [Medium] The patch releases the pinned hash node with a plain
-  `refcount_dec()` (u32_change() lines 1220 and 1240).
+- [Medium] mt7530_setup_gpio() allocates the gpio_chip with
+  devm_kzalloc_obj(priv->dev) and registers it with…
+- [Medium] net: dsa: mt7530: GPIO controller registered before
+  mt753x_setup() finishes
 
 --
 
-net/sched: cls_u32: fix hnode UAF in u32_change
+net: dsa: mt7530: register the GPIO controller last in setup
 
-This patch takes a reference on the hash node in u32_change() before
-u32_set_parms() and drops it on both the success and error paths. The goal
-is to keep a concurrent RTM_DELTFILTER from freeing the hnode while RTNL is
-dropped to load an action module.
+This patch moves the GPIO controller registration in mt7530_setup() after
+the FDB flush. With that order the controller is not published when
+mt7530_setup() itself fails. The commit message says this is needed for
+the next patch, where a failed setup disables the regulators.
 
-> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
-> index 91f4e64587852..5066403233350 100644
-> --- a/net/sched/cls_u32.c
-> +++ b/net/sched/cls_u32.c
-> @@ -1188,6 +1188,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+> index 17c62b53ca062..e784123fb79ce 100644
+> --- a/drivers/net/dsa/mt7530.c
+> +++ b/drivers/net/dsa/mt7530.c
+> @@ -2594,6 +2594,11 @@ mt7530_setup(struct dsa_switch *ds)
+>  		}
 >  	}
->  #endif
 >  
-> +	refcount_inc(&ht->refcnt);
->  	err = u32_set_parms(net, tp, n, tb, tca[TCA_RATE],
->  			    flags, n->flags, extack);
->  
-> @@ -1216,6 +1217,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
->  		rcu_assign_pointer(*ins, n);
->  		tp_c->knodes++;
->  		*arg = n;
-> +		refcount_dec(&ht->refcnt);
+> +	/* Flush the FDB table */
+> +	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  #ifdef CONFIG_GPIOLIB
+>  	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
+>  		ret = mt7530_setup_gpio(priv);
 
 [Severity: Medium]
-Can this plain refcount_dec(), or the one under erridr, drop the last
-reference to ht?
+mt7530_setup() is only the priv->info->sw_setup() step of
+mt753x_setup(). After sw_setup() returns 0, mt753x_setup() still runs
+two fallible steps, mt7530_setup_irq() and mt7530_setup_mdio(), so the
+GPIO controller is not actually registered last in setup.
 
-u32_init() adds every tcf_proto's root_ht to the shared tp_c->hlist. In
-u32_change(), a TCA_U32_HASH value that is not TC_U32_ROOT goes through
-this lookup:
+If either of those fails, mt753x_setup() returns an error and
+dsa_switch_setup() jumps to unregister_notifier without calling
+ds->ops->teardown(). Nothing unregisters the gpiochip that
+mt7530_setup_gpio() added with devm_gpiochip_add_data(), so
+mt7530_gpio_get(), mt7530_gpio_set() and the direction callbacks stay
+reachable from /dev/gpiochipN and from in-kernel consumers.
 
-    ht = u32_lookup_ht(tp->data, TC_U32_HTID(htid));
+Once the later patch in this series sends the mt7530_setup_irq() and
+mt7530_setup_mdio() failures to mt7530_disable_pwrs(), the core_pwr and
+io_pwr regulators are switched off while that controller is still
+published. mt7530_setup_irq() getting -EPROBE_DEFER from of_irq_get()
+is a realistic way to get there.
 
-There is no is_root or ownership check. The lookup can return the root_ht
-of another u32 tcf_proto (a different prio) that shares the same
-tc_u_common and has refcnt 1. This patch then raises it to 2.
+With a single switch the probe failure eventually releases devres. In a
+multi-switch tree, where mt7530_probe() has already returned 0, the
+chip stays registered until unbind, and a retried dsa_tree_setup()
+would call devm_gpiochip_add_data() a second time on the same device.
 
-Suppose action initialization drops RTNL for request_module(), and a
-concurrent RTM_DELTFILTER removes the other tcf_proto. u32_destroy() then
-runs:
+Doesn't this leave the guarantee described in the commit message only
+half met? Would it make sense to register the GPIO controller from
+mt753x_setup() after mt7530_setup_mdio() succeeds, or to remove it
+explicitly on those error paths before the regulators are disabled?
 
-    if (root_ht && refcount_dec_and_test(&root_ht->refcnt))
-        u32_destroy_hnode(tp, root_ht, extack);
+[Severity: Medium]
+Does this reordering fully meet the goal in the commit message, that "the
+controller must not be registered across a failed setup"?
 
-The count goes from 2 to 1 and u32_destroy_hnode() is skipped. The root ht
-is left orphaned on tp_c->hlist.
+mt7530_setup_gpio() registers the chip through devres on priv->dev:
 
-The refcount_dec() here or at erridr then takes it from 1 to 0. That warns
-with REFCOUNT_DEC_LEAK and saturates the counter.
+drivers/net/dsa/mt7530.c:mt7530_setup_gpio() {
+    ...
+	return devm_gpiochip_add_data(dev, gc, priv);
+}
 
-After that, u32_delete() refuses the orphaned ht because is_root is set. The
-teardown loop's refcount_dec_and_test() in u32_destroy() never reaches zero
-either, so the hnode is leaked. On the success path, the leaked hnode also
-holds the new knode.
+So the gpiochip lives until driver unbind, not until DSA teardown.
+mt753x_teardown() powers the switch down but does not unregister the
+gpiochip:
 
-The commit message says:
+	mt7530_disable_pwrs(priv);
 
-    This makes a concurrent deletion return -EBUSY.
+DSA can call ->teardown while the driver stays bound. One case is when a
+step after ops->setup fails in dsa_switch_setup(), for example
+dsa_switch_setup_tag_protocol() or the user_mii_bus allocation or
+mdiobus_register():
 
-In this case the deletion of the other tcf_proto goes ahead instead of
-returning -EBUSY.
+net/dsa/dsa.c:dsa_switch_setup() {
+    ...
+teardown:
+	if (ds->ops->teardown)
+		ds->ops->teardown(ds);
+    ...
+}
 
-Could the final release handle being the last reference, for example with
-refcount_dec_and_test() followed by destroying the hnode? Or should
-u32_change() avoid pinning another tcf_proto's root this way?
+Another case is when a sibling switch fails in dsa_tree_setup_switches().
+Switches that already set up successfully are then unwound:
 
->  		return 0;
+	err = dsa_switch_setup(dp->ds);
+	if (err) {
+		dsa_tree_teardown_switches(dst);
+
+In both cases mt7530_setup() has returned 0 and the gpiochip is
+registered. The switch is then powered off while the GPIO controller is
+still published.
+
+If the tree is set up again, would mt7530_setup() call
+devm_gpiochip_add_data() a second time on the same device? That would
+leave two "mt7530" gpiochips for the same fwnode, with the stale one held
+until unbind.
+
+Since the devm registration is tied to the device rather than to
+setup/teardown, can reordering calls inside mt7530_setup() alone keep the
+controller from staying registered across these failed DSA-level setups?
+
+>  		if (ret)
+> @@ -2602,11 +2607,6 @@ mt7530_setup(struct dsa_switch *ds)
 >  	}
+>  #endif /* CONFIG_GPIOLIB */
 >  
-> @@ -1235,6 +1237,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
->  	kfree(n);
->  erridr:
->  	idr_remove(&ht->handle_idr, handle);
-> +	refcount_dec(&ht->refcnt);
-
-[Severity: Critical]
-Is this refcount_dec() balanced on every path that reaches erridr?
-
-The matching refcount_inc() is only taken right before u32_set_parms().
-Several earlier exits in u32_change() reach erridr after the handle has
-been allocated but before that increment. The first one is:
-
-    if (tb[TCA_U32_SEL] == NULL) {
-        NL_SET_ERR_MSG_MOD(extack, "Selector not specified");
-        err = -EINVAL;
-        goto erridr;
-    }
-
-These exits do the same:
-
-  - the short TCA_U32_SEL length check
-  - the offshift >= 16 check
-  - the kzalloc_flex() failure
-  - the n->pf percpu allocation failure (via errfree)
-  - the tcf_exts_init() failure (via errout)
-  - the pcpu_success allocation failure (via errout)
-
-So a single RTM_NEWTFILTER that names an existing hash node (the root
-included) and omits TCA_U32_SEL drops a reference that was never taken. No
-race is needed.
-
-If ht->refcnt is 1 (a fresh divisor table, or tp->root), it goes from 1 to
-0. refcount_dec() warns with REFCOUNT_DEC_LEAK and saturates the counter,
-and after that u32_delete() and u32_destroy() can never free the hnode.
-
-If a knode links to the hnode through TCA_U32_LINK, refcnt is 2 and drops
-to 1. A later RTM_DELTFILTER on that hnode then passes this check in
-u32_delete():
-
-    if (refcount_dec_if_one(&ht->refcnt)) {
-        u32_destroy_hnode(tp, ht, extack);
-
-u32_destroy_hnode() calls kfree_rcu() on the hnode while the linking
-knode's ht_down still points at it. u32_classify() would then read freed
-memory, and __u32_destroy_key() would run this on the freed hnode:
-
-    if (ht && refcount_dec_and_test(&ht->refcnt))
-        kfree(ht);
-
-Would it work to take the reference right after the handle is allocated,
-before the first goto erridr? Alternatively, the early exits could use a
-label that skips the decrement.
-
->  	return err;
+> -	/* Flush the FDB table */
+> -	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	return 0;
 >  }
->
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201075058.64049-1-alex000young%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179628050300.1224.11499384961750115678%40mail.zgclab.edu.cn
