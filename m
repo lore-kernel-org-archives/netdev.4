@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429733;
-	b=Uy7501BOMT+Ebuih9dpmnMUf9aWgIpihHqm0l+llVix1WLBh9OzXCW0k86lV3zLrDWV6
-	 HbgAS6T34acdpBH+XBcap9u0b84N4PTs+ZS199tsCG9IPw7aBlpIzCo52ZSJWAyq+0yjS
-	 xKbA40CGKRAk8/FIRb3S3fc5gKf+BaX9uD20j3QHNcRsAiUjxIJyAM2A4PfEXvecB0yj3
-	 K4ioPEMOSvrfpx+HJsgxC59w+3fwbeEHqQKATWo82fQGkVs+L1rmfasXq3Cty/CNflfDG
-	 sJMr6q5X2zXIJmYPFAS9JvzCCYwcRlPc2K+30oBYM758JqVyHKASxjgh/IdBRB2Ecpg==
+	t=1796429737;
+	b=msUd7OSUzF/tAe0Q4olMkdxpWJK5X0CRLnDXmVLFr8shR8E6XOkLMN3Iybbfcqy55RDp
+	 1nLFjRQ/c1T8TXUeMJ2zR3kxjZ7BcYuCshzJ34wfTU/ALtu4FG/NqPtUiSBXJZrdC9BTA
+	 x+flHh4kYy2f6rNIRqaelSy2KQ2MJoxf9pHTf8E6jDvfmhTrh5H3dO4qmQYgJPaZs8GkW
+	 WDSqP9yMPzzVPX3qbVI2BuveCKO5t8pJx+Zr//07LjGm27TLcQ0AnfWZtaHnDWiNnjJ8q
+	 yJOFUvLmJyUj8rN2+Z7Si0RALHimSjwTBwfA2sJajoSaUxXLldI9kJggr+MA/OzIBbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429737;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7LtI3l64/CnzYDkIoz2Y8Z3RHaMTWcLkUCFLqX/22og=;
-	b=jRadeFGkwfZRV0B9aQLocIWdyxEbqqH0XQt7/eXxxLR0qLDlw4aQqlzSo7+FzXqkhNXG
-	 P1KccxP+/w3zREo8zUv3weSeN24mBq8dTw+wh7FaqpP6ANzOk7BjC7rUuThAG2Wl8CxiO
-	 cbPnv8nIB21DE4SaVIMeqdMRFnTlUSxyfORpMTXbUuE8UEDr8SI02/M95ZoBQrqMw6YwQ
-	 yITegrJiGz5odybQKSjHFTq4Vgd1PepJOjZ1FdWI2cg9c30xPygdczrOZp3Zknl8KJmcT
-	 JhmtgYyvsGRhYLOO8WUJoPxgdDqalQHP3ZIrd+/480w26rNovhSZ/HpBYdv7b8Do4Aw==
+	bh=Dfs7w+y6G582OxFf+Vhx6eQCBMh9j2MYtcYXJoQwgP0=;
+	b=3S7HHQ9lQMOZ4yoUcvwSD6yVvlVk2451nqYGLDld0uxLUjRS8TR3V1cw/mdb0CH9z+A/
+	 kLL9bJ2WJhV8hpehOX4cyu+iqWd8mZOwW3FGp50CgzVnYeC8ADM6RWyIorjXnit1xLMpp
+	 rgQpPhpyKrc2ra76fYdejEPPrr1MXQY+0CiE6cAAAMEC7ibtSuTtT2odgMLo7nEfPPMMy
+	 bDzw6UqG/BVHquYhGbWodTh0Ogh7cHo2UDeik0NrvWWIVtboIZ1Kr/5Fwq/PCdqupGcJX
+	 VFSv9InRkLUYjIcaoSI8E3FVtb7Hq4KD/R92+peQOJzxxqbRTLUMp1t1bCfWsynmbxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpdL26JA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1Ks2vXl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2678606A685;
-	Sat,  5 Dec 2026 00:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4357560A262B;
+	Sat,  5 Dec 2026 00:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SpdL26JA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F251C1F00A18;
-	Sat,  5 Dec 2026 00:15:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1Ks2vXl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540A21F00A18;
+	Sat,  5 Dec 2026 00:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429733;
-	bh=7LtI3l64/CnzYDkIoz2Y8Z3RHaMTWcLkUCFLqX/22og=;
+	s=k20260515; t=1796429736;
+	bh=Dfs7w+y6G582OxFf+Vhx6eQCBMh9j2MYtcYXJoQwgP0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SpdL26JAX8x5xHdkZfYLrKGaYri75j4BxmwWZJZu+D2BZnjdNibfOgsmFvWj2IVJb
-	 ur4PMwX7IokcXQdnLTD1AU9GloUspcYwyfaPeriuG+o261I6n71VLNI3C7Lr8GFVA9
-	 vXADLSVtVLOzP0rWr4ZrdOdqEceudU19DG45HuddOOlYtt46UUUZk4woDoqQKXTN3C
-	 wpuPnW9EFgm5eLzFktpAkXDnH0AFLg8lRxnufOOdSM7HLXt0hIB1qBd6zWFdSn2xpE
-	 B3WhOuamgaL5u5JXHOc05kanUrLngDAeDHET3YDn1QaTgYdk4TdEj3/ZVJIcSdffSL
-	 7Egyk3U5p+N6A==
-Subject: Re: [PATCH net-next 07/11] selftests: drv-net: tc_flower_police: Test
- multiple policers
+	b=W1Ks2vXlOGgXXSIJ0Fn1bmJ+J/UO9D3QmCcpt8mPrQ5jqyoNb4DsQeT3D08JzBsdx
+	 hFts9QyO3d0b030zgm+B6fjImc1QjPRQwEliA4kKRBE9/mbFhI6yblk4/Ig+vt8ang
+	 FHtmk3n1n7L2PitD0KwUG1G/j2TpLhHzLLSMShLyrDZ02vLRRPh119q+atlCuXjmyn
+	 zH7p8NkOGBVxWjvmCJy5/16QYElEiXwxbA83/tat6os+2FfMMt8jWk9lmeLRq0OeAB
+	 69ziYlQNvuP9OQd8DjOqBFgpbPjK77uSdPyzwikoydS2DhoffxVsiJ13tBPWEbxuC2
+	 Vp8kwy0sEmOJw==
+Subject: Re: [PATCH net-next 10/11] selftests: drv-net: tc_flower_police: Test
+ policing with ntuple steering
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 00:15:32 +0000
-Message-ID: <179642973256.3146.13809553627644999013@kernel.org>
-In-Reply-To: <20261204000521.3396802-8-mohsin.bashr@gmail.com>
-References: <20261204000521.3396802-8-mohsin.bashr@gmail.com>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 00:15:35 +0000
+Message-ID: <179642973590.3146.3354265315518170211@kernel.org>
+In-Reply-To: <20261204000521.3396802-11-mohsin.bashr@gmail.com>
+References: <20261204000521.3396802-11-mohsin.bashr@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,241 +64,296 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] selftests/drv-net: police_shared_action() allows a dropping
-  rule to pass
-- [Low] The authorship tags contradict the From: line.
-- [Low] selftests/drv-net: police_shared_action() index exceeds HW
-  policer table size
-- [Low] selftests/drv-net: _iperf3_flows() does not reap child or close
-  pipes on kill
+- [Low] In police_with_ntuple
+  (tools/testing/selftests/drivers/net/hw/tc_flower_police.py), the…
+- [Low] police_with_ntuple handles a rejected second rule differently
+  depending on install order.
+- [Low] The commit author (From:) is Mohsin Bashir, but the first Signed-
+  off-by is Jakub Kicinski's, followed by the author's, and there is no…
+- [Low] selftests: premature defer() before channels_set() in
+  police_with_ntuple()
 
 --
 
-selftests: drv-net: tc_flower_police: Test multiple policers
+selftests: drv-net: tc_flower_police: Test policing with ntuple steering
 
-This commit adds three tests to tc_flower_police.py: police_independent,
-police_shared_action and police_priority. Together they check that a
-device keeps separate policers apart, shares a police action across
-rules when asked to, and applies overlapping rules in priority order.
-Both flows run at the same time through a new _iperf3_flows() helper.
+This commit adds a police_with_ntuple test to tc_flower_police.py. The
+test installs an ntuple rule and a tc flower policer for the same flow, in
+either order, then checks that the flow is rate limited and steered to the
+ntuple queue. Devices that lack ntuple filters or reject the second rule
+are skipped.
 
-> Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-> Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
+>     Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+>     Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 
 [Severity: Low]
-This isn't a bug, but do these trailers match the From: line?
-
-The author is Mohsin Bashir, but the first Signed-off-by is Jakub
-Kicinski's, and there is no Co-developed-by tag.
+This isn't a bug, but the trailer order looks inconsistent. The From:
+author is Mohsin Bashir, but the first Signed-off-by is Jakub Kicinski's,
+and there is no Co-developed-by tag.
 
 Documentation/process/submitting-patches.rst says the first SoB entry
-signals primary authorship. It also says that when a patch has more than
-one author, each co-author needs a Co-developed-by tag immediately
-followed by their Signed-off-by.
+signals "primary authorship of a single author". It also says any
+co-author needs a Co-developed-by: line immediately followed by their
+Signed-off-by:.
 
-If Jakub co-developed the patch, should the block look like this?
+If both of you developed this, should there be a "Co-developed-by: Jakub
+Kicinski <kuba@kernel.org>" line right before his Signed-off-by? If Jakub
+is the primary author, should From: name him instead? The other patches in
+the series seem to use the same trailer pattern.
 
-    Co-developed-by: Jakub Kicinski <kuba@kernel.org>
-    Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-    Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
-
-If Jakub is the sole author, should the From: line carry his name
-instead?
-
-Every patch in the series has the same trailer, from "selftests:
-drv-net: Iperf3Runner: Support UDP and server side results" through
-"selftests: drv-net: tc_flower_police: Test policing with RSS contexts",
-so the same change would apply to all of them.
+> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> index 368882984411a..d0315e8bf2b2d 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> @@ -377,6 +378,108 @@ def police_params(cfg, action, expect):
->      raise KsftSkipEx(f"Not offloaded: {reason}")
+> @@ -569,6 +569,120 @@ def police_ring_size(cfg):
+
+[ ... ]
+
+> +def police_with_ntuple(cfg, ntuple_first):
+> +    """
+> +    Check that an ntuple rule and a police rule for the same flow both take
+> +    effect, whichever is installed first: the flow is policed and lands on
+> +    the ntuple queue only.
+> +    """
+
+[ ... ]
+
+> +    queue = cnt - 1
+> +    _set_rss_indir(cfg, ehdr, [0])
+> +
+> +    _check_baseline_rate(cfg)
+> +    flow = f"flow-type udp6 dst-ip {dst} action {queue}"
+> +    if ntuple_first:
+> +        _add_ntuple(cfg, flow)
+> +        added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
+> +        if not added:
+> +            _skip_rejected(cfg, err, 10, "Policer next to the ntuple rule")
+
+[Severity: Low]
+Should this branch check that the ntuple rule still steers the flow before
+it skips?
+
+_skip_rejected() only checks that no tc filter is left at pref 10:
+
+    def _skip_rejected(cfg, err, pref, what):
+        if _filter_info(cfg, pref) is not None:
+            raise KsftFailEx(f"Rejected {what} left behind")
+        ksft_pr(err)
+        raise KsftSkipEx(f"{what} not offloaded")
+
+The police_first branch below does run traffic after the second rule is
+rejected ("Rejecting the ntuple rule must not break the policer"). Nothing
+similar happens here.
+
+Suppose a driver merges both rules into one classifier entry. If it breaks
+the existing ntuple steering while backing out a failed policer install,
+wouldn't the ntuple_first variant report SKIP rather than FAIL?
+
+Running iperf3 and checking that delta[queue] still carries the flow
+before raising the skip would make the two install orders symmetric.
+
+> +    else:
+> +        _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
+> +        try:
+> +            _add_ntuple(cfg, flow)
+> +        except KsftSkipEx:
+> +            # Rejecting the ntuple rule must not break the policer
+> +            got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +            if _check_rate(got, RATE_MBIT, "policer after ntuple rejection"):
+> +                raise
+> +            return
+> +
+> +    before = _rx_queue_pkts(cfg)
+> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +    after = _rx_queue_pkts(cfg)
+> +    _check_rate(got, RATE_MBIT, "ntuple steered flow")
+> +
+> +    delta = {q: after[q] - before.get(q, 0) for q in after}
+> +    ksft_ge(delta.get(queue, 0), _expected_pkts(got) * 0.9,
+> +            f"Policed flow not on ntuple queue {queue}: {delta}")
+> +    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
+> +    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+
+[Severity: Low]
+Do these checks confirm that the flow lands "on the ntuple queue only", as
+the docstring and commit message say?
+
+_set_rss_indir(cfg, ehdr, [0]) makes queue 0 the fallback for anything the
+ntuple rule misses. The idle sum leaves queue 0 out, and the only check on
+the ntuple queue is the 90% lower bound.
+
+The value of got is the rate the server measured over all received
+packets, including any that went to queue 0. _expected_pkts() also leaves
+out the policer burst from the unmeasured -O second. So a device that
+sends roughly 10% of the policed flow to queue 0 would still pass both
+checks.
+
+Leaving queue 0 out makes sense, because the iperf3 TCP control connection
+and ND traffic land there. The side effect is that leaked flow packets on
+queue 0 can't be told apart from that traffic.
+
+Could the docstring and commit message be reworded, for example "mostly on
+the ntuple queue and on no other non-default queue"? Alternatively, could
+the test require delta[0] to stay small compared with delta[queue]?
+
+[ ... ]
+
+> @@ -569,6 +569,120 @@ def police_ring_size(cfg):
+>      _check_rate(got, RATE_MBIT, "after ring resize")
 >  
 >  
-> +def _iperf3_flows(cfg, dsts, bw_mbit):
-> +    runners = [Iperf3Runner(cfg, port=port, server_ip=dst)
-> +               for dst, port in zip(dsts, rand_ports(len(dsts)))]
-> +    servers, clients = [], []
+> +def _set_rss_indir(cfg, ehdr, indir):
 > +    try:
-> +        for runner in runners:
-> +            servers.append(runner.start_server(json=True))
-> +        for runner in runners:
-> +            clients.append(runner.start_client(background=True,
-> +                                               duration=MEASURE_SEC, omit=1,
-> +                                               udp_mbit=_payload_mbit(bw_mbit),
-> +                                               length=UDP_PAYLOAD))
-> +        for proc in clients:
-> +            proc.process(terminate=False, timeout=MEASURE_SEC + 15)
-> +        for proc in servers:
-> +            proc.process(terminate=False, fail=False, timeout=5)
-> +    except CmdExitFailure as ex:
-> +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
-> +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
-> +    finally:
-> +        for proc in clients + servers:
-> +            if proc.ret is None:
-> +                try:
-> +                    proc.process(terminate=True, fail=False, timeout=5)
-> +                except subprocess.TimeoutExpired:
-> +                    proc.proc.kill()
-> +    return [_rx_mbit(server.stdout) for server in servers]
+> +        cfg.ethnl.rss_set(ehdr | {"indir": indir})
+> +    except NlError as ex:
+> +        raise KsftSkipEx("Cannot change the RSS indirection table") from ex
+> +    defer(cfg.ethnl.rss_set, ehdr | {"indir": None})
 > +
 > +
-> +def police_independent(cfg):
-> +    """
-> +    Check that two rules with their own police actions each enforce their
-> +    own rate.
-> +    """
-> +    _setup_clsact(cfg)
-> +    rule1, dst1 = _dst_ip_rule(cfg)
-> +    rule2, dst2 = _dst_ip_rule(cfg)
-> +
-> +    _check_baseline_rate(cfg)
-> +    _add_filter(cfg, rule1, _police(RATE_MBIT // 4), pref=10)
-> +    _add_filter(cfg, rule2, _police(RATE_MBIT // 2), pref=11)
-> +
-> +    got1, got2 = _iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2)
-> +    _check_rate(got1, RATE_MBIT // 4, "first filter")
-> +    _check_rate(got2, RATE_MBIT // 2, "second filter")
+> +def _require_ntuple(cfg):
+> +    feat = ethtool(f"-k {cfg.ifname}", json=True)[0]["ntuple-filters"]
+> +    if not feat["active"]:
+> +        if feat["fixed"]:
+> +            raise KsftSkipEx("Device does not support ntuple-filters")
+> +        defer(ethtool, f"-K {cfg.ifname} ntuple-filters off")
+> +        cmd(f"ethtool -K {cfg.ifname} ntuple-filters on", fail=False)
+> +        feat = ethtool(f"-k {cfg.ifname}", json=True)[0]["ntuple-filters"]
+> +        if not feat["active"]:
+> +            raise KsftSkipEx("Cannot turn ntuple-filters on")
 > +
 > +
-> +def _skip_rejected(cfg, err, pref, what):
-> +    if _filter_info(cfg, pref) is not None:
-> +        raise KsftFailEx(f"Rejected {what} left behind")
-> +    ksft_pr(err)
-> +    raise KsftSkipEx(f"{what} not offloaded")
+> +def _rx_queue_pkts(cfg):
+> +    cfg.wait_hw_stats_settle()
+> +    try:
+> +        stats = cfg.netdevnl.qstats_get({"ifindex": cfg.ifindex,
+> +                                         "scope": ["queue"]}, dump=True)
+> +    except NlError as ex:
+> +        raise KsftSkipEx("Device does not report queue stats") from ex
+> +    pkts = {s["queue-id"]: s["rx-packets"] for s in stats
+> +            if s["queue-type"] == "rx" and "rx-packets" in s}
+> +    if not pkts:
+> +        raise KsftSkipEx("Device does not report RX packets per queue")
+> +    return pkts
 > +
 > +
-> +def police_shared_action(cfg):
-> +    """
-> +    Check that two rules sharing a police action index are limited together
-> +    to a single rate.
-> +    """
-> +    _setup_clsact(cfg)
-> +    rule1, dst1 = _dst_ip_rule(cfg)
-> +    rule2, dst2 = _dst_ip_rule(cfg)
-> +    while True:
-> +        index = random.randint(1000, 60000)
-
-[Severity: Low]
-Does this leave the killed process behind?
-
-proc.process(terminate=True, ...) ends up in cmd._process_terminate().
-That function calls self.proc.communicate(timeout=timeout) before it
-closes self.proc.stdout and self.proc.stderr and sets self.ret. When
-communicate() raises subprocess.TimeoutExpired, none of that happens.
-proc.proc.kill() then only sends SIGKILL.
-
-Nothing waits for the child afterwards. It stays a zombie, and its
-pipes stay open until the objects are garbage collected. The deferred
-teardown of the test addresses and the clsact qdisc can then race with
-the dying iperf3 process. Later test cases in the same run also keep
-the leaked descriptors.
-
-Would it be better to follow the kill with proc.proc.wait(), or with
-another proc.process(terminate=False, fail=False) call? The kperf
-helpers in drivers/net/lib/py already handle their kill path that way.
-
-[Severity: Low]
-Will this index work on devices that map the police action index
-straight onto a hardware policer slot?
-
-The kernel hands act->tcfa_index to drivers as
-flow_action_entry.hw_index, and some in-tree drivers use it directly.
-ocelot_flower_parse_action() computes pol_ix from a->hw_index plus
-vcap_pol.base, and returns -EINVAL once that reaches vcap_pol.max,
-which is 191 on VSC7514. enetc_psfp_parse_clsflower() uses
-entryp->hw_index as the flow meter index.
-
-random.randint(1000, 60000) never picks anything below 1000. On such
-hardware the first _add_filter() in police_shared_action() would be
-rejected, and the test would bail out before the shared rule is even
-tried. That can happen even if the device supports shared policers
-just fine.
-
-Could the first rule be installed without an explicit index, and the
-index the kernel assigned be read back for the second rule? For
-example, _filter_info() on pref 10 could provide it, if it exposes the
-action index. Or would probing for a free index starting from a low
-value be simpler?
-
-> +        if cmd(f"tc actions get action police index {index}",
-> +               fail=False).ret:
-> +            break
+> +def _expected_pkts(mbit):
+> +    # The client sends for -t plus the -O second
+> +    return mbit * 1e6 * (MEASURE_SEC + 1) / 8 / IP6_PKT_LEN
 > +
-> +    _check_baseline_rate(cfg)
-> +    _add_filter(cfg, rule1, _police(RATE_MBIT, extra=f"index {index}"),
-> +                pref=10)
-> +    added, err = _try_filter(cfg, rule2, f"action police index {index}",
-> +                             pref=11)
-> +    if not added:
-> +        _skip_rejected(cfg, err, 11, "Shared police action")
 > +
-> +    total = sum(_iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2))
-> +    _check_rate(total, RATE_MBIT, "aggregate of shared action")
+> +def _add_ntuple(cfg, flow):
+> +    res = cmd(f"ethtool -N {cfg.ifname} {flow}", fail=False)
+> +    if res.ret:
+> +        ksft_pr(res.stderr.strip())
+> +        raise KsftSkipEx("ntuple rule rejected")
+> +    defer(ethtool, f"-N {cfg.ifname} delete {int(res.stdout.split()[-1])}")
 > +
 > +
 > +@ksft_variants([
-> +    KsftNamedVariant("slow_first", 10, 20, RATE_MBIT // 2),
-> +    KsftNamedVariant("fast_first", 20, 10, RATE_MBIT),
+> +    KsftNamedVariant("ntuple_first", True),
+> +    KsftNamedVariant("police_first", False),
 > +])
-> +def police_priority(cfg, slow_pref, fast_pref, expect):
+> +def police_with_ntuple(cfg, ntuple_first):
 > +    """
-> +    Check that of two rules with the same match, the one with the lower
-> +    priority value decides, whichever of them is installed first.
+> +    Check that an ntuple rule and a police rule for the same flow both take
+> +    effect, whichever is installed first: the flow is policed and lands on
+> +    the ntuple queue only.
 > +    """
 > +    _setup_clsact(cfg)
 > +    rule, dst = _dst_ip_rule(cfg)
+> +    _require_ntuple(cfg)
+> +    _rx_queue_pkts(cfg)
+> +
+> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
+> +    try:
+> +        channels = cfg.ethnl.channels_get(ehdr)
+> +    except NlError as ex:
+> +        raise KsftSkipEx("channel-get not supported by device") from ex
+> +    cnt = channels.get("combined-count", 0)
+> +    if cnt < 2:
+> +        if channels.get("combined-max", 0) < 2:
+> +            raise KsftSkipEx("Need at least 2 combined channels")
+> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
+> +              lambda x: x.strip() == "1", deadline=30)
+> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
+> +        try:
+> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 2})
+> +        except NlError as ex:
+> +            raise KsftSkipEx("Cannot set 2 combined channels") from ex
+> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +                  lambda x: x.strip() == "1", deadline=30)
+> +        cnt = 2
+> +    queue = cnt - 1
+> +    _set_rss_indir(cfg, ehdr, [0])
+> +
 > +    _check_baseline_rate(cfg)
+> +    flow = f"flow-type udp6 dst-ip {dst} action {queue}"
+> +    if ntuple_first:
+> +        _add_ntuple(cfg, flow)
+> +        added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
+> +        if not added:
+> +            _skip_rejected(cfg, err, 10, "Policer next to the ntuple rule")
+> +    else:
+> +        _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
+> +        try:
+> +            _add_ntuple(cfg, flow)
+> +        except KsftSkipEx:
+> +            # Rejecting the ntuple rule must not break the policer
+> +            got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +            if _check_rate(got, RATE_MBIT, "policer after ntuple rejection"):
+> +                raise
+> +            return
 > +
-> +    _add_filter(cfg, rule, _police(RATE_MBIT // 2), pref=slow_pref)
-> +    added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=fast_pref)
-> +    if not added:
-> +        _skip_rejected(cfg, err, fast_pref, "Second rule with the same match")
-> +
+> +    before = _rx_queue_pkts(cfg)
 > +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +    _check_rate(got, expect, "rule with the lower pref")
+> +    after = _rx_queue_pkts(cfg)
+> +    _check_rate(got, RATE_MBIT, "ntuple steered flow")
+> +
+> +    delta = {q: after[q] - before.get(q, 0) for q in after}
+> +    ksft_ge(delta.get(queue, 0), _expected_pkts(got) * 0.9,
+> +            f"Policed flow not on ntuple queue {queue}: {delta}")
+> +    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
+> +    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
 > +
 > +
->  def main() -> None:
->      """Ksft boilerplate main."""
->      with NetDrvEpEnv(__file__, nsim_test=False) as cfg:
+>  def _link_down(cfg):
+>      ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
+>      ip(f"link set dev {cfg.ifname} down")
 
-[Severity: Medium]
-Can this check pass when one of the two rules is not forwarding
-anything?
+[Severity: Low]
+Are these two defer() calls registered too early? They are queued
+before cfg.ethnl.channels_set() to 2 has been attempted, so the skip
+path right below still runs them during cleanup.
 
-_iperf3_flows() is called with OFFERED_MBIT // 2, so each flow offers
-100 Mbit/s. That is already the full RATE_MBIT of the shared policer.
-Only the sum of the two measured rates is compared against RATE_MBIT.
+Take a device that reports a combined-count below 2 and a
+combined-max of 2 or more, but where the set request fails. For
+example, a driver might implement get_channels without set_channels.
+In that case ethnl_set_channels_validate() returns -EOPNOTSUPP. The
+test then raises KsftSkipEx("Cannot set 2 combined channels"), which
+is what you want.
 
-Suppose the device mis-programs the second rule, the one created with
-"action police index N", and drops all of its traffic. The first flow
-alone then delivers about 100 Mbit/s, and _check_rate() is satisfied.
-The same holds the other way round.
+During teardown, ksft_flush_defer() runs the queued restore of
+combined-count back to cnt. That request goes through
+ethnl_default_set_doit() again and fails in set_validate() or in
+ethnl_ops_begin(). Both run before ethnl_set_channels() could treat
+the unchanged count as a no-op.
 
-That looks like exactly the kind of breakage a shared-action test
-should catch. Would it make sense to also check that each value
-returned by _iperf3_flows() carries a meaningful share of the rate?
+The NlError from the deferred callback sets KSFT_RESULT to False. The
+case is then reported as "not ok ... # SKIP", and ksft_exit()
+returns 1 for what should have been a clean skip.
 
-Alternatively, each flow could offer less than
-RATE_MBIT * (1 - TOLERANCE). The policer is still oversubscribed in
-aggregate, but a single flow can no longer reach the limit on its own.
+Would it work to register both defer() callbacks only after
+channels_set() to 2 succeeds? That is how _set_rss_indir() and
+_add_ntuple() already handle it in this patch.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204000521.3396802-1-mohsin.bashr%40gmail.com
