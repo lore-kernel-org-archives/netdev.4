@@ -1,104 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483525;
-	b=EQ4auWTxqeDjHJhzZClGMwl6InXVAK/sWfzIAIjjS29bSrh+ns+dT7rZ9JiUmDZSsCXn
-	 yZ6hLhebWsC5nfwByBKbyfuIU2fT7hdEgC8e19RRz1Q5SmD/XxOdyoLx4VU0p2L4teE85
-	 gM0E66fmP9HXHE+nLLngNGmajdAlRvlvoHOlZpMD+hRh7ho7xDNjpcNeu2cvxyqZvgE9u
-	 7amBvsSdcwtr7gif5MWdn6DvJRrEzKEgaA9nXnQONiyFItiGW+5JBoBfC7BCtrOf7ze03
-	 U/kY60aexndLGtuHI0WZLBJqVRlSOS6EaCnfTMjYM4/wQorlgicSe5uxG7MBFt0SnOg==
+	t=1796483853;
+	b=wTxG4yDQ29EfC8/0XBKdmIpMkGm3GNojiAgpDgq5nR1coQCvce3LRuaJWYG7b1stW4jb
+	 KIfRO3OOgCLW7VJA9sKTMYJzQPfahwSpzqzX914HgEom2SCBGK+MCHYGLYE4tcZg1vYcF
+	 35QeO83A4e2j4cQmW2/VYgQioGAxXXfOGWL/2qMgQEu47RkvzI6OK6KmdLdRTmXWEHwgG
+	 WR6iq4uH2LTgcK67scyab98081Bz67A2YoquATC8DTGuy6NcQOKBHvkTriRB7R69wPvlU
+	 RLyrTdgqIbWGqz5uUfOB4t+UX3ZyoG4EJIybQPqxc9eisZZn4KWOhMz/RKjahIhHxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v9RTnN0OHyOKOwMcq7die+AREfUt/cQUl1u3ap3uZxc=;
-	b=XHQnrqwwKfJvPIUW0vcbMA156HgA3vmVp/vHEqm6s5UpPr2qJ4mtBaQgbGDD14Wc4cUs
-	 It2yjPWF1DtklND4pZ9gzzZVMVlQEMXaYU8Rs7J/hrpP1K/AXGTNtd25/xRwzBPxf83J2
-	 bWug0k2IKVEXjKMzsUVcFdQccP8Z9c1SwiIrXKqF4pDdYd2F06ZG3aTXZEveQnGzNydq8
-	 VqFjFHfsMhT4xooPsTA/AFRE/nNGd8Lqo1fsRlb4TGDKKriKIbttRYZQN5BcleXklDIMm
-	 YM4TsQ7bGtOh6ayERZKaOSsypBt5Ba13wmV6sITOiZQy5d7sGJi1Khr2kLkBfN/zp0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483853;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bnE5qquqS7Pv3MDSCJobyu9X9Nhbpq8gJ1eAS7xaSuI=;
+	b=R/mb2/vLZem7/1nKeNDI6jOVIOBQOoAsoSfLQInmkz+cOJr72iBWi3Iflqm3ojdLbfSt
+	 xHtsHQBPkCpGxLWVEZigA3qorDZQBK0Ba3fof5nzrgIk3FkIXVmxoYtF4l3qJlSbyeEuV
+	 F0NqpRzlW6k3Zff7tM2PeoIrtNAfFJqUbx06RNmcoU6nlcKh84nmd29grIzzGndaiInEe
+	 Lm43IINBuKkcFU0lLeNqtTUHoHdCuy8QgCLVtGOkTGCR3QAQEXIaJlanNMq5Vsk7Cz1AT
+	 WTq2lOEWDSKRMjgcbrS04va8X+x1RdsycYV5tiADTUaTkpo1eejfpMdiySLPN8uP2Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zrRJBRjT;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+xzacc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1DF606A686
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1DF606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D854D606A322;
+	Sat,  5 Dec 2026 15:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zrRJBRjT
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so2333501a12.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:12:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796483523; x=1797088323; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v9RTnN0OHyOKOwMcq7die+AREfUt/cQUl1u3ap3uZxc=;
-        b=zrRJBRjTOzFHhF10JTETqvTp+ULh7t/qlf4f2XoeW7tnVKk+h5rvvI7NPnsowHu2dF
-         mH/AMp+6ybblg0NPW88PWoGQGL5xdc1ERumb5AciG/5M3yF1uf8d5g0SwE3Gg3tDtkq5
-         RGSZXubPY+B/sxVXKnotMSzPa7dolM6FrI/hZlBbNhHULDbn4DTSAJrrwc9Vsy1WcISl
-         99aYYPhP635ihAHSBXHzzXHxMRsBhieEs5k24jilz5MuSEyA3LH5jp0gRWXM7yF200Og
-         xKmYcPv3sqbcWR/J/dUNGprVc5nL/W9RFdefH8QoGhQdIjig57VTP34KHVP4dvR2Bm08
-         v8Gw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483523; x=1797088323;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v9RTnN0OHyOKOwMcq7die+AREfUt/cQUl1u3ap3uZxc=;
-        b=lCxOzs8+z9Dqm02XQ878Vt9CPhgidApYio0QqHG6uceVuU87PCGBlzS/Nwhyod3WZa
-         IZ5//7i0V7T6os9U+BkUJhIVQl/fk8AyYDVsDHXBeEk1Tx1eE+ns4qPQrvNEamSy06ma
-         +3JQxT/Y1Mw42ywAYirRg0BrbOHZM3v+HwA266KQ2WmvJ2GUz5ROeOQUC4LVJez4sNXd
-         IY7EDpU4ZkDn+I1ao/eZ1z6FapfvcdQQRbY6GiVQSS1JRjKylkxqTEyfn6npCe3JitGB
-         vz3Ul0xlxfVTZy5YEK9TYpWA4aDen7rF7r4V5h8WJ6KPL39bAI8+sELUEhHa4zvbOCth
-         TyVQ==
-X-Gm-Message-State: AB4q+uES1RIeTWIKvfHNoUlUEtTy0cg6XH+bnHDi04NKA3VKcjbqQIFg
-	/C1xyQ/JiaJhOPrqkE/fElEDYCxvIJLbqmAaBRnqILVGqNRKZ7JvYu2wN5H3vqZYTA==
-X-Gm-Gg: AZFdTZdXm+jThT4TIC9Si8yod4HM8yR+FRvoYJqQW9Y8NTkhuwXJ0qQsZWQlDy6CNcA
-	dF2ZIhlwVmoHWreHb/42OrDGUn78wMXUOZAfARO9Gwv/Tcw8J5oiLPh7K/G8HVB/mZyEKaFs9zT
-	WcUJH2lfHES/9lSCn+02GixKHiXhBYCz+IKTj50w8ce/SKUmRZbIO8FGx7rVREFwh1LY+NBAZbc
-	Jm0XCCspmqCxs++0dyEldy2hyxDHb8pOwEcXnRb7quGrnapOulZuTPlPaybrHdNFj7KLZ+MmwTH
-	fRLzpVwDj29QxeFRrtBCkS7dtlenNXdAMUi0U6YjhZDWuDSUu/6BuKl0L0KB2DpoYK6UUkVf8Uv
-	RdDF5hrqB+jd+BvQLIVJcqKBNXLYFQxKrhIaA6HqJUbQMP3mivgAV1lfbs/fVVYeOv0pZ7hg6vH
-	YHX2CgM9ywX8QcMkwnFX8BiGa6/L/3AV/QHvwISUiaOci8cfM9TDCjqO4kyH1OiGF7WMBzxZm4y
-	EKohghhMhGdzQ81FJiOw5n7HYmtAJ2vEX+kPngZOBQMj3MB0HICnvdJ+Za4Uhf2EVxlKbYFsmwM
-	088Dfok1PCMeWqm/9cqZ82mTgWm7/Y36uwALNvE0J8xSAwyvAUxvQhdRhT5U8mBOit0eqivdIFz
-	g59xVOcdjLSPuY3HhJqhYtwbFyrNfWgD2Y53tXLw0c+kz9Y21ffpDBpQ0h4w+zPQRTCKQ8OuNup
-	MHbVlfdrirtWiZWz6CClPRdjHyga1KOmHldzV7uzXYVGWV22zXaZlWVTrHG/AHSA4g9RReFzlku
-	2PpU7JBZkpjRvsQZz06gu10y6yth0Vltmjdub0vFEBWU4x+M5sp8Skx6bUjjbY1+uVUEHOOmlEx
-	byOv8+I+0HhFNBUC1+OI2bfpZXi3dJ0qYuEholdHJA==
-X-Received: by 2002:a05:6402:5d2:b0:6bc:48c8:e065 with SMTP id 4fb4d7f45d1cf-6bcc1837d03mr3210939a12.17.1796483523065;
-        Sat, 05 Dec 2026 07:12:03 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc01c4c0sm1788520a12.37.2026.12.05.07.12.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:12:02 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: netdev@vger.kernel.org,
-	cake@lists.bufferbloat.net,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net 2/2] net/sched: sch_cake: charge an SCTP GSO packet by its own segments
-Date: Sat,  5 Dec 2026 16:12:01 +0100
-Message-ID: <20261205151201.2705110-3-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205151201.2705110-1-julius@bairaktaris.de>
-References: <20261205151201.2705110-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+xzacc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9999E1F0092B;
+	Sat,  5 Dec 2026 15:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796483853;
+	bh=bnE5qquqS7Pv3MDSCJobyu9X9Nhbpq8gJ1eAS7xaSuI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Md+xzaccqjLZ9Eyk3uRixSyYdCq6+I5IR03CcM66xq5UkwRJF8ZEVDB7qJCUNsAvq
+	 Kd9Z4I/KlDZLa+He+d8Oawt4WHp8xh4xGUxmv6FtJcTWh4uDpEwkcafI94l/gEHchq
+	 I+5SE70ybeB4B1zzPtWptQuMSJnIv1wf7de8A7Wa5TsNib4Py2+nvBfKpEiTn82u06
+	 8p1AlUK7vLFOi7LIB2wwYVEvHDHFe+00ozJA7/+Ab46w+aloIwf7XjrHIJm5dFugr/
+	 OmUCNsD+vjVV5Lkrcswnow0sd2FIYuWtJHWh6hDAkjiBAGDWOfmhqks1BX3OCv6t8D
+	 ILLSHaN+kSV2w==
+Subject: Re: [PATCH net v4 1/5] libeth: xdp: Count completed XDP_TX buffers up
+From: netdev-bot+sashiko@kernel.org
+To: bjorn@kernel.org
+Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
+ aleksander.lobakin@intel.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, horms@kernel.org,
+ sdf@fomichev.me, martin.lau@linux.dev, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, intel-wired-lan@lists.osuosl.org,
+ clecigne@google.com, michal.swiatkowski@linux.intel.com,
+ sriram.yagnaraman@ericsson.com, kurt@linutronix.de, michal.kubiak@intel.com
+Date: Sat, 05 Dec 2026 15:17:31 +0000
+Message-ID: <179648385109.3146.5021762353826565156@kernel.org>
+In-Reply-To: <20261204142030.626820-2-bjorn@kernel.org>
+References: <20261204142030.626820-2-bjorn@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,55 +71,199 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-cake_overhead() charges a GSO skb the overhead of each segment it will
-be sent as, taking every segment but the last as gso_size plus the
-headers. SCTP builds its GSO skbs with gso_size set to GSO_BY_FRAGS
-(0xFFFF), and each skb on the frag list is one packet. For those,
-every segment but the last is charged as 65535 bytes plus headers, and
-the length of the last one wraps and is charged the mpu, so a
-two-packet SCTP skb of 3 kB costs the shaper and the flow's deficit
-about 65 kB. Every flow on the qdisc then loses link time to a local
-SCTP sender, and the adjusted-size statistics are wrong. CAKE computes
-this for every GSO skb it does not split at enqueue, as with
-no-split-gso.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Charge a GSO_BY_FRAGS skb per skb on its frag list, each as the head's
-headers plus its own length, which is the packet skb_segment() makes of
-it.
+Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
 
-Fixes: a729b7f0bd5b ("sch_cake: Add overhead compensation support to the rate shaper")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- net/sched/sch_cake.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index 8448559e8fa8..9722d1ce170e 100644
---- a/net/sched/sch_cake.c
-+++ b/net/sched/sch_cake.c
-@@ -1426,6 +1426,20 @@ static u32 cake_overhead(struct cake_sched_data *q, const struct sk_buff *skb)
- 	if (segs == 1)
- 		return cake_calc_overhead(q, len, off);
- 
-+	/* SCTP: each skb on the frag list is one packet, sent behind the
-+	 * headers of the head
-+	 */
-+	if (shinfo->gso_size == GSO_BY_FRAGS) {
-+		const struct sk_buff *frag;
-+		u32 hdr = skb->len, adjlen = 0;
-+
-+		skb_walk_frags(skb, frag)
-+			hdr -= frag->len;
-+		skb_walk_frags(skb, frag)
-+			adjlen += cake_calc_overhead(q, hdr + frag->len, off);
-+		return adjlen;
-+	}
-+
- 	/* borrowed from qdisc_pkt_len_segs_init() */
- 	if (!skb->encapsulation)
- 		hdr_len = skb_transport_offset(skb);
+- [High] On an idpf XDPSQ that has an XSk pool, the frag descriptors of a
+  non-XSk multi-buffer XDP_TX frame are counted as XSk xmit completions.
+- [High] The restored in-flight counter still drifts for non-XSk XDP_TX
+  frames that are only partly sent.
+
+Pre-existing issues:
+- [High] When an idpf XDPSQ is in XSk mode, it can still be cleaned by
+  the non-XSk routine `idpf_xdpsq_complete()`.
+
+--
+
+libeth: xdp: Count completed XDP_TX buffers up
+
+This patch changes __libeth_xdp_complete_tx() to add the completed
+non-XSk-xmit buffers to cp->xdp_tx instead of subtracting them. With
+that, idpf's in-flight XDP_TX counter can return to zero. It also updates
+the struct libeth_cq_pp kernel-doc to say buffers rather than frames.
+
+> diff --git a/include/net/libeth/xdp.h b/include/net/libeth/xdp.h
+> index 898723ab62e81..38fcd3fdff70e 100644
+> --- a/include/net/libeth/xdp.h
+> +++ b/include/net/libeth/xdp.h
+> @@ -1795,7 +1795,7 @@ __libeth_xdp_complete_tx(struct libeth_sqe *sqe, struct libeth_cq_pp *cp,
+>  	case LIBETH_SQE_XDP_TX:
+>  	case LIBETH_SQE_XDP_XMIT:
+>  	case LIBETH_SQE_XSK_TX:
+> -		cp->xdp_tx -= sqe->nr_frags;
+> +		cp->xdp_tx += sqe->nr_frags;
+
+[Severity: High]
+
+The counter is exact now, but can idpf_xsksq_complete_slow() tell non-XSk
+XDP_TX frags apart from XSk xmit descriptors?
+
+A regular Rx queue picks its XDPSQ by CPU. __idpf_xdp_rxq_info_init() sets:
+
+	rxq->xdpsqs = &vport->txqs[rsrc->xdp_txq_offset];
+
+and __libeth_xdp_tx_init_bulk() then picks xdpsqs[libeth_xdpsq_id(num)].
+So XDP_TX from a regular Rx queue whose NAPI runs on CPU k lands on XDPSQ k,
+even when that queue is in XSk mode.
+
+For a multi-buffer XDP_TX frame, libeth_xdp_tx_fill_buf() sets a type only
+on the head SQE:
+
+	if (!sinfo)
+		return desc;
+
+	sqe = &sq->sqes[i];
+	sqe->type = LIBETH_SQE_XDP_TX;
+
+The non-first frag SQEs stay LIBETH_SQE_EMPTY. In contrast, ndo_xdp_xmit
+frags get LIBETH_SQE_XDP_XMIT_FRAG and XSk XDP_TX frags get
+LIBETH_SQE_XSK_TX_FRAG.
+
+idpf_xsksq_complete_slow() counts every EMPTY slot as an XSk completion:
+
+		if (sqe->type)
+			libeth_xdp_complete_tx(sqe, &cp);
+		else
+			xsk_frames++;
+
+idpf_xsksq_complete() then passes that count to
+xsk_tx_completed(xdpsq->pool, xsk_frames).
+
+For a frame with m frags, would the XSk completion ring producer move m
+entries past what was reserved? Userspace would then get completions for
+XSk xmit descriptors the NIC is still reading. The commit message says this
+outcome is removed.
+
+The next patch in the series, "libeth: xsk: Count each XDP_TX buffer on its
+own", only changes libeth_xsk_tx_fill_buf() and the XSK_TX completion
+accounting. libeth_xdp_tx_fill_buf() is unchanged at the end of the series.
+
+[Severity: High]
+
+Can xdpsq->xdp_tx still drift when a non-XSk XDP_TX frame is only partly
+sent?
+
+On the send side, libeth_xdp_tx_xmit_bulk() counts only the descriptors it
+actually placed:
+
+	*sq.xdp_tx += n;
+
+Here n can stop partway through a multi-buffer frame.
+
+On the completion side, __libeth_xdp_tx_fill_stats() sets the head SQE's
+nr_frags to the full frame:
+
+	ue->nr_frags += us->nr_frags;
+
+The line above returns that full count. idpf then does
+xdpsq->xdp_tx -= cp.xdp_tx.
+
+A frame can be sent short in at least two ways. First,
+__libeth_xdp_finalize_rx() flushes with:
+
+	flush_bulk(bq, flags | LIBETH_XDP_TX_DROP);
+
+If the XDPSQ fills mid-frame, the head and some frags go out. Then
+libeth_xdp_tx_exception()->libeth_xdp_tx_return_bulk() skips the unsent
+frags without adjusting any counter:
+
+		if (!(frm->len_fl & LIBETH_XDP_TX_FIRST))
+			continue;
+
+Second, libeth_xdp_tx_queue_bulk() breaks out of its frag loop when
+flush_bulk(bq, 0) fails. That leaves a MULTI head in the bulk without its
+remaining frags, so it is sent short later.
+
+Each such event leaves the u32 xdpsq->xdp_tx lower by the number of missing
+frags. On an XSk XDPSQ, could xdp_tx then read 0 while that many XDP_TX
+buffers are still in flight? That would happen long before the 2^31 wrap
+described in the commit message.
+
+When that happens, idpf_xsksq_complete() takes the fast path:
+
+	if (likely(!xdpsq->xdp_tx)) {
+		...
+		xsk_frames = done_frames;
+
+This reports in-flight XDP_TX descriptors through xsk_tx_completed(). It
+also skips their SQEs without freeing the page-pool buffers.
+
+Before this patch the fast path never ran after the first XDP_TX, so the
+drift had no effect. The next patch in the series switches only
+LIBETH_SQE_XSK_TX / LIBETH_SQE_XSK_TX_FRAG to per-buffer counting. The
+LIBETH_SQE_XDP_TX case still adds sqe->nr_frags at the end of the series.
+
+[Severity: High]
+
+This is a pre-existing issue and was not introduced by this patch. Can an
+XSk-mode idpf XDPSQ be cleaned by idpf_xdpsq_complete() instead of
+idpf_xsksq_complete()?
+
+In struct idpf_tx_queue, dev and pool share a union:
+
+	union {
+		struct device *dev;
+		struct xsk_buff_pool *pool;
+	};
+
+idpf_xsk_setup_txq() sets txq->pool = pool, so txq->dev then holds the pool
+pointer.
+
+idpf_xdp_xmit() passes &vport->txqs[xdp_txq_offset] to
+libeth_xdp_xmit_do_bulk(), which picks a queue by CPU without checking XSK.
+Regular-Rx XDP_TX goes through idpf_xdp_tx_flush_bulk, which uses the same
+prep callback. idpf_xdp_tx_prep() then cleans with the non-XSk routine
+whatever the queue mode:
+
+	if (free < xdpsq->thresh)
+		free += idpf_xdpsq_complete(xdpsq, xdpsq->thresh);
+
+idpf_xdpsq_complete() builds:
+
+	struct libeth_cq_pp cp = {
+		.dev	= xdpsq->dev,
+
+For completed LIBETH_SQE_XDP_XMIT and LIBETH_SQE_XDP_XMIT_FRAG SQEs,
+__libeth_xdp_complete_tx() then calls:
+
+		dma_unmap_page(cp->dev, dma_unmap_addr(sqe, dma),
+			       dma_unmap_len(sqe, len), DMA_TO_DEVICE);
+
+Does that hand a struct xsk_buff_pool to the DMA API as a struct device?
+The DMA ops, IOMMU and swiotlb lookups would then read fields out of pool
+memory.
+
+In the same loop, XSk xmit SQEs are EMPTY. __libeth_xdp_complete_tx()
+returns early for them, and next_to_clean moves past them, but
+xsk_tx_completed() is never called. Would the completion ring entries
+reserved for those frames be lost?
+
+idpf_xsksq_complete() follows the intended rules: it uses
+xdpsq->pool->dev and reports EMPTY slots. No patch in this series changes
+idpf_xdp_tx_prep(), idpf_xdpsq_complete() or idpf_xdp_xmit().
+
+>  
+>  		cp->xss->packets++;
+>  		cp->xss->bytes += sqe->bytes;
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204142030.626820-1-bjorn%40kernel.org
