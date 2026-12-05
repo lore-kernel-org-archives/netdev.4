@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466308;
-	b=IvDmupCxgtxPhP4NXKtPrY72Uilc/jb/suBGZN3z+1pz8nEvmn4kvvXF+aLszrnDclsE
-	 kR58dtSbE8LYS6DQGgbMy1m9uHkyk/0LjB5JMqUuPDdk85W65NewJzYmmfGcp8LYYEuEu
-	 yIJ8DqgpALd77j320nENrP+eeMyBcKE1EM8ruFWBMMYOGAVVaOiuKHJX2VIOFYtoeyhtw
-	 /1DSf+qlWJ5q0/F+nSVCYQ+vNGwdYZ6JVSssSFeTJefe6qp9TQ9osCKLPSU8Pabgr4qER
-	 Z6daJPs5H159hmnjw0OmTMjoDfvScMEYVJwd3RqiLJ8SYzFliWYNgSVzSmmRaz5/uGw==
+	t=1796466338;
+	b=xCBJpVcDYeMNcE4Lcs83k9YJSybJeobtutzQ4V2TH3TN/iWe3J8jP6LmRk02C56zYeQq
+	 Nm1w8ML4sG7DU7yk4SLOg8AfXnW7dI1WePE64dNsRV7kiaRPWogUwPX39qKM08UwTuRE8
+	 BzfLERbfzx5cxIkn+2eQVPpMrDz1O4wbk7qyN6Ry8CuWegARWyYzyVWvUzwBQ5R3ah1Ye
+	 Drz/6ocGsm2PwEFz+M2SzDuok4sbCM0UKHDyC1NQxPs3BQpiddncSil3rZEjoecqYw2VW
+	 Z37BsAPU6s5zVvG/WDW+iCh6fA970s+yJJJZTWyb0tMv/0ZUua2Vk+4sWRsOE0tEOSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-	b=UjgI0FnEIklUiDy+pG0EwIdsSSbl3GwtTYAw0PP+OsN71sZQMw7vQUSbBnmjfuNmnNMt
-	 oM/5GDI0g37e/9A/9i94uVIhnLiqT3RHjfpwdNltdPB9pCfXE2hBKOsTZhHlP3nTjxN1h
-	 oMdKbw5W4qaE31OcEtDlzKF/5SSPvniFqDrGUdghda7XZmDfaY8Wj/7RwBjNsL3cNtRnB
-	 iyf7DBo3IXYBGkqHF3w73zUGhz2oouUvNM4fTowyD7V9h2sMQT9TOBKBGqkNl1fXQQmPU
-	 E5cGv+7wV9PyBp3xIYvbDMIG8X5tJp2wGF6ExsNnoPCxwDNGJ4EHixsqoE2q3SILwlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466338;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
+	b=ofRCxI0q+gR73yqRWrHMhtRXx/WG5YsIhxyC8/xzt1lnOr7fvLmWY5Dyt8Qtbi4+0yFo
+	 Lkzt0cWp6CXAXm9LMyovpC+b9zYLMY/yjJdVZ2lDDxwKrdfnhKTib7Xdou+ar6rW0nk3x
+	 3X13mYYB0uBq7EwA2mGk0Hh+8BpT/+eok9sgJWIvopxAh2adHgtgiNrOCT0DEJeHlMEcW
+	 73bQKrSxW+H0ZcLIB8CcYiEstcKGd9cZVdKaJKephVhF/duyQb1xdcsNfQ9jiNUygDVJJ
+	 uWlTjTTEdquwhU4eLPQhAfzPjzDrkNfpNJhc7eUZb8uUvcfJvEhEpjc4llzxUa0W34g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYE4ECpE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C652606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 10:25:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYE4ECpE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796466337;
+	b=vH8wubzFpkt85GCZQ2lrbuc4IyFkOKLkWGImZ7yNu4IlVA8VbofsaF2UkQ4LgWKX/6+b
+	 T/ditH7PoQMGvbdEcXtlsKYyaEA3ygtSh6LNPhU2tzbCtilrBBVZuDtFG/UbOSXzVS36w
+	 RrL946HRzK557oeAAnhjc59Xy1S8Q62RJ1zlRmmyy6VRIEykLyWfCeV7n1A9xZjG7NxQH
+	 aKYfca4q89aLslUj2MCnWSxy7HRgPeMoWTfPJS7xiEdPdtlfwh5TugGNhVw+jNa4vn0mv
+	 fyXQWABwbsytJbJhVRt1Lx0Gs5i9ojpNYcbDtZpjFaex64iQp5R6hAbEBAv4nsAhFfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796466337;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
+	b=wY3REi33knLsSKkKc3OlQ0SoNJ/lw1K8VzZX5x5HjmpwVGeNi6jXC+9vy/+QWZOVFpmA
+	 inw/DyE3xYcYCHvo84+HGmBqghoPNJuh9aV2bCRbnNNEcnCmcMwcFjYMi3qn/d9jrU/ja
+	 BADo8tAud2y1UO39RscztudzCYeLUMSCtSoMtDKoCgTwcWMtu6lEF+EL3SYa0D41Uspco
+	 gBUJm/g9ekQM8rXuGKd10bpHNiJYmPYyhbjdyHZGP/IPgvivSryZkvi8YrdnSdTpP0Kby
+	 rYMu35gBjc3BFtuIEcp7jDgM04pSUsM5qAbvdJk8EF4ubhk3aAdvYGFVK/mJIZQyu6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A66A606A333
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 10:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A66A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4d86f5328so12715427b3.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 02:25:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466307; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bnFGRSFotepwbc62B+oJmLsEk0n4iWzACBSEZFOEh04wQXwwaTrpDSybqdKWAE7kcl
-         +RQWA+TJcgQaOP6aGhnz6U4zfiP+2rQJzzB1v6H6CeChxW8ESliAltp+X3SMPcM2CtbO
-         ARzn5fkP2FrR/CmKB2/baaM3hxm7lzh24vDAED0Jz29GLogZW4upoCcqJpgwijCTm8hz
-         cSdEaLoRvbCtS1VSb9W6vNqpE/D/p+mr+SpTyUf98UtYs+evSW6xfht/vH5cr/yKpGXa
-         O3eArj3zrOTYENBMgW6s/g4vewfvxOFw/vr9KBmFNQ1MADSL9XDD4QXAQTGXpYElaiSO
-         a/6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        fh=oPYRS5AhfJk7luXcFSK48vciNxZjKWjzj/T5EPXMSUw=;
-        b=Rlt2C0NV7r7GdK4O02ewj2cNGSQSd480AAqt0HcaN+LS8hD1IEa4uQsIkU0LfS/MHw
-         u6FfeqCuU18NPbwsToIZGupLlHopVO9xClVhMeJV0e1a6Gf8DzP/Z23DY/eiGQkTnOu6
-         /bTEAZitJ3MHiWVeTyFJgotmH/hkqDxOIUMbBO8+tX6qzuU+O7iVK3PQjPypNtaztCTQ
-         wCxBuZHYVLUBvwddivCap23Mn81TDNF6MfCKMC+9CrqRHA5ZEDqixFNWgAh8mdAkBJ50
-         eSlB9VSy2o69Q0ebtTDw3w2aMge59TfED3dYGVraZPoisGS9mt98bp8SH1CnFaP1kr4n
-         8C9g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466307; x=1797071107; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=C2tjiQWO2DokFd2lAUv/W/tcWuqZf3SdPF28aVOVlLKCRgwqXW1QHH/6nkImkR8VwJ
-         QZajAxLmn9ubCOHXgOwqyOrbB/tEFhVQuE9rOZULWGP4ZZYBC4y1GyAEJyTIzJP73J1D
-         jsYMkr073GVQsSdBelLzqLK8dHujuK9kfvpqHcHArU3Jve2YE41X1YVZlPZybSblOTTn
-         oFOeEhSIbsn4A2fFKCSPuNU8Lt7FT47dftQd3QhpFvkmM75fz52G123ch4cRJZQyAWXb
-         v+229ycgSfztQ0atxd6ipxjXNAjUyVpfLzjEoKnn0IEO2DKYzFXZa17YPP5avH1phn21
-         k8TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466307; x=1797071107;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=f86b+00UMHZmpk5/mA8apzWEkeZt9+gupa+HdZT7Vw9ExKPJJ8iXOmTP04S1yCHPmP
-         vgPvhKqJ5XeKhZqAhi4RdovIo1ah0aiPtKsYjsv5mLs2U7sH+HrTw50QexMpdairpHBZ
-         yo4aVC5lRQ5qhSvH2HzmWat+zzrUTkB7sx2olFQAtVh99LcqaMYO31xFfKiyqZW0RCeF
-         xQ+mkz3k4CAwFreOBMcsUEylNjbfN6QvpnfzunkfNsP7djJF9z/D51PB2Yp33SA60YUA
-         Niupf/cocNSSLWGD4zpm6KdT96A8EyHFBd1EVGIhuODLSvD/pcMdJiipMa1h81Tts66F
-         lfpg==
-X-Forwarded-Encrypted: i=1; AL+hErGDgQVl9Cb7pl6var7wmz/H0ulN2iFmdXFBYcf8E7cwy+bDdxXLcUqvkMBpzSyRGJWr8+2rSSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9GT0W8snCyIs0bnYVpSpo4cmNGgDCZ3X05sMaf+HmEQeAJ7ch
-	uz3qY+ZzrtDobJF9rCtqteleF87mz2aDgt7fFrGvdJUa0Dj7ksocLzx7C57f/MmrI8RT0uDFOzr
-	SgDModZrozeArZP7nv3tsinVXj0WHaeQ=
-X-Gm-Gg: AZFdTZdfbmAN2J+V+hRwnyvSSlDNkG7m7oTMcYsqeml6hAOEetfsm121dGeDhcn8AT6
-	3RiXIhPvw6OstvkLohJ3HKHdZ+1mp48guoxweEQCQEtyKHdo29JNyqdjmMS8P+jjYqx0AcDHyew
-	UOSShgonXYyvedFucWfTfunJ6KzU5IM6oRq578m8/Rq9z4ZTr6Sx7VzhdeOCQQQInN0OutTTxwq
-	a8qa85mfqrWtQMJ2pMVpOwSX4dYZqb0/rfsAyVnSKBC3nO7sf35ENs5BpAke9SJ49MCH2eH9HZv
-	T8gtTSN06o+e34eVC2XrtNY7KycCFjXZGhVSNlm21LceB1EuMBAlzEsFO9eEq5JvtriQYYffod3
-	qNO9OcomLtflqjq67+hqqhUFt6+vQDRYhZ6AwOQ3grBE8RNT455ISeAkg7FDEGg91l4gx68k=
-X-Received: by 2002:a05:690c:6284:b0:8b4:cd96:e2e1 with SMTP id
- 00721157ae682-8b659dc869fmr27087597b3.3.1796466306864; Sat, 05 Dec 2026
- 02:25:06 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4612F1F00A07;
+	Sat,  5 Dec 2026 10:25:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796466337;
+	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EYE4ECpE2HrogdiIM7mG4KOfIiKwTACZS2crIrK8hWO8phqHbnleQ1iJn+q8pWXTf
+	 0CBK2GLg2eoGrPKJDrvxoHygW00i1NNwjBThHrsBeni7tXSLtLwvjdZKhxDZ2As/VC
+	 tDbZFl2mT1DUZHeKT6Ue73M/oRIDGwz++MHHcpe39U6+GG0CkJYGHHcLK5U1XRiA7z
+	 aZy9FAk0c5LhOcIi2l+2GAyNgRQ/E8gqZHlMLS+wLxvPFQ/yfuRFGwznDoWJZ0ONFb
+	 RUTxDmHEu+VXMuwJR5HoMwAxwI7LYCYxs3FRZGu5Z2qyCYiU5no4RheWW6lca3gvly
+	 gLYOue2bdibAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CE98A5026D;
+	Sat,  5 Dec 2026 10:25:36 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,86 +79,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
- <CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com>
- <axNoQfXHYj0K1nOl@google.com> <CAMw=ZnTZp_MZKfi4mfwA-A0PXWu5rgRtYuzVYRe8p-RfaMKjaA@mail.gmail.com>
- <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-In-Reply-To: <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-From: Luca Boccassi <luca.boccassi@gmail.com>
-Date: Sat, 5 Dec 2026 10:24:55 +0000
-X-Gm-Features: Aa3M54qiCyb7UR69X4gC7FX5PYVx3eFJ3TUxOdwsw-N_KoyJkhVcH37JYwtHB0Q
-Message-ID: <CAMw=ZnQ055NOk0iiSqO+x8=h47so=dkimfZseU7eLW=4DsHG8Q@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>, paul@paul-moore.com, andrii@kernel.org, 
-	ast@kernel.org, bpf@vger.kernel.org, casey@schaufler-ca.com, 
-	daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, haoluo@google.com, 
-	jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
-	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
-	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
-	stephen.smalley.work@gmail.com, yonghong.song@linux.dev, 
-	Lennart Poettering <lennart@poettering.net>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-sched-taprio2-v1-1-09c11317bcad@certik.com>
+X-B4-Tracking: v=1; b=H4sIAMjlE2sC/yWM0QrCMBAEf6Xcs4EmVkF/RXy4JKs9kaTkogil/
+ 26ijzPszkqKIlA6DysVvEUlpwZ2N1CYOd1hJDYmN7qjdePBaJgRTeWlSHaGLU4+Wt5PmKh9loK
+ bfH69CyVUuv6lvvwDofZSn3lWGF84hbkrRYo156fpnrbtCxWzRueWAAAA
+X-Change-ID: 20261205-sched-taprio2-a1e9bd1a34e4
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 02:18:00 +0000
+Subject: [PATCH net] net/sched: taprio: check the usable txtime window
+To: netdev@vger.kernel.org
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+ vedang.patel@intel.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796466120; l=2882;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=h0bki+YXa1Zf/sebrIZBidEvykQn62wscKICGl2rAPk=;
+ b=7hJieCNjv6Utq0Ro1TGqWrEPWzityC7Tjl59kT2b5ACAW58wS4C6aiNYsqnoif2pDjVQEQWxF
+ jNr/wH9W8KCBAEmjUb8xjxZSs+xtTdBzwQQ1YUvXb/SH1WFDIr4oVsx
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-On Sat, 5 Dec 2026 at 10:14, Christian Brauner <brauner@kernel.org> wrote:
->
-> On Sat, Dec 05, 2026 at 01:42:24AM +0000, Luca Boccassi wrote:
-> > On Sat, 5 Dec 2026 at 01:29, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > >
-> > > On Sat, 05 Dec 2026 01:15:00 +0000, Luca Boccassi wrote:
-> > > > On Sat, 5 Dec 2026 at 01:07, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > > > >
-> > > > > On Fri, 04 Dec 2026 16:34:05 +0000, luca.boccassi@gmail.com wrote:
-> > > > > > Hi Kuniyuki,
-> > > > > >
-> > > > > > Is there any update on this series? It turns out it's something we really, really need in systemd as well...
-> > > > >
-> > > > > Hmmm ... ??
-> > > > >
-> > > > > I remember Christian and Lennart didn't want the filtering
-> > > > > capability with BPF and rather preferred just a socket option
-> > > > > for all or nothing.
-> > > > >
-> > > > > What has been changed then ?  Any context ?
-> > > >
-> > > > I wasn't part of those talks, but what happened is that AI tools
-> > > > figured out FUSE exists, and our security issue tracker is keeling
-> > > > over :-)
-> > > > So we really need to be able to install sender-side filters to stop
-> > > > certain types of FDs, like FUSE ones, from being sent in the first
-> > > > place...
-> > >
-> > > What's the preferred API ?
-> > >
-> > > e.g. the app wants to preserve fd order, etc.
-> >
-> > Given the typical way these protocols are constructed is that an index
-> > of each FD to identify it is passed in some custom format in the
-> > message buffer, which means it's unrealistic the filter could do
-> > something about it, I think the sensible way would be to preserve the
-> > order, and if the Nth FD is dropped, every (eventual) FD past it is
-> > dropped as well, and the FD counter is updated to reflect this? The
-> > in-band index is typically checked against the received FD count, so
-> > this should work out of the box.
-> >
-> > E.g. if 4 FDs are sent, and the filter drops the 2nd, the 3rd and 4th
-> > are dropped too, while the 1st one still goes through, and the message
-> > has a FD count of 1.
->
-> That makes the API less useful. I would also like to use it to do
-> request filtering. Say someone sends me a file with a socket xattr set
-> or a pidfd xattr set - both of which can be read locklessly - then I
-> want to reject the file descriptors for requests I don't intend to
-> handle based on that xattr (and not for security reasons per se). They
-> can be in the middle of the array. So we should simply set a -EBADF
-> sentinel for the fds for the files that we dropped. Then the order is
-> preserved naturally. We should probably also raise a flag so that the
-> receiver can see that fds were dropped and said flag shouldn't indicate
-> failure.
+From: Dickson Wu <dickson.wu@certik.com>
 
-I didn't know swapping the fd for EBADF was possible, that sounds
-indeed better yes
+In txtime-assist mode, find_entry_to_transmit() compares a packet's
+transmission time with the configured entry interval. A cycle can end
+an entry earlier, leaving a window shorter than the packet. The
+function still selects that entry, and get_packet_txtime() retries
+one cycle at a time while holding the qdisc lock. It never finds a
+window that fits.
+
+The search also considers an entry starting exactly at the cycle end,
+even though the schedule restarts at its first entry there. Stop the
+search at the cycle boundary and compare against the usable window.
+A packet that fits no active entry then takes the existing drop path.
+
+An unprivileged user can trigger the lockup in a user and network
+namespace with one packet. A peer can trigger it by eliciting a large
+reply when the host has such a schedule configured.
+
+A reproducer is available on request.
+
+Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Tested on net e9d78fc6741a in KVM (x86_64), as an unprivileged user in
+a user namespace:
+- one taprio entry cut short by the cycle time, txtime-assist mode, one
+  1400-byte send: base stalls in find_entry_to_transmit() with an RCU
+  stall report; patched drops the packet and the guest stays responsive.
+- two-entry schedule, large ping from a peer: base stalls; patched
+  answers a small ping and drops the large reply.
+- equal-cycle controls transmit normally on both kernels.
+- tdc taprio tests: same results on both kernels (10 pass, 2 fail
+  because CBS is unavailable in the guest, 2 skip).
+- W=1 build of sch_taprio.o, no warnings.
+
+A dropped GSO segment is still counted twice in the qdisc drop stats:
+taprio_enqueue_segmented() adds a drop after qdisc_drop() already
+counted it. That predates this patch (it happens for segments over
+max_sdu or longer than every entry) and is left for a separate fix.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
+
+ net/sched/sch_taprio.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
+index 4f69ef3d847a..ee8a8a7022f8 100644
+--- a/net/sched/sch_taprio.c
++++ b/net/sched/sch_taprio.c
+@@ -364,11 +364,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
+ 		curr_intv_end = get_interval_end_time(sched, admin, entry,
+ 						      curr_intv_start);
+ 
+-		if (ktime_after(curr_intv_start, cycle_end))
++		if (!ktime_before(curr_intv_start, cycle_end))
+ 			break;
+ 
+ 		if (!(entry->gate_mask & BIT(tc)) ||
+-		    packet_transmit_time > entry->interval)
++		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
+ 			continue;
+ 
+ 		txtime = entry->next_txtime;
+-- 
+2.43.0
+
+
