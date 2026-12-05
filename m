@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491369;
-	b=dNmFuxixbYh5WLh16+CeGYNLRLUDCXAXN2B18psRGi7YDj5ePkMcvTs0hpHGGQsgPegF
-	 lOzV0dKDhHeF8t1srCQgA+xQrD6Fjty+srMxY0W97bNVf1gSOG3NAT3Q2I+Byv3ndSuf4
-	 NjkCpRiOhQ5HnTu1uO00KG+vPV6CG5T/7aymfp7XmvV7KEUSYWDuLcYLxzvGrCjFWR14+
-	 A3zdrZHFFTBfQ9Fo7PHy/tZT7ZOjioSABeR3YAsZLgsH3hxs+Xc0104RCMPnV7hQyc2b1
-	 c96pTwEuBAWC60+To6uM9ezQ8I/kGu9O1k1RtHlMO6w7Mty9AvJCalltn9zfqwMu6Zw==
+	t=1796491374;
+	b=CcXGzoRcneagRUdlNFGQY5t2pCC+xj0HSbIM/jFum7WwSVuQoJR2bIdSM9d9X4qkqOlV
+	 sHOS/ljuesoTU6pstWtUoHWB0bytzxN1M4qPNb/MpU+f9Jby9RMSc8seqYT3hG/qPIy0+
+	 RbOR00cJzVQPsuD7Pv4SDrZ+692b0XvgY9lOqhWdOknuiMksRnmxW1T/VEvzg0VDQll8T
+	 Kl5lt9WNm5enD1Lfp+h86vxULgfhYPm2Q4xFEL+ukmTngwrhrFbenVFbm3iH75O0hmkkh
+	 nKTvdx75JpfeGCOOW2REWjPWpu37LUZ9J4wO52RNS7gN4+MyLZeCszSL9p0hC7xqJdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491374;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
-	b=JTuYqzmFlz2PTVCv25Gw5P7/sS15ZT9gZf+m/R10b7C+iSnbcN/WNHPwugJBq/wdN6vC
-	 u8prk8EG6aHNeaz6dCqv1onz0c8YTwWEG1Td12EQ8JwbG+QumrOFL5WWTbDHb2A2JaXTM
-	 xDKe/jWmoFwcP9WzarpeTb2BSCuUHF9JI+x1yKMVmnzkscNxVgNeUTHZmjjExAFExR6Rb
-	 Z10mEf6pQus20e+KZ4JvMz67Ypo7DQfWbVtw8NtoBvgoYkvU+CX3phqmeUXwn5+0vVMc6
-	 FOIJv9V34IJMlArSuo58l/WIUS1s22ALpTsmZlQDvIdR83MBW8cD3arYfpUR2o0ypHg==
+	bh=sMeMzEf7xkuSpWsnUVAXUmg9Tsbi9qlCNNlK1EdMteM=;
+	b=MrzxkURW4jnXknQi8OmiOTzRXaO1qRyRC3GBeVnxUmCkJ04JuRFhjh6KA74IdOp97+qJ
+	 zB3Vk776kVSdMfBBYTLaKHPRfVhQljQiXBtvkhs7bQsDkv4tqNy3d7Rtzg/wTxFieHbLf
+	 GVaEZY/rtCQcegiszGXAxsTKBmFGimwb5x2G9Oba40r3ajCcz/TMNneXE4L+Ctz1XhS6W
+	 I6ob2vfqvRevv4v3L6lysZHEzl9wLby7jWcxH4o/TBZbm1EUqgFFznZHL6RlY0KAqtCVe
+	 r4lU+n+x0k5KA6Es6NcIXpzFtcFP/K7NZIKIL9zL5KbptW9ruE/aRyDUPIhww9/5+Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6cj6hqh;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FOc/jDvu";
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202CB606A332
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202CB606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54508606A332
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54508606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6cj6hqh
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1319511a91.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:22:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FOc/jDvu
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso1270130a91.3
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:22:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491368; x=1797096168; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796491374; x=1797096174; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
-        b=x6cj6hqhSSESoUkcXmDC7cDEr+I7XYKjjp8tAn3GJukB5bZ6jYu3oC3baCctz/U2tf
-         tO8CDnM3AcnkyAM+2s3KhVWFRJekvcriIXWHFiEt2UWyoNAG61mKDhjL2tOITHIku4bZ
-         Mo4j1J49kTgOHKuqyRxOvaWHg+8aUrsjNvDTFcNw9gF8kpYaT3NQufHV1WVL6ZnyQqJL
-         YhEgCYpltMSLWpMLh9iUSuFc+PhlCffhTTRZv9MwO6/bCCMAyZPWLUFpu1gIEZMWNcE0
-         2Wx2QxBgBWDM+MrwDOFCAnP1R/4j3D+Dzffs3xsRE16nj96449cKNCFVeK8QOcCcFste
-         hYtg==
+        bh=sMeMzEf7xkuSpWsnUVAXUmg9Tsbi9qlCNNlK1EdMteM=;
+        b=FOc/jDvuPIpbhMSdPjpyNeV2w7RLk2wAfnbKX3dR19KU2UvQQXIHWOOA/MOtuuhBx4
+         P61A0H2eLCd3jeNL9O7f6S6CVD1i4GIsDetolN2z1rwXFEhNwEH6X/4bswG7h4JaDN0R
+         S4N3ZyUYWRbYiya6AV7+RMZztXa5rT9Q+ndZVU+4CECdI88yE+wKm0aV85P7VMfzngB6
+         /adli4PETyfyqHK5DdFVRrErK5sC117jiq9JTyEK5+ZnZRvMRmbMaId634pZ6bY2Ukap
+         YILRtaJ7tNsfN9fvg0S/hhlryOWjlEKCCjNK220qBj40uay+HIL4Xg9KYkTH5jIECRgg
+         qPeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491368; x=1797096168;
+        d=1e100.net; s=20260707; t=1796491374; x=1797096174;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
-        b=s/v5OBVIKGjSZBc/kV4O2hixZfxwmqKK7FfQz2tIvBArE3IJcTmvZz6CR0DO2exxfZ
-         l/Z+9nkWo6+7ZL+loDPA/eF8lpWbNWr84cTjqfdTMZvsG03ilaY8S/ti8yuGa4Harps6
-         uyd2dkLsb0v3cVMW6gPH/A0Sg1UKbbzZT4Ymlqtf2YheFUUoCyLaDqwgFbb7fGYJxmpH
-         It1+VFgx5pO6vs+Rc72K70kxlZ58Y8bggLUBnu0EXrttF/nASI00GPZV8sCYoYgBGoKo
-         D9KfJhU+VZYNAE+dgeoOq4uW/z2g+2ZbxQMnMttn6GmuH4B6X4KCN3VFyYaZQx0GriPQ
-         nVlw==
-X-Gm-Message-State: AB4q+uHXHVz1lZWRwOCCQEgLg62G3qIb3HA06Q3OeMnWqlu2YwZUYRX+
-	UJQH5dGysM7C8v7SWs82CeCIHGBTc/Tm96u9Jc1LaMP14PMlhlvVHaHt
-X-Gm-Gg: AZFdTZeg+Z4UbdIa+auulldk4KAlKUT+tByzqTJvbirIJIunovMe50bvWeizasFEHKB
-	oGpss2o8rWiPsl8p2OT6+8r5Z3ch3Kg8PMIUdmB4/XPrmAqJaqqN4jPEGMP7TGyo87aulVHOnL1
-	szdcW7X01XThBNOqOV+IZEGkChUgQ23mOVWlec6ZTt70M03i0cwH/59u27Xbc3mxGvK8Du6hoPc
-	+WkfFNRgsMYrNLKFiHIrTPgntzWur3WI6URt3Vz/xD+pKE0sAngH6BHkh9J5udf1X+m6PhVaiX3
-	CzjGOIxZLPkEkDc1t+kIolE6gf9kvE9nvFz1Kuw45VxBz+ZA3myBqt4hOwcjcd7fHCMQVoKLxdE
-	O2sysf+WPgGTDatze0cJMZZbHTdipDDd8rqS2sg9vEdvCJCA9s0rG6lCjGFXBVGJTA2utAw4xVZ
-	D0LX2bDCiKhA9ZYoBLht37EsMpefzzbnxiwOKF+bgxGBj3T/ZoO28CMKbKezx41SEVh0kvk8Fmf
-	FsZ9+P6zelRWW7l5PNMHT0LuZP7JbZMgMLNGlTC8gtojFGTRVy2zGC/gm9cjglQZaeyxBxdyH++
-	j3KvvJg7EcSK1KA3eq5IB6OAo3NQqEXIK4JoQq9sD1KrjKyahT/8cK3fOhmGcJ9IWslEreSk07U
-	nIicT0mNgunwjtK4BPnjLYzvWrv+jSWP8X1KymyxsZYhw
-X-Received: by 2002:a17:90b:4a06:b0:3b4:d22:8601 with SMTP id 98e67ed59e1d1-3b5e063ed41mr5536825a91.23.1796491368537;
-        Sat, 05 Dec 2026 09:22:48 -0800 (PST)
+        bh=sMeMzEf7xkuSpWsnUVAXUmg9Tsbi9qlCNNlK1EdMteM=;
+        b=oTAL55X/R3ImOzc8C6WSu+NgjCybQ3XKRGkk9GPpAaNN/FkN1D9corjxk5k816KZo2
+         AX8sKmervQZ7hgG0eSlbJfCM/fE0QEmqSSKnC2lwPj0aI5SctKw4YjmoM+t4FUvdHoGp
+         BqKFk7e3UN56RXLdmddRZS43+aRqy2X1WBaf3zp6MLcn+uvy2I0BpdvHYFoQ9XMYmMzR
+         JcP3dRBTU+hOagWYMzaV2z3c6/cX3wJu0jnWvjIBrzENh5f8PkuAof5fnWZLlto5uT8N
+         Qi9hPUCt6rV+ThKI8KG3SmcSOjm+LtfMqjct4147TiAMsb1Ls3JV3pUMqMiHwjtKgeWv
+         tGAA==
+X-Gm-Message-State: AB4q+uEDk4xdLhKQTAO45usLWyac2avcuGr6TbeovXOfVu4MPkxcPPqP
+	9Evi/pajZGS+UF63QPKCiKyFD63cbBoR1eWsMNnfVI9MHqL5pnbQI7Hc
+X-Gm-Gg: AZFdTZdrfi/8BGGQ2R9TDNmOYTlv2GodqhbYUbaDl+eYyKsoJhMmANz60e2WPRB5xUC
+	27ACNHLDqOprmLFOKpeafAB2q40noq03xTi11lYSlDNxSy4GZAUXi5n8gwKLduoLoAr/3xHGb3M
+	/aqxPwO4XX6mKSXSlp8wjx3EZg5TH4dfD/pXdR1aJ1INRR918wC5ghl5E/aKrEHWLclEz1op784
+	OSiJOwBUJqFrApKcETpbxmlK8dlyTDtBHfWsMXs96ltwuooAsQ9s/so3pF3dts6NpquIMbBipdj
+	MxUnctD4eULUI1h91zCflkrIq07efLhF5FOHhM1c4/ctPyUoATX+DsfnTxEXGfnDPLmHd5/8qaG
+	RFT6bRj/9mGsjDmKw2Dx2ifHs0zD5xgnyef8pvpIXmdslq2UNgBTbJC70zjHbuFMt/JfMfWoY24
+	kF/zyaPKD3uQUcM/6ka8rRKkw57zU9nyfLNsDdZanLaE7wnycX7XbR0czGyhsXgsJtJbciR6mt5
+	nBIlYExNJph33xQnAOCiwR2As9OX081qL7ZfypG2/3pyuI1NI5kYZOpBhDvOlAcRxjmoZHJKer+
+	h6Cmgmjmv34xQ3TCvLeuMq0cbJtA9EIKFYkPpgNIfW6INtCneWkJMLgrMVvIyQ7R4y/FDlT/k7F
+	RbIPr3KXDyCOCu+uSUFeKi+VCuncJqsGtnfBIatSRpXN7
+X-Received: by 2002:a17:90b:1d45:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b5e054c21emr5171119a91.4.1796491373749;
+        Sat, 05 Dec 2026 09:22:53 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.43
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:22:48 -0800 (PST)
+        Sat, 05 Dec 2026 09:22:53 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -99,9 +99,9 @@ Cc: netdev@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Gleb Pesin <dormancygrace@gmail.com>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add ralink,rt3883-eth
-Date: Sun,  6 Dec 2026 01:21:45 +0800
-Message-ID: <20261205172152.3142989-7-hjf3108@gmail.com>
+Subject: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+Date: Sun,  6 Dec 2026 01:21:46 +0800
+Message-ID: <20261205172152.3142989-8-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
@@ -116,71 +116,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RT3883 frame engine is the older Ralink one. It has a single
-interrupt, clock and reset, and like the rt5350 one, no ethsys syscon
-and no WED.
+Prepare for RT3883, which requires the fe clock.
 
-Add ralink,rt3883-eth to the Ralink compatibles, with these limits.
+required_clks is a u64, but mtk_probe() tests it with BIT().
+With fe (11) required, along with top_netsys_warp_sel (43),
+the probe fails.
+
+Use BIT_ULL().
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- .../devicetree/bindings/net/mediatek,net.yaml | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-index a7291852bf..5c3ec3b3a4 100644
---- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
-+++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-@@ -25,6 +25,7 @@ properties:
-       - mediatek,mt7981-eth
-       - mediatek,mt7986-eth
-       - mediatek,mt7988-eth
-+      - ralink,rt3883-eth
-       - ralink,rt5350-eth
- 
-   reg:
-@@ -440,11 +441,41 @@ allOf:
-         mediatek,wed:
-           minItems: 2
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: ralink,rt3883-eth
-+    then:
-+      properties:
-+        interrupts:
-+          maxItems: 1
-+
-+        interrupt-names:
-+          maxItems: 1
-+
-+        clocks:
-+          maxItems: 1
-+
-+        clock-names:
-+          items:
-+            - const: fe
-+
-+        resets:
-+          maxItems: 1
-+
-+        reset-names:
-+          maxItems: 1
-+
-+      required:
-+        - resets
-+
-   - if:
-       properties:
-         compatible:
-           contains:
-             enum:
-+              - ralink,rt3883-eth
-               - ralink,rt5350-eth
-     then:
-       properties:
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 4099d7c426..83a829bfa0 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -5266,7 +5266,7 @@ static int mtk_probe(struct platform_device *pdev)
+ 				err = -EPROBE_DEFER;
+ 				goto err_wed_exit;
+ 			}
+-			if (eth->soc->required_clks & BIT(i)) {
++			if (eth->soc->required_clks & BIT_ULL(i)) {
+ 				dev_err(&pdev->dev, "clock %s not found\n",
+ 					mtk_clks_source_name[i]);
+ 				err = -EINVAL;
 -- 
 2.53.0
 
