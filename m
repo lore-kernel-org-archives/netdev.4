@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796509372;
-	b=rlhjBwRxPSIbfoWLVSHLiGkbYoPPDGkDoTsrRqbZina43sR5DSKDElcAlJe+7iH/+pA8
-	 eeJhZKJI1tjdAhj5lKYEuz0VEAXNto53buD7cMIzlVAXpuaL55mYc0tGHg1dL0V8hQQKz
-	 tFk1y/vPhsqgZZFvK0w6ATV/kecGJplrOglu/I2Nldz4jlZe3DFiDiwxGy2u/2VZ1aPPQ
-	 oiD7ZTHKsQpjMaXQkrSUZyBmQvMJjyQEmGrzm7mWgWoJqApNKXEnbdu0rRc58r00f+dlm
-	 HGhmWbUUSTuLnIL+8HGNzpMk6z8s3pl5rjDAmhcAXzsVbAVt30oHYFNVWs8TxtFuAFw==
+	t=1796509746;
+	b=R7VQJpjbGAtOwR/EbZeRuTdUhTe97/rzotgsLr9ZqbHjvBJDRbzvF5ugYWP7PcedaUcY
+	 w0yF/r6mGhIiCqnvEIVQkmV5brZHmN6pelfBpYBHYXcuZJDS6xdDsO2eLEXxi0p9/w67u
+	 SLmFKg9ORPusNQq5qnpUHnY8OPZbx5a9kUbu7KvarLLGHY+zlWhXp4bebbZRkZ6R7M8q3
+	 zW3FOJ2jUDIbJ5eh/mNmSHkm/eeXqgYDSvCIw6p+PGjhoCCZOk7pxNpyHv08cGO9hP+Lc
+	 AolAoTRQUCLTWYOmE173zJ+EGEg7HUutUHmZpoelPIGoKvGRNP/xvnLE4w+992MTHUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509746;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=0XX/w5UZasv82RlYS1ymhUyOLdRBWojEdlNGuF29NZc=;
-	b=YA5q9Wfb4FAL/fQ9wk5kQIMvourY87mEOD5CK9d9hj+ctO5MUrK4NpV9HQryaF2EW6rW
-	 voGlf64QD2WAd23U8mZB0zCg8EbsrTPigOi+aK66YY+mXmesN825DVkLqvnOS3S/zCwu9
-	 rODN+xCHqpoM2TAltaQtcneZdpUZp/bTT+JL+LHA/gLHvyUANFc0++zKnneNTR5d0sIom
-	 g6xKv/+nAudJ5526i/+FOY03mha33OCAXFLcMrF8udo15FqHzgVkgkUxSsck4M+I//eAU
-	 /duOMtMnhAMLpEiO7vvEDXMriVlrEWAWyhjAFU5ueX8VJI6xe5iPhAqe8//kGaCuBAw==
+	bh=WlHFEAK1hmZ9WZHy+auUFOPc2tcHsyUf0cKs1/fR16M=;
+	b=smPKHMuB1BMlJlu31b24b+w9kyUrzaMXeiyHaImx60KOtTnBdlFSSpxmT9yD6BYEvIZa
+	 sjzBh5sX/5EGc+VtDL8Cdu1JaYSTAxtXbNJQjta3VVKNAiJjDGx6bods5kKPIhBnOHxdU
+	 9rmM3z6vh1wJNHrLFm2u7xmTGVne+dun1C3F1YooZf8gdECj555F78iuv6AjfQgYNeyWd
+	 hydcJoTaIqxc4ZAthrsiRgxYf6X2O9a4z8lkANlxT7kRkS2QmVKO1UAKima/i+TNe+r1r
+	 DNgc4dpLSmASNnXcnUx9MJ31BAYofLN31Naka4IK4o7C6jOvtRxrbRMHRYgjFLzpXGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fH69LFfi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiYm3fN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFB2606A31F;
-	Sat,  5 Dec 2026 22:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1180D606A332;
+	Sat,  5 Dec 2026 22:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fH69LFfi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B325A1F0092B;
-	Sat,  5 Dec 2026 22:22:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiYm3fN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047D51F0092B;
+	Sat,  5 Dec 2026 22:29:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796509372;
-	bh=0XX/w5UZasv82RlYS1ymhUyOLdRBWojEdlNGuF29NZc=;
+	s=k20260515; t=1796509745;
+	bh=WlHFEAK1hmZ9WZHy+auUFOPc2tcHsyUf0cKs1/fR16M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fH69LFfiGMwQyFyGxEVCi0W5aTytqrUvl/u4aT8otJm9+HQRQJMoactrFCu8TiT2g
-	 EwQcNu9lA+yvdC18HPLyaLNB5GNL0ePl2vEfvWk8dqjV4dgIQBuyJp4u12XR5XEuvO
-	 yKw63zipX/Nr4WbnbXHd2Xkxsnb165VwvkzI2NtW28Bp+0zo0FDo4uEWEXAb3rN116
-	 jOVje33ww9hhRPxd6NX0j0yPUY9taC4JJpws3LGfea4A2lncyIE94GAtgInTmu110d
-	 bBMESjIjSCzItk1+TQUmmZjRvHHXmiRXIDrd2oko/4wnsCIQHFM0uK5wOCmvdNGxTf
-	 MxEGve2Oa2Cfg==
-Subject: Re: [PATCH net-next v4 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
+	b=cJiYm3fNYiJ3Lo4tVrOOREPavJvVTiHw+OLbeDQ/qcK0vXs1zsanQC9ZMIBvu/bNa
+	 zuTC3qx20yjhA/wefhnXF22Aw9uaqGhYPZKxwUaAB6NEDBWploVLJFVIt6FkhYNfZ+
+	 45QAgPCrxbnSEGlAr+VxFIfSGi+QkaXKI9WPXMZzu2tbuSMKV5QQpU6/EhI5l0sOLQ
+	 tFJB2h8TW6Lf/KEsVRo4L1nfJ4sNa1+g7yajbNSr1snKxyx7jU8D2ABwaWEyZtR5u/
+	 uQXlfPpF69IR8grgy22rn9SLKlZBOU7S+Sz7gNUsuPFqm3mLdOpqEiZgTZ0xniW7l4
+	 r7uZf+/vWZFQw==
+Subject: Re: [PATCH net-next v2 2/2] i40e: add devlink parameter for Flow
+ Director ATR sample rate
 From: netdev-bot+sashiko@kernel.org
-To: mail@birger-koblitz.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
-Date: Sat, 05 Dec 2026 22:22:51 +0000
-Message-ID: <179650937129.3148.9298321111140221071@kernel.org>
-In-Reply-To: <20261204-fcs-v4-2-32773b612c81@birger-koblitz.de>
-References: <20261204-fcs-v4-2-32773b612c81@birger-koblitz.de>
-X-sashiko-severity: High
+To: anthony.l.nguyen@intel.com
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
+ netdev@vger.kernel.org, mheib@redhat.com, przemyslaw.kitszel@intel.com,
+ jiri@resnulli.us, horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, linux-doc@vger.kernel.org
+Date: Sat, 05 Dec 2026 22:29:04 +0000
+Message-ID: <179650974454.3148.3078408674524339053@kernel.org>
+In-Reply-To: <20261204213811.3397760-3-anthony.l.nguyen@intel.com>
+References: <20261204213811.3397760-3-anthony.l.nguyen@intel.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 6 · Low: 5
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,449 +77,237 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The patch adds `struct mutex rx_ctl_mutex` to `struct
-  ax88179_data` (drivers/net/usb/ax88179_lib.h:295) and locks it in…
-- [High] The patch adds mutex_lock(&data->rx_ctl_mutex) to
-  ax88179_set_multicast() (drivers/net/usb/ax88179_lib.c:359-401).
-- [Medium] The commit message only covers the RXFCS/RXALL features, FCS-
-  aware length checks and new counters.
-- [Medium] The preceding commit 'net: usb: ax88179: Make receiving FCS on
-  AX88179A configurable', which carries a Fixes: tag, removed…
-- [Medium] In ax88179a_rx_fixup(), the RXALL handling and the new error
-  accounting are incomplete.
-- [Medium] In ax88179_set_multicast() (drivers/net/usb/ax88179_lib.c),
-  mutex_unlock(&data->rx_ctl_mutex) at line 401 comes before…
-- [Medium] ax88179_set_multicast() clears AX_RX_CTL_DROPCRCERR and re-
-  derives it from `net->features & (NETIF_F_RXFCS | NETIF_F_RXALL)`.
-- [Medium] net: usb: ax88179: unlocked AX_RX_CTL updates in reset() and
-  mac_link_up()
-- [Low] The patch mainly adds new user-visible functionality:
-  NETIF_F_RXFCS and NETIF_F_RXALL in hw_features for AX88179A…
-- [Low] In ax88179a_set_features(), WRITE_ONCE(ax179_data->rxctl, rxctl)
-  at ax88179a_devices.c:797 stores the new DROPCRCERR state before…
-- [Low] Whether a frame carries an FCS is fixed by the
-  AX_RX_CTL_DROPCRCERR setting at the moment the hardware receives it,…
-- [Low] ax88179a_mac_link_up() writes AX_RX_CTL_STOP at
-  ax88179a_devices.c:515 ('Stop RX/TX for link configuration') without…
-- [Low] The new increments of dev->net->stats.rx_dropped, rx_crc_errors
-  and rx_errors in ax88179a_rx_fixup() (ax88179a_devices.c:1089-1094)…
+- [Medium] Writing atr_sample_rate=0 through devlink adds a second,
+  undocumented way to turn ATR on and off, and the driver's existing ATR…
+- [Medium] i40e_atr_sample_rate_set() requests a full hardware Flow
+  Director table flush (__I40E_FD_FLUSH_REQUESTED) every time the value…
+- [Medium] i40e: unsynchronized FD flush race in
+  i40e_atr_sample_rate_set()
+- [Low] The new atr_sample_rate entry in
+  Documentation/networking/devlink/i40e.rst says "The sampling interval…
 
 --
 
-net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
+i40e: add devlink parameter for Flow Director ATR sample rate
 
-This patch advertises NETIF_F_RXFCS and NETIF_F_RXALL on the AX88179A. It
-toggles AX_RX_CTL_DROPCRCERR so the MAC keeps the FCS, and it accounts for
-the trailing FCS in the ax88179a_rx_fixup() length checks. It also counts
-dropped and bad-FCS frames and adds a new rx_ctl_mutex around AX_RX_CTL
-updates.
+This adds a runtime devlink parameter, atr_sample_rate. It sets
+pf->atr_sample_rate, which i40e_atr() uses as the Flow Director ATR
+sampling interval. Writing 0 disables ATR sampling and requests a Flow
+Director table flush, and the parameter is documented in
+Documentation/networking/devlink/i40e.rst.
 
-> Add NETIF_F_RXFCS and NETIF_F_RXALL features for
-> the AX88179A and take a trailing FCS into account for MTU
-> verification when checking packet length in rx_fixup().
->
-> Count dropped packets and those with incorrect FCS.
-
-[Severity: Medium]
-Should the commit message also describe the locking changes? The patch also
-does the following:
-
-  - adds rx_ctl_mutex ("protect AX_RX_CTL") to struct ax88179_data
-  - takes it in ax88179_set_multicast(), which ax88179_178a.c also uses
-    for the older AX88179/AX88178A devices
-  - makes the async AX_RX_CTL write use a stack copy (&rxctl) instead of
-    &data->rxctl
-
-The message doesn't say which race the mutex is meant to close. It also
-doesn't say that the older driver is affected. The two locking problems
-raised further down both come from this change.
-
-> Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
-
-[Severity: Low]
-This isn't a bug, but is this Fixes: tag accurate? Most of the patch is new
-functionality: NETIF_F_RXFCS/NETIF_F_RXALL in hw_features and new error
-counters. With default features the AX88179A strips the FCS, so the old
-length check in ax88179a_rx_fixup() was already correct.
-
-The only real fix here is restoring AX_RX_CTL_DROPCRCERR for AX88279 in
-ax88179a_reset(). That fixes the preceding commit in this series, not
-7d573278f9a5.
-
-Could this tag lead stable to backport the new feature toggles?
-
-> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-> index 273c5946e16a1..dc32660a23359 100644
-> --- a/drivers/net/usb/ax88179_lib.c
-> +++ b/drivers/net/usb/ax88179_lib.c
-> @@ -356,6 +356,7 @@ void ax88179_set_multicast(struct net_device *net)
->  
->  	data = dev->driver_priv;
->  
-> +	mutex_lock(&data->rx_ctl_mutex);
-
-[Severity: High]
-Can ax88179_set_multicast() sleep here? It is the .ndo_set_rx_mode callback
-for both ax88179a_netdev_ops and the legacy ax88179_netdev_ops in
-ax88179_178a.c. Neither sets ndo_set_rx_mode_async, so the core calls it in
-atomic context:
-
-include/linux/netdevice.h:
- * void (*ndo_set_rx_mode)(struct net_device *dev);
- ...
- *	Cannot sleep, called with netif_addr_lock_bh held.
-
-net/core/dev_addr_lists.c:dev_set_rx_mode() {
-	netif_addr_lock_bh(dev);
-	__dev_set_rx_mode(dev);
-	netif_addr_unlock_bh(dev);
-}
-
-mutex_lock() calls might_sleep(), so CONFIG_DEBUG_ATOMIC_SLEEP would warn
-on every call.
-
-Both ax88179a_mac_link_up() (phylink resolve worker) and
-ax88179a_set_features() (ethtool -K) hold rx_ctl_mutex across synchronous
-USB control transfers. If one of them holds it when the rx-mode callback
-runs, mutex_lock() sleeps with a BH-disabling spinlock held. Would that end
-in "scheduling while atomic"?
-
-An unprivileged multicast join through dev_mc_add() is enough to reach this
-path. That includes the older AX88179/AX88178A devices.
-
-Would a spinlock, or a move to ndo_set_rx_mode_async, work better here?
-
->  	if (data->chip_version >= AX_VERSION_AX88179A) {
->  		rxctl = READ_ONCE(data->rxctl);
->  		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-> @@ -397,8 +398,9 @@ void ax88179_set_multicast(struct net_device *net)
->  	}
->  
->  	WRITE_ONCE(data->rxctl, rxctl);
-> +	mutex_unlock(&data->rx_ctl_mutex);
->  	ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
-> -				2, 2, &data->rxctl);
-> +				2, 2, &rxctl);
-
-[Severity: Medium]
-The async write is submitted after mutex_unlock(). Does the mutex then
-control the order in which values reach the hardware? Consider:
-
-CPU0 (ax88179_set_multicast)
-  computes X
-  WRITE_ONCE(data->rxctl, X)
-  mutex_unlock()
-
-CPU1 (ax88179a_set_features)
-  mutex_lock()
-  Y = X | AX_RX_CTL_DROPCRCERR
-  WRITE_ONCE(ax179_data->rxctl, Y)
-  ax88179_write_u16(..., AX_RX_CTL, 2, Y)   /* synchronous */
-  mutex_unlock()
-
-CPU0
-  ax88179_write_cmd_async(..., AX_RX_CTL, ..., &rxctl)  /* X */
-
-The hardware then holds X while data->rxctl and dev->features say Y. If
-DROPCRCERR differs, ax88179a_rx_fixup() gets the FCS handling wrong for
-every frame until the next rx-mode change.
-
-This callback has to stay atomic, so the write can't simply move inside the
-mutex.
+> diff --git a/Documentation/networking/devlink/i40e.rst b/Documentation/networking/devlink/i40e.rst
+> index 51c887f0dc833..d280c17fe987b 100644
+> --- a/Documentation/networking/devlink/i40e.rst
+> +++ b/Documentation/networking/devlink/i40e.rst
+> @@ -40,6 +40,27 @@ Parameters
 
 [ ... ]
 
-> diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
-> index 401c0bed3d28b..a9e688424c129 100644
-> --- a/drivers/net/usb/ax88179_lib.h
-> +++ b/drivers/net/usb/ax88179_lib.h
-> @@ -292,6 +292,7 @@ enum ax_chip_version {
->  
->  struct ax88179_data {
->  	struct mutex medium_status_mutex;  /* protect AX_MEDIUM_STATUS_MODE */
-> +	struct mutex rx_ctl_mutex;  /* protect AX_RX_CTL */
-
-[Severity: High]
-Where is rx_ctl_mutex initialized? Both bind routines allocate this struct
-with kzalloc but only initialize medium_status_mutex:
-
-drivers/net/usb/ax88179a_devices.c:ax88179a_bind() {
-    ...
-	dev->driver_priv = ax179_data;
-	mutex_init(&ax179_data->medium_status_mutex);
-    ...
-}
-
-ax88179_bind() in drivers/net/usb/ax88179_178a.c has the same single
-mutex_init() call. Its ndo_set_rx_mode is ax88179_set_multicast(), so it
-now locks this mutex too.
-
-With CONFIG_DEBUG_MUTEXES, the lock->magic check fires on lock and unlock.
-With lockdep, the uninitialized dep_map triggers a non-static key report and
-lockdep turns itself off.
-
-Should mutex_init(&ax179_data->rx_ctl_mutex) be added next to the
-medium_status_mutex init in both ax88179a_bind() and ax88179_bind()?
-
->  	u8  eee_enabled;
->  	u8  eee_active;
->  	u16 rxctl;
-> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-> index 78a804203202f..9137f790ddaa6 100644
-> --- a/drivers/net/usb/ax88179a_devices.c
-> +++ b/drivers/net/usb/ax88179a_devices.c
-> @@ -601,7 +601,9 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
->  		mode |= AX_MEDIUM_JUMBO_EN;
->  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_MEDIUM_STATUS_MODE, 2, mode);
->  
-> +	mutex_lock(&ax179_data->rx_ctl_mutex);
->  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
-> +	mutex_unlock(&ax179_data->rx_ctl_mutex);
+> +    * - ``atr_sample_rate``
+> +      - runtime
+> +      - Controls how frequently Flow Director ATR updates flow steering
+> +        information for active TCP flows.
+> +
+> +        ATR programs Flow Director entries based on sampled TCP packets
+> +        per Tx queue. The sampling interval is the number of TCP packets
+> +        transmitted on each queue between ATR updates.
 
 [Severity: Low]
-Is it enough to cover only the restore write here? Earlier in the function,
-RX is stopped without the mutex:
+Is this description accurate for every TCP packet? In i40e_atr(), the
+interval check is skipped for SYN packets. It is also skipped for FIN/RST
+packets when I40E_FLAG_HW_ATR_EVICT_ENA is clear:
 
-ax88179a_mac_link_up() {
-	/* Stop RX/TX for link configuration */
-	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
+drivers/net/ethernet/intel/i40e/i40e_txrx.c:i40e_atr() {
     ...
-	ax88179a_bulkin_config(dev, link_sts, bulk_config_speed, !!duplex);
+	/* sample on all syn/fin/rst packets or once every atr sample rate */
+	if (!th->fin &&
+	    !th->syn &&
+	    !th->rst &&
+	    (tx_ring->atr_count < sample_rate))
+		return;
+
+	tx_ring->atr_count = 0;
     ...
 }
 
-ax88179a_mac_link_up() runs from the phylink resolve worker without RTNL.
-It can therefore run at the same time as ax88179a_set_features().
+Each of those packets programs an FD descriptor regardless of the rate and
+resets atr_count. With many short connections, raising the value won't
+reduce programming as much as this text suggests.
 
-The new synchronous AX_RX_CTL write in ax88179a_set_features() writes the
-cached rxctl, which has AX_RX_CTL_START set. If that write lands inside this
-window, could it restart RX while the bulk-in/CDC parameters are only partly
-programmed?
+The parameter also has no effect while the flow-director-atr priv flag is
+off, because i40e_atr() returns before it reads the rate:
 
-The async write in ax88179_set_multicast() could already land in this window
-before this patch. This patch adds another writer.
+	/* make sure ATR is enabled */
+	if (!test_bit(I40E_FLAG_FD_ATR_ENA, pf->flags))
+		return;
 
->  	mutex_unlock(&ax179_data->medium_status_mutex);
->  
->  	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
+Could the documentation mention both cases?
 
 [ ... ]
 
-> @@ -780,6 +784,24 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
->  		if (ret < 0)
->  			return ret;
->  	}
-> +
-> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
-> +		u16 rxctl;
-> +
-> +		mutex_lock(&ax179_data->rx_ctl_mutex);
-> +		rxctl = READ_ONCE(ax179_data->rxctl);
-> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-> +			rxctl |= AX_RX_CTL_DROPCRCERR;
-> +		else
-> +			rxctl &= ~AX_RX_CTL_DROPCRCERR;
-> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
-> +		ret = ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
-
-[Severity: Low]
-What happens to the cached rxctl if this USB write fails? WRITE_ONCE() has
-already stored the new DROPCRCERR state. On the error return the core leaves
-dev->features unchanged, but nothing rolls data->rxctl back.
-
-On the next link flap, ax88179a_mac_link_up() writes
-READ_ONCE(ax179_data->rxctl) to AX_RX_CTL unchanged. The MAC then keeps or
-strips the FCS opposite to what dev->features says. This lasts until an
-rx-mode change recomputes the bit.
-
-[Severity: Medium]
-Can an rx-mode update undo this change? ax88179_set_multicast() clears
-AX_RX_CTL_DROPCRCERR and re-derives it from net->features:
-
-	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-	    data->chip_version != AX_VERSION_AX88179A)
-		rxctl |= AX_RX_CTL_DROPCRCERR; /* Do not remove FCS from frame */
-
-__netdev_update_features() only assigns dev->features after ndo_set_features
-returns, and rx_ctl_mutex doesn't cover net->features.
-
-An rx-mode update can run in that window, for example an IPv6 MLD join
-calling dev_mc_add() under idev->mc_lock without RTNL. It reads the old
-features and reverts DROPCRCERR. The core then commits the new features.
->From then on the hardware and ax88179a_rx_fixup() disagree on FCS presence
-for every frame.
-
-> +		mutex_unlock(&ax179_data->rx_ctl_mutex);
-> +
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
+> diff --git a/drivers/net/ethernet/intel/i40e/i40e_devlink.c b/drivers/net/ethernet/intel/i40e/i40e_devlink.c
+> index 229179ccc1319..8af2487776f28 100644
+> --- a/drivers/net/ethernet/intel/i40e/i40e_devlink.c
+> +++ b/drivers/net/ethernet/intel/i40e/i40e_devlink.c
+> @@ -33,12 +33,58 @@ static int i40e_max_mac_per_vf_get(struct devlink *devlink,
 >  	return 0;
 >  }
-
-[ ... ]
-
-> @@ -1039,9 +1064,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
->  	pkt_end = 0;
->  	while (pkt_cnt--) {
->  		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
-> +		netdev_features_t features = dev->net->features;
->  		u32 pkt_len_plus_padd;
-> +		u32 fcs_trailer = 0;
->  		u32 pkt_len;
 >  
-> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-> +			fcs_trailer = ETH_FCS_LEN;
-
-[Severity: Low]
-Is the live dev->net->features a reliable indication of whether this frame
-has an FCS? Whether the FCS is present depends on AX_RX_CTL_DROPCRCERR at
-the time the hardware received the frame. The descriptor has no bit for it.
-
-ax88179a_set_features() reprograms AX_RX_CTL before the core updates
-dev->features, and it doesn't stop or flush RX. Several 48 KiB bulk-in URBs
-can still hold frames in the old format.
-
-During an rx-fcs/rx-all toggle, frames without an FCS could lose 4 bytes of
-payload to the later pkt_len -= fcs_trailer. Frames with an FCS could have
-it delivered as payload.
-
-Would it make sense to reset or quiesce RX on these feature changes, as igb
-does?
-
->  		pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
->  		pkt_len -= (ax179_data->ip_align ? 2 : 0);
->  		pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
-> @@ -1050,10 +1080,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
->  		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
->  			goto err;
->  
-> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
-> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
-> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
-> +		     !(features & NETIF_F_RXALL)) ||
-> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
-> +		    pkt_len < 2 + ETH_HLEN + fcs_trailer) {
->  			skb_pull(skb, pkt_len_plus_padd);
->  
-> +			if (pkt_desc & AX179A_RX_PD_DROP)
-> +				dev->net->stats.rx_dropped++;
+> +static int i40e_atr_sample_rate_set(struct devlink *devlink,
+> +				    u32 id,
+> +				    struct devlink_param_gset_ctx *ctx,
+> +				    struct netlink_ext_ack *extack)
+> +{
+> +	struct i40e_pf *pf = devlink_priv(devlink);
+> +	u32 sample_rate = ctx->val.vu32;
 > +
-> +			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
-> +				dev->net->stats.rx_crc_errors++;
-> +				dev->net->stats.rx_errors++;
-> +			}
+> +	WRITE_ONCE(pf->atr_sample_rate, sample_rate);
+> +
+> +	/* Setting rate to 0 disables sampling but does not remove
+> +	 * existing ATR entries. Flush them so stale filters do not
+> +	 * persist on devices without HW ATR eviction.
+> +	 */
+> +	if (!sample_rate) {
+> +		set_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state);
+> +		set_bit(__I40E_FD_FLUSH_REQUESTED, pf->state);
+> +	}
 
 [Severity: Medium]
-Are the error counters complete? They are only updated inside this drop
-branch, which leaves two gaps:
+Can the flush requested here be lost, or finish before the ATR entries
+it is meant to remove have reached the table?
 
-  - With NETIF_F_RXALL enabled, a bad-FCS frame (RX_OK clear) with a valid
-    length skips this branch. It goes to the stack without incrementing
-    rx_crc_errors or rx_errors.
-  - A frame dropped only by the pkt_len checks, with PD_DROP clear and
-    RX_OK set, increments nothing.
+i40e_atr_sample_rate_set() runs under the devlink instance lock only.
+i40e_fdir_flush_and_replay() runs from the service task and i40e_atr()
+runs in the Tx path. Neither of them takes that lock. The flush ends
+with:
 
-Both seem to contradict "Count dropped packets and those with incorrect
-FCS" in the commit message.
+	if (!disable_atr && !pf->fd_tcp4_filter_cnt)
+		clear_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state);
+	clear_bit(__I40E_FD_FLUSH_REQUESTED, pf->state);
 
-The only hardware change RXALL makes is setting AX_RX_CTL_DROPCRCERR, the
-same bit RXFCS sets. The preceding commit says this bit doesn't affect
-whether the adapter drops corrupt frames. Does RXALL then only skip the
-software check of the descriptor error flags?
+Consider this ordering:
 
-Frames let through under RXALL with PD_DROP set or RX_OK clear still go
-through ax88179a_rx_checksum() and __vlan_hwaccel_put_tag() using
-descriptor fields. Can those fields be trusted for errored frames?
+  1. CPU0 in i40e_fdir_flush_and_replay() has replayed the sideband
+     filters and clears __I40E_FD_ATR_AUTO_DISABLED.
+  2. CPU2 in i40e_atr() sees __I40E_FD_ATR_AUTO_DISABLED clear and
+     the old non-zero pf->atr_sample_rate, and queues an ATR filter
+     program descriptor.
+  3. CPU1 in i40e_atr_sample_rate_set() writes 0 and sets both
+     __I40E_FD_ATR_AUTO_DISABLED and __I40E_FD_FLUSH_REQUESTED.
+  4. CPU0 clears __I40E_FD_FLUSH_REQUESTED.
 
-[Severity: Low]
-These dev->net->stats increments are plain non-atomic read-modify-writes,
-and ax88179a_rx_fixup() runs from the usbnet BH work. usbnet's
-rx_complete() also updates dev->net->stats.rx_errors from URB completion
-context, which may run on another CPU. Can increments be lost here?
+The request from step 3 is dropped, and the entry from step 2 stays in
+the FD table. With pf->atr_sample_rate at 0, i40e_atr() returns before
+it would send the FIN/RST remove descriptor for that flow. On parts
+without I40E_FLAG_HW_ATR_EVICT_ENA, nothing removes the entry. This is
+the stale filter that the comment in this function says the flush
+should prevent. The entry keeps steering the flow to the queue that was
+picked when the flow was sampled.
 
-This follows existing usbnet practice. Would
-dev_core_stats_rx_dropped_inc() or per-CPU stats be a better fit for the
-new counters?
+A stale entry can also survive when no flush is already in progress.
+Nothing here waits for Tx contexts that already read the old rate. An
+i40e_atr() call that is past the rate check can still write a
+FILTER_PROG descriptor. Descriptors already queued on a Tx ring can
+also be fetched by the NIC after the CLEARFDTABLE write in
+i40e_fdir_flush_and_replay().
 
->  			/* Next RX Packet Descriptor */
->  			pkt_desc_ptr++;
->  			continue;
+i40e_set_priv_flags() requests the flush with the same two set_bit()
+calls, so part of this may predate the patch. Should
+i40e_fdir_flush_and_replay() consume the request with
+test_and_clear_bit() before it clears the table? A request that arrives
+during the flush would then trigger another flush. Does the zero-rate
+path also need something like synchronize_net() and a Tx ring drain
+before it requests the flush?
+
+[Severity: Medium]
+The comment says the flush is for devices without HW ATR eviction. Should
+this code check I40E_FLAG_HW_ATR_EVICT_ENA, the previous rate, and
+I40E_FLAG_FD_ATR_ENA before it sets __I40E_FD_FLUSH_REQUESTED?
+
+As written, every write of 0 requests a full flush. That includes:
+
+  - writing 0 when the rate is already 0
+  - writing 0 while ATR is already off through the priv flag
+  - writing 0 on a device that has HW eviction
+
+The devlink core calls ->set without comparing the old and new values. Each
+of these writes therefore runs i40e_fdir_flush_and_replay() again.
+
+That function clears the whole FD table, including user ntuple/sideband
+rules. It replays them only after the clear completes:
+
+drivers/net/ethernet/intel/i40e/i40e_main.c:i40e_fdir_flush_and_replay() {
+    ...
+	/* flush all filters */
+	wr32(&pf->hw, I40E_PFQF_CTL_1,
+	     I40E_PFQF_CTL_1_CLEARFDTABLE_MASK);
+    ...
+		/* replay sideband filters */
+		i40e_fdir_filter_restore(i40e_pf_get_main_vsi(pf));
+    ...
+}
+
+Between the clear and the replay, the user's rules don't steer or drop
+matching Rx traffic.
+
+While the flag is set, i40e_add_fdir_ethtool() and i40e_del_fdir_entry()
+both return -EBUSY. The flush is rate-limited by I40E_MIN_FD_FLUSH_INTERVAL
+and i40e_fdir_reinit_subtask() skips it while __I40E_DOWN is set, so the
+flag can stay set for a long time.
+
+For comparison, the existing priv flag path in i40e_set_priv_flags() only
+requests the flush when ATR actually goes from enabled to disabled:
+
+	if (test_bit(I40E_FLAG_FD_ATR_ENA, changed_flags) &&
+	    !test_bit(I40E_FLAG_FD_ATR_ENA, new_flags)) {
+		set_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state);
+		set_bit(__I40E_FD_FLUSH_REQUESTED, pf->state);
+	}
+
+[Severity: Medium]
+The commit message says the parameter lets administrators tune the rate:
+
+  "without rebuilding the driver or disabling ATR functionality entirely."
+
+Writing 0 does disable ATR and also flushes the FD table. Should the commit
+message say so?
+
+The disable is only recorded in __I40E_FD_ATR_AUTO_DISABLED, and the rest of
+the driver treats that bit as a temporary out-of-space state. For example,
+i40e_fdir_flush_and_replay() clears it when the flush requested here
+completes:
+
+		i40e_fdir_filter_restore(i40e_pf_get_main_vsi(pf));
+		if (!disable_atr && !pf->fd_tcp4_filter_cnt)
+			clear_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state);
+
+i40e_reenable_fdir_atr() and the ntuple-off path in i40e_set_ntuple() also
+clear it.
+
+Once the bit is cleared, i40e_update_pf_stats() reports ATR as active:
+
+	if (test_bit(I40E_FLAG_FD_ATR_ENA, pf->flags) &&
+	    !test_bit(__I40E_FD_ATR_AUTO_DISABLED, pf->state))
+		nsd->fd_atr_status = true;
+
+ethtool -S then shows port.fdir_atr_status as 1, and the flow-director-atr
+priv flag still shows on. Meanwhile, i40e_atr() programs no filters because
+of the new check:
+
+	sample_rate = READ_ONCE(pf->atr_sample_rate);
+	if (!sample_rate)
+		return;
+
+Is it intended that neither the priv flag nor the ATR status counter
+reflects atr_sample_rate == 0? A user could turn the priv flag on and still
+get no ATR because the devlink value is 0.
+
+> +
+> +	return 0;
+> +}
 
 [ ... ]
-
-> @@ -1221,6 +1263,9 @@ static int ax88179a_reset(struct usbnet *dev)
->  		rxctl |= AX_RX_CTL_IPE;
->  	if (dev->net->flags & IFF_PROMISC)
->  		rxctl |= AX_RX_CTL_PRO;
-> +	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-> +	    ax179_data->chip_version == AX_VERSION_AX88279)
-> +		rxctl |= AX_RX_CTL_DROPCRCERR;
-
-[Severity: Medium]
-Does ax88179a_reset() also need to take rx_ctl_mutex? It rebuilds
-rxctl from dev->net->flags and dev->net->features, stores it with
-WRITE_ONCE(ax179_data->rxctl, rxctl) and writes AX_RX_CTL, all without
-the new lock.
-
-ax88179a_resume() calls ax88179a_reset() before it takes rtnl_lock(),
-and the netdev is already present again at that point. So
-ax88179a_set_features() and ax88179_set_multicast() can run at the
-same time as the reset:
-
-CPU0 (ax88179a_set_features, ethtool -K rx-fcs on)
-  mutex_lock(&ax179_data->rx_ctl_mutex)
-  rxctl |= AX_RX_CTL_DROPCRCERR
-  WRITE_ONCE(ax179_data->rxctl, rxctl)
-  ax88179_write_u16(..., AX_RX_CTL, 2, rxctl)
-  mutex_unlock(&ax179_data->rx_ctl_mutex)
-
-CPU1 (ax88179a_resume -> ax88179a_reset)
-  reads dev->net->features, still without NETIF_F_RXFCS
-  rxctl = AX_RX_CTL_START | ...   /* no DROPCRCERR */
-  WRITE_ONCE(ax179_data->rxctl, rxctl)
-  ax88179_write_u16(..., AX_RX_CTL, 2, rxctl)
-
-The core then commits NETIF_F_RXFCS to dev->features. Both the cached
-rxctl and the hardware still strip the FCS. From then on
-ax88179a_rx_fixup() assumes every frame carries an FCS that the MAC has
-already removed. If the two writes land in the other order, an rx-mode
-update is lost the same way.
-
-The AX_RX_CTL_STOP write at the top of ax88179a_mac_link_up() has the
-same gap. The lock is only taken for the final restore of the cached
-value. A set_features or set_multicast write that lands between the
-STOP and the restore can set AX_RX_CTL_START while the bulk-in, CDC
-and medium registers are only partly programmed.
-
-Should ax88179a_reset() hold rx_ctl_mutex while it builds and writes
-rxctl? And should ax88179a_mac_link_up() hold it from the STOP write
-through the restore? The second option makes the mutex cover a long run
-of synchronous USB transfers, and the atomic rx-mode path can't wait on
-that anyway. A different scheme may be needed there.
-
-[Severity: Medium]
-Should the AX88279 part of this go into the preceding commit, "net: usb:
-ax88179: Make receiving FCS on AX88179A configurable"? That commit removed
-AX_RX_CTL_DROPCRCERR from the base rxctl here for every AX179A-family chip,
-including the AX88279. Its own message says "For AX88279-based adapters,
-the flag must be set in order to receive complete frames".
-
-With only that patch applied, a resume runs ax88179a_reset() and then
-ax88179a_mac_link_up(). The latter writes the cached rxctl without
-DROPCRCERR. Until an rx-mode change, the AX88279 can then receive incomplete
-frames.
-
-This patch quietly restores the bit. It also rewrites the ax88179a_bind()
-comment that the previous patch made false. Its commit message mentions
-neither change.
-
-Since the previous patch carries a Fixes: tag, could stable pick it up
-without this follow-up?
-
->  	WRITE_ONCE(ax179_data->rxctl, rxctl);
->  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-fcs-v4-0-32773b612c81%40birger-koblitz.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204213811.3397760-1-anthony.l.nguyen%40intel.com
