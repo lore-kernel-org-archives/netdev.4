@@ -1,51 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470326;
-	b=Swj/+gtaiIfOFdUXSW5J9YEGRgImH1TRwHlAk298py7BhaHPk6xx6OGL/EZeE3bUx6yR
-	 vjVnD5yDYlBfxvT7CjynTh1Hf1RASOpOehIpoFPcUCB/IZ6oGOEML4qLw7l1gqU3iN157
-	 3f51K0XxAwBS7FGreMQkFMUhIaGE+Dz22OnA7st07m5c0OneZDafYBtm9ttcytkRwnjIT
-	 ziDFAfhDoBrdyE5vQ77mrZKeZhkD8y6TGoqrs4KT0ktPiQ6bPO7biTu2MFmxb2eOQkX5K
-	 Ara1f6d1YZiYPJfnJfejzFFBoKuz1FhZwQ+jU74RsSHVgty2N9ZbZChy1pvWx/56Atw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470326;
-	h=Received:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:To:
-	 Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=BuNQt22To09t990f9fOBZif4OfLw2jS4OWiA+ZfKLaY=;
-	b=Xv9dZAMDMsbdO4w1jSFYWHPqjejNZjaLYcWiZhCXoPH1ODm7gEdzqnd0kSFPPQAmV3AE
-	 HjR1La6hboc7CVijPF/4jPk9gqtqkG5mwOHV2mu5XjRMKifAJpNLdt6CCiD797uxahR9U
-	 nFbxSye2Ztj4kvwPFy603Be6uExb3rMzeGT3mV2DcZ5hkJRJxyxBmWA347AdX2OFJMamU
-	 fetXZX1/njmF9iUqbSphRQ9BprKCWSpflcJWwkz5DHOjJM0b86OxtSX5FyZMuOt4UTvpJ
-	 0jLVMijAcbDqas66eGrRlMLe5Fsxe0ntzMPupeA/CzOPJm4tWlEDDnLbwOjqiuK6ERQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=mail.nwpu.edu.cn;
-	spf=pass smtp.mailfrom=mail.nwpu.edu.cn;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9288B606A322;
-	Sat,  5 Dec 2026 11:32:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=mail.nwpu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.nwpu.edu.cn
-Received: from nwpu.edu.cn (unknown [10.68.187.103])
-	by mtasvr (Coremail) with SMTP id _____wB3b2Il9hNrGtMLAA--.248S3;
-	Sat, 05 Dec 2026 19:31:49 +0800 (CST)
-Received: from dengzhouyan$mail.nwpu.edu.cn ( [10.68.187.103] ) by
- ajax-webmail-app (Coremail) ; Sat, 5 Dec 2026 19:31:48 +0800 (GMT+08:00)
-Date: Sat, 5 Dec 2026 19:31:48 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?6YKT6Iif5b2m?= <dengzhouyan@mail.nwpu.edu.cn>
-To: pablo@netfilter.org, fw@strlen.de, "Eric Dumazet" <edumazet@google.com>, 
-	dsahern@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org
-Subject: netfilter: nft_rt / xt_TCPMSS: forwarded MSS clamping bypasses
- ip_forward_use_pmtu=0
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.3-cmXT5 build
- 20250122(df744233) Copyright (c) 2002-2026 www.mailtech.cn nwpu.edu.cn
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.219
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796470378;
+	b=cZH1Dsv8l+46n7uY7Gp+vx4EvTTCccVvsAu1cAmUWwtoGFjqBp3P4umlgzKR72Ub/MKq
+	 IVm3duEuPEZ2urdcoslglMTlYMiN2V6nr2Qu9lOlzvAltu9XcSMi6gaK/azHZjvwiiELy
+	 LpwgYEOJ+JWz7USCeexCvu7GCPKDH9WhaerCw/7EfRViGSOdE/GqISLIKuZwU5djlYjbm
+	 PugizZr1WW8JNzhq1l10YJSYhIbzvHZv8l7EmOz6MZbhNVAkLHUbvKT/JdxJqPRwtN7Sh
+	 ZjWGS0MwA2c6Lg1OsH7Wj7GelmpKTh5PihSSpGGqspgiUluoEtyznh065ZWnM4uB3PA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470378;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+wctcp+sC+o4tP8iShW76xzqb9m/2FITKjDTGNOD15M=;
+	b=lC8AnUSnjaVAjBsmMybvOm2EPaSmwIB5Mz73oOfW5sA2tMhgAqiUa+jff99tawdLZqHU
+	 C+TIZH+m+zmyDr8q1oZ3Q5da2+mBMZDBeJB60wLdvpswjP+SIBg9zUJTz449bJS6bCJUY
+	 ojjUnENhygvJDaRA70s7ue9H+M1lZrMyNYsYSd49Ufay80pRGWcSPcviVDrbKQY3MCv9K
+	 4IFCBGgJ45+r4ukqDgMW5z65gaQ5EPbt6owefZLdtPk8nuZJiRt1HR5F224E9YrAGx8by
+	 yP/SaWi48OP287SHypeA8MiG5fxYGKolW+dPAnm3lC37sh39FA+dPOdmKh3iBXrIQrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=iad12F0O;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GYYt5+UM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.219
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.219])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C443E606A322;
+	Sat,  5 Dec 2026 11:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C443E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=iad12F0O;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GYYt5+UM
+ARC-Seal: i=1; a=rsa-sha256; t=1796470368; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=gPyZ/pK2aSRqinJghMqlpk2vvkhvhSnXlFx1p0zOBPttDC+nUSXGUIECQKaAfU7Fb+
+    rat9qSFL21rbMG5sRwNnXZfu7fAAMdv4O79Bqua+mNhzIEsH5Cz/vGQlWvC988payRq2
+    fwUjd4VOPFh1N8MIxYLBE4qPvdtNmQQcRd/aXtC0Bb1HKRa5FynO8qQcEgBrp+Zy8WV6
+    RlCXJ02PdKQgokCZ9zXx364HP1Wa8SttkPggrfCiueGsG3yt4bssNYVav9bvd0iA+ngy
+    x6RfxKLHMf2hY3HGnwbCr6+UKRTsEV9gQkzxcvbyOcnFOfJGH/pS9LJsnO/vkW0QtotW
+    l0QA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796470368;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=+wctcp+sC+o4tP8iShW76xzqb9m/2FITKjDTGNOD15M=;
+    b=PXA7KxD+nvgKQkCvsbayXeJSPBvWGeZLw6fQejkf/eJU0Ez1+HWHDWWdKTyn6Ikusx
+    87HExUsfahkt+2uMuc5NxhZH+E5Bi7drA8lcJL9Z/iAnSqwAkmUy9wvMxVoX6BLz+EY6
+    0N0meP4g0PTFRfaYDUmRCDRS6lwzdBvfquT93H+MMvrYEPCL9qjhND94k5gSmr1L5ZvA
+    FEtt3yBoSu/mUzKhrSjBp+2Kt7f4nc63pIujubh5esuYv8C+x9cQ7mf+EJaFOcrChPPN
+    Sz1YXze9vQVd2tyeG5hQ3VGGg26ulnjIGAtHAWrCFbc9e+7yUPtuaAkNxC1wq4Mzsozu
+    4ODg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796470368;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=+wctcp+sC+o4tP8iShW76xzqb9m/2FITKjDTGNOD15M=;
+    b=iad12F0OXY4/l1WZp0OvepOgcwwZbBrk70W+XENcvXlrckg3kY4jjm1xtvVGRcAxzm
+    qH5Ducwmrq+QRYTmQg8s68r6kExaYUtPaxfbP1aCslD/dETcTb3hx8lRoRp7NiRhkPys
+    Nh1EWHUWbH2JQqj+mdwnYPQ9t9jcAa0eU+jGd9t/Ov7rG3nWDI2o8BMf4FJIIa50qhkP
+    pmhPYeCcnueKvQcmteZgLtkB77CJ22FVF3N2beAPjupYypwC1KyC58gek95ccg8PUgEI
+    JWNb2H0n+kHWtbzTscOJt9NKbUOchJTUAlN17wB0fBDQLwqFs4xHHUmdcO1VK60RFdUO
+    XCAA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796470368;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=+wctcp+sC+o4tP8iShW76xzqb9m/2FITKjDTGNOD15M=;
+    b=GYYt5+UM3Lver8UmLkAqpMRodgC3QpUv6OcYJnF26ij8NNH1X5VXilLQtG+9S13e1W
+    tt8Jrcv7C2umBVWd9sBA==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTRoMrpo2antmNh0Q3gGKVwU7ZC2lzyjLHnGeU7QQZaOO/3rpqJ0="
+Received: from [IPV6:2003:da:ff08:8b00:87e8:c3e3:a40d:9dcb]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B5BWmbZK
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Sat, 5 Dec 2026 12:32:48 +0100 (CET)
+Message-ID: <76b340aa-77d8-4168-9846-c33f68c25a9c@hartkopp.net>
+Date: Sat, 5 Dec 2026 12:32:43 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,56 +95,62 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <1a7a9cfa.4388f.1a245f97ee9.Coremail.dengzhouyan@mail.nwpu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:AQGowAAnjowk9hNr4gB7Ag--.3182W
-X-CM-SenderInfo: pghqw65krx5t3q6ptxnooq41vxohv3gofq/1tbiAQMKAmsQ4+MBAQ
-	AEs1
-X-Coremail-Antispam: 1Uk129KBj93XoW7Kr45Ar1DtrWUKr1DGryxXrc_yoW8WFy7pF
-	WkArn0yF9aqryqyw18Aa17Arn2kF48Jwn5Kr1Ik398ArW5Wa4UAF1aq3y09anYgrW8J3yx
-	Zr1qyrnrWFZ8XagCm3ZEXasCq-sJn29KB7ZKAUJUUUUx529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ36c02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE-sDv73VFW2AGmfu7
-	bjvjm3AaLaJ3UjIYCTnIWjp_UUUOk7kC6x804xWl14x267AKxVWUJVW8JwAFc2x0x2IEx4
-	CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUXVWUAwA2ocxC64kIII0Yj41l84x0
-	c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2
-	IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280
-	aVCY1x0267AKxVWxJr0_GcWln4kS14v26r126r1DM2AIxVAIcxkEcVAq07x20xvEncxIr2
-	1l57IF6xkI12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv2
-	0xvE14v26r126r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7
-	xvr2IYc2Ij64vIr41lFcxC0VAYjxAxZF0Ew4CEw7xC0wACY4xI67k04243AVC20s07MxkF
-	7I0En4kS14v26r126r1DMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxAIcVC0I7IYx2IY67AKxV
-	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG
-	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
-	1UMVCEFcxC0VAYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7IU8BMKtUUUUU==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH can v3] can: gw: reject frame format changes in UID
+ updates
+To: Hungyu Lin <dennylin0707@gmail.com>,
+ Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+References: <20261205094741.38176-1-dennylin0707@gmail.com>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261205094741.38176-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-SGksCgpMaW51eCByb3V0ZXJzIGRlZmF1bHQgdG8gbmV0LmlwdjQuaXBfZm9yd2FyZF91c2VfcG10
-dT0wIHNvIGZvcmdlZCBJQ01QIFBNVFUgbWVzc2FnZXMgZG8gbm90IGFmZmVjdCBmb3J3YXJkZWQg
-dHJhZmZpYy4gSG93ZXZlciwgZ2V0X3RjcG1zcygpIGluIG5ldC9uZXRmaWx0ZXIvbmZ0X3J0LmMg
-YW5kIHh0X1RDUE1TUy5jIGNhbGwgZHN0X210dSgpIGRpcmVjdGx5IGluc3RlYWQgb2YgaXBfZHN0
-X210dV9tYXliZV9mb3J3YXJkKGRzdCwgdHJ1ZSksIGV4cG9zaW5nIGZvcndhcmRlZCBUQ1AgZmxv
-d3MgdG8gYW55IElDTVAtbGVhcm5lZCBmbmhlIFBNVFUuCgpPbmUgc3RhdGVsZXNzIElDTVBfRlJB
-R19ORUVERUQgcGFja2V0IHNlbnQgdG8gYSByb3V0ZXIgKHF1b3RpbmcgYW4gSUNNUCBFY2hvIFJl
-cGx5IHRvd2FyZCBkZXN0aW5hdGlvbiBEIHZpYSBpY21wX2VycigpLCB3aXRoIG5vIHNvY2tldCBt
-YXRjaCBvciBJUCBzcG9vZmluZykgY2FjaGVzIHRoZSBmb3JnZWQgUE1UVSBmb3IgRCAoNjAwcyBk
-ZWZhdWx0IG10dV9leHBpcmVzKS4gQmVjYXVzZSBnZXRfdGNwbXNzKCkgY2FsbHMgZHN0X210dSgp
-IG9uIG91dGJvdW5kIFNZTnMgdG8gRCBhbmQgdmlhIHJldmVyc2UgbG9va3VwIHRvIEQgb24gaW5i
-b3VuZCBTWU4vQUNLcywgdGhlIHJvdXRlciBzaWxlbnRseSBjbGFtcHMgYm90aCBkaXJlY3Rpb25z
-IG9mIGFsbCBuZXcgZm9yd2FyZGVkIFRDUCBmbG93cyB0b3dhcmQgRC4KCldlIHZlcmlmaWVkIHRo
-aXMgb24gYSBMaW51eCB2Ny4zLjYgTkFUIGdhdGV3YXkgKHVuY2hhbmdlZCBpbiB2Ny40LXJjNCkg
-d2l0aCBkZWZhdWx0IHN5c2N0bHMgKGlwX2ZvcndhcmQ9MSwgaXBfZm9yd2FyZF91c2VfcG10dT0w
-KSwgZGVmYXVsdCBJTlBVVCBBQ0NFUFQgcG9saWN5LCBhbmQgbmZ0YWJsZXMgV0FOIE1TUyBjbGFt
-cGluZyAoInRjcCBmbGFncyBzeW4gdGNwIG9wdGlvbiBtYXhzZWcgc2l6ZSBzZXQgcnQgbXR1Iiwg
-ZGVmYXVsdCBpbiBPcGVuV3J0IGZ3NCkuIE9uZSBzdGF0ZWxlc3MgSUNNUF9GUkFHX05FRURFRCB3
-aXRoIE1UVSA4MDAgZHJvcHBlZCBmb3J3YXJkZWQgU1lOIE1TUyBmcm9tIDEzNzAgdG8gNzYwOyB3
-aXRoIE1UVSA1MDAsIGJvdGggU1lOIGFuZCBTWU4vQUNLIE1TUyB3ZXJlIGNsYW1wZWQgdG8gNTEy
-ICh+NTAwQiBwYXlsb2FkIHdpdGggdGltZXN0YW1wcyksIHdpdGggemVybyBJQ01QIGZyYW1lcyBz
-ZW50IHRvIGNsaWVudHMgYW5kIG5vIHJvdXRlIGV4Y2VwdGlvbnMgY2FjaGVkIG9uIHRoZSBjbGll
-bnRzLgoKRm9yIGZvcndhcmRlZCBwYWNrZXRzICh3aGlsZSBrZWVwaW5nIE5GX0lORVRfTE9DQUxf
-T1VUIHVuY2hhbmdlZCksIGdldF90Y3Btc3MoKSBhbmQgeHRfVENQTVNTIHNob3VsZCB1c2UgaXBf
-ZHN0X210dV9tYXliZV9mb3J3YXJkKGRzdCwgdHJ1ZSkgKGFuZCBpcDZfZHN0X210dV9tYXliZV9m
-b3J3YXJkKGRzdCwgdHJ1ZSkgZm9yIElQdjYpLiBBIG1pbmltYWwgcmVwcm9kdWNlciBpcyBhdmFp
-bGFibGUgcHJpdmF0ZWx5IG9uIHJlcXVlc3QsIGFuZCB3ZSBhcmUgaGFwcHkgdG8gc2VuZCBhIHBh
-dGNoIGlmIHRoaXMgbG9va3MgcmlnaHQuCgpCZXN0IHJlZ2FyZHMsClpob3V5YW4gRGVuZw==
+
+
+On 05.12.26 10:47, Hungyu Lin wrote:
+> UID updates replace only the modification rules of an existing gateway
+> job. The job keeps its original flags and hop limit, while cgw_parse_attr()
+> selects modification functions using the flags supplied with the update.
+> A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
+> operations on a Classical CAN job.
+> 
+> As in cgw_remove_job(), require both the flags and the hop limit to match
+> when updating a job by UID. Changes to either setting are ineffective
+> because the job keeps its original settings.
+> 
+> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+
+Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
+
+Many thanks!
+
+> ---
+> Changes in v3:
+> - Also require the hop limit to match on UID updates, as suggested by
+>    Oliver Hartkopp.
+> - Add the stable Cc trailer and use the CAN tree subject prefix.
+> 
+>   net/can/gw.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/can/gw.c b/net/can/gw.c
+> index 8a5327d8a00e8..a46f781aa67fe 100644
+> --- a/net/can/gw.c
+> +++ b/net/can/gw.c
+> @@ -1123,7 +1123,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
+>   				continue;
+>   
+>   			/* interfaces & filters must be identical */
+> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+> +			if (gwj->flags != r->flags ||
+> +			    gwj->limit_hops != limhops ||
+> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+>   				err = -EINVAL;
+>   				goto out_free_cf;
+>   			}
 
