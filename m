@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796468445;
-	b=bVhDJui5Y6P6rUlNROAiJAtRuXyaXAEukfegG2hgO87yv3VmvXlsfS9l3KVr3AHi9TOu
-	 JJHeMAEo4wBWO7EBASoQnj0GBcm4LAM/qzmySrg7NjW/Fw+E8L78kjQU+ufS8mkKEA0Ls
-	 Q2TRojphXiiW3tXSozWkN16k9VNX9j3zEim9rWPkSeEmISVIHoPxQ4hBwWYATZ174Ixa/
-	 o9dmKYkYfZcMLx31QBZqgxKaOPGqHxCCE4EoLKJdhVk5EPyEJjijeb8VOZ3ul4v+KaZ6I
-	 l0kF1r+dUoM1OLxPSNM9j/XuD1CFzp7yf7A5GeXcky64kVCgy7mMDH68kSj7c4JE9fg==
+	t=1796468447;
+	b=Dfe9zQJblPMdatrGWVUsXnt/7u3Eb5l6RBdE3/eFsIOjrO5nDgBQ4y1qpzOm3pvkfXJ1
+	 8C5LbGVGaprdxUuBfotHqZVvaFwpk9tz1kdcBEz+uFh3PgMfKyBwkDzXc7RnYCgbl3clK
+	 g8fIi5f6vL2B5QJUKC2tX0cP4vDk/kkdMMM+/Zn+sbf8FSQGKCf9ufDShcDrCY9cBmQyF
+	 ZL14e/xZtZhWqTOAqBNjL9h07nhiLq7h2/yy1ZvpJFqTONAwcEiV31EkJVUNYJhV70bTE
+	 LmhUJo+XiXzLyKZcNK6oQkPyBpQs54TbyHjk3wmpct1DglWBXedr5BWZlX+JnP6tOZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796468445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468447;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9yKdBiXYHqKGGMUu6+fYL2dey+a/8ehAvmoaupffy7k=;
-	b=nyKsY6eLRlGUsPuVJ0q1deGkBkeXWyCqWTcgLIVH2m28dcO0skXN4ioKBpIOlcV3jxcb
-	 GbbXbF4OxFqg+idWV727A5KE8Od6kohi49078ESyOTB2RtmPHV9w8LF5gYT1P/KaeYBU0
-	 ppANxaOqulQlX2WUH1iVkRV4l506aypDlS3bJ2GkRHap8f7KSAC1K8ZEhSe+y/fDFHMft
-	 155lbfSTioeeyrvrEAyF4tgGl78Kz+46ytn84fLymphqKN6Vg3tWIB/ugDg6DbO/g1cJZ
-	 xfzWG5kaixl2pPE/n8Zmxe0dka4bT59YZraa17pBbEwQOm5B48/PtXZWI2/WxNu9Dkg==
+	bh=RkbPkhVynH3qFUsNBq10Ts0AY26RpK2gbe9Mb5cPm70=;
+	b=aX+UWS3CHqy5DdIQHXHO003gCdweY+AIngZ+J7ZCujaHh2KC6iKGpFG0LYvoEnx24GqN
+	 SwrkcyrKnSrzEqDzgTpO8WKOV3qgGvIWOT6odYhR+nc1RUwx1iZjQyCtxcrzPy+leHH9g
+	 W/jE5bN3kwS2kviujToq3KxZJG/ZcvjJZj3r1FMzZAsRr3m6E84DhttBNZ+j1AZAWMdKd
+	 GzZfL4nYPf2f3ty35w0M/NxiTXDdl7Dn2eWgs0AHoPd29TZ2aLG/wGrXwV7XcVWVkep7M
+	 +0PhkETUc8/KT3PBHXNe1Yo8lTPCysoq3PmHPb9h9niBF+rh5IWtcCVBZ9AIzV5A3nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoWmyFDV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AohjUOmI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFE2606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 11:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B1D606A338
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 11:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DoWmyFDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE251F00A07;
-	Sat,  5 Dec 2026 11:00:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AohjUOmI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6911F0092B;
+	Sat,  5 Dec 2026 11:00:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796468445;
-	bh=9yKdBiXYHqKGGMUu6+fYL2dey+a/8ehAvmoaupffy7k=;
+	s=k20260515; t=1796468446;
+	bh=RkbPkhVynH3qFUsNBq10Ts0AY26RpK2gbe9Mb5cPm70=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DoWmyFDVy/27VWWuj8gYv0Fut3U3BJa9tGuU0rvNPuPyZ9ChqSYjOyRAj9MdfHsfu
-	 NKfB97g42fdQvAOGdOYq22jmJC/VVVu5xL39NwX2p13lXbCd/rZ/u4z4s6rT8X1tjt
-	 OyaFZEB0rLFvyX/vL7xo0fCElSN1PQre+F1oEmdNglso6o+CHrDsozfttg9TjdXBsU
-	 w4ACUl0hKNi8+YUTu7z+hr6UUtAwxDADMANZoaFnX+YEPhxRfCcG4/uy70Eu9XFbxO
-	 63D729kqyPTBb3vh4XuJ9ldN/drVt8VlbQDjw8Twf3a6IU9BeWgFisujUeu6PUd6Dy
-	 STMvUj0/jw0KQ==
-Subject: Re: [PATCH net-next v4 2/6] net: dsa: motorcomm: Do not block
- hairpins on standalone ports
+	b=AohjUOmICY1cj+yBJnGLKPxTulq2NP9jcTOFWO6OwgVMtrz7jfs4h1kkzegymKOo6
+	 M4gWRytzHd88gKV8hWSJ1wKqbPy7tj8IrO/5vz5UeumuUM6KEb/+no7bXBMdxbbRPW
+	 JcRzJ2GYcBbttOeqY2nMGlOkLnJNQqd0uLH7rMyrpWovUqryg2mKb+KoQ9K11oAAKY
+	 8pr+In4vpT+3q68plZEoD00hhQmb2qxispTDN+wtgtdvyuqnMUSFpbUN+ztbxML6ts
+	 Id/dRokQfqRlFlv1pALLCounhUPetzpvE2UODVpAjPct+ogs7WN29A4gICmOa8rh3t
+	 3od45sowGpdgQ==
+Subject: Re: [PATCH net-next v4 5/6] net: dsa: motorcomm: Reject bridge flags
+ that break redirect rules
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Sat, 05 Dec 2026 11:00:44 +0000
-Message-ID: <179646844468.3146.971259533328458467@kernel.org>
-In-Reply-To: <20261204101300.3680838-3-mmyangfl@gmail.com>
-References: <20261204101300.3680838-3-mmyangfl@gmail.com>
+Date: Sat, 05 Dec 2026 11:00:45 +0000
+Message-ID: <179646844578.3146.6159172839639383786@kernel.org>
+In-Reply-To: <20261204101300.3680838-6-mmyangfl@gmail.com>
+References: <20261204101300.3680838-6-mmyangfl@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,88 +74,123 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In drivers/net/dsa/motorcomm/chip.c,
-  yt921x_userport_standalone() now writes YT921X_PORTn_ISOLATION(port) =…
+- [Medium] yt921x_dsa_port_pre_bridge_flags()
+  (drivers/net/dsa/motorcomm/chip.c) does not veto BR_ISOLATED when the…
 
 --
 
-net: dsa: motorcomm: Do not block hairpins on standalone ports
+net: dsa: motorcomm: Reject bridge flags that break redirect rules
 
-The patch clears the port's own bit in YT921X_PORTn_ISOLATION(port) for
-standalone user ports. The goal is to allow ACL rules that redirect a
-frame back to its ingress port. The commit message says port isolation
-is applied after the REDIR decision, so these rules were blocked before.
+This commit adds per-port acl_dst_cnts bookkeeping in yt921x_acl_add() and
+yt921x_acl_del() for redirect rules that are not sw_assisted. It then uses
+those counters in yt921x_dsa_port_pre_bridge_flags() to reject turning off
+hairpin mode, or turning on BR_ISOLATED, when the change would block such a
+rule.
 
 > diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index c96512faeca25..6e57c9262c681 100644
+> index a71a8dd5dc63c..323c1705f613c 100644
 > --- a/drivers/net/dsa/motorcomm/chip.c
 > +++ b/drivers/net/dsa/motorcomm/chip.c
-> @@ -1261,7 +1261,7 @@ static int yt921x_userport_standalone(struct yt921x_priv *priv, int port)
->  	u32 ctrl;
->  	int res;
->  
-> -	ctrl = ~dsa_cpu_ports(ds);
-> +	ctrl = ~(dsa_cpu_ports(ds) | BIT(port));
->  	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+> @@ -1525,9 +1525,52 @@ yt921x_dsa_port_pre_bridge_flags(struct dsa_switch *ds, int port,
+
+[ ... ]
+
+> +	if ((flags.mask & BR_ISOLATED) && (flags.val & BR_ISOLATED)) {
+> +		struct dsa_port *other_dp;
+> +
+> +		dsa_switch_for_each_user_port(other_dp, ds) {
+> +			struct net_device *other_brport;
+> +			int i = other_dp->index;
+> +
+> +			if (i == port || !(ports_mask & BIT(i)))
+> +				continue;
+> +			if (!pp->acl_dst_cnts[i] &&
+> +			    !priv->ports[i].acl_dst_cnts[port])
+> +				continue;
+> +
+> +			other_brport = dsa_port_to_bridge_port(other_dp);
+> +			if (!br_port_flag_is_set(other_brport, BR_ISOLATED))
+> +				continue;
 
 [Severity: Medium]
-Does this change turn on hairpin for all hardware-forwarded traffic on
-standalone ports, and not only for ACL redirect-to-self?
+Can this check be bypassed when both ends of a skip_sw redirect rule are
+members of the same offloaded LAG?
 
-The driver already uses this same bit as its general hairpin control in
-yt921x_bridge():
+The port being changed gets its new isolation state from flags.val. The
+peer's state is read back from the bridge. For LAG members,
+dsa_port_to_bridge_port() returns the shared LAG netdev:
 
-		/* to itself when non-hairpin */
-		if (!pp->hairpin)
-			ctrl |= BIT(port);
-		else
-			ctrl &= ~BIT(port);
+include/net/dsa.h:dsa_port_to_bridge_port() {
+    ...
+	if (dp->lag)
+		return dp->lag->dev;
+    ...
+}
 
-Broadcasts don't seem to be trapped on this switch. yt921x_chip_setup_dsa()
-programs YT921X_ACT_UNK_ACTn_TRAP only for unknown unicast and unknown
-multicast. YT921X_FILTER_BCAST is never written, and yt921x_bridge_flags()
-notes:
+The bridge sends PRE_BRIDGE_FLAGS before it writes the new value into
+p->flags. This happens on both the netlink path and the sysfs path:
 
-	/* BR_BCAST_FLOOD: we can filter bcast, but cannot trap them */
+net/bridge/br_netlink.c:br_setport() {
+    ...
+	err = br_switchdev_set_port_flag(p, flags, changed_mask, extack);
+    ...
+	} while (!try_cmpxchg(&p->flags, &old_flags, flags));
+    ...
+}
 
-This means the comment further down in yt921x_userport_standalone()
-doesn't hold for broadcasts:
+net/bridge/br_sysfs_if.c:store_flag() {
+    ...
+	err = br_switchdev_set_port_flag(p, flags, BIT(bitnr), &extack);
+    ...
+	assign_bit(bitnr, &p->flags, v);
+    ...
+}
 
-	/* Unrelated since learning is off and all packets are trapped;
-	 * set it anyway
-	 */
+So when the LAG bridge port itself is being isolated, each member sees its
+LAG peer as not yet isolated and hits the continue above.
 
-So a broadcast arriving on a standalone port is flooded in hardware,
-limited only by the isolation register. Before this patch it could only
-reach the CPU port. With the self bit cleared, could the switch also
-send ARP or DHCP broadcasts back out of the port they arrived on?
+Here is an example. Ports P and Q are in one offloaded LAG, bond0, and bond0
+is a bridge port:
 
-If that happens, an upstream switch would see the sender's MAC arrive
-from the yt921x link and could move its FDB entry there, which would
-blackhole that host. Two such ports in a loop could also cause a
-broadcast storm.
+  skip_sw flower redirect rule from P to Q
+    -> P's acl_dst_cnts[Q] is incremented
 
-This path runs at port setup and on every yt921x_bridge_leave(). Also,
-yt921x_isolate() only sets this port's bit in other ports' registers,
-never in the port's own register.
+  bridge link set dev bond0 isolated on
+    -> pre_bridge_flags(P) and pre_bridge_flags(Q) both return 0
+    -> .port_bridge_flags
+       -> yt921x_isolation_refresh()
+          -> yt921x_isolation_calc_bridge()
 
-All of this depends on how the hardware floods. The reflection only
-happens if the switch has no separate source-port suppression for
-flooded frames. The BR_HAIRPIN_MODE offload in yt921x_bridge() seems to
-assume there is none.
+When yt921x_isolation_calc_bridge() runs, bond0 now reads as isolated:
 
-Later patches in the series keep the same behaviour. The new helper
-yt921x_isolation_calc_ports() also computes the standalone mask as:
+	if (br_port_flag_is_set(brport, BR_ISOLATED))
+		isolated_mask |= BIT(port);
 
-		isolation_masks[port] = ~(BIT(port) | cpu_ports_mask);
+That gives isolated_mask = BIT(P) | BIT(Q). Q's bit then lands in P's
+isolation mask, and the hardware drops the P->Q redirect even though the
+rule was accepted as skip_sw.
 
-Could the self bit stay set for normal forwarding, and redirect-to-self
-be handled another way? One option is trapping it to the CPU, as the
-later commit "net: dsa: motorcomm: Reject isolated redirect targets"
-does for other isolated targets.
+Isn't this the case the commit message says should be rejected?
 
->  	if (res)
->  		return res;
+The later patch in the series ("net: dsa: motorcomm: Recompute redirect
+rules on bridge changes") does not change yt921x_dsa_port_pre_bridge_flags(),
+so this still seems to apply at the end of the series.
+
+The new warning that patch adds in yt921x_bridge_flags() would not reach
+the user here either, because the deferred switchdev attr path passes a
+NULL extack.
+
+> +
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Cannot isolate port while there are redirect rules");
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+>  	return 0;
+>  }
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204101300.3680838-1-mmyangfl%40gmail.com
