@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796454846;
-	b=BfoJ4otoXtSdbqbS3qv8pDVMXApiAa37jzm2WB4eNFmfYRZthTat2Y8VDIh2JhSGAOqu
-	 /LBTq68yXMzPHjLzwrh0XMgTA6cpsIQxDfeGbUYqJ47Ele95bARcyNd/EeR+4gpXGhwQt
-	 UmsAzRx5MPOvvOiGqbdvwxyDpm5KfSLoGw6X0h32iCfrUVw4rs20TcU0sEaqCwi4DXqbp
-	 6O0oYcBwyw0kZAFVwARCFbuZ4m1SXQvSjscbG4cf+p+aJ4z5KI8hOc0nRr/oGGfs+sbrH
-	 L+a4NCUFdTwk12KNHQZpTgmz8c0YY15NGEX+vaYJT061aBLL+oyiuiGV64LmKMdC6wA==
+	t=1796454999;
+	b=3BKNBPvehV4k3ihIZp+pGfr9TVcl7aghX3sGpaYw8WfMg1tmLAAPp7ur7jox7cdsFRLf
+	 v+QgB7MLy4XungzOYfk96EYvyXtDwFnHxLZ8K17zaDJoYcLpZN1SEEQSyH2ePsCpCc0f7
+	 nIqeqzigg7ZxUMl/OhA34Ox//Fl1jWA4fv82rRET3gh9+QMLWKes6+R+8jFb+3Z5L82uL
+	 eR421zvo78bp53Tg/y6tBAteWoQDySfoxqjZekLBGWGJTy+7yQT40ttJ5Vvu0C+Loywvh
+	 /grJeD1XDveVUAjdFdzLoRBuK3HOL135M2w01xEc1asRARe1B32l+SQa0Y4plO/JXbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796454846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
-	b=LhPRsYDIH8gaXR1cB8em9Oa2rZYRl+Xe1fCaOuZin+bprZoZHNkXaqeX536+vLYafFF8
-	 qaEkQmg80kqosbwdJqovvHdkqG+e/9sjZjLFgWcY1GANY1iUSGkv8c7Qt0eW2AXJ746An
-	 Dv9sPifOyzyUESOjoKaEikcHtUQ5Nnv57iA370lZeN7X/xkDODama+P2e0lMg8wPLRlZX
-	 qoacgtKHEa2hiwPYLStN7zx2+B+/1VkX6I1nzNDUObJVm1ZSvCL5ovy3vngpZgTOSyYcg
-	 B8x4vyRVWt/GoHaEWeBjlWWkGBS44FVUcpUtK1vSfsWPBGxRORQyP+TW/pt5tBCeTxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796454999;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=MR3CuLxAIO/z03KHkY0NpY8N66j+MQ+0F4CIreASHy8=;
+	b=EcImvH+EXaJp/Ww5qnvLOgsLZ0GjiTHtFK3FoHcK9PpLWAekGDiPXsICnis/1Xy28FZ2
+	 YilchZO0ryfMtwKg7ys5XSvWIEyXKK/W6RuuRWqQ9Syb1OYX0rijCIsGjCXj+HdLNIUBn
+	 x3aePKhqkHLsrgKxR24AfYzUAlArbbw3cahEo/ntYy3OZ5yVQbdCf8ouEsbGfNt2f5Nvk
+	 TJdRWBshIdHS+fjxxSkVjYUi6ZPMgAZ1eTOTxnVVcLJvb764vm6KuCUZ9xRGCJHlrPhP3
+	 9hOnkptEJsbYULNnqRfAc9GxjinuOcP8uv9OoW6YW6GS7TIzuj5ZIo+LV6N4UCtBd0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ0uLNVB;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNgBFIbk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6131F606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 07:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6131F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA918606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 07:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ0uLNVB
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso987537a91.3
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 23:14:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796454845; x=1797059645; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
-        b=DQ0uLNVBibAjJWIx+qvY/vsRpLRGa3eOmgwfetfe6KOn9v6CWxiVzFCkSvg5TZWxx8
-         FT8jEBtaPsREDKV7aXRaqCOJwRtwpLq7uUeae5koJMl5zbcCqPtgDrKe7TSoMi2clYFW
-         l0rg3k1p99tk0fTlBadTKGF5qlbsxyIgt9dvsueC+gcKkHDLiFSTu5FxoUQglXooL0Ix
-         mEEqV50Lmoh9bm2JQsAtXU5J3yLeicfDa5CUez79y8s9KQmLr04zm9011lSRLO7u9uDQ
-         K9p/cOeX9ot/kxNkYUM26xPqivo4iiw8+GpyFOSLElrsoK9hvvTcKwwbwTHhykJouWkF
-         WybQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796454845; x=1797059645;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
-        b=1EYnR/quPVx/1Navfv5h+RC2ZsC0XQI7XuefxtdW9AB2U4B4IdjZzZYdV+R13Mu5AV
-         tVVCO5fcGo61IaQZNL6PH6usCZOakQFAccaRRNBGQex5yYY/D/WxFaZJ3e2cdZNew2DP
-         W90fprnPaIw71LVb7b0WX7U9BBgkU9QJhcjz6mOhKfffCXAgKFwPbaRk3C04LP98mHn3
-         MNZABTZ+MxwgiLOyYzXaX4j+DhggAfyrGc53gg3UiBC7EbGuH48cAvwiTJ1hCE+8qZxp
-         DAzhO4h95wJ14ii3XsrmYYPrJPpqLUzcnhHbBVBp/Y72Tc2ucmUvvc3duW2uzLza+gyc
-         FluQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfTa3r78RyQ8moYb/w2fVf5OzTRPlNJseC8mMEtkVa9KEJjxhNOcKTPphXg6yeiDbdTIHctMk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHXd9WElqvPneaZ0/zMXpCIrreb8A/Z2K1IoHsa5inrO/+g6Ub
-	5kCu6NzpJU3WhY0C2mTUzEVdtNmK3B7/N285HUColtG4Huc1yHcV8NBT
-X-Gm-Gg: AZFdTZd9J9q6jorMpySFNEmWn0yumB+Wjq5zj6ANWBLidMI7XgzM1JW4okCcYnWPHrD
-	sp0xjPlna52/oqt/mkaFk1bUkDqPMxYstxydjLcC7ZxErdxHanfZgg7oHpaPdUS8d1jDPnim+eH
-	OMzhKCfYxJdsdFMhYmWb8bYsyMW1K7VJhMcBPw79X5kU1PL7UXHs5nkTgQC/fnN0Bkrb4l7jFyl
-	MC1DXm2qt1dqYx/XPNroiFm4KxuhnhKDw1FFGmrtzTyVpghkUyIE4Gulcw8Ot9vG1i3n+X8QbD7
-	500IB5ZuQK9l4naumRqhv/e/I4u+JMckVYa73vhrXG166l4vALv88+DFlpVcfqHiW56Rj4YXYgD
-	DflHREL4oj5n9KsdfxSUk485GmxRQhtchrjx3e10nLana/VqYL27q0smcBCVTCyrsJcUTPx87LQ
-	Hj39Cpa19/i0b9kqi8UVK176lsZPdk6LAZYL0Gj97dXR8dSnJNzBHGyF3Grea5oC1r8lZJmrUfT
-	ZvSyKginB0UUtwIeqpOmJUqTOZVoL4aBEJywOFyevWgOr5K7QmQcX0ho1t1TSrUWchAEts0qn1V
-	ie0fIbCS2FI8DtfblKYAVirVn+Icis3Kv2Fec7l4b6a2iqFo63yadsezl1iaGzEb5QWhBPPU94c
-	1gxncaICGS6q0uo95i4xNwLnJrESZiF/c4UBpiJwf2bW6y88NX64UNEg=
-X-Received: by 2002:a17:90b:17cd:b0:3b3:cf61:dc65 with SMTP id 98e67ed59e1d1-3b5e0692b19mr4063613a91.23.1796454844103;
-        Fri, 04 Dec 2026 23:14:04 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1348e8a5sm2921796b3a.47.2026.12.04.23.14.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 23:14:03 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 07:14:03 +0000
-Message-Id: <DNCM3DV8M5L6.OHHGYZKM3COW@gmail.com>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
- <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
- <kuniyu@google.com>, <jiayuan.chen@linux.dev>
-Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
- TCP_CONGESTION name check
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Paul Moses" <p@1g4.org>
-In-Reply-To: <2otRMj-pH-vkYkLYIT6dpXg8UAuU1t2qabqsrXWCNC70Ql4DRMtxzPZXfKbcNvHXSHRuP-oRVyQqflfD9K_55OnWL1ORrbQAdQYyBNqYo1c=@1g4.org>
-References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com> <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org> <DNCEWOBJTPJF.3VGK5DRAMAV1N@gmail.com> <t7fsk0hbV-A2qnzjQnX34xQbAvJd3Yj8p5kbhA0zOCrIdWSfCSYkkVn-qQWagoYh8yDYUYvi7yvXHkkS7Cg0hdxW3phTyboXYEK1jo-W384=@1g4.org> <DNCG6W97X6S5.20HJGVQ84C2FW@gmail.com> <2otRMj-pH-vkYkLYIT6dpXg8UAuU1t2qabqsrXWCNC70Ql4DRMtxzPZXfKbcNvHXSHRuP-oRVyQqflfD9K_55OnWL1ORrbQAdQYyBNqYo1c=@1g4.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNgBFIbk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5261F00A07;
+	Sat,  5 Dec 2026 07:16:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796454998;
+	bh=MR3CuLxAIO/z03KHkY0NpY8N66j+MQ+0F4CIreASHy8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lNgBFIbk83KNfz2DqiFvqbO7tOz3J7VAQxw2dMQGp/EtGCnyRuUwQt4xtjfkqMTYn
+	 pwQVtS1psB8A5Vu1Cszds2Jlq7+DQxAq0lifKAZi3cctxEJ4GtUusRF4CSIowZQrog
+	 IVZJM/Tty4ckSm4mWCwBmiIJKmLnK7AWpyqgcIOHmZchRdhJ0oeB8/MYGD4V0nk7JH
+	 mPF4hdIa6/HnBbpb4a8zMdlybI5diRHMcUjcCloJdZm6QjM+3LlydVuJGN3v3ni55P
+	 PxfkIZt/NfRNcfzCKWnI+xouR8xb3AEVSI8Anm4CFpfvoyghv3jhuE5j8ZEb5noOh2
+	 oriyURJRAQa/w==
+Subject: Re: [PATCH net-next v7 3/6] ionic: report the configured FEC mode in
+ ethtool_fecparam.fec
+From: netdev-bot+sashiko@kernel.org
+To: eric.joyner@amd.com
+Cc: netdev@vger.kernel.org, brett.creeley@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ vadim.fedorenko@linux.dev, nikhil.rao@amd.com, edumazet@kernel.org
+Date: Sat, 05 Dec 2026 07:16:37 +0000
+Message-ID: <179645499746.3146.12562281651090174948@kernel.org>
+In-Reply-To: <20261130-ionic-get-fec-stats-v7-3-730c1672f561@amd.com>
+References: <20261130-ionic-get-fec-stats-v7-3-730c1672f561@amd.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -103,57 +64,121 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, Dec 04, 2026 at 08:50 PM Paul Moses <p@1g4.org> wrote:
-> 1. The LSM hook selects nv and runs tcpnv_init() with bpf_chg_cc_inprogress
->    set. The nested CA change returns -EBUSY.
-> 2. Patch 2 clears icsk_ca_initialized in tcp_ca_openreq_child().
-> 3. tcp_init_transfer() calls tcpnv_init() again, this time without the guard
->    set.
-> 4. The nested CA change succeeds, but tcpnv_init() continues writing to
->    icsk_ca_priv after the CA has been replaced, corrupting the new CA's state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The steps are correct, but step 4 is the bug.
-It doesn't need steps 1-3.
-bpf_chg_cc_inprogress is set only when bpf_setsockopt() selects nv.
-Every other way to select nv runs tcpnv_init() without it.
-Remove the lsm prog and keep the sockops prog:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-  setsockopt(lfd, TCP_CONGESTION, "nv")   before listen()
-  tcp_init_transfer() of the child        bpf_chg_cc_inprogress == 0
-    tcpnv_init()
-      BPF_SOCK_OPS_BASE_RTT prog
-        bpf_setsockopt("highspeed")       hstcp_init(): ca->ai = 0
-      ca->nv_min_rtt_reset_jiffies = jiffies + 2 * HZ   <- ca->ai
-  hstcp_cong_avoid()                      hstcp_aimd_vals[ca->ai] <- oops
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Both fields are at offset 0 of icsk_ca_priv.
+- [Medium] In ionic_get_fecparam()
+  (drivers/net/ethernet/pensando/ionic/ionic_ethtool.c:447-448), the…
+- [Low] ionic_get_fecparam() now reports ETHTOOL_FEC_AUTO based only on
+  port_info->config.an_enable (ionic_ethtool.c:447-448).
 
-> This does not happen on unpatched or with [2] applied.
+--
 
-This sequence is the same on all three kernels.
-It's the issue from [3]: ->init() writes icsk_ca_priv after
-bpf_setsockopt() returns. Here ->init() is tcpnv_init().
-It needs its own fix.
-bpf_sock_ops_setsockopt() can refuse TCP_CONGESTION in
-BPF_SOCK_OPS_BASE_RTT, like it refuses TCP_NODELAY in
-BPF_SOCK_OPS_HDR_OPT_LEN_CB.
+ionic: report the configured FEC mode in ethtool_fecparam.fec
 
-> What about oot modules? bpf is incredibly intricate and I'd imagine is forced
-> to be less considerate, but it's less the case for net.
+This commit changes ionic_get_fecparam() to report the configured FEC
+mode from config.fec_type in fec->fec. Previously it reported the fixed
+mask OFF | RS | BASER. When autoneg is enabled, it now reports
+ETHTOOL_FEC_AUTO instead.
 
-Out of tree modules are not a concern. That's the same in net.
-sol_tcp_sockopt_congestion() refuses "cdg" by name.
-An oot cc with a pointer in icsk_ca_priv is not on that list.
-A bpf cc can switch to it and overwrite the pointer today.
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> index af16b0081e8cc..0627e4e171a8e 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> @@ -432,16 +432,20 @@ static int ionic_get_fecparam(struct net_device *netdev,
 
-> More historical context:
-> https://github.com/torvalds/linux/commit/8919a9b31eb4fb4c0a93e5fb350a626924302aa6
-> https://github.com/torvalds/linux/commit/be5d1b61a2ad28c7e57fe8bfa277373e8ecffcdc
+[ ... ]
 
-be5d1b61a2ad fixed a leak in cdg.
-User space sets cdg in TCP_SYN_SENT. The 2nd tcp_cdg_init() loses
-ca->gradients.
-Only the lsm prog runs between the clone and tcp_ca_openreq_child().
-It can't set cdg.
+> -	fec->fec = ETHTOOL_FEC_OFF | ETHTOOL_FEC_RS | ETHTOOL_FEC_BASER;
+> +	if (lif->ionic->idev.port_info->config.an_enable)
+> +		fec->fec = ETHTOOL_FEC_AUTO;
 
-Nothing changes for patch 2.
+[Severity: Medium]
+Does ETHTOOL_FEC_AUTO match what the uAPI defines here? The commit message
+says "With autoneg enabled, the FEC mode is selected by the link". The
+uAPI definition in include/uapi/linux/ethtool.h, however, says:
+
+ * @ETHTOOL_FEC_AUTO_BIT: Select default/best FEC mode automatically, usually
+ *			based link mode and SFP parameters read from module's
+ *			EEPROM. This bit does _not_ mean autonegotiation.
+
+The struct ethtool_fecparam documentation says that with autoneg on, FEC
+comes from link autonegotiation and GFECPARAM reads the current mode. It
+does not say the configured mode becomes AUTO.
+
+The driver also ends up contradicting itself once an_enable is set. First,
+ionic_set_fecparam() never accepts AUTO:
+
+	case ETHTOOL_FEC_AUTO:
+	default:
+		netdev_err(netdev, "FEC request 0x%04x not supported\n",
+			   fec->fec);
+		return -EINVAL;
+
+So GFECPARAM reports a configured mode that SFECPARAM always rejects.
+
+Second, ionic_get_link_ksettings() still advertises exactly one concrete
+FEC mode from config.fec_type, whatever an_enable is:
+
+	fec_type = READ_ONCE(idev->port_info->config.fec_type);
+	if (fec_type == IONIC_PORT_FEC_TYPE_NONE)
+		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_NONE);
+	else if (fec_type == IONIC_PORT_FEC_TYPE_FC)
+		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_BASER);
+	else if (fec_type == IONIC_PORT_FEC_TYPE_RS)
+		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_RS);
+
+As a result, "ethtool <if>" can show "Advertised FEC modes: RS" while
+"ethtool --show-fec <if>" shows "Configured FEC encodings: Auto".
+
+This behaviour also carries through the rest of the series. In the final
+state, ionic_get_fec_modes() still sets *fec = ETHTOOL_FEC_AUTO when
+an_enable is set, ionic_set_fecparam() still rejects AUTO, and the
+advertising logic is unchanged.
+
+Because of the Fixes: tag, every autoneg-enabled ionic port on stable
+kernels would change from "Off RS BaseR" to "Auto". Is that the intended
+user-visible result, given how the uAPI defines the AUTO bit? If the
+firmware does pick FEC from the link mode or module EEPROM, could the
+commit message say so? And should ionic_set_fecparam() then accept AUTO?
+
+[Severity: Low]
+Could this disagree with what ionic_get_link_ksettings() reports for the
+same port? That function reports autoneg only when a port type has been
+detected:
+
+	if (ks->base.port != PORT_NONE) {
+		...
+		if (idev->port_info->config.an_enable) {
+			ethtool_link_ksettings_add_link_mode(ks, advertising,
+							     Autoneg);
+			ks->base.autoneg = AUTONEG_ENABLE;
+		}
+	}
+
+When no transceiver is present, ks->base.port is PORT_NONE. That happens
+when status.xcvr.phy is neither copper nor fiber and copper_seen is false.
+With an_enable set in that state:
+
+  "ethtool <if>" shows "Auto-negotiation: off"
+  "ethtool --show-fec <if>" shows "Configured FEC encodings: Auto"
+  "ethtool --set-fec" fails with "FEC request not allowed while autoneg
+  is enabled"
+
+Before this patch, get_fecparam never reported AUTO, so this mismatch is
+new. ionic_get_fec_modes() later in the series keeps it, since it still
+checks only READ_ONCE(config.an_enable) and nothing about whether a port
+is present.
+
+Should the AUTO report use the same condition as get_link_ksettings?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-ionic-get-fec-stats-v7-0-730c1672f561%40amd.com
