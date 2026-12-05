@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449399;
-	b=Kr/Wu1dam4/7VMsRwmtizm/FW6nb8sgkg1S9EOJPdwxtwAHRXH/XNlb7eY3bBF10o/41
-	 GQQPFOIQvZ1ziCTWhT7EzLJr7M0nxrlKD3qKGuY5vH16C16YPUX9tLf5bLWqg5XYhWzXC
-	 n3HxwUtfIZrqn3XTlNHBoEuKoUQvZ0LYRkNIk9SkYdo5bp5H8lQQzQKt01iBGxkZ0KAMo
-	 +633dWSAorYZnnB5tfx3xJz7/7abnp3euiA/OnAA1hvbgA7yJ1Cil+DiQ4MotFc5xnasr
-	 wQoUkSIBl9oSchVd3KeFkJ7Fa1ufAWjHqCIbuVctQ7gKLBOpNwY7HpkXhiuvrE+1S+Q==
+	t=1796449406;
+	b=qe6fLyJWvU021uZi5SGPE8eq/Jtk6lE4amVBXwVa10q3lWJCRlgw6Tyohfux8f/JAha7
+	 qpqiK5PkKTpcYEDqKgDW4sQ0GQIUYI5joGT988iVW2lklTf2Te2NN/Baex+7OSxlv73Eo
+	 8kQ0HEetWDzTGX3Hj7Scq9gulcRlL1O3Jud3NXU6aspBR2kbCVgVDSiYYXTX54S9SQlWt
+	 tFub2wXVr50DJJm7B+kLiEsVupnWfbV9xEvBmXyY2N0caQ+OAm7Nj5s44BEiiEJHHGnVX
+	 RwAEs1dlVQYJfDgkPrq3HLqokI6PrwaiONvuC+v2zsSniR6SlaTWqvsMyeKh6Q4Vlyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449406;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ol0+Tw5q+1TV3GEhLzsmulOk0WrQKWZVF4LQvqaXaRU=;
-	b=t7N840HDIhMzP1X+/8JfGeKafvfuRUJW0pJRklWaQdQ3tWyG1tYcem7jCJyLjVnxSJXp
-	 2JSlLWQG9aXkiBpD67BL4vO4gW+Ga457Dp1aHsJvNqgYdBZnjhGDeMSzaJgT3y7rKVCdT
-	 ho06gJxMnVKuvFiuzN8u2tY8XesfJA+uOrTV8xEdi9o69umADfML9685jmqskivLAkggJ
-	 LIAIUJljhvjpXf71zdYr+dmSzFiMj1JvOk1TzfXhctV1XwIW5n6wyrRq+IRwAP8m/oW0Q
-	 QCq1mZcAfLiRkYdM8fEic8O0so57wnJsYUMViEBHcZoW8TwhTxHgNIcBLic/Nm3Ml4Q==
+	bh=+YfsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=;
+	b=5ayJXJk/TmKUL0Je4IlFdzOnvi62wvYKqd5e4uPdus1y3w4KeoBgfTjS25GBiyIqG5Dj
+	 EBsdt2lQ2TZGph2pfW2kMdKvdf+2HgELKEoaBp8Viv4PkoOylwd8dG1bRuRzWpYH2gtVb
+	 h9KtUxn1ohxK6vkVvJZQLxwrig4f32D/ybTr8+xrtJvkp8ZLaznloWDzjnnRqijTi97S9
+	 12sQXzlw3XXEIpELsK5gIRtVzTcVBZeMT7MwyqyyyjTILFHQGhEXSCwFEHMNPY1UV5Fgm
+	 KwgpVIwVeFZKSrBClqe+NLMsH29a8URjFbOr5ED7qvaIR/P18QxKncmPZohIy6z6NPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="BhAPVU6/";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760AF606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 05:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760AF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CF5606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 05:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CF5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BhAPVU6/
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ol
-	0+Tw5q+1TV3GEhLzsmulOk0WrQKWZVF4LQvqaXaRU=; b=BhAPVU6/24ItLsy/pq
-	tekef73c4Tu5G2/M7cbmUD8k88DAmfmpe7Tn06ZApJE1PEhVPNR8tB3vcHRymVgZ
-	vMeSisIxkw//oLrmq2WCss3z9ghpWn6mYDp0TZmKMmfobwWYr9SzwIhkSbPtJqWo
-	48rm4kLeMAsQe/JTDYKhmcbUE=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+Y
+	fsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=; b=NGmLPKzqGRLAWaVxZc
+	yWhrbbB/yR9/EieEEnjtj5OlsKhclhiH6zfs7r4xgI6nzvgjEny+Q37vbFc4L6h/
+	uUn02Jv+uIrKAlzTu0Vh8IwC1gaWqP8YMacXRvOaikJH5ADpLg3LADSiFJb4LXaN
+	XTwuNf6XqVds4/0QM3izswizc=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCnH55bpBNrfcriJw--.4423S2;
-	Sat, 05 Dec 2026 13:42:52 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3fzdRpBNrXQTdNQ--.56264S2;
+	Sat, 05 Dec 2026 13:42:42 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
-To: edumazet@kernel.org,
-	kuniyu@google.com,
-	pabeni@redhat.com,
-	willemb@google.com
-Cc: davem@davemloft.net,
+To: matttbe@kernel.org,
+	martineau@kernel.org
+Cc: geliang@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
 	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
 	horms@kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH] net: preserve recvmmsg count after timeout copyout failure
-Date: Sat,  5 Dec 2026 05:42:45 +0000
-Message-Id: <20261205054245.2964596-1-shawnq1@163.com>
+	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev
+Subject: [PATCH] mptcp: reject negative MPTCP_INFO lengths
+Date: Sat,  5 Dec 2026 05:42:41 +0000
+Message-Id: <20261205054241.2964578-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -65,53 +68,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCnH55bpBNrfcriJw--.4423S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CrWkAF17Zr4xJrW5ZrWfAFb_yoW8Xr4rpF
-	Wjqas5G34xJrWj9asagF4kXrWfWFyxJF4UGr9Yy34rZF4DXFn3Jryj934UtFy7Jr4kXF1j
-	qFnYgFyUZFn8ua7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7Z23UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hzf7WsTpFxZVwAA3S
+X-CM-TRANSID:_____wD3fzdRpBNrXQTdNQ--.56264S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWruw18XF13AFW8uFWfCr4DJwb_yoWkXrg_Cr
+	ZYyr9xGr4kW3Z8Ja1kC3yFqrWfGas8C34vg397X3y7CF18Cr4FvryxJ3s5CF1xGF17Gr97
+	Wr9aqrW3uw1Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1jYLJUUUUU==
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RPc6msTpFNSBgAA3P
 
 
-__sys_recvmmsg() replaces a positive message count with -EFAULT when it
-cannot copy the remaining timeout back to userspace. The datagrams have
-already been dequeued and copied to userspace at that point, so the error
-hides completed receives from the caller.
+mptcp_getsockopt_info() reads optlen as a signed int but converts it to
+unsigned int in min_t(). A negative value therefore selects the full
+MPTCP_INFO structure instead of being rejected.
 
-Keep the received count when the optional timeout copyout fails.
+Reject negative lengths before the zero-length check and unsigned
+conversion.
 
-Tested on x86_64 with QEMU TCG. A read-only timeout mapping receives two
-datagrams and returns 2; writable, PROT_NONE, empty-queue, NULL-timeout,
-and pselect controls pass.
+Tested on x86_64 with QEMU TCG. Negative lengths return -EINVAL without
+changing optlen or the output buffer; nonnegative length controls pass.
 
-Link: https://gist.github.com/shaos26/d697e44ff0f9bd801f61f2ce00a2dd51
-Fixes: a2e2725541fa ("net: Introduce recvmmsg socket syscall")
+Link: https://gist.github.com/shaos26/a719048f273e0e3bd14b1fb9feee1e4a
+Fixes: 55c42fa7fa33 ("mptcp: add MPTCP_INFO getsockopt")
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- net/socket.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ net/mptcp/sockopt.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/socket.c b/net/socket.c
-index 08658a9b8065d..02b7e813c902c 100644
---- a/net/socket.c
-+++ b/net/socket.c
-@@ -3151,11 +3151,11 @@ int __sys_recvmmsg(int fd, struct mmsghdr __user *mmsg,
- 	if (datagrams <= 0)
- 		return datagrams;
+diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
+index fcf6feb2a9eb5..84d9ce2a9ba81 100644
+--- a/net/mptcp/sockopt.c
++++ b/net/mptcp/sockopt.c
+@@ -1038,6 +1038,8 @@ static int mptcp_getsockopt_info(struct mptcp_sock *msk, char __user *optval, in
  
--	if (timeout && put_timespec64(&timeout_sys, timeout))
--		datagrams = -EFAULT;
--
--	if (timeout32 && put_old_timespec32(&timeout_sys, timeout32))
--		datagrams = -EFAULT;
-+	/* The datagrams are already consumed; preserve their count on copyout. */
-+	if (timeout)
-+		put_timespec64(&timeout_sys, timeout);
-+	if (timeout32)
-+		put_old_timespec32(&timeout_sys, timeout32);
+ 	if (get_user(len, optlen))
+ 		return -EFAULT;
++	if (len < 0)
++		return -EINVAL;
  
- 	return datagrams;
- }
+ 	/* When used only to check if a fallback to TCP happened. */
+ 	if (len == 0)
 -- 
 2.34.1
 
