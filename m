@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433236;
-	b=tn4E97I9e6GPwy9+XW4V201y0/13lVsvmK3bnuvAuRhzJVdnuVP9aQJlrROr9Fj+BNvy
-	 VWdVAiXwyn7fsmGiKTHP/tZWSr+nmYV46YvmyhswS0NK0vs9yuNUJ1LUJTe5bygbg3qxJ
-	 iCukng1HAMnPZFF9zEB1mycBRczh7zBWXjuHKjtESFc2iDQIj7jp75kA4SdtU4dGzSE09
-	 T7BlyoksEdekchsbxU8wVaaMJPPWGmXUYtao2sIrPypfBVnDtG+y/vtJsHa+PTsq6xfqd
-	 r7/pE+XgpFawqaKVEGs6wZ3hkONmv1koP4FWv3i7LiiBnkJa9ShbSgajT9loOUl2ZYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433236;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
-	b=sCJP6kEBD/FecFHsztwicdvQd5be/7edg7nBltFThjuB39dMgyfcR/3axHziaTfASLBN
-	 +fCvORMl+5V+pEvpdfMqqspFnQZSpUceFigLStIcVwFZR/QPuCeY69Yjktj379IWikrE6
-	 xxgY5v440FqJL+e+XgoCmGRd84hzjzlz4tiewasvDM0/sSvTjxQVMAUGc97tfqoBMkpts
-	 j/70S4nhwLi7o0LDNv+s4BPG2ApsndSW9WbK7WRUnWyUOEI3S8BHAnNC3C4/wJTOlOLtv
-	 zdrXyf/ghBBrFEATFKN+okML98Amyb86DXVB9LbUC45u2NG2isI441eRZfLbrBOO5qw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796433315;
+	b=UJS4GBBKVlmGXVOR3SOVpXZFLzyxkqHmjj2FEmK20eAKR8fKZiZSTur2Xi/B6W599rIv
+	 LcE20cf4YrV7xudwY5nIA0T8QXGE2LiaJnGehwAeFBitcnBwmI/orOyWd7vIqJjiwLn+p
+	 qfCYQSQVBkARHRd1aE2UblanTgJCboLL5bvD09hyMCelA2xwzTg1n7cCrYkluDG2uMXqN
+	 HWxdm2CZ7oxGx5TM+haO9kgZR69CmFU3J6S4J3WMykHduIN16MgnEOEJmI+qEWeh69CYv
+	 kXGzN/5Zh/gLp7JCVcyMZ5ES4TZ5fOc/3eOLdzsGZIsxgfdBAtwbU7rsHIl5UvkpfAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433315;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Y+iSK8AxxLMe5qJNC0U2966h5eCqPbzl+rm+0ltELSs=;
+	b=EkrJGw4Tsj/2cBBNn4srQBUbgBI/2nMbTh3aUVLlGQ+ESnuoSKu/fS/Gtpfft5adZGqD
+	 tQSqN2BJ6ZQFDE6rS5dd9jOtYxEK4GpSWDx832DUq60kHrYkdyjIhfh5fnHHqIJwdaGIY
+	 L05gVgjdPJH+zBtcCK0kvSXGaoVdhS7iAVoTIra19Sd2LpPUdcFLirqo8fBSIWYO9f2kZ
+	 1k6v60ih+Aa9Gi8Eqdb6+cnxpj5DXx3o0Zrd4iv8X/7Cnhv+SaN2zqmt70vSJDaA4P4bf
+	 uvIKubmNSLrXqEQyX2M3I+n5sNgq6zVZxkQvh4flNUlO61uXhMR8eoiyIGO8h/VC+GA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m91yBdCK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB08B606A322;
-	Sat,  5 Dec 2026 01:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB08B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA36E606A330
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 01:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA36E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796433227; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
-	b=m8m5bJ4GXVIPFccZl61iJa9Cmvv1+TssevnR2l76NCaUXxDGF/t2cN7XimypwhXTNbOHMD9iFlTJ5uDB5icFqsGXLDNOrbytxWu8v3np6hR5+nXCJqCzUNdYH0G7K3aawUsllSM0pWsCOP59NNIKJY6eLfXUkQspFo6K/Kcm/5Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGIMcHM_1796433225;
-Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGIMcHM_1796433225 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:13:46 +0800
-Date: Sat, 5 Dec 2026 09:13:45 +0800
-From: Dust Li <dust.li@linux.alibaba.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
-	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
-	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-	linux-rdma@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
- coalesces entries
-Message-ID: <axNlSYZz7g_O8eo_@linux.alibaba.com>
-Reply-To: dust.li@linux.alibaba.com
-References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m91yBdCK
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d86f5328so11469477b3.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 17:15:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796433314; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eilBkmSUMKTjmetdYgx3iew2KrJoM/R1J3Ft8tEXWQ3BE7GtVs80L8JPoZsKtwvbIH
+         Xik9gFvt2RQxyXmeUSUFaH2d3ilbjxP1EpDWlwLqzWiEWhZFzwPfvfis09BimoZF0bMt
+         zeQsojSwWWjFNLE7f+swQu1d4/mLnpcEAsW5+QxtD+MaUAfeCQlqr0X7RepFbVNROq+k
+         d9kq2Slt1sfhw8w4uFUN+mPt55ZposoGv/kbgt6wJ2Vxap8NCBnWQsNlwb/RunvJmGE3
+         lwT3VdXO41HhaswH0UdK2qZw0KH+1YItGXisWeKIGBjwYTtzXvOdjsV5MUh9rkYNwWc+
+         +kPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Y+iSK8AxxLMe5qJNC0U2966h5eCqPbzl+rm+0ltELSs=;
+        fh=eJk35ivGBqg4zdeWkhjVkyrZRjWhS2L8rUr+NwSLb/Y=;
+        b=Ljzl8xyg+smnhRamkEdf1Ahkv7XVIq0zOlkCi+hvSxEba098NfH8V1r3iscPbv50cv
+         i8xKTQhnxCwv3Z8i5K6hy0rp0IunUZYrgupjXiob0B3HK/U6tvOAXtNy/xczRGv6QHNY
+         XOe9UQHGxDqIH3ucQpyU8eGWLPS1h4M5QzWh/OW4jYSbpi6XH9r+fz+P6McKMZ/xy/jg
+         PjnqCz/PlHY/wLUK7/DBhvZy2oUW4zPQkQWUX2Wul8QN0V9aiFCrxgi9PXJN0/zInDCQ
+         00TWnC+hCRUlNJ7UpkU9Hj/fd8Raeb8T3F8BqgAwElfmRw5DnoZ+3fp+M1lCpEUuJrLP
+         FS3A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796433314; x=1797038114; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y+iSK8AxxLMe5qJNC0U2966h5eCqPbzl+rm+0ltELSs=;
+        b=m91yBdCKKwAxoTyvs6UHLbObT6gO10JJwwR6RVCNCYLxoLjlMD8scS7tfNexW/Nidz
+         XRi01Kh7cXe64F0jGzYbjVRXUV00dXEmI3bc+j8tM/iQSSZaa6Pb9E8dzbdCznybGgZf
+         /cU8unVdeDDDLyjQ/X6snz5IhEPb65+Br24qPz8MnAf3/18+MNY0wn7usJ1FOiRdTmI3
+         NU3/cq2bkgNd71zSxPeXMbySHMRZ3caPPYuXfIyKIhQvKag03kaszYzUTNVbWAgwVK0r
+         KcdvlEtYSZxYnspUimqCYJ0HuXK19nxqmV0SQdZP1yuvdwVtsKUzGRA+5vQRWUogppY8
+         fEDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796433314; x=1797038114;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Y+iSK8AxxLMe5qJNC0U2966h5eCqPbzl+rm+0ltELSs=;
+        b=tMrkIChcj4l9GVyMDyL3MOnBEJNW1W1zMxwAjWKcwviHeHi9gWf+JrZAOK9bg54AFp
+         McuZfm+zNJT/5tKaiVpr0sxu/QOCGu+yS1feTpWAaaPPUmjQZuZq0xoyjhjdOEniwyS7
+         bC00s1+RxSp29oSyEi/ITeLERbib4MwZ4M/zRBxS4uFGDyoR5uiRQXIDQbZgxToPNnGy
+         GkF/7nG+d+646zSZDnTjixNlVArG7fb7EpxCDxLiiY6DVjgMjvElGHhc7neDDjNmFEc1
+         YU1eqvT/qFx5EpaVrTLXqZezXjEeYKy1PuOBXPxx/XmgQLk7ovFJgPSSU8NWIygTLk0R
+         8ERg==
+X-Forwarded-Encrypted: i=1; AL+hErGdb2jVj5DrI1pgSjkNWD29Mw7PQPgEAjrd93kZBxldwZz+/Y+6OainwmVHzke+YUctDzXaYP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuauHkOx+cpqnZk3t28z4VqyLOpj4XfPFbH2JB2ALvAV3xttu8
+	p1bMg06ACwfDj4/FewTreIcpsCmnAXnTkqbKgmuFx1IzNOgl9bNkE6yhq0zgr0V3oUgSM90c9kG
+	3Gd+QhlFrUbE1PyUj9b0geuw8/KvjWI8=
+X-Gm-Gg: AZFdTZdOMQHB0DV+IOkbS2VI1kGQtZC/n5Iy8EOb5UHP+kuyBpYiL45S9YPxxjpMPnv
+	7Py1yaKb7tGrftkwKtJJXZQxy1q0U1GDQ2DX0uFlHBjuy32LrBrAC9K6xR4k74gZK19xbFOLIaV
+	b6GsoRQBXQlVfL0pYlL6mJQfMa04lHjWWICuFEaZ+kBLzCYlh00TQPn3usgvNBdIKVGLiI1xc6H
+	/EuoJqxfefM2ndxkN7oYixiXtamn7b0oYYKGFolSFHiZYajGid0qp/tbtxkWgG+lGEptkcNagUD
+	uRcm1PDDhB95gSmSkeG7KSt0JEYGMH2DsvWDPCfO3MhCVNLvsnPxqc5lt8PMUTs4Jzg8jtl/n8a
+	q/QNL7ZejsLigXm8vAqK2yv2DAblZ3imPuNeii6zZwsm/6HfBlbxkrV/cAo0OVh2n79rIPno=
+X-Received: by 2002:a05:690c:297:b0:8b4:f46c:cc71 with SMTP id
+ 00721157ae682-8b660d6c0a0mr20363117b3.33.1796433313858; Fri, 04 Dec 2026
+ 17:15:13 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,24 +103,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
+In-Reply-To: <axNi4aU78yaigWx-@google.com>
+From: Luca Boccassi <luca.boccassi@gmail.com>
+Date: Sat, 5 Dec 2026 01:15:00 +0000
+X-Gm-Features: Aa3M54ppRiXUuIj-pXBHITY8LVb-ZuIOesnflNuX8W8gOnCZMcY0KW1Tx1IFv44
+Message-ID: <CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: paul@paul-moore.com, andrii@kernel.org, ast@kernel.org, 
+	bpf@vger.kernel.org, casey@schaufler-ca.com, daniel@iogearbox.net, 
+	eddyz87@gmail.com, gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev, brauner@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-04 06:56:39, Mahanta Jambigi wrote:
->When a device coalesces the entries of a virtually contiguous buffer,
->ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
->fails the link with -EAGAIN but only frees the sg table, leaving the DMA
->mapping behind.
+On Sat, 5 Dec 2026 at 01:07, Kuniyuki Iwashima <kuniyu@google.com> wrote:
 >
->Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
->error, so the caller only has to free the table on failure.
+> On Fri, 04 Dec 2026 16:34:05 +0000, luca.boccassi@gmail.com wrote:
+> > Hi Kuniyuki,
+> >
+> > Is there any update on this series? It turns out it's something we really, really need in systemd as well...
 >
->Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
->Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> Hmmm ... ??
+>
+> I remember Christian and Lennart didn't want the filtering
+> capability with BPF and rather preferred just a socket option
+> for all or nothing.
+>
+> What has been changed then ?  Any context ?
 
-Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+I wasn't part of those talks, but what happened is that AI tools
+figured out FUSE exists, and our security issue tracker is keeling
+over :-)
+So we really need to be able to install sender-side filters to stop
+certain types of FDs, like FUSE ones, from being sent in the first
+place...
 
-Best regards,
-Dust
+Are you still interested in this patchset, or would you prefer if
+someone else took it forward?
 
+Thanks!
