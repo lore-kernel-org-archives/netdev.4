@@ -1,105 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498135;
-	b=ZblAi8kHTBytoGQZcKwtGrGisAn2skANIx1O47htfME9QPvSVMe9S56za3x2sPHoO2TV
-	 7pkb0RadOxUI/Bja3D11yL/H+RLscOJpBwkrqyrZBUQhtLuRF4+ZQTF7LNkwM6a2+kWrG
-	 oamPCoEMLd0Sc7ReyOu5LCjgiOdW36P4pbCl2HvIenwkq1wlM94SVuXKEDKEW1n+ZjbFT
-	 nUu5PKFF4x9vVj1YE9ZLOypVCHhD8bNX6I7vMjNUUYSPTqGDsRu12YXKvc/TbMZOm9p7J
-	 o89B22dZCv/dv8zjhVtyuB1/vhR3XycA15Tt3l1Vjp/IQHgRXSu/uLv/pTXKeFnjj5Q==
+	t=1796498262;
+	b=g9sHfuz3H34tABT3KWKyuWMOUPE+N/Yucr2JqpYFoOlxfBfRrCYj2YKv7B3VdCoy58xT
+	 KFeRot7yG9h65eLFfHbhByxg9bsn0YeVfrkj52n+DYPpukx7kcxprPF6e6+UfUZPsx+BR
+	 sIU1efsiGWPHA21R8JekK9S5UWIfnzeIiuuI1Mn4fOfzFRB8BIJkN4mqQ5+sD3pfCORCM
+	 +F5tuJFS8K2O072xib2Q8q7YlUSYPTSVCF0eYP1DSFqAESBCs/fGtJg7APqDD88pmScW0
+	 2LoDtiwDJQGgWnRynJkNr+Qdaju4/8XDKoYdMTKRj9nyTbpC/ZuhZxFJ09mxp4HvCsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-	b=xIoNNNXrAK2977EZ2VCwofpNzhA01QGmAep0zzg0ip0CyJ/rg9EDcFmlc3+Jsq8QV8mv
-	 ZiCqtBTleEfczaC7GK2ZxDpfnVpo2BzJckkRjC9zxsXLpw4TJcub6e8rzaCBtF5N816Kl
-	 pIiLeUCAyMRpF9cmb/NU440W3x8rV4W11jZg6LgkKKDxrRpOpDuSA16H8rMdObSWfhc3b
-	 mRRorISxjix/Mhd6FOAgs56bukO/YpbELv0zMt8LGIaosVDyIDncjYt45wmkYXi8Iwuao
-	 lKQqdaOYg43+3cgQdIfR1ndYCCmpSy8n7N/5M6Smqy2wdyE8rXIeLwxEcBjZIDBG99w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498262;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HNMQg8F9ehWxmELjj/+oBqrgOBGgGla+6zNZyXyga8s=;
+	b=1y2uSsgn3fgnuTYq6f5wTpdeloqY5A64AzI+1xKbAnUzIZlVep6KxC1jJwlH0dG5PygO
+	 LHAu3hn4XLxHAMjLDvZSvQ20SxL7EezT8YoMFNXr/fS6L/vvuss6HUcrvUg1AMlKnQMhA
+	 ZxD67OMy7ccr0Giay6amFzTaU8MNH0ESuJUYM+WX2c7yfVMdV6m4vud3bLlLV/dd18mpK
+	 xWCpHLMhcupzJiRXdet3ywP2r2Xx0Bac7saAReMpTj7R4SJudSajoGz3n7lwtdvYBOz7y
+	 TylFyzEb+wnXCvMkMAT63RaoDsMRGiQnMdfy6R/8DsbSo/vJR/CoJsJGHhQIAAWrbiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvAFuGz6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72B1606A31F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:15:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC00606A31F;
+	Sat,  5 Dec 2026 19:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-921d4d38913so23324746d6.1
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 11:15:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796498134; x=1797102934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=CtAAFQp2shGtukPK+F1U4P72+X1stTC/BlU0E+mLPsK2/JYu9IFG1YjoQbTKf5XZ90
-         M2vMB32Dbz1e9/8VsTvjJE0/Jo45mdapf9cFhq9cmOVPQT6jqfYEH1JizurJADdVPr5k
-         3NTfW2kzp8YD8HUkQEY5ZS5hBbramj0OutaSk70XCYmdRAZIfmOPTKMznvh3qAKIflKL
-         pHbzmbGpeJUJqpHeIYh2A7EekHeF/CtH0ADn/a5GogFK27bea+/8Okd7yJ7K3TpHXDkt
-         jMaPy2Ilk5Fe7SuOQYXa7CWf9n4vKvqobT1yAJ2Lz6nliuuHAPlnFqcdzCwCLXrDodLZ
-         PL5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796498134; x=1797102934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=A/Dho0xW9qQpwQUw8p/Zbvf9LOanRt7rThHcn8I7CkHphs3e9aC2iQZjYZ55pj8yxj
-         grJUyaluLj42hyhwMpmhW9vsncAfj8XNZiHAumIsn5b8/kOFAn3lU+1j4bMlN0WZn4q1
-         19gJqXBujGgHfyzQh3FW0+urQ8K22149Hanabx49fDJ8e537QS1xya2GKSVcw6OR0cuf
-         FaplbN0VpfOO0k6jtLYiulV2WsM7IQiGI/bi3eEn6jG1n4+r/vWOelqQAdknXQeg3uUL
-         ri9aavjzJa0MjnLWKBadLq43jTszTfDi9U/JTFPMcS2s1utQ9faMYt/hRldL60Y7pZVA
-         3FBA==
-X-Forwarded-Encrypted: i=1; AL+hErEHW3zVUOBbzDZceK9JsLySMr6j1BePom4wSnCr7xTxh2QaANOCN47xlpXqBhDVfafl9Gg2p3c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfWcJHOnqNDY3CQE+XtDAln1P65T/dIyvk1l0m1rYbHnja9gtH
-	RVksmBxuE5kn0Y4cxdP0AV2XlKENg4Mz3kdW+ZMyaClB/Bt3ZySoQiVZHM5CbXuQn0g=
-X-Gm-Gg: AZFdTZd8uCppq+SPpo7+xbXMFyCmFbSUeTcoBCVl7UtI0b6fZs+WFHX3B88LZnSlIh+
-	wedRaqWmW9gobRJFUZs65HdIwvDo+cy5/RibmdY/PDMZf95Kmk+1D4QuUYSImWLbKKrQt0pea/j
-	oQqh8BmM92fpMfk5Rrc2niz/TYgaV2ctX7zEAqTu8mw4RAXelO48j2BUs3cJa6dzKsBy13NsOKY
-	Ti2W82APw/CcGa6csXuRu/WCu5AnzNX3sYhlgr2DuOyPwuhMicu5bLCoyXqVocD3wj83Nh7MoDy
-	y7EtiHxUHgBJI6yE3FbzEU8/WczM5Cf/wxFsgpM2dD793tYHFlcyw2Op9Qp/zr6nrHpn+rJdi0c
-	D4Y8g2EIcVpOvH96V46EkoL9hlc1Yvwt+Ak6wpgvWLRFffS3D1oYJoFB4p4eFpHZv2wmbyS5oSS
-	cgpp+H1rI5xMbqHWFJ1dBJf1G6S3WmzTjg1GesP+xI5VE1Ip0KDVTrwzVlRCTPsCq4UgezmXFxa
-	uMVk0tTOWf1E3Yn4v4NV3nYxsT0HrAlLB7Uo3L8rPPdH9yEsLmRMk7dJDNOwAyCCtbgVxAk4cYy
-	gAlVX45X74SIxwV0aeUHT2r6PNUoa+IDguuhD6TM3mxIO5LWTYwP1CveB+kkOmH/j2OwP6WquNF
-	wiA==
-X-Received: by 2002:a05:6214:3384:b0:921:5577:a429 with SMTP id 6a1803df08f44-921e23bb82amr86255136d6.6.1796498133884;
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:89b9:99c1:9dee:bcf1])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627e3sm50250686d6.8.2026.12.05.11.15.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET readable
-Date: Sat,  5 Dec 2026 14:15:32 -0500
-Message-ID: <20261205191532.24016-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvAFuGz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DED2B1F0092B;
+	Sat,  5 Dec 2026 19:17:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796498261;
+	bh=HNMQg8F9ehWxmELjj/+oBqrgOBGgGla+6zNZyXyga8s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XvAFuGz6uB87hP8mpUjp3AGr8BXID/zD9nEpZlbUVXct/RKy5IsczooigC1/1NnrB
+	 OKKtZx7QYTzzY8afh088rP4utG8xAzrXKm2/2QPEAlslENcv8IHQmcyvfq/S9J7ZLv
+	 eTX0n96uihQQ7DjoJ3r9HAMn0LXS+sgIAX1XRzp2x5DjNNBJSLj8jUNc9EgU0xQcMt
+	 a8dkHJZ+9Gsiqpwn3n1nbATB2JlFVYkAg/9Pq7oG1EWLEQXcgcI1lk1xGMiUdMxsLL
+	 FAYXnnsSOH5KG1+63aiE8triDg6Y18hJLjnkcoRangr86fKkUiXsC/I/7CYXkDOBMd
+	 XzZ4eWvs3Gg9w==
+Subject: Re: [PATCH net-next v11 1/4] net/sched: sch_fq_pie: add per-flow
+ statistics via class ops
+From: netdev-bot+sashiko@kernel.org
+To: hemendranaik@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
+ jhs@mojatatu.com, shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net,
+ toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ vishy0777@gmail.com, tahiliani@nitk.edu.in
+Date: Sat, 05 Dec 2026 19:17:40 +0000
+Message-ID: <179649826042.3148.1503525650306575001@kernel.org>
+In-Reply-To: <20261204190143.633361-2-hemendranaik@gmail.com>
+References: <20261204190143.633361-2-hemendranaik@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,79 +66,375 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-For SOCK_SEQPACKET, virtio_transport_notify_poll_in() checks the number
-of queued bytes, so poll and epoll report the socket readable before the
-packet carrying EOM has arrived, while a nonblocking recv still fails
-with -EAGAIN. vsock_data_ready() also compares queued bytes with
-SO_RCVLOWAT, so a complete message shorter than SO_RCVLOWAT does not
-wake blocked poll or epoll waiters. Check for a complete message in
-notify_poll_in() for SEQPACKET, and apply SO_RCVLOWAT in
-vsock_data_ready() only to SOCK_STREAM, so SO_RCVLOWAT no longer affects
-SEQPACKET readiness and each SEQPACKET packet carrying data still
-triggers a data-ready callback.
+Critical: 0 · High: 0 · Medium: 2 · Low: 4
 
-The issue was found by Claude Opus 5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
-OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-v3: Keep a data-ready callback for each packet carrying data, since v2
-broke BPF sockmap verdicts on a two-fragment message, and use Bobby
-Eshleman's form for the threshold.
-v2: https://lore.kernel.org/all/20261203184926.10262-1-bugs@stellman-greene.com/
-v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+- [Medium] net/sched: sch_fq_pie: unclamped flow->vars.prob shift wraps
+  on congestion
+- [Medium] net/sched: fq_pie: 32-bit avg_dq_rate truncation in
+  fq_pie_dump_class_stats()
+- [Low] The WRITE_ONCE() annotations added for the new lockless class-
+  stats reader do not match what that reader reads, and the commit…
+- [Low] The patch grows the UAPI `struct tc_fq_pie_xstats` from 36 to 64
+  bytes.
+- [Low] Setting `.cl_ops = &fq_pie_class_ops` in `fq_pie_qdisc_ops` makes
+  fq_pie classful as far as the tc core is concerned.
+- [Low] When `flows_cnt` is 65536, the last flow is reported as class
+  X:0, the same handle as the fq_pie qdisc itself.
 
-Tested on net 90ae4042bd9f in arm64 QEMU with KASAN and vsock
-loopback: with a test-only delay before EOM, poll/epoll reported
-readable while recv returned -EAGAIN on plain net but not on v3; a
-26-byte message under SO_RCVLOWAT=4096 woke poll/epoll only on v3; a
-BPF sockmap verdict saw both fragments on plain net and v3 but one on
-v2; vsock_test passed.
+--
 
-A reproducer is available on request.
- net/vmw_vsock/af_vsock.c                | 6 +++++-
- net/vmw_vsock/virtio_transport_common.c | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+net/sched: sch_fq_pie: add per-flow statistics via class ops
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 1d7d53542724..8f3daee52d45 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
- void vsock_data_ready(struct sock *sk)
- {
- 	struct vsock_sock *vsk = vsock_sk(sk);
-+	int target = 1;
- 
--	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-+	if (sk->sk_type == SOCK_STREAM)
-+		target = sk->sk_rcvlowat;
-+
-+	if (vsock_stream_has_data(vsk) >= target ||
- 	    sock_flag(sk, SOCK_DONE))
- 		sk->sk_data_ready(sk);
- }
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df4..7baab79d5808 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
- 				size_t target,
- 				bool *data_ready_now)
- {
--	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-+	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-+		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-+	else
-+		*data_ready_now = vsock_stream_has_data(vsk) >= target;
- 
- 	return 0;
- }
+This patch adds class ops to fq_pie so that tc -s class show reports
+per-flow PIE state (prob, delay, deficit, avg_dq_rate). It extends struct
+tc_fq_pie_xstats with a type discriminator and a per-class stats struct,
+which grows it from 36 to 64 bytes. It also converts several per-flow
+field updates to WRITE_ONCE().
+
+> diff --git a/include/uapi/linux/pkt_sched.h b/include/uapi/linux/pkt_sched.h
+> index 490efd2885267..fef848eaaab23 100644
+> --- a/include/uapi/linux/pkt_sched.h
+> +++ b/include/uapi/linux/pkt_sched.h
+
+[ ... ]
+
+> @@ -963,6 +978,8 @@ struct tc_fq_pie_xstats {
+>  	__u32 new_flows_len;	/* count of flows in new list */
+>  	__u32 old_flows_len;	/* count of flows in old list */
+>  	__u32 memory_usage;	/* total memory across all queues */
+> +	__u32 type;
+> +	struct tc_fq_pie_cl_stats class_stats;
+>  };
+
+[Severity: Low]
+Is this the uAPI layout we want to keep for good? Two mutually exclusive
+payloads share one flat struct, and the type discriminator comes after
+the nine legacy counters.
+
+With this layout, fq_pie_dump_stats() always sends 28 bytes of zeroed
+class_stats at qdisc level. fq_pie_dump_class_stats() sends 64 bytes, and
+the first 36 of them (the qdisc counters) are always zero.
+
+Userspace built against the 36-byte struct never reads type. Before this
+patch fq_pie had no cl_ops, so tc -s class show printed nothing for it.
+With this patch, an older iproute2 would probably decode each per-flow
+TCA_STATS_APP with its qdisc print_xstats handler. It would then print
+all-zero pkts_in, dropped, overlimit and similar counters that look like
+real values. I inferred the iproute2 behaviour and did not check it here.
+
+Could the commit message explain this compatibility trade-off? It would
+also help to say how the companion iproute2 change handles 36-byte
+payloads from older kernels.
+
+Separately, the new type member has no doc comment, unlike the fields
+around it.
+
+> diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+> index a5e2a83efb679..b9ada9ded8213 100644
+> --- a/net/sched/sch_fq_pie.c
+> +++ b/net/sched/sch_fq_pie.c
+> @@ -190,17 +190,17 @@ static int fq_pie_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+
+[ ... ]
+
+>  out:
+>  	q->stats.dropped++;
+> -	sel_flow->vars.accu_prob = 0;
+> +	WRITE_ONCE(sel_flow->vars.accu_prob, 0);
+>  	qdisc_drop_reason(skb, sch, to_free, reason);
+>  	return NET_XMIT_CN;
+>  }
+
+[Severity: Low]
+Which lockless reader of accu_prob does this WRITE_ONCE() pair with?
+
+tc_fill_tclass() passes a NULL lock, so fq_pie_dump_class_stats() runs
+without the qdisc lock. It never reads accu_prob, though, and struct
+tc_fq_pie_cl_stats does not export it.
+
+The main writers of accu_prob still use plain stores:
+
+net/sched/sch_pie.c:pie_drop_early() {
+    ...
+	if (local_prob == 0)
+		vars->accu_prob = 0;
+	else
+		vars->accu_prob += local_prob;
+    ...
+}
+
+pie_qdisc_enqueue() and pie_vars_init() also use plain stores.
+
+The commit message says:
+
+    Used WRITE_ONCE() macro to guard following variables:
+    - deficit
+    - qlen
+    - backlog
+    - vars.accu_prob
+
+Would it be more accurate to drop vars.accu_prob from that list, along
+with this annotation?
+
+The class dump does read vars.prob, vars.qdelay and vars.avg_dq_rate with
+READ_ONCE() and without the qdisc lock. Those reads depend on WRITE_ONCE()
+annotations that already exist in sch_pie.c and pie.h. Should the message
+mention them instead?
+
+Also, fq_pie_reset() still writes backlog with a plain store, although
+the new dump reads it with READ_ONCE():
+
+net/sched/sch_fq_pie.c:fq_pie_reset() {
+    ...
+		flow->head = NULL;
+		flow->backlog = 0;
+    ...
+}
+
+Both paths seem to run under RTNL, so this looks like an inconsistency
+rather than a real race.
+
+[ ... ]
+
+> @@ -565,7 +569,89 @@ static void fq_pie_destroy(struct Qdisc *sch)
+>  	kvfree(q->flows);
+>  }
+>  
+
+[ ... ]
+
+> +static int fq_pie_dump_class(struct Qdisc *sch, unsigned long cl,
+> +			     struct sk_buff *skb, struct tcmsg *tcm)
+> +{
+> +	tcm->tcm_handle |= TC_H_MIN(cl);
+> +	return 0;
+> +}
+
+[Severity: Low]
+What happens here when flows_cnt is 65536? fq_pie_change() accepts that
+value:
+
+	if (!q->flows_cnt || q->flows_cnt > 65536) {
+
+fq_pie_walk() then passes cl = i + 1:
+
+		if (!tc_qdisc_stats_dump(sch, i + 1, arg))
+
+For the last flow that gives cl = 65536. TC_H_MIN(65536) is 0, so
+tcm_handle stays equal to the qdisc handle.
+
+fq_pie_dump_class_stats() still treats cl = 65536 as valid, since idx
+65535 < flows_cnt, and emits real per-flow stats. Userspace would see an
+active flow class with classid X:0, the same handle as the fq_pie qdisc,
+and could not map it to that flow.
+
+fq_codel_walk() has the same pattern, but this behaviour is new for
+fq_pie.
+
+[ ... ]
+
+>  static struct Qdisc_ops fq_pie_qdisc_ops __read_mostly = {
+> +	.cl_ops		= &fq_pie_class_ops,
+>  	.id		= "fq_pie",
+
+[Severity: Low]
+Setting cl_ops makes the tc core treat fq_pie as classful. Should the
+commit message mention the user-visible error changes that follow? It
+currently says only that the filter callbacks are omitted.
+
+Before this patch, tc filter add ... parent <fq_pie handle>: failed in
+__tcf_qdisc_find() with -EINVAL "Qdisc not classful". It now gets one
+check further:
+
+net/sched/cls_api.c:__tcf_qdisc_find() {
+    ...
+	if (!cops->tcf_block) {
+		NL_SET_ERR_MSG(extack, "Class doesn't support blocks");
+		err = -EOPNOTSUPP;
+		goto errout_qdisc;
+	}
+    ...
+}
+
+RTM_NEWTCLASS, RTM_DELTCLASS and RTM_GETTCLASS used to return -EINVAL in
+__tc_ctl_tclass() when cops == NULL. They now reach fq_pie_find(), which
+always returns 0, so they return -ENOENT.
+
+Grafting a qdisc under an fq_pie class used to fail with -EOPNOTSUPP
+"Parent qdisc is not classful". It now fails with -ENOENT "Specified
+class not found".
+
+So classes that tc class show lists (for example 2:5) cannot be looked
+up with tc class get. fq_codel behaves the same way, but scripts that
+match on these errors may see the difference.
+
+[ ... ]
+
+> @@ -563,7 +567,89 @@ static void fq_pie_destroy(struct Qdisc *sch)
+>  	kvfree(q->flows);
+>  }
+>  
+> +static struct Qdisc *fq_pie_leaf(struct Qdisc *sch, unsigned long arg)
+> +{
+> +	return NULL;
+> +}
+> +
+> +static unsigned long fq_pie_find(struct Qdisc *sch, u32 classid)
+> +{
+> +	return 0;
+> +}
+> +
+> +static int fq_pie_dump_class(struct Qdisc *sch, unsigned long cl,
+> +			     struct sk_buff *skb, struct tcmsg *tcm)
+> +{
+> +	tcm->tcm_handle |= TC_H_MIN(cl);
+> +	return 0;
+> +}
+> +
+> +static int fq_pie_dump_class_stats(struct Qdisc *sch, unsigned long cl,
+> +				   struct gnet_dump *d)
+> +{
+> +	struct fq_pie_sched_data *q = qdisc_priv(sch);
+> +	struct gnet_stats_queue qs = { 0 };
+> +	struct tc_fq_pie_xstats xstats;
+> +	u32 idx = cl - 1;
+> +
+> +	if (idx < q->flows_cnt) {
+> +		const struct fq_pie_flow *flow = &q->flows[idx];
+> +
+> +		memset(&xstats, 0, sizeof(xstats));
+> +		xstats.type = TCA_FQ_PIE_XSTATS_CLASS;
+> +		xstats.class_stats.prob =
+> +			READ_ONCE(flow->vars.prob) << BITS_PER_BYTE;
+> +		xstats.class_stats.delay =
+> +			div_u64(PSCHED_TICKS2NS(READ_ONCE(flow->vars.qdelay)),
+> +				NSEC_PER_USEC);
+> +		xstats.class_stats.deficit = READ_ONCE(flow->deficit);
+> +		xstats.class_stats.dq_rate_estimating =
+> +			READ_ONCE(q->p_params.dq_rate_estimator);
+> +
+> +		if (xstats.class_stats.dq_rate_estimating) {
+> +			xstats.class_stats.avg_dq_rate =
+
+[Severity: Medium]
+Can the converted rate exceed U32_MAX here? The product is computed
+in u64, but it is stored into the __u32 avg_dq_rate field of struct
+tc_fq_pie_cl_stats without any clamping, so the upper 32 bits are
+silently dropped.
+
+flow->vars.avg_dq_rate is in bytes per psched tick, scaled by
+PIE_SCALE. With PSCHED_TICKS_PER_SEC at 15625000, an avg_dq_rate of
+70369 or more converts to more than U32_MAX bytes/second. That is
+about 4.3 GB/s, or roughly 34 Gbit/s, for a single flow.
+pie_process_dequeue() reaches it whenever QUEUE_THRESHOLD (16384
+bytes) drains in 59 ticks or fewer, about 3.8 us. For example, 71089
+converts to 4338928222 bytes/second, which wraps to 43960926.
+
+One flow at that rate is realistic on 40G and faster NICs, over veth
+or on loopback, especially with GSO. With dq_rate_estimator enabled,
+tc -s class show would then report a wrapped rate that is far too low.
+
+struct tc_fq_pie_cl_stats is new uAPI and its layout cannot change
+once released. Should avg_dq_rate be a __u64? Placing it next to prob,
+with an explicit pad member at the end, would keep the struct free of
+implicit holes. If __u32 is kept for consistency with tc_pie_xstats,
+could the value at least saturate with min_t(u64, ..., U32_MAX), with
+the limit documented next to the field? Either way, the tc.yaml spec
+update later in this series would need to match.
+
+> +				((u64)READ_ONCE(flow->vars.avg_dq_rate)
+> +				* PSCHED_TICKS_PER_SEC) >> PIE_SCALE;
+> +		}
+> +
+> +		qs.qlen    = READ_ONCE(flow->qlen);
+> +		qs.backlog = READ_ONCE(flow->backlog);
+> +	}
+> +	if (gnet_stats_copy_queue(d, NULL, &qs, qs.qlen) < 0)
+> +		return -1;
+> +	if (idx < q->flows_cnt)
+> +		return gnet_stats_copy_app(d, &xstats, sizeof(xstats));
+> +	return 0;
+> +}
+> +
+> +static void fq_pie_walk(struct Qdisc *sch, struct qdisc_walker *arg)
+> +{
+> +	struct fq_pie_sched_data *q = qdisc_priv(sch);
+> +	unsigned int i;
+> +
+> +	if (arg->stop)
+> +		return;
+> +
+> +	for (i = 0; i < q->flows_cnt; i++) {
+> +		if (list_empty(&q->flows[i].flowchain)) {
+> +			arg->count++;
+> +			continue;
+> +		}
+> +		if (!tc_qdisc_stats_dump(sch, i + 1, arg))
+> +			break;
+> +	}
+> +}
+> +
+> +static const struct Qdisc_class_ops fq_pie_class_ops = {
+> +	.leaf		=	fq_pie_leaf,
+> +	.find		=	fq_pie_find,
+> +	.dump		=	fq_pie_dump_class,
+> +	.dump_stats	=	fq_pie_dump_class_stats,
+> +	.walk		=	fq_pie_walk,
+> +};
+> +
+>  static struct Qdisc_ops fq_pie_qdisc_ops __read_mostly = {
+> +	.cl_ops		= &fq_pie_class_ops,
+>  	.id		= "fq_pie",
+>  	.priv_size	= sizeof(struct fq_pie_sched_data),
+>  	.enqueue	= fq_pie_qdisc_enqueue,
+
+[Severity: Medium]
+Can flow->vars.prob be larger than MAX_PROB at this point? MAX_PROB
+is U64_MAX >> 8, and the shift by BITS_PER_BYTE assumes the top byte
+of prob is always zero.
+
+pie_calculate_probability() only clamps when the u64 addition wraps
+around completely:
+
+net/sched/sch_pie.c:pie_calculate_probability() {
+    ...
+	WRITE_ONCE(vars->prob, vars->prob + delta);
+
+	if (delta > 0) {
+		/* prevent overflow */
+		if (vars->prob < oldprob) {
+			WRITE_ONCE(vars->prob, MAX_PROB);
+    ...
+}
+
+Under sustained congestion, with qdelay well above target, the
+positive delta steps can carry prob past MAX_PROB into the range
+(MAX_PROB, U64_MAX] without wrapping, so the check above never fires.
+Nothing in sch_pie.c or sch_fq_pie.c caps it there, and
+pie_drop_early() then drops essentially every packet of the flow.
+
+fq_pie_dump_class_stats() shifts that non-zero top byte out. A
+prob of 0x0100000000000000, for example, is reported as 0. A flow that
+is losing nearly all of its packets could therefore appear in tc -s
+class show with a drop probability close to 0%, or with some other
+arbitrary value.
+
+Would clamping with min_t(u64, READ_ONCE(flow->vars.prob), MAX_PROB)
+before the shift be enough here? Or should pie_calculate_probability()
+cap prob at MAX_PROB itself? That would also cover pie_dump_stats() in
+sch_pie.c, which appears to use the same shift. However, it changes how
+quickly prob decays once congestion ends, so it may be better as a
+separate fix.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204190143.633361-1-hemendranaik%40gmail.com
