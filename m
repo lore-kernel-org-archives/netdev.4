@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439556;
-	b=15Otkr/H2CmxA61JxzK9wf1o2HouLvqjnnqnTyKhIucbDqcEOZwO/12+2Sg1kYpyviF9
-	 h2ArKM/gmp2baxNrn4P/3ch3o3B3J/IiRL3sbdvnshwUAI0xsgWDdEBkgPLUQ+CxQqkp5
-	 XHlaRMvDHNhn3dedK/0hiC8A6zyju1oowo0v4KAziwcVrOy39KjH7LOwx89/30e06ci3P
-	 BNQb+sRTqxwmQL0oKGrZFXudV/ZyG32AIVw8DVuMwEO6nB5CR3sHZ5E764xiAwDxsXga1
-	 0Z3L0vF9GZBf1hMKspPhOPBJlw8lkskPPRV3hj3w5A0GwE5HY0hbV4wnA1WftKL9qjA==
+	t=1796439935;
+	b=DEOrus+KYJsak7jeDNcKSRQoQGUBw0XXDgEmZ5YUxkoluL0T4GorLHMO7yDP5Yb1HUx0
+	 qlCuCGF3XkbsorUUSdpajh62Za4Hh7XbpqxhOVe9nU0gO0bhmPJkKwEFKJ3Y8tk83nZsJ
+	 rzOZqaqfG7S8toF5fS1PxXiDUAN7fP65xWSyNoxsnzFqnMiY6Y9cQEb1czSvbUF8LiDdY
+	 2U+JM+vU5a/nCzaPuR9jtcjITcQZEqWV+pBd4JXSP4gONAH6F3Wq+xcZENEe+noQCUYAz
+	 fbHlZjedh9caiTVrP7PaibT3P8rzksGde3+C1+ibQkWeqm3zn0A5FEWtOs8WNj4W9hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439935;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=npe10QCFpajcqSgLyK781ke54hZ8ShjxTLZEBoRjDVI=;
-	b=38gxIP8wIeTILyeE3ZkmMx1k13GQEdVDcvGHWz+mvnqrQBaDgZVbem8OFfuRMIZD3pXj
-	 +W/QYuvqYwRKQDx4/eVewRLyVqjmAdtC3RVX5Ou5xMD49E5JL1MQMxnxzevie5INieo5L
-	 tT1lMglwqRMBRBgoeIA9D6W0MqTI6vWlvOUJSOZg+oTcYZLaz1hpkioRDb/TjOpD0AAfr
-	 ZklP2TrfjWyc4TkRcerZ5bI+K7qH3Z0HYUSD2bE8P5YnnOCPgIg2x7Bo2LU3/m6a2vvU5
-	 RAFuO0uOJ2bnKY0gXf91IzWmc5PjUtrmIZ7XfLpZHXOJXKdl4L18dtPK3QPgLdOrgyQ==
+	bh=xtzbHZM5RotimaII5tn3vZ+wh8UJKqcRjfPTn4l2vpM=;
+	b=GkzXnhlB8PMmjOHEqEneZ6OFk6IQ51uGa1bwzkG9UeBz8BqRsJGS5tqzg4P/p9YDlhhq
+	 ZkU3tudtLiIQuL9qWknFiw6E/c/c/jMmsj+Ayv3JdQedn+97ntJYjDKQAnAD+FWZKxELf
+	 UIOQE4MYCtXiutVJ/JK4zIOF+5DXxr7OX3c6hQvwG5aTmV7tDlaan6EppmAbROs/ycVEz
+	 k3SncAezpqXAHNvZP9wxByuOHdxe9weqSssXCMkO1EaWVzmA5BUGn9ETOSCEQ2q+h7ryj
+	 CeKvzHUWTg0IsuMJSbBsdS/8ftPy+BX6/y0qV8juK/JgGqQfvS9mUHTRSHGdLfM2kCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYpWGtWE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWzL2gHF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7AA606A32D;
-	Sat,  5 Dec 2026 02:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46023606A322;
+	Sat,  5 Dec 2026 03:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYpWGtWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7D51F00936;
-	Sat,  5 Dec 2026 02:59:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWzL2gHF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF981F0092B;
+	Sat,  5 Dec 2026 03:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439555;
-	bh=npe10QCFpajcqSgLyK781ke54hZ8ShjxTLZEBoRjDVI=;
+	s=k20260515; t=1796439934;
+	bh=xtzbHZM5RotimaII5tn3vZ+wh8UJKqcRjfPTn4l2vpM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DYpWGtWEy96fXz8foXlBlHJt4mwRlMam2BGA22EVwoUNGW1nRAGxVZ5CRGbLXr798
-	 YPTKuken+Ssc2HXz7n9iDu2YKUIAtDPr/ICBLXVOUaBZ5oeAEKBQOg/h0PV19F/1wi
-	 NVtXizo55uB8s4Ct/C2OGUYIjCNSj1RL9YhqqOQ/OQ/P+I7tBf+ZbKoW1q7gU1kOEH
-	 XLs5fQxEYta8oT3Xh3ejFAGtiwV3jrw7xG4R2wuX24PqosMakknQwRERt0Gs2sie7v
-	 b7KMDMs83JxO0pduVQG4CnR3s4/LoD62wPjee1zcuR8cuAelWMyZFlwpEfAo7Lp9dR
-	 mZJDPD3GS92GQ==
-Subject:
- Re: [PATCH net-next v6 2/4] r8169: hold MDIO bus lock while loading firmware
+	b=OWzL2gHFwEjlcMGQppnEBluuQOEKdkgyE8/n3d9+JwDtsPOqucrhUr3bXq906Bxj3
+	 NIAhej1Nis7K/ywi7AF1Luo5P9mvE1/WPKl8cE0U703/maJ2lqmS8roPeaV2BoGOA8
+	 EVWFnG7fhTpInB2smDKD7iDaAXNTvuDEWLe34ZKrd/x3raBrxIT11JENGbJR5+Wj81
+	 137RQwAT+g5mtOw4Q7Ucx+sc0K16yqEGhxYDV870qOMCtvGEL8rkMlfdFigiYBesu3
+	 bMfxxuGKzyU5PwZDI2/fwlZoahYV3/j4GiUBU6ounwv7BcahsQU057U9PGks4DS4/x
+	 /gA0t5b04hR0g==
+Subject: Re: [PATCH net v4] net/smc: serialize clcsock release against CDC
+ receive path
 From: netdev-bot+sashiko@kernel.org
-To: javen_xu@realsil.com.cn
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 05 Dec 2026 02:59:14 +0000
-Message-ID: <179643955446.3146.5909024155497379151@kernel.org>
-In-Reply-To: <20261204021116.66-3-javen_xu@realsil.com.cn>
-References: <20261204021116.66-3-javen_xu@realsil.com.cn>
-X-sashiko-severity: Low
+To: goonsomeway@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
+ netdev@vger.kernel.org
+Date: Sat, 05 Dec 2026 03:05:33 +0000
+Message-ID: <179643993329.3146.692765287538829589@kernel.org>
+In-Reply-To: <179635082914.26472.6075133370101625319@gmail.com>
+References: <179635082914.26472.6075133370101625319@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,92 +67,246 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
-- [Low] The patch "r8169: hold MDIO bus lock while loading firmware"
-  fixes a race that is already in mainline, but the commit message…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch claims to serialize clcsock release against the CDC
+  receive path.
+- [Medium] The commit message says the send path has the same race: "a
+  sendmsg() that acquires the socket lock in the release window can…
+
+Pre-existing issues:
+- [High] smc_conn_free() (net/smc/smc_core.c:1301-1302) calls
+  `cancel_work_sync(&conn->abort_work)` on SMC-R connections unless it…
 
 --
 
-r8169: hold MDIO bus lock while loading firmware
+net/smc: serialize clcsock release against CDC receive path
 
-This patch takes the MDIO bus lock around rtl_fw_write_firmware() in
-r8169_apply_firmware(). The firmware loader accesses PHY registers
-directly and bypasses phylib. The lock is skipped on PHY-less parts where
-tp->phydev is NULL.
+This patch moves smc_conn_free() ahead of smc_clcsock_release() in
+__smc_release(). It also makes smc_cdc_msg_recv() skip
+smc_cdc_msg_recv_action() once conn->freed is set. A conn->freed and NULL
+clcsock guard is added to smc_tx_is_corked(), and the conn->freed
+accesses now use WRITE_ONCE()/READ_ONCE().
 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index f151ab6813932..b9068957ffa4f 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-> @@ -2686,9 +2686,14 @@ void r8169_apply_firmware(struct rtl8169_private *tp)
+> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+> index bfc0c7e71a12b..1d8a602729c13 100644
+> --- a/net/smc/af_smc.c
+> +++ b/net/smc/af_smc.c
+> @@ -313,13 +313,13 @@ static int __smc_release(struct smc_sock *smc)
+>  	sk->sk_prot->unhash(sk);
 >  
->  	/* TODO: release firmware if rtl_fw_write_firmware signals failure. */
->  	if (tp->rtl_fw) {
-> +		/* Keep phylib users (hwmon) off the bus meanwhile. */
-> +		if (tp->phydev)
-> +			phy_lock_mdio_bus(tp->phydev);
->  		rtl_fw_write_firmware(tp, tp->rtl_fw);
+>  	if (sk->sk_state == SMC_CLOSED) {
+> +		if (!smc->use_fallback)
+> +			smc_conn_free(&smc->conn);
 
-[Severity: Low]
-Can this race already be hit in mainline? If so, should the commit carry
-a Fixes: tag?
+[Severity: High]
+This is a pre-existing issue, but does moving smc_conn_free() here make a
+deadlock with abort_work easier to hit?
 
-The "Realtek Internal NBASE-T PHY" entry uses rtl822x_probe(). When
-CONFIG_REALTEK_PHY_HWMON is enabled, that function registers a hwmon
-device for the internal PHY:
+For SMC-R connections, smc_conn_free() does this, and every caller holds
+lock_sock():
 
-drivers/net/phy/realtek/realtek_main.c:rtl822x_probe() {
+net/smc/smc_core.c:smc_conn_free() {
     ...
-	if (IS_ENABLED(CONFIG_REALTEK_PHY_HWMON) &&
-	    phydev->phy_id != RTL_GENERIC_PHYID)
-		return rtl822x_hwmon_init(phydev);
+		smc_cdc_wait_pend_tx_wr(conn);
+		if (current_work() != &conn->abort_work)
+			cancel_work_sync(&conn->abort_work);
     ...
 }
 
-That code came in with:
+The work function takes the same lock first:
 
-33700ca45b7d ("net: phy: realtek: add hwmon support for temp sensor on RTL822x")
+net/smc/smc_core.c:smc_conn_abort_work() {
+    ...
+	lock_sock(&smc->sk);
+	smc_conn_kill(conn, true);
+    ...
+}
 
-A hwmon sysfs read takes only the MDIO bus lock, not RTNL:
+smc_cdc_msg_validate() can queue abort_work from softirq. It does this
+when the peer sends a CDC with failover_validation set and a seqno ahead
+of local_rx_ctrl.seqno, so the peer controls the trigger:
 
-rtl822x_hwmon_read()
-  phy_read_mmd(phydev, MDIO_MMD_VEND2, ...)
-    r8169_mdio_read_reg_c45()
-      r8168_phy_ocp_read()
+CPU0 (kworker)                       CPU1 (close)
+smc_conn_abort_work()                __smc_release()  [holds lock_sock]
+  lock_sock(&smc->sk)  <- sleeps       smc_conn_free()
+                                         cancel_work_sync(&conn->abort_work)
+                                           <- waits for CPU0
 
-r8168_phy_ocp_read() writes the address to GPHY_OCP and then reads the
-data back from the same register.
+Neither wait can be interrupted. The cancel_work_sync() call predates
+this patch (commit b286a0651e44). Commit 13085e1b5cab ("net/smc: fix
+deadlock triggered by cancel_delayed_work_syn()") fixed the same pattern
+for tx_work by dropping the lock around the cancel, which is still what
+smc_close_cancel_work() does.
 
-Before this patch, rtl_fw_write_firmware() drove GPHY_OCP through
-r8168g_mdio_read() and r8168g_mdio_write() without holding that lock. It
-runs during ifup, reset work and resume.
+Before this patch, __smc_release() called release_sock() around
+smc_clcsock_release() before it reached smc_conn_free(). An abort_work
+already waiting in lock_sock() could then get the lock and finish.
 
-If a sensor read overlaps the firmware load, could the PHY_READ,
-PHY_DATA_OR/AND and PHY_WRITE_PREVIOUS sequences read from or write to the
-wrong PHY register? Could hwmon also report a wrong temperature?
+Now smc_conn_free() runs right after smc_close_active(), and the lock is
+never dropped in between. Say abort_work starts while smc_close_active()
+is sleeping, for example in
+smc_close_final()->smc_cdc_get_slot_and_msg_send() while it waits for a
+WR slot. Would that now deadlock where it used to complete?
 
-The new comment names hwmon as the competing user. The commit message
-does not say that the race exists today or what users see when it hits.
-The later patches in the series do not add a Fixes: tag either, so
-kernels that already have the hwmon support (v6.14 and later) would not
-pick this up. Would a tag like this be appropriate?
+Separately, if abort_work is pending but not yet running,
+cancel_work_sync() cancels it and its return value is ignored. Does that
+leak the sock_hold() that smc_cdc_msg_validate() takes before
+queue_work()?
 
-Fixes: 33700ca45b7d ("net: phy: realtek: add hwmon support for temp sensor on RTL822x")
+>  		if (smc->clcsock) {
+>  			release_sock(sk);
+>  			smc_clcsock_release(smc);
+>  			lock_sock(sk);
+>  		}
+> -		if (!smc->use_fallback)
+> -			smc_conn_free(&smc->conn);
+>  	}
+>  
+>  	return rc;
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..34c654e6600b7 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+>  {
+>  	sock_hold(&smc->sk);
+>  	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!READ_ONCE(smc->conn.freed))
+> +		smc_cdc_msg_recv_action(smc, cdc);
 
-Could this also go to net on its own, instead of as part of the RTL8127a
-PTP series?
+[Severity: High]
+Does this guard cover every place that releases clcsock?
 
->  		/* At least one firmware doesn't reset tp->ocp_base. */
->  		tp->ocp_base = OCP_STD_PHY_BASE;
-> +		if (tp->phydev)
-> +			phy_unlock_mdio_bus(tp->phydev);
+smc_accept_dequeue() releases the clcsock of an SMC_CLOSED child directly.
+It holds only the parent's lock. It takes neither clcsock_release_lock nor
+the child's sock lock, and it never calls smc_conn_free():
+
+net/smc/af_smc.c:smc_accept_dequeue() {
+    ...
+		if (new_sk->sk_state == SMC_CLOSED) {
+			new_sk->sk_prot->unhash(new_sk);
+			if (isk->clcsock) {
+				sock_release(isk->clcsock);
+				isk->clcsock = NULL;
+			}
+    ...
+}
+
+A child still in the accept queue can reach SMC_CLOSED in two ways:
+__smc_lgr_terminate()->smc_conn_kill()->smc_close_active_abort(), or
+abort_work->smc_conn_kill().
+
+In smc_close_active_abort(), the SMC_ACTIVE/APPCLOSEWAIT1/APPCLOSEWAIT2
+case sets SMC_CLOSED without calling smc_conn_free(). smc_conn_kill()
+sets conn->killed, not conn->freed. So conn->freed stays 0 for that child.
+
+Suppose smc_cdc_rx_handler() has already looked up the connection and
+taken sock_hold() before it is unregistered. It is then delayed before
+bh_lock_sock() here, for example by vCPU preemption or preemptible
+softirqs on PREEMPT_RT. In that window accept() can run
+smc_accept_dequeue().
+
+The handler then passes the !READ_ONCE(smc->conn.freed) check. For a
+close or senddone flag, smc_cdc_msg_recv_action() executes:
+
+		if (smc->clcsock && smc->clcsock->sk)
+			smc->clcsock->sk->sk_shutdown |= RCV_SHUTDOWN;
+
+Nothing orders this against the sock_release() above. Could it become a
+NULL dereference, or a write into a TCP sock that has been freed and
+perhaps reused?
+
+The commit message only states the guarantee for smc_clcsock_release().
+Would smc_accept_dequeue() also need to set conn->freed, or use the same
+serialization, before it releases clcsock?
+
+>  	bh_unlock_sock(&smc->sk);
+>  	sock_put(&smc->sk); /* no free sk in softirq-context */
+>  }
 
 [ ... ]
 
+> diff --git a/net/smc/smc_tx.c b/net/smc/smc_tx.c
+> index 0f0c6df3bf2ce..a69809474df56 100644
+> --- a/net/smc/smc_tx.c
+> +++ b/net/smc/smc_tx.c
+> @@ -126,8 +126,12 @@ static int smc_tx_wait(struct smc_sock *smc, int flags)
+>  
+>  static bool smc_tx_is_corked(struct smc_sock *smc)
+>  {
+> -	struct tcp_sock *tp = tcp_sk(smc->clcsock->sk);
+> +	struct tcp_sock *tp;
+>  
+> +	if (smc->conn.freed || !smc->clcsock)
+> +		return true;
+
+[Severity: Medium]
+The commit message says:
+
+    The send path has the same class of race: smc_tx_is_corked() dereferences
+    smc->clcsock under lock_sock(), and a sendmsg() that acquires the socket
+    lock in the release window can still observe a detached or freed clcsock.
+
+Can any path actually get here? The only way to reach smc_tx_is_corked()
+is smc_sendmsg()->smc_tx_sendmsg()->smc_tx_should_cork().
+
+__smc_release() has two callers. One is smc_release(), the ->release op,
+which only runs after the last file reference is gone. The other is
+smc_close_non_accepted(), for children that never had a user file. So it
+doesn't look like the release_sock()/smc_clcsock_release()/lock_sock()
+window in __smc_release() can overlap a sendmsg().
+
+The other clcsock release sites look blocked too. smc_sendmsg() only
+accepts ACTIVE, APPCLOSEWAIT1 and INIT, and smc_tx_sendmsg() returns
+-ENOTCONN in INIT. A sendmsg() that slept in smc_tx_wait() repeats this
+check on each loop before it gets to smc_tx_should_cork():
+
+		if (smc->sk.sk_shutdown & SEND_SHUTDOWN ||
+		    (smc->sk.sk_err == ECONNABORTED) ||
+		    conn->killed)
+			return -EPIPE;
+
+The message also says "A dying connection is reported as corked so no
+further RDMA writes are triggered while teardown is in progress." Does the
+guard actually do that?
+
+smc_tx_should_cork() ignores the corked result once the sndbuf is full:
+
+	if ((msg->msg_flags & MSG_MORE ||
+	     smc_tx_is_corked(smc)) &&
+	    atomic_read(&conn->sndbuf_space))
+		return true;
+
+smc_tx_sendmsg() then calls smc_tx_sndbuf_nonempty(conn). That function
+checks conn->killed and peer_conn_abort but not conn->freed, unlike
+smc_tx_pending():
+
+	if (smc->sk.sk_err || conn->freed)
+		return;
+
+When the guard does take effect, the copied bytes are counted in send_done
+but never pushed.
+
+Since the patch has Cc: stable, could the message either name a concrete
+path for the send-side race or describe this hunk as hardening? If the
+freed check is still wanted, would smc_tx_sendmsg() or
+smc_tx_sndbuf_nonempty() be a better place for it than the cork predicate?
+
+> +
+> +	tp = tcp_sk(smc->clcsock->sk);
+>  	return (tp->nonagle & TCP_NAGLE_CORK) ? true : false;
+>  }
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204021116.66-1-javen_xu%40realsil.com.cn
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179635082914.26472.6075133370101625319%40gmail.com
