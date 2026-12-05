@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483520;
-	b=rokMUg+7NtRLwttIAQvcxEKZbVSQJbbjvVBHWTgVPdIv9aJ17sDxxHDcXkCi5qJZ83Wj
-	 VO2KPhXLPLC27l0k3Rfyv0kPvkiKb9U9/QlT9wKJnB+cgnaEClMTu8yHF2fMx0itgHpUZ
-	 +FYYPmzksFcVdtZPcS3f4Zx7AnIM1VuRDmDZ2hdLes0ZcbaP1NXniqyF+1u5RTfF4SiQR
-	 KS/EPg/IuT2jwTlHv9ywwF01+nsWvo6PJiI/4GOz9t3adixKYitbLGToqzgrI7a1CETHa
-	 0n0NtAj5/8L+g503XwjVXIcaATWDOgHezKLECOssGEQx2vGykpZvk4N2MEvDjl3E8Ow==
+	t=1796483522;
+	b=5hom9GlXUVLKznqdLGuogcXtOxU4witdqBKQfyJhTa/0Cbov7XMjG/Lb2pNTwiKsldhW
+	 7h6YuKPi+RN+Uyzm7GmNX8EMVmV33/Uwn/CXhQQGsMI8uPjSIN9K5Ec7+Zg9FddSzzVBT
+	 99HfuWT7cAfQy5gzZL3zo1Y8xZOlPltaoB561wHotF8+tgUAMY4fNtDBNCyR0fCWTZ35m
+	 QWZ2Js51Kc1v6ZRoUkBTKQJK/DtjZ3BzrFyHAwkSIXVx9/6L1HzkdhSf6v4JsE8mqMEhY
+	 084ryyOj5khkQbSWe/X00e1RgJawoVKSnwlxCFuwT/pOEbx3PH5t7JJplLfX3c1ng9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pxt8zVlgbv5ZG7zM8f4mL5VCKImWbLPg7ZjXIY5e//Q=;
-	b=0/OL7zijzoty8DPaLcMjhytmL7viEKcyXH1Lv6o2+/7xIzyKrDeOAHxoUC0bv7nIByaT
-	 0u1maZWhHW/9FOz8w/+MJ7L3AC3+HFLR+csEW3VIZ0nNRxhvHhwiwzbwVJMx8OW/4jdLw
-	 fYL4e4u2Q64z8jk7D0mjXxf5m2Gtukd1qA7k5pGsHHtiBHH54byayAqiAu7KNRd/cq60K
-	 d/0dUKzDLI/2/cnl30usKPVuCL4XhylzQYJEdVAEiSIC7thVny9010oCrfmHyinhRjXe4
-	 EE+gsWY0+Ya0mfTU6zkgPT8crKC470IX+Mh8DLjy98zSLfSRubIIkWyxRwQVdCI1MVw==
+	bh=uWA62rPFZukZEv1955wBBSTvWW4fWHZCcsIaYzp/wfA=;
+	b=sU08/gUAgCaGG2rWIu7fQmRBIxOzCN5d+EdrA1cHL2nhXCFGpl8ed9Zi70tQNF90dumo
+	 6VZx9zWfzkPqhREHMyKgn+mtzo1BP7+84IIIZQv8sOv3kHwoSJ8AIho7/JHuESBIWX1aW
+	 FY5j0nsZw6IHU1TnVMsPaSTBmOJ8doKK25MQZPpMfAbZ22BR8jmjimj7W4nHhVVblCRix
+	 dsCvZ7s37Osoi/RBGktC4xuMJejKpCJIFSlvnQlLMkgslAMgMvi14B+633ju9HoQYXqWE
+	 329AWnhD8CG4FdVYbxArd0IoQW0PAaQ1XZvuD6OMaYljNOG38bYQLl3QKJR/3+HPNwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IKUeh9jC;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=l9fLD8jV;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3775A606A338
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3775A606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F34606A68B
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F34606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IKUeh9jC
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5545be03b2so15261966b.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:12:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=l9fLD8jV
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c523a954b36so277928666b.3
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:12:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796483518; x=1797088318; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796483520; x=1797088320; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pxt8zVlgbv5ZG7zM8f4mL5VCKImWbLPg7ZjXIY5e//Q=;
-        b=IKUeh9jCs+tY40liVrozn+gSQA1BODt4m3QTOQ2qo+Lnjj+Qw5c4DoL/XhW/AeS5l/
-         i5/LgZTWvawnTDrq93YRHYrW0gWOODIY4ooiQzcBqTIwdKvPtaIcq+y17E2ZdXTbG24F
-         ccu13EfR3O5AiYF36HzWwzQsyUWWZAR1VxsM6aD3G6EWZCKsQYMfxySt3yHeZ7+l5VU+
-         4CrVmiYTl8tzB4TYzmpoxiymKcawBCCnTm5gLaGlvVajRSrkonqxyogfUvMvjPptpUDf
-         MpHfalRU3h5wRckGN3jV+9Mjm1pQ4GpSwReH9ivhqo6Lb4tNp9x3Vu+OeF1lnurIaMxU
-         pntw==
+        bh=uWA62rPFZukZEv1955wBBSTvWW4fWHZCcsIaYzp/wfA=;
+        b=l9fLD8jVCW2Sxq0CEKP5tpSpiv54FuMzQEHkpZWMoxvO6q0jNO1XK1obbPDtr63RD7
+         XEidyiBjBoDj/yuDpLU1wqm1Ko3jbfGzh8AavLvxsgPrrokoUdiOv/QIQGrjMus/EpYs
+         bWssIAq5/YBcIr8q7BQFCq9xMldwtBL56oEbpQ5F61DHPevLMs/rSnI+NcsujkgMmk2y
+         aqNmZZI7wvdnEFh38lTrhrk8vDCRGAiqPotyF14JJ6cEJ3RyD1vSZf1CoCn1NIFNuBqw
+         1oIVdbhHaH7bs6VriKwOz+0NxY5Ve1HhASqgkTQNZD0fqw/PaUzisZiM5hsEjdTSJ3XY
+         XoUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483518; x=1797088318;
+        d=1e100.net; s=20260707; t=1796483520; x=1797088320;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pxt8zVlgbv5ZG7zM8f4mL5VCKImWbLPg7ZjXIY5e//Q=;
-        b=UO8s+jrPAUcvZMUOwYTSEORK38dsaRFLPELmaqCQn6SxmMb+udJuwpd8MB4MKg9VLH
-         BJBWTofpW5KJH/NSz/6FnaJcdfxVjEEewQBQ6hoMPbVO/67dOwOKaacDuDgKchIprbQ5
-         CWKHuvETrYuQxYGjiEiwfuC2defofDH0sNGgIDm0+8SGJp8fZhvNJELJ/86oSUAkuOk6
-         bmeJcgKqxUG67dtCYAEVwjjiz2oWfIBE/vEp/DbEevDp8BG100wG+jMReue3TuFi7LXW
-         CAIHm+lTMDSbsRb05IQ7XtRqYqqH22AkpLXtdYOMJ5WoySqM7LCFPE2YFFkFbCl3n2FO
-         wCAQ==
-X-Gm-Message-State: APuU4Z+8x2QC/iR32/5L3uJaSapM/md5oV5L2F2WDQ9R1Mn1idtzj/A7
-	n0K3373b26hsGIj5S6Fpg5uUYC/kDQOclnb+00N5pSbsvW4khmTkJtBGUUx4zrFKVQ==
-X-Gm-Gg: AZFdTZdlg/V6+piy8IJHK65ZzXo1ZsP2SHFiKhaHlVhZEhBo+gojMeD9wX4i2ashkKD
-	8BBPhcDDjumD+YTK405J3KlsLr+yNiU1kjnawlmSKMgFnUKsbqdewinoHwV9gheGkLnG8Y3N8OB
-	UETuWx33yRzy9kTclbdK1A+Vjd0vvj1q15a781UCdO8VW41Z2imhu8laKJf0OMs7L/5N2Yqk1wL
-	SYVpE5f3crGlF9+NjLgHj/5F/tEwJPWe4c5NpC+EyDdUyx6t5T74QO3WqF4sLYyBiiq8RDwHQ3u
-	j06WZfHZJzq1r6zOv51oF51l6TpRpcWHJaWXEjcTXkNj+ZRpOW7UdzUKEk7h2/ZUR7h9vySVC+G
-	afI68k3qVR08Ric21w2q7E5+wV3rLezvSgDLNSrm8uOxRI+si2AV7i9bMM0UQkJcv+SlIanq55L
-	n2hRL2BndpmhcHtEtc2p4cxNQVAN5ligJn0Yd+7jg/ERZQpxTbXxSU7F5prpaEtvPBwwpXeLBHU
-	uG+iN7dDN2VR+CqTtaaF2TZjRJEerYlsPLQG6MGmiX0F+tgh4N254fwNq3okQ7XfniJK/oy3wah
-	pk1jkjgv88K/6kHcRR+N86SgAI+yavdeTymBVMpNa7YbXDW7x+zQGgX6Hnil2KSDDLGjwOAGB0O
-	CTbE9Qzjorp0tTrSRIZX5N9cnVHWb9DH6r5BsrKna899FQ/eJ4G+mYe8qwgIQEW53vAPIQv+DbC
-	5NdcOZcpUd0OYDZHDyFr5YCCfOo2TUTr1Ky/fFqSG3QH9oIqyxrOt4Rnu1zrscRzKA8VMPUA5tb
-	AoqQkK6z5icisiP+xrab+oqwiXbJtzhaiiaHiX+RW8WVHpw9CFxL0xGxcR90ivMHwHC6qpzXStO
-	ysQJc1LBJCf1eSMrbM5EHq0DFesA0CuCiPc6pZaEvQ==
-X-Received: by 2002:a17:907:a890:b0:c52:5c9b:ffd5 with SMTP id a640c23a62f3a-c5262522279mr411547866b.46.1796483518576;
-        Sat, 05 Dec 2026 07:11:58 -0800 (PST)
+        bh=uWA62rPFZukZEv1955wBBSTvWW4fWHZCcsIaYzp/wfA=;
+        b=YGtcxIrynfB1qTNDr/gW+ylnvo/qJx/neZCPLYHN/C15CCFlz7y6448eFczMoeC0lb
+         kbSYIZ8QXszieZNpmXyiZmiY9IkDqIMD0QpysDDRlINoYslgYAt+Z2cL7HGUH3Jxne1V
+         sMth7MsxKrHGJcq7b4ymy8zJBA0Z8/fxvauT5RUJq17CsCr/zyEw+g8Dm6ea4eBfYBEy
+         tqaLyE/ExxO5o/psMvJKDFL01LIPI59UoK/WLeBM/3PIpR0iOOHZfHk8wfsFAeigxtkP
+         A2a8x94IpLlXcY6o6Ic07rT/bVSyzG8ZnMfXG6f8+MA+PWTgXnlElG1rof7+Jkoi+wFi
+         SvQw==
+X-Gm-Message-State: APuU4Z9IOC43B2r3EMfYae3VJZTDSpedCLxmOTe4YWa78tbKKoaJssrw
+	8DAb4+qMJxIcxIiOvY2bXrmBmWdtudVTc6q/7fMRrmLDvQTjMVKAPGSLGpFrLpSZ9Q==
+X-Gm-Gg: AZFdTZd/zSdiDversWr3aOXTzmkfE48mVDibIh5H6fJgKVYl7M+HBsIFJA8i03ioNg0
+	ZIVeKeDnnhwr0v7wQ676+64VY0zZcFnMtbrMLHwIzXL2Zz3ZONiZNKDT0p8jREBS7kdos5YdV4/
+	6rX8NqtdgJoNVN3kKoELW3T4QNYD6X+a0BIpJ1+drVWZpFbJHEDP8z/Bti13HOjSStj5LazvvMx
+	vpvDnhS5NstPjx717tkCy9u2PsnxaPI3HAzO7sKUAMmLw1NfjkwMp9N7QvcA24Q8RLQCXljkM2+
+	ho5JEPHzly/gxtVBokn3ARB5rX1n1v4bPjI1G5/qfgq7WE+PVR0Yl/7ssV1E5YpIeBaWW0yeDBx
+	RkeMhTSI1den480+2SbJwN9LMY1v7P8v2KnV3QsnWQptbgu5HionKRz6PYExRc2EqjP0senBfEw
+	DB8gx5rhM6357aXvHT5qP4ysQQW8XbRa8H1JKLm3RKqCQsRamsCtbexh7UsL4ZfyYzWH1Ohuuk4
+	NyVLSe7LEL9fjs2a6C7shV3U7KXAVS65JDnkNr8cSbjn3yiBD02q344Zvxo073KVBLwqR6Uq4By
+	SY8jIe2zFThNoobECGFUs/0XW+0KoKIFmNzSlaccfkFDcQI9pdVrZtA+Tz9ibkS0RDVo3oADky4
+	3TYvvWUUeYWdrTKFMQfw37ghdLipbIsYs8Is7KckN/Q45yxYln0uU0fHrnE5SAp8IRyV/LfWaor
+	NnvGjf1J1eMBXh1APcKh8/lzqkIQEC09NPuJbjLMTBqGMhmd+ZBOeCAWd1ofKtVDP+gCfjmeWJT
+	H2PAfsYP+X/ckep9UnoLHytI6t2qNtHO8fGbtNPUNkjYu5uUDJ7e8crnc58J9pQ0f/065SRonoP
+	r3NnPcMFfittLiwyLbybAGD/0GQJUZb4Zy3Q86rbzsE=
+X-Received: by 2002:a17:907:ea5:b0:c52:5165:9f15 with SMTP id a640c23a62f3a-c5262522293mr369523366b.33.1796483520132;
+        Sat, 05 Dec 2026 07:12:00 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b38059bsm250753266b.17.2026.12.05.07.11.57
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b38059bsm250753266b.17.2026.12.05.07.11.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:11:58 -0800 (PST)
+        Sat, 05 Dec 2026 07:11:59 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 Cc: netdev@vger.kernel.org,
@@ -94,9 +94,9 @@ Cc: netdev@vger.kernel.org,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
 	Victor Nogueira <victor@mojatatu.com>
-Subject: [PATCH net-next v2 2/4] net/sched: sch_cake: dither the flow quantum from a per-tin generator
-Date: Sat,  5 Dec 2026 16:11:54 +0100
-Message-ID: <20261205151156.2702805-3-julius@bairaktaris.de>
+Subject: [PATCH net-next v2 4/4] net/sched: sch_cake: skip the dissection for a packet of an active flow
+Date: Sat,  5 Dec 2026 16:11:56 +0100
+Message-ID: <20261205151156.2702805-5-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205151156.2702805-1-julius@bairaktaris.de>
 References: <20261205151156.2702805-1-julius@bairaktaris.de>
@@ -111,76 +111,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CAKE adds a random 16-bit value to every flow quantum it hands out, so
-that the scaled quantum does not accumulate a rounding error. That is a
-get_random_u16() each time a flow's deficit is refilled or a sparse flow
-is activated, about once per full-sized packet of a bulk flow, while the
-dithering needs no more than a uniform value.
+When the flow mode hashes flows and the skb carries an L4 hash,
+cake_hash() takes skb->hash as the flow hash. In the dual-srchost,
+dual-dsthost and triple-isolate modes it still dissects every packet and
+runs flow_hash_from_keys() twice for the host hashes, although its set
+lookup only reads those when the flow is given a queue it does not hold
+yet. Once the flow's tag is in its set and that queue is still in use,
+the lookup ends at the queue and leaves the host indices and counts as
+they are.
 
-Draw the value from a prandom state in the tin instead, seeded from
-get_random_u64() when the qdisc is created. The tin is only touched
-under the qdisc lock, so the state needs no locking of its own.
+Check for such a queue first and skip the dissection when the flow has
+one. In nat mode a conntrack tuple rewrites the keys, and the flow hash
+is then a hash of the rewritten keys rather than skb->hash, so the tuple
+is now looked up ahead of the dissection, once per packet as before, and
+a packet that has one takes the full path. A packet nat mode leaves
+alone, IPv6 or an IPv4 packet without a conntrack entry, can take the
+shortcut.
 
-On a Xiaomi AX3600 (IPQ8074, OpenWrt's 6.18 kernel) shaping at 330/168
-Mbit/s with 8 TCP streams, this took 6.4 % fewer cycles per packet on
-the download and 4.3 % on the upload (3 runs each; the noise between
-identical arms was about 3 %).
+Each packet ends up in the queue, with the host indices and the
+counters, that the full path gives it: per-flow and per-host isolation
+are unchanged, and two flows with the same skb->hash share one queue as
+they did before. A packet that misses scans the set twice, eight tag
+compares. With nat and no host hashing, a packet without a conntrack
+tuple now skips the dissection with no queue check, which picks the
+queue the full path picked.
+
+In a perf profile of a shaped download on a Xiaomi AX3600 (IPQ8074,
+OpenWrt's 6.18 kernel) before this change, the dissection and the two
+host hashes took 736 of 11380 cycles per received packet (one profile).
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 Changes in v2:
-- Message: says how often get_random_u16() ran (each deficit refill or
-  sparse flow activation, about once per full-sized packet of a bulk
-  flow) instead of "nearly every packet"; the router numbers moved here
-  from the cover (Sashiko).
+- Message: names the second set scan on a miss and the nat case without
+  host hashing; the profile number moved here from the cover (Sashiko).
 
- net/sched/sch_cake.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ net/sched/sch_cake.c | 72 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 60 insertions(+), 12 deletions(-)
 
 diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
-index 425cab04142c..403e93923608 100644
+index 020863c65a5c..011b6896e126 100644
 --- a/net/sched/sch_cake.c
 +++ b/net/sched/sch_cake.c
-@@ -60,6 +60,7 @@
- #include <linux/init.h>
- #include <linux/skbuff.h>
- #include <linux/jhash.h>
-+#include <linux/prandom.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
- #include <linux/reciprocal_div.h>
-@@ -156,6 +157,7 @@ struct cake_tin_data {
- 	u16	overflow_idx[CAKE_QUEUES];
- 	struct cake_host hosts[CAKE_QUEUES]; /* for triple isolation */
- 	u16	flow_quantum;
-+	struct rnd_state dither;
- 
- 	struct cobalt_params cparams;
- 	u32	drop_overlimit;
-@@ -703,11 +705,12 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
- 		host_load = max(host_load,
- 				q->hosts[flow->dsthost].dsthost_bulk_flow_count);
- 
--	/* The get_random_u16() is a way to apply dithering to avoid
--	 * accumulating roundoff errors
-+	/* The random addend is a way to apply dithering to avoid
-+	 * accumulating roundoff errors. It only has to be uniform, so it
-+	 * comes from the tin's own generator rather than the system's.
- 	 */
- 	return (q->flow_quantum * quantum_div[host_load] +
--		get_random_u16()) >> 16;
-+		(u16)prandom_u32_state(&q->dither)) >> 16;
+@@ -597,26 +597,41 @@ static enum qdisc_drop_reason cobalt_should_drop(struct cobalt_vars *vars,
+ 	return reason;
  }
  
++/* The conntrack tuple nat mode takes a packet's addresses and ports from */
++struct cake_nat_tuple {
++#if IS_ENABLED(CONFIG_NF_CONNTRACK)
++	struct nf_conntrack_tuple tuple;
++#endif
++};
++
++static bool cake_nat_lookup(struct cake_nat_tuple *nat,
++			    const struct sk_buff *skb)
++{
++#if IS_ENABLED(CONFIG_NF_CONNTRACK)
++	if (skb_protocol(skb, true) != htons(ETH_P_IP))
++		return false;
++
++	return nf_ct_get_tuple_skb(&nat->tuple, skb);
++#else
++	return false;
++#endif
++}
++
+ static bool cake_update_flowkeys(struct flow_keys *keys,
++				 const struct cake_nat_tuple *nat,
+ 				 const struct sk_buff *skb)
+ {
+ #if IS_ENABLED(CONFIG_NF_CONNTRACK)
+-	struct nf_conntrack_tuple tuple = {};
++	const struct nf_conntrack_tuple *tuple = &nat->tuple;
+ 	bool rev = !skb->_nfct, upd = false;
+ 	__be32 ip;
+ 
+-	if (skb_protocol(skb, true) != htons(ETH_P_IP))
+-		return false;
+-
+-	if (!nf_ct_get_tuple_skb(&tuple, skb))
+-		return false;
+-
+-	ip = rev ? tuple.dst.u3.ip : tuple.src.u3.ip;
++	ip = rev ? tuple->dst.u3.ip : tuple->src.u3.ip;
+ 	if (ip != keys->addrs.v4addrs.src) {
+ 		keys->addrs.v4addrs.src = ip;
+ 		upd = true;
+ 	}
+-	ip = rev ? tuple.src.u3.ip : tuple.dst.u3.ip;
++	ip = rev ? tuple->src.u3.ip : tuple->dst.u3.ip;
+ 	if (ip != keys->addrs.v4addrs.dst) {
+ 		keys->addrs.v4addrs.dst = ip;
+ 		upd = true;
+@@ -625,12 +640,12 @@ static bool cake_update_flowkeys(struct flow_keys *keys,
+ 	if (keys->ports.ports) {
+ 		__be16 port;
+ 
+-		port = rev ? tuple.dst.u.all : tuple.src.u.all;
++		port = rev ? tuple->dst.u.all : tuple->src.u.all;
+ 		if (port != keys->ports.src) {
+ 			keys->ports.src = port;
+ 			upd = true;
+ 		}
+-		port = rev ? tuple.src.u.all : tuple.dst.u.all;
++		port = rev ? tuple->src.u.all : tuple->dst.u.all;
+ 		if (port != keys->ports.dst) {
+ 			keys->ports.dst = port;
+ 			upd = true;
+@@ -714,6 +729,25 @@ static u16 cake_get_flow_quantum(struct cake_tin_data *q,
+ 		(u16)prandom_u32_state(&q->dither)) >> 16;
+ }
+ 
++/* Whether the flow with @hash holds a queue of @q that is still in use. Its
++ * tag is then in that queue's set once, and cake_hash() resolves to that
++ * queue without allocating, so it reads no host hash.
++ */
++static bool cake_flow_active(const struct cake_tin_data *q, u32 hash)
++{
++	u32 reduced_hash = hash % CAKE_QUEUES;
++	u32 inner_hash = reduced_hash % CAKE_SET_WAYS;
++	u32 outer_hash = reduced_hash - inner_hash;
++	u32 i, k;
++
++	for (i = 0, k = inner_hash; i < CAKE_SET_WAYS;
++	     i++, k = (k + 1) % CAKE_SET_WAYS)
++		if (q->tags[outer_hash + k] == hash)
++			return q->flows[outer_hash + k].set != CAKE_SET_NONE;
++
++	return false;
++}
++
  static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
-@@ -2921,6 +2924,7 @@ static int cake_init(struct Qdisc *sch, struct nlattr *opt,
- 		INIT_LIST_HEAD(&b->new_flows);
- 		INIT_LIST_HEAD(&b->old_flows);
- 		INIT_LIST_HEAD(&b->decaying_flows);
-+		prandom_seed_state(&b->dither, get_random_u64());
- 		b->sparse_flow_count = 0;
- 		b->bulk_flow_count = 0;
- 		b->decaying_flow_count = 0;
+ 		     int flow_mode, u16 flow_override, u16 host_override)
+ {
+@@ -724,6 +758,8 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
+ 	u16 reduced_hash, srchost_idx, dsthost_idx;
+ 	struct flow_keys keys, host_keys;
+ 	bool use_skbhash = skb->l4_hash;
++	struct cake_nat_tuple nat;
++	bool nat_found = false;
+ 
+ 	if (unlikely(flow_mode == CAKE_FLOW_NONE))
+ 		return 0;
+@@ -735,11 +771,23 @@ static u32 cake_hash(struct cake_tin_data *q, const struct sk_buff *skb,
+ 	if ((!hash_flows || (use_skbhash && !nat_enabled)) && !hash_hosts)
+ 		goto skip_hash;
+ 
++	if (nat_enabled)
++		nat_found = cake_nat_lookup(&nat, skb);
++
++	/* Without a conntrack tuple to rewrite the keys from, the SKB hash is
++	 * the flow hash. The host hashes are only read when a queue is newly
++	 * allocated to the flow, so a packet of a flow that already holds an
++	 * active queue needs neither them nor the dissection.
++	 */
++	if (hash_flows && use_skbhash && !nat_found &&
++	    (!hash_hosts || cake_flow_active(q, skb->hash)))
++		goto skip_hash;
++
+ 	skb_flow_dissect_flow_keys(skb, &keys,
+ 				   FLOW_DISSECTOR_F_STOP_AT_FLOW_LABEL);
+ 
+ 	/* Don't use the SKB hash if we change the lookup keys from conntrack */
+-	if (nat_enabled && cake_update_flowkeys(&keys, skb))
++	if (nat_found && cake_update_flowkeys(&keys, &nat, skb))
+ 		use_skbhash = false;
+ 
+ 	/* If we can still use the SKB hash and don't need the host hash, we can
 -- 
 2.53.0
 
