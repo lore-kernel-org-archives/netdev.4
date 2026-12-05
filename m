@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481983;
-	b=rVMUrUq5GiLobcUOimyZ45G0Y2gmtvWiuvPCVw27GXikqiAUIqKiITAVvF5XW8mPKGW2
-	 +29nTod929KXCQgdn+atZXLX0w6piOjwBkbsAq/YiHZUqkZIHTyhqyzmfP2YY1aMWCtBl
-	 drYfImrXMtT+o1GqVITckR0PbdDPrlU+DCbZNlyAwa+9S9/VnevKMLGC022IEipOk+0zU
-	 iBxaZuVcSx/Cil3G84SzsmQl4N9tJyHjbXwGzGbz37QwGykjFs4mnxKwUS9mUdLN7WBZH
-	 F87zgtruAibh76e6Uk/KvBdgvGtvVKYWBoIgv9VbXZYs8Ubn61/wKfDUvyKvHY+9EGQ==
+	t=1796483519;
+	b=qGcu7Fbcq8b2JPcwJ4S0rF/vyxeJ6jOmH+csU/GXcXeptYWxwZVwxeBhxUA2aP23X7Fk
+	 7eIGimUdL5WFF1F30Tyt3+EuGihChmjs7axAnYys/Jdt1wS0WM39Skc/0gw06KMhDPEOy
+	 vgV8XOiAyHauoFC079zLgLEsINUpmjhyG71eLV2NIV6qJq5Khgp/u/Bqg5MNxvZpZa7Z8
+	 5Ov2Xqa0ExOAzxB7SkBXg3ykzErfMjREjcFo9+siYpZleMptPv840JCQE0cAZl2tae0Ao
+	 fF1eua0d7er6EN27Fx12qJj9+S9jOlipjaOwkQxoq8Rsr3nnm1xCnwYkRem3zi26rpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481983;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6NuKmy9GPGqYX+mrEon2icEfI7hk4+4rAMC39UVMF5M=;
-	b=w/6NdmenQwuaslK7ToPJ4n5LRpWa6xKBwV6sKdIZ74u1ogCcmSsuwaYeVtAZS75/k4tV
-	 uTr6pep9EyjTJk+dyrUwPhQ1ChPzEXhuFupw66kHUKXny3C7tvxOZysVv7cszc+s1bdAO
-	 JRzSn/gt2pQf0vJv4F4dEYOyR+9HOwwM5ubmznHk4cMpjT6i+hPfVQFSgoB4tLx/S9YxG
-	 elUAMU9xtM1xXTNlADVNh/WRK0fXAgvTdPq3X4jsyKttqsX42Z8o0MhbcwbqBY/moIUbT
-	 NiHCMuTBllKkK9WMPRty2PmhAcY9HWrNRJSNsKEALaT3fmh2Rvzi7Tbb78sJt0lvssg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3STSUui19MAjvjMx9oC2543bJy0/BNe6L39R/1O3kzU=;
+	b=RHKp9fA+rLWnnzXQq29MQQBvTcGgtfFL6HkSSS8d+v4Mo6PJr2RvwP6fAT7JSo+QfnQS
+	 je+bfx5cRPqVdr1T7X1MytMN1zv6+MbXrZG4WqEFPsWjor0sgyIOVgxzUqlCA88TSQIuh
+	 homqUlbNVCc4TYCmLjLHjkO2LmiFRjJpbbcLL2BqUwOWn5iZVse8upNvcyrcAEjscxk2O
+	 xh79XnvUvMXofdF3vByYTRBzkrRvaYEVR/6ebgSzPcpDEEmTK7JoayV2+RMlhNanpszwY
+	 yWmzj5K2k3FBn77tubdXSsUDK5y8LD2v2drcdldET9oHJKnh1FmyQ9BwPLvVO/7JS2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6cRTxlk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=FoYNWWkT;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8F4606A6BB;
-	Sat,  5 Dec 2026 14:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC4C9606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC4C9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6cRTxlk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428891F00A1B;
-	Sat,  5 Dec 2026 14:46:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481983;
-	bh=6NuKmy9GPGqYX+mrEon2icEfI7hk4+4rAMC39UVMF5M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q6cRTxlkJa1yGk/LV3X7jdUqBzM2dOo8mjTi6pik/STRUv8E5OaAn0hHgkj7vgVyG
-	 9HdprwkWAYufNk8JMKcFUTrlaQ35NPmGOA6unJ4yklUtemjNXCgwNyP5r3YfSQeYBh
-	 1xUvP5qIUTeo0kXmLQHNI1eDcBb53F6BH/cjh5i4Ra6OkUhhKkHMKMCmjggXtZz/ne
-	 PXypbJsxjjaU9cTOYyQHFzTxaQhwuJYWNMm9/m5pIzwUA65RHIlE4l4RXhPAe95U5j
-	 3hHXfS/QA9vW8E32q2qzZsspEoDMWEckenY4yDawmw+w88XaCzbBq47DWq88yZ3pmw
-	 NKoqsqg7QSpWA==
-Subject:
- Re: [PATCH net-next v12 09/10] bnge: add aRFS flow steering ndo support
-From: netdev-bot+sashiko@kernel.org
-To: vikas.gupta@broadcom.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sat, 05 Dec 2026 14:46:21 +0000
-Message-ID: <179648198178.3146.7542356016116033536@kernel.org>
-In-Reply-To: <20261201132011.2705569-10-vikas.gupta@broadcom.com>
-References: <20261201132011.2705569-10-vikas.gupta@broadcom.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=FoYNWWkT
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso2303355a12.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:11:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796483517; x=1797088317; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3STSUui19MAjvjMx9oC2543bJy0/BNe6L39R/1O3kzU=;
+        b=FoYNWWkTispsYs8DgCx4MkGo/fsVh97kghlUSiQRYNNDRN0xc2H19RUl2BmcdY7tws
+         JbBvxZwjV8ojF9K+cE+//nl5GgzQcwJK7xhnFj5rW9thPDSFkp4wRc7D/fTkMW1lq2uS
+         XeiOpxNV9vgpLQNAlozPOvE6Qa4zTSP0WXYcWvS9cKqEmml0RdZLpbNF3Aq3ZGVekdYr
+         eBiUhALEin8JlgO6uibz2ZCBV5eDpcRRbTx7/PM2NgUQpSVJlGRzf3kORrFFlc8IESBF
+         /qWaCcomptWRrGR5Dmj5QaYvvGC2fYNkG4GZrFsw1YKOYCvxgk6lZHRvR85IUbXxg8c0
+         0UVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796483517; x=1797088317;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3STSUui19MAjvjMx9oC2543bJy0/BNe6L39R/1O3kzU=;
+        b=FZinlilvdrVfibi+RpPxhhT2MBW5nx/O+uwALK4SHZZoCdk0QcQX97Qcj2oG5gG+p7
+         NJ1u8Pui90vYn8gLc3s870amrMgFMhJkN/7ORhm8uaCt1pnz+Lx50EO7+yoF/RHHdplD
+         R6rD7oJdhQpb0PeHWGz25F3grKkNlGb4HL6tjl5IoBiJXjR3bcSlAnd1WtCSAT8vdaTG
+         QFbGamOPTHSCzE/60/cg1jJTI//9bKmBf9GFT8L2i6BUb15NJ+L90LS0LcoS69HG8wDm
+         +IRZ9TEjdV1dBG/9W3qgiedo+AwRBq+hC+hVAfeCPMN/g9W5FdMLyhVYOnY/WWDyt2VM
+         HulA==
+X-Gm-Message-State: APuU4Z/WKSUqf1c4EQHSHisdKWtOPjgX9aQ6cNeU6sLXD8hos1pENBGl
+	kKHfXGvwbYmH5SJi+LVP2lfXwMpdq1pF5ZtcFZGjcgYvQf1xp3qRZbrlqTqIXYMpjA==
+X-Gm-Gg: AZFdTZf5n0BP/TaQCz0oboY9iVh9CXyKlqgTwMEUj8CGf0EOkqAQrtw3MK+BuUY7DBd
+	091Vjx0B3C99W224nClyxXT6vM3zT7u8oQ+JY1rbyDqLeKzCdPTYECZ3QxM8jjjGBOT02i/Y0bD
+	tFnGNMd4fqnkDl+RJxlwcOKwovnRp5T0kXg+dSf2hbzKd32+lHR4x7IReHC8aCNtqjNtgRbpCFp
+	uZfABlZ1uPp9zHHWx7NNZi6geTsDsN2FwT3XEpy2IanpvDHD0iuu34LlP530TJetvUn2pEEp73I
+	EmoyfEQY1DrRHIGimhDBTm8gMES+iIh+3Mf/VQ1ns4NiOKx3deIVbg7YVPLpZ8kgHphRhEaF1+z
+	J05GpCS9E6lzqYyo/yYU4Tz14q5zKJ7uz6C6F40q6AKh8DRYk4mS/G4v8hgin5tp+rDPg0yjy5s
+	SrvB2rg3Ycx6D0Lcd8LDMARCM2X/X5Sp+5Oz42rTD9E17d2lujcpMtp42oegzLt7ZNQoRAv9HIi
+	ehV1K+Y5ejN3a7pnv4Y5n34LBap9qE2191N5LtwqP9dKGkzii9mOm64dVndIEkqpRiZDGyBcURJ
+	AdDMZvX2/pxNqmliLH5mIQ+raMfv83iSRj+roQ8/PJudjPGwZbTs7TjCoXaxtEvtlbQXASNNoZh
+	WiBSFx724Mx2bzm5BjAisXLqr5VWsv9CQLH99xty6uG/AVerldoSuxL4K03axK+21TvZxRYq/zr
+	w73y9IxO/uN4K5xR75UQSApzckmgnaRlC238qGbqFvynRXmlwTF9S/+HsvGJ1gXoDvxofhOx+Zw
+	ARrfXexU2kMqzAOSN3B8SssyyorLqAZ82ck79tLzOQT2GYO1iD7u4Zi0FxC7odgzSuaHwNdhHck
+	EzTv/dtHLpojNLrNfIU2SsRZsKzaDa88tZgND1CC7g==
+X-Received: by 2002:a17:907:1810:b0:c54:9fc0:dfdc with SMTP id a640c23a62f3a-c549fc0e158mr139285866b.16.1796483517061;
+        Sat, 05 Dec 2026 07:11:57 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b38059bsm250753266b.17.2026.12.05.07.11.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 07:11:56 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: netdev@vger.kernel.org,
+	cake@lists.bufferbloat.net,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>
+Subject: [PATCH net-next v2 0/4] net/sched: sch_cake: per-packet cost of a shaping CAKE
+Date: Sat,  5 Dec 2026 16:11:52 +0100
+Message-ID: <20261205151156.2702805-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,227 +105,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+These patches cut the work a shaping CAKE does per packet.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Patch 1 lets the shaper's watchdog fire up to four packet times late,
+capped at 100 us, and keeps it exact where one packet time is longer
+than the cap.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 2 draws the dither of the flow quantum from a per-tin prandom
+state instead of get_random_u16().
 
-- [Medium] Installed aRFS rules are not revalidated when the L2 filter
-  they were programmed against is recreated or deleted while the…
-- [Medium] In the expire loop of bnge_cfg_ntp_filters(), the return value
-  of bnge_hwrm_cfa_ntuple_filter_free() is ignored and…
-- [Low] bnge_cfg_one_usr_fltr() now writes ntp_fltr->l2_key and
-  l2_filter_id under ntp_fltr_lock.
-- [Low] The comment on bnge_net::ntp_fltr_lock still says it "Protects
-  the aRFS/ntuple hash table add and delete".
+Patch 3 keeps a GSO aggregate whole in its flow queue while its wire
+time is short against the AQM target, and splits it at dequeue when
+COBALT may act on it. Patch 4 skips the flow dissection and the host
+hashes for a packet whose flow already holds an active queue.
 
---
+The series applies to net-next on its own. Jamal's "net/sched: cap the
+accounted backlog before it can wrap" [1] rewrites the classification
+and the split-GSO path of cake_enqueue() that patches 3 and 4 change, so
+whichever lands second is rebased onto the other. The split that patch 3
+adds at dequeue refuses only to wrap CAKE's own backlog here; with both
+applied it needs the ancestor check that [1] adds to the split at
+enqueue as well, which goes in with that rebase.
 
-bnge: add aRFS flow steering ndo support
+Each patch now carries its numbers from a Xiaomi AX3600 router
+(IPQ8074, OpenWrt's 6.18 kernel). Tested under QEMU (KVM) on net-next:
+the cake and cake_mq tc-testing cases pass (46 of 46, 1 run); forwarded
+TCP that veth GRO turns into frame lists goes through cake with
+split-gso at 900 Mbit/s and a 300 KB memory limit with the backlog back
+at zero afterwards and no warnings (1 run); each v2 fix has its own
+reproduction, which fails on v1 and passes on v2 (in the patch notes).
 
-This adds bnge_rx_flow_steer() as the ndo_rx_flow_steer callback. It
-creates aRFS ntuple filters, and bnge_cfg_ntp_filters(), run from sp_task,
-programs, retargets and expires them. The ntuple rule matching now
-compares the L2 filter key instead of the firmware L2 filter id.
+Changes in v2:
+- Patch 1: no slack below about 121 Mbit/s, where it only added delay;
+  message no longer compares with sch_fq (Sashiko).
+- Patch 2: message states the call rate (Sashiko).
+- Patch 3: buffer_used no longer wraps on a split whose segments carry
+  less truesize (Sashiko, and a soft lockup a user of a downstream build
+  hit); the autorate window is left alone by a split (Sashiko, and our
+  own review); the parents count every memory-limit drop; only
+  aggregates queued whole are split later; WRITE_ONCE() for flow->head;
+  comment and message corrected (all Sashiko); SCTP (GSO_BY_FRAGS)
+  aggregates are not kept whole (Sashiko's review against the
+  development tree); nothing is kept whole without a rate; a failed
+  split corrects the tin's packet count.
+- Patch 4: message names the miss cost and the nat case (Sashiko).
+- Rebased onto net-next d5cf954cebe4.
+- Two older bugs Sashiko's review led to, an autorate window that wraps
+  when the ACK filter drops a longer ACK and the overhead of an SCTP GSO
+  packet, are sent to net as their own series.
+- v1: https://lore.kernel.org/all/20261129151144.2194312-1-julius@bairaktaris.de/
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> index 639c36d571f24..b7261018216bc 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+I used Claude (Anthropic) to help write these patches.
 
-[ ... ]
+[1] https://lore.kernel.org/all/QDISC-BA27.v13.r0.20261127065026@mojatatu.com/
 
-> @@ -643,7 +658,11 @@ static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
->  	if (fltr->type == BNGE_FLTR_TYPE_NTUPLE) {
->  		ntp_fltr = container_of(fltr, struct bnge_ntuple_filter, base);
->  		l2_fltr = bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0];
-> +		/* bnge_rx_flow_steer() can already run and match this rule */
-> +		spin_lock_bh(&bn->ntp_fltr_lock);
->  		ntp_fltr->l2_filter_id = l2_fltr->base.filter_id;
-> +		ntp_fltr->l2_key = l2_fltr->l2_key;
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
 
-[Severity: Low]
-Does ntp_fltr_lock order this write against bnge_rx_flow_steer()?
+Julius Bairaktaris (4):
+  net/sched: sch_cake: give the shaper timer slack
+  net/sched: sch_cake: dither the flow quantum from a per-tin generator
+  net/sched: sch_cake: keep short GSO aggregates whole
+  net/sched: sch_cake: skip the dissection for a packet of an active
+    flow
 
-The first match in bnge_rx_flow_steer() runs under rcu_read_lock() only:
+ net/sched/sch_cake.c | 357 ++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 332 insertions(+), 25 deletions(-)
 
-bnge_rx_flow_steer()
-  rcu_read_lock()
-  bnge_lookup_ntp_filter_from_idx()
-    bnge_fltr_match()
-      ether_addr_equal(f1->l2_key.dst_mac_addr,
-                       f2->l2_key.dst_mac_addr) &&
-      f1->l2_key.vlan == f2->l2_key.vlan;
 
-Those are plain loads done without ntp_fltr_lock. The lock therefore only
-orders this write against the second match in bnge_insert_ntp_filter().
-
-bnge_open_core() sets BNGE_STATE_OPEN and enables NAPI and interrupts
-before it calls bnge_cfg_usr_fltrs(). RX and aRFS can run while this
-struct copy updates a rule that is already in ntp_fltr_hash_tbl.
-
-If a torn read causes a false miss, bnge_insert_ntp_filter() catches it
-with -EEXIST. A false match returns the user rule's sw_id, and no aRFS
-rule gets installed for that flow.
-
-The impact looks small. Should the comment be corrected and the lockless
-accesses annotated?
-
-[ ... ]
-
-> @@ -716,3 +735,105 @@ void bnge_clear_usr_fltrs(struct bnge_net *bn)
->  		}
->  	}
->  }
-> +
-> +void bnge_cfg_ntp_filters(struct bnge_net *bn)
-> +{
-
-[ ... ]
-
-> +	list_for_each_entry_safe(fltr, tmp, &install_list, base.list_node) {
-> +		list_del_init(&fltr->base.list_node);
-> +		/* The firmware id of the L2 filter changes whenever the filter
-> +		 * is recreated, so look it up again from the key before
-> +		 * programming the rule.
-> +		 */
-> +		l2_id = bnge_lookup_l2_filter_from_key(bn, &fltr->l2_key);
-
-[Severity: Medium]
-The L2 id is looked up again only here, for rules on install_list. What
-happens to rules that are already BNGE_FLTR_VALID when their L2 filter is
-recreated or deleted while the interface is up?
-
-In the non-dev_addr branch of bnge_rx_flow_steer(),
-bnge_lookup_l2_filter_from_key() can return a secondary unicast filter
-(vnic->l2_filters[1..]) or a vlan 0 user ETHER_FLOW L2 filter.
-
-On a unicast list change, bnge_set_rx_mode()->bnge_cfg_rx_mode() frees
-all of them in firmware and recreates them with new ids:
-
-bnge_cfg_rx_mode() {
-    ...
-	for (i = 1; i < vnic->uc_filter_count; i++) {
-		struct bnge_l2_filter *fltr = vnic->l2_filters[i];
-
-		if (!fltr)
-			continue;
-		bnge_hwrm_l2_filter_free(bd, fltr);
-		bnge_del_l2_filter_rcu(bn, fltr);
-	}
-    ...
-}
-
-bnge_srxclsrldel() does the same to a user L2 filter, through
-bnge_hwrm_l2_filter_free() and bnge_del_usr_l2_filter().
-
-Neither path touches the ntuple rules that depend on those filters. A
-BNGE_FLTR_VALID aRFS rule keeps a firmware entry built on the freed L2
-context until the flow expires or moves to another queue.
-
-Depending on the firmware, that entry either keeps steering with a stale
-context, or it is removed silently. In the second case, later
-bnge_hwrm_cfa_ntuple_filter_free() calls fail, and the driver state no
-longer matches the hardware.
-
-The new comment on struct bnge_ntuple_filter also says l2_filter_id "is
-reassigned by firmware on every open". The commit message says the id also
-changes "after a unicast address list change".
-
-Should installed rules be revalidated when this happens, or should the
-comment at least describe the limitation?
-
-For reference, bnxt_cfg_rx_mode() also frees the firmware L2 filter while
-ntuple rules hold a refcount on it. That refcount only keeps the software
-struct alive, so the real effect depends on how the firmware treats ntuple
-entries whose L2 context is freed.
-
-[ ... ]
-
-> +		hlist_del_init_rcu(&fltr->base.hlist);
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
-> +
-> +		bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-> +		bnge_del_ntp_filter_rcu(bn, fltr);
-
-[Severity: Medium]
-Can this leak the firmware ntuple entry?
-
-bnge_hwrm_cfa_ntuple_filter_free() can fail in bnge_hwrm_req_init() or
-bnge_hwrm_req_send(). On failure it leaves filter_id valid:
-
-	rc = bnge_hwrm_req_send(bd, req);
-	if (!rc)
-		fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
-	return rc;
-
-bnge_del_ntp_filter_rcu() then frees the only copy of base.filter_id and
-releases the sw_id. Nothing retries the free.
-
-The firmware entry keeps steering that 5-tuple to the old ring until the
-VNIC is torn down at close. A later aRFS rule for the same flow is either
-programmed next to it or refused as a duplicate. If it is refused, every
-later attempt repeats alloc -> sp_task -> firmware alloc failure ->
-delete.
-
-The update loop above checks the return value of the same call. Should
-the expire path handle a failed free as well?
-
-> +	}
-> +#endif
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> index 44637152b075c..de7320521a3e0 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-[ ... ]
-
-> @@ -3433,6 +3442,146 @@ static int bnge_set_features(struct net_device *dev, netdev_features_t features)
->  	return 0;
->  }
->  
-> +#ifdef CONFIG_RFS_ACCEL
-> +/* Called with ntp_fltr_lock held. Returns true if sp_task must be queued. */
-> +static bool bnge_ntp_fltr_retarget(struct bnge_net *bn,
-> +				   struct bnge_ntuple_filter *fltr,
-> +				   u16 rxq_index, u32 flow_id)
-> +{
-> +	if ((fltr->base.flags & BNGE_ACT_NO_AGING) ||
-> +	    READ_ONCE(fltr->base.rxq) == rxq_index)
-> +		return false;
-> +
-> +	WRITE_ONCE(fltr->base.rxq, rxq_index);
-> +	WRITE_ONCE(fltr->flow_id, flow_id);
-
-[Severity: Low]
-This isn't a bug, but the comment on bnge_net::ntp_fltr_lock in
-bnge_netdev.h still says:
-
-	/* Protects the aRFS/ntuple hash table add and delete. ...
-
-This patch also uses the lock for per-filter state:
-
-  - rxq and flow_id here
-  - the expire re-check and unlink in bnge_cfg_ntp_filters()
-  - the hlist_unhashed() check in bnge_rx_flow_steer()
-  - the l2_key and l2_filter_id writes in bnge_cfg_one_usr_fltr()
-
-Could the struct comment be updated, so a later change does not write rxq
-or flow_id without holding the lock?
-
-[ ... ]
-
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201132011.2705569-1-vikas.gupta%40broadcom.com
+2.53.0
+
