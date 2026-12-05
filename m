@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796476995;
-	b=maiEdpOvdlUSLnyrisIfe6qKt599gHSQ0Ys5/s8gIXXdK1yP/JckemfyLwSkZ2mJuzZT
-	 cRmXOT6yXLk0yDXByjIZSQDu6NvNXHZDzQrnfQ+KsWPnG2KMP9nO9req53vNtR4/lG5ir
-	 7p1sMB7f5SsLB32ymPD3wWkmNnQq8AgSevChnO840kJeCAWzB7oI8tJ+N3b1oRVATs62L
-	 pffshTHcX42qvBz/bWb3QQoJFBXYVTZbPPx90X9mSuM9agdyb5mGvxgZ4cMjjI0N1fXGP
-	 hhHuqiBVp1OZ67MKQZPejuHDDFmdspbC438L029hsY/6CRx/xUO9AKDjNmL10lThylg==
+	t=1796476996;
+	b=Hnp+IvWNLEumN00+looVsiPp2S9Q3nVgw8p3tNVem31ulFXqnwlI5SJaNCnv8LG4PDHu
+	 ZBvhhkVHnJw29ye1eyrTPX1BpXvaE1GvY1j+3rM68fyUiPP4KfkJmBVviCJt54jFZIV/n
+	 AH5/RGd6gJlr/zpJsYVukCBZsFo93YT++sk2oO1yaCpZLtyyGyn1VFF8zPEEhN9n07qwp
+	 c8E5sp+Jm++N03eDVfZurID1odo9/j0LMiPcWpRthhYpjqqoLOPJvsFExqZI3OhqTvk4m
+	 Rrqp48f/lNIA9W5Pjtr4ob51JO+fkeSG2MoXb7jM6Axww9gzbWbgg5i+smflU7P975Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796476996;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RzuNsOiJkKDlfVHv5kL8m/MMHF91RmQ51dT9TzZiUlI=;
-	b=oPohtAuNK8wtIKptm+fa0ywz99Az7bFq6rxcrMQ5RLCqwo1toGnyfLxVg0/j52lIpALH
-	 6dZcyXdhri9/I9lmbRc+hW1HbIX7qtSPWEu9H40HoAwiZHxXN/4Z3PbOnJhLOIzxexuTB
-	 t+xwrL2Yx9Hs0vEurbPR/svlvup60W6mcdWn7WjOzKFa3A8zVp8P5cd/WHiiWyAuSVIRO
-	 njAIPFFd4R280FVRZqaajnuTjZox6yoek9bgqlVidR+O8GWqiRYaa/Ynz8sK2kdf6ahES
-	 UX99ayXDfX/PhT4x3wS2W85uxwWL6WxAPjAO4hs4mKw2zS411oOoNfxbq0hnjOTFR5Q==
+	bh=umY/gBdFwR2pIVsocwZTY/QXPSwayRe2zPqZtw40OZU=;
+	b=0txolgUdnBoflJ7TfZBcXy9YoVNzSzyLWU9EW4PLZGDa6Fv70k8iAFKgKwJtSi30O+kk
+	 33H+LXYEkYXudsVmAC4HmJ3rpz4O7xNY1MFIlnD21cHffGf1B3zT5g3qUPynbjy9y5TMR
+	 K7ERnX+iJNv5fme7ARLj+gZkRLxtEekNLUZ3acaYYIuncf3DIIBXFpJ5TvhfuOdEAxKAH
+	 R0LCbo/+IpTqslc8yW5D6FlC3E/S+kokIUxd3q53Ock1cUAZ1/Uvlvcf/9MeWQtoMcKcX
+	 WDjHpaFUCFy8zw4wR7gFVQdQwg7cJ3KHd1zEO7VPB4RTyPNwT9tJI5MSapVPaZhFhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pobbwaw+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnYW8eyM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A09606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 13:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F2EB606A338;
+	Sat,  5 Dec 2026 13:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pobbwaw+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352CA1F0092B;
-	Sat,  5 Dec 2026 13:23:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnYW8eyM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24061F0092B;
+	Sat,  5 Dec 2026 13:23:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796476994;
-	bh=RzuNsOiJkKDlfVHv5kL8m/MMHF91RmQ51dT9TzZiUlI=;
+	s=k20260515; t=1796476996;
+	bh=umY/gBdFwR2pIVsocwZTY/QXPSwayRe2zPqZtw40OZU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Pobbwaw+ZonW15XrS3qMqVFGqW4cNnYobby5XNRQd6/kMAxG3tJMhBtjrgWGIY8Ak
-	 HmECdFW+hkFOItPht87kLg0ghgQZh7Zv/8h3V011i5p//WR2ey9hs4tHA/237ANsiN
-	 +8IknMnYAxdpdC8EbjagLJrISGdPJsWbGspw4Ol8AdaEgugx2LliLNfheB7FY2v6MX
-	 yLd8kRHXjZvzU0Pr/NBsZ0rMyV6qCtJmjeEaOQc0f2XivaBDRFozF8x1+Bh5Ef2y+D
-	 dcsdu9thbZ5CgAxpc6D3GvFQxu0gQbndM7YG6uwVVsBWxffDPDGlxjyvfQYBv1ZRqg
-	 V9h0CE3DiNicg==
-Subject:
- Re: [PATCH net-next] net: sparx5/lan969x: ignore attributes of other bridges
+	b=lnYW8eyMSzwxGEZXua24+18rI0D2OCa5lQUFD5frXq5Fo1skRMXelkJAnmUG2FZSn
+	 Fyxk6ZFVMtrHMd5uF7B2Wg9B5QpRM7PpeE08AzneVBVyoXACoXwPQj2GESX3e3dVe5
+	 sx2Re4UOflvnIdQU+J/sawiRXzN7A60espKxtzEZBJMdF19uty36DkPXs6oqrVa9xG
+	 dNXnMBMpDvBtvloWyE0o72yKvE/c4DHW4y+UkgTywgklyv33taImY624NWKCq8ODqy
+	 KWyfhtmh8JXcWluzNrWPK95s5XkKMpENmgwh5ikcwmrxQdJhY53dkv+B5+vCx8EIjT
+	 CK9o+SGcx1XPw==
+Subject: Re: [PATCH net] sfc: falcon: Fix potential stale NAPI thread
+ references on channel copy
 From: netdev-bot+sashiko@kernel.org
-To: daniel.machon@microchip.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
- UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Sat, 05 Dec 2026 13:23:13 +0000
-Message-ID: <179647699367.3146.13735320739386424098@kernel.org>
-In-Reply-To: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
-References: <20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f@microchip.com>
-X-sashiko-severity: Medium
+To: liguangshuo@mail.sdu.edu.cn
+Cc: alex.austin@amd.com, andy.moreton@amd.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ alexanderduyck@fb.com, weiwan@google.com, hannes@stressinduktion.org,
+ netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ linux-kernel@vger.kernel.org
+Date: Sat, 05 Dec 2026 13:23:15 +0000
+Message-ID: <179647699531.3146.16235073420230238974@kernel.org>
+In-Reply-To: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,164 +77,122 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] net: sparx5: BRIDGE_AGEING_TIME check drops br_init_port()
-  port orig_dev
-- [Low] The patch fixes a real, user-visible bug that dates back to
-  commit d6fce5141929 ("net: sparx5: add switching support"), but it has…
-- [Low] The new SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME filter in
-  sparx5_port_attr_set() only checks `attr->orig_dev !=…
+- [High] The patch fixes the falcon helper but leaves the same bug in the
+  other two sfc channel-clone helpers.
+- [Low] The commit message understates both the trigger and the impact.
 
 --
 
-net: sparx5/lan969x: ignore attributes of other bridges
+sfc: falcon: Fix potential stale NAPI thread references on channel copy
 
-With this patch, sparx5_port_attr_set() applies port attributes only when
-attr->orig_dev is the port itself. It applies bridge attributes only when
-they come from the offloaded bridge. Attributes from other bridges, which
-arrive through a VLAN upper or a bond that is not offloaded, now return
--EOPNOTSUPP.
+This patch clears napi_str.thread in ef4_copy_channel(). A cloned falcon
+channel then no longer inherits the NAPI kthread pointer of the channel it
+was copied from. Without the change, removing the old channels stops that
+thread while the clone still points at it.
 
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> index 322806fbfe2bb..9e85a746414c4 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> @@ -140,18 +140,39 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
-
-[ ... ]
-
->  	case SWITCHDEV_ATTR_ID_PORT_STP_STATE:
-> +		/* Ignore it from a bridge port other than the port itself */
-> +		if (attr->orig_dev != dev)
-> +			return -EOPNOTSUPP;
-> +
->  		sparx5_attr_stp_state_set(port, attr->u.stp_state);
->  		break;
+> Channel cloning copies the NAPI thread pointer without acquiring a
+> reference. If threaded NAPI is disabled by an earlier thread creation
+> failure, a later cloned channel can retain that old pointer. Removing
+> the old channels then leaves it pointing to a stopped thread.
 
 [Severity: Low]
-Should this have a Fixes: tag?
+Is an earlier thread creation failure the only way to trigger this?
 
-The commit message describes a user-visible bug. Removing a VLAN upper
-such as eth0.100 from a foreign bridge runs br_stp_disable_port(). That
-sends PORT_STP_STATE=DISABLED with orig_dev set to eth0.100.
+netdev_nl_napi_set_config() calls napi_set_threaded() on a single NAPI.
+For drivers registered with netif_napi_add(), napi->config is NULL. Only
+napi->thread gets set, and dev->threaded stays DISABLED.
 
-__switchdev_handle_port_attr_set() then recurses into the lower eth0, and
-sparx5_attr_stp_state_set() clears eth0's bits in bridge_fwd_mask and
-bridge_lrn_mask. eth0 then stops forwarding in the offloaded bridge.
+A later ethtool -G then copies the pointer into the clone.
+netif_napi_add_weight_locked() does not overwrite it, because
+napi_get_threaded_config() falls back to dev->threaded:
 
-The unchecked STP state, bridge flags, ageing time and vlan_filtering
-cases look unchanged since commit d6fce5141929 ("net: sparx5: add
-switching support"). PORT_PRE_BRIDGE_FLAGS and PORT_MROUTER were added
-later and have the same gap.
-
-The note below the --- line says:
-
-  This does not fix a regression, so it is targeted at net-next.
-
-Documentation/process/submitting-patches.rst asks for a Fixes: tag
-whenever a patch fixes a bug in a specific commit, not only for
-regressions. Without the tag, backport tooling will not pick up the fix.
-
->  	case SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME:
-> +		/* Ignore it from a bridge the switch does not offload */
-> +		if (attr->orig_dev != port->sparx5->hw_bridge_dev)
-> +			return -EOPNOTSUPP;
-> +
->  		sparx5_port_attr_ageing_set(port, attr->u.ageing_time);
->  		break;
-
-[Severity: Medium]
-Does this also drop the ageing time that the bridge sends when a port
-joins or comes up?
-
-br_init_port() calls __set_ageing_time() with the bridge port, not the
-bridge:
-
-net/bridge/br_stp_if.c:br_init_port() {
+net/core/dev.c:netif_napi_add_weight_locked() {
     ...
-	err = __set_ageing_time(p->dev, p->br->ageing_time);
+	if (napi_get_threaded_config(dev, napi))
+		if (napi_kthread_create(napi))
+			dev->threaded = NETDEV_NAPI_THREADED_DISABLED;
     ...
 }
 
-__set_ageing_time() stores that device in attr.orig_dev. br_init_port()
-runs from new_nbp() in br_add_if() and from br_stp_enable_port(). For a
-sparx5 port, the attribute therefore arrives with orig_dev == dev, and
-that never equals hw_bridge_dev. The new check returns -EOPNOTSUPP, and
-SWITCHDEV_F_SKIP_EOPNOTSUPP hides the failure.
+__netif_napi_del_locked() on the old NAPI then calls kthread_stop(), and
+the task can be freed.
 
-Only br_set_ageing_time() and __br_set_topology_change() send the
-attribute with br->dev as orig_dev. sparx5_port_bridge_join() does not
-apply br_get_ageing_time() itself, and sparx5_port_bridge_leave() does
-not restore the default. After this patch, nothing programs the
-hardware ageing when a port joins.
+At that point the clone holds a pointer to a freed task_struct, not just
+to a stopped thread. These paths dereference it later:
 
-Two examples. First, create a bridge with ageing_time 30s and then add
-the sparx5 ports. The ageing_time change happened before any sparx5 port
-was a member, so the switch keeps the probe-time value from
-sparx5_mact_init(). Second, delete a bridge that used a short ageing
-time and create a new one. The hardware keeps the old value. In both
-cases the hardware FDB ages differently from the software bridge until
-userspace sets ageing_time again.
+- __netif_napi_del_locked() calls kthread_stop() on it.
+- napi_set_threaded() and netif_set_threaded() skip thread creation and
+  set THREADED.
+- netdev_nl_napi_fill_one() calls task_pid_nr_ns() on it.
 
-Would it work to also accept orig_dev == dev here, as long as the port
-is set in bridge_mask? That still ignores the br_init_port() event from
-a VLAN upper, and the one from a join that sparx5_port_bridge_join()
-rejected. Another option is for sparx5_port_bridge_join() to apply
-br_get_ageing_time(bridge) on join, the way
-dsa_port_switchdev_sync_attrs() does for DSA.
+Could the commit message describe this as a use-after-free? A netlink
+napi-set followed by ethtool -G reaches it without any allocation failure.
 
-[Severity: Low]
-Can hw_bridge_dev point at a bridge that is not offloaded when this check
-runs?
+> diff --git a/drivers/net/ethernet/sfc/falcon/efx.c b/drivers/net/ethernet/sfc/falcon/efx.c
+> index 0c197b4486458..d4431b7064754 100644
+> --- a/drivers/net/ethernet/sfc/falcon/efx.c
+> +++ b/drivers/net/ethernet/sfc/falcon/efx.c
+> @@ -466,6 +466,7 @@ ef4_copy_channel(const struct ef4_channel *old_channel)
+>  	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
+>  	channel->napi_str.napi_id = 0;
+>  	channel->napi_str.state = 0;
+> +	channel->napi_str.thread = NULL;
+>  	memset(&channel->eventq, 0, sizeof(channel->eventq));
 
-sparx5_port_bridge_join() sets hw_bridge_dev on the first join. Its error
-path does not reset it:
+[Severity: High]
+Two other helpers have the same code. Do they need this change too?
 
-drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c:sparx5_port_bridge_join() {
+- efx_copy_channel() in drivers/net/ethernet/sfc/efx_channels.c
+- efx_copy_channel() in drivers/net/ethernet/sfc/siena/efx_channels.c
+
+Both do the same struct copy and reset only these fields:
+
+drivers/net/ethernet/sfc/efx_channels.c:efx_copy_channel() {
     ...
-	first = bitmap_empty(sparx5->bridge_mask, SPX5_PORTS);
-	if (first)
-		/* First bridged port */
-		sparx5->hw_bridge_dev = bridge;
+	*channel = *old_channel;
+
+	channel->napi_dev = NULL;
+	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
+	channel->napi_str.napi_id = 0;
+	channel->napi_str.state = 0;
+	memset(&channel->eventq, 0, sizeof(channel->eventq));
     ...
-	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
-					    false, extack);
-	if (err)
-		goto err_switchdev_offload;
-    ...
-err_switchdev_offload:
-	clear_bit(port->portno, sparx5->bridge_mask);
-	return err;
 }
 
-Suppose switchdev_bridge_port_offload() fails on that first join, for
-example with -EBUSY from nbp_switchdev_hwdom_set(). Then bridge_mask is
-empty, but hw_bridge_dev still names that bridge.
+So napi_str.thread is still copied from the old channel. The sfc version
+is used by the default channel type and by the PTP channel type
+(.copy = efx_copy_channel in ptp.c).
 
-Next, a sparx5 VLAN upper or a bond with sparx5 members joins the same
-bridge as a software port, and ageing_time is changed:
+efx_realloc_channels() and efx_siena_realloc_channels() appear to follow
+the same sequence as falcon:
 
-br_set_ageing_time()
-  __set_ageing_time(br->dev, t)
-    __switchdev_handle_port_attr_set()
-      sparx5_port_attr_set()
-        sparx5_port_attr_ageing_set()
+ethtool -G
+  efx_realloc_channels()
+    efx_copy_channel()          <- clone keeps old napi_str.thread
+    netif_napi_add() on clone   <- pointer is not overwritten when
+                                   napi_get_threaded_config() is false
+    efx_fini_napi_channel(old)
+      netif_napi_del()
+        __netif_napi_del_locked()
+          kthread_stop(napi->thread)
 
-orig_dev == hw_bridge_dev, so the new check passes. The global hardware
-ageing is then set from a bridge that the switch does not offload.
+After this, the new channel's NAPI holds a pointer to a freed
+task_struct:
 
-The VLAN_FILTERING case below avoids this because it also tests
-bridge_mask. Would it make sense to add a bridge_mask check here too?
-Another option is to reset hw_bridge_dev to NULL in the join error path
-when first is true.
+- The next ethtool -G, or driver removal, calls kthread_stop() on it
+  again.
+- netif_set_threaded() sees a non-NULL pointer and skips
+  napi_kthread_create(), so NAPI scheduling wakes the freed task.
+- napi_enable_locked() sets NAPIF_STATE_THREADED when
+  n->dev->threaded && n->thread.
+- netdev_nl_napi_fill_one() calls task_pid_nr_ns() on it.
 
->  	case SWITCHDEV_ATTR_ID_BRIDGE_VLAN_FILTERING:
-> +		/* Ignore it from a bridge the port is not offloaded in */
-> +		if (!test_bit(port->portno, port->sparx5->bridge_mask) ||
-> +		    attr->orig_dev != port->sparx5->hw_bridge_dev)
-> +			return -EOPNOTSUPP;
-> +
+Two paths reach this. One is the earlier kthread creation failure the
+commit message describes. The other is a netlink napi-set with
+threaded=enabled followed by ethtool -G.
 
-[ ... ]
+All three helpers share the same Fixes: tag. Should this patch also cover
+the sfc and siena helpers, or come with companion patches for them?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-sparx5-vlan-filtering-other-bridges-v1-1-b72e9562019f%40microchip.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204130610.2419077-1-liguangshuo%40mail.sdu.edu.cn
