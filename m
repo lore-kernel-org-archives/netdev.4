@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796461815;
-	b=s0HBtfR5XKj3BpbG/y/7HcK+rYqRhYZDbacvF4kGhuA+ubEzPya7cAiDmch1daxYmyAW
-	 Hv/n4JJsCRVlqd5Qp62Gy87UcF77p1tk7AirBEfuOK0CPqOq0lX0G12LsMYoRk7jucQOh
-	 E3G4OWSeKagvaFpAQ1aD2yh/k9SZ3DCEBvvaRvvPWvf2lzQatg7lUSnUvwz5R0kPZKtRk
-	 PAS12220bW1kIKv9d2NNh2XVmSHvCrd3M94Yaxhm1QrslqxzqUW504qeTE8uAWsx4Ors/
-	 TxMvOAFpbhuU5bN12vJqkd65vfyMEojkes4FT0R/DiMR+q7E9cfZn3Q31OESTZZYliw==
+	t=1796462164;
+	b=yoTrrLziy4lQUWYU48tdvypo7qT5iUk5JOARZoh2giR7IjFXeYOHNGlJi65DVq2CQjyv
+	 /2HKpCay6wbJ80hjQoXNbn4JMNhrPuKsbU7IKfT5Rey57ugnoaaxy6ZHFuDR7wbCFvzFm
+	 LP6eSh6NIzbulCXbbqeOzRjzz/NtOv9BsyC/klEKQ7C+dGdFDXGCJnoV5c4jCEsQjiAEm
+	 YRPM/B0fYs/k9Vb73j37hU5HgMu4P7thK7xQp1MbRxBe04rW3oxgG8kwVMXIMjm7hLQ/A
+	 3Rje3Vfd7l1/WjSvKh/cDEuJ375gqwzWANPc/kIU9g1t98uRV3x+ogXTUzvPa0fXnPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796461815;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zap3Y/TQx9f/VfuqN7DXqZU5WAnNpDAR+VIE9zcezWw=;
-	b=opRdiilxx/mYoA5fJWXzodfVNZlriBVqUd4ULXHf89ZM9axm4DYt5o2xaqvhVLJ9tGsl
-	 26goAUvEZMzu+MFSWcQCV96Ba9K9IrfpwIOmLk3YtWuZntZ19tXyvFNf4ZhvgfEsxCmRQ
-	 zWu6vs9vEX5iP/PDv9NAWZpz8h6dllEODz5BK0h1RyIAwObmSkeAUQrAWP4rmYEWkzEuD
-	 ewoKHLLeAHLUQRmaetBuZ6+dSmHuBZSyb5ZX21D+fr+YArOuTPGdvhTtlqdVmh9dOHuDM
-	 cLaRFPsphbNi/gH1L8Blzc7khV8EFUfhYntiHvCYr2S2QOuCZC0RBYz45zoFEXEesfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KfEbT1RAI5WwnmRNgaysi6+m0+JXEO97oEwfrwuedOo=;
+	b=hSO3oynpWw/id2V/Nb+W6UrYbh7Gd0kHuDyiZME3y6FFfGz7ChKZq6xlKt3Qdxzw6Rxs
+	 /fMMZlwvnSedffKeCKIVvPRyEKlhMQAFSz1U0ltolLtWDdFFarT28lmhvq6dbd9cC6oy5
+	 oB942y7KOcNYqdPbz4GWeQLF8DS20YZocv88SlhAgiK9f1lTqTLkoxfjJNuoQvUGoFxzT
+	 Q8CI2VusljxahF/LJTrsdGc0JqnLZYAOnyTL+95OAj/NhPUBcsQkpXZzXCCQtxrcQfnNk
+	 eRyX4Pnff4l7VnGJqMhZsdiHiXShF/1uLwHzPYatrz23PHNQtUPhoY+MdnFmzbzdIuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=ubuntu.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2pIlxG0;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89649606A32F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89649606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ubuntu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95D8606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so3580255eec.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 01:10:15 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t2pIlxG0
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so990693f8f.2
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 01:16:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796462162; x=1797066962; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KfEbT1RAI5WwnmRNgaysi6+m0+JXEO97oEwfrwuedOo=;
+        b=t2pIlxG0/AoJK9f26T0bZg60UNTD1xJRDgjV54/aqD/PebfzMzoPVaBkCyBymhwF3s
+         M5LaBjkwIjrJUUGhPG203Jknp6yRrd8sEInTNGsEb7lG6xxhq1W5CCGvd4yiXH7CrSwc
+         K7gvFRO9L60TS7yYWn7XJsASSCCbxa0GgWjac2v8TpWCKR6TAWiuLB1m1TPSkxS86sk3
+         NYDQeGMoBewTU92EZSoI+SrZ69eqJNgqGkPu0mifjAL6eQXhBuRgXY0qUEVQPmhKf+/T
+         ZpIOvoh1ZZpcwjuCBg9PzzK9nWxGb4XLIuUAGWlAWY4cZwZTND8pW1Y+E8VmdDqd51ls
+         6+cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796461815; x=1797066615;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zap3Y/TQx9f/VfuqN7DXqZU5WAnNpDAR+VIE9zcezWw=;
-        b=QyAWSlNTSZCPg/2jv3yWC+J3TQFwcib5tr0crUT74ZFzfsF035W2R5trh5z1E22MAu
-         fUI2QJhJZP/3FNI4/QvzP6shECIk+tCy/EcOm8ToANUFRF3sbtoEr2OxSQHwDG/sLS7l
-         bWbn1HC/lea4GQ5/Z8Xf7noGYP+H6OqP3k2T6TCWFZ0NcShVRRsQghuavcLEoUD/hHRx
-         IeKEmIu+XR8Z1NH/dtArTL5IlQ9buzXwP1LrmnhbMPMnurETBxMa/V6FPKb+7czJrUnb
-         K7T8s24uZWvU+n9A0pW7FWYVpvmvl6AT8Ckrk4IGI49gHpL8oLGHL3cZbZUGyzW6rIa2
-         XUTA==
-X-Forwarded-Encrypted: i=1; AL+hErHqELoech7v5JFQ/p3J/j3h/g75hcBqjIeZ4OjZ7F7hedkwHEHU+jrcC3cNof4JaerEPnsuX+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKvcCKdCN724POo5ATMc4L4sYz03I6rfe8//edKmBGxYPhpNal
-	ILMmpgLxHy/KfjmWK5R0pX//icfCjvPYqzTeHwrih0lSGDPtRkdOACOU
-X-Gm-Gg: AZFdTZey6iQLPKtV1Ic7dbbw+bFZb+Ov3sOGftng7JqWum4rVPPFI8f/qfdrtHjFHQS
-	O/0tKiKy+Uk0D8fnK6SxTPUuswKZF0/tKcvRe8xvLAtquSLH1oCRPxs0RcPt7MJwnlDEcPr4BDe
-	Q+Uwq9HmUkS1fuvFIWQcVEu6TYchMQuVdY5MCU6E41cprqpoESF3Jr055PucprYqpK2aTp386DQ
-	INBArfbGdnCmLYp4oCvDBDQIGrv203ESsBEFWdcmpM3MsBG9ypeGhmw2YhjLbihPdJaXjhjvkS0
-	qeoCak7L1p7qoPkPvuXpDyY8eCk4Pq4z1bkk0tyNAKn5jypqkO8Hu6xBh1TgzdPjiVB3lK4OH9A
-	eEWkmw0tS/I+EwKWOum2JjF/Gm2JAR4jSg8fPH0o8hliWJ4Xkuw32QNfv1sYznzCuklt62n4Dmf
-	sWuu4XPwp5k1cg/Z8jaiQY7k+KTNjZ9nlD1umj9s/hrpI+HCMc5hQ3Bauz4TvyHTpQyNndrp5LU
-	Kk9UT0zNAcDZJDTK2Py17PCiUNd6+FPclYSJUM75Fvxbre8O+1uiOS6HvnL/QRiRRoYhki+wimL
-	S8GLDqguO73LXzMeTjdeqo6rdNa+LPDyH11EvXkaDg==
-X-Received: by 2002:a05:7301:4005:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-387521b78e4mr6208889eec.22.1796461814630;
-        Sat, 05 Dec 2026 01:10:14 -0800 (PST)
-Received: from x1c.tail178f29.ts.net ([2406:7400:bb:fb44:feef:834d:2032:98d5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm18481629eec.3.2026.12.05.01.10.09
+        d=1e100.net; s=20260707; t=1796462162; x=1797066962;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KfEbT1RAI5WwnmRNgaysi6+m0+JXEO97oEwfrwuedOo=;
+        b=JAQim8dc7XvgVT2m296tcokgdLLkMvZ4qjBKbHzgAJk6LinCeuR9wXq0ecgzS+WSRv
+         VcbTk7++OtfFTqUKjjubQEHPZoOIBopm3kmLVRcXHJPzPqiNkteFhhOq7JaW9Al5DTMp
+         EFt3ntkoJETHRWTOsfx5zktEQLkExddXEHo2+qTOyS+GKWPM7cixu2fLgAyY6A8PwQjt
+         DjKEDWv8r+iGVVgL5VFFGMpnvuV6glakLKBBzSDUYdS2+YNko4QiDHBoYrRercw5qDR4
+         +S69t0JkHvGzeVmdrX2WaoYBnuIlA+R2QLpVy5wGkUJS6k9Mhlko8Zax5Yi/o3dEIMJe
+         zQcA==
+X-Forwarded-Encrypted: i=1; AL+hErEYwq+tXltaUKBti9O1plFKXqmaMdAbWDlhlbVJcKMJo1FK1w2ma1aePhVedp2LOpW3SZk+EKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEArkCdrmX5jvypP2cgiFTlt6JQHdwK7Dd3l80Vix6xqtUt85WZ
+	XBJGyenwPNaSGYcspKHxrNQNOBX0qXUCVBU4M8hELkq9sbS6Er+3zPif
+X-Gm-Gg: AZFdTZclFDV4aMmaPj0oO1M7fx2A0J0fyFECjMXt54Wu11n4DAfnNstbcNhIui6DpvY
+	TYrBtrdM7E8SoC2WEFbj1J8cnkp8hFcVWWt7mxKz4UNIzBm1kzw6dm0bkL+th4MOOzO+pqSvLSz
+	1mz0v1bv1Y7SZb5XvR/Ay66pfeSsStXoKU/CIX3pH+4kVlc+CMhkc404N3gKOIJyh+et6pGF8+g
+	BZ6EypyRDDZPR2TWeozDQ5mMh13GfP8VSMCnw1KR5S2LTA4jNNi7/Ek7rBgUWgz2RLB+N031lUa
+	TalVla/W86fu5WkJSQqICaf7o0Tj+I238DIcNdBK5rg1tIdZM7nCKj+2biE4p8vzaHvDfn36bNx
+	9t2LRMhEFGH9P2CKwBZoI5PCP5TrXHIH0WLEpiaUWKhnE05HH4A+bp8oZvL+t2Bo7QJSOKGFe9w
+	HxB+pGHyFtw0U5DXdrw4RXQO23ZdyHq3CG02+NgCPz9vcYsoRs2SlxwMrufURyshvgPyUlv1MNc
+	vCDYkvwmjQ0JrpWSwFAmYafzwV7mMS0ZFdWdq3boHlr68fBWv9IYOABKaA98lvjKlSeJX9JzkeA
+	EGpX1NC5hIPg16lDjN7Le5fj+KsvtUyhAArIJ9XnDWa/SPfeZ5VBZBX8O3t8K6c8VPWbjgXbmdB
+	kbt5w+N2iKYQhsPVtcXGYGgRv/Mpxodjz3Q==
+X-Received: by 2002:a5d:5f51:0:b0:493:c0a:507d with SMTP id ffacd0b85a97d-4d1e23603f7mr8044012f8f.1.1796462161970;
+        Sat, 05 Dec 2026 01:16:01 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm9349174f8f.14.2026.12.05.01.16.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:10:14 -0800 (PST)
-From: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
-To: bpf@vger.kernel.org
-Cc: ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	varunrmallya@gmail.com,
-	kc@kcsrk.info,
-	yonghong.song@linux.dev,
-	memxor@gmail.com,
-	ngs@cse.iitm.ac.in,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Pragyansh Chaturvedi <r41k0u@ubuntu.com>
-Subject: [PATCH bpf 2/2] selftests/bpf: Test raw_tp test_run ctx padding for tail calls
-Date: Sat,  5 Dec 2026 14:39:34 +0530
-Message-ID: <20261205090934.3813585-2-r41k0u@ubuntu.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205090934.3813585-1-r41k0u@ubuntu.com>
-References: <axPUDKyHAFXUXdp_@x1c>
- <20261205090934.3813585-1-r41k0u@ubuntu.com>
+        Sat, 05 Dec 2026 01:16:01 -0800 (PST)
+Date: Sat, 5 Dec 2026 11:15:59 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+	Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	"Jason A . Donenfeld" <Jason@zx2c4.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+fc3b1b923a16043b9d3c@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] tap: don't take consumer_lock in tap_sock_destruct()
+Message-ID: <r6b2urozmoy4m4ika56lz75xd6poyxjzrq77ss3nkwe2dgf2ho@cvgxfqgmjjam>
+References: <20261129155930.234768-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,118 +101,11 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261129155930.234768-1-ngocthang2710.1999@gmail.com>
 
-Add tailcall_raw_tp_ctx: a raw_tp caller that only tail-calls
-(max_ctx_offset 0) and a target that reads 96 bytes of ctx and
-returns 42 only if everything past the 8 bytes supplied by test_run
-reads as zero. Without the ctx padding in bpf_prog_test_run_raw_tp()
-the target reads out of bounds and almost surely returns 1 instead.
+Seems like this has already been addressed by commit b0d3ff0f5a22.
 
-Signed-off-by: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
----
- .../selftests/bpf/prog_tests/tailcalls.c      | 38 +++++++++++++++++++
- .../selftests/bpf/progs/tailcall_raw_tp_ctx.c | 37 ++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/tailcalls.c b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-index 88d223110ec..be3bb858494 100644
---- a/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-+++ b/tools/testing/selftests/bpf/prog_tests/tailcalls.c
-@@ -17,6 +17,42 @@
- #include "tailcall_callback.skel.h"
- #include "tailcall_bpf2bpf2.skel.h"
- #include "tailcall_bpf2bpf_fexit.skel.h"
-+#include "tailcall_raw_tp_ctx.skel.h"
-+
-+/* test_tailcall_raw_tp_ctx checks that a raw_tp program run through
-+ * BPF_PROG_TEST_RUN gets a zero-padded ctx when it can be reached by a
-+ * tail call.  The caller supplies 8 bytes of ctx and tail-calls a
-+ * target that reads 96 bytes; without the padding the target reads
-+ * out of bounds and (almost surely) non-zero memory, failing the
-+ * retval check.
-+ */
-+static void test_tailcall_raw_tp_ctx(void)
-+{
-+	struct tailcall_raw_tp_ctx *skel;
-+	__u64 ctx[12] = {};
-+	int err, key = 0, prog_fd;
-+
-+	skel = tailcall_raw_tp_ctx__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+
-+	prog_fd = bpf_program__fd(skel->progs.target);
-+	err = bpf_map_update_elem(bpf_map__fd(skel->maps.jmp_table), &key,
-+				  &prog_fd, BPF_ANY);
-+	if (!ASSERT_OK(err, "jmp_table"))
-+		goto out;
-+
-+	/* raw_tp test_run does not accept repeat */
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = ctx,
-+		.ctx_size_in = 8,
-+	);
-+	err = bpf_prog_test_run_opts(bpf_program__fd(skel->progs.caller), &topts);
-+	ASSERT_OK(err, "test_run");
-+	ASSERT_EQ(topts.retval, 42, "ctx padded with zeros");
-+out:
-+	tailcall_raw_tp_ctx__destroy(skel);
-+}
- 
- /* test_tailcall_1 checks basic functionality by patching multiple locations
-  * in a single program for a single tail call slot with nop->jmp, jmp->nop
-@@ -2138,4 +2174,6 @@ void test_tailcalls(void)
- 		test_tailcall_bpf2bpf_fexit_links();
- 	if (test__start_subtest("tailcall_large_stack"))
- 		test_tailcall_large_stack();
-+	if (test__start_subtest("tailcall_raw_tp_ctx"))
-+		test_tailcall_raw_tp_ctx();
- }
-diff --git a/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-new file mode 100644
-index 00000000000..e8380d19892
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-@@ -0,0 +1,37 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bpf.h>
-+#include <bpf/bpf_helpers.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_PROG_ARRAY);
-+	__uint(max_entries, 1);
-+	__type(key, __u32);
-+	__type(value, __u32);
-+} jmp_table SEC(".maps");
-+
-+SEC("raw_tracepoint/sched_switch")
-+int caller(void *ctx)
-+{
-+	bpf_tail_call(ctx, &jmp_table, 0);
-+	return 0;
-+}
-+
-+SEC("raw_tracepoint/sched_switch")
-+int target(void *ctx)
-+{
-+	__u64 *a = ctx;
-+
-+	/* The test runs the caller with an 8-byte ctx.  Everything past
-+	 * the first u64 must read as zero: without the test_run ctx
-+	 * padding, these reads are out of bounds and leak whatever
-+	 * memory follows the small copy.
-+	 */
-+#pragma clang loop unroll(full)
-+	for (int i = 1; i < 12; i++) {
-+		if (a[i])
-+			return 1;
-+	}
-+	return 42;
-+}
-+
-+char LICENSE[] SEC("license") = "GPL";
--- 
-2.53.0
-
+Best regards,
+Janis
