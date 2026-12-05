@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796470492;
-	b=OlwHLo1djrenkhx4uMHuaI6p/sZYyEvdtnhS9/J43AikJsd8TEtJajqZxx1gFyOf+inQ
-	 oaPMv0K0yDWvIrTEe9g95DFv8BWBxOoj7aUmAgHmXwNeyLPcYsSf/+ju4SGy9xS1FdbwU
-	 j0ctLW31KlXqbfTuihUgNs2zwhVSg5f81aGqeuYj5iXknzzmoXFtNC34DJbY9RiqRLDeY
-	 LagN5BEFPXSRuoRJJs73hSde+q9zD+rTORqbnBddnWi/bH4QZe4uRkPlBYPBBFMz26coD
-	 FWVCAT1NGIm1dsez6WhK1kYQcI0DlCwZKFneh80Ty1r2TMiuU3Rans9Iz/SfIA0Ed3A==
+	t=1796470655;
+	b=HOo3NNEC/UtPVFPor4srw4uilqoM3Z8kumQ06vBMoGfclsuNXrUzy1nsWm8bM19HsPDo
+	 3UnL2hvc11DHTkSLpuHuNYgc8FA8CuCv19Hwgpi+AqGchpBSFVTkmfxPo4k2FkiyvoOZF
+	 VHdt/fFramVRVjjVrbYJN/IS2n3hc/4TUSPJ0ZN7q547FUZ3JX704AiWaIXqCCClu5ZKQ
+	 BWuk54DKRxIYBB887LN/1EzGjf5yu1eFOp3Yy/74XjS1kR8fcQKya5WHIwkz1ELCt8ZRb
+	 +Gd457Meg0zkO+5Ua4Rgnt6SgtIhot8CrCjSt6gRU4UrX+9G7zQ1GuiQlQyCwS5MuiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796470492;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sODtVeATeBh4Wh+JlgIAipzSANpo+RUs459a9xEMLrw=;
-	b=RpYIb1GEEOVKK43fttgVJ/GiSBzEiu4duaZ18giw/auFVjH6qGlgFKcUkMNky6FlcJvl
-	 UM2r8D5IR2gVNP4RTEQAIdu7oNYQnNHzc6TzdzxjUkQrRK52XwfVEIv43KSPEx1Z9uflF
-	 2VJVKSZjs1fr8iZCV7ZW+C8cZfuN+6YOB+CdbmW9+ix187R2RqQO6bozVvExdUj1844/z
-	 prt/Oshp99xhQCpKog4LlzRZD1ark8NtrrMcpdWzVRrBmAjWnVFJ9oRdLVu7yKvVrriJC
-	 0zpYceJD1KtZt5gdXRqgXkC0CMBYPQtcl/dZ0XJHCtAITl9HzZJ/MFKWrXQ/gDNj/Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796470655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+NL+jCiPcT90fTJ4+BbsCkAYpHlfSJ72yjX/Hv34nNg=;
+	b=GLiPE5090D8igHxNSiRaJcxU9l6t7+Li0XngHnIxst61jjKXsTLr15GCL4YXSZ2gB2HL
+	 lgFVDU4z3LMadEzRDVnX2+6IntS2xaIc3I65NdHg2Xv7ppjkNx4F1YtOKYV6yNC79Vnrm
+	 KxSphtGvMadwctCD4o95gSdJOeJE5ZL6Giti8oiaYSr17UFtf4zsHRl/6hg4LkMgOocH/
+	 ghsT7Slw6Mr9kYWtE3EH3kLlO3tAzizg+Yb9Txl3PIyVNqnBO4zZrRzyFWgtXGahzlaPq
+	 BnFW5giCBECXcCErCvvCr2EF3Op1tqb7HeEfhg0060w8NKXKbKlV6OYK+qUWSiuDk6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF1AzGy2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLq54aYy;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D54606A322;
-	Sat,  5 Dec 2026 11:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65803606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 11:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65803606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gF1AzGy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760A31F0092B;
-	Sat,  5 Dec 2026 11:34:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796470492;
-	bh=sODtVeATeBh4Wh+JlgIAipzSANpo+RUs459a9xEMLrw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gF1AzGy2H5edm2lO9EldX1YZBtjWPQ5kuRGhjBssCu6mrJy6CT1bdEo/KUuzuryXB
-	 N8XbEpZ+tqubbeJO0Da8bD+ZzDo1Bga+Nbsm30yLvMwA1Letzmh9bfJQvFXTmRPUh2
-	 +2W43b4pimA9SQBp8GERTyija+vNEfUSeE1APvgKDf2MCCQBy+BK/RCGjPz+b86Ojc
-	 lAgEJm93SrGtLBtV+Dma4BELthqLO3DRYbm6ZN3ZtD1MSLtb6RYNyIvPmmE0bzrMs+
-	 g5m0kRJhGkR1SUWGus75G601wCqpn6DSzTg4cyr+x7yofudVSfWb7ntIZTnSxiBsB/
-	 cbbNMyyVDJXqg==
-Date: Sat, 5 Dec 2026 12:34:45 +0100
-From: Alexey Gladkov <legion@kernel.org>
-To: Joel Granados <joel.granados@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Kees Cook <kees@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Wen Yang <wen.yang@linux.dev>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
- template type
-Message-ID: <axP21TKjzXZR5jth@example.org>
-References: <20261126-lklm-sysctl-ctx-flatarray-v1-0-d7fc9cc9b03e@kernel.org>
- <20261126-lklm-sysctl-ctx-flatarray-v1-1-d7fc9cc9b03e@kernel.org>
- <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
- <aw_Z0mTMuhQb7W2w@hobbes>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NLq54aYy
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3866a784546so2498552eec.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 03:37:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796470654; x=1797075454; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+NL+jCiPcT90fTJ4+BbsCkAYpHlfSJ72yjX/Hv34nNg=;
+        b=NLq54aYyeTRbajEMETMgOg45G94tfO1k8K4z06s/HXlhoDYn2E7zaVTSa8/5GhBeeb
+         Yp5SiR6PByOREV+xnm30Gn8mkuwy0UZK8hCIxe97IS5PmBIcL3oWJzKvDKLuBrsarWh5
+         yhtwW+doPtGtqRdrcX2glgqcpOmLxl59lTB7V4DM0aYqdNJHyOLDjnQyHr4NQTVpugt7
+         cm77SqQ2jeYkHro1RZvvRavAhI2r3FzM6QgocnwbXbx8MxTXYmiQGLnVjU0YqTR4LbZd
+         rkz1f49jKHCvBIlBAJf/yKMXoFrXWB/PVsrgB94U4naIo4ehuHA/oZEeAkMQVFR6Diyi
+         coIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796470654; x=1797075454;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+NL+jCiPcT90fTJ4+BbsCkAYpHlfSJ72yjX/Hv34nNg=;
+        b=cgzadkkeU6kSBFK77i8Vw3a4+ojcIrp3j+LwkicyHwl0KCcT1i+mFr4UPVwTBcSF9E
+         D99q5CyyqqRc5KhDSih0i7dPpm3uks8x4niOVXOvYGie1h5Bs0WFmEbbKbqmPCqFWii6
+         voWlCsEGsm7EN0MAaOd5+/GG21eB+WSpmh88c3buXc4pksPQyhw1v0qOmrelFvcrpose
+         gc/jgQQV3nAJWnPHxDMFgtNrFy85SYoP6Y24KxBa+kK4lL+mugonMlfAn64nV+oVXLzG
+         5QJB1ZEgOWqf2eGL8JvYyyTGQFSQv+r764guVnhzY1MO6p7kAyT49dE0LFJXkiw7dv/j
+         ZTOw==
+X-Gm-Message-State: AB4q+uHxP4ZMGfqJBQE5YsNi+pC9Tys4CkxMU5EocJdo3fzTF5a7JiNq
+	UggjF1gi3TmR6HOGvaIn3L2jim1Ly9tmol9IZIUvDBXQDjaQ6dxlW0QR
+X-Gm-Gg: AZFdTZdYPWcE20fgsDmEmhDGfT7167TDQ+WTuVsnpqe64AaW5pEbLHv4NN9xHyoC4Wt
+	McdWrYg4Z087au86nmKJ+6ylmiu3sR8yZnzYituuzV7A2mOYgMDoBxtmPPRqydhInTk+6Ww95ax
+	WwiZ//XW7n13lvzpFaWx6Zeb49QWX34PIEQTf+s2scQRYWoRjHp+PL0+9yOcGINwxjbk82MtJSN
+	KnIQSf6BWQe3H6kbbVi8Yhx8tpDPm5VHJUKAdANtcKJKENZgzs+I9C5ExJRAnMNdJAxPpNx6Gkz
+	jpx0N3S0wb/fIL+rHmSJBOQSfwvZjtvL7I+Nc5pXu5hrYySpBdrk+OW/UimVT7KILSJdnSY9Z+Y
+	4UKAcERajDUL0zBCboqipWdO2TP0V3Cn7C62uWw9L5JDvNg7DoGIgAcYsgI43sUTrjU3+mUgRxy
+	dK4GiTy5buTLfZY9ofDpMokPiajtwjIviox+TXsEykOuYOEpxB+fpIh4h354VIIWCeQYa1lqqMt
+	Jst2u+re7gASUllInrb+TXxZu/0Zbgrxu7SyfFoyWxc5SZBEZKql3bBRVGCZf52EjOtgpTZp7RA
+	mp0x88hlN7A6V4CAc68b38/qXPb4AMvz9oFvvYehHj1vuBrrlQlYba/NlNuAYEVP8CEOy/NPETr
+	bBCfQywuAinzq9GNs9yPbHw==
+X-Received: by 2002:a05:7300:4f24:b0:386:240c:19dd with SMTP id 5a478bee46e88-387520b0356mr4925336eec.9.1796470654303;
+        Sat, 05 Dec 2026 03:37:34 -0800 (PST)
+Received: from magnetar.tailcd130b.ts.net ([103.11.48.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm18567758eec.26.2026.12.05.03.37.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 03:37:33 -0800 (PST)
+From: =?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
+To: intel-wired-lan@lists.osuosl.org,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	=?UTF-8?q?Fran=C3=A7ois-Xavier=20Gsell?= <fxgsell@gmail.com>
+Subject: [PATCH iwl-net 0/2] igc/igb: recover register access on resume
+Date: Sat,  5 Dec 2026 19:37:08 +0800
+Message-ID: <20261205113710.1833153-1-fxgsell@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,85 +102,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_Z0mTMuhQb7W2w@hobbes>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 10:36:39AM +0100, Joel Granados wrote:
-> On Thu, Nov 26, 2026 at 09:04:40AM -0800, Linus Torvalds wrote:
-> > On Thu, 26 Nov 2026 at 03:47, Joel Granados <joel.granados@kernel.org> wrote:
-> > >
-> > > +/* Template version of struct ctl_table. Used for registering ctl_table templates */
-> > > +struct ctl_table_tmpl {
-> > > +       struct ctl_table t;
-> > > +};
-> > 
-> > So I really don't like members named 't'.
-> > 
-> > I see why you are doing it, but maybe you aren't aware that we already
-> > enabled ms-extensions, and you can actually use *unnamed* structs in
-> > templates.
-> > 
-> > So you can do
-> > 
-> >     struct ctl_table_tmpl { struct ctl_table; }
-> > 
-> > and that gives you a new type that you can use without any "t." kind
-> > of thing, but is still distinct from 'struct ctl_table".
-> 
-> That looks cleaner; I'll try to use it for the V1.
-> 
-> > 
-> > Note: being unnamed is very convenient in some situations, less so in
-> > others. If you actually then want to access not the individual fields
-> > (which is very easy), but get from the template to an actual "struct
-> > ctl_table", you'd have to use some explicit helper wrapper, something
-> > like
-> > 
-> >    static inline struct ctl_table *template_to_inner(struct ctl_table_tmpl *a)
-> >    { return container_of(&a->procname, struct ctl_table, procname); }
-> > 
-> > or whatever.
-> > 
-> > Honestly, right now you seem to do something really ugly: you have
-> > that 'template', but then you hardly ever *use* it as anything but a
-> > top-level interface, and you turn it into a 'struct ctl_table *' very
-> > early. And that looks like it's done exactly to avoid the whole
-> > messiness with the 't' member - but it also measn that internally that
-> > "template" has lost almost all meaning, and it looks like a regular
-> > ctl_table.
-> 
-> I used the ctl_table_tmpl type as a way for the caller to signal the
-> type of registration. I agree, it is superficial. And the caller already
-> signals it buy using the template registration function.
-> 
-> > 
-> > Maybe that's fine. But it feels like the template is less of a real
-> > template than just a wrapper that is only used at the top-level
-> > wrapper and then never again. That does *not* work well if you were to
-> > add a few extra fields to the template (that is then *not* in the
-> > struct ctl_table. because they are only used to set it up). Hmm?
-> > 
-> >               Linus
-> 
-> Thx for the review.
-> 
-> I'll either remove the template altogether and just have a ""context"
-> registration function that accepts two ctl_table and inits the context
-> or I'll make more use of the template in sysctl core as I might have
-> missed an advantage to having the template within the sysctl core.
-> 
-> Best
-> 
+When a register read returns all-ones, igc and igb set hw->hw_addr to
+NULL (igc also detaches the netdev). Only the AER slot_reset handler
+restores it, so when the fault is not reported through AER the adapter
+stays dead until it is removed and rescanned. Suspend/resume even
+re-attaches the netdev with register access still disabled.
 
-I just wanted to ask. Should we go back to my patches [1], or do they
-still not make sense to you?
+On an I225-V (rev 03) behind an AMD 600 series chipset switch this
+happens about once a week: MMIO reads return all-ones while
+pci_device_is_present() is still true. Config space taken after one
+such event shows BAR0 and BAR3 reading zero with Memory Space Enable
+still set, and the device's AER registers hold an Unsupported Request
+for a read of BAR0 + 0xc030, the register igc failed to read. This
+machine boots with pcie_aspm=off, so Linux does not request _OSC
+control and native AER is off; nothing was reported and
+igc_io_slot_reset() never ran. As far as I can tell a UR on a read
+is advisory non-fatal, so native AER would likely only have logged
+it. The same symptom is reported on other AMD boards with I225-V and
+I226-V.
 
-They do not have void pointers to pointers, and no memory is allocated for
-customizing the ctl_table.
+These patches restore hw_addr in the resume path, as ixgbe_resume()
+already does.
 
-[1] https://lore.kernel.org/all/cover.1790439358.git.legion@kernel.org/
+Tested on 7.3.6 with the I225-V by clearing Memory Space Enable with
+setpci for a few seconds to trigger the detach, re-enabling it, then
+suspending and resuming (rtcwake -m mem):
+  without the patch: "Link detected: no", register reads stay
+                     all-ones, interface unusable
+  with the patch:    "NIC Link is Up 2500 Mbps Full Duplex" after
+                     resume, DHCP lease and traffic work
+
+In both runs the suspend of the detached adapter logs AMD-Vi
+IO_PAGE_FAULTs from the device, because the driver cannot stop DMA
+without register access. That is unchanged by this series.
+
+Not yet confirmed on a real event: after the one real detach that
+was followed by a suspend, the BARs read zero again a day later, so
+either the restore on resume did not stick or the device lost them
+again. Recovering a real event may need the BARs checked and restored
+at runtime too.
+
+The igb change is compile-tested only (W=1, no new warnings); I have
+no igb hardware.
+
+This series was prepared with an AI coding assistant (Claude Opus 5.5 in
+Claude Code), as noted in each commit message. Over one long session I
+asked it why the NIC kept dropping off the bus and then to prepare an
+upstream fix. It read the kernel logs and the igc/igb/ixgbe sources,
+found the missing hw_addr restore, wrote both patches and their
+changelogs, and wrote the setpci + rtcwake reproducer and the script
+that captured the config space quoted above. I ran the captures and the
+tests on the hardware, and I have reviewed every line of the patches.
+
+Recovering without a suspend cycle when the device is still present
+is a separate change and is not part of this series.
+
+François-Xavier Gsell (2):
+  igc: restore hw_addr on resume after a failed register read
+  igb: restore hw_addr on resume after a failed register read
+
+ drivers/net/ethernet/intel/igb/igb_main.c | 4 ++++
+ drivers/net/ethernet/intel/igc/igc_main.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
 -- 
-Rgrds, legion
+2.56.1
 
