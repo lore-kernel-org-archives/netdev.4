@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437341;
-	b=BMfpXeHUoVvmaPsJnE0X7z+YcxH22XXIXEOCv0T4j6+05d4y9fTyj9I/VSMOfp+RsQom
-	 2LRf78t61cZ5+8At63uyj0RZ2X8u3o3PXsxi7ycFZBQBbrEZfcElpyiQ7gJmdmusbTpHZ
-	 5Axlvfrb09ONrY9NESmFA4wtsFvTEDWeYQd3kVQW95JMnP/MYbTZ07Xd25oCNXGrkizpj
-	 uuAyFy16J47u4HXsB+PjbNTC2nBLjq1DKuqtyZfvLljwQ5IACCi81zz+OpJJZQsBRmmUh
-	 kNBKLOT6v0Gzuv8slcAd5DclQeBrIdIGPZ2gsU0lv+ozKs2uA8+ZiUVS6AjBer/Phow==
+	t=1796437367;
+	b=YApCfb7KSC3vMDvdaUHj9XXgFJ+Y4SsT49867mEOypwHkSxFbLUW6jOu/AwNT+yZ05MF
+	 0RGjRyLTEZogqPi8d+l1fmv3JH0r6kdzxhIaQEqL3FK+xzvIds/+vZBg4jbGvWQkYi9yW
+	 gLYOVsKopREBNAh2R3SvXV64VoeX2eXgnVmk/Ir+1y2Ev2pai4nw3jIcKj+nhM2rbR8H0
+	 HGLo2TxogP7k467Xb6vwrNDgHJrpwV9NLjnFm1fwUgdaRiynX7oCCuNfIHAkiXh02fiMl
+	 hxWnbcCUrlpMZ6lV0H/NGzpcE2iiOQS94BHkjkQmAsSsB850ludFvK/q/Rqhc5rC/FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pVAuKlzdLnEcqWbwsxmA9oyHb6ektU5tI3ZcbFgTsGY=;
-	b=G8Wjjgcf+IAouunK4/i6Ean+f+/ILdZHZ/iYQLrcorkt+M0ASXLXCjKuojFzKm1CSGw+
-	 FNrLzg7cI0Pxlsqya7/T0vPe/86q2yoC+H97zvIXzB86NhCXCno3UN6DTqobuNWkHN2Pa
-	 e9b6MZDzZN+rTRVhs56U7WIsZuH/XsH6FpKcvU+nge8DL7IZ/cVSydm9Zf3RyX4Ed1O91
-	 v0MlwRhxE3WnFg/klzkUb0M4sa5EFoo8iplaIn9yaqcfccycOXCGLCbALcE6byfQZSHL7
-	 5+ob6LHf5B4uZXa5h5wD7ubz+dihNQvwKPC88G9D4zkare6h+Ownk3geFtAs9gVxp2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437367;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CLL9cBNORk2YJs0taureKF4UBzFoK/w0+GH6Sg6IxmA=;
+	b=Yxj6UOyO2qilpkjf27L3PkuLlEpRpl3A8Hu3rxQHVRB7vkNSu27U80cNBve2YiGy4CtI
+	 hAiCoKrlJuSA4vT+gp32Xyp9ajt7rlZnyEZB07S5hzKkT/VRlIPcdzR1CVfQ8VeQ2Hccx
+	 PGK9rAhBzeCsAoEO926Nmmy0icMEJ/PtoBk/URjlpBE79scejoCQI9a4jnoJu3Vhv0ghl
+	 0O7IgVHc2wLhLj3k/ESRW7w2m2O2nFoH15pMRg2ELybdXrPCU9zJ/NCn0N/IwLurkdMk9
+	 9D94MB160254rpNu1A1+duCgkv70Wm4uDzhJTp1AE2ZTrxZqflpWfPGONbJ4bWRfJ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PgtdOLgZ;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=mvysv3Zq;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80298606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 02:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80298606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6980D606A322;
+	Sat,  5 Dec 2026 02:22:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6980D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PgtdOLgZ
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso1813464eec.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 18:22:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796437341; x=1797042141; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pVAuKlzdLnEcqWbwsxmA9oyHb6ektU5tI3ZcbFgTsGY=;
-        b=PgtdOLgZE/BE8KWrNhOHsXXb0pA82Zhpd9aJRNWZw4PbiV4nXeq0b1w1FcWr+9UblT
-         IsbpiLX9MvfzeLXpK1lfvQaV0Va57+bJiYxQjcGkJkkKzFIG0SCd4rv8jV9mGwRFf7e0
-         LqTH70NT4cpBazXyHi1tTPzsXD7dzwcemuT58kQPCPZNaOARYo8y89hB3rFzkWfsxVJl
-         /k6gVP7y4x+OzeMS5khRSCCAGa2hT7GEq07locHrVJ2LUF7sSOCY/DwSoRvkA18LSZy/
-         5XzzVe8TCKpzXBnCV7qo1krX3YY0Hr2nNVtvDBgi+1m7HnKB8qA0ZNgQkR9QY/aiIyw1
-         uwrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796437341; x=1797042141;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pVAuKlzdLnEcqWbwsxmA9oyHb6ektU5tI3ZcbFgTsGY=;
-        b=Bj3XfhNtzpVml8sT8CEDapR2uS0zjihdteRe6WhvniS3s15RM/pLLJz4R+3Qe9Rz2n
-         qf/NVXJKV0YCpyclAtazhJncXI6l/QM5fXyvSLIEon+5+F56W8cOjOr9sq0S2qgb96Dz
-         PPN+ai+qr4HtNPbvwHfRGe/SAIFismQ2ylMpdKpLyDS644ffs6T3gVmULgdGjZxYjeQ+
-         cVI17fmEC+xMoenb4Y0GasrXF48ij73+f14FsI9gJbSNY4ge25chWjjG2OxSReSpxPge
-         8BI/QZ3aZZAAS8vYERXguq938JwKuttSySTNUd25hsl7/5BRNANnughMXbGpASzxd+el
-         AJag==
-X-Forwarded-Encrypted: i=1; AL+hErHA84HtevZma0nx0V/yJstx4wACvjh6jMKfHrlTXHGnJHztkCKzwJlw8PCUSrkRmfu6CGPCp70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sE2EnzWRq0aXSw1wgyjidEIH5O7zSUP9vmNWDU0eI2F1crgah
-	JnvysPetWUjpkntMjJ28kstIHkngG+mhV8qXHyPhaHrrMOiW0992fOlX
-X-Gm-Gg: AZFdTZcFUdhDdthj+7aUhDPtexr3us0TN+8DDHmHTudaIV8a0W+RImp1RuwlcLFo4d7
-	y2W5+Ew01bgS0UwNTreSrGKl51OuLHtKxhPzyXW/RF9SKplTia2jU9yVcDjMs9gVWabFGBEg+ug
-	hVSiik+wvtXcJrYbMRLFTnNTxYKASdG9nht30F2Jm6eBXI6V4THBjnqEEcDpJxN+CxmLblgFnkP
-	rA4aOB1bY10ctoPHR/VAl+Ul9KTNVZkhZDYrlmXtU3YB+mjhUetvJ/3B0s3kXgst9tnkN6jVaLB
-	aXUZ9zBLzPX5ZNbC4ObnMkkhKZmlo528JHGHcD5w7qligZiKqKRWloP0dKdYGBv9H0DL+gTwBwD
-	dZVC4LA4e7p8iAF5PXr+Aa8lEjIKzpV+yrY/6fiKcbnZMNAzTJI7S4T7H00WxyCwpCeFe0xt/6k
-	A2hDbKWkFGfT5EqM5SDXBM/vX8ACXx62FUTjeQGHVcnS7WSdYxKWs6nWc2Lgr7j0+9VZR3wiP30
-	Md+hRaK/fUXzgVhKi7VQtZ+reSJb1K97KInZ9ZT3lhNoNQ23HivOE7TZtu0Q8wIfOAAQWXtweNX
-	k0uPActeyz/JzYy1wmUFXW1B7Ma30S8HsUOtLrRi6FF87RL6tsQ0KHm2fziZ1Oe5jH53GSbosKB
-	X06uCbLJx7aq1s/PmqMG6aAItIhu1P5l/QqWEVQzqpvRDQzJur5GDKTutl4aA2Q==
-X-Received: by 2002:a05:7301:4603:b0:386:b3aa:77f0 with SMTP id 5a478bee46e88-38752130035mr3441134eec.18.1796437340505;
-        Fri, 04 Dec 2026 18:22:20 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm12831917eec.26.2026.12.04.18.22.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:22:20 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	davem@davemloft.net,
-	willemb@google.com
-Cc: horms@kernel.org,
-	shuah@kernel.org,
-	0x7f454c46@gmail.com,
-	dsahern@kernel.org,
-	rastislav.szabo@isovalent.com,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH net-next] selftests: net: tcp_ao: test listen socket RST to a v4-mapped peer
-Date: Sat,  5 Dec 2026 02:22:10 +0000
-Message-ID: <20261205022210.49972-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=mvysv3Zq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796437363; x=1796696563;
+	bh=CLL9cBNORk2YJs0taureKF4UBzFoK/w0+GH6Sg6IxmA=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=mvysv3Zq09FT92UCDH3BN2UBk7t2NZAZWxGiKW05KuSesmdUmqa1J9HZEhnjY38PJ
+	 uA2eGqfKxdAM6pRn5RMCEJWNL+55EZB0Yev4wFt+d1P1JM+Goj/ckq63g2aP/6lFfy
+	 oKyRpqKOQJkREQjuUB4y8xa9LbfFVPh30mODWd596FTmGxSt/lp420jf7NmDHo/Utg
+	 rGHd2Ng2+chJ9F45OMCqpbtwxi6hwVcvbS0baq6noXjshaQc1vEewlaOybhdrlbbLe
+	 gAijhXQbKnTQyV+5IBAkbJ5NGSpJgBnBl9RKs4dqFIUXRrwwPoy73Q9TyGKXLtooUC
+	 vcn+LaVTfrBcg==
+Date: Sat, 05 Dec 2026 02:22:38 +0000
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+From: Paul Moses <p@1g4.org>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, daniel@iogearbox.net, martin.lau@linux.dev, edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com, jiayuan.chen@linux.dev
+Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the TCP_CONGESTION name check
+Message-ID: <t7fsk0hbV-A2qnzjQnX34xQbAvJd3Yj8p5kbhA0zOCrIdWSfCSYkkVn-qQWagoYh8yDYUYvi7yvXHkkS7Cg0hdxW3phTyboXYEK1jo-W384=@1g4.org>
+In-Reply-To: <DNCEWOBJTPJF.3VGK5DRAMAV1N@gmail.com>
+References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com> <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org> <DNCEWOBJTPJF.3VGK5DRAMAV1N@gmail.com>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: a30737a26e66a3abaf9637258706fbd0adc6dba4
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,215 +64,322 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Test that a dual-stack listen socket replies with a signed RST to an
-IPv4 segment from a peer whose key was added with a v4-mapped address.
 
-Commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4 segments
-on IPv6 listeners") fixed the key lookup for this RST, and a selftest
-was suggested in its review [1].
 
-The server kills the accepted socket without sending a FIN or a RST, so
-the data that the client sends next reaches the listen socket, which
-replies with a RST. That RST is signed without the ISNs of the
-connection and the client drops it as a bad segment, so the test checks
-the OutRsts counter on the server and expects a tcp_ao_mismatch event on
-the client. The case runs after the netstat checks, as those expect no
-bad segments. In the _ipv4 build the listen socket is an AF_INET6 one
-bound to :: and the key is added for the v4-mapped address of the
-client.
 
-Let __test_listen_socket() take the family from the address, and let
-test_cmp_getsockopt_setsockopt() compare a v4-mapped key address with
-the AF_INET address that getsockopt() returns for it.
 
-Without the fix, rst_ipv4 fails:
+On Friday, December 4th, 2026 at 7:36 PM, Alexei Starovoitov <alexei.starov=
+oitov@gmail.com> wrote:
 
-  not ok 15 listen RST: OutRsts counter did not increase: 3 <= 3
-  not ok 16 Some trace events were expected, but didn't occur
+> On Fri, Dec 04, 2026 at 01:26 PM Paul Moses <p@1g4.org> wrote:
+> > Sorry, I should have been more clear why it's needed.
+> >
+> > 1. Listener selects ca_noswitch =E2=86=92 listener owns the only struct=
+_ops map reference.
+> > 2. Link and map fd are closed.
+> > 3. Child inherits icsk_ca_ops =3D ca_noswitch but takes no reference.
+> > 4. LSM hook switches child to cubic =E2=86=92 tcp_cleanup_congestion_co=
+ntrol() drops the
+> >    listener=E2=80=99s map reference.
+> > 5. Map is freed.
+> > 6. Listener close touches the dangling icsk_ca_ops
+>=20
+> That's the bug that [2] fixes. Its commit log has it:
+> "TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
+> reference on."
+> The put in step 4 happens in inet_csk_clone_lock(), before
+> tcp_ca_openreq_child() runs.
+> Patch 2 writes icsk_ca_initialized and icsk_ca_priv only.
+> It doesn't get or put icsk_ca_ops.
+> Steps 1-6 are the same with and without patch 2.
+> So [2] is needed on its own. Patch 2 still doesn't depend on it.
+>=20
+> Pls drop the "Backport prereq" note from patch 2 when you resend.
+>=20
 
-Link: https://lore.kernel.org/all/CAL4WiiovxhEi8G4W9F7faF9COPTaUcjo_1VF2ObJpbUB0i1ibw@mail.gmail.com/ [1]
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- tools/testing/selftests/net/tcp_ao/lib/sock.c | 13 ++-
- tools/testing/selftests/net/tcp_ao/rst.c      | 99 ++++++++++++++++++-
- 2 files changed, 109 insertions(+), 3 deletions(-)
+Yes, the refcount bug is independent. My concern is that patch 2 clears CA =
+state=20
+already initialized by the hook.
 
-diff --git a/tools/testing/selftests/net/tcp_ao/lib/sock.c b/tools/testing/selftests/net/tcp_ao/lib/sock.c
-index 2e7b06a1a156..7121275cce3b 100644
---- a/tools/testing/selftests/net/tcp_ao/lib/sock.c
-+++ b/tools/testing/selftests/net/tcp_ao/lib/sock.c
-@@ -10,7 +10,8 @@
- const unsigned int test_server_port = 7010;
- int __test_listen_socket(int backlog, void *addr, size_t addr_sz)
- {
--	int err, sk = socket(test_family, SOCK_STREAM, IPPROTO_TCP);
-+	int err, sk = socket(((struct sockaddr *)addr)->sa_family,
-+			     SOCK_STREAM, IPPROTO_TCP);
- 	long flags;
- 
- 	if (sk < 0)
-@@ -302,6 +303,8 @@ int test_set_ao_info(int sk, struct tcp_ao_info_opt *in)
- int test_cmp_getsockopt_setsockopt(const struct tcp_ao_add *a,
- 				   const struct tcp_ao_getsockopt *b)
- {
-+	const struct sockaddr_in6 *a6 = (void *)&a->addr;
-+	const struct sockaddr_in *b4 = (void *)&b->addr;
- 	bool is_kdf_aes_128_cmac = false;
- 	bool is_cmac_aes = false;
- 
-@@ -343,7 +346,13 @@ do {									\
- 				b->key, a->key);
- 		return -1;
- 	}
--	if (memcmp(&b->addr, &a->addr, sizeof(b->addr))) {
-+	if (a6->sin6_family == AF_INET6 && IN6_IS_ADDR_V4MAPPED(&a6->sin6_addr)) {
-+		if (b4->sin_family != AF_INET ||
-+		    b4->sin_addr.s_addr != a6->sin6_addr.s6_addr32[3]) {
-+			test_fail("getsockopt(): returned address is different");
-+			return -1;
-+		}
-+	} else if (memcmp(&b->addr, &a->addr, sizeof(b->addr))) {
- 		test_fail("getsockopt(): returned address is different");
- 		return -1;
- 	}
-diff --git a/tools/testing/selftests/net/tcp_ao/rst.c b/tools/testing/selftests/net/tcp_ao/rst.c
-index 883cddf377cf..ce9d24ac6437 100644
---- a/tools/testing/selftests/net/tcp_ao/rst.c
-+++ b/tools/testing/selftests/net/tcp_ao/rst.c
-@@ -170,6 +170,74 @@ static void test_server_passive_rst(unsigned int port)
- 	synchronize_threads(); /* 6: server exits */
- }
- 
-+#ifndef IPV6_TEST
-+static int test_listen_socket_v4mapped(unsigned int port)
-+{
-+	struct sockaddr_in6 addr = {
-+		.sin6_family	= AF_INET6,
-+		.sin6_port	= htons(port),
-+	};
-+	struct tcp_ao_add ao;
-+	int sk;
-+
-+	sk = __test_listen_socket(1, &addr, sizeof(addr));
-+
-+	addr.sin6_port = 0;
-+	addr.sin6_addr.s6_addr32[2] = htonl(0xffff);
-+	addr.sin6_addr.s6_addr32[3] = this_ip_dest.a4.s_addr;
-+
-+	if (test_prepare_key_sockaddr(&ao, DEFAULT_TEST_ALGO, &addr, sizeof(addr),
-+				      false, false, DEFAULT_TEST_PREFIX, 0, 100, 100,
-+				      0, 0, strlen(DEFAULT_TEST_PASSWORD),
-+				      DEFAULT_TEST_PASSWORD))
-+		test_error("test_prepare_key_sockaddr()");
-+	if (setsockopt(sk, IPPROTO_TCP, TCP_AO_ADD_KEY, &ao, sizeof(ao)))
-+		test_error("setsockopt(TCP_AO_ADD_KEY)");
-+	if (test_verify_socket_key(sk, &ao))
-+		test_error("test_verify_socket_key()");
-+
-+	return sk;
-+}
-+#endif
-+
-+static void test_server_listen_rst(unsigned int port)
-+{
-+	uint64_t before_cnt, after_cnt;
-+	int sk, lsk;
-+
-+#ifdef IPV6_TEST
-+	lsk = test_listen_socket(this_ip_addr, port, 1);
-+	if (test_add_key(lsk, DEFAULT_TEST_PASSWORD, this_ip_dest, -1, 100, 100))
-+		test_error("setsockopt(TCP_AO_ADD_KEY)");
-+#else
-+	lsk = test_listen_socket_v4mapped(port);
-+#endif
-+
-+	synchronize_threads(); /* 1: MKT added => connect() */
-+	if (test_wait_fd(lsk, TEST_TIMEOUT_SEC, 0))
-+		test_error("test_wait_fd()");
-+
-+	sk = accept(lsk, NULL, NULL);
-+	if (sk < 0)
-+		test_error("accept()");
-+
-+	test_kill_sk(sk);
-+	before_cnt = netstat_get_one("OutRsts", NULL);
-+
-+	synchronize_threads(); /* 2: accepted socket killed => send data */
-+	synchronize_threads(); /* 3: client counters read => data sent */
-+	synchronize_threads(); /* 4: client waited for the RST */
-+	after_cnt = netstat_get_one("OutRsts", NULL);
-+	if (after_cnt <= before_cnt)
-+		test_fail("listen RST: OutRsts counter did not increase: %" PRIu64 " <= %" PRIu64,
-+			  after_cnt, before_cnt);
-+	else
-+		test_ok("listen RST: counter OutRsts increased %" PRIu64 " => %" PRIu64,
-+			before_cnt, after_cnt);
-+
-+	close(lsk);
-+}
-+
- static void *server_fn(void *arg)
- {
- 	struct netstat *ns_before, *ns_after;
-@@ -184,6 +252,8 @@ static void *server_fn(void *arg)
- 	netstats_check(ns_before, ns_after, "server");
- 	netstat_free(ns_after);
- 	netstat_free(ns_before);
-+
-+	test_server_listen_rst(port++);
- 	synchronize_threads(); /* exit */
- 
- 	synchronize_threads(); /* don't race to exit() - client exits */
-@@ -433,6 +503,32 @@ static void test_client_passive_rst(unsigned int port)
- 	test_assert_counters("client passive RST", &cnt1, &cnt2, TEST_CNT_GOOD);
- }
- 
-+static void test_client_listen_rst(unsigned int port)
-+{
-+	int sk, dummy;
-+
-+	sk = socket(test_family, SOCK_STREAM, IPPROTO_TCP);
-+	if (sk < 0)
-+		test_error("socket()");
-+
-+	if (test_add_key(sk, DEFAULT_TEST_PASSWORD, this_ip_dest, -1, 100, 100))
-+		test_error("setsockopt(TCP_AO_ADD_KEY)");
-+
-+	synchronize_threads(); /* 1: MKT added => connect() */
-+	if (test_connect_socket(sk, this_ip_dest, port) <= 0)
-+		test_error("failed to connect()");
-+
-+	trace_ao_event_expect(TCP_AO_MISMATCH, this_ip_dest, this_ip_addr,
-+			      port, -1, 0, 0, 0, 1, 0, 0, 100, 100, -1);
-+
-+	synchronize_threads(); /* 2: accepted socket killed => send data */
-+	if (!test_skpair_client(sk, packet_sz, 1, TEST_CNT_BAD, &dummy))
-+		test_fail("listen RST: client sock is yet connected");
-+
-+	synchronize_threads(); /* 4: client waited for the RST */
-+	test_kill_sk(sk);
-+}
-+
- static void *client_fn(void *arg)
- {
- 	struct netstat *ns_before, *ns_after;
-@@ -448,12 +544,13 @@ static void *client_fn(void *arg)
- 	netstat_free(ns_after);
- 	netstat_free(ns_before);
- 
-+	test_client_listen_rst(port++);
- 	synchronize_threads(); /* exit */
- 	return NULL;
- }
- 
- int main(int argc, char *argv[])
- {
--	test_init(15, server_fn, client_fn);
-+	test_init(16, server_fn, client_fn);
- 	return 0;
- }
--- 
-2.43.0
+    unpatched (#14):          init=3D1 release=3D1
+    all patches without [2]:  init=3D2 release=3D1
+    all patches with [2]:     init=3D1 release=3D1
 
+Without [2], the child's CA is initialized twice without a release in betwe=
+en.
+
+I can move the reset before the hook instead and drop the backport prereq n=
+ote,
+but I feel like we're making this more complicated than it needs to be.
+
+#ifdef COUNT_BPF
+
+#include <vmlinux.h>
+#include <bpf/bpf_helpers.h>
+#include <bpf/bpf_tracing.h>
+
+#define SOL_TCP=09=096
+#define TCP_CONGESTION=0913
+
+char _license[] SEC("license") =3D "GPL";
+
+struct stats {
+=09__u64 init;
+=09__u64 release;
+};
+
+struct {
+=09__uint(type, BPF_MAP_TYPE_ARRAY);
+=09__uint(max_entries, 1);
+=09__type(key, __u32);
+=09__type(value, struct stats);
+} stats SEC(".maps");
+
+static __always_inline struct stats *get(void)
+{
+=09__u32 z =3D 0;
+
+=09return bpf_map_lookup_elem(&stats, &z);
+}
+
+SEC("struct_ops")
+void BPF_PROG(ca_count_init, struct sock *sk)
+{
+=09struct stats *s =3D get();
+
+=09if (s)
+=09=09s->init++;
+}
+
+SEC("struct_ops")
+void BPF_PROG(ca_count_release, struct sock *sk)
+{
+=09struct stats *s =3D get();
+
+=09if (s)
+=09=09s->release++;
+}
+
+SEC("struct_ops")
+__u32 BPF_PROG(ca_count_ssthresh, struct sock *sk)
+{
+=09return 2;
+}
+
+SEC("struct_ops")
+void BPF_PROG(ca_count_cong_avoid, struct sock *sk,
+=09      __u32 ack, __u32 acked)
+{
+}
+
+SEC("struct_ops")
+__u32 BPF_PROG(ca_count_undo_cwnd, struct sock *sk)
+{
+=09return 2;
+}
+
+SEC(".struct_ops")
+struct tcp_congestion_ops ca_count_ops =3D {
+=09.init=09=09=3D (void *)ca_count_init,
+=09.release=09=3D (void *)ca_count_release,
+=09.ssthresh=09=3D (void *)ca_count_ssthresh,
+=09.cong_avoid=09=3D (void *)ca_count_cong_avoid,
+=09.undo_cwnd=09=3D (void *)ca_count_undo_cwnd,
+=09.name=09=09=3D "ca_count",
+=09.flags=09=09=3D 1,
+};
+
+SEC("lsm_cgroup/inet_csk_clone")
+int BPF_PROG(clone, struct sock *newsk,
+=09     const struct request_sock *req)
+{
+=09char name[] =3D "ca_count";
+
+=09if (newsk)
+=09=09bpf_setsockopt(newsk, SOL_TCP, TCP_CONGESTION,
+=09=09=09       name, sizeof(name));
+
+=09return 1;
+}
+
+#else
+
+#define _GNU_SOURCE
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <netinet/in.h>
+#include <netinet/tcp.h>
+#include <arpa/inet.h>
+#include <bpf/libbpf.h>
+#include <bpf/bpf.h>
+
+struct stats {
+=09unsigned long long init;
+=09unsigned long long release;
+};
+
+static int libbpf_print_fn(enum libbpf_print_level level,
+=09=09=09   const char *format, va_list args)
+{
+=09if (level =3D=3D LIBBPF_DEBUG)
+=09=09return 0;
+
+=09return vfprintf(stderr, format, args);
+}
+
+static int join_cgroup(const char *path)
+{
+=09char b[64];
+=09int fd;
+
+=09snprintf(b, sizeof(b), "%s/cgroup.procs", path);
+
+=09fd =3D open(b, O_WRONLY);
+=09if (fd < 0)
+=09=09return -1;
+
+=09snprintf(b, sizeof(b), "%d\n", getpid());
+
+=09if (write(fd, b, strlen(b)) < 0) {
+=09=09close(fd);
+=09=09return -1;
+=09}
+
+=09close(fd);
+=09return 0;
+}
+
+int main(void)
+{
+=09const char *cgp =3D "/sys/fs/cgroup/count_single";
+=09struct bpf_map *st =3D NULL, *sm =3D NULL, *m;
+=09struct bpf_program *prog;
+=09int lfd, cfd, afd, cg, r;
+=09struct bpf_object *obj;
+=09struct sockaddr_in sa;
+=09struct bpf_link *link;
+=09struct stats v =3D {};
+=09unsigned int k =3D 0;
+
+=09setvbuf(stderr, NULL, _IONBF, 0);
+=09libbpf_set_print(libbpf_print_fn);
+
+=09if (mkdir(cgp, 0755) && errno !=3D EEXIST) {
+=09=09perror("mkdir");
+=09=09return 1;
+=09}
+
+=09if (join_cgroup(cgp)) {
+=09=09perror("join");
+=09=09return 1;
+=09}
+
+=09cg =3D open(cgp, O_RDONLY | O_DIRECTORY);
+=09if (cg < 0) {
+=09=09perror("open cg");
+=09=09return 1;
+=09}
+
+=09obj =3D bpf_object__open_file("/count_single.bpf.o", NULL);
+=09if (!obj || bpf_object__load(obj)) {
+=09=09perror("load bpf");
+=09=09return 1;
+=09}
+
+=09bpf_object__for_each_map(m, obj) {
+=09=09if (bpf_map__type(m) =3D=3D BPF_MAP_TYPE_STRUCT_OPS)
+=09=09=09st =3D m;
+=09=09else if (!strcmp(bpf_map__name(m), "stats"))
+=09=09=09sm =3D m;
+=09}
+
+=09prog =3D bpf_object__find_program_by_name(obj, "clone");
+=09if (!st || !sm || !prog) {
+=09=09fprintf(stderr, "missing objects\n");
+=09=09return 1;
+=09}
+
+=09link =3D bpf_map__attach_struct_ops(st);
+=09if (!link) {
+=09=09perror("attach ca");
+=09=09return 1;
+=09}
+
+=09r =3D bpf_prog_attach(bpf_program__fd(prog), cg,
+=09=09=09    BPF_LSM_CGROUP, 0);
+
+=09fprintf(stderr, "LSM attach=3D%d errno=3D%d\n", r, errno);
+=09if (r)
+=09=09return 1;
+
+=09lfd =3D socket(AF_INET, SOCK_STREAM, 0);
+=09if (lfd < 0) {
+=09=09perror("lsock");
+=09=09return 1;
+=09}
+
+=09setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR,
+=09=09   &(int){1}, sizeof(int));
+
+=09memset(&sa, 0, sizeof(sa));
+=09sa.sin_family =3D AF_INET;
+=09sa.sin_port =3D htons(25033);
+
+=09inet_pton(AF_INET, "127.0.0.1", &sa.sin_addr);
+
+=09if (bind(lfd, (struct sockaddr *)&sa, sizeof(sa))) {
+=09=09perror("bind");
+=09=09return 1;
+=09}
+
+=09if (listen(lfd, 8)) {
+=09=09perror("listen");
+=09=09return 1;
+=09}
+
+=09cfd =3D socket(AF_INET, SOCK_STREAM, 0);
+
+=09r =3D connect(cfd, (struct sockaddr *)&sa, sizeof(sa));
+=09fprintf(stderr, "connect=3D%d errno=3D%d\n", r, errno);
+
+=09afd =3D accept(lfd, NULL, NULL);
+=09fprintf(stderr, "accept=3D%d errno=3D%d\n", afd, errno);
+
+=09if (afd >=3D 0) {
+=09=09char cc[32] =3D {};
+=09=09socklen_t cl =3D sizeof(cc) - 1;
+
+=09=09if (getsockopt(afd, IPPROTO_TCP, TCP_CONGESTION,
+=09=09=09       cc, &cl) =3D=3D 0)
+=09=09=09fprintf(stderr, "CHILD_CC=3D%s\n", cc);
+=09}
+
+=09close(afd);
+=09close(cfd);
+=09close(lfd);
+
+=09usleep(200000);
+
+=09if (bpf_map_lookup_elem(bpf_map__fd(sm), &k, &v) =3D=3D 0)
+=09=09fprintf(stderr, "STATS init=3D%llu release=3D%llu\n",
+=09=09=09v.init, v.release);
+
+=09close(cg);
+
+=09fprintf(stderr, "DONE\n");
+=09sleep(2);
+
+=09return 0;
+}
+
+#endif
