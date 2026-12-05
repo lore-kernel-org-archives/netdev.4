@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.209.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479902;
-	b=yX5r2Z7AcvQTnqWN1koLnZRuv1/6d3gJe35fYFdeTdIG1Bt/3RqZSRN/sgPM6MNml03R
-	 Rza3Co+e6oXjQrwku8+OmE9maK2av7UDa1YwfRFDCcJOowOirmWx6OjHgBLJzk8p1G49Y
-	 XfIALJMtjkDOWb6TYz4jpaWkRi8OH5EoF3y3XEMREoibbhcRJnNxMVFV5UKHOa1cYRW0H
-	 Mep2ZuhZI1uGkEQ5qlol+HGzmYsbgCB5kA92/0qn3Q30fAiaHGAUmEKPPIMGnX6/O6+As
-	 v+Ck5rfy34cK2xO6M5YGPOn45XXVX27W8cIh/jaAzK2FnfulRrYVKJwEJYX7Tm9cLOA==
+	t=1796481201;
+	b=KRZtwge2ix3osnzKfh3FfsTtSiwM9Z9Kf7T9yiYWzUxHdLCcLYfNxCAvCLX43WXUiMFj
+	 OqVsBCbHTy7i9smPZ68hx20xgzb+wTHbmpKehO9huN+KHCr2hy8Y62HNqdoUacxmr0ZMZ
+	 WWV9eTKJVf3HwE3p4AzoO44OHmFhIPeVJYi8jlts5yTc9+d9iESCfaRW72BTGPwUXqsvM
+	 xDhpe4CdHA6J7xWAE9BmbOy2NIhgD2o4pJiGw1D0upjk753KbYouJcIoDShjPVOd3rDuv
+	 TWJHI8YYdwivtsHSxWgsNxnE0vkYR5KeLjZQ0eBSlZpS73cA8nLerlnbj+XLwzT/AFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479902;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Industry-Invention:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
-	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Envelope:X-AuthUser:
-	 X-CM-Analysis:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=mb/Pf/HlZhCbRZIx9SewdSLwTfo27lsp9vNj3ssW3jQ=;
-	b=h3VfWyddxJkcltFwVClEk06+NbG9cfA1bU/yocc/xSGlLUIf6o6jDh0iFT7cioVjc02M
-	 rlKTy/kHrFb1fm+I947Dgv27EuZnSaqo15KmJ0Fe0l4WPxtsqsjIuDtudPHujdBQxQZC3
-	 BYxmK01h72AysoFU8TeAIdCA9lHI57lUxbdAG4dPzosXaRamlsLN997QUwzxf9kqiFIpu
-	 U+mCLBPEmlFmz+WgM+3lS31RORpUn+WqRgu9nR4u2kkCUvg/WvY+cbditZo86JLvvGlmA
-	 3bCja0VdCcTn/53wdZ+xskxSxxsHr4c8vQ4VdVPwLCEUCdWdWzwohUPwLUs2U0tVXVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481201;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=uBRLBrqak/15X/rqO2TSb8WBRO83Vu0HeioDMJq/uLA=;
+	b=HcO9Qej3b6waHjQcr1ytYBPSoQBCxsKM3J/zrpWzrf1XDVNY1D2q7lRv/ppVX686uM8i
+	 4MzkaDRCCPL44ZyVCaIeQ++SIP5DbvXObJkmYL7S2xWjUFf3mHREs0vOHwj2jNUiJyf7m
+	 DdxHMRbrX1EsQ4jBuELQBoXCdCbn947eJuFVVD0vgCEiWqjJinJZOz6Z6IVHI2Hckaipd
+	 aH0iUN03aHgd1K5RkV+G5omtZuv1XlaN8BCWXyES0FAIuu40uNoSLnBMwpBCLH2AWD9OK
+	 uzwa1SEdR/Sp5HIpLivtcqwTWvAGERF/HGXVSkLGYSd5Q8f82Yl8mSa4tMrf+VSFdbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kairaprime.com;
-	spf=pass smtp.mailfrom=kairaprime.com;
-	dkim=pass header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=NGgn27c7;
-	arc=none smtp.remote-ip=23.83.209.24
-Received: from buffalo.birch.relay.mailchannels.net (buffalo.birch.relay.mailchannels.net [23.83.209.24])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHNK3nk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E117F606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 14:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E117F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kairaprime.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kairaprime.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EE2606A332
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 14:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=NGgn27c7
-X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 727FA42700
-	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:11:35 +0000 (UTC)
-Received: from fir8.relay.mail.hostinger.com (100-96-5-150.trex-nlb.outbound.svc.cluster.local [100.96.5.150])
-	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id F02664132E
-	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:11:34 +0000 (UTC)
-X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: hostingeremail|x-authuser|ufuk@kairaprime.com
-X-MailChannels-Auth-Id: hostingeremail
-X-Industry-Invention: 5b8595981b306009_1796479895340_4288900703
-X-MC-Loop-Signature: 1796479895340:3320640856
-X-MC-Ingress-Time: 1796479895340
-Received: from fir8.relay.mail.hostinger.com (fir8.relay.mail.hostinger.com
- [148.222.54.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.5.150 (trex/8.0.2);
-	Sat, 05 Dec 2026 14:11:35 +0000
-X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibmV0ZGV2QHZnZXIua2VybmVsLm9yZyIsInRlbmF
-	udCI6InVmdWs9a2FpcmFwcmltZS5jb20iLCJ4X2N1c3RvbWVyIjoidWZ1a0BrYWlyYXByaW1lLm
-	NvbSJ9
-X-Hostinger-Mail-Id: c65efcd3f0b511f1bc77bc241188ec74
-Received: from smtp.hostinger.com (94.110.69.244)
-  by smtp.hostinger.com (KumoMTA ::ffff:127.0.0.1) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id c65efcd3f0b511f1bc77bc241188ec74 for <netdev@vger.kernel.org>;
-  Sat, 5 Dec 2026 14:11:33 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kairaprime.com;
-	s=hostingermail-a; t=1796479893;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mb/Pf/HlZhCbRZIx9SewdSLwTfo27lsp9vNj3ssW3jQ=;
-	b=NGgn27c79RtipaYTsV/8JWTuBpkeZdaX1nPKtJGPu1UKyAJwNxgExhFpd166h9p2h5XhYl
-	lA8ziG8LgokR3sTIT+lfFoKnAwl1e4taskKUNdiikc0uhZ/H4YWN+PKkd5OVyozpZyCRis
-	mN+oXcXg0a/cAMZKYS1VATBqGGpBneTNmqeaXoE0FBXvB/NMhOvX4GkSyBykxAbu4rP0io
-	gRaFsfJm6skjMM3qBQlxL3jxLOHAC5pGYRq5RKL77UhTr5yijLlbCe7siz+NoolTWo+l8n
-	Xvdt2doPpL7nW4uBjJoKMbBT6FPq0BJAROZc1RwBxnr9qetscYlhlWzTSRb4+A==
-X-CM-Envelope: MS4xfIVur16yZq5EV/+r8VZkRuKhcPksYYl9a9htRp2zqpr0R/c8D24QH6QD0ltLD1s35E1svwfGnJAxaqBqyby08KKN8trjWcJarUW3m/vjhmynh8s5uIoo FO04XZEhF88deSjWX8jcCshxfOwSkFdSa4ka6zrRtAFYPc6y6nKkuvAF42HKzjgyjcOtnMfuhYSXsd++VSmT4p112iZTOFhEV01M21/3CKjMuBFZXbV6uWPY /7FcJztfaPsYYPEF4hlhiFnBdgbQfpLr/NJUonlLAdh30JQoXNMAYwLNp8DspzCSUPwIw1RGYF9RqvlfrVzTzHfhgE48XaL080GMtCawA9O0ZUWT5lgU7h72 kluQzvynFLuw9NcQHuyMcs6mG4QVoDOOt6p+c2XO1qcrU+gI3aM=
-X-AuthUser: ufuk@kairaprime.com
-X-CM-Analysis: v=2.4 cv=CoDtcW4D c=1 sm=1 tr=0 ts=6b141b95 a=j1xvbcE0a2Xj2/IcAejDdQ==:117 a=j1xvbcE0a2Xj2/IcAejDdQ==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=SbHULL-TUm-zD8PSbaMA:9 a=QEXdDO2ut3YA:10
-Received: from [127.0.1.1] ([94.110.69.244])
-	by smtp.hostinger.com with ESMTPSA
-	id GC4tBZQbFGsbZDYAms3YdA
-	(envelope-from <ufuk@kairaprime.com>); Sat, 05 Dec 2026 14:11:32 +0000
-From: Ufuk Kazan <ufuk@kairaprime.com>
-To: Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
- Yehezkel Bernat <YehezkelShB@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
- linux-usb@vger.kernel.org, linux-pci@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [BUG] thunderbolt: Titan Ridge (8086:15ea) hard platform hang
- under thunderbolt_net RX load; BIOS-enabled ASPM L1 + LTR survive
- pcie_aspm=off
-In-Reply-To: <179646396933.3956466.15961095004833114090@kairaprime.com>
-References: <179646396933.3956466.15961095004833114090@kairaprime.com>
-Date: Sat, 05 Dec 2026 15:11:31 +0100
-Message-ID: <179647989176.872911.14603165681111567690@kairaprime.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHNK3nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057461F00A07;
+	Sat,  5 Dec 2026 14:33:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796481201;
+	bh=uBRLBrqak/15X/rqO2TSb8WBRO83Vu0HeioDMJq/uLA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=TsHNK3nk2fIrDJFAhnnRv0OZoi5iNSOL89LvRUHYVeLq6xvTsGqvQ3PQm0kcRTpJP
+	 aRu0MuUq8l5z5R4fX6iA0bq5ZIYt4C4b4qA1qG1QUy0IniUgI2wHbOa4mQcSQ+1GcM
+	 67kgpMDpFE2IsO1XafGaiHrGrd5VCXtlF3uQsbaeoOgK+P2bSBciNT+xyEO1iwVVS1
+	 8xOzV51IiV9rZkqeH/pLgVWVXrQSXACsqmY5WzqOAOFaLDyhSq5lVy4y/B0ZbuaBkd
+	 7KyxNZEKY24Q3l7x7FrgMEc0GNL2JBUZaJpLmMQSRYHBall1K9FnHA7r6dzw3NGmpM
+	 kvT2YWySTmFzw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 5F6F0780043;
+	Sat,  5 Dec 2026 09:33:20 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 09:33:20 -0500
+X-ME-Sender: <xms:sCAUa7knI5L7YRXctCL8wMxPm_ZjivLUUUQVrh-oNFAXj9fJ5dQIig>
+    <xme:sCAUa5rzwraucwaBiAWxGIRlgIDzwGe0aKrvJM3k3W2NFh5DF2mTjr7pnOA9p0tGE
+    Yj2KIMjIONNeoy856QHkM7FEaatXxSAYLyqlYWvnx7Dcq3cqUEubnms_g>
+X-ME-Proxy-Cause: dmFkZTF+D/cpG4MonUS0a7ulAR6coQykss34LP9YmImFDiQgoFrAM59Enpxk6wxRbJPp8q
+    bS0erj0HbpeQ/B1tMmgG3GZkEdnZW2ZoM31N+2QgxoDmsqriTlGJrcFk3aCg1D033nLcyE
+    /HRNV5H3x6FwLg1XQve33TdlGQfGK2yPFcb5WWKCNVpbEeoDFTpJT67J4U1CTdHor7KNI1
+    NSfQRhCzU6oDTQEqP9zq0ZWB/xfZU81MIHPXbJmH7DlnWAeaqgZhpo01oXYr61mfpDIE7j
+    ULCWAfMhxA07rTJzdi1QzCJFwhJv7/ReawKUyJQiIDUQkU3yzR6sL4PVa3c83e3aRjAURn
+    cR5+CmZE+zL03e7EbuWn0qNMQfaePTRpbDC4BKH1iTyHovJYgPMoV7LhX7z1IeuZWv26Br
+    kTxYDhVXC+NjFtRDo/WW00fmULsoNAElymlRdZAHoIu/cEdTUqvRGFeTV7KZaMitDKqXCn
+    tXKjthOo1jYfGi8+d4BC4avXMHX/qJJbtCOQieP/RWed5H5/QOu6OV1g7Pt0tz0LNuDgRf
+    3K03wSh89UL8rGnTT+oJLnq7FW0XZlETY6UWYY3t/QVGVOU5BfwFFWirrzCJT7tqYENxfv
+    Y+G5eZBGGc6v5Urf76VoFvtxaiNuab7VUPmbqyo6i9z3ucJ4sos4CYQhCDCA
+X-ME-Proxy: <xmx:sCAUa3IjtkrSLpS6FfRpybVNP7iLrmMSbjzwK-sCCy6sVgvQFz4QgA>
+    <xmx:sCAUa9aHS_u2Q8neY-hThd8OiedylobGugb3BLfQZ2A6jRIF7BnoEw>
+    <xmx:sCAUax_2vpO0y6LRlCEYhWFQXiLMiFQ9WjeMUVKNEGcAunuona8BNQ>
+    <xmx:sCAUa2YTss6a5rBGiRUI4pwkHr38_qr1ccGVrkcI6pkBRumOolo6Rw>
+    <xmx:sCAUa9O6_Jw1LXckcHhQF0bkA4EOrst1EYqDiK4e0x_J0UCn0pnIjBpF>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 05772F60088; Sat,  5 Dec 2026 09:33:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,20 +77,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sat, 05 Dec 2026 09:32:58 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+Message-Id: <1796479968.1.15379.0@kernel.org>
+In-Reply-To: <sashiko-outbox-251568@kernel.org>
+References: <20261205012513.15379-1-mason@kernel.org>
+ <20261205012513.15379-2-mason@kernel.org> <sashiko-outbox-251568@kernel.org>
+Subject: Re: [PATCH bpf 1/2] bpf: Don't use an unset inner transport header
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Correction to my report below: the XPS rows for ring 2048 and 4096
-were not valid. A leftover modprobe.d file kept the module at
-ring_size=1024 during those runs. I re-ran them with the ring size
-verified after each reboot (20 s, 2 streams per direction, uncapped):
+On Sat, Dec 5, 2026, at 8:30 AM, sashiko-bot@kernel.org wrote:
+> Can casting skb_inner_transport_offset(skb) to s16 clobber valid offsets
+> >= 32768 and fail to reset offsets < -32768?
+>
+> virtio_net_hdr_tnl_to_skb() can set inner_transport_header from csum_start
+> up to U16_MAX - 1 via skb_partial_csum_set().  Under the s16 cast, offsets
+> >= 32768 sign-extend negative and are overwritten with off.
 
-  XPS RX at ring 1024 / 2048 / 4096:
-    from ZBook-A, one link:      66 /   0 /   0 errors/GB  (~1.7 GB/s)
-    from ZBook-B, one link:      17 /   0 /   0 errors/GB  (~1.7 GB/s)
-    both links at once, link A: 475 /   0 /   0 err/GB (1.09/1.38/1.38 GB/s)
-    both links at once, link B: 331 /   0 /   0 errors/GB  (~1.4 GB/s)
+That takes a made-up virtio header.  Every segment repeats all of the headers,
+so with 32 KiB of them, none would fit an Ethernet MTU.
 
-So on the TB4 side a 2048-entry ring removes the receive errors
-completely, also with both links loaded; 4096 adds nothing. The ZBook
-numbers (ring 256 vs 1024) and the rest of the report stand.
+> An unset inner_transport_header at 0 then has an offset below
+> -32768, which wraps positive under s16 and skips the reset.
 
-Ufuk Kazan
+The decap still gets this one right.  bpf_skb_clear_encap() takes the larger
+of the two headers, and that's the outer one then.
+
+> Does resetting a wrapped inner_transport_header to off misplace it when
+> skb->encapsulation stays set, while leaving the GRO bug unfixed?
+
+It looks like this doesn't make anything worse.  A wrapped offset is about
+65,000 bytes into the packet, so qdisc_pkt_len_segs_init() already drops it
+without the patch.
+
+The GRO bug is real, and Julius Bairaktaris has posted a fix for it:
+
+https://lore.kernel.org/all/bf33ad6cb30391be0c7f80b4714fd96e9874ebd3.1795884313.git.julius@bairaktaris.de/
+
+-chris
