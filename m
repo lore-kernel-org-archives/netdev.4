@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466338;
-	b=xCBJpVcDYeMNcE4Lcs83k9YJSybJeobtutzQ4V2TH3TN/iWe3J8jP6LmRk02C56zYeQq
-	 Nm1w8ML4sG7DU7yk4SLOg8AfXnW7dI1WePE64dNsRV7kiaRPWogUwPX39qKM08UwTuRE8
-	 BzfLERbfzx5cxIkn+2eQVPpMrDz1O4wbk7qyN6Ry8CuWegARWyYzyVWvUzwBQ5R3ah1Ye
-	 Drz/6ocGsm2PwEFz+M2SzDuok4sbCM0UKHDyC1NQxPs3BQpiddncSil3rZEjoecqYw2VW
-	 Z37BsAPU6s5zVvG/WDW+iCh6fA970s+yJJJZTWyb0tMv/0ZUua2Vk+4sWRsOE0tEOSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466338;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
-	b=ofRCxI0q+gR73yqRWrHMhtRXx/WG5YsIhxyC8/xzt1lnOr7fvLmWY5Dyt8Qtbi4+0yFo
-	 Lkzt0cWp6CXAXm9LMyovpC+b9zYLMY/yjJdVZ2lDDxwKrdfnhKTib7Xdou+ar6rW0nk3x
-	 3X13mYYB0uBq7EwA2mGk0Hh+8BpT/+eok9sgJWIvopxAh2adHgtgiNrOCT0DEJeHlMEcW
-	 73bQKrSxW+H0ZcLIB8CcYiEstcKGd9cZVdKaJKephVhF/duyQb1xdcsNfQ9jiNUygDVJJ
-	 uWlTjTTEdquwhU4eLPQhAfzPjzDrkNfpNJhc7eUZb8uUvcfJvEhEpjc4llzxUa0W34g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYE4ECpE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796466758;
+	b=elRSkyLXyFsql1iT40LM0Hc6gGoAH2acbwqkXXM5kOmNcfflIK2elvtL9JApqB9OsL3f
+	 jI6dj+Y083QfM+1/eGknuusUpwQmDCMLFfW4x00BVRI3LQMWTi6+iqvwwi1JaHcF7SxEL
+	 K3Q2XCyzZ9CRbYZZ7OV2qtuX5oZtiVYHwB/V/zqudT7WpPatBEJGjItUBstgT6uA9NfYd
+	 Vws1FOlSPk1ZPlWpZh8ZY6o1fDnBUYaCW8MKjB3/Z05ArGn8jTJuxXRafAX2PovivNw3R
+	 3imKkypRQ711yeSOJpHlqF6FTecyfllYWh6Ymz+78KQ6BctzBZ6EyzfXz0tAsqmAq0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796466758;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oUvvCEGezvZvfjy/EaODrWPCB4Hnd3ZkEVs/jnEX11I=;
+	b=aML7p6lR5ZT9zndDwI9o1WTlEoD/zN5iuHIjoeq19e7a6IvWP1TpGyFxzhDKZ8WSYTG4
+	 sSuI1OhQ8eppOU7AhMyw9aYPDYc8nnwasqTDtBt5z16Z55rL7VrWd2m6UMcRhbdtkVa1F
+	 bVjuNswIqpLES2Rdao17inc1t96KC1fx94Y2SL4aTYawwvECTt82hGNd+WO42G4AZf9kg
+	 z0Q/8ezbMsKyX9AsrylVChXb0D87W8zyQNFgqjez4sCuYZpR7+jY+h9w81g1aMA7oG7UG
+	 U8wKuZc/0wGVgcaoSo+1NasqMM5590h/FBDJ2VUDG9Ig/k3l8gwJ3whNeNtZWjXG8jA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boavzawj;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C652606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 10:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073F9606A322;
+	Sat,  5 Dec 2026 10:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYE4ECpE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796466337;
-	b=vH8wubzFpkt85GCZQ2lrbuc4IyFkOKLkWGImZ7yNu4IlVA8VbofsaF2UkQ4LgWKX/6+b
-	 T/ditH7PoQMGvbdEcXtlsKYyaEA3ygtSh6LNPhU2tzbCtilrBBVZuDtFG/UbOSXzVS36w
-	 RrL946HRzK557oeAAnhjc59Xy1S8Q62RJ1zlRmmyy6VRIEykLyWfCeV7n1A9xZjG7NxQH
-	 aKYfca4q89aLslUj2MCnWSxy7HRgPeMoWTfPJS7xiEdPdtlfwh5TugGNhVw+jNa4vn0mv
-	 fyXQWABwbsytJbJhVRt1Lx0Gs5i9ojpNYcbDtZpjFaex64iQp5R6hAbEBAv4nsAhFfg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796466337;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
-	b=wY3REi33knLsSKkKc3OlQ0SoNJ/lw1K8VzZX5x5HjmpwVGeNi6jXC+9vy/+QWZOVFpmA
-	 inw/DyE3xYcYCHvo84+HGmBqghoPNJuh9aV2bCRbnNNEcnCmcMwcFjYMi3qn/d9jrU/ja
-	 BADo8tAud2y1UO39RscztudzCYeLUMSCtSoMtDKoCgTwcWMtu6lEF+EL3SYa0D41Uspco
-	 gBUJm/g9ekQM8rXuGKd10bpHNiJYmPYyhbjdyHZGP/IPgvivSryZkvi8YrdnSdTpP0Kby
-	 rYMu35gBjc3BFtuIEcp7jDgM04pSUsM5qAbvdJk8EF4ubhk3aAdvYGFVK/mJIZQyu6Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4612F1F00A07;
-	Sat,  5 Dec 2026 10:25:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boavzawj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E392A1F00936;
+	Sat,  5 Dec 2026 10:32:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796466337;
-	bh=nSWv7A/YoN9w2C7y3vT4cfRfG4LgjCZbGxgwogtMup4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EYE4ECpE2HrogdiIM7mG4KOfIiKwTACZS2crIrK8hWO8phqHbnleQ1iJn+q8pWXTf
-	 0CBK2GLg2eoGrPKJDrvxoHygW00i1NNwjBThHrsBeni7tXSLtLwvjdZKhxDZ2As/VC
-	 tDbZFl2mT1DUZHeKT6Ue73M/oRIDGwz++MHHcpe39U6+GG0CkJYGHHcLK5U1XRiA7z
-	 aZy9FAk0c5LhOcIi2l+2GAyNgRQ/E8gqZHlMLS+wLxvPFQ/yfuRFGwznDoWJZ0ONFb
-	 RUTxDmHEu+VXMuwJR5HoMwAxwI7LYCYxs3FRZGu5Z2qyCYiU5no4RheWW6lca3gvly
-	 gLYOue2bdibAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE98A5026D;
-	Sat,  5 Dec 2026 10:25:36 +0000 (UTC)
+	s=k20260515; t=1796466757;
+	bh=oUvvCEGezvZvfjy/EaODrWPCB4Hnd3ZkEVs/jnEX11I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BoavzawjZvE3tAdzNNjn/ch35isELMPet1QhDNIQWNCOwBhSa5zFsVaKAfv9clw4Q
+	 EhHBz8D/m+xPFy4eWIPTWf7bILDHaEZjzdIFpveq+Y2GUgbZIxLDXMbNUNXa+7Qo+7
+	 anxGjp4zE7ntfSY4Q0l6FoYYxdwIb9QFF04fcYtOsUAoSY1iJAqH0d2bxXC1hNzAmE
+	 TL8GH4UH1SwROA7PqjJ56N9qtBZJ5/0SnbFdDvzTzNVARytDEzr5tkAAHU9c3c8QyM
+	 fDshV2vZvFTIBnWfvgXRUoXyvteNIHatY2vmYT2HpHgAriDTufjp5eL8tkspc12YQ7
+	 ki8rHMgAk/bLQ==
+Subject: Re: [PATCH net-next v5 1/4] net: ethtool: tsconfig: allow selecting a
+ provider
+From: netdev-bot+sashiko@kernel.org
+To: javen_xu@realsil.com.cn
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
+Date: Sat, 05 Dec 2026 10:32:36 +0000
+Message-ID: <179646675646.3146.9173679701484398773@kernel.org>
+In-Reply-To: <20261201094454.1150-2-javen_xu@realsil.com.cn>
+References: <20261201094454.1150-2-javen_xu@realsil.com.cn>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,100 +64,181 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-sched-taprio2-v1-1-09c11317bcad@certik.com>
-X-B4-Tracking: v=1; b=H4sIAMjlE2sC/yWM0QrCMBAEf6Xcs4EmVkF/RXy4JKs9kaTkogil/
- 26ijzPszkqKIlA6DysVvEUlpwZ2N1CYOd1hJDYmN7qjdePBaJgRTeWlSHaGLU4+Wt5PmKh9loK
- bfH69CyVUuv6lvvwDofZSn3lWGF84hbkrRYo156fpnrbtCxWzRueWAAAA
-X-Change-ID: 20261205-sched-taprio2-a1e9bd1a34e4
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 05 Dec 2026 02:18:00 +0000
-Subject: [PATCH net] net/sched: taprio: check the usable txtime window
-To: netdev@vger.kernel.org
-Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, jiri@resnulli.us, 
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
- vedang.patel@intel.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796466120; l=2882;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=h0bki+YXa1Zf/sebrIZBidEvykQn62wscKICGl2rAPk=;
- b=7hJieCNjv6Utq0Ro1TGqWrEPWzityC7Tjl59kT2b5ACAW58wS4C6aiNYsqnoif2pDjVQEQWxF
- jNr/wH9W8KCBAEmjUb8xjxZSs+xtTdBzwQQ1YUvXb/SH1WFDIr4oVsx
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
 
-From: Dickson Wu <dickson.wu@certik.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-In txtime-assist mode, find_entry_to_transmit() compares a packet's
-transmission time with the configured entry interval. A cycle can end
-an entry earlier, leaving a window shorter than the packet. The
-function still selects that entry, and get_packet_txtime() retries
-one cycle at a time while holding the qdisc lock. It never finds a
-window that fits.
+Low priority / nit picks for your consideration:
 
-The search also considers an entry starting exactly at the cycle end,
-even though the schedule restarts at its first entry there. Stop the
-search at the cycle boundary and compare against the usable window.
-A packet that fits no active entry then takes the existing drop path.
+- [Low] The commit message for "net: ethtool: tsconfig: allow selecting a
+  provider" is inaccurate and leaves out user-visible effects.
 
-An unprivileged user can trigger the lockup in a user and network
-namespace with one packet. A peer can trigger it by eliciting a large
-reply when the host has such a schedule configured.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but this patch
+  makes it reachable on more devices: dev->hwprov->phydev can be left…
 
-A reproducer is available on request.
+--
 
-Fixes: 4cfd5779bd6e ("taprio: Add support for txtime-assist mode")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Tested on net e9d78fc6741a in KVM (x86_64), as an unprivileged user in
-a user namespace:
-- one taprio entry cut short by the cycle time, txtime-assist mode, one
-  1400-byte send: base stalls in find_entry_to_transmit() with an RCU
-  stall report; patched drops the packet and the guest stays responsive.
-- two-entry schedule, large ping from a peer: base stalls; patched
-  answers a small ping and drops the large reply.
-- equal-cycle controls transmit normally on both kernels.
-- tdc taprio tests: same results on both kernels (10 pass, 2 fail
-  because CBS is unavailable in the guest, 2 skip).
-- W=1 build of sch_taprio.o, no warnings.
+net: ethtool: tsconfig: allow selecting a provider
 
-A dropped GSO segment is still counted twice in the qdisc drop stats:
-taprio_enqueue_segmented() adds a drop after qdisc_drop() already
-counted it. That predates this patch (it happens for segments over
-max_sdu or longer than every entry) and is left for a separate fix.
+This patch relaxes the early check in ethnl_set_tsconfig(). A request that
+carries ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER is now accepted even when the
+device has no ndo_hwtstamp_set(), no default PHY time stamper and no
+previously selected dev->hwprov. In that case the call that disables the
+current time stamping config is skipped before the new provider is
+installed.
 
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis and the patch
-before signing off.
+> A hwtstamp provider can obly ne selected with ETHTOOL_MSG_TSCONFIG_SET
+> when the device already has an active time stamping source: a MAC
+> implementing ndo_hwtstamp_set(), a PHY flagged as default_timestamp, or
+> a previously selected dev->hwprov.
+>
+> This patch makes it possible to select a PHY time stamper on a MAC
+> without time stamping support. New phy drivers are expected to reply on
+> dev->hwprov rather than default_timestamp.
 
- net/sched/sch_taprio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[ ... ]
 
-diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-index 4f69ef3d847a..ee8a8a7022f8 100644
---- a/net/sched/sch_taprio.c
-+++ b/net/sched/sch_taprio.c
-@@ -364,11 +364,11 @@ static struct sched_entry *find_entry_to_transmit(struct sk_buff *skb,
- 		curr_intv_end = get_interval_end_time(sched, admin, entry,
- 						      curr_intv_start);
- 
--		if (ktime_after(curr_intv_start, cycle_end))
-+		if (!ktime_before(curr_intv_start, cycle_end))
- 			break;
- 
- 		if (!(entry->gate_mask & BIT(tc)) ||
--		    packet_transmit_time > entry->interval)
-+		    packet_transmit_time > ktime_sub(curr_intv_end, curr_intv_start))
- 			continue;
- 
- 		txtime = entry->next_txtime;
+> Changes in v5:
+>  - new file.
+
+[Severity: Low]
+This isn't a bug, but there are some typos and inaccuracies here:
+
+  "obly ne selected" should be "only be selected".
+  "expected to reply on" should be "expected to rely on".
+  "new file" is wrong, since the patch doesn't add a file.
+
+The subject "allow selecting a provider" sounds as if provider selection
+wasn't possible before. What is actually new is that a provider can be
+selected on a device with no hw timestamping source at all. Could the
+subject say that?
+
+The message sets a policy that PHY drivers should rely on dev->hwprov
+rather than default_timestamp. Should it also say what this means for the
+legacy interfaces?
+
+Take a MAC without ndo_hwtstamp_set, such as r8169, with no hwprov selected
+and default_timestamp false. In that case dev_set_hwtstamp_phylib() ends up
+with phy_ts == false:
+
+net/core/dev_ioctl.c:dev_set_hwtstamp_phylib() {
+    ...
+	if (!phy_ts || dev->see_all_hwtstamp_requests) {
+		if (!ops->ndo_hwtstamp_set)
+			return -EOPNOTSUPP;
+    ...
+}
+
+On the same device:
+
+  dev_get_hwtstamp_phylib() also returns -EOPNOTSUPP.
+  __ethtool_get_ts_info() reports only the MAC's get_ts_info.
+
+So users of SIOCSHWTSTAMP, SIOCGHWTSTAMP and ETHTOOL_GET_TS_INFO, such as
+ptp4l, can't find or use the PHY time stamper until something selects it
+with ETHTOOL_MSG_TSCONFIG_SET. The RTL8127a PHY driver later in the series
+doesn't set default_timestamp, so it is affected. The kernel-doc of
+phy_is_default_hwtstamp() may also be a good place to document this
+policy.
+
+The errno that userspace sees also changes. Before this patch, a
+TSCONFIG_SET with a provider on a device without hw timestamping failed
+right away with -EOPNOTSUPP. It now goes through
+tsconfig_set_hwprov_from_desc():
+
+net/ethtool/tsconfig.c:tsconfig_set_hwprov_from_desc() {
+    ...
+	ret = ethtool_net_get_ts_info_by_phc(dev, &ts_info, hwprov_desc);
+	if (!ret && dev->netdev_ops->ndo_hwtstamp_set) {
+		/* Found */
+		source = HWTSTAMP_SOURCE_NETDEV;
+	} else {
+		phy = ethtool_phy_get_ts_info_by_phc(dev, &ts_info, hwprov_desc);
+		if (IS_ERR(phy)) {
+			if (PTR_ERR(phy) == -ENODEV)
+				NL_SET_ERR_MSG_ATTR(info->extack,
+						    tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER],
+						    "phc not in this net device topology");
+    ...
+}
+
+This path can return -ENODEV with "phc not in this net device topology" in
+three cases:
+
+  The PHC is not a topology PHY.
+  The qualifier is not PRECISE.
+  The PHC is the MAC's own, as reported by get_ts_info, but the MAC lacks
+  ndo_hwtstamp_set.
+
+In the last case the message is misleading. Should the commit message
+mention the errno change? Is this extack text right for the MAC PHC case?
+
+> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
+> index 2db0e7ba8b9f5..9c983666a1b02 100644
+> --- a/net/ethtool/tsconfig.c
+> +++ b/net/ethtool/tsconfig.c
+> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *req_base,
+
+[ ... ]
+
+> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
+> -	    !phy_is_default_hwtstamp(dev->phydev) &&
+> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
+> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
+> +		   phy_is_default_hwtstamp(dev->phydev) ||
+> +		   netdev_ops_lock_dereference(dev->hwprov, dev);
+> +	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
+>  		return -EOPNOTSUPP;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the patch makes it reachable
+on more devices. PHY-only provider selection now works on MACs without hw
+timestamping. Can dev->hwprov->phydev then be left pointing at a freed SFP
+module PHY on those devices too?
+
+tsconfig_set_hwprov_from_desc() stores the phy_device pointer without
+taking a reference:
+
+	hwprov->phydev = phy;
+
+That phy comes from ethtool_phy_get_ts_info_by_phc(). It walks every PHY in
+dev->link_topo, including a module PHY behind a PHY-driven SFP cage.
+
+The only teardown code that clears a PHY-backed dev->hwprov is in
+phy_detach():
+
+drivers/net/phy/phy_device.c:phy_detach() {
+    ...
+		if (hwprov && hwprov->phydev == phydev) {
+			rcu_assign_pointer(dev->hwprov, NULL);
+			kfree_rcu(hwprov, rcu_head);
+		}
+    ...
+}
+
+A module PHY behind a PHY-driven cage is never attached with
+phy_attach_direct(). When the module is removed, this is the path:
+
+sfp_sm_phy_detach()
+  sfp_remove_phy()
+    phy_sfp_disconnect_phy()
+      phy_link_topo_del_phy(dev, phy);
+  phy_device_remove(sfp->mod_phy);
+  phy_device_free(sfp->mod_phy);
+
+Nothing on that path checks or clears dev->hwprov. Afterwards,
+skb_clone_tx_timestamp() and skb_defer_rx_timestamp() would load
+hwprov->phydev, read phydev->mii_ts, and call mii_ts->txtstamp() or
+mii_ts->rxtstamp() through freed memory. dev_set_hwtstamp_phylib() and
+dev_get_hwtstamp_phylib() dereference the same stale pointer.
+
+Before this patch, selecting such a PHY needed a MAC with ndo_hwtstamp_set
+or another hw timestamping source. Does anything clear dev->hwprov when the
+SFP module PHY is removed from the link topology?
+
+[ ... ]
+
 -- 
-2.43.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201094454.1150-1-javen_xu%40realsil.com.cn
