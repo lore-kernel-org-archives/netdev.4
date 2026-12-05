@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451587;
-	b=lkP0AndWW4lK4stW6xRukqJ9TvfoudoaQNzj52+tlMpi7pyxYdRRhF+FT4qTxuF03tJa
-	 OuCWh+0G9da3ofiTO6JqUZ8WuDhLQ0AZMfWqGlr+g7L/wstuqTMNNhtjoKPySYVeGrFv7
-	 AA5flVvuY4NCMMB1n2ZhhcKl9NGONVNRFwBWvsyu9U4jK6fjn6zz0/dqWBLl9bdyciZIX
-	 hPqJyQqECEL2eUQNXlk12cy8uWbKukmKLD1zKWSCAp3IMSybC4TdzR3LHBJMk0Y7wWwSL
-	 fYc8DQeKLSo+FN/D85HuofYgW7zwa6hKZO0wS58KXkoudidr2viVT/YHzyejooqWm1A==
+	t=1796451775;
+	b=v3t0usGiHz2SG03cW901FTXtAZZw3VgSgt6Wgqe+R088e95rxgr4YsvvJxIc7LTP1dPK
+	 DHU93Ovn2CIG8utdOWLsGtp9HHFVyw3bv1/6s60XW4uzE4y3QYBwMq7tqytL7U22rkGtw
+	 8boEmsDoZZpnhXwiv9upCAAam+X1QjcrBE8BlrNxBr2h5/ArGjaMoW4snl8Ii7auWHaHP
+	 vkzkum0Im6H6q48RLp8q3OyFfVcv5KsQUAenWaHbdMiUD2Izub05En/whPzpND0mE62oX
+	 vxT/kDMi9GLCEnUMpSmdpNNIiMySSlQjX9W2qR/2E4nrdJNRHFgqZXb6BAJyemXrLYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451775;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=47qtHBiJu6C1VX0F2Z8YuNDtzM264+QQSxtTmRI/4M0=;
-	b=ZyXz1mys0X4Rqsz4NE8kUPQjK5ANB5CV0P0DMS4eTjVUFg8D1eq7jlw8BaxPdigWkXsR
-	 L/w738QlWVu3K21yE7V1ihqaj5r/qUPwmv2y0/NiA5KecBvYi0fXERPz74wuYkNJH8a12
-	 nKnd1OeWmg+DyQ5AFY7wVD0zyf5mYUDeTRzy+zsOQQ/eoVRLjUz5UL51s3uozWDyJY8Pg
-	 GZ5UVjpvjgidh4kRN+dRYeoJu5sA41m2BrTdvx2OmHS2LbWUQhYDKbT21Ia7kv37NJCWU
-	 fgqJ6JShl9yopspVJ4TEUzhxTsbys6+Gw9nLapMze3yhRityf46LNFJgfcrwmapkP6w==
+	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
+	b=F3Xb0btUVOEZXJOCnSH5dtHrdhejyNIlHAlGIyCLeRCSCfcvx1Lc4NZjV3+fYLCs1/ZU
+	 xm2QH+CzkV5cnlb6nMym1Kmi6pNxnjhbBFF4NY+0lfv/WFXi7SbyWIJ80oaDuvtI21ux0
+	 QVE+GaameWfb2Tp/EhPJ8YkOHO77bHniMf3enR232bixEkkp4DVHxdwcj0ch3fl0GU5TX
+	 8ZlLe4JPViC3UyGQfSNvkJIqpWdKW3TA88sy0NTaxgn2peHEWPxiPHc5hTxWJjKcyPlC0
+	 xLDO09t+14GEq6z7zD0ouvWBCLhhIz4ChhlyxyUIbf3utAxGMKHabis8PnyOoLNwk4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiw7mtBM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5AB606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 06:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21734606A322;
+	Sat,  5 Dec 2026 06:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiw7mtBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A9F1F00936;
-	Sat,  5 Dec 2026 06:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73FC1F00936;
+	Sat,  5 Dec 2026 06:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796451586;
-	bh=47qtHBiJu6C1VX0F2Z8YuNDtzM264+QQSxtTmRI/4M0=;
+	s=k20260515; t=1796451774;
+	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fiw7mtBM0/b0oC3URE6zzHX50UOT4b4PeTbH7Sh2RtmC2On0v6RNs0esxor/4l5j2
-	 NgGur6xUcKJBgb4xnqDWj/IxzVj6yXOc2qYlgZbhe17Jg0LdH+muiIytIQDqL8l/MW
-	 HWOMFfw4wuzgqdLrBhgUq/5ay3d2moFZwT6CkCBtPITyg0GPL6acFgqQ1AhCzLd0NA
-	 wrIZMAPuNGX/flSNHtpZ7AtReRrMRUBRQ8ZsB7mG3ZNobElG4GmSDau0nUzJRCJJum
-	 9JzfntxLJHEemDR0bnAwBwvewP0HplnNLB7bjDVoSeYMI96eyqO2TYmoL27uTYCscl
-	 wQppxSe5ae82g==
-Subject:
- Re: [PATCH] net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
+	b=HhFmN7waQzkcYwqBZBDmplF50E7q8ZVd0govqEhQ2FJZDfzxkuj7N2+f65ufdw2o9
+	 mXgOUzbetiIXAmICEh6Idn2KdYmWGAgT73J0e91b68475M9ble2Nw9yVEYWqY60zrJ
+	 XJzfgUcoE4nAfdk6l5iVK0U+B0xcGcQZ2fyjUHHWLmTeYpl6SkfWDOKUX646Qoy31F
+	 txVqdixDWK1pCKerF0qoDY1b/w2dqgRKdtbHm0g1Vb0x4/ttvd0Tw6Y8DBiQTxplCh
+	 Sz1s52YQlmhTvvu8QoiOS4prFocBm4FJRd+FDTpdqMbaxCUgSbmxAhSFsZX25LJ26Y
+	 5u9uPnJm2fcJw==
+Subject: Re: [PATCH net v2] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
 From: netdev-bot+sashiko@kernel.org
-To: mdshahid03@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Sat, 05 Dec 2026 06:19:45 +0000
-Message-ID: <179645158599.3146.11396515266545524981@kernel.org>
-In-Reply-To: <20261204061548.59242-1-mdshahid03@gmail.com>
-References: <20261204061548.59242-1-mdshahid03@gmail.com>
+To: piyus@iiitd.ac.in
+Cc: achender@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ ssantosh@kernel.org, avinash.repaka@oracle.com, linux-kernel@vger.kernel.org,
+ kapil@presceralabs.ai
+Date: Sat, 05 Dec 2026 06:22:53 +0000
+Message-ID: <179645177348.3146.7485409361187588099@kernel.org>
+In-Reply-To: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+References: <20261201120335.3527546-1-piyus@iiitd.ac.in>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1 (1)
+Critical: 0 · High: 2 (1) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,147 +77,282 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete: the same uninitialized-value bug after a
-  failed TPI read of an MI1 register is still present a few lines…
-- [Low] net: cxgb: commit message misspells __t1_tpi_read() as
-  _ti_tpi_read
+- [High] The patch shrinks the use-after-free it carries Fixes:/Cc:
+  stable for, but does not close it.
+- [High] The new guard in rds_ib_post_reg_frmr() treats a non-NULL
+  i_cm_id->qp as a live send queue, but teardown destroys the QP while…
+- [Medium] rds_ib_conn_path_connect() still lets lockless readers see an
+  error pointer in ic->i_cm_id.
+- [Low] The new comments describe the lockless readers inconsistently.
 
 Pre-existing issues:
-- [Low] All six call sites ignore the return value of
-  mi1_wait_until_ready(): mi1_mdio_read (subr.c:299), mi1_mdio_write…
+- [High] This problem wasn't introduced by this patch, but
+  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
 
 --
 
-net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
+net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
 
-This patch checks the return value of __t1_tpi_read() in
-mi1_wait_until_ready(). When the TPI read fails, the function now returns
-1 straight away, so it never tests the busy bit on an uninitialized val.
+This patch changes the shutdown and connect failure paths so that
+ic->i_cm_id is cleared with WRITE_ONCE() before rdma_destroy_id() frees
+it. It switches the FRMR readers to a single READ_ONCE() snapshot. It also
+adds a NULL check in rds_ib_post_reg_frmr() that returns -ENODEV.
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb/subr.c b/drivers/net/ethernet/chelsio/cxgb/subr.c
-> index d4488e400bc6e..bb42155d273a1 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb/subr.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb/subr.c
-> @@ -255,7 +255,9 @@ static int mi1_wait_until_ready(adapter_t *adapter, int mi1_reg)
->  	do {
->  		u32 val;
->  
-> -		__t1_tpi_read(adapter, mi1_reg, &val);
-> +		if (__t1_tpi_read(adapter, mi1_reg, &val))
-> +			return 1;
-> +
+Link: https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/
+
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b974..1de3866b1ab62 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+
+[ ... ]
+
+> @@ -994,7 +995,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+>  				     RDMA_PS_TCP, IB_QPT_RC);
+>  	if (IS_ERR(ic->i_cm_id)) {
+>  		ret = PTR_ERR(ic->i_cm_id);
+> -		ic->i_cm_id = NULL;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+
+[Severity: Medium]
+Can a lockless reader see an error pointer in ic->i_cm_id here? The
+assignment just above this hunk is a plain store of the raw return value
+of rdma_create_id(), made before the IS_ERR() test:
+
+	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
+				     RDMA_PS_TCP, IB_QPT_RC);
+	if (IS_ERR(ic->i_cm_id)) {
+
+Until the WRITE_ONCE(ic->i_cm_id, NULL) runs, the field holds a value such
+as ERR_PTR(-ENOMEM).
+
+Every reader this patch touches tests only for NULL before it
+dereferences ->qp:
+
+rds_ib_get_mr():
+	i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
+	if (!i_cm_id || !i_cm_id->qp) {
+
+rds_ib_post_reg_frmr():
+	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+	if (!i_cm_id || !i_cm_id->qp) {
+
+rds_ib_post_inv():
+	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+
+__rds_rdma_map() passes cp->cp_conn to rds_ib_get_mr() whatever state the
+connection is in. So sendmsg(RDS_CMSG_RDMA_MAP) can run while the connect
+worker is inside rds_ib_conn_path_connect().
+
+Suppose rdma_create_id() fails with -ENOMEM in that window. Would the
+reader pass the NULL test and then load i_cm_id->qp from
+ERR_PTR(-ENOMEM) + 0x10, which is address 0x4?
+
+Could rdma_create_id() be assigned to the local cm_id instead, with
+IS_ERR() checked on the local, so that only a valid pointer is ever
+published with WRITE_ONCE()?
+
+On the passive side, rds_ib_cm_handle_connect() still publishes the field
+with a plain store:
+
+	ic->i_cm_id = cm_id;
+	cm_id->context = conn;
+
+Should that store also be a WRITE_ONCE(), to pair with the new READ_ONCE()
+readers?
+
+[ ... ]
+
+> @@ -1006,8 +1007,12 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+>  	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
+>  	if (ret) {
+>  		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
+> -		rdma_destroy_id(ic->i_cm_id);
+> -		ic->i_cm_id = NULL;
+> +		/* Clear it before the free, as rds_ib_conn_path_shutdown()
+> +		 * does: the readers below take no lock.
+> +		 */
 
 [Severity: Low]
-This is a minor changelog nit. The commit message says:
+This isn't a bug, but which readers does "the readers below" mean? In this
+function only rdma_resolve_addr() and rdsdebug() follow. The lockless
+readers live in ib_rdma.c and ib_frmr.c.
 
-  Check the return value of _ti_tpi_read before using the value
+The comment added in rds_ib_conn_path_shutdown() is also incomplete. It
+names only rds_ib_post_inv() and rds_ib_get_mr() as lockless readers. This
+same patch makes rds_ib_post_reg_frmr() a READ_ONCE() reader, and the new
+comment there says "nothing here excludes it".
 
-The function whose return value this hunk now checks is __t1_tpi_read().
-It has two leading underscores and "t1" with the digit one, not
-"_ti". As written, the changelog names a symbol that does not exist.
-Anyone grepping git log for __t1_tpi_read later will not find this
-commit.
+[ ... ]
 
-There is no runtime impact. Could you spell the function name correctly
-when you respin, preferably as __t1_tpi_read() with the trailing
-parentheses?
+> @@ -1178,7 +1185,14 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+>  
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at, so a
+> +		 * racing reader sees NULL instead of a dangling pointer.
+> +		 * rds_ib_post_inv() and rds_ib_get_mr() read ic->i_cm_id
+> +		 * without holding anything that excludes this teardown.
+> +		 */
+> +		cm_id = ic->i_cm_id;
+> +		WRITE_ONCE(ic->i_cm_id, NULL);
+> +		rdma_destroy_id(cm_id);
 
 [Severity: High]
-Is this fix complete? The same uninitialized read after a failed TPI read
-of an MI1 register is still there a few lines further down the same MDIO
-path.
+Does this close the use-after-free in the KASAN report, or does it only
+narrow the window? Nothing here waits for a reader that took its snapshot
+of ic->i_cm_id before the WRITE_ONCE().
 
-__t1_tpi_read() only writes *valp when t1_wait_op_done() succeeds:
+In rds_ib_post_inv(), the snapshot is followed directly by the ->qp load
+that KASAN flagged:
 
-drivers/net/ethernet/chelsio/cxgb/subr.c:__t1_tpi_read() {
+	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+	...
+	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+
+That code runs in preemptible process context:
+
+  rds_release()->rds_ib_flush_mrs()->rds_ib_flush_mr_pool()->
+    rds_ib_unreg_frmr()->rds_ib_post_inv()
+
+Suppose the task is preempted between the READ_ONCE() and the ->qp load,
+and meanwhile rds_conn_shutdown()->rds_ib_conn_path_shutdown() reaches
+rdma_destroy_id(). Would the ->qp read still land on the freed cm_id?
+
+rds_ib_post_reg_frmr() takes its snapshot after
+atomic_inc(&ibmr->ic->i_fastreg_inuse_count). That increment can happen
+after rds_ib_conn_path_shutdown_check_wait() has already seen
+i_fastreg_inuse_count == 0. If so, nothing seems to order the gap between
+the snapshot and ib_post_send(i_cm_id->qp, ...) against rdma_destroy_id().
+
+rds_ib_get_mr() follows the same snapshot-then-dereference pattern on the
+sendmsg(RDS_CMSG_RDMA_MAP) path.
+
+The commit message acknowledges this:
+
+    This does not serialise the two sides: a reader that has already loaded a
+    non-NULL pointer can still be preempted before using it.
+
+The patch carries Fixes: and Cc: stable tags, and the subject says the
+pointer no longer dangles. Should the FRMR paths get real exclusion
+against teardown instead of only a reordered clear? Options include a
+reference that keeps the cm_id alive across the posts, or quiescing FRMR
+users before rdma_destroy_id().
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the comment above names
+only rds_ib_post_inv() and rds_ib_get_mr(). The info visitors in
+net/rds/ib.c also read ic->i_cm_id and ic->rds_ibdev without excluding
+this teardown:
+
+net/rds/ib.c:rds_ib_conn_info_visitor() {
     ...
-	if (tpi_busy)
-		pr_alert("%s: TPI read from 0x%x failed\n",
-			 adapter->name, addr);
-	else
-		*valp = readl(adapter->regs + A_TPI_RD_DATA);
-	return tpi_busy;
-}
+	if (rds_conn_state(conn) == RDS_CONN_UP) {
+		struct rds_ib_device *rds_ibdev;
 
-mi1_mdio_read() and mi1_mdio_ext_read() both declare val without
-initializing it. Neither checks the return value of the wait or of the
-final data read, and both return val unconditionally:
+		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
+			       (union ib_gid *)&iinfo->dst_gid);
 
-drivers/net/ethernet/chelsio/cxgb/subr.c:mi1_mdio_ext_read() {
-	unsigned int val;
+		rds_ibdev = ic->rds_ibdev;
+		...
+		iinfo->max_send_sge = rds_ibdev->max_sge;
+		rds_ib_get_mr_info(rds_ibdev, iinfo);
     ...
-	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
-
-	/* Read the data. */
-	__t1_tpi_read(adapter, A_ELMER0_PORT0_MI1_DATA, &val);
-	spin_unlock(&adapter->tpi_lock);
-	return val;
 }
 
-mi1_mdio_read() follows the same pattern.
+rds6_ib_conn_info_visitor() does the same. Both are reached through:
 
-Every caller ignores the new return 1 from mi1_wait_until_ready(). So
-after the TPI failure described in the commit message, execution goes
-straight on to the unchecked MI1_DATA read. The uninitialized value then
-leaves the function, where before it only fed a local busy-bit test.
+  getsockopt(SOL_RDS, RDS_INFO_IB_CONNECTIONS)->rds_info_getsockopt()->
+    rds_ib_ic_info()->rds_for_each_conn_info()
 
->From there it reaches cphy_mdio_read(), which only treats negative
-returns as errors:
+rds_for_each_conn_info() holds only rcu_read_lock(), and carries the
+comment "XXX no c_lock usage..". rdma_destroy_id() frees the cm_id
+synchronously, and rds_ib_remove_conn() sets ic->rds_ibdev = NULL.
 
-drivers/net/ethernet/chelsio/cxgb/cphy.h:cphy_mdio_read() {
-	int rc = cphy->mdio.mdio_read(cphy->mdio.dev, cphy->mdio.prtad, mmd,
-				      reg);
-	*valp = (rc >= 0) ? rc : -1;
-	return (rc >= 0) ? 0 : rc;
-}
+Suppose a visitor sees RDS_CONN_UP and is then delayed while
+rds_conn_shutdown()->rds_ib_conn_path_shutdown() runs. Can rdma_read_gids()
+then dereference cm_id->device through a freed or NULL cm_id? Can the
+rds_ibdev->max_sge read become a NULL dereference?
 
-The PHY drivers (mv88e1xxx, mv88x201x, my3126) use that value for link,
-speed and duplex decisions. They also use it for read-modify-write of PHY
-control registers.
+[ ... ]
 
-It can also come back through t1_ioctl()->mdio_mii_ioctl() as the
-SIOCGMIIREG val_out. That would expose stack contents to a CAP_NET_ADMIN
-caller.
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac8..1fd7837dd53b0 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
 
-Should mi1_mdio_read() and mi1_mdio_ext_read() check the __t1_tpi_read()
-result, or initialize val, and return a negative errno such as -EIO?
-cphy_mdio_read() already expects that. Should mi1_wait_until_ready()
-failures be propagated as well?
+[ ... ]
 
-[Severity: Low]
-This is a pre-existing issue, not one introduced by this patch, but none
-of the callers act on the new early return. All six mi1_wait_until_ready()
-call sites ignore its return value: mi1_mdio_read(), mi1_mdio_write(),
-mi1_mdio_ext_read() (twice) and mi1_mdio_ext_write() (twice).
+> @@ -164,7 +165,21 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
+>  
+> -	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Test it the way rds_ib_post_inv() does: the teardown clears
+> +	 * ic->i_cm_id and nothing here excludes it.  -ENODEV is what
+> +	 * rds_ib_get_mr() reports for the same condition, and
+> +	 * __rds_rdma_map() turns that into rds_conn_connect_if_down() and
+> +	 * rds_sendmsg() into -EAGAIN, so the caller retries once the
+> +	 * connection is back.
+> +	 */
+> +	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret = -ENODEV;
+> +		goto out_inc;
+> +	}
+> +
+> +	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
 
-In the clause-45 paths, the INDIRECT_READ or INDIRECT_WRITE phase is issued
-even if the INDIRECT_ADDRESS phase never completed:
+[Severity: High]
+Can this check pass while the QP is being destroyed?
+rds_ib_conn_path_shutdown() destroys the QP long before the new
+WRITE_ONCE(ic->i_cm_id, NULL):
 
-drivers/net/ethernet/chelsio/cxgb/subr.c:mi1_mdio_ext_write() {
+	if (ic->i_cm_id->qp)
+		rdma_destroy_qp(ic->i_cm_id);
+
+rdma_destroy_qp() also frees the QP before it clears id.qp:
+
+drivers/infiniband/core/cma.c:rdma_destroy_qp() {
     ...
-	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
-
-	/* Write the data. */
-	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_DATA, val);
-	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_OP, MI1_OP_INDIRECT_WRITE);
-	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
-	spin_unlock(&adapter->tpi_lock);
-	return 0;
+	mutex_lock(&id_priv->qp_mutex);
+	ib_destroy_qp(id_priv->id.qp);
+	id_priv->id.qp = NULL;
+	mutex_unlock(&id_priv->qp_mutex);
 }
 
-mi1_mdio_write() and mi1_mdio_ext_write() also return 0 unconditionally.
-A PHY write that failed is therefore reported as a success.
+Take a registration that starts after
+rds_ib_conn_path_shutdown_check_wait() has passed:
 
-The existing busy timeout (return busy with busy set) was already ignored
-by these callers before this patch. The patch only replaces undefined
-behaviour with a fixed early return.
+  rds_ib_get_mr()->rds_ib_reg_frmr()->rds_ib_map_frmr()->
+    rds_ib_post_reg_frmr()
 
-Could this be addressed together with the fix above, by returning -EIO
-from the MDIO accessors when mi1_wait_until_ready() fails?
+It would see a non-NULL i_cm_id and a non-NULL ->qp. It would then call
+ib_post_send(), and so qp->device->ops.post_send, on a QP that is being or
+has been freed.
 
->  		busy = val & F_MI1_OP_BUSY;
->  		if (busy)
->  			udelay(10);
+->qp is also loaded twice without READ_ONCE(): once for the test and once
+for the ib_post_send() argument. If the second load sees the
+id.qp = NULL written by rdma_destroy_qp(), does ib_post_send(NULL, ...)
+dereference qp->device?
+
+What if the post instead succeeds after
+disable_work_sync(&ic->i_send_work) but before the CQs are destroyed? Is
+the REG_MR completion ever processed, or does the sender block forever
+here:
+
+	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
+
+rds_ib_post_inv(), which this check copies, does the same test and later
+reload of ->qp across its i_fastreg_wrs spin.
+
+The v2 changelog says the destroyed-QP crash needs its own fix. The new
+in-tree comment, though, reads as if this test makes the site safe
+against teardown. Should the comment, or the check, reflect that gap?
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204061548.59242-1-mdshahid03%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201120335.3527546-1-piyus%40iiitd.ac.in
