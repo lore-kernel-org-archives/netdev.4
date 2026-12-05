@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475356;
-	b=y9spUjldAY0hD4xp1HFsFkC32KUyRNZS4fxcaWxEwAKj5JhrhmVWCyjo/cU19JIJYRVf
-	 IMUJgfWi3+eEV6ek+zc4vpmipKnu5sA6Q2M3mQFhkGIEV2mV6LTWYj0gekRyl+WEpZgQc
-	 9HpK+KsXTpR/DdSkNg02PDDCvjQpJ0ksofoRZTijQe1erJRnF7h26Wl8bgH027Oz7rufW
-	 uohrTRfhzCAmWhQCdjolkeBaEoUTDSdjqD88miNNMA7jRaJmc7u7WBESI9nh4lyF5L3+H
-	 EEOaOmxPk6x+QmuIEx6qyqQlWu0lCEQpsGgFdHIcOVQ3R+LW78AIpoDsF1IoVBgx2NQ==
+	t=1796475394;
+	b=lvFMJ7XXsNEJCra4tE4s12OsAeGJKHR+nJWxhtE8OIKj4F7qJ1foxVs3hYyObcMTV3Ia
+	 Fr8a0WQcGwyescnPDz1ph5ndA0XjiRnjkGJVSpKTknlN4TT7E+r9rRlOPDZIH9N0B14SR
+	 dQYsDtpK0gbDgb/q75MQM1QK/ovJ/HHEoiACgVFdXI8d9ujz9o+5W4q4MdMEu/cPecIwv
+	 n6ms8rqjY6VNYzXV56/YHf5b8h90YvIDnh4HRbq6LXUCWYAyEwnkz7GNl48+z4CLaxKeE
+	 kZ6UMrixZ+a4z99Zoy5rNsnh5z35bN8WesKUCIopL+2FtKzgWSLedT1yUwIzXzURyzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475356;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Z7PiPQkUFlUXYjdHX7GP6wsZdGcHbDNOgfkejLt48rg=;
-	b=KYt1yNAhdUKvOYdqIh9L8Bkyq2eOC4IiMkxHY5M/QKqT8F9LwBescHtWZ9dNB144/6iX
-	 95R8oO9rdiJmf05X12aWPO95oP+x1aFK2DfpuGutJG2R/14JSswFB9SGf/sIEqa4Q/A03
-	 wpa00CD3aJWey8WTpzT9nlleSwbffMDCYkBDByqvqOonl2O2+RFmSZsAisSqxSn4nE804
-	 3FBNe/9h1VbL/7GwSjqGm8xGB6hI8D8gE5F56Hyt4DfstDh3zu8QNNcj4dFj1k6Gv2zUu
-	 NvQd1hu+HMtKmgUS4lOqhSKecOL6NRW8l9+9UR6khMaW+H900craRkFkUzp2WZ7kiEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475394;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zVtR7zWI05S8i25ob2TsZN+TWZkJzdA5AwkAXQKfKWQ=;
+	b=uDn1uWw2cEYSDrxtpnrqyT4k7uIu2LwsYv7E3el+CGQdeHIya4Dk68tqVOJLH8lKnJ9Y
+	 SXeEC0TVN1bQMQixtmaEYpNbebRZNBUKpA4jomI7eOJSPhD3cdV86z7VBpBXDsVDsjUnG
+	 /wAJUkm6ehJAuotHj02yBao+FskQVpAFd51ALge2ttA79bWF4hQltn5S6vStjyAL+XY6r
+	 +lwU2as8FBzBhtLSdQglQfYWYqlVc9X36k3V4o0YRORVfHf2DvWLHCQRAABc7RiG8tOGh
+	 XpIgPXOjo/vHhcZGn81M/qqhAmEsNy66dQhR7PSf/ubE98DVWGc/LOc2jMBGa209xnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GO8NsO7C;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSWyMa0w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7017B606A32F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7017B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6165606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GO8NsO7C
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3067A4E41874;
-	Sat,  5 Dec 2026 12:55:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DB40760766;
-	Sat,  5 Dec 2026 12:55:51 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9839411EA03DE;
-	Sat, 05 Dec 2026 13:55:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796475350; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Z7PiPQkUFlUXYjdHX7GP6wsZdGcHbDNOgfkejLt48rg=;
-	b=GO8NsO7CIA9ZFrBlbe8myRPpOHq53GiQEs8ac/h9INZdbeg7mCA8vL2iHlhStoOm4qvgIf
-	ZyxlSBwiFCbO/FYzdFGPTD5Yd6jNyOk9KUhBmIFJL1KwAEJjjamxBroiAoNU1MQR6Dem2k
-	/GeStX0INZrUGeMjZJZ6M0fE6YOG+aFQ1P0hD9S/8MrpQOoqAw5tQ/VX40JUfV2lh+kbSe
-	0KeqjTH1BMVsZl4rgbSKhpRMA1QkNQZDm7FmyNW3/KCf8wS+Wf3y62CJT/8Wdai7Dumhz9
-	ElJKabC76kznWfWEiRElDOPnnzzldFfpqJZCbt6Q1hpvMKTVervX2hJHLEdqbA==
-Message-ID: <8527aaa2-bf9b-48bc-89a8-771f03cc18c7@bootlin.com>
-Date: Sat, 5 Dec 2026 13:55:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSWyMa0w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0771F00936;
+	Sat,  5 Dec 2026 12:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796475394;
+	bh=zVtR7zWI05S8i25ob2TsZN+TWZkJzdA5AwkAXQKfKWQ=;
+	h=Date:From:To:Cc:Subject;
+	b=YSWyMa0w9Y6MAMazPYPt8nP9BZtSR+6u+mBMZ4W9gveomymrpCX74MCe0mo5JAkII
+	 8vWA2HiYgwim313auxvhb8pzbAT1zv5CRWipa+mzLvYYdGI6HSMDjF/z0Hks9Dobe4
+	 G11vevUS0JR2Jx06UbbWmPMGCjYMbXivsk+i6zq2qnfhhEZKFgUBZVwBqKzSs+5P4u
+	 ZF3+bAFdMoHunmjrNmNTm1kybC6SdT0gacXKOylIeXZF6xRQZvnXb+ZTxrROnPlYoG
+	 qDf9yRQ5LdcIfBtR3WBVtZZwQDbj6eSu3ZN/EpsnqrPccDg/YtClnWG2EtVufnVxct
+	 2TxurDqnMV7qg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 92B95780043;
+	Sat,  5 Dec 2026 07:56:33 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 07:56:33 -0500
+X-ME-Sender: <xms:AQoUa1Gx_rdnkZjpTyPMx2SZhiPEKDIfdzdV7qiBQlK2X4ApQEUu6g>
+    <xme:AQoUa1IZ-7pJZrsQ2bZVSM56WkF0LHz64_O45caDthGixqlQiroS-nKKhkGbgjGzo
+    uDNYucD0smKNqzNMIAie8NuQtq-v0MUMaGfCx5c0AP_TewpdTfqrmCqFQ>
+X-ME-Proxy-Cause: dmFkZTGF6iVgd/UEHqFkm0nNU7NWuUQv+UJqOrSjBuiKFSRHWBD2n5v6+duQvmj6smX83L
+    PBluk/jDPf9uA6WpqanEPElcALZP0FxcP6osBq9vmyle6igoUZLSV49l4zI9875EHqoSEa
+    nYYgfFl/bx8AI8rZK7xAqZ6HMKORN7zLHJA5R1ZMn0Vpd63phiBtmAtr1AgqJsjS/pEEDO
+    XP9oekGefhiYN8n3HHNl4Wx74FI77NqGyL3cEx08kRP0Ofu1oe0XS/nJfyNUrDh/QlxZrU
+    C1Hp8L1XPk0bfBf0gMJFymbBywM1QPdV76pSdMWAbNxzLScyU7NTnx8PLPqOdgoyQ6hapX
+    vLEBYJLAndGH0zcqkYbvbPpC0WT4oWkbv4gwdMPw+4yEi8yGqOAK9y+lrVkjGQDL/6VwXw
+    vrYtk0YFubXS+U8VXpHWvqKBoCQOTIrHd7ZNffE2XJ8jkpyzzeVe3MFhUvrXe65ojAERAw
+    y5DA+kqRldind57bxdrjzWK/9YX0YzFu+hiXrIC0VnJRnuVcQKn92WctvhdJdPbF6zJ8v9
+    yIyEkWDhDV9mKXcKRdgFhOEAO8TuI0WPH1Y2AupOi5mqJdL+iQibzj8RvUn3xQF99C/Rbs
+    2BIuLsudKSraSolZt1mLA6tAFPUROc0jcvBR6zs3wnwuOnE4g6FVsHQDUT3g
+X-ME-Proxy: <xmx:AQoUa9dy6YFfligAvZLN2zvg4Eix957LXp0eYu4IuNoprZfROqxUzw>
+    <xmx:AQoUa_JW8SvYoDxdtJsf_EmD7s02wGZvZ2-0ctRWZb4D9NrjPsWwtQ>
+    <xmx:AQoUa_CwtNXyaf9UhTYK8IGsVCoCTA5Jxpg7KsLV-WwzJKx2H6d0VQ>
+    <xmx:AQoUawgHAwRj2yoEahk1MozlKaLbBqscmib7UAUzXD56lcNVF-R7yw>
+    <xmx:AQoUaxOBw6cdIwbBdJ1G4Pe_6ZZktK6AzzdHbTBF-mttdvYajDWqt7yg>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 4D50DF60088; Sat,  5 Dec 2026 07:56:33 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,72 +77,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix disabling flexible PPS output
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Jose Abreu <Jose.Abreu@synopsys.com>, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261205092716.17734-1-jjc@jclark.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261205092716.17734-1-jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AXtvP6W0pl4R
+Date: Sat, 05 Dec 2026 07:56:13 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, nhudson@akamai.com,
+ linux-kernel@vger.kernel.org, mason@kernel.org
+Message-Id: <20261205012513.15379-1-mason@kernel.org>
+Subject: [PATCH bpf 0/2] bpf: fix skb->transport_header after a decap
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi
+Hi everyone,
 
-On 12/5/26 10:27, James Clark wrote:
-> On a Terasic DE25-Nano (Agilex 5, XGMAC core 3.10), disabling PPS
-> output 0 with PTP_PEROUT_REQUEST leaves about 15 pulses a second on the
-> pin instead of stopping it.
-> 
-> In the XGMAC register MAC_PPS_CONTROL, bit PPSEN0 selects what bits 3:0
-> mean. When PPSEN0 is set, they are PPSCMD0, a command to the flexible
-> PPS logic. When it is clear, they are PPSCTRL0, the frequency of output
-> 0 in fixed PPS mode. The disable path in dwxgmac2_flex_pps_config()
-> clears PPSEN0 and then writes the stop command (0x5). The MAC reads
-> this as PPSCTRL0 = 5, so output 0 switches to fixed mode at that
-> frequency setting.
-> 
-> Set PPSENx when disabling, as the enable path does. Commit 520cf6002147
-> ("net: stmmac: fix disabling flexible PPS output") made the same fix
-> for dwmac5 after the XGMAC code was copied from it.
-> 
-> Fix tested on the DE25-Nano.
-> 
-> Fixes: 95eaf3cd0a90 ("net: stmmac: dwxgmac: Add Flexible PPS support")
-> Signed-off-by: James Clark <jjc@jclark.com>
+These are AI generated fixes for two bugs in my commit 33be492c2e23 ("bpf: Use
+the inner transport header after a decap").  A decap with bpf_skb_adjust_room()
+can move skb->transport_header to the wrong place.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+- Patch 1: nobody has set the inner transport header, and its offset has
+  wrapped.  The kernel drops valid GSO packets then.
+- Patch 2: ESP still has to encrypt the packet.  It gets corrupted or dropped,
+  and a very short one can hit a BUG().
 
-Maxime
+AI generated tests reproduce both bugs on v7.4-rc5, and pass with the patches.
+7.3.7 has both bugs too.
 
-> ---
-> I used an LLM coding assistant to help prepare this patch.
-> 
-> This can be tested on the DE25-Nano using the FPGA design at
-> https://github.com/jclark/de25-nano-debian, which connects periodic
-> output channel 0 to pin 6 of JP1.
-> 
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 6b2bfc241109..c43e8c597a09 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -1171,6 +1171,7 @@ static int dwxgmac2_flex_pps_config(void __iomem *ioaddr, int index,
->  
->  	if (!enable) {
->  		val |= XGMAC_PPSCMDx(index, XGMAC_PPSCMD_STOP);
-> +		val |= XGMAC_PPSENx(index);
->  		writel(val, ioaddr + XGMAC_PPS_CONTROL);
->  		return 0;
->  	}
+This is on top of v7.4-rc5.
 
+Chris Mason (2):
+  bpf: Don't use an unset inner transport header
+  bpf: Keep skb->transport_header for ESP offload
+
+ net/core/filter.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
