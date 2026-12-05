@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449406;
-	b=qe6fLyJWvU021uZi5SGPE8eq/Jtk6lE4amVBXwVa10q3lWJCRlgw6Tyohfux8f/JAha7
-	 qpqiK5PkKTpcYEDqKgDW4sQ0GQIUYI5joGT988iVW2lklTf2Te2NN/Baex+7OSxlv73Eo
-	 8kQ0HEetWDzTGX3Hj7Scq9gulcRlL1O3Jud3NXU6aspBR2kbCVgVDSiYYXTX54S9SQlWt
-	 tFub2wXVr50DJJm7B+kLiEsVupnWfbV9xEvBmXyY2N0caQ+OAm7Nj5s44BEiiEJHHGnVX
-	 RwAEs1dlVQYJfDgkPrq3HLqokI6PrwaiONvuC+v2zsSniR6SlaTWqvsMyeKh6Q4Vlyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449406;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+YfsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=;
-	b=5ayJXJk/TmKUL0Je4IlFdzOnvi62wvYKqd5e4uPdus1y3w4KeoBgfTjS25GBiyIqG5Dj
-	 EBsdt2lQ2TZGph2pfW2kMdKvdf+2HgELKEoaBp8Viv4PkoOylwd8dG1bRuRzWpYH2gtVb
-	 h9KtUxn1ohxK6vkVvJZQLxwrig4f32D/ybTr8+xrtJvkp8ZLaznloWDzjnnRqijTi97S9
-	 12sQXzlw3XXEIpELsK5gIRtVzTcVBZeMT7MwyqyyyjTILFHQGhEXSCwFEHMNPY1UV5Fgm
-	 KwgpVIwVeFZKSrBClqe+NLMsH29a8URjFbOr5ED7qvaIR/P18QxKncmPZohIy6z6NPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796449475;
+	b=Eq8rt1Fy3ct8YORAuFFIq7nIeVQyQumjp1W+Xq/Q6g8KxwxvrtCTmm1OJIQB2cr+VtUP
+	 lLElwwa6yadZ5/x3wo6OjRq7e6Sh9TikQF7FnFGHmfybEDoStxR0PvqmxQKKrJ1lfvOYF
+	 qFFYv4XgKe6FlamX2VZCnCldJFoBaVR9ATsq+i4mRPz4akN0vXAut9rPbq/xV57OrbKIW
+	 0CDD48Sm4hnNDCJkRZL+FgRQlA8uXwAF4RrVOgizN5vOJ8oSxzfGSRkOQzkmyXvFdVf0X
+	 GXO6t3t2mmMQxeHAJ8K/2SjvNuxcMHshvb6sIvCeUArnRRugSZ1GUs2VBZYARdRlpdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449475;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=;
+	b=VL+4vnJ5HX5ke0TQrpY1lpExACW2LV1vB3iVZC6ZNWm7GtJFqXDa1wGbedRJNZd9sivB
+	 0q6VEsVfhkHzwSdUpoQ+VY2PuMbzYJ8TqV55V6IeKdGLW4umlfSpa9jsU1koak6dJOVoE
+	 djXZO5Tf1nXgfIZLY5BNIByKkBJ+Prx3UyyZjFr1UkuKLGLgk1fwXVlrtzdOoceY8acfa
+	 Xi3boRJ4JS9Nirk27cw1mYdEJ/MgdPABtPg2jDPVI3gv7S/+QlPi7Gq0Q9akDkXQyoMkV
+	 Z2EHyoQeNx7fm6anBLH6Ydua8dhhVgAkSaB82ujfUoeV/xN28ggp06Rr5V1hmqJE64g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=asgari.net;
+	spf=pass smtp.mailfrom=asgari.net;
+	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=Ess55nQc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CF5606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 05:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7CF5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0255A606A322;
+	Sat,  5 Dec 2026 05:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0255A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NGmLPKzq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+Y
-	fsBlJoZk4HERUgHXFvIlR6GwepBXLjGTYshBk9uds=; b=NGmLPKzqGRLAWaVxZc
-	yWhrbbB/yR9/EieEEnjtj5OlsKhclhiH6zfs7r4xgI6nzvgjEny+Q37vbFc4L6h/
-	uUn02Jv+uIrKAlzTu0Vh8IwC1gaWqP8YMacXRvOaikJH5ADpLg3LADSiFJb4LXaN
-	XTwuNf6XqVds4/0QM3izswizc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3fzdRpBNrXQTdNQ--.56264S2;
-	Sat, 05 Dec 2026 13:42:42 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: matttbe@kernel.org,
-	martineau@kernel.org
-Cc: geliang@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev
-Subject: [PATCH] mptcp: reject negative MPTCP_INFO lengths
-Date: Sat,  5 Dec 2026 05:42:41 +0000
-Message-Id: <20261205054241.2964578-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=Ess55nQc
+ARC-Seal: i=1; a=rsa-sha256; t=1796449403; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=BDJ1OhAW4Anljv2+PVHtmlWQSbNCaPFxmEIScAHUB+Fsvqxm0YMaPw9224LJd7gNYKtdu5ZREUrJBg+GD8ISOwAi519OBCuJju/6bf57vwfrKd89rEDDhuAqV+PdqZwMusAJSbipJRbE7MlCM4DGbhPUFBvXpmSu+sdxUhlIZV8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796449403; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=; 
+	b=SUiJxaNEyOKL6D8yxlRHPbWmHfYgrRo6IYJibtelusj7Iqiqg2RCUoeMhhxIOilXhogQVajbBe1eZqGlB6DZOjsZ87sBjQOavncewxvyaBAa/ADiRUnO8NHparsUwL6+V2l5X7MJT/9YqRWwO2WSovdtpRsBAGZX+APGUgNSsnc=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=Ess55nQcmZ+ew9LhpiH77sAstt0VLvKicekSD1NwaIhxjqflJQeT/iR4FNeV97J8Sk8KuTP+KKluNKRSner9vfwR8IFUYPIVBCe61lnb4ERMuMfyb1hc0i3hoB6kHvO/UpiwFAvI9A/X+zJsDhF/sXudHFHnI9gyeGneuLOvJv0=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=W6JK4ja/IaTsXRSzQJsMKBqkrnj12YUWptRaap+ayhM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796449401487315.9165074620839; Sat, 5 Dec 2026 06:43:21 +0100 (CET)
+Date: Sat, 05 Dec 2026 06:43:21 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "Hui Zhu" <hui.zhu@linux.dev>
+Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
+	"linux-mm" <linux-mm@kvack.org>,
+	"Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
+	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
+	"netdev" <netdev@vger.kernel.org>,
+	"linux-kselftest" <linux-kselftest@vger.kernel.org>
+Message-ID: <1a244ba7a68.543ef1cd1003811.4782663425943345551@asgari.net>
+In-Reply-To: <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net> <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net> <2dfe4f8e-e87d-444f-b3c6-a6acd615013b@linux.dev>
+Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay
+ arithmetic
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,45 +82,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fzdRpBNrXQTdNQ--.56264S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruw18XF13AFW8uFWfCr4DJwb_yoWkXrg_Cr
-	ZYyr9xGr4kW3Z8Ja1kC3yFqrWfGas8C34vg397X3y7CF18Cr4FvryxJ3s5CF1xGF17Gr97
-	Wr9aqrW3uw1Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1jYLJUUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RPc6msTpFNSBgAA3P
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
+Hi Hui,
 
-mptcp_getsockopt_info() reads optlen as a signed int but converts it to
-unsigned int in min_t(). A negative value therefore selects the full
-MPTCP_INFO structure instead of being rejected.
+Thanks. I'll adapt the KUnit test on top of your v2 and cover both the
+one-page debt case and the overflow example from patch 2/2. I'll send
+the test as a follow-up patch once I've run it.
 
-Reject negative lengths before the zero-length check and unsigned
-conversion.
+Thanks,
+Alireza
 
-Tested on x86_64 with QEMU TCG. Negative lengths return -EINVAL without
-changing optlen or the output buffer; nonnegative length controls pass.
-
-Link: https://gist.github.com/shaos26/a719048f273e0e3bd14b1fb9feee1e4a
-Fixes: 55c42fa7fa33 ("mptcp: add MPTCP_INFO getsockopt")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- net/mptcp/sockopt.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/mptcp/sockopt.c b/net/mptcp/sockopt.c
-index fcf6feb2a9eb5..84d9ce2a9ba81 100644
---- a/net/mptcp/sockopt.c
-+++ b/net/mptcp/sockopt.c
-@@ -1038,6 +1038,8 @@ static int mptcp_getsockopt_info(struct mptcp_sock *msk, char __user *optval, in
- 
- 	if (get_user(len, optlen))
- 		return -EFAULT;
-+	if (len < 0)
-+		return -EINVAL;
- 
- 	/* When used only to check if a fallback to TCP happened. */
- 	if (len == 0)
--- 
-2.34.1
 
