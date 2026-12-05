@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499760;
-	b=k6DbrE89di1AYhQ60G3O/FOVoTl7+KVUMfTgMUHjB5gCx8XDnzqi2lVYM2c+yBZgfWQQ
-	 vkASL2tWIlZWWZaQAHio+JfZnM/AF+AFuMN0kZ6BVXHpqqg1jqwWdQ6u6DS6Xzb0TB2/O
-	 6M2yarGXz7R0uIFywVEsog4ml49rhkj3a02F4hrfPlYIZF4IzKIqxntFqMoK7x71bM0ts
-	 Xv7a49rH+d4z6sZLGHth9vNjQKnPyUmg+D4kQlH83PouggLbIp00LRl1DtolfRT9TtGEE
-	 truz6DIbDXNoQ5soJbPnVvtAmptcpxlOJfkUb3WAfS5drYQn5wdAC43tDgBWfo5TE0g==
+	t=1796499762;
+	b=wMscKnCndwjaWVH0McbffzIdLCp/x3yIE5Q65wEU1tN3uVTNOT7kxKDjTvPSJdv0OT8N
+	 XJ/ihsPF23N9rqQKsOWs1PD52c9VwxbHcAgvX1IFIXc09nf4IV9Dv9slKh+5JEy02VYEe
+	 OJYiGCH7u9MtRj/kLQO6dlOkNh4KyRIek0aUUfI8bfqEZ0r8xSCF4D/9rds7Zre+mImZS
+	 6/bbaI8PfsaXX82sGP8bPh099HD/5OamE8tEmxT9/5oEBwq1i4397oY9B1zWllVfujLMb
+	 Qr7OLpCAucarWGe6SB0yTGQyc44EeWvWVi1NrIGPqG9yeL8JitsSJDu28NvBIURmsVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499762;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jW58MRgcLk6CTqmGpAIehmGqW2jVLKSrxF2ig3qDhHg=;
-	b=00yzvJwLaZ/YWZgyVezF8glY+0o9Ur/GRBV4FiqzCn8bdTbnATew85I+0Aee3YJ15o3F
-	 F7ssVgpW4C1fXt5OqmzIMTCmBIFhxKmnyBMO+pUig2lGn5tCOJo1XQmkIhSZovFBCaF/s
-	 mIVjekYziGveH+S77UfGOddsrAINykMNlvUVRD9loyJDCgO268dcjmGuPAswLcfBoVEW4
-	 6VSaJcfeRYxnrZQcj+pmsINLQ1iRf/DSeqj9QadxjS71EvzjD8K5mAHirFVltP18Mc2RQ
-	 gBtBk5PI8M/Ayl6AlqDGyWn93Y2Xewiz5vDVAUmXtN8PsIpRe+fQfJtuKxNBLBOrVpA==
+	bh=hcSs6T9s6B3CijUtHiPED85xwjdnS2OOVhvPw5K+PBg=;
+	b=1fOPw1R/klVU3FIURjV/V/i568sww9CwOMVpWXGlJsxSaEdASHMWtY4tlJNZMTIqE82u
+	 tMw0lELEDuHtsx/AE2gZxCfPwYB1FHJ9SKP7kbAzmf+6kULpm7eQZ3Pp/TbqWfwCclajy
+	 Y9C+zdAmVUTZB5TDo9eMXVWUtadC8RN1FnD+uPApNh/eg+RgNbW6ugCY+9zzOgAUzt5th
+	 nFU1CNf/1S1/8V1DMxa/cIyetdPSTwmZDpAxpxW5LmH98r6bOOAYE2stBoe0OwyeBRnVL
+	 t8xGfYruMlWv0+Dwcv+1HURnG7DvHf46rShR21IrJwgeNgAqvsa9m0SndJdmWUYJJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHboasPF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHf8ItsW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B987606A330
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50836606A330
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHboasPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125851F0092B;
-	Sat,  5 Dec 2026 19:42:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHf8ItsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7A831F0092B;
+	Sat,  5 Dec 2026 19:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796499760;
-	bh=jW58MRgcLk6CTqmGpAIehmGqW2jVLKSrxF2ig3qDhHg=;
+	s=k20260515; t=1796499761;
+	bh=hcSs6T9s6B3CijUtHiPED85xwjdnS2OOVhvPw5K+PBg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SHboasPFGHf0MfZ7X2oyKXZmpFWSJ0d0b+BmpIseH/1ExZsmifTWlMAYjQD4M0s4L
-	 Q2STk4INdyIpRk2M9M94dCJxrz5Z6vgVQwGg5YgbFqL7Hlajwen6YZjHWBGS+r82FL
-	 qoOp1nw16uUIm5BR9Is6COWj9sHppoI1Yx0p0nds9pDYLQ0RkG7BgavpbqtIlq1K3i
-	 ARlTCBCTw0VPdYxHFb0mLoYq3gTHVLsX+YhLs/8uqaBKl+FcvItMuZz0YYYJSYy9RE
-	 o8YrsfgXnrWCPe/OaKzID2gYkiw2L2NOvlQuaKNtfOIaXwj8dq1pkXTO6Iny0+pI5b
-	 fpCbvDUN+iY8Q==
+	b=LHf8ItsWpkD2d6BUL5pDhRKNOZE6ZEYwSjki21LqHqnjzh1HnrJgiBPzZn0BI8Zel
+	 clObW8NU40bsnxinBoMU8TuqtWe7TpJVCSJZZTrTc4HfZYpJZrQYtyZoh/R/fZf9c4
+	 cqEAw61AoFfE/EaNl+80Hj/LbFbmpqV8DnOpBP5876h+H70ZqeRzloB0o6VcFAgIEG
+	 r3Iu11zXgumHzXyztTwe48ZbnsgG5BgbsO4qaQUdRnY+NIZyl+wf/p8tIadcUpwRoN
+	 Zn7I6NVvT0GAfUqeoeDXwSY0aYdm+GeAJS9pcJQZ+hdVioCmUxKLTyPUNFnc26qy9m
+	 2htuzvAxoyhEw==
 Subject:
- Re: [PATCH net-next v9 10/13] ibmveth: Keep rx_no_buffer across ifdown/up
+ Re: [PATCH net-next v9 13/13] ibmveth: Allow changing the RX queue count
 From: netdev-bot+sashiko@kernel.org
 To: mmc@linux.ibm.com
 Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
  linuxppc-dev@lists.ozlabs.org, horms@kernel.org, davemarq@linux.ibm.com,
  haren@linux.ibm.com, ricklind@linux.ibm.com, bjking1@linux.ibm.com,
  shaik.abdulla1@ibm.com, willemb@google.com
-Date: Sat, 05 Dec 2026 19:42:38 +0000
-Message-ID: <179649975864.3148.9458536362975253347@kernel.org>
-In-Reply-To: <20261201190216.62407-11-mmc@linux.ibm.com>
-References: <20261201190216.62407-11-mmc@linux.ibm.com>
+Date: Sat, 05 Dec 2026 19:42:40 +0000
+Message-ID: <179649976030.3148.10183919613130315002@kernel.org>
+In-Reply-To: <20261201190216.62407-14-mmc@linux.ibm.com>
+References: <20261201190216.62407-14-mmc@linux.ibm.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,125 +74,101 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] ibmveth_get_stats64() now sets stats->rx_missed_errors to the
-  PHYP no-buffer sum (ibmveth.c:2921).
-- [Low] The commit message's root-cause sentence ("H_FREE_LOGICAL_LAN
-  zeroes [the page], and close() reads it after the free, so it goes…
-- [Low] Several new or kept comments do not match what the code does: 1.
+- [Low] The commit message says "A queue count change is logged with the
+  old and new counts", but the code only logs when the RX count changes.
 
 --
 
-ibmveth: Keep rx_no_buffer across ifdown/up
+ibmveth: Allow changing the RX queue count
 
-This commit keeps a per-queue running total of the PHYP no-buffer drop
-count, so the count no longer resets on close/open. Each queue's count
-is sampled before H_FREE_LOGICAL_LAN and folded into a retired total
-afterwards. The sum is also reported as rx_missed_errors from
-ibmveth_get_stats64().
-
-> rx_no_buffer counts frames PHYP dropped because the queue had no
-> buffer posted. PHYP keeps the count in each queue's buffer-list page,
-> which H_FREE_LOGICAL_LAN zeroes, and close() reads it after the free,
-> so it goes back to 0 on every close/open. The next patch reports it
-> as per-queue hw_drops, which must not go backwards.
-
-[Severity: Low]
-Is this the full root cause? ibmveth_alloc_rx_queues() allocates a new
-zeroed buffer-list page for every queue on every open:
-
-	adapter->buffer_list_addr[i] =
-		(void *)get_zeroed_page(GFP_KERNEL);
-
-ibmveth_cleanup_rx_resources() frees the old page on close.
-
-So even if close() had sampled before H_FREE_LOGICAL_LAN, the old plain
-WRITE_ONCE() of *p into no_buffer_drops would still have stored 0 on the
-first replenish after reopen. Moving the read alone would not keep the
-count. The no_buffer_retired accumulator in
-ibmveth_retire_rx_no_buffer() is what keeps it.
-
-The code handles both causes, and the next paragraph does describe the
-running total. Could this paragraph also mention the zeroed page that
-each open allocates?
+This commit lets ethtool -L change the RX queue count on multi-queue
+firmware (1 to 16 queues). A running device is closed and reopened to
+apply the new counts, with a fallback to the old counts and the reset
+work if the reopen fails. Queue count changes are also logged.
 
 > diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
-> index e36c25609c622..56b645ffb18ca 100644
+> index 20cb9202b7d3f..87ce6bcda4721 100644
 > --- a/drivers/net/ethernet/ibm/ibmveth.c
 > +++ b/drivers/net/ethernet/ibm/ibmveth.c
-> @@ -79,6 +79,8 @@ MODULE_PARM_DESC(old_large_send,
->   * @IBMVETH_STAT_ADAPTER: plain u64 in struct ibmveth_adapter
->   * @IBMVETH_STAT_RX_QSUM: per-queue u64, summed over rx_qstats[]
->   * @IBMVETH_STAT_TX_QSUM: per-queue u64, summed over tx_qstats[]
-> + * @IBMVETH_STAT_RX_NO_BUFFER: running total plus the value from the
-> + *	queue's last replenish pass (see ibmveth_sum_rx_no_buffer())
-
-[Severity: Low]
-This isn't a bug, but is "the value from the queue's last replenish
-pass" accurate? ibmveth_update_rx_no_buffer() is also called from
-ibmveth_free_all_queues(), which runs on close and on the open error
-paths:
-
-	for (i = 0; i < adapter->num_rx_queues; i++)
-		ibmveth_update_rx_no_buffer(adapter, i);
-
-	lpar_rc = ibmveth_free_logical_lan(adapter);
-
-After ifdown, the reported total comes from that close-time sample,
-folded into no_buffer_retired, not from a replenish pass. The kernel-doc
-for ibmveth_get_stats64() further down uses the same wording.
-
-Also, ibmveth_sum_rx_no_buffer() only sums the per-queue totals. The
-scheme itself is explained on ibmveth_update_rx_no_buffer() and
-ibmveth_retire_rx_no_buffer(). Should the reference point to those
-instead?
-
-The struct ibmveth_stat comment still says:
-
-	/* Offset into the struct named by @src. */
-	size_t off;
-
-That no longer holds for IBMVETH_STAT_RX_NO_BUFFER, which does not use
-off.
-
-These comments are still unchanged at the end of the series.
 
 [ ... ]
 
-> @@ -2843,6 +2901,9 @@ static netdev_features_t ibmveth_features_check(struct sk_buff *skb,
->   * @stats: rtnl link statistics storage
->   *
->   * Sums per-queue rx_qstats and tx_qstats into the rtnl counters.
-> + * rx_missed_errors is the PHYP no-buffer sum (retired plus the value
-> + * from the last replenish pass), which if_link.h counts separately
-> + * from rx_dropped.
->   * Walk the full allocated arrays (not the live queue count) so shrinking
->   * channels cannot make the totals go backwards.
->   */
-> @@ -2857,6 +2918,7 @@ static void ibmveth_get_stats64(struct net_device *dev,
->  		stats->rx_bytes += READ_ONCE(adapter->rx_qstats[i].bytes);
->  		stats->rx_dropped += READ_ONCE(adapter->rx_qstats[i].dropped);
->  	}
-> +	stats->rx_missed_errors = ibmveth_sum_rx_no_buffer(adapter);
+> @@ -2144,11 +2147,90 @@ static void ibmveth_get_ethtool_stats(struct net_device *dev,
+>  static void ibmveth_get_channels(struct net_device *netdev,
+>  				 struct ethtool_channels *channels)
+>  {
+> +	struct ibmveth_adapter *adapter = netdev_priv(netdev);
+> +
+>  	channels->max_tx = ibmveth_real_max_tx_queues();
+>  	channels->tx_count = netdev->real_num_tx_queues;
+>  
+> -	channels->max_rx = netdev->real_num_rx_queues;
+>  	channels->rx_count = netdev->real_num_rx_queues;
+> +	channels->max_rx = adapter->multi_queue ?
+> +			   IBMVETH_MAX_RX_QUEUES : channels->rx_count;
+> +}
+> +
+> +/* Called with the device closed: open() sizes the RX queues and the TX
+> + * LTBs from these counts.
+> + */
+> +static int ibmveth_set_queue_counts(struct net_device *netdev,
+> +				    unsigned int rx, unsigned int tx)
+> +{
+> +	struct ibmveth_adapter *adapter = netdev_priv(netdev);
+> +	unsigned int old_rx = adapter->num_rx_queues;
+> +	unsigned int old_tx = netdev->real_num_tx_queues;
+> +	int rc;
+> +
+> +	rc = netif_set_real_num_queues(netdev, tx, rx);
+> +	if (!rc) {
+> +		adapter->num_rx_queues = rx;
+> +		if (old_rx != rx || old_tx != tx) {
+> +			if (adapter->multi_queue)
+> +				netdev_info(netdev,
+> +					    "queues %08x: RX %u -> %u, TX %u -> %u\n",
+> +					    adapter->vdev->unit_address,
+> +					    old_rx, rx, old_tx, tx);
+> +			else if (old_tx != tx)
+> +				netdev_info(netdev,
+> +					    "queues %08x: TX %u -> %u (RX 1)\n",
+> +					    adapter->vdev->unit_address,
+> +					    old_tx, tx);
 
 [Severity: Low]
-The commit message says "ip -s link now shows these drops as missed".
-Should it also mention /proc/net/dev? dev_seq_printf_stats() in
-net/core/net-procfs.c adds this counter to the drop column:
 
-	stats->rx_dropped + stats->rx_missed_errors,
+Can this non-MQ branch ever run?
 
-The rx_missed_errors kernel-doc in include/uapi/linux/if_link.h also
-says it is folded into the "drop" counter in /proc/net/dev.
+Without MQ, ibmveth_get_channels() above sets max_rx to the current
+rx_count, which is 1. The ethtool core rejects an rx_count above max_rx.
+It also rejects an rx_count of 0 when combined_count is 0.
 
-Before this patch the driver never set rx_missed_errors. With this
-patch, the drop count that ifconfig, netstat -i, sar and other
-/proc/net/dev readers see now grows with every PHYP no-buffer drop. That
-includes single-queue adapters, and the count no longer resets when the
-link goes down and up.
+So on a non-MQ adapter, rx always equals adapter->num_rx_queues, and
+ibmveth_set_channels() never reaches ibmveth_set_queue_counts():
 
-The new kernel-doc line "which if_link.h counts separately from
-rx_dropped" is correct for the rtnl struct, but it doesn't mention the
-procfs folding either. This is still the case at the end of the series.
+	if (rx != adapter->num_rx_queues) {
+		if (adapter->opened)
+			return ibmveth_reopen_with_counts(netdev, rx, goal);
+		return ibmveth_set_queue_counts(netdev, rx, goal);
+	}
+
+There is a related point in the commit message, which says:
+
+  A queue count change is logged with the old and new counts.
+
+A TX-only change such as "ethtool -L <dev> tx N" resubmits the current
+rx_count, so it skips the block above. It takes the existing live TX
+path in ibmveth_set_channels(), which calls
+netif_set_real_num_tx_queues() and logs nothing.
+
+Should the commit message or the logging be adjusted so they match, and
+can the unreachable non-MQ branch be dropped?
+
+> +		}
+> +	}
+> +	return rc;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201190216.62407-1-mmc%40linux.ibm.com
