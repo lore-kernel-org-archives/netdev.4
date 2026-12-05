@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453245;
-	b=zgwROLbBYkQv7/KwPYy5i/H+m4x6ZpuqJbXP2eB9hdagck9riWthoVOqbSCSsTNNamhP
-	 6AZyA7HLNHJ2U3JgkU2WRHP+uld3WJBFs0YgaeoMgoo27fMratJhNG0os8jC//V6TmkD2
-	 lN+7a9GNkBL8O5BKLtH+nrxkL82DyzTRKBCr1noq0Gfp206VIAuOZPQiJaK08chBrQwIJ
-	 jnRwO5Mbn88eHolAu3Yb8qZh9dXAnSKDq81zkJmUeZ1ADBiU64yWlz+QWfou0ezW6WUl0
-	 2MFdcdf+FcB4zpr4bGDWa0DP8PoDvMprcsFUVqK0E/4Y3dK8PEC5xGAF5xMQboNaf9w==
+	t=1796453342;
+	b=XUfTaMRYUpHDXeQmmjKlcVZ9nkJMgWvYIpBhrnksCQ+w0UhnKxDahahUCXSEQtWUF0g+
+	 D24dldYtk+/JnZwa9Ld+uwctpjDlqiSUBYfP3GuXz8k9k3kJwf5oFvX4bNrSzddl8o32K
+	 ATnGT4G5E0Zkg6m3FCSleO6gfZURT4Hc39VoBpLWcJGAT+8Jn3HP+CMJsSFZ9meRjlFav
+	 nCEldSiWshQc5VZP69mu5x4XgHhWz2AbgbuV4Ui+ONhrs8SCnSBbWOoLIQBkP3UeLtep0
+	 4qx20ffPPuOAEi5hWFExIboT40JW0zvnIaFHykE9pd++VLMVX08KzM1nvc1/Dwnlqjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453245;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=3XSM1CaHDmDl/3Tew0fwFNyfKb6+WP891wQP8mS8jLw=;
-	b=OUwhkqAY9hwlVMX173PoD/vItbFDF4/6KXq455Qneiy1oWRgysSNb+ABpX0hc/1QwBgs
-	 JSQP6TYBesqG2vN/bCA9srGo93hDpl1hwNVrc8SWTjFQLPe/0JpYKzMmlQUItUe10sePh
-	 E3E7nG75/9fYaXCcNo1w0PS7eXOcp0f5olW+IBfRxfR8wxPS4iv6qRQwTTvNExMBthpat
-	 hi+hQ7e7V3ahk8Yil4fQr93G+DBdkN6vylpkb8E/F/4V46I4Kosz9YdsgTM9cx8ev62AU
-	 WjI0PQfnXac9HPLm8r98MK898kUU2e2+jn02mhqIJTJ4k5xCSWOg63Tvkp8gN+1fhew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453342;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Message-ID:In-Reply-To:
+	 References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Correlation-ID;
+	bh=vGsqXWRkLMcEb2dirdkHtF0uyx4/kerTUzvE8/B2N5A=;
+	b=nOX+LiLN+epBcnPrigL70NO5rK21eLXauVj5rSZ+U6bzrKlrQpgSI5SbogCt7D129cJ1
+	 AkYcJT6ewKT3gOJqgplc7NkudbctGvPmm4Z0XkwithNudVhRx6q7chlkUEnVSyg/B/Y9o
+	 hfsNWOx5fW3luXtwXlT4XTI3+9BteL23+2n3Ny8DOKVxsvPdAf2Fb2uqyZCwAO+KzK8eQ
+	 EtplYQv6BdaGPezmtyBlV0NEe2wnU/rAXwZ/yFqMggzuM/DyslN+WTNeRTWXUf+S/AONU
+	 L/PAAB4K2cr5gxwBQ/MayvHigLjxI6ZNk8AhKGAQel3ZVp6JKB4O+HTECJKHqxYzrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=iEZTL70Y;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F8/mW18q";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0830606A322;
-	Sat,  5 Dec 2026 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0830606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D321B606A322;
+	Sat,  5 Dec 2026 06:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=iEZTL70Y
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=3XSM1CaHDmDl/3Tew0fwFNyfKb6+WP891wQP8mS8jLw=;
-	b=iEZTL70Yw2jb08hPjKIa7E4yCAcVc9VCIT1u4CTQr6R+Z03I8AKT+P3/ifyxSP0YojlNyddyW
-	r2rFb0o2XsdKlg8DechY+4bhwNHvUZrA2ZL+dWpfku/wEvg81x8zR4l558f+QiCwjuOwP2X700A
-	MgUWBEJh4hDF1tHeE2sPbW0=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jhJlz0TZdzcZyJ;
-	Sat,  5 Dec 2026 14:45:51 +0800 (CST)
-Received: from dggpemr100003.china.huawei.com (unknown [7.185.36.150])
-	by mail.maildlp.com (Postfix) with ESMTPS id C4F3E40538;
-	Sat,  5 Dec 2026 14:47:14 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100003.china.huawei.com (7.185.36.150) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 14:47:14 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 14:47:12 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
-	<dimitri.daskalakis1@gmail.com>, <edumazet@google.com>,
-	<gongfan1@huawei.com>, <horms@kernel.org>, <hramamurthy@google.com>,
-	<ioana.ciornei@nxp.com>, <kuba@kernel.org>, <larysa.zaremba@intel.com>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<maxime.chevallier@bootlin.com>, <mohsin.bashr@gmail.com>,
-	<netdev@vger.kernel.org>, <pabeni@redhat.com>, <tengpeisen@huawei.com>,
-	<vadim.fedorenko@linux.dev>, <wudi234@huawei.com>, <wulike1@huawei.com>,
-	<zhoushuai28@huawei.com>
-Subject: Re: [PATCH net-next v19 1/4] hinic3: Add ethtool statistic ops part(1/2)
-Date: Sat, 5 Dec 2026 14:47:06 +0800
-Message-ID: <20261205064707.19205-1-gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <179644427340.3146.10918636683400261151@kernel.org>
-References: <179644427340.3146.10918636683400261151@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8/mW18q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9001F00936;
+	Sat,  5 Dec 2026 06:48:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453342;
+	bh=vGsqXWRkLMcEb2dirdkHtF0uyx4/kerTUzvE8/B2N5A=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=F8/mW18q1JeHiFpdgGPVdhw+BOo3Kvm6I3xdXaicARit/EVvHhOnS7UU48kVz78MO
+	 weZQb2QPBoyIY15/sC0f0t/gymAvxHFi2leMwj1VOxDTkBx37Pq8+MKiMR66vV+3+c
+	 E3Xwg3oK7FykZr0Y73fYKrDucBwBpSukNXDTE8os/LvTevvaurOO7LnPHoLu+djdx5
+	 ++j4l0JAzQLYviTPv+L9K8xdwOzKWjJqcyzdD2dwOGO6Fa7JJkXGU0KkPuh+b7WIH7
+	 O/20q7rkae3sTJvYDSzGTVv8MOgAa9KNcVQdPEJaPSD3xa5baeHbN6oTEFgi/wfUuR
+	 gIFGInraa15LA==
+Date: Sat, 5 Dec 2026 07:48:56 +0100
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Shawn Shao <shawnq1@163.com>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+	mptcp@lists.linux.dev
+Message-ID: <21421b87-d0b5-4e84-abf6-4306fc38de7a@kernel.org>
+In-Reply-To: <20261205054241.2964578-1-shawnq1@163.com>
+References: <20261205054241.2964578-1-shawnq1@163.com>
+Subject: Re: [PATCH] mptcp: reject negative MPTCP_INFO lengths
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,11 +60,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Correlation-ID: <21421b87-d0b5-4e84-abf6-4306fc38de7a@kernel.org>
 
-Thanks for the review. These issues will be fixed in next version.=0D
-=0D
-pw-bot: cr=
+Hi Shawn,
+
+05 Dec 2026 06:43:09 Shawn Shao <shawnq1@163.com>:
+
+>
+> mptcp_getsockopt_info() reads optlen as a signed int but converts it to
+> unsigned int in min_t(). A negative value therefore selects the full
+> MPTCP_INFO structure instead of being rejected.
+>
+> Reject negative lengths before the zero-length check and unsigned
+> conversion.
+
+Thanks!
+
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+While at it:
+
+Cc: stable@vger.kernel.org
+
+Cheers,
+Matt
