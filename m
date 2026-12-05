@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796490837;
-	b=yFZtbHwjhqEvEQoTq51TJ5pWuvB9OQ4YWwby5f2fpsHffhbtTYvXMlmGCRzjRWTO/d2B
-	 yV3ismEbBzQdcZDWWk17UsDl3l2jkO1Kgm47/SoO3rUp5cKnp0UGIS/HH5UEowfCTYbfh
-	 chRAd0l5hyzesgAOrRafPb5JQi5L6fYAyg1vsNlSL4bh0zpLniPJTrlEn+6mVk6Hxg7g4
-	 qpxGZAnLT91dOgnDHSEHM/CKB6IVFtH6flWVj9yZZX8CRRRP3ZAYAQnochoDu3cUnXhuu
-	 DmBe7BkA6JTmFRxzAzi3C3KoGQHOrb7jIlUNT4lpV2Q71ErAqMWyh1cxn1NzaX4gBxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:MIME-Version:X-Received:Received:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-	b=TddtEw8laDEt1iMxjtQxfUkMLNiyOvvii6QLiTVty7IB5wTRja8Lo8q7p00NA76W0XsT
-	 6HKvRtB3bmTM0k1CAQntZOVQHQtDhrussZcdehU9XYCxRO9KfNUxRvytNvo6mAVPhvhT9
-	 VPnl46jJ7sVCeu5CMwbKoWHfNMJVlTHOoG0IcwmhA/XiGHoof5ta2yQamKQjgoNHse//N
-	 bSUDpvuPxIegSS0InLMRXrdtvNeoc9JONp79zOJfj66eUPkGbsTlEKNN35eqsGCmrVYJ4
-	 QXfL9jEIY+esMBVmx4UVQcKU3KmvKHGbtIGLljFKFj+UVFU7prCNcROTyRYjBJ5SjeA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796491244;
+	b=rSZtCKBGf6gRVfj2EjxsGcAab51JnguI7RLh4TAjtNUrZFt8yfMcly4Qyb0Ww2qoSCSh
+	 Sr0kV+31FXoJdZdCXUm9i3qxr4pe+hAAiuGN0GmmN9Poo+ecVY9Xkp1QDVSX3HYOsBWbq
+	 reHDrZa/zD8ix6oSN5LO4zemHzLL51oJ7jkZJQ3yDM+N80sodbiNmblfe0MVKBc+GfIqP
+	 ZGVOR6Iw6xkAiykhYdPPjkOeDfaqp+gP6+TiokQpiKuNYsc2GUUYQJheDi3mxuZJ4GBbz
+	 o4Be2NnDzXnP9LOcA7HSv10ddtn18dfZY8qo3opfD0/1M6gkLDPPhfElB8S8J9RgDcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491244;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=chXBKNUtsuwNV+MoiLKi8//rixMQDv2/Av3d0oG2K2M=;
+	b=EMa9LYZwc+aI4LEvnzx6XTJiCpSIAZRExBgZqPbywztYKTrPpR9G64Dgr5Cn9lM3iR8K
+	 FaiJIAUMJcWDgd4sDz7m0aKUCOuEhxLiWLg4p82RTMPgrOv/WZD/uvAdtY/yOHXgLYyHP
+	 DS/qmTY1oSW/KIP2hCwRH3Wp8E5OlZdyn2Hh7/rmKkXm88MbjJMT4IWJcjnVaoy4q0PYN
+	 zQNT+NBBBP5+kKlP/hyRcZE454BdX+teIcCPVLD3ASi0Df6w2U8L/1cVZBneSNa5EZ2Gd
+	 4JNqfani9fCjTzf2OYNhXHxiT2BwXYRcHaEfqxFPkQ0Iut7wTChdzlCuutYv969CjHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzbQ+SBM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD84606A32F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD84606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE55E606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L1JdCXUo
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1188760f8f.2
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:13:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796490835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k9lmsFFImdI9OmByPSpWeBwGGClEGHXUcGMFlbGMWEhjuGZGGTQ1GAT2iW5yvD0n4n
-         bkyjNN1AAw1/Dre+dAotuAsg3qFW0PMlfsyRGrBmk9GJa2K9SySqxXzL9Tty6DppU3ih
-         pH9y3+reoq4xMGaoixbi7xLRgz0tCf5MI1Fz2obdLvt3JCXLHD5Bzz0oN63+rwmJjW4m
-         5QuiOVRW3is+s0ql1Cz4ud11hWm0mnsmfNqPWEimDbHSAy9I5OpRKGZS8Z0NMb+jJoDH
-         +5QgvBotZ+iT36VxnIQvQsVNBhrPJiD3Y7QJlNWkp2nZT8HoYSMELAopG+9VdOrMi+C3
-         zqMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        fh=+1Z/WNYv6ZTeFN0WQdylppopLCD/DPFzOUoH8vyFKC8=;
-        b=NGGHkFAjImya7D7QkdrFvyydg4PWu7TPHWl8Toc+RJTOmtvqNPNCsvEU+5C1SLEBRU
-         J6rz5+uKLaWXBefdtIfli7+QQ8tbHYj72cAdfJGk0ruNH4qt04umDSnXpmWHg/OoPXim
-         FlkVrzAAG6r56/OhLonN3UVzScA8tu6uZlbWAMzP6S9QL6l4fGgNo0tlye3wTb09uS10
-         cmx3iGtLSs6ujwd6ymOrJExjdAot0LbiuX9sVJdvqVx8wTkEBCuWw4I9UQh/KChkpeco
-         8rOHFz1vPhMIonjLVi16i1mvs3KqzLdKAzUEJaJ6hyepMtF2Wr8oGO/7RTOIBDWyR8Gh
-         P+UA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796490835; x=1797095635; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        b=L1JdCXUoaVvzVvSxoF8Log7F+hNv/17oP2cJ8kMVdd0Df8kcyBue6Bn5T0PLAU/U5E
-         5g7muhkGz729rbm1yimyhFFM2mRMq1EM31ShHuzhPzGUbtOG7SizZvjPor9+J/I8uj7Y
-         WZJIATVLNRmMG0sIpKTeyIPTPgrOXfbwc+LJ1Yk2U7SGyF06032haa83T/Xc8ncbdnyF
-         o4MkjyVlkpxKPjpGa7UEdWw8GGf9MrNecGMpFeLXg4RK5R2jT6c1SD0OLvzbIJ4wWx38
-         HA/WDmhfmXZawCnI960Zy3jo//h5Qs9EZsD95AuOcm1vuEqCkCtUliCdhZ/pa7r3ioz0
-         Xk6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796490835; x=1797095635;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rEL1B/QLP36U+bdb3FkzjotubtwJRp8mMZ++50pZ7Bg=;
-        b=z0Vm64Ps2jhj8rz6pd+bXCLAvv0TtpMn7UFI7GZHWauZ+uxhD9mJ9w9Kurk93+uqMn
-         fKX+BRLWBWic/NdyHVz+MiHkUdu9npsIu7O1x25bEd8CIZcTBT8xTjFoXjO2fRnGso1U
-         D/8zj+WboHilYJt7FErS3skfImSvBl+m9xYAa/fO2TZpVQsGjLGBX+vi1qGznBXk9uN4
-         KVL4qttpi8nQNeDSfKBxmvdKRLJk7LMoOWk4ZP1Qy+DFJgjsSUWo1dRHxCT47kVQTFql
-         21IllxS3FFkBM87dPrtdJCcMpedxUfcvkdq7zKfwpITFyPmJZakcCWowI7TodvvkYsfW
-         /Iog==
-X-Gm-Message-State: AB4q+uFllMJOlZpenQmd+5Pf6Cf6BcO/igQgK3Eosp0CDtR9OXDOFGS0
-	azxZOCViDcZVi7+zuWxLDaSfnZzfWoz1CzJtsQpTmJcFigpK+GtWY2218c1D33zI4OHbTwrRXR/
-	Vid5TSp5IewS1nSDSrBz/qExFhwyEPXIz+lbYI2ZGDQ==
-X-Gm-Gg: AZFdTZd0wSuN4k7xcsTSKeatG3aL54yAKUFbhTVS+W2HJXfyNOcItjXZMT+Pm7n5E+6
-	Qis8aSca9YLIBmo5EAAZ4yAWmbgJwNoP1tkJu5eZvGqHtjmqxot6yNIb1eCLY1ugHgrJ4LURwCR
-	PcyX+41D/vs7Va0pwTI8r8uDlC70Lcih+MW3wsBlXG2aVox9D7SE5GdpLMs1QmBH6pduEkc4YIf
-	NNGbK3606gVEznff7drrr4/jiNetHxS3uYrxW36JsmzTmoq8VWddcFklw0R8AZ3vJ1kENMtnS1W
-	KboAXqm/G5ZLIah+p44WT4tQNAqOrnU8rVicAlKAdLmmo3vYA78eAqUCPHi1Da2Hh77FNVLAqVT
-	IuRjoBqIfsIFSmNWYq27I4KpdLWmFjvjc+jAg77y1TJPLE/eMN1GsEICSH/pd7uCctPiIgDFFrR
-	zMSM/Aroj5xcDMb2C1Ka/CEI9D3uU+jAWiiS//eZK7cKMAplt98YTMzFiQ8i3uSSYwZJ9WqCa5s
-	IWo43kd0xKg83b//MlbrKGTaNN37rV4QbDfhgvDqiXrNguw+g0=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzbQ+SBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FDA1F00936;
+	Sat,  5 Dec 2026 17:20:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491244;
+	bh=chXBKNUtsuwNV+MoiLKi8//rixMQDv2/Av3d0oG2K2M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JzbQ+SBMeH1QMqc8O+etaRoG0IckTaTcT0H+nhAl72effFeudbuBIa1f1C2R5Y0pj
+	 3jF5uYp8AotcRRKs1KAnpV0nmxDeiK91zMbD+BBoroF/agQgG76mGyRednOf8HShAZ
+	 WGgYTa7pb+mOBSqaULUo9DchS5KsTm3l10QzgNeIC0ZAy28NgxRmPIe8cqFsuC9uDF
+	 mr5lwCog5Qo5wSKBGRTpDOxICg1WCZaTcf29M7ifgpAXmLvujDrcRlshLBCrhJlscH
+	 OKnTI2xWiGimVL9gusB1poQsBHxtI8VbYoPDOeL9WJViioVFvEL0Fb7QtR++k6ro1+
+	 Z9PK8cvubm8Ag==
+Subject:
+ Re: [PATCH net] net: ps3: Unregister Ethernet when wireless probe fails
+From: netdev-bot+sashiko@kernel.org
+To: fuwh1120@163.com
+Cc: geoff@infradead.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+ ritesh.list@gmail.com, sshegde@linux.ibm.com, mokuno@sm.sony.co.jp,
+ dcbw@redhat.com, jeff@garzik.org, linville@tuxdriver.com,
+ netdev@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Date: Sat, 05 Dec 2026 17:20:43 +0000
+Message-ID: <179649124305.3146.2081352787535255828@kernel.org>
+In-Reply-To: <20261204164508.2083305-1-fuwh1120@163.com>
+References: <20261204164508.2083305-1-fuwh1120@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,57 +66,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6000:24c9:b0:4bf:2f54:8389 with SMTP id
- ffacd0b85a97d-4d1e8dbcdf6mr13504786f8f.9.1796490835383; Sat, 05 Dec 2026
- 09:13:55 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 5 Dec 2026 12:13:54 -0500
-From: yealux <azaalijani06@gmail.com>
-Date: Sat, 5 Dec 2026 12:13:54 -0500
-X-Gm-Features: Aa3M54q9yLVOrgRqrx4vE8O8R7YH_BYzxf55JK5sj_v2m-43Cmron-e8Wev5ZLI
-Message-ID: <CAMr8Ngr05M4bD_PbgLRYBNAkS2VAK8uYv7J3VBXj+BEdyS99fw@mail.gmail.com>
-Subject: [PATCH] net/sched: em_meta: reject out-of-range INT shift values
-To: jhs@mojatatu.com, jiri@resnulli.us
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	stable@vger.kernel.org, syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
 
-The meta ematch stores the shift values from the userspace-supplied
-header without any validation. When a packet is classified,
-meta_int_apply_extras() shifts an unsigned long by that value, so a
-shift of 64 or more is undefined behaviour and triggers a UBSAN
-shift-out-of-bounds splat.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Reject such configurations in em_meta_change(): if either value is
-of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
-the invalid filter is never created. Reproduced with the syzbot C
-reproducer: UBSAN splat before this change, clean run after.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: yealux <azaalijani06@gmail.com>
----
- net/sched/em_meta.c | 5 +++++
- 1 file changed, 5 insertions(+)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/net/sched/em_meta.c b/net/sched/em_meta.c
-index 48bdd77df..608b78c9a 100644
---- a/net/sched/em_meta.c
-+++ b/net/sched/em_meta.c
-@@ -936,6 +936,11 @@ static int em_meta_change(struct net *net, void
-*data, int len,
- 	memcpy(&meta->lvalue.hdr, &hdr->left, sizeof(hdr->left));
- 	memcpy(&meta->rvalue.hdr, &hdr->right, sizeof(hdr->right));
+- [Medium] In ps3_gelic_driver_probe()
+  (drivers/net/ethernet/toshiba/ps3_gelic_net.c), the new wireless-…
 
-+	if (meta_type(&meta->lvalue) == TCF_META_TYPE_INT &&
-+	    (meta->lvalue.hdr.shift >= BITS_PER_LONG ||
-+	     meta->rvalue.hdr.shift >= BITS_PER_LONG))
-+		goto errout;
-+
- 	if (!meta_is_supported(&meta->lvalue) ||
- 	    !meta_is_supported(&meta->rvalue)) {
- 		err = -EOPNOTSUPP;
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a use-
+  after-free on the very teardown path the patch fixes.
+
+--
+
+net: ps3: Unregister Ethernet when wireless probe fails
+
+This patch adds an unregister_netdev() call on the wireless probe
+failure path in ps3_gelic_driver_probe(). The goal is to unregister the
+already registered Ethernet netdev before the shared error unwind calls
+free_netdev().
+
+> diff --git a/drivers/net/ethernet/toshiba/ps3_gelic_net.c b/drivers/net/ethernet/toshiba/ps3_gelic_net.c
+> index d35d1f3c10a18..dc660326bc122 100644
+> --- a/drivers/net/ethernet/toshiba/ps3_gelic_net.c
+> +++ b/drivers/net/ethernet/toshiba/ps3_gelic_net.c
+> @@ -1801,6 +1801,7 @@ static int ps3_gelic_driver_probe(struct ps3_system_bus_device *dev)
+>  	result = gelic_wl_driver_probe(card);
+>  	if (result) {
+>  		dev_dbg(&dev->core, "%s: WL init failed\n", __func__);
+> +		unregister_netdev(netdev);
+>  		goto fail_setup_netdev;
+
+[Severity: Medium]
+Can card->tx_timeout_task still be pending or running when the unwind
+frees the card?
+
+gelic_net_setup_netdev() has already registered eth0 by the time
+gelic_wl_driver_probe() runs, so userspace can bring eth0 up. If the TX
+watchdog then fires, gelic_net_tx_timeout() queues the driver-owned
+work:
+
+	atomic_inc(&card->tx_timeout_task_counter);
+	if (netdev->flags & IFF_UP)
+		schedule_work(&card->tx_timeout_task);
+
+unregister_netdev()->dev_close() stops the core watchdog timer. Neither
+it nor gelic_net_stop() cancels tx_timeout_task. The unwind then
+reaches:
+
+fail_status_indicator:
+	ps3_system_bus_set_drvdata(dev, NULL);
+	kfree(netdev_card(netdev)->unalign);
+	free_netdev(netdev);
+
+If the work is still pending, gelic_net_tx_timeout_task() calls
+container_of() on the freed card and reads card->netdev[0]->flags.
+
+If the work is already running inside
+gelic_net_open()->gelic_card_up(), it can turn the IRQ mask, RX DMAC
+and NAPI back on while the unwind is freeing the descriptor chains.
+
+ps3_gelic_driver_remove() waits for this work before it frees the card:
+
+	wait_event(card->waitq,
+		   atomic_read(&card->tx_timeout_task_counter) == 0);
+
+Should this path have a matching step, such as
+cancel_work_sync(&card->tx_timeout_task) after unregister_netdev()?
+
+To hit this window, eth0 has to be opened and the watchdog (5*HZ) has
+to fire while gelic_wl_driver_probe() is still running. That may be
+hard to trigger in practice.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the unwind that this
+path now reaches appears to have a use-after-free of card->napi.
+
+The card is kzalloc'd separately from the netdev, and napi is its first
+member. gelic_ether_setup_netdev_ops() links it into the netdev:
+
+	netif_napi_add(netdev, napi, gelic_net_poll);
+
+The error tail then frees the card before it frees the netdev:
+
+	kfree(netdev_card(netdev)->unalign);
+	free_netdev(netdev);
+
+free_netdev()->netdev_napi_exit() walks dev->napi_list and calls
+__netif_napi_del_locked() on &card->napi. That function runs
+test_and_clear_bit() on napi->state, hrtimer_cancel(&napi->timer) and
+list_del_rcu(&napi->dev_list), all on the card that was already freed.
+
+ps3_gelic_driver_remove(), which is also the .shutdown callback, frees
+in the same order:
+
+	unregister_netdev(netdev0);
+	kfree(netdev_card(netdev0)->unalign);
+	free_netdev(netdev0);
+
+With this patch, the wireless failure path avoids the reg_state
+BUG_ON() in free_netdev() but still reaches this use-after-free. The
+gelic_net_setup_netdev() failure path and every remove and shutdown
+reach it too.
+
+Would it make sense to call free_netdev() before kfree(card->unalign),
+or to call netif_napi_del(&card->napi) before the card is freed? That
+change would be needed in both the probe unwind and
+ps3_gelic_driver_remove().
+
+>  	}
+>  #endif
+
 -- 
-2.56.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204164508.2083305-1-fuwh1120%40163.com
