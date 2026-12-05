@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439936;
-	b=EKB3SXVqtxavuobpwBFJStYTAqTgjXZCnnXYrAr/Yv0w3EAOPA4xY6OFUFwlgXkNW8e6
-	 liHbSU0w+cWKiWU05z+6T6tnEoQY1vcKFmX4BBklbsR77Z4ZV+iL22b/VAGg2ZTW61Dya
-	 IRjt7WWieQqXQZo3PrES/YLIbCFxyvu8jRrs4pVm4Cm6MKfy/Pqhj+OS4L0ZtYr0dCKj2
-	 cEN5CQ8pWP7JVVCP0WVe53U0MEn+gwNlkKHUylBgtqIy/N0EjRMBf/dTiEOyFMc9rEEQC
-	 1bZsWLu1UECNzdlrsxK7xgEVMYwkPmJC6VPiP4LwvLkPQC40pr6hthy1fcnANkjy4kw==
+	t=1796440074;
+	b=186IgnTcOUwRJ3NErnWmd7eH2KyiEOWhoy4ocDJBNJ5Xrql525CNucEofEMhkhzc08RL
+	 5WohQ9eIIY8O1/d+ai44vTvnvMwFQ55uJ6wbN4u6Vtow3Tf3c2PU480m+/LZaBNvVILzi
+	 tIDWm/dGjTRV6OPjhRqsrE7Bz+VlMF93QfQGpjbEOVz7byNBvWzNY0/zACBopfhopho0P
+	 IvGmz57IJYwplvvIwtUv16bxtrPO3SXqclgl13f0k2gBp9B1msLLOOgUifGs7mxNAnkQq
+	 tDrlYXdJI40R2LK9Xkc3g2DTARCCOurMzHmh9n65D8FZ1rjwQ2Due1M1qxYr2vzeGxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439936;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cDIJjxl4vfXqTQ0/LWYoZKGYh4IgMu+Q+gpbtwgQVlQ=;
-	b=cdsXjwe4aw+qv6PYpeyn3mtEuPWTAAKPwC4bM+hFtsizyHT0JjyeOEANpbDJ6uIEIxVF
-	 N0ogLzU4VvRkIsa4UWhgoUy7liuvTfQUuAdaaUiIRdLF1haKK1FLbTdS8KsJTc09v8uEf
-	 uXyQOyWljSA/hPTmxEIS4PihHgKjbi1pjk+rL/SPlX+s3bvFOsgjSgP9K7xUjgTG9UTFZ
-	 7jeKc0GR7ndr8dn7NDw9s1VeetC+LQJOzV5QNiDbtZlfl6XOzHrx/aK2cEsbCfPsh40ss
-	 xIDzm9ECHKYSNIa60TZD0L7hFsOZDwILj2QY13FTeMXKroDBPAOCKp+XO/Opqi/iFjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796440074;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=GUSXu0itEBE0dyDAyoAeaxGby4zLc/LAHHyvw/TfUYM=;
+	b=Ve56JuCbmn3DGz5zccQjzUty52IdzhljAQVdOCNtzKC16MnBNPxqnERepRZzwzYnzLjV
+	 a7DXrLD8RIV8n82RO32a7NKLVRPm+nbzk+NGmPcMYY0mPzWoog76E3aT60okyLLcq8QYk
+	 E74xCC+q9FORVR2RJTN1h8NiZanO3j9AV+FZA8mCBfDFZQRQyXGqgnmp2IBxGmenRgfDO
+	 ZPTWrVHtDkSRMHU6fYGR7uGQSny0pf7MKWDagxixhyurAZOfMOy8R9ZdgniP6R+sCLDj/
+	 Hrjp//2tKd4KpspstYHoUuc2ARIxu8nXWJ/JXhsYmbVXw3WZZq09wBICLLM/XJ3kyxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+hfv+rk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yo6CjlEB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F63606A33C;
-	Sat,  5 Dec 2026 03:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3A0606A322;
+	Sat,  5 Dec 2026 03:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+hfv+rk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03A6F1F00A07;
-	Sat,  5 Dec 2026 03:05:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yo6CjlEB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DF21F00936;
+	Sat,  5 Dec 2026 03:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439936;
-	bh=cDIJjxl4vfXqTQ0/LWYoZKGYh4IgMu+Q+gpbtwgQVlQ=;
+	s=k20260515; t=1796440073;
+	bh=GUSXu0itEBE0dyDAyoAeaxGby4zLc/LAHHyvw/TfUYM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q+hfv+rkcZz28wU1+VJCzDqLmqxwKtmVEvUr3h4nMw49x+HvuVFBIYm0tnyrtIjoD
-	 Rd3vb89m4N4DhBPwP+fozSNLV3i7wjMJHGEGEAAcvWZWfdQoV6yegPiGldCz2dQDcw
-	 x0ncTuBMzaMIT4IMQYRFBw2O2+FKiZDOHXgJmJZRViXiMJ3PhLmbaaf/ZTweqnuzR8
-	 Z7WSFh253dAzlItlU7Vt79IjkeFLW8AzPBBgS1br9Zos/RDUyTx6FqXm2cO/mMleES
-	 91oem96RknuwTGM5HVdOC+1fitiJSaQeeUw3jeQByayLB4k31GAq1j0HNXM/GSdC5G
-	 uV3gpP2OdIGAw==
-Subject: Re: [PATCH net v7 1/3] net/rds: register the IB transport last
-From: netdev-bot+sashiko@kernel.org
-To: chenaibing@cmss.chinamobile.com
-Cc: achender@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- kuba@kernel.org
-Date: Sat, 05 Dec 2026 03:05:35 +0000
-Message-ID: <179643993556.3146.8810501964132839504@kernel.org>
-In-Reply-To: <20261204022245.381-2-chenaibing@cmss.chinamobile.com>
-References: <20261204022245.381-2-chenaibing@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	b=Yo6CjlEBTguKhrHuCZXayAsviXIaDDXNWLwEWmtXwMRrvHFhcIOUnjOQXQX0BAdUE
+	 2b2wS0Da565Xxd+f7ecL0QalWavSiz74nFsYEXSzFvKjRVFf1I1hRNjmgiBfMEQvRb
+	 N2/bReJ9yFjG3HUdDwM67zU7l6QGPNeNLHwHkBCev1me0QACzFZ8uzspKaz6jBSgoJ
+	 vMTpbyqYFpS40FuYXrLG6vmULyy1SC5/lrjWIKFxrb1pbEocD9TWWKbrkJIWZehDsq
+	 GpDVrGf/QAieHlEUNfFIrk5kPVmy750+Wbb+SCQG1sRsQWCjdBDP5euo+TYYLxevN3
+	 /t+5jvTQEcQgA==
+Message-ID: <799ed917cfdc44e115e5137505950b74348aebb1.camel@kernel.org>
+Subject: Re: [PATCH net v2] net/rds: wake the shutdown waiter after
+ returning the FRWR slot
+From: Allison Henderson <achender@kernel.org>
+To: Zhenwen Liang <zhenwenliang@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org,  linux-rdma@vger.kernel.org,
+ rds-devel@oss.oracle.com
+Date: Fri, 04 Dec 2026 20:07:52 -0700
+In-Reply-To: <20261202172415.2785749-1-zhenwenliang@google.com>
+References: <20261202172415.2785749-1-zhenwenliang@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,70 +66,104 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, 2026-12-02 at 17:24 +0000, Zhenwen Liang wrote:
+> rds_ib_conn_path_shutdown() waits until, among other things,
+> i_fastreg_inuse_count is 0 and i_fastreg_wrs is back at
+> RDS_IB_DEFAULT_FR_WR. rds_transition_frwr_state() wakes it when it drops
+> i_fastreg_inuse_count, but every caller still holds an i_fastreg_wrs slot
+> at that point and returns it later without a wake-up. A waiter that
+> rechecks in between goes back to sleep, and shutdown waits for its 1 s
+> timeout on any architecture.
+>=20
+> Wake the waiter after the slot is returned instead, using
+> wq_has_sleeper() so that the increment is ordered before the wait queue
+> check.
+>=20
+> Allison Henderson pointed out that the sashiko review of a similar fix
+> flagged this site. The analysis was checked, and this patch prepared,
+> with the help of a formal analysis tool we are developing that uses AI
+> assistance; I have reviewed the analysis and the patch.
+>=20
+> Fixes: 3a2886cca703 ("net/rds: Keep track of and wait for FRWR segments i=
+n use upon shutdown")
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Hi Zhenwen,=20
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v2 looks good to me, thanks for working on this!
+Reviewed-by: Allison Henderson <achender@kernel.org>
 
-- [Medium] Commit "net/rds: register the IB transport last" fixes a use-
-  after-free of module memory that users can trigger, but its commit…
+Allison
+> ---
+> v2: Wake the waiter after i_fastreg_wrs is incremented, not in
+>     rds_transition_frwr_state(), where the wait condition cannot hold yet
+>     (Sashiko review). New subject.
+> v1: https://lore.kernel.org/r/20261130164729.981519-1-zhenwenliang@google=
+.com/
+> The other unordered waker, rds_ib_ring_free(), is fixed separately:
+> https://lore.kernel.org/r/20261129024701.277838-1-zhenwenliang@google.com=
+/
+> Compile-tested only (arm64).
+>=20
+>  net/rds/ib_frmr.c | 18 +++++++++++++-----
+>  1 file changed, 13 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac..b6172d8ca43d 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+> @@ -45,11 +45,19 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
+>  		 */
+>  		smp_mb__before_atomic();
+>  		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
+> -		if (waitqueue_active(&rds_ib_ring_empty_wait))
+> -			wake_up(&rds_ib_ring_empty_wait);
+>  	}
+>  }
+> =20
+> +/* Return an i_fastreg_wrs slot and wake rds_ib_conn_path_shutdown(), wh=
+ich
+> + * waits for all slots to be back.
+> + */
+> +static void rds_ib_put_fastreg_wr(struct rds_ib_connection *ic)
+> +{
+> +	atomic_inc(&ic->i_fastreg_wrs);
+> +	if (wq_has_sleeper(&rds_ib_ring_empty_wait))
+> +		wake_up(&rds_ib_ring_empty_wait);
+> +}
+> +
+>  static struct rds_ib_mr *rds_ib_alloc_frmr(struct rds_ib_device *rds_ibd=
+ev,
+>  					   int npages)
+>  {
+> @@ -184,7 +192,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibm=
+r)
+>  	return ret;
+> =20
+>  out_inc:
+> -	atomic_inc(&ibmr->ic->i_fastreg_wrs);
+> +	rds_ib_put_fastreg_wr(ibmr->ic);
+>  	return ret;
+>  }
+> =20
+> @@ -301,7 +309,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+>  		 * before incrementing i_fastreg_wrs
+>  		 */
+>  		smp_mb__before_atomic();
+> -		atomic_inc(&ibmr->ic->i_fastreg_wrs);
+> +		rds_ib_put_fastreg_wr(ibmr->ic);
+>  		pr_err("RDS/IB: %s returned error(%d)\n", __func__, ret);
+>  		goto out;
+>  	}
+> @@ -354,7 +362,7 @@ void rds_ib_mr_cqe_handler(struct rds_ib_connection *=
+ic, struct ib_wc *wc)
+>  	 * before incrementing i_fastreg_wrs
+>  	 */
+>  	smp_mb__before_atomic();
+> -	atomic_inc(&ic->i_fastreg_wrs);
+> +	rds_ib_put_fastreg_wr(ic);
+>  }
+> =20
+>  void rds_ib_unreg_frmr(struct list_head *list, unsigned int *nfreed,
 
---
-
-net/rds: register the IB transport last
-
-This patch moves rds_trans_register(&rds_ib_transport) out of
-rds_ib_init(). It now runs in rds_rdma_init(), after
-rds_rdma_listen_init() succeeds, and the matching rds_trans_unregister()
-moves into rds_rdma_exit(). As a result, rds_trans_get_preferred() can
-no longer find the transport while the module can still fail to
-initialize.
-
-> Register the transport only once the listener is up, so that it is never
-> reachable from a module that can still fail to initialize, and unregister
-> it in rds_rdma_exit() before the transport is torn down.
->
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-
-[Severity: Medium]
-Should this patch carry Fixes: and Cc: stable tags?
-
-The window described in the commit message seems to come from commit
-8d5d8a5fd7f9 ("RDS: RDMA: start rdma listening after init"). That commit
-moved rds_rdma_listen_init() after rds_ib_init(). Before it, nothing in
-rds_rdma_init() could fail once rds_trans_register() had run.
-
-A bind() or setsockopt(SO_RDS_TRANSPORT) can race with a failed load.
-Either call can find the transport through rds_trans_get_preferred() or
-rds_trans_get(), and try_module_get() succeeds on a module in
-MODULE_STATE_COMING. A later rds_trans_put() then reads trans->t_owner
-from the freed rds_ib_transport.
-
-Something like:
-
-Fixes: 8d5d8a5fd7f9 ("RDS: RDMA: start rdma listening after init")
-Cc: stable@vger.kernel.org
-
-The next patch in the series, "net/rds: drop rds_trans_sem around
-laddr_check()", is tagged for stable, and its commit message depends on
-this one:
-
-    The transport is only registered once rds_rdma_init() can no longer
-    fail, so the reference cannot be taken on a module that is about to
-    be freed.
-
-Suppose stable takes that patch without this one. Then
-rds_trans_unregister() no longer waits for a laddr_check() that is
-already running. After a failed init, rds_ib_laddr_check() could then
-run in freed module text.
-
-Could this patch be tagged so that both are backported together?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204022245.381-1-chenaibing%40cmss.chinamobile.com
