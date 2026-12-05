@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796513445;
-	b=TMsOk1HUk4VOrv+aXtFS8Nh7vw02oV1BJrSy7+gHMG2oK7OuE8LrMI/bSmhp/ip3S+f/
-	 +hWamUKk1RPGX3XX0M0fNJpYX0YGuvI6nM5noJKZaPg+WdVzPfMUSPW48eO8mk+lqqQkp
-	 rezBlHH6fmXuC9AKCZp7YjD8d+WoEUWKLqrOoFVrbFp9ykNine/AJuhdhg89SHxppdYC8
-	 zI6PALqXYhioMSJoP01IUbNjk2tJlvfkN8uSCeGkrFyoYsNfrfSdb4tCNjfZM6GVkLs7V
-	 bPku6rkR5AWVw/3tchah7TWuKMgN4GbKSma71fARoYmj7v/5qBZ1HswjgeG6+maSo2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796513445;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VzVXTCPVsFPfrGrUn9cwI2vou1usDNBsBRxOX/4itks=;
-	b=KWq3RZXwn4KLyLSL4r1V6EPyj1E3u9inCT1GHrtwRNUmfLMfKe9jnsf4exW2oeo0+bOo
-	 4CuzmuOSIgtOramO7N9QntoxMRjGeuTfuc+IsvUrpsgguLzleL0zt5x3Wcii7NNS8ACIS
-	 0Dm5YI4fS+WL4+eyrP0ju8gshC5USxgKXJNPhecLzmly+Ba7wOC82BwuzAG+fIYtDilBX
-	 FuwIhkWMwLlSKeydm9YU890AkikM5A735MKqh9VyU6eGW4OcUsPL2CANcfMYt5ddlg9bO
-	 xDj2B8CClQMS1AQHmb/dtqc90rV1heq6e6Rp5ht7yQiPXhxc+AWgg9gimje730ekLug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXsETXS7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796513811;
+	b=Ugd0ggM5MZHuC8YSeZDhsSpsRsa4I+7WkCVoCCYHBqTcIkppvhjzcJ5OaLsWrZqh3z7o
+	 7k7rAB2Fiz/nyWvcukphkO7c2Xg5EA3zGabLE4u8wK5AtghNJd3UA6+mv0F5dXlRuewtr
+	 Ff085gObwTB0IfAtMCUg3/41ccvOF0ZbcbpVxBmPTs2pdKhdEE7+16+qihZTIlHX6g0RU
+	 FYD6x9X1zLAckvXLZXFloktGX+ZBQ6cEGKi0YLUpxexKjbvUOfRzPvHPNpK/c0Z6X3Za9
+	 tbLxu2Z/FaRUvgx3I0/l+BEm00MsUsKs/Nw2qvgp0Q0gaFuU5JxDyiv5mJqUQtOMtpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796513811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tnj+dh7QOpTQdwo4ftri+Dlo2YTsD9yqTB645Af8wk4=;
+	b=IaV3EXqh4t2uYLBwcunq7bm4fPMUJ6kY0HS6187m9sPSHVRD5EzCQpliupTtjKdfixhP
+	 4Cnon2O43D1czrEO5OUrA5Qg7QmvkkJaEpUAew1iSpCpwEAHXZQALqElGGuoTwfrizxbk
+	 BDg7GDRbr86MgyMwNLoQGr02rY5UiI48ex0JLE+xNPWgyRJ0B550PrdLWf0oCU+pvynXb
+	 GmHRECDvcLbXcZ98KejyTxNPXh6lunLZFH163A0qvSecgDaaOiBzGqj43p+mwDqsCcPc6
+	 zi4gmcStgCAgMzfMGLxEOSv/Gb4q9WXH34RqkSdCGOr6tQvnEACrHx8Zvt8ncmlWjlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+QKvD71;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.137
+Received: from mail-qv2-f9.google.com (mail-qv2-f9.google.com [74.125.230.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8590E606A338
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 23:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568CE606A32F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 23:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568CE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXsETXS7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA6A1F00A07;
-	Sat,  5 Dec 2026 23:30:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796513445;
-	bh=VzVXTCPVsFPfrGrUn9cwI2vou1usDNBsBRxOX/4itks=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nXsETXS7m8O9QrmIHF+RsC6kMKCKwXNjLPi5K7qkYF9UYcioMzHFakICVKLYfNPvu
-	 uR1zPQZq3yFbkwUpv+HXIgKuFHohzIjyxbkMIWmBL1oCVsHJJ3voxNzfEhlE52WWAV
-	 5+PtPlIP0BL4DIUzmOvzdjGtQ5XqMQiy8KRnWuRHj7QjVXGPlSHGT5vPINQ7FUaQcn
-	 PxxLGdF3EuVsmj3jqtit8EEXkm3O3HCjB/M0v15Ll6vl4SdDi0Mtb+cEN9SzE2Fhgg
-	 pJtVMGkha8G2tTGbAlOBCOdnn/Gt275e0h50vGzdC8KI55meKBmN89umBMZoNInd5x
-	 YWLTe4U6G3kkA==
-Subject: Re: [PATCH net-next 2/2] net: bcmgenet: add support for NETIF_F_RXFCS
-From: netdev-bot+sashiko@kernel.org
-To: florian.fainelli@broadcom.com
-Cc: netdev@vger.kernel.org, opendmb@gmail.com, nb@tipi-net.de,
- bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Sat, 05 Dec 2026 23:30:44 +0000
-Message-ID: <179651344418.3148.7595047173402615204@kernel.org>
-In-Reply-To: <20261204230048.3554713-3-florian.fainelli@broadcom.com>
-References: <20261204230048.3554713-3-florian.fainelli@broadcom.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+QKvD71
+Received: by mail-qv2-f9.google.com with SMTP id 6a1803df08f44-92116014bf5so23859976d6.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 15:36:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796513810; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i97U7V4Tzwr3m/Lxv0/50VK3sQ7EPYl2LzhlIn+0n7ICYQdWZERxdskDA0dgRPpYOM
+         K1nXcqgAml7jmQ0hdfiHc2Jbv+5VEcQdkdGNlz52hI5Ey9Scl911FdeCrtnL2pqbbOSb
+         YkB6z61t/XZbjxI0MJT4ZRH02lxBh+1uDqzEfJMLJa9qPxe+5kaHO5DLaR5YZxq1+9tH
+         qQmzzGYXcszNtlJ4s84ICrlPIZFQ/87+yKk2pAQnrlZd8xcyL/tnIvr7aPha4BrdOXS7
+         UoeH4xEmms0iW6lXYfh9av1VFvAEIm+QfFfLd4SWUk0j5joWYlKecnEqyHCxTTUGwl9W
+         Yj/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tnj+dh7QOpTQdwo4ftri+Dlo2YTsD9yqTB645Af8wk4=;
+        fh=Yk0fOXaARS/Bgsr9LPGKM25qz9PExq94n++UnW5QWgo=;
+        b=ooET7dVlmyMMj3oZxkzuYOvj92ydSV0rWULyc3Z1GaAgQZEnxXhvJSliQxjwApJbW9
+         qdFYqVhBrPaDsAcGfnqZFoAGHoqVe5fuiOEnEYlJLlL/a6gnZbXxwszmR051o3kN4LJh
+         BiUeMY568HA6JtKmRiboMhbufZ5l/R/Qj1l/u+v8yENGB3h6Ov/OwiIX6+su9oUXyNPo
+         KqMQINaJiPWM0wo/Vf2gCQg/zdWTTxhFa81edeTmfOyDpFJydl52k4V5uNvK0D7dhbEs
+         t+BN5doYz7JuPDGXx7zuyvVpXJ4JwyZiRvOVr8Z6YjVpnLogf2QH2hCMIu5jjgQ/znmr
+         pqrg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796513810; x=1797118610; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tnj+dh7QOpTQdwo4ftri+Dlo2YTsD9yqTB645Af8wk4=;
+        b=S+QKvD71GFn6Vddyd5cmTMpPnrI6JLvLEXhjP7MkL+NUUjPMNs+fYn9aptX3etFuMi
+         YJeruryxBYnafScvE4Aeah2C3etZVVuanQQcgMCNvecAq05YA0OYMxmUU2lIXu0SZBDO
+         oRsRgwGQYe2DUh2wWuZepKLc+g6Ztw1g1BJf4rZ9p+ihlja0lKuofJnMM2ZRo8uhRgIW
+         aa0rEay+pBwI14WnTz5Atm0kiCbH8ZQDcteQOJWxYKjeJd/6WW///+V9c7jbbcng6+Dy
+         BC824cMeAUUbvX3pEZZ6SfqbDqc4iHpKd8OaJIbbTymffCa8u2gVe/62aFnAkI11gQdx
+         O9aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796513810; x=1797118610;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tnj+dh7QOpTQdwo4ftri+Dlo2YTsD9yqTB645Af8wk4=;
+        b=R2xwRVX0YyUCBE3Z4o/Bv42PZEsj/v9Q57Clzpr3u0uOpTo70MO9jQ85kRma4h7b93
+         wRaGmkTlxMH7lLYWB9CKjwgzQFfBplRhhoI5PZwnvnIYYHVdDGfvwGwgdqRi1VWOGZxl
+         4tVyd+LtQ46MA0X/pBARwTFpU7ocyyFvUjz5z6nK0a+v4RHsh5kRC/oy1z81eWR+2v6x
+         ZgHTL6pihKH+8RmIpVwiMkY9YKDpbvch6r086byt6R4waZrK13RZbky+0W37/PYxHbrn
+         Rrm7ptTUml2ubugxCyavmoM0YRoYenExCOZoEjS66gqJ79Xy+SmxPIQPLjT9onokuw3N
+         PzlQ==
+X-Gm-Message-State: AB4q+uEZQVIqffJ7p158QUQKtDwTB0EI1KcLOXVhhekqVGqyE8JCpB5g
+	nvwM/KjCV/PhFgJS7tkCQZmsTp8ygpK80JRBi3K39pKw5z3+lCYuaqvZhn0/6esgTOtxrRsL4XQ
+	TPjBalVdVhfpg6onXSAm4Ot9Gti6b2As=
+X-Gm-Gg: AZFdTZfq0fnGVR9dxDUjh/EeWiajbq9cE4N6vw28EAwZayEmDQhTsucGNtKXCxCo98z
+	x5bUi1v//f0AUZBoE7Y74FEW8Tyw7NfKAfhCCriH0H0buE224D4BDCDxSPhzKa65rRcIE/EOHom
+	ZELeXNbHp7d3l9dZC5PR4bUKVdh6Xqc7dnl4PLO7Uu55rG56Q7g5+5KPmgraNG9AOqIZ+w2VvNr
+	B+tzZhRFQGC6SFtApd1W5b1p61yNJF0xPPZIE9h+XNq3Di3OJPuJcf8H8GlXUkcNFJExSMqZ0KC
+	G8/MmJJtHGl5AiXKehJ4I06PsPAYgbQgc7gw0n7OmWvIuKQgC3d0seDxmHs8kx+SbxnzsATUKpi
+	7w6y6tnmGKPbrYyK9PhR2rDTYKNQSCRnH+jF7gCSfWskOJYwJLqoSOOmAKqi6xJ+pChNmPqdUrv
+	dsRswDDziyrJXHnpTacmMXbA==
+X-Received: by 2002:a05:6214:5094:b0:921:d069:4ee7 with SMTP id
+ 6a1803df08f44-921e2676b3emr99206886d6.45.1796513810311; Sat, 05 Dec 2026
+ 15:36:50 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,176 +104,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205220304.399676-1-enelsonmoore@gmail.com> <179650849788.3307.7597125778374170796@kernel.org>
+In-Reply-To: <179650849788.3307.7597125778374170796@kernel.org>
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Date: Sat, 5 Dec 2026 15:36:39 -0800
+X-Gm-Features: Aa3M54oxidh2qco3OagA5pi9e9TxvZbf1DH2rrZBw88Byg742PB85djqDwT4d7g
+Message-ID: <CADkSEUh47q6Vsq5P+o-jWz2JUfwsDM-R8ow05S0rzedPLYQM_A@mail.gmail.com>
+Subject: Re: [PATCH] net: arcnet: fix packet length calculations in capmode/rfc1051/rfc1201
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, stable@vger.kernel.org, 
+	Michael Grzeschik <mgr@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+[resend of message accidentally sent as HTML]
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+This issue was found by (human) inspection while comparing related
+code across ARCnet protocol drivers as part of refactoring. I do not
+have the hardware necessary to confirm it, but the original fix was
+clearly based on real-world testing, and it was simply never applied
+to these protocol drivers.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Sat, Dec 5, 2026 at 2:08=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrote:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
 
-- [Medium] If NETIF_F_RXFCS is changed on a running interface,
-  bcmgenet_set_features()…
-- [Low] net: bcmgenet: NETIF_F_RXCSUM stays reported active when
-  NETIF_F_RXFCS is on
 
---
 
-net: bcmgenet: add support for NETIF_F_RXFCS
+--=20
 
-This commit adds NETIF_F_RXFCS support to bcmgenet. CMD_CRC_FWD and
-RBUF_SKIP_FCS are programmed from bcmgenet_set_features(), and the FCS
-trim in bcmgenet_desc_rx() is skipped when the feature is on. Changing
-rx-fcs on a running interface is refused with -EBUSY and is applied later
-by a netdev_update_features() call in bcmgenet_close().
-
-> diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-> index 93a773d0ccf34..35a0fe425acdf 100644
-> --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-> +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-> @@ -814,14 +814,40 @@ static int bcmgenet_set_features(struct net_device *dev,
->  	u32 reg;
->  	int ret;
->  
-> +	/* Frames already queued in the RX rings were written with the old FCS
-> +	 * setting and cannot be told apart from new ones, so refuse a live
-> +	 * change. The request stays in wanted_features and is applied by
-> +	 * bcmgenet_close(). Re-applying the current features from open and
-> +	 * resume does not change the flag and is not affected.
-> +	 */
-> +	if (netif_running(dev) && ((features ^ dev->features) & NETIF_F_RXFCS))
-> +		return -EBUSY;
-
-[Severity: Medium]
-Does this block every other feature change on the device while an rx-fcs
-request is pending?
-
-The comment says the refused RXFCS bit stays in dev->wanted_features.
-__netdev_update_features() rebuilds the candidate set from wanted_features
-on every call and passes the whole set to ndo_set_features. On error it
-leaves dev->features alone for every bit:
-
-net/core/dev.c:__netdev_update_features() {
-    ...
-	if (dev->netdev_ops->ndo_set_features)
-		err = dev->netdev_ops->ndo_set_features(dev, features);
-	...
-	if (unlikely(err < 0)) {
-		netdev_err(dev,
-			"set_features() failed (%d); wanted %pNF, left %pNF\n",
-			err, &features, &dev->features);
-		...
-		return -1;
-	}
-    ...
-}
-
-So after "ethtool -K eth0 rx-fcs on" on a running eth0, every later update
-carries the same RXFCS difference and gets -EBUSY here as well. That
-includes user toggles such as "ethtool -K eth0 gro off", "sg off",
-"rx off" and "tx off". It also includes updates the stack makes itself,
-for example:
-
-netif_disable_lro()
-    dev->wanted_features &= ~NETIF_F_LRO;
-    netdev_update_features(dev);
-
-which runs on bridge enslavement or when IP forwarding is enabled, and the
-upper/lower feature syncs.
-
-None of these take effect until bcmgenet_close() runs, or until the
-rx-fcs request is withdrawn. Each attempt logs "set_features() failed
-(-16)" through netdev_err. The -1 return also makes
-netdev_update_features() send a spurious NETDEV_FEAT_CHANGE.
-
-The commit message says:
-
-    so a change on a running
-    interface is refused with -EBUSY.
-
-Userspace never sees -EBUSY here. ethtool just reports requested and
-active features that do not match.
-
-Would it work better to pin NETIF_F_RXFCS to its current dev->features
-value in an ndo_fix_features callback while netif_running()? Other bits
-would still apply, no error would be logged, and the deferred change
-would still be picked up by the netdev_update_features() call in
-bcmgenet_close().
-
-> +
->  	ret = clk_prepare_enable(priv->clk);
->  	if (ret)
->  		return ret;
-
-[ ... ]
-
-> @@ -3552,6 +3581,11 @@ static int bcmgenet_close(struct net_device *dev)
->  
->  	clk_disable_unprepare(priv->clk);
->  
-> +	/* Apply a feature change, e.g. NETIF_F_RXFCS, that was refused while
-> +	 * the interface was running. The device is not running anymore.
-> +	 */
-> +	netdev_update_features(dev);
-> +
->  	return ret;
->  }
-
-[ ... ]
-
-> @@ -2461,12 +2487,15 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
->  		skb_reserve(skb, GENET_RSB_PAD);
->  		__skb_put(skb, len - GENET_RSB_PAD);
->  
-> -		if (priv->crc_fwd_en) {
-> +		/* Strip the FCS unless the user asked to receive it */
-> +		if (priv->crc_fwd_en && !(dev->features & NETIF_F_RXFCS))
->  			skb_trim(skb, skb->len - ETH_FCS_LEN);
-> -		}
->  
-> -		/* Set up checksum offload */
-> -		if (dev->features & NETIF_F_RXCSUM) {
-> +		/* Set up checksum offload. The hardware checksum excludes the
-> +		 * FCS, so it cannot be used when the FCS is passed up.
-> +		 */
-> +		if ((dev->features & NETIF_F_RXCSUM) &&
-> +		    !(dev->features & NETIF_F_RXFCS)) {
->  			rx_csum = (__force __be16)(status->rx_csum & 0xffff);
->  			if (rx_csum) {
->  				skb->csum = (__force __wsum)ntohs(rx_csum);
-
-[Severity: Low]
-With rx-fcs on, this branch is never taken, so no frame is handed up
-with CHECKSUM_COMPLETE. NETIF_F_RXCSUM is still set in dev->features,
-though, so "ethtool -k" keeps reporting rx-checksumming: on while the
-offload is in fact disabled for every received frame.
-
-The core does not resolve this for the driver. netdev_fix_features()
-only drops NETIF_F_LRO and NETIF_F_GRO_HW when NETIF_F_RXFCS is
-requested and leaves NETIF_F_RXCSUM alone. bcmgenet_netdev_ops has no
-ndo_fix_features, so nothing else clears it either.
-Documentation/networking/netdev-features.rst says this kind of
-dependency between features belongs in ndo_fix_features.
-
-Reception still works because the stack verifies the checksum in
-software. The feature state shown to userspace is wrong, and nothing
-tells the user that turning on rx-fcs also costs them RX checksum
-offload.
-
-Could NETIF_F_RXCSUM be cleared in an ndo_fix_features callback
-whenever NETIF_F_RXFCS is set? That keeps ethtool -k accurate. The bit
-comes back from dev->wanted_features on its own once rx-fcs is turned
-off, and the extra NETIF_F_RXFCS test in bcmgenet_desc_rx() can go
-away. That callback could also be where the live NETIF_F_RXFCS change
-is held back, instead of the -EBUSY in bcmgenet_set_features().
-
-If you would rather keep the offload with rx-fcs on, is it practical
-to fold the four trailing FCS bytes into skb->csum before setting
-CHECKSUM_COMPLETE?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204230048.3554713-1-florian.fainelli%40broadcom.com
+Ethan
