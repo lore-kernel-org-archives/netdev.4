@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444394;
-	b=GCbRzW1bby/dWLUi54RMYdgPzQ1lUyzUZC4I34dWUQeAUmpmZjICUo6uQq8mV7/u5EJo
-	 WNwiMidC2i2HpJ/abI1U3HN5qP2hzX/eAN1HAgeBA3fF2l28hhSCweS6ch5+HaqfL2d8H
-	 zgPIy7ZmsnUlKHHUn+xll3BAbqFzHmKTDOXP6zm/5OjFgB/dQmO2+VS9mbNHHdGHlVbAr
-	 c+eM9IPP1dsKzs/99vXKKJQWIuUNOieH8Pq5AcG7IKqWGO/CTjY43kZ+8HPcfrujUhiCH
-	 qum9mwAm2SacIopcK2LCP64VAOWfFlKr/by5ShiO7BcPIjLYEU8e1uBlhQby93AmmMA==
+	t=1796444770;
+	b=GhcXC7PHyT6jGaog4Sy+aGjy812p1RJizQJkzcuzlX++nOIDCExW2cGKmtkyKBobHLKS
+	 r3U/cOFIWqYWyi02N3eew8PNo3LtuFYX/STznIT62TBb+HfyErvSSfurnBvU6D2Sj7JD6
+	 fgzCoxQRRO81OQes+8ZiTCTi5ScffP45aa8c0QnJ9wzPJ/TnEndxUUc8wa9NEIyjrAayX
+	 JDeZG/aKSo3HIKm6ni9imhErbTte39eIKOK/1InK6HVtSvEVUX5fw0u4b3fF/OKhbDP1+
+	 PgBEipXRgAT8RAgJHryPkkbAiu8Rmp8gNPa7li9hTkFq3mCWsXdDjTvXi2Jc7gneyzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444394;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=gBhn/6euVK81T0Mf4AyE5o0zt904TSAgUHhSBsburaM=;
-	b=KS8wxXBl6N3Q2q6ERGas2BvZMYpUn1ypsn21nQ43l/SV96IpP89sqIwOqGAn6yiq64VJ
-	 0XE6+HoFCdBubD/amK43JmxnK7fT5/clYeO2AcQvDxoj8yriqVvrrFP38U2EK0MA53wDS
-	 EH6sk6CjUqXmh4sF7aLQJCl4Bv0JtzFGWBi38c7vaJThLUaBlIXyLkEHeJdSDrmlqWjSb
-	 d1Q/3JyNizjPk3QjUXqDckhrLxkyhzgdNz32+6sJTKxidyWZ3RY0FjxyTokoiPDf0gVns
-	 t8WaDV96gTCKaSyptY2J6iYw9Q1AxtYqNSDWK9sS8DzUCeJyintu7nnZtmVN3fiTfhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444770;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=q5bLvH8Xd/oEyOii2zm+t9YHzdFu3xpni4k+WfVlRCo=;
+	b=SrHpruzxzYkrTdF7hcaV0VplEd2efhcfXATvSf+Q3yMSKfKWrdqMqXG2+nHav0jCENvo
+	 sptURkyiVnqxD4SNhpslw0WFofjcpedMA8M3pTLQ6XqPuDFjIvCjUw/4P6Lg+SJ1cHc7b
+	 talMRecfgVZiL4N4yigH4ot272WMn+SyxKWQh9siColVBr4Rolex4ZbXYW7PFeDQColy5
+	 twkkLRBnrrtJzddOsgw2+AzTol1Ithxi44EsEz6z+zknTld/+ix74Q8mmW7uk1+ndqzJU
+	 2sXL+s/0QLP1ypgY7qyny9UxJRuACiTflqWeZPqnNhjr5ew1/GsK2ARQKVr9HIOl2MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKnbgk9d;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD50606A697
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 04:19:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD50606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=5OtU2kZj;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jJ7Ru5hR;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBD60606A32F;
+	Sat,  5 Dec 2026 04:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD60606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKnbgk9d
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1093763b3a.0
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 20:19:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796444390; x=1797049190; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gBhn/6euVK81T0Mf4AyE5o0zt904TSAgUHhSBsburaM=;
-        b=TKnbgk9dJcvjuchG6SqEz8znvqQYB8NOHKj4ApPDpNWeSO3wZxfOqxD5Ggvj8WUWaD
-         p65UjbCgtPGpeOPvvhddxHyAGtzS4/IPpAaLxjmzgpS+bqQ3wMblQQnH/DwXI1HzK7Br
-         +51bIdOcYm8J45BnWR9NAuWvA/hhI0T+Rhg/kIdrRAJxTj1pYXGty498TFl+/F5ai8pT
-         qmWI0yLniO7HdrKDQmg064PD2rZBFo66hhTQRq6MsRM6cTD9+GWQHBYL5EDEqX+BgNzS
-         ljDpNdQcKXmGVdzfDc1IV2PHSXopZPrNuc7Beh6e1rYAre72h6PptyIn5g9dXTtELhSh
-         6uFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796444390; x=1797049190;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gBhn/6euVK81T0Mf4AyE5o0zt904TSAgUHhSBsburaM=;
-        b=zrVQ9sIE8AcTw8v9BtBe+AasdRh9mhhIKXXnrqkJF/HGrTKj3MvAjVWQnO1v7ma8iO
-         YCOgD5w9i0yCZmksg9NqABIqV8HKcgni3Y/BWhTCoTjwb6ouSuqLGgmnQLeNNVFauaaW
-         SMTAz459qd5DOKRBrOiavtLSjHbhULT2FRaAZvMA0eo5RApC4nFEpQl/2stBsb41vOBF
-         TzdNOV2H1YS0nOIwtr/C0XgJrG4KZCYdmgjuC5ml+UXAd7mtWq56cdkasm4SQEk4oSF7
-         doVzNe61b0TLWQFNc4aAp2jivoiNSTcBn/nckw7LcXALVlQSIxyjQPBcvT8ZxCtji4Vq
-         UmIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwDSCKfgez+TA2L1GlxTypJ3863U8w8gjwd7u13+zVYRSUpJyf5SaOst1uTc1NVq8hl1o6W6s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91pVCMz6JCG6PwMFO/SIU7sRxrUm7iBk47HLTTkA8AgTjniWI9
-	qSGlXz4TXqvaOGimfvkCZPrwWzZR1pojO70M+RqPmg+X3dsY632Kr+RW
-X-Gm-Gg: AZFdTZfAMw5YG81MSKEMQg/PB3o/l6n1dkMareoPiMkYMwTVFbsM8l5KNERftFt/o8j
-	BmqTkvVu+sh9JqfMyPkLvDHAPzfw5wAP7yABsuniOI7hWnRLQvx95t7hNVyADaixzIy1QOu7rJ5
-	pCq8AddtUp5UPllOvvqdkYile6eMCeG59HwFoZhfH7e9f66XyRTBqly/o1p07Lsb3DTVbtaKVI7
-	pvSG1HU6RlSXXgx5pRmazBOe2dYydFvxvrVh0CwL71ojdMLyGBC/t3RNnezVS+CAqkX/NVcSU3r
-	Hl6XIAfdJQuN5EZbYCL4AXE2ZuUDo4QCxeH0ICAAbAjJDesUudq6AN4w4JZ7Jch5KNP1EiJep2N
-	94XRzngqVPKBNld3QphQAXR4Fk3ICD4HIM/h5T6zLXUFF40PwcSwbY5TdLcYl/aGWLemUu3SzPI
-	MsFIQwvg9NrdmtBB52Jwannh63ZOU2XQgm6UdzVxliLG0PipRJO241wyCnSBbUir7rpcEV16pfE
-	KaMEHEsO7EvEKatt9fUKEieA6X3vJU/BbYWSC8UYk+hiZhYTOu5BPiUs3voRcUPPsFTmtBuFHSq
-	lgO8vX0L7ZQPM71SML1jxX0eSvZmO9KR8gJz7T5ARXjPr8byksF79dFOmdL9/DUS8kPFOPqTg4/
-	x2hULK050Axf5JebMXJXU+bxrmvisLoIIp4+uIJquQPLZwVDho3aioYS6
-X-Received: by 2002:a05:6a00:178d:b0:8dc:c906:5d9d with SMTP id d2e1a72fcca58-8de2cb4c35fmr3443250b3a.20.1796444389926;
-        Fri, 04 Dec 2026 20:19:49 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm2665620b3a.15.2026.12.04.20.19.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:19:49 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 04:19:48 +0000
-Message-Id: <DNCIDZ692S9D.2D3LOO21BE7PI@gmail.com>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <martin.lau@linux.dev>,
- <john.fastabend@gmail.com>, <jakub@cloudflare.com>,
- <jiayuan.chen@linux.dev>, <sd@queasysnail.net>, <kuba@kernel.org>,
- <edumazet@kernel.org>, <ncardwell@google.com>, <kuniyu@google.com>,
- <pabeni@redhat.com>, <davem@davemloft.net>, <horms@kernel.org>,
- <willemb@google.com>, <eddyz87@gmail.com>, <memxor@gmail.com>,
- <song@kernel.org>, <yonghong.song@linux.dev>, <jolsa@kernel.org>,
- <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>
-Subject: Re: [PATCH bpf v2 1/2] bpf, sockmap: Reject a ULP on a socket with
- a psock
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, <bpf@vger.kernel.org>,
- <netdev@vger.kernel.org>
-In-Reply-To: <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
-References: <20261204061110.1929596-1-rhkrqnwk98@gmail.com> <20261204061110.1929596-2-rhkrqnwk98@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=5OtU2kZj;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jJ7Ru5hR
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B54Pgf4009539;
+	Sat, 5 Dec 2026 05:25:47 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 34C9F12287D;
+	Sat,  5 Dec 2026 05:25:38 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796444738; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q5bLvH8Xd/oEyOii2zm+t9YHzdFu3xpni4k+WfVlRCo=;
+	b=5OtU2kZjaQ780kpk45ubRx3lrz3V+o6yUxkpeOMq3eA+Omfn81LMnWBAVPcPtl+TZcZSYW
+	+NqnAi47sn2/0iBQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796444738; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q5bLvH8Xd/oEyOii2zm+t9YHzdFu3xpni4k+WfVlRCo=;
+	b=jJ7Ru5hRTiIXw8t7RT5jNxsDeg0oAOxoUOUB9tmB8LlDZSjNjux2f5cPj/3WLy0LaZjYjT
+	FTBoBM5C4UCZo20oYJ0pUHEmSZ76Fb72BwgmzdESXltiGY4BF/v+G29pJWucRuTxIF6qbj
+	3JrJWL7/sE4zxAb5wuzehid0VUyAggvrE6YSgRFyDpYhGf94VsOq2vCF6V5MrWLB5OlQZp
+	oPgcZ69RY+SWKcrhcRsjo183ec6neQwaQiSCw9u805k1cAbNRbJrDgT3UTtdfBmz6Lz+ao
+	u8AnUDAgMepBk50KySVF5Z5okcmKf6clHAvOdqHkrpGrO0N3e4zH1GbKgwQgPw==
+Date: Sat, 5 Dec 2026 05:25:37 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v6 6/6] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261205052537.7b1e603d74bc9cba165a2818@uniroma2.it>
+In-Reply-To: <20261202-srv6_flavors_endx-v6-6-4e50b828e702@kylinos.cn>
+References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
+ <20261202-srv6_flavors_endx-v6-6-4e50b828e702@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,127 +91,87 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-On Thu, Dec 03, 2026 at 10:11 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> @@ -147,11 +139,26 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
->  	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
->  		goto out_err;
+On Wed, 02 Dec 2026 16:46:32 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
+
+Hi Hangbin,
+thanks for the v6 and for taking in all the points of the v5 review.
+Just one comment below:
+
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
 >
-> -	err = ulp_ops->init(sk);
-> +	/* A ULP and a psock exclude each other. sk_psock_init() checks
-> +	 * icsk_ulp_ops and sets the psock under the same lock.
-> +	 */
-> +	err = -EBUSY;
-> +	write_lock_bh(&sk->sk_callback_lock);
-> +	rcu_read_lock();
-> +	if (!sk_psock(sk)) {
-> +		icsk->icsk_ulp_ops = ulp_ops;
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Extend policy elements to <nodeid:op:act>, with <op> specifying the
+> flavors and <act> selecting the action. Encode the adjacency in End.X
+> SIDs, for example fcff:3::400a and fcbb:0:34a9:: for rt-3 toward rt-4.
+>
+> Add consumed-SRH coverage for End.X. Insert the extra SRH at ingress
+> because End.X forwards through its configured adjacency.
+>
+> Install unreachable routes in table 90 on rt-3 and rt-4 for the hs-1
+> to hs-2 policies (i.a) and (i.c). These routes make the next SID
+> lookup fail if End.X falls back to End, while forwarding via nh6
+> still succeeds. The route on rt-4 in (i.c) covers the NEXT-C-SID
+> shift.
+>
+> Probe kernel support for End.X PSP and skip the End.X tests if the
+> probe fails. Document the packet paths to each test section so the
+> route taken by the traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
+> +# Set up an unreachable route on a router so that a lookup of the next SID
+> +# fails under End, while End.X still forwards via its adjacency (nh6).
+> +# args:
+> +#  $1 - router to configure
+> +#  $2 - adjacent router, or a NEXT-C-SID node list (e.g. "4" or "4>2,2>h")
+> +#  $3 - flavors <op> of the element (e.g. "psp" or "next-csid,psp")
+> +setup_rt_unreachable()
+> +{
+> +	local rt="$1"
+> +	local adj="$2"
+> +	local op_type="$3"
+> [snip]
+> +	case "${op_type}" in
+> +	"psp")
+> +		sid="$(get_rt_sid "${adj}" "psp" "End.X" "${ENDX_PSP_FUNC}")"
+> +		;;
+> [snip]
+> +setup_endx_flv_psp()
+> +{
+> [snip]
+> +	# (i.a) add fcff:4::2af1 unreachable on rt-3 and fcff:2::0af1 on rt-4
+> +	# (i.c) add fcbb:0:42a9:20a9:: unreachable on rt-3 and fcbb:0:20a9::
+> +	#       on rt-4
+> +	setup_rt_unreachable 3 "4>2" "psp"
+> +	setup_rt_unreachable 4 "2>h" "psp"
+> +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
+> +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
 
-My diff had this bug and the next one, sorry.
+The $2 line of the comment looks like a leftover from v5: it still
+says "adjacent router" and gives "4" as an example, while $2 is now
+the node ID of the next SID as the policy writes it, e.g. "4>2"
+(fcff:4::2af1). "4" gives fcff:4::af1, so a new call that passes "4"
+instead of "4>2" would not catch an End.X that falls back to End. The
+calls above already pass "4>2" and "2>h", so the test itself is fine.
+Sashiko flagged the $2 line too. Maybe something like:
 
-TCP clones a listener without lock_sock().
-"mptcp" has ->clone, so it passes the TCP_LISTEN check.
-Any user can call setsockopt(TCP_ULP, "mptcp") on a plain TCP listener:
+#  $2 - node ID of the next SID, as in the policy, or a NEXT-C-SID
+#       node list (e.g. "4>2" or "4>2,2>h")
 
-  CPU 0                              CPU 1, last ACK of a handshake
-  icsk_ulp_ops = &subflow_ulp_ops
-                                     tcp_check_req()
-                                      inet_csk_clone_lock()
-                                       sk_clone_lock() copies the ops
-                                       subflow_ulp_clone()
-                                        old_ctx is NULL
-                                        mptcp_subflow_tcp_fallback()
-                                         ctx->tcp_state_change <- oops
-  subflow_ulp_init(): -EOPNOTSUPP
-  icsk_ulp_ops = NULL
+Could you please fix this comment in a v7? It is a small change in the
+comment, and it avoids a separate follow-up just for this. The rest of
+the patch looks good to me.
 
-Without the patch icsk_ulp_ops of that listener stays NULL.
-
-No ULP needs a socket that listens already.
-mptcp_subflow_create_socket() calls tcp_set_ulp() on a new socket.
-Lets refuse TCP_LISTEN for every ULP.
-"mptcp" on a listener then returns -ENOTCONN, not -EOPNOTSUPP.
-mptcp_connect.c makes that call and checks for -1 only.
-
-> +	err = ulp_ops->init(sk);
-> +	if (err) {
-> +		icsk->icsk_ulp_ops = NULL;
-
-icsk_ulp_ops of a live socket can go back to NULL now.
-getsockopt(TCP_ULP) takes no lock and loads it twice.
-The socket is not connected:
-
-  thread 1: setsockopt(TCP_ULP, "tls")   thread 2: getsockopt(TCP_ULP)
-  icsk_ulp_ops = &tcp_tls_ulp_ops
-                                         if (!icsk->icsk_ulp_ops)
-  tls_init(): -ENOTCONN
-  icsk_ulp_ops = NULL
-                                         icsk->icsk_ulp_ops->name <- NULL
-
-Lets copy the name under rcu_read_lock(), like TCP_CONGESTION does.
-tcp_unregister_ulp() calls synchronize_rcu().
-So the ops stay valid after module_put() in the error path.
-
-Both fixes are below, against the bpf tree without your patch.
-
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376..ba38480 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -4609,22 +4609,29 @@ int do_tcp_getsockopt(struct sock *sk, int level,
- 			return -EFAULT;
- 		return 0;
- 	}
--	case TCP_ULP:
-+	case TCP_ULP: {
-+		const struct tcp_ulp_ops *ulp_ops;
-+		char ulp_name[TCP_ULP_NAME_MAX] = {};
-+
- 		if (copy_from_sockptr(&len, optlen, sizeof(int)))
- 			return -EFAULT;
- 		len = min_t(unsigned int, len, TCP_ULP_NAME_MAX);
--		if (!icsk->icsk_ulp_ops) {
-+
-+		/* __tcp_set_ulp() clears icsk_ulp_ops when ->init() fails */
-+		rcu_read_lock();
-+		ulp_ops = READ_ONCE(icsk->icsk_ulp_ops);
-+		if (ulp_ops)
-+			memcpy(ulp_name, ulp_ops->name, sizeof(ulp_name));
-+		else
- 			len = 0;
--			if (copy_to_sockptr(optlen, &len, sizeof(int)))
--				return -EFAULT;
--			return 0;
--		}
-+		rcu_read_unlock();
-+
- 		if (copy_to_sockptr(optlen, &len, sizeof(int)))
- 			return -EFAULT;
--		if (copy_to_sockptr(optval, icsk->icsk_ulp_ops->name, len))
-+		if (copy_to_sockptr(optval, ulp_name, len))
- 			return -EFAULT;
- 		return 0;
--
-+	}
- 	case TCP_FASTOPEN_KEY: {
- 		u64 key[TCP_FASTOPEN_KEY_BUF_LENGTH / sizeof(u64)];
- 		unsigned int key_len;
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index b58045d..a1c17d1 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -144,7 +144,7 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 		clear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);
-
- 	err = -ENOTCONN;
--	if (!ulp_ops->clone && sk->sk_state == TCP_LISTEN)
-+	if (sk->sk_state == TCP_LISTEN)
- 		goto out_err;
-
- 	err = ulp_ops->init(sk);
-
-But the fixes to sockmap don't seem to end.
-So let's disable it in kconfig.
-
-pw-bot: cr
+Many thanks,
+Andrea
