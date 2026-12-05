@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455476;
-	b=Do4gMrbmpKeXbJEw2p+maVEWTrhbDVzq8vCXP/ivl3catbzJZzXFj0TPIx4Ib/ofHIwk
-	 baGL1Phhmm3kK9pbmOoEd8/de9+EJUI1XBcNRvZD5+gM8wGfU+uXWIPkSvrv69BYAkqkb
-	 3g9A/MIA2zreaVb66udFfeI3ktdY6udzxQzvBpTOEt/NZ6lnf4YWsvtTUbBmd374xxHCs
-	 64Q4VxphF35eqFjbdZR0pW3UpRZbwSSPRGs0L8T9OXU3cVcASa05R4vFy4rA8EZW+Xgmx
-	 mTt5eiHgm2C/Owh7xnvI5zo6KFBizFO3VtkG4nrcluJWdArDKFC44Tvs20jWiY3sKeg==
+	t=1796455557;
+	b=MmX61h6T+v+TIl4532fmDAlB7VlJPWUBkve583TGLcFfuGqNpfivrzL0RqDdppLdRhGb
+	 Yxjh8kUtinn8CwV4uYpVHom9yBAOtBsoart04OvUJjmgaI56v/7qaSfWY/0SFPLEh8GBJ
+	 k1xW+vDab7SpzKRDAt0intUTX5CUQtdA8IE2nEUg9vkeJGKDbKv34vkHZh4e//4guosU1
+	 QjS3t9/UZVe6BUBt3PGdAjv1wXnXs/iYdwLU5/QptWsB+CJ9m2U2VEF4WzNG9biQBGni0
+	 d/0X/KLs039ZaweG/w2fHXtxdvujM4d7UUh5AVwmk8iNjghaYXocK8Kcf5SD00GkDkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-	b=IpqFAaDoab7fu3bAUCEHxapP76cDiPInMcxP8PGoBDMLi06S6yQ+iSciA7cW0BJ8fhYS
-	 pxeo4eX4vk+epVxSeSg7gg5KdR7zXylH1/O1PTZaFhig1NgYGx35Eg9pjZ69OAoGbI1oN
-	 xmWGOQp5ehDj3btqt9WozN2fmN0g+JypI1Dqp+SzaRm5YYQVEtX459xLmJpgVkhZBgXGv
-	 wJpeHANws1jFuxdTwAOXxru0vDYxzBcq1KLtSCyS2JzP08mLdBrytpb0tL51ScxblDF9c
-	 olFJEpZViBeAOqvrMQxsuy1hHw/TKLBe0vcWApz3JDEfC+yuqEAtl72wpLU4XB0sq0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455557;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=70QtFdeg7NrrCSQGlbEbSjd5CsR00Ohb8ekGxTb0nQE=;
+	b=uOJHpVLBNJ9tbJW2tyV+/3pul6yUPtfWgpXXe5qo7jGB6b78eA8J82z3/X4bCREH3vu8
+	 gCYsEupmLIfCzcbO7JvOlzJbv7FYDAeq5MSanuGqZxKq0BaAM+i0u0qH48xEAKc/4bkLh
+	 fDG5fmieaSKLdvHgay/y2yyHEg3qcNp9Gow5uYNMnrtH5OCt3/SMQp6v5c0pjbEJCfwd2
+	 fRb68KQUGRR3evhHZDogGd3nS+M7aMhIIMm2u0pjtOK6DCUlhdK6xCpZdI697jjW2xqzi
+	 p0B2vfNcYfbHiVcnO962DyJ3q/2A66WKt/iO9K1tUDgLjlndKoAqksGJQNnUqolxCXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wBJ8qkm7;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE5xM8vY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABD9606A330
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 07:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABD9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA764606A322;
+	Sat,  5 Dec 2026 07:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wBJ8qkm7
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso658030a12.2
-        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 23:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455476; x=1797060276; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-        b=wBJ8qkm7CEuGiLsgE7iBPNnor5/mFiJXllEU6bTPb1Ii4nBU1yhaHw0IAz2gwd0anM
-         /tvaw2eWLgC1bzI2RX7z6iInwzNTTTR8/D0aKzLHRUeLTmnYhjj/NHKoBOdpe8Lu9e8H
-         7Q4oa8As802HmwTPN+3M+O3y+qCVAlzgJ2/QMN8UsTTUiihq9h3LpCLnNz7z86lkKyKo
-         a4l2aj0rjFpTAZ0oVFCDVqFOunqsbQRmWr2iwiMF0jGnaXSiUD2MgkdLIRq9SVO71Y4u
-         etr7UxdzfajeRzhMXTkpvbnUWhQPa1X3vGXfLp/zj40WadJIw3Qt2Ix4HcZAsYqrC12i
-         o9VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455476; x=1797060276;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-        b=b1mKPGGjGoL+WqtmcyXYriCbmL8pAkfqfZp7tKeSQlwql4nRFmIbCz3eWwpC/IJTqs
-         hwS/WmbZmkXsBo4X4IZHcalPAC4asK42XpMR2siEHWNK7iRn2tUO0CfoqnGeR3auZtOv
-         EFrq+xhkGFEoPTCzN327mKdrYU/frv/a3cm9v7bmrBDodE0EEJZHvhvGX8dJtJrp9Mj8
-         3sDU+R2BS+Y/OB+CY+U7+mVp5Y9gVG9hU54Q8WKkmHqcqd6pz5+LCgD6ifXbS1ERfQOG
-         xrlj9E2l8js/7e/NtTX9je3Y7bKQBTIbn3IG6ivsXDvF9UY48bG+elfo/Dm4YZW6Q/GR
-         exbA==
-X-Forwarded-Encrypted: i=1; AL+hErH+hbk0i+uIXWtaWGVucpLATFQUTGiYACwzO1sO99Lx00Cg1jR4L1S3cfiiCsL4twJ4c3QUgu4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9iIidsprVBianojrK874lP/9jPrGfW6N4lqJE5pILephRR58/+
-	l1vgqxVqeTxyk1ytXH1Q/xwD+a2qY4Z1OIrSCZxXRf3LG1IiuwvPgE5a
-X-Gm-Gg: AZFdTZfIdXDI8lTgUcNmGlVFzdsV/uqD6P+ZntQb4uKeOt3o3H3WqUiOKB4nbaRhDT5
-	Q1Dy3Ds1brdcx2f/bPAQQeCmoi9U6fAisEX48ynGPo6tCA8bM1JhlneKUKsKP5V2goFimz4yvIs
-	U/O4clxbHGnTtuo06jq1zZ7RZ06gl5gBMM6BT2Aw4n2O6uRGJSHpPJwKFI2mFhqgjcc+ZEdbVtf
-	/HV18ku9Y/n7tEACrxCg51f3tM4qwjXkGtvXFGFFyMVdjMUUAjT8Eu5//2rX5VCbFfXAYUSL6/A
-	NQUjYc7ZR61elUKCJ9ew2Kuq9Fulz1cTnhvi0mrKvY8oX5vPnubJecUSngvI3NHO5E4GZ3rK6iT
-	UIlJNGETrK1ckilYT8UNepQWjTP+qilKlLe7eLLj0Zwh82v/czDjiE6xAZP+k8D2ZIGsi1BT37c
-	Vbxd/E/DNImqRiQrflVNxLnvLCaAsYRLutSz3KPSvFKp5AfOb239UIiqt5QRGftt7UU0s5xPwQr
-	RsAVZRfA/li6UUO1vTYsJ48wcXznhjUo1V2MPSvcEA1+tyF1SxcC/ROMqtyL7pKVZXqZMaIBmps
-	uIlEBq+9qG78hW6LXB8ydFtMd5UqX+w7EGihSPoeSz46lWVf0URX++cxcjBTt1MFLT1DpfzNfRg
-	IlaSbq+u2y+PO5k40ksqgwvDPLc0EOLJG/1c=
-X-Received: by 2002:a05:6a21:1f8d:b0:3f4:79fa:414 with SMTP id adf61e73a8af0-4156163d678mr4877487637.13.1796455475336;
-        Fri, 04 Dec 2026 23:24:35 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1234649eesm2689919a12.4.2026.12.04.23.24.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 23:24:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE5xM8vY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98BB1F0092B;
+	Sat,  5 Dec 2026 07:25:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796455557;
+	bh=70QtFdeg7NrrCSQGlbEbSjd5CsR00Ohb8ekGxTb0nQE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CE5xM8vYfnNOP+rduXwD5mGsV9GeHYMIGmjenA+jAFF5aMENCJn2OP/V5SymxS/r5
+	 g+lj9mUVialZN2jVLVHW9HhGr0ejI7lLnPsrwaKDMs9/8jEE9TKD/REan0DwVvnA+V
+	 laroxRrzSxxFMbHhkTMV9VpUEtA0ZqOHmp5k5u4lFBpMmMt6qYcGAL78CweeWM7o57
+	 jv6SoFMwoOrS9qo+WZ5Omgb95NBXn8OLJPg4AXyx7pfPCWFkVfGVs67IeWybfDs/MQ
+	 shTUbUcgCZK/LUzBlkZaut0odN7gvjqyAxbZNEIfYlXR8eejetIQjVXSGBl/ysZA5j
+	 WKkJgvLXWJEmA==
+Subject: Re: [PATCH net v2] net: mpls: clear stale inner state on pop
+From: netdev-bot+sashiko@kernel.org
+To: ljp1205831794@gmail.com
+Cc: aconole@redhat.com, almasrymina@google.com, davem@davemloft.net,
+ dev@openvswitch.org, echaudro@redhat.com, edumazet@kernel.org,
+ horms@kernel.org, i.maximets@ovn.org, jbenc@redhat.com,
+ jiayuan.chen@linux.dev, josef@toxicpanda.com, kuba@kernel.org,
+ littleddfu@gmail.com, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, jiapenglin@tencent.com, stable@vger.kernel.org,
+ corvus@tencent.com
+Date: Sat, 05 Dec 2026 07:25:56 +0000
+Message-ID: <179645555620.3146.4545655418016880741@kernel.org>
+In-Reply-To: <20261204070712.82311-1-ljp1205831794@gmail.com>
+References: <20261204070712.82311-1-ljp1205831794@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,90 +65,153 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 07:24:33 +0000
-Message-Id: <DNCMBFMJW17C.36HNP6GCWA26K@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
- <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>, "Fernando
- Fernandez Mancera" <fmancera@suse.de>, "Junseo Lim" <zirajs7@gmail.com>,
- "Xuanqiang Luo" <luoxuanqiang@kylinos.cn>, "Leon Hwang"
- <leon.hwang@linux.dev>, "Yuqiang Sun" <izaiahsun@gmail.com>, "Peter
- Oskolkov" <posk@google.com>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261122041401.189733-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261122041401.189733-1-jiayuan.chen@linux.dev>
+MIME-Version: 1.0
 
-On Sun Nov 22, 2026 at 4:13 AM UTC, Jiayuan Chen wrote:
-> After an lwt prog pushed an IPv6 header, bpf_lwt_xmit_reroute() hands
-> skb->sk to ip6_dst_lookup_flow(). When the flow has no source address,
-> the lookup reads inet6_sk(sk)->srcprefs, and inet6_sk() is NULL for
-> example when:
->
->  - skb->sk is a request_sock, e.g. for a SYN-ACK.
->  - skb->sk is an IPv4 socket, the IPv6 header was pushed on an IPv4
->    packet.
->
-> KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
-> RIP: 0010:ip6_route_output_flags+0x279/0x4c0
-> Call Trace:
->  <TASK>
->  ip6_dst_lookup_tail.constprop.0+0x26e/0x1050
->  ip6_dst_lookup_flow+0x101/0x1e0
->  bpf_lwt_xmit_reroute+0xc18/0x18b0
->  bpf_xmit+0x28f/0x400
->  lwtunnel_xmit+0x2a7/0x620
->  ip_finish_output2+0xa67/0x1f80
->  __ip_finish_output+0x510/0x7e0
->  ip_finish_output+0x2f/0x320
->  ip_output+0x171/0x3e0
->  ip_push_pending_frames+0x200/0x260
->  raw_sendmsg+0x114c/0x3680
->  inet_sendmsg+0xdf/0x100
->  __sys_sendto+0x3ef/0x500
->  __x64_sys_sendto+0xe0/0x1b0
->  x64_sys_call+0x1375/0x27e0
->  do_syscall_64+0xe7/0x630
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
->  </TASK>
->
-> Pass the full socket, and no socket if it is not an IPv6 one while the
-> flow has no source address.
->
-> Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
->  net/core/lwt_bpf.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-> index 72c86ff2a847..33f710d92106 100644
-> --- a/net/core/lwt_bpf.c
-> +++ b/net/core/lwt_bpf.c
-> @@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
->  		fl6.daddr =3D iph6->daddr;
->  		fl6.saddr =3D iph6->saddr;
-> =20
-> -		dst =3D ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
-> +		if (ipv6_addr_any(&fl6.saddr) &&
-> +		    sk && sk->sk_family !=3D AF_INET6)
-> +			sk =3D NULL;
-> +
-> +		dst =3D ip6_dst_lookup_flow(net, sk, &fl6, NULL);
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Is this still needed? Resend if necessary.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-pw-bot: cr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+- [Low] net: mpls: Fixes trailer cites partial fix instead of originating
+  commit
+
+--
+
+net: mpls: clear stale inner state on pop
+
+This patch extends the inner state invalidation in skb_mpls_pop(). It now
+also fires when the recorded inner network header sits before the current
+network header after an excess pop. In that case inner_protocol is cleared
+and inner_network_header is set to the current network header, so
+ovs_fragment() no longer picks up a negative or stale positive offset.
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..81d101efb8cec 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -6865,12 +6865,15 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	}
+>  	skb->protocol = next_proto;
+>  
+> -	/* The last label is gone, so the inner header recorded by
+> -	 * skb_mpls_push() no longer describes this packet. Drop it, or a
+> -	 * later push keeps the stale offset.
+> +	/* Clear the inner state when the last label is gone or the recorded
+> +	 * inner header precedes the current network header. Point it at the
+> +	 * current network header so consumers cannot reuse a stale offset.
+>  	 */
+> -	if (!eth_p_mpls(next_proto))
+> +	if (!eth_p_mpls(next_proto) ||
+> +	    skb_inner_network_offset(skb) < mac_len) {
+>  		skb->inner_protocol = 0;
+> +		skb->inner_network_header = skb->network_header;
+> +	}
+
+[Severity: Low]
+The Fixes tag points at 78a86d75a70e, but that commit did not
+introduce the stale inner_network_header. It only added the
+inner_protocol clear in skb_mpls_pop() for a non-MPLS next_proto. It
+also carries its own Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO").
+
+The stale offset that ovs_fragment() copies into network_header comes
+from 48d2ab609b6b. That commit started recording inner_network_header
+and inner_protocol on push, but never updated them on pop.
+c66549ffd666 ("openvswitch: correctly fragment packet with mpls
+headers") then made ovs_fragment() consume that value. The excess-pop
+case handled here, where every POP declares an MPLS next_proto, was
+reachable before 78a86d75a70e existed.
+
+With only 78a86d75a70e cited, the stable and CVE tooling will treat
+trees that have 48d2ab609b6b but not 78a86d75a70e as unaffected. This
+fix would then not reach them.
+
+Should this be Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO")
+instead, or both tags? The hunk is written on top of the
+78a86d75a70e condition. Older trees would need either that commit or
+a small adjustment, and a note for the stable maintainers below the
+--- line might help.
+
+[Severity: High]
+Does this fully close the excess-pop path into ovs_fragment()?
+
+After an excess pop with an MPLS next_proto, skb->protocol stays MPLS. The
+bytes at the current network header are no longer an IP header. They start
+MPLS_HLEN or more bytes into the original IP header.
+
+invalidate_flow_key() only touches key->mac_proto, so key->eth.type still
+says IPv4 or IPv6.
+
+ovs_fragment() then does:
+
+net/openvswitch/actions.c:ovs_fragment() {
+    ...
+	if (eth_p_mpls(skb->protocol)) {
+		orig_network_offset = skb_network_offset(skb);
+		skb->network_header = skb->inner_network_header;
+	}
+
+	if (skb_network_offset(skb) > MAX_L2_LEN) {
+    ...
+		prepare_frag(vport, skb, orig_network_offset,
+			     ovs_key_mac_proto(key));
+    ...
+		ip_do_fragment(net, skb->sk, skb, ovs_vport_output);
+    ...
+}
+
+With the new assignment the offset equals mac_len, so it passes the
+MAX_L2_LEN check. ip_do_fragment() or ip6_fragment() is then chosen based
+on the stale key->eth.type, and the shifted bytes get parsed as an L3
+header.
+
+With one excess pop on an IPv4 flow, iph->ihl comes from the high byte of
+the original IP ID, which the sender controls. ip_do_fragment() only checks
+hlen against the MTU:
+
+	hlen = iph->ihl * 4;
+	if (mtu < hlen + 8) {
+
+Nothing bounds hlen by skb->len or skb_headlen().
+
+Could the following setup crash? It uses an Ethernet-framed flow (mac_len
+14) that outputs to an ARPHRD_NONE port with hard_header_len 0. A TUN-mode
+tun is one such port, and ovs_netdev_link() accepts it. Set MRU=68, make
+the garbage ihl 15 (hlen=60), and use a 70-byte frame after the pops:
+
+do_output()
+    70 > mru + vport->dev->hard_header_len (68 + 0), so ovs_fragment()
+  prepare_frag()
+    pulls 14 bytes, skb->len is now 56
+  ip_do_fragment()
+    mtu 68 >= hlen + 8 (68), so it continues
+    ip_frag_init()
+      state->left = skb->len - hlen = 56 - 60, wraps to 0xFFFFFFFC
+    ip_frag_next()
+      skb_copy_from_linear_data(skb, ..., state->hlen) copies 60 bytes
+      out of a 56-byte area
+      skb_copy_bits(skb, 60, ..., 8) fails
+        BUG()
+
+For non-linear skbs, wouldn't the hlen-byte linear copy in ip_frag_next()
+also read past skb->tail into tailroom or skb_shared_info? Those bytes
+would then go out on the wire in the fragment headers.
+
+The commit message says:
+
+  Ethernet ports can also retain positive stale offsets, so a
+  negative-only downstream check is insufficient.
+
+This path still treats a partly consumed packet as IPv4/IPv6. Would it be
+better to refuse to fragment, or to validate the L3 header, once the inner
+state has been invalidated? Pointing inner_network_header at the current
+network header does not seem to stop this.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204070712.82311-1-ljp1205831794%40gmail.com
