@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508249;
-	b=XiWi0RjCEfHi6QiHPpd0NcQF2k7bqzzscrMMnvBwlIe1ccU/E5e79ePIWDVcGRq9oAqY
-	 ZsTZ/uxxy15a2vvUtzB0PuA/NYm5iM0JacbEZCARX951pbg0VmuwNpkvDihPC2n/fKUBQ
-	 PVctZjtbifkK9C6ftPpEHYIfARgUWu41J+quDAZNhSJgMon0TeATpasG954eoNSREphd1
-	 V3GZCrIHLczONZEknH8wjM8Fv412+yPEsgEiiUAj7xcq/dlwtGCq/K5Pvro4e8RvxnKvM
-	 AE2e7BcRKEWSIwqR2PGrpEBbWnmb9qElvD72f1VIb6TyU31f14Ub7K+r6bU+5aQmuoA==
+	t=1796508252;
+	b=uVyHJa8fGIVdMEmxC5o6tS/NfJv0UePU8pV2on6c2u4ORbK6VZsiq3hY8gxLW8EIjUAb
+	 hfQz32hk0w6+USaGDI6s4cmdvqxvBKwNYpRIM4WUCmpm9bdloYGiZIIM1uKrJFeGMXGiv
+	 uOKYlkxFF7IhnA6+VZI9x4J40o9MGylc4WGXqVT3xOmFvwsRTWrcOsDKi4wLKN6rEeQvR
+	 FMNB7LQ+MBL7/HDtooOksXLyDzFWDZHjUWZY7+OK6uedBbx9JTseOeZcYKGYqjvJG3o/Z
+	 oQn2kQRvpYddAEFoPrXPtksmdRElJb3Y+vyj/D07d4/tNXSVjyo+bQA+RGf0VKL6cjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508252;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OFmzy64/jRh59Or4mJ7+Ihx8Tzyt34SEFDjEiaW8l/Y=;
-	b=RYxlrEhxF+4fZlDEzKViOO6zGSjDmmCsBd7agRMac9XAa4Q/J60E1+vTpSIpIn07i7Yq
-	 K5zSJeFlNB3QaaxoHlXI3YS3HipPXQL00osn/T6DMh8EMghf981iIGBZXF/af9k9QmWPt
-	 8Eb5rzw5bIf6eKvMiJ/FlYg8zJVfkgQBJc4YrVimw3My9Qw8B+bCMNRJ/AEqfJ5HojKHP
-	 HdmJQWFLzy8NXcPD8RBvhexHxxdkawQ6E5ySr3TubY2T8kZ5jsYir9oS/boO6j8zdHVas
-	 LAeO7GItEE1jkUcSNLICzyEn9/rAkyojg5ej5/qSHI5CCCUtyojl9xydDcn5wi3jQUw==
+	bh=ZfQNpR/XERKnUQmc5sf+1W3TBOHJkOw/cT1oj/VNFR4=;
+	b=SSkG6+VIa5sRbEwOTtljZs5pxW8iXar8DhJ3RycYxKBroDtCSMx1+Qn/YlLnn5BWhjDC
+	 gnCXjaSuBLMSPV5+vcvlxOTMwFlQlH/b3AYimGXZ4cwFxaNF2D5f4HBJtawfgD3ZxZiDz
+	 VNUE4mrgh1EDWFWSQbsvKAbxrFcIHWbc/8wkWXqwJ7YEYHARfKt9tER00DyG2ymgUghs4
+	 3eIhwkKZCYM9iSSJWRWuPwg9LnKILK5Ky5FOa0tc1A1XDdErBVT9evj4iRmhV2/jdKjg4
+	 Px66Vv5DdSHT1PMjRto6casg6c8JaTNNKFXMcl1rDu7wGFFx2eDSyTnNa+6aiGZ+oUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aivg1cyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEz0gYt9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D13CE606A31F;
-	Sat,  5 Dec 2026 22:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691E3606A31F;
+	Sat,  5 Dec 2026 22:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aivg1cyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8A51F00936;
-	Sat,  5 Dec 2026 22:04:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEz0gYt9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC541F00A07;
+	Sat,  5 Dec 2026 22:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508249;
-	bh=OFmzy64/jRh59Or4mJ7+Ihx8Tzyt34SEFDjEiaW8l/Y=;
+	s=k20260515; t=1796508252;
+	bh=ZfQNpR/XERKnUQmc5sf+1W3TBOHJkOw/cT1oj/VNFR4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Aivg1cyYOm2mghr8ZMMBehkcvPCgiLOp8Ll+vjaTWDwQzE4e2iVBw74gd5TmPe5g+
-	 vB3BAeWk8XNHshtsWsZ7+kWK8IfA3+NZGWoIXCqc/Q+eHhICFovBP9FzfyFRFIvc0/
-	 zzSnt5qsg6F/2nM/ynfOdrv07i+FB0zPtNu7FxEirRT0iOyOTz9dJ9+Ld+Cz0K96nQ
-	 YkrxsVTteVhcL07PBqHYvOY0Lg4DeVFsoBfDPLv5Peb2yF4T+mfXNaIPYzWV3Jtk6P
-	 RZGv+Xx88EvEaULk5R/aybdw+SvpFK++oY96ATYgaOyl/9m2lOL7beXiAjLg2D/CBx
-	 S+tX799OdCDZg==
-Subject: Re: [PATCH net-next 02/10] mptcp: pm: don't drop an RM_ADDR behind a
- pending one
+	b=gEz0gYt9GTr/lvG72h2YEnxzAacBjQd6elGHpkCZHEjLw2ajoytoiopVHYz5JCpqL
+	 C+9cxLpPJ9bUJnPyLsMoNJBlSjnv/usS88YQgyL0E0N1kQ0/H8YNqrE2CjnBZjJo+c
+	 zP/zzjB5slRZ5NYQ+NPrnj9Qtr7/I4Su73N/NccQqCUXuhdp6C/1kkyki+8Bd6fhwf
+	 3ik0wDRB4F7sDCD8129eztPuw/iMx6+YtE5DXzSDSgs6nEVtOxAzjCnYWB+tXaEdZI
+	 jCALcYW//wCLbNnf0RMv3v60S6nspqGdFiYX37kgk1qBX7rURC99qz83kZ8Ryr4aS+
+	 HmIt8n7zxxkSA==
+Subject: Re: [PATCH net-next 05/10] mptcp: annotate lockless access to
+ msk->scaling_ratio
 From: netdev-bot+sashiko@kernel.org
 To: matttbe@kernel.org
 Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
  horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org, fw@strlen.de,
  netdev@vger.kernel.org, mptcp@lists.linux.dev,
  linux-kselftest@vger.kernel.org
-Date: Sat, 05 Dec 2026 22:04:08 +0000
-Message-ID: <179650824815.3148.6653715043111591603@kernel.org>
-In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-2-1449de51adae@kernel.org>
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-2-1449de51adae@kernel.org>
-X-sashiko-severity: Medium
+Date: Sat, 05 Dec 2026 22:04:10 +0000
+Message-ID: <179650825092.3148.6699175124212588959@kernel.org>
+In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
+References: <20261204-net-next-mptcp-misc-feat-7-5-v1-5-1449de51adae@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,142 +66,64 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The fix only works while all pending ids fit in one RM_ADDR-
-  sized list.
-- [Low] mptcp_pm_rm_addr_received() (net/mptcp/pm.c) now skips
-  mptcp_event_addr_removed() for any id that does not fit in the full…
+- [Low] The Fixes: tag names d2000361e4dd ("mptcp: better mptcp-level RTT
+  estimator"), but lockless access to msk->scaling_ratio started…
 
 --
 
-mptcp: pm: don't drop an RM_ADDR behind a pending one
+mptcp: annotate lockless access to msk->scaling_ratio
 
-This patch changes mptcp_pm_rm_addr_received() so that an RM_ADDR that
-arrives while the PM worker still has a previous one pending is appended
-to rm_list_rx instead of being dropped. Ids that do not fit in the
-MPTCP_RM_IDS_MAX sized list are still dropped and counted as RmAddrDrop.
-MPTCP_EVENT_REMOVED is now only sent for the ids that were stored.
+This patch adds READ_ONCE()/WRITE_ONCE() annotations to msk->scaling_ratio.
+The writer is mptcp_rcv_rtt_update(), which runs in BH. The readers are
+mptcp_win_from_space(), mptcp_space_from_win() and the mptcp_rcvbuf_grow
+tracepoint. The race was reported by KCSAN between mptcp_cleanup_rbuf()
+and mptcp_data_ready().
 
-> diff --git a/net/mptcp/pm.c b/net/mptcp/pm.c
-> index fd8dc1132ad15..dacd3cf358f5a 100644
-> --- a/net/mptcp/pm.c
-> +++ b/net/mptcp/pm.c
-> @@ -843,17 +843,30 @@ void mptcp_pm_rm_addr_received(struct mptcp_sock *msk,
->  			       const struct mptcp_rm_list *rm_list)
->  {
->  	struct mptcp_pm_data *pm = &msk->pm;
-> +	bool drop = false;
->  	u8 i;
->  
->  	pr_debug("msk=%p remote_ids_nr=%d\n", msk, rm_list->nr);
->  
-> -	for (i = 0; i < rm_list->nr; i++)
-> -		mptcp_event_addr_removed(msk, rm_list->ids[i]);
-> -
->  	spin_lock_bh(&pm->lock);
->  	if (mptcp_pm_schedule_work(msk, MPTCP_PM_RM_ADDR_RECEIVED))
-> -		pm->rm_list_rx = *rm_list;
-> -	else
-> +		pm->rm_list_rx.nr = 0;
-> +
-> +	/* the worker may not have got to the previous RM_ADDR yet */
-> +	for (i = 0; i < rm_list->nr; i++) {
-> +		u8 id = rm_list->ids[i];
-> +
-> +		if (!memchr(pm->rm_list_rx.ids, id, pm->rm_list_rx.nr)) {
-> +			if (pm->rm_list_rx.nr == MPTCP_RM_IDS_MAX) {
-> +				drop = true;
-> +				continue;
-> +			}
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/634
 
-[Severity: Medium]
-Can ids still be lost for good here? rm_list_rx is a struct mptcp_rm_list,
-which only has room for MPTCP_RM_IDS_MAX (8) ids:
-
-include/net/mptcp.h:
-struct mptcp_rm_list {
-	u8 ids[MPTCP_RM_IDS_MAX];
-	u8 nr;
-};
-
-Remote ids, however, cover the whole u8 range (MPTCP_PM_MAX_ADDR_ID is
-U8_MAX).
-
-Suppose a peer sends several RM_ADDR options in separate packets. They
-are all handled through mptcp_incoming_options()->
-mptcp_pm_rm_addr_received() before mptcp_pm_worker() gets to
-mptcp_pm_rm_addr_recv(), and together they carry more than 8 distinct
-ids. In that case every id after the 8th takes this continue.
-
-The worker only copies what was stored:
-
-mptcp_pm_rm_addr_recv() {
-	struct mptcp_rm_list rm_list = msk->pm.rm_list_rx;
-	...
-}
-
-RM_ADDR is not retransmitted, so mptcp_pm_rm_addr_or_subflow() never runs
-for the dropped ids. Wouldn't the subflows to those remote addresses stay
-open? That is the symptom the commit message describes ("The subflows to
-the second address stay").
-
-A Linux peer is unlikely to do this, because mptcp_pm_remove_addr()
-refuses a new RM_ADDR while one is still pending. A non-Linux or
-misbehaving peer could do it, though.
-
-The commit message says "Only the ids that do not fit in the list of
-MPTCP_RM_IDS_MAX ids are dropped", but it does not say the loss is
-permanent.
-
-Would a pending bitmap of MPTCP_PM_MAX_ADDR_ID + 1 bits work here, like
-the existing id_avail_bitmap in struct mptcp_pm_data? It is 32 bytes and
-covers the full id space. It also removes duplicates by design and would
-never need to drop an id.
-
-> +			pm->rm_list_rx.ids[pm->rm_list_rx.nr++] = id;
-> +		}
-> +		/* not for the dropped ids, and before the worker acts */
-> +		mptcp_event_addr_removed(msk, id);
+> Fixes: d2000361e4dd ("mptcp: better mptcp-level RTT estimator")
 
 [Severity: Low]
-Because of the continue above, mptcp_event_addr_removed() is now skipped
-for ids that the peer did remove but that did not fit into rm_list_rx.
-Before this patch, every id of every received RM_ADDR produced
-MPTCP_EVENT_REMOVED, even when the list was then dropped.
+Should this tag point to b8dc6d6ce931 ("mptcp: fix rcv buffer auto-tuning")
+instead, or in addition?
 
-The uAPI description in include/uapi/linux/mptcp_pm.h does not tie the
-event to the kernel acting on the id:
+That 2023 commit added the u8 msk->scaling_ratio field and the
+mptcp_win_from_space() helper, which reads the field with a plain load:
 
- * @MPTCP_EVENT_REMOVED: An address has been lost by the peer. Attributes:
- *   token, rem_id.
+net/mptcp/protocol.h:mptcp_win_from_space() {
+	return __tcp_win_from_space(mptcp_sk(sk)->scaling_ratio, space);
+}
 
-The event is also sent in other cases: when no subflow matches, and when
-mptcp_pm_rm_addr_or_subflow() returns early on TCP_LISTEN or an empty
-conn_list.
+It also made mptcp_space() in net/mptcp/subflow.c read the field through
+that helper:
 
-In the overflow case the kernel does not close the subflows, and user
-space gets no event. The only trace is the per-netns RmAddrDrop counter,
-which names neither the connection nor the id.
+	*space = __mptcp_space(sk);
+	*full_space = mptcp_win_from_space(sk, READ_ONCE(sk->sk_rcvbuf));
 
-A userspace PM (MPTCP_PM_TYPE_USERSPACE) would then have no signal to
-update its view of the peer's addresses. It also could not know to issue
-MPTCP_PM_CMD_SUBFLOW_DESTROY itself.
+mptcp_space() is called from __tcp_select_window() on the subflow. It runs
+under the subflow lock or in subflow BH, for example when an ACK is sent on
+receive. It does not run under msk ownership.
 
-The commit message notes "The netlink events are not sent for the dropped
-ids". Should the event still be sent for the dropped ids? If not, should
-the uAPI documentation describe this new condition?
+The writer added in that commit lived in mptcp_rcv_space_adjust(), which
+runs in process context with the msk owned:
 
-[ ... ]
+	msk->scaling_ratio = scaling_ratio;
+
+So the subflow-side reader and the msk-side writer were never serialized,
+even before d2000361e4dd. That later commit moved the writer into BH via
+mptcp_rcv_rtt_update(). It also exposed a second reader,
+mptcp_cleanup_rbuf(), which is the one in the KCSAN splat.
+
+With the current tag, stable trees that carry b8dc6d6ce931 but not
+d2000361e4dd, such as 6.6.y and 6.12.y, would not pick this up. Those
+trees would also need the annotation on the older writer in
+mptcp_rcv_space_adjust() rather than in mptcp_rcv_rtt_update().
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae%40kernel.org
