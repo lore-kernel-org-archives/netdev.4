@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498455;
-	b=jvLIcYw4Gg/ahOB/sZJBVpQBMwtZnGFi45kD281wrxvWzfSUIF1KDYDXM0sUsZhjBymj
-	 37qzdviXBOT87os2hL4QmSftLYzcaB3opl/2Ro6ssjlXo4wxMPE0+e783c8U3uz6yq+Fm
-	 6nELmlhw25orDB8AHd+m0yoVvMC7aRFbVHXOa40+Z5tRNYYOw8QqUhx3lH32U0lZ3ce/A
-	 tna8bfbx5EKyCrTT7mAjQJAZG3W98pzauTSrZqLMUxwOjJTwkamVSw9T8u2W7VMPXirkl
-	 QaunwKssARIIi7gFCrMOBzbpMCtKzkj5ifSA6UETFrYoi9pz31/+NFgfntbGOqjoBVw==
+	t=1796498456;
+	b=bfqByNPsZ5HHZtgre4YkEDYGPBl9CkNfejyKo5zhfaS1WrNBA2CTJ3ZKd0krOpqOBHQo
+	 Rsfac+xvXoQM1p7DPPFY3YRAJwcxVQ0qJS8rQu3eibBTiy0slGMyBvDhDVGM9lc9OrdcW
+	 Kaa4wLkf2zPR6J4+Nwow2684YcEj1sCvu8R6iztX4+ti8i64XrFv9JB90+M6kl/MCpSDv
+	 9icazlq9kpu1Uy06SScXRGuv4RC5fxcCCSK81a1THCKiwXLTeEVaYihXz1xNTtYxxIM02
+	 0gyUQiKSVVFVVL9/AwkXnCwOEXWbZAeKL2R7+bePf/I5m1cofIwW3v7BUgFwLBD+YPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498456;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=r15Bo7oT0QbSlClvhiYV2Lg3QODSH3MAoDLsFJqfzsY=;
-	b=THiTzkSglnws3JkZCFEAfepix9gPAxt9N86B8EjSIXYLBCPpV3zUj90+o/IZybcvo9Ja
-	 VarTSuB3UnZKZ3ZM2+kv5FouC+rwUxgNFQbGFhKDdrxtmCvzQvZcVnTAarosyDzh7SD6v
-	 JB69QCtJ0wnohDivqGMMOkWNdIROVdZJk87QOygCz4RfPMSYPs7XS2AvHUS9eiqOVKp/K
-	 DcLFK6lLj1I7przxfvKxfmbEme1gXV2+e6SRkEZvUFwvPHX/cTz2/r/lsB5+ZY80WciVZ
-	 wcwmMv6JMNoME47h5Qbo9U1f2mJHTqrwLN54zKR/eHhK0kMltDwIH9apj08eu5z+1yg==
+	bh=aH2YOvhmYc8RXCzNhU6b/4Cr4n1VF0Dsd7KIsAsnzoc=;
+	b=4X4QWS7V2kNAFdKnLIt/R+UfVsh0Bk21QdRBvKceO3EV3Mc71nH4FFYEfb4SwrUxz3Sz
+	 oNESJ9PCZu7+z8tLFH+0Ta9khpzxKQfKlK+tGDTu6hmZAAX14K1a/8sdaJkjrKNyGGt4I
+	 MTwq6866Zl/uQ+GeqrJw605TjRwUxshVji659/gTp/LSJm9SNUShLaMnh/nf4jAA0Oh4g
+	 pLsNCZ+IS5/87RoXW2pyYnj0rh+n5WeyMd6yIheIqI2sHB1IdYICQSqs0F9v6YFOuWpkk
+	 9wyxwcCUPzZKY/zb+eFi2d2xwjZ27dEh/ssB4MnRLj/vPH9JNUhvDLyqmol9fTGa5XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zhv3yZfC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjZVwysk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4D0606A335
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6BD606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zhv3yZfC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4375A1F00A10;
-	Sat,  5 Dec 2026 19:20:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjZVwysk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F9A1F00A11;
+	Sat,  5 Dec 2026 19:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796498455;
-	bh=r15Bo7oT0QbSlClvhiYV2Lg3QODSH3MAoDLsFJqfzsY=;
+	s=k20260515; t=1796498456;
+	bh=aH2YOvhmYc8RXCzNhU6b/4Cr4n1VF0Dsd7KIsAsnzoc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Zhv3yZfC/TDqkxvDwaO+j/8Fjp/MYdM6K4s2b79Zi7ehj2sKhQ3C+TdlXd9ZuoEqm
-	 a1dQlVmL8AZxZ3jAKxPgFcXYIDJ/k2Y/Lhcda50KQlbYG7Jvaju4WcQAeGHNWmLrjq
-	 R4sMIOwicQUJjQe8Azn5ru0xYtyoB1gbOBO+ojx+QLT7oEOaH4KGrUdFXE2VfmNiZ+
-	 zex2JAKTyyVpzQmXdImysqij/Fb1i4SSKY2Rm2fudIu4FlRflWJ1edQQ+xyvKzYigc
-	 QVNHK6kWqwfr+4J/2Jf4cQzsr81yaEkv8ip2CQ9dx+iMUmT4FpQrgYAINgYR97c8y0
-	 XSD5yQW4TWoGw==
-Subject: Re: [PATCH net-next v3 04/13] ipv6: invalidate the failing dst in
- ip6_link_failure()
+	b=JjZVwyskiEcw0oyA7J/BtKjTBY+RK5LtkTCTJfm4RZr9+LPWSewcWAI86IN6zn0ti
+	 P9TqxAht/8cn/RioBJrZTjb5xzuOFJrCa9y2krhq8+o86vdgY+8abNKQIXR+oz6ma7
+	 57zgCZpURuM3Z9M+ErzvQi0xQ34dgUikG1TJepMqkJ6H/9t28QInUUHXAq0izkuEbD
+	 2kfuGolLsCCFuzipfiV2RfkkxE2Ce8K8j4M7zZBXDODl8rEVgbr3wJpkDD96+2F2rW
+	 nWodA/3/NrTwdgpgVaFySWJ4WpA/xcosjSmSMH39dPckXFUgt8OrE3Uwd9CdvW4d0Z
+	 4YCl8Ho+xA93g==
+Subject: Re: [PATCH net-next v3 05/13] ipv6: tell route dumps about exception
+ inserts with a table sequence
 From: netdev-bot+sashiko@kernel.org
 To: dsahern@kernel.org
 Cc: netdev@vger.kernel.org, idosch@nvidia.com, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  ralf@mandelbit.com, ja@ssi.bg, dahern@nvidia.com, noreply@anthropic.com
-Date: Sat, 05 Dec 2026 19:20:53 +0000
-Message-ID: <179649845377.3148.17926604674199917416@kernel.org>
-In-Reply-To: <20261201174021.7211-5-dsahern@kernel.org>
-References: <20261201174021.7211-5-dsahern@kernel.org>
+Date: Sat, 05 Dec 2026 19:20:55 +0000
+Message-ID: <179649845514.3148.1069693018519451695@kernel.org>
+In-Reply-To: <20261201174021.7211-6-dsahern@kernel.org>
+References: <20261201174021.7211-6-dsahern@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,144 +75,162 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] ip6_link_failure() in net/ipv6/route.c now invalidates only
-  the dst attached to the failing skb, through rt6_dst_invalidate(rt).
-- [Low] Verified, then discarded under the series rule (baseline
-  decision: false).
+- [Medium] The patch says it corrects the comment in
+  rt6_nh_dump_exceptions() (net/ipv6/route.c), but the rewritten comment…
+- [Low] The new comment on fib6_update_excp_seq() (net/ipv6/ip6_fib.c)
+  says "A dump notices a changed tree through the root node, so only an…
 
 --
 
-ipv6: invalidate the failing dst in ip6_link_failure()
+ipv6: tell route dumps about exception inserts with a table sequence
 
-This patch changes ip6_link_failure() so it no longer writes -1 to the
-fn_sernum of the default route's fib6_node. It marks only the failing dst
-as stale, by setting the top bit of its sernum. Readers of rt->sernum now
-use READ_ONCE(), because the value can change on a published dst.
+This adds a per-table tb6_excp_seq. rt6_insert_exception() bumps it under
+tb6_lock when the exception is inserted on the root node, and
+fib6_dump_table() restarts a resumed dump when either the root's
+fn_sernum or tb6_excp_seq has changed. The patch also rewrites the
+comment in rt6_nh_dump_exceptions() about which exception changes a
+dump notices.
 
-> diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
-> index 232289b439c3c..bfc1895e85915 100644
-> --- a/include/net/ip6_fib.h
-> +++ b/include/net/ip6_fib.h
-
-[ ... ]
-
-> @@ -315,6 +320,24 @@ static inline u32 rt6_get_cookie(const struct rt6_info *rt)
->  	return cookie;
+> diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+> index e1d49897d6ab0..4da83c22bbde8 100644
+> --- a/net/ipv6/ip6_fib.c
+> +++ b/net/ipv6/ip6_fib.c
+> @@ -148,6 +148,25 @@ void fib6_update_sernum(struct net *net, struct fib6_info *f6i)
+>  		WRITE_ONCE(fn->fn_sernum, fib6_new_sernum(net));
 >  }
 >  
-> +/* An invalidated dst keeps the generation it was built under in the low
-> + * bits, so state derived from it (exceptions) can be stamped with the FIB
-> + * state it actually came from. The top bit makes it fail rt6_is_valid():
-> + * the netns generation is always positive.
+> +/* Tell route dumps that an exception was added under @f6i. A dump notices
+> + * a changed tree through the root node, so only an exception on the root
+> + * needs to be visible. Use a table sequence for that, rather than a fresh
+> + * fn_sernum, so that it does not depend on what else a change to fn_sernum
+> + * does: fresh values can only come from the netns counter, and a made-up
+> + * one could later be issued by the counter to the same node.
+> + * Caller holds tb6_lock.
 > + */
-> +#define RT6_SERNUM_STALE	INT_MIN
+> +void fib6_update_excp_seq(struct fib6_info *f6i)
+> +{
+> +	struct fib6_table *table = f6i->fib6_table;
+> +	struct fib6_node *fn;
+> +
+> +	fn = rcu_dereference_protected(f6i->fib6_node,
+> +				       lockdep_is_held(&table->tb6_lock));
+> +	if (fn == &table->tb6_root)
+> +		WRITE_ONCE(table->tb6_excp_seq, table->tb6_excp_seq + 1);
+> +}
 
 [Severity: Low]
-This isn't a bug, but does this comment match the code at this point in
-the series?
+This isn't a bug, but does this comment contradict the one this patch
+adds to rt6_nh_dump_exceptions()?
 
-At this commit, ip6_rt_pcpu_alloc() is the only place that writes a
-non-zero sernum:
+This comment says only an exception on the root "needs to be visible".
+The rt6_nh_dump_exceptions() comment says a change under any other node
+"is not noticed: a dump suspended in the middle of that route's
+exceptions can skip or repeat some of them."
 
-	if (f6i->nh)
-		pcpu_rt->sernum = rt_genid_ipv6(dev_net(dev));
+tb6_excp_seq is table-wide, so fib6_dump_table() would also notice a bump
+for a non-root exception. Limiting the bump to fn == &table->tb6_root
+looks like a way to keep the old behaviour. It does not seem to be
+enough for dump consistency.
 
-Legacy dsts (no nexthop object) still have sernum == 0 when
-ip6_link_failure() marks them. So there is no generation in the low bits
-to keep. Nothing in this commit reads the low bits or stamps exceptions
-from them either.
-
-Marking a legacy pcpu dst also makes its sernum non-zero for the first
-time, so the dst now takes the drop path in rt6_get_pcpu_route():
-
-	if (pcpu_rt && READ_ONCE(pcpu_rt->sernum) && !rt6_is_valid(pcpu_rt)) {
-
-Later patches in the series fix this: "ipv6: validate dsts against the
-netns route generation" and "ipv6: stamp dsts with the generation
-sampled before the FIB lookup". They make ip6_dst_alloc() stamp every
-dst, add rt6_dst_sernum() and stamp exceptions from it, so the comment
-is accurate at the end of the series.
-
-Could the comment and commit message be reworded here, or this patch be
-moved after those, so that each commit describes what it actually does?
+Could the wording say this, so a later reader doesn't assume root-only
+signalling is complete? The wording also looks unchanged at the end of
+the series.
 
 [ ... ]
 
 > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 06afb9d5dc2b1..5af0f26332ffa 100644
+> index 5af0f26332ffa..836bd7aa05cd7 100644
 > --- a/net/ipv6/route.c
 > +++ b/net/ipv6/route.c
 
 [ ... ]
 
-> @@ -2912,14 +2912,14 @@ static void ip6_link_failure(struct sk_buff *skb)
->  			rt6_remove_exception_rt(rt);
->  		} else {
->  			struct fib6_info *from;
-> -			struct fib6_node *fn;
+> @@ -6125,11 +6126,15 @@ static int rt6_nh_dump_exceptions(struct fib6_nh *nh, void *arg)
+>  				continue;
+>  			}
 >  
-> +			/* Force sockets using this dst to look the route up
-> +			 * again; a stale-marked sernum never matches the
-> +			 * netns generation.
-> +			 */
->  			from = rcu_dereference(rt->from);
-> -			if (from) {
-> -				fn = rcu_dereference(from->fib6_node);
-> -				if (fn && (rt->rt6i_flags & RTF_DEFAULT))
-> -					WRITE_ONCE(fn->fn_sernum, -1);
-> -			}
-> +			if (from && (rt->rt6i_flags & RTF_DEFAULT))
-> +				rt6_dst_invalidate(rt);
+> -			/* Expiration of entries doesn't bump sernum, insertion
+> -			 * does. Removal is triggered by insertion, so we can
+> -			 * rely on the fact that if entries change between two
+> -			 * partial dumps, this node is scanned again completely,
+> -			 * see rt6_insert_exception() and fib6_dump_table().
+> +			/* Expiration of entries doesn't bump anything. An
+> +			 * insertion on the root node changes the root's
+> +			 * fn_sernum or tb6_excp_seq, and removal is triggered
+> +			 * by insertion, so if entries of the root change
+> +			 * between two partial dumps, the table is scanned
+> +			 * again, see rt6_insert_exception() and
+> +			 * fib6_dump_table(). A change under any other node is
+> +			 * not noticed: a dump suspended in the middle of that
+> +			 * route's exceptions can skip or repeat some of them.
+>  			 *
+>  			 * Count expired entries we go through as handled
+>  			 * entries that we'll skip next time, in case of partial
 
 [Severity: Medium]
-Does this leave the pcpu copies of the same failing default route on
-other CPUs valid?
+The commit message says this corrects the comment. Is the part saying
+"removal is triggered by insertion" still accurate?
 
-Before this patch, writing -1 to fn_sernum made every dst under the ::/0
-node fail the cookie check:
+Only two rt6_remove_exception() calls run under rt6_insert_exception().
+One is the eviction in rt6_exception_remove_oldest(), the other replaces
+a matching entry. rt6_insert_exception() is also the only caller of
+fib6_update_excp_seq().
 
-ip6_dst_check()
-  rt6_dst_from_check()
-    fib6_check(from, cookie)
+The other removals change neither the root's fn_sernum nor
+tb6_excp_seq:
 
-Sockets on any CPU then looked the route up again. rt6_check_neigh()
-returned RT6_NUD_FAIL_PROBE for the NUD_FAILED gateway, and router
-selection moved those sockets to another default router.
+  fib6_nh_remove_exception(), reached via rt6_remove_exception_rt() on
+  RTM_DELROUTE of a cached route, on negative advice and on link failure
+  fib6_nh_exceptions_clean_tohost()
+  fib6_nh_flush_exceptions()
+  rt6_age_examine_exception(), called from GC
 
-Now only the skb's dst is marked. Take a connected socket on CPU1 that
-holds CPU1's pcpu copy of the same RA-learned (legacy fib6_nh) default
-route. Its sernum is still 0 and fn_sernum is no longer touched. So in
-ip6_dst_check() this branch is skipped:
+net/ipv6/route.c:rt6_age_examine_exception() {
+    ...
+		if (time_after_eq(now, READ_ONCE(rt->dst.lastuse) +
+				       gc_args->timeout)) {
+			pr_debug("aging clone %p\n", rt);
+			rt6_remove_exception(bucket, rt6_ex);
+			return;
+		}
+	} else if (time_after(jiffies, READ_ONCE(rt->dst.expires))) {
+		pr_debug("purging expired route %p\n", rt);
+		rt6_remove_exception(bucket, rt6_ex);
+		return;
+	}
+    ...
+}
 
-	if (READ_ONCE(rt->sernum))
-		return rt6_is_valid(rt) ? dst : NULL;
+GC removes more than expired entries. It also removes aged
+non-RTF_EXPIRES clones and gateway exceptions whose gateway is not a
+router.
 
-The fn_sernum/cookie check still passes, and the socket keeps sending to
-the dead router.
+Say a dump is suspended part-way through the root route's exceptions
+with skip_in_node = k. One of the entries already sent is then removed
+by one of these paths. On resume, fib6_dump_table() sees the same values:
 
-Each of those packets goes through __neigh_event_send(). That moves the
-neighbour from NUD_FAILED back to NUD_INCOMPLETE, queues the skb for a
-full probe cycle and then drops it. Only after that does the path
-error_report -> ip6_link_failure() mark CPU1's copy. Flows whose skbs
-were dropped because the neighbour queue was over its length limit never
-reach ip6_link_failure() at all.
+	if (cb->args[5] != sernum || w->excp_seq != excp_seq) {
 
-Is this intended? The commit message says invalidating the node is "far
-more than needed" and that the new scope is "one CPU's copy". It doesn't
-mention that flows through the same failing router on other CPUs now
-fail over later, each after its own probe timeout and packet loss.
+So there is no restart, and rt6_nh_dump_exceptions() applies the stale
+skip count to the shorter chain:
 
-This is unchanged at the end of the series. The exception-insert code
-added later in the series walks nh->rt6i_pcpu_dirty / rt6i_pcpu and calls
-rt6_dst_invalidate() on each copy.
+			if (w->skip) {
+				w->skip--;
+				continue;
+			}
 
-Could ip6_link_failure() do the same for the failing fib6_nh? That would
-leave other routers' dsts alone but invalidate every copy of this
-router's dst.
+Wouldn't that drop a valid exception that was never sent, without
+setting NLM_F_DUMP_INTR?
 
->  		}
->  		rcu_read_unlock();
->  	}
+The skipping itself is older than this patch. The rewritten comment,
+though, repeats the inaccurate premise.
+
+The comment is also inaccurate for insertions. With nexthop objects, an
+exception can be inserted through a non-root route that shares the
+nexthop's fib6_nh. That changes the root route's dumped exceptions, and
+neither fn_sernum nor tb6_excp_seq is bumped.
+
+This comment also appears unchanged at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201174021.7211-1-dsahern%40kernel.org
