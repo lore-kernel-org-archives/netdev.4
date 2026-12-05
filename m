@@ -1,62 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431053;
-	b=oZgdqWuJGOFl5ZvM/muapsWUOzWXZ0+8ZxltOxuiI6FVScKKCDc2/xALhj0VR4i7hakk
-	 xpuKV07CSYalcaDFrUxVovLtJOxf14VV1dRd4tzrjQmrW5j0q7fxTa1mM3X554wHgps+Y
-	 jdusdkdo2K4nketcUh5tOMs+oVKKo4ZLQ7c3vb5bEM3fdJnQoFLgZZ9hdoxqm7RkoWROa
-	 MaEUAcaRkPPOYe/+6GWD0rhNwIXYTgZaWNzy0IKT8QcXqFQ+UDIqackNrQNArbuEUGQX2
-	 jIG/946yIVtoLPFlZ/pm1gXb3i1Et4J7BhYYwjdHr55OKWbzlsG76Po9x67ysuZu1lg==
+	t=1796432857;
+	b=mTX07pyfT9f1jv4Rd/fyGYXExjnGNUBa8rlq1JIM9tCuH+uFBfOZafdF2F2XbjVVVcIt
+	 xSshx2Nx6dSa4+scTqhrtMPoWJLOCTtQlREnqdeIzp9olC65UcQEtJ+YHktERrSADNXM8
+	 2IzcPfFBUqvtDtsUevWXc/Y2Z1cUONvK4nle2H1DEl+uqaUbORipOcJypjsMBJa2WIym7
+	 4xBI/a2/NltFIkDiJLCD/zjVfVVmCCUGm6Hd9vIBOhbGfHA80Epm18pNjo6lj0/ggCVd9
+	 aLpZuEpFFj16fYzlr5+qmsG468OM7C6SGDftRf3DM1+TorSyw733fgbWF8FSUPfFOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431053;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
-	b=QOYNc2xEFHpgaUmWFIqXQ+ABmgo7eJLyvzOwAXNg9isypAJU4CRl+MKjGBKF+yRbnJKb
-	 EBAerp1MMMiLwj4MALvNEGAALUgkb83DwWEc08U8GiVljNqMwuFk9uhFDoxZBQK2NBhSe
-	 +0Uemen1wcwi6Sbf6EeqdQLbefpvEiqeGwxnbnGzjFZUuiXIxJUO4jFcRnoC2xG7sw2qR
-	 9kDO47UGlghzoLT9J+OI2hqfafD4XILEro+c6Jn2IVxYG6iVX75EBhST/EwdJQVTpUI0B
-	 /M8C//sUK2qYFJiSdlVPPGe15VL7zM2X7VF4c/Oy1HCLSq0wFdwlGOB+yQiqB51KB1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Q2TNwM7Cc5HeW3s9LfufWTb+xpf+1IpxCF8B6Jtq3q4=;
+	b=ajzar5SlrTZEQLI2MhXpbY0oKFHGg9uVQI1Pdm/iRqYR9iVSUI5D/jt4gXqv4ko3D1XK
+	 C/i5P7F5exHG0IpB7MmU7hh2qSudxcg5g+I5lp0ACK2wQDIJj59F6AZF/MLnDcy46l+A3
+	 JlIJFb3NdtvRwdwDt3ghuTfZDB9TEzxvsFrpKSbRv/zqzj+7YLsqjtZ/db2vXVsz1iLWn
+	 T5QZUanw2IlDlW54dGURF4eI1FJFj5noV8EIMQXXc1dA86sTRm6aR7fXAuYkmGbFbh0Hy
+	 zPMSRjVbOSWvCxJNa+IUOi1Hy9zt7N5nv5iVI0zY5sY4dQmYKIMOI80NjSVZ0mPcSXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kadhPEnF;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3153D606A682;
-	Sat,  5 Dec 2026 00:37:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C532606A32C
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 01:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C532606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjNTex0e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21181F00A17;
-	Sat,  5 Dec 2026 00:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796431052;
-	bh=1Y4bf2GMqWHxCIzHCRcW/5JWxhLy2vgrBZdyGGpr6AA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BjNTex0e2R+prXV5a8eTAqkqIt4yjLRuP29qAGDXqoGJ43aUSRATRia6loYeE6J8R
-	 FZi1UurL5TK/a5gYF0cmpY0kr2Th8foE89JsAl/OIVH1DKrZUtCdP31Ud6AugpJukh
-	 olasgEMYyNqHIJcJwV8IbYDge+qtY0/0JpqMhgaevoMvR8nD4X9BH/b1qHlV9RqbsF
-	 eMXT6tYe2XAiTr0Y9XVDhBYMsBXPYKesOU3l94QHIOX1pgQ2XYMSqeZq++dgG9aIFH
-	 Bga+FxgP0BSXbNeJ6vwFFjTKkt2KbWz7rtjdG5uGTc+Z8qOxbeKxuTDWOmbaFgQ0WD
-	 jqB66FGMz8Kng==
-Subject:
- Re: [PATCH v2 3/3] RDMA/core: Use the CM source port in IP route lookups
-From: netdev-bot+sashiko@kernel.org
-To: tmenninger@everpuredata.com
-Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org,
- idosch@nvidia.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- slingappa@everpuredata.com, rpatil@everpuredata.com,
- linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 00:37:31 +0000
-Message-ID: <179643105116.3146.11951961371618442363@kernel.org>
-In-Reply-To: <20261203234720.2428689-4-tmenninger@everpuredata.com>
-References: <20261203234720.2428689-4-tmenninger@everpuredata.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kadhPEnF
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso1462130a91.0
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 17:07:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796432856; x=1797037656; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q2TNwM7Cc5HeW3s9LfufWTb+xpf+1IpxCF8B6Jtq3q4=;
+        b=kadhPEnFHb4Vq8iuk4ft2eS9aZ7q7tAvuot+Fv+pprmhDAuTW7wN5NTxlVrjwJmPV/
+         1IX+o8rVWphFCzhMlOlSRCTNf8m98LYr7GhuWdnZYl0emBhm/zJK6daCyPcm5Ia3eQqQ
+         vxjSiAMPBLjnHWD6t5Mv9YJW8fikiP9pVDGi2qPvYKwzW1cztiygGj3Y8uuZpNg5JXfe
+         rvKu6atZJI5FP2IVZKpVS0pQxX1L6rL/DhYGvdHMugEWTYAOplVpB+RfGwJxuUVu4zao
+         biJw28XtI2d7sX6NBX1OZXvIM2U5Mbhgg3X3ETLjG37zSn39ZGIzVop6xFxT3btKoc2Y
+         knPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796432856; x=1797037656;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q2TNwM7Cc5HeW3s9LfufWTb+xpf+1IpxCF8B6Jtq3q4=;
+        b=h+IRbNS8j5a0ERhBenRSe94f88a92f+/LmYwUWQcdqzo52IXQaXTh5s8szOnS8ukcc
+         waQyUZCsRZ9Ts1DStk3xnVBIRqFck5GXp3yzOLrVpJUWt2fbOsJeGOOU7kaU7fPnHg1V
+         l3bYzzYoEDs1iTMmBj2YAg8ZKal+vqaYIS+eYQeXidLJRVvPp03k1E0yIk+/uuc8tDD3
+         3yKyW5GxsbQTEOU4gza10lr1rjhUZ6xqkUCJLeO127XBOBKioBKpjrOjhm0GWfcBMDe+
+         WK92e0F6rT0erId+SKzrsFhpGm5icye0b17ACU2Az+DdtM5UangSOv49QSHeekQc7YVJ
+         qElQ==
+X-Forwarded-Encrypted: i=1; AL+hErEpKFtV9JNIIMrsjpOHa0GznTvoMjHJjNU1dFi9j91ewHPYodGm5jm1/sblDiApvGRsZ+St/yE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1tij4v0k6dHQfY8xoHAe1YUCgr84wzeoVWcjCVflEHSnq6rFW
+	UugyNsVmdmNXoeQJ0/OtAF1xfFkr4NZyN6OwJ6FKb/jXOCfDUXY1eO1hCWgEwpbwcUQXJBo8OYE
+	Sfpa81Q==
+X-Received: from pjbcp19.prod.google.com ([2002:a17:90a:fb93:b0:3b1:81f8:3b10])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:45:b0:3ae:6fda:78b1
+ with SMTP id 98e67ed59e1d1-3b5e0698daemr2918303a91.43.1796432856122; Fri, 04
+ Dec 2026 17:07:36 -0800 (PST)
+Date: Sat, 5 Dec 2026 10:07:35 +0900
+In-Reply-To: <20261204163412.988198-1-luca.boccassi@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,127 +77,34 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com>
+Message-ID: <axNi4aU78yaigWx-@google.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: luca.boccassi@gmail.com
+Cc: paul@paul-moore.com, andrii@kernel.org, ast@kernel.org, 
+	bpf@vger.kernel.org, casey@schaufler-ca.com, daniel@iogearbox.net, 
+	eddyz87@gmail.com, gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev, brauner@kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Fri, 04 Dec 2026 16:34:05 +0000, luca.boccassi@gmail.com wrote:
+> Hi Kuniyuki,
+> 
+> Is there any update on this series? It turns out it's something we really, really need in systemd as well...
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Hmmm ... ??
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I remember Christian and Lennart didn't want the filtering
+capability with BPF and rather preferred just a socket option
+for all or nothing.
 
-- [Medium] This patch makes rdma_cm's nexthop choice depend on the
-  connection.
-
---
-
-RDMA/core: Use the CM source port in IP route lookups
-
-This patch fills in fl4_sport and fl6_sport in addr4_resolve() and
-addr6_resolve() from the source port that rdma_cm assigned. With an
-L4-aware fib_multipath_hash_policy, rdma_cm connections to the same
-destination then spread across the ECMP nexthops.
-
-> diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
-> index bdaa3eb83bccd..6b80cc2c84c88 100644
-> --- a/drivers/infiniband/core/addr.c
-> +++ b/drivers/infiniband/core/addr.c
-> @@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
->  	memset(&fl4, 0, sizeof(fl4));
->  	fl4.daddr = dst_ip;
->  	fl4.saddr = src_ip;
-> +	fl4.fl4_sport = src_in->sin_port;
->  	fl4.flowi4_oif = addr->bound_dev_if;
->  	rt = ip_route_output_key(addr->net, &fl4);
->  	ret = PTR_ERR_OR_ZERO(rt);
-> @@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
->  	memset(&fl6, 0, sizeof fl6);
->  	fl6.daddr = dst_in->sin6_addr;
->  	fl6.saddr = src_in->sin6_addr;
-> +	fl6.fl6_sport = src_in->sin6_port;
->  	fl6.flowi6_oif = addr->bound_dev_if;
->  
->  	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
-
-[Severity: Medium]
-Can this lead the iWARP drivers to resolve the destination MAC of a
-different nexthop than the one rdma_cm picked?
-
-With this change, the nexthop chosen in addr4_resolve() and addr6_resolve()
-depends on the CM port. That choice decides the egress netdev, the
-src_dev_addr, the ib_device the cm_id binds to and the resolved source
-address.
-
-irdma and qedr then do their own route and neighbour lookup for the same
-connection. They key it only on (saddr, daddr), with no ports and no oif:
-
-drivers/infiniband/hw/irdma/cm.c:irdma_addr_resolve_neigh() {
-    ...
-	rt = ip_route_output(&init_net, dst_ipaddr, src_ipaddr, 0, 0,
-			     RT_SCOPE_UNIVERSE);
-    ...
-}
-
-drivers/infiniband/hw/irdma/cm.c:irdma_get_dst_ipv6() {
-    ...
-		dst = ip6_route_output(&init_net, NULL, &fl6);
-    ...
-}
-
-qedr_addr4_resolve() and qedr_addr6_resolve() in qedr_iw_cm.c do the
-same thing.
-
-The neigh->ha from that second lookup is then written into the context of
-the device that rdma_cm selected:
-
-  - irdma_add_arp() stores it, and irdma_make_cm_node() copies it into
-    cm_node->rem_mac.
-  - qedr_iw_connect() resolves it into in_params.remote_mac_addr.
-
-The CM now hashes on (saddr, daddr, sport), while the drivers hash on
-(saddr, daddr, 0).
-
-For IPv4 legacy multipath, fib_select_multipath() prefers the nexthop
-whose nh_saddr matches fl4->saddr. So the driver lookup should still end
-up on the CM's nexthop.
-
-IPv4 nexthop-object groups skip that preference and select on the hash
-alone:
-
-net/ipv4/fib_semantics.c:fib_select_multipath() {
-	...
-	if (unlikely(res->fi->nh)) {
-		nexthop_path_fib_result(res, hash);
-		return;
-	}
-	...
-}
-
-IPv6 has no such preference either. fib6_select_path() selects only on
-the value from rt6_multipath_hash().
-
-In those cases, with hash policy 1 (or 3 with the source port field
-selected), could the driver pick up the other path's gateway MAC? Or a
-neighbour that hasn't been resolved, so irdma returns an error and qedr
-programs a zero MAC? The QP would still transmit on the CM-selected port.
-
-Before this patch both lookups were fixed per destination, so a
-destination either always worked or always failed. Now a destination
-that used to work might fail intermittently, depending on the CM port.
-
-cxgb4 doesn't seem to be affected. cxgb_find_route() already hashes on
-sport, dport and IPPROTO_TCP, and it checks cxgb_our_interface().
-
-The commit message says:
-
-    The normal RoCE CM route setup retains the selected interface and
-    destination MAC.
-
-Should it also cover the iWARP drivers that do their own L2 resolution?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203234720.2428689-1-tmenninger%40everpuredata.com
+What has been changed then ?  Any context ?
