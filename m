@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483523;
-	b=fmGYUjZ5bCkIGepPyJQ5DZK8FubZ2XOAFVsJ02H90sy17JzTPKIb+rwAxwQYQneyB3WD
-	 aXKYCNMqK/T9XCficmefHdxa/gBhUaufPHrhW29UXyG2uGwxGIablqnrCwNDMGvuOOPRD
-	 TK4LieFPmD6HbBvN80T2xQQyLaMBFoBLUKdXdmEIVQQlaKB8B7DKUNZEbx7taW93jEf/X
-	 xOOVHXuCKN2nheqZF3eRzY5TR+HjJh6ib/s9TkJuyA/NT8fFOpmGD6/jE2GXJmSp9b9kv
-	 PJQy+SlFA96Po9RdsVZobDGsmwKITJ0rXpNr2a+3NJmknozpkysgEIwmrxJN9O7wVKQ==
+	t=1796483524;
+	b=wHK3+kOgmG+Iy/VT+X6UutEhmakhvTOzUNKyIfGPonaKz9TyC969kxQ7BoFzME+7jeGv
+	 1TNlDu6v3kNOAEmvu3Q0grUJEOp+a2r6AqAGM323oJ5XTJQWz9Wfulvq5MTQAeYAib/YL
+	 nL4OKkBy/HKNR9P6iNFNaXTnvuK6RqWacmnET4fkFRe0qR47d2E0E0QUOcgGwf2353ap0
+	 Q/3b1+deUp/zlZ4JGXn/Sq08urYqzUjHXcvpqAZ9fPMeGbNDbvioHPwIrYlx3UxqyOEVP
+	 /B9yhuWV3WYKKlwoltL9XVc/a88t8xnPcm6ZjZittOnxrfJwZY1yrLLcHge++Fd30PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JRxelJEglx+530A2sWwkdjM/OxPOtKpXmCYHhYPnKEk=;
-	b=k/tqArb2OZtmFS25cjiCvmADNtRRCK5AWmN+YYkWobqwZVf9KQbxtV/P24BgYPw/ASdL
-	 eMBv3lwECSSLEm4W5SlbQCt7DsHX93W7B+w6XL8YFcaYDJrpHWE0Xg7qIt6vKMpIIDxYQ
-	 trV9b1hCHs0lUhGkc9rTJwAymeYIHD3vtaMd8nt3tTgQY70a4vAezweWDZRpVzRO2+P1t
-	 5hBNuxOEBED8Mc0UmV5GQgAvQji8XaiA2HYS0tEdng5cqd8uHGyJFjTDdZ4ZcVh3HFRA0
-	 Y1aeiXZBPxet8lU1CpGf673/WsAjDORRhAa3usQeyPJvhi91jvu1g5l4kJSyI/AXdOA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0FeJq8xpMqvjCDorWg7evbV0qCnuyzcNP6q667tVrJc=;
+	b=G2ChbIm4CAEuFcTxEbiTj/FSMRHhIMD0m5ONe928PJoMIH2tLuZLKJ8Jh9AlSucv40xj
+	 xQ5AOlOS2Lj+26dlxYTeUhIEl2npP2HndF3+sscyDAiI+EqKYRJJpkJv7fEv0Ma5/7frX
+	 MRaL5vG71fCZZ42x0NRYIbSMnFAFU9VQM+I7PPipjG7QXKuGC1kWi5DfqHiEJ6O0rBS0w
+	 7q7MbeX0Zk6dqw2UD0PaI4LALWuZfDq8e3FhOG6EDYZw7rZYBJAztQpMAydptiRdd8pgd
+	 pDUuXIreJ7X56h+wcEDJtKRlhwFi9Ird/Z9wVGwNGRcIOSev849G/KvROfXZuCBCiXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=0FBR9JQ7;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=J1L7nbKZ;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21272606A338
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21272606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AE2606A33E
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 15:12:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7AE2606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=0FBR9JQ7
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so2869289a12.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:12:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=J1L7nbKZ
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso2057254a12.3
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 07:12:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796483521; x=1797088321; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JRxelJEglx+530A2sWwkdjM/OxPOtKpXmCYHhYPnKEk=;
-        b=0FBR9JQ7MHdhH1Rr7iLkjuo/1B5LU6PVNjzA3g2hWv5EZneVQLBfvRgrjZMb+tXcFy
-         f8mK7G7eq1MXgLZuyuMoUIuHY8AyJLrFsrNS1fQz5BMlkLVK/cG1TJ8OkcH9k4IXKFiq
-         gFWQ51IzarDOwFFO831506OUryPuT8oKNIuHe+Up4jNjet4kVRFDUr5PN0uz4xHfs5v4
-         ybwBV5JxTKxK88tnh0tNehAUK9I+qPBu2Hbxje8xBUv7bPiLIRBXvGZCSUqu80xF6/xE
-         cmo82VjGUAF9aI+lYwDL7HFRKJIjz/0rdyFI9BrrAbKwlUnuwIP+Z1azaCgQ5yg5J5q9
-         HrMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796483521; x=1797088321;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1796483522; x=1797088322; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JRxelJEglx+530A2sWwkdjM/OxPOtKpXmCYHhYPnKEk=;
-        b=Cm2FWvz2ZNx5QPPvLArv0IxdSzXdtE3oBC06VuasUkEs2D2NJeV2UJD4g7aNl6YOz0
-         3EABCdPkDN3MkG0sfkNiu+H/FmWgxmtQA/ee/pJ8AeM1ze2FanwxMHpelY9ug6Lv2CFK
-         +NL6tJbBimEGXWfEEkBDTOaC/O3QEHD8M+CoF66vrsCfEtvEQWGK7EtqVAiJLHpqBk3K
-         4usEm683AwfQUiWccsb0lS2gS9cpN7lQhzDvxBICpFD+PQ8ZaEPMku5DDo5xZ9PkKii7
-         dwuN8MPuP2n8FpONPzuSQVLSRVeruB5tBGwX1JLBxnMRi2YmjvSfDlPnncmuPPvfZkek
-         0iaA==
-X-Gm-Message-State: AB4q+uGhtOzfId0py8MmNk1G0Fkp6w1DVolxGdQBDO+DXgzke69Oyysl
-	BUPpVIu29MeXkoRKHiVg43aclC9b8BoWADRvLNweWgPtYjLZYIpilK9f+kD3ij0a9vGqSRMHQAM
-	h+AxlG4tA
-X-Gm-Gg: AZFdTZdbie2vQxfDhXAE+sTf4vbVh5uMeg0EYMiCJhGkOCsF8SVE6uu1O+ozeFpFf8P
-	yeBoxnNQVkBwdy/QETaSi9h82ZCf7TIaInldca9ef77Pcar+KxNvmpi53o7EzV0YDBRAgXSv0X3
-	A3YDFWaI3EVvYAwGtTBYgBR+7jBj2Wb+33P5Dr/PaDfnTWPCtI9ZZLPYvF8rF12xbDuwIFm4lKY
-	8B2PUlTlu+eaSovnPZbe1N7MI5UA9v5VRmR54CGjgdfzgjf6mpame0NwHZjANBtTvp76ySWohYm
-	zeYjkHajfOAh8VUQzOjttuav+cN9UTgNe73V1z/2P7omWbzId7Cr1VO5esAeYR4Ac/C8ToTwMBe
-	HRGjBWhdBtlTlofqKu5Dhd5NxgtDh6mg2scfHPOojOGthSmEvSCXoZbOCcxIdZe09+lre5H/vba
-	mm+uAsYGW8vR1EttDBwtdB1fa8R9YVcI0MigMogqBENwkspr+sS29XPOvXRs45aWt6LT0Q9BIjY
-	6OsuVVHRaoSgj2+Uwhbr85yreMqqf++HPBJOO+1GoChnZnTFxV/3bx2TuCAk5lILKtrmDJKlC1U
-	TLG522zX0CXY2T2PxiZm+0l8J6GuwGpER4zzdndDQtWQzNg8yfFtrN54dznx0wo9TEH5y0AdJIz
-	0Woo6IrvplyZL5j5GxGVy1nwdIxy7reddtxFCRffOdTfPE9zZIu+cO3xVQFaDLEqFBBHxlcg5iL
-	n0SGktkktdej0+8euK6qNbnN6I0aJmXNPQJ2ILrStl33QbeVasSioA01Dy0iG+xv70SStYpn8TK
-	N4IRT7+E77XXC92cM/uYPg8tADUxya3l7bzVUfaQormZE6Zg2m5uX4IAzuK7XzhoB3q3GLOLDZt
-	CO8Tzt3Uo7VJjiwy80bUoPZqdF7Y8puhggHaFDAU+A==
-X-Received: by 2002:a05:6402:c88e:20b0:6bb:f60d:6a50 with SMTP id 4fb4d7f45d1cf-6bc9c6b0147mr3542660a12.13.1796483521531;
-        Sat, 05 Dec 2026 07:12:01 -0800 (PST)
+        bh=0FeJq8xpMqvjCDorWg7evbV0qCnuyzcNP6q667tVrJc=;
+        b=J1L7nbKZPuGP/7dn4pB6AXtuOpLpWZO671NhOP+XykM2n7uQ8zRokAXYMNZhkVvlGE
+         DV/ZsAHXnNIaYq7GO1d8kdBHpv4qM5l0WoYxSblUUwQNR/IKCfHhpvxbhjMnhuEegNp5
+         Y3mU8qnzDbN/N0BMfjBdyMO2duD09hZeSchoTnHIkKMpBAs5WDYvtEK7HzfUkwM5py+v
+         sMxr8RZ+7KIkZ2PUBI5+EOl4c5px2BdsjtKra5QvmjjKMY+wQO1K4+3AbtyVTWGyLlcX
+         9FTktNu/pPChxh2cq9oEKJXuFWns+j0i8dIOaB61lc7Xs0vT0mxQL0cm2f/zAPzHkG+M
+         w2dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796483522; x=1797088322;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0FeJq8xpMqvjCDorWg7evbV0qCnuyzcNP6q667tVrJc=;
+        b=Fq/Irwn2UCj7N8j3AmBnZtpqUNFk0xdwB9rMiB/H6qzPDawvMLgt8kLELDlhD6neFj
+         jyto2RVhAc+e9S7PFeaKoEUpD9e40NWjATHNSTzq+6GssCAcuvQWL5hJ85oF/zpKKreu
+         f+BtbpUkXBNnelKFvu/CsiC4RJyAzMLfuikohXeurfCKLUPuaCrVGih7TopU1fOauCUb
+         2qjtRkii5juHZN3uoNGiHCfMGD+lOq1IdeU9FVNnR8r+WHChcXksc2frolLIVnR8ffqd
+         ay57jbz/8GRvia03/hU4w0xnodkLKRJuxD5BZtbnn+Dx82x35jmcldFssnkp4N+P+K3b
+         AG8g==
+X-Gm-Message-State: AB4q+uHcqjwNKnRgOTjMrx3EZOTyEyJQye4b7B7jIO9AyCWfzs9NoOrw
+	ZqK9KAanOkTKo1NK8sLZAhVao0kN2aL4SD5uYFwEYps9aJJaqRtUOn1Da26YAzEVqA==
+X-Gm-Gg: AZFdTZePZP6kN2KYiiza+l3YALwAX0Yew39Z3SNJctB1hl/h6q83AUqnacGCT9WfHep
+	NIzyD2aSTxYZhPlcAskFmS4EkWZWANYbLU0MGnx3NwnTI2GEpr2AsztUoLG0nqSCzMcLGuDuldq
+	WChvSmeIctFF7G5bRh6FasJREwMzbSCqjOq+XwAJE2urrQsEJ78mjv8cK14hVt80mREd5wMK8GF
+	Spj1CRSSQxIFS/+Jbl4s+lcOP9nD7glmkjIPLOW1fe++DyL+y43cU3utsrfg8mdTz+pb5It/ju1
+	wB0Faftk2QvK+8QDUsKqMEHJsCrt94tQJWfTslesTBoyEbM6QyKUglC/8iqyF5/aLxCgVy3GMqc
+	lKq2yDs/2Gg1uL5ZSA9U2TqejRj9CdnQKwpkdEgiCQh35v6dQTkLEFh+LtCQy0cd8aA65ZzhhXk
+	bejoBTFYVPYrJYnvqZs6kw4J59Uy49NidengaX4BXxFjKFJ4XKzZNJQvvMape1rnc1Z7ebxjWBU
+	DLQYOoHCf6L23SeXgnlx1FZurKzfBiqOlA/q5JQUuV1xzkfOvISFH83/VszDhvF0orIOeloCfWR
+	D91fDp/LgiIUYKrWF89U4n+ZQQn6Zp5hESLXmrWowIWPwFRjy1TDJv+eybTyH5iULtM4VlqkIYj
+	BLKMkRBHJ60cyJkp9Woghf8qEy72lmcCY2Z3GipvNPS22sZtdvC3FJSs3FK+il4lJX3TeAPfp6S
+	KEjEFkrWoryw1g5sHGM5kFPwvK/oQyh1LjAzaZFbc7+GITq7mvFdOWHYsAuUJ8R0yeoQDxIci9g
+	p9x4a9+66GNVfUT5clmS9kN2lKrgN1oPG6Z5+PVc5RmlxBaFEMNBW4gxnTViwvSIH1CC0t3OWhy
+	ZB98U3AJwBnfnR2fO92zFJOy/NJQ8FERcXmdhcPgHw==
+X-Received: by 2002:a05:6402:eaa:b0:6ba:9b13:1726 with SMTP id 4fb4d7f45d1cf-6bcc164155fmr3015346a12.16.1796483522249;
+        Sat, 05 Dec 2026 07:12:02 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc01c4c0sm1788520a12.37.2026.12.05.07.12.00
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc01c4c0sm1788520a12.37.2026.12.05.07.12.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sat, 05 Dec 2026 07:12:01 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
@@ -92,10 +93,12 @@ Cc: netdev@vger.kernel.org,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>
-Subject: [PATCH net 0/2] net/sched: sch_cake: two shaper accounting fixes
-Date: Sat,  5 Dec 2026 16:11:59 +0100
-Message-ID: <20261205151201.2705110-1-julius@bairaktaris.de>
+Subject: [PATCH net 1/2] net/sched: sch_cake: count the arriving packet in the autorate window
+Date: Sat,  5 Dec 2026 16:12:00 +0100
+Message-ID: <20261205151201.2705110-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205151201.2705110-1-julius@bairaktaris.de>
+References: <20261205151201.2705110-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,40 +110,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two fixes to how CAKE counts the length of a packet.
+With autorate-ingress, cake_enqueue() adds the length of each arriving
+packet to avg_window_bytes, the byte count of the current estimation
+window, which it resets to 0 when it closes a window. When the ACK
+filter drops a queued ACK for the new packet, it adds the new length
+minus that of the dropped ACK. The filter can drop an ACK that is
+longer than the new one: an older ACK whose SACK blocks the new one
+covers, for example two blocks merged into one, which is 8 bytes
+shorter. Right after a window close the u64 count then wraps to nearly
+2^64, and when this packet closes the window as well, the sample taken
+from it sets avg_peak_bandwidth and, through cake_reconfigure(), the
+shaper rate to tens of Gbit/s.
 
-1/2: with autorate-ingress and the ACK filter, dropping a queued ACK
-that is longer than the new one wraps the window's byte count, and the
-shaper is set to tens of Gbit/s.
+The dropped ACK was counted in the window it arrived in. Count what
+arrives: the window measures the arrival rate, not the queue.
 
-2/2: an SCTP GSO packet (gso_size GSO_BY_FRAGS) is charged as about
-65 kB per segment when CAKE does not split it at enqueue, so the other
-flows lose link time to a local SCTP sender.
+Fixes: 8b7138814f29 ("sch_cake: Add optional ACK filter")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ net/sched/sch_cake.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Sashiko's review of my net-next CAKE series pointed at the first; the
-second came up while testing that series with SCTP.
-
-Tested in QEMU (KVM, x86_64) on net e9d78fc6741a, one module per run:
-- 1/2: a scapy sender on a veth, CAKE besteffort 20kbit autorate-ingress
-  ack-filter-aggressive. Without the fix the shaper rate ends at 61976
-  to 69100 Mbit/s in 5 of 6 runs; with it at 275 to 276 kbit in 6 of 6.
-- 2/2: CAKE besteffort 1gbit no-split-gso on a veth, a local SCTP sender
-  beside iperf3 TCP, one run per SCTP message size (2000, 60000 bytes).
-  Without the fix TCP gets 478/459 Mbit/s and SCTP 15.7/20.7 Mbit/s; with
-  it TCP 621/479 and SCTP 351/536 Mbit/s, the link full.
-
-I used Claude (Anthropic) to help write these patches.
-
-
-Julius Bairaktaris (2):
-  net/sched: sch_cake: count the arriving packet in the autorate window
-  net/sched: sch_cake: charge an SCTP GSO packet by its own segments
-
- net/sched/sch_cake.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-
-base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index c1652c0506e1..8448559e8fa8 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -1868,7 +1868,7 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		/* stats */
+ 		WRITE_ONCE(b->packets, b->packets + 1);
+ 		qstats_backlog_add(sch, len - ack_pkt_len);
+-		q->avg_window_bytes += len - ack_pkt_len;
++		q->avg_window_bytes += len;
+ 		WRITE_ONCE(b->bytes, b->bytes + len - ack_pkt_len);
+ 		WRITE_ONCE(b->tin_backlog, b->tin_backlog + len - ack_pkt_len);
+ 		WRITE_ONCE(b->backlogs[idx], b->backlogs[idx] + len - ack_pkt_len);
 -- 
 2.53.0
 
