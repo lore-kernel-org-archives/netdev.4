@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511136;
-	b=bM/jg0/NQnBk6VSMv8JD3Fau/t97MeEkQFPITbiO9d1LEBLUe+lV5WC0IJS2fy/fAadT
-	 5uXPEkH1IqFYTJdUu/aOY5e4ka9r0+0Y233sn8k+0b0S0pxzNsFWG0gF0gBUySfk3BJHe
-	 pmzFjq/l1dwkwbhEbwYb2Pi+vJdGaNfesk6mS0e9hvbpY9F4J/RCSEXhgR0Zf0dmImptH
-	 5WS54ly0yFc3aZR2NDLt5vFUe7TkLeuGImxZ8VJveF2LltcBjwmkYmDSIZbggjijONgNs
-	 Kd/K5QiEQ+ukS2P8K0RyX8OWgjUhRZlFwJy01SPvAvS7w5FwC37qKaXcaX4jhTWUECA==
+	t=1796511137;
+	b=ye/3cD1df8Q+Y45EkwDj0mh/FOO9TxFKV7bGtuXQgn4DHeTQnoCufN/W1Hyx/CrjXYcc
+	 /hHxjI7yYQWY/pokFHLhE190eOSAGfEU7bzFpEPubTjPDJV0c0X78wCsOhhz8dkzUXUJn
+	 dERVhZ2nvX/ftEQ2ouU4qgUzI1pt5ZXK7BxlMGj1TUhHjzc4J7xTJhYeCt1tcQaoU+O5x
+	 z0rUkGmgA3wnCyb4NElUmpMDCHqxcMfJCj5H/16/e7nUKf3ieTC9D1wB7SqIJSo1oYeKs
+	 sngyHiTieUZPRt4+FiTIkNJTcgoieb/4piLejAkxS/e1GP7D7FoexfxhkD51gfq3NQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=GnBkCf+KiOsADJVQQeVpBTR7y0ehOxeppCKmrASx4fg=;
-	b=jQoZJR+18o/f9qocVUMcFGNFBjt9z6qm2rXxJibES1yCjs+puhXcmVDOOrKavXBTP6KC
-	 O2O/26UCLnuvyyaVUfEwsiA/xvLtOuCb3Y6tTfVwvrBcFQy4/m7lP2cq0Y4OTdnlnG+kV
-	 r6duqZZ/eTwKln/AE6H9NeXSw4LEsYj1N0HIanHTIgeUOwSujOZqUuDgnDPYSPJ6lAB2C
-	 FTm1f0+JsHWi0YxMPCI6yCuB6m/9oh7ane4qaQ2PsykmOyAihPIyI4thPbqxc7eIbjbRJ
-	 OfFR0vqG1Y2Hta1Yy6z6gxOztQW8I71nTfrhdwDYwnOAqRShGX8BZ2u2Ptw/GIP7VGQ==
+	bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+	b=Ur1jl2c7KcQk2YGGvvjE6fisv+hDA+4Uwwlan9aQbTb33iZ6Er8IKltNpZ4MW/jyceTa
+	 tK31sVGYA3MH2MuOfVs30OSwawpsmz+xwKmrpfKxDApO+1KOaQVIkQkeYx651xH7Dwlmf
+	 GpZsIYu93E91PdYvHNsoGItWmt9rIsttqv7lQuqClHMfps7NrGpU8n9lZ9U18SRCMpGri
+	 HSt0Umbi6xbVbvxZElvCbpepEehGCoV9i0r19dgJP2jiV4LZnChlXgEaEXXhywbreJJm6
+	 syjkNrQT8Le9oYmNbXAM+8I/zUdqe1TA7q9riD2pkRRybOG3p0gJNk4ZULxkFfeKYDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=9elements.com;
 	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=QojVYFOZ;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="KdQ9Rr/z";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D030C606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 22:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D030C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF980606A336
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 22:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF980606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=QojVYFOZ
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso18472955e9.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:52:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=KdQ9Rr/z
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so21531445e9.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:52:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1796511134; x=1797115934; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GnBkCf+KiOsADJVQQeVpBTR7y0ehOxeppCKmrASx4fg=;
-        b=QojVYFOZ6ImkBZK8h8lvYC9rRNt/tkciNeQWqrlkTWfElnawfizG3jyHWd8MbsGqbI
-         2Apu86syXA5NWO7nPLeEpYNfrRCYuAqNwEge0y/2heLBOVHSa8pwsmSj5PBL1vZDa4cR
-         6pPbe93MGC9sEvcTOx6BhwlYWdQs27TA7b3BQMRSEmnUv3HMhI1ZoYeaBk1ACX4J53AP
-         57GQS65JpuBrTzlKQRJ9aQCyYGB2T4zCOIvchCBmL9KaZvvD3znxQstHzxI20hiiu0fA
-         CpSrA8BnzzeIfpVvsvTzgMFv27wOQXDypxZcKEGsvWmR5ORpOUSfyNLovgkJSSTfvxme
-         0zUQ==
+        d=9elements.com; s=google; t=1796511135; x=1797115935; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+        b=KdQ9Rr/zWqYNgwTlYp7mTIKsq5Skn/8gHajlr+2IsER8O96bvECePU64cXKU24E2AF
+         YrqrMl50/Dr5ySTivIR9thCx8o5tU+qbtO2q+IQnfbONsW7uh0JJGUDBmHM3VI/U2w5s
+         OHbj7CQoKdLZWYnj7Fc2/+jekMnvsChqANSL+PRW6+/O/iEVYOtkSj1sS0V2yVuvNnVR
+         Gm2ayY/4+N3c9De9TdupeI69KDWROoirdXjGp3+IZqLhPw/6jXH+z3NI/Gmo6QGfczb8
+         iB8ddmLym0FDadwOBAGqYhYyiTPfqVfxUbxZZ3i5NRRLkiqwpKpZr8IqxNW6I+uIqIhT
+         Rahw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796511134; x=1797115934;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GnBkCf+KiOsADJVQQeVpBTR7y0ehOxeppCKmrASx4fg=;
-        b=Qxa9jfxUz/AcAs8W7r43+l1Q4gko3Iq4lTwdnFPhCqQm/mw+nXjKuOYoTSsZLRKOWd
-         cIYNNmqvpRcnpDJIIty14TUSJH3crErn0vdfoA8HLoQdex3F7BiaNpksRHUrALQQsNx5
-         ++hjka0IkYTbgdE+gs+18UwYT+zc9vlUrAsU4+x27+3+mDsRxHowYoqQ+7UuuXUqkWZF
-         4awQ0VBT30POa2uqElas3vUUgCflG8Sy6IWO8kDVo35a02KezRJ8cbde4TvidAxe1PiR
-         IWNWZPjcc6J2bao5pPOyemoEJQIiL7KAesJNuHn5h/IB7C+6SzK6CbHzvFcF6NeSx8Vp
-         PZpw==
-X-Forwarded-Encrypted: i=1; AL+hErE1+oavez36lNGf2FLqtbzNWi+KYeuWULlkSwUfoPlSe4LmZPmjQglmw3oWCY2blnGtDoPWWsM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mvAI0sOYWuXJJwTGyWB7JAUzKaIgoEau5xj73yFtjGwTBySmu
-	t6QrFS338xMYhS7hos4az/gWejarW4ZukcJt4IoPU9lmLBO8WrXuBufSVT2IIWsoSg==
-X-Gm-Gg: AZFdTZeIv5dGC66GrMCbwtB/t0Pk9YKeDjeHnK9UQPqeP4RU+qn5T3SOAqjIEL/miSf
-	iZnnRILyt7iXYQb/aMg5RABhbOb8dpEBo74ioaCSbnzgLLx3CiGLH34uG6X75LXpqw08V2eAoQs
-	YI9zemJR7TNJ86domtHCKeZWmHfcZhP7zsvMNrx1hPEVx6FBRundsil1TjVFr2vvk3JulkQn7a/
-	pjChz+oMS4EXctZipZk/fXxnllgHj6csULRL6JlQmFYftKiMewb94fGKEJF8jS17vWEWwfyU9qE
-	G92bpsikXzT1YfU/DtkHi4udeumm26DUajRQFL7EZ7izkbH5vdHxfHXwM/vkJFrS84Wtt6tsZHE
-	LA9t1YRb13GzOYWOKuL5LdDFGCKNaM1PN95ckZI8ma8XLKH9H5n0Nk9QvLszcOSY7KQmKwfHI+Z
-	vRsW/m2ni+kZ4HytAdNV7Ib1lJNDxA10SFG3NJ/qyt+Mwy7TSDmgygaOUxYGOQZCTk4m0ic3nGo
-	6WsBRjZLCSlNkOg5S08LsHV6c4O2K89xsLzYqXZqps/R7Prat3qKYvWWuI5g8DstGuQPBoqlkWx
-	r0BzzFOIqIIRA2u0fX75yxMKSX1pUlGvVWF9UoFSgc3N6sR7PrMWoEYyUS6SLv5FBkMzYAoS
-X-Received: by 2002:a05:600c:1da5:b0:4bb:76f6:d23a with SMTP id 5b1f17b1804b1-4bbeb8be73fmr138975995e9.21.1796511134010;
-        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796511135; x=1797115935;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
+        b=ojUwoB4k5m/M/2//awRay0Xe7gBCO1arAS6XvH/7bl6dGvQM9rfW2ZYjEg4lFz97dR
+         wify8D6qRQdiQnY+QcBBgk138m+9bjpdA/YhzA/xCHJiuxqIgpxg8zV8oN9KFJLoKv45
+         gKrrofMI8eNJYfgImDEd03xzb6rnoMOocpmbqAQqUvId6W9CG2lpaIaxFCEmXly53d4w
+         aAq3kciU9OSu7R5JJlv/muAp9kIbq0sHCLm3thf7hZ4hkFL/+CzNj1Yz5i7w5wWzdphr
+         fULg/YJmwgmz0v/jRKnvswoAKz2uBZbqgDeZrSpGlguLrF7VXhTsLCxlTThYEToO/LtB
+         TsTg==
+X-Forwarded-Encrypted: i=1; AL+hErFoXXadUddSr9gOutW3oRlPoizVgNb5DjXO6SlAaLtREQlmQ0l7hd6o1rxiWbpMrJWqr2DduH4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RaJyWpVO+EG9d2EtOigz07uxR79pNtVO92ri2MAd+Bcy/IuSw
+	zebKmH7RkMwhuxQJ+lGo2IGp4cdTFanvkxA3qrY7HgQTuY3QtExAKXJcShdI1HQXdQ==
+X-Gm-Gg: AZFdTZcMJczG4RiMYJ6VsZUuAxZc44O5lFtHNGWBGipuRUQfltZjnvRAC/gvjrsXYec
+	Q/p6IyqKVzRdHlOePhFpeXcbtMkLyvAZ3uyQM/BYJA929/ugM9ad/I0jWZuqLzSstABMWEM11wQ
+	/N/6m2bQYCeW/gH/LiQILL6U1aSI5/y+Dh6h4laSkwlcpbCA80kVfJSG7zqAE+/4mgEdIHRwIrn
+	T1Ztr7VC3wkI5c4fnEj6gE0sjcn143XPCWvItf+1TfdoTjOgfuMuJ7iP2F7ilMMrRZ8C3hc8/ZV
+	oxbV+UXkI3CuvUFzUleX5wzXmM4zCd1MK7wa+K2rYVFG6uM1TxuT82dtS3Hoz/h4aq5G9TOlFk7
+	kA7SoTJEhLLFLuerm1iWhjgeLYrsw1sKPgUxu0vzZ1uOF4HHrADZZujjCw3WFGeCF4mgMqCXV1H
+	VRP9tKNlMxAe0ofERue9YuBisuWqSmNgmFvR6XurYnf7mLPT49i4zAzStyHfcSLPYr5AAnkQA+m
+	zZDdOydLcukid6k6v52A92YnA/HRTkeyW+SnUqJGy9KObgMyiWqJ28M3tdO5dwJR9kntIbxF819
+	X3wCeMPWhW++n11I0RY2GT2ANgPS+xIFlqhKAoRH3ClMQiVULkh1usWMrnBltVTcY5PTJ2H3
+X-Received: by 2002:a05:600c:8b42:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bbeb8acb65mr118782685e9.16.1796511135300;
+        Sat, 05 Dec 2026 14:52:15 -0800 (PST)
 Received: from [127.0.0.2] (5073F89B.static.ziggozakelijk.nl. [80.115.248.155])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm163082845e9.2.2026.12.05.14.52.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm163082845e9.2.2026.12.05.14.52.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 14:52:13 -0800 (PST)
+        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
 From: Michal Gorlas <michal.gorlas@9elements.com>
-Subject: [PATCH net-next 0/5] net: add HPE GXP UMAC support
-Date: Sat, 05 Dec 2026 23:51:37 +0100
-Message-Id: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+Date: Sat, 05 Dec 2026 23:51:39 +0100
+Subject: [PATCH net-next 2/5] reset: simple: add HPE GXP support
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNT3dLcxGTdJGPjRDMg38jEyEQJqLSgKDUtswJsTLRSXmqJbl5qRYl
- SLESmuDQpKzW5BGSKUm0tAJzW6CFyAAAA
-X-Change-ID: 20261205-umac-b33a66122424
+Message-Id: <20261205-umac-v1-2-0796aa6e51c7@9elements.com>
+References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+In-Reply-To: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
 To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
  Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -107,85 +106,69 @@ To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
  Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
  Russell King <linux@armlinux.org.uk>
 Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- Georg Hackel <georg.hackel@9elements.com>
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2815;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1698;
  i=michal.gorlas@9elements.com; h=from:subject:message-id;
- bh=SEJKmhRk7jeKJxgCTlKLsTciPrTlJE21l/C5MycfVKU=;
- b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWR6UxXeg3id28CCfsrphG4TogCRsBJdn64g
- XzVWeXHTAKJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVkQAKCRBimpLMgN6T
- yzE1D/9w2mUkoo/L3aD9d9VLb7+Q4ehDEyJ0LkuR1qaiJlLxVV8r/bQZ8XFckDcxS4uwP82MZm3
- 632vyWvyZKASc9YasLHWOJBMBteFY6WrFUOHwajYxJsrBlq0uWc92BH0tEPfiKw5i2Fn38owJbL
- ddekuM6eRs3aj5giomP/ROLhUwnKK4tTKr7XfQNQErqlCCuvH3ebQQRDIq+7UgeI7GyCQpiytI4
- oj08T3TxENVY9jGBycX8RHp02S+aA+04BPx1LPklv8kspPV3LA+7spCoM6+sEInw/mIyy9iT1S3
- X/y6CQdQS+bXjNyOgHC6jb3DCC7bOIlVsBlP3Z3EciIc+id44mNKW7p+miKk6/NHtTsa0iSqVQR
- qPuTtvzbJnu8dzTjlaNDIdf+Bv2+1HAD/BE+1nOaXKDj+6CuxHveGOpTZ1cIrX7Py4YjvpF4ogC
- RIfpjaGOnqcnP3SCrDGAIH4J7t/bPnFbn56Fyr8cC5v5ItqfaYjkq9U5LTsU1qjvQKn7wYa21Rr
- y3dKIZ/zBbYpOro1Ko5oyNkGXg82TRWyI5TvTa7is2W3G69pcFxQXsHsP7DvqPYNjBMpxHOAgyt
- 5+FG5IrHllVzFO8B8TWYAkmiwHK9QV9XUGlbGpUJPhQ+IwsmNljTrAh3rc19fILyi+1yXhqWYKb
- 4aZaD3bt8sptL4w==
+ bh=z+ipZzwI9Nb+alHlXPhhVdFpEyagvOXgw2vRpkMTCaA=;
+ b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWXVLNY8W9cTm4GHob/zqTv5efmKFlTAGF9U
+ eXNfkyiwwKJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVlwAKCRBimpLMgN6T
+ y5CUD/9exWPCWdtIea0CxLjgKG4nmFNxGeV1+DkPkiFMiTP8dGPrOyMhSUUiO7AM65aIUtulPz8
+ I07VqpkcEBAeSCz43yziHezj47zI5JVfgPMqi6619OiBHKoXjZcG8VSgzWHjKD6CR8MI5MnsI5R
+ BCi1tD2UxoEIiiJIb9Q2XcBmlEIyPYn3gqUjWLfKiJvacb+33xdrZEqnMRW/OedlWAD+c4xwXHI
+ VZBa0mR1UFG3CZTsy9kbS5Z+clIw61063GEvK08NzDSZe/wtCRXsedg50MVoboUtNNPuvFD+PYY
+ yrFVVZgI1/slNE5JERLz22KPu/6i7fYJT1qSnTLiUVRzYs4HEqkd8A9ZmvuvdvCtEhe+a7l4ecM
+ 0a8XQJu5cImBgQcU1x4HzZ9sYcgCZFG48xV92umAHwKBSckK8HSubY1wgqa/yC15diVT86YNa/y
+ gBOtBK/L+/jXPD/Z0quTNMVc7ORJiu0cUeScAeAsSr9H89o8kMztAHJotqcAtMMHqSafnxF8hg/
+ ekk4XFv/Ds5vtP14Fmulg0xAWgegOZRYVwlMrLyoKaauOIlmGl4pnQxNcinKWhNhXN2REeC3soi
+ SshCw+QB+v39Nou2hT7iKf2O1HjdacF94Bcuzl/thBjC+4Kgf4pl+gvR/tOg6oqjeFt6xw0HDZh
+ sCWxq3lcMQ5HXaQ==
 X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
  fpr=B4EB74EA41969D1140A4D1791596726986433F8C
 
-Add Ethernet driver for the UMAC controller found on HPE GXP SoCs.
-The GXP includes two controllers, first is connected to an external
-Marvell PHY via an SGMII interface and the second one uses NC-SI
-for sideband communication with the host NIC.
-
-The code is based on an implementation written by HPE in a hard-fork
-downstream that is available as tarball [1]. The UMAC driver is
-currently used on the HPE Proliant Gen11 boards that run OpenBMC [2].
-Parts of the code were submitted previously back in 2023 [3].
-
-For stopping the interface while the traffic flows, and for the timeout
-handling, also add reset controller, so that we can ensure
-that the DMA engine stopped before freeing buffers. It uses the
-reset-simple.
-
-Each UMAC block contains its own MDIO controller, however, these are a
-bit "weird" on this hardware, i.e. the internal SGMII PCS instances are
-both reachable only through the MDIO controller of the second UMAC
-block. So the first UMAC uses its external PHY and the PCS from the
-second block's bus. This was handled the same in the HPE's downstream
-device tree.
-
-Tested the following on DL365 Gen11: multicast, RX/TX integrity,
-repeated renegotiation, unbind/rebind, no lockdep reports on a build
-with PROVE_LOCKING, NC-SI traffic, 1000/100 full, 100 half and 10 full duplex.
-
-[1] - https://osfci.tech/ci/get_custom_repo
-[2] - https://github.com/canopybmc/canopybmc/releases/tag/2026.06
-[3] - https://lore.kernel.org/all/20230816215220.114118-1-nick.hawkins@hpe.com/
+Reuse reset-simple driver for the HPE GXP reset controller.
+It is used on the GXP SoCs for the UMAC controller resetting.
 
 Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
 ---
-Marcello Sylvester Bauer (1):
-      dt-bindings: net: add HPE GXP UMAC Ethernet controller
+ drivers/reset/Kconfig        | 3 ++-
+ drivers/reset/reset-simple.c | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Michal Gorlas (4):
-      dt-bindings: reset: add HPE GXP reset controller
-      reset: simple: add HPE GXP support
-      net: ethernet: add HPE GXP UMAC driver
-      MAINTAINERS: Add HPE GXP UMAC entry
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index eda9c698a95f..fb20f52451fe 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -297,7 +297,7 @@ config RESET_SCMI
+ 
+ config RESET_SIMPLE
+ 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+-	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
++	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_HPE_GXP || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
+ 	depends on HAS_IOMEM
+ 	help
+ 	  This enables a simple reset controller driver for reset lines that
+@@ -313,6 +313,7 @@ config RESET_SIMPLE
+ 	   - Allwinner SoCs
+ 	   - SiFive FU740 SoCs
+ 	   - Sophgo SoCs
++	   - HPE GXP SoCs
+ 
+ config RESET_SKY1
+ 	bool "Cix Sky1 reset controller"
+diff --git a/drivers/reset/reset-simple.c b/drivers/reset/reset-simple.c
+index 85e3ac55cccf..d1d4c471b181 100644
+--- a/drivers/reset/reset-simple.c
++++ b/drivers/reset/reset-simple.c
+@@ -155,6 +155,7 @@ static const struct of_device_id reset_simple_dt_ids[] = {
+ 		.data = &reset_simple_active_low },
+ 	{ .compatible = "sophgo,sg2042-reset",
+ 		.data = &reset_simple_active_low },
++	{ .compatible = "hpe,gxp-reset" },
+ 	{ /* sentinel */ },
+ };
+ 
 
- .../devicetree/bindings/net/hpe,gxp-umac.yaml      |  156 +++
- .../devicetree/bindings/reset/hpe,gxp-reset.yaml   |   40 +
- MAINTAINERS                                        |    9 +
- drivers/net/ethernet/Kconfig                       |    1 +
- drivers/net/ethernet/Makefile                      |    1 +
- drivers/net/ethernet/hpe/Kconfig                   |   37 +
- drivers/net/ethernet/hpe/Makefile                  |    6 +
- drivers/net/ethernet/hpe/gxp_umac.c                | 1407 ++++++++++++++++++++
- drivers/net/ethernet/hpe/gxp_umac.h                |  117 ++
- drivers/reset/Kconfig                              |    3 +-
- drivers/reset/reset-simple.c                       |    1 +
- 11 files changed, 1777 insertions(+), 1 deletion(-)
----
-base-commit: ccb81d5e317b0ae2cc66ca1c628c0ca907928f94
-change-id: 20261205-umac-b33a66122424
-
-Best regards,
---  
-Michal Gorlas <michal.gorlas@9elements.com>
+-- 
+2.56.0
 
