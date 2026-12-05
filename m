@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510861;
-	b=4FVgFQ3JExdeVQL44gjEuDmSh7cwJtcx3Enadahg4ooJ2r5F4a3kkVmagoQFJKHz/xQL
-	 gh4hjtGv2P6ovy/Qk8YlBeFdrsshiR+ZnlCSutE1vTO0s4+xidjYYxf979HO97nwrL3dT
-	 sBXzfVfxUVOBqZDnvJktWhv4vfUCRxR6Zeo3U4GXT6JhwYcpGC5z8SdLVtPL5gb7wRn1+
-	 /6csNoi2ENBAxQAIFAtHQmLqHeSxuxYaE4KRC7ntAq2+HD+0jUgB3z8oZ5b+v2/8i0d/r
-	 1zievqax0bRrCv4/UY+X4Rsf0mASBNnJurLfCaOKjKlnxnnpPtJvyMcp3CbHBmcGbMA==
+	t=1796511137;
+	b=AiQhrSEunzCop3jD7Tce/ZiCy2uRezbEorET/KaFXj26LefwwWReCQy7SSTvAg+bOq5N
+	 OBnP8wKp1WXDX+lW4CSIvdzRFzdUZaUHoG80VcCOon4BJyD45IOEfpT1+Gum1sSDIhgpX
+	 Hnm6/Z0LWGtlpS+nX3LxdSgxv4QsxQWeoyyDphbvwX1lnB9UIJNvHt6+xhDYxbO+FfOlW
+	 entovNJfl3bI/Yh7uI1AI22hkgKrdj5V9y0BF9mPQdVCQJ6g1X1aAjYx/RuewErzcHYhm
+	 /Rr8ehE1Wdtlu1jcymxqAq2UCfmhSmiwggjNFbvXBv2LMCQmP76plyk3EE/Q5SAexNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510861;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DzjjhFWOPkTsr9Vl3jRNrynU8avT8c6m3pCdPQ1q3p4=;
-	b=vg40E+asnU9tyKWhWtiCfwwjD/n+7ZzvWdJKcMgSpBNy4QARNc9nxCqwhoODUBMMYtfE
-	 vSHw1z/pEakzzijPzKhbZZGh1lc784afcTiiQH/2ZrORWfT8m5REPINYS/QGHx75J9g4H
-	 Wb20Cvy1vsxNNDQZFXhIq67UzRiSQOV4OplYvN1MZlN7aEfvmymdZocwxbCgkHbYp3FPi
-	 e2+Ghf7TGg9W91OXtThgIxeC7Kg4/kO6DjM7fbJT01HeKyd1kGxUq96NnvDE8vyYGWYiY
-	 DO4B6ijuA1HwHfnY6gDQobDvaJ6gAd2zjiy5TyYPQAGk+F/i+FhRd22FUPWQ0YADyJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511137;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
+	b=swK9CSyyxAKOTbAtPxIeTgZq6EZCHbeok17uMtRpLoSXDmnX+0ByY3qGPBmR5fxUcPMl
+	 nzF+1NxS1F54ViwS8wkbPCTjK/7J9ozKf1oV81xoKHS2HhJvTifo3v3kK8vQsNLkurdhA
+	 0aYZrl8GmiF253vQo1mRjzPxKEu1sOqj0CfDq6GekKZxU/D8nuKkWVzc52BdJQns8qpVo
+	 aKuMY8GOdhX1LAu2g6/fjPTxTck8psZ3XzsnfkqGcgJ7NqdMy8hxZ8/uI6wRuhAWneDLq
+	 vCqE3xjXtiR1fkdKnJ2/9Rw66/4NRRosIB3OnCSDWMrg1A1FOr/XBaCNuhVc9cIJADw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsIjYjxK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=babYIVZj;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A10606A334
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 22:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6A7606A334
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 22:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B6A7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsIjYjxK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22DDA1F0092B;
-	Sat,  5 Dec 2026 22:47:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796510860;
-	bh=DzjjhFWOPkTsr9Vl3jRNrynU8avT8c6m3pCdPQ1q3p4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BsIjYjxKy714JCufWexMpFyzxoKASk3Eo5mhLmL3tlWtvmCEZ8elnou6jPh504cCm
-	 wulk6yl6+g90u/kvzGn6mgyidhtdZ5ssxG8ojI2v7/nUAd/TbmKVUAnfh0OFq7P9gH
-	 N7uBf+B9abLQtMy6a+i9n7wshwwG3+G3pH3TR+iYhM4qReYJFw5scH1P7P8ReIYXUS
-	 jhv6El5t4rFGnze1nW+BNUTfQ6bnqk5FibiqnKT9rlFiX/GIAT0hyasN9HYudCegdP
-	 TDmbRwixzWK/wVD96ie+3p40aMw4XMaeiexogS3ZJkJsaiNHAxov1T6i+NWC1oMlsq
-	 ehQUrklhqThRg==
-Subject:
- Re: [PATCH net-next 5/5] ixgbevf: Warn when mailbox API negotiation fails
-From: netdev-bot+sashiko@kernel.org
-To: anthony.l.nguyen@intel.com
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
- netdev@vger.kernel.org, adiyenga@cisco.com, jedrzej.jagielski@intel.com,
- jacob.e.keller@intel.com, aleksandr.loktionov@intel.com,
- rafal.romanowski@intel.com
-Date: Sat, 05 Dec 2026 22:47:39 +0000
-Message-ID: <179651085969.3148.7211491571062117923@kernel.org>
-In-Reply-To: <20261204223807.3920143-6-anthony.l.nguyen@intel.com>
-References: <20261204223807.3920143-6-anthony.l.nguyen@intel.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=babYIVZj
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1197270f8f.3
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:52:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1796511135; x=1797115935; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
+        b=babYIVZjVTr3jztIPqQI2BqKXMTQ2KNn/chorSvv5n4e3lHS76A7B4eZ43TqtyCsSB
+         S2EqtpUDbv/G9cAyFsBOnpghfWU2WkC0QNqjfC4brxjfZTuoXX3vqZBPG9LfY4QQ5NKw
+         uujwJdNKK8WqCYF1kdTL5l8bhIKO3UPWOCRDzRkfnUgZsmH84lxZ+hEOD0fk8+5XnRdd
+         1gA2LJXl/tYvDoqmiKNoPRGVzZR7Aw42bMmDkgGyMEFhjBxO423Luoh9Df4JYLPznZaN
+         WZrzrKBYZ9SvlSAstk0wn2UhLxeJXNDQtltPxJoDJBpGToEQnQdNGYvP06LfiX29HKN4
+         uQ7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796511135; x=1797115935;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tZ0brOwME/9FQvFniu3UXnbKQM5ig4aBLO/kg03Naso=;
+        b=vmsm1/W2cJSnvNqH96jbxxHaPEx0rpAwzL/phIfNnE2z1o0+IR403LPIrZF8P8z8c6
+         oO4WDFfOz3SW89cVMhfjWvePK4YoTjN0/RU8XTQ5Ji7t+NnTI6DNQ6YqCq+HCQrnKkSJ
+         zgYzSsGN9qUzHPYEipn6oZGDkrK5KIOcJJApcXol+P3IAys+y61GhH/H+WOedmrLa3+F
+         iN/oxYU5d5OVL6Mu3jlaQebtv9o/qYmSvGnVIalyy/VakqOEeyfhcGZRTfxIS5I8H810
+         A42CNX+FTASdaOIHc08sBZ/dlQiCEuAePZokJ4TlX9+wpOGerbza0TNpq40T+tNhQhwc
+         UhhA==
+X-Forwarded-Encrypted: i=1; AL+hErFOAwx95iuuqXhXB0bA/lh0/So7iB7CgVwoW2nDFYuPklSrckzm46xOA1jeuieAlJ7w8NGPXNE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XZcmlTYT+/4O51Ft/9gPCqh8KByWyelwevzSiNTiIxC/s78eM
+	VbhfdakAHTR7nexP7f9mul45h9nD8K/++orE980grGAO7Wvt8xqLLSJ7OqoWOQg0DA==
+X-Gm-Gg: AZFdTZcZ/bYSzf4fkOU6q1hLiqnPGwqe0aF50w3Dd/Tw86nEcT0b2BGVfluhBxaaQOp
+	rTCZR4renx/boWZPftmKnA2bqAehl0X/dcFdQSCh/jSQN4f+SVm8AQMfwaUz1M4Rou0VxdqxAi9
+	RvEDQDvPUS78DKA6NNvaYyn5xpi8kq1ax9ubWhYACHq3p9od27UCTR2xDeL+vtUxlIaZl363iVs
+	NXLA/jdKCwKO0BruZ8lcv/Jb4OiFxWTAzMTlpWX0iwRE5a9PuORpQWZ7usvIf4sTvjze7D4MlV6
+	/GFGiL7T10h5Ns4gw7rGxZD4NfFnWFheMUhzyMcOYZ/ExLY2zI9b5TAT5c0abKtrsLKfwfD9eWu
+	JbSvrTITchVv+d9Z8zG0idvWDTvn7jYAnehBb262SfXsyBRXpieEqNa0Rt0BjO51IXUr0Dp2CF4
+	6MC3bBF+k51YXmQkoFVlDnTHv1kUhyDzDRS0vCTITxsXtSWeEC+LMCCdUqeZrRqMIQvFoRZsDTS
+	G/NPxeWqDm05rY4x6cLos0OBG3pTB6dxovoNGjfprUh5J/cPbyCt4Ins0uJAp8PuLbKwWrLAiUe
+	DYO1sfABikFnyktmfd1MMm+5DZUTiWzTOJCOax9AzFGE9lTRO5t8+pdeQifFZWgFf9U34J4W
+X-Received: by 2002:a05:600c:3556:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bbeb8cb001mr125428325e9.16.1796511134585;
+        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
+Received: from [127.0.0.2] (5073F89B.static.ziggozakelijk.nl. [80.115.248.155])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm163082845e9.2.2026.12.05.14.52.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
+From: Michal Gorlas <michal.gorlas@9elements.com>
+Date: Sat, 05 Dec 2026 23:51:38 +0100
+Subject: [PATCH net-next 1/5] dt-bindings: reset: add HPE GXP reset
+ controller
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,100 +93,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-umac-v1-1-0796aa6e51c7@9elements.com>
+References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+In-Reply-To: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1545;
+ i=michal.gorlas@9elements.com; h=from:subject:message-id;
+ bh=VFaa/Xy8B8aRmXvyNvBJnj+osyfLKgrRHbfYJguuQqU=;
+ b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWU3dR/ui+0otpmPJQINWd6c0FXzr+ziHIGv
+ sjl42wlDgOJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVlAAKCRBimpLMgN6T
+ y4JFEACAIeSO6jlqKaXpD/xDgoK2BZlsDh80+n1NZogs1p0BunqS2kqwJ+LCkRIkTTHYRZWCwLi
+ py86JovMtvysK4CSfwvR5v3QMAQ4Dw2KMUp+ycQsRrR/ou8/DwhW57PbCdNm+B7cmGRWu5VOtRf
+ mf/MF/iGdc2eA1Sjp2DDvoDQhd/VxyEZQ9Yd5FXVuf5fFQr9LBUclv6GHULBtm1UUxGC/473zuz
+ CXdZywqknWWWBRNuMge+96w0I+G4wLIlRTgILYxFK/DIBi5k6Me1H8bujsum9f8Qlm7t3/iyUOP
+ ks9zLq+0+QnjTraBvvUHcyOX1c+i4T8uHNBgmcdbyWlAROpRyJwhooDeLbGATMciLwOHrAL1dnY
+ 5sCHqHV2MmRgJX50xnMILwjzoQo/2uuiiL76dgRMlMrMLkYwDuKoQAC3aOJMHBcy4Zam/Uft9SO
+ gESdKXbyazLD/F5XkqTYdVkWinQ1mYJKgipZeABZO5gkgFYO5TUn13NysJ7YthTS2lmG3+3og0d
+ doghLa0cKKVCizWBRYYNJR49JQWLanszQBBktRaelkgtY3s8lmzLhfyQvHRlRrfzyY8m9tcPF7t
+ P8a+HoEPBI1BwtrN0vv4B0BpdW/zLBnfv4L12gdPVh/RmvbYINGzCWdf5TP8zBMgYfrvN4mt25G
+ jYFOetpwXh76ZeA==
+X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
+ fpr=B4EB74EA41969D1140A4D1791596726986433F8C
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Add bindings for the HPE GXP SoC reset controller. Consists
+of a single register which holds one reset line per bit. A
+line is asserted while its bit is set.
 
-Low priority / nit picks for your consideration:
+Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+---
+ .../devicetree/bindings/reset/hpe,gxp-reset.yaml   | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-- [Low] The commit message repeats itself.
-- [Low] The new warning in ixgbevf_negotiate_api()
-  (drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c) has two…
-
---
-
-ixgbevf: Warn when mailbox API negotiation fails
-
-This patch adds a netdev_warn() to ixgbevf_negotiate_api() for the case
-where every mailbox API version from ixgbe_mbox_api_17 down to
-ixgbe_mbox_api_10 is rejected. The warning includes the error from the
-last attempt. Negotiation and fallback behavior are unchanged.
-
-> This is a diagnostic improvement only; negotiation, fallback and recovery
-> behavior remain unchanged.
->
-> This is a diagnostic improvement only.
-
-[Severity: Low]
-This isn't a bug, but the second sentence repeats the first paragraph and
-looks like an editing leftover. Could it be dropped?
-
-> diff --git a/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c b/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
-> index 7eb4acf59dab6..52670b616abc2 100644
-> --- a/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
-> +++ b/drivers/net/ethernet/intel/ixgbevf/ixgbevf_main.c
-> @@ -2344,6 +2344,10 @@ static void ixgbevf_negotiate_api(struct ixgbevf_adapter *adapter)
->  		idx++;
->  	}
->  
-> +	if (api[idx] == ixgbe_mbox_api_unknown)
-> +		netdev_warn(adapter->netdev,
-> +			    "Mailbox API negotiation with PF failed: %d\n", err);
-
-[Severity: Low]
-Will this printed value be misleading?
-
-The err value never holds a kernel errno. It comes from
-ixgbevf_negotiate_api_version_vf() in vf.c, which returns either the
-mailbox result or IXGBE_ERR_INVALID_ARGUMENT:
-
-drivers/net/ethernet/intel/ixgbevf/vf.c:ixgbevf_negotiate_api_version_vf() {
-    ...
-	err = ixgbevf_write_msg_read_ack(hw, msg, msg, ARRAY_SIZE(msg));
-	if (!err) {
-		...
-		err = IXGBE_ERR_INVALID_ARGUMENT;
-	}
-
-	return err;
-}
-
-These private codes in defines.h use the same numbers as errno values:
-
-#define IXGBE_ERR_INVALID_ARGUMENT	-3
-#define IXGBE_ERR_CONFIG		-4
-#define IXGBE_ERR_MBX			-5
-#define IXGBE_ERR_TIMEOUT		-6
-
-So "failed: -5" reads like -EIO but means IXGBE_ERR_MBX. Similarly, -3 reads
-like -ESRCH but means the PF rejected every version.
-
-Since the goal of the patch is easier diagnosis, could the message say that
-this is a driver code, or translate it to an errno or a string?
-
-The first call comes from probe, before the netdev has a name:
-
-ixgbevf_probe()
-    ixgbevf_sw_init()
-        ixgbevf_negotiate_api()
-            netdev_warn(adapter->netdev, ...)
-    ...
-    strcpy(netdev->name, "eth%d");
-    err = register_netdev(netdev);
-
-At that point netdev_warn() prints the device as "(unnamed net_device)
-(uninitialized)". The PCI device is still shown because SET_NETDEV_DEV()
-has already run.
-
-The other messages in ixgbevf_sw_init() use dev_info(&pdev->dev, ...).
-Would dev_warn(&adapter->pdev->dev, ...) give clearer output here, including
-on the later ixgbevf_reset() path?
-
-> +
->  	ixgbevf_set_features(adapter);
->  
->  	if (adapter->pf_features & IXGBEVF_PF_SUP_ESX_MBX) {
+diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+new file mode 100644
+index 000000000000..715e26f8fe41
+--- /dev/null
++++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+@@ -0,0 +1,40 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/reset/hpe,gxp-reset.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HPE GXP Reset controller
++
++maintainers:
++  - Michal Gorlas <michal.gorlas@9elements.com>
++
++description: |
++  Reset controller of the HPE GXP SoC. The register holds one reset
++  line per bit. A line is asserted while the bit is set.
++
++properties:
++  compatible:
++    const: hpe,gxp-reset
++
++  reg:
++    maxItems: 1
++
++  '#reset-cells':
++    const: 1
++    description: Bit number of the reset line.
++
++required:
++  - compatible
++  - reg
++  - '#reset-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    reset-controller@c00000c0 {
++        compatible = "hpe,gxp-reset";
++        reg = <0xc00000c0 0x4>;
++        #reset-cells = <1>;
++    };
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204223807.3920143-1-anthony.l.nguyen%40intel.com
+2.56.0
+
