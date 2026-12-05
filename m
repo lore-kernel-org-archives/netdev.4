@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451775;
-	b=v3t0usGiHz2SG03cW901FTXtAZZw3VgSgt6Wgqe+R088e95rxgr4YsvvJxIc7LTP1dPK
-	 DHU93Ovn2CIG8utdOWLsGtp9HHFVyw3bv1/6s60XW4uzE4y3QYBwMq7tqytL7U22rkGtw
-	 8boEmsDoZZpnhXwiv9upCAAam+X1QjcrBE8BlrNxBr2h5/ArGjaMoW4snl8Ii7auWHaHP
-	 vkzkum0Im6H6q48RLp8q3OyFfVcv5KsQUAenWaHbdMiUD2Izub05En/whPzpND0mE62oX
-	 vxT/kDMi9GLCEnUMpSmdpNNIiMySSlQjX9W2qR/2E4nrdJNRHFgqZXb6BAJyemXrLYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451775;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
-	b=F3Xb0btUVOEZXJOCnSH5dtHrdhejyNIlHAlGIyCLeRCSCfcvx1Lc4NZjV3+fYLCs1/ZU
-	 xm2QH+CzkV5cnlb6nMym1Kmi6pNxnjhbBFF4NY+0lfv/WFXi7SbyWIJ80oaDuvtI21ux0
-	 QVE+GaameWfb2Tp/EhPJ8YkOHO77bHniMf3enR232bixEkkp4DVHxdwcj0ch3fl0GU5TX
-	 8ZlLe4JPViC3UyGQfSNvkJIqpWdKW3TA88sy0NTaxgn2peHEWPxiPHc5hTxWJjKcyPlC0
-	 xLDO09t+14GEq6z7zD0ouvWBCLhhIz4ChhlyxyUIbf3utAxGMKHabis8PnyOoLNwk4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796451886;
+	b=myuRXdy2jHfMGdwFnNSmMtA0U6j9pGwSAS/doQSmjFozYaM1Z/3e0e+gFXEf4UKsDybw
+	 wLGmL90woU/FJwJTI96/Xr95pwOlwFiHMh1Vm8eI1fJzBQr0WFezcootW36VJYbKGK3Cv
+	 vU9PrPdJpp5ipozyvlirjySE4iEJpyNI98BxocRaa+UYK8LrpMEfIRVTRz5qb1Wi5yb98
+	 T1aNNtC2CjiTwAacT64lO/a6vS9W5hqbIKu6wjEr5NLWF3nxjZBoCUib4Y3n/ZIIOFBRL
+	 aSOjWVhPkXXQH8SyXSayaKzR23SeuCOv5XLead343gKDFepZp8iMJREjoCWj7CVGgCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451886;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oTiNQHyCGyy3UgU8jW2EqQUnJteVvvfraqvYkmwk1GE=;
+	b=XkNMGC2L7Lm1xLdI30EYFtRJTGVJcl6MM/+iJnGzgbptd9oobGDF5vJoCada52RV6BR+
+	 2g0LwIXvnygYm0LlbgFHKMvWtDQqxwfDAVLvYG/992EQ4H9yJCmZ3Do1RBmD8Yjnsxnvo
+	 QCyBDOWUV6yrZk/nJFHOyDv4QtQeuM4iYabNzEayIxYL4D9apKiPRxIEFN02GetCP08fd
+	 WFDo2LwxRfzHuC9sRPaUW5Ew+fDEycNpYEwdlz7B0zfkjXa3x2AuKxBmWnQYpu5HzhvZh
+	 UtX9GJtgtLchlOvAUvlK6vjehoH8In1fKDG1K3xzJpW9BecSlm6+6lOlNffWo9iUPKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXTAQ9T2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21734606A322;
-	Sat,  5 Dec 2026 06:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F231606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 06:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhFmN7wa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73FC1F00936;
-	Sat,  5 Dec 2026 06:22:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZXTAQ9T2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796451885;
+	b=EM+6SgR8W0bYuTMAfdjrJpi16c9hpg2FuARZXUqlHkm9ONZN05Nc1lhggdsQV5W9lHOW
+	 UnZh3elLhjnePbgRyILmVgKjVnQ7Cmvix5hhZAlpk19hc465kRjn/PGMEo3+QtW88340U
+	 BulNLd72rM2d7AH3eQ9ri9cILDDxQnuIVGjDbL+/TRJfjPPC9xfxlsFOHm4/gG8O2dmUG
+	 3Y6H1bDhrBCcetg+wyPXHIHSTwHlH0XMCdpZOfGwhIUFdhVv4jghIrcJDKWV5okLAUyKz
+	 iZt+FLY0Ee9s1kY6+MYF3jyzHBYIlN4WVmkXJHv+x8WppoI151t6bYX6Lkv/lyMQxiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796451885;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oTiNQHyCGyy3UgU8jW2EqQUnJteVvvfraqvYkmwk1GE=;
+	b=a66Q+RCdS5TlryWp9LvsFiXXvE7CtMuMPtqmCak9lC17Znkpq0F4iUgBUQdNmjgD/u5k
+	 hXGYZhLJ1zQo4SzOUiONULC7FlZTmcjkAawSvOtocnW4xWe8NQMNFA3taMVTLXkWkammI
+	 v8e66sYPGqUSLn6Q1Pgubr8W7gDp5v+gqTw2GcJglS8pH0ZKm4U4p7e7/460NeDiZMoJv
+	 OolZcgXjZXioQesOfle0m+50yyC9eE5Xzo0W4UXzmuOgP2W3z/1Ze/z7uxuFP/VDXxasT
+	 2u7K25BIvMAQq9lm5lZE6IKbkSoLNHAzwtRGtdPyiU5RreuhfYzzWLF2GGxzsAnUHDQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 36CC61F0092B;
+	Sat,  5 Dec 2026 06:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796451774;
-	bh=eC7LWW67HI7MWsyKOiYSqUxK/lsJEZvtdcUhNs2k6Kk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HhFmN7waQzkcYwqBZBDmplF50E7q8ZVd0govqEhQ2FJZDfzxkuj7N2+f65ufdw2o9
-	 mXgOUzbetiIXAmICEh6Idn2KdYmWGAgT73J0e91b68475M9ble2Nw9yVEYWqY60zrJ
-	 XJzfgUcoE4nAfdk6l5iVK0U+B0xcGcQZ2fyjUHHWLmTeYpl6SkfWDOKUX646Qoy31F
-	 txVqdixDWK1pCKerF0qoDY1b/w2dqgRKdtbHm0g1Vb0x4/ttvd0Tw6Y8DBiQTxplCh
-	 Sz1s52YQlmhTvvu8QoiOS4prFocBm4FJRd+FDTpdqMbaxCUgSbmxAhSFsZX25LJ26Y
-	 5u9uPnJm2fcJw==
-Subject: Re: [PATCH net v2] net/rds: do not leave ic->i_cm_id pointing at a
- freed cm_id
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: achender@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ssantosh@kernel.org, avinash.repaka@oracle.com, linux-kernel@vger.kernel.org,
- kapil@presceralabs.ai
-Date: Sat, 05 Dec 2026 06:22:53 +0000
-Message-ID: <179645177348.3146.7485409361187588099@kernel.org>
-In-Reply-To: <20261201120335.3527546-1-piyus@iiitd.ac.in>
-References: <20261201120335.3527546-1-piyus@iiitd.ac.in>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796451885;
+	bh=oTiNQHyCGyy3UgU8jW2EqQUnJteVvvfraqvYkmwk1GE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZXTAQ9T2PP7GLbpRKnm9Il1oEcfDccafu/3cvPn3sLHr6FNrKlqv54RsbJFVNfzh1
+	 tmhzikVNLba8aXVzkpZbglwA5nyIkpDioDzpG/xyaAMizZO6wsoNmFQcB8G+HVoHaB
+	 /sIvJT38K82N7Bx3/t4/+Wr1dQmlmQoUNEwOZ0ThbdOR1xQCCIU1wrCwUs0M/p8G+h
+	 Ully1YahZ8UxDgMo+x61rBlYT2xtpyJAKiJVsMC8uPcNWuysFdwkHYDREXbTq94pTj
+	 qF+zH505zPb9qRU2eO7r53M7lSnN3CTkaWIPGRec7YokzMcw9jnv2GZPnli8JgPjrE
+	 9L7fK9rGwXnvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BC924501BD;
+	Sat,  5 Dec 2026 06:24:44 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,294 +79,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 (1) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch shrinks the use-after-free it carries Fixes:/Cc:
-  stable for, but does not close it.
-- [High] The new guard in rds_ib_post_reg_frmr() treats a non-NULL
-  i_cm_id->qp as a live send queue, but teardown destroys the QP while…
-- [Medium] rds_ib_conn_path_connect() still lets lockless readers see an
-  error pointer in ic->i_cm_id.
-- [Low] The new comments describe the lockless readers inconsistently.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
-
---
-
-net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
-
-This patch changes the shutdown and connect failure paths so that
-ic->i_cm_id is cleared with WRITE_ONCE() before rdma_destroy_id() frees
-it. It switches the FRMR readers to a single READ_ONCE() snapshot. It also
-adds a NULL check in rds_ib_post_reg_frmr() that returns -ENODEV.
-
-Link: https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/
-
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index 16bfeaaf3b974..1de3866b1ab62 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-
-[ ... ]
-
-> @@ -994,7 +995,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
->  				     RDMA_PS_TCP, IB_QPT_RC);
->  	if (IS_ERR(ic->i_cm_id)) {
->  		ret = PTR_ERR(ic->i_cm_id);
-> -		ic->i_cm_id = NULL;
-> +		WRITE_ONCE(ic->i_cm_id, NULL);
-
-[Severity: Medium]
-Can a lockless reader see an error pointer in ic->i_cm_id here? The
-assignment just above this hunk is a plain store of the raw return value
-of rdma_create_id(), made before the IS_ERR() test:
-
-	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
-				     RDMA_PS_TCP, IB_QPT_RC);
-	if (IS_ERR(ic->i_cm_id)) {
-
-Until the WRITE_ONCE(ic->i_cm_id, NULL) runs, the field holds a value such
-as ERR_PTR(-ENOMEM).
-
-Every reader this patch touches tests only for NULL before it
-dereferences ->qp:
-
-rds_ib_get_mr():
-	i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
-	if (!i_cm_id || !i_cm_id->qp) {
-
-rds_ib_post_reg_frmr():
-	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
-	if (!i_cm_id || !i_cm_id->qp) {
-
-rds_ib_post_inv():
-	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-
-__rds_rdma_map() passes cp->cp_conn to rds_ib_get_mr() whatever state the
-connection is in. So sendmsg(RDS_CMSG_RDMA_MAP) can run while the connect
-worker is inside rds_ib_conn_path_connect().
-
-Suppose rdma_create_id() fails with -ENOMEM in that window. Would the
-reader pass the NULL test and then load i_cm_id->qp from
-ERR_PTR(-ENOMEM) + 0x10, which is address 0x4?
-
-Could rdma_create_id() be assigned to the local cm_id instead, with
-IS_ERR() checked on the local, so that only a valid pointer is ever
-published with WRITE_ONCE()?
-
-On the passive side, rds_ib_cm_handle_connect() still publishes the field
-with a plain store:
-
-	ic->i_cm_id = cm_id;
-	cm_id->context = conn;
-
-Should that store also be a WRITE_ONCE(), to pair with the new READ_ONCE()
-readers?
-
-[ ... ]
-
-> @@ -1006,8 +1007,12 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
->  	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
->  	if (ret) {
->  		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
-> -		rdma_destroy_id(ic->i_cm_id);
-> -		ic->i_cm_id = NULL;
-> +		/* Clear it before the free, as rds_ib_conn_path_shutdown()
-> +		 * does: the readers below take no lock.
-> +		 */
-
-[Severity: Low]
-This isn't a bug, but which readers does "the readers below" mean? In this
-function only rdma_resolve_addr() and rdsdebug() follow. The lockless
-readers live in ib_rdma.c and ib_frmr.c.
-
-The comment added in rds_ib_conn_path_shutdown() is also incomplete. It
-names only rds_ib_post_inv() and rds_ib_get_mr() as lockless readers. This
-same patch makes rds_ib_post_reg_frmr() a READ_ONCE() reader, and the new
-comment there says "nothing here excludes it".
-
-[ ... ]
-
-> @@ -1178,7 +1185,14 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
->  		if (ic->i_recvs)
->  			rds_ib_recv_clear_ring(ic);
->  
-> -		rdma_destroy_id(ic->i_cm_id);
-> +		/* Clear the pointer before freeing what it points at, so a
-> +		 * racing reader sees NULL instead of a dangling pointer.
-> +		 * rds_ib_post_inv() and rds_ib_get_mr() read ic->i_cm_id
-> +		 * without holding anything that excludes this teardown.
-> +		 */
-> +		cm_id = ic->i_cm_id;
-> +		WRITE_ONCE(ic->i_cm_id, NULL);
-> +		rdma_destroy_id(cm_id);
-
-[Severity: High]
-Does this close the use-after-free in the KASAN report, or does it only
-narrow the window? Nothing here waits for a reader that took its snapshot
-of ic->i_cm_id before the WRITE_ONCE().
-
-In rds_ib_post_inv(), the snapshot is followed directly by the ->qp load
-that KASAN flagged:
-
-	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
-	...
-	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-
-That code runs in preemptible process context:
-
-  rds_release()->rds_ib_flush_mrs()->rds_ib_flush_mr_pool()->
-    rds_ib_unreg_frmr()->rds_ib_post_inv()
-
-Suppose the task is preempted between the READ_ONCE() and the ->qp load,
-and meanwhile rds_conn_shutdown()->rds_ib_conn_path_shutdown() reaches
-rdma_destroy_id(). Would the ->qp read still land on the freed cm_id?
-
-rds_ib_post_reg_frmr() takes its snapshot after
-atomic_inc(&ibmr->ic->i_fastreg_inuse_count). That increment can happen
-after rds_ib_conn_path_shutdown_check_wait() has already seen
-i_fastreg_inuse_count == 0. If so, nothing seems to order the gap between
-the snapshot and ib_post_send(i_cm_id->qp, ...) against rdma_destroy_id().
-
-rds_ib_get_mr() follows the same snapshot-then-dereference pattern on the
-sendmsg(RDS_CMSG_RDMA_MAP) path.
-
-The commit message acknowledges this:
-
-    This does not serialise the two sides: a reader that has already loaded a
-    non-NULL pointer can still be preempted before using it.
-
-The patch carries Fixes: and Cc: stable tags, and the subject says the
-pointer no longer dangles. Should the FRMR paths get real exclusion
-against teardown instead of only a reordered clear? Options include a
-reference that keeps the cm_id alive across the posts, or quiescing FRMR
-users before rdma_destroy_id().
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the comment above names
-only rds_ib_post_inv() and rds_ib_get_mr(). The info visitors in
-net/rds/ib.c also read ic->i_cm_id and ic->rds_ibdev without excluding
-this teardown:
-
-net/rds/ib.c:rds_ib_conn_info_visitor() {
-    ...
-	if (rds_conn_state(conn) == RDS_CONN_UP) {
-		struct rds_ib_device *rds_ibdev;
-
-		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
-			       (union ib_gid *)&iinfo->dst_gid);
-
-		rds_ibdev = ic->rds_ibdev;
-		...
-		iinfo->max_send_sge = rds_ibdev->max_sge;
-		rds_ib_get_mr_info(rds_ibdev, iinfo);
-    ...
-}
-
-rds6_ib_conn_info_visitor() does the same. Both are reached through:
-
-  getsockopt(SOL_RDS, RDS_INFO_IB_CONNECTIONS)->rds_info_getsockopt()->
-    rds_ib_ic_info()->rds_for_each_conn_info()
-
-rds_for_each_conn_info() holds only rcu_read_lock(), and carries the
-comment "XXX no c_lock usage..". rdma_destroy_id() frees the cm_id
-synchronously, and rds_ib_remove_conn() sets ic->rds_ibdev = NULL.
-
-Suppose a visitor sees RDS_CONN_UP and is then delayed while
-rds_conn_shutdown()->rds_ib_conn_path_shutdown() runs. Can rdma_read_gids()
-then dereference cm_id->device through a freed or NULL cm_id? Can the
-rds_ibdev->max_sge read become a NULL dereference?
-
-[ ... ]
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index 8397aa4a17ac8..1fd7837dd53b0 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-
-[ ... ]
-
-> @@ -164,7 +165,21 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
->  			IB_ACCESS_REMOTE_WRITE;
->  	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
->  
-> -	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-> +	/* Test it the way rds_ib_post_inv() does: the teardown clears
-> +	 * ic->i_cm_id and nothing here excludes it.  -ENODEV is what
-> +	 * rds_ib_get_mr() reports for the same condition, and
-> +	 * __rds_rdma_map() turns that into rds_conn_connect_if_down() and
-> +	 * rds_sendmsg() into -EAGAIN, so the caller retries once the
-> +	 * connection is back.
-> +	 */
-> +	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
-> +	if (!i_cm_id || !i_cm_id->qp) {
-> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-> +		ret = -ENODEV;
-> +		goto out_inc;
-> +	}
-> +
-> +	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
-
-[Severity: High]
-Can this check pass while the QP is being destroyed?
-rds_ib_conn_path_shutdown() destroys the QP long before the new
-WRITE_ONCE(ic->i_cm_id, NULL):
-
-	if (ic->i_cm_id->qp)
-		rdma_destroy_qp(ic->i_cm_id);
-
-rdma_destroy_qp() also frees the QP before it clears id.qp:
-
-drivers/infiniband/core/cma.c:rdma_destroy_qp() {
-    ...
-	mutex_lock(&id_priv->qp_mutex);
-	ib_destroy_qp(id_priv->id.qp);
-	id_priv->id.qp = NULL;
-	mutex_unlock(&id_priv->qp_mutex);
-}
-
-Take a registration that starts after
-rds_ib_conn_path_shutdown_check_wait() has passed:
-
-  rds_ib_get_mr()->rds_ib_reg_frmr()->rds_ib_map_frmr()->
-    rds_ib_post_reg_frmr()
-
-It would see a non-NULL i_cm_id and a non-NULL ->qp. It would then call
-ib_post_send(), and so qp->device->ops.post_send, on a QP that is being or
-has been freed.
-
-->qp is also loaded twice without READ_ONCE(): once for the test and once
-for the ib_post_send() argument. If the second load sees the
-id.qp = NULL written by rdma_destroy_qp(), does ib_post_send(NULL, ...)
-dereference qp->device?
-
-What if the post instead succeeds after
-disable_work_sync(&ic->i_send_work) but before the CQs are destroyed? Is
-the REG_MR completion ever processed, or does the sender block forever
-here:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-rds_ib_post_inv(), which this check copies, does the same test and later
-reload of ->qp across its i_fastreg_wrs spin.
-
-The v2 changelog says the destroyed-QP crash needs its own fix. The new
-in-tree comment, though, reads as if this test makes the site safe
-against teardown. Should the comment, or the check, reflect that gap?
-
-[ ... ]
-
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-ipv6-srh-vrf2-v1-1-422e7756101c@certik.com>
+X-B4-Tracking: v=1; b=H4sIAC+tE2sC/yWMQQ7CIBBFr9LM2kkoKkavYroAOpUxBhoGiUnTu
+ wu6fC//vw2EMpPAbdggU2XhFBuMhwF8sPFByHNj0EqbUasz8loNSg5Y86LRKHOxXvnj1ZygfdZ
+ MC39+vTtEKjD9pbzdk3zppT5zVghdttGHroTiXFJ6Yfew71+Imz/8lgAAAA==
+X-Change-ID: 20261205-ipv6-srh-vrf2-6067ac0c3964
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 02:39:41 +0000
+Subject: [PATCH net] ipv6: avoid recursive routing header processing for
+ VRF-local routes
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org, david.lebrun@uclouvain.be, alex.aring@gmail.com, 
+ andrea.mayer@uniroma2.it
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796451631; l=4337;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=hXo5W+sLPAm2Rx74bJgxe+PB55FM03BZFvhj4vhPDyY=;
+ b=ws0UQY9/57/CSxfX2rjNNjMWKtLfinwDo7fbiwsmtIAiHg585CW5dnfFilKMLhwhrSt8SfF7H
+ p8h1f+ag8ErDkcLy0V2trAas7u29ukJlmArRg3N4DjtFLGQJIHCQpXe
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
+
+From: Dickson Wu <dickson.wu@certik.com>
+
+When an SRH segment names a local address on a VRF slave,
+ip6_rt_get_dev_rcu() uses the VRF master as the route device while
+ip6_rt_init_dst() sets its input handler to ip6_input().
+ipv6_srh_rcv() recognizes local delivery only from IFF_LOOPBACK, so it
+calls dst_input(), which re-enters the routing header receiver for each
+remaining segment. ipv6_rpl_srh_rcv() has the same path.
+
+On systems allowing unprivileged user namespaces, an unprivileged user
+can create this setup and send a 127-segment SRH, overflowing the
+kernel stack and panicking the host. An SRv6-enabled VRF slave can
+receive the packet from a peer as well.
+
+Take the existing iterative path when the route's input handler is
+ip6_input(), while retaining the loopback test. Local addresses outside
+a VRF already take this path, because ip6_rt_get_dev_rcu() gives their
+routes the loopback device; VRF-local routes get the VRF master instead
+and miss it. This applies the existing hop-limit check to VRF-local
+segments in both receivers. Before decrementing Hop Limit, invalidate a
+CHECKSUM_COMPLETE receive checksum so the transport layer recomputes it
+from the changed packet.
+
+A reproducer is available on request.
+
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 8610c7c6e3bd ("net: ipv6: add support for rpl sr exthdr")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Tested on net e9d78fc6741a in KVM, as an unprivileged user in a user
+namespace:
+- 127-segment SRH to a local address on a VRF slave, sent locally and
+  over veth, and a 127-segment RPL type 3 packet: the base kernel hits
+  the IRQ stack guard page and panics, the patched kernel survives.
+- one-segment SRH and RPL type 3 packets with CHECKSUM_COMPLETE (tc ct
+  action): UDP receives them with no checksum errors.
+- tools/testing/selftests/net/srv6_*.sh: same results before and after
+  (11 pass, srv6_encap_lookup_l3vpn_test.sh skips; the rpfilter match
+  was not available in the guest).
+- W=1 build, checkpatch --strict clean.
+A two-segment RPL packet shows UDP checksum errors with and without
+this patch; I haven't looked into that one.
+
+This conflicts with net-next 47f89dfc930b ("seg6: update skb checksum
+when ipv6_srh_rcv() decrements the Hop Limit"). The resolution is to
+keep its update_csum_diff4() in ipv6_srh_rcv() and drop the
+CHECKSUM_NONE lines there; the RPL hunk is unaffected.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
+
+ net/ipv6/exthdrs.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index ccc549de3c8a..2e0d247366d2 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -459,7 +459,8 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		return -1;
+ 	}
+ 
+-	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
++	if ((skb_dst_dev(skb)->flags & IFF_LOOPBACK) ||
++	    skb_dst(skb)->input == ip6_input) {
+ 		if (ipv6_hdr(skb)->hop_limit <= 1) {
+ 			__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
+ 			icmpv6_send(skb, ICMPV6_TIME_EXCEED,
+@@ -467,6 +468,8 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 			kfree_skb_reason(skb, SKB_DROP_REASON_IP_TTL_EXCEEDED);
+ 			return -1;
+ 		}
++		if (skb->ip_summed == CHECKSUM_COMPLETE)
++			skb->ip_summed = CHECKSUM_NONE;
+ 		ipv6_hdr(skb)->hop_limit--;
+ 
+ 		skb_pull(skb, skb_transport_offset(skb));
+@@ -618,7 +621,8 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		return -1;
+ 	}
+ 
+-	if (skb_dst_dev(skb)->flags & IFF_LOOPBACK) {
++	if ((skb_dst_dev(skb)->flags & IFF_LOOPBACK) ||
++	    skb_dst(skb)->input == ip6_input) {
+ 		if (ipv6_hdr(skb)->hop_limit <= 1) {
+ 			__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
+ 			icmpv6_send(skb, ICMPV6_TIME_EXCEED,
+@@ -626,6 +630,8 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 			kfree_skb_reason(skb, SKB_DROP_REASON_IP_TTL_EXCEEDED);
+ 			return -1;
+ 		}
++		if (skb->ip_summed == CHECKSUM_COMPLETE)
++			skb->ip_summed = CHECKSUM_NONE;
+ 		ipv6_hdr(skb)->hop_limit--;
+ 
+ 		skb_pull(skb, sizeof(struct ipv6hdr));
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201120335.3527546-1-piyus%40iiitd.ac.in
+2.43.0
+
+
