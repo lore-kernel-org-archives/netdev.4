@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796465080;
-	b=w6qQVFQiZ8aDqE7wcqunyZwd4S8xXn7u7zDCHCZpQMH0/Puy7/4RBejew6Sfm/+VcY3j
-	 Hfe190qppU5gWMywolF43w/tAjcyrm/3CuJp9nAmAZxvreCppWqvkpCNeNbwdid0QeR0x
-	 +PUdaXkgM7DhFj61QvEjldZTZLM+tq69d6y2LEGgvB0CW7E+DjSlKb2SwDTZuhOBqxMZB
-	 2ZzSYT5wYC2S5xRmkJqIGA/SNH6YYBuapasJIXeS5v4GmgQ5Wlcu7QhKguBHJkq7/K9T5
-	 X5KqpdZoVUcIjCswj3QJn0eNyAtkD+VJR2kdIG+YXbhS0ckGd0xcW/lXz/2BNv0lLrg==
+	t=1796465270;
+	b=bzHHbxsjjP0zy79dQ+hziToQ+vFTRByjN+PC21a9hzHjiE+KOk+1hNiifZIvZYyfwG9F
+	 OO1+UO2RoL090aBdrB0T76xq5zzY//ufbOc2TaK67U9nYc7NGeq+zFBSzkRVvQUyEs4Rb
+	 bbtU7apTjzcbAkW31LZrmIWe0PnJD/6jS/QvSpa7OH160TH+5lwOuqXwmNwG+FF1l8AxI
+	 tBgKwo9OsH7eaOLgKPLrksgamGUAcKaXpiTBopPWJJlqJ5VcHTM3PK9a3tYqu5yO9A6d1
+	 gUwl/UvVAzJuTzHWUrl9xhxraQnQr372NI5E3ceOzbuL+6PUfgy7Wn32JzwmZ9sdxwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796465080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465270;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
-	b=HI1EdXDhFEt+RblkNEinI7rbQsz7oZNNsEj1l3v9rThCsJY0YdFQ25hbG5cb3/izw+PD
-	 nM3kGVDbs5ie9InUxnwwrRneUPkwaevPbRyqGckQFn2amd2gC5HnQZlv601oYU5e8uvbL
-	 DE6lGtOYothoma1pYy/XXL7aWHse2ZqjjayhFBLXiyJ/2eg6JfVXTSJL1DUMV6WJsSOq9
-	 XHQQLFbKG9v5wnf1nEewgn0QwvIjZw8hHSp5c3FeBsc7AXl1X7SieShsBroL6/CrN24bx
-	 vGdLn973zfqNgDpbEwP40AgM+S6riPGU4MIIKnD3kPJ6g/OZkx5gq3Ps9cq1FiAFC/A==
+	bh=PvUIhy2EKg54gYwEICEtW/BePKnOuYdRpSnrvNsz6mw=;
+	b=mWKNYXaooxi5zSyH/opM8u5xQr2mQakszTiBdpbP98Skcv61AxI2o1GAhEn2QZT4LSFg
+	 Zae2rPsKzUu2t2X6phY8BrEf9W5/i4zzjhZ7emTnMy1YgbRfAG7NxMmHHf9pFRveoR9MN
+	 SlJENcPu906uizyfVZzFQGoiGvLfERghcpWg5l9RU12iKRf9i5EJxx3wHqc8tWUhDB/jm
+	 bxx+bx97uxXrNCFNf9axA3RTz/q7NzZ4tobjzgVZ1HWEcjyk8OKtOs0/Rvg+f3c4I+Ysc
+	 1NHcLj6ZVktibim5y63YBkO9+EsEGT03RUxYmJ63CmL0ELkQqHTvvocWD2LN5EaXMxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1MNpGX6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06A3606A336;
-	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7744A606A698
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 10:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SROodKoZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911291F00936;
-	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1MNpGX6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9CA1F00936;
+	Sat,  5 Dec 2026 10:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796465079;
-	bh=hYW6jWXKexxQWATAY92JKCIVWH3c5BUigBd2WnFm8EE=;
+	s=k20260515; t=1796465270;
+	bh=PvUIhy2EKg54gYwEICEtW/BePKnOuYdRpSnrvNsz6mw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SROodKoZSK1Fzhh1NgmCZydSV5YRzG5bHf282yE+mBhjhq8SK6yGPz2hN9LlX+WOb
-	 VOM80LmEQrHiOhFwRwJ6cG+MZJaI65aezBnoW8ONgN2uJl8eQ+ZJNTuh1PZtT7GT/5
-	 wH1R/ksmAAkz16pzbQs+GZimyDTHlSUoMlnsJqQH6uQDDsodlxMbLmw9xmKnb01/Su
-	 MnJVHuFbqitl/EndvjaWu0aWNZu5DKuZubnbL1VQ8fRfVFS72PG6OcaMcfBZ+n3t0w
-	 D8RjElJGzcyDq9mo1U6cMi8hOCSRErq3BIZrTP5fI+8ST5XOs4mic/IiUNs2+SMWAY
-	 Spm1lfF7AVQjQ==
-Subject: Re: [PATCH net-next v2 2/2] cxgb4: use scnprintf() for fw_version
+	b=R1MNpGX6/GoEfHmQGXhGX9X+MApfA3bOIMvTofn8mCM23MasLvAPC4RPRtGih1gJT
+	 WG5qKy0vbLy/ogw+PFa08WTvpCkWpllyJu/hrtSzsSh0XSbDCxEMOqOLlWl8qe2P/W
+	 QDJDvOeRIrbIDWlkLyfL9a6js+CCaYstHr7zzuhLEHwyo/JNt/13Dc63iEYzpTU/uu
+	 wXq7+xG5XlyK0liI5QVMYwin0PIlQVTRkdl//Gkim3zMTxEWAoWJ1XYqFWydnflXPN
+	 tWG+2ChBfo2ytHSUFpRNIhAaSuO61/g8f7BJZv9pWa585ApxmOHpeU/UabZ5iogFPP
+	 osfvSPJa2ReTw==
+Subject: Re: [PATCH net-next v6] net: sfp: probe RollBall bridge with one MDIO
+ read before the PHY probe
 From: netdev-bot+sashiko@kernel.org
-To: chenaibing@cmss.chinamobile.com
-Cc: willemdebruijn.kernel@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Sat, 05 Dec 2026 10:04:39 +0000
-Message-ID: <179646507917.3146.6681406898437849168@kernel.org>
-In-Reply-To: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
-References: <20261204094816.116-2-chenaibing@cmss.chinamobile.com>
+To: pawlik.dan@gmail.com
+Cc: kabel@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, willemb@google.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, petr.wozniak@gmail.com,
+ maxime.chevallier@bootlin.com, olek2@wp.pl, szymon.datko@gmail.com
+Date: Sat, 05 Dec 2026 10:07:48 +0000
+Message-ID: <179646526871.3146.3818479234866295749@kernel.org>
+In-Reply-To: <20261204093408.1391147-1-pawlik.dan@gmail.com>
+References: <20261204093408.1391147-1-pawlik.dan@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -62,10 +66,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,101 +77,148 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch leaves the same construct unfixed in the sibling
-  cxgb4vf driver.
-- [Low] The commit message misdescribes what the change does.
-- [Low] The continuation lines of the call are left inconsistently
-  aligned.
-
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but get_drvinfo()
-  in drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c can still format…
+- [Medium] In sfp_sm_probe_for_phy() (drivers/net/phy/sfp.c), the new
+  RollBall pre-check turns every negative result from…
+- [Low] The commit fixes a user-visible bug but has no Fixes: tag.
 
 --
 
-cxgb4: use scnprintf() for fw_version
+net: sfp: probe RollBall bridge with one MDIO read before the PHY probe
 
-This commit changes get_drvinfo() in cxgb4 to format info->fw_version with
-scnprintf() instead of snprintf(). The goal is to silence a
--Wformat-truncation error that the kernel test robot reported for W=1
-builds with CONFIG_WERROR.
+This patch adds one MDIO read of the PMA/PMD PHY ID register before the
+full RollBall PHY probe in sfp_sm_probe_for_phy(). A 0xffff result returns
+-ENODEV so the existing retry loop runs again, and the full probe no longer
+times out on every register under rtnl_lock. Any other negative result is
+logged and returned as -EIO.
 
-Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@gmail.com/
 
-> Use scnprintf(), which returns the number of bytes written, so the string
-> is bounded by the field and the intent is visible at the call site.
+> Suggested-by: Marek Behún <kabel@kernel.org>
+> Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@gmail.com/
 
 [Severity: Low]
-Is this description accurate? snprintf() already limited the string to
-size - 1 bytes plus a NUL. scnprintf() writes exactly the same bytes and
-differs only in its return value, which get_drvinfo() discards.
+This isn't a bug, but should this have a Fixes: tag?
 
-The warning seems to go away only because GCC's format-truncation analysis
-covers the snprintf()/vsnprintf() built-ins. scnprintf() is a plain kernel
-function declared with __printf(3, 4) in include/linux/sprintf.h, so GCC
-doesn't check it.
+The RollBall probe path in sfp_sm_probe_for_phy() and the quirk that
+forces MDIO_I2C_ROLLBALL on the bridge-less modules both come from the
+same commit:
 
-The diagnostic was a true positive, since 35 characters can exceed the 31
-usable bytes. Could the changelog say that the warning is being
-suppressed, and that the ", TP ..." suffix can still be truncated?
+    case MDIO_I2C_ROLLBALL:
+        err = sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> index c72c0bcd45c80..7c88bc8102d7d 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> @@ -205,8 +205,8 @@ static void get_drvinfo(struct net_device *dev, struct ethtool_drvinfo *info)
->  	info->regdump_len = get_regs_len(dev);
+    SFP_QUIRK_F("OEM", "SFP-10G-T", sfp_fixup_rollball_cc),
+
+That commit is:
+
+Fixes: 324e88cbe3b7 ("net: sfp: add support for multigig RollBall transceivers")
+
+Without the tag, stable trees may not pick up the fix for the multi-minute
+rtnl stall.
+
+> diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+> index 915156743701b..1253beba53d7c 100644
+> --- a/drivers/net/phy/sfp.c
+> +++ b/drivers/net/phy/sfp.c
+
+[ ... ]
+
+> @@ -2263,6 +2264,21 @@ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+>  		break;
 >  
->  	if (adapter->params.fw_vers)
-> -		snprintf(info->fw_version, sizeof(info->fw_version),
-> -			 "%u.%u.%u.%u, TP %u.%u.%u.%u",
-> +		scnprintf(info->fw_version, sizeof(info->fw_version),
-> +			  "%u.%u.%u.%u, TP %u.%u.%u.%u",
+>  	case MDIO_I2C_ROLLBALL:
+> +		/* mdio-i2c reports a RollBall command timeout as 0xffff, both
+> +		 * for a bridge that is still booting and for a module without
+> +		 * a bridge. Retry after one cheap read instead of a full PHY
+> +		 * probe, which times out on every register under rtnl_lock.
+> +		 */
+> +		ret = mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROLLBALL,
+> +				       MDIO_MMD_PMAPMD, MII_PHYSID1);
+> +		if (ret == 0xffff)
+> +			return -ENODEV;
+> +		if (ret < 0) {
+> +			dev_err(sfp->dev, "mdiobus read returned %pe\n",
+> +				ERR_PTR(ret));
+> +			return -EIO;
+> +		}
 
 [Severity: Medium]
-Does the same build failure still happen in the sibling cxgb4vf driver?
-cxgb4vf_get_drvinfo() in drivers/net/ethernet/chelsio/cxgb4vf/cxgb4vf_main.c
-still has the same construct:
+Can this turn a retryable probe failure into a permanent one? In
+sfp_sm_main(), only -ENODEV is retried:
 
-	snprintf(drvinfo->fw_version, sizeof(drvinfo->fw_version),
-		 "%u.%u.%u.%u, TP %u.%u.%u.%u",
-		 FW_HDR_FW_VER_MAJOR_G(adapter->params.dev.fwrev),
-		 FW_HDR_FW_VER_MINOR_G(adapter->params.dev.fwrev),
-		 FW_HDR_FW_VER_MICRO_G(adapter->params.dev.fwrev),
-		 ...
+    ret = sfp_sm_probe_for_phy(sfp);
+    if (ret == -ENODEV) {
+        if (--sfp->sm_phy_retries) {
+            sfp_sm_next(sfp, SFP_S_INIT_PHY,
+                        sfp->phy_t_retry);
+    ...
+    } else if (ret) {
+        sfp_sm_next(sfp, SFP_S_FAIL, 0);
+        break;
+    }
 
-It uses the same FW_HDR_FW_VER_*_G() accessors from cxgb4/t4fw_api.h,
-whose masks are all 0xff. It also writes into the same 32-byte fw_version
-field, so GCC should compute the same 35-character worst case.
+So any negative value from this read other than 0xffff, including -EIO
+and -ENODEV, now moves the module straight to SFP_S_FAIL.
 
-scripts/Makefile.warn adds -Wno-format-truncation only outside of W=1. A
-W=1 build with CONFIG_WERROR (or W=e) and CONFIG_CHELSIO_T4VF enabled, such
-as allmodconfig, would therefore still fail.
+Before this patch, the same failure on the first RollBall read went
+through sfp_sm_probe_phy()->get_phy_device()->get_phy_c45_ids()->
+get_phy_c45_devs_in_pkg(), which maps -EIO and -ENODEV to -ENODEV:
 
-The commit message describes this build failure as resolved. Should
-cxgb4vf be handled in the same patch?
+drivers/net/phy/phy_device.c:get_phy_c45_devs_in_pkg() {
+    ...
+	phy_reg = mdiobus_c45_read(bus, addr, dev_addr, MDIO_DEVS2);
+	if (phy_reg < 0)
+		/* Like get_phy_c22_id(): returning -ENODEV doesn't stop bus
+		 * scanning
+		 */
+		return (phy_reg == -EIO || phy_reg == -ENODEV) ? -ENODEV : -EIO;
+    ...
+}
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but get_drvinfo() can still
-format more characters than info->fw_version can hold. The field is
-ETHTOOL_FWVERS_LEN (32) bytes. With eight 0xff-masked fields, the worst
-case is 24 digits + 6 dots + ", TP " = 35 characters.
+On -ENODEV, get_phy_c45_ids() then tries MMD 0, and it returns -ENODEV if
+that read fails the same way. sfp_sm_probe_phy() then hands it back as a
+retryable -ENODEV.
 
-In that case, the TP revision reported by ethtool -i is silently cut, for
-example "200.100.200.100, TP 200.100.20". The switch to scnprintf() doesn't
-change where the truncation happens. It only removes the warning that
-pointed to it.
+-EIO looks reachable on this path. i2c_mii_read_rollball() maps only a
+poll -ETIMEDOUT to 0xffff and passes other errors through.
+__i2c_transfer_err() returns -EIO on a short transfer:
 
->  			 FW_HDR_FW_VER_MAJOR_G(adapter->params.fw_vers),
->  			 FW_HDR_FW_VER_MINOR_G(adapter->params.fw_vers),
->  			 FW_HDR_FW_VER_MICRO_G(adapter->params.fw_vers),
+drivers/net/mdio/mdio-i2c.c:__i2c_transfer_err() {
+    ...
+	else if (ret != num)
+		return -EIO;
+    ...
+}
 
-[Severity: Low]
-This isn't a bug, but only the format string line was re-indented to
-match the new scnprintf( parenthesis. The eight FW_HDR_FW_VER_*_G()
-argument lines keep the old alignment that matched snprintf(, so one call
-now has mixed continuation indentation. Could these lines be re-aligned
-too?
+drivers/net/mdio/mdio-i2c.c:i2c_mii_read_rollball() {
+    ...
+	ret = i2c_rollball_mii_poll(bus, bus_addr, res, sizeof(res));
+	if (ret == -ETIMEDOUT)
+		return 0xffff;
+	else if (ret < 0)
+		return ret;
+    ...
+}
+
+Adapters such as i2c-algo-bit also return -EIO on a data NAK.
+
+A single transient -EIO on the first RollBall transaction could happen
+while the module MCU is still busy or coming up, even after the password
+write in i2c_mii_init_rollball() has succeeded. Would that leave the
+module in SFP_S_FAIL with no PHY and no link until it is reinserted or
+the netdev is brought down and up?
+
+The v6 changelog says the -EIO return matches "as the full PHY probe
+does", but for -EIO and -ENODEV the full probe returns -ENODEV and is
+retried.
+
+To match phylib, could this return -ENODEV for 0xffff, -EIO and -ENODEV,
+and keep the -EIO/SFP_S_FAIL path for other errors only?
+
+> +
+>  		err = sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
+>  		break;
+>  	}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204094816.116-1-chenaibing%40cmss.chinamobile.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204093408.1391147-1-pawlik.dan%40gmail.com
