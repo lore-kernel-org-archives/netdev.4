@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796511137;
-	b=ye/3cD1df8Q+Y45EkwDj0mh/FOO9TxFKV7bGtuXQgn4DHeTQnoCufN/W1Hyx/CrjXYcc
-	 /hHxjI7yYQWY/pokFHLhE190eOSAGfEU7bzFpEPubTjPDJV0c0X78wCsOhhz8dkzUXUJn
-	 dERVhZ2nvX/ftEQ2ouU4qgUzI1pt5ZXK7BxlMGj1TUhHjzc4J7xTJhYeCt1tcQaoU+O5x
-	 z0rUkGmgA3wnCyb4NElUmpMDCHqxcMfJCj5H/16/e7nUKf3ieTC9D1wB7SqIJSo1oYeKs
-	 sngyHiTieUZPRt4+FiTIkNJTcgoieb/4piLejAkxS/e1GP7D7FoexfxhkD51gfq3NQA==
+	t=1796511969;
+	b=oTNRNBUVwuaXt9T/aSffMB/4+RC6ZR8CTSng1pEMBIMh8fOMX9+F9jOpns2LuxhNz6yQ
+	 QZXH76B378SupvLq8xIHqgEwHmJSqC8bpXuc+rd5EPdKW7+vGNDICpwAoIKQWdrjh/9bs
+	 bNUfOFzH6XXJtBsUsTHU23LRHWTcpYfySggYrSwmICTsJJcf1eJZOZW8oRkMWc68Z4QQL
+	 o/SDYC7YLjZjtYvVN95qfyuIECg3Yxqkecg8B43RP0CTu2BJFPB3AxjUPzWwmDRK4pLII
+	 wMIp6wuyvYCh9rRjvBN1tleae3kFh0bp7Dlzc4TVk/9TYCkoVL1bSxao+CDGUmx7yWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511137;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
-	b=Ur1jl2c7KcQk2YGGvvjE6fisv+hDA+4Uwwlan9aQbTb33iZ6Er8IKltNpZ4MW/jyceTa
-	 tK31sVGYA3MH2MuOfVs30OSwawpsmz+xwKmrpfKxDApO+1KOaQVIkQkeYx651xH7Dwlmf
-	 GpZsIYu93E91PdYvHNsoGItWmt9rIsttqv7lQuqClHMfps7NrGpU8n9lZ9U18SRCMpGri
-	 HSt0Umbi6xbVbvxZElvCbpepEehGCoV9i0r19dgJP2jiV4LZnChlXgEaEXXhywbreJJm6
-	 syjkNrQT8Le9oYmNbXAM+8I/zUdqe1TA7q9riD2pkRRybOG3p0gJNk4ZULxkFfeKYDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511969;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xnh3c4uJ4tb9exw+JE/xfZQCmS4eJfEE2aJUGgPUejs=;
+	b=lVP3Q74I212YL2JF4P5M0LMiqtNhYOk5f/MVrwclntmN8zokuXGjHRwOF4mAq78mjUmn
+	 pU92XDZJnt627lSP8QaIGSWinkK+ebl1ZOsHa/ZY5x2U+tB3a/ALXGueVOhQtYzDiT3iA
+	 8nADSE6vgMyKOBrwSnMft7d3p+jtJDYy/HtGRYBhF1kGmsRYSMd/fvKB8BoOoO0clB/Zb
+	 SIZaco4qwQnTiJR8cZT76H/gYTZxHEpdGqrxVdO3U5Kt+KNouG4/rAF7abTrikLzHlon3
+	 3aTPJwe6f26bfOJMqBozGoQIKIRF0+j5hodq/DOKOLK+Rwj5y73bjuteED2PR4PO4YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="KdQ9Rr/z";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7TtcWfj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF980606A336
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 22:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF980606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A9A606A330;
+	Sat,  5 Dec 2026 23:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=KdQ9Rr/z
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so21531445e9.1
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 14:52:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1796511135; x=1797115935; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
-        b=KdQ9Rr/zWqYNgwTlYp7mTIKsq5Skn/8gHajlr+2IsER8O96bvECePU64cXKU24E2AF
-         YrqrMl50/Dr5ySTivIR9thCx8o5tU+qbtO2q+IQnfbONsW7uh0JJGUDBmHM3VI/U2w5s
-         OHbj7CQoKdLZWYnj7Fc2/+jekMnvsChqANSL+PRW6+/O/iEVYOtkSj1sS0V2yVuvNnVR
-         Gm2ayY/4+N3c9De9TdupeI69KDWROoirdXjGp3+IZqLhPw/6jXH+z3NI/Gmo6QGfczb8
-         iB8ddmLym0FDadwOBAGqYhYyiTPfqVfxUbxZZ3i5NRRLkiqwpKpZr8IqxNW6I+uIqIhT
-         Rahw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796511135; x=1797115935;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AmL3Hpq9nMa5k4Zu46MnQfehw6hnyXrXBCB3LKYf8Wg=;
-        b=ojUwoB4k5m/M/2//awRay0Xe7gBCO1arAS6XvH/7bl6dGvQM9rfW2ZYjEg4lFz97dR
-         wify8D6qRQdiQnY+QcBBgk138m+9bjpdA/YhzA/xCHJiuxqIgpxg8zV8oN9KFJLoKv45
-         gKrrofMI8eNJYfgImDEd03xzb6rnoMOocpmbqAQqUvId6W9CG2lpaIaxFCEmXly53d4w
-         aAq3kciU9OSu7R5JJlv/muAp9kIbq0sHCLm3thf7hZ4hkFL/+CzNj1Yz5i7w5wWzdphr
-         fULg/YJmwgmz0v/jRKnvswoAKz2uBZbqgDeZrSpGlguLrF7VXhTsLCxlTThYEToO/LtB
-         TsTg==
-X-Forwarded-Encrypted: i=1; AL+hErFoXXadUddSr9gOutW3oRlPoizVgNb5DjXO6SlAaLtREQlmQ0l7hd6o1rxiWbpMrJWqr2DduH4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RaJyWpVO+EG9d2EtOigz07uxR79pNtVO92ri2MAd+Bcy/IuSw
-	zebKmH7RkMwhuxQJ+lGo2IGp4cdTFanvkxA3qrY7HgQTuY3QtExAKXJcShdI1HQXdQ==
-X-Gm-Gg: AZFdTZcMJczG4RiMYJ6VsZUuAxZc44O5lFtHNGWBGipuRUQfltZjnvRAC/gvjrsXYec
-	Q/p6IyqKVzRdHlOePhFpeXcbtMkLyvAZ3uyQM/BYJA929/ugM9ad/I0jWZuqLzSstABMWEM11wQ
-	/N/6m2bQYCeW/gH/LiQILL6U1aSI5/y+Dh6h4laSkwlcpbCA80kVfJSG7zqAE+/4mgEdIHRwIrn
-	T1Ztr7VC3wkI5c4fnEj6gE0sjcn143XPCWvItf+1TfdoTjOgfuMuJ7iP2F7ilMMrRZ8C3hc8/ZV
-	oxbV+UXkI3CuvUFzUleX5wzXmM4zCd1MK7wa+K2rYVFG6uM1TxuT82dtS3Hoz/h4aq5G9TOlFk7
-	kA7SoTJEhLLFLuerm1iWhjgeLYrsw1sKPgUxu0vzZ1uOF4HHrADZZujjCw3WFGeCF4mgMqCXV1H
-	VRP9tKNlMxAe0ofERue9YuBisuWqSmNgmFvR6XurYnf7mLPT49i4zAzStyHfcSLPYr5AAnkQA+m
-	zZDdOydLcukid6k6v52A92YnA/HRTkeyW+SnUqJGy9KObgMyiWqJ28M3tdO5dwJR9kntIbxF819
-	X3wCeMPWhW++n11I0RY2GT2ANgPS+xIFlqhKAoRH3ClMQiVULkh1usWMrnBltVTcY5PTJ2H3
-X-Received: by 2002:a05:600c:8b42:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bbeb8acb65mr118782685e9.16.1796511135300;
-        Sat, 05 Dec 2026 14:52:15 -0800 (PST)
-Received: from [127.0.0.2] (5073F89B.static.ziggozakelijk.nl. [80.115.248.155])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm163082845e9.2.2026.12.05.14.52.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 14:52:14 -0800 (PST)
-From: Michal Gorlas <michal.gorlas@9elements.com>
-Date: Sat, 05 Dec 2026 23:51:39 +0100
-Subject: [PATCH net-next 2/5] reset: simple: add HPE GXP support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7TtcWfj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3846A1F0092B;
+	Sat,  5 Dec 2026 23:06:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796511968;
+	bh=xnh3c4uJ4tb9exw+JE/xfZQCmS4eJfEE2aJUGgPUejs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=O7TtcWfj/YQzu5hjFAHLqd6BEkhuUa32mBRUWbzohYWPWYXe88rfE0Yi2xTsJCw3t
+	 BuCRdWYcALJOdfgsEizIM0IT9lvgPDa8E94MMfcbDb6enSI3KXxtVBcijoFyBkfurf
+	 3jg8HUxY1B3ZIf66ZgTqCDOPD7zwryqoonTtuhdsZibgBpYf6s3L2pvbVt9+Qhs1Yh
+	 4Dqy4HlqQ3LRIi3MbhshbboEkpnjVviSKxAM+azDGuf4I+Za/v7cTsZZELrK4OLOg+
+	 FeyuqKyadaXHwb+jh9eKilO5k2LId37HQrD4M+wB5g2yC7bn4W/ssnHuetnkMnTL0b
+	 lYcI7R0TQ/21Q==
+Subject:
+ Re: [PATCH net v2 4/5] ionic: fix ethtool coalesce updates racing a reset
+From: netdev-bot+sashiko@kernel.org
+To: nikhil.rao@amd.com
+Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, eric.joyner@amd.com, abhijit.gangurde@amd.com,
+ allen.hubbe@amd.com
+Date: Sat, 05 Dec 2026 23:06:07 +0000
+Message-ID: <179651196781.3148.9629649457918353005@kernel.org>
+In-Reply-To: <20261204-b4-pr60-v2-4-9e0b5408a68e@amd.com>
+References: <20261204-b4-pr60-v2-4-9e0b5408a68e@amd.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,83 +65,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-umac-v1-2-0796aa6e51c7@9elements.com>
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
-In-Reply-To: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
-To: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1698;
- i=michal.gorlas@9elements.com; h=from:subject:message-id;
- bh=z+ipZzwI9Nb+alHlXPhhVdFpEyagvOXgw2vRpkMTCaA=;
- b=owEBbQKS/ZANAwAKAWKaksyA3pPLAcsmYgBrFJWXVLNY8W9cTm4GHob/zqTv5efmKFlTAGF9U
- eXNfkyiwwKJAjMEAAEKAB0WIQTgoC0bQQLz7jVH2W9impLMgN6TywUCaxSVlwAKCRBimpLMgN6T
- y5CUD/9exWPCWdtIea0CxLjgKG4nmFNxGeV1+DkPkiFMiTP8dGPrOyMhSUUiO7AM65aIUtulPz8
- I07VqpkcEBAeSCz43yziHezj47zI5JVfgPMqi6619OiBHKoXjZcG8VSgzWHjKD6CR8MI5MnsI5R
- BCi1tD2UxoEIiiJIb9Q2XcBmlEIyPYn3gqUjWLfKiJvacb+33xdrZEqnMRW/OedlWAD+c4xwXHI
- VZBa0mR1UFG3CZTsy9kbS5Z+clIw61063GEvK08NzDSZe/wtCRXsedg50MVoboUtNNPuvFD+PYY
- yrFVVZgI1/slNE5JERLz22KPu/6i7fYJT1qSnTLiUVRzYs4HEqkd8A9ZmvuvdvCtEhe+a7l4ecM
- 0a8XQJu5cImBgQcU1x4HzZ9sYcgCZFG48xV92umAHwKBSckK8HSubY1wgqa/yC15diVT86YNa/y
- gBOtBK/L+/jXPD/Z0quTNMVc7ORJiu0cUeScAeAsSr9H89o8kMztAHJotqcAtMMHqSafnxF8hg/
- ekk4XFv/Ds5vtP14Fmulg0xAWgegOZRYVwlMrLyoKaauOIlmGl4pnQxNcinKWhNhXN2REeC3soi
- SshCw+QB+v39Nou2hT7iKf2O1HjdacF94Bcuzl/thBjC+4Kgf4pl+gvR/tOg6oqjeFt6xw0HDZh
- sCWxq3lcMQ5HXaQ==
-X-Developer-Key: i=michal.gorlas@9elements.com; a=openpgp;
- fpr=B4EB74EA41969D1140A4D1791596726986433F8C
 
-Reuse reset-simple driver for the HPE GXP reset controller.
-It is used on the GXP SoCs for the UMAC controller resetting.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
----
- drivers/reset/Kconfig        | 3 ++-
- drivers/reset/reset-simple.c | 1 +
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c698a95f..fb20f52451fe 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -297,7 +297,7 @@ config RESET_SCMI
- 
- config RESET_SIMPLE
- 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
--	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
-+	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_HPE_GXP || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
- 	depends on HAS_IOMEM
- 	help
- 	  This enables a simple reset controller driver for reset lines that
-@@ -313,6 +313,7 @@ config RESET_SIMPLE
- 	   - Allwinner SoCs
- 	   - SiFive FU740 SoCs
- 	   - Sophgo SoCs
-+	   - HPE GXP SoCs
- 
- config RESET_SKY1
- 	bool "Cix Sky1 reset controller"
-diff --git a/drivers/reset/reset-simple.c b/drivers/reset/reset-simple.c
-index 85e3ac55cccf..d1d4c471b181 100644
---- a/drivers/reset/reset-simple.c
-+++ b/drivers/reset/reset-simple.c
-@@ -155,6 +155,7 @@ static const struct of_device_id reset_simple_dt_ids[] = {
- 		.data = &reset_simple_active_low },
- 	{ .compatible = "sophgo,sg2042-reset",
- 		.data = &reset_simple_active_low },
-+	{ .compatible = "hpe,gxp-reset" },
- 	{ /* sentinel */ },
- };
- 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] ionic_set_coalesce()
+  (drivers/net/ethernet/pensando/ionic/ionic_ethtool.c) reads…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the ethtool -S
+  callback in the same file has the same race the patch fixes for…
+
+--
+
+ionic: fix ethtool coalesce updates racing a reset
+
+This patch holds lif->queue_lock across the whole update in
+ionic_set_coalesce(). That covers saving the new settings and writing
+each queue's interrupt control register. The PCI and firmware reset
+paths tear down and restart the queues under queue_lock without rtnl,
+so the lock keeps the coalesce update from racing them.
+
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> index 1360a3dfb7c66..bc0601dbcf63a 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> @@ -555,6 +555,8 @@ static int ionic_set_coalesce(struct net_device *netdev,
+>  	    tx_coal > IONIC_INTR_CTRL_COAL_MAX)
+>  		return -ERANGE;
+>  
+> +	mutex_lock(&lif->queue_lock);
+> +
+>  	/* Save the new values */
+>  	lif->rx_coalesce_usecs = coalesce->rx_coalesce_usecs;
+>  	lif->rx_coalesce_hw = rx_coal;
+
+[Severity: Medium]
+Can rx_coal and tx_coal still be computed from a half-rewritten ident
+during a reset? ionic_set_coalesce() reads the ident values and does
+the conversions before it takes the lock:
+
+	ident = &lif->ionic->ident;
+	if (ident->dev.intr_coal_div == 0) {
+	...
+	rx_coal = ionic_coal_usec_to_hw(lif->ionic, coalesce->rx_coalesce_usecs);
+	if (!rx_coal && coalesce->rx_coalesce_usecs)
+		rx_coal = 1;
+
+During PCI reset recovery, ionic_reset_done()->ionic_setup_one()->
+ionic_identify() rewrites ident. It holds neither rtnl nor queue_lock:
+
+ionic_identify() {
+	memset(ident, 0, sizeof(*ident));
+	...
+	err = ionic_dev_cmd_wait(ionic, DEVCMD_TIMEOUT);
+	if (!err) {
+		sz = min(sizeof(ident->dev), sizeof(idev->dev_cmd_regs->data));
+		memcpy_fromio(&ident->dev, &idev->dev_cmd_regs->data, sz);
+	}
+	...
+}
+
+The firmware-up path does the same through ionic_lif_handle_fw_up()->
+ionic_identify(). ionic_reset_prepare() doesn't call
+netif_device_detach(), so ethtool -C can run during this window.
+Nothing in ionic_set_coalesce() checks IONIC_LIF_F_FW_RESET.
+
+If ethtool -C reads the zeroed divisor, it returns a spurious -EIO.
+
+It can also pass the divisor check just before the memset, or read mult
+and div at different points in the rewrite. In both cases
+ionic_coal_usec_to_hw() returns 0:
+
+	if (!div || !mult)
+		return 0;
+
+Any non-zero request is then forced to 1. Under the new lock, that 1 is
+stored in lif->rx_coalesce_hw and lif->tx_coalesce_hw. Then
+ionic_restart_lif()->ionic_txrx_alloc() programs it into every new
+queue.
+
+The commit message says the restart "can pick up a half-written update"
+and that taking queue_lock for the whole update fixes this. Is that
+fully covered while the inputs are still read outside the lock, from
+state the reset rewrites?
+
+Would it help to move the conversion under queue_lock and return -EBUSY
+while IONIC_LIF_F_FW_RESET is set, as ionic_set_channels() already
+does?
+
+> @@ -598,6 +600,7 @@ static int ionic_set_coalesce(struct net_device *netdev,
+>  			}
+>  		}
+>  	}
+> +	mutex_unlock(&lif->queue_lock);
+>  
+>  	return 0;
+>  }
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch.
+ionic_get_stats() in the same file looks like it has the same
+check-then-use race against the reset paths:
+
+ionic_get_stats() {
+	...
+	if (test_bit(IONIC_LIF_F_FW_RESET, lif->state))
+		return;
+
+	memset(buf, 0, stats->n_stats * sizeof(*buf));
+	for (i = 0; i < ionic_num_stats_grps; i++)
+		ionic_stats_groups[i].get_values(lif, &buf);
+}
+
+This runs under rtnl only. The get_values callbacks reach these
+functions:
+
+  ionic_sw_stats_get_values()->ionic_get_lif_stats()->
+      ionic_add_lif_txq_stats() / ionic_add_lif_rxq_stats()
+  ionic_sw_stats_get_txq_values() / ionic_sw_stats_get_rxq_values()
+
+All of them index &lif->txqstats[q_num] and &lif->rxqstats[q_num] for
+each queue.
+
+ionic_reset_prepare() and ionic_lif_handle_fw_down() both set
+IONIC_LIF_F_FW_RESET. They then call ionic_qcqs_free() under queue_lock,
+without rtnl:
+
+ionic_qcqs_free() {
+	...
+	if (lif->rxqcqs) {
+		devm_kfree(dev, lif->rxqstats);
+		lif->rxqstats = NULL;
+	...
+	if (lif->txqcqs) {
+		devm_kfree(dev, lif->txqstats);
+		lif->txqstats = NULL;
+	...
+}
+
+ionic_reset_prepare() never calls netif_device_detach(), so the
+netif_device_present() check in the ethtool core doesn't block callers
+during a PCI reset. In the firmware reset path, the detach happens after
+a caller may already have passed that check.
+
+Suppose ethtool -S passes the IONIC_LIF_F_FW_RESET test just before the
+reset sets the bit. Can it still be in the read loop when these arrays
+are freed? It would then copy freed memory into the user's stats buffer,
+or read through a NULL base and oops.
+
+Does ionic_get_stats() need the same queue_lock treatment as
+ionic_set_coalesce()?
 
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-b4-pr60-v2-0-9e0b5408a68e%40amd.com
