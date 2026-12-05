@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796503634;
-	b=GRCoS4Xvf7V3PtfASo1GvRXBakJU7aHk0l3idspGBWEBGmpHT21KUBI93qMPDRdZjOvx
-	 PeXfvC+oRWc8O1Tp13Qew90AaJ0QgKQte92R06Fe8b/59+gSTxgbEaYyfrWzBGsxV8fwZ
-	 StK9k9xpgNEsVVSwBNoyYjkucR8r0J53aPuwFKx4lpPIFmP8/B+EmmJeNA8b1Wg/eRKPZ
-	 3LooqmdIPUli2oFVrACHBMIZga3Te5li5400/AesfYD3TxAWtzHjjtJ+gUtDid3kbDVYN
-	 XiBEL5rlsgCHepSjbZAphnF6pOc/xVFOfXiktYFz/g2rDAFAjgq2oaY745VXYYh+KXg==
+	t=1796503637;
+	b=uWvhNupai7oROOIbLCcHL7qj/gdQZYHH8g+5uUclEvH/POXGHV5mTngf9UBskSHxmS63
+	 P6ucdtBSnudX+Efe01dZBvM1F7FRZBUVlAP83B/anHQQK6qogz8/GB2FN6nAuAGF7vj4A
+	 +nu2ujxcu3Od9CFUxFOc3EFuol6p4o5H+dBBn4uK/lNa/uCcmNgn6T+8ZoMKSlH/+k339
+	 1xl6zd+I68fPTO1FxOIWVCajwevNTHSWQ4JMApnz+S6TG5Xok5YB717E7sfyqmYjPd9eP
+	 X9vDbGM1yQYbLFH3Gj5k6SFslrLmOkV3et4Z1iObwYkd3RyncjAlqobLo0yG4kTpKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796503634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503637;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=3oAmjRNf+eHHyQBrEzvJ5JH6MT1ZMhwapDbYyk7gyo4=;
-	b=kjzzASdmLB8wlhrgTUCaX3TRD7AuR+PPJ+65rESdxP9nwW5P8sGCFA1Vtx55nKFLJsm1
-	 Elawo4CFq0JFIIZKS0V44r13uR7JxcVP8Hq0votsZxD4uJu2YOmad74KzOZh9EE33IPV6
-	 VMnlh7v5yYB6jEcBOMBXgnEIfno1Y8Iv3jvGWigHjOt0tQlLwHEoIXLth7mO7DL2h3S4U
-	 lKrHmsIiL+BXYxGY5zvIGhXw0cl9OoxAPiaxZs8eIGsWBn4yj22ijDqRMB9a131yl3opw
-	 xulG+6ydnyVlyYqHVqdK0fVV8KqLiGzJ3eJJp3ltyegNhjB0JbghipCxq4bMUMC2LPw==
+	bh=Xh82V5s1TsdGEHY0Wt8/3iT093xFdUDoRxApbKyDXCY=;
+	b=FBzIad2u+UL8SHCDJ/A1j03bEHCecUpWLNhRsMxau1jRKWGE+5VGVTlw+wd6TJ7LyMfT
+	 nxtf/JQMHMtxZR2oAPWucEwq2tR+9B4Vu5G1nIWZR+Q6S6QPB5L548d4TK8V1r3l1mvxI
+	 oujqyf9rRKJhZYBguuJ5lzgcXk9gVKifjz3BkzD/zHhXrfqhpf+Dxkj0WauhQSMGygUNG
+	 tuq3FeaytbNbcrVyF73h8xivrekQAOO0B6T/dnu19qKy02v4/J07X/MGBjS/VJkRRr12q
+	 RvgRsCRqlJkanIaSPSE9tqoEzbdWyTI0nlU3eg4HfLS9iUI5DmHNHrCu922flXpwmyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvkuZs6c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfZ9zN0+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67096606A339;
-	Sat,  5 Dec 2026 20:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59019606A330;
+	Sat,  5 Dec 2026 20:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvkuZs6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43BE51F0092B;
-	Sat,  5 Dec 2026 20:47:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfZ9zN0+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0621F00A07;
+	Sat,  5 Dec 2026 20:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796503634;
-	bh=3oAmjRNf+eHHyQBrEzvJ5JH6MT1ZMhwapDbYyk7gyo4=;
+	s=k20260515; t=1796503637;
+	bh=Xh82V5s1TsdGEHY0Wt8/3iT093xFdUDoRxApbKyDXCY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IvkuZs6cYNz1jJx9CAvgYZ94JASLDv69m0x2bfx9OpHT4FiFGDJLrYsG99nYK6m8k
-	 m2fzXSlRJpbTNQRAAUbJjiWNXghAMjQrb5oqjywLjHG9FmOr7lnCCNPkZmxU9WyIrv
-	 /oMhPvqAm1mGl+oiTnQb5yUW3xuHi6hGwo4jZlYAsk5JYR8orRKEEuj8WNp/GDwBzL
-	 M2mnacfjpzGSSAQWvwkLTB/avEk7FyH1h7JjesJUNsCvhWkXf6NlW5OuxZAEGCzev/
-	 VYT49T4HpDTNX/0I/tvky0mwBtXlUnAxWEh7ZmpbYSsVVbJg14F3MF38oFTrJJFHre
-	 vyXGX5z6zvpTQ==
+	b=FfZ9zN0+777kXCHriVrBKWtMseMQX0BX40jIXVpQHpRiagAuWfOdY1ku2zMgQ8LMk
+	 36b+A7mkbWRDzGUxkw+FmxurtqiU14rOUBh35ITFsnr2wG7MqdDFRAriNwZH2DQwFz
+	 +bKlHCscQlb39QXmnLZhZjnXy7Yta7yzDXNabgIBTnsD2YgTaSEhjsxGN7FCzDDYW3
+	 zo5Lo1EdVoKLlmN96w2R1nxxg14/LxHhoaHeHqPK12+Dnf0U+8f9vWbZErL9YpbIx5
+	 6IEj0zxvKY75fT/c4m+qniXasxKCSF9UBeABhGSWVFO6hvGE9vC90AUwN8ULMY3ojh
+	 2bRSvaKpbbgjg==
 Subject:
- Re: [PATCH net v2 3/6] idpf: ignore link events once removal has started
+ Re: [PATCH net v2 5/6] idpf: fix use-after-free in the PTP auxiliary worker
 From: netdev-bot+sashiko@kernel.org
 To: anthony.l.nguyen@intel.com
 Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
@@ -50,10 +50,10 @@ Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
  luckilystar08@gmail.com, emil.s.tantilov@intel.com, richardcochran@gmail.com,
  milena.olech@intel.com, konstantin.ilichev@intel.com, stable@vger.kernel.org,
  Samuel.salin@intel.com
-Date: Sat, 05 Dec 2026 20:47:12 +0000
-Message-ID: <179650363281.3148.9057377963791505666@kernel.org>
-In-Reply-To: <20261204194642.3048406-4-anthony.l.nguyen@intel.com>
-References: <20261204194642.3048406-4-anthony.l.nguyen@intel.com>
+Date: Sat, 05 Dec 2026 20:47:15 +0000
+Message-ID: <179650363586.3148.10898143589779159807@kernel.org>
+In-Reply-To: <20261204194642.3048406-6-anthony.l.nguyen@intel.com>
+References: <20261204194642.3048406-6-anthony.l.nguyen@intel.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,206 +73,177 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] On remove, the fix only works together with the mbx_task drain
-  added by the previous patch in the series ("idpf: ignore Tx timestamp…
+- [Low] The commit message describes the change in
+  idpf_ptp_update_phctime_rxq_grp()…
+- [Low] The patch puts rxq_grps_lock just after link_up in struct
+  idpf_vport (idpf.h) with the comment "Must be past the point…
 
 Pre-existing issues:
-- [High] This patch did not introduce the problem: the same link-event
-  use-after-free stays reachable on teardown paths that do not set…
-- [High] This patch did not introduce the problem: a link event can see a
-  vport before its netdev is set.
-- [High] This patch did not introduce the problem:
-  idpf_handle_event_link() can wake the TX queues of a vport whose…
+- [High] This problem wasn't introduced by this patch, but the patch only
+  fixes part of it.
 
 --
 
-idpf: ignore link events once removal has started
+idpf: fix use-after-free in the PTP auxiliary worker
 
-This patch makes idpf_handle_event_link() return early once
-IDPF_REMOVE_IN_PROG is set. On remove, it relies on the mbx_task drain
-added by the previous patch, so a link event is either handled before the
-vports are torn down or ignored. The commit message notes that hard reset
-still has the window and that shutdown is handled later in the series.
+This patch adds a per-vport rxq_grps_lock. The lock serializes publishing
+and clearing of rsrc->rxq_grps against the PTP auxiliary worker in
+idpf_ptp_update_cached_phctime(). The rxq_grps array is now built
+privately and published only once it is complete, the soft reset path
+clears the stale rxq_grps pointer in the cloned vport, and the split
+queue NULL check in idpf_ptp_update_phctime_rxq_grp() is changed.
 
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> index 348c7875134ad..854eb1f1ada4c 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-> @@ -41,6 +41,10 @@ static void idpf_handle_event_link(struct idpf_adapter *adapter,
->  	struct idpf_netdev_priv *np;
->  	struct idpf_vport *vport;
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
+> index 533b069d97f94..c2631ac35a8b4 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf.h
+> +++ b/drivers/net/ethernet/intel/idpf/idpf.h
+
+[ ... ]
+
+> @@ -406,6 +408,9 @@ struct idpf_vport {
+>  	bool crc_enable;
+>  	bool link_up;
 >  
-> +	/* The vports are released on remove and shutdown */
-> +	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-> +		return;
+> +	/* Must be past the point idpf_initiate_soft_reset() memcpy()s */
+> +	spinlock_t rxq_grps_lock;
 > +
+>  	struct idpf_ptp_vport_tx_tstamp_caps *tx_tstamp_caps;
+>  	struct kernel_hwtstamp_config tstamp_config;
+>  	struct work_struct tstamp_task;
 
 [Severity: Low]
+This isn't a bug, but the commit message gives this reason for the
+placement:
 
-On remove, this check only closes the window when combined with the
-mbx_task drain from the previous patch in the series ("idpf: ignore Tx
-timestamp replies once removal has started"). That drain is in
-idpf_vc_core_deinit():
+  The lock sits past the offsetof(struct idpf_vport, link_up) boundary
+  that idpf_initiate_soft_reset() stops its memcpy() at, next to the wait
+  queues and mutexes that are already kept out of the copy
 
-	} else {
-		...
-		cancel_delayed_work_sync(&adapter->mbx_task);
-		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-	}
+Are there any wait queues or mutexes past link_up in struct idpf_vport?
+After this patch the end of the struct holds rxq_grps_lock,
+tx_tstamp_caps, tstamp_config, tstamp_task and tstamp_stats.
 
-Without the drain, this test_bit() is check-then-act. Suppose an mbx_task
-passed the check before idpf_remove() set IDPF_REMOVE_IN_PROG. It can still
-be inside idpf_handle_event_link() when
-idpf_deinit_task()->idpf_vport_dealloc() frees the vport.
+The existing comments in idpf_initiate_soft_reset() describe the same
+fields:
 
-The previous patch has Fixes: 1a49cf814fe1. This patch has
-Fixes: 02cbfba1add5 and a plain Cc: stable, with no note about the
-prerequisite. Some stable trees have 02cbfba1add5 but not 1a49cf814fe1
-(6.12.y, for example). Those trees would not pick up the previous patch,
-and its context (idpf_ptp_release()) does not exist there.
+	/* This purposely avoids copying the end of the struct because it
+	 * contains wait_queues and mutexes and other stuff we don't want to
+	 * mess with. ...
 
-In those trees this statement from the commit message would not hold:
+and:
 
-  "on remove a link event is either handled before the vports are torn
-  down or ignored"
+	/* Avoid copying the wait_queues and mutexes. We do not want to mess
+	 * with those if possible.
+	 */
 
-The race would only be narrowed.
+rxq_grps_lock is now only correct while it stays past
+offsetof(struct idpf_vport, link_up). Could the commit message and these
+comments be updated to describe the actual boundary?
 
-Could the stable tag get a "# depends on" note? Alternatively, the drain
-could be split out with a Fixes tag that covers 02cbfba1add5.
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> index 062d2f540254a..38cb91beacd07 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
 
->  	vport = idpf_vid_to_vport(adapter, le32_to_cpu(v2e->vport_id));
+[ ... ]
 
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. The
-same use-after-free can still happen on teardown paths that never set
-IDPF_REMOVE_IN_PROG.
-
-The commit message already mentions hard reset. idpf_init_hard_reset()
-calls idpf_vc_core_deinit() with remove_in_prog false. So mbx_task is not
-drained before idpf_deinit_task(), and it is only cancelled afterwards:
-
-	idpf_ptp_release(adapter);
-	idpf_deinit_task(adapter);
-	...
-	cancel_delayed_work_sync(&adapter->serv_task);
-	cancel_delayed_work_sync(&adapter->mbx_task);
-
-The commit message does not mention the unwind_vports error path in
-idpf_init_task(), which has the same problem. It frees the vports while
-mbx_task is live and cancels mbx_task only afterwards:
-
-unwind_vports:
-	if (default_vport) {
-		for (index = 0; index < adapter->max_vports; index++) {
-			if (adapter->vports[index])
-				idpf_vport_dealloc(adapter->vports[index]);
-		}
-	}
-	...
-	if (test_and_clear_bit(IDPF_HR_DRV_LOAD, adapter->flags)) {
-		cancel_delayed_work_sync(&adapter->serv_task);
-		cancel_delayed_work_sync(&adapter->mbx_task);
-	}
-
-libie_ctlq_xn_shutdown() does not stop these events. libie_ctlq_xn_recv()
-still passes any message that libie_ctlq_xn_process_recv() does not claim
-to params->ctlq_msg_handler. So unsolicited VIRTCHNL2_EVENT_LINK_CHANGE
-messages keep arriving.
-
-IDPF_HR_RESET_IN_PROG is set on both paths, so idpf_vport_dealloc() skips
-idpf_decfg_netdev(). It then frees the vport before clearing its slot:
-
-	idpf_vport_rel(vport);      <-- kfree(vport)
-
-	adapter->vports[i] = NULL;
-
-Can a concurrent link event get the vport from idpf_vid_to_vport() and
-then read vport->netdev and read/write vport->link_up after the kfree()?
-
-This could be triggered by a driver-initiated function reset (for example
-after a Tx timeout). It could also be triggered by an idpf_init_task()
-failure after at least one vport was allocated.
-
-The shutdown part of this is fixed later in the series by "idpf: keep the
-mailbox up while tearing down vports on shutdown". That patch sets
-IDPF_REMOVE_IN_PROG at the start of idpf_shutdown().
-
->  	if (!vport) {
->  		dev_err_ratelimited(&adapter->pdev->dev, "Failed to find vport_id %d for link event\n",
+> @@ -2097,6 +2098,11 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
+>  	} else {
+>  		set_bit(IDPF_VPORT_DEL_QUEUES, vport->flags);
+>  		idpf_vport_stop(vport, false);
+> +
+> +		/* Drop the stale pointer in the clone, as rxq_grps was freed
+> +		 * by idpf_vport_stop().
+> +		 */
+> +		new_rsrc->rxq_grps = NULL;
 
 [Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but
+is clearing only rxq_grps in the clone enough?
 
-This is also a pre-existing issue and was not introduced by this patch.
-Can a link event see a vport before its netdev has been set?
-
-idpf_vport_alloc() publishes the vport with plain stores:
-
-	adapter->vports[idx] = vport;
-	adapter->vport_ids[idx] = idpf_get_vport_id(vport);
-
-vport->netdev is only assigned later, when idpf_init_task() calls
-idpf_cfg_netdev():
-
-	if (idpf_cfg_netdev(vport))
-		goto unwind_vports;
-
-At that point mbx_task is already running and IDPF_REMOVE_IN_PROG is
-clear. Suppose a VIRTCHNL2_EVENT_LINK_CHANGE for the new vport_id arrives
-in that window. idpf_vid_to_vport() returns a vport whose netdev is still
-NULL, and idpf_handle_event_link() then does:
-
-	np = netdev_priv(vport->netdev);
-
-	np->link_speed_mbps = le32_to_cpu(v2e->link_speed);
-
-Would this write through netdev_priv(NULL) and oops?
-
-The window is open on every probe and after every hard reset. On the first
-probe it also includes the sleeping alloc_etherdev_mqs().
-
-[Severity: High]
-
-This is another pre-existing race in this handler and was not introduced
-by this patch. Can a link event wake the TX queues of a vport while it is
-being stopped?
-
-idpf_handle_event_link() runs without rtnl or vport_ctrl_lock and does:
-
-	vport->link_up = v2e->link_status;
-
-	if (!test_bit(IDPF_VPORT_UP, np->state))
-		return;
-
-	if (vport->link_up) {
-		netif_tx_start_all_queues(vport->netdev);
-		netif_carrier_on(vport->netdev);
-
-idpf_vport_stop() clears IDPF_VPORT_UP only after the queues are freed:
-
-	vport->link_up = false;
-	idpf_vport_intr_deinit(vport, rsrc);
-	idpf_xdp_rxq_info_deinit_all(rsrc);
-	idpf_vport_queues_rel(vport, rsrc);
-	idpf_vport_intr_rel(rsrc);
-	clear_bit(IDPF_VPORT_UP, np->state);
-
-Consider a link-up event handled between the link_up = false store and the
-clear_bit(). It would see link_up change and pass the IDPF_VPORT_UP test.
-It would then restart all TX queues and turn the carrier on.
-
-On the soft reset path (ethtool -L/-G or an MTU change on an up
-interface), the stack can then call idpf_tx_start(), which does:
-
-	tx_q = vport->txqs[skb_get_queue_mapping(skb)];
-
-After idpf_vport_queues_rel() that pointer is NULL. After this memcpy() in
-idpf_initiate_soft_reset() it is the stale, freed pointer:
+idpf_vport_stop() also frees and NULLs rsrc->txq_grps, rsrc->q_vectors
+and vport->txqs in the live vport. new_vport still holds the old values
+from the first memcpy(), and the later copy writes them back:
 
 	memcpy(vport, new_vport, offsetof(struct idpf_vport, link_up));
 
-It stays that way until idpf_vport_open() reallocates the queues.
+q_vectors and txq_grps are overwritten at the start of
+idpf_vport_intr_alloc() and idpf_txq_group_alloc(). vport->txqs is only
+reassigned in idpf_vport_init_fast_path_txqs(), which runs after
+idpf_vport_queue_grp_alloc_all():
+
+idpf_vport_queues_alloc() {
+	err = idpf_vport_queue_grp_alloc_all(vport, rsrc);
+	if (err)
+		goto err_out;
+
+	err = idpf_vport_init_fast_path_txqs(vport, rsrc);
+	...
+err_out:
+	idpf_vport_queues_rel(vport, rsrc);
+}
+
+Take a soft reset on an up interface, for example from ethtool -L/-G or
+an MTU change. If idpf_vport_open()->idpf_vport_queues_alloc()->
+idpf_vport_queue_grp_alloc_all() fails with -ENOMEM, does
+idpf_vport_queues_rel() then work on the stale vport->txqs?
+
+idpf_vport_queues_rel() {
+	...
+	idpf_xdpsqs_put(vport);
+	idpf_vport_queue_grp_rel_all(vport, rsrc);
+
+	kfree(vport->txqs);
+	vport->txqs = NULL;
+}
+
+With an XDP program attached, idpf_xdpsqs_put() would read the freed
+vport->txqs[i]. Then kfree(vport->txqs) would free the same pointer a
+second time.
+
+Should the clone drop txqs as well, and possibly txq_grps and q_vectors,
+in the same way as rxq_grps?
+
+> diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> index 71fe8b2a8b4e4..9b15973d2f7ec 100644
+> --- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> +++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+> @@ -348,9 +348,11 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
+>  		}
+>  	} else {
+>  		for (i = 0; i < grp->splitq.num_rxq_sets; i++) {
+> +			if (!grp->splitq.rxq_sets[i])
+> +				continue;
+> +
+>  			rxq = &grp->splitq.rxq_sets[i]->rxq;
+> -			if (rxq)
+> -				WRITE_ONCE(rxq->cached_phc_time, systime);
+> +			WRITE_ONCE(rxq->cached_phc_time, systime);
+
+[Severity: Low]
+The commit message calls this change a fix:
+
+  Also, fix the NULL check in idpf_ptp_update_phctime_rxq_grp(). The split
+  queue case took the address of a member before testing it, which can never
+  be NULL, so test the rxq_sets[] entry itself.
+
+Is that description accurate? rxq is the first member of struct
+idpf_rxq_set:
+
+struct idpf_rxq_set {
+	struct idpf_rx_queue rxq;
+	struct idpf_sw_queue *refillq[IDPF_MAX_BUFQS_PER_RXQ_GRP];
+};
+
+So &grp->splitq.rxq_sets[i]->rxq has the same value as
+grp->splitq.rxq_sets[i]. The kernel builds with
+-fno-delete-null-pointer-checks, so the old if (rxq) test did skip NULL
+entries.
+
+The new check is a reasonable cleanup. Since the array is now published
+only when fully built, the worker should not see a NULL entry anyway.
+Could the commit message call this a cleanup rather than a fix, so it
+does not suggest there was a separate NULL dereference?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204194642.3048406-1-anthony.l.nguyen%40intel.com
