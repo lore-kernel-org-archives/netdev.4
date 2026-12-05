@@ -1,110 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505824;
-	b=5WvNE/ozy5pXEETYbK8il+6kSrGR0cdV+w0zhmKvpTp+DGBHQl+nTnV5beZnPXr7C8WW
-	 OXR/IjcIicHxkf9Saa1U+7wGxrIWvFKwSq216FtR8CeLV3r5Kh5CXwduccTMDPkeF1jX4
-	 eCCKx7iwY7ehV4DDgddyT9g98l2y660VCea/m7ykBlLR7Q6nAekIFm//3ZVF49HW5ZV8L
-	 ebXuKG73SUpIIcmc6sVg9mz0SKFi0If3v7ZSob3YwGiVhgaS+mTgbCW8S46bXQFtZ6oiQ
-	 aWYlsEurnPjY0A2v4mJXLG/6VVGnx3yRdCJ56W4NvgbFvvrIdn5chOUF8TIxQ/1Pkjg==
+	t=1796507212;
+	b=ZirSx92a2qGkORxh18zhWC+S0wNKeJvn4XcWNWANJacXMs303v1/5t1i2r5y2Xc0tQVU
+	 PBWd8zI59ecFXsshWev5yrF94tMtrQafsk1+odATXBsIlm1BEBb2AyMm/X95URD792k7l
+	 OmxP/WsfjglJZ72p7PcVsABnq4idwv+ErgheoBDTbUEQwokp0mEsHDRXR6JawK9PZUoGl
+	 0+Xn55S6ZT12ABmkMFJo+8UidXqJYnnqH3XwA9MBz0c84xe46qsKasn4EO1jGQs80KEqf
+	 Ck8FejIL1ZgVeOlS1yicrHoynZ2m9DqMmoDn49dN2yiHAuZ/9HbXEd6UUhWHKE5dArQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+aGH2zFVnKJUTudZjnPyToY+SCkkfmKI2x0HwrmS9/U=;
-	b=DgQ1Rvn/IDOfdnCjLHh5UpIeMHQtwGstIeC9VZrqBNh7w1yDT0KacWR0LxtpNFrUESHL
-	 k74mwqA4+ZETrr86UDtVJ6XcFUMsHHWzJC3tkbOSgTypBSFwCSBb5XhuuRW8Q3MB9W/YF
-	 TnHCfPdu6xON+AdHFFcn4UfVJzkGf7zIZKiuHcu/DVz6k3EiH2Pz6lMDsJbXbNyHIB+yo
-	 hyQ9rpHmTaVNdZx1l1qnryrYdP/3Cu/Gh0dL6cN9R3uzQOc+dWJ1cchawkmVsiQjd9J3+
-	 Z1Zur7yNL2XB0yzy4F7qlHiqP1WBpPPl5pszNumRqlhN7EEyB3vd3md/xCY47eCsUSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796507212;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=ao6AlFDaZa+i4WXYMCfRaH11ePopyrdYn+hpQLyJUa8=;
+	b=Iqx3149jsZtvQ6ui+wKGydBvWSbPj7+mp2SF9BGLASFnvxaBKa+1+dc/OJNUTiO6xLnV
+	 oP9nVixxy3Wha41RXBPrdoMebl9ukphZEj3cnNsQY5sAS1fNwNE+2HTk+KplBAfzxCZBQ
+	 d9F8YXNNgMl9mz6lKH4HqsDs404k8yJnZOjoeMlQuhILSj3ac/c9zq4vnqJMOehgDtSXD
+	 pM5LiGfyjejHXETO/KNXvlcG7U/w03KLe1F5Y1FA/7vK6QSk7WMT2PDvhPguJiQoh/sVH
+	 p62PNQZJxFiNpSWXDE3RrFR0G97tguDYqiqluXtmwMhmbHwovebbA88X6REru/aWGnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pICtYU9P;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9kZ37w4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0A3606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 21:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0A3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EED606A335
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 21:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pICtYU9P
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c554097da5fso75080566b.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 13:23:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796505822; x=1797110622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+aGH2zFVnKJUTudZjnPyToY+SCkkfmKI2x0HwrmS9/U=;
-        b=pICtYU9PCw55Ks2uM/AXKRA1nwnL67jBQaOuj2Fx9UO/vFgBlrkaXOqJ1QDbsymd7D
-         Q4ttNsaOxHcOR5E6yYaLjoA43W1FNd0deB73EmgPPcwB4TifJOfiWorK+6R511dV3EzZ
-         QrQPnAYmwqYrxmPMXYdiFVZF53ldfW2fra/+vz4HMKhI8CcfoA2uouU04fZFzAJvRO2F
-         va270hh8vvHZeHINaIJ2UQeUsm+lBwmrrTgRV5p4nQbYX7/ST4vfyaXUgeOK2YODNLMJ
-         gLOdht3M2uSQZr2zXbXsyszBVnbnurSakkgCtFTJoEOJ0rpChADBGJAoFvhJZgHeyFju
-         2MWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796505822; x=1797110622;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+aGH2zFVnKJUTudZjnPyToY+SCkkfmKI2x0HwrmS9/U=;
-        b=ugCp+KRGZM7d6e2hmueOaoZLK1VK7EhcbFO5G+baw7+HaSBHxDu/sY0Tqnkeg1XgGG
-         CbAOs67Cl5H+NLfV9dhUWX3HksCkLeId/R/fzRLzt0xtreG+Q83tsAQvmJTjsqAex9Uc
-         QxZ//fjVNM9dSo7xN3yK//TxmejVh6YSjYDCDeg3tq2VlNilexfK3Dwxrxrnlgxh7LQ8
-         UUSkngQkadHjivfrZZjLbAF7aGaw2XEbb1RS7SA91CVsSaexh5gmP3mFyiA+xEw22en3
-         RCg1D6mHjvfa/9cTxZyoSekM0vGQ2AUBZpYXz4V7KLZdDtrXoSv+D1Gs6LR+eMiqBXwb
-         8fRw==
-X-Forwarded-Encrypted: i=1; AL+hErG6piUjySDj/g3v570qmfp9CARn/aOofAgK2ZcMXpQ+sA/VTEct4oXUJyYTrPKeoDLlUlc81wM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/x6Vfr6gjccd/UlFcSvuJwpr30+OLgjAbhNPjlRe1bVbOVtBOX
-	+8TlstoYDeNHR0PEBxv5/T5zlRXU8cac2f+vpBEL43Xryq4g1tIW7c+pmkxr5RqQwQ==
-X-Gm-Gg: AZFdTZcbkHvuXqDiyR4m0aD3qmj4F+ivUIhTUSZWzhBxcQmFoSC8D5x5wsWvuF4tPpS
-	oYEO1BuNgbjv5VT8x4hei/QvIB8liJJT5Wp0Fpb+paKq9jG4vM6kNjRV604Z/WBeaxMxfFBijwc
-	I7F+Jo2tmEg3rUnFNem7Cn5mV3KlnSwZz1uGmw7Mo0YfGtGtg1sIbWe8gqVQbQNbsgLsw23m/jq
-	js7iKhrLUCwd2flNokGJtvjsRlUPq2aB5dUYg8ucLR9UTr86HaDFeG0A6KUuKC3SylnzwDFcaFe
-	j2wkzddFyQdrjVGQMl3uPprqjAFrxc5hfT45/ogxwNlK3YL9Imu4yGpfgWpq/6YeGyw31vA+nwG
-	Tyv3nx8ApWCFAETp2of6JRwlHplhXi0tUcNN0XQix1cIsuGedBragCPFK8ampup8z/Oo58zJpRn
-	SwdDv1ZBf+UdRgm87jjNq6wYIwAx713BU7qo2DE4pwbEzjeJWPw6t2lKdM9nfxm4PPqL0La6F2r
-	7dTiUUZOdE0+FClsJnzhTeyrCUJq34uOCf5fQM4RayBpC2i1jMMw++UYUQsV7U4makCyt2lVNqP
-	on+gvNztWZPjXJkGOk5kkD4/cmCsx6iIt0Qgbta4Y2T9fdC6/+xSUYq/Yt26RC67/ImQMWUQqOc
-	NCeKxEsQa+VT4S37xgLMhq4W4eC2uVVUQCzbi/tqzoxcB3TIs623FR/F5F+Xdq0U7dJHi69qs2n
-	k3OlnSdf0JjwtJ440M+zxulif1b3og04/prq0wM8Gvkkukd1IjkV9WeQ+kIpT2DXK6ojrW+cE07
-	8DyB7TQniBy1ABfAapZ1WuJSEcHH7Y/469m3rDfk6EIZFEeauu4iPd9qI7PCpSf07DZmLJgNvKp
-	2WaXkD84+4D3
-X-Received: by 2002:a17:907:60c9:b0:c4d:906:e979 with SMTP id a640c23a62f3a-c5261b3a0c1mr396077366b.3.1796505822423;
-        Sat, 05 Dec 2026 13:23:42 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.106])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm286057766b.3.2026.12.05.13.23.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 13:23:42 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netfilter-devel@vger.kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	nbd@nbd.name,
-	razor@blackwall.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	shuah@kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH nf 0/2] netfilter: flowtable: untagged pvid of a bridge port
-Date: Sat,  5 Dec 2026 22:23:40 +0100
-Message-ID: <20261205212340.26336-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205211954.22155-1-julius@bairaktaris.de>
-References: <20261205211954.22155-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9kZ37w4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8A1F00936;
+	Sat,  5 Dec 2026 21:46:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796507212;
+	bh=ao6AlFDaZa+i4WXYMCfRaH11ePopyrdYn+hpQLyJUa8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=F9kZ37w4tO+yZM2I5stYD84HAbPW+YC/I/nBFWFpo59nRmpqaLw0w1T0g4tt+lEmE
+	 DsfixV8XAgHzbuHe9g6yYtpDVQWoiskXjGq13bCYEdh2Q+UJ2L1RoJaZNmT4oHY8J6
+	 s53eAhCdKZS/+K+En+Q0fYDS93pz32a9yiuX4+XBL2p368zE1OOAV1bJgaN8e7KvfY
+	 pxhCkymUuUYA49Z2dY6S7MKv3ujIVvMdN3I29i5ss9lIWGEdHjRAVkflayILDZvfDy
+	 hgEkR9Gzln6DeUFWXXaKLh/PXBIAJXVsgC8q7duv5jMK7vJBnQus+tvT1vP8dZDuIC
+	 924POY7296wFA==
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 05 Dec 2026 22:46:44 +0100
+Subject: [PATCH net-next v10 01/14] net: ethernet: cortina: Keep shared
+ free queue parent-owned
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,19 +53,147 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-gemini-ethernet-fixes-3-v10-1-9edd2057429c@kernel.org>
+References: <20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c@kernel.org>
+In-Reply-To: <20261205-gemini-ethernet-fixes-3-v10-0-9edd2057429c@kernel.org>
+To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Willem de Bruijn <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, Linus Walleij <linusw@kernel.org>
+X-Mailer: b4 0.16.0
 
-On Sat, Dec 05, 2026 at 10:19:52PM +0100, Julius Bairaktaris wrote:
-> OpenWrt reported it on a realtek switch (Link in 1/2).
+The software free queue is shared by both Ethernet ports, but teardown is
+not ordered around that ownership. On parent unbind or module unload, the
+parent remove callback runs before devres depopulates the child devices. It
+therefore destroys the queue while both child netdevs are still registered
+and can be doing DMA. Devres then removes each child, and both child remove
+callbacks destroy the same queue again, resulting in up to three cleanup
+attempts.
 
-Pablo, Florian,
+Removal before the first interface has been opened is broken as well. The
+shared block initialization assigns a nonzero queue order, but allocation
+is deferred until open. Cleanup consequently derives a nonzero page count
+and dereferences the NULL queue ring.
 
-A note on timing: I know nf-roam and nf-ifb are still under review. I
-sent this one now because OpenWrt users hit the bug today. On the
-reporter's switch the routed throughput rises 1.5 to 3.5 times once the
-flowtable matches:
+Depopulate both port devices before cleaning up the queue, and perform that
+cleanup only from the parent. Disable the free-queue interrupt after the
+managed handlers have drained, since its threaded handler can re-enable it.
+Guard cleanup for paths where no queue was allocated.
 
-https://github.com/openwrt/openwrt/issues/27001
+Hold parent-managed enables on the port clocks across child removal, IRQ
+draining and shared queue cleanup, so teardown never relies on clocks
+already released by the children.
 
-If you prefer to take one series at a time, I am fine with this one
-going first.
+Port 1 owns the shared refill interrupt, so prevent the children from being
+unbound independently. Unregister each netdev before detaching its PHY so
+ndo_stop can still access netdev->phydev.
+
+Reported-by: Myeonghun Pak <mhun512@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260917192835.58126-1-mhun512@gmail.com/
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+ drivers/net/ethernet/cortina/gemini.c | 41 ++++++++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+index 29d94be68701..8f65097e284c 100644
+--- a/drivers/net/ethernet/cortina/gemini.c
++++ b/drivers/net/ethernet/cortina/gemini.c
+@@ -1004,6 +1004,9 @@ static void geth_cleanup_freeq(struct gemini_ethernet *geth)
+ 	unsigned int pages = len >> fpp_order;
+ 	unsigned int pn;
+ 
++	if (!geth->freeq_ring)
++		return;
++
+ 	writew(readw(geth->base + GLOBAL_SWFQ_RWPTR_REG),
+ 	       geth->base + GLOBAL_SWFQ_RWPTR_REG + 2);
+ 	writel(0, geth->base + GLOBAL_SW_FREEQ_BASE_SIZE_REG);
+@@ -2387,11 +2390,9 @@ static irqreturn_t gemini_port_irq(int irq, void *data)
+ static void gemini_port_remove(struct gemini_ethernet_port *port)
+ {
+ 	if (port->netdev) {
+-		phy_disconnect(port->netdev->phydev);
+ 		unregister_netdev(port->netdev);
++		phy_disconnect(port->netdev->phydev);
+ 	}
+-
+-	geth_cleanup_freeq(port->geth);
+ }
+ 
+ static void gemini_ethernet_init(struct gemini_ethernet *geth)
+@@ -2625,17 +2626,25 @@ static struct platform_driver gemini_ethernet_port_driver = {
+ 	.driver = {
+ 		.name = "gemini-ethernet-port",
+ 		.of_match_table = gemini_ethernet_port_of_match,
++		.suppress_bind_attrs = true,
+ 	},
+ 	.probe = gemini_ethernet_port_probe,
+ 	.remove = gemini_ethernet_port_remove,
+ };
+ 
++static void gemini_ethernet_disable_clk(void *data)
++{
++	clk_disable_unprepare(data);
++}
++
+ static int gemini_ethernet_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct gemini_ethernet *geth;
+ 	unsigned int retry = 5;
++	unsigned int clocks = 0;
+ 	u32 val;
++	int ret;
+ 
+ 	/* Global registers */
+ 	geth = devm_kzalloc_obj(dev, *geth);
+@@ -2646,6 +2655,30 @@ static int gemini_ethernet_probe(struct platform_device *pdev)
+ 		return PTR_ERR(geth->base);
+ 	geth->dev = dev;
+ 
++	/* Keep both port clocks enabled until the shared queue is torn down. */
++	for_each_available_child_of_node_scoped(dev->of_node, child) {
++		struct clk *clk;
++
++		if (!of_device_is_compatible(child, "cortina,gemini-ethernet-port"))
++			continue;
++
++		clk = devm_get_clk_from_child(dev, child, "PCLK");
++		if (IS_ERR(clk))
++			return dev_err_probe(dev, PTR_ERR(clk),
++					     "failed to get port clock\n");
++
++		ret = clk_prepare_enable(clk);
++		if (ret)
++			return ret;
++		ret = devm_add_action_or_reset(dev, gemini_ethernet_disable_clk,
++					       clk);
++		if (ret)
++			return ret;
++		clocks++;
++	}
++	if (!clocks)
++		return -ENODEV;
++
+ 	/* Wait for ports to stabilize */
+ 	do {
+ 		udelay(2);
+@@ -2673,6 +2706,8 @@ static void gemini_ethernet_remove(struct platform_device *pdev)
+ {
+ 	struct gemini_ethernet *geth = platform_get_drvdata(pdev);
+ 
++	devm_of_platform_depopulate(&pdev->dev);
++	writel(0, geth->base + GLOBAL_INTERRUPT_ENABLE_4_REG);
+ 	geth_cleanup_freeq(geth);
+ 	geth->initialized = false;
+ }
+
+-- 
+2.56.1
+
