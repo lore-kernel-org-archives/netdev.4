@@ -1,63 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492357;
-	b=FTi08KSioLaDvS98B5a8zrk7z/W+0neUvhms8eDi6anVEmxmVauZlb6tyBqAL4tEzDC2
-	 mCIlfzk73m5w5iHdAhsw/HqhFWRth9Cr3LOFMKPOfRy8NqNtjcFhjNa/YSbbgDxTvZjk1
-	 RhGIpDnug+XUnhXe8cq8qM/HOFAmj81ExG359Qq74n4vD2neOb6gpvSZfKGrYdn/Vnsn1
-	 u1wcxrFhykNSAlRmFpJeA0grYwbuutTfEyMDWRJvCDyF0wHSVpxJQS5Dv7Xhls5iFXJRA
-	 bRZRRWcFUKJIG4Hhv/q/1XI9Lip4IrO7j9LymWqTJWtex1uU4ASi+lOTPrdiPyqhDuw==
+	t=1796492365;
+	b=MB/uv6KKmES6k3dYp0JGOO2UHpkdRrtxvz3a6qJJBW1itc4MretU8ts57JJOIscNhfXf
+	 ojCvpHGu4eE7JR+Og+/ALshwdFjusTFtnzZKKtOmmKE/a7PF9BpnWbU3+35qK1Pi+kcF0
+	 tpJcx6SOGDt5jqEwiUVXkPSv4GCsT5fPqxfJu7B0J9UjjMqh1wdjc4LmUcYAi0krin5Ld
+	 RtpAtS3pECwo6BTbykPSPjp1WPRqU3yF9iDNwrRXrxiRJt5uGKYQULWX0TBsXGZ6aQgDu
+	 ffVgei4A8lVAbQUp6BjklvrbQFkK/xfyoADhD8U5aAvsoS1EMAae+62F7dESjaDQoaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492357;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5Lg7wDS26V58/9a4T5tThjWXrPYspii6On+rT+w3XIc=;
-	b=B7sWRfKvBaOlF9r7zt+0hGWYTRkLueJj34SycZJNjs4uVK3qn6v+cbTotdiEzId9gHmf
-	 7gX/rSOFsCIm6zh2iMlGlMy9evPEFQIfQMKABOz9rJeSO+pF/csnccyu/bfYG68bTLHm5
-	 rlddMkAFfiDe14P0+erNKi1/WzSWbftbQNaGpDsHEVQeCNFPFPqgFnNuA0MFHr+SIIsOF
-	 L4rgwa8My9lPBCnfNVzBURwRrnbJ7QvdL01QPzUrbUJT4co2sZu/kOtLvveENfKlXnHFE
-	 eodZ/+jSBmSjH9SfrRQGUnlixvtrTFsDFhDP0mjWJKF4JCosT1nyb/7k6djQd5mKljw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492365;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=v2O2gKmvEhVin+xEmUHZda6o3Zlp56lYSdvdb6qXjBk=;
+	b=4/aOoRX1ojUE4ivk9fxrlhIvT8j0zzijXXlw4lQ3cgGoWbG5eGqGMoMEftEeiKEISWQj
+	 Yt88hlby4lFMHRMvGzknhrwBvgdFEkC2NZtVuyfnFUOFec8S+L+2WtFHoNyOswi/5kNUc
+	 CEUp0Oda+qYeJ4F2f4KI88AYD+92/LjhUyOKjYpxkcrWkUmOq4ZvdCUbNy7Ydqu+sW317
+	 54vLp0dfRDWNGQinLpokO6ghWCtmHsOEPuC1ZjBuRM4QjI6BjQn78GO8wbdCuYEshugvx
+	 OjjPRrhjuXfVU/qZsjW1RARk/NCJE1lXFTddiOnj0Q9fsBWlFKnTIO892tMqwqzZBcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FO6vsCYo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mX7YBNyC;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lrv9l1ZZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77787606A33A;
-	Sat,  5 Dec 2026 17:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC96E606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC96E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FO6vsCYo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5566F1F0092B;
-	Sat,  5 Dec 2026 17:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492357;
-	bh=5Lg7wDS26V58/9a4T5tThjWXrPYspii6On+rT+w3XIc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FO6vsCYo7Cj8BtvnbS0f1UlYv0a3tjKcPZUOAWCy6aHbjb6QUmfEk1Za9GbedaP+0
-	 eoh+JjPT7QHd91C2gBzdEug7PJ5Z2MWhhcH8nAaBKajAAVpU88fLJCvsW6OOyAK3re
-	 YtRYrhQUBZrd/aahj094CY04QX5pnIwWKdjnAplrfn9pqjT9T0EJB2r3R1tahGk2fc
-	 C0mqOiC9+OJyrtqlsAI75dQ1d6qvUWhPDRvG+UJHUiXMpQJlRNW1Ta9/VyglaONrN6
-	 nwGm4q48trA7z9aU+5yrv+ff/I7aBaPBPTG4ngb5tM1wfd2qcbPZrTBq2Vm93iUI41
-	 K4vGEXs8QkYNQ==
-Subject:
- Re: [PATCH net v3 3/3] net: lapb: transmit frames outside the protocol lock
-From: netdev-bot+sashiko@kernel.org
-To: SuperSkidder@qq.com
-Cc: ms@dev.tdt.de, netdev@vger.kernel.org, hdanton@sina.com,
- davem@davemloft.net, horms@kernel.org, xie.he.0141@gmail.com,
- andrew+netdev@lunn.ch, edumazet@kernel.org, corbet@lwn.net,
- willemb@google.com, syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
- linux-doc@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-x25@vger.kernel.org,
- syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
-Date: Sat, 05 Dec 2026 17:39:15 +0000
-Message-ID: <179649235593.3146.905729325799246245@kernel.org>
-In-Reply-To: <20261202-lapb-unlock-v3-v3-3-65b6ce65141b@qq.com>
-References: <20261202-lapb-unlock-v3-v3-3-65b6ce65141b@qq.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mX7YBNyC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lrv9l1ZZ
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5GmZEc3960297
+	for <netdev@vger.kernel.org>; Sat, 5 Dec 2026 17:39:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=v2O2gKmvEhVin+xEmUHZda6o
+	3Zlp56lYSdvdb6qXjBk=; b=mX7YBNyCuDSjrxNBb1ndzM1HikwGYgharHY8913o
+	ugd2qDqSkOK1HlOtdboEG/hGO3Zi1+hnXXVPIUJdOx2yfp/kb2fnKVSL78Spcxcb
+	1ZyppFz19W8HLSCMgMh23n7/1gySZEFtpcXaFq4Zkk9bQFx2SXfcAVjG9zic8P6+
+	N3/8iqUm5/+PcvQunLYH1w8yrcE45W8yO1I5Fi65S1sdzQ6uAGmR77n6/x1mHGL6
+	PB977yYXjP9GO6eUcDPLI0YwgGKCmhATJDA2b7QuVbcrKal1YQAft9aFTNNlpl5S
+	dNDtAQ0c9uPnkYAW+5gX0PiHSnMG65Ep1+AhGMJGwVxbdA==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpr1hu7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 17:39:23 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99e13604fb3so1380152241.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:39:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796492363; x=1797097163; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v2O2gKmvEhVin+xEmUHZda6o3Zlp56lYSdvdb6qXjBk=;
+        b=Lrv9l1ZZ5d+EIO58rDwxHtwYAt5Jp37ivn2f4LpLsOEg2F5/06FYiXdN50jcKJ82rN
+         RjErd9xx/WmyO7I25YeaEcM2GgN+ED/pvCgnKhFOmjR16hDWuzX1lq4djZySL/mhmuOT
+         GdoRAJhWJ5/SYjceefp4ZEjPEY3ZWWGA8Ig4xtNWLKx5F4FBCIpVQcxecuTOcEqin6Oe
+         4rrHPn7Dh2TByhoF0oUjjIj62E4blRXCSUtOcFACIVAhd/cc7kT1K/LpircHQYZngEqk
+         XJhX1jzcxt04oY9tb6jB633+wdvAwMnNX6Ojc1NU1yY9L1rA9wT9pZU4F0OZ4un7RGvm
+         +tOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796492363; x=1797097163;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v2O2gKmvEhVin+xEmUHZda6o3Zlp56lYSdvdb6qXjBk=;
+        b=oa1OdNC1byn0s7d+Bs/5qaDpCkVxbRgxhskJST0i3TJfr61niHhMWlg50JKHbqJhD2
+         Pkgc9YaJpbOnekztvUOPKtoTnQ571CN6lAjhcHZxeOYhQI3wPQB/Hu5v62GfVenHcZHY
+         xxjZZX5gagHYhe7Tz4k4tj+zbYQR0CjggYuduGg74ukBJUvl7qzvbohapQoEPPlhK/w8
+         Btsu/qe+7Uy8yXazU/PMzRTk+IID6GHxo4NU1XuXxGEzvgjSCRVuawpEGqPuPovlhwKj
+         JBTfKKOq+80HGD2GZqxLZMc+KLGtnU3h/W8nzRHGG/cTndObECJ1qMeqPltOC3RqZA0a
+         fYow==
+X-Forwarded-Encrypted: i=1; AL+hErGskh/gntqA0WJ744auQb5isYwCHuTSYRtsMlrykSsUNqSN8ckN3/ZeOHMAvLw3HM8iMUI7dGA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEej1UxmCR1B9HjKQjuUupYBluvrdu3YBYe4jm1/7FUP++ghYRX
+	liat81iQxyaF8Up2k61MAhC5hTGRHAxfQWjTaP5/xdNMT30DAVj9X77rMCiVubuTj38v767BzlR
+	Mc27ds/YczNBfTmI/DJey1GgU5fODkYbiTLoga5qMIoctu09C5a+Bm887A1A=
+X-Gm-Gg: AZFdTZeMLZHTflJYg13iOEd0JnRV1sgNrtfNqbhPnrygBIwAUn7TGLStGrB29Kq2cDI
+	fJ/mORHHE3LMclQoVICiRNiWKL9gYucwPBDce3WOk/siN6fRlkSzvMZCGIvCUNPPAduo7D+ik0Q
+	Lw6XrBSuKASPl4q6zNekgwHAJNq8mx15mFaExSoqu/8tQvYEzw8XLmj9ydcsR9vxfcGsskCNrjh
+	758jjdzCa7XvszoJ6p0e+y/byQT1ye7w5j+x9EInsY7flKAn2QozcmOuyUnNeO3l5eBpjY9pVBZ
+	1XPGpOWjYz0TjiiHSwH8GFPcx1SgWV9SjwEJpEVlmswSx6w7ygNSdHMx+Kt8baxarDN660I22rX
+	AGUjw2QtX5Y8bqoF7ObzX5o8+BLnEwYvXafwvtcQNX3LIAfjzmZXmlpbad1+G6Q==
+X-Received: by 2002:a05:6102:2921:b0:7d2:c786:5a98 with SMTP id ada2fe7eead31-7daec750b0dmr5063340137.8.1796492362796;
+        Sat, 05 Dec 2026 09:39:22 -0800 (PST)
+X-Received: by 2002:a05:6102:2921:b0:7d2:c786:5a98 with SMTP id ada2fe7eead31-7daec750b0dmr5063309137.8.1796492362241;
+        Sat, 05 Dec 2026 09:39:22 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm13045773f8f.35.2026.12.05.09.39.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:39:21 -0800 (PST)
+Date: Sat, 5 Dec 2026 18:39:20 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Russell King <linux@armlinux.org.uk>,
+        "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+        Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
+ updates
+Message-ID: <axRMSAhP3s-hHPy1@lore-desk>
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+ <179649221052.3305.15602691154606585271@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,273 +130,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G7yaP/+MrZOkgDph"
+Content-Disposition: inline
+In-Reply-To: <179649221052.3305.15602691154606585271@kernel.org>
+X-Proofpoint-ORIG-GUID: fPsRTv1UoC07-x2Y5cw5GcFNCHcvm-sK
+X-Authority-Analysis: v=2.4 cv=Aup7T+9P c=1 sm=1 tr=0 ts=6b144c4b cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=jeKYxtEjmYGD5WCmXysA:9
+ a=CjuIK1q_8ugA:10 a=B3okE6xkt7-XG4QQ1noA:9 a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA3MCBTYWx0ZWRfX4EVq1Cp4ka1A
+ nwHeLzSFGRi0cZ601OgqPTwAsQNtay56Qyb2DOZV9MWg3hEo5Eu4CEim1nXzhmmYQ0WyBhmbK0K
+ eMANjgR3+DMJ8l+KakB6ZUVscHssT6oI1JpePlG2bs9fBh7y2SEgZWng9+WMCK6ivpTUgLyMtz3
+ wABmhydix5R/8J7a6QbQ8iQu9w76vEPYuurRN5qvb0SqWW4BykCKFoBLrfsIMgC/b/PtKLvnRLh
+ 6fonA2eCndKFePKS1OE9l4ZGwNtAvCxJnDf2SHEoSgQVWLyMcOPD5z6qSX2f7Zt9hBON584Al9n
+ CPYMEYBtzkQwlpeyVaLDQu7OPxNPJsyj6QuGNP+UuIAl9YlCYzXx/stwdeQLl91H790eSfeKs30
+ FGFJnUUCPJDi0rp9/5Fwi4BmO6kXLTy8SbQLeMy3+sdAPhb4VZlIegE+cd7fgPySNX01n7mc/ap
+ e346ld6gBPXPZKdvnSA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA3MCBTYWx0ZWRfX7KxpNpcRnqy8
+ VJTYOcSuss5ILdA5Xq1McDbJE4KnREKH/7myo+e4fuWQTkKLXWVjJz6OPliDZiDWI6hCSVNKgmJ
+ OEuE5ak9Kg8X4NgLWDBwBTAmzi8iwvs=
+X-Proofpoint-GUID: fPsRTv1UoC07-x2Y5cw5GcFNCHcvm-sK
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ spamscore=0 bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050070
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+--G7yaP/+MrZOkgDph
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The issue has been reported by sashiko
 
-- [Medium] The patch adds `lapb->tx_running` as a home-made ownership
-  lock around data_transmit().
-- [Low] lapbeth_napi_poll() (drivers/net/wan/lapbether.c) now calls
-  lapb_transmit_pending() on every poll, whatever the budget.
-- [Low] Documentation/networking/lapb-module.rst says each
-  lapb_transmit_pending() call "sends at most 64 frames".
-- [Low] The newly added API documentation in
-  Documentation/networking/lapb-module.rst does not match the real…
+>=20
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new TX
-  FIFO drain keeps it in place.
+This is a real issue reported by sashiko
 
---
+>=20
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
 
-net: lapb: transmit frames outside the protocol lock
+I tested the fix on a Qualcomm rb3-gen2 board
 
-This patch stops LAPB from calling data_transmit() under lapb->lock.
-Frames now go on a per-instance FIFO, which is drained after the lock is
-dropped. lapbeth gets a new schedule_tx() callback and drains from its
-NAPI poll, while hdlc_x25 drains inline and falls back to a work item.
+Regards,
+Lorenzo
 
-Closes: https://syzkaller.appspot.com/bug?extid=059a2795ad4cff2a2695
-Closes: https://syzkaller.appspot.com/bug?extid=8328573e4d0514392471
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --=20
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
 
-> diff --git a/Documentation/networking/lapb-module.rst b/Documentation/networking/lapb-module.rst
-> index ff586bc9f005b..f2047e30822d7 100644
-> --- a/Documentation/networking/lapb-module.rst
-> +++ b/Documentation/networking/lapb-module.rst
-> @@ -47,6 +47,7 @@ of the LAPB module::
->  		void (*disconnect_indication)(int token, int reason);
->  		int  (*data_indication)(int token, struct sk_buff *skb);
->  		void (*data_transmit)(int token, struct sk_buff *skb);
-> +		void (*schedule_tx)(int token);
->  	};
+--G7yaP/+MrZOkgDph
+Content-Type: application/pgp-signature; name=signature.asc
 
-[Severity: Low]
-Do the new prototypes in lapb-module.rst match include/linux/lapb.h? The
-struct listing here gives schedule_tx an int token. The Callbacks section
-added further down has a different version:
+-----BEGIN PGP SIGNATURE-----
 
-    void (*schedule_tx)(void *token);
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxRMSAAKCRA6cBh0uS2t
+rAb7AQC7U2af6qbCJKUbOHQKun9fy2S1Gs1RLC03T1PAwi9fCQEAwva4q7g5Zcqb
+m/+WYychK6O4SMl7o+9+001ctdwMrQM=
+=52ZJ
+-----END PGP SIGNATURE-----
 
-and the new entry point is documented as:
-
-    bool lapb_transmit_pending(void *token);
-
-The header actually declares:
-
-    void (*schedule_tx)(struct net_device *dev);
-    bool lapb_transmit_pending(struct net_device *dev);
-
-The two new doc prototypes for schedule_tx also disagree with each other
-(int vs void *).
-
-[ ... ]
-
-> diff --git a/drivers/net/wan/lapbether.c b/drivers/net/wan/lapbether.c
-> index ab71afaaf8482..a438b85e27f13 100644
-> --- a/drivers/net/wan/lapbether.c
-> +++ b/drivers/net/wan/lapbether.c
-> @@ -93,6 +93,10 @@ static int lapbeth_napi_poll(struct napi_struct *napi, int budget)
->  						  napi);
->  	struct sk_buff *skb;
->  	int processed = 0;
-> +	bool tx_more;
-> +
-> +	/* LAPB limits each call, so TX is not charged to the RX budget. */
-> +	tx_more = lapb_transmit_pending(lapbeth->axdev);
-
-[Severity: Low]
-Should this drain be skipped when budget is 0? netpoll polls with a zero
-budget:
-
-net/core/netpoll.c:poll_one_napi() {
-    ...
-	/* We explicitly pass the polling call a budget of 0 to
-	 * indicate that we are clearing the Tx path only.
-	 */
-	work = napi->poll(napi, 0);
-    ...
-}
-
-Before this patch a budget-0 poll did nothing here, because the RX loop
-is bounded by budget. Now it starts new transmissions:
-
-__netpoll_send_skb()
-  netpoll_poll_dev(lapbeth)
-    poll_napi()
-      poll_one_napi()
-        lapbeth_napi_poll(napi, 0)
-          lapb_transmit_pending()
-            lapb_xmit_queued()
-              lapbeth_data_transmit()
-                dev_queue_xmit(ethdev)
-
-Each such poll can send up to 64 frames and takes lapb_list_lock and
-lapb->lock with the _bh variants, possibly with IRQs disabled.
-netpoll_poll_dev() only checks netif_local_xmit_active() for the lapbeth
-device, not for the ethdev that data_transmit targets.
-
-Documentation/networking/napi.rst says a budget of 0 means the core
-"tries to only process skb Tx completions". This also seems to go against
-the new rule in include/linux/lapb.h that lapb_transmit_pending() is
-called "without holding any lock its transmit path takes".
-
-netpoll on lapbeth was already unsafe before this patch, because
-lapbeth_xmit() takes spin_lock_bh(&lapbeth->up_lock). So this adds a
-second path into an existing problem rather than a new one.
-
-Would gating the drain on budget != 0 be enough here?
-
-[ ... ]
-
-> diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
-> index 1af36fd50a6c4..a04fd11b0af73 100644
-> --- a/net/lapb/lapb_iface.c
-> +++ b/net/lapb/lapb_iface.c
-
-[ ... ]
-
-> @@ -282,6 +297,71 @@ int lapb_setparms(struct net_device *dev, struct lapb_parms_struct *parms)
-
-[ ... ]
-
-> +static bool lapb_xmit_queued(struct lapb_cb *lapb)
-> +{
-> +	int quota = LAPB_TX_QUOTA;
-> +	struct sk_buff *skb;
-> +
-> +	lockdep_assert_held(&lapb->lock);
-> +	if (lapb->tx_running)
-> +		return false;
-> +
-> +	WRITE_ONCE(lapb->tx_running, true);
-> +	while ((quota-- > 0 || lapb->tx_stopped) &&
-> +	       (skb = __skb_dequeue(&lapb->tx_queue))) {
-
-[Severity: Low]
-Can a NAPI drainer go past the 64 frame limit here? lapb-module.rst says
-each lapb_transmit_pending() call "sends at most 64 frames", and
-lapbeth_napi_poll() relies on that:
-
-	/* LAPB limits each call, so TX is not charged to the RX budget. */
-
-Suppose lapbeth's NAPI poll is inside data_transmit() with lapb->lock
-dropped while lapb_device_event(NETDEV_GOING_DOWN) runs:
-
-	lapb->tx_stopped = true;
-	quiesce = true;
-
-The notifier's own lapb_xmit_queued() returns at once because tx_running
-is set. When the NAPI drainer retakes the lock, the quota check is
-bypassed for the rest of the loop. That single poll then empties the
-whole FIFO, up to LAPB_TX_QUEUE_MAX frames.
-
-This is bounded and only happens at shutdown, but in that case neither
-the documented limit nor the lapbeth comment is accurate.
-
-> +		int depth = LAPB_TX_DEPTH(skb) - dev_recursion_level();
-> +		int i;
-> +
-> +		spin_unlock(&lapb->lock);
-> +		for (i = 0; i < depth; i++)
-> +			dev_xmit_recursion_inc();
-> +		lapb->callbacks->data_transmit(lapb->dev, skb);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the new drain paths leave
-it in place. For hdlc_x25, data_transmit is x25_data_transmit(), and it
-calls the hardware xmit directly:
-
-drivers/net/wan/hdlc_x25.c:x25_data_transmit() {
-    ...
-	hdlc->xmit(skb, dev); /* Ignore return value :-( */
-}
-
-This skips the netdev TX queue and never checks netif_queue_stopped().
-The SCA drivers stop the queue when the ring is nearly full. They expect
-not to be called again before TX-done:
-
-drivers/net/wan/hd64572.c:sca_xmit() {
-    ...
-	desc = desc_address(port, port->txin + 1, 1);
-	BUG_ON(readb(&desc->stat)); /* previous xmit should stop queue */
-    ...
-}
-
-hd64570.c has the same BUG_ON. When its ring is full, wanxl_xmit()
-returns NETDEV_TX_BUSY without consuming the skb. The return value is
-ignored, so the skb leaks and the frame is lost.
-
-LAPB can send far more frames back to back than these rings hold:
-
-- x25_ioctl() allows modulo 128 with a window up to 127.
-- lapb_kick() sends a full window at once.
-- c101 and wanxl have only 10 TX descriptors.
-- On a stalled line, T1 retransmissions through lapb_requeue_frames()
-  and lapb_kick() add more frames.
-
-With this patch, a drain sends 64 frames and then reschedules tx_work
-right away, and the GOING_DOWN flush ignores the quota for up to 256
-frames:
-
-lapb_data_request() / lapb_t1timer_expiry()
-  lapb_kick()
-  lapb_tx_unlock()
-    lapb_xmit_queued()
-      x25_data_transmit()
-        hdlc->xmit() == sca_xmit()
-          BUG_ON() after a previous netif_stop_queue()
-
-The patch adds new deferred drain points (lapb_tx_work() and the
-GOING_DOWN flush). Could they apply some backpressure, such as stopping
-while the device's TX queue is stopped, instead of handing every queued
-frame to hdlc->xmit()?
-
-> +		for (i = 0; i < depth; i++)
-> +			dev_xmit_recursion_dec();
-> +		spin_lock(&lapb->lock);
-> +	}
-> +	WRITE_ONCE(lapb->tx_running, false);
-> +	if (lapb->tx_stopped)
-> +		wake_up_all(&lapb->tx_wait);
-> +	return !skb_queue_empty(&lapb->tx_queue);
-> +}
-
-[Severity: Medium]
-Is tx_running effectively acting as a lock here? It is set on entry,
-lapb->lock is dropped around data_transmit(), and it is cleared on exit.
-Any other drainer that sees it set returns at once.
-
-That flag is now the only thing serializing data_transmit() callers. It
-protects the unlocked ndev->stats.tx_packets++ in lapbeth_data_transmit()
-and the direct hdlc->xmit() calls.
-
-lapb_device_event() then sleeps on it uninterruptibly with RTNL held:
-
-	wait_event(lapb->tx_wait, !READ_ONCE(lapb->tx_running));
-
-Lockdep can't see a bool plus a waitqueue. The dependency from LAPB TX
-serialization to the locks taken under dev_queue_xmit() or hdlc->xmit()
-still exists, but lockdep no longer tracks it. A future cycle through it
-would show up as a hung task instead of a lockdep report.
-
-The waiter's check is also a lockless READ_ONCE() with no acquire
-ordering. Nothing orders it against the drainer's last data_transmit()
-side effects before the notifier moves on to ndo_stop.
-
-I couldn't find a transmit path that takes RTNL today, so this doesn't
-look like a concrete deadlock yet. Would a real primitive keep it visible
-to lockdep? For example, a dedicated per-lapb TX lock, or
-test_and_set_bit()/wait_on_bit() with a lockdep_map.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-lapb-unlock-v3-v3-0-65b6ce65141b%40qq.com
+--G7yaP/+MrZOkgDph--
