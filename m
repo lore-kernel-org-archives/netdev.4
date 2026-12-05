@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499757;
-	b=2lU1ImtaO5zGyPbUs8177ARycUuk8pHVkwb2wVEeobaptzA29O8NLeXxjK2165UNxITY
-	 5kf1iF4rSpbx1EwhJcXnBoo+laeHfoVljtaum7Z0xx0HZ7R+Ooe99DjuKnMmrul5L4Gia
-	 Ghn1s6oIqKhU2IXeyNcP1WgP1DMPkn8kNUqtaohaciTL/67lAwMPhz69CxMHjdBP1QHpF
-	 K42lnP62xzNav4pw3q/Zkc6jzzCHeXaDtt1VlzF+WdwL/J72fNafgY2J3La1MOf4YBOOk
-	 t/8Fy8Bi37h7Z/EMIYLZfV8WdTEzsTGVrDCfrgujk9BlqxfBJgCiHB39CorD/HMj2xg==
+	t=1796499758;
+	b=o6UKUmCYpJX51y6iXjgT6oTmgTwQ3NL5WaKISTfQiML3q4WgAQZ0NAtKH5t2jPqs1nm5
+	 QsRegZ36kEr2mHpJSDC0cbmok9SYCGg+zUWtDgZoGva/jpjBrD1uQfll6YCzOuqNBnP/H
+	 bQBo9nHU7wElMPJewmm/6+SPl+8WgOZ0DSWi+Pl3eUWh0Q25OuqPh3hYhlGPNOBfZg1IN
+	 N1zDCvXdTa78abVEXzxcS3QvwIg8prVVfQZQIcADzw/VwzuciYhrZ7CF4l3ad9DaDhuz3
+	 UmPGi5koNGRONfM+ZuI5ftz+oTxbz+1/i0+cfOiPolXCY3oTJzVpr17DfvFWhjhQ6RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499758;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pNez4eAKME26Qc1Myj/xPl1RxBKjBvP2Tsn0z/DDpIM=;
-	b=KhnxqoGTPVISoVtLLCBrASSJzlR6Yn04wooDMFdFt5jwHN9D/F+NEWWaA3ysVbsixjCn
-	 aX0q0AaLzgrwA77jt6kKAUSxH3/XaOtgji0g8FxtUyTEFpJpK4a4/Q/rqTrHMt9iN/p7u
-	 Uzy25btfs4BMwx5MfLNP+cb0+Ob8h3lZVYv0fXQfkviKhMiYy1SOub1P2DSOnQ8IKuzfi
-	 2D29bRaHxI9jQIrq/wCJcZhRKAPS9xTB91rnZ0GGAujf321UWxM4z70/ISb51f7tPvtFO
-	 yJdks4nL/lQjRGxsOvZYvd0Dfw6avACmZwQqoqRWnPxHWphsD+m4F7DgNfzZrNIeAOw==
+	bh=EJ4uzkx04/Voq8P8nmQ51JDPjSIzBLt3tD9l/MI45V0=;
+	b=yK5GQzuA29vasl4mM8fssBlFWCxVAjM1vnK2Gm1uLJOQiWU1Tq0qs0dSmhkH30GxXEUg
+	 9erXKDftNoFauUx1hUJBlzHJYhHugH8E3MqC/kwvw47+1tOe4wW0Dvt+MgkteJL0d8GOT
+	 ZV/WKJWdKrdowa2Dt+NQFaumRRNdJYEMVarKcpScsRSrp3KDCpCSNHj9NQK7Tz1XEe9aE
+	 bNgwEuLr1uYRraEtS31MT13bNrEntoLI+lolFSGrxc1V37OYo/BHXZZfWvrSH7gJMKLXu
+	 DBRleBzRflEAcbqMU7hQ1HTeFdr3d2XkYV+dulfEfJ8qiSJwg8vxsKeGIxrrdu73qrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1PI52sc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obwlr01I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18271606A682
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE46606A33C
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:42:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1PI52sc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5CE1F0092B;
-	Sat,  5 Dec 2026 19:42:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obwlr01I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7F61F0092B;
+	Sat,  5 Dec 2026 19:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796499756;
-	bh=pNez4eAKME26Qc1Myj/xPl1RxBKjBvP2Tsn0z/DDpIM=;
+	s=k20260515; t=1796499758;
+	bh=EJ4uzkx04/Voq8P8nmQ51JDPjSIzBLt3tD9l/MI45V0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H1PI52sc1p4aQOJ9828Fpqy8yKv27LVBRfI1wAj+bqWlXgrFlh548boqu6B35efhz
-	 cHE56/XvCKcPfegW29JH4i3KS/FndGIzYK3zRTBbz3W9WsiIm2WYVj9UX7WtW2+2R0
-	 tHWJj0H48GcrKBPfkFzynzPCH64bpqlvnv46U82c+Yk+StTvs0+Yz8oXFdlTMCTLFz
-	 UxHx9gYgKI4SkbVH5gkbnE5P+kaZ2dB6KByjLX0flyGot6gh76wlK8Cb67dDK3rzM6
-	 98eQPpiqybkyM3W15MBxTKpxzneA5AajRuzcAtVnHUFlk9/gyBiYlntsjJX0sI40xJ
-	 MYuJ3WWzAneRA==
-Subject: Re: [PATCH net-next v9 05/13] ibmveth: Register subordinate RX queues
+	b=obwlr01I9/NIiL86MseTvdFAVt/Cmxi2EAoaNJRgB+b5tMco8EnpN8dkwJYvzmdvn
+	 NeY25XIHKSH8Vs9gw3DX6dYIFFzrr9hA926JiZ7p7og809wcEJV1TNWOTnDBpjTe+B
+	 Ud2B7NuXqebSOCcOkEVBycXCbhtc7c7xL4o6vrkKQIZScDfu4Iun3rG6hiUO69YyH9
+	 +CqioTw4zvHx83d8hHdz4L+v+g3TU+hO9K0SoRwSgv7pIYKQ9FsADowDFTLJ2uLVlt
+	 gSkCKKmBOGQ27x44Qs5G9avslZ5XKWfmZjZoKH9Loahk9c3oYUdXv0e8E3/JY7dlTL
+	 702tsbk4dVltw==
+Subject:
+ Re: [PATCH net-next v9 07/13] ibmveth: Add the MQ RX buffer submit hypercall
 From: netdev-bot+sashiko@kernel.org
 To: mmc@linux.ibm.com
 Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
@@ -50,10 +51,10 @@ Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
  linuxppc-dev@lists.ozlabs.org, horms@kernel.org, davemarq@linux.ibm.com,
  haren@linux.ibm.com, ricklind@linux.ibm.com, bjking1@linux.ibm.com,
  shaik.abdulla1@ibm.com, willemb@google.com
-Date: Sat, 05 Dec 2026 19:42:35 +0000
-Message-ID: <179649975501.3148.9601292630063618554@kernel.org>
-In-Reply-To: <20261201190216.62407-6-mmc@linux.ibm.com>
-References: <20261201190216.62407-6-mmc@linux.ibm.com>
+Date: Sat, 05 Dec 2026 19:42:36 +0000
+Message-ID: <179649975684.3148.8777282288439223886@kernel.org>
+In-Reply-To: <20261201190216.62407-8-mmc@linux.ibm.com>
+References: <20261201190216.62407-8-mmc@linux.ibm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,131 +79,158 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In MQ mode, ibmveth_free_all_queues()
-  (drivers/net/ethernet/ibm/ibmveth.c) calls ibmveth_leak_rx_memory()…
-- [Low] ibmveth_leak_rx_memory() in drivers/net/ethernet/ibm/ibmveth.c
-  prints adapter->num_rx_queues, which struct ibmveth_adapter declares…
+- [Medium] ibmveth: race on mq_hfunc and work in ibmveth_reset() and
+  ibmveth_close()
+- [Low] (Baseline: not confirmed.) The concern says the 12-buffer MQ
+  capability in the commit message cannot be reached, because probe sets…
 
 --
 
-ibmveth: Register subordinate RX queues
+ibmveth: Add the MQ RX buffer submit hypercall
 
-This patch prepares for multi-queue RX. In multi-queue mode it registers
-RX queues 1..N-1 with H_REG_LOGICAL_LAN_QUEUE after queue 0 and maps each
-queue's interrupt. It also leaks the RX memory, instead of freeing it,
-when H_FREE_LOGICAL_LAN fails with anything other than H_PARAMETER.
+This adds ibmveth_add_logical_lan_buffers(). It chooses between the
+legacy RX buffer hcalls and the new H_ADD_LOGICAL_LAN_BUFFERS_QUEUE
+hcall, which packs two addresses per argument for up to 12 buffers per
+call. It also adds reset handling for an unexpected H_FUNCTION from the
+MQ hcall, and splits IBMVETH_MAX_RX_PER_HCALL (now 12) from the legacy
+limit IBMVETH_MAX_RX_REGULAR (8).
 
 > diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
-> index 236992ded33a9..5783c0ce34a35 100644
+> index 1a9499438930f..cafbed3d15125 100644
 > --- a/drivers/net/ethernet/ibm/ibmveth.c
 > +++ b/drivers/net/ethernet/ibm/ibmveth.c
 
 [ ... ]
 
-> @@ -1228,12 +1258,49 @@ static long ibmveth_register_logical_lan(struct ibmveth_adapter *adapter,
->  	return rc;
->  }
->  
-> +/**
-> + * ibmveth_leak_rx_memory - Keep the RX memory PHYP may still own
-> + * @adapter: ibmveth adapter structure
-> + *
-> + * Forgets each queue's ring, buffer list and pool buffers and the filter
-> + * list without unmapping or freeing them, so the free paths skip them
-> + * and their TCEs are not reused by later mappings.
-> + */
-> +static void ibmveth_leak_rx_memory(struct ibmveth_adapter *adapter)
-> +{
-> +	struct ibmveth_buff_pool *pool;
-> +	int i, j;
+> +	if (adapter->multi_queue) {
+> +		unsigned long buffersznum = (buff_size << 32) | filled;
+> +		unsigned long ioba[IBMVETH_MAX_RX_PER_HCALL / 2] = {0};
+> +		unsigned long handle = adapter->queue_handle[queue_index];
+> +		int i;
 > +
-> +	netdev_err(adapter->netdev, "leaking RX memory of %d queues\n",
-> +		   adapter->num_rx_queues);
-
-[Severity: Low]
-This isn't a bug, but num_rx_queues is declared as unsigned int in struct
-ibmveth_adapter. Should this be %u instead of %d?
-
-> +
-> +	for (i = 0; i < adapter->num_rx_queues; i++) {
-> +		adapter->rx_queue[i].queue_addr = NULL;
-> +		adapter->buffer_list_addr[i] = NULL;
-> +		adapter->buffer_list_dma[i] = 0;
-> +		for (j = 0; j < IBMVETH_NUM_BUFF_POOLS; j++) {
-> +			pool = &adapter->rx_buff_pool[i][j];
-> +			pool->free_map = NULL;
-> +			pool->dma_addr = NULL;
-> +			pool->skbuff = NULL;
-> +		}
-> +	}
-> +	adapter->filter_list_addr = NULL;
-> +	adapter->filter_list_dma = 0;
-> +}
+> +		/* Even descriptors go in the high 32 bits of an ioba word,
+> +		 * odd ones in the low 32 bits.
+> +		 */
+> +		for (i = 0; i < filled && i < IBMVETH_MAX_RX_PER_HCALL; i++) {
 
 [ ... ]
 
-> @@ -1243,6 +1310,68 @@ static void ibmveth_free_all_queues(struct ibmveth_adapter *adapter)
->  	if (lpar_rc != H_SUCCESS)
->  		netdev_err(adapter->netdev,
->  			   "h_free_logical_lan failed: %ld\n", lpar_rc);
+> @@ -2846,7 +2937,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
+>
+>  	if (ret == H_SUCCESS &&
+>  	    (ret_attr & IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT)) {
+> -		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_PER_HCALL;
+> +		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_REGULAR;
+
+[Severity: Low]
+Can the 12-buffer path in ibmveth_add_logical_lan_buffers() be reached
+with this change?
+
+The commit message says:
+
+    It packs two buffer addresses per argument, so one call carries up
+    to 12 buffers instead of 8.
+
+ibmveth_probe() now sets rx_buffers_per_hcall to either
+IBMVETH_MAX_RX_REGULAR (8) or 1. ibmveth_replenish_buffer_pool() limits
+filled to that value:
+
+    batch = adapter->rx_buffers_per_hcall;
+    ...
+    for (filled = 0; filled < min(remaining, batch); filled++) {
+
+So the MQ hcall never gets more than 8 descriptors here, even after
+multi_queue is set.
+
+The commit message does say nothing sets multi_queue yet. The later
+patch "ibmveth: Enable multi-queue RX" sets rx_buffers_per_hcall to
+IBMVETH_MAX_RX_PER_HCALL when multi_queue is set, which makes the
+12-buffer path reachable.
+
+That later change is still inside the
+IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT branch, though. Without that
+attribute, the MQ hcall posts one buffer per call. That still works,
+but each call carries only one buffer. Is tying MQ batching to the
+legacy multi-buffer attribute intended?
+
+>  		netdev_dbg(netdev,
+>  			   "RX Multi-buffer hcall supported by FW, batch set to %u\n",
+>  			    adapter->rx_buffers_per_hcall);
+
+[ ... ]
+
+> @@ -1578,8 +1658,19 @@ static void ibmveth_reset(struct work_struct *w)
+>  	rtnl_lock();
+>  
+>  	if (netif_running(netdev)) {
+> +		bool hfunc = READ_ONCE(adapter->mq_hfunc);
+> +		bool give_up = hfunc && adapter->mq_hfunc_reopened;
 > +
-> +	if (lpar_rc != H_SUCCESS && lpar_rc != H_PARAMETER &&
-> +	    adapter->multi_queue)
-> +		ibmveth_leak_rx_memory(adapter);
-> +}
+>  		dev_close(netdev);
+> -		dev_open(netdev, NULL);
+> +		/* Firmware that returns MQ H_FUNCTION again after a reopen
+> +		 * would do so on every reopen; leave the device down rather
+> +		 * than close and reopen forever.
+> +		 */
+> +		if (give_up)
+> +			netdev_err(netdev,
+> +				   "MQ buffer add H_FUNCTION again after reset, leaving device down\n");
+> +		else if (!dev_open(netdev, NULL))
+> +			adapter->mq_hfunc_reopened = hfunc;
+>  	}
+>  
+>  	rtnl_unlock();
 
 [Severity: Medium]
-Can this abandoned RX memory ever be reclaimed?
+Can the give-up logic in ibmveth_reset() be defeated when more than
+one replenish attempt sees H_FUNCTION?
 
-ibmveth_leak_rx_memory() clears these fields:
+ibmveth_replenish_task() keeps walking the remaining active pools
+after ibmveth_replenish_buffer_pool() has set mq_hfunc and called
+schedule_work() for one of them. The next pool hits H_FUNCTION too and
+calls schedule_work() again. Once multi_queue is enabled later in the
+series, every RX queue's poll can do the same.
 
-  - rx_queue[i].queue_addr
-  - buffer_list_addr[i] and buffer_list_dma[i]
-  - each pool's free_map, dma_addr and skbuff arrays
-  - filter_list_addr and filter_list_dma
+The workqueue clears the pending bit before ibmveth_reset() runs.
+Suppose one of those later schedule_work() calls lands while
+ibmveth_reset() is waiting for rtnl_lock(), or is in napi_disable()
+via dev_close() -> ibmveth_close() -> ibmveth_cleanup_rx_interrupts().
+Then adapter->work is queued again. Nothing in ibmveth_close() cancels
+it, so a second ibmveth_reset() runs as soon as the first one drops
+rtnl.
 
-The driver keeps no other record of them. The rings, buffer list pages,
-filter page and every pool skb therefore stay allocated and DMA mapped
-until reboot.
+The flag handling doesn't cope with that.
 
-On the next open(), ibmveth_register_logical_lan() fails against the
-still-registered LAN, so it frees the LAN and retries:
+First, an H_FUNCTION can be lost. ibmveth_reset() samples mq_hfunc
+before dev_close(), while NAPI is still running. ibmveth_close() then
+clears mq_hfunc and mq_hfunc_reopened once NAPI is stopped. So an
+H_FUNCTION recorded between the sample and the return from
+napi_disable() is lost.
 
-	if (rc != H_SUCCESS && try_again) {
-		rc = ibmveth_free_logical_lan(adapter);
+Second, the stale reset clears the give-up state. In the second
+reset, the reopened device's first poll may not have reached the MQ
+hcall yet (threaded NAPI, deferred softirq). In that case hfunc reads
+false and give_up is false. The device is closed and reopened again,
+and mq_hfunc_reopened is set back to false. The next H_FUNCTION then
+starts the cycle over. The device can keep bouncing instead of being
+left down after one retry.
 
-		try_again = 0;
-		goto retry;
-	}
+So the outcome of the reset depends on how NAPI polls and work
+execution interleave, not on one serialised decision. This is the
+flag-as-synchronization pattern that tends to break.
 
-If that free succeeds, PHYP no longer owns the old memory. Nothing goes
-back to unmap and free it.
+Would something along these lines work?
 
-Could these leaks also pile up?
+- Stop the pool loop in ibmveth_replenish_task() once mq_hfunc is
+  set.
+- Schedule the reset only on the false-to-true transition of
+  mq_hfunc.
+- Make the give-up decision in ibmveth_reset() after dev_close() has
+  quiesced NAPI, so no poll can still be writing mq_hfunc.
 
-ibmveth_close() calls ibmveth_free_all_queues() on every close/open pair.
-These pairs come from ibmveth_reset(), the MTU change, pool sysfs,
-set_csum and set_tso paths. The open() error paths (err_unregister and
-out_unregister_queues) call it too.
-
-Each later H_FREE_LOGICAL_LAN failure would abandon another full set of RX
-memory, and nothing limits the total. Once "ibmveth: Enable multi-queue
-RX" is applied, that commit's message puts this at about 270 MB for 8
-queues. The held TCEs would also shrink the space left for later
-dma_map_single() calls in replenish and TX LTB setup.
-
-The commit message says PHYP fails H_FREE_LOGICAL_LAN only with
-H_PARAMETER. If so, this path is dead, but the driver cannot check that.
-multi_queue is not set in this commit, so the path only becomes reachable
-later in the series. The logic is the same at the end of the series.
-
-The commit message says the leak is intended:
-
-  MQ mode then leaks the RX memory, still mapped, so whatever PHYP still
-  writes lands in memory nothing else uses.
-
-Should it also say that this memory is never reclaimed and that repeated
-close/open cycles can leak more sets?
+How should the flags be cleared? Clearing them unconditionally in
+ibmveth_close() also wipes the state the reset path depends on.
+Should only the reset path, or a user-initiated close, clear them?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201190216.62407-1-mmc%40linux.ibm.com
