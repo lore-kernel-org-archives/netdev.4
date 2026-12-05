@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473133;
-	b=WNxH3JaHtF4xSUBbtpHmDvEcKUFscEOE6fbRGFpnb8BGDamvvTVeSKw3D526OgC3fbRm
-	 MD/0HsvCtkA6DXTyxKfSwN2JiGUhaDn+T4yh7v6pcsJ/SJr8/z1RCLTwQJZuPKshJ9dF1
-	 3UdOdPluKKyAKNZSAoXeOf+6RMCJ78xMCXwdVkyGBERjNoG+7KidFYywRGP/X8B2W9yCd
-	 ScTpAujCA0GGSUS00b2bFLd1uNLqPMy9qW6plH6VBcUed+IWTcroJxHyNv45fF0ZBAzYF
-	 0eVQ1Dz4gDtoZbmPgN+2ErXXto+e+h5J5G97K77jScQLxcUMVbf7cAd524Nx1impB2Q==
+	t=1796473428;
+	b=TVc7UhpRBJvVCjzfEmOBCkPKWL1Ur0Kp1UNwaGL69tIL5SdPmKQP4rjf0iQqgFZzGreL
+	 WpmzOhvfaYDLtzMq3Us3aXhMlWqf+CK1PF62Cnr2v2oxNBUY2H5Ysra0TgDX1IDWiXhDK
+	 LPKdqBgOgPGst23mefw74ynXLpBZgIRZUFL+BNz+kv4VVvoiWnbY1Ssg5yd1d5hLsE4/N
+	 lHYnb0fkSlM7csYlxSMQrWPddi83y9m9eN8zk+dyMPzRy1ugd7nse3ShfD9tJljXVYY05
+	 PWAYROeCSozauFqGUUWFoJxiGr1f4w7GGSS6RzcIztjwFfcd6oP+YbvNc5FgM0a6gmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
-	b=xGkdvvRrlgV9YWfE+AlqmNNgwXYreVDSHxYfrr3/H4iJJZX3b0UEF96IQztC0dYT9ex5
-	 KMKrxDp0t+1HD6prKV0Y61wcnp0g4MzpZzUH7pmBJOyNQWlrz1CfKWCYuh1xVgfXwq0lj
-	 u9s+QdqS8gl4DaSXl6F6b7tNje3ZwzObOmGcbzbiz6hZdQ626BNVcHpXbHl0d29wXcDyy
-	 qKCR6pBaEZbrWaO7oV/WqBbyRDDQJWyA17FHUPxghutuZLKIQO9ALhapMpgWmGXtpxcH3
-	 nJLXRjbn44PGtVcxD5X9tFcVdiJsUkMiXWhohpRnearirI/DzMtjD+2L9u8sFDUVcqA==
+	bh=O0r/EZMuO1TkZ2ryAC6+0dAjGg61gNfZtr/Tdaz23YY=;
+	b=wBIBzx8/1iN8L91sA7GW8glh0J3Y4G8e5hlWM4p0LWK7EOiFQOhYUBtiza/ve8ulsWIL
+	 1hcEl8EYdjuLe2Uw4tPviDqPot+qpBj8lVyTJ605pxUu8QF6ecgCgUaSY/iSQfmJFx9vT
+	 qtfSJNiA3bNGPB39jnd/f9jDKZk2foTCXyvR5S2IoyTnPKKe72supJe96MLcwvZSUr5h0
+	 ezioT++kctqzlKl7FO/EcG9l7LCiDYA39yohfuprnltsAW8+lXCiUVg3gZWcT1QxTYczI
+	 DQtP7OK+f9o5h9rGFfPrfS4mJaOcg2j1Lfq4ZzthAtgwBh0isOXfqUdWiAQyxxkmqsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cq6hdEdM;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=boqlLDXX;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0C3606A689
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0C3606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D61606A333
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:23:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D61606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cq6hdEdM
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1893323a91.2
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 04:18:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=boqlLDXX
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso23060765ad.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 04:23:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796473132; x=1797077932; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796473427; x=1797078227; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
-        b=Cq6hdEdM83CoDOvTVLLRknpQ+nm7ESCtxVgPBBMnHnVTfCazxd9tNimXA+OB1NCWUa
-         hGNPARDeWW74dtYPdEplSpC42mRHtOsuG4pjMEjIRLcEYWynRZkibhB1xGODbpPK5xCf
-         /SFSA+0qQPRPywPTEgDhHM3cbXtFUzFFuqBt4Jvxi52Z7NbEiJ3V2ADSeGEkWfzVs5u5
-         pSAJGTCg3q1M+4fih8BXkfnGE/uAPeLn3qAAzjgfBgKylAzrut4hzBxJgyQrXr77ttTO
-         vCW/7ZbWWPXBo08kWNu2IHc9bytVqEmV5h7qw2n/Opf0nTdhKZ2hx9s/PSqQRmk5QnDW
-         uLmw==
+        bh=O0r/EZMuO1TkZ2ryAC6+0dAjGg61gNfZtr/Tdaz23YY=;
+        b=boqlLDXXmOBouIkdOOA2K4aWBdWhyF+rtC8CZPsSqXSsP1qwSWZjwrjb2rMOOM8ON0
+         bpuU9tWs6WaJIbZ5heUrj2ZVQ2hLwv8qE/1xXHIaK6fDJj8oOgGKOTYVRRi2yipotnEr
+         Y75r/RSesLwNDF8PWDmdQfJ6ETFz1J/SYt7NkyP8tDOfBFLaXlOW4gQ0+30kZmKijyQQ
+         jyz06SRzmWG4CA7Cr7rZpmCpyuf2s7JdiT/dML8SYSABnJFIL4Q0nbQ8xb6s8ZcOnL8G
+         avNu85DnhqBSGHfEJsb5HdAKcgoAVCLTc+pu6PM0evI6ySJGZyTcjjUb2THro69Gwu7t
+         KRsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796473132; x=1797077932;
+        d=1e100.net; s=20260707; t=1796473427; x=1797078227;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
-        b=rCpMyEo850A66aRwMOwQgL1GzkqhjJtfG2py+kEuuLGms8CrxrUmsBlWq+iuooKqe9
-         YHe6zGnSejuF/HOZTu3yrVzG230gQ9/dkf0teIr8ra23huCVp3Ef8ZVXBTDby+0wFyWu
-         GX/SbUIwzM739PehLBgWUibIxWDd0oTGdMVK+zRhuG4gcG6c1SMZk9B3TbslBGK7VhKo
-         aNHPkipQXs7EjZLUFvuf2a6LO+uoY7+mrDGN1gFEsModWl3MpdJMtScVG9dcERLT2vbp
-         lN4Wgkt9jB/IOU2PSeVmMWItjv4DYxujtgtVpkWy9YOgMMKmJSalg3LN42LVjuh+SeGi
-         gv+g==
-X-Forwarded-Encrypted: i=1; AL+hErH37C0AlSDPSfoefuucXNzqn1ziYB/xsDo0I4otug7fmQMO6n2DPPpdWwi9VzLG6FebMwAHBwY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWaSbgFI2uJ5AUduMbNqBxD+QqNJ0TplsMn9g3A9t9uPZA5qse
-	qr9tlqmjGHXEs2NCsUX3gguFmi8ze434xDAD+vbkeQg9vmikeAGpBq4p4TwliwZK1mrUAIQKAYY
-	U/jp2IQ==
-X-Received: from pjbbg10.prod.google.com ([2002:a17:90b:d8a:b0:3b4:1ab3:1458])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5346:b0:3ac:9c37:942e
- with SMTP id 98e67ed59e1d1-3b5e065799dmr4808927a91.49.1796473132325; Sat, 05
- Dec 2026 04:18:52 -0800 (PST)
-Date: Sat, 5 Dec 2026 21:18:51 +0900
-In-Reply-To: <179646227612.3146.5859028652873706023@kernel.org>
+        bh=O0r/EZMuO1TkZ2ryAC6+0dAjGg61gNfZtr/Tdaz23YY=;
+        b=Ltf2X5nCauGZRjwB4P4vIMuEt9kn/131bVkzdAKY2seS5kDOxF4ODhkMr0DN/UKBP1
+         zn5OOOBqU9ni7sGg2sUJJ6KX8/DxQGfbZvSpjZujO0oIVtgqXwUGHn3Q4pqJHzAIr2/K
+         hQGIAv7iRAisD8IKR0d+oMLwkVJ2OtDqFtwexETaB5+do4N5ukzfdxtkZhckUjDEeiYt
+         XJnEJUHq28qozxpxYqn3TpJsbGen1nphIcHSmVqZYq+Nh4vP7THhf1A9bVPybdCKQnez
+         c7LJg0E/RdwxvSnZxee1CBtp1SRPu1I+xRGbUCxmDfTbdTdGFxnDgNeXjKwPsggwQueA
+         F/iA==
+X-Forwarded-Encrypted: i=1; AL+hErF3RDJIXzypbeYdZkJ8Y0vasTVWnxnurH3wgfXIayDa91Of8giwe3LFaNZej+WwV/HnzR1NHQk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM20A2AB7tEIXEzZPINaYSS/1QWuNJ3Muuzi/gZDw/g88p/LP/
+	WXUgg3jWMXfO6IKkUuq9oTaBLkg0xtZ2y3ruJynguteQWm1K+bUvB5vLtg4WKn7LJziz9OVc0N9
+	8AWLAZw==
+X-Received: from plzu2.prod.google.com ([2002:a17:902:82c2:b0:2f0:4052:30d0])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2412:b0:2f0:5e4a:deeb
+ with SMTP id d9443c01a7336-2f1ba1eb0f0mr43927855ad.47.1796473427259; Sat, 05
+ Dec 2026 04:23:47 -0800 (PST)
+Date: Sat, 5 Dec 2026 21:23:46 +0900
+In-Reply-To: <179646227732.3146.9625968889674131144@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,10 +80,9 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261204085551.1518105-10-kuniyu@google.com> <179646227612.3146.5859028652873706023@kernel.org>
-Message-ID: <axP_6Xq5lu4ZXQIQ@google.com>
-Subject: Re: [PATCH v1 net-next 09/10] selftest: packetdrill: Add tests for
- Generic PLB.
+References: <20261204085551.1518105-11-kuniyu@google.com> <179646227732.3146.9625968889674131144@kernel.org>
+Message-ID: <axQByemE9ZTYUNNo@google.com>
+Subject: Re: [PATCH v1 net-next 10/10] selftest: net: Disable Generic PLB in ecmp_rehash.sh.
 From: Kuniyuki Iwashima <kuniyu@google.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
@@ -92,7 +91,7 @@ Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, 05 Dec 2026 09:17:56 +0000, netdev-bot+sashiko@kernel.org wrote:
+On Sat, 05 Dec 2026 09:17:57 +0000, netdev-bot+sashiko@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 >=20
@@ -106,110 +105,129 @@ k
 y
 > (one such reply per series is enough).
 >=20
-> - [Medium] The three new packetdrill scripts (tcp_plb_loss_rate.pkt,
->   tcp_plb_loss_rto_suspend.pkt, tcp_plb_loss_tlp.pkt) check the IPv6=E2=
-=80=A6
-> - [Low] The header comment of tcp_plb_loss_rate.pkt says Phase 2 will
->   "Record non-app-limited plb_max_rate, then drop cur_rate".
+> - [Medium] The patch hides a kernel-side interaction between Generic PLB
+>   and the receiver's duplicate-data rehash heuristic; it does not fix it.
+> - [Low] Series ordering / bisectability: ecmp_rehash.sh is flaky in two
+>   intermediate commits.
 >=20
 > --
 >=20
-> selftest: packetdrill: Add tests for Generic PLB.
+> selftest: net: Disable Generic PLB in ecmp_rehash.sh.
 >=20
-> This adds three packetdrill scripts for Generic PLB. tcp_plb_loss_rate.pk=
-t
-> covers a rehash triggered by a rate drop in fast recovery, and
-> tcp_plb_loss_rto_suspend.pkt covers suspension after RTO. tcp_plb_loss_tl=
-p.pkt
-> covers TLP: a spurious TLP must not rehash, while a TLP that detects real=
- loss
-> must.
+> This commit sets net.ipv4.tcp_plb_loss_rehash_prob=3D0 in each netns that
+> setup() creates in ecmp_rehash.sh. Generic PLB is on by default, and afte=
+r
+> repeated fast recoveries it can rehash the client socket. That rehash mak=
+es
+> test_ecmp_dst_rebuild_consistency() and
+> test_ecmp_syncookie_path_consistency() flaky.
 >=20
-> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.=
-pkt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
-> > new file mode 100644
-> > index 0000000000000..2e81fde34e606
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
-> > @@ -0,0 +1,83 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +//
-> > +// Test TCP Generic PLB: rate-drop triggered PLB rehash in Fast Recove=
-ry.
-> > +//   - Phase 1: 4 Fast Recovery rounds (< 5) -> no rehash.
-> > +//   - Phase 2: Record non-app-limited plb_max_rate, then drop cur_rat=
-e
-> > +//              upon entering the 5th Fast Recovery -> rehash.
+> > diff --git a/tools/testing/selftests/net/ecmp_rehash.sh b/tools/testing=
+/selftests/net/ecmp_rehash.sh
+> > index f05a6c8edd2a8..a2b732cf24189 100755
+> > --- a/tools/testing/selftests/net/ecmp_rehash.sh
+> > +++ b/tools/testing/selftests/net/ecmp_rehash.sh
+> > @@ -186,6 +186,7 @@ setup()
+> >  		ip netns exec "$ns" sysctl -qw net.ipv6.conf.default.accept_dad=3D0
+> >  		ip netns exec "$ns" sysctl -qw net.ipv6.conf.all.forwarding=3D1
+> >  		ip netns exec "$ns" sysctl -qw net.core.txrehash=3D1
+> > +		ip netns exec "$ns" sysctl -qw net.ipv4.tcp_plb_loss_rehash_prob=3D0
 >=20
 > [Severity: Low]
-> The header says Phase 2 will "Record non-app-limited plb_max_rate". Is
-> that accurate?
-
-"non-app-limited" is stale comment from a draft version, I'll remove it.
-
-
+> Should this line be folded into "tcp: Introduce Generic PLB."?
 >=20
-> In tcp_rate_gen(), plb_max_rate only goes up. It changes only when a
-> sample is more than 1.125x the current value:
+> That commit turns the feature on by default in tcp_sk_init():
 >=20
->     (u64)rs->delivered << 20 >
->     (u64)(tp->plb_max_rate + (tp->plb_max_rate >> 3)) * rs->interval_us
+> 	net->ipv4.sysctl_tcp_plb_loss_rehash_prob =3D 128;
 >=20
-> The high plb_max_rate is already set during setup, by the ACKs of 1:1001
-> and 1001:3001. The Phase 2 samples (9 segments / ~10ms, then 1 segment /
-> 50ms) are too low to change it.
+> It also adds tcp_plb_check_rehash_loss() calls to tcp_enter_recovery() an=
+d
+> to the TLP loss branch of tcp_process_tlp_ack().
 >=20
-> What Phase 2 actually records is the low non-app-limited sample in
-> tp->rate_delivered / tp->rate_interval_us. tcp_plb_check_rehash_loss()
-> reads that as cur_rate.
+> This commit message says that default makes ecmp_rehash.sh flaky. The
+> test-side change only lands two commits later, though. That leaves two
+> commits where the selftest can fail at random, which can confuse bisects:
+> "tcp: Introduce Generic PLB." and "selftest: packetdrill: Add tests for
+> Generic PLB.".
 >=20
-> Could the comment describe that instead?
->=20
-> > +
-> > +`./defaults.sh
-> > +sysctl -q net.ipv4.tcp_early_retrans=3D0
-> > +sysctl -q net.ipv4.tcp_plb_loss_rehash_prob=3D255`
+> The sysctl only exists from "tcp: Introduce Generic PLB." onward, so this
+> line can't move earlier by itself. Could it be folded into that commit?
+> Alternatively, the feature could land default-off, with the default flipp=
+ed
+> after this selftest change.
 >=20
 > [Severity: Medium]
-> Should this script set --ip_version=3Dipv6?
+> Does this hide a kernel-side interaction rather than fix it?
 
-packetdrill ignores flowlabel annotation in IPv4, so it passes
-without failure.  That said, we don't need to cover ipv4.
+No.
 
-I'll add --ip_version=3Dipv6.
+The peer cannot distinguish a PLB-triggered flow label change from
+an RTO-triggered one in tcp_rcv_spurious_retrans().
+
+Existing ECN-PLB (tcp_plb_check_rehash_ecn()) already has the exact
+same behaviour when it changes the flow label outside TCP_CA_Loss.
+
+This only occurs when a spurious fast recovery coincides with a
+probabilistic PLB check (every 5th loss recovery) and simply rehashes
+the peer's ACK path.
+
+Also, ecmp_rehash.sh must disable Generic PLB regardless of
+tcp_rcv_spurious_retrans() because test_ecmp_dst_rebuild_consistency()
+expects the client flow to stay on the same ECMP path and fails from
+client-side TCPPLBRehash alone.
 
 
 >=20
-> Every outbound packet is matched with a flowlabel. The rehash shows up as
-> the flow label changing from 0x1 to 0x2:
+> tcp_enter_recovery() rehashes before the fast retransmit goes out:
 >=20
->   +0 > (flowlabel 0x2) . 5501:5601(100) ack 1
+> 	tcp_set_ca_state(sk, TCP_CA_Recovery);
 >=20
-> The script has no --ip_version line, though. ksft_runner.sh then falls
-> back to all three families:
+> 	tcp_plb_check_rehash_loss(sk);
 >=20
-> ip_versions=3D$(grep -E '^--ip_version=3D' $script | cut -d '=3D' -f 2)
-> if [[ -z $ip_versions ]]; then
-> 	ip_versions=3D"ipv4 ipv6 ipv4-mapped-ipv6"
->=20
-> So the script runs three times. In the ipv4 and ipv4-mapped-ipv6 runs the
-> packets on the wire are IPv4, and IPv4 has no flow label field.
->=20
-> If packetdrill rejects or fails to match a (flowlabel N) spec on IPv4
-> packets, would 2 of the 3 ktap results fail for this script? If it ignore=
+> So the fast retransmit is the first segment to carry the new sk_txhash an=
+d
+> IPv6 flow label. The recovery may be spurious, for example because of the
+> reordering the commit message describes. In that case the peer already ha=
 s
-> the spec instead, the IPv4 runs only check tcpi_rehash.
+> the data and goes through:
 >=20
-> Other family-specific scripts in this directory pin the family. For
-> example, tcp_syncookies_ip6_9k.pkt uses --ip_version=3Dipv6.
+> tcp_data_queue()
+>   tcp_rcv_spurious_retrans()
 >=20
-> tcp_plb_loss_rto_suspend.pkt and tcp_plb_loss_tlp.pkt have the same
-> problem. Both match flow labels on every outbound packet and neither has
-> an --ip_version line. The later ecmp_rehash.sh change in this series
-> doesn't touch these scripts, so the problem is still there at the end of
-> the series.
+> icsk_ack.lrcv_flowlabel was saved from earlier in-order data, so the flow
+> label no longer matches. The peer then takes this branch:
 >=20
-> [ ... ]
+> 	if (inet_csk(sk)->icsk_ca_state !=3D TCP_CA_Loss &&
+> 	    skb->protocol =3D=3D htons(ETH_P_IPV6) &&
+> 	    (tcp_sk(sk)->inet_conn.icsk_ack.lrcv_flowlabel !=3D
+> 	     ntohl(ip6_flowlabel(ipv6_hdr(skb)))) &&
+> 	    __sk_rethink_txhash_reset_dst(sk)) {
+> 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPDUPLICATEDATAREHASH);
+> 	}
+>=20
+> The comment above this heuristic says it assumes the sender suffered an R=
+TO
+> and that our ACKs are not reaching the other side. With Generic PLB on by
+> default, a sender-side loss-PLB repath would have two effects on the peer=
+:
+>=20
+> - It repaths its ACK direction even though nothing is wrong with that pat=
+h.
+>=20
+> - It bumps TcpDuplicateDataRehash for events that are not ACK-path
+>   failures. ecmp_rehash.sh itself reads that counter as evidence of an
+>   ACK-path failure.
+>=20
+> No commit in the series changes tcp_rcv_spurious_retrans(). This patch on=
+ly
+> sets tcp_plb_loss_rehash_prob=3D0 inside the test netns. As a result, IPv=
+6
+> ECMP deployments that use auto flow labels get this behaviour by default.
+>=20
+> Should the peer heuristic be kept from firing on flow label changes cause=
+d
+> by PLB? If not, should the changelog of "tcp: Introduce Generic PLB."
+> describe this as accepted behaviour?
 >=20
 > --=20
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
