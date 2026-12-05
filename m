@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450089;
-	b=fUxWJR5cRdVfJNP5OCCqbhX9lgKpTWLLKlS2y2lmvbujInubgBiJo6yPc7mSMC+JcrOv
-	 6y+9x0HvubVgHbfhVBxmKu+1hkChy70qMh9O+Y6jnN8bzQg9zkg9U25ilVeqq+dLq/z4d
-	 0NPonO5icEBQTnKgJUC6pDh2vZU3ERlnn1LX4ifGWZ+PZdAJo8wk/GaPwYuHBPDC1a0pm
-	 ctBbjzDpqBWHtWqcXd64M6F1EYC0Mh7s7cp672BcwB63cTx01QD8GkASVJLi6d7OqC+Zo
-	 W4rHnYTpnyeVrH0xLKn0gw43m5e2e9CWqgQ07EvP30rcDDV4jTvOdR+NO3P8F+aGClQ==
+	t=1796450837;
+	b=cSDXuuziAS9D1Q+QGaH5Y5zkPH3eMQkf/VfGGoxA5jS6U4bTg8I/EeptYssxnr9ltYlt
+	 tF5rT1X+CKC28SN1I2kKez06bCarj9xvi5gpTsrnUOm1QknftfZ7gt5TcjkrYQUe5FOWN
+	 syg/tiD+/oDxGrMvVTsumD5hhyvAmoYcf+3pVNM33gQPTlKKtCrtqq7eac8ksPNtxejk5
+	 0+E5f5fwa9xb0tOHEpCOxwI+EAaqBrrsw0OW5afXqCcTpkj/MDNDNrUeIEfdEQv8TH+DL
+	 4R3WUOxKwWyOkXm2gKtXi6GZ/9zreXe3Eq3NTxQbugVxj3eh93P1FfOGWhW5EYM6CZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796450837;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
-	b=qxWgB1s9TeXKY6svUb2gBLOz3tjGhQ1I0krQSz+u2Q0ZvZyO93M82rpj9I0JT+jTKcqT
-	 vMcnDTrQaLqUCbkaEUU+mEHCgSft0V0zcdczZl+myXmzHlTQSHE3bDCx6/cK3wwgRytAZ
-	 tCZ6gm4BnEBA4q4FIDGHDbHEuHbqRVW4NFTduuXAeqziXBUGq+cXTuIcxGcGHd2L0blb/
-	 xiG9bcObYj4VWErqH3zIljEFebVO2pXHNy+Vg2n0vpWexbBSo+w4y7USSh/RZoDzLQWgD
-	 jN/ARusCW+DiF5v19ExuOHfzwC3bAxTxDwSTp4ZXpnl8Y8I5XIzgjHq6K3lPK5vhx6w==
+	bh=f8YbJi7RsQWETJ/Fhwr5bbHLVlnuBTdyNEb9PZsobUc=;
+	b=awIm4zb2Qpt0t//80UOrPjV/0o6T9TB5eXWYpDq7GyK1mhB26BSbmPMqgdc5xvXCXXHP
+	 Ew505UCiqKHrf00rkHJOxaeaBqpBqJgKWqIhLEwzJdVAV7iSFNbVpuoISTF7sFgour/Ch
+	 ghsqyTMYixjBy+8VbDb6mZ71G5hQ8QCGQgnZH8fF0y+ecid+z8hS3tZkHVx58BHGdbGzt
+	 nUDNLslJImIjDDylZHcGh7NtLKMh3Qvs5XRalRMV1myKCniYYAFRhXe9L288Ph2Mg2dwM
+	 BP8Twy7CbXavWxmNDAILzWt8+APybhJfSsEXiAitYmz7QjTEhN8s1gy0zVg7H0R3VUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okdvIc9v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E768606A322;
-	Sat,  5 Dec 2026 05:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E80606A322;
+	Sat,  5 Dec 2026 06:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268881F0092B;
-	Sat,  5 Dec 2026 05:54:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okdvIc9v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5F941F0092B;
+	Sat,  5 Dec 2026 06:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796450088;
-	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
+	s=k20260515; t=1796450836;
+	bh=f8YbJi7RsQWETJ/Fhwr5bbHLVlnuBTdyNEb9PZsobUc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h1GwlY9yqBla1I+ihn9VWupruvSeQeazekarj7JKaTqRvvg4gFpPu4jw+356/1Dt6
-	 yk1L7KwpS3mrMovxw/vOWYqg9O2utCe8DmoqFSTlu+xYajaEntRKjqk2yRqUNdwzzD
-	 5MobNbsATlfaCdFxYvwt5mvUAAVw5d+FhW6Heg9sBs6AkoR9fGVuoBz4xlVwRwGo5W
-	 42/DN4IYKqpq7apuiOCjxj+65ChMQUQ1driQOVkn8dobrvnFHcqmS6TwNYUXigghY2
-	 Ge6btofTthx4kiQXb7xFG56gTAgij/hbkpBEeXMciLCfUoBMgDnAhkviZMt3BHSdKD
-	 DndC2+WeGoXYw==
+	b=okdvIc9v+/Xu7dx3nHb1fLXiqdt/nTbGBiS1G0SGSV+JIfvfbsZ076DIFV3gASEST
+	 7kvN7ewWWf2mhf0S2uNCUvFMFdGc8O+fHnOK9XMyRxPOXbqgtn/cQTffzcdm70b8IG
+	 LRPW5YMs+xDKKpJXfYlqWjlCPdq4MlkQe0OjOgF2p+86OASHVNRciWRKBCtshtKo4A
+	 1LqBVTm5XkJX+CQz441h4Ft9tCqXNN5gChKN+4M06v7IrVjsSD1GKCPqF24S9Nq4uC
+	 JSSHxEqhfNqG7mhs8OhmAeOYDxsfiNdt36X3btj2D43B3Rx3pvACRn7jEsD3it0mMu
+	 wJqgodYj9V2SQ==
 Subject:
- Re: [PATCH ipsec] xfrm: iptfs: initialize unset MAC headers on inner skbs
+ Re: [PATCH net v3] eth: bnxt: split TX buffers that don't fit in a single BD
 From: netdev-bot+sashiko@kernel.org
-To: kyuwon.cho@skku.edu
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Date: Sat, 05 Dec 2026 05:54:47 +0000
-Message-ID: <179645008761.3146.4279511890634013937@kernel.org>
-In-Reply-To: <179633878834.538813.3134233076431912228@skku.edu>
-References: <179633878834.538813.3134233076431912228@skku.edu>
-X-sashiko-severity: Medium
+To: narcisav.kernel@gmail.com
+Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, lixiaoyan@google.com, sdf@fomichev.me,
+ joe@dama.to, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 06:07:15 +0000
+Message-ID: <179645083544.3146.15365685782946424915@kernel.org>
+In-Reply-To: <20261204060015.15576-1-narcisav.kernel@gmail.com>
+References: <20261204060015.15576-1-narcisav.kernel@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,186 +76,89 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The fix gives runt-reassembled inner packets a zero-length L2
-  header on an Ethernet device, which is inconsistent with the other…
-- [Low] The commit message understates the impact and leaves out the
-  trigger.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the commit
-  message relies on it ("Preserve a valid L2 header when the receive…
+- [High] When CONFIG_MAX_SKB_FRAGS is raised, the patch keeps an skb
+  within the hardware's 32-BD-per-packet limit (TX_MAX_BD_CNT) with only…
 
 --
 
-xfrm: iptfs: initialize unset MAC headers on inner skbs
+eth: bnxt: split TX buffers that don't fit in a single BD
 
-When an IPTFS inner skb never had its MAC header set,
-iptfs_complete_inner_skb() now resets it to the start of the inner
-packet. This avoids an skb_under_panic() in packet_rcv(). A MAC header
-that was already rebuilt from the outer skb is kept.
+This patch splits TX buffers that are too long for the 16-bit BD length
+field into multiple BDs of 0xF000 bytes. It also raises the minimum TX
+ring size and the queue stop threshold to make room for the extra BDs.
+When CONFIG_MAX_SKB_FRAGS is raised, it clears the GSO features in
+bnxt_features_check() for skbs that would need more data BDs than one
+packet can have.
 
-> iptfs_alloc_skb() leaves the MAC header unset.  When reassembly completes,
-> iptfs_complete_inner_skb() sends the inner skb through gro_cells_receive()
-> without initializing it.  An AF_PACKET listener then derives a large push
-> length from the unset header and trips skb_under_panic():
+> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> index 85ce4b2e297ec..fae048021853d 100644
+> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 
-[Severity: Low]
-Could the commit message say where the unset header comes from and who
-can trigger it?
+[ ... ]
 
-The skb with no MAC header comes from the runt branch of
-iptfs_reassem_cont():
-
-net/xfrm/xfrm_iptfs.c:iptfs_reassem_cont() {
-    ...
-		/* For the runt case we don't attempt sharing currently. NOTE:
-		 * Currently, this IPTFS implementation will not create runts.
-		 */
-
-		newskb = iptfs_alloc_skb(skb, ipremain, false);
-    ...
-}
-
-No L2 header is rebuilt before iptfs_complete_inner_skb() runs. The
-same thing happens in __input_process_payload() when the outer skb had
-no MAC header.
-
-The comment only says the Linux sender does not create runts. A remote
-IPTFS peer can still create one by ending a payload with fewer than 4
-(IPv4) or 6 (IPv6) bytes of an inner packet.
-
-GRO also reads the unset header, before any packet socket sees the
-packet:
-
-xfrm_input(skb, 0, 0, -2)
-  gro_cells_receive()
-    gro_cell_poll()
-      napi_gro_receive()
-        dev_gro_receive()
-          gro_list_prepare()
-            compare_ether_header(skb_mac_header(p), skb_mac_header(skb))
-
-On an Ethernet device this reads 14 bytes at head + 0xffff. That
-happens whenever a held packet in the same bucket has the same raw
-hash, and every skb from iptfs_alloc_skb() has hash 0.
-
-The code change covers this case too. The message does not mention
-that a remote peer can trigger an out-of-bounds read in GRO without
-any packet socket. Would it help stable and security triage to say so?
-
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 76272b0a18296..22f83e25a86ef 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -665,6 +665,8 @@ static u32 __iptfs_iplen(u8 *data)
->   */
->  static void iptfs_complete_inner_skb(struct xfrm_state *x, struct sk_buff *skb)
->  {
-> +	if (!skb_mac_header_was_set(skb))
-> +		skb_reset_mac_header(skb);
-
-[Severity: Medium]
-Does this give runt-reassembled packets a zero-length L2 header on an
-Ethernet device, unlike the other inner-skb paths?
-
-In __input_process_payload(), newly allocated inner skbs get the outer
-L2 header rebuilt:
-
-net/xfrm/xfrm_iptfs.c:__input_process_payload() {
-    ...
-			if (old_mac) {
-				/* rebuild the mac header */
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
-			}
-    ...
-}
-
-The reuse branch there also calls skb_mac_header_rebuild(). The runt
-branch of iptfs_reassem_cont() never copies the outer L2 header, even
-though the outer skb it holds has a valid one:
-
-		newskb = iptfs_alloc_skb(skb, ipremain, false);
-
-With this change that skb ends up with mac_header == data.
-__netif_receive_skb_core() then computes mac_len = 0. skb->dev, which
-iptfs_alloc_skb() copied from the outer packet, is still an Ethernet
-device with header_ops.
-
-So the same inner flow arrives with either a full Ethernet header or
-none at all, depending only on whether its first fragment was a runt.
-
-In packet_rcv() and tpacket_rcv(), dev_has_header(dev) is true, so this
-pushes 0 bytes:
-
-	skb_push(skb, skb->data - skb_mac_header(skb));
-
-SOCK_RAW captures would then show the IP header as an Ethernet frame.
-eth_header_parse() would report IP header bytes 6-11 as the source MAC.
-
-Three other users would also see a missing or bogus L2 header:
-
-  - tc flower ETH_ADDRS matching
-  - generic XDP
-  - mirred ingress-to-egress redirect, which pushes mac_len bytes
-
-Could the runt path rebuild the outer L2 header the way
-__input_process_payload() does? The reset to skb->data would then only
-be a fallback for outer skbs that really have no MAC header.
+> @@ -14351,6 +14420,12 @@ static netdev_features_t bnxt_features_check(struct sk_buff *skb,
+>  
+>  	features = vlan_features_check(skb, features);
+>  
+> +#if (BNXT_TX_MAX_SKB_BDS > TX_MAX_BD_CNT)
+> +	/* Let the stack segment skbs that exceed the TX BD limit per packet. */
+> +	if (unlikely(bnxt_tx_nr_data_bds(skb) > TX_MAX_FRAGS))
+> +		features &= ~NETIF_F_GSO_MASK;
+> +#endif
 
 [Severity: High]
-This isn't a bug introduced by this patch, but the commit message
-relies on it:
+Can the BD count taken here end up one lower than the count that
+bnxt_start_xmit() uses later?
 
-  Preserve a valid L2 header when the receive path rebuilt one from the outer
-  skb.
+validate_xmit_skb() computes the features before the software VLAN insert:
 
-Is the header rebuilt in the alloc branch of __input_process_payload()
-always valid? That branch runs whenever old_mac is non-NULL:
+net/core/dev.c:validate_xmit_skb() {
+    ...
+	features = netif_skb_features(skb);
+	skb = validate_xmit_vlan(skb, features);
+    ...
+}
 
-	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+TX VLAN insertion can be inactive on bnxt, either through
+ethtool -K txvlan off or because firmware reports
+VLAN_ACCELERATION_TX_DISABLED. In that case validate_xmit_vlan() calls
+__vlan_hwaccel_push_inside(), which ends in skb_push(skb, VLAN_HLEN).
+That makes skb_headlen() 4 bytes larger, after bnxt_features_check() has
+already counted the BDs.
 
-It then stores h_proto without checking first_skb->mac_len:
+For example, take nr_frags == 30 and headlen == 65533.
+bnxt_tx_nr_data_bds() returns 30 here. That is not greater than
+TX_MAX_FRAGS, so GSO stays enabled. After the push, headlen is 65537 and
+bnxt_tx_buf_extra_bds() adds one more BD. netif_needs_gso() uses the
+stale features, so the skb is not segmented.
 
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
+In bnxt_start_xmit(), the linearize check only looks at nr_frags. The
+recomputed count is never compared with TX_MAX_FRAGS:
 
-Other code guards the same store with "if (skb->mac_len)": the reuse
-branch in the same function, and xfrm4_remove_tunnel_encap() and
-xfrm6_remove_tunnel_encap() in net/xfrm/xfrm_input.c.
+	nr_bds = bnxt_tx_nr_data_bds(skb);
+    ...
+	flags = (bnxt_tx_buf_first_bd_len(len) << TX_BD_LEN_SHIFT) |
+		TX_BD_TYPE_LONG_TX_BD | TX_BD_CNT(nr_bds + 2);
 
-Two receive paths set the MAC header without an L2 header:
+Here nr_bds is 31. TX_BD_CNT(33) is masked by TX_BD_FLAGS_BD_CNT
+(0x1f << 8), so the long BD reports a count of 1 while 33 BDs are posted
+for one packet. That is also more than the 32-BD limit per packet.
 
-  - PPP: ppp_receive_nonmp_frame() calls skb_reset_mac_header() and
-    then netif_rx()
-  - sit: ipip6_rcv() calls skb_reset_mac_header()
+Would this hand the NIC the same kind of malformed descriptor chain the
+patch is meant to prevent?
 
-For an outer ESP packet on either path, skb_reset_mac_len() in
-__netif_receive_skb_core() gives mac_len = 0 with the MAC header set.
+The check is compiled in whenever CONFIG_MAX_SKB_FRAGS >= 23. For 23 to
+30 frags, bnxt_features_check() is the only guard against overflow caused
+by splitting.
 
-In that case the MAC header lands at skb->data, the memcpy copies 0
-bytes, and the h_proto store overwrites bytes 12-13 of the newly copied
-inner IP header.
+The v2 changelog removed the bound check in bnxt_start_xmit() because it
+could not trigger. Should bnxt_features_check() add VLAN_HLEN when a
+hwaccel tag will be pushed in software? Or should that check come back
+in bnxt_start_xmit()?
 
-For IPv4 those bytes are the upper half of saddr, so the header
-checksum fails in ip_rcv_core(). For IPv6 they are saddr bytes 4-5,
-which become 0x86DD, so the TCP, UDP and ICMPv6 pseudo-header checksums
-fail. SCTP has no pseudo-header in its CRC32c, so SCTP packets would be
-delivered with a rewritten source address.
-
-This affects every inner packet that does not take the reuse branch:
-every packet after the first in an aggregated outer packet, plus any
-first packet that does not meet the reuse conditions. Would IPTFS over
-PPP, PPPoE, L2TP or sit lose most decapsulated traffic?
-
-The new check keeps any MAC header that is already set, so these
-corrupted packets are passed on unchanged.
-
->  	skb_reset_network_header(skb);
->  
->  	/* The packet is going back through gro_cells_receive no need to
+With the default MAX_SKB_FRAGS of 17, this path doesn't look reachable.
+An skb of up to GSO_MAX_SIZE needs at most 27 BDs.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633878834.538813.3134233076431912228%40skku.edu
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060015.15576-1-narcisav.kernel%40gmail.com
