@@ -1,106 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491273;
-	b=yFaZDaTGZf53Xz1VJDzSslnN8roLifW8N4sJa8o1JOUjSIAtR5vpZir4GL0c2Y19HV7p
-	 WRoFKajwp/lksGceSWkMNb34l5qjjXXCoICHeQj+D68ROpeBwU3XroT97gqL+Vo5exQLQ
-	 wcHFIcUfKJyOI4PEAlExKK/qsIPebIFbCFmLHsYKECrCdn77AZcl5BwT01RG9n5yJvT1j
-	 QeF9tcFTDxf6o/EWzYcTNyVnb2nxSBgeG+0AYXwdy5TY3KiXJO1kll2xrCX9ikcwEUZvL
-	 mQ4WMKTKTJPMKsPqIKZIxBq+pQMyeOEIWZ3y9lotAx2FZTTwaeSnptoAeUkxsN0YmGg==
+	t=1796491284;
+	b=myGA1rP0KsGay3yXopLQf19lz3vLkdAYVE4m32o0bCQ8i9Xm+Io695ildu69ifOYtoHy
+	 cYN7mv2W6EpXYtHfT0aUxpOpQ+kqDQAoDtB0AHZUTxo1EkdSYoThr3gnuSHEIdLwGgENL
+	 BnamHHq9nGCIrE8NEdvi2FSzRUCE/arndpGmXeJ9ek0m8MI/ZAe7pf/8Tk67b/R8iJQoQ
+	 YEH/mK2zVfUK28ZP+L9yiPR6wwcLNTNFKcvofoR7Qo3qePkBDVdiWpa180/klm6hP1YDJ
+	 cZ9Mb372RF61wbMs70OZ0cCTcqvhU+MF+8knpeHJEEvjN7Pb35X+9Np2BZjN2zMtGbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491284;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
-	b=yNssf5nmyeXirKP5V70V0nDf66p2JSzHY6UDp0LmUXzGcDc0ku9IhZszPMuydeLKRP/Y
-	 6SLRw3Q2n/ZsOOsMYfL+mAtmK/j7VqeM+u1k85QCVDX4EtBqLEfyAyV/6Lij1rzGWo9Ft
-	 I1S0TKIGwd6zbKyXd7w9b9MNj6BMHdfn9FD7PN2h5oiw6VaJjmcPp6QxPVGUDu+jLFTQf
-	 ybF3W7k6BTBqRTFSfY2kPv2jVnBGOvwbRjdgoBe7RSq/OihnIKJZbxRJJIFcD1ie/XLv4
-	 YfIJsUFArFGqaMcH1aQH2+0QC2WVNos07mEvRSat/f1+N7/4CowfBRFlpOOGd62f31w==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vDX02r0p4Sg1IjWm0aksZKvd47LV+xb3I4yCxWRt1mE=;
+	b=NFCNX4VPTQ6ckjwR83EB1LKfhqaHwyG4glw+3l39oBrqmZ96C297f5ZMFVXsjeBaXbu9
+	 m4iML3TaVg1JxJme25t4WYaAPZc0eV+sB3eJPCHAhDCaouiXyAX4vYiWf847Z76g/X8w+
+	 d9De+VHkfvDMX5YNfjczpgLbbmw+mY48zqzlb36NRmbRkIaL9btaZrAEXvuqTpEV6zS8R
+	 PVR9svfLBxKsgJbIBGuMBoBrDC+A/AvmKOjTNqD2FX1vfJf0ZdDHTcfsJPpenh3p5PQ44
+	 noxXsg29lZD20XQCZBmMvo2ms1vSxSkLBtOBKOFafcn4knYCcB7sMFn/z1fn4C29Q7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqnznwnJ;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=a8ArA+Gr;
+	arc=none smtp.remote-ip=209.85.221.172
+Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60FE606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B60FE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD34606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD34606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqnznwnJ
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-170135e43c7so4848230c88.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:21:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=a8ArA+Gr
+Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f0220251c2so396738e0c.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:21:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491271; x=1797096071; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
-        b=RqnznwnJn3tl49/bSaeSQZKjJBCjUoG51lW4OkDbI0GnRQ4rTnOwtZFTsCrXWtJDIX
-         4Kk1bzrz4NZigLAMdzfC7Hu0vF/YiEj+QjW5V44zZV7Lm3sBhc3uzy262tqBMq+QFRHI
-         xXIs/7noHeSCRBQ1VXPEGi6trhfGdyG5rVLKbaQH8RrFyEq7a5hNUfvfALaSOaYE8zB0
-         JRs+p1t4+gjITlw26riUCEKRYtJeh+84NjQSfV95OrQalOggp+Xz5DmFQFhAEbI+YUKR
-         XMg+8g+Qwi9nhVxVf9aJyGy27MNzW8VDrmdg0E55Qxd75LRd/NtvLWFGH/QZI1dH1w8m
-         pSWg==
+        d=mojatatu.com; s=google; t=1796491283; x=1797096083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vDX02r0p4Sg1IjWm0aksZKvd47LV+xb3I4yCxWRt1mE=;
+        b=a8ArA+Gr2/IY0W4QqzdBCjhl12xrPAMo7QHVia8EN1ALd4w4Y50NU4bZZWL10+Cdfa
+         ryD0U2LY07v6AYjCtGtlLvu9KmMF02jqgDAWkuYv58vaU8q6/SkTSqWRgEjb2PHxghAT
+         k8TLx3zaRxOmHp9Hn0AZckGgxyouaxlOAXF1Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491271; x=1797096071;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qahst9PiwbeXI1nHthgJvOnVqcpfpW9pOw3dIWZZsFM=;
-        b=kjItOk0W12pzqwv5fjScIO86nYW2RG6bsigiCGSH4iINa3iMNkeRffSOPoKi8MGvLr
-         bR+z84GdZfgulvAitFA+WSrQ+9lRZeKPkOLBl6IrWJPsGP15KedeKrGywTSZhMsF5oNy
-         Pu6gbXR7RQQwBvo4OunwUur02nAInf04qNUkou/cBHo+fCFlwQAPVstPVoKCWyyPXSkJ
-         EadTIuRnZySQqi1SyEBFfi670Q/NpiCv+k4gB4XHPZfcO1q4dRZGNS+m+TvX3HHS74rt
-         9WP/VRWJNBs197dEERC5Cc8M7oV9M/nqUernuivmJSAkLX21odcRtY5rowy5HQHXqdAo
-         6Asg==
-X-Gm-Message-State: APuU4Z/qgSiCx0hI6+aEGi70YTA4tmaaKaE0R8gBjhba3WQl+m32m2Ps
-	wG3wt+jMFSjKdwt8+gypY9l2GStt7lPpx4HkgoBqxwg1qZYP/k5UEptc
-X-Gm-Gg: AZFdTZehfiEz4aIGYbvKzfclyZQLXPWD+9BR2sKcn7pxaJKtYKRO+Z5IdCOySUf+k3F
-	qD453jvS42jAb7Wy2F5wSDL9PJiVzn8YzQ2+Z8HqwWLKPU33ApBkJ+zUKG6T31WoWOC+kMJoEzw
-	9qgHKJ9680u5Yg+SrG5Bs8bZNfx5akgFb4dxxzyMMsAt3dbIoA5RgeCyaHv6Pra4bKah3ywmZeA
-	Xeou03JZo3AROQdraGjBSmIkIYqDvOYvW9wmBN3o/Mf2BCh25UH9QqS/NaydHH6tvM6PeXSxJJ+
-	tr+M3RxSGV6EozkcIIDomvQ/ovBq0zaYwTK5mFf3lfsh/wlVOeLBvVgaFRx+clV1Xl8Y7iyX4ae
-	N0npmQUcXYHby0h4igtFG//Ih6lNEQ+svbeLSXlVPLIyxNJCu+aqya+DF3BGxi4Y+daXOm3hX6j
-	nFl7eOStVw/dcdYqJPaF0HozkMNswnzg2LD9UqZZoGCu6w22lZNvyOMnIvdXMoHtzxPnYndBTk9
-	W0U3LwOxiJJEU2xs1y+WpbbjtFcy0MuUU0xM/22vijV7Z7hnMvndahA9TnsyYkI7L+k/skn7Qll
-	WfyHBuQY46QvK/3YYkVo1LbS4W0BDN5u3DtS8VWtO3nS62nPlzYlupARcpHv2e+6vunOogBLRXM
-	+q/5X4kayTZMYeBaqIXn8K1g=
-X-Received: by 2002:a05:7022:7f0e:b0:1b3:b3de:9232 with SMTP id a92af1059eb24-1b5d70ccbdcmr5215680c88.9.1796491270536;
-        Sat, 05 Dec 2026 09:21:10 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm18562166c88.9.2026.12.05.09.21.03
+        d=1e100.net; s=20260707; t=1796491283; x=1797096083;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vDX02r0p4Sg1IjWm0aksZKvd47LV+xb3I4yCxWRt1mE=;
+        b=uIQ8RwDS5ajj/PxgbSe3A7Xq1m4sBgkJRxGriZKUxGYbdwOH9+lnNbXmn0JmfVGZsE
+         O2bwkQjRKbu/1F0i2pxZt1KkbL3Pte97Y9UR27BWSuJfM5/kUHvTmSKPQxMTa1LEkZlC
+         o8cMwCy6gSVTs4JRBICK3SjUYz1ChV4MbRwRSOSROqLllnnjnYG8L6HIn47w3fLlKObw
+         /AA8qzu5M0u7QOznilMlqISA9xxs5EBXB8meEuoqVFTxwikOgvgGSFCGaEhJHFF+9wlO
+         oeChek0fGsZHAmxfhskVNEBqfrk1iGHwGSeBlrV6hGk4mow7yyxlhka/D6SNrpTBdSbT
+         VnZA==
+X-Gm-Message-State: AB4q+uGnkToOFBkFkVgHIwHDNaCJTJbLtAEsqjOIsNnYSO0/4J+P/IRu
+	Ygc2j0+0jL1i3i5j9RWMi4+9hRtQVqN8IXm6/XdKfgBsI3gJRkJSWMHd4QLrP8P+h/0fBnLM6j7
+	TqlG1atuO
+X-Gm-Gg: AZFdTZcVuwN5xeyHcf5EuvHGbZzumYB2rsIHuU2d4iF06SDUnlcfMLpjhpMf+/0pP8w
+	SzVfVgRC8doV52KlrY63h/xiA2vv8zFIz7LvjOU8PX2FhY8vwdgAuwOWMSvKD3zFVV49HQ3RGfC
+	46x69uVAgalFBH38NoEnm6+Ha1yzTXWHcfgB2QE8mgIS9iQThQYCS43DyppgFEMYtOWYl4/dQJQ
+	5+zMRNBbysFAsLS63Ispf5JAYYupEjLqg5vRiOliJ4kVPtpUhf0MKPwh2ONmCmcWmXid7w1uRIu
+	NNd1Zpks5TjU7nsk3aGLyeqJRbrJPB+aDanoT92A0h5xhBY44qUmc6okhHubC8JWkVWFfPaDoFH
+	Azlx8GstiKl5aw63YBDVa2UlNferHSfWzxlZpgaoCzmOXgvzVC5/j4u7vTIlLtwRgrPD4ia8yhu
+	C5DQQOXFrOMjBM4lQ+NzmUgLB9fmvJK8UBPW5rq65TtJkpP0jgXSml8Ncd8ZqA8n8IzbZCYsWSE
+	VjKaARLYdPUDiM7ZDbZQbcZCAcdM7u6DZ27ETH4cEBgt74zG5LwLtr4jOhRjO3sakvfG4IeWxrO
+	u5kv9LQ91QR3Nyo2Jo0zf3DpO0oU6ITWL/YN8hZl6I3ev+HG6igW6DuqnNp+wY/A8b7Td5ZF1e+
+	X+P/hXqa+Cjgklq6XMctMfptcAlv60k1viLo5tOES6qVfukcWnVgVMza19XDrNhmRyfh/y75f
+X-Received: by 2002:a05:6122:8716:b0:5f0:2026:4b35 with SMTP id 71dfb90a1353d-5f0202664ecmr3474294e0c.20.1796491282829;
+        Sat, 05 Dec 2026 09:21:22 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.23.9])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3ecd41sm3852997e0c.12.2026.12.05.09.21.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:21:09 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
+        Sat, 05 Dec 2026 09:21:21 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>
-Cc: netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	linux-sctp@vger.kernel.org,
-	bpf@vger.kernel.org,
-	co+c4bff1ab7d214997@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>
-Subject: [PATCH net v2] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
-Date: Sat,  5 Dec 2026 09:20:58 -0800
-Message-ID: <20261205172057.53933-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Simon Horman <horms@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	cake@lists.bufferbloat.net,
+	Jussi Kivilinna <jussi.kivilinna@mbnet.fi>,
+	Victor Nogueira <victor@mojatatu.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net-next v16 0/4] net/sched: cap the accounted backlog before it can wrap
+Date: Sat,  5 Dec 2026 12:20:15 -0500
+Message-ID: <QDISC-BA27.v16.r0.20261205113823@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,190 +107,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
-init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
-uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
-calls security_sk_clone() while newsk is still half-initialized and
-newsk->sk_bpf_storage still points to the parent's storage. Early BPF
-hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state in
-sk_fullsock(), dereferences sk_bpf_storage, and calls
-refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
-cause early free after sk_clone() sets it to 2, or refcount saturation
-and underflow in sock_put():
+This series bounds the shared qdisc backlog (sch->qstats.backlog) so that
+it cannot wrap mod 2^32.  A qdisc with per-CPU statistics books into
+cpu_qstats and is outside this guard (stats-only).
 
-  refcount_t: underflow; use-after-free.
-  kernel BUG at lib/refcount.c:37!
-  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
-  Call Trace:
-   <IRQ>
-   bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
-   bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
-   bpf_trampoline_6442635922+0x4c/0xb4
-   sk_filter_charge (net/core/filter.c:1255)
-   sk_clone (net/core/sock.c:2594)
-   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
-   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
-   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
-   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
-  Kernel panic - not syncing: Fatal exception
+  1/4  cake: classifier refactor: cake_tcf_classify() returns its result
+       to the caller.
 
-Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
-when __GFP_ZERO is not set. Remove the conditional refcount_set() in
-bpf_sk_storage_clone(). Move security_sk_clone() out of sock_copy() to
-after the clone is initialized and before it is exposed: before
-security_inet_csk_clone() in inet_csk_clone_lock() and
-mptcp_sk_clone_init(), and before sctp_sock_migrate() in
-sctp_clone_sock().
+  2/4  cake: use a dedicated split-GSO list iterator.
 
-Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
-Reported-by: <co+c4bff1ab7d214997@bugs.sh>
-Assisted-by: LLM
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - Move security_sk_clone() out of sock_copy() into inet_csk_clone_lock(),
-    mptcp_sk_clone_init(), and sctp_clone_sock() (Kuniyuki Iwashima). Place
-    it before sctp_sock_migrate() in sctp_clone_sock(), since migration
-    already exposes and unlocks newsk via assoc->base.sk.
-  - Document the caller requirement in sk_clone().
-v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@gmail.com/
+  3/4  the fix: drop at enqueue once the stored backlog cannot represent
+       the packet's accounted length, saturate the fixed-removal helpers,
+       and keep the tree reconciliation modular.  The ancestor-room check
+       is shared by tbf, dualpi2 and netem; cake adds it in 4/4.
 
- include/net/bpf_sk_storage.h    |  7 +++++++
- net/core/bpf_sk_storage.c       |  7 -------
- net/core/sock.c                 | 12 ++++++++----
- net/ipv4/inet_connection_sock.c |  1 +
- net/mptcp/protocol.c            |  1 +
- net/sctp/socket.c               |  2 ++
- 6 files changed, 19 insertions(+), 11 deletions(-)
+  4/4  cake: split cake_hash() into key extraction (on the unsegmented
+       skb) and resolution (after admission), move the split-GSO path
+       ahead of the resolution, and refuse a split an ancestor cannot
+       absorb.
 
-diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
-index 2926f1f00d65..6435c319ef11 100644
---- a/include/net/bpf_sk_storage.h
-+++ b/include/net/bpf_sk_storage.h
-@@ -29,6 +29,10 @@ struct sk_buff;
- struct nlattr;
- 
- #ifdef CONFIG_BPF_SYSCALL
-+static inline void bpf_sk_storage_init(struct sock *sk)
-+{
-+	RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
-+}
- int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
- struct bpf_sk_storage_diag *
- bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-@@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
- 			    int stg_array_type,
- 			    unsigned int *res_diag_size);
- #else
-+static inline void bpf_sk_storage_init(struct sock *sk)
-+{
-+}
- static inline int bpf_sk_storage_clone(const struct sock *sk,
- 				       struct sock *newsk)
- {
-diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-index 1c59300af05c..02203b89e16e 100644
---- a/net/core/bpf_sk_storage.c
-+++ b/net/core/bpf_sk_storage.c
-@@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk)
- 	if (!sk_storage || hlist_empty(&sk_storage->list))
- 		goto out;
- 
--	/*
--	 * The maps lead to newsk as soon as an element is linked, but
--	 * sk_clone() sets sk_refcnt only later.  Until then it holds whatever
--	 * the slab object held before: no reference can be had yet.
--	 */
--	refcount_set(&newsk->sk_refcnt, 0);
--
- 	hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
- 		struct bpf_local_storage_elem *copy_selem;
- 		struct bpf_local_storage_map *smap;
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 5675053625e6..a4c0075aa4c4 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
- 
- #ifdef CONFIG_SECURITY_NETWORK
- 	nsk->sk_security = sptr;
--	security_sk_clone(osk, nsk);
- #endif
- }
- 
-@@ -2283,6 +2282,11 @@ static struct sock *sk_prot_alloc(struct proto *prot, gfp_t priority,
- 		sk = kmalloc(prot->obj_size, priority);
- 
- 	if (sk != NULL) {
-+		if (!(priority & __GFP_ZERO)) {
-+			refcount_set(&sk->sk_refcnt, 0);
-+			WRITE_ONCE(sk->sk_state, 0);
-+			bpf_sk_storage_init(sk);
-+		}
- 		if (security_sk_alloc(sk, family, priority))
- 			goto out_free;
- 
-@@ -2507,6 +2511,8 @@ static void sk_init_common(struct sock *sk)
-  *
-  * If @lock is true, the clone is locked by bh_lock_sock(), and
-  * caller must unlock socket even in error path by bh_unlock_sock().
-+ * Caller must call security_sk_clone() once the clone is initialized
-+ * and before exposing it to concurrent readers.
-  */
- struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
- 		      bool lock)
-@@ -2523,9 +2529,7 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
- 	sock_copy(newsk, sk);
- 
- 	newsk->sk_prot_creator = prot;
--#ifdef CONFIG_BPF_SYSCALL
--	RCU_INIT_POINTER(newsk->sk_bpf_storage, NULL);
--#endif
-+	bpf_sk_storage_init(newsk);
- #if IS_ENABLED(CONFIG_INET_PSP)
- 	DEBUG_NET_WARN_ON_ONCE(rcu_access_pointer(sk->psp_assoc));
- #endif
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index aa0678a1823d..68ad8e198110 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1277,6 +1277,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
- 
- 	inet_clone_ulp(req, newsk, priority);
- 
-+	security_sk_clone(sk, newsk);
- 	security_inet_csk_clone(newsk, req);
- 
- 	return newsk;
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index bba84018cb67..990133baa18b 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3767,6 +3767,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
- 	msk->subflow_id = 2;
- 
- 	sock_reset_flag(nsk, SOCK_RCU_FREE);
-+	security_sk_clone(sk, nsk);
- 	security_inet_csk_clone(nsk, req);
- 
- 	/* this can't race with mptcp_close(), as the msk is
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index 85ac4952e9cb..9e8c3bdc2083 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -4963,6 +4963,8 @@ static struct sock *sctp_clone_sock(struct sock *sk,
- 	sk_sockets_allocated_inc(newsk);
- 	sock_prot_inuse_add(sock_net(sk), newsk->sk_prot, 1);
- 
-+	security_sk_clone(sk, newsk);
-+
- 	err = sctp_sock_migrate(sk, newsk, asoc, type);
- 	if (err)
- 		goto out_release;
+For the sashikos: net-next, no Cc: stable.  The aggregate wrap predates
+every touched qdisc; 3/4 carries a Fixes: naming the size-table commit
+that makes it reachable, which a net-next patch may carry.
+
+1/4 and 2/4 are unchanged from v15 and carry no revision-history block.
+
+Changes in v16:
+  - the ancestor-room walk skips a parent that never books the counter
+    (multiq, mq, mqprio), and the tree reconciliation does not debit it.
+  - netem keeps the duplicate depth on every segment of a corrupt split,
+    and the split reserves the segment sum on netem and each ancestor.
+  - taprio's mirror saturates instead of wrapping, and a graft resyncs it.
+  - the split headroom reserves twice the larger of the segment sum and
+    the original length, not the growth alone.
+  - the segment drop reason is tagged before a split list is freed at
+    tbf, dualpi2, taprio's SDU drop and netem's limit and linearize arms.
+  - the offload and non-work-conserving flags use a compare-and-swap.
+  - 3/4 now also touches sch_multiq.c, sch_mq.c and sch_mqprio.c, so the
+    Cc set is re-derived.
+  - 3/4 and 4/4 carry the v15 -> v16 block; 1/4 and 2/4 are unchanged.
+
+
+Jamal Hadi Salim (4):
+  net/sched: cake: return the classifier result to the caller
+  net/sched: cake: use a dedicated split-GSO list iterator
+  net/sched: cap the accounted backlog before it can wrap
+  net/sched: cake: hash before segmenting and reject an overlong split
+
+ include/net/pkt_sched.h   |   3 +-
+ include/net/sch_generic.h |  75 ++++++++++++++-
+ net/sched/sch_api.c       |  66 +++++++++++--
+ net/sched/sch_cake.c      | 191 ++++++++++++++++++++++++++------------
+ net/sched/sch_cbs.c       |   6 ++
+ net/sched/sch_choke.c     |   6 ++
+ net/sched/sch_codel.c     |  16 ++--
+ net/sched/sch_drr.c       |   6 ++
+ net/sched/sch_dualpi2.c   |  30 +++++-
+ net/sched/sch_etf.c       |   6 ++
+ net/sched/sch_ets.c       |   6 ++
+ net/sched/sch_fifo.c      |  15 ++-
+ net/sched/sch_fq.c        |   6 ++
+ net/sched/sch_fq_codel.c  |  11 ++-
+ net/sched/sch_fq_pie.c    |   3 +-
+ net/sched/sch_generic.c   |   9 ++
+ net/sched/sch_gred.c      |   9 ++
+ net/sched/sch_hfsc.c      |   6 ++
+ net/sched/sch_hhf.c       |  23 ++++-
+ net/sched/sch_htb.c       |  16 +++-
+ net/sched/sch_mq.c        |   2 +-
+ net/sched/sch_mqprio.c    |   2 +-
+ net/sched/sch_multiq.c    |   2 +
+ net/sched/sch_netem.c     |  85 ++++++++++++++++-
+ net/sched/sch_pie.c       |   3 +-
+ net/sched/sch_plug.c      |   3 +-
+ net/sched/sch_prio.c      |   6 ++
+ net/sched/sch_qfq.c       |   6 ++
+ net/sched/sch_red.c       |  10 ++
+ net/sched/sch_sfb.c       |   6 ++
+ net/sched/sch_sfq.c       |  11 ++-
+ net/sched/sch_skbprio.c   |  19 +++-
+ net/sched/sch_taprio.c    | 165 +++++++++++++++++++++++++++-----
+ net/sched/sch_tbf.c       |  32 ++++++-
+ 34 files changed, 736 insertions(+), 125 deletions(-)
+
+
+base-commit: 19c484e12ed269c1ce734f049cc5ccf12cb93a20
 -- 
-2.56.1
-
+2.43.0
