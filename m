@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796505114;
-	b=YM7i2xEml6k7ERazZSdEiSPrzsRB92/AqQuZPTKUoBcxKzP4aGoLcB/UklXaSxOTpCF3
-	 QwDbINOCEXq0XvIxWvanPQntfpOkGYJ+IQX/0opqHsv05fALktJUCs8+0Sju/XdBu6SeP
-	 63m6fZDJYY2sFnOoK49br9iviOK+ujGQUAzXu1JZ72N9lJV3yixVn8ci+qeQZ389NE487
-	 K+NJkZoZEh6TvCi+j+oXzEG6VbnjX9cGL8zWHoQPPdLRv/9lGBqEvllOXOYfUjbmeIUtr
-	 ASss+qjBivPWB8WDB9QzOt6UBJW+GrRo/3gTnmUTar5hXrJifBtXcx2hoLarQlxl+9A==
+	t=1796505138;
+	b=L76Kp0n/yqOk3Xki9ELVUeLnA1LBCvl+H3gmajhYI1BxolfLDB5fHIP6unugiYqq807f
+	 oqEXs9wAhwKRuuFvuTB6KJprPdC/8II2TKspyr6xzAzkEgFd1wyE8JNoGn+a4mcqbqWfv
+	 2JFT+5cq/482XHbOXJNpyNAsmBxXk/Len4TCU5I69xEW/pIGPD+8BMKwqXt9lceMZW/1k
+	 8cCN+tpsZCEQQbdmnPyFJzq5X0JLhzpVbNUs7RXAVhspGk+clsxveNRLdLCvpbQ6/wEtm
+	 +VcHeujgx28pcGOmbqRSXkGrs3iQeZaD5PMrY5ETo3qIoVxsAmfrqlCNZmPUpjCQk9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796505114;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=AJrA9X7ExcYJ5hBqvV9HQXMNHlmv5wI5Zeum7bsbNkI=;
-	b=AiXCLQff1xMOxvz87aDqTkxNmeEGWAum+BXFdpEQ9McAcoKx6HNa6TseTniWs9C5A1sK
-	 EkdptnJMzR9YNjWPGbaKPtLxs2qlydJSQZD8xYZQbHOwCLspTuQwLQWY2MvoF22zlj/Hl
-	 AD4JkNy1IjyzTxkq/eMYzE/Z3GFVlYJHws9lHSSKrfHpxue58YGhdqcva9VQzvRCDWBfO
-	 OvU5wXmCcPrjTbzATvqLhFSHKk41H4jSXAVZIj6vGTChr2Q+evefMATbTDGtcWuslCHq1
-	 a3PDtPTNnahXse4ZIQLGiw5vPD0R2uP9nw2lLowaPF0A3oA6mQBbrupMnI+9wJF/1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505138;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=eIWCW39j05dHy6xhp/Fm1Eg/DR2pmW6DvMsNsTt4zeQ=;
+	b=kj0z66aWGmawOcc52F1CpXU3PkeHG2mvSuUtbnWHPE1fEVt0IFl1UYdFWEo8yKiZwsN5
+	 AcG/8BxkmmP5vE+hd+1HFpovgsFxoiwuoPcBTdwIvd55k3MwMs/ASLZmtVpyVqqf9lJwA
+	 FbjSlRbklZeuntzZr3iAMX5NTOqbYg+PTD6kvzMi52XWKiLggGMRF7mkl/5w5AoTboWlI
+	 folGcyRHoqkGtG+QCoYqWGPHKaIU+AMfhsIaIzVbQU64olrl6agh3GC2gj90A6Rbs/0aK
+	 0jKC0/P/Ut7TYgb59v3MDF+2v0i/wXGKa/Df++22ntOsKeW4HU9RAx9XRzxFo5FLN8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6cph938;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dmXTYdDK;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D5B606A31F;
-	Sat,  5 Dec 2026 21:11:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2034C606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 21:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2034C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6cph938
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2231F0092B;
-	Sat,  5 Dec 2026 21:11:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796505114;
-	bh=AJrA9X7ExcYJ5hBqvV9HQXMNHlmv5wI5Zeum7bsbNkI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J6cph938Lrz72GVk9cix0Z5jQtNo+ghmzMPLgyw9gwzsDy5wQQS+Z3RDfN01XZWzB
-	 YQU+CtcJRrbcSUX9sFT7zcAK6ADdE4zXVtFLoEdSsc9cEAXjbln9pCHLBoQ7pwsGvq
-	 J8F5HAv8J6eM72IsH8DiQI/N9DfXex6TbArCSdjD5RYExU9PNmwCLZRC1318kUgzD+
-	 rtNl1et/26amy1eSbYw6kX0DSP+/r1QigyEv0uFNQSdEdiOf2Y6o/4rbi4T19vZF1f
-	 z2SKaGZWlvMVUSqLowoIf1V/uZTgdaLIQyzUTs/OIq7uKuhoazYlWrG5+l5v35+ehY
-	 JQ4gFWIYfjqGQ==
-Subject: Re: [PATCH netfilter-next] netfilter: nf_conntrack_sip: tear down
- expectations on CANCEL
-From: netdev-bot+sashiko@kernel.org
-To: florian.fainelli@broadcom.com
-Cc: netdev@vger.kernel.org, bcm-kernel-feedback-list@broadcom.com,
- anand.gore@broadcom.com, pablo@netfilter.org, kadlec@netfilter.org,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 21:11:53 +0000
-Message-ID: <179650511304.3148.816369446918339593@kernel.org>
-In-Reply-To: <20261201205747.478614-1-florian.fainelli@broadcom.com>
-References: <20261201205747.478614-1-florian.fainelli@broadcom.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dmXTYdDK
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 4EEF9C026EB;
+	Sat,  5 Dec 2026 21:12:21 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A6C7C60766;
+	Sat,  5 Dec 2026 21:12:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 953B211EA1656;
+	Sat, 05 Dec 2026 22:11:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796505127; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=eIWCW39j05dHy6xhp/Fm1Eg/DR2pmW6DvMsNsTt4zeQ=;
+	b=dmXTYdDKE13ZyNfFzdHnoLbY2GozFibpOnlS0h5UxJ+AyB1Ntlneisd51F/THKKxKLSl7M
+	B6WfbjHu8rl7cPwwCyiraqw42wxf258zVdjJZfEKi9Z2/7VYv0+reKRQsco8NCrpGlHQXp
+	4Zat2M8iAczMnMXM6Eyw8xNXr4r4MxQWksuZT/P+w8vX+4pNg0kKje8+/fjViPAzILJ1jz
+	l2ANt2xhSDEJwDQcljGcTiSlnACFUTg+QlZl5yMmwrOo8Rlq9q6VKmxgRTPSwc9iY69C1x
+	WGb4qisG6IACuDFmxcWxEjwcI9lAfDXNPw/36bzWPp35bB/fWUT3OU+gv/aXAg==
+Message-ID: <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
+Date: Sat, 5 Dec 2026 22:11:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,159 +62,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
+ updates
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Jacob Keller <jacob.e.keller@intel.com>
+Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+On 12/5/26 18:31, Lorenzo Bianconi wrote:
+> stmmac_phylink_setup() allows the PHY to stop the RX clock in LPI
+> whenever the platform does not need RXC in LPI and no VLAN features are
+> advertised. The VLAN feature check was only a proxy for "the driver may
+> program RXC-dependent registers from atomic context":
+> stmmac_set_rx_mode() and the VLAN filter callbacks run with bottom
+> halves disabled and cannot use phylink_rx_clk_stop_block().
+> 
+> That proxy is fragile because it changes with the advertised offload
+> set, and it does not cover CONFIG_VLAN_8021Q=n. A filter update while the
+> link is in LPI with RXC stopped can be lost, leaving the hardware filter
+> out of sync with the software address lists.
+> 
+> Since the driver cannot know whether a filter update will happen while
+> RXC is stopped, keep RXC running and never let the PHY stop it during
+> LPI. A platform that has verified its filter programming does not need
+> RXC can restore the power saving in a follow-up with an explicit opt-in.
+> 
+> STMMAC_FLAG_RX_CLK_RUNS_IN_LPI is now redundant, so remove it and its
+> qcs404 setting; keeping RXC running everywhere supersedes it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+That would introduce some power consumption impacts though no ?
 
-- [Medium] The new CANCEL entry in sip_handlers[]
-  (net/netfilter/nf_conntrack_sip.c:1519) routes every CANCEL request to…
-- [Medium] The commit message misstates RFC 3261 and suggests a bug the
-  code does not have.
-- [Low] Before the patch, no sip_handlers[] entry matched a "CANCEL "
-  request line, so process_sip_request() left the loop and returned…
+Besides that, we have an async version of the .set_rx_mode() NDO
+now: ndo_set_rx_mode_async()
 
---
+Maybe the right move is to switch to that ?
 
-netfilter: nf_conntrack_sip: tear down expectations on CANCEL
+Maxime
 
-This patch adds a CANCEL entry to sip_handlers[] that sends CANCEL
-requests to process_bye_request(). The goal is to release the RTP/RTCP
-expectations created for an INVITE transaction that is being cancelled.
-
-> RFC 3261 requires a CANCEL request to terminate the pending INVITE
-> transaction it targets the same way a BYE would for an established
-> dialog, including releasing any RTP/RTCP expectations created for it.
-
-[Severity: Medium]
-Is this description of RFC 3261 accurate?
-
-Under section 9.2, a CANCEL only asks the UAS to stop a request that is
-still pending. It has no effect once a final response has been sent. When
-it does take effect, the UAS answers the INVITE with 487 Request
-Terminated.
-
-That 487 (CSeq N INVITE) already goes through
-process_sip_response()->process_invite_response():
-
-net/netfilter/nf_conntrack_sip.c:process_invite_response() {
-    ...
-	if ((code >= 100 && code <= 199) ||
-	    (code >= 200 && code <= 299))
-		return process_sdp(skb, protoff, dataoff, dptr, datalen, cseq);
-	else if (ct_sip_info->invite_cseq == cseq)
-		flush_expectations(ct, true);
-    ...
-}
-
-So the expectations for a cancelled INVITE already seem to be released
-without this patch.
-
-The message also says the expectations "created for it" are released.
-However, flush_expectations() removes every media expectation on the
-master conntrack.
-
-Is there a concrete case that the 487 path misses? Without one, and
-without a Fixes: tag, it is hard to tell what bug is being fixed.
-
-The message also leaves out the one behaviour change: expectations are now
-flushed when the CANCEL arrives, even if the CANCEL ends up having no
-effect.
-
-> diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
-> index b05dc8858d094..1e649bd2c0d8f 100644
-> --- a/net/netfilter/nf_conntrack_sip.c
-> +++ b/net/netfilter/nf_conntrack_sip.c
-> @@ -1516,6 +1516,7 @@ static const struct sip_handler sip_handlers[] = {
->  	SIP_HANDLER("ACK", process_sdp, NULL),
->  	SIP_HANDLER("PRACK", process_sdp, process_prack_response),
->  	SIP_HANDLER("BYE", process_bye_request, NULL),
-> +	SIP_HANDLER("CANCEL", process_bye_request, NULL),
-
-[Severity: Medium]
-Can this remove the media expectations of a call that is established or
-about to be? process_bye_request() ignores its cseq argument and always
-flushes:
-
-net/netfilter/nf_conntrack_sip.c:process_bye_request() {
-    ...
-	flush_expectations(ct, true);
-	return NF_ACCEPT;
-}
-
-flush_expectations() then unlinks every non-signalling expectation on the
-master conntrack. That includes RTP/RTCP/T.38 expectations that nf_nat_sip
-set up for SDP it rewrote.
-
-Nothing checks that the CANCEL targets the INVITE this conntrack is
-tracking. RFC 3261 section 9.1 says the CANCEL's CSeq number equals the
-cancelled request's. process_invite_request() stores that number in
-ct_sip_info->invite_cseq.
-
-Nothing checks that the INVITE is still pending, either.
-
-The response paths are process_invite_response(),
-process_update_response() and process_prack_response(). Each of them
-flushes only when ct_sip_info->invite_cseq == cseq. The 487 sent after a
-successful CANCEL already passes that check.
-
-So the new flush only changes behaviour when the CANCEL should have no
-effect:
-
-  - A CANCEL that crosses a 200 OK. The 200 OK's SDP has already created
-    the answer expectations through
-    process_invite_response()->process_sdp(), and the CANCEL then removes
-    them.
-
-  - A conntrack that carries several dialogs, such as a 5060<->5060
-    proxy/PBX trunk. A CANCEL for one transaction, for example the losing
-    branch of a forked INVITE, removes expectations that another dialog's
-    2xx SDP answer created afterwards.
-
-  - A stale or retransmitted CANCEL, or one whose CSeq does not match
-    invite_cseq.
-
-In those cases, RTP/RTCP that hasn't started yet is no longer RELATED or
-DNAT-translated to the ports in the SDP. The result is one-way audio or
-no audio.
-
-Would comparing cseq against ct_sip_info->invite_cseq, as the response
-paths do, match the stated intent? Or could this rely on the existing 487
-path instead?
-
-[Severity: Low]
-Before this patch, no sip_handlers[] entry matched a "CANCEL " request
-line, so process_sip_request() returned NF_ACCEPT without parsing CSeq.
-With this entry, CANCEL now goes through the CSeq checks:
-
-net/netfilter/nf_conntrack_sip.c:process_sip_request() {
-    ...
-		if (ct_sip_get_header(ct, *dptr, 0, *datalen, SIP_HDR_CSEQ,
-				      &matchoff, &matchlen) <= 0) {
-			nf_ct_helper_log(skb, ct, "cannot parse cseq");
-			return NF_DROP;
-		}
-		cseq = sip_strtouint(*dptr + matchoff, *datalen - matchoff, (char **)&end);
-		if (*dptr + matchoff == end) {
-			nf_ct_helper_log(skb, ct, "cannot get cseq");
-			return NF_DROP;
-		}
-    ...
-}
-
-A CANCEL with a missing or non-numeric CSeq is now dropped instead of
-passed through.
-
-Only CANCELs that break RFC 3261 are affected, and other handled methods
-already get the same drop policy. Should the commit message mention this
-change?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201205747.478614-1-florian.fainelli%40broadcom.com
