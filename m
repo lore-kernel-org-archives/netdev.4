@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.220.120.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433125;
-	b=b5I5vls+vz+Qz8AQrV2gCEEly1jkH8Si3El8rHoyrMJhf9zwG+afFHeTC161V2vwekSQ
-	 SEJ1OsUac1pIyu3N56yWSZNCDbXTCsw01xLd6Z6MpLjdaNVO044R5ZVE6B4k4VSepjET8
-	 eZdhefPsUI7TiAVKIODndssgeBJHaRovcvgNCifYsXs2mnRHwxeK8u6ImzM9ywkSeL2+f
-	 yU2qUqlPomz4C49bDdIaoodNZ6kp9DZVTBlTmY9PEAy0ucZRIneFxvca6nXT+SGsDm23Y
-	 gpUhMOW47j/w9tws0Tf1sIlOdg4AwU2H6167eT1Ow02Me4CdhA7mvzwho3bS/xuEJ0g==
+	t=1796433236;
+	b=tn4E97I9e6GPwy9+XW4V201y0/13lVsvmK3bnuvAuRhzJVdnuVP9aQJlrROr9Fj+BNvy
+	 VWdVAiXwyn7fsmGiKTHP/tZWSr+nmYV46YvmyhswS0NK0vs9yuNUJ1LUJTe5bygbg3qxJ
+	 iCukng1HAMnPZFF9zEB1mycBRczh7zBWXjuHKjtESFc2iDQIj7jp75kA4SdtU4dGzSE09
+	 T7BlyoksEdekchsbxU8wVaaMJPPWGmXUYtao2sIrPypfBVnDtG+y/vtJsHa+PTsq6xfqd
+	 r7/pE+XgpFawqaKVEGs6wZ3hkONmv1koP4FWv3i7LiiBnkJa9ShbSgajT9loOUl2ZYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433125;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iDLyx5U24bElOBMe0AqsgOX/iMCeXHda2tCyB8ue9U0=;
-	b=RsoVrpkVbMFegOr1gNMPb2zU41PJYwX04umKT0aBGDmOwA3E+wCO+hkoBYk5nuPpfoAf
-	 uPJJ2PKcB1dORBxZQJ8o1E9IlwWlcVLmc6B8+yPAW0ukG6urCzrPzAZEkXUew/Y1EmQaU
-	 RHoPcE2CLffYyd2H5W6kZC/8Vp2fnXS4qY4IOJK5i9l+ofi+z5G8fJyN4hUe6tdTQVHMX
-	 iF6CB3TH1NvDAvlLEQc8IdRbF5oIYZmvLGl4ZCEeec79r7KAQ9zj3oUCSNaqvTzI+V0cr
-	 x9IaN9rT07XDtPFeBw68DVIM2cuawE1jtYTuoKdt0TXjbtrvhCH2POXLKxU3uwOgbHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433236;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=sCJP6kEBD/FecFHsztwicdvQd5be/7edg7nBltFThjuB39dMgyfcR/3axHziaTfASLBN
+	 +fCvORMl+5V+pEvpdfMqqspFnQZSpUceFigLStIcVwFZR/QPuCeY69Yjktj379IWikrE6
+	 xxgY5v440FqJL+e+XgoCmGRd84hzjzlz4tiewasvDM0/sSvTjxQVMAUGc97tfqoBMkpts
+	 j/70S4nhwLi7o0LDNv+s4BPG2ApsndSW9WbK7WRUnWyUOEI3S8BHAnNC3C4/wJTOlOLtv
+	 zdrXyf/ghBBrFEATFKN+okML98Amyb86DXVB9LbUC45u2NG2isI441eRZfLbrBOO5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grapheneos.org;
-	spf=pass smtp.mailfrom=grapheneos.org;
-	dkim=pass header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b="h1/LGEz5";
-	arc=none smtp.remote-ip=206.220.120.4
-Received: from mail.grapheneos.org (mail.grapheneos.org [206.220.120.4])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B21606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 01:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B21606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=grapheneos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grapheneos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB08B606A322;
+	Sat,  5 Dec 2026 01:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB08B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b=h1/LGEz5
-Received: by mail.grapheneos.org (Postfix) id 37C0F3C08EF3B;
-	Sat, 05 Dec 2026 01:11:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=grapheneos.org;
-	s=default; t=1796433117;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iDLyx5U24bElOBMe0AqsgOX/iMCeXHda2tCyB8ue9U0=;
-	b=h1/LGEz5cqlanj4809qmvxni+uZF2BJB5CUZ5LwnVK9JNvpD09/7oE3D6hH04ljo4Xf3np
-	Okxy3fhRP672oKEQXe6v8R6Mf9afEkpQBJzqvF629hp79gPfwRuEwaw2t2ytC8heK1qwNm
-	jW2b9BtHJdBEtCt/uhbkIFhxRh+lUdXubkemx+m3XbGlyDxKq/YgJfeDOllKt+aKJ2v/z1
-	xHh2cAotbgU6ahsjWlcC/RjAe+SgFfLMtoFFHaKpUny3KfaBwwjWiAs7opcyDi3yE7Is92
-	U5i5bqW3MLN6DPQJrru32s7QavC5iRu0L5HiMMwHNR0Nas4wQNoH8wwpufW4Hw==
-Message-ID: <ea50567c-00a4-4062-8a74-637b7b089600@grapheneos.org>
-Date: Sat, 5 Dec 2026 01:11:48 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m8m5bJ4G
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796433227; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=n//aIbxuR73bP8ChFElkGb/QWieobXYEpP6ei3PwUWI=;
+	b=m8m5bJ4GXVIPFccZl61iJa9Cmvv1+TssevnR2l76NCaUXxDGF/t2cN7XimypwhXTNbOHMD9iFlTJ5uDB5icFqsGXLDNOrbytxWu8v3np6hR5+nXCJqCzUNdYH0G7K3aawUsllSM0pWsCOP59NNIKJY6eLfXUkQspFo6K/Kcm/5Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGIMcHM_1796433225;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGIMcHM_1796433225 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 09:13:46 +0800
+Date: Sat, 5 Dec 2026 09:13:45 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, alibuda@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+	netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net/smc: unmap the sg table when a DMA map
+ coalesces entries
+Message-ID: <axNlSYZz7g_O8eo_@linux.alibaba.com>
+Reply-To: dust.li@linux.alibaba.com
+References: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,28 +65,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [RFC net-next] ipv4: route lookup shortcuts bypass FIB
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com
-References: <20261203005235.52847-1-liamsmith827@grapheneos.org>
-Content-Language: en-US
-From: liamsmith827 <liamsmith827@grapheneos.org>
-In-Reply-To: <20261203005235.52847-1-liamsmith827@grapheneos.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204055639.228261-1-mjambigi@linux.ibm.com>
 
-On 12/3/26 00:52, liamsmith827@grapheneos.org wrote:
-> B. Since we intend to manage the routes ourselves, a simpler approach
->     is to always call fib_lookup() in ip_route_output_key_hash_rcu(),
->     but leave the routes entirely to userspace. This would break
->     existing setups, so it would need a configuration parameter,
->     although the implementation is much simpler than A.
->   
-> We'd appreciate your input on these approaches, and on whether either is
-> likely to be accepted.
+On 2026-12-04 06:56:39, Mahanta Jambigi wrote:
+>When a device coalesces the entries of a virtually contiguous buffer,
+>ib_dma_map_sg() maps fewer entries than requested. smcr_buf_map_link()
+>fails the link with -EAGAIN but only frees the sg table, leaving the DMA
+>mapping behind.
+>
+>Unmap the partial mapping in smc_ib_buf_map_sg() and return 0 or an
+>error, so the caller only has to free the table on failure.
+>
+>Fixes: b8d199451c99 ("net/smc: Allow virtually contiguous sndbufs or RMBs for SMC-R")
+>Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-I've implemented B as it's a small, noninvasive patch. Best wait for me 
-to submit that before providing the requested input.
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+
+Best regards,
+Dust
 
