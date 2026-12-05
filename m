@@ -1,68 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473124;
-	b=juau4HULArQrU631DBmdKby89S6858GX7Bp7LsjCMlzez5KtekQcVy/OSSb5YjOJLw0q
-	 eEUBGLYQxNlzWrkKScqFrxc4BtoYtwlDz2B3K4vP43OgvOioT4WYVoGTKQXAW/wJ8pg3s
-	 Fqj/4mrWJI+3NAn8B30wUeDJ7s735RY6+gOqcE+Mp8cNYkrOaLgyZIXVyX2w0G0Wol7uu
-	 ZtYFAV1eIt/bdGr69qFMNZgumGOeNMMKQ+vrSeVwz7hWKIysRifeYGOUlESX5Um4eDecl
-	 T+i391I5XbAyd4A/fRQW0RmysQnbutzDSt3NnlhBv87wUhU3nLp0j77M41u+D4HjStA==
+	t=1796473133;
+	b=WNxH3JaHtF4xSUBbtpHmDvEcKUFscEOE6fbRGFpnb8BGDamvvTVeSKw3D526OgC3fbRm
+	 MD/0HsvCtkA6DXTyxKfSwN2JiGUhaDn+T4yh7v6pcsJ/SJr8/z1RCLTwQJZuPKshJ9dF1
+	 3UdOdPluKKyAKNZSAoXeOf+6RMCJ78xMCXwdVkyGBERjNoG+7KidFYywRGP/X8B2W9yCd
+	 ScTpAujCA0GGSUS00b2bFLd1uNLqPMy9qW6plH6VBcUed+IWTcroJxHyNv45fF0ZBAzYF
+	 0eVQ1Dz4gDtoZbmPgN+2ErXXto+e+h5J5G97K77jScQLxcUMVbf7cAd524Nx1impB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473124;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=s03rAisyimu6KIZv/5ucW0Z25EQVUuAtsAfpLcUDCuI=;
-	b=j73tTS/opB4yF+2qZem/BhPdUDmpENs87auNJOaFG2bPRRlRue+c0o6iahXwqCbyXj83
-	 8ffnryMeLL6+taREJiurpajGqvjhgVxczdEMAyl/mUjwmb6On+PyhHfm7MWJ5q0hPlUJu
-	 Wj7dYu8KV3g2Wmzk65DazDIXRnQAMvkOn2WpfTl0LpG3ddtxUggsiWll1fECw/yk5QZJs
-	 wAJ6IloQU9GRuAu+ixA+gOT/4nLPTK0W59eof6HVQ879j2Y5PyCdBRz+tcbtY4qN8hEFO
-	 yxw115CBZyVho0hpXHWKLuyaFGdKkpK4NkwDKdoK3CO6glY2B5AHIkk3UkWmJRp9Bzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
+	b=xGkdvvRrlgV9YWfE+AlqmNNgwXYreVDSHxYfrr3/H4iJJZX3b0UEF96IQztC0dYT9ex5
+	 KMKrxDp0t+1HD6prKV0Y61wcnp0g4MzpZzUH7pmBJOyNQWlrz1CfKWCYuh1xVgfXwq0lj
+	 u9s+QdqS8gl4DaSXl6F6b7tNje3ZwzObOmGcbzbiz6hZdQ626BNVcHpXbHl0d29wXcDyy
+	 qKCR6pBaEZbrWaO7oV/WqBbyRDDQJWyA17FHUPxghutuZLKIQO9ALhapMpgWmGXtpxcH3
+	 nJLXRjbn44PGtVcxD5X9tFcVdiJsUkMiXWhohpRnearirI/DzMtjD+2L9u8sFDUVcqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abmGMjTX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cq6hdEdM;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D58C60A3804;
-	Sat,  5 Dec 2026 12:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0C3606A689
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0C3606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abmGMjTX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FF321F00A10;
-	Sat,  5 Dec 2026 12:18:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473124;
-	bh=s03rAisyimu6KIZv/5ucW0Z25EQVUuAtsAfpLcUDCuI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=abmGMjTXejntRomDqtz5IxopTuoTt0LSHKFgKCHdD/MsNpn59NIrvbOe2otQiMPn0
-	 HV/56+aYN6GzUJyroA/ddB8EXByUB5ZcA3PeTh8b1oc1LzOepUuwmnsB1anUXXqi3M
-	 CwGke63ub0GX2oSU+6q9IICy1o2Dhw+Mdf8UcsNnN7bGAKg0Whoe8AQ3220BiO5Bt0
-	 /6AlUahCJf1Wzlf23rFQLizbwb1ihAtBLxflqOsElemhWKyx8xFRQ734SDGfcrkQb0
-	 F1oTNEMmyh3giBdJTxN0zCZxujphkt3h1AYjSD7lTSOqRiJQW2Cdi5nY5sht5GabjQ
-	 cLxTCzdoGXTpw==
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-From: netdev-bot+sashiko@kernel.org
-To: maxime.chevallier@bootlin.com
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, conor+dt@kernel.org,
- krzk+dt@kernel.org, robh@kernel.org, christophe.leroy@csgroup.eu,
- herve.codina@bootlin.com, f.fainelli@gmail.com, vladimir.oltean@nxp.com,
- kory.maincent@bootlin.com, o.rempel@pengutronix.de, nicveronese@gmail.com,
- horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
- dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
- f@lex.la
-Date: Sat, 05 Dec 2026 12:18:41 +0000
-Message-ID: <179647312185.3146.15300730201608877367@kernel.org>
-In-Reply-To: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cq6hdEdM
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1893323a91.2
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 04:18:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796473132; x=1797077932; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
+        b=Cq6hdEdM83CoDOvTVLLRknpQ+nm7ESCtxVgPBBMnHnVTfCazxd9tNimXA+OB1NCWUa
+         hGNPARDeWW74dtYPdEplSpC42mRHtOsuG4pjMEjIRLcEYWynRZkibhB1xGODbpPK5xCf
+         /SFSA+0qQPRPywPTEgDhHM3cbXtFUzFFuqBt4Jvxi52Z7NbEiJ3V2ADSeGEkWfzVs5u5
+         pSAJGTCg3q1M+4fih8BXkfnGE/uAPeLn3qAAzjgfBgKylAzrut4hzBxJgyQrXr77ttTO
+         vCW/7ZbWWPXBo08kWNu2IHc9bytVqEmV5h7qw2n/Opf0nTdhKZ2hx9s/PSqQRmk5QnDW
+         uLmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796473132; x=1797077932;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dTX/cozaXRGXH/BLP/lFcV6764X7uWWZEyGTx3Tj9ck=;
+        b=rCpMyEo850A66aRwMOwQgL1GzkqhjJtfG2py+kEuuLGms8CrxrUmsBlWq+iuooKqe9
+         YHe6zGnSejuF/HOZTu3yrVzG230gQ9/dkf0teIr8ra23huCVp3Ef8ZVXBTDby+0wFyWu
+         GX/SbUIwzM739PehLBgWUibIxWDd0oTGdMVK+zRhuG4gcG6c1SMZk9B3TbslBGK7VhKo
+         aNHPkipQXs7EjZLUFvuf2a6LO+uoY7+mrDGN1gFEsModWl3MpdJMtScVG9dcERLT2vbp
+         lN4Wgkt9jB/IOU2PSeVmMWItjv4DYxujtgtVpkWy9YOgMMKmJSalg3LN42LVjuh+SeGi
+         gv+g==
+X-Forwarded-Encrypted: i=1; AL+hErH37C0AlSDPSfoefuucXNzqn1ziYB/xsDo0I4otug7fmQMO6n2DPPpdWwi9VzLG6FebMwAHBwY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWaSbgFI2uJ5AUduMbNqBxD+QqNJ0TplsMn9g3A9t9uPZA5qse
+	qr9tlqmjGHXEs2NCsUX3gguFmi8ze434xDAD+vbkeQg9vmikeAGpBq4p4TwliwZK1mrUAIQKAYY
+	U/jp2IQ==
+X-Received: from pjbbg10.prod.google.com ([2002:a17:90b:d8a:b0:3b4:1ab3:1458])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5346:b0:3ac:9c37:942e
+ with SMTP id 98e67ed59e1d1-3b5e065799dmr4808927a91.49.1796473132325; Sat, 05
+ Dec 2026 04:18:52 -0800 (PST)
+Date: Sat, 5 Dec 2026 21:18:51 +0900
+In-Reply-To: <179646227612.3146.5859028652873706023@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,256 +79,138 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204085551.1518105-10-kuniyu@google.com> <179646227612.3146.5859028652873706023@kernel.org>
+Message-ID: <axP_6Xq5lu4ZXQIQ@google.com>
+Subject: Re: [PATCH v1 net-next 09/10] selftest: packetdrill: Add tests for
+ Generic PLB.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Sat, 05 Dec 2026 09:17:56 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] The three new packetdrill scripts (tcp_plb_loss_rate.pkt,
+>   tcp_plb_loss_rto_suspend.pkt, tcp_plb_loss_tlp.pkt) check the IPv6=E2=
+=80=A6
+> - [Low] The header comment of tcp_plb_loss_rate.pkt says Phase 2 will
+>   "Record non-app-limited plb_max_rate, then drop cur_rate".
+>=20
+> --
+>=20
+> selftest: packetdrill: Add tests for Generic PLB.
+>=20
+> This adds three packetdrill scripts for Generic PLB. tcp_plb_loss_rate.pk=
+t
+> covers a rehash triggered by a rate drop in fast recovery, and
+> tcp_plb_loss_rto_suspend.pkt covers suspension after RTO. tcp_plb_loss_tl=
+p.pkt
+> covers TLP: a spurious TLP must not rehash, while a TLP that detects real=
+ loss
+> must.
+>=20
+> > diff --git a/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.=
+pkt b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
+> > new file mode 100644
+> > index 0000000000000..2e81fde34e606
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
+> > @@ -0,0 +1,83 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +//
+> > +// Test TCP Generic PLB: rate-drop triggered PLB rehash in Fast Recove=
+ry.
+> > +//   - Phase 1: 4 Fast Recovery rounds (< 5) -> no rehash.
+> > +//   - Phase 2: Record non-app-limited plb_max_rate, then drop cur_rat=
+e
+> > +//              upon entering the 5th Fast Recovery -> rehash.
+>=20
+> [Severity: Low]
+> The header says Phase 2 will "Record non-app-limited plb_max_rate". Is
+> that accurate?
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+"non-app-limited" is stale comment from a draft version, I'll remove it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
 
-- [High] This DTS removes `sfp = <&sfp>` from &eth2 and adds `mii-mux-
-  handle = <&wan_mux>`.
-- [Medium] The patch deletes the DTS comment describing the U-Boot fixup
-  but does not make the DT robust against that fixup.
-- [Medium] ARM: dts: turris-omnia: wan_mux breaks mvneta_mdio_probe() WoL
-  and speed_up
-- [Low] The commit message says "The sfp node is always enabled, and we
-  follow the module at runtime." That is only partly true.
+>=20
+> In tcp_rate_gen(), plb_max_rate only goes up. It changes only when a
+> sample is more than 1.125x the current value:
+>=20
+>     (u64)rs->delivered << 20 >
+>     (u64)(tp->plb_max_rate + (tp->plb_max_rate >> 3)) * rs->interval_us
+>=20
+> The high plb_max_rate is already set during setup, by the ACKs of 1:1001
+> and 1001:3001. The Phase 2 samples (9 segments / ~10ms, then 1 segment /
+> 50ms) are too low to change it.
+>=20
+> What Phase 2 actually records is the low non-app-limited sample in
+> tp->rate_delivered / tp->rate_interval_us. tcp_plb_check_rehash_loss()
+> reads that as cur_rate.
+>=20
+> Could the comment describe that instead?
+>=20
+> > +
+> > +`./defaults.sh
+> > +sysctl -q net.ipv4.tcp_early_retrans=3D0
+> > +sysctl -q net.ipv4.tcp_plb_loss_rehash_prob=3D255`
+>=20
+> [Severity: Medium]
+> Should this script set --ip_version=3Dipv6?
 
---
+packetdrill ignores flowlabel annotation in IPv4, so it passes
+without failure.  That said, we don't need to cover ipv4.
 
-ARM: dts: turris-omnia: Describe the WAN port multiplexer
+I'll add --ip_version=3Dipv6.
 
-This commit describes the Turris Omnia WAN port mux (NXP CBTL02042A)
-with the new mii-mux-auto binding. The sfp node is now always enabled.
-The sfp reference moves from eth2 to port@0 of the mux, and eth2 gets a
-mii-mux-handle.
 
-> Now that we have a binding for these muxes, let's describe that one. The
-> sfp node is always enabled, and we follow the module at runtime.
-
-[Severity: Low]
-Is "we follow the module at runtime" fully accurate?
-
-The earlier commit in this series, "net: phylink: Support an SFP cage
-behind a phy_mux", notes that phylink only reports modules it has
-accepted to the mux, in phylink_sfp_set_present():
-
-	pl->sfp_mod_present = present;
-	if (pl->mux_sfp_port)
-		phy_mux_port_set_available(pl->mux_sfp_port, present);
-
-The CBTL02042A switches to the cage for any inserted module, though.
-Suppose an unsupported module is plugged in. Wouldn't the mux keep port@1
-(the 88E1514) selected while the MAC SerDes is physically wired to the
-cage? Link state would then come from a PHY that is no longer in the data
-path.
-
-Could the commit message mention this limitation? This is the commit that
-turns the behaviour on for real hardware.
-
-> diff --git a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> index 83fe00abd6523..0501686e26427 100644
-> --- a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> +++ b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-> @@ -103,13 +103,24 @@ sfp: sfp {
->  		los-gpios = <&pcawan 3 GPIO_ACTIVE_HIGH>;
->  		mod-def0-gpios = <&pcawan 4 GPIO_ACTIVE_LOW>;
->  		maximum-power-milliwatt = <3000>;
-> +	};
->  
-> -		/*
-> -		 * For now this has to be enabled at boot time by U-Boot when
-> -		 * a SFP module is present. Read more in the comment in the
-> -		 * eth2 node below.
-> -		 */
-> -		status = "disabled";
-> +	wan_mux: mii-mux {
-> +		compatible = "mii-mux-auto";
-> +		#address-cells = <1>;
-> +		#size-cells = <0>;
-> +
-> +		port@0 {
-> +			reg = <0>;
-> +			sfp = <&sfp>;
-> +			takes-precedence;
-> +		};
-
-[ ... ]
-
-> @@ -199,16 +210,12 @@ &eth2 {
->  	 * eth2 is connected via a multiplexor to both the SFP cage and to
->  	 * ethernet-phy@1. The multiplexor switches the signal to SFP cage when
->  	 * a SFP module is present, as determined by the mode-def0 GPIO.
-> -	 *
-> -	 * Until kernel supports this configuration properly, in case SFP module
-> -	 * is present, U-Boot has to enable the sfp node above, remove phy
-> -	 * handle and add managed = "in-band-status" property.
->  	 */
-
-[Severity: Medium]
-Is the new DT robust against the U-Boot fixup that this comment described?
-
-According to the removed text, U-Boot does the following when a module is
-present at boot:
-
-- enables the sfp node
-- removes eth2's phy-handle
-- adds managed = "in-band-status"
-
-U-Boot builds that are already deployed will keep doing this. This patch
-also drops sfp = <&sfp> from eth2, which is what made that fixup work.
-
-Now take a kernel without mux support (CONFIG_PHY_MUX=n, or an older
-kernel booted with this DTB). phylink_attach_mux() returns early:
-
-	if (pl->mux || !IS_ENABLED(CONFIG_PHY_MUX))
-		return 0;
-
-fwnode_get_phy_node() then finds no phy-handle, because U-Boot deleted it.
-phylink_register_mux_sfp() finds no SFP either, because eth2 no longer has
-an sfp property.
-
-Doesn't eth2 then end up with neither a PHY nor an SFP upstream? By that
-point the analog switch has already routed comphy5 to the cage, and the
-sfp driver holds TX_DISABLE asserted. That is the boot-with-module case
-that worked before this patch.
-
-On a mux-capable kernel, the injected managed = "in-band-status" leaves
-eth2 in MLO_AN_INBAND for the whole uptime. If the module is removed
-later, the 88E1514 path runs with a different MAC AN mode than it would
-after a boot without a module.
-
-Is it intended that the AN mode depends on whether a module was present at
-boot, rather than on the selected mux port?
-
->  	status = "okay";
->  	phy-mode = "sgmii";
->  	phy-handle = <&phy1>;
-> +	mii-mux-handle = <&wan_mux>;
->  	phys = <&comphy5 2>;
-> -	sfp = <&sfp>;
-
-[Severity: Medium]
-Does mvneta cope with the deferred PHY attachment this enables on eth2?
-
-With PHY_MUX and MII_MUX_AUTO enabled, the phylink phy_mux support
-earlier in this series leaves pl->phydev NULL after
-phylink_fwnode_phy_connect() for a MAC with a mii-mux-handle. The PHY
-only shows up once the mux state machine selects a port, which happens
-asynchronously after phylink_start().
-
-mvneta_open() calls mvneta_mdio_probe() before mvneta_start_dev(), and
-mvneta_mdio_probe() queries WoL right after connecting:
-
-	phylink_ethtool_get_wol(pp->phylink, &wol);
-	device_set_wakeup_capable(&pp->dev->dev, !!wol.supported);
-
-mvneta_phylink_ops has no mac_wol_set, so phylink_ethtool_get_wol()
-only consults pl->phydev, and that is still NULL at this point.
-wol.supported stays 0 and dev->power.can_wakeup is cleared, even
-though the 88E1514 behind port@1 supports WoL through
-m88e1318_get_wol() and m88e1318_set_wol().
-
-Nothing sets can_wakeup again once phy_mux_state_machine() selects
-port@1. A later WoL request reaches mvneta_ethtool_set_wol(), where
-phylink_ethtool_set_wol() can now succeed on the attached PHY.
-However, device_set_wakeup_enable() fails with -EINVAL in
-device_wakeup_enable() because can_wakeup is false, and
-mvneta_ethtool_set_wol() ignores that return value. The PHY ends up
-armed for WoL, but device_may_wakeup() stays false, so
-mvneta_stop_dev() never calls phylink_speed_down().
-
-mvneta_start_dev() has the same ordering problem:
-
-	phylink_start(pp->phylink);
-
-	/* We may have called phylink_speed_down before */
-	phylink_speed_up(pp->phylink);
-
-phy_mux_start() only queues mux->state_work through phy_mux_trigger(),
-so pl->phydev is still NULL when phylink_speed_up() runs, and the call
-does nothing. Suppose can_wakeup were fixed on its own. Wouldn't the
-PHY then stay at whatever speed phylink_speed_down() picked, even after
-the next interface up?
-
-This patch is the one that puts a mii-mux-handle on an mvneta port, so
-this is where the regression becomes visible. Should mvneta
-re-evaluate its wakeup capability, and redo the speed_up, once the mux
-attaches a PHY? Or should phylink give MAC drivers a hook when the
-selected PHY changes? Either way, it seems that needs to land before or
-together with this DT change.
-
-[Severity: High]
-Can removing sfp = <&sfp> break the WAN port on kernels built without
-CONFIG_PHY_MUX?
-
-Without it, the cage is only reachable through the mux port. PHY_MUX is a
-bool with no default, and MII_MUX_AUTO only exists under it.
-mvebu_v7_defconfig and multi_v7_defconfig both build this board with
-MVNETA and SFP, but neither enables these options.
-
-With PHY_MUX=n, the stub in include/linux/phy_mux.h returns NULL:
-
-fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode)
-{
-	return NULL;
-}
-
-so phylink_register_mux_sfp() falls back to eth2's own node:
-
-	if (!sfp_fwnode)
-		return phylink_register_sfp(pl, fwnode);
-
-That fallback looks for an sfp property on eth2, and this patch removed
-it. Because the sfp node is now always enabled, sfp_probe() still binds
-and keeps TX_DISABLE asserted:
-
-	sfp->state = sfp_get_state(sfp) | SFP_F_TX_DISABLE;
-
-No upstream ever attaches, so SFP modules on the WAN port would stop
-working. Before this patch, a module present at boot worked: U-Boot
-enabled the sfp node and eth2 had sfp = <&sfp>. Older kernels booted with
-this DTB hit the same problem.
-
-A second case: PHY_MUX=y, but the mii-mux-auto driver is not bound when
-the interface is opened (MII_MUX_AUTO=n, module not loaded yet, or a
-failed probe). What happens then?
-
-fwnode_phy_mux_attach() returns its initial -EPROBE_DEFER when no
-registered mux matches. phylink_attach_mux() converts that:
-
-	return ret == -EPROBE_DEFER ? -ENODEV : ret;
-
-phylink_fwnode_phy_connect() returns that error before it tries eth2's
-phy-handle:
-
-	ret = phylink_attach_mux(pl, fwnode, flags);
-	if (ret)
-		return ret;
-
-So mvneta_open()->mvneta_mdio_probe()->phylink_of_phy_connect()->
-phylink_fwnode_phy_connect() fails, and mvneta_open() bails out:
-
-	ret = mvneta_mdio_probe(pp);
-	if (ret < 0) {
-		netdev_err(dev, "cannot probe MDIO bus\n");
-		goto err_free_dead_hp;
-
-Wouldn't the WAN interface then fail to open at all, copper included?
-Nothing retries after -ENODEV.
-
-Would keeping sfp = <&sfp> on eth2 avoid the non-mux regression?
-phylink_register_mux_sfp() prefers the mux's SFP port when one is found,
-so the property should be harmless on mux-capable kernels.
-
-Should the defconfigs also enable PHY_MUX and MII_MUX_AUTO?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
+>=20
+> Every outbound packet is matched with a flowlabel. The rehash shows up as
+> the flow label changing from 0x1 to 0x2:
+>=20
+>   +0 > (flowlabel 0x2) . 5501:5601(100) ack 1
+>=20
+> The script has no --ip_version line, though. ksft_runner.sh then falls
+> back to all three families:
+>=20
+> ip_versions=3D$(grep -E '^--ip_version=3D' $script | cut -d '=3D' -f 2)
+> if [[ -z $ip_versions ]]; then
+> 	ip_versions=3D"ipv4 ipv6 ipv4-mapped-ipv6"
+>=20
+> So the script runs three times. In the ipv4 and ipv4-mapped-ipv6 runs the
+> packets on the wire are IPv4, and IPv4 has no flow label field.
+>=20
+> If packetdrill rejects or fails to match a (flowlabel N) spec on IPv4
+> packets, would 2 of the 3 ktap results fail for this script? If it ignore=
+s
+> the spec instead, the IPv4 runs only check tcpi_rehash.
+>=20
+> Other family-specific scripts in this directory pin the family. For
+> example, tcp_syncookies_ip6_9k.pkt uses --ip_version=3Dipv6.
+>=20
+> tcp_plb_loss_rto_suspend.pkt and tcp_plb_loss_tlp.pkt have the same
+> problem. Both match flow labels on every outbound packet and neither has
+> an --ip_version line. The later ecmp_rehash.sh change in this series
+> doesn't touch these scripts, so the problem is still there at the end of
+> the series.
+>=20
+> [ ... ]
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261204085551.1518105-1-kuniyu%40google.com
