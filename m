@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491364;
-	b=IPtqcffbwF4WtErwC//P4XL9a9cfUfnWKD7hRwpNsG7xJM+NQ2QuoEpUF+seCkmkJO0W
-	 JuaYWcUdkMp2cCkiWeEpM81zKRtKEaENc3Y99+rao4trTy+RO/9ZTm0JciwA02kQEdRz0
-	 fpGRqSo2gjkRFh3ojJki7nbGyel7zpepptQeq9sIrcekjNSM43t8LjkMEPkHkFilMdpSh
-	 YWncoTTIe0gIDtyb6xnvVO7TK2xALbxAVp9u2ppjLoRI8ctQnzRICbypWzVL5rjpYJAip
-	 N4lVPhXtEixC1Js+OC/FsfbheIPbl7bc3F6rsIsd9CbhRU8CCDz8hEXShtcOpyHLH1A==
+	t=1796491369;
+	b=dNmFuxixbYh5WLh16+CeGYNLRLUDCXAXN2B18psRGi7YDj5ePkMcvTs0hpHGGQsgPegF
+	 lOzV0dKDhHeF8t1srCQgA+xQrD6Fjty+srMxY0W97bNVf1gSOG3NAT3Q2I+Byv3ndSuf4
+	 NjkCpRiOhQ5HnTu1uO00KG+vPV6CG5T/7aymfp7XmvV7KEUSYWDuLcYLxzvGrCjFWR14+
+	 A3zdrZHFFTBfQ9Fo7PHy/tZT7ZOjioSABeR3YAsZLgsH3hxs+Xc0104RCMPnV7hQyc2b1
+	 c96pTwEuBAWC60+To6uM9ezQ8I/kGu9O1k1RtHlMO6w7Mty9AvJCalltn9zfqwMu6Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491369;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wuLNB5/fRRUmbi9fgOOiJ1DVX6gHoSfklU1yVrc1tFo=;
-	b=BrEwdz5+gSm11LxxPDlGqff3zASKS2eI63k3+hMbFK7EncxugN94188wHDFxqj462D6l
-	 yMRy6HLoL1I/qJaeJjiExAM3s1Aa8NpXuSSraNDw3K3tn89PI1/adAuzMIa+/bM8vP1cq
-	 dz0OP8KdCWEV5XCUXelueTRdkck9EPCqsDzuYob0B92u+YcqNovplNm7vg9WeiQ7Rx/Uy
-	 scpDikx9+oW0/9UjpB/PkqfmrvTq+vsS473oG6WNOTlfxnSnPgKRTSInOywNqniLj78qV
-	 Fe9nkkD0gu8ULMdFpbDgOyvXLBv8F0D0LnzfK0/oEblH46XygM8unuL7SRsy+wofcQw==
+	bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
+	b=JTuYqzmFlz2PTVCv25Gw5P7/sS15ZT9gZf+m/R10b7C+iSnbcN/WNHPwugJBq/wdN6vC
+	 u8prk8EG6aHNeaz6dCqv1onz0c8YTwWEG1Td12EQ8JwbG+QumrOFL5WWTbDHb2A2JaXTM
+	 xDKe/jWmoFwcP9WzarpeTb2BSCuUHF9JI+x1yKMVmnzkscNxVgNeUTHZmjjExAFExR6Rb
+	 Z10mEf6pQus20e+KZ4JvMz67Ypo7DQfWbVtw8NtoBvgoYkvU+CX3phqmeUXwn5+0vVMc6
+	 FOIJv9V34IJMlArSuo58l/WIUS1s22ALpTsmZlQDvIdR83MBW8cD3arYfpUR2o0ypHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRS+sbXy;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6cj6hqh;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1ED606A31F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1ED606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202CB606A332
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202CB606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QRS+sbXy
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so1316968a91.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:22:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6cj6hqh
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1319511a91.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491363; x=1797096163; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796491368; x=1797096168; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wuLNB5/fRRUmbi9fgOOiJ1DVX6gHoSfklU1yVrc1tFo=;
-        b=QRS+sbXymoifG2y8AufidqRiW244bZFmjvFnA//AhNussbxLLG5PVDs1BUUH8B7EP+
-         P94XrTHuLI0pNGRdgGqzvyjQt/lX/LeEEwWDqmt+yqqNZFR7xNrang0Ow3RlfE0/F9uQ
-         qlh5N3Qkj0avPmhLc9mR4hjhdz/S4X7+Uabrq4UKbvIgbDdZKBmKlJYqXUFgSNFyh/fP
-         O52TppBzBC/W8oaowkd7VIqTIMajpI7c/glGtsWxMup2pv08dcRtv8vvSVrEUkNHm/Ix
-         Gnj6fcHBuSs/LEPudgCJ8NhXZYd5tMwFvvFgn7tE2OH9fEa9B7w9QuRzFHf971SUiNlw
-         hPfw==
+        bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
+        b=x6cj6hqhSSESoUkcXmDC7cDEr+I7XYKjjp8tAn3GJukB5bZ6jYu3oC3baCctz/U2tf
+         tO8CDnM3AcnkyAM+2s3KhVWFRJekvcriIXWHFiEt2UWyoNAG61mKDhjL2tOITHIku4bZ
+         Mo4j1J49kTgOHKuqyRxOvaWHg+8aUrsjNvDTFcNw9gF8kpYaT3NQufHV1WVL6ZnyQqJL
+         YhEgCYpltMSLWpMLh9iUSuFc+PhlCffhTTRZv9MwO6/bCCMAyZPWLUFpu1gIEZMWNcE0
+         2Wx2QxBgBWDM+MrwDOFCAnP1R/4j3D+Dzffs3xsRE16nj96449cKNCFVeK8QOcCcFste
+         hYtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491363; x=1797096163;
+        d=1e100.net; s=20260707; t=1796491368; x=1797096168;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wuLNB5/fRRUmbi9fgOOiJ1DVX6gHoSfklU1yVrc1tFo=;
-        b=UOFz+5F6vBb+xaNyI+YC2gkwSwBXNDJXRv4wtRUZ0Q8weUqjxsLwvwLxSXUCm4Mbja
-         M4JSQINn3Mu32guJ8ymwpInBq+UJzzYFnGyCFk6niXDVN9CUzhzUFDqMaFPNhsBxZ+RS
-         TcGCX4JMPaNUFHK2YMxG9qv71k4hlK75amXzFx9NsWeysn9WJmV/I6tfq9rker90rmz3
-         vK4qeIOQR5sR79AInX4D4WHtl5OX9oIyy8gyqCj1zc6Y0RNtqX6GXLgyOp6gRRyj6pWP
-         XPqnDzF0NoJLRYOHllmQyr+2Yj5CiTHm1pqVV/D4D5JTvjSyT7Fd2tZ4sZg16Nh8N9/j
-         ny6g==
-X-Gm-Message-State: AB4q+uF4IDJ7lohwjBvMTcsLWsb1GE6hbswta8/GttrDZuKDVUM5ZSjt
-	A07tGXF2oy3Ehwa8fuBjy4P/JnBw2kz858CM+nLjw+qM6DlxwFluOSXi
-X-Gm-Gg: AZFdTZfpQuuib2zflj1Z5VbKedUEASDML0KEWJcohwcUS2MR0btC2EGdg0B3rg1LUnA
-	SRj+ApcDTdVAVjZIceEA6mNcGMwQzesRV//oRVmFHDzwKs8CHI3W2tC0AHsz6+PGSY7i+IOQBcU
-	V5A1fMOzYmDwptjmzIU3oZwzSqNRG4M/g+PgoJg5UpAGMYmUcpHC5CIeOOecZJ/6+8xnzXjaawg
-	/ig5br3j7LRxYDYR98fQFyNPcdpFLzgBPOk+7KNVhljTetcXejpubUxYZ8hUF0W9uhVn4vBgDIe
-	kP75IUWpPpMIAS3FVC914WnBpevXyX/K/2ccOw6LgJ8WW05gdCHHW3xeRjwRAkQ+pp1mO1YeYiK
-	+sbnofB7watLu3y8jnE/tDderC0gXIbM6hsvpPcuIU9lsQEtRPvCpoqO/SaHpYYT9GxS5d2lFdj
-	UW3x1IJEak+FZvLDI19jV7xNb0hQjplonQrSXfo9lHG88h6/nPzEP17beWvKcG8JsvVT7t+mnfV
-	70S4nr77LQWpPVfduEXIOdNi5p+3jlw0JIjfxQ5rR8BxnpHtXVOSU8ZjE1qt7RRbD8Sb2tew+O0
-	hELV4UfoMO+gI/Qr8cu8TQ4cn+hXebaIR2o61h7nIr+qE7gDUaD/dQZdqOGpJBMbZXg3EAR1bPJ
-	J9QSm6C/JxKfnLhyJWqchWz2qeHVeGubmJv6pWVUhqnF2
-X-Received: by 2002:a17:90a:e18d:b0:3b3:ab75:c940 with SMTP id 98e67ed59e1d1-3b5e0653237mr5283185a91.18.1796491363304;
-        Sat, 05 Dec 2026 09:22:43 -0800 (PST)
+        bh=7j8baFEx/ZAqTtUcAigR5Wg2gPu2iILMOfrxN8yJSpc=;
+        b=s/v5OBVIKGjSZBc/kV4O2hixZfxwmqKK7FfQz2tIvBArE3IJcTmvZz6CR0DO2exxfZ
+         l/Z+9nkWo6+7ZL+loDPA/eF8lpWbNWr84cTjqfdTMZvsG03ilaY8S/ti8yuGa4Harps6
+         uyd2dkLsb0v3cVMW6gPH/A0Sg1UKbbzZT4Ymlqtf2YheFUUoCyLaDqwgFbb7fGYJxmpH
+         It1+VFgx5pO6vs+Rc72K70kxlZ58Y8bggLUBnu0EXrttF/nASI00GPZV8sCYoYgBGoKo
+         D9KfJhU+VZYNAE+dgeoOq4uW/z2g+2ZbxQMnMttn6GmuH4B6X4KCN3VFyYaZQx0GriPQ
+         nVlw==
+X-Gm-Message-State: AB4q+uHXHVz1lZWRwOCCQEgLg62G3qIb3HA06Q3OeMnWqlu2YwZUYRX+
+	UJQH5dGysM7C8v7SWs82CeCIHGBTc/Tm96u9Jc1LaMP14PMlhlvVHaHt
+X-Gm-Gg: AZFdTZeg+Z4UbdIa+auulldk4KAlKUT+tByzqTJvbirIJIunovMe50bvWeizasFEHKB
+	oGpss2o8rWiPsl8p2OT6+8r5Z3ch3Kg8PMIUdmB4/XPrmAqJaqqN4jPEGMP7TGyo87aulVHOnL1
+	szdcW7X01XThBNOqOV+IZEGkChUgQ23mOVWlec6ZTt70M03i0cwH/59u27Xbc3mxGvK8Du6hoPc
+	+WkfFNRgsMYrNLKFiHIrTPgntzWur3WI6URt3Vz/xD+pKE0sAngH6BHkh9J5udf1X+m6PhVaiX3
+	CzjGOIxZLPkEkDc1t+kIolE6gf9kvE9nvFz1Kuw45VxBz+ZA3myBqt4hOwcjcd7fHCMQVoKLxdE
+	O2sysf+WPgGTDatze0cJMZZbHTdipDDd8rqS2sg9vEdvCJCA9s0rG6lCjGFXBVGJTA2utAw4xVZ
+	D0LX2bDCiKhA9ZYoBLht37EsMpefzzbnxiwOKF+bgxGBj3T/ZoO28CMKbKezx41SEVh0kvk8Fmf
+	FsZ9+P6zelRWW7l5PNMHT0LuZP7JbZMgMLNGlTC8gtojFGTRVy2zGC/gm9cjglQZaeyxBxdyH++
+	j3KvvJg7EcSK1KA3eq5IB6OAo3NQqEXIK4JoQq9sD1KrjKyahT/8cK3fOhmGcJ9IWslEreSk07U
+	nIicT0mNgunwjtK4BPnjLYzvWrv+jSWP8X1KymyxsZYhw
+X-Received: by 2002:a17:90b:4a06:b0:3b4:d22:8601 with SMTP id 98e67ed59e1d1-3b5e063ed41mr5536825a91.23.1796491368537;
+        Sat, 05 Dec 2026 09:22:48 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f48e:f199:3436:a1e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.38
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm14863602a91.0.2026.12.05.09.22.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:22:43 -0800 (PST)
+        Sat, 05 Dec 2026 09:22:48 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -99,9 +99,9 @@ Cc: netdev@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	Gleb Pesin <dormancygrace@gmail.com>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH net-next 05/13] dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
-Date: Sun,  6 Dec 2026 01:21:44 +0800
-Message-ID: <20261205172152.3142989-6-hjf3108@gmail.com>
+Subject: [PATCH net-next 06/13] dt-bindings: net: mediatek,net: add ralink,rt3883-eth
+Date: Sun,  6 Dec 2026 01:21:45 +0800
+Message-ID: <20261205172152.3142989-7-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
 References: <20261205172152.3142989-1-hjf3108@gmail.com>
@@ -116,90 +116,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RT5350/MT7628, under ralink,rt5350-eth, have no ethsys syscon and no
-WED, and fewer clocks and resets. The binding still requires
-mediatek,ethsys and at least two clocks and three resets, and allows
-mediatek,wed.
+The RT3883 frame engine is the older Ralink one. It has a single
+interrupt, clock and reset, and like the rt5350 one, no ethsys syscon
+and no WED.
 
-Only require these for the MediaTek SoCs, and disallow mediatek,ethsys
-and mediatek,wed for ralink,rt5350-eth.
+Add ralink,rt3883-eth to the Ralink compatibles, with these limits.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- .../devicetree/bindings/net/mediatek,net.yaml | 29 +++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../devicetree/bindings/net/mediatek,net.yaml | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-index 6bbd83c6aa..a7291852bf 100644
+index a7291852bf..5c3ec3b3a4 100644
 --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
 +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
-@@ -31,11 +31,11 @@ properties:
-     maxItems: 1
+@@ -25,6 +25,7 @@ properties:
+       - mediatek,mt7981-eth
+       - mediatek,mt7986-eth
+       - mediatek,mt7988-eth
++      - ralink,rt3883-eth
+       - ralink,rt5350-eth
  
-   clocks:
--    minItems: 2
-+    minItems: 1
-     maxItems: 24
+   reg:
+@@ -440,11 +441,41 @@ allOf:
+         mediatek,wed:
+           minItems: 2
  
-   clock-names:
--    minItems: 2
-+    minItems: 1
-     maxItems: 24
- 
-   interrupts:
-@@ -58,9 +58,11 @@ properties:
-     maxItems: 1
- 
-   resets:
-+    minItems: 1
-     maxItems: 3
- 
-   reset-names:
-+    minItems: 1
-     items:
-       - const: fe
-       - const: gmac
-@@ -442,12 +444,30 @@ allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: ralink,rt3883-eth
++    then:
++      properties:
++        interrupts:
++          maxItems: 1
++
++        interrupt-names:
++          maxItems: 1
++
++        clocks:
++          maxItems: 1
++
++        clock-names:
++          items:
++            - const: fe
++
++        resets:
++          maxItems: 1
++
++        reset-names:
++          maxItems: 1
++
++      required:
++        - resets
++
+   - if:
        properties:
          compatible:
            contains:
--            const: ralink,rt5350-eth
-+            enum:
-+              - ralink,rt5350-eth
+             enum:
++              - ralink,rt3883-eth
+               - ralink,rt5350-eth
      then:
        properties:
--        mediatek,wed:
-+        mediatek,ethsys: false
-+
-+        mediatek,wed: false
-+    else:
-+      properties:
-+        clocks:
-           minItems: 2
- 
-+        clock-names:
-+          minItems: 2
-+
-+        resets:
-+          minItems: 3
-+
-+        reset-names:
-+          minItems: 3
-+
-+      required:
-+        - mediatek,ethsys
-+
- patternProperties:
-   "^mac@[0-2]$":
-     type: object
-@@ -473,7 +493,6 @@ required:
-   - interrupts
-   - clocks
-   - clock-names
--  - mediatek,ethsys
- 
- unevaluatedProperties: false
- 
 -- 
 2.53.0
 
