@@ -1,127 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471324;
-	b=DyIPUeJUFTGuN9LJ70LVT9xgsW8inv7FVKDD8NgtoThzYrBwMkjNqkmw+aIWWQOQcTqE
-	 Y4HFjKA5qkd7w7z3ESuP90+NNMdxmkSs+nLGns4EmHb/eR+N5UN5JjqlBYtGsA7wSjIH9
-	 U7P8O+lWnwnoIBbHuAYESTDQw8Bd48jvDETzV9KlQBUb9FYudd2PQGSihFNdxS6VZ13vX
-	 skFwqVk0fxaMGZ9dVVthVezA5x8GS42zg5N3f4Cuf7jFZMeG4cjZCosdRTdwUGAbbb6Rf
-	 hL4J8RoOLMx8tS8QNrXuh016ljKpqqQbIU+19i6meCZSBxVnMm1x4S9eXekM9qY3zYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471324;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
-	b=pjmPD3UoDv/uPAhtAMTBKK3c0U/Gg5cqzy4ctH38TNRXTOZoxKWvdgVcwjnTDr+1Piv3
-	 JwT2+rjFlWV+ibyVWiGQ1U++A7N/hkGIauH3tSl/7SKJH75eLTWO3AoU+Z5lm2Sdy6aOp
-	 Nkf/W41tzEJBCyDFoqb1BZNwDpNpt11LwzIcX8X6ZDP/H7nv55IrAxQ2+B/kzkCM5Pst1
-	 dwYitAzVCI6C0CPYsXqQrTg5ZhFotrmR9eIRsBrUX69k4nqElgzDv/ndhm8sMO7XG9rDJ
-	 jCcMKgAzW+EG2J0O+L46i5nAixH+PDFUrXGMnN7jL1em80Lnj4mbCGVj2IJQ12ltOmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVFqDWl7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ITS5JT19;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796472078;
+	b=Prax9e8SWR0/aW6GUaqwCocDDQZLD088xDBducrHBhuODltAEQ9NZeqvq/DnSLly9B9B
+	 KuyP314+NyaUihw9hnMxVlj5HyztiFrKK3WG//+UW/7b6/RAf31Ib1Vqo0mb1WuSMnn3P
+	 TOtV1ur9SdqijFRd1j/PpPXN27yE4mODpTvT/AUGdXDecCLJYAmEQGvjdtXzNTPTp+ydC
+	 ZyRip4+kk+w9JcuLUMn5Tf1YNiIBRQx0/D68ojbTYVznh6hF7YvZ0Q2TWNBWMMPJnKL2o
+	 qXcSBFkKnvjdgrOlSDTAWlCrRgmP3qAe9ah1TfmSrMSitwp2Sko/IchUbxaY66uNtIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796472078;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=BMXsltnu0hSJ9gjS6ELvSgpYU46SrJPqnQiVUIY1vLQ=;
+	b=IoAswla86nJHNUC+l4TjvSr/pzvW0T/LQW8MGNrByqwQe7cApOhxxPfelU7NtlOx9z7B
+	 n3tptaXpMaTLc11MxdK73kZWWQ0kPZesCS3zKFHAqt5HT/P6KZ9hBsrUKovHLAhzn8UD9
+	 R+104GEAeAnrciGN6FscuSRurj0taGac2yJ6+h6W6hemdxiViyIFwO5dHMc3WtTS0d/8J
+	 i5MEc80szp0wMDlQIx3W2mmkayTJejusCKfUvwz+catUWYw0pHaMl+olWQOG4AY6EbmZK
+	 XSXPspZVedQGnRAS6naRfs1Bdxvh3TJEuRjJRlhSr0qKk9U8sfVkz8w77LMxKswpgeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aagj1nsG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC56A606A330;
+	Sat,  5 Dec 2026 12:01:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aagj1nsG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796472078;
+	b=yrA1uBfjRxebWbESWPMIiH6ebaqBna6uwbsvkGLUf+i7rmIfc0n0Tg2ZUNj05i1BQzsD
+	 qlSpEwCdh11oqFwbj1YTIb/gWCtMTDfpVyJvORJTbusuRQnp8Xw6I4LaAP+9ZOLHHIJ6J
+	 k/FI6PlWNP/1365uHEzmQ5gWRpVwAU3Q7nnmU8T/X1roFEB0ZCT88h1KPNFeGcczlA4QJ
+	 TPjpPPTF3VWkp48HxFsai+xeIKoUBex9RVkUdEqHl1QvOJ2lmD6Q2GDsdX3LlxNurMvb1
+	 4/TlwOfmneXXY8QtZb83rgwdZ1em3sWgjGEcRZHZsd2OL9thaRsdEyO9C25SytAIJjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796472078;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:In-Reply-To:References:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=BMXsltnu0hSJ9gjS6ELvSgpYU46SrJPqnQiVUIY1vLQ=;
+	b=cC7XFc/W3RfxgnPgyzs6rfZecUXVqIEG85xonjZP6MV+XFlH++RYkm5o0HofPV3Rzpe3
+	 9HNkfba89XW0FLY2hHrpZ7GrFASwhXWP1IvpefgVNRUZ5m3tqFsY2Clym9NB8jq+JGuhE
+	 Ejeuy+plNVz2QbO435nbo6NIdp/mFAiNMvVq1f3L8RGvjuQ7Ia+noQP9d7cKFp4r+EjTP
+	 CBpzQs2qvu48A8YQvvtZYR9j2GHhPhp+AhXyfC7f8y+/e7sje0Culkw75vK2YWNIxoeuX
+	 kX6M0gmxHnPs7k3cW4jeTQxiyqQZBVNPNEYGINmPklLcdm6coEgpLhNSmez/UesZ9Kw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19644606A32F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 11:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19644606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZVFqDWl7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ITS5JT19
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B5964fk2256169
-	for <netdev@vger.kernel.org>; Sat, 5 Dec 2026 11:48:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=XiEEZBU43t62vcE91luiVW3i
-	uG0oBaEFkPZ6ESIuXjU=; b=ZVFqDWl7cLJTVonNs9qpDWDwAtqzkxLK/iVl0YzQ
-	FtHryKxAaM8ovj4PccyjHcMO+ayAkcMG8uFNoMWANJYtuBUCh/1GQaWpflRpZBmq
-	1A3q5d8ZlpBELpnB46zLVwadk48CH54oz1w6I9mXtTphnGnCRMTKRSatiqo6ytFT
-	l5uFxoM4YHRwAV7T4KGmyXSyrY5zzTfya6rgLx55IB/voWZhQrlSzIiAVFdmFRZE
-	QW6OEsOiQDUahjLORwsXm6ltz/AfBNjWx7/ZriWCeHrkNE+C7Yydj/ax0h6VwS3l
-	F1AZWEWGP6Uzg2gu05cF08ZyRunb74EwnRV69Y6B832PHg==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh0tmp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 11:48:36 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f017abc82eso505016e0c.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 03:48:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796471315; x=1797076115; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
-        b=ITS5JT198xijzaQf+IEDjoi3CEDPeXchhH1sqEg6OFWwuWNhyytcIpYUYy5UfdVNtW
-         bs0KnKGKsBK5uN+Nk6rpHTEf7op7f8TNZkfgdD591SP7UMsevgL+3SRDWhnzR0aRu44C
-         G2vP3ybeiczOWeF5dqugO/Lr8oGdR4DPr9aNQ48Sdad6n57zX2musaq0PT43EUH2hwVv
-         sHN+mbfG/Ci/7COchPfuK9xx51nLldTuRXfJipKrVnOic15hCp+6RQBnw2ifPkrFvFST
-         9EE1/VGgbAThu9e95tXCZBV5nDTRjeL7jd2Zcxs3XCJGGywzuopwBdSyOtKxdyNL1gIH
-         Rf9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796471315; x=1797076115;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XiEEZBU43t62vcE91luiVW3iuG0oBaEFkPZ6ESIuXjU=;
-        b=ylmbmitLGHzl52+oY+9hn0l/0QM6jsnsVCyj9jvH8v50P7WNhyF5Fb7EFCUd3uqFwk
-         h1YtQscKec11AaAf29eOFNG5Oe2iAzDRE34ZZ2rOGNxRNGXlCRbblFzd7diLU1y7IkaR
-         CSZ8r87UQcNE0FZFnFZtKOKX4poen9WhYuXfJxldhj24pjmgiwDopMZpq2P9vZz1e5VK
-         i/WRQUF6DfcF6rN9Am7TsvDaPOPBqtltTzdnupo/Vb3ZSEnO2oSCI4sb/kqpasSOzVQB
-         gSyzQEhwGD7Y7CRBuRDQHxC2ulUoGbKPtBz6K+XrDhbbZzziMq21bJrGHropyFCnFKut
-         I9JQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFuFBKazN7sIFd2BF1zxVtGO9gdXXmDaAEn4JWP1xT/LHYrRy+lfdPLIhL/d5l4ME9wHrn6+A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEynpKICo5mRoY52Pfilo3mtUGw2F8NrV1nDA0TalN2YLCkmimT
-	zzxxldcFwv2R8BFg1AyblnX4fi6tziZfwE6uI8RKVbWYSjIirynRYvGBRepqLZ+5JipkSEkB80H
-	YJbAvQLRnoUSQKunTTcDoj9IexA79WnyRYs+Fg4KeriiMjsWciWXF4G7fJKg=
-X-Gm-Gg: AZFdTZeEGE1kTsz3Aa1TiEezpZ0yBdoSiGEgkUS0jsCH+vlmKuPTDUSxPsEIg5lGFri
-	Fj6OMOlepEdWaT9ZCGqLsckFExqD98+LsiFq6nULE1Qxm3q6NmiGLXnCCsTYui1qOoRBZ2i+NPW
-	k3EaMCjUykjvClHdJy5NdIa3ilsotHBoaE+komGwSspXWn78yXLVm85qG483z+h4FuHKYaMjLyX
-	AKt3x2EyfWky2wGly0IFQwk/UoT4YPXFfPV1gxsXR/dsBRkCP2kEFBUsctO5QnxMGJ0ZUjZtJcX
-	DyMxpak41iU8h9pz2xZ4Zg10lGJyQ3hMrQeP++3mpnTpHHHYybXCdvNuXqLQhqnegXZl4CbB7F9
-	MQ4L+y6/GbdI0ZpkMtVCYJN/MF94BJ1tk0xI/4Hx3XgkhEJjec8LCHTHPqiyGJg==
-X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151923137.24.1796471314659;
-        Sat, 05 Dec 2026 03:48:34 -0800 (PST)
-X-Received: by 2002:a05:6102:3ec9:b0:7d0:6db8:dc43 with SMTP id ada2fe7eead31-7daec867f55mr4151882137.24.1796471313953;
-        Sat, 05 Dec 2026 03:48:33 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm11474884f8f.35.2026.12.05.03.48.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 03:48:32 -0800 (PST)
-Date: Sat, 5 Dec 2026 12:48:31 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
-        ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-        john.fastabend@gmail.com, sdf@fomichev.me, Jose.Abreu@synopsys.com,
-        boon.leong.ong@intel.com, horms@kernel.org, andrii@kernel.org,
-        eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
-        song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
-        emil@etsalapatis.com, ihor.solodrai@linux.dev,
-        matthew.gerlach@altera.com, boon.khai.ng@altera.com,
-        linux@armlinux.org.uk, willemb@google.com, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
-        nb@tipi-net.de
-Subject: Re: [PATCH net-next v14 2/5] net: stmmac: remove software VLAN tag
- stripping
-Message-ID: <axP6DyBA-92gZtO9@lore-desk>
-References: <20261204-stmmac-rx-mb-v14-2-5506796fd39e@oss.qualcomm.com>
- <179646788129.3146.10432733850677593398@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 199EF1F00A07;
+	Sat,  5 Dec 2026 12:01:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796472078;
+	bh=BMXsltnu0hSJ9gjS6ELvSgpYU46SrJPqnQiVUIY1vLQ=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=Aagj1nsGJ/Ysuotu3hkjpfx+/oq7mpfCBtDLbJvoFtcy4N+IGn6HBToYnFrvG1vmH
+	 V+O3RvbSvlwGr/rzZqSEwfnMehQEZWWpokeQDkjMvmAorIk1YcQAnYkPQVOC+vjBgn
+	 cbarN1M3S4oOXg+2orVrZkJC99x8uicUVXHqeWibrNvPej1C3vGTW34dM9UdDrgdBv
+	 UjmNUTDaULrsc44kr2S/vGu+jNIisl9JpBxP6VeMrYfpo7CqPfLDLpwRLEigy9wBRU
+	 zyHT8n5ExEfv8Czwz0AgHM4V0GQwLw+Ht12Qrrf3O7drffVOu/IBRRH13g/vLYNWvl
+	 5rUGKmGevHaAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A25DE50300;
+	Sat,  5 Dec 2026 12:01:17 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 11:58:22 +0000
+Subject: [PATCH 6.18.y 2/2] ipv6: flowlabel: enforce per-netns limit for
+ unprivileged callers
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -131,163 +83,159 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="77XUscDjRDU+qUOK"
-Content-Disposition: inline
-In-Reply-To: <179646788129.3146.10432733850677593398@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfX+nUsn1NuX2pU
- oh3ZGNoyHA5FrHU+3IcOdJgw8IoM1K19f3Bgy0tvqxGS6/Uptye0cWW4gxVaOKS4uPaGqJFZdLw
- 3tbhGoEH7S7C4kTIDuCnb9djhCEtipnBlOfSBMRxadZac5SatPAokx3x/45CAm4LfB7mJX0eb2g
- MT/ox/WQ8yb9CH6MQwFkpQoQGkHED5339rLsG++c8dLI+Sycx2gAbaF6DyQxUIDnk2n5CzYzof6
- 9XnkxQeDUkWy52sxF/uNbpKs+aQ446JuKa83j0AjhgYlKpup/h5OGUogRkgnAoPRribgq2f+uFG
- iG+HIon0x67vDCmFoPHw/Mxo8CtZN2UMm3kMhtvT2DFSFohf2S2COFiXKoCsf0252vRqjIWA9+Y
- lZp6LNoXL7x1paHCqmegPWm9isOmQWa4KFExTZUOAcGuF173q8n5nVImT6y0Ts6H8dwpHpARynL
- XlEj4sCPH0Ak4/N5Aig==
-X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b13fa14 cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=9R54UkLUAAAA:8
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=yYRB35bOVUg2bXbUDdYA:9 a=wPNLvfGTeEIA:10
- a=JzKZBT1h1_UQ6mc5CisA:9 a=XD7yVLdPMpWraOa8Un9W:22 a=YTcpBFlVQWkNscrzJ_Dz:22
-X-Proofpoint-ORIG-GUID: uaJTZUeJqEiAPLM_YYtuwvmp_CAaadDq
-X-Proofpoint-GUID: uaJTZUeJqEiAPLM_YYtuwvmp_CAaadDq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0NiBTYWx0ZWRfX4FaWBdIEeaWb
- B5SmtWYEFVDJJ2wZWU8gMzABEePe96htmibEXi7tK8PZn2Gdbk7AVQOD4hqcrRVyojDw1MLZ00I
- r21J/1bEhJ7teIol3d95AmqKjYNw9ac=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050046
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-flowlabel-618b-v1-2-d81e833c0c60@certik.com>
+In-Reply-To: <2026051901-actress-ambition-70c4@gregkh>
+References: <2026051901-actress-ambition-70c4@gregkh>
+To: stable@vger.kernel.org
+Cc: maoyi.xie@ntu.edu.sg, kuba@kernel.org, willemb@google.com, 
+ netdev@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796471900; l=4915;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=BhpuPFK/NfymdwH7yHbJbrr2J4EDwpmYRJJantArRUM=;
+ b=trLsVNcyairLOJL9zRXKoFeWhUbYDEVkg4KsDLs0f0MKOF90mZ2jw18aFPIc6MDjBWgvJcya6
+ uHTByAEfFIPBa7pQYfW/6oQmMP3LoGRg8+aWaENGrLyAUY/P2BxjsWw
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
---77XUscDjRDU+qUOK
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Maoyi Xie <maoyi.xie@ntu.edu.sg>
 
-On Dec 05, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->=20
-> Critical: 0 =B7 High: 0 =B7 Medium: 1 =B7 Low: 0
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->=20
-> - [Medium] With this patch, the PHY is allowed to stop RXC in LPI on
->   dwmac100/dwmac1000 and on DWXLGMAC builds that have no vlhash/vlins.
->=20
-> --
->=20
-> net: stmmac: remove software VLAN tag stripping
->=20
-> This removes the software VLAN stripping fallback in stmmac_rx_vlan().
-> stmmac_has_ip_ethertype() is reworked so it still recognises IPv4/IPv6
-> behind a single in-payload C-tag on RX. NETIF_F_HW_VLAN_CTAG_RX and
-> NETIF_F_HW_VLAN_STAG_RX are now advertised only on cores that actually
-> provide hardware RX VLAN offload.
->=20
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index b3524d46863da..c429cb9e1ccbe 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->=20
-> [ ... ]
->=20
-> > @@ -8282,15 +8255,15 @@ static int __stmmac_dvr_probe(struct device *de=
-vice,
-> >  	ndev->features |=3D ndev->hw_features | NETIF_F_HIGHDMA;
-> >  	ndev->watchdog_timeo =3D msecs_to_jiffies(watchdog);
-> >  #ifdef STMMAC_VLAN_TAG_USED
-> > -	/* Both mac100 and gmac support receive VLAN tag detection */
-> > -	ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> > -	if (priv->plat->core_type =3D=3D DWMAC_CORE_XGMAC)
-> > -		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > -
-> > -	if (dwmac_is_xmac(priv->plat->core_type)) {
-> > +	if (stmmac_rx_8021q_offload(priv)) {
-> > +		ndev->features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> >  		ndev->hw_features |=3D NETIF_F_HW_VLAN_CTAG_RX;
-> >  		priv->hw->hw_vlan_en =3D true;
-> >  	}
-> > +
-> > +	if (stmmac_rx_8021ad_offload(priv))
-> > +		ndev->features |=3D NETIF_F_HW_VLAN_STAG_RX;
-> > +
->=20
-> [Severity: Medium]
-> Can this change let the PHY stop RXC in LPI on cores where it never could
-> before, with CONFIG_VLAN_8021Q=3Dy?
->=20
-> Before this patch, NETIF_F_HW_VLAN_CTAG_RX was set on every core. Now
-> dwmac100/dwmac1000 have no .vlan ops, and dwxlgmac2_vlan_ops has no
-> .rx_hw_vlan. On those cores without vlhash/vlins, NETIF_F_VLAN_FEATURES
-> is therefore empty by the time stmmac_phylink_setup() runs:
->=20
-> stmmac_phylink_setup() {
->     ...
-> 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-> 	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-> 		config->eee_rx_clk_stop_enable =3D true;
->     ...
-> }
->=20
-> Because of that, RX clock stop is now on by default for dwmac1000 with EEE
-> and for DWXLGMAC without vlhash/vlins.
->=20
-> stmmac_set_rx_mode() still writes the MAC address, hash and frame filter
-> registers through stmmac_set_filter() with BH disabled. It does not call
-> phylink_rx_clk_stop_block():
->=20
->  *  FIXME: This may need RXC to be running, but it may be called with BH
->  *  disabled, which means we can't call phylink_rx_clk_stop*().
->  */
-> static void stmmac_set_rx_mode(struct net_device *dev)
->=20
-> If a multicast join, unicast address change or promisc toggle arrives
-> while the link is idle in LPI and RXC is stopped, can the hardware filter
-> end up out of sync with the software lists? One example is a missed IPv6
-> solicited-node multicast address, which would break ND until the next
-> set_rx_mode call.
->=20
-> The commit message acknowledges this window and says a dedicated
-> follow-up will fix it. That follow-up does not seem to be part of this
-> series. At the last commit of the series ("net: stmmac: rework stmmac_rx
-> to support XDP rx multi-buff"), stmmac_phylink_setup() still uses the
-> same NETIF_F_VLAN_FEATURES gate.
->=20
-> The patch also carries "Fixes: 534df0c1724b", so stable could pick it up
-> without the decoupling change. Could eee_rx_clk_stop_enable be decoupled
-> from NETIF_F_VLAN_FEATURES before this patch, or in the same series?
+commit e68eadffb724b36ffd3d5619e0efcaf29ec2a175 upstream.
 
-As previously pointed out this issue is not introduced by this patch
-(CONFIG_VLAN_8021Q=3Dn) so I think it should be fixed with a dedicated patc=
-h.
+fl_size, fl_ht and ip6_fl_lock in net/ipv6/ip6_flowlabel.c are
+file scope and shared across netns. mem_check() reads fl_size to
+decide whether to deny non-CAP_NET_ADMIN callers. capable() runs
+against init_user_ns, so an unprivileged user in any non-init
+userns can push fl_size past FL_MAX_SIZE - FL_MAX_SIZE / 4 and
+starve every other unprivileged userns on the host.
 
-Regards,
-Lorenzo
+Add struct netns_ipv6::flowlabel_count, bumped and decremented
+next to fl_size in fl_intern, ip6_fl_gc and ip6_fl_purge. The new
+field fills the existing 4-byte hole after ipmr_seq, so struct
+netns_ipv6 stays the same size on 64-bit builds.
 
->=20
-> --=20
-> Sashiko AI review =B7 https://netdev-ai.bots.linux.dev/sashiko/#/patchset=
-/20261204-stmmac-rx-mb-v14-0-5506796fd39e%40oss.qualcomm.com
+Bump FL_MAX_SIZE from 4096 to 8192. It has been 4096 since the
+file was added. Machines and connection counts have grown.
 
---77XUscDjRDU+qUOK
-Content-Type: application/pgp-signature; name=signature.asc
+mem_check() folds an extra per-netns ceiling into the existing
+non-CAP_NET_ADMIN conditional. The ceiling is half of the total
+budget that unprivileged callers have ever been able to use, i.e.
+(FL_MAX_SIZE - FL_MAX_SIZE / 4) / 2 = 3072 entries. With
+FL_MAX_SIZE doubled, this preserves the original per-user reach
+of 3K (what an unprivileged caller could already obtain before
+this change), while forcing an attacker to spread allocations
+across at least two netns to exhaust the global non-CAP_NET_ADMIN
+budget.
 
------BEGIN PGP SIGNATURE-----
+CAP_NET_ADMIN against init_user_ns still bypasses both caps.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxP6DwAKCRA6cBh0uS2t
-rA0lAQC3jtqrB74JSCSdl5H4Yyf/cV2apCHmY9VfJ7JHt4BsGQD/bd969MIZF3BM
-+p6DXr+2a23eeHjeLjFKzxFc95IEaAU=
-=SJCx
------END PGP SIGNATURE-----
+The previous patch took ip6_fl_lock across mem_check and
+fl_intern, so the new flowlabel_count read in mem_check and the
+new flowlabel_count++ in fl_intern run under the same critical
+section. flowlabel_count is therefore plain int, like fl_size.
 
---77XUscDjRDU+qUOK--
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Cc: stable@vger.kernel.org # v5.15+
+Signed-off-by: Maoyi Xie <maoyi.xie@ntu.edu.sg>
+Link: https://patch.msgid.link/20260506082416.2259567-3-maoyixie.tju@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ adapted to 6.18.y: retain the target ipmr_seq declaration ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Only the netns_ipv6 context differs: 6.18.y declares ipmr_seq as an
+unsigned int. Tested on v6.18.66, see the cover letter.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+
+ include/net/netns/ipv6.h |  1 +
+ net/ipv6/ip6_flowlabel.c | 14 +++++++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/include/net/netns/ipv6.h b/include/net/netns/ipv6.h
+index 47dc70d8100a..c928445c4d07 100644
+--- a/include/net/netns/ipv6.h
++++ b/include/net/netns/ipv6.h
+@@ -114,6 +114,7 @@ struct netns_ipv6 {
+ 	struct fib_notifier_ops	*notifier_ops;
+ 	struct fib_notifier_ops	*ip6mr_notifier_ops;
+ 	unsigned int ipmr_seq; /* protected by rtnl_mutex */
++	int			flowlabel_count;
+ 	struct {
+ 		struct hlist_head head;
+ 		spinlock_t	lock;
+diff --git a/net/ipv6/ip6_flowlabel.c b/net/ipv6/ip6_flowlabel.c
+index d3c9c06e4c08..0fabc8b6fd74 100644
+--- a/net/ipv6/ip6_flowlabel.c
++++ b/net/ipv6/ip6_flowlabel.c
+@@ -36,7 +36,7 @@
+ /* FL hash table */
+ 
+ #define FL_MAX_PER_SOCK	32
+-#define FL_MAX_SIZE	4096
++#define FL_MAX_SIZE	8192
+ #define FL_HASH_MASK	255
+ #define FL_HASH(l)	(ntohl(l)&FL_HASH_MASK)
+ 
+@@ -162,8 +162,9 @@ static void ip6_fl_gc(struct timer_list *unused)
+ 				ttd = fl->expires;
+ 				if (time_after_eq(now, ttd)) {
+ 					*flp = fl->next;
+-					fl_free(fl);
+ 					fl_size--;
++					fl->fl_net->ipv6.flowlabel_count--;
++					fl_free(fl);
+ 					continue;
+ 				}
+ 				if (!sched || time_before(ttd, sched))
+@@ -197,6 +198,7 @@ static void __net_exit ip6_fl_purge(struct net *net)
+ 				*flp = fl->next;
+ 				fl_free(fl);
+ 				fl_size--;
++				net->ipv6.flowlabel_count--;
+ 				continue;
+ 			}
+ 			flp = &fl->next;
+@@ -243,6 +245,7 @@ static struct ip6_flowlabel *fl_intern(struct net *net,
+ 	fl->next = fl_ht[FL_HASH(fl->label)];
+ 	rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
+ 	fl_size++;
++	net->ipv6.flowlabel_count++;
+ 	return NULL;
+ }
+ 
+@@ -475,6 +478,9 @@ static bool fl_sock_at_lease_limit(const struct sock *sk)
+ 
+ static int mem_check(struct sock *sk)
+ {
++	const int unpriv_total_limit = FL_MAX_SIZE - (FL_MAX_SIZE / 4);
++	const int unpriv_user_limit = unpriv_total_limit / 2;
++	struct net *net = sock_net(sk);
+ 	int room;
+ 	struct ipv6_fl_socklist *sfl;
+ 	int count = 0;
+@@ -493,7 +499,9 @@ static int mem_check(struct sock *sk)
+ 
+ 	if (room <= 0 ||
+ 	    ((count >= FL_MAX_PER_SOCK ||
+-	      (count > 0 && room < FL_MAX_SIZE/2) || room < FL_MAX_SIZE/4) &&
++	      (count > 0 && room < FL_MAX_SIZE / 2) ||
++	      room < FL_MAX_SIZE / 4 ||
++	      net->ipv6.flowlabel_count >= unpriv_user_limit) &&
+ 	     !capable(CAP_NET_ADMIN)))
+ 		return -ENOBUFS;
+ 
+
+-- 
+2.43.0
+
+
