@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796447177;
-	b=nGO/Uzb7aI9Z4E0TIX1HvnhPIT3j1oKNhRPKFooDhBuGGktnoJY+JEElkNDJe9mi5AGe
-	 T6cu+6ZN+2SiPvOfNKP9C3ZlPRvBBaXy8IKOhSli1bGXZnKMuXMY+fn+45ud4DgeGGEwq
-	 vNkUafRQwL8Ya2lEwdMAmyopkR2h3LIIT4iZUtn5l5SM1n93nM1pfhkl89lO+QO29cCbU
-	 ihm5K8xKQZf4IZYZPW9vEYXbyjz2Oh1ob7PTqy/+OEg6vl2TZqzyc3o0GZEgmvQwSu0y6
-	 YydXw8O0+ac26o9waohHAYyvuE4X5taftTJP52T66iw6SRY/ZD1WBc/0ov2pHhdmxEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796447177;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
-	b=e4KzHe1ZZj/U0rWuG8yurBBKxUaPej9K6A9CrTBu4Bmji9zi2PMRhqviMW4dZkLAjrz4
-	 94uony7Be6i5+GewT0so319FihVGDCdz0IZpw/+GyaVu7CToVGnfwIdG30MjddxPrpius
-	 +M3idVBqcJUXOcblnWOHHdWg6Cq4CRmppCN0nCMGQN3Q22rde/+E5Fnhpj/+oEBxkuIMC
-	 erqQjAp/Kxe3QhALhylPw4UDd5g2TTq2KVFwGvsSB+raBbdyxdVx9lIfxH/Mg0/5GChEH
-	 +mFK5OrMkBFJAlmC4erUw0wFAjzsVszgXSwBZUzXhHyOuiyLY/r9FmAN2MpzPYJW4xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEXvOWpQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93116606A333;
-	Sat,  5 Dec 2026 05:06:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEXvOWpQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796447177;
-	b=kRCt8rm9lhKrg+x234tN4R3vjOBo8LbxnYr8NFRKsOveOVSyeYte6Ckjit0HnvSWcZh8
-	 ca3InfZxLfWA36ymIaaqSHzsU2AJDohZkjDA4HGgHXEviAtF3PSGUaFFBOMX7fSLyrh2c
-	 U6xeGlt9ASvo8BpCGlMzGwD82/k6FOzqQP9nZnNsxpOVPTiP5zTqDLDQBHebSyznubti6
-	 Pg7pP1/a8yHCgy7IFdx3r/JrnaiwuMrpiD0EJGpRrLuicVhWN6SYLNSpkBtnLsPvbZ7DS
-	 esKTtK2K1qSMrAf+o/G+dSf6TlVFkQevI/dxcOhvN0nISOeIUhLmWGsyt1XwptK1Smw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796447177;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
-	b=K7/l7rlDNnxWvdzYz38onb1uWl8H4A9QMEtA4kxmyPN6Y422rX+xzyZjOuGYTeAqt9dB
-	 Qdxr8A/nPILxNCBNLYMuyk17ji0mkdfLdOMEzip/nurDNTZvCorNSSJ3bmpfpvcYQ61BU
-	 bEos+6L/+nDTHkPMyAEwxwrVOsVuegke+Iuyndh0nn4NtvbhhAuwL0UVca0UmXjgn/rIi
-	 91kKBeJ59U3sP/6dLWAURC/SkKP8gz8m/ImEejiBzD/1WpdVGmS5rldGhsCdcjnPW1bTc
-	 WBoTkFCM7CSeGnh0ULNUUFLl+RIijVqSTTDpHANOGmVCRjyTl8I4IC/lbpmHAGEfEZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796449119;
+	b=UXZmxfQyWCk/tKMt7rebEZU1CZH9UwyTfOs+a13SBysxD1VNsmocpGe+6LSTxd6nymbF
+	 ZLZ68fn+5/shm/XKUBq1CMeEhEw85QuNYRgPi3e76Y+zJdXHfJsrx3wzsFPEYsqQRZ9ZW
+	 ty7I5VLkr3oOT8fjQJl0+ZFcvZiZIcAdjSOUDW18hWV255vNDWJreT+/N9P0TF8FFsFt8
+	 hbTliljE4XVIJuQeosOx91r0S3MIUEiyon8ZwPGDmVNSYUEpboPpTAyTmTqu0TpXv5jAw
+	 /3Bggv1/Mhkg7c4dE+BS24htspuE6HHhbc1VvaAlvp7K/53kNKpSyfx0wyzfvFOLu9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PFx+uioC4YTGEHapN8SKElUJVmwVavDgA4GFqxvi3S0=;
+	b=C07oHLwDg3VZS+C+UsCeXyt25t4Lf8weXRFRH+1B0fexsROToSJcAG8KyiMLFpw0pDa5
+	 fLvJKXaRhsFXxMKlwG5XUQ9E2h7D+AzSMvUnnMljgmQzAS+wRSdBze9fiuRLwTh/l3bJw
+	 ymB0R0pIZIqpVzcZXZpibVSud+JMFndaoNVapht40sWZWKgfRTpKRP27l6Hfciu7L199z
+	 vRMvkvv7pNCj5/x9EqrO/ujzNeRIFL/javpz1KeXYSzJ/wLQWr1hBfpxfgX6k6g11AawB
+	 HIMvao5P+ZW6x4LjAEMsEyvFjdBgdVh8qSJs/aiY//VC3SeKuUbFZh4Ia7Sz1VmnOUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4t8rHVO;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F32C1F00A07;
-	Sat,  5 Dec 2026 05:06:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796447177;
-	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fEXvOWpQQF3sXTA1TmspnWmcMjiN9B2+dKLZLP1+Ro7+rSaitg4bqAiKCg2+GVqol
-	 0bp8ptqeDxLCsZ92YH4bcKfLj7RptJIo6AzlKYPen3BCKb8zeNzTnWw5A/wICvt+r6
-	 ipnNSHGTTYSjMlfmyMhTx94TxaP9mG9Nr9kGHATwJ31cueFGgv0onoByWOgFr6ymdZ
-	 pv0GXWHMldPlsNN5vmaT1xxtWoK1v63FH2chTzbXWRNRSO9ESKwSBw5iICWAhKH/0S
-	 9CLDnoiBonNhU2om9WkXCG60Ojlri3gfrXDXNf3LpEpNPyQquvx/axVWktX5GW0z3c
-	 siwP+651GKbdA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E11EB50165;
-	Sat,  5 Dec 2026 05:06:15 +0000 (UTC)
-From: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>
-Date: Fri, 04 Dec 2026 22:06:14 -0700
-Subject: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAE0606A32D
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 05:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAE0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x4t8rHVO
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b2382bf051so905716b3a.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 21:38:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796449118; x=1797053918; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PFx+uioC4YTGEHapN8SKElUJVmwVavDgA4GFqxvi3S0=;
+        b=x4t8rHVOHy0XtF6/aG1nKyHbRrz/iPWQVGWqw5w2SJpWNaOLtvndd62SyjHsHqTnxj
+         f0PvXTCGSgU1V+Rwd33yN+zqsEeOk+GUggQC6Ct1jn5eWZCOQKuV0FGhWFq+RxsLd1GA
+         bY/CQw4Qdm5tJKfsMq1zGvhIWf0+Gk769tEQopWFIXxIkTUYuY+P2Y7PbXNMTGPzaX+r
+         1p2wYzZWY4vYyVjQ9ivnAjhG6X9x+Nm867XM9TUAI1a7PYGqlIZCK52o4aiHDorAMtma
+         qB10ifVmhqVbkSKkMtwaGjs9b5+LH3DrZgOPjQ/wn7ZAeBt1MZPqgTjkIYqfrxS8OAjX
+         P10Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796449118; x=1797053918;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PFx+uioC4YTGEHapN8SKElUJVmwVavDgA4GFqxvi3S0=;
+        b=P8JP6Aq9oFhsyq3myEqI8bxML1tZS/d7Td2sBiCLskeD2AvkPQSpkLewnIivfw2o3p
+         ShdePkyeUENKCZjo/2d4bf9plbi2TiB6wYkXy4wbb7njws6CBbY1+wXrzNEWYFH0kg+b
+         pWMxveyFrJkqj+0gknn0jCC0x3SVQheAC3f5c8Bn742u1Q8ZvN9EfQZIDwzGtkJg8axV
+         XTjR5Ct9V4NbnbhvAf4OzyDMlawHtIZCqKMqr+ehfXhKmmRcrCM/Y2s8oG2LoDzoeMpl
+         uNF5w1yFGS+0ku2s6+VAQuBUjtJKbpn4kBCq/50K+Ro+TOS7w/3tWcB8HbQYwQAwUqj4
+         xEvQ==
+X-Gm-Message-State: APuU4Z/y1L3mjdFkLmKUCDMoKc+jM6H2uwKJR4uK1nZJ/zx71ukf426N
+	JEMYx+Wt6cuzaAYnluzLbwTOYZn+GEnAiHklYc4/iKd9JPb86fSM6ZcDjkgLAkMk
+X-Gm-Gg: AZFdTZejS8R4HtXsfdVgVkIbixE7HDaxs9wtwaBV3M0YiUj8iXJLIA0FoLSQtK5fIc6
+	N2HyGdywY9dryaUmZuLYtMs7BRh9pjauyiLHzC3aXyJvf8RS60ldPAFvS5JA1sKi3Gp/fRJ9q8x
+	1aAM4GQSl2ne2hW6p/nabFRb85HLRtHnVFdBgJ2ir/g5cf9NBpLn7L3AheItwV5UmscbkTMO6ck
+	8t1QY2hcr2FnS8f1Dig8TOGQ2l9s8HLs4sTafCnjVIit6DPZ5Fm+MY+WOEGZpFYNHh6YCK3hwHd
+	RDx7vrKV4xVUPmroaZ7Px3zy5PWaaGlQnpWcgMt7v4ktkmr5PpIbZY/2neOQAGCsXLv/aQeor2H
+	UL4q+vtZanYWgjKgN9SbgRrfCZOuDWRWzhGlXmfOQN8wh3ru6t29ZyC/LctXjFJRQB1rVLW0jZs
+	W/gkzXfNzaDvrZIrNGRSJqR0hN3F0D5Nrivs7xCt/N5Sk078ynrWu4WvWiCbAcNCA5rTvz98SrA
+	5Zind1WwIrPjlw8/X/gzTTpIlGT5GN5WZDQ4L7Nqa6CKpjwvPVV1WAOklXKcUuDoKA1sGHGpqLA
+	t+SI9ze6rsSLS36ErGvqXDnjJyayfTMEctIdDgWXs06Y8whrqDTQ8yk=
+X-Received: by 2002:a05:6a00:a245:b0:89e:99a6:4671 with SMTP id d2e1a72fcca58-8de2e0efc16mr3687153b3a.36.1796449118016;
+        Fri, 04 Dec 2026 21:38:38 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac1:76a0:d30::1d0:db])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm2855673b3a.13.2026.12.04.21.38.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 21:38:37 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net-next v6] net: dsa: motorcomm: Add limited ACL flow statistics support
+Date: Sat,  5 Dec 2026 13:38:15 +0800
+Message-ID: <20261205053825.3798821-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,289 +97,469 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
-References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
-In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>, 
- Ido Schimmel <idosch@nvidia.com>, Neal Cardwell <ncardwell@google.com>, 
- Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Kalash Nainwal <kalash@nexthop.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10197; i=kalash@nexthop.ai;
- h=from:subject:message-id;
- bh=e0AfVAqLt8Jgil0ZQtzuUnDU1MHGzlhtDYr/ASCrboU=;
- b=owEB7QES/pANAwAKAdTKslu1X9B2AcsmYgBrE5vGH+nHBv0OR1I+InJBCFe3HeBaSVYy3wtIL
- g1Kw6l3EpSJAbMEAAEKAB0WIQSWKdfHnHcAucb08LDUyrJbtV/QdgUCaxObxgAKCRDUyrJbtV/Q
- dgSeC/wNtY7qWiarcjw+OO/7VTKPQPCezw09nv4jD2+ZrtvpnI685Hzncx7uRX2ZbLePCz9S/+M
- VT7+P83Zrv6RzS6LAcmkMnucOmyk1UfwDPRgJO3KPwKKvLCubOXPxO8p6kl66OUt5we0Y9Bsp0p
- c98wG8/whRuaijfPDnPxCiFvH04P31bhBFiaZuAexrTbOG5cSv9GAAq2jXjnQcuaCkSwFXGKEck
- C8fUWsnD0g4brN5oYasncYAtP0viWzi5QnGYz6ZtreIfshzkE3Jt0RALEvnJk5gs3ED52qnmamX
- 3+f66mfPjxMukFRXygSsKc2DPhtmSSyIdAL+fOjA7VrsCeDRgdf6K+BBwq356ULWF3um+g+9iob
- l96rapNuf04/9kfALHgAfwOS2D9q73mOmnTJglWxRQSzQKn1CKTpbYUUeX+9jq4RqSVCg1XxF5y
- lvJm6eRtlLLS/L0cpwXSklR+HoHuRZzqo0pCDPguc914/AM+hw41q3vBpxaK/md0vualY=
-X-Developer-Key: i=kalash@nexthop.ai; a=openpgp;
- fpr=9629D7C79C7700B9C6F4F0B0D4CAB25BB55FD076
-X-Endpoint-Received: by B4 Relay for kalash@nexthop.ai/default with
- auth_id=1588
-X-Original-From: Kalash Nainwal <kalash@nexthop.ai>
-Reply-To: kalash@nexthop.ai
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Kalash Nainwal <kalash@nexthop.ai>
+The hardware supports flow statistics, which might be used to implement
+.cls_flower_stats(). However, the number of flow counters is limited,
+and the hardware counter only counts frames passed by the rule. Assign a
+counter if feasible, and reject skip_sw rules with an unsatisfiable
+stats configuration.
 
-compute_score() scores a listener bound to a device higher than an
-unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() return
-the SO_REUSEPORT pick of the first socket that beats the current best
-score. An unbound and a device-bound listener are never in the same
-reuseport group, so when the unbound one is first in the bucket it
-takes the connections the device-bound one should get. AF_INET
-reuseport listeners are added at the head of the bucket and AF_INET6
-ones at the tail, so the result also differs between IPv4 and IPv6.
+Non-skip_sw rules are never refused for hw_stats configuration: we
+cannot stop software from installing them, even with an error code; such
+traffic would never have a chance reaching CPU if not captured from the
+hardware. When a requested statistic cannot be provided, the rule is
+installed without a counter and warns via extack.
 
-This affects connections that arrive in a VRF with tcp_l3mdev_accept=1,
-for example when only the VRF-bound listener has TCP-MD5 keys, and
-connections that arrive on a device that a listener is bound to with
-SO_BINDTODEVICE.
+The counter supports byte and packet mode, but they are mutually
+exclusive. Choose packet mode here but keep the code for byte mode, in
+case you change your mind or a new API is available later.
 
-Prefer a matching device-bound socket over an unbound one whatever
-their scores, and use the score only between sockets of the same kind.
-After a pick from an unbound reuseport group, keep scanning the bucket
-for a device-bound socket instead of returning the pick.
-
-To keep the fast reuseport return for everyone else, count the
-device-bound listeners in each listening bucket, and only keep
-scanning when the count is not zero. The count is updated under the
-bucket lock when a listener is hashed or unhashed, and when
-SO_BINDTODEVICE changes the device of a hashed listener. This follows
-commit acdcecc61285 ("udp: correct reuseport selection with connected
-sockets"), which falls back to scoring only for reuseport groups that
-have connected sockets.
-
-Update Documentation/networking/vrf.rst, which described the listener
-choice for VRF traffic as unspecified.
-
-Signed-off-by: Kalash Nainwal <kalash@nexthop.ai>
+Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
- Documentation/networking/vrf.rst | 24 +++++++++++------------
- include/net/inet_hashtables.h    |  3 +++
- net/core/sock.c                  |  5 +++++
- net/ipv4/inet_hashtables.c       | 42 +++++++++++++++++++++++++++++++++++++---
- net/ipv6/inet6_hashtables.c      | 21 +++++++++++++++++---
- 5 files changed, 77 insertions(+), 18 deletions(-)
+v6:
+ - fix extack message for double counting case
+v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
+ - warn unsatisfiable stats for non-skip_sw rules via extack
+ - emit warnings only after every fallible step
+v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
+ - do not accept DELAYED stats and do not assign counter when DISABLED
+v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
+ - reword commit message
+ - fix configuration checks
+v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
+ - do not assign counter for police rules
+ - reject explicit delay request
+ - update lastused only when the counter changes
+v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
+ drivers/net/dsa/motorcomm/chip.c |   1 +
+ drivers/net/dsa/motorcomm/chip.h |   3 +
+ drivers/net/dsa/motorcomm/tc.c   | 220 ++++++++++++++++++++++++++++++-
+ drivers/net/dsa/motorcomm/tc.h   |  18 ++-
+ 4 files changed, 237 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/networking/vrf.rst b/Documentation/networking/vrf.rst
-index 0a9a6f968cb9..e49ce85c235e 100644
---- a/Documentation/networking/vrf.rst
-+++ b/Documentation/networking/vrf.rst
-@@ -144,18 +144,18 @@ default VRF are only handled by a socket not bound to any VRF::
- netfilter rules on the VRF device can be used to limit access to services
- running in the default VRF context as well.
+diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+index 82f364986aeb..9d5a50e95f7b 100644
+--- a/drivers/net/dsa/motorcomm/chip.c
++++ b/drivers/net/dsa/motorcomm/chip.c
+@@ -2643,6 +2643,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+ 	.port_policer_add	= yt921x_dsa_port_policer_add,
+ 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
+ 	/* acl */
++	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
+ 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
+ 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
+ 	/* hsr */
+diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
+index fc315f1d8f87..fe6cf03a09c8 100644
+--- a/drivers/net/dsa/motorcomm/chip.h
++++ b/drivers/net/dsa/motorcomm/chip.h
+@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
+ /* Custom meters only, not including dedicated port meters (11) */
+ #define YT921X_METER_NUM	64
  
--Using VRF-aware applications (applications which simultaneously create sockets
--outside and inside VRFs) in conjunction with ``net.ipv4.tcp_l3mdev_accept=1``
--is possible but may lead to problems in some situations. With that sysctl
--value, it is unspecified which listening socket will be selected to handle
--connections for VRF traffic; ie. either a socket bound to the VRF or an unbound
--socket may be used to accept new connections from a VRF. This somewhat
--unexpected behavior can lead to problems if sockets are configured with extra
--options (ex. TCP MD5 keys) with the expectation that VRF traffic will
--exclusively be handled by sockets bound to VRFs, as would be the case with
--``net.ipv4.tcp_l3mdev_accept=0``. Finally and as a reminder, regardless of
--which listening socket is selected, established sockets will be created in the
--VRF based on the ingress interface, as documented earlier.
-+VRF-aware applications (applications which simultaneously create sockets
-+outside and inside VRFs) can be used in conjunction with
-+``net.ipv4.tcp_l3mdev_accept=1``. With that sysctl value, both a listening
-+socket bound to the VRF and an unbound one match connections from the VRF.
-+Among listening sockets bound to the same local address, the one bound to the
-+VRF (or to the ingress device) is selected, also when the sockets use
-+SO_REUSEPORT; the unbound socket only accepts connections from VRFs that have
-+no listening socket of their own. A listening socket bound to a specific local
-+address is still selected before one bound to the wildcard address, whether or
-+not it is bound to a device. Finally and as a reminder, regardless of which
-+listening socket is selected, established sockets will be created in the VRF
-+based on the ingress interface, as documented earlier.
++#define YT921X_FLOWSTAT_NUM	64
++
+ #define YT921X_LAG_NUM		2
+ #define YT921X_LAG_PORT_NUM	4
  
- --------------------------------------------------------------------------------
+@@ -527,6 +529,7 @@ struct yt921x_priv {
+ 	u16 eee_ports_mask;
  
-diff --git a/include/net/inet_hashtables.h b/include/net/inet_hashtables.h
-index 44b7e39a1245..4638bf292942 100644
---- a/include/net/inet_hashtables.h
-+++ b/include/net/inet_hashtables.h
-@@ -140,6 +140,8 @@ struct inet_bind_hashbucket {
- #define LISTENING_NULLS_BASE (1U << 29)
- struct inet_listen_hashbucket {
- 	spinlock_t		lock;
-+	/* Number of listeners in nulls_head bound to a device */
-+	unsigned int		bound;
- 	struct hlist_nulls_head	nulls_head;
+ 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
++	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
+ 
+ 	u8 acl_masks[YT921X_ACL_BLK_NUM];
+ 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
+diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+index e3f057ed580f..9baa48b1a0d5 100644
+--- a/drivers/net/dsa/motorcomm/tc.c
++++ b/drivers/net/dsa/motorcomm/tc.c
+@@ -561,10 +561,26 @@ static struct yt921x_udf_map yt921x_udf_maps[] = {
+ 	{YT921X_UDF_TYPE_L4, 0},
  };
  
-@@ -308,6 +310,7 @@ bool inet_ehash_nolisten(struct sock *sk, struct sock *osk,
- 			 bool *found_dup_sk);
- int inet_hash(struct sock *sk);
- void inet_unhash(struct sock *sk);
-+void inet_listen_bound_change(struct sock *sk, int delta);
- 
- struct sock *__inet_lookup_listener(const struct net *net,
- 				    struct sk_buff *skb, int doff,
-diff --git a/net/core/sock.c b/net/core/sock.c
-index aa2fc17b78ef..9ec8a9727be6 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -644,6 +644,11 @@ static int sock_bindtoindex_locked(struct sock *sk, int ifindex)
- 	if (ifindex < 0)
- 		return -EINVAL;
- 
-+	/* Keep the count of device-bound TCP listeners up to date */
-+	if (IS_ENABLED(CONFIG_INET) && sk_is_tcp(sk) &&
-+	    !sk->sk_bound_dev_if != !ifindex)
-+		inet_listen_bound_change(sk, ifindex ? 1 : -1);
++enum yt921x_acl_warn_msg {
++	YT921X_ACL_WARN_NONE,
++	YT921X_ACL_WARN_HW_STATS_MIXED,
++	YT921X_ACL_WARN_HW_STATS_UNSUPPORTED_TYPE,
++	YT921X_ACL_WARN_HW_STATS_UNAVAILABLE,
++	YT921X_ACL_WARN_HW_STATS_SW_COUNTED,
++	YT921X_ACL_WARN_HW_STATS_EXHAUSTED,
++};
 +
- 	/* Paired with all READ_ONCE() done locklessly. */
- 	WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
+ struct yt921x_acl_rule_ext {
+ 	struct yt921x_acl_rule r;
  
-diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-index 860145d810ed..86c58dcc16ea 100644
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -421,18 +421,33 @@ static struct sock *inet_lhash2_lookup(const struct net *net,
- 				const int dif, const int sdif)
- {
- 	struct sock *sk, *result = NULL;
-+	bool result_bound = false, unbound_reuse = false;
- 	struct hlist_nulls_node *node;
- 	int score, hiscore = 0;
- 
- 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
-+		bool bound = sk->sk_bound_dev_if;
+ 	struct yt921x_marker marker;
 +
-+		/* A matching device-bound socket is always preferred over an
-+		 * unbound one.
-+		 */
-+		if (!bound && (result_bound || unbound_reuse))
-+			continue;
++	unsigned char warn_msg;
 +
- 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
--		if (score > hiscore) {
-+		if (score > hiscore || (score > 0 && bound && !result_bound)) {
- 			result = inet_lookup_reuseport(net, sk, skb, doff,
- 						       saddr, sport, daddr, hnum, inet_ehashfn);
--			if (result)
-+			/* Without device-bound listeners in the bucket, the
-+			 * pick of the first matching reuseport group is final.
-+			 */
-+			if (result && (bound || !READ_ONCE(ilb2->bound)))
- 				return result;
++	/* acquire a counter if possible */
++	bool stat_applicable:1;
++	/* HW stats requested */
++	bool stat_required:1;
+ };
  
--			result = sk;
-+			unbound_reuse = !!result;
-+			if (!result)
-+				result = sk;
-+			result_bound = bound;
- 			hiscore = score;
+ static int
+@@ -1034,13 +1050,33 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 	u32 *action = ruleext->r.action;
+ 	bool seen_priority = false;
+ 	bool seen_police = false;
++	bool stat_veto = false;
+ 	bool terminal = false;
+ 	bool redir = false;
+ 	const char *reason;
+ 	unsigned int i;
+ 	int res;
+ 
++	ruleext->warn_msg = 0;
++
++	/* Do not reject non-skip_sw rules for hw_stats: we can't stop software
++	 * from installing rules, such traffic would never have a chance
++	 * reaching CPU if not captured from the hardware.
++	 */
++	if (!flow_action_mixed_hw_stats_check(flow_action,
++					      !cls->common.skip_sw ? NULL :
++					      extack)) {
++		if (cls->common.skip_sw)
++			return -EOPNOTSUPP;
++
++		stat_veto = true;
++		ruleext->warn_msg = YT921X_ACL_WARN_HW_STATS_MIXED;
++	}
++
+ 	memset(action, 0, 3 * sizeof(*action));
++	ruleext->stat_applicable = false;
++	ruleext->stat_required = false;
++
+ 	flow_action_for_each(i, act, flow_action) {
+ 		/* The flow action entry carries no mirred control, so there
+ 		 * is no way to tell whether software would continue past a
+@@ -1052,6 +1088,22 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			goto fallback;
  		}
- 	}
-@@ -818,6 +833,8 @@ int inet_hash(struct sock *sk)
- 			goto unlock;
- 	}
- 	sock_set_flag(sk, SOCK_RCU_FREE);
-+	if (sk->sk_bound_dev_if)
-+		WRITE_ONCE(ilb2->bound, ilb2->bound + 1);
- 	if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
- 		sk->sk_family == AF_INET6)
- 		__sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
-@@ -853,6 +870,8 @@ void inet_unhash(struct sock *sk)
- 			reuseport_stop_listen_sock(sk);
  
- 		__sk_nulls_del_node_init_rcu(sk);
-+		if (sk->sk_bound_dev_if)
-+			WRITE_ONCE(ilb2->bound, ilb2->bound - 1);
- 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
- 		spin_unlock(&ilb2->lock);
- 	} else {
-@@ -865,6 +884,22 @@ void inet_unhash(struct sock *sk)
++		if (act->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
++			stat_veto = true;
++		} else if (act->hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
++			ruleext->stat_applicable = true;
++			ruleext->stat_required |= act->hw_stats !=
++						  FLOW_ACTION_HW_STATS_ANY;
++		} else if (cls->common.skip_sw) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Unsupported action HW stats type");
++			return -EOPNOTSUPP;
++		} else {
++			stat_veto = true;
++			if (!ruleext->warn_msg)
++				ruleext->warn_msg = YT921X_ACL_WARN_HW_STATS_UNSUPPORTED_TYPE;
++		}
++
+ 		switch (act->id) {
+ 		case FLOW_ACTION_ACCEPT:
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+@@ -1059,6 +1111,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			terminal = true;
+ 			break;
+ 		case FLOW_ACTION_DROP:
++			/* FLOWSTAT only counts passed frames */
++			stat_veto = true;
++
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+ 				     YT921X_ACL_ACTc_FWD_REDIR;
+ 			terminal = true;
+@@ -1117,6 +1172,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			if (res)
+ 				return res;
+ 
++			/* Meter may drop the exceeded frames */
++			stat_veto = true;
++
+ 			action[0] |= YT921X_ACL_ACTa_METER_EN;
+ 			break;
+ 		}
+@@ -1136,6 +1194,7 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+ 				     YT921X_ACL_ACTc_FWD_TRAP;
+ 			terminal = true;
++			redir = false;
+ 			break;
+ 		}
+ 
+@@ -1143,7 +1202,34 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			break;
  	}
+ 
++	/* Software counts frames for non-skip_sw rules; a hardware counter
++	 * would double count. Do not assign a counter if frames may flow to
++	 * CPU.
++	 */
++	if (!cls->common.skip_sw && !redir)
++		stat_veto = true;
++	if (stat_veto)
++		ruleext->stat_applicable = false;
++	if (ruleext->stat_required && !ruleext->stat_applicable) {
++		if (cls->common.skip_sw) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "HW stats not available for rules that may drop frames");
++			return -EOPNOTSUPP;
++		}
++
++		/* Do not reject non-skip_sw rules for hw_stats, see above */
++		if (!ruleext->warn_msg) {
++			if (redir)
++				ruleext->warn_msg =
++					YT921X_ACL_WARN_HW_STATS_UNAVAILABLE;
++			else
++				ruleext->warn_msg =
++					YT921X_ACL_WARN_HW_STATS_SW_COUNTED;
++		}
++	}
++
+ 	ruleext->r.sw_assisted = !cls->common.skip_sw;
++
+ 	return 0;
  }
  
-+/* A listener changed between unbound and device-bound: update the count
-+ * of device-bound listeners in its bucket.
-+ */
-+void inet_listen_bound_change(struct sock *sk, int delta)
+@@ -1208,6 +1294,9 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
+ 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
+ 	ruleext->r.tag = cls->cookie;
+ 	ruleext->r.type = TC_SETUP_CLSFLOWER;
++	/* Align with sja1105 */
++	ruleext->r.stat_pkt_mode = true;
++	ruleext->r.laststat = 0;
+ 	return 0;
+ }
+ 
+@@ -1281,6 +1370,45 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
+ 	return UINT_MAX;
+ }
+ 
++static int
++yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
++		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
 +{
-+	struct inet_listen_hashbucket *ilb2;
++	const struct yt921x_acl_blk *aclblk;
++	struct yt921x_acl_rule *aclrule;
++	unsigned int statid;
++	unsigned int binid;
++	unsigned int blkid;
++	unsigned int entid;
++	u64 diff;
++	u64 stat;
++	int res;
 +
-+	if (sk->sk_state != TCP_LISTEN || sk_unhashed(sk))
-+		return;
++	entid = yt921x_acl_find(priv, type, tag, ports_mask);
++	if (entid == UINT_MAX)
++		return -ENOENT;
 +
-+	ilb2 = inet_lhash2_bucket_sk(tcp_get_hashinfo(sk), sk);
-+	spin_lock(&ilb2->lock);
-+	WRITE_ONCE(ilb2->bound, ilb2->bound + delta);
-+	spin_unlock(&ilb2->lock);
++	blkid = entid / YT921X_ACL_ENT_PER_BLK;
++	binid = entid % YT921X_ACL_ENT_PER_BLK;
++	aclblk = priv->acl_blks[blkid];
++	aclrule = aclblk->rules[binid];
++
++	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
++		return -EOPNOTSUPP;
++
++	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
++	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
++	if (res)
++		return res;
++
++	diff = stat - aclrule->laststat;
++	aclrule->laststat = stat;
++	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
++			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
++			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
++	return 0;
 +}
 +
- static bool inet_bind2_bucket_match(const struct inet_bind2_bucket *tb,
- 				    const struct net *net, unsigned short port,
- 				    int l3mdev, const struct sock *sk)
-@@ -1305,6 +1340,7 @@ void __init inet_hashinfo2_init(struct inet_hashinfo *h, const char *name,
- 
- 	for (i = 0; i <= h->lhash2_mask; i++) {
- 		spin_lock_init(&h->lhash2[i].lock);
-+		h->lhash2[i].bound = 0;
- 		INIT_HLIST_NULLS_HEAD(&h->lhash2[i].nulls_head,
- 				      i + LISTENING_NULLS_BASE);
- 	}
-diff --git a/net/ipv6/inet6_hashtables.c b/net/ipv6/inet6_hashtables.c
-index 1eea584d80df..ecebac66ba0c 100644
---- a/net/ipv6/inet6_hashtables.c
-+++ b/net/ipv6/inet6_hashtables.c
-@@ -192,18 +192,33 @@ static struct sock *inet6_lhash2_lookup(const struct net *net,
- 		const unsigned short hnum, const int dif, const int sdif)
+ static int
+ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
  {
- 	struct sock *sk, *result = NULL;
-+	bool result_bound = false, unbound_reuse = false;
- 	struct hlist_nulls_node *node;
- 	int score, hiscore = 0;
+@@ -1413,9 +1541,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
+ 	}
  
- 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
-+		bool bound = sk->sk_bound_dev_if;
-+
-+		/* A matching device-bound socket is always preferred over an
-+		 * unbound one.
-+		 */
-+		if (!bound && (result_bound || unbound_reuse))
-+			continue;
-+
- 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
--		if (score > hiscore) {
-+		if (score > hiscore || (score > 0 && bound && !result_bound)) {
- 			result = inet6_lookup_reuseport(net, sk, skb, doff,
- 							saddr, sport, daddr, hnum, inet6_ehashfn);
--			if (result)
-+			/* Without device-bound listeners in the bucket, the
-+			 * pick of the first matching reuseport group is final.
-+			 */
-+			if (result && (bound || !READ_ONCE(ilb2->bound)))
- 				return result;
- 
--			result = sk;
-+			unbound_reuse = !!result;
-+			if (!result)
-+				result = sk;
-+			result_bound = bound;
- 			hiscore = score;
+ 	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
+-		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
+-				    aclrule->action[0]),
+-			  priv->meters_map);
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
++				      aclrule->action[0]),
++			    priv->meters_map);
++	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
++				      aclrule->action[0]),
++			    priv->flowstats_map);
+ 	priv->acl_masks[blkid] &= ~aclrule->mask;
+ 	kvfree(aclrule);
+ 	if (!priv->acl_masks[blkid]) {
+@@ -1431,10 +1563,12 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	       struct netlink_ext_ack *extack)
+ {
+ 	unsigned int entscnt = hweight8(ruleext->r.mask);
++	unsigned int warn_msg = ruleext->warn_msg;
+ 	struct yt921x_acl_rule *aclrule;
+ 	struct yt921x_acl_blk *aclblk;
+ 	bool use_trap = false;
+ 	unsigned int meterid;
++	unsigned int statid;
+ 	unsigned int binid;
+ 	unsigned int blkid;
+ 	unsigned int entid;
+@@ -1467,6 +1601,38 @@ yt921x_acl_add(struct yt921x_priv *priv,
  		}
  	}
-
+ 
++	if (!ruleext->stat_applicable) {
++		statid = YT921X_FLOWSTAT_NUM;
++	} else {
++		statid = find_first_zero_bit(priv->flowstats_map,
++					     YT921X_FLOWSTAT_NUM);
++		if (statid < YT921X_FLOWSTAT_NUM) {
++			u32 zeros[2] = {};
++
++			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
++			       YT921X_FLOWSTAT_CTRL_EN;
++			if (ruleext->r.stat_pkt_mode)
++				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
++			res = yt921x_reg_write(priv,
++					       YT921X_FLOWSTATn_CTRL(statid),
++					       ctrl);
++			if (res)
++				return res;
++
++			res = yt921x_reg64_write(priv,
++						 YT921X_FLOWSTATn_STAT(statid),
++						 zeros);
++			if (res)
++				return res;
++		} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "No more flowstats, but HW stats requested");
++			return -EOPNOTSUPP;
++		} else if (!warn_msg) {
++			warn_msg = YT921X_ACL_WARN_HW_STATS_EXHAUSTED;
++		}
++	}
++
+ 	/* Prepare acl block ctrlblk */
+ 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
+ 	binid = entid % YT921X_ACL_ENT_PER_BLK;
+@@ -1507,6 +1673,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
+ 	else
+ 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
++	if (statid < YT921X_FLOWSTAT_NUM)
++		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
++				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
+ 
+ 	/* Activate ACL if needed */
+ 	ctrl = 0;
+@@ -1535,8 +1704,36 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		priv->ports[o].acl_cnt++;
+ 
+ 	if (meterid < YT921X_METER_NUM)
+-		set_bit(meterid, priv->meters_map);
++		__set_bit(meterid, priv->meters_map);
++	if (statid < YT921X_FLOWSTAT_NUM)
++		__set_bit(statid, priv->flowstats_map);
+ 	priv->acl_masks[blkid] |= aclrule->mask;
++
++	/* Warn after every fallible step, so a failure does not carry an
++	 * unrelated warning message.
++	 */
++	switch (warn_msg) {
++	case YT921X_ACL_WARN_HW_STATS_MIXED:
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Mixing HW stats types for actions is not supported");
++		break;
++	case YT921X_ACL_WARN_HW_STATS_UNSUPPORTED_TYPE:
++		NL_SET_ERR_MSG_MOD(extack, "Unsupported action HW stats type");
++		break;
++	case YT921X_ACL_WARN_HW_STATS_UNAVAILABLE:
++		NL_SET_ERR_MSG_MOD(extack,
++				   "HW stats not available for rules that may drop frames");
++		break;
++	case YT921X_ACL_WARN_HW_STATS_SW_COUNTED:
++		NL_SET_ERR_MSG_MOD(extack,
++				   "HW stats disabled, otherwise software would double count");
++		break;
++	case YT921X_ACL_WARN_HW_STATS_EXHAUSTED:
++		NL_SET_ERR_MSG_MOD(extack,
++				   "No more flowstats, HW stats disabled");
++		break;
++	}
++
+ 	return 0;
+ 
+ err:
+@@ -1548,6 +1745,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	return res;
+ }
+ 
++int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress)
++{
++	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
++	int res;
++
++	mutex_lock(&priv->reg_lock);
++	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
++			      BIT(port), &cls->stats);
++	mutex_unlock(&priv->reg_lock);
++
++	return res;
++}
++
+ int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress)
+diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
+index cc53f148d690..9e50285d66f6 100644
+--- a/drivers/net/dsa/motorcomm/tc.h
++++ b/drivers/net/dsa/motorcomm/tc.h
+@@ -299,6 +299,16 @@ enum yt921x_udf_type {
+ #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
+ #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
+ #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
++#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
++#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
++#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
++#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
++#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
++#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
+ 
+ #define YT921X_MIRROR			0x300300
+ #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
+@@ -349,7 +359,10 @@ struct yt921x_acl_rule {
+ 	enum tc_setup_type type;
+ 
+ 	u32 action[3];
+-	bool sw_assisted;
++	u64 laststat;
++
++	bool sw_assisted:1;
++	bool stat_pkt_mode:1;
+ 
+ 	u8 mask;
+ 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
+@@ -368,6 +381,9 @@ int
+ yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
+ 			 enum tc_setup_type type, void *type_data);
+ int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress);
++int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress);
+ int
 -- 
-2.43.0
-
+2.53.0
 
