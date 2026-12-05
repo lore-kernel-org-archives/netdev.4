@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473115;
-	b=brtHkD15TMvPnmz9hgAK1Z4u0oLKVBC59sAHeyc3nr87CAkmqEpJ5OQUFGIAlOk2/Brz
-	 hUfbWcU9S2cq6f0ZnBhRKjx6E5Z4NtA90AsC3vbXhgRHlPZWXni/krcBWUSmcksbsFUN8
-	 V+RRG3RXsXq6Gk1md+fSo57uVmohYq6WzulII/EiYKYrutAd/S14fLHj49xXbh320SBA2
-	 ushjmeCYT3MFvSK2LDo7Mwosxj9IQTxWxCwCCpdFTvCKe2RaHd2U9JCrvYWzoX1OUIhtv
-	 iMRsGhH1M8Fdqcjl4Kcz16xZ4cHyosG4jkWr2R3nVG+T3AjCV5a0eE88CVE2YbPKVXA==
+	t=1796473110;
+	b=ThP+VU1NbOP7pCsP7bI7y3IU8zCdAJdbfuMSTarlWOmT4/u9x97O45oV/lnlGq95IA1i
+	 8U+oI+HN+7HItXarGdvQMbfq7sBcgmT2IggR9BYqpS5bPMOBS6/6U37niWxkA0tw+CEVN
+	 F9H8enUcMsLe60znP1avCh8E7+Fv5cCqbbPwg+ysOm6fcoXdXflgAqJER5Meubd82rWxF
+	 MK5/ivyvuyXaoH/Sy+ElE7Anq8NiCafrd1rspNYDgyAtL1EfM8TfXo6Mt2tAxuVfQLMnW
+	 njnRR0qTKIL21rcV7mb9eJcNSapu3jCcgBN49w+B3rIdzU8/HLhgMsYjH0ZghXVkdRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473110;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nL7199qu4KhLqXPhUGywa0akk4OhDmXvVcIBrJM8o5g=;
-	b=DHX65sCLeSPGSuKLXOSFkq+M9SzrUA4tJ+kaxl7fGoetywgkSsES8rA1veWdbxGzvAUw
-	 Zf2a0+Zauejhd3jP0MJzWRx2sFGf/d4zhVH1bkYgNrzTHWUz3DWdT1lHHoV49a/wf9jaS
-	 YpKDiuIVyf/Ie6wHlYPHAuCaGGXjuFUENeLOBR+e9UnQcVrjpZ/vZyVR1ORKRBvpODuwg
-	 tT9YFjl0W+e2grZsJt5bqR4XN3RurLcETHgmQp8T/fhSjrNRQLtSd7ea8rf/IixTWlQ/d
-	 QQoBW9tF7vGjpF+yYYoia9pH0KFdberF6r4cPUfmr/81qNDwPWcqaJ+f8Vh8R0K/WSg==
+	bh=aM2YhzBOAV+xGxciMJxQX+h8JylkvfJg3mMIA1fZqLw=;
+	b=Dw8DYBvcj26SrjuqCZoh5p8D1v+b8kfwPouzPB+F9KTsyQUVA2lnYkiLjeBTgIkA3jYR
+	 kWG4RDTkaLyEUTL4WNIUnWEjYlbwG3G4fgtaK2K542YL0hu0xML/VXMyEJFTrN4HM1Lg8
+	 5ijqudb8Dn17pz85uGcavyyR36ngzu389ldp2nMMhJmNoRt8afg0JUAQ8v/URBT2yYSIW
+	 t7qxppXX18iqI49uwFnJ1hKihiiBHWYRRjhVR/5khyHXZGuRq/dZO64hulNrDZ/2A5vPA
+	 jTYHFU1Cp0R+5k+GSwm4mpctl0Es36SRsbI8ZpJnw3xZICbbFy1IGCZihd/kdESL1DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKyMWgLR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZSDHnT0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02917606A6B6;
-	Sat,  5 Dec 2026 12:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C65C606A334;
+	Sat,  5 Dec 2026 12:18:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKyMWgLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04911F00A25;
-	Sat,  5 Dec 2026 12:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZSDHnT0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6521F0092B;
+	Sat,  5 Dec 2026 12:18:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473114;
-	bh=nL7199qu4KhLqXPhUGywa0akk4OhDmXvVcIBrJM8o5g=;
+	s=k20260515; t=1796473109;
+	bh=aM2YhzBOAV+xGxciMJxQX+h8JylkvfJg3mMIA1fZqLw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fKyMWgLRkYzDJkeQduDv/nRjjemT+1kfPMgYtb+ATHwhjhFQ616R55FJZwMa/EZRP
-	 2b/jZ1RRvqmO5HxY0RLQxcGqkW61aumRogia6i+XRyFnKeNPinejMoKwAGZ6OziUDm
-	 5mQVpkI7zstv1/UtpY82bIDA6zp6XyRKXy1MJCzHAr8UlBZKhDJklwF5oUH6czaskd
-	 Vf4vHIHOjDkrgxH6IoSsdC2n7rLDujqdD1kIpiHEJHCEyrag+A/cMQlfyDdlf3X25b
-	 epdOGzKXkNTPChmin/pSkLx7exoGtTyr5eK6UdXcMJ3huLGYYviHziWusW2nQWb7QD
-	 nAuo90fomUiww==
-Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
+	b=OZSDHnT0C2sd9gZI+ZiNU9TUa/4r9xLbZ/2zTo7j1Nw3obMVsks1lnxoxJ+tIkWeP
+	 lrIQqebklp0H966z7o/klVtfJwohXPiMceITBsTG2vnOfBySX3PTUXrTs5DGveEIG1
+	 qBf5+WT/Z7d1ZxfW4Erci/xOil//YcecM48NJqwg26IYxrpZalzdKLDd5sEStdOHJp
+	 Vzn0jVMkCfl+292ZTPCpcznN0MVxbvHfZMCpG6II6WfElSHeRoU+jjp2Rw0vDNcx80
+	 yEQv5X5Zu6uO5+1x8qXeMkKTPIAIG2MfeSAbD1edUzLouMM+jTb7KuqXx6OcGYK4BW
+	 IPCygrh88uOLA==
+Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
+ to a net_device
 From: netdev-bot+sashiko@kernel.org
 To: maxime.chevallier@bootlin.com
 Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
@@ -55,10 +56,10 @@ Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
  dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
  f@lex.la
-Date: Sat, 05 Dec 2026 12:18:32 +0000
-Message-ID: <179647311238.3146.3730324098600663207@kernel.org>
-In-Reply-To: <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
+Date: Sat, 05 Dec 2026 12:18:27 +0000
+Message-ID: <179647310752.3146.1046625871089751112@kernel.org>
+In-Reply-To: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,10 +73,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 · Medium: 3 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,296 +84,283 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When a port switch fails, nothing is selected and the mux core
-  never retries.
-- [Medium] net: phy: phy_mux_detach() races with unregister, free, and
-  attach
-- [Low] This patch changes phy_mux_start() from synchronous to deferred
-  selection without saying so.
-- [Low] In include/linux/phy_mux.h, the kernel-doc for struct
-  phy_mux_port::interface says "The MII mode the link runs in when this…
-- [Low] net: phy: commit message overstates auto-mux scope and omits
-  design
+- [Medium] Only the parent's optional pops->detach can undo an attach.
+- [Medium] At this commit phy_mux_detach() takes no lock and asserts
+  none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
+- [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
+- [Low] The commit message and kernel-doc describe things this commit
+  does not contain.
+- [Low] The patch deletes the still-accurate kernel-doc line "The mux
+  still has to be freed with phy_mux_free()" from phy_mux_unregister().
+- [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
+  phy_attach_direct() for every muxed PHY, across device_link_add(), and…
 
 --
 
-net: phy: phy_mux: Support SFP cage ports
+net: phy: phy_mux: Allow attaching a mux to a net_device
 
-This adds SFP cage ports to the phy_mux core, with at most one SFP cage
-per mux. It tracks whether each port is available and lets a port take
-precedence over the others. Port selection moves into a work item, and
-phy_mux_port_set_available() switches ports when a module is inserted or
-removed.
+This commit adds fwnode_phy_mux_attach() and phy_mux_detach(), so a mux
+can be attached to a net_device. A parent, later phylink, can register
+attach and detach callbacks. Every PHY behind the mux is attached to the
+netdev with its link change callback overridden, and a device link is
+added from the netdev's parent to the mux device.
 
 > diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
-> index 407269980edc1..de3336970bd9b 100644
+> index e259eb4e271a0..691bca09e0af1 100644
 > --- a/drivers/net/phy/phy_mux.c
 > +++ b/drivers/net/phy/phy_mux.c
 
 [ ... ]
 
-> @@ -122,6 +129,109 @@ static const struct phy_mux_port_ops phy_mux_phy_power_ops = {
+> @@ -16,12 +18,196 @@ struct phy_mux {
 
 [ ... ]
 
-> +static void phy_mux_state_machine(struct work_struct *work)
+> +static void phy_mux_phy_link_change(struct phy_device *phydev, bool up)
 > +{
-> +	struct phy_mux *mux = container_of(work, struct phy_mux, state_work);
-> +
-> +	rtnl_lock();
-> +
-> +	switch (mux->state) {
-> +	case PHY_MUX_STOPPED:
-> +		break;
-> +
-> +	case PHY_MUX_STARTED:
-> +		phy_mux_select(mux, phy_mux_choose_port(mux));
-> +		break;
-> +	}
-> +
-> +	rtnl_unlock();
 > +}
 
 [ ... ]
 
-> +void phy_mux_port_set_available(struct phy_mux_port *port, bool available)
-> +{
-> +	struct phy_mux *mux = port->mux;
+> + * All the PHYs behind the mux are looked up and attached to @dev, and stay
+> + * attached until phy_mux_detach(). The parent only gets to use the one that
+> + * is selected.
+
+[ ... ]
+
+> +		ret = phy_attach_direct(dev, port->phydev, phy_flags,
+> +					port->interface);
+> +		if (ret) {
+> +			phy_mux_port_unbind_phy(port);
+> +			goto err_detach;
+> +		}
 > +
-> +	ASSERT_RTNL();
-> +
-> +	if (port->available == available)
-> +		return;
-> +
-> +	port->available = available;
-> +
-> +	if (available && mux->state == PHY_MUX_STARTED) {
-> +		phy_mux_select(mux, phy_mux_choose_port(mux));
-> +		return;
+> +		port->phydev->phy_link_change = phy_mux_phy_link_change;
+> +		port->attached = true;
+> +		has_phys = true;
 > +	}
-> +
-> +	phy_mux_trigger(mux);
-> +}
-
-[Severity: Low]
-The last sentence of the changelog says this patch implements the
-automatic mux, but only the core side is here. The mii-mux-auto driver
-and the parsing of the takes-precedence property only arrive later in
-the series, in drivers/net/phy/mux/mii_mux_auto.c. Nothing in this
-patch sets port->has_precedence either; phy_mux_choose_port() reads
-it, and setting it is left to an init_port callback.
-
-Could the changelog say this adds what an auto-mux driver needs,
-rather than the auto-mux itself?
-
-It also doesn't explain the split in phy_mux_port_set_available().
-When a port becomes available on a started mux, phy_mux_select() runs
-synchronously, under the caller's rtnl, and the parent's select and
-deselect ops are called from inside phy_mux_port_set_available().
-When a port becomes unavailable, the selection is deferred to
-state_work, which takes rtnl again later from
-system_freezable_power_efficient_wq. So for the SFP port, a module
-insertion switches the mux before the call returns, while after a
-module removal the SFP port stays current_port until the worker runs.
-
-Is there a reason the two directions need to differ? Either way, could
-the commit message and a comment above that branch explain it, so
-parent drivers know which of their callbacks can run from within
-phy_mux_port_set_available()?
 
 [Severity: Medium]
-This isn't introduced here, but since phy_mux_free() is touched: what
-serializes phy_mux_detach() against phy_mux_unregister() and
-phy_mux_free()?
+phy_attach_direct() does more than set dev->phydev. When the PHY has a
+downstream SFP cage, it also does this:
 
-phy_mux_detach() takes neither phy_mux_mutex nor rtnl, and its
-kernel-doc allows calling it without rtnl when the mux is stopped.
-phylink_destroy() does that later in this series. phy_mux_unregister()
-drops phy_mux_mutex right after list_del(), then only takes rtnl
-before testing mux->netdev and mux->pops and calling
-mux->pops->detach(mux, mux->parent_priv). fwnode_phy_mux_attach()
-serializes phy_mux_attach() with phy_mux_mutex only.
-
-So with the MAC driver and the mux driver unbound at the same time:
-
-CPU0 (MAC unbind)              CPU1 (mux unbind)
-phylink_destroy()
-  phy_mux_detach()
-    mux->netdev is set
-                               phy_mux_unregister()
-                                 rtnl_lock()
-                                 mux->pops->detach()
-                                   phy_mux_detach()
-                                 rtnl_unlock()
-                               phy_mux_free()
-                                 kfree(mux)
-    phy_mux_detach_phys(mux)
-    mux->pops = NULL
-
-Both sides can run phy_mux_detach_phys() and device_link_del(), giving
-a double phy_detach()/put_device(). CPU1 can also see mux->pops set and
-then call through it after CPU0 has cleared it, or pass a parent_priv
-the parent already freed. struct phy_mux has no refcount, so
-phy_mux_free() can destroy the ports and kfree(mux) while CPU0 is
-still writing to them. The disable_work_sync() added here only waits
-for state_work.
-
-The device link from phy_mux_attach() is DL_FLAG_STATELESS, so it does
-not make the driver core unbind the MAC before the mux either.
-
-Attach vs detach has the same problem, since the two paths hold
-different locks (or none) while updating mux->netdev, mux->pops,
-mux->devlink, port->attached, port->phydev and phydev->mux_port.
-
-This needs root to unbind both devices, but nothing later in the
-series adds locking or a refcount. Should phy_mux_detach() and
-phy_mux_unregister() share a lock held across the whole teardown, or
-should struct phy_mux be refcounted while a parent is attached? Would
-a managed device link be enough to guarantee the unbind ordering?
-
-[Severity: Medium]
-What happens when the switch to the new port fails?
-
-phy_mux_state_machine() and phy_mux_port_set_available() both ignore the
-return value of phy_mux_select(). phy_mux_select() deselects the old port
-before it tries the new one, and nothing is rolled back:
-
-phy_mux_select() {
+drivers/net/phy/phy_device.c:phy_attach_direct() {
     ...
-	if (mux->current_port) {
-		__phy_mux_deselect_port(mux, mux->current_port);
-		mux->current_port = NULL;
-	}
-    ...
-	ret = __phy_mux_select_port(mux, port);
-	if (ret)
-		return ret;
+	if (dev) {
+		phydev->attached_dev = dev;
+		dev->phydev = phydev;
+
+		if (phydev->sfp_bus_attached)
+			dev->sfp_bus = phydev->sfp_bus;
     ...
 }
 
-For a PHY port, __phy_mux_deselect_port() also calls phy_suspend()
-through phy_mux_phy_power_down() and clears netdev->phydev.
+The sysfs link creation is skipped when phydev->mux_port is set, but
+this assignment is not. phy_mux_attach() then resets dev->phydev to
+NULL and leaves dev->sfp_bus as it is.
 
-The phylink parent added later in this series makes the switch back to
-copper after an SFP module removal reachable:
+Suppose one of the muxed PHYs has its own SFP cage, through an sfp
+property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
+Attaching the mux then overwrites whatever dev->sfp_bus already held.
+That could be the mux SFP cage that phylink_register_mux_sfp() sets up
+later in the series, or another muxed PHY's cage.
 
-phylink_sfp_module_remove()
-  phy_mux_port_set_available(sfp, false)
-    phy_mux_trigger()
-      phy_mux_state_machine()
-        phy_mux_select()
-          __phy_mux_deselect_port(SFP)
-          __phy_mux_select_port(PHY)
-            phylink_mux_select()
-              phylink_bringup_phy()
+dev->sfp_bus would then point at the SFP bus of a PHY that may not be
+selected. ethtool -m would read the wrong module, and
+phy_link_topo_add_phy() would record the wrong parent_sfp_bus for a
+copper module plugged into the mux cage.
 
-phylink_bringup_phy() can fail in phylink_validate_phy(). It can also
-fail when phy_eee_rx_clock_stop() hits an MDIO error, or return -EBUSY if
-pl->phydev is still set.
+Deselected PHYs stay attached with attached_dev == dev. So
+phy_sfp_attach() and phy_sfp_detach() on any muxed PHY keep rewriting
+or clearing dev->sfp_bus, whichever port is selected.
 
-A PHY port's available flag is set once in phy_mux_register_port() and
-never changes. A repeated phy_mux_port_set_available() call with the same
-value returns early.
+On the way out, neither the err_detach unwind in phy_mux_attach() nor
+phy_mux_detach() restores dev->sfp_bus, so the mux cage's entry is
+lost. Once phy_detach() has cleared attached_dev, phy_sfp_detach() can
+no longer clear dev->sfp_bus either. If the PHY and its SFP socket are
+then unbound while the netdev stays registered, dev->sfp_bus is left
+dangling for the next ethtool -m.
 
-Can this leave current_port NULL, with no port selected while the copper
-cable is still connected, and nothing retrying until ifdown/ifup or the
-next SFP event? Should the error at least be logged, or should
-phy_mux_choose_port() fall back to another available port?
+The Turris Omnia description later in the series has no SFP cage
+behind the muxed 88E1514, so it doesn't hit this. Nothing in the
+series prevents such a topology, though.
 
-Before this patch, phy_mux_select() was only called with current_port
-NULL from phy_mux_start(), or with port NULL from phy_mux_stop(). A
-deselect followed by a failed select could not happen then.
+Should phy_attach_direct() and the phy_sfp_attach()/phy_sfp_detach()
+upstream ops skip dev->sfp_bus when phydev->mux_port is set? The mux
+selection path could then own dev->sfp_bus for the selected port.
+Alternatively, should phy_mux_attach() reject muxed PHYs that have a
+downstream SFP bus until that is handled?
+
+[Severity: Low]
+The commit message says the parent registers callbacks "to be notified
+when switching occurs". The phy_mux_attach() kernel-doc says "The parent
+only gets to use the one that is selected".
+
+In this patch, struct phy_mux_parent_ops only has attach and detach, and
+the mux has no selection state. Every muxed PHY also gets the empty
+phy_mux_phy_link_change() stub in place of the phy_link_change() handler
+that phy_attach_direct() installed. As a result, link events from all
+muxed PHYs are dropped.
+
+Later in the series, "net: phy: phy_mux: Add port selection logic" adds
+select/deselect to phy_mux_parent_ops, along with current_port,
+phy_mux_select() and phy_mux_start()/stop(). Then "net: phylink: Support
+PHYs reached through a phy_mux" points the selected PHY's phy_link_change
+at phylink through phylink_bringup_phy(). Nothing calls
+fwnode_phy_mux_attach() at this commit, so there is no runtime effect.
+
+Could the commit message and kernel-doc describe only what this patch
+provides, or say that port selection arrives in a follow-up patch?
 
 [ ... ]
 
-> @@ -312,13 +422,8 @@ EXPORT_SYMBOL_GPL(phy_mux_detach);
+> +int
+> +fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
+> +		      struct net_device *dev, u32 phy_flags,
+> +		      const struct phy_mux_parent_ops *pops, void *priv)
+> +{
+> +	int ret = -EPROBE_DEFER;
+> +	struct phy_mux *mux;
+> +
+> +	mutex_lock(&phy_mux_mutex);
+> +	list_for_each_entry(mux, &phy_muxes, node) {
+> +		if (dev_fwnode(mux->dev) != fwnode)
+> +			continue;
+> +
+> +		ret = phy_mux_attach(mux, dev, phy_flags, pops, priv);
+> +		break;
+> +	}
+> +	mutex_unlock(&phy_mux_mutex);
+
+[Severity: Low]
+Here the global phy_mux_mutex stays held across phy_attach_direct() for
+each muxed PHY, across device_link_add(), and across the parent's
+pops->attach() callback.
+
+I couldn't find an in-tree path that reverses the rtnl -> phy_mux_mutex
+order:
+
+  - phy_mux_unregister() releases phy_mux_mutex before rtnl_lock().
+  - phy_attach_direct() never reaches sfp_bus_add_upstream() for these
+    PHYs.
+  - phylink_mux_attach(), added later in the series, only sets flags and
+    pointers.
+
+Would it help to note in the struct phy_mux_parent_ops kernel-doc that
+@attach runs with phy_mux_mutex held? That would warn a future parent not
+to take rtnl or re-enter the mux API from that callback.
+
+[ ... ]
+
+> +void phy_mux_detach(struct phy_mux *mux)
+> +{
+> +	if (!mux->netdev)
+> +		return;
+> +
+> +	phy_mux_detach_phys(mux);
+> +
+> +	if (mux->devlink) {
+> +		device_link_del(mux->devlink);
+> +		mux->devlink = NULL;
+> +	}
+> +
+> +	mux->pops = NULL;
+> +	mux->parent_priv = NULL;
+> +	mux->netdev = NULL;
+> +}
+
+[Severity: Medium]
+phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
+per-port attached state without taking or asserting any lock.
+phy_mux_attach() writes these fields under phy_mux_mutex. The
+check-then-call on them in phy_mux_unregister() below holds only rtnl.
+
+Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
+is being unbound. Could that race with phy_mux_unregister() and cause a
+NULL mux->pops dereference, or a double phy_detach()/put_device() on the
+muxed PHYs?
+
+"net: phy: phy_mux: Add port selection logic" later adds "Caller must
+hold rtnl when the mux was started" to the phy_mux_detach() kernel-doc.
+The in-tree phylink paths hold rtnl, with one exception:
+phylink_destroy()->phylink_detach_mux(). That call is a no-op if
+phylink_disconnect_phy() has already run, as phylink_destroy() requires.
+The stateless device_link does not order the two unbinds, though.
+
+Would an ASSERT_RTNL() in phy_mux_detach() make the requirement explicit?
+
+[ ... ]
+
+> @@ -160,14 +347,17 @@ EXPORT_SYMBOL_GPL(phy_mux_register);
+>  /**
+>   * phy_mux_unregister() - Make the mux unavailable to its parent
+>   * @mux: The mux, registered
+> - *
+> - * The mux still has to be freed with phy_mux_free().
 >   */
->  void phy_mux_start(struct phy_mux *mux)
+
+[Severity: Low]
+This isn't a bug, but the removed sentence "The mux still has to be freed
+with phy_mux_free()." still looks accurate. phy_mux_free() is still
+required and still exported.
+
+phy_mux_unregister() also now takes rtnl_lock() and calls the parent's
+pops->detach() under it. A mux provider that calls it with rtnl held
+would deadlock on rtnl_mutex.
+
+Could the kernel-doc keep the phy_mux_free() note and say that the
+function must be called without rtnl held?
+
+>  void phy_mux_unregister(struct phy_mux *mux)
 >  {
-> -	struct phy_mux_port *port;
-> -	unsigned long id = 0;
-> -
->  	mux->state = PHY_MUX_STARTED;
-> -
-> -	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
-> -	phy_mux_select(mux, port);
-> +	phy_mux_trigger(mux);
+>  	mutex_lock(&phy_mux_mutex);
+>  	list_del(&mux->node);
+>  	mutex_unlock(&phy_mux_mutex);
+> +
+> +	rtnl_lock();
+> +	if (mux->netdev && mux->pops && mux->pops->detach)
+> +		mux->pops->detach(mux, mux->parent_priv);
+> +	rtnl_unlock();
 >  }
 
-[Severity: Low]
-This changes phy_mux_start() from synchronous to deferred selection for
-every mux, PHY-only ones included. The commit message doesn't mention
-it.
+[Severity: Medium]
+Is the optional pops->detach() the only thing that can undo an attach?
+phy_mux_attach() treats the ops as optional:
 
-Before, pops->select() had run and netdev->phydev was set by the time
-phy_mux_start() returned. Now the work is queued on
-system_freezable_power_efficient_wq, and phy_mux_state_machine() takes
-rtnl_lock(). Callers of phy_mux_start() already hold rtnl, so selection
-only happens after the caller drops rtnl. On resume paths it also waits
-for the freezable workqueue to thaw.
+    if (pops && pops->attach)
+        pops->attach(mux, priv);
 
-The kernel-doc above phy_mux_start() still says:
+fwnode_phy_mux_attach() only returns an int. The parent can therefore
+only get the mux pointer that phy_mux_detach() needs through
+pops->attach.
 
- * To be called when the parent is ready to use the PHY of the selected
- * port, typically when the interface is brought up. Caller must hold rtnl.
+If pops or pops->detach is NULL, or the detach callback does not call
+phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
+calls phy_mux_port_destroy() on every port. For ports that still have
+port->attached set, that only unbinds the PHY and never calls
+phy_detach():
 
-Could the kernel-doc of phy_mux_start() and struct phy_mux_parent_ops
-say that select/deselect may now run later from a worker, or
-synchronously from phy_mux_port_set_available()?
+drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
+    ...
+	case PHY_MUX_PORT_PHY:
+		phy_mux_port_unbind_phy(mux_port);
+		fwnode_handle_put(mux_port->fwnode);
+		break;
+    ...
+}
 
-The later commit "net: phylink: Support PHYs reached through a phy_mux"
-documents this for phylink ("the first selection, which only happens
-after phylink_start()"). The core API documentation in this patch says
-nothing about it.
+Would this leak the references taken by phy_attach_direct(), the
+link_topo entry and mux->devlink? It would also leave
+phydev->attached_dev pointing at a netdev that may be freed later.
 
-The commit message also doesn't mention three other changes:
+At the end of the series, the only in-tree parent is phylink. It always
+passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
+calls phy_mux_detach(). Triggering this would take a caller that misuses
+the API.
 
-- the new init_port parameter of the exported phy_mux_fwnode_add_ports()
-- the new selection policy: the precedence port first, then the first
-  available port
-- the deferred start described above
-
-Could those be described as well?
-
-[ ... ]
-
-> diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
-> index 6a42ffff02b7b..77cf389b8c776 100644
-> --- a/include/linux/phy_mux.h
-> +++ b/include/linux/phy_mux.h
-
-[ ... ]
-
-> @@ -30,9 +31,14 @@ enum phy_mux_port_type {
->   * @type: What sits behind that port
->   * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
->   *	    mux is attached
-> - * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
-> + * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY. For
-> + *	    PHY_MUX_PORT_SFP, the port's own firmware node, carrying the sfp
-> + *	    property.
->   * @ops: How to drive that port
->   * @interface: The MII mode the link runs in when this port is selected
-
-[Severity: Low]
-Is this description still accurate for SFP ports?
-
-phy_mux_add_sfp_port() never sets port->interface, so it stays at the
-kzalloc_obj() value of 0 (PHY_INTERFACE_MODE_NA). The mii-mux binding
-forbids phy-mode on sfp ports, so there is nothing to parse. The real
-mode depends on the inserted module and isn't tracked by the mux.
-
-Should @interface be limited to PHY_MUX_PORT_PHY, like @phydev and
-@attached?
-
-> + * @available: The port can be used (e.g. an SFP module is plugged)
-> + * @has_precedence: The port is selected as soon as it is available, whatever
-> + *		  the other ports do.
->   * @attached: For PHY_MUX_PORT_PHY, the PHY is attached to the mux's netdev
->   * @selected: The port currently drives the MII
->   */
-
-[ ... ]
+Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
+alternative, phy_mux_unregister() could call phy_mux_detach() itself when
+mux->netdev is still set after the callback.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
