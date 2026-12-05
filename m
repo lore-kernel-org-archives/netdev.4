@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796493023;
-	b=RTIMEc9yeoZ2Mewxsb909PWWXY8AZ2FFWtYnoODAvkwFfgt0Fg+95wAEfVlgumGku/Fe
-	 FnzPW7BWLeGgxQtuY6UHz30pNwx9UJXSNT9cmRwO1tvcPsYBl8LdZDXWojrqOdWecgROA
-	 HmVelXz0NWAgIfrk+HXWf3Nw5snWJ+D3rSd6nl2GIHza/uPg/thmyfk9C/hsr3w2S/dQx
-	 zn4++VHp/HtIaSi4mGfEo+vWx+GOsDfTOJbWV+TK96mXkLpKjEPpJoJa2MbuIpxwgr1E0
-	 gS8wdBisfcXwD33suBgF4zjAIc/oV+R/Uu+iSSj42Fri9Zh3kMr0cJobowduwqB6Ujg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493023;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796493100;
+	b=C7URNVA7qCax5Q+ADom4Coz9OQ05WNpT/+ulBmlfh2a33+jVlTyHA6JSAFIi2m5NSeeE
+	 QdGM5sZdNZZR9Ug4VyVBYPAn9HgSQU7dSCTGNZQtB88f13+Ycy5S8Nk1XJcMf1RAPJpYB
+	 TIHQJD9tMtO+GhJCX/sE8xo4TuEKK9E9jacCe4oZUr1gY08zEMBQvTqTCrM/KfvPiiRBC
+	 8ttpfS9JkJQC6A3+oeyDHEVvPjB4D/JZ5VYer0veng4uHPdlnvjV3JhTrq3XAiz97Edgk
+	 PcXER6yruKWZBotN9HIc1mfQ0624ZebHFMgixoMR7/ZN2SKhpeP/4VGJ43oH7qXoKhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493100;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-	b=cksYHZ4kiGN8VmKAoTsqiPz955ciieyv35Akjj5tKPNDA/F3Kt00VqvfoX9s43q4gHZC
-	 6KaTkTwmB/P6eilTn/pYqntNLnT2RsC6MhuNKHHmUKZJp0nf99pvPxbz/ssrxkS1UancQ
-	 biQOj1cIu2M39/lbKbTpncSBptNdto1+7VU/vki+221XdUj4xUadeoOhRCWDt8Vm6QZmk
-	 Dy8+nWrv+J1mM/izFb/dx+ykJ4dHOq9eA+Eql93WwPZ9X8WjtzxjIOgnhcuMhpzjVbMee
-	 vgnUJ6CvToQQSspEcshZjz2u84109/UuhtL0zHTMtNfOWp7xtTWSm1sqq3GiLcA4H3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
+	b=ImXAbbkUr1qBR6yocpYFPRBolSIL30c54JTgsOLVQcWC2ZKHoHon1nVyx+qyjTsFbK3G
+	 IUgcqIRIDzHH+j8ytlfJ2LjF3V/ZI4jfr+zoXnd8ISEElMG4knX+OgU02hNE04oW89oAE
+	 ZvCOdYtEpDxyt0MZ7DHPbWC3rXmeeyymH2uNmTYEZJATtLGOXNTikh4HzqmYKgdJUkBFG
+	 hvD5HS9DByP7txyD3B9XXO5ZDOt5L1ostZT9wajproi4uOdACEwt52O+78AhOzKEtuB12
+	 2VYuvp9G9FPr5iWvBZNVnwdK7jRDjKn+V2tqE8nQytJtL5uTiNCvYnqsocEU18EfOdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH;
+	arc=none smtp.remote-ip=209.85.222.52
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D2D606A332
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D2D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F70F606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F70F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIFmDG21
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-48ed188ee81so1043754fac.1
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:50:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796493022; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mXL1/qAdPak5kfUeB/98D9A8lKc+FX3I7YDvkha2RPidOkZ8EmUeLaT3IXW/16NFZD
-         1SaL7igsAGxtlSFSIFkkBfMETB1o6NoRaRJfcisq9n96VPw/cLESvJJiyzXX45CGjKau
-         U2zcRqL/UHq2ZZ0garGD5xsZa8U0iRKV56lefyfysMmrm5tmGF16HXaREHbxk075YcHP
-         nCiScc3jFvwwtoS8pgataQa97R2I/XWwnj7+lll0PPR0bd5rEuGwjC/e2Cev3U8Yvycv
-         J+C67/OCEDVDy0JgTj/N3qa++3F3KIN00hjAWSBxtRK7UyXoS6tQQ7dm8NDuWp6fHB49
-         MuXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        fh=a5oTk1yB8cha2y6kyD9e0eUQz7k0VWXMh1Lx5TpFgAo=;
-        b=cWmBk8VmQTgMXZWYnnXrS96GfCVxq/NEV/78Iza5i62S/uh2iwCZhuWHZ0pmLFko6b
-         kyTfnSDyjvUQFAsGBzRYsEv8lfz5fh51lpU65eJ0FVV193z4XItTASa/KMapO8//DKP8
-         mdoSItaxqPGMfD9dZICU3khkc4ayOiwPcbX0rCxLGoXvaMXlyElRhdM3lZ3zLOCE5m/3
-         EyDPWtwmikI9WG7fg8zusfqEI2Lyb9nLLt/1+74jydsEo12rTQUvN8rHvvXmewova2dr
-         zijx4X2dSTTe/Aiozm6vmNMzR6EfSj9G2I8+A4rueraZMvCoscQSvV4EEtNNRKfqehGU
-         vKjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99e81f5ec91so1037754241.2
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:51:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796493022; x=1797097822; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=VIFmDG21PNiXurKJEMn+A9tMec7w90idm9LMnYan5V0lfsUS/7LwemIlq6/qSx6oiL
-         TFCkWBT3rG/Jd9sS66B2uJFGphkBjJz1i9G6ei3JnCmRXkGzdIHRf3ITL8WmZgTNEzfa
-         RiBO6TFgXkaDtr0NEFZkOgQXUBIarJh5PkYYsFkVaTZJMBoJf800NnK7h/xjyrGQJj8+
-         wSu0d8WkAPol/YVgMb3io57Kl/uabHIF2iwCsj+OAARKtN98SRNTSUNE0cu0Uu41lAzl
-         n1zAf22YuE841iAbwiIjOHYGc9kmtBdOr+uhm59LfWKbhgZrIagTkiq/KSN3okk56YpS
-         YVDA==
+        d=mojatatu.com; s=google; t=1796493098; x=1797097898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
+        b=ZqAG9fbHCPym1wVRB3ncBCQb1wQ3+n94EbFT4q8iIwDUZUGefGn6y069Ib8VhdrhtQ
+         UKqWy2swWRZdUToZnCHrVHPwzaWmy/uJ7gXYyemamTAGnlhHBfhBsXNLwhMJWZcIBjSI
+         QL3CGGY5V0y3T9LVYVeWCrDWcwRPX2MRFsZlw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493022; x=1797097822;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8vUapsRfYSi9bpcYrKmNeTv8DBmONHm0HB30zvngEX4=;
-        b=t7OhVQ6BAFJDNdzbgG6xAd6pbiT0BgJr9MyPBdNBa3fiQOrTZvWUOfT6+1Ljo5qnJm
-         /ibrYrC/4eKgSIpb3FYhBk2pfW59S6VEnoaI9Z8q0Xmr+OKmmm0PeOtiyKgoUCeqNv4s
-         P+7xbpoO93kzG0SfRlRxfl+tQYxsowpGwM6wuBouJP8OOvjZi1aCEKtVGh4pegFs2Xlz
-         OYDyv5dM7cn9y16bEaBzoxXt+F7lllVdWd6ujB99UMpK1yow+3qFellaa826KlFanjQn
-         y+PmyZtvLSCX3fXzNkeakTi3DJFpLPasVcR/JtNHGtHISy4UiIc7lmpQxt62RwtiZZii
-         lbPA==
-X-Forwarded-Encrypted: i=1; AL+hErEYI2wMsIFcQ0Ff9e6XSb7SGyFuwj4MEJE+25fj7avkJaM0mRON/dxYZkiduDrSKH2GnzJ/gJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqeJL/+Q79KOO5qj3pYVhmWCl198hFNx0Wf8qd0IwnkhYbTZsY
-	kcxT9+jJiiE2BF7dlxvsFRonaknr/sHd8lgnAJvnax4BMQYjbkVuwS+/hVTpRR9LlBiaL1qAgAq
-	8ciwHErhtVinUREdM/+5Uv4Vcgk9moDQ=
-X-Gm-Gg: AZFdTZcfRDa8mZI1Xrt2FMyn394EmpUMAccXKSMcx3WTN6W5Rj4JN6APHHkDMR8FMV6
-	875ILaRulxmAIZ/MT4iOU4cXi0tiFy+Q4iJk0OVJvwq5J4/z6MsqXaTO26ofJCMdUnDEozmTQjD
-	mmVgZBKsc52GBR0frHtJW3v991ZswLa5x2asKzJBtJ1QkRh1aeNnnIWj6FFNahJT/rJ4WLMsMRh
-	Hmj3o4MQPbEwi0ojjPHIbr6thqdVxLoArxZzzaAL7SCs65Y6JEj3D62m1ArEPm9fv77yXnP+piV
-	SU9RK9kbHlP0DHqyzPbXqGqlrgYqkh4wbgak4NemJ6mqy+2/nRpdXIhxnUuxAfqF4EFsApkBX0T
-	XE8Y5GsGv3tg2SKwfbDcqLa8a+/lq27ptl6qDO9tGEN7VS1zoL9BG7We+K4PJmNC3ucqVyT3ckG
-	iZQVHmUIDRnQhaWvIid80HmjwBCvmztCA=
-X-Received: by 2002:a05:6870:2f0b:b0:475:e2e9:4f55 with SMTP id
- 586e51a60fabf-4e3d6608462mr5076824fac.35.1796493022393; Sat, 05 Dec 2026
- 09:50:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796493098; x=1797097898;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
+        b=xNr0zJ1pJZbyf7QfLttrC2bqtJO8n1mro7vfj4UiuCPNAUe6mRGn6L5zuScUlWJt/Z
+         lJvB03kiy/Z0mDw6eFNMzELyjUUVcJ8werSlKt7XtiRqPPDAP4oHqx/o+xknH9vZ30Qw
+         vELtLBG0fOAy5S/uOa0s+qVsHeYU91bgWzp6oREgKHCv8WNSFKXa+gwyTeuZRpYEqNrt
+         yZAPjTm+AXyP2x0XIiNLWuX6ZsbNxSAFWSojQFc7FoDECbIv3DlQTK4FGSOeyUDOk4Rc
+         KgwIDrizgDBW9KSqWIqESo6QwjoR7J+RGHyZsEzzrgzK8EwwawggK/e+mwd4holI9N6H
+         u2OQ==
+X-Gm-Message-State: AB4q+uHGpOtXBMkifCPN7fJMwIb5D8ryw6NDC+HOH7cMx01KlVV7gMt7
+	/T64hTOmvYwu3uM9poyw+YnTZ5UC51eVUUGX/mD+O0wLx7tdYDCYSkfP9j31hry7Q3HByjfL/b9
+	5X0u5Ef4t
+X-Gm-Gg: AZFdTZf0VXnphmRnhdkFwNmm8wFEH3RBD9a1l9cUdniQw1TYVJmGfWV2U6j5HTSFp1y
+	wsEPoSeUhyxl36cjQgRop8VEkEAdbdsJAUadnbZx6IWY43smUD5x3a+fNbSViWlq75CBad1q4W/
+	qVO1cFZmjxnJyLvBc3WHT91u5e41TGwpiGiz1O3NTtvLYLOqI8+3lqxUcLNChq7VeyOCy1sy75n
+	hh/Nug/IZwNFhEX2Hj9wVyE+MyMjhSI4U5gxkujOpotCmh65Fkve2o2qgh7H3lDP8e19hFTgMKa
+	2fLgwdWBtbbxaczWBOlvWP4W3opfH/9ljR4qwH5eZzTk6zlNWABPZq/In/avlZKS0/Lrd1jvLqs
+	o4TMf/0SCUBqHqL3PCTxbVRDbnYQxIOuSIfUwArJSttIVFV88SY6MCdYQGhf0q0sC0EWQH5EozT
+	bJRI9fj/nTRBXAxK0FhzNubLQURh+7sgsysEE/yGSzK5N7AApW7HphtJl1p1pqvMfk5ht8ag4jR
+	lLsbCbMrJdcwvYzj/byqS1zkNuc5J4v+/Dvx6TS/TiLQDsw9gLKEjMji7ChZX4uc8QB4H5jRGpS
+	C5wZyqOA6a/XsYIq2rbrfbJN9v/mX0Br+YCCXxy17sV6qwc2v7yXOUyoCoUiM/KdpR1Mr0cOOa1
+	zOPDjR4PBebWMZJmXzGY+UOPCbyudPplFCodDwzMaATBqeS4LosiQn8+DwreRiNmpIqOgTf6X
+X-Received: by 2002:a05:6122:390f:b0:5e6:82ca:c551 with SMTP id 71dfb90a1353d-5f01d110f31mr5315538e0c.22.1796493098259;
+        Sat, 05 Dec 2026 09:51:38 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.23.9])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf4d6sm3140992e0c.10.2026.12.05.09.51.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:51:37 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	bpf@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Victor Nogueira <victor@mojatatu.com>
+Subject: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for a redirected skb
+Date: Sat,  5 Dec 2026 12:51:14 -0500
+Message-ID: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,49 +100,119 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205172152.3142989-1-hjf3108@gmail.com> <179649173545.3305.17875935913926139200@kernel.org>
-In-Reply-To: <179649173545.3305.17875935913926139200@kernel.org>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 01:49:44 +0800
-X-Gm-Features: Aa3M54pB2BYr7vmtbB8baJoJkTWsds9DQJDCrWgye1vOdvfW94gBEOoReYcISyA
-Message-ID: <CABOQOSWBFS-gZSFbm0v4CD3k8+sSh=-mYjat+_N_ORWakfvKqg@mail.gmail.com>
-Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
- for RT3883 and related SoCs
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, 6 Dec 2026 at 01:28, <netdev-bot+sinfo@kernel.org> wrote:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-Only the first commit is a fix, and is obtained from the github link.
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
-Other patches do not seem to affect existing chip support, only the
-new RT3883 added here.
+Alexei Starovoitov suggested guarding the re-lookup in
+neigh_update_process_arp_queue() with the skb's device instead of changing
+every producer that steers a packet to another device. This is that guard.
+
+The issue:
+neigh_update_process_arp_queue() re-looks the neighbour up from the skb's
+dst, because shapers, eql and sch_teql can output a packet through a
+different neigh object and it has to be reinjected at the top of the path.
+A packet steered to another device by bpf_redirect_neigh(), or by an nft
+"fwd ... device" rule, is parked on that device's neighbour while its dst
+is still the route that named the device it arrived on. The lookup returns
+the neighbour of that route, so the drained frame leaves the parking
+device with the arrived-on device's source address and that route's
+neighbour as the destination.
+
+The Fix:
+Skip the lookup when skb->dev is already neigh->dev; the parking neighbour
+is the top-level one in that case and can reinject the packet itself. The
+condition never consults dst->dev: teql still takes the lookup because
+there skb->dev is the master, not the slave's neigh->dev.
+
+Some context:
+A route for one device is a normal thing to find on a frame that leaves
+another one; bpf_redirect() and mirred have always produced it, and the
+packet has to keep it for the xfrm, tunnel and lwtstate consumers further
+down. lwtstate, NBMA tunnels, the route realm and ICMP errors are
+unaffected, and the fast path does not change.
+
+Conditions to recreate the bug:
+Two network namespaces joined by two veth pairs, va/vb in the first and
+va_peer/vb_peer in the second. vb_peer carries no address, so the
+neighbour for its side stays unresolved.
+
+    ip netns add ns1
+    ip netns add ns2
+    ip link add va type veth peer name va_peer
+    ip link add vb type veth peer name vb_peer
+    ip link set va netns ns1
+    ip link set va_peer netns ns2
+    ip link set vb netns ns1
+    ip link set vb_peer netns ns2
+    ip -n ns1 link set va address 02:aa:00:00:00:01
+    ip -n ns1 link set vb address 02:bb:00:00:00:01
+    ip -n ns1 addr add 10.10.0.1/24 dev va
+    ip -n ns1 addr add 10.1.0.1/24 dev vb
+    ip -n ns2 addr add 10.10.0.2/24 dev va_peer
+    ip -n ns1 link set va up
+    ip -n ns1 link set vb up
+    ip -n ns2 link set va_peer up
+    ip -n ns2 link set vb_peer up
+    ip -n ns1 neigh replace 10.10.0.2 lladdr 02:aa:00:00:00:ab dev va nud permanent
+    ip netns exec ns1 nft add table netdev t
+    ip netns exec ns1 nft "add chain netdev t c { type filter hook egress device va priority 0; policy accept; }"
+    ip netns exec ns1 nft add rule netdev t c fwd ip to 10.1.0.2 device vb
+
+One packet to 10.10.0.2 egresses va and the rule steers it through vb to
+10.1.0.2, whose neighbour is incomplete, so it is parked there with va's
+route. A cls_bpf program returning
+
+    struct bpf_redir_neigh nh = { .nh_family = AF_INET,
+                                  .ipv4_nh = htonl(0x0a010002) };
+
+    return bpf_redirect_neigh(vb, &nh, sizeof(nh), 0);
+
+in the same hook produces the same park. Making that neighbour valid
+drains the queue:
+
+    ip -n ns1 neigh replace 10.1.0.2 lladdr 02:bb:00:00:00:cd dev vb nud permanent
+
+The single frame that leaves vb_peer carries 02:aa:00:00:00:01 as its
+source and 02:aa:00:00:00:ab as its destination instead of vb's own
+addresses.
+
+Setup needs CAP_NET_ADMIN in a user namespace of its own (unshare -Urn);
+the payload itself does not.  The bpf_redirect_neigh() arm is a
+higher-privileged alternative; the nft route above is the minimum.
+
+Fixes: 13a43d94ab02 ("neigh: Convert over to dst_neigh_lookup_skb().")
+Link: https://lore.kernel.org/netdev/DMX7RM93TMGR.AXFN4YJ55REF@gmail.com/
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+
+---
+v1 -> v2:
+- say what the guard actually tests: it is skipped when skb->dev is
+already neigh->dev and never consults dst->dev, so teql still takes the
+lookup because there skb->dev is the master, not the slave's neigh->dev.
+- add the Fixes: tag for the drain's dst-based re-lookup, and carry
+Alexei's Acked-by.
+---
+ net/core/neighbour.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/neighbour.c b/net/core/neighbour.c
+index 887d2e35cd04..219dc89716f8 100644
+--- a/net/core/neighbour.c
++++ b/net/core/neighbour.c
+@@ -1334,9 +1334,11 @@ static void neigh_update_process_arp_queue(struct neighbour *neigh)
+ 		 * the packet in the output path.  So what we need to do
+ 		 * here is re-lookup the top-level neigh in the path so
+ 		 * we can reinject the packet there.
++		 * When skb->dev is neigh->dev 'neigh' is the top-level one.
++		 * dst can be a route via another device after a redirect.
+ 		 */
+ 		n2 = NULL;
+-		if (dst &&
++		if (dst && skb->dev != neigh->dev &&
+ 		    READ_ONCE(dst->obsolete) != DST_OBSOLETE_DEAD) {
+ 			n2 = dst_neigh_lookup_skb(dst, skb);
+ 			if (n2)
+-- 
+2.43.0
+
