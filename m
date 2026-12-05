@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451025;
-	b=Umq45M923YsjDyUl2poe9WlOuzeBjwM3cXjJkxX5nsnaDJWj7UJrjxntvhCi0OYRTWF8
-	 YNHu9t7cW8bv7oaYcZKEvraGhDiHW6OQqb9kRBbPNJ+/ccKprAzUtxviZ5KIMCc/AiPg9
-	 M8y0JQ34mJ9mNIAphRtsuwhFObiyBrfbahhKGEs9oYbcJqFajflc/9Vcswe4lf+hCvvec
-	 m+mpasGT8oNsQSbWNedLnEPCTK+7uSoIsisFNNf8jLPBtJTtyepUvWR5gXM5Q435Zsnyi
-	 e9DvXAc4wmJbwFMhNkH55E+YB8z/pKWzljz/mtmxX0vP1Bdr4xFNhFFAsiySXqTvuiQ==
+	t=1796451587;
+	b=lkP0AndWW4lK4stW6xRukqJ9TvfoudoaQNzj52+tlMpi7pyxYdRRhF+FT4qTxuF03tJa
+	 OuCWh+0G9da3ofiTO6JqUZ8WuDhLQ0AZMfWqGlr+g7L/wstuqTMNNhtjoKPySYVeGrFv7
+	 AA5flVvuY4NCMMB1n2ZhhcKl9NGONVNRFwBWvsyu9U4jK6fjn6zz0/dqWBLl9bdyciZIX
+	 hPqJyQqECEL2eUQNXlk12cy8uWbKukmKLD1zKWSCAp3IMSybC4TdzR3LHBJMk0Y7wWwSL
+	 fYc8DQeKLSo+FN/D85HuofYgW7zwa6hKZO0wS58KXkoudidr2viVT/YHzyejooqWm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451587;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
-	b=v3Z0Pacq0ZK/7KNfo8eYCPb3Rf1c7EEJEFVF3a2mVBP5NIv7sZsCctktD1/05ZKXHyFe
-	 +FeSauqy4isYe0FLDRxbCWCExBVHjm2MV8vCE67XBPttPoIy2Z6/nMbPJbfiEZIFX05cS
-	 YV4hAfiNS66jE4ieXLlmXViTo4kAgyfAwt4XwqVy2aG6V6O8yEDJQl5xr9ZfaMXIQbWQ1
-	 aJjWJ41jU/ypIkmcELYhqIQ9EuS4/ZE6CVDfOiEGN6Ted6Z6UNG5zphgsoGGul6p+ShQ+
-	 C9vDAgmgK1Iw2y2h8YxmeYiF/Vl1fBW9rzSvugrtE8kGcGtzCVRI+Uv6D9vm5P/PvCA==
+	bh=47qtHBiJu6C1VX0F2Z8YuNDtzM264+QQSxtTmRI/4M0=;
+	b=ZyXz1mys0X4Rqsz4NE8kUPQjK5ANB5CV0P0DMS4eTjVUFg8D1eq7jlw8BaxPdigWkXsR
+	 L/w738QlWVu3K21yE7V1ihqaj5r/qUPwmv2y0/NiA5KecBvYi0fXERPz74wuYkNJH8a12
+	 nKnd1OeWmg+DyQ5AFY7wVD0zyf5mYUDeTRzy+zsOQQ/eoVRLjUz5UL51s3uozWDyJY8Pg
+	 GZ5UVjpvjgidh4kRN+dRYeoJu5sA41m2BrTdvx2OmHS2LbWUQhYDKbT21Ia7kv37NJCWU
+	 fgqJ6JShl9yopspVJ4TEUzhxTsbys6+Gw9nLapMze3yhRityf46LNFJgfcrwmapkP6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiw7mtBM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24A5606A322;
-	Sat,  5 Dec 2026 06:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5AB606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 06:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD521F0092B;
-	Sat,  5 Dec 2026 06:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiw7mtBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A9F1F00936;
+	Sat,  5 Dec 2026 06:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796451024;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
+	s=k20260515; t=1796451586;
+	bh=47qtHBiJu6C1VX0F2Z8YuNDtzM264+QQSxtTmRI/4M0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j1j8V7M5jnH08XkTgCzj9BFxOLAA4CvGAh88WS6Qkg61duwaX3vS1tbMqF6SX0uWF
-	 y+/2cJ4XrhLRca4jY1WuW5n01quVLTA+/eiePIMsVX+8E4d/MKagtNxv1heay/3QO0
-	 mjvXNC2/HYFinqsLMuMXe6MpWvchLUxeM7WYq1VeNY7xwMD6hjTetK410ex65HK9kc
-	 nAaphNy5dnFWjAiVE6n9nTkx90Xy0fAGNoEX9oXK8q+0VXWGifqIXWdbB5f0vRvero
-	 7qJuUGdOUlkQWZj3Ba3fOqRqetQsDMG+ES9LSyMntHVyrfBFjmkXaXQi0kfgPvjt3b
-	 HXqD8D454Auvg==
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
+	b=fiw7mtBM0/b0oC3URE6zzHX50UOT4b4PeTbH7Sh2RtmC2On0v6RNs0esxor/4l5j2
+	 NgGur6xUcKJBgb4xnqDWj/IxzVj6yXOc2qYlgZbhe17Jg0LdH+muiIytIQDqL8l/MW
+	 HWOMFfw4wuzgqdLrBhgUq/5ay3d2moFZwT6CkCBtPITyg0GPL6acFgqQ1AhCzLd0NA
+	 wrIZMAPuNGX/flSNHtpZ7AtReRrMRUBRQ8ZsB7mG3ZNobElG4GmSDau0nUzJRCJJum
+	 9JzfntxLJHEemDR0bnAwBwvewP0HplnNLB7bjDVoSeYMI96eyqO2TYmoL27uTYCscl
+	 wQppxSe5ae82g==
+Subject:
+ Re: [PATCH] net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
 From: netdev-bot+sashiko@kernel.org
-To: ms@dev.tdt.de
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
- duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
- syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
- syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Date: Sat, 05 Dec 2026 06:10:23 +0000
-Message-ID: <179645102314.3146.15283327188436489540@kernel.org>
-In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-References: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+To: mdshahid03@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Sat, 05 Dec 2026 06:19:45 +0000
+Message-ID: <179645158599.3146.11396515266545524981@kernel.org>
+In-Reply-To: <20261204061548.59242-1-mdshahid03@gmail.com>
+References: <20261204061548.59242-1-mdshahid03@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,184 +74,147 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This is fixed later in the series, so the baseline decision is
-  false.
-- [Low] The commit message relies on an ordering: "clear the flag only
-  after x25_disconnect() has reset the LCI".
+- [High] The fix is incomplete: the same uninitialized-value bug after a
+  failed TPI read of an MI1 register is still present a few lines…
+- [Low] net: cxgb: commit message misspells __t1_tpi_read() as
+  _ti_tpi_read
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch adds
-  a comment and commit-message claim that it is solved: "Process context…
+- [Low] All six call sites ignore the return value of
+  mi1_wait_until_ready(): mi1_mdio_read (subr.c:299), mi1_mdio_write…
 
 --
 
-net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+net: cxgb: fix uninitialized variable in mi1_wait_until_ready()
 
-x25_kill_by_neigh() no longer calls lock_sock() and takes the socket
-spinlock instead. Sockets that are not owned by user are disconnected right
-away. Owned sockets get X25_KILL_FLAG and are disconnected later by a new
-x25_release_cb(). While flagged, they are hidden from __x25_find_socket()
-and cannot transmit. NETDEV_DOWN also gets a new sleeping sweep,
-x25_kill_by_neigh_sync().
+This patch checks the return value of __t1_tpi_read() in
+mi1_wait_until_ready(). When the TPI read fails, the function now returns
+1 straight away, so it never tests the busy bit on an uninitialized val.
 
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index 802688d5ad568..43c606a6bfa5a 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-> @@ -200,6 +200,32 @@ static void x25_remove_socket(struct sock *sk)
->  	write_unlock_bh(&x25_list_lock);
->  }
+> diff --git a/drivers/net/ethernet/chelsio/cxgb/subr.c b/drivers/net/ethernet/chelsio/cxgb/subr.c
+> index d4488e400bc6e..bb42155d273a1 100644
+> --- a/drivers/net/ethernet/chelsio/cxgb/subr.c
+> +++ b/drivers/net/ethernet/chelsio/cxgb/subr.c
+> @@ -255,7 +255,9 @@ static int mi1_wait_until_ready(adapter_t *adapter, int mi1_reg)
+>  	do {
+>  		u32 val;
 >  
-> +/*
-> + * Process context only: wait for owners that x25_kill_by_neigh() deferred,
-> + * so no socket still uses nb once the device goes away.
-> + */
-> +static void x25_kill_by_neigh_sync(struct x25_neigh *nb)
-> +{
-
-[ ... ]
-
-> @@ -222,6 +248,7 @@ static int x25_device_event(struct notifier_block *this, unsigned long event,
->  			nb = x25_get_neigh(dev);
->  			if (nb) {
->  				x25_link_terminated(nb);
-> +				x25_kill_by_neigh_sync(nb);
->  				x25_neigh_put(nb);
->  			}
->  			x25_route_device_down(dev);
-
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. However,
-the new comment above x25_kill_by_neigh_sync() and the commit message
-both say "a sleeping sweep makes sure no socket still uses the neighbour
-on return". Does the sweep actually guarantee that?
-
-x25_route_device_down() removes the routes only after the sweep has
-finished. nb stays on x25_neigh_list until NETDEV_UNREGISTER.
-x25_connect() holds only lock_sock(sk), not RTNL:
-
-x25_connect()
-    rt = x25_get_route(&addr->sx25_addr);
-    ...
-    x25->neighbour = x25_get_neigh(rt->dev);
-
-Suppose x25_connect() gets rt before x25_route_device_down() runs, and
-sets x25->neighbour after the final pass of x25_kill_by_neigh_sync(). The
-socket then still holds nb after the sweep returns, and nothing
-disconnects it later.
-
-On NETDEV_UNREGISTER, x25_link_device_down() removes nb from the list and
-calls dev_put(dev). nb->dev holds no device reference of its own. The
-socket keeps nb until the t21 and t23 timers lead to x25_disconnect(),
-which takes about 380 seconds with the default timers.
-
-During that window, can a read of /proc/net/x25/socket access a freed
-net_device?
-
-x25_seq_socket_show()
-    if (!x25->neighbour || !x25->neighbour->dev)
-        devname = "???";
-    else
-        devname = x25->neighbour->dev->name;
-
-The old code had the same ordering: lock_sock() in x25_kill_by_neigh(),
-then x25_route_device_down(). Should the new comment and the commit
-message be changed so they only claim what the code guarantees?
-
-[ ... ]
-
-> @@ -492,10 +523,25 @@ static int x25_listen(struct socket *sock, int backlog)
->  	return rc;
->  }
->  
-> +/* Finish a link teardown that hit while the socket was owned by user. */
-> +static void x25_release_cb(struct sock *sk)
-> +{
-> +	struct x25_sock *x25 = x25_sk(sk);
+> -		__t1_tpi_read(adapter, mi1_reg, &val);
+> +		if (__t1_tpi_read(adapter, mi1_reg, &val))
+> +			return 1;
 > +
-> +	if (!test_bit(X25_KILL_FLAG, &x25->flags))
-> +		return;
-> +
-> +	/* Stay hidden from __x25_find_socket() until the LCI is reset */
-> +	if (x25->neighbour)
-> +		x25_disconnect(sk, ENETUNREACH, 0, 0);
-
-[Severity: High]
-x25_release_cb() runs from every release_sock(). That includes the
-release_sock() calls that x25_sendmsg(), x25_output() and x25_recvmsg()
-make in the middle of the syscall so they can sleep for memory or data.
-
-If x25_kill_sock() flagged the socket while it was owned, can the
-disconnect run inside one of those windows? The caller would then
-continue with x25->neighbour set to NULL:
-
-x25_sendmsg()
-  release_sock(sk)
-    x25_release_cb()
-      x25_disconnect()      /* neighbour = NULL, lci = 0, state 0 */
-      clear_bit(X25_KILL_FLAG, &x25->flags)
-  sock_alloc_send_skb()
-  lock_sock(sk)
-  ...
-  if (x25->neighbour->extended)  /* NULL dereference */
-
-The fragment loop in x25_output() has the same problem. It reads
-x25->neighbour->extended after its own release_sock()/lock_sock() pair.
-
-In x25_recvmsg(), x25_check_rbuf_owned() is called after
-skb_recv_datagram() returns. X25_COND_OWN_RX_BUSY is still set in
-x25->condition, so the call reaches x25_write_internal(sk, X25_RR).
-x25_release_cb() has already cleared X25_KILL_FLAG, so the new early
-return does not fire. x25_write_internal() then dereferences
-x25->neighbour->extended.
-
-The next commit in the series, "net/x25: re-check x25->neighbour after
-re-acquiring the socket lock", appears to add the missing checks to
-x25_sendmsg(), x25_output() and x25_recvmsg(). Could those checks be
-folded into this patch, so that this commit does not open these windows
-on its own?
-
-> +	clear_bit(X25_KILL_FLAG, &x25->flags);
 
 [Severity: Low]
-The commit message says "clear the flag only after x25_disconnect() has
-reset the LCI", and the comment above relies on that order. Is the order
-guaranteed for the lockless reader in __x25_find_socket()?
+This is a minor changelog nit. The commit message says:
 
-On the writer side, x25_disconnect() resets x25->lci with a plain store.
-It clears x25->neighbour under read_lock_bh(&x25_list_lock). The
-clear_bit() here then has no release ordering.
+  Check the return value of _ti_tpi_read before using the value
 
-On the reader side, __x25_find_socket() holds only the read side of
-x25_list_lock, which does not exclude x25_disconnect(). It does plain
-loads of lci and neighbour, followed by an unordered test_bit():
+The function whose return value this hunk now checks is __t1_tpi_read().
+It has two leading underscores and "t1" with the digit one, not
+"_ti". As written, the changelog names a symbol that does not exist.
+Anyone grepping git log for __t1_tpi_read later will not find this
+commit.
 
-    if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb &&
-        !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
+There is no runtime impact. Could you spell the function name correctly
+when you respin, preferably as __t1_tpi_read() with the trailing
+parentheses?
 
-On weakly ordered architectures such as arm64 or powerpc, can a lookup
-see the flag as cleared while still seeing the old lci and neighbour?
-If so, a frame for a new call that reused the LCI would match the old
-socket. That socket is in X25_STATE_0, so x25_process_rx_frame() would
-drop the frame.
+[Severity: High]
+Is this fix complete? The same uninitialized read after a failed TPI read
+of an MI1 register is still there a few lines further down the same MDIO
+path.
 
-Would either of these close the gap?
+__t1_tpi_read() only writes *valp when t1_wait_op_done() succeeds:
 
-  - clear_bit_unlock() (or smp_mb__before_atomic()) here, paired with
-    test_bit_acquire() in __x25_find_socket()
-  - doing the LCI reset and the flag clear under
-    write_lock_bh(&x25_list_lock)
+drivers/net/ethernet/chelsio/cxgb/subr.c:__t1_tpi_read() {
+    ...
+	if (tpi_busy)
+		pr_alert("%s: TPI read from 0x%x failed\n",
+			 adapter->name, addr);
+	else
+		*valp = readl(adapter->regs + A_TPI_RD_DATA);
+	return tpi_busy;
+}
 
-> +}
-> +
->  static struct proto x25_proto = {
->  	.name	  = "X25",
->  	.owner	  = THIS_MODULE,
->  	.obj_size = sizeof(struct x25_sock),
-> +	.release_cb = x25_release_cb,
->  };
+mi1_mdio_read() and mi1_mdio_ext_read() both declare val without
+initializing it. Neither checks the return value of the wait or of the
+final data read, and both return val unconditionally:
 
-[ ... ]
+drivers/net/ethernet/chelsio/cxgb/subr.c:mi1_mdio_ext_read() {
+	unsigned int val;
+    ...
+	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
+
+	/* Read the data. */
+	__t1_tpi_read(adapter, A_ELMER0_PORT0_MI1_DATA, &val);
+	spin_unlock(&adapter->tpi_lock);
+	return val;
+}
+
+mi1_mdio_read() follows the same pattern.
+
+Every caller ignores the new return 1 from mi1_wait_until_ready(). So
+after the TPI failure described in the commit message, execution goes
+straight on to the unchecked MI1_DATA read. The uninitialized value then
+leaves the function, where before it only fed a local busy-bit test.
+
+>From there it reaches cphy_mdio_read(), which only treats negative
+returns as errors:
+
+drivers/net/ethernet/chelsio/cxgb/cphy.h:cphy_mdio_read() {
+	int rc = cphy->mdio.mdio_read(cphy->mdio.dev, cphy->mdio.prtad, mmd,
+				      reg);
+	*valp = (rc >= 0) ? rc : -1;
+	return (rc >= 0) ? 0 : rc;
+}
+
+The PHY drivers (mv88e1xxx, mv88x201x, my3126) use that value for link,
+speed and duplex decisions. They also use it for read-modify-write of PHY
+control registers.
+
+It can also come back through t1_ioctl()->mdio_mii_ioctl() as the
+SIOCGMIIREG val_out. That would expose stack contents to a CAP_NET_ADMIN
+caller.
+
+Should mi1_mdio_read() and mi1_mdio_ext_read() check the __t1_tpi_read()
+result, or initialize val, and return a negative errno such as -EIO?
+cphy_mdio_read() already expects that. Should mi1_wait_until_ready()
+failures be propagated as well?
+
+[Severity: Low]
+This is a pre-existing issue, not one introduced by this patch, but none
+of the callers act on the new early return. All six mi1_wait_until_ready()
+call sites ignore its return value: mi1_mdio_read(), mi1_mdio_write(),
+mi1_mdio_ext_read() (twice) and mi1_mdio_ext_write() (twice).
+
+In the clause-45 paths, the INDIRECT_READ or INDIRECT_WRITE phase is issued
+even if the INDIRECT_ADDRESS phase never completed:
+
+drivers/net/ethernet/chelsio/cxgb/subr.c:mi1_mdio_ext_write() {
+    ...
+	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
+
+	/* Write the data. */
+	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_DATA, val);
+	__t1_tpi_write(adapter, A_ELMER0_PORT0_MI1_OP, MI1_OP_INDIRECT_WRITE);
+	mi1_wait_until_ready(adapter, A_ELMER0_PORT0_MI1_OP);
+	spin_unlock(&adapter->tpi_lock);
+	return 0;
+}
+
+mi1_mdio_write() and mi1_mdio_ext_write() also return 0 unconditionally.
+A PHY write that failed is therefore reported as a success.
+
+The existing busy timeout (return busy with busy set) was already ignored
+by these callers before this patch. The patch only replaces undefined
+behaviour with a fixed early return.
+
+Could this be addressed together with the fix above, by returning -EIO
+from the MDIO accessors when mi1_wait_until_ready() fails?
+
+>  		busy = val & F_MI1_OP_BUSY;
+>  		if (busy)
+>  			udelay(10);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1%40dev.tdt.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204061548.59242-1-mdshahid03%40gmail.com
