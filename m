@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481911;
-	b=zib0ST1u9m1aIy5s6rzXUrVkqqSV0b+LApFPRgPY5mFYeznU3x5DLEKnWOBFBRBjp+2q
-	 31A92m3DrySBkIcFWjPxmyoPmZGKkpj1MRBDa/uFL5YXZ1HyvrYhJ2Ls1WD6xsAtczohA
-	 U3TJryqaLWV3gOetP09St7XkVnNhMIqRWYZwIyGHRnL229JCyI3hRAUr/67zGx0Sj9EWY
-	 gONn0fjxsi19hERL63mlYg0KRju9XqGtSrtGi2wvRfD99pdXO5YcVGrokG5Zy72BHfFpd
-	 Na03w4lMXjxsYjsA5L6QRYAcLKiJ8fBFaPBekqiFDJFsIxIMMcZqGAMlkDxbIlazzrg==
+	t=1796481976;
+	b=lTjB6kwNDJjW6/C0cIH8r+2zAWYCeB3PtUkFBGZX1rayXn27zUmB144brkiQ6EHRCOoL
+	 o6Q/1SGo9rlyjnjUx0QcQRGaccfyx5Smxicf3hAN8t7hgYwJ9lVif6t1ep9Q7xiNSHgt9
+	 9aG9nxkFBfcn+zB1rmZQGU+sPSdBs3J8tjxDg9t1a8A5d2AtLqk8PHR0llCj1S1JZdsIy
+	 6A8rOwYCiYh7oTMrKtrfb1mP/kxt6RXlGthUGWr3kN2z55YSdgwcbw9n3Zs8+VOFE3bvs
+	 PBx5gNsZRpZ/RI3Y0V7xDgjFsheaWbzoI9YrMELPsTtxTMEYs32dFD1g7nmabzG89TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481911;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WRCoKbEVA6eJBTstZ5GwVycCoaeLiTAR9JWgUTEy2ps=;
-	b=K8NhChmp9HT9G1mTqK7WteWZqE1MZSy79z08FebDr3HmmY4b5TWqW5cbjd7WfeZsJ8c6
-	 DHjdJCDiXDwKMx5NLSVRg+Puv1yKOAbCi+RumXTgB0dqGYXpQySxGxfOVxc34jcbJg+Xs
-	 H7AlqBjfge7l5DWJ+XNpQxC0mz0uzozPfS29G9R9LMC4IY1udNAxXsShhJHfhvOnuhjBh
-	 nmNgSQ1OXwQQ6bGMWQfA0Q9BHHJNp0SzYGqx3BoZPpur8nPSOdGfp6FOe+Nq5AI7dZP0q
-	 xFKfgLe8wZe6BAKetlhAPAHBsafSq+57j70vucPctMLB0a7q2MHY/w4b9rY6REF5/Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481976;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4Ul2ZzKhc0XS8SY7m20H1PkHNlR3pQl7KcVaYpZrHAQ=;
+	b=WmKxvRSTtygDbEZH1AJS/GXGw5s+1+zK2bK/7KB3y1qerwn53F9cBmDFzBNcVYDu7NSj
+	 J878fedZQm9Fsl3NQrE9t6V6qMnthRjfs+WQ1EaTjiXgG49GTxZR8cg+0WMEna/sd1xWT
+	 DsRd9hxvb8Mo7Ezm75m6OTriB75zANkVc7Mdtx7JAvLdZesoKJDYZkVWuk+IVzdemCAn3
+	 pfH1edt1JXWIWQAwFoIYKcikcJ/yRyUcpqZa8TV+vLPRbnGWeEkKuBdJncvLs260pCHlI
+	 a4jiHoTj+rfN18WfQ00zkXhD3lQ1pTKxoLCVsunYwhSc3ad2CO0dRH+8cmd+aUpgR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UnPKxJC8;
-	arc=none smtp.remote-ip=79.135.106.102
-Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3t18mUK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B5E606A336;
-	Sat,  5 Dec 2026 14:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B5E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346F9606A322;
+	Sat,  5 Dec 2026 14:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UnPKxJC8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796481908; x=1796741108;
-	bh=WRCoKbEVA6eJBTstZ5GwVycCoaeLiTAR9JWgUTEy2ps=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=UnPKxJC8qziyIUDapj5amWM/3d5n/FaPd6Dn8mPml3O8f9EdkubsPF97J8Vw4698z
-	 hS8p2UVmsYZuP9gTAgkX9cLXfuo7qXr7QwZ3ZkbTd3AthNZIvRfidJpvtl77oNQBmI
-	 +TQIhPneyj/zX6C29qxbgAO5QZFAj18EeWkYV7fSKnTV6Hv6dO7sK+6/vCyFkazfgw
-	 9J/Q16IKpea8bpqzOxtXzYMpxvGKH04kMD9nL8xw4CqvP0I55egWyZ0sXYxs/1uV9U
-	 SYmLaX8d4Xoqrw4PuEEtkyGC73Fv5Cbmt78vXc7RONdhL01QTZJ2BsTkxajJEhnbeh
-	 nErRW/c3eIWyg==
-Date: Sat, 05 Dec 2026 14:45:01 +0000
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: "linux-sctp@vger.kernel.org" <linux-sctp@vger.kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH net 2/2] sctp: admit remote error notifications like received data
-Message-ID: <20261205144434.28458-2-kq5y@proton.me>
-In-Reply-To: <20261205144434.28458-1-kq5y@proton.me>
-References: <20261205144434.28458-1-kq5y@proton.me>
-Feedback-ID: 166749768:user:proton
-X-Pm-Message-ID: d89df1c418ee7f7e23b6f9acc427668a83621def
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3t18mUK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99FD1F0092B;
+	Sat,  5 Dec 2026 14:46:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796481975;
+	bh=4Ul2ZzKhc0XS8SY7m20H1PkHNlR3pQl7KcVaYpZrHAQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P3t18mUKzqTHbgGiIdsitiNlwbOABrQTlR4MldWpAg8EVia3K80ja87pSEGG3aI54
+	 EK/bUqKovxgLGy3eaM0/jo5gzm+Zz8SklIKa/1/NRFl1636tot/GDUbcSAmifM5fKM
+	 XpRE4k7hgkegjf/RUC+CBNjqzTfTVxjNcWFveVGyImdCvSDcY427ID0XvjbOWzDrRj
+	 3e6+o/iceXr9Fccn9HRsBYUmLk8PfHfec8MN9i8XvR1WwUSwtRCH7kPrtS1XTTkIOh
+	 5PifMYqMYn65+Yo6OCRhkE8VY5svnH33uELOwNBq2BqKzQBf2JF/mNPuswUj/F9s5F
+	 kw5/LRmNAa4CA==
+Subject: Re: [PATCH net-next v12 03/10] bnge: add helper functions for multi
+ RSS contexts
+From: netdev-bot+sashiko@kernel.org
+To: vikas.gupta@broadcom.com
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
+ vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
+ dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Date: Sat, 05 Dec 2026 14:46:14 +0000
+Message-ID: <179648197443.3146.16431511104934574498@kernel.org>
+In-Reply-To: <20261201132011.2705569-4-vikas.gupta@broadcom.com>
+References: <20261201132011.2705569-4-vikas.gupta@broadcom.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,138 +66,181 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-sctp_cmd_process_operr() queues one SCTP_REMOTE_ERROR notification for
-every error cause of an ERROR chunk. The notifications are charged to
-the association and the socket when they are queued, but unlike DATA in
-sctp_ulpevent_make_rcvmsg() they are never compared with sk_rcvbuf and
-their memory is never scheduled with sk_rmem_schedule(). A socket that
-subscribed to SCTP_REMOTE_ERROR and does not read its notifications
-therefore keeps every one of them, beyond its receive buffer and outside
-the SCTP memory limits.
+Critical: 0 · High: 0 · Medium: 4 · Low: 0
 
-Admit each notification as DATA is admitted: drop it when the receive
-buffer is full or when its memory cannot be scheduled. A dropped
-notification is lost, as one already is when its allocation fails.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-sctp_cmd_process_operr() also stopped at the first notification that
-could not be built, which skipped the handling of the remaining causes,
-such as an unrecognized ASCONF chunk. Keep walking the causes instead:
-sctp_ulpevent_make_remote_error() now pulls each cause off the chunk
-whether or not it builds a notification.
+- [Medium] Baseline decision is FALSE: it is fixed later in the series
+  and never reachable at any commit.
+- [Medium] Baseline decision is FALSE: the speculative precondition is
+  disproven and the code is fixed later.
+- [Medium] Baseline decision is FALSE: it is fixed later in the series.
+- [Medium] Baseline decision is FALSE: it is fixed later in the series
+  and never reachable unlocked.
 
-OpenAI Codex and Anthropic Claude assisted discovery, source analysis,
-patch preparation, and validation. The submitter reviewed the code and
-results.
+--
 
-The complete series was runtime-tested with one-to-one and one-to-many
-sockets, multiple receive-buffer sizes, both rcvbuf policies, and active
-and non-reading subscribers. The retained-memory reproducer completed
-without OOM, and notification bytes were unchanged when admission did not
-drop an event. On current net, focused W=3D1 net/sctp builds under
-allyesconfig and allmodconfig completed without warnings. Full W=3D1 builds
-were attempted but GCC 14 stopped in unmodified lockdep, x86 callthunks,
-and CODA code before completion. No upstream SCTP selftest covers
-remote-error notifications; kernel selftests were not run.
+bnge: add helper functions for multi RSS contexts
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
----
- net/sctp/sm_sideeffect.c |  6 ++----
- net/sctp/ulpevent.c      | 27 ++++++++++++++++++++++-----
- 2 files changed, 24 insertions(+), 9 deletions(-)
+This commit adds helpers to modify, restore and delete user-defined RSS
+contexts. Each context is backed by its own VNIC. It also moves the RSS
+table and hash key allocation into a new bnge_alloc_vnic_rss_table()
+helper, so the next patch can build the ethtool commands on top of it.
 
-diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 35f540fb15fc1..d855049cf2048 100644
---- a/net/sctp/sm_sideeffect.c
-+++ b/net/sctp/sm_sideeffect.c
-@@ -987,10 +987,8 @@ static void sctp_cmd_process_operr(struct sctp_cmd_seq=
- *cmds,
-=20
- =09=09ev =3D sctp_ulpevent_make_remote_error(asoc, chunk, 0,
- =09=09=09=09=09=09     GFP_ATOMIC);
--=09=09if (!ev)
--=09=09=09return;
--
--=09=09asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-+=09=09if (ev)
-+=09=09=09asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
-=20
- =09=09switch (err_hdr->cause) {
- =09=09case SCTP_ERROR_UNKNOWN_CHUNK:
-diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
-index da899e8168d91..394f776c71d13 100644
---- a/net/sctp/ulpevent.c
-+++ b/net/sctp/ulpevent.c
-@@ -375,11 +375,13 @@ sctp_ulpevent_make_remote_error(const struct sctp_ass=
-ociation *asoc,
- =09=09=09=09struct sctp_chunk *chunk, __u16 flags,
- =09=09=09=09gfp_t gfp)
- {
-+=09struct sock *sk =3D asoc->base.sk;
- =09struct sctp_remote_error *sre;
- =09struct sctp_ulpevent *event;
- =09struct sctp_errhdr *ch;
- =09struct sk_buff *skb;
- =09__be16 cause;
-+=09int rx_count;
- =09int elen;
-=20
- =09ch =3D (struct sctp_errhdr *)(chunk->skb->data);
-@@ -389,16 +391,29 @@ sctp_ulpevent_make_remote_error(const struct sctp_ass=
-ociation *asoc,
- =09/* Pull off the ERROR header.  */
- =09skb_pull(chunk->skb, sizeof(*ch));
-=20
-+=09/* One notification is queued per cause.  Admit it to the receive
-+=09 * queue as sctp_ulpevent_make_rcvmsg() admits DATA.
-+=09 */
-+=09if (asoc->ep->rcvbuf_policy)
-+=09=09rx_count =3D atomic_read(&asoc->rmem_alloc);
-+=09else
-+=09=09rx_count =3D atomic_read(&sk->sk_rmem_alloc);
-+=09if (rx_count >=3D READ_ONCE(sk->sk_rcvbuf))
-+=09=09goto drop;
-+
- =09/* Copy only this cause into the notification, not the rest of the
- =09 * chunk.
- =09 */
- =09event =3D sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp)=
-;
--=09if (!event) {
--=09=09skb_pull(chunk->skb, elen);
--=09=09goto fail;
--=09}
-+=09if (!event)
-+=09=09goto drop;
-=20
- =09skb =3D sctp_event2skb(event);
-+=09if (!sk_rmem_schedule(sk, skb, skb->truesize)) {
-+=09=09kfree_skb(skb);
-+=09=09goto drop;
-+=09}
-+
- =09sre =3D skb_put_zero(skb, sizeof(*sre));
- =09skb_put_data(skb, chunk->skb->data, elen);
-=20
-@@ -414,7 +429,9 @@ sctp_ulpevent_make_remote_error(const struct sctp_assoc=
-iation *asoc,
- =09sre->sre_assoc_id =3D sctp_assoc2id(asoc);
-=20
- =09return event;
--fail:
-+drop:
-+=09/* Pull off the cause so that the caller moves on to the next one. */
-+=09skb_pull(chunk->skb, elen);
- =09return NULL;
- }
-=20
---=20
-2.56.0
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> index d98a6196c859c..a44971a7c74d3 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> @@ -129,3 +129,116 @@ int bnge_alloc_rfs_vnic(struct bnge_net *bn)
+>  	vnic = &bn->vnic_info[BNGE_VNIC_NTUPLE];
+>  	return bnge_alloc_and_setup_vnic(bn, vnic, bn->bd->rx_nr_rings);
+>  }
+> +
+> +void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context *ctx,
+> +		     struct bnge_rss_ctx *rss_ctx,
+> +		     const struct ethtool_rxfh_param *rxfh)
+> +{
 
+[ ... ]
 
+> +	if (rxfh->indir) {
+> +		u32 i, pad, tbl_size = bnge_get_rxfh_indir_size(bd);
+> +		u32 *indir_tbl = bd->rss_indir_tbl;
+> +
+> +		if (rss_ctx)
+> +			indir_tbl = ethtool_rxfh_context_indir(ctx);
+
+[Severity: Medium]
+Where does the hardware pick up this per-context table? At this commit,
+bnge_fill_hw_rss_tbl() only handles the ntuple VNIC and the global table:
+
+    if (vnic->flags & BNGE_VNIC_NTUPLE_FLAG)
+        j = ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
+    else
+        j = bd->rss_indir_tbl[i];
+
+A context VNIC programmed through this path would get the default table,
+not the one written here:
+
+    bnge_setup_vnic()->bnge_hwrm_vnic_rss_cfg()->bnge_fill_hw_rss_tbl()
+
+None of the new helpers has a caller yet. The follow-up patch "bnge: add
+ethtool support to manage RSS contexts" adds BNGE_VNIC_RSSCTX_FLAG, a
+vnic->rss_ctx back-pointer and the matching branch in
+bnge_fill_hw_rss_tbl(). So this does not look reachable at any commit in
+the series.
+
+Could that branch be added together with this helper?
+
+> +		for (i = 0; i < tbl_size; i++)
+> +			indir_tbl[i] = rxfh->indir[i];
+> +		pad = bd->rss_indir_tbl_entries - tbl_size;
+> +		if (pad)
+> +			memset(&indir_tbl[i], 0, pad * sizeof(*indir_tbl));
+
+[Severity: Medium]
+When rss_ctx is non-NULL, can this memset() write past the end of the
+context's indirection table?
+
+pad comes from bd->rss_indir_tbl_entries, which is the size of the
+device-global table. ethtool_rxfh_context_indir(ctx) points into the
+buffer that ethtool_rxfh_ctx_alloc() sized as max(indir_size,
+ops->rxfh_indir_space).
+
+In the series this is covered. "bnge: add RXFH ethtool support" sets
+.rxfh_indir_space = BNGE_MAX_RSS_TABLE_ENTRIES and .rxfh_priv_size, and
+its only caller passes rss_ctx == NULL. "bnge: add ethtool support to
+manage RSS contexts" then changes the check to "if (pad && !rss_ctx)".
+
+Should the !rss_ctx check be part of this helper from the start?
+
+> +	}
+> +}
+> +
+> +void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rss_ctx,
+> +			  bool all)
+> +{
+> +	struct bnge_vnic_info *vnic = &rss_ctx->vnic;
+> +	int i;
+> +
+> +	bnge_hwrm_vnic_free_one(bn->bd, &rss_ctx->vnic);
+> +	for (i = 0; i < BNGE_MAX_CTX_PER_VNIC; i++) {
+> +		if (vnic->fw_rss_cos_lb_ctx[i] != INVALID_HW_RING_ID)
+> +			bnge_hwrm_vnic_ctx_free_one(bn->bd, vnic, i);
+> +	}
+
+[Severity: Medium]
+What sets the INVALID_HW_RING_ID sentinels for a context VNIC? struct
+bnge_rss_ctx lives in the zeroed ethtool private area. Nothing in this
+patch sets fw_vnic_id or fw_rss_cos_lb_ctx[] to INVALID_HW_RING_ID.
+That means this function could send VNIC_FREE and RSS_COS_LB_CTX_FREE
+for firmware id 0.
+
+vnic_id is also left at 0, which is BNGE_VNIC_DEFAULT. As a result,
+bnge_hwrm_vnic_alloc() called from bnge_hwrm_realloc_rss_ctx_vnic()
+would set VNIC_ALLOC_REQ_FLAGS_DEFAULT for a context VNIC.
+
+Nothing calls these helpers yet, and the problem is fixed later in the
+series. "bnge: add ethtool support to manage RSS contexts" adds
+bnge_init_vnic_mem() and sets
+vnic->vnic_id = BNGE_BASE_VNICS + rxfh->rss_context before any HWRM call.
+
+Could that initialization be done in this patch instead?
+
+[ ... ]
+
+> +void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
+> +{
+> +	u32 tpa_flags = bn->priv_flags & BNGE_NET_EN_TPA;
+> +	struct ethtool_rxfh_context *ctx;
+> +	unsigned long context;
+> +
+> +	xa_for_each(&bn->netdev->ethtool->rss_ctx, context, ctx) {
+> +		struct bnge_rss_ctx *rss_ctx = ethtool_rxfh_context_priv(ctx);
+> +		struct bnge_vnic_info *vnic = &rss_ctx->vnic;
+> +
+> +		if (bnge_hwrm_vnic_alloc(bn->bd, vnic, bn->bd->rx_nr_rings) ||
+> +		    bnge_hwrm_vnic_set_tpa(bn->bd, vnic, tpa_flags) ||
+> +		    bnge_setup_vnic(bn, vnic)) {
+> +			netdev_err(bn->netdev, "Failed to restore RSS ctx %d\n",
+> +				   rss_ctx->index);
+> +			bnge_del_one_rss_ctx(bn, rss_ctx, true);
+> +			ethtool_rxfh_context_lost(bn->netdev, rss_ctx->index);
+
+[Severity: Medium]
+Which lock protects this xarray walk and the erase? On failure,
+ethtool_rxfh_context_lost() calls xa_erase() and kfree() on the context.
+It also warns unless rtnl or dev->ethtool->rss_lock is held:
+
+    WARN_ONCE(!rtnl_is_locked() &&
+              !lockdep_is_held_type(&dev->ethtool->rss_lock, -1),
+              "RSS context lock assertion failed\n");
+
+This loop does not take rss_lock. With request_ops_lock, the caller may
+not hold rtnl either.
+
+There is no caller at this commit. "bnge: add ethtool support to manage
+RSS contexts" wraps the loop in mutex_lock(&bn->netdev->ethtool->rss_lock)
+in the same patch that adds the caller in bnge_open_core().
+
+bnge_clear_rss_ctxs() also walks the xarray without rss_lock. That one
+looks fine: it does not erase entries, and its only caller,
+bnge_close_core(), runs under the netdev instance lock.
+
+Would it make sense to add the rss_lock locking here, where
+bnge_hwrm_realloc_rss_ctx_vnic() is introduced?
+
+> +		}
+> +	}
+> +}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201132011.2705569-1-vikas.gupta%40broadcom.com
