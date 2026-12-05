@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796439558;
-	b=hydsF2Xoo94zZVVuVp3Gp94wCuD5bHtp6vFm85RDqT+9L23R/19VZGBhzbHcwSpv6A0F
-	 Yn6OIxqhgENf/wuur+EA96olfikJ1R3QkM5sv8vX6g0xs0U3QbfeN8ZiPRs6uoCU2Hean
-	 oRnQdXT/8YuazT6NVOqHAwH2NC/UlIhMsRt7UVMSPvm7ZZXvVw/uZPE+SEtrr2YcOsyVt
-	 UYAboesAOtR6KCzqAYZs39OLdHyhFs11vg7zJWzOQjzMSYbgvwyn/amrCuju+K/i95bfr
-	 hxW/mb6QUW14sEZjtnsucGiqtKa2VN3P56dX1eHLohKdvYGmSTY9HhGj3ej8nX+ETDg==
+	t=1796439557;
+	b=YbC4gT7QgXK1DQ8UVLnhdxtL0k370rr7Tvs66CSM5GVZWMaW0fct9NvdaKzD0iNjfeRN
+	 dXUCTRRqKq1cM9tunnAaFRLdUPYFAbkPJ2bt74KqplMGx671fnYJXxbXjWWXTn5ty0VC9
+	 aVE+RbCcvmAHak64Y0tgB4hgy6MDLPt9NfeDqQUda88MI5fX1fJ65mRjMK8Cdn9WyFFxa
+	 MtuKxnf/elRaJF5dCLYfM34dgs3Lnyf6VRHxIW0E2lgwkSuqzzIgUTBkCxT+IJYXOq1x8
+	 g5smZjQp5/xfj7081je7IFLLuHuFoF+b2GgPxPmIkwW/UQJLb2VnL1oqBF0tx59HuQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796439558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796439557;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=oDFujyeWhZJWrXRwgEXz6RHJC49l9vXrRXR366ZB+HY=;
-	b=lU/ysk3U63OsX5xgui/iQ13z+J/MR5/K6biiew/avdvShgeCRt98/9M1iGm2YQoE9Ag/
-	 whsDCpahqczJhdrfQYIURH7pD6kw74eagApERGI2c9r1ZTuRwMGTFEGkVd5sYOhjrY0gj
-	 XJjkS5LDrocqGdMvCLG804nC8ZPrwRaIfk0bbFHIe5bgdx+Wnpd+7twWo0/x4j9AEoVLb
-	 abwr536U/vFMwtjfjnyNq7gixCcQWP1kjp2CaEidrRMSiWokQnZFVE6oGEjhtaH12na1e
-	 sLbk4Lk3OJ+Km9M5EkHEvtSStpqz1hJvkyrRcRBw+PMrUBEsYJrR+EkryhyuI7ndDdg==
+	bh=S1nHgvpiLQA2h2p7peaokXsn07Ihhyy1KspaYricrpc=;
+	b=NZG8MBELmS7UMreCIcMwRGR2G8LLpzBYXtYdzfhekSAtRTcuRSCCesmbSlUtNxV+S/C6
+	 gdXsr9PyZ6gKusq87xgubLkxudkSb0Gcwd9xgdZbR7nCyJGrkPOs/GZhiUHO2blt5Zzkj
+	 U7YVl3TEFxfO6PSxtp2Wc3QVa20DzLHjcykUpWuSS9Pmuqd/KjbolAs1TT/UBqKKBv4X9
+	 KacXTRDoMTRiB7rDd8NMPaBspXryQPjSRVi9FxNU+719QC63wODG0X1h3Agfi+tYrCvTv
+	 i1QNkvauoChs8PaMp6Ql2EprvM8oZdh2TtdaPH9RDeDaOy7vz52F6EYQRE3KPWZJWng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VabC0d+k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiqsvQoX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4AC606A330;
-	Sat,  5 Dec 2026 02:59:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VabC0d+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6E81F00A10;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0EF606A322;
 	Sat,  5 Dec 2026 02:59:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiqsvQoX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48EE51F0092B;
+	Sat,  5 Dec 2026 02:59:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796439558;
-	bh=oDFujyeWhZJWrXRwgEXz6RHJC49l9vXrRXR366ZB+HY=;
+	s=k20260515; t=1796439557;
+	bh=S1nHgvpiLQA2h2p7peaokXsn07Ihhyy1KspaYricrpc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VabC0d+kWjzwl0IzxQd2Kg6VJsPTIeEmpC8YzM83r6+rZwmLugz7NDrw9eXKlxbVi
-	 rAr55XfMR0XkH1tHXJHdrGOd19glwsIPBd4+EqynlIXpmACbIp3XIRa0QPBc2igwF2
-	 JhtDUkotAcCJ8aa+HfhKvGUF5rQk1EWvA/eHS4sPfsWla1zUydYgt2mPs5CAZxyy7a
-	 SiWz/oJD5Ga87NenMSeNhF5shnn/KcoqiRcgvxhUdO8UwOO9iG2UaCJk40IxQ2AJ7o
-	 yNGMqFsquC46n8auaTlI3rJ9ccXn3mAT5l9frqj6KL5kvZ0rPq24xgswLwJj9H04tO
-	 j6Gz8d7xFQuKg==
-Subject: Re: [PATCH net-next v6 4/4] net: phy: realtek: add hardware
- timestamping for RTL8127a
+	b=FiqsvQoX/5IukYvGklZCNfVQD4jhJTGbHi7iBArIqrdU0TOhTC4LHZq2Zvc3xkgEr
+	 NEgqi0tT0Ya4W9XbFzfxIU/xik9BPRM2Dg+8zLPBIxPHMd1PaiKuPawaaQJVhmTurx
+	 smqKH6zAKBmIs4gSERjafprksADYY0ui4CBbHvYCMK6kX4Bi0wkYkxH2glYANWkFfq
+	 4Kn9gYAByxNSrp72E2xT1mmv+zImSzxeGxXAN+OV3V9KlbVhCu9MWKU6wzy64Zyfpn
+	 Zci6G7fLtRlNq4dGuVQ4GlherqAZzAahsjBzLcJTDqXXGzdUTvO1FTefegpp1/xzZr
+	 QX85K+LHCYxoA==
+Subject: Re: [PATCH net-next v6 3/4] net: phy: realtek: add PTP clock support
+ for RTL8127a
 From: netdev-bot+sashiko@kernel.org
 To: javen_xu@realsil.com.cn
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  nb@tipi-net.de, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Date: Sat, 05 Dec 2026 02:59:17 +0000
-Message-ID: <179643955720.3146.3046353645190254429@kernel.org>
-In-Reply-To: <20261204021116.66-5-javen_xu@realsil.com.cn>
-References: <20261204021116.66-5-javen_xu@realsil.com.cn>
+Date: Sat, 05 Dec 2026 02:59:15 +0000
+Message-ID: <179643955586.3146.16947658665035817468@kernel.org>
+In-Reply-To: <20261204021116.66-4-javen_xu@realsil.com.cn>
+References: <20261204021116.66-4-javen_xu@realsil.com.cn>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 8 · Low: 4
+Critical: 0 · High: 0 · Medium: 5 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,551 +76,819 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The driver only notices that the PTP block was reset when user
-  space calls rtl8127a_ptp_hwtstamp_set() again with an enabling config.
-- [Medium] rtl8127a_ptp_hwtstamp_set() starts with `if (config->flags)
-  return -EINVAL;`.
-- [Medium] rtl8127a_ptp_tx_tstamp() treats the INSR TX_TS bit as proof
-  that the pending skb has been stamped.
-- [Medium] The existing PHC ops wrap every MDIO access in
-  rtl8127a_ptp_pm_get().
-- [Medium] rtl8127a_ptp_remove() sets phydev->mii_ts = NULL and
-  immediately tears the timestamper down:…
-- [Medium] rtl8127a_ptp_rx_tstamp() always issues SEL_RX|MSGTYPE|EXEC and
-  reports the TRX_TS_TIME latch as the frame's hardware timestamp.
-- [Medium] net: phy: realtek: aux worker accesses disabled PTP block on
-  RX off or remove
-- [Medium] net: phy: realtek: rtl8127a_ptp_remove() disables hw before
-  clock unregister
-- [Low] rtl8127a_ptp_probe() installs phydev->mii_ts but never sets
-  phydev->default_timestamp.
-- [Low] rtl8127a_ptp_tx_tstamp() pairs its smp_load_acquire(&ptp->tx_skb)
-  with txtstamp's smp_store_release().
-- [Low] The enable path overwrites the whole RTL8127A_PTP_CTL register
-  with RTL8127A_PTP_CTL_TYPE_3 | BIT(12).
-- [Low] net: phy: realtek: rtl8127a_ptp_hwtstamp_disable() duplicates
-  enable helper
+- [Medium] rtl8127a_ptp_adjfine() can program a positive frequency
+  request as the largest negative adjustment.
+- [Medium] The comment on rtl8127a_ptp_pm_get() says -EINVAL means
+  'runtime PM isn't in use', and settime/adjfine/adjtime/gettimex64…
+- [Medium] PTP block state is programmed only at probe.
+- [Medium] Probe and remove have side effects the commit message does not
+  describe; it says only that 'the frequency adjustment is cleared at…
+- [Medium] net: phy: realtek: rtl8127a_ptp_pm_put() resets r8169 runtime
+  suspend timer
+- [Low] A user-visible limitation is missing from the commit message, and
+  the Kconfig help overstates MAC independence.
+- [Low] rtl8127a_ptp_remove() calls rtl8127a_ptp_hwtstamp_disable(),
+  which disables the PTP block and sets RTL8127A_PHY_RST, before…
+- [Low] PHC multi-register sequences (five CFG_TIME writes, then CLK_CFG
+  EXEC, then poll, in rtl8127a_ptp_settime/adjtime/adjfine/gettimex64)…
+- [Low] rtl8127a_ptp_hwtstamp_disable() sets RTL8127A_PHY_RST (BIT(15) of
+  VEND2 0xa640) with a read-modify-write that also writes back every…
+- [Low] net: phy: realtek: unused linux/timekeeping.h include in
+  realtek_ptp.c
 
 --
 
-net: phy: realtek: add hardware timestamping for RTL8127a
+net: phy: realtek: add PTP clock support for RTL8127a
 
-This patch registers a mii_timestamper for the RTL8127A internal PHY, so
-PTPv2 event messages over UDP get hardware timestamps in both directions.
-Timestamps are read over MDIO from the PTP aux worker. RX skbs are queued
-until their timestamp is read, and a single pending TX skb is completed
-once the hardware reports its timestamp.
+This patch registers a PTP hardware clock for the internal PHY of
+RTL8127A (RTL8261C). The clock is read, set, stepped and frequency
+adjusted through vendor MMD registers, and a driver mutex serializes
+the multi register sequences. At probe the PTP block is disabled and the
+frequency adjustment is cleared.
 
+> diff --git a/drivers/net/phy/realtek/Kconfig b/drivers/net/phy/realtek/Kconfig
+> index a741b34d193ed..feb9a7fd15820 100644
+> --- a/drivers/net/phy/realtek/Kconfig
+> +++ b/drivers/net/phy/realtek/Kconfig
+> @@ -13,4 +13,15 @@ config REALTEK_PHY_HWMON
+>  	help
+>  	  Optional hwmon support for the temperature sensor
+>  
+> +config REALTEK_PHY_PTP
+> +	bool "PTP support for Realtek PHYs"
+> +	default y
+> +	depends on PTP_1588_CLOCK && NETWORK_PHY_TIMESTAMPING
+> +	depends on !(REALTEK_PHY=y && PTP_1588_CLOCK=m)
+> +	help
+> +	  Optional PTP hardware clock support for the internal PHY of
+> +	  RTL8127A. The clock is provided by the PHY itself and can be
+> +	  read and adjusted through the PTP clock device, no support from
+> +	  the MAC driver is needed.
+
+[Severity: Low]
+Is the last sentence of this help text accurate? rtl8127a_ptp_pm_get()
+checks the runtime PM state of phydev->mdio.bus->parent, which is the
+MAC. Every PHC op returns -EBUSY while the MAC is runtime suspended.
+
+r8169 runtime suspends the MAC on link loss and after close:
+
+rtl_mac_link_down()
+    pm_runtime_idle(tp_to_dev(tp));
+
+rtl8169_runtime_idle() then schedules the suspend 10 seconds after
+carrier loss. So /dev/ptpN returns -EBUSY whenever the cable is unplugged
+or the interface has been down for a while. The series also depends on an
+r8169 change ("r8169: hold MDIO bus lock while loading firmware").
+
+This limitation is only mentioned in the v6 changelog below the "---",
+which won't end up in the applied commit. Could the commit message
+describe it, and the help text be adjusted?
+
+Whether the PHC exists at all also depends on the MAC PM state when the
+driver binds. If the PHY driver binds while the MAC is runtime suspended,
+rtl8127a_ptp_hwtstamp_disable() runs against the suspended MAC with no PM
+check. rtl8127a_ptp_adjfine(&ptp->info, 0) then returns -EBUSY, and probe
+only logs "PTP support disabled".
+
+> +
+>  endif # REALTEK_PHY
+
+[ ... ]
+
+> diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+> index a39ad18382f25..483eaf6fb6b17 100644
+> --- a/drivers/net/phy/realtek/realtek_main.c
+> +++ b/drivers/net/phy/realtek/realtek_main.c
+
+[ ... ]
+
+> @@ -3413,7 +3433,8 @@ static struct phy_driver realtek_drvs[] = {
+>  		.match_phy_device = rtl_internal_nbaset_match_phy_device,
+>  		.name		= "Realtek Internal NBASE-T PHY",
+>  		.flags		= PHY_IS_INTERNAL,
+> -		.probe		= rtl822x_probe,
+> +		.probe		= rtl_internal_nbaset_probe,
+> +		.remove		= rtl8127a_ptp_remove,
+
+[Severity: Medium]
+What restores the PTP block state after the PHY is reset or
+reinitialized? The rate and the PTP control bits are only programmed in
+rtl8127a_ptp_probe(). adjfine writes the rate to hardware but doesn't
+cache it.
+
+r8169 calls rtl8169_init_phy() from every rtl8169_up(), which covers
+open, system resume and runtime resume:
+
+rtl8169_init_phy()
+    phy_init_hw(tp->phydev);
+    phy_resume(tp->phydev);
+    r8169_hw_phy_config(tp, tp->phydev, tp->mac_version);
+    ...
+    genphy_soft_reset(tp->phydev);
+
+On system suspend without WoL, the internal PHY may also lose power. This
+driver entry has no .soft_reset, no .config_init and no PTP aware .resume
+(it uses rtlgen_resume).
+
+If any of these events reset the PTP block, would the PHC time jump and
+the rate silently fall back to the hardware default? The PTP core would
+still report ptp->dialed_frequency for clock_adjtime(modes=0).
+
+The v3 changelog ("only start it from the system time if the counter has
+been reset") suggests these resets do happen. The hwtstamp_set re-check
+added by the next patch in the series only looks at PTP_CTL_EN, not the
+rate or the time.
+
+>  		.get_features	= rtl822x_get_features,
+>  		.config_aneg	= rtl822x_config_aneg,
+>  		.read_status	= rtl822x_read_status,
 > diff --git a/drivers/net/phy/realtek/realtek_ptp.c b/drivers/net/phy/realtek/realtek_ptp.c
-> index 16ba3fe9697a0..9f82466c2b23c 100644
-> --- a/drivers/net/phy/realtek/realtek_ptp.c
+> new file mode 100644
+> index 0000000000000..16ba3fe9697a0
+> --- /dev/null
 > +++ b/drivers/net/phy/realtek/realtek_ptp.c
+> @@ -0,0 +1,382 @@
 
 [ ... ]
 
-> @@ -172,6 +214,98 @@ static int rtl8127a_ptp_write_time(struct rtl8127a_ptp *ptp,
-
-[ ... ]
-
-> +static int __rtl8127a_ptp_hwtstamp_enable(struct rtl8127a_ptp *ptp,
-> +					  bool enable)
+> +static int rtl8127a_ptp_hwtstamp_disable(struct rtl8127a_ptp *ptp)
 > +{
-
-[Severity: Low]
-This isn't a bug, but the enable == false branch of
-__rtl8127a_ptp_hwtstamp_enable() runs the same register sequence as
-rtl8127a_ptp_hwtstamp_disable():
-
-- clear SYNCE_EN in SYNCE_CTL
-- mask RX_TS and TX_TS in INER
-- clear CTL_EN in CTL
-- set PHY_RST in PHY_RST_CTL
-
-Could rtl8127a_ptp_hwtstamp_disable() take ptp->lock and call
-__rtl8127a_ptp_hwtstamp_enable(ptp, false) instead? Probe, remove and
-rtl8127a_ptp_hwtstamp_set() would then share one disable sequence, so
-a later fix to it can't end up in only one of the two copies.
-
-[ ... ]
-
-> +		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_INSR, 0xffff);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CTL,
-> +					 RTL8127A_PTP_CTL_TYPE_3 | BIT(12));
-> +	} else {
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
-> +					  RTL8127A_PTP_INT_RX_TS |
-> +					  RTL8127A_PTP_INT_TX_TS, 0);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
-> +					  RTL8127A_PTP_CTL_EN, 0);
-> +	}
-
-[Severity: Low]
-This isn't a bug, but the enable path overwrites the whole
-RTL8127A_PTP_CTL register with RTL8127A_PTP_CTL_TYPE_3 | BIT(12).
-RTL8127A_PTP_CTL_TYPE_3 is 0x003f. It quietly includes RTL8127A_PTP_CTL_EN
-plus bits 1-5, and BIT(12) has no name or comment.
-
-The disable path only clears RTL8127A_PTP_CTL_EN. Bits 1-5 and 12 stay
-set, so an off/on toggle never returns the register to a known state.
-
-Could these bits get named defines, with a note on which encapsulations
-they select? Without that, the software filters in rtl8127a_ptp_rxtstamp()
-and rtl8127a_ptp_txtstamp() can't be checked against what the hardware
-actually stamps.
-
-[ ... ]
-
-> @@ -325,6 +459,124 @@ static int rtl8127a_ptp_settime64(struct ptp_clock_info *info,
-
-[ ... ]
-
-> +/* Returns true if no TX timestamp is pending anymore */
-> +static bool rtl8127a_ptp_tx_tstamp(struct rtl8127a_ptp *ptp)
-> +{
-> +	struct skb_shared_hwtstamps hwts = {};
-> +	struct timespec64 ts;
-> +	int ret;
-> +
-> +	/* Pairs with smp_store_release() in rtl8127a_ptp_txtstamp() */
-> +	if (!smp_load_acquire(&ptp->tx_skb))
-> +		return true;
-> +
-> +	mutex_lock(&ptp->lock);
-> +
-> +	/* rtl8127a_ptp_hwtstamp_set() may have dropped it meanwhile */
-> +	if (!ptp->tx_skb) {
-> +		mutex_unlock(&ptp->lock);
-> +		return true;
-> +	}
-
-[Severity: Low]
-The smp_load_acquire() above pairs with the smp_store_release() in
-rtl8127a_ptp_txtstamp(). Does that ordering still hold for this second,
-plain read of ptp->tx_skb under the mutex?
-
-Take this sequence while the worker is blocked on ptp->lock:
-
-worker:   smp_load_acquire() sees skb A
-          hwtstamp_set(TX OFF) drops A
-          hwtstamp_set(TX ON)
-          rtl8127a_ptp_txtstamp() writes tx_msgtype and tx_start,
-          then smp_store_release(&ptp->tx_skb, B)
-worker:   mutex_lock() pairs with hwtstamp_set()'s unlock
-
-The worker's mutex acquire then orders against hwtstamp_set(), not
-against rtl8127a_ptp_txtstamp(). On weakly ordered CPUs, could the plain
-reads return B for tx_skb but A's tx_msgtype and tx_start? That would
-latch the wrong message type, or time B out immediately.
-
-Would using smp_load_acquire() for this re-check close the window?
-
-rtl8127a_ptp_do_aux_work() has a similar unlocked plain read of tx_start
-after this function returns. It races with the plain write in
-rtl8127a_ptp_txtstamp():
-
-	return time_before(jiffies, ptp->tx_start + RTL8127A_PTP_TX_POLL_FAST) ?
-	       0 : 1;
-
-KCSAN would likely flag both.
-
-> +
-> +	/* Give up if TX timestamping was turned off or nothing arrived */
-> +	if (READ_ONCE(ptp->tx_type) != HWTSTAMP_TX_ON ||
-> +	    time_is_before_jiffies(ptp->tx_start + RTL8127A_PTP_TX_TIMEOUT)) {
-> +		rtl8127a_ptp_write(ptp, RTL8127A_PTP_INSR,
-> +				   RTL8127A_PTP_INT_TX_TS);
-> +
-> +		rtl8127a_ptp_tx_complete(ptp, NULL);
-> +		mutex_unlock(&ptp->lock);
-> +		return true;
-> +	}
-> +
-> +	ret = rtl8127a_ptp_read(ptp, RTL8127A_PTP_INSR);
-> +	if (ret < 0 || !(ret & RTL8127A_PTP_INT_TX_TS)) {
-> +		mutex_unlock(&ptp->lock);
-> +		return false;
-> +	}
-
-[Severity: Medium]
-The existing PHC ops wrap their MDIO accesses in rtl8127a_ptp_pm_get(),
-whose comment says:
-
-/* The PHY is accessed through the MAC, which may be runtime suspended
- * while there is no link. Don't resume it for the PHC, fail instead.
-
-Does the aux worker need the same guard, both here and in
-rtl8127a_ptp_rx_tstamp()?
-
-This function polls INSR for up to RTL8127A_PTP_TX_TIMEOUT (15 s). r8169
-schedules a runtime suspend 10 s after carrier loss:
-
-rtl8169_runtime_idle()
-	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
-		pm_schedule_suspend(device, 10000);
-
-If the cable is pulled while a TX skb is pending, the worker keeps doing
-MDIO accesses after the MAC has entered D3hot. In that state
-r8168_phy_ocp_read() can return 0xffff as valid data, because the
-all-ones GPHY_OCP read satisfies the flag wait:
-
-	return rtl_loop_wait_high(tp, &rtl_ocp_gphy_cond, 25, 10) ?
-		(RTL_R32(tp, GPHY_OCP) & 0xffff) : -ETIMEDOUT;
-
-An INSR value of 0xffff looks like RTL8127A_PTP_INT_TX_TS is set, and the
-RDY poll in rtl8127a_ptp_egress_time() passes at once. The following
-writes are lost silently because r8168_phy_ocp_write() returns void. The
-RD-clear poll then times out, and every one of these MMIO accesses goes
-to a device in D3hot.
-
-> +
-> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_INSR,
-> +				 RTL8127A_PTP_INT_TX_TS);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_egress_time(ptp, ptp->tx_msgtype, &ts);
-> +
-> +	if (ret) {
-> +		rtl8127a_ptp_tx_complete(ptp, NULL);
-> +	} else {
-> +		hwts.hwtstamp = timespec64_to_ktime(ts);
-> +		rtl8127a_ptp_tx_complete(ptp, &hwts);
-> +	}
-
-[Severity: Medium]
-Can the RTL8127A_PTP_INT_TX_TS bit checked above belong to a different
-frame than ptp->tx_skb?
-
-That INSR bit is shared by all four event message types. Event frames the
-driver did not track also set it, for example:
-
-- frames whose clone rtl8127a_ptp_txtstamp() dropped because
-  RTL8127A_PTP_TX_IN_PROGRESS was already set, e.g. after ptp4l's own
-  tx_timestamp_timeout fired
-- frames sent without SKBTX_HW_TSTAMP
-- frames sent while tx_type was OFF but the block stayed on for RX.
-  Switching TX from OFF to ON while hw_enabled is already true does not
-  clear INSR.
-
-INSR is only cleared at enable time and here, and the worker returns
-early while tx_skb is NULL. So a stale TX_TS bit can be waiting when the
-next tracked skb arrives.
-
-rtl8127a_ptp_egress_time() then polls the per-type RDY bit through
-rtl8127a_ptp_poll(), which waits only 1 ms:
-
-	return phy_read_mmd_poll_timeout(ptp->phydev, MDIO_MMD_VEND2, reg, val,
-					 !!(val & mask) == set, 1, 1000, false);
-
-If the tracked frame has not left within that 1 ms, the -ETIMEDOUT drops
-the skb here. The function returns true, rtl8127a_ptp_do_aux_work() stops
-polling, and the 15 s timeout is never reached.
-
-If the RDY bit for that type is instead still set from an earlier
-untracked frame, would the older frame's timestamp be latched and passed
-to skb_complete_tx_timestamp() as a valid timestamp?
-
-[ ... ]
-
-> +static void rtl8127a_ptp_rx_tstamp(struct rtl8127a_ptp *ptp,
-> +				   struct sk_buff *skb)
-> +{
-> +	u8 msgtype = RTL8127A_PTP_SKB_CB(skb)->msgtype;
-> +	struct timespec64 ts;
 > +	int ret;
 > +
 > +	mutex_lock(&ptp->lock);
-> +	ret = rtl8127a_ptp_trx_ts_cmd(ptp, RTL8127A_PTP_TRX_TS_SEL_RX |
-> +					   FIELD_PREP(RTL8127A_PTP_TRX_TS_MSGTYPE,
-> +						      msgtype) |
-> +					   RTL8127A_PTP_TRX_TS_EXEC);
-> +	if (!ret)
-> +		ret = rtl8127a_ptp_read_time(ptp, RTL8127A_PTP_TRX_TS_TIME,
-> +					     &ts);
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_SYNCE_CTL,
+> +				  RTL8127A_PTP_SYNCE_EN, 0);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
+> +				  RTL8127A_PTP_INT_RX_TS |
+> +				  RTL8127A_PTP_INT_TX_TS, 0);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
+> +				  RTL8127A_PTP_CTL_EN, 0);
+
+[Severity: Medium]
+The commit message says:
+
+    The frequency adjustment is cleared at probe, setting the time is
+    left to userspace.
+
+rtl8127a_ptp_probe() also calls rtl8127a_ptp_hwtstamp_disable(). That
+clears SYNCE_EN, masks the RX/TX timestamp interrupts, clears PTP_CTL_EN
+and sets RTL8127A_PHY_RST. Could the commit message describe these side
+effects too?
+
+Nothing in this patch sets PTP_CTL_EN again. In the next patch ("add
+hardware timestamping for RTL8127a") it is only set when timestamping is
+enabled, and that patch's hwtstamp_set treats a cleared CTL_EN as a PTP
+clock reset.
+
+If PTP_CTL_EN gates the counter, is the PHC registered here stopped? That
+would contradict the "free running clock" in the commit message and leave
+this patch non-functional on its own. In the full series, the clock would
+only run while timestamping is on.
+
+Because REALTEK_PHY_PTP is default y, the SyncE disable and the PHY reset
+bit would also hit every RTL8127A user.
+
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
+> +				  RTL8127A_PHY_RST);
+
+[Severity: Low]
+Is RTL8127A_PHY_RST self-clearing? It is set with a read-modify-write
+that also writes back every other bit it read. Nothing waits for the
+reset to complete, and nothing ever clears the bit.
+
+In rtl8127a_ptp_probe(), rtl8127a_ptp_adjfine(&ptp->info, 0) runs right
+after this. It programs CFG_TIME and polls CLK_CFG EXEC with no delay.
+
+If the bit is a self-clearing reset, can those writes land while the
+block is still in reset and be lost, with probe still reporting success?
+If it isn't self-clearing, nothing in the driver ever clears it.
+
+For comparison, genphy_soft_reset() polls BMCR_RESET until it clears.
+rtl8127a_ptp_remove() also issues this reset while the PHC is still
+registered.
+
+> +out:
 > +	mutex_unlock(&ptp->lock);
 > +
-> +	if (!ret)
-> +		skb_hwtstamps(skb)->hwtstamp = timespec64_to_ktime(ts);
+> +	return ret;
+> +}
 > +
-> +	netif_rx(skb);
+> +/* The PHY is accessed through the MAC, which may be runtime suspended
+> + * while there is no link. Don't resume it for the PHC, fail instead.
+> + * Return > 0 if a reference was token, -EINVAL if runtime PM isn't in
+> + * use, or -EBUSY if the MAC is suspend.
+> + */
+> +static int rtl8127a_ptp_pm_get(struct rtl8127a_ptp *ptp)
+> +{
+> +	int ret = pm_runtime_get_if_active(ptp->phydev->mdio.bus->parent);
+> +
+> +	return ret ? ret : -EBUSY;
 > +}
 
 [Severity: Medium]
-Can rtl8127a_ptp_rx_tstamp() latch a timestamp from a PTP block that
-has already been turned off?
+Does -EINVAL really mean that runtime PM isn't in use?
+pm_runtime_get_if_active() goes through pm_runtime_get_conditional(),
+which returns -EINVAL whenever runtime PM is disabled, before it looks at
+runtime_status:
 
-rtl8127a_ptp_tx_tstamp() re-checks ptp->tx_type under ptp->lock before
-it touches any register. This path has no such check. Once it holds
-ptp->lock, it always issues the SEL_RX latch through
-rtl8127a_ptp_trx_ts_cmd() and reads RTL8127A_PTP_TRX_TS_TIME.
-
-Take hwtstamp_set() turning everything off while event frames are
-queued:
-
-CPU1 (aux worker)              CPU2 (hwtstamp_set, all off)
-rtl8127a_ptp_do_aux_work()
-  splice rx_queue
-                               mutex_lock(&ptp->lock)
-                               rx_enabled = false
-                               __rtl8127a_ptp_hwtstamp_enable(false)
-                               mutex_unlock(&ptp->lock)
-  rtl8127a_ptp_rx_tstamp()
-    rtl8127a_ptp_trx_ts_cmd()
-    rtl8127a_ptp_read_time()
-
-At that point the block has CTL_EN cleared and PHY_RST set. Two things
-can happen:
-
-- The RD-clear poll in rtl8127a_ptp_trx_ts_cmd() times out, and
-  phy_read_mmd_poll_timeout() logs it through phydev_err().
-- The poll completes, and whatever the reset block holds in the latch
-  is stored in skb_hwtstamps() and passed to netif_rx(). That happens
-  right after user space asked for RX timestamping to stop.
-
-hwtstamp_set() cannot reach the skbs that are already spliced into the
-local received list. So I think the check has to happen per skb, under
-ptp->lock. Would it be enough to test ptp->hw_enabled (or rx_enabled)
-there, and deliver the skb without a timestamp when it is off?
-
-rtl8127a_ptp_remove() has the same window. It disables the block with
-rtl8127a_ptp_hwtstamp_disable() before ptp_clock_unregister() stops
-the worker, and it leaves hw_enabled, tx_type and rx_enabled set. In
-that window both rtl8127a_ptp_rx_tstamp() and rtl8127a_ptp_tx_tstamp()
-run against the disabled block, and the tx_type re-check does not help.
-
-[Severity: Medium]
-Does anything here confirm that the hardware captured a new RX timestamp
-for this frame?
-
-The TX path at least checks INSR and a per-type RDY bit. This path always
-issues SEL_RX | MSGTYPE | EXEC and reports whatever is in
-RTL8127A_PTP_TRX_TS_TIME.
-
-__rtl8127a_ptp_hwtstamp_enable() enables RTL8127A_PTP_INT_RX_TS in INER,
-but the RX side never reads or clears it. Only the 0xffff write at enable
-time clears it, so it stays set after the first RX event.
-
-rtl8127a_ptp_rxtstamp() accepts any non-L2 PTPv2 class, including IPv4,
-IPv6 and VLAN variants. The hardware is programmed with the undocumented
-RTL8127A_PTP_CTL_TYPE_3 | BIT(12), so it is not clear that the PHY stamps
-all of them.
-
-For a frame the PHY did not stamp, or one received after the PTP block
-was reset, would this pass the previous latch contents (or zero) to
-netif_rx() as a valid hardware timestamp?
-
-The commit message describes a timestamp being overwritten by a later
-message of the same type, but not this case.
-
-[ ... ]
-
-> @@ -333,8 +585,193 @@ static const struct ptp_clock_info rtl8127a_ptp_info = {
-
-[ ... ]
-
-> +static int rtl8127a_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
-> +				     struct kernel_hwtstamp_config *config,
-> +				     struct netlink_ext_ack *extack)
-> +{
-> +	struct rtl8127a_ptp *ptp = container_of(mii_ts, struct rtl8127a_ptp,
-> +						mii_ts);
-> +	bool enable = false;
-> +	bool rx_enabled;
-> +	int ret = 0;
-> +
-> +	if (config->flags)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Does rejecting every flag here break timestamping through a bond?
-
-net_hwtstamp_validate() only rejects flags outside HWTSTAMP_FLAG_MASK, so
-HWTSTAMP_FLAG_BONDED_PHC_INDEX is a valid flag. bond_hwtstamp_set()
-requires it and passes the same cfg down to the active slave:
-
-bond_hwtstamp_set()
-	if (!(cfg->flags & HWTSTAMP_FLAG_BONDED_PHC_INDEX))
-		return -EOPNOTSUPP;
-	...
-	generic_hwtstamp_set_lower(real_dev, cfg, extack)
-	  -> dev_set_hwtstamp_phylib()
-	    -> phy_hwtstamp_set()
-	      -> mii_ts->hwtstamp_set()
-
-That call then fails with -EINVAL here, so hardware timestamping on an
-RTL8127A PHY can never be enabled through a bond.
-
-Could this check either be dropped, since the core already validates the
-mask, or reject only flags & ~HWTSTAMP_FLAG_MASK?
-
-[ ... ]
-
-> +	/* The hardware is either on or off, only reprogram it on a change */
-> +	mutex_lock(&ptp->lock);
-> +	/* Reprogram the PTP clock in case it was reset meanwhile */
-> +	if (enable && ptp->hw_enabled) {
-> +		ret = rtl8127a_ptp_read(ptp, RTL8127A_PTP_CTL);
-> +		if (ret < 0 || !(ret & RTL8127A_PTP_CTL_EN))
-> +			ptp->hw_enabled = false;
-> +		ret = 0;
-> +	}
-
-[Severity: Medium]
-Is a new hwtstamp_set() call from user space the only point where a reset
-PTP block gets noticed?
-
-v6 dropped the config_init() and link_change_notify() restore paths.
-r8169 re-initializes the internal PHY on every open and on every runtime
-or system resume:
-
-rtl8169_up()
-  rtl8169_init_phy()
-    phy_init_hw()
-    phy_resume()
-    r8169_hw_phy_config()
+drivers/base/power/runtime.c:pm_runtime_get_conditional() {
     ...
-    genphy_soft_reset()
+	if (dev->power.disable_depth > 0) {
+		retval = -EINVAL;
+	} else if (dev->power.runtime_status != RPM_ACTIVE) {
+    ...
+}
 
-After such a reset, ptp->hw_enabled, tx_type and rx_enabled still say
-timestamping is on, and rtl8127a_ptp_hwtstamp_get() reports that cached
-state.
+The PM core disables runtime PM on the MAC from device_suspend_late()
+until device_resume_early(). In that window r8169 is suspended, and after
+the noirq phase the PCI device is in D3hot.
 
-rtl8127a_ptp_txtstamp() keeps taking TX clones. INSR never reports TX_TS,
-so each clone is held for 15 s and then dropped.
-rtl8127a_ptp_rxtstamp() keeps diverting RX event frames and stamping
-them with stale latch contents.
+settime, adjfine, adjtime and gettimex64 only bail out on -EBUSY. In that
+window, wouldn't they keep doing MDIO accesses through the suspended MAC?
+That goes against the "fail instead" rule in the comment.
 
-ptp4l recovers, because it re-issues SIOCSHWTSTAMP after a link fault.
-Consumers that configure timestamping only once, such as chrony, would
-not. The commit message doesn't mention this.
+A caller can plausibly land in this window. The ptp kthread worker isn't
+freezable, and vclocks on this PHC call the parent's getcycles64 ->
+gettimex64 every 2 seconds from ptp_vclock_refresh() ->
+ptp_vclock_sample().
 
-Also, the comment says "Reprogram the PTP clock", but the recovery path
-through __rtl8127a_ptp_hwtstamp_enable() only rewrites SYNCE_CTL, INER,
-GEN_CFG, INSR, CTL and PHY_RST_CTL. It does not restore the clock rate or
-time. Is the comment accurate?
+rtl8127a_ptp_hwtstamp_disable() also does MDIO read-modify-writes at
+probe and remove without any PM check.
+
+Minor: in the comment, "token" should be "taken" and "is suspend" should
+be "is suspended".
 
 [ ... ]
 
-> @@ -364,7 +804,14 @@ int rtl8127a_ptp_probe(struct phy_device *phydev)
->  	if (IS_ERR(ptp->clock))
->  		return PTR_ERR(ptp->clock);
->  
-> +	ptp->mii_ts.rxtstamp = rtl8127a_ptp_rxtstamp;
-> +	ptp->mii_ts.txtstamp = rtl8127a_ptp_txtstamp;
-> +	ptp->mii_ts.hwtstamp_set = rtl8127a_ptp_hwtstamp_set;
-> +	ptp->mii_ts.hwtstamp_get = rtl8127a_ptp_hwtstamp_get;
-> +	ptp->mii_ts.ts_info = rtl8127a_ptp_ts_info;
+> +static int rtl8127a_ptp_settime(struct rtl8127a_ptp *ptp,
+> +				const struct timespec64 *ts)
+> +{
+> +	int pm, ret;
 > +
->  	phydev->priv = ptp;
-> +	phydev->mii_ts = &ptp->mii_ts;
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_write_time(ptp, ts);
+> +	if (!ret)
+> +		ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_DIRECT_WRITE);
+> +	mutex_unlock(&ptp->lock);
 
 [Severity: Low]
-This isn't a bug, but phydev->default_timestamp is never set here. The
-other PHY timestamping drivers (bcm-phy-ptp, dp83640, micrel,
-microchip_rds_ptp, mscc_ptp and nxp-c45-tja11xx) all set it.
+The five CFG_TIME writes, the CLK_CFG EXEC write and the EXEC poll are
+serialized only by ptp->lock. What stops a PHY reset or reconfiguration
+from landing in the middle of this sequence?
 
-With dev->hwprov unset, phy_is_default_hwtstamp() returns false.
-dev_set_hwtstamp_phylib() then falls through to r8169, which has no
-ndo_hwtstamp_set, and returns -EOPNOTSUPP. skb_clone_tx_timestamp() and
-skb_defer_rx_timestamp() also skip the PHY:
+rtl8169_init_phy() -> phy_init_hw() / r8169_hw_phy_config() /
+genphy_soft_reset() runs on every up and resume, and the firmware load
+also reprograms the PHY. None of those paths take ptp->lock. The PHC ops
+take neither phydev->lock nor RTNL.
 
-	} else {
-		phydev = skb->dev->phydev;
-		if (!phy_is_default_hwtstamp(phydev)) {
-			rcu_read_unlock();
-			return false;
-		}
-	}
+Suppose a soft reset lands between the staging writes and EXEC, or during
+the poll. Could the staged values be lost or the latch aborted, giving a
+wrong time or rate, or a poll timeout? The same applies to adjtime,
+adjfine and gettimex64.
 
-The earlier series commit "net: ethtool: tsconfig: allow selecting a
-provider" says new PHY drivers are expected to rely on dev->hwprov rather
-than default_timestamp, so this looks intentional.
-
-Could the commit message or the Kconfig help say that the PHY first has
-to be selected as the hwtstamp provider through ethtool tsconfig? The new
-help text only says:
-
-	  and timestamps PTPv2 event messages over UDP on behalf of the
-	  MAC, so no support from the MAC driver is needed.
-
->  
->  	return 0;
->  }
-> @@ -376,7 +823,14 @@ void rtl8127a_ptp_remove(struct phy_device *phydev)
->  	if (!ptp)
->  		return;
->  
-> +	phydev->mii_ts = NULL;
+> +	rtl8127a_ptp_pm_put(ptp, pm);
 > +
->  	rtl8127a_ptp_hwtstamp_disable(ptp);
-> +	/* Also stops the aux worker */
->  	ptp_clock_unregister(ptp->clock);
+> +	return ret;
+> +}
 > +
-> +	if (ptp->tx_skb)
-> +		rtl8127a_ptp_tx_complete(ptp, NULL);
-> +	skb_queue_purge(&ptp->rx_queue);
->  	phydev->priv = NULL;
->  }
+> +static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
+> +{
+> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
+> +	int pm, ret;
+> +	u64 diff;
+> +	u32 rate;
+> +
+> +	if (diff_by_scaled_ppm(1ULL << 32, scaled_ppm, &diff))
+> +		rate = -(u32)diff;
+> +	else
+> +		rate = diff;
 
 [Severity: Medium]
-Should ptp_clock_unregister() be called before
-rtl8127a_ptp_hwtstamp_disable() here?
+Can a positive frequency request end up programmed as the largest
+negative adjustment? The rate is written as a 22 bit two's complement
+value: bits 15:0 go to NS_LO and bits 21:16 to NS_HI.
+RTL8127A_PTP_MAX_ADJ is 488281, the exact limit of that field.
 
-Probe uses the opposite order: it disables the block first and only
-then registers the clock. Here the block is disabled and PHY_RST is
-set while /dev/ptpN is still registered and the aux worker may still
-be queued or running.
+ptp_clock_adjtime() checks only the truncated ppb against max_adj, then
+passes the unrounded scaled_ppm to the driver:
 
-Until ptp_clock_unregister() cancels ptp->aux_work,
-rtl8127a_ptp_do_aux_work() can still process queued RX skbs and a
-pending TX skb. It issues latch commands and MDIO polls against a
-block that has just been reset. That shows up as poll timeouts logged
-through phydev_err(), or as timestamps read from the reset block and
-handed to netif_rx() during teardown. The posix clock ops can also
-still be called from user space in that window.
+drivers/ptp/ptp_clock.c:ptp_clock_adjtime() {
+    ...
+		ppb = scaled_ppm_to_ppb(tx->freq);
+		if (ppb > ops->max_adj || ppb < -ops->max_adj)
+			return -ERANGE;
+		err = ops->adjfine(ops, tx->freq);
+    ...
+}
 
-Unregistering the clock first would stop the worker and the clock ops
-before the hardware is touched. The block could then be disabled, and
-tx_skb and rx_queue cleaned up as before. Is there a reason the
-disable has to come first?
+Every scaled_ppm from 32,000,000 to 32,000,048 gives ppb = 488281, so the
+check passes. diff_by_scaled_ppm(1ULL << 32, ...) then returns 0x200000
+to 0x200003, which sets bit 21, the sign bit.
+
+For example, freq = 32,000,000 gives diff = 0x200000, so NS_LO = 0x0000
+and NS_HI = 0x20. The driver uses the same encoding for about -488 ppm.
+
+Would clamping diff to 0x1FFFFF, or lowering max_adj to 488280, avoid
+this? The negative side looks fine, since floor rounding rejects anything
+past diff 0x1FFFFE.
+
+> +
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_LO,
+> +				 rate);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_HI,
+> +				 FIELD_GET(RTL8127A_PTP_RATE_HI_MASK, rate));
+
+[ ... ]
+
+> +void rtl8127a_ptp_remove(struct phy_device *phydev)
+> +{
+> +	struct rtl8127a_ptp *ptp = phydev->priv;
+> +
+> +	if (!ptp)
+> +		return;
+> +
+> +	rtl8127a_ptp_hwtstamp_disable(ptp);
+> +	ptp_clock_unregister(ptp->clock);
+
+[Severity: Low]
+Should the clock be unregistered before the hardware is quiesced? Until
+ptp_clock_unregister() runs, userspace and the vclock workers can still
+call the clock ops.
+
+A PHC op waiting on ptp->lock gets the mutex as soon as
+rtl8127a_ptp_hwtstamp_disable() drops it. It then writes CFG_TIME or the
+rate and triggers CLK_CFG EXEC on a block that was just disabled and put
+into PHY reset.
+
+Couldn't that make the poll time out, or leave the hardware partly
+reprogrammed after teardown?
+
+remove() also takes no runtime PM reference. An unbind while the MAC is
+runtime suspended would then do MDIO accesses to the suspended MAC.
+
+> +	phydev->priv = NULL;
+> +}
+
+[ ... ]
+
+> @@ -0,0 +1,382 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * PTP hardware clock support for the internal PHY of RTL8127A
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/iopoll.h>
+> +#include <linux/math64.h>
+> +#include <linux/netdevice.h>
+> +#include <linux/phy.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/ptp_clock_kernel.h>
+> +#include <linux/timekeeping.h>
+
+[Severity: Low]
+Is linux/timekeeping.h still needed? It looks like a leftover from
+the earlier revisions, which seeded the clock from the system time.
+v5 dropped that and v6 removed the unused time_set.
+
+Nothing in this file, or in the timestamping patch that follows, uses
+a symbol from timekeeping.h directly:
+
+- timespec64 and ns_to_timespec64() come from linux/time64.h and
+  linux/time.h.
+- ptp_read_system_prets() and ptp_read_system_postts() come from
+  linux/ptp_clock_kernel.h, which pulls in its own dependencies.
+
+Could the include be dropped?
+
+> +
+> +#include "realtek.h"
+> +
+> +#define RTL8127A_PTP_CTL		0xe400
+> +#define	RTL8127A_PTP_CTL_EN		BIT(0)
+> +#define RTL8127A_PTP_INER		0xe402
+> +#define	RTL8127A_PTP_INT_RX_TS		BIT(2)
+> +#define	RTL8127A_PTP_INT_TX_TS		BIT(3)
+> +#define RTL8127A_PTP_SYNCE_CTL		0xe406
+> +#define	RTL8127A_PTP_SYNCE_EN		BIT(0)
+> +#define RTL8127A_PTP_CLK_CFG		0xe410
+> +#define	RTL8127A_PTP_CLK_CFG_EXEC	BIT(0)
+> +#define	RTL8127A_PTP_CLK_CFG_MODE	GENMASK(3, 1)
+> +#define RTL8127A_PHY_RST_CTL		0xa640
+> +#define RTL8127A_PHY_RST		BIT(15)
+> +/* Time registers */
+> +#define RTL8127A_PTP_CFG_TIME		0xe412
+> +#define	RTL8127A_PTP_NS_LO		0x0
+> +#define	RTL8127A_PTP_NS_HI		0x2
+> +#define	RTL8127A_PTP_S_LO		0x4
+> +#define	RTL8127A_PTP_S_MI		0x6
+> +#define	RTL8127A_PTP_S_HI		0x8
+> +#define	RTL8127A_PTP_NS_HI_MASK		GENMASK(13, 0)
+> +#define	RTL8127A_PTP_NSEC_MASK		GENMASK(29, 0)
+> +#define	RTL8127A_PTP_SEC_MASK		GENMASK_ULL(47, 0)
+> +#define	RTL8127A_PTP_RATE_HI_MASK	GENMASK(21, 16)
+> +
+> +#define RTL8127A_PTP_MAX_ADJ		488281
+> +
+> +/* RTL8127A_PTP_CLK_CFG clock adjust modes */
+> +enum rtl8127a_ptp_clkadj_mode {
+> +	RTL8127A_PTP_DIRECT_READ	= 4,
+> +	RTL8127A_PTP_DIRECT_WRITE	= 6,
+> +	RTL8127A_PTP_INC_STEP		= 8,
+> +	RTL8127A_PTP_DEC_STEP		= 10,
+> +	RTL8127A_PTP_RATE_WRITE		= 14,
+> +};
+> +
+> +struct rtl8127a_ptp {
+> +	struct phy_device *phydev;
+> +	struct ptp_clock_info info;
+> +	struct ptp_clock *clock;
+> +	struct mutex lock;	/* serializes PTP register access sequences */
+> +};
+> +
+> +static int rtl8127a_ptp_read(struct rtl8127a_ptp *ptp, u16 reg)
+> +{
+> +	return phy_read_mmd(ptp->phydev, MDIO_MMD_VEND2, reg);
+> +}
+> +
+> +static int rtl8127a_ptp_write(struct rtl8127a_ptp *ptp, u16 reg, u16 val)
+> +{
+> +	return phy_write_mmd(ptp->phydev, MDIO_MMD_VEND2, reg, val);
+> +}
+> +
+> +/* Unlike phy_modify_mmd() always write the register back, some of the
+> + * bits are commands to the PTP block.
+> + */
+> +static int rtl8127a_ptp_modify(struct rtl8127a_ptp *ptp, u16 reg, u16 mask,
+> +			       u16 set)
+> +{
+> +	int val = rtl8127a_ptp_read(ptp, reg);
+> +
+> +	if (val < 0)
+> +		return val;
+> +
+> +	return rtl8127a_ptp_write(ptp, reg, (val & ~mask) | set);
+> +}
+> +
+> +/* Poll until (reg & mask) is non-zero (set == true) or zero (set == false).
+> + * Returns 0 or a negative error code.
+> + */
+> +static int rtl8127a_ptp_poll(struct rtl8127a_ptp *ptp, u16 reg, u16 mask,
+> +			     bool set)
+> +{
+> +	int val;
+> +
+> +	return phy_read_mmd_poll_timeout(ptp->phydev, MDIO_MMD_VEND2, reg, val,
+> +					 !!(val & mask) == set, 1, 1000, false);
+> +}
+> +
+> +static int rtl8127a_ptp_clkadj_sts(struct rtl8127a_ptp *ptp,
+> +				   enum rtl8127a_ptp_clkadj_mode mode,
+> +				   struct ptp_system_timestamp *sts)
+> +{
+> +	int val, ret;
+> +
+> +	val = rtl8127a_ptp_read(ptp, RTL8127A_PTP_CLK_CFG);
+> +	if (val < 0)
+> +		return val;
+> +
+> +	val &= ~RTL8127A_PTP_CLK_CFG_MODE;
+> +	val |= RTL8127A_PTP_CLK_CFG_EXEC | mode;
+> +
+> +	/* Only the exec write latches the counter. */
+> +	ptp_read_system_prets(sts);
+> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CLK_CFG, val);
+> +	ptp_read_system_postts(sts);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return rtl8127a_ptp_poll(ptp, RTL8127A_PTP_CLK_CFG,
+> +				 RTL8127A_PTP_CLK_CFG_EXEC, false);
+> +}
+> +
+> +static int rtl8127a_ptp_clkadj(struct rtl8127a_ptp *ptp,
+> +			       enum rtl8127a_ptp_clkadj_mode mode)
+> +{
+> +	return rtl8127a_ptp_clkadj_sts(ptp, mode, NULL);
+> +}
+> +
+> +static int rtl8127a_ptp_read_time(struct rtl8127a_ptp *ptp, u16 base,
+> +				  struct timespec64 *ts)
+> +{
+> +	static const u16 regs[] = {
+> +		RTL8127A_PTP_NS_HI, RTL8127A_PTP_NS_LO,
+> +		RTL8127A_PTP_S_HI, RTL8127A_PTP_S_MI, RTL8127A_PTP_S_LO,
+> +	};
+> +	int val[ARRAY_SIZE(regs)];
+> +	int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(regs); i++) {
+> +		val[i] = rtl8127a_ptp_read(ptp, base + regs[i]);
+> +		if (val[i] < 0)
+> +			return val[i];
+> +	}
+> +
+> +	ts->tv_nsec = (val[0] & RTL8127A_PTP_NS_HI_MASK) << 16 | val[1];
+> +	ts->tv_sec = (u64)val[2] << 32 | (u64)val[3] << 16 | val[4];
+> +
+> +	return 0;
+> +}
+> +
+> +static int rtl8127a_ptp_write_time(struct rtl8127a_ptp *ptp,
+> +				   const struct timespec64 *ts)
+> +{
+> +	u64 sec = ts->tv_sec & RTL8127A_PTP_SEC_MASK;
+> +	u32 nsec = ts->tv_nsec & RTL8127A_PTP_NSEC_MASK;
+> +	const struct {
+> +		u16 reg;
+> +		u16 val;
+> +	} regs[] = {
+> +		{ RTL8127A_PTP_NS_LO, nsec },
+> +		{ RTL8127A_PTP_NS_HI, nsec >> 16 },
+> +		{ RTL8127A_PTP_S_LO, sec },
+> +		{ RTL8127A_PTP_S_MI, sec >> 16 },
+> +		{ RTL8127A_PTP_S_HI, sec >> 32 },
+> +	};
+> +	int i, ret;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(regs); i++) {
+> +		ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + regs[i].reg,
+> +					 regs[i].val);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int rtl8127a_ptp_hwtstamp_disable(struct rtl8127a_ptp *ptp)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&ptp->lock);
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_SYNCE_CTL,
+> +				  RTL8127A_PTP_SYNCE_EN, 0);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_INER,
+> +				  RTL8127A_PTP_INT_RX_TS |
+> +				  RTL8127A_PTP_INT_TX_TS, 0);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PTP_CTL,
+> +				  RTL8127A_PTP_CTL_EN, 0);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_modify(ptp, RTL8127A_PHY_RST_CTL, 0,
+> +				  RTL8127A_PHY_RST);
+> +out:
+> +	mutex_unlock(&ptp->lock);
+> +
+> +	return ret;
+> +}
+> +
+> +/* The PHY is accessed through the MAC, which may be runtime suspended
+> + * while there is no link. Don't resume it for the PHC, fail instead.
+> + * Return > 0 if a reference was token, -EINVAL if runtime PM isn't in
+> + * use, or -EBUSY if the MAC is suspend.
+> + */
+> +static int rtl8127a_ptp_pm_get(struct rtl8127a_ptp *ptp)
+> +{
+> +	int ret = pm_runtime_get_if_active(ptp->phydev->mdio.bus->parent);
+> +
+> +	return ret ? ret : -EBUSY;
+> +}
+> +
+> +static void rtl8127a_ptp_pm_put(struct rtl8127a_ptp *ptp, int pm)
+> +{
+> +	if (pm > 0)
+> +		pm_runtime_put(ptp->phydev->mdio.bus->parent);
+> +}
+> +
+> +static int rtl8127a_ptp_settime(struct rtl8127a_ptp *ptp,
+> +				const struct timespec64 *ts)
+> +{
+> +	int pm, ret;
+> +
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_write_time(ptp, ts);
+> +	if (!ret)
+> +		ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_DIRECT_WRITE);
+> +	mutex_unlock(&ptp->lock);
+> +	rtl8127a_ptp_pm_put(ptp, pm);
+> +
+> +	return ret;
+> +}
+> +
+> +static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
+> +{
+> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
+> +	int pm, ret;
+> +	u64 diff;
+> +	u32 rate;
+> +
+> +	if (diff_by_scaled_ppm(1ULL << 32, scaled_ppm, &diff))
+> +		rate = -(u32)diff;
+> +	else
+> +		rate = diff;
+> +
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_LO,
+> +				 rate);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_write(ptp, RTL8127A_PTP_CFG_TIME + RTL8127A_PTP_NS_HI,
+> +				 FIELD_GET(RTL8127A_PTP_RATE_HI_MASK, rate));
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = rtl8127a_ptp_clkadj(ptp, RTL8127A_PTP_RATE_WRITE);
+> +out:
+> +	mutex_unlock(&ptp->lock);
+> +	rtl8127a_ptp_pm_put(ptp, pm);
+> +
+> +	return ret;
+> +}
+> +
+> +static int rtl8127a_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
+> +{
+> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
+> +	struct timespec64 d = ns_to_timespec64(abs(delta));
+> +	int pm, ret;
+> +
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_write_time(ptp, &d);
+> +	if (!ret)
+> +		ret = rtl8127a_ptp_clkadj(ptp, delta < 0 ?
+> +						RTL8127A_PTP_DEC_STEP :
+> +						RTL8127A_PTP_INC_STEP);
+> +	mutex_unlock(&ptp->lock);
+> +	rtl8127a_ptp_pm_put(ptp, pm);
+> +
+> +	return ret;
+> +}
+> +
+> +static int rtl8127a_ptp_gettimex64(struct ptp_clock_info *info,
+> +				   struct timespec64 *ts,
+> +				   struct ptp_system_timestamp *sts)
+> +{
+> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
+> +	int pm, ret;
+> +
+> +	pm = rtl8127a_ptp_pm_get(ptp);
+> +	if (pm == -EBUSY)
+> +		return pm;
+> +
+> +	mutex_lock(&ptp->lock);
+> +	ret = rtl8127a_ptp_clkadj_sts(ptp, RTL8127A_PTP_DIRECT_READ, sts);
+> +	if (!ret)
+> +		ret = rtl8127a_ptp_read_time(ptp, RTL8127A_PTP_CFG_TIME, ts);
+> +	mutex_unlock(&ptp->lock);
+> +	rtl8127a_ptp_pm_put(ptp, pm);
+> +
+> +	return ret;
+> +}
+> +
+> +static int rtl8127a_ptp_settime64(struct ptp_clock_info *info,
+> +				  const struct timespec64 *ts)
+> +{
+> +	struct rtl8127a_ptp *ptp = container_of(info, struct rtl8127a_ptp, info);
+> +
+> +	return rtl8127a_ptp_settime(ptp, ts);
+> +}
+> +
+> +static const struct ptp_clock_info rtl8127a_ptp_info = {
+> +	.owner		= THIS_MODULE,
+> +	.name		= "RTL8127A PHC",
+> +	.max_adj	= RTL8127A_PTP_MAX_ADJ,
+> +	.adjfine	= rtl8127a_ptp_adjfine,
+> +	.adjtime	= rtl8127a_ptp_adjtime,
+> +	.gettimex64	= rtl8127a_ptp_gettimex64,
+> +	.settime64	= rtl8127a_ptp_settime64,
+> +};
+> +
+> +int rtl8127a_ptp_probe(struct phy_device *phydev)
+> +{
+> +	struct device *dev = &phydev->mdio.dev;
+> +	struct rtl8127a_ptp *ptp;
+> +	int ret;
+> +
+> +	ptp = devm_kzalloc(dev, sizeof(*ptp), GFP_KERNEL);
+> +	if (!ptp)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(dev, &ptp->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ptp->phydev = phydev;
+> +	ptp->info = rtl8127a_ptp_info;
+> +
+> +	ret = rtl8127a_ptp_hwtstamp_disable(ptp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = rtl8127a_ptp_adjfine(&ptp->info, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ptp->clock = ptp_clock_register(&ptp->info, dev);
+> +	if (IS_ERR(ptp->clock))
+> +		return PTR_ERR(ptp->clock);
+> +
+> +	phydev->priv = ptp;
+> +
+> +	return 0;
+> +}
+> +
+> +void rtl8127a_ptp_remove(struct phy_device *phydev)
+> +{
+> +	struct rtl8127a_ptp *ptp = phydev->priv;
+> +
+> +	if (!ptp)
+> +		return;
+> +
+> +	rtl8127a_ptp_hwtstamp_disable(ptp);
+> +	ptp_clock_unregister(ptp->clock);
+> +	phydev->priv = NULL;
+> +}
 
 [Severity: Medium]
-Can rtl8127a_ptp_txtstamp() or rtl8127a_ptp_rxtstamp() still be running
-when this teardown happens?
+Does this pm_runtime_put() interfere with r8169's own runtime suspend
+scheduling?
 
-skb_clone_tx_timestamp() and skb_defer_rx_timestamp() load
-phydev->mii_ts and call into the driver with no synchronization against
-remove. The synchronize_net() that covered this window was dropped in v5.
-ptp is allocated with devm_kzalloc() and is freed right after remove()
-returns.
+pm_runtime_put() is __pm_runtime_idle() with RPM_GET_PUT | RPM_ASYNC.
+Every time the PHC drops the usage count back to 0, it queues an idle
+request on pm_wq. rpm_idle() allows that even while the suspend timer
+is armed.
 
-For example, if root unbinds the PHY driver through sysfs while the
-netdev is up with the PHY selected as provider:
+r8169 holds no usage count while the link is up. It also holds none
+during the 10 second window after carrier loss or close. The queued
+idle request then runs rtl8169_runtime_idle():
 
-CPU1 (xmit)                            CPU2 (remove)
-rtl8127a_ptp_txtstamp()
-                                       phydev->mii_ts = NULL
-                                       ptp_clock_unregister()
-                                       if (ptp->tx_skb)  /* NULL */
-  test_and_set_bit_lock()
-  smp_store_release(&ptp->tx_skb, skb)
-  ptp_schedule_worker(ptp->clock, 0)
+    if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
+        pm_schedule_suspend(device, 10000);
 
-The clone holds a socket reference from skb_clone_sk(), so it leaks.
-ptp_schedule_worker() then runs against a destroyed kworker and a
-released ptp_clock.
+pm_schedule_suspend() calls pm_runtime_cancel_pending() and restarts
+dev->power.suspend_timer 10 seconds from now.
 
-rtl8127a_ptp_rxtstamp(), called from NAPI, has the same problem. Its
-skb_queue_tail() can run after the skb_queue_purge() here, and it also
-schedules the destroyed worker.
+So if phc2sys or chrony reads /dev/ptpN once a second while the cable
+is unplugged, the MAC would never reach runtime suspend. That defeats
+the point of returning -EBUSY instead of resuming the MAC.
 
-rtl8127a_ptp_hwtstamp_set() runs under RTNL, which remove() does not
-take. Could it re-enable the block after rtl8127a_ptp_hwtstamp_disable(),
-or take ptp->lock after devm has freed it?
+While the link is up, each PHC op also queues dev->power.work and
+wakes a kworker. A single PTP_SYS_OFFSET_EXTENDED ioctl calls
+rtl8127a_ptp_gettimex64() up to PTP_MAX_SAMPLES (25) times. That is up
+to 25 pm_wq wakeups per ioctl. The timestamping patch later in the
+series keeps the same helper.
+
+Would pm_runtime_put_noidle() be enough here, given that the PHC never
+resumes the MAC itself? One thing to consider: if the suspend timer
+fires while the PHC holds its reference, rpm_suspend() fails on the
+usage count. With _noidle nothing would retry the suspend.
+
+Is there a way to take the reference that doesn't kick the MAC's idle
+callback on every PHC operation?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204021116.66-1-javen_xu%40realsil.com.cn
