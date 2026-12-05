@@ -1,66 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499765;
-	b=gMxWXEz4uVYICBnercTcxTEg4rUYcXX0/bxsALAOkgwCtOXr1ywvoc81rllZLX/54n3A
-	 U5z2M4PqgUY1EQ52jkkxxa/scHtktCjng2eUFPPluhnAuScr+w/vq8ajqKTaEsPGIioJ5
-	 cS7RH7y+ivTvJSMEDGOd8WMsCOpZkulDZWqoWxsaSB4n1XJz3ZnRoc2ofnnGONs1/Y/wO
-	 m3pb+dKcvfudHw8NPes/ECi6YSBW1242CcTCV2t7aWc0KBWkxA+yIMHmYc9Z6YslBNuvL
-	 /d6kIx6Gfk7bNea24CJFFMKsYGzGF8UQXSSJpOVyMy64CpeoHspsjPiuC7FEh2k79Uw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499765;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RvBMYokT53hJt1IyOs1/zaFqFhmt/4sE8O/9qvytI3A=;
-	b=hb39mF9YO+DWdz75WekO/GqUyaRt3mHWQjULn4XCDtioOxxIhp4jY4RIyITybNBfVJM7
-	 nZGcAFh1zqkehS6mtMtjEm2Zo2pF4Z3pRHieAaYdXd9GplM70J8OQM74CWsPCiJbMB76M
-	 XSy+e6kZmcN90t1ZE4hbS5aMf4tTjjzTf6BOKV3KSouQp95KKR0iwLKyTX6Qkdxo3teSx
-	 dZXyRjThSGLPiApety8kA/jYwzWWELCpYvy16/ZwZP7RN/uDjOqEl/cZUDWr4b4yjc5op
-	 AckMc8tsfWmeprzFq4Ubc0BB9NTvE5P542FhetCgr3MIB8elFpaOjGqi+0ALJK9Ecbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXMIn+eC;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796500964;
+	b=leuW4qiPvnBajlm2dOqy3YSknLe47yDvvSfqqqv4JEo7YodgyCAaXqlqHhm/Iim9qZCO
+	 uLkkhaIMOWoofAewmtGzlnRv+LPC+P84E0M1YISmYx/Y2sBbtGy17D/GQlmZ6Dfg/K/DL
+	 vYHJUg8BfRN0h9lvevotWWZAfjgpzX3dy+4v3v49qAzLsaHcXX0yfLU6p1/FvIlgaKKlS
+	 ++J3yfRO7+BBBvgsuWiGfJDf9p9eaomPQFYoCfkc2kwY07EKAAoKCPv2PVrtXkYKxgbXV
+	 VArRO01JI9oDvNrng2jS8ZMuDcobQkoCGzJCarTKX2AxLnbu8DV3Azha8dZOweMlwSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500964;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rasmeo2s03Yw5GWrVj0smhIlV//t5UQVMBYHVoR3WBk=;
+	b=z5eLSZL0ytZ+tD+QFq0DKvW6ASS0WsicwHjpdZNpSrHfy2hvtAI5GcR+ZJ/kTNChMxw3
+	 cacGi6psp4+Ur0HLEK7IirvvHyGkwiOuqfDE3318ZOfPU9Zok5mFV4Ug8FFwMTQFt21vg
+	 SgPWuq2RBucbS04qwBUV7h3mMfICuhfu6+l2vK4TAekmtef3Ci/UZwh/kVqOIlvE66ola
+	 gjItKEQ8bD1m8+Ks3KDvj86aPpO7QHv4B2YTUVCoF4kgwFGBpreQSdhqDvKMIvrManT1X
+	 WKTffqWuzP0CnbD5vx++b7K2WvryNrFHfiTd+uslIZgWterqp5YyrMv3gH4hjTHiR5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VN/qb0cA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303DC606A31F;
-	Sat,  5 Dec 2026 19:42:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2E6606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 20:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXMIn+eC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB891F0092B;
-	Sat,  5 Dec 2026 19:42:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VN/qb0cA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796500964;
+	b=GA9Zyngp99vSZ0kRII/M9ylJzvNrDNcn5hW8ZYRAmnSGUC5RYKtvlBjzA9/0DW0ruFDV
+	 W5zg7fOTvxKXct5lrbRokI5TvCCS+CY3qiAJLQZNeC+ZgLUH9ZbeuKrNnaqqjgMgGnF6G
+	 wEePggKayUgwtjSMr4s4henacehMpQ7JG+We4fYHi2Mgc6jrk8cluTO3pdRiAe4xuN+tP
+	 tUaOiOuTfD4UzkImP3FWV0P+AY+8Hwqwv9SQCnxj+xDhmO7vtbK2Z5d4JhBzv2nm3zNJh
+	 f+UwhfduvbAJXxOtysxGZafSd/lVL3zAAWsUKHsQlfGF5Mx8e7JlX9YHlEUNG8wR/Fg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796500964;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rasmeo2s03Yw5GWrVj0smhIlV//t5UQVMBYHVoR3WBk=;
+	b=RQrd5D1Dm47TegB29cUuIrAECd/hOkG9zxY47SxPZ6AnyDJQii2D0kT/H3tXhY76J5nO
+	 +9dOZrjgdQQSJ4HA04HwVy4vf22kJP9HgzNweXhoqMJDv6fBIwqXDlJZwSYlAuUaVHwDu
+	 uiwkMel6UhBAixb9Ep8Smklgin+2nHtmlXKhXHtY/yXLJNjrn4lVP3YzzRCLw42qZHXvY
+	 CRinKIm1IR4BcvAkWYPpu3j7VQGQfxrrGa8K0UfxvmAucLP0dQY1ElelQv9ydz3/jaUDu
+	 b7y3LKestAEhT+j5/CfsOvA+PH2yPD2+M3E7zbXgfQ8J1aW9SUp51bNGvgaYOe47Dtw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2D8F1F0092B;
+	Sat,  5 Dec 2026 20:02:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796499764;
-	bh=RvBMYokT53hJt1IyOs1/zaFqFhmt/4sE8O/9qvytI3A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NXMIn+eCHW2HoWemPRRwypIhQ3aFHxiXl7oItFLm77JbaK//bxqWei0Q0DYrMOsYy
-	 WCQOIHNqIKyOLm1pH5XHkgnb2OmgXT/CfbmUoVUMB56E23o19Hs10/HBkhflRURq05
-	 euWIQ4sze1LzjGtAmX54fAKGq9F9CJlxksVBdwjjKzpFPfUtBs00aeRh8W82d6VpWN
-	 079faepAu69WcuSajGbN5g7NfUvKllbtwRFKOndX/EyMGV/phI8zNqF5LY00FAAohM
-	 rQB3gxHZzeSkCpLCfmWyb//Vsn9HnLssX90OpxzQt+aayXaq2Hbm2Uo+8M6b1UrX2n
-	 KV4EeGURYlvUA==
-Subject:
- Re: [PATCH net v6 1/2] xsk: Do not free ZC Rx buffer when the Rx ring is full
-From: netdev-bot+sashiko@kernel.org
-To: maciej.fijalkowski@intel.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- magnus.karlsson@intel.com, sdf@fomichev.me, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- jtollet@cisco.com, willemb@google.com, andrii@kernel.org, eddyz87@gmail.com,
- memxor@gmail.com, bpf@vger.kernel.org, bjorn@kernel.org,
- kerneljasonxing@gmail.com, marcin.knap@vecima.com, joshwash@google.com,
- hramamurthy@google.com, sgoutham@marvell.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, toke@redhat.com,
- hangbin.liu@linux.dev
-Date: Sat, 05 Dec 2026 19:42:42 +0000
-Message-ID: <179649976273.3148.10281043057398500708@kernel.org>
-In-Reply-To: <20261204193929.1168874-2-maciej.fijalkowski@intel.com>
-References: <20261204193929.1168874-2-maciej.fijalkowski@intel.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796500964;
+	bh=rasmeo2s03Yw5GWrVj0smhIlV//t5UQVMBYHVoR3WBk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VN/qb0cAXFGlbCRUrapWOQ9oNv8JkMNpkWeisXV8OoIdb/+6wXsx8lHX1KWKq1I1v
+	 F/F2wOJdN5Syrt9O2BN1qgvQiTzJQ78a5aveDqk4pUZ7MIL5HFWXa3MQ6M4tH4KuTM
+	 z8MgoyGuh7cTrop1/bK8iaz5XLsi8XwoUPOM6RgunhEsKU3OzjGOw71rUQBUusEk8P
+	 w2AZ2kK4S0qZrRBURnaJem2yMdaauKyw8mPVUGiZCj/QalB6AZv0ociabuP5rj5D5Y
+	 UAx4chPA/fjSBSZrY8Q80ZbqblKBCirTU4NvADhr7ZTJOPc72KuQO//AyTSeM19cza
+	 jUeahEqWSyCcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 73A0850455;
+	Sat,  5 Dec 2026 20:02:43 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,240 +79,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-sched-ematch-v1-1-24c0efb35d6d@certik.com>
+X-B4-Tracking: v=1; b=H4sIAHJsFGsC/yWMWwrCMBQFt1LutxfaBkXdiviRx4mJaCK5qQile
+ zfRzxnOmZUEJULoPKxU8I4Sc2ow7QayQacbOLrGNI/zYZrHPYsNcIynrjawgvNe4ehPylC7vAp
+ 8/PxyF0qodP1LWcwdtvZQnxktYFN0sqErQXI15wd3T9v2BQBlzxOVAAAA
+X-Change-ID: 20261205-sched-ematch-3edff3e8f93b
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 06:14:04 +0000
+Subject: [PATCH net] net/sched: bound ematch container evaluation
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796500594; l=2484;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=HyUhpzoAnWvV1eD0yy1ts/f0X/ZojUYrw/0C+Swj6YU=;
+ b=r8K88gptPw8QOg4EyfJCcKFYJE9OPwR+En/2D9KKdQ9ceghfblXd7Ois0lzkOF6cokDbbCyjM
+ syz+5mkU5DSCbDsY5ENqciNf/ZoIO4UT8eygM0e1wcuuWfzjr3aaGDx
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Critical: 0 (1) · High: 1 (1) · Medium: 0 · Low: 1
+Several AND containers can point to the same later match sequence.
+The ematch walker bounds nesting depth, but it visits that shared
+sequence again after each container. A small filter tree can
+therefore take exponential work to classify one packet.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+An unprivileged user in a user and network namespace can create
+such a tree through rtnetlink, and every packet that reaches the
+filter then keeps its CPU busy in classification. Bound the number
+of evaluated matches in proportion to the configured tree size and
+return no match when the budget is exhausted. A tree without
+shared or overlapping substructures remains within the budget.
 
-- [High] The patch relies on ixgbe's XDP_EXIT retry path to handle the
-  retained buffer correctly, but that retry reuses stale xdp_buff state.
-- [Low] The commit message lists the drivers that break because
-  xsk_rcv_zc() freed the buffer on -ENOBUFS, and names ixgbe as the one…
+A reproducer is available on request.
 
-Pre-existing issues:
-- [Critical] In otx2_xdp_rcv_pkt_handler(), the non-XSK (page pool)
-  XDP_REDIRECT failure path releases the receive page and then returns…
-- [High] In otx2_xdp_rcv_pkt_handler(), when pool->xsk_pool is set, the
-  code runs the program on xsk_buff and does `goto handle_xdp_verdict`…
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Matched net-tip x86_64 W=1 ematch.o builds: zero warnings.
+KVM with mapped UID 1000: the nonshared control completed on both
+images. The base shared-container trigger stalled with RCU traces
+at 22 and 85 seconds and timed out at 100 seconds; patched completed
+the same K=3, L=31 send in 0.000016 seconds.
+Matched basic tdc: 47 passes and 13 shared failures on each image;
+three needed unavailable skbedit and ten needed unavailable canid.
+There were no patched-only failures.
 
---
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
 
-xsk: Do not free ZC Rx buffer when the Rx ring is full
+ net/sched/ematch.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-This patch stops xsk_rcv_zc() from freeing the zero-copy buffer when
-the XSK Rx ring is full. The buffer now stays with the driver that
-called xdp_do_redirect(). It also updates i40e, ice, gve DQO and
-octeontx2, which relied on the core freeing the buffer, so that they
-free it themselves.
+diff --git a/net/sched/ematch.c b/net/sched/ematch.c
+index a8e06cf053c9..92e568c8e6c2 100644
+--- a/net/sched/ematch.c
++++ b/net/sched/ematch.c
+@@ -506,9 +506,12 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
+ 	int stackp = 0, match_idx = 0, res = 0;
+ 	struct tcf_ematch *cur_match;
+ 	int stack[CONFIG_NET_EMATCH_STACK];
++	unsigned int budget = 2 * tree->hdr.nmatches + CONFIG_NET_EMATCH_STACK;
+ 
+ proceed:
+ 	while (match_idx < tree->hdr.nmatches) {
++		if (unlikely(!budget--))
++			goto match_limit;
+ 		cur_match = tcf_em_get_match(tree, match_idx);
+ 
+ 		if (tcf_em_is_container(cur_match)) {
+@@ -546,6 +549,10 @@ int __tcf_em_tree_match(struct sk_buff *skb, struct tcf_ematch_tree *tree,
+ 
+ 	return res;
+ 
++match_limit:
++	net_warn_ratelimited("tc ematch: match limit exceeded\n");
++	return 0;
++
+ stack_overflow:
+ 	net_warn_ratelimited("tc ematch: local stack overflow, increase NET_EMATCH_STACK\n");
+ 	return -1;
 
-> A failed xdp_do_redirect() leaves the buffer owned by the caller, so
-> the driver releases it as well. That is harmless when the driver frees
-> it right away, as i40e, ice, igc, stmmac, idpf and most others do:
-> xp_free() ignores a buffer that is already on the pool free list. It
-> breaks when the driver releases or uses the buffer later, after it may
-> have been reallocated:
-
-[ ... ]
-
-> - ixgbe keeps the buffer in the ring on its need_wakeup -ENOBUFS
->   (XDP_EXIT) path and runs XDP on it again on the next poll.
-
-[Severity: Low]
-Should igb be listed next to ixgbe here? igb_run_xdp_zc() returns
-IGB_XDP_EXIT on -ENOBUFS when need_wakeup is enabled.
-igb_clean_rx_irq_zc() then handles it the same way ixgbe does:
-
-drivers/net/ethernet/intel/igb/igb_xsk.c:igb_clean_rx_irq_zc() {
-    ...
-			} else if (xdp_res == IGB_XDP_EXIT) {
-				failure = true;
-				break;
-    ...
-}
-
-ntc is not advanced and rx_buffer_info_zc[ntc] is not cleared, so the
-same xdp_buff goes through XDP again on the next poll. Before this
-patch, that buffer was already on the pool free list.
-
-The core change in xsk_rcv_zc() fixes igb without any driver change.
-The changelog doesn't say so, though, and it suggests igb is one of
-"most others" that free the buffer right away. Could igb be added to
-the list of affected drivers?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> index 90af9b9044aa0..6d10c132f61cb 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> @@ -1555,7 +1555,8 @@ static bool otx2_xdp_rcv_pkt_handler(struct otx2_nic *pfvf,
->  				*need_xdp_flush = true;
->  				return true;
->  			}
-> -			return false;
-> +			xsk_buff_free(xsk_buff);
-> +			return true;
->  		}
-
-[Severity: High]
-This is a pre-existing issue, but this patch is fixing the XSK verdict
-handling in otx2_xdp_rcv_pkt_handler(). What happens with XDP_TX and
-XDP_PASS on the XSK path?
-
-The XSK branch jumps to the verdict without initializing the local
-struct xdp_buff xdp:
-
-	if (pool->xsk_pool) {
-		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
-		...
-		xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
-		act = bpf_prog_run_xdp(prog, xsk_buff);
-		goto handle_xdp_verdict;
-	}
-
-The verdict cases still use xdp, though:
-
-	case XDP_PASS:
-		*metasize = xdp.data - xdp.data_meta;
-		break;
-	case XDP_TX:
-		...
-		xdpf = xdp_convert_buff_to_frame(&xdp);
-
-xdp_convert_buff_to_frame() dereferences xdp->rxq->mem.type
-immediately. xdp.rxq is uninitialized stack memory, or NULL with
-INIT_STACK_ALL_ZERO.
-
-Can an XDP_TX verdict on an AF_XDP zero-copy queue oops in NAPI
-context here? xsk_buff is also never converted or released on that
-path.
-
-For XDP_PASS, metasize comes from uninitialized stack memory, and the
-caller passes it to skb_metadata_set().
-
->  
->  		err = xdp_do_redirect(pfvf->netdev, &xdp, prog);
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but the non-XSK branch just
-below seems to have the same problem the commit message describes for
-octeontx2 ("returns false on a failed redirect, so the caller goes on
-to build an skb from the freed buffer"):
-
-		err = xdp_do_redirect(pfvf->netdev, &xdp, prog);
-		if (!err) {
-			*need_xdp_flush = true;
-			return true;
-		}
-
-		otx2_dma_unmap_page(pfvf, iova, pfvf->rbsize,
-				    DMA_FROM_DEVICE);
-		xdpf = xdp_convert_buff_to_frame(&xdp);
-		xdp_return_frame(xdpf);
-		break;
-	...
-	return false;
-
-The page is unmapped and returned through xdp_return_frame(), and then
-the function returns false. otx2_rcv_pkt_handler() treats false as
-XDP_PASS:
-
-	if (pfvf->xdp_prog)
-		if (otx2_xdp_rcv_pkt_handler(pfvf, pfvf->xdp_prog, cqe, cq,
-					     &metasize, need_xdp_flush))
-			return;
-
-	skb = napi_get_frags(napi);
-	...
-			if (otx2_skb_add_frag(pfvf, skb, *seg_addr,
-					      seg_size[seg], parse, cq->cq_idx))
-				cq->pool_ptrs++;
-
-Does this attach the already freed page to an skb and pass it to GRO?
-cq->pool_ptrs also gets incremented a second time.
-
-This looks reachable whenever __xdp_do_redirect_frame() fails, for
-example when a devmap or ifindex target is down or has no
-ndo_xdp_xmit.
-
-Should this branch also return true after releasing the page? The
-later patch in this series doesn't touch this driver either.
-
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 48a835e535188..933a13a19a781 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -224,21 +224,15 @@ static int xsk_rcv_zc(struct xdp_sock *xs, struct xdp_buff *xdp, u32 len)
->  	struct list_head *xskb_list;
->  	u32 contd = 0;
->  	u32 num_desc;
-> -	int err;
->  
-> -	if (likely(!frags)) {
-> -		err = __xsk_rcv_zc(xs, xskb, len, contd);
-> -		if (err)
-> -			goto err;
-> -		return 0;
-> -	}
-> +	if (likely(!frags))
-> +		return __xsk_rcv_zc(xs, xskb, len, contd);
-
-[Severity: High]
-Now that the buffer stays with the driver, ixgbe's XDP_EXIT retry
-becomes the normal path whenever the XSK Rx ring is full. Does that
-retry start from a clean xdp_buff?
-
-drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c:ixgbe_clean_rx_irq_zc() {
-    ...
-		bi->xdp->data_end = bi->xdp->data + size;
-		xsk_buff_dma_sync_for_cpu(bi->xdp);
-		xdp_res = ixgbe_run_xdp_zc(adapter, rx_ring, bi->xdp);
-
-		if (likely(xdp_res & (IXGBE_XDP_TX | IXGBE_XDP_REDIR))) {
-			xdp_xmit |= xdp_res;
-		} else if (xdp_res == IXGBE_XDP_EXIT) {
-			failure = true;
-			break;
-    ...
-}
-
-On the next poll only data_end is recomputed. data and data_meta keep
-whatever the previous program run left in them. igb resets them with
-xsk_buff_set_size().
-
-Suppose the program calls bpf_xdp_adjust_head() with a positive offset
-N before redirecting. data then moves forward by N on every retry, and
-data_end moves with it, so this check in bpf_xdp_adjust_head() keeps
-passing:
-
-	if (unlikely(data < data_start ||
-		     data > xdp->data_end - ETH_HLEN))
-		return -EINVAL;
-
-After a single retry, user space would get the packet shifted by N
-bytes, with N trailing bytes the hardware never wrote.
-
-If the Rx ring stays full for enough polls, can [data, data_end) move
-past the end of the UMEM chunk? The program could then read and write
-the neighbouring chunk.
-
-When the redirect finally succeeds, in aligned mode xp_get_handle()
-takes the descriptor address from xskb->xdp.data - pool->addrs. That
-address could then point into another chunk, so the same frame would
-be handed to user space twice.
-
-Would ixgbe need an xsk_buff_set_size() style reset before it runs XDP
-again, as igb does? The later patch in this series ("xdp: Do not free
-ZC buffer when a frame redirect fails") doesn't seem to touch ixgbe.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204193929.1168874-1-maciej.fijalkowski%40intel.com
