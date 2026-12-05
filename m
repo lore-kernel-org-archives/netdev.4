@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473119;
-	b=rylPqvN24LFCZGQhYWrGOf+8w+BZqoQy489i0bK+qMQq9HWZZ6x4lpEytQzOikdvarvI
-	 2KBgMoO6CRkUVnC52xybXwIf35dSYqpe5ZHQmuxi/x/k4zXEWb1ANNYqZry/pKbU4QRvR
-	 RcEGPIfoMo4AVlEU07S/Ia5zBQ2lQdPsqt7zHkNXPRVDpYwrSbl/7esEwJwUnImrS75hb
-	 5bSDkTrg7ZfcLNSCCBLyh0/1AbLFRXnO2MEsuxTztRToMCEOtMW23tWh/OI2UM6Y+iCba
-	 By/+NTBnlG3czWGqHBPQXZAD0XYua5WxPg1JWCbd0X4Xw5Co0Ao+pfS94SQ5xCUSPGA==
+	t=1796473122;
+	b=yDwnCSwMAeNrPFJglXwgtD/Uew+aBHlOkv8gGdpYggR7AU2Q8jkDl1Awc9n1dUoxUcUw
+	 um8g4HB24rgEaqpOD9Izm67EE0ENsbfAOVdaqCb2ZuHPD7IOR+z7LXqP9rxZewFyxrwSb
+	 gg3om+6NRz2TwMZKzUxXdZcu/b86OMMQAvPBA0jbZSIZ1qW5cVlqUxmk/gcq3MuAoqWEV
+	 SSxnJLka7MRda29+kldDOXCe05dvbTMv+HSC82uW55NrhsaYdXCdodlfSB/ZBq8gOXx4O
+	 62zzp5+7cHNISu1oY14FnImsbmrV0SER0RpV0H6NbPzKO6Q6r9dGPCajDpLqT4BTR0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473122;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LEsfm/OHxUh2aFpHim5+USgchKPib/KDXMcIPoPFhQo=;
-	b=obftS0cRC9EXR2xAuNyYTyfByy4cnOwW6E3LzvW/cVid75qijxLxmPhgDcvGI1Z+VAWt
-	 Gqm9zFbDh2u7RVaifX+wTeQRaEv7k+mgjSGqPIqvWWx3TtnFVOvpInXApCdkSegp5Cswa
-	 O0T46u/psDDN4gyyuTDEWZZMA0hzjpjYGrV/wLFUwU/aGK8taSRSvWkl8CuQu8y37VuTm
-	 D9ZDR8YlHDb3MO+rY2ELJbetuaLNgGAmErrUCUuR+Q/CDNTJyVEAqN+zdR8zKDXz3oWo/
-	 U1XAYmUGPyz2LPxDUwFwtbIm4Szws4ltyRYPd4G5+EFKbeJWGiNc0MMRDyR5uuYcBfg==
+	bh=FtI/MmbM803qOn+Ff/mwmvYecfrfySBRqepAvgjkch0=;
+	b=ibiEk1nylLCYMti1k8/zLy+RzFuMeO/W6Au+zKm7B8wTJSJ4PA0UfsEj620jPmXDf758
+	 GrI1AdeztVDvK0ctMaPDk2TG8nil3F46stbvjMDPLSUSrcn2XoaXXH3FL/APEzYTYbbs7
+	 neux6WYNz2sEVyiCc0WrcZt4MYgpBW/uvX55vzHgIFUONBVowluZiLb2eqzBkh+FAUtk7
+	 jpRx1/P3sDrB1HBtl7yZGNqRWUQkORIDBFxHJtJHRAzJyWcrRNCwhqqBjqIphcS5bactj
+	 U0btp+GXia2rd7RpQQVtfLz7NubL4zlQog38FPp7neVXYfTBCmRNELeELD1IG8jaZsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTjeCklN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCUwlEHQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8190606A68E;
-	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10830606A691;
+	Sat,  5 Dec 2026 12:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTjeCklN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8359B1F0092B;
-	Sat,  5 Dec 2026 12:18:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCUwlEHQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0082F1F00A10;
+	Sat,  5 Dec 2026 12:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796473119;
-	bh=LEsfm/OHxUh2aFpHim5+USgchKPib/KDXMcIPoPFhQo=;
+	s=k20260515; t=1796473121;
+	bh=FtI/MmbM803qOn+Ff/mwmvYecfrfySBRqepAvgjkch0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KTjeCklN4tSZCNbKV+cOC/obrWun7lSox2m5smVQxPMA0zP3ze28AcDhk2oWh5etk
-	 jG5bZiNT8Hv7xdm3sVq0/yHpth2NYQ32gy7vsYWUDvlblFlA96TPJhp80Jv7ScLIMO
-	 A8R7vORaQmZfAGgFb0plw6KbBrW/vMBUeZe9A4zzlewttFXY8bu4KTcbFGgm1aYP3I
-	 xYquOZ+W3ludj2/PUumLcrJp0IDZNgCvHIJyUZEOtaVFDQBL2XubY+o3ddLZLsPYpp
-	 qWpKx5PJ0Zij5aCxQLZNzGDH/ZQxhCXr9GZesr9dFQ8vIIwtidQGCvXViM7l828msG
-	 aM4TKKiIA5mMQ==
-Subject:
- Re: [PATCH net-next 10/12] net: phylink: Support an SFP cage behind a phy_mux
+	b=TCUwlEHQjqmUC9ZFAzYyARurJVg5kb8UwF1L4VG3OL6OZS9pIzLc/OLcWqgw0JXYB
+	 zQNJNKW8pPHjiEGnRRqu3qmutmJLNDXCJSYuTbGEF3A642MYEbJlEXzhBVqCQqbcjY
+	 7MCcbSs19Yzp+iFRTVRhQIfIQ3TcFjEV9+hAxF9ZKgflAOYS1syfGQqbIOhTOf8PeS
+	 V7VnoAMN62ob2iKAyMw45Uj+/rIz0KPHEupHkEoarRra0vyNAXqDJ5BDYViUllxExf
+	 q1E0HkuaYGYGlwZDPBYsxbbzU13q1Su2NDNRKt4vFssAKRi+D62ITOvjOZaF7fYOcp
+	 tvUZ1T8fIWjMg==
+Subject: Re: [PATCH net-next 11/12] net: phy: mux: Add the mii-mux-auto driver
 From: netdev-bot+sashiko@kernel.org
 To: maxime.chevallier@bootlin.com
 Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
@@ -56,10 +55,10 @@ Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
  horms@kernel.org, marcin.s.wojtas@gmail.com, daniel@makrotopia.org,
  dimitri.fedrau@liebherr.com, frank.wunderlich@linux.dev, p.ameruoso@live.it,
  f@lex.la
-Date: Sat, 05 Dec 2026 12:18:37 +0000
-Message-ID: <179647311708.3146.9182940426072971501@kernel.org>
-In-Reply-To: <20261204110622.1106492-11-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-11-maxime.chevallier@bootlin.com>
+Date: Sat, 05 Dec 2026 12:18:39 +0000
+Message-ID: <179647311958.3146.5048859446669166535@kernel.org>
+In-Reply-To: <20261204110622.1106492-12-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-12-maxime.chevallier@bootlin.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,10 +72,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 2
+Critical: 0 · High: 0 · Medium: 5 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -84,386 +83,442 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] phylink_sfp_module_insert() (drivers/net/phy/phylink.c) calls
-  phylink_sfp_set_present(pl, true) before it has accepted the module.
-- [Medium] phylink_register_mux_sfp() sets pl->sfp_behind_mux = true and
-  pl->sfp_link_down = true inside phylink_create().
-- [Medium] net: phylink: phylink_start() runs resolve before mux selects
-  SFP port
-- [Medium] net: phylink: phylink_mux_deselect() does not bring down
-  active SFP link
-- [Medium] net: phylink: missing rtnl_lock() in phylink_destroy() mux
-  detach
-- [Low] phylink_speed_down() and phylink_speed_up() change from
-  `!pl->sfp_bus && pl->phydev` to `pl->phydev && (!pl->sfp_bus ||…
-- [Low] On the PHY-port path, phylink_mux_select() calls
-  clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state) first,…
+- [Medium] The mii-mux-auto binding accepts DTs that the mii-mux-auto
+  driver refuses to probe, and the driver gives no reason.
+- [Medium] On mii-mux-auto hardware (Turris Omnia), the mux select line
+  is the SFP cage's MOD_DEF0.
+- [Medium] MII_MUX_AUTO is tristate, and nothing orders the MAC after the
+  mux.
+- [Medium] net: phy: unsynchronized pl->mux access and detach vs
+  phy_mux_unregister()
+- [Medium] net: phy: mux: unsynchronized mii_mux_auto_remove() vs
+  phy_mux_detach()
 
 --
 
-net: phylink: Support an SFP cage behind a phy_mux
+net: phy: mux: Add the mii-mux-auto driver
 
-This patch lets phylink find an SFP cage that is described in one of the
-ports of a phy_mux referenced by mii-mux-handle, and register as its
-upstream. Module presence is reported to the mux with
-phy_mux_port_set_available() so the mux can switch between the SFP and PHY
-ports. SFP link events are gated on whether the SFP port is selected.
+This adds a platform driver for MII multiplexers that the hardware switches
+on its own, described by the mii-mux-auto binding. It registers the two mux
+ports with the phy_mux core. It also reads takes-precedence so the core
+knows which port the hardware prefers, as on the Turris Omnia WAN port.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 702614adcb945..6d62bd37f95a6 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
+> diff --git a/drivers/net/phy/mux/Kconfig b/drivers/net/phy/mux/Kconfig
+> new file mode 100644
+> index 0000000000000..cbfd49fab2ea2
+> --- /dev/null
+> +++ b/drivers/net/phy/mux/Kconfig
+> @@ -0,0 +1,18 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +if PHY_MUX
+> +
+> +config MII_MUX_AUTO
+> +	tristate "MII multiplexer switched by the hardware"
+
+[Severity: Medium]
+With MII_MUX_AUTO built as a module, what happens if the MAC connects
+before mii_mux_auto has probed and called phy_mux_register()?
+
+Nothing seems to order the MAC after the mux. drivers/of/property.c has no
+fw_devlink supplier binding for mii-mux-handle. The device link in
+phy_mux_attach() is only created after a successful attach.
+
+In that window fwnode_phy_mux_attach() returns -EPROBE_DEFER, and
+phylink_attach_mux() turns it into -ENODEV:
+
+drivers/net/phy/phylink.c:phylink_attach_mux() {
+    ...
+	ret = fwnode_phy_mux_attach(mux_fwnode, pl->netdev, flags,
+				    &phylink_mux_ops, pl);
+	fwnode_handle_put(mux_fwnode);
+
+	return ret == -EPROBE_DEFER ? -ENODEV : ret;
+}
+
+phylink_fwnode_phy_connect() then returns -ENODEV and does not fall back to
+phy-handle.
+
+On Turris Omnia, mvneta connects from ndo_open:
+
+mvneta_open()
+  mvneta_mdio_probe()
+    phylink_of_phy_connect()
+      phylink_attach_mux()
+        fwnode_phy_mux_attach()   <- -EPROBE_DEFER, returned as -ENODEV
+
+So if eth2 is brought up before udev has loaded mii_mux_auto, wouldn't
+ndo_open fail with -ENODEV, with no retry once the mux registers? A MAC
+that connects at probe time would fail probe for good, since the error is
+no longer -EPROBE_DEFER.
+
+Converting to -ENODEV is reasonable in ndo_open context. The conversion
+was added earlier in this series in "net: phylink: Support PHYs reached
+through a phy_mux". This patch adds the first mux provider and makes it
+modular, which makes the path reachable.
+
+Should there be some ordering or deferral for this new dependency?
+
+> +	help
+> +	  Support for the two-port MII multiplexers that the hardware
+> +	  switches by itself, without any software control.
 
 [ ... ]
 
-> @@ -1876,6 +1881,30 @@ static int phylink_register_sfp(struct phylink *pl,
->  	return ret;
->  }
->  
-> +static int phylink_register_mux_sfp(struct phylink *pl,
-> +				    const struct fwnode_handle *fwnode)
+> diff --git a/drivers/net/phy/mux/mii_mux_auto.c b/drivers/net/phy/mux/mii_mux_auto.c
+> new file mode 100644
+> index 0000000000000..980cc2c242ba7
+> --- /dev/null
+> +++ b/drivers/net/phy/mux/mii_mux_auto.c
+> @@ -0,0 +1,99 @@
+
+[ ... ]
+
+> +static int mii_mux_auto_init_port(struct phy_mux_port *port,
+> +				  struct fwnode_handle *child)
 > +{
-> +	struct fwnode_handle *mux_fwnode, *sfp_fwnode;
-> +	int ret;
-> +
-> +	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
-> +	if (IS_ERR(mux_fwnode))
-> +		return phylink_register_sfp(pl, fwnode);
-> +
-> +	sfp_fwnode = fwnode_phy_mux_find_sfp_port(mux_fwnode);
-> +	fwnode_handle_put(mux_fwnode);
-> +	if (!sfp_fwnode)
-> +		return phylink_register_sfp(pl, fwnode);
-> +
-> +	pl->sfp_behind_mux = true;
-> +	pl->sfp_link_down = true;
+> +	port->has_precedence = fwnode_property_read_bool(child,
+> +							 "takes-precedence");
 
 [Severity: Medium]
-Should deselecting the SFP port also take the link down?
+Is has_precedence enough to describe how this hardware switches?
 
-For an SFP port, phylink_mux_deselect() only clears sfp_selected. It
-does not set PHYLINK_DISABLE_LINK. It also leaves an SFP module PHY
-in pl->phydev if one is attached.
+On Turris Omnia the select line is MOD_DEF0, so the hardware routes the
+MAC lane to the cage as soon as a module is seated. The core only treats
+the SFP port as available once phylink accepts the module. Presence is set
+after EEPROM parsing and cleared again if the optical config fails:
 
-Take a mux driver unbind while the SFP link is up. The device link
-created by phy_mux_attach() is DL_FLAG_STATELESS, so the netdev stays
-open:
+drivers/net/phy/phylink.c:phylink_sfp_module_insert() {
+    ...
+	phylink_sfp_set_present(pl, true);
+    ...
+	ret = phylink_sfp_config_optical(pl);
+	if (ret)
+		phylink_sfp_set_present(pl, false);
+    ...
+}
 
-phy_mux_unregister()
-  phylink_mux_detach()
-    phylink_detach_mux()
-      phy_mux_detach()
-        phy_mux_stop()
-          phy_mux_select(mux, NULL)
-            phylink_mux_deselect()
+phy_mux_choose_port() then falls back to the PHY port, which is always
+available:
 
-The link is left up. sfp_behind_mux stays true while sfp_selected is
-now false, so every later phylink_sfp_link_down() takes the early
-return. Wouldn't the carrier then stay up even after the fibre or
-the module is pulled?
+	xa_for_each(&mux->ports, id, port)
+		if (port->available)
+			return port;
 
-Removing the SFP socket has a similar problem. sfp_unregister_bus()
-calls phylink_sfp_detach() first, which marks the mux port
-unavailable and queues mux->state_work.
+That leaves hardware and software disagreeing in three cases:
 
-It then calls socket_ops->stop(), which moves sm_dev_state to
-SFP_DEV_DOWN. As a result sfp_sm_main() skips sfp_sm_link_down():
+  - for a short time, between MOD_DEF0 asserting and sfp_module_insert()
+    running
+  - permanently, if the EEPROM can't be read and sfp.c ends in
+    SFP_MOD_ERROR without ever calling module_insert
+  - permanently, for a module that phylink rejects
 
-		if (sfp->sm_state == SFP_S_LINK_UP &&
-		    sfp->sm_dev_state == SFP_DEV_UP)
-			sfp_sm_link_down(sfp);
+In each case the PHY stays selected. phylink_mux_select() brings the MAC up
+in the PHY's phy-mode and starts the PHY.
 
-When the mux work runs, phylink_mux_deselect() leaves the link up.
-phylink_mux_select() for the PHY port then calls
-phylink_mac_initial_config() -> phylink_major_config(), and
-mac_link_down() has never been called. Is the MAC/PCS expected to
-cope with a major reconfiguration while the link is up?
+With a copper cable also plugged in, can the PHY report link up while the
+analog switch has moved the lane to the cage, so no traffic flows?
 
-Also, a copper module's PHY may still be in pl->phydev when the SFP
-port is deselected. In that case the following phylink_mux_select()
-for the PHY port would fail with -EBUSY.
+"net: phylink: Support an SFP cage behind a phy_mux" mentions this ("with
+an unsupported module we're left with the PHY port selected while the MAC
+is wired to the cage ... left for later"). Neither this commit message nor
+the Turris Omnia DTS commit ("we follow the module at runtime") mentions
+it.
 
-Would calling phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_LINK)
-from the SFP branch of phylink_mux_deselect() be enough here? And
-what should happen to an attached module PHY?
-
-[Severity: Medium]
-Can phylink_resolve() bring the link up here before the mux has
-selected the SFP port?
-
-While sfp_selected is false, phylink_sfp_link_down() only records
-sfp_link_down. It returns without setting PHYLINK_DISABLE_LINK.
-
-Suppose a module is already in the cage when the interface is opened.
-By the time phylink_start() runs, the only bit left in
-phylink_disable_state is PHYLINK_DISABLE_STOPPED.
-
-phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_STOPPED) clears
-that bit. The state drops to zero and pl->resolve is queued.
-
-Only after that does phylink_start() call
-phy_mux_port_set_available() and phy_mux_start(). At that point
-mux->state is still PHY_MUX_STOPPED, so the port is not selected
-synchronously. The selection is deferred to mux->state_work, and
-phy_mux_state_machine() has to take rtnl_lock(). The caller of
-phylink_start() still holds it:
-
-	rtnl_lock();
-
-	switch (mux->state) {
-	...
-	case PHY_MUX_STARTED:
-		phy_mux_select(mux, phy_mux_choose_port(mux));
-		break;
-	}
-
-phylink_resolve() does not need RTNL. It can run first, with
-phylink_disable_state == 0 even though sfp_link_down is still true.
-That is before the SFP state machine has finished its LOS checks.
-
-When phylink_mux_select() finally runs for the SFP port, it calls
-phylink_run_resolve_and_disable(). Could the carrier come up and
-then drop straight away?
-
-Would it make sense to set PHYLINK_DISABLE_LINK up front when
-sfp_behind_mux is set? phylink_mux_select() could then clear it for
-whichever port ends up selected. Or should the mux be started before
-the resolve is enabled?
-
-[Severity: Medium]
-sfp_behind_mux is set here in phylink_create() based only on the firmware
-description. The mux itself is attached later, through
-phylink_fwnode_phy_connect() -> phylink_attach_mux(). What happens if that
-attach never takes place?
-
-phylink_attach_mux() returns 0 without attaching anything for non-netdev
-users:
-
-	if (pl->config->type != PHYLINK_NETDEV)
-		return 0;
-
-There are other ways to end up without a mux:
-
-- phylink_fwnode_phy_connect() returns early for fixed-link.
-- A MAC driver may call phylink_connect_phy() directly when there is no
-  phy-handle.
-- If the mux driver is unbound, phylink_detach_mux() clears pl->mux and
-  pl->mux_sfp_port but leaves sfp_behind_mux set.
-
-In all of these cases sfp_selected never becomes true, so
-phylink_sfp_link_up() always takes the new early return:
-
-	pl->sfp_link_down = false;
-	if (pl->sfp_behind_mux && !pl->sfp_selected)
-		return;
-
-Would the module then be detected and configured while
-PHYLINK_DISABLE_LINK is never cleared? That would leave the carrier down
-with no error reported.
+Should this limitation be documented here? Or should a raw-presence
+callback exist before this configuration is enabled on real hardware?
 
 > +
-> +	ret = phylink_register_sfp(pl, sfp_fwnode);
-> +	fwnode_handle_put(sfp_fwnode);
+> +	return 0;
+> +}
 > +
-> +	return ret;
+> +static int mii_mux_auto_check_ports(struct fwnode_handle *fwnode)
+> +{
+> +	struct fwnode_handle *child;
+> +	int n_sfp = 0, n_phy = 0, n_prec = 0, n_sfp_prec = 0;
+> +
+> +	fwnode_for_each_available_child_node(fwnode, child) {
+> +		if (fwnode_property_read_bool(child, "takes-precedence"))
+> +			n_prec++;
+> +
+> +		if (!fwnode_property_present(child, "sfp")) {
+> +			n_phy++;
+> +			continue;
+> +		}
+> +
+> +		n_sfp++;
+> +		if (fwnode_property_read_bool(child, "takes-precedence"))
+> +			n_sfp_prec++;
+> +	}
+> +
+> +	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
+> +		return -EOPNOTSUPP;
+
+[Severity: Medium]
+This check only accepts one SFP port and one PHY port, with
+takes-precedence on the SFP port. Does that match the mii-mux-auto
+binding?
+
+In Documentation/devicetree/bindings/net/mii-mux-auto.yaml, each port can
+be a PHY port or an SFP port through mii-mux.yaml $defs/port. The oneOf
+only requires takes-precedence on exactly one of port@0/port@1, whatever
+the port type:
+
+oneOf:
+  - properties:
+      port@0:
+        required:
+          - takes-precedence
+  - properties:
+      port@1:
+        required:
+          - takes-precedence
+
+So these DTs pass dtbs_check but fail probe here with -EOPNOTSUPP:
+
+  - takes-precedence on the PHY port
+  - two PHY ports
+  - two SFP ports
+
+There is no dev_err(), so the only output is the driver core's generic
+"probe ... failed with error -95".
+
+The restriction seems to come from the core. phy_mux_register_port() sets
+port->available = true on PHY ports and nothing clears it. A PHY port with
+precedence would always win in phy_mux_choose_port():
+
+	xa_for_each(&mux->ports, id, port)
+		if (port->has_precedence && port->available)
+			return port;
+
+The commit message says the driver "looks for the takes-precedence property
+to tell the core which port the hardware is going to switch to".
+mii_mux_auto_init_port() also reads the property on any port type. Yet
+only one layout can probe.
+
+Could the binding be narrowed to match the driver? And could the driver
+print why it rejects the ports?
+
+> +
+> +	return 0;
 > +}
 
 [ ... ]
 
-> @@ -3842,7 +3875,8 @@ int phylink_speed_down(struct phylink *pl, bool sync)
->  
->  	ASSERT_RTNL();
->  
-> -	if (!pl->sfp_bus && pl->phydev)
-> +	if (pl->phydev &&
-> +	    (!pl->sfp_bus || (pl->sfp_behind_mux && !pl->sfp_selected)))
->  		ret = phy_speed_down(pl->phydev, sync);
-
-[Severity: Low]
-Does !sfp_selected reliably mean that pl->phydev is the mux's copper PHY?
-
-phylink_mux_deselect() clears sfp_selected for an SFP port, but it only
-clears pl->phydev for PHY_MUX_PORT_PHY ports:
-
-	if (port->type == PHY_MUX_PORT_SFP)
-		pl->sfp_selected = false;
-
-	if (port->type != PHY_MUX_PORT_PHY || pl->phydev != port->phydev)
-		return;
-
-Suppose the mux is detached while a copper SFP module's PHY is attached,
-for example on mux driver unbind:
-
-phy_mux_unregister()
-  phylink_mux_detach()
-    phy_mux_detach()
-      phy_mux_stop()
-
-pl->phydev is then still the SFP module PHY, and sfp_selected is false.
-
-A later phylink_speed_down() would call phy_speed_down() on that SFP
-module PHY. Both the kernel-doc ("set the non-SFP PHY to lowest speed")
-and the old check rule that out. The same applies to phylink_speed_up().
-
-The commit message also doesn't mention this change to the WoL/suspend
-behaviour.
-
->  
->  	return ret;
-
-[ ... ]
-
-> @@ -4096,18 +4143,27 @@ static int phylink_sfp_module_insert(void *upstream,
->  	pl->sfp_may_have_phy = caps->may_have_phy;
->  	pl->sfp_port = caps->port;
->  
-> +	phylink_sfp_set_present(pl, true);
+> @@ -0,0 +1,99 @@
+> +// SPDX-License-Identifier: GPL-2.0+
 > +
->  	/* If this module may have a PHY connecting later, defer until later */
->  	if (pl->sfp_may_have_phy)
->  		return 0;
-
-[Severity: Medium]
-The port is reported as available here before phylink has accepted the
-module. The commit message says:
-
-  "we only report the modules that phylink accepted"
-
-and:
-
-  "with an unsupported module we're left with the PHY port selected"
-
-Does the code match that?
-
-When the mux is started, phy_mux_port_set_available(port, true) selects
-the port synchronously:
-
-	if (available && mux->state == PHY_MUX_STARTED) {
-		phy_mux_select(mux, phy_mux_choose_port(mux));
-		return;
-	}
-
-	phy_mux_trigger(mux);
-
-That deselects the copper port before phylink_sfp_config_optical() has
-run. phylink_mux_deselect() stops the PHY, clears pl->phydev and frees
-the interrupt, and then the mux powers the PHY down.
-
-For an unsupported optical module, the rollback to false only queues
-phy_mux_trigger(). Would every such insertion drop and renegotiate the
-copper link?
-
-For modules with sfp_may_have_phy set, this returns 0 with the port still
-available, and nothing later seems to undo it.
-
-phylink_sfp_connect_phy() can fail:
-
-	if (!phy->drv) {
-		...
-		return -EINVAL;
-	}
-	...
-	return phylink_sfp_config_phy(pl, phy);
-
-phylink_sfp_module_start() can also fail in phylink_sfp_config_optical(),
-and that path only removes the mod port:
-
-	ret = phylink_sfp_config_optical(pl);
-	if (ret)
-		goto del_mod_port;
-
-In sfp_sm_main(), both failures go to SFP_S_FAIL without calling
-module_remove. That would leave the SFP mux port selected, the copper PHY
-suspended with pl->phydev NULL, and PHYLINK_DISABLE_LINK set.
-
-Is there then no link on either medium until the module is pulled out?
-
-> -	return phylink_sfp_config_optical(pl);
-> +	ret = phylink_sfp_config_optical(pl);
+> +#include <linux/module.h>
+> +#include <linux/phy_mux.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +
+> +static int mii_mux_auto_init_port(struct phy_mux_port *port,
+> +				  struct fwnode_handle *child)
+> +{
+> +	port->has_precedence = fwnode_property_read_bool(child,
+> +							 "takes-precedence");
+> +
+> +	return 0;
+> +}
+> +
+> +static int mii_mux_auto_check_ports(struct fwnode_handle *fwnode)
+> +{
+> +	struct fwnode_handle *child;
+> +	int n_sfp = 0, n_phy = 0, n_prec = 0, n_sfp_prec = 0;
+> +
+> +	fwnode_for_each_available_child_node(fwnode, child) {
+> +		if (fwnode_property_read_bool(child, "takes-precedence"))
+> +			n_prec++;
+> +
+> +		if (!fwnode_property_present(child, "sfp")) {
+> +			n_phy++;
+> +			continue;
+> +		}
+> +
+> +		n_sfp++;
+> +		if (fwnode_property_read_bool(child, "takes-precedence"))
+> +			n_sfp_prec++;
+> +	}
+> +
+> +	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
+> +		return -EOPNOTSUPP;
+> +
+> +	return 0;
+> +}
+> +
+> +static int mii_mux_auto_probe(struct platform_device *pdev)
+> +{
+> +	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
+> +	struct phy_mux *mux;
+> +	int ret;
+> +
+> +	ret = mii_mux_auto_check_ports(fwnode);
 > +	if (ret)
-> +		phylink_sfp_set_present(pl, false);
+> +		return ret;
 > +
+> +	mux = phy_mux_alloc(&pdev->dev, 2);
+> +	if (IS_ERR(mux))
+> +		return PTR_ERR(mux);
+> +
+> +	ret = phy_mux_fwnode_add_ports(mux, fwnode, mii_mux_auto_init_port);
+> +	if (ret)
+> +		goto err_free;
+> +
+> +	ret = phy_mux_register(mux);
+> +	if (ret)
+> +		goto err_free;
+> +
+> +	platform_set_drvdata(pdev, mux);
+> +
+> +	return 0;
+> +
+> +err_free:
+> +	phy_mux_free(mux);
 > +	return ret;
->  }
+> +}
+> +
+> +static void mii_mux_auto_remove(struct platform_device *pdev)
+> +{
+> +	struct phy_mux *mux = platform_get_drvdata(pdev);
+> +
+> +	phy_mux_unregister(mux);
+> +	phy_mux_free(mux);
+> +}
+> +
+> +static const struct of_device_id mii_mux_auto_of_match[] = {
+> +	{ .compatible = "mii-mux-auto" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, mii_mux_auto_of_match);
+> +
+> +static struct platform_driver mii_mux_auto_driver = {
+> +	.probe = mii_mux_auto_probe,
+> +	.remove = mii_mux_auto_remove,
+> +	.driver = {
+> +		.name = "mii-mux-auto",
+> +		.of_match_table = mii_mux_auto_of_match,
+> +	},
+> +};
+> +module_platform_driver(mii_mux_auto_driver);
+> +
+> +MODULE_DESCRIPTION("Ethernet MII multiplexer switched by the hardware");
+> +MODULE_AUTHOR("Maxime Chevallier <maxime.chevallier@bootlin.com>");
+> +MODULE_LICENSE("GPL");
 
 [Severity: Medium]
-This gives the mux a new way to be touched while phylink_destroy()
-is tearing things down without RTNL.
+What keeps the mux alive while a MAC is still attached to it?
 
-phylink_destroy() calls sfp_bus_del_upstream(), which takes RTNL and
-ends up in phylink_sfp_detach(). With this patch, that now calls
-phy_mux_port_set_available(pl->mux_sfp_port, false). If a module was
-present, this goes through phy_mux_trigger() and queues
-mux->state_work.
+phy_mux_attach() adds the device link with DL_FLAG_STATELESS. That
+link is not managed, so device_links_unbind_consumers() skips it.
+Unbinding mii-mux-auto therefore does not unbind the MAC first. struct
+phy_mux and struct phylink are not refcounted either, and
+phy_mux_attach() takes no module reference.
 
-As soon as sfp_bus_del_upstream() drops RTNL,
-phy_mux_state_machine() can take it. It then calls
-phylink_mux_select() or phylink_mux_deselect() with pl as the
-private pointer.
+So a sysfs unbind, or rmmod mii_mux_auto, runs mii_mux_auto_remove()
+while the MAC and its phylink are still bound. As soon as
+phy_mux_unregister() returns, phy_mux_free() destroys the ports and
+kfree()s the mux.
 
-Meanwhile phylink_destroy() runs phylink_detach_mux() ->
-phy_mux_detach() -> phy_mux_stop() without RTNL, although both of
-those expect it to be held.
+phy_mux_unregister() relies only on rtnl_lock() to serialize against
+the parent. phy_mux_detach() takes neither rtnl_lock() nor
+phy_mux_mutex. Some MAC teardown paths reach it without rtnl_lock():
 
-phy_mux_stop() only does cancel_work() on mux->state_work. Nothing
-waits for a running phy_mux_state_machine() before kfree(pl). Can
-that lead to a use-after-free of pl?
+  - phylink_destroy() -> phylink_detach_mux(). pl->mux can still be
+    set here after a failed mvpp2_open() or ucc_geth_open(). The call
+    comes from mvpp2_port_remove() or ucc_geth_remove().
+  - mtk_remove(), which calls mtk_stop() and phylink_disconnect_phy()
+    from platform remove context without rtnl_lock(). If the mux was
+    started, phy_mux_stop() there uses cancel_work() and can race
+    with phy_mux_state_machine().
 
-The same unlocked phylink_detach_mux() can also race with
-phy_mux_unregister(). On mux driver unbind, that calls
-phylink_mux_detach() under RTNL. Both sides could then run
-phy_mux_detach() at the same time, calling phy_detach() and
-device_link_del() twice.
+If one of these runs concurrently with mii_mux_auto_remove():
 
-This needs phylink_destroy() to be entered with pl->mux still set.
-That happens when the MAC driver doesn't call
-phylink_disconnect_phy() first:
+  - phy_mux_detach() can touch a mux and ports that phy_mux_free() is
+    freeing.
+  - phy_mux_unregister() can pass its mux->netdev && mux->pops check
+    and then find mux->pops cleared. It can also call ->detach() on a
+    phylink that phylink_destroy() has already freed.
+  - both sides can run phy_mux_detach() at once. That calls
+    phy_detach() and put_device(&phydev->mdio.dev) twice, and drops
+    the device link twice through device_link_del().
 
-- ucc_geth_remove() calls phylink_destroy() before devres
-  unregisters the netdev.
-- The error paths in lan743x_netdev_open() and mvpp2_open() skip the
-  disconnect after the PHY was connected.
+This needs root to trigger, but it ends in a use-after-free.
 
-The unlocked call was added earlier in the series. Should
-phylink_destroy() take RTNL around phylink_detach_mux(), or detach
-the mux before sfp_bus_del_upstream()?
+Should the MAC be unbound before the mux goes away, for example through
+a managed device link? Or should the mux be refcounted so that it is
+not freed while a phylink still points at it? In either case, should
+phy_mux_detach() take the same lock as phy_mux_unregister()?
 
-Note that phy_mux_stop() can't simply switch to cancel_work_sync()
-while it is called under RTNL, since the work itself takes
-rtnl_lock().
+[Severity: Medium]
+mii_mux_auto_remove() is the first in-tree caller of
+phy_mux_unregister() and phy_mux_free(). That makes two races in the
+phy_mux core reachable. In both, pl->mux is read or torn down without
+the lock that phy_mux_unregister() relies on.
 
-[ ... ]
+phy_mux_unregister() drops phy_mux_mutex right after list_del(). It
+then holds only rtnl_lock() around mux->pops->detach(). That call ends
+in phylink_detach_mux(), which clears pl->mux.
 
-> @@ -4291,7 +4369,10 @@ static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
->  		return ret;
->  	}
->  
-> +	clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state);
-> +
->  	pl->link_config.interface = port->interface;
-> +	pl->req_link_an_mode = pl->cfg_link_an_mode;
->  	phylink_mac_initial_config(pl, false);
+First, some MACs call phylink_fwnode_phy_connect() without
+rtnl_lock(). Two examples:
 
-[Severity: Low]
-Can clearing PHYLINK_DISABLE_LINK before these stores race with
-phylink_resolve()?
+  - ocelot_port_phylink_create(), at probe time
+  - dsa_user_phy_setup(), which runs before dsa_user_create() takes
+    rtnl_lock()
 
-When switching back from the SFP port after the module is removed,
-phylink_sfp_link_down() has set DISABLE_LINK. This clear_bit() can bring
-phylink_disable_state back to 0. A resolve queued by phylink_pcs_change()
-or phylink_mac_change() can then run from the workqueue.
+fwnode_phy_mux_attach() sets pl->mux under phy_mux_mutex and then
+drops the mutex. phylink_fwnode_phy_connect() later tests pl->mux with
+no lock held:
 
-phylink_resolve() reads, and may write, pl->link_config while holding
-phydev_mutex, phy->lock and state_mutex. Here pl->link_config.interface
-and pl->req_link_an_mode are written under RTNL only.
+drivers/net/phy/phylink.c:phylink_fwnode_phy_connect() {
+    ...
+	ret = phylink_attach_mux(pl, fwnode, flags);
+	if (ret)
+		return ret;
 
-The link should be down during that window, so the practical impact may
-be small. Would moving the clear_bit() after phylink_mac_initial_config()
-avoid the race?
+	if (pl->mux)
+		return 0;
+    ...
+}
 
->  	phy_start(phy);
+If mii_mux_auto_remove() runs in between, the test can see NULL and
+fall through to fwnode_get_phy_node(). The connect then does one of
+three things:
 
-[ ... ]
+  - returns -ENODEV
+  - returns 0 with nothing attached
+  - attaches a fallback phy-handle while pl->sfp_behind_mux is still
+    set
+
+Second, phylink_destroy() must be called without rtnl_lock(). It calls
+phylink_detach_mux() -> phy_mux_detach(pl->mux) and then kfree(pl).
+It holds neither rtnl_lock() nor phy_mux_mutex while doing so.
+
+pl->mux can still be set at that point if ndo_open failed after the
+connect and never called phylink_disconnect_phy(). ucc_geth_open()
+does this when ucc_geth_init_mac() or request_irq() fails. mvpp2_open()
+does the same when request_irq() fails.
+
+If that races with mii_mux_auto_remove():
+
+  - both sides can run phy_mux_detach() on the same mux. That calls
+    phy_detach(), put_device() and device_link_del() twice.
+  - phy_mux_free() can kfree() the mux while phylink_destroy() is
+    still inside phy_mux_detach().
+  - phylink_destroy() can kfree(pl) just before phy_mux_unregister()
+    calls mux->pops->detach(mux, mux->parent_priv) with that pointer.
+
+Unbinding the driver or unloading the module needs root. Still, the
+result is an oops or memory corruption, not a clean failure.
+
+The locking was added earlier in this series, in "net: phy: phy_mux:
+Allow attaching a mux to a net_device" and "net: phylink: Support PHYs
+reached through a phy_mux". This patch is what makes it reachable.
+
+Should the pl->mux test in phylink_fwnode_phy_connect() and the detach
+in phylink_destroy() be serialized against phy_mux_unregister()? Or
+should the mux be pinned while a phylink is attached to it?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204110622.1106492-1-maxime.chevallier%40bootlin.com
