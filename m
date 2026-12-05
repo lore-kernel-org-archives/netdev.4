@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458911;
-	b=Hc20ZSOOfr6VYlDqJ2LH+e4CDDbPW7j8Pw/BLY7piAW+WNg082mHVZxHXXKAVm6tYqyG
-	 a6xNd8QWLQfLMTbNDrCMXbFgSCniW8i2jOPNLveOLpK3H3XIEbWr9f6YeOrvarr+JFkDB
-	 aEOegFxnq4X3sIoBECL3PmF2eM+b0AedKKq0byMAqyd0gS4Z1fUxfFC10/SWAaiYrtZBY
-	 1HGGy5/nXZRhn1ZkWnBDaavTAPz85is0P6eFXJdbYqLP+wwoUeR5WWydRUTVKieuT3qw9
-	 3QH4+OvgTuNaOSllMT/7iDCCmE5zTcySBFrE+ZxW3vwfgTVZu+sZhE6l00vzBhdG6Qw==
+	t=1796459222;
+	b=K8Vsroaw2SCU/T/R4X7e5WWgjteMwz9fh86GTU7pFAI0lKs64HuVonFnyXGHXKXMjct/
+	 bl0+hDuMnpWYZsREKgb9d+00bApfcEpksOis1gyOW8oXsJsGaFlsDHhNHdCW4SYSigcDC
+	 RCLlo0bWzrXXi3XoWvoA0P/1kTXZeC9vKVAKobq52BWAtnpK0Bgjl2JLmR97YXkAicXV7
+	 7wQdYHTgf7z71eBr2lFk9R0wIueATzt08Y6qzJLvkjZrUFFU7TXAKBHnzh0NJ0ih9xaPb
+	 6xgrc46ajwG70TYeNPT51KEKnhQkw8Yd86iWxB12kNdRVryTv92R1WtTpBtgA9BRRfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458911;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=95Dc3JYws997zunHw+tAWsdBT4oecSTdRIB6GQbxz9w=;
-	b=QvxtFITTZXAJqpn4rSpNsVsHBSSO4LnSZEZgghA3JuymLaiHgPiIzoI7yRPp9oIJcaql
-	 4+CDxTtvrIfovtsq7xMj5HCRHFOH+eu774ZGAV7rQtgB6HZBnTBYzSO5urPn08SAwLujL
-	 fmcXMQnBflOmV8yQiviuXDETmnTe1xivvYoxHEAfcyVWGBuXzo1IG5bn2YkQNW4v9QRPF
-	 P3/a3Vs8+AYmtavCjdjs/bAbgiF7N/Q1+SyUoERocWlcW8oq/WQ/7a5RY0xkrRp+obLvr
-	 M4kFjGXYhDeSmamw1uw8Ek43iLAN5PyggGQsDcXL0QqEBoeIHm+BrBWbgUKkIJ6ks7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459222;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+	b=bHJZVjluph70P2ZnnPl9gPbu63KPc5qStXAr6OTIWdUiqxS9/nP3V2r+rdsVjIwaCnSK
+	 QO8+LknNplGoITSCFI6xDyQvCyYpo98c77UIpMquhUF5PtD81HgB1kMObaxK6022F042e
+	 FT7P1Huw+dY+RzvQVBV8AnooL82wxuzh8QpA+Z4sxjYGHNySb2sEDEkyuX6Y3S/1lBbAa
+	 rRRofxNXgxcktLHNnSW2xGd+bSA369hKJl5pdnfkBoHw+GPI96UBiiwXEjcxtVQcai/Hj
+	 l0jGN8UAkG/lo1onL+VlS2XRZ7W3xqyaITvTgfejQIiFkEpcIp8mg5a+Sp5+dsJVaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6TCqhk1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLNIi2pR;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4D7606A322;
-	Sat,  5 Dec 2026 08:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4AA606A330
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 08:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4AA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6TCqhk1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABBE11F00936;
-	Sat,  5 Dec 2026 08:21:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796458911;
-	bh=95Dc3JYws997zunHw+tAWsdBT4oecSTdRIB6GQbxz9w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f6TCqhk1j0ejePotJ0Ng616QachTHpEB45uGY+/+c+Bjk6rqxouU1ABpN2zjSAFHM
-	 jDRiAHQ+hDcOl33eLTpgE2FLIZYQwXLU6E96s/vHKwZ/MPSqfM1fd7A2bpa4+RYmhf
-	 2MVJ5z+XFIKMIQyjmg7l/7y1evK5iOsdbp7BvxB09N7Luvg/w9w/5Dm6SlXgay3XL/
-	 ImtXmcvMWrRLRf44akH/RepePXgIMVuwW2/zrNA9VeZgDwfIH/OSE6koZiVBrBMICn
-	 686gt9fLXnWqEKjDccxslounTL+hLo/CxPAk24N9oU808CRvbROphNfEeCkAZYMkUv
-	 k9U6l3YEVIhdQ==
-Subject:
- Re: [PATCH v4] netfilter: nft_ct: reject shared conntrack extension updates
-From: netdev-bot+sashiko@kernel.org
-To: alex000young@gmail.com
-Cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org
-Date: Sat, 05 Dec 2026 08:21:50 +0000
-Message-ID: <179645891020.3146.12369448164107177976@kernel.org>
-In-Reply-To: <20261204073358.67941-1-alex000young@gmail.com>
-References: <20261204073358.67941-1-alex000young@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLNIi2pR
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so801321eec.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 00:27:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796459221; x=1797064021; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+        b=XLNIi2pRypYluK5wUtfYdsNtQf7bqpAXJ4h2n6zJgdb3PujnFCBlJ1lV0uLsaX+qnw
+         65chaOtFh0apxSf/YrJUzIiiZxSEQq3faiooGOEKoBlR9/ol7SwaqAeaOoyoUfCUTfX3
+         k2FPldP336+VTLZqIoXK3qBwiitkF6jEzEyzIqsqiMv1Q7OhuK88CG7Doij08vcTqjXL
+         0zSx2qXhtQlGeci/I6zmWT9pf6+JJ0Yyn2UiWCZ7S5FG5/LZeQMUW6EtM7jOLEwG2IHs
+         mspCr+nRtErGF9WQ2+fZoUIeas2ZldVBhQbt8kXMvybOjyuUmjR4KtwF48aW4/Q+g4pZ
+         Syew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796459221; x=1797064021;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vM9qxd3UnHmgbOLagJ0eyyweUYVPDPOwzUGUu/+kxYg=;
+        b=Vl5Q+xUzKsVxbbuPFGKYujDrkRFtnkoyNKirWEnlMQWGr0dN7WgwijrjUB3wEX4I03
+         m2NNcgLxIu5kuAVpqkwkKYsbsNQJc9o16XrUZTTFocEaxu6gKLb3yxotC3n8dsMULx4+
+         YEhu6GbHvYX8/7iIqjo+SasvSizWfIMFmzxevcoU1dsOH2gRgK57PBn6AGgsaPVWtPpX
+         iPbJTP0XAwrzxnI79JhdmPyX1++L3G6/UdMtPRGanS8bqL3U95n0VkCgwOZ5mTXe7dzH
+         EgPqOCmDqHcnDLl2I31yRMhjsx18eDBGhKAd+gcrMR0EJJfAWkDThIuDvRAVkXWgWZvx
+         FS7A==
+X-Forwarded-Encrypted: i=1; AL+hErFAIRkE3S97OwT5F36rs1MAw7IyJjawJL/izwRGB7Ye8vcQQC37d3/A0H+ZknYXxz10k6Y3WS4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA3KCbE0iIpXlok1eAikZWqhPW/qRMtAB/8cv7oT9IKSjUNwpO
+	kctgSh6ngoFgirOA+9f0pcRtL6InMyLKOTjI/6kHgzsz1le8KOIcUT/R
+X-Gm-Gg: AZFdTZcEni0upuVr8FjtQjoN2H0pAVG5suez27ADrLbVH7RNVnGfGO/DZUnjwrcYfz2
+	etrRHQehZ+xfkMrFiJpmwks2p/hN1+68zz0MH6Gt1diqi5UOm4jqo+aAbWFHfVkhy5RylStrt07
+	+gclnFAYh5W3ECXgzm3CTqifQWs2bYBKv73pE3QL0D5J/HhG1hCiLlL8F40B9fBSERms4z7xQg4
+	7bQru9MVZQxrTik6WT2zgqj6JDkBnvTH/f3XdQg2ax6MFKvvm4e51t+uzkL3E0yIhLE2kACEWvr
+	6MrTbqapFkr/ej5INAcDGYo0q3rQvyTxmsFBI9SJhP9SWPobYU0kXZeRC4Q1rgE3xMrcn6kP/xp
+	0gpaM2sSmszAFwWy/R73qdvkf+IFo8KVBBmvYM0G4MjkJojeWPsr1AG/wNYcjE6Kg8WMk/nvBzl
+	9MALWO62j10CVlofsyOfb8KlrfuklgWlmzXVBA8CGgOkts0mw2pmu7jQtOiku5QSnXGDzXfM2E9
+	vX3uPKeCQbt5GN3bZ2Q+VxcfZxi0v/7MC5lyyoliWcQ7qAT+uKLbAitPo/ozH5wZT8/IFgW2sPQ
+	hyPqfFZqjqEzQ+Mde6NSgd6YPXlwUN2W4ykkXg9KR/gPe2d0iF8SVC4z07NuYPcTzKwhAxQFvZo
+	wLA==
+X-Received: by 2002:a05:693c:885c:b0:385:1e1c:9ab5 with SMTP id 5a478bee46e88-387521659femr4238638eec.20.1796459220465;
+        Sat, 05 Dec 2026 00:27:00 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm16212496eec.12.2026.12.05.00.26.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:27:00 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH net v3] net/smc: close non-accepted sockets without holding the listen lock
+Date: Sat,  5 Dec 2026 08:26:48 +0000
+Message-ID: <20261205082648.3076069-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,304 +109,141 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+syzbot reports a possible deadlock when a listening SMC socket is
+closed:
 
-Critical: 0 · High: 2 · Medium: 2 · Low: 1
+  WARNING: possible circular locking dependency detected
+  ...
+  is trying to acquire lock:
+  ((work_completion)(&new_smc->smc_listen_work)), at: __flush_work
+  but task is already holding lock:
+  (sk_lock-AF_SMC/1), at: smc_release+0x3a5/0x620 net/smc/af_smc.c:353
+  ...
+  -> #1 (sk_lock-AF_SMC/1):
+         lock_sock_nested+0x41/0xf0 net/core/sock.c:3909
+         smc_listen_out+0xf2/0x4b0 net/smc/af_smc.c:1941
+         ...
+         smc_listen_work+0x445/0x5040 net/smc/af_smc.c:2595
+  -> #0 ((work_completion)(&new_smc->smc_listen_work)):
+         ...
+         cancel_work_sync+0xcc/0xf0 kernel/workqueue.c:4795
+         smc_clcsock_release+0x5f/0xe0 net/smc/smc_close.c:29
+         __smc_release+0x5c2/0x880 net/smc/af_smc.c:318
+         smc_close_non_accepted+0xda/0x200 net/smc/af_smc.c:1871
+         smc_close_cleanup_listen net/smc/smc_close.c:45 [inline]
+         smc_close_active+0x4ff/0x11a0 net/smc/smc_close.c:228
+         __smc_release+0x634/0x880 net/smc/af_smc.c:294
+         smc_release+0x1fc/0x620 net/smc/af_smc.c:361
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+smc_close_active() closes the sockets left on the accept queue of a
+listening socket with smc_close_cleanup_listen() while it holds the lock
+of the listening socket. Closing such a socket ends in
+smc_clcsock_release(), which waits for the socket's smc_listen_work
+with cancel_work_sync(). smc_listen_work() takes the lock of the
+listening socket in smc_listen_out(). Commit fd57770dd198 ("net/smc: wait
+for pending work before clcsock release_sock") added
+smc_clcsock_release() and made smc_release() drop the socket's own lock
+before calling it. Commit 39f41f367b08 ("net/smc: common release code
+for non-accepted sockets") moved these release steps of smc_release()
+into the new __smc_release() and made smc_close_non_accepted() call
+__smc_release(). Since then smc_close_cleanup_listen() reaches the
+cancel_work_sync() with the lock of the listening socket held.
 
-- [High] The fix is incomplete: the use-after-free it targets can still
-  be reached.
-- [High] netfilter: nf_ct_is_unconfirmed_shared() fails open on
-  concurrent confirm
-- [Medium] The new check makes normal same-CPU clone fan-out drop
-  packets.
-- [Medium] nf_ct_is_unconfirmed_shared() reads ct_general.use, a general
-  lifetime refcount, as if it counted skbs that might be using ct->ext…
-- [Low] netfilter: nf_ct_is_unconfirmed_shared() duplicates existing
-  nf_ct_shared()
+The smc_listen_work of a socket on the accept queue has already taken
+and released the listen lock: smc_listen_out() puts the socket on the
+queue under that lock and does not take it again. So this does not
+deadlock today, but lockdep
+cannot tell the listen works apart and reports the dependency on every
+such close.
 
---
+Close the non-accepted sockets after the listen lock is released,
+together with the flush of tcp_listen_work that is already done there,
+and take the lock again afterwards.
 
-netfilter: nft_ct: reject shared conntrack extension updates
+smc_close_cleanup_listen() then walks the accept queue and updates
+sk_ack_backlog of the listening socket without the listen lock. The
+list is protected by accept_q_lock in smc_accept_enqueue() and
+smc_accept_unlink(), but sk_acceptq_added() and sk_acceptq_removed()
+rely on the listen lock, and smc_accept_dequeue() walks the list
+without accept_q_lock. This is safe because nothing else adds to or
+removes from the queue at this point:
 
-This patch adds nf_ct_is_unconfirmed_shared(). It reports an unconfirmed
-conntrack whose ct_general.use refcount is above one. The nft_ct
-eventmask, timeout, helper and expect paths now use it to drop the packet
-before calling nf_ct_ext_add(). The goal is to stop two cloned skbs on
-different CPUs from racing on the krealloc() of ct->ext.
+- Nothing is added. smc_close_active() has set the listening socket to
+  SMC_CLOSED under the listen lock, and smc_listen_out() checks the
+  state under the listen lock and closes a new socket itself instead
+  of queueing it.
 
-> diff --git a/include/net/netfilter/nf_conntrack.h b/include/net/netfilter/nf_conntrack.h
-> index c39425e54d87d..e6c47178af5bc 100644
-> --- a/include/net/netfilter/nf_conntrack.h
-> +++ b/include/net/netfilter/nf_conntrack.h
-> @@ -271,6 +271,16 @@ static inline int nf_ct_is_confirmed(const struct nf_conn *ct)
->  	return test_bit(IPS_CONFIRMED_BIT, &ct->status);
->  }
->  
-> +/*
-> + * Unconfirmed conntracks are mutable and assume exclusive skb ownership.
-> + * Cloned skbs can otherwise race on extension reallocation.
-> + */
-> +static inline bool nf_ct_is_unconfirmed_shared(const struct nf_conn *ct)
-> +{
-> +	return !nf_ct_is_confirmed(ct) &&
-> +	       refcount_read(&ct->ct_general.use) > 1;
-> +}
+- Nothing is removed by accept(). The SMC_LISTEN case of
+  smc_close_active() is only reached from smc_release(), after the
+  last file reference is gone: smc_shutdown() returns -ENOTCONN for a
+  socket in SMC_LISTEN, and the other caller of __smc_release(),
+  smc_close_non_accepted(), only closes sockets created for incoming
+  connections, which are never in SMC_LISTEN. So accept() and poll()
+  cannot run on the listening socket any more.
 
-[Severity: Low]
-include/net/netfilter/nf_conntrack.h already provides nf_ct_shared(),
-which returns refcount_read(&ct->ct_general.use) > 1. It is used by
-net/openvswitch/conntrack.c and net/sched/act_ct.c. Could the new
-helper call nf_ct_shared() instead of open-coding the same refcount
-test?
+smc_listen_out() has checked the state under the lock since
+commit 185a4caeecab ("net/smc: fix TOCTOU race between
+smc_listen_out() and listener close"). A backport needs that commit
+as well: without it, smc_listen_out() can queue a new socket after
+the listening socket is closed, and that would race with the
+unlocked walk.
 
-The !nf_ct_is_confirmed() part of the predicate may turn out not to be
-needed (see the concurrent confirm question on this helper). If so, the
-nft_ct callers could just use nf_ct_shared() directly, and this new
-helper could go away.
+Fixes: 39f41f367b08 ("net/smc: common release code for non-accepted sockets")
+Reported-by: syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=621fd56ba002faba6392
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+v3:
+- changelog only, the code is unchanged: Fixes: now names
+  39f41f367b08, which made smc_close_non_accepted() reach
+  smc_clcsock_release(); fd57770dd198 added the cancel_work_sync(),
+  but smc_close_non_accepted() did not call it then. The history
+  paragraph is corrected to match (Sashiko)
+- the lock_sock_nested() in smc_release() and its comment stay as
+  they are; as discussed with Mahanta on v1, that cleanup is
+  separate from this fix (second Sashiko item)
+- add Mahanta's Reviewed-by from v2
+v2: https://lore.kernel.org/all/20261204055158.1897592-1-zhangjiayi1014@gmail.com/
+- changelog only: say why the accept queue and sk_ack_backlog can be
+  emptied without the listen lock, why shutdown() cannot reach this
+  path, and that a backport needs 185a4caeecab (Mahanta Jambigi)
+v1: https://lore.kernel.org/all/20261202175908.4136866-1-zhangjiayi1014@gmail.com/
 
-[Severity: High]
-Each caller has already tested nf_ct_is_confirmed(ct) near the top of
-the function. So the !nf_ct_is_confirmed() half of this helper only
-changes the result when the ct gets confirmed in between. In that case
-it makes the guard return false and lets the extension add go ahead.
-That seems to be the opposite of what is wanted.
+Tested with the syzbot C reproducer and the kernel config of the
+report, 5 QEMU instances of 10 minutes each: without the patch all 5
+report the lockdep splat; with the patch none of the 5 reports anything.
+The net selftests were not run.
 
-Consider two clones sharing an unconfirmed ct in
-nft_ct_helper_obj_eval():
+Mahanta Jambigi's series "net/smc: keep clcsock until socket release"
+(net-next v3, posted 2026-12-01) adds a comment to
+smc_accept_dequeue() saying that the child and listener locks are held.
+With this patch that is no longer true on the cleanup path from
+smc_close_active(); Mahanta will adjust that comment in the series.
+The two do not conflict textually.
 
-  CPU 0                         CPU 1
-  nf_ct_is_confirmed(ct) false
-                                __nf_conntrack_confirm()
-                                  __nf_conntrack_insert_prepare()
-                                    refcount_inc(&ct->ct_general.use)
-                                  __nf_conntrack_hash_insert()
-                                  set_bit(IPS_CONFIRMED_BIT, ...)
-                                  nfct_help(ct)
-                                  nf_conntrack_event_cache()
-  nf_ct_is_unconfirmed_shared(ct)
-    returns false
-  nf_ct_helper_ext_add()
-    nf_ct_ext_add()
-      WARN_ON(nf_ct_is_confirmed(ct))
-      krealloc(ct->ext, alloc, gfp)
+AI tools assisted with the analysis, the code and the changelog.
 
-The WARN_ON() in nf_ct_ext_add() does not return, so the krealloc()
-still runs. It frees the old ct->ext while CPU 1 may still be reading
-it. So may any lockless lookup that has already found the ct in
-nf_conntrack_hash. nf_ct_helper_ext_add() then also does a non-atomic
-__set_bit(IPS_HELPER_BIT, &ct->status) on a status word that other
-CPUs now update.
+ net/smc/smc_close.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The window is wider than it looks. In the helper path it spans the
-nf_ct_l3num() switch and the IPS_HELPER_BIT test. The timeout path
-has nf_ct_timeout_find() in between, and the expect path has
-nfct_help(). Even in nft_ct_set_eval() the two checks are separate
-loads of ct->status.
-
-Is the confirmed test needed in this helper at all? Every caller has
-already done it. Any sibling skb that could confirm the ct already
-holds its own reference, so the refcount would already show it. Would
-it be enough to drop on the refcount alone? Or should a confirmed ct
-also count as shared, so a concurrent confirm cannot let the check
-pass?
-
-[Severity: Medium]
-
-ct_general.use is the general lifetime refcount of the conntrack. It does
-not count the skbs that might be touching ct->ext at the same time. Can
-this report a ct as shared when only one context owns it?
-
-One case is nf_conntrack_attach(). It is reached through nf_ct_attach()
-from nf_send_reset(), nf_send_unreach() and the ICMP error paths:
-
-net/netfilter/nf_conntrack_core.c:nf_conntrack_attach() {
-    ...
-	/* Attach to new skbuff, and increment count */
-	nf_ct_set(nskb, ct, ctinfo);
-	nf_conntrack_get(skb_nfct(nskb));
-}
-
-Two examples: a new connection hits an nft reject in the input chain
-before the LOCAL_IN confirm, or ip_forward() sends a TTL-exceeded error
-before the FORWARD hook. In both, the RST or ICMP skb goes through
-LOCAL_OUT and POSTROUTING on the same CPU. The original skb still holds
-its reference, so the refcount is at least 2.
-
-Would a ct helper set or ct event set rule in an output or postrouting
-chain now drop these reject and error replies?
-
-Another case is SLAB_TYPESAFE_BY_RCU reuse. The comment in
-init_conntrack() says another CPU holding a stale pointer can succeed
-with refcount_inc_not_zero() once the count is set to 1:
-
-	 * released.  Because refcount is 0, refcount_inc_not_zero() will fail.
-	 *
-	 * After refcount_set(1) it will succeed; ensure that zeroing of
-	 ...
-	smp_wmb();
-
-	/* Now it is going to be associated with an sk_buff, set refcount to 1. */
-	refcount_set(&ct->ct_general.use, 1);
-
-While a lookup, gc or iterate walker briefly holds such a reference, a
-ct with a single owner reads as refcount 2. Could the first packet of
-that new connection be dropped at random here, with no concurrent
-krealloc() involved?
-
-[ ... ]
-
-> diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-> index 5a8db55920364..5dad764fb5763 100644
-> --- a/net/netfilter/nft_ct.c
-> +++ b/net/netfilter/nft_ct.c
-> @@ -323,8 +323,13 @@ static void nft_ct_set_eval(const struct nft_expr *expr,
->  			break;
->  		}
->  
-> -		if (ctmask && !nf_ct_is_confirmed(ct))
-> +		if (ctmask && !nf_ct_is_confirmed(ct)) {
-> +			if (nf_ct_is_unconfirmed_shared(ct)) {
-> +				regs->verdict.code = NF_DROP;
-> +				break;
-> +			}
->  			nf_ct_ecache_ext_add(ct, ctmask, 0, GFP_ATOMIC);
-> +		}
->  		break;
->  	}
->  #endif
-
-[Severity: High]
-
-Does this fully close the race described in the commit message? The
-free happens in nf_ct_ext_add(), and its only guard is the confirmed
-check:
-
-net/netfilter/nf_conntrack_extend.c:nf_ct_ext_add() {
-    ...
-	/* Conntrack must not be confirmed to avoid races on reallocation. */
-	WARN_ON(nf_ct_is_confirmed(ct));
-    ...
-	new = krealloc(ct->ext, alloc, gfp);
-    ...
-}
-
-Other callers still reach that krealloc() on a shared unconfirmed ct
-without the new check:
-
-  nft_masq_eval()->nf_nat_masquerade_ipv4()->nf_ct_nat_ext_add()
-  the OVS NAT path in nf_nat_ovs.c and the PPTP NAT helper in
-  nf_nat_pptp.c, both through nf_ct_nat_ext_add()
-  nf_nat_setup_info()->nfct_seqadj_ext_add(), which still sits under
-  the "Non-atomic: we own this at the moment." comment
-
-Some of the nft_ct paths also read ct->ext before the new check. In this
-function, the eventmask case does:
-
-	struct nf_conntrack_ecache *e = nf_ct_ecache_find(ct);
-	...
-		if (e) {
-			if (e->ctmask != ctmask)
-				e->ctmask = ctmask;
-			break;
-		}
-
-Suppose one clone runs masquerade on CPU A and reallocates ct->ext. At
-the same time, a sibling clone on CPU B is in this block. Can the
-e->ctmask write land in freed memory?
-
-nf_ct_timeout_find() in nft_ct_timeout_obj_eval() and nfct_help() in
-nft_ct_expect_obj_eval() have the same ordering. In the timeout case, an
-existing extension skips the new check entirely, and its contents are
-used afterwards.
-
-Upstream already notes that such clones can run in parallel, in the
-nf_ct_drop_unconfirmed() comment in nfnetlink_queue.c:
-
-	 * This can't be solved with serialization here because one clone
-	 * could have been queued for local delivery or could be transmitted
-	 * in parallel on another CPU.
-
-Would it be more robust to make nf_ct_ext_add() itself refuse to grow
-ct->ext for a shared unconfirmed ct, next to the WARN_ON? Every caller
-already handles a NULL return there. The other option would be to stop
-the sharing itself. Either seems better than per-caller checks in
-nft_ct.
-
-[ ... ]
-
-> @@ -1143,6 +1152,11 @@ static void nft_ct_helper_obj_eval(struct nft_object *obj,
->  	if (test_bit(IPS_HELPER_BIT, &ct->status))
->  		return;
->  
-> +	if (nf_ct_is_unconfirmed_shared(ct)) {
-> +		regs->verdict.code = NF_DROP;
-> +		return;
-> +	}
-> +
->  	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
->  	if (help && refcount_inc_not_zero(&to_assign->ct_refcnt)) {
->  		rcu_assign_pointer(help->helper, to_assign);
-
-[Severity: Medium]
-
-Will this drop packets during normal clone fan-out that runs one clone
-after another on a single CPU?
-
-With nf_conntrack_bridge, the ct is created in nf_ct_bridge_pre() and is
-only confirmed at NF_BR_POST_ROUTING. When flooding, deliver_clone()
-clones before the hook runs:
-
-net/bridge/br_forward.c:deliver_clone() {
-    ...
-	skb = skb_clone(skb, GFP_ATOMIC);
-    ...
-}
-
-__br_forward() then runs the hook on the clone:
-
-	NF_HOOK(NFPROTO_BRIDGE, br_hook,
-		net, NULL, skb, indev, skb->dev,
-		br_forward_finish);
-
-So every flooded clone sees refcount >= 2 on the unconfirmed ct. When
-local_rcv is set, for example for broadcast, br_flood_finish() also
-clones for the last port:
-
-	if (local_rcv)
-		deliver_clone(fwd, skb, local_orig);
-	else
-		__br_forward(fwd, skb, local_orig);
-
-ip_mc_output() does something similar for locally generated multicast
-and broadcast. It sends a clone through NF_INET_POST_ROUTING while the
-original still holds a ct reference.
-
-Before this patch, the first clone added the helper extension and set
-IPS_HELPER_BIT, and later clones returned early at the test_bit() above.
-
-nft_ct_helper_obj_init() accepts NFPROTO_BRIDGE, NFPROTO_NETDEV and
-NFPROTO_INET. Would ct helper set, ct timeout set or ct event set rules
-in a bridge forward or postrouting chain, or in an inet postrouting
-chain, now drop the first packets of flooded, broadcast or multicast
-flows such as DHCP, mDNS or SSDP?
-
-This also makes these paths stricter than an allocation failure. Before,
-a NULL from nf_ct_helper_ext_add() here just meant no helper, and
-nft_ct_set_eval() ignored the result of nf_ct_ecache_ext_add(). Both now
-drop the packet when the ct is shared.
-
-The commit message only describes the race fix. Could it mention this
-change in behaviour?
-
-[ ... ]
-
+diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
+index 736abfb..2c98b77 100644
+--- a/net/smc/smc_close.c
++++ b/net/smc/smc_close.c
+@@ -225,9 +225,9 @@ again:
+ 			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
+ 			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
+ 		}
+-		smc_close_cleanup_listen(sk);
+ 		release_sock(sk);
+ 		flush_work(&smc->tcp_listen_work);
++		smc_close_cleanup_listen(sk);
+ 		lock_sock(sk);
+ 		break;
+ 	case SMC_ACTIVE:
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204073358.67941-1-alex000young%40gmail.com
+2.53.0
+
