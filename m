@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459966;
-	b=fNRDHuuVl8RnsCeMv2WqVS4Y34Vrgy/WX4umnL0u6QlrHT30Igpt63aLtSD4J+YNMbxM
-	 TdvdEbhiiGvsrTNzodNTG7rJ5DORR/bP9RrLPESvJSNGXlPnuCqzdNbKqb7Yyk0mrpJ77
-	 glTU/spvl8NQSoJ0QZo2oc9VmLcUpXm/Th2JrTJeL/l2cUyPZTxCS90h/bckNosf6+sPv
-	 nr88Eh2ZvZ+2wyCbmoncJJxRYR8gVzYueZiAZMwTE2X9niJgy04qLijxU7G+b8wIL6drp
-	 St17CJKk4W+IKT3rl9ZA4OWnJ3g5XlNJGK1tiVVQ8n6uDwfNjcVJ6nIXoF30TlyqB+w==
+	t=1796459970;
+	b=JIduTwcArfZScIzSRktoQRvIP8BBUVRPLB43uua4lCqOBA7zVisgyhAg5f3l2+PWPNoO
+	 rsmV95AomkWn5N65Topw6BLGNgtSbClqWZl+LXAPAFusWSY2Dd6wr0ONRwFiaUOSGJa9A
+	 o5/5643RXknQgZm5wUM8QCtaUnA0NmH5mMxTF9ak1PAxIHQUmcxCMqGwAWHDDqmaT6qu1
+	 wFuxLbv45laI9iWLtyyYB5A56GmiWvqaQ4Q03q5e8w2KF/hHQNB2RjZxPNXfHbrmMZTF3
+	 rVc7dL9rGx+vf0gimGRqFzaQbq4tEozkhOyTJ4rmgNxSexOM/FUNdqBDJQXUvrEyqzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459970;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=NbIGh/atC3am1zg6OXBuEEVlfqYwXQBGK+uRr1rTGrw=;
-	b=5hjxu/5Wv7iWDxJPvQphEKDbWY11lParCrJXy2JqvBj92JCI5zO9vqtpBsJOCZqPqSY7
-	 9OjMnN3MdiaKXl//aGV5S+OFVbDRdbDjenQBCPB1Qw+FRlUcy5y7/HDz7Pmln+nuRzX+P
-	 T3ctTVWjvJd9geYLh8T69kDODCZkl/kGHu9RsqZvDBgHg0Nr/Ef/Zor/CiHRw1ysfL+5b
-	 cvyoxopW1d8gIayQPPDJGdvXKc2dT1b0MydT5DTzkloAU6oAURDe1BVaZNx5VZCEZYZ1r
-	 iJzupIB6ayXc53LbR92Uu0LePjEyOkp2F+sIZTK0U2QwznQkDoM72iLdcQT9z4u8Jlw==
+	bh=46aouEwaz6IibRdgQWiBcXKCKoNl3xbxq+uwRQL0cKE=;
+	b=mQJ+NjuvBLM2fxCwv0Av6s9ZNmVg8W1WJNeek5gyaQuhTk7fJ3kXSJZlGGebGxTPlG9a
+	 5gWMicrTnySHQ1mtttIH0P//aJ+n447OiMBvOOlrqcA+84ky3iyWv0lkJueHPWdQ6zEOo
+	 5gXByYksGnpeBJNGss/hl3JOm8pOI/VY7i2fAvBR1jgsMnQ6DyqUTMSaAO2bkWXxM2wpn
+	 FCWQ+ns22rCfPduwfoD5CBifh8KC6VlnywIWgHWe7UAbq/AVyYgbgs2RDLkOelq6QuvuS
+	 qQ4iT8/1C45q92a/QWkFiXhlTYPyAntcVZZQZeucpMyispuW8ykhVAm3F0RlqZNvhtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UnPiwTq2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PhQtrQrP;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9707606A330
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 08:39:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9707606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809AE606A32F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 08:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 809AE606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UnPiwTq2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PhQtrQrP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796459965;
+	s=mimecast20190719; t=1796459969;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=NbIGh/atC3am1zg6OXBuEEVlfqYwXQBGK+uRr1rTGrw=;
-	b=UnPiwTq2064kE4/jRxmJmAi/0zKLeMZTVceoquQjdrQQ2pxDqNrFVx5qBxSTo3xwXaIvWd
-	Lo7ZpAX+0e52ujj9UNA6otHRdToP+7H34oZJmyiM+SN3jRYrwoONH9L+0hUMidb7vErwAP
-	vcTL/NvbPSyTtBCMZvCgX0af6kRhWEc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=46aouEwaz6IibRdgQWiBcXKCKoNl3xbxq+uwRQL0cKE=;
+	b=PhQtrQrPQMpQxG5NZe/yDRqvzOSWlUt9AZZ0+GffY+NBsOUr9DiqxPW/mmaxOHOWNSELw4
+	JmaMKF0mVsLC1iNz6mSBCaYfHZQ5PNCwehpz3ODXpYCaJNjuuYd+K3AlOdA+zZcky3CXKi
+	3SSxzhVHMNhlszKNULrPgEFOO8xjl34=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-695-Egb2230fP9CrFs2KBjeTTw-1; Sat,
- 5 Dec 2026 08:39:18 +0000
-X-MC-Unique: Egb2230fP9CrFs2KBjeTTw-1
-X-Mimecast-MFC-AGG-ID: Egb2230fP9CrFs2KBjeTTw_1796459956
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-175-9h9W_sLyP3SI01gM2XXf5Q-1; Sat,
+ 5 Dec 2026 08:39:22 +0000
+X-MC-Unique: 9h9W_sLyP3SI01gM2XXf5Q-1
+X-Mimecast-MFC-AGG-ID: 9h9W_sLyP3SI01gM2XXf5Q_1796459960
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E581619670E5;
-	Sat,  5 Dec 2026 08:39:15 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D2EB9188CD83;
+	Sat,  5 Dec 2026 08:39:19 +0000 (UTC)
 Received: from ivecera-thinkpadp16vgen1.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BD5251955E9E;
-	Sat,  5 Dec 2026 08:39:11 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F3FA1955E9C;
+	Sat,  5 Dec 2026 08:39:16 +0000 (UTC)
 From: Ivan Vecera <ivecera@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Jiri Pirko <jiri@resnulli.us>,
@@ -76,9 +76,9 @@ Cc: Jiri Pirko <jiri@resnulli.us>,
 	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
 	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
 	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 2/3] dpll: zl3073x: track whether the cached device state is valid
-Date: Sat,  5 Dec 2026 09:38:59 +0100
-Message-ID: <20261205083900.595822-3-ivecera@redhat.com>
+Subject: [PATCH net-next v2 3/3] dpll: zl3073x: add device reset via devlink reload
+Date: Sat,  5 Dec 2026 09:39:00 +0100
+Message-ID: <20261205083900.595822-4-ivecera@redhat.com>
 In-Reply-To: <20261205083900.595822-1-ivecera@redhat.com>
 References: <20261205083900.595822-1-ivecera@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -93,181 +93,192 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-zl3073x_dev_start() fetches the device state and sets up the phase
-offset measurement block only when asked for a full start. Probe and
-the devlink flash update ask for it. The devlink DRIVER_REINIT reload
-does not, as it does not reset the device, and a new fetch would lose
-the cached frequency offset of a channel in NCO mode, which cannot be
-reliably read back from the device.
+The ZL3073x chips can perform a full device reset that reboots the
+firmware and reloads the whole configuration from flash. Expose it
+through the devlink 'fw_activate' reload action using the previously
+added zl3073x_dev_hw_reset() helper.
 
-The devlink FW_ACTIVATE reload, added later in this series, resets the
-device, which reloads the whole configuration from flash. If the
-restart after the reset fails, a following DRIVER_REINIT reload would
-register the DPLLs with cached state that predates the reset, and would
-not set up the phase offset measurement block again. The device CPU
-reset at the end of a flash update already allows the same.
+reload_down() stops normal operation for both DRIVER_REINIT and
+FW_ACTIVATE. reload_up() additionally resets the device for
+FW_ACTIVATE before restarting normal operation. Normal operation is
+always restarted on a best-effort basis even if the reset fails, so
+the dpll device is not left unregistered, but the reset failure is
+still propagated as the overall reload_up() error so devlink reports
+a failed reload and does not claim FW_ACTIVATE was performed in
+actions_performed.
 
-Replace the 'full' parameter with a 'state_valid' flag. Clear it in
-zl3073x_dev_hw_reset() and when entering the flash mode, and set it in
-zl3073x_dev_start() once the device state is fetched and the phase
-offset measurement block is set up. Fetch the state and set up the
-block only when the flag is clear.
+The 'clock_id' devlink param update is only meaningful for
+DRIVER_REINIT, since the devlink core only loads a new driverinit
+param value ahead of that action; factor it into a helper and call it
+only from that case.
+
+reload_up() now also propagates the error from the restart step
+instead of always returning success, so devlink correctly reports a
+failed reload. A missing or corrupted configuration in flash is not
+treated as a failure. As during probe, only the devlink interface is
+kept so that a correct configuration can be flashed.
+
+Document the supported reload actions in the driver's devlink
+documentation. Also state there, as recommended by Microchip, that the
+output clocks may glitch during a flash update or a device reset.
 
 Reviewed-by: Min Li <min.li@microchip.com>
 Tested-by: Min Li <min.li@microchip.com>
 Signed-off-by: Ivan Vecera <ivecera@redhat.com>
 ---
-Changes in v2:
-- Track whether the cached state is valid instead of always fetching
-  it, so a DRIVER_REINIT reload keeps the NCO frequency offset (Sashiko)
-- Subject changed from "always fetch device state on start"
+No changes since v1
 ---
- drivers/dpll/zl3073x/core.c    | 20 +++++++++++++-------
- drivers/dpll/zl3073x/core.h    |  4 +++-
- drivers/dpll/zl3073x/devlink.c |  6 +++---
- drivers/dpll/zl3073x/flash.c   |  5 +++++
- 4 files changed, 24 insertions(+), 11 deletions(-)
+ Documentation/networking/devlink/zl3073x.rst | 25 +++++++
+ drivers/dpll/zl3073x/devlink.c               | 77 ++++++++++++++------
+ 2 files changed, 81 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/dpll/zl3073x/core.c b/drivers/dpll/zl3073x/core.c
-index e833c62d064842..bb32dc1863b429 100644
---- a/drivers/dpll/zl3073x/core.c
-+++ b/drivers/dpll/zl3073x/core.c
-@@ -524,6 +524,11 @@ int zl3073x_dev_hw_reset(struct zl3073x_dev *zldev)
- 	u8 reset_status;
- 	int rc;
+diff --git a/Documentation/networking/devlink/zl3073x.rst b/Documentation/networking/devlink/zl3073x.rst
+index fc5a8dc272a774..a653b9e1fa9d61 100644
+--- a/Documentation/networking/devlink/zl3073x.rst
++++ b/Documentation/networking/devlink/zl3073x.rst
+@@ -62,4 +62,29 @@ During the flash procedure, the standard firmware interface is not available,
+ so the driver unregisters all DPLLs and associated pins, and re-registers them
+ once the flash procedure is complete.
  
-+	/* The reset reloads the configuration from flash, the cached state
-+	 * becomes stale.
-+	 */
-+	zldev->state_valid = false;
++The output clocks may glitch during the flash procedure unless they are stopped
++and disabled before the flash utility is loaded and the power-up configuration
++stored in flash has them disabled. The driver does not stop or disable the
++output clocks itself.
 +
- 	/* Read reset status register */
- 	rc = zl3073x_read_u8(zldev, ZL_REG_RESET_STATUS, &reset_status);
- 	if (rc)
-@@ -863,16 +868,15 @@ zl3073x_dev_phase_meas_setup(struct zl3073x_dev *zldev)
- /**
-  * zl3073x_dev_start - Start normal operation
-  * @zldev: zl3073x device pointer
-- * @full: perform full initialization
-  *
-  * The function starts normal operation, which means registering all DPLLs and
-- * their pins, and starting monitoring. If full initialization is requested,
-- * the function additionally initializes the phase offset measurement block and
-- * fetches hardware-invariant parameters.
-+ * their pins, and starting monitoring. If the cached device state is not
-+ * valid, e.g. at probe or after a device reset, the function first fetches
-+ * the device state and initializes the phase offset measurement block.
-  *
-  * Return: 0 on success, <0 on error
-  */
--int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full)
-+int zl3073x_dev_start(struct zl3073x_dev *zldev)
- {
- 	struct zl3073x_dpll *zldpll;
- 	u8 info;
-@@ -898,7 +902,7 @@ int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full)
- 		return 0;
- 	}
- 
--	if (full) {
-+	if (!zldev->state_valid) {
- 		/* Fetch device state */
- 		rc = zl3073x_dev_state_fetch(zldev);
- 		if (rc)
-@@ -911,6 +915,8 @@ int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full)
- 				"Failed to setup phase measurement\n");
- 			return rc;
- 		}
+ The driver does not support any overwrite mask flags.
 +
-+		zldev->state_valid = true;
- 	}
- 
- 	/* Register all DPLLs */
-@@ -1015,7 +1021,7 @@ zl3073x_devm_dpll_init(struct zl3073x_dev *zldev)
- 	zldev->kworker = kworker;
- 
- 	/* Start normal operation */
--	rc = zl3073x_dev_start(zldev, true);
-+	rc = zl3073x_dev_start(zldev);
- 	if (rc) {
- 		dev_err_probe(zldev->dev, rc, "Failed to start device\n");
- 		goto error;
-diff --git a/drivers/dpll/zl3073x/core.h b/drivers/dpll/zl3073x/core.h
-index 4d979543500c4e..40df48668bd399 100644
---- a/drivers/dpll/zl3073x/core.h
-+++ b/drivers/dpll/zl3073x/core.h
-@@ -65,6 +65,7 @@ struct zl3073x_chip_info {
-  * @out: array of outs' invariants
-  * @synth: array of synths' invariants
-  * @chan: array of DPLL channels' state
-+ * @state_valid: cached device state is valid, cleared by a device reset
-  * @dplls: list of DPLLs
-  * @kworker: thread for periodic work
-  * @work: periodic work
-@@ -86,6 +87,7 @@ struct zl3073x_dev {
- 	struct zl3073x_out	out[ZL3073X_NUM_OUTS];
- 	struct zl3073x_synth	synth[ZL3073X_NUM_SYNTHS];
- 	struct zl3073x_chan	chan[ZL3073X_MAX_CHANNELS];
-+	bool			state_valid;
- 
- 	/* DPLL channels */
- 	struct list_head	dplls;
-@@ -106,7 +108,7 @@ extern const struct regmap_config zl3073x_regmap_config;
- struct zl3073x_dev *zl3073x_devm_alloc(struct device *dev);
- int zl3073x_dev_probe(struct zl3073x_dev *zldev);
- 
--int zl3073x_dev_start(struct zl3073x_dev *zldev, bool full);
-+int zl3073x_dev_start(struct zl3073x_dev *zldev);
- void zl3073x_dev_stop(struct zl3073x_dev *zldev);
- 
- static inline u8 zl3073x_dev_phase_avg_factor_get(struct zl3073x_dev *zldev)
++Reload
++======
++
++The ``zl3073x`` driver supports the following ``devlink-reload`` actions:
++
++``driver_reinit``
++  Unregisters all DPLLs and associated pins and registers them again. A new
++  value of the ``clock_id`` parameter is applied by this action.
++
++``fw_activate``
++  Resets the device, which reboots the firmware and reloads the whole
++  configuration from flash, and registers all DPLLs and associated pins again.
++  A new value of the ``clock_id`` parameter is not applied by this action.
++  The output clocks may glitch during the reset unless they are stopped and
++  disabled before the reset and the power-up configuration stored in flash has
++  them disabled.
++
++If the configuration stored in flash is wrong or missing, the DPLLs stay
++unregistered and only the devlink interface remains available.
 diff --git a/drivers/dpll/zl3073x/devlink.c b/drivers/dpll/zl3073x/devlink.c
-index 218b08fd8a3065..10143ec81a1167 100644
+index 10143ec81a1167..0ff93889acd503 100644
 --- a/drivers/dpll/zl3073x/devlink.c
 +++ b/drivers/dpll/zl3073x/devlink.c
-@@ -125,7 +125,7 @@ zl3073x_devlink_reload_up(struct devlink *devlink,
+@@ -89,29 +89,26 @@ zl3073x_devlink_reload_down(struct devlink *devlink, bool netns_change,
+ {
+ 	struct zl3073x_dev *zldev = devlink_priv(devlink);
+ 
+-	if (action != DEVLINK_RELOAD_ACTION_DRIVER_REINIT)
+-		return -EOPNOTSUPP;
++	switch (action) {
++	case DEVLINK_RELOAD_ACTION_DRIVER_REINIT:
++	case DEVLINK_RELOAD_ACTION_FW_ACTIVATE:
++		/* Stop normal operation */
++		zl3073x_dev_stop(zldev);
+ 
+-	/* Stop normal operation */
+-	zl3073x_dev_stop(zldev);
++		return 0;
+ 
+-	return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
+ }
+ 
+ static int
+-zl3073x_devlink_reload_up(struct devlink *devlink,
+-			  enum devlink_reload_action action,
+-			  enum devlink_reload_limit limit,
+-			  u32 *actions_performed,
+-			  struct netlink_ext_ack *extack)
++zl3073x_devlink_clock_id_update(struct zl3073x_dev *zldev)
+ {
+-	struct zl3073x_dev *zldev = devlink_priv(devlink);
++	struct devlink *devlink = priv_to_devlink(zldev);
+ 	union devlink_param_value val;
+ 	int rc;
+ 
+-	if (action != DEVLINK_RELOAD_ACTION_DRIVER_REINIT)
+-		return -EOPNOTSUPP;
+-
+ 	rc = devl_param_driverinit_value_get(devlink,
+ 					     DEVLINK_PARAM_GENERIC_ID_CLOCK_ID,
+ 					     &val);
+@@ -124,14 +121,51 @@ zl3073x_devlink_reload_up(struct devlink *devlink,
+ 		zldev->clock_id = val.vu64;
  	}
  
- 	/* Restart normal operation */
--	rc = zl3073x_dev_start(zldev, false);
-+	rc = zl3073x_dev_start(zldev);
- 	if (rc)
- 		dev_warn(zldev->dev, "Failed to re-start normal operation\n");
+-	/* Restart normal operation */
+-	rc = zl3073x_dev_start(zldev);
+-	if (rc)
+-		dev_warn(zldev->dev, "Failed to re-start normal operation\n");
++	return rc;
++}
  
-@@ -180,7 +180,7 @@ zl3073x_devlink_flash_prepare(struct zl3073x_dev *zldev,
- 					     NULL, 0, 0);
- 
- 		/* Resume normal operation */
--		zl3073x_dev_start(zldev, true);
-+		zl3073x_dev_start(zldev);
- 
- 		return rc;
- 	}
-@@ -208,7 +208,7 @@ zl3073x_devlink_flash_finish(struct zl3073x_dev *zldev,
- 	zl3073x_flash_mode_leave(zldev, extack);
- 
- 	/* Resume normal operation */
--	rc = zl3073x_dev_start(zldev, true);
-+	rc = zl3073x_dev_start(zldev);
- 	if (rc)
- 		zl3073x_devlink_flash_notify(zldev,
- 					     "Failed to start normal operation",
-diff --git a/drivers/dpll/zl3073x/flash.c b/drivers/dpll/zl3073x/flash.c
-index 306e7c857b2313..a350f7031a8a74 100644
---- a/drivers/dpll/zl3073x/flash.c
-+++ b/drivers/dpll/zl3073x/flash.c
-@@ -551,6 +551,11 @@ int zl3073x_flash_mode_enter(struct zl3073x_dev *zldev, const void *util_ptr,
- 	zl3073x_devlink_flash_notify(zldev, "Prepare flash mode", "utility",
- 				     0, 0);
- 
-+	/* The device stops normal firmware processing, the cached state
-+	 * becomes stale.
-+	 */
-+	zldev->state_valid = false;
+-	*actions_performed = BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT);
++static int
++zl3073x_devlink_reload_up(struct devlink *devlink,
++			  enum devlink_reload_action action,
++			  enum devlink_reload_limit limit,
++			  u32 *actions_performed,
++			  struct netlink_ext_ack *extack)
++{
++	struct zl3073x_dev *zldev = devlink_priv(devlink);
++	int rc, restart_rc;
 +
- 	/* Execure pre-load sequence */
- 	rc = zl3073x_write_hwreg_seq(zldev, pre_seq, ARRAY_SIZE(pre_seq));
- 	if (rc) {
++	*actions_performed = 0;
++	switch (action) {
++	case DEVLINK_RELOAD_ACTION_DRIVER_REINIT:
++		rc = zl3073x_devlink_clock_id_update(zldev);
++		if (rc)
++			NL_SET_ERR_MSG_MOD(extack, "Failed to update clock_id");
++		break;
++	case DEVLINK_RELOAD_ACTION_FW_ACTIVATE:
++		/* Reset the device CPU to reboot the firmware and reload the
++		 * configuration from flash. On failure, normal operation is
++		 * still restarted below on a best-effort basis.
++		 */
++		rc = zl3073x_dev_hw_reset(zldev);
++		if (rc) {
++			NL_SET_ERR_MSG_MOD(extack, "Hardware reset failed");
++			break;
++		}
++		*actions_performed |= BIT(DEVLINK_RELOAD_ACTION_FW_ACTIVATE);
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
+ 
+-	return 0;
++	/* Restart normal operation */
++	restart_rc = zl3073x_dev_start(zldev);
++	if (restart_rc)
++		NL_SET_ERR_MSG_WEAK_MOD(extack,
++					"Failed to re-start normal operation");
++	else
++		*actions_performed |= BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT);
++
++	return rc ? : restart_rc;
+ }
+ 
+ void zl3073x_devlink_flash_notify(struct zl3073x_dev *zldev, const char *msg,
+@@ -270,7 +304,8 @@ zl3073x_devlink_flash_update(struct devlink *devlink,
+ 
+ static const struct devlink_ops zl3073x_devlink_ops = {
+ 	.info_get = zl3073x_devlink_info_get,
+-	.reload_actions = BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT),
++	.reload_actions = BIT(DEVLINK_RELOAD_ACTION_DRIVER_REINIT) |
++			  BIT(DEVLINK_RELOAD_ACTION_FW_ACTIVATE),
+ 	.reload_down = zl3073x_devlink_reload_down,
+ 	.reload_up = zl3073x_devlink_reload_up,
+ 	.flash_update = zl3073x_devlink_flash_update,
 -- 
 2.56.1
 
