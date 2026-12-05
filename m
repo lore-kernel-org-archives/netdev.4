@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460001;
-	b=JmsZA9rru9j/awXJBT2D2EwdtulHpqSP8YOmkGSQVVyKohH2tk4X0XommQYj99vS+IiR
-	 bEOJrC/CCHrLeSxmLn7Ges9CdGf5ICxGxv/tVaXWo9sMViWiAzqSBNbFqrgKPesTicaQA
-	 pWtqIVnZKFy8VoX0VfeutMMrlxyZs284lj7RYMDBIhj5ywNF+kulcWg9/sM9PbpGmZE7g
-	 JAsUPQgVcTdabdtKG/eBNlsj4dX5ZhE25Nxk7TwBz/9t8VWcfWijngeDR2QCMn4FUUgJr
-	 qcGNRDuwm130TrVpJOEkK1cgVGZSIbOM7ufMj2W7FF09MshwZef12wfHGPqo/6cmSBg==
+	t=1796460010;
+	b=qnvZSWs6E8yI7YE0dBc8aGXtsIUQ2JZ9SY0/dcyKjSU/Yuay2pNVg6HwsW3x76FwQlv/
+	 2RN0AX6VCNjJqkvUBmH+BJpv5nOgJoDD7yn64Zt1zZtCeK0or+NfQs0cFXi8Yr+1NbHoI
+	 FbwdadAuI2bB+Xn66eN0Htr9MKD+EsdQB7BIzyLTEhVdc7tD6CkePWogJgGkKinMlkeRG
+	 picJD3wrJkgdgIsgU3AYEwGZVHxOHg2q54tc2D57PUNqDl43QTew226/nCjMWySnUnxn+
+	 cHQldAJgIGlurKofbBfqI/m4KOddC0hkI4wamCRrDwLA0RU9jYpr6099119kGKGTshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460010;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
 	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=aNF9ez39sRX6FKKIjO0ZuS8WaMNp+/QWrYpSwewnFnM=;
-	b=E1xrV+H8D05zmaNR1N1dMEKaLr0ywdd/1sn2DMYcp/eYNu94w+A+O1enSwNuR29z77fp
-	 t7SMOaN6H4CGIp0BYRgrKas6MO/+VW7UeAciMzBzksLl8MzwTJFDd/4apHwQQpwwWHG5n
-	 LFBY5n64Wzz3KB2LepFWUimt9LjXm1ZV+CLR8/Gwh6xfHxpLdqfxJjJT9fQDrNfP9g1W/
-	 p7ZZ2HBOf3HrzI4D2IvpAuupYKQBZbb/Qv8sr5dEK+MYDCX1+hHrebCHnfwenm5RzKsJJ
-	 6w0004L6e435Wg7a06Oo5oKINToEdPus/cwYS8wAbix+ReNMq7+do7hfKxDrIy1gj6g==
+	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
+	b=Ayv23w+I0Au+IjGtbFi0rWYmVt0F2KrrqdNc7/3Z4Mwa9OjXU6aAHnNOtoUv7eaibarT
+	 +8uarlKBRz5aLEsSOUjvViKLuZ8ybnCCW/ag6s20WiykupTTc1YW8H7PGCZ/3CPG/nRuS
+	 c7UFCUP8z1VqcJZ7BbK2BxEY4t428QOq9Y7/eXUVSajSKBOVjyypgNJ9fNB1zdLs+/MUD
+	 1YJcy68wQIoD9n2JB2LNp4z3yGzSkrP76IFsa4k07h3NGD0oMWnUWjDjF1x5DbTKlbmIV
+	 xUDZfPMHwCqn+DEZDxynKo1641CS5VEaMjR613eWd8uouiiEXghhI2IoPUdP09y7mwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wnWR4xBL;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3B5606A33A;
-	Sat,  5 Dec 2026 08:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3B5606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D565606A332;
+	Sat,  5 Dec 2026 08:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D565606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wnWR4xBL
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=seZGW63+
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=aNF9ez39sRX6FKKIjO0ZuS8WaMNp+/QWrYpSwewnFnM=;
-	b=wnWR4xBLYuH7Jhq++JPHFS5L0cNDWUVYqEJs7gja2BP/Ewdhqa7GHyzPOrPgt3ZgYE4j74WuF
-	IMh9qWlfFN5glvWiQdmRJNCCU+e56IaZ0wFxJuGV2LSrjKVokGzaK994dZF7fxbNFj/HYCEd6lM
-	FmeByEbNufYUCVAQvJbdavw=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhMG43ntKzpT0H;
-	Sat,  5 Dec 2026 16:38:36 +0800 (CST)
-Received: from dggpemr200014.china.huawei.com (unknown [7.185.36.33])
-	by mail.maildlp.com (Postfix) with ESMTPS id A15F44057D;
-	Sat,  5 Dec 2026 16:39:56 +0800 (CST)
+	bh=CGEK4fzwdM4vprT54ZdPXB2UcV6/922NgoFm0rpl77s=;
+	b=seZGW63+6KI1+eB5tU7lbxggevNiuOp8aYQZ3s6ASFjkNdOvXLq1Ja5UWrmOTDzBoVQvTBx+x
+	tJVAwgPCUiAiXRQnpphhL0zA0Jtqp96+wmoF3qLVBdW1bzAEBV+1bt/DFSH/wpifOGewp0Lao+v
+	o9TvAde7R3pFSIklDSydRWA=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jhMH527PyzmV7W;
+	Sat,  5 Dec 2026 16:39:29 +0800 (CST)
+Received: from dggpemr200008.china.huawei.com (unknown [7.185.36.59])
+	by mail.maildlp.com (Postfix) with ESMTPS id 473B94058A;
+	Sat,  5 Dec 2026 16:39:59 +0800 (CST)
 Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr200014.china.huawei.com (7.185.36.33) with Microsoft SMTP Server
+ dggpemr200008.china.huawei.com (7.185.36.59) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.46; Sat, 5 Dec 2026 16:39:56 +0800
+ 15.2.2562.46; Sat, 5 Dec 2026 16:39:59 +0800
 Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
  whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 16:39:54 +0800
+ 15.2.2562.56; Sat, 5 Dec 2026 16:39:56 +0800
 From: Fan Gong <gongfan1@huawei.com>
 To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
 	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
@@ -68,9 +68,9 @@ To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
  Fedorenko" <vadim.fedorenko@linux.dev>
 CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
 	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v20 2/4] hinic3: Add ethtool statistic ops part(2/2)
-Date: Sat, 5 Dec 2026 16:39:01 +0800
-Message-ID: <4005faa1eb635bc68a77d697039de3ed93d63f18.1796460256.git.gongfan1@huawei.com>
+Subject: [PATCH net-next v20 3/4] hinic3: Add per-queue netdev-genl stats
+Date: Sat, 5 Dec 2026 16:39:02 +0800
+Message-ID: <f70c942beb20693685e79a05fefb017732644594.1796460256.git.gongfan1@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <cover.1796460256.git.gongfan1@huawei.com>
 References: <cover.1796460256.git.gongfan1@huawei.com>
@@ -88,17 +88,30 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  whupemq100015.china.huawei.com (7.152.185.230)
 
-This commit adds five standard ethtool statistics callbacks to the hinic3
-driver: get_eth_phy_stats, get_eth_mac_stats, get_eth_ctrl_stats,
-get_rmon_stats and get_pause_stats. Each callback reads the physical port
-counters from firmware via hinic3_get_phy_port_stats() and copies them
-into the standard ethtool structures.
+This commit adds netdev_stat_ops to the hinic3 driver. It implements
+get_queue_stats_rx, get_queue_stats_tx and get_base_stats, so per-queue
+and device-level counters are exported through the netdev-genl qstats
+interface. Map busy to tx-stop, csum_errors to rx-csum-bad, alloc_fail
+to rx-alloc-fail.
 
-The PF table gets the new callbacks; VFs use a separate
-hinic3vf_ethtool_ops without the physical-port statistics, because the
-firmware port-stat commands are PF-only.  The 12288-16383 octet bucket
-is merged into the last RMON histogram range, since
-ETHTOOL_RMON_HIST_MAX is 11.
+get_base_stats() sums the queues between netdev->real_num_{rx,tx}_queues
+and nic_dev->max_qps, matching the range the core does not sum itself.
+
+./cli.py --spec netlink/specs/netdev.yaml\
+ --dump qstats-get --json '{"ifindex": 30}'
+[{'ifindex': 30,
+  'rx-alloc-fail': 0,
+  'rx-bytes': 13194720024,
+  'rx-csum-bad': 0,
+  'rx-packets': 10874477,
+  'tx-bytes': 150086739354,
+  'tx-hw-gso-bytes': 143674451028,
+  'tx-hw-gso-packets': 2261382,
+  'tx-hw-gso-wire-bytes': 150067172880,
+  'tx-hw-gso-wire-packets': 99120804,
+  'tx-packets': 99315841,
+  'tx-stop': 0,
+  'tx-wake': 0}]
 
 Co-developed-by: Wu Di <wudi234@huawei.com>
 Signed-off-by: Wu Di <wudi234@huawei.com>
@@ -108,219 +121,116 @@ Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
 Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
 Signed-off-by: Fan Gong <gongfan1@huawei.com>
 ---
- .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 191 +++++++++++++++++-
- 1 file changed, 190 insertions(+), 1 deletion(-)
+ .../huawei/hinic3/hinic3_netdev_ops.c         | 89 +++++++++++++++++++
+ 1 file changed, 89 insertions(+)
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-index 1be97ab670c8..2d9caf859935 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-@@ -659,6 +659,172 @@ static void hinic3_get_ethtool_stats(struct net_device *netdev,
- 	hinic3_get_drv_queue_stats(netdev, data + i);
- }
+diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+index bc7b733e308b..9925c1337119 100644
+--- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
++++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
+@@ -5,6 +5,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/netdevice.h>
+ #include <net/vxlan.h>
++#include <net/netdev_queues.h>
  
-+static struct mag_cmd_port_stats *
-+hinic3_get_port_stats(struct net_device *netdev)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct mag_cmd_port_stats *ps = kmalloc_obj(*ps);
-+	int err;
-+
-+	if (!ps)
-+		return NULL;
-+
-+	err = hinic3_get_phy_port_stats(nic_dev->hwdev, ps);
-+	if (err) {
-+		kfree(ps);
-+		netdev_err_once(netdev, "Failed to get port stats from fw\n");
-+		return NULL;
-+	}
-+
-+	return ps;
-+}
-+
-+static void hinic3_get_eth_phy_stats(struct net_device *netdev,
-+				     struct ethtool_eth_phy_stats *phy_stats)
-+{
-+	struct mag_cmd_port_stats *ps __free(kfree) =
-+		hinic3_get_port_stats(netdev);
-+
-+	if (!ps)
-+		return;
-+
-+	phy_stats->SymbolErrorDuringCarrier =
-+		le64_to_cpu(ps->mac_rx_sym_err_pkts);
-+}
-+
-+static void hinic3_get_eth_mac_stats(struct net_device *netdev,
-+				     struct ethtool_eth_mac_stats *mac_stats)
-+{
-+	struct mag_cmd_port_stats *ps __free(kfree) =
-+		hinic3_get_port_stats(netdev);
-+
-+	if (!ps)
-+		return;
-+
-+	mac_stats->FramesTransmittedOK =
-+		le64_to_cpu(ps->mac_tx_good_pkts);
-+	mac_stats->FramesReceivedOK =
-+		le64_to_cpu(ps->mac_rx_good_pkts);
-+	mac_stats->FrameCheckSequenceErrors =
-+		le64_to_cpu(ps->mac_rx_fcs_err_pkts);
-+	mac_stats->OctetsTransmittedOK =
-+		le64_to_cpu(ps->mac_tx_good_octs);
-+	mac_stats->OctetsReceivedOK =
-+		le64_to_cpu(ps->mac_rx_good_octs);
-+	mac_stats->MulticastFramesXmittedOK =
-+		le64_to_cpu(ps->mac_tx_multi_pkts);
-+	mac_stats->BroadcastFramesXmittedOK =
-+		le64_to_cpu(ps->mac_tx_broad_pkts);
-+	mac_stats->MulticastFramesReceivedOK =
-+		le64_to_cpu(ps->mac_rx_multi_pkts);
-+	mac_stats->BroadcastFramesReceivedOK =
-+		le64_to_cpu(ps->mac_rx_broad_pkts);
-+}
-+
-+static void hinic3_get_eth_ctrl_stats(struct net_device *netdev,
-+				      struct ethtool_eth_ctrl_stats *ctrl_stats)
-+{
-+	struct mag_cmd_port_stats *ps __free(kfree) =
-+		hinic3_get_port_stats(netdev);
-+
-+	if (!ps)
-+		return;
-+
-+	ctrl_stats->MACControlFramesTransmitted =
-+		le64_to_cpu(ps->mac_tx_control_pkts);
-+	ctrl_stats->MACControlFramesReceived =
-+		le64_to_cpu(ps->mac_rx_control_pkts);
-+}
-+
-+static const struct ethtool_rmon_hist_range hinic3_rmon_ranges[] = {
-+	{     0,    64 },
-+	{    65,   127 },
-+	{   128,   255 },
-+	{   256,   511 },
-+	{   512,  1023 },
-+	{  1024,  1518 },
-+	{  1519,  2047 },
-+	{  2048,  4095 },
-+	{  4096,  8191 },
-+	{  8192,  9216 },
-+	{  9217, 16383 },
-+	{}
-+};
-+
-+static void hinic3_get_rmon_stats(struct net_device *netdev,
-+				  struct ethtool_rmon_stats *rmon_stats,
-+				  const struct ethtool_rmon_hist_range **ranges)
-+{
-+	struct mag_cmd_port_stats *ps __free(kfree) =
-+		hinic3_get_port_stats(netdev);
-+
-+	if (!ps)
-+		goto get_rmon_stats_err;
-+
-+	rmon_stats->undersize_pkts = le64_to_cpu(ps->mac_rx_undersize_pkts);
-+	rmon_stats->oversize_pkts  = le64_to_cpu(ps->mac_rx_oversize_pkts);
-+	rmon_stats->fragments      = le64_to_cpu(ps->mac_rx_fragment_pkts);
-+	rmon_stats->jabbers        = le64_to_cpu(ps->mac_rx_jabber_bad_pkts);
-+
-+	rmon_stats->hist[0]  = le64_to_cpu(ps->mac_rx_64_oct_pkts);
-+	rmon_stats->hist[1]  = le64_to_cpu(ps->mac_rx_65_127_oct_pkts);
-+	rmon_stats->hist[2]  = le64_to_cpu(ps->mac_rx_128_255_oct_pkts);
-+	rmon_stats->hist[3]  = le64_to_cpu(ps->mac_rx_256_511_oct_pkts);
-+	rmon_stats->hist[4]  = le64_to_cpu(ps->mac_rx_512_1023_oct_pkts);
-+	rmon_stats->hist[5]  = le64_to_cpu(ps->mac_rx_1024_1518_oct_pkts);
-+	rmon_stats->hist[6]  = le64_to_cpu(ps->mac_rx_1519_2047_oct_pkts);
-+	rmon_stats->hist[7]  = le64_to_cpu(ps->mac_rx_2048_4095_oct_pkts);
-+	rmon_stats->hist[8]  = le64_to_cpu(ps->mac_rx_4096_8191_oct_pkts);
-+	rmon_stats->hist[9]  = le64_to_cpu(ps->mac_rx_8192_9216_oct_pkts);
-+	rmon_stats->hist[10] = le64_to_cpu(ps->mac_rx_9217_12287_oct_pkts);
-+	rmon_stats->hist[10] += le64_to_cpu(ps->mac_rx_12288_16383_oct_pkts);
-+
-+	rmon_stats->hist_tx[0]  = le64_to_cpu(ps->mac_tx_64_oct_pkts);
-+	rmon_stats->hist_tx[1]  = le64_to_cpu(ps->mac_tx_65_127_oct_pkts);
-+	rmon_stats->hist_tx[2]  = le64_to_cpu(ps->mac_tx_128_255_oct_pkts);
-+	rmon_stats->hist_tx[3]  = le64_to_cpu(ps->mac_tx_256_511_oct_pkts);
-+	rmon_stats->hist_tx[4]  = le64_to_cpu(ps->mac_tx_512_1023_oct_pkts);
-+	rmon_stats->hist_tx[5]  = le64_to_cpu(ps->mac_tx_1024_1518_oct_pkts);
-+	rmon_stats->hist_tx[6]  = le64_to_cpu(ps->mac_tx_1519_2047_oct_pkts);
-+	rmon_stats->hist_tx[7]  = le64_to_cpu(ps->mac_tx_2048_4095_oct_pkts);
-+	rmon_stats->hist_tx[8]  = le64_to_cpu(ps->mac_tx_4096_8191_oct_pkts);
-+	rmon_stats->hist_tx[9]  = le64_to_cpu(ps->mac_tx_8192_9216_oct_pkts);
-+	rmon_stats->hist_tx[10] = le64_to_cpu(ps->mac_tx_9217_12287_oct_pkts);
-+	rmon_stats->hist_tx[10] += le64_to_cpu(ps->mac_tx_12288_16383_oct_pkts);
-+
-+	*ranges = hinic3_rmon_ranges;
-+
-+	return;
-+
-+get_rmon_stats_err:
-+	*ranges = NULL;
-+}
-+
-+static void hinic3_get_pause_stats(struct net_device *netdev,
-+				   struct ethtool_pause_stats *pause_stats)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct mag_cmd_port_stats *ps;
-+	int err;
-+
-+	ps = kmalloc_obj(*ps);
-+	if (!ps)
-+		return;
-+
-+	err = hinic3_get_phy_port_stats(nic_dev->hwdev, ps);
-+	if (err) {
-+		kfree(ps);
-+		netdev_err_once(netdev,
-+				"Failed to get eth pause stats from fw\n");
-+		return;
-+	}
-+
-+	pause_stats->tx_pause_frames = le64_to_cpu(ps->mac_tx_pause_pkts);
-+	pause_stats->rx_pause_frames = le64_to_cpu(ps->mac_rx_pause_pkts);
-+
-+	kfree(ps);
-+}
-+
- static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
- 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
-@@ -670,9 +836,32 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.get_strings                    = hinic3_get_strings,
- 	.get_sset_count                 = hinic3_get_sset_count,
- 	.get_ethtool_stats              = hinic3_get_ethtool_stats,
-+	.get_eth_phy_stats              = hinic3_get_eth_phy_stats,
-+	.get_eth_mac_stats              = hinic3_get_eth_mac_stats,
-+	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
-+	.get_rmon_stats                 = hinic3_get_rmon_stats,
-+	.get_pause_stats                = hinic3_get_pause_stats,
-+};
-+
-+static const struct ethtool_ops hinic3vf_ethtool_ops = {
-+	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
-+					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
-+	.get_link_ksettings             = hinic3_get_link_ksettings,
-+	.get_drvinfo                    = hinic3_get_drvinfo,
-+	.get_msglevel                   = hinic3_get_msglevel,
-+	.set_msglevel                   = hinic3_set_msglevel,
-+	.get_link                       = ethtool_op_get_link,
-+	.get_strings                    = hinic3_get_strings,
-+	.get_sset_count                 = hinic3_get_sset_count,
-+	.get_ethtool_stats              = hinic3_get_ethtool_stats,
+ #include "hinic3_hwif.h"
+ #include "hinic3_nic_cfg.h"
+@@ -857,7 +858,95 @@ static const struct net_device_ops hinic3_netdev_ops = {
+ 	.ndo_start_xmit       = hinic3_xmit_frame,
  };
  
- void hinic3_set_ethtool_ops(struct net_device *netdev)
- {
--	netdev->ethtool_ops = &hinic3_ethtool_ops;
++static void hinic3_get_queue_stats_rx(struct net_device *netdev, int i,
++				      struct netdev_queue_stats_rx *stats_rx)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct hinic3_rxq_stats *rxq_stats;
++	struct hinic3_rxq *rxq;
++	unsigned int start;
++
++	if (unlikely(i < 0 || i >= nic_dev->max_qps))
++		return;
++
++	rxq = &nic_dev->rxqs[i];
++	rxq_stats = &rxq->rxq_stats;
++	do {
++		start = u64_stats_fetch_begin(&rxq_stats->syncp);
++		stats_rx->bytes = u64_stats_read(&rxq_stats->bytes);
++		stats_rx->packets = u64_stats_read(&rxq_stats->packets);
++		stats_rx->csum_bad = u64_stats_read(&rxq_stats->csum_errors);
++		stats_rx->alloc_fail = u64_stats_read(&rxq_stats->alloc_fail);
++	} while (u64_stats_fetch_retry(&rxq_stats->syncp, start));
++}
++
++static void hinic3_get_queue_stats_tx(struct net_device *netdev, int i,
++				      struct netdev_queue_stats_tx *stats_tx)
++{
++	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
++	struct hinic3_txq_stats *txq_stats;
++	struct hinic3_txq *txq;
++	unsigned int start;
++
++	if (unlikely(i < 0 || i >= nic_dev->max_qps))
++		return;
++
++	txq = &nic_dev->txqs[i];
++	txq_stats = &txq->txq_stats;
++	do {
++		start = u64_stats_fetch_begin(&txq_stats->syncp);
++		stats_tx->bytes = u64_stats_read(&txq_stats->bytes);
++		stats_tx->packets = u64_stats_read(&txq_stats->packets);
++		stats_tx->stop = u64_stats_read(&txq_stats->busy);
++		stats_tx->hw_gso_wire_packets =
++			u64_stats_read(&txq_stats->gso_wire_packets);
++		stats_tx->hw_gso_wire_bytes =
++			u64_stats_read(&txq_stats->gso_wire_bytes);
++		stats_tx->hw_gso_packets =
++			u64_stats_read(&txq_stats->gso_packets);
++		stats_tx->hw_gso_bytes =
++			u64_stats_read(&txq_stats->gso_bytes);
++		stats_tx->wake = u64_stats_read(&txq_stats->wake);
++	} while (u64_stats_fetch_retry(&txq_stats->syncp, start));
++}
++
++static void hinic3_get_base_stats(struct net_device *netdev,
++				  struct netdev_queue_stats_rx *stats_rx,
++				  struct netdev_queue_stats_tx *stats_tx)
++{
 +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
 +
-+	if (!HINIC3_IS_VF(nic_dev->hwdev))
-+		netdev->ethtool_ops = &hinic3_ethtool_ops;
-+	else
-+		netdev->ethtool_ops = &hinic3vf_ethtool_ops;
++	stats_rx->bytes = 0;
++	stats_rx->packets = 0;
++	stats_rx->csum_bad = 0;
++	stats_rx->alloc_fail = 0;
++	stats_tx->bytes = 0;
++	stats_tx->packets = 0;
++	stats_tx->stop = 0;
++	stats_tx->hw_gso_wire_packets = 0;
++	stats_tx->hw_gso_wire_bytes = 0;
++	stats_tx->hw_gso_packets = 0;
++	stats_tx->hw_gso_bytes = 0;
++	stats_tx->wake = 0;
++
++	/* Match the core: the base range starts at the active queue
++	 * count, not at q_params.num_qps, which can lag behind.
++	 */
++	netdev_stat_queue_sum(netdev,
++			      netdev->real_num_rx_queues, nic_dev->max_qps,
++			      stats_rx,
++			      netdev->real_num_tx_queues, nic_dev->max_qps,
++			      stats_tx);
++}
++
++static const struct netdev_stat_ops hinic3_stat_ops = {
++	.get_queue_stats_rx  = hinic3_get_queue_stats_rx,
++	.get_queue_stats_tx  = hinic3_get_queue_stats_tx,
++	.get_base_stats      = hinic3_get_base_stats,
++};
++
+ void hinic3_set_netdev_ops(struct net_device *netdev)
+ {
+ 	netdev->netdev_ops = &hinic3_netdev_ops;
++	netdev->stat_ops = &hinic3_stat_ops;
  }
 -- 
 2.43.0
