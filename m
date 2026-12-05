@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.71.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443269;
-	b=ElnurKl52KYOjNU6lmuTRysC41D15EWKCEFGxDOWQQDMsF3NOg8SXYVUNDvT8jt7xW/a
-	 M7P2TcT7Ib+epqG26ERsOoeyEEXJg/Nm4H7qO3vevSyF+nOWWQ6TnVAxuc79xvemI9d/3
-	 gdWAvE70Gtib9hDxbqiJZY1FGuSt9TlCTJMCgEs6D63iJXCexKRyb/5XUc3ulVkyLEUVI
-	 d4G/zIJcsYU9YiUzQaSpwLqfpQh4bll9jqowrJnobVlY0wxDcwc2lcvNzuXwu7+Uv2cBu
-	 83ZFcOkItSt6vxS/FnmT+4fHVQeZ9eRKPbKbQCr5tsGj8a6LlhkwKPDFxQPahWXADHA==
+	t=1796443273;
+	b=pVj6Xv2R78FAixa9UY74kriYtgUqw2I6uw7wKUPCquYn+1G8XY2lAsEcL//+ELvHOA9C
+	 PI0ztRP47Qp/FNhkcujZfMFmlNbeg+zOUYCirgJ0pUMURcX/orFRk9xo+C2i8U6z+zFJJ
+	 Hd8C9yTocXG3BcrtVgrxi1bHvrBK3ZmWI1qzk0l5VQHDmP3zUXb79dTBQAg2bD/ipASaS
+	 Jf5848BmA55IZRLfz7Wi2A3/lFAF+r4ddSS4+lDjfYFaZT4B5a+LWZ3W0SVU5eTmbLHNz
+	 Kaxku/XaMEKEZvM//PwROMxHdoOoonHo9qDv8jscgaJbW/yH85DNOiceoJOdcxyCXqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443273;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=QPxotJNxbTRI3uyDxXm3+G+y2+NBpoWUPz/+G1Xk5ms=;
-	b=bi1Cw3rgXjNCcF4d50qBy5lN8zAxCILO6rlttp/akd5WACVAwaGGSgbeA5l3WW1fDQ8p
-	 rvBwhRrYskysuKp417RCrneJTR0FPj4Dp8qnyQSaH8LGOo5EEX55l7ytkjhCE2Jt+IviX
-	 Z84KoQ2HMnrr+IH/aHflVwh1iG0xaXZJyDPPNdbF5XeEPhSkuRWJMLznpgTGXCknDSWgt
-	 lvZq2mBuFpEJFGcgEwLgpUBatGzFzTYcUEOni08SV3u0phTYGTwoYojNpI9bv0OVeBTgm
-	 CNaqfCKPhOMstcsOxxYrsbHHQEOg0rd18Cp7x53Cnw/Wfz/dsnIxjt7/mXzicvIRp6A==
+	bh=b+ZH53UDBohQD6mkIJNy7FFRiebuEG25N+jG/kxWIxA=;
+	b=lYwrH3X7XutG8VmSJCS3Mv28NBXgtIA7t/XZk8cXNJloeQGteA7mm1JYV1X2JyfHMcC1
+	 0a2pMsoRJUTWAslS1p3Yrk4l9PEfNeyj4Z9jw2m350/SnVsia8xR/eI/hZ3U+RKxO2gya
+	 4x9wpr3avRXiTp065FV+eerIubmmlefmjaVhnE7bmB1m3Fly1z2o2VdudCvmQ/ORCFJB7
+	 l0yRNhZvF6ymZWSDGr128zbVom1z+wWRt1VSIGLsPZbuzjNO50l1JNVNEvXoWmfEah35K
+	 E5XB5WLfFRIDIFEw5fqLAQ44PVa5fmyd/nfNAMNlpJBI5l2rviPkeSEqN47Bc2ikREw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dilluti0n.com;
 	spf=pass smtp.mailfrom=em840244.dilluti0n.com;
-	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=RhOfDspm;
+	dkim=pass header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=b6Oyrz3Q;
 	arc=none smtp.remote-ip=170.10.71.231
 Received: from a5i231.smtp2go.com (a5i231.smtp2go.com [170.10.71.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243A9606A32D
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 04:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243A9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6EB606A691
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 04:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6EB606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dilluti0n.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em840244.dilluti0n.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=RhOfDspm
+	dkim=pass (2048-bit key, unprotected) header.d=dilluti0n.com header.i=@dilluti0n.com header.a=rsa-sha256 header.s=s840244 header.b=b6Oyrz3Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dilluti0n.com;
- i=@dilluti0n.com; q=dns/txt; s=s840244; t=1796443262; h=from : subject
+ i=@dilluti0n.com; q=dns/txt; s=s840244; t=1796443272; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=QPxotJNxbTRI3uyDxXm3+G+y2+NBpoWUPz/+G1Xk5ms=;
- b=RhOfDspmqLZnyO9zMC0+Jcy5TX3CfNSzykNolXTiisLesipZEAwU7IICY5VIONKVkbi8X
- fVlLbidtzqkQ5cPD9Ct/r6hNLTAZhSSUOLTRRKICR6Xk1mM9M0g5U+r8mswDfmIa8XrkkDv
- iqWvmV5aNyJtGF+HwErDzR/nGvcHwhu/l5AfhQUpb3GzE1h3EUknY3V/ndoySNtXSdzBRMG
- BU9M4ksiABAJ6fBQgMez1Hcqx4hZaaHiHhIha9eAPbqNxUkm5BLakImPW4avbz6JWUQ21sk
- E9ZQNWgCodCYg8u2SYPCO4Vs8KB3+/WishvCxfE3iPDXYgyKzBaNf0jU3RsA==
+ bh=b+ZH53UDBohQD6mkIJNy7FFRiebuEG25N+jG/kxWIxA=;
+ b=b6Oyrz3QT4703HOWadtyC/3gwGJCp0hoNdNQdFFCEn++IdKtZ/dYmNrcHvJ+wN7YIisyk
+ 3gDG3jz2CT8tvRqSxJT8oJ9Mf4PZhKUllcOyhjKGRKfZPjxt8SS+j5te+zAyRP/v95yYPPs
+ cTlZKkzIU435cUjlzEh0Lr5l1c2UbnRsvj0CBe588xS/ZGAWPZxe745KfmvUpTXI08cMDMl
+ ecuYTQ67O9MjibVo2yT8n72AQMoA/OB6X/LGcppHktvHMI1V9rg6GeomEDo966E/tjM/063
+ 1Zbn2bMIcI995JBTqY/Ecq8WbeE2ITbLEcE3jwM9o4uwTPO7YkpVIPn//W/Q==
 Received: from [10.40.244.132] (helo=dilluti0n.com)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.1)
 	(envelope-from <hskim@dilluti0n.com>)
-	id 1xZgxF-AIkwcC8mars-7qdj;
-	Sat, 05 Dec 2026 04:00:58 +0000
+	id 1xZgxL-AIkwcC8mars-59DJ;
+	Sat, 05 Dec 2026 04:01:03 +0000
 Received: from localhost (<unknown> [10.42.0.2])
-	by dilluti0n.com (OpenSMTPD) with ESMTP id 964a76f8;
-	Sat, 5 Dec 2026 04:00:48 +0000 (UTC)
+	by dilluti0n.com (OpenSMTPD) with ESMTP id fb293030;
+	Sat, 5 Dec 2026 04:00:49 +0000 (UTC)
 From: Hee-Suk Kim <hskim@dilluti0n.com>
-Date: Sat, 05 Dec 2026 13:00:36 +0900
-Subject: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
+Date: Sat, 05 Dec 2026 13:00:38 +0900
+Subject: [PATCH net-next v2 3/4] net: phy: realtek: add Giga Lite support
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
+Message-Id: <20261205-giga-lite-v2-3-5b84410edb9f@dilluti0n.com>
 References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
 In-Reply-To: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
 To: netdev@vger.kernel.org
@@ -82,145 +82,153 @@ Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
  =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, 
  Hee-Suk Kim <hskim@dilluti0n.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5185; i=hskim@dilluti0n.com;
- h=from:subject:message-id; bh=phMvw7GzARoBkQyIw/zMgBtv4mI/B1I+L/5v9oLCDrg=;
- b=owGbwMvMwCncbZ4x63W37CbG02pJDNnCPbluzLGKlxaX+jxVeyT9XrBwFvusmMKC/h+SF6xeG
- 3Ntfju1YyMLgzAng6WYIstN/9n/09W9z03NnuEEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- Ahk6RgxcnAIw1Q7OjA0n9rLMZfif8/LDlbcdb/PTNz5s+dehVNW0Wo6tR2rzvas3TBZOmPt8nev
- NE1wNOt/+8sYw1lndXpKpst92VdHq5r/cx1daLeavPVurOd85/ULouYb7zb3X+pwbHkYpbWEIUT
- FNuMSyBAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4668; i=hskim@dilluti0n.com;
+ h=from:subject:message-id; bh=1PYQcajNv+CbBLu9Mm+LucsNq814swKnIgLb46aiUQ0=;
+ b=owGbwMvMwCncbZ4x63W37CbG02pJDNnCPfml+3POTlsU/uWSZpGN5vNl8+2yfHTVXzDMvzKzW
+ uLqosMiHRtZGIQ5GSzFFFlu+s/+n67ufW5q9gwnmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMWLg4hSAqV5uxthww0JJr29xTVfIuYnbMzzm9R5/5pwud8wtkyHL94zMU4Mti/+19ihaPdc
+ 2zEtQ6JFdwcTYcP1X1nOd9cuy9/xu/RiQ5S2l7qFUo7s+11e30Y370EP/fYnt0gzs2T6/zVuK/a
+ p9zKoA
 X-Developer-Key: i=hskim@dilluti0n.com; a=openpgp;
  fpr=3D4686CAC75A49A69E49692099A8DC6DA49AB13C
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 840244m:840244atORciv:840244sWb9eRqeg0
-X-smtpcorp-track: RwZdLUS22qb7.RPYVG_Aet05Q.pkYRPQKPc_t
+Feedback-ID: 840244m:840244atORciv:840244sYa62LPwhl
+X-smtpcorp-track: pArEs3r2E_8u.Abeu-VEWPweO.-2E2Fwr3utP
 
-Add ETHTOOL_LINK_MODE_500baseT2_Full_BIT and SPEED_500 for 500 Mbps
-over two pairs, together with the matching phylib link capability.
+Giga Lite is a Realtek proprietary mode which runs at 500 Mbps over two
+pairs. Expose it as 500baseT2/Full on the generic FE-GE PHY when the MAC
+driver sets RTL_PHY_F_GIGA_LITE, and report SPEED_500 for it.
+
+The PHY enables Giga Lite when page 0xa42, reg 0x14, bit 9 is set, and
+negotiates it on its own regardless of the C22 advertisement. With the
+bit set, the link came up at Giga Lite even when only 10/100 was
+advertised. So set the bit only when autonegotiating with
+500baseT2/Full advertised, and clear it otherwise, so that the
+advertisement set with ethtool is respected.
+
+500baseT2/Full is advertised by default. It is added in config_init()
+rather than get_features(), as dev_flags is not yet set when the PHY is
+probed.
 
 Signed-off-by: Hee-Suk Kim <hskim@dilluti0n.com>
 ---
- drivers/net/phy/phy-caps.h   | 1 +
- drivers/net/phy/phy-core.c   | 4 +++-
- drivers/net/phy/phy_caps.c   | 7 +++++++
- include/uapi/linux/ethtool.h | 2 ++
- net/ethtool/common.c         | 3 +++
- 5 files changed, 16 insertions(+), 1 deletion(-)
+ MAINTAINERS                            |  1 +
+ drivers/net/phy/realtek/realtek_main.c | 52 ++++++++++++++++++++++++++++++++++
+ include/linux/realtek_phy.h            | 10 +++++++
+ 3 files changed, 63 insertions(+)
 
-diff --git a/drivers/net/phy/phy-caps.h b/drivers/net/phy/phy-caps.h
-index ec3d39a0ae06..0b39e0e7aca9 100644
---- a/drivers/net/phy/phy-caps.h
-+++ b/drivers/net/phy/phy-caps.h
-@@ -15,6 +15,7 @@ enum {
- 	LINK_CAPA_10FD,
- 	LINK_CAPA_100HD,
- 	LINK_CAPA_100FD,
-+	LINK_CAPA_500FD,
- 	LINK_CAPA_1000HD,
- 	LINK_CAPA_1000FD,
- 	LINK_CAPA_2500FD,
-diff --git a/drivers/net/phy/phy-core.c b/drivers/net/phy/phy-core.c
-index d7a4a977fc8a..0c464e0d971e 100644
---- a/drivers/net/phy/phy-core.c
-+++ b/drivers/net/phy/phy-core.c
-@@ -18,7 +18,7 @@
-  */
- const char *phy_speed_to_str(int speed)
- {
--	BUILD_BUG_ON_MSG(__ETHTOOL_LINK_MODE_MASK_NBITS != 125,
-+	BUILD_BUG_ON_MSG(__ETHTOOL_LINK_MODE_MASK_NBITS != 126,
- 		"Enum ethtool_link_mode_bit_indices and phylib are out of sync. "
- 		"If a speed or mode has been added please update phy_speed_to_str "
- 		"and the PHY settings array.\n");
-@@ -28,6 +28,8 @@ const char *phy_speed_to_str(int speed)
- 		return "10Mbps";
- 	case SPEED_100:
- 		return "100Mbps";
-+	case SPEED_500:
-+		return "500Mbps";
- 	case SPEED_1000:
- 		return "1Gbps";
- 	case SPEED_2500:
-diff --git a/drivers/net/phy/phy_caps.c b/drivers/net/phy/phy_caps.c
-index 558e4df4d63c..3112e9034566 100644
---- a/drivers/net/phy/phy_caps.c
-+++ b/drivers/net/phy/phy_caps.c
-@@ -11,6 +11,7 @@ static struct link_capabilities link_caps[__LINK_CAPA_MAX] __ro_after_init = {
- 	{ SPEED_10, DUPLEX_FULL, {0} }, /* LINK_CAPA_10FD */
- 	{ SPEED_100, DUPLEX_HALF, {0} }, /* LINK_CAPA_100HD */
- 	{ SPEED_100, DUPLEX_FULL, {0} }, /* LINK_CAPA_100FD */
-+	{ SPEED_500, DUPLEX_FULL, {0} }, /* LINK_CAPA_500FD */
- 	{ SPEED_1000, DUPLEX_HALF, {0} }, /* LINK_CAPA_1000HD */
- 	{ SPEED_1000, DUPLEX_FULL, {0} }, /* LINK_CAPA_1000FD */
- 	{ SPEED_2500, DUPLEX_FULL, {0} }, /* LINK_CAPA_2500FD */
-@@ -40,6 +41,8 @@ static int speed_duplex_to_capa(int speed, unsigned int duplex)
- 			      LINK_CAPA_10FD : LINK_CAPA_10HD;
- 	case SPEED_100: return duplex == DUPLEX_FULL ?
- 			       LINK_CAPA_100FD : LINK_CAPA_100HD;
-+	case SPEED_500: return duplex == DUPLEX_FULL ?
-+			       LINK_CAPA_500FD : -EINVAL;
- 	case SPEED_1000: return duplex == DUPLEX_FULL ?
- 				LINK_CAPA_1000FD : LINK_CAPA_1000HD;
- 	case SPEED_2500: return LINK_CAPA_2500FD;
-@@ -295,6 +298,10 @@ unsigned long phy_caps_from_interface(phy_interface_t interface)
- {
- 	unsigned long link_caps = 0;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bfa5a7248973..07e4c8f80682 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10066,6 +10066,7 @@ F:	include/linux/phy_fixed.h
+ F:	include/linux/phy_link_topology.h
+ F:	include/linux/phylib_stubs.h
+ F:	include/linux/platform_data/mdio-bcm-unimac.h
++F:	include/linux/realtek_phy.h
+ F:	include/net/phy/
+ F:	include/trace/events/mdio.h
+ F:	include/uapi/linux/mdio.h
+diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+index a39ad18382f2..bf62823252d9 100644
+--- a/drivers/net/phy/realtek/realtek_main.c
++++ b/drivers/net/phy/realtek/realtek_main.c
+@@ -14,6 +14,7 @@
+ #include <linux/of.h>
+ #include <linux/phy.h>
+ #include <linux/pm_wakeirq.h>
++#include <linux/realtek_phy.h>
+ #include <linux/netdevice.h>
+ #include <linux/module.h>
+ #include <linux/delay.h>
+@@ -1708,6 +1709,9 @@ static void rtlgen_decode_physr(struct phy_device *phydev, int val)
+ 	case 0x0020:
+ 		phydev->speed = SPEED_1000;
+ 		break;
++	case 0x0030:	/* Giga Lite */
++		phydev->speed = SPEED_500;
++		break;
+ 	case 0x0200:
+ 		phydev->speed = SPEED_10000;
+ 		break;
+@@ -1735,6 +1739,52 @@ static void rtlgen_decode_physr(struct phy_device *phydev, int val)
+ 	}
+ }
  
-+	/* The only PHYs known to support 500baseT2 are attached over GMII */
-+	if (interface == PHY_INTERFACE_MODE_GMII)
-+		link_caps |= BIT(LINK_CAPA_500FD);
++/* Giga Lite is a Realtek proprietary mode which runs at 500 Mbps over
++ * two pairs. It is negotiated on its own and does not depend on 1000baseT
++ * being advertised, so it is exposed as the 500baseT2/Full link mode.
++ *
++ * The PHY ID is shared by all PHYs integrated into the RTL8168 family, so
++ * the MAC driver tells us whether the chip supports it. dev_flags is not
++ * known before the MAC driver has attached, hence the link mode is added
++ * here instead of in get_features().
++ */
++static int rtlgen_config_init(struct phy_device *phydev)
++{
++	if (!(phydev->dev_flags & RTL_PHY_F_GIGA_LITE))
++		return 0;
 +
- 	switch (interface) {
- 	case PHY_INTERFACE_MODE_USXGMII:
- 		link_caps |= BIT(LINK_CAPA_10000FD) | BIT(LINK_CAPA_5000FD);
-diff --git a/include/uapi/linux/ethtool.h b/include/uapi/linux/ethtool.h
-index 9e60c17b48c8..aa978de7390a 100644
---- a/include/uapi/linux/ethtool.h
-+++ b/include/uapi/linux/ethtool.h
-@@ -2105,6 +2105,7 @@ enum ethtool_link_mode_bit_indices {
- 	ETHTOOL_LINK_MODE_1600000baseKR8_Full_BIT	 = 122,
- 	ETHTOOL_LINK_MODE_1600000baseDR8_Full_BIT	 = 123,
- 	ETHTOOL_LINK_MODE_1600000baseDR8_2_Full_BIT	 = 124,
-+	ETHTOOL_LINK_MODE_500baseT2_Full_BIT		 = 125,
- 
- 	/* must be last entry */
- 	__ETHTOOL_LINK_MODE_MASK_NBITS
-@@ -2204,6 +2205,7 @@ enum ethtool_link_mode_bit_indices {
-  */
- #define SPEED_10		10
- #define SPEED_100		100
-+#define SPEED_500		500
- #define SPEED_1000		1000
- #define SPEED_2500		2500
- #define SPEED_5000		5000
-diff --git a/net/ethtool/common.c b/net/ethtool/common.c
-index ec67fbd6bb86..f8fc67e1f3a2 100644
---- a/net/ethtool/common.c
-+++ b/net/ethtool/common.c
-@@ -242,6 +242,7 @@ const char link_mode_names[][ETH_GSTRING_LEN] = {
- 	__DEFINE_LINK_MODE_NAME(1600000, KR8, Full),
- 	__DEFINE_LINK_MODE_NAME(1600000, DR8, Full),
- 	__DEFINE_LINK_MODE_NAME(1600000, DR8_2, Full),
-+	__DEFINE_LINK_MODE_NAME(500, T2, Full),
- };
- static_assert(ARRAY_SIZE(link_mode_names) == __ETHTOOL_LINK_MODE_MASK_NBITS);
- 
-@@ -289,6 +290,7 @@ static_assert(ARRAY_SIZE(link_mode_names) == __ETHTOOL_LINK_MODE_MASK_NBITS);
- #define __LINK_MODE_LANES_VR8		8
- #define __LINK_MODE_LANES_DR8_2		8
- #define __LINK_MODE_LANES_T1BRR		1
-+#define __LINK_MODE_LANES_T2		1
- 
- #define __DEFINE_LINK_MODE_PARAMS_PAIRS(_speed, _type, _min_pairs, _pairs, _duplex, _medium) \
- 	[ETHTOOL_LINK_MODE(_speed, _type, _duplex)] = {		\
-@@ -469,6 +471,7 @@ const struct link_mode_info link_mode_params[] = {
- 	__DEFINE_LINK_MODE_PARAMS(1600000, KR8, Full, K),
- 	__DEFINE_LINK_MODE_PARAMS(1600000, DR8, Full, D),
- 	__DEFINE_LINK_MODE_PARAMS(1600000, DR8_2, Full, D),
-+	__DEFINE_LINK_MODE_PARAMS_PAIRS(500, T2, 2, 2, Full, T),
- };
- static_assert(ARRAY_SIZE(link_mode_params) == __ETHTOOL_LINK_MODE_MASK_NBITS);
- EXPORT_SYMBOL_GPL(link_mode_params);
++	/* Advertise it by default, but only the first time, so that the
++	 * user setting survives a later phy_init_hw().
++	 */
++	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_500baseT2_Full_BIT,
++			       phydev->supported)) {
++		linkmode_set_bit(ETHTOOL_LINK_MODE_500baseT2_Full_BIT,
++				 phydev->supported);
++		linkmode_set_bit(ETHTOOL_LINK_MODE_500baseT2_Full_BIT,
++				 phydev->advertising);
++	}
++
++	return 0;
++}
++
++static int rtlgen_config_aneg(struct phy_device *phydev)
++{
++	int ret = 0;
++
++	if (phydev->dev_flags & RTL_PHY_F_GIGA_LITE) {
++		bool en = phydev->autoneg == AUTONEG_ENABLE &&
++			  linkmode_test_bit(ETHTOOL_LINK_MODE_500baseT2_Full_BIT,
++					    phydev->advertising);
++
++		ret = phy_modify_paged_changed(phydev, 0xa42, 0x14, BIT(9),
++					       en ? BIT(9) : 0);
++		if (ret < 0)
++			return ret;
++	}
++
++	return __genphy_config_aneg(phydev, ret > 0);
++}
++
+ static int rtlgen_read_status(struct phy_device *phydev)
+ {
+ 	int ret, val;
+@@ -3286,6 +3336,8 @@ static struct phy_driver realtek_drvs[] = {
+ 	}, {
+ 		.name		= "Generic FE-GE Realtek PHY",
+ 		.match_phy_device = rtlgen_match_phy_device,
++		.config_init	= rtlgen_config_init,
++		.config_aneg	= rtlgen_config_aneg,
+ 		.read_status	= rtlgen_read_status,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= rtlgen_resume,
+diff --git a/include/linux/realtek_phy.h b/include/linux/realtek_phy.h
+new file mode 100644
+index 000000000000..7fcde616c070
+--- /dev/null
++++ b/include/linux/realtek_phy.h
+@@ -0,0 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _REALTEK_PHY_H
++#define _REALTEK_PHY_H
++
++#include <linux/bits.h>
++
++/* phy_device::dev_flags */
++#define RTL_PHY_F_GIGA_LITE	BIT(0)
++
++#endif /* _REALTEK_PHY_H */
 
 -- 
 2.56.1
