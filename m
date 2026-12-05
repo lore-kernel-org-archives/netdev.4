@@ -1,60 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491636;
-	b=gl6adL10GA+I3CQ2KWx7OpP0K/Ds+KFSbc6kOkFlNYtKMt1LF11HFVGrA+DfvvD5/l14
-	 aiKwqY2X5cs2ICigZRQfDZ3CAiNxzrkvez0089iqeacWEj22kwIPaASA3wuR6ebhIHBKp
-	 Su9lEnGVEvq5a4WbZDLtRuGuKcc3IaBDqCSI+HHAX4Ff2MvQBN9pDdCZsb7fOi8zSTdM8
-	 UuuYIUvJiBY3FnYznRFdH97jWXh+n/1j/8AllA/R43QAlwb1nDULr1jyBzSS9ZAZRJoRs
-	 zg93IT0TLzPS7rKGPncpfiiOmzWkEwuVgkVVAi1FniIqSJwoY6gTQgNMMEjw+Yqj3Tw==
+	t=1796491737;
+	b=yh8sjkRmAnReCqN1QhI9V/iXN9hD/VFuFP/40BUKYV3ercBmQIdGF4oJO9obAk7uIMX1
+	 7csbC9vzmHDG013waCV/Ca+XGa4KGSRLI7JrSi8rDk54Le8IDYYWFPt4kpq2+7diI0gzr
+	 A2nLfTlby72JGTONsF0f0T3k9WuMI1ne6IRKsUu+XPP/Fr6Rc5j4El4M5NkuFxzgL34iq
+	 WnvdZeb9vlQC7EvvB1hcau8+1GB14Mioc8pYF6PlgjNutx1WX8D517bXgtLMImmBZrzL1
+	 4Cs6vsG2BOKE+mP60oU3RzeDLL8LX/2z5t9JJOC0HAoLXiMshh+TXxLOPwv0W+h4f6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491636;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Cgp/w7xfWgjOFycddAd/M9u8fX9Q4mN3xugGN5oRRBo=;
-	b=o3js9riTvOiVrBdLDYOA7E0jzEMplg0RLSSWi2T5KxVCKkL2Y/PyppGW02gZHicWg66N
-	 BW9GIK/mNU6Z4/NIge65bhUeu7sJqH4vLMGdrqRcjHbfWDQ6SGyKkK/fye8tMoxrTicEN
-	 ekNnLaL/WdSzuaVbAhfJKdwlxaLcwnlwCZvP2+lIDwELAXOO9p6QV34wsLXspITHVQqdj
-	 l9qdUGSqbFuWihM4H+8Es6sUvCAwK/wlcxsuJXw45h1sTcvymPlfaE3xr6HW+RvhDKK10
-	 6cE8MO7csguajrWmej0L8GEgLgnhejLQeUq5x7Cd8FeL7WkP2wab5gGvssLweHlAWvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491737;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=JORpgXfWTWv8+U2/OK2zbt/Buvg79K4WJ6KzLY5wFG8uS2uYcthmHm/2WN8pHyRRlvpn
+	 OpUIQ786EUVaTgKUXXC1jh3yjM7QT0rEpfFJZGhIoYI/YyCb26UbXW2wz7EJ2AnJyNF7w
+	 k/+A6+DBcUV3ncX079Od604NdjQYAI9WZIs9ZfwfxCxy8URGbBVOeDobl78u5UBskKXfh
+	 8FhbDJo49IVSvMYCGtK6TANoUUh/jQAzH9cb98S4QSyd9oj8BJA3AAyq1h4becVdR5pPb
+	 lDhzqGCqrSgOkrKw+CQbanDh4VmYvSlcVsI+XV0rkoHifjRUIUsWDJXpbi1OO22tb/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYz9qcfM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnYEkIqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B62E606A31F;
-	Sat,  5 Dec 2026 17:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703C4606A31F;
+	Sat,  5 Dec 2026 17:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYz9qcfM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F5D1F00936;
-	Sat,  5 Dec 2026 17:27:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnYEkIqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB1AE1F00936;
+	Sat,  5 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491635;
-	bh=Cgp/w7xfWgjOFycddAd/M9u8fX9Q4mN3xugGN5oRRBo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=cYz9qcfMGflE2oxjCWEV98cBt2/8DG+LQ3CQfFBs91GxOqxePUqA93ZxKHsEosIyw
-	 uUxZj5syvHmIEkLo3thLvjOvEp7oDzWGelbBnlFab/UPiAg/CoMLYd9APdt+pp2kYp
-	 sDiJ83WpXkErME0nD5FJO2prml2JEFA+rTTjUWvBjzdpxgnJjfI5+0jdMqpjxs1EGJ
-	 KYZYw0eNUbCpr2sn4AANc3zwjPDSFyQAHYn0JZiuggsYeqg4IUHu2d5f5477Q3Efi2
-	 pMAfGje8Ur2CAA6TNaTkOdVd5jr18ETi6vMQ0EVhIwHiB7bhXj7qI3XwVtp3zVInpE
-	 KYgswzeZbXH4g==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: alexanderduyck@fb.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, willemb@google.com, netdev@vger.kernel.org,
- bpf@vger.kernel.org, kernel-team@meta.com, sdf@fomichev.me,
- horms@kernel.org, dimitri.daskalakis1@gmail.com, bobbyeshleman@meta.com,
- daniel.zahka@gmail.com, mike.marciniszyn@gmail.com, hmohsin@meta.com,
- leitao@debian.org
-Subject: Re: [PATCH net-next v2] eth: fbnic: Support XDP redirect
-In-Reply-To: <179640788740.3146.6062961675841789495@kernel.org>
-References: <20261203180924.3862144-1-bjorn@kernel.org>
- <179640788740.3146.6062961675841789495@kernel.org>
-Date: Sat, 05 Dec 2026 18:27:12 +0100
-Message-ID: <87h5grzlhr.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796491737;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LnYEkIqw+IY+tA0Un9r65rqB+800bnJUc9lr3Wt9igVdjN1ekUhqEg1zfhkvmKNEf
+	 1Y6frmukT6x1L2uvTT16Xte29AecKx6ZAgB5H6QcNoVnCuhu+HpJcH7kGN6cl5f/1U
+	 mmmW2W8To0VY+Fp1wjIsx4utBo0zAU/K3xMiIGTIszyNdbW8F08Bxc9lJhrePSxzxT
+	 59ouQ1hj9s1n2nzfAhkEJ0OvAW213NgioMHZyQarKwZ/TUtrcpRdUXbNOLmIKeY6Di
+	 7YupZy4B9K0kVlvHcTJvxs1JKeyfZZILYsH56hxUGfsUfnZisQSDg5qUOg91pny0S+
+	 W0Dk18DSujPtQ==
+From: netdev-bot+sinfo@kernel.org
+To: Ho Jie Feng <hjf3108@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Gleb Pesin <dormancygrace@gmail.com>
+Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
+ for RT3883 and related SoCs
+Date: Sat, 05 Dec 2026 17:28:55 +0000
+Message-ID: <179649173545.3305.17875935913926139200@kernel.org>
+In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
+References: <20261205172152.3142989-1-hjf3108@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,21 +72,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-netdev-bot+sashiko@kernel.org writes:
+Hi!
 
-> [Severity: High]
-> Can multi-buffer frames redirected from fbnic end up as skbs whose
-> truesize is much smaller than the memory they hold?
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Good catch, but the fix belongs in the XDP core. fbnic already records
-the fragment allocation sizes; it's the frame-to-skb conversion that
-ignores them.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-I'll keep fbnic v2 unchanged and send a separate core fix once it lands.
-That will fix the same accounting issue for ice and idpf too.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Bj=C3=B6rn
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
