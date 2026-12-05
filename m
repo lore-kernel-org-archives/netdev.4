@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493100;
-	b=C7URNVA7qCax5Q+ADom4Coz9OQ05WNpT/+ulBmlfh2a33+jVlTyHA6JSAFIi2m5NSeeE
-	 QdGM5sZdNZZR9Ug4VyVBYPAn9HgSQU7dSCTGNZQtB88f13+Ycy5S8Nk1XJcMf1RAPJpYB
-	 TIHQJD9tMtO+GhJCX/sE8xo4TuEKK9E9jacCe4oZUr1gY08zEMBQvTqTCrM/KfvPiiRBC
-	 8ttpfS9JkJQC6A3+oeyDHEVvPjB4D/JZ5VYer0veng4uHPdlnvjV3JhTrq3XAiz97Edgk
-	 PcXER6yruKWZBotN9HIc1mfQ0624ZebHFMgixoMR7/ZN2SKhpeP/4VGJ43oH7qXoKhw==
+	t=1796493284;
+	b=LPhajBTtZfHJsxnSPUsdkhxfMCkuLTAhWyUH15AiaUFwKA4TQEDnagkq9Cw/w6luepXJ
+	 jeAt1Am588o+OpZu33Wu5j99tnHwLTnk0UEABd5exD3UBZaowlDbS4Z9irw9NCAW97Kye
+	 DHOSXkL8m+fRG2BzkwOW5NHPW/NfrAQwrlv/GEHIGsmXHRZ5rLns+axBpGK+smcjo0cJd
+	 RnRQtox5gi3piESjsj/kGnCxLYn3pQppsaU+CPdsTZd09EUhMnI/UJGw44Nj4bf8teqyA
+	 Wtgm/kpf1bIFRoE726eNRb/Wvj0xP38YsVJgPHXs6QyTM3lBN/YUiexNXfeR4QlmaZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-	b=ImXAbbkUr1qBR6yocpYFPRBolSIL30c54JTgsOLVQcWC2ZKHoHon1nVyx+qyjTsFbK3G
-	 IUgcqIRIDzHH+j8ytlfJ2LjF3V/ZI4jfr+zoXnd8ISEElMG4knX+OgU02hNE04oW89oAE
-	 ZvCOdYtEpDxyt0MZ7DHPbWC3rXmeeyymH2uNmTYEZJATtLGOXNTikh4HzqmYKgdJUkBFG
-	 hvD5HS9DByP7txyD3B9XXO5ZDOt5L1ostZT9wajproi4uOdACEwt52O+78AhOzKEtuB12
-	 2VYuvp9G9FPr5iWvBZNVnwdK7jRDjKn+V2tqE8nQytJtL5uTiNCvYnqsocEU18EfOdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796493284;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
+	b=3cR1RYfTwtJH9KsY+2cejvtsZZSSkEpPUHPefNJfP90vYXXzwiyxb7MfamGDfOsLYgMf
+	 YjI1j80TvFutDJrnsshb0z2pr3TpFf0mi8lvUxwy+NDcqIAOJN9UrnNEDXKIYS478PMF2
+	 M9GvEHvgLP4Y3t1R+SM6kzhyJL7IfHXzDDOhu57DoPzaoWoMf/PhkM4ZN8lILn9uZWIW3
+	 oAqGarFhqfWBoX5vmf75yW5WqVQfjLyg/wYd6aZB7fqUu9p+ox45H3RtluCOOoPLTlHrO
+	 2w+/t6ZXe04Qpk3Wd/W6i9Do2veLQJI1mtdArSG/kV6dZMb9+ONbLVap1i8GTa8eVoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH;
-	arc=none smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F70F606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F70F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EE6606A31F;
+	Sat,  5 Dec 2026 17:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZqAG9fbH
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99e81f5ec91so1037754241.2
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:51:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796493098; x=1797097898; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-        b=ZqAG9fbHCPym1wVRB3ncBCQb1wQ3+n94EbFT4q8iIwDUZUGefGn6y069Ib8VhdrhtQ
-         UKqWy2swWRZdUToZnCHrVHPwzaWmy/uJ7gXYyemamTAGnlhHBfhBsXNLwhMJWZcIBjSI
-         QL3CGGY5V0y3T9LVYVeWCrDWcwRPX2MRFsZlw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796493098; x=1797097898;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8eiaxcgLiEUSxDjSFjBTtnkB9Y4TnMe+SOhOip1oEBs=;
-        b=xNr0zJ1pJZbyf7QfLttrC2bqtJO8n1mro7vfj4UiuCPNAUe6mRGn6L5zuScUlWJt/Z
-         lJvB03kiy/Z0mDw6eFNMzELyjUUVcJ8werSlKt7XtiRqPPDAP4oHqx/o+xknH9vZ30Qw
-         vELtLBG0fOAy5S/uOa0s+qVsHeYU91bgWzp6oREgKHCv8WNSFKXa+gwyTeuZRpYEqNrt
-         yZAPjTm+AXyP2x0XIiNLWuX6ZsbNxSAFWSojQFc7FoDECbIv3DlQTK4FGSOeyUDOk4Rc
-         KgwIDrizgDBW9KSqWIqESo6QwjoR7J+RGHyZsEzzrgzK8EwwawggK/e+mwd4holI9N6H
-         u2OQ==
-X-Gm-Message-State: AB4q+uHGpOtXBMkifCPN7fJMwIb5D8ryw6NDC+HOH7cMx01KlVV7gMt7
-	/T64hTOmvYwu3uM9poyw+YnTZ5UC51eVUUGX/mD+O0wLx7tdYDCYSkfP9j31hry7Q3HByjfL/b9
-	5X0u5Ef4t
-X-Gm-Gg: AZFdTZf0VXnphmRnhdkFwNmm8wFEH3RBD9a1l9cUdniQw1TYVJmGfWV2U6j5HTSFp1y
-	wsEPoSeUhyxl36cjQgRop8VEkEAdbdsJAUadnbZx6IWY43smUD5x3a+fNbSViWlq75CBad1q4W/
-	qVO1cFZmjxnJyLvBc3WHT91u5e41TGwpiGiz1O3NTtvLYLOqI8+3lqxUcLNChq7VeyOCy1sy75n
-	hh/Nug/IZwNFhEX2Hj9wVyE+MyMjhSI4U5gxkujOpotCmh65Fkve2o2qgh7H3lDP8e19hFTgMKa
-	2fLgwdWBtbbxaczWBOlvWP4W3opfH/9ljR4qwH5eZzTk6zlNWABPZq/In/avlZKS0/Lrd1jvLqs
-	o4TMf/0SCUBqHqL3PCTxbVRDbnYQxIOuSIfUwArJSttIVFV88SY6MCdYQGhf0q0sC0EWQH5EozT
-	bJRI9fj/nTRBXAxK0FhzNubLQURh+7sgsysEE/yGSzK5N7AApW7HphtJl1p1pqvMfk5ht8ag4jR
-	lLsbCbMrJdcwvYzj/byqS1zkNuc5J4v+/Dvx6TS/TiLQDsw9gLKEjMji7ChZX4uc8QB4H5jRGpS
-	C5wZyqOA6a/XsYIq2rbrfbJN9v/mX0Br+YCCXxy17sV6qwc2v7yXOUyoCoUiM/KdpR1Mr0cOOa1
-	zOPDjR4PBebWMZJmXzGY+UOPCbyudPplFCodDwzMaATBqeS4LosiQn8+DwreRiNmpIqOgTf6X
-X-Received: by 2002:a05:6122:390f:b0:5e6:82ca:c551 with SMTP id 71dfb90a1353d-5f01d110f31mr5315538e0c.22.1796493098259;
-        Sat, 05 Dec 2026 09:51:38 -0800 (PST)
-Received: from tg.tail33bf8.ts.net ([174.94.23.9])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f01d3bf4d6sm3140992e0c.10.2026.12.05.09.51.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:51:37 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	bpf@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>
-Subject: [PATCH net-next v2] net: neighbour: skip the stale dst lookup for a redirected skb
-Date: Sat,  5 Dec 2026 12:51:14 -0500
-Message-ID: <CORE-J9UK.v2.r0.20261205124820-1@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NY+ISkcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F4E1F0092B;
+	Sat,  5 Dec 2026 17:54:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796493283;
+	bh=Ek2BORJHv64Rwr21CH08EPcSg9jsuZMB05oYloDGnNk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NY+ISkcpr+txUnDLrrQ9VOFNo4qZaDbMvNdbF4Zo7ssROzzcTGBvEF7NeOy5hhHfI
+	 OOyXbQd7USmO3BskLxj6PoamW9ngOlyePUVxKiimGBTN/pvbsz5Wcfh6oOu8o+fIbQ
+	 i3/rG1wsRTL9xiYGAyNseYzPPARK76YjiluxLwwCMRuD0qh05qBGos7vnrGOMfI7+K
+	 jDxJF0G3ycJVLjy3kvznhI1unWn4gfD5Ft9bgcffa9BzutLPfWNNNOq6gwYTWF7UZv
+	 N42h9zF/XPdjjN/0VtSlZxzlMdKoBB1nj+bXTkENdXMHvhySNOuBubN3mhU2nDdNKY
+	 Ej9gPhf7PK5yw==
+Subject: Re: [PATCH net v3] pppox: drop queued packets on channel handoff
+From: netdev-bot+sashiko@kernel.org
+To: nicolas.dichtel@6wind.com
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, willemb@google.com, andrew+netdev@lunn.ch,
+ jchapman@katalix.com, horms@kernel.org, qingfang.deng@linux.dev,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 05 Dec 2026 17:54:42 +0000
+Message-ID: <179649328278.3146.6698236366190635617@kernel.org>
+In-Reply-To: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+References: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,119 +63,159 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Alexei Starovoitov suggested guarding the re-lookup in
-neigh_update_process_arp_queue() with the skb's device instead of changing
-every producer that steers a packet to another device. This is that guard.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The issue:
-neigh_update_process_arp_queue() re-looks the neighbour up from the skb's
-dst, because shapers, eql and sch_teql can output a packet through a
-different neigh object and it has to be reinjected at the top of the path.
-A packet steered to another device by bpf_redirect_neigh(), or by an nft
-"fwd ... device" rule, is parked on that device's neighbour while its dst
-is still the route that named the device it arrived on. The lookup returns
-the neighbour of that route, so the drained frame leaves the parking
-device with the arrived-on device's source address and that route's
-neighbour as the destination.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-The Fix:
-Skip the lookup when skb->dev is already neigh->dev; the parking neighbour
-is the top-level one in that case and can reinject the packet itself. The
-condition never consults dst->dev: teql still takes the lookup because
-there skb->dev is the master, not the slave's neigh->dev.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Some context:
-A route for one device is a normal thing to find on a frame that leaves
-another one; bpf_redirect() and mirred have always produced it, and the
-packet has to keep it for the xfrm, tunnel and lwtstate consumers further
-down. lwtstate, NBMA tunnels, the route realm and ICMP errors are
-unaffected, and the fast path does not change.
+- [Medium] A deferred purge callback from an earlier binding can empty
+  the receive queue of a later, still-readable PPPoE connection.
+- [Medium] `po->purge_pending` is the only signal that `po->purge_rcu`
+  may be passed to call_rcu() again, but it is published without…
 
-Conditions to recreate the bug:
-Two network namespaces joined by two veth pairs, va/vb in the first and
-va_peer/vb_peer in the second. vb_peer carries no address, so the
-neighbour for its side stays unresolved.
+--
 
-    ip netns add ns1
-    ip netns add ns2
-    ip link add va type veth peer name va_peer
-    ip link add vb type veth peer name vb_peer
-    ip link set va netns ns1
-    ip link set va_peer netns ns2
-    ip link set vb netns ns1
-    ip link set vb_peer netns ns2
-    ip -n ns1 link set va address 02:aa:00:00:00:01
-    ip -n ns1 link set vb address 02:bb:00:00:00:01
-    ip -n ns1 addr add 10.10.0.1/24 dev va
-    ip -n ns1 addr add 10.1.0.1/24 dev vb
-    ip -n ns2 addr add 10.10.0.2/24 dev va_peer
-    ip -n ns1 link set va up
-    ip -n ns1 link set vb up
-    ip -n ns2 link set va_peer up
-    ip -n ns2 link set vb_peer up
-    ip -n ns1 neigh replace 10.10.0.2 lladdr 02:aa:00:00:00:ab dev va nud permanent
-    ip netns exec ns1 nft add table netdev t
-    ip netns exec ns1 nft "add chain netdev t c { type filter hook egress device va priority 0; policy accept; }"
-    ip netns exec ns1 nft add rule netdev t c fwd ip to 10.1.0.2 device vb
+pppox: drop queued packets on channel handoff
 
-One packet to 10.10.0.2 egresses va and the rule steers it through vb to
-10.1.0.2, whose neighbour is incomplete, so it is parked there with va's
-route. A cls_bpf program returning
+This patch removes the synchronize_net() and the drain to ppp_input()
+from PPPIOCGCHAN. In their place it takes a socket reference and queues
+an RCU callback that purges the receive queue. If a purge from an
+earlier binding is still pending, PPPIOCGCHAN waits for a grace period
+and purges synchronously, and pppox_exit() now calls rcu_barrier().
 
-    struct bpf_redir_neigh nh = { .nh_family = AF_INET,
-                                  .ipv4_nh = htonl(0x0a010002) };
+> diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
+> index a6f72c813bef9..605054013a34d 100644
+> --- a/drivers/net/ppp/pppox.c
+> +++ b/drivers/net/ppp/pppox.c
+> @@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
+>  EXPORT_SYMBOL(unregister_pppox_proto);
+>  EXPORT_SYMBOL(pppox_unbind_sock);
+>  
+> +static void pppox_purge_rcv_queue(struct rcu_head *head)
+> +{
+> +	struct pppox_sock *po = container_of(head, struct pppox_sock,
+> +					     purge_rcu);
+> +	struct sock *sk = &po->sk;
+> +
+> +	skb_queue_purge(&sk->sk_receive_queue);
 
-    return bpf_redirect_neigh(vb, &nh, sizeof(nh), 0);
+[Severity: Medium]
+Can this callback drop frames that belong to a later connection on the
+same socket?
 
-in the same hook produces the same park. Making that neighbour valid
-drains the queue:
+pppox_purge_rcv_queue() empties sk_receive_queue every time it runs. It
+does not check whether the socket is still in the binding that queued
+the callback. Consider this sequence:
 
-    ip -n ns1 neigh replace 10.1.0.2 lladdr 02:bb:00:00:00:cd dev vb nud permanent
+1. connect(sid=A), then PPPIOCGCHAN. pppox_ioctl() sets PPPOX_BOUND and
+   purge_pending = true, then calls call_rcu().
 
-The single frame that leaves vb_peer carries 02:aa:00:00:00:01 as its
-source and 02:aa:00:00:00:ab as its destination instead of vb's own
-addresses.
+2. Before the callback runs, userspace calls connect(sid=0) and then
+   connect(sid=B). A PADT or flush that sets PPPOX_DEAD before the
+   reconnect works too. pppoe_connect() then does:
 
-Setup needs CAP_NET_ADMIN in a user namespace of its own (unshare -Urn);
-the payload itself does not.  The bpf_redirect_neigh() arm is a
-higher-privileged alternative; the nft route above is the minimum.
+drivers/net/ppp/pppoe.c:pppoe_connect() {
+    ...
+	if (stage_session(po->pppoe_pa.sid)) {
+		pppox_unbind_sock(sk);
+		...
+		synchronize_net();
+		...
+		sk->sk_state = PPPOX_NONE;
+	}
+    ...
+		sk->sk_state = PPPOX_CONNECTED;
+    ...
+}
 
-Fixes: 13a43d94ab02 ("neigh: Convert over to dst_neigh_lookup_skb().")
-Link: https://lore.kernel.org/netdev/DMX7RM93TMGR.AXFN4YJ55REF@gmail.com/
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+   pppoe_connect() never touches purge_rcu or purge_pending. Its
+   synchronize_net() also does not wait for callbacks queued earlier to
+   run. With CONFIG_RCU_LAZY, call_rcu() can wait several seconds before
+   starting the grace period.
 
----
-v1 -> v2:
-- say what the guard actually tests: it is skipped when skb->dev is
-already neigh->dev and never consults dst->dev, so teql still takes the
-lookup because there skb->dev is the master, not the slave's neigh->dev.
-- add the Fixes: tag for the drain's dst-based re-lookup, and carry
-Alexei's Acked-by.
----
- net/core/neighbour.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+3. The new session is CONNECTED but not BOUND, so pppoe_rcv_core()
+   queues its frames with sock_queue_rcv_skb(). pppoe_recvmsg() only
+   returns -EIO for BOUND sockets, so userspace can read these frames.
 
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 887d2e35cd04..219dc89716f8 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -1334,9 +1334,11 @@ static void neigh_update_process_arp_queue(struct neighbour *neigh)
- 		 * the packet in the output path.  So what we need to do
- 		 * here is re-lookup the top-level neigh in the path so
- 		 * we can reinject the packet there.
-+		 * When skb->dev is neigh->dev 'neigh' is the top-level one.
-+		 * dst can be a route via another device after a redirect.
- 		 */
- 		n2 = NULL;
--		if (dst &&
-+		if (dst && skb->dev != neigh->dev &&
- 		    READ_ONCE(dst->obsolete) != DST_OBSOLETE_DEAD) {
- 			n2 = dst_neigh_lookup_skb(dst, skb);
- 			if (n2)
+4. The stale callback then runs and drops the new session's frames.
+
+The purge_pending branch in pppox_ioctl() only helps when PPPIOCGCHAN
+is issued a second time. It does nothing for the window between the
+reconnect and the rebind.
+
+The new comment says the purge is meant to "drop the packets queued
+before the handoff". The commit message only describes the case where
+the socket is "reconnected and bound again within a grace period".
+
+Before this patch, the drain ran synchronously in the same PPPIOCGCHAN
+that set PPPOX_BOUND, so it could not reach a later connection. Is it
+intended that a pending purge can now empty the queue of a reconnected,
+still readable session?
+
+> +	WRITE_ONCE(po->purge_pending, false);
+
+[Severity: Medium]
+Is purge_pending ordered strongly enough to make reusing purge_rcu
+safe?
+
+rcu_do_batch() clears the callback pointer just before calling the
+callback:
+
+kernel/rcu/tree.c:rcu_do_batch() {
+    ...
+		f = rhp->func;
+		debug_rcu_head_callback(rhp);
+		WRITE_ONCE(rhp->func, (rcu_callback_t)0L);
+		f(rhp);
+    ...
+}
+
+When the queue is empty, skb_queue_purge() in pppox_purge_rcv_queue()
+returns with no barrier at all. When it is not empty, the spin_lock and
+spin_unlock pair does not order an earlier store before a later one. So
+the func = 0 store and the purge_pending = false store are unordered.
+
+The callback does not take lock_sock(). That means the socket lock held
+in pppox_ioctl() does not serialize against it. On another CPU, a
+PPPIOCGCHAN on a reconnected socket can run:
+
+		if (READ_ONCE(po->purge_pending)) {
+			...
+		} else {
+			WRITE_ONCE(po->purge_pending, true);
+			sock_hold(sk);
+			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
+		}
+
+call_rcu() then writes head->func with a plain store in
+rcu_do_enqueue().
+
+On weakly ordered architectures such as arm64 or POWER, can the
+func = 0 store from rcu_do_batch() become visible after the new
+head->func store? That would leave a queued rcu_head with a NULL func,
+and the next rcu_do_batch() would call it.
+
+Hitting this needs a PPPIOCGCHAN, a reconnect through pppoe_connect(),
+and a second PPPIOCGCHAN that races with the running callback on
+another CPU. It cannot happen on x86.
+
+Would one of these close the race?
+
+  - smp_store_release() in the callback paired with smp_load_acquire()
+    in pppox_ioctl()
+  - test_and_set_bit_lock() paired with clear_bit_unlock()
+
+> +	sock_put(sk);
+> +}
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201173520.3359805-1-nicolas.dichtel%406wind.com
