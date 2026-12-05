@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453881;
-	b=SFHi4tV7prVgEGHO1iYYy3aeAr6ZrgC0MJan9B5+Xvv9kSg/aUXKYqBa3Ikr93p3Dimv
-	 cKkVXwiBVY8sKm+NqoIBoOxlWJevMrVsxv/KaOXLzIklgVoI9J2zFllq06O3U1ZB5nyFq
-	 NDE5DSQRk+5RWW6YjP46VRzrQhIgztUOPL+Vioa9BWjAipD63lecKShnoc4fTzMsfQhtQ
-	 CqFqAfMTKJ1ZkK5bwMv+j4OaktSmMhF0yqmSAnpFu/ZUg0enkxJMC7IZ0dTKk7TYkI3+X
-	 HcxDFz0m/BT76PL5PrcE5sTj3BoIczB4lkdXJluT5lMRFCxhMvzhJDex0KG0Imk5nKQ==
+	t=1796454846;
+	b=BfoJ4otoXtSdbqbS3qv8pDVMXApiAa37jzm2WB4eNFmfYRZthTat2Y8VDIh2JhSGAOqu
+	 /LBTq68yXMzPHjLzwrh0XMgTA6cpsIQxDfeGbUYqJ47Ele95bARcyNd/EeR+4gpXGhwQt
+	 UmsAzRx5MPOvvOiGqbdvwxyDpm5KfSLoGw6X0h32iCfrUVw4rs20TcU0sEaqCwi4DXqbp
+	 6O0oYcBwyw0kZAFVwARCFbuZ4m1SXQvSjscbG4cf+p+aJ4z5KI8hOc0nRr/oGGfs+sbrH
+	 L+a4NCUFdTwk12KNHQZpTgmz8c0YY15NGEX+vaYJT061aBLL+oyiuiGV64LmKMdC6wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453881;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eHXpU5vkjCkYWddtaoBHez6gy0g34shaSSk26RRAxLI=;
-	b=ykkofiYp0lK0DOcfVajuZ3jldFHxC9uEeS5oOvodCoQ1pE4jc5nOau49H1yo1YdEmnm8
-	 wiPIM1JLWXLhA98LJNWbuDbCcfUsykiuq36obL5Hm6bPjASiSzqW2blS/TCpW5X8HjDjy
-	 iU+BcyQpXinwDpIlvtZ/eytHL3EBOS5EpFh7o7sUXAQR91n3ATbgqkbpetIYvrpd3uH4g
-	 3I5oXZ/TkKFHphsYEAMgRhK5WA3v9Lk1H93N7wvLY7dqSROYwvnn6RS6+FRQ0QtRaUKXK
-	 o/QV8cAPz6M1JYUR7+ecNa1k2ZXgykkVH3d2I4cuams3ywLLrz67mpRTPXHf4VAfU4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796454846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
+	b=LhPRsYDIH8gaXR1cB8em9Oa2rZYRl+Xe1fCaOuZin+bprZoZHNkXaqeX536+vLYafFF8
+	 qaEkQmg80kqosbwdJqovvHdkqG+e/9sjZjLFgWcY1GANY1iUSGkv8c7Qt0eW2AXJ746An
+	 Dv9sPifOyzyUESOjoKaEikcHtUQ5Nnv57iA370lZeN7X/xkDODama+P2e0lMg8wPLRlZX
+	 qoacgtKHEa2hiwPYLStN7zx2+B+/1VkX6I1nzNDUObJVm1ZSvCL5ovy3vngpZgTOSyYcg
+	 B8x4vyRVWt/GoHaEWeBjlWWkGBS44FVUcpUtK1vSfsWPBGxRORQyP+TW/pt5tBCeTxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IK/SGGtK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ0uLNVB;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68163606A680;
-	Sat,  5 Dec 2026 06:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6131F606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 07:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6131F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IK/SGGtK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726151F0092B;
-	Sat,  5 Dec 2026 06:58:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453881;
-	bh=eHXpU5vkjCkYWddtaoBHez6gy0g34shaSSk26RRAxLI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IK/SGGtKz5bzGVAg1IJovcHzQo1dBL7eWCVBegGSb3nmauToQPem5eX0qbKFsn1eb
-	 D89QbyWexM5o0yK/loBXelzugblVNysLTIBLIeyxVf7u83YErG4lhOfUH7DSFha7G3
-	 gvGWOjBLAxyvrOApRKIDr166Pm/oluboTVHZGAVzc/W1H1zr4P0VSseeN0WWcJF6pv
-	 rimtwbLTKxEnZ0JUy2Rz7aZxq0f+vyBxdMXcXYceOT7VrGAYiFX1a/rv8h5oHJK7hr
-	 SBvIDZaWplCE26WyYb8yydRGyhS8JhtrmrClQXE9AhSBYj0MMYBK/O0PErmyEM2FgC
-	 BvsKCzfwBja1g==
-Subject: Re: [PATCH net v2 3/3] nfc: digital: stop works and drain commands
- before nfc_remove_device()
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, krzk@kernel.org,
- oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 05 Dec 2026 06:57:59 +0000
-Message-ID: <179645387999.3146.387259976163135946@kernel.org>
-In-Reply-To: <20261204060656.503-4-luob87709@gmail.com>
-References: <20261204060656.503-4-luob87709@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ0uLNVB
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso987537a91.3
+        for <netdev@vger.kernel.org>; Fri, 04 Dec 2026 23:14:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796454845; x=1797059645; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
+        b=DQ0uLNVBibAjJWIx+qvY/vsRpLRGa3eOmgwfetfe6KOn9v6CWxiVzFCkSvg5TZWxx8
+         FT8jEBtaPsREDKV7aXRaqCOJwRtwpLq7uUeae5koJMl5zbcCqPtgDrKe7TSoMi2clYFW
+         l0rg3k1p99tk0fTlBadTKGF5qlbsxyIgt9dvsueC+gcKkHDLiFSTu5FxoUQglXooL0Ix
+         mEEqV50Lmoh9bm2JQsAtXU5J3yLeicfDa5CUez79y8s9KQmLr04zm9011lSRLO7u9uDQ
+         K9p/cOeX9ot/kxNkYUM26xPqivo4iiw8+GpyFOSLElrsoK9hvvTcKwwbwTHhykJouWkF
+         WybQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796454845; x=1797059645;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nuAwiXOEsZaoyZP9NG8J5YNoUozuGUp4gcwbDx980U0=;
+        b=1EYnR/quPVx/1Navfv5h+RC2ZsC0XQI7XuefxtdW9AB2U4B4IdjZzZYdV+R13Mu5AV
+         tVVCO5fcGo61IaQZNL6PH6usCZOakQFAccaRRNBGQex5yYY/D/WxFaZJ3e2cdZNew2DP
+         W90fprnPaIw71LVb7b0WX7U9BBgkU9QJhcjz6mOhKfffCXAgKFwPbaRk3C04LP98mHn3
+         MNZABTZ+MxwgiLOyYzXaX4j+DhggAfyrGc53gg3UiBC7EbGuH48cAvwiTJ1hCE+8qZxp
+         DAzhO4h95wJ14ii3XsrmYYPrJPpqLUzcnhHbBVBp/Y72Tc2ucmUvvc3duW2uzLza+gyc
+         FluQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfTa3r78RyQ8moYb/w2fVf5OzTRPlNJseC8mMEtkVa9KEJjxhNOcKTPphXg6yeiDbdTIHctMk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHXd9WElqvPneaZ0/zMXpCIrreb8A/Z2K1IoHsa5inrO/+g6Ub
+	5kCu6NzpJU3WhY0C2mTUzEVdtNmK3B7/N285HUColtG4Huc1yHcV8NBT
+X-Gm-Gg: AZFdTZd9J9q6jorMpySFNEmWn0yumB+Wjq5zj6ANWBLidMI7XgzM1JW4okCcYnWPHrD
+	sp0xjPlna52/oqt/mkaFk1bUkDqPMxYstxydjLcC7ZxErdxHanfZgg7oHpaPdUS8d1jDPnim+eH
+	OMzhKCfYxJdsdFMhYmWb8bYsyMW1K7VJhMcBPw79X5kU1PL7UXHs5nkTgQC/fnN0Bkrb4l7jFyl
+	MC1DXm2qt1dqYx/XPNroiFm4KxuhnhKDw1FFGmrtzTyVpghkUyIE4Gulcw8Ot9vG1i3n+X8QbD7
+	500IB5ZuQK9l4naumRqhv/e/I4u+JMckVYa73vhrXG166l4vALv88+DFlpVcfqHiW56Rj4YXYgD
+	DflHREL4oj5n9KsdfxSUk485GmxRQhtchrjx3e10nLana/VqYL27q0smcBCVTCyrsJcUTPx87LQ
+	Hj39Cpa19/i0b9kqi8UVK176lsZPdk6LAZYL0Gj97dXR8dSnJNzBHGyF3Grea5oC1r8lZJmrUfT
+	ZvSyKginB0UUtwIeqpOmJUqTOZVoL4aBEJywOFyevWgOr5K7QmQcX0ho1t1TSrUWchAEts0qn1V
+	ie0fIbCS2FI8DtfblKYAVirVn+Icis3Kv2Fec7l4b6a2iqFo63yadsezl1iaGzEb5QWhBPPU94c
+	1gxncaICGS6q0uo95i4xNwLnJrESZiF/c4UBpiJwf2bW6y88NX64UNEg=
+X-Received: by 2002:a17:90b:17cd:b0:3b3:cf61:dc65 with SMTP id 98e67ed59e1d1-3b5e0692b19mr4063613a91.23.1796454844103;
+        Fri, 04 Dec 2026 23:14:04 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1348e8a5sm2921796b3a.47.2026.12.04.23.14.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 23:14:03 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 05 Dec 2026 07:14:03 +0000
+Message-Id: <DNCM3DV8M5L6.OHHGYZKM3COW@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
+ <martin.lau@linux.dev>, <edumazet@kernel.org>, <ncardwell@google.com>,
+ <kuniyu@google.com>, <jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf v2 0/3] tcp, bpf: fix CA state on open and the
+ TCP_CONGESTION name check
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Paul Moses" <p@1g4.org>
+In-Reply-To: <2otRMj-pH-vkYkLYIT6dpXg8UAuU1t2qabqsrXWCNC70Ql4DRMtxzPZXfKbcNvHXSHRuP-oRVyQqflfD9K_55OnWL1ORrbQAdQYyBNqYo1c=@1g4.org>
+References: <cover.1796374535.git.p@1g4.org> <DNC9500T7CFW.33DZ9BCBYWA12@gmail.com> <0qI4bliEJoe1Gzuxoccq94xz28S015yDsjw2nfkjEAyABbd6OQ3d8MEGJ5WX6zuDQhbfOH2IxT36YERbqvYrlYwHeaRGXNsWeurXQahMGH0=@1g4.org> <DNCEWOBJTPJF.3VGK5DRAMAV1N@gmail.com> <t7fsk0hbV-A2qnzjQnX34xQbAvJd3Yj8p5kbhA0zOCrIdWSfCSYkkVn-qQWagoYh8yDYUYvi7yvXHkkS7Cg0hdxW3phTyboXYEK1jo-W384=@1g4.org> <DNCG6W97X6S5.20HJGVQ84C2FW@gmail.com> <2otRMj-pH-vkYkLYIT6dpXg8UAuU1t2qabqsrXWCNC70Ql4DRMtxzPZXfKbcNvHXSHRuP-oRVyQqflfD9K_55OnWL1ORrbQAdQYyBNqYo1c=@1g4.org>
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -65,274 +103,57 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The drain loop in nfc_digital_unregister_device()
-  (net/nfc/digital_core.c:849-861) frees only cmd->mdaa_params and cmd.
-- [Low] The commit message names two routes to a use-after-free of
-  nfc_llcp_local: a cmd_complete_work that is still running, and the…
-- [Low] nfc: digital: Fixes trailer cites stub commit 4b10884eb428
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the pn533
-  driver has the same bug this patch fixes in the digital layer: a…
-- [High] This problem wasn't introduced by this patch, but
-  nfc_digital_unregister_device() frees the head digital_cmd even when…
-
---
-
-nfc: digital: stop works and drain commands before nfc_remove_device()
-
-This patch reorders nfc_digital_unregister_device(). It now calls
-nfc_unregister_rfkill() first, permanently disables poll_work, cmd_work
-and cmd_complete_work, and drains cmd_queue while LLCP is still
-registered. nfc_remove_device() is called last, mirroring
-nci_unregister_device().
-
-> nfc_unregister_device() calls nfc_llcp_unregister_device(), which
-> tears down and releases struct nfc_llcp_local (dropping its reference
-> and scheduling local_release_work() to kfree(local)).  Afterwards,
-> still-running cmd_complete_work or the cmd_queue drain loop invokes
-> cmd->cmd_cb(ddev, cmd->cb_context, ...) -> nfc_llcp_recv(local, ...),
-> passing a struct nfc_llcp_local pointer that has already been
-> unregistered and may already be freed.
-
-[Severity: Low]
-
-Is the drain loop really a use-after-free route? The drain in
-nfc_digital_unregister_device() always passes an error:
-
-    cmd->cmd_cb(ddev, cmd->cb_context, ERR_PTR(-ENODEV));
-
-digital_in_recv_dep_res() turns that into rc = -ENODEV and jumps to the
-exit label. That calls the callback with a NULL resp:
-
-exit:
-	data_exch->cb(data_exch->cb_context, resp, rc);
-
-nfc_llcp_recv() then returns before it reaches __nfc_llcp_recv(local, ...):
-
-	if (err < 0) {
-		pr_err("LLCP PDU receive err %d\n", err);
-		return;
-	}
-
-So on the drain path the stale local pointer is passed but never
-dereferenced. The route that can actually dereference local is a
-cmd_complete_work that is still running and delivers a valid resp.
-
-Could the commit message name the in-flight cmd_complete_work as the
-real trigger, and describe moving the drain earlier as defensive? That
-would help stable backporters judge the fix.
-
-> diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
-> index 18236221d8988..7b8d72f917811 100644
-> --- a/net/nfc/digital_core.c
-> +++ b/net/nfc/digital_core.c
-> @@ -836,15 +836,15 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
->  {
->  	struct digital_cmd *cmd, *n;
->  
-> -	nfc_unregister_device(ddev->nfc_dev);
-> +	nfc_unregister_rfkill(ddev->nfc_dev);
->  
->  	mutex_lock(&ddev->poll_lock);
->  	ddev->poll_tech_count = 0;
->  	mutex_unlock(&ddev->poll_lock);
->  
-> -	cancel_delayed_work_sync(&ddev->poll_work);
-> -	cancel_work_sync(&ddev->cmd_work);
-> -	cancel_work_sync(&ddev->cmd_complete_work);
-> +	disable_delayed_work_sync(&ddev->poll_work);
-> +	disable_work_sync(&ddev->cmd_work);
-> +	disable_work_sync(&ddev->cmd_complete_work);
-
-[Severity: Low]
-Is 4b10884eb428 the right commit for the first Fixes tag?
-
-As far as I can tell, 4b10884eb428 only added the skeleton of the
-digital stack. All of the digital_nfc_ops returned -EOPNOTSUPP, and
-nfc_digital_unregister_device() was just a call to
-nfc_unregister_device(ddev->nfc_dev). At that point there was no
-poll_work, cmd_work, cmd_complete_work or ddev->cmd_queue, so the
-teardown could not run in the wrong order.
-
-Those pieces arrived with 59ee2361c924 ("NFC Digital: Implement driver
-commands mechanism"). That commit added the work items and
-ddev->cmd_queue. It also made digital_wq_cmd_complete() re-schedule
-cmd_work. Its unregister sequence calls nfc_unregister_device() before
-cancelling the works and draining the queue, which is the ordering this
-patch changes.
-
-The second tag, 82e57952869f, looks correct to me. It is the commit that
-added the cmd->cmd_cb() call in the drain loop.
-
-Stable and bisect tooling rely on these tags to decide which trees need
-the fix. Could the first one be replaced with:
-
-Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
-
-[Severity: Medium]
-
-Can this ordering leak the req skb of a chained command?
-
-cmd_work is disabled before cmd_complete_work. So
-disable_work_sync(&ddev->cmd_complete_work) waits for a handler that may
-still be running. That handler's cmd_cb can chain the next command, for
-example digital_in_recv_sens_res() sending SDD_REQ, or a DEP ACK, RTOX
-or next fragment. digital_send_cmd() then queues it:
-
-	cmd->req = skb;
-	...
-	list_add_tail(&cmd->queue, &ddev->cmd_queue);
-	mutex_unlock(&ddev->cmd_lock);
-
-	schedule_work(&ddev->cmd_work);
-
-With cmd_work disabled, schedule_work() is now a no-op. The command stays
-non-pending and ends up in the drain loop below, which only does:
-
-	kfree(cmd->mdaa_params);
-	kfree(cmd);
-
-The drain never calls kfree_skb(cmd->req). The error path in
-digital_wq_cmd() shows that the cmd owns req until the driver accepts
-it:
-
-	kfree_skb(cmd->req);
-	kfree(cmd->mdaa_params);
-	kfree(cmd);
-
-cmd->resp has the same problem. A driver completion can arrive after
-cmd_complete_work has been disabled, or a pending cmd_complete_work can
-be cancelled. In both cases cmd->resp holds a valid skb, but the drain
-passes ERR_PTR(-ENODEV) to cmd_cb and nothing frees cmd->resp.
-
-The missing kfree_skb() in the drain dates back to 82e57952869f. With
-disable_work_sync(), though, these commands now always end up there.
-
-Should the drain call kfree_skb(cmd->req) when !cmd->pending, and
-kfree_skb(cmd->resp) when it holds a valid skb?
-
->  
->  	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
->  		list_del(&cmd->queue);
-> @@ -859,6 +859,8 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
->  		kfree(cmd->mdaa_params);
->  		kfree(cmd);
->  	}
-
-[Severity: High]
-
-This isn't a bug introduced by this patch, but can a late driver
-completion write into a digital_cmd that is freed here?
-
-The head command may already have been handed to the driver
-(cmd->pending == 1). Nothing aborts the driver's asynchronous completion
-or waits for it, because the disable_work_sync() calls only wait for
-digital's own work items. After the drain frees cmd, the driver can
-still call:
-
-net/nfc/digital_core.c:digital_send_cmd_complete() {
-	struct digital_cmd *cmd = arg;
-
-	cmd->resp = resp;
-
-	schedule_work(&ddev->cmd_complete_work);
-}
-
-That writes into the freed cmd. The schedule_work() may also act on a
-ddev that the caller has already freed with nfc_digital_free_device().
-
-port100 looks like it can reach this. port100 does not set soft_unbind,
-so usb_unbind_interface() kills the URBs before ->disconnect:
-
-	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
-		usb_disable_interface(udev, intf, false);
-
-	driver->disconnect(intf);
-
-port100_recv_response() still queues the completion on system_wq for
-killed URBs:
-
-sched_wq:
-	schedule_work(&dev->cmd_complete_work);
-
-port100_disconnect() never cancels that work:
-
-	nfc_digital_unregister_device(dev->nfc_digital_dev);
-	nfc_digital_free_device(dev->nfc_digital_dev);
-
-	usb_kill_urb(dev->in_urb);
-
-So this chain can run after the drain has freed cmd:
-
-port100_wq_cmd_complete()
-  port100_send_async_complete()
-    port100_in_comm_rf_complete()
-      digital_send_cmd_complete()
-
-The same window existed with cancel_work_sync(). This patch narrows part
-of it by preventing cmd_complete_work from being re-queued. As noted
-above, a valid resp delivered that way is now leaked instead.
-
-nci_unregister_device(), which the commit message says this mirrors,
-stops the device before cleanup. There is no equivalent step here.
-
-Would it make sense to abort the pending command through
-ddev->ops->abort_cmd and wait for the driver? Another option would be to
-require drivers to quiesce their I/O before calling
-nfc_digital_unregister_device().
-
-> +
-> +	nfc_remove_device(ddev->nfc_dev);
->  }
->  EXPORT_SYMBOL(nfc_digital_unregister_device);
-
-[Severity: High]
-
-This isn't a bug introduced by this patch, but does pn533 have the same
-LLCP teardown problem that this patch fixes in the digital layer?
-
-pn533_usb_disconnect() unregisters before it drains the driver
-workqueue:
-
-	pn53x_unregister_nfc(phy->priv);
-	pn53x_common_clean(phy->priv);
-
-pn53x_unregister_nfc() calls nfc_unregister_device(). That goes through
-nfc_remove_device()->nfc_llcp_unregister_device(), which calls
-local_cleanup() and nfc_llcp_local_put(). When the last reference is
-dropped, local_release_work() kfree()s local. Only after that does
-pn53x_common_clean() run:
-
-	destroy_workqueue(priv->wq);
-
-LLCP sends via nfc_data_exchange(..., nfc_llcp_recv, local) without
-taking a reference on local. Suppose a successful data exchange response
-is already queued on priv->wq when unbind starts. Then
-pn533_data_exchange_complete() calls:
-
-	arg->cb(arg->cb_context, skb, 0);
-
-That is nfc_llcp_recv(local, skb, 0)->__nfc_llcp_recv(), which does:
-
-	local->rx_pending = skb;
-	timer_delete(&local->link_timer);
-	schedule_work(&local->rx_work);
-
-Can this write into a freed nfc_llcp_local? Killed URBs complete with an
-error, and nfc_llcp_recv() ignores errors, so only a successful
-completion queued before unbind would hit this.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204060656.503-1-luob87709%40gmail.com
+On Fri, Dec 04, 2026 at 08:50 PM Paul Moses <p@1g4.org> wrote:
+> 1. The LSM hook selects nv and runs tcpnv_init() with bpf_chg_cc_inprogress
+>    set. The nested CA change returns -EBUSY.
+> 2. Patch 2 clears icsk_ca_initialized in tcp_ca_openreq_child().
+> 3. tcp_init_transfer() calls tcpnv_init() again, this time without the guard
+>    set.
+> 4. The nested CA change succeeds, but tcpnv_init() continues writing to
+>    icsk_ca_priv after the CA has been replaced, corrupting the new CA's state.
+
+The steps are correct, but step 4 is the bug.
+It doesn't need steps 1-3.
+bpf_chg_cc_inprogress is set only when bpf_setsockopt() selects nv.
+Every other way to select nv runs tcpnv_init() without it.
+Remove the lsm prog and keep the sockops prog:
+
+  setsockopt(lfd, TCP_CONGESTION, "nv")   before listen()
+  tcp_init_transfer() of the child        bpf_chg_cc_inprogress == 0
+    tcpnv_init()
+      BPF_SOCK_OPS_BASE_RTT prog
+        bpf_setsockopt("highspeed")       hstcp_init(): ca->ai = 0
+      ca->nv_min_rtt_reset_jiffies = jiffies + 2 * HZ   <- ca->ai
+  hstcp_cong_avoid()                      hstcp_aimd_vals[ca->ai] <- oops
+
+Both fields are at offset 0 of icsk_ca_priv.
+
+> This does not happen on unpatched or with [2] applied.
+
+This sequence is the same on all three kernels.
+It's the issue from [3]: ->init() writes icsk_ca_priv after
+bpf_setsockopt() returns. Here ->init() is tcpnv_init().
+It needs its own fix.
+bpf_sock_ops_setsockopt() can refuse TCP_CONGESTION in
+BPF_SOCK_OPS_BASE_RTT, like it refuses TCP_NODELAY in
+BPF_SOCK_OPS_HDR_OPT_LEN_CB.
+
+> What about oot modules? bpf is incredibly intricate and I'd imagine is forced
+> to be less considerate, but it's less the case for net.
+
+Out of tree modules are not a concern. That's the same in net.
+sol_tcp_sockopt_congestion() refuses "cdg" by name.
+An oot cc with a pointer in icsk_ca_priv is not on that list.
+A bpf cc can switch to it and overwrite the pointer today.
+
+> More historical context:
+> https://github.com/torvalds/linux/commit/8919a9b31eb4fb4c0a93e5fb350a626924302aa6
+> https://github.com/torvalds/linux/commit/be5d1b61a2ad28c7e57fe8bfa277373e8ecffcdc
+
+be5d1b61a2ad fixed a leak in cdg.
+User space sets cdg in TCP_SYN_SENT. The 2nd tcp_cdg_init() loses
+ca->gradients.
+Only the lsm prog runs between the clone and tcp_ca_openreq_child().
+It can't set cdg.
+
+Nothing changes for patch 2.
