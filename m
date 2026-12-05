@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796481424;
-	b=d09m8fnHFBMIQQJkKW+imHkixftweFPiDvTvuhu1Z67Q/aIqjaqoK5STcqN5sjfPjdAz
-	 1A4Tregh6Q/fzziQb2qmz8PmpA1xB6uXJuKbJ3jynGqbzVwoU3bSmLcJAyjjbszBwYOiA
-	 9TSRupsGjW7nsfanpc8bMea+7Nwblcs90ZUzwMWCndDg9d5e1RIh7G9ZYh14TK6QuxP5z
-	 AXflO/rwSIak91kywusgDpHIccMavyeB5wnIshMOKRoG2zk76/p8u6jw8GZQKpa6rRib2
-	 T2MFBJDIcWbGS/mccVibgoWwGVPvQkbmNE34zUXvDAlQopemVoF9EmKeJMnPt/vygEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481424;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
-	b=5TQPG7M92+kHpZFsAg+KSqkvgfevvKE/54s9P8M8sgThjZg5RMKKGTUZVS8p2+qTZPqm
-	 f2Zosbid/ML/ubUi3J1/lgXdjdC0ilmVONj+9jHNjrcKha4hgIbajh/ImQDyw56g+d5Uo
-	 4orMDh2NAup9TxYEc3cxwhsDQLguUvt954yBwTIj/HOFTtetIqZXhPTTUU659C5wKZkxw
-	 A5yWKliteJODOOEDpjQnv8qab2Nk6xK6dW5F8C8l4MKZsv3j+1PtdqmZIQKPEOfSIAVRV
-	 14LdcV5KiQJCPt4aVbUYm+oh/cX8ceTT6sMncU2yH9Vbxf5ICS1GSX8azVflgXHCyxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W79MBp2W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EF9606A322;
-	Sat,  5 Dec 2026 14:37:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W79MBp2W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796481424;
-	b=ZLVYjcYLN2JjuekUru4Ms4lls+jLhmccyT4WBjBEPOgpt2Y5YM7d9BkoBI7ZR2L+Kf8d
-	 FihwmXKcZmByT9RQVevX0Ff23ed3jZKFyYTFvadGyWsCZGLBPEga+WCCzhAWIkdHdNtpp
-	 rqKEQYECa7AJ6zhlcOUDFNoSUWeMBnmbj+8NN0mGkB/1GbtYzihF73vnrN6DK6UQfiRiC
-	 40pvT25KP2UQq32t8KdQJOsRL8ihmGRJmRWWsHOu1ZxgMBe6FhNEMoUF7c1Z4uzS1op+p
-	 7xYmmUCi1DX68eltsDWiLbbmQXqvGVF9lKN/VMNx4wmVuKyf9ZBBkm+8+BCA76bqAPw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796481424;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
-	b=u5M7gEtaXNdGrFq5JhmN+0UdvglskV6ni8lbGpgrLMvJqkoPVa5pjSWLGnCR+eI7ltQJ
-	 k6dD3zz6rsdBcHUvOkgaUfJTaamwc47ObsNM+w0UWLuVtsWiwMDgs9pu0YiytDOdg43iD
-	 LYlYVB+IoxZrhdolMG6+icim3VDy+lNhc/DfcEx6rbtoOHphHtC7hUsTpvfSdlzqi4hK2
-	 nssvzxYu92J4TBlsfy20AwIN5sicXM2Ghm0LYW0p9mPtrctlOZ7Ah2RHMvr6qAo5hN0qz
-	 kKvyRKwgjuWdJqZdxyi0LE1q7NdCDB39F2DinKX+j5fdb5R1JfCP996lqUiMUb9y7og==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796481900;
+	b=kid2QwZ3XQ798pxnQYddwBE5P6iIse1ROhiGiY+BSiz0LuNB55KMfOXqYc3mg13SrUNL
+	 yg3Jr6TTekgGwIaK7HjpT3sCphqEDDf7njh8BJzFh4+EKAkd1i5M4DVI7gzjymGbKue/y
+	 HgQjmNExm/fXDrprUynbj8CHjl8PHxgI0v/RUmqbOe9toowPmQT1OYvSfkhwQMP3Ul22b
+	 R99SGqt/r9Se/lycqXH+ireKifareHtHHoMf7F4UHurg2H41KBPe6IzhMeUEfyS31kdGC
+	 9sAkWve2tes260EKW1SMAZtod98chIbYVQtZg9PmIo6xl4mmDz3NHDsqGH7xley2XUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796481900;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ckb6YqGWG/xCQ2b1yVU1KOyTAP3Q0TFEJtDKOwR+RVQ=;
+	b=2p3ET3q5pti56Y+koBKHFHB5k4ahnIPAVxg+zhaNVWCK5cJYKpyZsLw02dElB/0XEMK3
+	 WwxP3zPBf0PIoxVoDXrc86Bae+1JwHIpF5kaBOy91t7BbfMvVsKjSnoaKHXgReQbPWfIx
+	 akZcE3Xca4bomR2ATjl31s55P1qMe/5MThPwqYT7YM/5aa+dYwbgEE0QAAfc7sw5p2n0x
+	 4ZmnJPmG7I3F1R9hyoOhCTL0qH72XRNO5f16VuBMLONksAJG9RIIGTRDjIKdBQ6Ppc0Wl
+	 +a/rliKH59vG1gra3VFM9Krp8+0VH1gDz3vOTGQ/TmZWjVhJ2rv729w5Ngm33Cq1vQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sBhwFZ3n;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 734EB1F00A07;
-	Sat,  5 Dec 2026 14:37:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481424;
-	bh=pbEXJqcc/3JLNU4FoN/sdurb7BBEifZpqQY9G4YAKJQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W79MBp2W6QDv9Vm9NfbDa3yAeZVEHl4Ii7/spG1NEp/8AIhxEq8w24R6iuYqtVirX
-	 MAczIzsAKqDLNOD0WEiA3fC9zBnViTm+E5DiPDv4nEVtkeOZMv+RPmqE5XmptU5JQr
-	 7pP8ku1QyXyqiKrn3q78TUT2lV3HIDaRIsplkiQK3YV0Luq79c2uAhEfuxCGFV5G5F
-	 jm+Zcxgxy4wfeFme8j/q145Mg1CRTueGaH+zzrU+qdHYq5owHNQreFQGZ42I29NTUT
-	 Pde15qBHRilZgiS46+9WySog9AJlB4dGINMAw8PkyS2ifYpkwesZbDFzGFi4UY+wh8
-	 W/YCLS1T0eIzg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1C0650367;
-	Sat,  5 Dec 2026 14:37:02 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 17:37:00 +0300
-Subject: [PATCH net-next v6 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
- controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5962D606A32F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 14:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5962D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=sBhwFZ3n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796481896; x=1796741096;
+	bh=ckb6YqGWG/xCQ2b1yVU1KOyTAP3Q0TFEJtDKOwR+RVQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=sBhwFZ3nobLOMk6jTtFyYX9EA7D2N3vD4HmX8Ngg9t4vLflooafPmMk8iawj+V7ge
+	 o8rNvCFScJ1HqHpdjrg7uWbcUxH3die8e9CFohb3G05j5OKLetNIs1+rvh2I2t8918
+	 kcpO4t7HSBXWPsW1IP5oWXNKnclTAe99AlnqwVL9f4rhnOdDpZ9x9+OFzXDuedk45K
+	 CfyuOydZXd5VTTxi/10Lbb/J8yTGnIj2sUIMGl+U6G066YFifWzmciTFSNNWjeRdWs
+	 qqu0+0izkeCYO5VN+AU+vLH16TtLnn/LjK8OfBAVlQIaYhySmruKeZUhES0S+qf+9k
+	 3XItWuclj6Z3w==
+Date: Sat, 05 Dec 2026 14:44:48 +0000
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
+Cc: "linux-sctp@vger.kernel.org" <linux-sctp@vger.kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: [PATCH net 1/2] sctp: copy only the error cause into a remote error notification
+Message-ID: <20261205144434.28458-1-kq5y@proton.me>
+Feedback-ID: 166749768:user:proton
+X-Pm-Message-ID: 0d176bcc104f5e957d67d6953ba456aee7268d2e
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,110 +61,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-cs7542-mdio-v6-1-228e312ff14b@gmail.com>
-References: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
-In-Reply-To: <20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481420; l=1973;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=QLrm78Z0PVUT/vIxSsks5Z1O3GI9iOuX/g+cjSnnEJY=;
- b=FAUt7B4ubsqIqK7tdHY94Thk6b5FfIUS38GOrJsgHTODXIb0mVSj2XRJw8/hi+4LMRl+ijA8S
- KyXNikRfNHVBKwJLX0Ipb0IuaNZYzYUxlfUADePcaRltSw00LWokp/2
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
 
-Describe the Clause 22 controller, its MDC prescaler and the devices
-on its management bus. The driver preserves firmware-assigned MDC,
-so exclude the common clock-frequency property.
+sctp_cmd_process_operr() builds one SCTP_REMOTE_ERROR notification for
+each error cause of an ERROR chunk, and sctp_ulpevent_make_remote_error()
+builds it with skb_copy_expand() of chunk->skb, which still holds
+everything from the current cause to the end of the packet. The copy
+is only trimmed to the cause afterwards, so each notification keeps a
+buffer as large as the rest of the chunk, and the copying done for one
+chunk grows with the square of the number of causes in it.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/179644615714.3146.7992850630581806957@kernel.org/
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Allocate the notification for the cause's own length and copy only the
+cause into it.
+
+OpenAI Codex and Anthropic Claude assisted discovery, source analysis,
+patch preparation, and validation. The submitter reviewed the code and
+results.
+
+The reproducer was runtime-tested before and after the fix. Notifications
+were byte-identical when all notifications fit in the receive queue, and a
+maximum-size ERROR chunk no longer caused the quadratic copy cost. On
+current net, focused W=3D1 net/sctp builds under allyesconfig and
+allmodconfig completed without warnings. Full W=3D1 builds were attempted
+but GCC 14 stopped in unmodified lockdep, x86 callthunks, and CODA code
+before completion. No upstream SCTP selftest covers remote-error
+notifications; kernel selftests were not run.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
 ---
- .../bindings/net/cortina,cs7542-mdio.yaml          | 55 ++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
+ net/sctp/ulpevent.c | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-new file mode 100644
-index 000000000..a20d10a5c
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-@@ -0,0 +1,55 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/cortina,cs7542-mdio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 MDIO controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  Clause 22 MDIO controller with a programmable 16-bit MDC prescaler.
-+  Firmware configures the prescaler before the operating system starts.
-+
-+allOf:
-+  - $ref: mdio.yaml#
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-mdio
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+    description: APB input clock
-+
-+  clock-frequency: false
-+
-+  suppress-preamble: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    mdio@f00700a0 {
-+        compatible = "cortina,cs7542-mdio";
-+        reg = <0xf00700a0 0x14>;
-+        clocks = <&apb_clk>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-phy@0 {
-+            reg = <0>;
-+        };
-+    };
+diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
+index 8920ca92a0115..da899e8168d91 100644
+--- a/net/sctp/ulpevent.c
++++ b/net/sctp/ulpevent.c
+@@ -389,27 +389,23 @@ sctp_ulpevent_make_remote_error(const struct sctp_ass=
+ociation *asoc,
+ =09/* Pull off the ERROR header.  */
+ =09skb_pull(chunk->skb, sizeof(*ch));
+=20
+-=09/* Copy the skb to a new skb with room for us to prepend
+-=09 * notification with.
++=09/* Copy only this cause into the notification, not the rest of the
++=09 * chunk.
+ =09 */
+-=09skb =3D skb_copy_expand(chunk->skb, sizeof(*sre), 0, gfp);
+-
+-=09/* Pull off the rest of the cause TLV from the chunk.  */
+-=09skb_pull(chunk->skb, elen);
+-=09if (!skb)
++=09event =3D sctp_ulpevent_new(sizeof(*sre) + elen, MSG_NOTIFICATION, gfp)=
+;
++=09if (!event) {
++=09=09skb_pull(chunk->skb, elen);
+ =09=09goto fail;
++=09}
+=20
+-=09/* Embed the event fields inside the cloned skb.  */
+-=09event =3D sctp_skb2event(skb);
+-=09sctp_ulpevent_init(event, MSG_NOTIFICATION, skb->truesize);
+-
+-=09sre =3D skb_push(skb, sizeof(*sre));
++=09skb =3D sctp_event2skb(event);
++=09sre =3D skb_put_zero(skb, sizeof(*sre));
++=09skb_put_data(skb, chunk->skb->data, elen);
+=20
+-=09/* Trim the buffer to the right length.  */
+-=09skb_trim(skb, sizeof(*sre) + elen);
++=09/* Pull off the rest of the cause TLV from the chunk.  */
++=09skb_pull(chunk->skb, elen);
+=20
+ =09/* RFC6458, Section 6.1.3. SCTP_REMOTE_ERROR */
+-=09memset(sre, 0, sizeof(*sre));
+ =09sre->sre_type =3D SCTP_REMOTE_ERROR;
+ =09sre->sre_flags =3D 0;
+ =09sre->sre_length =3D skb->len;
 
--- 
-2.53.0
+base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
+--=20
+2.56.0
 
 
