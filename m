@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498461;
-	b=414GQLldm3bOceotmKeainjgsO25iE+Nwjfmlp3aZy8gqMCH3ggXJ5M1GmSdmugg3RB0
-	 VQ+zVpLnwESDPmHxx6ARU0yTgWwb6nWd4RC/wwW5hVmDBdShjNOfisAD8R4RhpfOW/ZN9
-	 bojOXCtJKjje7gpF3fQTS2qbz5N76J518jZDmuBJKU4n/BO2dbs7ew/0IHwEyjIxVgNuM
-	 SdcS/5sUtQm9SeitPVXEHGJt385cugv+0p76UuyIyYBvDLXepsna/9NxCg+q7IcieKVWF
-	 GkzDdCfZsVajQ6LRj3GD6ioI4MwzM1OjejMrByC3+0fp4u13eOMxuts77g3fZ5bC4aA==
+	t=1796498462;
+	b=a7Tny+Q2gQauBEqgpt8QnxnV9oebf/bdxAEBmuwrTerSFsk3Buchd08K195RxEdVa/2D
+	 aatFd37S9T+wDG1+hU56kb7mY0Jf720SrUlbxu39wijQd8vYBvLXHWhYqCJB29tGAE7D2
+	 F8Tx65vBkrM9N2wOUBt+DEBhZuKBUiuVGMMskedUVO9z4/3T9PrA3cVmOMGBPAQdDckU1
+	 9VDtGGYquF7kEtlczoUBbVH8TjV6Phk7ps3dZFjL+QUbK/K15ilimMhu2hMJpjWVtm6j1
+	 pR0hkk+gs7YEX0JJ8ijkNxzfDnyZfCViBe2qeLoxfNI8kgf3mQVxQeewkWkZ1D2rG8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498462;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kpz8q2ZjFGu6aVZDPzGhsxRUyFxgxTfVmldbUK3C728=;
-	b=BlezUbifwPkWTGRrMq+oybj2i4MUO/TLFyQ0/xg/3t+qY5R/LVmmYWpAtXn6xnWz5yK7
-	 8lWvvs7GSiuYMMmAMMKTHddqEyTfhGwJdmmlhX6LgVvaHqFQJuCjWB4HBhDYiaJj+t7w5
-	 MJGW3GGRK3tOr+xnMuORxk7hj2+3WTMghRIiOTN4TIuKfZjCeGr7caHDVicJCFi25FvMt
-	 JIVplvKKr5LFfGJq2aVDz9lGzahyLBKqcvqvAuF4TisYYSOKDM8UOYYWg7orjHZWeoPjO
-	 5Y6xP10gRQDoWbce7YonxEzjLg+oUspWX/Vls8AaY4n7iY1+3Qrw6VONEjv4vicmkWg==
+	bh=n4cXTl36mIkHE7R8Qk28w+Nyh1e5F/yOIrJC5OOdJ9g=;
+	b=qH6K7sthUl5IJL4h75tFmTbfPBnlKcIVpa+4mVSKaOpW2NouJXHFeuJI1j1HPVSD/ec8
+	 1ytz8fSV0mjae1H94rYnIgUvceiq6MJcESXC8dr95wj5jj6nKsnodbwoRDwMFJ0VDyTKz
+	 Z5Gc5ijDRUYPWjobHw2xaMrTF4aiUqPZJgzIeyCglrKY9tqF7x11AA18hhQmv1EeZO6/9
+	 mj44cjX2JzoIPpIxPgA4u4E3+G1qMCx52xdsOkw3Po7SHxUr11+AjiQjLJuddSqhpmzKF
+	 pB3YyKxHq5c8NiRV5J4I6M1isFNd7rvicg2HXHZyAwBRyv0u9+x9wsMrCJQfTh/wJJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhuJAHUX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipCzwOg1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744D0606A332
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA8CB606A33C
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhuJAHUX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972BF1F00A14;
-	Sat,  5 Dec 2026 19:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipCzwOg1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E133B1F00A07;
+	Sat,  5 Dec 2026 19:21:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796498461;
-	bh=kpz8q2ZjFGu6aVZDPzGhsxRUyFxgxTfVmldbUK3C728=;
+	s=k20260515; t=1796498462;
+	bh=n4cXTl36mIkHE7R8Qk28w+Nyh1e5F/yOIrJC5OOdJ9g=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hhuJAHUX43PPGa/2c16V04RT8g5Ve5204u1LbZHFrUiJcUSJUEW/rTz7x9GWWt1NQ
-	 O34RrsRxve1pdE5Hl5YU2KMZ6rccu364AYA3mFR9aRRMsbKnO2aFkawG7q3/CJ3U1N
-	 bFStrj5gUUlk+bpLUI+ocHeT8scQ8djR6RkiIVUp9lk3QwfeGCg+BV82M22cSeJIrG
-	 xOKVPdH0JX83U1kNFI0fQFPV/uObW2Nl4L8A7/ZIgDQtUDDRy1Gq1rtO4MIHFBlF68
-	 OCH37xz6hxi2dl5fCGzwipeHXY9DL6haQVrdcsObupw/6uKP/oQqSDAFG/5BIzyB5X
-	 7IkSazspVYbpQ==
-Subject: Re: [PATCH net-next v3 10/13] ipv6: stamp dsts with the generation
- sampled before the FIB lookup
+	b=ipCzwOg1dq2Tvs64wCfpjK59+0I4z8jAKVJ6nCepIetC486c5Xk8RlO1KMNCPnIow
+	 Nk/+jgWZ8PAdpiFx8CPy3qto1COm4FMGtzbdlTBZx3PWf9LdNfZ7rW/4wOfqYKu+XC
+	 MhExDRgRS+/2hGXJ3KuQxxKecHyiLwF+jS3KKhKamleoMoZcCTIWlPW1UvHrkDoQRK
+	 KrKTkMlI6FSCOVJz+txDViQloRk23UM3FcAVypwg70cxuJvaQJTIxYmeIyGuBjN0Ua
+	 ugFUekpzl9dvtWp8mGIqLRVmiMABeiibBsA+xhaD4YyqiIPVsISHwHjeK29yUqO3ps
+	 NACuCwKr1jMQQ==
+Subject:
+ Re: [PATCH net-next v3 12/13] selftests: net: fib_tests: Add stale pcpu test
 From: netdev-bot+sashiko@kernel.org
 To: dsahern@kernel.org
 Cc: netdev@vger.kernel.org, idosch@nvidia.com, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  ralf@mandelbit.com, ja@ssi.bg, dahern@nvidia.com, noreply@anthropic.com
-Date: Sat, 05 Dec 2026 19:21:00 +0000
-Message-ID: <179649846017.3148.16446573204933233638@kernel.org>
-In-Reply-To: <20261201174021.7211-11-dsahern@kernel.org>
-References: <20261201174021.7211-11-dsahern@kernel.org>
-X-sashiko-severity: High
+Date: Sat, 05 Dec 2026 19:21:01 +0000
+Message-ID: <179649846142.3148.18354584472003624041@kernel.org>
+In-Reply-To: <20261201174021.7211-13-dsahern@kernel.org>
+References: <20261201174021.7211-13-dsahern@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,219 +75,88 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix relies on a premise that some writers break.
-- [Medium] The patch only partly closes the cached-dst race it describes
-  (a cached dst built or refreshed by a later lookup after a FIB change,…
-- [Low] The commit fixes a user-visible bug (a dst built from the old FIB
-  passes ip6_dst_check() "indefinitely") and has a Reported-by: Ralf…
-- [Low] The comment in rt6_get_cookie() (include/net/ip6_fib.h) still
-  says "sernum is the netns route generation the dst was created under".
+- [Medium] In tools/testing/selftests/net/fib_tests.sh,
+  ipv6_nh_pcpu_stale_test() skips only when `$(nproc)` is below 2 (line…
 
 --
 
-ipv6: stamp dsts with the generation sampled before the FIB lookup
+selftests: net: fib_tests: Add stale pcpu test
 
-This patch samples the netns IPv6 route generation before the FIB walk,
-carries it in struct fib6_result, and stamps dsts built from that result
-with the sample instead of the generation at allocation time. Cached pcpu
-and exception dsts whose stamp differs from the sample are marked stale.
-Dsts returned by fib6_rule_lookup() whose stamp moved during a multi-table
-lookup are marked stale too, so that ip6_dst_check() fails for them.
+This adds an ipv6_nh_pcpu_stale test to fib_tests.sh. The test creates a
+pcpu dst on CPU 0 for a route that uses a nexthop object, re-adds the
+route, and then checks route lookups on CPUs 0 and 1. It covers the
+regression fixed by commit 8f34e53b60b3 ("ipv6: Use global sernum for dst
+validation with nexthop objects").
 
-> Reported-by: Ralf Lici <ralf@mandelbit.com>
-> Signed-off-by: David Ahern <dahern@nvidia.com>
+> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+> index d7ac3c727f704..dc2ac5d7f29b7 100755
+> --- a/tools/testing/selftests/net/fib_tests.sh
+> +++ b/tools/testing/selftests/net/fib_tests.sh
 
-[Severity: Low]
-Should this carry a Fixes: tag, and a Closes: link for the report?
+[ ... ]
 
-For nexthop-object pcpu routes, folding a post-lookup generation into the
-stamp seems to predate this series. At the baseline,
-rt6_make_pcpu_route() runs this after the FIB has been read:
-
-    pcpu_rt->sernum = rt_genid_ipv6(dev_net(dev));
-
-That came in with commit 8f34e53b60b3 ("ipv6: Use global sernum for dst
-validation with nexthop objects"). The fn_sernum cookie captured after
-the lookup had the same window.
-
-Other patches in this series name 8f34e53b60b3 in a Fixes: tag, for
-example "ipv6: keep a superseded pcpu dst working until its holders
-notice". Without a tag here, stable tooling may pick those up without
-this one. checkpatch also warns when Reported-by: is not followed by
-Closes:.
-
-> diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
-> index f39baf51bcc5d..31ffac7baf73e 100644
-> --- a/include/net/net_namespace.h
-> +++ b/include/net/net_namespace.h
-> @@ -557,6 +557,16 @@ static inline int rt_genid_ipv6(const struct net *net)
->  	return atomic_read(&net->ipv6.fib6_sernum);
+> @@ -3228,6 +3228,56 @@ ipv6_mpath_oif_vrf_test()
+>  	cleanup
 >  }
 >  
-> +/* Sample the generation before walking the FIB. Writers bump it after the
-> + * route change is visible, so a lookup that sees the old tree cannot sample
-> + * the new generation: whatever dst it builds carries a generation that
-> + * fails ip6_dst_check() once the change lands.
-> + */
-> +static inline int rt_genid_ipv6_sample(const struct net *net)
+> +ipv6_nh_pcpu_stale_test()
 > +{
-> +	return atomic_read_acquire(&net->ipv6.fib6_sernum);
-> +}
-
-[Severity: High]
-Do all writers bump the generation after the change is visible?
-
-In net/ipv6/route.c, fib6_ifup() and fib6_ifdown() bump first. Only then
-do they call rt6_multipath_rebalance(), which rewrites the
-fib_nh_upper_bound values that multipath path selection reads:
-
-net/ipv6/route.c:fib6_ifup() {
-    ...
-	rt->fib6_nh->fib_nh_flags &= ~arg->nh_flags;
-	fib6_update_sernum_upto_root(net, rt);
-	rt6_multipath_rebalance(rt);
-    ...
-}
-
-net/ipv6/route.c:fib6_ifdown() {
-    ...
-	case NETDEV_CHANGE:
-		...
-		rt->fib6_nh->fib_nh_flags |= RTNH_F_LINKDOWN;
-		fib6_update_sernum(net, rt);
-		rt6_multipath_rebalance(rt);
-		break;
-    ...
-}
-
-The NETDEV_DOWN multipath case in fib6_ifdown() follows the same order
-after rt6_multipath_nh_flags_set(). It then returns -2, so the siblings
-are skipped and nothing bumps again after the rebalance.
-
-fib6_select_path() reads the upper bounds with atomic_read() under RCU
-only. rt6_score_route() does not reject RTNH_F_DEAD or RTNH_F_LINKDOWN
-nexthops.
-
-A lookup that runs between the bump and the rebalance could look like
-this:
-
-CPU1 (carrier loss)
-addrconf_notify()
-  rt6_sync_down_dev(dev, NETDEV_CHANGE)
-    fib6_ifdown()
-      fib_nh_flags |= RTNH_F_LINKDOWN
-      fib6_update_sernum()           /* N -> N+1 */
-
-CPU2
-ip6_pol_route()
-  fib6_table_lookup()
-    rt_genid_ipv6_sample()           /* samples N+1 */
-  fib6_select_path()                 /* reads old upper bounds */
-  rt6_make_pcpu_route()              /* dst stamped N+1 */
-
-CPU1
-      rt6_multipath_rebalance()
-
-With ignore_routes_with_linkdown set, could CPU2 pick the nexthop that
-just went linkdown and still get a dst stamped N+1?
-
-The new check at the out: label in ip6_pol_route() would not catch this,
-and neither would fib6_rule_lookup_done(), because the stamp equals the
-sample. For carrier changes, no later bump follows. Sockets and
-dst_caches that captured the dst in that window would keep using the
-linkdown nexthop until some unrelated FIB change in the netns.
-
-Could the bump move after rt6_multipath_rebalance() at these sites? If
-not, should the commit message and this comment stop claiming the
-ordering holds for all writers?
 
 [ ... ]
 
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index 959157896f980..8df141363e128 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1214,6 +1214,12 @@ static void ip6_rt_copy_init(struct rt6_info *rt, const struct fib6_result *res)
->  	rt->rt6i_idev = dev ? in6_dev_get(dev) : NULL;
->  	ip6_rt_init_dst(rt, res);
->  
-> +	/* Pair the dst with the generation the FIB was read under, so a
-> +	 * change between the lookup and this allocation is not folded in.
-> +	 */
-> +	if (res->sernum)
-> +		rt->sernum = res->sernum;
+> +	if [ $(nproc) -lt 2 ]; then
+> +		echo "SKIP: pcpu test requires multiple cpus"
+> +		return $ksft_skip
+> +	fi
 > +
+> +	setup
 
-[Severity: Low]
-This isn't a bug, but the comment in rt6_get_cookie() in
-include/net/ip6_fib.h still describes the old meaning:
+[ ... ]
 
-static inline u32 rt6_get_cookie(const struct rt6_info *rt)
-{
-	/* sernum is the netns route generation the dst was created under;
-	 * ip6_dst_check() compares it to the current one.
-	 */
-	return READ_ONCE(rt->sernum);
-}
-
-With this override, sernum is the generation sampled before the FIB
-walk. For exceptions built in __ip6_rt_update_pmtu() and
-rt6_do_redirect(), it is the parent dst's generation, which can be older
-than the one current at creation.
-
-The RT6_SERNUM_STALE comment in the same header already says "the
-generation it was built under". Should the rt6_get_cookie() comment be
-updated to match?
-
-> @@ -1299,6 +1305,7 @@ INDIRECT_CALLABLE_SCOPE struct rt6_info *ip6_pol_route_lookup(struct net *net,
->  	bool retry = false;
->  
->  	rcu_read_lock();
-> +	res.sernum = rt_genid_ipv6_sample(net);
->  	fn = fib6_node_lookup(&table->tb6_root, &fl6->daddr, &fl6->saddr);
->  restart:
->  	res.f6i = rcu_dereference(fn->leaf);
+> +	# create a pcpu dst entry on cpu 0
+> +	taskset -a -c 0 $IP -6 route get 2001:db8:11::1 &> /dev/null
+> +
+> +	# re-add the route entry
+> +	$IP -6 route del 2001:db8:11::1
+> +	$IP -6 route add 2001:db8:11::1/128 nhid 100
+> +
+> +	# cached dst on cpu 0 must have been invalidated
+> +	for cpu in 0 1; do
+> +		taskset -a -c $cpu $IP -6 route get 2001:db8:11::1 &> /dev/null
+> +		log_test $? 0 "Route get on cpu $cpu after route re-add"
+> +	done
 
 [Severity: Medium]
-Is the cached-dst race covered here when CONFIG_IPV6_MULTIPLE_TABLES is
-not set?
+Can ipv6_nh_pcpu_stale_test() report a FAIL when the kernel is working
+correctly?
 
-ip6_pol_route() gets its own stamp-versus-sample check at its out:
-label. ip6_pol_route_lookup() returns a cached exception without one:
+The skip check only looks at nproc. nproc counts the CPUs in the caller's
+affinity mask, and GNU nproc also honours OMP_NUM_THREADS and
+OMP_THREAD_LIMIT. A count of 2 or more does not mean that CPU 0 and CPU 1
+exist, are online, or are allowed.
 
-	rt = rt6_find_cached_rt_refresh(&res, &fl6->daddr, &fl6->saddr,
-					&retry);
-	if (rt) {
-		if (ip6_hold_safe(net, &rt))
-			dst_use_noref(&rt->dst, jiffies);
+Some examples: a cpuset-limited container or CI runner with cpus 2-5, a
+system where CPU 1 has been hot-unplugged, or a run started under
+taskset -c 2,3.
 
-This path depends on fib6_rule_lookup_done() in net/ipv6/fib6_rules.c.
-That file is only built with CONFIG_IPV6_MULTIPLE_TABLES:
+In those cases sched_setaffinity() ends up with an empty mask and returns
+EINVAL, so taskset exits non-zero without running ip. Because stderr goes
+to /dev/null, log_test only sees the non-zero exit code. It then logs
+"Route get on cpu N after route re-add" as a failure.
 
-    ipv6-$(CONFIG_IPV6_MULTIPLE_TABLES) += fib6_rules.o
+The test can also miss the regression it is meant to catch, because the
+result of the priming lookup is never checked:
 
-Without that option, fib6_rule_lookup() is the unchanged version in
-net/ipv6/ip6_fib.c. It calls pol_lookup_func() on the main table and
-returns &rt->dst with no sample and no check.
+	taskset -a -c 0 $IP -6 route get 2001:db8:11::1 &> /dev/null
 
-In that configuration, another CPU can refresh an exception after a FIB
-change. __rt6_find_cached_rt() accepts it through rt6_is_valid(), and it
-is returned with the newer stamp even though this lookup's decision
-predates the change.
+If pinning to CPU 0 fails, no pcpu dst is created on CPU 0. That means the
+stale dst condition is never set up. The later CPU 0 check then fails in
+taskset too, which hides the real cause.
 
-__ip6_route_redirect() appears to have the same gap. An exception found
-through ip6_redirect_nh_match() is returned unchecked via
-ip6_hold_safe(net, &ret). rt6_do_redirect() then copies its stamp into
-the new redirect exception with res.sernum = rt6_dst_sernum(rt).
-
-Would the check from ip6_pol_route() close this if it were added to
-ip6_pol_route_lookup() and __ip6_route_redirect(), or to the ip6_fib.c
-version of fib6_rule_lookup()?
-
-	if (rt && rt6_dst_sernum(rt) != res.sernum)
-		rt6_dst_invalidate(rt);
-
-[ ... ]
+Could the test pick two CPUs from the allowed set instead, for example by
+parsing taskset -pc $$ or cpuset.cpus.effective? Another option is to skip
+when CPUs 0 and 1 are not both usable. Checking the result of the priming
+lookup would also help.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201174021.7211-1-dsahern%40kernel.org
