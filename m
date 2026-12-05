@@ -1,107 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489483;
-	b=kODGfLKNnOBjlmVX6Ko4V1gcVMAgFEWwq71tHNGEHumbF7JRNF4jFNZuNkj6DDm88d+R
-	 lXfDwPoqUqVSXSH33yMM6EDDWYosU1j6xqTaXzqRChREW1ZuGwh6ipAZXhfl3QJ6/WOW9
-	 mvpmiSfxT74dpIyML3aO8GHYS9afpTWtj/RBPoW1km/lN7fceM6ZRQkP3v9B5jWxXaz43
-	 h8adAVvPqzeFmwSwTkYGXEy3Rq+SQQAI5JOZFnipphaEKDjMYWBpEjfFzAJcjz1bA+T7e
-	 Yht9w9QpVCJGeLh9xWX2PTJVzm7Gw+i12W1Ac+ZzEyKWnAx8+3OePn3MF3/RPUXlFTw==
+	t=1796490574;
+	b=OVP1b+7Kow6Ui3Wj5RxoigLZoK5u0tg7yD+orpdBcopVaxZfG2XLt30APLscvCCB4HhL
+	 nR+av1404P8yG6iAndsioFBR2t6B4cwgb19NVifjo2yi5WqWhiM3JVP+F6+td/7+bTnbu
+	 NjYwp3SJF8EExDYufG0dEmbUO9S1rxzj52+TbfUhMFIr+SrkA9pRwCpYddIMdCy4wF53f
+	 CL8flomIfnffzehut5+r/+4es2Bkpgs0LP4CEuc8qVNhoSWBLrmg4Ka7oELsl2xKRAEh/
+	 DMaglb5tBTFaz23Ah8ifGgxmVxjgF/SXPbOfTmSeoVIcNBmIZA1tGdIVQ74vdhh8K1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796490574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6PdF3pik4kA+3LWc26P9lVhcAiAJUaNh3GUEyYnsTYE=;
-	b=jKZLXBYXLMntDY8T9p5exY5O8BviMKE9l5pd8zd7hVKlca3HX4ngqv3jLGRtcFzTOENc
-	 a8dXt61pM2BOiFhPofX1BUaHgT6UK64zEgqtomgI6UelWOG8rhN27slm2Fjnls6RyG9oz
-	 QuVwQeuNH79HgEjSArZj7bije4H0Lj/aPLAGxc5vDu9xPo3FA9xOmfgJebUccixRrU39N
-	 YqzZ2UUi6GMF3nnbb/eJ32E1pzGDAesPr/3OoPGivNU+JGe2mGbJMnhcxq9Y2Cs4E6WmB
-	 1nNX/6xsWAfaxnT20blK4PIRUqM4COFsV3F33/UcC+DLlNKppNlRXLBjxwyLvM+7Akg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oHetdpADcH6Ayx4YMWKPNPO/KfEXEklIUV1/qd4U12E=;
+	b=19pxxbPHXqmIy7zIGHt+PBPna0Lj1Xfd/tFlBZGDESrYSXIOkr8V/1K1noe1xS5Ld0dC
+	 HlXECtNwD8DjUyo1HjPwYfny0ZCoS/AnJiGPS0+hzV5k00z6G8ldQ8gZR2xF0rc6abaxK
+	 c6CqjMaAbSa5t6G/klvm8njIcA6baZSHQOBVGjbIibAJ1hdz1lQHyqhcE+JDUZKJQ5uTS
+	 Ue8J2MP5a8djxut02uSfH3gy+RFe3xukMWJf6C0beXYBKbwLD87FsN1+oRH9j+d2g1GFf
+	 eAmIlj91N3355Z36hcSEQWnxWpy4eynZl4p2LapB5PMBP5PkfH5/i4QikcQ4/1oCyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rgRez6Fk;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=NAuUYbsf;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD519606A31F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 16:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD519606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E04606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 17:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rgRez6Fk
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c554563b826so27239666b.1
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 08:51:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=NAuUYbsf
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4405304eec.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:09:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796489481; x=1797094281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6PdF3pik4kA+3LWc26P9lVhcAiAJUaNh3GUEyYnsTYE=;
-        b=rgRez6FkGB6ITRpWzc1RCwUIoxR2oVmC/V4L6HjyRTTiehNW1qaJjM7nv8Wl9xGUdt
-         yCZxx43RSYicTf8UZp5oo5WKy29fhb4ghIM33aZpl6I78GIDP8y6TpzUJaPL6a/TVChG
-         3tYdOyfDXZN8ZFHHHri7FOryQIUhmAaaYxZgCGc4SHyxuXh7X/LCU2Yitld6eiBzqvch
-         ab7rESgXsG/myCzkFrTqt2Hjr1Ip1/JAoSLucHfoze50wU4THUP/yQ0D9HOFvvE6WEn0
-         NaSdsTeNfkj7efEJSqrBwrmWgcJlGlFe1/au9i6DyCAc+kafGjL/aE36nudz5dI9rD0W
-         IeCw==
+        d=iiitd.ac.in; s=google; t=1796490572; x=1797095372; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oHetdpADcH6Ayx4YMWKPNPO/KfEXEklIUV1/qd4U12E=;
+        b=NAuUYbsfx9tQxTVZ2yuaVOdq24jvCaqQoan+Ch/WAJ0n040/vmLycxcZwz/W3vLPfO
+         R+gE4uNGux3WvpF0isobARxE5c86oHWgQ+lYAMrsw4drN5C9EIXnkY/4C8yQRpeb0uKG
+         qLrXhgEPR5+rdeTGyLQnUfulnWVXveTwZ9S08=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796489481; x=1797094281;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6PdF3pik4kA+3LWc26P9lVhcAiAJUaNh3GUEyYnsTYE=;
-        b=ggPhyjClFtVvvHjgxNLN1VQdcLo11kNuHjK1IMWGxd9T4GMiPb/goDhEe2oYP7Qi0D
-         PYpWwPeY4x9IaKfYKalVzL2Fz/9EJCgpPHbmOz0w99HMat+Ho2wPAg7Uc+1okEyRZvXI
-         Hypa/JWOq6wqfTKZKc6aggHmIg4li3dy4hXaAxRYAVf6pHOYFPcaxUb5UoUnB43hLlAM
-         F5hspTO4QOrL2RYC3PgFZOndzN3opg9HxxavEo6JoXaBxDWyj7lt3WsATVIj7VIFMFpj
-         ZTQ+zq1j7lgrj+kNqPqWwoxTIz1POfnT4wyJZPOOCqalgfrQ4rAuQcWFgOtviueIPpfh
-         7bVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfS1y4vV5p5/DsQjnm4AgPIyzULN5ShJglQWt8oBRPuyDcPYm6xX0A8Q4K0J/9N9fo5iGfSvI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+09+eW40xjUUzAY0eBEqP+I6q5wSKfgs6dEXDpsvaFrIhO+CW
-	UVxVHdHXsgYnc1WLHFtJQ86Luasvj6y11gADZMcoB49EalZ3xAGkfRSlgi2rCkpsqQ==
-X-Gm-Gg: AZFdTZcAX394PwUjZCXy6njfFkqOGn/vpguCVJTblDBbw2pSSie4Zvq5IPLxlNmPbTM
-	iL8jhsKos+yXcESrwgD0+BzDESDzOnUJpmI0ovA9qd7f+xTD9GzKSY4wDkjfOHjciq6dXi/Hl/J
-	alw4K6O8KGV+rSBNs2O7jU3dBa+rtitMxYuuMSS0t+j6H9E3NyQB1StFOqpmOi6UHweTuEP/E6S
-	9x1rgNMlUXDdT5a1cVEDFQUFtlDg2elVdKBvDRYp0WHbRLJFyR12KptozxrstiOHt0y20qEYW/z
-	jQ01i2eHIONcWC0JAbzERr2UWWwx+7+E+68juq3J1Io0037kiS9zGKHsm2/xqv0bKoyTt/wzHEL
-	8Em/apVOhSXQlIjzwH+WTzfZxUyEHfw2cCbQPBKxyIjBEWVQ2ixv2rmxJoSDlLxWdFY9kiDCxbb
-	+MSbMYARwN+7AlqLHGkGT/y/3cDMzbu3zuHPjti42ZA57rDGjjJwaXF7HM53ve81OSP6BZBQZNn
-	ydKGNnaKoGlRJSL5fA0zrN3h8J+oC7vn+Lg/9VWgU61iMWXChcIa3GR08vNbC4lc08i/fy9CWg+
-	LCijHzFFZCp6tCwuhxTHYPxaJiWmMwMZqtniSYQez0aW+sBM884gad2v8QT/sKc0oUpfsUeIHsg
-	6iXqOk8zcuc9+FA62XUdgJMIjzo7P885h78spkgZ3v+q3oUiLgoH5HyCcpXT9TySn0CRE3iq6lj
-	FEQW2SQJOxxbuFW5iijdg1N7PqAe31Zhf0V7qmxjZbQnLhKhEA6JUvmXa+/J9DdkZ7I0C+O7pKu
-	/AssqpI6ZLo8fiLYP/NYz0ZWuf8CfHhlLlarF7ejZORRsRmUSc3ntCxjx+YlbHmVZlr7cJwPmjx
-	prGww85ih4sS
-X-Received: by 2002:a17:907:a892:b0:c51:5589:31dd with SMTP id a640c23a62f3a-c52490b5f57mr666898466b.22.1796489481117;
-        Sat, 05 Dec 2026 08:51:21 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.106])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380adasm259457066b.15.2026.12.05.08.51.20
+        d=1e100.net; s=20260707; t=1796490572; x=1797095372;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oHetdpADcH6Ayx4YMWKPNPO/KfEXEklIUV1/qd4U12E=;
+        b=C5ewdm/AxbwNWuPYsYVXOYLtM+kz+6qX4xnEhLiZ/MMvvIGe0RNfzXiFPmV2Z/bRwG
+         7VnYs7rZYpOxSPS6A3frZk9XX/obeudTHwcX8qC0KtiKvKVL4+dL9S/oxO+eSkX3Kug7
+         crb43fntHfiM94rOPDF5M6tyvUzNQd6He6oIlK0Vsvh84igp+nAycDkKDZseo1Fae76D
+         Mh9x2yccf0Ymp+heg7k6x11KRMtNd2GkF+uO8EdckePt+ImN6oR9MiM/3DMoZFchoNgJ
+         lx8l/F0WauLy6iduzvHBB5ugUPR6mSr+C1BCgCC40xBeNf3xKzpRTUV9bd2fkJaja4h5
+         Znxg==
+X-Forwarded-Encrypted: i=1; AL+hErFFZ0p0Off3NRW8iUURgC5yJlrQsAUhsuBRzJiSz4TTGkykRsN4E8t8I/ZJyQgCWCdeUE7HfIA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESr9XPSnFNVJL+OFxuCRqgBHgKNiVrLOY5NyGpFvDVQXHFe2J9
+	puGm8hDJNbtJxwgbSm2aFNyQRvWkqkX+2iN6FylLgF3bc8dmOwNrvJ6QwnFpHA9ymMw=
+X-Gm-Gg: AZFdTZdElc6W6ilPlO4XTk82N/lJg29/LlSVndVhGxWT208LRI54ujaXvLHIOj33q6e
+	+uHml/eXd+wdMskkn2j8uTllE9kWtMyo9rQoYmF8DGMIQ6gNZwTHRC1lfld/YzQWkEDvDXyxx+a
+	b1JTo6KlB3ldzsMlruk3WNsrfGwSfSGyhSDo1EuBFrPkb2i794zBfyRm3CQfc7rk5A6vm5Wdq/B
+	4YpGLqVCLrCLIGJ3xpnCvxPd9yY52CxQd01YSDPevaY9ht0STVf8TwyLZBCJ744rR2m3SBGFa5e
+	RiSeaCXr394CWVQwVugvTa72GxHqomI9PrZMRb/xwj96kQmKIhdGzFMdtSRHu/IoiIZA3LovlX1
+	UwEPVsJiwjEalSG+bA6mbN/Bfib+RuaM7yLCbDkaU7wXF0X2bhd6pFLPYpLq2vW+juJSsLsAC6n
+	+k1bYipTY/YjZB//FmN5uS17LxzPyIZl2MUE4zhXc4riIRL/jO81xpSchWk1SDwvYaMoBCS/j23
+	nfP5Uo23DyRdGBZI7+8WnnwjZhZM9Mmbpdb42TtZKYhVLVH+KNdtyo0J/zWxHhN1ZwQ2KBXSHht
+	mivHIwaUkLmFktzmuGM29GUMRQYWTzhJnd10zuL4QVWWxkX0yEUGuXh0cXklR2S3OLDQvRRvYjX
+	+UneQlzUYgQieFdBJZZ0w9kPHfmz+1BWJNuuwSM+JyCuiTm97CDx1A5ajMRBeFzmZ
+X-Received: by 2002:a05:693c:42dc:b0:386:9b72:274 with SMTP id 5a478bee46e88-38752199d2fmr5320736eec.39.1796490571684;
+        Sat, 05 Dec 2026 09:09:31 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm24666045eec.21.2026.12.05.09.09.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 08:51:20 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: toke@toke.dk,
-	netdev@vger.kernel.org,
-	jhs@mojatatu.com,
-	jiri@resnulli.us,
+        Sat, 05 Dec 2026 09:09:31 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: pabeni@redhat.com,
+	junvyyang@tencent.com
+Cc: juny24602@gmail.com,
+	corvus@tencent.com,
+	baronchon@n7mm.org,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
 	horms@kernel.org,
-	victor@mojatatu.com
-Subject: Re: [PATCH net-next 1/4] net/sched: sch_cake: give the shaper timer slack
-Date: Sat,  5 Dec 2026 17:51:20 +0100
-Message-ID: <20261205165120.3563776-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179605360257.3146.12392342891161576726@kernel.org>
-References: <20261129151144.2194312-2-julius@bairaktaris.de> <179605360257.3146.12392342891161576726@kernel.org>
+	jhs@mojatatu.com,
+	hadi@cyberus.ca,
+	jiri@resnulli.us,
+	netdev@vger.kernel.org,
+	kapil@presceralabs.ai
+Subject: Re: net/sched: act_csum: reject over-long packets before adding the offset
+Date: Sat,  5 Dec 2026 22:39:24 +0530
+Message-Id: <act-csum-prior-report.20261205@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179629740500.2548291.10616450113560060327.git-patchwork-notify@kernel.org>
+References: <179629740500.2548291.10616450113560060327.git-patchwork-notify@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,36 +106,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 15:46:42 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Below about 121 Mbit/s, is this slack shorter than one packet time?
+Hello,
 
-Yes. v2 sets no slack where one packet time is longer than the 100 us
-cap, so the timer is exact there again.
+Thanks for addressing this issue.
 
-> If a user sees added latency or jitter from this, is there a way to turn
-> it off or to see the value in use?
+Since this patch fixes the bug reported in our original report:
+https://lore.kernel.org/all/20261112075159.3552470-1-piyus@iiitd.ac.in/
 
-No knob. The slack follows from the shaper rate and the device MTU:
-four packet times, capped at 100 us, and none below about 121 Mbit/s,
-where it could only add delay. The comparison with
-sch_fq is gone from the message and the comment.
+Could you please include the following attribution in the commit message?
 
-> The same slack also applies when cake_enqueue() arms the watchdog while
-> the shaper is still paying off earlier traffic.
+Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+Reported-by: Kapil Vaswani <kapil@presceralabs.ai>
 
-Yes, that timer waits for the same next send time as the one armed at
-dequeue, so the same bound holds.
+This would help preserve attribution for the original discovery.
 
-> Could the commit message include some measurements?
-
-v2 has the router numbers in the message and a 50 Mbit/s run below the
-"---".
-
-v2: https://lore.kernel.org/all/20261205151156.2702805-1-julius@bairaktaris.de/
-
-pw-bot: cr
-
-Julius
+Best,
+Piyus
