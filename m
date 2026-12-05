@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496938;
-	b=Itf0QzOv/5c5Xf7I88pB33XVGzQVj8IEa2DQplxGocIYODSa2WXLJmPJsfPdv8XQtO+2
-	 pB13GdoVVVKV8bPdqNae+0Zc142rXXrLqm1u1URTO+riuSbtmackC33mPj31FhrUT3pCc
-	 KagmNiJs/DA8frcnCr1mlIESMpGpqOTzOwOR4B140af/aoshZCZaYUPA6LjsY0MOcVSBl
-	 0Mat1/jf8EQgeHWq7NGUta52F8TiyK0db0zna+BQbPK0qhYu6Fw3JvxIe3EHfBkPf1uZO
-	 /BISSL2SNs0l5anil9N768S9vcGbzzuRunSa8ni3VmttFuv2GnV1qDMfRQWL53xC3ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496938;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
-	b=DCldShcvWNHX4tU3q74a/p200wMzVdfmONXGziVz0HVEHzd1iNZENO1pQni1EFLtTcAo
-	 ovH0eVm0nLF3qPe1ftHXjiiyCDIEFcNK1wOU5tEGKWqRU9QEbzLh+MIDOmH6F3FU3CKUS
-	 mbuQB4Z2cNMnf7IX48N7hV6vJhP1BS/W2CqQPYn/zPHA4GrvA0IDb46NAOkLyYvFzU9V6
-	 cFSTIMHIrTwccy78NKwEO1isSNsGUS8NVlkbAqNQNG3OR2+oL27WNxgxpxjlWcq/UdtNt
-	 kFPGjiteghnnOfUlTnagl5Gcq+z1yIrkA/0+fsKd2lnyzQ0XPFaH29dogzMvUAT77FA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796497713;
+	b=ZDSZv99L9im9TZuSRUl5VaPUXuFCLo1HqGtJCWt7D4j2rBVeWRqlDQsUjRphXmzG+I2V
+	 6PIvHkrhvB2CuI+XkdlpPlwC7/yH9Fe8iSKIPDCQlr1UfQgEnBlQMoB2U0lVS5AAq8Su+
+	 rWdrh9cB8c1pA5QgO3Ywu4sjq6WkPhxnfrEB3cw7yt76S8dTCL0bONKbTKn1+G20OgvOX
+	 ip0ekTrUGmuxAlJbhIbj+Yyk0ZPEwAJ/Va+whfsuxKbNRDPLc+buF22RAEVKHJySKBe+Z
+	 DSj8PbHfKvOLvsKanFlyhw7rG/QzKbmNOaZGLVa0ntgA4+7kGTnXb1HnEIc2L92GxJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LoPMomburVZg5pdSnn8aH360tD+hYYhbvJZz+hrM6eM=;
+	b=OYhdTtA7KDN7y3FEvm0uZLSFstC+zLDlPqnIMtl7Sb9P8EVf3U6wXsH3SgBleb9YOgcW
+	 Tv4IYIOOCy5LTfUrhEupsERK1O/7xmotA+IGy6tfTiVkyNtNG14lgnD2m4tQq1+FteYfP
+	 lc+1sBkTrEmHl7WVzVajhxg8F+PIYZxX5gnIbj9h54VNdilKEmE5EVBCNR80dgsKYiG58
+	 e4NXtwAldABBEIWGbB0eke96w/ha4rHdYwE8cA68BRcLHNIoPmFi4p2cBUu4rShsJ+v5a
+	 28JNgRdgxACmefWmqtoMUr0uBoCC1n6Y1iBiIgtxg2tD8tMK/UwW/cbTCGGiTR/AmBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yOZiGerZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7B6606A31F;
-	Sat,  5 Dec 2026 18:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35B7606A31F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 19:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2p41AZf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207EC1F0092B;
-	Sat,  5 Dec 2026 18:55:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796496938;
-	bh=DgtjLnA2S1USZQeiop56C8gA6qwXSeZj58uKsWYows4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I2p41AZfr5B1P3fb7jNDfhjP8TQDMFCOBBUTYPlj5rZMRRgNx36HT0oGW/0eUBc1U
-	 pfG7n9yCZ7A6ID3C+Ai7FbAXwKOfgxwv2odGZJ7CMXbZ+XRge63qfm6PjwgC0JRlWG
-	 BbUrz2wXrt1tTN7UgwBjGusOsNbH+j6XPONiTTQhA21uKgtdNj8TTx4AWroTKKMj/C
-	 7DQRHCPzfQoU2H09rbd+0Tv530YNHVdqq03T+3bxH3COKG61fyiurhP1OF485M4PQL
-	 RarFe7APRVtInfE+WOz0asBsLSntUdWA9OUn9J4k8F9YYj/GbdhRWMlszvYvc8Prgq
-	 GHKrKX+UfP/VA==
-Subject: Re: [PATCH v2] net/mlx5: Use generic power management
-From: netdev-bot+sashiko@kernel.org
-To: vaibhavgupta40@gmail.com
-Cc: helgaas@kernel.org, bhelgaas@google.com, bjorn@helgaas.com,
- saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, cjubran@nvidia.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 05 Dec 2026 18:55:36 +0000
-Message-ID: <179649693664.3148.17485330191085387029@kernel.org>
-In-Reply-To: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-References: <20261204185308.6819-1-vaibhavgupta40@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yOZiGerZ
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b5c0d8a835so23591317b3.2
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 11:08:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796497712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kI31/mdLjvdqrVnzEPmfGcQx7mHa8fErz5h595NW2bXJUwfE5tyg1uoLUvyXzvE9F+
+         ml5ICsNv84Otc3hagEU/bmZST0EySOS6Udt649r56m4/tVqgBFaqEq3wBwyQ8G/8UvHC
+         +1IiZJMrbf+UEq1fnpwsstL9eJqVtQf99RuzCXYqhKganDFv/NnfbhKoNTv8qAKGBpSU
+         m23nyKlOhWawRW/5VuCkY2mDx55bP5fL06aL1WQ00rMFDm/Q67NounsES/CTiAsq6Crw
+         g0wcLx2a7qApDp2hYHgwwrbfFlra5gyCeMt4sRGVWiTtNiUiYcqI7KR8MwtfQ9xXGFxQ
+         641g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LoPMomburVZg5pdSnn8aH360tD+hYYhbvJZz+hrM6eM=;
+        fh=hv6oAIebU1pzZTfWWmz8JW3m+wozHSZxVrn26fzKnYw=;
+        b=ZjelLD+mOxLgXXTJfQ09t5PlhOXi5iUwkHpa6rNWZ8ETSeLVIHjKgloBl1pVPpQCxx
+         l83q9WPKFoTr75A4lX0X+H2mTzaFTJ2gHkxbW/UQEW9c6HQP6WpTSjuvPe8lCvLDwp8k
+         c6KTLlJrtUKO2cFmW2/06Jfikyc3yj245kIECitN0aMyY7rc5ga0YzM6QF8SZsBgpwit
+         dKoKM4W/AM25gGtctGiWfH3MPMo9zCLdwbIhM3bsi9PFrqyVpTyqUnPZwy/CYUWOG4Y0
+         2z8OTRXsSbG27uK3gRw+eqCSZCQPMnchCITgPIOPGS2MO1zTveqQJZxVwpZYJhP23DPl
+         zSTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796497712; x=1797102512; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LoPMomburVZg5pdSnn8aH360tD+hYYhbvJZz+hrM6eM=;
+        b=yOZiGerZeB38UY9/Rqq/0gQpUv+W3IACrYRFLC29faP8WBeo7e3P3bq+H15VUeOtHH
+         hhrbwiTkznXwHFnH/+vo4tvAErLbwd8tRsy4n3iCfuPBXYPxcO1bkPsf2Jy/HhS8PKkg
+         GUZDcttLhC12/Z2d72fjVeG8kmcxRqhNBGC6SKOQxAqCQVs9eZGEP+yF7V1kNyIalkNq
+         hNuZ9rqQlykdhQHg1qcVt9KaiZBOkUAJas0k7OyBrL+3GWicuIEDoF0J+KSatudv+tQh
+         VhnavfGTPEeXRkIPLocmwVxU3nZLj5H+2FFVNuMUqLT5HrOMrau4gxh/JRSfBC+4/0dF
+         ycpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796497712; x=1797102512;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LoPMomburVZg5pdSnn8aH360tD+hYYhbvJZz+hrM6eM=;
+        b=Hn22NUibcenhnYINW6xNH9QeMKcpVyEbvEzvlFXTDG8oV9kmXg0H+/zdvQB88STs7w
+         tZoBM/7Gczl61jMwQI3WfK+hJgsvS5LDUS2OTyxVjt8BdNydQ8ihdXi1/Za5+OK+5RFu
+         PZ9b9QHAhDGL8ba7/CqPV11mAJ2VsfjvJwaQG20Q+ShWNNpGeytjSBqGU2nHyoSWn4k7
+         p8rl6iOaztKb8u7rqtQ05Ijw1+OYwLMeUYQ892Hlm1rsaVXwuCdsPkdkGYCOrwRhMOyX
+         nw+jg5VrINCWVYa1qdY4rdcZ6yqOSlAiQngzuij9KIxiWaBq7XUEa7NkOahs9zveXA0R
+         +XiA==
+X-Gm-Message-State: AB4q+uE9rtVRh/ycvT4MdpgKcjR8WD3N/LtNXTz5lOys//a7ekcJ3Nmv
+	0uwGlaxELGJ9w3o012hj+fpurNh9er3HYNX4YBu9fLYoWuzvlCWLyn/H74NY9H1UjhyBcnHNWKE
+	Ts13xpTQINOSmRmkWEi8bbFFkCEe8sQ8=
+X-Gm-Gg: AZFdTZeo7cAf3nN+I/3HPAdSmOj47irGMRfoEvF7QyaKdeYU8bLo0BIm84+pHUMw3QZ
+	TvxVqCAm0LpcyNgC+Eo/TT7fTTKu8Q+N5DOWwGLvxfkKb47iDuRtWqjU0PCKKSoKHAlBYI0QIG8
+	26KMJ1XLATs5DtRadlcIc3uZoyEo3HLQMRA2UG/J8w82JJTt/1xT74rnIK/2IJUk3pIGvQnh7NN
+	pMp4e5eJ70AbtEEpcalEVuLFq8Do7hl67WahrvB5OqMc5HJHh2LUHcXxCvTNUx4cmTiimtsKCd3
+	hDpkdu2520ArlZnkCa1s+8dAWrbsdtJS15T2S1Bo3z+YSdwEw5hdaelKgqI7+d6p/2gPcoAhtsR
+	CcbsQGVCJgNOucXngVN94dq8cKOjiXrdRatGlgZqE8HrYw2et4NRaqLRn1YWyN1PL7Yjno3c=
+X-Received: by 2002:a05:690c:d8f:b0:8b4:f24d:b6f1 with SMTP id
+ 00721157ae682-8b66065f920mr34011797b3.16.1796497711699; Sat, 05 Dec 2026
+ 11:08:31 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,121 +103,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261205175625.24461-1-asiyee994@gmail.com> <179649377243.3305.8942932924127629387@kernel.org>
+In-Reply-To: <179649377243.3305.8942932924127629387@kernel.org>
+From: =?UTF-8?B?TXVoYW1tZWQgU2FyxLF5xLFsZMSxeg==?= <asiyee994@gmail.com>
+Date: Sat, 5 Dec 2026 22:08:19 +0300
+X-Gm-Features: Aa3M54oeb7HzEqKlUYRVMUILPdGVSIibQJODlAqT5sFcHuLuEGh7hbd_jlepESQ
+Message-ID: <CAK77STBni5La1m7Xea3QmBxF7cUghWtYjY5CtUuPS9HXUw50yA@mail.gmail.com>
+Subject: Re: [PATCH net] r8169: handle PHY read errors in RTL8168H/RTL8117 setup
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, nic_swsd@realtek.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Thanks for the feedback.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The issue was found through manual source code inspection of the r8169 driv=
+er.
+ The error path has not been triggered at runtime. This is a
+theoretical error-handling issue identified during source inspection.
+`phy_read_paged()` may return a negative errno, which was being
+treated as valid PHY register data.
+ The modified code has been successfully build-tested. However, the
+patch has not been runtime-tested on real hardware.
+The affected device in my system is a Realtek RTL8168H/8111H (PCI ID
+10ec:8168, XID 541), but I have not tested the patched driver on this
+hardware.
 
-- [Medium] The commit says it only swaps the legacy pci_driver
-  .suspend/.resume hooks for dev_pm_ops ("Switch to the generic power…
+Best regards,
+Muhammed Sariyildiz
 
---
-
-net/mlx5: Use generic power management
-
-This moves mlx5_core off the legacy pci_driver .suspend/.resume
-callbacks and onto dev_pm_ops built with DEFINE_SIMPLE_DEV_PM_OPS.
-mlx5_suspend() and mlx5_resume() now take a struct device. The ops are
-attached through .driver.pm with pm_sleep_ptr().
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> index 0439fcfb9ce57..faa6f16fad9b4 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-
-[ ... ]
-
-> +static DEFINE_SIMPLE_DEV_PM_OPS(mlx5_pm_ops, mlx5_suspend, mlx5_resume);
-> +
-
-[ ... ]
-
-> @@ -2286,8 +2290,7 @@ static struct pci_driver mlx5_core_driver = {
->  	.id_table       = mlx5_core_pci_table,
->  	.probe          = probe_one,
->  	.remove         = remove_one,
-> -	.suspend        = mlx5_suspend,
-> -	.resume         = mlx5_resume,
-> +	.driver.pm      = pm_sleep_ptr(&mlx5_pm_ops),
-
-[Severity: Medium]
-Does this conversion keep the PCI power state of the device the same
-across system sleep?
-
-With the legacy hooks, pci_has_legacy_pm_support() was true. Both
-pci_pm_suspend_noirq() and pci_pm_poweroff_noirq() ended up in
-pci_legacy_suspend_late():
-
-drivers/pci/pci-driver.c:pci_legacy_suspend_late() {
-	if (!pci_dev->state_saved)
-		pci_save_state(pci_dev);
-
-	pci_pm_set_unknown_state(pci_dev);
-	...
-}
-
-pci_pm_set_unknown_state() only changes current_state from PCI_D0 to
-PCI_UNKNOWN. Nothing is written to PMCSR, so the function stayed in D0.
-
-With .driver.pm set, both noirq phases now go through
-pci_pm_suspend_noirq_common(). mlx5_suspend() never calls
-pci_save_state(), so state_saved is false and the core takes this path:
-
-drivers/pci/pci-driver.c:pci_pm_suspend_noirq_common() {
-	if (!pci_dev->state_saved) {
-		pci_save_state(pci_dev);
-		...
-		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev))
-			pci_prepare_to_sleep(pci_dev);
-	}
-	...
-}
-
-pci_prepare_to_sleep() calls pci_set_power_state(dev, pci_target_state()).
-That puts the function into D3hot, or into D3cold when the platform
-controls power.
-
-DEFINE_SIMPLE_DEV_PM_OPS also uses mlx5_suspend() as the .poweroff
-callback. So the poweroff_noirq phase of hibernation now does the same
-thing, which the legacy path never did.
-
-On resume, this path now runs after a real D3->D0 transition:
-
-mlx5_resume()
-  mlx5_load_one()
-    mlx5_load_one_devl_locked()
-      mlx5_function_setup()
-        mlx5_function_enable()
-
-After D3cold the firmware may also have to cold boot. If it doesn't
-finish within FW_PRE_INIT_TIMEOUT in wait_fw_init(), mlx5_load_one()
-fails. The device is then left in MLX5_DEVICE_STATE_INTERNAL_ERROR.
-
-Nothing under mlx5/core seems to put these functions into D3 across
-system sleep today. There are no users of pci_set_power_state(), PCI_D3
-or pci_choose_state() there. So this looks like a new hardware path.
-
-Has it been tested on ConnectX/BlueField hardware for S3, s2idle and S4?
-That includes multi-PF, Socket Direct and BlueField ECPF setups, where
-several functions share firmware. The v2 notes only mention compile
-testing.
-
-If the move to D3 is intended, could the commit message mention it? The
-commit message currently only says:
-
-  "Switch to the generic power management and remove the usage of
-  legacy (pci_driver) hooks."
-
->  	.shutdown	= shutdown,
->  	.err_handler	= &mlx5_err_handler,
->  	.sriov_configure   = mlx5_core_sriov_configure,
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204185308.6819-1-vaibhavgupta40%40gmail.com
+<netdev-bot+sinfo@kernel.org> adresine sahip kullan=C4=B1c=C4=B1 5 Ara 2026=
+ Cmt,
+21:02 tarihinde =C5=9Funu yazd=C4=B1:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
