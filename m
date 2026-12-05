@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458166;
-	b=jwP8rx+H9CKDq/mlKLlVSa4HqzMOeW6R076D8QovHxmTSVgqXEFDcDlDnK2H9UIpisEZ
-	 RunuNmA2xxqkJTKoWH/ojAtTQDjq4j04HanThx6OagfmIspCC9nD9dh0a0mMlJdgmvZSh
-	 y2UeeDhxXiZ8gm78m/FUWqBwNbVRT8sxDoUlwcfCJCcFO16Ag08mnGoYn874i3FZqy0K1
-	 zX9WREjoP1Z3bm0hgT1mlQO0KM6gTuaOv7WMQ+VR5ynD+FL3y4id4y0J5R2WVxdjO5gTw
-	 5vGBSbYSWJW/2HY/Yl4xVcBPEyWBRTDZbq4J8xTdOKKT7XwOBJPlyosI+zG7K9jx71A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458166;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YrLF2PdYC1LzZvhxxtK8aW2K75WBEceru/gwOlaI8LA=;
-	b=zmKsxlBm0p36qcX4ED193cpcGcFJWT60BT+Otb1OIiqyo8SCz9yQIhqC3Sb4CzZflF6t
-	 skSu0XUPvt3v7wnrZN9bPShpqUzwan6cwmnciHixiYZxJsQ3QaJk7KHjrOFdaRdRGqPIK
-	 AutrO9drKTy8UDFHEsB6dsZ1kt8F3nBfJ1EI3ddDHM0ou7ubFVexfbYmwjS+lkMkd3RKc
-	 4n6MnjzriMFIgeu0SG/kOTmgYjNYYUtAZBXiYutpug1N8HMKczYf+LZb2GcS71263LuXJ
-	 lldKgP/xjHmQ23XmVnbadLmunINDcED5LLFgs18cVl96JogytYzEwggKp/Ze2FuXRYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMVXRpEd;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796458307;
+	b=GDUgu0sbtJxQ5/6fFK7fbg742TZRSdmzQwnG9ntCvXBgGLejvvBpQ6h2rgox4I1Iz9gY
+	 UNuLYlIU80cjYXo2lOd2hX26OB9otMeDgIQYw/sF20jSBdJ13MVZvo/Gr88vHNjpYqr83
+	 gjU6qo/iCgseLMgqU1M5EzkIU2rq5Y2noRfpXaqF5GkaRe7F6+w2AlcQ4mMh5r2J9fYk+
+	 P/8Hib5WKGqZ7la2v0K1aBD9n06L2hKAOwc0/jbnjCqx3mpBfWb3ZZFv9WlUcqSb1U9R9
+	 SL5e5RMshLT1CsKcPrGyTKAWZuW/UiUYNiIo7gSymsuDDxS5K2OF/uSoSLLgVoqKmbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458307;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CAxd67pifDW2+icQJ2LD7znyaXV9O7y4Nv4HpLh8law=;
+	b=3wcu4o3TfADEVYwNQqmprFrj9QdXO14ugy3NTo7YHsLA+s/XwKhw/9nB/aCsAqCrPmPm
+	 NQvsFaCn2zSWAJiKvhTy0N8bjgpA5tNoQ7I3AL4bJAekAS99a7409xR7dPh6/zFk7UNrc
+	 PfxQFFZz+bLKjgmFTyAhJxVHTZAEpnGAuvWZQ7T0lifcBHB/2qdlakXwrnxFg7+mGui2Z
+	 6B7fJwH8e44CGtjjIfZNPSrhlpuTTFmt5syaVbdlf1zsuMuadaC8jknZ5zPW7LuOYSCuS
+	 b+u7CGlJuJujGwCehiBUYy4OtJHsKMjVs18z1sirASvCKJCklUR/RvQJetsJSPnLnzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCI+AmR4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74D606A332;
-	Sat,  5 Dec 2026 08:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E82606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 08:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMVXRpEd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC591F0092B;
-	Sat,  5 Dec 2026 08:09:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCI+AmR4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796458306;
+	b=KOUJAi+Om0tKOBhFRR8OfCinutkJWtCacQrgnCqoUDWwvs/jfRijLUXyOoOWEj3Q/vFm
+	 xlMxUJDmJ5zR5GLjXEFNucuI15eGPShFFhTh7YC/1SA3n/Yky1hcsuJCRAiV99UxXeC59
+	 Y2Gnvdk5LeWuBh5yeRQG8lWo3XQRTDmERR62k5QJnaKBl8rEAY4F8Fmc0CdiWgf/n+z65
+	 8yTdlehPL26Js3EQ/hevQ9Cq0doHccbqMwEgPX7Z30rDFc/vHu7K+y07jxCuhRs7FdSBN
+	 dk7/QCd/dpKujNV7BfSPTRBHyXqIaJk15MUgAo+L3wTyn5ZbP0CcMkFykn/vQctWICg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796458306;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CAxd67pifDW2+icQJ2LD7znyaXV9O7y4Nv4HpLh8law=;
+	b=AiPP60DVDAXHrcyCJW/dHOgKXDbWLCtmxSSOvZIU0Zbzer6MgDHzwhtJfdBM7i6rY0c9
+	 tQXAih9GnT0lcMgCcZBPSSvtrQXI//KMvISDqJHoijICvABv+hOhp/JjtOnki8PkoHtJc
+	 1Q3/2ZjKXY29Z067RzXZvQKm0xvM5jVWSuLlKXF80j8W6dNlOlCiaRQUpMyPTbV91twRY
+	 4Q+DlxrQlR+mbzduk3BixuyPRHcTZDudqwk1zvUCYfr4a9TnZ6SgTdmOD1b++7YvJ16Vb
+	 0MVItntLYD9mTCDg6dYK8FAFbq9BWacyvVzepiEwi8IuE0Pieol1ollDvJHk6pRfrSg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E2AB1F00936;
+	Sat,  5 Dec 2026 08:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796458166;
-	bh=YrLF2PdYC1LzZvhxxtK8aW2K75WBEceru/gwOlaI8LA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FMVXRpEdYUwVBAtCkyTrvbGpA24NpD4Ai/tXiGo2lxnLa+evYtRol6alm1qOpDnw5
-	 bwMKu1zoUoQVE8baFqe93EtCbW8p3M5BG6FLdzGZ81OIwSsSbdV6vNpGzOVURgJpFO
-	 lyunfhZ72OPgZEl+O6c4GcbbOUIm77IfQpQJGyqL6AZrqAS2spkkgr282KAl9JHGa+
-	 zMejtPFNot7yDpmj7AtixxcXZqFZBidBccdCJZnDYBetHkLsC5S1B6lUt3s5DIbaex
-	 rY4fcEhS+twpOIGlLE72uaNhSUPvbXG2mx/zEMEz0nBOaR8TANDNF8JXY0KSklEOk8
-	 w3io0ppz0xh8g==
-Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
- its wake-up
-From: netdev-bot+sashiko@kernel.org
-To: fcarli@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bigeasy@linutronix.de,
- clrkwllms@kernel.org, rostedt@goodmis.org, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- bpf@vger.kernel.org, toshiaki.makita1@gmail.com, stable@vger.kernel.org
-Date: Sat, 05 Dec 2026 08:09:25 +0000
-Message-ID: <179645816504.3146.9790849691773053454@kernel.org>
-In-Reply-To: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
-References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796458306;
+	bh=CAxd67pifDW2+icQJ2LD7znyaXV9O7y4Nv4HpLh8law=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TCI+AmR4A0ikMl1znkfjWHDEC+PcJoXDC+zT28p9kDgV5hiH3ALXHPgn9zbUTFI2a
+	 CA6sARNPoxANZMHG8q4JZiXeyDvRtGx0ovMsWukAu1O344W97nMqnwsE+R1QyNffqY
+	 nDgddaFnHbqp0ySl0pe/2lkxRDZLWkiSMiaWZvFSDCfGeDtRuly956WwOW4iQlGPKg
+	 C2HAWT5hq3ObE1zxMtKhp5aajrPNw7yRw+jsljSHm4Ybbq9BjNaLLKqFU6cM60U404
+	 ZEI2t3qxgOWcdLeXqWYGt0TC+lznR10jpbYw91mJYudtBLUGVYXT8NoiRlPzEkF1ql
+	 DAgpr7dS+9QPQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00E9950137;
+	Sat,  5 Dec 2026 08:11:46 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,136 +79,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-sched-gotochain-v1-1-8dfa711bdb93@certik.com>
+X-B4-Tracking: v=1; b=H4sIAH7DE2sC/yWMwQrCMBBEf6Xs2YUkYin+inhokm2zIhvJpiKU/
+ ruJHufNzNtBqTApXIcdCr1ZOUsL9jRASLOshBxbBmfcaJ25oIZEEddcc+tZ8EzTEqOZ7OgJ2ut
+ VaOHPz3gDoQr3P9TNPyjU7uozPyuhL7OE1JGSxJrzEzuH4/gCLm5LhJgAAAA=
+X-Change-ID: 20261205-sched-gotochain-3e8fdd0816be
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 05 Dec 2026 05:52:41 +0000
+Subject: [PATCH net] net/sched: reject goto-chain actions bound across
+ blocks
+To: netdev@vger.kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+ horms@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796457342; l=2354;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=Z27XTZICRwMboDLJI9FBcQtnFzIvgYuxiDmF4/ydZXI=;
+ b=RK013noKp4qspmB1DFfibhBrbofoWiwVkZpMh7jLBprYhj+uRVvSvdDbV3quoDz3lTtPDmH+k
+ G5G511By+S3C0Wt4fsA3p86nb8geCE7ZFD39EIF2HNdeFLMyS5qwmCj
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+A goto-chain action resolves its target in the block of the filter
+that creates it. A filter in a different block can bind the same
+action by index. The action init path returns ACT_P_BOUND before
+checking the control action, so the second filter executes the
+foreign block's classifiers. Classful qdiscs then interpret a
+foreign class pointer as one of their own.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+An unprivileged user in a user and network namespace can trigger
+a kernel crash or a use-after-free write when the qdiscs are removed.
+Reject a bound action whose goto chain belongs to another block and
+release the attempted bind. The check covers every action kind that
+can carry a goto chain.
 
-- [High] With non-threaded NAPI on PREEMPT_RT, the veth fix does not
-  remove the priority inversion the commit message describes.
+A reproducer is available on request.
 
---
+Fixes: db50514f9a9c ("net: sched: add termination action to allow goto chain")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Tested on net e9d78fc6741a in KVM (x86_64), as an unprivileged user in
+a user namespace:
+- base: the cross-block DRR-to-HTB bind panics in htb_enqueue(), and
+  DRR-to-DRR reports list_del corruption with DEBUG_LIST and
+  slub_debug. Patched: tc rejects both binds with the extack message.
+- a same-block goto-chain bind works on both kernels.
+- tdc gact, HTB and DRR tests: 43 passes on both kernels.
+- W=1 build of act_api.o (x86_64 and allmodconfig), no warnings.
 
-veth: disable preemption between the NAPI mark and its wake-up
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
 
-This patch adds a veth_napi_schedule() helper. The helper calls
-napi_schedule_prep() and __napi_schedule() with preemption disabled.
-__veth_xdp_flush() and the re-schedule at the end of veth_poll() now use
-it. The aim is to stop a preempted low priority producer on PREEMPT_RT
-from holding back the NAPI wake-up for every other producer of the same
-veth.
+ net/sched/act_api.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-> diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-> index faa837acea7b7..a67a608e9ed1a 100644
-> --- a/drivers/net/veth.c
-> +++ b/drivers/net/veth.c
-> @@ -299,15 +299,26 @@ static void veth_ptr_free(void *ptr)
->  		kfree_skb(ptr);
->  }
->  
-> -static void __veth_xdp_flush(struct veth_rq *rq)
-> +/* Mark the NAPI scheduled and wake it up. Once it is marked, the other
-> + * producers leave the wake-up to this caller. On PREEMPT_RT the callers
-> + * are preemptible: do not let a preemption hold the wake-up back.
-> + */
-> +static void veth_napi_schedule(struct veth_rq *rq)
->  {
-> -	/* Write ptr_ring before reading rx_notify_masked */
-> -	smp_mb();
-> -	if (!READ_ONCE(rq->rx_notify_masked) &&
-> -	    napi_schedule_prep(&rq->xdp_napi)) {
-> +	preempt_disable();
-> +	if (napi_schedule_prep(&rq->xdp_napi)) {
->  		WRITE_ONCE(rq->rx_notify_masked, true);
->  		__napi_schedule(&rq->xdp_napi);
->  	}
-> +	preempt_enable();
-> +}
+diff --git a/net/sched/act_api.c b/net/sched/act_api.c
+index e142d33dc5ef..2183c6b03d87 100644
+--- a/net/sched/act_api.c
++++ b/net/sched/act_api.c
+@@ -1465,6 +1465,22 @@ struct tc_action *tcf_action_init_1(struct net *net, struct tcf_proto *tp,
+ 	}
+ 	if (err < 0)
+ 		goto err_out;
++	if (err == ACT_P_BOUND && tp) {
++		struct tcf_chain *goto_ch;
++		bool foreign;
++
++		rcu_read_lock();
++		goto_ch = rcu_dereference(a->goto_chain);
++		foreign = goto_ch && goto_ch->block != tp->chain->block;
++		rcu_read_unlock();
++		if (foreign) {
++			NL_SET_ERR_MSG(extack,
++				       "Action's goto chain belongs to another block");
++			tcf_idr_release(a, true);
++			err = -EINVAL;
++			goto err_out;
++		}
++	}
+ 	*init_res = err;
+ 
+ 	if (!police && tb[TCA_ACT_COOKIE])
 
-[Severity: High]
-
-Does this close the window when the peer NAPI is not threaded? That is
-the default for veth, which registers its NAPI with plain
-netif_napi_add().
-
-In that mode __napi_schedule() does not wake a task.
-____napi_schedule() only queues the NAPI on the local CPU and raises the
-softirq:
-
-net/core/dev.c:____napi_schedule() {
-    ...
-	list_add_tail(&napi->poll_list, &sd->poll_list);
-	WRITE_ONCE(napi->list_owner, smp_processor_id());
-	if (!sd->in_net_rx_action)
-		raise_softirq_irqoff(NET_RX_SOFTIRQ);
-}
-
-On PREEMPT_RT, in_interrupt() is true while the current task has BH
-disabled, because softirq_count() there comes from
-current->softirq_disable_cnt. So raise_softirq_irqoff() skips
-wakeup_softirqd():
-
-kernel/softirq.c:raise_softirq_irqoff() {
-    ...
-	if (!in_interrupt() && should_wake_ksoftirqd())
-		wakeup_softirqd();
-}
-
-The pending NET_RX softirq then runs only when the same producer
-reaches its own local_bh_enable().
-
-Take a nice 19 sender on CPU3 and a high priority sender on CPU1:
-
-CPU3 (nice 19)
-veth_xmit()
-  __veth_xdp_flush()
-    veth_napi_schedule()
-      napi_schedule_prep()     /* sets NAPI_STATE_SCHED */
-      rx_notify_masked = true
-      __napi_schedule()        /* only queued on CPU3 poll_list */
-      preempt_enable()
-  <preempted by a SCHED_FIFO task before local_bh_enable()>
-
-CPU1 (SCHED_FIFO)
-veth_xmit()
-  __veth_xdp_flush()
-    READ_ONCE(rq->rx_notify_masked) == true, return
-
-Wouldn't CPU1's packets then stay in xdp_ring until the nice 19 task
-runs again? That is the same stall the commit message describes.
-
-The veth_poll() hunk seems to have the same problem. The commit message
-says:
-
-  "and the re-schedule at the end of veth_poll(), which without threaded
-  NAPI runs in whatever task processes the softirq and has the same
-  window on PREEMPT_RT."
-
-In non-threaded mode, veth_poll() runs inside that task's
-net_rx_action(). It already owns NAPI_STATE_SCHED for the whole poll,
-and the poll can be preempted. The re-scheduled NAPI goes back on the
-same CPU's poll_list with in_net_rx_action set. So it is only served
-when that task resumes, whether it was preempted before or after
-__napi_schedule().
-
-In threaded mode, veth_poll() runs in the NAPI thread and re-schedules
-itself. There doesn't seem to be a cross-task inversion there for
-preempt_disable() to fix.
-
-As far as I can tell, this only fixes the threaded NAPI producer case
-that the reproducer used. Could the comment on veth_napi_schedule() and
-the commit message be limited to that case? Or does the non-threaded
-case need a different approach, such as covering the whole BH-disabled
-section, or requiring threaded NAPI on PREEMPT_RT?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-veth-napi-rt-v1-1-02b900f75067%40gmail.com
