@@ -1,45 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463327;
-	b=ZdFCcEwAchxy1OqeNoePIpfvONicUVMNrZMq+vIdo8wTQhcNs78004p8bgByQrpORHW1
-	 xQnTRvTlNSHdu1YI+OwHAlzoN6yjP69BU6pk6Af1/2tS1THeTnHOywmaBQ5TMUkeKxtoQ
-	 2vSveMsQCa2CrGwzTnYWOZXpeJNpGdAfDC7gRVIRx9Yg3VXOc7gUi8YTrMpRVqfdrF2Ii
-	 FdZAcFYiPM77cSRftOPQkThutmR2+VWNM1A1Rg8wKrYREtjDmz3xQ0u3AUcU7p9skckBy
-	 Q0aemDW1aoC02hPDZ1IslBHQnAtpfyxEwSPmGjCE0cFdOcyp3YF3xK3pz8W0u/vgmNg==
+	t=1796463960;
+	b=X+bBYeyUPx8ZNOAsyO9/+1vDg6zCsyRIxf1bc4HOqH2MvlK4soE4bx0hQ3KYRs6tITX3
+	 tk5ayyCUTOR4l2Oyo661Hie1yZHiBdoTNickDsBa1BJ5NBQMOajcws6Npsm6r8PMgbtRN
+	 KTnfdQVKQ5Jki8LIWbV8qGXZciNyXmiRQb5SdOPa1wOlrh9bmQQ4P/6wO5Lngw9AglBKy
+	 7XZIoHbrlXKEDoi68co+vqc3tUZ+ewXpgTCfFCzZcBuxEEvXcmIkUfbT/c9bOfDPElHkB
+	 LYI/7vgqry2z85qBP1bnpHIerJFEExHJoBpwd6K+QbASjzd4fhUxihiImS2YeLFbW4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463327;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=bY3p1LC0BdLvR9OaZJsUS4YgzJmYy0HYhEWoNkopP9Q=;
-	b=mFhDox+8wg9XuqZO5UygKp6OujR5O9h8OA5Q9BHLL55/eMi8H0gOuV3x159NKiIjxFFo
-	 OUzopf2lj4IMGhiSU3gKLQBHqMkbt7Iqu0nCqt/jpU+6KoEO/407XrnCVkgetO5DtpVII
-	 soCs5GLkSbiCZciT3ARHVhbHxhzArgx1mJ0hOwR/0F3czMsqkYAwo7FyNexdkwAl6b2MV
-	 JBB1ewKN5i1fYx9H1uvZuS+sIfo6snw+oczPCSWnVdAPnV6hNO7JqtwE3ANH8ibFzIO2e
-	 dbh5DlLAfEnYhRuASNfNFkuS3P3/nx1c1BDbvmVkN9ulHoBG0itFewUsDzZbc4dfIJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
+	b=AQHWyVNUMO756MUFTm5xw0EFn+7yEEMFAXKSTwdmxRKHKW7hnyn31SkJ2RGzZUxx7XUV
+	 2r0L7gr212DAZ1JEsZlMJ61GjRyDS8iN/QAzkz1mvgsIf3OGH7VMPLNU7BTBZ2PGz+5oL
+	 rXd4E6jKEzNjkG+Rqk2QA1ziQ5Cg0KaJfCeWmv8xj1wD8pioWIxkNovKJKOTCFhXf2JXM
+	 VpdnK7fmqVIZiXyHPDI+Wgz8dSxSy1mVpPzoTYGkL8TeeQ5KOavzaQmjz+tQ/xrHgcMGx
+	 tWbBfYFuhOTKiS/YT059c5QQaIVvbxPNmK/uPKQfOt7r0lsALr72+QOpQ4LIgd3Aiwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4SbFpuH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E27mxQmT;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EC6606A333;
-	Sat,  5 Dec 2026 09:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F80606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F80606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4SbFpuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3891F00A07;
-	Sat,  5 Dec 2026 09:35:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796463326;
-	bh=bY3p1LC0BdLvR9OaZJsUS4YgzJmYy0HYhEWoNkopP9Q=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=T4SbFpuH6eXDnto0CtyE27rc6tdCl7/Ms4kJNIU9kAlKWo/SbksX8Pgi9dUBK2OY6
-	 4kTfbCzQoGEOSDqLyuXtv9uexUQHbz6UHKX/toFjUFiSLKol4ztbglTEZOhUlgxVix
-	 p8eJmGwcV7lEjVjOxEq1x4cm6VLQpOm3Bo20ByuWe3IflJ0imxS1hWNHsIVnO3LvDT
-	 0fvvlWSDIj9HE7G8M1/HBLKVH2LurfUlNYffR33HD6GSOllLJtBlds0Tb/7vC/LLuh
-	 JaueSuuqB7nyNCcfcP1jd6OY0QYXGL0KeRR3BA02FpzKb6INJEO56zwL0H9CxqZLcD
-	 FQMtxFcZAYfiQ==
-Content-Type: multipart/mixed; boundary="===============5400347892695212052=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E27mxQmT
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2047778e87.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 01:45:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796463958; x=1797068758; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
+        b=E27mxQmTK8tnLFBRIcq64w1zzbcNGOFRqwUzmSzisRhTIOcPSafRA7Ep9tb7GRU66v
+         Z7TCmw05QYqwMRqEi6FtokxWexGUWMc3Pv6fc3WOLzLQHv//0Uq8YGPiGA/RNFXJI1gE
+         yjQ5ksZf+GpGSyh6Wa2ocjx6invZtngai36ufArUnosBpIETCmQA08CXDgwE9XBa2/7q
+         uTrP3cjOibncgFMea+Zk5WnUN/aIFuy4GiVwx7pBTh0ixGM+ZpanTK2kqOfYsrENrsjE
+         fZkUrYA+Se4a1SbUcpPYMNSrr+IxKwWid4zrfMyxscVypmJWwJ4cjTpKTSDtx6V2fyJ1
+         6k5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796463958; x=1797068758;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
+        b=YV98Uny7YsHTqBJZUJHxM2KTiLqm2CI1l7jxjEDqTE/DeA2kCrrcdGZbt9ecajqwGK
+         8b6o2pOFDiQAA6ySOjl0T4AF8ptRc0fBVHV/wbYH77APyyGoxadv1mxCeFInsWQCa8NP
+         zWo9Ud5DQXusg3X+5vf8Zq5OpHoA8N0IeD8siuQ3LIGg3+e8euqaQeyIz94OXkqmwqel
+         gOXDPpUuJNAUJFNUJYjXvw78T8pej0b0GLWOUmaSjdvaj37uvCi/MV8SlZzOxgw671xo
+         CIQ0Rv3HFpL0Lp3hCvDolo1tH+GlNS2BryxRNfKF4XSzFX3eKOIv+GWjuhZZJL5OZoeE
+         LHkg==
+X-Forwarded-Encrypted: i=1; AL+hErHZ1s4ddv4kfbivswJQzkZiX0w4QB/HPCfsFpVywFTi4sohzW3nLdmoXOMdkdzCkTbOgfGVqz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmElM/WAbAS2oD0C+9C+Z4XEKds/ssPu2Ktldsflpi/9GVIF42
+	BnLWBiBrztpsZns8n6NunzGeqymMAtTjnrZLgFWpNX6ywZxAxXDyezbf
+X-Gm-Gg: AZFdTZc9U85k5IhIUDmA4IXh5OaTArqCLkN+/7ch00w6lk+NnJ51PEqY+1xxlR29G90
+	CNjoUIzzfWD+Pqd14kxpmjaYfp87DcnTu8ZUMXAoGNDu4Z5jE3Abh028lZCUhw2X7SHZ7OXWvRL
+	m0LYAVZVNR1GpHmCLDxR3O9LCYMlUSyY0qm813EGwlUhgKrCmel8uk5G61yo/RfYoX0MB6o2xpA
+	biE89kzJHGxGMVfXiQiGLvCV2pW/khvBKTbBQyYOFs6oXgZ3Gg4qUFTh8CFjUU/dTYT4yijEh7R
+	s/L0cKJU98EVzzsV13NL56EXMKgNAJ2kgIe+qjFcYFwAHusRyvQofX1SvtPc7ylXnbJrgT2lDgm
+	XAgo83YWlTKpoEPVtDKb/9Ngpp9FxaXrHJgm7F+ooBGa/i8cM81PLUuQ63AyrGoNCNs2Kwbpw0T
+	xZJolvtmDG+gm7q4qsx/4EJlfwOzhslkvLO7aGIMiHYUUWZF+7DNHe97xicCAK84XrsR54iLgr8
+	ZrkdHeKXUEqpQDzwUlcrKusXq6JFvhj3bKnYjMdY5BIcUcVEVPBJjBswjiDelHwMXudTbpmX4nt
+	0mrzZTzvT2lcv0lVmdhhfixqVT74duZatN22LsU7gF9r+LI=
+X-Received: by 2002:ac2:5683:0:b0:5c1:4f07:5314 with SMTP id 2adb3069b0e04-5c38617d999mr1186821e87.38.1796463958209;
+        Sat, 05 Dec 2026 01:45:58 -0800 (PST)
+Received: from NB-6746.corp.yadro.com ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f27sm1339328e87.12.2026.12.05.01.45.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 01:45:57 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v2] net: phy: convert mdio_bus_phy_pm_ops to DEFINE_SIMPLE_DEV_PM_OPS()
+Date: Sat,  5 Dec 2026 12:45:54 +0300
+Message-ID: <20261205094555.3247270-1-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,77 +100,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <b62d856bf14092e5590df629a020b8e5f23031106ba0bb7283cc337a70e075d3@mail.kernel.org>
-In-Reply-To: <20261205090934.3813585-2-r41k0u@ubuntu.com>
-References: <20261205090934.3813585-2-r41k0u@ubuntu.com>
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test raw_tp test_run ctx padding for tail calls
-From: bot+bpf-ci@kernel.org
-To: r41k0u@ubuntu.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,varunrmallya@gmail.com,kc@kcsrk.info,yonghong.song@linux.dev,memxor@gmail.com,ngs@cse.iitm.ac.in,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,r41k0u@ubuntu.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 09:35:25 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============5400347892695212052==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Use DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr() instead of the
+deprecated SIMPLE_DEV_PM_OPS() and pm_ptr() macros for
+mdio_bus_phy_pm_ops.
 
-> selftests/bpf: Test raw_tp test_run ctx padding for tail calls
+This allows the compiler to drop mdio_bus_phy_suspend(),
+mdio_bus_phy_resume() and mdio_bus_phy_pm_ops when CONFIG_PM_SLEEP is
+disabled, without needing __maybe_unused annotations.
 
-TL;DR: The new selftest uses "#pragma clang loop", which bpf-gcc doesn't
-recognise. The -Werror build may then fail for test_progs-bpf_gcc. Suggest
-bpf_compiler.h's __pragma_loop_unroll_full instead.
-
-> diff --git a/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-> new file mode 100644
-> index 000000000000..e8380d19892a
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
-> @@ -0,0 +1,37 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <linux/bpf.h>
-> +#include <bpf/bpf_helpers.h>
-
-[ ... ]
-
-> +SEC("raw_tracepoint/sched_switch")
-> +int target(void *ctx)
-> +{
-> +	__u64 *a = ctx;
-> +
-[ ... ]
-> +#pragma clang loop unroll(full)
-> +	for (int i = 1; i < 12; i++) {
-> +		if (a[i])
-> +			return 1;
-> +	}
-> +	return 42;
-> +}
-
-Will this build with bpf-gcc?  The selftests also compile every progs/*.c
-for test_progs-bpf_gcc, with -Wall -Werror in BPF_CFLAGS, and GCC does not
-recognise "#pragma clang loop":
-
-  error: ignoring '#pragma clang loop' [-Werror=unknown-pragmas]
-
-If tailcall_raw_tp_ctx.bpf.o fails to build, tailcall_raw_tp_ctx.skel.h is
-missing and prog_tests/tailcalls.c, which now includes it, cannot compile
-for that runner.
-
-Even if GCC only warned, the loop would not be forced to unroll, and a
-non-unrolled loop would index ctx through a variable pointer, which the
-verifier rejects for PTR_TO_CTX.
-
-Commit 52dbd67dff5d ("bpf: Abstract loop unrolling pragmas in BPF
-selftests") added bpf_compiler.h for this reason, and progs/test_skb_ctx.c
-uses __pragma_loop_unroll_full for a similar loop over ctx fields.
-
-Should this include "bpf_compiler.h" and use __pragma_loop_unroll_full
-instead?
-
-
+Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Hello,
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47503569594
---===============5400347892695212052==--
+Compile-tested with CONFIG_PM_SLEEP=y and CONFIG_PM_SLEEP=n.
+
+Now after compilation the .pm struct will look like NULL field
+one in case of CONFIG_PM_SLEEP=n and we can remove __maybe_unused
+from mdio_bus_phy_suspend() and mdio_bus_phy_resume().
+
+Thank you.
+
+Best regards,
+artem
+
+ChangeLog:
+  v2:
+    * Rebase onto latest net-next.
+
+ drivers/net/phy/phy_device.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index 60440b62e6c7..4730105b15f1 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -332,7 +332,7 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
+ 	return !phydev->suspended;
+ }
+ 
+-static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
++static int mdio_bus_phy_suspend(struct device *dev)
+ {
+ 	struct phy_device *phydev = to_phy_device(dev);
+ 
+@@ -364,7 +364,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	return phy_suspend(phydev);
+ }
+ 
+-static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
++static int mdio_bus_phy_resume(struct device *dev)
+ {
+ 	struct phy_device *phydev = to_phy_device(dev);
+ 	int ret;
+@@ -413,7 +413,7 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 	return 0;
+ }
+ 
+-static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
++static DEFINE_SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
+ 			 mdio_bus_phy_resume);
+ 
+ /**
+@@ -632,7 +632,7 @@ static const struct device_type mdio_bus_phy_type = {
+ 	.name = "PHY",
+ 	.groups = phy_device_groups,
+ 	.release = phy_device_release,
+-	.pm = pm_ptr(&mdio_bus_phy_pm_ops),
++	.pm = pm_sleep_ptr(&mdio_bus_phy_pm_ops),
+ };
+ 
+ static int phy_request_driver_module(struct phy_device *dev, u32 phy_id)
+-- 
+2.43.0
+
