@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.218.248
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463960;
-	b=X+bBYeyUPx8ZNOAsyO9/+1vDg6zCsyRIxf1bc4HOqH2MvlK4soE4bx0hQ3KYRs6tITX3
-	 tk5ayyCUTOR4l2Oyo661Hie1yZHiBdoTNickDsBa1BJ5NBQMOajcws6Npsm6r8PMgbtRN
-	 KTnfdQVKQ5Jki8LIWbV8qGXZciNyXmiRQb5SdOPa1wOlrh9bmQQ4P/6wO5Lngw9AglBKy
-	 7XZIoHbrlXKEDoi68co+vqc3tUZ+ewXpgTCfFCzZcBuxEEvXcmIkUfbT/c9bOfDPElHkB
-	 LYI/7vgqry2z85qBP1bnpHIerJFEExHJoBpwd6K+QbASjzd4fhUxihiImS2YeLFbW4A==
+	t=1796463974;
+	b=dYKhtsctgaEp9MsD3DmLMId0QkV4T5OyjxFS+V8OvHTDrnt3z5e+8IcglKLbK4ZhYktE
+	 9bkK4axlNcI/HH55GFFP/LtHW5E5njHcCd4YTAVpeBluTmaPDOy5rKOOJybgJqc/Jsp6w
+	 eVt3J2PBi9KcJHxfiL1oifLBWiLeJlARRa1IRbIvbucmCK3Gq+rP8CoBy1wz5y0ZORa1G
+	 GYrr1+P/esqa6O4iSqV7rnCFTeq86u3XJ6tuo8HK4Ony5Uxh7fj4mQv1GK+ecNoY3lyea
+	 q4msEasC++f9rULdTAUjaeX0y6qc+I69Vn0781HJr+5+S+JxvUfWxUONq1ilj/5mjXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
-	b=AQHWyVNUMO756MUFTm5xw0EFn+7yEEMFAXKSTwdmxRKHKW7hnyn31SkJ2RGzZUxx7XUV
-	 2r0L7gr212DAZ1JEsZlMJ61GjRyDS8iN/QAzkz1mvgsIf3OGH7VMPLNU7BTBZ2PGz+5oL
-	 rXd4E6jKEzNjkG+Rqk2QA1ziQ5Cg0KaJfCeWmv8xj1wD8pioWIxkNovKJKOTCFhXf2JXM
-	 VpdnK7fmqVIZiXyHPDI+Wgz8dSxSy1mVpPzoTYGkL8TeeQ5KOavzaQmjz+tQ/xrHgcMGx
-	 tWbBfYFuhOTKiS/YT059c5QQaIVvbxPNmK/uPKQfOt7r0lsALr72+QOpQ4LIgd3Aiwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463974;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Language-Tank:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
+	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Analysis:X-AuthUser:
+	 X-CM-Envelope:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=PZN5JeeTYd8W9IPIMPxKbO1MeCTlq27J8S8mQ/6HvVU=;
+	b=wJ76BUAOPgxTDr2zCvw4cifTYhdFUMGl1VioJTFoPW9Ma2KqWQHNPOc55eqhVbMftC6j
+	 +JnMPJSbwPIVsYx8H/DvjaJFbr7kTmb1NkuqAxUH2IN+JjIimZLrlxISmt91auVf3cNaN
+	 LpDZJtKXRpn4w3VH5OQOr62JRQv1Cj1bWD3RR1bw0D2f91rpqePdmuF51v3uzh9D6aTIa
+	 +W1VHNT3KyYu5wacINAzwBVMUtq7VkCotL+7qvGjzopUjCkwFAqBRgHbdnNorYH5B01S4
+	 VYQkPDbDj057JYMsmAhFm4mLIwMflBZ33tUnSYvB9oJGA0saV9Ds5NSKTEkyGgVx/Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E27mxQmT;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kairaprime.com;
+	spf=pass smtp.mailfrom=kairaprime.com;
+	dkim=pass header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=DFiKHarF;
+	arc=none smtp.remote-ip=23.83.218.248
+Received: from tiger.tulip.relay.mailchannels.net (tiger.tulip.relay.mailchannels.net [23.83.218.248])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F80606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F80606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9572A606A32F
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9572A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kairaprime.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kairaprime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E27mxQmT
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so2047778e87.1
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 01:45:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796463958; x=1797068758; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
-        b=E27mxQmTK8tnLFBRIcq64w1zzbcNGOFRqwUzmSzisRhTIOcPSafRA7Ep9tb7GRU66v
-         Z7TCmw05QYqwMRqEi6FtokxWexGUWMc3Pv6fc3WOLzLQHv//0Uq8YGPiGA/RNFXJI1gE
-         yjQ5ksZf+GpGSyh6Wa2ocjx6invZtngai36ufArUnosBpIETCmQA08CXDgwE9XBa2/7q
-         uTrP3cjOibncgFMea+Zk5WnUN/aIFuy4GiVwx7pBTh0ixGM+ZpanTK2kqOfYsrENrsjE
-         fZkUrYA+Se4a1SbUcpPYMNSrr+IxKwWid4zrfMyxscVypmJWwJ4cjTpKTSDtx6V2fyJ1
-         6k5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796463958; x=1797068758;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/LYu3IrxEdiN/AHE6A4Vs1Ohg2Zz7M5VQLBNizaAlL4=;
-        b=YV98Uny7YsHTqBJZUJHxM2KTiLqm2CI1l7jxjEDqTE/DeA2kCrrcdGZbt9ecajqwGK
-         8b6o2pOFDiQAA6ySOjl0T4AF8ptRc0fBVHV/wbYH77APyyGoxadv1mxCeFInsWQCa8NP
-         zWo9Ud5DQXusg3X+5vf8Zq5OpHoA8N0IeD8siuQ3LIGg3+e8euqaQeyIz94OXkqmwqel
-         gOXDPpUuJNAUJFNUJYjXvw78T8pej0b0GLWOUmaSjdvaj37uvCi/MV8SlZzOxgw671xo
-         CIQ0Rv3HFpL0Lp3hCvDolo1tH+GlNS2BryxRNfKF4XSzFX3eKOIv+GWjuhZZJL5OZoeE
-         LHkg==
-X-Forwarded-Encrypted: i=1; AL+hErHZ1s4ddv4kfbivswJQzkZiX0w4QB/HPCfsFpVywFTi4sohzW3nLdmoXOMdkdzCkTbOgfGVqz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmElM/WAbAS2oD0C+9C+Z4XEKds/ssPu2Ktldsflpi/9GVIF42
-	BnLWBiBrztpsZns8n6NunzGeqymMAtTjnrZLgFWpNX6ywZxAxXDyezbf
-X-Gm-Gg: AZFdTZc9U85k5IhIUDmA4IXh5OaTArqCLkN+/7ch00w6lk+NnJ51PEqY+1xxlR29G90
-	CNjoUIzzfWD+Pqd14kxpmjaYfp87DcnTu8ZUMXAoGNDu4Z5jE3Abh028lZCUhw2X7SHZ7OXWvRL
-	m0LYAVZVNR1GpHmCLDxR3O9LCYMlUSyY0qm813EGwlUhgKrCmel8uk5G61yo/RfYoX0MB6o2xpA
-	biE89kzJHGxGMVfXiQiGLvCV2pW/khvBKTbBQyYOFs6oXgZ3Gg4qUFTh8CFjUU/dTYT4yijEh7R
-	s/L0cKJU98EVzzsV13NL56EXMKgNAJ2kgIe+qjFcYFwAHusRyvQofX1SvtPc7ylXnbJrgT2lDgm
-	XAgo83YWlTKpoEPVtDKb/9Ngpp9FxaXrHJgm7F+ooBGa/i8cM81PLUuQ63AyrGoNCNs2Kwbpw0T
-	xZJolvtmDG+gm7q4qsx/4EJlfwOzhslkvLO7aGIMiHYUUWZF+7DNHe97xicCAK84XrsR54iLgr8
-	ZrkdHeKXUEqpQDzwUlcrKusXq6JFvhj3bKnYjMdY5BIcUcVEVPBJjBswjiDelHwMXudTbpmX4nt
-	0mrzZTzvT2lcv0lVmdhhfixqVT74duZatN22LsU7gF9r+LI=
-X-Received: by 2002:ac2:5683:0:b0:5c1:4f07:5314 with SMTP id 2adb3069b0e04-5c38617d999mr1186821e87.38.1796463958209;
-        Sat, 05 Dec 2026 01:45:58 -0800 (PST)
-Received: from NB-6746.corp.yadro.com ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f27sm1339328e87.12.2026.12.05.01.45.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:45:57 -0800 (PST)
-From: Artem Shimko <a.shimko.dev@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Artem Shimko <a.shimko.dev@gmail.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next v2] net: phy: convert mdio_bus_phy_pm_ops to DEFINE_SIMPLE_DEV_PM_OPS()
-Date: Sat,  5 Dec 2026 12:45:54 +0300
-Message-ID: <20261205094555.3247270-1-a.shimko.dev@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=DFiKHarF
+X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id D82FD4C25F1
+	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:46:12 +0000 (UTC)
+Received: from fir1.relay.mail.hostinger.com (trex-green-3.trex.outbound.svc.cluster.local [100.96.8.134])
+	(Authenticated sender: hostingeremail)
+	by relay.mailchannels.net (Postfix) with ESMTPA id F0FCD4C226B
+	for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 09:46:11 +0000 (UTC)
+X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
+X-MC-Relay: Neutral
+X-MailChannels-SenderId: hostingeremail|x-authuser|ufuk@kairaprime.com
+X-MailChannels-Auth-Id: hostingeremail
+X-Language-Tank: 0f3c325b399ffae7_1796463972800_3595514207
+X-MC-Loop-Signature: 1796463972800:3520776490
+X-MC-Ingress-Time: 1796463972799
+Received: from fir1.relay.mail.hostinger.com (fir1.relay.mail.hostinger.com
+ [148.222.54.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.96.8.134 (trex/8.0.2);
+	Sat, 05 Dec 2026 09:46:12 +0000
+X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibmV0ZGV2QHZnZXIua2VybmVsLm9yZyIsInRlbmF
+	udCI6InVmdWs9a2FpcmFwcmltZS5jb20iLCJ4X2N1c3RvbWVyIjoidWZ1a0BrYWlyYXByaW1lLm
+	NvbSJ9
+X-Hostinger-Mail-Id: b37d0f85f09011f19746bc241188ec74
+Received: from smtp.hostinger.com (94.110.69.244)
+  by smtp.hostinger.com (KumoMTA ::ffff:127.0.0.1) 
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id b37d0f85f09011f19746bc241188ec74 for <netdev@vger.kernel.org>;
+  Sat, 5 Dec 2026 09:46:10 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kairaprime.com;
+	s=hostingermail-a; t=1796463970;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=PZN5JeeTYd8W9IPIMPxKbO1MeCTlq27J8S8mQ/6HvVU=;
+	b=DFiKHarFCvULd2HiKWN2c0BcEjM1C1uI8BvIuQp/JTmNWpvW8K6/Ag//Q3l9FHm3A8m3WB
+	YyhdnOwMAYLaqsWnE1oNI+wo+fo+3SjVISNCeUXpxeTjfVE51+IUIT7KXtov/V6uh6FhC9
+	05e37cCXT2cYrLROFjUSF004Sp7HglCtdDc+9sTAu24nOb8mFtJfmIqIzEzzVZUcDOwZP1
+	ugCSM1YAjktvS+y5b16/kvbcQ2QRtpyojJG7yzd0ng1jW/2DQBwEXMlUppD7sTz2Lo3qL6
+	qZn5sloS18JAqqR2SvNO+hufEfm1MV/OUjFnRsqoI22M3nAmIKfpLzfnC/Tv8A==
+X-CM-Analysis: v=2.4 cv=ZJmFmm7b c=1 sm=1 tr=0 ts=6b13dd62 a=j1xvbcE0a2Xj2/IcAejDdQ==:117 a=j1xvbcE0a2Xj2/IcAejDdQ==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=jLPza75IRSW0p6OnhOgA:9 a=QEXdDO2ut3YA:10
+X-AuthUser: ufuk@kairaprime.com
+X-CM-Envelope: MS4xfMOeQ2sUDBgkNh1OMUciYwesXb5Gi4KWfruTp8JKXxocLvlsyEdI+JS7/EVdIGuXtPwpE79aoAeg0zpz/hCCa1G2RAGBS/9Sn07zlDuHXvlkKtYT71cO YS0AwdTzeNENCuyZnc5IbDOD0vZ8345KaNUIm2TDv0NfWZV15RPrFFf7FBMH9+AIgf8ZxPWOLGFPErH4U8gLaWrsuAxLl9ON4H4mgeOd+4liG7CcVFVad5oV Qk4d1mNBFCdyHKHpeWqk2MAFsPfk+X96T3sPFJCS1c7ec3Ei+uyrAOMGp3kNuTGGI6e07MTxrNYYNzJuI5FqelIydRlVJxxSXTHpUnOdx0i9RqrY731Es6cq BGi9g9ZE2/QPotBFaZ6K7ggxKdNASDSORVdxNLmIIyh/zMQ2dP4=
+Received: from [127.0.1.1] ([94.110.69.244])
+	by smtp.hostinger.com with ESMTPSA
+	id MIkBImHdE2tNCjQAms3YdA
+	(envelope-from <ufuk@kairaprime.com>); Sat, 05 Dec 2026 09:46:09 +0000
+From: Ufuk Kazan <ufuk@kairaprime.com>
+To: Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ linux-usb@vger.kernel.org, linux-pci@vger.kernel.org, netdev@vger.kernel.org
+Subject: [BUG] thunderbolt: Titan Ridge (8086:15ea) hard platform hang under
+ thunderbolt_net RX load; BIOS-enabled ASPM L1 + LTR survive pcie_aspm=off
+Date: Sat, 05 Dec 2026 10:46:09 +0100
+Message-ID: <179646396933.3956466.15961095004833114090@kairaprime.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,78 +102,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Use DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr() instead of the
-deprecated SIMPLE_DEV_PM_OPS() and pm_ptr() macros for
-mdio_bus_phy_pm_ops.
+Hi,
 
-This allows the compiler to drop mdio_bus_phy_suspend(),
-mdio_bus_phy_resume() and mdio_bus_phy_pm_ops when CONFIG_PM_SLEEP is
-disabled, without needing __maybe_unused annotations.
+I am reporting a reproducible hard hang on HP ZBook Fury 15 G7 laptops
+with the Intel JHL7540 Titan Ridge controller when receiving bulk traffic
+over thunderbolt_net, together with a workaround that fixes it completely.
 
-Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
----
-Hello,
+Hardware / software
+- 2x HP ZBook Fury 15 G7 (BIOS S92 01.25.00), JHL7540 Titan Ridge 4C
+  (8086:15ea/15eb/15ec), NVM 62.0.1.2.1 (latest available from HP).
+  Both units behave the same.
+- Peer: Dell XPS 15 9520 (integrated TB4). Topology:
+  ZBook-A <-> XPS <-> ZBook-B, point-to-point thunderbolt_net links.
+- Cables: certified USB4 40 Gbps, 0.5 m (also swapped, no change).
+- Kernels: 7.0.14 (Proxmox VE) and 7.0.0 (Ubuntu); thunderbolt_net with
+  MTU 1500 and 65520.
+- Command line on the ZBooks: pcie_aspm=off pcie_port_pm=off
+  thunderbolt.clx=0 iommu=pt
 
-Compile-tested with CONFIG_PM_SLEEP=y and CONFIG_PM_SLEEP=n.
+Symptom
+- With sustained receive traffic above ~250 MB/s on a ZBook, the whole
+  machine freezes within 40 s to 2 min: no panic, no oops, no soft/hard
+  lockup report, nothing in pstore or netconsole, and the iTCO watchdog
+  does not reset it. It looks like a platform-level hang.
+- rx_missed and CRC errors rise before the hang, but one hang also
+  happened with zero errors.
+- The TB4 peer (XPS 9520) never hangs.
 
-Now after compilation the .pm struct will look like NULL field
-one in case of CONFIG_PM_SLEEP=n and we can remove __maybe_unused
-from mdio_bus_phy_suspend() and mdio_bus_phy_resume().
+Finding
+Even with pcie_aspm=off and pcie_port_pm=off, the link state configured
+by the BIOS is left in place: the root port above the Titan Ridge and the
+Titan Ridge upstream/downstream bridges still have ASPM L1 enabled in Link
+Control and LTR enabled in Device Control 2 ("LnkCtl: ASPM L1 Enabled",
+"DevCtl2: ... LTR+" in lspci -vvv).
 
-Thank you.
+Clearing both at runtime on the root port and on every 8086:15e[a-f]
+function:
 
-Best regards,
-artem
+  setpci -s <dev> CAP_EXP+0x10.w=0000:0003   # LnkCtl: ASPM off
+  setpci -s <dev> CAP_EXP+0x28.w=0000:0400   # DevCtl2: LTR off
 
-ChangeLog:
-  v2:
-    * Rebase onto latest net-next.
+stops the hangs completely. Since then: sustained bidirectional
+1.4-1.9 GB/s per direction per link (20+ minute soak, then more than a
+day of continuous model-serving traffic and repeated bulk tests), no
+hang. The error-free receive rate rose from ~150 MB/s to ~500 MB/s
+before any other tuning.
 
- drivers/net/phy/phy_device.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Ruled out along the way: cable (swapped), IOMMU mode (strict vs pt),
+dma_credits on the peer, PD role swap (refused by the ZBook), traffic
+shaping/pacing (htb, fq maxrate: still hangs), AER (pci=noaer not
+needed once L1/LTR are off), firmware (no newer NVM exists).
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 60440b62e6c7..4730105b15f1 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -332,7 +332,7 @@ static bool mdio_bus_phy_may_suspend(struct phy_device *phydev)
- 	return !phydev->suspended;
- }
- 
--static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
-+static int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 
-@@ -364,7 +364,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- 	return phy_suspend(phydev);
- }
- 
--static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
-+static int mdio_bus_phy_resume(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
-@@ -413,7 +413,7 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
-+static DEFINE_SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
- 			 mdio_bus_phy_resume);
- 
- /**
-@@ -632,7 +632,7 @@ static const struct device_type mdio_bus_phy_type = {
- 	.name = "PHY",
- 	.groups = phy_device_groups,
- 	.release = phy_device_release,
--	.pm = pm_ptr(&mdio_bus_phy_pm_ops),
-+	.pm = pm_sleep_ptr(&mdio_bus_phy_pm_ops),
- };
- 
- static int phy_request_driver_module(struct phy_device *dev, u32 phy_id)
--- 
-2.43.0
+thunderbolt_net receive observations (after the fix)
+- The fixed 256-entry RX ring overflows at multi-GB/s. With a larger
+  ring (local build of the driver with a configurable ring size):
+    ZBook RX: ring 256: 1235 MB/s, 722 errors/GB
+              ring 1024: 1865 MB/s, 20 errors/GB
+    XPS RX from ZBook-B: ring 1024: 1217 MB/s, 24.8 err/GB
+                         ring 2048: 1655 MB/s,  3.4 err/GB
+                         ring 4096: 1672 MB/s,  1.1 err/GB
+- One ZBook had e2e flow control disabled (e2e=0): 446 MB/s at
+  3073 errors/GB; with e2e=1: 1752 MB/s at 0 errors/GB.
+- TSO super-packets from thunderbolt_net arrive at a forwarding peer as
+  one oversized packet (IpFragFails when routed onward), so forwarding
+  hosts need TSO/GSO off on the thunderbolt interface.
 
+Questions
+1. Should pcie_aspm=off also disable L1/LTR that the BIOS already
+   enabled (today it only stops the kernel from changing them), or should
+   Titan Ridge get a quirk disabling L1/LTR on its upstream link?
+2. Would ethtool -G (set_ringparam) support for thunderbolt_net be
+   welcome? I can prepare a patch.
+
+lspci -vvv dumps, counter logs and the reproducer are available.
+
+Thanks,
+Ufuk Kazan
