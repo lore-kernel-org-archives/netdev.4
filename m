@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444275;
-	b=vFOya7nZRERAoUekGuE7gD8PimTrB+NC9MWf/B9xgfkoEuyZ+DcvDiV/lhlN0KC92PuK
-	 Y16r/EngAwU5ietebEsBJGWopQnybCSdTBxq7H0b7fWUQlkKhkO2oMC6YKnQz4Gns/4u9
-	 bDBFJMXyVsLvA4T0k0qlja5CTMvsBfZo4hWXDQUQ3A5qrdJ16o7WrmSFUQbSOrYgfJb1A
-	 ekF4UhWGLMT/6EFLHM6w6TfKUi95m27y/FKiOoioPnNboMFJK1fVZk0vXAOoiE2XrnieQ
-	 KoLXSuqCJnusqKYy5j27Pke9BCLeGvQSp+vACFbLkYXDQo6qUsGeQHHGIytrYXff+nQ==
+	t=1796444276;
+	b=ilmIVpFI11b5MTAfM3ydsWbUUp4T1UElDq0zTnMSffS9sRgPV6bF8cBUlbJxJ/FWMyyB
+	 RYyDgfRSiQzlFjaE4X+vXME639M9rSRhFE1/hgJFbM1XjF9F2zelqdb8KKVBW37kNh6BT
+	 p27HSQQta0A6TFO9fjZo22KaAXZQvLpLCrACIWFfWfBcsRCWfSZPee+q1CSqO0RiW0mw/
+	 H//E4Q/XC5Lhv7jSuB9BucJDBA1FrcRdI23mdUMF16x0wvEmBE+tfb/gTRgnubDZVR7/v
+	 RnWyazwCstZVdlnxBiRCrKiS2f1+piqXGjyCWuRPDFWaKGUlJYGcLuTp9g/mEUT3kIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444276;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=teCwfFg3PH2zrFT3DrQ7mtJsXASm6mCpdBEUBl4k93g=;
-	b=Le5YoZBfMvYKqBcOmRNj6rk1u36OIXT0F4V0se481/cC2lUSG9SkdsIXI6sg9qvNhuC2
-	 n/H9HIo/mtVciqzLZFg5pSURitUWKnEuD4Von10MfxiHX/gZb0kzFVdmCeGpZT8M2MPrB
-	 SmT8/cWa+4La/E2T38T+oMU44SKuTZ8dh5/Dsn3zcCDJFumTm2YYQw58EQLvofFls5Zf3
-	 U0HZWrwKBhbAwL/N63ArCAXFEeK16GUQOgotudvw7nIZPPRHzwNKVTxC0is6xawmWxVKU
-	 97DMeNIkR/rZHhS+YViAXi4scy1YVI+hDs7TYbv0ADRDSZK5geFqzXdh8CgdxBfKexQ==
+	bh=Agj9TynkHbKI5/wyxdxEc9cmUN7l7JwqrfjKunLKnUk=;
+	b=g8LzeIm6dFjTWXY8Y4vB1aoJfQcX4Vx7I26B4jU4uatu26pd9ZkCFlYF9rKr6XSER8ky
+	 TefYhPqG8K5xGwDiTRuvcX9QGsOqUAygB4n6326szbm2fqciVxOUeJJQHdP1gcS4DxVVB
+	 CYr7Zqn+Fh40bJVehivmsc3K0/v+pNAd65y4ISBZz3L3Eqx3zJ0BOr37EbAekKXfFEyTm
+	 gtL1EZyWHxUUhdgrwy6h8CxN2XVTiE7OaIy0Io0kGC+8P788HAkPOgk2hRSmj/h3UtImS
+	 QaNzjX1sg8nC2l5vAtxVv5vH5JifsHjaPfDgG9DDJl+HAx61P+GpdB2vW3LyZcSFo/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6bWanBQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wpe/pf7X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E6A606A33F;
-	Sat,  5 Dec 2026 04:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE91606A338;
+	Sat,  5 Dec 2026 04:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6bWanBQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02921F00936;
-	Sat,  5 Dec 2026 04:17:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wpe/pf7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C83C1F00A07;
+	Sat,  5 Dec 2026 04:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444274;
-	bh=teCwfFg3PH2zrFT3DrQ7mtJsXASm6mCpdBEUBl4k93g=;
+	s=k20260515; t=1796444276;
+	bh=Agj9TynkHbKI5/wyxdxEc9cmUN7l7JwqrfjKunLKnUk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=b6bWanBQzJep/K+nw3pv9Rb4Lf0QzU/GaRIGQU342SSgJTMHlD3Kg5o/Oykusj8+b
-	 qMvRsZDsNhadotjbr9YjJiUMofmlRmZR2hbOoceVCtSgY8CCEt+Ps/UsChpLXxWxeK
-	 IK8D9T41Hmb6f/Tyhry74S+K7rA9y3vLbx3dFsnJQB07wHGl1Hnf/yN+GIf9O/Ey90
-	 gWBoWkaVb34rk3SdVTlCSRbwSgcUmyjf3ZDJqufY+/IE8S/e09P3hjasSFsQug3m6q
-	 4h6scQAvQQPDguErLKP5/ozDg0EhOdzGs789KaxA1BoKR/Ow3Te6aZ8PH7TdFFahla
-	 ksnSuS3ZuLxQg==
+	b=Wpe/pf7Xt31g/qq3aMXdapvJfkTpuZvK23LqhIcUf2SOaXBmlhxtNI4EmPbvYMHlm
+	 pOOnqm/UMnhyqkktItsv+3we9iwuhkh6a6JiNgmdODkA8bglGbDOWH4o7TNU1abhBd
+	 ggovkPX4vtKNZw+BBW3SsTMyDjVgMLkTPv1ImFhY6Qdqi6eKhVn4ynXfdckVniklqD
+	 ivMWyqFvW1/OTuM6pDkZcHWqw1kCGja834DJO2RC1mvmgpbc2RdRFDWbQrQm99YOrN
+	 wyOHKFZ0tLfZZ4SYIbJO+lqLJDph/KqWR1m8BQ1YaeNNkGnEPUtfEtlK4++myEgJU8
+	 jc9MR15k1tQUA==
 Subject:
- Re: [PATCH net-next v19 1/4] hinic3: Add ethtool statistic ops part(1/2)
+ Re: [PATCH net-next v19 2/4] hinic3: Add ethtool statistic ops part(2/2)
 From: netdev-bot+sashiko@kernel.org
 To: gongfan1@huawei.com
 Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
@@ -52,11 +52,11 @@ Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
  larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  zhoushuai28@huawei.com, wulike1@huawei.com
-Date: Sat, 05 Dec 2026 04:17:53 +0000
-Message-ID: <179644427340.3146.10918636683400261151@kernel.org>
-In-Reply-To: <8fd1e9db6fe4efea06e2ce3ff82e01009cd21bee.1796348433.git.gongfan1@huawei.com>
-References: <8fd1e9db6fe4efea06e2ce3ff82e01009cd21bee.1796348433.git.gongfan1@huawei.com>
-X-sashiko-severity: High
+Date: Sat, 05 Dec 2026 04:17:55 +0000
+Message-ID: <179644427505.3146.7330788653597759385@kernel.org>
+In-Reply-To: <e843d3064c2599b4d16156d0e69a4eac0589f017.1796348433.git.gongfan1@huawei.com>
+References: <e843d3064c2599b4d16156d0e69a4eac0589f017.1796348433.git.gongfan1@huawei.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -69,332 +69,101 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] hinic3_send_one_skb()
-  (drivers/net/ethernet/huawei/hinic3/hinic3_tx.c) now reads the free…
-- [Medium] hinic3_tx_poll()
-  (drivers/net/ethernet/huawei/hinic3/hinic3_tx.c) computes the per-…
-- [Low] This patch makes hinic3_rx_poll()
-  (drivers/net/ethernet/huawei/hinic3/hinic3_rx.c) the first writer of…
-- [Low] hinic3: concurrent txq_stats.syncp updates and unmarked u64 stats
-  accesses
-- [Low] hinic3: commit message omits rx_errors change in
-  hinic3_get_stats64()
+- [Low] The commit message does not mention a structural and behavioural
+  change.
 
 --
 
-hinic3: Add ethtool statistic ops part(1/2)
+hinic3: Add ethtool statistic ops part(2/2)
 
-This commit adds per-queue TX/RX software counters and firmware-backed
-vport and physical port statistics to hinic3, and exposes them through
-ethtool -S. TX packet and byte accounting moves to hinic3_tx_poll() and
-is counted as wire packets/bytes. The tx stop paths now use the return
-values of netif_subqueue_try_stop() and netif_subqueue_maybe_stop().
+This commit adds five standard ethtool statistics callbacks to hinic3
+(eth-phy, eth-mac, eth-ctrl, rmon and pause). Each one reads the physical
+port counters from firmware with hinic3_get_phy_port_stats(). The commit
+also adds a separate VF ethtool_ops table and selects between the PF and
+VF tables in hinic3_set_ethtool_ops().
 
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c b/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
-> index ad6b65fce9c9e..8154a6bff9282 100644
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_rx.c
+> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+> index 0ec5d7f21e098..1a62668a65f77 100644
+> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
+> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
 
 [ ... ]
 
-> @@ -580,8 +611,13 @@ int hinic3_rx_poll(struct hinic3_rxq *rxq, int budget)
+> @@ -674,9 +867,32 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
+>  	.get_strings                    = hinic3_get_strings,
+>  	.get_sset_count                 = hinic3_get_sset_count,
+>  	.get_ethtool_stats              = hinic3_get_ethtool_stats,
+> +	.get_eth_phy_stats              = hinic3_get_eth_phy_stats,
+> +	.get_eth_mac_stats              = hinic3_get_eth_mac_stats,
+> +	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
+> +	.get_rmon_stats                 = hinic3_get_rmon_stats,
+> +	.get_pause_stats                = hinic3_get_pause_stats,
+> +};
+> +
+> +static const struct ethtool_ops hinic3vf_ethtool_ops = {
+> +	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
+> +					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
+> +	.get_link_ksettings             = hinic3_get_link_ksettings,
+> +	.get_drvinfo                    = hinic3_get_drvinfo,
+> +	.get_msglevel                   = hinic3_get_msglevel,
+> +	.set_msglevel                   = hinic3_set_msglevel,
+> +	.get_link                       = ethtool_op_get_link,
+> +	.get_strings                    = hinic3_get_strings,
+> +	.get_sset_count                 = hinic3_get_sset_count,
+> +	.get_ethtool_stats              = hinic3_get_ethtool_stats,
+>  };
 >  
->  		nr_pkts++;
->  		num_lro = RQ_CQE_STATUS_GET(status, NUM_LRO);
-> -		if (num_lro)
-> +		if (num_lro) {
->  			num_wqe += hinic3_get_sge_num(rxq, pkt_len);
-> +			rx_packets += num_lro;
-> +		} else {
-> +			rx_packets++;
-> +		}
-> +		rx_bytes += pkt_len;
->  
->  		rx_cqe->status = 0;
->  
-> @@ -604,5 +640,24 @@ int hinic3_rx_poll(struct hinic3_rxq *rxq, int budget)
->  	if (unlikely(oom))
->  		hinic3_rx_oom_schedule(rxq->netdev, rxq->q_id);
->  
-> +	u64_stats_update_begin(&rxq->rxq_stats.syncp);
-> +	rxq->rxq_stats.packets += rx_packets;
-> +	rxq->rxq_stats.bytes += rx_bytes;
-> +	u64_stats_update_end(&rxq->rxq_stats.syncp);
->  	return poll_again ? budget : nr_pkts;
+>  void hinic3_set_ethtool_ops(struct net_device *netdev)
+>  {
+> -	netdev->ethtool_ops = &hinic3_ethtool_ops;
+> +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
+> +
+> +	if (!HINIC3_IS_VF(nic_dev->hwdev))
+> +		netdev->ethtool_ops = &hinic3_ethtool_ops;
+> +	else
+> +		netdev->ethtool_ops = &hinic3vf_ethtool_ops;
 >  }
 
 [Severity: Low]
-This isn't a bug, but the commit message doesn't mention this change.
-Before this patch, rxq_stats.packets and rxq_stats.bytes were only
-zeroed in hinic3_rxq_clean_stats(). This makes hinic3_rx_poll() the
-first code that writes them.
+This isn't a bug, but could the commit message describe the PF/VF split?
 
-hinic3_net_dim() in hinic3_irq.c feeds the same fields to DIM:
+The commit message only says:
 
-	dim_update_sample(irq_cfg->total_events, rxq->rxq_stats.packets,
-			  rxq->rxq_stats.bytes, &sample);
+    This commit adds five standard ethtool statistics callbacks to the hinic3
+    driver: get_eth_phy_stats, get_eth_mac_stats, get_eth_ctrl_stats,
+    get_rmon_stats and get_pause_stats. Each callback reads the physical port
+    counters from firmware via hinic3_get_phy_port_stats() and copies them
+    into the standard ethtool structures.
 
-adaptive_rx_coal defaults to 1 in hinic3_main.c. So since b35a6fd37a00
-("hinic3: Add adaptive IRQ coalescing with DIM"), DIM has been sampling
-zeros by default. With this patch it starts adapting, which changes the
-default interrupt moderation behaviour. hinic3_get_stats64() also stops
-reporting zero RX packets and bytes.
+The patch also does two other things:
 
-Could the commit message describe the RX accounting change? That
-includes the LRO rule (packets counted as num_lro, bytes counted as the
-coalesced pkt_len, unlike the wire bytes rule described for TX) and the
-resulting DIM behaviour change.
+- It adds hinic3vf_ethtool_ops, which is mostly a copy of
+  hinic3_ethtool_ops.
 
-Would it also make sense to split out the DIM fix with a Fixes: tag, so
-that it can reach stable?
+- hinic3_set_ethtool_ops() now chooses between the two tables based on
+  HINIC3_IS_VF().
 
-[ ... ]
+So VF netdevs get none of the new eth-phy, eth-mac, eth-ctrl, rmon or
+pause stats groups.
 
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c b/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
-> index f92568f0f00b7..04086947b0bc5 100644
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_tx.c
+The exclusion looks intentional. It matches the !HINIC3_IS_VF() check
+around the port stats in hinic3_get_ethtool_stats(), presumably because
+VFs cannot query the physical port counters.
 
-[ ... ]
+The driver now keeps two ops tables that have to stay in sync. Any op
+added only to hinic3_ethtool_ops will be missing on VFs without warning.
+The later patch in this series, "hinic3: Add ethtool pause param ops",
+adds get/set_pauseparam only to the PF table. That commit message does
+not explain the split either.
 
-> @@ -531,41 +544,54 @@ static netdev_tx_t hinic3_send_one_skb(struct sk_buff *skb,
-
-[ ... ]
-
->  	offload = hinic3_tx_offload(skb, &task, &queue_info, txq);
->  	num_sge = skb_shinfo(skb)->nr_frags + 1;
->  	/* assume normal wqe format + 1 wqebb for task info */
->  	wqebb_cnt = num_sge + 1;
-> +	pkt_len = skb->len;
->  
-> -	if (unlikely(hinic3_wq_free_wqebbs(&txq->sq->wq) < wqebb_cnt)) {
-> +	free_wqebb = hinic3_wq_free_wqebbs(&txq->sq->wq);
-> +	if (unlikely(free_wqebb < wqebb_cnt)) {
->  		if (likely(wqebb_cnt > txq->tx_stop_thrs))
->  			txq->tx_stop_thrs = min(wqebb_cnt, txq->tx_start_thrs);
->  
-> -		netif_subqueue_try_stop(netdev, txq->sq->q_id,
-> -					hinic3_wq_free_wqebbs(&txq->sq->wq),
-> -					txq->tx_start_thrs);
-> -
-> +		if (!netif_subqueue_try_stop(netdev, txq->sq->q_id,
-> +					     free_wqebb,
-> +					     txq->tx_start_thrs)) {
-> +			u64_stats_update_begin(&txq->txq_stats.syncp);
-> +			txq->txq_stats.busy++;
-> +			u64_stats_update_end(&txq->txq_stats.syncp);
-> +		}
->  		return NETDEV_TX_BUSY;
->  	}
-
-[Severity: High]
-Can this lose a TX queue wakeup? netif_subqueue_try_stop() evaluates
-get_desc again after stopping the queue, so that it can catch
-completions that ran concurrently:
-
-	netif_tx_stop_queue(txq);
-	smp_mb__after_atomic();
-	...
-	if (unlikely(get_desc >= start_thrs)) {
-		netif_tx_start_queue(txq);
-
-include/net/netdev_queues.h documents this requirement:
-
-  @get_desc must be a formula or a function call, it must always
-  return up-to-date information when evaluated!
-
-free_wqebb is a local snapshot taken before the stop. The second check
-therefore compares a stale value and can no longer see a concurrent
-hinic3_tx_poll(). For example:
-
-CPU0 (hinic3_send_one_skb)              CPU1 (hinic3_tx_poll)
-free_wqebb = hinic3_wq_free_wqebbs()
-  (< wqebb_cnt)
-                                        hinic3_wq_put_wqebbs()
-                                        netif_subqueue_completed_wake()
-                                          queue not stopped yet, no wake
-netif_tx_stop_queue()
-smp_mb__after_atomic()
-free_wqebb >= tx_start_thrs (stale, false)
-return NETDEV_TX_BUSY
-
-If CPU1 completed the last in-flight WQEs, no later completion runs to
-wake the queue, and it stays stopped. hinic3_tx_timeout() does not wake
-the queue either, and it does nothing when sw_pi == hw_ci.
-
-Would passing hinic3_wq_free_wqebbs(&txq->sq->wq) directly, as the old
-code did, restore the re-check?
-
-The netif_subqueue_maybe_stop() call after the WQE is posted has the
-same pattern. There, the doorbelled packet's completion should still
-wake the queue, so the effect is limited to unneeded stops.
-
-[ ... ]
-
-> @@ -782,6 +832,29 @@ bool hinic3_tx_poll(struct hinic3_txq *txq, int budget)
->  		bytes_compl += tx_info->skb->len;
->  		pkts++;
->  
-> +		gso_segs = skb_is_gso(tx_info->skb) ?
-> +			max_t(u32, skb_shinfo(tx_info->skb)->gso_segs, 1) : 1;
-> +		wire_packets += gso_segs;
-> +		if (skb_is_gso(tx_info->skb)) {
-> +			u32 wire_len = tx_info->skb->len;
-> +
-> +			gso_packets++;
-> +			gso_bytes += tx_info->skb->len;
-> +			gso_wire_packets += gso_segs;
-> +
-> +			/* Only TCP GSO repeats a TCP header per segment. */
-> +			if (skb_shinfo(tx_info->skb)->gso_type &
-> +			    (SKB_GSO_TCPV4 | SKB_GSO_TCPV6)) {
-> +				hdr_len = skb_transport_offset(tx_info->skb) +
-> +					tcp_hdrlen(tx_info->skb);
-> +				wire_len += (gso_segs - 1) * hdr_len;
-> +			}
-
-[Severity: Medium]
-Does this compute the wrong hdr_len for UDP tunnel TSO skbs? The driver
-advertises NETIF_F_GSO_UDP_TUNNEL and NETIF_F_GSO_UDP_TUNNEL_CSUM in
-features and hw_enc_features.
-
-For a VXLAN TCP GSO skb, gso_type contains both SKB_GSO_UDP_TUNNEL and
-SKB_GSO_TCPV4/6, and skb->transport_header points at the outer UDP
-header. tcp_hdrlen() would then read doff from inside the VXLAN header
-instead of the inner TCP header.
-
-hinic3_tso() already handles this case by switching to the inner
-headers:
-
-	if (skb->encapsulation) {
-		...
-		ip.hdr = skb_inner_network_header(skb);
-		l4.hdr = skb_inner_transport_header(skb);
-
-As written, txq_stats.bytes and gso_wire_bytes look wrong for tunnel
-TSO traffic. txq_stats.bytes is reported as tx_bytes by
-hinic3_get_stats64(). gso_wire_bytes is exported as qstats
-hw-gso-wire-bytes by the later patch "hinic3: Add per-queue netdev-genl
-stats" in this series.
-
-Should this use skb_inner_transport_offset() + inner_tcp_hdrlen() when
-skb->encapsulation is set?
-
-This also doesn't match this part of the commit message:
-
-  the repeated TCP header length is added to the byte count.
-
-[ ... ]
-
-> @@ -789,9 +862,37 @@ bool hinic3_tx_poll(struct hinic3_txq *txq, int budget)
->  
->  	hinic3_wq_put_wqebbs(&txq->sq->wq, wqebb_cnt);
->  
-> -	netif_subqueue_completed_wake(netdev, q_id, pkts, bytes_compl,
-> -				      hinic3_wq_free_wqebbs(&txq->sq->wq),
-> -				      txq->tx_start_thrs);
-> +	if (!netif_subqueue_completed_wake(netdev, q_id, pkts, bytes_compl,
-> +					   hinic3_wq_free_wqebbs(&txq->sq->wq),
-> +					   txq->tx_start_thrs)) {
-> +		wake = 1;
-> +	}
-> +
-> +	u64_stats_update_begin(&txq->txq_stats.syncp);
-> +	txq->txq_stats.bytes += wire_bytes;
-> +	txq->txq_stats.packets += wire_packets;
-> +	txq->txq_stats.gso_bytes += gso_bytes;
-> +	txq->txq_stats.gso_packets += gso_packets;
-> +	txq->txq_stats.gso_wire_bytes += gso_wire_bytes;
-> +	txq->txq_stats.gso_wire_packets += gso_wire_packets;
-> +	txq->txq_stats.wake += wake;
-> +	u64_stats_update_end(&txq->txq_stats.syncp);
->  
->  	return pkts == HINIC3_TX_POLL_WEIGHT;
->  }
-> +
-> +void hinic3_txq_get_stats(struct hinic3_txq *txq,
-> +			  struct hinic3_txq_stats *stats)
-> +{
-> +	struct hinic3_txq_stats *txq_stats = &txq->txq_stats;
-> +	unsigned int start;
-> +
-> +	do {
-> +		start = u64_stats_fetch_begin(&txq_stats->syncp);
-> +		stats->busy = txq_stats->busy;
-> +		stats->skb_pad_err = txq_stats->skb_pad_err;
-> +		stats->offload_cow_skb_err = txq_stats->offload_cow_skb_err;
-> +		stats->map_frag_err = txq_stats->map_frag_err;
-> +		stats->unknown_tunnel_pkt = txq_stats->unknown_tunnel_pkt;
-> +	} while (u64_stats_fetch_retry(&txq_stats->syncp, start));
-> +}
-
-[Severity: Low]
-Is it safe for the xmit path and the NAPI completion path to share
-txq->txq_stats.syncp as writers? hinic3_send_one_skb(),
-hinic3_tx_map_skb(), hinic3_tx_csum() and hinic3_xmit_frame() update
-txq->txq_stats.syncp under the netdev_queue _xmit_lock, while
-hinic3_tx_poll() updates it from hinic3_poll() in softirq without
-holding that lock. include/linux/u64_stats_sync.h requires writers on
-the same syncp to be mutually exclusive. Otherwise a lost seqcount
-update can leave 32-bit readers spinning forever.
-
-The Kconfig dependency on 64BIT makes the seqcount compile away, and
-the two paths touch disjoint fields, so this is latent today. That
-also means syncp provides no protection on the supported builds. The
-counters are plain u64 updated with ++ and += in
-hinic3_send_one_skb(), hinic3_tx_poll() and hinic3_rx_poll(), and read
-locklessly by hinic3_get_stats64(), hinic3_txq_get_stats() and
-hinic3_rxq_get_stats(). Those are plain C data races that KCSAN will
-flag, and nothing stops the compiler from tearing the accesses.
-
-Would it make sense to give the submit and completion paths separate
-u64_stats_sync instances, and to convert the queue counters to
-u64_stats_t with u64_stats_inc(), u64_stats_add() and u64_stats_read()?
-The per-queue netdev-genl stats added later in this series read the
-same fields, so they would need the same treatment.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_netdev_ops.c
-> @@ -816,8 +816,7 @@ static void hinic3_get_stats64(struct net_device *netdev,
->  			start = u64_stats_fetch_begin(&rxq_stats->syncp);
->  			bytes = rxq_stats->bytes;
->  			packets = rxq_stats->packets;
-> -			errors = rxq_stats->csum_errors +
-> -				 rxq_stats->other_errors;
-> +			errors = rxq_stats->other_errors;
->  			dropped = rxq_stats->dropped;
->  		} while (u64_stats_fetch_retry(&rxq_stats->syncp, start));
->  		stats->rx_packets += packets;
-
-[Severity: Low]
-This isn't a bug, but the commit message doesn't mention this change.
-hinic3_get_stats64() used to report csum_errors + other_errors as
-rx_errors. This patch drops csum_errors from rx_errors, and it is the
-same patch that adds the first csum_errors writer in hinic3_rx_csum().
-
-Commit 0f00324913b4 ("hinic3: Read the queue counters once per
-u64_stats retry loop") kept rx_errors as the sum and left the checksum
-error accounting to the commit that adds the writer, so this is where
-the decision is actually made. Frames that fail the hardware checksum
-are still passed up with CHECKSUM_NONE rather than dropped, so leaving
-them out of rx_errors may well be intended.
-
-Could the commit message describe the rx_errors change and say where
-hardware checksum failures are reported instead?
+Would it help to say in the commit message that VFs are excluded on
+purpose, and why?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796348433.git.gongfan1%40huawei.com
