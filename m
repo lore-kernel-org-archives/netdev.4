@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464608;
-	b=v3d1GJb+YQ+sbyXJjWGW6OBZNlMPffCqM2cOoAC2TgGOsPEpAXKTgQub17KUdqFAORaN
-	 9D47ZmbFo7hvL+N2eKdXkgieq1PrM0+LjUJC+noBCJjPN6d7XI9zYzliMPDkxVUxzaSp3
-	 KGrbi6fOUCk8m1CI6TXJMl0QbAMbasM0pd+85cr3t+BVqo4WXlIbq8tVtL+GlzUavHv/2
-	 KsBxgpwKAmElyC3b7waEYpNHmH+Er4M6YVbY7miGVUvfAJ2jHo8Pt+24bMzYhpbVcPGeN
-	 xD5nM59MUzRKu4rzR71IP7N7vVaT0dVV4IEct4Hl0A9RVXH2ZtNtsbKlTYRJlb+4Chg==
+	t=1796465079;
+	b=jJVg+bou2AzaJkvre0ZJwLZxSUDhtC6QAShqpGfPZLn+JWi5qmEnUPyRlJzJsS+2yYTp
+	 tKPqdRZq91b3l/Gu24DqpBxz8Wa55hcLM4n72Ka+IeiTWAke5qVGHoZxlk6GzeA9zlDtx
+	 6G7IC7tq5uAVNQzeXiiVNt8R/4aZH69BcoXwVZ/+LbTecFgjN5jt5N5STll1jRym7Y1BC
+	 yiGcJ7a7/W/SGuS2rWPK+ma8X9RHS3XCsoh/S2c4FXyIjqECOfMzpJZRFiMJRlEftbYtv
+	 kGntRROhtr2vTdrR8dF0fFt1XWGeIPTsmGxEoj0HyqrxD+3RHPp+v3TSi9s4ZzzdzTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464608;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sXRXLImCFVTGFAwWUf3PPCaA9M9NKUEJ23R114vAKJ8=;
-	b=QoMUnJWPVnUXwPQgVS8vS/G0MlGVLMN76TdHdUYAYbxOTtbQSLQ62o6mElNnteqpfu14
-	 LG1KuKZyABkkrn1FEHKlvIyjvBfzs5WBYRuJRc+8gJ93OqkoiwutdwyY0A4L46EsDAOii
-	 Z0umVeHgu1f7RoAsxzMdtwappRC28lwfB59ucb+jPV+49GbCGB5BNsdiEicIDefjae/pX
-	 8ErwQe5koDQgP5wWVD5e3BdLS4/ziJVeMjHZUlH/+QGNfjjSgRJRm8LpXYBiFpVUkAOoB
-	 eza9ICLw5RvNv1/+RTxRyJKmJ/zsykNrkwwf6zVNuUR+pV0GfbWyuFiY36f4y4f6ZlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796465079;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2mWwQZgyokGNjTG7P7WOJEgB5tLCEvrlz6w89oXTTAk=;
+	b=Aj07UXUG0EdzDQFkLUjaCtyDmS8r1R6ur2RMYPB7VZ9X1MY/Jf84/3OT0V8vVJHt6VpE
+	 e3XOnzOI2pPOUxtAw5cxKHg5OMAePVIEzAtGfbsduwU2vq+qWKPk8/X6ljQcQ4JFYNezr
+	 sEDfIDFWBjoTZteotaUVVgt9w9QKz6zJemVQGqtyiLzd0kMoZRWoDIwoam8SahIlc1PDG
+	 A+VTnC2xuJMpk5gXZCud8lC5TsNk3rNgjBlG1uXHG2EjG4Wly6upufie9DPaGTfUbWF+p
+	 Gnrga8RNVB62I8LSn+iK8sAbrsVyJHSXvNpvvgtw2RpTKqLgxj/hMxzjY02JLFaSeyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nbd.name;
-	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=ceQ0Zfy4;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XU2sr/CO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787FA606A322
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 09:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 787FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D930606A32F;
+	Sat,  5 Dec 2026 10:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=ceQ0Zfy4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
-	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=sXRXLImCFVTGFAwWUf3PPCaA9M9NKUEJ23R114vAKJ8=; b=ceQ0Zfy4tH68/qjhX115XRckp0
-	Glb4vjE5Z41MGUHeQACfmrTsIEuFXrRU7glZMJT/4uMMSTCNj2uSN9j1H9Af7hu17HQVs3FUMipUP
-	VcoSFAGRUrFlUNjN5PamkcynVE02gbMtn24E6uY75f4irMR95sX7O0z7D88guOkFtcg4=;
-Received: from p5b01570e.dip0.t-ipconnect.de ([91.1.87.14] helo=nf.local)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <nbd@nbd.name>)
-	id 1xZmVW-00DOCN-0E;
-	Sat, 05 Dec 2026 10:56:42 +0100
-Message-ID: <5ce91875-a600-4c5a-aab3-93351a94dd5f@nbd.name>
-Date: Sat, 5 Dec 2026 10:56:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XU2sr/CO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9C91F0092B;
+	Sat,  5 Dec 2026 10:04:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796465079;
+	bh=2mWwQZgyokGNjTG7P7WOJEgB5tLCEvrlz6w89oXTTAk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XU2sr/COxpweUJhYrqLaVNvic5OGgdRrjShOa/l5qwp/FmnhuLBa3sLU+KreYmsea
+	 kE9HuSUFyyjZOGL/+qtsb2Okkc9D5hwtjMFIDyJpIBYRemf98kGgsj3tGR5grZ5uNi
+	 4xnZAlOOGX+vf++1TF8hLnrfRVy+YS7aRqQSic6XuydVA3iVRszXIuwKK9ocs+JAqF
+	 1DYzKc23KqOmgUlyp3gTj6m2Jy0d+My6nCFfIiWVCMJsgkZtSOX533Ql+RwsXuJYaQ
+	 xH4Gqz1JAN6/IIblRQng66/UleefnxRt9lks4b/MojG2s8GwWwAHeCnNwbjXg8WTom
+	 BgUWH3Gfifumg==
+Subject:
+ Re: [PATCH net-next v2 1/2] cxgb4: size the MSI-X interrupt name buffer
+From: netdev-bot+sashiko@kernel.org
+To: chenaibing@cmss.chinamobile.com
+Cc: willemdebruijn.kernel@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Sat, 05 Dec 2026 10:04:38 +0000
+Message-ID: <179646507830.3146.3301012771345266876@kernel.org>
+In-Reply-To: <20261204094816.116-1-chenaibing@cmss.chinamobile.com>
+References: <20261204094816.116-1-chenaibing@cmss.chinamobile.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,54 +62,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [net PATCH] net: Segment CHECKSUM_UNNECESSARY GSO skbs other than
- fraglist
-To: Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Alexander Duyck <alexander.duyck@gmail.com>, netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- horms@kernel.org, kernel-team@meta.com, kuba@kernel.org, tactii@gmail.com
-References: <179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa>
- <willemdebruijn.kernel.2de9d4f8c5034@gmail.com>
- <ce3e6832-ca9f-4e91-8302-b5bd7cf2f178@redhat.com>
-From: Felix Fietkau <nbd@nbd.name>
-Content-Language: en-US
-Autocrypt: addr=nbd@nbd.name; keydata=
- xsDiBEah5CcRBADIY7pu4LIv3jBlyQ/2u87iIZGe6f0f8pyB4UjzfJNXhJb8JylYYRzIOSxh
- ExKsdLCnJqsG1PY1mqTtoG8sONpwsHr2oJ4itjcGHfn5NJSUGTbtbbxLro13tHkGFCoCr4Z5
- Pv+XRgiANSpYlIigiMbOkide6wbggQK32tC20QxUIwCg4k6dtV/4kwEeiOUfErq00TVqIiEE
- AKcUi4taOuh/PQWx/Ujjl/P1LfJXqLKRPa8PwD4j2yjoc9l+7LptSxJThL9KSu6gtXQjcoR2
- vCK0OeYJhgO4kYMI78h1TSaxmtImEAnjFPYJYVsxrhay92jisYc7z5R/76AaELfF6RCjjGeP
- wdalulG+erWju710Bif7E1yjYVWeA/9Wd1lsOmx6uwwYgNqoFtcAunDaMKi9xVQW18FsUusM
- TdRvTZLBpoUAy+MajAL+R73TwLq3LnKpIcCwftyQXK5pEDKq57OhxJVv1Q8XkA9Dn1SBOjNB
- l25vJDFAT9ntp9THeDD2fv15yk4EKpWhu4H00/YX8KkhFsrtUs69+vZQwc0cRmVsaXggRmll
- dGthdSA8bmJkQG5iZC5uYW1lPsJgBBMRAgAgBQJGoeQnAhsjBgsJCAcDAgQVAggDBBYCAwEC
- HgECF4AACgkQ130UHQKnbvXsvgCgjsAIIOsY7xZ8VcSm7NABpi91yTMAniMMmH7FRenEAYMa
- VrwYTIThkTlQzsFNBEah5FQQCACMIep/hTzgPZ9HbCTKm9xN4bZX0JjrqjFem1Nxf3MBM5vN
- CYGBn8F4sGIzPmLhl4xFeq3k5irVg/YvxSDbQN6NJv8o+tP6zsMeWX2JjtV0P4aDIN1pK2/w
- VxcicArw0VYdv2ZCarccFBgH2a6GjswqlCqVM3gNIMI8ikzenKcso8YErGGiKYeMEZLwHaxE
- Y7mTPuOTrWL8uWWRL5mVjhZEVvDez6em/OYvzBwbkhImrryF29e3Po2cfY2n7EKjjr3/141K
- DHBBdgXlPNfDwROnA5ugjjEBjwkwBQqPpDA7AYPvpHh5vLbZnVGu5CwG7NAsrb2isRmjYoqk
- wu++3117AAMFB/9S0Sj7qFFQcD4laADVsabTpNNpaV4wAgVTRHKV/kC9luItzwDnUcsZUPdQ
- f3MueRJ3jIHU0UmRBG3uQftqbZJj3ikhnfvyLmkCNe+/hXhPu9sGvXyi2D4vszICvc1KL4RD
- aLSrOsROx22eZ26KqcW4ny7+va2FnvjsZgI8h4sDmaLzKczVRIiLITiMpLFEU/VoSv0m1F4B
- FtRgoiyjFzigWG0MsTdAN6FJzGh4mWWGIlE7o5JraNhnTd+yTUIPtw3ym6l8P+gbvfoZida0
- TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
- GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
- cL98efvrjdstUfTCP2pfetyN
-In-Reply-To: <ce3e6832-ca9f-4e91-8302-b5bd7cf2f178@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 04.11.26 09:02, Paolo Abeni wrote:
-> I understand fraglist GSO has some use-case, but I'm really wondering if
-> it's really worthy the pain?
-> 
-> I'll personally think we should consider removing it entirely.
-Last time I measured, fraglist GSO was a significant performance 
-improvement for routing on a wide range of embedded devices. If I 
-remember correctly, it was >10% throughput improvement under full load.
-I would really like to keep it.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-- Felix
+Low priority / nit picks for your consideration:
+
+- [Low] The commit message for "cxgb4: size the MSI-X interrupt name
+  buffer" gets some of its arithmetic wrong, and it leaves out a user-…
+
+--
+
+cxgb4: size the MSI-X interrupt name buffer
+
+This commit grows desc[] in struct msix_info from IFNAMSIZ + 10 to
+2 * IFNAMSIZ + 11 bytes. After the change, the snprintf() calls that build
+MSI-X interrupt names in setup_sge_queues(),
+cxgb4_port_mirror_alloc_queues() and alloc_uld_rxqs() can no longer
+truncate. This fixes the -Wformat-truncation errors in W=1 builds with
+CONFIG_WERROR.
+
+Link: https://lore.kernel.org/oe-kbuild-all/202604141419.a4vuNBN7-lkp@intel.com/
+
+> The MSI-X interrupt names are assembled with snprintf() into
+> adap->msix_info[].desc[IFNAMSIZ + 10], from adap->port[0]->name (up to
+> IFNAMSIZ - 1 characters) plus a suffix and a queue index:
+>
+>   "%s-Rx%d"        needs IFNAMSIZ - 1 + 3 + 5 + 1 = 24 bytes
+
+[Severity: Low]
+The new size looks right to me, but is the 24 byte figure for "%s-Rx%d"
+correct?
+
+In setup_sge_queues() the queue index is a plain int:
+
+	int err, i, j, msix = 0;
+	...
+	snprintf(adap->msix_info[msix].desc,
+		 sizeof(adap->msix_info[msix].desc),
+		 "%s-Rx%d", dev->name, j);
+
+So %d can produce up to 11 characters, and the worst case is
+15 + 3 + 11 + 1 = 30 bytes.
+
+If the format only needed 24 bytes, it would fit in the old 26 byte
+desc[] and would not warn. But the first compiler error quoted further
+down is for this format, and it says:
+
+>   cxgb4_main.c:1074:48: error: '%d' directive output may be truncated
+>     writing between 1 and 11 bytes into a region of size between 8 and 23
+
+The 5 digit assumption only holds for "%s-mirrorrxq%d", where i is a u16
+in cxgb4_port_mirror_alloc_queues().
+
+The changelog also presents this only as a build failure. Doesn't it change
+runtime behaviour as well? Before this patch, alloc_uld_rxqs() could
+truncate the name at runtime:
+
+	snprintf(adap->msix_info[msi_idx].desc,
+		 sizeof(adap->msix_info[msi_idx].desc),
+		 "%s-%s%d",
+		 adap->port[0]->name, rxq_info->name, i);
+
+Take a 15 character port name, the "iw_cxgb4" ULD and a two digit queue
+index. That needs 15 + 1 + 8 + 2 + 1 = 27 bytes, so the old 26 byte buffer
+cut the name off before it reached request_irq(). With this patch the full
+name shows up in /proc/interrupts.
+
+Could the commit message correct the "%s-Rx%d" arithmetic and mention that
+some IRQ names in /proc/interrupts will change?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204094816.116-1-chenaibing%40cmss.chinamobile.com
