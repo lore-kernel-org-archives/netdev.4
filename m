@@ -1,73 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796475543;
-	b=HlC/VdlSuLKYonTg0eMxnSngXaQF8Rhk6ZZQUd8X86KE/qVrID3uUMYv+Eg6SKE+RvAe
-	 Dfdk7RtOqejRa42FfJuTFEU4pW4yHWs50NZSF4lt7RXCM5mr8Bl7Uogbh+hi+gr6NNDIh
-	 +p1kvTktKasumF87yxiCapJImDw85CJemJFUwTdiZXWd4+GwgiStIu53y19K5aWG788mH
-	 w1+t2usDXmPvC55HdrJEfnqZiM8fILe3EaEgIVJRxIky77GFapwtGsn4Tg8TNUaj0jH7/
-	 ZsHemRoNH9HDVB9M70VY6te9DaBhQ138DGqR0fdHE6G06+DONAZj4QOtsbC8MbG2Ahw==
+	t=1796475705;
+	b=nZg0qWmFh/9/g586b3pywL09su0vn38kBYsn19sZrbbHXwGdcmbb/GWNf0O8xggunUQp
+	 unmcbmbNGc78g15CkO+uYUPLQwh5mRkVoV2ZqNp29rVYZA1e36a3j0kZJRFZsMnOAEtUP
+	 yq48m5H/1z3fcSF0MpB8CFzbDR+DpiRBnxICXuH2zwVx+S6g6JnokVQQI3rCsjt7utSeD
+	 58spoqu0vcQ0X5MohrD/FoNsfIYw9mOCwVVeWfVcHfys/ztsZihNe6V9aeeIdbX+NRun9
+	 Ya5SN6gQOezsoJ2mrZtrvxpEFeVZufzJ+FotelU2O20NTooEplKPmPixQD0T0rHHb9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796475543;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GDT4w87avzLie3+4EZiatu517BTNuK99qC0Cseio+wc=;
-	b=oeZsfOKvpGlaavVZkfsY8ITKplldCgOqY7IX1JlPTOYcVGxR0W3LukLQ8F0llk8kEf30
-	 emLUJqjr4EoaSDBMLhGEaHnmrbL7xYW/+c2JxsqZIU9wT9998kOj6QtHeTpGUcIrL7Fh2
-	 JDyQarZ7f59HwBQ5PCrBqqzBOhBM7yro7hUaFdlvhq7wDeYf/MOHWXMtpKJQIv0ldYr1N
-	 E4jasOVq3YbtzhAAB9Io8wBPAzW2GlCGDhS4BGeN2z2MJvNxAlZ/zdJT56tnPNEMEHeTy
-	 VEPf9JyUih1vwhMdbLSRLztX1AYgXNUnYDEN4URmaLYE1D6SAc7c/bEG8DKkM4mrvyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796475705;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Pe0jet8ZYewS/qk3+X1o/UH/DQSVBBu/HtOz28ma9Tk=;
+	b=knrddRn+4HIbApBGgUNz7wQD0QI55xjx/Ni907NoPMldbp5gOfmOmGvNJeRPk+bH+Kkm
+	 lwkzzJQNDiS59b1R0VZYCvJl/mSaCRz3IJRAK3cg0B05TGuXrUSvl39RNO+QObMr0PXna
+	 rNmAHHPeP54QVkgCGARIQcA/d+f7N/VaDp4jxMZ+8Ui2w58Ol0kZEc8m5FJWxZLRN+6G4
+	 P+ikQgvoTq/vCAyFq3YBVSSNGFGl2SSUQTEqbgO7HDnzdPUUJ0PqBU/1Y0YwABNKNrvCq
+	 KBhXAkPpaFVUrkeRZalpuEx5cRUW1MCcuGjgMgCWFchpEXT5d2PEkYCxHcNnVWP62Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+zeperW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6a2pUMn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C76606A32F
-	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 12:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CEA9606A322
+	for <netdev@vger.kernel.org>; Sat,  5 Dec 2026 13:01:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+zeperW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 986BA1F00A07;
-	Sat,  5 Dec 2026 12:59:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6a2pUMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C57C1F00A07;
+	Sat,  5 Dec 2026 13:01:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796475543;
-	bh=GDT4w87avzLie3+4EZiatu517BTNuK99qC0Cseio+wc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=i+zeperW4qJeiIkN65CuymGjGaQ2Go+xlXLneL4W3Butpkr2d8Z8odHwKHGNNodr7
-	 dWCK4dpDNcLG6fceMk6WBvlfXP5OYQoa8HMP2Syu3DNb7v9y966svKSIDrYW3gJecS
-	 KD6ig04aAAEh8lJWOsdAGLklp7JBvCLC+FBa3BRzaMqB27hwxj9VUqD6Yr195bXRCU
-	 sLlFy/Do6+lqx+bdhyqybHc7DiBElmic5cJomyf0yILyr5MmLnmrraWcOgnzFItOgp
-	 UCTt+t1ksW4I4/C1QJa2L4EE4SZlyf3WXREVmCg9sjwLVlABnDZqpJCYj9DGFXDFs+
-	 xva5bgJL60zww==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 1FD13780043;
-	Sat,  5 Dec 2026 07:59:02 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 07:59:02 -0500
-X-ME-Sender: <xms:lQoUawTsWDPK6vBM7JlQd3rOmjQ3ngShIMMC7RoBhNkUrluiiAQ4vQ>
-    <xme:lQoUa4npJqg_DNFfnre-0oy7O_ov21S0lPLNoSnx50GRhNRKQY0rB_HBQ1CkKZd0C
-    pcAlWfukTusZixEyowggu8CbjKnyxby5g8A9xWS3bku9tupCO2ruupF>
-X-ME-Proxy-Cause: dmFkZTFNbEYNDSys5Jqq3V5AAamP8bL6x0JgQMNfTGwCESuQl1BfSfiL+hZ4zCwDdch+T6
-    7Ld5Qlb+Ea8ifn04mVMxrKxnQGSB7sS75I/s4Li3gsTrl96Hp4kiFpm0SmGW6/RcKCr63w
-    cAvm9TEXZaBKO1uzIPq9DTOgbUcW7mausTDC5/a07HzpgKEeyIbNLZ0lv+fLv53H4A2Sum
-    aFTEjt3+xL+bOZPLAmO8G4Gx/Uk+bemb1lKj2kWfEU7zJFWv8qLcM92FnYJ8xiTxxHh4Ai
-    sPaiAPffACNAF/Ef2DiKHuNsLaR17rzUXUJnXh/9saijyMB/pLdO59m3LCpuEZXE0KY4jZ
-    T2YPEWzLzETRFtiVjetZ8wZHJUfuYE5xyCh5qGBsxY6V0BNHC17geIIBqjZ3jP50Z1Ceqr
-    YXz2sUGHUROPEBYcMKlDx4y46jO1oRl3vZwIhqLX53bx0qUmNSElwOdIgnrQcFiWrNhtI0
-    Hmg0yvdoT0lpegQzzbr70mXVc4pYgqO2Hv4YL4Q1b+FHa2QTm1ymmWnEvTNhlrQGUt7GxR
-    hFWzv6AQXs3JdVEGy9qjM71gK9BDX8y5Ecs0aFoIceO39ilFxLzmx6WonKCneoY6uweJcl
-    R8D0dB7gujEy0VIbFpEvjs8et5uh6kqPiNrg83Sx9neBVFRMRSc+PcvrGwFQ
-X-ME-Proxy: <xmx:lgoUa6rxGtjw-tvVwZFcGfzdqTj06mQOlZUi8SOwrnmDr4GtfpoBrw>
-    <xmx:lgoUa8noeTs5jbg7WGL8Akp5Nf6EGTbi4JUjCOScdnLFtN6cofmjdA>
-    <xmx:lgoUa3vzFQorGZJiwhC-iOMFo-mxHZ_BgdaZ2z0QQqD80pPzTKwAeQ>
-    <xmx:lgoUazc-WZUdPdBMTMYrlbGfC-OaT_srM09r39ZSjv1yo5abk8_lHw>
-    <xmx:lgoUaxY6YaB0mHDwUmH5Z3tnHN0VZb_zCZGWh0FEVr_t439JxwJaC-nG>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id D2941F60088; Sat,  5 Dec 2026 07:59:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796475705;
+	bh=Pe0jet8ZYewS/qk3+X1o/UH/DQSVBBu/HtOz28ma9Tk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q6a2pUMn8f2SzjMTemQnc8skrK6zGSEowdMFx1d2TA1lZsgE2v+oQ8g0AwfyKBAVq
+	 JiDb/1y/Q7L4/SfZ0WGMrks2dBYbBestrhSRhb8sLroxiN42wRcOzCVnNH5Y7tWwAg
+	 rKKPmMdWC79p7NZsujuUUMMF3TZch6Yw2dnOz3S6lKuGA1krwqOX4eVSjnKTPsjbL9
+	 4LhOVOJyhvZRtuQmsVbZB+Uw7pE5D8VMtzto9zwOG37RjqOi5c3OXGeU+YWVC0VmQb
+	 pnrbxvQO1QtzrIvW4mpTuXayU68drnhv3Gwt3jXlqnxQL6h07xnjNcjUduc8IlTp5e
+	 PIpj9FvqJyidQ==
+Subject: Re: [PATCH net-next] net: sparx5/lan969x: hold mact_lock while using
+ a MAC table entry
+From: netdev-bot+sashiko@kernel.org
+To: daniel.machon@microchip.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, kees+treewide@kernel.org
+Date: Sat, 05 Dec 2026 13:01:44 +0000
+Message-ID: <179647570400.3146.1153202833157638420@kernel.org>
+In-Reply-To: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
+References: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,67 +64,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXtvP6W0pl4R
-Date: Sat, 05 Dec 2026 07:58:41 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, netdev@vger.kernel.org
-Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
- sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, nhudson@akamai.com,
- linux-kernel@vger.kernel.org, mason@kernel.org
-Message-Id: <20261205012513.15379-3-mason@kernel.org>
-In-Reply-To: <20261205012513.15379-1-mason@kernel.org>
-References: <20261205012513.15379-1-mason@kernel.org>
-Subject: [PATCH bpf 2/2] bpf: Keep skb->transport_header for ESP offload
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-A decap with bpf_skb_adjust_room() corrupts a non-GSO packet if ESP still
-has to encrypt it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The transport header has to stay at the ESP header until esp_xmit() runs.
-bpf_skb_net_shrink() checks for ESP on GSO packets, but not on others:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-    sch_handle_egress()
-      bpf_skb_net_shrink()        /* decap of IP | IP | ESP | UDP */
-        bpf_skb_clear_encap()     /* transport_header: ESP -> UDP */
-    validate_xmit_xfrm()
-      esp_xmit()                  /* writes the SPI over the UDP header */
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The fix used here is to check for a pending ESP offload on non-GSO
-packets too.
+- [Medium] The patch fixes a real memory-safety bug, but its routing
+  understates that.
 
-Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
-Fixes: 33be492c2e23 ("bpf: Use the inner transport header after a decap")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- net/core/filter.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+--
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 892e20291283d..001837ff24eb6 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3880,9 +3880,15 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
- 		shinfo->gso_type |= SKB_GSO_DODGY;
- 		shinfo->gso_segs = 0;
- 	} else {
--		/* For non-GSO packets, clear encapsulation if decap flags are set */
--		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
--			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK))
-+		struct xfrm_offload *xo = xfrm_offload(skb);
-+
-+		/*
-+		 * For non-GSO packets, clear encapsulation if decap flags are
-+		 * set, unless ESP still has to encrypt the packet.
-+		 */
-+		if ((flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
-+			      BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) &&
-+		    (!xo || (xo->flags & CRYPTO_DONE)))
- 			bpf_skb_clear_encap(skb, off);
- 	}
- 
+net: sparx5/lan969x: hold mact_lock while using a MAC table entry
+
+This patch keeps mact_lock held in sparx5_add_mact_entry() and
+sparx5_mact_handle_entry() for as long as they use a software MAC table
+entry. find_mact_entry() no longer takes the lock itself and now asserts
+that the caller holds it.
+
+> In the first gap, the MAC table pull can reap the entry as aged,
+> because MAC_ENT_LOCK is not set yet. In the second, the FDB work can
+> delete it through sparx5_del_mact_entry(). For a host entry, whose port
+> is a PGID, the reap also indexes sparx5->ports[] out of bounds.
+
+[ ... ]
+
+> This is in preparation for LAG support, which follows in a later
+> series.
+
+[ ... ]
+
+> This does not fix a regression, so it is targeted at net-next.
+
+[Severity: Medium]
+The code change itself looks correct. Should this go to net with Fixes:
+tags instead of net-next, though?
+
+The gaps described above look like use-after-free bugs in the existing
+code, but the commit message doesn't say so.
+
+sparx5_add_mact_entry() is called from the FDB work on sparx5_owq.
+sparx5_mact_pull_work() runs on sparx5->mact_queue. These are different
+workqueues, so the two can run at the same time. Before this patch, the
+add path could race with the reap like this:
+
+CPU1 (FDB work)
+sparx5_add_mact_entry()
+    list_add_tail(&mact_entry->list, &sparx5->mact_entries);
+    mutex_unlock(&sparx5->mact_lock);
+    sparx5_mact_learn(...);
+
+CPU2 (MAC table pull)
+sparx5_mact_pull_work()
+    /* flags == 0, neither MAC_ENT_ALIVE nor MAC_ENT_LOCK set */
+    sparx5_fdb_call_notifiers(SWITCHDEV_FDB_DEL_TO_BRIDGE,
+                              mact_entry->mac, mact_entry->vid,
+                              sparx5->ports[mact_entry->port]->ndev,
+                              true);
+    list_del(&mact_entry->list);
+    devm_kfree(sparx5->dev, mact_entry);
+
+CPU1
+    if (mact_entry->flags == 0) {
+        mact_entry->flags |= MAC_ENT_LOCK;
+
+The final read and write of mact_entry->flags then touch freed memory.
+
+Host entries are added from sparx5_switchdev_bridge_fdb_event_work() with
+sparx5_get_pgid(sparx5, PGID_CPU) as the port. For those, the reap also
+reads past the end of sparx5->ports[] before the free.
+
+The pull path has the same problem. sparx5_mact_handle_entry() read
+mact_entry->flags & MAC_ENT_MOVED after dropping mact_lock. By then,
+sparx5_del_mact_entry() in the FDB work could already have done list_del()
+and devm_kfree() on that entry.
+
+Normal FDB add and ageing activity can reach both paths. Would it make
+sense to describe them as use-after-free and add tags like these, so that
+stable kernels get the fix even though the LAG series also builds on it?
+
+Fixes: b37a1bae742f ("net: sparx5: add mactable support")
+Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56%40microchip.com
