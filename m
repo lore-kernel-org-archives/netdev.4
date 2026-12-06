@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565120;
-	b=4FKDxfFmFcSQ7FGCbyLmbp/aZzdorcbziGBteP1bO9s1ob3uDWesrWohx/2lLLEKKwJg
-	 0QWNh9t/Zin/pwjhHQ0koKr2miMKms1rAAvECaA7eqWQAoyBctcyKnxlNzHahnq949qpS
-	 YJhrOI421KqhFFkEq1zVlAmIFRDRO9EPeQV5cCx0uSMsfFTKGQb6OjbveTLMSYl2oRBAe
-	 rEvAT24IrmI7Xkjxf5GxqSLRvhPT3oJNIQM8NDLokU397Fan0RujvTrP538iN4p6Iedh6
-	 TUEaSPyvuClEggjsZiOV89ez+cYj1buA1dJG5onUUi8tSSO4s/Gkafc8Z7fddyvR9vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565120;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nX0XMR058o1QEbOLSbUKW0yl8yl48SkFQEywyZnVy5Q=;
-	b=dU+LIn+eUx1QYeXCJV/fd+y1u8J5m+cwddy6ifS/JbITPu28jVhWlxy3djkXy8z6porA
-	 LHmhHcPXidey7EziNHYEIjHBKOrBc7TuAi97vfYVaSabdUfANRy4fRfxcCnLQn+tY52tX
-	 uZ33E6rcZT5OM3yvsEAordAGZSgXWyXAadBN2REVip1mBqcPr4Ynz0yIXIlc6Ev4lNO7l
-	 4kNaZmCba73x18AvOpgHLrckKc+rOmJLE/2VjIffQlPZaECfNBVQLDBJpl5e5lRMpQOpv
-	 HsyKj75UVu5XJyDhsBaZ8OZprZHcJJSQcnO90xTWWviSmPH51eC3mX6FhQJNK7eMkMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ItpKUxnJ;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796565390;
+	b=JEluf83NwPUW0bn/bfZOzVZOM1dyTAKK14aX+Tvq9cgUj92YqvbCpWbWrFeMuOwaci90
+	 /kIFA4qXNVujZf7MAhnXz7VHUamIC5a1t5yRFUmSBC6FC+onV5UPSqjbkHXNJhkGjZuIG
+	 kilZbztdzg7gqJh8hlyk4O5JqP+oQ78Z+Gfzm1KF1NrUymXbQzIuSwGoGTbU6TD7dZTzA
+	 3MuBbGKJ0DMSoiRhPYlpUYmpya2n8XvW0nx7HtW0RNO599ZmpXIDR4UImeA5ICIvo/8zA
+	 LqStydUlMI8As4CQ2GS/N5ow2rKByVlF45GFa7kCBaR6Ggl3kz8SMOURQeIeeEhkiSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+	b=NFPdn6DbsjcnW1JwdhqYz7k0UmAJuc8CaKL9ldvzb9WlHLOcdqcnr4d4gFEU+69ZEcmd
+	 PcmHH35C6NmKDE8LrkyeUguqHa+lZfEcjxRFxG05Txjm1tXSmu/hHZiMjQNEAgWEbGanL
+	 jcqp7RHw8Ahm4giQR9LEOmbG27bQy3ytJGiojMzUNj927nsX4VEoGfSiDpk2XFctBmg6S
+	 TaP3BGOhczgDhHhUlIaafKpUj+2QOCIlV3ibz3svA8/EFuvZntrqTxrHXxggzHMZGlZjZ
+	 RU7QiDyb1gLYVBStTaT7Qz+B+aNf9K0JdoEYNnknf8nM9aCrOItm3/E4vkMcTs0IsaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF1B606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 13:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF1B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5625C606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 13:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5625C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ItpKUxnJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8629ef8613aso975011a34.3
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 05:56:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796565389; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oLlpmVB119XYs9ujTFKYN6+gb7EhIHgaMWmCu31zHZW8ntv6A6QPyX4N14ViAbWvpJ
+         /XYrj2YWiUEKCUHR1QCDU4c8EkB6a1kzI5H9IQ6F0+A9j+q+UvcJDEqyKYjYWLB92YcA
+         b8NN6nqh2/W1Y1q/40/sFRcTw7yURPB+Cax14l6zQ7NdrarH5x7viPZcfMZBD4gyhcsU
+         ggSK7PZ3zA3V3mB9UqFFndsQscRfwUOIgG4CyZzDg+KHj7690VYiLwcpSRO6tPuzOJ0n
+         3z8fT2kdvHv0o1/+Zrwqo0DIZTi3qReZDE/SBVtnuSgUD0EyJrLFjSrnHb/bvHCQyYXX
+         sz8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        fh=QQXcs2vAPSn16dpggrZRakuodC6pFFtWX5efp26wccc=;
+        b=HgpamfZ5OULt3MiyQpUNzCae0SXMhHbHaV07EItbrj2iHuJA+FOCEKiqRMHUV1As6X
+         8816YuFeFdmTXycyDbFI0QCqTeEfFOvPb4v8Hx4JbBzq7jo5GjQ8XjgwXx1zMEZPuvru
+         HtHiNDWrcbntssH/DzWunIIr/j1m+0KhsI17UvhMXIXdXRyTBfCkSAayoRfmo0OV2BhZ
+         ZdBBKP5plU48ERcwtUX9X/d+1aW2LgbpSgP2PAEm3fVlKrWrZTCq0pZ4z0ErMnOMPUFF
+         Pr6st0VY6CHugFghFd8wttZswiFMCUTrJyyyL4gCcmYPYWgSpLyIIUfvqbei9xRwvmPx
+         gdXQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796565119; x=1828101119;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nX0XMR058o1QEbOLSbUKW0yl8yl48SkFQEywyZnVy5Q=;
-  b=ItpKUxnJZzukF02O7Emtw6HkRMAE3W1vITz9YVLoo3teeMSN+j2dAyos
-   qKqmf0a4xOD5dmc13ukUEteQVaP8lVDq3/oJwhXK0Lg6p3wQh2sSTqP18
-   76oMBSfvGFlJaM5Z4t6/E0TRpzdr79Hw2onKKJKbOLokjJVX2CBbbdJja
-   tXaBfsKPybXnXXMA4lRENLqD0gErEk7pCAS9mNmfG9i8z1xusEy0GElDY
-   +xixVCatFT6hxqF1jwGwXfiE/sUIAB6givO6DWudBxf8HKC0djkxRzI+G
-   EUQVcm4yqNMOdnlkE6G6SCRXR1UUZsAWMcr68bT2M2tUZuyDQsvH2MJ58
-   w==;
-X-CSE-ConnectionGUID: hCa51nFCReaeKjYAiVUK6g==
-X-CSE-MsgGUID: DCirKVg0RciIDVBBzkv3Hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5494045"
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="5494045"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 05:51:58 -0800
-X-CSE-ConnectionGUID: WblgEKFBSqGsWPw9+dkZ2Q==
-X-CSE-MsgGUID: tfeoAzIAQOuN8+wrINWm/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
-   d="scan'208";a="14943283"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 06 Dec 2026 05:51:56 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaCef-00000001nun-3eb6;
-	Sun, 06 Dec 2026 13:51:53 +0000
-Date: Sun, 6 Dec 2026 21:51:12 +0800
-From: kernel test robot <lkp@intel.com>
-To: David Yang <mmyangfl@gmail.com>, netdev@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	David Yang <mmyangfl@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect
- rules on bridge changes
-Message-ID: <20261206214303.3mqK1s6q-lkp@intel.com>
-References: <20261206022040.4020726-8-mmyangfl@gmail.com>
+        d=gmail.com; s=20260707; t=1796565389; x=1797170189; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        b=0Z8JwArI6UexZyRI3UiUZUD5QqnRdGD2ohXo7QgN+0vk4SGmnjopJgCs6LoynZlFzX
+         iwYYF2RnbM8GevOVubCQwH2cOo6ipizpwbWNVhB4P0o7qcYYQu6MufChpEnFoLp86hFd
+         EsnPZ1Pdieyf5gf9UShmKbkBwPAHyKPNrYpS3BQZN5NgMeKvxN4wwgcfV/vPAYRZip3b
+         pkdVpSXgiuVzEzVAXBFPJ3Zjx1XGQCvIVyW/zhJLLpy04I+qQsJmsCpKHNXSVPaKA6F/
+         fdGRMxwsNzzX0hhu/P3urT+1KTVobVk5btQ1tPPozcSX+cL+KxsGVEI3WeiNX5Ux238e
+         buwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796565389; x=1797170189;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
+        b=aRruzGAOBL+Itq/jsDI+T+wrK5Pv3DFsHK01opOQ6grxykw7C8nvMTHnvDqr1dd3Ef
+         0GaSybHMILhAw7BKy7/MV8wu93KVctnsHTN05gNxbOc1bSID47PtIVwDWGGj+4XQpSLT
+         2rFsg7xD6lKTdJrKVCd0rdVMYPHb+SXf0spn0bdE+24KtjCeegcg/oC1s0TdAzNCxwul
+         hz+cQOtqq1iRa3GkFmOVuCa4Y+3Zpg3W8/SfK13CK82fMEBr/QDtV4UhoXbtGwEnKMYV
+         gckDgbWUnUZJwZfPHZ5Qx9ifB0KpG1UUNj2AnRuNPYWXN/QJwGSPAqdkBVwwasXJVlwV
+         qjqw==
+X-Forwarded-Encrypted: i=1; AL+hErG49We/6xqG90W3bmLiNW/1lvQ/5q7NGBUm84e/cEzmulWuGMwR8YOu5/a6VtAeR2+mRzks9hs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8e9n4/Lr9GqPDay1mBDf09+G6DHCujRQihvWqB40afUP3UHpoK
+	5BnY261A+AsLq55B0pkQ5RhJyPtDZHNKJ2jMDdLS7VF95oDLAKvvCpNYq6/e+2DakohUsotPM+f
+	Ntd0c2oaEk3Z0FCD+r3aEUVcJEzbnADzLX+rC
+X-Gm-Gg: AZFdTZesyJ/vhR/32sVWF3zRJyLowR/aXL+1KeL5KxkrEkzUV8QTkzxTpiuRUZF5fqA
+	3wZrstAPnH6xzaEpeCgQkSqhR76G9wGDdXYsJTt5VSzyfNwv5wBCBE4eouBM62Tu+siG412VtG3
+	tvO62CeJJJ3wc8MlWaUH/tsuiNkrms3oq8NP5yOVlj9e6P/zWmodXrV6im6pDx8+47eE63enSt+
+	shT1EH/q7KrGNqH6rc05UxeCEDwAyLjES4+7RqdcXIZ0iXUbKCUbdzVYqEPy0UCFi3G0ysAkQHB
+	wPO3ywG0c/AHO0wU0h66GB/+qCoQZRMdADm3DssG0Lp5Lmbek3Q4wrNNHq85jck1zdp74ll2dzp
+	Fpw8KeTiOsQWiko7+a6YP1LARq3w1N+XAqBdu4EFalgtOC67+VG43j9T09A9ZXl0fKTQWn6RqRC
+	DfYxckZKC+aAWLwTCr4n8yDD4FqC8CU8a0k9EmcP5EYPJxOBYaOEcuTfrH
+X-Received: by 2002:a05:6830:2683:b0:80b:6f52:3629 with SMTP id
+ 46e09a7af769-863f891c5fdmr7973021a34.1.1796565389272; Sun, 06 Dec 2026
+ 05:56:29 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,67 +105,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206022040.4020726-8-mmyangfl@gmail.com>
+References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
+ <20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com> <20261130.185431.878720321458571811.tomo@flapping.org>
+In-Reply-To: <20261130.185431.878720321458571811.tomo@flapping.org>
+From: SeungJong Ha <engineer.jjhama@gmail.com>
+Date: Sun, 6 Dec 2026 22:56:17 +0900
+X-Gm-Features: Aa3M54qZMjeZuozwhmwN1Tq6p2x-by8hvN0JcOGl4Pe2WLhsaZeOjT0C5O1_H3A
+Message-ID: <CAGAB6641jTt-M4tQLHweGge69kq3urAehKJwwQn2QcXUWOCxog@mail.gmail.com>
+Subject: Re: [PATCH net-next v4 2/2] rust: net: phy: pass &Device to suspend,
+ read_mmd and write_mmd
+To: FUJITA Tomonori <tomo@flapping.org>
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+	aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com, 
+	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch, 
+	hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi David,
+On Mon, Nov 30, 2026 at 6:54=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
+ wrote:
+>
+> On Thu, 26 Nov 2026 23:08:33 +0900
+> SeungJong Ha <engineer.jjhama@gmail.com> wrote:
+>
+> >      /// Overrides the default MMD read function for reading a MMD regi=
+ster.
+> > -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Resul=
+t<u16> {
+> > +    ///
+> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
+vice::read`] or
+> > +    /// [`Device::write`] here deadlocks.
+>
+> As sashiko pointed out, genphy_suspend() also takes the MDIO bus lock.
+> Maybe say "methods that take the MDIO bus lock" instead of listing
+> them.
+>
+> > +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u1=
+6> {
+> >          build_error!(VTABLE_DEFAULT_ERROR)
+> >      }
+> >
+> >      /// Overrides the default MMD write function for writing a MMD reg=
+ister.
+> > -    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u=
+16) -> Result {
+> > +    ///
+> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
+vice::read`] or
+> > +    /// [`Device::write`] here deadlocks.
+>
+> Ditto.
 
-kernel test robot noticed the following build warnings:
+Agreed, I'll fix everything you advised in v5.
 
-[auto build test WARNING on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Yang/net-dsa-motorcomm-Remove-local-cpu_ports_mask/20261206-102032
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261206022040.4020726-8-mmyangfl%40gmail.com
-patch subject: [PATCH net-next v5 7/7] net: dsa: motorcomm: Recompute redirect rules on bridge changes
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20261206/20261206214303.3mqK1s6q-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd708029e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261206/20261206214303.3mqK1s6q-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261206214303.3mqK1s6q-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/net/dsa/motorcomm/chip.c:1520:3: warning: add explicit braces to avoid dangling else [-Wdangling-else]
-    1520 |                 else
-         |                 ^
-   1 warning generated.
-
-
-vim +1520 drivers/net/dsa/motorcomm/chip.c
-
-  1498	
-  1499	static void
-  1500	yt921x_acl_refresh_extack(struct yt921x_priv *priv, int port, int res, int res2,
-  1501				  struct netlink_ext_ack *extack)
-  1502	{
-  1503		struct device *dev = yt921x_priv_to_device(priv);
-  1504	
-  1505		if (!res || (res > 0 && res2 < 0))
-  1506			res = res2;
-  1507	
-  1508		if (res < 0)
-  1509			if (extack)
-  1510				NL_SET_ERR_MSG_FMT_MOD(extack,
-  1511						       "Failed to refresh ACL rules: %i",
-  1512						       res);
-  1513			else
-  1514				dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
-  1515					port, res);
-  1516		else if (res > 0)
-  1517			if (extack)
-  1518				NL_SET_ERR_MSG_MOD(extack,
-  1519						   "Could not reload some redirect rules due to skip_sw, they no longer work as expected");
-> 1520			else
-  1521				dev_warn(dev, "Could not reload some redirect rules for port %d due to skip_sw, they no longer work as expected\n",
-  1522					 port);
-  1523	}
-  1524	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best Regards,
+SeungJong
