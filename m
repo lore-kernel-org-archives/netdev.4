@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595464;
-	b=WqNlXwgMYG+ulQ69+n9ysaXX6FMJdkqEFTX/tOYF/kMGJHzbdFqYBlmK9jZ3/Tkh11nU
-	 rw/R3vNCNcfUQdBcJe455497X2yVefwmHQgY33yvecbFIgzha8OsRzWWmZ7DHXhym3hfC
-	 TWTCDE9qYXuwYcYcRPI9ua9ZMZp1vslnJEnTuqnk6hzZhsw7szB+yR+0540Pp6MxkOukC
-	 8Zlp7ykpnV6hakJ7vT7c6Oc1vzuVD+skCJcnmlCcO+apwLYnZi6V+Ntg4A3RJeMaqfE6O
-	 T0qVM/dNbtwU7eBhhV+VqIY1khvIEMWHh+k5RQ2PyIQtSZeMQD6j+xh5hAUZMPOwJIA==
+	t=1796595633;
+	b=VyJ+TtMDbgrKicErFhrdf+nQV2uyJA2L8mQsEZA1JDkjTFQjBeANvxcfvnxmJ9scjl72
+	 wDTgCJ3xmm0VYX7Yo0MQK3nya/lGVmLCWLqkAA40SudvKk6CbuGcwSHMJfNrcPn9pm4g3
+	 NPnsw0ZIJAxvpB7OlpwfrPLovUoO5XgEXhs69EvDf6GESOGmumLB3QeE5iz377o9IbmWo
+	 SUWrkClrR3KTLcsZeTvpFX+dhXeDoytEPW9S2cOfxrtY3M3Ed2zoGMz+KCuYE67nhGcPd
+	 8eNkcNFDKZA9uU+kZQaFiWvyeQnqxokGA0TbqAXZ3Vtu4dnVVV+bcuB5o0kgfjSSZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=GIDlVoBr8P9Awd7q8hP5g4LxL8/kclPAHBNBic2Stho=;
-	b=IBEBOFWEedCecJMEfbX61Hx3D/V8eeeK4j34mn+egUk0NWrHiKLhPeGSb646RO8g+Q/o
-	 2Oy0wJV9oiAOQ1agoLiXWHX9IrjsrtLLmbL7MLwzWjgfVC3J5dJgwZGyM4NDKsY13mF7R
-	 M4Gr8HtM2a1rtwjH6OEUI6FS4H7/rYKAk5+IGVCAhVcwaZkBrdkgIYOTyB+tpV77tYCYV
-	 ioBWtC4yHfb/HTS8CnGsrH8WYJYzDcexrv539UUunlh8mbgEPW9rE2O0/N1qRCrj82pud
-	 lSnOluq99VdnDxIhjqPSlFCT5Y4xqaps4ko+2VyjdIGOlZxZoeDNRO5BtiStAYKhyZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595633;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=RMubm+X+bOjAQhq5yhR/a+kfNpjb77dWx8E448A2S4g=;
+	b=Z5Vh6fXGmQj6pjXO8T8Gp4GMiO/lTdvd5bmP4J9cwQ1roj2MIRekviqEkw4A8ZsRnt2k
+	 rb5nkVlM9dPXdPz5f6dBDVNO0Ns0nWiJZZNFH81t4Dg35wiaQRPG0ZZOB3Zmt6aNbp3u/
+	 2g0xcK8xOTPib0dL8NRc0wA1EYYlzRdZTtOmsWCxgtBIawq0uxmzXJCXBHjdob3hjI4eA
+	 OxUjxbNNasqMzoPwqVMKN4/+FgbuzRmD9NwH9nY2ZRe49zKXWd4nbIGdVMuZJ95Lznl2R
+	 sSiHDbFieSq5tyzMVzx9yoIgraS9YDqaevMohfhd5SKWLnYS217kRv/n6R8B39tm/nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=wYm3yAGZ;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=42uGnJX1;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D026606A33C
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 22:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D026606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D347B606A31F;
+	Sun,  6 Dec 2026 22:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D347B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=wYm3yAGZ
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4c2da74c0so13147487b3.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 14:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796595463; x=1797200263; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GIDlVoBr8P9Awd7q8hP5g4LxL8/kclPAHBNBic2Stho=;
-        b=wYm3yAGZIdArKZbL7VM/CHRkGDgD85pYML8+/dzW1RdgJkCK0SOT90PIwfgE20w6/S
-         Xuh2pOIU+Pejq/S3p+uRTGAS0sfYIYl5kztY/QB442tChDE4OVhyD+oo5IlIKCQsDNQr
-         ELi6hPDfGyrsUX/WHCh6GwpxcYWoBLEglpXr0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796595463; x=1797200263;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GIDlVoBr8P9Awd7q8hP5g4LxL8/kclPAHBNBic2Stho=;
-        b=h9AVYKE7FjH44Bx5OECLcHF/YqZtRSDduTxPvMnTSOSFKby4NvGfVQw9AJqL5ZHNji
-         Ha+A0iygLXbiqpjqvXw1MsZeH3N6NKOEKCAeJR2R1JI6DIyhJ0CIDw50y1aZe+5I3Vll
-         i/l764+8ByDZVB9bUT95E/OzPfiJlpjOVfIlRQx8Ly6+U7muCUeIQZXEG8q30oqaDEf+
-         XrlgpYMMeCL/6Xv+FvcVh0Lco+EsWYxWhFnskypUgfiHEVkvgUMoVNPfgDlF9Sz+6kT7
-         bhMKjdCtVyKwVP4mRdXtvfBMWR2E/PnMiq4/kfsFMwnE3zffOYEtFMRAJs43WURj5Jpn
-         OSFQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9KttyUeOQPFDvPvc9gvZOaYfXqL40HZNUgqN9B9nKsxKCmHYFiH6YjqAJlLe/36zud9357kM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/FM5hOCsRq+p8arjyXc1HG4ykwUHgHPgFbjlVdYFHOVoDJoi2
-	r/2/O7gVAD7dgefGBW6JFVYG1CvIjgXL7g4t4Jj7SmyE2XOeG4vzqllWTsYMcFUeXYo=
-X-Gm-Gg: AZFdTZdmOkwv3bLkgT7/c6vuZIy5Z0oja9WGRw8kMsFYiwgvV7eQcukacfyKFlsHVzV
-	52Ftc461or0ZzRF2dk4jRsxzIffMeHLWi0xNevuBu1b/+AWqDe8TDwr5XfiAjHhjqlH8YGF3S4I
-	4KkAkOOPIka9wiH95DpT4y7B67ncMYk24GVj/YOfyLvNvavuzb4rfMlsQenN9mB3RfGtVQlQh0Y
-	tEZduBT0P5n3NCY737dtHTBZF5COXyEbySwmhLPLMqH8AlEjjtOS3cF8xH907YgeCiv0cY1j/++
-	qZOFLFTIPfzEekgd1y/hejSQT3OqiaJ99vMYSDdldWyoJFx6ROqhXXLUmo6P5nCeEEKeLtMpq8z
-	7fd77VkHxbkoGKC9t5C+Aw/3HoIFTGirqX8Kb3oK0TcEXONDEb3cNZbxeJCQDvrVeG6t6OmKP+H
-	jnyKMnzfQArycvNifD5shJ5CzCR1j296OisLpZQ+0WsxXfEZyvUkKbgTh8823soRSr4+nmi9ndo
-	rPCtJ/EmXqp8bQ+SDYb9SGst2ns9ui4eUvW9FQzPfP5bLkFSnB3cRNEKqZTmud7RYclDZXWTwCh
-	L2RB/umb9wbgac1R5elHP6Q4shErYUvCwiNKdHUJEFQ9W8/wQKxy0M9IWowXrEZb9eLz/hJCQdc
-	s9GD4ysFXQFLXuVCaBHEFfLOaRBioHmJsXDqFxDCuhUHePOh8B1gaz57DC2lkBoc65jZ6ggl5vp
-	v0oRRzSi7oYmoHPS7Iln7Behoj3rbHJJ621m9GRW9YgC4laa+v8rjtyr5WmarB78LTRLRzaWQSR
-	ahhU3aSwayOhUYfO0W3N14=
-X-Received: by 2002:a05:690c:c253:b0:8b3:2af9:11f9 with SMTP id 00721157ae682-8b660661e24mr31672437b3.26.1796595463219;
-        Sun, 06 Dec 2026 14:17:43 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm37532787b3.1.2026.12.06.14.17.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:17:41 -0800 (PST)
-Date: Sun, 06 Dec 2026 14:17:40 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=42uGnJX1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=RMubm+X+bOjAQhq5yhR/a+kfNpjb77dWx8E448A2S4g=; b=42uGnJX1oY6LxUQl1CdmdwTE60
+	s0hojr9ZI6MNymu/u4ra/Y5qRVh6b3Yw+OhXFiUZu0ayJuo3+j9czxSoRCpBtMqbDMXfChzRGOMtB
+	yFPRR3T/Shht6ccE48WqRm6ZZzBb41kX0s8yn2uVrTONtM4MqIOKVSvcq8JK+ZLIaRXs=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xaKak-003Zfd-Tj; Sun, 06 Dec 2026 23:20:22 +0100
+Date: Sun, 6 Dec 2026 23:20:22 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: jmulesa@gmail.com
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>, linux-kselftest@vger.kernel.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
-	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
-	name
-In-Reply-To: <axMmKtBfzEW00KSR@ashevche-desk.local>
-References: <cover.1796410817.git.chris@chrisdown.name>
-	<17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
-	<axMmKtBfzEW00KSR@ashevche-desk.local>
-Message-ID: <axXfBJnlDDxHsGit@chrisdown.name>
+	Daniel Golle <daniel@makrotopia.org>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2 2/2] net: phy: realtek: add support for the
+ RTL8251B 5Gbps PHY
+Message-ID: <7e200414-8a6c-4830-8d76-e8cd8855b93d@lunn.ch>
+References: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
+ <20261206-rtl8251b-v2-2-754bb4264ad0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,37 +71,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <20261206-rtl8251b-v2-2-754bb4264ad0@gmail.com>
 
-Hi Andy,
+On Sun, Dec 06, 2026 at 03:14:53PM -0500, John-Michael Mulesa via B4 Relay wrote:
+> From: John-Michael Mulesa <jmulesa@gmail.com>
+> 
+> The mass production RTL8251B reports the PHY ID 0x001cc86a, unlike the
+> RTL8251BE engineering sample (0x001cc862) the driver already supports.
+> 
+> On the Sirivision SR-S5G3008, an RTL9303 switch with eight RTL8251B,
+> the switch's MDIO buses run Clause 45 only and Clause 22 accesses fail.
+> Without a matching driver the PHYs bind to the generic Clause 45 driver.
+> As devices-in-package bit 0 is set, phylib then falls back to Clause 22
+> autonegotiation, which fails and leaves the PHY in the error state.
+> 
+> Add a Clause 45 driver built from the helpers the RTL8224 driver already
+> uses: standard MMD 7 advertisement and link status, with the 1000BASE-T
+> registers and the resolved speed read through the vendor register
+> mirror in MMD 31. Clear devices-in-package bit 0 in probe, because
+> phy_restart_aneg() also falls back to Clause 22 when it is set, which
+> breaks "ethtool -r" and EEE changes.
+> 
+> The driver doesn't configure the host SerDes. On this board it comes up
+> in USXGMII mode, which doesn't change with the link speed.
+> 
+> Tested on the SR-S5G3008 with OpenWrt's 6.18 kernel. All eight PHYs bind
+> to the driver. On the connected port the link comes up and passes ping
+> traffic at 5, 2.5 and 1 Gbit/s, and "ethtool -r" and EEE changes work.
+> 
+> The code and this changelog were drafted with the help of an AI coding
+> assistant (Claude, claude-opus-5-5).
+> 
+> Signed-off-by: John-Michael Mulesa <jmulesa@gmail.com>
 
-Andy Shevchenko writes:
->Convert them to Link tags in a form of Link: $URL [0] and so on...
->With that, drop the blank line.
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-Sure, will do in v2.
-
->You should decide consistently which style (network or usual) of multi-line
->comment should this driver use.
-
-Most of the multi-line comments in netconsole.c use the networking style,
-including the one just above in make_netconsole_target(), so I went with
-that for the new ones. The ones with /* on its own line are mostly older
-headers above functions and sections, like the group operations one, and
-I'd rather not convert them as part of a fix.
-
->Would __must_hold() also help compiler to catch some problematic cases at
->compile-time?
-
-Only with context analysis, which netconsole isn't built with, right? Let
-me know if I'm mistaken though.
-
-Otherwise __must_hold() looks like it will expand to nothing, and turning
-it on for netconsole would also need dynamic_netconsole_mutex_lock() and
-friends to be annotated. So I think that's better done for the whole driver
-separately than for this one helper. For now I'll keep the lockdep asserts
-unless you object.
-
-Thanks!
-
-Chris
+    Andrew
