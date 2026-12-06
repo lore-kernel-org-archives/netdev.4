@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515657;
-	b=K/vQTheIE2ztAkYk3xE6mirVlTVPcXyBFdB0gMlAG+O4k4Gt7bj8hh8f+ScOvisIyKr1
-	 f519VeYQXlbfmvHbKoCB+ebq+MfxHc/s0jLHcRqv0dx0H9/fxtTg8xux5xD5881kXnnbf
-	 aRDWNjc6/Exnlh0W/iGogMin92s0HTpH+f82yRq2MbFGbTZduY/my33emyTmQmeWbW8Bm
-	 E47G7CfR1719MuebYfXZDqZ9KN8Ghf4IBWpkEKyq36yVI0YZQ7mcvkfhPZHPWewrCD7aC
-	 pDWHi1VyQWuMm14hXI1MDxEgl0lAcMv0k3q3mcRTkJtAWr3jTxmG45ZC3eEoB4MVWFA==
+	t=1796515661;
+	b=LvFhfXoCaAl6JsmfAzVYjg4ruMDLyYXegqiXf4mZzuxrR6OCVbeN0Yw+bjM3tKHVnOLI
+	 q0srpjk0Py34+G7UPW1KvNBuToL2ZzXQEiF3qLWL9tpHDtWeaA2PxN39FSoktOZzvDEHn
+	 kvnTvEtCg8KfBdgAUwgw/nbcXH5PlHwCNyNXOSsghJOE8roj/MyXwsE4yWOJJ0cTtaUz/
+	 EviniSoIuEHCft+m3xi1E1ke4YLuJCZLos36X8XxsOKkcuw5FIiNNLGo7cgc6UV0dJkdu
+	 z/V9M/fgJdNUhpELRZKqYQDOFDDsW0Mm6XeFRBd4V6dRgNj4SH0XoIr823m92tmcjIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515661;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PYMkVFzcExSqb2rn4ir+ifTQpEO/IaDt7kTdHcMW2jo=;
-	b=iUVX6fQY+VYltaNtarJgpLxlGQhsWBW8H7zij194slRWGELfLSRkZy6nxNMXnipphbye
-	 VnmOBldKggvX6X+z4FTazo0xwIEuY5ziQUgjj6fiurUOaLnwGmyO0Bah3gaXO9T3ou/b3
-	 eo9lwk93bTHWIPmFxAuJTVTJPiZAYeGO8Cu9aCcwMpNVaITzwPuposiB57Dh1WlxNQ0SC
-	 pthHwfhilzebSunPTbQkxU0JonZduxTiMERb16dQvcq0JgfArgd9SbAHO3862OdIofk2g
-	 IlWcMFLHQxDG904MsY/soHR06zn+YXvY7uwCxiweCq0yva8VCBmHvA5skZPla5Tcjag==
+	bh=slDtqJ2D7bDzTqjdczEzxkRXDZl4dFJU1G3V4NdNRAc=;
+	b=2/JKTEBwM2yvN2L5oLYSqqV6GYwkI2Knnx9Ptq2tOEyB9gp0Oczo9C7b9ni8HQwh47ox
+	 ZW5mz4m+D8MhpQ7M1/0pFhpyx/sRXUX0D1tIkLTRwJbE36i7iWLDIXyNndWCrN+A18/bQ
+	 M6AFLwMNOl6310Qjv2Bbymus3keWwEBCUkGttVNUUaU/R7SErfvjxJSRH0uDZ/QNpUCFS
+	 Ap/gMtPVxLzEVkdATbkikas6BcCEKJdtUmgYyuloypy8jLqtH7jUZS3mepnK0c3AieOqc
+	 2CxIPPscAYn15rUTc2gJ7SuvmIbuL8ttawHqex9yTrKfzeJoLx1xgHXR87bsixzH8Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJpjLnGb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvIm8Pmv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEEB606A332
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 00:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ADD606A322;
+	Sun,  6 Dec 2026 00:07:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJpjLnGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B071F0093B;
-	Sun,  6 Dec 2026 00:07:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lvIm8Pmv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32191F0092B;
+	Sun,  6 Dec 2026 00:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515657;
-	bh=PYMkVFzcExSqb2rn4ir+ifTQpEO/IaDt7kTdHcMW2jo=;
+	s=k20260515; t=1796515660;
+	bh=slDtqJ2D7bDzTqjdczEzxkRXDZl4dFJU1G3V4NdNRAc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RJpjLnGb+TBf5aXtki7pzn9aAz+iuIBtyhTUcE876quS8zyOgnZEDBdTbxPXNuoGw
-	 VlXKIgx/49xIJbbUCONtupHV+7uzC93qNJyjXZF2sdavCYSp5nBRFrKhlhGBE5cPJp
-	 6Noqq6uiRlk43aUP3FUqPCRF4MgtIwekNVfV/SPgUtIlzTSQm1/bpw35rC6MCAzN/L
-	 Gs7oF7NK/leggWHd4e+qNfjCYyB33BMi/Tks9rc2r+ErI1zrtQo6fyveS5koj3+PlV
-	 bf8MS2dLuvKA6URM1OTUR1DaqVQRyKcdLSE+ywSPm6JFPVgszTpCdYDGX8RXtZlDB5
-	 RXKt59OQkdmhA==
-Subject: Re: [PATCH net-next v2 4/4] net: phy: broadcom: Recover BCM54210E
- from aborted cable tests
+	b=lvIm8PmveSpL/tggmX+ubwK5PTBBugmk6RNAnSNlkVRpzfkfYJPkXCJSS+YEW+sk0
+	 pcCPtltAAnmvAH4V9OXqgkxRhfY+qnqtrnNgw84iMIQ0CSzfdIXpUyIPs/volewbSR
+	 0DnnJ33elluD73sMBHsk+wv57nPO+qRJl2HKtGGati0bnyl4dwPylsxMwXC/uvc+Uz
+	 4qA6LUPYA3Sbkiz/HzEycDRVhYnQ2GLz4ZqnznwxM0EjOrxYkK4XSpYU8Y7FDse355
+	 wJBAnlEYNOwYO560SXdMCFX1+ks6XO9AQA/l0TaTd18Nezgt4/xPg0V0B5QRgp7mO0
+	 200xeqwsrwQWw==
+Subject: Re: [PATCH net-next v5 1/6] net: guard leased queue ops against
+ physical netdev unregister
 From: netdev-bot+sashiko@kernel.org
-To: florian.fainelli@broadcom.com
-Cc: netdev@vger.kernel.org, nb@tipi-net.de,
- bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Sun, 06 Dec 2026 00:07:36 +0000
-Message-ID: <179651565647.3148.14123507342197810039@kernel.org>
-In-Reply-To: <20261204233633.3790143-5-florian.fainelli@broadcom.com>
-References: <20261204233633.3790143-5-florian.fainelli@broadcom.com>
-X-sashiko-severity: Medium
+To: almasrymina@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com,
+ bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
+ dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com,
+ io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
+Date: Sun, 06 Dec 2026 00:07:39 +0000
+Message-ID: <179651565922.3148.7652510579542585203@kernel.org>
+In-Reply-To: <20261204231030.3815575-2-almasrymina@google.com>
+References: <20261204231030.3815575-2-almasrymina@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,250 +67,131 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] bcm54210e_soft_reset() (drivers/net/phy/broadcom.c) adds a
-  BMCR_RESET through genphy_soft_reset() to every cable-test abort on…
-- [Medium] net: phy: broadcom: bcm54210e_soft_reset() falsely clears
-  phydev->suspended
-- [Medium] net: phy: broadcom: bcm54210e_soft_reset() drops unpolled PHY
-  stats counters
-- [Low] Any error inside bcm54210e_soft_reset()
-  (drivers/net/phy/broadcom.c) is returned to phy_init_hw().
+- [Low] The commit fixes concrete teardown races in recently merged
+  queue-lease code but carries no Fixes: tag.
+- [Low] The patch reports one condition, "physical lessor device has
+  entered unregistration", with different user-visible errors depending…
 
 --
 
-net: phy: broadcom: Recover BCM54210E from aborted cable tests
+net: guard leased queue ops against physical netdev unregister
 
-This patch adds a five second timeout to the BCM54210E cable test. It also
-adds a .soft_reset callback that resets the PHY through genphy_soft_reset()
-when phy_init_hw() runs while the state is still PHY_CABLETEST. When WoL is
-enabled, the WoL filter registers, WoL interrupt mask and TOP_MISC_LED_CTL
-are saved before the reset and restored after it.
+This adds netdev_lock_if_alive(), which takes the instance lock and fails
+if the device has entered unregistration. It is used when descending from
+a leasing virtual device to the physical lessor in netif_mp_open_rxq(),
+netdev_queue_get_dma_dev() and netdev_nl_bind_tx_doit().
+__netif_mp_close_rxq() now clears mp_params without reconfiguring the
+queue once the device is no longer alive.
 
-> diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-> index 19b97beb8be8d..3b32c15e4dd60 100644
-> --- a/drivers/net/phy/broadcom.c
-> +++ b/drivers/net/phy/broadcom.c
-
-[ ... ]
-
-> +static int bcm54210e_soft_reset(struct phy_device *phydev)
-> +{
-> +	static const u16 wol_regs[] = {
-> +		BCM54XX_WOL_MPD_DATA1(0), BCM54XX_WOL_MPD_DATA1(1),
-> +		BCM54XX_WOL_MPD_DATA1(2), BCM54XX_WOL_MPD_DATA2(0),
-> +		BCM54XX_WOL_MPD_DATA2(1), BCM54XX_WOL_MPD_DATA2(2),
-> +		BCM54XX_WOL_MASK(0), BCM54XX_WOL_MASK(1), BCM54XX_WOL_MASK(2),
-> +		BCM54XX_WOL_INT_MASK, BCM54XX_TOP_MISC_LED_CTL,
-> +	};
-
-[Severity: Medium]
-What happens to the PTP timestamping configuration across this reset?
-
-The commit message says "A soft reset may clear register settings outside
-config_init()", and this list covers the WoL and LED registers. It does
-not cover the PTP expansion registers that bcm_ptp_hwtstamp_set() programs
-at runtime:
-
-drivers/net/phy/bcm-phy-ptp.c:bcm_ptp_hwtstamp_set() {
-    ...
-	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
-    ...
-	bcm_phy_write_exp(priv->phydev, RX_EVENT_MODE, mode);
-
-	bcm_phy_write_exp(priv->phydev, SLICE_CTRL, ctrl);
-
-	if (ctrl & SLICE_TX_EN)
-		bcm_phy_write_exp(priv->phydev, TX_TS_CAPTURE, TX_TS_CAP_EN);
-    ...
-}
-
-PTP is only attached to PHY_ID_BCM54210E, the same device that now gets
-the reset. After the reset, config_init() runs
-bcm54xx_config_init()->bcm54xx_ptp_config_init()->bcm_ptp_config_init().
-That path only writes NSE_CTRL, TIME_SYNC, DPLL_SELECT, TIMECODE_CTRL,
-SHADOW_CTRL and SYNC_IN_DIVIDER.
-
-priv->hwts_rx and priv->tx_type in struct bcm_ptp_private survive the
-reset. So bcm_ptp_rxtstamp() and bcm_ptp_txtstamp() keep treating
-timestamping as enabled.
-
-If BMCR_RESET clears these registers, would TX timestamp requests sit in
-tx_queue until they expire? Would RX PTP frames arrive without inserted
-timestamps, with no error reported?
-
-Before this patch the BCM54210E entry had no .soft_reset, so phy_init_hw()
-on the abort path never reset the chip.
-
-The LED routing has a smaller version of the same gap. TOP_MISC_LED_CTL is
-only preserved when BCM54XX_WOL_EN is set. bcm_phy_set_wol() with
-wolopts == 0 clears WOL_EN but leaves BCM54XX_LED4_SEL_INTR set in
-TOP_MISC_LED_CTL. Is that LED setting expected to be lost in that case?
-
-> +	u16 wol_values[ARRAY_SIZE(wol_regs)];
-> +	int wol_ctl, ret;
-> +	unsigned int i;
-
-[ ... ]
-
-> +	wol_ctl = bcm_phy_read_exp(phydev, BCM54XX_WOL_MAIN_CTL);
-> +	if (wol_ctl < 0)
-> +		return wol_ctl;
-> +
-> +	/* Preserve the programmed wake filters and interrupt routing. */
-> +	if (wol_ctl & BCM54XX_WOL_EN) {
-> +		for (i = 0; i < ARRAY_SIZE(wol_regs); i++) {
-> +			ret = bcm_phy_read_exp(phydev, wol_regs[i]);
-> +			if (ret < 0)
-> +				return ret;
-> +
-> +			wol_values[i] = ret;
-> +		}
-> +	}
-> +
-> +	ret = genphy_soft_reset(phydev);
-> +	if (ret < 0) {
-> +		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
-> +			   ret);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Are the PHY error and LPI counters lost across this reset?
-
-The counters behind bcm54xx_get_stats() are clear-on-read in the
-PHY. They only reach priv->stats when bcm_phy_update_stats_shadow()
-runs, which is why bcm54xx_suspend() flushes them before powering
-down:
-
-drivers/net/phy/broadcom.c:bcm54xx_suspend() {
-    ...
-	mutex_lock(&phydev->lock);
-	bcm_phy_update_stats_shadow(phydev, priv->stats);
-	mutex_unlock(&phydev->lock);
-    ...
-}
-
-bcm54210e_soft_reset() calls genphy_soft_reset() without a similar
-flush. Anything counted since the last ethtool -S read is then
-discarded. That happens on every aborted cable test:
-
-- on the new -ETIMEDOUT path,
-- on a status read error,
-- on phy_stop() during the test.
-
-In the phy_stop() case, phy_abort_cable_test() runs phy_init_hw()
-before phy_suspend() reaches bcm54xx_suspend(). The flush there
-runs only after the counters are already gone.
-
-Should the reset path call bcm_phy_update_stats_shadow() on
-priv->stats before genphy_soft_reset()? The abort path already runs
-with phydev->lock held, so it could not take the lock the way
-bcm54xx_suspend() does.
+> These races were identified by code inspection while adding leased-queue
+> unregister support for devmem; they have not been observed in production
+> or tested on real hardware. Verified with netdevsim and netkit selftests
+> in nl_netdev.py and nk_qlease.py.
+>
+> Signed-off-by: Mina Almasry <almasrymina@google.com>
 
 [Severity: Low]
-What state is the PHY left in if one of these error returns is taken?
+Should this carry Fixes: tags? It repairs teardown races in recently
+merged queue-lease code, and without the tags stable and backport tooling
+won't pick it up for kernels that already ship queue leasing.
 
-phy_init_hw() returns as soon as soft_reset() fails. That skips
-config_init(), config_intr() and the autonomous EEE re-apply:
+Going by blame on the lines being changed, the candidates look like:
 
-drivers/net/phy/phy_device.c:phy_init_hw() {
+Fixes: 5602ad61ebee ("net: Proxy netif_mp_{open,close}_rxq for leased queues")
+Fixes: 222b5566a02d ("net: Proxy netdev_queue_get_dma_dev for leased queues")
+Fixes: 1abe839b34ae ("net: devmem: support TX over NETMEM_TX_NO_DMA devices")
+
+The unguarded netdev_lock() calls in netif_mp_open_rxq() and
+netdev_queue_get_dma_dev() were also reworked by 581d28606cdd ("net:
+remove the netif_get_rx_queue_lease_locked() helpers").
+
+[ ... ]
+
+> diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
+> index d2ccb1090496d..87dac9c5e84c3 100644
+> --- a/net/core/netdev-genl.c
+> +++ b/net/core/netdev-genl.c
+> @@ -1253,8 +1253,18 @@ int netdev_nl_bind_tx_doit(struct sk_buff *skb, struct genl_info *info)
+>  		goto err_unlock_netdev;
+>  	}
+>  
+> -	if (bind_dev != netdev)
+> -		netdev_lock(bind_dev);
+> +	if (bind_dev != netdev) {
+> +		if (!netdev_lock_if_alive(bind_dev)) {
+> +			err = -ENODEV;
+> +			NL_SET_ERR_MSG(info->extack,
+> +				       "Device is being unregistered");
+> +			goto err_unlock_netdev;
+> +		}
+> +		if (!netif_device_present(bind_dev)) {
+> +			err = -ENODEV;
+> +			goto err_unlock_bind_dev;
+> +		}
+> +	}
+>  
+>  	dma_dev = netdev_queue_get_dma_dev(bind_dev, 0, NETDEV_QUEUE_TYPE_TX);
+>  
+> diff --git a/net/core/netdev_queues.c b/net/core/netdev_queues.c
+> index 27cb6397bdd4e..c796957c07f4b 100644
+> --- a/net/core/netdev_queues.c
+> +++ b/net/core/netdev_queues.c
+> @@ -50,7 +50,8 @@ struct device *netdev_queue_get_dma_dev(struct net_device *dev,
+>  
+>  	hw_rxq = __netif_get_rx_queue(dev, idx)->lease;
+>  
+> -	netdev_lock(hw_rxq->dev);
+> +	if (!netdev_lock_if_alive(hw_rxq->dev))
+> +		return NULL;
+
+[Severity: Low]
+When the lessor is dying, netdev_queue_get_dma_dev() now returns NULL.
+Callers already read NULL as "no DMA capable device". Does that hide the
+real error from io_uring zcrx?
+
+io_uring/zcrx.c:zcrx_register_netdev() {
     ...
-	if (phydev->drv->soft_reset) {
-		ret = phydev->drv->soft_reset(phydev);
-		if (ret < 0)
-			return ret;
-    ...
-}
-
-phy_abort_cable_test() only logs the error. _phy_state_machine() then
-moves to PHY_UP and starts aneg anyway:
-
-drivers/net/phy/phy.c:phy_abort_cable_test() {
-    ...
-	err = phy_init_hw(phydev);
-	if (err)
-		phydev_err(phydev, "Error while aborting cable test");
-}
-
-Suppose the bcm_phy_read_exp() of BCM54XX_WOL_MAIN_CTL fails, or a read of
-one of the saved WoL registers fails. The function then returns before
-genphy_soft_reset() runs.
-
-Would that leave the ECD engine running, with APD still cleared by
-bcm54xx_cable_test_start()? The state has already left PHY_CABLETEST, so
-the new timeout in bcm54xx_cable_test_get_status() can no longer catch it.
-Before this patch the abort path always reached config_init().
-
-Now suppose genphy_soft_reset() fails after BMCR_RESET was written, for
-example on a phy_poll_reset() timeout. Or one of the WoL restore writes
-fails after a successful reset. Either way the PHY is left at reset
-defaults.
-
-Would the RGMII delays, ECR/IMR interrupt masking, LED and PTP setup then
-stay unapplied while phylib carries on into autonegotiation?
-
-> +
-> +	if (!(wol_ctl & BCM54XX_WOL_EN))
-> +		return 0;
-
-[Severity: Medium]
-Does adding a .soft_reset that is a no-op outside PHY_CABLETEST
-change what phy_init_hw() assumes about the power state?
-
-Before this patch the BCM54210E entry had no .soft_reset, so
-phy_init_hw() never touched phydev->suspended. Now every
-phy_init_hw() call takes the soft_reset branch. Once the callback
-returns >= 0, the flag is cleared unconditionally:
-
-drivers/net/phy/phy_device.c:phy_init_hw() {
-    ...
-	if (phydev->drv->soft_reset) {
-		ret = phydev->drv->soft_reset(phydev);
-		if (ret < 0)
-			return ret;
-
-		phydev->suspended = 0;
+	ifq->dev = netdev_queue_get_dma_dev(ifq->netdev, if_rxq, NETDEV_QUEUE_TYPE_RX);
+	if (!ifq->dev) {
+		ret = -EOPNOTSUPP;
+		goto netdev_put_unlock;
 	}
     ...
 }
 
-That relies on BMCR_RESET having cleared BMCR_PDOWN. Outside
-PHY_CABLETEST, bcm54210e_soft_reset() returns 0 without writing
-BMCR. A PHY that bcm54xx_suspend() powered down then stays in
-BMCR_PDOWN (and IDDQ if configured) while phydev->suspended reads 0.
+This path holds only the netkit instance lock, not RTNL. A zcrx
+registration on a netkit leased queue can therefore land in the window
+between the physical device being set to NETREG_UNREGISTERING and the
+cascaded netkit unlease. In that case it fails with -EOPNOTSUPP.
 
-Several callers run phy_init_hw() on a suspended PHY without a
-guaranteed phy_resume() afterwards:
+It never reaches netif_mp_open_rxq(), which this patch makes report the
+same condition as -ENODEV with "Device is being unregistered".
 
-- bcmgenet_resume() calls phy_init_hw() before bcmgenet_init_dma()
-  and only calls phy_resume() conditionally. GENET is the MAC paired
-  with this PHY on the Raspberry Pi 4 and CM4.
-- ave_resume() skips phy_resume() when the interface is down.
-- mdio_bus_phy_resume() and phy_attach_direct() can fail between
-  phy_init_hw() and phy_resume().
+The netif_device_present(bind_dev) check added to
+netdev_nl_bind_tx_doit() above also returns -ENODEV without an extack
+message. The ifindex the user passed is the netkit device, which still
+exists. Would an extack message help there, since the device that went
+away is one the user never named?
 
-With the flag out of sync, phylink_prepare_resume() would skip
-phy_resume() while RXC is still stopped by BMCR_PDOWN. phy_suspend()
-would also run bcm54xx_suspend() again on a PHY that is already
-down. That repeats the stats shadow update and the
-BCM54XX_WOL_INT_STATUS read while the PHY is powered down.
+At this commit, bind-rx also turns the new NULL into -EOPNOTSUPP "Device
+doesn't support DMA" via net_devmem_bind_dmabuf(). A later patch in this
+series, "net: devmem: resolve leased RX queues to physical device on
+bind", appears to fix that part. It routes bind-rx through
+netdev_nl_resolve_rx_phys(), which returns -ENODEV "Device is being
+unregistered". Both the zcrx -EOPNOTSUPP mapping and the missing bind-tx
+extack are still there at the end of the series.
 
-Could the cable test reset be done somewhere that does not report
-a reset to phylib when none happened? One option might be the start
-of bcm54xx_config_init() when phydev->state is PHY_CABLETEST.
+>  	idx = get_netdev_rx_queue_index(hw_rxq);
+>  	dma_dev = __netdev_queue_get_dma_dev(hw_rxq->dev, idx);
+>  	netdev_unlock(hw_rxq->dev);
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204233633.3790143-1-florian.fainelli%40broadcom.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204231030.3815575-1-almasrymina%40google.com
