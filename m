@@ -1,65 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525820;
-	b=Kqn1baiWMNvxghVzthBMDHlmExd0tbUPaQn7biSJOmDaa/GTCO5ZaRPP4xfT5Zafbu3q
-	 3uIh/eA5fB8M4M7GSzlcwV7tlSAgbiNrhL7ELjmSq9siPIgm192gCtH2Epz96UZomvFy3
-	 A5Vls1a3xkAvvo3kPFbrPb7zVvhmPawPngeHvBGdseYAUEYNx2Q0NiYdTDvS6xTcJNo6J
-	 HHGYWYDlVj22lKgK+RRujjnEPf3NYyaBBOMWuzlLNcXxIZbRC8YGjEAEJXEiAO0mIeiHN
-	 AOhsbUnv6A6DPlOWiId3gCpbtgiQN1WH7jsBBQEjkKnghFSRnbd5WRFRpB2Uldl/T7Q==
+	t=1796526328;
+	b=a8ZXpSAfCU3E1e515iDdFm2TZpygJ07DaDdv2miAxQbJmMVs2ybvK6GqzjZavDFUtWrs
+	 +OoCWzXlL8M5YE6IC6sXnaFzzyETTFr8eSuv2YhxacOjtTjFsaNeO3LE08BUGKGnRJazr
+	 jWhenCI0vd4XR5PF8RjNSYSGW3PgNHlodmSknYiii1gsn1IVKSjOw0VzIsfwAikM4fJeU
+	 OwCI+xSRZO2ymltj5xq3uw+e69Yf1fA9BpN3BAXfy5WlAgCWt7pz2aFYr+y4ZYPKX+TPS
+	 aghAemG9/5TdX82SyfOA6ArOguCDKJhqYmvpkVaojUTVkpIHtiK2VVfYzFhEsZ7XWdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525820;
-	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Transfer-Encoding:
-	 In-Reply-To:Date:Message-Id:User-Agent:X-Lms-Return-Path:Content-Type:
-	 References:To:Cc:Subject:Mime-Version:X-Original-From;
-	bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
-	b=1K4sf2nJQV/DvRSuaaft1q5kwD1OLsLNeLSdshDJqvr7jiNN3rnwsvtrx2aeavoFF1PW
-	 4IWYGNtf9WDYxRgyhXIEi2Hxs054wGIfX21FijnnHNg6IH2ReQrkbxg+pO2SIed+IOaqY
-	 S1NR4zG0i9LJgZ0uDhUzGKHGbRX5IHz993wE8Ld5C7dIgUZNGLVmU2iegYgvRLi3KqpiX
-	 Bgk9KWSPAc/fkXdOeXeu/ML6gYTAz/JHwX74l0OhWwtm+9pifAszjDKk+Hwt+4tj7Fuoz
-	 XdW99HdqPNveLlvCUZwKwDZXsmculBWKquzYuvSeEWS1EQzWSg8mtAkJ2WxSnL2j3Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IX2Qp4Fx+LD8F9wdeoCTRCOFHECUmGDJnfI1XRJLKr0=;
+	b=UKJrqJ9OiYWqQVhQR05cTXNwxNJvVTzfImzd5ndnTLMp7pjaKO5vWbKugwz+CPEka0bV
+	 8i6KXZW+JXNwbVXzJg9CLvRI7W2ye1iKwylrg7SbJtMn4tldpUoZcPw4OKrsXxUwDnIce
+	 6iVJC7rV3GpU+0Eci8X2PrW1nUruff5ZndnbwIp8jfo8KytCPdC/9sFrt8uF8AKc0EmEJ
+	 4/KLqfvl/GOMTIqsx9Q70jzxiuZA33x+otcbU61aTY4zjsBtXwjwxduDlip1+ulgqduKd
+	 Hjs9VIxkkIb9oU7PpJX14AObWSnYxb0E1Lrf1TJ3sQke5YdUIU6WoK+V+ztvuHpNT1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W;
-	arc=none smtp.remote-ip=209.127.231.36
-Received: from va-2-36.ptr.blmpb.com (va-2-36.ptr.blmpb.com [209.127.231.36])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsI3T18O;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35195606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:56:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35195606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4D8606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4D8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796525810; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
- b=OlVpCA0WFUlrbwKVIopHdS3R6Qoow6d5ELhwYQobPfsZCGJCc1wXJEql01vHOk7WbDyh64
- F7K9vHT1jbRv6zBs5HaLy3nkmq8dg3JvM1kkoduiiwQz//c70ljQ6B3l0tDWyT5DQJnivF
- ipKKraWuTOWywsUoHLmlypZcvG0BHxXlC7MYslyuPiXhbr4cDGnRNSx4LlETWq00Pnb2FA
- BJh2wllOkA9ksEcirrXabuHLT/XndcPhm+Jd5Ccqk9/lOrNzjaoAZJk0yYJI+tQt7c/Ldc
- IEIRswm73CPEfKSUL4oqy02XwNWoLKSPam1HwV/QRok9cOK1sx7p54mXE0gNdA==
-From: "Xin Tian" <tianx@yunsilicon.com>
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 10:56:47 +0800
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <179579506923.3135.15582286060392761620@kernel.org>
-Date: Sun, 6 Dec 2026 10:56:41 +0800
-Message-Id: <df750d7d-f51f-423e-8ad8-e08023dfc75f@yunsilicon.com>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b14cef0+1ca0ed+vger.kernel.org+tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-References: <20261126145711.70868-2-tianx@yunsilicon.com> <179579506923.3135.15582286060392761620@kernel.org>
-To: <netdev-bot+sashiko@kernel.org>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsI3T18O
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so3068894eec.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 19:05:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796526327; x=1797131127; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IX2Qp4Fx+LD8F9wdeoCTRCOFHECUmGDJnfI1XRJLKr0=;
+        b=ZsI3T18OLh4B5L1rpNjX3dPwxWxg28IYeK3IzxdUAWZhBDs9LeEV3nilexc3ZhHxBv
+         fxyixlIwrMW3YyGLJqgTFIN9CgViW9sSXiPz5zV4w2Cj/hG9u87IdL2AjNorXf/Tndd0
+         AeAF4B91JOwBwL4E8TuIgTcQNqiOm2WnHwT1wLPzVn61xss3aWmCuz0tB3niOipDiZQn
+         NYAL+Ngs5Dr6okm9TNrUJKuWWEq/TBzn5kVmI7KWeFni+wFbFTvy8JOXRhTm+L5Yo2/O
+         QrrbHdOogN2VmZk3Q1q0T8CbZVE80KbWnkbXW6rZlSAZeuSuScZJwz7dHI7Ku5/5NdU2
+         +TLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796526327; x=1797131127;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IX2Qp4Fx+LD8F9wdeoCTRCOFHECUmGDJnfI1XRJLKr0=;
+        b=PsAr5A3n9xgz3OgGtJ8x/mv89aPiKQgb62S41vWWnTFsPWpiYN2MwEofVBRClWFeB9
+         YXCDp0VN+Ck6ImH2LikILpmOpaI6C8jqZcD9Ad9bbZB/NynHWssnk45sEPsZkuf6O53y
+         jDrMZr0ak0GXIjn8ExdeeOjFa1VYZ2Rt7IlVfiXEsjGILH7HnGomf6WBp4usplyErJIc
+         l15yo0ECfWOai/qupOAXKM04M9KxfEPE58veDR/2YHEdc7QDYCQ01OVi51ZikIilY9Fi
+         ziTxa191XY1yPN9qDKuX6Vmi2DCXQG8+0HTVpcqZHJppY+smPeiXK7UchhkFTrIdr9W8
+         U8VQ==
+X-Gm-Message-State: AB4q+uFm/CAswwDDUX+GEgaY9JsdgVRnIcj+es49bo2P8zCgIaH2wVQg
+	UuuIw5pGnyhPxMX7gDkU/eq/oe0SejSY4mljCFGAC3+6iW2eufrgwB5o
+X-Gm-Gg: AZFdTZdcOIQwDAlLrddCH+F3mu+l1pRrW69OUXMezGaPBAbzm+cYr1wGznlKb0ZEGCT
+	Nohczj2evUWVmspvIiDi3w8A/ggl5ZXE+D3A9P0lcyVUE/oZN0Qz+HHrqy61aP+NPSEfVpgWMSN
+	yMAmO12EFgqOWniY3S5x/xxrNN5emYrN+OoVAZlbI445snRTeWGMYjhFXDSfmb57dQ8mr5ASEzv
+	6NKCkVCFYb1vbOiobIg3bWtr7+pdqvsv9DMr4wpeplaX//do0JYd7T4KvSf23NZTN1j1+d/emSy
+	D9f+p3pAgiuDRYOY5ef+/VqnAvFIt81Z9YrK1Rome/oRtgjLN7P51grxov467M88OlgNU+dnHdM
+	n2rVP2XaGBnChWiVfJuYMXD7YYp86SsN4v7R94xfD4rQDyiJsfbmPCnne0hsh7sixSa7p471f/3
+	xqXU+eQ8BjP2TSqOdb6NUdNaKnKaG2o4b1XAO5B2omSCRcYAvO3NJRvFLL2xL6n2PehSLmcXdeT
+	wRH+sDamr/Sw/7LFvBog1uGNWj3z8vUPFqSMpdIo/88P/c+y8b+zKTrYY3x/1czgSLhv0pvlo9b
+	7WZs8r6QzqWo1hVorAviUJRGT39ZOJui74XAkybBqDAgNVE=
+X-Received: by 2002:a05:693c:4153:10b0:389:147a:fc4d with SMTP id 5a478bee46e88-389147b0693mr859771eec.39.1796526327266;
+        Sat, 05 Dec 2026 19:05:27 -0800 (PST)
+Received: from dell (180-92-19-142.tlp.ne.jp. [180.92.19.142])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm27883658eec.14.2026.12.05.19.05.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:05:26 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Marcin Wojtas <marcin.s.wojtas@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: mvpp2: clear rxq->descs after dma_free_coherent() on init failure
+Date: Sun,  6 Dec 2026 11:05:18 +0800
+Message-ID: <20261206030518.2273300-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,217 +97,60 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] In xsc_pci_init(), BAR0 is mapped with pci_ioremap_bar(),
->    which is a plain ioremap() of pdev->resource[0], but it is unmapped=E2=
-=80=A6
-> - [Low] The subject line is cut short.
-> - [Low] The new MAINTAINERS entry 'YUNSILICON XSC DRIVERS' has only 'F:
->    drivers/net/ethernet/yunsilicon/xsc'.
-> - [Low] xsc_pci_driver.name is "xsc-pci".
->
-> --
->
-> net/xsc: add Yunsilicon XSC ethernet PCI driver
->
-> This commit adds the Yunsilicon vendor Kconfig/Makefile glue and a
-> skeleton PCI driver for XSC ethernet devices. The PCI core enables the
-> device, requests and maps BAR0, and sets the DMA masks. The doorbell,
-> command queue and netdev layers come in later patches.
->
->> net/xsc: add Yunsilicon XSC ethernet PCI driver
->>
->> skeleton
-> [Severity: Low]
-> This isn't a bug, but the subject line seems to have been split. The word
-> "skeleton" is now the first line of the body.
->
-> As a result the shortlog reads "net/xsc: add Yunsilicon XSC ethernet PCI
-> driver". The commit only adds a PCI skeleton with no netdev. Could
-> "skeleton" go back into the subject line?
+In mvpp2_rxq_init(), if xdp_rxq_info_reg() or
+xdp_rxq_info_reg_mem_model() fails after dma_alloc_coherent() has
+succeeded, the err_free_dma unwind path calls dma_free_coherent() for
+rxq->descs without resetting rxq->descs to NULL or rxq->descs_dma to 0.
 
-The subject is a single line in git, our SMTP relay folded it on the way
-out. Fixed on that side.
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index bde216003f428..1cd2a0a6477c7 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -30909,6 +30909,13 @@ S:	Maintained
->>   F:	Documentation/input/devices/yealink.rst
->>   F:	drivers/input/misc/yealink.*
->>  =20
->> +YUNSILICON XSC DRIVERS
->> +M:	Honggang Wei <weihg@yunsilicon.com>
->> +M:	Xin Tian <tianx@yunsilicon.com>
->> +L:	netdev@vger.kernel.org
->> +S:	Maintained
->> +F:	drivers/net/ethernet/yunsilicon/xsc
-> [Severity: Low]
-> This isn't a bug, but should this F: entry be
-> drivers/net/ethernet/yunsilicon/ with a trailing slash?
->
-> As written it does not cover the vendor-level files this patch adds,
-> drivers/net/ethernet/yunsilicon/Kconfig and
-> drivers/net/ethernet/yunsilicon/Makefile. Changes to those files would no=
-t
-> be sent to the listed maintainers.
->
-> The new line in drivers/net/ethernet/Makefile is also out of order:
->
-> obj-$(CONFIG_NET_VENDOR_XILINX) +=3D xilinx/
-> obj-$(CONFIG_NET_VENDOR_YUNSILICON) +=3D yunsilicon/
-> obj-$(CONFIG_NET_VENDOR_XIRCOM) +=3D xircom/
->
-> In drivers/net/ethernet/Kconfig the matching source line comes after
-> xircom. Both issues are still present at the end of the series.
->
->> +
->>   ZD1211RW WIRELESS DRIVER
->>   L:	linux-wireless@vger.kernel.org
->>   S:	Orphan
+On error return from mvpp2_rxq_init(), mvpp2_setup_rxqs() jumps to
+err_cleanup and calls mvpp2_cleanup_rxqs() -> mvpp2_rxq_deinit(). Because
+rxq->descs is still non-NULL on the failing queue, mvpp2_rxq_deinit()
+invokes dma_free_coherent() a second time on the already-freed DMA
+allocation:
 
-Fixed both. F: now points at drivers/net/ethernet/yunsilicon/ so the
-vendor Kconfig/Makefile are covered, and the obj- line moved to match the
-Kconfig order.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/main.c
->> new file mode 100644
->> index 0000000000000..c926507a74b04
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> [ ... ]
->
->> +	bar_base =3D pci_ioremap_bar(pdev, bar_num);
->> +	if (!bar_base) {
->> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
->> +			bar_num);
->> +		err =3D -ENOMEM;
->> +		goto err_clr_master;
->> +	}
->> +
->> +	err =3D pci_save_state(pdev);
->> +	if (err) {
->> +		pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
->> +		goto err_io_unmap;
->> +	}
->> +
->> +	xdev->bar_num =3D bar_num;
->> +	xdev->bar =3D bar_base;
->> +
->> +	return 0;
->> +
->> +err_io_unmap:
->> +	pci_iounmap(pdev, bar_base);
-> [Severity: Medium]
-> Is pci_iounmap() the right call to undo pci_ioremap_bar()? It pairs with
-> pci_iomap(), while pci_ioremap_bar() is a plain ioremap(). xsc_pci_fini()
-> uses the same pairing on remove.
->
-> On s390 zPCI without MIO, the two calls are not symmetric.
-> zpci_map_resources() stores a cookie from pci_iomap_range_fh() in
-> resource[0].start, and that call takes the only reference.
-> pci_ioremap_bar() returns that cookie without taking a reference:
->
-> arch/s390/pci/pci.c:ioremap_prot() {
->      ...
-> 	if (!static_branch_unlikely(&have_mio))
-> 		return (void __iomem *)phys_addr;
->      ...
-> }
->
-> pci_iounmap() then calls pci_iounmap_fh(), which drops the reference that
-> zpci_map_resources() holds:
->
-> arch/s390/pci/pci.c:pci_iounmap_fh() {
->      ...
-> 	WARN_ON(!zpci_iomap_start[idx].count);
-> 	if (!--zpci_iomap_start[idx].count) {
-> 		zpci_iomap_start[idx].fh =3D 0;
-> 		zpci_iomap_start[idx].bar =3D 0;
-> 	}
->      ...
-> }
->
-> After one unbind, or one probe failure that reaches err_io_unmap, would
-> the next probe get a cookie whose fh is 0? Then every BAR0 readl()/writel=
-()
-> would go to the wrong function handle.
->
-> When the device is finally removed, zpci_unmap_resources() calls
-> pci_iounmap_fh() again. That would trigger WARN_ON(!count) and underflow
-> the counter.
->
-> Later patches in the series add more ways to reach err_io_unmap, such as
-> xsc_cmd_init() failing.
->
-> Could this pair pci_ioremap_bar() with iounmap() instead? Another option =
-is
-> to use pci_iomap()/pci_iounmap() or pcim_iomap_region().
->
->> +err_clr_master:
->> +	pci_clear_master(pdev);
->> +	pci_release_region(pdev, bar_num);
->> +err_disable:
->> +	pci_disable_device(pdev);
->> +err_out:
->> +	return err;
->> +}
->> +
->> +static void xsc_pci_fini(struct xsc_core_device *xdev)
->> +{
->> +	struct pci_dev *pdev =3D xdev->pdev;
->> +
->> +	pci_iounmap(pdev, xdev->bar);
->> +	pci_clear_master(pdev);
->> +	pci_release_region(pdev, xdev->bar_num);
->> +	pci_disable_device(pdev);
->> +}
+  DMA-API: platform mvpp2_repro: device driver tries to free DMA memory it has not allocated [size=512 bytes]
+  Call Trace:
+   check_unmap
+   debug_dma_free_coherent
+   dma_free_attrs
+   mvpp2_cleanup_rxqs
+   mvpp2_setup_rxqs
 
-Fixed, wrong pairing. Both the init error path and fini now use iounmap()
-to match the pci_ioremap_bar().
-> [ ... ]
->
->> +static struct pci_driver xsc_pci_driver =3D {
->> +	.name		=3D "xsc-pci",
-> [Severity: Low]
-> This isn't a bug, but the driver name here is "xsc-pci". The module is
-> called xsc_pci per the Kconfig help and the Makefile, and
-> pci_request_region() in xsc_pci_init() claims BAR0 under KBUILD_MODNAME
-> ("xsc_pci").
->
-> So /sys/bus/pci/drivers/xsc-pci and the owner shown in /proc/iomem would
-> have different names. Later in the series xsc_core.h defines
-> XSC_PCI_DRV_NAME as "xsc_pci", but .name still uses the hyphenated string=
-.
->
-> Would .name =3D KBUILD_MODNAME be more consistent?
->
->> +	.id_table	=3D xsc_pci_id_table,
->> +	.probe		=3D xsc_pci_probe,
->> +	.remove		=3D xsc_pci_remove,
->> +};
+Clear rxq->descs and rxq->descs_dma after freeing them on the error path
+of mvpp2_rxq_init() so subsequent cleanup in mvpp2_rxq_deinit() skips the
+already-freed descriptor ring.
 
-Changed to KBUILD_MODNAME so the driver name, module name and the
-request_region owner all match. Auxiliary matching is unaffected: the
-device name comes from the auxiliary_device_add() macro, which builds it
-from the module name (KBUILD_MODNAME, fixed by the Makefile object name)
-plus the adev name ("eth"); struct pci_driver.name is never consulted.
-pw-bot: cr
+Fixes: b27db2274ba8 ("mvpp2: use page_pool allocator")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Compiled drivers/net/ethernet/marvell/mvpp2/mvpp2_main.o with W=1 on
+x86_64 (0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64
+KASAN + DMA-API debug QEMU guest via mvpp2_setup_rxqs() failing XDP
+memory model registration followed by mvpp2_cleanup_rxqs(): before this
+fix, DMA-API reports freeing unallocated DMA memory in
+mvpp2_cleanup_rxqs(); after this fix, 10/10 iterations unwind cleanly
+with rxq->descs == NULL and 0 DMA-API, KASAN, BUG, or WARNING
+diagnostics.
+
+ drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+index 35adcee9a..1dfefd355 100644
+--- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
++++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
+@@ -3021,6 +3021,8 @@ static int mvpp2_rxq_init(struct mvpp2_port *port,
+ 	dma_free_coherent(port->dev->dev.parent,
+ 			  rxq->size * MVPP2_DESC_ALIGNED_SIZE,
+ 			  rxq->descs, rxq->descs_dma);
++	rxq->descs = NULL;
++	rxq->descs_dma = 0;
+ 	return err;
+ }
+ 
+-- 
+2.53.0
