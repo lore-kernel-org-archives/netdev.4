@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796542058;
-	b=FpvuxcMFG2ktMIVIbclMfMnYiUt23ie9u//FpbswjxZrt4giwtoriwGZZbtdOPCuVx5E
-	 LGuEXzi+9opGfQMUwhc/rQN7bjPiEfAR02QjYnJJcqSeze1K8NFrMLPEimtQLcDUnE22f
-	 DwqB9PAoezgZFjTz32AEZs2yLUXBQcwS8/T2rC+rCAeOXuOFz8dBZBndUmO1zVcY3V/u1
-	 DvJuzUTFscErgZSr95M9j0XmFQCKLOFTAzfrS/w9klQy6bDko+/aeg6jjvVBR5CDl1xi3
-	 jCGCrPc2lDd2x4+3MiCTMCiR6SiHBaYjRvCgFK9lupDuLSmdW9JYPN66TNpvMdi1FpA==
+	t=1796542962;
+	b=dOAdIyckzEupUkD66aaizzZIi+MuDO5t6TP20F2bUHcRXJBiOvldsNZGmdxo9arhKEiT
+	 cirtI2kgiM9On9deKd4Ka+NtlvNO3/tXd4AiDke0XScEln4Fb9Qax8HdqJFUsyiuMDGi9
+	 hRqjfOIXBI0mASGUZitNVbaRCNGdVvGd2AoUXs1H8UoL0ZN1CZJr2QC2W33IsmF+4r92a
+	 KYP861SBViOgK1TX/xy2t8z+a8O2UIz8eOHIRc3ovouIDVEXLssONfqXD6NxM4drMZCGf
+	 iyYQysTnRGKhVrlWIzS2QdO98mjOHP2RtQGsA7875/nEP7z4gh+cubi7S+yGXRqDWbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542058;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ipWcZd4HnyyLbQcEyiMmtjBYNcsB5mXb3OlBMHyRmRo=;
-	b=TC+9RBI660QmMciSY+cmPpDHZv8MMi6b4I2KEnK4GLaoTFeCoWXTB7R/koLyQe5nehrP
-	 taOwJZ99BaTDC+mOPpHsUmM/RvBjLGF4y9uqf1jcvyAQY/AblypSfkZexC8bHG87zCjar
-	 RdGjN0nEMjdlHbhC5iVEy5z9tVN1E9O5DLGvJTN8WOFl9ZCT31A4MSYAPEzA6FYrFkStC
-	 Wmf4ViTWAnvBcF3hmnJW56ZgwYdZG1Wuy71rXFUoW/FcIdZUKFF4vlAouWT/KNDIzb36r
-	 ff+dVVRpjSXXjgLa5J9YrBzRxvnpY8khSqeqU5vdJXgjVO0dq5LGrHOPBpMt0GwS0Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542962;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dQ4xSVr7B4zZtJYKqFYxNG9O581LpKT0gW9GKxGDIXI=;
+	b=jX0EiWkMHci1pHZ00jZoFg40BUcJqie8HsSVnm/5kQrhLE7Y99LpLu8SZnur8jvEwDN1
+	 1jfHYlif2q5ykGfjCsYh0irKS2SIH7WuRAfURDgScMCPFmDC3aLUCCorJ4++se6JJZ/Ra
+	 TUW6OkDg+k45EiuBZZO5LfLvCN+I6O85rWmkecE33mRtXfgSFnMLdw2V+jo6F0b3h4Jt1
+	 D9qZybxirMbkziBOeYlnaVOUQLb7d+s1I/mOm0PIQuGiOMVsmfXEja6KjnJyeGPKXhqyc
+	 8f4pGc6ez+kL/b/yj9l2PbYujQC9uUzgjJFT/GDhijoSRKbOZIjWalKZdzwnQ2fAqEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="T/gtC8Dg";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KpUfIzN2;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E41606A31F;
-	Sun,  6 Dec 2026 07:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E41606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DA1606A31F;
+	Sun,  6 Dec 2026 07:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DA1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T/gtC8Dg
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6EFB61A199D;
-	Sun,  6 Dec 2026 07:27:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 330B4604C0;
-	Sun,  6 Dec 2026 07:27:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0248411EA179C;
-	Sun, 06 Dec 2026 08:27:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796542055; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ipWcZd4HnyyLbQcEyiMmtjBYNcsB5mXb3OlBMHyRmRo=;
-	b=T/gtC8Dg2EThk1Txqo0QfDgsRP73T/GG3QezDMc7dfwYlBcUoP7zky1DjvBbsxkYp/vM+R
-	79NlOiYA+BXLFOCz8R8wYbW6XrctFUlNTNwHfcQ226n/hbb6+XNxmPd+zL2mb3HOQ9aBDO
-	ePDBz8aEmAP//LpnoK3OFAsr+oBBVf7v6ynNhGgT+p1Q4OVJ0g1/LkVJLIbY6usU1XwDSN
-	A12sDzcngMwQMugrCB9us7rHk2aLIPAk06UboQyXzdbxDYgnbdjIsClTEsDJjrHxIITo5O
-	nwrgzn+ZTel7l8lR//IFY05e59/j9p/DRJVLwq2kMw/ptPsnEr0F+sQDT4SyMA==
-Message-ID: <35a6a1f4-bb6c-4d7d-baf2-874a1ec43fa5@bootlin.com>
-Date: Sun, 6 Dec 2026 08:27:28 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KpUfIzN2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dQ
+	4xSVr7B4zZtJYKqFYxNG9O581LpKT0gW9GKxGDIXI=; b=KpUfIzN2gG+332zryT
+	RkWrCeGJ5uOsWdmSr21cpD94aqdPMA31RAq2jYD5pADdYU/BpAuqjImqU0OV/CDU
+	ePYgnAKL1vKD7xTRhOhSwus1hcNINW85P7/S9c9TWMw1tkdpCURS9w9yqtCgo3sq
+	UKVJnXEqB1c72i7Qs0/+Jn1oQ=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3x52vERVrcZmpKA--.27864S2;
+	Sun, 06 Dec 2026 15:41:36 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Sunil Goutham <sgoutham@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] octeontx2-af: mcs: validate ctrlpktrule index and ownership
+Date: Sun,  6 Dec 2026 15:41:34 +0800
+Message-ID: <20261206074134.88987-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,118 +68,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 2/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796460469.git.jjc@jclark.com>
- <367360b84b5f2ab80a55da37c9f59428e680a019.1796460469.git.jjc@jclark.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <367360b84b5f2ab80a55da37c9f59428e680a019.1796460469.git.jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgB3x52vERVrcZmpKA--.27864S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gry3Wr4DKF4UuFy3KF45KFg_yoW7Zr18pa
+	y0v347uFZ2qr42qr1qyFn8Za15J392qan7Wr48JwnxWw13CrW8Xw129r9YvwnIkrZ7JrWS
+	9r48uFWUuwn0v3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXb15UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RCQ4GsVEbAkRQAA3z
 
-Hi James,
+Both mcs_free_ctrlpktrule() and mcs_ctrlpktrule_write() are reached from
+PF/VF mailbox handlers without validating req->rule_idx or enforcing rule
+ownership:
 
-On 12/5/26 09:50, James Clark wrote:
-> On Agilex 5, an external timestamp trigger driven by the FPGA design
-> never reaches the EMAC.
-> 
-> The EMAC's trigger input takes its signal from an HPS pin unless the
-> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
-> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
-> 
-> Add a set_phy_mode() for Agilex 5 that sets ppstrig_sel when the device
-> tree has altr,f2h-ptp-aux-trig, clears it otherwise, and then calls the
-> gen10 set_phy_mode().
-> 
-> Tested on a Terasic DE25-Nano, with a separate series that makes
-> external timestamps work on XGMAC: with the property, external
-> timestamp channel 1 reports one event per pulse from a header pin.
-> The EMAC's FPGA interface (fpgaintf_en_3) was disabled during the test.
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
+1. mcs_free_ctrlpktrule() passes u8 req->rule_idx unchecked to
+   mcs_free_rsrc(), causing an out-of-bounds read on
+   ctrlpktrule2pf_map[] when rule_idx >= MCS_MAX_CTRLPKT_RULES.  Even
+   when mcs_free_rsrc() rejects an unowned rule with -EINVAL, the return
+   value is ignored and the hardware rule enable bit is still cleared
+   (with shift UB when rule_idx >= 64), allowing a VF to disable another
+   PF/VF's MACsec control packet rule.
+2. mcs_ctrlpktrule_write() never checks rule_idx bounds, rule_type
+   validity, or ctrlpktrule2pf_map[] ownership, allowing a VF to
+   overwrite or enable another tenant's rule, compute underflowed or
+   out-of-range MMIO register indices, or trigger BIT_ULL() shift UB.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Validate req->rule_idx against map->ctrlpktrule.max and check rc before
+disabling the rule in mcs_free_ctrlpktrule().  In
+mcs_ctrlpktrule_write(), serialize with rvu->rsrc_lock, verify rule_idx
+bounds and pcifunc ownership, validate rule_idx against the per-type
+register range, and reject unknown rule_type values.
 
-Thanks,
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Maxime
+Fixes: cfc14181d497 ("octeontx2-af: cn10k: mcs: Manage the MCS block hardware resources")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ .../net/ethernet/marvell/octeontx2/af/mcs.c   | 33 +++++++++++++++++--
+ .../marvell/octeontx2/af/mcs_rvu_if.c         |  2 ++
+ 2 files changed, 33 insertions(+), 2 deletions(-)
 
-> ---
->  .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 21 ++++++++++++++++++-
->  1 file changed, 20 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> index 76922cbc4526..921ba831edfd 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> @@ -28,6 +28,7 @@
->  #define SYSMGR_EMACGRP_CTRL_PHYSEL_MASK 0x00000003
->  #define SYSMGR_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000010
->  #define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000100
-> +#define SYSMGR_AGILEX5_TSN_PPSTRIG_SEL BIT(4)
->  
->  #define SYSMGR_FPGAGRP_MODULE_REG  0x00000028
->  #define SYSMGR_FPGAGRP_MODULE_EMAC 0x00000004
-> @@ -69,6 +70,7 @@ struct socfpga_dwmac {
->  	void __iomem *tse_pcs_base;
->  	void __iomem *sgmii_adapter_base;
->  	bool f2h_ptp_ref_clk;
-> +	bool f2h_ptp_aux_trig;
->  	const struct socfpga_dwmac_ops *ops;
->  };
->  
-> @@ -154,6 +156,8 @@ static int socfpga_dwmac_parse_data(struct socfpga_dwmac *dwmac, struct device *
->  	}
->  
->  	dwmac->f2h_ptp_ref_clk = of_property_read_bool(np, "altr,f2h_ptp_ref_clk");
-> +	dwmac->f2h_ptp_aux_trig =
-> +		of_property_read_bool(np, "altr,f2h-ptp-aux-trig");
->  
->  	np_splitter = of_parse_phandle(np, "altr,emac-splitter", 0);
->  	if (np_splitter) {
-> @@ -493,6 +497,21 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
->  	return 0;
->  }
->  
-> +static int socfpga_agilex5_set_phy_mode(struct socfpga_dwmac *dwmac,
-> +					struct device *dev)
-> +{
-> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-> +	 * from the HPS I/O pin multiplexer. This must be set before the EMAC
-> +	 * leaves reset, which socfpga_gen10_set_phy_mode() does last.
-> +	 */
-> +	regmap_update_bits(dwmac->sys_mgr_base_addr, dwmac->reg_offset,
-> +			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL,
-> +			   dwmac->f2h_ptp_aux_trig ?
-> +			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL : 0);
-> +
-> +	return socfpga_gen10_set_phy_mode(dwmac, dev);
-> +}
-> +
->  static int socfpga_dwmac_pcs_init(struct stmmac_priv *priv)
->  {
->  	struct socfpga_dwmac *dwmac = priv->plat->bsp_priv;
-> @@ -703,7 +722,7 @@ static const struct socfpga_dwmac_ops socfpga_gen10_ops = {
->  };
->  
->  static const struct socfpga_dwmac_ops socfpga_agilex5_ops = {
-> -	.set_phy_mode = socfpga_gen10_set_phy_mode,
-> +	.set_phy_mode = socfpga_agilex5_set_phy_mode,
->  	.setup_plat_dat = socfpga_agilex5_setup_plat_dat,
->  };
->  
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+index 6784c0a6b..d74ebdc53 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
+@@ -601,21 +601,35 @@ int mcs_free_ctrlpktrule(struct mcs *mcs, struct mcs_free_ctrl_pkt_rule_req *req
+ 		return 0;
+ 	}
+ 
++	if (req->rule_idx >= map->ctrlpktrule.max)
++		return -EINVAL;
++
+ 	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, req->rule_idx, pcifunc);
++	if (rc)
++		return rc;
++
+ 	dis = mcs_reg_read(mcs, reg);
+ 	dis &= ~BIT_ULL(req->rule_idx);
+ 	mcs_reg_write(mcs, reg, dis);
+ 
+-	return rc;
++	return 0;
+ }
+ 
+ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *req)
+ {
++	struct mcs_rsrc_map *map;
+ 	u64 reg, enb;
+ 	u64 idx;
+ 
++	map = (req->dir == MCS_RX) ? &mcs->rx : &mcs->tx;
++	if (req->rule_idx >= map->ctrlpktrule.max ||
++	    map->ctrlpktrule2pf_map[req->rule_idx] != req->hdr.pcifunc)
++		return -EINVAL;
++
+ 	switch (req->rule_type) {
+ 	case MCS_CTRL_PKT_RULE_TYPE_ETH:
++		if (req->rule_idx >= MCS_CTRLPKT_ETYPE_RULE_MAX)
++			return -EINVAL;
+ 		req->data0 &= GENMASK(15, 0);
+ 		if (req->data0 != ETH_P_PAE)
+ 			return -EINVAL;
+@@ -627,6 +641,10 @@ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *r
+ 		mcs_reg_write(mcs, reg, req->data0);
+ 		break;
+ 	case MCS_CTRL_PKT_RULE_TYPE_DA:
++		if (req->rule_idx < MCS_CTRLPKT_DA_RULE_OFFSET ||
++		    req->rule_idx >= MCS_CTRLPKT_DA_RULE_OFFSET +
++				     MCS_CTRLPKT_DA_RULE_MAX)
++			return -EINVAL;
+ 		if (!(req->data0 & BIT_ULL(40)))
+ 			return -EINVAL;
+ 
+@@ -637,6 +655,10 @@ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *r
+ 		mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
+ 		break;
+ 	case MCS_CTRL_PKT_RULE_TYPE_RANGE:
++		if (req->rule_idx < MCS_CTRLPKT_DA_RANGE_RULE_OFFSET ||
++		    req->rule_idx >= MCS_CTRLPKT_DA_RANGE_RULE_OFFSET +
++				     MCS_CTRLPKT_DA_RANGE_RULE_MAX)
++			return -EINVAL;
+ 		if (!(req->data0 & BIT_ULL(40)) || !(req->data1 & BIT_ULL(40)))
+ 			return -EINVAL;
+ 
+@@ -654,6 +676,10 @@ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *r
+ 		}
+ 		break;
+ 	case MCS_CTRL_PKT_RULE_TYPE_COMBO:
++		if (req->rule_idx < MCS_CTRLPKT_COMBO_RULE_OFFSET ||
++		    req->rule_idx >= MCS_CTRLPKT_COMBO_RULE_OFFSET +
++				     MCS_CTRLPKT_COMBO_RULE_MAX)
++			return -EINVAL;
+ 		req->data2 &= GENMASK(15, 0);
+ 		if (req->data2 != ETH_P_PAE || !(req->data0 & BIT_ULL(40)) ||
+ 		    !(req->data1 & BIT_ULL(40)))
+@@ -677,15 +703,18 @@ int mcs_ctrlpktrule_write(struct mcs *mcs, struct mcs_ctrl_pkt_rule_write_req *r
+ 		}
+ 		break;
+ 	case MCS_CTRL_PKT_RULE_TYPE_MAC:
++		if (req->rule_idx != MCS_CTRLPKT_MAC_EN_RULE_OFFSET)
++			return -EINVAL;
+ 		if (!(req->data0 & BIT_ULL(40)))
+ 			return -EINVAL;
+ 
+-		idx = req->rule_idx - MCS_CTRLPKT_MAC_EN_RULE_OFFSET;
+ 		reg = (req->dir == MCS_RX) ? MCSX_PEX_RX_SLAVE_RULE_MAC :
+ 		      MCSX_PEX_TX_SLAVE_RULE_MAC;
+ 
+ 		mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
+ 		break;
++	default:
++		return -EINVAL;
+ 	}
+ 
+ 	reg = (req->dir == MCS_RX) ? MCSX_PEX_RX_SLAVE_RULE_ENABLE : MCSX_PEX_TX_SLAVE_RULE_ENABLE;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
+index cd9cca5a9..d2cbc5bf2 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c
+@@ -848,7 +848,9 @@ int rvu_mbox_handler_mcs_ctrl_pkt_rule_write(struct rvu *rvu,
+ 
+ 	mcs = mcs_get_pdata(req->mcs_id);
+ 
++	mutex_lock(&rvu->rsrc_lock);
+ 	rc = mcs_ctrlpktrule_write(mcs, req);
++	mutex_unlock(&rvu->rsrc_lock);
+ 
+ 	return rc;
+ }
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
