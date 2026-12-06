@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578780;
-	b=kCL6KkHYSxV1mbo9EVN1PIgqlbnhridYJ2aRF5OGEKnt4InJ+p7Dwhe8IerlXucKBELp
-	 Er3q4xYQI4GV272EYvGKyzTgdcTZ+98slw/XONMLEBmAfE69cG9x5gxeXhmSeH9Ie/O61
-	 /irTeOUdN6rSviqiB77zVj02p4pd8c6lT5ji35mvm18qZjrdViAx+nYi7xOU6jXOiEPfe
-	 sXUbWXbGvy/MGZnfMDTGN7ws35RBaoVIUguXd5a8UShwUecgiQzUzrfAfGFWwIRC5hB90
-	 qKW2f3SnB0yEpcnAZx4fGhBAqV+RXfTzgILxCtKbGbCDE22D7G0TcOrSYgynSv/hm+A==
+	t=1796578782;
+	b=a7InD6TpLjE2yLd5GcBLv9cJ8VbuL6CbYdEY1oLXGjrzuqPRwsTcHPJTviKgMDG9IfAm
+	 C8J9k1YQzkEsaqbqhlfbritvulJC61An0puut/3LyWZ5zbpCMZYP/DLeQ+lFpg/AJbZl0
+	 Lg2rYC1Qv820+olE+0q61wrj+2FfCs17B9J3I9dPJ4JgLxUw1KxeC7wR1gxOlYiPs8GHO
+	 G2ezsJFsPj7OMoIYtHvfKN098afRMxBdi9TU6+fTL5nH1b/44qwunSuS7FuEb8T0bJJLo
+	 ibJ7nG9XWbOj1wgrOocSwrud/Fh9JIUn6YmU+sTYHwBZlRaiJ0LRqfA26gnt6Dt9kSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578782;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=FuDWX9pLOggvVc3oEDeB6J8o4xOmAmVpr8cHG41L+qQksT5WtACUwMy/Fn+nyBl0FLBp
-	 zqWEnmT+JRqfvUzgLuX7SObL7v2h72uYDMaVG3Tyj2T1O/C8mxgKNuGXStlUpS21xCNZL
-	 HsKNsunPZTkGHR29U4/ZR+ARIc3LDVtTKwxceUZpptjozEV3oT6Xk3Q0wnpWZY/Bcyknp
-	 YK+hR+y08eoa1qMmvJr1Iq6rLiKSWkiqmklxTXHUqWJFFTZnMDKF8ID51TA5FyoH/TGUd
-	 qkAyQG07LtxMfSn+A0ecnzRx2X8Xu9DQWuhwcdKzaxu2zH2iFKm+vvua9+QiUa5/FvA==
+	bh=QkIHyaXIgb3Mw/mQsUUn9y9ISQsLrl13iLF+mUIFLCA=;
+	b=h+/+MlPyHFKDIsKloXec8tXgu94+KT17bZhbahQJDHRlAt/450ugmEgbdCvzOC/a2bgg
+	 vQL5mPJaH4mLzADAT2rbLltYW7xBi5HLJmqRWAkRww/mwv5QLFurrJTspGxEmxaSZhyep
+	 DaeXhJp89a7ShujD0CwFaf7WnZXWAW2RQv9qSG7KJ32pCNwlYuRGu8AP3F/0JPFUQDxHI
+	 HBnCrrBk0vS9ukxASoSxWYmlIYD+UGtEgEgmwMkEWnPiqlP5JB2z4adxZJebGZktlG8Nq
+	 Z+CTVWJhX/R/WkB4Y5MBWEoX0eJNEa3EUF7F7ZIImm0Syj4KOgywMAPEIWyf9k9+TXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=U9BB72Qv;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=blUM7bwX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B67606A334;
-	Sun,  6 Dec 2026 17:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B67606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4736606A69D;
+	Sun,  6 Dec 2026 17:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4736606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=U9BB72Qv
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=blUM7bwX
 Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6BBBD205B3D;
-	Sun, 06 Dec 2026 18:39:35 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id F4184205C29;
+	Sun, 06 Dec 2026 18:39:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578775;
+	s=20260414; t=1796578778;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=U9BB72QvU7wnVQ0CAAln8UqKx2J7V8S6SMFOoArqhoSHJ2QiUYcWzdMJZ1+Uu0zA5eNcu4
-	sUqHB41LNTAJxCpFE8MwRZAKAPF1kF2bPqqAiOQr8tHer//O7SfnBHyx9t3sZ4EIBubmS+
-	TTBLln4Qda9Fi10C2JOVqgvtc/uiAU07a3XqI3QcQwAm9LdPl43UFjKewYIUsQaIuSWq4X
-	LG1Wy0NYgCASnKr5G7ABAwT+sQPPg26TsIwt8uI7huGteiu+oH9BiuacLakWIZm7vkT2zp
-	XdG7wg7sayqLjioyz+53Cm644HXfT3KmJQ0nM0jx0yihKwA2dO29jHoClstUug==
+	bh=QkIHyaXIgb3Mw/mQsUUn9y9ISQsLrl13iLF+mUIFLCA=;
+	b=blUM7bwXFOYjnAQGZVYNIDFHr2Amw4Vzc1EEQKACjNsIcTuZnaMzS2t8tzcs59dZWVZTaW
+	8I/fTLYAoyD9HIUXgxSzP2v7WFdD86bYklJCwjH0Gq12xS0ZaYb8Jn7UtTEEMXymbOQVBa
+	Maf4DmbWb9TgHtGlRDoYU0m3YygZz7sqfkDbFKUtWAncitCFkV2VzofVx2+4prsWs5cMdu
+	z7VVFd6Rk6KqwUTXJekBVDo7e/Zv+sKFeqc79PAsYWYtYywJVXtrG7wk2GKlADSNuW2d5Y
+	+1OgpDTLMK1kY6viS812HmIUGmc8LJF4modzmAh1d1plPRHZJJ7+7WRMAB6Y+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578775;
+	s=20260414; t=1796578778;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=SQ3cOR9E8UpSdt6zGpWPSwcEbFXQ6Z9j2Hss5tCsJvHme0gt2zil+8KNAaaYXY0TfvY28y
-	snxS9ADs+A9Up8pFRCEll3mfx+E8cuwchaC01mpuBSAeXhkbJh/lB/vDCw/YxdKnNPc9tI
-	0tgQCsq9/rtzpHfXWF+iUEPsmx2Mo749rcnFIc/LIfyBKpPZ07/1eR53YXoC39/MVbcQCQ
-	xSCgHUOLtZurddqShayYcmxa8NTMLyUibhBmxuto4wNCnIvDhgu0fYbb1N1Gzvuw5Yg6o5
-	w0l0e+xC/SESdcMdIv4RJBoacEMMcIQFWBuoG2wKlfakGo27UrQXA4FdRwpGWA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578775; a=rsa-sha256;
+	bh=QkIHyaXIgb3Mw/mQsUUn9y9ISQsLrl13iLF+mUIFLCA=;
+	b=T9tzC4uXmHI5Hj/jNKq8758cSTh5hg9zPs1O8zWUYJMrsOE3dQcPmCWH9SOXAkRt6+XqOe
+	7d6LuA9dBSskfMnx0gOkYtMJFuVJ6NQePuW3RWSQO10Icp1bEBEh6JfFhYnI17kBTkjq1J
+	oC/OyhjNymCSIibLrC8Dd7kElQ95rOFMAWaO2nEf9NfDUheBkRt49CMzWul3QKKA8qCLBC
+	SNY1VPVw+Rw2nNYj8Sb4wImrUqM4bunGOk1dgGsrPAKcInFKEC/Cws2F2sDUZi8MOZOg7b
+	9gtpsajTu0cQgxhLo1tUyErJbzBnFXZ3MH3LoxnsAG/SGFEid0NixMnZZnfDsQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578778; a=rsa-sha256;
 	cv=none;
-	b=Ynd583fKpWWDQ6BOc8I4oO8KrSH4UNQZ1VgUoxRyuqyEc9sQkxNz+OAwsoUdxSNa6WIy8u
-	T6PwE9CvfDA8kgH6Tas08xVrzkHtjX+T8zIP6GSPYQmwFkj+9ak/+BdoFEe5dRYJ8OxPCo
-	oHENcNKHUkLi80t4taQvALhlTh4FhTljPNgRAglX6uWWm8qbuwLUOhIOYwoUC2qa+RX48T
-	dQJlBZJJm6MNYtyJilaa3Ejc1QP7J/Qag5wKOIyNM1cEaUiI2aREU0Z1JW5hw5gCStAEf0
-	5SqBRTkmVnc3NyeDBoz+xMPDV9V0Ej0E/L4UEynfQViZ/HsW7AaOeV1/r71eEg==
+	b=JyO/+vLotTqX0ZUzwz6W03cFNmlkJTk+v38w3qLKStIzAWvF4vA2Q84rO7F3BovcE2ALTy
+	n0E4bUwdSLtuMYQSQ8MZMKyXe+3B1hNw/HdytbbiEFV5ZyP9a7e9rwW5lGeyHIiP4jEsVK
+	KQp+/Ume7FDKnc5z97cq9JsWoRfs27KXHDIe+9eZv2WYNVtRvFE8LBPajsNSOlCpjV/iEB
+	Z6Xcy+ZAO2QwkwyUOgsgO0iUcfXJWAYFnzvY0Y4GYDIrdghS7SilU57ua6C5UJU/xDIUox
+	d+7qH9Ia8xgBEByc+sNoo5sHdXaH2ghtJBrxulNDKQ5nnTYVXlCBlcuyvV+eFw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -77,11 +77,12 @@ Cc: davem@davemloft.net,
 	kuba@kernel.org,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+	stable@vger.kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 08/24] selftests: can: cover J1939 transport abort and timeout paths
-Date: Sun,  6 Dec 2026 18:37:13 +0100
-Message-ID: <20261206173931.2992820-9-mkl@pengutronix.de>
+Subject: [PATCH net-next 21/24] can: peak_usb: don't return an uninitialized PCAN-USB CAN channel ID
+Date: Sun,  6 Dec 2026 18:37:26 +0100
+Message-ID: <20261206173931.2992820-22-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
@@ -94,366 +95,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-Add transport edge cases to the multi-frame tests. The round-trip tests
-only run transfers that succeed, and no TP transfer there is split into
-CTS blocks. They leave out these cases:
+pcan_usb_get_can_channel_id() takes the CAN channel ID of a PCAN-USB
+from the args[] array, which pcan_usb_wait_rsp() fills with the response
+of the device. However, args[] is not initialized, and
+pcan_usb_wait_rsp() returns success without touching it once the device
+is no longer connected.
 
-- a CTS that asks for fewer packets than the message has
-- the T3 timeout, when no CTS follows the RTS
-- the T2 timeout, when no DT follows the CTS
-- an Abort from the peer
+peak_usb_disconnect() clears PCAN_USB_STATE_CONNECTED before it
+unregisters the netdevs. An ETHTOOL_GEEPROM request handled in this
+window makes peak_usb_get_eeprom() copy an uninitialized stack byte to
+userspace, and cache it in dev->can_channel_id.
 
-The timeouts must end in a Connection Abort. The Abort from the peer must
-cancel an incoming session.
+Initialize args[], so that a null ID is returned in that case.
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-8-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+Found by Sashiko AI review.
+
+Fixes: 36d007c6fc79 ("can: peak_usb: add ethtool interface to user-configurable CAN channel identifier")
+Cc: stable@vger.kernel.org
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-11-abe0099b4585@peak-system.fr
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- .../testing/selftests/net/can/j1939_helpers.h |   7 +-
- .../selftests/net/can/test_j1939_multi.c      | 271 +++++++++++++++++-
- 2 files changed, 276 insertions(+), 2 deletions(-)
+ drivers/net/can/usb/peak_usb/pcan_usb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-index 7f8004f02c3b..8ce10c445a1c 100644
---- a/tools/testing/selftests/net/can/j1939_helpers.h
-+++ b/tools/testing/selftests/net/can/j1939_helpers.h
-@@ -12,7 +12,12 @@
-  *
-  * Timing modes: timer checks use relaxed bounds by default, so that slow
-  * machines such as QEMU in CI pass. Set J1939_STRICT_TIMING in the
-- * environment (any value) for tight bounds on a real machine.
-+ * environment (any value) for tight bounds on a real machine:
-+ *
-+ *	J1939_STRICT_TIMING=1 ./test_j1939_multi.sh
-+ *
-+ * Where a bound differs between the modes, the check picks it with
-+ * j1939_timing_ms().
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 6d423b38e9c1..fccec53b8440 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -386,7 +386,7 @@ static int pcan_usb_get_serial(struct peak_usb_device *dev, u32 *serial_number)
   */
- #ifndef __SELFTESTS_NET_CAN_J1939_HELPERS_H__
- #define __SELFTESTS_NET_CAN_J1939_HELPERS_H__
-diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-index 410e602a475c..ad1085472cbb 100644
---- a/tools/testing/selftests/net/can/test_j1939_multi.c
-+++ b/tools/testing/selftests/net/can/test_j1939_multi.c
-@@ -5,7 +5,8 @@
-  * A CAN_RAW socket plays the transport peer against the kernel J1939 stack,
-  * in both directions. It takes the other side of the RTS/CTS/DT/EOMA
-  * exchange, for TP with a short message and for ETP with a payload that
-- * spans several CTS blocks (DPO windows).
-+ * spans several CTS blocks (DPO windows). The tests also cover the TP CTS
-+ * block limit and the TP abort and timeout paths.
-  *
-  * Known stack race: the stack updates a session from the loopback echo of
-  * its own TP and ETP frames. A CAN_RAW peer on the same vcan can read
-@@ -58,6 +59,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CMD_RTS		0x10
- #define TP_CMD_CTS		0x11
- #define TP_CMD_EOMA		0x13
-+#define TP_CMD_ABORT		0xff
- 
- #define ETP_CMD_RTS		0x14
- #define ETP_CMD_CTS		0x15
-@@ -72,6 +74,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CTS_NEXT_OFF		2
- #define TP_EOMA_SIZE_OFF	1	/* le16 */
- #define TP_EOMA_PKTS_OFF	3
-+#define TP_ABORT_REASON_OFF	1
- 
- /* TP.CM_RTS max packets per CTS: no limit (SAE J1939-21:2001 section 5.10.3) */
- #define TP_RTS_NO_LIMIT		0xff
-@@ -118,6 +121,67 @@ static_assert(J1939_NUM_PKTS(ETP_SIZE) % ETP_CTS_MAX_PKTS != 0,
- #define TP_CTS_ALL		J1939_NUM_PKTS(TP_SIZE)
- static_assert(TP_CTS_ALL <= UINT8_MAX, "the TP.CM packet counts are one byte");
- 
-+/*
-+ * arbitrary limit on packets per CTS, sent in the RTS, below the packet
-+ * count of TP_SIZE
-+ */
-+#define TP_CTS_LIMIT		3U
-+static_assert(J1939_NUM_PKTS(TP_SIZE) > TP_CTS_LIMIT,
-+	      "TP_SIZE must need more packets than TP_CTS_LIMIT");
-+static_assert(J1939_NUM_PKTS(TP_SIZE) % TP_CTS_LIMIT != 0,
-+	      "the last TP CTS window must be partial");
-+
-+/*
-+ * Connection Abort reasons (SAE J1939-21:2001 Table 6); the kernel names them
-+ * J1939_XTP_ABORT_*.
-+ */
-+#define ABORT_REASON_BUSY	1
-+#define ABORT_REASON_TIMEOUT	3
-+
-+/*
-+ * TP responder T2: wait for the next DT after CTS (SAE J1939-21:2001
-+ * section 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T2_MS		1250
-+/*
-+ * TP originator T3: wait for a CTS after RTS (SAE J1939-21:2001 section
-+ * 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T3_MS		1250
-+
-+/*
-+ * Bounds for the time from before the test opens its socket to the kernel's
-+ * abort.
-+ * The values below are guesses, not spec values.
-+ */
-+
-+/* relaxed (default, for slow VMs): catches a timer that fires early or never */
-+#define TP_RELAXED_EARLY_MS	450
-+#define TP_RELAXED_LATE_MS	1250
-+#define TP_RELAXED_MIN_MS(t)	((t) - TP_RELAXED_EARLY_MS)
-+#define TP_RELAXED_MAX_MS(t)	((t) + TP_RELAXED_LATE_MS)
-+
-+/* strict: also catches a doubled timer */
-+#define TP_STRICT_EARLY_MS	100
-+#define TP_STRICT_LATE_MS	200
-+#define TP_STRICT_MIN_MS(t)	((t) - TP_STRICT_EARLY_MS)
-+#define TP_STRICT_MAX_MS(t)	((t) + TP_STRICT_LATE_MS)
-+
-+/* for any timer: the relaxed bounds must contain the strict bounds */
-+static_assert(TP_RELAXED_EARLY_MS >= TP_STRICT_EARLY_MS,
-+	      "the relaxed minimum must not be above the strict one");
-+static_assert(TP_RELAXED_LATE_MS >= TP_STRICT_LATE_MS,
-+	      "the relaxed maximum must not be below the strict one");
-+static_assert(TP_T2_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T2_MS must exceed TP_RELAXED_EARLY_MS");
-+static_assert(TP_T3_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T3_MS must exceed TP_RELAXED_EARLY_MS");
-+/* so that strict mode catches a doubled T2 or T3 */
-+static_assert(TP_STRICT_LATE_MS < TP_T2_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T2_MS");
-+static_assert(TP_STRICT_LATE_MS < TP_T3_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T3_MS");
-+
- FIXTURE(j1939_multi)
+ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_id)
  {
- 	int ifindex;
-@@ -567,6 +631,116 @@ TEST_F(j1939_multi, tp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
- }
+-	u8 args[PCAN_USB_CMD_ARGS_LEN];
++	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
+ 	int err;
  
-+/*
-+ * TP RX, per-CTS block limit: the RTS asks for at most TP_CTS_LIMIT packets
-+ * per CTS, fewer than the message has. Each CTS from the kernel must ask
-+ * for TP_CTS_LIMIT packets, or for the rest.
-+ */
-+TEST_F(j1939_multi, tp_rx_cts_block_limit)
-+{
-+	struct can_frame frame;
-+
-+	ASSERT_TRUE(tp_rx_roundtrip_ok(self, TP_CTS_LIMIT, &frame))
-+		TH_LOG("TP RX round-trip against the raw peer failed");
-+
-+	/* frame is the kernel's EOMA */
-+	EXPECT_EQ(get_le16(&frame.data[TP_EOMA_SIZE_OFF]), TP_SIZE);
-+	EXPECT_EQ(frame.data[TP_EOMA_PKTS_OFF], J1939_NUM_PKTS(TP_SIZE));
-+}
-+
-+/* Set *min_ms and *max_ms to the abort bounds of a TP timer of timer_ms. */
-+static void tp_abort_window(int timer_ms, int *min_ms, int *max_ms)
-+{
-+	*min_ms = j1939_timing_ms(TP_RELAXED_MIN_MS(timer_ms),
-+				  TP_STRICT_MIN_MS(timer_ms));
-+	*max_ms = j1939_timing_ms(TP_RELAXED_MAX_MS(timer_ms),
-+				  TP_STRICT_MAX_MS(timer_ms));
-+}
-+
-+/*
-+ * Wait until max_ms after t0 for the kernel's Connection Abort to the peer
-+ * and store it in *frame; *elapsed_ms gets the time from t0 to its arrival.
-+ */
-+static bool recv_abort_timed_ok(int raw, const struct timespec *t0, int max_ms,
-+				struct can_frame *frame, long *elapsed_ms)
-+{
-+	struct timespec now;
-+	bool ok;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	if (*elapsed_ms > max_ms)
-+		return false;
-+
-+	ok = recv_kernel_cm_ok(raw, TP_CM, TP_CMD_ABORT, frame,
-+			       max_ms - *elapsed_ms);
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	return ok;
-+}
-+
-+/*
-+ * Wait for an error on s and return it (SO_ERROR), or 0 if none came within
-+ * J1939_RECV_TIMEOUT_MS.
-+ */
-+static int sock_wait_error(int s)
-+{
-+	struct pollfd pfd = { .fd = s };
-+	socklen_t len;
-+	int err;
-+
-+	if (poll(&pfd, 1, J1939_RECV_TIMEOUT_MS) <= 0)
-+		return 0;
-+	if (!(pfd.revents & POLLERR))
-+		return 0;
-+
-+	len = sizeof(err);
-+	if (getsockopt(s, SOL_SOCKET, SO_ERROR, &err, &len))
-+		return 0;
-+	return err;
-+}
-+
-+/*
-+ * TP TX, RTS->CTS timeout: the J1939 socket starts a TP transmit; the raw peer
-+ * receives the RTS but never answers with a CTS. The kernel must give up after
-+ * T3 (TP_T3_MS), send a Connection Abort and report the error to the sender.
-+ *
-+ * The kernel starts T3 when it sends the RTS, and starts it again when it
-+ * receives its own RTS back from the CAN echo (j1939_xtp_rx_rts() in
-+ * net/can/j1939/transport.c). The wait is timed from before the socket is
-+ * opened, so a delay in this test cannot make the abort look early.
-+ */
-+TEST_F(j1939_multi, tp_tx_rts_cts_timeout)
-+{
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
-+
-+	fill_pattern(payload, sizeof(payload));
-+	tp_abort_window(TP_T3_MS, &min_ms, &max_ms);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_tx_start_session_ok(self, payload, sizeof(payload),
-+					   &frame));
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not send a Connection Abort within %d ms",
-+		       max_ms);
-+
-+	/* the T3 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+
-+	/* j1939_xtp_abort_to_errno() reports a timeout as EHOSTUNREACH */
-+	EXPECT_EQ(sock_wait_error(self->j1939), EHOSTUNREACH)
-+		TH_LOG("the sender did not see the aborted session");
-+}
-+
- /*
-  * ETP RX: the CAN_RAW peer transmits an ETP message to the J1939 socket.
-  * The kernel requests blocks with ETP.CTS; raw answers each with a DPO and
-@@ -689,6 +863,101 @@ TEST_F(j1939_multi, etp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
- }
- 
-+/* Send a TP.CM_Abort control frame from the peer to the kernel. */
-+static bool send_abort_ok(int raw, uint8_t reason)
-+{
-+	uint8_t dat[CAN_MAX_DLEN];
-+
-+	cm_dat_init(dat, TP_CMD_ABORT);
-+	dat[TP_ABORT_REASON_OFF] = reason;
-+	return peer_send_cm_ok(raw, TP_CM, dat);
-+}
-+
-+/*
-+ * Open a TP RX j1939 socket, send an RTS that allows all packets in one CTS
-+ * and check that the first CTS asks for all of them.
-+ */
-+static bool tp_rx_start_session_ok(int *j1939, int raw, int ifindex,
-+				   struct can_frame *cts)
-+{
-+	unsigned int sent = 0;
-+
-+	if (!tp_rx_open_and_send_rts_ok(j1939, raw, ifindex, TP_CTS_ALL))
-+		return false;
-+
-+	if (!recv_kernel_cm_ok(raw, TP_CM, TP_CMD_CTS, cts,
-+			       J1939_RECV_TIMEOUT_MS))
-+		return false;
-+
-+	return cts_accept_ok(cts->data[TP_CTS_PKTS_OFF],
-+			     cts->data[TP_CTS_NEXT_OFF], sent,
-+			     J1939_NUM_PKTS(TP_SIZE), TP_CTS_ALL);
-+}
-+
-+/*
-+ * TP RX timeout: the CAN_RAW peer opens a session with RTS but never sends the
-+ * data; the kernel's T2 timer must abort the session and emit a TP.CM_Abort.
-+ * The kernel starts its receive timer when it gets the RTS
-+ * (j1939_xtp_rx_rts()). It starts it again as T2 when it sends the CTS
-+ * (j1939_session_tx_cts()) and on the CAN echo of that CTS
-+ * (j1939_xtp_rx_cts_one()). The wait is timed from before the socket is
-+ * opened.
-+ */
-+TEST_F(j1939_multi, tp_rx_timeout)
-+{
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
-+
-+	tp_abort_window(TP_T2_MS, &min_ms, &max_ms);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not abort the stalled rx session");
-+
-+	/* the T2 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+}
-+
-+/*
-+ * TP RX abort: the CAN_RAW peer aborts an open session; the kernel must cancel
-+ * it and deliver nothing to the J1939 socket.
-+ */
-+TEST_F(j1939_multi, tp_rx_abort_from_raw)
-+{
-+	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+
-+	fill_pattern(payload, sizeof(payload));
-+
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(send_abort_ok(self->raw, ABORT_REASON_BUSY));
-+
-+	/*
-+	 * Send all DT frames anyway. A kernel that ignored the abort would
-+	 * deliver the message.
-+	 */
-+	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
-+					TP_FIRST_PKT, num_pkts, payload,
-+					sizeof(payload)));
-+
-+	EXPECT_TRUE(recv_none_ok(self->j1939))
-+		TH_LOG("socket delivered data despite the abort");
-+}
-+
- int main(int argc, char **argv)
- {
- 	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
+ 	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
 -- 
 2.53.0
 
