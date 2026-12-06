@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551516;
-	b=p7ZxgqGbApqBcTpOJuEe6dpRz8ocsjXxGgqw/wDRENtqp2j1c/cwtCdHM4ZeHCfnCRsD
-	 yd6gIhS/8lRZZAnkSBgoyYXfI5ooGUmVaQtQ4MGZX4TAll+BUnPPwyQ64EuP9KO8HGOX9
-	 dtXq6OsX5tnoNIBZJemqtXKXaKVy+1MIWDzlIHxNUVEQ0CjfSTgQIkWROYWk33IEwvU1j
-	 8M3jn2opMZyuFaL29VcD8Ks+o+p7zXmD+yRkGSt5oSU46V4z540fBDLZicLl+gnCOnMQm
-	 wah21uZ2ccyUII7kiv4AHDcMFYR1Ae7h8+bYa43+mJYvAPsbtPVXGXmefLxxQ26Y0Cg==
+	t=1796551511;
+	b=JFD8beB4f6l4qHy9WZPhIwPVGDnOX82VkjtFpMFncN2dzbJCKiplHeVwgSiCC2cFHW2p
+	 NtLKyZiRfdamkhuX1+y+JADdPL8RkBeyiT1vfsyUoML9TAzrq30fxuxBoEY/JG1TgTySz
+	 RJZrW8/92qOFEjdtf6iePkI2dGYb4Mz4HXgMghLTdPz9LUE6Feu525zm5vIOXnmIT04xP
+	 IhfXN5D+OmLLCWTFcSMls3oHSKEyI1taLQGwfyPkBF882wTStKCT6WCoRW7j2/IMBzXfw
+	 Ds13tvhQoiZ0gZc7eeVPQRiy9LTKggeEkVQuFYAWGYay2yIieB4kaRXaUkjoOHZeA+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551511;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=inEaElOtlxbDQw/+aq92J9mqR6TJOL09+qrBV1Pw5wo=;
-	b=ocenHSl7rsgLH3oSxtzLnQrLoH6Mv3pzAgzotLTvVQFj2y8UDQAQaNGkEx5zXRIVWYGf
-	 kY6vmg2wjdl8g0c8P/sYSL2EXnL9oCMshLZ95SPqDVszpXDIUjEXTiq3JrcMAw5AOTaPO
-	 /qdNkLFUVMd5F1OZbaRzO3oLzcgG5PxEYq+1dUFsndU0RpYrvy2WKfvfUwoZ7kJZwGF2W
-	 SfMmOH+XwPSlmYbeKTACR/6ASiBz8FqIuL7SpA8t2QdsqOvcxZbkMVfu8qHv/snYjzy0z
-	 5U4jhxZnUlMxmNVxI9R8D7EV8on1b4KdzsZVrbmU7LoD9+DZ6Vi/nheRpPt1Gcj00qg==
+	bh=GZXxas7ocw1KWCVQG8HPVT3hHEfoWqhx/nq8UpK7Ug0=;
+	b=VhtJm09Pe7hJbkEvxBwzxsvg9lVUasFgkSy+znZW1rqxw6XzdKLbW6PuQj2GH6p+qUgz
+	 ymONOZr83VjzOnqznA7IeQRLSZJOomsktlGKS8JxX76zUlz3HikKyNq1XpKuLgpLSVoun
+	 2Ccfaou29txO42nrQ4OcNDbYJdY2wd33sV+77gHP25PzQHCdcsuq/TokAgGQ+KH13cDnP
+	 /Xz/SCXi79uyFukMwD3ZWqW6NMO27TAC4R8Z3cwCMl+FBBJ/iZmX/LDj5WVyRMFcmS6oc
+	 1f3QEoiwFclA1RRTJuvASTf+86879OWmlMc7Ja9ZZmmniiYdJtbkMyI5eWF8Rk+OQQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=XlqxNSHz;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hbDSDcih;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10273606A6BF
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10273606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B9B606A33D
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B9B606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=XlqxNSHz
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d28f75d62so383703966b.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:05:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hbDSDcih
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c50aaad19fbso287403566b.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:05:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796551514; x=1797156314; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796551509; x=1797156309; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=inEaElOtlxbDQw/+aq92J9mqR6TJOL09+qrBV1Pw5wo=;
-        b=XlqxNSHzDIz22jeKhYhyj+s99oPQ0mHipV1y5AIDolFFu1qpHHnUuwzVfGD48xP5+E
-         qLa9jwACfzOcN+nok7sux9EXoemMGN0k3JURcDpMZb3AkW14o9oNmF0etl6g1Jl+KR45
-         b3+DnRPNPVFsa/N3AGgyisa4tMlqDK5B8QLtHsg23UJtxaovhmVkWJe4zW088uOzLvSE
-         XGLYGxiPnMXPXfSA2JeAqBWNtsMFCq0BxqfGd3isNy6aiP+JfuNEiDVL5RjaDnRpbM+Z
-         ATObcEZAfV120gg4LkFe4wNMrgkc/pwwa7/lLJNfic3fGM5bkMBJFfhWgORZJhTV3xqY
-         /aFw==
+        bh=GZXxas7ocw1KWCVQG8HPVT3hHEfoWqhx/nq8UpK7Ug0=;
+        b=hbDSDcih4i7SLa2+KgMLk57lEWn6cR4egruamNLBKtSKdfZt8Vcu2VSe1IjmweNWn8
+         2gnYWTmWj6NwuhnwL8gad1Ptqr2MFHxoztJHR2+MQ202obCsIjQy6Ktrned4TpTXleXv
+         zsMAZUY2z6bXxxrE3j8eBZVBX0r4T6pgkoc9+tZFECT9PCAKgJZ2gFIMJEMv0xyVe6g2
+         Xs9tiPN4I106NNV+m4/I0DJW68ru6elFlJeRpDY1DcnJryMhb7QQ/EXM9AuKFhp1N933
+         gHYZ4hjm4pc6wuOmI/F81rvigUx2fY6/s8o7vrIecyXJs5d0UlbJ9YlmSjZXopge2wvr
+         4NpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551514; x=1797156314;
+        d=1e100.net; s=20260707; t=1796551509; x=1797156309;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=inEaElOtlxbDQw/+aq92J9mqR6TJOL09+qrBV1Pw5wo=;
-        b=mAlmVgMZ0SpEKPqkAhHqZ3MidFZFkxVGW3QGzIo1WWjgmhsL2ypXTXF54x4kWyzoBf
-         KSY3T6GGfkn7SfvNJSZ/0JNqvFvrMWi22pybvHDzOdWaTh653zFz/AbkU+NyiLraX2qm
-         lbaRFg8XtDXU/m2yaL5IYPVyhej0JXQBcr68JXAFpBrm29CwA168db+CtaaGVak1rSd5
-         jneVFI4G/ykaIEWBU1ksTjuh9QXGU02Sl++83+XjR9/1imkaifjajGoIWQ0MLi0hRQ9+
-         nkq4SpZteOj9E7z6BJJaB6wcrW6Z0syJX7t2Ugz9BWj7YCSY99aM3qaQhPhZrWI6BusV
-         J/hQ==
-X-Forwarded-Encrypted: i=1; AL+hErHPnVG8iDAJuDMhhR0naX2r3WzlvXgzwVVwsYBveOWgv+AkT8BHLQGXy+pFoyofewgS0CZceYw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9Off52SkPy9nYYnM/ZNsDM0zUeUT063Vuiur7vZtoSkl9FCi0
-	vi+SU8ERhgrDtjVNJTiQiKs5HRK7mvUrG1q5wdmEtHBD7vKpqRJWXrRN7LPIVIRZJA==
-X-Gm-Gg: AZFdTZcxBb4W88Lu/0f5iY8syLcON+OdARpfcZ+5MWaA+OIkbKhkvqRYJxKMDKudRjc
-	qAFvDLXaFlHmljHqFQCEKaCBMfiz3nmArGDjHEwx9c+YIH6nvpOyeMirLLv4rYGBDMbbBgm/OXD
-	hTS+nFifnhhvyH+ED3rVypCMm9fDU8FtTkFO++oULX0rGm6znmpdQ1iMzAgDL5nMzRe5WHZIl/n
-	2x6p9Y+V9C9mfrvyR/c2Gh280jL5tqsGlZA+scZtv32HT8Lsdylh+VcTQCrTjujvag6u6/JzHWi
-	IhyDwTvCDwEQFhmcvDQhsO/Y7ptpkgYhM/96lzptjQBKf4EuxQaXWHH9q/JWypJzz1C4K52Xq74
-	Zu8Q6IUFXe/LcDdKy4wTERVN6cFJI5w9qxJ9yLQ0I4D7G5HA24UupBxt6ct9OJQpReTYtlji3c4
-	MxG45C0FtQQRoTKXEDyJPpf10nLaiuy5Q1hyEPvZe/VoJy0Ot0kbNmZMfW4FOMG84quwKfPEuK6
-	KfkGvUpD2Lu6gBk1/k47zAsAd6XCFP2IEG4agX2hqxecewkj++7fju63iFltbmVERkBcXqDgKKF
-	E9y68cfd9+TAsE4Oa5lYvaYvSeXSlaQYeTIhEItd43Wq69QPoegr9a05+pWJwzPlO0NQ4sOcY+u
-	t5Tg17mqJHa2HF8pAmlEMkBrY9kJTuAFBQPNkmQ49WgVKMZDw34dS8U9pHImLGrTUTFfZONco8D
-	TReHQzb90QDmC8QmyIQM5+EMdkBazT+a2jpS8rUVub8nZb4CBMd+FuUYaahpjHrGP+AtwnHrPTY
-	XFeAs9z0bgdZ5hVGVdkS8+bXjpHlaef84dHeV7YVbt5+NZbJFhXurw2PoV1aIvjGLPBSHaifyXg
-	3QmBieOFvh2lIpgELe2nlJUJW5WnW37durGjqV4ZLbY=
-X-Received: by 2002:a17:906:794f:b0:c31:c767:adfb with SMTP id a640c23a62f3a-c526185c34fmr434743666b.0.1796551514413;
-        Sun, 06 Dec 2026 02:05:14 -0800 (PST)
+        bh=GZXxas7ocw1KWCVQG8HPVT3hHEfoWqhx/nq8UpK7Ug0=;
+        b=cjGoybs0xXLLvgMPjHg5iuEmIrJWvsq36qS8dltqFrYHp3H1sqq7H/JnUI5IacEsRG
+         PwfBOAKtLMjXxANyadfGT+YLPhj3zv1Y2E8rAwlPUN4zlA86QD+5IWgvCb1UesDSs9SH
+         UdgYVQ+rfubEMPJs9WyPHnAn3CZSI4nAp6nzBcCi6L4l57qCW8Ndy7VpyMoD9SrYMojA
+         aTNTNK5QbEmPzfh0thuCfWNmdMMNoR1Zj28tVMZ41XFY5k5bgLKMMRiP8GQBrRh2J6io
+         I6dzOK1v278T1q1kyGYiwfePdR4yLU61tyfVlxBcIqge8+HwWk6GHBqGSPGKZiZ/BeU2
+         a0sQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+Ki1A+OSbbmfWzuHW9G82kXg8WC88rfsWOc37ftmT6kJ46DY8fexPIHwyBJUaXXs5cIazGvU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85+Z1hQWNipiDhyzIOaLpB6AkBcJ3rkqx8SJfuWirLfpiTFbmB
+	uq5t996Da+RelQbRmHnNpiuA6NY8atyLc2iw92Hb3cbBs99blGKGGzCd89mDfdGnOA==
+X-Gm-Gg: AZFdTZcQ5odgtPveicBAf6BzVirMF3iqAE1nwmAlyFaAFBlLBB7h2Kt+EPKeVLhG5zl
+	hSbLXy92Ps88SWKt5ONFbCBwkx+SRPfdFJq+cSRRx9x6l7KDAE+p238e7jZBCdVkn5Q8uvl2iRX
+	Cyr4x+dD9QZVoKZClraP551AyBZiVH04P7W1NhaDK5jbXuUnhWc2UWti7XrhVkZHQwZtGbR10M/
+	BMeVnxdxOG5pryPs2APejycSOGAq2WdyHBEpc6p3Q4dZuDIHEkNakOXipg511Qr6LEYVa7lKWVQ
+	9JhgOSKc4PYZPpRowee9B4vaIGSVWipIP6rrXRRCZR+PcKKKBtmdmaXLokD2pfN5vUZQLfdOqkM
+	wDsFaZR+bfJNe8Ta18z1oCSNqceE7bCc0/rR+i7doGjkfcbgDKiNuBcROxQfMqEQmxnc9S8EKGa
+	ivUEUlv7IWmTdT4DquUGGuhcQ6iR3Df8gnghbHUCmWMDafpUzW8Na21sNZ3zOUI4ADgAbUsmZTj
+	jmDDt5NLqLhwDCJf/UqXVry4Nsh32Jeokhi2E2eJpRy6+rmzQ6Pan37VZM+wnQ3yeXtxgKYkVId
+	FtWq1tj2i1U6wsn6/WxjazBg70o+6yAn7pgYVJO2qzlaSW7drZDURC4pvrAX/XhdEyvNchCQXLd
+	DHxZSQlb7eWTFuHBNz2sfvGE1Ac88y83aZOW/yuFmCQRq4icI30BVj/AW0nbKejK4x8dMuc/iSq
+	G5ZftI7iKHOWuTEiSfNLw+4eEs7R46A4g0OD1lTJQ8eKR/MWrZWJ49Q0tkuKGPAsSe1q9NtQzlM
+	TUSucVg6gQjM4jM74DFyYWAbRYjADl9HdLIkNUJ/I76yVLgqMJAUpZ76MHK/4mRhMn73CQpXWdY
+	cychikj3agEEpB+EGpkDlsxsjt6r74C20sZVCx6RGis=
+X-Received: by 2002:a17:907:1ca3:b0:c55:5775:26fa with SMTP id a640c23a62f3a-c55577528f2mr27494666b.9.1796551508693;
+        Sun, 06 Dec 2026 02:05:08 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54affa7c.dip0.t-ipconnect.de. [84.175.250.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm329371166b.1.2026.12.06.02.05.13
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm329371166b.1.2026.12.06.02.05.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:05:14 -0800 (PST)
+        Sun, 06 Dec 2026 02:05:08 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -102,9 +102,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Daniel Golle <daniel@makrotopia.org>,
 	Russell King <linux@armlinux.org.uk>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 7/7] net: dsa: change the tree, port and notifier lists under rtnl_lock()
-Date: Sun,  6 Dec 2026 11:05:04 +0100
-Message-ID: <20261206100504.1409651-8-julius@bairaktaris.de>
+Subject: [PATCH net v2 2/7] net: dsa: do not hand a switch a bridge number above its limit
+Date: Sun,  6 Dec 2026 11:04:59 +0100
+Message-ID: <20261206100504.1409651-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206100504.1409651-1-julius@bairaktaris.de>
 References: <20261206100504.1409651-1-julius@bairaktaris.de>
@@ -119,120 +119,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dsa_broadcast(), dsa_bridge_num_find() and dsa_bridge_mtu_normalization()
-walk dsa_tree_list and the port lists of all trees under rtnl_lock()
-only, on bridge join and leave and on an MTU change of a bridged port,
-and dsa_broadcast() calls into the notifier chain of every tree. Trees,
-ports and switch notifiers are added and removed under dsa2_mutex only:
-when the switch of one tree is unbound, dsa_switch_teardown() takes its
-notifier off the chain, dsa_switch_release_ports() frees its ports and
-dsa_tree_free() its tree, while a port of another tree joining or
-leaving a bridge walks them. A broadcast that reached the switch's
-notifier just before it was taken off can then still run in
-dsa_switch_event() when the driver frees the switch.
+Bridge numbers are unique across all DSA trees, and each switch tells
+dsa_bridge_num_get() the largest number it can use (max_num_bridges).
+The limit is checked only when the bridge gets its number. A switch
+that joins a bridge which another switch, with a larger limit, has
+numbered already gets that number unchecked. With an mv88e6xxx tree
+(limit up to 31) or an mxl862xx tree (48) beside a sja1105 or vsc73xx
+tree (DSA_TAG_8021Q_MAX_NUM_BRIDGES, 7) and eight or more offloaded
+bridges, the tag_8021q switch encodes number 9 in the three VBID bits of
+its bridge VLAN (dsa_tag_8021q_bridge_vid()), so bridge 9 gets the VLAN
+of bridge 1 and the two share a broadcast domain in the switch. An
+mxl862xx tree beside an mv88e6xxx one with 32 or more bridges overflows
+the device field of the DSA header in the same way.
 
-Add and remove trees, ports and switch notifiers with rtnl_lock() held
-as well, inside dsa2_mutex, which dsa_tree_setup_conduit(),
-dsa_tree_teardown_conduit() and dsa_switch_shutdown() already take
-before rtnl_lock(). No path takes dsa2_mutex with rtnl_lock() held.
+Return 0 for a number beyond the limit in that case too. Refuse the
+same in dsa_port_bridge_create() when the bridge is found in the tree,
+where another switch of the tree may have numbered it beyond this
+switch's limit, or not at all: an mv88e6xxx chip without a PVT has
+max_num_bridges 0 and leaves the bridge at number 0, which a chip with
+a PVT would take. The port is then bridged in software, with its own
+extack message for the unnumbered case. Which ports are offloaded then
+depends on the order in which they join. The bridge is not renumbered
+for the later port: the ports that joined earlier were set up with
+number 0, and a new number would have to reach all of them.
 
-Fixes: f66a6a69f97a ("net: dsa: permit cross-chip bridging between all trees in the system")
+Fixes: f5e165e72b29 ("net: dsa: track unique bridge numbers across all DSA switch trees")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: new. Sashiko and Willem de Bruijn pointed out on v1 6/6 that the
-lists are walked under rtnl_lock() and changed under dsa2_mutex only;
-the switch notifiers that dsa_broadcast() calls are covered as well.
- net/dsa/dsa.c    | 13 +++++++++++++
- net/dsa/switch.c | 11 ++++++++++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
+v2 (v1 4/6): own extack message for a bridge that another switch of the
+tree offloads without a number, and a sentence on join order (Sashiko);
+applies to net without v1 1/6.
+ net/dsa/dsa.c  |  5 +++++
+ net/dsa/port.c | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
 
 diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
-index c11d983d9721..330799667f15 100644
+index 3c11d22ca776..9c2cb9ed2966 100644
 --- a/net/dsa/dsa.c
 +++ b/net/dsa/dsa.c
-@@ -33,6 +33,11 @@
- #define DSA_MAX_NUM_OFFLOADING_BRIDGES		BITS_PER_LONG
+@@ -163,6 +163,11 @@ unsigned int dsa_bridge_num_get(const struct net_device *bridge_dev, int max)
+ 			return 0;
  
- static DEFINE_MUTEX(dsa2_mutex);
-+
-+/* Trees are added to and removed from dsa_tree_list, ports to and from
-+ * dst->ports and switch notifiers to and from dst->nh, with both dsa2_mutex
-+ * and rtnl_lock() held, so either lock is enough to walk them.
-+ */
- LIST_HEAD(dsa_tree_list);
- 
- static struct workqueue_struct *dsa_owq;
-@@ -234,7 +239,9 @@ static struct dsa_switch_tree *dsa_tree_alloc(int index)
- 	INIT_LIST_HEAD(&dst->ports);
- 
- 	INIT_LIST_HEAD(&dst->list);
-+	rtnl_lock();
- 	list_add_tail(&dst->list, &dsa_tree_list);
-+	rtnl_unlock();
- 
- 	kref_init(&dst->refcount);
- 
-@@ -245,7 +252,9 @@ static void dsa_tree_free(struct dsa_switch_tree *dst)
- {
- 	if (dst->tag_ops)
- 		dsa_tag_driver_put(dst->tag_ops);
-+	rtnl_lock();
- 	list_del(&dst->list);
-+	rtnl_unlock();
- 	kfree(dst);
- }
- 
-@@ -1115,7 +1124,9 @@ static struct dsa_port *dsa_port_touch(struct dsa_switch *ds, int index)
- 	INIT_LIST_HEAD(&dp->mdbs);
- 	INIT_LIST_HEAD(&dp->vlans); /* also initializes &dp->user_vlans */
- 	INIT_LIST_HEAD(&dp->list);
-+	rtnl_lock();
- 	list_add_tail(&dp->list, &dst->ports);
-+	rtnl_unlock();
- 
- 	return dp;
- }
-@@ -1535,7 +1546,9 @@ static void dsa_switch_release_ports(struct dsa_switch *ds)
- 			kfree(v);
- 		}
- 
-+		rtnl_lock();
- 		list_del(&dp->list);
-+		rtnl_unlock();
- 		kfree(dp);
+ 		set_bit(bridge_num, &dsa_fwd_offloading_bridges);
++	} else if (bridge_num > max) {
++		/* A switch with a larger limit, maybe in another tree, numbered
++		 * this bridge already, beyond what this switch can encode
++		 */
++		return 0;
  	}
- }
-diff --git a/net/dsa/switch.c b/net/dsa/switch.c
-index a670a04edb72..d1230354dd08 100644
---- a/net/dsa/switch.c
-+++ b/net/dsa/switch.c
-@@ -1119,16 +1119,25 @@ int dsa_broadcast(unsigned long e, void *v)
  
- int dsa_switch_register_notifier(struct dsa_switch *ds)
- {
-+	int err;
+ 	return bridge_num;
+diff --git a/net/dsa/port.c b/net/dsa/port.c
+index 1f5536c0dffc..f71dfd78bf7c 100644
+--- a/net/dsa/port.c
++++ b/net/dsa/port.c
+@@ -426,6 +426,21 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
+ 
+ 	bridge = dsa_tree_bridge_find(ds->dst, br);
+ 	if (bridge) {
++		/* Another switch of the tree offloads the bridge without a
++		 * number, or under one beyond this switch's limit
++		 */
++		if (ds->max_num_bridges && !bridge->num) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Bridge offloaded without a number by another switch of the tree");
++			return -EOPNOTSUPP;
++		}
 +
- 	ds->nb.notifier_call = dsa_switch_event;
- 
--	return raw_notifier_chain_register(&ds->dst->nh, &ds->nb);
-+	/* dsa_broadcast() walks the chains of all trees under rtnl_lock() */
-+	rtnl_lock();
-+	err = raw_notifier_chain_register(&ds->dst->nh, &ds->nb);
-+	rtnl_unlock();
++		if (ds->max_num_bridges && bridge->num > ds->max_num_bridges) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Range of offloadable bridges exceeded");
++			return -EOPNOTSUPP;
++		}
 +
-+	return err;
- }
- 
- void dsa_switch_unregister_notifier(struct dsa_switch *ds)
- {
- 	int err;
- 
-+	rtnl_lock();
- 	err = raw_notifier_chain_unregister(&ds->dst->nh, &ds->nb);
-+	rtnl_unlock();
- 	if (err)
- 		dev_err(ds->dev, "failed to unregister notifier (%d)\n", err);
- }
+ 		refcount_inc(&bridge->refcount);
+ 		dp->bridge = bridge;
+ 		return 0;
 -- 
 2.53.0
 
