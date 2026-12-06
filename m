@@ -1,92 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593557;
-	b=E2AMvrkmoWK1AJcHeBa2io1dX8YbIu0JukPJHJN5gUQE6Grg25XIogc0WfLoVW3lpFsJ
-	 DjYYaME5HPL6VT7vHnVs1ALLOCJ4XNJEB7TLhQCaK0NV6vtOarFxHLovahDTtxAflsQCF
-	 DFknuN5l0eUJvmunvZuRnSb26rF3iry4sH3mld6CHZnuPWEcKDbSbj/8H/kp4hUAe0NvC
-	 Yx22dCnGXTBnRtl/2jN3kJ3RY342Krl19g9AIhr8bCi/rMbwv28mC1CsFhSjkI915nEDC
-	 VEOUtQFJlblsdI7Aj3Yef3DBdQpE4e41lBzo1FJyRmGgLEJlA5LAx1DY3heVjDxyOpg==
+	t=1796594045;
+	b=XZIAiDlCqQPFTrkFdAuvlyzngaOnN2HATFW9W8D5WrjUmddAMBvusP/IPM0Go8jFIbtJ
+	 vf3mzJndd61Y3z6NiEDGSQhhc3dVDFcjwoASYjbTuAe3PCLd7Na/hunSAlWwvnY5p3WX/
+	 8lCrNCjnJf70cotLisUiQtjIIWH4wHuxLEnQygUikd4IU3q4dm2MYjfACsiTZem2465w+
+	 EMrjVVSN3riZT2iv1csnUG9TUji56RmPvFlfdrC+NDbsdv6mUNlvbnffndFxlRVwkADsa
+	 9G2e+EbNlP8/nWSOuDDdhSc/q84SVL3tt39DAMO44tpYh0XX5uOZOXTF6xlSfdOdQnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JCX0CL6jTpNp3zxcdvSoy5roglXhK0slFgI1+UyO/4I=;
-	b=hs8nboUSliDwQ1Gnfdzj2G2AO5LIavQmYdqe+vof4lAuFUyD+ZCo9m+AUu23hVilx6EC
-	 76m79bprwveuh/qBtQSvRqNRKlQW6JiMSY2PWyXwjQD2FSBn/HZ7AGbdAwZgw7+hP+4Hf
-	 727rbhxGj3Y1kvKa49yWV4L3DASWU9jIxf1VLHNx0i15HQHDfXAYEO4dclUvWA8jM+e4m
-	 heanUmf07yI53e5wyw3EUb6byGvLtayEA2YzRHbMe2YlVYqXRA6ZkUhaR7HqNJf2/S0Pv
-	 NMXeSQqRjyJXr6WOnWdThFIeyO+T8KmzjHkKnmxU5/5atN2Hnln9qM4rC4vFWXpkReQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
+	b=NAe1kc9hPxQtjQiE2GjyVGWAYvzS7uqr+wrRPPJfSmWHI/DNmPc63LocXua2iGuS/f8h
+	 1PCblDCi0l8QSJOvBVG9NASxUeeU1DEPDa/fe9790wr7ldy8itw39sNyg5evmNYQkFVA8
+	 uGaFDvYfNfE5cYdQR8kqtMpgsDIuYkdsTR+FnNjDqHaFE4M/OekJcXsfjS/2TKL43bCKW
+	 /6OLYw02NUnqujfrEIlQ3o2tJpbnpE8aQHHwxRqHDfEDNn/4TOCsPCQvzA3vrmRpcH/e7
+	 QTqUfvRORx1i4Sse5C/DN1QXwgh8bDCKadpYrYJnanbbCVUcZAzidlxy15+E3lZFIEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S2Cbbdra;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPG+5YbM;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D76C606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 21:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D76C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E71D606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 21:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E71D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S2Cbbdra
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1814086a91.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 13:45:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPG+5YbM
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so2278088f8f.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 13:54:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796593556; x=1797198356; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JCX0CL6jTpNp3zxcdvSoy5roglXhK0slFgI1+UyO/4I=;
-        b=S2CbbdraHZ+z++jhBiipFHeQ3FnG+7xWneMJteCTsjF4HeisKvsasHdcIQt1z6S0mJ
-         hHNDUzAT+sspeCBp4V99k/feOydUYMsgsDG6q3NFlimQ3qKx6dBU4QKXs83kWtZuq3Ql
-         kq6HUhD+PLALGrHl4hjmzALJ4GjIDZKYfAjeZMvOFNiWZ5T5ueRGKELNQcPAzpRU5TZu
-         KMV2Wl1uchGXFARyIubtTWd+wzUQo3dx6AhErv3W231xEH0RHvHIo6WuAAWJLwyOUI0Y
-         7jo8F2T4pPVE1u12FvxKIJUUe5fxyd43JffMJNyb6S8fwEx+HtwvmthFx0e7Ts2ZrnGi
-         ATJQ==
+        d=gmail.com; s=20260707; t=1796594043; x=1797198843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
+        b=hPG+5YbMMK5ZlfJFedT/ZPVax1PWRUrNri/28ZogEuoP1Q/cKrBRoylY4X3F2trspk
+         R6AcsDmMDlIIXuKdWmBVXv3uF8Rffm9L+21+aURril8fZDTH+ZEB3jX/nnRA3WF9qPSh
+         zfJ/gYw76G1iCZ6ZY0N7eyfj4RQguEfeCANXPB06zjOJfKJLPFYIaXcAPXoMXOZG6EHn
+         8a0IgNMk4AFFXcShuncOA2kkhc3iDEr3ez6RzEbyuJdjuIZFvJzgEKWp1AlK7vB8FY8I
+         qfGe0pkNqlkOsYdGPC9bLkMiwPc4Ae2ZFDWEzCEleZnI2j7BnqFe5IONCvh9Lfy6u8dj
+         r8rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796593556; x=1797198356;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JCX0CL6jTpNp3zxcdvSoy5roglXhK0slFgI1+UyO/4I=;
-        b=DT/ftZVx3T5DNgTaM8/M5LlnyZlBio8447KEtqMPaS9a8BQogAld8uwIPEAZpArJRn
-         Cm2PLwU5tDAKjmgRp7lOMDlHKHDlLb7xB5K11T3SsRYcltRUOj6eJbhCdKU2KRDjgr0B
-         3JW+ndNcDYLLumJZsDflAjxln4iTsnbQchadu4zUGzKXnoUNsny3NHU4nRJSSCOl05HH
-         Ftwq1Nat7gpjpEK9C5INwI5epMVJHgWyGXjjp4TIjYnasWMrCqFvBt8ZTLl+JWEmPMkr
-         QS1McdK2uZc0ijf21/5EW33RVwxItqAV+KX3v4TVLozOqF8alGMEZQGhdfJ6TWWi5rtO
-         JArw==
-X-Gm-Message-State: AB4q+uG23JWD19QchJD5lfc+sHQNjgTz1djMHLvepSEpeC9n8XYxxeu0
-	MhpjtvYzmThUeLORGVT1vPZfX+JV509Qb1wnoBbKXnqfJhQIf7k5IPuQC6YqjoJ1d6b54EG/rjd
-	EPVDj3YM=
-X-Gm-Gg: AZFdTZfwFY3idLn3Y9KlQuYh6oVuOXtXwhHvMpX8TGiDkJavGsouZ1rHRH64Y/8Sd3t
-	QTWuZ7gbxI+kXGBs4BQbvX7e/Ck9Xs3WSbj7FwOqQp43FMjrooguewOYUB1/dypmbxIVva4DWXn
-	kIS7FadBYAnNE5H6zJCy1qkrTlhquNOpLHHGk3iMl6JWr+aUDfObIl2SO2x1vY8Ie4XNpdKVxi6
-	XnGmmImuLYTJ3l6UAHLnbQyRxombh+rYn+mSX25bQS4bYTeUFHfwxTLGRlqzYhvdUoPtUzXauyy
-	ionkT6MDIwq2y8W0iqzg6qC9iBvkt0U/fYNwYzj2k9iHdu0qNYXcvreFyIz9cWDbCaMx/rIGBSV
-	dGPlBnQ95tL7q4sOFJywWUpnqKM6cPR4PKcbwqsbmv24GSXYKJOpE+Za4oltpI9mLvSofj9FahJ
-	nhGcX8gkgoBf8kEhcZPBLGtOM4P8r6FsZILvSXNjM2v3IBqTzkbyubOaya/day6kwlRSUVkREvS
-	D7rNH3bVQe7i0eCpMFOH2iVpF4AN80Xy9bMfQ0SL3suVSSkZVLTGKVFZ5ZdnR22bJN9/Nv7rp9J
-	hqlNuLatUpIWsQnZYNE18aG61MfouVHIFP+zl95fqMkgckKmq482rJgIEWAqXgybgBNBgg==
-X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr8166248a91.44.1796593556379;
-        Sun, 06 Dec 2026 13:45:56 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0b61e1e5sm4607511b3a.0.2026.12.06.13.45.54
+        d=1e100.net; s=20260707; t=1796594043; x=1797198843;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
+        b=l4v9Pl+ounXOhoI6d24S80oDiPwqQrJDCKot9uw/hsMO+a7sJHs2BTZqKFzKpRNZFW
+         h9ySYXmi9ouC41bfan/lhq2Y8wsq/vraSLXUxdhVqPQvsWuFhu7/lXGimeCcwRUHks+X
+         H6jnhSumWO/Naqa+0/cLfjpdwDvwu5Jn4I9mo/xBR991tJX0HmpT0mkkCkhl9dM3BlI+
+         cJ1JiYDjiFyw2tyVMVqUPS9FK2CMJrLONY2J00iaWEmk6w5wMx0v/6IcnY25UtYNaRD3
+         7jaupZR3DfLN8XzI/tV7jEvN+Vs6NwMun9Io9T3lNRB14H7CRf8DNJq/sPV/lf0GshHh
+         kU1g==
+X-Forwarded-Encrypted: i=1; AL+hErFhlfF78i+ab/WLyou3vXd5fUiJhZWMfZDgT/og8VD7FllN/5fDlSrby3d2BfiAzZsUj2rirv8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+O8qCYptH81B32ep5rRYH+TPXnLzL091DhC7bGXms+gY+iDUTy
+	mi4yPxk3ZFrGLdEZ1wIHonRVZ5rCBRR3HV5SGAu3umppwuA9b4Y2iOoY
+X-Gm-Gg: AZFdTZf9T1ZsGPEeP+hXVpgZICPmU4LJIW9kt+FlMDsuPO3LyS03/zWSRx3cIl9dycf
+	F1klBLWJ2KCUzi0lg2RdaEAr0MbCiuNS5Sp4QkBoq6xC+YBX500BDVM5QQdl1Q30lqxEnydQDkS
+	7csSdOfTi8mQJxIpyllvijywcFPeP4uUkZksej6K9zN66AXJ+rzo/xlLK0355/UKKQo1a57AcyK
+	TN4+xwoodyxkahoH05JwuzwAoAZ/A7WZnqTq+AvIaaSX1Z9FaS7jALFo/aQxLfusb0TbLfMF7sM
+	Yi0WkQrrd9vnx3ReUKh+7eP1szR6huUGE5FiXdtiWzEy1Kriq9/tni0V3Nge4aMfvqQwWVIC847
+	+o8R8tpJGzJw2nE2OYCiD5eRTtEeH60hPLs6I7HPd5QdQ++ZDin3NMLnxdAVEOcvPJVGwC/+C7l
+	86Pnhkhxh3gJx2l/957Xn+j0RkEuzzk2mGWAYtfsnCeVwwwqAYNGpah7r6KNcyhifFNLhWu6R+F
+	Tbz7JpW+Hids0oTR+AAzqasSYFEy8XU8sLuYAKXC3316RgTsb4CVgttbeal9ziVWmHBZAtbBhq2
+	QZCPLnhECf2BLixMrMf82ZZfMoEyq8J2v0vPfcXCcO5mX4UZXLIFjtmXxlIWUATP4HJW8WRiB+9
+	T
+X-Received: by 2002:a05:600c:37cd:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bbeb8eca86mr173854105e9.28.1796594042752;
+        Sun, 06 Dec 2026 13:54:02 -0800 (PST)
+Received: from andreayoga.wind3.hub ([31.189.39.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm372300585e9.2.2026.12.06.13.54.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:45:55 -0800 (PST)
-Date: Sun, 6 Dec 2026 13:45:52 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Niklas =?UTF-8?B?SGFtYsO8Y2hlbg==?= <mail@nh2.me>
-Cc: netdev@vger.kernel.org
-Subject: Re: [PATCH iproute2] ip route: show locked metrics in JSON output
-Message-ID: <20261206134552.54f24fc1@phoenix.local>
-In-Reply-To: <e51759a6-0ce3-42f4-a7ce-cef961cb83bd@nh2.me>
-References: <e51759a6-0ce3-42f4-a7ce-cef961cb83bd@nh2.me>
+        Sun, 06 Dec 2026 13:54:02 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Thomas Walsh <thwalsh@redhat.com>
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Bernhard Thaler <bernhard.thaler@wvnet.at>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	bridge@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag on refragmented packets
+Date: Sun,  6 Dec 2026 22:53:54 +0100
+Message-ID: <20261206215355.93487-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206193504.256703-1-thwalsh@redhat.com>
+References: <20261004212429.3648-1-parri.andrea@gmail.com> <20261004212429.3648-3-parri.andrea@gmail.com> <20261206193504.256703-1-thwalsh@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,187 +112,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, 6 Dec 2026 13:19:48 +0100
-Niklas Hamb=C3=BCchen <mail@nh2.me> wrote:
+On Sun, Dec 06, 2026 at 02:35:04PM -0500, Thomas Walsh wrote:
+> Prior to this potential commit, when bridge-nf-call-iptables=1 and
+> bridge-nf-filter-vlan-tagged=1 are set, the first returning fragment
+> was untagged, while subsequent fragments contained an 802.1Q tag.
 
-> The text output marks a locked route metric with "lock", e.g.
-> "rto_min lock 10ms", but the JSON output omits the lock flag, so a
-> locked and an unlocked metric print the same JSON:
->=20
->     # ip route add 198.51.100.2/32 dev dummy0 rto_min 10ms
->=20
->     # ip route show 198.51.100.2/32 dev dummy0
->     198.51.100.2 scope link rto_min lock 10ms
->=20
->     # ip -j route show 198.51.100.2/32 dev dummy0
->     [{"dst":"198.51.100.2","scope":"link","flags":[],"metrics":[{"rto_min=
-":10}]}]
->=20
-> The lock flag matters: for example, the kernel uses a route's rto_min
-> only if it is locked (tcp_rto_min()).
->=20
-> Add a "lock" array listing the locked metrics to the metrics object:
->=20
->     "metrics":[{"rto_min":10,"lock":["rto_min"]}]
->=20
-> Found with AI coding agent Claude Code while fiddling around with=20
-> routes, noticing the JSON output lacks info.
->=20
-> Tested in a QEMU VM with an unmodified 6.18.60 kernel, with one locked
-> route (from "ip route add ... rto_min 10ms") and one unlocked route
-> (from systemd-networkd). Without this patch, both print
-> "metrics":[{"rto_min":10}]; with it, only the locked one additionally
-> has "lock":["rto_min"]. The text output is unchanged.
-> The iproute2 testsuite passes, but no test covers route metrics.
->=20
-> Note this is a 100% LLM drive-by contribution.
-> I have currently no clue about the iproute code.
-> Nor am I currently using it; it just seemed wrong not to report
-> this JSON vs text output mismatch I found by accident.
-> Originally I just wanted to file a bug, but netdev doesn't seem to
-> have a real bug tracker and only a patch mailing list,
-> so consider this my bug report with some added line noise.
-> If you want the LLM code, go for it, otherwise ignore it
-> and take only the report.
-> I don't currently have time for iterating on this patch and so on,
-> so feel free to e.g. change this patch to your liking
-> without my involvement.
->=20
-> Fixes: 663c3cb23103 ("iproute: implement JSON and color output")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Niklas Hamb=C3=BCchen <mail@nh2.me>
+[...]
 
-Good observation, the JSON output should include this but tacking
-on an additional print of the locked attributes is not the right way to dis=
-play it.
-The locked bit should be included in existing list of attributes.
+> Tested-by: Thomas Walsh <thwalsh@redhat.com>
 
-How about something like this:
-diff --git a/ip/iproute.c b/ip/iproute.c
-index 067569c2..67354654 100644
---- a/ip/iproute.c
-+++ b/ip/iproute.c
-@@ -366,7 +366,7 @@ static int filter_nlmsg(struct nlmsghdr *n, struct rtat=
-tr **tb, int host_len)
- 	return 1;
- }
-=20
--static void print_rtax_features(FILE *fp, unsigned int features)
-+static void print_rtax_features(unsigned int features)
- {
- 	unsigned int of =3D features;
-=20
-@@ -618,11 +618,22 @@ static void print_rta_via(FILE *fp, const struct rtat=
-tr *rta)
- 	}
- }
-=20
--static void print_rta_metrics(FILE *fp, const struct rtattr *rta)
-+static const char *rtax_name(unsigned int i)
-+{
-+	static char buf[16];
-+
-+	if (i < ARRAY_SIZE(mx_names) && mx_names[i])
-+		return mx_names[i];
-+
-+	snprintf(buf, sizeof(buf),
-+		 is_json_context() ? "metric_%u" : "metric %u", i);
-+	return buf;
-+}
-+
-+static void print_rta_metrics(const struct rtattr *rta)
- {
- 	struct rtattr *mxrta[RTAX_MAX+1];
--	unsigned int mxlock =3D 0;
--	int i;
-+	__u32 mxlock =3D 0;
-=20
- 	open_json_array(PRINT_JSON, "metrics");
- 	open_json_object(NULL);
-@@ -632,10 +643,13 @@ static void print_rta_metrics(FILE *fp, const struct =
-rtattr *rta)
- 	if (mxrta[RTAX_LOCK])
- 		mxlock =3D rta_getattr_u32(mxrta[RTAX_LOCK]);
-=20
--	for (i =3D 2; i <=3D RTAX_MAX; i++) {
-+	for (unsigned int i =3D 2; i <=3D RTAX_MAX; i++) {
-+		const char *name;
- 		__u32 val =3D 0U;
-+		bool locked =3D mxlock & (1u << i);
-+		SPRINT_BUF(b1);
-=20
--		if (mxrta[i] =3D=3D NULL && !(mxlock & (1 << i)))
-+		if (mxrta[i] =3D=3D NULL && !locked)
- 			continue;
-=20
- 		if (mxrta[i] !=3D NULL && i !=3D RTAX_CC_ALGO)
-@@ -644,22 +658,17 @@ static void print_rta_metrics(FILE *fp, const struct =
-rtattr *rta)
- 		if (i =3D=3D RTAX_HOPLIMIT && (int)val =3D=3D -1)
- 			continue;
-=20
--		if (!is_json_context()) {
--			if (i < sizeof(mx_names)/sizeof(char *) && mx_names[i])
--				fprintf(fp, "%s ", mx_names[i]);
--			else
--				fprintf(fp, "metric %d ", i);
--
--			if (mxlock & (1<<i))
--				fprintf(fp, "lock ");
--		}
-+		name =3D rtax_name(i);
-+		open_json_object(name);
-+		print_string(PRINT_FP, NULL, "%s ", name);
-+		print_bool_opt(PRINT_ANY, "lock", locked, locked);
-=20
- 		switch (i) {
- 		case RTAX_FEATURES:
--			print_rtax_features(fp, val);
-+			print_rtax_features(val);
- 			break;
- 		default:
--			print_uint(PRINT_ANY, mx_names[i], "%u ", val);
-+			print_uint(PRINT_ANY, "value", "%u ", val);
- 			break;
-=20
- 		case RTAX_RTT:
-@@ -670,21 +679,15 @@ static void print_rta_metrics(FILE *fp, const struct =
-rtattr *rta)
- 			else if (i =3D=3D RTAX_RTTVAR)
- 				val /=3D 4;
-=20
--			if (is_json_context())
--				print_uint(PRINT_JSON, mx_names[i],
--					   NULL, val);
--			else {
--				if (val >=3D 1000)
--					fprintf(fp, "%gs ", val/1e3);
--				else
--					fprintf(fp, "%ums ", val);
--			}
-+			print_uint(PRINT_JSON, "value", NULL, val);
-+			print_string(PRINT_FP, NULL, "%s ",
-+				     sprint_time64((__s64)val * NSEC_PER_MSEC, b1));
- 			break;
- 		case RTAX_CC_ALGO:
--			print_string(PRINT_ANY, "congestion",
--				     "%s ", rta_getattr_str(mxrta[i]));
-+			print_string(PRINT_ANY, "value", "%s ", rta_getattr_str(mxrta[i]));
- 			break;
- 		}
-+		close_json_object();
- 	}
-=20
- 	close_json_object();
-@@ -979,7 +982,7 @@ int print_route(struct nlmsghdr *n, void *arg)
- 	}
-=20
- 	if (tb[RTA_METRICS])
--		print_rta_metrics(fp, tb[RTA_METRICS]);
-+		print_rta_metrics(tb[RTA_METRICS]);
-=20
- 	if (tb[RTA_IIF] && filter.iifmask !=3D -1)
- 		print_rta_ifidx(fp, rta_getattr_u32(tb[RTA_IIF]), "iif");
+Thanks for testing, and for the report.  That is the pattern my
+reproducer shows on an untagged port.
+
+Pablo, Florian: the series still applies cleanly to nf/main, where my
+test still fails without it and passes with it.  Is there anything you
+would like changed?  If a resend helps, I can post a v3 with Thomas's tag.
+
+Thanks,
+  Andrea
