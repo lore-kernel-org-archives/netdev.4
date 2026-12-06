@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592480;
-	b=3Lb+vk6xmzc/aajiX/r0iFpTFBKduI/JOy7bsME49R8NWJh6Y3DDjNJ9RdDj9etwVRG0
-	 KgL79xAUgFTc33Cq/0S4Xz91zb1EMIFPZPuc30qrJoucWVtUM15w6fHd8ObLhcTVWTY+M
-	 DdumLZQhSAuzrZ69u1TDo7Ukqm6d0bmRCpNQEplnWsh9xmh5o7Nfrua9xTr+gCWwBiTRO
-	 I3IWXU3cbVx7VmuXOvQdVaoVmjYvdTA8+feemFbjh1ik7j1FTz2ODC4XvFZzJxQRXNtjB
-	 litTdkL0SSqQV0NRJVDM1Lcl7oc5QFkIBqHRbRH2i4lbcDMzDMQLvLmHEztCt5BsVuQ==
+	t=1796592805;
+	b=xvVKOB5b135T0j48oVR6+W3MAG0LwtKUm3vEp6cc4BzT33ShoD09jzp26Z9IQJp49NmA
+	 dWxNQMc8wtBvMCctB5A6Gj/8ouoYPKNHYINjJoJzBEjUk+Zd5gs8VUAamk52uS1ErGVXD
+	 bU64d8YepgpGgf8RbMMyBy3eNjQYuoroBxIbs3SylYvGwokgnzJXhgUzkzVEGmFJuRB8e
+	 0xypDEjpeWfzp3HSMI4iXHyzgJDEikSgBPQx+cBR92TFrFl8wTUIdHrWPSD1xUAgJ+VZl
+	 Gg+XUqMWx4lZ5hGKecrIGrdiIqbdflNjrwlxoKV1PacbcVJq0hALY7wDyGQhpzkLGWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592480;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=JDo4nkjjZRpBkyUtF/SbmKj5+rxS8lv13rLut3MRsuU=;
-	b=qhZEy+zqX8T9xjE+Xhd9ie0QA3Lr9yMi1fBf9OCwRGRU8wNhBj1I399xxjokOMMou954
-	 7KEZ2gb9+s5jPz0Qf2y5nn29jUkxKHaOP6SEr5/PYCLo4/XaoCDKXfOceKNvtSs0Dt91x
-	 QcsZ9AfpLj0wGIxIVq9nCPBOhs9h61sM3jya1X/YpF5OYcqT7omfPndubrblbR2WK/bJy
-	 5sGLU5JIXAzMJrR2F2dvQViOba8PU8okbpltzy1XY+XD7Tshgyz7cCvKFhmqeOMK3Qg5E
-	 AQRXD0BSRHXe9Sqyj+faFNWLXQG06PtIJ2WP3uZ9m/VZgrrIMqGVF4AmCjLM2SSWqmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592805;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=LtL5BByDScshuZ1WSKHQvvfP6rWfUGRj/zQEBt0vmE0=;
+	b=tjk9eT3dovvUxsengcaA4T9OHGEimw3Aw6aTgsQxt8iBioIQTB74DQAtS4eB4V9Rptzm
+	 jB84M31emqBXKkkGQ3EnAQTIncryqjsZ3uXFdbEWPrMY4UAqu3IGtT2OfxgIPC6UL1R2r
+	 NaFJcPqHTkShV4OGYyWV7OLE2ZxJeUrANQVhsLqXr4sTHVprfBa6xuo4+lkEeBjmP0CQO
+	 hAs6EXMX9yrDcwyTk1G0+uIZaCvr8qmwmLf3VjS2hY+XAO+6U6bfVTQFt280kkxC1JMMz
+	 PypqiLg5+LbpBjzkEzODDVxFf5xzVhC89GWEjKRKdx9bCGJjKAv5wPv3uFZ5xrprGzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV5b71RK;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ti+FWGTx;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCBD606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 21:28:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721BA606A333
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 21:33:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721BA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV5b71RK
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1722188a91.3
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 13:28:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796592479; x=1797197279; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JDo4nkjjZRpBkyUtF/SbmKj5+rxS8lv13rLut3MRsuU=;
-        b=ZV5b71RKClT8H0qiLgkzdXqxW4CZGeudre+V20XXU25WWvw7Lc1JEPJVEzsQXR4pbE
-         I1zARY+8V2tqCZXuCV7S7Jvh2A53gc+h6uJ8FWloexYU/EN5Y2cIZA7e9s03FOBDxUsY
-         iG6E7vG+z1nJ7m+L7USJ4u40t+7+nFmUPH+vOd6Q4hamLhmpOcBJHA38Kv0o2yXkL4BM
-         BQmp/8w9Lhqr6EypJRVdfd7phCWNROVmVa/3a3CXcfYmVntnBP7c89s4oSvsv4r9oGeL
-         vK1/rl5ELCqVHE+rTXbh6OnCFqMIGLgGoTI1pOhXYb8suDHSf5ua/yhVm+AYixAnplXp
-         qyFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592479; x=1797197279;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JDo4nkjjZRpBkyUtF/SbmKj5+rxS8lv13rLut3MRsuU=;
-        b=kU/aVX7gp5fpIY3kw2ygEMbMuB8ZUSxq7ZD8YTSHYuf+eaGr040a4PMg3+pqIDtGqx
-         FIA325Ul0puxfcHIWGLhVuR2RoPs0YZVW2xmSKMsWg84Xi/YX7H8iEBDZO/ahy/cVDbB
-         vpsgwHJM1UoU7iWPFSKQMUQuNnU5P1JKxzX7YU0qUxqNSclvSoRQ0X4Rmo5XAmJqxk8/
-         YFyifwCKuJnMjP90xEvf94vy1AYMxezwIMrtvilydRlUTXtQAYxGZpzzvtjN7rMNwO0f
-         lSHVTpzezYV1XjwbbiUM6C/qhenXuffrZFCY0QoH5bPJH6JFULWuJkURqDQ+NxAOohi1
-         eWTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGiPg8CzGUef/6oMSUYJMDWXPYq+dzmrdRRNsnRcdyzu4zIroJFtHcGmbVCL1y0b3Sj/qb8nFI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENdkzRGgETy/iXeMteN5/Ufzb4aK2HeQKCgut6VxBFBMLjJ9ke
-	JcLy4QuUG0S31J6wskzyME++7M5NNObD8uUddjrVI1iQiB5UcmgVBB2E
-X-Gm-Gg: AZFdTZeLeevXd5NIHXKGHVc+qeweivotDoDtqND0uHOGBjHQVdWVF1BNfzKkfZT5LP1
-	/bgFMVtA6uvHVS6K7Y5EUOHDgc1vlzQ4qUdfUu9qg370zH/gWmf6LbzcFyuMrioQJD9uO8Mw4s2
-	2E1X0Zp2NfUr61HoCd0jRToKLEpoam7nigutc7b9gl4+MLF9tMTGi0wOxrYurkYbK2l44oM/yuM
-	nhCZfvCbR5qM8cDRJR2pnWdCDQ4JsU8fGD73H4dByurSkh8FNulTy/gIUlNxtHQMgqfebhv8AqG
-	EgxdKDpp0sev9C/f9l+aRTQY7lVc/DrKt/r/R6M5CLXFBnDlAPOV08nS9fiDmVHFx301Ub/7nfd
-	Kp/tR2AszkDwfzblUb7AZA2IS4XS9nMbSASRdke7IvJsYqi9onBifg1Rm+XOYUwPEOhYMAtmEWb
-	O4OoGSWKx9k9wbePicY4ZZ63w8lEPUzpRBAnGBi6NDi7Lgae/jSLJDZvw44wUgTrYfiWyOP5dzE
-	exJdO34hICRqLToYNAlql6oY9GhpdbaXgmRw7WQu0NHhWrYkO11uRl8mfuNSV9ZYjDp2Nof9+8u
-	oyOkWIJWrl4Yg+EoyMQpXvbxKzyY3p0Zh6NRjkoFfntSRQFz9iLWEDlLPrMMC6a7to77Ran/498
-	y+JObxGy59BqwZcntHIqw9qieoSkwD0e6VA==
-X-Received: by 2002:a17:90b:4990:b0:3b1:4018:bfdd with SMTP id 98e67ed59e1d1-3b5e053a18amr6717109a91.7.1796592479181;
-        Sun, 06 Dec 2026 13:27:59 -0800 (PST)
-Received: from localhost ([153.61.198.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660719esm5805041a91.1.2026.12.06.13.27.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 13:27:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ti+FWGTx
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 8A2ACC026FA;
+	Sun,  6 Dec 2026 21:33:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C345601DE;
+	Sun,  6 Dec 2026 21:33:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ACEF111EA1A86;
+	Sun, 06 Dec 2026 22:33:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796592795; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=LtL5BByDScshuZ1WSKHQvvfP6rWfUGRj/zQEBt0vmE0=;
+	b=ti+FWGTxHK43RY8UENj92ANflbaQEauPyB437G9aIc0xvuswaJwqR3M/Cds58lyZThUNjc
+	i5L96Qtal2+8TFbcxqG0uNrIHIXrYLQlp22Rur2RGyx3TfwCQYHQH92zZ3M/Efhly/LMcE
+	eofuwDp9wlc9JbfhRyMknrA61a8iagAN5JULb2tMzyrEoZR85o3Z84WLAAQYFhz+IIif9C
+	bsqEQHwHsgUwLecMqr3R0gV7TXlQ+XcxSFnEcpRq9hqtI8XHZNHAbhkOCFa5sHtnFC04Lk
+	YXA6UenxEEKtXG9iKlaNK62Q7Im+bMH9qXyALBw8tZyerrdvJnHMModv5U6sLA==
+Message-ID: <1eecfe24-5778-408d-b8c6-54d5e53e3a4f@bootlin.com>
+Date: Sun, 6 Dec 2026 22:33:06 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,31 +61,70 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: service DMA channel status from the MAC
+ IRQ in multi-MSI mode
+To: =?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>,
+ netdev@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
+ <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-sunxi@lists.linux.dev
+References: <20261206201447.29596-1-paulojjj@gmail.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261206201447.29596-1-paulojjj@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 06 Dec 2026 21:27:58 +0000
-Message-Id: <DNDYVQI3Z4Z1.AUFZATNHSSUN@gmail.com>
-Cc: <bpf@vger.kernel.org>, <varunrmallya@gmail.com>, <kc@kcsrk.info>,
- <ngs@cse.iitm.ac.in>, <ast@kernel.org>, <daniel@iogearbox.net>,
- <andrii@kernel.org>, <eddyz87@gmail.com>, <yonghong.song@linux.dev>,
- <memxor@gmail.com>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: bpf: tail-call targets bypass max_ctx_offset checks (OOB read,
- KASAN splats)
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <axPUDKyHAFXUXdp_@x1c> <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
- <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
-In-Reply-To: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun Dec 6, 2026 at 10:48 AM UTC, Pragyansh Chaturvedi wrote:
-> Hi, yes. The attached files are not patches, they are the bug
-> reproducers. The patches have been sent as replies to the first mail.
-> Lore link: https://lore.kernel.org/bpf/axPUDKyHAFXUXdp_@x1c/T/#m9d34e66b8=
-51bfcdc1510bd57f054b404089fd516
+Hi Paulo,
 
-Pls do not top post.
+On 12/6/26 21:14, Paulo José Rolim Braga Filho wrote:
+> In multi-MSI mode (DMA_BUS_MODE INTM mode 1) the normal RX/TX completion
+> events are signalled on the per-channel interrupts, but abnormal DMA
+> channel events can be signalled on the common MAC interrupt. This was
+> measured here for RBU; the other abnormal events (RPS, FBE, ...) are
+> expected to use the same line. stmmac_mac_interrupt() only handles the
+> common MAC events: it neither reads nor clears the DMA channel status, and
+> it always returns IRQ_HANDLED. Once such an event is raised, the
+> level-triggered MAC interrupt therefore stays asserted and the CPU taking
+> it is stuck in an endless interrupt storm.
+> 
+> Commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts") made
+> this easy to hit, as RBU is raised whenever the RX ring runs dry. On the
+> Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3 test hangs
+> the board within about a minute: right before the hang the eth0:mac count
+> jumps from 0 to over 118000 in about 1.4 s while the channel 0 status
+> reads 0x44c5 (AIS and RBU set).
+> 
+> Service the DMA channel status from the MAC interrupt handler too, as the
+> shared interrupt handler does. With this change the same test runs for
+> 600 s at 912/673 Mbit/s; eth0:mac fires 718 times, matching the
+> rx_buf_unav_irq counter, about one per second.
+> 
+> Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
+> Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+> Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+> ---
+> Tested only on the Allwinner A733 (dwmac-sun55i, GMAC210). The change
+> also affects the other users of STMMAC_FLAG_MULTI_MSI_EN (dwmac-intel,
+> dwmac-s32, dwmac-loongson, dwmac-motorcomm); testing on that hardware
+> would be welcome.
 
-rebase and resend properly.
+I'm not sure what kernel you're basing this on, but this should already be
+fixed on the net tree :
+
+https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/
+
+Can you give this a try, see if it solves your problem ?
+
+Thanks,
+
+Maxime
+
