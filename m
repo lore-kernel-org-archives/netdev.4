@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588132;
-	b=hEytPRbtU6TnZMl89E85WpTRw0mtZ6dNk3WtOWpTntZ3nRgBK9D9VwbwXgIB9Wjkczuz
-	 ++/2kRxhvePrCdTV4Pm2qSMOjtNpxJei57D08Rh6kQm5zGlJ3P7SvZkksp2YWu7N8hWxC
-	 WO7EoWhuppDBCaJ+L3907ptVPdZTIPtQupAv8P2In064KKFxk+FjaOPltXCuBZYuu9oyr
-	 W8WBpMux1ix4sC2yzkUvn7E/MjOP5/c2TumUaG+3QaWIp0nRn9Ry7l79KMNWpLVGdkuZ4
-	 E7LefPLuY3DX6e4/iegvV+p4txHNkkN/qB/qmF6Je6I1pCxrMZt8loLOae3o1ZN4zVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588132;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=;
-	b=0O2VrHSK3n0MBLVhbQ1nsLnA/LOpOj8ZeTC/bFWeR1IKRy/zNKo/TVy/rpSuHL6Zk3RY
-	 V+4OdTu5cUdBRVIOeIRNZm65q8OrMurE+zR6Dsak3TqeA7o10arO9GddT493IAOONgmy8
-	 rLTC+tm9fditlWI35arxFBq3SzDRKlwdnCZVoFP2MQqCoQXWpxf3g6RthizH6rt3xPFPd
-	 yJ2YQ9R5kH+RrsghIsuJAKyXcoUjRv4cQyudrA6ve5gAmSkF9VfIwemand6PGuyhDY0xL
-	 3R555mdGRgtFHd4VWxcqowSZq7UaIp1CND5ciBeDPG//xWsvmomuVwc+Wx9+Zuw7NwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796588137;
+	b=Ma5q3ifTNjVXBI3krYCpjcMN41i+NDxXxOjqPQgSGJHnZtUj+JQoXw1b9GkCtZo1MxR5
+	 amUXO4zlKrY/v60pf2KQyOFOoJVbAtIGTOSfBCYEG/+QGn4c5yL1j7edP+5+wipMYjHpd
+	 sHkDmILt95oyb0/KaJhfXPAvgXoEdMBNP7vlpAxXJXFy1s9e44pzu2dfRbQBGOzokPxW7
+	 czid8jm/yEjegfnGjr+GJcjG7rV4eqigVbI78aCcwxKiplcFagDekm/fwPxXCDPK0tSfM
+	 nRfQMa8SmfbqvkBHbN33MuefUuP8j7XefVVTJfh2WL5cd6EeaY3mis7nGJ9mBrkaWPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588137;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	b=PscGTas/3uYC5URVea3H+8yBIXzDo9E/3a5BNp9adlYHJbIUOZLXyhYPlQn0JKdElPEI
+	 V0MMPeAJaVLXRYlMaMbfe+INo4fwzZS9xrbV3E0fREWwJqAm4RHWCWobCU7N/7GxDxpNr
+	 MwCl8wjc8ExO4y2efSxiWkfjluwYItaANTzb97pzc0ijVmAePW4ntxpEHJ8713btJiVvi
+	 CxsNcok5X4N3kWooAubeStTYlrGuBsR8ZdXS1HWmb84285WeNQvPIkBSTWvWLeWgp3Pum
+	 GayJVtt0jeaJawyOlTHt640qKk5NbALoj0xkk4PSkjC44SMWI9LOUDPRIR/meh6Q+2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxq0Xj+l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1DA606A31F;
-	Sun,  6 Dec 2026 20:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1DA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6549606A31F;
+	Sun,  6 Dec 2026 20:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 1951E20FD4;
-	Sun, 06 Dec 2026 22:15:29 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=; b=tI1A68mAtyl+
-	P5iUe8++tKImzL8FzvWUxNkaYm97Juw48Avs01rgINDogw+O/qhRH9ilE34NwT6Z
-	KaFlQLcEQj5HrACvco1GPhXIJRN1zGnczva7uCu4ccHv5+jCXH9zRIJmX5P0WeBC
-	t1CYBlSF8FABChFCRcpplw0NFsH4nau50Xq7vevo/fhUhDP2Kr/i6axt4EksYyJc
-	0d2G6u1wHcFERomc9wjmrnfxta3mGwZ8B9Z8clKMpvY2RhjCi1v+iEl2s6XUprUf
-	67UmhfM9Q6cnI53oLLQI6k3Ii1Yh6QS2LrsemRgFoN1vtni2UOwBzGyhnIJ8dMpx
-	I1jOMMSRfjh/+zXHQKvZ9Y8fIXXQPWaBjp0BjP4H5QvEgG/iAZdYCqhEYHLYAPOQ
-	rZKef9r/n7nJZ8wFBW5k3ZI0b0aldycx3a2GVm0kk6XMGMQP9J8e89fzR0NDTy1N
-	4vbjECdmhx1AmUceC7IU5d6CWemiiRfWkQbFbH8CdHPxgw4CfwEOKRGrQMlzht4A
-	hm309ueM/njo7hi19vOOlBoOKYZIXrF7f18xCgY9p80w75fXojJMFUWthwJq2UPe
-	5WZ2PIBuUZDqP6b4pftHvAPpohTlYsPtoVCJRDcf+zcSnXyRMWI1ez5APccKeLsj
-	eaeD/YCFRi8GR5o2MlRCXh97pkzqdPs=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Sun, 06 Dec 2026 22:15:28 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 7BECF60978;
-	Sun,  6 Dec 2026 22:15:28 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6B6KFOpc088483;
-	Sun, 6 Dec 2026 22:15:24 +0200
-Date: Sun, 6 Dec 2026 22:15:24 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: zhuorao yang <alex000young@gmail.com>
-cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination
- binding
-In-Reply-To: <20261201110012.77694-1-alex000young@gmail.com>
-Message-ID: <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
-References: <20261201110012.77694-1-alex000young@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxq0Xj+l
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796588136;
+	b=o8u62x6apNj/oVN3Qy8gleVV/6RZZL4USTh11yxSw0s8IF1tqVfYNXqEpd1+7b3/gpJj
+	 VrO0jDiV1PWCg49WdKxKWPlArhpdx8uwyAMNJdf+tJOIU3GNDGXoCHTy2ER8p/oU64HcR
+	 dPlJl+B2PMt1DxKl/IzQUk5e4pr0m0X0FDchwLucqS7/8sWg//+XJoqRO5pg5yvHQVRTv
+	 GfHNvET2CsgoG+mdZetGtwIKp6mXseIssanMXnsnOYbwl7LiX6MA1xwlt7OBPkA4aoUeR
+	 Z0ODqhfCeZZ29L+4o57fh2GPZuM25igstgdPfkuHITLRSi/Y/d+MY93CK7QSSYw/Adw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796588136;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	b=jtUvgbxq14IYUCscjKdO3ncmMgVaPfGGxfxDUaKiWJRV5u29jAVAc4YTB7KIehOX8csf
+	 TWJQp3nNP6luLbXu0oJXN+om54yFAZMbuMLOZ2A202wxZTXNSV8cRBkhjx1lQh1j8aAxS
+	 BJe95YoyUKDLwHLTNTUgRlmc5NQG8VdA2Rp1onYWsYbl4mL7h6uAyGuU43/35LAuLzS00
+	 96Tf1RxyIEWxPWP6XgJMXYqzRFGCjmXqxInXwcP8zwzNNaGtndtExNutap22wvG4B6igz
+	 W8c18l4sjXmglQyyTUE1dz/HEByi/YIMVALaNYsuTxjEmuGdIybIRtxMRa5API7iJXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EDA0E1F0092B;
+	Sun,  6 Dec 2026 20:15:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796588136;
+	bh=4P9YS+0fr8lSsKIw3MPzYYj4L3FoEX2S4NY16FqDWbA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Jxq0Xj+l6AhZ4sD66KDY08z37yNqspSwzxtD14L0KL3LSijZHUAOUOQ3Aq54HeCDe
+	 BjJOpgxyRSX5O5uqj9jQp0MrUMQnXnt8tnz6AN5JabVxDvQXl4ZJy5zKhu0KLgXjVb
+	 rcXWZRiG6RQB0c1fVoQxkTQwKo8yrDYG7C1p1arbAvqtLRumjJDl+tgw4M0Md284rV
+	 aiuNoE5XQcwTN2ObVr1X43fNCmoDmfSBQ16jsfpIEzhm7jwWuNHGtjjl7WstWkLT0W
+	 a7z7kwcS9k8fKRijlI6x50RAObmnO0MFFhbnEgGxeA2XWbMNu+00RYJ1+A6pAkMlgI
+	 AqA4t608Q/hdw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5968250908;
+	Sun,  6 Dec 2026 20:15:35 +0000 (UTC)
+From: John-Michael Mulesa via B4 Relay <devnull+jmulesa.gmail.com@kernel.org>
+Subject: [PATCH net-next v2 0/2] net: phy: realtek: add the mass production
+ RTL8251B
+Date: Sun, 06 Dec 2026 15:14:51 -0500
+Message-Id: <20261206-rtl8251b-v2-0-754bb4264ad0@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,103 +84,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KsMf62gA5HUq4QuopmmA8UGlSKE3
+ D3Qd4B3oklVaYh0ospPm34LIrEh5PdadrG6IRLYcfDsgq39M/Pkk12ddynnR8hpgyEcVV46/tW
+ CIt0WGR3P67oBQpySF2QAAAA=
+X-Change-ID: 20261206-rtl8251b-a010bcc96cbd
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Daniel Golle <daniel@makrotopia.org>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, John-Michael Mulesa <jmulesa@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588135; l=1760;
+ i=jmulesa@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=zvd+8qxGufwrKC2+dU9v9zdpWdL4zrsR4lllv/K80Uk=;
+ b=gwytUxH/8C71EKj0ea/MZgSrhesR9HmqfjyaKhotl8kT+Dp78xgjKyAZ/Nfve/13toIv0E1Qf
+ 01b9qANwibOAKUsInIr4PkuNm+z5UNKxe8xKxJ9D3D5cQdzk8LQfcTi
+X-Developer-Key: i=jmulesa@gmail.com; a=ed25519;
+ pk=hDIT5BRaH6tSc8yLh0uxKDfmJnrTP69RaxfO3tW+YME=
+X-Endpoint-Received: by B4 Relay for jmulesa@gmail.com/20261206 with
+ auth_id=1769
+X-Original-From: John-Michael Mulesa <jmulesa@gmail.com>
+Reply-To: jmulesa@gmail.com
 
+The driver matches the PHY ID 0x001cc862 as the RTL8251B. Realtek's SDK
+driver names that ID RTL8251BE, an engineering sample, and gives the
+mass production RTL8251B the ID 0x001cc86a. Patch 1 renames the
+existing driver to RTL8251BE, patch 2 adds the production RTL8251B as a
+Clause 45 PHY.
 
-	Hello,
+Tested on a Sirivision SR-S5G3008 (RTL9303 switch with eight RTL8251B)
+running OpenWrt's 6.18 kernel with both patches backported. All eight
+PHYs report 0x001cc86a in MMD 1 and bind to the new driver. On the
+connected port the link came up at 5 Gbit/s, and at 2.5 and 1 Gbit/s
+with the advertisement limited through ethtool, and passed ping traffic
+at each speed. I have no hardware reporting 0x001cc862, so the rename
+itself is only build-tested (W=1).
 
-On Tue, 1 Dec 2026, zhuorao yang wrote:
+Both patches were written with the help of an AI coding assistant
+(Claude, claude-opus-5-5), which also compared the IDs against
+Realtek's SDK driver, ran the tests and drafted the changelogs. I
+reviewed the result.
 
-> ip_vs_try_bind_dest() can bind a destination to an already hashed
-> connection without IP_VS_CONN_F_SYNC. The non-SYNC branch of
-> ip_vs_bind_dest() changes the forwarding method directly instead of
-> calling ip_vs_conn_change_fwd_mask().
-> 
-> A change between MASQ and non-MASQ changes whether hn1 is linked.
-> The resulting stale or missing hash node can be accessed by connection
-> lookup, resizing, or expiration after ip_vs_conn has been freed.
-> 
-> Move the hashed-connection update outside the SYNC-only branch so both
-> late-binding paths use the existing helper.
-> 
-> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
-> Signed-off-by: zhuorao yang <alex000young@gmail.com>
-> ---
-> 
-> Vulnerability report
-> 
-> Affected versions: Linux 7.4-rc5 and 7.4-rc4; vulnerable generations are
->   kernels with IPVS double hashing introduced by f20c73b0460d
->   (v7.1-rc1).
-> Trigger conditions: IPVS backup synchronization must be enabled,
->   ip_vs_ftp must be loaded, and a TCP:21 service must have a DR/TUN real
->   server. An unauthenticated sync datagram and FTP PASV flow can create
->   and then late-bind a hashed non-SYNC connection with dest == NULL.
->   Configuring IPVS and the service requires CAP_NET_ADMIN; injecting the
->   remote sync datagram itself does not. Related work: 712d2993bea5 added
->   ip_vs_conn_change_fwd_mask() for the SYNC late-binding branch; this
->   patch covers the remaining non-SYNC branch.
-> Reproducer status: Same-version Linux 7.4-rc5 KASAN QEMU: unpatched
->   kernel produced 15 slab-use-after-free reports (13 reads and 2 writes)
->   in conn_resize_work_handler/ip_vs_conn_hashkey_conn. With this patch,
->   bind removed hn1, expiration and forced resize completed without
->   KASAN, and the kernel powered down normally. The test harness drives
->   real IPVS connection and destination-binding code; the final network-
->   only FTP/sync injection chain has not yet been demonstrated end to
->   end.
-> Reproducer material is intentionally withheld from this public message.
-> 
-> AI assistance: DeepSeek identified the issue and drafted the patch.
-> The submitter reviewed the code and certified the Developer Certificate
-> of Origin.
-> 
->  net/netfilter/ipvs/ip_vs_conn.c | 15 +++++++--------
->  1 file changed, 7 insertions(+), 8 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-> index 83d8a9153a34..ad3671288b3b 100644
-> --- a/net/netfilter/ipvs/ip_vs_conn.c
-> +++ b/net/netfilter/ipvs/ip_vs_conn.c
-> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+Changes in v2:
+- Patch 2: clear devices-in-package bit 0 in probe, so that phylib
+  doesn't restart autonegotiation through Clause 22 (Sashiko)
+- Patch 2: mention the host SerDes and the testing in the changelog
+  (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261201203114.1274260-1-jmulesa@gmail.com
 
-	Should we instead change the condition as suggested by Sashiko:
+---
+John-Michael Mulesa (2):
+      net: phy: realtek: rename the 0x001cc862 PHY to RTL8251BE
+      net: phy: realtek: add support for the RTL8251B 5Gbps PHY
 
-https://sashiko.dev/#/patchset/20261201110012.77694-1-alex000young%40gmail.com
+ drivers/net/phy/realtek/realtek_main.c | 35 ++++++++++++++++++++++++++++++----
+ 1 file changed, 31 insertions(+), 4 deletions(-)
+---
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+change-id: 20261206-rtl8251b-a010bcc96cbd
 
-	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
+Best regards,
+-- 
+John-Michael Mulesa <jmulesa@gmail.com>
 
-	because we try to re-bind only on sync message.
-It is even valid to check just for IP_VS_CONN_F_HASHED.
-
->  		/* connections inherit forwarding method from dest */
->  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
->  		flags |= conn_flags;
-> -		/* Changing forwarding method for hashed conn can
-> -		 * happen only under locks
-> -		 */
-> -		if (cp->flags & IP_VS_CONN_F_HASHED)
-> -			ip_vs_conn_change_fwd_mask(cp, flags);
-> -		else
-> -			cp->flags = flags;
->  	} else {
->  		flags |= conn_flags;
-> -		cp->flags = flags;
->  	}
-> +	/* Changing forwarding method for hashed conn can
-> +	 * happen only under locks.
-> +	 */
-> +	if (cp->flags & IP_VS_CONN_F_HASHED)
-> +		ip_vs_conn_change_fwd_mask(cp, flags);
-> +	else
-> +		cp->flags = flags;
->  	cp->dest = dest;
->  
->  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
-> -- 
-> 2.56.0
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
 
