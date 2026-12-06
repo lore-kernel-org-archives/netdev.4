@@ -1,81 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796587244;
-	b=fPb5ou+GP8+2vT+cBr44l3H9cA32pHFjeIIjn4b3xlbn+G3vMgmfdSIi9hG+MsbTDaM6
-	 0bGfYEv7pd3gR0dThs+0y107tjq/RTgy8dyTf1dyCA6iqG+eUIVx+I19ZPri0lBj/iNXG
-	 itwkRe6s6MmNWefWF1XA/yDMjmXs1f73nOR4lRIyaW97Zd09LkBfHiv883tSdZf2L4WHM
-	 /GQ2eg2+qP+DPRbdTU5CLMX1Oqwh9Nk7F5r69abbUJTNFLeqeahvqAp0l68R1N/eocvWY
-	 vy5ShPk7TjDZkSig1C82Ia/bxAgDwf6GjGvgvpvRfdGSqBcei2Db3lNZR3ceZyc4odw==
+	t=1796588094;
+	b=P86WMXn+cCUyJoRhKNpEiIOgTfPOg3FgoVs40rQFqpUgx3FQJxtyRsBGyBE2uzpamNz+
+	 I/WhYgjCzLxGWQJepwYlpMg+fMEa2aa1bQxjan8UDVCKyE3tp3XZca8WzL+rlRM8utDDL
+	 HM0ot6qqz9dgj/pmKGZcQgRvk4dCAFA6i9rMwrDnQjcU624423LxBpHzqk9hOXL8nhDWd
+	 thT71HQveyNq1bKp7PPQ/AncjXxHAhMvMjXiphuvYzT1FNA/e/uP39kbfNIi0QFg2GgSN
+	 6TP3ggxVvj6JI6Kz4BY2uk8aKnXhf2BSCfDco3RQ9aUmXu/GnRxfXUoE765PyRcLhHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796587244;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=kPaU5MsDFxDpTeKtgJMPNq6IDZUy77Y3qjLcmdlJA0g=;
-	b=NyJKQ3TK5ssx8LApfT1I2t1/z+9ODigyRnJr2WQU/DdhP6FzyG7E9zO+H2IULbKv1ubz
-	 Y1ntNhgSUwy38+fWNNF44GMVpyBMqR6w2Z8Z0yd7amdCVjaX1844FC3G00BKByJRfsGvt
-	 0v1UIuucBgpAyrnxYRIQTCnnfjQxU7fn39lwcQmQWOYnfqjEOLfuc+Zz5GlCnYK0VSNWa
-	 HN0xTnw6ji5E4oGb7K0YLM30YADbKuxOi2sPbLosAh/3elmmA1e3Ei9x3hx3IcEegokVm
-	 TYpz/c5/Gp7Y/7iE48Nf0ak/92aAFvTNITu+cOJzSTxSVXA8eUt9cs0LOKdgJZaaWwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+	b=YC14HF5MxCDRMeETwVmtFgoK78KFG0CSuTRDVFCh96FDhCfdVd730R60Q6mfDJrMLlGm
+	 OeyfZ8udL8746xTxLXgrtZoutVa3pp5Y/bVaLQEHge1gRTzMaKNT3GUU32lyFwl2uSDKS
+	 7LUKMbx3EeBBnHWQe6C6DyPx7nL1+XyDyPX9f0Gww8vVj3FuEBVSszcKpzWFKg0+c3Mjf
+	 +axjryLocga1f6Pb5O8O7x38UzyHUxJdZT33CtsXfNM3Yr0lPw5AQCWvR4qVuKGaG7sJ2
+	 PEus0sB2xu+lIBIVKloBPjMw1nKsbmcFeIfxgO/chs+79g51tdXjWDA3JkZDC4Bif8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=7tI9SD7E;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA6dPP1i;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E26606A31F;
-	Sun,  6 Dec 2026 20:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E26606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89F3606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 20:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=7tI9SD7E
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 1DC5520FD4;
-	Sun, 06 Dec 2026 22:00:33 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=kPaU5MsDFxDpTeKtgJMPNq6IDZUy77Y3qjLcmdlJA0g=; b=7tI9SD7EKJ0M
-	h+k9My3b81hW4BldhT2sjUZ53/L4noaXlEw/ZOCJadXAs2Jw/uLt7aw6Tb8b65sf
-	s0m4LT29iZkW7w6PZ2PqAQOaxs/qN3Wpp2uNqZUlMo9RmPdVXjUPqHwB05ZQBUp2
-	A+0J/CXu8BxiwEy624DSFHctT4DCmQfS2vKB1PnIGSguMQHnLyKh9neC6/VAAvKx
-	+tR/yRWq5RQH1eFHGK/RrYATl3FwwbMAXYLl8AcXjxpyMFsiV+BW0y8rkHeJxBdJ
-	dG5CJpDzdZn68LExO/CmKxZFEkaCt01/fHs7AhB4dzgpSdY4ycjA85JdzIOO+hR8
-	lXiskS+pPL/6LCO1qzzuO4U9NRbb05X0lXyq2srHXMa0FRmfb32OB8ot55XWFCc5
-	4gOY8e6rb3I+wBRuUsPz0oVFTpFAJZ7MkhOwPrEpWkTCTYbFLEUHvuCEbdybttJX
-	cJ9MSVKo2kXInSGh04T6JhcHb3Xv+JM/IqoHAyRw5DyStaae9k+GYq1DgqXXsvJb
-	KWQnULV/WyzQuVvza1z2N8P/7lrYGJ2xIa9BTfM9oEFdgSQcgA7aN0QudNkb8Rg5
-	84uyRpBpEn5NgTxQiB7eRTLqQ/rJYh0q9qwbh5rMHHatjfSjSWd4TOkntLftV0gO
-	9IuDGZflGizXEz5mpH+lYdY1NcoxkJM=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Sun, 06 Dec 2026 22:00:32 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 8235D6087C;
-	Sun,  6 Dec 2026 22:00:32 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6B6K0KHb087366;
-	Sun, 6 Dec 2026 22:00:21 +0200
-Date: Sun, 6 Dec 2026 22:00:20 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <james@jamessawyer.co.uk>
-cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
-        coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded
- packets
-In-Reply-To: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk>
-Message-ID: <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA6dPP1i
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38692f62b22so5646532eec.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 12:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796588093; x=1797192893; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+        b=rA6dPP1iYBxU4hXV3vn7GgH9ECRlWsxO3QsD5G1ieDd6st391RDjZknxd0IPg72GkO
+         XbeG7gmHl4GACH8KO1ME3FY7hHReJ90M9lEiGw4g93KO02/8Vcp8o4jwotYKnE/AEn8u
+         gG5B4rJt+168DFVtpPoLpCXC8SHtX9ECSXhUE4O0D6C4V/GWYIgJcmsJFL+nVfMA4ttK
+         tqR4N2r5fJ1Iitn3utvar62UxgryMs7xgUmrRvT/JIGh9Mh9YVCzjomYY+zbnEVPzoOm
+         iThBcU6K0/BQFF5VzAzPHN6FXv4IcUkNf8cQ3E6kWFmqO0SwqyB2LuOHzpneQ69Bjufh
+         bYqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588093; x=1797192893;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+        b=x+wArxgsaDmJeac5lspsp8ODzbiHBIZ1Y7Z/ydrUbI1FLApPvltNBrDfSaa59RfPNI
+         2fqhIk72Zpamrt7u4zytePlJVRVwWxq4VmJSavyc9E5AYMkPkhfhijVUy13xPMfhd7ov
+         jycWj8UL0FM72JjcyU0bbc2GYQaeCqEr3mN8DvW+MWHrbF79cSrcpl5rCuUx3JPWmx84
+         86xIA+3VmtFc2/pwl35vOL4gXKUVPF7nFS/B2T50zFs7JNJNl8jDS8YoAUjtFFw4Wn/B
+         PdoZMp4/XMtNljqaJZSe9MG2i36ZWRj/+y3FLUTuq3vFnXhSLjgUXDDHYUXI47dZ66Zk
+         yt8w==
+X-Forwarded-Encrypted: i=1; AL+hErHIWFJDFNIQuqtvVDabxMqZzLs1sSzqw7bjgaJ2MP40kbbRlVQ5hlUpHexg0GWBo/6WXF17YMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJmiHIDi0BhhIKmLIW2Sxe1lhB4T6zK4KgEp/bt5XjkjpGRfni
+	hhtbmEliFa2RlTbV2qFd0b1I2g5QHlaoasRiWBdDrmVTwlF6fvPQzqiC
+X-Gm-Gg: AZFdTZdBYED/QMY33ny9pDmsxccfj0M/6wchkh2XfK71o+y5gB3+B1kdeTiuBcl/bp3
+	Q/pU1+JFGd7y3xIohMQ2up9hUv3GZ3Ft9NgentxRSS7n07M3uhkQ7Z04IxU0YK+wCT8Czv19S4a
+	yYiYdUoai243ZaC78FuK+zrVN1mQ099C1smUT9nxosCq881Ncw5MV/hhQUcGzeFVbXNyk93sEjs
+	XRmvZYHhIWvnnDgrf9ydnGJ11u/yEaQmuLpN3wBMp7TqxOhDm5uKhlVwI3gFEC3Ayyrqdh9hr8z
+	JU90v+Lwkub+gamEPc5Rdr0+9O8mOFdGZ48xUfqdxePGUMGEd3pPTk4FKOMDYluAAat4s9tsdP4
+	uG9Zit09jw0zBCI1Er4qOdjvYAmU9RGHwh23mL1p8Ls0EdnJ+7fpP4Ut85TSJVcPtmbVteadNQk
+	4uRLQ14jsgI/bnbQpVEOCsLpQF0icvso9rNNC6x3+pf7LrPE7Q7Ne7Wr9yOa3x0JxX7UAKzVmK7
+	W1EocDBW05r4vFnuTFcjqK1SGR0FmwJJKOcQDI0iY0i1X9dmK0B0BD5RDng0kaz4R/URuu6pMTo
+	ZQZLhrz2ksUrCgWwq9Dor0+VRdgkoyyxisABe362Co69aqbI6XEWQzCOZMauQoT4lDbfl8sPOMJ
+	JMx69X/JQqa83BK/HQLDN1RM=
+X-Received: by 2002:a05:693c:2e85:b0:381:a037:b060 with SMTP id 5a478bee46e88-38752169154mr8554498eec.9.1796588093025;
+        Sun, 06 Dec 2026 12:14:53 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.162])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm39666964eec.21.2026.12.06.12.14.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 12:14:52 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH net] net: stmmac: service DMA channel status from the MAC IRQ in multi-MSI mode
+Date: Sun,  6 Dec 2026 17:14:47 -0300
+Message-ID: <20261206201447.29596-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,159 +107,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+In multi-MSI mode (DMA_BUS_MODE INTM mode 1) the normal RX/TX completion
+events are signalled on the per-channel interrupts, but abnormal DMA
+channel events can be signalled on the common MAC interrupt. This was
+measured here for RBU; the other abnormal events (RPS, FBE, ...) are
+expected to use the same line. stmmac_mac_interrupt() only handles the
+common MAC events: it neither reads nor clears the DMA channel status, and
+it always returns IRQ_HANDLED. Once such an event is raised, the
+level-triggered MAC interrupt therefore stays asserted and the CPU taking
+it is stuck in an endless interrupt storm.
 
-	Hello,
+Commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts") made
+this easy to hit, as RBU is raised whenever the RX ring runs dry. On the
+Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3 test hangs
+the board within about a minute: right before the hang the eth0:mac count
+jumps from 0 to over 118000 in about 1.4 s while the channel 0 status
+reads 0x44c5 (AIS and RBU set).
 
-On Fri, 4 Dec 2026, James Sawyer via B4 Relay wrote:
+Service the DMA channel status from the MAC interrupt handler too, as the
+shared interrupt handler does. With this change the same test runs for
+600 s at 912/673 Mbit/s; eth0:mac fires 718 times, matching the
+rx_buf_unav_irq counter, about one per second.
 
-> From: James Sawyer <james@jamessawyer.co.uk>
-> 
-> IPVS checks the MTU toward the real server with dst_mtu(), which returns
-> a path MTU learned from ICMP. Any host that can send ICMP to the
-> director can create such an exception: udp_err() and udpv6_err() create
-> it before socket matching (4c3499f79f8c, ac76cab50e89), and for IPv4 an
-> ICMP quoting an Echo Reply did the same before that. One forged
-> "fragmentation needed" or "packet too big" quoting a made-up UDP
-> datagram to a real server's address makes ensure_mtu_is_adequate()
-> reject clients' DF packets above the forged value. The real server may
-> be on a directly connected network, because the ICMP does not have to
-> come from the path to it.
-> 
-> Use ip_dst_mtu_maybe_forward(dst, true) and
-> ip6_dst_mtu_maybe_forward(dst, true) instead, as the MTU checks in
-> ip_forward() and ip6_forward() do, for all forwarding methods. A learned
-> PMTU is then ignored by the check unless net.ipv4.ip_forward_use_pmtu is
-> set or the route MTU is locked, and a real PMTU problem is reported by
-> the next router on the path. For IPv6 the check also ignores an
-> unlocked route MTU, as the ip6_forward() check does; "mtu lock" keeps
-> one.
-> 
-> The learned PMTU and an unlocked IPv6 route MTU still apply on output.
-> IPVS sets ignore_df, so a packet that passes the check but is larger
-> than that MTU is now fragmented by the director instead of rejected.
-> This includes IPv4 packets with DF set.
-> 
-> Tested on 7.0 with the director in NAT and in IPIP mode, client on the
-> director's LAN, real server behind a router, DF UDP to the VIP:
-> 
->   NAT, forged MTU 1000 (IPv4) / 1300 (IPv6): 0/3 before, 3/3 after
->     (fragmented by the director)
->   IPIP, forged MTU 1000: 0/6 before, 6/6 after (outer packet fragmented)
->   IPv4 route "mtu 1100", IPv6 route "mtu lock 1300": still enforced
->   IPv6 route "mtu 1300" (unlocked): no longer enforced, packets above it
->     are fragmented
-> 
-> A forged IPv4 value below min_pmtu is stored as a locked exception and
-> is still honoured after this change. The separate netdev patch "ipv4: do
-> not trust ICMP-locked PMTU while forwarding" closes that case for both
-> ip_forward() and IPVS.
-> 
-> This was found and tested with the help of an AI coding assistant
-> (Claude). The measurements ran on the author's lab machines.
-> 
-> Suggested-by: Julian Anastasov <ja@ssi.bg>
-> Link: https://lore.kernel.org/all/085110d4-7f27-7105-ce7a-86c807123bd6@ssi.bg/
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+Tested only on the Allwinner A733 (dwmac-sun55i, GMAC210). The change
+also affects the other users of STMMAC_FLAG_MULTI_MSI_EN (dwmac-intel,
+dwmac-s32, dwmac-loongson, dwmac-motorcomm); testing on that hardware
+would be welcome.
 
-	Sashiko has some valid concerns:
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-https://sashiko.dev/#/patchset/20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5%40jamessawyer.co.uk
-
-	Note that xfrm_mtu(), used by IPVS for IPv6 only,
-calls internally dst_mtu.
-
-> ---
-> The change you suggested in the thread linked above.
-> 
-> On rp_filter: with rp_filter=1 on the director, the forged ICMP still
-> sets the exception. The check applies to the ICMP's own source, and
-> here that is the sender's real, routable address.
-
-	What I mean is icmp_socket_deliver() pulls the embedded
-IP header without doing rp_filter validation for the embedded
-addresses before calling udp_err(). Now that the socket search
-is not used to validate the embedded addresses, the route cache
-is open to poisoning the internal addresses...
-
-> 
-> Packets that now pass the check are fragmented by the director when the
-> learned PMTU is lower, because of ignore_df. Plain ip_forward() on the
-> same director sent them whole, because IPSKB_FORWARDED makes
-> ip_skb_dst_mtu() use the forwarding MTU on output too. If you prefer
-> that for IPVS, I can look at it.
-> 
-> With IPIP and a real 1400-byte link behind the director, clients were
-> told 1380 before, by the MTU check once the director had learned the
-> PMTU. After the change they kept sending 1450-byte DF datagrams, and
-> the director fragmented the outer packets. A route MTU on the director
-> gives the old result. The ip_vs_core.c hunk made no difference to what
-> the client was sent in this test, so it is build-tested only (W=1, no
-> new warnings). DR and the GUE and GRE tunnels are not tested.
-> 
-> I used nf-next because this changes behaviour for tunnels and for
-> unlocked IPv6 route MTUs. I can resend for nf if you prefer.
-> ---
->  net/netfilter/ipvs/ip_vs_core.c |  3 ++-
->  net/netfilter/ipvs/ip_vs_xmit.c | 10 ++++++----
->  2 files changed, 8 insertions(+), 5 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
-> index f3eb72e95024..d8985a7ab4c3 100644
-> --- a/net/netfilter/ipvs/ip_vs_core.c
-> +++ b/net/netfilter/ipvs/ip_vs_core.c
-> @@ -1945,7 +1945,8 @@ ip_vs_in_icmp(struct netns_ipvs *ipvs, struct sk_buff *skb, int *related,
->  
->  				dest_dst = rcu_dereference(dest->dest_dst);
->  				if (dest_dst)
-> -					mtu = dst_mtu(dest_dst->dst_cache);
-> +					mtu = ip_dst_mtu_maybe_forward(dest_dst->dst_cache,
-> +								       true);
->  			}
->  			if (mtu > 68 + hlen_ipip + ulen)
->  				mtu -= hlen_ipip + ulen;
-> diff --git a/net/netfilter/ipvs/ip_vs_xmit.c b/net/netfilter/ipvs/ip_vs_xmit.c
-> index ebc6b697ae51..c6c75c9799a2 100644
-> --- a/net/netfilter/ipvs/ip_vs_xmit.c
-> +++ b/net/netfilter/ipvs/ip_vs_xmit.c
-> @@ -395,9 +395,10 @@ __ip_vs_get_out_rt(struct netns_ipvs *ipvs, int skb_af, struct sk_buff *skb,
->  		goto err_put;
->  
->  	if (likely(!(rt_mode & IP_VS_RT_MODE_TUNNEL))) {
-> -		mtu = dst_mtu(&rt->dst);
-> +		mtu = ip_dst_mtu_maybe_forward(&rt->dst, true);
->  	} else {
-> -		mtu = dst_mtu(&rt->dst) - sizeof(struct iphdr);
-> +		mtu = ip_dst_mtu_maybe_forward(&rt->dst, true) -
-> +		      sizeof(struct iphdr);
->  		if (!dest)
->  			goto err_put;
->  		if (dest->tun_type == IP_VS_CONN_F_TUNNEL_TYPE_GUE) {
-> @@ -573,9 +574,10 @@ __ip_vs_get_out_rt_v6(struct netns_ipvs *ipvs, int skb_af, struct sk_buff *skb,
->  
->  	/* MTU checking */
->  	if (likely(!(rt_mode & IP_VS_RT_MODE_TUNNEL)))
-> -		mtu = dst_mtu(&rt->dst);
-> +		mtu = ip6_dst_mtu_maybe_forward(&rt->dst, true);
->  	else {
-> -		mtu = dst_mtu(&rt->dst) - sizeof(struct ipv6hdr);
-> +		mtu = ip6_dst_mtu_maybe_forward(&rt->dst, true) -
-> +		      sizeof(struct ipv6hdr);
->  		if (!dest)
->  			goto err_put;
->  		if (dest->tun_type == IP_VS_CONN_F_TUNNEL_TYPE_GUE) {
-> 
-> ---
-> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-> change-id: 20261204-ipvs-forwarding-mtu-412810cdcf2b
-> 
-> Best regards,
-> --  
-> James Sawyer <james@jamessawyer.co.uk>
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 9ded31150..cda02730f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -6466,6 +6466,13 @@ static irqreturn_t stmmac_mac_interrupt(int irq, void *dev_id)
+ 	/* To handle Common interrupts */
+ 	stmmac_common_interrupt(priv);
+ 
++	/* With per-channel interrupts, abnormal DMA channel events such as
++	 * RBU can still be signalled on this line: service the DMA channel
++	 * status like the shared interrupt handler does, otherwise the level
++	 * interrupt is never cleared.
++	 */
++	stmmac_dma_interrupt(priv);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+-- 
+2.54.1
 
