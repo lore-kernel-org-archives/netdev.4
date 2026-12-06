@@ -1,103 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588094;
-	b=P86WMXn+cCUyJoRhKNpEiIOgTfPOg3FgoVs40rQFqpUgx3FQJxtyRsBGyBE2uzpamNz+
-	 I/WhYgjCzLxGWQJepwYlpMg+fMEa2aa1bQxjan8UDVCKyE3tp3XZca8WzL+rlRM8utDDL
-	 HM0ot6qqz9dgj/pmKGZcQgRvk4dCAFA6i9rMwrDnQjcU624423LxBpHzqk9hOXL8nhDWd
-	 thT71HQveyNq1bKp7PPQ/AncjXxHAhMvMjXiphuvYzT1FNA/e/uP39kbfNIi0QFg2GgSN
-	 6TP3ggxVvj6JI6Kz4BY2uk8aKnXhf2BSCfDco3RQ9aUmXu/GnRxfXUoE765PyRcLhHA==
+	t=1796588132;
+	b=hEytPRbtU6TnZMl89E85WpTRw0mtZ6dNk3WtOWpTntZ3nRgBK9D9VwbwXgIB9Wjkczuz
+	 ++/2kRxhvePrCdTV4Pm2qSMOjtNpxJei57D08Rh6kQm5zGlJ3P7SvZkksp2YWu7N8hWxC
+	 WO7EoWhuppDBCaJ+L3907ptVPdZTIPtQupAv8P2In064KKFxk+FjaOPltXCuBZYuu9oyr
+	 W8WBpMux1ix4sC2yzkUvn7E/MjOP5/c2TumUaG+3QaWIp0nRn9Ry7l79KMNWpLVGdkuZ4
+	 E7LefPLuY3DX6e4/iegvV+p4txHNkkN/qB/qmF6Je6I1pCxrMZt8loLOae3o1ZN4zVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
-	b=YC14HF5MxCDRMeETwVmtFgoK78KFG0CSuTRDVFCh96FDhCfdVd730R60Q6mfDJrMLlGm
-	 OeyfZ8udL8746xTxLXgrtZoutVa3pp5Y/bVaLQEHge1gRTzMaKNT3GUU32lyFwl2uSDKS
-	 7LUKMbx3EeBBnHWQe6C6DyPx7nL1+XyDyPX9f0Gww8vVj3FuEBVSszcKpzWFKg0+c3Mjf
-	 +axjryLocga1f6Pb5O8O7x38UzyHUxJdZT33CtsXfNM3Yr0lPw5AQCWvR4qVuKGaG7sJ2
-	 PEus0sB2xu+lIBIVKloBPjMw1nKsbmcFeIfxgO/chs+79g51tdXjWDA3JkZDC4Bif8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588132;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=;
+	b=0O2VrHSK3n0MBLVhbQ1nsLnA/LOpOj8ZeTC/bFWeR1IKRy/zNKo/TVy/rpSuHL6Zk3RY
+	 V+4OdTu5cUdBRVIOeIRNZm65q8OrMurE+zR6Dsak3TqeA7o10arO9GddT493IAOONgmy8
+	 rLTC+tm9fditlWI35arxFBq3SzDRKlwdnCZVoFP2MQqCoQXWpxf3g6RthizH6rt3xPFPd
+	 yJ2YQ9R5kH+RrsghIsuJAKyXcoUjRv4cQyudrA6ve5gAmSkF9VfIwemand6PGuyhDY0xL
+	 3R555mdGRgtFHd4VWxcqowSZq7UaIp1CND5ciBeDPG//xWsvmomuVwc+Wx9+Zuw7NwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA6dPP1i;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89F3606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 20:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89F3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1DA606A31F;
+	Sun,  6 Dec 2026 20:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1DA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rA6dPP1i
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38692f62b22so5646532eec.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 12:14:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796588093; x=1797192893; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
-        b=rA6dPP1iYBxU4hXV3vn7GgH9ECRlWsxO3QsD5G1ieDd6st391RDjZknxd0IPg72GkO
-         XbeG7gmHl4GACH8KO1ME3FY7hHReJ90M9lEiGw4g93KO02/8Vcp8o4jwotYKnE/AEn8u
-         gG5B4rJt+168DFVtpPoLpCXC8SHtX9ECSXhUE4O0D6C4V/GWYIgJcmsJFL+nVfMA4ttK
-         tqR4N2r5fJ1Iitn3utvar62UxgryMs7xgUmrRvT/JIGh9Mh9YVCzjomYY+zbnEVPzoOm
-         iThBcU6K0/BQFF5VzAzPHN6FXv4IcUkNf8cQ3E6kWFmqO0SwqyB2LuOHzpneQ69Bjufh
-         bYqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796588093; x=1797192893;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
-        b=x+wArxgsaDmJeac5lspsp8ODzbiHBIZ1Y7Z/ydrUbI1FLApPvltNBrDfSaa59RfPNI
-         2fqhIk72Zpamrt7u4zytePlJVRVwWxq4VmJSavyc9E5AYMkPkhfhijVUy13xPMfhd7ov
-         jycWj8UL0FM72JjcyU0bbc2GYQaeCqEr3mN8DvW+MWHrbF79cSrcpl5rCuUx3JPWmx84
-         86xIA+3VmtFc2/pwl35vOL4gXKUVPF7nFS/B2T50zFs7JNJNl8jDS8YoAUjtFFw4Wn/B
-         PdoZMp4/XMtNljqaJZSe9MG2i36ZWRj/+y3FLUTuq3vFnXhSLjgUXDDHYUXI47dZ66Zk
-         yt8w==
-X-Forwarded-Encrypted: i=1; AL+hErHIWFJDFNIQuqtvVDabxMqZzLs1sSzqw7bjgaJ2MP40kbbRlVQ5hlUpHexg0GWBo/6WXF17YMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJmiHIDi0BhhIKmLIW2Sxe1lhB4T6zK4KgEp/bt5XjkjpGRfni
-	hhtbmEliFa2RlTbV2qFd0b1I2g5QHlaoasRiWBdDrmVTwlF6fvPQzqiC
-X-Gm-Gg: AZFdTZdBYED/QMY33ny9pDmsxccfj0M/6wchkh2XfK71o+y5gB3+B1kdeTiuBcl/bp3
-	Q/pU1+JFGd7y3xIohMQ2up9hUv3GZ3Ft9NgentxRSS7n07M3uhkQ7Z04IxU0YK+wCT8Czv19S4a
-	yYiYdUoai243ZaC78FuK+zrVN1mQ099C1smUT9nxosCq881Ncw5MV/hhQUcGzeFVbXNyk93sEjs
-	XRmvZYHhIWvnnDgrf9ydnGJ11u/yEaQmuLpN3wBMp7TqxOhDm5uKhlVwI3gFEC3Ayyrqdh9hr8z
-	JU90v+Lwkub+gamEPc5Rdr0+9O8mOFdGZ48xUfqdxePGUMGEd3pPTk4FKOMDYluAAat4s9tsdP4
-	uG9Zit09jw0zBCI1Er4qOdjvYAmU9RGHwh23mL1p8Ls0EdnJ+7fpP4Ut85TSJVcPtmbVteadNQk
-	4uRLQ14jsgI/bnbQpVEOCsLpQF0icvso9rNNC6x3+pf7LrPE7Q7Ne7Wr9yOa3x0JxX7UAKzVmK7
-	W1EocDBW05r4vFnuTFcjqK1SGR0FmwJJKOcQDI0iY0i1X9dmK0B0BD5RDng0kaz4R/URuu6pMTo
-	ZQZLhrz2ksUrCgWwq9Dor0+VRdgkoyyxisABe362Co69aqbI6XEWQzCOZMauQoT4lDbfl8sPOMJ
-	JMx69X/JQqa83BK/HQLDN1RM=
-X-Received: by 2002:a05:693c:2e85:b0:381:a037:b060 with SMTP id 5a478bee46e88-38752169154mr8554498eec.9.1796588093025;
-        Sun, 06 Dec 2026 12:14:53 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm39666964eec.21.2026.12.06.12.14.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:14:52 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH net] net: stmmac: service DMA channel status from the MAC IRQ in multi-MSI mode
-Date: Sun,  6 Dec 2026 17:14:47 -0300
-Message-ID: <20261206201447.29596-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
+	dkim=pass (4096-bit key) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 1951E20FD4;
+	Sun, 06 Dec 2026 22:15:29 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=; b=tI1A68mAtyl+
+	P5iUe8++tKImzL8FzvWUxNkaYm97Juw48Avs01rgINDogw+O/qhRH9ilE34NwT6Z
+	KaFlQLcEQj5HrACvco1GPhXIJRN1zGnczva7uCu4ccHv5+jCXH9zRIJmX5P0WeBC
+	t1CYBlSF8FABChFCRcpplw0NFsH4nau50Xq7vevo/fhUhDP2Kr/i6axt4EksYyJc
+	0d2G6u1wHcFERomc9wjmrnfxta3mGwZ8B9Z8clKMpvY2RhjCi1v+iEl2s6XUprUf
+	67UmhfM9Q6cnI53oLLQI6k3Ii1Yh6QS2LrsemRgFoN1vtni2UOwBzGyhnIJ8dMpx
+	I1jOMMSRfjh/+zXHQKvZ9Y8fIXXQPWaBjp0BjP4H5QvEgG/iAZdYCqhEYHLYAPOQ
+	rZKef9r/n7nJZ8wFBW5k3ZI0b0aldycx3a2GVm0kk6XMGMQP9J8e89fzR0NDTy1N
+	4vbjECdmhx1AmUceC7IU5d6CWemiiRfWkQbFbH8CdHPxgw4CfwEOKRGrQMlzht4A
+	hm309ueM/njo7hi19vOOlBoOKYZIXrF7f18xCgY9p80w75fXojJMFUWthwJq2UPe
+	5WZ2PIBuUZDqP6b4pftHvAPpohTlYsPtoVCJRDcf+zcSnXyRMWI1ez5APccKeLsj
+	eaeD/YCFRi8GR5o2MlRCXh97pkzqdPs=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Sun, 06 Dec 2026 22:15:28 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id 7BECF60978;
+	Sun,  6 Dec 2026 22:15:28 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6B6KFOpc088483;
+	Sun, 6 Dec 2026 22:15:24 +0200
+Date: Sun, 6 Dec 2026 22:15:24 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: zhuorao yang <alex000young@gmail.com>
+cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject: Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination
+ binding
+In-Reply-To: <20261201110012.77694-1-alex000young@gmail.com>
+Message-ID: <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
+References: <20261201110012.77694-1-alex000young@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,61 +84,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-In multi-MSI mode (DMA_BUS_MODE INTM mode 1) the normal RX/TX completion
-events are signalled on the per-channel interrupts, but abnormal DMA
-channel events can be signalled on the common MAC interrupt. This was
-measured here for RBU; the other abnormal events (RPS, FBE, ...) are
-expected to use the same line. stmmac_mac_interrupt() only handles the
-common MAC events: it neither reads nor clears the DMA channel status, and
-it always returns IRQ_HANDLED. Once such an event is raised, the
-level-triggered MAC interrupt therefore stays asserted and the CPU taking
-it is stuck in an endless interrupt storm.
 
-Commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts") made
-this easy to hit, as RBU is raised whenever the RX ring runs dry. On the
-Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3 test hangs
-the board within about a minute: right before the hang the eth0:mac count
-jumps from 0 to over 118000 in about 1.4 s while the channel 0 status
-reads 0x44c5 (AIS and RBU set).
+	Hello,
 
-Service the DMA channel status from the MAC interrupt handler too, as the
-shared interrupt handler does. With this change the same test runs for
-600 s at 912/673 Mbit/s; eth0:mac fires 718 times, matching the
-rx_buf_unav_irq counter, about one per second.
+On Tue, 1 Dec 2026, zhuorao yang wrote:
 
-Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
-Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-Assisted-by: Claude:claude-opus-5-5 [Claude Code]
----
-Tested only on the Allwinner A733 (dwmac-sun55i, GMAC210). The change
-also affects the other users of STMMAC_FLAG_MULTI_MSI_EN (dwmac-intel,
-dwmac-s32, dwmac-loongson, dwmac-motorcomm); testing on that hardware
-would be welcome.
+> ip_vs_try_bind_dest() can bind a destination to an already hashed
+> connection without IP_VS_CONN_F_SYNC. The non-SYNC branch of
+> ip_vs_bind_dest() changes the forwarding method directly instead of
+> calling ip_vs_conn_change_fwd_mask().
+> 
+> A change between MASQ and non-MASQ changes whether hn1 is linked.
+> The resulting stale or missing hash node can be accessed by connection
+> lookup, resizing, or expiration after ip_vs_conn has been freed.
+> 
+> Move the hashed-connection update outside the SYNC-only branch so both
+> late-binding paths use the existing helper.
+> 
+> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
+> Signed-off-by: zhuorao yang <alex000young@gmail.com>
+> ---
+> 
+> Vulnerability report
+> 
+> Affected versions: Linux 7.4-rc5 and 7.4-rc4; vulnerable generations are
+>   kernels with IPVS double hashing introduced by f20c73b0460d
+>   (v7.1-rc1).
+> Trigger conditions: IPVS backup synchronization must be enabled,
+>   ip_vs_ftp must be loaded, and a TCP:21 service must have a DR/TUN real
+>   server. An unauthenticated sync datagram and FTP PASV flow can create
+>   and then late-bind a hashed non-SYNC connection with dest == NULL.
+>   Configuring IPVS and the service requires CAP_NET_ADMIN; injecting the
+>   remote sync datagram itself does not. Related work: 712d2993bea5 added
+>   ip_vs_conn_change_fwd_mask() for the SYNC late-binding branch; this
+>   patch covers the remaining non-SYNC branch.
+> Reproducer status: Same-version Linux 7.4-rc5 KASAN QEMU: unpatched
+>   kernel produced 15 slab-use-after-free reports (13 reads and 2 writes)
+>   in conn_resize_work_handler/ip_vs_conn_hashkey_conn. With this patch,
+>   bind removed hn1, expiration and forced resize completed without
+>   KASAN, and the kernel powered down normally. The test harness drives
+>   real IPVS connection and destination-binding code; the final network-
+>   only FTP/sync injection chain has not yet been demonstrated end to
+>   end.
+> Reproducer material is intentionally withheld from this public message.
+> 
+> AI assistance: DeepSeek identified the issue and drafted the patch.
+> The submitter reviewed the code and certified the Developer Certificate
+> of Origin.
+> 
+>  net/netfilter/ipvs/ip_vs_conn.c | 15 +++++++--------
+>  1 file changed, 7 insertions(+), 8 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+> index 83d8a9153a34..ad3671288b3b 100644
+> --- a/net/netfilter/ipvs/ip_vs_conn.c
+> +++ b/net/netfilter/ipvs/ip_vs_conn.c
+> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
 
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+	Should we instead change the condition as suggested by Sashiko:
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 9ded31150..cda02730f 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -6466,6 +6466,13 @@ static irqreturn_t stmmac_mac_interrupt(int irq, void *dev_id)
- 	/* To handle Common interrupts */
- 	stmmac_common_interrupt(priv);
- 
-+	/* With per-channel interrupts, abnormal DMA channel events such as
-+	 * RBU can still be signalled on this line: service the DMA channel
-+	 * status like the shared interrupt handler does, otherwise the level
-+	 * interrupt is never cleared.
-+	 */
-+	stmmac_dma_interrupt(priv);
-+
- 	return IRQ_HANDLED;
- }
- 
--- 
-2.54.1
+https://sashiko.dev/#/patchset/20261201110012.77694-1-alex000young%40gmail.com
+
+	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
+
+	because we try to re-bind only on sync message.
+It is even valid to check just for IP_VS_CONN_F_HASHED.
+
+>  		/* connections inherit forwarding method from dest */
+>  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
+>  		flags |= conn_flags;
+> -		/* Changing forwarding method for hashed conn can
+> -		 * happen only under locks
+> -		 */
+> -		if (cp->flags & IP_VS_CONN_F_HASHED)
+> -			ip_vs_conn_change_fwd_mask(cp, flags);
+> -		else
+> -			cp->flags = flags;
+>  	} else {
+>  		flags |= conn_flags;
+> -		cp->flags = flags;
+>  	}
+> +	/* Changing forwarding method for hashed conn can
+> +	 * happen only under locks.
+> +	 */
+> +	if (cp->flags & IP_VS_CONN_F_HASHED)
+> +		ip_vs_conn_change_fwd_mask(cp, flags);
+> +	else
+> +		cp->flags = flags;
+>  	cp->dest = dest;
+>  
+>  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
+> -- 
+> 2.56.0
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
 
