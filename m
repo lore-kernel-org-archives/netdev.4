@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524702;
-	b=L1fsmQVKqQGm4Mg3dOlypJJbUILAqk7C/+JIHYDGKdNLMAb1etKyKZ8UXUZwBoHO+u1v
-	 iojDN1xMVm5HkfTsnW+jKxWQYPHQehxmzHhul44gTmCtc6YTVt2jpLQKwxsIa9Vi+VYZl
-	 XwWD1owmE7TOV6+l9QGHp5iBZQjBDb9FwTalXnV1wpxXd0Hlc/18NlCy8KTUl3fCgdrDH
-	 E0UFKOz9AaENmrZYELdTv/AxysPSuxhinMaltPUd9SBonQ46ff6LBldl9DASQGkPi5plD
-	 GuBBmp1OMl7ntKHSXeGD40C054SFEf69DBiYZQ9PtEjYD/Zi1qYFRMpWATY6xOozWew==
+	t=1796524954;
+	b=IBrOabg3NtBn5DXovtUR6e9Tze6puARc5FPnSgRu1MEfQbUnaVAR0PBePavgy09sgAA9
+	 No9i8C8euz4uO32t04gVW6WDIu3mhB1Ay1BYijsHWa4dve5vo2X33SjQIqeATINLROWEJ
+	 tExaYQHZTq076XDnpmtwJK/2i7shdid62Ir+Ec+FBJa/7MnQsubfIi1gHfMmM4w8Ignhg
+	 qBMbtF8H3VTWwkkMtSBM9+39lkokjqSdVewEd+cOl1s6rTRhW5iHkZ9GYeJIC42ZvHa6y
+	 RDAIFVJSDRoN25qX6jmAAwkM9s9/yTBcM+uhsxKJPTvbSA+KY/gXFwg3kFyeYV2tcdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524702;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=AcYgmeqGk6//mvUCjvYBxlGeBKtfC9RKnD+nvryYV7A=;
-	b=RNrToEhQXGcGKakUZNhdKFS2FEJUvKaFy0Z++M4bT87RmQcP6Q6S/DAFFXINaZMrNDx3
-	 5ZIT/REVwlnG1RFg8HM868plfTj7AeV9HExPUEanRlBkSxV0wudqdsaUNS6E4r9CMMfWd
-	 ILS2iLRwhpAUHtiszMXug2j2YuhDvinQcce5AtBBaCe3/rWnZX7Ya0A0oXdkVLpAi5seP
-	 kROumbcft8ER0Y7jE90EH+qhdWtLFhZStBJlxxQEXWtGl6dWMXPcF1GeEJSYVqulkrxkx
-	 vpfzaQWdcQ2uJH+EfXBHFkOMgcQ83EuAPuGCdTccut3miJRExEIURcpcOKHeVdqvGjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524954;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=bsPLeN4+mpDVO9dTRAohpTuxwuBCw6/p8v9tZTyccVigypre+NGcGF6iDiZTY4+265Yd
+	 23vrtnN4eoTojkZewnT/fYBBX8JpRlK6Qi1Tlo+ObO24aXzUczjqvGfnsGVBGzdC5+8SI
+	 St3uzQUUqXeNKtCZT2f2l3uvNz5iGF/w0ubIjjAt7WDYi1ypb5A8Jzhfsm3T5rpfyVNv7
+	 MxL9PnICtJkh6cWoC+go+wnFLlCKByIBm93ESk8vb4BcIUWPOV0bIZsRMf+XrpMKzFTEw
+	 bNHpn3jmD7gYpeUkLnnYPfBWFDlkU+A0+Lrs8OiYYXOA4BqdNWQYs0V9hXb0/p+rxfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=q9dhz2SK;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe3PRXnh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653AB606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653AB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D9D606A31F;
+	Sun,  6 Dec 2026 02:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=q9dhz2SK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=AcYgmeqGk6//mvUCjvYBxlGeBKtfC9RKnD+nvryYV7A=; b=q9
-	dhz2SKWtFr5uwMioE5rwoY129sRufANVL6unvht7es7vHnwzeKTHcitm4lIhiOlgUH3NfwNIm6zL3
-	CNPECSkQvUf/ejA40l6bvxduC3zQ0s30iJFSyDhVrIvihnjH3L/01trIQVzlJDnYR6UHBpGYJuoZ5
-	yrEOWQ7CQlSn8+s=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xa28p-003Tqe-8l; Sun, 06 Dec 2026 03:38:19 +0100
-Date: Sun, 6 Dec 2026 03:38:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Muhammed =?utf-8?B?U2FyxLF5xLFsZMSxeg==?= <asiyee994@gmail.com>
-Cc: netdev-bot+sinfo@kernel.org, netdev@vger.kernel.org,
-	hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com
-Subject: Re: [PATCH net] r8169: handle PHY read errors in RTL8168H/RTL8117
- setup
-Message-ID: <fafd8760-6eba-4872-a617-760332efb427@lunn.ch>
-References: <20261205175625.24461-1-asiyee994@gmail.com>
- <179649377243.3305.8942932924127629387@kernel.org>
- <CAK77STBni5La1m7Xea3QmBxF7cUghWtYjY5CtUuPS9HXUw50yA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oe3PRXnh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3031F0093B;
+	Sun,  6 Dec 2026 02:42:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796524954;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oe3PRXnhTMIesB7CFRbMmCb3nl3nI0k0IbiKip7Dw4V7Y02BiPOMQi7hn8VM7Bw4W
+	 vniLKhPbjMGLfNIl3dsaCRfEWNGAtjCK/ezN0bYkQ/Ay3zSeAzFu+2BDhq9rgRysiy
+	 AUX6opN5aN2xnpupinUOXgKLOchcrfdTsrZSwSYnsc2pnKLJOecaxak34BHAuKiqcm
+	 snaY4dDHQAAlpPuKYOqlENWEGgELYHCBr+1gL0sdfTx98/0H9NuoaSRPxcvZKmCh3R
+	 ErGuqfBJVPOwJnl4/F/HvWbENq2Kd5xaGZT7EFb8DcqkUq56fJ7yRKqn/6xC+YscUR
+	 /CJsMyNWVifQw==
+From: netdev-bot+sinfo@kernel.org
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm: don't encrypt two copies of an ESP packet
+ under one sequence number
+Date: Sun, 06 Dec 2026 02:42:33 +0000
+Message-ID: <179652495341.3307.16170987533515062989@kernel.org>
+In-Reply-To: <d55acc67-0062-44e8-98df-69592dbeeade@mid.andrii.net>
+References: <d55acc67-0062-44e8-98df-69592dbeeade@mid.andrii.net>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,25 +66,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAK77STBni5La1m7Xea3QmBxF7cUghWtYjY5CtUuPS9HXUw50yA@mail.gmail.com>
 
-On Sat, Dec 05, 2026 at 10:08:19PM +0300, Muhammed Sarıyıldız wrote:
-> Hi,
-> 
-> Thanks for the feedback.
-> 
-> The issue was found through manual source code inspection of the r8169 driver.
->  The error path has not been triggered at runtime. This is a
-> theoretical error-handling issue identified during source inspection.
+Hi!
 
-Since this is theoretical, and probably never happens in reality,
-please target net-next, not net, and drop the Fixes tags.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-	Andrew
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
