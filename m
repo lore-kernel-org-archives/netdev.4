@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533806;
-	b=2U/ej0IPv2kH6y5A6HKsiN0WrxQ6hUDKCdf1mLetGClYc29njSjrnln0A3K9woFv64h8
-	 oNANanOUeYO1oVl5NwdDoHCZeEm0EfIbDNyIKz4FAB5WdXbJO+6igGYJ7Pdazt8A0czuW
-	 LobXu4F9nFs9rnHjQ6qJt2R4hWHR8KWJBbGgfc9SYlfA8VAf4TfqFXFYvvlsganhOtkHq
-	 rLJnbVYw0AqZXS3YKmB0QYIA4tqikaYEPomXBTtvLKPoXDcUiS/IYO/SbrmFj/mzBkMuW
-	 BeKPCh1+ckpG8zQ/s5E0K0hThBfJpm6iA2fBWJUpe9enO35qFQFAZpCW6gYImUvFR9w==
+	t=1796533807;
+	b=V2zFYrhPyTkcGJfqTTO3V++yFET2PlYzogcqD8dOz/fgVVqNUMOtsizJXcdW6/tsKLmz
+	 nnRYif+5IsEWUznKUvq3tE8eiWD9i067yUp3Oracc5YEV9xD0PHy/8ieVkrFvkK9xpCoQ
+	 UHXE5tAx6JWYZICK0fTiQ+G94bbvRYPtO1w00WOpZ/9IchkwohiIuhDQfTsEvu2VQJhZG
+	 rohdveVzL6x2gmGUeFAnuXqWw8E9Te/y3BFFM0ocuqy4S4Jl7FPKLDvsx3HXu7vJ3ofjV
+	 DCGVSgiUW9dPbotcqJh6qdgEiYywYrUjyeM8FeJxbOeFNFUi9+sH/YkJyMrIlvf5HlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796533807;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=5GIEU4CgdGDiownzh2eL1XYklcEkIfy7KYEEJnXoHrE=;
-	b=kOqF/LnU1is+YjwmtoN5OfVZDrBkWsEBaO+aHS9rNqkeO+mrJNmaZxxoWzp0PNOT6Av9
-	 N6Ix7CAr4RuAqXjw9R67Nu+ULfxQvEEHR8A33ZCbgiSk5NpntRE2v+Tf8Ny5VMbPwAR+q
-	 yzg9jwI3MGj++3+hvM6CqAvt9TE/rtfxbtc9RrFWvoY0fKUZyuGwUaVmVN6eOz02+LOfT
-	 iEB1/9jnmLgDCvVbT43nn3z9APrqmJC4wTip3aKQszrCa0cg9dFWB2zBMa4fG3gmKAcmV
-	 0knsf6mwDglV+wy6S8tHjP7ufYxbQDYOqlGKo+7xyf8v9eCG5whjD0j75mqjxmRnHkQ==
+	bh=7NVDY5pwokTh/FF2sGbR3hBMAF9QH662Ph6Dvv2ZMFs=;
+	b=r0Y/rqBHkvYHpNKgMLs8cWFqdqKAfjyxHFUf+2F8IqLB9Gmuh/CAr6TLMC1pUOgW2y6O
+	 GvD8qqtP/SqU+jmO0jFVBO9D3XImPVNDExVy6bEXYA1G1CE6PCkDtInf/OMyp0wxhdBBu
+	 v+UsXydt1/Ff7AAXPgpwEayXYyrypGURjkO34jiNuLG4kFoNshvsdhxU8XkVmzBGd8hOM
+	 Gxyb5vYNJzA8OACP6/WRj9TeB9PCgcdQDsPKSx14EOkqQ3CKlDzgEeGmIMjYBdccKXlfb
+	 iDh+p8YpXRW6/JwxTvUHn8KvXdTYBqfbge9SMGQtzKGqywFJcfioYJWkJgFO3ZMDjzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SDIc6y/4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl7pPirW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511F6606A31F;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6129606A338;
+	Sun,  6 Dec 2026 05:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDIc6y/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A0A1F0092B;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl7pPirW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7281F00A10;
+	Sun,  6 Dec 2026 05:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533806;
-	bh=5GIEU4CgdGDiownzh2eL1XYklcEkIfy7KYEEJnXoHrE=;
+	s=k20260515; t=1796533807;
+	bh=7NVDY5pwokTh/FF2sGbR3hBMAF9QH662Ph6Dvv2ZMFs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SDIc6y/4cRKlttsGkyMTHeTRhd1g4Hl1pMgHzvIP5WN+FB/M/o6XUC+t32kPcK0GE
-	 y+zykUfDIPs/7E6+TDuJDqHzRC6BY2s7iCBunihEPWq/rASVQI60psqmPcR6P1v9+Z
-	 KPWNA7T4tIOJQ6LdjYk0xZUuD5mTub7vyIhUKnyuxk3fRm22ONg2SLuOgdH9hFo5GT
-	 pG48ViCfA0lkYS6UBHEJDVzDOyVMoKKvYfTrc05czBHLTnb4va2646V0cgQRUKsEBo
-	 738D+cyhQK4RY6Y5Cke7PoDqDWiHTS9RwJBD12bHQh8XcVwMrVMVTW76JnEGHhPekY
-	 qB4zqlkQhCJcQ==
+	b=nl7pPirWlXEQgfLYBO/q/cI1JlcSd7Be029cA7y27yPzpynK/Igk8BhLgPZWqA2H8
+	 wz8oDpW/HsxLxTkkoykD4lTekV0Gbz5qeemDwy9Ip6DDjkP9SclliV/Wp/QbVlkogs
+	 3E0dcxygL78vj4MRiOBgPj4oqLgtJ7ygflKf1mBPaSTtoiV/oA5dKYDVhyX+sr5/uj
+	 9zcn0rCbtTN0d3KZXANlKsM7v1ehzEhJ+EpDk6k32WrpBKHfiVzMvsfLeP8rtdNQVl
+	 h5eqC04cFnIFQsmFQCD969YjCfk83uh05NvM+3DZ7RU8piv1bzg9FVxWLDFBxAiRoT
+	 6Llpn46wAre7g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB243808236;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BF43808236;
+	Sun,  6 Dec 2026 05:10:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
- already loaded
+Subject: Re: [PATCH net-next v4] net: mlx5: Allow police as the last action of
+ a
+ TC rule
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179653380490.2489738.4231917693111839492.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 05:10:04 +0000
-References: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
-In-Reply-To: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- anilkaushikwireless@gmail.com, nicolas.dichtel@6wind.com,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+ <179653380615.2489738.1791710858339331670.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 05:10:06 +0000
+References: <20261201212455.2836814-1-mohsin.bashr@gmail.com>
+In-Reply-To: <20261201212455.2836814-1-mohsin.bashr@gmail.com>
+To: Mohsin Bashir <mohsin.bashr@gmail.com>
+Cc: netdev@vger.kernel.org, saeedm@nvidia.com, leon@kernel.org,
+ tariqt@nvidia.com, mbloch@nvidia.com, cjubran@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 02 Dec 2026 16:41:24 +0100 you wrote:
-> The bind_before_family subtest is skipped when the NET_DM family is
-> already registered.
+On Tue,  1 Dec 2026 13:24:55 -0800 you wrote:
+> From: Mohsin Bashir <hmohsin@meta.com>
 > 
-> On the netdev CI, this happens each time nl_genl_mcast.py is executed
-> from the same VM after drop_monitor_tests.sh, which loads the
-> drop_monitor module via dwdump, and does not unload it.
+> In switchdev mode, mlx5 does not offload a rule where police is the last
+> action, although TC needs no other action for such a rule. The upcoming
+> selftest series relies on these rules. With nothing after police, the
+> police result alone decides where the packet goes, so each result must
+> be offloaded as TC executes it. The driver does not do that today. An ok
+> result is handled as pipe and runs the actions after police, a pipe
+> result always returns to the post action table, and a jump is counted
+> from police while TC counts it from the start of the action list. A rate
+> police is also rejected by verify_attr_actions(), as its forward to the
+> post meter table is added only after the check.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] selftests: net: nl_genl_mcast: unload drop_monitor if already loaded
-    https://git.kernel.org/netdev/net-next/c/76c4fde24582
+  - [net-next,v4] net: mlx5: Allow police as the last action of a TC rule
+    https://git.kernel.org/netdev/net-next/c/07d08c5579bc
 
 You are awesome, thank you!
 -- 
