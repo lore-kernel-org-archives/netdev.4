@@ -1,120 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576792;
-	b=DSjmcLNqObFoij/EZ6D37krEg5reYGytlk67I3MZC/kkbdqcQJ9v1TeSkpV9FS8WCAyz
-	 XggpWJjjJtr6ff7B+tbWI2PbeG09JVwNFBNa4Eu3N9cMAOndKcNZfn2gHWll1lYWIa5H7
-	 KOhF3ZFvpSW5cK8tjoYG1O9ROpM2Dr0wkcWWJugddJAB27ST/M+YCYb5XwLMaIrI6jwQq
-	 Du8r95zvdHjvUHzS2J/BtIGpwioo0nNhtv8FuSeI/y1Lj3vzMAkGwczGFjF4viWme43wZ
-	 ofUjZo0T1Yn9L+tL5I184D8ot3JtrBjBr3wxiczfa+UtvtZTy1jRqeHwo3+qvb36mlw==
+	t=1796576793;
+	b=cmZ8RQA2gG2ADjZsu5GU1JxoEpYK24efRYZTLWiGUH72QV0kpvg4IjoU6321TZCvDtTs
+	 thXO2KyWS+zMxWWV4s4i86MmSIxY/aO1IROhcmCusu7DJqr7WMv34DIBL1J/hLIe9y60r
+	 yR8UNqeIPLI9pvaKhYNGL5ZN3rA57jyxZ3U3b7ehWFtjk9HB5ybkVdnPNjI7OjzMFqO5A
+	 TLrBDQxGzdnswBW5/Ac7OdUfu+9h44Qx3eF7CHBFWcNtGe2CTFsF+mqR6UAUOs8FscIs3
+	 dbGJwYRsUI+ztwQHKEWaaAXjsdv7uEbFDc9nk1n/O5KMlm3lcHz8OycOOC07dnyE3Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576792;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCWOROPQ0ZQHqM=;
-	b=C4ELvLwojik2vLgdaI+q+KGxoLoEzRau+pyxjQXKcAWXUF12KH2pDx8zTmaFNv9RJnuq
-	 EUMDyzGx+M4nONp+CfG+sECgQ9Y+kdHa2K4f6TC2NL4f0Q5mcZJVVoshzrJzGdEHkYM2A
-	 2YO7A6EMIkQ4CcA0W2nXrZ438kyWw83X4GHiYunG7PR1FexvslnqDa33ChyzNeeh/4Qaw
-	 ggoyfEi0ZWESPLLnB6Lyet2ihTJwA8WSPBM9U8Q9ZUZ0JI6MywwbI9ZEJFYVHwoDtSfbu
-	 aqnl4M+aqoJdc8uvj8Jz0+ZQ4Ans36dAZpfbE2+X1HqdfH3vg6zTNaOyjifJFIvCahQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576793;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hdg/QWpPCSM5rd0WvBZ7Dcy8ajjFXfMFg4R+kNTTn2M=;
+	b=Eb8TNlUCjpSTM8wFCQq+lPIxsVu5aaBrKzuWJAXX54aOEFGxogdWt8aqZOUphDTH1sqR
+	 bbFhYl0TEXgHJIa6c4sDLzJb+knGaY3LZ8MwTvKi4Uwiqer8XyXIm9w7MXD72zOONn1hT
+	 0JVcNkTcCxsCEc6tCRrRs/Jm7fJFPjroosCuOUIAyMNUEowMYICgGO3QNaa0/1XpdpUMS
+	 DTdKs7CCmt11Nd4Sx4PhMrvAwD2R7Vb2TR+wo3Fk9DFON9jPtjmEy8hQ9zaF59KSqg8eM
+	 4ZXGuXUrWjKrXUpey3sRI2unGuqCyR9C2itJ8NDUrTRDjyHaQZ12Nab6K9Z9YMju9ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jasperhugo.com;
-	spf=pass smtp.mailfrom=jasperhugo.com;
-	dkim=pass header.d=jasperhugo.com header.i=@jasperhugo.com header.a=rsa-sha256 header.s=fm3 header.b=bIyTGrYd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cyh5yYqu;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j/eURPOq";
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D46606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 17:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D46606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jasperhugo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jasperhugo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1411C606A32F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 17:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1411C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jasperhugo.com header.i=@jasperhugo.com header.a=rsa-sha256 header.s=fm3 header.b=bIyTGrYd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cyh5yYqu
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id C20CE14001B5
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 12:06:30 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Sun, 06 Dec 2026 12:06:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jasperhugo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796576790; x=1796663190; bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCW
-	OROPQ0ZQHqM=; b=bIyTGrYdBsoFxD9YTrWOdFxzp7eIfUjHoALtYmkkkAntYzSW
-	8qlvgDwgAg9M7IXYXEyU2lXaFDDezeptvo1tI5e+ASCiQkO8mBUutNuBiBG4na23
-	F8Gm8fG1ppj9Ll+/clkexuijmu2q1Qzobar4YvF8hqnpsdKb+mJzLePjbzuoKD+Z
-	4ZPxJIEsR3Pyp3OnN0yyo5a6fIMDocPJaKSCpPVqR58INtT5Mm5OFnnF2KIAVHz5
-	6U5eDwzSWmlEhspIXNZsOWPdPgmaaQ+tgHqLRiUrTOlWvbl7H/0aNZLlaaiOjAzx
-	XQeyScJbfEcOX6gD/6sNdzddrySYASgrqe8SVg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796576790; x=
-	1796663190; bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCWOROPQ0ZQHqM=; b=C
-	yh5yYquyV+GowdZz6nTOsfERoc7CH9bzTFpOy5uRDLWKecKZ/uV5i7Wb0FMUJd8Q
-	TnYrjK8VAChWkhShxe9s/GVhpKzxFd+g7h/MbPelhDE45dHQL/yByfeN3jpxhKVm
-	ZLpzObkJP8Kz5ryMNeWQDvMqOpRbylR7LIVQfM4GWK/wzCfsT2h7NtxWnPfPQy99
-	L/buzgEZfri2PldO+13h9vLkfafVDADJOCLLENjtajCWDTiC6OmTxnyTCHMnx7Qn
-	50bkeYflj9hRWMGceeKDq4B+VDKnotlEImp4qbCKgbOyew6aBaNEj8M1pbdRXNvu
-	P/NTWsKdkfe0te5BfjTKg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jasperhugo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796576790; d=jasperhugo.com;
-	mf=PGphc3BlckBqYXNwZXJodWdvLmNvbT4=;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:T9pPrI80JYb49gZpe9SKvpVfg2MlQGjuRfPLNFBe1YyRlS6
-	jCjg8ulSXVF/VkZQsopDcH32HstAJ+4mSmt78dDzMPHG6kedKPO1FeE+FLVRiY4N
-	hlDG/4sZN5QOGLMICYcYgZ4SfphwC78J48Kk6A+f4eb++8AQUqLs5AWmYQozXDxh
-	43i7VucMCox1287nNIKnPa860AOJg0+1wfgOc1yfmV8QcOFPApmM7hiSATugLFuz
-	DuD0YvvSdYiPvBZZr5iSNbeS51l8fj9bYnFH1BzLFh7l/d2/9ckXqSu4y1pXKQRe
-	KNOO+06/2cX3lOp0DMzAVCECxLXZW6WCNlN1P7Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:/bFg4zPgIed9v9jxLP/inNHiaTwCgZCiprQQBZKcSKo=:6EThcUen1tywsLa9JN6V6JbLBO3cKlT92lDXM0OmaT8=;
-X-ME-Sender: <xms:FpYVa3sv0AFNV7raOV7c2ni2spieMbh0DsAUAgSsH_2untgAuCYudw>
-    <xme:FpYVa2YCi2fU-OgYC9bkgLrnmQTwhPKVK7McyMxN-0CY8dky8iQFDLl5YUAm9CfET
-    lvErV60kz25WoRQSPjSIJjyYHWneAdsUEndwqEREJkH5Hit31BR_Zc>
-X-ME-Received: <xmr:FpYVayUnJo5WnCtq1aFiWLQIf0FRbpr6Dufn3qk5zSmn_Yezajo7DhJhZIs1L4lGDvSiDJp7YQ>
-X-ME-Proxy-Cause: dmFkZTFL6EKr5b04/6uNj7mtw7S3tymzBDpbezb8H6vocVfAxLw9FLsSjekVsnOgbgg3me
-    o2ZValQrEHTYpT/oVKP7UeCbcgv1Crn6EX1b32WPnIX9CO2pRJgyP2P0JfT7hfvV02D7QB
-    GK26QZ36QoqSr+QFMBkSgb8jrWP2YhgiOuWruHz6W7iIwFbaOQFOz7VeoF+VoPOLNuQ5S8
-    WQpFLdr9UM3Gq3z7HRobaaW/q4pb2CKpjBw2fpJ6EY00WnTwrEP+b5Hp6hEU8sPR+EiwIA
-    XQ/jusu0ZV1qlDW6GrALaLBtFlxIcsFNPWGm0XGHuiHRdwWkPrYseL/t3YQA+egVdnIfZe
-    y5W2ofTf/KB3lGSx41jFZejm0dVktHw31p8NPj7eD343yFBVkBgrGluz5xFAhBq4QYoyLE
-    pSUU3cYOMYIuydJMW+wQDU+D3hyOagSpxkrTkgo4LzAik2PRgWzxCSYj+vMgjz66/F3Kq8
-    VAtpCPw8pmCnxGgMtECteMQ+GI4eJAeesQF0MHKksY1Om1EZiNyS14pbU+sRJ18WA9AcrW
-    gw4RL5ZRJ0fRwEJ9+47O5cgBIjHPyppjUaEo23vEkIZ424H8iiO4HWKl3w0EbHdkW1rf0+
-    JLnWSujXH5Nzo6+nXMfMbmaXqBIWshvdgjr7E7+KgMMCSTozS+gFviGBrB8g
-X-ME-Proxy: <xmx:FpYVay7UHZds_3oruhhd0IwNCf-mXbhW_y4276NalAitAaBoOYYEqA>
-    <xmx:FpYVa1heUX51lEk_JH2SlUnV3ZnBYBSDZjepWRcbor0N_nrd1pWKEg>
-    <xmx:FpYVaxczWt4LovnWheVctLBnWkkGA7gIW8W55tHlSbjvLlvrAQwh8w>
-    <xmx:FpYVaydzAPbqdMdp45l-xvAaZfulatDuKg2N-UL-3wOR2h3avdfSYg>
-    <xmx:FpYVa6ryo_xsPMMlPXqWoFqx85P-nvQYRE7q5z0BAIbh9zCFGEmI_TXq>
-Feedback-ID: i5b6648ee:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 12:06:29 -0500 (EST)
-From: Jasper Hugo <jasper@jasperhugo.com>
-To: da@citrus-it.co.uk
-Cc: netdev@vger.kernel.org
-Subject: Re: [BUG] xfrm: iptfs: reassembled inner packets end with the outer frame's Ethernet header (virtio-net, 7.0 to 7.4-rc5)
-Date: Sun,  6 Dec 2026 18:05:59 +0100
-Message-ID: <20261206170559.53728-1-jasper@jasperhugo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <57705a2a-86ba-34b2-e4fe-925dd1a87e1d@citrus-it.co.uk>
-References: <7d11f88c-64d5-8790-8911-0f8544503e71@citrus-it.co.uk> <57705a2a-86ba-34b2-e4fe-925dd1a87e1d@citrus-it.co.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j/eURPOq
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so33847957b3.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 09:06:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796576792; x=1797181592; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hdg/QWpPCSM5rd0WvBZ7Dcy8ajjFXfMFg4R+kNTTn2M=;
+        b=j/eURPOq8R3P2DAv4Kux6ZlOLQrXKH19eBtgDIn5Np8N495UzqyhDBQhVBLjuE+u5E
+         /8mHEr4ApB6UksIo9KAyKRCDRSy9pVBJU81zevw2+7cp6Aa2S1Xr6Gv1idRY4RQEpkpN
+         ikezU+5LDJx2E32YZIQzN2Bp8L6Gl/G672STQs5JpbDW5EA7x+Ca4jN+WA2GEvp6SVYC
+         styjOE1a+7MS0ao9ZgjCsHECFsV5BUcWOQ9d7bdTcTpx2Qx2pB36AwjcJ2GaJwLR6e42
+         ACe69d9yTaOrTu3BOljI8r8i+x2rXTH7IRTbLQFJUymdqxBFtvs0cmxADxsKFGHHCZzw
+         e0xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796576792; x=1797181592;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hdg/QWpPCSM5rd0WvBZ7Dcy8ajjFXfMFg4R+kNTTn2M=;
+        b=UnFAuEgWPx4U30SqRaj/eKWwJAKRHimyDMcD9ePpiabQy+jfgHS6B38TFAJ2mImWLF
+         WyV84d9NZXx3S6UqTK17t4+JWtBTUsSTRcAw8KLGSh7uciTnf9L4IyP0vjwKIH25Sr2J
+         gNISQZF9QJkueKq4c1OuUaAgE030oJVvTYxcU9C5XYSk3gZ+FzkpZcKAm6IYZ9h3Gcw7
+         4ahdGFekiP1Ta+8imU8PwsI+VEdEha7ED96csogRkx1GSDPjrEyfa+YGeAxTHSQYWlXP
+         qQaN9nspxa/eqXfUd/z42A5nNZaO3YdZs1TQONhTqFcAK+sgnbq4x2qEINN8J0sM9Yeh
+         LMWw==
+X-Forwarded-Encrypted: i=1; AL+hErG/yom0wDbj6YnVUpG6dCBR/qWB6/NSejl9Mk8e12mAsne8w4XZFpCUH8HhErAi/zhKdBSgrFc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWQINmWMosTj3Qne7VH2R+HsQ87FeCJFGOD6DliQ4Bhtnqq86J
+	ros8zG+S3jHou5d2Sn1wKXtOcrmlOo2VNtmL56J9BnuToX1ajlOM+g1h
+X-Gm-Gg: AZFdTZdG2P9NC/ymK/HdcEkRxPGQBvTu4ObhDokv5eQapaQ4i+DrKEUKIpLbICh+eb0
+	Qdb0Hu95Cz0wIRyrvu1q+y7TTXKRUTAfdAPjkhdbLyswtn89Q646J3S6D802htOgXOnyxb4+dtI
+	cCf4td1NCWgLFV10Y1qMBnXnTThkBsSBOZtU0KoONzAw5y698ECOTylKXaMduW2FXEAxlk24ENo
+	JvvNUySUmg0hn/AfjG6JGtGeaU5/JzDjcAN0xRi/jb6U1XJrNi5bS2z/buBXejUUDvBkCF9+xFY
+	xHJb0LA1VF8K1DDl3m2eP2/P6I5zOArz1J29uexTbvWygCcoYdUeUvNFd4usx2dDBpwfLzzGFSZ
+	faJKhX9POXw2C46pDXZ+ohUNTKDyh4ejC9/FZInOMpubtuzOXXjuI38Ne+S8YJrLadLxDAARsdo
+	1U3ECaKvoPYExvLxeSzRSak/nYNWlws53net6r4+WELajv96lZR+3d7aU03bVRFy0doGSVN185/
+	Ng25hPs3gj4F7VLjqkJu28ojqTQnTBKPjikWOxE9rOf+7oUNksa0gnazUCzyP+LnvKEp56Hgy4R
+	1gxmC8vCac8efPCmWy6jXNQVtdcBpm1qHAlFuMOuLxI60LXUneJ0tw==
+X-Received: by 2002:a05:690c:110:b0:8b4:cc06:286b with SMTP id 00721157ae682-8b5f5d4668bmr54078747b3.21.1796576791878;
+        Sun, 06 Dec 2026 09:06:31 -0800 (PST)
+Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660db504esm35419097b3.30.2026.12.06.09.06.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 09:06:31 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Yongjian Wang <echoowall@gmail.com>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net] ipv6: ignore IPv4 routes cached in IPv6 sockets
+Date: Sun,  6 Dec 2026 12:05:40 -0500
+Message-ID: <20261206170540.85663-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -124,51 +106,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-A packet completed by a continuation may still reference the input
-head, so reusing that head for the next inner packet can overwrite the
-completed packet's payload when the MAC header is rebuilt. This patch
-gives the next inner packet a separate writable head when it follows a
-continuation. This fixes the corruption for me.
+inet6_csk_xmit(), inet6_sk_rebuild_header() and the redirect handling in
+tcp_v6_err() take the socket's cached route from __sk_dst_check() and
+use it as an IPv6 route without checking that it is one.
 
--jasper
+The IPv4 ICMP handlers can cache an IPv4 route in an IPv6 socket. An
+ICMPv4 Fragmentation Needed makes the kernel look up the socket that
+sent the quoted packet by its IPv4 address fields, without checking its
+family, and tcp_v4_mtu_reduced() caches an rtable in it. The socket's
+next transmit passes that rtable to ip6_xmit(), which reads rt6i_idev
+32 bytes past the end of the 176-byte object:
 
-Assisted-by: LLM
+  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
+  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239
 
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -950,7 +950,8 @@
+If not NULL, the value read is used as an inet6_dev pointer for a per-CPU
+statistics increment.
+
+This is remotely reachable in at least three ways. A TCP child that
+cookie_v6_check() creates from an ACK with a v4mapped source address is
+hashed by its IPv4 address fields (2^29 guesses for the cookie). An
+ordinary IPv6 connection is found the same way if its hash equals the
+hash of those fields (2^32 attempts, as long as nothing leaks the keys).
+The third way is an L2TP tunnel socket over UDP/IPv6 that is not bound
+to a specific address, which is found by port alone. The first was
+tested on an nginx server running on Ubuntu 24.04. A remote reproducer
+guessed the cookie in 152 minutes and the kernel panicked on a pointer
+it read out of bounds. The second one was also confirmed but with the
+keys given to the reproducer. The third one was confirmed too, no brute
+force required.
+
+ip6_sk_dst_check() has rejected non-IPv6 routes since commit
+a963a37d384d ("ipv6: ip6_sk_dst_check() must not assume ipv6 dst").
+Fix this by adding inet6_sk_dst_check(), which does the same and also
+drops the route, and using it in those three places.
+
+I found the second and third remote routes during an LLM-based audit for
+sibling bugs of netdev patches with KASAN logs. Hyunwoo Kim found the
+first route. This patch prevents all three routes from causing the
+out-of-bounds read.
+
+Fixes: 80d0a69fc577 ("ipv4: Add helper inet_csk_update_pmtu().")
+Cc: stable@vger.kernel.org
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Link: https://lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+---
+I have reproducers that are available to the network maintainers
+on request. I have one that causes the KASAN slab-out-of-bounds
+when given a SYN cookie for the v4mapped tuple. I also have one
+that brute forces it over the network and triggers the same report,
+and another one that causes the oob read through route 2 when given
+the keys. One for the L2TP case is also available.
+
+I tested the fix on mainline 8e5ca834ee39 with KASAN, comparing kernels
+built with and without the patch. Without it, the reproducers for all
+three routes trigger the slab-out-of-bounds report in ip6_xmit(). With
+it, none do: the forged ICMP still reaches the socket, the IPv4 route
+is dropped on the next transmit, and the connection keeps working.
+
+I also measured the cost on the transmit path. With default offloads
+there is no measurable difference. In the worst case I could set up (an
+IPv6 loopback stream with offloads off and an MSS of 1440), throughput
+was 0.6% lower (95% interval 0.4% to 0.8%, 20 boots per kernel).
+
+Regarding Hyunwoo's patch, it fixes route 1 but not the other 2. It is
+still worth applying since it prevents spoofing an IPv4 address and that
+is a bug of its own.
+
+Regarding "as long as nothing leaks the keys" from above, net_hash_mix
+already leaks through an unrelated bug that I submitted a patch for before:
+https://lore.kernel.org/all/20261120211711.75786-1-juanagusnicco@gmail.com/
+I don't know of any attacks that recover the other ones remotely.
+
+ include/net/ip6_route.h          | 12 ++++++++++++
+ net/ipv6/af_inet6.c              |  2 +-
+ net/ipv6/inet6_connection_sock.c |  2 +-
+ net/ipv6/tcp_ipv6.c              |  5 +----
+ 4 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/include/net/ip6_route.h b/include/net/ip6_route.h
+index 95f936be32c6..526e88c00b33 100644
+--- a/include/net/ip6_route.h
++++ b/include/net/ip6_route.h
+@@ -266,6 +266,18 @@ static inline void ip6_dst_store(struct sock *sk, struct dst_entry *dst,
+ #endif
+ }
  
- static bool __input_process_payload(struct xfrm_state *x, u32 data,
- 				    struct skb_seq_state *skbseq,
--				    struct list_head *sublist)
-+				    struct list_head *sublist,
-+				    bool can_reuse_head)
- {
- 	u8 hbytes[sizeof(struct ipv6hdr)];
- 	struct iptfs_skb_frag_walk _fragwalk;
-@@ -1064,7 +1065,8 @@
- 			if (skb_has_frag_list(skb)) {
- 				defer = skb;
- 				skb = NULL;
--			} else if (data + iphlen <= skb_headlen(skb) &&
-+			} else if (can_reuse_head &&
-+				   data + iphlen <= skb_headlen(skb) &&
- 				   /* make sure our header is 32-bit aligned? */
- 				   /* ((uintptr_t)(skb->data + data) & 0x3) == 0 && */
- 				   skb_tailroom(skb) + tail - data >= iplen) {
-@@ -1293,8 +1295,10 @@
- 		spin_unlock(&xtfs->drop_lock);
++/* Drop the cached route if an IPv4 ICMP handler stored an IPv4 one. */
++static inline struct dst_entry *inet6_sk_dst_check(struct sock *sk)
++{
++	struct dst_entry *dst = __sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
++
++	if (dst && unlikely(dst->ops->family != AF_INET6)) {
++		__sk_dst_reset(sk);
++		return NULL;
++	}
++	return dst;
++}
++
+ void ip6_sk_dst_store_flow(struct sock *sk, struct dst_entry *dst,
+ 			   const struct flowi6 *fl6);
+ 
+diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
+index b85125c3f14b..b745f183a940 100644
+--- a/net/ipv6/af_inet6.c
++++ b/net/ipv6/af_inet6.c
+@@ -801,7 +801,7 @@ int inet6_sk_rebuild_header(struct sock *sk)
+ 	struct dst_entry *dst;
+ 	struct flowi6 *fl6;
+ 
+-	dst = __sk_dst_check(sk, np->dst_cookie);
++	dst = inet6_sk_dst_check(sk);
+ 	if (dst)
+ 		return 0;
+ 
+diff --git a/net/ipv6/inet6_connection_sock.c b/net/ipv6/inet6_connection_sock.c
+index 3e4ce8cb478e..4d6f27b3e038 100644
+--- a/net/ipv6/inet6_connection_sock.c
++++ b/net/ipv6/inet6_connection_sock.c
+@@ -101,7 +101,7 @@ int inet6_csk_xmit(struct sock *sk, struct sk_buff *skb, struct flowi *fl_unused
+ 	struct dst_entry *dst;
+ 	int res;
+ 
+-	dst = __sk_dst_check(sk, np->dst_cookie);
++	dst = inet6_sk_dst_check(sk);
+ 	if (unlikely(!dst)) {
+ 		dst = inet6_csk_route_socket(sk, fl6);
+ 		if (IS_ERR(dst)) {
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 5c7ed38f1f56..676e1333d587 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -410,7 +410,6 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	const struct tcphdr *th = (struct tcphdr *)(skb->data+offset);
+ 	struct net *net = dev_net_rcu(skb->dev);
+ 	struct request_sock *fastopen;
+-	struct ipv6_pinfo *np;
+ 	struct tcp_sock *tp;
+ 	__u32 seq, snd_una;
+ 	struct sock *sk;
+@@ -470,11 +469,9 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 		goto out;
  	}
  
--	/* New packets */
--	consumed = __input_process_payload(x, data, &skbseq, &sublist);
-+	/* A preceding continuation may still reference the input head.
-+	 * Give subsequent inner packets independent writable headroom.
-+	 */
-+	consumed = __input_process_payload(x, data, &skbseq, &sublist, !blkoff);
- done:
- 	if (!consumed) {
- 		skb = skbseq.root_skb;
+-	np = tcp_inet6_sk(sk);
+-
+ 	if (type == NDISC_REDIRECT) {
+ 		if (!sock_owned_by_user(sk)) {
+-			struct dst_entry *dst = __sk_dst_check(sk, np->dst_cookie);
++			struct dst_entry *dst = inet6_sk_dst_check(sk);
+ 
+ 			if (dst)
+ 				dst->ops->redirect(dst, sk, skb);
+
+base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
+-- 
+2.53.0
+
