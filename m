@@ -1,81 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554117;
-	b=F1/nkvc0dwklmYEd0lFD0bsAm82arKWYMo2ekV13Cua3b2vVnOpN87vHDtynpjsuj0r1
-	 srQmnMYAckM0s30vJRh3+pUS8C1hzfbAcua2XmRZOlQIZJFeG5R2HuYh1opL2XeLT6L/T
-	 zUgeJh4/T3MQ0NKfu7/8ydkj23Ow6bU9BaOgsXI8xUdjVI56I9UgEFXW7SksE5ga3LXfb
-	 tCePXaSq/gxPeNyZgapz6Op5SikHLZpqjuiqSyqnWK+ttRHTYTvjMC6hFVeFmRV2RIwZx
-	 GVNJ7u2OeZhomdFJzLb/9dbyc2fKrj5+HS/zV9IGoFl+cBGtCVn4ZLY/JPEv2JFaC5w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554117;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
-	b=MPy5Z3vu9n8v2+W5AUurB/BIh6jcqvIauYamZwD3ETINADmeM9Civm6vbBRkCvOrQZLG
-	 a9iV5Hoy+pMiHG+SPDb2rODawkk4m8XqEDn5rExg59TAgMNBj38WQ/UQHnEImzolCrmBJ
-	 VJ2L14DGKIPA74gPh3HQpvfwmcuecm7CZ4ldp7umLW50p51LRbb3Ke2zdLpHAG0/+V9vE
-	 rvbyTmWqXieeRtUascj9rriz9JjuhOqXiny3z2Zh3XPyhWgFJeQQg2IN4McViIySWCBzI
-	 yR3+huxsil2wRhPphWKoFFVgrw0tNuoGLWgmzFMclsAamMtKyPLT/3vmrF/DNKrtU3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ubuntu.com;
-	spf=pass smtp.mailfrom=fe-bounces.ubuntu.com;
-	dkim=pass header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=S5vPIWma;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="FNY/I4WP";
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796554205;
+	b=tQ5bT18BLpVrKqVDn2y69iq7RfneP5JEgBXB8tzSzLx9B5vRErkFOKkhKLkQg3Pncwms
+	 793SZge4HAlExcWcewiZ00/KoQw+EqcWhDdanGP+gwZWGbdt+/+3jN+NJwCWBZK6zZaik
+	 1mnUuVESVbx6/0mNUMOmdeoNco1/zzmxexe9syq8eIIiAdH5oSN6SjEBSxxvuRO/KnC38
+	 UdNqroF6jwQom7cWhDV2YOXi9sqGuYIo5KrKsAMR7eCXuR1eueU+kwAsL6uiS7fBXyh7Z
+	 V6P0csjepFgALmyDWQF74/kK0Lw/zE0tzxTUVJ1yWRs+9I36SZCxVTUAHdiJIbVIBsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=nUMlH1UDSEjLkdl/Ga7N58IsrjDvRJnWN6/dV4q3kh4=;
+	b=EavUiGDf6Lq3Yq8/gRV+LH0+bxs2Ho78X644OXQHy5pzxG8bbo0H7+i70UuQj1Fr1/WU
+	 kOb6XCibUjpv42qfMTCYeqwP1VB6yX/JQWWICMLsaNdbxRSShZWsHsVv8UMgPnYrzMXX2
+	 YVyq6WO/pzuzOiT6UjG3Zk8TRIDXr4aVn8/6vOwoL4GP3qaiIKiH3l53tgXosZ1jBPOcU
+	 489HWzrXcllU7LJ8kALltK7jPdK1beR2MPsvZrYlGsOBB9Hhscbrs5FrPHihi43XXKv8J
+	 15OL/qftHu9+DfJIlUdthFYwWBLtzu+n+cZKvujA/qP5HUOM/mLIoYHfAwrPUPFjUiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8awyOJY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D129B606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D129B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ubuntu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ubuntu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F867606A32F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F867606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ubuntu.com header.i=@ubuntu.com header.a=rsa-sha256 header.s=fe-953a8a3ca9 header.b=S5vPIWma;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=FNY/I4WP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ubuntu.com;
- h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
- Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-953a8a3ca9; t=1796554111;
- bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
- b=S5vPIWmazMdknEGyl6PTFc+rARzPNjhZsh75fUnDP1OxGJl86WSsGewd3FR2KzLNT8GS/xL+Q
- vMKZH9BoG93OP+JgY1IZeOAAYjZHo2KgAfhAH5pUOh6/fAL27WsEDHP0r2eopaQjNOUQkBLB6jz
- rvMR7AT4RiMp08dLk6XDMR6eZQ7M7KuOlkAY6krHkjkkc65PBmkzZkovcikChjIjItCNjctYvcX
- vDB/4Jpbqc4+TnMj26qOvgBsC+6LDYa83KK5SnRPgDhaV7gl7tZi5IrzYoRYFfiHMSPtC7FxO5d
- 50QsG7CH4ER/KaH/V3xvYEvBEP3UfxOh3bRkUyUigqJg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: Cc: To: Subject: Message-ID:
- Date: From: In-Reply-To: References: MIME-Version: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796554111;
- bh=qKpy9J8FX8M06cKbjgRj+b/CT4brm0/kimIl63qSDog=;
- b=FNY/I4WPvhHdly67pu0O963j+2j8yKLV49Oa2Uf/cN+Y/crMyJD4+o/ofzjxzKSvtzn4d/976
- Y1iEhQ6APNcmcRM45qV3eFNtdOTzkePQBlndMMcVZWIlm8/HdAqdytHU/Jsy6H44xgCAeySmd+6
- a8+dwfIfjKvhYwr7ik8QIQI=
-CFBL-Feedback-ID: 6b153d7a5e0137d5679bce87:07dc642ef6a6f0e74a05d6d2b0681771
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b153d7a5e0137d5679bce87
-X-Forward-Email-Sender: rfc822; r41k0u@ubuntu.com, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.48
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-57ed36fe509so1345190b6e.3
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:48:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE1IZ1Ff8Ik9p8gHVXyiaCMudL0+PWoQugNCBS7TJrvD6VNQGNvUsdzOA/BQxZSp/zPUu1h7bQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KjhfdC4KnhWjv/mTAUqkqacKa3LdMpFvzJ/9sBbZ7Q2/z3gE7
-	1FeC1H+LGN6Jm2wZoy9zjTsHrLNR4oy4Lso/hDS+u9KfmzxwK4sVqf8XmNo7jDvS6YulEwJIuEd
-	WQq+hu1ujYm0GD6HpbPau81ZN/v2+wZA=
-X-Received: by 2002:a05:6808:178f:b0:571:7119:5855 with SMTP id
- 5614622812f47-57f208af8f3mr6488257b6e.52.1796554105442; Sun, 06 Dec 2026
- 02:48:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8awyOJY
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so2658931e87.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:50:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796554203; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G2uqv6vDU4rafGPE45pCrMoNYvbZl37yKVURwlkpCvBDdAeUgooQoiLcALsqQpw4oU
+         RkNEDe7gSAAkgM/A8ItqIZIsfCZ6zQLxIUNwNzP0rFdun8K4pt4R48PkBTPygDVbcLY5
+         Q34yoW8lzE6VDs3MUQKdBCYTeXycRT2QQlH04DCaeGewv9uY9delMF8DzHdkfk5A3nzf
+         3vmZjE09LrQRiPtLncY9+tuNeqwWKQq+deetPG9nQmLX8jRCslxpMhOTH7akA0Rt1oK0
+         uiu3KARfrgUUNouIDt8M9yPGmB/GMRiagXZdXX+sFuaa0bZbaS/GG2rvtiWmn6MNPm9N
+         misA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=nUMlH1UDSEjLkdl/Ga7N58IsrjDvRJnWN6/dV4q3kh4=;
+        fh=LPY1I9iCzutzC0O7L8nUTt+Z/I1xwtfBVj4nlHzhPa0=;
+        b=Z6H0Ql8F11AEoPx7L47tDe8HiXGjwBy8oOy8vzgEgPVdj7lcamOg4CF5nuYOPgvC9N
+         VGp/VWyIYC60KW5SBTisaxYPoyiMKjYlm2f6k+pGWvmoKOz0IWcx4KbGG47mwwgFJ2Pd
+         4hzG2gf5ND26oqCbR07hTyQKfk48BUe+wy/uB5Yu6GBIMmlhs/HDDfKamv8RD1u7H6hy
+         Y+GvcTI/OYDDny6DMajr+kCmf9thaFzGrFHBbDOH3RGJEyZU3z2kO0vhl26Vd78aBgo9
+         gH/acfUwxNERRJPVX2tHJCNnSJeIRWvRNXU1kGtrnpzAYiuFhlLLwrr5q1IxQzcmn36L
+         gsjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796554203; x=1797159003; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nUMlH1UDSEjLkdl/Ga7N58IsrjDvRJnWN6/dV4q3kh4=;
+        b=b8awyOJY0kFpt1pVj9S7Y5r2Ky7m5qWPlC7NrYlb6j8u6jhdT2dOaxYg/J6zyHcoD1
+         DReVeE3aQFWnLNHHU/qiJUsUdheaCs7WPVsw6LiR2Zqcrc8FKlrArE/Q73EnckHIJF47
+         5ZvOr+OpxiczTSmKlYhfhwO9Bejk6R3p5rFmuIYsxU22l7UVR/1oGNM15hGpMaUbnfe0
+         5nCDFphSy/jgejE1NJtyNWaAv9x/s6TAkR42PMzPVK5Un/fe8XYY1FDodeDhnBnG9K/c
+         88PvTyCZo6pirB4d4x0ERaRaRMx3UllnXAb4mLYBNVje7JQtugmo+cLUgQVgGy9zUOLR
+         NRxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796554203; x=1797159003;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nUMlH1UDSEjLkdl/Ga7N58IsrjDvRJnWN6/dV4q3kh4=;
+        b=AMdBj/rVfZfGGpR0BSYwUuDAVXJ4/wt3XE5dgLEUsFnUJXdjWMC8S2Bw7iO0P9pPDd
+         sIqXv0b/xb67yvOfoBjWrHwBZrpCxK/c9LK/KLdgq0W4cY3iZ8DIfHZ3wxbEzN4a7oKY
+         27alwmv1b86ukl+J1b7e9rDkqusF5cRneKBUnf1mW2GySmUI++gT3uFpu2QgitFLIV+n
+         EfE+wV8x64v5KwrRfR9vG2E1imnpZQsm2t2HJ27fhk7KLUBthfgVfZRSJ32YxXqLd73a
+         y3aIGGxYTv0iS+qqWqVWR5X8QE4gstZv5dXNDnUReajMaz02A0/m0ochqhPs8sSc54bV
+         IhIw==
+X-Forwarded-Encrypted: i=1; AL+hErHLXnwNIAI+NLtkOaFkt/vam5sWzVCQrvERxJZmlTuweCrt8/L4yvKrsxMq1dK3pZw/oy5mRNs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE03MEDKS3VAfhPQvWU0OmPQQlu1De0QWIODjfZ8WjccKNzq4QM
+	TVFhfh8XTCKwh3+GCVcY38/wiNTGkAivX8WwFfGPwnqb7zrgGUb79/lT1xADZ7kXbCbbTTrvtri
+	U9+CrbguFuSXnlpWgGSmdYeknifo1Jfo=
+X-Gm-Gg: AZFdTZcLXfIhUsvBYj0rkFVMM7QxBE1WZeeKwxAf7jfYpzu0VEygdoX/FfQzGR/uAHf
+	gqEEp3+cmoaNkhIwhDOuOLJaYa8qMmIbG1NQiNtk/DghUW5CoooKmCSP70z34XQ3N0bnf2rcieq
+	dPt8pwJVUw5WiuS/VAr3lK0FLp/t2CXUxp7DEfIYAX8HcLDR4MxUFVd90rYKL0ufPeHIRTIddD1
+	m5wkASKikV0iNaRA0TXSz8jQlDutFrv4zony27gPAfi2mK5UmveJOTkvmysxivPwsxZkZurmZnD
+	eIdstKPYWGGNsidbWRKoiIWgezYTok6Jgsr4cUlPgHiVOMf0/2Smrp6Jc8mqJRgjmfNqiSmr31Q
+	j1joCmsGynxgCT6LItOMPkSwWY7ciIURine8HiiDlpfZSXk1u1TFBlpdgReMT3/T39bd0M5WYnr
+	qhQu//i6BBJS6mIEcDFyHSPQGkt5yIEpCx6kAG3HSc1XLHdv0gCuJl3G39C4apWkhgHTGEGKZOs
+	cRWwTXJ8ngssGRjCJ9/xQ==
+X-Received: by 2002:a05:6512:648e:b0:5c3:99f8:fb6d with SMTP id
+ 2adb3069b0e04-5c399f9d6ccmr254435e87.22.1796554203169; Sun, 06 Dec 2026
+ 02:50:03 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 6 Dec 2026 05:50:02 -0500
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 6 Dec 2026 05:33:37 -0500
+In-Reply-To: <179645387999.3146.387259976163135946@kernel.org>
+References: <20261204060656.503-4-luob87709@gmail.com> <179645387999.3146.387259976163135946@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,36 +111,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axPUDKyHAFXUXdp_@x1c> <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
-In-Reply-To: <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
-From: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
-Date: Sun, 6 Dec 2026 16:18:14 +0530
-X-Gmail-Original-Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
-X-Gm-Features: Aa3M54qTNg5jPwb6iRuNbEWlwUF-aQy-wk-Mud9JBRhe9fTL_MQMloTQ5GcUmO0
-Message-ID: <CA+UVXwRFb=A5mKiEypZO=yy0hbY30Mo+v=_xUA1yozjj-sxkgA@mail.gmail.com>
-Subject: Re: bpf: tail-call targets bypass max_ctx_offset checks (OOB read,
- KASAN splats)
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, varunrmallya@gmail.com, kc@kcsrk.info, 
-	ngs@cse.iitm.ac.in, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, yonghong.song@linux.dev, memxor@gmail.com, 
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+From: bin luo <luob87709@gmail.com>
+Date: Sun, 6 Dec 2026 05:50:02 -0500
+X-Gm-Features: Aa3M54o__H1WMiO2XkzLXnfL6S1np-VhuaHSsayJ7XH63e_6RH2YQhdh2_ORG2U
+Message-ID: <CALa7h7G9BLqDiwqDrcs7P5QQKkXRxRSuPw04tYnCZ8sAVeSMCw@mail.gmail.com>
+Subject: Re: [PATCH net v2 3/3] nfc: digital: stop works and drain commands
+ before nfc_remove_device()
+To: netdev-bot+sashiko@kernel.org, luob87709@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, krzk@kernel.org, 
+	oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi, yes. The attached files are not patches, they are the bug
-reproducers. The patches have been sent as replies to the first mail.
-Lore link: https://lore.kernel.org/bpf/axPUDKyHAFXUXdp_@x1c/T/#m9d34e66b851=
-bfcdc1510bd57f054b404089fd516
+Thank you for the detailed review.
 
-On Sat, Dec 5, 2026 at 11:12=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Sat Dec 5, 2026 at 9:06 AM UTC, Pragyansh Chaturvedi wrote:
-> >
-> > [sources attached]
->
-> this is not the way to submit patches to the mailing list.
->
-> pw-bot: cr
->
+The Medium issues in Patch 2/3 and Patch 3/3 are legitimate and I will
+respin v3 to address them along with the Low-severity fixes:
+
+1. In Patch 2/3 (nfcsim): I will keep dev->up = false after
+   nfc_digital_unregister_device() so in-flight digital_wq_cmd() requests
+   are not silently dropped without invoking cmd_cb(), and I will update
+   nfcsim_link_recv_skb() to also wake on READ_ONCE(link->shutdown) so
+   disable_work_sync(&dev->recv_work) cannot stall for a full receive
+   timeout.
+
+2. In Patch 3/3 (digital): I will update the drain loop in
+   nfc_digital_unregister_device() to free cmd->req when !cmd->pending
+   and cmd->resp when !IS_ERR_OR_NULL(cmd->resp), clarify the commit
+   message regarding the in-flight cmd_complete_work UAF vs. defensive
+   drain reordering, and fix the first Fixes tag to 59ee2361c924.
+
+3. In Patch 1/3 (llcp) and across the series: I will update the first
+   Fixes tag to d646960f7986 and fix the From:/Signed-off-by: author
+   metadata.
+
+4. The pre-existing issues noted in port100, pn533, and pending_sdreqs
+   locking are valuable findings and will be investigated separately as
+   follow-up fixes.
+
+pw-bot: cr
