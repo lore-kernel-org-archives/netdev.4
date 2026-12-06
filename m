@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576267;
-	b=WkiDR9Q7QMDZZv8ye1eKWibE8UhohcguJTGMxRlsRNnLnX6/e5fXYNOL39m+qOryxI/B
-	 ZwcUiK30cFXOecrbtRaqvx7JwSnC0fHRde9Ujvh5VX8u5GnSf3C+/4O90OvHYBzv2MsDE
-	 wXhoIuT6wnEVmY3MU1Sqi7mIxYObRQeYOOql6/yZ/x9Mkdb44blkrITWRg7aLAJ6YAzoP
-	 dACgcyup3+jMApzh25DAGHbtPAMRhC5L/cqdP0qQwd5YfVTat4PLfhPCfMNOoqZV5pPxE
-	 8CPL77RbPMhbseZK31iJoQcOvspJ2cgrYupfNfVN9TLAjGMbQeAqtt4+M5Nf5VuvpYA==
+	t=1796576269;
+	b=AC7CI2TfqrVJEkfLbxIr+O11nNW/gbE2OSTNWbKOsca1Yhmfjd6mNyemHyDvY0QFxzPA
+	 +N2ceagzFTG1xPNLkctKoEUa6mcWXlY1eN9VPAMK7pf8CBrhrYPyulis4bRa4s8C/V1Qu
+	 sfhG0TernHa/c7Sor9FHTGzYL3464wpLvWTg9QzbN/zLbPe4ZDG9tS6+1wU+/ajkDpdRt
+	 IeUG3EjelwMNq4Ot9nKo/QY4SwBDYLxds/zzWQKQxVZ7Ev5mXeEHD+0xYvMnDNJN6Bgwa
+	 dXSMCZq6OTtJ++8Hkut0URHZ/QIpLfbcq1LTOfe9J3S2HCOlhWL0Twwmo6RNJEkI8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
-	b=iKUSRWlZCnLbWEJaQJUwaOZp2shEDM8RYHqjmgpKNCONGDAcYTEnhEmRSXmi+xlZ24j8
-	 QQ+/aJLem+XFxE7d0ApAT/fC1vDfvrmcHrWT/NgCQm6T4Wfddn7/HQkVI3L1E02DCw9JK
-	 Ruohi371ZNeNkma3/DGZwtglK3I9oMyDeMelYrVmPVE8HxqcyYY+OC0Al9rk7dd6p29ik
-	 yHKsPTEK8pmtvc4ojvNmyc2Utr2Y2JSyyu6aXlIqCjXg57iE8GzHnDrcJZKHe2cT/VSYf
-	 f+YYED76HRm+vxxB58vSe+HtuMMshzYChiXWuamdkYnFrFgpfEQUGxiyZobrzaetuTQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vydGtmm4uRy0sHrSYQFv9N2q5w3wD/WWTojCgbf7CoI=;
+	b=VLA/SwY6r//7vdcaK6DE2cy0UalcEIFNPMO72pH9e175QrPFqn+VbL/u44eUQuVZicS0
+	 Gv9E3gnLdPndQp99+hlp2hSv2yTgZckVVfT+BcYdM6WOtZILApkqpyZIIMcip7nUK0QG1
+	 vmBZD2rnsU3QCD/l2OUR4fBZSlf3Adl+sLOU+snZSYrj8Ag1oy6wKuPWZUsjOKdX31KeB
+	 9p4N86G5IVWzBVL1wiuRvQt5DjqTgGeWkn0+AzfsuMt29zrKPALHXgpuRBjts9J/3CgzO
+	 nCwq8DvXGQwprX8CgLYHQYJmHURhQdhIr+9zieXVLRiqerlNvrkTxMdQJ7uIpH+73ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZABE2Cmn;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nprgaNCv;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B59A606A334
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B59A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A285606A69A
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:57:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A285606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZABE2Cmn
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so3310120a12.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:57:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nprgaNCv
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso2755366a12.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:57:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796576265; x=1797181065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
-        b=ZABE2CmnTk7fD1uYuYS1O9Lkw8h+nYqdlDT08AqKoIJLn7dgiNuf8aZdm/kGJuOKhP
-         xkxm2Tgh9JNrTHSlEU4MRtTPv+xeKHxQ0DDFn+nDEqn/CfzcfKrAsFUwA6EgA0aKksUP
-         b+SZqiVnhgGhxQXOMtBFVEVXHze/cqsG/KVSEXUBOTMxuIJHnMAETs/engZHHEFtCg0c
-         BWp4s44+rgIwAFY6U00m6d4U0fAMQ0X23deyxqmnhH18AZqIPwIMYtCldO5mwHr11pwZ
-         clsgMTJ/SVOB9C6Vjy5GBAM7IhQaEtc1Fwa6IHKUvGBpdyr6qGuBItoybUrvzM+kNdx5
-         sRew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576265; x=1797181065;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1796576266; x=1797181066; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P48dlFZo+FbkLXeDWzebrk+U3D2uDtWJmE0EsN38o4Q=;
-        b=ubImJo8wVpu8UdLrihBwg5AZ/hAIo61NF1SYZlli0dC4KO0EXMJLZUJiPC6o72M7e0
-         x4YJa8XQ9T8LEp2UhH516BewezMqOAaJHgCEoWiL6dIka6Q6Jrp2xSBa56cbT2UYlFoD
-         PWrREa69+ApqAvvzjgVBGWRI+5J8lWQ54ncocmxYODYFA6Wj7YveZ9KP4mueLeJ6rLxY
-         MoUcqBnqhv2J0espymywdmsiMAeYr8aMIBbkPimJ9Z1q6HH6TqiN+VALcEZoz+Gpkdi9
-         5haNMHFqAdiRj2NuYWclxdgOGGuXHZ2hAg0OIPIieP6WxGTwiehIRWUdGzgnHQzaF5P2
-         T6eA==
-X-Gm-Message-State: AB4q+uHPXS6DYEFpc+EL/mfkTdg1oiewmEsbRpFGknGYu095us8uC38A
-	98wcW4sCj8AulKZKkWXhH01szdn04CZ1rne90gRgZbTc37uyoYYIX402q6H+gIN17Ho43QQh+R8
-	uaGGhMG+l
-X-Gm-Gg: AZFdTZdW/rYQVa5GeZFssXxAb3hbFYeKwUZ06E3tJr+b3q6gS4mtR+PSu1xmLXuoLua
-	BQR9NZTC6KCg33c3soi1j/b1cKvJ+GrVwvd8iPFLj8GNRWMVHb+6DJynGJNh8pVYHaaxuwuhQXA
-	sWoEH4y9cr7W97L1hNZKxf2sJZ8niuSY+y6rkg/sjUV5o2aKbpz0blOeB/yPdzvFU9csrrGClFW
-	dygcbmnNUae2vTW+yNJdujD+FaEcxH2j1J78Ol+acata9ydfwdnM1LLRJhiKe5u/A2hbYMxpvyp
-	j94E3Nbut9N++Qm9xIlHB34BsRwA7bgFYzM6xwts+3CfvBErQCOxoyv1zC2nB2baxAw/En1oTWz
-	LZYYLKMYJt74/rSejfXTkEPii7NamwR4VXrFqilhYlxINtJBOu8EbaY/nmvsXOjNNCShlIgyf/l
-	jlKCCcWGDgXyphNnF73UXEXkdCh1mZi4b7212R6NMZQpECS96O1h/GNVzTAteU1mkX5aOgJxykP
-	dT9eVWXbL31ESJsMYpiJ5FKkC3EtyEG1sW+zCeAFOiaoLxE1sOSYxRDEPyzXD3OcUU3dEKDBI9l
-	addUACCzAueGhWwTN+HgSbcQZ975TEUbPAtCZe8sco9Wyn08PqdTiJMcJOXW4kaEBLP5sxZF6vw
-	GcVZxixNa19sCT8PfgUrQ6FVUKy+rwHTb+jDkZyodM4/Pfpg4pxBRp7xVemUNuKGOUgk4akyUBE
-	mE8YERsW57Q2KAalFCOzgFFsJzAa2IEL1PD7fR5tyhttqBG4H/SyfewSroJMAUFgnJVXOKpo4zV
-	xBoR+HeB59r6LRQ8ztZEJhl1EsLukvCiri93KhSHOLRKfdeQZ3SN7pB6h4E4dZnBILYyfdG+9H1
-	NxHwQE5/g8RDAtxQfhfxx/S/Z0WdfhpC6nzT4OzCZkM=
-X-Received: by 2002:a05:6402:4508:b0:6b4:5d8c:95e2 with SMTP id 4fb4d7f45d1cf-6bcc0bf9535mr4018650a12.4.1796576264665;
-        Sun, 06 Dec 2026 08:57:44 -0800 (PST)
+        bh=vydGtmm4uRy0sHrSYQFv9N2q5w3wD/WWTojCgbf7CoI=;
+        b=nprgaNCvait1/NaxKiurzskYiXvXqON2qF2I9UNHUyP524mgtHZKWNeDt04wO9FbDV
+         tkDR3dTa87d8zQD2YTiQRezJgTIyq1Er434dkEO9ZvM9LgvwA/2eZMH7urqBpNunBIEj
+         gS91aQnjDcSYNyHr8yPEz31ONCebxqfzuTrivjblYW9dojB3zTlHcSRMCSwZvk75w5IX
+         sdEmtHB5n2gTMXb5fPtM97n4QU+XkPxlAebowlcpSOeMYu7DEpkLilhhRc/Y5SJLhUef
+         rxdu9+psW92AWkNII+kXgHELJqScrdIRz1nVzOz7Ov0o6/yD4xYeiSTvuC2jOYh0Be+9
+         D1oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796576266; x=1797181066;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vydGtmm4uRy0sHrSYQFv9N2q5w3wD/WWTojCgbf7CoI=;
+        b=XPnQ3N8LNXB4fmp/47D7MsvZISJR250QDEWB87D+Qlwwdu2V7g5V8kgO8UEmatGT9U
+         quMX/xP+8zfE8wOjnZJ4nRi5zG8uMkFvygI8gsLFiKUspnZN7tHGPZamkLV63V+oHlkr
+         EBgV/7LOBxEp8kMtB+peT0uUr/6xCQPmqGlJLp+O8jZ+KlZfN5Vd4Kwb4lcyvzNfQ9SE
+         N/myoBp9ciESUfUmMmCM10BzLiMrm3v3Hn9C2J5eUW3ZWaGYRR4/B56buq8RbD8OFSMj
+         EnjqLLnzu65udF7ePJeceQRhMtRj1qjYOjVJLNzpqUnHiaU8TNYAN2YIMBuJ+vWG3V7y
+         C/4w==
+X-Gm-Message-State: AB4q+uGUWzs9ScVfj4sNBaAucQe65jnu5ixwyA2B7jRDL2U+4iuBPTTD
+	Ymc6V5ZpKO3CPJxlqkXtHCPkoSCmjF0pb+UlYE5PgXAouDvC50yvWaSkR2XFPBwXZe9p0PkeiTQ
+	D1uciqcWL
+X-Gm-Gg: AZFdTZcsfMI2G1i/CN6IMc+w1YJRiaBJyJaIrqHWtpwnmHxBbXV9LXvrSJdlnzN/wSD
+	CTO/H3Qhx6zxxyzWrzvOq4Ux/AagXr6ZrzaWmvBrKTd5XnoHvoH31oLHFn/lT06vCnCda+TTbw5
+	iYf05+gdkl7Fmm/29S+ZlYSUdGqikr8QLCsZaO0lRjcRl/BkOEbErtp/9zeyAijc8kaUWDGCZga
+	gRW3o0u5EG2Hwr4SHDK6JPEPP10cfYNln7iHt2CYtu8R/YjBOpiECWj6qa9tT9qDd6GlZ8r+o/X
+	P90tQ8i+2vNbZWBOaFSeKUEcBzvSQEeIAc5WlQ8rvTghzObUdtKdF1od+mWnZem6FQhySepIbff
+	oypP92h4zgEbaOJ9eUBwTn5Mi1s+OL6Q2g5EO/oGEg+6KIb6UmURBcQ0AGFaoFuXKhP0nnBISal
+	NGoIQtqjWSMw3xGtAdSBOQ6eue7o4D8L07kEZWA/ZwWZ0pTKuPRQOrxnX2muusbKkMvGCmA6kkO
+	5d7SMatLieQ1NXvVYmJdbxyCCYWPijoGiLbT9qdABpWX57uEjutF938TPdTjYbCvUAeE4y4Gaie
+	Za4liKVX6XyfsW2loEsMUR0klW1m+g7hEBIvZb1fAIJ3UzWtTUjTZm0eLctGI+WpTgEhY6pgXNS
+	Ej6WSRRxAKgLbcO134B80/SST1mZa/07Ot0sa7k0Lif68yus9uFoapQIyxNw6LhGL/PLxK5xhC7
+	goVMY1oVNqM4wqOkc7sd75LSJO3cRZP/MbIkVQab85fsfzgPTpbZ1okPGkmx/txZMMgp5JlS25S
+	6ZLQwG7zt1WeW0VziAAdCbGlabFSu9l8ZctSxoHx9/1lKirIeDQO7WcIZaqXylXdKnwaOGuE16q
+	+jhlktrgliZsjwGRcfOB7befOET1G+2Dvs9KnecQqbA=
+X-Received: by 2002:a05:6402:4501:b0:6b3:baae:fd29 with SMTP id 4fb4d7f45d1cf-6bcc1837ac9mr5136795a12.23.1796576266447;
+        Sun, 06 Dec 2026 08:57:46 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb3572sm2475166a12.2.2026.12.06.08.57.42
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb3572sm2475166a12.2.2026.12.06.08.57.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:57:44 -0800 (PST)
+        Sun, 06 Dec 2026 08:57:45 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -129,10 +131,12 @@ Cc: davem@davemloft.net,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v6 0/3] net: keep the TCP fixed-ID flags on the header they describe
-Date: Sun,  6 Dec 2026 17:57:39 +0100
-Message-ID: <20261206165742.2696132-1-julius@bairaktaris.de>
+Subject: [PATCH net-next v6 1/3] xfrm: unclone the header before the offload path sets SKB_GSO_ESP
+Date: Sun,  6 Dec 2026 17:57:40 +0100
+Message-ID: <20261206165742.2696132-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206165742.2696132-1-julius@bairaktaris.de>
+References: <20261206165742.2696132-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -144,123 +148,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
-change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
-headers correctly") the flag describes the outermost header and
-SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
-removes a header would have to move the flags. None does, and a TCP
-stream that GRO merged and that crosses a tunnel boundary is segmented
-with the fixed-ID state of the wrong header.
+xfrm_output() ORs SKB_GSO_ESP into skb_shinfo(skb)->gso_type of a GSO
+packet it hands to an ESP offload device, without making the shared
+info its own first. A packet that reaches it header-cloned shares that
+info with the clone: an xfrm interface advertises NETIF_F_GSO_SOFTWARE,
+so a GSO packet routed into it is cloned by dev_queue_xmit_nit() for a
+packet socket on the interface before xfrmi_xmit() passes it on to
+xfrm_output(), and the clone queued on the socket then carries the ESP
+flag of a header it does not have.
 
-Patch 2 lets SKB_GSO_TCP_FIXEDID describe the innermost header again and
-replaces the inner flag with SKB_GSO_TCP_FIXEDID_OUTER, as Alexei
-suggested in review of v1. iptunnel_handle_offloads() and the BPF LWT
-encapsulation clear the outer flag when they add a header,
-iptunnel_pull_offloads() and bpf_skb_net_shrink() when they remove one,
-and ESP transport and BEET mode with crypto offload, which keep the IPv4
-header, copy the inner flag to the outer one, and geneve sets it for the
-nested IPv4 header that its GRO hint decapsulation leaves outermost. GRO
-of an IPv6 stream in an IPv4 tunnel sets the outer flag as it does for
-an IPv4 stream, and xfrm_output() no longer treats a decapsulated packet
-as an encapsulated one. Two flags cannot describe the middle header of a
-packet with three IPv4 headers: software segmentation uses
-SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER before.
-Patch 3 adds a selftest.
+Unclone the header of a GSO packet first, as iptunnel_handle_offloads()
+does before it changes gso_type. The write goes back to commit
+d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API").
 
-Patch 1 makes xfrm_output() unclone the header of a GSO packet before
-its crypto offload path changes gso_type, which it already did for
-SKB_GSO_ESP and which patch 2 does for the outer flag as well.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+v6: new (Sashiko on v5 1/2).
+ net/xfrm/xfrm_output.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-A host with GRO on its ingress device that forwards a TCP stream into or
-out of an IPIP, GRE, VXLAN or crypto-offloaded ESP tunnel sends IPv4 IDs
-that repeat across the segments of a tunnel's outer header, or that
-change on a header whose IDs the sender kept fixed.
-
-The hosted Sashiko AI review of v2 2/3 of my "ipmr: forward GSO multicast
-packets" series reported the issue [1], its reviews of the later
-versions the IPv6, xfrm_output() and selftest points, and the selftest
-in patch 3 reproduces each.
-
-Tested in QEMU (KVM) with the selftest, 27 cases, 400 segments each:
-- net-next (d5cf954cebe4), the ESP cases, 1 run: 7 of 8 fail; the ESP
-  tunnel mode cases and the transport mode cases after VXLAN
-  decapsulation, with fixed inner IDs or fixed VXLAN outer IDs,
-  renumber 390 of 400 inner IDs, ESP tunnel mode after
-  fraglist GRO increments no outer ID, and ESP transport mode after
-  fraglist GRO loses 399 of 400 segments.
-- this series with iptunnel_pull_offloads() left without the clear of
-  the outer flag, the ESP cases, 1 run: both new cases with fixed VXLAN
-  outer IDs fail (no outer ID increments in tunnel mode, 390 inner IDs
-  renumbered in transport mode), the rest pass.
-- this series, the whole selftest, 3 runs: every case passes.
-
-Changes in v6:
-- New patch 1: unclone the header of a GSO packet in the crypto offload
-  path of xfrm_output() before gso_type is changed (Sashiko).
-- Patch 2: its write of the outer flag in that path now comes after the
-  unclone; geneve sets the outer flag for the nested IPv4 header that
-  its GRO hint decapsulation leaves outermost.
-- Patch 3: compare each inner ID with the one the sender wrote for that
-  segment; add ESP cases with fixed IDs in the VXLAN header, which catch
-  a decapsulation that keeps the outer flag; give every skip its reason;
-  open the packet socket without a protocol and bind the receiver only
-  (Sashiko).
-- Rebased onto net-next 76c4fde24582.
-- v5: https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
-
-Changes in v5:
-- Patch 1: in xfrm_output(), clear skb->inner_protocol in the crypto
-  offload path for a packet that is not encapsulated, so that the tunnel
-  and transport mode outputs record its inner headers; after fraglist
-  GRO and a decapsulation v4 dropped the ESP packet as SKB_BAD_GSO
-  (Sashiko, Willem).
-- Patch 2: check the 6in4 outer IDs against the values the sender wrote
-  (Sashiko); add ESP cases after VXLAN decapsulation with fraglist GRO
-  and in transport mode.
-- Rebased onto net-next d5cf954cebe4.
-- The flowtable's IPIP and IP6IP6 decapsulation keeps the encapsulation
-  state of the removed header, with and without this series (Sashiko);
-  that is a separate netfilter fix.
-- v4: https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
-- v3: https://lore.kernel.org/netdev/cover.1795284858.git.julius@bairaktaris.de/
-- v2: https://lore.kernel.org/netdev/cover.1794139176.git.julius@bairaktaris.de/
-- v1: https://lore.kernel.org/netdev/cover.1792857378.git.julius@bairaktaris.de/
-
-[1] https://lore.kernel.org/netdev/179182559332.434549.18294510093742639467@kernel.org/
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (3):
-  xfrm: unclone the header before the offload path sets SKB_GSO_ESP
-  net: keep the TCP fixed-ID flags on the header they describe
-  selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-
- .../networking/segmentation-offloads.rst      |   8 +-
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   |   8 +-
- drivers/net/ethernet/sfc/ef100_tx.c           |  12 +-
- drivers/net/geneve.c                          |   7 +
- include/linux/netdevice.h                     |   2 +-
- include/linux/skbuff.h                        |  13 +-
- include/net/ip_tunnels.h                      |   1 +
- include/uapi/linux/bpf.h                      |  16 +-
- net/core/filter.c                             |   1 +
- net/core/lwt_bpf.c                            |   2 +
- net/ipv4/af_inet.c                            |   9 +-
- net/ipv4/ip_tunnel_core.c                     |   2 +
- net/ipv4/tcp_offload.c                        |   7 +-
- net/ipv6/tcpv6_offload.c                      |   5 +-
- net/xfrm/xfrm_output.c                        |  27 +
- tools/include/uapi/linux/bpf.h                |  16 +-
- tools/testing/selftests/net/.gitignore        |   1 +
- tools/testing/selftests/net/Makefile          |   2 +
- tools/testing/selftests/net/tcp_fixedid.c     | 555 ++++++++++++++++++
- tools/testing/selftests/net/tcp_fixedid.sh    | 509 ++++++++++++++++
- 20 files changed, 1163 insertions(+), 40 deletions(-)
- create mode 100644 tools/testing/selftests/net/tcp_fixedid.c
- create mode 100755 tools/testing/selftests/net/tcp_fixedid.sh
-
-
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 60ffe9549c094..f4419ff8dda03 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+ 	if (xfrm_dev_offload_ok(skb, x)) {
+ 		struct sec_path *sp;
+ 
++		/* SKB_GSO_ESP goes into the shared info */
++		if (skb_is_gso(skb)) {
++			err = skb_header_unclone(skb, GFP_ATOMIC);
++			if (err)
++				goto error;
++		}
++
+ 		sp = secpath_set(skb);
+ 		if (!sp) {
+ 			XFRM_INC_STATS(net, LINUX_MIB_XFRMOUTERROR);
 -- 
 2.53.0
 
