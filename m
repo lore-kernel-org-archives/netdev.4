@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796558884;
-	b=Khsr0mFbwWWuZ5T31GJUjpy9FH+3KAVC6uH+DaXtiRyd+9KxP/CkatEVSTnXwPyjNL17
-	 /4b+faGp4G2n/OUyPiYekxErrfZJByTgZ34U2ZjKWMeOOROnevBFUtBIVFXLGRMH4VmBQ
-	 XmMm4z0TZMcFOtBsE4+6B3tAxjflIKkynCbTN9t7Iu3uKs8yUItpTcqjr0/7euV0yC61T
-	 suW+mtfQ+1DEtLbZUVHVUQFtSa5RGAYjk5bldsKR1RRLZaEUqRqnaL7NWIVfbux25Xf25
-	 AXrlGR6ArwCS9KNOChhMGnSy2YH89YnHBSi8EpmhDAY3YIwawwghejS448l4I/HP8tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796558884;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BFwfRpN52GGmcaFVsBw3phVKAWJMjSHoxxoXYYVDrSs=;
-	b=hEtcU0OyQag1ICJLVrxsPjWCu/a9/WXcBicC5TaIhC5nWcyD5ALmffSI7JwHqSVf3qO9
-	 Gy+cwCem/B9sNpMSke3f0eEHvd1XK99Scj0em0ansqTHwwpR7rnSRrojJY2IsyTJ+1zNl
-	 yaeg7ybCi1L23VfIEnMXCHsg53sEQ5f91WiiprH44mY26+Y8xDhO4uP/FEuOwQenD4fLf
-	 +waig6S+0CFOCgKV342L14au31XjmprVpgFZYt4SRdT+Dt2BB11EdOsji1ufiAZyH4Y86
-	 hix1rHhIcIAusNtkzLkH2bC+6Kx3L/j8cA7la82Eu6WBLZCxz7hwS4PgUtHe8tPuhnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tS+Y0rlL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.8
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012008.outbound.protection.outlook.com [40.107.200.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796558925;
+	b=OO+lpEVcEn5jXmTyhdTc5Erp+yi47xC5+Mjcr6VR0izkM7zfHZKW6b0yPUovYMZeQd58
+	 n7Ae97PQGcO446zS4T15xnXEfBqu8FbEgrw/Y/4FG6xhw+lSD0L7vYamrmevxslQnwTfw
+	 1+U+k48unavWmYO5RQwF/k+hrrIAkVv0nyQdelZLliWUVJMzyc1aB2461YaUuozzosNoQ
+	 4niAABKMlPLNhPxKzYsYwYEMz80OyVkGAEdOvQE1eBvzcSmP1bIS+Dh8Pa5QAVBcknAsm
+	 tDM3dTgCmKWh7EFwVkGDqFR69xj3trfwPqfpxp5IagYxIpKXC8FKoPXcK24KR8lH9KQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796558925;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=qEGVlW6GdjJX1cw650d/om8+7Mf4dtIImYNj7obl5QI=;
+	b=f9zMfYbd+N7+UoXuOg3uSIWyx4t90qSl1g3RYIkYnE4oNQscn0yEDE1CVOX586lCmsa5
+	 kRsMdDcaIHUsm68HildKqzj1BKnQ2qJzk0O8lIUnscypQySXekVqlfiGK1/dtbECvwWyd
+	 eRC4Fpsrojpqlj+4o9dsOg+ZnYycVJ9t/ksyseCw0JR8mdqoFQ6ja0gTh+fUjxVaXiGsA
+	 LkX4qeyxxGYmTGzPM8/H2avTT/x9PijnyqAkc0EdhyAOEjjLns+KWxcwPKlygxOo30upL
+	 VYXNHFhzH2ozovx/6cjT7WNZ4iVjq4vIUi3CDS9csv+5zIN57/xNOHDFTTlsyYiSsiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=RxMnWUcc;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=w0dzHRCf;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5328606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 12:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5328606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B81EA606A31F;
+	Sun,  6 Dec 2026 12:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B81EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tS+Y0rlL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Su+tI7ow/PPyL5RonzCQgL44eFInye9y4Ywn8j8loQWn45IjaeyGL2Ftv5J7tIpAWmmFiI9j8dneHl5rrF496z2Y6WpVsnmDgqfgHCMCj0ViSG0eICZSMWHdJXXzIi98ugcdkLEZX0xTExIkhNaLCV1MHQLKXtG2OVQLDh7Wm2DBka5KQFFCHyKDAhWC+DynrWIXuiaXHz2udR5k//qiEpblUkOyxPoZ5a8VrweokJk6Z+c0pfe903eiR0i9kHbpuP3u7rzVmP2O8w0ohGs4wkNMySc0Sg2bgc8BZhiWzyem5L+foLnO7OGikzZcVDwDA/FGiAnPKToCm36Dcj9nnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BFwfRpN52GGmcaFVsBw3phVKAWJMjSHoxxoXYYVDrSs=;
- b=UU38QAr11gS1CFF1LjxhFd8y1KsMJz1ymYAn/W9mUzH36zjitnnTyoxxDrrSjL3uBv6Zk86zT5xVEyM0TqTcHPWzqq4EN2j+xMX1e5tARjhQzWGNNUAwME+fjrHu0+qXCd8KyqFkjlsGutAdDzYXbVSOh2F1DC7wWO+E7aVDM1encYHVVnXw2x6iiaFgw9k2xjeWYFFvnDiatPRhBoB/HrX0y/GAXpFop4t4ZWmurgRFY9epf/lqEc1yzV2NQefSsYMoFNGq4lbMJWgQ1lTdZha65mydXwishdzoWzep4kQFxkRK1cDt+k/piLDhB77Kp2lFHqjMAWHYcKDLE2bbQA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BFwfRpN52GGmcaFVsBw3phVKAWJMjSHoxxoXYYVDrSs=;
- b=tS+Y0rlL2hOep6YW6INTk5FSV5pslQoDxGNBxYVdPf1MS1XBMkmhbej5Kj00tHSluL68YR5Phj5gYlueNgivAqI+UlhNKfT/k0/8MMakki5r9nzR0xCDz4OtxGrCbt6KbUhfVZB6D/h1IH+1Jv4LmmO3nzt+i9GnkhSYprrfpUc5Xv5Re7RgFHyvo+eBRY2w3mWBmybGW/2NI0IDlOSAG02rD8K5Yi5bAUvI2X7I/2yvmCTXer0yv7lwUOCQM5GxycUtpSjzqUr2VeNiGKOeyjls92ejpFG2Ho43fXf8G+ioSASJZgENsIomYDU12+xk0nT685YooW1yZ2cBMAG6yw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CYXPR12MB9385.namprd12.prod.outlook.com (2603:10b6:930:e2::13)
- by DS6PR12MB324412.namprd12.prod.outlook.com (2603:10b6:8:498::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
- 2026 12:07:58 +0000
-Received: from CYXPR12MB9385.namprd12.prod.outlook.com
- ([fe80::f8b:8279:83a9:3591]) by CYXPR12MB9385.namprd12.prod.outlook.com
- ([fe80::f8b:8279:83a9:3591%3]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
- 12:07:58 +0000
-Date: Sun, 6 Dec 2026 14:07:49 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: zhuorao yang <alex000young@gmail.com>
-Cc: johan@kernel.org, dsahern@kernel.org, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net v2] ipv6: reject permanent flag on temporary addresses
-Message-ID: <20261206120749.GA12698@shredder>
-References: <20261201122605.8080-1-alex000young@gmail.com>
- <69abf63fb4834193b3cea20ee57d2151@kernelpatch.local>
- <bf54add17e884aa5853605ca2d8ea6f7@kernelpatch.local>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bf54add17e884aa5853605ca2d8ea6f7@kernelpatch.local>
-X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::17) To CYXPR12MB9385.namprd12.prod.outlook.com
- (2603:10b6:930:e2::13)
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=RxMnWUcc;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=w0dzHRCf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796558923;
+	bh=quGIS9tbcBTEhF/oc5cvmLI0VEiQKkPDU6GmRrh4i80=;
+	h=From:Subject:Date:To:Cc:From;
+	b=RxMnWUccB9F4+K/P4kMBTQXCLH1smkpDxrOd4ybuy4SWXxjaCYheFvRD9j4rE3Xsj
+	 tsA1cniCe5mE0dZOyunWXJIUmWs4LuWuiM1yxoa27oX0s5RmGNy+AaqwC9U1M/NRUk
+	 lnSHyPC6v6s/jNDEV+cROD9to+W50AAFwMVLVP46OD6TsV4uDls9V6PCm3CgIy5RBC
+	 6XwIaoH/M7BTzcfn6e4XNRp9MN6vGoxRPSeD7zJAxVPi3Ge8Z0xR9koEs8/IIYApzF
+	 U1Ypp6RAWOMGH6Z3h3TWdz/0uHjZFgUM5UlyTBmdSWurkWPSyXfscsugIlwMLHdOqV
+	 Uil9ELC4facWA==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 3441B4A2C8; Sun,  6 Dec 2026 12:08:43 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796558922;
+	bh=quGIS9tbcBTEhF/oc5cvmLI0VEiQKkPDU6GmRrh4i80=;
+	h=From:Subject:Date:To:Cc:From;
+	b=w0dzHRCf+M/kT/Lmq0p8+77ePb7ERZcKrtXF+B+MYry3zSJf+r34Lo3jJZmT1OnyA
+	 r6IiKenuDCU2jFpKuXDmi9t+6/txw5D2U+5Mt/DJ71T4GQLcNvvuB1tHToK/f+FWU9
+	 LkY7fHbLxYQeyn6sqOFikBmiGJ3zCb6iORQL99dMORqH5HS6xrwXwDiUOhIIT9FZYZ
+	 lSmjOLg6JdmfQWHTnDY2JUL+dnJu79ccPrl2eWDTsdUyxRV7jX2nhYIgPLgsgLC6VI
+	 SWSii1l1tMRPWkA1N97VADcKiymSeWIe8J5TewpJcoRLLAkn0OUDPlgzlollfVoIiL
+	 k67KEwDgH8eVQ==
+Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 62CBE4A2C2;
+	Sun,  6 Dec 2026 12:08:42 +0000 (UTC)
+From: Birger Koblitz <mail@birger-koblitz.de>
+Subject: [PATCH net-next v5 0/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+Date: Sun, 06 Dec 2026 13:07:51 +0100
+Message-Id: <20261206-fcs-v5-0-b84878a684f2@birger-koblitz.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,151 +76,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CYXPR12MB9385:EE_|DS6PR12MB324412:EE_
-X-MS-Office365-Filtering-Correlation-Id: b0d535d2-209f-4ab0-df1c-08df5391912c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|4143699003|261009223027099003|261021123027099003|261021121427099003|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	HoNHlNsk1ZDcvVezO3mUkrZYu+GcoFgas+t3GmfpebDshhF60N20c31lKCwNyK5isOPJczz4RadSyKW2hjREgzZbxjb5SvDHI8d0cLlP0MBvhe9CjXZzoBJFBawWcgJANH8pUTYHjmV0njRJMaUUHnU2nOQXdJ/Q/IKolDb6Q2ay2vhFjci89XC5xRvWYOb103AR4dPENUSNMhy22sGfg9sEcVWVshcxq1hlfZxTqZ4iQfFAfdB48Q7dWKskFPQl/eOCCMHngFu6E81jP1XFAiLEKRT3IT0Ou7qn9lDzgI4OaSGZcLNer9yTEgdawmWuG8Aernn2ZlrFpIQEs9puSdgWlKQyvHfV3eXMS1+bM7DITREGG10cdhSCwIOvXiLHkk5baYR5ZcZ8V7bgjGsTXpJzDkQv5+N4MwZmb4s+uDUjKp5nvG8HxJrLSvhXkCDG1TgpjdTnR9oUPcl2SjppLe3RXBORwLun/C3NAMLOMYTByr1Fd4MvYwmC3KdvqjrQhT2lE81gpEs1n84K9HtkKUZU/AR1BdlKOfmJU02I8YLvaE29Br8mh0QlB+Yfsm9zC473AVhzlFqx6LXVVPiuZxwqoqRI9xW/Ztl5l1hHqncgVHnWv2hR1KzHyr0H3/L7MO/HlKZGimtevRWvdET5niDWndwxfF8oyr+Cf0dkclY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CYXPR12MB9385.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021123027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Tnsclo7Sbqv7LBRXLz4qUVolwHBK6q6uYfAtT2KXh6v7yRnvlQbRIB59VP7B?=
- =?us-ascii?Q?LH1aW/tUchCTotcXRAnBQAYGlW5N+sivaOpljYKYsMLrnDyd5IpLMiKs8mPF?=
- =?us-ascii?Q?PErm6AiT9tzu9ntCpYpfML/A8vdn3FwePyRPaaKFnXcAu/GhVnuwL/+w2lps?=
- =?us-ascii?Q?DkqFs2EyCCMx+hzfzf1qRO6DFny0BWqhLJGP061IfPuH81XAsptJI+LTht1q?=
- =?us-ascii?Q?1CVetGDqa3JtnHWunZefzVQ+8fCPGwv99NqFebD/eLw7nYkE1PFpi4rZt+Ix?=
- =?us-ascii?Q?BRCBBqOD/0Jwnj8X/L1oPFnxni4wkEW8ZxuY3b2yOdANtxVKYAmWT0EYqjgz?=
- =?us-ascii?Q?1ssZN8kKYQOHYSCSSL7UoUVkoxnKmTlowE4Z88v9XzKXr7p+5nizQgwUXSNb?=
- =?us-ascii?Q?0B8YkZyivZ+iSckjZoKX5kPZGUF7+nPU+L5g8YGxw3J7UjN/MbzNrhBbi53I?=
- =?us-ascii?Q?9Tik0JZ0S86RBEJtFolpgCECyYaY4WEuUdo1O7iTjxHOfHTurBkshHy9K+sw?=
- =?us-ascii?Q?OiwjZs/WCdx+25FjQjdbA3NElckRd8AxBf67wtPyvbUVVCVEJcQKoho9dwb1?=
- =?us-ascii?Q?rqw3VKEOKAeMSxikfb06S3MA3yE2jNAetWmZL1iVrl9GwyCBufGxjq3qkaCJ?=
- =?us-ascii?Q?J1RafJe62RHQLxnLOVIQ+I24hAVITLBEnHsZVf5U2/r/3vSompsI2POLyWuX?=
- =?us-ascii?Q?qxkKKrk4gm5D8H4AiHBP93Zyt8H2P1ExveLFbCFvyLZGLBK0Ypki28Ej0NGa?=
- =?us-ascii?Q?fvKWSr558nfsLJuAl8LSH5rI4EnCxFfNVhVz/XkxFhorIKFWeKkpBVd9c/ke?=
- =?us-ascii?Q?FMNl9M9MEYKrlP2DT7F5ci9SCaZYhHaAZ7tn6KVy0arpiYf0uaxVPtHjPLLa?=
- =?us-ascii?Q?Oa54MGV0L44i9/xfHRLB5uffWPcZrxNJVWQA1nbEIbR8zHMrNWivsBLjlAG7?=
- =?us-ascii?Q?Hx0m4s3veOPJjUIcZe00o3zbkDdrhoCDHPwnWbM9CuZqHnZKzNTav6ytwrl8?=
- =?us-ascii?Q?SybVZoAiszNWDXLtIBm4GaH/BZ0kh8t1x5GtPUi4DcZ3Wy22ycb7+keoAnFW?=
- =?us-ascii?Q?sNKdR1lje1RIgvjxWHSt/7yqZejCf/u/TQd2fh88x91mjNH3PUJnd5/jdy7C?=
- =?us-ascii?Q?3iIrvsIVy0PbaI+tykA305zHzfHhD/FAKLMv4QWCi3pHBExqlcDvzLXlxL7R?=
- =?us-ascii?Q?doWhkFVgjf64sTTfE/Wk72neWwfqSXAUKa3LavQErqc3R9JeKACMrJMad/qX?=
- =?us-ascii?Q?+GUzfja8jp8TCnlKI9rR1m7CRirTP3GKvaRlCEtQ7Y0D4wg3glGzPOnhvZwl?=
- =?us-ascii?Q?ROrZnL0ZJkS87ichwnHnAz+Ll+qP9b1QpUZmFQ+FJLXkSj8dLOaZyTNO40br?=
- =?us-ascii?Q?UyCqaJRgOUEofeLcUVGePqKE0ehYYNRnTsbW8xD6k/mJr/9FfueolljJ3MxV?=
- =?us-ascii?Q?Bq7IZpshxOHht1u6Plr1qwEaGDons3EVuhwVivYh9C3ts3HuRYXQYPfDRaQV?=
- =?us-ascii?Q?NpCsr68qd5F0vHOUI0hzmoIUJxDQQwKxyD1n+VkwwsEArbiKUT40fV9nujM5?=
- =?us-ascii?Q?vGGb9dv5UM+UNvIZrykrxAfsPu594ml8rPUgTuhlDLR5YqL12Y2wYsC1x68A?=
- =?us-ascii?Q?N0XFEj7ZH9vIUUSwuW7kNcm2q1N12Ft4ylkzyprZIYAfloT95/ZS1DSSyL3W?=
- =?us-ascii?Q?BZqgBhpXo/exyRAE2P1MPg6OmYJrNO2RoFRW4ymvlMFBadJe?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b0d535d2-209f-4ab0-df1c-08df5391912c
-X-MS-Exchange-CrossTenant-AuthSource: CYXPR12MB9385.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 12:07:58.3364
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BJxt+5zOsC6JJj4HzGvEtBYMCjcff163XsYvTvlhUSQTY7FME0p7+7mN0PJghxZs4h4rYXSlHeQZegW2ZFXwQg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB324412
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABdQFWsC/3XMyQ7CIBCA4VcxnMUwrOrJ9zAeCgxKNK2BpnFJ3
+ 11CTezBHmf5/jfJmCJmsl+9ScIh5ti1ZVDrFXGXpj0jjb7MhDOuAbimwWXaBOesbIz2Hkj5vCc
+ M8VErR9JiT1t89ORULpeY+y49a36Aev+WTC0NQBllTqJHBsoGdbAxnTHRa2dvsX9tPNbOwOd2N
+ 1lebNDMawtMNbBoxc9yBpMVxWonlNqBsWBwycq5lZOVxQpujLBl6bbwz47j+AGC3GMyXAEAAA=
+ =
+X-Change-ID: 20261126-fcs-afccb4a76dd1
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+ Birger Koblitz <mail@birger-koblitz.de>
+X-Mailer: b4 0.14.2
 
-On Thu, Dec 03, 2026 at 06:27:22PM -0800, zhuorao yang wrote:
-> Hi Johan,
-> 
-> Sorry for the mistake. v1 was already public, so v2 should have stayed in
-> the same public thread and included Ido and the other maintainers. I
-> incorrectly sent v2 only to the security address.
-> 
-> I am resending the v2 patch below and will keep all follow-ups on this
-> thread with the original maintainers and lists Cc'd.
+The AX88179A-Chip family supports reception of the FCS
+at the host. This is configured by enabling the AX_RX_CTL_DROPCRCERR
+flag in the USB-adapters RX-controls. For AX88279-based adapters,
+the flag has already been always set in order to receive
+complete frames, however, the FCS is not necessarily usable, as it
+is only part of the transferred up-to 8-byte padding area, and for
+some frame-lengths only 2 of the 4 bytes of the FCS are transferred
+to the host.
+    
+Note, that the AX_RX_CTL_DROPCRCERR flag has no influence on dropping
+of corrupt frames already by the USB adapter, even corrupt frames
+are always transferred to the host.
 
-You need to post v2 as a new thread:
+Add Add NETIF_F_RXFCS and NETIF_F_RXALL features for
+the AX88179A and take a trailing FCS into account for MTU
+verification when checking packet length in rx_fixup().
 
-"The new version of patches should be posted as a separate thread, not
-as a reply to the previous posting. Change log should include a link to
-the previous posting (see Changes requested)."
+Also add code rx_fixup() in order to Count dropped packets and those
+with incorrect checksum.
+    
 
-https://docs.kernel.org/next/process/maintainer-netdev.html#resending-after-review
+Suggested-by: Benjamin Larsson <benjamin.larsson@genexis.eu>
+Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+---
+Changes in v5:
+- Put all fixes regarding AX_RX_CTL_DROPCRCERR into first patch
+- Protect AX_RX_CTL writes via spinlock
+- Defer multicast register updates into ax88179_deferred_multicast_write()
+  work so that they can sleep
+- Link to v4: https://lore.kernel.org/r/20261204-fcs-v4-0-32773b612c81@birger-koblitz.de
 
-> Thanks,
-> zhuorao yang
-> 
-> From db6f7539c0976c8199553890603d8bd39adc09e1 Mon Sep 17 00:00:00 2001
-> From: zhuorao yang <alex000young@gmail.com>
-> Date: Wed, 2 Dec 2026 15:02:22 +0800
-> Subject: [PATCH net v2] ipv6: reject permanent flag on temporary addresses
+Changes in v4:
+- Add locking for changes in rxctl
+- Include read-modify-write changes to rxctl in commit message
+- Add comment to explain AX_RX_CTL_DROPCRCERR behaviour
+- Link to v3: https://lore.kernel.org/r/20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de
 
-Subject is no longer accurate. Use:
+Changes in v3:
+- In ax88179_set_multicast() make sure the behaviour for the older
+  AX88179 devices is not changed
+- Improve error checking in set_features()
+- Improve lower packet length check to take FCS into account
+- Link to v2: https://lore.kernel.org/r/20261129-fcs-v2-0-f60d6b105a15@birger-koblitz.de
 
-"ipv6: Do not mark temporary addresses as permanent"
+Changes in v2:
+- Do not clobber rxctl in ax88179_set_multicast(): read and update it
+- Use netdev_features_t for features in rx_fixup()
+- Do not include FCS trailer when NETIF_F_RXFCS not set
+- Count rx_errors together with crc_errors as per definition
+- Link to v1: https://lore.kernel.org/r/20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de
 
-Or something similar.
+---
+Birger Koblitz (2):
+      net: usb: ax88179: Make receiving FCS on AX88179A configurable
+      net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
 
-> 
-> When userspace omits IFA_CACHEINFO, RTM_NEWADDR initially marks an
-> address permanent.  A finite valid lifetime clears that flag before the
-                    ^ remove the double spaces. Same in other places.
+ drivers/net/usb/ax88179_178a.c     |  6 +++-
+ drivers/net/usb/ax88179_lib.c      | 41 +++++++++++++++++++++------
+ drivers/net/usb/ax88179_lib.h      |  4 +++
+ drivers/net/usb/ax88179a_devices.c | 58 ++++++++++++++++++++++++++++++++++----
+ 4 files changed, 93 insertions(+), 16 deletions(-)
+---
+base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+change-id: 20261126-fcs-afccb4a76dd1
 
-> address is modified.  inet6_addr_modify() clears the permanent bit on
-> the existing address and then ORs the requested flags back, but leaves
-> IFA_F_TEMPORARY set.  In the no-cacheinfo case this creates a temporary
-> address with permanent semantics.
+Best regards,
+-- 
+Birger Koblitz <mail@birger-koblitz.de>
 
-Not only in the "no-cacheinfo case", but also when the valid lifetime is
-not finite.
-
-> 
-> If keep_addr_on_down is enabled, addrconf_ifdown() first removes the
-> address from tempaddr_list and then preserves it because it is marked
-> permanent.  A later RTM_DELADDR calls ipv6_del_addr(), which deletes the
-> already poisoned tmp_list node:
-> 
->   BUG: KASAN: maybe wild-memory-access in range
->   [0xdead000000000108-0xdead00000000010f]
->   Oops: general protection fault
->    ipv6_del_addr
->    inet6_addr_del
->    inet6_rtm_deladdr
-> 
-> Temporary addresses are never permanent.  Clear IFA_F_PERMANENT from
-> the requested flags when modifying a temporary address so that the
-> existing replace operation remains supported without creating an
-> invalid flag combination.
-> 
-> Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
-> Signed-off-by: zhuorao yang <alex000young@gmail.com>
-> ---
-
-Missing a link to v1 and change log. See:
-
-https://docs.kernel.org/next/process/maintainer-netdev.html#changes-requested
-
->  net/ipv6/addrconf.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-> index d9d13e78bf13..8d7c316f3eb2 100644
-> --- a/net/ipv6/addrconf.c
-> +++ b/net/ipv6/addrconf.c
-> @@ -4928,6 +4928,10 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
->  	if (!(ifp->flags & IFA_F_TENTATIVE) || ifp->flags & IFA_F_DADFAILED)
->  		cfg->ifa_flags &= ~IFA_F_OPTIMISTIC;
->  
-> +	/* Temporary addresses are never permanent */
-
-Let's drop the comment given it's unnecessary.
-
-> +	if (ifp->flags & IFA_F_TEMPORARY)
-> +		cfg->ifa_flags &= ~IFA_F_PERMANENT;
-> +
->  	if (cfg->peer_pfx &&
->  	    memcmp(&ifp->peer_addr, cfg->peer_pfx, sizeof(struct in6_addr))) {
->  		if (!ipv6_addr_any(&ifp->peer_addr))
-
-pw-bot: cr
