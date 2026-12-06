@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796552483;
-	b=HPFTpzuqCwPp9tbLrYGPVpeaeVbYbv3JyXaZrAI07wJwkBaoUwe0l/eUUVP6YdRJu9QZ
-	 qxiFjNsSjrvC4umgosskOr3DCOIs80+a2XVgW1e+KG2OsRzlXkQ6lbLOGR6Gz5GVlx0mz
-	 uyn5RvBwTg/UIHuE9iRrw/FLxuXuYV1pKFKQMgi1J3ziSdAAtgU1kWvnrWe6vunJ7KxwH
-	 6OoJ1rojOyG8IcTTD8mLubw6GkTuPOwJE8mLgWhY3KrD/4oRtWkdCcCnkt8JXxp6keMN5
-	 LcJIAig4i0r57nNsf7FtylCLmw6J3u5jzxJxNsXmozMu8iaPnSV5x4rdFxfA6ko8y9Q==
+	t=1796552543;
+	b=egOpOMBJeZaDZOH3909hkl2piA3wN3llPmZJgnOLH84buTduIZgzVDslVxfWqt/vZ+j3
+	 mUTKtDNaxkDFh23kbmBvy+s2iksQN8X80zIUuHZcUT5KxlTul8cAKqY+q0cRPrkRukqTF
+	 7BCOVbR7IRisUlwdwexidkGVNqem2YpXXPWcXhSEQLSwtl7MyMWrkQmats9TX1TaAmr4c
+	 rSQvAVeM0vuasyLL7RGs+BSl4VBhzuamRzl8+SouJoGhLFMZnpBPj2FWwcDoFU9afWcfk
+	 IC+ZgMitZnFG4WECxX6gNUffY8qC4ySCKKnzdB9vEFYgnurjrZ1xt6YOyPeJpMqb+bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=63bnIuy4tCCK4SwhEZm6yxE16tIo8u9YqxsolKCDZJw=;
-	b=v3mkM/ZtwZHW+VUJZkIT5zIIJIr30Ii3lxJz5OA7nrnLGc1UWDgzguQvJ5skSHD6ErDb
-	 H7fkPjg46RgsZyscQWhFRieOD4rSk8hMIay9idHQx9hN24ApshaACiGmvWzH33akoWFA9
-	 wlpPHUnRN8G668Hy/zqo7hR+oSFY9LdPnZgL1eLnlayhYj7Z2wg6ECaPO8runBRkejaIq
-	 Xgy3rsEsplXMV14avA9QiPI0xVOQccOYeoWfzgPafLGbD2ZCuykyutY5Op9U7Dmw10pCJ
-	 p/jwCcNvLwQwqt1T5wKCr2tlpiLXbt1zdzASi02JXK1Xu7zrG/6i/66hL78CJoukpTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552543;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=bWusd+g56cUSjFn83TdGjNBCDYfbQ/WiJVLb1ryJ0WA=;
+	b=wS4aF77cqTvbvCND5VqE3E35tb2ZAJx310AWU1fOspc/ukx+rHLV9yQtNjNZ/vt9nY4J
+	 23wSiFo7TSGE+HhXiMMhhTxQqoypR72QCW3ILKLl3vwWetQqahBerDA5kcVDvCtoA7woE
+	 7fYmoAFQv7wax7hGl0Uczdt7lRbQkrAJ3WASa5K2/mC8ClN0LbeDze/a5Q2XWMBKLYefc
+	 yfQv5Fckk+ik4JdQvVLuxyLGMAURCgwxkogGrn0esuen64Saw0vQ+CUuV4xzr59X3WOw8
+	 OepdTb77WbcZ93YY227SzORdpKd5GbtUSh32+Srq742AJYHGpTV8gmuDDwDHZGQH9jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GE8aUaKr;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="ugI/dLAi";
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFB5606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AFB5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF3B606A684;
+	Sun,  6 Dec 2026 10:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF3B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GE8aUaKr
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3866a784546so3292387eec.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:21:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796552482; x=1797157282; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=63bnIuy4tCCK4SwhEZm6yxE16tIo8u9YqxsolKCDZJw=;
-        b=GE8aUaKrHBrkUwmdwXCACBVWDj4wUZH6rygWBQWmi8ZtZqtnKCfU11Er2CEteKKEl+
-         8/QNgoEiK6KNnc2V8D2A95QvOukZIoMjq0pNxWY4yNoOILjlpb/WacRfKJXQW3uTXS6z
-         Cv9RcxHjLu4jjgt9LHNkunz+H/pZxkOj/KCeu/d+ys8+wo9Izo8QSeGuG1LYuiG+xcUE
-         hPTCTkNak7LfNbRFEAl611utjFUagEFtxoOp+ocqfXm0/JyXrND2WsnkjKA+InOUF/oE
-         mSFpvEXKcTDzUw56Oc7otJLFp/bbNWLZluyxBuATFl8fkzZx5WAsy2Rtl+CNucdYez7z
-         Jo5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796552482; x=1797157282;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=63bnIuy4tCCK4SwhEZm6yxE16tIo8u9YqxsolKCDZJw=;
-        b=jHEG2N2LbhOg/hSyD70NjlbbIq5KDwVggfw8mHqCoE36ajs0wzr0FbrE12M2BCLAfY
-         QShIbvdqZgUIOeYdMPcZXUcLbBq+doyM7j5W+szJ7QRRgawnIDe/eR2IAAuPIZG+cmyS
-         +j/ApjZORRPuHMFeySy3q2uX7UsZ5bUrc2f/0k2iS70UUAtzb+qfGTPDWRVukbux+BXg
-         /JwgtHFqGxG/tzE5u32ZaO0yl3OPEcrohGarxnquL/N2ft5445Tk8a9FxpUlAznzyJ6Z
-         UvO+fRgLC4Wa2qwvKG3TjSnyTE8ssEhrL/VImwvRZfDWCjdBmG1qq3xwM+pIf/iaXjEJ
-         Kx5A==
-X-Forwarded-Encrypted: i=1; AL+hErEkmAWyAL9nBWQ6ZCR8YEwYKADHnc/pOg3xiUNiiPoiaKZ4sCjF24phZ6zGTM+6iKkuZTxjQ3U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2rNvRRcG2y3AnC3F0ujT4FzyydxVBM1VZecyU3yHAd5a5IGIs
-	NnufIlmfKj9tfP+Yxbzw2isYtZBHmYoPVAXw1bYJy5HrBax+NA0c+No=
-X-Gm-Gg: AZFdTZfteSeVIg8vglaQiQ6p/xtwYIZqk7AaIRgpjwEG6LNlum27gMcHuTOoq54h9aV
-	KiP5V/ZQ52KJ28MroNX1/Pyy84YXjTFTGypij5GHyozTSAGkfISDkSs93WMgQ0vUkFtz5NLRStJ
-	Zui0fXF2owTdNyMuouIrc4K3/VrzIYYIERd4cXt0OpEoF1TSVblYCuVjElNyD9VNcUDDN5hpKf+
-	86jgxdnTb5pY7atbFrKwTjwEuTQRAl03X4te0JoA/Kchsm7PMqqMWoZxzwbA+WKHIXP0O4nfQCM
-	9FgDjpFiR0wYc/yoPevLeCCP73lsU9QG+A8BCqrTGWBRC8y/nbIFsRrLy55F2QC1mCq7o2aECvg
-	iVu4vN8koDPPvedZBJ8oWTTeZQpvzNzBJTz8sS15IYwybb0xojAZcv3K5ofCR/Tx30EsQZd6VE+
-	SQqhSsrJyY23HYIbZjhqjGvC6eRnmnVom9Ki2FYwYMdDKLzeyZl1SO/hAKrdOOjQycLSS4y1Hky
-	NNtUYpRzxentTdBAYlDXNHIeg2ZM2ayTY8/26NOWkOTH+7NnM5JoCngZy92S+cWGdxXM8T7Xz/k
-	+Tw1izVSAwjx3NHwgbQ2
-X-Received: by 2002:a05:693c:4153:10b0:389:147a:fc4d with SMTP id 5a478bee46e88-389147b0693mr1596547eec.39.1796552482100;
-        Sun, 06 Dec 2026 02:21:22 -0800 (PST)
-Received: from kali ([39.52.248.243])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm33937507eec.21.2026.12.06.02.21.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:21:21 -0800 (PST)
-From: Muhammad Umer <mumer.mobi@gmail.com>
-To: jhs@mojatatu.com,
-	jiri@resnulli.us
-Cc: davem@davemloft.net,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=ugI/dLAi
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jj1W80q4xzFptX;
+	Sun, 06 Dec 2026 11:22:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796552532;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bWusd+g56cUSjFn83TdGjNBCDYfbQ/WiJVLb1ryJ0WA=;
+	b=ugI/dLAiA7NHrxvaBdUPkMXBKNsozK+f3TNOixH/DsA60FzvHB8lArV8dzYd6S+qsvY3bF
+	QlsWiP6x1l/pQmoBtUwK0SMyUhB4PTQtPgyZ1xOQspraoWfDWgngBoWg4D8sga1wd8egkj
+	jEgM070SAt7kKyol0IqRbzEp6mtfv0Bm7B+cYYbjKbO2bY2Y2Y0fwCO5rghowBDqtDFIj+
+	+WjfhynOtyXHTWaIDFKY9GW6rNTqWdHbq2I9Oij0onXenJktgJ8VPqFFYB3jhetZZU7oQ2
+	h63biRtXIc+wqu8TxH5OnGiI0hIMGnVc0T7efuleHMR9dh3Ut6TSuRPqMHisfg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	horms@kernel.org,
 	willemb@google.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/2] selftests/tc-testing: add gact goto chain cross-block bind tests
-Date: Sun,  6 Dec 2026 05:20:12 -0500
-Message-ID: <20261206102012.2264-3-mumer.mobi@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206102012.2264-1-mumer.mobi@gmail.com>
-References: <20261206102012.2264-1-mumer.mobi@gmail.com>
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com
+Subject: Re: [PATCH net-next 1/2] ipv6: stamp the default route node with a fresh serial on link failure
+Date: Sun,  6 Dec 2026 11:22:03 +0100
+Message-ID: <20261206102204.190695-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179647124270.3146.16244935232186723099@kernel.org>
+References: <9b0213020e4e2965acea95513181eba738a54a38.1796382778.git.ralf@mandelbit.com> <179647124270.3146.16244935232186723099@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,80 +83,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jj1W80q4xzFptX
 
-Add two gact cases: binding an action whose goto chain belongs to the
-block of another qdisc must fail and leave the action untouched, while
-binding it from a filter of the same block keeps working.
+On Sat, 05 Dec 2026 11:47:22 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Should this carry a Fixes: tag? If not, should the message say that no
+> stable backport is intended, given the new netns-wide invalidation cost?
+>
 
-The first case fails without the previous patch and passes with it.
-These tests were written with the help of an AI assistant.
+As Ido suggested, I'm not adding Fixes: tags to these day-1 bugs.
 
-Signed-off-by: Muhammad Umer <mumer.mobi@gmail.com>
----
- .../actions/gact-goto-chain-block.json        | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/gact-goto-chain-block.json
+> [Severity: Medium]
+> Can a remote host drive this path at packet rate?
+>
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/gact-goto-chain-block.json b/tools/testing/selftests/tc-testing/tc-tests/actions/gact-goto-chain-block.json
-new file mode 100644
-index 00000000000..147c5200b52
---- /dev/null
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/gact-goto-chain-block.json
-@@ -0,0 +1,54 @@
-+[
-+    {
-+        "id": "23ab",
-+        "name": "Reject binding an action whose goto chain is in another block",
-+        "category": [
-+            "actions",
-+            "gact"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY root handle 1: drr",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 drr",
-+            "$TC filter add dev $DUMMY parent 1: chain 5 protocol all prio 1 matchall classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: chain 0 protocol all prio 1 matchall action gact goto chain 5 index 77",
-+            "$TC qdisc add dev $DEV1 root handle 2: htb"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 parent 2: protocol all prio 1 matchall action gact pass index 77",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC actions get action gact index 77",
-+        "matchPattern": "index 77 ref 1 bind 1",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 root",
-+            "$TC qdisc del dev $DUMMY root"
-+        ]
-+    },
-+    {
-+        "id": "8ada",
-+        "name": "Bind an action whose goto chain is in the same block",
-+        "category": [
-+            "actions",
-+            "gact"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY root handle 1: drr",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 drr",
-+            "$TC filter add dev $DUMMY parent 1: chain 5 protocol all prio 1 matchall classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: chain 0 protocol all prio 1 matchall action gact goto chain 5 index 77"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DUMMY parent 1: chain 0 protocol all prio 2 matchall action gact pass index 77",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action gact index 77",
-+        "matchPattern": "index 77 ref 2 bind 2",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY root"
-+        ]
-+    }
-+]
+Each call takes tb6_lock for a single node update, not a walk, and
+advances the generation once. Remote traffic can already advance
+serials, through PMTU exceptions for example. Additionally, once dsts
+carry the serial their lookup sampled, ip6_link_failure can skip the
+update when the failing dst is already older than its node's serial,
+which bounds it to once per cached dst. I'll do that in the series that
+introduces those serials.
+
+> Suppose a sustained run of link failures hits a default route, for
+> example through the tunnel error path above. Could each dump batch or
+> proc read then rewind, so that dumping a large table costs roughly
+> O(n^2/batch)? The output itself stays correct.
+>
+
+Same trigger as above, so the same bound will apply.
+
+As these only concern the commit message, I'd avoid a respin for them,
+but I'm happy to send a v2 if the maintainers prefer.
+
 -- 
-2.53.0
-
+Ralf Lici
+Mandelbit Srl
