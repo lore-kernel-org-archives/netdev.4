@@ -1,94 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546999;
-	b=tsV5G815+8Dw9ZiehE0FeitorDrIBoj5C83dj9EueHfiGtL/w3WvAkOawARUaxAwF9cW
-	 CnV4PZtsokIoTHFgyf/OMHBhvPDRscLtwOeG5kQUus7Nh5e54gq3wAmP2FxOtYI8Ud59/
-	 Wz9pKs/GV3OJ50tOxLmLH7jBlfsfbDhWeXN7UMXUBkirSLsGl0puhXt7as+VPEd2DvNgs
-	 GxfKrcQpkGJxt4JimqIobVtopkM8STTH0xhpylNhZOR0k63yxYOGAgvbLWGAgFzW85UbG
-	 k3CwSuh/4st7bu0enAsdODAjPDLc/RqnFN//ID91BtypUSb95mzrprdf8mc0jl3hgXw==
+	t=1796547531;
+	b=es540mnYEkn1MwNaMBUB0KOVdhjOwxfBab7RuhJAP4B+hI/hnz6LmzoTF6ZwlIY9AspN
+	 bR8jBS5M5K+REjI0PGpHGQm5JZBgKYAWWJFVsdLOJNI3i0aRuLa0m3fxohh6zUmzaHWd4
+	 5BLxDYa4bCbNdCYMviiNXf0Un2qAwALYddapV6bTWFwpHnBx2EiotHA0AbnI5aSXt2ExD
+	 02Opv5SzJfXNR1PhoJYkqwEzJcrNocTMI//GS3TiCLAQQvLUfxV1KxfzEzBVtumQyThxd
+	 16znn6ZGuXo8UwkZRY7D1PyXR5R/udpLCCD/u/YmdjjilGjbPD2fcbGeiPz6MGPfzqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546999;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=TmCr8ks3nbCEYu/53kK0uiQ53OdfgLh5YP1/I1BhpBQ=;
-	b=Jkg5JoI8njeeNK7bixzWRtckGaREnCoL0CmBIAbF5DUSfe6IwVuBmkh1xh3lZPomlSq+
-	 6TDYx6YXCJe61vGFTA1LPgxkNsQ2s3cQF0SmMhwqxuO+7bOqeqfaelyUNXHewblyApzWu
-	 0P7SdP9spqnBWxonR/jRvhhHDMK38rRa1agwIU+P9LOxsAAnL6ARc1lp7LEhX04LU8WZX
-	 QRvo6EHknOTmggTRrG53+RU3HIPwf8ltbnzl+UDuOWQt0K6PjoImKzyGgwauzsoo5hhDi
-	 Gd5TNQXXdelEZVK918JwJdJoiPMGGdqvsfx/J5QKc0pEJWjYKFxIL7vHWOwhRm4vkZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796547531;
+	h=DMARC-Filter:DKIM-Signature:From:In-Reply-To:References:User-Agent:
+	 Cc:Date:Message-Id:X-Lms-Return-Path:Content-Transfer-Encoding:
+	 Received:X-Original-From:To:Subject:Mime-Version:Content-Type;
+	bh=WLBvzfoEdKOs5sks496xsYLNMiyz8TLxXGlAUGih72o=;
+	b=QLxbc/2iQdPuhgQN/cJGcBsFB0pk58qK5rdp/07pXeQvgO+JM3WjNTltQ7B4kEifZEwe
+	 MRPa67YC4gDMM5k0fNa1QSzBWuSjd1GP5bWo4JiGUrwhY4zDRvR8FHpTMOMyHeyuds5Rf
+	 Hzotsr0pWBMdWp4qZFTurX+voZKfG1m5mXZkg/n2iY/H1VxD3JYSiHbxQECZg4oDKjP2g
+	 fJHcLnRHYmfWoAYO7XvyKTYF7AQKL6kG+qkwRw3JqEkMn/txfbdbyNUBK1bghLfZQzOos
+	 fJinFebeMBYHm6dVgu1wLRjBuIYN3bMOIKVvF+8MKt73dnTWyOYS/TQLjg1VscHtPdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dNZedpGA;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=MyQSl0ca;
+	arc=none smtp.remote-ip=209.127.231.35
+Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF8A606A681
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF8A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3209606A324
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3209606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dNZedpGA
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8b2f59de176so1824257b3a.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:49:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546998; x=1797151798;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TmCr8ks3nbCEYu/53kK0uiQ53OdfgLh5YP1/I1BhpBQ=;
-        b=FgBfdjuAgSfhUB79LghatDSH4MP+w1gFyNwijfbdrYj47R3wImgLR7mt64yiOfEIck
-         piRGx2F1HcAYPTp4w3CYH0/cQV36F0OuxbXpwclyqjvLA8osFZ0bdErMRPZEe2H3BE/S
-         IloXBqQI0O95ewpyz4JoKzipdrNOW/sGeYXRmteMpsK559E6/KJDv5fv9QWAXXCdpmYw
-         GXpFQuCDM8MYEI9RdGaSWhGfNA65cofh2LeuO5YaZO5ESzx+NGwzIhUTmFZt9G9h3BxI
-         AAUb6sFOJ1TzJoyh0XobMfIB2+A7eOYa4JZZzg1aHLq/3H60sfEjFZDLHeag+pK2kfPy
-         Z0Rg==
-X-Forwarded-Encrypted: i=1; AL+hErHubXH9S/vbANCi9PYCygi0cOI91FJkaFeEJ8N2rm+UabaZKFa8Q02ZPuYp+VbejzPLSAE73xc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwn8hytp7OJFrA6XeHowDPs5L8eea9oC75tx103tWfYaDsPzfx
-	LDGVQiiLEkDikCSXac0PMKOzP1+S8u6MZHiBwhWSCrh4evMM8EY0riH2hXo6l+/zluKvOiv6tn3
-	r7JwHhJJjYbcSu9vkBtcpCpkBzmhYrYh1RKnuowo14iEMyCNL8S9DTX1u0lWNp9sgAp713dhBVu
-	c8EacdDEgZ4uGARv/t0p6b7Jcp3utaj6PysQeaxJ3sD4LdB2CMaNCVqSH8IJMod9c+7gt6DLU44
-	GsaLTLP5g==
-X-Gm-Gg: AZFdTZdqCvt0fql2ub8+TI3XoY82JXDKUtiS36F+myGSelSzniREy/+T5JQz29sevjz
-	1BWE5WWdltzVNzF/IDd6Wnze9gesIJfLvglCzwW+gd6DXBkdU/7/7c7hl7g/yWsNO1Md/AEhopf
-	93soN9v1IOIQiMNQlHoqCvY4KP+XBN6iVoJO5NK/dOoVImekCZJbycAUqAaVjhHnxYuJ2MIgRW5
-	nnIYPxznu81FsCyW3om7oaqnlRvGh3sI3l149Z3QnrM65zVESf6K7Q8y7EoKZoa7xsYkhyPuWEm
-	fx5tkLtxZsg/faG9U/DmWhnaLOHFwh6kwQDS+sjE93ApIcfbDC0DdTCAALaWsTnHBWDAW+UYKe/
-	DwMIF6lEUk1MZPVg39I+wyDT6o1NRsJqcQunoB6KLmpjxpmPUa3mnDAGRAZFrHn5F7rYVnTfjXv
-	ke4lE773cdbu/v+OPGi8R28pxyGCA7Dt8q3g==
-X-Received: by 2002:a17:90b:5607:b0:3a8:9d0d:ca50 with SMTP id 98e67ed59e1d1-3b5e063ec3bmr7046147a91.10.1796546997932;
-        Sun, 06 Dec 2026 00:49:57 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5ddc55a3bsm5072024a91.8.2026.12.06.00.49.57
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 06 Dec 2026 00:49:57 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99e14fa4868so553185241.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:49:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796546996; x=1797151796; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TmCr8ks3nbCEYu/53kK0uiQ53OdfgLh5YP1/I1BhpBQ=;
-        b=dNZedpGAiFhQp/3Yk/WZFtCCgGFoEHYJHRo4K2zLUgIOhybzRipmpFXkTciRCiftLm
-         kIUMgInT3Y6lkXw/BHD6SP5DPcsQSYrg6YuylV8ukuu8UvunT7qLCcfbVxeK7jMxrf8k
-         j74/4C0QNtLjlHgIpzPLhtbygDICeqpbj2mbY=
-X-Forwarded-Encrypted: i=1; AL+hErHKTzuW2WmUghHZ52Da6Mk9kBnfqBv5sTaKogOFGsB4j4vTDDn96tfiIPUr54bv75HwBizcdDA=@vger.kernel.org
-X-Received: by 2002:a05:6102:548b:b0:7cc:2cef:b341 with SMTP id ada2fe7eead31-7daec5712a2mr5525705137.4.1796546996087;
-        Sun, 06 Dec 2026 00:49:56 -0800 (PST)
-X-Received: by 2002:a05:6102:548b:b0:7cc:2cef:b341 with SMTP id
- ada2fe7eead31-7daec5712a2mr5525701137.4.1796546995596; Sun, 06 Dec 2026
- 00:49:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=MyQSl0ca
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796547524; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=WLBvzfoEdKOs5sks496xsYLNMiyz8TLxXGlAUGih72o=;
+ b=MyQSl0cazKJ1F7AbJobDdHP0HkbzPJKDB8UwChfMBLfRTFkQ8WAeRd3K74Ca0BO/648pOq
+ nDCQV5+Gzi70Cy1F9XDlMOd0daT8cVx58EVdwcvu1IBGlxomk+CqPn62E6w3AaVycaVNgb
+ /vt5TSTl2b7RaAw2JhzBYgn7EI2+Y+Cf7AGvmRt+qjrMa8C+A2Ty+zKxWspG1qGnG9qAgD
+ ovIvii+mjpyZTweq8/KlF3VOE/GUKpUmJqccV+roNOqZVJsCFr67xElxHwkCU5QvHiWgZg
+ mG1rBjiuXo0egzDo54yM+g9FoUYIGvP8pZb9pvyBuzhxKCxtW71DERPdwYk/mg==
+From: "Xin Tian" <tianx@yunsilicon.com>
+In-Reply-To: <179579507193.3135.14971802624950078162@kernel.org>
+References: <20261126145718.70868-4-tianx@yunsilicon.com> <179579507193.3135.14971802624950078162@kernel.org>
+User-Agent: Mozilla Thunderbird
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Date: Sun, 6 Dec 2026 16:58:36 +0800
+Message-Id: <a6ac9cf5-3e64-40ce-8c47-0a7652d0459a@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b1523c2+2fbe33+vger.kernel.org+tianx@yunsilicon.com>
+Content-Transfer-Encoding: quoted-printable
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 16:58:41 +0800
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+To: <netdev-bot+sashiko@kernel.org>
+Subject: Re: [PATCH v2 03/11] net/xsc: add the command queue
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,36 +68,14 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201132011.2705569-10-vikas.gupta@broadcom.com> <179648198178.3146.7542356016116033536@kernel.org>
-In-Reply-To: <179648198178.3146.7542356016116033536@kernel.org>
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Sun, 6 Dec 2026 14:19:43 +0530
-X-Gm-Features: Aa3M54o29oZCzwNYV8mWSEjDWzPdADsycq64iinQOg_3HxcgctQGDaXkiP2Z7n0
-Message-ID: <CAHLZf_ugVzrzLU_uNEEieotNO4aW5sCmjmV4mu1+Db3TiTykFQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 09/10] bnge: add aRFS flow steering ndo support
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com, 
-	vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com, 
-	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000008dc55d0661f3311e"
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
---0000000000008dc55d0661f3311e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sat, Dec 5, 2026 at 8:16=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 2
+> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 5 =C2=B7 Low: 1
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -136,362 +85,419 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [Medium] Installed aRFS rules are not revalidated when the L2 filter
->   they were programmed against is recreated or deleted while the=E2=80=A6
-> - [Medium] In the expire loop of bnge_cfg_ntp_filters(), the return value
->   of bnge_hwrm_cfa_ntuple_filter_free() is ignored and=E2=80=A6
-> - [Low] bnge_cfg_one_usr_fltr() now writes ntp_fltr->l2_key and
->   l2_filter_id under ntp_fltr_lock.
-> - [Low] The comment on bnge_net::ntp_fltr_lock still says it "Protects
->   the aRFS/ntuple hash table add and delete".
+> - [High] Race on cmd->ent_arr[idx] can leave a live command with a NULL
+>    slot, and the polling kthread then dereferences NULL.
+> - [High] xsc_cmd_cleanup() frees the request ring (cmd_buf), the response
+>    ring (cq_buf), the dma_pool and the mailboxes of timed-out commands=E2=
+=80=A6
+> - [Medium] One command timeout permanently disables the command
+>    interface.
+> - [Medium] A timed-out command's xsc_cmd_work_ent and its inb/outb
+>    mailboxes can leak permanently.
+> - [Medium] xsc_cmd_comp_handler() matches a response to a waiter using
+>    only the device-supplied rsp->idx.
+> - [Medium] The ring is sized so that a full ring cannot be told apart
+>    from an empty one.
+> - [Medium] xsc_cmd_cq_polling() learns the expected owner/phase bit from
+>    the slot it is about to validate (cmd.c:450-452: `if=E2=80=A6
+> - [Low] The command-queue poller is one kthread per device, and it polls
+>    even when no command is outstanding.
 >
 > --
 >
-> bnge: add aRFS flow steering ndo support
+> net/xsc: add the command queue
 >
-> This adds bnge_rx_flow_steer() as the ndo_rx_flow_steer callback. It
-> creates aRFS ntuple filters, and bnge_cfg_ntp_filters(), run from sp_task=
-,
-> programs, retargets and expires them. The ntuple rule matching now
-> compares the L2 filter key instead of the firmware L2 filter id.
+> This commit adds the mailbox-based firmware command interface for the xsc
+> driver. A single polling kthread collects responses, command status is
+> mapped to errno values, and the cmdq version is checked at probe time.
 >
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers=
-/net/ethernet/broadcom/bnge/bnge_filter.c
-> > index 639c36d571f24..b7261018216bc 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
->
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c b/drivers/net=
+/ethernet/yunsilicon/xsc/pci/cmd.c
+>> new file mode 100644
+>> index 0000000000000..45dcdb2b47eb0
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/cmd.c
+>> @@ -0,0 +1,708 @@
 > [ ... ]
 >
-> > @@ -643,7 +658,11 @@ static void bnge_cfg_one_usr_fltr(struct bnge_net =
-*bn,
-> >       if (fltr->type =3D=3D BNGE_FLTR_TYPE_NTUPLE) {
-> >               ntp_fltr =3D container_of(fltr, struct bnge_ntuple_filter=
-, base);
-> >               l2_fltr =3D bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0=
-];
-> > +             /* bnge_rx_flow_steer() can already run and match this ru=
-le */
-> > +             spin_lock_bh(&bn->ntp_fltr_lock);
-> >               ntp_fltr->l2_filter_id =3D l2_fltr->base.filter_id;
-> > +             ntp_fltr->l2_key =3D l2_fltr->l2_key;
-> > +             spin_unlock_bh(&bn->ntp_fltr_lock);
->
-> [Severity: Low]
-> Does ntp_fltr_lock order this write against bnge_rx_flow_steer()?
->
-> The first match in bnge_rx_flow_steer() runs under rcu_read_lock() only:
->
-> bnge_rx_flow_steer()
->   rcu_read_lock()
->   bnge_lookup_ntp_filter_from_idx()
->     bnge_fltr_match()
->       ether_addr_equal(f1->l2_key.dst_mac_addr,
->                        f2->l2_key.dst_mac_addr) &&
->       f1->l2_key.vlan =3D=3D f2->l2_key.vlan;
->
-> Those are plain loads done without ntp_fltr_lock. The lock therefore only
-> orders this write against the second match in bnge_insert_ntp_filter().
->
-> bnge_open_core() sets BNGE_STATE_OPEN and enables NAPI and interrupts
-> before it calls bnge_cfg_usr_fltrs(). RX and aRFS can run while this
-> struct copy updates a rule that is already in ntp_fltr_hash_tbl.
->
-> If a torn read causes a false miss, bnge_insert_ntp_filter() catches it
-> with -EEXIST. A false match returns the user rule's sw_id, and no aRFS
-> rule gets installed for that flow.
->
-> The impact looks small. Should the comment be corrected and the lockless
-> accesses annotated?
->
+>> +static int xsc_cmd_invoke(struct xsc_core_device *xdev, struct xsc_cmd_=
+msg *in,
+>> +			  struct xsc_cmd_msg *out, u8 *status)
+>> +{
 > [ ... ]
 >
-> > @@ -716,3 +735,105 @@ void bnge_clear_usr_fltrs(struct bnge_net *bn)
-> >               }
-> >       }
-> >  }
-> > +
-> > +void bnge_cfg_ntp_filters(struct bnge_net *bn)
-> > +{
->
+>> +	ent->token =3D ent->idx + 1;
+>> +	cmd->ent_arr[ent->idx] =3D ent;
+>> +
 > [ ... ]
 >
-> > +     list_for_each_entry_safe(fltr, tmp, &install_list, base.list_node=
-) {
-> > +             list_del_init(&fltr->base.list_node);
-> > +             /* The firmware id of the L2 filter changes whenever the =
-filter
-> > +              * is recreated, so look it up again from the key before
-> > +              * programming the rule.
-> > +              */
-> > +             l2_id =3D bnge_lookup_l2_filter_from_key(bn, &fltr->l2_ke=
-y);
+>> +	timeout =3D msecs_to_jiffies(XSC_CMD_TIMEOUT_MSEC);
+>> +	if (!wait_for_completion_timeout(&ent->done, timeout)) {
+>> +		cmd->cmd_status =3D XSC_CMD_STATUS_TIMEDOUT;
+>> +		pci_err(xdev->pdev, "wait for opcode 0x%x response timeout\n",
+>> +			xsc_msg_to_opcode(in));
+>> +		/* the entry stays registered for the completion handler */
+>> +		return -ETIMEDOUT;
+>> +	}
+>> +
+>> +	err =3D ent->ret;
+>> +	*status =3D ent->status;
+>> +
+>> +	spin_lock_irqsave(&cmd->alloc_lock, flags);
+>> +	if (cmd->ent_arr[ent->idx] =3D=3D ent)
+>> +		cmd->ent_arr[ent->idx] =3D NULL;
+>> +	spin_unlock_irqrestore(&cmd->alloc_lock, flags);
+>> +	kfree(ent);
+> [Severity: High]
+> Can a live command end up with a NULL slot here?
 >
+> xsc_cmd_comp_handler() releases the slot bit with xsc_free_ent() before i=
+t
+> calls complete(). So xsc_alloc_ent() can give the same idx to another cal=
+ler
+> while this waiter still has its pointer in ent_arr[]. find_first_bit()
+> always picks the lowest free bit, so reusing the same idx is the normal
+> case.
+>
+> The new owner publishes its entry with the plain
+> cmd->ent_arr[ent->idx] =3D ent store above, outside alloc_lock. That make=
+s
+> this compare-and-clear atomic only against other locked accessors:
+>
+> T1 (old waiter, idx 0)            T2 (new owner of idx 0)
+> spin_lock(alloc_lock)
+> ent_arr[0] =3D=3D ent1 -> true
+>                                    cmd->ent_arr[0] =3D ent2;
+> ent_arr[0] =3D NULL
+> spin_unlock(alloc_lock)
+>
+> When T2's response arrives, xsc_cmd_comp_handler() sees bit 0 allocated
+> and does this with ent =3D=3D NULL:
+>
+> 	ent =3D cmd->ent_arr[idx];
+> 	memcpy(ent->out->first, rsp->out, sizeof(rsp->out));
+>
+> Wouldn't that oops the polling kthread? Every later command would then
+> time out.
+>
+> If T2 times out instead, xsc_cmd_cleanup() can no longer reach its entry
+> and mailboxes.
+>
+> The window is narrow. On PREEMPT_RT it is wider, because spinlock_t holde=
+rs
+> can be preempted. In this patch only the serial probe-time version check
+> runs. However, the semaphore and bitmap allow 32 concurrent commands, and
+> later patches in the series add concurrent xsc_cmd_exec() callers.
+Fixed. ent_arr[idx] is published under alloc_lock before the slot is
+visible to the poller, and the poller skips NULL slots.
+>> +
+>> +	return err;
+>> +}
+>> +
+>> +static void xsc_cmd_comp_handler(struct xsc_core_device *xdev, u8 idx,
+>> +				 struct xsc_rsp_layout *rsp)
+>> +{
+>> +	struct xsc_cmd *cmd =3D xdev->cmd;
+>> +	struct xsc_cmd_work_ent *ent;
+>> +
+>> +	if (idx >=3D cmd->max_reg_cmds || (cmd->cmd_entry_mask & BIT(idx))) {
+>> +		pci_err(xdev->pdev, "idx[%d] exceeds max cmds or has no request\n",
+>> +			idx);
+>> +		return;
+>> +	}
+>> +	ent =3D cmd->ent_arr[idx];
+>> +
+>> +	memcpy(ent->out->first, rsp->out, sizeof(rsp->out));
 > [Severity: Medium]
-> The L2 id is looked up again only here, for rules on install_list. What
-> happens to rules that are already BNGE_FLTR_VALID when their L2 filter is
-> recreated or deleted while the interface is up?
+> Can a stale response be given to the wrong command here?
 >
-> In the non-dev_addr branch of bnge_rx_flow_steer(),
-> bnge_lookup_l2_filter_from_key() can return a secondary unicast filter
-> (vnic->l2_filters[1..]) or a vlan 0 user ETHER_FLOW L2 filter.
+> The only matching is on the device-supplied rsp->idx, plus a lockless rea=
+d
+> of cmd_entry_mask. ent_arr[idx] is not checked for NULL.
 >
-> On a unicast list change, bnge_set_rx_mode()->bnge_cfg_rx_mode() frees
-> all of them in firmware and recreates them with new ids:
+> rsp->token is never compared with ent->token, even though xsc_cmd_invoke(=
+)
+> writes the token into the request:
 >
-> bnge_cfg_rx_mode() {
->     ...
->         for (i =3D 1; i < vnic->uc_filter_count; i++) {
->                 struct bnge_l2_filter *fltr =3D vnic->l2_filters[i];
+> 	lay->token =3D ent->token;
 >
->                 if (!fltr)
->                         continue;
->                 bnge_hwrm_l2_filter_free(bd, fltr);
->                 bnge_del_l2_filter_rcu(bn, fltr);
->         }
->     ...
-> }
+> The token is idx + 1, so even if it were checked it could not tell two us=
+es
+> of the same slot apart.
 >
-> bnge_srxclsrldel() does the same to a user L2 filter, through
-> bnge_hwrm_l2_filter_free() and bnge_del_usr_l2_filter().
+> A late response can come from a command that timed out in this instance,
+> or from a request the firmware still holds from a previous driver instanc=
+e.
+> Either one would complete whichever command now owns that idx.
+> xsc_cmd_handle_rsp_before_reload() only skips responses that were already
+> posted at load time. Allocation starts at bit 0, so the version check is =
+the
+> likely victim.
 >
-> Neither path touches the ntuple rules that depend on those filters. A
-> BNGE_FLTR_VALID aRFS rule keeps a firmware entry built on the freed L2
-> context until the flow expires or moves to another queue.
+> There is also a duplicate-response case. Suppose the response arrives aft=
+er
+> the idx has been re-allocated, but while ent_arr[idx] still points at the
+> previous entry that its waiter is freeing. Could the memcpy() into
+> ent->out->first and complete(&ent->done) then write into freed memory?
+
+Our firmware confirms token/sig/ctrl_sig/type are unused, so
+those became reserved bytes and type_owner is renamed to owner (only bit 7
+means anything), dropping the token plumbing. Added a NULL check on
+ent_arr[idx]: the poller reads it without alloc_lock and it can be NULL
+between xsc_alloc_ent() marking the slot busy and the publish. A duplicate
+response after completion is rejected by the entry-mask check. A stale
+response landing on a legitimately reused idx is a firmware anomaly token
+comparison cannot tell apart; not defended.
+>> +	ent->ret =3D 0;
+>> +	ent->status =3D ((struct xsc_outbox_hdr *)ent->out->first)->status;
+>> +	cmd->retry_cnt =3D 0;
+>> +
+>> +	xsc_free_ent(cmd, ent->idx);
+>> +	complete(&ent->done);
+>> +	up(&cmd->sem);
+>> +}
+> [Severity: Medium]
+> Does this leak the timed-out command's xsc_cmd_work_ent and its inb/outb
+> mailboxes?
 >
-> Depending on the firmware, that entry either keeps steering with a stale
-> context, or it is removed silently. In the second case, later
-> bnge_hwrm_cfa_ntuple_filter_free() calls fail, and the driver state no
-> longer matches the hardware.
+> After a timeout, entA stays in cmd->ent_arr[X] and owns both mailboxes
+> ("the command owns both mailboxes now" in _xsc_cmd_exec()). When the late
+> response arrives, this path frees bit X and returns a semaphore permit. I=
+t
+> does not clear ent_arr[X] or free entA.
 >
-> The new comment on struct bnge_ntuple_filter also says l2_filter_id "is
-> reassigned by firmware on every open". The commit message says the id als=
-o
-> changes "after a unicast address list change".
+> The timeout check at the top of _xsc_cmd_exec() is a plain lockless read.=
+ A
+> caller that already passed it can still get idx X from xsc_alloc_ent(), f=
+or
+> example one sleeping in xsc_alloc_msg() or blocked in down().
+> xsc_cmd_invoke() then overwrites the slot unconditionally:
 >
-> Should installed rules be revalidated when this happens, or should the
-> comment at least describe the limitation?
+> 	cmd->ent_arr[ent->idx] =3D ent;
 >
-> For reference, bnxt_cfg_rx_mode() also frees the firmware L2 filter while
-> ntuple rules hold a refcount on it. That refcount only keeps the software
-> struct alive, so the real effect depends on how the firmware treats ntupl=
+> That command NULLs the slot when it finishes. From then on, entA, its two
+> xsc_cmd_msg chains and their dma_pool blocks are unreachable.
+> xsc_cmd_cleanup() cannot free them, and dma_pool_destroy() would report a
+> busy pool.
+Declined. The timeout is 10s; a response that late means the firmware is
+faulty, so the leak chain's "late response" step is a fault event, not
+normal flow. On top of that a timeout does not free the slot: the entry
+stays in ent_arr[idx] and its bit stays allocated, so xsc_alloc_ent()
+cannot hand the idx out. xsc_cmd_cleanup() sweeps ent_arr before
+dma_pool_destroy(), so the entry and both mailboxes are freed at unload.
+> [ ... ]
+>
+>> +static int xsc_cmd_cq_polling(void *data)
+>> +{
+> [ ... ]
+>
+>> +		cq_pid =3D xsc_get_cmdq_rsp_pid(xdev) & XSC_CMDQ_INDEX_MASK;
+>> +		if (cmd->cq_cid =3D=3D cq_pid) {
+>> +			usleep_range(1000, 2000);
+>> +			continue;
+>> +		}
+> [Severity: Low]
+> This isn't a bug, but this loop keeps polling when no command is
+> outstanding. Each idle iteration does two non-posted MMIO reads (the erro=
+r
+> status and RSP_PID), then usleep_range(1000, 2000).
+>
+> That is roughly 500-1000 wakeups and 1000-2000 PCIe reads per second for
+> each bound device, for as long as it stays bound. In this patch, commands
+> are only issued at probe.
+>
+> The commit message mentions "a single polling thread" but not this idle
+> cost. Could the thread poll only while commands are outstanding, or back
+> off when idle?
+
+Intentional. It only serves the control plane (QP/CQ/EQ setup, queries,
+config); the data path does not go through it, so poll latency is
+invisible. Single channel this version and polling is enough; event-driven
+completion comes with multi-channel/RDMA.
+>> +
+>> +		rsp =3D xsc_get_cq_inst(cmd, cmd->cq_cid);
+>> +		if (!cmd->ownerbit_learned) {
+>> +			cmd->ownerbit_learned =3D 1;
+>> +			cmd->owner_bit =3D xsc_rsp_owner_bit(rsp);
+>> +		}
+>> +		if (cmd->owner_bit !=3D xsc_rsp_owner_bit(rsp)) {
+> [Severity: Medium]
+> The expected owner bit is learned from the same slot being validated, so =
+the
+> readiness check always passes for the first response. Is that safe?
+>
+> The "rsp doorbell advanced but buffer not ready" branch suggests RSP_PID =
+can
+> become visible before the slot contents. Suppose that happens on the firs=
+t
+> response after init:
+>
+> - The zeroed cq_buf slot is consumed with rsp->idx =3D=3D 0 and status 0.
+> - The version check completes with a zeroed payload (cmdq_ver =3D=3D 0), =
+so
+>    probe fails.
+> - owner_bit is learned as 0.
+>
+> The queue is never reset, so the hardware phase carries over from earlier
+> driver instances. If that phase is 1, every later slot fails the owner
+> check. The poller then loops on msleep(20) forever and every command time=
+s
+> out.
+Declined. The window needs three things to line up (first response of an
+instance, doorbell ahead of the buffer, stale slot with a different
+phase), and the stale expectation dies with the xsc_cmd it lives in. No
+closed-loop fix exists: the firmware token/sig are unusable and
+no way to reset the cmdq, so there is nothing to re-sync
+against.
+> [ ... ]
+>
+>> +static int _xsc_cmd_exec(struct xsc_core_device *xdev,
+>> +			 void *in, unsigned int in_size,
+>> +			 void *out, unsigned int out_size)
+>> +{
+> [ ... ]
+>
+>> +	if (cmd->cmd_status =3D=3D XSC_CMD_STATUS_TIMEDOUT)
+>> +		return -ETIMEDOUT;
+> [Severity: Medium]
+> Is it intended that one timeout disables the command interface for good?
+>
+> xsc_cmd_invoke() sets cmd->cmd_status =3D XSC_CMD_STATUS_TIMEDOUT on time=
+out.
+> Nothing outside xsc_cmd_init() ever sets it back to XSC_CMD_STATUS_NORMAL=
+.
+> That holds even when the late response arrives and xsc_cmd_comp_handler()
+> frees the slot and calls up(&cmd->sem).
+>
+> After one firmware stall longer than XSC_CMD_TIMEOUT_MSEC, every later
+> xsc_cmd_exec() returns -ETIMEDOUT until the device is unbound and rebound=
+.
+> Later in the series this covers CQ/QP/EQ create and destroy, MTU, port ad=
+min
+> status, vport state and event query.
+>
+> The commit message only says "Event-driven mode is deferred". It does not
+> mention that timeouts are terminal.
+
+Declined. A timeout means a response never came, so which slots the
+firmware still holds is unknown. Re-enabling would feed new commands into
+that state. Leaving the interface down and requiring a rebind (function
+reset) is the only recovery that starts from a known-clean device.
+> [ ... ]
+>
+>> +int xsc_cmd_init(struct xsc_core_device *xdev)
+>> +{
+> [ ... ]
+>
+>> +	cmd->log_sz =3D XSC_CMDQ_Q_DEPTH_LOG;
+>> +	cmd->log_stride =3D XSC_CMDQ_ELEMENT_SIZE_LOG;
+>> +	cmd->max_reg_cmds =3D 1 << cmd->log_sz;
+>> +	bitmap_fill(&cmd->cmd_entry_mask, cmd->max_reg_cmds);
+>> +
+>> +	spin_lock_init(&cmd->alloc_lock);
+>> +	spin_lock_init(&cmd->doorbell_lock);
+>> +	sema_init(&cmd->sem, cmd->max_reg_cmds);
+> [Severity: Medium]
+> With this sizing, can a full response ring be told apart from an empty on=
+e?
+>
+> max_reg_cmds and the semaphore both allow 32 outstanding commands. The
+> request and response rings have exactly 32 slots, and indices are compare=
+d
+> modulo 32 (XSC_CMDQ_INDEX_MASK). A permit is only returned after the poll=
+er
+> consumes the response.
+>
+> xsc_cmd_cq_polling() treats cq_cid =3D=3D cq_pid as empty:
+>
+> 	if (cmd->cq_cid =3D=3D cq_pid) {
+> 		usleep_range(1000, 2000);
+> 		continue;
+> 	}
+>
+> Suppose the device posts 32 responses while the poller is in
+> usleep_range(). The masked RSP_PID wraps back to cq_cid, so all 32 respon=
+ses
+> are skipped. Every waiter then times out, the XSC_CMD_STATUS_TIMEDOUT lat=
+ch
+> disables the interface, and the owner phase no longer matches the hardwar=
+e.
+>
+> The request side has the same issue. xsc_cmd_invoke() never compares cmd_=
+pid
+> with the hardware consumer index, so a 32nd unconsumed request also makes
+> REQ_PID equal to the consumer index.
+>
+> The code does not show whether the hardware posts into all 32 slots. Woul=
+d
+> limiting outstanding commands to (1 << log_sz) - 1 avoid this?
+Fixed. max_reg_cmds is now (1 << log_sz) - 1, so pc and cc can never be a
+full ring apart; that would wrap to the same value as empty and stall the
+poller.
+> [ ... ]
+>
+>> +void xsc_cmd_cleanup(struct xsc_core_device *xdev)
+>> +{
+> [ ... ]
+>
+>> +	/* a timed-out command stays registered for a response that may never
+>> +	 * come; with the polling thread stopped nothing can touch it anymore
+>> +	 */
+>> +	for (i =3D 0; i < cmd->max_reg_cmds; i++) {
+>> +		if (!cmd->ent_arr[i])
+>> +			continue;
+>> +		xsc_free_msg(xdev, cmd->ent_arr[i]->in);
+>> +		xsc_free_msg(xdev, cmd->ent_arr[i]->out);
+>> +		kfree(cmd->ent_arr[i]);
+>> +		cmd->ent_arr[i] =3D NULL;
+>> +	}
+>> +
+>> +	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cq_buf, cmd->cq_dm=
+a);
+>> +	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cmd_buf, cmd->dma)=
+;
+>> +	dma_pool_destroy(cmd->pool);
+> [Severity: High]
+> Can the device still DMA into these buffers after they are freed?
+>
+> With the polling thread stopped, the host will not touch a timed-out entr=
+y.
+> The device, though, still holds the ring and mailbox addresses. Nothing h=
+ere
+> does any of the following:
+>
+> - reset the queue
+> - clear the CMDQM_HOST_REQ/RSP_BUF_BASE registers
+> - drain outstanding commands
+>
+> Bus mastering is also still enabled, because xsc_pci_fini() only clears i=
+t
+> afterwards:
+>
+> 	xsc_cmd_cleanup(xdev);
+> 	pci_iounmap(pdev, xdev->bar);
+> 	pci_clear_master(pdev);
+>
+> The xsc_pci_init() unwind uses the same order. The probe path reaches thi=
+s
+> directly when xsc_cmd_version_check() times out and jumps to
+> err_cmd_cleanup.
+>
+> On rebind, pci_set_master() runs before xsc_cmd_init() reprograms the bas=
 e
-> entries whose L2 context is freed.
+> addresses. xsc_cmd_handle_rsp_before_reload() also writes RSP_CID before
+> that. A response the firmware still holds could then be written into the
+> previous instance's freed, and possibly reused, pages.
+>
+> The kthread_create() failure path in xsc_cmd_init() has the same problem,
+> because the rings were already programmed into the device:
+>
+> err_free_cq:
+> 	dma_free_coherent(&xdev->pdev->dev, PAGE_SIZE, cmd->cq_buf, cmd->cq_dma)=
+;
 
-Those rules have no NO_AGING and are aged out by rps_may_expire_flow(),
-after which aRFS reinstalls them with a fresh id. The teardown uses the rul=
-e's
-own ntuple_filter_id, not l2_filter_id, so state converges regardless of wh=
-ether
- firmware keeps or drops the entry when its L2 context is freed (no
-leak in either case).
-Persistent user ntuple rules always bind to l2_filters[0] (dev_addr),
-which is never
-freed mid-up, so they're unaffected.
-
-
->
-> [ ... ]
->
-> > +             hlist_del_init_rcu(&fltr->base.hlist);
-> > +             spin_unlock_bh(&bn->ntp_fltr_lock);
-> > +
-> > +             bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-> > +             bnge_del_ntp_filter_rcu(bn, fltr);
->
-> [Severity: Medium]
-> Can this leak the firmware ntuple entry?
->
-> bnge_hwrm_cfa_ntuple_filter_free() can fail in bnge_hwrm_req_init() or
-> bnge_hwrm_req_send(). On failure it leaves filter_id valid:
->
->         rc =3D bnge_hwrm_req_send(bd, req);
->         if (!rc)
->                 fltr->base.filter_id =3D BNGE_FLTR_ID_INVALID;
->         return rc;
->
-> bnge_del_ntp_filter_rcu() then frees the only copy of base.filter_id and
-> releases the sw_id. Nothing retries the free.
->
-> The firmware entry keeps steering that 5-tuple to the old ring until the
-> VNIC is torn down at close. A later aRFS rule for the same flow is either
-> programmed next to it or refused as a duplicate. If it is refused, every
-> later attempt repeats alloc -> sp_task -> firmware alloc failure ->
-> delete.
->
-> The update loop above checks the return value of the same call. Should
-> the expire path handle a failed free as well?
-
-Yes, on a failed free the firmware entry can be orphaned, but it's bounded
-and there's no host-side inconsistency or corruption, so we treat the firmw=
-are
-free as authoritative and accept the leak on the rare failure.
-We will revisit this when we plan to enhance free HWRM return values.
-
-Sashiko's comments were all Medium or Low severity, and after reviewing the=
-m,
- we don't plan to respin this series. All Medium comments have been answere=
-d.
-
+Fixed. cleanup stops the kthread, then pci_clear_master() before freeing
+anything. The init failure paths do the same once the ring has been
+programmed into the device.
 Thanks,
-Vikas
-
->
-> > +     }
-> > +#endif
-> > +}
->
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers=
-/net/ethernet/broadcom/bnge/bnge_netdev.c
-> > index 44637152b075c..de7320521a3e0 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
->
-> [ ... ]
->
-> > @@ -3433,6 +3442,146 @@ static int bnge_set_features(struct net_device =
-*dev, netdev_features_t features)
-> >       return 0;
-> >  }
-> >
-> > +#ifdef CONFIG_RFS_ACCEL
-> > +/* Called with ntp_fltr_lock held. Returns true if sp_task must be que=
-ued. */
-> > +static bool bnge_ntp_fltr_retarget(struct bnge_net *bn,
-> > +                                struct bnge_ntuple_filter *fltr,
-> > +                                u16 rxq_index, u32 flow_id)
-> > +{
-> > +     if ((fltr->base.flags & BNGE_ACT_NO_AGING) ||
-> > +         READ_ONCE(fltr->base.rxq) =3D=3D rxq_index)
-> > +             return false;
-> > +
-> > +     WRITE_ONCE(fltr->base.rxq, rxq_index);
-> > +     WRITE_ONCE(fltr->flow_id, flow_id);
->
-> [Severity: Low]
-> This isn't a bug, but the comment on bnge_net::ntp_fltr_lock in
-> bnge_netdev.h still says:
->
->         /* Protects the aRFS/ntuple hash table add and delete. ...
->
-> This patch also uses the lock for per-filter state:
->
->   - rxq and flow_id here
->   - the expire re-check and unlink in bnge_cfg_ntp_filters()
->   - the hlist_unhashed() check in bnge_rx_flow_steer()
->   - the l2_key and l2_filter_id writes in bnge_cfg_one_usr_fltr()
->
-> Could the struct comment be updated, so a later change does not write rxq
-> or flow_id without holding the lock?
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261201132011.2705569-1-vikas.gupta%40broadcom.com
-
---0000000000008dc55d0661f3311e
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
-qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
-f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
-oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
-BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
-ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
-AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
-MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
-dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
-dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
-GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
-MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
-BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
-wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
-IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
-KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
-pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
-YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
-qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
-IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
-bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
-dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
-bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEINTfAVbN9lZ7
-QT4tvEWG2qOaZF0WoApKb9EgFOmBCXrxMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIwNjA4NDk1NlowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
-YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBABF3RDNIUj6LnUgyVx1olKiYxWByuMmfTNUKYuOQteIy+xCV
-QjD7evW+hR+18P40RbxRdaJDwzmuoA7Ay5Y/O03uws1o0ittWAxQDIUsgcwb82CE70OejcvItt+s
-xUH5px6DnId/C5Ru4klAF3NueDg596MgV5uqxRhy6AkJkLmSPLfp9yCc00Gt5JGLtKuZ7PebGzsh
-vhEr0jawWkuqTAo5BNkXUdazVbbaFENNlUxgdg2N/O7NaGX0VIRXPwMruRDY6Wkde73XIa+AtR2p
-mOqr8tsMDeTP9lj1Pb8jIiCuntkRWrMpNgvXoB7/OKL3EbbhNHQ+PDxGw/djn7ZIJYk=
---0000000000008dc55d0661f3311e--
+Xin
