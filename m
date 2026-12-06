@@ -1,72 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576611;
-	b=HebJjm5+F04sMLVcqB8f5CYVj/BnV56zMFlktHK0mSbCMHKD2FjjIGx9TnF46lrkNMsX
-	 UHhJ8Oy6lg/9RP32CwdqBhyxuFpaepj91Rg56KJuMGBE8ivu89nJryHqjUVXG16rEOwmS
-	 As9ruhFFMaHB0fSAwPWC9itJqve7/YknwDlVYWGiHwie2K7Hy7NYJ4f48/3cIETx6kPVX
-	 3T2apOHk3ULbe4RujHTycKbWIzNe2I3UTTilkrYH4XTYWhQjTGRILl8Di8aYotwdzSfZg
-	 QzR0yJpuQSc0QNwdNSxKJ8SdccYvafDrOrnwpov+bv1iuW3mTYZNrAgsQ5CT8C/okhQ==
+	t=1796576792;
+	b=DSjmcLNqObFoij/EZ6D37krEg5reYGytlk67I3MZC/kkbdqcQJ9v1TeSkpV9FS8WCAyz
+	 XggpWJjjJtr6ff7B+tbWI2PbeG09JVwNFBNa4Eu3N9cMAOndKcNZfn2gHWll1lYWIa5H7
+	 KOhF3ZFvpSW5cK8tjoYG1O9ROpM2Dr0wkcWWJugddJAB27ST/M+YCYb5XwLMaIrI6jwQq
+	 Du8r95zvdHjvUHzS2J/BtIGpwioo0nNhtv8FuSeI/y1Lj3vzMAkGwczGFjF4viWme43wZ
+	 ofUjZo0T1Yn9L+tL5I184D8ot3JtrBjBr3wxiczfa+UtvtZTy1jRqeHwo3+qvb36mlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576611;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=f8PGSxmYBK0yCjFx5gejR0pUERzcB21zUfsGoLl8V7yBjt3s2TjY4MxsJWqKLTHeoqbv
-	 ZR3NR5pmPr9sNSzdhEAwsdFQ7X+y8vjIr7vM8cQ6mi7Gy7Og2gAx4mL7kpQqD+pnvzrUk
-	 hNwqpoooBz1fPYbRycKLHKSW6mGNQVIfQbJVr68jildRDk9dE1hOZlNLU7Gw2dW80hK8R
-	 3yXPLXNHoCJ+TsVPpNBBdwIQVxsACLVO+2cpAI9jnz566eNQlT96gjuuL7mWYiDvWOiIm
-	 D6tsZuQY2IuJ3PNdcVj9UOT1iz5sIv1yqGU780Y6tWZqV4w3OJqvOg4srl2Md07ULMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576792;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCWOROPQ0ZQHqM=;
+	b=C4ELvLwojik2vLgdaI+q+KGxoLoEzRau+pyxjQXKcAWXUF12KH2pDx8zTmaFNv9RJnuq
+	 EUMDyzGx+M4nONp+CfG+sECgQ9Y+kdHa2K4f6TC2NL4f0Q5mcZJVVoshzrJzGdEHkYM2A
+	 2YO7A6EMIkQ4CcA0W2nXrZ438kyWw83X4GHiYunG7PR1FexvslnqDa33ChyzNeeh/4Qaw
+	 ggoyfEi0ZWESPLLnB6Lyet2ihTJwA8WSPBM9U8Q9ZUZ0JI6MywwbI9ZEJFYVHwoDtSfbu
+	 aqnl4M+aqoJdc8uvj8Jz0+ZQ4Ans36dAZpfbE2+X1HqdfH3vg6zTNaOyjifJFIvCahQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aelBTO+O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=jasperhugo.com;
+	spf=pass smtp.mailfrom=jasperhugo.com;
+	dkim=pass header.d=jasperhugo.com header.i=@jasperhugo.com header.a=rsa-sha256 header.s=fm3 header.b=bIyTGrYd;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cyh5yYqu;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB71E606A31F;
-	Sun,  6 Dec 2026 17:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D46606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 17:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D46606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jasperhugo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jasperhugo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aelBTO+O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D141F0092B;
-	Sun,  6 Dec 2026 17:03:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796576610;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aelBTO+OK7M74GWjyy2dVdh25FWeYj0E0ij0/yXKKXOvKT55oy7Pr3/ZROEjn8KO5
-	 gG2ap0CUxROg7bi1ZTPlygtPxYf4AwQl7X5/r6V2nsyY1D0lXuJGrLsRiV/hc27NOL
-	 sIEZI/FaguiJTfS0Y7FC/CtY6P0y0CV3q6UfW9hHIDg5Sm36+E9SyedJjCsP2T5zsc
-	 pk5+CWg8LmVnw7GKKxydBybPyRjXUib1aqMyfWKe8tgpvNcUPCh9A7+PDbTtgXXZCY
-	 AT2JRIlJXL2JlZEC9xrEpUwSCryQ8k7OWrzlFJNjhs7Gn5StS/hVG/ebF5fgZZbwrN
-	 jOIKWTH9dQHKg==
-From: netdev-bot+sinfo@kernel.org
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
- ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
- alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com,
- zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
- ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 0/3] net: keep the TCP fixed-ID flags on the
- header they describe
-Date: Sun, 06 Dec 2026 17:03:27 +0000
-Message-ID: <179657660750.3307.5804082363620392286@kernel.org>
-In-Reply-To: <20261206165742.2696132-1-julius@bairaktaris.de>
-References: <20261206165742.2696132-1-julius@bairaktaris.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=jasperhugo.com header.i=@jasperhugo.com header.a=rsa-sha256 header.s=fm3 header.b=bIyTGrYd;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Cyh5yYqu
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id C20CE14001B5
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 12:06:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Sun, 06 Dec 2026 12:06:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jasperhugo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796576790; x=1796663190; bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCW
+	OROPQ0ZQHqM=; b=bIyTGrYdBsoFxD9YTrWOdFxzp7eIfUjHoALtYmkkkAntYzSW
+	8qlvgDwgAg9M7IXYXEyU2lXaFDDezeptvo1tI5e+ASCiQkO8mBUutNuBiBG4na23
+	F8Gm8fG1ppj9Ll+/clkexuijmu2q1Qzobar4YvF8hqnpsdKb+mJzLePjbzuoKD+Z
+	4ZPxJIEsR3Pyp3OnN0yyo5a6fIMDocPJaKSCpPVqR58INtT5Mm5OFnnF2KIAVHz5
+	6U5eDwzSWmlEhspIXNZsOWPdPgmaaQ+tgHqLRiUrTOlWvbl7H/0aNZLlaaiOjAzx
+	XQeyScJbfEcOX6gD/6sNdzddrySYASgrqe8SVg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796576790; x=
+	1796663190; bh=fw/HBu6r5rjdMtHuR+SSV8+HkRxySqCWOROPQ0ZQHqM=; b=C
+	yh5yYquyV+GowdZz6nTOsfERoc7CH9bzTFpOy5uRDLWKecKZ/uV5i7Wb0FMUJd8Q
+	TnYrjK8VAChWkhShxe9s/GVhpKzxFd+g7h/MbPelhDE45dHQL/yByfeN3jpxhKVm
+	ZLpzObkJP8Kz5ryMNeWQDvMqOpRbylR7LIVQfM4GWK/wzCfsT2h7NtxWnPfPQy99
+	L/buzgEZfri2PldO+13h9vLkfafVDADJOCLLENjtajCWDTiC6OmTxnyTCHMnx7Qn
+	50bkeYflj9hRWMGceeKDq4B+VDKnotlEImp4qbCKgbOyew6aBaNEj8M1pbdRXNvu
+	P/NTWsKdkfe0te5BfjTKg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jasperhugo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796576790; d=jasperhugo.com;
+	mf=PGphc3BlckBqYXNwZXJodWdvLmNvbT4=;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:T9pPrI80JYb49gZpe9SKvpVfg2MlQGjuRfPLNFBe1YyRlS6
+	jCjg8ulSXVF/VkZQsopDcH32HstAJ+4mSmt78dDzMPHG6kedKPO1FeE+FLVRiY4N
+	hlDG/4sZN5QOGLMICYcYgZ4SfphwC78J48Kk6A+f4eb++8AQUqLs5AWmYQozXDxh
+	43i7VucMCox1287nNIKnPa860AOJg0+1wfgOc1yfmV8QcOFPApmM7hiSATugLFuz
+	DuD0YvvSdYiPvBZZr5iSNbeS51l8fj9bYnFH1BzLFh7l/d2/9ckXqSu4y1pXKQRe
+	KNOO+06/2cX3lOp0DMzAVCECxLXZW6WCNlN1P7Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:/bFg4zPgIed9v9jxLP/inNHiaTwCgZCiprQQBZKcSKo=:6EThcUen1tywsLa9JN6V6JbLBO3cKlT92lDXM0OmaT8=;
+X-ME-Sender: <xms:FpYVa3sv0AFNV7raOV7c2ni2spieMbh0DsAUAgSsH_2untgAuCYudw>
+    <xme:FpYVa2YCi2fU-OgYC9bkgLrnmQTwhPKVK7McyMxN-0CY8dky8iQFDLl5YUAm9CfET
+    lvErV60kz25WoRQSPjSIJjyYHWneAdsUEndwqEREJkH5Hit31BR_Zc>
+X-ME-Received: <xmr:FpYVayUnJo5WnCtq1aFiWLQIf0FRbpr6Dufn3qk5zSmn_Yezajo7DhJhZIs1L4lGDvSiDJp7YQ>
+X-ME-Proxy-Cause: dmFkZTFL6EKr5b04/6uNj7mtw7S3tymzBDpbezb8H6vocVfAxLw9FLsSjekVsnOgbgg3me
+    o2ZValQrEHTYpT/oVKP7UeCbcgv1Crn6EX1b32WPnIX9CO2pRJgyP2P0JfT7hfvV02D7QB
+    GK26QZ36QoqSr+QFMBkSgb8jrWP2YhgiOuWruHz6W7iIwFbaOQFOz7VeoF+VoPOLNuQ5S8
+    WQpFLdr9UM3Gq3z7HRobaaW/q4pb2CKpjBw2fpJ6EY00WnTwrEP+b5Hp6hEU8sPR+EiwIA
+    XQ/jusu0ZV1qlDW6GrALaLBtFlxIcsFNPWGm0XGHuiHRdwWkPrYseL/t3YQA+egVdnIfZe
+    y5W2ofTf/KB3lGSx41jFZejm0dVktHw31p8NPj7eD343yFBVkBgrGluz5xFAhBq4QYoyLE
+    pSUU3cYOMYIuydJMW+wQDU+D3hyOagSpxkrTkgo4LzAik2PRgWzxCSYj+vMgjz66/F3Kq8
+    VAtpCPw8pmCnxGgMtECteMQ+GI4eJAeesQF0MHKksY1Om1EZiNyS14pbU+sRJ18WA9AcrW
+    gw4RL5ZRJ0fRwEJ9+47O5cgBIjHPyppjUaEo23vEkIZ424H8iiO4HWKl3w0EbHdkW1rf0+
+    JLnWSujXH5Nzo6+nXMfMbmaXqBIWshvdgjr7E7+KgMMCSTozS+gFviGBrB8g
+X-ME-Proxy: <xmx:FpYVay7UHZds_3oruhhd0IwNCf-mXbhW_y4276NalAitAaBoOYYEqA>
+    <xmx:FpYVa1heUX51lEk_JH2SlUnV3ZnBYBSDZjepWRcbor0N_nrd1pWKEg>
+    <xmx:FpYVaxczWt4LovnWheVctLBnWkkGA7gIW8W55tHlSbjvLlvrAQwh8w>
+    <xmx:FpYVaydzAPbqdMdp45l-xvAaZfulatDuKg2N-UL-3wOR2h3avdfSYg>
+    <xmx:FpYVa6ryo_xsPMMlPXqWoFqx85P-nvQYRE7q5z0BAIbh9zCFGEmI_TXq>
+Feedback-ID: i5b6648ee:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 12:06:29 -0500 (EST)
+From: Jasper Hugo <jasper@jasperhugo.com>
+To: da@citrus-it.co.uk
+Cc: netdev@vger.kernel.org
+Subject: Re: [BUG] xfrm: iptfs: reassembled inner packets end with the outer frame's Ethernet header (virtio-net, 7.0 to 7.4-rc5)
+Date: Sun,  6 Dec 2026 18:05:59 +0100
+Message-ID: <20261206170559.53728-1-jasper@jasperhugo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <57705a2a-86ba-34b2-e4fe-925dd1a87e1d@citrus-it.co.uk>
+References: <7d11f88c-64d5-8790-8911-0f8544503e71@citrus-it.co.uk> <57705a2a-86ba-34b2-e4fe-925dd1a87e1d@citrus-it.co.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,22 +124,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-Hi!
+A packet completed by a continuation may still reference the input
+head, so reusing that head for the next inner packet can overwrite the
+completed packet's payload when the MAC header is rebuilt. This patch
+gives the next inner packet a separate writable head when it follows a
+continuation. This fixes the corruption for me.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+-jasper
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Assisted-by: LLM
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -950,7 +950,8 @@
+ 
+ static bool __input_process_payload(struct xfrm_state *x, u32 data,
+ 				    struct skb_seq_state *skbseq,
+-				    struct list_head *sublist)
++				    struct list_head *sublist,
++				    bool can_reuse_head)
+ {
+ 	u8 hbytes[sizeof(struct ipv6hdr)];
+ 	struct iptfs_skb_frag_walk _fragwalk;
+@@ -1064,7 +1065,8 @@
+ 			if (skb_has_frag_list(skb)) {
+ 				defer = skb;
+ 				skb = NULL;
+-			} else if (data + iphlen <= skb_headlen(skb) &&
++			} else if (can_reuse_head &&
++				   data + iphlen <= skb_headlen(skb) &&
+ 				   /* make sure our header is 32-bit aligned? */
+ 				   /* ((uintptr_t)(skb->data + data) & 0x3) == 0 && */
+ 				   skb_tailroom(skb) + tail - data >= iplen) {
+@@ -1293,8 +1295,10 @@
+ 		spin_unlock(&xtfs->drop_lock);
+ 	}
+ 
+-	/* New packets */
+-	consumed = __input_process_payload(x, data, &skbseq, &sublist);
++	/* A preceding continuation may still reference the input head.
++	 * Give subsequent inner packets independent writable headroom.
++	 */
++	consumed = __input_process_payload(x, data, &skbseq, &sublist, !blkoff);
+ done:
+ 	if (!consumed) {
+ 		skb = skbseq.root_skb;
