@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576280;
-	b=SbjdrVxxHXjiKSmTi7oouxHkNZztSwTUDokaYvo5w63aDoTxe5Qas22Ih0Lz7LQ9pPV4
-	 JOJf2nVEjB4M1DkYChkCwl7uK3mhJnx4OBr/LjEUp0Cny2syDQM6gTwBVLXgiZA5Pn+wX
-	 MnX9xaWalx1mCdAzVxItN23BWFav2p3UgWbSD5VMRITQjE9eW8c9oer7tEHaxOTSxM13e
-	 oq1hOMbaO91QVKxvG8AhXVOfBIqCAw4BzxwuYG9iGLBh8CsU0yCAT3RfJHh9Lb1eyGwGL
-	 xLrdMtoJQrBuzssPi5Z1R4khjfve7BbkWaR75W9hrxIQikLQ4lvgZetJvdmYaWzNYhg==
+	t=1796576285;
+	b=QV7SKxjenRjF6D/SoqsDQOTfLtq+0B7iye7tsrJ14F98cxgwCHhTwWn0r6wJ9CCVJHh+
+	 NlXtzxVDCkpwImBpYzoDZGbsSuwaw/9Z1qyXM7712uwwHhq9Lwy3jFNYQRb/HWhJGD+fP
+	 cnP4Vn035fib5ABL0yQyffo1FBujFQNwm/ns1oMdBuaXgMTdI191bIZSFtFFDxu+1EyQ8
+	 G4+vrg5be0ok/yW59hsPvOuDlDcOHgXvIiFp8isUrpSqTiR/XpcTflNKyzQ4r1u+lBnY/
+	 YjvlPeeczZ0G4baI0BD9miXkNOmtDkeLzvSVV0jQorp+ja2c8ge0ELZp5gQ0LaiHBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576285;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NXfAL5JgokjlV29Het1vff1KFyJItQJ1TV30bC04ssE=;
-	b=TDiV4LjXf6v7hYaCr2dW7/EKV1bLVO+Fg/wa2SS4vIupfwAFwRvRK/PCZTtrZjPS13+D
-	 gjIKM/ErnBYNl2NWCA+QvdXaozKNn90Latr+24scLYVx6+nm+wKtynYlvWR9IIZG/z1LT
-	 qzqLvba8q2XGswm3E0KteZvfMNuSQDY1fsotXozkuMlmWLANs3WsVqsIv5Ln8VXKSQ0MB
-	 PncSzpDvqSzg9lOG4maKtJJdtq0+VTiFYoAkkkz8v4bU8IC1hi5qHvakDvYC7CczGguLf
-	 lbE9tGhxib8QAMWfEcRBjKz+tRIJj6ljzKTF9GQhXUY50lbqU4OBAaUBFOI8ZhXu1sQ==
+	bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
+	b=D0190b6o5qd41fOIkr+8ixhXvOS4Rkf8JmKVSIr/+tnBDL6HUHc1+AAvi+BfwQoef06J
+	 9Ds9/BJt3S+A/Wy+rOJ9e0NWpZkZsKcOT6K3Gjm6SQozplV3+JSMT3g3Br5s3ijQzSKOM
+	 QU+IuyVG7VkRn5JRRJPC8Bno1tw27HEkwAE2k48nRGMiwOue78DcAp6X8vY9Ip0pT0gQO
+	 ekH9K7BH4Vsg3ejwxrITkHMv0z9ceUrv38SSaXd5YM+23IHUTu9Zqq49i1clJtqCD/H6n
+	 lcMi7qvzDn4jpJMNh0EL0JNGC3H0kmRB+D/2qiYhZp4cMxzLwa64cpCzZXaQTWBMPyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JR3NAkga;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDD0606A33B
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDD0606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3008606A683
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3008606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JR3NAkga
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1078131f8f.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:58:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so15153185e9.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:58:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796576279; x=1797181079; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796576283; x=1797181083; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NXfAL5JgokjlV29Het1vff1KFyJItQJ1TV30bC04ssE=;
-        b=JR3NAkgaiWFFlDix82XpkolJXJ/lRMtcxWQUMW5XXEiC434d4t8ouIjE1ogqpzWYXN
-         So0XCE51Fzzy4jK8xriLh9lG2p7a0pwhxv9kRtk7kF7JMBCOXViE1lmHUmclTlfF5TKk
-         quU29ts8ayX6TmJgP/FzXtCkKS4/Iz4o6T7l+qYYnsuJ3k040bAtoMHRPTBull8iAgDb
-         X3Y0VVFzH7GeIlqGFdm8JK200AI3PDXrlKFd9QNnciayFeS2k3YtlAliYlxYzm/1nhvF
-         9BYD4W7JI+DkmtGAfYHBvVcA7oUg7NK5T2ZVWK40bAk+RVfpmIsIis6eLLShr9CSbV4P
-         TJkQ==
+        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
+        b=rX5WzSxsGYYbS6GoK5GWYGlBsGdK19+Jlacx05YFZ5ihKYb0D0svFhbzMKInuWxFJ8
+         nUh/KneVI8r1hKVue+u6Ctk0yMTZlfYnjKUk9xd9f9wv/SqbTghL7fLaRVC1AsVktw0C
+         x9SgCtnhZq973VocQfLZ44XN0TNQAsKTmTBnxD4ng+oJA64EN5VNET7mW3sGmUAhRW9F
+         Q9rsSLj3hMDx/EyLZFIHeYnOl0NOne61dGzz1akpYzYtXufUojNjgepX9QvHB0k8J6Yz
+         pMZMf+tEb86vTSrfARo4aBpCDlLEAUa0+hSCXVZ11hNdO8qfn8XxlGcN17WMENOdtxm+
+         vUSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576279; x=1797181079;
+        d=1e100.net; s=20260707; t=1796576283; x=1797181083;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NXfAL5JgokjlV29Het1vff1KFyJItQJ1TV30bC04ssE=;
-        b=IWO4TWvir0Lz4N1UC4M8Pc9NSY5OBlAzvgpcAdnBweKK0OpuMdSi7eT7w91SyjKybi
-         Y1AvAf+nZPvVdD4rikgitHUSecgrHkQgV/Ik9jgASJ6y/tKJf9OlFMCtBptiuCtx3jFr
-         H+nqYODoDK5ac3TwDVLcrIrNxLjWcvnXz3VpW+GwVZ5nlAZm6bVe7gJTX+yp8uJOY6RR
-         AfgEoKS6b4W13l9R/YL9A04dIZhI86UUpCyOyON63XQFX5GZZb8mmWncjQYJ3WQH/6qL
-         GAHQJmfXO6HO5gGcjh6+1GH2I3shSNMa1bKxtVPUl83YbQsT7qK5kd5DXutyvX4pGxqK
-         RjSg==
-X-Gm-Message-State: AB4q+uEGkFiPlzcv7jN7Tse7TGrMqhuLCXDqFiWH+mn3DzzY61E2olwI
-	ged4MbBZlp9R3K0xE39Xu/v0XvsVAk53/yQakO4TtAY3Fjnxg9ST8V8I
-X-Gm-Gg: AZFdTZeQbqrCYhe+EVT+HPfjKYHjILGuaeuwT9Lv4oSpKsLzujirrU1+IKB82Mh4iae
-	cYPFgf3mptO4Z5cF66alTHI3TCuJxS2fhEbHRdukkZEm0yM0ZqiW3tMFKw40clQ5YptSke18AIw
-	p1ybPcQARJCxg5XL3XepQ6D/6MDOYjrL+mPwY197y7JAW3zFwKGE4KiG01eTBSgXV9vEaSHB76n
-	BqY2PzBOeMJkpbbqxUUVB/udGnWV92DdOgUhcQaDc0LntqE8AwDaiNXuTKzs9tNIpLnx9QAXF9v
-	VR3g8n8l7dERZFe8F+BVAAa6JsDw4zrtV5ofukwm6s0WyczyLYb7yklYmr73RhAUIrMB5Uq0Jls
-	tEzJd3WT81AXRxbNM5wEbliYYi0+IYI9wZ4fV0YPor1ua1HYm8wwWDexrKGwrjetWX0pGjxi6ew
-	WVRZXzyGqlSQ+001W8zqhiCFqCoXE8RzGqYX393qGUZjEpylzwZtp5TKdWk7gevuw2DG/sCbLQT
-	XqBhUxnJxK+YCWwukXS2RrCtwm15zVV+RnLIZpIkA+zBJZ/xLhGD856gz1P0/F5T112wYAEyRSo
-	2b4DGISUeu9ov8OSGX9KvyWXxQ==
-X-Received: by 2002:a5d:6f0e:0:b0:4a7:a7d2:eb45 with SMTP id ffacd0b85a97d-4d1ebd964b4mr15209599f8f.44.1796576278691;
-        Sun, 06 Dec 2026 08:57:58 -0800 (PST)
+        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
+        b=BwTxL9tj9N2QWPCE0rq/toLSF4DOjDkPceX4xrUdv7mwbvlBDaeM3qmDWCMQ6G3/de
+         elyHCMTMURy05oWIR3z4IW4MfCQs8uV3lFYMZ6F3ENBZCgdrpj7bG4i2E0OTD18mmK9l
+         TUT5D0cBlVobH5nHrBuymz+8WDPMMGaNHHk6lHimYH7SIyYe2LmPw+J4RK1hXtsVLhFX
+         1k9LiwvMlkB66AKf6il0WYWUZdaMZu5P5uok//xlkoTgG48xaBUr2hKR9rd6zrpS4Oua
+         aPDX4brkQDD6sDdZgRP76igF0t8oTPxE9lp5BdxasiXYdNCKKTAj9lYAQD/tZkwh33Wh
+         c1zw==
+X-Gm-Message-State: APuU4Z9ZS0mHkmhaPa8w5UnEhOPwROwbBTKFgQr/cPYntmeOGTMqDqA2
+	hi9w6nTAZQfmr8t4050G/pHBrtYrlReRsAFK0cccehvXbfsmaJ05AOEp
+X-Gm-Gg: AZFdTZeHXIT6fPnovjzLmiHrANIspHFPKjdABvnJnHQ3xcjmPYanAdVSNkjYyyOw+BU
+	MQ68JeQlrwFCXbQwk2HmPs7wCWTmB2w7UNUlqfKcTYBBTB4qhAdhvap1h3mVBrdXUAr3U1eziXF
+	RuX8arPcvBR17aGXpGGlJS3Gq5VtZTEPa0T1XI+kHOdRVWXTsgAVwAC7usjppd1StFOkNyMmprY
+	5nl88M92J7xOpcnPuorkpm7eZ0adEgm5Ec08/R6DapedR3WlbOeUYrfL+OYCsO9oF/0E5tfAaTy
+	xAF7ORycL6/hfPWZVx2vAomuvHRPC59qWiAMiQwve10524rOLYzo6gMZNPZ3+gykBwxfFqtdHaM
+	+PiBAFvBgpad/TXkYbkGXStk/ug33NdJXGn+jqGZ13GYwnL9tjv7VU6oDyefALUq+7BKsr2lfjf
+	bTnfwHulfDg3EHMAUmRfWdClZATvToRGOH0UyxdCmNHh9j+CAk9KNBrzEVWR4c8e9mi3pkDa70H
+	nZIeWCEJbyre5p7fhhIG25zvwQTZvbtIIH02lUzaTtrIcnYAIP17ESc+x6bBPQJKOtzU1Lt773F
+	Eoq4O5YxqrXcrh+g57ew+JfhsP8G8egjoY7a6cHswm6lDYZI
+X-Received: by 2002:a05:600c:4595:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bbeb8ce499mr162865885e9.6.1796576282932;
+        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm17248991f8f.46.2026.12.06.08.57.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm18851463f8f.58.2026.12.06.08.58.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:57:58 -0800 (PST)
+        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: Jie Feng <hjf3108@gmail.com>
 Cc: netdev@vger.kernel.org,
@@ -98,12 +98,12 @@ Cc: netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-Date: Sun,  6 Dec 2026 17:57:55 +0100
-Message-ID: <20261206165756.71197-1-wafgo01@gmail.com>
+Subject: Re: [RFC PATCH net-next 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+Date: Sun,  6 Dec 2026 17:57:58 +0100
+Message-ID: <20261206165800.71217-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSVZ+NbE62q_3SNxzp1yXk5CH=ODVBk9JmzWukv0WKp0qA@mail.gmail.com>
-References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-2-wafgo01@gmail.com> <CABOQOSVZ+NbE62q_3SNxzp1yXk5CH=ODVBk9JmzWukv0WKp0qA@mail.gmail.com>
+In-Reply-To: <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
+References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-3-wafgo01@gmail.com> <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,20 +117,107 @@ Content-Transfer-Encoding: 8bit
 
 Hi Jie,
 
-On Sun, 6 Dec 2026 at 15:22, Jie Feng <hjf3108@gmail.com> wrote:
-> The block does have more interrupts like the WoL interrupt. Based on
-> vendor sources:
-> SYSPORT0: INTRL2_0..4 on SPI 96-100, PHY/WoL line on SPI 101
-> SYSPORT1: SPI 102-107
+thanks a lot for the detailed review. All of this goes
+into v2 if not written otherwise.
+
+On Sun, 6 Dec 2026 at 15:57, Jie Feng <hjf3108@gmail.com> wrote:
+> > +#define  RXCHK_BIT19                   BIT(19)
+> The vendor driver defines this as LLCSNAP_HDR_ERR_ACT, bit 20 as
+> PPPOE_HDR_ERR_ACT. Better to give the bits a name instead of an opaque
+> "BIT19"
+
+Done, both have names now.
+
+> > +#define  RDMA_RING_CFG                 BIT(1)
+> > +#define  RDMA_BIT2                     BIT(2)
+> RING_CFG is a two-bit field (bits 2:1), so GENMASK(2, 1) with
+> FIELD_PREP() might be better for this.
+
+Done.
+
+> > +#define RSB_FLAGS_OFFSET               0x0e
+> > +#define  RSB_FLAG_ERROR                        BIT(0)
+> On my side the first word RSB is a copy of the descriptor status word.
+> Can you check if this is correct?
+
+I think you are right, it looks like rx_status_len in struct bcm_rsb of
+bcmsysport. The flag at 0x0e was my guess from the vendor binary. I will
+check it on the hardware and take the error, SOP and EOP bits from the
+first word.
+
+> The upper half of RDMA_PINDEX counts frames that found no free buffer.
+> It report its delta as rx_missed_errors.
+
+Done.
+
+> A frame longer than UMAC_MAX_FRAME_LEN is truncated length and
+> delivered with a good status, so this check does not catch it. A
+> possible fix would be to program UMAC_MAX_FRAME_LEN from the MTU and
+> check SOP or EOP for a frame longer than the buffer.
+
+UMAC_MAX_FRAME_LEN is set from the MTU now. I also forgot the FCS there,
+this is fixed too. The SOP/EOP check comes with the RSB change above.
+
+> RSB_LEN < NET_SKB_PAD, would more headroom be needed so the networking
+> stack does not need to reallocate along the way, such as during
+> forwarding?
+
+Yes, the buffer has NET_SKB_PAD headroom now.
+
+> sysport_writel() is writel_relaxed(), which is not ordered against
+> normal memory accesses, so the refilled descriptors may not be visible
+> before the doorbell. writel() here might be better here, then you
+> won't need dma_wmb()
+
+Done, writel() without dma_wmb().
+
+> This can race with sysport_xmit(), which reads tx_cons and stops the
+> queue under tx_lock, which isn't taken here. The
+> netif_txq_maybe_stop() and netif_txq_completed_wake() helpers might be
+> better for this
+
+Done, I use the helpers and the tx_lock is gone.
+
+> napi_complete_done() must not be called with a budget of 0. See napi.rst
+> Try `if (budget && napi_complete_done(...))`
+
+Will do.
+
+> The TDMA stalls while a received pause frame is in effect. The wait
+> then can be exceeded, and the teardown done before all the TX frames
+> in flight are drained.
 >
-> Could be added later when more functionality is added
+> A UniMAC reset pulse with TX/RX disabled ends the pause, and the queue
+> then drains.
 
-Thanks for the numbers. I think it is better to describe the hardware
-complete from the start, so in v2 I will list all six interrupts in the
-binding. The driver will still use only the first two for now.
+Thanks, I did not know this. The stop path does the UniMAC reset pulse
+now before it waits for the TDMA.
 
-Also I noticed the example uses <&phy8> without a node for it, dtc does
-not like this. I fix it in v2.
+> Do you need to clear bit 20 (PPPOE_HDR_ERR_ACT) here also?
+
+Yes, both are cleared now.
+
+> Magic number 0x00a00020 here, if you can find out the meaning of ths
+> bits, please use the names. Same with the other magic numbers in the
+> code.
+> This seems to be related to coalescing, so you might consider adding
+> support for ethtool -C get/set_coalesce in a future patch or in v2.
+
+I will name the fields where I can find the meaning. ethtool -C I would
+like to do in a follow-up patch, when the basic driver is in.
+
+> Does this need .ndo_set_rx_mode?
+
+Added. For now it handles only IFF_PROMISC, the multicast filter (MDF)
+comes later.
+
+> ether_setup() already fills in these.
+
+Removed.
+
+> Printing out the rev using TOPCTRL_REV_CNTL might also be useful.
+
+Done.
 
 Thanks,
 Wadim
