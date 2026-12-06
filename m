@@ -1,109 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598309;
-	b=Oeq7y1zesrJMFXtI7PPdHAucoMerCzuHxE1fE7axvlegYfET99UkJKBBOYFq6zruPMOz
-	 MM6/LWJW3hzOH5dD3iXfp8hN3rOQh+DfGvdBgLH6gonSz79cD9IF/voycvBCFgsmGYvAk
-	 0QLWi+fJvjJtkTph2ZpwqcHhVwhKnTq+0QHyi5YTi/pqhn1su36dj2F+NVYeIz9UvnAuo
-	 19dXsRrc01r7mH0ceVgKtOTd+RaOSSc42E/opqn5EENdzpGRMyVgSNJbEMuhYBAccy3wH
-	 rARjaGOy2GSpL0bbdZp/RSpy/kNXwBwQM25mn3zJ3lB3VKXNegJ+6Tk24fdZhkq0j5g==
+	t=1796598319;
+	b=syoLGqwSB42Al+F7F/kUUVLgzS7IMB3H0OYD0V7fOLMSveK6oyApQxl3JCCjC/nnB6x+
+	 vTiLwPOPuNglLei4tqQDG8th+F2bRh0h5yTUafYRLVyrofqohCkuuArv+6E5LUKAUJ66A
+	 S3OqJvZbBZ+CmrbK5DxpLZafiRNS6ifeno0x/GsP1o52pDwtdkSWZsUpxa3JSmnzGl2xp
+	 kDk+USBuPYuvg11Mq2pcN84jKBGCSGm6t660ID+jkT439+tzsHVOKkylvFk1yUzXS90Q1
+	 ctO7NP1UzZg32Ha0xV30b0TPMO061UYcIvDuG79483qTRLH71V7g+WSOErjaVkWY7uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NNB6v0HEVWLkPx+Y3AzZ6Z9YEEafmPtd1O6R698E/Wo=;
-	b=vaP277hc8O43ePAIa1HpuGNpULA/ywSEOHgebNIANCXLBqlc31eFoT1Tv4oHfVLbN+Sm
-	 ZL3RnwZZJWlzc2uLhVR0yHWNULO83tnUd5b0TtJdIUToSvaARQyifFIxvJxgXki8YqJY4
-	 SM2arT43uXG9utZ28FhBVt54bZGFoYO2nhyIiTEktLHjdoiwYYGVcLnalg4MKo1ged5Z6
-	 bESxIBQICnEQ8o4wGUrtjf0A7+nQi8O1x0y5Vu3u2woJ5027JxSO+OwxGYpJl7UREAV9M
-	 2KO4FdKrWb0sppVLelgZ24A3wHcZjz5w6Cf+2Dmp8VxALou+gxR4U9j8QtcuJcVKn7Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+	b=kzq8b1o2U+O7LA/SnU3CXwZ78wCP6rGnskVD+/XGMGoOK3+BZU5YGNJQIX4OWVdheOrt
+	 IpwPFgSCh2hin31oqj/gWSe5Q6Un140xSwSUJIfjWWV90+GI6vVlMxpJZOt688ZRCC7y1
+	 cYYHNxA9B2+e40m/fKJjr+uQsrzPW8M51p4vCnAXMSDX9us7Z7UjcVw6XBOssywOZOTSm
+	 RCas1OaWd6oZ0mCAmzoL1csLG1k9IbFjRHizx8r7b1+6wE4hXIBUq99i6wq0KFmpmDflb
+	 E68++5VsSdQe1rFVFgA+bZpir64iDkZ9UR+dtfa+XgzZSZVMkNMWeFlBIVLkzdOu+Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=z4RVptwb;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sOj9TsGJ;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B04606A33D
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 23:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5B04606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70BD60A381A
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 23:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E70BD60A381A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=z4RVptwb
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2913888a12.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 15:05:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sOj9TsGJ
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5336a723adso198837266b.2
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 15:05:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598307; x=1797203107; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598317; x=1797203117; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NNB6v0HEVWLkPx+Y3AzZ6Z9YEEafmPtd1O6R698E/Wo=;
-        b=z4RVptwb0STBG8oM62yKbuwEP/Qc+lTuJECiYik2A+RDVgjk/nKRJgRnlmzOjxfmuW
-         7GRDG9Hi+GRy8OKGUmCXzfjYq/VhfxQrSws3FDcnTM0nqzwVp4aLdooE142jAEC59rzN
-         pWlAATjuR2AM+LBRRVAg+TQNVDfBbwmeJHnlejbWrnaC1x7h8MKodqzddHGMse6aWEom
-         AyKq0iLkVIiRTg7N9fvZFg8+F06ueSpf6++QgE8jTsh8NB/4H4uL7bAlQyMOxaVNIYLS
-         RkAc1d4jVu8pQEhuRIYb789i3rEPVFxcoPBh+2592UChvqK/x76AAj6+bgf8onybIujb
-         z9zA==
+        bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+        b=sOj9TsGJq2MccuCxs9Y1JIvRmb4hifuHgJ/x7h/6mbleMbEerF2hDa8jxCZrCvyi6D
+         VsufIl5bjeZRwgZlB0v5muHr+h4qBbAaVq6FOO5uTTj6G9X3jCZeRmod5ymgJmcJ7ins
+         YpTaU5DYP1CznmIpTy29Zx+FaeygrdZT+2HMO0/p8ehQotiXLSLDxbkZCKCgctQCbkFN
+         gQfmYOnevaSpdy98GqjyNi82dOlTEXdsWe/Znq5oQiIFCmK6UKsrzy7F4/LnYVTOL5lc
+         JEOAedBXhYn7Z2AVGAJZbo+KtYo7hmOnP1g8ny5Mnult4WpEhqSqcv+rV2jUbmKNFR0x
+         yvCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598307; x=1797203107;
+        d=1e100.net; s=20260707; t=1796598317; x=1797203117;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NNB6v0HEVWLkPx+Y3AzZ6Z9YEEafmPtd1O6R698E/Wo=;
-        b=qwfEsL/TVxFG/YXWW7Y57wJADBbBsucQbO5UUyXa+fZAWMr9bZSanYyerZIFZ2UE34
-         ywZ6GmDKuMTPlGUOnTM7ENMfmMdpzIb0vCjJOpEA7aJHLgVL9qK8b18FN1T4PGwkimoa
-         gsdKwMRSv+fa4iKnhVaOOFFEW9MbxmTH8JqQzmX6iG+5sNyPxCwCriJDyN304oSeCK71
-         QgmwFqEOpnuALFBo8wmkTKLGacyOq1a91Z+c9QZBCtvdKnZEDBqzQHKrIOsyio+rQ/7D
-         1c/DZk+75MRb5Wga114M2bnseR/h3JLO22AjrogTJ/gb6eAhVPVIOGVJDtniAJO3RSvi
-         dA3A==
-X-Gm-Message-State: AB4q+uFpFqehEVwmuCFYX93smRsUDGbU9Y1Tp38HzKTMTxcpTR752q33
-	ooD04t0zbEMpDqjQpkTMOoGyv8Nq17kQWBNIL/vJ00uEsiuMzz8TmIrVFW3C7PT06lAaQzzqCB0
-	+nJ2bPCDj
-X-Gm-Gg: AZFdTZeF1xnPCZ+yfaeRgbwIVJfiJr1mtlox1UfG4wvkDAfIMT1XXs+bNWxiNwFA0bJ
-	IwfpdDhQvsghWwm/Jsi+1+Wm/NKEOS21UpYBT7pfjS+qcxxUqGhBMUPWEjp1RKkGjmdC+4tJoVA
-	JB9ztIwogDTO1A21stVuYwHCdu+5M5oLpwL7gtAP0X+MxT0ztBz+8KEiUqZrzz8+gEDquYas5EH
-	dOGPhhbrkxAZYYRO1LsWoHRjhL3ZldliR6qQrNWgMGdMODIclwVQl7z/JW4RLIMziCD3WL2xs0q
-	Q8o4PSXv6sCO20TQMgLH1+kLJ1b5h/cxCphUpARz3cHgDR750dKZnaajqO+XX7kZF9eBVc83Gmt
-	B9uGIXsiGmpgawIjofmOYPO6RA5xJympOmtZpwZQlogcpa7mQyI1V0lEVxCWj9L+pEusawWyXSn
-	vWxy6DEQ7XmepPt3FlW3tkg0EitiugeaUEE4DBRFrCAY63wFegGrMBeEvP4sqTKt5PEj1DTondt
-	YSOx1LNWAxISwCvX3ksWuAcvQIC4cGAetX8BY/unjwd4Mv0p1LFssaGZ8/4agFdr+zk0M8AqRbG
-	cIzv1s1fAKErSykZdvNLtdYP+A+5J+nfEqwcHgIjoHxuXN7oIGR+H8/ini70UH88Cir6Wzi/+mt
-	fPhKeNOM1Uh+tRbra6wUwjY4qU5uMIuMjxr4CW8vBb6zgaR/63qpaLRJp21ZMCgbCy5Z/Sr+bw3
-	4xTKdLybzfICSZjqH5IL1wFswhesYhV/jvVPx6t7zt/4x0s/Yks+5SjvIpJnPy+0yqfe8CYGbfM
-	M4wyiB2EO1w93BVfH1yUfNMQxtm3U0aeA5hJ+hp2uqN/msd7VAjws4BT7r8fHoDNtDWxlOfqda9
-	7DGDopY6F2Kcxi3H+UkvVlZjskwaP4JMYIAw3XOkDeA=
-X-Received: by 2002:a05:6402:5d4:b0:6bb:1309:f0b6 with SMTP id 4fb4d7f45d1cf-6bcc04e5214mr4867328a12.1.1796598307098;
-        Sun, 06 Dec 2026 15:05:07 -0800 (PST)
+        bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+        b=PXGPVFnNZwgNSO4ZV2C3eiRX27T6SqQHvpZxpBHmiIahhG7nSjWn2WuZrRStx0iCRB
+         iQKnuXmHeDmXZ2sUYbNHIw5iPElpkifGcHJgtyzCmkfYIyJtg+KdWj/DKTmXphacbjJZ
+         K5Ofxa/BAMuCgePI5RcvazO0p5HGo8/hBgB57CcBk7Lnp1XmB9M0ZROiLpZFQ7ukEZzF
+         7xFctjObtsSEZjqFmxTWaZuXktWzqaV/L8esP3s/KBSSI7f9+LDZLuswvSKQo1mKQYrf
+         zLB2+f9X95FDVI4NS4D5N/2uTkp+5q1Itxantu4Z9VzsR9dV5KbxvBuZ51Q2dqoK69pd
+         cGNg==
+X-Forwarded-Encrypted: i=1; AL+hErH3x+kfDt7RNuh25Ye8BKWB0eTghTsCZS3c/ynWgplsIQoR+Wm18Rzj5OVJHaJ3ffhaCo28zIU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fXYVPmp6ktf9L3wYe0DcpVy1rCisZf74nO7M5BIiBP6+ghA2w
+	f8+HWT8+pki1KwC2UxytMZPj6hqs9REpbjzTkBSOuNHToMrE3O5hPFRIhwMlsXiFGw==
+X-Gm-Gg: AZFdTZch9E3BOIydNFJa/xGEP8yNwfgmp3EfgqRbuJvog9acjnVHltr7zEaA35xUKsD
+	jl/jX/MsEh9wFn9v9zV2KUrzKsWM7hKMS/AMpaPCXSkpgT/OYEJu5ncLjQ0hlfhd08HVBWvltNk
+	r+Wfwuv2vm358wGPwWMwm9anXLSDh72KRkPpd244xp/FjGh2gn80bBVXe605AIsC19c1j0IykHc
+	NR8/skxI/xYl4kR6NRZriuwGuAtqprTnnf63aBhisYxCemokm1y6+J3+z9AsIo1du53mRMGh/lf
+	+xS3/8V33cqbcy1s32WriF5mWXzvEHx9h9FL6UF2xnxnimroERiu5XrVyQw8cpe5TSF4LH3h1A3
+	vvQ7msPzdXPHoVQocn0cVqkqu3VBDUt2l1B/A6Fn0K80S1s8mjhazEdikzi7OQuNIfgarmXMf9N
+	biGdmHagoJqjTx1a/sKfI0Kr4LgWXtGHqDtSUK4vZPibzOKWCw0uVEtA+GP45jcFkZtZE/xIQrS
+	jlE11oY2THJB4Vp74suYXJHt13neCRLHFyfwpsykmikRYVHmUGhfcmhLQFChfUfLYpGUrdMalNE
+	NuJnVOEokTlfE4yjboU5lIkGvXv075bcNxzybMlFYjl8UpS81la9J+3hIbGhzBWi5B+H9tde6/J
+	eF2HNseZytcsYcvOEz0U/znH/2RqxUvuCZ/fxv7sTwqZY4THFLr/VoOe1c0Dv6UbetxpgwkXFOR
+	WBFZb9sh+mbw1uyj1pdWdbQzwBxw+s0w4IhriaPkSKMuUf4A4oz/IC07IsHgQr6ILoK3jHfdiys
+	8O9jhn7ExwoE1dxK9FM/q0NEgSeOc9DS/uNFcO20utp7ed0wn70qU75bzKVi+OdKkMGCEbhPYLq
+	aw08S7KY2A16mGC6lsgXYbP6iyWFOmUI0P1HVIxgrvk=
+X-Received: by 2002:a17:907:c48c:b0:c42:2f4e:522a with SMTP id a640c23a62f3a-c52624d3568mr549624866b.25.1796598317525;
+        Sun, 06 Dec 2026 15:05:17 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbf9dec5sm2620414a12.8.2026.12.06.15.05.05
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm369946266b.42.2026.12.06.15.05.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:05:06 -0800 (PST)
+        Sun, 06 Dec 2026 15:05:17 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>,
+To: netfilter-devel@vger.kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Felix Fietkau <nbd@nbd.name>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Riana Tauro <riana.tauro@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Aravind Iddamsetty <aravind.iddamsetty@linux.intel.com>,
-	Raag Jadav <raag.jadav@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Willem de Bruijn <willemb@google.com>,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH net-next] tools: ynl-gen: share the policy of ops that take the same attributes
-Date: Mon,  7 Dec 2026 00:05:05 +0100
-Message-ID: <20261206230505.628389-1-julius@bairaktaris.de>
+	netdev@vger.kernel.org,
+	Shuah Khan <shuah@kernel.org>,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH nf v2 0/4] netfilter: flowtable: untagged pvid of a bridge port
+Date: Mon,  7 Dec 2026 00:05:12 +0100
+Message-ID: <20261206230517.631458-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -116,987 +113,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With split policies every op gets a policy array of its own, sized up to
-the highest attribute the op takes. Every devlink op accepts
-DEVLINK_ATTR_INDEX, the third to last attribute of the set, so each of
-the 71 devlink op policies is an array of at least 185 entries, and
-net/devlink/netlink_gen.o carries 220 kB of read-only data, most of it
-zeros.
+On a VLAN-filtering bridge over switch ports, with the LAN on an untagged
+bridge VLAN, the software flowtable never matches packets from the LAN
+and, since the transmit path pushes the VLAN itself, sends the replies to
+the LAN tagged. OpenWrt reported it on a realtek switch (Link in 1/4).
 
-Ops that take the same attributes of the same set, under the same config
-condition, have byte-identical policies. Emit the policy once, for the
-first such op, and point the other ops at it. Validation is unchanged:
-each op still has its own maxattr and only the attributes it takes.
+Patch 1 leaves the untagged PVID of a bridge port out of the flow, for
+switchdev ports as it already is for the others, ignores that tag in the
+lookup when the switch adds it, and offloads only a VLAN that is the
+untagged PVID of the port. Patch 2 adds the software-bridge cases to
+nft_flowtable.sh.
 
-.rodata, x86_64:
-  net/devlink/netlink_gen.o    220128 -> 123872
-  net/psp/psp-nl-gen.o           1536 ->   1312
-  net/shaper/shaper_nl_gen.o     1792 ->   1600
-  net/core/netdev-genl-gen.o     2720 ->   2656
-  drivers/gpu/drm/drm_ras_nl.o    832 ->    640
+Patch 3 (new) checks a port that keeps the bridge VLAN: with the address
+on the bridge itself, a port that sends the bridge PVID untagged takes
+an untagged frame into its own PVID, which reaches the bridge untagged
+only if the bridge has that VLAN untagged too. Otherwise the frame would
+be routed with the flow of a VLAN it is not in. Patch 4 adds these
+cases to nft_flowtable.sh.
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-Found while comparing kernel sizes between releases. Tested in QEMU:
-tools/testing/selftests/drivers/net/netdevsim/devlink.sh passes on
-net-next with this patch; ynl-regen.sh -f changes only the five files
-here, and they build with W=1.
+The switchdev path was reproduced in QEMU with dsa_loop and a switch
+model on a veth, in three modes, as for v1. nft_flowtable.sh: with v1
+only, the four "other port pvid" checks of patch 4 fail (IPv4 and IPv6,
+two transfer sizes); with this series all 74 checks pass, three runs.
+All runs with KASAN and lockdep. No struct changes size.
 
 I used Claude (Anthropic) to help write these patches.
 
- drivers/gpu/drm/drm_ras_nl.c     |  16 +-
- net/core/netdev-genl-gen.c       |   9 +-
- net/devlink/netlink_gen.c        | 311 ++++---------------------------
- net/psp/psp-nl-gen.c             |  16 +-
- net/shaper/shaper_nl_gen.c       |   8 +-
- tools/net/ynl/pyynl/ynl_gen_c.py |  56 +++++-
- 6 files changed, 86 insertions(+), 330 deletions(-)
+Changes in v2:
+- Patches 3 and 4 (new): the PVID check for DEV_PATH_BR_VLAN_KEEP.
+- Patches 1 and 2 unchanged.
+- v1: https://lore.kernel.org/netfilter-devel/20261205211954.22155-1-julius@bairaktaris.de/
 
-diff --git a/drivers/gpu/drm/drm_ras_nl.c b/drivers/gpu/drm/drm_ras_nl.c
-index c9f5e0ceb3b5f..c9414c946b13e 100644
---- a/drivers/gpu/drm/drm_ras_nl.c
-+++ b/drivers/gpu/drm/drm_ras_nl.c
-@@ -22,18 +22,6 @@ static const struct nla_policy drm_ras_get_error_counter_dump_nl_policy[DRM_RAS_
- 	[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID] = { .type = NLA_U32, },
- };
- 
--/* DRM_RAS_CMD_CLEAR_ERROR_COUNTER - do */
--static const struct nla_policy drm_ras_clear_error_counter_nl_policy[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID + 1] = {
--	[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID] = { .type = NLA_U32, },
--	[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID] = { .type = NLA_U32, },
--};
--
--/* DRM_RAS_CMD_GET_ERROR_THRESHOLD - do */
--static const struct nla_policy drm_ras_get_error_threshold_nl_policy[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID + 1] = {
--	[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID] = { .type = NLA_U32, },
--	[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID] = { .type = NLA_U32, },
--};
--
- /* DRM_RAS_CMD_SET_ERROR_THRESHOLD - do */
- static const struct nla_policy drm_ras_set_error_threshold_nl_policy[DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_THRESHOLD + 1] = {
- 	[DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID] = { .type = NLA_U32, },
-@@ -65,14 +53,14 @@ static const struct genl_split_ops drm_ras_nl_ops[] = {
- 	{
- 		.cmd		= DRM_RAS_CMD_CLEAR_ERROR_COUNTER,
- 		.doit		= drm_ras_nl_clear_error_counter_doit,
--		.policy		= drm_ras_clear_error_counter_nl_policy,
-+		.policy		= drm_ras_get_error_counter_do_nl_policy,
- 		.maxattr	= DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
- 	{
- 		.cmd		= DRM_RAS_CMD_GET_ERROR_THRESHOLD,
- 		.doit		= drm_ras_nl_get_error_threshold_doit,
--		.policy		= drm_ras_get_error_threshold_nl_policy,
-+		.policy		= drm_ras_get_error_counter_do_nl_policy,
- 		.maxattr	= DRM_RAS_A_ERROR_COUNTER_ATTRS_ERROR_ID,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-diff --git a/net/core/netdev-genl-gen.c b/net/core/netdev-genl-gen.c
-index f83790341eae6..bcd65a93f7099 100644
---- a/net/core/netdev-genl-gen.c
-+++ b/net/core/netdev-genl-gen.c
-@@ -76,13 +76,6 @@ static const struct nla_policy netdev_page_pool_stats_get_do_nl_policy[NETDEV_A_
- };
- #endif /* CONFIG_PAGE_POOL_STATS */
- 
--/* NETDEV_CMD_PAGE_POOL_STATS_GET - dump */
--#ifdef CONFIG_PAGE_POOL_STATS
--static const struct nla_policy netdev_page_pool_stats_get_dump_nl_policy[NETDEV_A_PAGE_POOL_STATS_INFO + 1] = {
--	[NETDEV_A_PAGE_POOL_STATS_INFO] = NLA_POLICY_NESTED(netdev_page_pool_info_nl_policy),
--};
--#endif /* CONFIG_PAGE_POOL_STATS */
--
- /* NETDEV_CMD_QUEUE_GET - do */
- static const struct nla_policy netdev_queue_get_do_nl_policy[NETDEV_A_QUEUE_TYPE + 1] = {
- 	[NETDEV_A_QUEUE_IFINDEX] = NLA_POLICY_MIN(NLA_U32, 1),
-@@ -182,7 +175,7 @@ static const struct genl_split_ops netdev_nl_ops[] = {
- 	{
- 		.cmd		= NETDEV_CMD_PAGE_POOL_STATS_GET,
- 		.dumpit		= netdev_nl_page_pool_stats_get_dumpit,
--		.policy		= netdev_page_pool_stats_get_dump_nl_policy,
-+		.policy		= netdev_page_pool_stats_get_do_nl_policy,
- 		.maxattr	= NETDEV_A_PAGE_POOL_STATS_INFO,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 9e1b4c081a7b3..cb161732e0fcd 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -83,13 +83,6 @@ static const struct nla_policy devlink_port_get_do_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_PORT_GET - dump */
--static const struct nla_policy devlink_port_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_PORT_SET - do */
- static const struct nla_policy devlink_port_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -112,14 +105,6 @@ static const struct nla_policy devlink_port_new_nl_policy[DEVLINK_ATTR_INDEX + 1
- 	[DEVLINK_ATTR_PORT_CONTROLLER_NUMBER] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_PORT_DEL - do */
--static const struct nla_policy devlink_port_del_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
- /* DEVLINK_CMD_PORT_SPLIT - do */
- static const struct nla_policy devlink_port_split_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -129,14 +114,6 @@ static const struct nla_policy devlink_port_split_nl_policy[DEVLINK_ATTR_INDEX +
- 	[DEVLINK_ATTR_PORT_SPLIT_COUNT] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_PORT_UNSPLIT - do */
--static const struct nla_policy devlink_port_unsplit_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
- /* DEVLINK_CMD_SB_GET - do */
- static const struct nla_policy devlink_sb_get_do_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -145,13 +122,6 @@ static const struct nla_policy devlink_sb_get_do_nl_policy[DEVLINK_ATTR_INDEX +
- 	[DEVLINK_ATTR_SB_INDEX] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_SB_GET - dump */
--static const struct nla_policy devlink_sb_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_SB_POOL_GET - do */
- static const struct nla_policy devlink_sb_pool_get_do_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -161,13 +131,6 @@ static const struct nla_policy devlink_sb_pool_get_do_nl_policy[DEVLINK_ATTR_IND
- 	[DEVLINK_ATTR_SB_POOL_INDEX] = { .type = NLA_U16, },
- };
- 
--/* DEVLINK_CMD_SB_POOL_GET - dump */
--static const struct nla_policy devlink_sb_pool_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_SB_POOL_SET - do */
- static const struct nla_policy devlink_sb_pool_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -189,13 +152,6 @@ static const struct nla_policy devlink_sb_port_pool_get_do_nl_policy[DEVLINK_ATT
- 	[DEVLINK_ATTR_SB_POOL_INDEX] = { .type = NLA_U16, },
- };
- 
--/* DEVLINK_CMD_SB_PORT_POOL_GET - dump */
--static const struct nla_policy devlink_sb_port_pool_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_SB_PORT_POOL_SET - do */
- static const struct nla_policy devlink_sb_port_pool_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -218,13 +174,6 @@ static const struct nla_policy devlink_sb_tc_pool_bind_get_do_nl_policy[DEVLINK_
- 	[DEVLINK_ATTR_SB_TC_INDEX] = { .type = NLA_U16, },
- };
- 
--/* DEVLINK_CMD_SB_TC_POOL_BIND_GET - dump */
--static const struct nla_policy devlink_sb_tc_pool_bind_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_SB_TC_POOL_BIND_SET - do */
- static const struct nla_policy devlink_sb_tc_pool_bind_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -238,29 +187,6 @@ static const struct nla_policy devlink_sb_tc_pool_bind_set_nl_policy[DEVLINK_ATT
- 	[DEVLINK_ATTR_SB_THRESHOLD] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_SB_OCC_SNAPSHOT - do */
--static const struct nla_policy devlink_sb_occ_snapshot_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_SB_INDEX] = { .type = NLA_U32, },
--};
--
--/* DEVLINK_CMD_SB_OCC_MAX_CLEAR - do */
--static const struct nla_policy devlink_sb_occ_max_clear_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_SB_INDEX] = { .type = NLA_U32, },
--};
--
--/* DEVLINK_CMD_ESWITCH_GET - do */
--static const struct nla_policy devlink_eswitch_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_ESWITCH_SET - do */
- static const struct nla_policy devlink_eswitch_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -279,21 +205,6 @@ static const struct nla_policy devlink_dpipe_table_get_nl_policy[DEVLINK_ATTR_IN
- 	[DEVLINK_ATTR_DPIPE_TABLE_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_DPIPE_ENTRIES_GET - do */
--static const struct nla_policy devlink_dpipe_entries_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_DPIPE_TABLE_NAME] = { .type = NLA_NUL_STRING, },
--};
--
--/* DEVLINK_CMD_DPIPE_HEADERS_GET - do */
--static const struct nla_policy devlink_dpipe_headers_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_DPIPE_TABLE_COUNTERS_SET - do */
- static const struct nla_policy devlink_dpipe_table_counters_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -312,14 +223,6 @@ static const struct nla_policy devlink_resource_set_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_RESOURCE_SIZE] = { .type = NLA_U64, },
- };
- 
--/* DEVLINK_CMD_RESOURCE_DUMP - do */
--static const struct nla_policy devlink_resource_dump_do_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
- /* DEVLINK_CMD_RESOURCE_DUMP - dump */
- static const struct nla_policy devlink_resource_dump_dump_nl_policy[DEVLINK_ATTR_RESOURCE_SCOPE_MASK + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -348,13 +251,6 @@ static const struct nla_policy devlink_param_get_do_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_PARAM_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_PARAM_GET - dump */
--static const struct nla_policy devlink_param_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_PARAM_SET - do */
- static const struct nla_policy devlink_param_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -375,13 +271,6 @@ static const struct nla_policy devlink_region_get_do_nl_policy[DEVLINK_ATTR_INDE
- 	[DEVLINK_ATTR_REGION_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_REGION_GET - dump */
--static const struct nla_policy devlink_region_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_REGION_NEW - do */
- static const struct nla_policy devlink_region_new_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -392,16 +281,6 @@ static const struct nla_policy devlink_region_new_nl_policy[DEVLINK_ATTR_INDEX +
- 	[DEVLINK_ATTR_REGION_SNAPSHOT_ID] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_REGION_DEL - do */
--static const struct nla_policy devlink_region_del_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_REGION_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_REGION_SNAPSHOT_ID] = { .type = NLA_U32, },
--};
--
- /* DEVLINK_CMD_REGION_READ - dump */
- static const struct nla_policy devlink_region_read_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -415,29 +294,6 @@ static const struct nla_policy devlink_region_read_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_REGION_CHUNK_LEN] = { .type = NLA_U64, },
- };
- 
--/* DEVLINK_CMD_PORT_PARAM_GET - do */
--static const struct nla_policy devlink_port_param_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
--/* DEVLINK_CMD_PORT_PARAM_SET - do */
--static const struct nla_policy devlink_port_param_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
--/* DEVLINK_CMD_INFO_GET - do */
--static const struct nla_policy devlink_info_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_HEALTH_REPORTER_GET - do */
- static const struct nla_policy devlink_health_reporter_get_do_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -447,14 +303,6 @@ static const struct nla_policy devlink_health_reporter_get_do_nl_policy[DEVLINK_
- 	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_HEALTH_REPORTER_GET - dump */
--static const struct nla_policy devlink_health_reporter_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
- /* DEVLINK_CMD_HEALTH_REPORTER_SET - do */
- static const struct nla_policy devlink_health_reporter_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -468,42 +316,6 @@ static const struct nla_policy devlink_health_reporter_set_nl_policy[DEVLINK_ATT
- 	[DEVLINK_ATTR_HEALTH_REPORTER_BURST_PERIOD] = { .type = NLA_U64, },
- };
- 
--/* DEVLINK_CMD_HEALTH_REPORTER_RECOVER - do */
--static const struct nla_policy devlink_health_reporter_recover_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
--};
--
--/* DEVLINK_CMD_HEALTH_REPORTER_DIAGNOSE - do */
--static const struct nla_policy devlink_health_reporter_diagnose_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
--};
--
--/* DEVLINK_CMD_HEALTH_REPORTER_DUMP_GET - dump */
--static const struct nla_policy devlink_health_reporter_dump_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
--};
--
--/* DEVLINK_CMD_HEALTH_REPORTER_DUMP_CLEAR - do */
--static const struct nla_policy devlink_health_reporter_dump_clear_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
--};
--
- /* DEVLINK_CMD_FLASH_UPDATE - do */
- static const struct nla_policy devlink_flash_update_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -522,13 +334,6 @@ static const struct nla_policy devlink_trap_get_do_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_TRAP_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_TRAP_GET - dump */
--static const struct nla_policy devlink_trap_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_TRAP_SET - do */
- static const struct nla_policy devlink_trap_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -546,13 +351,6 @@ static const struct nla_policy devlink_trap_group_get_do_nl_policy[DEVLINK_ATTR_
- 	[DEVLINK_ATTR_TRAP_GROUP_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_TRAP_GROUP_GET - dump */
--static const struct nla_policy devlink_trap_group_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_TRAP_GROUP_SET - do */
- static const struct nla_policy devlink_trap_group_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -571,13 +369,6 @@ static const struct nla_policy devlink_trap_policer_get_do_nl_policy[DEVLINK_ATT
- 	[DEVLINK_ATTR_TRAP_POLICER_ID] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_TRAP_POLICER_GET - dump */
--static const struct nla_policy devlink_trap_policer_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_TRAP_POLICER_SET - do */
- static const struct nla_policy devlink_trap_policer_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -588,15 +379,6 @@ static const struct nla_policy devlink_trap_policer_set_nl_policy[DEVLINK_ATTR_I
- 	[DEVLINK_ATTR_TRAP_POLICER_BURST] = { .type = NLA_U64, },
- };
- 
--/* DEVLINK_CMD_HEALTH_REPORTER_TEST - do */
--static const struct nla_policy devlink_health_reporter_test_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--	[DEVLINK_ATTR_HEALTH_REPORTER_NAME] = { .type = NLA_NUL_STRING, },
--};
--
- /* DEVLINK_CMD_RATE_GET - do */
- static const struct nla_policy devlink_rate_get_do_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -606,13 +388,6 @@ static const struct nla_policy devlink_rate_get_do_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_RATE_NODE_NAME] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_RATE_GET - dump */
--static const struct nla_policy devlink_rate_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_RATE_SET - do */
- static const struct nla_policy devlink_rate_set_nl_policy[DEVLINK_ATTR_PARENT_DEV + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -660,13 +435,6 @@ static const struct nla_policy devlink_linecard_get_do_nl_policy[DEVLINK_ATTR_IN
- 	[DEVLINK_ATTR_LINECARD_INDEX] = { .type = NLA_U32, },
- };
- 
--/* DEVLINK_CMD_LINECARD_GET - dump */
--static const struct nla_policy devlink_linecard_get_dump_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_LINECARD_SET - do */
- static const struct nla_policy devlink_linecard_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -676,13 +444,6 @@ static const struct nla_policy devlink_linecard_set_nl_policy[DEVLINK_ATTR_INDEX
- 	[DEVLINK_ATTR_LINECARD_TYPE] = { .type = NLA_NUL_STRING, },
- };
- 
--/* DEVLINK_CMD_SELFTESTS_GET - do */
--static const struct nla_policy devlink_selftests_get_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--};
--
- /* DEVLINK_CMD_SELFTESTS_RUN - do */
- static const struct nla_policy devlink_selftests_run_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-@@ -691,14 +452,6 @@ static const struct nla_policy devlink_selftests_run_nl_policy[DEVLINK_ATTR_INDE
- 	[DEVLINK_ATTR_SELFTESTS] = NLA_POLICY_NESTED(devlink_dl_selftest_id_nl_policy),
- };
- 
--/* DEVLINK_CMD_NOTIFY_FILTER_SET - do */
--static const struct nla_policy devlink_notify_filter_set_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
--	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
--	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
--	[DEVLINK_ATTR_PORT_INDEX] = { .type = NLA_U32, },
--};
--
- /* Ops table for devlink */
- const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
-@@ -730,7 +483,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_PORT_GET,
- 		.dumpit		= devlink_nl_port_get_dumpit,
--		.policy		= devlink_port_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -760,7 +513,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port,
- 		.doit		= devlink_nl_port_del_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_port_del_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -780,7 +533,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port,
- 		.doit		= devlink_nl_port_unsplit_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_port_unsplit_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -797,7 +550,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_SB_GET,
- 		.dumpit		= devlink_nl_sb_get_dumpit,
--		.policy		= devlink_sb_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -814,7 +567,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_SB_POOL_GET,
- 		.dumpit		= devlink_nl_sb_pool_get_dumpit,
--		.policy		= devlink_sb_pool_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -841,7 +594,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_SB_PORT_POOL_GET,
- 		.dumpit		= devlink_nl_sb_port_pool_get_dumpit,
--		.policy		= devlink_sb_port_pool_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -868,7 +621,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_SB_TC_POOL_BIND_GET,
- 		.dumpit		= devlink_nl_sb_tc_pool_bind_get_dumpit,
--		.policy		= devlink_sb_tc_pool_bind_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -888,7 +641,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_sb_occ_snapshot_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_sb_occ_snapshot_nl_policy,
-+		.policy		= devlink_sb_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -898,7 +651,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_sb_occ_max_clear_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_sb_occ_max_clear_nl_policy,
-+		.policy		= devlink_sb_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -908,7 +661,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_eswitch_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_eswitch_get_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -938,7 +691,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_dpipe_entries_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_dpipe_entries_get_nl_policy,
-+		.policy		= devlink_dpipe_table_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -948,7 +701,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_dpipe_headers_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_dpipe_headers_get_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -978,7 +731,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_resource_dump_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_resource_dump_do_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -1012,7 +765,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_PARAM_GET,
- 		.dumpit		= devlink_nl_param_get_dumpit,
--		.policy		= devlink_param_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1039,7 +792,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_REGION_GET,
- 		.dumpit		= devlink_nl_region_get_dumpit,
--		.policy		= devlink_region_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1059,7 +812,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_region_del_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_region_del_nl_policy,
-+		.policy		= devlink_region_new_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1077,7 +830,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port,
- 		.doit		= devlink_nl_port_param_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_port_param_get_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -1093,7 +846,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port,
- 		.doit		= devlink_nl_port_param_set_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_port_param_set_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1103,7 +856,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_info_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_info_get_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -1126,7 +879,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_HEALTH_REPORTER_GET,
- 		.dumpit		= devlink_nl_health_reporter_get_dumpit,
--		.policy		= devlink_health_reporter_get_dump_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1146,7 +899,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_health_reporter_recover_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_health_reporter_recover_nl_policy,
-+		.policy		= devlink_health_reporter_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1156,7 +909,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_health_reporter_diagnose_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_health_reporter_diagnose_nl_policy,
-+		.policy		= devlink_health_reporter_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1164,7 +917,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.cmd		= DEVLINK_CMD_HEALTH_REPORTER_DUMP_GET,
- 		.validate	= GENL_DONT_VALIDATE_DUMP_STRICT,
- 		.dumpit		= devlink_nl_health_reporter_dump_get_dumpit,
--		.policy		= devlink_health_reporter_dump_get_nl_policy,
-+		.policy		= devlink_health_reporter_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DUMP,
- 	},
-@@ -1174,7 +927,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_health_reporter_dump_clear_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_health_reporter_dump_clear_nl_policy,
-+		.policy		= devlink_health_reporter_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1201,7 +954,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_TRAP_GET,
- 		.dumpit		= devlink_nl_trap_get_dumpit,
--		.policy		= devlink_trap_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1228,7 +981,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_TRAP_GROUP_GET,
- 		.dumpit		= devlink_nl_trap_group_get_dumpit,
--		.policy		= devlink_trap_group_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1255,7 +1008,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_TRAP_POLICER_GET,
- 		.dumpit		= devlink_nl_trap_policer_get_dumpit,
--		.policy		= devlink_trap_policer_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1275,7 +1028,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit_port_optional,
- 		.doit		= devlink_nl_health_reporter_test_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_health_reporter_test_nl_policy,
-+		.policy		= devlink_health_reporter_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -1292,7 +1045,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_RATE_GET,
- 		.dumpit		= devlink_nl_rate_get_dumpit,
--		.policy		= devlink_rate_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1339,7 +1092,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_LINECARD_GET,
- 		.dumpit		= devlink_nl_linecard_get_dumpit,
--		.policy		= devlink_linecard_get_dump_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
-@@ -1359,7 +1112,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 		.pre_doit	= devlink_nl_pre_doit,
- 		.doit		= devlink_nl_selftests_get_doit,
- 		.post_doit	= devlink_nl_post_doit,
--		.policy		= devlink_selftests_get_nl_policy,
-+		.policy		= devlink_get_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-@@ -1382,7 +1135,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_NOTIFY_FILTER_SET,
- 		.doit		= devlink_nl_notify_filter_set_doit,
--		.policy		= devlink_notify_filter_set_nl_policy,
-+		.policy		= devlink_port_get_do_nl_policy,
- 		.maxattr	= DEVLINK_ATTR_INDEX,
- 		.flags		= GENL_CMD_CAP_DO,
- 	},
-diff --git a/net/psp/psp-nl-gen.c b/net/psp/psp-nl-gen.c
-index 0e426ffac3980..d41f8d33912f4 100644
---- a/net/psp/psp-nl-gen.c
-+++ b/net/psp/psp-nl-gen.c
-@@ -28,11 +28,6 @@ static const struct nla_policy psp_dev_set_nl_policy[PSP_A_DEV_PSP_VERSIONS_ENA
- 	[PSP_A_DEV_PSP_VERSIONS_ENA] = NLA_POLICY_MASK(NLA_U32, 0xf),
- };
- 
--/* PSP_CMD_KEY_ROTATE - do */
--static const struct nla_policy psp_key_rotate_nl_policy[PSP_A_DEV_ID + 1] = {
--	[PSP_A_DEV_ID] = NLA_POLICY_MIN(NLA_U32, 1),
--};
--
- /* PSP_CMD_RX_ASSOC - do */
- static const struct nla_policy psp_rx_assoc_nl_policy[PSP_A_ASSOC_SOCK_FD + 1] = {
- 	[PSP_A_ASSOC_DEV_ID] = NLA_POLICY_MIN(NLA_U32, 1),
-@@ -60,13 +55,6 @@ static const struct nla_policy psp_dev_assoc_nl_policy[PSP_A_DEV_NSID + 1] = {
- 	[PSP_A_DEV_NSID] = { .type = NLA_S32, },
- };
- 
--/* PSP_CMD_DEV_DISASSOC - do */
--static const struct nla_policy psp_dev_disassoc_nl_policy[PSP_A_DEV_NSID + 1] = {
--	[PSP_A_DEV_ID] = NLA_POLICY_MIN(NLA_U32, 1),
--	[PSP_A_DEV_IFINDEX] = { .type = NLA_U32, },
--	[PSP_A_DEV_NSID] = { .type = NLA_S32, },
--};
--
- /* Ops table for psp */
- static const struct genl_split_ops psp_nl_ops[] = {
- 	{
-@@ -97,7 +85,7 @@ static const struct genl_split_ops psp_nl_ops[] = {
- 		.pre_doit	= psp_device_get_locked_admin,
- 		.doit		= psp_nl_key_rotate_doit,
- 		.post_doit	= psp_device_unlock,
--		.policy		= psp_key_rotate_nl_policy,
-+		.policy		= psp_dev_get_nl_policy,
- 		.maxattr	= PSP_A_DEV_ID,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-@@ -147,7 +135,7 @@ static const struct genl_split_ops psp_nl_ops[] = {
- 		.pre_doit	= psp_device_get_locked,
- 		.doit		= psp_nl_dev_disassoc_doit,
- 		.post_doit	= psp_device_unlock,
--		.policy		= psp_dev_disassoc_nl_policy,
-+		.policy		= psp_dev_assoc_nl_policy,
- 		.maxattr	= PSP_A_DEV_NSID,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-diff --git a/net/shaper/shaper_nl_gen.c b/net/shaper/shaper_nl_gen.c
-index 76eff85ec66df..4de88fc67a8fb 100644
---- a/net/shaper/shaper_nl_gen.c
-+++ b/net/shaper/shaper_nl_gen.c
-@@ -51,12 +51,6 @@ static const struct nla_policy net_shaper_set_nl_policy[NET_SHAPER_A_IFINDEX + 1
- 	[NET_SHAPER_A_WEIGHT] = { .type = NLA_U32, },
- };
- 
--/* NET_SHAPER_CMD_DELETE - do */
--static const struct nla_policy net_shaper_delete_nl_policy[NET_SHAPER_A_IFINDEX + 1] = {
--	[NET_SHAPER_A_IFINDEX] = { .type = NLA_U32, },
--	[NET_SHAPER_A_HANDLE] = NLA_POLICY_NESTED(net_shaper_handle_nl_policy),
--};
--
- /* NET_SHAPER_CMD_GROUP - do */
- static const struct nla_policy net_shaper_group_nl_policy[NET_SHAPER_A_LEAVES + 1] = {
- 	[NET_SHAPER_A_IFINDEX] = { .type = NLA_U32, },
-@@ -116,7 +110,7 @@ static const struct genl_split_ops net_shaper_nl_ops[] = {
- 		.pre_doit	= net_shaper_nl_pre_doit_write,
- 		.doit		= net_shaper_nl_delete_doit,
- 		.post_doit	= net_shaper_nl_post_doit_write,
--		.policy		= net_shaper_delete_nl_policy,
-+		.policy		= net_shaper_get_do_nl_policy,
- 		.maxattr	= NET_SHAPER_A_IFINDEX,
- 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
- 	},
-diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
-index 4aca51396a9e2..3d02f2a1b0811 100755
---- a/tools/net/ynl/pyynl/ynl_gen_c.py
-+++ b/tools/net/ynl/pyynl/ynl_gen_c.py
-@@ -1276,6 +1276,7 @@ class Family(SpecFamily):
-         self.kernel_policy = None
-         self.global_policy = None
-         self.global_policy_set = None
-+        self.op_policy_names = None
- 
-         super().__init__(file_name, exclude_ops=exclude_ops)
- 
-@@ -2816,6 +2817,48 @@ def print_ntf_type_free(ri):
-     ri.cw.nl()
- 
- 
-+def kernel_op_policy_name(family, op, op_mode):
-+    """Name of the request policy of @op in @op_mode, without _nl_policy.
-+
-+    With split policies, ops whose requests take the same attributes of
-+    the same set share the policy of the first such op: a policy is an
-+    array up to the highest attribute it takes, so a family whose ops all
-+    take a late attribute would otherwise repeat a large, mostly empty
-+    array for every op.
-+    """
-+    name = op.render_name
-+    if op.dual_policy:
-+        name += '_' + op_mode
-+    if family.kernel_policy != 'split':
-+        return name
-+
-+    if family.op_policy_names is None:
-+        family.op_policy_names = {}
-+        owners = {}
-+        for other in family.ops.values():
-+            for mode in ['do', 'dump']:
-+                if other.is_async or mode not in other or \
-+                   'request' not in other[mode]:
-+                    continue
-+                key = (other['attribute-set'],
-+                       tuple(sorted(other[mode]['request']['attributes'])),
-+                       other.get('config-cond', None))
-+                own = other.render_name
-+                if other.dual_policy:
-+                    own += '_' + mode
-+                family.op_policy_names[(other.name, mode)] = \
-+                    owners.setdefault(key, own)
-+
-+    return family.op_policy_names[(op.name, op_mode)]
-+
-+
-+def kernel_op_policy_is_shared(family, op, op_mode):
-+    own = op.render_name
-+    if op.dual_policy:
-+        own += '_' + op_mode
-+    return kernel_op_policy_name(family, op, op_mode) != own
-+
-+
- def print_req_policy_fwd(cw, struct, ri=None, terminate=True):
-     if terminate and ri and policy_should_be_static(struct.family):
-         return
-@@ -2832,9 +2875,7 @@ def print_req_policy_fwd(cw, struct, ri=None, terminate=True):
- 
-     max_attr = struct.attr_max_val
-     if ri:
--        name = ri.op.render_name
--        if ri.op.dual_policy:
--            name += '_' + ri.op_mode
-+        name = kernel_op_policy_name(struct.family, ri.op, ri.op_mode)
-     else:
-         name = struct.render_name
-     cw.p(f"{prefix}const struct nla_policy {name}_nl_policy[{max_attr.enum_name} + 1]{suffix}")
-@@ -3061,11 +3102,8 @@ def print_kernel_op_table(family, cw):
-                     struct = Struct(family, op['attribute-set'],
-                                     type_list=op[op_mode]['request']['attributes'])
- 
--                    if op.dual_policy:
--                        name = c_lower(f"{family.ident_name}-{op_name}-{op_mode}-nl-policy")
--                    else:
--                        name = c_lower(f"{family.ident_name}-{op_name}-nl-policy")
--                    members.append(('policy', name))
-+                    name = kernel_op_policy_name(family, op, op_mode)
-+                    members.append(('policy', name + '_nl_policy'))
-                     members.append(('maxattr', struct.attr_max_val.enum_name))
-                 flags = (op['flags'] if 'flags' in op else []) + ['cmd-cap-' + op_mode]
-                 members.append(('flags', ' | '.join([c_upper('genl-' + x) for x in flags])))
-@@ -3652,6 +3690,8 @@ def main():
-                 if parsed.kernel_policy in {'per-op', 'split'}:
-                     for op_mode in ['do', 'dump']:
-                         if op_mode in op and 'request' in op[op_mode]:
-+                            if kernel_op_policy_is_shared(parsed, op, op_mode):
-+                                continue
-                             cw.p(f"/* {op.enum_name} - {op_mode} */")
-                             ri = RenderInfo(cw, parsed, args.mode, op, op_mode)
-                             print_req_policy(cw, ri.struct['request'], ri=ri)
 
-base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
+Julius Bairaktaris (4):
+  netfilter: flowtable: leave the untagged pvid of a bridge port out of
+    the flow
+  selftests: netfilter: nft_flowtable.sh: cover the untagged pvid of a
+    bridge port
+  netfilter: flowtable: check the pvid of a port that keeps the bridge
+    vlan
+  selftests: netfilter: nft_flowtable.sh: cover the bridge pvid kept on
+    a port
+
+ net/netfilter/Kconfig                         |   1 +
+ net/netfilter/nf_flow_table_ip.c              |  41 ++-
+ net/netfilter/nf_flow_table_path.c            |  61 ++++-
+ .../selftests/net/netfilter/nft_flowtable.sh  | 245 ++++++++++++++++++
+ 4 files changed, 338 insertions(+), 10 deletions(-)
+
+
+base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
 -- 
 2.53.0
 
