@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796575207;
-	b=GLR8MPVSHXyzauUvtkoUDSXxDTqW42cSaQesSELB4iY6VO6QpcdslABAAb9YEmM+KHF8
-	 hMwig+1BUQN8hF1WUBGYraxk8ILFkFWP24eCOaU6ZfabjbBa8uHZGSeZjum6cmSVSGiXa
-	 GZWlBTXxdiWcHz0QldwvbJHjzXHurAJ/tAOTIUcH73JAIB13tOH4kOKvSlXxr68MINb9L
-	 Ey/HYvTLx1ZpwT0JXb3MY8Cceo1x7ioXpHZWFMzuwMnGxXIXhxzlM3PG6mK6f/mYtlg2G
-	 NVaQAK0Z1/U1b9w+mz1vS9YAsxy1Ic7BajcD+cJG3YevJJhngngQrlXulesPx57xLcQ==
+	t=1796575208;
+	b=l+Z7vvY8cSvKAFMiqt7KE8V4iwDyKxdVIqNw+jKctZ/8c8m/eScKEPXhOSqZzDEvWAoA
+	 WQfvYa9UGP4nB4NCtgB78RuFZENeX9MnwdcTlxSCO5dO7WZp6pnsIqRIRkzTgOxwcKzRI
+	 jNHG563o4EqzLVzK3XnBuh4edVJbslNDB8LcLKhdN78/q5FdRhYP97gMFTk/xwtcLqJPq
+	 dRNRQCw2F8rsyN0qfsvhSVpCHVjetm8k+sJwZXTwEmAbw5AkOwQNt1enuZRiQ17DTjyLN
+	 6qAUb/7iK3TFTSfZbBeX2Pj85SfhqhWZkNl81F6tmArgkjLkIc5eL3XurgmI1k32CyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796575207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575208;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Bn1YXzShuVklpXbM1i4vfIQVBxk4t3ovxE1PPbv4Hz4=;
-	b=kdm8NFBGxDH+32YUmyA8wkCMf+dBAtEmuOxg+ez30iwHVUyfsJTfwMNpV3KWyqw0ZL0z
-	 P/SO1scXLKEZ2kmJTPcgA2I52AfjdNWUqUIyWnqdJx4IIxNXEaXm4q3jOEV8PSlOfEhIR
-	 OjK0d2r2viO4BRxv8kuKoK7anOdMh4QpQr38z9+LsWRSkpibGcuFP+Rzj6rlSdQTTeNpu
-	 +SIVFzaZUix9wSXimNYspi6NcFe24JafJT2b9cM+1JiTyqNnwsrZXZAbuoAq5q8ydCebg
-	 LOSiabOWNJt9tWeU67MYAawo1xEYIrNyRp9iws+YM/WLIbnM7e5djErPIsmbzTqPu0Q==
+	bh=hbm16xhVcVAXE60CSXEll8BQ7AIhIi6wT5AalXJdmec=;
+	b=CSasv4DMKJNnKEiqvmeppfOY4cC7S2J8lGsuipQ2MZKi0l/xPPQQmVxdR7iZMoob6F5x
+	 JY0XuNN08lY5GgpjIdKNSXQ39558brfPqsrmgcBtEq/u1Q3Av9JPcsXyzmjYEyn6m5uO4
+	 mNz4TAtHcRkSnG0JLnb6TFeWN+tf9KaVWZoixCuWhEa04W0qp2cyT0zvbuWGB3gjYvH3L
+	 0MZ39cVQqRrC4ZvfLa1a27jtc9zokgopv/Cz0nOIaw1wiZ0ZxR4mp/krVEFOlcmLhYf0W
+	 qYEQQijLlHxiJF8a/H0552qXQJNuyYFoF6eMoopqdOWLZ9GZTpql+jeNPovFtLNOpWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=simonwunderlich.de;
 	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=GvCKlNFC;
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=xzogoruY;
 	arc=none smtp.remote-ip=23.88.38.48
 Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5C9F9606A68D
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7846D606A324
 	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9F9606A68D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7846D606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=GvCKlNFC
-Received: from kero.packetmixer.de (p200300fA272FFf8092F7dFC00a5Aa0Eb.dip0.t-ipconnect.de [IPv6:2003:fa:272f:ff80:92f7:dfc0:a5a:a0eb])
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=xzogoruY
+Received: from kero.packetmixer.de (p200300fa272FFf8092f7dfc00a5AA0Eb.dip0.t-ipconnect.de [IPv6:2003:fa:272f:ff80:92f7:dfc0:a5a:a0eb])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 77738FA272;
-	Sun, 06 Dec 2026 17:40:01 +0100 (CET)
+	by mail.simonwunderlich.de (Postfix) with UTF8SMTPSA id 121FAFA2EE;
+	Sun, 06 Dec 2026 17:40:04 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796575201;
+	s=09092022; t=1796575204;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Bn1YXzShuVklpXbM1i4vfIQVBxk4t3ovxE1PPbv4Hz4=;
-	b=GvCKlNFCA3e43KCCIvdJ1wolDE4XthgDzE81esifNuVjhEaJnGHI7WfNznA9h2f7jbtGdc
-	VK/UTezS3yZDhoSlCO0YjPZTsmG5NLW2/DjybWx1yIH3/EmnqWu1zdM/WG2lkfxhQbkeQr
-	SIDD6lFUuZJIfpe69oaQ61StYY34RnVmk/OYeeWZ859buKqbQdSFir097Sm0INcw3UNcbL
-	GOwzHYBh/jWBjhQ3XsWP3FHvUhsc45nXp0vXBJNLxZNTZ1mmS6qwEkhVFQXnvLyBCmYi8c
-	q8oAJ4lhOvO+kPnVPq/3+Q7mMIroFXK1PK+wjZP1oxtuZLFBHM4Q3VGoD35ngw==
+	bh=hbm16xhVcVAXE60CSXEll8BQ7AIhIi6wT5AalXJdmec=;
+	b=xzogoruY8vX/jeqXk+9I0LPN6e5bg6Z5m7XbYOFOnSavrf9dkCb3e/ALNd4CwCFrKvQ33+
+	Xa45vtuhwaXJz8xD6D3z2VR+fFC6tvU1neXJjD6pZTfRRH92z+4ZXazrQvs7UjHRGIAS4n
+	31MFkEmvEOzS+Yz9V/q8HVZDywGI284HFLX7LxvIslYeYTYlUQMjlCQAAJg6e3UHDkQcnS
+	rzYf2oUFiPDXxUgGHR1RJWAccGT+KYP8F6MAGko8Yate5b99ZeG6woLnaxjih04gLR5y4+
+	OpLSqtcgATIWZiUCyGM8YP9962AUQtynpUenCOwXZKNnhwdQJoU1Fm0sRVZ0uA==
 From: Simon Wunderlich <sw@simonwunderlich.de>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -62,9 +62,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Sven Eckelmann <sven@narfation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Simon Wunderlich <sw@simonwunderlich.de>
-Subject: [PATCH net-next 07/15] batman-adv: tvlv: don't send unicast TVLV with truncated length
-Date: Sun,  6 Dec 2026 17:39:46 +0100
-Message-ID: <20261206163954.1957972-8-sw@simonwunderlich.de>
+Subject: [PATCH net-next 10/15] batman-adv: tt: sync requirements of unhash helpers for local entries
+Date: Sun,  6 Dec 2026 17:39:49 +0100
+Message-ID: <20261206163954.1957972-11-sw@simonwunderlich.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206163954.1957972-1-sw@simonwunderlich.de>
 References: <20261206163954.1957972-1-sw@simonwunderlich.de>
@@ -81,55 +81,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Sven Eckelmann <sven@narfation.org>
 
-The tvlv_len of a unicast TVLV packet covers the TVLV header and the TVLV
-content. It is only 16 bit wide. batadv_tvlv_unicast_send() stores the sum
-of both in it without a check. A content of more than 65531 bytes results
-in a packet with a truncated tvlv_len.
+batadv_tt_local_unhash_pending() removes the entry via
+batadv_tt_local_unhash() and therefore inherits its requirements. But its
+kernel-doc only asks for the hash bucket list_lock and the flags_lock.
 
-The callers are expected to limit the content to a valid size. But a packet
-which can't be parsed by the receiver must never be sent. Drop it in
-batadv_tvlv_unicast_send() when a caller missed this limit.
+Sync it with the kernel-doc of batadv_tt_local_unhash(): the caller must
+have checked that the entry is still part of the local table and has to
+drop the reference of the hash after it released the flags_lock.
 
-Fixes: ef26157747d4 ("batman-adv: tvlv - basic infrastructure")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261030135105.2555887-1-sw%40simonwunderlich.de?part=14
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123171827.3294525-2-sw%40simonwunderlich.de?part=12
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
 ---
- net/batman-adv/tvlv.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/batman-adv/translation-table.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/batman-adv/tvlv.c b/net/batman-adv/tvlv.c
-index aa8dbaa5ef78..f6cb4c889ad7 100644
---- a/net/batman-adv/tvlv.c
-+++ b/net/batman-adv/tvlv.c
-@@ -729,6 +729,9 @@ void batadv_tvlv_handler_unregister(struct batadv_priv *bat_priv,
-  * @version: tvlv version
-  * @tvlv_value: tvlv content
-  * @tvlv_value_len: tvlv content length
-+ *
-+ * The packet is not sent when the tvlv header and the tvlv content don't fit
-+ * in the 16 bit tvlv_len of the unicast tvlv packet.
+diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
+index b6749fed3a16..8f39d21c351b 100644
+--- a/net/batman-adv/translation-table.c
++++ b/net/batman-adv/translation-table.c
+@@ -4644,10 +4644,10 @@ void batadv_tt_free(struct batadv_priv *bat_priv)
+  * it.
+  *
+  * The caller must hold the hash bucket list_lock and the flags_lock of the
+- * entry.
++ * entry. It must have checked that the entry is still part of the local table.
+  *
+  * Return: true if the entry was unhashed and the caller has to drop the
+- * reference of the hash, false otherwise.
++ * reference of the hash after it released the flags_lock, false otherwise.
   */
- void batadv_tvlv_unicast_send(struct batadv_priv *bat_priv, const u8 *src,
- 			      const u8 *dst, u8 type, u8 version,
-@@ -742,12 +745,14 @@ void batadv_tvlv_unicast_send(struct batadv_priv *bat_priv, const u8 *src,
- 	unsigned int tvlv_len;
- 	struct sk_buff *skb;
- 
-+	tvlv_len = sizeof(*tvlv_hdr) + tvlv_value_len;
-+	if (tvlv_len > U16_MAX)
-+		return;
-+
- 	orig_node = batadv_orig_hash_find(bat_priv, dst);
- 	if (!orig_node)
- 		return;
- 
--	tvlv_len = sizeof(*tvlv_hdr) + tvlv_value_len;
--
- 	skb = netdev_alloc_skb_ip_align(NULL, ETH_HLEN + hdr_len + tvlv_len);
- 	if (!skb)
- 		goto out;
+ static bool
+ batadv_tt_local_unhash_pending(struct batadv_priv *bat_priv,
 -- 
 2.47.3
 
