@@ -1,109 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576285;
-	b=QV7SKxjenRjF6D/SoqsDQOTfLtq+0B7iye7tsrJ14F98cxgwCHhTwWn0r6wJ9CCVJHh+
-	 NlXtzxVDCkpwImBpYzoDZGbsSuwaw/9Z1qyXM7712uwwHhq9Lwy3jFNYQRb/HWhJGD+fP
-	 cnP4Vn035fib5ABL0yQyffo1FBujFQNwm/ns1oMdBuaXgMTdI191bIZSFtFFDxu+1EyQ8
-	 G4+vrg5be0ok/yW59hsPvOuDlDcOHgXvIiFp8isUrpSqTiR/XpcTflNKyzQ4r1u+lBnY/
-	 YjvlPeeczZ0G4baI0BD9miXkNOmtDkeLzvSVV0jQorp+ja2c8ge0ELZp5gQ0LaiHBUg==
+	t=1796576339;
+	b=f99NLpTTaDOoOLOvF5prr/dG7qqov0dmp2Jgtsp2Q7uen9uxhD9qYIJHYGPITXA91daQ
+	 Sh3INm01k1t/PZn1KQbB+shiuYqN6XXlgkDxol0hf1+VwkqaNJEVaYPjZY/z7XTx9KYoa
+	 KX6/HBi0v6gShyOUYtFn9jTv0sxATsRfP3JPve/xbHqi7n/3Wfg7Ky0j3KiMkMbmm755/
+	 6rTXrG/a3aLS/OLNakpq4Dc8BfXs96ToVoxeigkajq/mXQv6tFGqWXGKP0NMV5RxxQAVv
+	 bWk0APMQ2w2CL7G3RO+OTMpobxkaCjdxVqJkJSR72fP29u8ejNujGR2a5EkBgf7JuPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-	b=D0190b6o5qd41fOIkr+8ixhXvOS4Rkf8JmKVSIr/+tnBDL6HUHc1+AAvi+BfwQoef06J
-	 9Ds9/BJt3S+A/Wy+rOJ9e0NWpZkZsKcOT6K3Gjm6SQozplV3+JSMT3g3Br5s3ijQzSKOM
-	 QU+IuyVG7VkRn5JRRJPC8Bno1tw27HEkwAE2k48nRGMiwOue78DcAp6X8vY9Ip0pT0gQO
-	 ekH9K7BH4Vsg3ejwxrITkHMv0z9ceUrv38SSaXd5YM+23IHUTu9Zqq49i1clJtqCD/H6n
-	 lcMi7qvzDn4jpJMNh0EL0JNGC3H0kmRB+D/2qiYhZp4cMxzLwa64cpCzZXaQTWBMPyQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=L6Wj/R2WngYp4oiI2fI1yS3JWJFCS6UWClpPhdC7D2c=;
+	b=hcpKhgnMMDlUZY5KuwIyekU7gyABGtzauEDfRflCvpbBazDlh3f47RVLTtZo/d1SwQ3o
+	 rBACfpAruWCFIf6iGCbhxFNB2Y6B9BhXFgP5N9wR7CC3YdaiRkqyOIPjx1RoCP4xNlLyz
+	 Rm+h8e3GkF/n0Gvw5S1SPGIOYrzdMT5BMFDhITdxpZ7DMyheDSrhGzsYyJBWrWZ/Kewx9
+	 9dvCU6GTgorItNBNv87PveI1mWR9H6iUsbg/GY1qEW1p9qMoixlolD2viD6RDY4UAVrLg
+	 6/QWqYODozNuPO/KEkegCHj2gJdZI/SmDuKSdnYZkzMCPa46EQUikNPLkofpf6ZTtJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fOsS7RWG;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3008606A683
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3008606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06374606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 16:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06374606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX5WzSxs
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so15153185e9.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:58:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fOsS7RWG
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so1635127a91.2
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 08:58:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796576283; x=1797181083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-        b=rX5WzSxsGYYbS6GoK5GWYGlBsGdK19+Jlacx05YFZ5ihKYb0D0svFhbzMKInuWxFJ8
-         nUh/KneVI8r1hKVue+u6Ctk0yMTZlfYnjKUk9xd9f9wv/SqbTghL7fLaRVC1AsVktw0C
-         x9SgCtnhZq973VocQfLZ44XN0TNQAsKTmTBnxD4ng+oJA64EN5VNET7mW3sGmUAhRW9F
-         Q9rsSLj3hMDx/EyLZFIHeYnOl0NOne61dGzz1akpYzYtXufUojNjgepX9QvHB0k8J6Yz
-         pMZMf+tEb86vTSrfARo4aBpCDlLEAUa0+hSCXVZ11hNdO8qfn8XxlGcN17WMENOdtxm+
-         vUSw==
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796576337; x=1797181137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L6Wj/R2WngYp4oiI2fI1yS3JWJFCS6UWClpPhdC7D2c=;
+        b=fOsS7RWGI9GXHUZ5nedPNPSoHFlIu+yIF5mm5nEX/CnnQ2+ouzUQ4sYgCp9UcaVyDI
+         zWrt8JnmP7/F+Pu6jPYkJ+PuLQXNk8gdlmkpCHxf+dYJUlsX0OBBMDYOxlf6eqoIxYeP
+         NlGJK1ltLIl/Bd1gfI2e/d3KhU9if+ctw2ZufLuX2s9ZMhu7P1hFxKBdcJX8ipU/mSc5
+         bEhuu4d502d3BbmreTbXrPvDkL5CTbfncSaICesRA9byzPl+ECViT2MsFOIhZ9S7ALAb
+         Ex0wxg6s+NES0kii9kXHWXH133MYZuoz3rLuMpKSZ6TbCI7hkMs5WWjwuEMg0semSiX1
+         JDPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796576283; x=1797181083;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mB6GhJHGOYOKNvUA/VynEWph9CTeDYJXMsZCaGC/kGE=;
-        b=BwTxL9tj9N2QWPCE0rq/toLSF4DOjDkPceX4xrUdv7mwbvlBDaeM3qmDWCMQ6G3/de
-         elyHCMTMURy05oWIR3z4IW4MfCQs8uV3lFYMZ6F3ENBZCgdrpj7bG4i2E0OTD18mmK9l
-         TUT5D0cBlVobH5nHrBuymz+8WDPMMGaNHHk6lHimYH7SIyYe2LmPw+J4RK1hXtsVLhFX
-         1k9LiwvMlkB66AKf6il0WYWUZdaMZu5P5uok//xlkoTgG48xaBUr2hKR9rd6zrpS4Oua
-         aPDX4brkQDD6sDdZgRP76igF0t8oTPxE9lp5BdxasiXYdNCKKTAj9lYAQD/tZkwh33Wh
-         c1zw==
-X-Gm-Message-State: APuU4Z9ZS0mHkmhaPa8w5UnEhOPwROwbBTKFgQr/cPYntmeOGTMqDqA2
-	hi9w6nTAZQfmr8t4050G/pHBrtYrlReRsAFK0cccehvXbfsmaJ05AOEp
-X-Gm-Gg: AZFdTZeHXIT6fPnovjzLmiHrANIspHFPKjdABvnJnHQ3xcjmPYanAdVSNkjYyyOw+BU
-	MQ68JeQlrwFCXbQwk2HmPs7wCWTmB2w7UNUlqfKcTYBBTB4qhAdhvap1h3mVBrdXUAr3U1eziXF
-	RuX8arPcvBR17aGXpGGlJS3Gq5VtZTEPa0T1XI+kHOdRVWXTsgAVwAC7usjppd1StFOkNyMmprY
-	5nl88M92J7xOpcnPuorkpm7eZ0adEgm5Ec08/R6DapedR3WlbOeUYrfL+OYCsO9oF/0E5tfAaTy
-	xAF7ORycL6/hfPWZVx2vAomuvHRPC59qWiAMiQwve10524rOLYzo6gMZNPZ3+gykBwxfFqtdHaM
-	+PiBAFvBgpad/TXkYbkGXStk/ug33NdJXGn+jqGZ13GYwnL9tjv7VU6oDyefALUq+7BKsr2lfjf
-	bTnfwHulfDg3EHMAUmRfWdClZATvToRGOH0UyxdCmNHh9j+CAk9KNBrzEVWR4c8e9mi3pkDa70H
-	nZIeWCEJbyre5p7fhhIG25zvwQTZvbtIIH02lUzaTtrIcnYAIP17ESc+x6bBPQJKOtzU1Lt773F
-	Eoq4O5YxqrXcrh+g57ew+JfhsP8G8egjoY7a6cHswm6lDYZI
-X-Received: by 2002:a05:600c:4595:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bbeb8ce499mr162865885e9.6.1796576282932;
-        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm18851463f8f.58.2026.12.06.08.58.02
+        d=1e100.net; s=20260707; t=1796576337; x=1797181137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L6Wj/R2WngYp4oiI2fI1yS3JWJFCS6UWClpPhdC7D2c=;
+        b=P+HfDfOoovUHc4j+eyJtjC5eg2K2AIzXzC/dYigt00muwrXJdnk3ZnD1lVo1YTNnb5
+         dfewXV9SvFp9k8aW/rIW+/NicMC61R5ed6P/JEoZK1X4zKeKb23ssJWI9t3JjWCzQDN9
+         2/eHNJ3S+UXTi7Ti/ESqaOWb6Tzc613oAoBuTX+5Bl7iaEuU7LLVshnAgyfjBaQ30pxe
+         WZZpbJbH0p00dar3dj9NaqWHc4J20A2lneDJhWDazW3zNcbKHaWlT1/QHZcuN4K3Jfp4
+         uImmWO8JjrvIyhqyIDhwBWzaCpdr33PWrPS4v1FJ4ccI2kWGF5zhJIi1AGrUs1IJBQ+4
+         dfJA==
+X-Gm-Message-State: AB4q+uG6eS+vLIDhz/9nSHYnsdzTKFuTHcRico0PVv0FTc5kEmea0lVh
+	8hV05Tc58B4MMkc08cJ1YeLRqCJErKRh+MLPuBYkpw2uqwEUqvIzloQBpFg7phoQWb/en8ucWdE
+	zEKeSjLM=
+X-Gm-Gg: AZFdTZdJh1prLlfNaNjplf2/xkXFugeyKpWEeUr7+/FfpjXlQYDN45wB8RbMcRtYr3R
+	XFJf3/vq4XPNtxhWApkIWiuwM3hj70LtZunopGo9uyUDT6euQq1Wd1OD3vuyfYjkfe8tZcBpPqC
+	zdiXXi3QnqU9zqhDAOcE5WpNaqaATmb//Cl6DafXm78HdheGgzMbBnXxAKPV2T+xCikB5AfmgZJ
+	zymvCnExv/nexsHNLcjGQ6qWaIPbqkFTtfVZPdew/hVJg5Dja8A3zwzgZ6n79inZ4QZW9r83Om4
+	XWoQIspbdQ3c50YZvaWR1HgNPxEj6cnidshYcFYsnx+Np1yc68S3Y54m5NLz2BnX14/FxyyBCA+
+	BmzcJyec82RiA9J3UmCjOjGVMFTmRtotcOv0VTWVxiK/QJkh6uoEbC0AvbOk97GHxyc3nunoyGI
+	84wk3T4DCiYYcBOrJYNJbD11fQxvoyx3n8l1ca9cuPY3BfXo1YFYJ/+ND2NscfjMBxFUfizBGuF
+	mydxcnco8Mt9uYlIOeUs3YrX8XDJ7meq505UMzWzd7AZyhDd5dXE+VuDOvo6556nHXflOlWx04V
+	h7vC5tkEU3bT7oEOoWLOq2uclJIXAEfE++YmMCBIs0xdaSnpQQmvzWkoOJQkWOddPfOD
+X-Received: by 2002:a17:90b:2e4b:b0:3b5:9a2:c8ab with SMTP id 98e67ed59e1d1-3b5e06c4304mr7341785a91.67.1796576336841;
+        Sun, 06 Dec 2026 08:58:56 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b80d3b83cfsm344195a91.4.2026.12.06.08.58.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:58:02 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Russell King <linux@armlinux.org.uk>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-Date: Sun,  6 Dec 2026 17:57:58 +0100
-Message-ID: <20261206165800.71217-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
-References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-3-wafgo01@gmail.com> <CABOQOSXCj2UjN9m0niGiaYmqKp=yFHjxi12X54fMnW-yhk-6yQ@mail.gmail.com>
+        Sun, 06 Dec 2026 08:58:56 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH 1/6] uapi: remove unused headers
+Date: Sun,  6 Dec 2026 08:58:53 -0800
+Message-ID: <20261206165853.2382487-1-stephen@networkplumber.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,109 +95,1520 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Jie,
+The sanitized uapi headers exist so iproute2 builds against a kernel newer
+than the distro's /usr/include. Eleven of them are not reachable from any
+source file under any build configuration.
 
-thanks a lot for the detailed review. All of this goes
-into v2 if not written otherwise.
+Six are leftovers from 45dc1046 ("remove support for iptables action"),
+which deleted the only consumers (tc/m_ipt.c, tc/m_xt.c, tc/m_xt_old.c)
+and said it removed the no longer used headers, but missed these. They
+look live to a reachability scan only because they include each other:
+ip_tables.h and ip6_tables.h pull in netfilter_ipv4.h/netfilter_ipv6.h
+and xt_tcpudp.h, which pull in typelimits.h. The surviving xtables users,
+tc/em_ipt.c and tc/em_ipset.c, need only netfilter/ipset/ip_set.h and
+netfilter/xt_set.h.
 
-On Sun, 6 Dec 2026 at 15:57, Jie Feng <hjf3108@gmail.com> wrote:
-> > +#define  RXCHK_BIT19                   BIT(19)
-> The vendor driver defines this as LLCSNAP_HDR_ERR_ACT, bit 20 as
-> PPPOE_HDR_ERR_ACT. Better to give the bits a name instead of an opaque
-> "BIT19"
+virtio_ids.h is shadowed. Its includers are vdpa/vdpa.c and
+include/uapi/linux/virtio_net.h, whose only consumer is also vdpa/vdpa.c,
+and vdpa's -I./include/uapi precedes -I../include/uapi, so the include
+resolves to vdpa/include/uapi/linux/virtio_ids.h.
 
-Done, both have names now.
+kernel.h and sysinfo.h were reached only through glibc's <sys/sysinfo.h>.
+Both are byte-identical to the system copies and struct sysinfo is frozen
+ABI, so falling through to /usr/include costs nothing. The one in-tree
+user, devlink, calls the glibc sysinfo() wrapper.
 
-> > +#define  RDMA_RING_CFG                 BIT(1)
-> > +#define  RDMA_BIT2                     BIT(2)
-> RING_CFG is a two-bit field (bits 2:1), so GENMASK(2, 1) with
-> FIELD_PREP() might be better for this.
+atmdev.h and capability.h have no includers at all; lib/utils.c uses
+<sys/capability.h>.
 
-Done.
+asm-generic/posix_types.h and asm-generic/sockios.h are kept. They have
+no direct includers but are still used: the system asm/ headers forward
+to <asm-generic/...>, which resolves to the in-tree copies because
+-I../include/uapi comes first.
 
-> > +#define RSB_FLAGS_OFFSET               0x0e
-> > +#define  RSB_FLAG_ERROR                        BIT(0)
-> On my side the first word RSB is a copy of the descriptor status word.
-> Can you check if this is correct?
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ include/uapi/linux/atmdev.h                   | 194 --------
+ include/uapi/linux/capability.h               | 433 ------------------
+ include/uapi/linux/kernel.h                   |   8 -
+ include/uapi/linux/netfilter/xt_tcpudp.h      |  37 --
+ include/uapi/linux/netfilter_ipv4.h           |  52 ---
+ include/uapi/linux/netfilter_ipv4/ip_tables.h | 229 ---------
+ include/uapi/linux/netfilter_ipv6.h           |  49 --
+ .../uapi/linux/netfilter_ipv6/ip6_tables.h    | 270 -----------
+ include/uapi/linux/sysinfo.h                  |  25 -
+ include/uapi/linux/typelimits.h               |   8 -
+ include/uapi/linux/virtio_ids.h               |  86 ----
+ 11 files changed, 1391 deletions(-)
+ delete mode 100644 include/uapi/linux/atmdev.h
+ delete mode 100644 include/uapi/linux/capability.h
+ delete mode 100644 include/uapi/linux/kernel.h
+ delete mode 100644 include/uapi/linux/netfilter/xt_tcpudp.h
+ delete mode 100644 include/uapi/linux/netfilter_ipv4.h
+ delete mode 100644 include/uapi/linux/netfilter_ipv4/ip_tables.h
+ delete mode 100644 include/uapi/linux/netfilter_ipv6.h
+ delete mode 100644 include/uapi/linux/netfilter_ipv6/ip6_tables.h
+ delete mode 100644 include/uapi/linux/sysinfo.h
+ delete mode 100644 include/uapi/linux/typelimits.h
+ delete mode 100644 include/uapi/linux/virtio_ids.h
 
-I think you are right, it looks like rx_status_len in struct bcm_rsb of
-bcmsysport. The flag at 0x0e was my guess from the vendor binary. I will
-check it on the hardware and take the error, SOP and EOP bits from the
-first word.
+diff --git a/include/uapi/linux/atmdev.h b/include/uapi/linux/atmdev.h
+deleted file mode 100644
+index 9d77f0b1..00000000
+--- a/include/uapi/linux/atmdev.h
++++ /dev/null
+@@ -1,194 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/* atmdev.h - ATM device driver declarations and various related items */
+- 
+-/* Written 1995-2000 by Werner Almesberger, EPFL LRC/ICA */
+- 
+-
+-#ifndef LINUX_ATMDEV_H
+-#define LINUX_ATMDEV_H
+-
+-
+-#include <linux/atmapi.h>
+-#include <linux/atm.h>
+-#include <linux/atmioc.h>
+-
+-
+-#define ESI_LEN		6
+-
+-#define ATM_OC3_PCR	(155520000/270*260/8/53)
+-			/* OC3 link rate:  155520000 bps
+-			   SONET overhead: /270*260 (9 section, 1 path)
+-			   bits per cell:  /8/53
+-			   max cell rate:  353207.547 cells/sec */
+-#define ATM_25_PCR	((25600000/8-8000)/54)
+-			/* 25 Mbps ATM cell rate (59111) */
+-#define ATM_OC12_PCR	(622080000/1080*1040/8/53)
+-			/* OC12 link rate: 622080000 bps
+-			   SONET overhead: /1080*1040
+-			   bits per cell:  /8/53
+-			   max cell rate:  1412830.188 cells/sec */
+-#define ATM_DS3_PCR	(8000*12)
+-			/* DS3: 12 cells in a 125 usec time slot */
+-
+-
+-#define __AAL_STAT_ITEMS \
+-    __HANDLE_ITEM(tx);			/* TX okay */ \
+-    __HANDLE_ITEM(tx_err);		/* TX errors */ \
+-    __HANDLE_ITEM(rx);			/* RX okay */ \
+-    __HANDLE_ITEM(rx_err);		/* RX errors */ \
+-    __HANDLE_ITEM(rx_drop);		/* RX out of memory */
+-
+-struct atm_aal_stats {
+-#define __HANDLE_ITEM(i) int i
+-	__AAL_STAT_ITEMS
+-#undef __HANDLE_ITEM
+-};
+-
+-
+-struct atm_dev_stats {
+-	struct atm_aal_stats aal0;
+-	struct atm_aal_stats aal34;
+-	struct atm_aal_stats aal5;
+-} __ATM_API_ALIGN;
+-
+-
+-#define ATM_GETLINKRATE	_IOW('a',ATMIOC_ITF+1,struct atmif_sioc)
+-					/* get link rate */
+-#define ATM_GETNAMES	_IOW('a',ATMIOC_ITF+3,struct atm_iobuf)
+-					/* get interface names (numbers) */
+-#define ATM_GETTYPE	_IOW('a',ATMIOC_ITF+4,struct atmif_sioc)
+-					/* get interface type name */
+-#define ATM_GETESI	_IOW('a',ATMIOC_ITF+5,struct atmif_sioc)
+-					/* get interface ESI */
+-#define ATM_GETCIRANGE	_IOW('a',ATMIOC_ITF+10,struct atmif_sioc)
+-					/* get connection identifier range */
+-#define ATM_SETCIRANGE	_IOW('a',ATMIOC_ITF+11,struct atmif_sioc)
+-					/* set connection identifier range */
+-#define ATM_SETESI	_IOW('a',ATMIOC_ITF+12,struct atmif_sioc)
+-					/* set interface ESI */
+-#define ATM_SETESIF	_IOW('a',ATMIOC_ITF+13,struct atmif_sioc)
+-					/* force interface ESI */
+-
+-#define ATM_GETSTAT	_IOW('a',ATMIOC_SARCOM+0,struct atmif_sioc)
+-					/* get AAL layer statistics */
+-#define ATM_GETSTATZ	_IOW('a',ATMIOC_SARCOM+1,struct atmif_sioc)
+-					/* get AAL layer statistics and zero */
+-#define ATM_GETLOOP	_IOW('a',ATMIOC_SARCOM+2,struct atmif_sioc)
+-					/* get loopback mode */
+-#define ATM_SETLOOP	_IOW('a',ATMIOC_SARCOM+3,struct atmif_sioc)
+-					/* set loopback mode */
+-#define ATM_QUERYLOOP	_IOW('a',ATMIOC_SARCOM+4,struct atmif_sioc)
+-					/* query supported loopback modes */
+-#define ATM_SETSC	_IOW('a',ATMIOC_SPECIAL+1,int)
+-					/* enable or disable single-copy */
+-#define ATM_SETBACKEND	_IOW('a',ATMIOC_SPECIAL+2,atm_backend_t)
+-					/* set backend handler */
+-#define ATM_NEWBACKENDIF _IOW('a',ATMIOC_SPECIAL+3,atm_backend_t)
+-					/* use backend to make new if */
+-
+-/*
+- * These are backend handkers that can be set via the ATM_SETBACKEND call
+- * above.  In the future we may support dynamic loading of these - for now,
+- * they're just being used to share the ATMIOC_BACKEND ioctls
+- */
+-#define ATM_BACKEND_RAW		0	
+-#define ATM_BACKEND_PPP		1	/* PPPoATM - RFC2364 */
+-#define ATM_BACKEND_BR2684	2	/* Bridged RFC1483/2684 */
+-
+-/* for ATM_GETTYPE */
+-#define ATM_ITFTYP_LEN	8	/* maximum length of interface type name */
+-
+-/*
+- * Loopback modes for ATM_{PHY,SAR}_{GET,SET}LOOP
+- */
+-
+-/* Point of loopback				CPU-->SAR-->PHY-->line--> ... */
+-#define __ATM_LM_NONE	0	/* no loop back     ^     ^     ^      ^      */
+-#define __ATM_LM_AAL	1	/* loop back PDUs --'     |     |      |      */
+-#define __ATM_LM_ATM	2	/* loop back ATM cells ---'     |      |      */
+-/* RESERVED		4	loop back on PHY side  ---'		      */
+-#define __ATM_LM_PHY	8	/* loop back bits (digital) ----'      |      */
+-#define __ATM_LM_ANALOG 16	/* loop back the analog signal --------'      */
+-
+-/* Direction of loopback */
+-#define __ATM_LM_MKLOC(n)	((n))	    /* Local (i.e. loop TX to RX) */
+-#define __ATM_LM_MKRMT(n)	((n) << 8)  /* Remote (i.e. loop RX to TX) */
+-
+-#define __ATM_LM_XTLOC(n)	((n) & 0xff)
+-#define __ATM_LM_XTRMT(n)	(((n) >> 8) & 0xff)
+-
+-#define ATM_LM_NONE	0	/* no loopback */
+-
+-#define ATM_LM_LOC_AAL	__ATM_LM_MKLOC(__ATM_LM_AAL)
+-#define ATM_LM_LOC_ATM	__ATM_LM_MKLOC(__ATM_LM_ATM)
+-#define ATM_LM_LOC_PHY	__ATM_LM_MKLOC(__ATM_LM_PHY)
+-#define ATM_LM_LOC_ANALOG __ATM_LM_MKLOC(__ATM_LM_ANALOG)
+-
+-#define ATM_LM_RMT_AAL	__ATM_LM_MKRMT(__ATM_LM_AAL)
+-#define ATM_LM_RMT_ATM	__ATM_LM_MKRMT(__ATM_LM_ATM)
+-#define ATM_LM_RMT_PHY	__ATM_LM_MKRMT(__ATM_LM_PHY)
+-#define ATM_LM_RMT_ANALOG __ATM_LM_MKRMT(__ATM_LM_ANALOG)
+-
+-/*
+- * Note: ATM_LM_LOC_* and ATM_LM_RMT_* can be combined, provided that
+- * __ATM_LM_XTLOC(x) <= __ATM_LM_XTRMT(x)
+- */
+-
+-
+-struct atm_iobuf {
+-	int length;
+-	void *buffer;
+-};
+-
+-/* for ATM_GETCIRANGE / ATM_SETCIRANGE */
+-
+-#define ATM_CI_MAX      -1              /* use maximum range of VPI/VCI */
+- 
+-struct atm_cirange {
+-	signed char	vpi_bits;	/* 1..8, ATM_CI_MAX (-1) for maximum */
+-	signed char	vci_bits;	/* 1..16, ATM_CI_MAX (-1) for maximum */
+-};
+-
+-/* for ATM_SETSC; actually taken from the ATM_VF number space */
+-
+-#define ATM_SC_RX	1024		/* enable RX single-copy */
+-#define ATM_SC_TX	2048		/* enable TX single-copy */
+-
+-#define ATM_BACKLOG_DEFAULT 32 /* if we get more, we're likely to time out
+-				  anyway */
+-
+-/* MF: change_qos (Modify) flags */
+-
+-#define ATM_MF_IMMED	 1	/* Block until change is effective */
+-#define ATM_MF_INC_RSV	 2	/* Change reservation on increase */
+-#define ATM_MF_INC_SHP	 4	/* Change shaping on increase */
+-#define ATM_MF_DEC_RSV	 8	/* Change reservation on decrease */
+-#define ATM_MF_DEC_SHP	16	/* Change shaping on decrease */
+-#define ATM_MF_BWD	32	/* Set the backward direction parameters */
+-
+-#define ATM_MF_SET	(ATM_MF_INC_RSV | ATM_MF_INC_SHP | ATM_MF_DEC_RSV | \
+-			  ATM_MF_DEC_SHP | ATM_MF_BWD)
+-
+-/*
+- * ATM_VS_* are used to express VC state in a human-friendly way.
+- */
+-
+-#define ATM_VS_IDLE	0	/* VC is not used */
+-#define ATM_VS_CONNECTED 1	/* VC is connected */
+-#define ATM_VS_CLOSING	2	/* VC is closing */
+-#define ATM_VS_LISTEN	3	/* VC is listening for incoming setups */
+-#define ATM_VS_INUSE	4	/* VC is in use (registered with atmsigd) */
+-#define ATM_VS_BOUND	5	/* VC is bound */
+-
+-#define ATM_VS2TXT_MAP \
+-    "IDLE", "CONNECTED", "CLOSING", "LISTEN", "INUSE", "BOUND"
+-
+-#define ATM_VF2TXT_MAP \
+-    "ADDR",	"READY",	"PARTIAL",	"REGIS", \
+-    "RELEASED", "HASQOS",	"LISTEN",	"META", \
+-    "256",	"512",		"1024",		"2048", \
+-    "SESSION",	"HASSAP",	"BOUND",	"CLOSE"
+-
+-
+-
+-#endif /* LINUX_ATMDEV_H */
+diff --git a/include/uapi/linux/capability.h b/include/uapi/linux/capability.h
+deleted file mode 100644
+index 690baa4d..00000000
+--- a/include/uapi/linux/capability.h
++++ /dev/null
+@@ -1,433 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/*
+- * This is <linux/capability.h>
+- *
+- * Andrew G. Morgan <morgan@kernel.org>
+- * Alexander Kjeldaas <astor@guardian.no>
+- * with help from Aleph1, Roland Buresund and Andrew Main.
+- *
+- * See here for the libcap2 library (compliant with Section 25 of
+- * the withdrawn POSIX 1003.1e Draft 17):
+- *
+- * https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/
+- */
+-
+-#ifndef _LINUX_CAPABILITY_H
+-#define _LINUX_CAPABILITY_H
+-
+-#include <linux/types.h>
+-
+-/* User-level do most of the mapping between kernel and user
+-   capabilities based on the version tag given by the kernel. The
+-   kernel might be somewhat backwards compatible, but don't bet on
+-   it. */
+-
+-/* Note, cap_t, is defined by POSIX (draft) to be an "opaque" pointer to
+-   a set of three capability sets.  The transposition of 3*the
+-   following structure to such a composite is better handled in a user
+-   library since the draft standard requires the use of malloc/free
+-   etc.. */
+-
+-#define _LINUX_CAPABILITY_VERSION_1  0x19980330
+-#define _LINUX_CAPABILITY_U32S_1     1
+-
+-#define _LINUX_CAPABILITY_VERSION_2  0x20071026  /* deprecated - use v3 */
+-#define _LINUX_CAPABILITY_U32S_2     2
+-
+-#define _LINUX_CAPABILITY_VERSION_3  0x20080522
+-#define _LINUX_CAPABILITY_U32S_3     2
+-
+-typedef struct __user_cap_header_struct {
+-	__u32 version;
+-	int pid;
+-} *cap_user_header_t;
+-
+-struct __user_cap_data_struct {
+-        __u32 effective;
+-        __u32 permitted;
+-        __u32 inheritable;
+-};
+-typedef struct __user_cap_data_struct *cap_user_data_t;
+-
+-
+-#define VFS_CAP_REVISION_MASK	0xFF000000
+-#define VFS_CAP_REVISION_SHIFT	24
+-#define VFS_CAP_FLAGS_MASK	~VFS_CAP_REVISION_MASK
+-#define VFS_CAP_FLAGS_EFFECTIVE	0x000001
+-
+-#define VFS_CAP_REVISION_1	0x01000000
+-#define VFS_CAP_U32_1           1
+-#define XATTR_CAPS_SZ_1         (sizeof(__le32)*(1 + 2*VFS_CAP_U32_1))
+-
+-#define VFS_CAP_REVISION_2	0x02000000
+-#define VFS_CAP_U32_2           2
+-#define XATTR_CAPS_SZ_2         (sizeof(__le32)*(1 + 2*VFS_CAP_U32_2))
+-
+-#define VFS_CAP_REVISION_3	0x03000000
+-#define VFS_CAP_U32_3           2
+-#define XATTR_CAPS_SZ_3         (sizeof(__le32)*(2 + 2*VFS_CAP_U32_3))
+-
+-#define XATTR_CAPS_SZ           XATTR_CAPS_SZ_3
+-#define VFS_CAP_U32             VFS_CAP_U32_3
+-#define VFS_CAP_REVISION	VFS_CAP_REVISION_3
+-
+-struct vfs_cap_data {
+-	__le32 magic_etc;            /* Little endian */
+-	struct {
+-		__le32 permitted;    /* Little endian */
+-		__le32 inheritable;  /* Little endian */
+-	} data[VFS_CAP_U32];
+-};
+-
+-/*
+- * same as vfs_cap_data but with a rootid at the end
+- */
+-struct vfs_ns_cap_data {
+-	__le32 magic_etc;
+-	struct {
+-		__le32 permitted;    /* Little endian */
+-		__le32 inheritable;  /* Little endian */
+-	} data[VFS_CAP_U32];
+-	__le32 rootid;
+-};
+-
+-
+-/*
+- * Backwardly compatible definition for source code - trapped in a
+- * 32-bit world. If you find you need this, please consider using
+- * libcap to untrap yourself...
+- */
+-#define _LINUX_CAPABILITY_VERSION  _LINUX_CAPABILITY_VERSION_1
+-#define _LINUX_CAPABILITY_U32S     _LINUX_CAPABILITY_U32S_1
+-
+-
+-
+-/*
+- * POSIX-draft defined capabilities.
+- */
+-
+-/* In a system with the [_POSIX_CHOWN_RESTRICTED] option defined, this
+-   overrides the restriction of changing file ownership and group
+-   ownership. */
+-
+-#define CAP_CHOWN            0
+-
+-/* Override all DAC access, including ACL execute access if
+-   [_POSIX_ACL] is defined. Excluding DAC access covered by
+-   CAP_LINUX_IMMUTABLE. */
+-
+-#define CAP_DAC_OVERRIDE     1
+-
+-/* Overrides all DAC restrictions regarding read and search on files
+-   and directories, including ACL restrictions if [_POSIX_ACL] is
+-   defined. Excluding DAC access covered by CAP_LINUX_IMMUTABLE. */
+-
+-#define CAP_DAC_READ_SEARCH  2
+-
+-/* Overrides all restrictions about allowed operations on files, where
+-   file owner ID must be equal to the user ID, except where CAP_FSETID
+-   is applicable. It doesn't override MAC and DAC restrictions. */
+-
+-#define CAP_FOWNER           3
+-
+-/* Overrides the following restrictions that the effective user ID
+-   shall match the file owner ID when setting the S_ISUID and S_ISGID
+-   bits on that file; that the effective group ID (or one of the
+-   supplementary group IDs) shall match the file owner ID when setting
+-   the S_ISGID bit on that file; that the S_ISUID and S_ISGID bits are
+-   cleared on successful return from chown(2) (not implemented). */
+-
+-#define CAP_FSETID           4
+-
+-/* Overrides the restriction that the real or effective user ID of a
+-   process sending a signal must match the real or effective user ID
+-   of the process receiving the signal. */
+-
+-#define CAP_KILL             5
+-
+-/* Allows setgid(2) manipulation */
+-/* Allows setgroups(2) */
+-/* Allows forged gids on socket credentials passing. */
+-
+-#define CAP_SETGID           6
+-
+-/* Allows set*uid(2) manipulation (including fsuid). */
+-/* Allows forged pids on socket credentials passing. */
+-
+-#define CAP_SETUID           7
+-
+-
+-/*
+- * Linux-specific capabilities
+- */
+-
+-/* Without VFS support for capabilities:
+- *   Transfer any capability in your permitted set to any pid,
+- *   remove any capability in your permitted set from any pid
+- * With VFS support for capabilities (neither of above, but)
+- *   Add any capability from current's capability bounding set
+- *       to the current process' inheritable set
+- *   Allow taking bits out of capability bounding set
+- *   Allow modification of the securebits for a process
+- */
+-
+-#define CAP_SETPCAP          8
+-
+-/* Allow modification of S_IMMUTABLE and S_APPEND file attributes */
+-
+-#define CAP_LINUX_IMMUTABLE  9
+-
+-/* Allows binding to TCP/UDP sockets below 1024 */
+-/* Allows binding to ATM VCIs below 32 */
+-
+-#define CAP_NET_BIND_SERVICE 10
+-
+-/* Allow broadcasting, listen to multicast */
+-
+-#define CAP_NET_BROADCAST    11
+-
+-/* Allow interface configuration */
+-/* Allow administration of IP firewall, masquerading and accounting */
+-/* Allow setting debug option on sockets */
+-/* Allow modification of routing tables */
+-/* Allow setting arbitrary process / process group ownership on
+-   sockets */
+-/* Allow binding to any address for transparent proxying (also via NET_RAW) */
+-/* Allow setting TOS (type of service) */
+-/* Allow setting promiscuous mode */
+-/* Allow clearing driver statistics */
+-/* Allow multicasting */
+-/* Allow read/write of device-specific registers */
+-/* Allow activation of ATM control sockets */
+-
+-#define CAP_NET_ADMIN        12
+-
+-/* Allow use of RAW sockets */
+-/* Allow use of PACKET sockets */
+-/* Allow binding to any address for transparent proxying (also via NET_ADMIN) */
+-
+-#define CAP_NET_RAW          13
+-
+-/* Allow locking of shared memory segments */
+-/* Allow mlock and mlockall (which doesn't really have anything to do
+-   with IPC) */
+-
+-#define CAP_IPC_LOCK         14
+-
+-/* Override IPC ownership checks */
+-
+-#define CAP_IPC_OWNER        15
+-
+-/* Insert and remove kernel modules - modify kernel without limit */
+-#define CAP_SYS_MODULE       16
+-
+-/* Allow ioperm/iopl access */
+-/* Allow sending USB messages to any device via /dev/bus/usb */
+-
+-#define CAP_SYS_RAWIO        17
+-
+-/* Allow use of chroot() */
+-
+-#define CAP_SYS_CHROOT       18
+-
+-/* Allow ptrace() of any process */
+-
+-#define CAP_SYS_PTRACE       19
+-
+-/* Allow configuration of process accounting */
+-
+-#define CAP_SYS_PACCT        20
+-
+-/* Allow configuration of the secure attention key */
+-/* Allow administration of the random device */
+-/* Allow examination and configuration of disk quotas */
+-/* Allow setting the domainname */
+-/* Allow setting the hostname */
+-/* Allow mount() and umount(), setting up new smb connection */
+-/* Allow some autofs root ioctls */
+-/* Allow nfsservctl */
+-/* Allow VM86_REQUEST_IRQ */
+-/* Allow to read/write pci config on alpha */
+-/* Allow irix_prctl on mips (setstacksize) */
+-/* Allow flushing all cache on m68k (sys_cacheflush) */
+-/* Allow removing semaphores */
+-/* Used instead of CAP_CHOWN to "chown" IPC message queues, semaphores
+-   and shared memory */
+-/* Allow locking/unlocking of shared memory segment */
+-/* Allow turning swap on/off */
+-/* Allow forged pids on socket credentials passing */
+-/* Allow setting readahead and flushing buffers on block devices */
+-/* Allow setting geometry in floppy driver */
+-/* Allow turning DMA on/off in xd driver */
+-/* Allow administration of md devices (mostly the above, but some
+-   extra ioctls) */
+-/* Allow tuning the ide driver */
+-/* Allow access to the nvram device */
+-/* Allow administration of apm_bios, serial and bttv (TV) device */
+-/* Allow manufacturer commands in isdn CAPI support driver */
+-/* Allow reading non-standardized portions of pci configuration space */
+-/* Allow DDI debug ioctl on sbpcd driver */
+-/* Allow setting up serial ports */
+-/* Allow sending raw qic-117 commands */
+-/* Allow enabling/disabling tagged queuing on SCSI controllers and sending
+-   arbitrary SCSI commands */
+-/* Allow setting encryption key on loopback filesystem */
+-/* Allow setting zone reclaim policy */
+-/* Allow everything under CAP_BPF and CAP_PERFMON for backward compatibility */
+-/* Allow setting hardware protection emergency action */
+-
+-#define CAP_SYS_ADMIN        21
+-
+-/* Allow use of reboot() */
+-
+-#define CAP_SYS_BOOT         22
+-
+-/* Allow raising priority and setting priority on other (different
+-   UID) processes */
+-/* Allow use of FIFO and round-robin (realtime) scheduling on own
+-   processes and setting the scheduling algorithm used by another
+-   process. */
+-/* Allow setting cpu affinity on other processes */
+-/* Allow setting realtime ioprio class */
+-/* Allow setting ioprio class on other processes */
+-
+-#define CAP_SYS_NICE         23
+-
+-/* Override resource limits. Set resource limits. */
+-/* Override quota limits. */
+-/* Override reserved space on ext2 filesystem */
+-/* Modify data journaling mode on ext3 filesystem (uses journaling
+-   resources) */
+-/* NOTE: ext2 honors fsuid when checking for resource overrides, so
+-   you can override using fsuid too */
+-/* Override size restrictions on IPC message queues */
+-/* Allow more than 64hz interrupts from the real-time clock */
+-/* Override max number of consoles on console allocation */
+-/* Override max number of keymaps */
+-/* Control memory reclaim behavior */
+-
+-#define CAP_SYS_RESOURCE     24
+-
+-/* Allow manipulation of system clock */
+-/* Allow irix_stime on mips */
+-/* Allow setting the real-time clock */
+-
+-#define CAP_SYS_TIME         25
+-
+-/* Allow configuration of tty devices */
+-/* Allow vhangup() of tty */
+-
+-#define CAP_SYS_TTY_CONFIG   26
+-
+-/* Allow the privileged aspects of mknod() */
+-
+-#define CAP_MKNOD            27
+-
+-/* Allow taking of leases on files */
+-
+-#define CAP_LEASE            28
+-
+-/* Allow writing the audit log via unicast netlink socket */
+-
+-#define CAP_AUDIT_WRITE      29
+-
+-/* Allow configuration of audit via unicast netlink socket */
+-
+-#define CAP_AUDIT_CONTROL    30
+-
+-/* Set or remove capabilities on files.
+-   Map uid=0 into a child user namespace. */
+-
+-#define CAP_SETFCAP	     31
+-
+-/* Override MAC access.
+-   The base kernel enforces no MAC policy.
+-   An LSM may enforce a MAC policy, and if it does and it chooses
+-   to implement capability based overrides of that policy, this is
+-   the capability it should use to do so. */
+-
+-#define CAP_MAC_OVERRIDE     32
+-
+-/* Allow MAC configuration or state changes.
+-   The base kernel requires no MAC configuration.
+-   An LSM may enforce a MAC policy, and if it does and it chooses
+-   to implement capability based checks on modifications to that
+-   policy or the data required to maintain it, this is the
+-   capability it should use to do so. */
+-
+-#define CAP_MAC_ADMIN        33
+-
+-/* Allow configuring the kernel's syslog (printk behaviour) */
+-
+-#define CAP_SYSLOG           34
+-
+-/* Allow triggering something that will wake the system */
+-
+-#define CAP_WAKE_ALARM            35
+-
+-/* Allow preventing system suspends */
+-
+-#define CAP_BLOCK_SUSPEND    36
+-
+-/* Allow reading the audit log via multicast netlink socket */
+-
+-#define CAP_AUDIT_READ		37
+-
+-/*
+- * Allow system performance and observability privileged operations
+- * using perf_events, i915_perf and other kernel subsystems
+- */
+-
+-#define CAP_PERFMON		38
+-
+-/*
+- * CAP_BPF allows the following BPF operations:
+- * - Creating all types of BPF maps
+- * - Advanced verifier features
+- *   - Indirect variable access
+- *   - Bounded loops
+- *   - BPF to BPF function calls
+- *   - Scalar precision tracking
+- *   - Larger complexity limits
+- *   - Dead code elimination
+- *   - And potentially other features
+- * - Loading BPF Type Format (BTF) data
+- * - Retrieve xlated and JITed code of BPF programs
+- * - Use bpf_spin_lock() helper
+- *
+- * CAP_PERFMON relaxes the verifier checks further:
+- * - BPF progs can use of pointer-to-integer conversions
+- * - speculation attack hardening measures are bypassed
+- * - bpf_probe_read to read arbitrary kernel memory is allowed
+- * - bpf_trace_printk to print kernel memory is allowed
+- *
+- * CAP_SYS_ADMIN is required to use bpf_probe_write_user.
+- *
+- * CAP_SYS_ADMIN is required to iterate system wide loaded
+- * programs, maps, links, BTFs and convert their IDs to file descriptors.
+- *
+- * CAP_PERFMON and CAP_BPF are required to load tracing programs.
+- * CAP_NET_ADMIN and CAP_BPF are required to load networking programs.
+- */
+-#define CAP_BPF			39
+-
+-
+-/* Allow checkpoint/restore related operations */
+-/* Allow PID selection during clone3() */
+-/* Allow writing to ns_last_pid */
+-
+-#define CAP_CHECKPOINT_RESTORE	40
+-
+-#define CAP_LAST_CAP         CAP_CHECKPOINT_RESTORE
+-
+-#define cap_valid(x) ((x) >= 0 && (x) <= CAP_LAST_CAP)
+-
+-/*
+- * Bit location of each capability (used by user-space library and kernel)
+- */
+-
+-#define CAP_TO_INDEX(x)     ((x) >> 5)        /* 1 << 5 == bits in __u32 */
+-#define CAP_TO_MASK(x)      (1U << ((x) & 31)) /* mask for indexed __u32 */
+-
+-
+-#endif /* _LINUX_CAPABILITY_H */
+diff --git a/include/uapi/linux/kernel.h b/include/uapi/linux/kernel.h
+deleted file mode 100644
+index 5413a8c5..00000000
+--- a/include/uapi/linux/kernel.h
++++ /dev/null
+@@ -1,8 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-#ifndef _LINUX_KERNEL_H
+-#define _LINUX_KERNEL_H
+-
+-#include <linux/sysinfo.h>
+-#include <linux/const.h>
+-
+-#endif /* _LINUX_KERNEL_H */
+diff --git a/include/uapi/linux/netfilter/xt_tcpudp.h b/include/uapi/linux/netfilter/xt_tcpudp.h
+deleted file mode 100644
+index 658c1699..00000000
+--- a/include/uapi/linux/netfilter/xt_tcpudp.h
++++ /dev/null
+@@ -1,37 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-#ifndef _XT_TCPUDP_H
+-#define _XT_TCPUDP_H
+-
+-#include <linux/types.h>
+-
+-/* TCP matching stuff */
+-struct xt_tcp {
+-	__u16 spts[2];			/* Source port range. */
+-	__u16 dpts[2];			/* Destination port range. */
+-	__u8 option;			/* TCP Option iff non-zero*/
+-	__u8 flg_mask;			/* TCP flags mask byte */
+-	__u8 flg_cmp;			/* TCP flags compare byte */
+-	__u8 invflags;			/* Inverse flags */
+-};
+-
+-/* Values for "inv" field in struct ipt_tcp. */
+-#define XT_TCP_INV_SRCPT	0x01	/* Invert the sense of source ports. */
+-#define XT_TCP_INV_DSTPT	0x02	/* Invert the sense of dest ports. */
+-#define XT_TCP_INV_FLAGS	0x04	/* Invert the sense of TCP flags. */
+-#define XT_TCP_INV_OPTION	0x08	/* Invert the sense of option test. */
+-#define XT_TCP_INV_MASK		0x0F	/* All possible flags. */
+-
+-/* UDP matching stuff */
+-struct xt_udp {
+-	__u16 spts[2];			/* Source port range. */
+-	__u16 dpts[2];			/* Destination port range. */
+-	__u8 invflags;			/* Inverse flags */
+-};
+-
+-/* Values for "invflags" field in struct ipt_udp. */
+-#define XT_UDP_INV_SRCPT	0x01	/* Invert the sense of source ports. */
+-#define XT_UDP_INV_DSTPT	0x02	/* Invert the sense of dest ports. */
+-#define XT_UDP_INV_MASK	0x03	/* All possible flags. */
+-
+-
+-#endif
+diff --git a/include/uapi/linux/netfilter_ipv4.h b/include/uapi/linux/netfilter_ipv4.h
+deleted file mode 100644
+index 9643525d..00000000
+--- a/include/uapi/linux/netfilter_ipv4.h
++++ /dev/null
+@@ -1,52 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/* IPv4-specific defines for netfilter. 
+- * (C)1998 Rusty Russell -- This code is GPL.
+- */
+-#ifndef __LINUX_IP_NETFILTER_H
+-#define __LINUX_IP_NETFILTER_H
+-
+-
+-#include <linux/netfilter.h>
+-#include <linux/typelimits.h>
+-
+-/* only for userspace compatibility */
+-
+-/* IP Hooks */
+-/* After promisc drops, checksum checks. */
+-#define NF_IP_PRE_ROUTING	0
+-/* If the packet is destined for this box. */
+-#define NF_IP_LOCAL_IN		1
+-/* If the packet is destined for another interface. */
+-#define NF_IP_FORWARD		2
+-/* Packets coming from a local process. */
+-#define NF_IP_LOCAL_OUT		3
+-/* Packets about to hit the wire. */
+-#define NF_IP_POST_ROUTING	4
+-#define NF_IP_NUMHOOKS		5
+-
+-enum nf_ip_hook_priorities {
+-	NF_IP_PRI_FIRST = __KERNEL_INT_MIN,
+-	NF_IP_PRI_RAW_BEFORE_DEFRAG = -450,
+-	NF_IP_PRI_CONNTRACK_DEFRAG = -400,
+-	NF_IP_PRI_RAW = -300,
+-	NF_IP_PRI_SELINUX_FIRST = -225,
+-	NF_IP_PRI_CONNTRACK = -200,
+-	NF_IP_PRI_MANGLE = -150,
+-	NF_IP_PRI_NAT_DST = -100,
+-	NF_IP_PRI_FILTER = 0,
+-	NF_IP_PRI_SECURITY = 50,
+-	NF_IP_PRI_NAT_SRC = 100,
+-	NF_IP_PRI_SELINUX_LAST = 225,
+-	NF_IP_PRI_CONNTRACK_HELPER = 300,
+-	NF_IP_PRI_CONNTRACK_CONFIRM = __KERNEL_INT_MAX,
+-	NF_IP_PRI_LAST = __KERNEL_INT_MAX,
+-};
+-
+-/* Arguments for setsockopt SOL_IP: */
+-/* 2.0 firewalling went from 64 through 71 (and +256, +512, etc). */
+-/* 2.2 firewalling (+ masq) went from 64 through 76 */
+-/* 2.4 firewalling went 64 through 67. */
+-#define SO_ORIGINAL_DST 80
+-
+-
+-#endif /* __LINUX_IP_NETFILTER_H */
+diff --git a/include/uapi/linux/netfilter_ipv4/ip_tables.h b/include/uapi/linux/netfilter_ipv4/ip_tables.h
+deleted file mode 100644
+index 52024cbc..00000000
+--- a/include/uapi/linux/netfilter_ipv4/ip_tables.h
++++ /dev/null
+@@ -1,229 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/*
+- * 25-Jul-1998 Major changes to allow for ip chain table
+- *
+- * 3-Jan-2000 Named tables to allow packet selection for different uses.
+- */
+-
+-/*
+- * 	Format of an IP firewall descriptor
+- *
+- * 	src, dst, src_mask, dst_mask are always stored in network byte order.
+- * 	flags are stored in host byte order (of course).
+- * 	Port numbers are stored in HOST byte order.
+- */
+-
+-#ifndef _IPTABLES_H
+-#define _IPTABLES_H
+-
+-#include <linux/types.h>
+-
+-#include <linux/if.h>
+-#include <linux/netfilter_ipv4.h>
+-
+-#include <linux/netfilter/x_tables.h>
+-
+-#define IPT_FUNCTION_MAXNAMELEN XT_FUNCTION_MAXNAMELEN
+-#define IPT_TABLE_MAXNAMELEN XT_TABLE_MAXNAMELEN
+-#define ipt_match xt_match
+-#define ipt_target xt_target
+-#define ipt_table xt_table
+-#define ipt_get_revision xt_get_revision
+-#define ipt_entry_match xt_entry_match
+-#define ipt_entry_target xt_entry_target
+-#define ipt_standard_target xt_standard_target
+-#define ipt_error_target xt_error_target
+-#define ipt_counters xt_counters
+-#define IPT_CONTINUE XT_CONTINUE
+-#define IPT_RETURN XT_RETURN
+-
+-/* This group is older than old (iptables < v1.4.0-rc1~89) */
+-#include <linux/netfilter/xt_tcpudp.h>
+-#define ipt_udp xt_udp
+-#define ipt_tcp xt_tcp
+-#define IPT_TCP_INV_SRCPT	XT_TCP_INV_SRCPT
+-#define IPT_TCP_INV_DSTPT	XT_TCP_INV_DSTPT
+-#define IPT_TCP_INV_FLAGS	XT_TCP_INV_FLAGS
+-#define IPT_TCP_INV_OPTION	XT_TCP_INV_OPTION
+-#define IPT_TCP_INV_MASK	XT_TCP_INV_MASK
+-#define IPT_UDP_INV_SRCPT	XT_UDP_INV_SRCPT
+-#define IPT_UDP_INV_DSTPT	XT_UDP_INV_DSTPT
+-#define IPT_UDP_INV_MASK	XT_UDP_INV_MASK
+-
+-/* The argument to IPT_SO_ADD_COUNTERS. */
+-#define ipt_counters_info xt_counters_info
+-/* Standard return verdict, or do jump. */
+-#define IPT_STANDARD_TARGET XT_STANDARD_TARGET
+-/* Error verdict. */
+-#define IPT_ERROR_TARGET XT_ERROR_TARGET
+-
+-/* fn returns 0 to continue iteration */
+-#define IPT_MATCH_ITERATE(e, fn, args...) \
+-	XT_MATCH_ITERATE(struct ipt_entry, e, fn, ## args)
+-
+-/* fn returns 0 to continue iteration */
+-#define IPT_ENTRY_ITERATE(entries, size, fn, args...) \
+-	XT_ENTRY_ITERATE(struct ipt_entry, entries, size, fn, ## args)
+-
+-/* Yes, Virginia, you have to zero the padding. */
+-struct ipt_ip {
+-	/* Source and destination IP addr */
+-	struct in_addr src, dst;
+-	/* Mask for src and dest IP addr */
+-	struct in_addr smsk, dmsk;
+-	char iniface[IFNAMSIZ], outiface[IFNAMSIZ];
+-	unsigned char iniface_mask[IFNAMSIZ], outiface_mask[IFNAMSIZ];
+-
+-	/* Protocol, 0 = ANY */
+-	__u16 proto;
+-
+-	/* Flags word */
+-	__u8 flags;
+-	/* Inverse flags */
+-	__u8 invflags;
+-};
+-
+-/* Values for "flag" field in struct ipt_ip (general ip structure). */
+-#define IPT_F_FRAG		0x01	/* Set if rule is a fragment rule */
+-#define IPT_F_GOTO		0x02	/* Set if jump is a goto */
+-#define IPT_F_MASK		0x03	/* All possible flag bits mask. */
+-
+-/* Values for "inv" field in struct ipt_ip. */
+-#define IPT_INV_VIA_IN		0x01	/* Invert the sense of IN IFACE. */
+-#define IPT_INV_VIA_OUT		0x02	/* Invert the sense of OUT IFACE */
+-#define IPT_INV_TOS		0x04	/* Invert the sense of TOS. */
+-#define IPT_INV_SRCIP		0x08	/* Invert the sense of SRC IP. */
+-#define IPT_INV_DSTIP		0x10	/* Invert the sense of DST OP. */
+-#define IPT_INV_FRAG		0x20	/* Invert the sense of FRAG. */
+-#define IPT_INV_PROTO		XT_INV_PROTO
+-#define IPT_INV_MASK		0x7F	/* All possible flag bits mask. */
+-
+-/* This structure defines each of the firewall rules.  Consists of 3
+-   parts which are 1) general IP header stuff 2) match specific
+-   stuff 3) the target to perform if the rule matches */
+-struct ipt_entry {
+-	struct ipt_ip ip;
+-
+-	/* Mark with fields that we care about. */
+-	unsigned int nfcache;
+-
+-	/* Size of ipt_entry + matches */
+-	__u16 target_offset;
+-	/* Size of ipt_entry + matches + target */
+-	__u16 next_offset;
+-
+-	/* Back pointer */
+-	unsigned int comefrom;
+-
+-	/* Packet and byte counters. */
+-	struct xt_counters counters;
+-
+-	/* The matches (if any), then the target. */
+-	unsigned char elems[];
+-};
+-
+-/*
+- * New IP firewall options for [gs]etsockopt at the RAW IP level.
+- * Unlike BSD Linux inherits IP options so you don't have to use a raw
+- * socket for this. Instead we check rights in the calls.
+- *
+- * ATTENTION: check linux/in.h before adding new number here.
+- */
+-#define IPT_BASE_CTL		64
+-
+-#define IPT_SO_SET_REPLACE	(IPT_BASE_CTL)
+-#define IPT_SO_SET_ADD_COUNTERS	(IPT_BASE_CTL + 1)
+-#define IPT_SO_SET_MAX		IPT_SO_SET_ADD_COUNTERS
+-
+-#define IPT_SO_GET_INFO			(IPT_BASE_CTL)
+-#define IPT_SO_GET_ENTRIES		(IPT_BASE_CTL + 1)
+-#define IPT_SO_GET_REVISION_MATCH	(IPT_BASE_CTL + 2)
+-#define IPT_SO_GET_REVISION_TARGET	(IPT_BASE_CTL + 3)
+-#define IPT_SO_GET_MAX			IPT_SO_GET_REVISION_TARGET
+-
+-/* ICMP matching stuff */
+-struct ipt_icmp {
+-	__u8 type;				/* type to match */
+-	__u8 code[2];				/* range of code */
+-	__u8 invflags;				/* Inverse flags */
+-};
+-
+-/* Values for "inv" field for struct ipt_icmp. */
+-#define IPT_ICMP_INV	0x01	/* Invert the sense of type/code test */
+-
+-/* The argument to IPT_SO_GET_INFO */
+-struct ipt_getinfo {
+-	/* Which table: caller fills this in. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* Kernel fills these in. */
+-	/* Which hook entry points are valid: bitmask */
+-	unsigned int valid_hooks;
+-
+-	/* Hook entry points: one per netfilter hook. */
+-	unsigned int hook_entry[NF_INET_NUMHOOKS];
+-
+-	/* Underflow points. */
+-	unsigned int underflow[NF_INET_NUMHOOKS];
+-
+-	/* Number of entries */
+-	unsigned int num_entries;
+-
+-	/* Size of entries. */
+-	unsigned int size;
+-};
+-
+-/* The argument to IPT_SO_SET_REPLACE. */
+-struct ipt_replace {
+-	/* Which table. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* Which hook entry points are valid: bitmask.  You can't
+-           change this. */
+-	unsigned int valid_hooks;
+-
+-	/* Number of entries */
+-	unsigned int num_entries;
+-
+-	/* Total size of new entries */
+-	unsigned int size;
+-
+-	/* Hook entry points. */
+-	unsigned int hook_entry[NF_INET_NUMHOOKS];
+-
+-	/* Underflow points. */
+-	unsigned int underflow[NF_INET_NUMHOOKS];
+-
+-	/* Information about old entries: */
+-	/* Number of counters (must be equal to current number of entries). */
+-	unsigned int num_counters;
+-	/* The old entries' counters. */
+-	struct xt_counters *counters;
+-
+-	/* The entries (hang off end: not really an array). */
+-	struct ipt_entry entries[];
+-};
+-
+-/* The argument to IPT_SO_GET_ENTRIES. */
+-struct ipt_get_entries {
+-	/* Which table: user fills this in. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* User fills this in: total entry size. */
+-	unsigned int size;
+-
+-	/* The entries. */
+-	struct ipt_entry entrytable[];
+-};
+-
+-/* Helper functions */
+-static __inline__ struct xt_entry_target *
+-ipt_get_target(struct ipt_entry *e)
+-{
+-	return (struct xt_entry_target *)((char *)e + e->target_offset);
+-}
+-
+-/*
+- *	Main firewall chains definitions and global var's definitions.
+- */
+-#endif /* _IPTABLES_H */
+diff --git a/include/uapi/linux/netfilter_ipv6.h b/include/uapi/linux/netfilter_ipv6.h
+deleted file mode 100644
+index 924323fc..00000000
+--- a/include/uapi/linux/netfilter_ipv6.h
++++ /dev/null
+@@ -1,49 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/* IPv6-specific defines for netfilter. 
+- * (C)1998 Rusty Russell -- This code is GPL.
+- * (C)1999 David Jeffery
+- *   this header was blatantly ripped from netfilter_ipv4.h 
+- *   it's amazing what adding a bunch of 6s can do =8^)
+- */
+-#ifndef __LINUX_IP6_NETFILTER_H
+-#define __LINUX_IP6_NETFILTER_H
+-
+-
+-#include <linux/netfilter.h>
+-#include <linux/typelimits.h>
+-
+-/* only for userspace compatibility */
+-
+-/* IP6 Hooks */
+-/* After promisc drops, checksum checks. */
+-#define NF_IP6_PRE_ROUTING	0
+-/* If the packet is destined for this box. */
+-#define NF_IP6_LOCAL_IN		1
+-/* If the packet is destined for another interface. */
+-#define NF_IP6_FORWARD		2
+-/* Packets coming from a local process. */
+-#define NF_IP6_LOCAL_OUT		3
+-/* Packets about to hit the wire. */
+-#define NF_IP6_POST_ROUTING	4
+-#define NF_IP6_NUMHOOKS		5
+-
+-
+-enum nf_ip6_hook_priorities {
+-	NF_IP6_PRI_FIRST = __KERNEL_INT_MIN,
+-	NF_IP6_PRI_RAW_BEFORE_DEFRAG = -450,
+-	NF_IP6_PRI_CONNTRACK_DEFRAG = -400,
+-	NF_IP6_PRI_RAW = -300,
+-	NF_IP6_PRI_SELINUX_FIRST = -225,
+-	NF_IP6_PRI_CONNTRACK = -200,
+-	NF_IP6_PRI_MANGLE = -150,
+-	NF_IP6_PRI_NAT_DST = -100,
+-	NF_IP6_PRI_FILTER = 0,
+-	NF_IP6_PRI_SECURITY = 50,
+-	NF_IP6_PRI_NAT_SRC = 100,
+-	NF_IP6_PRI_SELINUX_LAST = 225,
+-	NF_IP6_PRI_CONNTRACK_HELPER = 300,
+-	NF_IP6_PRI_LAST = __KERNEL_INT_MAX,
+-};
+-
+-
+-#endif /* __LINUX_IP6_NETFILTER_H */
+diff --git a/include/uapi/linux/netfilter_ipv6/ip6_tables.h b/include/uapi/linux/netfilter_ipv6/ip6_tables.h
+deleted file mode 100644
+index 68109ece..00000000
+--- a/include/uapi/linux/netfilter_ipv6/ip6_tables.h
++++ /dev/null
+@@ -1,270 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-/*
+- * 25-Jul-1998 Major changes to allow for ip chain table
+- *
+- * 3-Jan-2000 Named tables to allow packet selection for different uses.
+- */
+-
+-/*
+- * 	Format of an IP6 firewall descriptor
+- *
+- * 	src, dst, src_mask, dst_mask are always stored in network byte order.
+- * 	flags are stored in host byte order (of course).
+- * 	Port numbers are stored in HOST byte order.
+- */
+-
+-#ifndef _IP6_TABLES_H
+-#define _IP6_TABLES_H
+-
+-#include <linux/types.h>
+-
+-#include <linux/if.h>
+-#include <linux/netfilter_ipv6.h>
+-
+-#include <linux/netfilter/x_tables.h>
+-
+-#define IP6T_FUNCTION_MAXNAMELEN XT_FUNCTION_MAXNAMELEN
+-#define IP6T_TABLE_MAXNAMELEN XT_TABLE_MAXNAMELEN
+-#define ip6t_match xt_match
+-#define ip6t_target xt_target
+-#define ip6t_table xt_table
+-#define ip6t_get_revision xt_get_revision
+-#define ip6t_entry_match xt_entry_match
+-#define ip6t_entry_target xt_entry_target
+-#define ip6t_standard_target xt_standard_target
+-#define ip6t_error_target xt_error_target
+-#define ip6t_counters xt_counters
+-#define IP6T_CONTINUE XT_CONTINUE
+-#define IP6T_RETURN XT_RETURN
+-
+-/* Pre-iptables-1.4.0 */
+-#include <linux/netfilter/xt_tcpudp.h>
+-#define ip6t_tcp xt_tcp
+-#define ip6t_udp xt_udp
+-#define IP6T_TCP_INV_SRCPT	XT_TCP_INV_SRCPT
+-#define IP6T_TCP_INV_DSTPT	XT_TCP_INV_DSTPT
+-#define IP6T_TCP_INV_FLAGS	XT_TCP_INV_FLAGS
+-#define IP6T_TCP_INV_OPTION	XT_TCP_INV_OPTION
+-#define IP6T_TCP_INV_MASK	XT_TCP_INV_MASK
+-#define IP6T_UDP_INV_SRCPT	XT_UDP_INV_SRCPT
+-#define IP6T_UDP_INV_DSTPT	XT_UDP_INV_DSTPT
+-#define IP6T_UDP_INV_MASK	XT_UDP_INV_MASK
+-
+-#define ip6t_counters_info xt_counters_info
+-#define IP6T_STANDARD_TARGET XT_STANDARD_TARGET
+-#define IP6T_ERROR_TARGET XT_ERROR_TARGET
+-#define IP6T_MATCH_ITERATE(e, fn, args...) \
+-	XT_MATCH_ITERATE(struct ip6t_entry, e, fn, ## args)
+-#define IP6T_ENTRY_ITERATE(entries, size, fn, args...) \
+-	XT_ENTRY_ITERATE(struct ip6t_entry, entries, size, fn, ## args)
+-
+-/* Yes, Virginia, you have to zero the padding. */
+-struct ip6t_ip6 {
+-	/* Source and destination IP6 addr */
+-	struct in6_addr src, dst;		
+-	/* Mask for src and dest IP6 addr */
+-	struct in6_addr smsk, dmsk;
+-	char iniface[IFNAMSIZ], outiface[IFNAMSIZ];
+-	unsigned char iniface_mask[IFNAMSIZ], outiface_mask[IFNAMSIZ];
+-
+-	/* Upper protocol number
+-	 * - The allowed value is 0 (any) or protocol number of last parsable
+-	 *   header, which is 50 (ESP), 59 (No Next Header), 135 (MH), or
+-	 *   the non IPv6 extension headers.
+-	 * - The protocol numbers of IPv6 extension headers except of ESP and
+-	 *   MH do not match any packets.
+-	 * - You also need to set IP6T_FLAGS_PROTO to "flags" to check protocol.
+-	 */
+-	__u16 proto;
+-	/* TOS to match iff flags & IP6T_F_TOS */
+-	__u8 tos;
+-
+-	/* Flags word */
+-	__u8 flags;
+-	/* Inverse flags */
+-	__u8 invflags;
+-};
+-
+-/* Values for "flag" field in struct ip6t_ip6 (general ip6 structure). */
+-#define IP6T_F_PROTO		0x01	/* Set if rule cares about upper 
+-					   protocols */
+-#define IP6T_F_TOS		0x02	/* Match the TOS. */
+-#define IP6T_F_GOTO		0x04	/* Set if jump is a goto */
+-#define IP6T_F_MASK		0x07	/* All possible flag bits mask. */
+-
+-/* Values for "inv" field in struct ip6t_ip6. */
+-#define IP6T_INV_VIA_IN		0x01	/* Invert the sense of IN IFACE. */
+-#define IP6T_INV_VIA_OUT		0x02	/* Invert the sense of OUT IFACE */
+-#define IP6T_INV_TOS		0x04	/* Invert the sense of TOS. */
+-#define IP6T_INV_SRCIP		0x08	/* Invert the sense of SRC IP. */
+-#define IP6T_INV_DSTIP		0x10	/* Invert the sense of DST OP. */
+-#define IP6T_INV_FRAG		0x20	/* Invert the sense of FRAG. */
+-#define IP6T_INV_PROTO		XT_INV_PROTO
+-#define IP6T_INV_MASK		0x7F	/* All possible flag bits mask. */
+-
+-/* This structure defines each of the firewall rules.  Consists of 3
+-   parts which are 1) general IP header stuff 2) match specific
+-   stuff 3) the target to perform if the rule matches */
+-struct ip6t_entry {
+-	struct ip6t_ip6 ipv6;
+-
+-	/* Mark with fields that we care about. */
+-	unsigned int nfcache;
+-
+-	/* Size of ipt_entry + matches */
+-	__u16 target_offset;
+-	/* Size of ipt_entry + matches + target */
+-	__u16 next_offset;
+-
+-	/* Back pointer */
+-	unsigned int comefrom;
+-
+-	/* Packet and byte counters. */
+-	struct xt_counters counters;
+-
+-	/* The matches (if any), then the target. */
+-	unsigned char elems[0];
+-};
+-
+-/* Standard entry */
+-struct ip6t_standard {
+-	struct ip6t_entry entry;
+-	struct xt_standard_target target;
+-};
+-
+-struct ip6t_error {
+-	struct ip6t_entry entry;
+-	struct xt_error_target target;
+-};
+-
+-#define IP6T_ENTRY_INIT(__size)						       \
+-{									       \
+-	.target_offset	= sizeof(struct ip6t_entry),			       \
+-	.next_offset	= (__size),					       \
+-}
+-
+-#define IP6T_STANDARD_INIT(__verdict)					       \
+-{									       \
+-	.entry		= IP6T_ENTRY_INIT(sizeof(struct ip6t_standard)),       \
+-	.target		= XT_TARGET_INIT(XT_STANDARD_TARGET,		       \
+-					 sizeof(struct xt_standard_target)),   \
+-	.target.verdict	= -(__verdict) - 1,				       \
+-}
+-
+-#define IP6T_ERROR_INIT							       \
+-{									       \
+-	.entry		= IP6T_ENTRY_INIT(sizeof(struct ip6t_error)),	       \
+-	.target		= XT_TARGET_INIT(XT_ERROR_TARGET,		       \
+-					 sizeof(struct xt_error_target)),      \
+-	.target.errorname = "ERROR",					       \
+-}
+-
+-/*
+- * New IP firewall options for [gs]etsockopt at the RAW IP level.
+- * Unlike BSD Linux inherits IP options so you don't have to use
+- * a raw socket for this. Instead we check rights in the calls.
+- *
+- * ATTENTION: check linux/in6.h before adding new number here.
+- */
+-#define IP6T_BASE_CTL			64
+-
+-#define IP6T_SO_SET_REPLACE		(IP6T_BASE_CTL)
+-#define IP6T_SO_SET_ADD_COUNTERS	(IP6T_BASE_CTL + 1)
+-#define IP6T_SO_SET_MAX			IP6T_SO_SET_ADD_COUNTERS
+-
+-#define IP6T_SO_GET_INFO		(IP6T_BASE_CTL)
+-#define IP6T_SO_GET_ENTRIES		(IP6T_BASE_CTL + 1)
+-#define IP6T_SO_GET_REVISION_MATCH	(IP6T_BASE_CTL + 4)
+-#define IP6T_SO_GET_REVISION_TARGET	(IP6T_BASE_CTL + 5)
+-#define IP6T_SO_GET_MAX			IP6T_SO_GET_REVISION_TARGET
+-
+-/* obtain original address if REDIRECT'd connection */
+-#define IP6T_SO_ORIGINAL_DST            80
+-
+-/* ICMP matching stuff */
+-struct ip6t_icmp {
+-	__u8 type;				/* type to match */
+-	__u8 code[2];				/* range of code */
+-	__u8 invflags;				/* Inverse flags */
+-};
+-
+-/* Values for "inv" field for struct ipt_icmp. */
+-#define IP6T_ICMP_INV	0x01	/* Invert the sense of type/code test */
+-
+-/* The argument to IP6T_SO_GET_INFO */
+-struct ip6t_getinfo {
+-	/* Which table: caller fills this in. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* Kernel fills these in. */
+-	/* Which hook entry points are valid: bitmask */
+-	unsigned int valid_hooks;
+-
+-	/* Hook entry points: one per netfilter hook. */
+-	unsigned int hook_entry[NF_INET_NUMHOOKS];
+-
+-	/* Underflow points. */
+-	unsigned int underflow[NF_INET_NUMHOOKS];
+-
+-	/* Number of entries */
+-	unsigned int num_entries;
+-
+-	/* Size of entries. */
+-	unsigned int size;
+-};
+-
+-/* The argument to IP6T_SO_SET_REPLACE. */
+-struct ip6t_replace {
+-	/* Which table. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* Which hook entry points are valid: bitmask.  You can't
+-           change this. */
+-	unsigned int valid_hooks;
+-
+-	/* Number of entries */
+-	unsigned int num_entries;
+-
+-	/* Total size of new entries */
+-	unsigned int size;
+-
+-	/* Hook entry points. */
+-	unsigned int hook_entry[NF_INET_NUMHOOKS];
+-
+-	/* Underflow points. */
+-	unsigned int underflow[NF_INET_NUMHOOKS];
+-
+-	/* Information about old entries: */
+-	/* Number of counters (must be equal to current number of entries). */
+-	unsigned int num_counters;
+-	/* The old entries' counters. */
+-	struct xt_counters *counters;
+-
+-	/* The entries (hang off end: not really an array). */
+-	struct ip6t_entry entries[];
+-};
+-
+-/* The argument to IP6T_SO_GET_ENTRIES. */
+-struct ip6t_get_entries {
+-	/* Which table: user fills this in. */
+-	char name[XT_TABLE_MAXNAMELEN];
+-
+-	/* User fills this in: total entry size. */
+-	unsigned int size;
+-
+-	/* The entries. */
+-	struct ip6t_entry entrytable[];
+-};
+-
+-/* Helper functions */
+-static __inline__ struct xt_entry_target *
+-ip6t_get_target(struct ip6t_entry *e)
+-{
+-	return (struct xt_entry_target *)((char *)e + e->target_offset);
+-}
+-
+-/*
+- *	Main firewall chains definitions and global var's definitions.
+- */
+-
+-#endif /* _IP6_TABLES_H */
+diff --git a/include/uapi/linux/sysinfo.h b/include/uapi/linux/sysinfo.h
+deleted file mode 100644
+index 435d5c23..00000000
+--- a/include/uapi/linux/sysinfo.h
++++ /dev/null
+@@ -1,25 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-#ifndef _LINUX_SYSINFO_H
+-#define _LINUX_SYSINFO_H
+-
+-#include <linux/types.h>
+-
+-#define SI_LOAD_SHIFT	16
+-struct sysinfo {
+-	__kernel_long_t uptime;		/* Seconds since boot */
+-	__kernel_ulong_t loads[3];	/* 1, 5, and 15 minute load averages */
+-	__kernel_ulong_t totalram;	/* Total usable main memory size */
+-	__kernel_ulong_t freeram;	/* Available memory size */
+-	__kernel_ulong_t sharedram;	/* Amount of shared memory */
+-	__kernel_ulong_t bufferram;	/* Memory used by buffers */
+-	__kernel_ulong_t totalswap;	/* Total swap space size */
+-	__kernel_ulong_t freeswap;	/* swap space still available */
+-	__u16 procs;		   	/* Number of current processes */
+-	__u16 pad;		   	/* Explicit padding for m68k */
+-	__kernel_ulong_t totalhigh;	/* Total high memory size */
+-	__kernel_ulong_t freehigh;	/* Available high memory size */
+-	__u32 mem_unit;			/* Memory unit size in bytes */
+-	char _f[20-2*sizeof(__kernel_ulong_t)-sizeof(__u32)];	/* Padding: libc5 uses this.. */
+-};
+-
+-#endif /* _LINUX_SYSINFO_H */
+diff --git a/include/uapi/linux/typelimits.h b/include/uapi/linux/typelimits.h
+deleted file mode 100644
+index 13045200..00000000
+--- a/include/uapi/linux/typelimits.h
++++ /dev/null
+@@ -1,8 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+-#ifndef _LINUX_TYPELIMITS_H
+-#define _LINUX_TYPELIMITS_H
+-
+-#define __KERNEL_INT_MAX ((int)(~0U >> 1))
+-#define __KERNEL_INT_MIN (-__KERNEL_INT_MAX - 1)
+-
+-#endif /* _LINUX_TYPELIMITS_H */
+diff --git a/include/uapi/linux/virtio_ids.h b/include/uapi/linux/virtio_ids.h
+deleted file mode 100644
+index f9056af0..00000000
+--- a/include/uapi/linux/virtio_ids.h
++++ /dev/null
+@@ -1,86 +0,0 @@
+-#ifndef _LINUX_VIRTIO_IDS_H
+-#define _LINUX_VIRTIO_IDS_H
+-/*
+- * Virtio IDs
+- *
+- * This header is BSD licensed so anyone can use the definitions to implement
+- * compatible drivers/servers.
+- *
+- * Redistribution and use in source and binary forms, with or without
+- * modification, are permitted provided that the following conditions
+- * are met:
+- * 1. Redistributions of source code must retain the above copyright
+- *    notice, this list of conditions and the following disclaimer.
+- * 2. Redistributions in binary form must reproduce the above copyright
+- *    notice, this list of conditions and the following disclaimer in the
+- *    documentation and/or other materials provided with the distribution.
+- * 3. Neither the name of IBM nor the names of its contributors
+- *    may be used to endorse or promote products derived from this software
+- *    without specific prior written permission.
+- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS ``AS IS'' AND
+- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+- * ARE DISCLAIMED.  IN NO EVENT SHALL IBM OR CONTRIBUTORS BE LIABLE
+- * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+- * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+- * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+- * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+- * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+- * SUCH DAMAGE. */
+-
+-#define VIRTIO_ID_NET			1 /* virtio net */
+-#define VIRTIO_ID_BLOCK			2 /* virtio block */
+-#define VIRTIO_ID_CONSOLE		3 /* virtio console */
+-#define VIRTIO_ID_RNG			4 /* virtio rng */
+-#define VIRTIO_ID_BALLOON		5 /* virtio balloon */
+-#define VIRTIO_ID_IOMEM			6 /* virtio ioMemory */
+-#define VIRTIO_ID_RPMSG			7 /* virtio remote processor messaging */
+-#define VIRTIO_ID_SCSI			8 /* virtio scsi */
+-#define VIRTIO_ID_9P			9 /* 9p virtio console */
+-#define VIRTIO_ID_MAC80211_WLAN		10 /* virtio WLAN MAC */
+-#define VIRTIO_ID_RPROC_SERIAL		11 /* virtio remoteproc serial link */
+-#define VIRTIO_ID_CAIF			12 /* Virtio caif */
+-#define VIRTIO_ID_MEMORY_BALLOON	13 /* virtio memory balloon */
+-#define VIRTIO_ID_GPU			16 /* virtio GPU */
+-#define VIRTIO_ID_CLOCK			17 /* virtio clock/timer */
+-#define VIRTIO_ID_INPUT			18 /* virtio input */
+-#define VIRTIO_ID_VSOCK			19 /* virtio vsock transport */
+-#define VIRTIO_ID_CRYPTO		20 /* virtio crypto */
+-#define VIRTIO_ID_SIGNAL_DIST		21 /* virtio signal distribution device */
+-#define VIRTIO_ID_PSTORE		22 /* virtio pstore device */
+-#define VIRTIO_ID_IOMMU			23 /* virtio IOMMU */
+-#define VIRTIO_ID_MEM			24 /* virtio mem */
+-#define VIRTIO_ID_SOUND			25 /* virtio sound */
+-#define VIRTIO_ID_FS			26 /* virtio filesystem */
+-#define VIRTIO_ID_PMEM			27 /* virtio pmem */
+-#define VIRTIO_ID_RPMB			28 /* virtio rpmb */
+-#define VIRTIO_ID_MAC80211_HWSIM	29 /* virtio mac80211-hwsim */
+-#define VIRTIO_ID_VIDEO_ENCODER		30 /* virtio video encoder */
+-#define VIRTIO_ID_VIDEO_DECODER		31 /* virtio video decoder */
+-#define VIRTIO_ID_SCMI			32 /* virtio SCMI */
+-#define VIRTIO_ID_NITRO_SEC_MOD		33 /* virtio nitro secure module*/
+-#define VIRTIO_ID_I2C_ADAPTER		34 /* virtio i2c adapter */
+-#define VIRTIO_ID_WATCHDOG		35 /* virtio watchdog */
+-#define VIRTIO_ID_CAN			36 /* virtio can */
+-#define VIRTIO_ID_DMABUF		37 /* virtio dmabuf */
+-#define VIRTIO_ID_PARAM_SERV		38 /* virtio parameter server */
+-#define VIRTIO_ID_AUDIO_POLICY		39 /* virtio audio policy */
+-#define VIRTIO_ID_BT			40 /* virtio bluetooth */
+-#define VIRTIO_ID_GPIO			41 /* virtio gpio */
+-#define VIRTIO_ID_SPI			45 /* virtio spi */
+-#define VIRTIO_ID_MEDIA			48 /* virtio media */
+-
+-/*
+- * Virtio Transitional IDs
+- */
+-
+-#define VIRTIO_TRANS_ID_NET		0x1000 /* transitional virtio net */
+-#define VIRTIO_TRANS_ID_BLOCK		0x1001 /* transitional virtio block */
+-#define VIRTIO_TRANS_ID_BALLOON		0x1002 /* transitional virtio balloon */
+-#define VIRTIO_TRANS_ID_CONSOLE		0x1003 /* transitional virtio console */
+-#define VIRTIO_TRANS_ID_SCSI		0x1004 /* transitional virtio SCSI */
+-#define VIRTIO_TRANS_ID_RNG		0x1005 /* transitional virtio rng */
+-#define VIRTIO_TRANS_ID_9P		0x1009 /* transitional virtio 9p console */
+-
+-#endif /* _LINUX_VIRTIO_IDS_H */
+-- 
+2.53.0
 
-> The upper half of RDMA_PINDEX counts frames that found no free buffer.
-> It report its delta as rx_missed_errors.
-
-Done.
-
-> A frame longer than UMAC_MAX_FRAME_LEN is truncated length and
-> delivered with a good status, so this check does not catch it. A
-> possible fix would be to program UMAC_MAX_FRAME_LEN from the MTU and
-> check SOP or EOP for a frame longer than the buffer.
-
-UMAC_MAX_FRAME_LEN is set from the MTU now. I also forgot the FCS there,
-this is fixed too. The SOP/EOP check comes with the RSB change above.
-
-> RSB_LEN < NET_SKB_PAD, would more headroom be needed so the networking
-> stack does not need to reallocate along the way, such as during
-> forwarding?
-
-Yes, the buffer has NET_SKB_PAD headroom now.
-
-> sysport_writel() is writel_relaxed(), which is not ordered against
-> normal memory accesses, so the refilled descriptors may not be visible
-> before the doorbell. writel() here might be better here, then you
-> won't need dma_wmb()
-
-Done, writel() without dma_wmb().
-
-> This can race with sysport_xmit(), which reads tx_cons and stops the
-> queue under tx_lock, which isn't taken here. The
-> netif_txq_maybe_stop() and netif_txq_completed_wake() helpers might be
-> better for this
-
-Done, I use the helpers and the tx_lock is gone.
-
-> napi_complete_done() must not be called with a budget of 0. See napi.rst
-> Try `if (budget && napi_complete_done(...))`
-
-Will do.
-
-> The TDMA stalls while a received pause frame is in effect. The wait
-> then can be exceeded, and the teardown done before all the TX frames
-> in flight are drained.
->
-> A UniMAC reset pulse with TX/RX disabled ends the pause, and the queue
-> then drains.
-
-Thanks, I did not know this. The stop path does the UniMAC reset pulse
-now before it waits for the TDMA.
-
-> Do you need to clear bit 20 (PPPOE_HDR_ERR_ACT) here also?
-
-Yes, both are cleared now.
-
-> Magic number 0x00a00020 here, if you can find out the meaning of ths
-> bits, please use the names. Same with the other magic numbers in the
-> code.
-> This seems to be related to coalescing, so you might consider adding
-> support for ethtool -C get/set_coalesce in a future patch or in v2.
-
-I will name the fields where I can find the meaning. ethtool -C I would
-like to do in a follow-up patch, when the basic driver is in.
-
-> Does this need .ndo_set_rx_mode?
-
-Added. For now it handles only IFF_PROMISC, the multicast filter (MDF)
-comes later.
-
-> ether_setup() already fills in these.
-
-Removed.
-
-> Printing out the rev using TOPCTRL_REV_CNTL might also be useful.
-
-Done.
-
-Thanks,
-Wadim
