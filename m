@@ -1,51 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796550063;
-	b=RrTe+QvQhlSjrYGMfqyGOny7Y0Vbax7pNTjov68IQ/GwHILVlHKAIOkgPuFVmDT4Soc/
-	 rNLo5GBHmiRGJveJ1Z+HhymZb38bn/SPtc8Ej2CHdvTOYXZ8zS/bdzKHkOMSHVbEsnrLM
-	 gpvbpzTDAa54IyhInsH272nBV6rUtL27cIDddqyZELud6k9JSgHVVAZJNQ1o7YdzJnosM
-	 HaS57R78eOVeoa5Dx3GHZoaHWFzbTnqIaR/vRH6ZT5u2wkLQHcPFkCszIXJUfmSdDzmDj
-	 l+BphyXIzpUyx7sG6uVhNIHEEPrQ2IBySKkOwpA2T2FzbtIRNEcD+0ao1VbS1jOzXsg==
+	t=1796551003;
+	b=XwByDNWibtq7k/DWz5sQaVdK/WQY8VbP6W1W9bNscicNaSj3QZNXW1Bcr6R2VzxXSlf7
+	 mXdhr+X6/ietQ1k0YKu0QMjBN8LVbihAxaOZ8IkuVx7/jQ744LuHUppXxC5lyqIrbvl4Q
+	 8ROC3uewqv+YUziU6YdxyviSWwiVVlYEHJ9LF50y0cJ1WugPWR3GhtPVxmuylIuEQTUE4
+	 p5uwK24oHdvEkYIfMnZjVsJcwppZlI9VBbvcIVuBUZToAk3IFFl3XB/edTMrR9l8YeBFi
+	 cOd01mdeMQilAwzkv45UWG9ANu75h45bEaH2oBxoqHyw+EykEIxQK4km3SSr69WMlUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796550063;
-	h=DMARC-Filter:DKIM-Signature:Received:User-Agent:To:Mime-Version:
-	 X-Lms-Return-Path:Content-Type:Content-Transfer-Encoding:Date:
-	 Message-Id:In-Reply-To:References:Cc:From:Subject:X-Original-From;
-	bh=01M6dYPJwx9M0WYpwWf7s6MTtZEWCveiF3RMXjsGH3o=;
-	b=JpnK5PZZjvcoBiAidSoefQskxTPwteg9xmC/Kc45yHTicK/aDo+qtXWBRfwNskXZCW2q
-	 1Lvs01NO4t3kmVHWhOM3d47Fxbb4eRjZwOiKBX8tSSzeVkiTMFtdRWMN3WerAEmysTqRn
-	 K1/hMrBeCpeFK1bHOD3b3jt7lZjHrtNBFGJKPqhCWQrUpJRBYUtCUmBsa4dE9xyQX+81l
-	 NcOxUalctNbCAJIF7SArE7DzJmzpeg4M255IEpB8nvkkUzhMAtqld9p1flTkAa4aotMuD
-	 2Ag/okGmRXzV1sDgQv8Ukk64YeNV8glzksSHjwtzOCncjHLCCp/uDwhk8KlJNAfHxDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551003;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Cc;
+	bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
+	b=aXNxbHX3IYQEWh4C3iNgfpYZBBvHXQW0WlfSElAe8jWtVR67focHU+FDcFPGavp7MzO4
+	 UiAcYyrc2Zn7nzT8gjjmv4vtbwYcySBt8YIfhGpi/+6FUnMuf2j0lDLT5ghD2KvjQU7XJ
+	 mpYbf1+G02JzZToaxK8n15RxvF1HXM2v4mledGIOBd7YcIfMs/RhCHXxOM5DGdKwWo9Ym
+	 b/uN9jypD9cCq1C05QEErhAcFCa9P1A4eJyWe2sgzggoBKG45vm5ksmdLHAa8WwbtayUp
+	 zuefGtTgzS1nQ11ks4sR9M95uMjesN/ONoSKgJebqSqVvpEvk6dHkpj68TnU/MWmoIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=BsDLg4IS;
-	arc=none smtp.remote-ip=209.127.231.38
-Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p4V055;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E365E606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E365E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870F3606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=BsDLg4IS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796550059; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=01M6dYPJwx9M0WYpwWf7s6MTtZEWCveiF3RMXjsGH3o=;
- b=BsDLg4IS2PNqZwxEpX1UfXBvU4dNpUVi/VVGMeo/cpKVwzw2HRZ8EfnRcoXfkRPy25YdeO
- X+6YtChGtY2JABoe+AWkryTF2fvWyYOZClsiw3kTOZM8adqALEYyprlK/JkgJVUDKc/R64
- cdueulIeQHwCwZ3NPH1teaZTFhP/HKS5TILjAHtbqHka/9QRNFLfeH43wD1zTboP3MdpX1
- bsgMzaydVXUHJCGNif9hJ39jBrKNl4pA0Jwb/7XcVTWhFhrpK3eX06cznOABlNjc+iS3WQ
- ZK/iTI8XAkYGgJibmS5f1AEUHJurCkn5UoosMPf5AObv7Y78mT7nhTgorY4cfA==
-Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 17:40:56 +0800
-User-Agent: Mozilla Thunderbird
-To: <netdev-bot+sashiko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p4V055
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a192844so321504266b.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 01:56:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796551001; x=1797155801; darn=vger.kernel.org;
+        h=cc:content-transfer-encoding:content-type:mime-version:message-id
+         :date:subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
+        b=E8p4V055ErxZ3Cm2LDbt1Pv/FljoKxf6MBPWg5O17DmQo1YKRlEtMvq7MmciTl6pkE
+         2JXVLk1JB7wX0Req9M4OV1TN1hLMzBXvrOgHbqG2W0aeelwiY5SSVpO9mkoqHXg+u9Eh
+         JEfFotIKonkH4Vr+cHacVrZ3gIXhtCJo2GyNqZg6dL7mcfOI3Ghv6iVIawGfzlqeFXnb
+         0IIwnK46mXudS6Y6ICGZ4vaqZ5mF+f0fJzIiBVgDgPrA67snVzhoek1TdA93ON2XUDBv
+         zr7EXnEy6BxgwaM9cZt6ScC+dN5ItU6SibAkJBQtZ6FIuBM3RM9JdQA+blA+n6SlsrNV
+         TAYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796551001; x=1797155801;
+        h=cc:content-transfer-encoding:content-type:mime-version:message-id
+         :date:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
+        b=Tfn1RVjqV3uz5L5x4DfW7wGC0wlyMDI6zVTv0kdRSRy6hXgQkAU9bxg2FFRworx8/n
+         m1BT1/JgRbrp/SGXDO0u32lMoJQK+VlxqEP3BRgCspJL0wPFwO0O9sdlHQNom1vteW7c
+         4WUGmL/X0GM8CA2sQ9jJJ//cI/3dxh1Af+Ne+3a0/U5N5p+Z4GyHS4plAE+PUNIA+e1F
+         m4M07kKUY1CDnsmow7LaHD9jJWiDHBwUvEtpLZWJ5+pSNXHLFJBLjjgYWxo0PbsLcpV7
+         EIlFJTs0u67ANvGwcYf8vnGi6pEYu+kjTyF7S3VflsI1I2QWSw9mq5nDXBQSNTx2nMZR
+         F+sg==
+X-Forwarded-Encrypted: i=1; AL+hErEWxTrymaYXI9agg5aDPD79Q8emtjlqCq63IazqVmsvotTEzpMKa9fQOe/vtRzlbMDRCXqX7Y4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9MjZgnSlGxBxf6TGZQzjjtofxGacdB0AjqfhmIpjYgMlwaVbP
+	rLcn3SJXjviA5LNyQgE8t+dT6C/pVbeLCoI7IcY4mhsrtG9up2+1Tfsbf+0MEJZnSgw=
+X-Gm-Gg: AZFdTZcHAk70TRjJdR+LEtqwpV1gA/HufozXisX070pz68d0fSeMpvfR/JQFfQCsHaY
+	GBElcGGfuQeZtuOdwP4M/yQDonp/IqrqhBFPsd1lBafVYj0nRNOo5i30jx5PjZIErzm+nZWouzp
+	jWIqYUfpxfE47tKDCNZ8q+w7N+fPZiBKvq90kCKF2zKRziHQYUPtwwjmR+nrGR8gOUbRcewzZd2
+	yWXEI5x96DPutishYtKBS7OT1mKonf0I+mD4XagwjLXVqo143U02vSm0yvBfAkVKWUhIpP1v1xy
+	WDpX4PXCtTfud7faRhX1HwgD3VpfQZ+mAZ+//kUTaeg+Qp9evtA2J241UMXskvIVgndftWcJ4ek
+	QBYNmpmj+Ov8zVN8E8t2jGt0y5H6Ncl4NEn/ug8QzVCSARS9xMqqKvVnJkXj1mTEIUbakoEfwgR
+	ZdlguEM4h5e1Yc9rgEyRRJLzGYz9Uk0b1GeTkbGnAFLPwb7kt0CyN3jx3Jqx0/K7xcczO7d15Yi
+	yYLrLa5LlLeWWKYXKiinA+uC61Fkti4WG2das4mzbFyyXXwl3klVKPoYehBTjbhdwPKFqQ23VR/
+	L6Y8lFORgdA3feud43nU
+X-Received: by 2002:a17:907:3cca:b0:c51:3cb6:5b11 with SMTP id a640c23a62f3a-c52625e3e32mr481479366b.49.1796551000617;
+        Sun, 06 Dec 2026 01:56:40 -0800 (PST)
+Received: from gmail.com ([79.137.174.228])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ff9b2sm324538766b.48.2026.12.06.01.56.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 01:56:39 -0800 (PST)
+From: Alexander Lopintsev <cldlss@gmail.com>
+To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com
+Subject: [PATCH net v2] iavf: restore queues after failed VF reset
+Date: Sun, 06 Dec 2026 12:56:18 +0300
+Message-ID: <179655097810.61544.14647861531102693295.iavf-v2@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,281 +91,441 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b152da9+7f6fbb+vger.kernel.org+tianx@yunsilicon.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 6 Dec 2026 17:40:54 +0800
-Message-Id: <6001d62a-9047-4885-ac94-4dc520f0e9fe@yunsilicon.com>
-In-Reply-To: <179579507899.3135.7831191822723271418@kernel.org>
-References: <20261126145730.70868-8-tianx@yunsilicon.com> <179579507899.3135.7831191822723271418@kernel.org>
-Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
-	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
-	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: Re: [PATCH v2 07/11] net/xsc: add the ethernet netdev
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
 
-On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 4
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] At this commit, xsc_eth_probe() registers a netdev whose ops
->    table (xsc_netdev_ops in=E2=80=A6
-> - [Low] This patch adds calls to the auxiliary bus API.
-> - [Low] At this commit, xsc_eth_wq.h declares xsc_eth_cqwq_create(),
->    xsc_eth_wq_cyc_create(), xsc_eth_wq_destroy() and=E2=80=A6
-> - [Low] Several comments do not match the code.
-> - [Low] xsc_eth_l2_addr_init()
->    (drivers/net/ethernet/yunsilicon/xsc/net/main.c:156) declares `char=E2=
-=80=A6
->
-> --
->
-> net/xsc: add the ethernet netdev
->
-> This patch registers an ethernet auxiliary device from the xsc PCI core a=
-nd
-> adds an auxiliary driver that creates a netdev. The netdev queries the MA=
-C
-> address, sets the hardware MTU, and implements ndo_open/ndo_stop. The que=
-ue
-> and data path are left to follow-up patches.
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig b/drivers/n=
-et/ethernet/yunsilicon/xsc/net/Kconfig
->> new file mode 100644
->> index 0000000000000..7428b26295b66
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig
->> @@ -0,0 +1,17 @@
-> [ ... ]
->
->> +config YUNSILICON_XSC_ETH
->> +	tristate "Yunsilicon XSC ethernet driver"
->> +	depends on YUNSILICON_XSC_PCI
->> +	depends on NET
->> +	select PAGE_POOL
-> [Severity: Low]
->
-> Should this entry select AUXILIARY_BUS? xsc_eth uses
-> module_auxiliary_driver(). xsc_pci now builds adev.o, and xsc_adev_add()
-> in that file calls auxiliary_device_init() and auxiliary_device_add().
->
-> AUXILIARY_BUS is a bool with no prompt in drivers/base/Kconfig:
->
-> config AUXILIARY_BUS
-> 	bool
->
-> auxiliary.o is only built under obj-$(CONFIG_AUXILIARY_BUS), and
-> include/linux/auxiliary_bus.h has no stubs for the disabled case.
->
-> If nothing else in the config selects AUXILIARY_BUS, won't the link or
-> modpost fail with undefined references to __auxiliary_device_add() and
-> __auxiliary_driver_register()?
->
-> At the end of the series, neither YUNSILICON_XSC_PCI nor YUNSILICON_XSC_E=
-TH
-> selects it.
+If Admin Queue initialization fails during a VF reset, iavf_disable_vf()
+frees the queues and lets the watchdog retry initialization. The registered
+netdev can retain IFF_UP while the adapter reaches __IAVF_DOWN. The
+finish-config worker updates the queue counts but does not allocate and
+enable the data queues, leaving the interface without traffic until a
+manual down/up.
 
-Done, added to YUNSILICON_XSC_PCI.
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/net/main.c
->> new file mode 100644
->> index 0000000000000..b9e75d7e14e78
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
->> @@ -0,0 +1,263 @@
-> [ ... ]
->
->> +static const struct net_device_ops xsc_netdev_ops =3D {
->> +	.ndo_open		=3D xsc_eth_open,
->> +	.ndo_stop		=3D xsc_eth_close,
->> +};
-> [Severity: Medium]
->
-> The commit message says the netdev "must not be brought up in this state"=
-.
-> Does anything enforce that?
->
-> xsc_netdev_ops has no ndo_start_xmit. xsc_eth_open() always returns 0, so
-> the interface can be brought up once xsc_eth_probe() has called
-> register_netdev().
->
-> Carrier stays off at this commit, so the qdisc path drops packets. netpol=
-l
-> does not check carrier, though:
->
-> __netpoll_send_skb()
->      if (!npinfo || !netif_running(dev) || !netif_device_present(dev)) {
->      ...
->      netpoll_start_xmit()
->          netdev_start_xmit()
->              ops->ndo_start_xmit()    <- NULL here
->
-> __netpoll_setup() only rejects IFF_DISABLE_NETPOLL devices. Can
-> configuring netconsole on this interface end in a NULL function pointer
-> call?
->
-> Later in the series, "net/xsc: report link state changes" adds
-> netif_carrier_on() while xsc_netdev_ops still has no ndo_start_xmit. At
-> that commit, a plain "ip link set up" with the link up seems to be enough
-> to hit this.
->
-> "net/xsc: add the transmit path" adds .ndo_start_xmit =3D xsc_eth_xmit, s=
-o
-> the end of the series is fine. The intermediate commits are still
-> bisectable, though.
->
-> Would a stub ndo_start_xmit that drops the skb work until the transmit
-> patch lands? Failing ndo_open with an error would be another option.
+Share the queue-start sequence with ndo_open and run it from
+iavf_finish_config() for an already registered, administratively up VF.
+Keep RTNL before the netdev lock and skip detached devices, removal,
+pending resets and outstanding Admin Queue operations.
 
-Fixed: added a stub ndo_start_xmit that frees the skb and returns
-NETDEV_TX_OK, replaced by the real xmit in the TX patch.
-> [ ... ]
->
->> +static void xsc_eth_l2_addr_init(struct xsc_adapter *adapter)
->> +{
->> +	struct net_device *netdev =3D adapter->netdev;
->> +	char mac[6] =3D {0};
->> +	int ret =3D 0;
->> +
->> +	ret =3D xsc_eth_get_mac(adapter->xdev, mac);
-> [Severity: Low]
->
-> Is mac[] guaranteed to be u16 aligned here?
->
-> xsc_eth_get_mac() fills it with ether_addr_copy(mac, out->mac). It is the=
-n
-> passed to is_valid_ether_addr(), which calls is_zero_ether_addr().
-> include/linux/etherdevice.h documents that both need u16 alignment:
->
->   * Please note: dst & src must both be aligned to u16.
->
-> A char[6] on the stack is only 1-byte aligned. Without
-> CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, could these become unaligned u16
-> accesses?
->
-> Would u8 mac[ETH_ALEN] __aligned(2), with xsc_eth_get_mac() taking a u8 *=
-,
-> avoid this? The code is unchanged at the end of the series.
+Reconcile the current primary and UC/MC filters on the registered recovery
+path before allocating queue resources. Take the address-list lock before
+the private filter-list lock and reset UC/MC synchronization state there,
+keeping the new address-lock access out of early probe failure paths.
+Classify existing filters against the complete current address set before
+any allocation can fail. Preserve pending deletes for acknowledged filters,
+cancel stale unsent additions and rearm the pending AQ requests. Replay
+current additions even if an earlier ADD failed before reaching the PF.
+Check primary and UC/MC preparation errors and leave the adapter DOWN for
+retry instead of starting queues with an incomplete address set.
 
-Fixed: changed to u8 mac[ETH_ALEN] __aligned(2).
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h b/driv=
-ers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h
->> new file mode 100644
->> index 0000000000000..35206ddf42f46
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_wq.h
->> @@ -0,0 +1,150 @@
-> [ ... ]
->
->> +u32 xsc_wq_cyc_get_size(struct xsc_wq_cyc *wq);
->> +
->> +int xsc_eth_cqwq_create(struct xsc_core_device *xdev,
->> +			struct xsc_wq_param *param,
->> +			u8 q_log_size,
->> +			u8 ele_log_size,
->> +			struct xsc_cqwq *wq,
->> +			struct xsc_wq_ctrl *wq_ctrl);
->> +
->> +int xsc_eth_wq_cyc_create(struct xsc_core_device *xdev,
->> +			  struct xsc_wq_param *param,
->> +			  u8 q_log_size,
->> +			  u8 ele_log_size,
->> +			  struct xsc_wq_cyc *wq,
->> +			  struct xsc_wq_ctrl *wq_ctrl);
->> +void xsc_eth_wq_destroy(struct xsc_wq_ctrl *wq_ctrl);
-> [Severity: Low]
->
-> This isn't a bug, but these prototypes have no definitions at this commit=
-.
-> The net Makefile only builds main.o:
->
-> xsc_eth-y :=3D main.o
->
-> Several other items are also unused here:
->
->    xsc_queue.h
->    the queue parameter structs
->    the CQE/WQE layouts
->    XSC_INVALID_LKEY and XSC_QUEUE_TYPE_RAW*
->    adapter->channel
->    select PAGE_POOL
->
-> Nothing calls these functions, so this commit builds and links. Later in
-> the series, "net/xsc: add the single TX/RX channel" adds xsc_eth_wq.c, an=
-d
-> the transmit and receive patches use the rest.
->
-> Could these definitions move into the patches that first use them?
+Use the existing watchdog to retry an idle DOWN interface which retains
+IFF_UP. This also covers a restart skipped before resume attaches the
+netdev. Mark the resume reset pending under RTNL and the netdev lock
+before releasing them, so finish-config cannot start queues ahead of it.
 
-Fixed by moving them into the TX/RX channel patch where their first users
-are. This patch now only carries the netdev essentials.
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/adev.c
->> new file mode 100644
->> index 0000000000000..3376ed10ba6ca
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c
->> @@ -0,0 +1,133 @@
-> [ ... ]
->
->> +static void xsc_adev_del(struct xsc_core_device *xdev, int idx)
->> +{
-> [ ... ]
->
->> +	/* Clear the slot before teardown: the driver's remove callback runs
->> +	 * synchronously inside auxiliary_device_delete() and may re-enter
->> +	 * xsc_adev_add() for this index.
->> +	 */
->> +	xdev->xsc_adev_list[idx] =3D NULL;
-> [Severity: Low]
->
-> Is this comment accurate? xsc_adev_add() is static, and its only caller i=
-s
-> xsc_adev_init(). xsc_adev_init() is only called from xsc_pci_init().
->
-> xsc_eth_remove() never calls back into the PCI layer. It doesn't look lik=
-e
-> the remove callback can re-enter xsc_adev_add(). The comment is unchanged
-> at the end of the series.
->
-> A couple of other descriptions don't seem to match the code at this commi=
-t
-> either. xsc_eth_remove() has:
->
-> 	/* Runs ndo_stop(), so the queues and the HCA are shut down first. */
->
-> xsc_eth_close() only clears adapter->opened, turns the carrier off and
-> sends XSC_PORT_DOWN. Queue and HCA teardown only arrive in later patches.
->
-> The commit message says:
->
->    create the device, program the MAC address and MTU
->
-> xsc_eth_l2_addr_init() only queries the MAC with XSC_CMD_OP_QUERY_ETH_MAC
-> and calls eth_hw_addr_set(). Nothing is written to the device.
->
-> The commit message also doesn't mention that ndo_open sets the port admin
-> status to up.
+The IRQ request helper already unwinds on failure. Skip unused vectors
+in that unwind and do not free the IRQs again in the shared queue-start
+caller. This lets that caller retry without freeing unrequested IRQs.
+Remove the unreachable RUNNING check while extracting the open sequence;
+the preceding DOWN check already returns -EBUSY for RUNNING adapters.
 
-Cleaned up: dropped the wrong adev.c re-entry comment, the wrong
-remove-callback comment, and fixed the commit message (the MAC is only
-set via eth_hw_addr_set(), the MTU is what gets programmed).
+The revert in the Fixes tag removed dev_close() from reset failures while
+leaving IFF_UP set. That close previously required an administrative up to
+restart traffic. This change adds automatic queue restart after successful
+reinitialization while the interface remains administratively up.
+
+The failure was observed on a running SR-IOV guest. Reproduce the recovery
+failure with a lab-only hook which returns IAVF_ERR_ADMIN_QUEUE_ERROR once
+from post-reset iavf_init_adminq(), then request a reset by changing the RX
+descriptor count with ethtool -G. The matching Ubuntu backport recovered
+traffic with IFF_UP intact; the baseline stayed without carrier for the
+30-second observation window. The original PF reset trigger is unknown.
+
+Developed with AI assistance (Codex).
+
+Fixes: d916d273041b ("Revert "iavf: Do not restart Tx queues after reset task failure"")
+Signed-off-by: Alexander Lopintsev <cldlss@gmail.com>
+---
+Changes in v2:
+- Keep MAC reconciliation and address locking on the registered recovery
+  path. Preserve pending DEL, cancel stale unsent ADD and rearm current ADD.
+- Check primary/UC/MC preparation before allocating queue resources and
+  retry an idle DOWN/UP interface through the existing watchdog.
+- Serialize resume reset intent with finish-config.
+- Unwind partial traffic IRQ requests once, skipping unused vectors.
+- Clarify the history and keep restoration limited to queues and UC/MC.
+
+Testing the final v2:
+- 39 source-extracted C checks pass on the current-net source and matching
+  Ubuntu backport, with AddressSanitizer and UndefinedBehaviorSanitizer.
+  These exercise pending DEL, stale ADD, local ADD-send failure, MAC
+  allocation errors, queue-resource unwind and watchdog/attach/resume paths.
+- The prior ten finish-config checks pass; the original base fails three.
+- Current-net iavf builds pass with x86 allmodconfig and allyesconfig,
+  W=1, GCC 13.4.0 and -Werror for iavf_main.c, with no driver warnings.
+  Global WERROR/DRM_WERROR remain disabled for baseline diagnostics;
+  allyesconfig retains KASAN_OUTLINE. These are driver builds.
+- The matching Ubuntu 7.0.0-38-generic clean and lab modules build with
+  GCC 15.2.0. Vermagic and all imported symbol CRCs match the running kernel.
+- Strict checkpatch and git-am on the exact baseline-file fixture pass.
+- Hardware A/B on an Intel X722 VF passes: the final v2 backport recovers
+  carrier and three IPv6 replies after one injected post-reset Admin Queue
+  -53, with IFF_UP intact. The same baseline remains without carrier for
+  the 30-second observation window. Normal ring-resize resets pass for both.
+- The clean corrected backport then stayed running for 14h52m under normal
+  traffic: another 21.82 GB RX and 46.77 GB TX, zero errors/drops, no new
+  iavf or kernel warning messages, and no reboot.
+
+The C tests use kernel API, PF and allocator stubs. They do not prove real
+locking, PM scheduling, DMA or hardware allocation-failure behavior. The
+hardware A/B covers the injected AQ error on the Ubuntu backport; pending
+DEL and MAC allocation errors were exercised by the C tests. The current
+net kernel was not booted. Kernel networking selftests and lockdep were
+not run. The original PF reset trigger remains unknown.
+
+Test sources and lab-only hook:
+https://github.com/alopintsev/iavf-recovery
+
+v1: https://lore.kernel.org/netdev/20261203083936.79920-1-cldlss@gmail.com/
+
+ drivers/net/ethernet/intel/iavf/iavf_main.c | 198 +++++++++++++++-----
+ 1 file changed, 150 insertions(+), 48 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
+index 4de3ea8525b3..47be929c019f 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_main.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
+@@ -14,6 +14,7 @@
+ #define CREATE_TRACE_POINTS
+ #include "iavf_trace.h"
+ 
++static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit);
+ static int iavf_setup_all_tx_resources(struct iavf_adapter *adapter);
+ static int iavf_setup_all_rx_resources(struct iavf_adapter *adapter);
+ static int iavf_close(struct net_device *netdev);
+@@ -558,6 +559,9 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
+ free_queue_irqs:
+ 	while (vector) {
+ 		vector--;
++		if (!adapter->q_vectors[vector].tx.ring &&
++		    !adapter->q_vectors[vector].rx.ring)
++			continue;
+ 		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
+ 		free_irq(irq_num, &adapter->q_vectors[vector]);
+ 	}
+@@ -1311,6 +1315,74 @@ static void iavf_clear_mac_filters(struct iavf_adapter *adapter)
+ 	spin_unlock_bh(&adapter->mac_vlan_list_lock);
+ }
+ 
++/* Reconcile the current address set without losing pending PF updates. */
++static int iavf_reinit_mac_filters(struct iavf_adapter *adapter)
++{
++	struct net_device *netdev = adapter->netdev;
++	struct iavf_mac_filter *f, *ftmp;
++	struct netdev_hw_addr *ha;
++	int err;
++
++	netdev_assert_locked(netdev);
++
++	netif_addr_lock_bh(netdev);
++	spin_lock_bh(&adapter->mac_vlan_list_lock);
++	__dev_uc_unsync(netdev, NULL);
++	__dev_mc_unsync(netdev, NULL);
++
++	/* Classify existing entries before any allocation can fail. */
++	list_for_each_entry(f, &adapter->mac_filter_list, list)
++		f->remove = !ether_addr_equal(f->macaddr, adapter->hw.mac.addr);
++	netdev_for_each_uc_addr(ha, netdev) {
++		f = iavf_find_filter(adapter, ha->addr);
++		if (f)
++			f->remove = false;
++	}
++	netdev_for_each_mc_addr(ha, netdev) {
++		f = iavf_find_filter(adapter, ha->addr);
++		if (f)
++			f->remove = false;
++	}
++	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
++		if (!f->remove) {
++			/* A previous ADD may have failed before reaching the PF. */
++			f->add = true;
++			f->add_handled = false;
++		} else if (f->add && f->is_new_mac && !f->add_handled) {
++			/* This stale address was never submitted to the PF. */
++			list_del(&f->list);
++			kfree(f);
++		} else {
++			/* Keep the DEL record, but do not replay a stale ADD. */
++			f->add = false;
++		}
++	}
++
++	if (!iavf_add_filter(adapter, adapter->hw.mac.addr)) {
++		err = -ENOMEM;
++		goto out;
++	}
++	err = __hw_addr_sync_dev(&netdev->uc, netdev, iavf_addr_sync,
++				 iavf_addr_unsync);
++	if (err)
++		goto out;
++	err = __hw_addr_sync_dev(&netdev->mc, netdev, iavf_addr_sync,
++				 iavf_addr_unsync);
++
++out:
++	/* Communication failure may have cleared the pending AQ requests. */
++	list_for_each_entry(f, &adapter->mac_filter_list, list) {
++		if (f->add)
++			adapter->aq_required |= IAVF_FLAG_AQ_ADD_MAC_FILTER;
++		if (f->remove)
++			adapter->aq_required |= IAVF_FLAG_AQ_DEL_MAC_FILTER;
++	}
++	spin_unlock_bh(&adapter->mac_vlan_list_lock);
++	netif_addr_unlock_bh(netdev);
++
++	return err;
++}
++
+ /**
+  * iavf_clear_cloud_filters - Remove cloud filters not sent to PF yet and
+  * mark other to be removed.
+@@ -2003,21 +2075,23 @@ err:
+ static void iavf_finish_config(struct work_struct *work)
+ {
+ 	struct iavf_adapter *adapter;
++	struct net_device *netdev;
+ 	bool netdev_released = false;
+ 	int pairs, err;
+ 
+ 	adapter = container_of(work, struct iavf_adapter, finish_config);
++	netdev = adapter->netdev;
+ 
+ 	/* Always take RTNL first to prevent circular lock dependency;
+ 	 * the dev->lock (== netdev lock) is needed to update the queue number.
+ 	 */
+ 	rtnl_lock();
+-	netdev_lock(adapter->netdev);
++	netdev_lock(netdev);
+ 
+ 	if ((adapter->flags & IAVF_FLAG_SETUP_NETDEV_FEATURES) &&
+-	    adapter->netdev->reg_state == NETREG_REGISTERED &&
++	    netdev->reg_state == NETREG_REGISTERED &&
+ 	    !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
+-		netdev_update_features(adapter->netdev);
++		netdev_update_features(netdev);
+ 		adapter->flags &= ~IAVF_FLAG_SETUP_NETDEV_FEATURES;
+ 	}
+ 
+@@ -2027,33 +2101,45 @@ static void iavf_finish_config(struct work_struct *work)
+ 		 * state == __IAVF_DOWN
+ 		 */
+ 		pairs = adapter->num_active_queues;
+-		netif_set_real_num_rx_queues(adapter->netdev, pairs);
+-		netif_set_real_num_tx_queues(adapter->netdev, pairs);
++		netif_set_real_num_rx_queues(netdev, pairs);
++		netif_set_real_num_tx_queues(netdev, pairs);
+ 
+-		if (adapter->netdev->reg_state != NETREG_REGISTERED) {
+-			netdev_unlock(adapter->netdev);
++		if (netdev->reg_state != NETREG_REGISTERED) {
++			netdev_unlock(netdev);
+ 			netdev_released = true;
+-			err = register_netdevice(adapter->netdev);
++			err = register_netdevice(netdev);
+ 			if (err) {
+ 				dev_err(&adapter->pdev->dev, "Unable to register netdev (%d)\n",
+ 					err);
+ 
+ 				/* go back and try again.*/
+-				netdev_lock(adapter->netdev);
++				netdev_lock(netdev);
+ 				iavf_free_rss(adapter);
+ 				iavf_free_misc_irq(adapter);
+ 				iavf_reset_interrupt_capability(adapter);
+ 				iavf_change_state(adapter,
+ 						  __IAVF_INIT_CONFIG_ADAPTER);
+-				netdev_unlock(adapter->netdev);
++				netdev_unlock(netdev);
+ 				goto out;
+ 			}
++		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
++			   adapter->current_op == VIRTCHNL_OP_UNKNOWN &&
++			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
++					       IAVF_FLAG_RESET_PENDING |
++					       IAVF_FLAG_RESET_NEEDED)) &&
++			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
++			/* The netdev kept IFF_UP while the VF was down. */
++			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
++			err = iavf_start_queues(adapter, true);
++			if (err)
++				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
++					   err);
+ 		}
+ 		break;
+ 	case __IAVF_RUNNING:
+ 		pairs = adapter->num_active_queues;
+-		netif_set_real_num_rx_queues(adapter->netdev, pairs);
+-		netif_set_real_num_tx_queues(adapter->netdev, pairs);
++		netif_set_real_num_rx_queues(netdev, pairs);
++		netif_set_real_num_tx_queues(netdev, pairs);
+ 		break;
+ 
+ 	default:
+@@ -2062,7 +2148,7 @@ static void iavf_finish_config(struct work_struct *work)
+ 
+ out:
+ 	if (!netdev_released)
+-		netdev_unlock(adapter->netdev);
++		netdev_unlock(netdev);
+ 	rtnl_unlock();
+ }
+ 
+@@ -2974,6 +3060,11 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
+ 	case __IAVF_RESETTING:
+ 		return 2000;
+ 	case __IAVF_DOWN:
++		/* Retry recovery, including a restart skipped before resume attach. */
++		if (netif_running(adapter->netdev) && !adapter->current_op &&
++		    !adapter->aq_required)
++			iavf_schedule_finish_config(adapter);
++		fallthrough;
+ 	case __IAVF_DOWN_PENDING:
+ 	case __IAVF_TESTING:
+ 	case __IAVF_RUNNING:
+@@ -4472,37 +4563,17 @@ static void iavf_restore_fdir_filters(struct iavf_adapter *adapter)
+ 	spin_unlock_bh(&adapter->fdir_fltr_lock);
+ }
+ 
+-/**
+- * iavf_open - Called when a network interface is made active
+- * @netdev: network interface device structure
+- *
+- * Returns 0 on success, negative value on failure
+- *
+- * The open entry point is called when a network interface is made
+- * active by the system (IFF_UP).  At this point all resources needed
+- * for transmit and receive operations are allocated, the interrupt
+- * handler is registered with the OS, the watchdog is started,
+- * and the stack is notified that the interface is ready.
+- **/
+-static int iavf_open(struct net_device *netdev)
++static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit)
+ {
+-	struct iavf_adapter *adapter = netdev_priv(netdev);
++	struct net_device *netdev = adapter->netdev;
+ 	int err;
+ 
+ 	netdev_assert_locked(netdev);
+ 
+-	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
+-		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
+-		return -EIO;
+-	}
+-
+-	if (adapter->state != __IAVF_DOWN)
+-		return -EBUSY;
+-
+-	if (adapter->state == __IAVF_RUNNING &&
+-	    !test_bit(__IAVF_VSI_DOWN, adapter->vsi.state)) {
+-		dev_dbg(&adapter->pdev->dev, "VF is already open.\n");
+-		return 0;
++	if (reinit) {
++		err = iavf_reinit_mac_filters(adapter);
++		if (err)
++			return err;
+ 	}
+ 
+ 	/* allocate transmit descriptors */
+@@ -4518,7 +4589,7 @@ static int iavf_open(struct net_device *netdev)
+ 	/* clear any pending interrupts, may auto mask */
+ 	err = iavf_request_traffic_irqs(adapter, netdev->name);
+ 	if (err)
+-		goto err_req_irq;
++		goto err_setup_rx;
+ 
+ 	spin_lock_bh(&adapter->mac_vlan_list_lock);
+ 	iavf_add_filter(adapter, adapter->hw.mac.addr);
+@@ -4534,9 +4605,6 @@ static int iavf_open(struct net_device *netdev)
+ 
+ 	return 0;
+ 
+-err_req_irq:
+-	iavf_down(adapter);
+-	iavf_free_traffic_irqs(adapter);
+ err_setup_rx:
+ 	iavf_free_all_rx_resources(adapter);
+ err_setup_tx:
+@@ -4545,6 +4613,35 @@ err_setup_tx:
+ 	return err;
+ }
+ 
++/**
++ * iavf_open - Called when a network interface is made active
++ * @netdev: network interface device structure
++ *
++ * Returns 0 on success, negative value on failure
++ *
++ * The open entry point is called when a network interface is made
++ * active by the system (IFF_UP).  At this point all resources needed
++ * for transmit and receive operations are allocated, the interrupt
++ * handler is registered with the OS, the watchdog is started,
++ * and the stack is notified that the interface is ready.
++ **/
++static int iavf_open(struct net_device *netdev)
++{
++	struct iavf_adapter *adapter = netdev_priv(netdev);
++
++	netdev_assert_locked(netdev);
++
++	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
++		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
++		return -EIO;
++	}
++
++	if (adapter->state != __IAVF_DOWN)
++		return -EBUSY;
++
++	return iavf_start_queues(adapter, false);
++}
++
+ /**
+  * iavf_close - Disables a network interface
+  * @netdev: network interface device structure
+@@ -5518,22 +5615,27 @@ static int iavf_resume(struct device *dev_d)
+ 	pci_set_master(pdev);
+ 
+ 	rtnl_lock();
++	netdev_lock(adapter->netdev);
+ 	err = iavf_set_interrupt_capability(adapter);
+ 	if (err) {
+-		rtnl_unlock();
+ 		dev_err(&pdev->dev, "Cannot enable MSI-X interrupts.\n");
+-		return err;
++		goto out;
+ 	}
+ 	err = iavf_request_misc_irq(adapter);
+-	rtnl_unlock();
+ 	if (err) {
+ 		dev_err(&pdev->dev, "Cannot get interrupt vector.\n");
+-		return err;
++		goto out;
+ 	}
+ 
++	/* Block finish_config until the resume reset has completed. */
++	adapter->flags |= IAVF_FLAG_RESET_PENDING;
+ 	queue_work(adapter->wq, &adapter->reset_task);
+ 
+-	netif_device_attach(adapter->netdev);
++out:
++	netdev_unlock(adapter->netdev);
++	rtnl_unlock();
++	if (!err)
++		netif_device_attach(adapter->netdev);
+ 
+ 	return err;
+ }
+
+base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
+-- 
+2.50.1 (Apple Git-155)
+
