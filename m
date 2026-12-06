@@ -1,98 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598132;
-	b=3FQAx2oeMuAMCriT35nUkf+1DXN+BeHJenJFhrC1fv+O4ZsTSeqzZP7KpbnR7k+juTOM
-	 olMQMajP625V2fnl97RkLQYFFurTWzTe96cJxG2lPD46EArM2F+1O8Fo/xzi/9pXQ5gKZ
-	 /kEIK3yDlCEKFZCr/8t1+LfhMxVrKlIoDtlb+6l1oSEmdgNcYgCaD5q5p9sYOL/c8YkvF
-	 2jJW50Fxfso0woqNtPUedbOla6TCVB48SWlP6xTZ9ZVW2XqQjka2IwvBOzg0ZoXEu6aBr
-	 /ntRlDmv/B20jALw4b2J4ni2J8iNtGpwjHAUyUXHpUbqbJOR+0iJv6zDBsWUSoL2mcw==
+	t=1796598306;
+	b=tv7RPdTE4x3YtPAOQydRwcAkaG9l6FyKRrznl7LRnYY6zglDRIDOyJMNVUiEo8sZRRNV
+	 j/2JcnPG6yIbl7nCoMCu10RuGvaAUaq+sfGz31WiI2ip7qPE1CBcfMVEZ032tIeAbe40e
+	 QQ97Pbhj0tJdYEMjiK8qA3dTohb3xJzZJgD0XleHcP63AZbpDsleDnYp/QJMvqMX4My0p
+	 Ctnf2NjAyBXnophPkUa0pM/4+3o9zodr2K0qkEsuGA4eUllJZ1Ma9Pe7E0PzUq4HNG7uD
+	 X1Ry13/gHLzrh/ThZXeWvMsU86ODQMg0PqVHHeRHBsaO7u/C6C3KT9avTFbi1PB5N+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5l+QHiof5Xv6iSe7SOHSB9uFV8xtuMV7XKoOBTMOwv0=;
-	b=jpqpzOZxnZAEWeu6RfqJIZbfTSFs1Z9BJpz4Vi/yEQcGkXUKVIZycUFdnorXGQc16NkC
-	 8/9rNrhKtKhnx6UGCvgoL9JOukUROAe3YuCUS6h5rsPt0KnUfG9Z9y7B2lzQKQFyWz805
-	 30LTwxa6k72an9lFs3snWUOu9Yc0FHplygMGSgSmjWMOCRkG0h8MWDaPb3Q9L2YDgWjqk
-	 c75br1L5AIL1uU/3GK7pAELzSywn7DoF34ohTPe8DEscG691wdFhjfPTlIKQrQp4hwLK9
-	 aQXMXLRq5zZEmtV2zTGQeUjhpQIXfu++m5wGzkPm4ZOyuTUTPoGCW6A0wVQj1MIfnkA==
+	bh=0OeJJS9+L4020J5AsN9+BJUPcLK4Lw0hRnWadkiNfPY=;
+	b=2BMXXtIP2VUgHr9GljUgp89qUW4+1GyaX3i06laSkiEdSgqb3cSMBIBIANmrNClEBZIX
+	 dSiXc43+ejP0DsEJFbCzFVGkXHOfm8iIr2dL+hVkOBh7cMxZ+SHHN4DsYVgCYoZeA1SBn
+	 Tcs0MEx75RfJKX+IC+2I7A77IW444IlETHu2caxDKrj80RynPbiW6S1B5YbtySuHgjx6Y
+	 Pc30EXShSOLgy1ZHz7HpEHJ+vZEk9uhstwC2xj9y+dIeD32Ss6WwEYarMKAMDfkeWUCt9
+	 BQu9Q91oN0/CWKXWF2AiWLEB8dLb3RWpEDDWbQnOLYptQFRJdfzNO3CAmJr/aFYXrcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doLp0E22;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ml0mCq0s;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B710606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 23:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B710606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB6606A334
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 23:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AB6606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doLp0E22
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4b467581b98so22038675e9.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 15:02:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ml0mCq0s
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5276c2a802so175666966b.3
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 15:05:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796598130; x=1797202930; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598304; x=1797203104; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5l+QHiof5Xv6iSe7SOHSB9uFV8xtuMV7XKoOBTMOwv0=;
-        b=doLp0E22KKFZhQeEMoUKjY2U/GL+Pk6v5DMNxrq2EJSV4rYHRvGzKwkkE/SWys5YsR
-         cVmmk6JZQBlH6Ao/oFZ67SNfnyxnWlgIszXFxymK/ysHh9sZ89KHLhuJ7TtH3XqzDxvX
-         oh/pdNNtTIB8OxDRD78b77DDXm33SoNV3Ca0cPrg7UlR8uC4BKEPA+JUMUxx0jFcgXsq
-         Kcl+GYZbV3/evI2vawUzIIuJo1/jOXtABY/kP7KkkPtNmI/I8j3KYH554HsfRS6FSPYH
-         sGMK4KyfMxYcDw+jatpvIRYO5CB7Lcy4LDLL4EeXqjnR2cTOpp1aLHm7dDbjDcZtVNP7
-         a4Gw==
+        bh=0OeJJS9+L4020J5AsN9+BJUPcLK4Lw0hRnWadkiNfPY=;
+        b=ml0mCq0sxx66hrVxOP9HqTSI69B97jEFZ+lr/WNqJGSmDBq3FJ+FShbNfQ43kj5AD0
+         jwQSJGutHIrVc4DaWeNdBeln4Iny2hw8A/qx2aKzUIB+UE+aEHM6Ky6UkMb8Z11PF4VK
+         JIvHZqa8F4De1vmp/ThJJBouOCHZjuYmqRIiW9JyhLGqXztAHw/yO8SUKwDzmGhy7+q+
+         syoOf0Skyq2xMYwGW8lN3vlBmzUEka1wxz0hXyuQ/Y2tXa+3jmMYYbWvM8CiLHALYILy
+         CNgZxX932rI6AsPpqFCWGTszDeuMX+MrMeFCwS59Rh5wb/INBJbhR32XjKz8Csop6wSe
+         yNEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598130; x=1797202930;
+        d=1e100.net; s=20260707; t=1796598304; x=1797203104;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5l+QHiof5Xv6iSe7SOHSB9uFV8xtuMV7XKoOBTMOwv0=;
-        b=QyTRIKVxjUvHwXOteIy9djJHi0hBIxxPfAltXBq093L4WoKBLmz3zUut0sjI9KdaZW
-         GaV+xd/5kxKWLRe6cIWUFg96kQycKkYM+byk+z/fQr8piy0KACxNnSvSl0iQANmOMB9Q
-         PuttCOMqR9l7OLhYgwbtfVPHWk55FlqwfO479kwow0MnpQGD1wlqZMvXnX8JZAK5BpDz
-         cjf+5DTGmML/0YU6Gem6QGMyDKcgE0xKbvvZFEBdp75ZHsSWeCGP94apTdLvGEDzLQUj
-         7APrVl5ajIEzwNEeT65332MIP8neJAf3dpkBeOogmhLdATuqT3IXvjhbw5jilv3WHjis
-         arCw==
-X-Forwarded-Encrypted: i=1; AL+hErEH0FjX0rVrcC7wiS04hHIvla6t/fZJBnSDURLP35PXExl/Q3b/RbG8MP3dGtz78wOkOWJFvYA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dZs4kthpjB6hgajpNmZSdDVs2BN4k4ftAMmNsWFHkLDlyAp3p
-	OmCPmawf1pWkqc5GlnPiHQnG4T5oU7vY0BTklVPk8hZL6e+ykl0EUaJK
-X-Gm-Gg: AZFdTZfF8k7qJCs5+S6Kc0nsLXBLE3lK2QEqANMJbFcRMKRp0IpADjl7znCxPEVGTDx
-	3Ojkupxoa/gsdyQx7PYSOzJka2NAtTlqPAzDO1wLFnYHefaaksVrNaOALlSCZj1A7lBkRR5W4cN
-	dZ6btIy2k+vcQTJv6xykVjkRI/UzIR0rQw+puKzUPSQM1Lu5UvDo09sOQMBQivcWtgAZju9MPUS
-	5kWXz3NaBVJ18de05N3PZNsTLQLyVaOL+pUl6VGj7XMGN9PwLKuwGvta6/7FJ1JmKJO5sW0te3P
-	KvjsEK9u5V6kZMkCXpl8v1hIpjSfYAkqm0VINGu/3PesyQlXmvFEM1e4ofQEcrHh41uA8mkZJ61
-	aP2pHnopQ9MGtELTagZXCkg1cBGUBUuRXWXjUTUb7RtLUKUgr7xEKZetjd6ZxUyT5+LdvSheFMt
-	TjBam/gTsndFwYbir40ji6pndUKZuPPiXxb3rFPr0ZTitBgxMVKWdIy4lt6BP9ESdiWTRsihG5Y
-	5JWU3XVlz6fGR/Ys2WW0EoJtulXccemoSFNeE+X77AlSGsIJ8tvF9aTL98CqybDraecItwlIKkd
-	w9Ug+FYt3C6YGbWp8IDzrHl3zi9A+L4J2mVQqx6Oo97pZMl8UKm0JVmjWV8YFMndlfJeVT6j6T6
-	dj177WFLGyerM6YgPHLt2dTymevSKtLonKYfR1I3X
-X-Received: by 2002:a05:600c:6385:b0:4bb:6d61:af7c with SMTP id 5b1f17b1804b1-4bbeb91ec8emr166154805e9.35.1796598129891;
-        Sun, 06 Dec 2026 15:02:09 -0800 (PST)
-Received: from MacBookPro.tailc5ff58.ts.net ([2001:16a2:c07c:a4b0:dc25:5564:238b:b0d0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm369099095e9.15.2026.12.06.15.02.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 15:02:09 -0800 (PST)
-From: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
-To: jmaloy@redhat.com,
-	tung.quang.nguyen@est.tech
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
+        bh=0OeJJS9+L4020J5AsN9+BJUPcLK4Lw0hRnWadkiNfPY=;
+        b=eJ7rt/0At7u56uAMYgRsQ3b7sm8eSXAWQ9OxG4UIv4vC1EwVqzlNLJzg3XkuHRxGE8
+         xFtaofE2qwfQYg4ahd08onNwgG604MOBsGK/z7rIaRVlxeba/6VTytQewIHTvsxpINlI
+         XYDFCbg7w62AHnzMVfeMXqmaZj4aH8wToLVAGsB+NVTAM75tYJFc18UO7OLjgXzi3vQF
+         TXrc7GnolqAQuThf/QDZe2DhahLM9VBh7nTK5HiN4Vr0rdSwFtyRQDAC9F8AMndcpwcG
+         bvvxmD21OVTS1d5Sq7/qYtf8tb3D7nYzKcgn14tXeUxMmqpe/BO0W6+XLLg7S+igfb9/
+         ZguA==
+X-Forwarded-Encrypted: i=1; AL+hErEMFVK9Opc0lLkLMh9UC+LYJZceC7AIcfaE8Tp8S6aIFrl1vnKbTQgTZvFpd2FyKstTGsbaIdw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HFS2Cbz+QnJ3NPAa+0U8RWgWgR1tYr5J2lwIBO++tfaWvcySM
+	vUsvJUyDfvSrklNg0uExs47n/8DAiWgutvIpNgq8FGoz3SDNlARbpFQ/9gMPm2xVFg==
+X-Gm-Gg: AZFdTZcYzU4PoKC3EcVyF3RGIoaE0v4CbBt9Igm929aMdia+JXih5Z7iD6urxYTQZro
+	2mujTUQhjwlRqvoirLwklHcAaolqk3S0G9+MOGzMrm6RcdHzjaMd6GjQG+1Aa5YjtKtBdCtF61B
+	Wot0uCMaSDHg2Be9dET20odRFwDn0gP+8Ygog3SpZiA8rozHV4GBSA5nwVoLTB1s4uCAN9tpGra
+	ySU13MODQt0CI2iuHyv46/k6KEwjEpxBtpLoGp+P6tAR8ZIP2IXKqwv1KdcAF43J1RNEBHWeDRY
+	UBkv1Cl/1Mhj3pY5ZnbwL8RB6eqSLRoIONRH4rxcTH4ZKk1loXJU90x/0WmNYOmJMqDd+32msmw
+	86gcTvEDv87rpI/0KfMXZkS3cRmRSDSQeooRNat+vea40AKCTaCmiROGv/2M2HZX3IVNvstL5GN
+	ZllVqLBRPSpDlb5jivTqWUmkPgzNXFmhiXuG85m/2cpOse82ASN1EZCeAkUWcpyt2t/C86WwdAk
+	nk5TO6DRAPoRT0n+QJ8cnNYi5obeDKeAEKoqnef17TxzMD6OxxsIuf3Hf1LAAJ49ismvYO9qUKO
+	smD5POD4emrev5nFb+b6pep1P/Cdl5xK9wtRyr21ERcer/Ic/YEoFBJd7BLyS2kbCyA+FJsQTXI
+	g1TEIbyYFAjnnf2zF3YhV5fO+Kf6AB3MsyWoUg9QtFFNA4oMR0ktC8JOk1rGJ1cAM0NgUxdqCOb
+	UyPq40xqo8y5xJUKJNjFu5GN9ROuWT8B3c3bLLM2/SmzMrG8M2TzxiQDNOAtcLtmZJk3IoHB+AV
+	kl2hXuOjS8UjIw5eFeDVxJ41FG7naDSWcMjEklsaC8jNcsSmpELEqfZ1eO1IWjq3+ybe+12Pj4I
+	gdGUnugTIuP2c6zBdnuyrtspK+3tZBf/Ks5i08H/mORW4sL732nQZ+O79/cP8SnAAw==
+X-Received: by 2002:a17:907:3e2a:b0:c55:416a:a908 with SMTP id a640c23a62f3a-c55416aab51mr252860666b.19.1796598304431;
+        Sun, 06 Dec 2026 15:05:04 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b380300sm373150466b.23.2026.12.06.15.05.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:05:04 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Ilan Tayari <ilant@mellanox.com>,
 	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net
-Subject: [PATCH net] tipc: fix skb leak of inner messages in tipc_link_input()
-Date: Mon,  7 Dec 2026 02:02:05 +0300
-Message-ID: <20261206230206.89095-1-mohammed.saad.alquraini@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
+Date: Mon,  7 Dec 2026 00:05:03 +0100
+Message-ID: <20261206230503.627379-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,59 +109,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tipc_data_input() returns false for MSG_BUNDLER, TUNNEL_PROTOCOL,
-MSG_FRAGMENTER and BCAST_PROTOCOL messages without queueing or freeing
-them, leaving the buffer to the caller. tipc_link_rcv() and
-tipc_link_tnl_rcv() then pass it on to tipc_link_input(), but
-tipc_link_input() itself ignores the return value in two places: for
-each message that tipc_msg_extract() copies out of a bundle, and for
-the message that tipc_buf_append() completes from fragments. If such a
-message has one of these users, the buffer is neither queued nor freed,
-and it leaks.
+xfrm_output() marks a GSO skb as encapsulated whenever
+xfrm_dev_offload_ok() accepts the state. That covers a state bound to
+an offload device and also every ESP state without one once the ESP
+offload type for its family is registered (esp4_offload/esp6_offload
+built in or loaded): xfrm_set_type_offload() sets x->type_offload for
+every new state, and xfrm_dev_offload_ok() returns true when no device
+is set, so the packet takes the ESP GSO path in software.
 
-A correctly working TIPC node never bundles or fragments messages of
-these users, so normal traffic is not affected, but a peer node can
-otherwise leak unbounded memory by sending them. Before
-commit c637c1035534 ("tipc: resolve race problem at unicast message
-reception"), such messages were freed: tipc_link_bundle_rcv() dropped
-an illegal bundled message, and tipc_rcv() discarded a reassembled
-message that tipc_link_input() rejected.
+Transport and tunnel mode save the inner transport header for it. The
+BEET encap functions do not, so inner_transport_header keeps whatever
+the skb had. For a forwarded TCP packet that was never encapsulated it
+is unset, qdisc_pkt_len_segs_init() gets a negative inner transport
+offset and drops every GSO packet as SKB_DROP_REASON_SKB_BAD_GSO: TCP
+over a BEET SA stops as soon as the packets are GSO, with or without
+crypto offload.
 
-Free the buffer when tipc_data_input() does not consume it, as the
-other two callers of tipc_data_input() already arrange.
+Save the inner transport header in xfrm4_beet_encap_add() and
+xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
+already saved it.
 
-Fixes: c637c1035534 ("tipc: resolve race problem at unicast message reception")
-Signed-off-by: Mohammed Alquraini <mohammed.saad.alquraini@gmail.com>
+Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/tipc/link.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Found while chasing GSO drops on forwarded tunnel traffic. Tested in
+QEMU with network namespaces on net 6902a2bb708c: a forwarded TCP
+stream merged by GRO into an ESP BEET SA, once offloaded to netdevsim
+and once with no offload device. Without the patch both GSO packets are
+dropped as SKB_DROP_REASON_SKB_BAD_GSO in each case; with it they are
+segmented and handed to the device.
 
-diff --git a/net/tipc/link.c b/net/tipc/link.c
-index ce6739d..1f67448 100644
---- a/net/tipc/link.c
-+++ b/net/tipc/link.c
-@@ -1306,15 +1306,18 @@ static int tipc_link_input(struct tipc_link *l, struct sk_buff *skb,
- 		skb_queue_head_init(&tmpq);
- 		l->stats.recv_bundles++;
- 		l->stats.recv_bundled += msg_msgcnt(hdr);
--		while (tipc_msg_extract(skb, &iskb, &pos))
--			tipc_data_input(l, iskb, &tmpq);
-+		while (tipc_msg_extract(skb, &iskb, &pos)) {
-+			if (!tipc_data_input(l, iskb, &tmpq))
-+				kfree_skb(iskb);
-+		}
- 		tipc_skb_queue_splice_tail(&tmpq, inputq);
- 		return 0;
- 	} else if (usr == MSG_FRAGMENTER) {
- 		l->stats.recv_fragments++;
- 		if (tipc_buf_append(reasm_skb, &skb)) {
- 			l->stats.recv_fragmented++;
--			tipc_data_input(l, skb, inputq);
-+			if (!tipc_data_input(l, skb, inputq))
-+				kfree_skb(skb);
- 		} else if (!*reasm_skb && !link_is_bc_rcvlink(l)) {
- 			pr_warn_ratelimited("Unable to build fragment list\n");
- 			return tipc_link_fsm_evt(l, LINK_FAILURE_EVT);
+I used Claude (Anthropic) to help write these patches.
+
+ net/xfrm/xfrm_output.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 60ffe9549c094..e52d924fe8798 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -230,6 +230,10 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *top_iph;
+ 	int hdrlen, optlen;
+ 
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
++
+ 	hdrlen = 0;
+ 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
+ 	if (unlikely(optlen))
+@@ -367,6 +371,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct ip_beet_phdr *ph;
+ 	int optlen, hdr_len;
+ 
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
++
+ 	hdr_len = 0;
+ 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
+ 	if (unlikely(optlen))
+
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
 -- 
-2.50.1 (Apple Git-155)
+2.53.0
 
