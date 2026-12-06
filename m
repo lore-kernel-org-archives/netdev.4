@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568305;
-	b=RH2jwihnln2hQ2VFiqRCcsFb6V6+oxkzzAhy9MtoDCl234cPUJWB+sU8h2g2Tov/l+Uu
-	 A/BHHk5fOglW6OHc1wG3PlvZwV+rFTMqGgVYl3Wz+J5+KPqRhnM1oAZewcOdgAZdoy9GL
-	 w41jeKJJURgeHDj91NSdVu0iMNnRQD7GT6YBSdcsEmTZMiUPrCee7SwMpAuN0Y2/tE5mC
-	 /uNEFV+7XUbIIRHIBEAGHHYlV3RCYwrew4SaEIpE+jUqRtvUPz0ozo4fNnFQAnwmLz1d3
-	 90OwfxS3VYVwpSsXzAaYxg3RZUkaf2wwnx9W4mzIDBo9ABOBfGHuGVH4ERauXMDj+Cg==
+	t=1796568309;
+	b=GRe7ZJhFzIeFbjMy4IJ2URHeW8p5j5wb0dcwLU/SxfcnhQABFfVKG343efgEhYudaZa6
+	 XNPyHXKe5b8fmqy3NnIjtwWYPeRc6wvir0qt9OB7G4zNMy2GmTI/tr3+JGsGQvByasWY1
+	 NUUriHXZw2h8MIeHnCMTT9poDv3VUPNWfxNDDB0XGE1FPJVZDki7iHVy7O7EWJN3BDB6U
+	 Yw9wXT/5PKUX7AbuW67vDKrFxeRtmHoPY81DI3yOWWPfNbfRaJ9X+OpZ1BakxvSVM+C2p
+	 ghFjh0ZSjOd/7CdDsSNafQrCoh2HsZHJY2lYdDBsQPo8P9RW5m9fKRPofQDGmYCthlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568309;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Rw1muBkFfCV2fczlnnCOx6egxwRhutcP69ewaysRgXk=;
-	b=SEKulF3e68DXrnM03ZZSXaVkZGgkoSONrX1URCLPMAvvFrFnNPpDpinTWU+6M+e6tZ8G
-	 YPnVTDeSRKOKTVD4TeP5GFMPX//VNVvZOUfTc0ARAfWDE1sTu3ol5KbwgRKOZERlM1LTj
-	 aY+vZ5/Kviax27SVKnP4n03c16xDr4kW7phTRZZVlU/0CIHnMnow8HIR+f9PuHU3CCuw2
-	 3W292+aQ5vR5zvTVZo8a6q2dswgxKd9IxyrlL165wskHbHSmBU/J0XdLXScuILNmzlXdr
-	 ibpOhmO7HEo0JqTQ8WQu7iG0D041d5UWrPkSTS6yY0XSNxa15FA2wDbGHXuL6FyQcWg==
+	bh=oqNmH15lUVbdkY/+iYhCM1FdRdfg1Cd1JlhWSjgy8uY=;
+	b=bw8EVVFxEqYb+6k6FAmVSshbxTtQqbTxbNlMP51VcKw1ZzWTixAN04MJ9dyS+/a8aTLm
+	 499d7JhE+CaH7gd/r1w4/nG9nrAQePsjovutO+HYLYy8LXzg3hphWAomO0wZOOrZ2Uapo
+	 xl2Xc9cTYGNIGzxBf3+90dqsNjwpgyLyuMMFhOHKOhGe5kRhvA8YtYtFCXaSPS7BlAFrt
+	 oYjOyV9dnvLZMn21ymk9r8ICq3cdA/D/BM3dN+I4uJTr2/Cl0exzqlIaokHVPIRrIpy96
+	 Hl4iLdpWOrM0ORPiPngtBLGhzrmy82DY4QEEm/EDTEUEhzrCy7r3X81C3Yhl7hMP7jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIJaSkxs;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJlA7KAG;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CC5606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30CC5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84079606A326
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84079606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YIJaSkxs
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38190551625so3061818eec.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:45:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJlA7KAG
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso2435554eec.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:45:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796568304; x=1797173104; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796568309; x=1797173109; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rw1muBkFfCV2fczlnnCOx6egxwRhutcP69ewaysRgXk=;
-        b=YIJaSkxs9YZoevnuDJhketDlpkNLfP4JFiT4mTdOUNo3W4ZJDGeHhMrFRHAFR79wdQ
-         F+7odBzewCoxVOtivUPfd5v7WfBxt16zdEDWYhtVVJqpW2/3kNw79oTKSB4os+VWvuw0
-         X6Y3fM9w7flN8Uf12TbPxlVWV/AFIDum6HQTYHVJstz71G+0l2PQkazDBOBVveqgbEK+
-         ij7l0OuPnWpfF4qhnZnlRO95w3V1K81PKrzIKs5RWXJwAfQtuJmlobI2J5MnuC0ZJ1Ch
-         KiOdhF3GV2kbvCiin0mAHfgxQiiWFuNQfAzVeM+WVIkj+gaTCo/6dZT/egstu94ltktF
-         ssvA==
+        bh=oqNmH15lUVbdkY/+iYhCM1FdRdfg1Cd1JlhWSjgy8uY=;
+        b=jJlA7KAGIGAOF2cirXQ+J9x7M5pqXJ/zgPlA4N8oHsEcJ7T+fNGLSDLwEnL4KroJVk
+         WUII6ZlmyMU/jnbEKjJULhC9/uYHQoOuG0kPdTaPB4AUrf7a/e+umJqegBcVgy9hmTVv
+         RBwN81QtWRQX/oibTkJ/afEaww6X3ddP9xfD0PwFNjE2pOPKW3rMwxm3Y5SEU2nAzHKF
+         ApMeFbhzGoDOZLtxBafVnL+7yXOaPdFulCqdikBVPtDNC42UMHxsuv4r26hC7pQ/yOXE
+         lwjWjEM6mmLSoB6eQ5KGNh4hgUb5as21ME5tF0EcS6wMxijU8MWWQHdnNp7NZtOevTAI
+         2j2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796568304; x=1797173104;
+        d=1e100.net; s=20260707; t=1796568309; x=1797173109;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Rw1muBkFfCV2fczlnnCOx6egxwRhutcP69ewaysRgXk=;
-        b=q+CG1kCtzF6cNDYZ5MZvCQn9ijA63dqqFf8IKzJxa6H4bupU1PB1CbR9zPiETN/xgn
-         4uYYjj8ZGUS0FyAzf6fF5msDWqs/Yc+ehOsB7I+wH/E838q/CCP5p+9rEw/8NayrXJT+
-         7zFBluAYj/2dwBqQS4DvpxKniszGvrXi3buV7J8mGqU9QSti0UtjJuJDdXDlHSfaiGmY
-         YQuAmGg38eye53jDO4ymXELVJtxa1SXYHjqbudYHVq0mo43Mk22X2255uZzr3taSQOax
-         4aW+9vHYrD7EXuHL5bfh5ZvZyBN55cjgXdbZjtjyrC/Dd3/7iaCWd4Lh8aGw3eoUg7yr
-         98LA==
-X-Forwarded-Encrypted: i=1; AL+hErEN7Wnw14vqbRi3L6Zd427h7MraTIsxvWrxndZCUcJ6/7WkmyXr4ld4Y+17Vk+oGCeZGoEmVuc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDaQ6FgrWTD1tHsgarz4Qshmd/61EUbAoLWihTzVR8GMNOpc/l
-	57qoFjwTiAli0chRsh/IvZcpnzTU8BDQNNxurJCF9FqDQqy+BvzGoH+D
-X-Gm-Gg: AZFdTZd3BcCbMCAX/K5tJI0HVKMDvADyml4IckMFB+gYPRw6xkUXSvwc+dEj4nl+6a9
-	naYFd0S5wBlETL3YfbIFxWgljv1xqOgBsHA1QIc0krk9A4gGhwsF1rYiTwv+NcN+Lw0N6i8tipo
-	GbE4EujEECKQrih8M4Q3V1Pr22j8wu4mCd1GPWaMoUjkplPqtTDhApTqw/JquSaBfUhe08MoKju
-	GLgLTfMPqRWwTISqYVmW9H5aZ6KD89GpPOv+euPKwtUzL7OnKo7tiIkO2q3hb4JPj3oCaGyx0mM
-	Bn8UUvDCXz4j6w2ZuJcf7fP2LN8Hihq4NJyMCDZyBKfEek9b8JnepVZVcIutng4b4cMnZ6i0gb0
-	E6Xh+mlvLRIkZALHUEY7PNn7YpCFeH7/jR4ne/olKcERwKeaS4vqcj2X4Y9oRxTlFkI3Pq4sKRY
-	aRBOzqfft/VgTTgbJofJbzt3FcgRzWaKK394gr0WvepN9yuvkPO0Z79816tAtBlmaT/pVWws5ZB
-	XR4x5wyrdfXbYN2B2f0L+eKMpYcBPQoKjclymbHrLSGEvwurSgfODCAvWS+dKxsIrLBso1EEECo
-	czmAsSb6MCAc/fQkmZjMrsPRv2zgmD3NAlzDB17Evl2zRc2Tg0EeGTRCr1+2ZztYxlZPJu4lse/
-	9Aw0YBQ3bWynSs7mKL7WSF9uHBkNS5x+kD9uQlTrglBvKIT+6Dx1dALD9NQxoJOsXuUVWrmFj0s
-	pcSo3QuO944vM=
-X-Received: by 2002:a05:7301:d806:b0:386:e571:4bb4 with SMTP id 5a478bee46e88-3875215ef99mr7865775eec.13.1796568304239;
-        Sun, 06 Dec 2026 06:45:04 -0800 (PST)
+        bh=oqNmH15lUVbdkY/+iYhCM1FdRdfg1Cd1JlhWSjgy8uY=;
+        b=fIgAm3nj2LD2DmsCucKx0ajzdv2vwz7wiwafK7x2uktP+gwZP+O9yxEStOI+sbfG3m
+         5kLzBl8xWqFLBrDWZoP4evcWKcg602FIsGL+lqpkDjc2ZgjaYwxm1P6XvYGuLQ3bh87X
+         0xoMdA3ZfAHOFFUyW8WSmHGhIdB9gvaUBaMCz9UInvAHL3YF5LFzK3Qigm9n6xUkKXTH
+         m/hP4gTIsSqVXVDuaf32lYAwAqxtqry0YMxToyFE46skjiN+yN05X9ou81F1wm62fnHN
+         q63UNpMU7OFoAS6GbPwhVspm6iV3zy8sJwRQ5hmmt6FOTiHkfbGsFTnC6UFZq8DO4Wm2
+         r6NQ==
+X-Forwarded-Encrypted: i=1; AL+hErF28raFA+tivgIqvZEu6uIfkyEMb8kqZejoGXQ9ecJBjO7ILMjZgaEeUilX8EB0g5AxRBYUdGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfBJP5L9+abqeJixlJ9cdvmgtVVxsdYpcXI2wqWWFxtxiRtYS0
+	CB3leIS8y1WVQ3K8MttclSVTPT4WZ6sFNKtcFrfN09lEWGQ8yU9Cxaqr
+X-Gm-Gg: AZFdTZfKBcnEK7fCvj7boVft3WE+grudBibSxEvdt/zYwJPCuCvWgbt2g9MmeNh8rae
+	Y8bTm/lyRjvXFFQIlLRarpD+JsFEyDd9tRJ+3gTZXoB4HJKRk+J5tUKyuOvoxdD35uU8pwlJaoL
+	xPBAy3RUcE/+5dshx/MFkuS6hGvyxnD9Nt2bVqiuNzSCMhn0mmMryOpCI+PKYTZvheEJQ2YrXKB
+	cX4vNHsUkuJRuxFAsFOLjrCrGBga8rP0t8r/dCWZFMLxU+PcLCd/KBv3yQT/nIm7Hx1Al8h4PAR
+	1brPRQmLY99WrfvKDbZvq6RzE5cuklzkW5YVp+8ql/3XNfHsslENTWhQIFK++2KvRHcYRgBtSWL
+	UXx+NT/lUCcXayo2NfWlFmiikPlgVFwjmNLMV4CYTAsJR84MhocVvpJE9rbWjaDdzWKwJNWG4/e
+	VNvOvcaQDVceMfi76PX1RQCorUwVWwmBH0LowX7bIPZWZberCv1+bl0HeTxZegyMv1nXBKC3Ajb
+	gehHqjmhiEgDKeEHhm+l/ehpWXZmbI6KKb3HYBRWsVftv/yS0fIctehcUWkhhbFLjT9eb2vox4T
+	NH+LV+/zna+A095crKkIK/8Apiy1Q44vcdxkBWSLC1OMDKzT0LSpmp4/TRXlyGtAH2hDPPFjb74
+	JiaZPs1JZdjKiHgt0g47dFhk0U9H5Z4hQx3zcf1oue/CEBwkHi2Dxn1Da6hzZIwAY4Jft2Zm/5G
+	Mx2XUFpo1NAlmGZ7YC/KlZlxof2+lP0w61
+X-Received: by 2002:a05:7301:923:b0:383:9f52:e54d with SMTP id 5a478bee46e88-387520ed6aemr8215366eec.8.1796568308364;
+        Sun, 06 Dec 2026 06:45:08 -0800 (PST)
 Received: from SeungJong-Mac-mini.local ([210.117.237.143])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm28623252eec.16.2026.12.06.06.45.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm28623252eec.16.2026.12.06.06.45.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:45:03 -0800 (PST)
+        Sun, 06 Dec 2026 06:45:08 -0800 (PST)
 From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Sun, 06 Dec 2026 23:44:44 +0900
-Subject: [PATCH RFC net-next 3/5] net_sched: change tx_queue_len on all tx
- queues or on none
+Date: Sun, 06 Dec 2026 23:44:45 +0900
+Subject: [PATCH RFC net-next 4/5] net: resize tun and tap rings from
+ rtnl_link_ops
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-tc1-txqlen-commit-v1-3-ec9f34dce973@gmail.com>
+Message-Id: <20261206-tc1-txqlen-commit-v1-4-ec9f34dce973@gmail.com>
 References: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
 In-Reply-To: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
 To: "David S. Miller" <davem@davemloft.net>, 
@@ -111,263 +111,315 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  netdev@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
 X-Mailer: b4 0.15.2
 
-dev_qdisc_change_tx_queue_len() resizes the qdisc of each tx queue in
-turn and stops at the first failure, leaving the earlier queues with
-the new length:
+tun, macvtap and ipvtap resize their rings when they get
+NETDEV_CHANGE_TX_QUEUE_LEN, and refuse the change if the resize fails.
+This has two problems:
 
-  /* TODO: revert changes on a partial failure */
+- The event goes to every listener, but each of these handlers
+  returns early unless the device is its own. The notifier is only
+  used as a way to call the driver of the device.
+- rtnetlink listens to the same event and runs before them. When
+  the driver fails, RTM_NEWLINK has already announced the length
+  that is then refused.
 
-Reverting would need new allocations again. Instead, split
-->change_tx_queue_len() in three:
+Add rtnl_link_ops->change_tx_queue_len() and call it from
+netif_change_tx_queue_len() before the notifier. The three drivers
+move their resize there. A ndo would not do: macvtap and ipvtap use
+the net_device_ops of macvlan and ipvlan.
 
-  ->prepare_tx_queue_len()  allocates the new rings and may fail
-  ->commit_tx_queue_len()   swaps them in
-  ->abort_tx_queue_len()    frees them
-
-Only prepare can fail. All tx queues are prepared before any is
-changed.
-
-The allocations now happen before the device is deactivated, so a
-failure no longer stops the queues at all.
-
-All tx queues hold their new rings at the same time until the commit,
-so a change needs more memory at once than before.
-
-pfifo_fast is the only qdisc implementing these callbacks.
+The rings are still resized after dev->tx_queue_len is set and
+before the qdiscs are. When the resize fails, userspace sees two
+changes: no RTM_NEWLINK with the refused length is sent, and the
+error is -ENOMEM instead of the -EPERM that NOTIFY_BAD turned into.
 
 The patch was written with Claude Code (Claude Opus 5.5).
 
 Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
 ---
- include/linux/skb_array.h |  14 ++----
- include/net/sch_generic.h |   5 +-
- net/sched/sch_generic.c   | 115 ++++++++++++++++++++++++++++++++++++----------
- 3 files changed, 101 insertions(+), 33 deletions(-)
+ drivers/net/ipvlan/ipvtap.c | 13 +++++---
+ drivers/net/macvtap.c       | 13 +++++---
+ drivers/net/tap.c           |  7 ++---
+ drivers/net/tun.c           | 73 ++++++++++++++++++++++-----------------------
+ include/linux/if_tap.h      |  4 +--
+ include/net/rtnetlink.h     |  5 ++++
+ net/core/dev.c              |  6 ++++
+ 7 files changed, 69 insertions(+), 52 deletions(-)
 
-diff --git a/include/linux/skb_array.h b/include/linux/skb_array.h
-index bf178238a308..91fd1fab87f6 100644
---- a/include/linux/skb_array.h
-+++ b/include/linux/skb_array.h
-@@ -199,18 +199,14 @@ static inline int skb_array_resize(struct skb_array *a, int size, gfp_t gfp)
- 	return ptr_ring_resize(&a->ring, size, gfp, __skb_array_destroy_skb);
+diff --git a/drivers/net/ipvlan/ipvtap.c b/drivers/net/ipvlan/ipvtap.c
+index 901697ff2169..41b538ff26f1 100644
+--- a/drivers/net/ipvlan/ipvtap.c
++++ b/drivers/net/ipvlan/ipvtap.c
+@@ -146,11 +146,20 @@ static void ipvtap_setup(struct net_device *dev)
+ 	mutex_init(&vlantap->tap.lock);
  }
  
--static inline int skb_array_resize_multiple_bh_noprof(struct skb_array **rings,
--						      int nrings,
--						      unsigned int size,
--						      gfp_t gfp)
-+static inline void skb_array_swap_queues_bh(struct skb_array **rings,
-+					    void ***queues, int nrings,
-+					    unsigned int size)
- {
- 	BUILD_BUG_ON(offsetof(struct skb_array, ring));
--	return ptr_ring_resize_multiple_bh_noprof((struct ptr_ring **)rings,
--					          nrings, size, gfp,
--					          __skb_array_destroy_skb);
-+	ptr_ring_swap_queues_bh((struct ptr_ring **)rings, queues, nrings,
-+				size, __skb_array_destroy_skb);
- }
--#define skb_array_resize_multiple_bh(...)	\
--		alloc_hooks(skb_array_resize_multiple_bh_noprof(__VA_ARGS__))
- 
- static inline void skb_array_cleanup(struct skb_array *a)
- {
-diff --git a/include/net/sch_generic.h b/include/net/sch_generic.h
-index 1acaadb3e2cf..8e0e774844c2 100644
---- a/include/net/sch_generic.h
-+++ b/include/net/sch_generic.h
-@@ -326,7 +326,10 @@ struct Qdisc_ops {
- 					  struct nlattr *arg,
- 					  struct netlink_ext_ack *extack);
- 	void			(*attach)(struct Qdisc *sch);
--	int			(*change_tx_queue_len)(struct Qdisc *, unsigned int);
-+	int			(*prepare_tx_queue_len)(struct Qdisc *sch,
-+							unsigned int new_len);
-+	void			(*commit_tx_queue_len)(struct Qdisc *sch);
-+	void			(*abort_tx_queue_len)(struct Qdisc *sch);
- 	void			(*change_real_num_tx)(struct Qdisc *sch,
- 						      unsigned int new_real_tx);
- 
-diff --git a/net/sched/sch_generic.c b/net/sched/sch_generic.c
-index d2e0d20f3ba1..c7eb4ef5411f 100644
---- a/net/sched/sch_generic.c
-+++ b/net/sched/sch_generic.c
-@@ -804,9 +804,12 @@ EXPORT_SYMBOL(sch_default_prio2band);
- /*
-  * Private data for a pfifo_fast scheduler containing:
-  *	- rings for priority bands
-+ *	- new rings for a tx_queue_len change, between prepare and commit
-  */
- struct pfifo_fast_priv {
- 	struct skb_array q[PFIFO_FAST_BANDS];
-+	void ***pending;
-+	unsigned int pending_len;
++static int ipvtap_change_tx_queue_len(struct net_device *dev,
++				      unsigned int new_len)
++{
++	struct ipvtap_dev *vlantap = netdev_priv(dev);
++
++	return tap_queue_resize(&vlantap->tap, new_len);
++}
++
+ static struct rtnl_link_ops ipvtap_link_ops __read_mostly = {
+ 	.kind		= "ipvtap",
+ 	.setup		= ipvtap_setup,
+ 	.newlink	= ipvtap_newlink,
+ 	.dellink	= ipvtap_dellink,
++	.change_tx_queue_len = ipvtap_change_tx_queue_len,
+ 	.priv_size	= sizeof(struct ipvtap_dev),
  };
  
- static inline struct skb_array *band2list(struct pfifo_fast_priv *priv,
-@@ -983,21 +986,53 @@ static void pfifo_fast_destroy(struct Qdisc *sch)
+@@ -206,10 +215,6 @@ static int ipvtap_device_event(struct notifier_block *unused,
+ 		device_destroy(&ipvtap_class, devt);
+ 		tap_free_minor(ipvtap_major, &vlantap->tap);
+ 		break;
+-	case NETDEV_CHANGE_TX_QUEUE_LEN:
+-		if (tap_queue_resize(&vlantap->tap))
+-			return NOTIFY_BAD;
+-		break;
  	}
+ 
+ 	return NOTIFY_DONE;
+diff --git a/drivers/net/macvtap.c b/drivers/net/macvtap.c
+index 32e6797014d6..0f851edfa455 100644
+--- a/drivers/net/macvtap.c
++++ b/drivers/net/macvtap.c
+@@ -147,12 +147,21 @@ static struct net *macvtap_link_net(const struct net_device *dev)
+ 	return dev_net(macvlan_dev_real_dev(dev));
  }
  
--static int pfifo_fast_change_tx_queue_len(struct Qdisc *sch,
--					  unsigned int new_len)
-+static int pfifo_fast_prepare_tx_queue_len(struct Qdisc *sch,
-+					   unsigned int new_len)
++static int macvtap_change_tx_queue_len(struct net_device *dev,
++				       unsigned int new_len)
 +{
-+	struct pfifo_fast_priv *priv = qdisc_priv(sch);
++	struct macvtap_dev *vlantap = netdev_priv(dev);
 +
-+	/* A root qdisc is attached to every tx queue of the device. */
-+	if (priv->pending)
-+		return 0;
++	return tap_queue_resize(&vlantap->tap, new_len);
++}
 +
-+	priv->pending = ptr_ring_alloc_queues(PFIFO_FAST_BANDS, new_len,
-+					      GFP_KERNEL);
-+	if (!priv->pending)
+ static struct rtnl_link_ops macvtap_link_ops __read_mostly = {
+ 	.kind		= "macvtap",
+ 	.setup		= macvtap_setup,
+ 	.newlink	= macvtap_newlink,
+ 	.dellink	= macvtap_dellink,
+ 	.get_link_net	= macvtap_link_net,
++	.change_tx_queue_len = macvtap_change_tx_queue_len,
+ 	.priv_size      = sizeof(struct macvtap_dev),
+ };
+ 
+@@ -208,10 +217,6 @@ static int macvtap_device_event(struct notifier_block *unused,
+ 		device_destroy(&macvtap_class, devt);
+ 		tap_free_minor(macvtap_major, &vlantap->tap);
+ 		break;
+-	case NETDEV_CHANGE_TX_QUEUE_LEN:
+-		if (tap_queue_resize(&vlantap->tap))
+-			return NOTIFY_BAD;
+-		break;
+ 	}
+ 
+ 	return NOTIFY_DONE;
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 3028bf90c6b4..be82458ae7da 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -1227,9 +1227,8 @@ struct ptr_ring *tap_get_ptr_ring(struct file *file)
+ }
+ EXPORT_SYMBOL_GPL(tap_get_ptr_ring);
+ 
+-int tap_queue_resize(struct tap_dev *tap)
++int tap_queue_resize(struct tap_dev *tap, unsigned int new_len)
+ {
+-	struct net_device *dev = tap->dev;
+ 	struct tap_queue *q;
+ 	struct ptr_ring **rings;
+ 	int ret = -ENOMEM;
+@@ -1245,10 +1244,10 @@ int tap_queue_resize(struct tap_dev *tap)
+ 		rings[i++] = &q->ring;
+ 
+ 	ret = ptr_ring_resize_multiple_bh(rings, n,
+-					  dev->tx_queue_len, GFP_KERNEL,
++					  new_len, GFP_KERNEL,
+ 					  __skb_array_destroy_skb);
+ 	if (!ret)
+-		tap->ring_size = dev->tx_queue_len;
++		tap->ring_size = new_len;
+ 
+ 	kfree(rings);
+ unlock:
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index a644fab4321f..a4d419cfbf16 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -2544,6 +2544,40 @@ static int tun_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 	return -EMSGSIZE;
+ }
+ 
++static int tun_queue_resize(struct net_device *dev, unsigned int new_len)
++{
++	struct tun_struct *tun = netdev_priv(dev);
++	struct tun_file *tfile;
++	struct ptr_ring **rings;
++	int n = tun->numqueues + tun->numdisabled;
++	int ret, i;
++
++	rings = kmalloc_objs(*rings, n);
++	if (!rings)
 +		return -ENOMEM;
 +
-+	priv->pending_len = new_len;
-+	return 0;
-+}
-+
-+static void pfifo_fast_commit_tx_queue_len(struct Qdisc *sch)
- {
- 	struct pfifo_fast_priv *priv = qdisc_priv(sch);
- 	struct skb_array *bands[PFIFO_FAST_BANDS];
- 	int prio;
- 
-+	if (!priv->pending)
-+		return;
-+
- 	for (prio = 0; prio < PFIFO_FAST_BANDS; prio++) {
- 		struct skb_array *q = band2list(priv, prio);
- 
- 		bands[prio] = q;
- 	}
- 
--	return skb_array_resize_multiple_bh(bands, PFIFO_FAST_BANDS, new_len,
--					    GFP_KERNEL);
-+	skb_array_swap_queues_bh(bands, priv->pending, PFIFO_FAST_BANDS,
-+				 priv->pending_len);
-+	priv->pending = NULL;
-+}
-+
-+static void pfifo_fast_abort_tx_queue_len(struct Qdisc *sch)
-+{
-+	struct pfifo_fast_priv *priv = qdisc_priv(sch);
-+
-+	if (!priv->pending)
-+		return;
-+
-+	ptr_ring_free_queues(priv->pending, PFIFO_FAST_BANDS);
-+	priv->pending = NULL;
- }
- 
- struct Qdisc_ops pfifo_fast_ops __read_mostly = {
-@@ -1010,7 +1045,9 @@ struct Qdisc_ops pfifo_fast_ops __read_mostly = {
- 	.destroy	=	pfifo_fast_destroy,
- 	.reset		=	pfifo_fast_reset,
- 	.dump		=	pfifo_fast_dump,
--	.change_tx_queue_len =  pfifo_fast_change_tx_queue_len,
-+	.prepare_tx_queue_len =	pfifo_fast_prepare_tx_queue_len,
-+	.commit_tx_queue_len =	pfifo_fast_commit_tx_queue_len,
-+	.abort_tx_queue_len =	pfifo_fast_abort_tx_queue_len,
- 	.owner		=	THIS_MODULE,
- 	.static_flags	=	TCQ_F_NOLOCK | TCQ_F_CPUSTATS,
- };
-@@ -1464,17 +1501,6 @@ void dev_deactivate(struct net_device *dev, bool reset_needed)
- }
- EXPORT_SYMBOL(dev_deactivate);
- 
--static int qdisc_change_tx_queue_len(struct net_device *dev,
--				     struct netdev_queue *dev_queue)
--{
--	struct Qdisc *qdisc = rtnl_dereference(dev_queue->qdisc_sleeping);
--	const struct Qdisc_ops *ops = qdisc->ops;
--
--	if (ops->change_tx_queue_len)
--		return ops->change_tx_queue_len(qdisc, dev->tx_queue_len);
--	return 0;
--}
--
- void dev_qdisc_change_real_num_tx(struct net_device *dev,
- 				  unsigned int new_real_tx)
- {
-@@ -1508,25 +1534,68 @@ void mq_change_real_num_tx(struct Qdisc *sch, unsigned int new_real_tx)
- }
- EXPORT_SYMBOL(mq_change_real_num_tx);
- 
--int dev_qdisc_change_tx_queue_len(struct net_device *dev)
-+static void dev_qdisc_abort_tx_queue_len(struct net_device *dev)
-+{
-+	struct Qdisc *qdisc;
-+	unsigned int i;
-+
-+	for (i = 0; i < dev->num_tx_queues; i++) {
-+		qdisc = rtnl_dereference(dev->_tx[i].qdisc_sleeping);
-+		if (qdisc->ops->abort_tx_queue_len)
-+			qdisc->ops->abort_tx_queue_len(qdisc);
++	for (i = 0; i < tun->numqueues; i++) {
++		tfile = rtnl_dereference(tun->tfiles[i]);
++		rings[i] = &tfile->tx_ring;
 +	}
-+}
++	list_for_each_entry(tfile, &tun->disabled, next)
++		rings[i++] = &tfile->tx_ring;
 +
-+/* Allocate everything a tx_queue_len change needs, or nothing. */
-+static int dev_qdisc_prepare_tx_queue_len(struct net_device *dev,
-+					  unsigned int new_len)
-+{
-+	struct Qdisc *qdisc;
-+	unsigned int i;
-+	int ret;
++	ret = ptr_ring_resize_multiple_bh(rings, n,
++					  new_len, GFP_KERNEL,
++					  tun_ptr_free);
 +
-+	for (i = 0; i < dev->num_tx_queues; i++) {
-+		qdisc = rtnl_dereference(dev->_tx[i].qdisc_sleeping);
-+		if (!qdisc->ops->prepare_tx_queue_len)
-+			continue;
-+
-+		ret = qdisc->ops->prepare_tx_queue_len(qdisc, new_len);
-+		if (ret) {
-+			dev_qdisc_abort_tx_queue_len(dev);
-+			return ret;
++	if (!ret) {
++		for (i = 0; i < tun->numqueues; i++) {
++			tfile = rtnl_dereference(tun->tfiles[i]);
++			tun_force_wake_queue(tun, tfile);
 +		}
 +	}
 +
-+	return 0;
++	kfree(rings);
++	return ret;
 +}
 +
-+static void dev_qdisc_commit_tx_queue_len(struct net_device *dev)
- {
- 	bool up = dev->flags & IFF_UP;
-+	struct Qdisc *qdisc;
- 	unsigned int i;
--	int ret = 0;
+ static struct rtnl_link_ops tun_link_ops __read_mostly = {
+ 	.kind		= DRV_NAME,
+ 	.priv_size	= sizeof(struct tun_struct),
+@@ -2551,6 +2585,7 @@ static struct rtnl_link_ops tun_link_ops __read_mostly = {
+ 	.validate	= tun_validate,
+ 	.get_size       = tun_get_size,
+ 	.fill_info      = tun_fill_info,
++	.change_tx_queue_len = tun_queue_resize,
+ };
  
- 	if (up)
- 		dev_deactivate(dev, false);
+ static void tun_sock_write_space(struct sock *sk)
+@@ -3844,40 +3879,6 @@ static const struct ethtool_ops tun_ethtool_ops = {
+ 	.set_link_ksettings = tun_set_link_ksettings,
+ };
  
- 	for (i = 0; i < dev->num_tx_queues; i++) {
--		ret = qdisc_change_tx_queue_len(dev, &dev->_tx[i]);
+-static int tun_queue_resize(struct tun_struct *tun)
+-{
+-	struct net_device *dev = tun->dev;
+-	struct tun_file *tfile;
+-	struct ptr_ring **rings;
+-	int n = tun->numqueues + tun->numdisabled;
+-	int ret, i;
 -
--		/* TODO: revert changes on a partial failure */
--		if (ret)
--			break;
-+		qdisc = rtnl_dereference(dev->_tx[i].qdisc_sleeping);
-+		if (qdisc->ops->commit_tx_queue_len)
-+			qdisc->ops->commit_tx_queue_len(qdisc);
- 	}
+-	rings = kmalloc_objs(*rings, n);
+-	if (!rings)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < tun->numqueues; i++) {
+-		tfile = rtnl_dereference(tun->tfiles[i]);
+-		rings[i] = &tfile->tx_ring;
+-	}
+-	list_for_each_entry(tfile, &tun->disabled, next)
+-		rings[i++] = &tfile->tx_ring;
+-
+-	ret = ptr_ring_resize_multiple_bh(rings, n,
+-					  dev->tx_queue_len, GFP_KERNEL,
+-					  tun_ptr_free);
+-
+-	if (!ret) {
+-		for (i = 0; i < tun->numqueues; i++) {
+-			tfile = rtnl_dereference(tun->tfiles[i]);
+-			tun_force_wake_queue(tun, tfile);
+-		}
+-	}
+-
+-	kfree(rings);
+-	return ret;
+-}
+-
+ static int tun_device_event(struct notifier_block *unused,
+ 			    unsigned long event, void *ptr)
+ {
+@@ -3889,10 +3890,6 @@ static int tun_device_event(struct notifier_block *unused,
+ 		return NOTIFY_DONE;
  
- 	if (up)
- 		dev_activate(dev);
-+}
-+
-+int dev_qdisc_change_tx_queue_len(struct net_device *dev)
-+{
-+	int ret;
-+
-+	ret = dev_qdisc_prepare_tx_queue_len(dev, dev->tx_queue_len);
-+	if (!ret)
-+		dev_qdisc_commit_tx_queue_len(dev);
-+
- 	return ret;
- }
+ 	switch (event) {
+-	case NETDEV_CHANGE_TX_QUEUE_LEN:
+-		if (tun_queue_resize(tun))
+-			return NOTIFY_BAD;
+-		break;
+ 	case NETDEV_UP:
+ 		for (i = 0; i < tun->numqueues; i++) {
+ 			struct tun_file *tfile;
+diff --git a/include/linux/if_tap.h b/include/linux/if_tap.h
+index f2507fd41b9c..5b8d59e19c1c 100644
+--- a/include/linux/if_tap.h
++++ b/include/linux/if_tap.h
+@@ -48,7 +48,7 @@ struct tap_dev {
+ 	int			numqueues;
+ 	/* Size of the ptr_ring of all queues, as last set by
+ 	 * tap_queue_resize(). Can differ from dev->tx_queue_len
+-	 * if a change of the latter failed after our notifier ran.
++	 * if a change of the latter failed after tap_queue_resize() ran.
+ 	 */
+ 	unsigned int		ring_size;
+ 	netdev_features_t	tap_features;
+@@ -89,7 +89,7 @@ rx_handler_result_t tap_handle_frame(struct sk_buff **pskb);
+ void tap_del_queues(struct tap_dev *tap);
+ int tap_get_minor(dev_t major, struct tap_dev *tap);
+ void tap_free_minor(dev_t major, struct tap_dev *tap);
+-int tap_queue_resize(struct tap_dev *tap);
++int tap_queue_resize(struct tap_dev *tap, unsigned int new_len);
+ int tap_create_cdev(struct cdev *tap_cdev, dev_t *tap_major,
+ 		    const char *device_name, struct module *module);
+ void tap_destroy_cdev(dev_t major, struct cdev *tap_cdev);
+diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
+index 2bff41aacc98..1a4e001df7a9 100644
+--- a/include/net/rtnetlink.h
++++ b/include/net/rtnetlink.h
+@@ -132,6 +132,9 @@ static inline struct net *rtnl_newlink_peer_net(struct rtnl_newlink_params *p)
+  *			    to create when creating a new device.
+  *	@get_num_rx_queues: Function to determine number of receive queues
+  *			    to create when creating a new device.
++ *	@change_tx_queue_len: Function to resize device rings to @new_len
++ *			      when dev->tx_queue_len changes. Called under
++ *			      RTNL, may sleep. Must change all of them or none.
+  *	@get_link_net: Function to get the i/o netns of the device
+  *	@get_linkxstats_size: Function to calculate the required room for
+  *			      dumping device-specific extended link stats
+@@ -178,6 +181,8 @@ struct rtnl_link_ops {
+ 					       const struct net_device *dev);
+ 	unsigned int		(*get_num_tx_queues)(void);
+ 	unsigned int		(*get_num_rx_queues)(void);
++	int			(*change_tx_queue_len)(struct net_device *dev,
++						       unsigned int new_len);
  
+ 	unsigned int		slave_maxtype;
+ 	const struct nla_policy	*slave_policy;
+diff --git a/net/core/dev.c b/net/core/dev.c
+index b7757f91fdf9..9a9bfc4815e6 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -10261,6 +10261,7 @@ EXPORT_SYMBOL(netif_set_mtu);
+ 
+ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ {
++	const struct rtnl_link_ops *ops = dev->rtnl_link_ops;
+ 	unsigned int orig_len = dev->tx_queue_len;
+ 	int res;
+ 
+@@ -10269,6 +10270,11 @@ int netif_change_tx_queue_len(struct net_device *dev, unsigned long new_len)
+ 
+ 	if (new_len != orig_len) {
+ 		WRITE_ONCE(dev->tx_queue_len, new_len);
++		if (ops && ops->change_tx_queue_len) {
++			res = ops->change_tx_queue_len(dev, new_len);
++			if (res)
++				goto err_rollback;
++		}
+ 		res = call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN, dev);
+ 		res = notifier_to_errno(res);
+ 		if (res)
 
 -- 
 2.54.0
