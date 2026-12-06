@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546349;
-	b=JnxeXx0cJi9H20/lrvgprd4gQ8sBerx5FAW7Oiea/98aVlYcT3LnQP65vzMqeCzC5oWb
-	 NvHMenhARC4T5PQrV5+dOgXyOTyQ6lWv0Q6gQnxh1wXREIxCdWIzb+euuwo5KHciZ9Pbq
-	 qrCuD7sDC8XwtJeO4krNlTQiyNl+Y36FM6705dZlZ0tGRJsB+0fe5zNZYMyBAmvCXK1Xc
-	 /vj4ZxyyQS6MHQY7J/u9dWPfP4SQgBiqW9Y9fODZpFrvzgnGpFt4+1r8Jwt6hzQK6CB0t
-	 qzPiYvNtOb6r+RxLU7IgrhYJnTfgIra/EYODX8D8k94cBdYAVz3DkFgGOasYP9+JM4g==
+	t=1796546464;
+	b=brrhWHU3D/8zZyNHhwPFK4EUT2pwDq/gFc2baQFvYdDdw0bcabZZwxI6xPT/+DwJ/LSB
+	 2Yyv1n1SgFDdlCrnlk2mT3dUhQ0qvs8kcAa8o4ZvPtGs7PtZhL+QHPZgxkDgvI94H/GL/
+	 JcZALMfcaqzjTiVxInqoPKRZ1xIM6cjKVcp2r86BHudMEXrhTb8Z7KUe16sp2kgSv2npe
+	 E6k7nnQBXvKXpmQqrE0rDJ+IXjyYksxUze5hOhdXTIRCfvNupZSTHQ036yeR/mdVAnNBl
+	 /RmStXRcJ6Dse8Jv0Ln6TmvUvfCA5LFKJPRygAv1sDtkvL87TEJYrcrKxJHRBkjWIcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546464;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
-	b=SeCL87foPnXrc0ko5jBQ8e5DPyAvGyf6B6julG1+QEsjsAhCZy/KnOhQtWrV/iSz/TYq
-	 NAXhcw7SIFagKxCNxPsIj3DXarAuSb/4SvPrnGo549JD9EbntCKJshyjQ1PLMOeo6qBtc
-	 XjJnUpdoSV/MLOP8A1mrmWOuyf6FISsCG0U88tANwiNnlEDgy7ILNayzYbiWQ4JCwOc8q
-	 TD0xBgWGXd+JEHPeFKnExto3KVR2GhVYqb2cDGEO/VYllbJJfcIiqXzsHl7XWS5Pwpa/t
-	 vRfwnvcOET8Z8AV7xU/3nrbkn+m1dRvO0fmD+DwkXUx6ZwKV51Ck7NsSwHmvRxIHzhw==
+	bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
+	b=chvHY49+jUj/9FM39Ql0mRfJLfuG8RzkOG/68YbTRdyjx9F+Jz3Yd9/qKKslJmkb56mg
+	 YDabA/0M/MFzAH7dh9CqTf/N3q3a+AB7LRm2O2wW+rnR4wTaGnhxnmpvT12o5AawE5HyS
+	 QWRewcKfLOdglvHogfJT/dXbXHrWEhb/cSDo5/R6nITBXbg8rqQYpRlrAtdNCWpNoGoyQ
+	 Q1nvCq21IWjv3lccJaouU6G5JciAXvNRaQErDxkuZcdkQ7ujovjjkZgcKAbpynBMZN/ve
+	 iqJPSiKpgr6HGikTUrb5SgMsD1DPvrVFiiz+7i/Qy3hIGK2dvs7r/O+ENY/o+7gB0Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="HqMA/4qS";
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XduL9VB3;
+	arc=none smtp.remote-ip=209.85.222.97
+Received: from mail-ua1-f97.google.com (mail-ua1-f97.google.com [209.85.222.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA88F606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA88F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E5B606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E5B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HqMA/4qS
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f04fab527eso21940245ad.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:39:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XduL9VB3
+Received: by mail-ua1-f97.google.com with SMTP id a1e0cc1a2514c-9906a5410f5so2867678241.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:41:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546348; x=1797151148;
+        d=1e100.net; s=20260707; t=1796546463; x=1797151263;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
-        b=YRfYXpdV6DieJkAcsQu2iO9dgg352P2zcsTBKmPJdwDr4BXV1zzdA05fC/5TnZBvMl
-         LrRC6CFh4Ta/BIyrjg14G0c22pKox/yVtJsMUCz4IC8rM1JfvL/yz6HN6eqvPed6YjTT
-         brO/ZjYsd2dnU08kzvSenEBexYakH8sI6KZ2kI4Y+/Bm/w/7DGmCxQpNjCBNTZPNC67/
-         LftltcgEKt6aaltlCgvGyBm0u2UdXKLAy4C2bHA30yRbLszrY4YF6nVhHn8J0ZQwvnPc
-         l8tzi35eqgvdOeYH/BLlSnfNLXM0ZwIkSb0vrjE3gVqlhb49Vv2braSw6COxkFmXtC2d
-         hGhA==
-X-Forwarded-Encrypted: i=1; AL+hErGAHLBkjinALoArDeaISHUcmURXEVMTdRd1daVNIaisNqTNDq3XopTqnlkVkQUDSCFI/h/Rygs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJlmuopXdHcy4OzDnv+66oxLhakJNhzhitJgmXk/xE0POQ6RZV
-	qPwX1WFQN5HDf1K8U7ZQEEKYtjsODjG5m4VxxNYYbjLnjV8yGDwSSib88KoWixuuTNGC/lsf0aY
-	YNa335pXj+t5kH8HAK5UaAHOd2W+N55IpxQZNUccGZN53poeFHKC2VAYLM2OhIr0uzvkENr/BfA
-	mxBxT9VdpK8288gfbe6ZglLq8MulHjQS/oB/8R6WRgKyxWu7iVOAf67TwaSokYcZOipSLCpV4R2
-	ErZa6SzYA==
-X-Gm-Gg: AZFdTZfaw9lK5mfp8pIx5hOgnO2gbFbVNglYh6KDyWd1ZhjV0yWjk0gNKSJxvOaTXLj
-	BI0VTEFLNWCbcBD+YdcFeNg9rxzvQQeFBXkcbHcnoPDVgUot/86wC6umPJHkgyhrinKWS8H0O0R
-	kPVuD55gQse8TLbBwl0oulqnvMSFBI7u/K6lex17J87x1+BalexpVurHpiT9UoG76UGTXKHj9Sk
-	CDMV+NLxR6t0yTHy/Pl2vlRReeoPVMEyUo/zI36o+5rbDVZxlDHSLHTIvgfe17Gz5HBN9f6P9Zg
-	1HorIh7QMXqVbyT7ZOme0WNZLaYlUu0jc56y2YUdxj13rMtOWQH4pwTL0Mgb1LTggojso3KQ4i9
-	7TkEpsgkRRZSK5lECD4+eQ2GBbNM7DzkcMtkHREeE0fMnwJxuLh+H2CeZRx0rvCXDaEmKXi0SnH
-	cLLJ/8vx7aG87cPmydFPmYdxppb2U2J4n6hA==
-X-Received: by 2002:a17:903:8c5:b0:2ed:3d74:b640 with SMTP id d9443c01a7336-2f1ba23655bmr72634155ad.59.1796546348139;
-        Sun, 06 Dec 2026 00:39:08 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-27.dlp.protect.broadcom.com. [144.49.247.27])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f1bc8419a2sm415165ad.18.2026.12.06.00.39.07
+        bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
+        b=C3WaQx8H5GGnzFU7/lytO+F7Lz05lXvRR789D9UjJKoR1cfCwiGD5TmXXnKPg7C19X
+         xnr4oPxCdgwnK8oZplLUvMy5POM94nF2oxvdJ0Nw9NM84+2S3sEHyRvk9q/TL1Jo9FQ9
+         YsXrHUOcrWRVADQEoZrxAZYPGnm+zvV1zukjPePnUAn7o0ouQmQmoXikAUY8MRdAgvU7
+         /PbMR+oMrtjmIBd6W+iGxdJ9hyldjy/sq6qvDQefSivg7eHQiT9VGFVyW4gqy40LiEYj
+         P32d7xk+Pn/2p1wuO9WAnzFuE/mNrrby6l9fgijPX3MKJj1Zah+S8IJ9+0o8WxW+AB0O
+         WYRw==
+X-Forwarded-Encrypted: i=1; AL+hErFjMrbCEQF9d4pwNMd/Gx9UmR7wtER45vePd9ux1Kxnq82zjv8NbPfoBBm0j52mqbWzpJH418o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJfvWFDcV78gomFbMCdu9mkr6xquWzFT+tQLerBADOIhqcZKqy
+	/ENLmQLLxRblJlC5k3UDkhmcp9DS4NiVoUmEimyvAiyI0Mu0oGNP9W7lK9sYE2mIBQXCj3WpzJ0
+	NdtL13k7b37D1p4w0huI4ymVnE/2zsCv13cbgOoPghDQmDLKOfW2LmxWasxgBnWewVeuBwOVMwu
+	YEfogDI+heBLaqSG8iWmCEqBulTmPPFqRlBNPZl8M337v0xsfGlwvrXXv7Tx7Us9ItSAE8XvUbt
+	1GIxMqVZw==
+X-Gm-Gg: AZFdTZfET72LAZQvFUDTkEPyV5z11BzleYfAZM7JR2y8rTVUZ9r1df0h1c9WH9rqlol
+	b+S0KrsSFSCeCj/WrZuEJ8vajAi7/UgfInkeu2yWYMX7gjrrw0Xh4zaTdHtf9DdcV1AfvlWsXPT
+	+CtRwE5R0WtbnWRtgvko1CPtmvCzvvCu5CTnuXic7pTZN/UoAVIshXIku3EJLnKiTPSIEGIVsv+
+	ZxVBA5rb727jC1DxubeTO+vRkKucxTpZrl1dzGxDcL4VnHRD1wkgPTOew8s/Mbu22REgDodHNwM
+	494hFWA6jTihRBKOhPXQs9WX9azo+a2cCQ6YOrPV/lGcs92DTrDj2Gj4yqACt9H74HNJTirKmCU
+	CNMkKGMmUcXxLkxxaxQY/OKzNtamDe9b0TDGMMRAU0ciTltVR6ZvluU32DuKb+di6j5nlUAhywI
+	dR2VeG1619QKe7r2aBLOotdCuBCUjceA7CpQ==
+X-Received: by 2002:a05:6102:1627:b0:7d2:d876:fb3c with SMTP id ada2fe7eead31-7dad6af1691mr7164638137.35.1796546463116;
+        Sun, 06 Dec 2026 00:41:03 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id ada2fe7eead31-7db19165965sm1054137.26.2026.12.06.00.41.02
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 06 Dec 2026 00:39:08 -0800 (PST)
+        Sun, 06 Dec 2026 00:41:03 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99939c0007cso414500241.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:39:07 -0800 (PST)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc01d48a1bso2643884137.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796546347; x=1797151147; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796546462; x=1797151262; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
-        b=HqMA/4qS3DcZTS9aANpqy3hbMcqcc3poX4WUscW2QemOz6IgNv3Pj2gFejst3kPm7u
-         riamVc8Qjbvk/sBUzv8J30xhhU9mtVNfpIonwAjWyrOkaPPY+I4KVrKcoT4QH+C/yhab
-         REeF3hDpY/9CUveHOkXfnLNFAcmZZSrZWlx44=
-X-Forwarded-Encrypted: i=1; AL+hErECRu9XOOhGRkKk+ZLrNBNRqk58CI8/p6rxLF5IPiHUnDF8ZVGhRl6B0UzslhF+5tTthLmTXj4=@vger.kernel.org
-X-Received: by 2002:a67:e115:0:b0:7da:dbbb:2e37 with SMTP id ada2fe7eead31-7daec7badd1mr4965854137.16.1796546346781;
-        Sun, 06 Dec 2026 00:39:06 -0800 (PST)
-X-Received: by 2002:a67:e115:0:b0:7da:dbbb:2e37 with SMTP id
- ada2fe7eead31-7daec7badd1mr4965846137.16.1796546346326; Sun, 06 Dec 2026
- 00:39:06 -0800 (PST)
+        bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
+        b=XduL9VB3+iNJASMFpFQMRpRiF+J7NSpYQVkYZNaJ3w8qGB5+3j404hpSA5jQ68v+Nw
+         N0GHkZwRawySJeBM5pt/sk1xKg+3RtDR1fVdvqcxKkgVQJAdSgMzgBQCu3f8sZpJ9CNU
+         ZL3PFM9/7P4TuzmpNvTyEmSYyOvL40q80qcyo=
+X-Forwarded-Encrypted: i=1; AL+hErENM77Z+zzMXZRt0AFFb+fAB5cFjhftqdXPb4j9iqG4zG/heESUEXU0QoRjq96wvzOqLsByZAU=@vger.kernel.org
+X-Received: by 2002:a05:6102:2921:b0:7b4:db17:bca4 with SMTP id ada2fe7eead31-7daec7c4580mr4014260137.9.1796546462442;
+        Sun, 06 Dec 2026 00:41:02 -0800 (PST)
+X-Received: by 2002:a05:6102:2921:b0:7b4:db17:bca4 with SMTP id
+ ada2fe7eead31-7daec7c4580mr4014251137.9.1796546461972; Sun, 06 Dec 2026
+ 00:41:01 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,14 +98,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201132011.2705569-6-vikas.gupta@broadcom.com> <179648197746.3146.17151739096735720714@kernel.org>
-In-Reply-To: <179648197746.3146.17151739096735720714@kernel.org>
+References: <20261201132011.2705569-9-vikas.gupta@broadcom.com> <179648198035.3146.10955388662827175312@kernel.org>
+In-Reply-To: <179648198035.3146.10955388662827175312@kernel.org>
 From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Sun, 6 Dec 2026 14:08:54 +0530
-X-Gm-Features: Aa3M54pqf7Qt25ncCtw7p6fNh7p_am4J8csxjzuKnmKu_HfYBZeWUHclOKXMcqE
-Message-ID: <CAHLZf_vRgPf-ExvHNa7nh8KVLeSTv-ErDFv66XsCQt+rZ_CGXw@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 05/10] bnge: add ethtool support to manage
- RSS contexts
+Date: Sun, 6 Dec 2026 14:10:50 +0530
+X-Gm-Features: Aa3M54o73sTJXVlygJagZgVZimgu0ryTwBsfx_OWq4WIAqSjnpERGFRzCLQI2gs
+Message-ID: <CAHLZf_v1LbAnbtdFVK0rz4SYOoqqJWbXKhWA4QcFsL8i32rDzA@mail.gmail.com>
+Subject: Re: [PATCH net-next v12 08/10] bnge: add NTUPLE filter support in ethtool
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
 	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, 
@@ -115,19 +114,19 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
 	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000d8b7de0661f30a8d"
+	boundary="000000000000bd983c0661f3113e"
 
---000000000000d8b7de0661f30a8d
+--000000000000bd983c0661f3113e
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Sat, Dec 5, 2026 at 8:16=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
 e:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -137,118 +136,195 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [Medium] In bnge_refill_dflt_rss_ctxs()
->   (drivers/net/ethernet/broadcom/bnge/bnge_vnic.c), the driver calls=E2=
+> - [Medium] bnge_srxclsrldel() in
+>   drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c ignores the return=E2=
+=80=A6
+> - [Low] The commit message says user filters "stay in software while the
+>   interface is down" and that "bnge_cfg_usr_fltrs() programs them in=E2=
 =80=A6
 >
 > --
 >
-> bnge: add ethtool support to manage RSS contexts
+> bnge: add NTUPLE filter support in ethtool
 >
-> This patch adds create, modify and remove ethtool callbacks for additiona=
-l
-> RSS contexts. Each context is backed by its own VNIC with its own
-> indirection table and hash key. When the RX ring count changes at open,
-> contexts with user tables that no longer fit are deleted, and contexts th=
-at
-> use the default table are resized and refilled.
+> This commit adds ethtool get_rxnfc/set_rxnfc support for ntuple and
+> ETHER_FLOW rules. User rules are kept in software across down/up and
+> programmed in firmware again on open. The unicast address filters now
+> share the L2 filter pool with these rules, and NETIF_F_NTUPLE is enabled
+> by default.
 >
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/n=
-et/ethernet/broadcom/bnge/bnge_vnic.c
-> > index a44971a7c74d3..7d587290c33ab 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/driver=
+s/net/ethernet/broadcom/bnge/bnge_ethtool.c
+> > index 99a69f16a0a62..77edcd564b619 100644
+> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
 >
 > [ ... ]
 >
-> > +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+> > +static int bnge_srxclsrldel(struct bnge_net *bn, struct ethtool_rxnfc =
+*cmd)
 > > +{
+> > +     struct ethtool_rx_flow_spec *fs =3D &cmd->fs;
+> > +     struct bnge_filter_base *fltr_base;
+> > +     struct bnge_ntuple_filter *fltr;
+> > +     u32 id =3D fs->location;
+> > +
+> > +     rcu_read_lock();
+> > +     fltr_base =3D bnge_get_one_fltr_rcu(bn, bn->l2_fltr_hash_tbl,
+> > +                                       BNGE_L2_FLTR_HASH_SIZE, id, 0);
+> > +     if (fltr_base) {
+> > +             struct bnge_l2_filter *l2_fltr;
+> > +
+> > +             l2_fltr =3D container_of(fltr_base, struct bnge_l2_filter=
+, base);
+> > +             rcu_read_unlock();
+> > +             /* The firmware filter is gone once the interface is clos=
+ed. */
+> > +             if (test_bit(BNGE_FLTR_VALID, &l2_fltr->base.state))
+> > +                     bnge_hwrm_l2_filter_free(bn->bd, l2_fltr);
+> > +             bnge_del_usr_l2_filter(bn, l2_fltr);
+> > +             return 0;
+> > +     }
 >
 > [ ... ]
 >
-> > +     if (resize) {
-> > +             if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
-> > +                     dev_warn(bd->dev,
-> > +                              "RSS contexts cannot be resized to %u en=
-tries\n",
-> > +                              tbl_size);
-> > +                     return;
-> > +             }
-> > +             ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
-> > +     }
-> > +
-> > +     mutex_lock(&bd->netdev->ethtool->rss_lock);
-> > +     xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-> > +             if (!ctx->indir_user_size)
-> > +                     bnge_set_dflt_rss_indir_tbl(bd, ctx);
-> > +     }
-> > +     mutex_unlock(&bd->netdev->ethtool->rss_lock);
-> >  }
+> > +     rcu_read_unlock();
+> > +     bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
+> > +     bnge_del_ntp_filter_rcu(bn, fltr);
+> > +     return 0;
+> > +}
 >
 > [Severity: Medium]
-> Will user space get a stale indirection table in the RSS notification
-> here?
+> What happens here if the firmware fails HWRM_CFA_L2_FILTER_FREE or
+> HWRM_CFA_NTUPLE_FILTER_FREE?
 >
-> ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
-> before it returns. At that point each table has only been resized in
-> place:
+> bnge_srxclsrldel() drops the return values of bnge_hwrm_l2_filter_free()
+> and bnge_hwrm_cfa_ntuple_filter_free(). It then tears down the software
+> filter anyway, through bnge_del_usr_l2_filter()->bnge_del_l2_filter_rcu()
+> or through bnge_del_ntp_filter_rcu(). Those clear the sw_id bit, unlink
+> the list node and kfree_rcu() the object. Then 0 is returned to user
+> space.
 >
-> net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+> bnge_hwrm_l2_filter_free() returns the result of bnge_hwrm_req_send(), so
+> a firmware busy error (-EAGAIN) or an HWRM timeout can reach this point.
+> bnge_cfg_rx_mode() already treats -EAGAIN from the firmware as a
+> transient condition.
+>
+> Once the object is freed, base.filter_id is freed with it, and nothing
+> can release the firmware filter later. At close,
+> bnge_hwrm_clear_usr_l2_fltrs() walks usr_fltr_list, and the node is no
+> longer on it.
+>
+> For an ETHER_FLOW rule, could the leaked filter keep steering the MAC to
+> the NTUPLE VNIC ring after ethtool -n stops listing it?
+> bnge_del_usr_l2_filter() would also program a default VNIC unicast filter
+> for the same MAC while the stale filter may still be active. A leaked
+> ntuple filter would likewise keep steering or dropping the matching
+> flows.
+>
+> bnxt_srxclsrldel() uses the same pattern. Would it be better to return
+> the error and keep the software filter when the firmware free fails? The
+> last patch of the series still has this pattern.
+>
+> bnge_hwrm_clear_usr_l2_fltrs() has a weaker version of the same thing.
+> It clears BNGE_FLTR_VALID before a free whose result is ignored. That is
+> the close path, though, where ignoring release errors is more usual.
+
+We deliberately ignore the free HWRM return values here to keep consistency
+with the other free paths in the driver, and plan to address this as
+an enhancement
+in a future series for other free HWRM calls for other resources as well.
+
+>
+> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers=
+/net/ethernet/broadcom/bnge/bnge_filter.c
+> > index 3ebb3cae4829b..639c36d571f24 100644
+> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+>
+> [ ... ]
+>
+> > +static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
+> > +                               struct bnge_filter_base *fltr)
+> > +{
+> > +     struct bnge_ntuple_filter *ntp_fltr;
+> > +     struct bnge_l2_filter *l2_fltr;
+> > +
+> > +     if (list_empty(&fltr->list_node))
+> > +             return;
+> > +
+> > +     if (fltr->type =3D=3D BNGE_FLTR_TYPE_NTUPLE) {
+> > +             ntp_fltr =3D container_of(fltr, struct bnge_ntuple_filter=
+, base);
+> > +             l2_fltr =3D bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0=
+];
+> > +             ntp_fltr->l2_filter_id =3D l2_fltr->base.filter_id;
+> > +             if (bnge_usr_fltr_ring_lost(bn, fltr) ||
+> > +                 bnge_hwrm_cfa_ntuple_filter_alloc(bn->bd, ntp_fltr)) =
+{
+> > +                     netdev_err(bn->netdev,
+> > +                                "restoring previously configured ntupl=
+e filter id %d failed\n",
+> > +                                BNGE_MAX_L2_FLTRS + fltr->sw_id);
+> > +                     bnge_del_ntp_filter_rcu(bn, ntp_fltr);
+> > +             }
+> > +     } else if (fltr->type =3D=3D BNGE_FLTR_TYPE_L2) {
+> > +             l2_fltr =3D container_of(fltr, struct bnge_l2_filter, bas=
+e);
+> > +             fltr->fw_vnic_id =3D bn->vnic_info[BNGE_VNIC_NTUPLE].fw_v=
+nic_id;
+> > +             if (bnge_usr_fltr_ring_lost(bn, fltr) ||
+> > +                 bnge_hwrm_l2_filter_alloc(bn->bd, l2_fltr)) {
+> > +                     netdev_err(bn->netdev,
+> > +                                "restoring previously configured l2 fi=
+lter id %d failed\n",
+> > +                                fltr->sw_id);
+> > +                     bnge_del_usr_l2_filter(bn, l2_fltr);
+> > +             }
+> > +     }
+> > +}
+>
+> [Severity: Low]
+> The commit message says:
+>
+>     User filters stay in software while the interface is down.
+>     bnge_cfg_usr_fltrs() programs them in firmware again on open, and
+>     bnge_clear_usr_fltrs() deletes them when NTUPLE is turned off.
+>
+> Should it also say that bnge_cfg_one_usr_fltr() permanently deletes a
+> retained rule that it cannot restore on open?
+>
+> The rule is dropped in two cases. One is when bnge_usr_fltr_ring_lost()
+> reports that the target RX ring no longer exists. The other is when the
+> firmware refuses bnge_hwrm_cfa_ntuple_filter_alloc() or
+> bnge_hwrm_l2_filter_alloc().
+>
+> The rule then leaves usr_fltr_list, the hash table and the sw_id bitmap,
+> so it disappears from ethtool -n. Only a log message is left, and
+> bnge_open_core() still returns 0 after bnge_cfg_usr_fltrs().
+>
+> The ring-lost case looks reachable. The ethtool core stops ethtool -L
+> from shrinking below the rings that rules use. However,
+> bnge_reserve_rings() in bnge_resc.c can still lower the ring count at
+> reservation time:
+>
+>     dev_warn(bd->dev, "RX rings resv reduced to %d than earlier %d reques=
+ted\n",
+>              rx_rings, bd->rx_nr_rings);
 >     ...
->         xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
->                 ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
->                                     ctx->indir_size, new_indir_size);
->                 ctx->indir_size =3D new_indir_size;
->         }
->         mutex_unlock(&dev->ethtool->rss_lock);
+>     bd->rx_nr_rings =3D rx_rings;
 >
->         xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
->                 ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
-> }
+> bnge_check_rss_ctxs_lost() already handles this case for RSS contexts.
 >
-> rss_prepare_ctx() copies ethtool_rxfh_context_indir(ctx) into the message
-> when it is built. So listeners receive the table as spread over the old
-> ring count.
->
-> The loop after the resize then rewrites the default-table contexts with
-> ethtool_rxfh_indir_default(i, bd->rx_nr_rings) and sends no further
-> notification. bnge_hwrm_realloc_rss_ctx_vnic() programs the hardware from
-> the refilled table, so the last RSS_NTF matches neither the context state
-> nor the device.
->
-> For example, if RX rings drop from 100 to 60, the table shrinks from 128 =
-to
-> 64 entries. The notified table holds entries 0..63 of the i % 100 spread,
-> and entries 60..63 name RX queues that no longer exist.
->
-> bnge_reserve_rings() already follows the opposite order for context 0:
->
->         /* Notify only now, so the notification reports the new ring coun=
-t
->          * and the reset indirection table.
->          */
->         if (indir_lost)
->                 ethtool_rxfh_indir_lost(bd->netdev);
->
-> A related case: when the ring count changes but the table size does not,
-> no resize happens. The default contexts are then rewritten without any
-> notification.
->
-> Would it work to refill the default contexts under rss_lock before callin=
-g
-> ethtool_rxfh_ctxs_resize()? The other option is to send a fresh RSS_NTF
-> after the refill.
-
-This isn't something the driver should handle =E2=80=94 it belongs in the g=
-eneric/core
- layer rather than in individual drivers.
-
+> The commit message covers the other caveats in detail. Could it also
+> note that rules can vanish after a down/up? This behavior is the same in
+> the last patch of the series.
 >
 > --
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
 set/20261201132011.2705569-1-vikas.gupta%40broadcom.com
 
---000000000000d8b7de0661f30a8d
+--000000000000bd983c0661f3113e
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -341,13 +417,13 @@ IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
 bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
 dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
 bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIKol5X2EFsdm
-2uPOk6iELhhU2b+qXdhWKukXnx1l7vvFMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIwNjA4MzkwN1owXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
+Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIJbuHB2d1jCM
+cqPWEWCkAzZ6+RnRwXoM9ZPruvE2uesKMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
+hvcNAQkFMQ8XDTI2MTIwNjA4NDEwMlowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
 YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBAKMbV46Z9+nd+mdjUHSfkxQm0Yqfpg+0gn4xug6awijERSuI
-xVRfSq8KTZHQC/xyjYVaGa4edXMSxb465neT1YBQTFgDise5RDFcFbxbFdnQKNsriF3ZCdoAA6C3
-stu287b48usGiaOWeBw0nm+UHKAC7EJBdUbZGS9oEWxLQPl9NPbL1Dwn5iNH0n/qPgYG17F9RDBi
-Q0qfTmixGeO/P7rR00rrrzM1GupwE57HAyBnTOTIH2fTFRMfkJuLOEj7VdTY1dj71ngHP0zYkcfv
-JjRRMCvVYTbf3pXx5Wm0fd4fy+pmFeW0Guo7Vuv46M6pkRRiWKGuHKabWw50zhEQpto=
---000000000000d8b7de0661f30a8d--
+BAIBMA0GCSqGSIb3DQEBAQUABIIBACJsA/jzIUdo0Xf6aS7zH6VEX3QfIA4cNwnWcHgrW42GFYDh
+qOioleLjPbXvIrrTV2wV5h7eLsMT5KmQuUliV57j9QrWZ1rF0JYKPUOKosQ5DmWCCBpENGX+Htrd
+9w4Q1VxoPd5dy+TUiC6s2d5HQUV3tfxiv7ZBgrdJZoMiGIwFfBJ85iCllzoKZ4+5kN40c0gPKcbq
+BSUtF1oBfXiY8DvZbZFdcGb1wgmMxc1T4N5AwKMhhabi1qaVxjlC94FDWSLHBVnXztV9RnVBOUnZ
+hHIcVFpnI/xBWoQIvi4t+fbvLpcXfGgXAGoAdJolTSZaWqeMWK1GVme9SoV04/P1uq8=
+--000000000000bd983c0661f3113e--
