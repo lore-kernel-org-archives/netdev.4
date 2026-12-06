@@ -1,70 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524531;
-	b=sRm6do7Sm/lD6LpzhSBT20UtUVgYELIprLeb7P34Gb+KRrGfqIgknpb7JOTX9uz19B8f
-	 XVx2vJlKpIem133g1fMvKWiGoGlVKaPXTZm63hihCH7RfdYGPxSHI5yZhkSSa1GkXpLOM
-	 w4WDkf6F1GXW+ARfrOLndmqJcqpP7C57R+UxyPX5gDCK+/4rFJTL43sVQbsw2NBKY4v4c
-	 oy0zAU7EBx88bMPs3XqTCEH9jUpCo/yUpiJlgHzu9xCsuMMX9y8JO6U0xTtFo0vRezDX1
-	 vsi6sp+Cu79H2s3/cP25r6/MlKiz4LzKqLWDE3oujLGecwr+j+rzQhF7y+QvujzSUog==
+	t=1796524653;
+	b=sgtjkYPEeDcXCdpozVd1AgJQqSAjiiG1SV3SiCVkE5vrDMAtVnFmGH5ExUri5H9cM2mE
+	 yyVN2FLLjlWvWq752dAZK3N9EXJej/LMFeoIu4TkJUIJe2ByzcIbkJZgu7BoepiPzI3Xg
+	 dYRAEKvBONbeFMGmpyL+NvDaLKfWM4+FcGRximMMLbYDuKQGvcech2mxYKf5HtoJTOtpA
+	 Yr3bhU8cSIcngAp3jEtiMNbD3rmIVWw2VFyoKrnfOxFIkIEhhbuHW/JbPLFvdYGpbXrGf
+	 Jxk8EpbpJnwbRhOUwBTcxbDRCNOe4Os3pJl/8je3dW1gOv+SMGYoKC06U9HTGMz9fIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524531;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=2MHKQgTeBUHa2nj5kjxZ0ZXsrqMB2XhBeTn12p4+04c=;
-	b=e7XfyDT8Ew+pXGHBI1PxVxSVadZ/OLJ130aKZDXEAKUbSYq3SBuJxWgxlJiT31dAlCy9
-	 LutX7bGv2Mx+XTF1d2nO7lNrsqTnzPD1UJPwgVlNt18GgRKTfQXuoxmxVoB9D7+eEc3l3
-	 wkPRNUVbP5Sgrj5FPRWs7sPIgbqX9Hd2XXU4EbVEjSU9ewFzAxPrqcdgulpkHUImjE6xW
-	 +HBKT248KL/XoadA7uCXuCNRNYtSQV+4IfVkydADbSXMC4r2MYabVt8N4jRIA9nR29GSw
-	 lA2CkDiRHJ6kSPSO+1M4XKfsbbgBpZbPi51m6CWeuGcJfo8On2bhpFIkUQFWJqKm3MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+	b=QtIO1kPBNp9MwQbf13bSzXLV8t6OnR4643Nf2ll8w5ChK0NUPi4dDbVvTcUZWK7tMmYO
+	 plV0xmSEzV/owsZXCiqIXVjOL39CvlukBeyC0PVub3TwH7WN6LNeBojHUHsixwL1RVHOT
+	 07UnnKkCdpo8jOPC/D7PgTPAOKmitJPwv/3emToxGS91wRFxWCHRq+sF+RHlyoTrBMmIm
+	 /R0UvzVjBBcZtkRQK68qypdX7Wr/OLG7ISgpL3Ul0BZbW66HZ23PVHrA4AcvepG2bKmIZ
+	 QX2BDA9cOE7Yjd4qu49u38MbV/ZdADtCzL243Iv/Ze0WbD2nmqmhQeGEFfcqCR9qhbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=z4iR9vJ5;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=I4pB00hL;
+	arc=none smtp.remote-ip=74.125.82.225
+Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EE606A31F;
-	Sun,  6 Dec 2026 02:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D762606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D762606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=z4iR9vJ5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=2MHKQgTeBUHa2nj5kjxZ0ZXsrqMB2XhBeTn12p4+04c=; b=z4iR9vJ57cIWHDzOdaoIsZsmUI
-	5J7aSWgoP8J2u/F0+ijLGDMcDcKqfjCquyW2Cin79BWfmakLGjZ6zAw1v2z9wrd1cVbsLasKJHGd0
-	trBDXHo4nD9X1U+mzYakjnHy0tbNu+WrtwDtwoDm8rvFeHX2lbzlNzPlNBWVN/vdC8WI=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xa25X-003Tow-D1; Sun, 06 Dec 2026 03:34:55 +0100
-Date: Sun, 6 Dec 2026 03:34:55 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Hee-Suk Kim <hskim@dilluti0n.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=I4pB00hL
+Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-3874cf36e63so3264314eec.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 18:37:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796524651; x=1797129451; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=I4pB00hLLX7ZWYQWM3p+mNA2Cjacnw/pfgN/xGufxA12GvpdiPjN/sFerqg7f1t8nA
+         1gB/KaJ/ZswheYa+T/wJSLvpCldHtR1J0PGNaoNL6McubC2BWXCQ6IPsTlyn7M1ttSOA
+         IK6JuG+biQvku1r0ZXrz0jUHxPS8nOnl2oegfgb9QYpUW4QlQj33B72SPONjjFrnfbAr
+         gj4JpV2WbP2S7PQKa0XF2hBxhxDhTjNGNH1i3IkLe0tbOfd1YQeJCoXynXaLDY8Hduph
+         EZTNSeueD94Y7+7u/eZHADGQMp1LCGugPUMMIz15gOR5Fcq95kODIt4UdFN+bTXoGKTK
+         f+yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524651; x=1797129451;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=Y6DCxBSomhV9JCtW6iE+C8a/A61/AySmSiX9QGGHY7EDxEmagwjeE0rgTVDuuaWmsg
+         +IpMiqbzlyOyhxQ5t1P96PQjy1iuY3tVI44rAfduFLoM1dG/j9F6PKp2HvxhtVzidud3
+         o1ZUqXtjofx193oBgVT5zWscwyGOoMrRnl/c7w/X1U9rUDwWvDkNBjhuObbnDgBEYIbx
+         xZ40xB7BP0X+QOr4WLUXVW6wIZMnuGvrQ+ouHVJslD96RhSj0Q7XJpU7RCPfpuNV1243
+         io1RGnc2OFQM1VD5RKXMvOyXVsDpj3No06D1X5hLdNzRyLPhvFURdmcZfNWLYwAxeent
+         5zww==
+X-Forwarded-Encrypted: i=1; AL+hErE6CjUDe4y5dKnwsmvnvlYNt+FuONkvGpAsVVE2965gsGSk7ums2xs18EfW3kDY9b4hfapBNv0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHudP5DaKM3kysqwmhN7GXGzqr6kKkctbe551hNM8iz/uQeFTWb
+	o251+Rxw3VmN0gdSy+eyhNzrqPEL0uy1RD6cLw5k+cWdBW295sWN+JnDMSJjJLLX7/YzHh5U2c9
+	snZlMQv0+Sgs4owqHp8B+27p0ctHCFgewS0ZMogD+L2wePAIpmbLu
+X-Gm-Gg: AZFdTZct7kVQgfRFqb2bq1IDPYblxIML4RW5f33vvwEv9H/uw9sIxfWQAdrhvfEIXGx
+	mTq16rFi4kdJB36YrfcO8J9nnAvi5CgLSMAueBZUW7wDVTNzO33UjoswnRJgyQy4fcR8dH+45Ap
+	E8zkc1/Rdr/F+yFMmbA/jDxHaAGCDgcgLEWRoVfu5aKdOkBeuJ06RwtA0CwkOj0htlfXiS5zUz0
+	w9bo4cqzlgeH4qrV1UylatCU7WELC/I6V1EtZuUWjEiMfSZ5LUhf6v7FdjvwvFw1vzWd0n/yV84
+	4C37e6jU1qVBlqDhOWCkXvmWKSmumYfwv5Rxdj/7/rTGXSZ9WbFgadSTbHZIp3sXC0tsEBSR0EI
+	KRqexqA7qs+ndUDDDHgOAtZsOeKQ=
+X-Received: by 2002:a05:7300:104:b0:384:3123:a0cb with SMTP id 5a478bee46e88-3875216a3cbmr6485813eec.27.1796524651288;
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38752172ab1sm1087871eec.7.2026.12.05.18.37.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>, nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org,
-	javen <javen_xu@realsil.com.cn>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-Subject: Re: [PATCH net-next v2 1/4] net: ethtool: add 500baseT2 link mode
-Message-ID: <c7081f74-9e08-4fc2-936b-0219bcbd3b4a@lunn.ch>
-References: <20261205-giga-lite-v2-0-5b84410edb9f@dilluti0n.com>
- <20261205-giga-lite-v2-1-5b84410edb9f@dilluti0n.com>
- <31418f01-3ec4-413e-8842-2717e04fefe7@bootlin.com>
- <87qzfvzofl.fsf@dilluti0n.com>
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: don't encrypt two copies of an ESP packet under one sequence number
+Date: Sat,  5 Dec 2026 18:37:28 -0800
+Message-ID: <d55acc67-0062-44e8-98df-69592dbeeade@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,18 +101,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87qzfvzofl.fsf@dilluti0n.com>
+Content-Transfer-Encoding: 7bit
 
-> A third option would be to switch the Giga Lite capable chips in r8169
-> to PHY_INTERFACE_MODE_INTERNAL, but I couldn't find what the GMII/MII
-> labeling there is for, so I'm hesitant to drop it. Heiner or Javen may
-> know more.
+A copy made after xfrm_output() shares the original's secpath and
+so its ESP sequence numbers; both copies then encrypt under one
+nonce. That exposes the XOR of the two plaintexts under any
+sequence-derived nonce (AES-GCM and the other seqno-nonce AEADs),
+and yields GCM's authentication key; CBC and NULL only drop the
+replayed copy.
+Give a still-shared copy a private secpath and new numbers before
+encryption, and each GSO segment its own secpath.
 
-Since it is internal to the SoC, and magical,
-PHY_INTERFACE_MODE_INTERNAL would be appropriate. That also allows us
-to postpone the decision if a dedicated PHY interface mode is needed,
-until an external PHY with this capability is found.
+Fixes: fca11ebde3f0 ("esp4: Reorganize esp_output")
+Fixes: 383d0350f2cc ("esp6: Reorganize esp_output")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+The reuse needs a qdisc copy (e.g. netem duplicate) or forwarded
+GSO traffic. In testing, a packet forged with a recovered key was
+accepted by the receiver. A copied segment's numbers run into the
+following packets', which drop as replays, so sustained
+duplication may stall the connection. Present since v4.12 (both
+Fixes: tags).
 
-	Andrew
+Tested at ipsec master 23e2765f3805, ksft config (ESP and ESP6
+offload, netem): every case fails without this patch and passes
+with it, packet cases and live forgery both ways, xfrm_policy and
+xfrm_state green, no splats under KASAN + lockdep. NIPA GREEN.
+Uncopied traffic is unaffected: the unshare early-outs when the
+secpath is not shared, and only GSO ESP transmit pays per-segment
+secpath allocation. No hardware offload device was tested
+(software path only).
+
+Jeremy Jean's pending ESP IV/ESN series
+(https://lore.kernel.org/all/20261108142652.1330952-1-Jeremy.Jean@oss.cyber.gouv.fr/)
+fixes nonce reuse in the output path without any copy; this patch
+covers copies made later, at the qdisc. Disjoint sites, no
+ordering needed. Applies to 7.3.y and 7.2.y as-is; 7.1.y and
+older need the header hunk placed by hand.
+
+An AI coding assistant was used to write this patch; I reviewed and
+tested the result.
+
+A reproducer is available to the maintainers on request.
+
+ include/net/xfrm.h      |  2 ++
+ net/ipv4/esp4_offload.c | 10 +++++++---
+ net/ipv6/esp6_offload.c | 10 +++++++---
+ net/xfrm/xfrm_device.c  | 78 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 98 insertions(+), 2 deletions(-)
+
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 445223a8dc6f1..b6d3d5a88942a 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2145,6 +2145,8 @@ void __init xfrm_dev_init(void);
+ void xfrm_dev_resume(struct sk_buff *skb);
+ void xfrm_dev_backlog(struct softnet_data *sd);
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again);
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr);
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs);
+ int xfrm_dev_state_add(struct net *net, struct xfrm_state *x,
+ 		       const struct xfrm_user_offload *xuo,
+ 		       struct netlink_ext_ack *extack);
+diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+index abd77162f5e75..ee6669beb0971 100644
+--- a/net/ipv4/esp4_offload.c
++++ b/net/ipv4/esp4_offload.c
+@@ -212,6 +212,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -221,6 +223,11 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -245,7 +252,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+index 22895521a57d0..8cbb74651354f 100644
+--- a/net/ipv6/esp6_offload.c
++++ b/net/ipv6/esp6_offload.c
+@@ -252,6 +252,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -261,6 +263,11 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -283,7 +290,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp6_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+index f153bf695b9dd..61d43141f27eb 100644
+--- a/net/xfrm/xfrm_device.c
++++ b/net/xfrm/xfrm_device.c
+@@ -15,6 +15,7 @@
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <net/dst.h>
++#include <net/esp.h>
+ #include <net/gso.h>
+ #include <net/xfrm.h>
+ #include <linux/notifier.h>
+@@ -112,6 +113,75 @@ static inline bool xmit_xfrm_check_overflow(struct sk_buff *skb)
+ 	return false;
+ }
+ 
++/* A copy of the skb made after xfrm_output(), such as a qdisc's duplicate,
++ * shares its secpath and so the sequence numbers in xo->seq. Two different
++ * packets encrypted with them would reuse the nonce. Give a copy that is
++ * still shared a private secpath and new sequence numbers, and its ESP
++ * header the new number if @hdr (GSO segments take theirs in ->xmit()).
++ */
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr)
++{
++	struct xfrm_skb_cb *cb = XFRM_SKB_CB(skb);
++	typeof(cb->seq) seq = cb->seq;
++	int err;
++
++	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET ||
++	    refcount_read(&skb->extensions->refcnt) == 1)
++		return 0;
++
++	if (!secpath_set(skb) || (hdr && skb_cow_head(skb, 0))) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++		return -ENOMEM;
++	}
++
++	spin_lock_bh(&x->lock);
++	err = xfrm_replay_overflow(x, skb);
++	spin_unlock_bh(&x->lock);
++	/* It also set XFRM_SKB_CB(skb)->seq, which overlaps SKB_GSO_CB(skb). */
++	cb->seq = seq;
++	if (err) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATESEQERROR);
++		return err;
++	}
++
++	if (hdr)
++		ip_esp_hdr(skb)->seq_no = htonl(xfrm_offload(skb)->seq.low);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_seq_unshare);
++
++/* The segments of an ESP GSO packet share its secpath, and ->xmit() hands
++ * them its sequence numbers in turn. Give each its own secpath and numbers
++ * instead, so that a copy of one segment is seen by xfrm_dev_seq_unshare().
++ */
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs)
++{
++	struct xfrm_offload *xo;
++	struct sk_buff *seg;
++	u32 low, hi;
++
++	if (IS_ERR_OR_NULL(segs))
++		return segs;
++
++	xo = xfrm_offload(segs);
++	low = xo->seq.low;
++	hi = xo->seq.hi;
++	for (seg = segs; seg; seg = seg->next) {
++		if (!secpath_set(seg)) {
++			kfree_skb_list(segs);
++			return ERR_PTR(-ENOMEM);
++		}
++		xo = xfrm_offload(seg);
++		xo->seq.low = low;
++		xo->seq.hi = hi;
++		low += skb_is_gso(seg) ? skb_shinfo(seg)->gso_segs : 1;
++		if (low < xo->seq.low)
++			hi++;
++	}
++	return segs;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_segs_unshare);
++
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again)
+ {
+ 	int err;
+@@ -155,6 +225,14 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 		return skb;
+ 	}
+ 
++	/* A segment's transport header is not the ESP header yet. */
++	if (xfrm_dev_seq_unshare(x, skb, !(xo->flags & XFRM_GSO_SEGMENT))) {
++		kfree_skb_list(skb);
++		dev_core_stats_tx_dropped_inc(dev);
++		return NULL;
++	}
++	xo = xfrm_offload(skb);
++
+ 	if (skb_is_gso(skb) && (unlikely(x->xso.dev != dev) ||
+ 				unlikely(xmit_xfrm_check_overflow(skb)))) {
+ 		struct sk_buff *segs;
+
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
+-- 
+2.53.0
+
