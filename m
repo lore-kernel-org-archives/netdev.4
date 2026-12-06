@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527208;
-	b=f+vmgfIKlkKXF9BXMQ0PHNKwtSpRgUiHdy3qLZGYjIq+Cyi1yPUmJAFBmn8gFH3vmkv2
-	 mctVtuka5ahvVFWlyjpPbdHchguvlgq8kRATaDwBdev29DhES3i//+Zb1Awj/t4sAx063
-	 xh4kkL+lCWNRZcnklNncSacuV7ZwU0dfE1VNIwNFsHAgAH6JSO9sLwuVyyt71iP6hTo3H
-	 D75fepF9isWld3R04Cmn8ae1DXCFwLk111KI7bQPty7lUpFD2iDA8G9G8SXmDf7tOvsB5
-	 dht/Zt7w7EkcxnBhXifqDGthw0mSXZt66KO1wmN3MKz7DloBaOS+bTzDdLdFnq4bTFA==
+	t=1796527619;
+	b=5o7IKP8zaAzQaF6oZJukQDJCSy6StLX18fpePoA1RUb1QUSFO2+nAlL4c5ImLAeXWyf8
+	 SjL+qHw4f/z+XeY52SwkMsdesLWBIn9KzAwicPydb73pDhNo+oLWaLLHbN/0YT52oSWea
+	 mQMh1LMfQOvjvlOZSOtkQ1Fr6GLmwVEih2ybc/kRr6C1OXhcUJXm1jAA5lGWguokFDdMT
+	 4ihbJAB+5vcht3fI6/jyMCTnh5TKYnIRxPvQNZXBL1NYqhqwcSQ9KwSE10YzBkcwwO1sK
+	 bxD/1+0BT1nKgVOig65najWs1KBK5VpWRz66aPHlWAvEe70OTq//grW/4veAaoBme/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=snlRL5VN1NjwvrvYCmTc7rxUSCAsndV+O6djf0amC0c=;
-	b=k63gYguOxpbOnDg0GfZK2RZvGS8I1EXUqBaBt/SozAG1o1Gss444t4J8yCvwXxTaO+xP
-	 Acx1nstmup/9DlYUgkI73F7q2jekvFSfqa0hrHwtv55yRTBkfoNaWATxu/N4cnCnAybgm
-	 un0gXI1VHyBVgv98mPlF7zoEzs3ZM+Jfss1CBE4VVx/ZWGr+gWP41QxgCCY+Lew4AfV7x
-	 O4eztYc4g0HCzDO/RUdUexg5a5LGXeDXpSu4bcZW3joRhJ5J32n1+mZyqCFBanTBTLAH+
-	 trbGMAwpv685xqvYW7t/VpgOLn01KVz0nr2JC19Z7GwfhuOHzuKyfz0bEly9NDryZiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527619;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=;
+	b=ZckYGJrnjBtA48iQm/JgO33cHKmM2QfupfMeLecwX6G5XHiOG/BAJpw4Y8pM1SCS6o69
+	 48wHrJhFk322ZQLSXMHs1Bz8SrcMHsYbPOSaYT54aKD5v5G1eqDuA4W+uLqL6CxOXJdkp
+	 CiYFViWhr0QRz0pDpYcPmHZ/dA5fEW2WeyAdoMTs/5XF/x5JVYwpiGJsP69QBq1ahfiAa
+	 HHP1hI5/qNA09lWUPvYJVmD2O4B8/iOOhjBula65PAkTkdfya2Q3HCOfjOATjKWTpHgs6
+	 MuhwxVVhXOOzUzvyd2nCmZL7FJaDvC6npro6xHo0DuD/xrT8fTN6Rfd/rXGEhwxBSZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH+XNXME;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0908B606A33A;
-	Sun,  6 Dec 2026 03:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB6606A31F;
+	Sun,  6 Dec 2026 03:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SH+XNXME
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7721F00A12;
-	Sun,  6 Dec 2026 03:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796527207;
-	bh=snlRL5VN1NjwvrvYCmTc7rxUSCAsndV+O6djf0amC0c=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SH+XNXME9yFifmLn83L1WbB44tUVwq8fY0g5yz+TlrTk1Mkes6Rks9rLbb3ija55D
-	 G6ManVP1KoVLFPsVHWSNMAuhpZdp1RFl5RBzuF0ytq5V+2NY0RKDcD+GwyDtsa03GM
-	 4CF1cLIdw35HXpUfRrUBdtcvDN+WdwLLiRH7kd30u2MjKDeRaYeTz0VBaZxHJazO3c
-	 6HRjW0uKeM4B8C8kvgVGyygjrckEb2e0FDScQiXxPkpR6Tx1WFkrexLX8osBhoXype
-	 qVasBj1xYneoTWeNrRFGSG1st2qTCdZdsH5lMDZhSrbk6hBlQSRojoXozCyi4js/6H
-	 /50+5CPirDAmA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C123808236;
-	Sun,  6 Dec 2026 03:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vvKjJUYe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=jVRMZBSdlpXuSDBuxMvPY0//4wIg+k/b7Aze5vbPzrA=; b=vvKjJUYexi/S0o1SRsSJPq/ZtT
+	f9JYHIJDGtpml0omdfpO30+O3bbFmskiKnTZfnH6ZtHvJUYXNaq0xUmB1SRDx6TEFhn+oVxMHrfCu
+	ZepBHaJSVhK6SbbcgAgFnzj1R1ndp/yBOI3l1VYw7sBlLUT7rk2RJt4LOWj2i2PlalV0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xa2th-003U4g-1s; Sun, 06 Dec 2026 04:26:45 +0100
+Date: Sun, 6 Dec 2026 04:26:45 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	Georg Hackel <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next 4/5] net: ethernet: add HPE GXP UMAC driver
+Message-ID: <d5596001-c5b5-4862-b42a-4e5abd3d8a02@lunn.ch>
+References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+ <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,43 +74,91 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next]
- =?utf-8?q?MAINTAINERS=3A_Add_Bj=C3=B6rn_T=C3=B6pel?=
-	=?utf-8?q?_as_an_AF=5FXDP_reviewer?=
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179652720615.2462900.8707941262321674903.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 03:20:06 +0000
-References: <20261201112759.1235165-1-bjorn@kernel.org>
-In-Reply-To: <20261201112759.1235165-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, sdf@fomichev.me
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
 
-Hello:
+> +	/* For phylink ops */
+> +	struct mutex cfg_lock;
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+phylink does its own locking. What is this actually protecting.
 
-On Tue,  1 Dec 2026 12:27:58 +0100 you wrote:
-> I'm working on AF_XDP again and can help with patch review.
-> List me as a reviewer so I get copied on changes.
-> 
-> Signed-off-by: Björn Töpel <bjorn@kernel.org>
-> ---
->  MAINTAINERS | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> [...]
+> +static int umac_alloc_rings(struct net_device *ndev)
+> +{
+> +	struct umac_priv *umac = netdev_priv(ndev);
+> +	struct platform_device *pdev = umac->pdev;
+> +	int err;
+> +
+> +	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+> +	if (err) {
+> +		dev_warn(&pdev->dev, "No suitable DMA available\n");
 
-Here is the summary with links:
-  - [net-next] MAINTAINERS: Add Björn Töpel as an AF_XDP reviewer
-    https://git.kernel.org/netdev/net/c/92ccee347c18
+Is this a warning, or is it a fatal error? dev_err()?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> +static void umac_drop_tx(struct umac_priv *umac)
+> +{
+> +	int ret;
+> +
+> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
+> +
+> +	/*
+> +	 * Disabling MAC when a transfer is in progress can leave it in a
+> +	 * state where the first frame after re-enabling is lost. Thus reset
+> +	 * here.
+> +	 */
+> +	mutex_lock(&umac->reset_lock);
+> +	ret = reset_control_assert(umac->rst);
+> +	if (!ret) {
+> +		usleep_range(10000, 20000);
+> +		ret = reset_control_deassert(umac->rst);
+> +	}
+> +	mutex_unlock(&umac->reset_lock);
+> +
+> +	if (ret)
+> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
+> +
+> +	umac_free_tx_skbs(umac);
 
 
+If you cannot get the device out of reset, isn't it dead? Not
+returning an error here seems odd.
+
+> +static int umac_init_hw(struct net_device *ndev)
+> +{
+> +	struct umac_priv *umac = netdev_priv(ndev);
+> +	unsigned long flags;
+> +	unsigned int value;
+> +
+> +	umac_channel_disable(umac);
+> +	if (umac_wait_idle(umac, UMAC_STS2_IDLE_MASK)) {
+> +		netdev_warn(ndev, "MAC failed to stop\n");
+> +		return -EBUSY;
+> +	}
+
+umac_wait_idle() returns ETIMEDOUT. You should not replace one error
+with another, it makes it harder to work backwards to the source.
+
+Also, if you cannot stop the make, is that a fatal error?
+netdev_err()?
+
+Please check all your warnings and see if they should actually be
+errors.
+
+> +static void umac_mac_link_up(struct phylink_config *config,
+> +			     struct phy_device *phy, unsigned int mode,
+> +			     phy_interface_t interface, int speed, int duplex,
+> +			     bool tx_pause, bool rx_pause)
+> +{
+> +	struct net_device *ndev = to_net_dev(config->dev);
+> +	struct umac_priv *umac = netdev_priv(ndev);
+> +	int err;
+> +
+> +	mutex_lock(&umac->cfg_lock);
+> +	umac->speed = speed;
+> +	umac->duplex = duplex;
+> +	umac->link = true;
+
+Does the MAC support flow control. rx_pause and tx_pause are ignored
+here.
+
+	Andrew
