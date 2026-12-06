@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551595;
-	b=zyMUVJymIAfhUXFc3Tr//Psb4bQ9Ps+SyQvigj6ko//OM1TbXa6c48EEmcBkT/J1g+/w
-	 hYrKcdVoy6fiezNkUEjs/4q97tLAicjrlT5GyR8FbXHdEQaOa30xl4eNsPCi/4bP0pKIy
-	 06K61Nfc+FCbkbTZJos+yuobX953zTVGCOUsQO+yGCiiLusBwVjC3oPr1t3ttdO6y3V83
-	 TS4SKOlH5fFrZawZEw7T4GxHd9dxL6H6KoxpYBg/xEknQIxNJgd2Kxm2SALrDeY6o1PT0
-	 SVIQjpA2zEUHZ0zlVF0MYOOjvzDI2hhWZxjeCJbtKVhyfRaKrcsHKQLjoVR9c0SBD8A==
+	t=1796552456;
+	b=aBsq5qbaZ2P6JPL9RetCKj1+/XgwljitW2pZpvafpeh/6AD3tGa8qykSPAzoPYni23rF
+	 mIq5LUP/pkapTggplG/P+YyUzrc2S+KK4odWD0/4Xi2vxiTL/0rJaypC28QLQ72RDNlcX
+	 j8+soXfJFr1PW3rEwsfItc8ZpSio9obtD7+Y9lrmaL14AYAhjeOS9WnqwzUKbhx3Ry5Bf
+	 tAcFTRTseltnAaUDqOSCyqaV4qzqzs362FsTyE/qLrnh67lpC17UpwxsJioBLw3oMNOTw
+	 2sroC7duZkSBqexkckHjCgsSLVHBqYohG3ruyujBG3XSvlc4GJtNq+lFhlPUznlT2kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wS8L2DiBeM4GcsSyhzq7dcOvW/dkMTslzSjmcDD6jxo=;
-	b=Pyrdj2RrDI82A6fnAOdIQNwUZZQNNpmac5kGu7xv67u8lXVm/FMAtXrQV3wUXyCSNHEn
-	 oWvuHVR3fayuLK5lv30yPQVrHXIrhLZnRihSsmhJ6MjPK1NP/lpnEDJXc84hLHx+syMSo
-	 vHwwnP/G/CI3aPiK9h6eumXxRSEoQ3F7OcAcd6pXp4HwiOE8Fd2DbCHekniqFrVJWGvJY
-	 zO3oyu2YVbnYOKWXdmBVjRXUHmGsWOhIy8XYXMeBWzdPMIPNwadfReYy59Pmv+kn/IfRA
-	 d+T2dxAnqv1NpRy7ijPBnW5WgpnZlwdOZjiY0nRiE08Mm20QDplg+v/OeHndqkyt2iA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fSt+X0+pnjB9qee3vBXuh5/ZVEMBKrtnGsKGemhY6YI=;
+	b=wuL+0C9cXfj7bejAonA2Dri9PUaNp+zIA9Jj4oO4nFjkGJdkpkgZWS3iWBQWN8OMBuec
+	 3kVBQilQckShF84cCrGc7e4xeLbbkwVzmL1oBzSdHAHoZxsivTpHv4IPmmUQYCq4S5oW1
+	 uHZSlUinamEjiN6oyrQRIil6OqkzDqYIIsA4PFzElRWO8emLh8CKh78fZHeDnFFQw+wib
+	 s9tWl9synxLazGYCTy2M+MY2OnZVmlKatjm6nShWyk8ass13jwBomCV53GD5NnXHv2PJY
+	 OfPnUG+4cEzFljaw/bCgM1QmnPVUyF785D5loEhZqcTu9um9EsfH4r/ma0nzf1Et30Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rwrTKGma;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YEkKSY5s;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6024606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6024606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0744606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0744606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rwrTKGma
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso2822307a12.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:06:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YEkKSY5s
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3869f03af6aso2911453eec.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 02:20:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796551593; x=1797156393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wS8L2DiBeM4GcsSyhzq7dcOvW/dkMTslzSjmcDD6jxo=;
-        b=rwrTKGma7kvtJ22v/Tf3jvNecKwrSvsvIgD2Vxk60URJzgV2u/4sF7YqdFR7DBkpOR
-         h5MzoaID37hNH0XQVlK208N/vhr4YNJosn4wmegiyio84jklNgM/+mXMuugfleTpsB/X
-         b8DnMKTq+RCujyFMg8qftEVd9xaHEgbPpXW9sMpxav7Rcz1Hy54vhax5/DibE6hRBSFm
-         +p2bHjKmLFCzcln2r9Q3FkEt+VSE7k+lOvZ8AMbePenBOMBbvx2EnL6SYix5CboXtTQL
-         DFJBEwKZX5VsBp1OYxAePzNxWO69AgnVZg10KmF8Nj7xNFAMTdR/ordQnNXndPbTHNlA
-         oE1A==
+        d=gmail.com; s=20260707; t=1796552455; x=1797157255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fSt+X0+pnjB9qee3vBXuh5/ZVEMBKrtnGsKGemhY6YI=;
+        b=YEkKSY5suAaM7VDtB1yIYKMDSCmN2uefChmbdh6jZYeRtnkHQxEylcvS6+gmE27wp2
+         S9jxUWxo3gsejwqTMDX+lq2BpY6XR3W6qEIUW5Il29w7qX2CBFRxcLdfKm0LJvzRlpZw
+         NhCWMn66uEQG1VEniA0JS/x7rqC2I/9ui+xLNqTJk+vXHMCqqq8kj+073A4PFt9KNTeE
+         4pQZ5RmbAyfi8YIhiverv5mWkumeAiArV9iQzS04d5GCEdL1en/rr2tgz1miQ7H4t/yE
+         3ssO5ZhjdRSPz68LviAMBBK0VNm6TST7rmre/G86SGQLVkApxxzNPCUwC/0b81PCjP7q
+         9Ttg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551593; x=1797156393;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wS8L2DiBeM4GcsSyhzq7dcOvW/dkMTslzSjmcDD6jxo=;
-        b=TAW94ACoT461JvWmyNNiiusOHEVf9FpaxL17L1PL4aVdrYIveIcJkO0bA1YfwdARJ9
-         YcdyVUme7j0T37kXCX2xfUrpJy8bgbHzO16zbg3Hka9SIegndw2OKH4nYKhfNhPjV5x4
-         bUcSekEsFWspObZrnRZCCRP+63I/IWpO8z7Yb2e+99+LnKbvF1DAGewzAZH7xXtGWLQE
-         XKq0E69HwDnP5iAbf9SKJkwjwnq2WG5Oy7H8/F4b+r6ENZYkb0DbX+j5tJAXgSe9Cwsz
-         2yy6FUiGVDtYwz7yat0SWYvZNq2KmMar8PXN2hEz7QHLQ+ezYzsxcpCIXMIgxTCdRmFN
-         Auqg==
-X-Forwarded-Encrypted: i=1; AL+hErGrF4pwVf/a6LQvdMJ3DDR/H21Cm153RZFiVy+nasaoDkBvYUUeVPrA7uO2ra6hBYL/lZaYrm0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHu1fHrYXv7Sro+e124+PGMiMviYP+487jG+/gG5MRqNSBrN6Wo
-	gDvc5wP+bQpKX54csT3GrUtF1cnEKgl6U6lp3FRgupGSTulsnEm6IXzGLAeOUU3Maw==
-X-Gm-Gg: AZFdTZcZ/hTXinsMvxxg6aBjD3dMT8d8Qip2QtJYY4+Li0I8rZqnkQpKk3Qz7bLQ4pE
-	9ioCxLKQmUXOztCPosXQB5lDmzCUWmTUSnXUHkSYH+zLv4b5AvpXnrFAadQPJWCL5K9SYvX7rHq
-	37M+6XtL3kiuKIKN9YGhpmrViL9lA1UqBIFWEqViQOm/a00eOX5YDvw/sb0ao/D2t/MaNlTqMG3
-	6XbBH2x0AR7oD3CkR/LW+uj8/1u3b2P7TohEalqm1gBa6x9TubwtvLTnmG35HiKO2PXHapDuboR
-	6E7PCYdrqoBAMtmr9/3mjH6pMj2hd7Nvvu316z2UFz7mN6JA/DswALw3bzkKnV6t16IOk4fWvdw
-	ruetcseWXKarYfCNEttMJQZitOrufck3WK7BcU442tpIRF76ybIUwaQL4IRefs65O844NDeSQVS
-	EhMC+sdnJhWbfN58AP4vu1gR6OnAw7gjKS/XCGt/wSTHXDcgGVbVtau7FpOMlg43SyvRs/gBuL4
-	8zpjb7VIPbjnfnt3uePU2R0JIx140QNu2Tw0b8H0eyMzKzTjEcWkJZB/62l0Sp8pwJ98Mn0rFxR
-	xNes6Q+ghImkxs6vDkftLnng4pqtUJ3qzFFNYWGagtHwoSv/rs0KehBbum3hvU6gTive+6KJhiN
-	MH6tvNG8qtnIug+3F7lLyZ6xTS4ONGV01Qhyci5nv0Vaw/gwXDEupNAAic2EFH4GWTUAUUo6T4Z
-	L7dbno/NmGQxpdo1s83WmpLLB3AT7cCqZ0qxxaUcFrHWeeahZvRHd2hUjWIbds0y5MrZopFYZgJ
-	nzcEJx9DFPGh6JglkRWFiKkfYCI2K+F2My8QVgnkrgX1t8jZU+FMPdHoyoYW8GFS3iPKzEdcCJI
-	+4Ygqvh+5anlqgK/oVNOddgTiVG6pGgRws0AqjZb2el1tbccbkS9ei7+BU3D1+5t
-X-Received: by 2002:a05:6402:13d2:b0:6ba:7eb0:a289 with SMTP id 4fb4d7f45d1cf-6bcc13563ebmr3962851a12.12.1796551593225;
-        Sun, 06 Dec 2026 02:06:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54affa7c.dip0.t-ipconnect.de. [84.175.250.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3805a6sm325708966b.28.2026.12.06.02.06.32
+        d=1e100.net; s=20260707; t=1796552455; x=1797157255;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fSt+X0+pnjB9qee3vBXuh5/ZVEMBKrtnGsKGemhY6YI=;
+        b=cZUPuoCNrd0tLrlPzRwznYIMCCiFlR4SsOG29CSDVITAbsXFl1+bVWmtnnevtQJNgr
+         6OMI0vdxZq9bGVMneqwHMpR3y0jHDFjU/7bqTZzKjsVqgWHM+cILNApXQjwDejznDsqz
+         HJxMXbdcoL/5tO1Y1vGOyLFtf9YzCPRx+bJTt/691o9aUMvynelWHbcd8DOR+TQEHlsJ
+         EKvIIqSSM1zJW0eBdR4ymE1vvfKQCDiq0a1wmAK8CqF8tKvxZvgJVYt4v/JqBIQsbzKY
+         mSIZSCqApV2f2ysZbJKQmtv2lYOseVBAzcDw0t+36laFvPwsLQubnadW4BqaMrbPFN8J
+         T8kw==
+X-Forwarded-Encrypted: i=1; AL+hErEh9eFAhiD3bEEa74xwM/5XSogoG0hLxlU9CHj2Qrl/4SYyEfqSX+zs1F4M4ff8ybTqbjiC7a4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkMzeOjIMvMynCgHpWy8rqdOCMpbQoR7n6jmWM/whfL7Xp0xaA
+	rMhV7k+ytkA/VLNBrYVqXWuFtg71G8XwHDh1hZ5v8dZ+7ifPpmc73+0=
+X-Gm-Gg: AZFdTZfofjtgCBQBH2vgeKxcvbRBbcwIX5vXycwzBL9dae93QS/8CRw4xVRk+RtAAAI
+	AkHJvca2ZZYFrVFVwGfRv5+8UomgZ6OcIuvS/kxSkpN9YiTAstwqGBbefQh0aXpaSCrUsN540Z0
+	EX+FwpttEx2Zf7Kh8UB4WMt9roMkcb3MxXhiIE3w6ZlIfLgMKEcct6WrRtohaKPNTOcZ8+8Ack9
+	c6aZtzhSKbGSfBOSmIXOiZAEwYLkAAcJvBiutcEhFNvpJj57vS5xhMJWa3v85e3UHQJSU2gng1l
+	wTaTOn+7Z60NaoIa8HpFlLgrfMhnxQ1NcVdnjT5lqExYodMk22/vsneFpcJ3+l1fj8X60soa+76
+	gN5GpjSD2YNeetzntdQC/DZqvzJgObu8KEW2X31ggfVq9jiWX5VEKve5cHVHVHFG+xJ4Tnm3Xyq
+	EbAW9NaIE8PjTEy0ayo6rbAb4dktPFpylck5APnE+iBTp1QidPG9XHT9y/+g0j7h4cYYSRA6bnu
+	uooJ9dOB5WnXWR9L2soMx7iyEpZqXaNuPOh5o8n2k2eXWLhCuCbzJ2cl1Fvsu1ptGVVW4l3LwPY
+	sXntIHqxZCBO8AHAt6ZE
+X-Received: by 2002:a05:693c:63c4:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38752142073mr7034044eec.11.1796552454773;
+        Sun, 06 Dec 2026 02:20:54 -0800 (PST)
+Received: from kali ([39.52.248.243])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm33937507eec.21.2026.12.06.02.20.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 02:06:32 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemb@google.com
-Cc: andrew@lunn.ch,
-	olteanv@gmail.com,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
+        Sun, 06 Dec 2026 02:20:54 -0800 (PST)
+From: Muhammad Umer <mumer.mobi@gmail.com>
+To: jhs@mojatatu.com,
+	jiri@resnulli.us
+Cc: davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	horms@kernel.org,
-	alvin.sipraga@analog.com,
-	linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	paweldembicki@gmail.com,
-	tobias@waldekranz.com,
-	daniel@makrotopia.org,
-	linux@armlinux.org.uk,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/6] net: dsa: offload_fwd_mark on unbridged ports, bridge numbers across switches
-Date: Sun,  6 Dec 2026 11:06:31 +0100
-Message-ID: <20261206100631.1490006-1-julius@bairaktaris.de>
+	willemb@google.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net 0/2] net/sched: reject binding actions with a goto chain of another block
+Date: Sun,  6 Dec 2026 05:20:10 -0500
+Message-ID: <20261206102012.2264-1-mumer.mobi@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemb.2b0286434221c@google.com>
-References: <20261128165206.3248835-1-julius@bairaktaris.de> <willemb.2b0286434221c@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,59 +102,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-willemb@google.com wrote:
-> However, the series is NOT ready to merge: [...] and bundling of two
-> unrelated DSA topics targeting post-rc4 net.
+A tc filter can bind an existing action by index. When that action
+holds a goto chain of another block, classification continues in that
+block and the qdisc owning the binding filter can receive class
+pointers belonging to a different qdisc.
 
-The two topics are now separate. Patches 1-3 are superseded by "net: dsa:
-FDB events and tagging after a port left its bridge", whose v4 has the
-RCU free, one read of dp->bridge and the bridge number check in all
-three taggers:
-https://lore.kernel.org/all/20261206092438.95580-1-julius@bairaktaris.de/
-Patches 4-6 are in v2 of "net: dsa: bridge numbers across switches":
-https://lore.kernel.org/all/20261206100504.1409651-1-julius@bairaktaris.de/
+Patch 1 rejects such binds, patch 2 adds tc-testing cases for it.
 
-On 2/6:
-> bypassing sja1105_is_link_local(skb) in both sja1105_xmit() [...] and
-> sja1110_xmit()
+Muhammad Umer (2):
+  net/sched: act_api: reject binding actions that jump to another block
+  selftests/tc-testing: add gact goto chain cross-block bind tests
 
-In that v4, sja1105_xmit() and sja1110_xmit() take the bridge path only
-for a marked frame on a port in a bridge with a number; every other
-frame reaches the link-local and control-header handling as before.
+ net/sched/act_api.c                           | 28 ++++++++++
+ .../actions/gact-goto-chain-block.json        | 54 +++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/gact-goto-chain-block.json
 
-On 3/6:
-> it fails to check bridge->tx_fwd_offload (or bridge->num != 0)
+-- 
+2.53.0
 
-It checks bridge->num. tx_fwd_offload is shared by the switches of the
-tree and written by each join, so it does not tell whether this port's
-switch forwards for the bridge. The bridge marks frames for a port only
-after switchdev_bridge_port_offload(), which runs once the switch has
-mapped the bridge, so the join window is reached only by a stale mark.
-
-> Clearing skb->offload_fwd_mark on egress redirect [...] fixes the root
-> cause rather than only standalone targets.
-
-Clearing it in act_mirred or nft breaks ingress shaping through ifb on a
-bridged switch port: ifb hands the redirected frame back to the port it
-came from, and the bridge needs the mark there to skip the ports the
-switch has already forwarded it to. The redirect into a port of a
-numbered bridge stays open, and the v4 3/3 message says so.
-
-On 4/6 and 6/6:
-> Fixing dsa_bridge_num_find() to check `if (bridge && bridge->num)`
-> fixes both Patch 4/6 and Patch 6/6.
-
-Patch 1 of the bridge-number v2 does that, with Fixes: d3eed0e57d5d,
-which patch 4 there now cites too.
-
-> dsa_tree_list and dst->ports are mutated under dsa2_mutex without
-> rtnl_lock()
-
-Patch 7 there takes rtnl_lock() around those changes and around the
-registration of the switch notifiers, inside dsa2_mutex, the order the
-drivers' setup already uses.
-
-Julius
