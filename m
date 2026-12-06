@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530813;
-	b=vc/DckAA4Cmfp/7l4LEUwZUTBYzQti8Q03Ip3ApxC+6TMzd4PF+TY4wu/PLbMMVQNEpa
-	 vl1gsIXPLkXLH/z0xphg033opwG2jcghFxBKKeKA5RZ4NDVVrZkaCJYxe7GNQtKSByLXF
-	 1V+cGOg/S3mOw1WJIGeeG4IpjLk1sh12wz3LqF/5lhzPkRnJkh3xX186/+JuSCscQthPM
-	 Tp0nwWsW9lguZxBAOMFMorntwaDmWSaaAsdbydioOB7F6iOlm4Q5r/HcVF9Abo4szBnUD
-	 ldJgl3vG64aD3Dt/8KYMUavdne8pQtiyKlu2Wz7cTg2NhhM41l1owELSaSRWGktzQXw==
+	t=1796530814;
+	b=x6/UheNsXiz8Hba6gCKHhs1n0KfURAlwRw70OdAr/wsX9DSQRblmAsFcWNIhGv9vOER2
+	 ZCJrPHtEtfSYF6R3uerngckWI5yaEhyhwUeonIaXI3efRLsL/2OR65ekT7HsqphezzJEe
+	 StQcSjfgH33Zt6NRq7ERNchhR42ncHFA35TKIrt/i47/j4OFhBAvPOWHi0Y3lBjjOzW+8
+	 O6GqxAFQb0bMwT7vsCnsRngX/VD9bJlp9N0b84xO5yGhjQsFqxIXVkq8hkX/a8PgDi1OZ
+	 YC49QHHioIaBkZTircCdPPhyvOsWlM7B8fbcXfr0HMUc2tBQ1HweL2Q5VZsFtAVbjNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530814;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=aLGuX50pHj7ZNoqJqxEs45sumCpiHkeguxErv+oDZAk=;
-	b=UUwc8WNaCFXZameqatlG/9pagckMEViJIlvg+zA4lefI4bPCHtCCiEq9NJi8hlZZVikP
-	 6hj7II5j7kP+ZTH5h119HAVusbdXtpjwb2BY/KIUEhXOiCyrhBzCleBb320BY0QljnV0w
-	 R/hgXkXd8unMImpAejiUeej0ho6jD45opSQm3A1SvGwpb1tCTltw577hLaKV1NJNh09Pj
-	 lyfdJkRhAf9AgKkX0gYVgCAIwwqF8iLT2D042BRWWoQN67XXa8uZjgmn1P8bZDwmouZCc
-	 qrIjxqWQW5YgdGn9JghlanedIIXqO/M+LxP4bqjSJIrZD8a+Y5FfoqzJE1QaqQ9gvDg==
+	bh=n2Kuq43gLoHE3nvv3adLeA4CbTMnoWUpWx3my6Z7Tfg=;
+	b=ti7WrWiCVxXrGFa2lE99VBjiponcTcLM2oroUQf56XRnP0x2AITmar+f+7yT9vpNBcEt
+	 HgTzxk8iBF2l7pXUv4jiVBialv/FM8eJNuogh83CYxG3GzMoBw3grmxY4wI2D6CWznIwY
+	 UMeSgwrckNYydrUzLP3Nail7H4bLZT45+40AVUifmHrQHgeKnuisCpdoI2qsYd4+C+/mu
+	 6hs00G3Bve7w4BRUThFfrGWsdf41oL4HDvoRfPZ17OWvg3f5X6Z3AsCC7G+O9CA0G3eel
+	 G9YiZflXLDZPS/aiZpaQGTF1HSB8urPEkYdzswSXhmGvjk7Q1Ysl2hxy4DI7TkALIMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFbIuq7U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyga3gdN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4038D606A32F;
-	Sun,  6 Dec 2026 04:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD211606A321;
+	Sun,  6 Dec 2026 04:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFbIuq7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFB31F0092B;
-	Sun,  6 Dec 2026 04:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zyga3gdN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62E9F1F0092B;
+	Sun,  6 Dec 2026 04:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796530812;
-	bh=aLGuX50pHj7ZNoqJqxEs45sumCpiHkeguxErv+oDZAk=;
+	s=k20260515; t=1796530814;
+	bh=n2Kuq43gLoHE3nvv3adLeA4CbTMnoWUpWx3my6Z7Tfg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iFbIuq7ULoStfiFerqUWu0zG8wkTyauKX7W4BMEXOXz9CCvErCt/1JFuGoM1832TA
-	 PxwGY1PvReANK2q7jXQf33gBHM6urO6mT18VcH7QKi/rqAc+wNnNwtF8q12YGwRPhK
-	 ToMsEJn3WrtbRVlB6Beu9v8bv5F6VKZJLbv84T1wGYbvfmqtkOMsV9U/tuMe9iaz8Y
-	 QxneAZBjCl74xI+FaRfUgwl8koSGSwwyt/b5pbtr0ID+CDbYLM2vjYp4e9FhgDVn+O
-	 3unHDGRPRwLavTpg759yaZiG+HZIUr/Ou/UFuO7mZxoQRqBqFQ6h3GiS/zhNhMqszs
-	 zeXrJ6i1pZfGg==
+	b=Zyga3gdNbSCshCZxMpnnNsd/6aP235LslYkY6qe5Nnw5U4V41E9EEXfQjGWMP9ADJ
+	 EGvo32nhAzvYNanPeagM5Pj/yzjYXrTFnKUf3gYXuSnzi1Wy5HOimNT9Gc0yUZOXJr
+	 WF/nvslKbO0f3Z3oZsX5A0ITniq3DKQxMYaNLcUuNI7OXrLiN56CeA+FrCU29Acu4g
+	 X8NBpcm7A7DO38wqU0/RXoKiwovzhhbkoJ6wE3BrpuX7gwuX3WWkUQhFW1CJxFKcN2
+	 9MUyDWDQDgcrF4NSCxaHnbOVAN6hj8nXKFGSQ/4TP95M9fZGrdKwdfSOGoG0XNsBcY
+	 4xo7yv2YSaM/Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B333808236;
-	Sun,  6 Dec 2026 04:20:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59ABB3808236;
+	Sun,  6 Dec 2026 04:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] geneve: don't announce options that are not geneve
- options
+Subject: Re: [PATCH net] net: ena: reset the device before freeing admin
+ queues on
+ restore error
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179653081140.2477196.591110570126640000.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 04:20:11 +0000
-References: <20261127064706.2920854-1-bsdhenrymartin@gmail.com>
-In-Reply-To: <20261127064706.2920854-1-bsdhenrymartin@gmail.com>
-To: henry martin <bsdhenrymartin@gmail.com>
-Cc: andrew+netdev@lunn.ch, pieter.jansenvanvuuren@netronome.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org
+ <179653081289.2477196.13766263404559428979.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 04:20:12 +0000
+References: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+In-Reply-To: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: akiyano@amazon.com, darinzon@amazon.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 27 Nov 2026 14:47:06 +0800 you wrote:
-> geneve_build_header() announces info->options_len in the wire header
-> unconditionally, but only copies the option bytes when the tunnel
-> metadata carries the geneve option flag.  With metadata of another
-> tunnel type (vxlan, erspan), set for example by a tc tunnel_key action,
-> the announced option space is never written: the packet goes out with
-> whatever bytes __skb_push() left in the skb headroom, and the peer can
-> read 4 or 12 stale kernel bytes per packet, repeatedly.
+On Mon, 30 Nov 2026 00:06:33 +0000 you wrote:
+> The ena_restore_device() error path frees the admin queues before it
+> resets the device, so the device can still write AENQ events, such as
+> the keep-alive, into freed memory. Reset the device first, as
+> ena_destroy_device() does.
+> 
+> Fixes: d7703ddbd7c9 ("net: ena: fix rare bug when failed restart/resume is followed by driver removal")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] geneve: don't announce options that are not geneve options
-    https://git.kernel.org/netdev/net-next/c/1fc8e0431a12
+  - [net] net: ena: reset the device before freeing admin queues on restore error
+    https://git.kernel.org/netdev/net-next/c/93a91e853758
 
 You are awesome, thank you!
 -- 
