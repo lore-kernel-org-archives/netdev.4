@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796542009;
-	b=MEVmUbAn+BfFN/hnilSnCoq6+j0GRkjq6LGW+YIqkFsQ80Tl9k7zWhznx12BeSnrKXt2
-	 t7sooEaz3Ic7wls4jJiBRc9ewBYQD9PvzmGq43etrCY5s6ioVq7psI0Y6JvHpUcQrXTKu
-	 JDQR8dRq07KFWST1ELrpEnZsYiy7twxlcZ3/Q2G6tnUaXD/jzH2JSgtzlG4ck0kIurVlO
-	 NWa1IE89f5YFiLRm9QeiYfDspylubq5BgYUcaWW+88bvEwigMAE9p5js3ITQSnk+OHvH9
-	 SIu0oeYzKPpAqcrWlQHDOHpEOBzJrcyf/lnSgc60CbSce67FlEG3myEVjhaBXlDsrdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542009;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
-	b=4eCJww8K6yHvU2ncAyTTwT4EV7f3DDpfOmMXrBCYI7ow9PZnWi0PyfqkVSEEaDHw/hmm
-	 mGD+RtkSGrA5HRR5eVGhso6+38EnXEO5Eyic+tEFXxfvCyCjo6uc0UsaMCx+5EL89luqb
-	 oJDkm4gbvv8SdbmsXJhYgnpFZqc2DH2RI4HmSVIUj+sbqi/oWaNo8bS/CmAiRbGJ/pQ3H
-	 FWg0at1eHwAn21zfnVxPmBQjFDxTXRCkOdu5hxiFotKgx08a6X3CcM4KGT4szTqYY9S0L
-	 WQQEIEqNzez+cUhkHvJgV904TGwYo927dYjdgr4+LV9TBBIK4TxaN5mHRLTXba8VBgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796542058;
+	b=FpvuxcMFG2ktMIVIbclMfMnYiUt23ie9u//FpbswjxZrt4giwtoriwGZZbtdOPCuVx5E
+	 LGuEXzi+9opGfQMUwhc/rQN7bjPiEfAR02QjYnJJcqSeze1K8NFrMLPEimtQLcDUnE22f
+	 DwqB9PAoezgZFjTz32AEZs2yLUXBQcwS8/T2rC+rCAeOXuOFz8dBZBndUmO1zVcY3V/u1
+	 DvJuzUTFscErgZSr95M9j0XmFQCKLOFTAzfrS/w9klQy6bDko+/aeg6jjvVBR5CDl1xi3
+	 jCGCrPc2lDd2x4+3MiCTMCiR6SiHBaYjRvCgFK9lupDuLSmdW9JYPN66TNpvMdi1FpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542058;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=ipWcZd4HnyyLbQcEyiMmtjBYNcsB5mXb3OlBMHyRmRo=;
+	b=TC+9RBI660QmMciSY+cmPpDHZv8MMi6b4I2KEnK4GLaoTFeCoWXTB7R/koLyQe5nehrP
+	 taOwJZ99BaTDC+mOPpHsUmM/RvBjLGF4y9uqf1jcvyAQY/AblypSfkZexC8bHG87zCjar
+	 RdGjN0nEMjdlHbhC5iVEy5z9tVN1E9O5DLGvJTN8WOFl9ZCT31A4MSYAPEzA6FYrFkStC
+	 Wmf4ViTWAnvBcF3hmnJW56ZgwYdZG1Wuy71rXFUoW/FcIdZUKFF4vlAouWT/KNDIzb36r
+	 ff+dVVRpjSXXjgLa5J9YrBzRxvnpY8khSqeqU5vdJXgjVO0dq5LGrHOPBpMt0GwS0Nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="T/gtC8Dg";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22E5606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 07:26:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A22E5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E41606A31F;
+	Sun,  6 Dec 2026 07:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E41606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxaBYSZn
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4932b13c4ccso1321077fac.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 23:26:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796542007; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TEJrYK4Ep9N/pPGA4GwzZcNmTFayE1lYoxSmQ5PQsUx/b20DBPtoxdlmiBHSD5gvUU
-         QYCHxQfUY74785P6iDgHSyOU8LyaWlnpvY77IIrrbUQ58LXt1Qk/kpGqww3XyoqszE11
-         TVhfXVXekpfoAdUEEmIDDU0VHjpDJciDPPOWxV17hrRg+MeqBLcUHS5xRL2Wquecof2k
-         QbNA/ulA683dJx9IcvUypTSiu1Ck4tm+7xB7zS3a2TNwKDF0fDOacKtwqzM5j+ZJvhR1
-         NvPx/JWkESDW767dMMMB3tB+YfWQi0wXrQ1cERrr60Yu39467deptoQ11BatusiAY6kV
-         /LhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
-        fh=fqqN+cVDZhp9l5okM8bmCJCUymgkYfwRDmazHo7Ebvw=;
-        b=RgseB+n7xNx74nUEd+l+e83Iqy+2WeJGxCXLy2xBBTS5uwpSU6TdXXS6H3XtCsidK4
-         qumxAmo/3vJhr/QV9DsRbVrZ3ji1yvfYiFYA8xFhnhPAtU7MwcZQiNuXPw4KGcPvZn/v
-         ea7Zwn+gvUYiMT4wLtTjTb0UZ3h4BYoPII1uw0wpBZEww+wUzQLlyqfNMoeR53HXceYC
-         eM8rN5WRpBYiP/o8NVxMa3p5xwIXKe4Fh1v9mahAEUlvxd/KXaEI7AExzwdezxExmvF9
-         1iNhfEFYjODbL0w4z+6O489zvA3zIMFK131I3zLjOuMutQcNuC+kpC3jjDa88O81PO7h
-         TnuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796542007; x=1797146807; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
-        b=uxaBYSZnFHiwSZTiIU14DIxGp+MneLSS4WiVpSRx/hHBtf3/M5B+IQ39DrSgtx0CWS
-         gcVO9YMJhUS56XfEo3fLpsdWdX2G3FyMmZkoFLBT6Uraoaf7tQOZc5GG7VS2Lta0zELV
-         StAhGnUPWh88ne9Xtq4uVdUjssuuY2r1yMDq9+CxEptMlbE8h5ZsItg+p5oWfeznUR4D
-         DhF+w3Wc0+IkYMoDVTX/mJU8TrUnL8SDZRKOX/nvg9ey+8xB3WoTw8XT3THMZfRXVKhG
-         k34swNWV/Qw8qeLKgSCorXvQRMSOIomQtVPdYr3zX5v8siA3Rqf+NaQ8MUtMCcKY45Mr
-         P0gA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796542007; x=1797146807;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=y3upMmxAWEjoewj2cPc9n9DOCvaunKc5Ue6LWf1YDNk=;
-        b=aYEjrmKZ6+3GqNn0UvePbeXiZPOE6wcbyCy/uSAhwKfhIRN7krFMHr/9DD4m0nkbFm
-         I6YEcOfbmvLAIB4n/BSUA3slDCfp88mSw1u/1MUkQ/SdEZeZZBazU/1/SYHJ+XUNr/fj
-         WrhpolmiFi2IBl2zKRBXadA05hNQ4SSW+22zSpt+K94I5QlSJXCBp0G2uQtXM/WkaBcb
-         scwd4DPoL0YUmMs/LG8VlIswLZGvH1zFQA8RwzXb9RJXB6x/t6zZRRHnmw8jiVs8C0tQ
-         DGhkEsyR5hHjeStI9/sulgWD4ECOXZNN6u/bXGWUuGt88YpP6Xd9OZc9Jdan9C2xXSyI
-         QwUA==
-X-Gm-Message-State: APuU4Z/pHoyBTqE90K491euFZGWTM8grH4yH6qMbjKLnDzoGZzbsVmRs
-	EdgtgIe50kUnhb6Ux/wPSdUFo8IVNvCDD6nTRy/l0o/1XtdT4jX515CSpfGT7kwlmww2yQMsfIq
-	3IqPnXby5JYV8HJJFhDY17W00cLeFmUc=
-X-Gm-Gg: AZFdTZekVHX3MBgO8fOi1Cc9Z3RTwbc6wGx2722COrx7xD0YtMm2UzJRNJPdi0cDI9r
-	TduqI61jlnxRlfFjpDE4fRTqPz1u+7fsqLF+CUJddTY1Xx/PeBatQ8gSW62xOlgSoW9L/wi1Zmq
-	fX6eR3+147vCu8Xi6U9breEurLqRS98SU4q0H2I2/9auNJFYm8nd417/sOGUeYemxJuk//neanj
-	+bCFPptyCmVos8UyYPO3Dxam5+LbIn12egZP8KsADooILu0JKffM3BVatjRhgQXRWhDJ6RJngg+
-	xOsPUBFHGXwDUT/RPFPqdKEBsati068039n876D6NrVM30h+Dyd0tYz+QEDRgEfP4hPgODAgkTh
-	iz+j2AC1feyp+p8FswhA+yKnCPU7ygLKeShKsIf4Gi1qcdARo5785mnlchqQR1YHFQFmOOkmtNF
-	iK/kyFh2jav4BnYl2gRWfoAseTzOiiGac=
-X-Received: by 2002:a05:6870:9d9c:b0:4a9:4cd1:416 with SMTP id
- 586e51a60fabf-4e3d6612109mr5653110fac.23.1796542007604; Sat, 05 Dec 2026
- 23:26:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T/gtC8Dg
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 6EFB61A199D;
+	Sun,  6 Dec 2026 07:27:36 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 330B4604C0;
+	Sun,  6 Dec 2026 07:27:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0248411EA179C;
+	Sun, 06 Dec 2026 08:27:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796542055; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=ipWcZd4HnyyLbQcEyiMmtjBYNcsB5mXb3OlBMHyRmRo=;
+	b=T/gtC8Dg2EThk1Txqo0QfDgsRP73T/GG3QezDMc7dfwYlBcUoP7zky1DjvBbsxkYp/vM+R
+	79NlOiYA+BXLFOCz8R8wYbW6XrctFUlNTNwHfcQ226n/hbb6+XNxmPd+zL2mb3HOQ9aBDO
+	ePDBz8aEmAP//LpnoK3OFAsr+oBBVf7v6ynNhGgT+p1Q4OVJ0g1/LkVJLIbY6usU1XwDSN
+	A12sDzcngMwQMugrCB9us7rHk2aLIPAk06UboQyXzdbxDYgnbdjIsClTEsDJjrHxIITo5O
+	nwrgzn+ZTel7l8lR//IFY05e59/j9p/DRJVLwq2kMw/ptPsnEr0F+sQDT4SyMA==
+Message-ID: <35a6a1f4-bb6c-4d7d-baf2-874a1ec43fa5@bootlin.com>
+Date: Sun, 6 Dec 2026 08:27:28 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,67 +62,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204143652.386911-1-wafgo01@gmail.com>
-In-Reply-To: <20261204143652.386911-1-wafgo01@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 15:26:11 +0800
-X-Gm-Features: Aa3M54oEGw4wH_fksqTkck3ZzfKDzye9qY57xMYIsbL5X3vT6Coq2sU8uvL4jAI
-Message-ID: <CABOQOSVfr-ryxK4WW22Dpnj64DsoyxLeB5+=V1QMxsXLakwuZA@mail.gmail.com>
-Subject: Re: [RFC PATCH net-next 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Russell King <linux@armlinux.org.uk>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/2] net: stmmac: dwmac-socfpga: route the
+ auxiliary snapshot trigger from the FPGA
+To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1796460469.git.jjc@jclark.com>
+ <367360b84b5f2ab80a55da37c9f59428e680a019.1796460469.git.jjc@jclark.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <367360b84b5f2ab80a55da37c9f59428e680a019.1796460469.git.jjc@jclark.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Hi James,
 
-On Sun, 6 Dec 2026 at 15:15, Wadim Mueller <wafgo01@gmail.com> wrote:
->
-> This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
-> family SoCs (BCM6755 on ASUS RT-AX56U).
-Vendor sources note this as systemport v2, but since there is no name
-collision with bcmsysport, I guess it can drop the v2 part and just
-use bcmbca_sysport.
-> UniMAC is the same as in bcmsysport, but the DMA engine is different
-> (DDR descriptor rings, 32 byte RX status block, TX completion written to
-> memory, other register layout). I made a new driver and share only
-> unimac.h, like genet and bcm4908_enet do.
->
-> Questions:
-> - Is a separate driver ok, or do you want this in bcmsysport?
-> - The controller is reset by the PMC in the vendor code. I use the
->   TOPCTRL flush instead. Is that acceptable for now?
-It might not be not fine with TX frames still in flight.
-> Only one RX queue and one TX ring, no Broadcom tag yet. Tested on the
-> WAN port of RT-AX56U.
->
-> The board DTS using this is in a separate series:
-> "ARM: bcmbca: Add BCM47622 SMP and ASUS RT-AX56U".
->
-> Wadim Mueller (2):
->   dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
->   net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
->
->  .../net/brcm,bcm47622-systemport.yaml         |  57 ++
->  MAINTAINERS                                   |   7 +
->  drivers/net/ethernet/broadcom/Kconfig         |  13 +
->  drivers/net/ethernet/broadcom/Makefile        |   1 +
->  .../net/ethernet/broadcom/bcmbca_sysport.c    | 891 ++++++++++++++++++
->  5 files changed, 969 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
->  create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
->
->
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> --
-> 2.56.1
->
->
+On 12/5/26 09:50, James Clark wrote:
+> On Agilex 5, an external timestamp trigger driven by the FPGA design
+> never reaches the EMAC.
+> 
+> The EMAC's trigger input takes its signal from an HPS pin unless the
+> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
+> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
+> 
+> Add a set_phy_mode() for Agilex 5 that sets ppstrig_sel when the device
+> tree has altr,f2h-ptp-aux-trig, clears it otherwise, and then calls the
+> gen10 set_phy_mode().
+> 
+> Tested on a Terasic DE25-Nano, with a separate series that makes
+> external timestamps work on XGMAC: with the property, external
+> timestamp channel 1 reports one event per pulse from a header pin.
+> The EMAC's FPGA interface (fpgaintf_en_3) was disabled during the test.
+> 
+> Signed-off-by: James Clark <jjc@jclark.com>
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Thanks,
+
+Maxime
+
+> ---
+>  .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 21 ++++++++++++++++++-
+>  1 file changed, 20 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> index 76922cbc4526..921ba831edfd 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+> @@ -28,6 +28,7 @@
+>  #define SYSMGR_EMACGRP_CTRL_PHYSEL_MASK 0x00000003
+>  #define SYSMGR_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000010
+>  #define SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK 0x00000100
+> +#define SYSMGR_AGILEX5_TSN_PPSTRIG_SEL BIT(4)
+>  
+>  #define SYSMGR_FPGAGRP_MODULE_REG  0x00000028
+>  #define SYSMGR_FPGAGRP_MODULE_EMAC 0x00000004
+> @@ -69,6 +70,7 @@ struct socfpga_dwmac {
+>  	void __iomem *tse_pcs_base;
+>  	void __iomem *sgmii_adapter_base;
+>  	bool f2h_ptp_ref_clk;
+> +	bool f2h_ptp_aux_trig;
+>  	const struct socfpga_dwmac_ops *ops;
+>  };
+>  
+> @@ -154,6 +156,8 @@ static int socfpga_dwmac_parse_data(struct socfpga_dwmac *dwmac, struct device *
+>  	}
+>  
+>  	dwmac->f2h_ptp_ref_clk = of_property_read_bool(np, "altr,f2h_ptp_ref_clk");
+> +	dwmac->f2h_ptp_aux_trig =
+> +		of_property_read_bool(np, "altr,f2h-ptp-aux-trig");
+>  
+>  	np_splitter = of_parse_phandle(np, "altr,emac-splitter", 0);
+>  	if (np_splitter) {
+> @@ -493,6 +497,21 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
+>  	return 0;
+>  }
+>  
+> +static int socfpga_agilex5_set_phy_mode(struct socfpga_dwmac *dwmac,
+> +					struct device *dev)
+> +{
+> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
+> +	 * from the HPS I/O pin multiplexer. This must be set before the EMAC
+> +	 * leaves reset, which socfpga_gen10_set_phy_mode() does last.
+> +	 */
+> +	regmap_update_bits(dwmac->sys_mgr_base_addr, dwmac->reg_offset,
+> +			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL,
+> +			   dwmac->f2h_ptp_aux_trig ?
+> +			   SYSMGR_AGILEX5_TSN_PPSTRIG_SEL : 0);
+> +
+> +	return socfpga_gen10_set_phy_mode(dwmac, dev);
+> +}
+> +
+>  static int socfpga_dwmac_pcs_init(struct stmmac_priv *priv)
+>  {
+>  	struct socfpga_dwmac *dwmac = priv->plat->bsp_priv;
+> @@ -703,7 +722,7 @@ static const struct socfpga_dwmac_ops socfpga_gen10_ops = {
+>  };
+>  
+>  static const struct socfpga_dwmac_ops socfpga_agilex5_ops = {
+> -	.set_phy_mode = socfpga_gen10_set_phy_mode,
+> +	.set_phy_mode = socfpga_agilex5_set_phy_mode,
+>  	.setup_plat_dat = socfpga_agilex5_setup_plat_dat,
+>  };
+>  
+
