@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546258;
-	b=1+c6Ss6fVIM18mwipJdfcb2GGZaRSUEEj63ocCplwVHbh25qm6C5mXXKUdcawasKU+sh
-	 FhPDIcTRHvFmCNO3weLO7ugyN5VfULCPYpB6T6h4yA59lICTOPvWArGNlSzSlQudBnd41
-	 +wAQsAyA3HkRCRSfrAs48HfYPylHHHMShYbcdirKiMBslzA1iG1MIIi5D6wpZ+Qj4ALhm
-	 p4oz+rgL/17re6gH7yJx8JecUD6PYJdvgG48vFA7VMuwM4PHM8r1l9aEusq5Be67bt/qk
-	 4koFnZa9hTL3x7LoXgiiXJVbr0c/8At71QXP3OOhi63I/vHn+Tx7Jn9wGSChek5by8w==
+	t=1796546349;
+	b=JnxeXx0cJi9H20/lrvgprd4gQ8sBerx5FAW7Oiea/98aVlYcT3LnQP65vzMqeCzC5oWb
+	 NvHMenhARC4T5PQrV5+dOgXyOTyQ6lWv0Q6gQnxh1wXREIxCdWIzb+euuwo5KHciZ9Pbq
+	 qrCuD7sDC8XwtJeO4krNlTQiyNl+Y36FM6705dZlZ0tGRJsB+0fe5zNZYMyBAmvCXK1Xc
+	 /vj4ZxyyQS6MHQY7J/u9dWPfP4SQgBiqW9Y9fODZpFrvzgnGpFt4+1r8Jwt6hzQK6CB0t
+	 qzPiYvNtOb6r+RxLU7IgrhYJnTfgIra/EYODX8D8k94cBdYAVz3DkFgGOasYP9+JM4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546349;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=GAFlP952Ft+6Yj3YVq9mPvdODS/ZcqMkDcgMsmPQ9Pc=;
-	b=j2gpyU7mWbuuLYSPzZyjCQj4T6qKmd+CkxkBT5Mc6b+fBdKQDfoVsYmyifmEmg1k3in4
-	 fHHgS4Tfmm+CGCnwZpAE+FKVTivnqhh6Kod/8jqeG0quyOq3DprSNC1pW2TOM+6MqBIk/
-	 aqY+mqYDiYU6PEEP8sTEDs+INXQYrVrOACdZZwztFtra57d1qQzWTsKdm+2NcAIKmwgIA
-	 qn99jh4FZrRjtozWiNA049hPPvqhQJtynsPGatNZr0flC2w5O4f3uIDMK4Vs+eMeaAEE6
-	 /ojTegHe2UETq3a8Ehgk25a+gVupu985fvkRF6s4ZZv/eO2RaxXOfoUn+42JAwl4ujA==
+	bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
+	b=SeCL87foPnXrc0ko5jBQ8e5DPyAvGyf6B6julG1+QEsjsAhCZy/KnOhQtWrV/iSz/TYq
+	 NAXhcw7SIFagKxCNxPsIj3DXarAuSb/4SvPrnGo549JD9EbntCKJshyjQ1PLMOeo6qBtc
+	 XjJnUpdoSV/MLOP8A1mrmWOuyf6FISsCG0U88tANwiNnlEDgy7ILNayzYbiWQ4JCwOc8q
+	 TD0xBgWGXd+JEHPeFKnExto3KVR2GhVYqb2cDGEO/VYllbJJfcIiqXzsHl7XWS5Pwpa/t
+	 vRfwnvcOET8Z8AV7xU/3nrbkn+m1dRvO0fmD+DwkXUx6ZwKV51Ck7NsSwHmvRxIHzhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SOGMWkQI;
-	arc=none smtp.remote-ip=209.85.214.226
-Received: from mail-pl1-f226.google.com (mail-pl1-f226.google.com [209.85.214.226])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="HqMA/4qS";
+	arc=none smtp.remote-ip=209.85.214.225
+Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6F9606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6F9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA88F606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA88F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SOGMWkQI
-Received: by mail-pl1-f226.google.com with SMTP id d9443c01a7336-2f04ad2c46dso12278885ad.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:37:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HqMA/4qS
+Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f04fab527eso21940245ad.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:39:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546257; x=1797151057;
+        d=1e100.net; s=20260707; t=1796546348; x=1797151148;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GAFlP952Ft+6Yj3YVq9mPvdODS/ZcqMkDcgMsmPQ9Pc=;
-        b=pcJ2eRusg6lLGNyNYmd91HAzZikRdyUMNuAN1/duaaaqKoAX++5f3XnYi7IyqKBotK
-         V4ZV+QiWMSRPzFWs6A7q+LNXuPjknKv8tnIXSaFfpPAuRmU7fdzZsS8OhMoV8HoirxCU
-         ZyO++PlZwGBBbfcCt0viEBIzSQjjhVWq3eEWv3m56vABDddeo9X9jYSch2X6sLrsm3Y/
-         Uq+tfpOyF23KG0NtlGJzr9sv1iw/FiAe0VQvUpQl0rPzrB9PjZ2uXPShUPx7FJJlYnwG
-         F3HU6Ux/40rJHGCgrQSZdpeWQuGrnWNJ40diXVhnu1AVWHcUa/PhOQ0Za7JgA8mexDBt
-         PxTg==
-X-Forwarded-Encrypted: i=1; AL+hErGHCe7yWl0qPL0gHwH+ulp7Va2QuFp67C/z41hAZwkrrD7vk9GicKx3pKmy7LvbHGgxAj+2CYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqJCbEbDaG+3/L8Xk3qCiuvj0bSw6DY8DB1NwOBerphrVeCJAD
-	WdBsQpxaqpABr7zwSnMuIRaqrjxgSQ2n8jxT7uX4XpRrKryy7veELHe6dPgeQ80TENizcSFglNe
-	E3y+K5a3RFBcpl3ZYLnYoUCBqMUolufnkpiVkBkexsNAcfE5tDyPeWxle6z0yf2bH0Kfedbs/H1
-	gPLOVzYL4NjBaWTZlkV2v4CJlrBw7S2xK7Q5XjulLd5PYsqCJEwdDXAMUqWvy+a4GFJ/BtjM9v3
-	QSBAhP1jw==
-X-Gm-Gg: AZFdTZfap2OtHJtTLN73YkRKmEc0i1TW+WSBVAdi3bcsOqIGovDaP0ixCLvXxnFgObb
-	FDGnpXJNObd4IknSrDhtbkpph4GK1z8CrhHsB0oXf2UT7lz0GKTcoCNhphx4XD8UTDPQAD5wRLi
-	Wtu+S96H4STT9jTMTz+/Brd6iSBNcKDa548nPJkCGcim5RWaMXl21OoLLhA7iiu/etdfRtwZ1BM
-	etVOiGCbsUS4UA58TnXmGgIp9w6LHYzwMw2XCmKB+q8Qaneh3lkaLO0JN9plMVnz0HtrbxX4TMj
-	4Y7gDluVC1jizUJ8bScPYdhtu+nm2gv1bLnL7iD+356Ys9LhsWABejSVLz30xWtO+kTwtwwGmy4
-	708TYSiqL4IboSHJ7gC/fqzWuC4SRSHOSpe7Kw7odGFe7Og8iX8WMobnW5jiFE0lhnBqWIA+Pce
-	82lGYnZ92LAkP4O3kcWX2as6hLgjyLl6J5qg==
-X-Received: by 2002:a17:90a:d2cf:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b5e0692d36mr6755161a91.18.1796546257409;
-        Sun, 06 Dec 2026 00:37:37 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b61662d717sm1278631a91.1.2026.12.06.00.37.36
+        bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
+        b=YRfYXpdV6DieJkAcsQu2iO9dgg352P2zcsTBKmPJdwDr4BXV1zzdA05fC/5TnZBvMl
+         LrRC6CFh4Ta/BIyrjg14G0c22pKox/yVtJsMUCz4IC8rM1JfvL/yz6HN6eqvPed6YjTT
+         brO/ZjYsd2dnU08kzvSenEBexYakH8sI6KZ2kI4Y+/Bm/w/7DGmCxQpNjCBNTZPNC67/
+         LftltcgEKt6aaltlCgvGyBm0u2UdXKLAy4C2bHA30yRbLszrY4YF6nVhHn8J0ZQwvnPc
+         l8tzi35eqgvdOeYH/BLlSnfNLXM0ZwIkSb0vrjE3gVqlhb49Vv2braSw6COxkFmXtC2d
+         hGhA==
+X-Forwarded-Encrypted: i=1; AL+hErGAHLBkjinALoArDeaISHUcmURXEVMTdRd1daVNIaisNqTNDq3XopTqnlkVkQUDSCFI/h/Rygs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJlmuopXdHcy4OzDnv+66oxLhakJNhzhitJgmXk/xE0POQ6RZV
+	qPwX1WFQN5HDf1K8U7ZQEEKYtjsODjG5m4VxxNYYbjLnjV8yGDwSSib88KoWixuuTNGC/lsf0aY
+	YNa335pXj+t5kH8HAK5UaAHOd2W+N55IpxQZNUccGZN53poeFHKC2VAYLM2OhIr0uzvkENr/BfA
+	mxBxT9VdpK8288gfbe6ZglLq8MulHjQS/oB/8R6WRgKyxWu7iVOAf67TwaSokYcZOipSLCpV4R2
+	ErZa6SzYA==
+X-Gm-Gg: AZFdTZfaw9lK5mfp8pIx5hOgnO2gbFbVNglYh6KDyWd1ZhjV0yWjk0gNKSJxvOaTXLj
+	BI0VTEFLNWCbcBD+YdcFeNg9rxzvQQeFBXkcbHcnoPDVgUot/86wC6umPJHkgyhrinKWS8H0O0R
+	kPVuD55gQse8TLbBwl0oulqnvMSFBI7u/K6lex17J87x1+BalexpVurHpiT9UoG76UGTXKHj9Sk
+	CDMV+NLxR6t0yTHy/Pl2vlRReeoPVMEyUo/zI36o+5rbDVZxlDHSLHTIvgfe17Gz5HBN9f6P9Zg
+	1HorIh7QMXqVbyT7ZOme0WNZLaYlUu0jc56y2YUdxj13rMtOWQH4pwTL0Mgb1LTggojso3KQ4i9
+	7TkEpsgkRRZSK5lECD4+eQ2GBbNM7DzkcMtkHREeE0fMnwJxuLh+H2CeZRx0rvCXDaEmKXi0SnH
+	cLLJ/8vx7aG87cPmydFPmYdxppb2U2J4n6hA==
+X-Received: by 2002:a17:903:8c5:b0:2ed:3d74:b640 with SMTP id d9443c01a7336-2f1ba23655bmr72634155ad.59.1796546348139;
+        Sun, 06 Dec 2026 00:39:08 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-27.dlp.protect.broadcom.com. [144.49.247.27])
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f1bc8419a2sm415165ad.18.2026.12.06.00.39.07
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 06 Dec 2026 00:37:37 -0800 (PST)
+        Sun, 06 Dec 2026 00:39:08 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f011f4a9dfso1764088e0c.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:37:35 -0800 (PST)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-99939c0007cso414500241.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:39:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796546255; x=1797151055; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796546347; x=1797151147; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GAFlP952Ft+6Yj3YVq9mPvdODS/ZcqMkDcgMsmPQ9Pc=;
-        b=SOGMWkQIesN3F2Ye5NaiOSbhwvgCJsnkfgdN/Nsd5Z1odDiRY+kBtFkJ2I/z8WEXRf
-         CzjxA0mqe25ay7Er7rTPL57yYzdrVFFMZZiaLx7SkQNVoFhHuJDJQyp3SXg6lZNeNk2j
-         Q4Ngzxor9e0v4cYRsLQ+GxIt40SWsYQhSP7Jk=
-X-Forwarded-Encrypted: i=1; AL+hErFHerJapy8rkIlcRtX0i5TcYAzDptRIa0D0t9wIJ83NH29B3UE4nSZxfLcqjkGUAyK5OxCkdOI=@vger.kernel.org
-X-Received: by 2002:a05:6122:509:b0:5f0:147e:a89 with SMTP id 71dfb90a1353d-5f01cfc2be4mr6730779e0c.15.1796546255495;
-        Sun, 06 Dec 2026 00:37:35 -0800 (PST)
-X-Received: by 2002:a05:6122:509:b0:5f0:147e:a89 with SMTP id
- 71dfb90a1353d-5f01cfc2be4mr6730765e0c.15.1796546255061; Sun, 06 Dec 2026
- 00:37:35 -0800 (PST)
+        bh=rTgezwAOLB4rOyhixmaeSZ8MU/LAQB/IWD+N643UuIs=;
+        b=HqMA/4qS3DcZTS9aANpqy3hbMcqcc3poX4WUscW2QemOz6IgNv3Pj2gFejst3kPm7u
+         riamVc8Qjbvk/sBUzv8J30xhhU9mtVNfpIonwAjWyrOkaPPY+I4KVrKcoT4QH+C/yhab
+         REeF3hDpY/9CUveHOkXfnLNFAcmZZSrZWlx44=
+X-Forwarded-Encrypted: i=1; AL+hErECRu9XOOhGRkKk+ZLrNBNRqk58CI8/p6rxLF5IPiHUnDF8ZVGhRl6B0UzslhF+5tTthLmTXj4=@vger.kernel.org
+X-Received: by 2002:a67:e115:0:b0:7da:dbbb:2e37 with SMTP id ada2fe7eead31-7daec7badd1mr4965854137.16.1796546346781;
+        Sun, 06 Dec 2026 00:39:06 -0800 (PST)
+X-Received: by 2002:a67:e115:0:b0:7da:dbbb:2e37 with SMTP id
+ ada2fe7eead31-7daec7badd1mr4965846137.16.1796546346326; Sun, 06 Dec 2026
+ 00:39:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,13 +98,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201132011.2705569-4-vikas.gupta@broadcom.com> <179648197443.3146.16431511104934574498@kernel.org>
-In-Reply-To: <179648197443.3146.16431511104934574498@kernel.org>
+References: <20261201132011.2705569-6-vikas.gupta@broadcom.com> <179648197746.3146.17151739096735720714@kernel.org>
+In-Reply-To: <179648197746.3146.17151739096735720714@kernel.org>
 From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Sun, 6 Dec 2026 14:07:22 +0530
-X-Gm-Features: Aa3M54ofKB0MKA0VSFCUS8hCtP9XK_pSwKMyfPS-rRKsGLbBUzRlz-V0ClAGB_s
-Message-ID: <CAHLZf_vm7qFPWd6FRHoDCMT_PZEk8G3imm50imVAOGeCmnOT6Q@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 03/10] bnge: add helper functions for multi
+Date: Sun, 6 Dec 2026 14:08:54 +0530
+X-Gm-Features: Aa3M54pqf7Qt25ncCtw7p6fNh7p_am4J8csxjzuKnmKu_HfYBZeWUHclOKXMcqE
+Message-ID: <CAHLZf_vRgPf-ExvHNa7nh8KVLeSTv-ErDFv66XsCQt+rZ_CGXw@mail.gmail.com>
+Subject: Re: [PATCH net-next v12 05/10] bnge: add ethtool support to manage
  RSS contexts
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
@@ -115,19 +115,19 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
 	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000006707150661f30531"
+	boundary="000000000000d8b7de0661f30a8d"
 
---0000000000006707150661f30531
+--000000000000d8b7de0661f30a8d
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Sat, Dec 5, 2026 at 8:16=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
 e:
 >
-> Thank you for your contribution! Sashiko AI review found 4 potential
+> Thank you for your contribution! Sashiko AI review found 1 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 4 =C2=B7 Low: 0
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -137,199 +137,118 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [Medium] Baseline decision is FALSE: it is fixed later in the series
->   and never reachable at any commit.
-> - [Medium] Baseline decision is FALSE: the speculative precondition is
->   disproven and the code is fixed later.
-> - [Medium] Baseline decision is FALSE: it is fixed later in the series.
-> - [Medium] Baseline decision is FALSE: it is fixed later in the series
->   and never reachable unlocked.
-
-I understand the highlighted items. The series is bisect-safe, no
-commit is broken,
-since each helper is unreachable until the patch that wires it up
-(which adds the
-matching guard in the same patch). We'd prefer to keep the
-infrastructure-then-wiring
-split in this series.
-Also, no issues were reported against this patch in v10 (link below), and i=
-t is
-unchanged since that revision.
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-=
-1-vikas.gupta%40broadcom.com
-
+> - [Medium] In bnge_refill_dflt_rss_ctxs()
+>   (drivers/net/ethernet/broadcom/bnge/bnge_vnic.c), the driver calls=E2=
+=80=A6
 >
 > --
 >
-> bnge: add helper functions for multi RSS contexts
+> bnge: add ethtool support to manage RSS contexts
 >
-> This commit adds helpers to modify, restore and delete user-defined RSS
-> contexts. Each context is backed by its own VNIC. It also moves the RSS
-> table and hash key allocation into a new bnge_alloc_vnic_rss_table()
-> helper, so the next patch can build the ethtool commands on top of it.
+> This patch adds create, modify and remove ethtool callbacks for additiona=
+l
+> RSS contexts. Each context is backed by its own VNIC with its own
+> indirection table and hash key. When the RX ring count changes at open,
+> contexts with user tables that no longer fit are deleted, and contexts th=
+at
+> use the default table are resized and refilled.
 >
 > > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/n=
 et/ethernet/broadcom/bnge/bnge_vnic.c
-> > index d98a6196c859c..a44971a7c74d3 100644
+> > index a44971a7c74d3..7d587290c33ab 100644
 > > --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
 > > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> > @@ -129,3 +129,116 @@ int bnge_alloc_rfs_vnic(struct bnge_net *bn)
-> >       vnic =3D &bn->vnic_info[BNGE_VNIC_NTUPLE];
-> >       return bnge_alloc_and_setup_vnic(bn, vnic, bn->bd->rx_nr_rings);
-> >  }
-> > +
-> > +void bnge_modify_rss(struct bnge_net *bn, struct ethtool_rxfh_context =
-*ctx,
-> > +                  struct bnge_rss_ctx *rss_ctx,
-> > +                  const struct ethtool_rxfh_param *rxfh)
+>
+> [ ... ]
+>
+> > +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
 > > +{
 >
 > [ ... ]
 >
-> > +     if (rxfh->indir) {
-> > +             u32 i, pad, tbl_size =3D bnge_get_rxfh_indir_size(bd);
-> > +             u32 *indir_tbl =3D bd->rss_indir_tbl;
-> > +
-> > +             if (rss_ctx)
-> > +                     indir_tbl =3D ethtool_rxfh_context_indir(ctx);
->
-> [Severity: Medium]
-> Where does the hardware pick up this per-context table? At this commit,
-> bnge_fill_hw_rss_tbl() only handles the ntuple VNIC and the global table:
->
->     if (vnic->flags & BNGE_VNIC_NTUPLE_FLAG)
->         j =3D ethtool_rxfh_indir_default(i, bd->rx_nr_rings);
->     else
->         j =3D bd->rss_indir_tbl[i];
->
-> A context VNIC programmed through this path would get the default table,
-> not the one written here:
->
->     bnge_setup_vnic()->bnge_hwrm_vnic_rss_cfg()->bnge_fill_hw_rss_tbl()
->
-> None of the new helpers has a caller yet. The follow-up patch "bnge: add
-> ethtool support to manage RSS contexts" adds BNGE_VNIC_RSSCTX_FLAG, a
-> vnic->rss_ctx back-pointer and the matching branch in
-> bnge_fill_hw_rss_tbl(). So this does not look reachable at any commit in
-> the series.
->
-> Could that branch be added together with this helper?
->
-> > +             for (i =3D 0; i < tbl_size; i++)
-> > +                     indir_tbl[i] =3D rxfh->indir[i];
-> > +             pad =3D bd->rss_indir_tbl_entries - tbl_size;
-> > +             if (pad)
-> > +                     memset(&indir_tbl[i], 0, pad * sizeof(*indir_tbl)=
-);
->
-> [Severity: Medium]
-> When rss_ctx is non-NULL, can this memset() write past the end of the
-> context's indirection table?
->
-> pad comes from bd->rss_indir_tbl_entries, which is the size of the
-> device-global table. ethtool_rxfh_context_indir(ctx) points into the
-> buffer that ethtool_rxfh_ctx_alloc() sized as max(indir_size,
-> ops->rxfh_indir_space).
->
-> In the series this is covered. "bnge: add RXFH ethtool support" sets
-> .rxfh_indir_space =3D BNGE_MAX_RSS_TABLE_ENTRIES and .rxfh_priv_size, and
-> its only caller passes rss_ctx =3D=3D NULL. "bnge: add ethtool support to
-> manage RSS contexts" then changes the check to "if (pad && !rss_ctx)".
->
-> Should the !rss_ctx check be part of this helper from the start?
->
-> > +     }
-> > +}
-> > +
-> > +void bnge_del_one_rss_ctx(struct bnge_net *bn, struct bnge_rss_ctx *rs=
-s_ctx,
-> > +                       bool all)
-> > +{
-> > +     struct bnge_vnic_info *vnic =3D &rss_ctx->vnic;
-> > +     int i;
-> > +
-> > +     bnge_hwrm_vnic_free_one(bn->bd, &rss_ctx->vnic);
-> > +     for (i =3D 0; i < BNGE_MAX_CTX_PER_VNIC; i++) {
-> > +             if (vnic->fw_rss_cos_lb_ctx[i] !=3D INVALID_HW_RING_ID)
-> > +                     bnge_hwrm_vnic_ctx_free_one(bn->bd, vnic, i);
-> > +     }
->
-> [Severity: Medium]
-> What sets the INVALID_HW_RING_ID sentinels for a context VNIC? struct
-> bnge_rss_ctx lives in the zeroed ethtool private area. Nothing in this
-> patch sets fw_vnic_id or fw_rss_cos_lb_ctx[] to INVALID_HW_RING_ID.
-> That means this function could send VNIC_FREE and RSS_COS_LB_CTX_FREE
-> for firmware id 0.
->
-> vnic_id is also left at 0, which is BNGE_VNIC_DEFAULT. As a result,
-> bnge_hwrm_vnic_alloc() called from bnge_hwrm_realloc_rss_ctx_vnic()
-> would set VNIC_ALLOC_REQ_FLAGS_DEFAULT for a context VNIC.
->
-> Nothing calls these helpers yet, and the problem is fixed later in the
-> series. "bnge: add ethtool support to manage RSS contexts" adds
-> bnge_init_vnic_mem() and sets
-> vnic->vnic_id =3D BNGE_BASE_VNICS + rxfh->rss_context before any HWRM cal=
-l.
->
-> Could that initialization be done in this patch instead?
->
-> [ ... ]
->
-> > +void bnge_hwrm_realloc_rss_ctx_vnic(struct bnge_net *bn)
-> > +{
-> > +     u32 tpa_flags =3D bn->priv_flags & BNGE_NET_EN_TPA;
-> > +     struct ethtool_rxfh_context *ctx;
-> > +     unsigned long context;
-> > +
-> > +     xa_for_each(&bn->netdev->ethtool->rss_ctx, context, ctx) {
-> > +             struct bnge_rss_ctx *rss_ctx =3D ethtool_rxfh_context_pri=
-v(ctx);
-> > +             struct bnge_vnic_info *vnic =3D &rss_ctx->vnic;
-> > +
-> > +             if (bnge_hwrm_vnic_alloc(bn->bd, vnic, bn->bd->rx_nr_ring=
-s) ||
-> > +                 bnge_hwrm_vnic_set_tpa(bn->bd, vnic, tpa_flags) ||
-> > +                 bnge_setup_vnic(bn, vnic)) {
-> > +                     netdev_err(bn->netdev, "Failed to restore RSS ctx=
- %d\n",
-> > +                                rss_ctx->index);
-> > +                     bnge_del_one_rss_ctx(bn, rss_ctx, true);
-> > +                     ethtool_rxfh_context_lost(bn->netdev, rss_ctx->in=
-dex);
->
-> [Severity: Medium]
-> Which lock protects this xarray walk and the erase? On failure,
-> ethtool_rxfh_context_lost() calls xa_erase() and kfree() on the context.
-> It also warns unless rtnl or dev->ethtool->rss_lock is held:
->
->     WARN_ONCE(!rtnl_is_locked() &&
->               !lockdep_is_held_type(&dev->ethtool->rss_lock, -1),
->               "RSS context lock assertion failed\n");
->
-> This loop does not take rss_lock. With request_ops_lock, the caller may
-> not hold rtnl either.
->
-> There is no caller at this commit. "bnge: add ethtool support to manage
-> RSS contexts" wraps the loop in mutex_lock(&bn->netdev->ethtool->rss_lock=
-)
-> in the same patch that adds the caller in bnge_open_core().
->
-> bnge_clear_rss_ctxs() also walks the xarray without rss_lock. That one
-> looks fine: it does not erase entries, and its only caller,
-> bnge_close_core(), runs under the netdev instance lock.
->
-> Would it make sense to add the rss_lock locking here, where
-> bnge_hwrm_realloc_rss_ctx_vnic() is introduced?
->
+> > +     if (resize) {
+> > +             if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
+> > +                     dev_warn(bd->dev,
+> > +                              "RSS contexts cannot be resized to %u en=
+tries\n",
+> > +                              tbl_size);
+> > +                     return;
 > > +             }
+> > +             ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
 > > +     }
-> > +}
+> > +
+> > +     mutex_lock(&bd->netdev->ethtool->rss_lock);
+> > +     xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> > +             if (!ctx->indir_user_size)
+> > +                     bnge_set_dflt_rss_indir_tbl(bd, ctx);
+> > +     }
+> > +     mutex_unlock(&bd->netdev->ethtool->rss_lock);
+> >  }
+>
+> [Severity: Medium]
+> Will user space get a stale indirection table in the RSS notification
+> here?
+>
+> ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
+> before it returns. At that point each table has only been resized in
+> place:
+>
+> net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+>     ...
+>         xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
+>                 ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
+>                                     ctx->indir_size, new_indir_size);
+>                 ctx->indir_size =3D new_indir_size;
+>         }
+>         mutex_unlock(&dev->ethtool->rss_lock);
+>
+>         xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
+>                 ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
+> }
+>
+> rss_prepare_ctx() copies ethtool_rxfh_context_indir(ctx) into the message
+> when it is built. So listeners receive the table as spread over the old
+> ring count.
+>
+> The loop after the resize then rewrites the default-table contexts with
+> ethtool_rxfh_indir_default(i, bd->rx_nr_rings) and sends no further
+> notification. bnge_hwrm_realloc_rss_ctx_vnic() programs the hardware from
+> the refilled table, so the last RSS_NTF matches neither the context state
+> nor the device.
+>
+> For example, if RX rings drop from 100 to 60, the table shrinks from 128 =
+to
+> 64 entries. The notified table holds entries 0..63 of the i % 100 spread,
+> and entries 60..63 name RX queues that no longer exist.
+>
+> bnge_reserve_rings() already follows the opposite order for context 0:
+>
+>         /* Notify only now, so the notification reports the new ring coun=
+t
+>          * and the reset indirection table.
+>          */
+>         if (indir_lost)
+>                 ethtool_rxfh_indir_lost(bd->netdev);
+>
+> A related case: when the ring count changes but the table size does not,
+> no resize happens. The default contexts are then rewritten without any
+> notification.
+>
+> Would it work to refill the default contexts under rss_lock before callin=
+g
+> ethtool_rxfh_ctxs_resize()? The other option is to send a fresh RSS_NTF
+> after the refill.
+
+This isn't something the driver should handle =E2=80=94 it belongs in the g=
+eneric/core
+ layer rather than in individual drivers.
+
 >
 > --
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
 set/20261201132011.2705569-1-vikas.gupta%40broadcom.com
 
---0000000000006707150661f30531
+--000000000000d8b7de0661f30a8d
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -422,13 +341,13 @@ IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
 bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
 dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
 bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIKm2YCtEsd2y
-qMdQPvby5gzjMSNWr2JSImzf06XSSJn7MBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIwNjA4MzczNVowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
+Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIKol5X2EFsdm
+2uPOk6iELhhU2b+qXdhWKukXnx1l7vvFMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
+hvcNAQkFMQ8XDTI2MTIwNjA4MzkwN1owXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
 YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBAA5n573+ZY4BegFo30PMuPgAWNIt0UiZ5wvsReswG3rxa6fL
-1upadCi+fG9TxjNTDhc7dIAO23IXvzUt6mslsXB87NiRIEQzX6mQK63VXPNlBeQmvU1vxK1278Ep
-XCRNCUagAeBMPWtYtc9VNteIhOjXtrxsvAgW8L6376d5VKxsV8JXgQL0e2/wY24umioJMV0Upq0F
-iX2l1tpo6dh8byjlKMpVziHWhG298gsEjujmlEpsW642ITTJlvQqN2LoFBUCxfb2X+dFrThvuQ5Z
-dw52a4hGUAv56Dc1l5pfpTwlBR2i6kzKHxTOosfRmuRrnP2i54uLFNsfbLgra7VGqBM=
---0000000000006707150661f30531--
+BAIBMA0GCSqGSIb3DQEBAQUABIIBAKMbV46Z9+nd+mdjUHSfkxQm0Yqfpg+0gn4xug6awijERSuI
+xVRfSq8KTZHQC/xyjYVaGa4edXMSxb465neT1YBQTFgDise5RDFcFbxbFdnQKNsriF3ZCdoAA6C3
+stu287b48usGiaOWeBw0nm+UHKAC7EJBdUbZGS9oEWxLQPl9NPbL1Dwn5iNH0n/qPgYG17F9RDBi
+Q0qfTmixGeO/P7rR00rrrzM1GupwE57HAyBnTOTIH2fTFRMfkJuLOEj7VdTY1dj71ngHP0zYkcfv
+JjRRMCvVYTbf3pXx5Wm0fd4fy+pmFeW0Guo7Vuv46M6pkRRiWKGuHKabWw50zhEQpto=
+--000000000000d8b7de0661f30a8d--
