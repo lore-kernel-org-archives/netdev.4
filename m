@@ -1,76 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525761;
-	b=NowqpAq/YsnB+EO0PK3licnG3Pp1U8n+eUr7FeiSSFYloDdlK/1UY8BtqFG3I4p4pHkF
-	 lOU8O6DPCuJA9JI7mo+Ndxq4pOjHcdJtGYGHZhkvRPThOoK78EP9LeUglMRQaT6oXcwQA
-	 4l+TdbbKBIqoeW0az5KWuBcRB//rAgZBSE5+cwmQfNbBFlPNFPflYPtJtBXnvvbvPTWOh
-	 LS5KLMQbgbTn992JnFRBgKRvkDO0bqSnQfwzQ0z8v7kSvHJ6cUhcD+zolE7AN48cLp2Ip
-	 F3Ki/TLmBquHZq8kG4SzJwe58e/Tl6k/ApiHwJGbL0lHH1a9rP345Wl4OlIqWMgn7oA==
+	t=1796525820;
+	b=Kqn1baiWMNvxghVzthBMDHlmExd0tbUPaQn7biSJOmDaa/GTCO5ZaRPP4xfT5Zafbu3q
+	 3uIh/eA5fB8M4M7GSzlcwV7tlSAgbiNrhL7ELjmSq9siPIgm192gCtH2Epz96UZomvFy3
+	 A5Vls1a3xkAvvo3kPFbrPb7zVvhmPawPngeHvBGdseYAUEYNx2Q0NiYdTDvS6xTcJNo6J
+	 HHGYWYDlVj22lKgK+RRujjnEPf3NYyaBBOMWuzlLNcXxIZbRC8YGjEAEJXEiAO0mIeiHN
+	 AOhsbUnv6A6DPlOWiId3gCpbtgiQN1WH7jsBBQEjkKnghFSRnbd5WRFRpB2Uldl/T7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nzqi+pUAOnE7S9obrhUmQpHVxjAyz7MxkjASa11dpBE=;
-	b=2CKPhoqK4ZxfwoUMK3teojCSN7CDdsVLIQfIWahUFFa1aLNqztYiDL9n8rIL4dQ53riy
-	 n4L0Yy7oPuF4S4509oCW7CbyfNcgThOBDA8ZiuvAC4ejytiPnP7RUkNQltzDQ6EjnX1RZ
-	 SUr4f2dF8TtTvXTFaAzVHIio2X94vXP+mlLOYOULG60yzAu3x2BLH1bxI2qc79/Y4D8G0
-	 yK2njfSjYoZfQ8EzanJDIfwtL6thn6mUuSWFjU1tYgosUSJy7yqygyTAvKzLoOJAqkqVE
-	 IeEEqvR++hOZgUqq8lMt8THBHM3qtW8SKe9wcRNPkzoursSE6OAd3aEt2kkQcYVniHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525820;
+	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Transfer-Encoding:
+	 In-Reply-To:Date:Message-Id:User-Agent:X-Lms-Return-Path:Content-Type:
+	 References:To:Cc:Subject:Mime-Version:X-Original-From;
+	bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
+	b=1K4sf2nJQV/DvRSuaaft1q5kwD1OLsLNeLSdshDJqvr7jiNN3rnwsvtrx2aeavoFF1PW
+	 4IWYGNtf9WDYxRgyhXIEi2Hxs054wGIfX21FijnnHNg6IH2ReQrkbxg+pO2SIed+IOaqY
+	 S1NR4zG0i9LJgZ0uDhUzGKHGbRX5IHz993wE8Ld5C7dIgUZNGLVmU2iegYgvRLi3KqpiX
+	 Bgk9KWSPAc/fkXdOeXeu/ML6gYTAz/JHwX74l0OhWwtm+9pifAszjDKk+Hwt+4tj7Fuoz
+	 XdW99HdqPNveLlvCUZwKwDZXsmculBWKquzYuvSeEWS1EQzWSg8mtAkJ2WxSnL2j3Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CgU0zoYs;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W;
+	arc=none smtp.remote-ip=209.127.231.36
+Received: from va-2-36.ptr.blmpb.com (va-2-36.ptr.blmpb.com [209.127.231.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858E5606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858E5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35195606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:56:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35195606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CgU0zoYs
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-91256a7b7b3so35804906d6.2
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 18:56:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796525760; x=1797130560; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nzqi+pUAOnE7S9obrhUmQpHVxjAyz7MxkjASa11dpBE=;
-        b=CgU0zoYsFJcBYTm10z1/tvlxBXoLnDYpsWdThL5Oy+1mnCIFsllphONxOFd6GmBjCH
-         +mU4p249BlDRZ3i965OtigDGNZjKVJWivof/gb+A/FLpr3RXN7BLyybF7FopqELOuNp3
-         mhgRyHG9Se6TF5XSK0HoBWcM01+9vTI1kBIUpNJdkmfeWwhO7N1XJeBivhaq0ulBXzIX
-         4F+6Hm/F6Ut1kWhCURjq1s0quf+3a0Nsr4uo4a/vdAqzIZz4Sos8UH+97r9GTR9CJugk
-         X9JhL0hMnQesHI2FK3uDWxudv1owS8VQCnbhg9W295oozbLR+q5bqPdXIg5gG1EkJiKR
-         vuew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525760; x=1797130560;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nzqi+pUAOnE7S9obrhUmQpHVxjAyz7MxkjASa11dpBE=;
-        b=E6bdrztt3QVaPcCSzNnzNUKnLztvgjsZnPlQQ++IsBnpI0zzgPPLUlGHFYV5BGbjB0
-         iVfxCSsGcqmHEZFRh79bgfHKUTxRjDPrcsBj/4CP/ySbhah0sxNfaUPUsoZ/J/1E//Cc
-         zVBTUcs5gykdOtk4KzCldnr3SU/PllaELUfIk+hmSX3egJutQ4o8L/sWoKrptiCLNqvc
-         cBzliqw/BkrNIrsS9qKc8i/8GyPWI3yEup1Gkmww+gJ9HP3du0LGTtcBjLgHXosOQ5TW
-         sxGHjbuyV5N2BZEkUL7eFaBZhL7JjnQCF3Ty6ggMPXX15Yx5QTqstpCaa7oY91UW2SOR
-         2llg==
-X-Forwarded-Encrypted: i=1; AL+hErGKBeNxUrWTjcond7UQbjhWPLS4mc2IQHG3FwwGC/y+pHzxhJQITj1tRcIoLqtT/SgChlrpKLY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFg2YZcnlf3m0HKqBKGFGoHnf83ziRcoy6JxZA87gQ8WYxKClZU
-	and5tKV9VxI8i5f6QIC7G0QH3dMVA33RtvJ5C/d0lLhXb/ACZ7vsj8tz5eJD8Z+9YtW0C6Zu+ho
-	kkNTMNWakYw==
-X-Received: from qvoa4.prod.google.com ([2002:a0c:e904:0:b0:921:c527:e9f9])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2507:b0:921:346e:3b56
- with SMTP id 6a1803df08f44-921e24676ecmr98544756d6.21.1796525759837; Sat, 05
- Dec 2026 18:55:59 -0800 (PST)
-Date: Sat, 05 Dec 2026 21:55:59 -0500
-In-Reply-To: <20261128185520.852955-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key, unprotected) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=OlVpCA0W
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796525810; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Z9UtwOAbHqR9lXZmGStv7SaHwrC57997udWurmBVP7s=;
+ b=OlVpCA0WFUlrbwKVIopHdS3R6Qoow6d5ELhwYQobPfsZCGJCc1wXJEql01vHOk7WbDyh64
+ F7K9vHT1jbRv6zBs5HaLy3nkmq8dg3JvM1kkoduiiwQz//c70ljQ6B3l0tDWyT5DQJnivF
+ ipKKraWuTOWywsUoHLmlypZcvG0BHxXlC7MYslyuPiXhbr4cDGnRNSx4LlETWq00Pnb2FA
+ BJh2wllOkA9ksEcirrXabuHLT/XndcPhm+Jd5Ccqk9/lOrNzjaoAZJk0yYJI+tQt7c/Ldc
+ IEIRswm73CPEfKSUL4oqy02XwNWoLKSPam1HwV/QRok9cOK1sx7p54mXE0gNdA==
+From: "Xin Tian" <tianx@yunsilicon.com>
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 10:56:47 +0800
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179579506923.3135.15582286060392761620@kernel.org>
+Date: Sun, 6 Dec 2026 10:56:41 +0800
+Message-Id: <df750d7d-f51f-423e-8ad8-e08023dfc75f@yunsilicon.com>
+User-Agent: Mozilla Thunderbird
+X-Lms-Return-Path: <lba+26b14cef0+1ca0ed+vger.kernel.org+tianx@yunsilicon.com>
+Content-Type: text/plain; charset=UTF-8
+References: <20261126145711.70868-2-tianx@yunsilicon.com> <179579506923.3135.15582286060392761620@kernel.org>
+To: <netdev-bot+sashiko@kernel.org>
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,141 +69,216 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261128185520.852955-1-julius@bairaktaris.de>
-Message-ID: <willemb.102ceb782eaf0@google.com>
-Subject: Re: [PATCH net] net: dsa: tag_8021q: clear the context when
- dsa_tag_8021q_register() fails
-From: willemb@google.com
-To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew@lunn.ch>, 
-	Vladimir Oltean <olteanv@gmail.com>, netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Pawel Dembicki <paweldembicki@gmail.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
 
-SnVsaXVzIEJhaXJha3RhcmlzIHdyb3RlOg0KPiBkc2FfdGFnXzgwMjFxX3JlZ2lzdGVyKCkgcG9p
-bnRzIGRzLT50YWdfODAyMXFfY3R4IGF0IHRoZSBuZXcgY29udGV4dA0KPiBiZWZvcmUgaXQgc2V0
-cyB0aGUgcG9ydHMgdXAsIGFuZCBvbiBhIGZhaWx1cmUgZnJlZXMgdGhlIGNvbnRleHQgYnV0DQo+
-IGxlYXZlcyB0aGUgcG9pbnRlci4gZHNhX3N3aXRjaF90YWdfODAyMXFfdmxhbl9hZGQoKSBhbmQN
-Cj4gZHNhX3N3aXRjaF90YWdfODAyMXFfdmxhbl9kZWwoKSByZWFkIGEgbm9uLU5VTEwgZHMtPnRh
-Z184MDIxcV9jdHggYXMNCj4gInRoaXMgc3dpdGNoIHVzZXMgdGFnXzgwMjFxIiwgc28gYSBsYXRl
-ciB0YWdfODAyMXEgVkxBTiBub3RpZmljYXRpb24NCj4gd2Fsa3MgdGhlIGZyZWVkIGN0eC0+dmxh
-bnMgYW5kIGNhbiBhZGQgYW4gZW50cnkgdG8gaXQuDQoNCj4gZmVsaXgga2VlcHMgcnVubmluZyBh
-ZnRlciBzdWNoIGEgZmFpbHVyZTogd2hlbiB0aGUgY2hhbmdlIHRvDQo+IG9jZWxvdC04MDIxcSBm
-YWlscywgaXQgc3RheXMgb24gaXRzIE5QSSB0YWdnZXIuIEEgYnJpZGdlIGpvaW4gb3IgbGVhdmUN
-Cj4gb24gYW4gc2phMTEwNSBvciB2c2M3M3h4IHBvcnQgaW4gYW5vdGhlciB0cmVlIHRoZW4gYnJv
-YWRjYXN0cyBhDQo+IHRhZ184MDIxcSBWTEFOLCB3aGljaCByZWFjaGVzIHRoZSBmcmVlZCBjb250
-ZXh0IHRocm91Z2ggZmVsaXgncyBDUFUNCj4gcG9ydC4NCg0KPiBUaGUgZmFpbHVyZSBhbHNvIGxl
-YWtzIHRoZSBDUFUgYW5kIERTQSBwb3J0IGVudHJpZXMgb2YgdGhlIGNvbnRleHQsDQo+IGFuZCB0
-aGUgcG9ydHMgc2V0IHVwIGJlZm9yZSB0aGUgZmFpbGluZyBvbmUga2VlcCB0aGVpciBzdGFuZGFs
-b25lIFZMQU4NCj4gb24gdGhlIHVzZXIgcG9ydCwgdGhlIENQVSBwb3J0IGFuZCB0aGUgY29uZHVp
-dCdzIFJYIGZpbHRlci4gVGhpcyBhbHNvDQo+IGhhcHBlbnMgd2hlbiBzamExMTA1IG9yIHZzYzcz
-eHggZmFpbCB0byBwcm9iZSBvbiBhIGJ1cyBlcnJvci4NCg0KPiBUZWFyIGRvd24gdGhlIHBvcnRz
-IHRoYXQgd2VyZSBzZXQgdXAgd2hlbiBvbmUgZmFpbHMsIGZyZWUgdGhlIENQVSBhbmQNCj4gRFNB
-IHBvcnQgZW50cmllcyB0aGUgZmFpbGluZyBwb3J0IGxlZnQsIGFuZCBjbGVhciBkcy0+dGFnXzgw
-MjFxX2N0eA0KPiBiZWZvcmUgZnJlZWluZyB0aGUgY29udGV4dC4NCg0KPiBGb3VuZCBieSBhbiBM
-TE0gcmV2aWV3IChDbGF1ZGUpLCBhbmQgcmVwcm9kdWNlZCBpbiBRRU1VIHdpdGggZHNhX2xvb3Au
-DQoNCj4gRml4ZXM6IGM2NGI5YzA1MDQ1YSAoIm5ldDogZHNhOiB0YWdfODAyMXE6IGFkZCBwcm9w
-ZXIgY3Jvc3MtY2hpcCBub3RpZmllciAgDQo+IHN1cHBvcnQiKQ0KPiBGaXhlczogZTA5NTQ5MzA5
-MWU4ICgibmV0OiBkc2E6IHRhZ184MDIxcTogYXZvaWQgbGVha2luZyBjdHggb24gIA0KPiBkc2Ff
-dGFnXzgwMjFxX3JlZ2lzdGVyKCkgZXJyb3IgcGF0aCIpDQo+IFNpZ25lZC1vZmYtYnk6IEp1bGl1
-cyBCYWlyYWt0YXJpcyA8anVsaXVzQGJhaXJha3RhcmlzLmRlPg0KPiAtLS0NCj4gSG93IGl0IGlz
-IHRyaWdnZXJlZDogYSBsb2NhbCBhZG1pbmlzdHJhdG9yIGNoYW5nZXMgYSBmZWxpeCBzd2l0Y2gg
-dG8NCj4gb2NlbG90LTgwMjFxIHRocm91Z2ggZHNhL3RhZ2dpbmcgaW4gc3lzZnMgYW5kIGFuIGFs
-bG9jYXRpb24gZmFpbHMNCj4gZHVyaW5nIHRoZSBjaGFuZ2U7IHRoZSB1c2UtYWZ0ZXItZnJlZSB0
-aGVuIG5lZWRzIGEgYnJpZGdlIGpvaW4gb3IgbGVhdmUNCj4gb24gYW4gc2phMTEwNSBvciB2c2M3
-M3h4IHN3aXRjaCBpbiBhbm90aGVyIERTQSB0cmVlIG9mIHRoZSBzYW1lIHN5c3RlbS4NCj4gVGhl
-IGxlYWtzIGFsc28gZm9sbG93IGFuIFNQSSBvciBNRElPIGVycm9yIHdoaWxlIHNqYTExMDUgb3Ig
-dnNjNzN4eA0KPiBwcm9iZS4gUmVhY2hhYmlsaXR5OiBmZWxpeCBmb3IgdGhlIHVzZS1hZnRlci1m
-cmVlLCBzamExMTA1IGFuZA0KPiB2c2M3M3h4IGF0IHByb2JlIGZvciB0aGUgbGVha3MuIEltcGFj
-dDogdXNlLWFmdGVyLWZyZWUgcmVhZCBhbmQNCj4gd3JpdGUgb2Ygc3RydWN0IGRzYV84MDIxcV9j
-b250ZXh0OyBvdGhlcndpc2UgbGVha2VkIG1lbW9yeSBhbmQNCj4gY29uZHVpdCBWTEFOIGZpbHRl
-ciBlbnRyaWVzLg0KPiBDVlNTIDMuMTogNC4xIEFWOkwvQUM6SC9QUjpIL1VJOk4vUzpVL0M6Ti9J
-Ok4vQTpILg0KPiBXb3JrYXJvdW5kOiBub25lIHNob3J0IG9mIHRoZSBmaXguDQoNCj4gUmVwcm9k
-dWNlZCBpbiBRRU1VICh4ODZfNjQsIEtBU0FOKSB3aXRoIGRzYV9sb29wIGdpdmVuIHRoZSB0YWdf
-ODAyMXENCj4gb3BzLCBhIGNoYW5nZV90YWdfcHJvdG9jb2wgdGhhdCByZWdpc3RlcnMgdGFnXzgw
-MjFxLCBhIHRlYXJkb3duIHRoYXQNCj4gdW5yZWdpc3RlcnMgaXQgd2hpbGUgZHMtPnRhZ184MDIx
-cV9jdHggaXMgc2V0LCBhbmQgYQ0KPiB0YWdfODAyMXFfdmxhbl9hZGQoKSB0aGF0IGZhaWxzIGZv
-ciBwb3J0IDIgKGEgdGVzdC1vbmx5IGNoYW5nZSk6IG9uIG5ldA0KPiAyOGEzNzEyMjgsIHdyaXRp
-bmcgdnNjNzN4eC04MDIxcSB0byBkc2EvdGFnZ2luZyBmYWlscyB3aXRoIC1FSU8gYW5kIHRoZQ0K
-PiBmb2xsb3dpbmcgcm1tb2Qgb29wc2VzIHdpdGggYSBLQVNBTiAiZ2VuZXJhbCBwcm90ZWN0aW9u
-IGZhdWx0IiBpbg0KPiBkc2Ffc3dpdGNoX3RhZ184MDIxcV92bGFuX2RlbCgpOyB3aXRoIHRoZSBm
-aXggdGhlIHdyaXRlIGZhaWxzIHRoZSBzYW1lDQo+IHdheSBhbmQgcm1tb2QgaXMgY2xlYW4gKG9u
-ZSBydW4pLg0KDQo+IEkgdXNlZCBDbGF1ZGUgKEFudGhyb3BpYykgdG8gaGVscCB3cml0ZSB0aGVz
-ZSBwYXRjaGVzLg0KPiAgIG5ldC9kc2EvdGFnXzgwMjFxLmMgfCAxNiArKysrKysrKysrKysrKyst
-DQo+ICAgMSBmaWxlIGNoYW5nZWQsIDE1IGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkNCg0K
-PiBkaWZmIC0tZ2l0IGEvbmV0L2RzYS90YWdfODAyMXEuYyBiL25ldC9kc2EvdGFnXzgwMjFxLmMN
-Cj4gaW5kZXggZjkxNjQ2ZTYwMjQuLjY4YTgyYTU0NWViIDEwMDY0NA0KPiAtLS0gYS9uZXQvZHNh
-L3RhZ184MDIxcS5jDQo+ICsrKyBiL25ldC9kc2EvdGFnXzgwMjFxLmMNCj4gQEAgLTM5OCwxMSAr
-Mzk4LDE3IEBAIHN0YXRpYyBpbnQgZHNhX3RhZ184MDIxcV9zZXR1cChzdHJ1Y3QgZHNhX3N3aXRj
-aCAgDQo+ICpkcykNCj4gICAJCQlkZXZfZXJyKGRzLT5kZXYsDQo+ICAgCQkJCSJGYWlsZWQgdG8g
-c2V0dXAgVkxBTiB0YWdnaW5nIGZvciBwb3J0ICVkOiAlcGVcbiIsDQo+ICAgCQkJCXBvcnQsIEVS
-Ul9QVFIoZXJyKSk7DQo+IC0JCQlyZXR1cm4gZXJyOw0KPiArCQkJZ290byByb2xsYmFjazsNCj4g
-ICAJCX0NCj4gICAJfQ0KDQo+ICAgCXJldHVybiAwOw0KPiArDQo+ICtyb2xsYmFjazoNCj4gKwl3
-aGlsZSAocG9ydC0tID4gMCkNCj4gKwkJZHNhX3RhZ184MDIxcV9wb3J0X3RlYXJkb3duKGRzLCBw
-b3J0KTsNCj4gKw0KPiArCXJldHVybiBlcnI7DQo+ICAgfQ0KDQo+ICAgc3RhdGljIHZvaWQgZHNh
-X3RhZ184MDIxcV90ZWFyZG93bihzdHJ1Y3QgZHNhX3N3aXRjaCAqZHMpDQo+IEBAIC00MTcsNiAr
-NDIzLDcgQEAgc3RhdGljIHZvaWQgZHNhX3RhZ184MDIxcV90ZWFyZG93bihzdHJ1Y3QgZHNhX3N3
-aXRjaCAgDQo+ICpkcykNCg0KPiAgIGludCBkc2FfdGFnXzgwMjFxX3JlZ2lzdGVyKHN0cnVjdCBk
-c2Ffc3dpdGNoICpkcywgX19iZTE2IHByb3RvKQ0KPiAgIHsNCj4gKwlzdHJ1Y3QgZHNhX3RhZ184
-MDIxcV92bGFuICp2LCAqbjsNCj4gICAJc3RydWN0IGRzYV84MDIxcV9jb250ZXh0ICpjdHg7DQo+
-ICAgCWludCBlcnI7DQoNCj4gQEAgLTQzOCw2ICs0NDUsMTMgQEAgaW50IGRzYV90YWdfODAyMXFf
-cmVnaXN0ZXIoc3RydWN0IGRzYV9zd2l0Y2ggKmRzLCAgDQo+IF9fYmUxNiBwcm90bykNCj4gICAJ
-cmV0dXJuIDA7DQoNCj4gICBlcnJfZnJlZToNCj4gKwkvKiBUaGUgQ1BVIGFuZCBEU0EgcG9ydCBl
-bnRyaWVzIG9mIHRoZSBwb3J0IHRoYXQgZmFpbGVkICovDQo+ICsJbGlzdF9mb3JfZWFjaF9lbnRy
-eV9zYWZlKHYsIG4sICZjdHgtPnZsYW5zLCBsaXN0KSB7DQo+ICsJCWxpc3RfZGVsKCZ2LT5saXN0
-KTsNCj4gKwkJa2ZyZWUodik7DQo+ICsJfQ0KPiArDQo+ICsJZHMtPnRhZ184MDIxcV9jdHggPSBO
-VUxMOw0KPiAgIAlrZnJlZShjdHgpOw0KPiAgIAlyZXR1cm4gZXJyOw0KDQpMTE0gZmVlZGJhY2sg
-KG9idi4pOg0KDQpUaGUgcm9sbGJhY2sgYWRkZWQgaGVyZSBpcyBpbmNvbXBsZXRlOiBpdCB0ZWFy
-cyBkb3duIHBvcnRzIDAuLihwb3J0IC0gMSkgYW5kDQpmcmVlcyBjdHgtPnZsYW5zIG5vZGVzIGlu
-IHNvZnR3YXJlLCBidXQgbmV2ZXIgdW53aW5kcyB0aGUgcG9ydHMgdGhhdCBhbHJlYWR5DQpzdWNj
-ZWVkZWQgaW5zaWRlIGRzYV9zd2l0Y2hfdGFnXzgwMjFxX3ZsYW5fYWRkKCkgZHVyaW5nIHRoZSBm
-YWlsaW5nIHBvcnQncyAgDQpvd24NCmRzYV9wb3J0X3RhZ184MDIxcV92bGFuX2FkZCgpIG5vdGlm
-aWNhdGlvbi4NCg0KMS4gVXNlciBwb3J0IHN1Y2NlZWRlZCBiZWZvcmUgYSBsYXRlciBDUFUvRFNB
-IHBvcnQgZmFpbGVkICh0aGUgc3RhbmRhcmQgRFQgIA0KcG9ydA0KICAgIG9yZGVyIG9uIGZlbGl4
-L0xTMTAyOEEsIHdoZXJlIHVzZXIgcG9ydHMgMC4uMyBwcmVjZWRlIENQVSBwb3J0cyA0Li41IGlu
-DQogICAgZHN0LT5wb3J0cyk6DQogICAgSW4gZHNhX3N3aXRjaF90YWdfODAyMXFfdmxhbl9hZGQo
-KSwgZHAgPT0gaW5mby0+ZHAgcnVucyBmaXJzdCBhbmQgaW52b2tlcw0KICAgIGZlbGl4X3RhZ184
-MDIxcV92bGFuX2FkZCgpLCBhbGxvY2F0aW5nIGFuZCBpbnN0YWxsaW5nIFZDQVAgRVMwL0lTMS9J
-UzINCiAgICBmaWx0ZXJzIGludG8gaGFyZHdhcmUgYW5kIG9jZWxvdC0+YmxvY2tbLi4uXS5ydWxl
-cy4gVXNlciBwb3J0cyBhcmUgbm90DQogICAgdHJhY2tlZCBpbiBjdHgtPnZsYW5zLiBJZiB0aGUg
-c3Vic2VxdWVudCBDUFUgcG9ydCBremFsbG9jX29iaigqdikgaW4NCiAgICBkc2FfcG9ydF9kb190
-YWdfODAyMXFfdmxhbl9hZGQoKSByZXR1cm5zIC1FTk9NRU0sDQogICAgZHNhX3N3aXRjaF90YWdf
-ODAyMXFfdmxhbl9hZGQoKSByZXR1cm5zIHdpdGhvdXQgZGVsZXRpbmcgdGhlIHVzZXIgcG9ydCdz
-DQogICAgZmlsdGVycywgYW5kIHJvbGxiYWNrOiBza2lwcyB0aGUgZmFpbGluZyBwb3J0LiBCZWNh
-dXNlIGZlbGl4IGtlZXBzICANCnJ1bm5pbmcgb24NCiAgICBOUEkgYWZ0ZXIgZmFpbHVyZSwgdGhv
-c2UgVkNBUCBmaWx0ZXJzIGxlYWsgaW4gbWVtb3J5IGFuZCByZW1haW4gbGl2ZSBpbg0KICAgIGhh
-cmR3YXJlLiBXb3JzZSwgaWYgdGhlIGFkbWluaXN0cmF0b3IgbGF0ZXIgcmV0cmllcyBzd2l0Y2hp
-bmcgdG8NCiAgICBvY2Vsb3QtODAyMXEgYW5kIHN1Y2NlZWRzLCBmZWxpeF90YWdfODAyMXFfdmxh
-bl9hZGQoKSBpbnNlcnRzIGR1cGxpY2F0ZQ0KICAgIGZpbHRlcnMgd2l0aCBpZGVudGljYWwgaWQu
-Y29va2llIGludG8gb2NlbG90LT5ibG9ja1suLi5dLnJ1bGVzICANCihpbmNyZW1lbnRpbmcNCiAg
-ICBibG9jay0+Y291bnQpLiBPbiBzdWJzZXF1ZW50IHRlYXJkb3duIG9yIHN3aXRjaCBiYWNrIHRv
-IE5QSSwNCiAgICBvY2Vsb3RfdmNhcF9maWx0ZXJfZGVsKCkgLT4gb2NlbG90X3ZjYXBfYmxvY2tf
-cmVtb3ZlX2ZpbHRlcigpDQogICAgKGRyaXZlcnMvbmV0L2V0aGVybmV0L21zY2Mvb2NlbG90X3Zj
-YXAuYzoxMjI5LTEyMzgpIGRlbGV0ZXMgYm90aCAgDQpkdXBsaWNhdGVzDQogICAgaW4gbGlzdF9m
-b3JfZWFjaF9lbnRyeV9zYWZlKCkgd2hpbGUgZGVjcmVtZW50aW5nIGJsb2NrLT5jb3VudC0tIG9u
-bHkgIA0Kb25jZTsNCiAgICB0aGUgaW1tZWRpYXRlbHkgZm9sbG93aW5nIGNvbXBhY3Rpb24gbG9v
-cCB0aGVuIGNhbGxzDQogICAgb2NlbG90X3ZjYXBfYmxvY2tfZmluZF9maWx0ZXJfYnlfaW5kZXgo
-KSBmb3IgdGhlIG91dC1vZi1yYW5nZSB0YWlsIGluZGV4LA0KICAgIG9idGFpbnMgTlVMTCwgYW5k
-IGRlcmVmZXJlbmNlcyBmaWx0ZXItPmJsb2NrX2lkIGluIHZjYXBfZW50cnlfZ2V0KCkNCiAgICAo
-b2NlbG90X3ZjYXAuYzo4NTUpIOKAlCBhIGRldGVybWluaXN0aWMgTlVMTCBwb2ludGVyIGRlcmVm
-ZXJlbmNlLg0KDQoyLiBDUFUvRFNBIHBvcnQgc3VjY2VlZGVkIGJlZm9yZSBhIGxhdGVyIHVzZXIg
-KG9yIHNlY29uZCBDUFUvRFNBKSBwb3J0ICANCmZhaWxlZDoNCiAgICBlcnJfZnJlZSBvbmx5IHVu
-bGlua3MgYW5kIGtmcmVlKClzIGVhY2ggc3RydWN0IGRzYV90YWdfODAyMXFfdmxhbiBmcm9tDQog
-ICAgY3R4LT52bGFucyB3aXRob3V0IGNhbGxpbmcgZHMtPm9wcy0+dGFnXzgwMjFxX3ZsYW5fZGVs
-KGRzLCB2LT5wb3J0LCAgDQp2LT52aWQpLA0KICAgIGxlYXZpbmcgdGhlIGhhcmR3YXJlL2RyaXZl
-ciBWTEFOIGVudHJpZXMgaW5zdGFsbGVkIG9uIHRoZSBDUFUvRFNBIHBvcnQocykNCiAgICAoYW5k
-IHNpbWlsYXJseSBvbiBlYXJsaWVyIHN3aXRjaGVzIGluIGEgbXVsdGktc3dpdGNoIERTQSB0cmVl
-KS4NCg0KRml4IHRoaXMgYXQgdGhlIHNvdXJjZSBieSB1bndpbmRpbmcgYWxyZWFkeS1hZGRlZCBt
-YXRjaGluZyBwb3J0cyBpbnNpZGUNCmRzYV9zd2l0Y2hfdGFnXzgwMjFxX3ZsYW5fYWRkKCkgb24g
-ZXJyb3IgdXNpbmcNCmRzYV9zd2l0Y2hfZm9yX2VhY2hfcG9ydF9jb250aW51ZV9yZXZlcnNlKGRw
-LCBkcykgYW5kIGNhbGxpbmcNCmRzYV9wb3J0X2RvX3RhZ184MDIxcV92bGFuX2RlbChkcCwgaW5m
-by0+dmlkKSAod2hpY2ggYWxzbyBjbG9zZXMgdGhlIHNhbWUNCnBhcnRpYWwtbm90aWZpY2F0aW9u
-IGdhcCBmb3IgZHNhX3RhZ184MDIxcV9icmlkZ2Vfam9pbigpKS4gS2VlcCB0aGUNCmxpc3RfZm9y
-X2VhY2hfZW50cnlfc2FmZSgpIGNsZWFudXAgaW4gZHNhX3RhZ184MDIxcV9yZWdpc3RlcigpJ3Mg
-ZXJyX2ZyZWUgIA0KcGF0aA0Kb25seSBhcyBhIGZhbGxiYWNrIGZvciBlbnRyaWVzIHdob3NlIHRh
-Z184MDIxcV92bGFuX2RlbCgpIGZhaWxlZCBkdXJpbmcNCnJvbGxiYWNrIChlLmcuIHBlcnNpc3Rl
-bnQgU1BJL01ESU8gYnVzIGVycm9ycyksIGFuZCB1cGRhdGUgdGhlIGNvbW1lbnQgdGhlcmUNCmFj
-Y29yZGluZ2x5Lg0KDQo=
+On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 3
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In xsc_pci_init(), BAR0 is mapped with pci_ioremap_bar(),
+>    which is a plain ioremap() of pdev->resource[0], but it is unmapped=E2=
+=80=A6
+> - [Low] The subject line is cut short.
+> - [Low] The new MAINTAINERS entry 'YUNSILICON XSC DRIVERS' has only 'F:
+>    drivers/net/ethernet/yunsilicon/xsc'.
+> - [Low] xsc_pci_driver.name is "xsc-pci".
+>
+> --
+>
+> net/xsc: add Yunsilicon XSC ethernet PCI driver
+>
+> This commit adds the Yunsilicon vendor Kconfig/Makefile glue and a
+> skeleton PCI driver for XSC ethernet devices. The PCI core enables the
+> device, requests and maps BAR0, and sets the DMA masks. The doorbell,
+> command queue and netdev layers come in later patches.
+>
+>> net/xsc: add Yunsilicon XSC ethernet PCI driver
+>>
+>> skeleton
+> [Severity: Low]
+> This isn't a bug, but the subject line seems to have been split. The word
+> "skeleton" is now the first line of the body.
+>
+> As a result the shortlog reads "net/xsc: add Yunsilicon XSC ethernet PCI
+> driver". The commit only adds a PCI skeleton with no netdev. Could
+> "skeleton" go back into the subject line?
+
+The subject is a single line in git, our SMTP relay folded it on the way
+out. Fixed on that side.
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index bde216003f428..1cd2a0a6477c7 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -30909,6 +30909,13 @@ S:	Maintained
+>>   F:	Documentation/input/devices/yealink.rst
+>>   F:	drivers/input/misc/yealink.*
+>>  =20
+>> +YUNSILICON XSC DRIVERS
+>> +M:	Honggang Wei <weihg@yunsilicon.com>
+>> +M:	Xin Tian <tianx@yunsilicon.com>
+>> +L:	netdev@vger.kernel.org
+>> +S:	Maintained
+>> +F:	drivers/net/ethernet/yunsilicon/xsc
+> [Severity: Low]
+> This isn't a bug, but should this F: entry be
+> drivers/net/ethernet/yunsilicon/ with a trailing slash?
+>
+> As written it does not cover the vendor-level files this patch adds,
+> drivers/net/ethernet/yunsilicon/Kconfig and
+> drivers/net/ethernet/yunsilicon/Makefile. Changes to those files would no=
+t
+> be sent to the listed maintainers.
+>
+> The new line in drivers/net/ethernet/Makefile is also out of order:
+>
+> obj-$(CONFIG_NET_VENDOR_XILINX) +=3D xilinx/
+> obj-$(CONFIG_NET_VENDOR_YUNSILICON) +=3D yunsilicon/
+> obj-$(CONFIG_NET_VENDOR_XIRCOM) +=3D xircom/
+>
+> In drivers/net/ethernet/Kconfig the matching source line comes after
+> xircom. Both issues are still present at the end of the series.
+>
+>> +
+>>   ZD1211RW WIRELESS DRIVER
+>>   L:	linux-wireless@vger.kernel.org
+>>   S:	Orphan
+
+Fixed both. F: now points at drivers/net/ethernet/yunsilicon/ so the
+vendor Kconfig/Makefile are covered, and the obj- line moved to match the
+Kconfig order.
+> [ ... ]
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
+t/ethernet/yunsilicon/xsc/pci/main.c
+>> new file mode 100644
+>> index 0000000000000..c926507a74b04
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+> [ ... ]
+>
+>> +	bar_base =3D pci_ioremap_bar(pdev, bar_num);
+>> +	if (!bar_base) {
+>> +		pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODNAME,
+>> +			bar_num);
+>> +		err =3D -ENOMEM;
+>> +		goto err_clr_master;
+>> +	}
+>> +
+>> +	err =3D pci_save_state(pdev);
+>> +	if (err) {
+>> +		pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
+>> +		goto err_io_unmap;
+>> +	}
+>> +
+>> +	xdev->bar_num =3D bar_num;
+>> +	xdev->bar =3D bar_base;
+>> +
+>> +	return 0;
+>> +
+>> +err_io_unmap:
+>> +	pci_iounmap(pdev, bar_base);
+> [Severity: Medium]
+> Is pci_iounmap() the right call to undo pci_ioremap_bar()? It pairs with
+> pci_iomap(), while pci_ioremap_bar() is a plain ioremap(). xsc_pci_fini()
+> uses the same pairing on remove.
+>
+> On s390 zPCI without MIO, the two calls are not symmetric.
+> zpci_map_resources() stores a cookie from pci_iomap_range_fh() in
+> resource[0].start, and that call takes the only reference.
+> pci_ioremap_bar() returns that cookie without taking a reference:
+>
+> arch/s390/pci/pci.c:ioremap_prot() {
+>      ...
+> 	if (!static_branch_unlikely(&have_mio))
+> 		return (void __iomem *)phys_addr;
+>      ...
+> }
+>
+> pci_iounmap() then calls pci_iounmap_fh(), which drops the reference that
+> zpci_map_resources() holds:
+>
+> arch/s390/pci/pci.c:pci_iounmap_fh() {
+>      ...
+> 	WARN_ON(!zpci_iomap_start[idx].count);
+> 	if (!--zpci_iomap_start[idx].count) {
+> 		zpci_iomap_start[idx].fh =3D 0;
+> 		zpci_iomap_start[idx].bar =3D 0;
+> 	}
+>      ...
+> }
+>
+> After one unbind, or one probe failure that reaches err_io_unmap, would
+> the next probe get a cookie whose fh is 0? Then every BAR0 readl()/writel=
+()
+> would go to the wrong function handle.
+>
+> When the device is finally removed, zpci_unmap_resources() calls
+> pci_iounmap_fh() again. That would trigger WARN_ON(!count) and underflow
+> the counter.
+>
+> Later patches in the series add more ways to reach err_io_unmap, such as
+> xsc_cmd_init() failing.
+>
+> Could this pair pci_ioremap_bar() with iounmap() instead? Another option =
+is
+> to use pci_iomap()/pci_iounmap() or pcim_iomap_region().
+>
+>> +err_clr_master:
+>> +	pci_clear_master(pdev);
+>> +	pci_release_region(pdev, bar_num);
+>> +err_disable:
+>> +	pci_disable_device(pdev);
+>> +err_out:
+>> +	return err;
+>> +}
+>> +
+>> +static void xsc_pci_fini(struct xsc_core_device *xdev)
+>> +{
+>> +	struct pci_dev *pdev =3D xdev->pdev;
+>> +
+>> +	pci_iounmap(pdev, xdev->bar);
+>> +	pci_clear_master(pdev);
+>> +	pci_release_region(pdev, xdev->bar_num);
+>> +	pci_disable_device(pdev);
+>> +}
+
+Fixed, wrong pairing. Both the init error path and fini now use iounmap()
+to match the pci_ioremap_bar().
+> [ ... ]
+>
+>> +static struct pci_driver xsc_pci_driver =3D {
+>> +	.name		=3D "xsc-pci",
+> [Severity: Low]
+> This isn't a bug, but the driver name here is "xsc-pci". The module is
+> called xsc_pci per the Kconfig help and the Makefile, and
+> pci_request_region() in xsc_pci_init() claims BAR0 under KBUILD_MODNAME
+> ("xsc_pci").
+>
+> So /sys/bus/pci/drivers/xsc-pci and the owner shown in /proc/iomem would
+> have different names. Later in the series xsc_core.h defines
+> XSC_PCI_DRV_NAME as "xsc_pci", but .name still uses the hyphenated string=
+.
+>
+> Would .name =3D KBUILD_MODNAME be more consistent?
+>
+>> +	.id_table	=3D xsc_pci_id_table,
+>> +	.probe		=3D xsc_pci_probe,
+>> +	.remove		=3D xsc_pci_remove,
+>> +};
+
+Changed to KBUILD_MODNAME so the driver name, module name and the
+request_region owner all match. Auxiliary matching is unaffected: the
+device name comes from the auxiliary_device_add() macro, which builds it
+from the module name (KBUILD_MODNAME, fixed by the Makefile object name)
+plus the adev name ("eth"); struct pci_driver.name is never consulted.
+pw-bot: cr
