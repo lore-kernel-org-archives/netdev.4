@@ -1,51 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.202.188.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559598;
-	b=bxMP7TpAqPMPHn4yGHXl9iz5rY+0hPqffaC2EZ5tKfUnBFjJOTPhP6rhVjImRqo4GZQe
-	 mlrF/SsIIuL0CfrnCF2Hu4D0+HPnHjZn+mInB5GJ+0EhQp1eJKRpN61ONdFiNbMHQmMom
-	 9IjjepLlgUPPV3AM5m4+1x1nANjufQU5W0JVHxCIv6zlHK/4uK0nbxqQL/6CdW17ZjXH8
-	 BU12mQfQeHHhhwOfK2Kjrbz0wJSGZ5d1YGve5gKnGoy7cIjC1ln/mTZPvwIXy0HAE/+YD
-	 gTuLUPZcONYcPkJg23G7oMa3Zd+jnBOAQJG7/yrSgWyaont527VzwARxku+T5c4uyOw==
+	t=1796559843;
+	b=w+0+Ozq6XAzZG+/QqHWuMDuxNpL/Sn8MyB5EVUuzK6ykiDVBToYTPfZuJelvBwFZ74ex
+	 sxqlOw9WNkd0bnVqpXazEHh8uWvzlXE8Wgmp6P4f586E2ujZdf0OewfczhyOd5OdR2p1j
+	 9rB5qFMJRpseUxWGZiQKy7S0xIfcrfvKDqKqkIwzUOBvEmoRGXwSoS5qn5R9lcK3ZlUZS
+	 AsQbhsEj1BCCfpHxGoBiC8tVx7+sVDja/eJ6ZWZ/FKD0/u5zjlH8yOPbrT+3bFHqwiVlq
+	 l7thQXJuSHX8PkYUMA22agjiB8HL4GohoG2jHleLLeTeEtyCaRbIGrkTkbc89gHI4DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559598;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:From:
-	 Content-Language:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=j84jwQ9N1TxH6qHImIt6CCUcfpJ/LozgNR5/AUM7bMM=;
-	b=ABELLbvf6S+1koEen9Ty7+HDauCG5QlUVd+DkGNLQA2JbYIo8jB7eGo7BAaDuf1wX4a1
-	 b0Aclgu+eRAJLfylkNkzZb05WT/YcBHnSLuimTP3GIDEkEEzjMMD0I2L4xh4HCMH6OfQs
-	 hzkE2nDzO5QhMNDtHTsduZsfGtNcavs9GhhykPcr1RiXr33RbugbILBGyw5Gs+YYnnbgp
-	 0MRBJ8Df6kqlYzzIlI6RIm9sILhtO4koelu/jovrl/y7UXdOs8GVbJGP99laeyTMNMYTi
-	 zuFYM0usgzi0sFJ8lhaihuR9/sRhdlND+lJL6ZZXc8W0zsbgkF9Z5CZWSXitOH8PC0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559843;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=;
+	b=pjSwjA0S/fMB9hrb+zl0D1UU9LRIUYaYcaWvey9RI5T9dgZEjCsAuA7j4DCO+gpsMK0c
+	 6Tp1XZlKRpemPGAW09FeDo8lAENA6MkW9Ju1b2O1SQwliZHAbicjEsIhvQmzMmjV6vJ8v
+	 AWqz/I8TYrLn7/HaYaEhwmlWBeBoCKdlpVrYA4SqRiaWSTNzZ3MsMGQap34u0gRQyJ9zg
+	 o8+0gC1JtCUZkIKbww7GBfvLaXtHmCZPEAEst1MxWH4ceagbrmAJ/T4e+fW/uu+HN5AJu
+	 m6/wPDS1QAE9y1V6e2aDZJ6s87fo/alFdmvFjHzK1nPpr3zurjcNUqY28ibn3j4Kedg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nh2.me;
-	spf=pass smtp.mailfrom=nh2.me;
-	dkim=pass header.d=nh2.me header.i=@nh2.me header.a=rsa-sha256 header.s=mail header.b=VlOSRdOU;
-	arc=none smtp.remote-ip=116.202.188.98
-Received: from mail.nh2.me (mail.nh2.me [116.202.188.98])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AW1rJMM6;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E84B606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 12:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E84B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nh2.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nh2.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5AD606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 12:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE5AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nh2.me header.i=@nh2.me header.a=rsa-sha256 header.s=mail header.b=VlOSRdOU
-Message-ID: <e51759a6-0ce3-42f4-a7ce-cef961cb83bd@nh2.me>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nh2.me; s=mail;
-	t=1796559589;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=j84jwQ9N1TxH6qHImIt6CCUcfpJ/LozgNR5/AUM7bMM=;
-	b=VlOSRdOU9CWnlemDuOqh0pVrtfx6KcqLHkmL3GgbdBwWnJkpH0n2uIkijZ/ZrAIe4VdFRF
-	Ahv2thB+KWlDFCAFVDgu7JxJhqJhDu4eD0xgat3vfMN/ZhEci7b/7+kOtZd0CcG4UNQklt
-	e2kRs3hfRS2G1KpsKOHd1rt0UBmbOcVQM2G4txuWiqKxmzQQ5fwXSOlb+KxyHPhT19zpWU
-	K5wqsDr+dF4Mq2RFq1nBqNgJoh1o3+XS12yVQ5nYrnHvJpbjfrSSPr9AS60Kv++J5DsZcH
-	7BGKjUPZly5Uf7aBxZ7Gs3Xe2D8vmYEMdZbDP/KDFAllsyfHY9+7m1YkNYx2HQ==
-Date: Sun, 6 Dec 2026 13:19:48 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AW1rJMM6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id EB21FC026F7;
+	Sun,  6 Dec 2026 12:24:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 26191604C0;
+	Sun,  6 Dec 2026 12:24:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 041A511EA00AE;
+	Sun, 06 Dec 2026 13:23:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796559839; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=JnYPGZ8BjdqaK3g1qvQIsg4CbML9RcFhXF2QkKTcG3o=;
+	b=AW1rJMM6SVL43jEv6YgnIXLKsnlfW5hx6Vqk4vtB5owcYsCOYeZDI4dcJ5nrhfusfD6GBq
+	rYiwipSeyd6ZUE+zG0Q/j8biY1kocS7e2ch0gMGWLYe9isvOShx1QYQA7IlfNebmLs2U8D
+	Lu1ZZn3oXuiJF4kjL9ymbgXOR6gVYDfOPsgv7eMqz3rtVSJMzQUTBrv1gzAMDrZEct3d0v
+	IvP5xId42y5hMct9X48+l3Dg5qezRB6w13v5L1WFWDWDKTXnAPWhBO5VdHFJD0q5ja7buX
+	tFCfOcetcvLXCgKX6us5TTpozvZA8+klO2+W3y841IluyAQyw/E4/zkEw2yVVg==
+Message-ID: <40dbae2a-5ca1-4f04-b48f-a74aeaf11ab1@bootlin.com>
+Date: Sun, 6 Dec 2026 13:23:50 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,89 +62,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?Q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
+ updates
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+ <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
+ <axVP7a_l0kHA3ASk@lore-desk>
 Content-Language: en-US
-To: netdev@vger.kernel.org
-Cc: Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2] ip route: show locked metrics in JSON output
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <axVP7a_l0kHA3ASk@lore-desk>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-The text output marks a locked route metric with "lock", e.g.
-"rto_min lock 10ms", but the JSON output omits the lock flag, so a
-locked and an unlocked metric print the same JSON:
+Hi,
 
-    # ip route add 198.51.100.2/32 dev dummy0 rto_min 10ms
+On 12/6/26 13:07, Lorenzo Bianconi wrote:
+>> Hi,
+>>
+>> On 12/5/26 18:31, Lorenzo Bianconi wrote:
+>>> stmmac_phylink_setup() allows the PHY to stop the RX clock in LPI
+>>> whenever the platform does not need RXC in LPI and no VLAN features are
+>>> advertised. The VLAN feature check was only a proxy for "the driver may
+>>> program RXC-dependent registers from atomic context":
+>>> stmmac_set_rx_mode() and the VLAN filter callbacks run with bottom
+>>> halves disabled and cannot use phylink_rx_clk_stop_block().
+>>>
+>>> That proxy is fragile because it changes with the advertised offload
+>>> set, and it does not cover CONFIG_VLAN_8021Q=n. A filter update while the
+>>> link is in LPI with RXC stopped can be lost, leaving the hardware filter
+>>> out of sync with the software address lists.
+>>>
+>>> Since the driver cannot know whether a filter update will happen while
+>>> RXC is stopped, keep RXC running and never let the PHY stop it during
+>>> LPI. A platform that has verified its filter programming does not need
+>>> RXC can restore the power saving in a follow-up with an explicit opt-in.
+>>>
+>>> STMMAC_FLAG_RX_CLK_RUNS_IN_LPI is now redundant, so remove it and its
+>>> qcs404 setting; keeping RXC running everywhere supersedes it.
+>>
+>> That would introduce some power consumption impacts though no ?
+> 
+> Yes, you are right. I guess this is a trade-off between correctness and
+> simplicity of the fix.
+> If we disable CONFIG_VLAN_8021Q (CONFIG_VLAN_8021Q=n) there are multiple spots
+> (not just ndo_set_rx_mode_async()) where we can access sensible DMA/MAC regs
+> while the RXC clock is gated.
+> I drafted a possible fix in [0] but as you can see it is much more complex :)
+> 
+> Regards,
+> Lorenzo
+> 
+> [0] https://github.com/LorenzoBianconi/net-next/commit/87da83ada7e971e78908ccbd5bbe104b00654124
 
-    # ip route show 198.51.100.2/32 dev dummy0
-    198.51.100.2 scope link rto_min lock 10ms
+Quickly looking at it, it's complex but not as bad as I expected, this can be
+a nice series on its own :)
 
-    # ip -j route show 198.51.100.2/32 dev dummy0
-    [{"dst":"198.51.100.2","scope":"link","flags":[],"metrics":[{"rto_min":10}]}]
+It's important we get this right, the RXC thing have been a never ending source
+of problems with dwmac, and we have the plumbing in phylink to deal with that,
+I'd be very happy with this being behind us !
 
-The lock flag matters: for example, the kernel uses a route's rto_min
-only if it is locked (tcp_rto_min()).
+but hey we know how it goes now, 3 patches in a small series, a few sashiko replies
+and suddently we have a 20-patches backlog...
 
-Add a "lock" array listing the locked metrics to the metrics object:
+Do you feel like sending your more complete change ?
 
-    "metrics":[{"rto_min":10,"lock":["rto_min"]}]
-
-Found with AI coding agent Claude Code while fiddling around with 
-routes, noticing the JSON output lacks info.
-
-Tested in a QEMU VM with an unmodified 6.18.60 kernel, with one locked
-route (from "ip route add ... rto_min 10ms") and one unlocked route
-(from systemd-networkd). Without this patch, both print
-"metrics":[{"rto_min":10}]; with it, only the locked one additionally
-has "lock":["rto_min"]. The text output is unchanged.
-The iproute2 testsuite passes, but no test covers route metrics.
-
-Note this is a 100% LLM drive-by contribution.
-I have currently no clue about the iproute code.
-Nor am I currently using it; it just seemed wrong not to report
-this JSON vs text output mismatch I found by accident.
-Originally I just wanted to file a bug, but netdev doesn't seem to
-have a real bug tracker and only a patch mailing list,
-so consider this my bug report with some added line noise.
-If you want the LLM code, go for it, otherwise ignore it
-and take only the report.
-I don't currently have time for iterating on this patch and so on,
-so feel free to e.g. change this patch to your liking
-without my involvement.
-
-Fixes: 663c3cb23103 ("iproute: implement JSON and color output")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Niklas Hambüchen <mail@nh2.me>
----
- ip/iproute.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/ip/iproute.c b/ip/iproute.c
-index 067569c2..5ca57c75 100644
---- a/ip/iproute.c
-+++ b/ip/iproute.c
-@@ -687,6 +687,21 @@ static void print_rta_metrics(FILE *fp, const struct rtattr *rta)
- 		}
- 	}
- 
-+	/* The text output marks locked metrics with "lock" above. */
-+	if (is_json_context() && mxlock) {
-+		open_json_array(PRINT_JSON, "lock");
-+		for (i = 2; i <= RTAX_MAX; i++) {
-+			if (!(mxlock & (1 << i)))
-+				continue;
-+
-+			if (i < ARRAY_SIZE(mx_names) && mx_names[i])
-+				print_string(PRINT_JSON, NULL, NULL, mx_names[i]);
-+			else
-+				print_uint(PRINT_JSON, NULL, NULL, i);
-+		}
-+		close_json_array(PRINT_JSON, NULL);
-+	}
-+
- 	close_json_object();
- 	close_json_array(PRINT_JSON, NULL);
- }
--- 
-2.54.0
+Maxime
 
