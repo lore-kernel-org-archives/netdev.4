@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551003;
-	b=XwByDNWibtq7k/DWz5sQaVdK/WQY8VbP6W1W9bNscicNaSj3QZNXW1Bcr6R2VzxXSlf7
-	 mXdhr+X6/ietQ1k0YKu0QMjBN8LVbihAxaOZ8IkuVx7/jQ744LuHUppXxC5lyqIrbvl4Q
-	 8ROC3uewqv+YUziU6YdxyviSWwiVVlYEHJ9LF50y0cJ1WugPWR3GhtPVxmuylIuEQTUE4
-	 p5uwK24oHdvEkYIfMnZjVsJcwppZlI9VBbvcIVuBUZToAk3IFFl3XB/edTMrR9l8YeBFi
-	 cOd01mdeMQilAwzkv45UWG9ANu75h45bEaH2oBxoqHyw+EykEIxQK4km3SSr69WMlUw==
+	t=1796551006;
+	b=lhxYNgk+74p+DuHJkAdwvX30IEQmYMdCsAiReoAy+/BpAgo6hyY1h6Eqx62zlsz4rOs/
+	 X1gWTl0z+jqnrHYnGy16LvQ8ZI5fXvudxvZRfBrYFfE19UPfQqIGMwILz9oULUA2lnGwu
+	 D1CFBjb54rRieWr6C/0WyPk+6vSDzj4sdI1TbPtc/+er77/FSmRDQtCQTq36L448Obfg4
+	 Exnp3lGfjKIRtnoIH4WRGbKUxbRbL/VBjl1L93mjRvfxPCioQLlf4yYpA++ZJsbMaIURj
+	 rUKYhHofzJ1zQUZHIf3N8lbYgAN1ydGNcU/j20cgLQfeBheTkLVxyQw4fOz5mYeiO/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551006;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Cc;
-	bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
-	b=aXNxbHX3IYQEWh4C3iNgfpYZBBvHXQW0WlfSElAe8jWtVR67focHU+FDcFPGavp7MzO4
-	 UiAcYyrc2Zn7nzT8gjjmv4vtbwYcySBt8YIfhGpi/+6FUnMuf2j0lDLT5ghD2KvjQU7XJ
-	 mpYbf1+G02JzZToaxK8n15RxvF1HXM2v4mledGIOBd7YcIfMs/RhCHXxOM5DGdKwWo9Ym
-	 b/uN9jypD9cCq1C05QEErhAcFCa9P1A4eJyWe2sgzggoBKG45vm5ksmdLHAa8WwbtayUp
-	 zuefGtTgzS1nQ11ks4sR9M95uMjesN/ONoSKgJebqSqVvpEvk6dHkpj68TnU/MWmoIw==
+	 Content-Transfer-Encoding:Cc:In-Reply-To:References;
+	bh=k1bN6R6NnJLHErOUAHSMfH7fVzo0qa3d/FsSP6iX5zc=;
+	b=2A/xRGGgsPgzc3IB1arIExtaTyX/2sdqflXZz2jt13IOmbkjy+Xp5qlqOXh6kiiT2pwj
+	 EYrxQWm8NUPSU62s8NCZKeSjSUKNLQX8dtG+d/U0JdrFpGWzZCE3TaEsRCjQoqGzO4DEs
+	 26vSnSb2qWt5zrezOpls6DQew0h9TT2+9doR4QoI0Pl+5pn1PkePWUClx7sGSQqEyGKYp
+	 1VVp8WKtxwgPCo/9/O7f41x7bBQw5F5NXQi/URMGBWc59p4y8V6WO2FXzuVDgXyIXSl5J
+	 fVLZBQ8wHsv9m8q3jhqLtxCRIZfznEUVzC2+RcUO3nOaz6gHespH+nR+mKXYWQz74iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p4V055;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VWUdZJj8;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870F3606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870F3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24122606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:56:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24122606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8p4V055
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a192844so321504266b.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 01:56:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VWUdZJj8
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c516a192844so321506866b.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 01:56:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551001; x=1797155801; darn=vger.kernel.org;
-        h=cc:content-transfer-encoding:content-type:mime-version:message-id
-         :date:subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
-        b=E8p4V055ErxZ3Cm2LDbt1Pv/FljoKxf6MBPWg5O17DmQo1YKRlEtMvq7MmciTl6pkE
-         2JXVLk1JB7wX0Req9M4OV1TN1hLMzBXvrOgHbqG2W0aeelwiY5SSVpO9mkoqHXg+u9Eh
-         JEfFotIKonkH4Vr+cHacVrZ3gIXhtCJo2GyNqZg6dL7mcfOI3Ghv6iVIawGfzlqeFXnb
-         0IIwnK46mXudS6Y6ICGZ4vaqZ5mF+f0fJzIiBVgDgPrA67snVzhoek1TdA93ON2XUDBv
-         zr7EXnEy6BxgwaM9cZt6ScC+dN5ItU6SibAkJBQtZ6FIuBM3RM9JdQA+blA+n6SlsrNV
-         TAYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551001; x=1797155801;
-        h=cc:content-transfer-encoding:content-type:mime-version:message-id
-         :date:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796551004; x=1797155804; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:content-transfer-encoding:content-type
+         :mime-version:message-id:date:subject:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nLs4viyJs0ANpyHILZjOfdY0EYI5T3b7s3Caedpk4ig=;
-        b=Tfn1RVjqV3uz5L5x4DfW7wGC0wlyMDI6zVTv0kdRSRy6hXgQkAU9bxg2FFRworx8/n
-         m1BT1/JgRbrp/SGXDO0u32lMoJQK+VlxqEP3BRgCspJL0wPFwO0O9sdlHQNom1vteW7c
-         4WUGmL/X0GM8CA2sQ9jJJ//cI/3dxh1Af+Ne+3a0/U5N5p+Z4GyHS4plAE+PUNIA+e1F
-         m4M07kKUY1CDnsmow7LaHD9jJWiDHBwUvEtpLZWJ5+pSNXHLFJBLjjgYWxo0PbsLcpV7
-         EIlFJTs0u67ANvGwcYf8vnGi6pEYu+kjTyF7S3VflsI1I2QWSw9mq5nDXBQSNTx2nMZR
-         F+sg==
-X-Forwarded-Encrypted: i=1; AL+hErEWxTrymaYXI9agg5aDPD79Q8emtjlqCq63IazqVmsvotTEzpMKa9fQOe/vtRzlbMDRCXqX7Y4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9MjZgnSlGxBxf6TGZQzjjtofxGacdB0AjqfhmIpjYgMlwaVbP
-	rLcn3SJXjviA5LNyQgE8t+dT6C/pVbeLCoI7IcY4mhsrtG9up2+1Tfsbf+0MEJZnSgw=
-X-Gm-Gg: AZFdTZcHAk70TRjJdR+LEtqwpV1gA/HufozXisX070pz68d0fSeMpvfR/JQFfQCsHaY
-	GBElcGGfuQeZtuOdwP4M/yQDonp/IqrqhBFPsd1lBafVYj0nRNOo5i30jx5PjZIErzm+nZWouzp
-	jWIqYUfpxfE47tKDCNZ8q+w7N+fPZiBKvq90kCKF2zKRziHQYUPtwwjmR+nrGR8gOUbRcewzZd2
-	yWXEI5x96DPutishYtKBS7OT1mKonf0I+mD4XagwjLXVqo143U02vSm0yvBfAkVKWUhIpP1v1xy
-	WDpX4PXCtTfud7faRhX1HwgD3VpfQZ+mAZ+//kUTaeg+Qp9evtA2J241UMXskvIVgndftWcJ4ek
-	QBYNmpmj+Ov8zVN8E8t2jGt0y5H6Ncl4NEn/ug8QzVCSARS9xMqqKvVnJkXj1mTEIUbakoEfwgR
-	ZdlguEM4h5e1Yc9rgEyRRJLzGYz9Uk0b1GeTkbGnAFLPwb7kt0CyN3jx3Jqx0/K7xcczO7d15Yi
-	yYLrLa5LlLeWWKYXKiinA+uC61Fkti4WG2das4mzbFyyXXwl3klVKPoYehBTjbhdwPKFqQ23VR/
-	L6Y8lFORgdA3feud43nU
-X-Received: by 2002:a17:907:3cca:b0:c51:3cb6:5b11 with SMTP id a640c23a62f3a-c52625e3e32mr481479366b.49.1796551000617;
-        Sun, 06 Dec 2026 01:56:40 -0800 (PST)
+        bh=k1bN6R6NnJLHErOUAHSMfH7fVzo0qa3d/FsSP6iX5zc=;
+        b=VWUdZJj86gFgAB2zs18fcCIlgYFlvTPfwpr4aZEzdQSMmEXrsdbH/jZmVhVnMRRn81
+         W1NLrO3lqKTai3pFGKRtr5lHUKYAKYmefBdWEjiS3Bo7SGwhQ8dOOgJsTa6nhF6vbYYQ
+         +xSMNXxwhh4eIDWxUn6S9CLrDthP/4VcAJJyoc/mRoxqxXzgCxBOBpg/PgmV6p4b2eTv
+         uiFLP24QEMwYcrt7FyataRu9YTnKgvSZmO66aQoWLyTtSGTih4cMjWTizN6iyJ+ny1Bm
+         6LzV+LtAtjVPB5viUuUOKkzi6iw6xiGYQE65KQ0NqwXalmBBbeAJz/xeJpDWem3N1ZRY
+         uhgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796551004; x=1797155804;
+        h=references:in-reply-to:cc:content-transfer-encoding:content-type
+         :mime-version:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k1bN6R6NnJLHErOUAHSMfH7fVzo0qa3d/FsSP6iX5zc=;
+        b=a8EPAJguf+OqcPVBcaAZo/gZXetqvV3Rawb8Vif3R1i7sB2eefKG0sUckn/UTnPyVf
+         dyN0Iu0sGVy/k74Zp0pbOPhQULcAQko8Sc7tR3ZOJJM/S80Y11TDOR/7aF6uHtjtBMlI
+         f10XOrDQ0ztDHtJDg2ZABVml+iSJBmawLDpGAHGVY+Ugmn2QLqdZjKp136ZUQLPGKlsF
+         uE3yIMhhVFBdoYCBjdxZCPIt5hGKSOAHdyisxjBH+x0FVor32RFVE7LNpLlhIi/4apqO
+         x+O2TDZGxJRKlFlIhCcLb69KD+0wDesHoTskV5figmx7lkXI7VbhOqdPeA8o7i7XcWz5
+         heIg==
+X-Forwarded-Encrypted: i=1; AL+hErHAQ2mEEqFkX45yE5A9FGw7nLT7D5j/LnDPzo3tHoQ0VTu5GpCVCtBu0V6dur2SieSAXLMfj7k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8UrsXjUFTMCczDttGPBqtd42BpVCs9VmNdnVOGpZZ354I8oCbQ
+	4YS7HfzGJAzjuuJ6kLa1iWDqA50KskOZVi9JZfa8oz7xsYpNMIaG+bO3FHHE9KcyW28=
+X-Gm-Gg: AZFdTZecCmmCAXpej6QS21M9OZUKipNz3t3hCFCNZe4tSE9KmDx7HN7tWQfJotymlRq
+	h2FQuZBf9SKXHZooUOwYfUcQ4kZuW2uC6ldh24Asr9RAPpgEuZ0M08w8maNzmgH2p9OUPS+1lgC
+	laWCUithrdXjgSY+MumWZIWzG6f5v/UOv6Aw9tdncEu64vmkL6VpHIFJysUNBk39wZxvhpJ/uEo
+	v46x+USDU6uOjYiyIuUzNk7NEzAMrbJ23DswefGeALYAkm/lZeuT+IxUmGBGrf2JrPFJ7AtA1Pg
+	Jpbfj8mCCvv5wHhtNLQQacvu5D9OFiDexFl2JfiL6tTukSOKijLyd/2ZtD6CLDIDxyHYixfLp2R
+	3ujYZ5ZkGBSDXCu2MBMa9bBvm2sCJyfqSG/D9M4WBOEbSRjpVbZgZtH+XhNUfsL+fMJA9rD8jdO
+	GT3kVVo7MpX/Nl7oWlGYF2Cet1QOCBvlECZwHnaKnwirE/Z2ZiaAGKPkH3L8oXoay1rxvJP+wQr
+	shejuKWtpXbVECOMoV/W8zqy/L0gof9V2EB03mv5rrrnf+8xFqccRs5k8tCKmZ2XlsUMCc0QUqd
+	GTtgqhHl6v7FipzHHYmz
+X-Received: by 2002:a17:907:969e:b0:c40:33d:f06f with SMTP id a640c23a62f3a-c526255977fmr451167266b.39.1796551004385;
+        Sun, 06 Dec 2026 01:56:44 -0800 (PST)
 Received: from gmail.com ([79.137.174.228])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ff9b2sm324538766b.48.2026.12.06.01.56.37
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5536c7e210sm120699966b.73.2026.12.06.01.56.41
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 01:56:39 -0800 (PST)
+        Sun, 06 Dec 2026 01:56:43 -0800 (PST)
 From: Alexander Lopintsev <cldlss@gmail.com>
-To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com
-Subject: [PATCH net v2] iavf: restore queues after failed VF reset
+To: netdev-bot+sashiko@kernel.org
+Subject: Re: [PATCH net] iavf: restore queues after failed VF reset
 Date: Sun, 06 Dec 2026 12:56:18 +0300
-Message-ID: <179655097810.61544.14647861531102693295.iavf-v2@gmail.com>
+Message-ID: <179655097811.61544.12479042302913018291.iavf-reply@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,438 +95,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+In-Reply-To: <179637402858.3146.6755658258482535238@kernel.org>
+References: <20261203083936.79920-1-cldlss@gmail.com> <179637402858.3146.6755658258482535238@kernel.org>
 
-If Admin Queue initialization fails during a VF reset, iavf_disable_vf()
-frees the queues and lets the watchdog retry initialization. The registered
-netdev can retain IFF_UP while the adapter reaches __IAVF_DOWN. The
-finish-config worker updates the queue counts but does not allocate and
-enable the data queues, leaving the interface without traffic until a
-manual down/up.
+Hi,
 
-Share the queue-start sequence with ndo_open and run it from
-iavf_finish_config() for an already registered, administratively up VF.
-Keep RTNL before the netdev lock and skip detached devices, removal,
-pending resets and outstanding Admin Queue operations.
+Thanks for the review. I have prepared v2 with the following changes:
 
-Reconcile the current primary and UC/MC filters on the registered recovery
-path before allocating queue resources. Take the address-list lock before
-the private filter-list lock and reset UC/MC synchronization state there,
-keeping the new address-lock access out of early probe failure paths.
-Classify existing filters against the complete current address set before
-any allocation can fail. Preserve pending deletes for acknowledged filters,
-cancel stale unsent additions and rearm the pending AQ requests. Replay
-current additions even if an earlier ADD failed before reaching the PF.
-Check primary and UC/MC preparation errors and leave the adapter DOWN for
-retry instead of starting queues with an incomplete address set.
+- Reconcile the current primary/UC/MC filters only on the registered
+  recovery path, with address-list locking kept out of early disable_vf.
+  Preserve pending DEL for acknowledged filters, cancel stale unsent ADD
+  and rearm current additions even after a local ADD-send failure.
+- Classify the complete current address set before any allocation can
+  fail. Check primary/UC/MC preparation before allocating queue resources;
+  an error leaves the adapter DOWN for the existing watchdog to retry.
+- Retry an idle DOWN interface which retains IFF_UP, including a restart
+  skipped before resume attaches it. Publish resume reset intent under
+  RTNL and the netdev lock so finish-config cannot start queues ahead of it.
+- Give partial traffic-IRQ request unwind one owner and skip unused
+  vectors, so the shared queue-start path can be retried safely.
+- Clarify that the old dev_close() path required administrative reopening;
+  this change adds automatic restart after successful reinitialization.
 
-Use the existing watchdog to retry an idle DOWN interface which retains
-IFF_UP. This also covers a restart skipped before resume attaches the
-netdev. Mark the resume reset pending under RTNL and the netdev lock
-before releasing them, so finish-config cannot start queues ahead of it.
+The VLAN/cloud-filter lifetime issue and the missing address-list lock in
+iavf_clear_mac_filters() also exist in the baseline. This patch remains
+limited to queue recovery and its UC/MC replay, without promising complete
+VLAN/ADq/FDIR restoration or changing the old close path.
 
-The IRQ request helper already unwinds on failure. Skip unused vectors
-in that unwind and do not free the IRQs again in the shared queue-start
-caller. This lets that caller retry without freeing unrequested IRQs.
-Remove the unreachable RUNNING check while extracting the open sequence;
-the preceding DOWN check already returns -EBUSY for RUNNING adapters.
+The final source passes 39 source-extracted C checks on current-net and
+the matching Ubuntu backport, including ASan/UBSan, plus the prior ten
+finish-config checks. These use kernel API, PF and allocator stubs; they
+do not prove real allocation-failure, early-probe or PM/locking behavior.
+Current-net iavf builds pass under x86 allmodconfig and allyesconfig with
+W=1 and -Werror for iavf_main.c. These are driver builds; the current net
+kernel was not booted.
 
-The revert in the Fixes tag removed dev_close() from reset failures while
-leaving IFF_UP set. That close previously required an administrative up to
-restart traffic. This change adds automatic queue restart after successful
-reinitialization while the interface remains administratively up.
-
-The failure was observed on a running SR-IOV guest. Reproduce the recovery
-failure with a lab-only hook which returns IAVF_ERR_ADMIN_QUEUE_ERROR once
-from post-reset iavf_init_adminq(), then request a reset by changing the RX
-descriptor count with ethtool -G. The matching Ubuntu backport recovered
-traffic with IFF_UP intact; the baseline stayed without carrier for the
-30-second observation window. The original PF reset trigger is unknown.
-
-Developed with AI assistance (Codex).
-
-Fixes: d916d273041b ("Revert "iavf: Do not restart Tx queues after reset task failure"")
-Signed-off-by: Alexander Lopintsev <cldlss@gmail.com>
----
-Changes in v2:
-- Keep MAC reconciliation and address locking on the registered recovery
-  path. Preserve pending DEL, cancel stale unsent ADD and rearm current ADD.
-- Check primary/UC/MC preparation before allocating queue resources and
-  retry an idle DOWN/UP interface through the existing watchdog.
-- Serialize resume reset intent with finish-config.
-- Unwind partial traffic IRQ requests once, skipping unused vectors.
-- Clarify the history and keep restoration limited to queues and UC/MC.
-
-Testing the final v2:
-- 39 source-extracted C checks pass on the current-net source and matching
-  Ubuntu backport, with AddressSanitizer and UndefinedBehaviorSanitizer.
-  These exercise pending DEL, stale ADD, local ADD-send failure, MAC
-  allocation errors, queue-resource unwind and watchdog/attach/resume paths.
-- The prior ten finish-config checks pass; the original base fails three.
-- Current-net iavf builds pass with x86 allmodconfig and allyesconfig,
-  W=1, GCC 13.4.0 and -Werror for iavf_main.c, with no driver warnings.
-  Global WERROR/DRM_WERROR remain disabled for baseline diagnostics;
-  allyesconfig retains KASAN_OUTLINE. These are driver builds.
-- The matching Ubuntu 7.0.0-38-generic clean and lab modules build with
-  GCC 15.2.0. Vermagic and all imported symbol CRCs match the running kernel.
-- Strict checkpatch and git-am on the exact baseline-file fixture pass.
-- Hardware A/B on an Intel X722 VF passes: the final v2 backport recovers
-  carrier and three IPv6 replies after one injected post-reset Admin Queue
-  -53, with IFF_UP intact. The same baseline remains without carrier for
-  the 30-second observation window. Normal ring-resize resets pass for both.
-- The clean corrected backport then stayed running for 14h52m under normal
-  traffic: another 21.82 GB RX and 46.77 GB TX, zero errors/drops, no new
-  iavf or kernel warning messages, and no reboot.
-
-The C tests use kernel API, PF and allocator stubs. They do not prove real
-locking, PM scheduling, DMA or hardware allocation-failure behavior. The
-hardware A/B covers the injected AQ error on the Ubuntu backport; pending
-DEL and MAC allocation errors were exercised by the C tests. The current
-net kernel was not booted. Kernel networking selftests and lockdep were
-not run. The original PF reset trigger remains unknown.
+Hardware A/B of the final Ubuntu 7.0.0-38-generic backport passed: v2
+recovered after one injected post-reset Admin Queue -53 while the baseline
+remained without carrier for the 30-second observation window. IFF_UP was
+preserved; normal ring-resize resets passed for both. The clean corrected
+module then ran for 14h52m under normal traffic, with zero errors/drops
+and no new iavf or kernel warning messages. Kernel networking selftests
+and lockdep have not been run. The original PF reset trigger is unknown.
 
 Test sources and lab-only hook:
 https://github.com/alopintsev/iavf-recovery
 
-v1: https://lore.kernel.org/netdev/20261203083936.79920-1-cldlss@gmail.com/
-
- drivers/net/ethernet/intel/iavf/iavf_main.c | 198 +++++++++++++++-----
- 1 file changed, 150 insertions(+), 48 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index 4de3ea8525b3..47be929c019f 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -14,6 +14,7 @@
- #define CREATE_TRACE_POINTS
- #include "iavf_trace.h"
- 
-+static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit);
- static int iavf_setup_all_tx_resources(struct iavf_adapter *adapter);
- static int iavf_setup_all_rx_resources(struct iavf_adapter *adapter);
- static int iavf_close(struct net_device *netdev);
-@@ -558,6 +559,9 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
- free_queue_irqs:
- 	while (vector) {
- 		vector--;
-+		if (!adapter->q_vectors[vector].tx.ring &&
-+		    !adapter->q_vectors[vector].rx.ring)
-+			continue;
- 		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
- 		free_irq(irq_num, &adapter->q_vectors[vector]);
- 	}
-@@ -1311,6 +1315,74 @@ static void iavf_clear_mac_filters(struct iavf_adapter *adapter)
- 	spin_unlock_bh(&adapter->mac_vlan_list_lock);
- }
- 
-+/* Reconcile the current address set without losing pending PF updates. */
-+static int iavf_reinit_mac_filters(struct iavf_adapter *adapter)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+	struct iavf_mac_filter *f, *ftmp;
-+	struct netdev_hw_addr *ha;
-+	int err;
-+
-+	netdev_assert_locked(netdev);
-+
-+	netif_addr_lock_bh(netdev);
-+	spin_lock_bh(&adapter->mac_vlan_list_lock);
-+	__dev_uc_unsync(netdev, NULL);
-+	__dev_mc_unsync(netdev, NULL);
-+
-+	/* Classify existing entries before any allocation can fail. */
-+	list_for_each_entry(f, &adapter->mac_filter_list, list)
-+		f->remove = !ether_addr_equal(f->macaddr, adapter->hw.mac.addr);
-+	netdev_for_each_uc_addr(ha, netdev) {
-+		f = iavf_find_filter(adapter, ha->addr);
-+		if (f)
-+			f->remove = false;
-+	}
-+	netdev_for_each_mc_addr(ha, netdev) {
-+		f = iavf_find_filter(adapter, ha->addr);
-+		if (f)
-+			f->remove = false;
-+	}
-+	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
-+		if (!f->remove) {
-+			/* A previous ADD may have failed before reaching the PF. */
-+			f->add = true;
-+			f->add_handled = false;
-+		} else if (f->add && f->is_new_mac && !f->add_handled) {
-+			/* This stale address was never submitted to the PF. */
-+			list_del(&f->list);
-+			kfree(f);
-+		} else {
-+			/* Keep the DEL record, but do not replay a stale ADD. */
-+			f->add = false;
-+		}
-+	}
-+
-+	if (!iavf_add_filter(adapter, adapter->hw.mac.addr)) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	err = __hw_addr_sync_dev(&netdev->uc, netdev, iavf_addr_sync,
-+				 iavf_addr_unsync);
-+	if (err)
-+		goto out;
-+	err = __hw_addr_sync_dev(&netdev->mc, netdev, iavf_addr_sync,
-+				 iavf_addr_unsync);
-+
-+out:
-+	/* Communication failure may have cleared the pending AQ requests. */
-+	list_for_each_entry(f, &adapter->mac_filter_list, list) {
-+		if (f->add)
-+			adapter->aq_required |= IAVF_FLAG_AQ_ADD_MAC_FILTER;
-+		if (f->remove)
-+			adapter->aq_required |= IAVF_FLAG_AQ_DEL_MAC_FILTER;
-+	}
-+	spin_unlock_bh(&adapter->mac_vlan_list_lock);
-+	netif_addr_unlock_bh(netdev);
-+
-+	return err;
-+}
-+
- /**
-  * iavf_clear_cloud_filters - Remove cloud filters not sent to PF yet and
-  * mark other to be removed.
-@@ -2003,21 +2075,23 @@ err:
- static void iavf_finish_config(struct work_struct *work)
- {
- 	struct iavf_adapter *adapter;
-+	struct net_device *netdev;
- 	bool netdev_released = false;
- 	int pairs, err;
- 
- 	adapter = container_of(work, struct iavf_adapter, finish_config);
-+	netdev = adapter->netdev;
- 
- 	/* Always take RTNL first to prevent circular lock dependency;
- 	 * the dev->lock (== netdev lock) is needed to update the queue number.
- 	 */
- 	rtnl_lock();
--	netdev_lock(adapter->netdev);
-+	netdev_lock(netdev);
- 
- 	if ((adapter->flags & IAVF_FLAG_SETUP_NETDEV_FEATURES) &&
--	    adapter->netdev->reg_state == NETREG_REGISTERED &&
-+	    netdev->reg_state == NETREG_REGISTERED &&
- 	    !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
--		netdev_update_features(adapter->netdev);
-+		netdev_update_features(netdev);
- 		adapter->flags &= ~IAVF_FLAG_SETUP_NETDEV_FEATURES;
- 	}
- 
-@@ -2027,33 +2101,45 @@ static void iavf_finish_config(struct work_struct *work)
- 		 * state == __IAVF_DOWN
- 		 */
- 		pairs = adapter->num_active_queues;
--		netif_set_real_num_rx_queues(adapter->netdev, pairs);
--		netif_set_real_num_tx_queues(adapter->netdev, pairs);
-+		netif_set_real_num_rx_queues(netdev, pairs);
-+		netif_set_real_num_tx_queues(netdev, pairs);
- 
--		if (adapter->netdev->reg_state != NETREG_REGISTERED) {
--			netdev_unlock(adapter->netdev);
-+		if (netdev->reg_state != NETREG_REGISTERED) {
-+			netdev_unlock(netdev);
- 			netdev_released = true;
--			err = register_netdevice(adapter->netdev);
-+			err = register_netdevice(netdev);
- 			if (err) {
- 				dev_err(&adapter->pdev->dev, "Unable to register netdev (%d)\n",
- 					err);
- 
- 				/* go back and try again.*/
--				netdev_lock(adapter->netdev);
-+				netdev_lock(netdev);
- 				iavf_free_rss(adapter);
- 				iavf_free_misc_irq(adapter);
- 				iavf_reset_interrupt_capability(adapter);
- 				iavf_change_state(adapter,
- 						  __IAVF_INIT_CONFIG_ADAPTER);
--				netdev_unlock(adapter->netdev);
-+				netdev_unlock(netdev);
- 				goto out;
- 			}
-+		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
-+			   adapter->current_op == VIRTCHNL_OP_UNKNOWN &&
-+			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
-+					       IAVF_FLAG_RESET_PENDING |
-+					       IAVF_FLAG_RESET_NEEDED)) &&
-+			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
-+			/* The netdev kept IFF_UP while the VF was down. */
-+			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
-+			err = iavf_start_queues(adapter, true);
-+			if (err)
-+				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
-+					   err);
- 		}
- 		break;
- 	case __IAVF_RUNNING:
- 		pairs = adapter->num_active_queues;
--		netif_set_real_num_rx_queues(adapter->netdev, pairs);
--		netif_set_real_num_tx_queues(adapter->netdev, pairs);
-+		netif_set_real_num_rx_queues(netdev, pairs);
-+		netif_set_real_num_tx_queues(netdev, pairs);
- 		break;
- 
- 	default:
-@@ -2062,7 +2148,7 @@ static void iavf_finish_config(struct work_struct *work)
- 
- out:
- 	if (!netdev_released)
--		netdev_unlock(adapter->netdev);
-+		netdev_unlock(netdev);
- 	rtnl_unlock();
- }
- 
-@@ -2974,6 +3060,11 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 	case __IAVF_RESETTING:
- 		return 2000;
- 	case __IAVF_DOWN:
-+		/* Retry recovery, including a restart skipped before resume attach. */
-+		if (netif_running(adapter->netdev) && !adapter->current_op &&
-+		    !adapter->aq_required)
-+			iavf_schedule_finish_config(adapter);
-+		fallthrough;
- 	case __IAVF_DOWN_PENDING:
- 	case __IAVF_TESTING:
- 	case __IAVF_RUNNING:
-@@ -4472,37 +4563,17 @@ static void iavf_restore_fdir_filters(struct iavf_adapter *adapter)
- 	spin_unlock_bh(&adapter->fdir_fltr_lock);
- }
- 
--/**
-- * iavf_open - Called when a network interface is made active
-- * @netdev: network interface device structure
-- *
-- * Returns 0 on success, negative value on failure
-- *
-- * The open entry point is called when a network interface is made
-- * active by the system (IFF_UP).  At this point all resources needed
-- * for transmit and receive operations are allocated, the interrupt
-- * handler is registered with the OS, the watchdog is started,
-- * and the stack is notified that the interface is ready.
-- **/
--static int iavf_open(struct net_device *netdev)
-+static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit)
- {
--	struct iavf_adapter *adapter = netdev_priv(netdev);
-+	struct net_device *netdev = adapter->netdev;
- 	int err;
- 
- 	netdev_assert_locked(netdev);
- 
--	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
--		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
--		return -EIO;
--	}
--
--	if (adapter->state != __IAVF_DOWN)
--		return -EBUSY;
--
--	if (adapter->state == __IAVF_RUNNING &&
--	    !test_bit(__IAVF_VSI_DOWN, adapter->vsi.state)) {
--		dev_dbg(&adapter->pdev->dev, "VF is already open.\n");
--		return 0;
-+	if (reinit) {
-+		err = iavf_reinit_mac_filters(adapter);
-+		if (err)
-+			return err;
- 	}
- 
- 	/* allocate transmit descriptors */
-@@ -4518,7 +4589,7 @@ static int iavf_open(struct net_device *netdev)
- 	/* clear any pending interrupts, may auto mask */
- 	err = iavf_request_traffic_irqs(adapter, netdev->name);
- 	if (err)
--		goto err_req_irq;
-+		goto err_setup_rx;
- 
- 	spin_lock_bh(&adapter->mac_vlan_list_lock);
- 	iavf_add_filter(adapter, adapter->hw.mac.addr);
-@@ -4534,9 +4605,6 @@ static int iavf_open(struct net_device *netdev)
- 
- 	return 0;
- 
--err_req_irq:
--	iavf_down(adapter);
--	iavf_free_traffic_irqs(adapter);
- err_setup_rx:
- 	iavf_free_all_rx_resources(adapter);
- err_setup_tx:
-@@ -4545,6 +4613,35 @@ err_setup_tx:
- 	return err;
- }
- 
-+/**
-+ * iavf_open - Called when a network interface is made active
-+ * @netdev: network interface device structure
-+ *
-+ * Returns 0 on success, negative value on failure
-+ *
-+ * The open entry point is called when a network interface is made
-+ * active by the system (IFF_UP).  At this point all resources needed
-+ * for transmit and receive operations are allocated, the interrupt
-+ * handler is registered with the OS, the watchdog is started,
-+ * and the stack is notified that the interface is ready.
-+ **/
-+static int iavf_open(struct net_device *netdev)
-+{
-+	struct iavf_adapter *adapter = netdev_priv(netdev);
-+
-+	netdev_assert_locked(netdev);
-+
-+	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
-+		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
-+		return -EIO;
-+	}
-+
-+	if (adapter->state != __IAVF_DOWN)
-+		return -EBUSY;
-+
-+	return iavf_start_queues(adapter, false);
-+}
-+
- /**
-  * iavf_close - Disables a network interface
-  * @netdev: network interface device structure
-@@ -5518,22 +5615,27 @@ static int iavf_resume(struct device *dev_d)
- 	pci_set_master(pdev);
- 
- 	rtnl_lock();
-+	netdev_lock(adapter->netdev);
- 	err = iavf_set_interrupt_capability(adapter);
- 	if (err) {
--		rtnl_unlock();
- 		dev_err(&pdev->dev, "Cannot enable MSI-X interrupts.\n");
--		return err;
-+		goto out;
- 	}
- 	err = iavf_request_misc_irq(adapter);
--	rtnl_unlock();
- 	if (err) {
- 		dev_err(&pdev->dev, "Cannot get interrupt vector.\n");
--		return err;
-+		goto out;
- 	}
- 
-+	/* Block finish_config until the resume reset has completed. */
-+	adapter->flags |= IAVF_FLAG_RESET_PENDING;
- 	queue_work(adapter->wq, &adapter->reset_task);
- 
--	netif_device_attach(adapter->netdev);
-+out:
-+	netdev_unlock(adapter->netdev);
-+	rtnl_unlock();
-+	if (!err)
-+		netif_device_attach(adapter->netdev);
- 
- 	return err;
- }
-
-base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
--- 
-2.50.1 (Apple Git-155)
-
+pw-bot: cr
