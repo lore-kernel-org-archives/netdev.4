@@ -1,71 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538765;
-	b=sYCe2jT/TpZVRksz2QYDAVBmdBPDg96xs+Aa6yqCJOqv/tI7wXovVM+9qooHVj3pMOTy
-	 1RC9b6jj1ISZ5ULjKJeDSBwQy3A06tarKrK/8sbUYzvjMfjZM4Oy1EoyNEP3yMhOKxFft
-	 XT1JcPmSrpjwgJhDWKJv7lI7txi9gQzhQDOZpGR+g/2sv/vY7Y2vavboNFdch1QauwfoU
-	 MuRGbTDEXsuP7awKySzSvabv1HZkdx9ZBYOwDYXktl92o449dzR3+NGVOKUeSEEANQFTV
-	 EeXi6YwLSUx5i4JB+lTPekHJLaHlTiNMiyqsPrU4Bc9mGMNK1MyZDkv+OsPbVY4kO/A==
+	t=1796539327;
+	b=JdxDhAUsShiN0VLA9AUee7uq59U1VuhspXEOVgHer8YoExoZkWFu+ofAbwAby/nblz5/
+	 QxhAEXBfisX2W37YQsVyGvT82h9DTm6NEh4Wlp2/3VuLghiucmoAH20JyVFDtzdCNdAcB
+	 JCc/WciUIAmOy2Deoidm/KRMoEiZT3fgPM62OJel/acfa0rpQkAA5T25cAi+cqqWpR2Ya
+	 bEHDkI4dH+tgjnyl0fc5uyuK0FYKMtZ5nWR6g2RZ/xlHoKrsNPVuAY51sj/pghjV+2Y6a
+	 2D7LSS5OK2bD3mQjZWwE5Nv25Wvxs8KcYV1Y0epry5rzRD3hX52d9NRKQhlIaTnV3Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538765;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=vxrZruLj78zTCI1JD6rokfOtv0NjHvCHzDFLPt8Tj/A=;
-	b=aYCF2+4uKerIye4q4ecF2czUPV5b0jNw1G95l3YjcDOGyH7eZFWl66iEZDFBvogoHSp0
-	 Aq8UBy+cxZxqIbKkbKLnllPmGPTbhb+Y2G7hwTewI+1ABlH2/i8qiQLJYjRptxuXN2eMw
-	 5R3bjPe5Yd6eUNZbRYYbEgH3VWEk3liDnrmuu2QQvCFzxC8TdsE97m8iAMnwZGts0sOEx
-	 0wyWLFKs9S6y8x8crSMxr0V+3fKwnhV28UosqyxNCVZxHEDj4NO8SKlq5KRShPl+2pMiK
-	 Xy3qIiQNx7DYM+9W+bRagUOeEIGWqYvQetVM/uzIweJ5d40yzeyyNf3hv+OrF+0YZzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796539327;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=;
+	b=XwSmttWz53Wpxb8m8GCKaQabe89pfM8/zJDHwET74dYSgvSfPI/WpIbKQNMTHhGwmTGC
+	 ZbhcaU5NHiB3xxj9o4T4k4BvsyameZp1yg9q4+J52f+N09TX8NG0WVT/VQ/ukiKInV9n0
+	 xGuyZY369MRPHoA5C26zkrhJdSDTKZIM9ZlIgkRTvz1tnb2HEZ7MdS2NuM7bpZo0iaCzK
+	 Bwt+H9Orv8oNfFAzmVWCIpc4ACtCJXQEUvs5D5ge/5FFBvhPx1pRAVNV7gZQrAQJ/TBs2
+	 8hUtNPGfMpYPiJ6mi3EYBinqwXqOA+5fznB82RlRy+H12IQ9c93zKfaaMRtwfrUr4uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z36YixV9;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Dvc902hi;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1YYN0CN4;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5CD606A321;
-	Sun,  6 Dec 2026 06:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5CD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFAE606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 06:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z36YixV9;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Dvc902hi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796538762;
-	bh=YIP9OSRK9JagNnjfVjQZgDeFrvHtFKRNJw0wIGE1/Vg=;
-	h=From:Subject:Date:To:Cc:From;
-	b=z36YixV9KXTqA/Tjt2q6RoGDgZJGJe4gEIl1bHMtzL2lZl8VPt0lAkLlhH1vTUXEP
-	 XJjXUR5khWSkYdvJkueokRjuwQZLOyaNq0zTU3xRSenfId8TdevfesZSoNmnuxGILi
-	 0BEpdynmhi7YAspTo6D9xcfxSrXdqi2owcyKvDRppPGhxvhX47N24ettd8JmLnh30/
-	 jn1zdaeVFrVCJ989Xod3dgAd3+AFOeylDA6KjVz35KSSBPv81h3STFcfc1dsvBjvFx
-	 aAeTYBVuRGscIVY1u67NPYQept36rAXkmpXuWhJMUTOQxz0rDQUhwkdm2yrtu0GpK+
-	 IqhI+heu6Ajuw==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 317034A2CC; Sun,  6 Dec 2026 06:32:42 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796538760;
-	bh=YIP9OSRK9JagNnjfVjQZgDeFrvHtFKRNJw0wIGE1/Vg=;
-	h=From:Subject:Date:To:Cc:From;
-	b=Dvc902hi47rDPWWO165WUbXKAaE95n8Q7jfu4PQs0bvGgzld3cxhDQw2AklQsAjoc
-	 +5hRqY2ltV/p/uzx0xZETi1NiDEk+XV8ViTq1UjXafElqiW8USHpLD0aNF4E71W9NE
-	 9tZMf2b72vyXEbVyOjWHCyRNF7dTqR+M0/TF30PKtHV/yzsLsW753VYRFeBbdh5Nx6
-	 6rIlguWuv2TE+qgKVRMCnveelJAJYywApBvHB5n6IbB3WaXV50V4RGqVRHGGceMXjv
-	 mum3ji4BEIZlxH603/6S7vdyzNjfL7Z35kkTg/k5boqQ3Z0BwUXz8vX8/GiyCQbdFR
-	 WD2L+qizslZYw==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id ACBDB4A2BD;
-	Sun,  6 Dec 2026 06:32:40 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Subject: [PATCH net-next v2 0/3] net: usb: ax88179: Add support for PTP
-Date: Sun, 06 Dec 2026 07:32:17 +0100
-Message-Id: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1YYN0CN4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 8A4ED1A199C;
+	Sun,  6 Dec 2026 06:42:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E9E8604C0;
+	Sun,  6 Dec 2026 06:42:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 54F1311EA179C;
+	Sun, 06 Dec 2026 07:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796539322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=i1/fTnBX7C8lZ6Vfjw9UwBq/LdiHyqlxXKMVCjAvNxk=;
+	b=1YYN0CN4iZ+vrZXfvBQR5CwZRi5CBVPALZUZF50TObCKPkYDrWN2+2TEcsMPXbJndquno1
+	xObyBdnE4OEFAnhZ0/Swhfm6FusZ1lrZT4A/ME6yaBW8sKZig7s5nY/dhkdteJn4zFmKC3
+	Q2Ky6VY9DRr75jnJ9WRc5UOXYKaOhAyX8wd40+/698R8bfaMWqqIJG4Ul3ZWtjJnz23o6G
+	XvHC6RoCN5gHm/64OeAAhKbQudLzB/Whnr5Wl4YGgq0to7vTt6fEkc5Xpy+hsLe75pVNQ5
+	xvnexgn9YKX/jIxgG9Z8fASnwjuYXHXJb6s+1uk4n9C31n9icis2txRuaIhfxA==
+Message-ID: <5262a37b-57b2-47b7-9ef5-83227b84a17f@bootlin.com>
+Date: Sun, 6 Dec 2026 07:41:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,68 +62,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v10 0/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+To: iav@iav.lv, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org,
+ Lukas Wunner <lukas@wunner.de>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang
+ <wei.fang@nxp.com>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
+ <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Doug Berger <opendmb@gmail.com>,
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>,
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHEBFWsC/1WMQQqDMBAAvyJ77pZkUWt78h/Fg8aNLi1RkhBsx
- b83eOtxmGF2COyFAzyKHTwnCbK4DHQpwMy9mxhlzAykqNaa7rjGFStjqL6pRpGtIJerZyvbeXm
- C44iOtwhdNrOEuPjPuU/69H+npFFho8vGlIoG7m07iJ/Y42sZ3hK/15GhO47jBzI8PbKoAAAA
-X-Change-ID: 20261129-ptp-5cc2670802f5
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>, 
- Manuel Ebner <manuelebnerli@mailbox.org>
-X-Mailer: b4 0.14.2
+X-Last-TLS-Session-Version: TLSv1.3
 
-The latest versions of the AX88179A (AX88179A_HW_EC_VERSION >= 3),
-the AX88772D, which shares the same MAC as the AX88179A and merely
-has a different 100MBit PHY and all versions of the AX88279 support PTP.
+Hi Igor,
 
-This adds a complete implementation of PTP for these devices. It was
-tested on the AX88179A/B, the AX88279 and the AX88772E as a latest
-version of the AX88772D. It was cross-verified with an older version
-of the AX88179A.
+On 12/2/26 21:16, Igor Velkov via B4 Relay wrote:
+> When the MAC driver manages PHY PM, phylib never sets irq_suspended, and
+> a PHY interrupt during the sleep transition runs the PHY driver's
+> handler while the MDIO bus may be powered down. On Helios64 (dwmac-rk)
+> this hangs the board on suspend as well as on resume.
 
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
-Changes in v2:
-- Move all length manipulations of the ptp_info SKB queue with TX
-  timestamps into producer context to prevent races, age out stale
-  SKBs and cap maximum queue length
-- Use index i to access ptp_info buffer instead of reading 0 element
-- Fix error paths and resource cleanup in register()/unregister()
-  of PTP data structures
-- Kill work before suspend and make sure URBs are also killed,
-  re-enable work only when link is up
-- Use SPEED_* instead of ETHER_LINK_* on AX88179A timing
-  calculations
-- Fix endian converion of 32 bit writes for the PBUS
-- Use BIT_U64 for AX179A_RX_PD_PTP
-- Fix off-by-one nanosecond carry in ax88179a_ptp_adjtime()
-- Link to v1: https://lore.kernel.org/r/20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de
+Few notes on the series in general. Being a 5-patch series with quite a lot
+of cleanup coming from sashiko, this is net-next material now, especially
+this late in the cycle.
 
----
-Birger Koblitz (3):
-      net: usb: ax88179: Add PTP data structures and definitions
-      net: usb: ax88179: Add PTP Implementation
-      net: usb: ax88179: Enable PTP
+Also, can you work a bit on the commit logs ? They are quite verbose,
+not easy to review :(
 
- drivers/net/usb/Kconfig            |   1 +
- drivers/net/usb/Makefile           |   2 +-
- drivers/net/usb/ax88179_lib.c      |  20 +-
- drivers/net/usb/ax88179_lib.h      |  10 +-
- drivers/net/usb/ax88179a_devices.c | 173 +++++++-
- drivers/net/usb/ax88179a_ptp.c     | 883 +++++++++++++++++++++++++++++++++++++
- drivers/net/usb/ax88179a_ptp.h     | 244 ++++++++++
- 7 files changed, 1318 insertions(+), 15 deletions(-)
----
-base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
-change-id: 20261129-ptp-5cc2670802f5
+Thanks,
 
-Best regards,
--- 
-Birger Koblitz <mail@birger-koblitz.de>
+Maxime
 
