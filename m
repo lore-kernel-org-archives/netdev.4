@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526601;
-	b=EiKRIVCk39SbXL/JUOkoyr6USu3oykviaCHBK5rN1BO6ht18Rupb4SqVBDpEUa2/PI2J
-	 qOYWdW1r6YeZ7HNLX1Jobt62v1tNCk7tkkyJPuBN3PbCPHsoOSNkLyMFCJXIRQEQcszTu
-	 vvmoYRxLjgHsla4FXg66GFTIIoQfrn61tzQINOKD69/E4PhRtkYgXTzK2hnOJg84q/Xn+
-	 mPHN7DXysmlnsjwBzh8ZW3bBzMSpsgB/BZ4yXMnROANYolZ9p8xzFVoxkxd6pOFEIlRtX
-	 n53dqvhpJSb4Ielb4fhbP5Ew5RewIamvV7EpmZvYXPivPdHd6iOp7SOzRzB91qpiLhA==
+	t=1796526745;
+	b=lWifgVKU+ospe4kLwZ9hbQFBtPEeJCJW8Zt+tmfL/5Z/MLckB3pGmo6ya5fk8HUGTkpZ
+	 7yC7O5Wa4844O4bdhBoWwb3yLpXONZyryKUZrohKCxAmBIrfY6HrTkaVSdPgSx5hEKsbb
+	 gAz6LqhbIZlEY4IY63JhugZglwx0TRzJ+7tN8mco1tmiIWhtT1MfbUpF9nswmBL5jhfAN
+	 2ynOOy6tcgAd4NDeiV0mgUvPxFdvxvfRv1m3x11lS67i5eCGinqLO86Gw/WdNEKpnmtpM
+	 +g8eB4efoZE1FU2VlvMtrZfLEOewmOIrzdzuOu6yCwu48usWBllBbLD2bVA+DB30qcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
-	b=0OqPLGCCzcqpo4dDKmFq9HhB/Qr5ZMnvPzmAcf+GUPDu2yygAQ02eCBKScjuC+u4XZaB
-	 cSqVtl2SwV5vBNm79YeDgx1+kWqjcEsBpGdcwzgWMb99rKb9qhcBbSHRpziLGqp9LK177
-	 w2mHHiAAMKB3keuwDA4wni2j4L59mKmeUk3+RG4Ie4dyLfddnd9m+hf7zcS2o9tSWmowW
-	 Lgz4VomB394JSNPl0G0co3xVTJngnKaAj+5JlHao3cVWmmisU8h3zayK4PIH4wHIJc0Ga
-	 OPKKND8vFJQqxyQL2/sVvFDqIcT1smcSg9Q6c5TWy5JF6opYl1Ne/QWDfe28Obn5ZMw==
+	bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+	b=oIOduoz9Htf8a+CBobpwKkFCSMoNd1WGdMk6M+5Al0D3hikWi4kvD2I/CVwPVA/Qhiez
+	 AssFkmBhLVwWLtGiyn00GWu8PqsNvuDrYQlnF82OySqHJEqg8MREBFxn4rWXQrWHEhTok
+	 xmJglT+Yz7NPij7s7ay1RGsnyG3ipJKV+YRC7XZOfHUiF4rXz1NPVhuM6G/9VU5SFl+JR
+	 986ZRPW79oDxgfdYikMa1xxxAgbwkQ+vRXGVBpFrWiVRgbKEyj66WglcSIi/MR40oi4oW
+	 yR5En+qAJzA9S2yhCLbSpCkDHhS3edHh1Ry7em3bOknb+TLlgKayfaWNO5yn9UYHf6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CztBbdBh;
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFA3606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFA3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B748606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B748606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CztBbdBh
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55db3f05536so52953711cf.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 19:10:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2558821c88.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 19:12:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796526600; x=1797131400; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
-        b=CztBbdBhQJJJwDrSMPf2pNNwYbkXqLhoTI1EURQzv1iaP+lrDUhuFRKariC5x5vpEz
-         GDsxdg68YEdNl4lRl1KuYSvGRq1DiF6/eZ0rDbkJOiRdGWmJ/1o6tp2XyV8gAyejHj0n
-         imTBsv7qOFBPImOyEC1xDLHBztS1KXkSmmZ0dOgSx9z7MfQx9XtuHOnArRW1QrBQWOYN
-         /kcetmmbjJnKj6al9Rg08l4BxNNm9y18xj8R9y36zaCgdnkaXF92cg/39QoodETrVAPx
-         cfvxaB62PsDy/X8pInPTgVf7PtWR5yuTB1/J+yd7/LH3s9OZnErgS1ALQFjekBjKN4p7
-         J6Og==
+        d=gmail.com; s=20260707; t=1796526744; x=1797131544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+        b=ZGHVuxm1QlWjAyTFbuanH/cm3SNXMRPl/ZTVoBjDOHXzW5tmdhl7BaQEjYwsRdnSrM
+         VD9KMsC7UQtG8avIiBEZxM3QHXrz2jCr8OEgRZPKzsakZI8FVPaN1mnN+1Stb9381+yN
+         xhjBbzz5wUyTAHb93DcYLSeVGDhOsqx3aLifwm30F/38+CJU6t+bE+WvLMNeS1lTmJZz
+         Xq5BgLJGdVu2mN9j5CdOS5384x016JYjsQjkFVv2/vybGHDOgW70er/ZHoyLIiaGK7Kt
+         l9cjrZ57vGpPw018SkyHCh8zE3r6HFWVtVYKWmxqFX/MgMPJfF4ONcwhRMbjOZK8Etbh
+         u6Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796526600; x=1797131400;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yF2mEqziKt73qNFJnf+8QVj+J1zQpHhHnhiC1E9JcSw=;
-        b=Acl+Cn34V3tbLrx6b0SzsnSnW1zeWJ6OQNnR58s1hdfumvQ0m5s79SlnnPx0juSINW
-         SOc7urDsIMvxENUg7HT8NfvRp9XKoYKcdA74RHZw3T04Z57req3jSIHqqWfmMepBM+cW
-         iILaXmkgpqfrVjGijplKNfiOieC55db2jYGlhgR6j5KI+KeIHqad8Umu+crd/JdSaKSt
-         8qmDXfrgLV9BwVsF3S21ZXJinXz9cA7x3Jh7v1+pz+XvwPlqTdz+34ztDadI9wv2Vpmu
-         yVF6sn5H39Ak77f+NvqgzIz4A5J6ar/gMmIh/1irYyUrwC9TB5mEhPRaTsNh3DbIWqMa
-         K8tw==
-X-Forwarded-Encrypted: i=1; AL+hErEr3R1juGwoVyB+zctwyKGdkZ0VfdjCjzxF/sQGik2LIA+TzzfGHHNQs2xorSpgGiocvP6jbsg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LQ0aXrsB1i6CSnUaDvKrm5kDDLEI55ZgHZnptD22EJOmG6ac+
-	uTJm5cGn7rXCg4x9oc783kpQYZC9cnaOJSDTyRLTDNDHiRu4TdBsF7KL7zbs9rg0L/XeSggIFVS
-	iqCdz6pLLtQ==
-X-Received: from qtzz16-n2.prod.google.com ([2002:a05:622a:ab10:20b0:53b:fb6b:5bc0])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:8884:b0:535:1d90:ebcd
- with SMTP id d75a77b69052e-55e38974749mr105361651cf.27.1796526599948; Sat, 05
- Dec 2026 19:09:59 -0800 (PST)
-Date: Sat, 05 Dec 2026 22:09:59 -0500
-In-Reply-To: <willemb.2289dc378a528@google.com>
+        d=1e100.net; s=20260707; t=1796526744; x=1797131544;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
+        b=wAf73aMEqfv9EPMyW2VWtb2PiJ0z5BqiC7Pd2HhTCiYJQDiXBSoXxE8ZTXhRViXoIT
+         AYWcnUXBBLUneYfJuKq8kMNBdYYbA0t3gEEX7T3+KsS7TLzUZD/v/iJPaFvxtrj0fqyf
+         trH+7srEXtNX6RLocZtHUDOYmeMGwZ0czt2k08S8TPgnq0kWDUry2MjnR+fFJdHvO3QZ
+         Xtfxa6zV0g/itApwcqNLiea+s7pTJBp0f9D6ACRzj550lcxyfALaF8xDnXdKpfk+7qJu
+         23QvnyEWb60W408V3oCJdLBny3BtJyvZ3Ihe00oxN6asuIFP+rDW9Ln2HQ0RX3M+oR1G
+         HVAw==
+X-Forwarded-Encrypted: i=1; AL+hErF9ZvxT+VVPRBKp+ECeij2PlDO6YsfPaCng9Pd1cmDFbPNouUOHujyDh16Dr7BtPhCZ0zG1Kjw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ItA3GpavgGmWk0yRrm/5OuCiES5LnRpfsvOonWcFJTKyovpG8
+	KvYWKk7FvwdSYPvHPL4uvFO7GIL7wpzU3qyb/1tPsfuc7fqBiZ0wDfVL
+X-Gm-Gg: AZFdTZcur80JvLgzrz0dYupjgPz9wIl4akQVuZXOVn+ayzDY5sceeVsVE02+pbEGXd9
+	IEdx7/4usVNLaAZVfgI/tLF3rSnRyJ1OQfdgjUm5/3z6ngY/7QIppuiIXJ3rbo+KQKO2A62kEux
+	xDzx0p7V6OGoRlbpngpbqBq0nLWOUlmlywRqoiAeWrtexGnUVj8EYahxFRtjtkruxkSccWp4SMO
+	/7tox5YSay4q+/yNAsOymbmy6ynDGYcI4dgKpcXsKKWoqffAf2Otau0KU7lDgxdbx7/sohNVVSW
+	AE2nB3rFIouTgGB+/zP7ZAqHSUiKGU6N84lAKAzXriui/tR9+VoPQ0VoU46Y6DDj5NGWzMF2tir
+	inIl6o+Q5xuDy5HF+EKaRGl2aEn4prbyS+c80UgbA3GC7JIyk1zUQkGCZdmUsndsx6fk+heZzss
+	DTkmfL5OQG1G+p/onQk7tyn6OwT1WpRx70lPQCWA+2jCtYUl6Dx8N++EBQop/sy0WOCjXOmMB+n
+	QF6k0FaKvy36q0lt1Hrgg+agJVzdsM0H9bx9e60h5ciEy5cHirU71d72fw9nWEUq8qNVVIWPqmS
+	+QnekGO2KlmigRhRrh0wfQRgxnPH0qvj0l7ldBS79LYwUQ==
+X-Received: by 2002:a05:7022:150a:b0:14d:c7ae:85dd with SMTP id a92af1059eb24-1b5e6645a46mr1515038c88.7.1796526743903;
+        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
+Received: from dell (180-92-19-142.tlp.ne.jp. [180.92.19.142])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm19899995c88.3.2026.12.05.19.12.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] igc: clear tx_buffer_info on setup failure and check ring setup errors
+Date: Sun,  6 Dec 2026 11:12:15 +0800
+Message-ID: <20261206031215.2280320-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,91 +100,119 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130031453.15554-1-mdshahid03@gmail.com> <179609503866.3146.730672463716113079@kernel.org>
- <willemb.2289dc378a528@google.com>
-Message-ID: <willemb.11a26608d0051@google.com>
-Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
-From: willemb@google.com
-To: willemb@google.com, netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com
-Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
-	ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-d2lsbGVtYkAgd3JvdGU6DQo+IG5ldGRldi1ib3Qrc2FzaGlrb0Agd3JvdGU6DQo+ID4gVGhhbmsg
-eW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMiBwb3Rl
-bnRpYWwNCj4gPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCg0KPiA+IENyaXRpY2FsOiAwIMK3IEhp
-Z2g6IDEgwrcgTWVkaXVtOiAwIMK3IExvdzogMQ0KDQo+ID4gSWYgeW91IGJlbGlldmUgbm9uZSBv
-ZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiA+IGlz
-c3VlIG9mIE1lZGl1bSBzZXZlcml0eSBvciBoaWdoZXIgYW5kIGV4cGxhaW4gd2h5IHRoZSBBSSBp
-cyB3cm9uZy4NCj4gPiBJZiBhbnkgb2YgdGhlbSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4g
-dG8gcmVzcGluLCBwbGVhc2UgbGV0ICANCj4gcGF0Y2h3b3JrDQo+ID4ga25vdyBieSBpbmNsdWRp
-bmcgInB3LWJvdDogY3IiIGFzIGEgc2VwYXJhdGUgbGluZSBhdCB0aGUgZW5kIG9mIHlvdXIgIA0K
-PiByZXBseQ0KPiA+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQoNCj4g
-PiAtIFtIaWdoXSBUaGUgZml4IGlzIGluY29tcGxldGUuDQo+ID4gLSBbTG93XSBUaGUgY29tbWl0
-IG1lc3NhZ2UgdW5kZXJzdGF0ZXMgdGhlIGltcGFjdCBhbmQgbGVhdmVzIG91dCB3aGVuICANCj4g
-dGhlDQo+ID4gICAgYnVnIHRyaWdnZXJzLg0KDQo+ID4gLS0NCg0KPiA+IG5ldC9tbHg0OiBmaXgg
-bWlzc2luZyBlcnJvciBjb2RlIGluIFNSLUlPViB2YWxpZGF0aW9uDQoNCj4gPiBUaGUgcGF0Y2gg
-c2V0cyBlcnIgdG8gLUVJTlZBTCB3aGVuIFNSSU9WX1ZBTElEX1NUQVRFKCkgZmFpbHMgaW4gdGhl
-DQo+ID4gbm9uLVNZU19FUVMgYnJhbmNoIG9mIG1seDRfbG9hZF9vbmUoKS4gQmVmb3JlIHRoaXMs
-IHRoZSBmdW5jdGlvbiBqdW1wZWQNCj4gPiB0byBlcnJfc3Jpb3Ygd2l0aCBlcnIgc3RpbGwgMCBh
-bmQgcmVwb3J0ZWQgc3VjY2Vzcy4NCg0KPiA+ID4gT3RoZXJ3aXNlLCBtbHg0X2xvYWRfb25lKCkg
-bWF5IHJldHVybiBzdWNjZXNzIGV2ZW4gdGhvdWdoDQo+ID4gPiBTUi1JT1YgaW5pdGlhbGl6YXRp
-b24gZmFpbGVkLg0KDQo+ID4gW1NldmVyaXR5OiBMb3ddDQo+ID4gVGhpcyBpc24ndCBhIGJ1Zywg
-YnV0IGNvdWxkIHRoZSBjb21taXQgbWVzc2FnZSBkZXNjcmliZSB0aGUgaW1wYWN0IG1vcmUNCj4g
-PiBwcmVjaXNlbHk/DQoNCj4gPiBXaGVuIG1seDRfbG9hZF9vbmUoKSByZXR1cm5zIDAgaGVyZSwg
-dGhlIGVycl9zcmlvdi0+ZXJyX2FkZXYgdW53aW5kIGhhcw0KPiA+IGFscmVhZHkgZG9uZSBhbGwg
-b2YgdGhpczoNCg0KPiA+ICAgIC0gZGlzYWJsZWQgU1ItSU9WDQo+ID4gICAgLSBkZWNyZW1lbnRl
-ZCBwZl9sb2FkaW5nDQo+ID4gICAgLSBmcmVlZCBkZXZfdmZzDQo+ID4gICAgLSByZWxlYXNlZCBI
-Q0Egb3duZXJzaGlwDQo+ID4gICAgLSBmcmVlZCBkZXZfY2FwDQo+ID4gICAgLSBjbGVhbmVkIHVw
-IHRoZSBhZGV2IHN0YXRlDQoNCj4gPiBQcm9iZSBvciBhIHJlbG9hZCB0aGVuIHJlcG9ydHMgc3Vj
-Y2VzcyBmb3IgYSBkZXZpY2UgdGhhdCBoYXMgYWxyZWFkeQ0KPiA+IGJlZW4gdG9ybiBkb3duLg0K
-DQo+ID4gSXQgY291bGQgYWxzbyBzYXkgd2hlbiBTUklPVl9WQUxJRF9TVEFURSgpIGNhbiBmYWls
-LiBBcyBmYXIgYXMgSSBjYW4NCj4gPiB0ZWxsLCB0aGUgb25seSB3YXkgaXMgdGhyb3VnaCB0aGUg
-ZmFpbHVyZSBleGl0cyBvZiBtbHg0X2VuYWJsZV9zcmlvdigpLA0KPiA+IHdoZW4gZGV2LT5mbGFn
-cyBhbHJlYWR5IGhhcyBNTFg0X0ZMQUdfU1JJT1Ygc2V0IChleGlzdGluZ192ZnMgIT0gMCk6DQoN
-Cj4gPiBkcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg0L21haW4uYzptbHg0X2VuYWJs
-ZV9zcmlvdigpIHsNCj4gPiAgICAgIC4uLg0KPiA+IGRpc2FibGVfc3Jpb3Y6DQo+ID4gCWF0b21p
-Y19kZWMoJnBmX2xvYWRpbmcpOw0KPiA+IGZyZWVfbWVtOg0KPiA+IAlkZXYtPnBlcnNpc3QtPm51
-bV92ZnMgPSAwOw0KPiA+IAlrZnJlZShkZXYtPmRldl92ZnMpOw0KPiA+IAlkZXYtPmRldl92ZnMg
-PSBOVUxMOw0KPiA+IAlyZXR1cm4gZGV2X2ZsYWdzICYgfk1MWDRfRkxBR19NQVNURVI7DQo+ID4g
-fQ0KDQo+ID4gSWYgdGhlIGRldl92ZnMgYWxsb2NhdGlvbiBmYWlscywgZm9yIGV4YW1wbGUsIHRo
-aXMgbGVhdmVzICANCj4gTUxYNF9GTEFHX1NSSU9WDQo+ID4gc2V0IHdpdGhvdXQgTUxYNF9GTEFH
-X01BU1RFUi4NCg0KPiA+IFRoZSBGaXhlczogdGFyZ2V0IDdhZTBlNDAwY2Q5MyBnb2VzIGJhY2sg
-dG8gMjAxNC4gU2hvdWxkIHRoaXMgYWxzbyBjYXJyeQ0KPiA+IENjOiBzdGFibGVAdmdlci5rZXJu
-ZWwub3JnPyBEb2N1bWVudGF0aW9uL3Byb2Nlc3MvbWFpbnRhaW5lci1uZXRkZXYucnN0DQo+ID4g
-bm93IGFza3MgbmV0ZGV2IHBhdGNoZXMgdG8gZm9sbG93IHRoZSBzdGFuZGFyZCBzdGFibGUgcnVs
-ZXMuDQoNCj4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9t
-bHg0L21haW4uYw0KPiA+IGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWlu
-LmMNCj4gPiA+IGluZGV4IDAzNjEzNWRmMjNiZjEuLmMzNjYxYTM0NmMxOWUgMTAwNjQ0DQo+ID4g
-PiAtLS0gYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9tZWxsYW5veC9tbHg0L21haW4uYw0KPiA+ID4g
-KysrIGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWluLmMNCj4gPiA+IEBA
-IC0zNTE5LDYgKzM1MTksNyBAQCBzdGF0aWMgaW50IG1seDRfbG9hZF9vbmUoc3RydWN0IHBjaV9k
-ZXYgKnBkZXYsDQo+ID4gaW50IHBjaV9kZXZfZGF0YSwNCj4gPiA+ICAJCQkJZGV2LT5mbGFncyA9
-IGRldl9mbGFnczsNCj4gPiA+ICAJCQkJaWYgKCFTUklPVl9WQUxJRF9TVEFURShkZXYtPmZsYWdz
-KSkgew0KPiA+ID4gIAkJCQkJbWx4NF9lcnIoZGV2LCAiSW52YWxpZCBTUklPViBzdGF0ZVxuIik7
-DQo+ID4gPiArCQkJCQllcnIgPSAtRUlOVkFMOw0KPiA+ID4gIAkJCQkJZ290byBlcnJfc3Jpb3Y7
-DQo+ID4gPiAgCQkJCX0NCj4gPiA+ICAJCQkJZXJyID0gbWx4NF9yZXNldChkZXYpOw0KDQo+ID4g
-W1NldmVyaXR5OiBIaWdoXQ0KPiA+IEFyZSB0aGVyZSB0d28gbW9yZSBTUi1JT1YgdmFsaWRhdGlv
-biBzaXRlcyBpbiBtbHg0X2xvYWRfb25lKCkgd2l0aCB0aGUNCj4gPiBzYW1lIHByb2JsZW0/IEJv
-dGgganVtcCB0byBlcnJfZncgd2hpbGUgZXJyIGlzIHN0aWxsIDAgZnJvbSB0aGUNCj4gPiBzdWNj
-ZXNzZnVsIG1seDRfUVVFUllfREVWX0NBUCgpIGp1c3QgYmVmb3JlOg0KDQo+ID4gZHJpdmVycy9u
-ZXQvZXRoZXJuZXQvbWVsbGFub3gvbWx4NC9tYWluLmM6bWx4NF9sb2FkX29uZSgpIHsNCj4gPiAg
-ICAgIC4uLg0KPiA+IAkJCWVyciA9IG1seDRfUVVFUllfREVWX0NBUChkZXYsIGRldl9jYXApOw0K
-PiA+IAkJCWlmIChlcnIpIHsNCj4gPiAJCQkJbWx4NF9lcnIoZGV2LCAiUVVFUllfREVWX0NBUCBj
-b21tYW5kIGZhaWxlZCwgYWJvcnRpbmcuXG4iKTsNCj4gPiAJCQkJZ290byBlcnJfZnc7DQo+ID4g
-CQkJfQ0KDQo+ID4gCQkJaWYgKG1seDRfY2hlY2tfZGV2X2NhcChkZXYsIGRldl9jYXAsIG52ZnMp
-KQ0KPiA+IAkJCQlnb3RvIGVycl9mdzsNCj4gPiAgICAgIC4uLg0KPiA+IH0NCg0KPiBJZiB0aGVy
-ZSBhcmUgbW9yZSBzdWNoIGNhc2VzLCBwbGVhc2UgZml4IHRoZW0gYWxsIGluIG9uZSBnby4NCg0K
-QWN0dWFsbHkNCg0KUGxlYXNlIGNvbWJpbmUgdGhpcyBwYXRjaCB3aXRoIHlvdXIgc2VwYXJhdGUg
-bWx4NF9sb2FkX29uZSgpIHBhdGNoIChib3RoICANCnJlc29sdmUgdGhlIHNpYmxpbmcgc2l0ZXMg
-ZmxhZ2dlZCBieSBTYXNoaWtvIG9uIGVhY2ggb3RoZXIpIGFuZCBpbmNsdWRlIHRoZSAgDQpkaXNj
-b3ZlcnkgYW5kIHRlc3RpbmcgaW5mb3JtYXRpb24gcmVxdWVzdGVkIGJ5IG5ldGRldi1ib3Qrc2lu
-Zm8uIElmIHRoZXNlICANCmxlZ2FjeSBTUi1JT1YgZXJyb3IgcGF0aHMgYXJlIHVudGVzdGVkLCBw
-bGVhc2UgdGFyZ2V0IFtQQVRDSCBuZXQtbmV4dF0gKG5vdyAgDQpvcGVuKSB3aXRoIENjOiBzdGFi
-bGUrbm9hdXRvc2VsQGtlcm5lbC5vcmcgIyB1bnRlc3RlZCBmaXggdG8gdW5saWtlbHkgIA0KZHJp
-dmVyIGVycm9yIHBhdGggd2hpbGUga2VlcGluZyB0aGUgRml4ZXMgYW5kIFJldmlld2VkLWJ5IHRh
-Z3MuDQoNCj4gcHctYm90OiBjcg0KDQoNCg==
+In igc_setup_tx_resources(), if dma_alloc_coherent() fails after
+vzalloc() has allocated tx_ring->tx_buffer_info, the err path calls
+vfree(tx_ring->tx_buffer_info) without setting tx_ring->tx_buffer_info
+to NULL, unlike the symmetric error unwind in igc_setup_rx_resources().
+
+Additionally, igc_request_irq() ignores the return values of
+igc_setup_all_tx_resources() and igc_setup_all_rx_resources() when falling
+back from MSI-X to MSI interrupts. If ring allocation fails partway
+through, igc_request_irq() proceeds without aborting and returns success
+or unwinds into __igc_open()'s err_req_irq label (or a later
+igc_close()), which invokes igc_free_all_tx_resources() and
+igc_free_all_rx_resources():
+
+1. Calling igc_free_tx_resources() on the failed Tx ring enters
+   igc_disable_tx_ring() -> igc_clean_tx_ring(), triggering a vmalloc
+   use-after-free in memset(tx_ring->tx_buffer_info, ...), a
+   NULL-pointer dereference in memset(tx_ring->desc, ...), and a double
+   vfree():
+
+     BUG: KASAN: vmalloc-out-of-bounds in igc_clean_tx_ring
+     Write of size 32768 at addr ...
+     Call Trace:
+      __asan_memset
+      igc_clean_tx_ring
+      igc_free_tx_resources
+
+2. Calling igc_free_rx_resources() on an Rx ring whose setup already
+   failed (or was rolled back by igc_setup_all_rx_resources()) invokes
+   xdp_rxq_info_unreg() again on a ring already in
+   REG_STATE_UNREGISTERED, triggering WARN() in
+   xdp_rxq_info_unreg_mem_model().
+
+Clear tx_ring->tx_buffer_info to NULL after vfree() on the error path of
+igc_setup_tx_resources(), make igc_free_tx_resources() and
+igc_free_rx_resources() safe for re-entry when buffer_info and desc are
+both NULL (checking xdp_rxq_info_is_reg() before unregistering XDP
+state), and check the return values of igc_setup_all_tx_resources() and
+igc_setup_all_rx_resources() in igc_request_irq().
+
+Fixes: 13b5b7fd6a4a ("igc: Add support for Tx/Rx rings")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Compiled drivers/net/ethernet/intel/igc/igc_main.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN
+QEMU guest via failing dma_alloc_coherent() in both
+igc_setup_tx_resources() and igc_setup_rx_resources() followed by
+igc_free_tx_resources() and igc_free_rx_resources(): before this fix,
+KASAN reports a vmalloc out-of-bounds write and null-ptr-deref in
+igc_clean_tx_ring() followed by a vfree() warning; after this fix,
+10/10 iterations unwind cleanly on both Tx and Rx paths with
+tx_buffer_info == NULL, rx_buffer_info == NULL, and 0 KASAN, BUG, or
+WARNING diagnostics.
+
+ drivers/net/ethernet/intel/igc/igc_main.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
+index 1fb5f3cbe..8dd5a7196 100644
+--- a/drivers/net/ethernet/intel/igc/igc_main.c
++++ b/drivers/net/ethernet/intel/igc/igc_main.c
+@@ -281,6 +281,9 @@ static void igc_clean_tx_ring(struct igc_ring *tx_ring)
+  */
+ void igc_free_tx_resources(struct igc_ring *tx_ring)
+ {
++	if (!tx_ring->tx_buffer_info && !tx_ring->desc)
++		return;
++
+ 	igc_disable_tx_ring(tx_ring);
+ 
+ 	vfree(tx_ring->tx_buffer_info);
+@@ -384,6 +387,7 @@ int igc_setup_tx_resources(struct igc_ring *tx_ring)
+ 
+ err:
+ 	vfree(tx_ring->tx_buffer_info);
++	tx_ring->tx_buffer_info = NULL;
+ 	netdev_err(ndev, "Unable to allocate memory for Tx descriptor ring\n");
+ 	return -ENOMEM;
+ }
+@@ -501,9 +505,14 @@ static void igc_clean_all_rx_rings(struct igc_adapter *adapter)
+  */
+ void igc_free_rx_resources(struct igc_ring *rx_ring)
+ {
+-	igc_clean_rx_ring(rx_ring);
++	if (rx_ring->rx_buffer_info || rx_ring->desc)
++		igc_clean_rx_ring(rx_ring);
+ 
+-	xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
++		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++
++	if (!rx_ring->rx_buffer_info && !rx_ring->desc)
++		return;
+ 
+ 	vfree(rx_ring->rx_buffer_info);
+ 	rx_ring->rx_buffer_info = NULL;
+@@ -6150,8 +6159,12 @@ static int igc_request_irq(struct igc_adapter *adapter)
+ 		err = igc_init_interrupt_scheme(adapter, false);
+ 		if (err)
+ 			goto request_done;
+-		igc_setup_all_tx_resources(adapter);
+-		igc_setup_all_rx_resources(adapter);
++		err = igc_setup_all_tx_resources(adapter);
++		if (err)
++			goto request_done;
++		err = igc_setup_all_rx_resources(adapter);
++		if (err)
++			goto request_done;
+ 		igc_configure(adapter);
+ 	}
+ 
+-- 
+2.53.0
