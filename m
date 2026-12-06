@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544192;
-	b=Bv5MuU9F2RAdjmuljzT3+0Oq2X4pdKCXA7K/VE/Yy3QV1tSD9lhhtSY9wUYR7I97nhSq
-	 DVkDO+bFtRPhHWqNziEvnrQ4pOuL29qn1oiD8jqZMwQxJI51+sUkdc6MBHdo0P/I517AU
-	 xF8WcHxfbGBc1oBty5u5jNs9o7xahdZiW1A38C/1lUkpz0PrAipz6AvGaxTq61T4ZQr/q
-	 08+hTxP77iQcKxFyGYjzFpQjpk76QsTXx2LGpB4/bjRNr7By+rSjXxJvlP/s2dRh3Lm98
-	 v40z24aE2VjOhZzyYTyXbH/xwmorhyZRQ+FPkQW4BZ/nN871E6vcPkncYiGa6KS0E7A==
+	t=1796544315;
+	b=k32dJNtxXmxFl5L9iFzl7QMyB7Q3ENZt/a/NRC7CQ8GPAkLporoy+RTVzhQi6nFf6Ke0
+	 agsW9pxIpGxOBBZ88tmTrlPjJRzkOifAhPvTLDWOL2LO9No2/lmj9W69ZSQb9IOjOjfwO
+	 olDEHcOLoZwKIK3O1GZAvE9N3j7xAH2I/cjk74lWUCoaKcNb0/TwXzzdskFqL+hNYrE24
+	 Nlb5GWxhVHVW3/IzxUtEu92CmdrcKtFGAoxsrsl/GYiKg+XmRiCJPVVofIhj175PLR3lI
+	 EtB32OVYUs8O0mPNgWIAFAOSjSleXxBBWUVmSF5qgANU1Id53NDL+1Wh42rqLeQClmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544315;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BHmS7wERVx1hUA9wRD2/wD5y4lqMif5gMd3pK8Hzf+0=;
-	b=i3v9rdzHHbosv3NwFdf6ajDOQfh4QR1qbsz+/NYabg0NdIXbOZuH6BfCSAZykB5EzmzS
-	 toQcMX2B9OF1rl8POyqCslaQOkJ5G8PHly0QsaXGa/zaPkUKP6lwU/fxmApLeOiIPVX+p
-	 Xcp1f6SR1MAyyuNl5Iq/5mKJ/AF6TjSEfqBMCupM9CyBnvHpS77nw1gci+Zl5bcdN20Yk
-	 MyXzZFqJReuEmSGs3C2I4RkrRL4Ke6OftWNvYeqY17/D86rHlyIGi7CA5MEEOfAoxHb2n
-	 FmR0aLbjhVeXELrnGSZtkbx/cNt/4fS/aaDsZmEarfzDoWjxuMZmzBwrdTxizBgWdJA==
+	bh=SZBQPcAt0nMNORu+3yTvgFsMw75kB6xfNy2fw5v3crA=;
+	b=PBtkyUsmTF7TMA+KoC5wPFDyndjpv+O79fMuG/DengDfic/4ZQjEsef90XbJOjQckZKd
+	 irLJ5STd6uHomUBBWj/0OVzWKqU/RVcFlGWvGh+/7Egi4M0A711ozbqBtQ+f59oINn6M1
+	 aTy3oLZbTcpDAH1FAIeEe/cf06hv2/N2nHvaivNAiCql8jnB/WX+OSGCx592Wxh9Gqvie
+	 7S+elViWm9pn2ZAGeTpw+R9pDgsAAh053f/cW4tYKtOa7t54E4z+a0ECDd/vbyVVR0L4S
+	 qmxUEgjXu6ydxojjum+SFdKhjq3Yd3n30NlzkNViColLh97SXKbXy1zhaMhK7jqtifA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="cx/iJ6Mq";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DafWWJp9;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Vupn2SS7;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=V0gRjwMR;
+	arc=none smtp.remote-ip=125.209.209.18
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2248606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2248606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4369C606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4369C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cx/iJ6Mq;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DafWWJp9
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Vupn2SS7;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=V0gRjwMR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796544184;
-	bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
+	s=s20171120; t=1796544312;
+	bh=kvllly8GD1/6T/qw7bIyM250VvZj+0JjmZIkbm07PMM=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=cx/iJ6Mq7LVZ6SpvX/rqBtlwYKvdEq7+8OejwAeIpwMudGigs2KDl45qIZeKh+pf8
-	 Q4xtLOZoDKn9VbKVYwmPGej0QjfULxFTekgZPPIHalrV20nyDzGd12Dc/HVRUd7ocg
-	 rZm98FIuhtgAygGzzPmoHCea4KJvThrSU1GpGLMfK7iO758bCY9s6VeDYLqJLW+Mh3
-	 +BDiQHOrDEunqeD5lHrwxt/nMfxTYHlh0/mkPDiu0DtCGClBMm/M4sYBWeljYH9NpP
-	 lrSBG6fSQ9w1CCSPd88dEHhDtp3F8gZ34pvFKuI/lRMxiWaBV5wvua0o0EdkLBNaAg
-	 +l5lsyA/8sVoQ==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id ip55829wQy611rkn2NwQfQ
+	b=Vupn2SS7xyOItdW79LppkG2gGkpYTZle8k7n3XQs9z3x85bQTrEmaMxj125UXdNFL
+	 J46ybHhToBlnIXjAtoNibYUL4k0dM2mK6jr7IXSKlFkLV0e9hPXH2t+wDZcVPxwCTd
+	 amoigYFo/Vjl06/KDnZPA2sTfDJM63gGGywPNbY6b2Z5CgAj7zHJ2kqiGHoem0xyF9
+	 Dh9nlL1M8/aeIEHQ+X+HTuMs7eCIfY/AcGMvrT+fKDd+lTPLMMiXqREQ1EY58T3SRP
+	 iRJ7acff2XXae8/kHs8M6Jq/BbY096cdxfQaYZj+bkTr4niMQmzVZXDAnsP90hLTa0
+	 mZYUI0K+QG9xg==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id xz9PDX6WSDWmh2hJxoJ+dg
   for <netdev@vger.kernel.org>;
-  Sun, 06 Dec 2026 08:03:04 -0000
+  Sun, 06 Dec 2026 08:05:12 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796544183; bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
+	t=1796544312; bh=kvllly8GD1/6T/qw7bIyM250VvZj+0JjmZIkbm07PMM=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=DafWWJp96KRcsnJQrVn0rbWd9Iv+2B5uMRcAK64A9gEen8xiyXqNc/+hB4O+yJDW4
-	 6jqhHLk2su5JO1E8hJBzQ5j6+PhSyXl1gHAK1jZYEbR046uDr3xKGLi2uCy7drlXRY
-	 MiQEpe9E9i0Nt7PLpa2N70aOqwb8DInr0uf4pGJC2TveAfkRtZ0/N61xw6fqS85rVw
-	 RhTlri9J/Th2iPOGCeuEBIDnOtgFc5K88yqmbfqZeVLobOM40Kj7w1H9uDXydwolwh
-	 4P3gvNfrjM8n4MnG0ovsgYhuAXWkypbpWdwSgejKoNbIFCsJcW/bx+8IvzAhdlGnkV
-	 micEoxpAePKcQ==
-X-Session-ID: GU1qSQ+ER1O5wOEfQJ694w
-X-Works-Send-Opt: wdYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAu9jAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: eqYwFxMlFqJZ+HmqaAbw+6E=
+	b=V0gRjwMRAP3ztKG1BoNBRgbNo1dB1vHQrm+FCfK48qa4NKDK/8PHXRNFqMov2ywJn
+	 oOimUkvGS2k/swj5L0HZlss/vAkvm3rXNCb3pH6hfruu6QWrDMZej07gOUGMSi6O/N
+	 E8+r7D2X5uCtgoa3s9bGJ6VbOLDwQBeBLEECTgCvLq46wemTOscGewWKZUFP5q2Plj
+	 BD9PKNPuPXbmGdyn4Tu9rss+SZfEHZmZG3kilUapryXfK46coLyAr3QddfBIvW2EOA
+	 YBuiEGJFoTID64e9cLq+obNNG8rCWnwqVLaqNUezVHn0kkwQ0xttUBiBkVjzjgu+Pr
+	 qduSkn7IRtpDA==
+X-Session-ID: N8v4XAQxRYeKgkcpTI4N7Q
+X-Works-Send-Opt: wdbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuqjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: eZKwFxMlFqJZ+HmwKxvw+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id GU1qSQ+ER1O5wOEfQJ694w
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id N8v4XAQxRYeKgkcpTI4N7Q
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 06 Dec 2026 08:03:03 -0000
+  Sun, 06 Dec 2026 08:05:11 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>
+To: Aaron Conole <aconole@redhat.com>,
+	Eelco Chaudron <echaudro@redhat.com>,
+	Ilya Maximets <i.maximets@ovn.org>
 Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	MPTCP CI <wpasupplicant.patchew@gmail.com>,
-	sashiko-bot@kernel.org,
-	netdev-bot+sashiko@kernel.org,
+	Willem de Bruijn <willemb@google.com>,
+	Yi-Hung Wei <yihung.wei@gmail.com>,
+	Pravin B Shelar <pshelar@ovn.org>,
 	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev
-Subject: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
-Date: Sun,  6 Dec 2026 17:03:02 +0900
-Message-ID: <179654229702.483753.14916978481562491065@skku.edu>
+	dev@openvswitch.org
+Subject: [PATCH net-next v2] net: openvswitch: read timeout identities with rcu_access_pointer()
+Date: Sun,  6 Dec 2026 17:05:10 +0900
+Message-ID: <179654229702.483753.11741678047883542912@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,75 +97,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The in-kernel path manager can classify the endpoint linked to the initial
-subflow as ID 0 even when that endpoint has a nonzero port. The resulting
-port-bearing ID 0 ADD_ADDR is stored with that port, but ID 0 removal looks
-for the required portless form. The stale announcement then makes a later
-announcement hit the warning in mptcp_pm_announced_alloc().
+ovs_ct_copy_action() keeps the timeout policy of the action's conntrack
+template only so that skb_nfct_cached() can compare it with the policy
+of a later connection; the pointer is never dereferenced through this
+copy. It is read with rcu_dereference() outside an RCU read-side
+critical section, so adding a ct action with a timeout policy makes
+lockdep complain:
 
-Normalize MPC endpoint lookups to port zero, and only rewrite an endpoint's
-ID to 0 when its port is zero. This prevents the invalid port-bearing ID 0
-entry instead of making removal accept it.
+  WARNING: suspicious RCU usage
+  net/openvswitch/conntrack.c:1435 suspicious rcu_dereference_check() usage!
+  Call Trace:
+   ovs_ct_copy_action (net/openvswitch/conntrack.c:1435)
+   __ovs_nla_copy_actions (net/openvswitch/flow_netlink.c:3478)
+   ovs_nla_copy_actions (net/openvswitch/flow_netlink.c:3617)
+   ovs_flow_cmd_new (net/openvswitch/datapath.c:1058)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
 
-Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
-Suggested-by: Matthieu Baerts <matttbe@kernel.org>
+Use rcu_access_pointer() both when storing the identity and when comparing
+it, and document that the stored pointer must not be dereferenced.
+
+Fixes: 7177895154e6 ("openvswitch: Fix conntrack cache with timeout")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 Changes in v2:
-- Redesign the fix as suggested by Matthieu Baerts: a port-bearing endpoint
-  cannot become ID 0, and MPC endpoint lookups use the portless form.
-- This also avoids accepting a port-specific ID 0 removal and leaves ID
-  allocation to existing endpoint registration, covering both Sashiko v1
-  findings.
-- Rebase onto the current net tip.
+- Target net-next, as requested by Ilya Maximets.
+- Use rcu_access_pointer() for the comparison in skb_nfct_cached() too.
+- Document that nf_ct_timeout is an identity token that must not be
+  dereferenced.
 
-v1: https://lore.kernel.org/all/179633974213.577499.3953204420789445318@skku.edu/
-review reply: https://lore.kernel.org/all/179643157808.1720724.7878838225779958071@skku.edu/
+v1: https://lore.kernel.org/all/179607207065.562302.3053229720477342352@skku.edu/
+review reply: https://lore.kernel.org/all/179643157796.1720717.14959718985263131270@skku.edu/
 
-This issue was found by an LLM-guided test generator used in our research prototype.
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype. It reproduces with
+CONFIG_PROVE_RCU as any user in its own user and network namespace: a
+conntrack timeout policy created through nfnetlink_cttimeout, an OVS
+datapath, and a flow whose ct action names that policy. With the patch
+lockdep stays quiet.
+
 A reproducer is available on request.
 
- net/mptcp/pm_kernel.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
+this version is against net-next.
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index f7396628490e..0c16812c4d36 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
- 	pernet = pm_nl_get_pernet_from_msk(msk);
+ net/openvswitch/conntrack.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcabf7..1d7584b44229 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -71,6 +71,7 @@ struct ovs_conntrack_info {
+ 	struct md_mark mark;
+ 	struct md_labels labels;
+ 	char timeout[CTNL_TIMEOUT_NAME_MAX];
++	/* Identity token only; do not dereference. */
+ 	struct nf_ct_timeout *nf_ct_timeout;
+ #if IS_ENABLED(CONFIG_NF_NAT)
+ 	struct nf_nat_range2 range;  /* Only present for SRC NAT and DST NAT. */
+@@ -592,7 +593,7 @@ static bool skb_nfct_cached(struct net *net,
  
- 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
-+	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
- 	rcu_read_lock();
- 	entry = __lookup_addr(pernet, &mpc_addr);
- 	if (entry) {
-@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 		timeout_ext = nf_ct_timeout_find(ct);
+ 		if (!timeout_ext || info->nf_ct_timeout !=
+-		    rcu_dereference(timeout_ext->timeout))
++		    rcu_access_pointer(timeout_ext->timeout))
+ 			return false;
+ 	}
+ 	/* Force conntrack entry direction to the current packet? */
+@@ -1432,8 +1433,8 @@ int ovs_ct_copy_action(struct net *net, const struct nlattr *attr,
+ 				  "Failed to associated timeout policy '%s'",
+ 				  ct_info.timeout);
+ 		else
+-			ct_info.nf_ct_timeout = rcu_dereference(
+-				nf_ct_timeout_find(ct_info.ct)->timeout);
++			ct_info.nf_ct_timeout =
++				rcu_access_pointer(nf_ct_timeout_find(ct_info.ct)->timeout);
  
- 		/* Special case for ID0: set the correct ID */
- 		endp_id = local.addr.id;
--		if (endp_id == msk->mpc_endpoint_id)
-+		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
- 			local.addr.id = 0;
+ 	}
  
- 		/* If the alloc fails, we are on memory pressure, not worth
-@@ -409,7 +410,7 @@ subflow:
- 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
- 
- 		/* Special case for ID0: set the correct ID */
--		if (local.addr.id == msk->mpc_endpoint_id)
-+		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
- 			local.addr.id = 0;
- 		else /* local_addr_used is not decr for ID 0 */
- 			msk->pm.local_addr_used++;
-@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
- 
- 		/* if the endp linked to the init sf is re-added with a != ID */
- 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
-+		mpc_addr.port = 0; /* entries for ID0 don't have a port */
- 
- 		lock_sock(sk);
- 		spin_lock_bh(&msk->pm.lock);
 -- 
 2.43.0
 
