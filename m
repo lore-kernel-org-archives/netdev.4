@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796577604;
-	b=VoDfP4/6oQKV7cWLni2a+4hldhd67xuLnjpEA/jqhYvwix4xSTzDU/+X796pELSAUPI3
-	 34S8bv/zif2BRirvtQgscxoOdjN9Krc63rXgJMgHAK6wZ92XE1yWMWkNiA87Yn9LgVIoN
-	 BJEkVzBq5wuU9xYuci8AvY8t6kkG2ERUv3p8/qHbU/+l5837o4mslUoV0a+gpG/tgm4QG
-	 unUpgubf+6zb4bJk+fsjyn9ZHqoJUWDH7d3DCbJ7ibMMSPXrGd08l5sudC1F69+I5fJfW
-	 EIHh+xNIkhg2Nn4ZksyPV62AlS49VR1qClaFIZdSueqQYTuPgH1LSUnlLsLKyXFBIuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796577604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XMwy2wK3hdhHQGQsNpcVh/ornpn27+KpaiBrU0E/Dfo=;
-	b=NjjRKuS5LPKMZBYk7Sn5sN4JYcxeiz4c40O98JdeW88Tkw6LGOOqzz6e9aw2g9azTsGn
-	 o01wQUtpNoKZ2QcMTyzxt79coJXXk+58mGuA4miJLyhs63C5dkduODhcmXsBpAvUyhrJQ
-	 5/g3p9nKec7GUGFvHObxpSm6n2qGhxI+B9q/GTchV3VSi5y2/pdIh7S652dr7bGGr50s3
-	 Bz+H1OugsKRh5rd9vOPPHk+RAu54yrTTLtsbe/VQnXnMvMJaU2ZWTs1BUeEymq9BcssBd
-	 VVsjCTxrFKRcUdKvYCW5ZcNBHX0rD40DgXx/fHE8y+Td2CG/Ggcysxo9Z0qxcwkshSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQR6nk9o;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796578777;
+	b=WvQsPhecPrK+NmpPrHYegu/E/vCtWdf8kbcZB4R8AdNpE8rheXMrZt9BDsgsZBPpfaI4
+	 R5/VETMF2HaxEcFNRB6NEOclSM14ZgUsorVkkILygR9ZwmlIwI83K2PC4R9J0gAWuKK3G
+	 Za48jm87Vpuf+KsMwlyWdUo2MzQbtju3P9i6A4tbJDRk7aDMqmcimvSI5IBBA43AD2WPb
+	 hN4thU1ZD/auRUXfaCE/kg4HYgjcP6NsZ+zKSOEJO7PVreE8wzDlSITEGF4LhWId34D2h
+	 KsKOq5MoDQyrh3vKcy7BDh1u8X+AMeg4vB76qi9D+bvo3hutl7x2YV9p6/ng9SjimcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578777;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=e48YnLvK8JkOU/IjcX8kagTZcEoaZRpTrH+9T1PO0ItVk2BvXN2uMIR5H8XJ0j5Jkh4k
+	 e9QNWLhSnHoLsliqI//0NPEKOnEZc4LR/ZkjQkWcHeXHU2EWfw3bT9GInoiRebXuZ2myp
+	 Iu+WpbUaK+J6yU1VtaNL879+zyCCYD/JfDnXbvBv0WIghDhM10sfFxhda1xaE5ogfS/kY
+	 MSTKTziq6PruY45TlaZ3SJxZVflrNGN4ed1JZJLSGW4leB4EgIlastcLlS4rxt1ZQ1IRy
+	 5drEZENfL/eNVn70W0lQ9Odi3mgcN9FyE6RIEUZZ4kpYWBBIiBgs8m40uDdM804oJzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqseG2rV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90E6606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 17:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D90E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99767606A322;
+	Sun,  6 Dec 2026 17:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99767606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQR6nk9o
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb72b6e1b2so2018955e9.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 09:20:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796577602; x=1797182402; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XMwy2wK3hdhHQGQsNpcVh/ornpn27+KpaiBrU0E/Dfo=;
-        b=UQR6nk9otPslLLsoQiRsDYGpjgCkFSVRVzjp7Fax7zEcA0GYLKkhEIWRhF/nxZ9wPj
-         /9FUfCALI97bLhlgsrAIeODlmum+BveHvRO2RaiNuBYTCLvRc3RdwrfrPLj4QWnld1ts
-         LLhmG4TNbB7gVVLYoU6/ryfncvSDBrmg7R3q5F7HHLpvlRF49xUod8WsZLwwKKerpdN7
-         7wa4RALLc5dFlJSlWnkmFa/75m6NdRZFjzjWEtarHgLEV3xlXhN6Q1PrH/Rv/HVCtbEB
-         PfF+wF1aRAn+pyX/H2W1qLfR8Q1AmK3b83gcX1vgq7+iwEi/rQE3fpTtxMOCzLYIMyx8
-         DCnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796577602; x=1797182402;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XMwy2wK3hdhHQGQsNpcVh/ornpn27+KpaiBrU0E/Dfo=;
-        b=O+/KsunihFl7AzDOiJpn7nCn5xhufhrdMn+IFB/iMM19kf939wLAPSkhdvH/oVGRN0
-         eaqEFIle50A5FwE7/9eNNjbzppB916CGS9Gv7rfOWuHczVqrdDwOzu2imzXQGLQz1ZxD
-         jkiIsVnC1VLgOo5FJBOB1gDtsxsVpm6aGh5s2kVTOK5cverZLbgKiNU8piG1owrAu/2+
-         tiW6SvJyzV8AHvMn7Q208Y4mTGpsNqYhO9ctqcGK3NBj5EIsGlnOBtWp6lrX8tPxhD0U
-         WGSrQbJgAqKNZW9Cfb1WuvvYUbK4UnkLXvLeOP6i7qqoeHJJtLmc3aMRf9aoCX27TQYI
-         tEuw==
-X-Forwarded-Encrypted: i=1; AL+hErHMJGucjKyy1V75noUDsNzDLUblIJjpCzinMO9umLgJtQBjgMPJlBEOiX/ECbm9ZbVE/os2Y3s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RN0x6Rq2fvqOJ0G97cwrcKj9hTN0eJRyS+vJss6/XSWBDixQ1
-	5v5ZIDC2dCC5rojSg2jrwOmga5YCG2WL2tIIskZWupU4xz3zn+FMPcjE
-X-Gm-Gg: AZFdTZeQHVRdC9qtc1AjVIpXEr88uAkA0Yy+iFwZaRU1vV9TI2zhGJg04um0Q/y/YDu
-	pKjPProsr1clqisG5tsMbim5LoCCiilUd53R3GtRBLxzTQoZ3tEfMjxZADX9kP88OD+JiXA6eZT
-	Sw5hOCF37jMmCttCFS8e5BfJLJHiJwSz8o7SWV3hqlFveQuVNpPyLM+uZKn9cF3TIeQF6uaXKQ6
-	ar0JVxnG2RfeJUfuLjZ3UWBKjU5q+ZpIx+oo2jdRkA7ohtmnvWl+JPupwZq4RHy8kTbZ6k0m6id
-	Y3kOZ1dMs8w4k70Bmre1S4Gm+wmNyYeffpgCkwIT3xcwfoilWrMCVw0KsaMkCGNTzP8vRJnZrmk
-	CERDrC9qTJjhZsV2XFHxlLoTtnX2SX90AjitcP19lzD0L0bZQXtFp1IfNtzbWwwaUQN45pP4y5R
-	mQelhOaos7JurDILpAQiptBphmT+THEqggZLfQm9pkY9kGtBuhzYNvuctlWmEMr04dWHBdPUS4u
-	tvahguHzTy72pmrTF/TbCtcGBBIapqw7dmVPQZOHeKE/EMENfYo01FvaUcY3pOKNCsM2rbouXHc
-	YcCxX4DHWKDV4kp4kw9RK+kojZr5iWs4EsuWIPpsDP4=
-X-Received: by 2002:a05:600c:5d2:b0:4bb:b20d:bc4f with SMTP id 5b1f17b1804b1-4bbf109ba7dmr78567295e9.1.1796577602122;
-        Sun, 06 Dec 2026 09:20:02 -0800 (PST)
-Received: from skbuf ([2a02:2f04:d204:2901:9a7e:f3cf:f681:8e3a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17b54f3sm83598345e9.2.2026.12.06.09.19.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 09:20:00 -0800 (PST)
-Date: Sun, 6 Dec 2026 19:19:57 +0200
-From: Vladimir Oltean <olteanv@gmail.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Pawel Dembicki <paweldembicki@gmail.com>, 
-	Tobias Waldekranz <tobias@waldekranz.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/7] net: dsa: bridge numbers across switches
-Message-ID: <axWZAlNxFFH4Vko6@skbuf>
-References: <20261206100504.1409651-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqseG2rV
+Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 70987201A3F;
+	Sun, 06 Dec 2026 18:39:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796578774;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=dqseG2rVOwBCwMJvQMk6C/yS4X4E/z2O2X/nufTH8RmaPpMP/ckx5/TLP1aC8qIh9h2IcU
+	O9MTqPrR7sGnc5RH6JXe21Ea/wDehP6WTN5oxByJ1AxSGTOCYi3y+L2RA5CWyYo0sFO3Wp
+	4Go7Y5DaYC+l5PShGN3pVlRoGRVrbbhbFnYyhdADG94ZGS9p44z9dVlGevtr5DeBkx8mC+
+	NYE05oACbMYClHtH7hofCh6Kk5fLt2Bnn9NXoFqtPhGc/CQGwrLsx/+imXW/RM2ItfPa2G
+	qAuxqAXVLLqD3GhabYpIq8wI30AIo2lY/GShCoHqAgZAGdyqE4hMfzKvQI3Ppg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796578774;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=GUOAvLTN9CRKMhWTI6TOhUAwdU7CFQ28tcVyuKy1FBZt4O7KW6i8Od3tRBlhNIghYdiIWF
+	pYe+GrmPL1jMlhKRK7iqBwIfQ0LZ7LTpGZqI/8PefxwcFo2y6y27jQL0ke9gJ5nn79psqN
+	GFATazN3EPGJGM2DR2XUMypLaK6lah0W3hGdxHadLXnLHcuS77oSs4q7Ane0wa9LJkpLOX
+	nuCvuHT3qosZkmvH7YfDuxnDJCIFv3Bjj9lcE92XVtVMlQs8vk2M0MdQ/PMw3h51QwK74q
+	jMXUpGwi0t220wgzkacgcGNUhDVINnRS02Vpyl0E/ItW4BI5p4M8dnI614Jj+w==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578774; a=rsa-sha256;
+	cv=none;
+	b=dgwRLGB8+xa9KQPXYfbum/Skx33ELaqrNN65YSRVGxJVFS16gEtX9srBPBlHPv2U38VGfG
+	eP0T0VC6LfSV7IhtTUCc3cOQVXBsV6Jpyi4JBrQebeh3d9tYTAIhuHbUNEXjJSgCov1O2T
+	5F1qFWJtqU4pdNidbA/d562tuqO8j0Mog4bQ2mAHb+wnurnJHEDKU7R9mxxt/JiRiWayC+
+	NkKmbe619WNStvUIsiv7pntmviblisnRoi6T5B/ap5E6S58rb4Tckn3CYuCJWtKfBUZ5OS
+	bv2L8z9kdDj2hRgf5v1RvbEa5c5IoWLWZc4S9CCXqNLvvdnHm35h6/XdyOSBDQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net-next 03/24] selftests: can: add J1939 base functional tests
+Date: Sun,  6 Dec 2026 18:37:08 +0100
+Message-ID: <20261206173931.2992820-4-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
+References: <20261206173931.2992820-1-mkl@pengutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,72 +94,389 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206100504.1409651-1-julius@bairaktaris.de>
+Content-Transfer-Encoding: 8bit
 
-Hi Julius,
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-On Sun, Dec 06, 2026 at 11:04:57AM +0100, Julius Bairaktaris wrote:
-> This is the bridge-number half of v1, split off at Willem de Bruijn's
-> request. Patches 1-3 of v1 (offload_fwd_mark at xmit) are superseded by
-> "net: dsa: FDB events and tagging after a port left its bridge" v4:
-> https://lore.kernel.org/all/20261206092438.95580-1-julius@bairaktaris.de/
-> v1: https://lore.kernel.org/all/20261128165206.3248835-1-julius@bairaktaris.de/
-> 
-> DSA hands out bridge numbers across all trees; a bridge with ports in
-> several trees has one number, and each switch has a limit
-> (max_num_bridges).
-> 
-> 1. dsa_bridge_num_find() returns 0 from a tree that offloads the bridge
->    without a number, and a later tree then takes a second number for
->    the same bridge.
-> 2. A switch that joins a bridge another switch numbered gets the number
->    without a check against its own limit.
-> 3. On 32-bit, mxl862xx can take number 32, past the end of the bitmap.
-> 4. A bridge loses its number when its last port in one tree leaves
->    while another tree still uses it.
-> 5. Every join overwrites the tx_fwd_offload of the shared struct
->    dsa_bridge, and mv88e6xxx then skips the PVT remap on leave.
-> 6. A failed join is undone with dp->bridge still set and the bridge as
->    it was before the join, so mv88e6xxx keeps the port in the bridge's
->    port VLAN maps, and the port keeps the bridge's learning, STP state
->    and VLAN filtering.
-> 7. Trees, ports and switch notifiers are added and removed under
->    dsa2_mutex only, while bridge code walks them under rtnl_lock().
-> 
-> 2-4 were found by an LLM review (Claude), 1, 5, 6 and 7 by the reviews
-> of v1 and of this version. Tested in QEMU (x86_64, KASAN, lockdep) with
-> dsa_loop changed for the test (switches in up to three trees,
-> per-switch bridge limits and ageing limit, a sleep in its cross-chip
-> bridge callbacks and teardown; not part of this series), on veth
-> conduits, one run each:
-> - three trees, the middle one without numbers, a bridge with a port in
->   each, the port of the first tree taken out, a new bridge created
->   there: on net the new bridge gets the number the third tree still
->   uses; with the series the next free one (1 and 4);
-> - the bridge numbered by the third tree, then joined by the second and
->   the first: on net the first tree gets a second number (2 against 1);
->   with the series the third tree's (1);
-> - two trees with limits 31 and 1: on net the second is handed bridge
->   number 2; with the series its port is bridged in software with "Range
->   of offloadable bridges exceeded" (2);
-> - a join to a VLAN-aware bridge that fails in
->   dsa_port_switchdev_sync_attrs() (bridge ageing time below the
->   switch's minimum): on net the driver's leave callback runs with
->   dp->bridge still set, and the port is left learning, in STP state
->   disabled and VLAN filtering; with the series the callback runs with
->   dp->bridge NULL, as on a normal leave, and the port is back to no
->   learning, forwarding and no VLAN filtering (6);
-> - unbind/bind of one switch against bridge join/leave on the other
->   tree, 20 ms sleeps in the cross-chip callbacks and teardown: on net a
->   general protection fault in notifier_call_chain() from dsa_broadcast(),
->   calling through the freed switch's memory, within the first seconds; with the series 704 unbind/bind and 944 join/leave cycles in
->   150 s, no splat (7).
-> 3 and 5 are from reading: dsa_loop has too few ports for 32 bridges and
-> no PVT.
-> 
-> I used Claude (Anthropic) to help write these patches.
+Add a functional selftest for the SAE J1939 socket interface. It sends
+between CAN_J1939 sockets over a vcan interface and checks payload
+integrity for single frame, TP and ETP sizes, the boundaries between
+them, and single-frame and BAM broadcast. A single-frame broadcast
+reaches a receiver only with SO_BROADCAST.
 
-What problem are you really trying to solve here? What made you write
-these patches?
+Enable CONFIG_CAN_J1939, CONFIG_CAN_RAW and CONFIG_CAN_GW in the test
+config: CAN_RAW for the CAN_RAW peer of the later tests, CAN_GW for the
+gateway that j1939_lib.sh sets up. This test opens no CAN_RAW socket and
+skips only without CAN_J1939.
+
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-3-2491693ccb8d@pengutronix.de
+[mkl: switch to static_assert()]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ tools/testing/selftests/net/can/.gitignore    |   1 +
+ tools/testing/selftests/net/can/Makefile      |  14 +-
+ tools/testing/selftests/net/can/config        |   3 +
+ .../testing/selftests/net/can/j1939_helpers.c |  11 +
+ .../testing/selftests/net/can/j1939_helpers.h |   8 +
+ .../selftests/net/can/test_j1939_base.c       | 241 ++++++++++++++++++
+ .../selftests/net/can/test_j1939_base.sh      |   7 +
+ 7 files changed, 283 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/net/can/test_j1939_base.c
+ create mode 100755 tools/testing/selftests/net/can/test_j1939_base.sh
+
+diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
+index 30cd8b40d0f8..e566019425c8 100644
+--- a/tools/testing/selftests/net/can/.gitignore
++++ b/tools/testing/selftests/net/can/.gitignore
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ j1939_gw
++test_j1939_base
+ test_raw_filter
+diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+index 8baa3e27d2d7..c4434deaa994 100644
+--- a/tools/testing/selftests/net/can/Makefile
++++ b/tools/testing/selftests/net/can/Makefile
+@@ -4,14 +4,24 @@ top_srcdir = ../../../../..
+ 
+ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/tools/include $(KHDR_INCLUDES)
+ 
+-TEST_PROGS := test_raw_filter.sh
++LOCAL_HDRS := j1939_helpers.h j1939_tests.h ../../clock-helpers.h
++
++TEST_PROGS := \
++	test_j1939_base.sh \
++	test_raw_filter.sh \
++# end of TEST_PROGS
+ 
+ TEST_FILES := j1939_lib.sh
+ 
+ TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
+ 
+-TEST_GEN_FILES := test_raw_filter
++# each .sh in TEST_PROGS runs the binary of the same name
++TEST_GEN_FILES := $(TEST_PROGS:.sh=)
++
+ # sets up the CAN gateway for j1939_lib.sh
+ TEST_GEN_FILES += j1939_gw
+ 
+ include ../../lib.mk
++
++# the J1939 tests link the shared helper code
++$(filter $(OUTPUT)/test_j1939_%,$(TEST_GEN_FILES)): j1939_helpers.c
+diff --git a/tools/testing/selftests/net/can/config b/tools/testing/selftests/net/can/config
+index 188f79796670..e124727f63b6 100644
+--- a/tools/testing/selftests/net/can/config
++++ b/tools/testing/selftests/net/can/config
+@@ -1,3 +1,6 @@
+ CONFIG_CAN=m
+ CONFIG_CAN_DEV=m
++CONFIG_CAN_GW=m
++CONFIG_CAN_J1939=m
++CONFIG_CAN_RAW=m
+ CONFIG_CAN_VCAN=m
+diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
+index 38c584d9c286..1045575a8a4e 100644
+--- a/tools/testing/selftests/net/can/j1939_helpers.c
++++ b/tools/testing/selftests/net/can/j1939_helpers.c
+@@ -243,6 +243,17 @@ static ssize_t recv_timeout(int s, void *buf, size_t len, int timeout_ms)
+ 	return recv(s, buf, len, 0);
+ }
+ 
++bool recv_none_ok(int s)
++{
++	struct pollfd pfd = { .fd = s, .events = POLLIN };
++	uint8_t drop;
++
++	if (poll(&pfd, 1, J1939_NEG_RECV_TIMEOUT_MS) == 0)
++		return true;
++	recv(s, &drop, sizeof(drop), MSG_DONTWAIT);
++	return false;
++}
++
+ bool recvfrom_verify_ok(int s, const void *want, size_t len, int timeout_ms,
+ 			struct sockaddr_can *src)
+ {
+diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
+index 87961b5bbb15..0235d8ce2a8e 100644
+--- a/tools/testing/selftests/net/can/j1939_helpers.h
++++ b/tools/testing/selftests/net/can/j1939_helpers.h
+@@ -198,6 +198,14 @@ int open_raw_rcvbuf(int rcvbuf);
+ /* open_raw_rcvbuf() with the default receive buffer. */
+ int open_raw(void);
+ 
++/*
++ * Return true if poll() on s times out after J1939_NEG_RECV_TIMEOUT_MS.
++ * Otherwise (a message, a socket error or a poll() failure) do one recv()
++ * with MSG_DONTWAIT and return false. That recv() drops a waiting message
++ * or clears a pending socket error.
++ */
++bool recv_none_ok(int s);
++
+ /*
+  * recvfrom() one message on s within timeout_ms, check that it is the len
+  * bytes in want, and return the sender in *src unless src is NULL. The buffer
+diff --git a/tools/testing/selftests/net/can/test_j1939_base.c b/tools/testing/selftests/net/can/test_j1939_base.c
+new file mode 100644
+index 000000000000..e36f5117a54e
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_base.c
+@@ -0,0 +1,241 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
++/*
++ * J1939 base functional selftests.
++ *
++ * Send between SOCK_DGRAM/CAN_J1939 sockets over a vcan interface and verify
++ * payload integrity across the transport-size transitions:
++ * a single frame (PDU1), Transport Protocol, Extended Transport Protocol, the
++ * exact boundaries between them, and single-frame and BAM broadcast (PDU2).
++ *
++ * Run by test_j1939_base.sh, see j1939_tests.h.
++ */
++#include <errno.h>
++
++#include "j1939_tests.h"
++
++/* arbitrary addresses and PGNs, within the asserts below */
++#define SA_TX			0x80
++#define SA_RX			0x90
++#define PGN_PDU1		0x0ab00	/* destination specific */
++#define PGN_PDU2		0x0feee	/* broadcast */
++static_assert(J1939_IS_PDU1(PGN_PDU1) && !J1939_IS_PDU1(PGN_PDU2),
++	      "PGN_PDU1 must be PDU1 and PGN_PDU2 must be PDU2");
++static_assert((PGN_PDU1 & UINT8_MAX) == 0,
++	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
++static_assert(PGN_PDU1 <= J1939_PGN_MAX && PGN_PDU2 <= J1939_PGN_MAX,
++	      "PGN_PDU1 and PGN_PDU2 must be valid PGNs");
++static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
++	      SA_RX <= J1939_MAX_UNICAST_ADDR,
++	      "SA_TX and SA_RX must be two different unicast addresses");
++
++/* An arbitrary TP size inside the TP range, and one that needs ETP. */
++#define TP_SIZE			128
++#define ETP_SIZE		2000
++static_assert(TP_SIZE > J1939_SF_MAX_SIZE, "TP_SIZE must need TP");
++static_assert(TP_SIZE < J1939_TP_MAX_SIZE, "TP_SIZE must fit TP");
++static_assert(ETP_SIZE > J1939_TP_MAX_SIZE, "ETP_SIZE must need ETP");
++
++/*
++ * Longest gap the spec allows before a BAM data packet (SAE J1939-21:2001
++ * section 5.12.3). The kernel waits 50 ms, see j1939_session_tx_rts() and
++ * j1939_session_tx_dat().
++ */
++#define BAM_PKT_GAP_MAX_MS	200
++
++FIXTURE(j1939_base)
++{
++	int ifindex;
++	int tx;
++	int rx;
++	int rx_no_bcast;	/* a receiver without SO_BROADCAST */
++	bool bcast;
++};
++
++FIXTURE_SETUP(j1939_base)
++{
++	self->tx = -1;
++	self->rx = -1;
++	self->rx_no_bcast = -1;
++	J1939_SETUP_IFINDEX(self);
++}
++
++FIXTURE_TEARDOWN(j1939_base)
++{
++	if (self->tx >= 0)
++		close(self->tx);
++	if (self->rx >= 0)
++		close(self->rx);
++	if (self->rx_no_bcast >= 0)
++		close(self->rx_no_bcast);
++}
++
++/*
++ * Set up a receiver bound to (rx_addr, pgn) and a sender bound to SA_TX and
++ * connected to (tx_dst, pgn). Any pair opened by a previous call is closed
++ * first. bcast opens both sockets with J1939_OPEN_BCAST, for the PDU2 and BAM
++ * tests.
++ */
++static bool pair_up_ok(FIXTURE_DATA(j1939_base) *self, uint8_t rx_addr,
++		       uint8_t tx_dst, pgn_t pgn, bool bcast)
++{
++	int flags;
++
++	flags = bcast ? J1939_OPEN_BCAST : J1939_OPEN_NONE;
++	self->bcast = bcast;
++	if (self->tx >= 0) {
++		close(self->tx);
++		self->tx = -1;
++	}
++	if (self->rx >= 0) {
++		close(self->rx);
++		self->rx = -1;
++	}
++
++	self->rx = j1939_open_flags(self->ifindex, J1939_NO_NAME, rx_addr, pgn,
++				    flags);
++	if (self->rx < 0) {
++		fprintf(stderr, "# open rx failed: %d\n", errno);
++		return false;
++	}
++
++	self->tx = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_TX,
++				    J1939_NO_PGN, flags);
++	if (self->tx < 0) {
++		fprintf(stderr, "# open tx failed: %d\n", errno);
++		return false;
++	}
++
++	if (!j1939_connect_ok(self->tx, self->ifindex, tx_dst, pgn)) {
++		fprintf(stderr, "# connect tx failed: %d\n", errno);
++		return false;
++	}
++
++	return true;
++}
++
++/*
++ * Send a deterministic payload of the given size on tx and verify it is
++ * received byte for byte on rx.
++ */
++static bool roundtrip_ok(FIXTURE_DATA(j1939_base) *self, size_t size)
++{
++	int timeout_ms = J1939_RECV_TIMEOUT_MS;
++	uint8_t *tx_buf;
++	bool ok;
++
++	/* a BAM message arrives only after all its packet gaps */
++	if (self->bcast && size > J1939_SF_MAX_SIZE)
++		timeout_ms += J1939_NUM_PKTS(size) * BAM_PKT_GAP_MAX_MS;
++
++	tx_buf = malloc(size);
++	if (!tx_buf) {
++		fprintf(stderr, "# alloc failed\n");
++		return false;
++	}
++	fill_pattern(tx_buf, size);
++
++	errno = 0;
++	ok = send_recv_verify_ok(self->tx, self->rx, tx_buf, size, timeout_ms);
++	if (!ok) {
++		fprintf(stderr, "# round-trip failed at size %zu: %s\n", size,
++			errno ? strerror(errno) : "no or wrong data");
++	}
++
++	free(tx_buf);
++	return ok;
++}
++
++/* Largest single frame, unicast PDU1. */
++TEST_F(j1939_base, single_frame_pdu1)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, J1939_SF_MAX_SIZE));
++}
++
++/* Transport Protocol, unicast. */
++TEST_F(j1939_base, tp_roundtrip)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, TP_SIZE));
++}
++
++/* Extended Transport Protocol, unicast. */
++TEST_F(j1939_base, etp_roundtrip)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, ETP_SIZE));
++}
++
++/*
++ * Sizes on both sides of the single frame / TP and TP / ETP limits. Only the
++ * payload is checked here, not which transport carried it.
++ */
++TEST_F(j1939_base, size_boundaries)
++{
++	static const size_t sizes[] = {
++		J1939_SF_MAX_SIZE, J1939_SF_MAX_SIZE + 1,
++		J1939_TP_MAX_SIZE, J1939_TP_MAX_SIZE + 1,
++	};
++	size_t k;
++
++	for (k = 0; k < ARRAY_SIZE(sizes); k++) {
++		ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++		EXPECT_TRUE(roundtrip_ok(self, sizes[k]))
++			TH_LOG("failed at boundary size %zu", sizes[k]);
++	}
++}
++
++/* Single-frame broadcast, PDU2. */
++TEST_F(j1939_base, single_frame_broadcast_pdu2)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	EXPECT_TRUE(roundtrip_ok(self, J1939_SF_MAX_SIZE));
++}
++
++/* BAM (broadcast transport). */
++TEST_F(j1939_base, bam_broadcast)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	EXPECT_TRUE(roundtrip_ok(self, TP_SIZE));
++}
++
++/* A single-frame broadcast reaches only a receiver with SO_BROADCAST. */
++TEST_F(j1939_base, bcast_needs_so_broadcast)
++{
++	uint8_t second_buf[J1939_SF_MAX_SIZE];
++	uint8_t tx_buf[J1939_SF_MAX_SIZE];
++	int enable = 1;
++
++	fill_pattern(tx_buf, sizeof(tx_buf));
++	memcpy(second_buf, tx_buf, sizeof(second_buf));
++	second_buf[0] ^= UINT8_MAX;
++
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	self->rx_no_bcast = j1939_open(self->ifindex, SA_RX, PGN_PDU2);
++	ASSERT_GE(self->rx_no_bcast, 0)
++		TH_LOG("open rx_no_bcast failed: %d", errno);
++
++	/* the receiver with SO_BROADCAST shows that the frame went out */
++	ASSERT_TRUE(send_recv_verify_ok(self->tx, self->rx, tx_buf,
++					sizeof(tx_buf), J1939_RECV_TIMEOUT_MS));
++	EXPECT_TRUE(recv_none_ok(self->rx_no_bcast))
++		TH_LOG("a receiver without SO_BROADCAST got a frame or error");
++
++	/*
++	 * Set SO_BROADCAST and send a second frame. It must arrive now.
++	 * That shows the first frame was dropped for the missing flag,
++	 * not for another reason. The second frame has its own payload,
++	 * so a late first frame cannot be mistaken for it.
++	 */
++	ASSERT_EQ(setsockopt(self->rx_no_bcast, SOL_SOCKET, SO_BROADCAST,
++			     &enable, sizeof(enable)), 0);
++	EXPECT_TRUE(send_recv_verify_ok(self->tx, self->rx_no_bcast,
++					second_buf, sizeof(second_buf),
++					J1939_RECV_TIMEOUT_MS))
++		TH_LOG("second broadcast missing or not the expected payload");
++}
++
++int main(int argc, char **argv)
++{
++	return j1939_test_main(argc, argv, J1939_NEEDS_NONE);
++}
+diff --git a/tools/testing/selftests/net/can/test_j1939_base.sh b/tools/testing/selftests/net/can/test_j1939_base.sh
+new file mode 100755
+index 000000000000..dd19cd469651
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_base.sh
+@@ -0,0 +1,7 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++
++# test_j1939_base opens no CAN_RAW socket
++# shellcheck disable=SC2034 # read by j1939_lib.sh
++J1939_NO_PEER=1
++source "$(dirname "$0")/j1939_lib.sh"
+-- 
+2.53.0
+
