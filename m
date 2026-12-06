@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565804;
-	b=zb3ekDSEiCBDJkAq+PvqlzW2MoNHHR4GzbEV/Ooylgpn8503EYGwq8FgIXghtrqs46N3
-	 qKIwGl5LxErekNi433ERr84kH9wocb/TI9mYfWdsf3yFxYKFuQ5ZFRV2QR6M9myq/OolI
-	 i7xjiu54gwdOsJ1932hqQPxSg9Cnl61Mu+uMlmv/qT31PnGTz56w3GdB3uuBSozFRihrC
-	 iv1XmxYkIh9/NDSCNfoVa7Sx56ImhoKeBCIR3BuhVh+Q7qt41xFZDogy0YUiFFHYR0JHW
-	 Q7aRithE4vBZVe98VPn1czB6iD6HzBd4RlrkjPkQYO9w6lnxghMEC0Fiwa0sn5YJw9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565804;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796565970;
+	b=lIhyHmYiVICZdq1/BHI4TMcYRkyA2oKcp8OJRylXVBN5zdQlr/tQURMPMSagSOaMKk8B
+	 KpFImWzqmWX1/r/iBPtH1RipLCWiZZhAmAkI3/agZl6r3kW3v+2dezF5S/GWu7vH68rfO
+	 RqJUwUR/mlxiPFhRHtaARIJMv+hQ5AZt1JjqAXmdwkTFx4sJ8KYy42JDeti0KYNHXtrYm
+	 FE7Y99LHndZ/Vl8tWdwT9v2rOBhKRl70qE9802mFg85u9YG2V3pYDvRl2QLS/grJLgwoM
+	 8/j1PJFHuHPGV++KW8hm9IANy+BUbpw4BAilzKh5G75L/aOGVcmwg1w7pHVfH5/uPtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
-	b=sUwZvpm1hvrdhW1580WVu8ixsgCTHB3r9m5bWDhf8Oygdeq+0C6HHHgfiovos4zsLaH3
-	 zTIXEK1viwKYIwk575o1Js6yhYFFIsf4OX5zCJcdPuOdzKKG6aJKn+mk6Q/jqBB4MwAr3
-	 eQTX5qrfrc+WXTnwe3/rjtatgD8WYhrXdRYZRrlRH+lDIMcQnJlBlNL3cGuSCx8z0/snE
-	 fjc14hpBeqSjyEyOkz2jgvxXoYXNGqV93ZSRskW7xdnzGcEgGZ9jpWkpsga2YiXDERw5/
-	 wAjnzE5eLO1Irb+Uvz23SLUYMM6Bp1zwDxb3QQ6HGTyXWQFpI2YLLS51JWkAa/ERkfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
+	b=YmdA6y2PwBFUhsPtI9V3bEPWLYHud8RbujE1HNCA4YaSS2ZCAP0GPzNaFSDHx7tkDRDK
+	 22XJOe8lsrA3+MVe+4JN2ZCZ0cHshXyJx2yhNEVK2XOp2AcD9DPTEZxYb207tRP/TaDM7
+	 q/iv0tH5O0oTKzl22WI9KywkaPTvZSwpYnrfFb/UCFNi8pkFT7ClcPoq3m3c+cOK7XPCH
+	 w6OSkdymieanPqWEhUQ/2HKeND+9lX16RfGUQ47FjOzM4TnEAa0h5kPobwTJErcFJ/tvN
+	 xBoPeb6QarXjnMfQO9DbO0leUwW+gS47uiwgafBlLkTw2AT7OjLxC9wg20F18Vt+A/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bld+ainb;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o+VpXbSb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01FC606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01FC606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6951606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6951606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bld+ainb
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so25280835e9.3
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:03:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o+VpXbSb
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so3507458a12.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:06:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796565968; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hbGWtTBU9EPYB42pPvKbFBWwpyCIbgvVvPC4cJ1bbtzJpbYNYm6CkMpKAcYUt5LpuI
+         igMGRmiND1AHwJvZzDo5OiU9fTGf2x8C9GKLGi7YWncLIYof4zyLkOqQjizIKINqHtcl
+         YsO6CdLx3l2KmP33GeIvtOaQhxOzl6me5lCCGg5Z757u5VKDHIGw3axH8bacoQ/SYsvW
+         6mE0Eu2LBWUoBPBM1b691fdLYSF6ssa/oEW0sewy1+2gdb+591+BcfE3LPscChmArt4o
+         Qtim0UBAom4t/iLtMFBaZ0U1csuc9Ve0MdDLl2vT6/bokYB8CMmG6T8aIagBAt4VXEOi
+         PLCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
+        fh=apVYY/yNOIlXggW50cv0DGgRyLXnlWoKFbTn0yN0uzI=;
+        b=hfWl9q5QhzqLbzyF5j5Dn7dX8AH4Ew88UaCj+hhixbVVTwh8FGaJp8LpPsRUGetPzq
+         sGlCmtBTDxFRGWag/Nvt5MK6sYjorxBFMhx0oCMmhqwWcQtBZMlYZaWUB69PbiVEOoUH
+         Nz1tYagE3i4KrhNFGu+oiE2Bw1Pp7sSzLIGucwPPd+HTk6e5FZ3vjje4JFeNKNmv0+iP
+         nWVzau5RAJy0NpKDqi6w4vnXyO22mNc7PT9iySV2gEpPXrN91i80mUXHQR5gBIh+08HN
+         yc6EJ85Vm1q1GvtWkMT0DsfSMtgL3q8hSMXbxHZSPBthJRyiaQXkcvSlRqdLSGjvTO8p
+         zzwA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565802; x=1797170602; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
-        b=bld+ainbkGTpxYT/Y64nZRIJecGGkzvb+soGF/eTe4OvQiduQOeTvZs7fAqsHdDgNv
-         ApPml0vBJnW4dRv3tS7K9FmXE+jUSR2y+yIZijqDvyrsvhb0oHkTbBpqg/aohgJTysQ3
-         TUa9fgudKhPpiDbmblFF79RH7pJmDvo+P77Ez1K9c2wapsbQheXI6tHnc5QMZDPBFSvd
-         GMNBoHXtzfJHzStBkGarxFTdiTfRu+agzGbRhFBk/U7JgeESTLOv9RxediqC7cu8krY0
-         Xjyj+2KVXjhOKuDNZKa1v0YFYxTmx8fKHpkujINBSSw0JY0XhfZABrJmdHXenNaf/xOk
-         K7FA==
+        d=gmail.com; s=20260707; t=1796565968; x=1797170768; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
+        b=o+VpXbSbyn7yNK68Or3wWZKuKpj3aqR3x3Rg7vRHgUpyrXAX3OyQWWHU2u8RMbUAwP
+         xBw5FcqczAz7hGoyREfERxgmMvVb79QyckOARzHzdVoPk+v5wNy4F3/cEVHj5SuLqD1Z
+         NZibBWtCmAl9+X15EZBb1s80CRsGR6u6v+f578hXIdbJd5+a/EIW/pdVX4kCftoGFR8q
+         9uIBbWpqvEQjlHzPMhqZIQ0v6nyQT11TuQHIhfuqzZ1lVyDxR2bOxpCEXbe/7tMNLbLx
+         kBmPC0iXXPSAYPzHGm85HifWs4zNIYXsBl5R0bfsoeL86bk//ee7DWG7xekUegi9YoIN
+         Cqzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565802; x=1797170602;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
-        b=osyICf/mfDE82rR5o1cQjSKeA1zxRFjVy9X5W50KNFNvqpHPsz+jdT60Xded0OQJOX
-         /gssHRwMNxnLLC7EX+hQrQvvBojZoEJuI1LibKnlNf38Xon5+0IYAbC38AxSHY0mgyqr
-         VTrDut4qFGitCkuhr7s5O/LEjRpYbkmOHFhlBzFyTciGhSz0xgxeI6F9UWwNk2v7GL1n
-         YvbU7yLhacP/RpMHQ59go0f/swM9V4FKTa9yVIdLDYRprzCffvXd5IGAGZ6bDQ7OQ6NZ
-         50rxJeLPNFCafXhgQFQ1i9OFNZn/xRNjiojCRL7hN16wqybXYslCG5tM9yee2JmEO9y+
-         RuZg==
-X-Gm-Message-State: APuU4Z8nzxwXs9IUR59vsG6XropzyGv4i23qyacIaKe66XRx3t76bpmN
-	5AbySOXBy1UN5BDyKLvlRxdkzAI8v5NVSkDQgh1H7nqvmruy6LcIdiKLg/ygUdBtTXY=
-X-Gm-Gg: AZFdTZcPsmUe/vvuCXRxHJkzCsVhvmQLlnOgKM4ed2l5WYff2wNgGcpWbrl+i9HSG8S
-	HIjmx/gRJ8F4F6zfN/Q43WagKgJBgNqdclKSh9sa1qKEJhqjL/dwtlmrIZVF6rFJdMLW28vIoMt
-	0cipepKYHv+FAI76qx48pHIOnxph6sONm3v7cLOgfIQvnmTBO1zQHGvdsmXiXOR3c+0jUk6uUpP
-	oXvlFpOLnGPOGnuN5fD9bI9B+jBv9PQaoqPSHOpziwBRTxxOnFIfAr5O0QXaoqzbpfBPsDeSbX3
-	Buaygwa513zy4n4VUXOcKm+jBeBRgWRN3MbD4hC8cjOu3iCS4RiW2+X+xpgKPhH/HFDhWs5P6Cf
-	kfExf9817ftp+zuHO7yIBFinkH6HNZHBn11PvXCy/ZAHkTLMupKJ3F0+ncYhM7nvpxfrEJEmgkM
-	D7YniBiWRlk4XyIpbll0zhO7W87bd0+vBZ4/LH5kvH60XH6WOLauRKgF7q/FQs5HaQmpE4sHpKV
-	ZLL6fwfoD9zOZ40yzZ9VPL317P1s9aL1aTau0fmw/exQiYsJJyD4UyJdvSqfyoP7f5IuMPchBYE
-	U1b2oDtunhl1PSsGikYdqqZpodoa7fghgf/TKOBz+A==
-X-Received: by 2002:a05:600c:3544:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bbeb8bf627mr152226345e9.28.1796565802146;
-        Sun, 06 Dec 2026 06:03:22 -0800 (PST)
-Received: from cachyos-x8664.hgw.local ([78.170.84.42])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm211886495e9.2.2026.12.06.06.03.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:03:21 -0800 (PST)
-From: Muhammed Sariyildiz <asiyee994@gmail.com>
-To: netdev@vger.kernel.org
-Cc: hkallweit1@gmail.com,
-	nic_swsd@realtek.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Muhammed Sariyildiz <asiyee994@gmail.com>
-Subject: [PATCH net-next v2] r8169: handle PHY read errors in RTL8168H/RTL8117 setup
-Date: Sun,  6 Dec 2026 17:03:01 +0300
-Message-ID: <20261206140301.13740-1-asiyee994@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796565968; x=1797170768;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
+        b=Tu/dbTJTKmW79myRlP6r+jbSAkkISS+Z8wUlopy6FfYhAHmyEMgtiSliUrbMj8J+zc
+         6hmRDrRZcS7delFteBbTFQO7AWFtV1vS6HjMBOVyN07j4lS4LRsrNSmZOLoh9MVxOSTz
+         bnWe+PprrsN4Jx9hb5Jo2wg407k7aIyC0rx/C6ebHzvr97AKlMJwCSRYBHyvgXg+jSXk
+         Pr3hurWwUXLW5mVaRn+qV6IzMVXr/WHeyc083WOPA93KAI4cr36d6DfCEko8cD8wemEM
+         JD7iA4sqiWPqWqxs9RxkQ0+DieH8EAiWSgV6hxgH+j+3R1AJm/4IU34kqJZrcSnEq1Yl
+         7Hbg==
+X-Forwarded-Encrypted: i=1; AL+hErEkLtsOlIBClGedrNVBm5Wm0iM6MdKjhT7b6KhnvEqklNL+exI3pGclvQw+lNIszfpKUGqX1kA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfn2LbN6eZF1HwMXd9HXBkjKW7jkgLYifGLwDuKlNLpWTr8iJo
+	sgaD18gX064GK4V3MxHrnJpYX7K3HUAl7iDuapRDQq0Rp0IFnH95I6vRGHddcEMVFg3GvVvuz6P
+	MdfcdGd4FmMBzPHiIN1FBBjEMJzLu/Nw=
+X-Gm-Gg: AZFdTZdaPppWwl/yti25lU3i6qwUL/dwEnLqcCoPcxHRI5Y1TusuWuRQ9JHv48AQ3DS
+	u5nCVp5w2wAvmOWbKCv6w6hFx7B6RzS9d1GaBWwxdZPu3/yUXhmxslJbips9BqndfgktQv8tEZc
+	s3WaP5xSEg37o+YqWjTyht/ULHw0mQYyau7/i7IoSHAXtjlmb3HKRIRb/cQwhScFfT0QXG1WR7F
+	1UBCeLdQvXjdGGTYHsZhIFkmo+BJ+2Svb2aCOyPBE0ZDahZVm1aD+woWl4oYer01RJ8h+Kf2le1
+	7KDaxbKPBGM9O0JGCSjdfJD/LU5m02xs7Vdfr26nRczGbRCdoMGE2ZMjoQTVoXxwNEY1fJPNxj9
+	/L+N6tfVZyZjcml/KSWZjDBEO4nDrmuSkPTN/FgJaIZUz6zRvmPqecRW49wf1epEq756cw3dSgb
+	OYoSziwFijnqj9T9xhcZwmaLw=
+X-Received: by 2002:a05:6402:24a2:b0:6b7:f00e:5e56 with SMTP id
+ 4fb4d7f45d1cf-6bcc04e33f1mr4541298a12.1.1796565967977; Sun, 06 Dec 2026
+ 06:06:07 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,115 +105,210 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204093408.1391147-1-pawlik.dan@gmail.com> <179646526871.3146.3818479234866295749@kernel.org>
+In-Reply-To: <179646526871.3146.3818479234866295749@kernel.org>
+From: Daniel Pawlik <pawlik.dan@gmail.com>
+Date: Sun, 6 Dec 2026 15:05:56 +0100
+X-Gm-Features: Aa3M54oToDsMFlAu52iCbKgk4S08UprFW_ESpY2lYSh83MoInjroMnnHZCOshhk
+Message-ID: <CALC2Apj7c6yQLjhNZmstH8EDZ0ynPh2wAi1nEbaah0bAav5mfA@mail.gmail.com>
+Subject: Re: [PATCH net-next v6] net: sfp: probe RollBall bridge with one MDIO
+ read before the PHY probe
+To: netdev-bot+sashiko@kernel.org
+Cc: kabel@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, 
+	linux@armlinux.org.uk, netdev@vger.kernel.org, willemb@google.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, petr.wozniak@gmail.com, 
+	maxime.chevallier@bootlin.com, olek2@wp.pl, szymon.datko@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-phy_read_paged() returns a negative errno when the PHY register access
-fails. A few chip setup paths use the return value as register data
-without checking for an error first.
+> Can this turn a retryable probe failure into a permanent one?
 
-In rtl_hw_start_8168h_1() and rtl_hw_start_8117(), a failed SAW counter
-read (-ETIMEDOUT) is masked with 0x3fff and yields a bogus non-zero
-count, which is then used to program the 1ms timer in the MAC OCP
-register. In rtl8168h_2_hw_phy_config(), a failed TX LPF read is
-treated as a valid low-nibble value and used to program another PHY
-register.
+Yes, thanks. f333eb1ccd33 ("net: phy: Map C45 probe read errors to
+-ENODEV during bus scan") landed after v5 was reviewed, so -EIO no
+longer matches the full probe. v7 returns -ENODEV for 0xffff, -EIO and
+-ENODEV, and fails only on other errors.
 
-Treat a failed SAW counter read as a zero count so the existing check
-skips the update, and skip the TX LPF adjustment when its read fails.
-Both are optional tuning steps, so leaving the defaults in place is
-safe.
+> This isn't a bug, but should this have a Fixes: tag?
 
-The issue was found through manual source code inspection.
-The error path has not been triggered at runtime, so this
-remains a theoretical error-handling issue.
+No: the module never worked without the stall, so this is not a
+regression. Andrew asked to drop the tag during the v2 review.
 
-The change was build-tested, but has not been runtime-tested.
-No hardware testing was performed. The system has a Realtek
-RTL8168H/8111H (PCI ID 10ec:8168, XID 541), but the patched
-driver was not run on it.
+pw-bot: cr
 
-Signed-off-by: Muhammed Sariyildiz <asiyee994@gmail.com>
----
 
-v2:
-  - Target net-next as requested by Andrew Lunn.
-  - Drop Fixes tags as requested.
-  - Document discovery and testing status.
-
-v1: https://lore.kernel.org/netdev/20261205175625.24461-1-asiyee994@gmail.com/
-
- drivers/net/ethernet/realtek/r8169_main.c       | 12 +++++++++---
- drivers/net/ethernet/realtek/r8169_phy_config.c | 17 ++++++++++-------
- 2 files changed, 19 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index 1da64c6e39e2..b4600d2a6ac8 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -3905,11 +3905,14 @@ static void rtl_hw_start_8168h_1(struct rtl8169_private *tp)
- 
- 	rtl_pcie_state_l2l3_disable(tp);
- 
--	rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13) & 0x3fff;
-+	rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13);
-+	if (rg_saw_cnt < 0)
-+		rg_saw_cnt = 0;
-+	rg_saw_cnt &= 0x3fff;
- 	if (rg_saw_cnt > 0) {
- 		u16 sw_cnt_1ms_ini;
- 
--		sw_cnt_1ms_ini = 16000000/rg_saw_cnt;
-+		sw_cnt_1ms_ini = 16000000 / rg_saw_cnt;
- 		sw_cnt_1ms_ini &= 0x0fff;
- 		r8168_mac_ocp_modify(tp, 0xd412, 0x0fff, sw_cnt_1ms_ini);
- 	}
-@@ -4043,7 +4046,10 @@ static void rtl_hw_start_8117(struct rtl8169_private *tp)
- 	rtl_pcie_state_l2l3_disable(tp);
- 
- 	if (tp->phydev) {
--		rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13) & 0x3fff;
-+		rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13);
-+		if (rg_saw_cnt < 0)
-+			rg_saw_cnt = 0;
-+		rg_saw_cnt &= 0x3fff;
- 		if (rg_saw_cnt > 0) {
- 			u16 sw_cnt_1ms_ini;
- 
-diff --git a/drivers/net/ethernet/realtek/r8169_phy_config.c b/drivers/net/ethernet/realtek/r8169_phy_config.c
-index 4f1d447136ec..896773c24113 100644
---- a/drivers/net/ethernet/realtek/r8169_phy_config.c
-+++ b/drivers/net/ethernet/realtek/r8169_phy_config.c
-@@ -798,6 +798,7 @@ static void rtl8168h_2_hw_phy_config(struct rtl8169_private *tp,
- {
- 	u16 ioffset, rlen;
- 	u32 data;
-+	int ret;
- 
- 	r8169_apply_firmware(tp);
- 
-@@ -815,13 +816,15 @@ static void rtl8168h_2_hw_phy_config(struct rtl8169_private *tp,
- 		phy_write_paged(phydev, 0x0bcf, 0x16, ioffset);
- 
- 	/* Modify rlen (TX LPF corner frequency) level */
--	data = phy_read_paged(phydev, 0x0bcd, 0x16);
--	data &= 0x000f;
--	rlen = 0;
--	if (data > 3)
--		rlen = data - 3;
--	data = rlen | (rlen << 4) | (rlen << 8) | (rlen << 12);
--	phy_write_paged(phydev, 0x0bcd, 0x17, data);
-+	ret = phy_read_paged(phydev, 0x0bcd, 0x16);
-+	if (ret >= 0) {
-+		data = ret & 0x000f;
-+		rlen = 0;
-+		if (data > 3)
-+			rlen = data - 3;
-+		data = rlen | (rlen << 4) | (rlen << 8) | (rlen << 12);
-+		phy_write_paged(phydev, 0x0bcd, 0x17, data);
-+	}
- 
- 	/* disable phy pfm mode */
- 	phy_modify_paged(phydev, 0x0a44, 0x11, BIT(7), 0);
--- 
-2.56.1
-
+sob., 5 gru 2026 o 11:07 <netdev-bot+sashiko@kernel.org> napisa=C5=82(a):
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In sfp_sm_probe_for_phy() (drivers/net/phy/sfp.c), the new
+>   RollBall pre-check turns every negative result from=E2=80=A6
+> - [Low] The commit fixes a user-visible bug but has no Fixes: tag.
+>
+> --
+>
+> net: sfp: probe RollBall bridge with one MDIO read before the PHY probe
+>
+> This patch adds one MDIO read of the PMA/PMD PHY ID register before the
+> full RollBall PHY probe in sfp_sm_probe_for_phy(). A 0xffff result return=
+s
+> -ENODEV so the existing retry loop runs again, and the full probe no long=
+er
+> times out on every register under rtnl_lock. Any other negative result is
+> logged and returned as -EIO.
+>
+> Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@=
+gmail.com/
+>
+> > Suggested-by: Marek Beh=C3=BAn <kabel@kernel.org>
+> > Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+> > Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.woznia=
+k@gmail.com/
+>
+> [Severity: Low]
+> This isn't a bug, but should this have a Fixes: tag?
+>
+> The RollBall probe path in sfp_sm_probe_for_phy() and the quirk that
+> forces MDIO_I2C_ROLLBALL on the bridge-less modules both come from the
+> same commit:
+>
+>     case MDIO_I2C_ROLLBALL:
+>         err =3D sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
+>
+>     SFP_QUIRK_F("OEM", "SFP-10G-T", sfp_fixup_rollball_cc),
+>
+> That commit is:
+>
+> Fixes: 324e88cbe3b7 ("net: sfp: add support for multigig RollBall transce=
+ivers")
+>
+> Without the tag, stable trees may not pick up the fix for the multi-minut=
+e
+> rtnl stall.
+>
+> > diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+> > index 915156743701b..1253beba53d7c 100644
+> > --- a/drivers/net/phy/sfp.c
+> > +++ b/drivers/net/phy/sfp.c
+>
+> [ ... ]
+>
+> > @@ -2263,6 +2264,21 @@ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+> >               break;
+> >
+> >       case MDIO_I2C_ROLLBALL:
+> > +             /* mdio-i2c reports a RollBall command timeout as 0xffff,=
+ both
+> > +              * for a bridge that is still booting and for a module wi=
+thout
+> > +              * a bridge. Retry after one cheap read instead of a full=
+ PHY
+> > +              * probe, which times out on every register under rtnl_lo=
+ck.
+> > +              */
+> > +             ret =3D mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROLLB=
+ALL,
+> > +                                    MDIO_MMD_PMAPMD, MII_PHYSID1);
+> > +             if (ret =3D=3D 0xffff)
+> > +                     return -ENODEV;
+> > +             if (ret < 0) {
+> > +                     dev_err(sfp->dev, "mdiobus read returned %pe\n",
+> > +                             ERR_PTR(ret));
+> > +                     return -EIO;
+> > +             }
+>
+> [Severity: Medium]
+> Can this turn a retryable probe failure into a permanent one? In
+> sfp_sm_main(), only -ENODEV is retried:
+>
+>     ret =3D sfp_sm_probe_for_phy(sfp);
+>     if (ret =3D=3D -ENODEV) {
+>         if (--sfp->sm_phy_retries) {
+>             sfp_sm_next(sfp, SFP_S_INIT_PHY,
+>                         sfp->phy_t_retry);
+>     ...
+>     } else if (ret) {
+>         sfp_sm_next(sfp, SFP_S_FAIL, 0);
+>         break;
+>     }
+>
+> So any negative value from this read other than 0xffff, including -EIO
+> and -ENODEV, now moves the module straight to SFP_S_FAIL.
+>
+> Before this patch, the same failure on the first RollBall read went
+> through sfp_sm_probe_phy()->get_phy_device()->get_phy_c45_ids()->
+> get_phy_c45_devs_in_pkg(), which maps -EIO and -ENODEV to -ENODEV:
+>
+> drivers/net/phy/phy_device.c:get_phy_c45_devs_in_pkg() {
+>     ...
+>         phy_reg =3D mdiobus_c45_read(bus, addr, dev_addr, MDIO_DEVS2);
+>         if (phy_reg < 0)
+>                 /* Like get_phy_c22_id(): returning -ENODEV doesn't stop =
+bus
+>                  * scanning
+>                  */
+>                 return (phy_reg =3D=3D -EIO || phy_reg =3D=3D -ENODEV) ? =
+-ENODEV : -EIO;
+>     ...
+> }
+>
+> On -ENODEV, get_phy_c45_ids() then tries MMD 0, and it returns -ENODEV if
+> that read fails the same way. sfp_sm_probe_phy() then hands it back as a
+> retryable -ENODEV.
+>
+> -EIO looks reachable on this path. i2c_mii_read_rollball() maps only a
+> poll -ETIMEDOUT to 0xffff and passes other errors through.
+> __i2c_transfer_err() returns -EIO on a short transfer:
+>
+> drivers/net/mdio/mdio-i2c.c:__i2c_transfer_err() {
+>     ...
+>         else if (ret !=3D num)
+>                 return -EIO;
+>     ...
+> }
+>
+> drivers/net/mdio/mdio-i2c.c:i2c_mii_read_rollball() {
+>     ...
+>         ret =3D i2c_rollball_mii_poll(bus, bus_addr, res, sizeof(res));
+>         if (ret =3D=3D -ETIMEDOUT)
+>                 return 0xffff;
+>         else if (ret < 0)
+>                 return ret;
+>     ...
+> }
+>
+> Adapters such as i2c-algo-bit also return -EIO on a data NAK.
+>
+> A single transient -EIO on the first RollBall transaction could happen
+> while the module MCU is still busy or coming up, even after the password
+> write in i2c_mii_init_rollball() has succeeded. Would that leave the
+> module in SFP_S_FAIL with no PHY and no link until it is reinserted or
+> the netdev is brought down and up?
+>
+> The v6 changelog says the -EIO return matches "as the full PHY probe
+> does", but for -EIO and -ENODEV the full probe returns -ENODEV and is
+> retried.
+>
+> To match phylib, could this return -ENODEV for 0xffff, -EIO and -ENODEV,
+> and keep the -EIO/SFP_S_FAIL path for other errors only?
+>
+> > +
+> >               err =3D sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true=
+);
+> >               break;
+> >       }
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261204093408.1391147-1-pawlik.dan%40gmail.com
