@@ -1,110 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585726;
-	b=ZjMwoY/k1lV6FftzT4HRcuqpJ4/SCgNtxd31gPtq5J7p6eVTTOAt0GgVmHf01gvelT3D
-	 LAO74x9iiBWl5F9OnTu9j+9pr+sWhOwP0vGeIWMjRzyDhjhMlFFNFEZg9QAEnK2SltGez
-	 d7OW4gc1Wk46PyM5E/MFY1PP+c+n7kpPMJxf1s4c4AyqyP1nwvSxmD56ShWigfZvys9MO
-	 qxhjhd5xTbMaf6+elnqLCMSWVuxxHHId1Ni5YafuTrupD0mO0Q86weGsT/djwUNARn7Cn
-	 mRuN6RTca8yjBJKrwBVGdExQANsHQHb974eqVkA2UFvoAjcm4LHtVDbBnL7gPKwAGxA==
+	t=1796586385;
+	b=kgeWlaeUUxNW2ZS7R8v1F7eOvZlAeV+qESTY7FBUs/yRUz3VWWYhwdym6D8Z/j3fHygK
+	 6qGF0yIu2hhrDL8EFJtvoKRfzCcGGpBbunTkrXx3GJnV874l3Yuo6Js9gJADKOZ4ZKcbO
+	 1SyjCfyoZPeKrFONxVct711OOaT3q29N+EGLZG7xCkDcypXXpelUSGg0dhEYLkkZBk5q/
+	 WKy7IHBsMoG6vwXolaTbtQFVUSLeVI7i2F2ceYlFnha/CqYrqbv/emh63Qc+ql8M+/B/+
+	 oNNSbmxZDehWrg0IXknVbvvJ5qSP7sZGKs107J0864GPxnzdtCPUIDh9cIcv3iqSkOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585726;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YCjJyicUOzvqBusDtgnXRoxKKAKyg3UaJmfKIpbyM3E=;
-	b=oZdItP+k8NKLTacBjoPGzxf3szVUMyQkuLSgnOpuImhSzNXuM8nh2WRygMlNSDlqS8Dd
-	 CbjJtjlkezRNWZ6wn7SWtuZpIqvwaJPwCO7YAglb9h5tAtxALghdttCq3eG3FUn8YmW3g
-	 e4QGNullovrDzbEqn7dYLaaPgBkuLlwLiuCql02/Xx8b+Ayf64H+2LKL0+zYvplFoE/ab
-	 ESK6O79anK+uCCdPjFWOwk7Qm5rxIBTXGALhWnreyqiz/ph+vlM+7cgR4zXzypMFkprTw
-	 CRNB80oMHk85kfvZ7cTLf+aeqwo/lLI3iOMYpDuGLs2t9NV61pmWsu8UTKREOVycQIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586385;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=ww7D7mZr4cqz+8k+ueHAdaszO4e0zjuBbUN62GGGT4o=;
+	b=oorkOR7ETh57D2BdFrxCda3ZUjyVR3xHZ0Ek2UVs6wzs145Ho5Mxe0J/i+8JaV8Ewt5q
+	 fsL3WOE8HYEjRM54ZbpTdTsxy3FkLnNyQ/GbrLAVP3BgAESMZ5II0srfrx18KM1TSh+YQ
+	 kIE6CUHreDvCFB5gCLcSq/su1Rid8nbf4VCpA4EylNov122bvPXOXO/jRL5VRxpzWdEXu
+	 8EqJ6ZhLPfCS/jdJ2FXuRFv5AJzV8JDcnjTVHwphq5UCtyTavzwCmMzbWT+QlSUQ5PsAL
+	 RimuYKa4gFaVhpyas6eTPEGrlz7dIEDh1ORVy1MIaADCM46ysVFb8RLHXA6BZrR4bfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUuHw58o;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Zmwv/Y6k";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599CA606A6A1
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 19:35:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599CA606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF803606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 19:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF803606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUuHw58o
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1499678f8f.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 11:35:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796585724; x=1797190524; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YCjJyicUOzvqBusDtgnXRoxKKAKyg3UaJmfKIpbyM3E=;
-        b=cUuHw58oFY+7wZ6sGQN9qbrQLsHErSf2ZwFfK8rRu80ccA7hL4c4M2CpCaw5wptgkx
-         2dAG8B3mgKT07/jQXG35CmfCsDstmuA4yDt9ibp3UivqA1VdO/v9tQ7tnAq2Ey9H7E6C
-         mZUvNLYVxw+X5pstq6IMOKWX5FXdqpXCw9qsdWFFWzkFnDwO7YSWCpD/r6gg0m7wprUf
-         Z34TpUp4Pd9pY+R9uVcSCVST3ykxA5w4KDHJ5t9SQ04Eb2Jfhxk/Vv4d0MoSQuKCn7nx
-         P6IzVPZxVrivMSnbzfPyXNv98tHs3s3IwdURqPa/9+f5pfpwE+AghQp2W7TIrZubdBkX
-         HcRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796585724; x=1797190524;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YCjJyicUOzvqBusDtgnXRoxKKAKyg3UaJmfKIpbyM3E=;
-        b=GPC8TRm46XQ9lsdTFWZSDlkK1GE23bECGGFjiDKOjxDAdMtYm22kB0cMKnHlhthfpE
-         iqngERGmVmgv0me7dGvw4R4vYx0YA3WPE5shdjJkxphP198jnZ1JVo4EB6eg+896mM7H
-         K7GXrXKh2hyyYB7HgneTHYl3NpHCR581lIa9nXdWZtKdhJAm/u45v781tIoQjL3bwCd/
-         hHhbKUsj/3Mx1tiHjYArrGdSQ7pOE8/LL0ZNJX9507eBjefh4a9Zeyk6Vaena8FPJG8A
-         HPIyW0JuFto/0q6T4BVk+IqHHXk3y1h0CHdS07YZnThUBdg6qTsrMNACrJLh4KY0YnaF
-         9Jmw==
-X-Gm-Message-State: AB4q+uGl8x5M25nGunKrbzwEcWK6RPltj09yBkmUsYqa63hOwQudYUfX
-	X33yIVeJpNfOadxL1Ibu+aQg0rMYPwLi75VGRm0yPlxePdhUgRqURAda6XtMKvUM
-X-Gm-Gg: AZFdTZfVxbX7MYEBzLyKowua+hNprkenYpWIYJsKoLuEi3WquhSaGRa3sASlFvYPmtB
-	vBneX57VhwhAeSEtP1J0ORwFENUXQ8rDdiFH57Jqp7gD0qyZfpniae6GorC67zIhiD3QRq2QIR/
-	DOdbBUZtAu8fbEH/bISBN8sW0b5HN7dYesGLhxGTbsAy2i7vErSnGJlx5k8s81s99FIEVVk2xa7
-	svRNd8I/M8yDelKt5veaKU45HToVCF+tPSPr0YwbrYEls0lErG1HDhA6WOr/ltxH409/iIPKY5O
-	fJzbB19qIOF/C4OA9D8/Kkb06Kbr5iD55USVMM6JDTcd0rZqxHVUdfdLR7KAcI3JUpeasTCoeRn
-	9rApFaJpuRxKyh3PtkIlhn3Z8Rt5TBXpNkeU4jwlvHVEYBgoyaAqol+YgeK8qXRcg/57jjDL2b3
-	IrzbN8qkOK5OFHZSOEumFZzhw3eJLzokPbto31xZ/JnjudNfbtrcUpvl02fQ4QTynArR6MGrtLn
-	KtnA8kmMroUv5sAcU2J58oBo8sPjk5LNAXP3Bso/6ZGxv6EZsepwiWlA1/pVypkyewZmSeBQ9SQ
-	mKUyK2QG/qliDx0b38o1q8ZowDKqZa6Qcwpq7OcivV9cX5I=
-X-Received: by 2002:a05:6000:4020:b0:4ce:4963:cbe0 with SMTP id ffacd0b85a97d-4d1e8611eadmr17018043f8f.19.1796585723496;
-        Sun, 06 Dec 2026 11:35:23 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:a7a0:969:aa02:c198:7d11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ac3sm17800694f8f.13.2026.12.06.11.35.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:35:23 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	Russell King <linux@armlinux.org.uk>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v2 2/2] net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-Date: Sun,  6 Dec 2026 20:35:16 +0100
-Message-ID: <20261206193516.136771-3-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206193516.136771-1-wafgo01@gmail.com>
-References: <20261206193516.136771-1-wafgo01@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Zmwv/Y6k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796586384;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ww7D7mZr4cqz+8k+ueHAdaszO4e0zjuBbUN62GGGT4o=;
+	b=Zmwv/Y6krS/1CgtKabMAe4pyzcoze0eMUIdM7iO3r5frBlpqg0qCYRCrRowKUm7848D2EL
+	k33tWxwk2j42rZdnhVuTYqp/MOOlimBGuOF9h2e9lHeio5ge8GCbNxhuqrgjrOpNeiSbR7
+	iigoNNuN9vpODf4as0+oOPPKiysSMMg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-629-8BdZmYrtMFeL-xbPl3Dj3w-1; Sun,
+ 6 Dec 2026 19:46:19 +0000
+X-MC-Unique: 8BdZmYrtMFeL-xbPl3Dj3w-1
+X-Mimecast-MFC-AGG-ID: 8BdZmYrtMFeL-xbPl3Dj3w_1796586377
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 964F31955F75;
+	Sun,  6 Dec 2026 19:46:16 +0000 (UTC)
+Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6DF6118011EE;
+	Sun,  6 Dec 2026 19:46:12 +0000 (UTC)
+Message-ID: <c4e0a30c-6e8a-41d8-96ec-0c1ea585fe1f@redhat.com>
+Date: Sun, 6 Dec 2026 20:46:10 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -114,1238 +71,175 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] dpll: do not overwrite extack messages set by drivers
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, sashiko-bot@kernel.org,
+ vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ aleksandr.loktionov@intel.com, przemyslaw.kitszel@intel.com,
+ milena.olech@intel.com
+References: <20261204155246.425636-1-ivecera@redhat.com>
+ <179648939103.3146.1181556187853222723@kernel.org>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+In-Reply-To: <179648939103.3146.1181556187853222723@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Add driver for the SYSTEMPORT Ethernet controller in BCM47622 family
-SoCs, e.g. BCM6755.
+On 12/5/26 17:49, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The fix is incomplete against its own subject line ("do not
+>    overwrite extack messages set by drivers").
+> - [Low] netlink: missing NL_SET_ERR_MSG_FMT_WEAK in
+>    newline_in_nl_msg.cocci
+> 
+> --
+> 
+> dpll: do not overwrite extack messages set by drivers
+> 
+> When the frequency_set(), esync_set(), ref_sync_set() or
+> phase_adjust_set() pin callbacks fail, the DPLL core now keeps any extack
+> message the driver already set. Before, its generic "... set failed for
+> dpll_id:N" message replaced it. The patch adds NL_SET_ERR_MSG_FMT_WEAK()
+> to include/linux/netlink.h for this and uses it in the four set paths of
+> drivers/dpll/dpll_netlink.c.
+> 
+>> diff --git a/drivers/dpll/dpll_netlink.c b/drivers/dpll/dpll_netlink.c
+>> index e5380d95f238b..422e3fa3a632a 100644
+>> --- a/drivers/dpll/dpll_netlink.c
+>> +++ b/drivers/dpll/dpll_netlink.c
+> 
+> [ ... ]
+> 
+>> @@ -1186,9 +1186,9 @@ dpll_pin_esync_set(struct dpll_pin *pin, struct nlattr *a,
+>>   	ret = ops->esync_set(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
+>>   			     dpll_priv(dpll), freq, extack);
+>>   	if (ret) {
+>> -		NL_SET_ERR_MSG_FMT(extack,
+>> -				   "embedded sync frequency set failed for dpll_id: %u",
+>> -				   dpll->id);
+>> +		NL_SET_ERR_MSG_FMT_WEAK(extack,
+>> +					"embedded sync frequency set failed for dpll_id: %u",
+>> +					dpll->id);
+>>   		return ret;
+>>   	}
+>>   	__dpll_pin_change_ntf(pin);
+> 
+> [Severity: Medium]
+> 
+> The subject says the core no longer overwrites extack messages set by
+> drivers. Does that also hold for the get callback that runs just before
+> esync_set() in this function?
+> 
+> Earlier in dpll_pin_esync_set():
+> 
+> 	ret = ops->esync_get(pin, dpll_pin_on_dpll_priv(dpll, pin), dpll,
+> 			     dpll_priv(dpll), &esync, extack);
+> 	if (ret) {
+> 		NL_SET_ERR_MSG(extack, "unable to get current embedded sync frequency value");
+> 		return ret;
+> 	}
+> 
+> In ice, ice_dpll_input_esync_get(), ice_dpll_output_esync_get() and
+> ice_dpll_input_ref_sync_get() all start with:
+> 
+> 	if (ice_dpll_is_reset(pf, extack))
+> 		return -EBUSY;
+> 
+> ice_dpll_is_reset() sets "PF reset in progress". These callbacks are wired
+> as .esync_get and .ref_sync_get in the ice pin ops.
+> 
+> So during a PF reset, a DPLL_CMD_PIN_SET request for esync or ref-sync on
+> an ice pin would follow this path:
+> 
+> dpll_pin_esync_set() -> ops->esync_get() -> ice_dpll_is_reset()
+> 
+> The reply would still carry the generic "unable to get ..." string from the
+> core, not the driver's reason.
+> 
+> The other pin set paths call plain NL_SET_ERR_MSG() after their get
+> callback in the same way:
+> 
+>    dpll_pin_freq_set(): "unable to get old frequency value"
+>    dpll_pin_ref_sync_state_set(): "unable to get old reference sync state"
+>    dpll_pin_phase_adj_set(): "unable to get old phase adjust value"
+> 
+> The device-level paths dpll_mode_set(), dpll_phase_offset_monitor_set()
+> and dpll_freq_monitor_set() do the same with their "unable to get ..."
+> messages.
+> 
+> Should these also switch to NL_SET_ERR_MSG_WEAK()? Or should the subject
+> be narrowed to cover only the set callbacks?
 
-UniMAC, RBUF and TBUF are the same as in bcmsysport, but the DMA is not:
-descriptors are in DDR rings, every RX frame has a 32 byte status block
-in front and TX completion is written by HW to memory. So it is a
-separate driver, it shares only unimac.h.
+Right, ice sets "PF reset in progress" in its esync_get() and
+ref_sync_get() callbacks and the core replaces it the same way. v2 will
+switch the "unable to get ..." messages in the four pin set paths to
+NL_SET_ERR_MSG_WEAK() as well.
 
-Register setup is taken from the vendor driver. Two things I found on
-HW: the ring indexes survive a soft reset and are cleared only by the
-TOPCTRL flush, and the TX doorbell is not cleared by it. The TX ring is
-enabled only after the doorbell is reset, otherwise TX hangs after
-ifdown/ifup.
+The device-level paths are not affected, no driver sets a message in
+mode_get(), supported_modes_get(), phase_offset_monitor_get() or
+freq_monitor_get(), so I will leave them out of this fix.
 
-Only one RX queue and one TX ring for now, no Broadcom tag.
+> [ ... ]
+> 
+>> diff --git a/include/linux/netlink.h b/include/linux/netlink.h
+>> --- a/include/linux/netlink.h
+>> +++ b/include/linux/netlink.h
+>> @@ -143,6 +143,13 @@ struct netlink_ext_ack {
+>>   		NL_SET_ERR_MSG_MOD((extack), msg);	\
+>>   } while (0)
+>>   
+>> +#define NL_SET_ERR_MSG_FMT_WEAK(extack, fmt, args...) do {	\
+>> +	struct netlink_ext_ack *__extack_weak = (extack);	\
+>> +								\
+>> +	if (__extack_weak && !__extack_weak->_msg)		\
+>> +		NL_SET_ERR_MSG_FMT(__extack_weak, fmt, ##args);	\
+>> +} while (0)
+>> +
+>>   #define NL_SET_BAD_ATTR_POLICY(extack, attr, pol) do {	\
+>>   	if ((extack)) {					\
+>>   		(extack)->bad_attr = (attr);		\
+>>
+> 
+> [Severity: Low]
+> This adds a new member to the NL_SET_ERR_MSG* family, but
+> scripts/coccinelle/misc/newline_in_nl_msg.cocci was not updated to
+> know about it.
+> 
+> That script lists the extack helpers from include/linux/netlink.h and
+> include/net/genetlink.h. The list includes GENL_SET_ERR_MSG,
+> NL_SET_ERR_MSG_FMT, NL_SET_ERR_MSG_WEAK, NL_SET_ERR_MSG_WEAK_MOD and
+> NL_SET_ERR_MSG_ATTR_FMT, among others. The script flags message
+> literals passed to those helpers that end in a newline.
+> 
+> NL_SET_ERR_MSG_FMT_WEAK is not in that disjunction. A later caller
+> that passes something like "frequency set failed\n" to the new macro
+> would therefore not be reported by make coccicheck.
+> 
+> There is no runtime impact, and the four dpll callers in this patch
+> are fine. The list has been brought in sync with these headers
+> before, though. Could you add NL_SET_ERR_MSG_FMT_WEAK to the
+> newline_in_nl_msg.cocci match list, either in this patch or as a
+> small follow-up?
 
-Tested on ASUS RT-AX56U WAN port.
+I will add it as a follow-up in net-next. The match list in stable trees
+before v6.15 differs, so a cocci hunk in this fix would not apply there.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- MAINTAINERS                                   |    7 +
- drivers/net/ethernet/broadcom/Kconfig         |   13 +
- drivers/net/ethernet/broadcom/Makefile        |    1 +
- .../net/ethernet/broadcom/bcmbca_sysport.c    | 1143 +++++++++++++++++
- 4 files changed, 1164 insertions(+)
- create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
+Thanks,
+Ivan
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bfa5a7248973..e444b31169d8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5459,6 +5459,13 @@ N:	bcm[9]?6856
- N:	bcm[9]?6858
- N:	bcm[9]?6878
- 
-+BROADCOM BCMBCA SYSTEMPORT ETHERNET DRIVER
-+M:	Wadim Mueller <wafgo01@gmail.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-+F:	drivers/net/ethernet/broadcom/bcmbca_sysport.c
-+
- BROADCOM BDC DRIVER
- M:	Justin Chen <justin.chen@broadcom.com>
- M:	Al Cooper <alcooperx@gmail.com>
-diff --git a/drivers/net/ethernet/broadcom/Kconfig b/drivers/net/ethernet/broadcom/Kconfig
-index f0bac0dd1439..c5bbfdc4920f 100644
---- a/drivers/net/ethernet/broadcom/Kconfig
-+++ b/drivers/net/ethernet/broadcom/Kconfig
-@@ -52,6 +52,19 @@ config B44_PCI
- 	depends on B44_PCI_AUTOSELECT && B44_PCICORE_AUTOSELECT
- 	default y
- 
-+config BCMBCA_SYSPORT
-+	tristate "Broadcom BCMBCA SYSTEMPORT Ethernet support"
-+	depends on ARCH_BCMBCA || COMPILE_TEST
-+	depends on HAS_DMA
-+	select PHYLINK
-+	help
-+	  Driver for the SYSTEMPORT Ethernet controller in Broadcom BCA SoCs
-+	  of the BCM47622 family, e.g. BCM6755. This is not the same
-+	  hardware as the one supported by BCMSYSPORT.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called bcmbca_sysport.
-+
- config BCM4908_ENET
- 	tristate "Broadcom BCM4908 internal mac support"
- 	depends on ARCH_BCMBCA || COMPILE_TEST
-diff --git a/drivers/net/ethernet/broadcom/Makefile b/drivers/net/ethernet/broadcom/Makefile
-index 10cc1c92ecfc..849250748124 100644
---- a/drivers/net/ethernet/broadcom/Makefile
-+++ b/drivers/net/ethernet/broadcom/Makefile
-@@ -5,6 +5,7 @@
- 
- obj-$(CONFIG_B44) += b44.o
- obj-$(CONFIG_BCM4908_ENET) += bcm4908_enet.o
-+obj-$(CONFIG_BCMBCA_SYSPORT) += bcmbca_sysport.o
- obj-$(CONFIG_BCM63XX_ENET) += bcm63xx_enet.o
- obj-$(CONFIG_BCMGENET) += genet/
- obj-$(CONFIG_BNX2) += bnx2.o
-diff --git a/drivers/net/ethernet/broadcom/bcmbca_sysport.c b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-new file mode 100644
-index 000000000000..aaea7af84e68
---- /dev/null
-+++ b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-@@ -0,0 +1,1143 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Broadcom BCMBCA SYSTEMPORT Ethernet driver (BCM47622 family)
-+ *
-+ * Only RX queue 0 and TX ring 0 are used, no Broadcom tag offload.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/etherdevice.h>
-+#include <linux/if_vlan.h>
-+#include <linux/interrupt.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/netdevice.h>
-+#include <linux/of.h>
-+#include <linux/of_net.h>
-+#include <linux/phylink.h>
-+#include <linux/platform_device.h>
-+#include <linux/u64_stats_sync.h>
-+#include <net/netdev_queues.h>
-+
-+#include "unimac.h"
-+
-+/* Top level control */
-+#define TOPCTRL_REV_CNTL		0x0000
-+#define  REV_MASK			0xffff
-+#define TOPCTRL_RX_FLUSH_CNTL		0x0004
-+#define TOPCTRL_TX_FLUSH_CNTL		0x0008
-+#define  TOPCTRL_FLUSH			BIT(0)
-+#define TOPCTRL_MISC_CNTL		0x000c
-+#define  MISC_CNTL_CLK_DIV		GENMASK(15, 8)
-+#define  MISC_CNTL_CLK_DIV_VENDOR	8
-+#define TOPCTRL_PM_CNTL			0x0010
-+#define  PM_CNTL_EEE_EN			BIT(0)
-+#define  PM_CNTL_TX_PM_EN		BIT(1)
-+#define  PM_CNTL_RX_PM_EN		BIT(2)
-+#define TOPCTRL_TIMER_TICK_CNTL		0x0018
-+#define  TIMER_TICK_VENDOR		0xfa
-+#define TOPCTRL_MISC_SWAP_CFG		0x0020
-+#define  SWAP_CFG_SPE_SWAP		GENMASK(13, 12)
-+
-+/* RX checker */
-+#define RXCHK_CONTROL			0x0300
-+#define  RXCHK_EN			BIT(0)
-+#define  RXCHK_SKIP_FCS			BIT(1)
-+#define  RXCHK_LLCSNAP_HDR_ERR_ACT	BIT(19)
-+#define  RXCHK_PPPOE_HDR_ERR_ACT	BIT(20)
-+#define  RXCHK_MLT_EN			BIT(27)
-+/* RSB32 content selection, vendor values, layout unknown */
-+#define RXCHK_RSB32BX_CFG1		0x0368
-+#define  RSB32BX_CFG1_VENDOR		0xf
-+#define RXCHK_RSB32BX_CFG2		0x036c
-+#define  RSB32BX_CFG2_VENDOR		0x3ffff
-+
-+/* RX buffer */
-+#define RBUF_CONTROL			0x0400
-+#define  RBUF_RSB_MODE			GENMASK(2, 0)
-+#define  RBUF_RSB_MODE_RSB32		2
-+#define  RBUF_BAD_PKT_DISCARD		BIT(4)
-+
-+#define SYS_PORT_UMAC_OFFSET		0x0800
-+
-+/* RX DMA */
-+#define RDMA_CONTROL			0x3080
-+#define  RDMA_EN			BIT(0)
-+#define  RDMA_RING_CFG			GENMASK(2, 1)
-+#define  RDMA_RING_CFG_DDR_DESC		FIELD_PREP(RDMA_RING_CFG, 1)
-+#define RDMA_STATUS			0x3084
-+#define  RDMA_DISABLED			BIT(0)
-+#define RDMA_LOCRAM_DESCRING_SIZE(q)	(0x30b0 + (q) * 4)
-+#define  LOCRAM_RING_EN			BIT(17)
-+#define  LOCRAM_RING_SIZE		GENMASK(15, 0)
-+#define  LOCRAM_RING_SIZE_VENDOR	128
-+#define RDMA_PINDEX(q)			(0x30f0 + (q) * 4)
-+#define RDMA_CINDEX(q)			(0x3110 + (q) * 4)
-+#define RDMA_BUFDONE_INTR_CFG(q)	(0x3130 + (q) * 4)
-+#define  RDMA_INTR_THRESH		GENMASK(7, 0)
-+#define  RDMA_INTR_TIMEOUT		GENMASK(31, 16)
-+#define RDMA_DDR_DESC_RING_START_LO(q)	(0x3170 + (q) * 8)
-+#define RDMA_DDR_DESC_RING_START_HI(q)	(0x3174 + (q) * 8)
-+#define RDMA_DDR_DESC_RING_SIZE(q)	(0x31b0 + (q) * 4)
-+
-+/* TX DMA */
-+#define TDMA_DESC_RING_CONTROL(r)	(0x4200 + (r) * 4)
-+#define  TDMA_RING_EN			BIT(1)
-+#define TDMA_DESC_RING_MAX_THRESHOLD(r)	(0x4380 + (r) * 4)
-+#define TDMA_DESC_RING_INTR_CONTROL(r)	(0x4400 + (r) * 4)
-+#define  RING_INTR_THRESH		GENMASK(10, 0)
-+#define  RING_INTR_TIMEOUT		GENMASK(31, 16)
-+#define TDMA_DESC_RING_PROD_CONS(r)	(0x4480 + (r) * 4)
-+#define TDMA_DESC_RING_MAPPING(r)	(0x4500 + (r) * 4)
-+#define  TDMA_MAPPING_IGNORE_STATUS	BIT(6)
-+#define TDMA_DDR_DESC_RING_START_LO(r)	(0x4600 + (r) * 8)
-+#define TDMA_DDR_DESC_RING_START_HI(r)	(0x4604 + (r) * 8)
-+#define TDMA_DDR_DESC_RING_SIZE(r)	(0x4700 + (r) * 4)
-+/* DDR ring prefetch control, vendor value, layout unknown */
-+#define TDMA_DDR_DESC_RING_CTRL(r)	(0x4780 + (r) * 4)
-+#define  DDR_DESC_RING_CTRL_VENDOR	0x808
-+#define TDMA_DDR_DESC_RING_PUSH_TIMER(r) (0x4800 + (r) * 4)
-+#define  DDR_DESC_RING_PUSH_TIMER_VENDOR 0x10
-+#define TDMA_CONTROL			0x4884
-+#define  TDMA_EN			BIT(0)
-+#define  TDMA_SW_BRCM_TAG		BIT(16)
-+#define  TDMA_RING_CFG			BIT(19)
-+#define  TDMA_CSB_WR_EN			BIT(28)
-+#define  TDMA_TPD_16B_EN		BIT(29)
-+#define TDMA_STATUS			0x4888
-+#define  TDMA_DISABLED			BIT(0)
-+#define TDMA_TIER1_ARB_CTRL(n)		(0x4890 + (n) * 4)
-+#define TDMA_TIER1_ARB_QUEUE_EN(n)	(0x48b0 + (n) * 4)
-+#define TDMA_CSB_INTR_CFG		0x48e8
-+#define TDMA_CSB_ADDR_LO		0x48ec
-+#define TDMA_CSB_ADDR_HI		0x48f0
-+
-+/* INTRL2[0]: RX, INTRL2[1]: TX completion */
-+#define INTRL2(n)			(0x8200 + (n) * 0x20)
-+#define  INTRL2_CPU_STATUS		0x00
-+#define  INTRL2_CPU_CLEAR		0x08
-+#define  INTRL2_CPU_MASK_STATUS		0x0c
-+#define  INTRL2_CPU_MASK_SET		0x10
-+#define  INTRL2_CPU_MASK_CLEAR		0x14
-+#define INTC(n)				(0x8300 + (n) * 0x20)
-+#define  INTC_MAPPING_1			0x00
-+#define  INTC_MAPPING_0			0x04
-+#define  INTC_CSB_EN			0x0c
-+#define  INTC_CSB_EN_ALL		GENMASK(7, 0)
-+#define  INTC_SEL_RDMA_BUF_DONE		1
-+#define  INTC_SEL_CSB_DONE		2
-+#define INTRL2_NUM			5
-+
-+/* TX descriptor, word 1 */
-+#define TX_DESC_LEN			GENMASK(31, 18)
-+#define TX_DESC_EOP			BIT(17)
-+#define TX_DESC_SOP			BIT(16)
-+#define TX_DESC_APP_CRC			BIT(11)
-+
-+/*
-+ * RX status block in front of each frame. Word 0 is a copy of the RX
-+ * descriptor status, same layout as TX descriptor word 1.
-+ */
-+#define RSB_LEN				32
-+#define RSB_STATUS_LEN			GENMASK(31, 18)	/* RSB + frame, no FCS */
-+#define RSB_STATUS_EOP			BIT(17)
-+#define RSB_STATUS_SOP			BIT(16)
-+#define RSB_STATUS_OVFLOW		BIT(13)
-+#define RSB_STATUS_ERR			BIT(12)
-+/* the vendor driver also drops frames with this bit set */
-+#define RSB_FLAGS_OFFSET		0x0e
-+#define  RSB_FLAG_ERROR			BIT(0)
-+
-+#define RX_RING_ORDER			9
-+#define RX_RING_SIZE			BIT(RX_RING_ORDER)
-+#define TX_RING_ORDER			9
-+#define TX_RING_SIZE			BIT(TX_RING_ORDER)
-+#define RX_BUF_SIZE			2048	/* RDMA_PKTBUF_SIZE reset value */
-+#define RX_BUF_ALLOC			(NET_SKB_PAD + RX_BUF_SIZE + \
-+					 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
-+#define CSB_SIZE			128
-+#define NAPI_WEIGHT			64
-+
-+/* interrupt coalescing, vendor defaults */
-+#define RX_COAL_FRAMES			32
-+#define RX_COAL_TIMEOUT			0xa0
-+#define TX_COAL_FRAMES			128
-+#define TX_COAL_TIMEOUT			0x33a
-+#define TX_RING_MAX_THRESHOLD		32
-+
-+struct sysport_rx_desc {
-+	__le32 addr;
-+	__le32 status;
-+};
-+
-+struct sysport_tx_desc {
-+	__le32 addr;
-+	__le32 len_status;
-+	__le32 tag;
-+	__le32 vid;
-+};
-+
-+struct sysport_rx_slot {
-+	void *buf;
-+	dma_addr_t dma;
-+};
-+
-+struct sysport_tx_slot {
-+	struct sk_buff *skb;
-+	dma_addr_t dma;
-+	unsigned int len;
-+};
-+
-+struct bcmbca_sysport {
-+	struct net_device *ndev;
-+	struct device *dev;
-+	void __iomem *base;
-+	int irq_rx;
-+	int irq_tx;
-+
-+	struct napi_struct rx_napi;
-+	struct napi_struct tx_napi;
-+
-+	struct sysport_rx_desc *rx_ring;
-+	dma_addr_t rx_ring_dma;
-+	struct sysport_rx_slot rx_slots[RX_RING_SIZE];
-+	u16 rx_cons;
-+
-+	struct sysport_tx_desc *tx_ring;
-+	dma_addr_t tx_ring_dma;
-+	struct sysport_tx_slot tx_slots[TX_RING_SIZE];
-+	u16 tx_prod;
-+	u16 tx_cons;
-+
-+	__le16 *csb;
-+	dma_addr_t csb_dma;
-+
-+	u16 rx_missed;
-+	struct u64_stats_sync rx_stats_sync;
-+	struct u64_stats_sync tx_stats_sync;
-+	struct u64_stats_sync tx_drop_stats_sync;
-+	u64 rx_packets;
-+	u64 rx_bytes;
-+	u64 rx_errors;
-+	u64 rx_dropped;
-+	u64 rx_missed_errors;
-+	u64 rx_length_errors;
-+	u64 tx_packets;
-+	u64 tx_bytes;
-+	u64 tx_dropped;
-+
-+	struct phylink *phylink;
-+	struct phylink_config phylink_config;
-+};
-+
-+static u32 sysport_readl(struct bcmbca_sysport *priv, u32 off)
-+{
-+	return readl_relaxed(priv->base + off);
-+}
-+
-+static void sysport_writel(struct bcmbca_sysport *priv, u32 val, u32 off)
-+{
-+	writel_relaxed(val, priv->base + off);
-+}
-+
-+static void sysport_rmw(struct bcmbca_sysport *priv, u32 off, u32 clr, u32 set)
-+{
-+	sysport_writel(priv, (sysport_readl(priv, off) & ~clr) | set, off);
-+}
-+
-+static u32 umac_readl(struct bcmbca_sysport *priv, u32 off)
-+{
-+	return sysport_readl(priv, SYS_PORT_UMAC_OFFSET + off);
-+}
-+
-+static void umac_writel(struct bcmbca_sysport *priv, u32 val, u32 off)
-+{
-+	sysport_writel(priv, val, SYS_PORT_UMAC_OFFSET + off);
-+}
-+
-+static void intrl2_mask(struct bcmbca_sysport *priv, int n)
-+{
-+	sysport_writel(priv, BIT(0), INTRL2(n) + INTRL2_CPU_MASK_SET);
-+}
-+
-+static void intrl2_unmask(struct bcmbca_sysport *priv, int n)
-+{
-+	sysport_writel(priv, BIT(0), INTRL2(n) + INTRL2_CPU_MASK_CLEAR);
-+}
-+
-+static void intrl2_ack(struct bcmbca_sysport *priv, int n)
-+{
-+	sysport_writel(priv, BIT(0), INTRL2(n) + INTRL2_CPU_CLEAR);
-+}
-+
-+static bool intrl2_pending(struct bcmbca_sysport *priv, int n)
-+{
-+	u32 stat = sysport_readl(priv, INTRL2(n) + INTRL2_CPU_STATUS);
-+
-+	return stat & ~sysport_readl(priv, INTRL2(n) + INTRL2_CPU_MASK_STATUS) &
-+	       BIT(0);
-+}
-+
-+static void intrl2_disable_all(struct bcmbca_sysport *priv)
-+{
-+	int n;
-+
-+	for (n = 0; n < INTRL2_NUM; n++) {
-+		sysport_writel(priv, ~0U, INTRL2(n) + INTRL2_CPU_MASK_SET);
-+		sysport_writel(priv, ~0U, INTRL2(n) + INTRL2_CPU_CLEAR);
-+	}
-+}
-+
-+static void *sysport_rx_alloc(struct bcmbca_sysport *priv, dma_addr_t *dma,
-+			      bool in_napi)
-+{
-+	void *buf;
-+
-+	buf = in_napi ? napi_alloc_frag(RX_BUF_ALLOC) :
-+			netdev_alloc_frag(RX_BUF_ALLOC);
-+	if (!buf)
-+		return NULL;
-+
-+	*dma = dma_map_single(priv->dev, buf + NET_SKB_PAD, RX_BUF_SIZE,
-+			      DMA_FROM_DEVICE);
-+	if (dma_mapping_error(priv->dev, *dma)) {
-+		skb_free_frag(buf);
-+		return NULL;
-+	}
-+
-+	return buf;
-+}
-+
-+static void sysport_rx_post(struct bcmbca_sysport *priv, unsigned int idx,
-+			    void *buf, dma_addr_t dma)
-+{
-+	priv->rx_slots[idx].buf = buf;
-+	priv->rx_slots[idx].dma = dma;
-+	priv->rx_ring[idx].addr = cpu_to_le32(lower_32_bits(dma));
-+	priv->rx_ring[idx].status = 0;
-+}
-+
-+static int sysport_rx_poll(struct napi_struct *napi, int budget)
-+{
-+	struct bcmbca_sysport *priv = container_of(napi, struct bcmbca_sysport, rx_napi);
-+	struct net_device *ndev = priv->ndev;
-+	unsigned int done = 0;
-+	u32 val;
-+	u16 pindex, missed;
-+
-+	val = sysport_readl(priv, RDMA_PINDEX(0));
-+	dma_rmb();
-+	pindex = lower_16_bits(val);
-+	missed = upper_16_bits(val);
-+
-+	if (missed != priv->rx_missed) {
-+		u64_stats_update_begin(&priv->rx_stats_sync);
-+		priv->rx_missed_errors += (u16)(missed - priv->rx_missed);
-+		u64_stats_update_end(&priv->rx_stats_sync);
-+		priv->rx_missed = missed;
-+	}
-+
-+	while (done < budget && priv->rx_cons != pindex) {
-+		unsigned int idx = priv->rx_cons & (RX_RING_SIZE - 1);
-+		struct sysport_rx_slot *slot = &priv->rx_slots[idx];
-+		void *buf = slot->buf, *new_buf;
-+		struct sk_buff *skb;
-+		dma_addr_t new_dma;
-+		unsigned int len;
-+		u32 status;
-+		u8 flags;
-+
-+		new_buf = sysport_rx_alloc(priv, &new_dma, true);
-+		if (!new_buf) {
-+			/* keep old buffer in the ring */
-+			u64_stats_update_begin(&priv->rx_stats_sync);
-+			priv->rx_dropped++;
-+			u64_stats_update_end(&priv->rx_stats_sync);
-+			dma_sync_single_for_device(priv->dev, slot->dma,
-+						   RX_BUF_SIZE, DMA_FROM_DEVICE);
-+			goto next;
-+		}
-+		dma_unmap_single(priv->dev, slot->dma, RX_BUF_SIZE, DMA_FROM_DEVICE);
-+		sysport_rx_post(priv, idx, new_buf, new_dma);
-+
-+		status = get_unaligned_le32(buf + NET_SKB_PAD);
-+		len = FIELD_GET(RSB_STATUS_LEN, status);
-+		flags = *(u8 *)(buf + NET_SKB_PAD + RSB_FLAGS_OFFSET);
-+
-+		/*
-+		 * A frame larger than the buffer is split, drop all parts.
-+		 * A frame longer than UMAC_MAX_FRAME_LEN is truncated to it
-+		 * and delivered with a good status; without the FCS a valid
-+		 * frame is always shorter than that.
-+		 */
-+		if ((status & (RSB_STATUS_SOP | RSB_STATUS_EOP)) !=
-+		    (RSB_STATUS_SOP | RSB_STATUS_EOP) ||
-+		    len < RSB_LEN + ETH_ZLEN ||
-+		    len > RSB_LEN + READ_ONCE(ndev->mtu) + ETH_HLEN +
-+			  VLAN_HLEN) {
-+			u64_stats_update_begin(&priv->rx_stats_sync);
-+			priv->rx_errors++;
-+			priv->rx_length_errors++;
-+			u64_stats_update_end(&priv->rx_stats_sync);
-+			skb_free_frag(buf);
-+			goto next;
-+		}
-+		if ((status & (RSB_STATUS_ERR | RSB_STATUS_OVFLOW)) ||
-+		    (flags & RSB_FLAG_ERROR)) {
-+			u64_stats_update_begin(&priv->rx_stats_sync);
-+			priv->rx_errors++;
-+			u64_stats_update_end(&priv->rx_stats_sync);
-+			skb_free_frag(buf);
-+			goto next;
-+		}
-+		len -= RSB_LEN;	/* no FCS */
-+
-+		skb = napi_build_skb(buf, RX_BUF_ALLOC);
-+		if (!skb) {
-+			u64_stats_update_begin(&priv->rx_stats_sync);
-+			priv->rx_dropped++;
-+			u64_stats_update_end(&priv->rx_stats_sync);
-+			skb_free_frag(buf);
-+			goto next;
-+		}
-+		skb_reserve(skb, NET_SKB_PAD + RSB_LEN);
-+		skb_put(skb, len);
-+		skb->protocol = eth_type_trans(skb, ndev);
-+
-+		u64_stats_update_begin(&priv->rx_stats_sync);
-+		priv->rx_packets++;
-+		priv->rx_bytes += len;
-+		u64_stats_update_end(&priv->rx_stats_sync);
-+		napi_gro_receive(napi, skb);
-+next:
-+		priv->rx_cons++;
-+		done++;
-+	}
-+
-+	writel(priv->rx_cons, priv->base + RDMA_CINDEX(0));
-+
-+	if (done < budget && napi_complete_done(napi, done)) {
-+		intrl2_ack(priv, 0);
-+		/* a frame may have arrived while the interrupt was masked */
-+		if (lower_16_bits(sysport_readl(priv, RDMA_PINDEX(0))) !=
-+		    priv->rx_cons && napi_schedule_prep(napi))
-+			__napi_schedule(napi);
-+		else
-+			intrl2_unmask(priv, 0);
-+	}
-+
-+	return done;
-+}
-+
-+static irqreturn_t sysport_rx_isr(int irq, void *data)
-+{
-+	struct bcmbca_sysport *priv = data;
-+
-+	if (!intrl2_pending(priv, 0))
-+		return IRQ_NONE;
-+
-+	intrl2_mask(priv, 0);
-+	intrl2_ack(priv, 0);
-+	napi_schedule(&priv->rx_napi);
-+	return IRQ_HANDLED;
-+}
-+
-+static int sysport_tx_poll(struct napi_struct *napi, int budget)
-+{
-+	struct bcmbca_sysport *priv = container_of(napi, struct bcmbca_sysport, tx_napi);
-+	struct net_device *ndev = priv->ndev;
-+	unsigned int pkts = 0, bytes = 0;
-+	u16 hw_cons;
-+
-+	hw_cons = le16_to_cpu(READ_ONCE(priv->csb[0]));
-+	dma_rmb();
-+
-+	while (priv->tx_cons != hw_cons) {
-+		struct sysport_tx_slot *slot;
-+
-+		slot = &priv->tx_slots[priv->tx_cons & (TX_RING_SIZE - 1)];
-+		dma_unmap_single(priv->dev, slot->dma, slot->len, DMA_TO_DEVICE);
-+		bytes += slot->len;
-+		pkts++;
-+		napi_consume_skb(slot->skb, budget);
-+		slot->skb = NULL;
-+		priv->tx_cons++;
-+	}
-+
-+	u64_stats_update_begin(&priv->tx_stats_sync);
-+	priv->tx_packets += pkts;
-+	priv->tx_bytes += bytes;
-+	u64_stats_update_end(&priv->tx_stats_sync);
-+
-+	netif_txq_completed_wake(netdev_get_tx_queue(ndev, 0), pkts, bytes,
-+				 TX_RING_SIZE - 1 -
-+				 (u16)(READ_ONCE(priv->tx_prod) -
-+				       priv->tx_cons),
-+				 TX_RING_SIZE / 2);
-+
-+	/* netpoll calls with budget 0 and must not complete NAPI */
-+	if (budget && napi_complete_done(napi, 0)) {
-+		intrl2_ack(priv, 1);
-+		/* a completion may have arrived while the interrupt was masked */
-+		if (le16_to_cpu(READ_ONCE(priv->csb[0])) != priv->tx_cons &&
-+		    napi_schedule_prep(napi))
-+			__napi_schedule(napi);
-+		else
-+			intrl2_unmask(priv, 1);
-+	}
-+
-+	return 0;
-+}
-+
-+static irqreturn_t sysport_tx_isr(int irq, void *data)
-+{
-+	struct bcmbca_sysport *priv = data;
-+
-+	if (!intrl2_pending(priv, 1))
-+		return IRQ_NONE;
-+
-+	intrl2_mask(priv, 1);
-+	intrl2_ack(priv, 1);
-+	napi_schedule(&priv->tx_napi);
-+	return IRQ_HANDLED;
-+}
-+
-+static netdev_tx_t sysport_xmit(struct sk_buff *skb, struct net_device *ndev)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+	struct netdev_queue *txq = netdev_get_tx_queue(ndev, 0);
-+	struct sysport_tx_desc *desc;
-+	struct sysport_tx_slot *slot;
-+	unsigned int idx;
-+	dma_addr_t dma;
-+	u16 avail;
-+
-+	avail = TX_RING_SIZE - 1 -
-+		(u16)(READ_ONCE(priv->tx_prod) - READ_ONCE(priv->tx_cons));
-+	if (unlikely(!avail)) {
-+		netif_tx_stop_queue(txq);
-+		return NETDEV_TX_BUSY;
-+	}
-+
-+	if (skb_put_padto(skb, ETH_ZLEN)) {
-+		u64_stats_update_begin(&priv->tx_drop_stats_sync);
-+		priv->tx_dropped++;
-+		u64_stats_update_end(&priv->tx_drop_stats_sync);
-+		return NETDEV_TX_OK;
-+	}
-+
-+	dma = dma_map_single(priv->dev, skb->data, skb->len, DMA_TO_DEVICE);
-+	if (dma_mapping_error(priv->dev, dma)) {
-+		u64_stats_update_begin(&priv->tx_drop_stats_sync);
-+		priv->tx_dropped++;
-+		u64_stats_update_end(&priv->tx_drop_stats_sync);
-+		dev_kfree_skb_any(skb);
-+		return NETDEV_TX_OK;
-+	}
-+
-+	idx = priv->tx_prod & (TX_RING_SIZE - 1);
-+	slot = &priv->tx_slots[idx];
-+	slot->skb = skb;
-+	slot->dma = dma;
-+	slot->len = skb->len;
-+
-+	desc = &priv->tx_ring[idx];
-+	desc->addr = cpu_to_le32(lower_32_bits(dma));
-+	desc->len_status = cpu_to_le32(FIELD_PREP(TX_DESC_LEN, skb->len) |
-+				       TX_DESC_SOP | TX_DESC_EOP |
-+				       TX_DESC_APP_CRC |
-+				       (upper_32_bits(dma) & 0xff));
-+	desc->tag = 0;
-+	desc->vid = 0;
-+
-+	netdev_sent_queue(ndev, skb->len);
-+	priv->tx_prod++;
-+
-+	dma_wmb();	/* descriptor before the doorbell */
-+	writel(priv->tx_prod, priv->base + TDMA_DESC_RING_PROD_CONS(0));
-+
-+	netif_txq_maybe_stop(txq,
-+			     TX_RING_SIZE - 1 -
-+			     (u16)(READ_ONCE(priv->tx_prod) -
-+				   READ_ONCE(priv->tx_cons)),
-+			     1, TX_RING_SIZE / 2);
-+
-+	return NETDEV_TX_OK;
-+}
-+
-+static int sysport_dma_stop(struct bcmbca_sysport *priv)
-+{
-+	u32 val;
-+	int ret;
-+
-+	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN, 0);
-+	sysport_rmw(priv, TDMA_CONTROL, TDMA_EN, 0);
-+
-+	ret = readl_poll_timeout(priv->base + RDMA_STATUS, val,
-+				 val & RDMA_DISABLED, 10, 10000);
-+	if (ret)
-+		dev_warn(priv->dev, "RDMA did not stop: %08x\n", val);
-+
-+	ret = readl_poll_timeout(priv->base + TDMA_STATUS, val,
-+				 val & TDMA_DISABLED, 10, 10000);
-+	if (ret)
-+		dev_warn(priv->dev, "TDMA did not stop: %08x\n", val);
-+
-+	return 0;
-+}
-+
-+static void sysport_free_rings(struct bcmbca_sysport *priv)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < RX_RING_SIZE; i++) {
-+		struct sysport_rx_slot *slot = &priv->rx_slots[i];
-+
-+		if (!slot->buf)
-+			continue;
-+		dma_unmap_single(priv->dev, slot->dma, RX_BUF_SIZE, DMA_FROM_DEVICE);
-+		skb_free_frag(slot->buf);
-+		slot->buf = NULL;
-+	}
-+
-+	for (i = 0; i < TX_RING_SIZE; i++) {
-+		struct sysport_tx_slot *slot = &priv->tx_slots[i];
-+
-+		if (!slot->skb)
-+			continue;
-+		dma_unmap_single(priv->dev, slot->dma, slot->len, DMA_TO_DEVICE);
-+		dev_kfree_skb_any(slot->skb);
-+		slot->skb = NULL;
-+	}
-+	netdev_reset_queue(priv->ndev);
-+
-+	if (priv->rx_ring)
-+		dma_free_coherent(priv->dev, RX_RING_SIZE * sizeof(*priv->rx_ring),
-+				  priv->rx_ring, priv->rx_ring_dma);
-+	if (priv->tx_ring)
-+		dma_free_coherent(priv->dev, TX_RING_SIZE * sizeof(*priv->tx_ring),
-+				  priv->tx_ring, priv->tx_ring_dma);
-+	if (priv->csb)
-+		dma_free_coherent(priv->dev, CSB_SIZE, priv->csb, priv->csb_dma);
-+	priv->rx_ring = NULL;
-+	priv->tx_ring = NULL;
-+	priv->csb = NULL;
-+}
-+
-+static int sysport_alloc_rings(struct bcmbca_sysport *priv)
-+{
-+	unsigned int i;
-+
-+	priv->rx_ring = dma_alloc_coherent(priv->dev,
-+					   RX_RING_SIZE * sizeof(*priv->rx_ring),
-+					   &priv->rx_ring_dma, GFP_KERNEL);
-+	priv->tx_ring = dma_alloc_coherent(priv->dev,
-+					   TX_RING_SIZE * sizeof(*priv->tx_ring),
-+					   &priv->tx_ring_dma, GFP_KERNEL);
-+	priv->csb = dma_alloc_coherent(priv->dev, CSB_SIZE, &priv->csb_dma,
-+				       GFP_KERNEL);
-+	if (!priv->rx_ring || !priv->tx_ring || !priv->csb)
-+		goto err;
-+
-+	for (i = 0; i < RX_RING_SIZE; i++) {
-+		dma_addr_t dma;
-+		void *buf;
-+
-+		buf = sysport_rx_alloc(priv, &dma, false);
-+		if (!buf)
-+			goto err;
-+		sysport_rx_post(priv, i, buf, dma);
-+	}
-+
-+	return 0;
-+
-+err:
-+	sysport_free_rings(priv);
-+	return -ENOMEM;
-+}
-+
-+static void sysport_set_mac(struct bcmbca_sysport *priv, const u8 *addr)
-+{
-+	umac_writel(priv, get_unaligned_be32(addr), UMAC_MAC0);
-+	umac_writel(priv, get_unaligned_be16(addr + 4), UMAC_MAC1);
-+}
-+
-+static void sysport_umac_reset(struct bcmbca_sysport *priv)
-+{
-+	u32 cmd = umac_readl(priv, UMAC_CMD) & ~(CMD_TX_EN | CMD_RX_EN);
-+
-+	umac_writel(priv, cmd | CMD_SW_RESET, UMAC_CMD);
-+	usleep_range(10, 20);
-+	umac_writel(priv, cmd, UMAC_CMD);
-+}
-+
-+static void sysport_set_max_frame_len(struct bcmbca_sysport *priv,
-+				      unsigned int mtu)
-+{
-+	umac_writel(priv, mtu + ETH_HLEN + VLAN_HLEN + ETH_FCS_LEN,
-+		    UMAC_MAX_FRAME_LEN);
-+}
-+
-+static int sysport_hw_init(struct bcmbca_sysport *priv)
-+{
-+	u32 val;
-+	int ret;
-+
-+	/* a pause frame can stall TDMA, reset UniMAC before draining */
-+	sysport_umac_reset(priv);
-+	sysport_dma_stop(priv);
-+	intrl2_disable_all(priv);
-+	/* ring stays off until doorbell is reset, see below */
-+	sysport_writel(priv, 0, TDMA_DESC_RING_CONTROL(0));
-+
-+	/* ring indexes survive a soft reset, only the flush clears them */
-+	sysport_writel(priv, TOPCTRL_FLUSH, TOPCTRL_RX_FLUSH_CNTL);
-+	sysport_writel(priv, TOPCTRL_FLUSH, TOPCTRL_TX_FLUSH_CNTL);
-+	usleep_range(1000, 2000);
-+	sysport_writel(priv, 0, TOPCTRL_RX_FLUSH_CNTL);
-+	sysport_writel(priv, 0, TOPCTRL_TX_FLUSH_CNTL);
-+
-+	/* RX/TX are enabled in mac_link_up */
-+	umac_writel(priv, 0, UMAC_CMD);
-+	sysport_set_mac(priv, priv->ndev->dev_addr);
-+	sysport_set_max_frame_len(priv, priv->ndev->mtu);
-+
-+	sysport_rmw(priv, TOPCTRL_MISC_SWAP_CFG, SWAP_CFG_SPE_SWAP, 0);
-+	sysport_writel(priv, TIMER_TICK_VENDOR, TOPCTRL_TIMER_TICK_CNTL);
-+
-+	/* do not drop frames with errors in the LLC/SNAP or PPPoE header */
-+	sysport_rmw(priv, RXCHK_CONTROL,
-+		    RXCHK_LLCSNAP_HDR_ERR_ACT | RXCHK_PPPOE_HDR_ERR_ACT,
-+		    RXCHK_EN | RXCHK_SKIP_FCS);
-+	sysport_rmw(priv, RXCHK_RSB32BX_CFG1, 0, RSB32BX_CFG1_VENDOR);
-+	sysport_writel(priv, RSB32BX_CFG2_VENDOR, RXCHK_RSB32BX_CFG2);
-+	sysport_rmw(priv, RBUF_CONTROL, RBUF_RSB_MODE,
-+		    FIELD_PREP(RBUF_RSB_MODE, RBUF_RSB_MODE_RSB32) |
-+		    RBUF_BAD_PKT_DISCARD);
-+
-+	priv->rx_cons = 0;
-+	priv->tx_prod = 0;
-+	priv->tx_cons = 0;
-+	priv->csb[0] = 0;
-+
-+	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN | RDMA_RING_CFG,
-+		    RDMA_RING_CFG_DDR_DESC);
-+	sysport_writel(priv, 0, RDMA_CINDEX(0));
-+	sysport_writel(priv, lower_32_bits(priv->rx_ring_dma),
-+		       RDMA_DDR_DESC_RING_START_LO(0));
-+	sysport_writel(priv, upper_32_bits(priv->rx_ring_dma),
-+		       RDMA_DDR_DESC_RING_START_HI(0));
-+	sysport_writel(priv, RX_RING_ORDER, RDMA_DDR_DESC_RING_SIZE(0));
-+	sysport_writel(priv, LOCRAM_RING_EN |
-+		       FIELD_PREP(LOCRAM_RING_SIZE, LOCRAM_RING_SIZE_VENDOR),
-+		       RDMA_LOCRAM_DESCRING_SIZE(0));
-+	sysport_writel(priv, FIELD_PREP(RDMA_INTR_TIMEOUT, RX_COAL_TIMEOUT) |
-+		       FIELD_PREP(RDMA_INTR_THRESH, RX_COAL_FRAMES),
-+		       RDMA_BUFDONE_INTR_CFG(0));
-+
-+	sysport_writel(priv, 1, TDMA_CSB_INTR_CFG);
-+	sysport_writel(priv, lower_32_bits(priv->csb_dma), TDMA_CSB_ADDR_LO);
-+	sysport_writel(priv, upper_32_bits(priv->csb_dma), TDMA_CSB_ADDR_HI);
-+	sysport_rmw(priv, TDMA_CONTROL, 0, TDMA_CSB_WR_EN);
-+
-+	sysport_writel(priv, TX_RING_MAX_THRESHOLD,
-+		       TDMA_DESC_RING_MAX_THRESHOLD(0));
-+	sysport_writel(priv, lower_32_bits(priv->tx_ring_dma),
-+		       TDMA_DDR_DESC_RING_START_LO(0));
-+	sysport_writel(priv, upper_32_bits(priv->tx_ring_dma),
-+		       TDMA_DDR_DESC_RING_START_HI(0));
-+	sysport_writel(priv, TX_RING_ORDER, TDMA_DDR_DESC_RING_SIZE(0));
-+	sysport_writel(priv, DDR_DESC_RING_CTRL_VENDOR, TDMA_DDR_DESC_RING_CTRL(0));
-+	sysport_writel(priv, DDR_DESC_RING_PUSH_TIMER_VENDOR,
-+		       TDMA_DDR_DESC_RING_PUSH_TIMER(0));
-+	sysport_writel(priv, FIELD_PREP(RING_INTR_TIMEOUT, TX_COAL_TIMEOUT) |
-+		       FIELD_PREP(RING_INTR_THRESH, TX_COAL_FRAMES),
-+		       TDMA_DESC_RING_INTR_CONTROL(0));
-+	sysport_writel(priv, TDMA_MAPPING_IGNORE_STATUS, TDMA_DESC_RING_MAPPING(0));
-+	sysport_writel(priv, 0, TDMA_TIER1_ARB_CTRL(0));
-+	sysport_writel(priv, BIT(0), TDMA_TIER1_ARB_QUEUE_EN(0));
-+
-+	sysport_writel(priv, INTC_SEL_RDMA_BUF_DONE, INTC(0) + INTC_MAPPING_0);
-+	sysport_writel(priv, 0, INTC(1) + INTC_MAPPING_1);
-+	sysport_writel(priv, INTC_SEL_CSB_DONE, INTC(1) + INTC_MAPPING_0);
-+	sysport_writel(priv, INTC_CSB_EN_ALL, INTC(1) + INTC_CSB_EN);
-+
-+	sysport_rmw(priv, TDMA_CONTROL, TDMA_SW_BRCM_TAG,
-+		    TDMA_TPD_16B_EN | TDMA_RING_CFG);
-+	sysport_rmw(priv, RXCHK_CONTROL, 0, RXCHK_MLT_EN);
-+
-+	wmb();	/* rings before DMA enable */
-+
-+	sysport_rmw(priv, RDMA_CONTROL, 0, RDMA_EN);
-+	ret = readl_poll_timeout(priv->base + RDMA_STATUS, val,
-+				 !(val & RDMA_DISABLED), 10, 10000);
-+	if (ret) {
-+		dev_err(priv->dev, "RDMA did not start: %08x\n", val);
-+		sysport_dma_stop(priv);
-+		return ret;
-+	}
-+
-+	sysport_rmw(priv, TDMA_CONTROL, 0, TDMA_EN);
-+	ret = readl_poll_timeout(priv->base + TDMA_STATUS, val,
-+				 !(val & TDMA_DISABLED), 10, 10000);
-+	if (ret) {
-+		dev_err(priv->dev, "TDMA did not start: %08x\n", val);
-+		sysport_dma_stop(priv);
-+		return ret;
-+	}
-+
-+	/*
-+	 * The doorbell is not cleared by the flush. If the ring is enabled
-+	 * before, HW fetches old descriptors and TX hangs.
-+	 */
-+	sysport_writel(priv, 0, TDMA_DESC_RING_PROD_CONS(0));
-+	sysport_writel(priv, TDMA_RING_EN, TDMA_DESC_RING_CONTROL(0));
-+
-+	/* vendor clock divider setting */
-+	sysport_rmw(priv, TOPCTRL_MISC_CNTL, MISC_CNTL_CLK_DIV,
-+		    FIELD_PREP(MISC_CNTL_CLK_DIV, MISC_CNTL_CLK_DIV_VENDOR));
-+	sysport_rmw(priv, TOPCTRL_PM_CNTL, 0,
-+		    PM_CNTL_EEE_EN | PM_CNTL_TX_PM_EN | PM_CNTL_RX_PM_EN);
-+
-+	/*
-+	 * RDMA_PINDEX[31:16] counts frames dropped because no buffer was
-+	 * available. It is not reset by the DMA flush, so use the current
-+	 * value as the baseline.
-+	 */
-+	priv->rx_missed = upper_16_bits(sysport_readl(priv, RDMA_PINDEX(0)));
-+
-+	return 0;
-+}
-+
-+static void sysport_mac_config(struct phylink_config *config, unsigned int mode,
-+			       const struct phylink_link_state *state)
-+{
-+}
-+
-+static void sysport_mac_link_down(struct phylink_config *config,
-+				  unsigned int mode, phy_interface_t interface)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(to_net_dev(config->dev));
-+	u32 cmd = umac_readl(priv, UMAC_CMD);
-+
-+	umac_writel(priv, cmd & ~(CMD_TX_EN | CMD_RX_EN), UMAC_CMD);
-+}
-+
-+static void sysport_mac_link_up(struct phylink_config *config,
-+				struct phy_device *phy, unsigned int mode,
-+				phy_interface_t interface, int speed, int duplex,
-+				bool tx_pause, bool rx_pause)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(to_net_dev(config->dev));
-+	u32 cmd = umac_readl(priv, UMAC_CMD);
-+
-+	cmd &= ~((CMD_SPEED_MASK << CMD_SPEED_SHIFT) | CMD_HD_EN |
-+		 CMD_RX_PAUSE_IGNORE | CMD_TX_PAUSE_IGNORE);
-+
-+	switch (speed) {
-+	case SPEED_1000:
-+		cmd |= CMD_SPEED_1000 << CMD_SPEED_SHIFT;
-+		break;
-+	case SPEED_100:
-+		cmd |= CMD_SPEED_100 << CMD_SPEED_SHIFT;
-+		break;
-+	default:
-+		cmd |= CMD_SPEED_10 << CMD_SPEED_SHIFT;
-+		break;
-+	}
-+	if (duplex == DUPLEX_HALF)
-+		cmd |= CMD_HD_EN;
-+	if (!rx_pause)
-+		cmd |= CMD_RX_PAUSE_IGNORE;
-+	if (!tx_pause)
-+		cmd |= CMD_TX_PAUSE_IGNORE;
-+
-+	umac_writel(priv, cmd | CMD_TX_EN | CMD_RX_EN, UMAC_CMD);
-+}
-+
-+static const struct phylink_mac_ops sysport_phylink_ops = {
-+	.mac_config	= sysport_mac_config,
-+	.mac_link_down	= sysport_mac_link_down,
-+	.mac_link_up	= sysport_mac_link_up,
-+};
-+
-+static void sysport_set_rx_mode(struct net_device *ndev);
-+
-+static int sysport_open(struct net_device *ndev)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+	int ret;
-+
-+	ret = sysport_alloc_rings(priv);
-+	if (ret)
-+		return ret;
-+
-+	ret = sysport_hw_init(priv);
-+	if (ret)
-+		goto err_rings;
-+
-+	ret = phylink_of_phy_connect(priv->phylink, priv->dev->of_node, 0);
-+	if (ret)
-+		goto err_dma;
-+
-+	ret = request_irq(priv->irq_rx, sysport_rx_isr, 0, "sysport-rx", priv);
-+	if (ret)
-+		goto err_phy;
-+	ret = request_irq(priv->irq_tx, sysport_tx_isr, 0, "sysport-tx", priv);
-+	if (ret)
-+		goto err_irq_rx;
-+
-+	napi_enable(&priv->rx_napi);
-+	napi_enable(&priv->tx_napi);
-+	intrl2_ack(priv, 0);
-+	intrl2_ack(priv, 1);
-+	intrl2_unmask(priv, 0);
-+	intrl2_unmask(priv, 1);
-+
-+	phylink_start(priv->phylink);
-+	sysport_set_rx_mode(ndev);
-+	netif_start_queue(ndev);
-+	return 0;
-+
-+err_irq_rx:
-+	free_irq(priv->irq_rx, priv);
-+err_phy:
-+	phylink_disconnect_phy(priv->phylink);
-+err_dma:
-+	sysport_dma_stop(priv);
-+err_rings:
-+	sysport_free_rings(priv);
-+	return ret;
-+}
-+
-+static int sysport_stop(struct net_device *ndev)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	netif_stop_queue(ndev);
-+	phylink_stop(priv->phylink);
-+	phylink_disconnect_phy(priv->phylink);
-+
-+	intrl2_mask(priv, 0);
-+	intrl2_mask(priv, 1);
-+	napi_disable(&priv->rx_napi);
-+	napi_disable(&priv->tx_napi);
-+	intrl2_mask(priv, 0);
-+	intrl2_mask(priv, 1);
-+	free_irq(priv->irq_rx, priv);
-+	free_irq(priv->irq_tx, priv);
-+
-+	/* a pause frame can stall TDMA, reset UniMAC before draining */
-+	sysport_umac_reset(priv);
-+	sysport_dma_stop(priv);
-+	sysport_free_rings(priv);
-+	return 0;
-+}
-+
-+static int sysport_change_mtu(struct net_device *ndev, int new_mtu)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	WRITE_ONCE(ndev->mtu, new_mtu);
-+	sysport_set_max_frame_len(priv, new_mtu);
-+	return 0;
-+}
-+
-+static int sysport_set_mac_address(struct net_device *ndev, void *p)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+	int ret;
-+
-+	ret = eth_mac_addr(ndev, p);
-+	if (ret)
-+		return ret;
-+	sysport_set_mac(priv, ndev->dev_addr);
-+	return 0;
-+}
-+
-+static int sysport_ioctl(struct net_device *ndev, struct ifreq *ifr, int cmd)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	return phylink_mii_ioctl(priv->phylink, ifr, cmd);
-+}
-+
-+static void sysport_set_rx_mode(struct net_device *ndev)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+	u32 cmd = umac_readl(priv, UMAC_CMD);
-+
-+	if (ndev->flags & IFF_PROMISC)
-+		cmd |= CMD_PROMISC;
-+	else
-+		cmd &= ~CMD_PROMISC;
-+
-+	umac_writel(priv, cmd, UMAC_CMD);
-+}
-+
-+static void sysport_get_stats64(struct net_device *ndev,
-+				struct rtnl_link_stats64 *stats)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+	unsigned int start;
-+
-+	do {
-+		start = u64_stats_fetch_begin(&priv->rx_stats_sync);
-+		stats->rx_packets = priv->rx_packets;
-+		stats->rx_bytes = priv->rx_bytes;
-+		stats->rx_errors = priv->rx_errors;
-+		stats->rx_dropped = priv->rx_dropped;
-+		stats->rx_missed_errors = priv->rx_missed_errors;
-+		stats->rx_length_errors = priv->rx_length_errors;
-+	} while (u64_stats_fetch_retry(&priv->rx_stats_sync, start));
-+
-+	do {
-+		start = u64_stats_fetch_begin(&priv->tx_stats_sync);
-+		stats->tx_packets = priv->tx_packets;
-+		stats->tx_bytes = priv->tx_bytes;
-+	} while (u64_stats_fetch_retry(&priv->tx_stats_sync, start));
-+
-+	do {
-+		start = u64_stats_fetch_begin(&priv->tx_drop_stats_sync);
-+		stats->tx_dropped = priv->tx_dropped;
-+	} while (u64_stats_fetch_retry(&priv->tx_drop_stats_sync, start));
-+}
-+
-+static const struct net_device_ops sysport_netdev_ops = {
-+	.ndo_open		= sysport_open,
-+	.ndo_stop		= sysport_stop,
-+	.ndo_start_xmit		= sysport_xmit,
-+	.ndo_set_mac_address	= sysport_set_mac_address,
-+	.ndo_change_mtu		= sysport_change_mtu,
-+	.ndo_set_rx_mode	= sysport_set_rx_mode,
-+	.ndo_get_stats64	= sysport_get_stats64,
-+	.ndo_validate_addr	= eth_validate_addr,
-+	.ndo_eth_ioctl		= sysport_ioctl,
-+};
-+
-+static int sysport_get_link_ksettings(struct net_device *ndev,
-+				      struct ethtool_link_ksettings *cmd)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	return phylink_ethtool_ksettings_get(priv->phylink, cmd);
-+}
-+
-+static int sysport_set_link_ksettings(struct net_device *ndev,
-+				      const struct ethtool_link_ksettings *cmd)
-+{
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	return phylink_ethtool_ksettings_set(priv->phylink, cmd);
-+}
-+
-+static const struct ethtool_ops sysport_ethtool_ops = {
-+	.get_link		= ethtool_op_get_link,
-+	.get_link_ksettings	= sysport_get_link_ksettings,
-+	.set_link_ksettings	= sysport_set_link_ksettings,
-+};
-+
-+static int bcmbca_sysport_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct bcmbca_sysport *priv;
-+	struct net_device *ndev;
-+	phy_interface_t mode;
-+	int ret;
-+
-+	ndev = devm_alloc_etherdev(dev, sizeof(*priv));
-+	if (!ndev)
-+		return -ENOMEM;
-+	SET_NETDEV_DEV(ndev, dev);
-+	platform_set_drvdata(pdev, ndev);
-+
-+	priv = netdev_priv(ndev);
-+	priv->ndev = ndev;
-+	priv->dev = dev;
-+	u64_stats_init(&priv->rx_stats_sync);
-+	u64_stats_init(&priv->tx_stats_sync);
-+	u64_stats_init(&priv->tx_drop_stats_sync);
-+
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	priv->irq_rx = platform_get_irq_byname(pdev, "intrl2-0");
-+	if (priv->irq_rx < 0)
-+		return priv->irq_rx;
-+	priv->irq_tx = platform_get_irq_byname(pdev, "intrl2-1");
-+	if (priv->irq_tx < 0)
-+		return priv->irq_tx;
-+
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
-+	if (ret)
-+		return ret;
-+
-+	ret = of_get_ethdev_address(dev->of_node, ndev);
-+	if (ret == -EPROBE_DEFER)
-+		return ret;
-+	if (ret)
-+		eth_hw_addr_random(ndev);
-+
-+	ret = of_get_phy_mode(dev->of_node, &mode);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "missing phy-mode\n");
-+
-+	priv->phylink_config.dev = &ndev->dev;
-+	priv->phylink_config.type = PHYLINK_NETDEV;
-+	priv->phylink_config.mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE |
-+						MAC_10 | MAC_100 | MAC_1000FD;
-+	__set_bit(mode, priv->phylink_config.supported_interfaces);
-+
-+	priv->phylink = phylink_create(&priv->phylink_config,
-+				       of_fwnode_handle(dev->of_node), mode,
-+				       &sysport_phylink_ops);
-+	if (IS_ERR(priv->phylink))
-+		return PTR_ERR(priv->phylink);
-+
-+	ndev->netdev_ops = &sysport_netdev_ops;
-+	ndev->ethtool_ops = &sysport_ethtool_ops;
-+	netif_napi_add_weight(ndev, &priv->rx_napi, sysport_rx_poll, NAPI_WEIGHT);
-+	netif_napi_add_tx(ndev, &priv->tx_napi, sysport_tx_poll);
-+
-+	ret = register_netdev(ndev);
-+	if (ret) {
-+		phylink_destroy(priv->phylink);
-+		return ret;
-+	}
-+
-+	netdev_info(ndev, "BCMBCA SYSTEMPORT rev %u at %pa, irq %d/%d\n",
-+		    sysport_readl(priv, TOPCTRL_REV_CNTL) & REV_MASK,
-+		    &pdev->resource[0].start, priv->irq_rx, priv->irq_tx);
-+	return 0;
-+}
-+
-+static void bcmbca_sysport_remove(struct platform_device *pdev)
-+{
-+	struct net_device *ndev = platform_get_drvdata(pdev);
-+	struct bcmbca_sysport *priv = netdev_priv(ndev);
-+
-+	unregister_netdev(ndev);
-+	phylink_destroy(priv->phylink);
-+}
-+
-+static const struct of_device_id bcmbca_sysport_of_match[] = {
-+	{ .compatible = "brcm,bcm47622-systemport" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, bcmbca_sysport_of_match);
-+
-+static struct platform_driver bcmbca_sysport_driver = {
-+	.probe	= bcmbca_sysport_probe,
-+	.remove	= bcmbca_sysport_remove,
-+	.driver	= {
-+		.name		= "bcmbca-sysport",
-+		.of_match_table	= bcmbca_sysport_of_match,
-+	},
-+};
-+module_platform_driver(bcmbca_sysport_driver);
-+
-+MODULE_DESCRIPTION("Broadcom BCMBCA SYSTEMPORT Ethernet driver");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
+pw-bot: cr
 
