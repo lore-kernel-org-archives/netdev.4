@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515656;
-	b=DYp3VhxfB95lV6ZcyUcKZjLf6/OOVMYlNJIVrY5SnfZFli2pLaByY4/GFYDGO2u5+alR
-	 70QOV881yj91VuebK0mYH97XLxSiKO/p+Gtkq9OfgDzwGJ8ccLfksa8zKsiRw9eqA/aL8
-	 uPrhqjAOh75995gUVN2JAwdxVPIg5jtm0xfDAi4JuxGVsgzMVpmAKn5+JD3DFbgxlPiiz
-	 9goN0rLqgPskCStYKRivXvEeYK+jiwyyaYVt9OG24x8gCL4icYZlS/6aMTorNHs837q4F
-	 iH5fgFaCKipgmiRmUg2FUYdAOLpifdYbH6UjLSwmtoAYujn+CfFqI3ExiJlsEjhJCGA==
+	t=1796515664;
+	b=bhJyAl911hWLZN6ChFxu7GMfMrKOJwnn919jpSK2an0xvR39rl0GgQCsVvViQAPSA9g5
+	 prh8GFEVyLOelZQOuzKBtpwNbK96dzClt/h7ad6jFN8fDESeERcVw/qI1wJJGlgT0+2Au
+	 rTxkt+vOqLKhdgEP8o0q+6g4BP7PjTgz+0rnH9UgDw6IMJT8wAq+nqdjYCZh6WW1RwGAp
+	 mK/RA8mcCUKwKklRRTzkqk/6IERohO/fZ2EcvzBhehHLI55d3Jg/1WtTyILKjyXzQCZBM
+	 REwAcIAhaqRqRrwbhfzXlmP56zJ9gffSmhEqEbfVpoHUoKEZUcLsbco8j9LnmFIA4Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515664;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kb7W5Jp6d6BQCQqiRlZda95c3LZdDf2M3RFdUnNzVVw=;
-	b=SzWN3SrMpQHcTplvPhczI7uuIaqgiwIN1W1K27TbA1z+fnPZaDUca4HK7a9SKyl/5Pfe
-	 GGHml/WKe5GxjTGToVEXq4kTWm9f9SuRl2wnv+QRoCI+QaBLzvzTmB3AzCuUglOxLfhpP
-	 asJAnlCStArf+FpjF2lZXVuxITJcYNnOxYxcet1umflCC82aXG/SUiLBNdotFjL7eAIIj
-	 6SnID1ktE54mzEbrCNmhStNL61k8OhnR6c7jR6g3mhZFQhE7QOkY1zpV88s0tXNGil+3k
-	 gL345LqneNp6eakMl6n6lsvXwjLCy0InL34xQ7zd8DFvaQhhFC91XhWCPolDBveSr/w==
+	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
+	b=JbpNjecXcTam+2H/tna4AH/A6EjbDkJ/5BE2+QUla8bbV+nqFuDa4rhbB+5V2c6KOEPZ
+	 8cPSMqU+GwclO4YNp1hAhhNHamtpx1BTqnf+pmLS0SXIea607UFKqdtp4JdM9ssRwkqsl
+	 ttc4KOQsxvfox39BJ5zlJmt30dl44rklK/2QFMNzmWrI9jpOu+evEoWo0aCWnRz/jZyTM
+	 M6Wq5STBnBretz56w3NLovc9orRIU1kpXpgCuLQZwyEjV/zjtDkd87BFg2LuD1qKUvFSq
+	 /40xgXkvuXrskoF2OKzkJa7bpEXMIIaWMacFFNU0FO2AxFOT7mkGB8npmnKlBPpSteA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8KrMRJm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706DD606A334
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 00:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F6F606A32F;
+	Sun,  6 Dec 2026 00:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8KrMRJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4221F00A07;
-	Sun,  6 Dec 2026 00:07:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042481F0092B;
+	Sun,  6 Dec 2026 00:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515656;
-	bh=kb7W5Jp6d6BQCQqiRlZda95c3LZdDf2M3RFdUnNzVVw=;
+	s=k20260515; t=1796515664;
+	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L8KrMRJmr7BB3iBvsoC7tVLwWxYYl0r6BgdmyqIeq++d7RUm5zjAhYPLUe0XxYeYA
-	 99K8e3hFSH5tgedn9gZyxejSrJPpp7QXNbxcGl3hGVhVraGyEWPw7i1FZX2wXxE4uZ
-	 XnVh4BWdsQ4JVUmrBgm2TODHCs46pQa/OMObCHVz2Q+bBtJR5B+u1mBC8EVDO/MTbW
-	 4JolVl0ZEuAfPklqG9S+ojjYaSVQB8D7vIulsWxSd09Bka8hpK1KUSkFzjkIRTGnjC
-	 kxUcLsDTmAt9raUZCSVXF+/9wkAMD0lgTpfSRe7AqN6eJnOyEv/e0PaaoFr4QUkhxH
-	 8pso0TSZZXPUA==
-Subject: Re: [PATCH net-next v2 3/4] net: phy: broadcom: Wire-up cable tests
- for BCM54210E
+	b=eWBRjVuyX2OvM754yqFOMq4YbLUQyGUaVcZuWOVKNlNIfMT5Lvj0LPYhxbz+D4GtX
+	 r7qi8hy3I8Iv4/nNhCCA6Ggq8Tu71hZhzouXpQslIPZvuUJWu0KqtL6PAs72XlZvx4
+	 kZadeCOXwvtRdRDuO+/DlfCZEbdQhU7H3XFDUlPkrgAbBywI741HrHAu4X+wXf9v4s
+	 wZ4TEM6bXYrMIBdTorWZANPWvFTIzNsv/exkWu/QEvT+7/kLhr53VqKiCRPKqyFrYb
+	 0cSt3XmCR2B057t7vEmhZ20Ia0e097/kKNzda6CpLIxEZG3ajIgERKLIYBSHT0NtXQ
+	 TA3fgBMeFOEtQ==
+Subject: Re: [PATCH net-next v5 4/6] net: devmem: synchronize and unmap all
+ device bindings on unregister
 From: netdev-bot+sashiko@kernel.org
-To: florian.fainelli@broadcom.com
-Cc: netdev@vger.kernel.org, nb@tipi-net.de,
- bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-Date: Sun, 06 Dec 2026 00:07:35 +0000
-Message-ID: <179651565536.3148.15517909109675965375@kernel.org>
-In-Reply-To: <20261204233633.3790143-4-florian.fainelli@broadcom.com>
-References: <20261204233633.3790143-4-florian.fainelli@broadcom.com>
-X-sashiko-severity: Medium
+To: almasrymina@google.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com,
+ bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
+ dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com,
+ io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
+Date: Sun, 06 Dec 2026 00:07:42 +0000
+Message-ID: <179651566257.3148.13711388561537542637@kernel.org>
+In-Reply-To: <20261204231030.3815575-5-almasrymina@google.com>
+References: <20261204231030.3815575-5-almasrymina@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,105 +67,128 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On BCM53573 boards, one successful cable test on a BCM54210E
-  silently drops the forced-master setting.
+- [Low] Issue #1 in the commit message is not a real defect, and the new
+  synchronize_net() does not change what can happen.
 
 --
 
-net: phy: broadcom: Wire-up cable tests for BCM54210E
+net: devmem: synchronize and unmap all device bindings on unregister
 
-This commit wires up cable diagnostics for the BCM54210E PHY. It turns off
-auto power-down while the ECD run is in progress. On completion or on a
-start failure it restores auto power-down through
-bcm54xx_adjust_rxrefclk().
+This commit splits net_devmem_dev_unregister() into two passes with one
+synchronize_net() between them. The first pass clears binding->vdev and
+the NET_DEVMEM_BINDING_LIVE mark. The second pass unmaps every binding
+whose binding->dev matches the unregistering device, including RX
+bindings that still had LIVE set, and drops the netif_is_queue_leasee()
+check.
 
-> diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-> index 9085b72e322f4..19b97beb8be8d 100644
-> --- a/drivers/net/phy/broadcom.c
-> +++ b/drivers/net/phy/broadcom.c
+> 1. For TX bindings, it clears NET_DEVMEM_BINDING_LIVE and immediately
+>    calls net_devmem_dmabuf_binding_unmap() without waiting for an RCU
+>    grace period, racing with in-flight net_devmem_get_binding() lookups
+>    (both direct on dev and leased via binding->vdev).
 
 [ ... ]
 
-> +static int bcm54xx_cable_test_get_status(struct phy_device *phydev,
-> +					 bool *finished)
-> +{
-> +	int ret;
+> diff --git a/net/core/devmem.c b/net/core/devmem.c
+> index 3a894ff06b32b..a395f100d2f33 100644
+> --- a/net/core/devmem.c
+> +++ b/net/core/devmem.c
+
+[ ... ]
+
+> +	xa_unlock(&net_devmem_dmabuf_bindings);
 > +
-> +	ret = bcm_phy_cable_test_get_status(phydev, finished);
-> +	if (ret < 0 || !*finished)
-> +		return ret;
+> +	if (!unmap)
+> +		return;
 > +
-> +	/* Put auto power-down back the way config_init() left it */
-> +	bcm54xx_adjust_rxrefclk(phydev);
+> +	/* Ensure no tx net_devmem_get_binding() are in flight after the
+> +	 * mark is cleared.
+> +	 */
+> +	synchronize_net();
+>
+> -		xa_unlock(&net_devmem_dmabuf_bindings);
+> -		if (!netif_is_queue_leasee(dev))
+> +	xa_lock(&net_devmem_dmabuf_bindings);
+> +	xa_for_each(&net_devmem_dmabuf_bindings, xa_idx, binding) {
+> +		if (READ_ONCE(binding->dev) == dev) {
+> +			xa_unlock(&net_devmem_dmabuf_bindings);
+>  			net_devmem_dmabuf_binding_unmap(binding);
 
-[Severity: Medium]
-Does a successful cable test on BCM53573 boards drop the forced master
-mode that config_init() set up?
+[Severity: Low]
+Is the race in item 1 of the changelog accurate? The changelog doesn't
+say what goes wrong when the unmap happens right after the LIVE mark is
+cleared.
 
-bgmac_probe() in drivers/net/ethernet/broadcom/bgmac-bcma.c sets
-PHY_BRCM_EN_MASTER_MODE for a BCM54210E on BCM53573. bcm54210e_config_init()
-then sets the master bits:
+net_devmem_get_binding() reads the xarray entry, the LIVE mark, tx_vec,
+net and uid. It compares the dev/vdev pointers and then takes a ref:
 
-drivers/net/phy/broadcom.c:bcm54210e_config_init() {
+net/core/devmem.c:net_devmem_get_binding() {
     ...
-	if (phydev->dev_flags & PHY_BRCM_EN_MASTER_MODE) {
-		val = phy_read(phydev, MII_CTRL1000);
-		val |= CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER;
-		phy_write(phydev, MII_CTRL1000, val);
+	if (unlikely(!dst_dev) ||
+	    unlikely(dst_dev != READ_ONCE(binding->dev) &&
+		     dst_dev != READ_ONCE(binding->vdev))) {
+		err = -ENODEV;
+		goto out_unlock;
 	}
+
+	if (!net_devmem_dmabuf_binding_get(binding)) {
     ...
 }
 
-With this patch, bcm54xx_cable_test_start()->bcm_phy_cable_test_start()->
-_bcm_phy_cable_test_start() becomes reachable for this PHY. That path
-clears the register unconditionally:
+It never reads binding->sgt or binding->attachment. Those are the only
+fields net_devmem_dmabuf_binding_unmap() tears down.
 
-drivers/net/phy/bcm-phy-lib.c:_bcm_phy_cable_test_start() {
+A lookup that completed before __xa_clear_mark() also still returns a
+referenced binding. tcp_sendmsg_locked() keeps using it until
+net_devmem_dmabuf_binding_put(), and that can be after this second pass
+has unmapped it, with or without the new synchronize_net(). So waiting
+for in-flight lookups doesn't seem to change whether a binding can be
+used after it is unmapped.
+
+What keeps this safe looks the same as before the patch. The device is
+already closed by the time reg_state is NETREG_UNREGISTERING. Also,
+validate_xmit_unreadable_skb() drops skbs whose binding->dev no longer
+matches, and this pass sets binding->dev to NULL:
+
+net/core/dev.c:validate_xmit_unreadable_skb() {
     ...
-	phy_write(phydev, MII_CTRL1000, 0);
+		if (net_is_devmem_iov(niov) &&
+		    (net_devmem_iov_binding(niov)->direction != DMA_TO_DEVICE ||
+		     READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev))
+			goto out_free;
     ...
 }
 
-When the test completes, bcm54xx_cable_test_get_status() only calls
-bcm54xx_adjust_rxrefclk(). That restores the SCR3 and APD shadow
-registers, not MII_CTRL1000.
+This also goes against commit ede1618064a9 ("net: devmem: detach TX
+bindings on NETDEV_UNREGISTER"), which said:
 
-The BCM54210E entry has no .config_aneg, so the renegotiation after the
-test goes through genphy_config_aneg(). genphy_setup_master_slave()
-returns early for MASTER_SLAVE_CFG_UNKNOWN or MASTER_SLAVE_CFG_UNSUPPORTED,
-because the forced-master request comes from a driver-private dev_flag
-rather than ethtool or DT. genphy_config_advert() only modifies
-ADVERTISE_1000FULL and ADVERTISE_1000HALF.
+    No grace period is needed: the device is already closed, so nothing
+    hands the DMA addresses to the hardware anymore, and concurrent
+    senders only compare against binding->dev.
 
-So the PHY renegotiates with automatic master/slave resolution until the
-next phy_init_hw(). Only the abort path re-runs config_init, through
-phy_abort_cable_test()->phy_init_hw().
+The changelog doesn't say why that reasoning no longer holds.
 
-The later commit in this series, "net: phy: broadcom: Recover BCM54210E
-from aborted cable tests", adds bcm54210e_soft_reset(). That only acts
-when phydev->state == PHY_CABLETEST on the abort path. The successful
-completion path is unchanged, so the problem is still there at the end of
-the series.
+The v4 -> v5 notes say the barrier was added at a reviewer's request.
+Could the commit message and the comment above synchronize_net() say
+what it actually guarantees, which is that no new TX references are
+taken after this point? As written, they suggest it closes a hazard
+with the unmap. Later patches in the series leave this code unchanged.
 
-Could the completion path re-apply the PHY_BRCM_EN_MASTER_MODE bits, or
-save and restore MII_CTRL1000 around the test?
-
-> +
-> +	return 0;
-> +}
+> -		xa_lock(&net_devmem_dmabuf_bindings);
+> -		WRITE_ONCE(binding->dev, NULL);
+> +			xa_lock(&net_devmem_dmabuf_bindings);
+> +			WRITE_ONCE(binding->dev, NULL);
+> +		}
+>  	}
+>  	xa_unlock(&net_devmem_dmabuf_bindings);
+>  }
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204233633.3790143-1-florian.fainelli%40broadcom.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204231030.3815575-1-almasrymina%40google.com
