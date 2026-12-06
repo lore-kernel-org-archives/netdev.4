@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796538415;
-	b=2f2ZWpNO/OtM0UluE45lHw1x1ndthnfrW7k7a4oFirKdFdkyw+dLk9X5dQAOi7OyPQam
-	 A5TAYCj94WDb+CO9UyTFkzEji8k3w10hOk7dcZ72p3RDsGv2HCJtYXkZwlNG5xmM3mw9Z
-	 f0boQkYRfsxwtmfspvsbZMfj+7btA/I1ZPzlGd9w4fzAA2BNO7iW8q0sU32VjHcH+Emnd
-	 Zx5D3IypM4lRYu7shH/iSSBDGuaeHFwg0BbAcS/geRZeUssuycpz6pJq4v6JViEeQVhzg
-	 j4I3idxom2NQaFpwSDY7VoSAJRUB6IRT4x2BwqLRTQXLKTV+hTZ9B4O6LhyfgoYibsg==
+	t=1796538765;
+	b=ffuvpZlBirOD3ccPvSGVev5rCDBv+F9Yu2w+7dD/pcWWEBi8wJdh0Mjc2TYf6Pxy0dq+
+	 ps47ouYrMgSV680bw3UjpS+vTkMeHuj1vHtjPMN6jx2PvRLEHRJYspt/B5/NkGdUtH2lQ
+	 v/D9zYDVtPq5u93e3ZXwrDYaqTAWFDYbMi3nAqSPsebvY/QOnuzvCDOCCmAHiZjVyWjt7
+	 Fwr3/w84Ias/j1Jmu3DGy3gK0KY717QNr5HJbLpJ/g6C7OfoD3z2oTaWoRRIL/LqbMiSm
+	 rbczSqPlc30EaVl7Xpmh3Rs9UXxoWapSPSHqEUzYT7b5r5FtGrSoxZnQnlIgBm27u6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796538415;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=xQvXsoKKdSuzIx3ZWXXNMQr9zsXBupkM6ckKVP2LSTs=;
-	b=Eo5T/rHiQ7ROuSbMLbHzn2HW0007JZhDmN+MbNqSY6o2pqtqJ9tioKoXQCtxVGpXQ/tG
-	 ywn/jI2GolTaND5NsvQAzb5jXaMLnvJdDQCBp9h5wQKkPEyMA+1KZbcj4mWS7WLsIxcak
-	 7250plXocNSE//SRHySezQ1XPNUqQx2h3gJXxDrKk2JNH6Ye58t4hr+/FBxIeXG5Y044b
-	 795E/wdu/+5MUJc1ab9stiH4u+wH9rzVZ4SyOlGUC30mOCnrFwpCxcdWqqEKRwuU4JH3m
-	 TBWtzHFwx8x8ydGrReCT2+KnrDy5BU7tGO7T0pgLwhN1o9f7ndqfZwRtWhDlqvh763Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538765;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=sRLhbG035XV23I5uNoiA0SfpdfAqWA6cr3/qLbyOQbI=;
+	b=qcurdyb7fgC8l8Vf7hVUn5hDgU7JXyjqJkQo0yjjRACIW2dX5odbsOpkVXpwZnvYNDLY
+	 w4UUA7YFBzV8NglJYw1rYlQBGiRDYoPsuTnODtfaqBF64PBPgxb2VVulKkrCu2XypeCZj
+	 h5911MlAPH4CJLvL3f/q09gI5Wa6t0hBqFPDbR38bmTvmNW6BnhyucyuZqYlCCYWQqe8/
+	 CemTeIP7Md12oBAbjeTTQELgwWNY01RN1TrkAw03iI7/pUtz/lgHvpeZdx6+1N//9b+h1
+	 s8mgDUISZqIccCQBpDtwQB1cz+4fNjS4gW0zf0SnqUqAVPu+Mg+wXj7KunXGW4CX0bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aDvUEMTD;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Uom7LfkK;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b="2XwT/0BK";
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80F4606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 06:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80F4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4C7606A31F;
+	Sun,  6 Dec 2026 06:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aDvUEMTD
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0329e57eeso21894515ad.3
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 22:26:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796538414; x=1797143214; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xQvXsoKKdSuzIx3ZWXXNMQr9zsXBupkM6ckKVP2LSTs=;
-        b=aDvUEMTDkrgNfnJAGc/2giy0mWS3i8OrnF6p63oLhgFmLe7qnQB0z01WqFg5Xu4Bw5
-         x6f+n7uj3QztrAim3DFAEWXFrxUHj99OsZWLsX1Muix41dzRENO3B0AR6ave3FPks3F9
-         UoXmNblEdqvjCvEpnB79rng2DCbA+ux1+aF2ysg0B59rjQVCl58mdlmna3h6DlejZ3Zg
-         c6H4oegl+mA/EIuiDWp+T7L+/0WK7JM/81xap77aP+w4Ck9hNMtWlppJXE7u/kGceSCZ
-         ZcrtuiVAN6mDSUa/qq6NeblaHuogN1eylNMoOWi1zw+4QaoiyJUu9hwfhyV66wuzf5Tb
-         6FfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796538414; x=1797143214;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xQvXsoKKdSuzIx3ZWXXNMQr9zsXBupkM6ckKVP2LSTs=;
-        b=X2Qp8Q/wGjhQkqxrGYfcEHGHF8mn/S7eQQTcINhhE2JwmNmpszhT+zHpY4gaMGDiPW
-         W03y0Z41h1w8r36X9KZmQQAedVdUVlp+lyOb43kLRCfgq4SPwklgC2BwSCrv15kxvoL/
-         X4Nd5VPXRX3C+FpWmYVVnwlrTc28w4+t5iZjDYSFqMdzjaLI5AclXqAnK5fw5naCmT1B
-         7sx1DUCSIsTkTDdlJkYZ2KNXgdlCoMPDSTv9PfRx4bujiIRSJ6g58TB0QDnS16+DGqxq
-         tK+2YCLDpy8Frbjjc2gqD4zvLPISyr9LvUEShVMdqBFQ0JuTHL1I637dPzpZc6Qz+Fg5
-         OZfg==
-X-Forwarded-Encrypted: i=1; AL+hErG9RvCzXLZ/1M/XrgKVSKx2tjD7eoGHqzoHjfPi3ruT87eBn6CHt2OoFk5LzC8IEMzN6LoHkCQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMvHKpOnNdRVGpl8kms4/Tur8WmkZiii+mLAIPgPvzcbGppp39
-	xiyl/KZPK4WhtDlfSyjuwFQiD26atng9LZyS0DRgci2udVz/1nJxqUgQWGsYyEcLXo6UXT1N0jz
-	fRabQe/CUuqPLMp+6Tmb7Juw13A==
-X-Received: from plblc4.prod.google.com ([2002:a17:902:fa84:b0:2f0:27c0:ff97])
- (user=yuyanghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:1109:b0:2e5:c563:c0dc with SMTP id d9443c01a7336-2f1ba1ca3bcmr80420745ad.42.1796538414063;
- Sat, 05 Dec 2026 22:26:54 -0800 (PST)
-Date: Sun,  6 Dec 2026 15:26:39 +0900
-In-Reply-To: <20261206062639.1384561-1-yuyanghuang@google.com>
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Uom7LfkK;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=2XwT/0BK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796538762;
+	bh=vJPzUm54XPRlRLIPfYMta+FvJ1z4fzVOgLuLaokfAJs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Uom7LfkKLLvNDk2D4vHBVTgxPhIvJIvrPHkunN2/yKPg1yXoixdbXSJIYgL6oXZGM
+	 Rg/vPU0JqCT45SXJ3irN415Fks1ujNFQFdXQn2tzDxhPxkTXrxZ6tWrzy6pBaU2ju/
+	 XcO92UilnAG9bbtREJpVCUarY0guUNVQnKqqBXeMcv0yEqaKVt0swn0IPma1LszIvq
+	 bBlF47mpTJYHmt+LlGjAbzsx/nAPQ2d2OpIKT+x9BhTzfqGhbWgCb/VvrotUc3jFnJ
+	 YlwgcFp3EjL/ZbVzn+pvlG5150ELfSgiebv8RVvyvLd6YJc4NJ4GH3qj1NPmLJlDRP
+	 HdvfxBQ4UpccA==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 907E14A2CD; Sun,  6 Dec 2026 06:32:42 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796538761;
+	bh=vJPzUm54XPRlRLIPfYMta+FvJ1z4fzVOgLuLaokfAJs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=2XwT/0BKwt77J+EZlqELFccB68NqeP5l7+CwBkNR9PLT5LyI+haWOlshIqJ1bH2Ox
+	 qXhThZJc93EdgnnS6qGPoQNLsp3tzj8dvpDTAJF0EtISg9iSH20jFD1DepppPNRtTS
+	 OiHTPTDdCeynDz85tTf83mq+uGa8scHhrXYBDsFoEWOvsDx7b8cKcc8F1zZlo3XKta
+	 1WPPjGLBsReRhKb6KZJm1Is6dIv+rz5W+rhibozPPUaRVuKWlq0RUOKv1tOSn40/Uh
+	 zyEp2BZ2m9k06pwqQR9cCA3IXdThUp32YOJJFhMv3VkgWefkQXVIWBlhEW0JfS6MPl
+	 uGXOUZ5PH9LzQ==
+Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 0C5754A2BE;
+	Sun,  6 Dec 2026 06:32:41 +0000 (UTC)
+From: Birger Koblitz <mail@birger-koblitz.de>
+Date: Sun, 06 Dec 2026 07:32:18 +0100
+Subject: [PATCH net-next v2 1/3] net: usb: ax88179: Add PTP data structures
+ and definitions
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,137 +74,147 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206062639.1384561-1-yuyanghuang@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206062639.1384561-4-yuyanghuang@google.com>
-Subject: [PATCH net-next 3/3] net: walk dev->mc under RCU in mc dump and dev_mcast
-From: Yuyang Huang <yuyanghuang@google.com>
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-ptp-v2-1-2b0785e3c0e1@birger-koblitz.de>
+References: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+In-Reply-To: <20261206-ptp-v2-0-2b0785e3c0e1@birger-koblitz.de>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
+X-Mailer: b4 0.14.2
 
-The AF_PACKET RTM_GETMULTICAST dump and /proc/net/dev_mcast both run
-under rcu_read_lock() already. Still, they take the address list
-spinlock with BH disabled while they format every entry of a device.
-Both can be triggered by unprivileged users.
+Add a PTP data structure to ax88179_data. Define the registers for
+enabling PTP and verifying support for PTP on the chip.
 
-Entries are already added and freed in an RCU safe way, so walk
-dev->mc with list_for_each_entry_rcu() and drop the lock. Read
-refcount and global_use with READ_ONCE(), and use ha->addr_len for
-the address length.
+The registers relevant for PTP on the chips have a width
+of 32bits. They are transferred over USB as Litte Endian.
+Add ax88179_write_u32() for the register writes.
 
-An entry whose refcount reached 0 is about to be unlinked. Skip it, so
-we never report 0 users. In the dump, the skip comes before the resume
-index check, so the index only counts live entries.
-
-One round can now see entries that never existed together at the
-same time. It can also see a refcount in the middle of an update, e.g.
-from __hw_addr_ref_sync_dev(). Changes between rounds are still flagged
-with NLM_F_DUMP_INTR through dev_mc_genid. The output format does not
-change.
-
-Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
 ---
- net/core/dev_addr_lists.c | 24 +++++++++++++++---------
- net/core/net-procfs.c     | 13 ++++++++-----
- 2 files changed, 23 insertions(+), 14 deletions(-)
+ drivers/net/usb/ax88179_lib.c | 20 +++++++++++++++++---
+ drivers/net/usb/ax88179_lib.h | 10 +++++++++-
+ 2 files changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
-index 93765997c28d..2861d9795d44 100644
---- a/net/core/dev_addr_lists.c
-+++ b/net/core/dev_addr_lists.c
-@@ -1229,8 +1229,9 @@ void dev_mc_init(struct net_device *dev)
- EXPORT_SYMBOL(dev_mc_init);
- 
- static int dev_mc_fill_addr(struct sk_buff *skb, const struct net_device *dev,
--			    const struct netdev_hw_addr *ha, u32 portid,
--			    u32 seq, unsigned int flags, int netnsid)
-+			    const struct netdev_hw_addr *ha, int refcount,
-+			    u32 portid, u32 seq, unsigned int flags,
-+			    int netnsid)
+diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..5f2b76010e30c3bfad8ac767b683701bc59c8d07 100644
+--- a/drivers/net/usb/ax88179_lib.c
++++ b/drivers/net/usb/ax88179_lib.c
+@@ -70,14 +70,20 @@ static int __ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value,
+ void ax88179_write_cmd_async(struct usbnet *dev, u8 cmd, u16 value,
+ 			     u16 index, u16 size, void *data)
  {
- 	struct ifaddrmsg *ifm;
- 	struct nlmsghdr *nlh;
-@@ -1249,9 +1250,10 @@ static int dev_mc_fill_addr(struct sk_buff *skb, const struct net_device *dev,
- 
- 	if ((netnsid >= 0 &&
- 	     nla_put_s32(skb, IFA_TARGET_NETNSID, netnsid)) ||
--	    nla_put(skb, IFA_MULTICAST, dev->addr_len, ha->addr) ||
--	    nla_put_u32(skb, IFA_MC_USERS, ha->refcount) ||
--	    nla_put_u32(skb, IFA_FLAGS, ha->global_use ? IFA_F_GLOBAL : 0)) {
-+	    nla_put(skb, IFA_MULTICAST, ha->addr_len, ha->addr) ||
-+	    nla_put_u32(skb, IFA_MC_USERS, refcount) ||
-+	    nla_put_u32(skb, IFA_FLAGS,
-+			READ_ONCE(ha->global_use) ? IFA_F_GLOBAL : 0)) {
- 		nlmsg_cancel(skb, nlh);
- 		return -EMSGSIZE;
- 	}
-@@ -1280,21 +1282,25 @@ static int dev_mc_dump_dev(struct net_device *dev, struct sk_buff *skb,
- {
- 	struct netdev_hw_addr *ha;
- 	int addr_idx = 0;
-+	int refcount;
- 	int err = 0;
- 
--	netif_addr_lock_bh(dev);
--	netdev_for_each_mc_addr(ha, dev) {
-+	list_for_each_entry_rcu(ha, &dev->mc.list, list) {
-+		/* The last user is gone, the entry is about to be unlinked */
-+		refcount = READ_ONCE(ha->refcount);
-+		if (refcount <= 0)
-+			continue;
- 		if (addr_idx < *s_addr_idx) {
- 			addr_idx++;
- 			continue;
- 		}
--		err = dev_mc_fill_addr(skb, dev, ha, NETLINK_CB(cb->skb).portid,
-+		err = dev_mc_fill_addr(skb, dev, ha, refcount,
-+				       NETLINK_CB(cb->skb).portid,
- 				       cb->nlh->nlmsg_seq, flags, netnsid);
- 		if (err < 0)
- 			break;
- 		addr_idx++;
- 	}
--	netif_addr_unlock_bh(dev);
- 
- 	*s_addr_idx = err < 0 ? addr_idx : 0;
- 
-diff --git a/net/core/net-procfs.c b/net/core/net-procfs.c
-index 7dbfa6109f0b..915beefa2a08 100644
---- a/net/core/net-procfs.c
-+++ b/net/core/net-procfs.c
-@@ -368,18 +368,21 @@ static int dev_mc_seq_show(struct seq_file *seq, void *v)
- {
- 	struct netdev_hw_addr *ha;
- 	struct net_device *dev = v;
-+	int refcount;
- 
- 	if (v == SEQ_START_TOKEN)
- 		return 0;
- 
--	netif_addr_lock_bh(dev);
--	netdev_for_each_mc_addr(ha, dev) {
-+	/* dev_seq_start() holds rcu_read_lock() */
-+	list_for_each_entry_rcu(ha, &dev->mc.list, list) {
-+		refcount = READ_ONCE(ha->refcount);
-+		if (refcount <= 0)
-+			continue;
- 		seq_printf(seq, "%-4d %-15s %-5d %-5d %*phN\n",
- 			   dev->ifindex, dev->name,
--			   ha->refcount, ha->global_use,
--			   (int)dev->addr_len, ha->addr);
-+			   refcount, READ_ONCE(ha->global_use),
-+			   (int)ha->addr_len, ha->addr);
- 	}
--	netif_addr_unlock_bh(dev);
- 	return 0;
+-	u16 buf;
+-
+ 	if (size == 2) {
+-		buf = *((u16 *)data);
++		u16 buf = *((u16 *)data);
++
+ 		cpu_to_le16s(&buf);
+ 		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
+ 				       USB_RECIP_DEVICE, value, index, &buf,
+ 				       size);
++	} else if (size == 4) {
++		u32 buf = *((u32 *)data);
++
++		cpu_to_le32s(&buf);
++		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
++				       USB_RECIP_DEVICE, value, index, &buf,
++				       size);
+ 	} else {
+ 		usbnet_write_cmd_async(dev, cmd, USB_DIR_OUT | USB_TYPE_VENDOR |
+ 				       USB_RECIP_DEVICE, value, index, data,
+@@ -129,6 +135,14 @@ int ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value, u16 index,
+ 	return ret;
  }
  
++int ax88179_write_u32(struct usbnet *dev, u8 cmd, u16 value, u16 index, u32 data)
++{
++	u32 buf = data;
++
++	cpu_to_le32s(&buf);
++	return __ax88179_write_cmd(dev, cmd, value, index, 4, &buf);
++}
++
+ int ax88179_write_u16(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 data)
+ {
+ 	u16 buf = data;
+diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
+index 401c0bed3d28b4b94f0a0cad7509cd7087ef0639..7aab044b73ea6dbcfa73c9d061892a33088b1d72 100644
+--- a/drivers/net/usb/ax88179_lib.h
++++ b/drivers/net/usb/ax88179_lib.h
+@@ -43,6 +43,7 @@
+ #define AX_PAUSE_WATERLVL_HIGH			0x55
+ 
+ #define AX_FW_MODE_179A				0x01
++#define AX_USB_EP4_EN			0x02
+ #define PHYSICAL_LINK_STATUS			0x02
+ 	#define	AX_USB_SS		0x04
+ 	#define	AX_USB_HS		0x02
+@@ -121,8 +122,8 @@
+ 
+ #define AX88179A_VLAN_ID_DATA0			0x2C
+ #define AX88179A_VLAN_ID_DATA1			0x2D
++#define AX_RX_BULKIN_QCTRL			0x2E
+ 
+-#define AX_RX_BULKIN_QCTRL			0x2e
+ #define AX_GPHY_EEE_CTRL			0x01
+ 
+ #define AX_CLK_SELECT				0x33
+@@ -241,6 +242,7 @@
+ 	#define GMII_PHY_PGSEL_PAGE3	0x0003
+ 	#define GMII_PHY_PGSEL_PAGE5	0x0005
+ 
++#define AX88179A_HW_EC_VERSION		0xFB
+ #define AX88179A_SW_REVISION		0xFC
+ #define AX88179A_SW_VERSION		0xFD
+ 
+@@ -261,11 +263,13 @@
+ #define AX179A_RX_PD_L3_IP		0x20
+ #define AX179A_RX_PD_L3_IP6		0x40
+ 
++#define AX179A_RX_PD_HDR_CRC_ERR	BIT(7)
+ #define AX179A_RX_PD_VLAN		BIT(10)
+ #define AX179A_RX_PD_RX_OK		BIT(11)
+ #define AX179A_RX_PD_DROP		BIT(31)
+ #define AX179A_RX_PD_LEN		GENMASK(30, 16)
+ #define AX179A_RX_PD_VLAN_SHIFT		0x20
++#define AX179A_RX_PD_PTP		BIT_U64(56)
+ 
+ /* RX Descriptor header */
+ #define AX179A_RX_DH_PKT_CNT_MASK	0x1FFF
+@@ -290,6 +294,8 @@ enum ax_chip_version {
+ 	AX_VERSION_AX88279		= 0x7,
+ };
+ 
++struct ax88179a_ptp;
++
+ struct ax88179_data {
+ 	struct mutex medium_status_mutex;  /* protect AX_MEDIUM_STATUS_MODE */
+ 	u8  eee_enabled;
+@@ -317,6 +323,7 @@ struct ax88179_data {
+ 	struct phylink_config phylink_config;
+ 	int (*resume)(struct usb_interface *intf);
+ 	int (*suspend)(struct usb_interface *intf, pm_message_t message);
++	struct ax88179a_ptp *ptp;
+ };
+ 
+ struct ax88179_int_data {
+@@ -335,6 +342,7 @@ int ax88179_write_cmd(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 size
+ 		      const void *data);
+ void ax88179_write_cmd_async(struct usbnet *dev, u8 cmd, u16 value, u16 index,
+ 			     u16 size, void *data);
++int ax88179_write_u32(struct usbnet *dev, u8 cmd, u16 value, u16 index, u32 data);
+ int ax88179_write_u16(struct usbnet *dev, u8 cmd, u16 value, u16 index, u16 data);
+ int ax88179_write_u8(struct usbnet *dev, u8 cmd, u16 value, u16 index, u8 data);
+ int ax88179_mdio_read(struct net_device *netdev, int phy_id, int loc);
+
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.47.3
 
