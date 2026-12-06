@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530816;
-	b=k+nzD/1NREcdoWBcPAs9MSz9q09CEJZCCe78ARIDguvYHo/c/bhxkr0OkAPNeGJKKuVA
-	 z93wNGhtTkJ4SC9NC8zl9IIPr9a2L/EJ0sjgCTgj9C+QHwJJzrqTU39hMGYYufIr/uqZe
-	 MXPoyTwjqhfcbeGQGpNtJk+jeD1bUMyew9NJjo/ZzAzr9jAxq0PT79gjET8FPt+YlkvmF
-	 imz7gdxaPVczkQkkjCr0B3ddv8vZTcPnJuoox3b0AeYx/iVlgrZAdA5TvU3H3Q8hqTBI+
-	 hgh5Mo+31Y/sVBgQPV0QV4TNTGpp0BXqFitPdBJLXflw15g4qvTB5rzNmEA5R6BBlUg==
+	t=1796530817;
+	b=fJLyQl0zinFEzrx+TMriyLEWhFy9KtxUjkUu/FyLumJn2whJ8vkBWkAszKpyQXs44Bl8
+	 ekQ44HS1AAKm8Kq+SZpers075gxbW3TTO6UgRTAtlaIKlLGD5v+DUAXK/d8XPSnGZHlQV
+	 RfXwmZ6umidc2/0nN2pMBYO2xM9jkYOu3BoyTrMxL1WS9JKpdWCBhMS4HsAjVizJ/fWEm
+	 +ItSCa3u9t3XXW8PopXJd8oa7ZMkUcsaLXSoWoZbSTADACrh8AzYLAwTAj4qI9b5iK2Cw
+	 03evwQHYta1JUITA7fqTP+NuT5XBYbsnfR3/aDT53WRXcwnAMS+/a7PlsPMB/Rwl5qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530817;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=vvjp+2hOmF/a+noppERTuGL8AjZX1HKaUyfw70GhGls=;
-	b=yVJMvsgfSy+ttKYhWFMsTqk7OViMuPxODcjPNEXMjvsnRLxfqoGKVcvQHJe01MvgCZc2
-	 hHKntX1wgk+yXQYLCFJLR7grlQlC9jQ2Wh2oW4gE0fQQ1GDhZQf/z7Yq6KMbEQpmZO+AG
-	 KZhQkAErid/P0aTDiDGvVYM7k5dvi/nVCoNnEnmzc/4tjD+HH92rxNUNbLN4aHGVRpgO2
-	 ykGT/R6LaP7/p+jRS9k0R4GQ/WrP9vlo5y0F9JO+qcmEO0+uASZcTjBDPTTq0PWpUc4x3
-	 ppapXvLn6YHcPDLJKb82YX812/1FglzdOTJsZwKcummGyaN40qs8EMRSd7jEEIHToAg==
+	bh=u9oKD8xXS5R7FEhMuo/23ZhNiHPQWjCtIFhqWxwF9AQ=;
+	b=ruHDzwZ1mVu/OcUs0HlhQ5P7nD69DhEq9eyBX/DhDpWZ3Qp2hIdBf2i52lbBFpTY6NNQ
+	 WxEpW7a50DU2BkfBDse7kzc50kjg7Gn4sTu2b32IvTGUjnlhdIZiU62Z966/u+PzUKH1m
+	 UuZ8ThedR3jR65PjIXPNzHZWjcG55eYveiucrVFlHVtAUDLqZyXvU7mw2lS5/6bw5vJD9
+	 beJgmRhqx8UE3DzbEEo4emQWWxQ9TpPHVEO8cEmJAyn02rILGhwOvLsETr4K6xORxH3xD
+	 xh2RYGosm4DsGtDPCMhCYj//9lx+JuDGu92JXsQKQgtNJQ+sHVMIPUlpk9Q/Kk3jTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhs87T14;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6GtMCKk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536A7606A68A;
-	Sun,  6 Dec 2026 04:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8599606A321;
+	Sun,  6 Dec 2026 04:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhs87T14
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2051F00A20;
-	Sun,  6 Dec 2026 04:20:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6GtMCKk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631C31F00A1D;
+	Sun,  6 Dec 2026 04:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796530815;
-	bh=vvjp+2hOmF/a+noppERTuGL8AjZX1HKaUyfw70GhGls=;
+	s=k20260515; t=1796530817;
+	bh=u9oKD8xXS5R7FEhMuo/23ZhNiHPQWjCtIFhqWxwF9AQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Dhs87T14KbRlygSsxaRP3euga3bOXCLyxWDGds9LcY0p7rmODPM9Yxa4bRvJfwQsN
-	 mnvEvizkOMrwth+hS09USWMmehhEcn2Oe0uiFo+DwSLLjk/YZMx0ANEoUKmuRz4omG
-	 XKoQTNl00Uf7ARZ3kxGkJGVi6W2veDuy6oMiWXDDrdZ8MHdIBTAlNZupOpE61GOGol
-	 zihqaFGjVLDnBKi/5oTI2g+BP/S6Kg6tvT14+Ds1bHShQUjX2MFdXPp+F9p+rDCJyT
-	 zAZYsWdccH9ZfDDQ+CDz0TLCUar939ZkE2zlewapOXrxf7XWcGAxCrfENd30RMgxHk
-	 cZqZeQ9D5Wf+g==
+	b=n6GtMCKkLGANhlRXFpE7EwZeWPBytPB7FSm7iHupyZOurTqPVg7nbHrNx3dUBLLSM
+	 P59o3+hx1eTDfo42JHZf5k59KkK384jLmOiXQiXraCB5n9WiqlS3IpwfBiE1pCany/
+	 uJO5afvwWCvBQrT70wVEPWt5iSTXk/DjaRoeD2ano48U/b0SgrPsHa0xNojjmZxHyG
+	 6Gx753d8hfJAN38snUiViq0cTcLW4OvRxCWuvEzaMI0I2Sj6uQjz2CEL6W3SNfeOW9
+	 Y+9aBdAUBg6HDMSn6YuOCcygALllsr/zkUIwVXSVFvEUuCOYhfU+6qZTBuiW6FmpWu
+	 jJfyBmhK9WyBg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD03808236;
-	Sun,  6 Dec 2026 04:20:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A713808236;
+	Sun,  6 Dec 2026 04:20:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-motorcomm: shutdown
- hook
- and Wake-on-LAN from S5
+Subject: Re: [PATCH net v2] net/mlx5e: Report a down device as -ENETDOWN to
+ queue
+ restarts
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179653081439.2477196.13316243298222188132.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 04:20:14 +0000
-References: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
-In-Reply-To: <20261130101700.1715598-1-magnusleatti@kernelriot.com>
-To: Magnus Leatti <magnusleatti@kernelriot.com>
-Cc: me@ziyao.cc, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- saikrishnag@marvell.com, g.nespolino@gmail.com, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+ <179653081590.2477196.18103818571859064679.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 04:20:15 +0000
+References: <20261201155304.1437280-1-bjorn@kernel.org>
+In-Reply-To: <20261201155304.1437280-1-bjorn@kernel.org>
+To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, sdf@fomichev.me,
+ dtatulea@nvidia.com, almasrymina@google.com, linux-rdma@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 07:16:58 -0300 you wrote:
-> YT6801 accepts "ethtool -s eth0 wol g" today, but ignores magic packets.
-> This series makes S5 Wake-on-LAN work. My patches here touches only the
-> glue.
-> 
-> v1 called stmmac_suspend() from .shutdown and Yao rejected that [1].
-> This is the design proposed by Yao, remove the device at shutdown, reset
-> the chip and let it arm itself.
+On Tue,  1 Dec 2026 16:53:03 +0100 you wrote:
+> Unbinding a memory provider from a queue of an mlx5 device that is
+> down triggers the WARN_ON() in __netif_mp_close_rxq(). The core asks
+> the driver for queue memory before it checks netif_running(), and
+> takes only -ENETDOWN as nothing to restart, see commit 34f71de3f548
+> ("net: avoid false positive warnings in __net_mp_close_rxq()").
+> mlx5e_queue_mem_alloc() refuses a device that is not open with
+> -ENODEV:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3,1/2] net: stmmac: dwmac-motorcomm: remove the device at shutdown
-    https://git.kernel.org/netdev/net-next/c/3f8cb720740a
-  - [net-next,v3,2/2] net: stmmac: dwmac-motorcomm: support Wake-on-LAN from S5
-    https://git.kernel.org/netdev/net-next/c/4cc65f8c010b
+  - [net,v2] net/mlx5e: Report a down device as -ENETDOWN to queue restarts
+    https://git.kernel.org/netdev/net-next/c/87898ec64ca3
 
 You are awesome, thank you!
 -- 
