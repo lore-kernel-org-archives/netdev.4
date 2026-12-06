@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796565970;
-	b=lIhyHmYiVICZdq1/BHI4TMcYRkyA2oKcp8OJRylXVBN5zdQlr/tQURMPMSagSOaMKk8B
-	 KpFImWzqmWX1/r/iBPtH1RipLCWiZZhAmAkI3/agZl6r3kW3v+2dezF5S/GWu7vH68rfO
-	 RqJUwUR/mlxiPFhRHtaARIJMv+hQ5AZt1JjqAXmdwkTFx4sJ8KYy42JDeti0KYNHXtrYm
-	 FE7Y99LHndZ/Vl8tWdwT9v2rOBhKRl70qE9802mFg85u9YG2V3pYDvRl2QLS/grJLgwoM
-	 8/j1PJFHuHPGV++KW8hm9IANy+BUbpw4BAilzKh5G75L/aOGVcmwg1w7pHVfH5/uPtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565970;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796566051;
+	b=TKPVRI8lUrQUnOjVLI6WvDe2RDnNukVEzrTqMh5wWSJbRww5IFChwrG2FzfgKjw/7E2/
+	 RIoNmVZnZ0ttwZXGq9eMdVJXR/dWYM8BMbom+rdbB5DjhG53jZhI8uw7qvNo4+F2qYK2y
+	 XWpwpbRhnGxmvkiduyfEn0jYGY8G8YrpwF1i3KQCa3JXuHlVPoXbjHWRXWxgpxjDHfhr3
+	 0HI1z8921KChzqC8dYJdbOSiybzhYre2wY5DXMQ4+qaGazhsU+2FXEoTZOPPWa5u0CIeF
+	 XsJhpJnBbj3SkYBGJS/vO+EbvvEqvc/k0JYPSbViTi3Gc2CwA6fm7l2aP/LYJGkcbTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566051;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
-	b=YmdA6y2PwBFUhsPtI9V3bEPWLYHud8RbujE1HNCA4YaSS2ZCAP0GPzNaFSDHx7tkDRDK
-	 22XJOe8lsrA3+MVe+4JN2ZCZ0cHshXyJx2yhNEVK2XOp2AcD9DPTEZxYb207tRP/TaDM7
-	 q/iv0tH5O0oTKzl22WI9KywkaPTvZSwpYnrfFb/UCFNi8pkFT7ClcPoq3m3c+cOK7XPCH
-	 w6OSkdymieanPqWEhUQ/2HKeND+9lX16RfGUQ47FjOzM4TnEAa0h5kPobwTJErcFJ/tvN
-	 xBoPeb6QarXjnMfQO9DbO0leUwW+gS47uiwgafBlLkTw2AT7OjLxC9wg20F18Vt+A/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w0KO6t8qMbelUppWskK1lJv2CL1BPjhuSa0JQMjUYOA=;
+	b=ptj77vFv9gZfLKYeV1H4DeO3ASJSoPOd3mjgWDAnwgfqJi8ZKenASz6EYscQsqhe1LUh
+	 uBrrYGEqUjYrQPJhXWVEEF7Qnqmzu8BiJS54HsZpn5snwlKRpIV6j3t+1Lv1KFMwCMXEB
+	 uM7AppTIOfdz22gCALZVjZj3/R3lSVzxxGZ/qXesdHYSTP2iLmG4HeJZZudmCgXXLrOjA
+	 fO03ypl8nqpEt4Yn9ZCEEJpN6jvNk8PcKIc5xeH+4LLdhkFaVm8Rt2wr6lIq1SGrCBls0
+	 FOwyt6+OaQwzMdHjVhzJb8pw2KEwKrxa5P4d5Nf6EqxYf+Iud08LsLX29Qppc8961Rg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o+VpXbSb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xs5WYPY/";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6951606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6951606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9BC606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E9BC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o+VpXbSb
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so3507458a12.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:06:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796565968; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hbGWtTBU9EPYB42pPvKbFBWwpyCIbgvVvPC4cJ1bbtzJpbYNYm6CkMpKAcYUt5LpuI
-         igMGRmiND1AHwJvZzDo5OiU9fTGf2x8C9GKLGi7YWncLIYof4zyLkOqQjizIKINqHtcl
-         YsO6CdLx3l2KmP33GeIvtOaQhxOzl6me5lCCGg5Z757u5VKDHIGw3axH8bacoQ/SYsvW
-         6mE0Eu2LBWUoBPBM1b691fdLYSF6ssa/oEW0sewy1+2gdb+591+BcfE3LPscChmArt4o
-         Qtim0UBAom4t/iLtMFBaZ0U1csuc9Ve0MdDLl2vT6/bokYB8CMmG6T8aIagBAt4VXEOi
-         PLCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
-        fh=apVYY/yNOIlXggW50cv0DGgRyLXnlWoKFbTn0yN0uzI=;
-        b=hfWl9q5QhzqLbzyF5j5Dn7dX8AH4Ew88UaCj+hhixbVVTwh8FGaJp8LpPsRUGetPzq
-         sGlCmtBTDxFRGWag/Nvt5MK6sYjorxBFMhx0oCMmhqwWcQtBZMlYZaWUB69PbiVEOoUH
-         Nz1tYagE3i4KrhNFGu+oiE2Bw1Pp7sSzLIGucwPPd+HTk6e5FZ3vjje4JFeNKNmv0+iP
-         nWVzau5RAJy0NpKDqi6w4vnXyO22mNc7PT9iySV2gEpPXrN91i80mUXHQR5gBIh+08HN
-         yc6EJ85Vm1q1GvtWkMT0DsfSMtgL3q8hSMXbxHZSPBthJRyiaQXkcvSlRqdLSGjvTO8p
-         zzwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xs5WYPY/
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso28420475e9.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:07:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565968; x=1797170768; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
-        b=o+VpXbSbyn7yNK68Or3wWZKuKpj3aqR3x3Rg7vRHgUpyrXAX3OyQWWHU2u8RMbUAwP
-         xBw5FcqczAz7hGoyREfERxgmMvVb79QyckOARzHzdVoPk+v5wNy4F3/cEVHj5SuLqD1Z
-         NZibBWtCmAl9+X15EZBb1s80CRsGR6u6v+f578hXIdbJd5+a/EIW/pdVX4kCftoGFR8q
-         9uIBbWpqvEQjlHzPMhqZIQ0v6nyQT11TuQHIhfuqzZ1lVyDxR2bOxpCEXbe/7tMNLbLx
-         kBmPC0iXXPSAYPzHGm85HifWs4zNIYXsBl5R0bfsoeL86bk//ee7DWG7xekUegi9YoIN
-         Cqzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565968; x=1797170768;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796566048; x=1797170848; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pmSCOJ5Z8+cxUwkvc5hNgU5ROcWlDgQKGoWB8zoh7sI=;
-        b=Tu/dbTJTKmW79myRlP6r+jbSAkkISS+Z8wUlopy6FfYhAHmyEMgtiSliUrbMj8J+zc
-         6hmRDrRZcS7delFteBbTFQO7AWFtV1vS6HjMBOVyN07j4lS4LRsrNSmZOLoh9MVxOSTz
-         bnWe+PprrsN4Jx9hb5Jo2wg407k7aIyC0rx/C6ebHzvr97AKlMJwCSRYBHyvgXg+jSXk
-         Pr3hurWwUXLW5mVaRn+qV6IzMVXr/WHeyc083WOPA93KAI4cr36d6DfCEko8cD8wemEM
-         JD7iA4sqiWPqWqxs9RxkQ0+DieH8EAiWSgV6hxgH+j+3R1AJm/4IU34kqJZrcSnEq1Yl
-         7Hbg==
-X-Forwarded-Encrypted: i=1; AL+hErEkLtsOlIBClGedrNVBm5Wm0iM6MdKjhT7b6KhnvEqklNL+exI3pGclvQw+lNIszfpKUGqX1kA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfn2LbN6eZF1HwMXd9HXBkjKW7jkgLYifGLwDuKlNLpWTr8iJo
-	sgaD18gX064GK4V3MxHrnJpYX7K3HUAl7iDuapRDQq0Rp0IFnH95I6vRGHddcEMVFg3GvVvuz6P
-	MdfcdGd4FmMBzPHiIN1FBBjEMJzLu/Nw=
-X-Gm-Gg: AZFdTZdaPppWwl/yti25lU3i6qwUL/dwEnLqcCoPcxHRI5Y1TusuWuRQ9JHv48AQ3DS
-	u5nCVp5w2wAvmOWbKCv6w6hFx7B6RzS9d1GaBWwxdZPu3/yUXhmxslJbips9BqndfgktQv8tEZc
-	s3WaP5xSEg37o+YqWjTyht/ULHw0mQYyau7/i7IoSHAXtjlmb3HKRIRb/cQwhScFfT0QXG1WR7F
-	1UBCeLdQvXjdGGTYHsZhIFkmo+BJ+2Svb2aCOyPBE0ZDahZVm1aD+woWl4oYer01RJ8h+Kf2le1
-	7KDaxbKPBGM9O0JGCSjdfJD/LU5m02xs7Vdfr26nRczGbRCdoMGE2ZMjoQTVoXxwNEY1fJPNxj9
-	/L+N6tfVZyZjcml/KSWZjDBEO4nDrmuSkPTN/FgJaIZUz6zRvmPqecRW49wf1epEq756cw3dSgb
-	OYoSziwFijnqj9T9xhcZwmaLw=
-X-Received: by 2002:a05:6402:24a2:b0:6b7:f00e:5e56 with SMTP id
- 4fb4d7f45d1cf-6bcc04e33f1mr4541298a12.1.1796565967977; Sun, 06 Dec 2026
- 06:06:07 -0800 (PST)
+        bh=w0KO6t8qMbelUppWskK1lJv2CL1BPjhuSa0JQMjUYOA=;
+        b=xs5WYPY/f/T2BH7dW2VrsyjG3KK8Z8msFaBLpVJrEgavh8e1fgrRGSPZzMhwEOzcHW
+         U+ij+yWYicxtnGk9GwWhJ8KVc7gXf9l7DPCWh966scgpVSpJ994/QcoP/tXTO9LDMIo/
+         lcaFc7CIyPnzQtbpwvJNsrpE2bG32jg+mfk6+peRX1clOVCM+xgGjDuw1E8uYH1CIo5T
+         3QtqBKWlVizgQ4P729J28mIKfhJml4NPpa4RsKsbuhY3XPInbjh+vRY67tju5WJVJZtd
+         T5OzCoS2anxmWl2smnxuuefsJMHUmJK6M4x/yW25g23yuDJkgivNNiHp10gW8WreR4TL
+         h9Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796566048; x=1797170848;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w0KO6t8qMbelUppWskK1lJv2CL1BPjhuSa0JQMjUYOA=;
+        b=oiv+VPkep4kQgslunDNbAsHC3UBcxevQ9FuwUTuCGm3jsUFPWHOCBikAGbaxnCmohT
+         nUNatLq6KHup7JP+Qj9txtSJHQ55kOd9NGMGZ8FHL5bauwcQgPOsLdl3h59qlEpRaass
+         GE93iLhr3e59nBpbNdH/g1axBIIb7dpow+Nz0Jbby+E2ZWDpnOs5sJSW7NG/UlLG+iqB
+         /ueJkU+KaVrMCpS7xu2v+N35SrlGbCQZlnmbgTcQ4P75MSsqpCxv54ddETm3AJUh60Az
+         BqRTydv/ECX6yFC5I4hbyu9CXfhIsr4RTX1Xok7w2cBNUby8yY3ZuPmTRLm9qvOQ90Pk
+         wmUQ==
+X-Gm-Message-State: APuU4Z/Y/ZCYjICUiQSb6NpN5nZLjb5sz9Y4VlGO18+oE0k+DQJNi9NY
+	F5x30K5WMEp5mv8gBJIxX8wFWto1uehXhWi3CIvGQQFGAC7UAPyJ8oAB
+X-Gm-Gg: AZFdTZeMiW+BRs8CbWPoFwVWkYvid+xl5vXeytM3+QWyIuAXLwbNPOMbddLA2Bl0TIs
+	XAGhejEeG3+Q/Njhko+koXYYeRG7ttr76lUu3MvMQu9ZSKH7dCEsL9BQ0SxFn3WeWSiqkIkiBEz
+	cabPKQiFHrGcxlOTELDieD+ovPN5kBBIg32fVqJhnQGLDvKOY8hgINjveIAlh3WLTeW24MyzM0j
+	wrTY7867AIwtB5Uz3MImWJH2Nnyc6dM/sj/SHrEUNRj+m0PVuvhHp4zWXW8zJ11taD5P3D5LG5a
+	thL6YzFbGNIGJFg6k9yjlAidRnmiFFH/vAcfyUZICPjA1AdePHMJf3VkmDMVPBEWc5MFnNLPHeo
+	8lga+f0/eMFrivIvBw+HzNIucecngmjuluFuvX9RFOaSrG5U+cAkEoGkFGK4zW2Y9ixZlGliit8
+	MpdBfqIZM1nA9Ri9nlTGNM5ujrfGQpjvNmNzj32Q+er+z+/132/sxsvan44DUpqlkRto12QEZ4Q
+	a9YL4F3Ri+h/9XopTQ7eUB5mfxWSrIw1+bcXhRAQYUN7ilGMDHpm9aUQEs63dUT7a6MrOMoZtGN
+	/Aym6FSxu3qEC9Bo/pb+ecSX48SkKyi69WVU/Uz2gjc7e+XaJETzOVfjx6jGT+SYPAmIZbxSJK0
+	GndRXGRrQ0IRh7e0RURDW/HJbRSIS+JXl3O+k5Jlf2eyI3d+jEX9Bou7WeklU56GaeOrTIMqwFw
+	==
+X-Received: by 2002:a05:600c:3544:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bbeb8bf627mr152496165e9.28.1796566048235;
+        Sun, 06 Dec 2026 06:07:28 -0800 (PST)
+Received: from dpawlik-thinkpadp1gen7.rmtpl.csb ([46.205.218.238])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285924sm223802215e9.6.2026.12.06.06.07.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:07:27 -0800 (PST)
+From: Daniel Pawlik <pawlik.dan@gmail.com>
+To: kabel@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk
+Cc: netdev@vger.kernel.org,
+	willemb@google.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	petr.wozniak@gmail.com,
+	maxime.chevallier@bootlin.com,
+	olek2@wp.pl,
+	szymon.datko@gmail.com,
+	Daniel Pawlik <pawlik.dan@gmail.com>
+Subject: [PATCH net-next v7] net: sfp: probe RollBall bridge with one MDIO read before the PHY probe
+Date: Sun,  6 Dec 2026 15:07:11 +0100
+Message-ID: <20261206140711.2753350-1-pawlik.dan@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,210 +110,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204093408.1391147-1-pawlik.dan@gmail.com> <179646526871.3146.3818479234866295749@kernel.org>
-In-Reply-To: <179646526871.3146.3818479234866295749@kernel.org>
-From: Daniel Pawlik <pawlik.dan@gmail.com>
-Date: Sun, 6 Dec 2026 15:05:56 +0100
-X-Gm-Features: Aa3M54oToDsMFlAu52iCbKgk4S08UprFW_ESpY2lYSh83MoInjroMnnHZCOshhk
-Message-ID: <CALC2Apj7c6yQLjhNZmstH8EDZ0ynPh2wAi1nEbaah0bAav5mfA@mail.gmail.com>
-Subject: Re: [PATCH net-next v6] net: sfp: probe RollBall bridge with one MDIO
- read before the PHY probe
-To: netdev-bot+sashiko@kernel.org
-Cc: kabel@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, willemb@google.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, petr.wozniak@gmail.com, 
-	maxime.chevallier@bootlin.com, olek2@wp.pl, szymon.datko@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> Can this turn a retryable probe failure into a permanent one?
+Modules without a RollBall I2C-to-MDIO bridge time out on every RollBall
+command, but the quirks for such modules force MDIO_I2C_ROLLBALL. The
+PHY probe then retries 25 times at ~21 seconds per attempt, i.e. for
+over nine minutes, before the module links up without a PHY. Each
+attempt runs from sfp_timeout() with rtnl_lock held, so for the whole
+window every rtnl user on the system stalls in ~21 second chunks,
+including the state machines of other SFP cages: in one test, pulling a
+module from another cage was only processed after the current attempt
+ended, triggering a WARN from phy_error_precise().
 
-Yes, thanks. f333eb1ccd33 ("net: phy: Map C45 probe read errors to
--ENODEV during bus scan") landed after v5 was reviewed, so -EIO no
-longer matches the full probe. v7 returns -ENODEV for 0xffff, -EIO and
--ENODEV, and fails only on other errors.
+mdio-i2c reports a RollBall command timeout as 0xffff, both for a
+bridge that is still booting and for a module without a bridge. Do one
+cheap MDIO read of the PHY ID before the full PHY probe and return
+-ENODEV on 0xffff: the existing 25 x 1 s retry loop still protects
+slow-booting genuine bridges, but a failed attempt costs one read
+instead of a full probe timing out on every register.
 
-> This isn't a bug, but should this have a Fixes: tag?
+The ID register is used because phylib ignores a C45 MMD whose ID reads
+all-ones when matching drivers, so a PHY failing this check could not
+bind a driver through that MMD anyway. This relies on the PMA/PMD
+identifier, which Clause 45 makes mandatory, being readable once the
+bridge is up, as it is on the RollBall PHYs seen so far, such as the
+AQR113C and RTL8221B.
 
-No: the module never worked without the stall, so this is not a
-regression. Andrew asked to drop the tag during the v2 review.
+Read errors are handled like the first read in get_phy_c45_devs_in_pkg():
+-EIO and -ENODEV mean that nothing answered and are retried, any other
+error fails the probe and is logged.
 
-pw-bot: cr
+The trade-off is a shorter window for a bridge that stays completely
+silent: the retry loop now gives up after about 45 seconds instead of
+the ~9 minutes the slow probe accidentally provided. The RollBall
+fixup allows modules to block PHY access for up to 25 seconds after
+insertion, so this should be sufficient.
 
+Tested on a Banana Pi BPI-R4 with a bridge-less "OEM SFP-10G-T" rev A
+module and a genuine rev 02 module with an AQR113C: the rev A module
+links up at 10G 57 s after boot instead of over nine minutes, and the
+rev 02 module attaches its PHY as before.
 
-sob., 5 gru 2026 o 11:07 <netdev-bot+sashiko@kernel.org> napisa=C5=82(a):
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] In sfp_sm_probe_for_phy() (drivers/net/phy/sfp.c), the new
->   RollBall pre-check turns every negative result from=E2=80=A6
-> - [Low] The commit fixes a user-visible bug but has no Fixes: tag.
->
-> --
->
-> net: sfp: probe RollBall bridge with one MDIO read before the PHY probe
->
-> This patch adds one MDIO read of the PMA/PMD PHY ID register before the
-> full RollBall PHY probe in sfp_sm_probe_for_phy(). A 0xffff result return=
-s
-> -ENODEV so the existing retry loop runs again, and the full probe no long=
-er
-> times out on every register under rtnl_lock. Any other negative result is
-> logged and returned as -EIO.
->
-> Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@=
-gmail.com/
->
-> > Suggested-by: Marek Beh=C3=BAn <kabel@kernel.org>
-> > Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
-> > Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.woznia=
-k@gmail.com/
->
-> [Severity: Low]
-> This isn't a bug, but should this have a Fixes: tag?
->
-> The RollBall probe path in sfp_sm_probe_for_phy() and the quirk that
-> forces MDIO_I2C_ROLLBALL on the bridge-less modules both come from the
-> same commit:
->
->     case MDIO_I2C_ROLLBALL:
->         err =3D sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
->
->     SFP_QUIRK_F("OEM", "SFP-10G-T", sfp_fixup_rollball_cc),
->
-> That commit is:
->
-> Fixes: 324e88cbe3b7 ("net: sfp: add support for multigig RollBall transce=
-ivers")
->
-> Without the tag, stable trees may not pick up the fix for the multi-minut=
-e
-> rtnl stall.
->
-> > diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-> > index 915156743701b..1253beba53d7c 100644
-> > --- a/drivers/net/phy/sfp.c
-> > +++ b/drivers/net/phy/sfp.c
->
-> [ ... ]
->
-> > @@ -2263,6 +2264,21 @@ static int sfp_sm_probe_for_phy(struct sfp *sfp)
-> >               break;
-> >
-> >       case MDIO_I2C_ROLLBALL:
-> > +             /* mdio-i2c reports a RollBall command timeout as 0xffff,=
- both
-> > +              * for a bridge that is still booting and for a module wi=
-thout
-> > +              * a bridge. Retry after one cheap read instead of a full=
- PHY
-> > +              * probe, which times out on every register under rtnl_lo=
-ck.
-> > +              */
-> > +             ret =3D mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROLLB=
-ALL,
-> > +                                    MDIO_MMD_PMAPMD, MII_PHYSID1);
-> > +             if (ret =3D=3D 0xffff)
-> > +                     return -ENODEV;
-> > +             if (ret < 0) {
-> > +                     dev_err(sfp->dev, "mdiobus read returned %pe\n",
-> > +                             ERR_PTR(ret));
-> > +                     return -EIO;
-> > +             }
->
-> [Severity: Medium]
-> Can this turn a retryable probe failure into a permanent one? In
-> sfp_sm_main(), only -ENODEV is retried:
->
->     ret =3D sfp_sm_probe_for_phy(sfp);
->     if (ret =3D=3D -ENODEV) {
->         if (--sfp->sm_phy_retries) {
->             sfp_sm_next(sfp, SFP_S_INIT_PHY,
->                         sfp->phy_t_retry);
->     ...
->     } else if (ret) {
->         sfp_sm_next(sfp, SFP_S_FAIL, 0);
->         break;
->     }
->
-> So any negative value from this read other than 0xffff, including -EIO
-> and -ENODEV, now moves the module straight to SFP_S_FAIL.
->
-> Before this patch, the same failure on the first RollBall read went
-> through sfp_sm_probe_phy()->get_phy_device()->get_phy_c45_ids()->
-> get_phy_c45_devs_in_pkg(), which maps -EIO and -ENODEV to -ENODEV:
->
-> drivers/net/phy/phy_device.c:get_phy_c45_devs_in_pkg() {
->     ...
->         phy_reg =3D mdiobus_c45_read(bus, addr, dev_addr, MDIO_DEVS2);
->         if (phy_reg < 0)
->                 /* Like get_phy_c22_id(): returning -ENODEV doesn't stop =
-bus
->                  * scanning
->                  */
->                 return (phy_reg =3D=3D -EIO || phy_reg =3D=3D -ENODEV) ? =
--ENODEV : -EIO;
->     ...
-> }
->
-> On -ENODEV, get_phy_c45_ids() then tries MMD 0, and it returns -ENODEV if
-> that read fails the same way. sfp_sm_probe_phy() then hands it back as a
-> retryable -ENODEV.
->
-> -EIO looks reachable on this path. i2c_mii_read_rollball() maps only a
-> poll -ETIMEDOUT to 0xffff and passes other errors through.
-> __i2c_transfer_err() returns -EIO on a short transfer:
->
-> drivers/net/mdio/mdio-i2c.c:__i2c_transfer_err() {
->     ...
->         else if (ret !=3D num)
->                 return -EIO;
->     ...
-> }
->
-> drivers/net/mdio/mdio-i2c.c:i2c_mii_read_rollball() {
->     ...
->         ret =3D i2c_rollball_mii_poll(bus, bus_addr, res, sizeof(res));
->         if (ret =3D=3D -ETIMEDOUT)
->                 return 0xffff;
->         else if (ret < 0)
->                 return ret;
->     ...
-> }
->
-> Adapters such as i2c-algo-bit also return -EIO on a data NAK.
->
-> A single transient -EIO on the first RollBall transaction could happen
-> while the module MCU is still busy or coming up, even after the password
-> write in i2c_mii_init_rollball() has succeeded. Would that leave the
-> module in SFP_S_FAIL with no PHY and no link until it is reinserted or
-> the netdev is brought down and up?
->
-> The v6 changelog says the -EIO return matches "as the full PHY probe
-> does", but for -EIO and -ENODEV the full probe returns -ENODEV and is
-> retried.
->
-> To match phylib, could this return -ENODEV for 0xffff, -EIO and -ENODEV,
-> and keep the -EIO/SFP_S_FAIL path for other errors only?
->
-> > +
-> >               err =3D sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true=
-);
-> >               break;
-> >       }
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261204093408.1391147-1-pawlik.dan%40gmail.com
+Suggested-by: Marek Behún <kabel@kernel.org>
+Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://lore.kernel.org/netdev/20260624084814.20972-1-petr.wozniak@gmail.com/
+
+---
+
+Changes in v7:
+- Treat -EIO and -ENODEV from the read like 0xffff and retry, as
+  get_phy_c45_devs_in_pkg() does since commit f333eb1ccd33 ("net: phy:
+  Map C45 probe read errors to -ENODEV during bus scan"); fail only on
+  other errors. Returning -EIO for every error, as v6 did, would move
+  the module to SFP_S_FAIL on a transient error (Sashiko AI review).
+- Keep Andrew's Reviewed-by from v6: the change is limited to which
+  read errors are retried.
+
+Changes in v6:
+- Handle a negative return from the MDIO read: log it and return -EIO,
+  as the full PHY probe does, instead of falling through to the full
+  probe (Willem de Bruijn).
+- State in the commit message that the check relies on the PMA/PMD
+  identifier being readable once the bridge is up.
+
+Changes in v5:
+- Replace the revision-quirk approach of v4 with the generic check
+  suggested by Marek Behún, using the PHY ID register per his and
+  Andrew Lunn's review. This also drops the sfp_strlen() move from v4,
+  making this a single patch.
+
+v6: https://lore.kernel.org/netdev/20261204093408.1391147-1-pawlik.dan@gmail.com/
+v5: https://lore.kernel.org/netdev/20261125165417.3422927-1-pawlik.dan@gmail.com/
+v4: https://lore.kernel.org/netdev/20261121091235.1447291-1-pawlik.dan@gmail.com/
+v3: https://lore.kernel.org/netdev/20261120063756.3677554-1-pawlik.dan@gmail.com/
+v2: https://lore.kernel.org/netdev/20261118221450.1764790-1-pawlik.dan@gmail.com/
+v1: https://lore.kernel.org/netdev/20261116093605.294365-1-pawlik.dan@gmail.com/
+---
+ drivers/net/phy/sfp.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
+index 915156743701..0018e92d0663 100644
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -2249,6 +2249,7 @@ static int sfp_sm_add_mdio_bus(struct sfp *sfp)
+ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+ {
+ 	int err = 0;
++	int ret;
+ 
+ 	switch (sfp->mdio_protocol) {
+ 	case MDIO_I2C_NONE:
+@@ -2263,6 +2264,23 @@ static int sfp_sm_probe_for_phy(struct sfp *sfp)
+ 		break;
+ 
+ 	case MDIO_I2C_ROLLBALL:
++		/* mdio-i2c reports a RollBall command timeout as 0xffff, both
++		 * for a bridge that is still booting and for a module without
++		 * a bridge. Retry after one cheap read instead of a full PHY
++		 * probe, which times out on every register under rtnl_lock.
++		 * Like get_phy_c45_devs_in_pkg(), treat -EIO and -ENODEV as
++		 * nothing answering.
++		 */
++		ret = mdiobus_c45_read(sfp->i2c_mii, SFP_PHY_ADDR_ROLLBALL,
++				       MDIO_MMD_PMAPMD, MII_PHYSID1);
++		if (ret == 0xffff || ret == -EIO || ret == -ENODEV)
++			return -ENODEV;
++		if (ret < 0) {
++			dev_err(sfp->dev, "mdiobus read returned %pe\n",
++				ERR_PTR(ret));
++			return -EIO;
++		}
++
+ 		err = sfp_sm_probe_phy(sfp, SFP_PHY_ADDR_ROLLBALL, true);
+ 		break;
+ 	}
+-- 
+2.56.1
+
