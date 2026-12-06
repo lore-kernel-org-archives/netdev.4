@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796528409;
-	b=RsH7o7kLjrrdDg372XQwL9ZwT5iDhLJ457POxspt29CaG2bmszOQZ3QBxCiUd9y84iGE
-	 cj5WEOXsoioQl8KcF/nswPkzn7Bz5oYNN/zTsb7MDWM9a0oeorHfCrLwqmSqzRqU/BqjP
-	 N7U/sjjL9mvE2ynEY3aGp8lcenou0rvVQjq9fXw2y4XGQgP1KplTxGVkuQ0oH6vLWCPX8
-	 jIJIWkbt23S72zPgwIdI49XqbzWUHRtL8pmRBwG01iW4U2k+GZ9D61L7NPTDgR6JwyECy
-	 l/brxaWoHF1Cc5LKJlgEn9zT5YgFAE5KByAUse2GcutOfqvuNGF2TV2UN/tL7La0dcQ==
+	t=1796529247;
+	b=NNMkI4EFaQMnTIWCzKNagHTXOngIvi7Xg5zn3ApJLX/OPfdZO/ON6xvNfoIoq7PA4i86
+	 c10XveXXEcH5t6kX4oGXubpHHb0N9Jx6GseVMoboJkfZF87M3oDQid4tkrHMEOzb/2tNK
+	 FootvZn7/9sgbL0qr5+STLWOMPMKhyrpnTUZLAmtp6kQm0ZJFmVO4xzHN2PfY9k83vLhM
+	 C/oz0E0IjWUbm38WrcOOd7VZBn0gT2jsOjc1PJJtAjAjfsqMkbMH8OHwREW2BBbQD55yU
+	 mHJBzTdiLKIQdYZrFBkmPiJ2R/BKaKxtQd4QzZgXrjW3D1vz/NcA8QbLiMRReC/iIWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796528409;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=FLXiGMx+LFNytzxFC2MjK/VNSfPA8bXajtis/BRotmE=;
-	b=IUitePyKO+Y8ySZaWCJvzWHKEOLhZ8r8rAMZ7WcWoZU84uW8ShbpnfArodaXWg5zs+eD
-	 pjW4142cDu9x5jxTod82fRnP98870t2K9M+c8Fv7d6acinZ2jcZ+CIHqb9LI/4h3/JBE7
-	 pJ+3vTGc5egCVHF8FABTNcMnN7W4ny5X0Od7SaC+ULyIJRmJimi5NSw3jYxlzOLSp6kaR
-	 wavJgGENi3KgllD0jtDQ42OpiSbSnUgv4WWwdEZ2F7SCtFOBLTmyWsXZ7fK8X9X7Xg0on
-	 TZUux+BOiS6hkJ2yuujQpUI+i8s+gJO55t/vXoD2mEi6YVYg3YqT7MJsDlPrgllfLAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796529247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=C4KStiHTQ2qg/vGHdpfA48kZ7RveZ7zTCwE8DfhGNGU=;
+	b=Ehp3oW43/Apn+G5tlYb53wh7FZLqdlG6rvC3xCrdo/Rbg6+ByDp77V1VBQoXiqam1B2+
+	 vstptqZsAsqoRdtOGBivv+vhyyG/EUvY1w3oafvOTgIyAkM9iIcLcDaxkXQHfo/TvlGYh
+	 nrmfoAk1ilN71/2pfEthw/GRzniV8GvTrYkqoLr2rSVJJ2xg8P1a7zzGtksvdsSiU/AXf
+	 TUB5kCRlbwZ4QhYMzR6FMqbR0GX6nuumPFfWhwng9XQsqgVN/9DUOy/MWqRla5oCBupDH
+	 ars/o3d+UR7LgHbIkDjPZkcZTNTr5ymA/DYkw2CKp3F5mTYruK4WNUCY3XrEQDfBA8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgiIjplj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyDJEvXe;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA23606A335
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84D0606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:54:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B84D0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgiIjplj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329C71F0093B;
-	Sun,  6 Dec 2026 03:40:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796528409;
-	bh=FLXiGMx+LFNytzxFC2MjK/VNSfPA8bXajtis/BRotmE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HgiIjpljiQSrNbAeERKiuNUQczg2w5hyKcRhIEfQE3mH4ppyPr03B8Y+4NKI73emZ
-	 eHPsXG9i42jHEk9gdSoKTcRmV7dVxwN/v9ZebOIHE+MG5z6rEbF6g0wjLUOKtgBVnx
-	 2ehzizmPUWTmBrVyv9GvJ7dE/QbPWpI5yeGSgKnq0+Z9iLVihWtSqcImeEA5UOkRSl
-	 VrawR6eH8tph0v4qgcrJW77m6CTIYNvw0AKEmB33Y85JNeA6f1Jk53nWLIbg4tVqV0
-	 9AKE1Gcti6xCORYZvMSthBAvrAEPYcHR/7PSefcp7bKN+4cQxxNGXJEyoVajkdKVXW
-	 lx0/iPvyoSbrw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 28E9E3808236;
-	Sun,  6 Dec 2026 03:40:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyDJEvXe
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a7d3639f5so368600185a.0
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 19:54:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796529245; x=1797134045; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C4KStiHTQ2qg/vGHdpfA48kZ7RveZ7zTCwE8DfhGNGU=;
+        b=HyDJEvXeAqiT/h4picVfxXkP1XUa73P3SexoKFRhO25AxHR0Sd6In3JTyvHkM2KWVA
+         H7MXZG9QiKpYoUCCBJESFqtv0ZzuRz5Y8l0PNL1m/AwL6PosnJEuP8IGTU1GIQUM4Lg6
+         c8RRoi0wyzccsnBYOqmKUUDbnhqKYT5AFdotBaNPr2z9cPeZGf8YSylZjMa30iLSf087
+         5WSiB80mwmjflj8lwgR5FwZmrZWoQ1xLnfaKYsSA0MUmX959NX6NcSt+cMrC0d7GV3o+
+         Adqt95lyAataqqlIHXSiekXN3tWNRlTeoXNueNSVMra5Is0rgTh5fWhx8RBX5MqYDRsP
+         nRHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796529245; x=1797134045;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C4KStiHTQ2qg/vGHdpfA48kZ7RveZ7zTCwE8DfhGNGU=;
+        b=kwos5J408hDF9Wporroeal7eCTAsuoalkxm1bdOSSm49qgeHxjJcI6pn2q8139Oyvq
+         1yXxf9kL14J0v0SZsNpBbAGXTp6XG9Az0yOilkMdwXLj+PsW7dJ2hl4WThK8NTiCHcY8
+         nI5HjeCMO/nkfMG1c+lLi3iqNIx1ZYUZFcTVlVM9hbJqDLVRCx6gkAO09XxLLFEG+I78
+         LYnitxdoMnlYwS6wQ4nW+92SeuvGJupEqdJ+UvpDGNK57oJRdTPu/rJzSpPrEZ9OYy+d
+         cBeCfnqcpfsGXHHa871/ieDNncMshmdkGTL7IrF0Jqf9NH7DwICtaU22NQq0oPI8fLGA
+         pvdQ==
+X-Forwarded-Encrypted: i=1; AL+hErFyTAu3ELaEtJhJT65/WX9rbGeYdYYuP/fAX7n9mGElAlT84BsOC/bAfs+hzfL0TIHe8nAoEl8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/m+76Xi2wBE/D12pFiMz4WyJQlGoDiynSDRMOg6MjkDekhUPld
+	6D5KlkvO3OCQVWHcEc8lXoLC2eBVjZAC77Hu0wy9h0MgbtoFpDGDcDHbTC3+BkoINNYJELHTGIs
+	jpyjfOcVnww==
+X-Received: from qkbd20.prod.google.com ([2002:a05:620a:31f4:b0:93f:2a4f:d0f6])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2b9a:b0:945:d7a8:c5f4
+ with SMTP id af79cd13be357-94a82f21aa8mr977523585a.62.1796529245277; Sat, 05
+ Dec 2026 19:54:05 -0800 (PST)
+Date: Sat, 05 Dec 2026 22:54:04 -0500
+In-Reply-To: <20261128165206.3248835-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,44 +77,150 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: wwan: iosm: return the callback result of
- synchronous tasks
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179652840790.2468365.382373962628908669.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 03:40:07 +0000
-References: <20261127034849.11770-1-davidlwesten@gmail.com>
-In-Reply-To: <20261127034849.11770-1-davidlwesten@gmail.com>
-To: David Westen <davidlwesten@gmail.com>
-Cc: netdev@vger.kernel.org, loic.poulain@oss.qualcomm.com,
- ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- m.chetan.kumar@intel.com
+Mime-Version: 1.0
+References: <20261128165206.3248835-1-julius@bairaktaris.de>
+Message-ID: <willemb.2b0286434221c@google.com>
+Subject: Re: [PATCH net 0/6] net: dsa: offload_fwd_mark on unbridged ports,
+ bridge numbers across switches
+From: willemb@google.com
+To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	"=?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?=" <alvin.sipraga@analog.com>, Linus Walleij <linusw@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Pawel Dembicki <paweldembicki@gmail.com>, 
+	Tobias Waldekranz <tobias@waldekranz.com>, Daniel Golle <daniel@makrotopia.org>, 
+	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hello:
+Julius Bairaktaris wrote:
+> Patches 1-3 are about a frame with offload_fwd_mark that reaches the
+> xmit of a port which is not in a bridge. Patches 4-6 are about bridge
+> numbers, which DSA hands out across all trees.
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+> 1-2. vsc73xx-8021q and sja1105: a frame received on a bridged port keeps
+> offload_fwd_mark through a tc mirred redirect or mirror, or an nft
+> netdev fwd or dup, to a standalone port of the same switch, and the
+> tagger calls br_vlan_enabled() on the standalone port's bridge, which is
+> NULL.
+> - Trigger: a local administrator (CAP_NET_ADMIN) adds such a redirect;
+>    then every frame that a remote host sends to the bridged port and that
+>    the rule matches oopses the kernel in softirq. Less often, a port
+>    leaving its bridge while a frame the bridge marked is queued for it.
+> - Reachability: vsc73xx-8021q or sja1105/sja1110 with
+>    CONFIG_BRIDGE_VLAN_FILTERING=y.
+> - Impact: kernel oops (NULL pointer dereference); with the race, also a
+>    read of a freed struct dsa_bridge.
+> - CVSS 3.1: 4.4 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H (the redirect).
+> - Workaround: no redirect, mirror or netdev fwd from a bridged port to a
+>    standalone port of the same switch; nothing short of the fix closes
+>    the race.
+> - Patch 1 frees struct dsa_bridge after an RCU grace period and reads
+>    dp->bridge once wherever the datapath reads it; patch 2 makes the two
+>    taggers send such a frame in the port's standalone VLAN.
 
-On Thu, 26 Nov 2026 19:48:49 -0800 you wrote:
-> ipc_task_queue_send_task() is documented to return the callback's
-> result, but returns 0 whenever the callback succeeds.
-> ipc_protocol_msg_send() uses that result as the message ring slot that
-> points to its on-stack response, so a timeout clears slot 0 and leaves
-> the real slot pointing to the returned stack frame. A late reply then
-> calls complete() on it:
-> 
-> [...]
+> 3. tag_dsa: the same redirect makes mv88e6xxx's tagger send the frame as
+> FORWARD on behalf of bridge 0, i.e. from switch device dst->last_switch,
+> port 0, instead of FROM_CPU to the port.
+> - Trigger, reachability (mv88e6xxx with dsa or edsa tagging) and
+>    workaround as for 1-2; impact: the frame goes where the switch sends a
+>    FORWARD frame of that device instead of out of the port; no crash.
+> - CVSS 3.1: 2.3 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N.
 
-Here is the summary with links:
-  - [net] net: wwan: iosm: return the callback result of synchronous tasks
-    https://git.kernel.org/netdev/net/c/0bb7528278b6
+> 4. A switch gets a bridge number above its own max_num_bridges when
+> another switch, with a larger limit, numbered the bridge first: an
+> mv88e6xxx (up to 31) or mxl862xx (48) tree beside a sja1105 or vsc73xx
+> tree (7) and eight or more offloaded bridges give the tag_8021q switch
+> bridge 9 in the VLAN of bridge 1, so two bridges share a broadcast domain
+> in that switch.
+> 5. On 32-bit, an mxl862xx switch can take bridge number 32, past the end
+> of the one unsigned long that tracks them, and set_bit() writes past it.
+> 6. A bridge spanning two trees loses its number when its last port in one
+> tree leaves, while the other tree still uses it; the next bridge then
+> gets the same number, with the same sharing as in 4.
+> - Trigger (4-6): a local administrator creating bridges with ports of
+>    those switches; reachability: the switch combinations named; impact:
+>    frames of one bridge reach the ports of another (4, 6), memory
+>    corruption of the adjacent variable (5).
+> - CVSS 3.1: 3.4 AV:L/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N (4, 6);
+>    4.4 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H (5).
+> - Workaround: fewer offloaded bridges than the smallest limit (4, 5);
+>    do not remove the last port of one tree from a bridge that spans two
+>    (6).
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> All six were found by an LLM review (Claude). 1-4 and 6 were reproduced
+> in QEMU (x86_64, KASAN and lockdep) with dsa_loop given the tag_8021q
+> ops, a second switch in a second tree and per-switch bridge limits (a
+> test-only change, not part of this series), on veth conduits, one run
+> each:
+> - redirect: tc ingress matchall mirred redirect from a port of a
+>    vsc73xx-8021q bridge to a standalone port, one frame sent in the
+>    bridge's tag_8021q VLAN: on net 28a371228 "Oops: general protection
+>    fault ... KASAN: null-ptr-deref" in br_vlan_enabled() from
+>    vsc73xx_xmit() and tcf_mirred_act(); with the series the frame leaves
+>    in the standalone port's VLAN;
+> - leave: two ports with a 400 ms netem delay leave the bridge with 20
+>    broadcasts queued: on net "BUG: KASAN: null-ptr-deref in
+>    br_vlan_enabled"; with the series 18
+>    of the 20 leave in a standalone VLAN and dmesg is clean;
+> - edsa, the same redirect: on net the frame leaves with a FORWARD tag
+>    (first tag byte 0xc0); with the series FROM_CPU to the port (0x40,
+>    port 2);
+> - two trees with limits 31 and 1: on net the second is handed bridge
+>    number 2; with the series its port is bridged in software with "Range
+>    of offloadable bridges exceeded";
+> - a bridge with one port in each tree, the port of the first tree taken
+>    out, a new bridge created there: on net the new bridge gets the number
+>    the second tree still uses; with the series the next free one.
+> 5 is from reading: dsa_loop has too few ports to reach 32 bridges.
 
+> I used Claude (Anthropic) to help write these patches.
+
+> Julius Bairaktaris (6):
+>    net: dsa: free struct dsa_bridge after an RCU grace period
+>    net: dsa: tag_sja1105, tag_vsc73xx_8021q: read the bridge once in xmit
+>    net: dsa: tag_dsa: send a marked frame of an unbridged port from the
+>      CPU
+>    net: dsa: do not hand a switch a bridge number above its limit
+>    net: dsa: do not take a bridge number past the end of the bitmap
+>    net: dsa: keep a bridge number while another tree uses it
+
+>   include/net/dsa.h           | 14 ++++++++++++--
+>   net/dsa/dsa.c               | 17 +++++++++++++----
+>   net/dsa/port.c              | 21 +++++++++++++++++----
+>   net/dsa/tag.h               |  4 ++--
+>   net/dsa/tag_8021q.c         |  6 ++++--
+>   net/dsa/tag_dsa.c           | 14 ++++++++------
+>   net/dsa/tag_sja1105.c       | 21 ++++++++++++++-------
+>   net/dsa/tag_vsc73xx_8021q.c | 14 +++++++++-----
+>   8 files changed, 79 insertions(+), 32 deletions(-)
+
+
+> base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+> --
+> 2.53.0
+
+
+Patch 1/6 (RCU lifetime for struct dsa_bridge) and Patch 5/6 (bitmap  
+upper-bound
+check before set_bit()) are sound on their own, and Patch 4/6 addresses a  
+real
+cross-switch limit bug. However, the series is NOT ready to merge:  
+independent
+verification against netdev-net/main confirms two non-preexisting High bugs
+(Patch 3/6 leaves non-PVT mv88e6xxx chips broken; Patch 6/6 leaves  
+cross-tree
+bridge-number reuse broken whenever a tree with max_num_bridges == 0  
+precedes
+another tree in dsa_tree_list, and the same dsa_bridge_num_find() defect  
+also
+breaks dsa_bridge_num_get()/Patch 4/6), two non-preexisting Medium bugs  
+(Patch
+2/6 bypasses SJA1105/SJA1110 link-local/PTP handling on !bridge; Patches  
+2-3 do
+not address RX offload_fwd_mark leaking across tc/nft redirects onto bridged
+ports), an inaccurate Fixes trailer on Patch 6/6, and bundling of two  
+unrelated
+DSA topics targeting post-rc4 net.
 
