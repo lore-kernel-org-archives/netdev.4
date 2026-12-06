@@ -1,94 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796546464;
-	b=brrhWHU3D/8zZyNHhwPFK4EUT2pwDq/gFc2baQFvYdDdw0bcabZZwxI6xPT/+DwJ/LSB
-	 2Yyv1n1SgFDdlCrnlk2mT3dUhQ0qvs8kcAa8o4ZvPtGs7PtZhL+QHPZgxkDgvI94H/GL/
-	 JcZALMfcaqzjTiVxInqoPKRZ1xIM6cjKVcp2r86BHudMEXrhTb8Z7KUe16sp2kgSv2npe
-	 E6k7nnQBXvKXpmQqrE0rDJ+IXjyYksxUze5hOhdXTIRCfvNupZSTHQ036yeR/mdVAnNBl
-	 /RmStXRcJ6Dse8Jv0Ln6TmvUvfCA5LFKJPRygAv1sDtkvL87TEJYrcrKxJHRBkjWIcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546464;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
-	b=chvHY49+jUj/9FM39Ql0mRfJLfuG8RzkOG/68YbTRdyjx9F+Jz3Yd9/qKKslJmkb56mg
-	 YDabA/0M/MFzAH7dh9CqTf/N3q3a+AB7LRm2O2wW+rnR4wTaGnhxnmpvT12o5AawE5HyS
-	 QWRewcKfLOdglvHogfJT/dXbXHrWEhb/cSDo5/R6nITBXbg8rqQYpRlrAtdNCWpNoGoyQ
-	 Q1nvCq21IWjv3lccJaouU6G5JciAXvNRaQErDxkuZcdkQ7ujovjjkZgcKAbpynBMZN/ve
-	 iqJPSiKpgr6HGikTUrb5SgMsD1DPvrVFiiz+7i/Qy3hIGK2dvs7r/O+ENY/o+7gB0Lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XduL9VB3;
-	arc=none smtp.remote-ip=209.85.222.97
-Received: from mail-ua1-f97.google.com (mail-ua1-f97.google.com [209.85.222.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796546667;
+	b=sOSyDH+1o0bIERoYAPafyIt91sooWOcsNxEunK63E7iIIJcWuEXQIlM3zQi/ZZ+gb5cC
+	 RStNujRYE2rrP+ATjFm4shGJ7JQwbAWmvvlwcqDFu+KGW8iid8bbJC1i0nw1ng5mnagvL
+	 yuKILqoSg3jLncwLkEZcqIvX2yn2bdjKmXtr93moYfRyo0uXgMH5oPMBIclshBe9yx1jC
+	 stUb6msVCA7KQ4JGyOz7YkMjTXg2dZdfgz/b0HJRmwi/fSRgXBYD3JdbZCksQZlaXOv/Y
+	 Yeu0UVw5ydarbt0/AlzEuiYabsGT/BDKpIJuwUY2jw4M8uHdHVV9KCWErGeWCL1dorg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546667;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=n6IYrCoPqAlEUqD7IzDfKgNRgZFgtam3IwLjLUsu8TU=;
+	b=fTuENGMjrbVzNmOSvpSiS6eNKIHHqh/ym6dO7hfe8ohh01VnknrPJ1sCorS2wCsDtW6g
+	 xg8fS+6zFQb2CFAlPxaJF9RoHXpXMtd9ns+/olm5Oi6aXtdORnGA9g5OucRii6yWpqbpU
+	 3tYqYaKaENI3sEso9ghjeI8bWE5hA3PxZRQxsZcc4q14Imil+q/vriYGqc4aIykvBUI2o
+	 gcMQgKuRY4FVbN+PeTl6Eyz5qkoeZeS2J1Til3XsUBQrUTnzFvRlNeKdSnM2X0DtbB/3Z
+	 ce7Y4xXvKlNrTvfR3Hf/1JOzgBJ4YI+xvQnFBbsn/DpV4MenOah0APARvk7gjVkwLZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MbZMGkB+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E5B606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E5B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62562606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62562606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XduL9VB3
-Received: by mail-ua1-f97.google.com with SMTP id a1e0cc1a2514c-9906a5410f5so2867678241.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:41:04 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796546463; x=1797151263;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
-        b=C3WaQx8H5GGnzFU7/lytO+F7Lz05lXvRR789D9UjJKoR1cfCwiGD5TmXXnKPg7C19X
-         xnr4oPxCdgwnK8oZplLUvMy5POM94nF2oxvdJ0Nw9NM84+2S3sEHyRvk9q/TL1Jo9FQ9
-         YsXrHUOcrWRVADQEoZrxAZYPGnm+zvV1zukjPePnUAn7o0ouQmQmoXikAUY8MRdAgvU7
-         /PbMR+oMrtjmIBd6W+iGxdJ9hyldjy/sq6qvDQefSivg7eHQiT9VGFVyW4gqy40LiEYj
-         P32d7xk+Pn/2p1wuO9WAnzFuE/mNrrby6l9fgijPX3MKJj1Zah+S8IJ9+0o8WxW+AB0O
-         WYRw==
-X-Forwarded-Encrypted: i=1; AL+hErFjMrbCEQF9d4pwNMd/Gx9UmR7wtER45vePd9ux1Kxnq82zjv8NbPfoBBm0j52mqbWzpJH418o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJfvWFDcV78gomFbMCdu9mkr6xquWzFT+tQLerBADOIhqcZKqy
-	/ENLmQLLxRblJlC5k3UDkhmcp9DS4NiVoUmEimyvAiyI0Mu0oGNP9W7lK9sYE2mIBQXCj3WpzJ0
-	NdtL13k7b37D1p4w0huI4ymVnE/2zsCv13cbgOoPghDQmDLKOfW2LmxWasxgBnWewVeuBwOVMwu
-	YEfogDI+heBLaqSG8iWmCEqBulTmPPFqRlBNPZl8M337v0xsfGlwvrXXv7Tx7Us9ItSAE8XvUbt
-	1GIxMqVZw==
-X-Gm-Gg: AZFdTZfET72LAZQvFUDTkEPyV5z11BzleYfAZM7JR2y8rTVUZ9r1df0h1c9WH9rqlol
-	b+S0KrsSFSCeCj/WrZuEJ8vajAi7/UgfInkeu2yWYMX7gjrrw0Xh4zaTdHtf9DdcV1AfvlWsXPT
-	+CtRwE5R0WtbnWRtgvko1CPtmvCzvvCu5CTnuXic7pTZN/UoAVIshXIku3EJLnKiTPSIEGIVsv+
-	ZxVBA5rb727jC1DxubeTO+vRkKucxTpZrl1dzGxDcL4VnHRD1wkgPTOew8s/Mbu22REgDodHNwM
-	494hFWA6jTihRBKOhPXQs9WX9azo+a2cCQ6YOrPV/lGcs92DTrDj2Gj4yqACt9H74HNJTirKmCU
-	CNMkKGMmUcXxLkxxaxQY/OKzNtamDe9b0TDGMMRAU0ciTltVR6ZvluU32DuKb+di6j5nlUAhywI
-	dR2VeG1619QKe7r2aBLOotdCuBCUjceA7CpQ==
-X-Received: by 2002:a05:6102:1627:b0:7d2:d876:fb3c with SMTP id ada2fe7eead31-7dad6af1691mr7164638137.35.1796546463116;
-        Sun, 06 Dec 2026 00:41:03 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id ada2fe7eead31-7db19165965sm1054137.26.2026.12.06.00.41.02
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 06 Dec 2026 00:41:03 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc01d48a1bso2643884137.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MbZMGkB+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796546462; x=1797151262; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vRAZr56K7VrFzcHfFTlAbsubxDesqIMihwfciU+uxZo=;
-        b=XduL9VB3+iNJASMFpFQMRpRiF+J7NSpYQVkYZNaJ3w8qGB5+3j404hpSA5jQ68v+Nw
-         N0GHkZwRawySJeBM5pt/sk1xKg+3RtDR1fVdvqcxKkgVQJAdSgMzgBQCu3f8sZpJ9CNU
-         ZL3PFM9/7P4TuzmpNvTyEmSYyOvL40q80qcyo=
-X-Forwarded-Encrypted: i=1; AL+hErENM77Z+zzMXZRt0AFFb+fAB5cFjhftqdXPb4j9iqG4zG/heESUEXU0QoRjq96wvzOqLsByZAU=@vger.kernel.org
-X-Received: by 2002:a05:6102:2921:b0:7b4:db17:bca4 with SMTP id ada2fe7eead31-7daec7c4580mr4014260137.9.1796546462442;
-        Sun, 06 Dec 2026 00:41:02 -0800 (PST)
-X-Received: by 2002:a05:6102:2921:b0:7b4:db17:bca4 with SMTP id
- ada2fe7eead31-7daec7c4580mr4014251137.9.1796546461972; Sun, 06 Dec 2026
- 00:41:01 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796546666; x=1828082666;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=n6IYrCoPqAlEUqD7IzDfKgNRgZFgtam3IwLjLUsu8TU=;
+  b=MbZMGkB+dVVVbkvOuL1g0C3gBHroot6QKhp4D9qdkqZ/OpYtIkPJTeAD
+   DsG4OaNRm8SfsmAFBgE/JU0wcuj7Rb2hojKF+KGFKbs9SFNCaqXr09b0P
+   K+CdJ9H7aeB0A0GIiV3IavXOeQoSYfHg8GX0sZor8MU6cmhi9P7AOakZJ
+   ZAyaXxDnh0SJsx22/jbXoIagAdVp5pxd7uQrRd8C/85iHG+elR1cNTcps
+   rpxSLuSR6SYclrwg4Fh+7RYTdvdO2DpPHOmFA9LnXis5dK09WYYinXlYT
+   mFiS2Jr9KFpAMCLaED8Sb9x6S3YxuKX7dIrQoSlkWMND94DQW6t2kbvKh
+   w==;
+X-CSE-ConnectionGUID: 4uOB83LsRuKX3TLt9qwMUA==
+X-CSE-MsgGUID: JYVuoXLZTyGMQRf0OyOyng==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5398278"
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="5398278"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 00:44:25 -0800
+X-CSE-ConnectionGUID: NmD+QtItQwepKikHiCdKPA==
+X-CSE-MsgGUID: mc2FE/GtT+mvdgmnsl4TEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,81,1794902400"; 
+   d="scan'208";a="16214534"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 00:44:25 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 00:44:24 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 00:44:24 -0800
+Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.31) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 00:44:24 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Yf+dnnDXajgtj8iR6fy5OZMqCANWSLctcEzohAyhqCf8NH7u2S/OHlDOSJLwGuMiH8eaaGwDDruDWe8zkayttihPQaLPvYKbwwjWjGBBVl6ipHA+UDvU+FuMEuMCZ2qr33uxNxPMfoF69ulSffKJPQF1o4qFthvFXlQRcSD/36vTNrmcWcXHxpkmnSSwQnhqhQQ1sC2a5uP8SQYmufOWXIm9O14cmoSLG+Ax4T3xaA1sguubpcOZdHUd/SPRa/x6DnOMPflbDkuPQ7yrrtqDMqASVVK0xA+3+JnVrHthaTRFiH5j8jGqSEAJgaa6H9EjsLd18MvE7rrKJ6uWIFbwOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n6IYrCoPqAlEUqD7IzDfKgNRgZFgtam3IwLjLUsu8TU=;
+ b=F8DLCY+pkEyFElXbEeDpYeszX/KxXVZqsqSSubNBQeowGTE7Sv7ZUxPAqO0ghluYDIS+27sBuHG4X/FTpXl4TsJ3HAi+OHI1xLO/T0ahJwUrYR+aS+Do93GKaO9qprp/izEn1S8G+4wykgYdlgxfuL5k8QoWI2fjvw9yXiHfFp60koGTzfe7lRMf85SAwxVaqUAM9CWMyJ5vKTN+GPBfG1b9+/aCkQ3kHL4lfKgMhI2tg0PmUBFXJczrHUvV9zJWqIRIcGzf0L+JWGMfgG7UZQ1yfS5qeiDXc1e5Vfuv5uOr1nEw2qbPRI2y7Hd+yuqFRBJBE9xuJEi9oC70FJ8iVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ0PR11MB5630.namprd11.prod.outlook.com (2603:10b6:a03:3bb::6)
+ by PH7PR11MB6055.namprd11.prod.outlook.com (2603:10b6:510:1d3::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 08:44:13 +0000
+Received: from SJ0PR11MB5630.namprd11.prod.outlook.com
+ ([fe80::79de:af84:3b43:84e3]) by SJ0PR11MB5630.namprd11.prod.outlook.com
+ ([fe80::79de:af84:3b43:84e3%4]) with mapi id 15.21.0662.007; Sun, 6 Dec 2026
+ 08:44:12 +0000
+Message-ID: <f39721e8-5944-4c90-95fe-9ce0c03636ac@intel.com>
+Date: Sun, 6 Dec 2026 10:44:04 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/4] igc: Support ACPI-based MAC passthrough
+To: Andrew Lunn <andrew@lunn.ch>, <netdev-bot+sashiko@kernel.org>, "Chia-Lin
+ Kao (AceLan)" <acelan.kao@canonical.com>, Narpat Mali <narpat.mali@dell.com>,
+	Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
+CC: <anthony.l.nguyen@intel.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <edumazet@kernel.org>, <andrew+netdev@lunn.ch>,
+	<willemb@google.com>, <netdev@vger.kernel.org>, <paweldembicki@gmail.com>,
+	<pavankumaryalagada@gmail.com>, <sx.rinitha@intel.com>
+References: <20261203005042.348952-2-anthony.l.nguyen@intel.com>
+ <179634646953.3146.945938889144604548@kernel.org>
+ <671f03a5-8708-42fd-8ee1-2b63ed36d4a4@lunn.ch>
+Content-Language: en-US
+From: "Ruinskiy, Dima" <dima.ruinskiy@intel.com>
+In-Reply-To: <671f03a5-8708-42fd-8ee1-2b63ed36d4a4@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL2P290CA0026.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::13) To SJ0PR11MB5630.namprd11.prod.outlook.com
+ (2603:10b6:a03:3bb::6)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,332 +139,154 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201132011.2705569-9-vikas.gupta@broadcom.com> <179648198035.3146.10955388662827175312@kernel.org>
-In-Reply-To: <179648198035.3146.10955388662827175312@kernel.org>
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Sun, 6 Dec 2026 14:10:50 +0530
-X-Gm-Features: Aa3M54o73sTJXVlygJagZgVZimgu0ryTwBsfx_OWq4WIAqSjnpERGFRzCLQI2gs
-Message-ID: <CAHLZf_v1LbAnbtdFVK0rz4SYOoqqJWbXKhWA4QcFsL8i32rDzA@mail.gmail.com>
-Subject: Re: [PATCH net-next v12 08/10] bnge: add NTUPLE filter support in ethtool
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com, 
-	vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com, 
-	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000bd983c0661f3113e"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR11MB5630:EE_|PH7PR11MB6055:EE_
+X-MS-Office365-Filtering-Correlation-Id: db5da4f4-916f-442d-4e6d-08df53751a34
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|10067099003|56012099006|261022113327099003|261022075727099003|261021135927099003|261021121427099003|261022105027099003|261009223027099003|261009221227099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|22082099003|18002099003|5023799004|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: GllcuA0kKg0hBC1v40ToN4w7y7XtX4Pw8oMKIeB079q1uvZVYbjO46EntnqO1JXyijq4AYQ73+cfCD7qQsXhqiGROujJqk57I77YwNOKiEcWzkrOrdKA/593Quq+IGGhah0TkmGt27yE6tr3v1XPwb9KaEGo5DKd0L58ED8cJbG12lO96fYrzvYmxW7kwPjzwhKJEHAhivp/JDbjgMtwe/F9z+tCQEnQHS7dwvsRpv04LLZTcImhJ3UeBwNleaMlsb6f3xk+KL0v7KTrzu0evsdcXICpgD/UQ80wQWhkCx8/DCqL6tAi+QwsGJG/Em5HKgqGVlL0Xe8JrJGRw7aROkPLj/13+4jvBErdzbCVPLEuKXx8hkXr3kmUd/4wiQQdi/sUQ/KFPU86txNJ1/RCogWhj4xCtkdFkbgujDS2pwXGEcawQSlVfWEqM2tT8reYop80TxHiOhLI+FTMcTbT1XWyGaSLXJuD6iGtPEZkaBXUqziAeDr8O11cg/+y67wJ7V07+O9bhICL0IYl3FMnp4BvH0dT98ZvlyYxBKiFgJ+ds0Smx5ez9AVkemGVe1U90sXYi/bOUwLeTHX3EghbVIndEDiBtMN38Xfm/LOrJBBD82g+jyLoxgTImRrOppdLI9AqZrlbaKw9Tyr4a7w0Okwdzn6gsWfo2p3bcy8jc8U=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB5630.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(10067099003)(56012099006)(261022113327099003)(261022075727099003)(261021135927099003)(261021121427099003)(261022105027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(5023799004)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aktDTVpYSHdUSE94TDIwdm13Yi92NkZvZXV1dDljeFhLeFdJc3BYT2NKR2RI?=
+ =?utf-8?B?dTlsdXpoQWJic2R4NHVjRTRna3ZRYkJFdU5UdTN3TlhReWdvMUdoT2VzOU0x?=
+ =?utf-8?B?VVFNZnJaM1QyQ1F6Q3dQWW9iTkp2L3ZRRGEySTR2L1dlM2grd2FpY21RUGJi?=
+ =?utf-8?B?cFUrSU0rS0tFcUExNk1MVkNkalJtbVZRWVA4c0NzRXlCWEhiNWtFb2gxbmp2?=
+ =?utf-8?B?b0luZ0hzMk9hQ1hCaE1POTA1RXBEdFpoM0V3QllIbHRDcDhzVW9HTFh4amtu?=
+ =?utf-8?B?U3JsdDJOYmhCUWFnMzlaODFLdVdOQ2V5MlZpQS82djhrc09ZeWJEdWp1ZElq?=
+ =?utf-8?B?MXJrZTlEUDExOGRzdFJINmFkWkJvakI2RTQvNWlCaUhiczBrMTdsVWM1aXR6?=
+ =?utf-8?B?NTAweFFzeUFKeHc4d29CMlhJYk5DSDhqTkhSOGVxMlZXZjM3NFR0dWpwcktZ?=
+ =?utf-8?B?aTl1bVdqNHl3SE82VmU5eEYxdGpJbzJONVdYS1hORkcyai9STGNtNkMyajE3?=
+ =?utf-8?B?M2t2NXVEdW0va2NlZkg3bEthZWl1UUtaRDdMd0VrazJVNW9mQVFybDlYSkN3?=
+ =?utf-8?B?YjJvYzQ4Qy9vZnJ5OFY5eW9vb2tjTitVbXI3TXhHVGJqK3pybFJZc21vUkxJ?=
+ =?utf-8?B?V2d3czZ4eURDM2NIZmxCV0I3SzlPdGRINkdvM3JWWkZ0RWZzVHBQRUpWNC93?=
+ =?utf-8?B?aHNzczFkcXZVNHVxaWVxR2xZVStER21jWFR4WHVuV09WWnVwa3NtOVdXdjhi?=
+ =?utf-8?B?OUkvdTNHdWd3ZTl5TkF0cFRBdDRURVVnTE55clBpYmNDQTJYS0NxY1lEdmd4?=
+ =?utf-8?B?blVBckdzWHF3MzNaUlhqbFdFRXgrUXdpeTFaTmUvNnFuc3FuTW84anhrWFVK?=
+ =?utf-8?B?bTdEcE0wdmJaSXdNSUNOaFl0akpoTVdDRGFHT1Mvc01SV3ZaTFlYSG5BS2hB?=
+ =?utf-8?B?K256VEduR3ZqUVlBc050U3RVb1pGRDNjTllpOGNHeFNuaFNkT1AyYnh3WVRr?=
+ =?utf-8?B?MS82Zm5tOFd3a2o5dVgyQmp4aEwvcGZVZWtibXVZYkNhMHZGT0Q0T0dQbkNN?=
+ =?utf-8?B?S0lkMHpGcG5tbHlUVU9Ta05Kak1oTUdFc2VCZFQ5dUxWQ2NrL3RHTUI1bFBY?=
+ =?utf-8?B?cmt0OUNHMmRmTEwwRTJ5eXR1bFY3R1NDcDVsRlVNOHFSMnBrb3lYMmowT2FG?=
+ =?utf-8?B?aGVXWGxlUlJCbUI1MlZtbGt6UzkxNkZZdkxEZEl3RkJEQVNZQUNSSm5xRFZn?=
+ =?utf-8?B?STBMWTF1N05mdzBlaGtOS0ZkMldQSVVHM0RCMUY3ZExVanB4SXhDM1R1YzM3?=
+ =?utf-8?B?aVNGSTI5ZDUzRk9UTWJzWEFKNFN0VXhKM1ZoN0JQWURiQUZUeTJaMEd3VmpY?=
+ =?utf-8?B?a0l3cVJwUkVMTGE2TzBTV2dzRE1wYzRKUWRFdU5WWTBPTXQzL0FBZ2NFbEs4?=
+ =?utf-8?B?aWlPbkNRWHRuZjZ2aFNnb21wK3Z3bGdoSzFrY2xONUN0VHNPRFA2QmM3aGIw?=
+ =?utf-8?B?VkQ2dDFXS0RucnF4cGVXUFlNN0crR00rSFBSYlpmQk1GTERiZTNLMnpWUG9Q?=
+ =?utf-8?B?S2k2aHlrYVZPQk1IN3NwbHFoL24vbzRkUWQxaXI4NjFvS21TU2RjQktuOWhu?=
+ =?utf-8?B?akZUZ0hHeWRTSnhVK3dMekNLOElIZ0pkYVRKdHdWRXQzaXgyM1RKbTd6eno4?=
+ =?utf-8?B?b3ZCSEl2Tm1PZFZtcEF1c3dBZ3lFZjhva3hWQWp4UEh5eGFsOTV6bU1XZjU1?=
+ =?utf-8?B?aHVQUnJtdEhwUzBSOWdzb0RXVGhsMGErblRnNy9RaC9CY3p3QWEvTlRabzZ2?=
+ =?utf-8?B?bS9GVkpnaXB0UWtQOWtRS1pibXdZSzEwU0xjc2R2R01RS3ZMWTEvQnJyNytn?=
+ =?utf-8?B?dTFWcWViMlYrRmt5STUraEVNZ0ZYYnVTSHdHaE9NK29KbTdwZHFPcjZlODFC?=
+ =?utf-8?B?VUNsaGJnVk9oWmxnMCtzeXIwTml4VkFaMWVIN0J5b2NWcU1Pejg2dDc4dUI3?=
+ =?utf-8?B?UllkZU8zUnVnK3BSTE1JdXVnY2JWVklvSG5qemlwQzNwWlp3ZFNkV0JKMnhC?=
+ =?utf-8?B?Q0N4eHdlYlZWWHlBSXhXWnV0bnVYRG0zL0pnOFRQWStqNFFISzhDOUJiVGRx?=
+ =?utf-8?B?M0N1Uml0bnZ5SUpVZjdXNWVpSFBZMjJTKzNGTEdQQUxRejRZa3RFMXFpYW0x?=
+ =?utf-8?B?bUdhdlQ2MWVSU3V4R0U0V2Y4ekk1NDNZeThQcFdlL0NhS2hXMTFTZ2Uva2M1?=
+ =?utf-8?B?K2lDUnJmRC8xM3pnRDRxazV2YlNuNk1HZjZRY3dVTG1KczJPRjl3SytvWTNF?=
+ =?utf-8?B?Z3hNUmRYdG1rMWxCRyttVE5LWThEU2QvZ1JWK2hDWldCZGhienpJUT09?=
+X-Exchange-RoutingPolicyChecked: MXtZT6Rs0xWGR14BJ4jP6FFNUqEfRiYfzNnGCPdTx2l0eyIIGInphihnNH7mdPUGSQvPzao0tvnDFMyzU4y1nBTj7SZn5dR6iZb9v2TG7ufIIKayYHp5pzYBzYNDpW+gUbcf523ZS+noJ4HaqB45oZFm/qoOer1Oe2/h69NqdesTtYXLoUdsLx1yKHLiutobNbAJ6o/vfTPoHJHFv99ys4QRjLRMTb3PvnUtJP6aTFyw9opgM9grf/Zezs7tMZhaxZLdGKVj75Pz7SDOuPnL85qJ+7IoVy0pHot+nIW2BejpzoRUR7nxUcUibJMapOwbkbBOo6fhBwOCVa6z8HX2bA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: db5da4f4-916f-442d-4e6d-08df53751a34
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB5630.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:44:12.8793
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GAWYq+zJOuTUL3WQKLzth6TUgsVKs6H1UT5WumdkOKWhok8lcwoONS5eXkOeYY1Ot8nE/SQltXrmYZ6AQ0E30A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6055
+X-OriginatorOrg: intel.com
 
---000000000000bd983c0661f3113e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 04/12/2026 3:28, Andrew Lunn wrote:
+>> igc: Support ACPI-based MAC passthrough
+>>
+>> With this patch, igc_probe() looks for a system MAC address in the ACPI
+>> \_SB.AMAC or \MACA objects when the I225/I226 controller is
+>> Thunderbolt-attached. If it finds a valid "_AUXMAC_#...#" MAC, that MAC
+>> replaces the NVM MAC and the netdev is marked NET_ADDR_STOLEN.
+> 
+> MAC passthrough is a big can of worms with all sorts of corner cases
+> breaking systems. In general, don't do it. If you do do it, expect it
+> to get reverted at least once, maybe more times. That is what history
+> shows.
+> 
+>>> +		if (pci_is_thunderbolt_attached(pdev) &&
+>>> +		    igc_get_acpi_mac_passthru(hw->mac.addr)) {
+>>
+>> [Severity: Medium]
+>> Can more than one interface end up with the same MAC address here?
+>>
+>> igc_get_acpi_mac_passthru() evaluates a global ACPI object with a NULL
+>> handle:
+>>
+>> 	status = acpi_evaluate_object(NULL, (char *)sources[i].name,
+>> 				      NULL, &buffer);
+>>
+>> So every caller gets the same 6 bytes.
+>>
+>> Nothing in igc_probe() ties the NIC to a specific dock. Nothing records
+>> that the MAC has already been claimed, and there is no way to opt out.
+>>
+>> Every probe that passes pci_is_thunderbolt_attached() gets the same
+>> dev_addr. igc_reset()->igc_init_rx_addrs()->rar_set() then programs that
+>> address into RAR[0] on each device.
+>>
+>> Some setups where this would happen:
+>>
+>>    - both ports of a dual-port I225/I226 card in a Thunderbolt PCIe enclosure
+>>    - a generic Thunderbolt-attached I225/I226 adapter that is not an OEM dock
+>>    - daisy-chained docks that each contain an I225/I226
+>>    - an igc dock NIC next to an r8152 dock that also does passthrough
+> 
+> See the worms wriggling in the can...
+> 
+> 	Andrew
+Hi Andrew,
 
-On Sat, Dec 5, 2026 at 8:16=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] bnge_srxclsrldel() in
->   drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c ignores the return=E2=
-=80=A6
-> - [Low] The commit message says user filters "stay in software while the
->   interface is down" and that "bnge_cfg_usr_fltrs() programs them in=E2=
-=80=A6
->
-> --
->
-> bnge: add NTUPLE filter support in ethtool
->
-> This commit adds ethtool get_rxnfc/set_rxnfc support for ntuple and
-> ETHER_FLOW rules. User rules are kept in software across down/up and
-> programmed in firmware again on open. The unicast address filters now
-> share the L2 filter pool with these rules, and NETIF_F_NTUPLE is enabled
-> by default.
->
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/driver=
-s/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> > index 99a69f16a0a62..77edcd564b619 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
->
-> [ ... ]
->
-> > +static int bnge_srxclsrldel(struct bnge_net *bn, struct ethtool_rxnfc =
-*cmd)
-> > +{
-> > +     struct ethtool_rx_flow_spec *fs =3D &cmd->fs;
-> > +     struct bnge_filter_base *fltr_base;
-> > +     struct bnge_ntuple_filter *fltr;
-> > +     u32 id =3D fs->location;
-> > +
-> > +     rcu_read_lock();
-> > +     fltr_base =3D bnge_get_one_fltr_rcu(bn, bn->l2_fltr_hash_tbl,
-> > +                                       BNGE_L2_FLTR_HASH_SIZE, id, 0);
-> > +     if (fltr_base) {
-> > +             struct bnge_l2_filter *l2_fltr;
-> > +
-> > +             l2_fltr =3D container_of(fltr_base, struct bnge_l2_filter=
-, base);
-> > +             rcu_read_unlock();
-> > +             /* The firmware filter is gone once the interface is clos=
-ed. */
-> > +             if (test_bit(BNGE_FLTR_VALID, &l2_fltr->base.state))
-> > +                     bnge_hwrm_l2_filter_free(bn->bd, l2_fltr);
-> > +             bnge_del_usr_l2_filter(bn, l2_fltr);
-> > +             return 0;
-> > +     }
->
-> [ ... ]
->
-> > +     rcu_read_unlock();
-> > +     bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-> > +     bnge_del_ntp_filter_rcu(bn, fltr);
-> > +     return 0;
-> > +}
->
-> [Severity: Medium]
-> What happens here if the firmware fails HWRM_CFA_L2_FILTER_FREE or
-> HWRM_CFA_NTUPLE_FILTER_FREE?
->
-> bnge_srxclsrldel() drops the return values of bnge_hwrm_l2_filter_free()
-> and bnge_hwrm_cfa_ntuple_filter_free(). It then tears down the software
-> filter anyway, through bnge_del_usr_l2_filter()->bnge_del_l2_filter_rcu()
-> or through bnge_del_ntp_filter_rcu(). Those clear the sw_id bit, unlink
-> the list node and kfree_rcu() the object. Then 0 is returned to user
-> space.
->
-> bnge_hwrm_l2_filter_free() returns the result of bnge_hwrm_req_send(), so
-> a firmware busy error (-EAGAIN) or an HWRM timeout can reach this point.
-> bnge_cfg_rx_mode() already treats -EAGAIN from the firmware as a
-> transient condition.
->
-> Once the object is freed, base.filter_id is freed with it, and nothing
-> can release the firmware filter later. At close,
-> bnge_hwrm_clear_usr_l2_fltrs() walks usr_fltr_list, and the node is no
-> longer on it.
->
-> For an ETHER_FLOW rule, could the leaked filter keep steering the MAC to
-> the NTUPLE VNIC ring after ethtool -n stops listing it?
-> bnge_del_usr_l2_filter() would also program a default VNIC unicast filter
-> for the same MAC while the stale filter may still be active. A leaked
-> ntuple filter would likewise keep steering or dropping the matching
-> flows.
->
-> bnxt_srxclsrldel() uses the same pattern. Would it be better to return
-> the error and keep the software filter when the firmware free fails? The
-> last patch of the series still has this pattern.
->
-> bnge_hwrm_clear_usr_l2_fltrs() has a weaker version of the same thing.
-> It clears BNGE_FLTR_VALID before a free whose result is ignored. That is
-> the close path, though, where ignoring release errors is more usual.
+Indeed, my experience also shows that MAC passthrough is difficult to 
+get to work smoothly. That is because it tries to balance ease-of-use 
+and "seamlessness" with generality and "not breaking systems".
 
-We deliberately ignore the free HWRM return values here to keep consistency
-with the other free paths in the driver, and plan to address this as
-an enhancement
-in a future series for other free HWRM calls for other resources as well.
+After trying many approaches, we narrowed down to this particular 
+implementation as one that balances these requirements in a way that 
+seems, to me, near-optimal.
 
->
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers=
-/net/ethernet/broadcom/bnge/bnge_filter.c
-> > index 3ebb3cae4829b..639c36d571f24 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
->
-> [ ... ]
->
-> > +static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
-> > +                               struct bnge_filter_base *fltr)
-> > +{
-> > +     struct bnge_ntuple_filter *ntp_fltr;
-> > +     struct bnge_l2_filter *l2_fltr;
-> > +
-> > +     if (list_empty(&fltr->list_node))
-> > +             return;
-> > +
-> > +     if (fltr->type =3D=3D BNGE_FLTR_TYPE_NTUPLE) {
-> > +             ntp_fltr =3D container_of(fltr, struct bnge_ntuple_filter=
-, base);
-> > +             l2_fltr =3D bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0=
-];
-> > +             ntp_fltr->l2_filter_id =3D l2_fltr->base.filter_id;
-> > +             if (bnge_usr_fltr_ring_lost(bn, fltr) ||
-> > +                 bnge_hwrm_cfa_ntuple_filter_alloc(bn->bd, ntp_fltr)) =
-{
-> > +                     netdev_err(bn->netdev,
-> > +                                "restoring previously configured ntupl=
-e filter id %d failed\n",
-> > +                                BNGE_MAX_L2_FLTRS + fltr->sw_id);
-> > +                     bnge_del_ntp_filter_rcu(bn, ntp_fltr);
-> > +             }
-> > +     } else if (fltr->type =3D=3D BNGE_FLTR_TYPE_L2) {
-> > +             l2_fltr =3D container_of(fltr, struct bnge_l2_filter, bas=
-e);
-> > +             fltr->fw_vnic_id =3D bn->vnic_info[BNGE_VNIC_NTUPLE].fw_v=
-nic_id;
-> > +             if (bnge_usr_fltr_ring_lost(bn, fltr) ||
-> > +                 bnge_hwrm_l2_filter_alloc(bn->bd, l2_fltr)) {
-> > +                     netdev_err(bn->netdev,
-> > +                                "restoring previously configured l2 fi=
-lter id %d failed\n",
-> > +                                fltr->sw_id);
-> > +                     bnge_del_usr_l2_filter(bn, l2_fltr);
-> > +             }
-> > +     }
-> > +}
->
-> [Severity: Low]
-> The commit message says:
->
->     User filters stay in software while the interface is down.
->     bnge_cfg_usr_fltrs() programs them in firmware again on open, and
->     bnge_clear_usr_fltrs() deletes them when NTUPLE is turned off.
->
-> Should it also say that bnge_cfg_one_usr_fltr() permanently deletes a
-> retained rule that it cannot restore on open?
->
-> The rule is dropped in two cases. One is when bnge_usr_fltr_ring_lost()
-> reports that the target RX ring no longer exists. The other is when the
-> firmware refuses bnge_hwrm_cfa_ntuple_filter_alloc() or
-> bnge_hwrm_l2_filter_alloc().
->
-> The rule then leaves usr_fltr_list, the hash table and the sw_id bitmap,
-> so it disappears from ethtool -n. Only a log message is left, and
-> bnge_open_core() still returns 0 after bnge_cfg_usr_fltrs().
->
-> The ring-lost case looks reachable. The ethtool core stops ethtool -L
-> from shrinking below the rings that rules use. However,
-> bnge_reserve_rings() in bnge_resc.c can still lower the ring count at
-> reservation time:
->
->     dev_warn(bd->dev, "RX rings resv reduced to %d than earlier %d reques=
-ted\n",
->              rx_rings, bd->rx_nr_rings);
->     ...
->     bd->rx_nr_rings =3D rx_rings;
->
-> bnge_check_rss_ctxs_lost() already handles this case for RSS contexts.
->
-> The commit message covers the other caveats in detail. Could it also
-> note that rules can vanish after a down/up? This behavior is the same in
-> the last patch of the series.
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261201132011.2705569-1-vikas.gupta%40broadcom.com
+1. It is driven by a user-configurable BIOS setting stored in the ACPI 
+tables. This gives the user (whether an individual or a corporate policy 
+driver) full control over it on the system-level.
 
---000000000000bd983c0661f3113e
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+2. It is tied to a system setting, and not a controller setting, which 
+is how it should be for the seamless experience. The goal is to be able 
+to connect to any docking station in the environment and retain the 
+system MAC. If every LAN controller in every dock has to be explicitly 
+primed for it, it defeats the purpose.
 
-MIIVVQYJKoZIhvcNAQcCoIIVRjCCFUICAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
-ghLCMIIGqDCCBJCgAwIBAgIQfofDCS7XZu8vIeKo0KeY9DANBgkqhkiG9w0BAQwFADBMMSAwHgYD
-VQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSNjETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UE
-AxMKR2xvYmFsU2lnbjAeFw0yMzA0MTkwMzUzNTNaFw0yOTA0MTkwMDAwMDBaMFIxCzAJBgNVBAYT
-AkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBS
-NiBTTUlNRSBDQSAyMDIzMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwjAEbSkPcSyn
-26Zn9VtoE/xBvzYmNW29bW1pJZ7jrzKwPJm/GakCvy0IIgObMsx9bpFaq30X1kEJZnLUzuE1/hlc
-hatYqyORVBeHlv5V0QRSXY4faR0dCkIhXhoGknZ2O0bUJithcN1IsEADNizZ1AJIaWsWbQ4tYEYj
-ytEdvfkxz1WtX3SjtecZR+9wLJLt6HNa4sC//QKdjyfr/NhDCzYrdIzAssoXFnp4t+HcMyQTrj0r
-pD8KkPj96sy9axzegLbzte7wgTHbWBeJGp0sKg7BAu+G0Rk6teO1yPd75arbCvfY/NaRRQHk6tmG
-71gpLdB1ZhP9IcNYyeTKXIgfMh2tVK9DnXGaksYCyi6WisJa1Oa+poUroX2ESXO6o03lVxiA1xyf
-G8lUzpUNZonGVrUjhG5+MdY16/6b0uKejZCLbgu6HLPvIyqdTb9XqF4XWWKu+OMDs/rWyQ64v3mv
-Sa0te5Q5tchm4m9K0Pe9LlIKBk/gsgfaOHJDp4hYx4wocDr8DeCZe5d5wCFkxoGc1ckM8ZoMgpUc
-4pgkQE5ShxYMmKbPvNRPa5YFzbFtcFn5RMr1Mju8gt8J0c+dxYco2hi7dEW391KKxGhv7MJBcc+0
-x3FFTnmhU+5t6+CnkKMlrmzyaoeVryRTvOiH4FnTNHtVKUYDsCM0CLDdMNgoxgkCAwEAAaOCAX4w
-ggF6MA4GA1UdDwEB/wQEAwIBhjBMBgNVHSUERTBDBggrBgEFBQcDAgYIKwYBBQUHAwQGCisGAQQB
-gjcUAgIGCisGAQQBgjcKAwwGCisGAQQBgjcKAwQGCSsGAQQBgjcVBjASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBQAKTaeXHq6D68tUC3boCOFGLCgkjAfBgNVHSMEGDAWgBSubAWjkxPioufi
-1xzWx/B/yGdToDB7BggrBgEFBQcBAQRvMG0wLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9i
-YWxzaWduLmNvbS9yb290cjYwOwYIKwYBBQUHMAKGL2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5j
-b20vY2FjZXJ0L3Jvb3QtcjYuY3J0MDYGA1UdHwQvMC0wK6ApoCeGJWh0dHA6Ly9jcmwuZ2xvYmFs
-c2lnbi5jb20vcm9vdC1yNi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUAA4IC
-AQCRkUdr1aIDRmkNI5jx5ggapGUThq0KcM2dzpMu314mJne8yKVXwzfKBtqbBjbUNMODnBkhvZcn
-bHUStur2/nt1tP3ee8KyNhYxzv4DkI0NbV93JChXipfsan7YjdfEk5vI2Fq+wpbGALyyWBgfy79Y
-IgbYWATB158tvEh5UO8kpGpjY95xv+070X3FYuGyeZyIvao26mN872FuxRxYhNLwGHIy38N9ASa1
-Q3BTNKSrHrZngadofHglG5W3TMFR11JOEOAUHhUgpbVVvgCYgGA6dSX0y5z7k3rXVyjFOs7KBSXr
-dJPKadpl4vqYphH7+P40nzBRcxJHrv5FeXlTrb+drjyXNjZSCmzfkOuCqPspBuJ7vab0/9oeNERg
-nz6SLCjLKcDXbMbKcRXgNhFBlzN4OUBqieSBXk80w2Nzx12KvNj758WavxOsXIbX0Zxwo1h3uw75
-AI2v8qwFWXNclO8qW2VXoq6kihWpeiuvDmFfSAwRLxwwIjgUuzG9SaQ+pOomuaC7QTKWMI0hL0b4
-mEPq9GsPPQq1UmwkcYFJ/Z4I93DZuKcXmKMmuANTS6wxwIEw8Q5MQ6y9fbJxGEOgOgYL4QIqNULb
-5CYPnt2LeiIiEnh8Uuh8tawqSjnR0h7Bv5q4mgo3L1Z9QQuexUntWD96t4o0q1jXWLyrpgP7Zcnu
-CzCCBYMwggNroAMCAQICDkXmuwODM8OFZUjm/0VRMA0GCSqGSIb3DQEBDAUAMEwxIDAeBgNVBAsT
-F0dsb2JhbFNpZ24gUm9vdCBDQSAtIFI2MRMwEQYDVQQKEwpHbG9iYWxTaWduMRMwEQYDVQQDEwpH
-bG9iYWxTaWduMB4XDTE0MTIxMDAwMDAwMFoXDTM0MTIxMDAwMDAwMFowTDEgMB4GA1UECxMXR2xv
-YmFsU2lnbiBSb290IENBIC0gUjYxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2Jh
-bFNpZ24wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCVB+hzymb57BTKezz3DQjxtEUL
-LIK0SMbrWzyug7hBkjMUpG9/6SrMxrCIa8W2idHGsv8UzlEUIexK3RtaxtaH7k06FQbtZGYLkoDK
-RN5zlE7zp4l/T3hjCMgSUG1CZi9NuXkoTVIaihqAtxmBDn7EirxkTCEcQ2jXPTyKxbJm1ZCatzEG
-xb7ibTIGph75ueuqo7i/voJjUNDwGInf5A959eqiHyrScC5757yTu21T4kh8jBAHOP9msndhfuDq
-jDyqtKT285VKEgdt/Yyyic/QoGF3yFh0sNQjOvddOsqi250J3l1ELZDxgc1Xkvp+vFAEYzTfa5MY
-vms2sjnkrCQ2t/DvthwTV5O23rL44oW3c6K4NapF8uCdNqFvVIrxclZuLojFUUJEFZTuo8U4lptO
-TloLR/MGNkl3MLxxN+Wm7CEIdfzmYRY/d9XZkZeECmzUAk10wBTt/Tn7g/JeFKEEsAvp/u6P4W4L
-sgizYWYJarEGOmWWWcDwNf3J2iiNGhGHcIEKqJp1HZ46hgUAntuA1iX53AWeJ1lMdjlb6vmlodiD
-D9H/3zAR+YXPM0j1ym1kFCx6WE/TSwhJxZVkGmMOeT31s4zKWK2cQkV5bg6HGVxUsWW2v4yb3BPp
-DW+4LtxnbsmLEbWEFIoAGXCDeZGXkdQaJ783HjIH2BRjPChMrwIDAQABo2MwYTAOBgNVHQ8BAf8E
-BAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUrmwFo5MT4qLn4tcc1sfwf8hnU6AwHwYD
-VR0jBBgwFoAUrmwFo5MT4qLn4tcc1sfwf8hnU6AwDQYJKoZIhvcNAQEMBQADggIBAIMl7ejR/ZVS
-zZ7ABKCRaeZc0ITe3K2iT+hHeNZlmKlbqDyHfAKK0W63FnPmX8BUmNV0vsHN4hGRrSMYPd3hckSW
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGizCCBHOg
-AwIBAgIMbfHmsZjcB+HruaVKMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNDMzNFoXDTI3MDYyMTEzNDMzNFowgdQxCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzEOMAwGA1UEBBMFR3VwdGExDjAMBgNVBCoTBVZpa2FzMRYwFAYDVQQKEw1CUk9BRENPTSBJ
-TkMuMSEwHwYDVQQDDBh2aWthcy5ndXB0YUBicm9hZGNvbS5jb20xJzAlBgkqhkiG9w0BCQEWGHZp
-a2FzLmd1cHRhQGJyb2FkY29tLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANg8
-iuIMIJTRhFElF5kiGA/iibojGqPcfDgZCPyMvuucV7LpWj77dMx05lOtPOr5ol6QoQf3DzLny2Fm
-ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
-qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
-f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
-oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
-BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
-ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
-AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
-MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
-dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
-dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
-GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
-MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
-BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
-wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
-IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
-KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
-pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
-YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
-qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
-IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
-bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
-dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
-bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIJbuHB2d1jCM
-cqPWEWCkAzZ6+RnRwXoM9ZPruvE2uesKMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIwNjA4NDEwMlowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
-YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBACJsA/jzIUdo0Xf6aS7zH6VEX3QfIA4cNwnWcHgrW42GFYDh
-qOioleLjPbXvIrrTV2wV5h7eLsMT5KmQuUliV57j9QrWZ1rF0JYKPUOKosQ5DmWCCBpENGX+Htrd
-9w4Q1VxoPd5dy+TUiC6s2d5HQUV3tfxiv7ZBgrdJZoMiGIwFfBJ85iCllzoKZ4+5kN40c0gPKcbq
-BSUtF1oBfXiY8DvZbZFdcGb1wgmMxc1T4N5AwKMhhabi1qaVxjlC94FDWSLHBVnXztV9RnVBOUnZ
-hHIcVFpnI/xBWoQIvi4t+fbvLpcXfGgXAGoAdJolTSZaWqeMWK1GVme9SoV04/P1uq8=
---000000000000bd983c0661f3113e--
+3. The ACPI tables have been implemented in this fashion by at least two 
+major OEMs, who are the ones driving this request. The igc driver can 
+thus piggy-back on an existing infrastructure (same one used by r8152), 
+without "reinventing the wheel".
+
+The can of worms you refer to is indeed real. It was spotted by the AI 
+at every step of the review. :) Having considered it, I have still 
+decided to go forward (with the appropriate limitation of checking 
+Thunderbolt docks), mostly because of point 2 above. I just don't see a 
+way to protect against every possible corner case, without making the 
+feature worthless.
+
+The rationale is that it is all guarded by a single setting in the 
+system BIOS. If a user is connecting their system to multiple docks, or 
+docks that have multiple NICs, and intends to use several at once, in a 
+way that MAC passthrough becomes an issue, then the user should not 
+enable MAC passthrough in the BIOS, or else should configure custom MAC 
+addresses for specific NICs (which take precedence over system MAC).
+
+I am driving this patch not because it is some cool new feature I came 
+up with, but because customers have asked for it, and I understand why 
+they want it. I hope I succeeded in explaining why I think the existing 
+protections are sufficient.
+
+Thanks!
+--Dima
