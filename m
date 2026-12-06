@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796516592;
-	b=wfqdCs6WXec1jejWXfLnA7rJx56NnYDuyEi+H895yg18hnGEcgUlucmQWlLRwefAZ1pJ
-	 h0VYAakiuvE0Uur4nXmI+AMol1KJG3XtkSjqU4a7wR6CpsmOpmXw6xgh29FesTkdKPKf5
-	 WrzD0gcZcUZXZ+5p3WxeV8JXkqNqCuj+pExmzZ6d0axoBrWGqFXBJ6dxZ9FTv0rfTSD+c
-	 z0+N8BfLZCJUvPVlPPpZSTxc3arBmzBi9W0Pd/cOrQhZl1Nu9LedIfajMv0kGt7zbBwEJ
-	 wPyzqtuc3jw7aEK4z2gPqK9PoFFYm6c3n1e27DMaw1Jqu0QUoqmiq3M4PispX10qSig==
+	t=1796516594;
+	b=kSxXvDF2s5fNBbPe3tTNapvB/d4BVxX7zoHYzgEKsSMwVehKFhq2hZKcUhXt+WO62PLq
+	 zB+X2DKLYNIdGXpzCOFzZuxjC8hfoAOXqqmMpaGca5CRIo3y3dbTKiZ6Mad+gG071Rzzw
+	 1jdYeZzvytYhwfwco4ShsWEWQ+tHHMtuSs2/I7F3KY0MCj4LuKRGhEUO6Ob88hKrA/jfk
+	 Os+GWrIRCX08jnxm0qnNmMEGNSzNR3gUFqb9cCRbIiuxpDf0J5nQlS+Nuvj78yX85RdFT
+	 kRJNpPpy/5/5fz+vWomtYlqoT9XYLbZuHgIWxvfKSmxsl9ffQhHkXz1E7kbS4NOm37Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796516592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796516594;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yj8lbIQThBmsXKg+cV8jtrZSdxTbknbCiku1aJOuHW0=;
-	b=GWr1Ol+Gpv6moARa7wTphkjfQ2veZ1+IyOKQ9KryV3zouGNcCiJ4ZyT6JwaFCeza2O/9
-	 rU2ejjW32pqrSWgFYK15af/4ZymCTSaZUswUeAREs2/7SGUrB30Ivs2/2fPGu/aid0Dya
-	 /JQmat4yz0P1/uDoYrCCY6cs/5dbQuhoyzzgzL0vt/SihstbxIIWV5j5xB2Je4tQ/0Y0S
-	 IjZ0+arqMTx9dpW+ugx4yP4/tCRw1vx+ZOjcB4DVAHaj2OEC7PCHzrEWWVFX6dQLb3C/k
-	 yShD3D+voD5r4cEgfnf7ls3p8P7vSNnV03u2jwwtnLNvSCCRICyVei4h3xOmgbwfmOw==
+	bh=NwYva9q4YzRo3+YzaMZ4FkDzkv4U9uHnePaaEpBjOe0=;
+	b=xWHOJ30yGIsqz/i/s696Zugy8YA8O1k/6/FQeA+oXCoWjKgWv0O3SDUdPaIyIq4YruBV
+	 hgyx5hYWZ/oZsXCKZInesSdh6esGPJvxwaS8lQPRZLqcLO1gvw2MiiwQ56U9ZIvZ828zI
+	 bICQZWB5qrnt2lcK22obL2rvRbC4Wnj28dUC+1Z++jZQgiQe4YfTIw9x6RaKQm86B4PLx
+	 I8TqlKw2wvqVqCijL/fv6zUdR7Kd2lYMycoYU+GHlaHIKWCwcy0HbKzfnADdDzH8D7XJk
+	 NpitqZLSS8GyTwhiOXOxFHni8uA6I/mUiNiLbWtmx0VnSwmbD6nJbSz9f2wpwrjQBHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl12W5Bq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6gpWszu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4960D606A31F;
-	Sun,  6 Dec 2026 00:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDBE606A31F;
+	Sun,  6 Dec 2026 00:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl12W5Bq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382841F00A12;
-	Sun,  6 Dec 2026 00:23:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b6gpWszu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75391F00A07;
+	Sun,  6 Dec 2026 00:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796516592;
-	bh=yj8lbIQThBmsXKg+cV8jtrZSdxTbknbCiku1aJOuHW0=;
+	s=k20260515; t=1796516594;
+	bh=NwYva9q4YzRo3+YzaMZ4FkDzkv4U9uHnePaaEpBjOe0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dl12W5BqGCTq2ZDJae2nB2ErYUGuOP/5v777kyz/4L8FrUFbSt8R12p7C7DRZmBNz
-	 7/1ykuMmYzzFfFIcAQpPv1A/UsIMaNp5stLwUUeKUQfBMfXMTSACmkMXcRsUhR6p+H
-	 6irHrqzRWASVm9H3OBP+lyfXzNNZfkmu32Fo9LlfBGuyIMma8FlqyOxMOcBpnkm6f3
-	 WZI+SirJHsuaw+K7tsOONneUbA3kXPSL/YwhmmAnikUPWn0N8J/LRZwJNDJAcYN9hO
-	 rHoiNjTjzdm0DpjNBz5oVhjiKByACYOkV8MAmasDyZO2HzZVJEu/SMN+bwnceGLoxb
-	 /Dnaa48t0kRSg==
-Subject:
- Re: [PATCH net v3 7/9] selftests: net: add TLS offload over bond tests
+	b=b6gpWszu0w/lF1EqZu8LfACAjbtsMIeNX2KgCPOfFO2wDZk6t+OV4wECRr60yk9EW
+	 kpPFseNkQq6h1Vf0cUw96fv+B7Z6YDDCPwRKDKXVMXXtSZGwlzLOewK5SvZVl+PBf+
+	 Otp6Vm0mizvJ0J+KIzmb37zp9hm1YwW6YEEWumq9WT71Qrd6Gte/OgPVHpSC0q/pW3
+	 9wMIzw+78D/hQojkzCA9M6sdfZPC9DnX2Nk0HuwLnRe23rhN1b+HgxKsQQf+QRQ70o
+	 s1T9yDfzHu17bOYEawNgxfHgXg98uf6oYDuYRVoDJpwe7qycNR5sCuI+0mOB/LX6XZ
+	 4eO6F1yyAA3iA==
+Subject: Re: [PATCH net v3 9/9] selftests: net: verify that IP refuses to
+ fragment TLS offload data
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, stable@vger.kernel.org, john.fastabend@gmail.com,
  kuba@kernel.org, sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
  pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  alice.kernel@fastmail.im, tariqt@nvidia.com
-Date: Sun, 06 Dec 2026 00:23:10 +0000
-Message-ID: <179651659076.3148.8947258780575987752@kernel.org>
-In-Reply-To: <20261204235642.36653-8-rjethwani@purestorage.com>
-References: <20261204235642.36653-8-rjethwani@purestorage.com>
+Date: Sun, 06 Dec 2026 00:23:13 +0000
+Message-ID: <179651659346.3148.14658504854373290233@kernel.org>
+In-Reply-To: <20261204235642.36653-10-rjethwani@purestorage.com>
+References: <20261204235642.36653-10-rjethwani@purestorage.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 4
+Critical: 0 · High: 0 · Medium: 1 · Low: 6
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,346 +76,502 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says the test will "Skip configurations the
-  test cannot safely restore", but the restorability checks only look at…
-- [Medium] The comment on PAUSE_IO_TIMEOUT_S (tls_hw_offload.py:41) says
-  45s is "long enough for a bounced NIC to retrain".
-- [Medium] selftests/net: run_tls_test() stalls teardown by resuming
-  paused client
-- [Low] The comment above HELPER_TIMEOUT_S (tls_hw_offload.c:94) says "-T
-  raises both, keeping the lifetime above the I/O timeout".
-- [Low] The INFLIGHT_LINK_UP script wraps its `ip link set dev <slave>
-  up` in try/finally under the comment "Bring the slave back however…
-- [Low] bounce_inflight() starts its link-up helper with
-  bkg([sys.executable, '-c', INFLIGHT_LINK_UP, ...], exit_wait=True)…
-- [Low] selftests/net: tls_hw_offload -T uses atoi() instead of
-  parse_int_arg()
+- [Medium] test_tls_offload_frag() checks only that the bpftrace binary
+  and /sys/kernel/btf/vmlinux exist (lines 1053-1056).
+- [Low] In tools/testing/selftests/drivers/net/hw/tls_hw_offload.c, the
+  new helper set_pmtudisc_dont() was inserted between…
+- [Low] The commit message leaves out information a maintainer or
+  backporter needs.
+- [Low] print_usage() in tls_hw_offload.c (line 792) documents the new -D
+  option as client-only ('Clear DF, letting IP fragment (client)'), the…
+- [Low] wait_bpftrace_attached() (tls_hw_offload.py:994-1008) builds fds
+  = [stdout, stderr] and processes select()'s ready list in that order.
+- [Low] selftests: net: FRAG_BPFTRACE skb pointer reuse race in
+  ip_do_fragment()
+- [Low] selftests: net: unsorted CONFIG_NETFILTER entries in
+  drivers/net/hw/config
 
 --
 
-selftests: net: add TLS offload over bond tests
+selftests: net: verify that IP refuses to fragment TLS offload data
 
-This adds kselftest cases that run the kTLS echo test over a single-slave
-balance-xor bond with layer3+4 hashing. They also bounce the slave midway
-through an echo to exercise the TX software fallback. The C helper gains
-a -P option to pause the client halfway and a -T option to change the I/O
-timeout and the helper lifetime.
+This commit adds test_tls_offload_frag(). The test pauses an offloaded TLS
+echo and reroutes it onto a small-MTU policy route, on either the NIC or a
+macvlan upper. It then uses bpftrace and nftables counters to check that
+ip_do_fragment() refuses the marked skbs. It also adds a -D option that
+sets IP_PMTUDISC_DONT on the client socket of the C helper, and extends
+the drivers/net/hw selftests config.
+
+> selftests: net: verify that IP refuses to fragment TLS offload data
+>
+> [ ... ]
+>
+> A stalled echo alone does not prove IP refused fragmentation. Verify
+> that TX offload was active, ip_do_fragment() returned -EMSGSIZE for
+> the marked skbs, and no fragment reached output or device egress.
+
+[Severity: Low]
+Could the commit message name the kernel fix this test depends on?
+
+The -EMSGSIZE return that the bpftrace script checks for comes from "net:
+don't fragment skbs that still need device crypto". The only hint in the
+patch is the "Without the fix" comment above FRAG_BPFTRACE. The other two
+tests in this series both quote the fix they fail without, for example:
+
+  Without "tls: device: don't let the NIC encrypt fallback output again",
+  the echo mismatches.
+
+The subject also says "IP", but test_tls_offload_frag() only covers IPv4.
+It calls cfg.require_ipver("4"), uses nft "table ip" and "ip frag-off",
+and runs the client with -4. The harness never reaches the
+IPV6_PMTUDISC_DONT branch of set_pmtudisc_dont().
+
+The patch also adds 13 symbols to the shared drivers/net/hw config
+(DEBUG_INFO_BTF, FUNCTION_TRACER, BPF_JIT, NETFILTER_EGRESS, NF_TABLES*,
+IP_MULTIPLE_TABLES, INET_DIAG and others). It adds bpftrace, nft and ss as
+new tool dependencies too. Would it be worth mentioning these in the
+message?
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-> index 5b3887f32b689..9c1c546d36cf6 100644
+> index 9c1c546d36cf6..73cb7a8a7b0f3 100644
 > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
 > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
 
 [ ... ]
 
-> @@ -797,6 +815,17 @@ int main(int argc, char *argv[])
->  		case 'V':
->  			verbose = 1;
->  			break;
-> +		case 'P':
-> +			pause_mid = 1;
-> +			break;
-> +		case 'T':
-> +			io_timeout_s = atoi(optarg);
-> +			if (io_timeout_s < 1 || io_timeout_s > 120) {
-> +				printf("ERROR: -T out of range 1..120\n");
-> +				return 1;
-> +			}
-> +			helper_timeout_s = 2 * io_timeout_s + 15;
-> +			break;
+> @@ -254,6 +257,19 @@ static int install_tls_key(int fd, int direction, int cipher)
+>   * family and %zone scope IDs in link-local addresses). Returns the fd on
+>   * success, -1 on error (with the fd already closed).
+>   */
+> +static int set_pmtudisc_dont(int fd, int family)
+> +{
+> +	int val;
+> +
+> +	if (family == AF_INET6) {
+> +		val = IPV6_PMTUDISC_DONT;
+> +		return setsockopt(fd, IPPROTO_IPV6, IPV6_MTU_DISCOVER, &val,
+> +				  sizeof(val));
+> +	}
+> +	val = IP_PMTUDISC_DONT;
+> +	return setsockopt(fd, IPPROTO_IP, IP_MTU_DISCOVER, &val, sizeof(val));
+> +}
+> +
+>  static int client_connect_tls(void)
 
 [Severity: Low]
-Is there a reason -T uses atoi() here rather than parse_int_arg()?
+Was set_pmtudisc_dont() meant to go above this comment? The block comment
+for client_connect_tls() ("Open a TCP connection to server_ip:server_port,
+switch to the TLS ULP ... Returns the fd on success, -1 on error (with the
+fd already closed)") now sits directly above set_pmtudisc_dont().
 
-Every other numeric option in main() (-p, -b, -r, -t and -n) goes
-through parse_int_arg(). That helper uses strtol(), rejects empty
-strings and trailing characters, and checks the range itself.
-
-atoi() takes "-T 10abc" as 10. Its behaviour on an out-of-range string
-is undefined, so the 1..120 check that follows does not reliably catch
-bad input either.
-
-The harness always passes a plain integer, so this only matters for
-manual runs. Something like
-
-    parse_int_arg(optarg, 1, 120, "timeout", &io_timeout_s)
-
-would drop the ad-hoc check and keep the error messages consistent
-with the other options.
-
-[Severity: Low]
-This isn't a bug, but the comment above HELPER_TIMEOUT_S says:
-
-    -T raises both, keeping the lifetime above the I/O timeout.
-
-This case accepts any value from 1 to 120. Wouldn't -T 1 through -T 7
-lower the I/O timeout below IO_TIMEOUT_S rather than raise it?
-
-The help text in print_usage() also puts the formula next to defaults
-that the formula does not produce:
-
-    -T <sec>      Send/recv timeout (default: 8); lifetime bound
-                  becomes 2 * <sec> + 15 (default: 15)
-
-Passing -T 8 explicitly gives a 31s lifetime, not the default 15s.
-
-Could the comment and the help text be updated to match the code?
+set_pmtudisc_dont() returns setsockopt()'s 0/-1 and does not close the fd.
+The caller does that. client_connect_tls() is now left without a comment.
 
 [ ... ]
 
+> @@ -818,6 +841,9 @@ int main(int argc, char *argv[])
+>  		case 'P':
+>  			pause_mid = 1;
+>  			break;
+> +		case 'D':
+> +			pmtudisc_dont = 1;
+> +			break;
+>  		case 'T':
+>  			io_timeout_s = atoi(optarg);
+>  			if (io_timeout_s < 1 || io_timeout_s > 120) {
+
+[Severity: Low]
+This isn't a bug, but print_usage() marks -D as "(client)", the same as
+-P. The server-mode block later in main() warns about and clears the
+other client-only options:
+
+	if (is_server) {
+		...
+		if (pause_mid) {
+			printf("warning: -P is ignored in server mode\n");
+			pause_mid = 0;
+		}
+	}
+
+Should -D get the same "ignored in server mode" warning? At the moment
+"server -D" is accepted without any message.
+
 > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> index e720ce6547610..7d90f1c2024a1 100755
+> index e1382cee8dd13..a937ec979a7bf 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 
 [ ... ]
 
-> @@ -19,9 +31,18 @@ from lib.py import (
+> @@ -873,6 +894,240 @@ def test_tls_offload_upper_reroute(cfg):
 
 [ ... ]
 
-> +BOND_IFNAME = "tlsbond0"
+> +def wait_bpftrace_attached(trace, timeout=30):
+> +    """Wait until bpftrace reports its probes attached, on either pipe."""
+> +    fds = [trace.proc.stdout.fileno(), trace.proc.stderr.fileno()]
+> +    deadline = time.monotonic() + timeout
+> +    seen = b""
+> +    while b"attached_probes" not in seen and b"Attaching " not in seen:
+> +        left = deadline - time.monotonic()
+> +        rlist = select.select(fds, [], [], left)[0] if left > 0 else []
+> +        if not rlist:
+> +            raise KsftFailEx(f"bpftrace did not attach: {seen!r}")
+> +        for fd in rlist:
+> +            data = os.read(fd, 4096)
+> +            if not data:
+> +                raise KsftFailEx(f"bpftrace exited: {seen!r}")
+
+[Severity: Low]
+Can this lose bpftrace's error message? Suppose bpftrace writes an error
+to stderr and exits before this loop reads it. select() then returns both
+fds. stdout is first in fds, so its EOF raises "bpftrace exited: b''"
+before the pending stderr data is read.
+
+The exception then leaves the with bkg(...) block. bkg.__exit__() stores
+the rest of the output in trace.stderr through _cleanup_quietly(), but
+nothing prints it. With fail=False, no CmdExitFailure carries it either.
+
+Would reading every ready fd before raising, or including trace.stderr in
+the exception, show the real cause?
+
+[ ... ]
+
+> +def test_tls_offload_frag(cfg, upper):
+
+[ ... ]
+
+> +    require_tls_setup(cfg)
+> +    if 'Tx' not in cfg.tls_hw_directions:
+> +        raise KsftSkipEx("Fragmentation test requires DUT TLS TX offload")
+> +    cfg.require_ipver("4")
+> +    cfg.require_cmd("nft")
+> +    cfg.require_cmd("bpftrace")
+> +    cfg.require_cmd("ss")
+> +    if not os.path.exists("/sys/kernel/btf/vmlinux"):
+> +        raise KsftSkipEx("Fragmentation test requires CONFIG_DEBUG_INFO_BTF")
+
+[Severity: Medium]
+These checks only confirm that the bpftrace binary and vmlinux BTF exist.
+FRAG_BPFTRACE also needs fentry/fexit trampoline support, the "args.skb"
+syntax, and a traceable ip_finish_output2(). What happens when one of
+those is missing?
+
+bpftrace would fail to parse or attach and then exit.
+wait_bpftrace_attached() turns that into a test failure:
+
+            if not data:
+                raise KsftFailEx(f"bpftrace exited: {seen!r}")
+
+That would happen with an older bpftrace that only accepts "args->" for
+fentry probes. I believe "args." arrived around 0.21, but have not
+confirmed that. It would also happen on an arch without ftrace direct-call
+trampolines. Either way the result is a failure rather than a skip. Every
+other missing prerequisite in this function raises KsftSkipEx.
+
+netpoll_basic.py also fails when bpftrace fails, but it only uses a plain
+kprobe.
+
+Would it make sense to treat a bpftrace startup failure as KsftSkipEx, or
+to check for fentry support up front?
+
+[ ... ]
+
+> @@ -873,6 +894,240 @@ def test_tls_offload_upper_reroute(cfg):
+>                      f"({sent} bytes)")
+>  
+>  
+> +def client_mss(peer, port):
+> +    """The MSS the test client's established socket sizes segments by.
 > +
-> +# -T for -P cases, long enough for a bounced NIC to retrain.
-> +PAUSE_IO_TIMEOUT_S = 45
-
-[Severity: Medium]
-Is 45s really long enough, given the other deadlines in this file?
-
-run_tls_test() passes -T 45 to both helpers, so set_io_timeouts() sets
-SO_RCVTIMEO to 45s on the server socket. The server then waits in recv()
-for the whole pause.
-
-In the idle variant, the pause covers wait_hw_stats_settle(), the link
-down/up and wait_bond_ready(). wait_bond_ready() allows:
-
-    wait_carrier(cfg.ifname)            up to 30s
-    wait_carrier(BOND_IFNAME)           up to 30s
-    wait_reachable(BOND_IFNAME, peer)   up to 30s per peer
-
-Take a NIC that gets carrier at 20s and first answers ping at 47s, for
-example behind a switch port with an STP forwarding delay. It passes each
-of these deadlines, but the server's recv() has already timed out by
-then. Wouldn't that end in the bare helper recv timeout that
-wait_reachable()'s docstring says it is meant to avoid?
-
-In the inflight variant, nothing waits for carrier after the background
-"ip link set up". The resumed segment only gets through on a later RTO
-retransmission. With exponential backoff (roughly 0.2, 0.6, 1.4, 3.0,
-6.2, 12.6, 25.4, 51s), a NIC that needs more than about 23s to retrain
-after the roughly 2s outage misses the 25.4s retransmission. The next
-retransmission comes after both helpers' 45s timeout, even though
-wait_carrier() itself would accept up to 30s.
-
-Should PAUSE_IO_TIMEOUT_S be derived from these deadlines? Or should the
-deadlines be tightened to fit inside it?
-
-[ ... ]
-
-> @@ -305,6 +357,439 @@ def test_tls_offload_record_type(cfg, record_type):
-
-[ ... ]
-
-> +def setup_bond(cfg):
-> +    """Enslave the DUT NIC to a single-slave bond for the rest of the case.
-
-[ ... ]
-
-> +    # Deleting a primary IPv4 address can take its secondaries with it.
-> +    ip(f"addr flush dev {cfg.ifname} scope global")
-> +    ip(f"link set dev {cfg.ifname} down")
-
-[Severity: Medium]
-The commit message says:
-
-    Skip configurations the test cannot safely restore.
-
-What happens if the NIC has 802.1Q VLAN uppers?
-
-setup_bond() and require_restorable() check for:
-
-  - an existing master
-  - nexthop objects
-  - multipath and prefsrc routes
-  - the NIC's IPv6 addresses and IPv6 local table
-  - permanent or proxy neighbours
-
-None of these checks looks at devices stacked on top of the NIC.
-
-Taking the NIC down here, and again in bounce_idle() and
-bounce_inflight(), makes vlan_device_event() schedule
-VLAN_WORK_LINK_STATE. vlan_dev_work() then closes every VLAN that does
-not use loose binding:
-
-net/8021q/vlan_dev.c:vlan_dev_work() {
-    ...
-	} else if ((flgs & IFF_UP) && !loose) {
-		netif_change_flags(vlandev, flgs & ~IFF_UP, NULL);
-    ...
-}
-
-The VLANs come back up with the NIC, but closing them has already:
-
-  - removed their IPv6 addresses (keep_addr_on_down defaults to 0)
-  - deleted routes through them
-  - flushed their permanent neighbours
-
-save_nic(), route_keys() and check_routes() only cover dev {ifname}, so
-none of this is saved, restored or checked.
-
-ksft_disruptive cases run by default. On a DUT like this, wouldn't the
-test silently drop the VLAN configuration instead of skipping? Should
-require_restorable() also skip when the NIC has upper devices?
-
-[ ... ]
-
-> +found = []
-> +# Bring the slave back however polling ends.
-> +try:
-> +    end = time.monotonic() + float(wait_s)
-> +    while time.monotonic() < end:
-> +        found = client_retransmits()
-> +        if len(found) == 1 and found[0] > int(base):
-> +            time.sleep(float(outage_s))
-> +            break
-> +        time.sleep(0.1)
-> +finally:
-> +    up = subprocess.run(["ip", "link", "set", "dev", ifname, "up"])
+> +    -O prints one line per socket. Not finding exactly one is a test
+> +    failure; ss not reporting the MSS of the one found is a skip.
+> +    """
+> +    out = cmd(f"ss -tinHO state established dst {peer} "
+> +              f"dport = :{port}").stdout
+> +    socks = [line for line in out.splitlines() if line.strip()]
+> +    if len(socks) != 1:
+> +        raise KsftFailEx(f"Expected one client socket to port {port}, "
+> +                         f"found {len(socks)}: {out.strip()!r}")
+> +    # Not advmss: or rcvmss:.
+> +    found = re.search(r"\bmss:(\d+)", socks[0])
+> +    if not found:
+> +        raise KsftSkipEx(f"ss reports no mss: for the client socket: "
+> +                         f"{socks[0].strip()!r}")
+> +    return int(found.group(1))
+> +
+> +
+> +def frag_reroute(cfg, port, dev):
+> +    """Reroute the connection onto a small-MTU route without TCP noticing.
+> +
+> +    TCP keeps sizing segments for the socket's route, but the route chain
+> +    re-runs the lookup (ip_route_me_harder()) after marking the skb, so
+> +    each segment leaves through the policy route and exceeds its MTU. A
+> +    full segment is the MSS plus at least 40 bytes of headers, so an MTU
+> +    of at most the MSS is below it whatever the path the connection
+> +    started on.
+> +    """
+> +    peer = cfg.remote_addr_v["4"]
+> +    mtu = min(FRAG_MTU, client_mss(peer, port))
+> +    if mtu < 68:
+> +        raise KsftSkipEx(f"MSS {mtu} leaves no IPv4 MTU below the segments")
+> +    ip(f"route add {peer}/32 dev {dev} mtu {mtu} table {FRAG_RT_TABLE}")
+> +    defer(ip, f"route del {peer}/32 dev {dev} table {FRAG_RT_TABLE}")
+> +    # "create" fails if the table exists, so never delete one we do not own.
+> +    cmd(f"nft create table ip {FRAG_NFT_TABLE}")
+> +    defer(cmd, f"nft delete table ip {FRAG_NFT_TABLE}")
+> +    cmd(f"nft add chain ip {FRAG_NFT_TABLE} out "
+> +        "{ type route hook output priority mangle ; }")
+> +    cmd(f"nft add rule ip {FRAG_NFT_TABLE} out ip daddr {peer} "
+> +        f"tcp dport {port} meta mark set {FRAG_MARK}")
+> +
+> +
+> +def frag_count_egress(dev):
+> +    """Count the rerouted flow's IPv4 fragments that reach dev.
+> +
+> +    Egress runs before validate_xmit_skb(), so this also counts fragments
+> +    that tls_sw_fallback() or the driver would drop.
+> +    """
+> +    table = f"netdev {FRAG_NFT_EGRESS_TABLE}"
+> +    cmd(f"nft create table {table}")
+> +    defer(cmd, f"nft delete table {table}")
+> +    cmd(f"nft add counter {table} frags")
+> +    cmd(f"nft add chain {table} out "
+> +        f"{{ type filter hook egress device {dev} priority 0 ; }}")
+> +    cmd(f"nft add rule {table} out meta mark {FRAG_MARK} "
+> +        "ip frag-off & 0x3fff != 0 counter name frags")
+> +
+> +
+> +def read_nft_counter(family, table, name):
+> +    """Packet count of a named nftables counter."""
+> +    out = json.loads(cmd(f"nft --json list counter {family} {table} "
+> +                         f"{name}").stdout)
+> +    return next(obj["counter"]["packets"] for obj in out["nftables"]
+> +                if "counter" in obj)
+> +
+> +
+> +# @ret: ip_do_fragment() return values for rerouted segments. @frags:
+> +# their fragments handed to ip_finish_output2(). Without the fix, a
+> +# fragment can fail in output() and never reach the egress counter, so
+> +# count both. The skb is not dereferenced on return, where it may be
+> +# freed. frag_off is read bytewise to avoid a byte swap.
+> +FRAG_BPFTRACE = f"""
+> +fentry:ip_do_fragment
+> +/args.skb->mark == {FRAG_MARK}/
+> +{{
+> +    @in[(uint64)args.skb] = 1;
+> +}}
+> +fexit:ip_do_fragment
+> +/@in[(uint64)args.skb]/
+> +{{
+> +    @ret[retval] = count();
+> +    delete(@in[(uint64)args.skb]);
+> +}}
+> +fentry:ip_finish_output2
+> +/args.skb->mark == {FRAG_MARK}/
+> +{{
+> +    $frag_off = args.skb->head + args.skb->network_header + 6;
+> +    if ((*(uint8 *)$frag_off & 0x3f) || *(uint8 *)($frag_off + 1)) {{
+> +        @frags = count();
+> +    }}
+> +}}
+> +"""
+> +
+> +
+> +def wait_bpftrace_attached(trace, timeout=30):
+> +    """Wait until bpftrace reports its probes attached, on either pipe."""
+> +    fds = [trace.proc.stdout.fileno(), trace.proc.stderr.fileno()]
+> +    deadline = time.monotonic() + timeout
+> +    seen = b""
+> +    while b"attached_probes" not in seen and b"Attaching " not in seen:
+> +        left = deadline - time.monotonic()
+> +        rlist = select.select(fds, [], [], left)[0] if left > 0 else []
+> +        if not rlist:
+> +            raise KsftFailEx(f"bpftrace did not attach: {seen!r}")
+> +        for fd in rlist:
+> +            data = os.read(fd, 4096)
+> +            if not data:
+> +                raise KsftFailEx(f"bpftrace exited: {seen!r}")
+> +            seen += data
+> +
+> +
+> +def bpftrace_maps(stdout):
+> +    """Maps from bpftrace's JSON output, by name without the "@"."""
+> +    maps = {}
+> +    for line in stdout.splitlines():
+> +        try:
+> +            obj = json.loads(line)
+> +        except ValueError:
+> +            continue
+> +        if obj.get("type") == "map":
+> +            for name, value in obj["data"].items():
+> +                maps[name.lstrip("@")] = value
+> +    return maps
+> +
+> +
+> +def frag_route_dev(cfg, upper):
+> +    """Return the device for the small-MTU route, setting it up if needed."""
+> +    if not upper:
+> +        return cfg.ifname
+> +    setup_macvlan(cfg)
+> +    return MACVLAN_IFNAME
+> +
+> +
+> +@ksft_variants([
+> +    KsftNamedVariant("same_dev", False),
+> +    KsftNamedVariant("upper", True),
+> +])
+> +@ksft_disruptive
+> +def test_tls_offload_frag(cfg, upper):
+> +    """IP must not fragment kTLS offload plaintext.
+> +
+> +    Every rerouted segment must be refused by ip_do_fragment(), and the
+> +    connection must stall rather than deliver or corrupt data: the server
+> +    must have received nothing beyond the bytes echoed before the pause.
+> +    Segments under the MTU, such as a record's tail, can still leave, but
+> +    out of order behind a refused one. MTU probing is off, as it would
+> +    shrink the MSS and end the stall.
+> +    """
+> +    require_tls_setup(cfg)
+> +    if 'Tx' not in cfg.tls_hw_directions:
+> +        raise KsftSkipEx("Fragmentation test requires DUT TLS TX offload")
+> +    cfg.require_ipver("4")
+> +    cfg.require_cmd("nft")
+> +    cfg.require_cmd("bpftrace")
+> +    cfg.require_cmd("ss")
+> +    if not os.path.exists("/sys/kernel/btf/vmlinux"):
+> +        raise KsftSkipEx("Fragmentation test requires CONFIG_DEBUG_INFO_BTF")
+> +
+> +    peer = cfg.remote_addr_v["4"]
+> +    dev = frag_route_dev(cfg, upper)
+> +    sysctl_set("net.ipv4.tcp_mtu_probing", 0)
+> +    # frag_reroute() fills the table; until then, lookups fall through it.
+> +    ip(f"rule add fwmark {FRAG_MARK} lookup {FRAG_RT_TABLE}")
+> +    defer(ip, f"rule del fwmark {FRAG_MARK} lookup {FRAG_RT_TABLE}")
+> +    frag_count_egress(dev)
+> +
+> +    port = rand_port()
+> +    server_cmd = (f"{cfg.bin_remote} server -p {port} -c 128 -v 1.2 -4 "
+> +                  f"-T {FRAG_SERVER_IO_TIMEOUT_S}")
+> +    client_cmd = (f"{cfg.bin_local} client -s {peer} -p {port} -c 128 "
+> +                  "-v 1.2 -4 -P -D")
+> +
+> +    tls_before = read_tls_stats()
+> +    peer_before = read_tls_stats(host=cfg.remote)
+> +    # Both helpers stall and time out, so check their outcome below.
+> +    with bkg(["bpftrace", "-f", "json", "-e", FRAG_BPFTRACE],
+> +             fail=False) as trace:
+> +        wait_bpftrace_attached(trace)
+> +        with bkg(server_cmd, host=cfg.remote, exit_wait=True, fail=False,
+> +                 timeout=FRAG_SERVER_LIFETIME_S + 15) as server:
+> +            wait_port_listen(port, host=cfg.remote)
+> +            with bkg(client_cmd, ksft_wait=30, fail=False,
+> +                     timeout=FRAG_CLIENT_LIFETIME_S + 15) as client:
+> +                frag_reroute(cfg, port, dev)
+> +    tls_after = read_tls_stats()
+> +    peer_after = read_tls_stats(host=cfg.remote)
+> +
+> +    dev_tx = stat_diff(tls_before, tls_after, 'TlsTxDevice')
+> +    ksft_ge(dev_tx, 1,
+> +            comment=f"HW TX offload not engaged (TlsTxDevice={dev_tx})")
+> +
+> +    maps = bpftrace_maps(trace.stdout)
+> +    rets = maps.get("ret", {})
+> +    refused = rets.get(str(-errno.EMSGSIZE), 0)
+> +    ksft_ge(refused, 1,
+> +            comment=f"no rerouted segment was refused by ip_do_fragment() "
+> +                    f"(returns: {rets})")
+> +    ksft_eq(sum(rets.values()), refused,
+> +            comment=f"ip_do_fragment() returned other than -EMSGSIZE for "
+> +                    f"rerouted segments (returns: {rets})")
+> +    built = maps.get("frags", 0)
+> +    ksft_eq(built, 0,
+> +            comment=f"ip_do_fragment() passed {built} fragments of rerouted "
+> +                    f"segments to ip_finish_output2()")
+> +
+> +    ksft_in("Resumed", client.stdout,
+> +            comment="client never resumed after the reroute")
+> +    ksft_not_in("mismatch", client.stdout,
+> +                comment="client got a corrupted echo")
+> +    stalled = (client.ret == -signal.SIGALRM or
+> +               "Resource temporarily unavailable" in client.stdout)
+> +    ksft_eq(stalled, True,
+> +            comment=f"client did not stall (exit {client.ret}): "
+> +                    f"{client.stdout.strip()}")
+> +    decrypt_err = stat_diff(peer_before, peer_after, 'TlsDecryptError')
+> +    ksft_eq(decrypt_err, 0,
+> +            comment=f"peer failed to decrypt (TlsDecryptError={decrypt_err})")
+> +    # The server reports its total once its recv times out.
+> +    received = re.search(r"Total received: (\d+) bytes", server.stdout)
+> +    ksft_eq(received is not None, True,
+> +            comment=f"server did not report its total: "
+> +                    f"{server.stdout.strip()}")
+> +    ksft_eq(int(received.group(1)) if received else None, PAUSED_ECHO_BYTES,
+> +            comment="server received data sent after the reroute")
+> +
+> +    frags = read_nft_counter("netdev", FRAG_NFT_EGRESS_TABLE, "frags")
+> +    ksft_eq(frags, 0,
+> +            comment=f"offload plaintext was fragmented "
+> +                    f"({frags} fragments reached {dev})")
+> +
+> +
+>  def main() -> None:
+>      """Set up the DUT/peer environment and run the offload test suites."""
+>      with NetDrvEpEnv(__file__, nsim_test=False) as cfg:
 
 [Severity: Low]
-Does this finally block run on run_tls_test()'s exception path?
+Can this attribute the wrong return value to a rerouted segment? @in
+is keyed only by the skb address, but ip_do_fragment() always gives
+the skb away before it returns. It calls kfree_skb() on the fail path,
+which includes the new -EMSGSIZE refusal. It calls consume_skb() on
+the slow path, and output() on the frag_list path. The comment above
+notes that the skb may be freed by the time fexit runs. Its address
+can also have been reused by then.
 
-tls_hw_offload.py:run_tls_test() {
-    ...
-            except BaseException:
-                if pending:
-                    pending.process(terminate=True, fail=False,
-                                    timeout=reap_timeout)
-    ...
-}
+__ip_queue_xmit() calls ip_local_out() with BHs enabled. Between the
+kfree_skb() and the fexit trampoline, another CPU, or a softirq on
+this one, can allocate an skb at the same address and send it through
+ip_do_fragment(). Suppose that unmarked skb's fexit runs first. It
+matches @in, adds its own return value (0 for a successful
+fragmentation) to @ret, and deletes the entry. The real -EMSGSIZE
+sample is then dropped. The ksft_eq(sum(rets.values()), refused, ...)
+check fails even though the kernel behaved correctly. Two marked skbs
+sharing an address the same way would collapse into a single @in
+entry, and one of their samples would be lost.
 
-bounce_inflight() starts this script without ksft_ready/ksft_wait, so it
-does not lead its own process group. cmd._process_terminate() therefore
-falls back to self.proc.terminate() and sends SIGTERM to the
-interpreter.
-
-The script installs no SIGTERM handler, so CPython exits without
-unwinding and this "ip link set up" never runs. The deferred
-restore_nic() brings the NIC up later, but the guarantee in the comment
-does not hold on that path.
-
-> +def bounce_inflight(cfg, port):
+This needs concurrent IPv4 fragmentation on the DUT, so it should be
+rare. When it does happen, it shows up as a flaky failure that is hard
+to explain. Would keying @in by tid, or by tid and skb, instead of the
+bare pointer be enough here? Or is there a way to record the outcome
+without relying on the address of an skb that has already been freed?
 
 [ ... ]
 
-> +    base = client_retransmits(cfg, port)
-> +    ip(f"link set dev {cfg.ifname} down")
-> +    return bkg([sys.executable, "-c", INFLIGHT_LINK_UP,
-> +                client_proc_rem(cfg, port), str(base), cfg.ifname,
-> +                str(INFLIGHT_SEND_WAIT_S), str(INFLIGHT_OUTAGE_S)],
-> +               exit_wait=True)
+> diff --git a/tools/testing/selftests/drivers/net/hw/config b/tools/testing/selftests/drivers/net/hw/config
+> --- a/tools/testing/selftests/drivers/net/hw/config
+> +++ b/tools/testing/selftests/drivers/net/hw/config
+> @@ -23,6 +31,11 @@ CONFIG_NET_IPGRE_DEMUX=y
+>  CONFIG_NET_IPIP=y
+>  CONFIG_NETKIT=y
+>  CONFIG_NET_SCH_INGRESS=y
+> +CONFIG_NETFILTER=y
+> +CONFIG_NETFILTER_EGRESS=y
+> +CONFIG_NF_TABLES=m
+> +CONFIG_NF_TABLES_IPV4=y
+> +CONFIG_NF_TABLES_NETDEV=y
+>  CONFIG_SYNC_FILE=y
+>  CONFIG_TLS=y
+>  CONFIG_TLS_DEVICE=y
 
 [Severity: Low]
-What happens to this helper if pending.process() in run_tls_test() times
-out?
-
-The handle is never used as a context manager, and it does not own a
-process group. It is only reaped through
-pending.process(..., timeout=reap_timeout). On TimeoutExpired, Popen does
-not kill the child, and cmd._kill_leftovers() returns early:
-
-    if not self._own_pgrp:
-        return
-
-So the helper keeps running unreaped. After the SIGTERM above, so can an
-"ip link set up" grandchild that still holds the inherited stdout/stderr
-pipes. The TimeoutExpired also replaces the original test exception.
-
-Could that leftover process still change the slave's link state while
-the defers delete tlsbond0 and run restore_nic(), or during the next
-case?
-
-[ ... ]
-
-> @@ -244,26 +274,48 @@ def run_tls_test(cfg, cipher="128", tls_version="1.2",
->          client_parts.append(f"-b {buffer_size}")
->      if record_type:
->          client_parts.append(f"-t {record_type}")
-> +    if pause:
-> +        client_parts += ["-P", io_opt]
->      client_cmd = " ".join(client_parts)
->  
->      stats_before_local = read_tls_stats()
->      stats_before_remote = read_tls_stats(host=cfg.remote)
->      nic_before = read_nic_stats(cfg)
-> +    nic_paused = None
->  
->      # The remote server runs under bkg(), whose stdout pipe is only drained
->      # once it exits, so the helper keeps its per-connection output small
->      # (see the note on verbose in tls_hw_offload.c); do not pass -V.
->      #
-> -    # Both helpers exit on their own within HELPER_TIMEOUT_S (see
-> +    # Both helpers exit on their own within their SIGALRM lifetime (see
->      # tls_hw_offload.c), so nothing outlives the variant even on failure.
-> -    with bkg(server_cmd, host=cfg.remote, exit_wait=True):
-> +    with bkg(server_cmd, host=cfg.remote, exit_wait=True, **budget):
->          wait_port_listen(port, host=cfg.remote)
-> -        cmd(client_cmd)
-> +        if pause:
-> +            # bkg() returns once the client pauses; leaving resumes it.
-> +            pending = None
-> +            reap_timeout = INFLIGHT_SEND_WAIT_S + INFLIGHT_OUTAGE_S + 10
-> +            try:
-> +                with bkg(client_cmd, ksft_wait=30, **budget):
-> +                    # pause() may take the socket off the NIC.
-> +                    cfg.wait_hw_stats_settle()
-> +                    nic_paused = read_nic_stats(cfg)
-> +                    pending = pause(cfg, port)
-> +            except BaseException:
-> +                if pending:
-> +                    pending.process(terminate=True, fail=False,
-> +                                    timeout=reap_timeout)
-> +                raise
-> +            if pending:
-> +                pending.process(terminate=False, fail=True,
-> +                                timeout=reap_timeout)
-> +        else:
-> +            cmd(client_cmd)
->  
->      cfg.wait_hw_stats_settle()
->      stats_after_local = read_tls_stats()
->      stats_after_remote = read_tls_stats(host=cfg.remote)
-> -    nic_after = read_nic_stats(cfg)
-> +    nic_after = nic_paused if pause else read_nic_stats(cfg)
->  
->      verify_tls_counters(stats_before_local, stats_after_local, is_dut=True,
->                          hw_directions=hw_directions)
-
-[Severity: Medium]
-What happens to the paused client if pause() raises?
-
-The client bkg() gets ksft_wait=30 but not exit_wait=True, so its
-_exit_wait stays False. Suppose bounce_idle() fails in wait_carrier()
-or wait_reachable(), bounce_inflight() fails in client_retransmits(),
-read_nic_stats() fails, or KsftTerminate arrives inside the block.
-bkg.__exit__() then leaves terminate False and calls _reap_cancelled()
-with the 120s budget timeout. _reap_cancelled() writes to
-ksft_term_fd, which releases the client from ksft_wait(). It then
-waits for the client without sending SIGTERM.
-
-do_client() does not exit after ksft_wait(). It carries on with the
-second half of the iterations, with 45s socket timeouts from -T 45 and
-a 105s alarm(). If the slave is still down or the peer is unreachable,
-the error from pause() is held up until the client times out or its
-alarm fires.
-
-That also delays the defers that delete tlsbond0 and run
-restore_nic(). If the runner kills the test in that window, the DUT NIC
-stays enslaved to tlsbond0 without its addresses and routes.
-
-Would adding exit_wait=True next to ksft_wait=30 be enough here? The
-normal exit path should not change. A cancelled block would then send
-SIGTERM to the client's process group instead of resuming it.
+This isn't a bug, but the new CONFIG_NETFILTER and
+CONFIG_NETFILTER_EGRESS lines land after CONFIG_NET_SCH_INGRESS. The
+file is kept sorted. Commit 0e1368a28dd5 ("selftests: drv-net: fix
+sort order of makefile and config") fixed it up last time. The order
+used is the one that puts CONFIG_NETKIT between CONFIG_NET_IPIP and
+CONFIG_NET_SCH_INGRESS. In that order, both new symbols belong ahead
+of CONFIG_NET_IPGRE_DEMUX rather than after CONFIG_NET_SCH_INGRESS.
+Could they be moved there?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204235642.36653-1-rjethwani%40purestorage.com
