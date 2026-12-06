@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568293;
-	b=F29mE+GA3DmqmJrz7kzVrvam6j5oZkAqTVwT+Wv0h5KrPB8WCPyDy4Czb65eYlFX9d6q
-	 Py0bRKxjepnqMh0nmjjgpXBhs0V1QLtkapS+nONnMzIGZp4aVhlDluy8A7+oBJ1s+YAgU
-	 P2vxm5RY6zQyQdaCuXNJB+GcvVqTMVKFbD+olh7TFIudvvQ9Po3uK71k93G2/5Bz4e2gk
-	 axwtRdor1Hp4zfG9LbN/R82+kwdLNsCfAtPj/e5nuMuH9xZHf8QtY3KivyapK9BcfJAHN
-	 yB4vRZKAT3iMICcwQD5qjhkanGBRKZITviWx3CCtdE0YAfOnxvlng3LS5+sQGUy5jbA==
+	t=1796568297;
+	b=v5iYKn6cxk9Knal0gTPFpfVzBqgc9Fd1pNUR12svUfzDRfSv8yGAq7TfjBoP22lst6I+
+	 +FE5ZHtvAtepRALIA1I4aImEew3bztsqXyJD/Bu0P0Ac4HBe7plI2fgDIp5Lsnyxv0k+J
+	 7OA7Hg3IYMehLVQBzsSIffoqga0uuXO0qSsGgU6Sf2EQGskCGmMwc8q2ohkD60z/KaJ+8
+	 bPuo43XlPBxjlkWMAZHpPgGgjLtJwGEYeG1TpOCASFVBTB6nLb1Q+pTjWfc3cQkI57AAm
+	 vdgKWS845IMKH2FhG88AYZkaQgIjDbFcFlgb2wHLQbQMqmOLSD3FULPn127xylkGzCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
-	b=HO8XcoolYdJjTfZ75tybg10vtIi7tumaSyrO6VHxIj9Sin/hbcbLisJqKHzPzzEfLZWF
-	 9mesShpFIiiHVHFCXIcEMsr9Rb07PIAJYoPWMHyEuIrP9OjeDAo54GXW1yuggA+q2hb37
-	 j8KRlQ5NiYPrbwMTbRbnq6lb4JBHH1ijOzZTdteA4rhLD8Wtuw/3pz4ZYVywOOQQotox5
-	 MNhM2pZbRM1oB74eugiycDB2E3UsdxtvohfLMvZXQfiBhqfO6gjlbbKf/Gp5lRjJLfarM
-	 i+wTJe+OgH28gNEADX7lQ7uzklgS1qEzmaOlIu53niSJP1zAxo9nOSww0Xb0xdYQIIw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=AAoXgqq1dii2cTCgVkEi2cN6USgIHRPSiL/NLmsqQ6E=;
+	b=oorBEJ9B8TIIdY01ev1DZeFH3M87wjdeTKHB8Uo0lrEA59r+3ita2C/CCTb6/uGtZPBQ
+	 fHTjxQ5teJ3eDF0GyNdE6f83HJu3DvgTkxSNUechtPUk3bxlYVxxpeL0s99kInNGiDUAE
+	 Ib/xi3MiO8IGPgsX5cM/IS8kj4KfRnYMmL1PtWsYWawoMkeZhJw9MvB/VQF6FTE8+TmDk
+	 Uq6wnq4o9f9X+H61UIK4wSBUpBq2oQh65q7BJv/D2uTqf4Kxa0VKRhP8YDHPFw1NZbn0E
+	 qSF1YBPMsVlzJkXFX8aeade52fvTFdSeSoDqX/oGaa+VZdBnXC83xo45sGHGicDa7+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yn4vOEvA;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CRilPc;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4A3606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FCD606A332
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FCD606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yn4vOEvA
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so1834468eec.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:44:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0CRilPc
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385c497bf94so371807eec.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:44:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796568292; x=1797173092; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
-        b=yn4vOEvAyFZWB9OScCkzKKMPvDdoI/WwqnQ5O2gQ6A/X02uf8oRYdu/R3cPAXm4ykb
-         LXmmQDlkCTMSuZwpz0Oz+0URUtEfOcLqBo8Eky8lIfOHMFl6VJOgtO05PGLRvLTJ1n/V
-         XIBKJLMF+/kCmWlIxfsDPn8LPwbo6ygxDfwXXOYr1//BADDmloMDFgo6VKteFkE7s9NE
-         st9IFhqCnbi58ZYLYdAvZ/YSPFSvPr23kx8tsyZ1uVS/GZZ3v2qdgoi3TbpTG1AfZYAi
-         TwnY17zdCf6f/dwhqebNYrP5FLhGAvwi4NqGuaULk5QYCGjR4Xu2oqmlUovRkiAMOVDe
-         +lnQ==
+        d=gmail.com; s=20260707; t=1796568296; x=1797173096; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AAoXgqq1dii2cTCgVkEi2cN6USgIHRPSiL/NLmsqQ6E=;
+        b=Z0CRilPcFmenvEJZmjttwNP8ai9s06ty8fS4L4lPsEOWpW4zSjqlRz0V2Sw1mufr3H
+         jlk2RMvsg8nefTSkeYSHPDEQPDpjYlryhCG//lIrlvZHtUVb3Lmrstq/5tucm4imq+Hh
+         CmxYv0113ZtP1lXqY8J69klnRd5szxKpWrC606LtrErGXA7rDJ21TwwZjvjPf6ifVzRf
+         Gy+qPbAexqYxFqcmN0U/jl0RmpUL5DntAiysmrWOEu40gMUY4RzU9DmndlF1f5wdVbF1
+         NVCbaDDonsey67TN7gRzc/HmGqRW7GEr21UjApONurnaExjGTHD5DIuFYB1cdHfT+lw5
+         PJvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796568292; x=1797173092;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
-        b=2U1rYxqYOQHBpBAwmc0A9evGuvhQe6QZBvviG6V0p4xdnM192hetc4OzCx2raydDXl
-         9S0WcbN7emgBArdfViUQxpBdv5SL2q2Nf9cpHfy5FoBOp/GeLd7pb02B53feQdN1fnek
-         0N4ZGR3/DCb4xcpLuoC5xySU808g6xbornukXeWHO9yQpkAuZMcoR1EBWgWyH3pL0iHL
-         wnyUSDca5nNQNNdcBfnE6OrjyGGdcrzCKCv9hMD7lQ3ZD+xAfaRbxCW7QD7UsVgKONKo
-         Um4KPDCOsn++xj5Phoe+5v86YJNzDLAW0XF2pT+kin5mQCCtFX4kY6m/B2p7VR9FEC4a
-         zg0w==
-X-Forwarded-Encrypted: i=1; AL+hErHPVFceZXWCca+tfL/d/valXx31SYnPROkWBdmF2lm6/nixh3baFw4aIBJM0OoEEEDADF1vvnQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgjCvFcva+guK5f5sZBKuGKRG54DbiNIrBcjrrmaFvxbL3eJwH
-	CyEthHZA5+VyZJwQ3SUo5+whJNGP1laLyf91yOm4iBKkquFQ2AjaiAJv
-X-Gm-Gg: AZFdTZcl/6CUvTiSL0PaQF9rmxs65tqwmSb7srpQwHI0G6bfQkkpUHY+s3uY6yLwoTc
-	W60JcpqhR9/W117eEUC0KlzazvveamLc3jf1V2WhdyckWiBEkkesO2S2aeaSZ9FBI77Us+bgjoV
-	TJ3jGGH9I98wqEIFD57cVhoqNIY5z02i3pEhRjaHodpcbY0Kz94SCHac39u6lOMVUWxZFaSxDAq
-	QOCo4JqGuvpkG2ARn1Zllxx3YN2iTJubFyyfkfABXvuy+huuO3/6bmsg2bIG2W5BdF6k3i7xEn8
-	b1657g/GT54VqqvuCLamOUYWR6gn2c50iYFXtTZo/ORNP8nDT66ungoAz4/on1zy5slFNaymAEd
-	WIc7VdUR47YQBeQyeTzrw0vk4RJC9gkMIGuuwiJ07tbv4fvICgPD7vrxOx8N1Ck5Bh1Rwx30BqC
-	r60KiIskvXvzW8sUQDWQehSWoxhn4HFzG23o9LPpRV9bVUAsYEGdwdrkcsrSsJXwwOT5uLyTUQU
-	ZARB6CfTlpPs72m3ZN0GSi/uKKmK7KMiymByTJu1MleWSwnX/jsvzUKLVpUOMBALuhUhukWq3gh
-	beDv5jWwP9Esj5pB5f4ZnbrrlHRkkQdJLflJlmijUT9BOFzZoq8paRk46ICibP4fcnlVtndTYMp
-	+eu6qEEWlk2S3OeUwBKRbUUn+ltemJ6W5sbTIFyrqdhQzXhrV+OFCdQ8AghoFUlWO26jcWgZLUD
-	2oQ6UW5hYfrXdsvPlcRcMWbnTohxqYnC8Gyw==
-X-Received: by 2002:a05:693c:83ce:20b0:385:ce95:2e14 with SMTP id 5a478bee46e88-3875216af6amr8087647eec.30.1796568291986;
-        Sun, 06 Dec 2026 06:44:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796568296; x=1797173096;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AAoXgqq1dii2cTCgVkEi2cN6USgIHRPSiL/NLmsqQ6E=;
+        b=piKtA7AlLhIZ38VfCppL/fwhbeQeY2cUmg1X49I3RFg11zpBdYceL01nzEvWoCZ3QR
+         +LOykWZaUYOQtArKEm+XyBUB1WNhkXJCDgLpt3Jai8bUKXz3YT03XNNdSVr/9YRsx4IQ
+         z6S9ptCu1ATC+2FgG4NuhEVlmZ2JNajqIuHZdRlDIHsy+iSGDlxlRMRcGdRdBnNTmZiT
+         lhz0us2X/Z5bgHtsV3c2E3fTLACBh8pNPrBqFCQxcz4ty9kdGzRo7BEVbhjEngmHSWmM
+         nrfOuvDeWIt81eZqw24dzuPYVGq/9TBlVMYp8ia6OQ0+I6A45/5bNeMqC7BV9eRFKD9F
+         iUqA==
+X-Forwarded-Encrypted: i=1; AL+hErHGXFBYAEod2eAtFYDWApSQzl23RPwLzBPaPnrXTNwforEYNGLv4GfUpE35TBsfMh9eNyA1zVs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAvfK1K6hanzwicQSC932gpk5Z47FPw5x4tagaoE7uvae4q2Jx
+	m8GIMdI1KzIZi4NWATIxEYPL1u4MSP5yAXOfty/PywB6KNNdXUphImRN
+X-Gm-Gg: AZFdTZeENvduU3NtRtHQVi8q4A0q2mAQNatkKYDVDZnEoD0kjD0oI1idLgXMbR7T5RG
+	rbXz0F6pst7ynQx2QrRgrRNpYqli7xkfWNPddSMeipt7oNPgk4Ocwl/YiQoscZFFg3aEOH5ccIj
+	1MB1C3A/9boD81MYD1DhL2j7Ez1zOM11B7rc8sNcYImbz+ecsxhyiZycT5Bt9bMQDaK08aR00Ae
+	6gNkXXPQEdpvdGdsJIhXKLiDDFwK2WS3ZDWG5csjX4u3Vcwkv/wVZbW5BS3p67XWnfIOa3y6u0t
+	5bf1xA0mi8IRxBNtlAJIXC7KtCJrSXQJ+E07m/TLvdRKF6IS4nlRJDB0KGGJXFre661YcVbLICX
+	wsbSqfZ9RtcAbkR49KuiYL0N/9TGkwcrKLc2ZjxxnNd8y6Uy4s2N4sPJ3N2Q+7ys2Q8cl5D4/JA
+	aoV01HwM4uuO/r9+eUT46MX9YbV2qfd3GrO5Sdu5S/Y8D0PKsq+ev1e7HK4HyYC3sT9tNdQCzsJ
+	+kSQfjHYQCBGAZphF6Q1MDws/Kg3JcGqWYf2Y3vVsr/xyUVvJVtkhdC4L4J9e/SWSQx/e/i2KJg
+	bcZo07dcMUInWFt4dObXIly2933LiMLXl/DpzE9Y8MW3HAnADQx5zyMuJwB0cdOvnino+ErRaLd
+	cM8w+YGYnNOfGM5y6xTuXvDHSkpGZIOaRdxE5Fef4IB37USTaomfXu8OsXSMnfFs5b7skJ0b9gN
+	BuxqR7yNG6B+0=
+X-Received: by 2002:a05:693c:8310:b0:384:b001:4350 with SMTP id 5a478bee46e88-387521cd479mr8196363eec.24.1796568296094;
+        Sun, 06 Dec 2026 06:44:56 -0800 (PST)
 Received: from SeungJong-Mac-mini.local ([210.117.237.143])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm28623252eec.16.2026.12.06.06.44.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm28623252eec.16.2026.12.06.06.44.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:44:51 -0800 (PST)
+        Sun, 06 Dec 2026 06:44:55 -0800 (PST)
 From: SeungJong Ha <engineer.jjhama@gmail.com>
-Subject: [PATCH RFC net-next 0/5] net: make tx_queue_len changes
- all-or-nothing
-Date: Sun, 06 Dec 2026 23:44:41 +0900
-Message-Id: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
+Date: Sun, 06 Dec 2026 23:44:42 +0900
+Subject: [PATCH RFC net-next 1/5] ptr_ring: drop the unused gfp argument of
+ __ptr_ring_swap_queue()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,10 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANl0FWsC/yWMQQrCMBBFr1Jm7UAytUXcCh7AbXGh6URHbFqTU
- QKldzfV5fv892ZIHIUT7KsZIn8kyRgK2E0F7n4JN0bpCwMZai2ZBtVZ1Px6ckA3DoMobsntvKl
- 73zYExZsie8m/Zgen42HdAisGzgrn/yG9rw92upZhWb7NOfcQhgAAAA==
-X-Change-ID: 20261205-tc1-txqlen-commit-42c8f03df652
+Message-Id: <20261206-tc1-txqlen-commit-v1-1-ec9f34dce973@gmail.com>
+References: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
+In-Reply-To: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
@@ -112,83 +111,52 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
  netdev@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
 X-Mailer: b4 0.15.2
 
-This follows the discussion of v1 [1], a different fix that sent
-NETDEV_CHANGE_TX_QUEUE_LEN again after a failed change. I proposed
-preallocating instead [2].
+__ptr_ring_swap_queue() does not allocate. It has not used its gfp
+argument since it was split out of ptr_ring_resize() in commit
+59e6ae53248a ("ptr_ring: support resizing multiple queues"). Drop it.
 
-The only listener that can fail is the driver of the device itself
-(tun, macvtap or ipvtap), and its resize already changes all rings or
-none. So only the qdiscs need a separate allocation step:
+No functional change.
 
-  prepare qdiscs -> resize device rings -> set tx_queue_len
-                 -> swap qdisc rings -> notify
-
-Patches 1-3 do not depend on patches 4-5.
-
-Questions:
-- Is rtnl_link_ops the right place for the callback? A ndo does not
-  work because macvtap and ipvtap use the net_device_ops of macvlan
-  and ipvlan.
-- Patch 5 ignores the return value of the notifier, so an out-of-tree
-  listener can no longer veto the change. No in-tree one does after
-  patch 4. The only in-tree listener left is rtnetlink, for
-  RTM_NEWLINK. I kept the event like the ones of other link
-  attributes, but it could become a direct rtmsg_ifinfo() call.
-  Should it be removed?
-- The three new Qdisc_ops are not documented, like the other ones.
-  Their contract: all three run once per tx queue, so more than once
-  for a root qdisc shared by them, and commit and abort must do
-  nothing when nothing is pending. Should it be written down next to
-  them?
-
-All new qdisc rings are allocated before any old one is freed, so a
-change needs more memory at once.
-
-I found this with a prototype static analysis tool I am developing.
-It flags error paths that return after a change was already made
-visible to other code.
-
-The analysis, the reproducer and the fix were written with Claude Code
-(Claude Opus 5.5). I reviewed every line of the patches and the commit
-messages, and re-ran the reproducer myself.
-
-Tested in a QEMU VM on net-next d5cf954cebe4 with KASAN, lockdep and
-kmemleak. failslab failed each allocation of the resize in turn.
-Before, 37 of 64 runs left some qdiscs at the new length; after, none.
-tun, macvtap and ipvtap no longer announce a refused length in
-RTM_NEWLINK. All rings follow on growing and shrinking. tc-testing
-pfifo_fast.json and fifo.json give the same results before and after.
-Not tested on hardware.
-
-[1] https://lore.kernel.org/netdev/20261125-tc1-txqlen-renotify-v1-1-6c8e9c4d0503@gmail.com/
-[2] https://lore.kernel.org/netdev/CAGAB666kgzt9SF+QgAQ3ZnwhP3624P64Z89e5+uUrW0Pkkkdzg@mail.gmail.com/
+The patch was written with Claude Code (Claude Opus 5.5).
 
 Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
 ---
-SeungJong Ha (5):
-      ptr_ring: drop the unused gfp argument of __ptr_ring_swap_queue()
-      ptr_ring: split ptr_ring_resize_multiple_bh() into alloc and swap
-      net_sched: change tx_queue_len on all tx queues or on none
-      net: resize tun and tap rings from rtnl_link_ops
-      net: change tx_queue_len only after all allocations succeeded
+ include/linux/ptr_ring.h | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
- drivers/net/ipvlan/ipvtap.c |  13 ++++--
- drivers/net/macvtap.c       |  13 ++++--
- drivers/net/tap.c           |   7 ++-
- drivers/net/tun.c           |  73 +++++++++++++++---------------
- include/linux/if_tap.h      |   4 +-
- include/linux/ptr_ring.h    |  86 +++++++++++++++++++++++++----------
- include/linux/skb_array.h   |  14 +++---
- include/net/rtnetlink.h     |   5 +++
- include/net/sch_generic.h   |  10 ++++-
- net/core/dev.c              |  24 ++++++----
- net/sched/sch_generic.c     | 106 ++++++++++++++++++++++++++++++++++----------
- 11 files changed, 235 insertions(+), 120 deletions(-)
----
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-change-id: 20261205-tc1-txqlen-commit-42c8f03df652
+diff --git a/include/linux/ptr_ring.h b/include/linux/ptr_ring.h
+index b851a9c170bf..4e710397903b 100644
+--- a/include/linux/ptr_ring.h
++++ b/include/linux/ptr_ring.h
+@@ -590,8 +590,7 @@ static inline void ptr_ring_unconsume(struct ptr_ring *r, void **batch, int n,
+ }
+ 
+ static inline void **__ptr_ring_swap_queue(struct ptr_ring *r, void **queue,
+-					   int size, gfp_t gfp,
+-					   void (*destroy)(void *))
++					   int size, void (*destroy)(void *))
+ {
+ 	int producer = 0;
+ 	void **old;
+@@ -634,7 +633,7 @@ static inline int ptr_ring_resize_noprof(struct ptr_ring *r, int size, gfp_t gfp
+ 	spin_lock_irqsave(&(r)->consumer_lock, flags);
+ 	spin_lock(&(r)->producer_lock);
+ 
+-	old = __ptr_ring_swap_queue(r, queue, size, gfp, destroy);
++	old = __ptr_ring_swap_queue(r, queue, size, destroy);
+ 
+ 	spin_unlock(&(r)->producer_lock);
+ 	spin_unlock_irqrestore(&(r)->consumer_lock, flags);
+@@ -673,7 +672,7 @@ static inline int ptr_ring_resize_multiple_bh_noprof(struct ptr_ring **rings,
+ 		spin_lock_bh(&(rings[i])->consumer_lock);
+ 		spin_lock(&(rings[i])->producer_lock);
+ 		queues[i] = __ptr_ring_swap_queue(rings[i], queues[i],
+-						  size, gfp, destroy);
++						  size, destroy);
+ 		spin_unlock(&(rings[i])->producer_lock);
+ 		spin_unlock_bh(&(rings[i])->consumer_lock);
+ 	}
 
-Best regards,
---  
-SeungJong Ha <engineer.jjhama@gmail.com>
+-- 
+2.54.0
 
