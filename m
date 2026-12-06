@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796568199;
-	b=xkpMkOJ5TBWIGsr1jEE/Rsd2JqE6aff2J0OILfZyhgPIV3N41Hhtv2uBrz5NAooKnKsT
-	 gx6l6qryUVuKeWAzx1e+vBTSxJF0+IvM0MVwosfBPPgXyuxmMP6x1Z0dXF4s9OMJvsnTc
-	 LJ3tq4o9UkLSTv5ZHHvt8pUQdXVVl188gfMJc6W7+GUR2s03HyjUidVI1/ht+f3Jcq7eR
-	 BLdypWxczklzUeZIzNajqTC07c3/9rf1yv6bJjg+k2/cs9GrKjqgMi2NOMGK2iFjKof8o
-	 zaJG+yPXkrvttZTjKpWzAn4u82GBlll/O1hL0Y0tIb487UQf4zIz3S+BISiYFyR08EA==
+	t=1796568293;
+	b=F29mE+GA3DmqmJrz7kzVrvam6j5oZkAqTVwT+Wv0h5KrPB8WCPyDy4Czb65eYlFX9d6q
+	 Py0bRKxjepnqMh0nmjjgpXBhs0V1QLtkapS+nONnMzIGZp4aVhlDluy8A7+oBJ1s+YAgU
+	 P2vxm5RY6zQyQdaCuXNJB+GcvVqTMVKFbD+olh7TFIudvvQ9Po3uK71k93G2/5Bz4e2gk
+	 axwtRdor1Hp4zfG9LbN/R82+kwdLNsCfAtPj/e5nuMuH9xZHf8QtY3KivyapK9BcfJAHN
+	 yB4vRZKAT3iMICcwQD5qjhkanGBRKZITviWx3CCtdE0YAfOnxvlng3LS5+sQGUy5jbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796568199;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=UQ4Gkee5kRIld2x6M4+QTeQ0Zu8X2lUhvWK3uUI5R8k=;
-	b=J6wi5qhe9AnLiZO1rOlKQ6K00cn+l3g5oszl2l9prDX0VWXh9DWWsYDgoL+7UUDnPBQO
-	 gsYltLPLnPYURETQZqdlzw5o2kvTiFdoeL1JYQCXRJ0IzbcdbTZ51ZFttObXs+wZdY5Rq
-	 dk+Awk+NocB2reMiS3FK/GGHCDY9/jt86Tf7jaY8VyRAgTenkOfb80nlxjIRG9JfW722B
-	 LJ2swWMrTYSQLAPMJBR5R6TwVENKnn7SN+Q5ChDYt48IUgbDLkJf6yCIkGsGioBuk9G8x
-	 xjHxaQ5HlYjxoSAeQjC+ibpjucOzKvph+1i/Crqbr9/mwZUVTmbTVa5T9HCq2iDn3AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
+	b=HO8XcoolYdJjTfZ75tybg10vtIi7tumaSyrO6VHxIj9Sin/hbcbLisJqKHzPzzEfLZWF
+	 9mesShpFIiiHVHFCXIcEMsr9Rb07PIAJYoPWMHyEuIrP9OjeDAo54GXW1yuggA+q2hb37
+	 j8KRlQ5NiYPrbwMTbRbnq6lb4JBHH1ijOzZTdteA4rhLD8Wtuw/3pz4ZYVywOOQQotox5
+	 MNhM2pZbRM1oB74eugiycDB2E3UsdxtvohfLMvZXQfiBhqfO6gjlbbKf/Gp5lRjJLfarM
+	 i+wTJe+OgH28gNEADX7lQ7uzklgS1qEzmaOlIu53niSJP1zAxo9nOSww0Xb0xdYQIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ffbBTRZu;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yn4vOEvA;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC25606A338
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC25606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4A3606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:44:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ffbBTRZu
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 293E74E418DB;
-	Sun,  6 Dec 2026 14:43:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D1385604C0;
-	Sun,  6 Dec 2026 14:43:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 61F4211EA16D6;
-	Sun, 06 Dec 2026 15:43:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796568193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UQ4Gkee5kRIld2x6M4+QTeQ0Zu8X2lUhvWK3uUI5R8k=;
-	b=ffbBTRZu3VT6UXWaytxqdtzpzKFmT12U9zskdT9ZTbdYjcVSZCG7HN5qXsULUg9haVqR7E
-	IHwWDLfG7LIcsmSvYU0sf/jNQJV3maTDzV4fIoaoueXMTWzKHZHTEro3AJktg0THPMt153
-	9qbkZ6r0SDpp9x/rPGmkzIFG001OLuVmJLFJnAsMdrZEcD3V7blJIS29AlRB8hTVEqJH+K
-	T9mRHBjeX9IZIBh0Njb40xOQAig9Cq+MZuzk300lpsGfIVguGY1AuZFJLivJs/iepS2XXk
-	hX7HYZJnVWMp3224QoUhlZKMWkdErlTY2YSkYTkCiyJi142cqs/D1TdMQC5wJg==
-Message-ID: <8ab494c0-4dce-4e99-a920-1743af517d0b@bootlin.com>
-Date: Sun, 6 Dec 2026 15:43:05 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yn4vOEvA
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so1834468eec.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:44:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796568292; x=1797173092; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
+        b=yn4vOEvAyFZWB9OScCkzKKMPvDdoI/WwqnQ5O2gQ6A/X02uf8oRYdu/R3cPAXm4ykb
+         LXmmQDlkCTMSuZwpz0Oz+0URUtEfOcLqBo8Eky8lIfOHMFl6VJOgtO05PGLRvLTJ1n/V
+         XIBKJLMF+/kCmWlIxfsDPn8LPwbo6ygxDfwXXOYr1//BADDmloMDFgo6VKteFkE7s9NE
+         st9IFhqCnbi58ZYLYdAvZ/YSPFSvPr23kx8tsyZ1uVS/GZZ3v2qdgoi3TbpTG1AfZYAi
+         TwnY17zdCf6f/dwhqebNYrP5FLhGAvwi4NqGuaULk5QYCGjR4Xu2oqmlUovRkiAMOVDe
+         +lnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796568292; x=1797173092;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NI03b0f9QhE4pE5igXokD5F0fiDH4efLxafFs53zpi0=;
+        b=2U1rYxqYOQHBpBAwmc0A9evGuvhQe6QZBvviG6V0p4xdnM192hetc4OzCx2raydDXl
+         9S0WcbN7emgBArdfViUQxpBdv5SL2q2Nf9cpHfy5FoBOp/GeLd7pb02B53feQdN1fnek
+         0N4ZGR3/DCb4xcpLuoC5xySU808g6xbornukXeWHO9yQpkAuZMcoR1EBWgWyH3pL0iHL
+         wnyUSDca5nNQNNdcBfnE6OrjyGGdcrzCKCv9hMD7lQ3ZD+xAfaRbxCW7QD7UsVgKONKo
+         Um4KPDCOsn++xj5Phoe+5v86YJNzDLAW0XF2pT+kin5mQCCtFX4kY6m/B2p7VR9FEC4a
+         zg0w==
+X-Forwarded-Encrypted: i=1; AL+hErHPVFceZXWCca+tfL/d/valXx31SYnPROkWBdmF2lm6/nixh3baFw4aIBJM0OoEEEDADF1vvnQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgjCvFcva+guK5f5sZBKuGKRG54DbiNIrBcjrrmaFvxbL3eJwH
+	CyEthHZA5+VyZJwQ3SUo5+whJNGP1laLyf91yOm4iBKkquFQ2AjaiAJv
+X-Gm-Gg: AZFdTZcl/6CUvTiSL0PaQF9rmxs65tqwmSb7srpQwHI0G6bfQkkpUHY+s3uY6yLwoTc
+	W60JcpqhR9/W117eEUC0KlzazvveamLc3jf1V2WhdyckWiBEkkesO2S2aeaSZ9FBI77Us+bgjoV
+	TJ3jGGH9I98wqEIFD57cVhoqNIY5z02i3pEhRjaHodpcbY0Kz94SCHac39u6lOMVUWxZFaSxDAq
+	QOCo4JqGuvpkG2ARn1Zllxx3YN2iTJubFyyfkfABXvuy+huuO3/6bmsg2bIG2W5BdF6k3i7xEn8
+	b1657g/GT54VqqvuCLamOUYWR6gn2c50iYFXtTZo/ORNP8nDT66ungoAz4/on1zy5slFNaymAEd
+	WIc7VdUR47YQBeQyeTzrw0vk4RJC9gkMIGuuwiJ07tbv4fvICgPD7vrxOx8N1Ck5Bh1Rwx30BqC
+	r60KiIskvXvzW8sUQDWQehSWoxhn4HFzG23o9LPpRV9bVUAsYEGdwdrkcsrSsJXwwOT5uLyTUQU
+	ZARB6CfTlpPs72m3ZN0GSi/uKKmK7KMiymByTJu1MleWSwnX/jsvzUKLVpUOMBALuhUhukWq3gh
+	beDv5jWwP9Esj5pB5f4ZnbrrlHRkkQdJLflJlmijUT9BOFzZoq8paRk46ICibP4fcnlVtndTYMp
+	+eu6qEEWlk2S3OeUwBKRbUUn+ltemJ6W5sbTIFyrqdhQzXhrV+OFCdQ8AghoFUlWO26jcWgZLUD
+	2oQ6UW5hYfrXdsvPlcRcMWbnTohxqYnC8Gyw==
+X-Received: by 2002:a05:693c:83ce:20b0:385:ce95:2e14 with SMTP id 5a478bee46e88-3875216af6amr8087647eec.30.1796568291986;
+        Sun, 06 Dec 2026 06:44:51 -0800 (PST)
+Received: from SeungJong-Mac-mini.local ([210.117.237.143])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm28623252eec.16.2026.12.06.06.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:44:51 -0800 (PST)
+From: SeungJong Ha <engineer.jjhama@gmail.com>
+Subject: [PATCH RFC net-next 0/5] net: make tx_queue_len changes
+ all-or-nothing
+Date: Sun, 06 Dec 2026 23:44:41 +0900
+Message-Id: <20261206-tc1-txqlen-commit-v1-0-ec9f34dce973@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,233 +94,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 05/12] net: phy: phy_mux: Add port selection
- logic
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-6-maxime.chevallier@bootlin.com>
- <179647310990.3146.3411864447818810188@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310990.3146.3411864447818810188@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANl0FWsC/yWMQQrCMBBFr1Jm7UAytUXcCh7AbXGh6URHbFqTU
+ QKldzfV5fv892ZIHIUT7KsZIn8kyRgK2E0F7n4JN0bpCwMZai2ZBtVZ1Px6ckA3DoMobsntvKl
+ 73zYExZsie8m/Zgen42HdAisGzgrn/yG9rw92upZhWb7NOfcQhgAAAA==
+X-Change-ID: 20261205-tc1-txqlen-commit-42c8f03df652
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, 
+ Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+ Jason Wang <jasowangio@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+ John Fastabend <john.fastabend@gmail.com>, linux-kernel@vger.kernel.org, 
+ netdev@vger.kernel.org, SeungJong Ha <engineer.jjhama@gmail.com>
+X-Mailer: b4 0.15.2
 
+This follows the discussion of v1 [1], a different fix that sent
+NETDEV_CHANGE_TX_QUEUE_LEN again after a failed change. I proposed
+preallocating instead [2].
 
+The only listener that can fail is the driver of the device itself
+(tun, macvtap or ipvtap), and its resize already changes all rings or
+none. So only the qdiscs need a separate allocation step:
 
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 4
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] phy_mux_start() (drivers/net/phy/phy_mux.c) sets mux->state =
->   PHY_MUX_STARTED and then calls phy_mux_select(mux, port), but it…
-> - [Medium] phy_mux_attach() now runs phy_mux_port_deselect() on every
->   port right after phy_attach_direct().
-> - [Medium] net: phy: unlocked phy_mux_detach() races with unregister and
->   ethtool
-> - [Low] Concern: phy_mux_unregister() calls pops->detach() and only then
->   phy_mux_stop(), so a deselect callback could reach a parent that has…
-> - [Low] The mux's own bookkeeping, phy_mux_port_set_parent_phy(), depends
->   on which optional parent callbacks exist, and the two directions check…
-> - [Low] Concern: phy_mux_start() does not check that the mux is attached.
-> - [Low] Concern: phy_mux_detach() and phy_mux_stop() read mux->state with
->   no lock under a conditional rtnl contract, so a phy_mux_start() coming…
-> 
+  prepare qdiscs -> resize device rings -> set tx_queue_len
+                 -> swap qdisc rings -> notify
 
-[...]
+Patches 1-3 do not depend on patches 4-5.
 
-> [Severity: Medium]
-> This loop calls phy_mux_phy_power_down() -> phy_suspend() on every PHY
-> right after phy_attach_direct() resumed it with phy_resume(). On genphy
-> that sets BMCR_PDOWN.
-> 
-> phy_mux_port_ops has no select or resume op, so the mux never powers a
-> PHY back up itself. Later in the series this only happens in
-> phylink_mux_select() -> phy_start(), which runs from phylink_start() ->
-> phy_mux_start() -> state_work.
-> 
-> Also later in the series, phylink_attach_mux() passes PHY_F_RXC_ALWAYS_ON
-> to fwnode_phy_mux_attach() when pl->config->mac_requires_rxc is set. Does
-> this power-down cancel out that flag?
-> 
-> phylink_fwnode_phy_connect()
->   phylink_attach_mux()          /* flags |= PHY_F_RXC_ALWAYS_ON */
->     fwnode_phy_mux_attach()
->       phy_mux_attach()
->         phy_attach_direct()     /* phy_resume() */
->         phy_mux_port_deselect()
->           phy_mux_phy_power_down()
->             phy_suspend()
-> 
-> Some MACs need the PHY's RX clock between connect and phylink_start(),
-> for example for a DMA soft reset in ndo_open. Behind a mux, such a MAC
-> could fail to open.
-> 
-> The only user so far (mvneta on Turris Omnia) doesn't set
-> mac_requires_rxc. The failure also depends on the PHY stopping RXC while
-> powered down.
+Questions:
+- Is rtnl_link_ops the right place for the callback? A ndo does not
+  work because macvtap and ipvtap use the net_device_ops of macvlan
+  and ipvlan.
+- Patch 5 ignores the return value of the notifier, so an out-of-tree
+  listener can no longer veto the change. No in-tree one does after
+  patch 4. The only in-tree listener left is rtnetlink, for
+  RTM_NEWLINK. I kept the event like the ones of other link
+  attributes, but it could become a direct rtmsg_ifinfo() call.
+  Should it be removed?
+- The three new Qdisc_ops are not documented, like the other ones.
+  Their contract: all three run once per tx queue, so more than once
+  for a root qdisc shared by them, and commit and abort must do
+  nothing when nothing is pending. Should it be written down next to
+  them?
 
-I have never seen a mux on RGMII, even less so on stmmac...
+All new qdisc rings are allocated before any old one is freed, so a
+change needs more memory at once.
 
-The ones I've seen are on RMII or serialized MII.
+I found this with a prototype static analysis tool I am developing.
+It flags error paths that return after a change was already made
+visible to other code.
 
-> 
-> [ ... ]
-> 
->> +void phy_mux_start(struct phy_mux *mux)
->> +{
->> +	struct phy_mux_port *port;
->> +	unsigned long id = 0;
->> +
->> +	mux->state = PHY_MUX_STARTED;
->> +
->> +	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
->> +	phy_mux_select(mux, port);
->> +}
-> 
-> [Severity: Medium]
-> What happens here if the parent's ->select() fails?
-> 
-> __phy_mux_select_port() rolls back netdev->phydev and phy_link_change.
-> phy_mux_select() then returns the error without setting
-> mux->current_port. phy_mux_start() drops that return value, and it is
-> declared void in include/linux/phy_mux.h, so the parent can't see the
-> failure either.
-> 
-> The mux is left in PHY_MUX_STARTED with current_port == NULL. Every PHY is
-> still powered down from phy_mux_attach(), and nothing retries the
-> selection.
-> 
-> The rest of the series doesn't change this. phy_mux_start() later only
-> queues state_work, and phy_mux_state_machine() also ignores the result of
-> phy_mux_select(mux, phy_mux_choose_port(mux)). The only later re-trigger
-> is an SFP availability change.
-> 
-> With phylink as the parent, phylink_mux_select() fails if
-> phylink_bringup_phy() fails. That can happen when port->interface fails
-> validation, or on an MDIO error from phy_eee_rx_clock_stop(). The
-> interface would then be up with no PHY and no link until it is taken down
-> and brought up again.
-> 
-> Should the error be returned to the caller, or should the selection be
-> retried?
+The analysis, the reproducer and the fix were written with Claude Code
+(Claude Opus 5.5). I reviewed every line of the patches and the commit
+messages, and re-ran the reproducer myself.
 
-For now, this works well with phylink. I don't know if retrying brings
-anything ?
+Tested in a QEMU VM on net-next d5cf954cebe4 with KASAN, lockdep and
+kmemleak. failslab failed each allocation of the resize in turn.
+Before, 37 of 64 runs left some qdiscs at the new length; after, none.
+tun, macvtap and ipvtap no longer announce a refused length in
+RTM_NEWLINK. All rings follow on growing and shrinking. tc-testing
+pfifo_fast.json and fifo.json give the same results before and after.
+Not tested on hardware.
 
-> 
-> [ ... ]
-> 
->> @@ -188,13 +281,15 @@ EXPORT_SYMBOL_GPL(fwnode_phy_mux_attach);
->>   * phy_mux_detach() - Detach the mux from its parent
->>   * @mux: The mux
->>   *
->> - * The PHYs behind the mux are detached.
->> + * The mux is stopped and its PHYs are detached. Caller must hold rtnl when
->> + * the mux was started.
->>   */
->>  void phy_mux_detach(struct phy_mux *mux)
->>  {
->>  	if (!mux->netdev)
->>  		return;
->>  
->> +	phy_mux_stop(mux);
->>  	phy_mux_detach_phys(mux);
->>  
->>  	if (mux->devlink) {
-> 
-> [Severity: Medium]
-> This kernel-doc makes rtnl optional for phy_mux_detach() as long as the
-> mux is stopped. In that case phy_mux_detach() does all of the following
-> without holding rtnl or phy_mux_mutex:
-> 
-> - runs phy_mux_detach_phys()
-> - calls device_link_del(mux->devlink)
-> - clears mux->pops, mux->parent_priv and mux->netdev
-> 
-> phy_mux_unregister() drops phy_mux_mutex right after list_del(). It
-> then relies only on rtnl to read mux->netdev and mux->pops and to call
-> mux->pops->detach(). An unlocked phy_mux_detach() therefore shares no
-> lock with it.
-> 
-> The two can also run at the same time. The device link added in
-> phy_mux_attach() is DL_FLAG_STATELESS, so unbinding the mux driver
-> doesn't unbind the MAC first. mii_mux_auto_remove(), later in the
-> series, can then run phy_mux_unregister() and phy_mux_free()
-> concurrently with MAC removal.
-> 
-> Later in the series, phylink_destroy() calls phylink_detach_mux() ->
-> phy_mux_detach() without rtnl, since phylink_destroy() must not be
-> called with rtnl held. That path is reachable with a stopped mux, for
-> example:
-> 
-> mvpp2_open()
->   phylink_fwnode_phy_connect()   /* mux attached, PHY_MUX_STOPPED */
->   request_irq() fails            /* no phylink_disconnect_phy() */
-> ...
-> mvpp2_port_remove()
->   phylink_destroy()
->     phylink_detach_mux()
->       phy_mux_detach()           /* no rtnl */
-> 
-> ucc_geth ends up in the same place when ucc_geth_open() fails in
-> ucc_geth_init_mac() or request_irq() and ucc_geth_remove() runs
-> later.
-> 
-> If the mux driver is unbound at that point, both CPUs can be inside
-> phy_mux_detach(). One of them gets there through mux->pops->detach()
-> -> phylink_mux_detach(). Possible results are:
-> 
-> - a double phy_detach() and device_link_del()
-> - a NULL dereference of mux->pops
-> - a use-after-free of the phylink passed as parent_priv
-> - a use-after-free of the mux and its ports after phy_mux_free()
-> 
-> ucc_geth registers its netdev with devm_register_netdev(), so it is
-> still NETREG_REGISTERED when phylink_destroy() runs. Two things follow:
-> 
-> - phy_detach() reaches the rcu_dereference_protected() on dev->hwprov
->   in phy_detach_internal() without rtnl, and lockdep will complain.
-> - phy_link_topo_del_phy() kfree()s the phy_device_node while an
->   ethtool netlink request in ethnl_req_get_phydev() may be looking it
->   up under rtnl.
-> 
-> The attach side doesn't help either. fwnode_phy_mux_attach() only
-> takes phy_mux_mutex, and callers such as dsa_user_create() and
-> ocelot_probe_port() don't hold rtnl. phy_mux_detach() takes neither
-> lock. So mux->netdev, mux->pops, mux->parent_priv and mux->devlink
-> have no single lock covering attach, detach and unregister.
-> 
-> Triggering this needs a privileged driver unbind or module unload on
-> top of an ndo_open() error path, so it isn't easy to hit. Nothing
-> later in the series changes it, though.
-> 
-> Should phy_mux_detach() always require rtnl, with phylink_destroy()
-> taking it around phylink_detach_mux()? Or should phy_mux_mutex protect
-> the mux state across attach, detach and unregister?
+[1] https://lore.kernel.org/netdev/20261125-tc1-txqlen-renotify-v1-1-6c8e9c4d0503@gmail.com/
+[2] https://lore.kernel.org/netdev/CAGAB666kgzt9SF+QgAQ3ZnwhP3624P64Z89e5+uUrW0Pkkkdzg@mail.gmail.com/
 
-Already answered on the previous patch, I'll add RTNL requirement here
+Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
+---
+SeungJong Ha (5):
+      ptr_ring: drop the unused gfp argument of __ptr_ring_swap_queue()
+      ptr_ring: split ptr_ring_resize_multiple_bh() into alloc and swap
+      net_sched: change tx_queue_len on all tx queues or on none
+      net: resize tun and tap rings from rtnl_link_ops
+      net: change tx_queue_len only after all allocations succeeded
 
-> 
+ drivers/net/ipvlan/ipvtap.c |  13 ++++--
+ drivers/net/macvtap.c       |  13 ++++--
+ drivers/net/tap.c           |   7 ++-
+ drivers/net/tun.c           |  73 +++++++++++++++---------------
+ include/linux/if_tap.h      |   4 +-
+ include/linux/ptr_ring.h    |  86 +++++++++++++++++++++++++----------
+ include/linux/skb_array.h   |  14 +++---
+ include/net/rtnetlink.h     |   5 +++
+ include/net/sch_generic.h   |  10 ++++-
+ net/core/dev.c              |  24 ++++++----
+ net/sched/sch_generic.c     | 106 ++++++++++++++++++++++++++++++++++----------
+ 11 files changed, 235 insertions(+), 120 deletions(-)
+---
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+change-id: 20261205-tc1-txqlen-commit-42c8f03df652
+
+Best regards,
+--  
+SeungJong Ha <engineer.jjhama@gmail.com>
 
