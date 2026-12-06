@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796585505;
-	b=Sfi2tGRPxx8YOAhEiUQIQAu+IYdWDcr62QrH9KXzfS6tAjFaEwhj7sZZQhp3W6vt+u+B
-	 z/HzIODRtHKQFykDBnjHaHg0AAmnUuwHCNoVPPoc4ik5d4d9cTzItvTi2kARMxLlAHTEM
-	 Uzg2Dq5yn1W4pqRIb+7f+oMYY7yJJu2YULeQMPiS8xbjmwzVn5JtV7QDmlyLlKj/VaX+W
-	 9v0ZDWx5ZAEPp5EqvgMoqYStZRAjmUrKATGJAUk2FmvZxzyEnvZwZdUMlKfEZAmNeCL4c
-	 0cuX1o6qQutTtxFO8s0XukqvKmQQxXpnVG03isRu4EfmjfhgdclEvGj+noaXpH1JfGQ==
+	t=1796585506;
+	b=N0D6cXs7Ewmd9jqB28Z8MyHNESWrLuISo3ZQjqu/DYaa+Ns3rR0Pdnc2FuTqX0YzBa59
+	 Dfc9A6dUsjiZllzsNjyBkKcUzjgfus5oCQEGKU4/rFZAYpeWsjb1jAq5BpcwgKXinO8Ri
+	 a1QFszIo9AqU6dBDXNalFFQ0/8zLACksMcpPhISlwkytC3ua444+uK3dDAqXEJ6QRYO7G
+	 kBsHzpAiFF7XoIhtUf6dvk6g4rIWM0NLI/dYaI6Qvnc4iVySXoGD8w18ngBsoQjh4y+cG
+	 NwDluQkG43ZRDNXTA3LwcCJye8Fd2m1yGic52u8JXcAM7kpwhMe041zv8XKlXGOPm2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585506;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MJgcxnR53ztjA5KQA5GS07Vd6W2dPBXKPw2v6+gsyq0=;
-	b=vaiOrZlL5sIjQNPk5dJU5X//dX3unOR8QGE2IXjHeexYV83P7458h0xlj+LcQsLFVkMh
-	 RKKmR64rBconf+NJC6AogIE+FndzH4QsNjQCoy/2TaWZZYAre2WZK7WDOe6yK0XS+KGHY
-	 f7PK3tt8Ie1dC81jTxdKVx0XYMZe2RMLBiLNGq8lrTlbH7nh+RJLp/kyqvBO+iyXV6imq
-	 NVlrl+Q0QsFL7ZTT0/jbL1jSMjn0LFABKcr0sqYhdRuKPUO10yT5ClQ7HnUPHu8kGwJCQ
-	 8DL39YJIoeiEXFpVarG7qt0fIizC5yC7hFyQBVFeGE3ESxLnitJDPcjuaje04j1y+ow==
+	bh=pVrQsoUInONR51bL3E09vVvendVFWWdOkft5JCBt7yw=;
+	b=xbUSjcKPlU5K7OS6Hfh5WMmbkqPyE5KlkRCRn8veRuIfSRvdRaTDmSh/4+fng50P0XC7
+	 CGVLvdRXGL/pnv9rlrE5mh9rzfRf8x6jNt639hPwe5L4+op2jbwQG76KP2GgkKtz8raaW
+	 Fk3xwVH34hnClhl7QYlNZqxvJXVaDtUsOyuYcTFAgRSqQVtPPxFchedtzubRWgyn0IxER
+	 22O/Fux0sRavsgKK/j/H+nJVCBEj6S/fBifxdYAKJwHdnjyT6ld6/KObwB5Q/FMEBbbDV
+	 CUD1OEELxKsFN5+aaTcSEP5qRm8Po1ABjXFZqJY47Q9PXieK7CR+RUv4yH/hPXx3uWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpLZcQ+R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+SkqKpe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E32606A31F;
-	Sun,  6 Dec 2026 19:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC56606A33F;
+	Sun,  6 Dec 2026 19:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpLZcQ+R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+SkqKpe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796585505;
-	b=Eq2/F9cMYTJEYil5eccOqnMTibOA7AuOyBR6fO8Z6a4v2V1cx030vw8QEgTAO5GiLJp2
-	 aAfuYjX8VPTacS0USLOAWKkCTDqrQKzM6Bbo8rRlExQMpzOmcaclNWI01lFk1Jnf+WTLM
-	 n88t6QvkyAc1SppkIyOQU4z0ZUcV5gZBc/D10JawKg2ND2VoQ5rbSwGgwOetK7Ji8DSkJ
-	 Z6RHbTZQYlksQsBXm1es/+GrBBt+EKbCTo0VAWfiafQG73Ouajf2QU6SVuD1iup3ZhHr+
-	 OmyS8j+aJb95KGKaATby9PAV+8F+qHcKM3K4a8376hCdzaarKnHs1xgWcOaOau34tsQ==
+	t=1796585506;
+	b=SYVZ8HMF+HNZZ5Z8jTZjWv+ILJ/EmMTtq0g4eCIdmFzq6R20uIvQwU3lontaVBRZttvq
+	 KpbbMWEVAt4eKJCRXbmDzr2tjFSv6PPH1TiODTdkSDTEK+gI2v/Am/rWFxZNwspyIs8aK
+	 y8D+LdrArw3CjUrm6Y14Ct1dDvrw3x+yRNZLLXotZqr6TmIoQj//m0eP5y+lo0SduiiAn
+	 uk847HE5B/+Vwda1ugo8A8xHV9DAVdU3QY2XVOaUce020J4psinJJE77P29+RNWYMQvak
+	 MI2K+L5rQv25Q+urG5xMK0boCZkCl3RMd607wMKKh+JeMYNmD+R7NYFJ7tLfMTtzsTQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796585505;
+	c=relaxed/relaxed; t=1796585506;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MJgcxnR53ztjA5KQA5GS07Vd6W2dPBXKPw2v6+gsyq0=;
-	b=djS22tJ+9ZGc5/RFKeUd+H+WvPrT3+jCzvuxJlP1xPpP5oDhj8EvWLy2H51/ZFgiLFgH
-	 PIYpbzwFRWLuZs8ugReQJIR6HhuwYnQNkDDpnNIhWUSp2CGGfkjKDZkwVuA4Far+/HI97
-	 RUUDeFLxxPo3dAoet3ENMsLguZY/oKnE7hgBVKeSu7v0eY64au5VJY879PSHndeTLfVvB
-	 7wAmdneYIZ/5yCb1cXrc1r+/z6aCibzVRfZhX2J9RoRNV7GbRmcM5C7XE8GFJzEwCVHqq
-	 JG4NSIiZDKbj3pc1Z93epNOphxbkbBkeK6FaPzW29Tqdn/ZBjzk31aLjw49SpGgREFg==
+	bh=pVrQsoUInONR51bL3E09vVvendVFWWdOkft5JCBt7yw=;
+	b=e9NWYgFeiLa51DqEFeYjXg9Q3Q/ymhT+TQKrmow2mPxie3abReanyjreViUKHId5tDXa
+	 HvUJDqoiXgB6a6ACtVxG/ALifFTD/nlIrG8rUTD2xtJmyfeU8z47BShE/31TNxdT0w8ey
+	 +qdtUm0i8tcM/wac5MsRSZTuGsLqEZ6UW2QE3yNoF3VDnV9qoXZf1LRnADdRBQLkGc5av
+	 bSFPkBj3baj/Ss4YY7VMLlSkb+CQVyVBAPjm6k4SbS+VE33IbmQWpenPMy0uVgN8TTw7S
+	 VCBQJpqF4g/bE0oxjeo/BWdKRJXeC/2MS0rZD9Fu3to1Ux0aGN0Pr+Qqb/oHjJkGlfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C921E1F00A07;
-	Sun,  6 Dec 2026 19:31:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B20E1F00A11;
+	Sun,  6 Dec 2026 19:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585505;
-	bh=MJgcxnR53ztjA5KQA5GS07Vd6W2dPBXKPw2v6+gsyq0=;
+	s=k20260515; t=1796585506;
+	bh=pVrQsoUInONR51bL3E09vVvendVFWWdOkft5JCBt7yw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DpLZcQ+R1r+MyCMYkA8qWbcvowLP57ncxJiHroA2VQy5nHxR7UM/nri7mS/w2CPbC
-	 elpWvc+3pkhF4PjFXWwSQtiZigRaINdgSOslLTybobsMoqFU/laePiL2ulXqSDv2in
-	 Y3+7R0c4qo9jxyi7mqUkKZJXaK+Egnvs+MDRa6tuQ0J0FYV0Hb5p882j+ZlLJADfZ+
-	 0YhkJ8g858fEFOGEplPvHD3ElyTlfVLajXBC9KolhpM341ltJ6NPIJP6aHhlvGGDOs
-	 7rggt54Ornm4dSdccMg/ltwvrjTfgnL8Q2QY70Eft8K0DaS1fKEMSEVGIO/KIdYQ/i
-	 5Z6gT07AmCJ3w==
+	b=E+SkqKpeE9dPKzQHMn6icqnDpf8l6UF1Y4PP54xcDUnelvq91lp6B1Od7xDqrxlPd
+	 REc38KykUam6x78T8OQAqyO42BSXY7k/9R3qKb0z06uv6OXfDbvcdl5zVOuu2/Yu79
+	 dkQzZxrxhIzOielgw2gwxij1UFcguG1wHcl3/7H9hZrw4AycNgoyC1h+7Cud5nUd78
+	 Ajrva5nx4CEaq0k/k56aYQ4DCkv4/4xCILCoJcf94wZJINcfTnDKaA5ZzNivZQz/DH
+	 j7xpYTC1odKQ8uyYlq3/KcMWxu5vYIMPU3VXNFK4Yw6LwxWJn1OallkMdf2KrsB1E2
+	 +MhHM6mLJDH7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D973508D7;
+	by lkml.kernel.org (Postfix) with ESMTP id B44C6508DE;
 	Sun,  6 Dec 2026 19:31:44 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 20:31:42 +0100
-Subject: [PATCH net-next 1/3] net: ipa: set DDR max_reads_beats to 120 for
- IPA v4.1
+Date: Sun, 06 Dec 2026 20:31:44 +0100
+Subject: [PATCH net-next 3/3] net: ipa: clean up IPA v4.1 register
+ definition formatting
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-qcom-ipa-sc8180x-qsb-v1-1-07c845ffa369@gmail.com>
+Message-Id: <20261206-qcom-ipa-sc8180x-qsb-v1-3-07c845ffa369@gmail.com>
 References: <20261206-qcom-ipa-sc8180x-qsb-v1-0-07c845ffa369@gmail.com>
 In-Reply-To: <20261206-qcom-ipa-sc8180x-qsb-v1-0-07c845ffa369@gmail.com>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -96,11 +96,11 @@ Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
  linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
  Alex Elder <elder@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585503; l=1345;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796585503; l=6281;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=/bCYnNSW/8uOGbWZAqkbLDYmCXPAoE+jTjAq6pqkB+k=;
- b=E4ZwaedAiWH5WT5+uUuljdBkHAStvV/8G1WO071C5+SidrMqyvTrq4AgjHSd5MHjqy73Fb9JJ
- EtaStAfx7W3CCQ20GtEuzePRuizzvjILKAaoQm57TCJzFLAQAmBeF4j
+ bh=gnYBhO8OvRbVK3+Qq0/1wNx27yp0NxLm7hZ5tVwZpEM=;
+ b=pTzuh47SEwdW8dSgt9Ewe9UYVapFXoHDXTuFxxl9ayJ/EmOFe5Z9F1RBjE5NvtaXh/DDWfIev
+ bSXba1qoHKkDkiP/eR8cbSA+86adlrCL3XDjpUbZuscNcE6bEhx38/J
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -111,43 +111,165 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-IPA v4.0 and newer program GEN_QMB_0_MAX_READS_BEATS in QSB_MAX_READS
-from ipa_qsb_data[IPA_QSB_MASTER_DDR].max_reads_beats. Leaving
-max_reads_beats unset in ipa_data-v4.1.c writes 0 instead of the
-120-beat DDR read limit used on SC8180X / SM8150 (IPA v4.1).
+Align ipa_reg-v4.1.c with the formatting conventions used in the other
+IPA register definition files:
+- Update the file copyright header.
+- Align TIMER_BASE_VALUE and ENDP_RSRC_GRP field definitions and add
+  their tick-count and reserved-bits comments.
+- Place ENDP_INIT_CTRL (0x00000800) and ENDP_FILTER_ROUTER_HSH_CFG
+  (0x0000085c) in register-offset order and remove the stray blank line
+  in reg_array[].
 
-Set .max_reads_beats = 120 on IPA_QSB_MASTER_DDR in ipa_data-v4.1.c.
-
-Fixes: 294cb48bac47 ("net: ipa: add SC8180X (IPA v4.1) configuration data")
 Suggested-by: Alex Elder <elder@riscstar.com>
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- drivers/net/ipa/data/ipa_data-v4.1.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/ipa/reg/ipa_reg-v4.1.c | 77 ++++++++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/net/ipa/data/ipa_data-v4.1.c b/drivers/net/ipa/data/ipa_data-v4.1.c
-index 9e12419684d7..bc10d29a39c8 100644
---- a/drivers/net/ipa/data/ipa_data-v4.1.c
-+++ b/drivers/net/ipa/data/ipa_data-v4.1.c
-@@ -48,12 +48,14 @@ enum ipa_rsrc_group_id {
- /* QSB configuration data for an SoC having IPA v4.1 */
- static const struct ipa_qsb_data ipa_qsb_data[] = {
- 	[IPA_QSB_MASTER_DDR] = {
--		.max_writes	= 8,
--		.max_reads	= 12,
-+		.max_writes		= 8,
-+		.max_reads		= 12,
-+		.max_reads_beats	= 120,
- 	},
- 	[IPA_QSB_MASTER_PCIE] = {
--		.max_writes	= 4,
--		.max_reads	= 12,
-+		.max_writes		= 4,
-+		.max_reads		= 12,
-+		/* no outstanding read byte (beat) limit */
- 	},
+diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+index 5a80c4a5dc68..f112646d9ba2 100644
+--- a/drivers/net/ipa/reg/ipa_reg-v4.1.c
++++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+@@ -1,6 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
+-/* Copyright (C) 2022 Linaro Ltd. */
++/* Copyright (C) 2022-2024 Linaro Ltd.
++ * Copyright (C) 2026 Robert Ijtsma
++ */
+ 
+ #include <linux/array_size.h>
+ #include <linux/bits.h>
+@@ -234,6 +236,14 @@ static const u32 reg_dst_rsrc_grp_23_rsrc_type_fmask[] = {
+ REG_STRIDE_FIELDS(DST_RSRC_GRP_23_RSRC_TYPE, dst_rsrc_grp_23_rsrc_type,
+ 		  0x00000504, 0x0020);
+ 
++static const u32 reg_endp_init_ctrl_fmask[] = {
++						/* Bit 0 reserved */
++	[ENDP_DELAY]					= BIT(1),
++						/* Bits 2-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x00000800, 0x0070);
++
+ static const u32 reg_endp_init_cfg_fmask[] = {
+ 	[FRAG_OFFLOAD_EN]				= BIT(0),
+ 	[CS_OFFLOAD_EN]					= GENMASK(2, 1),
+@@ -319,8 +329,9 @@ static const u32 reg_endp_init_hol_block_en_fmask[] = {
+ REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
+ 		  0x0000082c, 0x0070);
+ 
++/* Entire register is a tick count */
+ static const u32 reg_endp_init_hol_block_timer_fmask[] = {
+-	[TIMER_BASE_VALUE] = GENMASK(31, 0),
++	[TIMER_BASE_VALUE]				= GENMASK(31, 0),
  };
  
+ REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
+@@ -339,7 +350,8 @@ static const u32 reg_endp_init_deaggr_fmask[] = {
+ REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000834, 0x0070);
+ 
+ static const u32 reg_endp_init_rsrc_grp_fmask[] = {
+-	[ENDP_RSRC_GRP] = GENMASK(1, 0),
++	[ENDP_RSRC_GRP]					= GENMASK(1, 0),
++						/* Bits 2-31 reserved */
+ };
+ 
+ REG_STRIDE_FIELDS(ENDP_INIT_RSRC_GRP, endp_init_rsrc_grp, 0x00000838, 0x0070);
+@@ -363,6 +375,30 @@ static const u32 reg_endp_status_fmask[] = {
+ 
+ REG_STRIDE_FIELDS(ENDP_STATUS, endp_status, 0x00000840, 0x0070);
+ 
++static const u32 reg_endp_filter_router_hsh_cfg_fmask[] = {
++	[FILTER_HASH_MSK_SRC_ID]			= BIT(0),
++	[FILTER_HASH_MSK_SRC_IP]			= BIT(1),
++	[FILTER_HASH_MSK_DST_IP]			= BIT(2),
++	[FILTER_HASH_MSK_SRC_PORT]			= BIT(3),
++	[FILTER_HASH_MSK_DST_PORT]			= BIT(4),
++	[FILTER_HASH_MSK_PROTOCOL]			= BIT(5),
++	[FILTER_HASH_MSK_METADATA]			= BIT(6),
++	[FILTER_HASH_MSK_ALL]				= GENMASK(6, 0),
++						/* Bits 7-15 reserved */
++	[ROUTER_HASH_MSK_SRC_ID]			= BIT(16),
++	[ROUTER_HASH_MSK_SRC_IP]			= BIT(17),
++	[ROUTER_HASH_MSK_DST_IP]			= BIT(18),
++	[ROUTER_HASH_MSK_SRC_PORT]			= BIT(19),
++	[ROUTER_HASH_MSK_DST_PORT]			= BIT(20),
++	[ROUTER_HASH_MSK_PROTOCOL]			= BIT(21),
++	[ROUTER_HASH_MSK_METADATA]			= BIT(22),
++	[ROUTER_HASH_MSK_ALL]				= GENMASK(22, 16),
++						/* Bits 23-31 reserved */
++};
++
++REG_STRIDE_FIELDS(ENDP_FILTER_ROUTER_HSH_CFG, endp_filter_router_hsh_cfg,
++		  0x0000085c, 0x0070);
++
+ /* Valid bits defined by enum ipa_irq_id; only used for GSI_EE_AP */
+ REG(IPA_IRQ_STTS, ipa_irq_stts, 0x00003008 + 0x1000 * GSI_EE_AP);
+ 
+@@ -391,46 +427,13 @@ REG_STRIDE(IRQ_SUSPEND_EN, irq_suspend_en,
+ REG_STRIDE(IRQ_SUSPEND_CLR, irq_suspend_clr,
+ 	   0x00003038 + 0x1000 * GSI_EE_AP, 0x0004);
+ 
+-static const u32 reg_endp_init_ctrl_fmask[] = {
+-	[ENDP_DELAY]					= BIT(1),
+-};
+-
+-REG_STRIDE_FIELDS(ENDP_INIT_CTRL, endp_init_ctrl, 0x800, 0x70);
+-
+-static const u32 reg_endp_filter_router_hsh_cfg_fmask[] = {
+-	[FILTER_HASH_MSK_SRC_ID]			= BIT(0),
+-	[FILTER_HASH_MSK_SRC_IP]			= BIT(1),
+-	[FILTER_HASH_MSK_DST_IP]			= BIT(2),
+-	[FILTER_HASH_MSK_SRC_PORT]			= BIT(3),
+-	[FILTER_HASH_MSK_DST_PORT]			= BIT(4),
+-	[FILTER_HASH_MSK_PROTOCOL]			= BIT(5),
+-	[FILTER_HASH_MSK_METADATA]			= BIT(6),
+-	[FILTER_HASH_MSK_ALL]				= GENMASK(6, 0),
+-						/* Bits 7-15 reserved */
+-	[ROUTER_HASH_MSK_SRC_ID]			= BIT(16),
+-	[ROUTER_HASH_MSK_SRC_IP]			= BIT(17),
+-	[ROUTER_HASH_MSK_DST_IP]			= BIT(18),
+-	[ROUTER_HASH_MSK_SRC_PORT]			= BIT(19),
+-	[ROUTER_HASH_MSK_DST_PORT]			= BIT(20),
+-	[ROUTER_HASH_MSK_PROTOCOL]			= BIT(21),
+-	[ROUTER_HASH_MSK_METADATA]			= BIT(22),
+-	[ROUTER_HASH_MSK_ALL]				= GENMASK(22, 16),
+-						/* Bits 23-31 reserved */
+-};
+-
+-REG_STRIDE_FIELDS(ENDP_FILTER_ROUTER_HSH_CFG, endp_filter_router_hsh_cfg,
+-		  0x0000085c, 0x0070);
+-
+ static const struct reg *reg_array[] = {
+-	[ENDP_INIT_CTRL] = &reg_endp_init_ctrl,
+-	[ENDP_FILTER_ROUTER_HSH_CFG] = &reg_endp_filter_router_hsh_cfg,
+ 	[COMP_CFG]			= &reg_comp_cfg,
+ 	[CLKON_CFG]			= &reg_clkon_cfg,
+ 	[ROUTE]				= &reg_route,
+ 	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
+ 	[QSB_MAX_WRITES]		= &reg_qsb_max_writes,
+ 	[QSB_MAX_READS]			= &reg_qsb_max_reads,
+-
+ 	[FILT_ROUT_HASH_FLUSH]		= &reg_filt_rout_hash_flush,
+ 	[STATE_AGGR_ACTIVE]		= &reg_state_aggr_active,
+ 	[IPA_BCR]			= &reg_ipa_bcr,
+@@ -444,6 +447,7 @@ static const struct reg *reg_array[] = {
+ 	[SRC_RSRC_GRP_23_RSRC_TYPE]	= &reg_src_rsrc_grp_23_rsrc_type,
+ 	[DST_RSRC_GRP_01_RSRC_TYPE]	= &reg_dst_rsrc_grp_01_rsrc_type,
+ 	[DST_RSRC_GRP_23_RSRC_TYPE]	= &reg_dst_rsrc_grp_23_rsrc_type,
++	[ENDP_INIT_CTRL]		= &reg_endp_init_ctrl,
+ 	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
+ 	[ENDP_INIT_NAT]			= &reg_endp_init_nat,
+ 	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
+@@ -457,6 +461,7 @@ static const struct reg *reg_array[] = {
+ 	[ENDP_INIT_RSRC_GRP]		= &reg_endp_init_rsrc_grp,
+ 	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
+ 	[ENDP_STATUS]			= &reg_endp_status,
++	[ENDP_FILTER_ROUTER_HSH_CFG]	= &reg_endp_filter_router_hsh_cfg,
+ 	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
+ 	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
+ 	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
 
 -- 
 2.56.1
