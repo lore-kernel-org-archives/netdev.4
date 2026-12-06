@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796541703;
-	b=l6yeEAFY/5qPH2tIeUIbwqx6VkNlkayq5KRItSwb6m92X3oSbzVM/cyAlNW8JSor3khk
-	 zJ0h5wZZdswduEIW5r4CVtF3NwnCufTUMHOxLM6rvpn8aPo017HKAarakDTAnHWPdgjDb
-	 5y4twIRPQZEP/CCG4lQBw9pTKHQN66pMdk0cbVmW9PChrTccceAqsDYPGhz29YD6E+TD8
-	 Mjhh49LIBnDxvxD96x/+ieDt1r/XbJA226UKCpRoUIoGrjE8SVhcyrZJBHoqqtMATcXzz
-	 o8LUD5HUJevnhi8nqMny9a2pFpEF+teQ/HFe1pli2sF8ehnSX3Ra/88fq+YtyIxryKg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796541798;
+	b=IUJeA6UFA6Uy/Xb24iovociZKmPvXeqzfecPLYCM+hNxxHvdOLtvPSvvKEnzo3olc7qI
+	 I47LDguA7lRWDPOrHizZIFi98T5BXRqKrWeC50XDKezUUd/tJAm497bliR36ZTs/i+Yp2
+	 O7Z5u2J4zzDrEuOkLj+nduZVY6bbBiqIv4F8hz4X7R2pMXUrD4/SCtNWMe2ns+lM5ZWzu
+	 9xBnQCOQuaX/gFWMK+AXrZEOGKH1vcgWZQZ/EGtG3SQiL6EC7Sm/J/BYQnfWue/Dlsyui
+	 OOXTefKZKysEPecDgJZYn1Suq26PhMcOdC1MPirlJUanllIE16dRZNijz3QPn1teJTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796541703;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
-	b=lzBgeGRx6+nCoWsXpq0NiRxVrGndVj9ySibRu6HKiLyKla6kzZlvb22BQtw30ljqSR9h
-	 N3AIcougwREo6+2jAXtfploCibKNFJpVsYHxv4/AsrNfpxGdvGUF56nkHG2kxBHAfRrx9
-	 lFy8Q6WRgW3vZuirpXQ/RHkk4Qy04VngqUdrl1DE6twJdvlPghm6u8q1/JjJ/80mvqmMQ
-	 GJSwrMrLkSmLcqg1OIeTUARzUnxtJ8xNHIMLpByckVHWGZXPyZpt/L30XkFQNpB7Cg15y
-	 IDDuTrZksaTzTMBw5baMsWzwZdpIo0KXUyJKUYU1bZ45P/1rlLXHECzr9FRhePNQ3BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796541798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+	b=jWEU0C58g43gHBBqDj4Z/smlMo7DReRjuFPwB8tLipYZxPeatLQnmKyADCfUZfRboyYq
+	 MbN9QNAibkuiN3/xv7aMe4+0c3OQZL0Y1MVhIAscHzj7FaPumZijUQzJ/TqaaMBPOEvBD
+	 43RlrDdNmrsxKk8bam8MpK0llBC7v35h76VPm8qs2ho96pHSqaN3+0S77/KmEPhnv++rX
+	 2MesrBACrwaRbldM8obtpEOaqnDwjFCuebk+QrCCU/gvALTkn2O2aOrz/krZTphsl8nic
+	 Ku+6vNy4DXZ2Hzo5+8hiHhG1UPQkllTi9c4KcyKcJxYEGguJrXO89JOFhycH9SDESyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l96uC3zM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1161606A6A0;
-	Sun,  6 Dec 2026 07:21:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l96uC3zM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796541703;
-	b=22Fx2tLXRic1iShsFug/jiF6Rw19ReE/LPTo3r7LZ03Z3uMqZZR7BRlOUWQ8TcQXrWep
-	 EjbQk+VWEcwm7VvHwf8BJxGoaXSvFzxnE/dloKtlHSy3ITEzY4361sBU5OFONwDYJ7T60
-	 vW9jCmrAuEmARAM5IMevUj1OZlNBuB9vQ0eHEcmEr2XqxMryVqiiyw0qftupOEjEpWLCr
-	 kwfLSyKkMN+RK6sUjxhd/DJ3wVpVND4Cq6eLsBwKvKFmZa7zPh9HJQhtdyVsAA8o051Fo
-	 /QQwGp1ziQaefZwL7KYvLkHypES0dRVsGcxIx/khEg4eakk3u+PsPV55ZkJHKin5n7g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796541703;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
-	b=Zo7GlcfNoa2ulOPxgnggppsMk4bg50LQOWztvAflC61Lt73ufGFqQtmo2sBmAdSSlSF8
-	 1cPYMSJtF1EMZapCf77++Zzerk50PcFgyoUwlVaXcHpHLnXSq2sE/rv9yHIK/Mg9yWxrz
-	 1fC9ATtY2P7e8fA9aEh1iaKb/mn/l7fuKT6F6K7LEOu2Pb+WqIRnrS3bUSFsJ0z5ZEpBG
-	 ll7u/jjHBS9d5NyeDUKTk8twYe/URTpugJUIt1/Hdu777HAK0ENiEHTaKYVD/tExUD/jx
-	 ZyskW2mZYCNB/FlhcqzrBzF0n4E1ssBor7PZ0OFxjhny0YdirjH7At3TspsdjWLYzsw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8;
+	arc=fail smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BE25B1F00A14;
-	Sun,  6 Dec 2026 07:21:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796541703;
-	bh=740/roS9uUx8rrAyufvxay/gAHSSiHYd3eIXWKd57BA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l96uC3zMFFJ9tgZq/uFnEvG6d2DlgyIkpENueOICRwREK3e48sEP73XaAiV24feuF
-	 pYpWviLHLyx+WwaOh6E5qTGs2xcjnMgA8ij2naylEmJnvbqU18mlj3Eg5GFBpVq8XZ
-	 gQ4SCuAzoOzu+sSNMxPfL9jLHu5M1/pZZlz7mw9GAP+oJC/AIlHJOEtiz/jXvHQIKg
-	 HFZ5GeUrnwpW/hnLBwfc2x6bEcXL/Aai8HtJvmOMgHQXQh8nxD+180QX9Kjo0vD4N4
-	 Dq61nCp8SHzTBgvJTCaacw1uRUKToBpV0lYhKXZXdh6opUGJEBOP981decqr505Aou
-	 /pLTIrAgh68qA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 71E0D506AA;
-	Sun,  6 Dec 2026 07:21:41 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 06 Dec 2026 02:21:46 -0500
-Subject: [PATCH net v4 8/8] net/smc: switch the cursors of a connection in
- SMC_APPCLOSEWAIT1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F486606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 07:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F486606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDk9K0a8
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-48e2d5a69c4so1167991fac.3
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 23:23:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796541797; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F+X8IY97m++lfMkpIZ0BDFg9BjPXjIzmWsHeBlQR27KY14KAM5NyS+e+kR598VTNGH
+         oyv2l5beLs5mxnqmGR075hkdJ0XDOYWfS/XSb8Btpurae1LyHc1x6pZUZgLei0spYeE5
+         +JwWUCZvnQ7CynalHgNcq9Efb74bZvjfPMeyEu18kKsu/2MhlSRFrAAYoc69UT1QBsqs
+         ivT8kQD5PHOMbdbYQq4g8fNomjJM77fe7OUuW7pgDGI3qMiqOug5R+84FFhXNQOBOKHC
+         AqEpgMDlgRPCy3ovAk62ZrkHUk8wjEsqEyhoAkS2/A2YBzpnyT2wlgSZFkrlS4nYpzgi
+         gJag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        fh=fqqN+cVDZhp9l5okM8bmCJCUymgkYfwRDmazHo7Ebvw=;
+        b=QwWkUfqYKyM12pb/rOgB+bdvXXT0bLU/dFggrZZS2OX6TBzrdcVsatdGN9mHcWIJ5T
+         gr00TB/xxl/fC9RBbFitjCDuig+Zp3dVxU9ccrJz3pHqMdrLyuiOTljh7eleYFHTL7OV
+         fB/VUZAJ0fZryZ4Wc1X+57kOeqr2p5eZzzYH9q9ZrNKW4hVh26Hd/n+s/A8IS20MUalP
+         wzWtJdfkV4lB7iHpZbP08Vs201gwr1PgnFJB+StPg0oMsiNfLdATFoUIFWFFCYHBV/ae
+         ECmUwPj0mLgHZ/ZcvAXItOIRMrAbYfDI1SEKu7zIvqNl/1k11D5SVI8hSCcqksq7v/F5
+         Bfmg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796541797; x=1797146597; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        b=HDk9K0a8QbKuY18N56pcud2wyWXIBHChmEhzOcnuKCD7carRgRMmbimkQsERA+g3po
+         0WeYASoCzM3OQiwiT2ulCR+jv4TCbbEoAqpBgc+EZj27syf476+l2VY5AyYro87fOrBT
+         TOxNpaOVlro6hkVYDsXoTxwFLN7PZ43+ZaH0KKVKJK1JB5UcDSbh1mHAtc1ObsONtLen
+         ksaXU1KoZGH9qy6CoISzIQirW/b6z8Uv+aQMNNsOhRkG4ztB1yw3zDrLTqs7fLtuv2JE
+         gTnFS0mxzoE7Rpqf1lO3wKtnSAPTG9wCfyLouLY0RHNPNoSaSxUV4COVSmWYqzG0psBG
+         2u3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796541797; x=1797146597;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oyh3V8K6vfZ2zEndFqWfNMWC4BbOqmfxTfj0X49zMGo=;
+        b=sc9GOqi5yP+M98Y7rTkLe80Uzcep4H7BfuqPIDJLr5O2lM6GdcfUmFAAUQPbNmQQfX
+         FKAJBvGWDE8k0WEQ1zO04bHPkqAi6qql3TURJ4v2qoY7aetDTjVPFsZfdfxRTu/FEAj+
+         XTy13L1gjMl8pWpyYwwzxjwvqHH8xuR9RiZvm6rFrJnNdtq0VjAtM+vqxCVT6GgcJIDU
+         lWTp5SFugFNPwh/vm0ehQN0CiwS55fQY3e4V8J+/UQqvBKvle1Lga/aKm9cfwEdelbih
+         NuA7KQN2MYV/5pfxT5KWR5Dd7zdIxamGpbMxGZboeh3+VJf/f9wu7JSNLL9IicwFTg2M
+         64/Q==
+X-Gm-Message-State: APuU4Z8wfEzGdeXxTJ7f90twbu+m2y85NMB+pghg893moWjowa+xTL6o
+	ZK5cNILyNMk+NT7FXBP7d+8QhwYBvQdHWjQG47UwC9JNfuMTmqciP2Uvgfs49JYO1Rbf1QPs4X+
+	S0fUcEDoLm83i1/ScCsi+USLBmkVXVBc=
+X-Gm-Gg: AZFdTZe0M9v24XXjN6mplzmZ5/LMUTnS8Pf0aSuZlp17iHOWxOKCLTWzwVKT6TGM+/K
+	mYmrHaFj90B+vZBhogRvS+8+m90LQlpc61mim3b9XQodxxSI0tCI8UDYmqNkyZZrKgdtQd998fV
+	cPS3LxR+Vlpfm7R92KQYb+vBDu9TTK44/I2RyWyqO80jcY5NZuXPoqUg5B7q2YOZ4yI39IGP5O9
+	yuA1KcWj4Lg7j1IQHGDhNyX1dC812fLtc7R8QnSwj3vjToXfswV31a74wGUkiYwT4d+Jvp0HUiM
+	BXDnyHsyLZS2njkiX2Wk/Ci6D5cmV5ZDXxOjF1y+ZVNfQB8s+8DzKUJw1nRY+TjFTjVZ1fdRlPG
+	x7UZUR6JFG5ws5QMCLTqrTeFyMLTp/IJZxYwIwMSRNafNaob1HTWL5+xwmbYlzwuqmPpUOj2C5w
+	GQX52kXZBMzOoLOabQQPs8cFuT88ZscyE=
+X-Received: by 2002:a05:6871:54d:b0:491:a2d5:ab31 with SMTP id
+ 586e51a60fabf-4e3d4e69112mr6233969fac.12.1796541797081; Sat, 05 Dec 2026
+ 23:23:17 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,94 +103,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-b4-disp-7aa83bc6-v4-8-90de285008a0@proton.me>
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, 
- Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, 
- Sidraya Jayagond <sidraya@linux.ibm.com>, 
- Willem de Bruijn <willemb@google.com>, 
- Mahanta Jambigi <mjambigi@linux.ibm.com>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>, 
- netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>, 
- Wen Gu <guwen@linux.alibaba.com>, 
- Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
- Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, 
- Wenjia Zhang <wenjia@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, 
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796541699; l=2667;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=x9ro8MF97SaDUvqhKDYjB+q81zrFqUlHdUKuhG42+ww=;
- b=LzHgbh1+tW3MQ4MRb+67ZElBQX6zX+44nF5Yn20LV62bkyighEgHa0YHB+gdsTfnSrdTe60oL
- Vbqb35ajNyZDvOl8XEyZ+EN3AxnLNgtaNRsZJzEKzfYeeHLxKD+Dt26
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261204143652.386911-1-wafgo01@gmail.com> <20261204143652.386911-2-wafgo01@gmail.com>
+In-Reply-To: <20261204143652.386911-2-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 6 Dec 2026 15:22:41 +0800
+X-Gm-Features: Aa3M54qfB2PDcEfG9OMQd4l5KDhjsFohIkjy43ggTjK-EeoWGI7bhf1GtUDuPHk
+Message-ID: <CABOQOSVZ+NbE62q_3SNxzp1yXk5CH=ODVBk9JmzWukv0WKp0qA@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Russell King <linux@armlinux.org.uk>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On Sun, 6 Dec 2026 at 15:17, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
+> SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
+> different, so it is not compatible.
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  .../net/brcm,bcm47622-systemport.yaml         | 57 +++++++++++++++++++
+>  1 file changed, 57 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+>
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 000000000..0fcb6d086
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> @@ -0,0 +1,57 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
+> +
+> +maintainers:
+> +  - Wadim Mueller <wafgo01@gmail.com>
+> +
+> +description:
+> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: RX
+> +      - description: TX completion
+The block does have more interrupts like the WoL interrupt. Based on
+vendor sources:
+SYSPORT0: INTRL2_0..4 on SPI 96-100, PHY/WoL line on SPI 101
+SYSPORT1: SPI 102-107
 
-smc_switch_conns() moves a connection to the new link without
-smc_switch_cursor() if its state is on a list of closing states.
-SMC_APPCLOSEWAIT1 is on that list, but data can still be sent in that
-state: smc_sendmsg() takes it while the peer has only shut down its
-write side, and data already queued goes out after the peer's close as
-well. Writes that were in flight on the old link are not sent again, and
-no failover validation message is sent; RFC 7609 section 4.6 requires
-both when a connection changes links.
-
-The connection's switch generation is not bumped either. So a
-completion that the old link delivers late is only ordered against
-tx_curs_fin, and that order comes from the u16 wrap. Once tx_curs_fin
-is more than 32768 wraps ahead of that completion's cursor, the
-completion reads as ahead of tx_curs_fin and is credited. sndbuf_space
-can then go past the send buffer size.
-
-Take SMC_APPCLOSEWAIT1 out of the list, so that the connection is
-switched like one in SMC_ACTIVE. As with SMC_ACTIVE, the switch can
-wait for a free slot after it drops conns_lock. While the link group
-is listed, a close() that meanwhile frees the connection waits in
-smcr_buf_unuse(). It waits there for the LLC flow that the switch runs
-in, if any, and for llc_conf_mutex. Every caller of smc_switch_conns()
-holds llc_conf_mutex.
-
-Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
-Closes: https://lore.kernel.org/all/sashiko-outbox-249474@kernel.org/
-Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: stable@vger.kernel.org # depends on "net/smc: do not credit stale CDC completions after a link switch"
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
- net/smc/smc_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a32f676b19f8..a4783d73bd37 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1165,11 +1165,13 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
- 		/* conn->lnk not yet set in SMC_INIT state */
- 		if (smc->sk.sk_state == SMC_INIT)
- 			continue;
-+		/* not SMC_APPCLOSEWAIT1: data can still be sent there,
-+		 * see smc_tx_sendmsg() and smc_tx_sndbuf_nonempty()
-+		 */
- 		if (smc->sk.sk_state == SMC_CLOSED ||
- 		    smc->sk.sk_state == SMC_PEERCLOSEWAIT1 ||
- 		    smc->sk.sk_state == SMC_PEERCLOSEWAIT2 ||
- 		    smc->sk.sk_state == SMC_APPFINCLOSEWAIT ||
--		    smc->sk.sk_state == SMC_APPCLOSEWAIT1 ||
- 		    smc->sk.sk_state == SMC_APPCLOSEWAIT2 ||
- 		    smc->sk.sk_state == SMC_PEERFINCLOSEWAIT ||
- 		    smc->sk.sk_state == SMC_PEERABORTWAIT ||
-
--- 
-2.56.1
-
-
+Could be added later when more functionality is added
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: rx
+> +      - const: tx
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - phy-mode
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    ethernet@80400000 {
+> +        compatible = "brcm,bcm47622-systemport";
+> +        reg = <0x80400000 0x10000>;
+> +        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "rx", "tx";
+> +        phy-handle = <&phy8>;
+> +        phy-mode = "internal";
+> +    };
+> --
+> 2.56.1
+>
+>
