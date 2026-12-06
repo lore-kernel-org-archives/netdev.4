@@ -1,86 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796549085;
-	b=CcAZs5otaqhehvbpSglju8/AMGboK+zE6veBPcg9mtHqlfeoKKY2BuFSnPUeVl5T9eua
-	 yP85v5fQJ2iLK/xpNRbAi0lLigz1wxjg/PtlPezCaRpr4wzeHWfnX/DRfWy5IDm6Re0bx
-	 2rzsHKUh2cxFeRlqgwVgOMGgddbvyz8jbeej3ZHYnaxlJ9YZ/OGg2vjtfZJsOHefqHvWB
-	 7g8T8Cq35ylF0siYs2SS82OoMjOMh8dN3Eq0nOz8ZkJDbH8RmdGoQksz4Q8QqJ4W6MeER
-	 98u0q5+60bZJzBT4F0fiifMXN+PLoIY+PR6zcliwCwYUMWYJDngtp9KIQ+ZK08N0avA==
+	t=1796549086;
+	b=HXY0tvudEcufgOm7dwMxIhTmswEYJJc6+50izUpVlvnkF1p23j15hMkspuFoBZc6SiVr
+	 iex7Gh+sCk8AIost40XhxrLWNijGysXljTD6YOoXVKUwidFWCORgOM7Ix2nol+X7aNfYq
+	 8Xz3IQLGJcmpa99UZ/jj6rriToMJ98SeX4N9dd7AP7kbiUbCXMSsXjqcJpRzTRLbuB8da
+	 Q2Uo8guk/fO7RQ81vgCcXUDEGm+/6DjE9g64n0u2vkfQytPtudcEk56hio6A68aX6DBR+
+	 Hx/7kJ0b6+2YmlYK1cOXAbLDuWaulExWINhqp5iT8Mf4zlYMqDplux3yZd0xybxehsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796549085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796549086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EKZgbaEHPBvmUyXpSyH6gmu7A1GIq3iymTAU3arlN0c=;
-	b=rRukw0fOOE0xhD0f1rFDhCKF6B59QqhJsp3ANVLdsmt9xbQUum1aQ1nrF0U2bo25OJ9G
-	 dg8Z7Xk9pRBRROEf5WeLtIbLZ2nvgYT5lezVmQmVs9MnVEeMnUV0Tzd2uwQJ54Hjqmsm0
-	 eH9ddJRJAqyeF+ryVs8vPyhekNEDfujorgldaRzmA+w7E34bxQRcC/qrD/91h6JDnEd9m
-	 Ud1u7J2yIQyqVVTcbfu+vaSxsnEGagKbzrvn6p8kL4xUBbjvRnj6NZLMdDD7+I1vJOc2r
-	 uimoF8n7CgauNtJbUueCJtSoz21xA0+X79nVffGSWy23MeI5QjtiEtleZtqB8xmOtpA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
+	b=Zc9gsWeFqchrCEw9sE+QCRd1f0SghryqTBXYS/R7q7zMmpsaZeVsPnCzaqUf8ufrYrCM
+	 c4FwcwmL38pXnt/Qx3DzgMoxCo4TkyhzujR9xk9tX3HuSnjsGqUIwdjV733X8A/6ta/ff
+	 pZgYARF5gFBFAw3SzKStHyGHuffktFkFYi2K4unHE5Ci4YtC4WIRdlitwmC5qftpDwTEK
+	 0xn8z8z8Mq8AfH6KnBd9VpXLDWbvCkU1YT1fXTU6TMCsQuebCd59VGQBdP3hEVRgSrXIo
+	 8Qx2ZLTgRFlsx3eLKaupmi76+w4vXXEkMPE0EeIo0EEIW/WIgJc/CZm64Ar/hahHh4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cF5n+kMN;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wmtqQRXa;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5353606A685
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:24:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5353606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C14606A32F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 09:24:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3C14606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cF5n+kMN
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5551b16381so21834566b.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 01:24:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wmtqQRXa
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a574bffso375516266b.3
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 01:24:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796549082; x=1797153882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EKZgbaEHPBvmUyXpSyH6gmu7A1GIq3iymTAU3arlN0c=;
-        b=cF5n+kMNBM7u+o4TBOncaEaTQOCFL+v4/PBEDMrxcgoykmadMdrZgrgccFPcaY7ojP
-         waILjbs9c0f9rcmSmekg+iET7/PJMEvvn0NBZajL1xGnrH9MnzrZ13TJAGeL6Vh5RyOl
-         foV4aZ/e50UsVl+Anj+g/evOo1323gX4223BpGG/W9V/wOqpTJxmwgW1/EkKw29P/PiR
-         9KsQqSShb9/G/ZeiY6bJij8fpbtt5NkLRdBnCHeZQ14c67jDfA7zicWXAZ0CtkweseMS
-         h5JAJ6FrhWqepoeBljV4txXscxix7V+vDrj48BKjN57MaD6T3kj9eGJZn9mNXNSA/lpc
-         clrg==
+        d=bairaktaris.de; s=google; t=1796549080; x=1797153880; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
+        b=wmtqQRXaDNOKnZYpX87BRtsjib94cvUL8K1f6SJ2Ui3vJ1vxSrsB1ijbnmNnpeuteH
+         fQhIduPXkSnksaeF/kreSWF15wO/Ye3mMHfC475CdsigQ8N4IjL14H2kB7xbhVg280Hh
+         dCU1B0wXyPbqZtgzlyen4t+wM0picEY6kXm7iQEdGVAcunlz8wUFvJIBywW4gTDIhCU8
+         JNN8DeP/hr9G9dD7LdgWzqdrp6wMcQGx1mlFXiEWxG92TsuwAhrzQnxk9LpHh6uQyTiS
+         9biG36iGestlXlS73YbohZm1EOxemOEFwDWehpg55xFv8pZnkaqLxePhj2olCuVnePII
+         UvYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796549082; x=1797153882;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EKZgbaEHPBvmUyXpSyH6gmu7A1GIq3iymTAU3arlN0c=;
-        b=DOg8gOUmfpowSFjD0F6U9IkUuQob5mPPsOVk7Fp9gErdGB6TSGYS9QNKypEaVdbGAU
-         FEiH83BFZkw9Cmpcnz5LhkFCaeG0FbxRaMLKgMIvQcYg5vganO+PFIJz3I0PRe1tA0qe
-         o+Uj+0lzYwbC1vWQzrkE5pdpQiYo+zlpf45wL7smbQrXpNp8E2U5pUhnv3Xcwp82Pg97
-         l3bFqmeBF7i7YbeJCAKF70lIWIbELxrNuhYaW5wRJGNQbdW+sCWDnESRPBQyL3CyHkqh
-         DcIZz6i3nIM+LSuI/wTnHPAXhifw6Ps1HK9Du21mZA9uNmz9aIbsxkWhqKn9zGexp3Yo
-         w37w==
-X-Gm-Message-State: APuU4Z8Gq72Bo1eMFzRdEwQCtIci78XyXGqV2xwhjJ420nCkwSa1YE3/
-	yfACns5EixNifvFyL8Gt76WbkuMd2pyhorfYxgfaab5GHzVpBEJaahaR5+b1tJZRig==
-X-Gm-Gg: AZFdTZdcnhApM4NzCmrrkyC2zw95l525Y2EqDfpQ3CC15lzUE3rn7GTToFLb93GrXGG
-	PhEi2A9s8/p4gtN0A6r/MzWgtut7LQh/5CEWQIH6WGnMYqRS7mj8vJJyVwjPXlTN1wlSUfZ8C8b
-	LSfSO8pzXnJ42NAPQiqk3KLyBt0Ydql6pdYhUK6yjKXFPTycFFRcMjeg/ARmLSXLBHXK0vj0t/Q
-	tY0SvxIZa+IYLM/xS6Zz9UlvZA7XgiGKh0AAQvqerXTJg97lSDfxtvlAFpnYKhzqlJm8XEKp677
-	isbRHVM5U4PdQggCV94ldut9+YjyiIr8acvb4alfYvk/0RFh7MjmVjukF4aXSwbh2G18Aoet0qJ
-	PtaQLkDZlfjWTFrCeTiewp/OWCBlu1TEpq7nCvflmWhBPYFcwb8nsw27h84nHNGL8bu7IORMokE
-	vnla+BDM1x16saec4sEbNldkqDapsrDIPMedYNTWKdAguQBixB2E3lTcht1nEKB67Y89XYy3YfP
-	3dirH8SWOY6cuy0PCpSqUHq17PW/9fD8Tli91Pi8AUKwAA0tZM1/9Eav6qCVEn+x4Duu4K1b9nP
-	ltE3GxAAIgvEuHjSmrl4wf7WTkyFvQwYO21tjybGjEAEImKxK8mYJ/hpNn/b/F15kXyo23oY3SU
-	v1EX+pM577r2FX0yRhkhktPWKsSw3lXDMRtqTYLicHxesIVb9IXxWW4XlnnBDh+jjp5WmpIp/gc
-	QLB6kYYB9K3sVQeljOF9atZminAW8J93vO2npyZvOnYw30s1uscF7LMJRVova4DfFQF0xQW5r/j
-	NhQ//BW7+C1wWedsRlKtfVDl2zL+jIBo5XSod4UfH20t9e6mYY+HwQYOFSsHtAkdfrAi3mgO0t5
-	GnHlzJwgMWUzw9OIhTw/a6yfmQGzShUlFj9XmGAHrrE=
-X-Received: by 2002:a17:907:ea5:b0:c31:7495:e57 with SMTP id a640c23a62f3a-c526252d478mr465483566b.44.1796549082187;
-        Sun, 06 Dec 2026 01:24:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796549080; x=1797153880;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/45FbYQJP/HqpI21SJsExkojJEqeRqSIZrrW1WqpsWY=;
+        b=p1098Cygnu+SnqPv66JPOVvEKaQgILkdOBR4GFCqIiiaJC2mStCaa1swXKXVEIj91v
+         ogHTNNe3zb8MGX7vEWqJs4asrladCtoDiBMkfk/dLy+595zLgqchbGZMLaKUt2PtWkpp
+         lAIZGBiR1P4/sLRw1vxOyvNm1izjtmv7HfujMjxiTw3VVsSe2QCshSAHDZ4WcFCA77ed
+         GKyu8YVDVitgBOYVpq3xRYrTsxpE5YXamFnnjb1DCyXn5bj3y8LWrwrZD0/TNyrKWdez
+         AbpTysOrEfdPBodaIODjB66lN2GqWzOCQEXQc8n6qGsTutEVAWGQKYtXBU5qT+9A6LTO
+         q3Sw==
+X-Gm-Message-State: AB4q+uH87tGafveBnrK+e7AGTLWL9LMEvMiCXEd+sYSrJu/tzD91YQVY
+	A7mp5f+UBfXsAPzVbcZhHfbilf9NQo3GM0oJ5kKMOoqavkhbfpzImJ8c5GPIrZLqwg==
+X-Gm-Gg: AZFdTZc/z54l6azoPQfZ7psFi+l3fXmRlXp2oQcrJVL5CXdAdctAdj2N3aTftM0R1A3
+	fMrIS3WKRmw44PnYzds61ezxhVipISYQWWI9t4/ZEOt2+d1Aon2ZcpuK3Eg6dshwmFI8yZ7DR6V
+	Tz3VL7xohYqA1jh1zoUj8xGogn815Q7Zo4NAhYY3550PsQAi5ZKy0ouF8X7BLr6iYD49eeC6qvb
+	UxHeuahAs02wtMP92tyArxk3fugnSdCT2b7JRoNOOGr3yvqlNdcxoLHxoFfARZ0tmC9GEjQfXWm
+	EcrxpsOk4APvlyJb5CoJ0K+KaMyBkr+vwGv7oyNjTTI1/2EFu3rjrKZ862uy+2NDrQf4FMNVjYQ
+	BrbFKcn3Y+Ow8Q1c00X1UDekExtLy5umznxuCxtiPMx2YvwamLgNrcd5b5sJdvv+KUnswuxAksn
+	LCMUiNNu91wjGEPwwIAFHuQUxXl5Bq4snyUHUnCTqxQvVavR6XVf9usSAaKmmrksLjCuqnZoNyX
+	QU2rffljf20J9Bd5ncEgHbf5A6V5cYxXeYWIu0PJBycriVG+CCDStB+q6EBJ3muPXKfD5ZPCtsz
+	DO7s72YtDEQKEQkWQB1ypBAGcrPAh7+pfG6fz8NuSp6BaDwrYlzGE3J4RhcDm5kmTGObepY/fdD
+	2g5QdbDR0spLHolD4+hiQLD1x838pd1eNVU2J7rRdSj8o35Uu2CxZfQ4p0XToigZCIbOsAdbLLD
+	Kb7nFLt33rIO+rco0og0FcBrv82B47FK98Yp0tjoWOtrUyPlw2cFS6b+N4Utto7d9kiRVMKfQqH
+	hi6lmB820pNDsX+wkTgXQTYawfN5A/2nGM39V4My9jNspE9y4EhV2anztNxdp4olcO86y0RtfPu
+	2AoeTFDXj9fct4M4TeOrjO4mrrMWck136jLqmME1yNs=
+X-Received: by 2002:a17:907:60c9:b0:c52:5afc:7baf with SMTP id a640c23a62f3a-c5261a39498mr414684366b.7.1796549080334;
+        Sun, 06 Dec 2026 01:24:40 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54affbb4.dip0.t-ipconnect.de. [84.175.251.180])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5546d69674sm75055666b.26.2026.12.06.01.24.41
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5546d69674sm75055666b.26.2026.12.06.01.24.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:24:41 -0800 (PST)
+        Sun, 06 Dec 2026 01:24:39 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>
@@ -99,12 +97,10 @@ Cc: netdev@vger.kernel.org,
 	Tobias Waldekranz <tobias@waldekranz.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Pawel Dembicki <paweldembicki@gmail.com>
-Subject: [PATCH net v4 2/3] net: dsa: hold the device a queued FDB event is reported to
-Date: Sun,  6 Dec 2026 10:24:37 +0100
-Message-ID: <20261206092438.95580-3-julius@bairaktaris.de>
+Subject: [PATCH net v4 0/3] net: dsa: FDB events and tagging after a port left its bridge
+Date: Sun,  6 Dec 2026 10:24:35 +0100
+Message-ID: <20261206092438.95580-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206092438.95580-1-julius@bairaktaris.de>
-References: <20261206092438.95580-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,110 +112,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dsa_user_fdb_event() queues an FDB event on the DSA workqueue together
-with the device the event was emitted for (orig_dev), and
-dsa_user_switchdev_event_work() reports an added entry to that device
-with SWITCHDEV_FDB_OFFLOADED once the switch is programmed. No
-reference is held on orig_dev. It is a DSA user port only when the
-entry is on one: for an entry on another port of the bridge, which DSA
-installs as a host address, it is that port. DSA flushes its workqueue
-before one of its own ports leaves the bridge, but nothing waits for
-the queue when a foreign bridge port is unregistered, and a work that
-runs after the device was freed reads it in br_switchdev_event():
+Patch 1 drops the FDB events still queued when a port has left its
+bridge, and frees the bridge only after its lockless readers are done.
+Patch 2 holds the device that a queued FDB event reports to. Patch 3
+makes the taggers forward a marked frame on behalf of the bridge only
+while the port is in a bridge that has a number; it relies on the grace
+period that patch 1 adds before the bridge is freed. Patches 1 and 2
+change the same exit of dsa_user_switchdev_event_work(), so they go
+together.
 
-  BUG: KASAN: slab-use-after-free in br_switchdev_event+0x41b/0x550
-  Read of size 8 at addr ffff888004d00000 by task kworker/u16:0/13
-  Workqueue: dsa_ordered dsa_user_switchdev_event_work
-  Call Trace:
-   br_switchdev_event+0x41b/0x550
-   notifier_call_chain+0x9a/0x2a0
-   atomic_notifier_call_chain+0x5a/0x110
-   dsa_user_switchdev_event_work+0x32c/0x4c0
-   process_one_work+0x8e1/0x1640
-  Freed by task 139:
-   kfree+0x1b7/0x550
-   device_release+0xca/0x250
+The rollback oops of patch 1 was pointed out by the hosted Sashiko
+review of a DSA host FDB series, patch 2 comes from an LLM review
+(Claude) of a DSA FDB change of mine, and patch 3 from the hosted
+Sashiko reviews of v1 and v2 and an LLM review of v2. Each patch was
+run in QEMU with KASAN and dsa_loop given test-only FDB operations, TX
+forwarding offload and the vsc73xx-8021q or dsa tagger; the numbers
+are in the patches.
 
-Hold a reference on orig_dev while an added entry is queued, as mlxsw,
-prestera, sparx5 and cpsw do for the device of their deferred FDB
-events. Unregistering the device then waits for the work, which does
-not take RTNL. A deleted entry is not reported to orig_dev, so its
-event neither stores nor holds the device, and unregistering a bridge
-port does not wait for the deletions of its own entries.
+I used Claude (Anthropic) to help write these patches.
 
-DSA held the device until commit 425d19cedef8 ("net: dsa: stop calling
-dev_hold in dsa_slave_fdb_event"), when the report still went to the
-DSA user port.
+Changes in v4:
+- Patch 2: store and hold the device only for an added entry; a held
+  deleted entry made unregistering a foreign bridge port wait for the
+  FDB events queued ahead of it (hosted Sashiko review of v3, Medium).
+- Patch 3: the message and the comment of dsa_xmit_fwd_offload() say
+  what happens to frames the bridge marks when a driver grants TX
+  forwarding offload for a bridge without a number, as mv88e6xxx does in
+  a tree that mixes chips with and without a cross-chip port VLAN table
+  (hosted Sashiko review of v3, Medium). Code unchanged.
+- Not changed, and older than this series: an FDB event that the
+  notifier queues while dsa_port_pre_bridge_leave() replays the
+  deletions, or after it until the port is unlinked from the bridge,
+  still runs while the port is in the bridge, and a deletion the replay
+  misses is dropped if its work runs after the port left. With assisted
+  learning an address learned on a foreign port in that window stays on
+  the CPU port after the port left (in QEMU, 43 to 217 of 40000
+  addresses learned while a dsa_loop port leaves, in 3 boots). DSA
+  counts these events per CPU port address, and the replay is not
+  ordered against them; the fix is to keep the host addresses per user
+  port and release them when the port leaves, which the host FDB series
+  for net-next does.
+- Rebased on net 6902a2bb708c.
 
-Fixes: 93c798230af5 ("net: dsa: call SWITCHDEV_FDB_OFFLOADED for the orig_dev")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-Found by an LLM review (Claude) of a DSA FDB change of mine. In QEMU
-with KASAN, with dsa_loop given FDB operations, assisted learning on
-the CPU port and a 500 ms delay in its FDB add (test-only changes),
-deleting a veth bridge port right after an address was learned on it
-gives the report above in 3 of 3 boots, and nothing with this change
-in 3 of 3 boots.
+Changes in v3:
+- Patch 1: the message says why no in-flight path can take a reference
+  to the bridge, and what the grace period costs, after Paolo Abeni's
+  question on v1:
+  https://lore.kernel.org/all/dfe749f5-83de-4802-bcff-7517ea6b7283@redhat.com/
+  Code unchanged.
+- Patch 3: forward on behalf of the bridge only when it has a number;
+  dsa_xmit_ll() sent a FORWARD tag for bridge 0 from a bridged port of a
+  mv88e6xxx switch without a cross-chip port VLAN table (hosted Sashiko
+  review of v2, High). The message names a redirect into a port of a
+  bridge that has a number as a case that remains (same review,
+  Medium), and an mv88e6xxx tree that mixes chips with and without that
+  table, where such a marked frame now goes to one port.
+- How each patch was found and the QEMU runs moved below the --- line.
+- Rebased on net e9d78fc6741a.
 
-v4:
-- Store and hold orig_dev only for an added entry, the only one the
-  work reports to it. A held deleted entry made unregistering a foreign
-  bridge port wait for every FDB event queued ahead of it (hosted
-  Sashiko review of v3, Medium). In QEMU, deleting such a port behind
-  five queued 400 ms FDB additions took 4.15 to 4.18 s with v3 and 0.05
-  to 0.10 s with v4 (0.04 to 0.18 s on net), in 3 boots each; the
-  use-after-free reproduction stays clean.
-v3:
-- No change; rebased on net e9d78fc6741a.
-v2:
-- Rebased on patch 1, which changes the same exit of
-  dsa_user_switchdev_event_work(): its out: label is above the
-  netdev_put() added here, so an event it drops still releases the
-  device. NIPA could not apply v1 after patch 1.
-- The message says how the bug was found.
-v3: https://lore.kernel.org/all/20261204222045.214014-3-julius@bairaktaris.de/
-v2: https://lore.kernel.org/all/20261128133503.3887987-3-julius@bairaktaris.de/
-v1: https://lore.kernel.org/all/20261122173347.791590-1-julius@bairaktaris.de/
+Changes in v2:
+- Patch 1: the remaining lockless readers of dp->bridge use READ_ONCE()
+  (hosted Sashiko review of v1).
+- Patch 2: rebased on patch 1; v1 did not apply after it in NIPA.
+- Patch 3: new.
 
- net/dsa/user.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+v3: https://lore.kernel.org/all/20261204222045.214014-1-julius@bairaktaris.de/
+v2: https://lore.kernel.org/all/20261128133503.3887987-1-julius@bairaktaris.de/
+v1 of patch 1: https://lore.kernel.org/all/20261121185821.1471559-1-julius@bairaktaris.de/
+v1 of patch 2: https://lore.kernel.org/all/20261122173347.791590-1-julius@bairaktaris.de/
 
-diff --git a/net/dsa/user.c b/net/dsa/user.c
-index 81f0d3901209f..8b7e56416017c 100644
---- a/net/dsa/user.c
-+++ b/net/dsa/user.c
-@@ -35,6 +35,7 @@
- struct dsa_switchdev_event_work {
- 	struct net_device *dev;
- 	struct net_device *orig_dev;
-+	netdevice_tracker orig_dev_tracker;
- 	struct work_struct work;
- 	unsigned long event;
- 	/* Specific for SWITCHDEV_FDB_ADD_TO_DEVICE and
-@@ -3697,6 +3698,7 @@ static void dsa_user_switchdev_event_work(struct work_struct *work)
- 	}
- 
- out:
-+	netdev_put(switchdev_work->orig_dev, &switchdev_work->orig_dev_tracker);
- 	kfree(switchdev_work);
- }
- 
-@@ -3774,7 +3776,14 @@ static int dsa_user_fdb_event(struct net_device *dev,
- 	INIT_WORK(&switchdev_work->work, dsa_user_switchdev_event_work);
- 	switchdev_work->event = event;
- 	switchdev_work->dev = dev;
--	switchdev_work->orig_dev = orig_dev;
-+	/* The work reports an added entry to orig_dev, which can be a foreign
-+	 * bridge port that is unregistered before the work runs
-+	 */
-+	if (event == SWITCHDEV_FDB_ADD_TO_DEVICE) {
-+		switchdev_work->orig_dev = orig_dev;
-+		netdev_hold(orig_dev, &switchdev_work->orig_dev_tracker,
-+			    GFP_ATOMIC);
-+	}
- 
- 	ether_addr_copy(switchdev_work->addr, fdb_info->addr);
- 	switchdev_work->vid = fdb_info->vid;
+Julius Bairaktaris (3):
+  net: dsa: do not run queued FDB events after the port left the bridge
+  net: dsa: hold the device a queued FDB event is reported to
+  net: dsa: forward a marked frame only while its port is in a bridge
+
+ include/net/dsa.h           | 10 +++++---
+ net/dsa/port.c              | 50 ++++++++++++++++++++++++-------------
+ net/dsa/port.h              | 26 ++++++++++---------
+ net/dsa/tag.h               | 20 +++++++++++++--
+ net/dsa/tag_8021q.c         |  2 +-
+ net/dsa/tag_dsa.c           | 11 ++++----
+ net/dsa/tag_sja1105.c       | 19 +++++++-------
+ net/dsa/tag_vsc73xx_8021q.c | 10 +++-----
+ net/dsa/user.c              | 36 ++++++++++++++++++++------
+ 9 files changed, 121 insertions(+), 63 deletions(-)
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
 2.53.0
 
