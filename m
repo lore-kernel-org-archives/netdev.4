@@ -1,102 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595381;
-	b=k4WzW5CPvrYVQoK2VzABIkUNsWQmmerkQNybufGYUxI4U7JaWcJrAmGBZwacvgvhpEiw
-	 cU8izRi/91NK9Mhzz329d9c0OrcnBLSaxx3JXVKPtP0Sy8A2HBK3CoIGNXrA1vfJBPPrX
-	 83+GBXljN3OtHsj0q+Pb1oePDLnij4ghpw4BZ4yQu6Nlaa7or+nuNpVZvMlfNQofdKeXP
-	 VOIJCHYpyKgo894HdMPRWK/hXEd1nxvuf9o8Orm46vDSji6ypuAYsSwSLSbmCUgXuquQW
-	 2dmmTZ9lmXpDI4o05PkwwoElzTACrR83D7zQ57g7ei4MfGxxdmN5icDRCIcGDLopPFQ==
+	t=1796595459;
+	b=2DaweKPETI91PckJBJPOUE1ENkS52WF3DGbE5RgSFoopVzALCzAG8W4IyKGabNrOXDlP
+	 yvpuF6slG3rJLSRo7Ue+Hn8bNK6G1ei9ftD4bttvkt2k25/5B+/W3mMxMBR1qaidzPE4b
+	 lkqFes/pwwefYF2/kWhE85jFeZjcgdqzJSKk5ReFo42yVtqgOTMkZMRPJwFmY2W6ffk9H
+	 EBj1tssJs6tOgX8i4sY0TU3bZSlaGhOzO6KU9zmk6+Jw2U9vIrCuppa+lj8gMFjNeApw/
+	 Fjmh3z3qZkJm+3ONUlzLkwTz3iG//tSIXDTXJ7qQpeX9plGn25PJsuKF8l9a3vN5xbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AWbLIH4lq2QCl0h/ZPOG5HHxeLuSTZ4l/UUqUCc/HYg=;
-	b=cD1kHi107Y61usnC6zyy2dRXlhVb1dGDrbF/dgaSzTdidfFQY+NklvElK9m5y9MKr7Jb
-	 PaJix/Zy/FxI1mxizoYBnYijNTOI3+46m8GPhCNJBqcbmuYgLjlZbiD23r7/1yTwEDhvJ
-	 agS/SsK3mjEAskvzqoMH4oc84DLye39iB5k+gZPKvp5JtH0/jFXBI392yNp6pbzLo0rdj
-	 ar9zpWY+EkIt6cEOdiHm7d8GGU8fH1HZBg34aDyk9nFVTPoUDHw7/mcL3hHrhlAt33SQ+
-	 W6ENSu/JKazW/SQVMB36HYsYonDlSXQF4wAp3AcDOkIXf0m4QOfM0V/QFtkxX/arceA==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=/AM+Eo/RinHMp8U3+FGNq0JQ+3G0Z7CfuWK6s+vm85U=;
+	b=qAipG+lrUsbh80RtJcAPxBgg1QsgOy641D5Z2A9EDP3JJZ2HVvX+Hzj7+QYKa8qIR9oj
+	 C2rMzkM5Y9XM3zlIXsxs/J07UJ3WuWieIfFOYQLpOXvjp6sbG7bSfr+pfLVMPVZ0Vvru4
+	 BB6yKILAY2U+FoYtcCM+xH1wHhbAMQ3QGfFvHU9FbYRazR/zkYs6BFRWcNGoanBeby86j
+	 gcE71AmTSHIJtKAP5gE5CTtTWaMo2VoOz99fLw12SnzNKy4F1WR8xC5aoHh4mZrB0EEXe
+	 IrZca9ySi/SPUMzgtzK+bodRp8ziKjWPudYKTrvDksBDurAiPcRIGlaJyyT+n1mqYvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0+2moNc;
-	arc=none smtp.remote-ip=74.125.82.196
-Received: from mail-dy1-f196.google.com (mail-dy1-f196.google.com [74.125.82.196])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=lNzjAKGt;
+	arc=none smtp.remote-ip=74.125.224.138
+Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38179606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 22:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38179606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A785B606A330
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 22:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A785B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0+2moNc
-Received: by mail-dy1-f196.google.com with SMTP id 5a478bee46e88-3869f03af6aso3319617eec.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 14:16:20 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=lNzjAKGt
+Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b2fc584e77so6249697b3.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 14:17:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796595379; x=1797200179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AWbLIH4lq2QCl0h/ZPOG5HHxeLuSTZ4l/UUqUCc/HYg=;
-        b=y0+2moNc8oW2CAxyIh1rROdJscijQYNmmbIC9rF9pxiYGxowJY44qUVGyC9EEKX/Hk
-         omI6J98ZG0bUpbwg2IzuwfyxnISB/zfiUGzzAk6Rwy94SsWwLQ3OkZSoaw/veq3Aw41r
-         Vs8ysDwU7NbEGEmL047MM3f/EgM3+UXxJZqmsrNMJZEKIOu/ijl6iZwJg91SYYzY+hgr
-         ot4Tsru54IDQXtwUhaSZOi8qqh74fgu7NwPpIAVxVTCEvPSJJDOX+BSwIjwGZN+wEZkT
-         KjrJq/CwX4UATseVk8xMO+FWD/Gu9tZ9rnhiQIQ7P8MELabX0all8T9541Gr7OpacU6U
-         TPcw==
+        d=chrisdown.name; s=google; t=1796595458; x=1797200258; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/AM+Eo/RinHMp8U3+FGNq0JQ+3G0Z7CfuWK6s+vm85U=;
+        b=lNzjAKGto25XNWn8qIyR2RzVMS22MZJLDr+2qbZAbnegxgrE06ZEzIFz8i8PgqpZ0Q
+         jR8PctAoR3OfYMkrzqUfjhic9Z7H8chhFuaeWh/Rz+zLlzeoAVtJ48J6MOS1wXY0Mpvc
+         XpiqUcQ/Kr/YtBOsXjMV5WvFlgirNJB474lHk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796595379; x=1797200179;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AWbLIH4lq2QCl0h/ZPOG5HHxeLuSTZ4l/UUqUCc/HYg=;
-        b=gyA4/yJh4O9mtpsQpXq6vNIpG29cqvMLIQBR9muqR18Sdmzb70Rao3ODBbjPts+MAw
-         jXHRSIF4ylbFZqoX47adFwqfbz6QU+eISkWnQaUxJe9OR/OllBa+JHcERhrm6qWY/Syq
-         RlPGFhRLUUZS9kD2z6OaU9zfWs5w2PZDq/E8B5/SYPnDOUfuSUMcOcl1WaDgr4W2wCDT
-         3BwZQSzVsj1r0yEjETra1KczBzmV2VeSgYZnuHWHIS+kBB7lBvs+tZZwofXI1gxzsdLk
-         +ozp/CGlWbED0kJWdCPJbKMzzVGCq1XjrsQMtJSdy72VXDg1/QKfDy+PlHTE1c2qQXWP
-         pRbA==
-X-Forwarded-Encrypted: i=1; AL+hErE7k9BhR8PsFfGkEiOb2ihsI1U4yGM7R1CXAHMf8xljvha3OQerkm9ALkWnq5V7E2d6nSTSI7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKyMeyOBDYf3NfwsiS8Hki2tW1HBFMdYva65sJS+MOUOrNMMFH
-	1cfiY0Xr4R6SbM0CN8hTl8dN4Iq/8oFawCe34xYSD/Bjy4uMjtEbeGcl
-X-Gm-Gg: AZFdTZfyR0KOWeYpJz7a0ekh0XJaT9IoJ0HxAvB73ZnS+EKbfIYHkRynKD4wJjZHatO
-	MzlrQVTuIH4jyeAHOIry4wIDHjJ3I5oF6n9UoglqBi3WVmAfkWv2pJJ24/CL4I0i+TMFxSi27Fm
-	f7N7cE2s3QbYymUOyL8a5wBkf8Yuv4YgyquSrgakhnQXmbXqPDLpqW6hKbobURC3yqBhxK5dKUM
-	kBjIEIh85nZfXCQBdGeYvYUEE2rQjGPEAE1kpO4muEk1pCOHVKLU1ltmvqBMgMBlRXCoWDsnETs
-	tX/lL5WRodZAvONPL8lsgiBvrRueiLaj9LQ3aw2ONwc+r5UpCjGGF/w6L+N0e/dRq0zlTVrFMox
-	x8amErM8Ip/hRDgHMUSlwSI6zlc1ylWIBTRy8iVZPxiUPHzwDEf7ZMLTIzHUfIc33nhWGRXk7KR
-	BC1b9IimlbpF25gvumlWgQ+fFv5Vohfq6ifCI2MWM6uP8ZZZbzk2dG8scOKy5NWjuKaa1ZnBMZT
-	o3OPxDjLYsNzb/m4Oq5PoNWUxD8H6oosl1+M63w9o7icrL6xtYAD9Fb9kYoIXWLFtpcke0kF3HT
-	Ere/BMFTycCHqzkEFj20DUfjiAgXtMw2chvr4zfMbl3meV4r9pL4z9xBA3NqezhRWdRF0XA/S6w
-	BfDljC3wXCkyO/aO8J6dwHZjn50C0DDyjuWwaxOPanIf8S9aRNPRd3pwzMdQL0HJZBqledZdw5f
-	ia1mxQMtqri/9jSeyCROk=
-X-Received: by 2002:a05:7301:6786:b0:386:c453:dfd8 with SMTP id 5a478bee46e88-38742d5d9dfmr15814406eec.14.1796595379215;
-        Sun, 06 Dec 2026 14:16:19 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm38766380eec.2.2026.12.06.14.16.18
+        d=1e100.net; s=20260707; t=1796595458; x=1797200258;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/AM+Eo/RinHMp8U3+FGNq0JQ+3G0Z7CfuWK6s+vm85U=;
+        b=IqPjnvm38ilBthnFsm97IS2BT8oxtQ9Y/MYaGVZgPJxJ/5S5mgIJlQDbBn8TeM1iNF
+         2vGjSPT60hDvvVm+9aK9Zr5J3WCs+6wFa1sdRCm9F4GMYqG2a6ARm4170rXpjCcfwARO
+         eHIMzAEuENdnJh9t/CMEvd6+Lejv1/Nypve5fPnmlFNj6Rpw18KmOLKBS6QHOYL10I9O
+         PkOPLe77I0bVnKEcmZasrwyk1+5j4BANonqc5omjkqqk+8rSxiq8yI0DqIcogmi7Ru1W
+         rs4Pwm8Kw7EEoaDAPL0HEF9HbQysRlbVMMCeuJZFVNDp6MHpjg3SfhY1RVzmr0ET/W2O
+         T60A==
+X-Forwarded-Encrypted: i=1; AL+hErHZKogaQVa/D5yETkeKK2eMiXMncDSi9Pek0wcy5wyeOiAE26I5YCuCjVNrHeq641qgvkPX5tc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDtEVfFtWSnKVw7SM6B9fq3iHLH+In7WNrbxq52zJBwsTVQLWD
+	11MwHiLt9Dnh4wtNpcgZ9NBc/5T0nccfZtmZhcT0bHO/u8BopdbBx/I7qjDFFMNMfvo=
+X-Gm-Gg: AZFdTZfspcrucw2dFxN/94AmAz3rrMGbIcScEnrvOgetYcOuCEM7gTEuApyIv1Cm5Ye
+	JwXLX1cqpyYTvF+ET3vhq7vmA7IYxWl2GfmifodFicKIBPWs85QYbV/elxLi9N6/uWgy5VEVsLq
+	XX+CJK9fqfS4WTRQUrsA1jSjAuuZhkuowVTai8i7J868PdoFpdxzrQkotjJMAdSSaYNvZvNVbIT
+	67puV9O+BrZHo5oHDdD06IkNBU5/YMi/ktCfEfbQIJbDIMYeO7+w4DG0ugIe7ww/UAhFaTTjXI8
+	oDXzqHL6J5SY+qWU+xawFkv7pi6ZXqo+j913qfzutMZIxhO0aGDkgYm/qSx6wLJNnyvGgpmSrF8
+	VvUYf9EAajFSnHwjlGB3jXOpNdZO8eF05XGwDgJ+YmworH47cx8R4ttmK6GiDwjP6XhybrUU5j/
+	5TiBKL49vgFQt+vzHPsyZayVAWABX95b7opzzxJvVHJCPD8zv2pDlnCq+6kfL/uDeOEaBr69l+b
+	ku1y8FrF/Zr6+AjKGJ8Ovuh5D0io8Xs9XyET7uCAM9fa4ywFEUCGowfUmD+D4mZzSz5AOVHEvh0
+	3BYBX+w9voCPbjVZeP/ToGn5iIY7zowuvgFeVU3yW0xKsn9xgE0jazC8LRoVgX6O7dx8pSz5kfq
+	VYbrQQ+VUp1o+GR4gm1bNlcPDxy9CmWPAmkYmOI3+BuFYnQY1ng711N/gN0XXd/fdOl3SMfjLB0
+	RhyxLYS/oQ/dMRuKf+b7zgzyGVqBVpYpDR6zWP7t2YWLayiWqCOHkqwCwr06DPxV4nKauq7ksGE
+	lfJs0i+kfXvjJmXkNjIZ1oCgZLZRRqXFy8wZWcxn1fU
+X-Received: by 2002:a05:690c:584:b0:8b5:5b0b:9061 with SMTP id 00721157ae682-8b660df4564mr33569107b3.98.1796595457641;
+        Sun, 06 Dec 2026 14:17:37 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e12321sm36666957b3.44.2026.12.06.14.17.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 14:16:18 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Sergey Shtylyov <s.shtylyov@auroraos.dev>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Peter Korsgaard <peter@korsgaard.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>
-Subject: [PATCH] net: usb: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 14:15:58 -0800
-Message-ID: <20261206221614.307652-1-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sun, 06 Dec 2026 14:17:36 -0800 (PST)
+Date: Sun, 06 Dec 2026 14:17:35 -0800
+Message-ID: <cover.1796594604.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/2] netconsole: give the console of each target a unique
+	name
+To: Breno Leitao <leitao@debian.org>,
+    Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Gustavo Luiz Duarte <gustavold@gmail.com>,
+    linux-kselftest@vger.kernel.org,
+    netdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    pmladek@suse.com,
+    john.ogness@linutronix.de,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>,
+    sashiko-bot@kernel.org
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,109 +110,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-A few files in drivers/net/usb contain GPLv2 boilerplate text in
-their header comments. Replace this text with SPDX-License-Identifier
-comments.
+0d97bae9abbe ("netconsole: register one console per target") calls the
+console of a target netcons_<target name>, but only 15 characters of
+that fit and a target made through configfs always has index 0, so
+targets whose names start with the same seven characters all register
+a console with the same name and index. At the moment that only means
+that /proc/consoles can't tell them apart, but with the per-console
+loglevel series [0] applied on top, the second such target fails to get
+its directory in /sys/class/console, and the replay trigger planned for
+netconsole [1] would go by the same names.
 
-These changes were largely scripted.
+Patch 1 gives a new target the lowest index which no other target with
+the same console name has. Two such targets then become, say,
+netcons_target_0 and netcons_target_1, and a target with a short name
+like foo is still netcons_foo0.
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
----
- drivers/net/usb/ch9200.c | 6 +-----
- drivers/net/usb/dm9601.c | 5 +----
- drivers/net/usb/sr9700.c | 5 +----
- drivers/net/usb/sr9800.c | 5 +----
- drivers/net/usb/sr9800.h | 5 +----
- 5 files changed, 5 insertions(+), 21 deletions(-)
+Patch 2 adds a selftest which creates two such targets and checks that
+/proc/consoles lists a different console for each, since no test looks
+at the console names so far.
 
-diff --git a/drivers/net/usb/ch9200.c b/drivers/net/usb/ch9200.c
-index 5cd825f26420..b7aaab4c147d 100644
---- a/drivers/net/usb/ch9200.c
-+++ b/drivers/net/usb/ch9200.c
-@@ -1,10 +1,6 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * USB 10M/100M ethernet adapter
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2. This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied
-- *
-  */
- 
- #include <linux/kernel.h>
-diff --git a/drivers/net/usb/dm9601.c b/drivers/net/usb/dm9601.c
-index c8e0f8868210..1b42dc323124 100644
---- a/drivers/net/usb/dm9601.c
-+++ b/drivers/net/usb/dm9601.c
-@@ -1,11 +1,8 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Davicom DM96xx USB 10/100Mbps ethernet devices
-  *
-  * Peter Korsgaard <jacmet@sunsite.dk>
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-  */
- 
- //#define DEBUG
-diff --git a/drivers/net/usb/sr9700.c b/drivers/net/usb/sr9700.c
-index 50981a28376a..f6108d0eccfb 100644
---- a/drivers/net/usb/sr9700.c
-+++ b/drivers/net/usb/sr9700.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * CoreChip-sz SR9700 one chip USB 1.1 Ethernet Devices
-  *
-  * Author : Liu Junliang <liujunliang_ljl@163.com>
-  *
-  * Based on dm9601.c
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-  */
- 
- #include <linux/module.h>
-diff --git a/drivers/net/usb/sr9800.c b/drivers/net/usb/sr9800.c
-index 6fd33a5b2279..c4ab23b9cb0e 100644
---- a/drivers/net/usb/sr9800.c
-+++ b/drivers/net/usb/sr9800.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /* CoreChip-sz SR9800 one chip USB 2.0 Ethernet Devices
-  *
-  * Author : Liu Junliang <liujunliang_ljl@163.com>
-  *
-  * Based on asix_common.c, asix_devices.c
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.*
-  */
- 
- #include <linux/module.h>
-diff --git a/drivers/net/usb/sr9800.h b/drivers/net/usb/sr9800.h
-index 98ac1c45740e..1917f8892008 100644
---- a/drivers/net/usb/sr9800.h
-+++ b/drivers/net/usb/sr9800.h
-@@ -1,10 +1,7 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /* CoreChip-sz SR9800 one chip USB 2.0 Ethernet Devices
-  *
-  * Author : Liu Junliang <liujunliang_ljl@163.com>
-- *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-  */
- 
- #ifndef	_SR9800_H
+Breno, 0d97bae9abbe says that names can collide, so you may well have
+your own plans for this already. Patch 1 keeps the names you chose and
+only uses the index to tell them apart, but please do tell me if you'd
+rather go about it another way.
+
+This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+
+v2:
+
+- Find the index in a single pass over the targets, and fail mkdir with
+  -ENOSPC once a console name has no index left (Sashiko)
+- Use Link: tags for the references in patch 1 (Andy)
+
+v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+
+Chris Down (2):
+  netconsole: give the console of each target a unique name
+  selftests: netconsole: check that targets get distinct console names
+
+ drivers/net/netconsole.c                      | 65 ++++++++++++++++-
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
+ 3 files changed, 134 insertions(+), 2 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-2.43.0
+2.56.1
 
