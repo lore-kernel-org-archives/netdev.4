@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560572;
-	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
-	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
-	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
-	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
-	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
+	t=1796562355;
+	b=avu4qrNKZh9G+NGxC+9wUrZgTnfrtpZC/rl+KnKiT+69OOINIeSaIU2URwpyhkcM5Yd3
+	 OerTJ9mHgkexpQUvV+IDlqqMIFag28lPsS8xg8VbS0bM+QJI/tLAWEPaUJVRWyVoVzTYy
+	 W5Zyo8vK4tEVmpx29rJ7NugIxip8EaTe1cCO5gP63KOu4GXttSQi8S76RjH1zv81/g0Bj
+	 SpLGGduSkCPT6QVjPkklQG3CRZGxjbNeDxnb3fTFkLpUeXfVIxLKc9xtG+mmPq3VPIB0L
+	 4BlabRMy7ws+CjMit5SruarUXvBqNZHOz0u830FLsB7pTroh/2IWb/QLnsVMf+JRGbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
-	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
-	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
-	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
-	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796562355;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Mx+x3nKXXNygDqeSynnMo3OF0K170QL+xApVDsrj1Xc=;
+	b=Q7uo4+t6Oqex1H9unrxGvuCqB3rQEyE3RM+NmlzhU2sD63Ag9p5nM3zbJwN1T4IaMSUp
+	 WH+9be36ANrJ3QkoUL/sYBDn7VK1G/Bzz2xOz1XRaz3jiOUH6x2g1sL8O0WA3kwZBc9Kz
+	 Ks6JmSce/sWfShEKALXHVjZb2Z/cLnu4qoFDtNvQGinMM/lw5dG69yc0vmHcl8rKSom/9
+	 +eilUBFBmFGHfJSEHeyGCdO1HQUdNatgNg+ud7nmkTDwvVJq0F+JcZOlIzy83wgj54eoh
+	 rWXH5w/l6/9EVYa/pfpcwc/TWsjKVXwjRZrQGh7DcOa7Uj8nrI7NVWvp/EicBz4RHng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UiRR2DgC;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
-	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56945606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 13:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56945606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
-	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796560572;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
-	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
-	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
-Date: Sun, 6 Dec 2026 21:36:07 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <2026120645-lash-matchbox-0008@gregkh>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
- <20261205065417.GC31440@unreal>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UiRR2DgC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 510FE4E418DF;
+	Sun,  6 Dec 2026 13:05:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 19F8F604C0;
+	Sun,  6 Dec 2026 13:05:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4123511EA1777;
+	Sun, 06 Dec 2026 14:05:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796562351; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Mx+x3nKXXNygDqeSynnMo3OF0K170QL+xApVDsrj1Xc=;
+	b=UiRR2DgCqN10dbnOllSlAOx9sm6yVbtYzNHtFXvn1Qdz2hh4j1QTrB4rPm1V9YcKBg9a/H
+	IoY2vQmYe5Qi1X8MrkbXY40+CsAHwHv+EczZ/HqBp10zyTOpdp5CcXHvv9nVnNWTLDThAS
+	hAGtfI8zhzB7Ef1WQs5nU1gk3a9GRKgYanF8eJx8qOR0c8pElCpMAdHdtUBDV6VYpRa319
+	4mUQkYEw9Df0hc9FEJJSt4x1bHplDLrMeGZh5TEtVKMK6OobmSyPeWj+ej8VNSR7hIBFgS
+	crTVJ2lZ9u1Ksin98SOVK0nZx+U9jK32AvFqVfez2LvAN1GOtAnmrI3RamjINA==
+Message-ID: <dc35e7c1-6408-45e3-8355-229d515c9e27@bootlin.com>
+Date: Sun, 6 Dec 2026 14:05:27 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,69 +62,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205065417.GC31440@unreal>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: keep RXC running for atomic filter
+ updates
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>,
+ "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+ Jacob Keller <jacob.e.keller@intel.com>, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261205-stmmac-keep-rxc-running-v1-1-35f8cb71cb98@oss.qualcomm.com>
+ <ab898725-46fb-4793-82b5-8a9aba269910@bootlin.com>
+ <axVP7a_l0kHA3ASk@lore-desk>
+ <40dbae2a-5ca1-4f04-b48f-a74aeaf11ab1@bootlin.com>
+ <axVV6GHVE0IyufXP@lore-desk>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <axVV6GHVE0IyufXP@lore-desk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
-> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > > Device trust policies need to precede driver setup, including manual
-> > > attachment, so userspace can authorize devices before they operate.
-> > > 
-> > > This series introduces device trust policy, authorization, and lifetime
-> > > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > > will follow in a separate series.
-> > > 
-> > > The table below tries to summarize the possible kernel command line
-> > > options and system behavior after that:
-> > 
-> > <snip>
-> > 
-> > As many/most of these patches (or at least the start of the series),
-> > deal with USB locking issues, let me go take those patches now, through
-> > the USB tree, so that you can build on top of them for later releases.
-> > That way we can get this work into 7.5-rc1 and then we can go and argue
-> > policy and naming and the like for the rest of the series, and you
-> > aren't having to juggle USB stuff around.
-> > 
-> > Sound good?  I can make you a named/tagged branch for this as well
-> > (which I probably should anyway...)
-> 
-> Sounds good. I'll need a named branch so I can rebase the series and resend it
-> before then. We are still at v7.4-rc5, with approximately four weeks until
-> v7.5-rc1. I'm sure we'll receive comments by then.
-> 
-> It would be great if you could take patches 1 through 20, excluding patch 19:
->       wifi: mac80211_hwsim: lock device for manual driver binding
->       Bluetooth: btusb: Fix MediaTek ISO claim locking
->       USB: Lock interfaces during manual driver binding
->       USB: serial: Register USB drivers with their owning module
->       USB: Reject claims of DT-disabled interfaces
->       USB: Reject usbfs connect requests for unregistered interfaces
->       USB: Release interface claims according to binding state
->       USB: Reject claims after interface registration failure
->       ALSA: usb-audio: Release interface claims when probe fails
->       USB: Pin modules for unregistered interface claims
->       USB: Add helpers to release unpublished interface claims
->       USB: Unwind interface claims after registration or binding failure
->       PNP: Attach card devices through the driver core
->       cdx: Propagate DMA configuration errors
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
->       Input: gameport - use the compatibility driver attachment API
->       Input: serio - use the compatibility driver attachment API
->       USB: Drain usbfs when a device is unregistered
-> 
-> Note that patch 19 is excluded from this list. I’ll need to send it separately
-> to trigger netdev CI, as PHY has many corner cases:
->       net: phy: Use the compatibility driver attachment API
-> 
-> If it helps, I can prepare a proper PR for you.
 
-A proper emailed set of patches would be great, saves me from having to
-hack up just the ones to apply here, thanks!
+>>>> That would introduce some power consumption impacts though no ?
+>>>
+>>> Yes, you are right. I guess this is a trade-off between correctness and
+>>> simplicity of the fix.
+>>> If we disable CONFIG_VLAN_8021Q (CONFIG_VLAN_8021Q=n) there are multiple spots
+>>> (not just ndo_set_rx_mode_async()) where we can access sensible DMA/MAC regs
+>>> while the RXC clock is gated.
+>>> I drafted a possible fix in [0] but as you can see it is much more complex :)
+>>>
+>>> Regards,
+>>> Lorenzo
+>>>
+>>> [0] https://github.com/LorenzoBianconi/net-next/commit/87da83ada7e971e78908ccbd5bbe104b00654124
+>>
+>> Quickly looking at it, it's complex but not as bad as I expected, this can be
+>> a nice series on its own :)
+>>
+>> It's important we get this right, the RXC thing have been a never ending source
+>> of problems with dwmac, and we have the plumbing in phylink to deal with that,
+>> I'd be very happy with this being behind us !
+>>
+>> but hey we know how it goes now, 3 patches in a small series, a few sashiko replies
+>> and suddently we have a 20-patches backlog...
+>>
+>> Do you feel like sending your more complete change ?
+> 
+> sure, I am fine with that. I will test it a bit more and then I will post it.
+> I guess we should target net, agree?
 
-greg k-h
+I'm not quite sure anymore, net is overloaded and we're late in the cycle... nobody
+seems to have complained about encountering actual problems with that so far, and as
+there's quite some cleanup/rework involved it's likely to be a headache to backport.
+
+But OTOH without the LLM flood I'd have sent that to net...
+
+I'd say in doubt, go with net-next ?
+
+Maxime
+
+> 
+> Regards,
+> Lorenzo
+> 
+>>
+>> Maxime
+>>
+
