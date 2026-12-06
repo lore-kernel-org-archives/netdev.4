@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554335;
-	b=emLDeeYCrOsb/kjgtvfBv5XLlhKZY3ekkrlpYyi4tqpR8IcUyQ6rSbkqqIPUHcy1QRT1
-	 ydHvLgvYlRTr6W0U4UCBgy2OxPhwLg3V5i9zJ804p1mirRe0nrRKPLslBmVESedXJ9QJO
-	 LoFsBuRzYTWaXsXRSN/uCdWYrp8x5pglLlX+ZWoE1Fx9aXz2PLzhzC0djk6IqsWslaqvF
-	 W6tbBnFUxeyL7ub230+nbHjliJ+vuX6E7CI33PjcUqdoMmcgGkyBJ/m7AubMO+dc1RYhb
-	 ue+ne7d8xq09Dsmy9/knHVtsLYiITCWvP10Rvv6WzIzMV56vfb6Rwg3lLrQGAlhCx6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=3KSKgufH4HNbLiTzUFUAf8Dr+toeR/zNnUFdhBfWnql0kPJG3rCmzdsWMFhm2OiyRDZ9
-	 AvHOPVIFuQxAePpuovwBQf+RYVLmoLVgQVHTVVu/MBr7IXez3DveESbDRtjf9zg3uLiSv
-	 dzZTXfisGZKjsAYvTPm4hjK9wcKxaNvkcxEj0kiM1llwaI0VDjamdAOHK5gTd0tF9RqDh
-	 eGim5DlSPsO6Vw+8e96xEBI9PuqsWrf6gLJbaXKmD2ixUWfVH3v+5bhYWgYmMhgCAM90C
-	 btoTsaD35tVBkGd2JjQuHW2xFyL0mcu582T/4i91yYJdr7ZV1euPSOdWc+C275bwKjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38959606A33A;
-	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554335;
-	b=2eLB4O0J+BK6sUh/nVZu4hH2ZF9kuSQF6tKZsNIs6LctG5BFrPUgQIOM/rEwH/qJcSUs
-	 FP2PSFgBeXTUuzaK4hggAlM1IAP+0pTuyPokPpp1MSf/SrbuY7jc+iEj32HnJJp4nFTbG
-	 x/noSMxyYLxCezLdSuPvx+5HlkQKQwuUfm706lKfF1y1cKqFks172uAmVYRmWkTpKJKes
-	 /YMCPS/EzBaDWcF4TTUmqRIcLZs+CcsDw6tv9tC3yXym2MHrJ2aLI8GWiJPFADCYgleM3
-	 6CWtooTKlO1UAztVoWs/sH/rN7BvkQwKMg/vkxjmrhTlueMpWE8QIAxBCJDsXnnBlXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554335;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=1Y4TsTO0rKOJ52csPsXth0f3rqhK0ClrylBjUY/jEi4XkrgEBiFK05SDL7e7M1q7Dz+Z
-	 nd7EHMIyNzA1dQoRsfPD0vLrqycWCshbaoFM9Gr/qUpyzpAgXQjvbAqqorfCoTgArS8tU
-	 t327mkRekpk0fE/3Ea0KGCPMTeOqfHDu4EPg7utgMkVr7lfytD3FoPgVH5WE/00wBikd4
-	 8VdLTvs3q1+rYO7zhROAsbMstm2WuCup1l0IgFyYhyIR2FQ0mH8LFAteckSBTxgb1GqHr
-	 J5mue+8+B5njoewfXd6YrCMVzwOY2ElssUKmBoE87XCyNSY4L6xUr9sIWoDROwd9+uA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796554535;
+	b=qxORgORYi90qfSCdWaTYoTwQb3bxiv2qAIuiX5mMMJGx0c502eHIWTQATic7xGZpBKLA
+	 +yd8kpMuyFejhRoW5nGwbCMVPJemTAqbIVm6+eZYaqQTIE95FkpHNbkLen4hHTYWEba7m
+	 EquuW2xeic8dvuevuh/mHnQ0ClL9MX8miF2uo2W8FAW+jLpcpyJQBTQDLuHqgixGeLMrq
+	 gBj7j8ix/6QPEKy3AxqT126SioAO4PkfCTtWKJOmqjuEJsBSPB4R/kEhWkXWhJv3bGgYG
+	 8iDszWctnMTf0MF0rUF10nkNv5CIP9J1BZCBRa5wQ+pXKjJhoetWniL33V8EVfR9TPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554535;
+	h=DMARC-Filter:DKIM-Signature:Cc:In-Reply-To:Mime-Version:Received:
+	 References:To:From:Date:Message-Id:X-Lms-Return-Path:X-Original-From:
+	 Subject:User-Agent:Content-Type:Content-Transfer-Encoding;
+	bh=CohNfBmthlHDqq2ai7dZLN83zLCEuR95Ula3tgkYtdo=;
+	b=LBid55iE0/hOnAehU+rPwxiAZe9ovyctghZe1aCkPNP6KeNqfZPfcl+bBvVcbXLTiAaX
+	 EwxBB3JZs6x9Zx/4vM0BkbvYfJoO4G43UF66+zkUWeMYetbrEKhhyczJeBhPpdQxpwj21
+	 8jshCXMVFFcHCTJr5NVIpB+0aENHLoWS9wdfX9mIYATV8+HfN6KV8oTPpH0P32QGPGNKp
+	 qKSoJJKVxDnmMy/Xohb5tVECv0GrHjt7oc14wxD92SNE3t2K9AsHzpj3eajQbp6WEd4dk
+	 G1xm6+o3vVXswvKUFLajS5voYAIVyQSpHnRPsmPDsK37Nmopc91kMB/9QtQLS4AVAHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=hBd2NJm2;
+	arc=none smtp.remote-ip=209.127.231.38
+Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F00C1F00A07;
-	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554335;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=RmEq5azZthS5mnn42vjYHkAeFQvPT+KC07TEMfTDNaImuq9FUZOxIusREaWdfMCou
-	 RjLiN6iKBrhPSsQD3DlWEnJA+DsWKhsp6QddZ1yCuZ5jQuFjO3mUWeEb1dUrV8hBK+
-	 a3OlWGpFtsgU1tUbHQh386ty8SH9D75nHIWtWwpryG6IxYy+XqRdGQH8cFlAQB423Q
-	 ja2qW9kFrMQjfJf8mO+nCmt+G1Qddfg7dUWNwZpxAzAo5dbOs7D9qU08pQjN8dXiPo
-	 EALvzjz4RI+1SXV8DPAOj8dpqW22Oy/7b6m3wlE/70fidtntPYVJ5TjM40oYGUa6bH
-	 PRg9lfV/GJbHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E309250711;
-	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v3 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
- queue teardown
-Date: Sun, 06 Dec 2026 10:52:11 -0000
-Message-ID: <20261206105211.379-2-luob87709@gmail.com>
-In-Reply-To: <20261206105211.379-1-luob87709@gmail.com>
-References: <20261206105211.379-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93B9606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 10:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93B9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=hBd2NJm2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796554530; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=CohNfBmthlHDqq2ai7dZLN83zLCEuR95Ula3tgkYtdo=;
+ b=hBd2NJm2D0mgNcd+jqskwnzhMhBXEbD0lawIYF59vpC89+UUrEeXgR+N9Au7jIOCM3J+dY
+ MBI5XSiE/CGklD1yD7wjygVg9Kv65rtf9UM4heUi9nDYKU/m+RvluF9Y7s86BUeHm9rjYt
+ hkkwoAEbKAahtawh+t0o9K4L+5kn1U5hFhbXIgrrCnqbrR/E9+wLf42lQfiDSsjR0xhp28
+ eMhzHzjsfM+wTZGoHjWWttjGu68YoxQETKgMzP7tEs/nCIS0V7hXq2xxCbbDLVIwJwdGri
+ Xy1llj+cUmUZaETQYgjVAh5pEIsJuwDJlcRZU9aJ6UblJBVdU1aalEfwPJ5CwA==
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+In-Reply-To: <179579508256.3135.6252294453824096365@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,187 +57,267 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=6253;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=7kKs4me/YaEe+82gueCvQi+XZk7KKEIQ9SvaRv2+Td8=;
- b=M2urcPniecGmuX8zoOP5l6pCUPceqWeE+U4wqLmdECCBpsSuhwC/1xPcOfXg/u4hg3Olf28Vv
- CKxVEw4fpqDBAYCMickp07jiavUQBBas7b1b6y76WTVNBqU1g4M49r4
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Mime-Version: 1.0
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 18:55:27 +0800
+References: <20261126145736.70868-10-tianx@yunsilicon.com> <179579508256.3135.6252294453824096365@kernel.org>
+To: <netdev-bot+sashiko@kernel.org>
+From: "Xin Tian" <tianx@yunsilicon.com>
+Date: Sun, 6 Dec 2026 18:55:26 +0800
+Message-Id: <973b4471-fdad-457c-be89-2c915070660d@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b153f20+c67fe2+vger.kernel.org+tianx@yunsilicon.com>
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+Subject: Re: [PATCH v2 09/11] net/xsc: report link state changes
+User-Agent: Mozilla Thunderbird
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+On 11/27/2026 11:58 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 3 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In xsc_eth_open()
+>    (drivers/net/ethernet/yunsilicon/xsc/net/main.c), the initial carrier=
+=E2=80=A6
+> - [Medium] xsc_eth_link_event_handler() (main.c:765-778) runs from
+>    xsc_event_work() on xdev->event_wq with no lock held.
+> - [Medium] xsc_eth_open() (main.c:883-893) samples the link state with
+>    xsc_eth_get_link_status() and sets the carrier before it sets=E2=80=A6
+> - [Low] The comment above xsc_event_work() in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/pci_irq.c (lines 164-169) says=
+=E2=80=A6
+>
+> --
+>
+> net/xsc: report link state changes
+>
+> This commit adds xsc_core_query_vport_state() and uses it to set the
+> netdev carrier in xsc_eth_open(). It also registers a link event callback
+> with the PCI layer, so the port is re-queried and the carrier updated on
+> every XSC_CMD_EVENT_RESP_CHANGE_LINK event.
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/ne=
+t/ethernet/yunsilicon/xsc/net/main.c
+>> index 1c7bbc27d8c4f..75a6abd6ed136 100644
+>> --- a/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+>> @@ -721,6 +721,62 @@ static void xsc_eth_sw_deinit(struct xsc_adapter *a=
+dapter)
+> [ ... ]
+>
+>> +static int xsc_eth_change_link_status(struct xsc_adapter *adapter)
+>> +{
+>> +	bool link_up;
+>> +	int err;
+>> +
+>> +	err =3D xsc_eth_get_link_status(adapter, &link_up);
+>> +	if (err) {
+>> +		netdev_err(adapter->netdev, "failed to query link status, err=3D%d\n"=
+,
+>> +			   err);
+>> +		return err;
+>> +	}
+>> +
+>> +	if (link_up && !netif_carrier_ok(adapter->netdev)) {
+>> +		netdev_info(adapter->netdev, "Link up\n");
+>> +		netif_carrier_on(adapter->netdev);
+>> +	} else if (!link_up && netif_carrier_ok(adapter->netdev)) {
+>> +		netdev_info(adapter->netdev, "Link down\n");
+>> +		netif_carrier_off(adapter->netdev);
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/*
+>> + * Registered with the PCI layer, which runs it on its own workqueue fo=
+r
+>> + * every XSC_CMD_EVENT_RESP_CHANGE_LINK event.
+>> + */
+>> +static void xsc_eth_link_event_handler(void *arg)
+>> +{
+>> +	struct xsc_core_device *xdev =3D arg;
+>> +	struct xsc_adapter *adapter =3D xdev->eth_priv;
+>> +	int err;
+>> +
+>> +	if (!adapter || !adapter->opened)
+>> +		return;
+>> +
+>> +	err =3D xsc_eth_change_link_status(adapter);
+> [Severity: Medium]
+> Can this race with xsc_eth_close() and leave the carrier on for a closed
+> device?
+>
+> The handler runs from xsc_event_work() on xdev->event_wq with no lock
+> held. Its only guard is a plain read of adapter->opened. After that it
+> sends a sleeping firmware command and then checks and sets the carrier
+> in two separate steps.
+>
+> xsc_eth_close() writes opened and the carrier under RTNL. It does not
+> exclude or wait for a handler that has already passed the check:
+>
+> event_wq                              ip link set down (RTNL)
+> xsc_eth_link_event_handler()
+>    adapter->opened =3D=3D true
+>    xsc_eth_change_link_status()
+>      xsc_core_query_vport_state()
+>                                        xsc_eth_close()
+>                                          adapter->opened =3D false;
+>                                          netif_carrier_off()
+>                                          xsc_eth_sw_deinit()
+>                                          ...
+>      link_up && !netif_carrier_ok()
+>      netif_carrier_on()
+>
+> On the next xsc_eth_open(), the "Link down" branch never calls
+> netif_carrier_off(). If the link is down at reopen, the interface comes
+> up with carrier and operstate up and stays that way until the next link
+> transition.
+>
+> The opened bool acts as a gate guard rather than a real lock. It is also
+> read and written without READ_ONCE()/WRITE_ONCE().
+>
+> Would it work to take rtnl_lock() in the handler, or a driver state mutex
+> that open and close also hold (like state_lock in
+> mlx5e_update_carrier_work()), and re-check opened under it? Remove and
+> the probe error path call xsc_irq_event_unregister() without RTNL, so
+> its flush_workqueue() should not deadlock against that.
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
-before rawsock_write_queue_purge() in rawsock_release().
+This and the two race findings below are the same bug. Fixed with a
+state_lock mutex: the handler, open and close all take it and the handler
+re-checks opened under it. open() now also marks the device open and sets
+PORT_UP before sampling the link, so an event queued after that is
+handled instead of dropped.
+>> +	if (err)
+>> +		netdev_err(adapter->netdev, "failed to change linkstatus, err=3D%d\n"=
+,
+>> +			   err);
+>> +}
+> [Severity: Low]
+> This isn't a bug, but once this handler is registered, the comment above
+> xsc_event_work() in drivers/net/ethernet/yunsilicon/xsc/pci/pci_irq.c no
+> longer matches what the work does:
+>
+> /*
+>   * Handle an asynchronous event. This runs on the PCI layer's own workqu=
+eue,
+>   * so it outlives any auxiliary driver: the driver only ever registers a
+>   * callback here, and the memory this touches belongs to xsc_core_device
+>   * rather than to the eth private area.
+>   */
+>
+> xsc_event_work() calls the callback inline:
+>
+> 	handler =3D READ_ONCE(xdev->link_event_handler);
+> 	if (handler)
+> 		handler(xdev);
+>
+> xsc_eth_link_event_handler() dereferences xdev->eth_priv,
+> adapter->opened and adapter->netdev. All of these live in the
+> alloc_etherdev() private area that free_netdev() frees.
+>
+> What actually keeps this safe is that xsc_eth_remove() and the probe
+> error path call xsc_irq_event_unregister() before free_netdev().
+>
+> Could the comment say that callbacks may touch client-owned memory, and
+> that clients must unregister before freeing it?
 
-However, two races remain on tx_work and sk_write_queue:
+Fixed: the comment now says it can touch client-owned memory, so a client
+must unregister before freeing it.
+> [ ... ]
+>
+>> @@ -823,6 +880,16 @@ static int xsc_eth_open(struct net_device *netdev)
+>>   	if (ret)
+>>   		goto err_sw_deinit;
+>>  =20
+>> +	ret =3D xsc_eth_get_link_status(adapter, &link_up);
+>> +	if (ret) {
+>> +		netdev_warn(netdev, "failed to query link status, err=3D%d\n", ret);
+>> +	} else if (link_up) {
+>> +		netdev_info(netdev, "Link up\n");
+>> +		netif_carrier_on(adapter->netdev);
+>> +	} else {
+>> +		netdev_info(netdev, "Link down\n");
+>> +	}
+>> +
+>>   	adapter->opened =3D true;
+> [Severity: Medium]
+> Can a link change event get lost between the query and this assignment?
+>
+> The link state is sampled before adapter->opened is set. While opened is
+> false, xsc_eth_link_event_handler() returns early and records nothing:
+>
+> 	if (!adapter || !adapter->opened)
+> 		return;
+>
+> Suppose the link changes after the firmware answers QUERY_VPORT_STATE,
+> and the CHANGE_LINK work reaches that check before adapter->opened is
+> set to true. The event is dropped. Nothing re-queries afterwards, so the
+> carrier stays wrong until the next link transition, which may never come
+> on a stable link. This looks reachable at least on the first open after
+> probe.
+>
+> Also, if xsc_eth_get_link_status() fails here, for example because
+> xsc_cmd_exec() times out, open only warns and returns 0. The carrier
+> stays off and the query is never retried. A link that is up and stays
+> up would then be reported down indefinitely.
+>
+> Would either of these close the window and let a later event correct a
+> failed query?
+>
+>    - set opened before the query, as mlx5e_open_locked() does with
+>      MLX5E_STATE_OPENED before updating the carrier
+>    - re-query once opened and admin-up are both set
 
-1. rawsock_release() sets SEND_SHUTDOWN without holding
-   sk_write_queue.lock and purges sk_write_queue only after
-   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
-   checks !skb_queue_empty(&sk->sk_write_queue) without checking
-   SEND_SHUTDOWN and schedules tx_work without holding a socket
-   reference.  If an in-flight completion runs between
-   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
-   tx_work while rawsock_release() proceeds to drop the final socket
-   reference, leaving tx_work queued on a freed sock.
+Same race, answered above.
+>>  =20
+>>   	xsc_set_port_admin_status(adapter, XSC_PORT_UP);
+> [Severity: Medium]
+> Does the oper state read above mean anything while the port is still
+> admin-down?
+>
+> xsc_eth_close() always ends with:
+>
+> 	xsc_set_port_admin_status(adapter, XSC_PORT_DOWN);
+>
+> So on every re-open, xsc_eth_get_link_status() queries a port the driver
+> has just set admin-down. XSC_PORT_UP is only sent after the carrier has
+> been decided.
+>
+> The reply carries separate admin and oper nibbles:
+>
+> #define XSC_QUERY_VPORT_ADMIN_STATE_MASK	GENMASK(3, 0)
+> #define XSC_QUERY_VPORT_STATE_MASK		GENMASK(7, 4)
+>
+> xsc_core_query_vport_state() returns the oper nibble.
+>
+> If the firmware reports oper-down while the port is admin-down, open
+> takes the "Link down" branch. After that, only a later
+> XSC_CMD_EVENT_RESP_CHANGE_LINK event can turn the carrier on.
+>
+> Does the firmware raise that event when admin-up changes the oper state?
+> If it does not, the netdev stays carrier-off after ip link set down
+> followed by ip link set up, even though the physical link is up. It
+> would stay that way until the link next flaps.
+>
+> mlx5e queries the state before admin-up in the same way and relies on
+> firmware port change events. So this may be fine if the xsc firmware
+> behaves the same way.
+>
+> Would setting opened, then sending XSC_PORT_UP, and only then sampling
+> the link state make the initial sample match the real link?
+>
+> [ ... ]
 
-2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
-   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
-   skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
-   for NULL.  If rawsock_report_error() purges sk_write_queue in
-   between, skb is NULL and dereferencing it crashes.
-
-Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
-tx_work scheduling under sk->sk_write_queue.lock:
-
-- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
-  under sk_write_queue.lock before calling cancel_work_sync().
-- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
-  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
-- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
-  sk_write_queue.lock, returning cleanly if the queue is empty.
-- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
-  during queue purging observe the NFC error rather than -EPIPE, then
-  call sk_error_report() after unlocking.
-
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v3:
-- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
-  write-queue purging see the NFC error instead of -EPIPE.
-- Drop the inaccurate rawsock_release() mention from the race 2
-  description and fix the second Fixes tag to 23b7869c0fd0.
-- Normalize From:/Signed-off-by: author metadata.
-
-Changes in v2:
-- Resend cleanly via b4 web relay and include both dependent rawsock
-  patches as a threaded series.
-
- net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..2fa0f05 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
- 	write_unlock(&l->lock);
- }
- 
--static void rawsock_write_queue_purge(struct sock *sk)
-+static void __rawsock_write_queue_purge(struct sock *sk)
- {
- 	pr_debug("sk=%p\n", sk);
- 
--	spin_lock_bh(&sk->sk_write_queue.lock);
- 	__skb_queue_purge(&sk->sk_write_queue);
- 	nfc_rawsock(sk)->tx_work_scheduled = false;
--	spin_unlock_bh(&sk->sk_write_queue.lock);
- }
- 
- static void rawsock_report_error(struct sock *sk, int err)
- {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	WRITE_ONCE(sk->sk_err, -err);
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
--	sk->sk_err = -err;
--	sk_error_report(sk);
-+	__rawsock_write_queue_purge(sk);
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	rawsock_write_queue_purge(sk);
-+	sk_error_report(sk);
- }
- 
- static int rawsock_release(struct socket *sock)
-@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
- 		 * before the socket is orphaned to avoid a race where
- 		 * rawsock_tx_work runs after the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
--		rawsock_write_queue_purge(sk);
- 	}
- 
- 	sock_orphan(sk);
-@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
- 		goto error_skb;
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
- 
- 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
--		rawsock_write_queue_purge(sk);
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		return;
- 	}
- 
--	skb = skb_dequeue(&sk->sk_write_queue);
-+	skb = __skb_dequeue(&sk->sk_write_queue);
-+	if (!skb) {
-+		nfc_rawsock(sk)->tx_work_scheduled = false;
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		return;
-+	}
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
- 	sock_hold(sk);
-@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	__skb_queue_tail(&sk->sk_write_queue, skb);
--	if (!nfc_rawsock(sk)->tx_work_scheduled) {
--		schedule_work(&nfc_rawsock(sk)->tx_work);
--		nfc_rawsock(sk)->tx_work_scheduled = true;
-+	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-+		rc = -EPIPE;
-+		kfree_skb(skb);
-+	} else {
-+		__skb_queue_tail(&sk->sk_write_queue, skb);
-+		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-+			schedule_work(&nfc_rawsock(sk)->tx_work);
-+			nfc_rawsock(sk)->tx_work_scheduled = true;
-+		}
- 	}
- 	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	return len;
-+	return rc ? : len;
- }
- 
- static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
--- 
-2.43.0
-
-
-
+Same race, answered above.
+Thanks,
+Xin
