@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796565390;
-	b=JEluf83NwPUW0bn/bfZOzVZOM1dyTAKK14aX+Tvq9cgUj92YqvbCpWbWrFeMuOwaci90
-	 /kIFA4qXNVujZf7MAhnXz7VHUamIC5a1t5yRFUmSBC6FC+onV5UPSqjbkHXNJhkGjZuIG
-	 kilZbztdzg7gqJh8hlyk4O5JqP+oQ78Z+Gfzm1KF1NrUymXbQzIuSwGoGTbU6TD7dZTzA
-	 3MuBbGKJ0DMSoiRhPYlpUYmpya2n8XvW0nx7HtW0RNO599ZmpXIDR4UImeA5ICIvo/8zA
-	 LqStydUlMI8As4CQ2GS/N5ow2rKByVlF45GFa7kCBaR6Ggl3kz8SMOURQeIeeEhkiSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565390;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796565804;
+	b=zb3ekDSEiCBDJkAq+PvqlzW2MoNHHR4GzbEV/Ooylgpn8503EYGwq8FgIXghtrqs46N3
+	 qKIwGl5LxErekNi433ERr84kH9wocb/TI9mYfWdsf3yFxYKFuQ5ZFRV2QR6M9myq/OolI
+	 i7xjiu54gwdOsJ1932hqQPxSg9Cnl61Mu+uMlmv/qT31PnGTz56w3GdB3uuBSozFRihrC
+	 iv1XmxYkIh9/NDSCNfoVa7Sx56ImhoKeBCIR3BuhVh+Q7qt41xFZDogy0YUiFFHYR0JHW
+	 Q7aRithE4vBZVe98VPn1czB6iD6HzBd4RlrkjPkQYO9w6lnxghMEC0Fiwa0sn5YJw9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-	b=NFPdn6DbsjcnW1JwdhqYz7k0UmAJuc8CaKL9ldvzb9WlHLOcdqcnr4d4gFEU+69ZEcmd
-	 PcmHH35C6NmKDE8LrkyeUguqHa+lZfEcjxRFxG05Txjm1tXSmu/hHZiMjQNEAgWEbGanL
-	 jcqp7RHw8Ahm4giQR9LEOmbG27bQy3ytJGiojMzUNj927nsX4VEoGfSiDpk2XFctBmg6S
-	 TaP3BGOhczgDhHhUlIaafKpUj+2QOCIlV3ibz3svA8/EFuvZntrqTxrHXxggzHMZGlZjZ
-	 RU7QiDyb1gLYVBStTaT7Qz+B+aNf9K0JdoEYNnknf8nM9aCrOItm3/E4vkMcTs0IsaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
+	b=sUwZvpm1hvrdhW1580WVu8ixsgCTHB3r9m5bWDhf8Oygdeq+0C6HHHgfiovos4zsLaH3
+	 zTIXEK1viwKYIwk575o1Js6yhYFFIsf4OX5zCJcdPuOdzKKG6aJKn+mk6Q/jqBB4MwAr3
+	 eQTX5qrfrc+WXTnwe3/rjtatgD8WYhrXdRYZRrlRH+lDIMcQnJlBlNL3cGuSCx8z0/snE
+	 fjc14hpBeqSjyEyOkz2jgvxXoYXNGqV93ZSRskW7xdnzGcEgGZ9jpWkpsga2YiXDERw5/
+	 wAjnzE5eLO1Irb+Uvz23SLUYMM6Bp1zwDxb3QQ6HGTyXWQFpI2YLLS51JWkAa/ERkfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bld+ainb;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5625C606A322
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 13:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5625C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01FC606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01FC606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8JwArI
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8629ef8613aso975011a34.3
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 05:56:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796565389; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oLlpmVB119XYs9ujTFKYN6+gb7EhIHgaMWmCu31zHZW8ntv6A6QPyX4N14ViAbWvpJ
-         /XYrj2YWiUEKCUHR1QCDU4c8EkB6a1kzI5H9IQ6F0+A9j+q+UvcJDEqyKYjYWLB92YcA
-         b8NN6nqh2/W1Y1q/40/sFRcTw7yURPB+Cax14l6zQ7NdrarH5x7viPZcfMZBD4gyhcsU
-         ggSK7PZ3zA3V3mB9UqFFndsQscRfwUOIgG4CyZzDg+KHj7690VYiLwcpSRO6tPuzOJ0n
-         3z8fT2kdvHv0o1/+Zrwqo0DIZTi3qReZDE/SBVtnuSgUD0EyJrLFjSrnHb/bvHCQyYXX
-         sz8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        fh=QQXcs2vAPSn16dpggrZRakuodC6pFFtWX5efp26wccc=;
-        b=HgpamfZ5OULt3MiyQpUNzCae0SXMhHbHaV07EItbrj2iHuJA+FOCEKiqRMHUV1As6X
-         8816YuFeFdmTXycyDbFI0QCqTeEfFOvPb4v8Hx4JbBzq7jo5GjQ8XjgwXx1zMEZPuvru
-         HtHiNDWrcbntssH/DzWunIIr/j1m+0KhsI17UvhMXIXdXRyTBfCkSAayoRfmo0OV2BhZ
-         ZdBBKP5plU48ERcwtUX9X/d+1aW2LgbpSgP2PAEm3fVlKrWrZTCq0pZ4z0ErMnOMPUFF
-         Pr6st0VY6CHugFghFd8wttZswiFMCUTrJyyyL4gCcmYPYWgSpLyIIUfvqbei9xRwvmPx
-         gdXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bld+ainb
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so25280835e9.3
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:03:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796565389; x=1797170189; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        b=0Z8JwArI6UexZyRI3UiUZUD5QqnRdGD2ohXo7QgN+0vk4SGmnjopJgCs6LoynZlFzX
-         iwYYF2RnbM8GevOVubCQwH2cOo6ipizpwbWNVhB4P0o7qcYYQu6MufChpEnFoLp86hFd
-         EsnPZ1Pdieyf5gf9UShmKbkBwPAHyKPNrYpS3BQZN5NgMeKvxN4wwgcfV/vPAYRZip3b
-         pkdVpSXgiuVzEzVAXBFPJ3Zjx1XGQCvIVyW/zhJLLpy04I+qQsJmsCpKHNXSVPaKA6F/
-         fdGRMxwsNzzX0hhu/P3urT+1KTVobVk5btQ1tPPozcSX+cL+KxsGVEI3WeiNX5Ux238e
-         buwQ==
+        d=gmail.com; s=20260707; t=1796565802; x=1797170602; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
+        b=bld+ainbkGTpxYT/Y64nZRIJecGGkzvb+soGF/eTe4OvQiduQOeTvZs7fAqsHdDgNv
+         ApPml0vBJnW4dRv3tS7K9FmXE+jUSR2y+yIZijqDvyrsvhb0oHkTbBpqg/aohgJTysQ3
+         TUa9fgudKhPpiDbmblFF79RH7pJmDvo+P77Ez1K9c2wapsbQheXI6tHnc5QMZDPBFSvd
+         GMNBoHXtzfJHzStBkGarxFTdiTfRu+agzGbRhFBk/U7JgeESTLOv9RxediqC7cu8krY0
+         Xjyj+2KVXjhOKuDNZKa1v0YFYxTmx8fKHpkujINBSSw0JY0XhfZABrJmdHXenNaf/xOk
+         K7FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796565389; x=1797170189;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Xl8ykAUkYI6V112TFnvZEYK9haT6JehVq/BqaPGLLo=;
-        b=aRruzGAOBL+Itq/jsDI+T+wrK5Pv3DFsHK01opOQ6grxykw7C8nvMTHnvDqr1dd3Ef
-         0GaSybHMILhAw7BKy7/MV8wu93KVctnsHTN05gNxbOc1bSID47PtIVwDWGGj+4XQpSLT
-         2rFsg7xD6lKTdJrKVCd0rdVMYPHb+SXf0spn0bdE+24KtjCeegcg/oC1s0TdAzNCxwul
-         hz+cQOtqq1iRa3GkFmOVuCa4Y+3Zpg3W8/SfK13CK82fMEBr/QDtV4UhoXbtGwEnKMYV
-         gckDgbWUnUZJwZfPHZ5Qx9ifB0KpG1UUNj2AnRuNPYWXN/QJwGSPAqdkBVwwasXJVlwV
-         qjqw==
-X-Forwarded-Encrypted: i=1; AL+hErG49We/6xqG90W3bmLiNW/1lvQ/5q7NGBUm84e/cEzmulWuGMwR8YOu5/a6VtAeR2+mRzks9hs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8e9n4/Lr9GqPDay1mBDf09+G6DHCujRQihvWqB40afUP3UHpoK
-	5BnY261A+AsLq55B0pkQ5RhJyPtDZHNKJ2jMDdLS7VF95oDLAKvvCpNYq6/e+2DakohUsotPM+f
-	Ntd0c2oaEk3Z0FCD+r3aEUVcJEzbnADzLX+rC
-X-Gm-Gg: AZFdTZesyJ/vhR/32sVWF3zRJyLowR/aXL+1KeL5KxkrEkzUV8QTkzxTpiuRUZF5fqA
-	3wZrstAPnH6xzaEpeCgQkSqhR76G9wGDdXYsJTt5VSzyfNwv5wBCBE4eouBM62Tu+siG412VtG3
-	tvO62CeJJJ3wc8MlWaUH/tsuiNkrms3oq8NP5yOVlj9e6P/zWmodXrV6im6pDx8+47eE63enSt+
-	shT1EH/q7KrGNqH6rc05UxeCEDwAyLjES4+7RqdcXIZ0iXUbKCUbdzVYqEPy0UCFi3G0ysAkQHB
-	wPO3ywG0c/AHO0wU0h66GB/+qCoQZRMdADm3DssG0Lp5Lmbek3Q4wrNNHq85jck1zdp74ll2dzp
-	Fpw8KeTiOsQWiko7+a6YP1LARq3w1N+XAqBdu4EFalgtOC67+VG43j9T09A9ZXl0fKTQWn6RqRC
-	DfYxckZKC+aAWLwTCr4n8yDD4FqC8CU8a0k9EmcP5EYPJxOBYaOEcuTfrH
-X-Received: by 2002:a05:6830:2683:b0:80b:6f52:3629 with SMTP id
- 46e09a7af769-863f891c5fdmr7973021a34.1.1796565389272; Sun, 06 Dec 2026
- 05:56:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796565802; x=1797170602;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vfHN+SmHrDXVhYc8OkmWgkC0gO/aK+5iHdMHfRlkF8M=;
+        b=osyICf/mfDE82rR5o1cQjSKeA1zxRFjVy9X5W50KNFNvqpHPsz+jdT60Xded0OQJOX
+         /gssHRwMNxnLLC7EX+hQrQvvBojZoEJuI1LibKnlNf38Xon5+0IYAbC38AxSHY0mgyqr
+         VTrDut4qFGitCkuhr7s5O/LEjRpYbkmOHFhlBzFyTciGhSz0xgxeI6F9UWwNk2v7GL1n
+         YvbU7yLhacP/RpMHQ59go0f/swM9V4FKTa9yVIdLDYRprzCffvXd5IGAGZ6bDQ7OQ6NZ
+         50rxJeLPNFCafXhgQFQ1i9OFNZn/xRNjiojCRL7hN16wqybXYslCG5tM9yee2JmEO9y+
+         RuZg==
+X-Gm-Message-State: APuU4Z8nzxwXs9IUR59vsG6XropzyGv4i23qyacIaKe66XRx3t76bpmN
+	5AbySOXBy1UN5BDyKLvlRxdkzAI8v5NVSkDQgh1H7nqvmruy6LcIdiKLg/ygUdBtTXY=
+X-Gm-Gg: AZFdTZcPsmUe/vvuCXRxHJkzCsVhvmQLlnOgKM4ed2l5WYff2wNgGcpWbrl+i9HSG8S
+	HIjmx/gRJ8F4F6zfN/Q43WagKgJBgNqdclKSh9sa1qKEJhqjL/dwtlmrIZVF6rFJdMLW28vIoMt
+	0cipepKYHv+FAI76qx48pHIOnxph6sONm3v7cLOgfIQvnmTBO1zQHGvdsmXiXOR3c+0jUk6uUpP
+	oXvlFpOLnGPOGnuN5fD9bI9B+jBv9PQaoqPSHOpziwBRTxxOnFIfAr5O0QXaoqzbpfBPsDeSbX3
+	Buaygwa513zy4n4VUXOcKm+jBeBRgWRN3MbD4hC8cjOu3iCS4RiW2+X+xpgKPhH/HFDhWs5P6Cf
+	kfExf9817ftp+zuHO7yIBFinkH6HNZHBn11PvXCy/ZAHkTLMupKJ3F0+ncYhM7nvpxfrEJEmgkM
+	D7YniBiWRlk4XyIpbll0zhO7W87bd0+vBZ4/LH5kvH60XH6WOLauRKgF7q/FQs5HaQmpE4sHpKV
+	ZLL6fwfoD9zOZ40yzZ9VPL317P1s9aL1aTau0fmw/exQiYsJJyD4UyJdvSqfyoP7f5IuMPchBYE
+	U1b2oDtunhl1PSsGikYdqqZpodoa7fghgf/TKOBz+A==
+X-Received: by 2002:a05:600c:3544:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bbeb8bf627mr152226345e9.28.1796565802146;
+        Sun, 06 Dec 2026 06:03:22 -0800 (PST)
+Received: from cachyos-x8664.hgw.local ([78.170.84.42])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm211886495e9.2.2026.12.06.06.03.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:03:21 -0800 (PST)
+From: Muhammed Sariyildiz <asiyee994@gmail.com>
+To: netdev@vger.kernel.org
+Cc: hkallweit1@gmail.com,
+	nic_swsd@realtek.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	Muhammed Sariyildiz <asiyee994@gmail.com>
+Subject: [PATCH net-next v2] r8169: handle PHY read errors in RTL8168H/RTL8117 setup
+Date: Sun,  6 Dec 2026 17:03:01 +0300
+Message-ID: <20261206140301.13740-1-asiyee994@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,63 +98,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
- <20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com> <20261130.185431.878720321458571811.tomo@flapping.org>
-In-Reply-To: <20261130.185431.878720321458571811.tomo@flapping.org>
-From: SeungJong Ha <engineer.jjhama@gmail.com>
-Date: Sun, 6 Dec 2026 22:56:17 +0900
-X-Gm-Features: Aa3M54qZMjeZuozwhmwN1Tq6p2x-by8hvN0JcOGl4Pe2WLhsaZeOjT0C5O1_H3A
-Message-ID: <CAGAB6641jTt-M4tQLHweGge69kq3urAehKJwwQn2QcXUWOCxog@mail.gmail.com>
-Subject: Re: [PATCH net-next v4 2/2] rust: net: phy: pass &Device to suspend,
- read_mmd and write_mmd
-To: FUJITA Tomonori <tomo@flapping.org>
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
-	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
-	aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com, 
-	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, andrew@lunn.ch, 
-	hkallweit1@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 6:54=E2=80=AFPM FUJITA Tomonori <tomo@flapping.org>=
- wrote:
->
-> On Thu, 26 Nov 2026 23:08:33 +0900
-> SeungJong Ha <engineer.jjhama@gmail.com> wrote:
->
-> >      /// Overrides the default MMD read function for reading a MMD regi=
-ster.
-> > -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Resul=
-t<u16> {
-> > +    ///
-> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
-vice::read`] or
-> > +    /// [`Device::write`] here deadlocks.
->
-> As sashiko pointed out, genphy_suspend() also takes the MDIO bus lock.
-> Maybe say "methods that take the MDIO bus lock" instead of listing
-> them.
->
-> > +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u1=
-6> {
-> >          build_error!(VTABLE_DEFAULT_ERROR)
-> >      }
-> >
-> >      /// Overrides the default MMD write function for writing a MMD reg=
-ister.
-> > -    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u=
-16) -> Result {
-> > +    ///
-> > +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`De=
-vice::read`] or
-> > +    /// [`Device::write`] here deadlocks.
->
-> Ditto.
+phy_read_paged() returns a negative errno when the PHY register access
+fails. A few chip setup paths use the return value as register data
+without checking for an error first.
 
-Agreed, I'll fix everything you advised in v5.
+In rtl_hw_start_8168h_1() and rtl_hw_start_8117(), a failed SAW counter
+read (-ETIMEDOUT) is masked with 0x3fff and yields a bogus non-zero
+count, which is then used to program the 1ms timer in the MAC OCP
+register. In rtl8168h_2_hw_phy_config(), a failed TX LPF read is
+treated as a valid low-nibble value and used to program another PHY
+register.
 
-Best Regards,
-SeungJong
+Treat a failed SAW counter read as a zero count so the existing check
+skips the update, and skip the TX LPF adjustment when its read fails.
+Both are optional tuning steps, so leaving the defaults in place is
+safe.
+
+The issue was found through manual source code inspection.
+The error path has not been triggered at runtime, so this
+remains a theoretical error-handling issue.
+
+The change was build-tested, but has not been runtime-tested.
+No hardware testing was performed. The system has a Realtek
+RTL8168H/8111H (PCI ID 10ec:8168, XID 541), but the patched
+driver was not run on it.
+
+Signed-off-by: Muhammed Sariyildiz <asiyee994@gmail.com>
+---
+
+v2:
+  - Target net-next as requested by Andrew Lunn.
+  - Drop Fixes tags as requested.
+  - Document discovery and testing status.
+
+v1: https://lore.kernel.org/netdev/20261205175625.24461-1-asiyee994@gmail.com/
+
+ drivers/net/ethernet/realtek/r8169_main.c       | 12 +++++++++---
+ drivers/net/ethernet/realtek/r8169_phy_config.c | 17 ++++++++++-------
+ 2 files changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+index 1da64c6e39e2..b4600d2a6ac8 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -3905,11 +3905,14 @@ static void rtl_hw_start_8168h_1(struct rtl8169_private *tp)
+ 
+ 	rtl_pcie_state_l2l3_disable(tp);
+ 
+-	rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13) & 0x3fff;
++	rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13);
++	if (rg_saw_cnt < 0)
++		rg_saw_cnt = 0;
++	rg_saw_cnt &= 0x3fff;
+ 	if (rg_saw_cnt > 0) {
+ 		u16 sw_cnt_1ms_ini;
+ 
+-		sw_cnt_1ms_ini = 16000000/rg_saw_cnt;
++		sw_cnt_1ms_ini = 16000000 / rg_saw_cnt;
+ 		sw_cnt_1ms_ini &= 0x0fff;
+ 		r8168_mac_ocp_modify(tp, 0xd412, 0x0fff, sw_cnt_1ms_ini);
+ 	}
+@@ -4043,7 +4046,10 @@ static void rtl_hw_start_8117(struct rtl8169_private *tp)
+ 	rtl_pcie_state_l2l3_disable(tp);
+ 
+ 	if (tp->phydev) {
+-		rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13) & 0x3fff;
++		rg_saw_cnt = phy_read_paged(tp->phydev, 0x0c42, 0x13);
++		if (rg_saw_cnt < 0)
++			rg_saw_cnt = 0;
++		rg_saw_cnt &= 0x3fff;
+ 		if (rg_saw_cnt > 0) {
+ 			u16 sw_cnt_1ms_ini;
+ 
+diff --git a/drivers/net/ethernet/realtek/r8169_phy_config.c b/drivers/net/ethernet/realtek/r8169_phy_config.c
+index 4f1d447136ec..896773c24113 100644
+--- a/drivers/net/ethernet/realtek/r8169_phy_config.c
++++ b/drivers/net/ethernet/realtek/r8169_phy_config.c
+@@ -798,6 +798,7 @@ static void rtl8168h_2_hw_phy_config(struct rtl8169_private *tp,
+ {
+ 	u16 ioffset, rlen;
+ 	u32 data;
++	int ret;
+ 
+ 	r8169_apply_firmware(tp);
+ 
+@@ -815,13 +816,15 @@ static void rtl8168h_2_hw_phy_config(struct rtl8169_private *tp,
+ 		phy_write_paged(phydev, 0x0bcf, 0x16, ioffset);
+ 
+ 	/* Modify rlen (TX LPF corner frequency) level */
+-	data = phy_read_paged(phydev, 0x0bcd, 0x16);
+-	data &= 0x000f;
+-	rlen = 0;
+-	if (data > 3)
+-		rlen = data - 3;
+-	data = rlen | (rlen << 4) | (rlen << 8) | (rlen << 12);
+-	phy_write_paged(phydev, 0x0bcd, 0x17, data);
++	ret = phy_read_paged(phydev, 0x0bcd, 0x16);
++	if (ret >= 0) {
++		data = ret & 0x000f;
++		rlen = 0;
++		if (data > 3)
++			rlen = data - 3;
++		data = rlen | (rlen << 4) | (rlen << 8) | (rlen << 12);
++		phy_write_paged(phydev, 0x0bcd, 0x17, data);
++	}
+ 
+ 	/* disable phy pfm mode */
+ 	phy_modify_paged(phydev, 0x0a44, 0x11, BIT(7), 0);
+-- 
+2.56.1
+
