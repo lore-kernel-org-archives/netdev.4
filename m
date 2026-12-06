@@ -1,107 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796555051;
-	b=dtaxgZVwWbRgMsnUzQUvyD7ke8QhdaF7DGXQyGI8Xskk4Eoo/IxFTd5He9U8L8Tr649I
-	 +q4mCO5LLpqI0z0sjeiyHJ/4nGaClG21KM70T4/mjIVoLQS3iVa7gIRLdAPU/vxlmFaG0
-	 eQq2dz+CViHZgAAeLwPYU8SUypVvPTa5CHBGF+Bqkr60TyxME14IE/9Cre3g+mF7vQwkP
-	 QvTPzqV1OriQplCUNfcTOhMx1tckKYNyjH7kjebI4q79lRwEPA+ON+s163UiWRpCuE8Jr
-	 3w0y2C8Xgi/9YS8/8s7KvBNNmJMYzb1eo66gUxD8IX2GExZdWCYpPR199Bsm7fSLb3g==
+	t=1796555343;
+	b=0KOeAqVt6Pq6v6QDFgpiDM56Legp+XAOHHqSScGDaZi5q+W1Sk0Yf2Uxzsx3LpHfEhNe
+	 Fj7hR7QJ0O8EoMgONhbxP18IFkmAm4q4TfFtBNfltFHfNateoGi86jAZDUmg67Y47scqm
+	 7NUkqq2oHrrrdahH/r353WFXcz351bw1ZoehGWdOCYov9zLDY9NNp2zX3ihoBW1oQxMk1
+	 w+QoQGL57663BIeLo3ucHO0Nhir1QsruQBH1jn9YYYfRsBxVqQs6sd4gKm7nlNFTQu7d5
+	 CGcWVOT6P5IEJkuWtVH89w7e4H7xWBYd2uFrpJrIGr903KKmcfA5e+cBJJnZv70X87g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796555051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6v0HiJ4qPdRZ8CkMdZDWb1lqkYdQd1XiU5kzLSL7ssM=;
-	b=Zk8Gy8LPfpcNR6Bj/0th5WThNqBu6HKus32PvmseN6e3hVf/78DwmykGHRe82RyNmRMC
-	 X6EpveA1a4715QsqBXDW0VegFTfyFRhSI+RHkqwBQ29C8yI1ATwbiiEmnV/5CVMmmNFGl
-	 OQQFU5qjMtBYjLYF2P1LIZ9A/q7e6c6P9P7jSFg8m1NrWmh1b1HfaST+vVZZOzV/yeKfS
-	 pqPtRpONoeukgALazv4+QtV96v5JazooviEeZr17m23HcJWx5r/qOuQJZKsnqWs7ob3vQ
-	 f1UI34amS+eCsHglhdDouKG3tJ5TvlkwfzesfYcEQmphiRAQO1t8muaj+snFS2ABRug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555343;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+hQ6M0dkxcp+ZKWy+pU7bl/UQM8OQWv9v0pLuB0VR8w=;
+	b=5Vwy7XWJLS+Fw/EX/KIBwEaXpLBqOGvSMnRJGCaxvUImcIgfLBoe8MHN0u/tvLdY75k1
+	 sqlAtlHT44MmAuAT5WxK1Jntp241i4BZVuEPRxX4ya3AkFePe+JsaHFCuHDBjXLzkloPa
+	 x3IlzPyRuiPBpaVwY/idL0yO2VXgnVu4P9SavZdgumSpb/mnyIWSp6I6YvSkE/Awzqis0
+	 9ryOqWd7vxn3WlsI6dsR4L3EQRa4+xDObgO3CJORY94yfSd5tsSk2s7kWVjcprxZqsG/N
+	 5FdvvNQMFS29MbSzszpsrKN90MZwGlesezOe4gbgg9bdh+1XTLVanm3iZmuo7+oi87g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xHCKK/wE";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isLFxWXT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64054606A322;
+	Sun,  6 Dec 2026 11:09:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isLFxWXT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796555342;
+	b=TA4ENYfLmgbbHa6QQmUEG0714DgQO67ISOlTkLr2Frt/vJfYRixEueDpRUu8x/eb7Obo
+	 SQqeBj5REIMlYeur1pv9lubMY0QYzehtbGazLp95V4mN9MDZT3whRkUuGVL1/vk1UDKTc
+	 z4ysmgDz61HleO0Hxxc7NY8XbJWATt8ZQCC3EIUgYWhm+ZW4SmHe7ZsQeH4NgX9BIME7y
+	 mdKsH6dsOfx9ZWbdMtv8d/zhDkggUtv9ynMsn+2wNn7TVTkW3iyyoYXVKhZStHrwIAT+v
+	 kN4v5Hrk1mlF8/rv3cqIdcHu//YUlS573C3fRGmrd1UhrCs5DVLrIWFv4sjkvSxCuxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796555342;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+hQ6M0dkxcp+ZKWy+pU7bl/UQM8OQWv9v0pLuB0VR8w=;
+	b=qDGFJdCvhkhKRkUeUsONTLhU6v9dJAD7/gBin+t0wK7/kIuopn2v0ooB7Gx2NMy/6s54
+	 mz7yDGroK6X/K/bQmNXTzDrrVUJAHb4tIagWIKZmEDPTjgSwTkUMYf3E23Lmx4wJ7DciY
+	 xQEihd7XCNeSq3TJ7NF8Ua73YzhNIqCevNsVqkd2k992rTq/7zItU/yQ+XhszgqyCzN2k
+	 9D/oqjdqjslzgt3+JyOHe6/iXzX4aqa6qo1Yz1esuurD31+Pnxs80d32p4qF1yRBbNVpY
+	 Lthv/RBf6zsVNHfMcbf05EBXxnJhPK3UCFsApcGO8qo+uUUXyo1rK5eDO8hcx52jg/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8789606A31F
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 11:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8789606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHCKK/wE
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b00dbb47d0so12050611fa.3
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 03:04:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796555049; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vod5TUGfpF3R2nzcbV7OMU9V5MJ/Jmtkos+AG/Mmj66Bi+aRPis0TDJU2GeVsvnrcw
-         NmCcVKHq3pJtnjNcWknRC5+OI3yzPXNOPw73GddgBuewLlhPgakVqz/H7WCrWVctU4iP
-         QKW7jwzykK3gIS0bheRsigGtmhRAQxplJ2QCCrhRkiDdXT13WwnCufa6+DNKtY3CUJo6
-         JTdiZamjLm4UvdN/cb6jqJpZ6fwBtuCYYfUOiooPwX7yAWCs/cSRk1XxCHCuCkc3C54E
-         gcMntb6EpjQIxz5zIoXUYtxZXTZ4nKRTMI2jNVty3xLMQA7Oa8PqyYUlGMRGC0AfC2+R
-         To0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=6v0HiJ4qPdRZ8CkMdZDWb1lqkYdQd1XiU5kzLSL7ssM=;
-        fh=32ETRhyurWXYe7ulEm3OdeAKLuXVN78w0CE8mV0mPUs=;
-        b=slaEG5AV4KhOpG4vuV8wqOsG91eH/GkcPJ66800X/vBbIc2D6+y/tbalp0qhl9pEua
-         BJRBtzh832skr4n3mWrrnXGKXcGXSmRxGs/M+QGf5QUsKVw61BA0xYcEnJwvw/nG1Avh
-         Jbv0BgYzvfjT3F4ZRNWB5K519YhTidyVFPW+xnq2IisSWaTjbptiqprEXB1GH4pfJYQ7
-         tnbtmSXgxvqx25JdWTyxAFb2D68eMcpRqlkX/BaqIo/1eyDzl2rf29tNAXbNdpEc9LTg
-         DZN0omBTNkk8c7S3OZqZTxZPKC7/6kwwNaD43lz7jdjMuBHe1ZfKWikOqEjvrADia2Ak
-         PeEg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796555049; x=1797159849; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6v0HiJ4qPdRZ8CkMdZDWb1lqkYdQd1XiU5kzLSL7ssM=;
-        b=xHCKK/wEWoUCQ305Y/gefgdYrV5FjmsA7a9K4bpdD4bKSudviuHUfu+rXIfnKDW6jv
-         JNU4eCdkaPfShAGePaxLWp1265oR1cHeR92uSsu3aa6gpJidk7qCdAPq3RX5uHDQCdvJ
-         pntYLbHKSMpuzCPkz9kyycjfrHfkxBw6eP5mKn3Dvyy014JrVmv6iQludqoY0IlV6QWJ
-         14wNdsnrG5ocREHjMN9Wt8ItCExu2O/bAMyqmNQmjQWY6KW8fRxlELkjF7Jw2PORuArl
-         ee8imznO4Vxx2ALIGOBqQIW6hVdyjBKawzK2s5l72kWllr7aL0iN3anwSPzDGErcW+pw
-         SeJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796555049; x=1797159849;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6v0HiJ4qPdRZ8CkMdZDWb1lqkYdQd1XiU5kzLSL7ssM=;
-        b=dB7w8ikl61er0BxQrzfzT8K9nOf2sw1Sq6QRvLPvd9D9EEPOuOtFSlsNv8NJ5gVzIs
-         PLSMBw7YLwGP+BJFvharoQ8TXMOVipeHZTHr9SkfBTtZuZBZuhht7J3+nFhuCZUjEs+X
-         y3Ubb16LohHx50BRS6eoX1qab+ZL84BXwXrZBa9OVan7KpgdiRvyppGgEmZ2Ewl7BasD
-         WuP6k3IVnqhHpeyONyUor97rZ4jLibe4eq4EHa40JHBQGYAv6kq7+u31IHSDbk5Nfg77
-         leG2DY6xgN62gqHryH0kevce9Wh/nmnkusdrJ2MpnmCwq0I8cr5hieeIluAyZ1+6EQ0j
-         wsUw==
-X-Forwarded-Encrypted: i=1; AL+hErEwvGdVvEWyWGOotTweLGlpKxsmeM4cYEwfk/tr0Adpb2uA0WoZGK/C7XHmcwPe4exLGQtw4jU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFySMu8ql96uW1J2b5U5X8APRsed7YiTasJxMXmvMCK/Fzcv11s
-	Tygu+BLwt6Id0v4l6M+sin3g5THbzpna+sqpvN3cckPVYhSy7zDkWMZ3FVyPiOF/kXZ+yqofSk+
-	vM5PpFpDRmw8gxn74/1j1vyXmbANAvrs=
-X-Gm-Gg: AZFdTZeepOhLPWR4L+1Y2TBK+zNbxmmK0ZoOZVsAi2wn1V3ofCOXulklFbhwduGVOIw
-	eA46y7JBLXsBdMyLvgMtGZDzTOiaIgMtV1niJuZPAzIWR0Oy27rOQv4U87GWzfca4GRdeKnjBet
-	uHSY7SxSF8ynjx0jUoaP5VurI5gTY7pJ5SR1B7c6DuCYixtcjQefmYkIiI9BIQsZr4bs0+dfRN8
-	H1xoBxZEk+6UW8kPxEZKl84BteCKfdstwhNrEOw7vh7Azz7KSpelnMMtZAm1mNnd7G4+Fh5ARes
-	8f2h05KUQYDU9oNitPP/W44N8XDA6lQL2WGXltoNXNY9CeNmey4UNgr4WUln5aY2vj2rLe2k7xx
-	gZl46UbXTDbkdkO64F16diQWe1JC+SWFZx3HCd0T4laFgq9v/v2SGCIJSFHKSGqFEuRMERvrosF
-	mA9dLiNdyWkf0raNo1jl0V5BtLM6dNfsyLjUqMPKeUu2gQI11cSHYbO+c/ierhvUopevE76X62h
-	SB3G7UCOjq8RVgPu+xYsw==
-X-Received: by 2002:a05:651c:a142:b0:3af:ef91:e010 with SMTP id
- 38308e7fff4ca-3b004444262mr19066601fa.14.1796555048770; Sun, 06 Dec 2026
- 03:04:08 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 06:04:06 -0500
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 6 Dec 2026 05:59:43 -0500
-In-Reply-To: <179655463739.3307.8964647663655164670@kernel.org>
-References: <20261206105211.379-1-luob87709@gmail.com> <179655463739.3307.8964647663655164670@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D8041F0093B;
+	Sun,  6 Dec 2026 11:09:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796555342;
+	bh=+hQ6M0dkxcp+ZKWy+pU7bl/UQM8OQWv9v0pLuB0VR8w=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=isLFxWXT1euQCQe3YBLdrDYYgMJCeY92dfb+cfzXw3PCoMfRD4jKszpZYHJ0wjEw3
+	 D4uUexLzgb6xK+WIkhi5ZwQ/UpVgIb9FkFj+O7s0l9hc8Cr7q/U1UjrS15mlk42GZM
+	 PuDAIxBpFvfLM0BHXtXazP1Swto67nOXhaoeOHnN/AX3IjHXh3Gb0OdaAqaXLy3j/C
+	 59XDVSjNFDk3yxxYUf4wYN+4VZ9D14EOH5PrhV/NoCnv6l9g6rJQsQh4oiisso5kZ1
+	 ETNDGwNCa76zoarDo93PPuGMz6+e0Dk3vKCmwr7aFf7HW78hWHzKfWH3AxMYnzaWLl
+	 4bkA02HI4Nj4A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BF61150724;
+	Sun,  6 Dec 2026 11:09:01 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH net] nfc: rawsock: serialize sock->state and dev read in
+ rawsock_sendmsg()
+Date: Sun, 06 Dec 2026 11:08:59 -0000
+Message-ID: <20261206110859.377-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,47 +92,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Sun, 6 Dec 2026 06:04:06 -0500
-X-Gm-Features: Aa3M54pjCMNW0pFz23kcxaGATOWxYC5rzi5q4ttmmfd2dfqsrD_Kun2097Swk5c
-Message-ID: <CALa7h7EQzextfmm9=ja0V6D2g72s0XTfKnovHAu4kdOBaF6Odw@mail.gmail.com>
-Subject: Re: [PATCH net v3 0/2] nfc: rawsock: fix teardown races and
- destruct-time deactivation deadlock
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796555339; l=2449;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=Lbqqm8X+IeH/qSHkLFyirG4DGwqjETjjZwtF4GKrEmE=;
+ b=IjSyhc83n6D4jdvheqJhS7yO98uHx2SdQRV6c3Mv0UF4QRHW456t/XMHmMDEcTHM+KO1M14si
+ Nwxyz5NYn/nABIz+wbmkgjmjYYuNysMk7ogLZS9lNTgbZWOsfXokgLw
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hi,
+From: Bin Luo <luob87709@gmail.com>
 
-Here is the discovery and reproduction summary for this series:
+rawsock_sendmsg() currently loads dev = nfc_rawsock(sk)->dev before
+checking sock->state != SS_CONNECTED, without holding lock_sock(sk) or
+using acquire/release ordering.
 
-- Patch 1/2 ("nfc: rawsock: serialize SEND_SHUTDOWN and write queue
-  teardown"):
-  * Discovery: static analysis and AI-assisted code review.
-  * Reproduction: the race window between cancel_work_sync() and
-    rawsock_write_queue_purge() was confirmed via ftrace on an
-    unmodified kernel; the crash itself was not triggered standalone
-    without delay injection.  Regression-tested in QEMU KVM (KASAN,
-    LOCKDEP, DEBUG_OBJECTS) with tools/testing/selftests/nci/nci_dev
-    (8/8 passed) and 600 virtual_ncidev teardown race iterations.
+Meanwhile, rawsock_connect() sets nfc_rawsock(sk)->dev and transitions
+sock->state to SS_CONNECTED under lock_sock(sk).  If an unprivileged
+SOCK_SEQPACKET socket invokes connect() and sendmsg() concurrently on
+two threads, rawsock_sendmsg() can read dev = NULL, then observe
+sock->state = SS_CONNECTED and pass NULL into nfc_alloc_send_skb(),
+dereferencing dev->tx_headroom and crashing the kernel.
 
-- Patch 2/2 ("nfc: rawsock: avoid synchronous target deactivation in
-  rawsock_destruct()"):
-  * Discovery: static analysis and AI-assisted code review.
-  * Reproduction: triggered live in QEMU KVM on an unmodified kernel
-    using /dev/virtual_nci without delay injection (an AF_NFC
-    SOCK_SEQPACKET socket sends one frame and closes concurrently with
-    the NCI data response), producing the 30-second ndev->rx_wq stall:
+Discovered during Sashiko AI review of a related rawsock patch series
+and reproduced live in QEMU KVM on an unmodified kernel using
+/dev/virtual_nci without delay injection:
 
-      nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
+  KASAN: null-ptr-deref in range [0x0000000000000590-0x0000000000000597]
+  RIP: 0010:nfc_alloc_send_skb+0x35/0x1b0
+  Call Trace:
+   rawsock_sendmsg+0x15b/0x4d0
+   __sys_sendto+0x36f/0x3c0
 
-    Verified fixed in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across
-    600 virtual_ncidev teardown race iterations (600/600 deactivations,
-    0 timeouts), 35 targeted deferred/synchronous deactivation invariant
-    tests, and tools/testing/selftests/nci/nci_dev (8/8 passed).
+Acquire lock_sock(sk) around the sock->state check and dev load in
+rawsock_sendmsg() (matching llcp_sock_sendmsg()), releasing the socket
+lock before calling nfc_alloc_send_skb().
 
-Best regards,
-Bin Luo
+Verified fixed in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across 400
+concurrent connect()/sendmsg() race iterations (0 Oops, 0 warnings) and
+tools/testing/selftests/nci/nci_dev (8/8 passed).
+
+Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ net/nfc/rawsock.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index f7d7a59..61c08c6 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -216,7 +216,7 @@ static void rawsock_tx_work(struct work_struct *work)
+ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ {
+ 	struct sock *sk = sock->sk;
+-	struct nfc_dev *dev = nfc_rawsock(sk)->dev;
++	struct nfc_dev *dev;
+ 	struct sk_buff *skb;
+ 	int rc;
+ 
+@@ -225,8 +225,13 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
+ 	if (msg->msg_namelen)
+ 		return -EOPNOTSUPP;
+ 
+-	if (sock->state != SS_CONNECTED)
++	lock_sock(sk);
++	if (sock->state != SS_CONNECTED) {
++		release_sock(sk);
+ 		return -ENOTCONN;
++	}
++	dev = nfc_rawsock(sk)->dev;
++	release_sock(sk);
+ 
+ 	skb = nfc_alloc_send_skb(dev, sk, msg->msg_flags, len, &rc);
+ 	if (skb = NULL)
+-- 
+2.43.0
+
+
+
