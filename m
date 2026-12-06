@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796567878;
-	b=b/B4kgW9vKPeoha+Vb2c2eiTC7flgGBu7f449cRnR8hQVsuUqpRIJbVkU8Llw74X2Z7x
-	 PaOYo3ItFc36bAMzB5HV52us2PuvQu1DC+wvuOEksgRP48HQBXPq8q3P5r2ugOvn2a+1e
-	 bDCpznP55+JkAk61uAUG8IwNvdzOCegfxYW39sP/DXf/vkLGwCDaJFj98yyAkdTep1h5a
-	 oZ9mO2MfBN4SUfQq6m9Mc5ADjaiOg2riCXalF2HwZHKcWXMa7bEBD8jKHuWuJelsv01SL
-	 qJSIiAwvK3NqI+GXxXPbyNho+lUMTxIC/mL0vYtRv0DP1H8Ey3XAFiCigyC6BRBMavA==
+	t=1796568054;
+	b=Tn4TrzQ5KX8TfzQsAGWYzVuy8ikCwowIqx/zPJtgVpRcJn4y7HIGWe93OxbRhZudfrlB
+	 RodyYMCPSNskDPTJ5/HrlenZGwGhp42N84jG9KVsQJ2sIho3Aredb3HUUCgUQC4tNNLOb
+	 7wQHqofrdfra/VrtedjeIZLycWN1aX/mdlCGKFbEIbLNqZ6TTlAVDTJL0vpFp5vAHA1a3
+	 Dbd4Ivp1yV9bNJ9kYXLzzdZ9rsMr7naj7DVMN+WSTY6/bCclt+2bfvfYeoR6NNGfq8W0Z
+	 25pKAy5dpCR3L8KjIqOgmBokX66ihoko3b9VfBdvoKP0qN7ICaCSUjcT5DJSUsJmvhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796567878;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
-	b=tJKwFMcnYINcHpRfdwUK4lbZVCCUdSmlXGF1sIK3PhPRaKkXeMJwjMgWhRxdYfejaDWS
-	 LeLLbtBqGS0YLOYf+BhdD99PeNBKAV9gexYzmced3hUn8wo+Vz5oV+FAMc2e73Mr9VFQO
-	 wmCwzmzib3B0aBzpAlfrerXX11HJM8rIWDVJAJCHkU1IzWj1TOm4PE+pRN48E/fm+jmxe
-	 H9imreWrG3CxLarNiB/N4Jsz6DEbv2onBteJdtpOyOk7EJ7Py4wUbeEtbPhwjUipWDSNE
-	 q7vUo7i3WyCZsdjCRWTvoYvyD66z5DOUnUAgQdMYDUkyY2nIZgbTbCuM3fdZm3OeBgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+	b=EvV3Zax803TEsdYHgY5L1fvwp2eCq8Mb/xrqGKCZsr7B1qINNo6DVj0qPFMoJhoGYMmI
+	 w0GtfSStjstm60xQhuJWTXhIfXBcTogtDXgSDSF/Y/Yyz/RcrB2BLHM5FEVIgn6BRW8P+
+	 24bv869Kh0yELFkLCAMCywzqnLCOiTM0SMStxYU3q6BCTfC8xmQzz4VO7OeKhBV4dgDpu
+	 k2PH4Twyhm8rTL3O+kq+3RooDWmyZisinwKO1krLBLVFXwe6wKCkQI/2I1dg7gZkrrCey
+	 kip8atvQVxYhm+QWSRCSKA3XUhp4pGH8+902NIwHY7oLQR7oKoYY341Dh8ZihIpx/wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8d8cKe9;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F17606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F17606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F49606A321
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 14:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F49606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uj8Suklc
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BD5531A1997;
-	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7CB5C604C0;
-	Sun,  6 Dec 2026 14:37:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A27011EA16D6;
-	Sun, 06 Dec 2026 15:37:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796567873; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=F551lJn/1Lbn3k2hlFZDP7L2052tW3AbsPmjeYb8jno=;
-	b=Uj8Suklc+NTlLBKq9w7gUFBjiHWHZ2wdh/iGnJU2fHPS4LcpVYQJQbhK8ulvve66n32q0r
-	kcAv70yU4dyVPz7xrPYr5VnfSSHyMbQwpCZd/9NrjCCANyh5gTfNawPf0XnHOikycvHkjA
-	iQrVXlj3JRdSlt1kRMlTqlutOcq0lDScvK6zxXyXCp5ONWmpnGhhhl7vIaRUR72acB+kd8
-	1myS67S6rANf/1AgnYrbElwaUmWB59e84Tk7cIqa4ijOvorX/H2NNs+xoHjfD6srOxvtB3
-	VftPwVtJqfzBWpwP3Yt7JiXoI1qTBw+O4UKnzKqzS3TS1sfxw6SeP1DJigHtsQ==
-Message-ID: <a19d46d2-516d-4af4-a0b8-609d3ee229f3@bootlin.com>
-Date: Sun, 6 Dec 2026 15:37:45 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8d8cKe9
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38190551625so3059172eec.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 06:40:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796568053; x=1797172853; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+        b=g8d8cKe92h+NzG3tPK08UN/bSKEBaWrAfuZMkDveDsvbp9pZDMoW/PRuAgciyfCCns
+         Jb3owQY0aNgX6ilRo2c/p18NCr3A254dwfdv3eFZRdHb1Ca4DUDsToyjRM0010j5mIvE
+         ZCG+Vz9JNN/GeVHdiZZz2uJFTNzQlhYyQlfw/LfS9v10Tf+/Eyl+U3GVXoWxBBGF+j1e
+         f5fuwT28fwg4gKD1sfgFr7qrtLVuyNYG5gBYGUqzBVFJ6rgbR3r9JKNOPaf/wP1Cwd9C
+         8PN7vO6BF1+qGDgzIK2IIhW2GYz0QeqMDLpQpLm17up2MzbRze1Q4DPBy/g+Vuk3IpGD
+         jdPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796568053; x=1797172853;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mcaX+Pkcp3bE1w5HiIV8VhyO+JvOmdZgyee92xrYR8c=;
+        b=IZoyA7eCL6gPnUL6dpGsP2gbQSkuqHPx2JneHqlxBvLm8ybCVjf37B/PzI95rCFJMr
+         J+V3mk8KeL2n6TY9MXeh35zTqKXGXP4w44gEPRExAkhEWnt/quNgJvvK6F7c7l8i+mEl
+         ipVSc/naLMXEg+kqgoU12ScvFTYWyB6jjufdhwgnlg9MFDCfCJwBGCfy8Gc6OwcIY83D
+         RD1JgrkQrpKvUUvBH4/uR9GE89b6L1YIS64h09HuEXul6qgYhzCGCQD8W8msDo4ASuOs
+         o3rzE+tbA4LiwMxTeIUfnJVhPjPKrtbLBj+8MxXGJ2uvOUSx1MtMZjhjqjCXut/XR3QT
+         C1Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGrdgreESgzLn4appheMM3tFW+OnLs+D8vm64aiiRYVPe14v72ikMPwrCW8ccrbXybHG568PVA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErp2mFpNrHBLwWNdRlBYU6PV/NE3BbGIvIsA9bYlH1ps8GF5xT
+	PZF2/FCV/lDxYUoOd43+E2UJ/cKM/reAP0Ng3W3N54VXML6g+Obv0/L4
+X-Gm-Gg: AZFdTZdTVsXk8/xkAUSbzB5cxlJTaOvMjQCDGNo+K8xTDROWI2zhGTc1dM05xGe5p3C
+	Q0d23q+Z0WraYShBnSz/bJqjBzvUbKXo6ef6i+Jccqnry6qtT1FYeB42zPbsForKddO4rfKN/LQ
+	DE7ffO+s+vQmrBy2UAPwexwSpEC0Sqs54HRXUgTH4AhCkjcMclP2FHm0QXmQSmxMQHksjd5+tYr
+	nXIszZB/SlQ6Ysn2UT/VLXewJlokr5gvMnsuoITylHi+Fj5vIKTksBObfGpN8u1AVeeobJLbr0L
+	WvwmPPl6QEsThWSKguzuPS0E60v12wiDsPIYRHz3qELexxITs1KDg6ZDgshG9c7yjkZM1RFczw4
+	6/UiFrsGZGbXKxAM+LGHsHFTzA2RVo5W08zXTuRYORrL8Mto9rDrYJ6kt0W60FqzeJ/+aia+Gvb
+	kzYYJRq01cs8gDFtQjXiHwuHl4BasSTBRAXTcVJg44TTQTwtLspRqDv95dWcoFpqYuhAOKS9DpB
+	hrOXC6l+J/+Hoosm/FZ1P+V/EQKzMw9ae8ZzU0xUp5X6TOBshJy11GCYZ3/jFVCP+unykz9l8sH
+	yz2LAfp0KvlOxja8MHGRxWqi+Mo95hAkh0NR3A==
+X-Received: by 2002:a05:7301:10c7:b0:387:4c27:ccf4 with SMTP id 5a478bee46e88-38751fe211cmr10658589eec.4.1796568053361;
+        Sun, 06 Dec 2026 06:40:53 -0800 (PST)
+Received: from user.. ([2405:201:c052:b08b:98e7:3869:1e42:af48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm34992750eec.14.2026.12.06.06.40.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:40:52 -0800 (PST)
+From: pavankumaryalagada@gmail.com
+To: anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com,
+	kohei@enjuk.jp,
+	aleksandr.loktionov@intel.com,
+	Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+Subject: [PATCH iwl-next v5] e100: prevent shift-out-of-bounds in EEPROM access
+Date: Sun,  6 Dec 2026 20:10:38 +0530
+Message-ID: <20261206144039.7882-1-pavankumaryalagada@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,147 +105,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 04/12] net: phy: phy_mux: Allow attaching a mux
- to a net_device
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, andrew+netdev@lunn.ch, kuba@kernel.org,
- edumazet@kernel.org, willemb@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, kabel@kernel.org, sebastian.hesselbarth@gmail.com,
- gregory.clement@bootlin.com, hkallweit1@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
- christophe.leroy@csgroup.eu, herve.codina@bootlin.com, f.fainelli@gmail.com,
- vladimir.oltean@nxp.com, kory.maincent@bootlin.com, o.rempel@pengutronix.de,
- nicveronese@gmail.com, horms@kernel.org, marcin.s.wojtas@gmail.com,
- daniel@makrotopia.org, dimitri.fedrau@liebherr.com,
- frank.wunderlich@linux.dev, p.ameruoso@live.it, f@lex.la
-References: <20261204110622.1106492-5-maxime.chevallier@bootlin.com>
- <179647310752.3146.1046625871089751112@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <179647310752.3146.1046625871089751112@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+From: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
 
+When reading the EEPROM address length, e100_eeprom_read() can return
+an invalid length. This value is then used as a shift count when
+calculating eeprom_wc, resulting in a shift-out-of-bounds UBSAN warning.
 
-On 12/5/26 13:18, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 3
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] Only the parent's optional pops->detach can undo an attach.
-> - [Medium] At this commit phy_mux_detach() takes no lock and asserts
->   none, yet it clears mux->pops, mux->parent_priv and mux->netdev and…
-> - [Medium] net: phy: phy_mux: phy_mux_attach() clobbers dev->sfp_bus
-> - [Low] The commit message and kernel-doc describe things this commit
->   does not contain.
-> - [Low] The patch deletes the still-accurate kernel-doc line "The mux
->   still has to be freed with phy_mux_free()" from phy_mux_unregister().
-> - [Low] fwnode_phy_mux_attach() holds the global phy_mux_mutex across
->   phy_attach_direct() for every muxed PHY, across device_link_add(), and…
+Validate addr_len after reading it from the EEPROM in both
+e100_eeprom_load() and e100_eeprom_save(), accepting only the supported
+6-bit and 8-bit address lengths and returning -EIO otherwise. Also,
+check that addr_len remains unchanged during EEPROM loading.
 
-[...]
+Reported-by: syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e0abb1d45ac291ebebeb
+Signed-off-by: Yalagada Pavan Kumar <pavankumaryalagada@gmail.com>
+---
+v5:
+- Validate addr_len against supported 6-bit and 8-bit EEPROM sizes.
+- Check that addr_len remains unchanged during EEPROM loading.
+- Address issues raised in Sashiko review.
 
-> [Severity: Medium]
-> phy_attach_direct() does more than set dev->phydev. When the PHY has a
-> downstream SFP cage, it also does this:
-> 
-> drivers/net/phy/phy_device.c:phy_attach_direct() {
->     ...
-> 	if (dev) {
-> 		phydev->attached_dev = dev;
-> 		dev->phydev = phydev;
-> 
-> 		if (phydev->sfp_bus_attached)
-> 			dev->sfp_bus = phydev->sfp_bus;
->     ...
-> }
-> 
-> The sysfs link creation is skipped when phydev->mux_port is set, but
-> this assignment is not. phy_mux_attach() then resets dev->phydev to
-> NULL and leaves dev->sfp_bus as it is.
-> 
-> Suppose one of the muxed PHYs has its own SFP cage, through an sfp
-> property handled by phy_sfp_probe() as on 88E1510, 88X3310 or QCA807x.
-> Attaching the mux then overwrites whatever dev->sfp_bus already held.
-> That could be the mux SFP cage that phylink_register_mux_sfp() sets up
-> later in the series, or another muxed PHY's cage.
+v4:
+ - Squash the v1-v3 changes into a single standalone patch.
+ - Prevent addr_len underflow during EEPROM probing.
+ - Validate addr_len in e100_eeprom_load() and e100_eeprom_save().
+ - Use BIT() and cast the result to u16 for eeprom_wc.
+ - Target iwl-next as requested by Tony Nguyen.
 
-So,
-          /--- SFP
-MAC --- MUX
-          \--- PHY --- SFP
+v3: https://lore.kernel.org/all/20260816113754.22900-1-pavankumaryalagada@gmail.com/T/
 
-This is creative, we don't handle that no.
+v2: https://lore.kernel.org/all/20260810083355.21631-1-pavankumaryalagada@gmail.com/T/
 
-> [ ... ]
+v1: https://lore.kernel.org/all/20260807145626.52692-1-pavankumaryalagada@gmail.com/T/
+---
+ drivers/net/ethernet/intel/e100.c | 44 +++++++++++++++++++++++++++----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
 
-> [Severity: Medium]
-> phy_mux_detach() clears mux->pops, mux->parent_priv, mux->netdev and the
-> per-port attached state without taking or asserting any lock.
-> phy_mux_attach() writes these fields under phy_mux_mutex. The
-> check-then-call on them in phy_mux_unregister() below holds only rtnl.
-> 
-> Suppose a parent calls phy_mux_detach() without rtnl while the mux driver
-> is being unbound. Could that race with phy_mux_unregister() and cause a
-> NULL mux->pops dereference, or a double phy_detach()/put_device() on the
-> muxed PHYs?
+diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
+index 29960762e64a..1f7578fa402f 100644
+--- a/drivers/net/ethernet/intel/e100.c
++++ b/drivers/net/ethernet/intel/e100.c
+@@ -744,7 +744,14 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+ 		 * complete address.  Use this to adjust addr_len. */
+ 		ctrl = ioread8(&nic->csr->eeprom_ctrl_lo);
+ 		if (!(ctrl & eedo) && i > 16) {
+-			*addr_len -= (i - 16);
++			u16 len = i - 16;
++
++			if (len > *addr_len) {
++				*addr_len = 0;
++				break;
++			}
++
++			*addr_len -= len;
+ 			i = 17;
+ 		}
+ 
+@@ -761,14 +768,33 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+ /* Load entire EEPROM image into driver cache and validate checksum */
+ static int e100_eeprom_load(struct nic *nic)
+ {
+-	u16 addr, addr_len = 8, checksum = 0;
++	u16 addr, addr_len = 8, eeprom_addr_len, checksum = 0;
+ 
+ 	/* Try reading with an 8-bit addr len to discover actual addr len */
+ 	e100_eeprom_read(nic, &addr_len, 0);
+-	nic->eeprom_wc = 1 << addr_len;
++
++	if (addr_len != 6 && addr_len != 8) {
++		netif_err(nic, probe, nic->netdev,
++			  "Invalid EEPROM address length %u\n", addr_len);
++		return -EIO;
++	}
++
++	eeprom_addr_len = addr_len;
++	nic->eeprom_wc = (u16)BIT(addr_len);
+ 
+ 	for (addr = 0; addr < nic->eeprom_wc; addr++) {
+-		nic->eeprom[addr] = e100_eeprom_read(nic, &addr_len, addr);
++		__le16 data;
++
++		data = e100_eeprom_read(nic, &addr_len, addr);
++
++		if (addr_len != eeprom_addr_len) {
++			netif_err(nic, probe, nic->netdev,
++				  "Invalid EEPROM address length %u (expected %u)\n",
++				  addr_len, eeprom_addr_len);
++			return -EIO;
++		}
++
++		nic->eeprom[addr] = data;
+ 		if (addr < nic->eeprom_wc - 1)
+ 			checksum += le16_to_cpu(nic->eeprom[addr]);
+ 	}
+@@ -791,7 +817,15 @@ static int e100_eeprom_save(struct nic *nic, u16 start, u16 count)
+ 
+ 	/* Try reading with an 8-bit addr len to discover actual addr len */
+ 	e100_eeprom_read(nic, &addr_len, 0);
+-	nic->eeprom_wc = 1 << addr_len;
++
++	if (addr_len != 6 && addr_len != 8) {
++		netif_err(nic, hw, nic->netdev,
++			  "Invalid EEPROM address length %u\n",
++			  addr_len);
++		return -EIO;
++	}
++
++	nic->eeprom_wc = (u16)BIT(addr_len);
+ 
+ 	if (start + count >= nic->eeprom_wc)
+ 		return -EINVAL;
+-- 
+2.43.0
 
-I can add an ASSERT_RTNL here ye
-
-
-
-> [Severity: Medium]
-> Is the optional pops->detach() the only thing that can undo an attach?
-> phy_mux_attach() treats the ops as optional:
-> 
->     if (pops && pops->attach)
->         pops->attach(mux, priv);
-> 
-> fwnode_phy_mux_attach() only returns an int. The parent can therefore
-> only get the mux pointer that phy_mux_detach() needs through
-> pops->attach.
-> 
-> If pops or pops->detach is NULL, or the detach callback does not call
-> phy_mux_detach(), nothing here detaches the PHYs. phy_mux_free() then
-> calls phy_mux_port_destroy() on every port. For ports that still have
-> port->attached set, that only unbinds the PHY and never calls
-> phy_detach():
-> 
-> drivers/net/phy/phy_mux.c:phy_mux_port_destroy() {
->     ...
-> 	case PHY_MUX_PORT_PHY:
-> 		phy_mux_port_unbind_phy(mux_port);
-> 		fwnode_handle_put(mux_port->fwnode);
-> 		break;
->     ...
-> }
-> 
-> Would this leak the references taken by phy_attach_direct(), the
-> link_topo entry and mux->devlink? It would also leave
-> phydev->attached_dev pointing at a netdev that may be freed later.
-> 
-> At the end of the series, the only in-tree parent is phylink. It always
-> passes phylink_mux_ops with all callbacks, and phylink_mux_detach()
-> calls phy_mux_detach(). Triggering this would take a caller that misuses
-> the API.
-> 
-> Could phy_mux_attach() reject NULL attach/detach ops with -EINVAL? As an
-> alternative, phy_mux_unregister() could call phy_mux_detach() itself when
-> mux->netdev is still set after the callback.
-> 
-
-This is defensive programming :(
-
-Maxime
