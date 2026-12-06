@@ -1,102 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544124;
-	b=QKZNG6BoNtp+4pRIqcc//qtf+cuqn+yg7fyhvvyJ4d3PJX+I5eg9gh5FFXrNmTKBgQ9s
-	 T91y3oQnfjHmKH6iuoOEo6AMBID4DzsdKMEyTule/zyasANphFlQbdhGwEyB6KTgFc9Kp
-	 7DduMx6L5FPsVPjSNH5m9dLftFb1ia5CIxgIuNSVkm1jcJskZbxPbLRWlGl9IH82IcfFI
-	 RHqMm+oNqCwjDzi2WdqAGy6rm8ovIjTsPJuQZhXs9fJRpuw2izDvoR8shAxsSvoMld2A1
-	 y46pnxLf83MQJuAd7HegYE4ek73VzQ9ARDHzA1xyvZ5e4C5QBwjqfLMAgGU79LWSPaw==
+	t=1796544192;
+	b=Bv5MuU9F2RAdjmuljzT3+0Oq2X4pdKCXA7K/VE/Yy3QV1tSD9lhhtSY9wUYR7I97nhSq
+	 DVkDO+bFtRPhHWqNziEvnrQ4pOuL29qn1oiD8jqZMwQxJI51+sUkdc6MBHdo0P/I517AU
+	 xF8WcHxfbGBc1oBty5u5jNs9o7xahdZiW1A38C/1lUkpz0PrAipz6AvGaxTq61T4ZQr/q
+	 08+hTxP77iQcKxFyGYjzFpQjpk76QsTXx2LGpB4/bjRNr7By+rSjXxJvlP/s2dRh3Lm98
+	 v40z24aE2VjOhZzyYTyXbH/xwmorhyZRQ+FPkQW4BZ/nN871E6vcPkncYiGa6KS0E7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MJRh2ihIMWQ6I1BqyhaD3fMbHaouQQwU6lmnP//dxwk=;
-	b=iwrhGpK7gftWELv7Q08xoLmjLKAgcIZKQXcBvxHM3KNJm+nFf1AgzN3TVahr+Ychffue
-	 xyL5SKu1UWk90I6zcteq4Cln+erDhJnUk1uohjpV7ejSSItIvRZ3gz0nhpt4wK0cdOr7I
-	 2eLF4+9dar/c60MU/ZGEGl681bcLcoeHuOYc4OWqXSI4eBSn0y42OvT6ZxhJ9+EMLRojm
-	 7gA0JtXMbhkJwDovATzMX7hg2uRrQ/82joZsFlvr3gBdbUl9sfW9UPBKGPLZ0qA3pHTRu
-	 VfWI1zHKdpTDXSnM0/M7kmy49g/08H7riWKx2EiDIIamDbkX7ougcybMIKIIqTTd8qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544192;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BHmS7wERVx1hUA9wRD2/wD5y4lqMif5gMd3pK8Hzf+0=;
+	b=i3v9rdzHHbosv3NwFdf6ajDOQfh4QR1qbsz+/NYabg0NdIXbOZuH6BfCSAZykB5EzmzS
+	 toQcMX2B9OF1rl8POyqCslaQOkJ5G8PHly0QsaXGa/zaPkUKP6lwU/fxmApLeOiIPVX+p
+	 Xcp1f6SR1MAyyuNl5Iq/5mKJ/AF6TjSEfqBMCupM9CyBnvHpS77nw1gci+Zl5bcdN20Yk
+	 MyXzZFqJReuEmSGs3C2I4RkrRL4Ke6OftWNvYeqY17/D86rHlyIGi7CA5MEEOfAoxHb2n
+	 FmR0aLbjhVeXELrnGSZtkbx/cNt/4fS/aaDsZmEarfzDoWjxuMZmzBwrdTxizBgWdJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gl5kVEgd;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="cx/iJ6Mq";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DafWWJp9;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7AC606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7AC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2248606A322
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 08:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2248606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gl5kVEgd
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so3349431eec.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 00:02:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796544123; x=1797148923; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MJRh2ihIMWQ6I1BqyhaD3fMbHaouQQwU6lmnP//dxwk=;
-        b=gl5kVEgd9q5RgcVxC1cend5yYh7raHgk2FEK+0fvWmN7OOc7UGjp5z5OitkkkLhZvf
-         2Wm4VWxD/rExKHkg+qnsMKPvHy0yrDwacL2h2TUXZ29hYTc6XB6ZGltJkHoTUg5P22vs
-         ginCBRv9GQYFayQKQCexji9++tIRadDSJcfBteraLWmo1r2VL/oMSyvxaDZQ2nOC1ZJE
-         9aoLkmeNSboTBm/nzwRDpxgxSOp73RgX00oqiUxmxfYSjhsGisZXL71ThPZIrpqa2k+n
-         EBNsRO0iQELN8S29/jqWzXim04+VpxyKqjYim7SEoOzZAO4AA4goDZ1fDM2zljDEKX8J
-         DIlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796544123; x=1797148923;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MJRh2ihIMWQ6I1BqyhaD3fMbHaouQQwU6lmnP//dxwk=;
-        b=um0Bv/5OMaDlHE5IqwiWtTvzfr+ZeMGzkihBl41ziAHhQZe56ojM990XH3P+5WeLva
-         /HWhinYXDerq8R7mGJR0nJHCsAgRHEdflg/ftQ1F4lQD2Sx9RPg5Nt+w1hYQ4XPtbGr4
-         mcyljmSyzef0ijof0+LTvFULXILbOVlPCn7I2C4i/G1/N6XKb9zVupR3EYEHfXQPXo21
-         r+8eC0tyzm8g99WT6VFQffdr6fUFSt1edin/+OsoSMbiH6TIkqhJbiMQJiOzegCBgKNV
-         F/uVZPuUt22VcWd196EaFuIaFuDBHhk2WCeM0K99KcUPXZo3fPfgrtz0+gNW3ZZUbe7F
-         Ps3Q==
-X-Forwarded-Encrypted: i=1; AL+hErEODA/zDmHMZQni9toWeBAllu1RSk2ZQLbRxkVfw3v11vhI+IODi0aVU1fV8itdf72NB/eAtYA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsus/NWw0eLiYkerWPQqABcjfTRTdkdkSsGwt5DhTyIUnf6mhp
-	RWCsrx7xszKuQpoViVhaLKMIXPfRWQ1GnsF5nrnrYcGBF7rAl4ekReGw
-X-Gm-Gg: AZFdTZexX5GrMhFdSwLeSVyVPeKyrrSZjfhInKwlur5ZD+tu9z7oKgrqTJebAfqGZgs
-	CudRS/Rc6W6v+pOSS7FLNH+zf76lFaF4B5e5vd9chQJbJfdb66JwC4Tf4uvRtA1bsKmFc0BT+pu
-	VJZ8IaZ0ablHBcOA3F33Ykl0BMDKLl93iiPZsZ7rvl2tfPssBlWubvSKm4SJhQK4WAD7gseqs6Z
-	N8CVP/dvAYGJrJ8J7rh9VaMaFsdnO98FRnA864rWRsw3L4v8nS/U8KvrGkgXZioPJihFGuyTJ6v
-	iQEOmjc4MIjJQhKpa0+QzDAnNBfkFqt6ZA/3/YsZt1rCJZIpbuB7PagEkbXTJg+bHnWaQOF/Nyr
-	/NrzrrXoMzQvqYUnzc/vLgJQ/xNFvMRBr8iJd8KO/FkbGxdvUuqes05hAEFxMHysXV4SANFFKH8
-	dTWVOQBcbpRwdS7nI63NtoabqMg6ZWkkdOc0KrCq5XDOQte+PEpWv41mVfEdXC3YIsXC+ClrgjJ
-	DNRQFHOT+d6KbUn1JHa6ne5b3e0TWcaj95oTl9zy3y2IC4QLOTGufE6tGkqtFvywnunX3fVCpxT
-	LZihxbL7GkMX/xWNZD4=
-X-Received: by 2002:a05:7300:72ce:b0:36f:202c:48 with SMTP id 5a478bee46e88-38752155739mr9994680eec.14.1796544122731;
-        Sun, 06 Dec 2026 00:02:02 -0800 (PST)
-Received: from fox.. ([43.242.224.196])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm38935351eec.7.2026.12.06.00.01.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:02:02 -0800 (PST)
-From: Roshan Kumar <roshaen09@gmail.com>
-To: linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Alexander Aring <alex.aring@gmail.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cx/iJ6Mq;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DafWWJp9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544184;
+	bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cx/iJ6Mq7LVZ6SpvX/rqBtlwYKvdEq7+8OejwAeIpwMudGigs2KDl45qIZeKh+pf8
+	 Q4xtLOZoDKn9VbKVYwmPGej0QjfULxFTekgZPPIHalrV20nyDzGd12Dc/HVRUd7ocg
+	 rZm98FIuhtgAygGzzPmoHCea4KJvThrSU1GpGLMfK7iO758bCY9s6VeDYLqJLW+Mh3
+	 +BDiQHOrDEunqeD5lHrwxt/nMfxTYHlh0/mkPDiu0DtCGClBMm/M4sYBWeljYH9NpP
+	 lrSBG6fSQ9w1CCSPd88dEHhDtp3F8gZ34pvFKuI/lRMxiWaBV5wvua0o0EdkLBNaAg
+	 +l5lsyA/8sVoQ==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id ip55829wQy611rkn2NwQfQ
+  for <netdev@vger.kernel.org>;
+  Sun, 06 Dec 2026 08:03:04 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544183; bh=k5TKKpus8W9n93yr0IwkHMQElV74PS6EH5JVa+K2e5I=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=DafWWJp96KRcsnJQrVn0rbWd9Iv+2B5uMRcAK64A9gEen8xiyXqNc/+hB4O+yJDW4
+	 6jqhHLk2su5JO1E8hJBzQ5j6+PhSyXl1gHAK1jZYEbR046uDr3xKGLi2uCy7drlXRY
+	 MiQEpe9E9i0Nt7PLpa2N70aOqwb8DInr0uf4pGJC2TveAfkRtZ0/N61xw6fqS85rVw
+	 RhTlri9J/Th2iPOGCeuEBIDnOtgFc5K88yqmbfqZeVLobOM40Kj7w1H9uDXydwolwh
+	 4P3gvNfrjM8n4MnG0ovsgYhuAXWkypbpWdwSgejKoNbIFCsJcW/bx+8IvzAhdlGnkV
+	 micEoxpAePKcQ==
+X-Session-ID: GU1qSQ+ER1O5wOEfQJ694w
+X-Works-Send-Opt: wdYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAu9jAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: eqYwFxMlFqJZ+HmqaAbw+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id GU1qSQ+ER1O5wOEfQJ694w
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:03:03 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Yousef Alhouseen <alhouseenyousef@gmail.com>,
-	Sashiko <netdev-bot+sashiko@kernel.org>
-Subject: [PATCH net v2 2/2] ieee802154: hwsim: free the current PIB on registration failure
-Date: Sun,  6 Dec 2026 13:30:36 +0530
-Message-ID: <20261206080036.2769662-3-roshaen09@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206080036.2769662-1-roshaen09@gmail.com>
-References: <20261206080036.2769662-1-roshaen09@gmail.com>
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
+	MPTCP CI <wpasupplicant.patchew@gmail.com>,
+	sashiko-bot@kernel.org,
+	netdev-bot+sashiko@kernel.org,
+	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev
+Subject: [PATCH net v2] mptcp: pm: keep port-specific endpoints from becoming ID 0
+Date: Sun,  6 Dec 2026 17:03:02 +0900
+Message-ID: <179654229702.483753.14916978481562491065@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,61 +99,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hwsim_add_one() stores the initial PIB locally before publishing it through
-phy->pib. ieee802154_register_hw() publishes the PHY before creating its
-default interface. A concurrent request using NL802154_CMD_SET_CHANNEL can
-replace phy->pib before registration fails and queue the initial object for
-RCU freeing.
+The in-kernel path manager can classify the endpoint linked to the initial
+subflow as ID 0 even when that endpoint has a nonzero port. The resulting
+port-bearing ID 0 ADD_ADDR is stored with that port, but ID 0 removal looks
+for the required portless form. The stale announcement then makes a later
+announcement hit the warning in mptcp_pm_announced_alloc().
 
-The err_subscribe path can also replace the PIB through callbacks run by
-ieee802154_unregister_hw(). Both paths then reach err_reg, which frees the
-stale initial pointer instead of the final published PIB. This can free an
-object already queued for RCU freeing and leak the current PIB.
+Normalize MPC endpoint lookups to port zero, and only rewrite an endpoint's
+ID to 0 when its port is zero. This prevents the invalid port-bearing ID 0
+entry instead of making removal accept it.
 
-At err_reg, either registration has failed or a successfully registered PHY
-has been unregistered. Fetch the final published PIB and queue that object
-for RCU freeing instead.
-
-Sashiko found the issue while reviewing another submission for the teardown
-bug. The analysis and fix were prepared with OpenAI Codex assistance.
-
-Fixes: f25da51fdc38 ("ieee802154: hwsim: add replacement for fakelb")
-Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
-Link: https://lore.kernel.org/r/179492373789.3136.2399679338709401263@kernel.org
-Cc: stable@vger.kernel.org
-Signed-off-by: Roshan Kumar <roshaen09@gmail.com>
+Fixes: 2ac7d6e62076 ("mptcp: pm: kernel: drop pending ADD_ADDR when removing ID0")
+Suggested-by: Matthieu Baerts <matttbe@kernel.org>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-New in v2.
+Changes in v2:
+- Redesign the fix as suggested by Matthieu Baerts: a port-bearing endpoint
+  cannot become ID 0, and MPC endpoint lookups use the portless form.
+- This also avoids accepting a port-specific ID 0 removal and leaves ID
+  allocation to existing endpoint registration, covering both Sashiko v1
+  findings.
+- Rebase onto the current net tip.
 
-The fault-injection test used a temporary, unsubmitted module parameter to
-pause the second probe after PHY publication. Both interfaces were opened to
-replace their PIBs before task-filtered failslab forced hwsim_alloc_edge()
-to fail. An RCU barrier drained all deferred frees after every round.
+v1: https://lore.kernel.org/all/179633974213.577499.3953204420789445318@skku.edu/
+review reply: https://lore.kernel.org/all/179643157808.1720724.7878838225779958071@skku.edu/
 
-Patch 1 only:
-- one deterministic fault-injection round reproduced the KASAN double-free
-  in hwsim_add_one()
+This issue was found by an LLM-guided test generator used in our research prototype.
+A reproducer is available on request.
 
-Patch 1 plus patch 2:
-- 100 deterministic fault-injection rounds, with no sanitizer findings
+ net/mptcp/pm_kernel.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Sashiko report:
-https://lore.kernel.org/r/179492373789.3136.2399679338709401263@kernel.org/
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index f7396628490e..0c16812c4d36 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -314,6 +314,7 @@ static void mptcp_mpc_endpoint_setup(struct mptcp_sock *msk)
+ 	pernet = pm_nl_get_pernet_from_msk(msk);
+ 
+ 	mptcp_local_address((struct sock_common *)msk->first, &mpc_addr);
++	mpc_addr.port = 0; /* entries for ID0 don't have a specific port */
+ 	rcu_read_lock();
+ 	entry = __lookup_addr(pernet, &mpc_addr);
+ 	if (entry) {
+@@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+ 
+ 		/* Special case for ID0: set the correct ID */
+ 		endp_id = local.addr.id;
+-		if (endp_id == msk->mpc_endpoint_id)
++		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+ 			local.addr.id = 0;
+ 
+ 		/* If the alloc fails, we are on memory pressure, not worth
+@@ -409,7 +410,7 @@ subflow:
+ 		__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
+ 
+ 		/* Special case for ID0: set the correct ID */
+-		if (local.addr.id == msk->mpc_endpoint_id)
++		if (local.addr.id == msk->mpc_endpoint_id && !local.addr.port)
+ 			local.addr.id = 0;
+ 		else /* local_addr_used is not decr for ID 0 */
+ 			msk->pm.local_addr_used++;
+@@ -975,6 +976,7 @@ static int mptcp_nl_add_subflow_or_signal_addr(struct net *net,
+ 
+ 		/* if the endp linked to the init sf is re-added with a != ID */
+ 		mptcp_local_address((struct sock_common *)msk, &mpc_addr);
++		mpc_addr.port = 0; /* entries for ID0 don't have a port */
+ 
+ 		lock_sock(sk);
+ 		spin_lock_bh(&msk->pm.lock);
+-- 
+2.43.0
 
- drivers/net/ieee802154/mac802154_hwsim.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ieee802154/mac802154_hwsim.c b/drivers/net/ieee802154/mac802154_hwsim.c
-index fc2b7415afec..056e64b31b91 100644
---- a/drivers/net/ieee802154/mac802154_hwsim.c
-+++ b/drivers/net/ieee802154/mac802154_hwsim.c
-@@ -988,7 +988,8 @@ static int hwsim_add_one(struct genl_info *info, struct device *dev,
- err_subscribe:
- 	ieee802154_unregister_hw(phy->hw);
- err_reg:
--	kfree(pib);
-+	pib = rcu_access_pointer(phy->pib);
-+	kfree_rcu(pib, rcu);
- err_pib:
- 	ieee802154_free_hw(phy->hw);
- 	return err;
