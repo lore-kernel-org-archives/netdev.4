@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530039;
-	b=QKX3aLXRFQB6WBG32vbHA7YBsxAqeLfBd1+T2FYLnuv8eKqpZzpX9rz/epJWkCbLgBG5
-	 na0bR/pMgUyAjvXyMcVEFWhImdRgJ38Or1FRyY5OsljFWOxX9bP5mPYSnIW1M34wfTdnQ
-	 XsdrMDxzKpa8PKRRfOGxMa47lGcZfh+WK5keSfozUJMmKLPFnBV1YhaWyuQFqyHq9kK34
-	 ixMJymU30FbmEmAKR1E32tzTVVft2qDM1GFzkkxSXsu/qcmfHOd+4I9fZTa0C7MxCaIAT
-	 CcvI9flKl9vDeAsfdPvlKJwvgn6SQ7Jyc4Bs64luAiGVe76LMr/nZY16k84Hp5qqKDw==
+	t=1796530517;
+	b=GOepX6trj+QYwTiQMY+A5lw+O5Bo4HvPsXsoA5K20V4YyLtuYzC/AZ5dSbjhO02KtlQu
+	 +ydjhQT1pvRQ1mHRvi2cuQiYPHX06JpNgiOXXUdaPvvte/3Lgtj7wNDSYW1P0MQgm9Ooj
+	 tFhWtgyCd6Xu/TjhZgQYj7pceHQ/3EjCOVuM6dd3bnqBpj3GvGHkWDb7+OEE1j1MEcAPB
+	 QY5PKcQ7oJ0HmyCIDVqST1gYmewhX2ndjEWYh0QXH0oJt2G01b3nODFYERgoYrOHu7Tq9
+	 k11UtbMsXR54f8+0uvITjjfAUePl7P1zVMGvY2tkZultZZr1a7ekZgf7d7u2P8ubtRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530517;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fgNhpNQb8KiYyxOk5NiLuSenxyPyTkzt0VZ41bn0ouI=;
-	b=nXcjr+w0puknpNKHRVW6vXCCJQg5tWxIurimDobKZXsEd/YVZ+fiCrZ//YENRdY4XKYO
-	 jaBS62BZ1VS7CDD9GB4Cpp2+BsHsD0wfrVUZfAWCqAQRCZz9yc7Zxk4JqS1Lp9mzrk58Z
-	 TaIuFyYM/RqJCXrQBTgJZBzieG1xgcwIRM5f7H5Pk5iYkNwZVwKpN/p+Murs62iGktfJW
-	 kX/IHuigf/O5TkMC/1UOIosoIFU2kl3B2gdSqVfGInnCfdAPBZFXeEs12cC30TRenyLvK
-	 E3FuISXsnuoe85LLAxmq57BDYZYgaUvxsnROivDjGL/FqIgsO7Jj6TjCJWjNl0LGiSg==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+	b=pmFw5FE+eskrRcYfWJyDSAXTEr96robIR400S6lO2rkbZKz8q2iAlIgcmQg9QIP02/Do
+	 nDx8fofJtTlf08f8tJbEbIPk4fQPEnf8xfG3+160KBeiRNHlqT+ugBrofBO/X04x8Vqfi
+	 BNTsJm1O6U4cb3HvEpXSrGAHjz/LfiTfrzgaR8QaE5pocKAr08PU6eYG0LuBN8t9/V4zA
+	 R+IhOSQpcPr2IwF3qIxcwMJvHl2ZJ3U+0Ks+Dg11DNm/0nzHMo1gFem/aeZlmzK2rUF5d
+	 KL5hNHs+JMhVY8dK9IEYXYiZCSJbeom+MN7/ZA/5HWBHZv03M/sY0EU67kirKWwxVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gZhUo86I;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24680606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 04:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24680606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA84606A33D
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 04:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA84606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gZhUo86I
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495dd0f07eso478007685a.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 20:07:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzOC2zDy
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921d248bf3eso41131906d6.2
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 20:15:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796530038; x=1797134838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fgNhpNQb8KiYyxOk5NiLuSenxyPyTkzt0VZ41bn0ouI=;
-        b=gZhUo86I3SiqE7HQ3Ynd0SQTum7lY1POlf2rRyyBag0JHxGKLExllxIrAXl1heKAJr
-         VBaAk2dabw3jfgrflF2u8QW3c+mzr+z0j4xv1QEIiFpSoicZoE3dYayq7PNx564iFE2C
-         GkkpXgoY7bpVHw/VmCh4qlwPrrbQenNWbZc1AnWvaWbWq6mKo/7lva78OMEJH3v0QRB2
-         q7qfFpIlDwkPtn7ivaoYZSGQXFaN/Qes3k0IbffbymKuzcBCXuGtW+skFcNHu1+gHdlv
-         Idwn/hmjG9Vcpf5SKIct4GnHm+uItWOiA5/6cbOBSDqIyljRtDfNXBmas2zFrqJ14FbB
-         t/jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796530038; x=1797134838;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796530515; x=1797135315; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fgNhpNQb8KiYyxOk5NiLuSenxyPyTkzt0VZ41bn0ouI=;
-        b=LT6gcHtBT/Wtzbuow4gdZ7BvPuvKMQWjsULD2X0iWrxHLmVvL7Cxww/kyld4OCE+02
-         Q2miZPbqzHyzybzkBsrriG3ryI2KEUUAsu6h16Ok2X61KFDccagvAC3eqS40ynBaHmba
-         /3hCweY39P5dzxYy/yLihuy25YrZJvV97HL+Ncjp9n+wV36L0oOQF5kXMK/B3pBiUilS
-         eAMxblrhiTcJO3ysqGKDvYUDkgC5pfKewQlTZFuHNMH7sn5kSNGkAO/afCPWSOP1rgdf
-         GLDtnBR19EiBuRc1CMDiEGFcwuPybwRp+7h8xQrekeLipgP97aINcsl62wEKqBMJPI1T
-         EBiA==
-X-Forwarded-Encrypted: i=1; AL+hErEw6M2X9lLv5vzbY8ZH2xedkZsw9qlLoQpJ7Vo6kOyb+d6IafhtVUFrExz45a44eRt0jElqkn4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sJuHdJDqCLdtDaybTKI/Y8IERlQxTfUs6IFhAe7aBnd6nKtcp
-	3oQ/+pb+LDF41g+L0Nq/7VdorM405Mc3glJrjKc9RNc2IjR9J3gtDrh6ZqPoIdRrTJ7eGwvQtYH
-	9nnxzC6QgvA==
-X-Received: from qkpb39.prod.google.com ([2002:a05:620a:2727:b0:943:fac5:f01b])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:44d6:b0:93f:11ee:ba5f
- with SMTP id af79cd13be357-94a82f410a2mr1043277785a.79.1796530038009; Sat, 05
- Dec 2026 20:07:18 -0800 (PST)
-Date: Sat, 05 Dec 2026 23:07:17 -0500
-In-Reply-To: <20261129-st21nfca-v2-v4-0-7d18b104ad46@gmail.com>
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=ZzOC2zDyPuXZ6PRklDesTuZg6MPZnZ/L6V5M3wZ58q79L0q0qE5q6FGfbeSmk10shU
+         uCSkE349Rj0VwcIvnbvn8M+Wjx8Lc4mx3Q/mAX5yiQ00hFg+9ifOLTQoTRx96uUJXtmm
+         LsTaa173prfirSpGYAUTb/ONO24vRBi5dZhm9NXGNVHC4AY9HSJ8yRa82PxMQN7KT9gb
+         Au8Hd0MrFi9nTfvgRhVcuLS5biS36isXrPh0r5EyAkfhKwoIv4bc/gyh1elWUwJlCNXU
+         bREdqD3Pix7r4iKWuQqr7m5FQHfcL7IhcpAs3qIAlaZuai7x67W0S5Ocp8RYJLw2/b50
+         QkoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796530515; x=1797135315;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lLYk2bwllfug78ZwZCf0K42EVBj3aco5INKSY6XLWuk=;
+        b=AfNgppb49u/YmFJppq4PUTD2jq64v4zPx8N9OYa4UcjkMwwRm6//guTrFxWSbzgxSZ
+         8kDjAAQWks3bajbzbsWTTdwJIy+NFhtmgfE51ixPjx6XK2/43gsuNHduUo4Ou7qcK2wh
+         P8PzgGcro4gfffBrw2+Cz3zTh6h2eK1DSwMMTNsDlCOYsZzIYLnXQRWL6RKU8YVyMc0O
+         RwcforlwXCIiJNsef1KHFOvBdov1Q8GbMychEdMLCcRex5+PvRDsBLUFjqufrEbhAaEl
+         FWe+MNRXsSzLLm5k4Vo96ejTdIQ+al9s9lSkD07VROTiHEQfXbsyIwtUtkV+DJCTXi4w
+         uqJA==
+X-Forwarded-Encrypted: i=1; AL+hErEPPIVuQuyPTMtLUKqQhefitKVx5iNEyVcrKkibrDqqGGnZDY505NazUiDFLx+Lf8eIUDaX0cg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxGZjMmdZSoDL95AR9d3pxgP20f4I8rl9m3u3J2QEoR0XX8aOe
+	caZIPRkTtyiusrdANk4bzNwe/dRdol5fxFV2AJXJfmvo4Q2Lh2ZzWmA+Rrn5k5zOFu/kwx1DUHE
+	TXHwWtJEUUw==
+X-Received: from qvbfh15.prod.google.com ([2002:a05:6214:1a0f:b0:921:2fdd:5df4])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:124c:b0:921:7e70:1374
+ with SMTP id 6a1803df08f44-921e245f6c2mr110554586d6.23.1796530515161; Sat, 05
+ Dec 2026 20:15:15 -0800 (PST)
+Date: Sat, 05 Dec 2026 23:15:14 -0500
+In-Reply-To: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,108 +78,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261129-st21nfca-v2-v4-0-7d18b104ad46@gmail.com>
-Message-ID: <willemb.16359748911d6@google.com>
-Subject: Re: [PATCH net v4 0/2] nfc: st21nfca: fix SE APDU request race condition
+References: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+Message-ID: <willemb.20dafa87a13d7@google.com>
+Subject: Re: [PATCH net] rds: free zerocopy cookies when the socket is destroyed
 From: willemb@google.com
-To: Joas Antonio dos Santos via B4 Relay <devnull+joasantonio108.gmail.com@kernel.org>, david@ixit.cz, 
-	krzk@kernel.org, joasantonio108@gmail.com
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, horms@kernel.org
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, Allison Henderson <achender@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Santosh Shilimkar <santosh.shilimkar@oracle.com>, 
+	Sowmini Varadhan <sowmini.varadhan@oracle.com>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
 
-Sm9hcyBBbnRvbmlvIGRvcyBTYW50b3MgdmlhIEI0IFJlbGF5IHdyb3RlOg0KPiBUaGUgQldJIHRp
-bWVvdXQgd29yayBhbmQgdGhlIEVWVF9UUkFOU01JVF9EQVRBIGhhbmRsZXIgY2FuIGJvdGgNCj4g
-Y29tcGxldGUgdGhlIHNhbWUgU0UgQVBEVSByZXF1ZXN0LiAgVGhlIGNhbGxiYWNrIGZyZWVzIGl0
-cyBjb250ZXh0LCBzbw0KPiB0aGUgc2Vjb25kIGNvbXBsZXRpb24gaXMgYSB1c2UtYWZ0ZXItZnJl
-ZSBmb2xsb3dlZCBieSBhIGRvdWJsZSBmcmVlLg0KDQo+ICAgIDEvMjogQWRkIGEgc3BpbmxvY2sg
-YXJvdW5kIGJ3aV9hY3RpdmUsIGNiIGFuZCBjYl9jb250ZXh0IGluIHRoZQ0KPiAgICAgICAgIHBh
-dGhzIHRoYXQgdXNlIHRoZW0uDQo+ICAgIDIvMjogVXNlIHRoZSBsb2NrIHRvIGNvbXBsZXRlIGEg
-cmVxdWVzdCBvbmx5IG9uY2UgYW5kIHRvIHJlamVjdA0KPiAgICAgICAgIG92ZXJsYXBwaW5nIHJl
-cXVlc3RzLg0KDQo+IFRoZSBzZXJpZXMgaXMgYnVpbGQtdGVzdGVkIG9ubHkgKFc9MSwgYXJtNjQp
-OyBJIGRvIG5vdCBoYXZlIHRoZQ0KPiBoYXJkd2FyZS4NCg0KPiBOb3QgYWRkcmVzc2VkIGhlcmUs
-IGFsbCBvbGRlciB0aGFuIHRoaXMgc2VyaWVzIGFuZCBwb2ludGVkIG91dCBieSB0aGUNCj4gU2Fz
-aGlrbyByZXZpZXdzIG9mIHYyIGFuZCB2MzoNCg0KPiAtIHN0MjFuZmNhX3NlX2RlaW5pdCgpIGNh
-biBsZWF2ZSBid2lfdGltZXIgYXJtZWQgd2hlbiBpbmZvIGlzIGZyZWVkDQo+ICAgICAoaXQgcnVu
-cyBiZWZvcmUgbmZjX2hjaV91bnJlZ2lzdGVyX2RldmljZSgpIGFuZCBvbmx5IGRlbGV0ZXMgdGhl
-DQo+ICAgICB0aW1lciB3aGVuIGJ3aV9hY3RpdmUgaXMgc2V0KSwgYW5kIGl0IGRyb3BzIGEgcGVu
-ZGluZyByZXF1ZXN0DQo+ICAgICB3aXRob3V0IGNvbXBsZXRpbmcgaXQuICBUaGUgcmVtb3ZlIG9y
-ZGVyaW5nIG5lZWRzIGl0cyBvd24gcGF0Y2guDQo+ICAgLSBFVlRfVFJBTlNNSVRfREFUQSBjYXJy
-aWVzIG5vIHJlcXVlc3QgaWQsIHNvIGEgcmVzcG9uc2UgdGhhdCBhcnJpdmVzDQo+ICAgICBhZnRl
-ciBpdHMgcmVxdWVzdCB0aW1lZCBvdXQgY2FuIHN0aWxsIGJlIHRha2VuIGZvciB0aGUgYW5zd2Vy
-IHRvIHRoZQ0KPiAgICAgbmV4dCByZXF1ZXN0Lg0KPiAgIC0gV2hlbiBuZmNfaGNpX3NlbmRfZXZl
-bnQoKSBmYWlscyBpbiBzdDIxbmZjYV9oY2lfc2VfaW8oKSB0aGUgcmVxdWVzdA0KPiAgICAgc3Rh
-eXMgcGVuZGluZyB1bnRpbCB0aGUgQldJIHRpbWVvdXQgY29tcGxldGVzIGl0IHdpdGggLUVUSU1F
-Lg0KPiAgIC0gZHJpdmVycy9uZmMvc3QtbmNpL3NlLmMgaGFzIHRoZSBzYW1lIGRvdWJsZSBjb21w
-bGV0aW9uLiAgSSB3aWxsIHNlbmQNCj4gICAgIGEgc2VwYXJhdGUgcGF0Y2ggZm9yIGl0IG9uY2Ug
-dGhlIGFwcHJvYWNoIGhlcmUgaXMgYWdyZWVkIG9uLg0KDQo+IC0tLQ0KPiBDaGFuZ2VzIGluIHY0
-Og0KPiAtIDEvMjogc3QyMW5mY2Ffc2VfZGVpbml0KCkgdGFrZXMgc2VfbG9jayBhcm91bmQgaXRz
-IHJlYWQgYW5kIGNsZWFyIG9mDQo+ICAgIGJ3aV9hY3RpdmUgKFNpbW9uIEhvcm1hbikuICBUaGUg
-dGVhcmRvd24gb3JkZXJpbmcgaXRzZWxmIGlzIHN0aWxsIGxlZnQNCj4gICAgZm9yIGEgZm9sbG93
-LXVwLg0KPiAtIExpbmsgdG8gdjM6ICANCj4gaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8yMDI2
-MTExMi1zdDIxbmZjYS12Mi12My0wLWM4MTcwMjI2OWUwMUBnbWFpbC5jb20NCg0KPiBDaGFuZ2Vz
-IGluIHYzOg0KPiAtIDIvMjogZnJlZSBjYl9jb250ZXh0IHdoZW4gYSByZXF1ZXN0IGlzIHJlamVj
-dGVkIHdpdGggLUVCVVNZOyBpdCB3YXMNCj4gICAgbGVha2VkIChTYXNoaWtvKS4NCj4gLSAyLzI6
-IHN0aWxsIHNlbmQgRVZUX1NFX0VORF9PRl9BUERVX1RSQU5TRkVSIGZvciBhIHJlc3BvbnNlIHRo
-YXQNCj4gICAgYXJyaXZlcyBhZnRlciB0aGUgdGltZW91dCwgYXMgYmVmb3JlIHRoZSBzZXJpZXM7
-IG9ubHkgdGhlIGNhbGxiYWNrIGlzDQo+ICAgIHNraXBwZWQgKFNhc2hpa28pLg0KPiAtIDEvMjog
-Y29tbWVudCBvbiB3aGF0IHNlX2xvY2sgcHJvdGVjdHMgKGNoZWNrcGF0Y2gpLCBjb21taXQgbWVz
-c2FnZQ0KPiAgICBubyBsb25nZXIgY2xhaW1zIGV2ZXJ5IGFjY2VzcyBpcyBzZXJpYWxpemVkLg0K
-PiAtIFJlYmFzZWQgb24gdjcuNC1yYzMrLCB0YXJnZXQgdHJlZSBhZGRlZCB0byB0aGUgc3ViamVj
-dC4NCj4gLSBMaW5rIHRvIHYyOiAgDQo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL3IvMjAyNjEx
-MTAtc3QyMW5mY2EtdjItdjItMC1jZjkxMDJiMzE0Y2JAZ21haWwuY29tDQoNCj4gQ2hhbmdlcyBp
-biB2MjoNCj4gLSBVc2UgYSBzcGlubG9jayBpbnN0ZWFkIG9mIHBsYWluIGJ3aV9hY3RpdmUgZmxh
-ZyBjaGVja3MgKFNpbW9uIEhvcm1hbikuDQo+IC0gU3BsaXQgaW50byB0d28gcGF0Y2hlczogbG9j
-a2luZywgdGhlbiB0aGUgY29tcGxldGlvbiBmaXguDQo+IC0gU2V0IGJ3aV9hY3RpdmUgYmVmb3Jl
-IG1vZF90aW1lcigpLg0KPiAtIENvcHkgY2IvY2JfY29udGV4dCB1bmRlciB0aGUgbG9jaywgY2Fs
-bCBpdCBhZnRlciB1bmxvY2tpbmcuDQo+IC0gUmVqZWN0IG92ZXJsYXBwaW5nIHNlX2lvIHJlcXVl
-c3RzIHdpdGggLUVCVVNZLg0KPiAtIERyb3AgdGhlIEFzc2lzdGVkLWJ5IHRyYWlsZXIuDQo+IC0g
-TGluayB0byB2MTogIA0KPiBodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzE3OTMzMjgwMDI4OC41
-MjY0NC44NzI4NDAwODgzMzk2NzE5OTY1QGdtYWlsLmNvbQ0KDQo+IC0tLQ0KPiBKb2FzIEFudG9u
-aW8gZG9zIFNhbnRvcyAoMik6DQo+ICAgICAgICBuZmM6IHN0MjFuZmNhOiBhZGQgc3BpbmxvY2sg
-dG8gc2VyaWFsaXplIFNFIEFQRFUgcmVxdWVzdCBzdGF0ZQ0KPiAgICAgICAgbmZjOiBzdDIxbmZj
-YTogcHJldmVudCBkb3VibGUgY29tcGxldGlvbiBvZiBTRSBBUERVIHJlcXVlc3QNCg0KPiAgIGRy
-aXZlcnMvbmZjL3N0MjFuZmNhL3NlLmMgICAgICAgfCA0OCAgDQo+ICsrKysrKysrKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKy0tLS0tDQo+ICAgZHJpdmVycy9uZmMvc3QyMW5mY2Evc3QyMW5m
-Y2EuaCB8ICAyICsrDQo+ICAgMiBmaWxlcyBjaGFuZ2VkLCA0NSBpbnNlcnRpb25zKCspLCA1IGRl
-bGV0aW9ucygtKQ0KPiAtLS0NCj4gYmFzZS1jb21taXQ6IDlkNjZmMjZmZWZhY2ViZmVlZDE1ZGUz
-MWMxMTIzNDUxYTE3ZmYxMTkNCj4gY2hhbmdlLWlkOiAyMDI2MTEwOC1zdDIxbmZjYS12Mi1mNGM1
-Zjg2MWU0MTYNCg0KPiBCZXN0IHJlZ2FyZHMsDQo+IC0tDQo+IEpvYXMgQW50b25pbyBkb3MgU2Fu
-dG9zIDxqb2FzYW50b25pbzEwOEBnbWFpbC5jb20+DQoNCg0KDQpBbHNvIHNoYXJlZCBMTE0gYW5h
-bHlzaXMgdG8gdGhlIHJlYnV0dGFsLCBidXQgcGVyaGFwcyBtb3JlDQpyZWFkYWJsZSBhbmQgY29u
-Y2lzZToNCg0KUGxlYXNlIGZvbGQgdGhlIHRocmVlIE1lZGl1bSBTYXNoaWtvIGl0ZW1zIGludG8g
-YSB2NSByYXRoZXIgdGhhbg0KZGVmZXJyaW5nIHRoZW06DQoNCjEpIFJvbGwgYmFjayBzdGF0ZSB3
-aGVuIG5mY19oY2lfc2VuZF9ldmVudCgpIGZhaWxzIGluDQpzdDIxbmZjYV9oY2lfc2VfaW8oKSAo
-ZHJpdmVycy9uZmMvc3QyMW5mY2Evc2UuYykuIFdpdGggdGhlIG5ldyBid2lfYWN0aXZlDQpjaGVj
-ayBpbiBwYXRjaCAyLzIsIGEgc3luY2hyb25vdXMgc2VuZCBmYWlsdXJlICgtRU5PTUVNLCAtRUFE
-RFJOT1RBVkFJTCwNCi1FU0hVVERPV04pIG5vdyByZWplY3RzIHN1YnNlcXVlbnQgcmVxdWVzdHMg
-d2l0aCAtRUJVU1kgdW50aWwgYndpX3RpbWVyDQpleHBpcmVzICgzLjIgcyBkZWZhdWx0LCB1cCB0
-byAxMDIuNCBzIGZvciBCV0k9OSksIHRoZW4gdHJpZ2dlcnMgYQ0Kc3B1cmlvdXMgU0UgcmVzZXQg
-YW5kIC1FVElNRSBjYWxsYmFjay4gbmZjX3NlX2lvKCkgaG9sZHMNCmRldmljZV9sb2NrKCZkZXYt
-PmRldikgYWNyb3NzIHRoZSBjYWxsLCBzbyBubyBzZWNvbmQgcmVxdWVzdCBjYW4gcmUtc2V0DQpi
-d2lfYWN0aXZlIGNvbmN1cnJlbnRseTsgY2xhaW1pbmcgYW5kIGNsZWFyaW5nIGJ3aV9hY3RpdmUg
-dW5kZXIgc2VfbG9jaw0Kb24gZXJyb3IgKHRoZW4gdGltZXJfZGVsZXRlX3N5bmMoKSwgY2FuY2Vs
-X3dvcmtfc3luYygpLCBhbmQNCmtmcmVlKGNiX2NvbnRleHQpIGlmIHN0aWxsIG93bmVkIOKAlCBv
-ciBhcm1pbmcgYndpX3RpbWVyIHVuZGVyIHNlX2xvY2sgb25seQ0KYWZ0ZXIgbmZjX2hjaV9zZW5k
-X2V2ZW50KCkgc3VjY2VlZHMpIGRlY2lkZXMgb3duZXJzaGlwIGNsZWFubHkgd2l0aG91dA0KY2hh
-bmdpbmcgcmVtb3ZlIG9yZGVyaW5nLg0KDQoyKSBLZWVwIGJ3aV90aW1lciBhbmQgYndpX2FjdGl2
-ZSBzeW5jaHJvbml6ZWQgdW5kZXIgc2VfbG9jaw0KKHN0MjFuZmNhX3NlX3d0X3RpbWVvdXQoKSBk
-b2VzIG5vdCB0YWtlIHNlX2xvY2spOiBhcm0gYndpX3RpbWVyIHVuZGVyDQpzZV9sb2NrIGluIHN0
-MjFuZmNhX2hjaV9zZV9pbygpLCBndWFyZCB0aGUgV1RYIG1vZF90aW1lcigpIHVuZGVyIHNlX2xv
-Y2sNCndpdGggYndpX2FjdGl2ZSwgY2FsbCB0aW1lcl9kZWxldGUoKSB1bmRlciBzZV9sb2NrIHdo
-ZW4gY2xlYXJpbmcNCmJ3aV9hY3RpdmUgaW4gc3QyMW5mY2FfYXBkdV9yZWFkZXJfZXZlbnRfcmVj
-ZWl2ZWQoKSAobm90DQp0aW1lcl9kZWxldGVfc3luYygpIGFmdGVyIHVubG9ja2luZywgd2hpY2gg
-Y291bGQgZGVsZXRlIGEgbmV3IHJlcXVlc3Qncw0KdGltZXIpLCBhbmQgZHJvcCB0aGUgY29uZGl0
-aW9uYWwgaWYgKGJ3aV9hY3RpdmUpIGJlZm9yZQ0KdGltZXJfZGVsZXRlX3N5bmMoKSBpbiBzdDIx
-bmZjYV9zZV9kZWluaXQoKS4gUmVvcmRlcmluZw0Kc3QyMW5mY2FfaGNpX3JlbW92ZSgpIGNhbiBz
-dGlsbCBzdGF5IGluIGEgc2VwYXJhdGUgcGF0Y2gsIGJ1dCBsZWF2aW5nDQpid2lfdGltZXIgYXJt
-ZWQgd2l0aCBid2lfYWN0aXZlID09IGZhbHNlIGFsc28gYWZmZWN0cyBsaXZlIG9wZXJhdGlvbg0K
-KHN0YWxlIHRpbWVvdXRfd29yayBhYm9ydGluZyBhIGxhdGVyIHJlcXVlc3QpLg0KDQozKSBSZXdv
-cmQgdGhlICJubyBjYWxsYmFjayIgc2VudGVuY2UgaW4gcGF0Y2ggMi8yJ3MgY29tbWl0IG1lc3Nh
-Z2Ugc28gdGhlDQpuby1pbnRlcnZlbmluZy1yZXF1ZXN0IGNhdmVhdCBpcyByZWNvcmRlZCBpbiBn
-aXQgaGlzdG9yeSwgbm90IGp1c3QgdGhlDQpjb3ZlciBsZXR0ZXIuDQoNClNpbmNlIHRoaXMgaXMg
-YnVpbGQtdGVzdGVkIG9ubHkgd2l0aG91dCBoYXJkd2FyZSBhbmQgd2UgYXJlIHBhc3QgLXJjNCwN
-CnBsZWFzZSBhbHNvIHRhcmdldCB2NSBhdCBuZXQtbmV4dCAoa2VlcCB0aGUgRml4ZXMgdGFncyBh
-bmQgYWRkIENjOg0Kc3RhYmxlK25vYXV0b3NlbEBrZXJuZWwub3JnICMgdW50ZXN0ZWQgZml4IHRv
-IHVubGlrZWx5IGRyaXZlciBlcnJvcg0KcGF0aCkuDQoNCnB3LWJvdDogY3INCg==
+Nguyen Ngoc Thang wrote:
+> rds_release() frees the zerocopy completion cookies still queued on the
+> socket, but more can be queued after that. A cookie is only queued when
+> the last reference to its message is dropped, and rds_send_drop_to()
+> does not wait for references held elsewhere:
+
+>   - over loopback, the receiver's queue holds the message itself, so it
+>     outlives the sender if the sender closes first;
+
+Does this mean that rds zerocopy packets can be queued indefinitely if
+a receiver does not read its queue?
+
+That is generally disallowed for MSG_ZEROCOPY. Packets get a deep copy
+on loop into __netif_receive_skb_core with skb_orphan_frags_rx.
+
+If RDS avoids that, that probably needs to be addressed.
+
+That said, even without that this race is probably reachable. Packets
+can be temporarily queued in the egress path as well. Will apply.
+
+>   - rds_send_xmit() holds a reference to the message it is sending, and
+>     may be running in a worker or in another socket's sendmsg().
+
+> rds_message_purge() then adds the cookie to the closed socket and drops
+> the message's socket reference. Nothing empties the queue again before
+> the socket is freed, so the cookie is leaked:
+
+>    unreferenced object 0xffff88812a3e1880 (size 64):
+>      backtrace:
+>        __kmalloc_cache_noprof
+>        rds_message_copy_from_user
+>        rds_sendmsg
+
+> Free the cookies in rds_sock_destruct() instead. Each queued message
+> holds a socket reference until its cookie has been queued, so none can
+> be added after that. The purge doesn't sleep, so it is safe in the RCU
+> callback that destroys bound sockets.
+
+> Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with  
+> data")
+> Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+> ---
+> Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
+
+> I used my own test program rather than the syzbot reproducer. It sends to
+> a local, non-127/8 address, so the sockets use TCP but the connection
+> uses the loopback transport.
+
+>   - Sender closes before the receiver reads, 51 messages. This needs no
+>     race. Leaked cookies: 51 before, 0 after.
+>   - 8 threads that each open a socket, send to it and close it: one run
+>     of 400 sends, then three of 40000. Total leaked cookies, including
+>     the 51 above: 2243 before, 0 after, in each of three boots.
+>   - Cookies are still delivered to an open sender: 100 of 100, both
+>     before and after the 40000-send runs.
+
+> Lockdep reported nothing up to and including the 400-send run. The
+> 40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+> this patch, which turns lockdep off. The trace points at workqueues that
+> __rds_conn_create() allocates and destroys, so it is a separate issue.
+
+> This does not apply directly to linux-next, where net-next adds code next
+> to the line removed from rds_release(), but a 3-way merge is clean.
+
+>   net/rds/af_rds.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+
+> diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+> index fb6b8ddb2d111..2e4d7888c9851 100644
+> --- a/net/rds/af_rds.c
+> +++ b/net/rds/af_rds.c
+> @@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+>   	rds_send_drop_to(rs, NULL);
+>   	rds_rdma_drop_keys(rs);
+>   	rds_notify_queue_get(rs, NULL);
+> -	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+
+>   	spin_lock_bh(&rds_sock_lock);
+>   	list_del_init(&rs->rs_item);
+> @@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+
+>   	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+>   		 &rs->rs_item != rs->rs_item.prev));
+> +
+> +	/* Messages hold a sock ref until they have queued their cookie. */
+> +	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+>   }
+
+>   static int __rds_create(struct socket *sock, struct sock *sk, int  
+> protocol)
+
+> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+> --
+> 2.43.0
+
+
+
