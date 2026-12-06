@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523218;
-	b=q7M35VDVY2+xIqPlTqa9jAjrjZA17iGQKnKdTPKLISwD8Yqaw+iopXL/3bWq6cAUhJSP
-	 u+VUdJVUvMmdnGBuiB7pfB36WSXi/yoaaBN0t2Sscz7DbIImzQrDjczQEBrvt/msLxcvO
-	 24rPbbDiB6DyCDn29OxbQizpX01CxT+71MHUMqRn9uas9Jpk3dd8AcnpsbLFrAI8PY9Pj
-	 QEeKByZZDrrjDgGPZjXsVVwxLyC6VlHuaSEiC6b3P8MQbNpW3Ps5amyDvOCy3pxy+hImc
-	 od23DVY277uYARQiWwrxrpaiYqNR1TDnfR37MO34af0+MSuR/ibMW/Gxy4g8SUPfjGA==
+	t=1796523667;
+	b=HLHAZNIAMmEx2ZEKz3GBasUs2H26Oh54vDHdzcfyrVeKx9/qy1l/PE4WTgiGpL/FU8H2
+	 FwlaOOpPa1bE9shnF9FgE7HNao9TnsKMKK9HoVQdtZZsrIPDRr0VsVLvfGpEdbqvvYZfK
+	 SMywIMx+TD74NlTV6yCChEV8OFLPSXpr5TT+8zawxEMCUBoVQvyyjsu6Wcpg3T9DxboIs
+	 41KpFCCCsP4Ljax1M/GBM1XoP4ibm9GmUNy1j92k5CtxOy3znotRsOvTDOs2HEeqcoMdj
+	 cpIfVBOiloBSXoqcAWN/mFcoiU1GHaTKUGfSH7fKVUPtOu0hsbFxSMvvcJbFfKSChdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523218;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=NpwBiY4foHKYKv8gugsLJREKTdzJjb12MjxiLVvoPBE=;
-	b=FEa6l7+9kf94SUnbdYWCFWYVYh1UyjOHocrJm6m6ZIaP/NQKqZY7hzk0uQYNdIUAfINA
-	 JS48HGEmFLAlUbmlRivs6eVmkgL0DnE1ES+0BvC2ovzzqXse8k6DDnOBqoxkLvsv9ioSd
-	 2ydzfswxi04J1qmtaIXf/tjWRcTZbsZRNcIKW4JLlHtomkqNPkxFJrgCcxlooORyeLb/A
-	 feiXpNHEfS9NTKE+nVAd6SrFFRP0go6IWfKndWYFmXyhvfRk2pv8w9ekZYgvMTVL443rs
-	 RkkJdh2sWuL4xOaWaFGEl75Fk1peAJhAR0FHBOoacFzzrWG0x4fZDyeAy/4g0tnbZEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7TxEIQ0MCmxuO2P7/BvBcmSKDQ5Oh/7Nxoech62ZLsE=;
+	b=ruEolYPfkQNA0lRL4kfg/Fd51sA9rmuIunjxltccxO2sQdsACSZrwAKSlxc/GYPE1nc+
+	 vLsytFgrgseTZrLweieOkqRJSNevm7H4NGz3ygcAhROxdu1T84bxvDRJYyRVpdhYcsrO6
+	 QWkVc3b46+w7o98aYZmunYQJPiaQ79dh7hgJ2gDOeyUsuM0h8MkcH81HZbJY4E0I9m2mL
+	 ohGh1Tb0LdyaC/lyuJrmqA4vDbWqHGfSPDIlxJtOayAmcB1gEGr1QX6J5n62CLpx4lVL0
+	 v+fwk4k+lkncNjXk4l//agCgMrOMj5D7j0zqcoc0ubpN9zbdvVb5UkHKU5FWkkIZIPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0nJz+sm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6UAqwoL;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87852606A321;
-	Sun,  6 Dec 2026 02:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA24B606A31F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 02:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA24B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0nJz+sm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E1B1F0092B;
-	Sun,  6 Dec 2026 02:13:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796523218;
-	bh=NpwBiY4foHKYKv8gugsLJREKTdzJjb12MjxiLVvoPBE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a0nJz+smvPZUNe9WljMhJ3MOsCMCoS/5+1lVU3ORMx6FlCVbUqManhWhmt6ziUXyW
-	 OeY0KoP4QPO3BTGX3LPPUPVxeBF6N1PohRM7wG9Kj+tOWPBtPMIOo+X2KZEODZQWz2
-	 yBhF3IOb/ml+QutMHWxW/Droq2i9XkcYDzSfMa/tkTXjCyhc1OBDBJ6Grq1HMVl+vd
-	 OToVro3hKQmzkrdVK0jjRXXajVsoL9KgQ9OIsuR21zo05H/1JCxDTFNxa8NMdiQ13k
-	 uOgB92/GpdHfbEsneyjjgfICxhT0ME6ovTALprxovSo6Ul4b4gEfd7+SfNPu073NZ6
-	 0aBXno6wJTmjw==
-Subject: Re: [PATCH net] tcp: fix scheduler starvation in tcp_sendmsg_locked()
-From: netdev-bot+sashiko@kernel.org
-To: tahsin@meta.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, sgzhang@google.com, joe@dama.to,
- stable@vger.kernel.org
-Date: Sun, 06 Dec 2026 02:13:36 +0000
-Message-ID: <179652321690.3148.12264992033294773363@kernel.org>
-In-Reply-To: <20261205012134.1218271-1-tahsin@meta.com>
-References: <20261205012134.1218271-1-tahsin@meta.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6UAqwoL
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so868449b3a.1
+        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 18:21:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796523666; x=1797128466; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7TxEIQ0MCmxuO2P7/BvBcmSKDQ5Oh/7Nxoech62ZLsE=;
+        b=q6UAqwoLvQHH8ITmj2SYaIxH6e+BaGd7/32Ssp+Ka5SPe2uZvTmTHooBprDdSA+rwt
+         q+2yjDl2LFsMrzErMfsDPnQKSKF6PdPBFEOQ98PgF4W3kR5MR1yfpWOO7oYbn9zJnH71
+         qmijCIETBZOfQxwG9Ngp3ep5OE0k0aVpaqcbcP6BcMTBLma83M0H+e7Bz4yPWEcFtLJp
+         Xp5BDPZPfOl695MlouBtnR0OloHPX+/r7zEBiAcLS+Cw+KE938P+LmoMZbR6ugff1bB2
+         knnar4hq2GErcqkirZaOOeBcXwgfW+qM6vrZ3Fh8kOrWxmjFMgmOD/y61KBMmr4sZLbV
+         gVbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796523666; x=1797128466;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7TxEIQ0MCmxuO2P7/BvBcmSKDQ5Oh/7Nxoech62ZLsE=;
+        b=VU/6YUk1GdNFtEejUKOPsfcb4BWEkes2Ayve5Ljjpej1YDX+pY7Z2vd1CZIIGLpYsD
+         Cm8i3CDL0PwtSz8NCu0DR4PLl7Trqt+oCr814qEbvRS/cCWrOKE0kj4I8Ph/iNNa9amF
+         n21Smetb76CHcZHM4EqvKkkH+MFXn62xlsYYSXRcRc/NfwT087polwMcWCH+e0AvIy9l
+         J6WKfT9FZIL7mwIyjwy376YcVVAZNjo54oENhiiGO6LmAgL6Q1hS7ap4GGwdfhux0amb
+         uqmrybw/VdD38mt4Y4ZugcWd0wzZe8b+87lULPFpJJKjjmtnVfeA1dGS1TzTqsRgiMCo
+         oSZQ==
+X-Gm-Message-State: AB4q+uFhVpCKj586J1NsGcVubLlAQuIJv+SFcrhViqeiX7Mnhlc06wca
+	jca+M/gf4j4HC46nkgkE4NIoVsTsq4t9+8eSJlyU1v5xtcUz3145xPK1OGZegTP3
+X-Gm-Gg: AZFdTZfIRCH2v0/zQGxfR54DPbNPT5Nuizj5ncdxXdb3joGLGM4ngrSl7OcsV4o5Nyz
+	1SP2JHjkajSZ61IlU6p8L8ZvHdzO3ZldhafYES9o+g/b2O8MqlgIRLaAd9WACJ3onVYP8e/u86M
+	K0gQynbSq43JsEvZNjXj3zHjnePjmJPitOprDW3Ome6SnDpYupBrRBB2Z65OLL9Lx7mp2Jcm+8T
+	YYzu+nk9oEq4ahTV/GMP15fQlFAAA5Ry3pJgZNwyGiqoLtohx0yqVu0gNfQ0prcDlhXuTB0jXST
+	pFJRcmmgzZhnSOdm4VbgKhYSwmcubzjwmOFHy8Bbs1IuUNxWvTPJM+ajsYAijefi/NoaEO6tVb1
+	cmsWSXD99nfraDprg8w4fipwmWVZw2IIHJaowzIt+BNij/nQZhgZl3rz/WfJaj1JVV54RdkiOid
+	zYEnSorH7XWt+H2DcJNsVG3pnnTNhPV7pYiJh/EciqCVDFAa0NVFcbDzq2W8gmI4NdNBdpQxXy8
+	msg3FnYC4AhrY5beHWfXi9JX4BoJijx6zqlGcA8HUH5oO2KZQgUgvEcEh3zTNJSS9yASapAcc2w
+	Emt14IKRKuLnFYlyGE0s6S5wgL4/cLzBpEwb8O3tfzk7NQiRMwnH6ms=
+X-Received: by 2002:a17:90b:4c46:b0:3b0:accf:5c66 with SMTP id 98e67ed59e1d1-3b5e0696092mr6065652a91.49.1796523665842;
+        Sat, 05 Dec 2026 18:21:05 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac1:76a0:d30::1d0:db])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc7157dsm10435971a91.15.2026.12.05.18.21.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 18:21:05 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net-next v5 0/7] net: dsa: motorcomm: Reject isolated redirect targets
+Date: Sun,  6 Dec 2026 10:20:31 +0800
+Message-ID: <20261206022040.4020726-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,188 +99,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Port isolation takes after REDIR judgment, but software delivers such
+frames. Reject such offloading and handle bridge changes.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Although triggered on YT9215S, target to net-next for low severity but
+major refactor.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v5:
+ - reject bridge join that break redirect rules
+ - ensure no frames are dropped during isolation update
+v4: https://lore.kernel.org/r/20261204101300.3680838-1-mmyangfl@gmail.com
+ - do not block hairpins on standalone ports
+ - derive port isolation masks on the fly
+v3: https://lore.kernel.org/r/20261201081459.2104904-1-mmyangfl@gmail.com
+ - compute the isolation masks in pre_bridge_flags
+ - fix code type
+v2: https://lore.kernel.org/r/20261129115556.1669188-1-mmyangfl@gmail.com
+ - recompute redirect rules on bridge changes
+ - reject bridge flags that break redirect rules
+v1: https://lore.kernel.org/r/20261127142732.1337041-1-mmyangfl@gmail.com
 
-- [High] The patch adds an unconditional cond_resched() in
-  tcp_sendmsg_locked() (net/ipv4/tcp.c:1271).
-- [Medium] The commit message puts the root cause in __release_sock():
-  its 16-skb cond_resched() counter is the local `int nb = 0`…
+David Yang (7):
+  net: dsa: motorcomm: Remove local cpu_ports_mask
+  net: dsa: motorcomm: Do not block hairpins on standalone ports
+  net: dsa: motorcomm: Derive port isolation masks on the fly
+  net: dsa: motorcomm: Reject isolated redirect targets
+  net: dsa: motorcomm: Reject bridge changes that break redirect rules
+  net: dsa: destroy the bridge port before the leave on join rollback
+  net: dsa: motorcomm: Recompute redirect rules on bridge changes
 
---
-
-tcp: fix scheduler starvation in tcp_sendmsg_locked()
-
-This patch adds a cond_resched() call at the existing 16-skb checkpoint in
-tcp_sendmsg_locked(), right after sk_flush_backlog(). Without it, repeated
-short backlog flushes on PREEMPT_NONE kernels never reach the cond_resched()
-inside __release_sock(), and the CPU hits a soft lockup.
-
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2ef..5b9e07db6ee26 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-
-[ ... ]
-
-> @@ -1262,8 +1263,13 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
->  				goto wait_for_space;
->  
->  			if (unlikely(process_backlog >= 16)) {
-> +				bool restart_needed;
-> +
->  				process_backlog = 0;
-> -				if (sk_flush_backlog(sk))
-> +				restart_needed = sk_flush_backlog(sk);
-> +				/* Check for rescheduling every 16 newly allocated skbs. */
-> +				cond_resched();
-
-[Severity: High]
-
-Is tcp_sendmsg_locked() always called from a context that can sleep? This
-cond_resched() now runs every time process_backlog reaches 16, even when
-sk_flush_backlog() found no backlog.
-
-Some in-tree callers seem to reach tcp_sendmsg_locked() with BH disabled.
-One is kTLS device offload from the RX softirq:
-
-tcp_rcv_established()
-  tcp_check_space()
-    tcp_new_space()
-      sk->sk_write_space() == tls_write_space()
-        tls_device_write_space()
-          tls_push_partial_record()
-            tls_push_sg()
-              tcp_sendmsg_locked()
-
-tls_device_write_space() switches to GFP_ATOMIC because it runs in that
-context:
-
-net/tls/tls_device.c:tls_device_write_space() {
-    ...
-		sk->sk_allocation = GFP_ATOMIC;
-		tls_push_partial_record(sk, ctx,
-					MSG_DONTWAIT | MSG_NOSIGNAL |
-					MSG_SENDPAGE_DECRYPTED);
-    ...
-}
-
-Another is ESP-in-TCP, reached from xfrm_trans_reinject() under
-local_bh_disable() and rcu_read_lock():
-
-xfrm_trans_reinject()
-  esp_output_tcp_finish()     /* rcu_read_lock() + bh_lock_sock() */
-    espintcp_push_skb()
-      espintcp_sendskb_locked()
-        skb_send_sock_locked()
-          __skb_send_sock()
-            tcp_sendmsg_locked()
-
-net/ipv6/esp6.c has the same code. espintcp_release() is also registered as
-sk_prot->release_cb, and release_sock() calls it with sk_lock.slock held
-through spin_lock_bh(). It pushes queued ESP skbs into tcp_sendmsg_locked()
-as well.
-
-Before this patch, the only scheduling point on these paths was inside
-__release_sock(), which is reached through sk_flush_backlog(). The socket is
-not user-owned in these contexts, so the backlog is empty and
-sk_flush_backlog() returns false.
-
-Now any single call that allocates 17 or more skbs reaches cond_resched().
-A peer can cause that by advertising a small window, because
-tcp_bound_to_half_wnd() limits size_goal to max_window/2. MSG_DONTWAIT
-avoids the wait_for_space sleep but does not avoid this checkpoint.
-
-With CONFIG_DEBUG_ATOMIC_SLEEP, will __might_resched() print "BUG: sleeping
-function called from invalid context" here?
-
-On !CONFIG_PREEMPTION kernels, should_resched(0) is false in softirq
-context, so __cond_resched() falls through to rcu_all_qs():
-
-kernel/sched/core.c:__cond_resched() {
-	if (should_resched(0) && !irqs_disabled()) {
-		preempt_schedule_common();
-		return 1;
-	}
-	...
-#ifndef CONFIG_PREEMPT_RCU
-	rcu_all_qs();
-#endif
-	return 0;
-}
-
-Could this report a quiescent state while still inside the rcu_read_lock()
-sections held by xfrm_trans_reinject() and esp_output_tcp_finish(), or the
-NET_RX softirq? If so, a grace period could end while objects such as the
-RX skb's noref dst are still in use.
-
-Would it be safer to call cond_resched() only when sk_flush_backlog()
-returned true, or to move it into __sk_flush_backlog() after the unlock? A
-non-empty backlog implies the socket is user-owned in process context.
-
-> +				if (restart_needed)
->  					goto restart;
->  			}
->  			first_skb = tcp_rtx_and_write_queues_empty(sk);
-
-[Severity: Medium]
-
-The commit message traces the root cause to __release_sock(), whose 16-skb
-counter is local to each invocation:
-
-net/core/sock.c:__release_sock() {
-	...
-	int nb = 0;
-	...
-			if (!(++nb & 15))
-				cond_resched();
-	...
-}
-
-The patch only changes one caller, tcp_sendmsg_locked(). Do other loops
-that flush the backlog repeatedly still have the same gap?
-
-tcp_recvmsg_locked() keeps looping while the backlog is non-empty, and it
-calls __sk_flush_backlog() directly:
-
-net/ipv4/tcp.c:tcp_recvmsg_locked() {
-    ...
-		if (copied >= target && !READ_ONCE(sk->sk_backlog.tail))
-			break;
-    ...
-		if (copied >= target) {
-			/* Do not sleep, just process backlog. */
-			__sk_flush_backlog(sk);
-		} else {
-			tcp_cleanup_rbuf(sk, copied);
-			err = sk_wait_data(sk, &timeo, last);
-    ...
-}
-
-When copied < target, sk_wait_data() goes through sk_wait_event() and
-release_sock()->__release_sock(), which resets nb again. If data has
-already arrived, wait_woken() is skipped and only lock_sock() runs.
-
-tls_rx_rec_wait() and tls_read_flush_backlog() in net/tls/tls_sw.c also
-call sk_flush_backlog() inside receive loops.
-
-None of these loops has its own cond_resched(). With a large len, could the
-pattern the commit message describes ("Repeated calls that each consume a
-short backlog can avoid cond_resched() indefinitely") also starve the
-scheduler on the receive side?
-
-Putting the cond_resched() in __sk_flush_backlog() after spin_unlock_bh()
-would cover all of these callers. Could the commit message explain why a
-fix in only this caller was chosen?
+ drivers/net/dsa/motorcomm/chip.c | 308 +++++++++++++++++++++++++------
+ drivers/net/dsa/motorcomm/chip.h |  11 +-
+ drivers/net/dsa/motorcomm/tc.c   | 150 ++++++++++++++-
+ drivers/net/dsa/motorcomm/tc.h   |   8 +-
+ net/dsa/port.c                   |  12 +-
+ 5 files changed, 411 insertions(+), 78 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205012134.1218271-1-tahsin%40meta.com
+2.53.0
+
