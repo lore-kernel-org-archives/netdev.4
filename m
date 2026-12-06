@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796526745;
-	b=lWifgVKU+ospe4kLwZ9hbQFBtPEeJCJW8Zt+tmfL/5Z/MLckB3pGmo6ya5fk8HUGTkpZ
-	 7yC7O5Wa4844O4bdhBoWwb3yLpXONZyryKUZrohKCxAmBIrfY6HrTkaVSdPgSx5hEKsbb
-	 gAz6LqhbIZlEY4IY63JhugZglwx0TRzJ+7tN8mco1tmiIWhtT1MfbUpF9nswmBL5jhfAN
-	 2ynOOy6tcgAd4NDeiV0mgUvPxFdvxvfRv1m3x11lS67i5eCGinqLO86Gw/WdNEKpnmtpM
-	 +g8eB4efoZE1FU2VlvMtrZfLEOewmOIrzdzuOu6yCwu48usWBllBbLD2bVA+DB30qcA==
+	t=1796526875;
+	b=5Pce8kqvjR4ztSRMtdRzM/HvfO9gx3Fs8xcd5kqymq15HReOd8Mk6ONgVdO0eWBS2goR
+	 Q7tpzzVUdvLsf4iw9+dRNweZVfx6x2P89qYOygoVq3GgGXdXiykojnORIc5v2adbKfAy/
+	 4PjL7VuiI1O9uHedkn9j8/tK5NEmfOIkgE97IZL9HyabsWAUk8GMMONM2v1jHiMWOa7m+
+	 Xl2rs+A7cFu4uTjXMeYF9TEml7absvKbT0b7bdFHmUtdoZOrULcNJBUTmIPGnhbQUQ0RC
+	 1BOJCzbDF3p167qbZRnSaZ0O0ybXMlYnhUE5vQeVF7EeV7+nIsHlHy8Mps24Q/Hy/vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796526745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
-	b=oIOduoz9Htf8a+CBobpwKkFCSMoNd1WGdMk6M+5Al0D3hikWi4kvD2I/CVwPVA/Qhiez
-	 AssFkmBhLVwWLtGiyn00GWu8PqsNvuDrYQlnF82OySqHJEqg8MREBFxn4rWXQrWHEhTok
-	 xmJglT+Yz7NPij7s7ay1RGsnyG3ipJKV+YRC7XZOfHUiF4rXz1NPVhuM6G/9VU5SFl+JR
-	 986ZRPW79oDxgfdYikMa1xxxAgbwkQ+vRXGVBpFrWiVRgbKEyj66WglcSIi/MR40oi4oW
-	 yR5En+qAJzA9S2yhCLbSpCkDHhS3edHh1Ry7em3bOknb+TLlgKayfaWNO5yn9UYHf6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526875;
+	h=DMARC-Filter:DKIM-Signature:From:References:Content-Type:User-Agent:
+	 Cc:Message-Id:X-Lms-Return-Path:X-Original-From:To:Subject:Date:
+	 Mime-Version:Received:In-Reply-To:Content-Transfer-Encoding;
+	bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
+	b=n73hu3IaUFGh2HAmlT2Le80qb8MYzYWHod6ZeghRQOPUjIlpESZUXjGF64BSUyeoJ7ZS
+	 rUDe2gBphGhoUOzAJCcox4x3DPuIZ3NsXxGSrNuOokqtEQ+MaZm+QFfnfPAx76haplkBy
+	 VJXs/oBWyoRXrZw4pawFui5ZMMUNkeyF+38lEUm8r4wjzWAz3XwvONIZjWCwH2Rvqxh/4
+	 isVayeCU8FE2RVnu/Lqq0MaJjT36gxeravYtOEbLIGoJKWZcqQhUtjISYTLXvYQ9J64Jo
+	 Okbao1mIBRQacSyBOKVwA+jp2irJJ1BNilODXPpbrMVFE2eJlJtdcO2Iv5YMjMNz0xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3;
+	arc=none smtp.remote-ip=209.127.231.26
+Received: from va-2-26.ptr.blmpb.com (va-2-26.ptr.blmpb.com [209.127.231.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B748606A321
-	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B748606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D663606A32F
+	for <netdev@vger.kernel.org>; Sun,  6 Dec 2026 03:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D663606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZGHVuxm1
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2558821c88.0
-        for <netdev@vger.kernel.org>; Sat, 05 Dec 2026 19:12:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796526744; x=1797131544; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
-        b=ZGHVuxm1QlWjAyTFbuanH/cm3SNXMRPl/ZTVoBjDOHXzW5tmdhl7BaQEjYwsRdnSrM
-         VD9KMsC7UQtG8avIiBEZxM3QHXrz2jCr8OEgRZPKzsakZI8FVPaN1mnN+1Stb9381+yN
-         xhjBbzz5wUyTAHb93DcYLSeVGDhOsqx3aLifwm30F/38+CJU6t+bE+WvLMNeS1lTmJZz
-         Xq5BgLJGdVu2mN9j5CdOS5384x016JYjsQjkFVv2/vybGHDOgW70er/ZHoyLIiaGK7Kt
-         l9cjrZ57vGpPw018SkyHCh8zE3r6HFWVtVYKWmxqFX/MgMPJfF4ONcwhRMbjOZK8Etbh
-         u6Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796526744; x=1797131544;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L4hN3RkbV3E7gnW8rPfMNppLM9apMnZ1YvjcdOVlV90=;
-        b=wAf73aMEqfv9EPMyW2VWtb2PiJ0z5BqiC7Pd2HhTCiYJQDiXBSoXxE8ZTXhRViXoIT
-         AYWcnUXBBLUneYfJuKq8kMNBdYYbA0t3gEEX7T3+KsS7TLzUZD/v/iJPaFvxtrj0fqyf
-         trH+7srEXtNX6RLocZtHUDOYmeMGwZ0czt2k08S8TPgnq0kWDUry2MjnR+fFJdHvO3QZ
-         Xtfxa6zV0g/itApwcqNLiea+s7pTJBp0f9D6ACRzj550lcxyfALaF8xDnXdKpfk+7qJu
-         23QvnyEWb60W408V3oCJdLBny3BtJyvZ3Ihe00oxN6asuIFP+rDW9Ln2HQ0RX3M+oR1G
-         HVAw==
-X-Forwarded-Encrypted: i=1; AL+hErF9ZvxT+VVPRBKp+ECeij2PlDO6YsfPaCng9Pd1cmDFbPNouUOHujyDh16Dr7BtPhCZ0zG1Kjw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ItA3GpavgGmWk0yRrm/5OuCiES5LnRpfsvOonWcFJTKyovpG8
-	KvYWKk7FvwdSYPvHPL4uvFO7GIL7wpzU3qyb/1tPsfuc7fqBiZ0wDfVL
-X-Gm-Gg: AZFdTZcur80JvLgzrz0dYupjgPz9wIl4akQVuZXOVn+ayzDY5sceeVsVE02+pbEGXd9
-	IEdx7/4usVNLaAZVfgI/tLF3rSnRyJ1OQfdgjUm5/3z6ngY/7QIppuiIXJ3rbo+KQKO2A62kEux
-	xDzx0p7V6OGoRlbpngpbqBq0nLWOUlmlywRqoiAeWrtexGnUVj8EYahxFRtjtkruxkSccWp4SMO
-	/7tox5YSay4q+/yNAsOymbmy6ynDGYcI4dgKpcXsKKWoqffAf2Otau0KU7lDgxdbx7/sohNVVSW
-	AE2nB3rFIouTgGB+/zP7ZAqHSUiKGU6N84lAKAzXriui/tR9+VoPQ0VoU46Y6DDj5NGWzMF2tir
-	inIl6o+Q5xuDy5HF+EKaRGl2aEn4prbyS+c80UgbA3GC7JIyk1zUQkGCZdmUsndsx6fk+heZzss
-	DTkmfL5OQG1G+p/onQk7tyn6OwT1WpRx70lPQCWA+2jCtYUl6Dx8N++EBQop/sy0WOCjXOmMB+n
-	QF6k0FaKvy36q0lt1Hrgg+agJVzdsM0H9bx9e60h5ciEy5cHirU71d72fw9nWEUq8qNVVIWPqmS
-	+QnekGO2KlmigRhRrh0wfQRgxnPH0qvj0l7ldBS79LYwUQ==
-X-Received: by 2002:a05:7022:150a:b0:14d:c7ae:85dd with SMTP id a92af1059eb24-1b5e6645a46mr1515038c88.7.1796526743903;
-        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
-Received: from dell (180-92-19-142.tlp.ne.jp. [180.92.19.142])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm19899995c88.3.2026.12.05.19.12.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 19:12:23 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] igc: clear tx_buffer_info on setup failure and check ring setup errors
-Date: Sun,  6 Dec 2026 11:12:15 +0800
-Message-ID: <20261206031215.2280320-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=kBv1naQ3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796526868; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oWHOD+HCU/lwQA6R9hIWYh1UbX7XJj9JdOM5NXanD9o=;
+ b=kBv1naQ321Kx00prN1RBn0TDAfsdXXhtIyZIefJbiipB9wNDgmQe0PAFbfORT0P2HoaQsr
+ lY5v3YXFOBjnCoYchS1P1eiGdrOW0jO6WcbIJXJ7ZJWzD3Cs8ERQyJO7ICxsyAz3mqx2KF
+ vFQ/cqd5fbre8uEjaElliYkyvcOJTzuL3ANVvXxxtG037CUTtv6Rjv6AJmS+h4tvK7p/2/
+ 0ikTJuV/Xn6IsN00JWfgCeEIqwvU26kltRtmH/kEtUImIVS219jggOgvv2F0kwYbgMvNyQ
+ 0HA3Lm+QDZDpBX+SFVFe5fH9EVXmB3ogirG2eOCF0zf1BIzN9Qm/5eg0kXhqfg==
+From: "Xin Tian" <tianx@yunsilicon.com>
+References: <20261126145715.70868-3-tianx@yunsilicon.com> <179579507051.3135.14726043842081189942@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>, 
+	<kuba@kernel.org>, <pabeni@redhat.com>, <jgg@ziepe.ca>, 
+	<leon@kernel.org>, <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>, <kerneljasonxing@gmail.com>
+Message-Id: <79203797-ecb6-41e9-918b-01ad3d44a770@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b14d312+dde9c5+vger.kernel.org+tianx@yunsilicon.com>
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+To: <netdev-bot+sashiko@kernel.org>
+Subject: Re: [PATCH v2 02/11] net/xsc: add doorbell and cmdq MMIO accessors
+Date: Sun, 6 Dec 2026 11:14:20 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,119 +66,164 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Received: from [127.0.0.1] ([183.193.56.225]) by smtp.feishu.cn with ESMTPS; Sun, 06 Dec 2026 11:14:25 +0800
+In-Reply-To: <179579507051.3135.14726043842081189942@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-In igc_setup_tx_resources(), if dma_alloc_coherent() fails after
-vzalloc() has allocated tx_ring->tx_buffer_info, the err path calls
-vfree(tx_ring->tx_buffer_info) without setting tx_ring->tx_buffer_info
-to NULL, unlike the symmetric error unwind in igc_setup_rx_resources().
+On 11/27/2026 11:57 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] xsc_arm_cq(xdev, cqn, next_cid, u8 solicited) in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c (lines 62-74) puts=
+=E2=80=A6
+> - [Low] All five doorbell writers in
+>    drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c call a full wmb()=
+=E2=80=A6
+> - [Low] The new file drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>    calls EXPORT_SYMBOL_GPL() four times (xsc_update_tx_db,=E2=80=A6
+>
+> --
+>
+> net/xsc: add doorbell and cmdq MMIO accessors
+>
+> This commit adds doorbell writers for TX/RX queues, CQs and EQs, along
+> with cmdq register accessors. They all operate on fixed offsets in the
+> device BAR. The helpers are declared in xsc_core.h, and the TX, RX and
+> CQ helpers are exported for use by other modules.
+>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c b/driver=
+s/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>> new file mode 100644
+>> index 0000000000000..5bd64be671646
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
+>> @@ -0,0 +1,148 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/* Copyright (C) 2024 - 2026, Shanghai Yunsilicon Technology Co., Ltd.
+>> + * All rights reserved.
+>> + */
+>> +
+>> +#include <linux/kernel.h>
+>> +#include <linux/pci.h>
+>> +
+>> +#include "common/xsc_core.h"
+>> +#include "common/xsc_reg.h"
+> [Severity: Low]
+> This isn't a bug, but should this file include <linux/export.h> directly?
+>
+> It uses EXPORT_SYMBOL_GPL() for xsc_update_tx_db(), xsc_update_rx_db(),
+> xsc_arm_cq() and xsc_update_cq_ci(). With W=3D2, the
+> check_missing_include_linux_export_h check in scripts/misc-check reports
+> this for the file:
+>
+>    EXPORT_SYMBOL() is used, but #include <linux/export.h> is missing
+>
+> The file builds today only because export.h is pulled in indirectly.
+>
+> [ ... ]
+Added the export.h include here and to the other files in the series that
+export symbols.
+>> +void xsc_update_tx_db(struct xsc_core_device *xdev, u32 sqn, u32 next_p=
+id)
+>> +{
+>> +	u32 db =3D FIELD_PREP(XSC_TX_DB_DATA0_NEXT_PID_MASK, next_pid) |
+>> +		 FIELD_PREP(XSC_TX_DB_DATA0_QP_ID_MASK, sqn);
+>> +
+>> +	/* Make sure that descriptors are written before
+>> +	 * updating doorbell record and ringing the doorbell
+>> +	 */
+>> +	wmb();
+>> +
+>> +	writel(db, xdev->bar + TX_DB_FUNC_MEM_ADDR);
+>> +}
+> [Severity: Low]
+> Is the explicit wmb() needed before writel() here? writel() already
+> orders earlier stores to normal and coherent DMA memory before the MMIO
+> store:
+>
+> include/asm-generic/io.h:writel() {
+> 	...
+> 	__io_bw();
+> 	__raw_writel((u32 __force)__cpu_to_le32(value), addr);
+> 	__io_aw();
+> 	...
+> }
+>
+> On arm64, __io_bw() is dma_wmb(), so the extra wmb() adds a dsb st to
+> every TX doorbell.
+>
+> xsc_update_rx_db(), xsc_arm_cq(), xsc_update_cq_ci() and
+> xsc_update_eq_ci() use the same wmb() plus writel() pattern. Once the
+> later "net/xsc: add the transmit path" and "net/xsc: add the receive
+> path" patches call these helpers, they are on the hot path.
+> xsc_update_cmdq_req_pid() uses a plain writel(), so the barrier usage in
+> this file is also inconsistent. The code is unchanged at the end of the
+> series.
+>
+> The comments don't seem to match the code either:
+>
+> - The TX/RX comments mention "updating doorbell record".
+> - xsc_arm_cq() mentions "the doorbell record in host memory".
+> - Only a single MMIO word is written, and there is no doorbell record
+>    in host memory.
+> - xsc_update_cq_ci() and xsc_update_eq_ci() say "make sure val write to
+>    memory done", but there is no val variable.
+>
+> For the CQ/EQ consumer index updates, the intent may be that the
+> CQE/EQE loads finish before the device can reuse the entry. wmb() only
+> orders stores, so would a different barrier be needed there?
 
-Additionally, igc_request_irq() ignores the return values of
-igc_setup_all_tx_resources() and igc_setup_all_rx_resources() when falling
-back from MSI-X to MSI interrupts. If ring allocation fails partway
-through, igc_request_irq() proceeds without aborting and returns success
-or unwinds into __igc_open()'s err_req_irq label (or a later
-igc_close()), which invokes igc_free_all_tx_resources() and
-igc_free_all_rx_resources():
-
-1. Calling igc_free_tx_resources() on the failed Tx ring enters
-   igc_disable_tx_ring() -> igc_clean_tx_ring(), triggering a vmalloc
-   use-after-free in memset(tx_ring->tx_buffer_info, ...), a
-   NULL-pointer dereference in memset(tx_ring->desc, ...), and a double
-   vfree():
-
-     BUG: KASAN: vmalloc-out-of-bounds in igc_clean_tx_ring
-     Write of size 32768 at addr ...
-     Call Trace:
-      __asan_memset
-      igc_clean_tx_ring
-      igc_free_tx_resources
-
-2. Calling igc_free_rx_resources() on an Rx ring whose setup already
-   failed (or was rolled back by igc_setup_all_rx_resources()) invokes
-   xdp_rxq_info_unreg() again on a ring already in
-   REG_STATE_UNREGISTERED, triggering WARN() in
-   xdp_rxq_info_unreg_mem_model().
-
-Clear tx_ring->tx_buffer_info to NULL after vfree() on the error path of
-igc_setup_tx_resources(), make igc_free_tx_resources() and
-igc_free_rx_resources() safe for re-entry when buffer_info and desc are
-both NULL (checking xdp_rxq_info_is_reg() before unregistering XDP
-state), and check the return values of igc_setup_all_tx_resources() and
-igc_setup_all_rx_resources() in igc_request_irq().
-
-Fixes: 13b5b7fd6a4a ("igc: Add support for Tx/Rx rings")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Compiled drivers/net/ethernet/intel/igc/igc_main.o with W=1 on x86_64
-(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN
-QEMU guest via failing dma_alloc_coherent() in both
-igc_setup_tx_resources() and igc_setup_rx_resources() followed by
-igc_free_tx_resources() and igc_free_rx_resources(): before this fix,
-KASAN reports a vmalloc out-of-bounds write and null-ptr-deref in
-igc_clean_tx_ring() followed by a vfree() warning; after this fix,
-10/10 iterations unwind cleanly on both Tx and Rx paths with
-tx_buffer_info == NULL, rx_buffer_info == NULL, and 0 KASAN, BUG, or
-WARNING diagnostics.
-
- drivers/net/ethernet/intel/igc/igc_main.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3cbe..8dd5a7196 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -281,6 +281,9 @@ static void igc_clean_tx_ring(struct igc_ring *tx_ring)
-  */
- void igc_free_tx_resources(struct igc_ring *tx_ring)
- {
-+	if (!tx_ring->tx_buffer_info && !tx_ring->desc)
-+		return;
-+
- 	igc_disable_tx_ring(tx_ring);
- 
- 	vfree(tx_ring->tx_buffer_info);
-@@ -384,6 +387,7 @@ int igc_setup_tx_resources(struct igc_ring *tx_ring)
- 
- err:
- 	vfree(tx_ring->tx_buffer_info);
-+	tx_ring->tx_buffer_info = NULL;
- 	netdev_err(ndev, "Unable to allocate memory for Tx descriptor ring\n");
- 	return -ENOMEM;
- }
-@@ -501,9 +505,14 @@ static void igc_clean_all_rx_rings(struct igc_adapter *adapter)
-  */
- void igc_free_rx_resources(struct igc_ring *rx_ring)
- {
--	igc_clean_rx_ring(rx_ring);
-+	if (rx_ring->rx_buffer_info || rx_ring->desc)
-+		igc_clean_rx_ring(rx_ring);
- 
--	xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
-+	if (xdp_rxq_info_is_reg(&rx_ring->xdp_rxq))
-+		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
-+
-+	if (!rx_ring->rx_buffer_info && !rx_ring->desc)
-+		return;
- 
- 	vfree(rx_ring->rx_buffer_info);
- 	rx_ring->rx_buffer_info = NULL;
-@@ -6150,8 +6159,12 @@ static int igc_request_irq(struct igc_adapter *adapter)
- 		err = igc_init_interrupt_scheme(adapter, false);
- 		if (err)
- 			goto request_done;
--		igc_setup_all_tx_resources(adapter);
--		igc_setup_all_rx_resources(adapter);
-+		err = igc_setup_all_tx_resources(adapter);
-+		if (err)
-+			goto request_done;
-+		err = igc_setup_all_rx_resources(adapter);
-+		if (err)
-+			goto request_done;
- 		igc_configure(adapter);
- 	}
- 
--- 
-2.53.0
+Dropped all five. writel() already orders prior writes, same as idpf.
+The stale doorbell-record / "val" comments go with them, and with no wmb
+left in the file.
+For the CQ/EQ CI doorbells the wmb() ordered nothing: it can't order the
+CQE reads, and there are no stores to order. The read side is handled by
+the dma_rmb() after the ownership check in the poll loops.
+> [ ... ]
+>
+>> +void xsc_arm_cq(struct xsc_core_device *xdev, u32 cqn, u32 next_cid,
+>> +		u8 solicited)
+>> +{
+>> +	u32 db =3D FIELD_PREP(XSC_CQ_DB_DATA0_NEXT_CID_MASK, next_cid) |
+>> +		 FIELD_PREP(XSC_CQ_DB_DATA0_CQ_ID_MASK, cqn) |
+>> +		 FIELD_PREP(XSC_CQ_DB_DATA0_ARM, !!solicited);
+> [Severity: Medium]
+> Is the solicited argument meant to set the bit named
+> XSC_CQ_DB_DATA0_ARM?
+>
+> The peer helper xsc_update_eq_ci() sets XSC_EQ_DB_DATA0_ARM from an arm
+> argument. Its callers in eq.c pass 1 to arm the EQ at the end of
+> xsc_eq_int() and at EQ creation, and 0 for intermediate CI updates.
+>
+> Later in the series, every caller of xsc_arm_cq() passes 0. The re-arm
+> after NAPI completion does this:
+>
+> xsc_cq_notify_hw_rearm()
+>      xsc_arm_cq(cq->xdev, cq->xcq.cqn, cq->wq.cc, 0);
+>
+> So does the initial arm at CQ creation in net/main.c:
+>
+>      xsc_arm_cq(pcq->xdev, pcq->xcq.cqn, pcq->wq.cc, 0);
+>
+> If BIT(31) is the arm enable bit, as the macro name suggests, do the
+> CQs ever get armed? Completion interrupts would then stop after the
+> first napi_complete_done(), and the RX/TX datapath would stall.
+>
+> Another reading is that any write to DB_CQ_FUNC_MEM_ADDR arms the CQ,
+> and BIT(31) only selects solicited-only notification. In that case,
+> should the macro be renamed so the exported prototype, the
+> implementation and the EQ helper agree on what this bit means?
+The write always arms the CQ, the bit only picks arm-next vs
+arm-solicited, so behavior is fine. Added a comment to make that clear.
