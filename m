@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640007;
-	b=RyeTBfkXYneY12E4bbKey2LV5JcqUsJrPNfgVvEep0P4/NS9slN/lB3W1EColj/dsz9g
-	 pYZIkt8kRd3QIavB3mV0JUGEMXIorg2+GqWwEX8PDdDFSISlfybrJ5J7QsP/lbunpeIYe
-	 74zp1l1amdCrl4NKD0o0Z8FF9evt6MWgJxwN4uGLKyh7vbT8jrKjSwnaSuHDEG0uOgXQZ
-	 sQkfQfRx4pCosI7N1iTVY5bvdx3oC4SkIwu2kwyc62vkgZcQJcHBF2IY9DJfTykIMp12M
-	 YWskWkQVTdq9Pb7njRYOWhsRb+sJVQjtWNDz3vOnCa5t1fvV9SFEVvT97Ho1scgam1g==
+	t=1796640157;
+	b=ipQJzIrND1DIb3Pl3NgR8gr6ghjBdHcGkBmgcioESNWBRsWwu7N6G4GJMCVrKtZ9epLc
+	 dJO/7ELRFosuxrXMOTxDQJvx5LrDl4MCEF6cjK4Ysu4RCIzq/EdHb4QlsuR/QXHxLlwqV
+	 p9zdleUP6R8zZlUCDoqEjcb6G5UTI3HzCBNkl0vCUrN4QNM1H+1DTw4UaJRfoHKCMeXVY
+	 06K4J2GFHUZQTwjzaqruwj/dkiDJnzLUyXohM/XNYkGwdcAGMbaHFa+YYyPFK8KwvmPSL
+	 QJ8aJGdYGoUwTHbJVf+fnWMXEc61rOjAUzGGnVti6DcgKDGLg7nlY6tD7ajNNGzZTFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640007;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=jNfY7VmFUT1KVbPVr7mbaajaERQ3rZmVJ9xjh5UOcvQ=;
-	b=HIfyfiAMbUG5Aiz7RbsomhTAPWyBntIKYxNk2lQJrNXoaLDIQTwUchHwVjjQ5d1QPNPs
-	 ZC74QRAqYcxEAX1gcWneR+GfgtQeuXDlVBDLPP3szNnNmillA7muaO5MeUyCKxT13sFNp
-	 pd5yI/QEBG2reXrvT79dH6O28VAQ5vHs2Pcn/wbcf2f5CW9rs2V7gna9qquf9/+J9LbBq
-	 CKw5skv5vTBg84XPhLOT0h1K+EvgwcNShgQrNHyIQ+53EsZPe/AhIu8WEHt20SytB++ou
-	 be9nroPLvP2UgeFbJ3epFCSB3hIV614eFLzGWfcDtma4cRQLqz5fXB2p4xd+dKO1heQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640157;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RoNOE9NxVfYqYaR3hN4DjcJ0NngiAGTvKlxCKfN60j0=;
+	b=qx9i2bsUd6xR0ayJjWLvst9Qymf8unpVF6xqhW9R4iNZKkms0LnfiAsfJ23dAeOeHgxW
+	 J0e7qr1m22S92E1rEbBL5FyngksrsMXiRMfHNOTRsB8D1JSXUr7sXe+6YLz/BSNQjMpI5
+	 bMdm6yT0cl3AYkqcBqmGO4h0hwomCDoRO+BU89DwY/bI+Wrsi0EVxAgYQPSMe7pXsjO3x
+	 GoAOR3tfdppaVijWzAtOHtJ31jGBNscJJledMyVI7GT0HmLGjA+Edf3+A4OZQoOK6Ymux
+	 H+gODyJxbXJI8agvE28NRgmQ0aP0U3Bm/rqRoiQU4Dc5ShugW68YF2GrAL+pW9zSORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTb0l5pF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xibmaVxY;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8FD606A335;
-	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB95606A31D;
+	Mon,  7 Dec 2026 10:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTb0l5pF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633FE1F00A07;
-	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796640007;
-	bh=jNfY7VmFUT1KVbPVr7mbaajaERQ3rZmVJ9xjh5UOcvQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bTb0l5pF9KgF2dkPlTzSrE5HU4XiluGmuW7O/FnPoi46wnIL+8GFFQ3rlJRuJPZYL
-	 xhorBEjCqogZ5qQBP1+aOj8jpZD4f1FQBXYF3K1MJmrpgZqTMoFOjPejqSxso4SG1W
-	 c9rbZ5wnHkQGIy3eW1dhK1Nz7s46BQzYTNNihm/0KOEPrOEQwxRsqZZzO/MH5YTWf/
-	 HjLGfA+gYVwONgGuj4Fhzu/y1fdweFaRNY7muTVcaDIWAz5rNJz+H3EMAY3VQ9pP+n
-	 OvXAn6LJfO1xC2c/4O9pp2tdUY8ym3evHZ+/q42JBmR50++XIwXNqaSxeSTZ0s74Vf
-	 eVDxs6X9A2lEQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A993808236;
-	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xibmaVxY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796640157; x=1828176157;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=N+pVAPdzM1lpB6tAq1IMU09Aty9RwTUEphvQH72h3JE=;
+  b=xibmaVxYy4fe71YMFo6B2PU3ZSFsalAieseDYKdV5TVRsawJVg2LZ5mH
+   a1Llx5ywSzB8yFYy3EaeNF5jYCC7qQSKqWz/UMc9WMIBL19acAhfYILos
+   YzKmOhCajqODAjKlfALVdzfl6zZSTp5laqzxUACmcYbMF47eZZARZBrMl
+   16ervt7wn1B52Ky31bm4JKuYi+CoUKFn+fJBzUNdLO5r1XQxY+RxdYag2
+   fssWdBkel25TysWBNLnGmiUfJmMz1a/7L4dH/IamHyBOsmUkk2Yyh3Gcp
+   xJqkoDyA2w65oZzBs83Yy9L5cs3TjlAlKaoM+BJDV61bRI27020SmM2Uq
+   A==;
+X-CSE-ConnectionGUID: AmrMDDmqRdeSMs1ugzOIug==
+X-CSE-MsgGUID: v7UXU5tpRa6CVNwo7o1uEA==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="66555778"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:42:36 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 03:42:35 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 03:42:33 -0700
+Date: Mon, 7 Dec 2026 11:42:32 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Ziheng Wei <zihengw03@163.com>
+CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
+ . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH net] net: lan966x: defer vcap deinit until after ports
+ and debugfs teardown
+Message-ID: <20261207104232.qwu2ux4ygueycawg@DEN-DL-M70577.microsemi.net>
+References: <20261205074426.84167-1-zihengw03@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,58 +83,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/5] net: ethernet: ti: am65-cpsw: Add
- 10GBASE-R/XFI support for J784S4
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179664000615.3564770.4703499822737357825.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 10:40:06 +0000
-References: 
- <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
-In-Reply-To: 
- <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
-To: Leonardo Costa <leoreis.costa@gmail.com>
-Cc: vkoul@kernel.org, rogerq@kernel.org, neil.armstrong@linaro.org,
- mani@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, c-vankar@ti.com, s-vadapalli@ti.com,
- nora.schiffer@ew.tq-group.com, matheus.barbosa@toradex.com,
- linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, leonardo.costa@toradex.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261205074426.84167-1-zihengw03@163.com>
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Mon, 30 Nov 2026 08:02:42 -0300 you wrote:
-> This patch series adds support for the 10GBASE-R network protocol over
-> XFI for the TI J784S4 SoC family. The J784S4 has a CPSW9G with support
-> for USXGMII/XFI on ports 1 and 2.
+> In lan966x_remove(), lan966x_vcap_deinit() destroys ctrl->lock and frees
+> lan966x->vcap_ctrl before lan966x_cleanup_ports() unregisters the netdevs
+> and before debugfs_remove_recursive() tears down the vcap debugfs entries.
+> Unregistering a port with active TC flower rules, or concurrent TC, PTP,
+> or debugfs accesses, can dereference the freed vcap_ctrl pointer.
 > 
-> The patches introduce the following changes:
+> Move lan966x_vcap_deinit() after lan966x_cleanup_ports(),
+> lan966x_ptp_deinit(), and debugfs_remove_recursive(), and clear
+> lan966x->vcap_ctrl before freeing it.
 > 
->  - Patch 1: Make phy-gmii-sel accept 10GBASE-R using the shared
->    USXGMII/XFI encoding, and enable it for J784S4.
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
 > 
-> [...]
+> Fixes: b053122532d7 ("net: lan966x: Add initial VCAP")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Here is the summary with links:
-  - [net-next,1/5] phy: ti: gmii-sel: Add 10GBASE-R mode for J784S4
-    https://git.kernel.org/netdev/net-next/c/1182ca9352bf
-  - [net-next,2/5] net: ethernet: ti: am65-cpsw: advertise asymmetric pause support
-    https://git.kernel.org/netdev/net-next/c/b2f020d7d7b9
-  - [net-next,3/5] net: ethernet: ti: am65-cpsw: Add 10GBASE-R support
-    https://git.kernel.org/netdev/net-next/c/cf21641edfa8
-  - [net-next,4/5] net: ethernet: ti: am65-cpsw: Add PCS for 10GBASE-R ports
-    https://git.kernel.org/netdev/net-next/c/ce4a0fb3b210
-  - [net-next,5/5] net: ethernet: ti: am65-cpsw: Enable 10GBASE-R/XFI mode for J784S4 CPSW9G
-    https://git.kernel.org/netdev/net-next/c/f1960285c9f7
+Hi Ziheng,
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thanks for the patch.
 
+The init/deinit/remove path of lan966x has several problems, and the
+vcap teardown order is only one of them. Fixing it properly needs a
+rework of the whole path rather than moving a single call, and I have
+already started on that work.
 
+So I would rather not take single fixes in this area for now.
+
+pw-bot: reject
