@@ -1,71 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646426;
-	b=YTq7WtRrB4ELp+tNkb3Ug3sr8l+/esNV5eckEF3zSv6h4nNQniPUY7HRTPITg75lJ6+k
-	 c5lrx7mFZYCJFdh3zUBmhal1llSYeYzuL/+dSSKHoOch3RpWv6XGJwYkAnytIY5L52Swb
-	 okyUAtp7D0mZ6UUWV3JcFhc+WBBzOJC2F+dtwYxXtiVhRmtUeIDDyF16NPXH3pqDqWR01
-	 ZdUi23nPDf2gfTl8HUOgyG80crDw8MWEUeadrudVNN5f72hofjIQu00gi4jKsPIdbqoZx
-	 YXXsPbHJy1IkeH/SDf1JnS2zPqk6dOUWzkotQf19gNrn1S3J+Q6GxUF3dIIYAMm89UQ==
+	t=1796646428;
+	b=fyjvw3QSi2B6RgthsVuW073NaI+zq2mp0siCMBfySsdFXfEa94t36wjBUD3qz/LcOmR2
+	 VAzZC9nHU2mjg4ZIEaXxrbv3w0hGT657tRs+O683Cn976I4lAqxXjWb5+jm0CeDBWzGRP
+	 r99K9JgkQh9KYag0/jKdQjDyO274n1czwKxEGT8YmDg31z6MHQ4knLyWCMRjuUqIjJu7l
+	 cVRhTiDScRhFG36QhL2AWG4Qx4d6gV/Je9JPgUNcff77JY9WsRWHcm+jVwHNBi+OUUikG
+	 o+rX/vyZkRkzBuySYeIccu1uYoIoE1wrmQfQwF9So8dzAVanx/h6eh3Om2yvNVzeR6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646428;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=WO/N/vcE6a+IaL0x0H6buZe6O5/U1QpQ1iSLW+NU2SY=;
-	b=iEPgyOzJHMOO0R31kaXvhbeJFfiwbakglKseETGENRHuiD4obrw92r7A/0lJczxeqSdL
-	 84Fc6nYI0LjCADu5d8Qbz1M4oe/QOTit8WPxaULXoG27cBUU3ntEQJhsDWwdQVzaOtqJS
-	 LgIvoUPZMaSMNj1VlRq601K+fs58d4fV8SACMRzS7ZaOcYC/JcfUJCaQVcNH3l0zheA1o
-	 rSTXEw50OI3hoPT5rl62c1ib3W3Zjwm2Na19X6Ir+z5HkE1lBotJ6F3XMKVvnVAwN/toH
-	 Tab3+7FPZR1Mm+MmV0seYnootnOPsC2ebvlacXCm0YCba9mfpkU/+G+rfb6lF6++C3A==
+	bh=GiuIzFIoiX0Ao98o/nqMGZlwPp3/IdIVid8dvXkaB/A=;
+	b=Mw023p7sOmYRW+lrAgNY1yQj/lwZfDnGtPBBWqKO6D1bxpguuxtKhnhqPBx85hQ3v/Ai
+	 XCvhTIEihO0SZ7iPz4ezYtFsMsRhKqHTstKErkMOCgIWbIwPD8UI+nVllyw1mXKtxO3o8
+	 HIzx64i0QqvKqaPWSYbo2xn7j/wAMv+4znWU+tk3ODxEKrfLqbVHjMkqIep6LSfnHRfvg
+	 b5Sqq8QevSXkZEnkoeSEtco9NxhDGsv4+1nF+S9uXp9R6mdnu9bN0ODvpHUG0pTbQCmxB
+	 l+Vnaupqk12gnhyBLZDK+FVMN6XRLoAdcYATS4NvZHnbEJ9KBgFTVXZ9502v/tvQmgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Gij68dip;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZuCkQWLG;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5978D606A338
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5978D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB578606A32F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:27:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB578606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Gij68dip
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZuCkQWLG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796646425; x=1828182425;
+  t=1796646436; x=1828182436;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=2lJziclyXnxZfsiuFRmvy944+gsEnLzh5w1+qNo7dxI=;
-  b=Gij68dip3isCi06HDbEL2HBTht5N6mtM+RFKl8pgs8e/YMIcO7XBBq/k
-   rv/ExpnNwyyB2fh5PL19UXUDfbvnfNyPTFJeP0fs72mkh8IEjctSKs2yy
-   hY0XBVVzbMM+7lDwuPrIozywr6K7ixwOE55I6UtWYZlyei+LLePoOk4/U
-   ZqmFMJ44GNdV1oZGfgXVW5DshxljaXB2FRwQldsLc/leTqXNybueYIePn
-   QWWdquRUji8CpfyIZRSCMHOF89udfC/MIpymLdQG32KaIkCeuRzqkWDT4
-   qk+LhsdH6CPT1WdYss4GmlwmPmCKBIsrD2ek47sFwpXSVUEeXfte/GxE6
+  bh=ANHg1ulJ+cKtxHCFCpF/tK8f7oWX99/bUhGl2OIDVzo=;
+  b=ZuCkQWLGkgfK4my5ySfVfFfX6j8wNgw3hthiFzrcmLNM+OkqQi4bHv5u
+   7Rmzm0akU9bT124Uv1OrPNssPdAADlMCj3HPFEBHuHzLnIMXyEf/bCFCf
+   GiWVb6njr5H5ptzHaKjqxCdGBfXKO8RZnhZis2SKMr2wx+izN5BV8lhY7
+   39Zzmk/Fkhm8o4Vjs22sWLPJjvVGWouE0gB0u/grmGoMUfoTCV/UsLzYz
+   RroeyX4x7RPKnDqflUjEd9e0b014bGQiK0crsI+v1+bb1mkB11x2k8k3A
+   yX72cObt8+j2Ax6A7uFli3L7QlldoSZ4akAIqQetkGChle7sREJv1Uby9
    g==;
-X-CSE-ConnectionGUID: h3mdb5ELSLGWNiDpMzvFtw==
-X-CSE-MsgGUID: elkNVvhwQBm0Aj0luPPHSg==
+X-CSE-ConnectionGUID: u6IqONudTkWo46bjjD6LUQ==
+X-CSE-MsgGUID: dvOI0v+ISbebOJ7a+a7NgQ==
 X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="298964800"
+   d="scan'208";a="67557639"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 05:27:04 -0700
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 05:27:16 -0700
 Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 7 Dec 2026 05:27:03 -0700
+ 15.1.2507.58; Mon, 7 Dec 2026 05:27:06 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
  (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 7 Dec 2026 05:27:01 -0700
+ Transport; Mon, 7 Dec 2026 05:27:04 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-Date: Mon, 7 Dec 2026 13:26:22 +0100
-Subject: [PATCH net-next 7/9] net: sparx5: track IPv4 and IPv6 FIB entries
+Date: Mon, 7 Dec 2026 13:26:23 +0100
+Subject: [PATCH net-next 8/9] net: sparx5: trap tracked FIB entries to the
+ CPU
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,7 +78,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207-sparx5-l3-fib-tracking-v1-7-bb83dbbff918@microchip.com>
+Message-ID: <20261207-sparx5-l3-fib-tracking-v1-8-bb83dbbff918@microchip.com>
 References: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
 In-Reply-To: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
 To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
@@ -90,888 +91,527 @@ CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
 	<jensemil.schulzostergaard@microchip.com>
 X-Mailer: b4 0.15-dev
 
-Register a FIB notifier and keep a software copy of the routes the
-hardware may later offload. Each route is tracked as a FIB entry, keyed
-by prefix, prefix length and table, holding a reference to the kernel
-fib_info, or for IPv6 to every sibling fib6_info of a multipath route.
+Program an LPM VCAP rule for every tracked FIB entry. The rule is an ARP
+entry action with an all-zero MAC, which the chip treats as a redirect to
+the CPU.
 
-Every route from the main and local tables is tracked, of any type and
-whatever its egress device, including routes through a nexthop object.
-The hardware has one flat LPM table, so a prefix without a rule of its
-own is decided by whichever shorter rule covers it. Tracking every route
-lets each prefix get a rule, and a route the switch cannot forward is
-trapped to the CPU, as mlxsw and prestera do. IPv6 multicast and
-link-local prefixes are ignored. IPv6 source-specific routes are ignored
-as well, since the key has no source prefix and such a route would
-collide with the plain route for the same destination.
+Local routes trap so that traffic addressed to the device reaches it
+even when a default route is configured. Prohibit and unreachable routes
+trap so the kernel can answer with the right ICMP error, and blackhole
+routes so the kernel drops the traffic. Unicast routes trap as well:
+forwarding through a nexthop is not offloaded yet, so the kernel
+forwards these frames, and for a directly connected subnet it resolves
+the neighbour on the chip's behalf. An IPv4 route with a DSCP selector
+traps too, since the rule cannot match on DSCP, and so does a route of
+any other type, such as throw, which the kernel resolves through the
+next policy rule.
 
-FIB events arrive in atomic context, so they are deferred to the ordered
-router workqueue, holding the fib_info for as long as the work is
-queued. IPv6 appends and partial deletes are merged into the tracked
-sibling list.
+Every rule is the same trap, so a replaced route keeps the rule it has. A
+route whose rule cannot be installed is no longer tracked, and the kernel
+keeps routing it. It has no rule, so its traffic falls to the covering
+rule. The warning for such a route is rate limited.
 
-No LPM rule is programmed yet. With routing enabled and no rule for a
-prefix, the lookup misses and the frame is redirected to the CPU on
-CPU_UC_FAIL_QU, so the kernel keeps routing every frame in software.
+IPv6 link-local traffic is trapped with a fe80::/10 rule of its own, so a
+link-local destination is never caught by a covering route that does not
+trap. The rule is installed at router init, before the FIB notifier is
+registered, so routes cannot take its place in the LPM VCAP.
+
+A prefix present in both the main and the local table gets a rule for each.
+Both trap, so whichever rule the lookup hits, the frame reaches the CPU.
 
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 ---
- .../net/ethernet/microchip/sparx5/sparx5_main.h    |   3 +
- .../net/ethernet/microchip/sparx5/sparx5_router.c  | 703 ++++++++++++++++++++-
- 2 files changed, 704 insertions(+), 2 deletions(-)
+ .../net/ethernet/microchip/sparx5/sparx5_main.h    |   7 +
+ .../net/ethernet/microchip/sparx5/sparx5_router.c  | 306 ++++++++++++++++++++-
+ 2 files changed, 303 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_main.h b/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
-index 357fe0d46178..2826202b5c31 100644
+index 2826202b5c31..46261b8fec88 100644
 --- a/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
 +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_main.h
-@@ -582,12 +582,15 @@ void sparx5_rr_bridge_vlan_clear(struct sparx5 *sparx5,
+@@ -580,6 +580,11 @@ void sparx5_rr_legs_reconcile_schedule(struct sparx5 *sparx5);
+ void sparx5_rr_bridge_vlan_clear(struct sparx5 *sparx5,
+ 				 const struct net_device *bridge, u16 vid);
  
++struct sparx5_rr_hw_route {
++	u32 vrule_id;
++	bool vrule_id_valid;
++};
++
  struct sparx5_router {
  	struct sparx5 *sparx5;
-+	struct notifier_block fib_nb;
- 	struct notifier_block inetaddr_nb;
- 	struct notifier_block inetaddr_valid_nb;
- 	struct notifier_block netdevice_nb;
+ 	struct notifier_block fib_nb;
+@@ -589,6 +594,8 @@ struct sparx5_router {
  	struct notifier_block inet6addr_nb;
  	struct notifier_block inet6addr_valid_nb;
-+	struct rhashtable fib_ht;
+ 	struct rhashtable fib_ht;
++	struct sparx5_rr_hw_route link_local; /* Trap all link-local traffic. */
++	struct net_device *port_dev; /* For VCAP API. */
  
-+	struct list_head fib_list; /* All fib entries, for teardown */
+ 	struct list_head fib_list; /* All fib entries, for teardown */
  	struct mutex lock; /* Global router lock for all shared data. */
- 
- 	struct workqueue_struct *sparx5_router_owq;
 diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-index 068bf8c71b78..2c065e21767d 100644
+index 2c065e21767d..0e789d85b802 100644
 --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
 +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
-@@ -10,8 +10,12 @@
- #include <linux/inet.h>
- #include <linux/inetdevice.h>
- #include <linux/list.h>
-+#include <linux/rhashtable.h>
- #include <net/addrconf.h>
-+#include <net/fib_notifier.h>
-+#include <net/ip6_fib.h>
- #include <net/ipv6.h>
-+#include <net/nexthop.h>
+@@ -19,6 +19,8 @@
  
  #include "sparx5_main.h"
  #include "sparx5_port.h"
-@@ -21,10 +25,40 @@
-  * 1) Router legs, which correspond to IP interfaces. They can have multiple IPs
-  *    attached and are associated with a VLAN, and are identified in hardware
-  *    by their VMID.
++#include "sparx5_vcap_ag_api.h"
++#include "sparx5_vcap_impl.h"
+ 
+ /* The main routing objects are
+  *
+@@ -30,9 +32,24 @@
+  *    > ip route add 6.6.0.0/16 nexthop via 1.0.10.10
+  *    creates a fib entry for 6.6.0.0/16. Every route in the main and
+  *    local tables gets a fib entry.
 + *
-+ * 2) Fib entries, which correspond to entries in the routing table.
-+ *    > ip route add 6.6.0.0/16 nexthop via 1.0.10.10
-+ *    creates a fib entry for 6.6.0.0/16. Every route in the main and
-+ *    local tables gets a fib entry.
++ * Every fib entry owns one rule in the VCAP LPM, used for UC IPv4 and IPv6
++ * routing. HW picks the match found at the highest address in the VCAP LPM.
++ * To ensure the longest prefix match we make sure to order the entries
++ * according to mask length, with longer masks at higher addresses.
++ *
++ * A rule is an ARP entry action. If the DMAC written to HW is all zero, the
++ * chip will trap the frame, redirecting it to the CPU.
++ *
++ * IPv6 link-local traffic is explicitly trapped. Only frames that matched an
++ * ingress router leg reach the LPM lookup at all, which the leg base MAC
++ * together with ANA_L3_VLAN_CFG.VLAN_RLEG_ENA and
++ * ANA_L3_RLEG_CTRL.RLEG_IP6_UC_ENA decide, so link-local traffic switched
++ * inside a VLAN is not affected.
   */
  
  #define SPARX5_RLEG_USE_GLOBAL_BASE_MAC	2
++#define SPARX5_LINK_LOCAL_PREFIX_LEN	10
  
-+struct sparx5_rr_fib6_entry_info {
-+	struct fib6_info **rt_arr;
-+	unsigned int nrt6;
-+};
-+
-+enum sparx5_rr_l3_version {
-+	SPARX5_IPV4 = 0,
-+	SPARX5_IPV6,
-+};
-+
-+struct sparx5_rr_fib_info {
-+	union {
-+		struct fib_entry_notifier_info fen4_info;
-+		struct sparx5_rr_fib6_entry_info fe6_info;
-+	};
-+	enum sparx5_rr_l3_version version;
-+};
-+
-+struct sparx5_fib_event_work {
-+	struct work_struct work;
-+	struct sparx5_rr_fib_info fi;
-+	struct sparx5 *sparx5;
-+	unsigned long event;
-+};
-+
- struct sparx5_rr_router_leg {
- 	struct net_device *dev;
- 	netdevice_tracker dev_tracker;
-@@ -36,6 +70,27 @@ struct sparx5_rr_router_leg {
- 	bool vlan_present;
+ struct sparx5_rr_fib6_entry_info {
+ 	struct fib6_info **rt_arr;
+@@ -78,6 +95,24 @@ struct sparx5_iaddr {
+ 	enum sparx5_rr_l3_version version;
  };
  
-+struct sparx5_iaddr {
-+	union {
-+		__be32 ipv4;
-+		struct in6_addr ipv6;
-+	};
-+	enum sparx5_rr_l3_version version;
++/* Order longer prefixes at high addresses. */
++static u32 sparx5_rr_lpm_prio(u32 prefix_len)
++{
++	return 128 - prefix_len;
++}
++
++static u16 sparx5_rr_lpm_proto(const struct sparx5_iaddr *addr)
++{
++	return addr->version == SPARX5_IPV4 ? ETH_P_IP : ETH_P_IPV6;
++}
++
++enum sparx5_rr_fib_type {
++	SPARX5_RR_FIB_TYPE_TRAP,
++	SPARX5_RR_FIB_TYPE_UNICAST,
++	SPARX5_RR_FIB_TYPE_PROHIBIT,
++	SPARX5_RR_FIB_TYPE_UNREACHABLE,
 +};
 +
-+struct sparx5_rr_fib_key {
-+	struct sparx5_iaddr addr;
-+	u32 prefix_len;
-+	u32 tb_id; /* Routing table type: RT_TABLE_* */
-+};
-+
-+struct sparx5_rr_fib_entry {
-+	struct sparx5_rr_fib_key key;
-+	struct rhash_head ht_node; /* Router member */
-+	struct list_head fib_node; /* Router member, all fib entries */
-+	struct sparx5_rr_fib_info fi;
-+};
-+
- static void sparx5_rr_schedule_work(struct sparx5 *sparx5,
- 				    struct work_struct *work)
- {
-@@ -48,6 +103,96 @@ void sparx5_rr_legs_reconcile_schedule(struct sparx5 *sparx5)
- 		sparx5_rr_schedule_work(sparx5, &sparx5->router->legs_work);
+ struct sparx5_rr_fib_key {
+ 	struct sparx5_iaddr addr;
+ 	u32 prefix_len;
+@@ -86,8 +121,10 @@ struct sparx5_rr_fib_key {
+ 
+ struct sparx5_rr_fib_entry {
+ 	struct sparx5_rr_fib_key key;
++	enum sparx5_rr_fib_type type;
+ 	struct rhash_head ht_node; /* Router member */
+ 	struct list_head fib_node; /* Router member, all fib entries */
++	struct sparx5_rr_hw_route hw_route;
+ 	struct sparx5_rr_fib_info fi;
+ };
+ 
+@@ -132,6 +169,19 @@ static int sparx5_rr_fib_info_nhs(struct sparx5_rr_fib_info *fi)
+ 	}
  }
  
-+static void sparx5_rr_fib_info_init(struct sparx5_rr_fib_info *fi,
-+				    enum sparx5_rr_l3_version version)
-+{
-+	fi->version = version;
-+
-+	switch (version) {
-+	case SPARX5_IPV4:
-+		fi->fen4_info.fi = NULL;
-+		return;
-+	case SPARX5_IPV6:
-+		fi->fe6_info.nrt6 = 0;
-+		fi->fe6_info.rt_arr = NULL;
-+		return;
-+	}
-+}
-+
-+static int sparx5_rr_fib_info_nhs(struct sparx5_rr_fib_info *fi)
++static u8 sparx5_rr_fib_info_type(struct sparx5_rr_fib_info *fi)
 +{
 +	switch (fi->version) {
 +	case SPARX5_IPV4:
-+		return fib_info_num_path(fi->fen4_info.fi);
++		return fi->fen4_info.type;
 +	case SPARX5_IPV6:
-+		return fi->fe6_info.nrt6;
++		return fi->fe6_info.rt_arr[0]->fib6_type;
 +	default:
 +		WARN_ON(1);
-+		return 0;
++		return RTN_UNSPEC;
 +	}
 +}
 +
-+static u32 sparx5_rr_fib_info_tb_id(struct sparx5_rr_fib_info *fi)
-+{
-+	switch (fi->version) {
-+	case SPARX5_IPV4:
-+		return fi->fen4_info.tb_id;
-+	case SPARX5_IPV6:
-+		return fi->fe6_info.rt_arr[0]->fib6_table->tb6_id;
-+	default:
-+		WARN_ON(1);
-+		return RT_TABLE_UNSPEC;
-+	}
-+}
-+
-+static bool sparx5_rr_fib_info_should_ignore(struct sparx5_rr_fib_info *fi)
-+{
-+	struct fib6_info *rt;
-+
-+	if (fi->version != SPARX5_IPV6)
-+		return false;
-+
-+	rt = fi->fe6_info.rt_arr[0];
-+
-+	return rt->fib6_src.plen ||
-+	       ipv6_addr_type(&rt->fib6_dst.addr) &
-+		       (IPV6_ADDR_MULTICAST | IPV6_ADDR_LINKLOCAL);
-+}
-+
-+#if IS_ENABLED(CONFIG_IPV6)
-+static void sparx5_rr_rt6_release(struct fib6_info *rt)
-+{
-+	fib6_info_release(rt);
-+}
-+#else
-+static void sparx5_rr_rt6_release(struct fib6_info *rt)
-+{
-+}
-+#endif
-+
-+static void sparx5_rr_fib6_info_put(struct sparx5_rr_fib6_entry_info *fi)
-+{
-+	for (int i = 0; i < fi->nrt6; i++)
-+		sparx5_rr_rt6_release(fi->rt_arr[i]);
-+
-+	kfree(fi->rt_arr);
-+	fi->nrt6 = 0;
-+	fi->rt_arr = NULL;
-+}
-+
-+static void sparx5_rr_fib_info_put(struct sparx5_rr_fib_info *fi)
-+{
-+	if (fi->version == SPARX5_IPV4) {
-+		if (fi->fen4_info.fi) {
-+			fib_info_put(fi->fen4_info.fi);
-+			fi->fen4_info.fi = NULL;
-+		}
-+		return;
-+	}
-+
-+	sparx5_rr_fib6_info_put(&fi->fe6_info);
-+}
-+
- static void sparx5_rr_split_mac(const unsigned char *mac, u32 split,
- 				u32 *msb, u32 *lsb)
+ static u32 sparx5_rr_fib_info_tb_id(struct sparx5_rr_fib_info *fi)
  {
-@@ -77,6 +222,54 @@ static void sparx5_vmid_free(struct sparx5 *sparx5, u16 vmid)
- 	clear_bit(vmid, sparx5->router->vmid_mask);
+ 	switch (fi->version) {
+@@ -270,6 +320,48 @@ static void sparx5_rr_fib_info_to_fib_key(struct sparx5_rr_fib_info *fi,
+ 	}
  }
  
-+static const struct rhashtable_params sparx5_rr_fib_entry_ht_params = {
-+	.key_offset = offsetof(struct sparx5_rr_fib_entry, key),
-+	.head_offset = offsetof(struct sparx5_rr_fib_entry, ht_node),
-+	.key_len = sizeof(struct sparx5_rr_fib_key),
-+	.automatic_shrinking = true,
-+};
-+
-+static void sparx5_rr_to_fib4_key(u32 dst, int dst_len, u32 tb_id,
-+				  struct sparx5_rr_fib_key *key)
++/* Build the little-endian mask a VCAP u128 key expects. Caller must ensure
++ * 0 <= logmask <= 128.
++ */
++static void sparx5_rr_inet6_make_mask_le(int logmask, u8 *mask)
 +{
-+	memset(key, 0, sizeof(*key));
-+	key->addr.version = SPARX5_IPV4;
-+	key->addr.ipv4 = cpu_to_be32(dst);
-+	key->prefix_len = dst_len;
-+	key->tb_id = tb_id;
++	int byte_prefix = logmask / BITS_PER_BYTE;
++	const int len = sizeof(struct in6_addr);
++	int rem = logmask % BITS_PER_BYTE;
++
++	memset(mask, 0, len);
++
++	for (int i = 0; i < byte_prefix; i++)
++		mask[len - 1 - i] = 0xff;
++
++	if (rem)
++		mask[len - 1 - byte_prefix] = GENMASK(7, 7 - rem + 1);
 +}
 +
-+static void sparx5_rr_to_fib6_key(struct in6_addr *addr, int prefix_len,
-+				  u32 tb_id, struct sparx5_rr_fib_key *key)
++static int sparx5_rr_lpm_rule_xip_add(struct vcap_rule *rule,
++				      struct sparx5_iaddr *addr, u32 prefix_len)
 +{
-+	memset(key, 0, sizeof(*key));
-+	key->addr.version = SPARX5_IPV6;
-+	memcpy(&key->addr.ipv6, addr, sizeof(*addr));
-+	key->prefix_len = prefix_len;
-+	key->tb_id = tb_id;
-+}
++	struct vcap_u128_key addr_key;
++	u32 mask, iaddr;
 +
-+static void sparx5_rr_fib_info_to_fib_key(struct sparx5_rr_fib_info *fi,
-+					  struct sparx5_rr_fib_key *key)
-+{
-+	struct fib_entry_notifier_info *fen_info;
-+	struct fib6_info *rt;
-+
-+	switch (fi->version) {
++	switch (addr->version) {
 +	case SPARX5_IPV4:
-+		fen_info = &fi->fen4_info;
-+		sparx5_rr_to_fib4_key(fen_info->dst, fen_info->dst_len,
-+				      fen_info->tb_id, key);
-+		return;
-+	case SPARX5_IPV6:
-+		rt = fi->fe6_info.rt_arr[0];
++		mask = ntohl(inet_make_mask(prefix_len));
++		iaddr = ntohl(addr->ipv4);
 +
-+		sparx5_rr_to_fib6_key(&rt->fib6_dst.addr, rt->fib6_dst.plen,
-+				      rt->fib6_table->tb6_id, key);
-+		return;
++		return vcap_rule_add_key_u32(rule, VCAP_KF_IP4_XIP, iaddr,
++					     mask);
++	case SPARX5_IPV6:
++		sparx5_rr_inet6_make_mask_le(prefix_len, addr_key.mask);
++		vcap_netbytes_copy(addr_key.value, addr->ipv6.s6_addr, 16);
++
++		return vcap_rule_add_key_u128(rule, VCAP_KF_IP6_XIP, &addr_key);
++	default:
++		WARN_ON(1);
++		return -EINVAL;
 +	}
 +}
 +
  static struct sparx5_rr_router_leg *
  sparx5_rr_leg_find_by_dev(struct sparx5 *sparx5, struct net_device *dev)
  {
-@@ -116,6 +309,142 @@ static bool sparx5_rr_bridge_has_legs(struct sparx5 *sparx5,
- 	return false;
+@@ -331,6 +423,35 @@ static void sparx5_rr_fib_entry_remove(struct sparx5 *sparx5,
+ 			       sparx5_rr_fib_entry_ht_params);
  }
  
-+static struct sparx5_rr_fib_entry *
-+sparx5_rr_fib_entry_lookup(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key)
++static enum sparx5_rr_fib_type sparx5_rr_rtm_type2fib_type(u8 type)
 +{
-+	return rhashtable_lookup_fast(&sparx5->router->fib_ht, key,
-+				      sparx5_rr_fib_entry_ht_params);
-+}
-+
-+static int sparx5_rr_fib_entry_insert(struct sparx5 *sparx5,
-+				      struct sparx5_rr_fib_entry *fib_entry)
-+{
-+	return rhashtable_insert_fast(&sparx5->router->fib_ht,
-+				      &fib_entry->ht_node,
-+				      sparx5_rr_fib_entry_ht_params);
-+}
-+
-+static void sparx5_rr_fib_entry_remove(struct sparx5 *sparx5,
-+				       struct sparx5_rr_fib_entry *fib_entry)
-+{
-+	rhashtable_remove_fast(&sparx5->router->fib_ht, &fib_entry->ht_node,
-+			       sparx5_rr_fib_entry_ht_params);
-+}
-+
-+static void
-+sparx5_rr_fib_entry_fib4_info_set(struct sparx5_rr_fib_entry *fib_entry,
-+				  struct fib_entry_notifier_info *fen4_info)
-+{
-+	fib_info_hold(fen4_info->fi);
-+	memcpy(&fib_entry->fi.fen4_info, fen4_info, sizeof(*fen4_info));
-+}
-+
-+static int
-+sparx5_rr_fib_entry_fib6_info_add(struct sparx5_rr_fib_entry *fib_entry,
-+				  struct sparx5_rr_fib6_entry_info *fib6_info)
-+{
-+	struct sparx5_rr_fib6_entry_info *f6i = &fib_entry->fi.fe6_info;
-+	unsigned int old_nrt6, new_nrt6;
-+	struct fib6_info **rt_arr;
-+
-+	old_nrt6 = f6i->nrt6;
-+	new_nrt6 = old_nrt6 + fib6_info->nrt6;
-+
-+	rt_arr = kzalloc_objs(struct fib6_info *, new_nrt6);
-+	if (!rt_arr)
-+		return -ENOMEM;
-+
-+	for (int i = 0; i < old_nrt6; i++)
-+		rt_arr[i] = f6i->rt_arr[i];
-+
-+	for (int i = 0; i < fib6_info->nrt6; i++) {
-+		struct fib6_info *rt = fib6_info->rt_arr[i];
-+
-+		rt_arr[old_nrt6 + i] = rt;
-+		fib6_info_hold(rt);
-+	}
-+
-+	kfree(f6i->rt_arr);
-+	f6i->rt_arr = rt_arr;
-+	f6i->nrt6 = new_nrt6;
-+
-+	return 0;
-+}
-+
-+static int
-+sparx5_rr_fib_entry_fib_info_add(struct sparx5_rr_fib_entry *fib_entry,
-+				 struct sparx5_rr_fib_info *fi)
-+{
-+	switch (fi->version) {
-+	case SPARX5_IPV4:
-+		/* IPv4 has no appends, so this is a replace. */
-+		sparx5_rr_fib_entry_fib4_info_set(fib_entry, &fi->fen4_info);
-+		return 0;
-+	case SPARX5_IPV6:
-+		return sparx5_rr_fib_entry_fib6_info_add(fib_entry,
-+							 &fi->fe6_info);
++	switch (type) {
++	case RTN_UNICAST:
++		return SPARX5_RR_FIB_TYPE_UNICAST;
++	case RTN_LOCAL:
++	case RTN_BLACKHOLE:
++		return SPARX5_RR_FIB_TYPE_TRAP;
++	case RTN_PROHIBIT:
++		return SPARX5_RR_FIB_TYPE_PROHIBIT;
++	case RTN_UNREACHABLE:
++		return SPARX5_RR_FIB_TYPE_UNREACHABLE;
 +	default:
-+		WARN_ON(1);
-+		return 0;
++		return SPARX5_RR_FIB_TYPE_TRAP;
 +	}
 +}
 +
-+static struct sparx5_rr_fib_entry *
-+sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
-+			   struct sparx5_rr_fib_info *fi)
++static enum sparx5_rr_fib_type
++sparx5_rr_fib_info_fib_type(struct sparx5_rr_fib_info *fi)
 +{
-+	struct sparx5_rr_fib_entry *fib_entry;
-+	int err;
++	enum sparx5_rr_fib_type type;
 +
-+	fib_entry = kzalloc_obj(*fib_entry);
-+	if (!fib_entry)
-+		return ERR_PTR(-ENOMEM);
++	type = sparx5_rr_rtm_type2fib_type(sparx5_rr_fib_info_type(fi));
++	if (fi->version == SPARX5_IPV4 && fi->fen4_info.dscp)
++		return SPARX5_RR_FIB_TYPE_TRAP;
 +
-+	memcpy(&fib_entry->key, key, sizeof(*key));
-+	sparx5_rr_fib_info_init(&fib_entry->fi, fi->version);
-+
-+	err = sparx5_rr_fib_entry_fib_info_add(fib_entry, fi);
-+	if (err)
-+		goto err_fib_info_set;
-+
-+	err = sparx5_rr_fib_entry_insert(sparx5, fib_entry);
-+	if (err)
-+		goto err_fib_entry_insert;
-+
-+	list_add(&fib_entry->fib_node, &sparx5->router->fib_list);
-+
-+	return fib_entry;
-+
-+err_fib_entry_insert:
-+	sparx5_rr_fib_info_put(&fib_entry->fi);
-+err_fib_info_set:
-+	kfree(fib_entry);
-+
-+	return ERR_PTR(err);
++	return type;
 +}
 +
-+static void sparx5_rr_fib_entry_destroy(struct sparx5 *sparx5,
-+					struct sparx5_rr_fib_entry *fib_entry)
-+{
-+	list_del(&fib_entry->fib_node);
-+	sparx5_rr_fib_entry_remove(sparx5, fib_entry);
-+	sparx5_rr_fib_info_put(&fib_entry->fi);
-+	kfree(fib_entry);
-+}
-+
-+/* Point a tracked entry at the route replacing its existing one. */
-+static void
-+sparx5_rr_fib_entry_fi_replace(struct sparx5_rr_fib_entry *fib_entry,
-+			       struct sparx5_rr_fib_info *fi)
-+{
-+	struct sparx5_rr_fib_info old_fi = fib_entry->fi;
-+
-+	fib_entry->fi = *fi;
-+	sparx5_rr_fib_info_init(fi, fi->version);
-+
-+	sparx5_rr_fib_info_put(&old_fi);
-+}
-+
- static void sparx5_rr_leg_base_mac_set(struct sparx5 *sparx5,
- 				       const unsigned char *mac)
- {
-@@ -332,6 +661,21 @@ sparx5_rr_router_leg_create(struct sparx5 *sparx5, struct net_device *dev,
- 	return leg;
+ static void
+ sparx5_rr_fib_entry_fib4_info_set(struct sparx5_rr_fib_entry *fib_entry,
+ 				  struct fib_entry_notifier_info *fen4_info)
+@@ -402,6 +523,7 @@ sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
+ 
+ 	memcpy(&fib_entry->key, key, sizeof(*key));
+ 	sparx5_rr_fib_info_init(&fib_entry->fi, fi->version);
++	fib_entry->type = sparx5_rr_fib_info_fib_type(fi);
+ 
+ 	err = sparx5_rr_fib_entry_fib_info_add(fib_entry, fi);
+ 	if (err)
+@@ -423,11 +545,110 @@ sparx5_rr_fib_entry_create(struct sparx5 *sparx5, struct sparx5_rr_fib_key *key,
+ 	return ERR_PTR(err);
  }
  
-+static void sparx5_rr_fib4_del(struct sparx5 *sparx5,
-+			       struct sparx5_rr_fib_info *fi)
++static int
++sparx5_rr_lpm_arp_entry_create(struct sparx5 *sparx5,
++			       struct sparx5_iaddr *addr,
++			       u32 prefix_len, unsigned char mac[ETH_ALEN],
++			       u16 evmid, struct sparx5_rr_hw_route *hw_route)
 +{
-+	struct sparx5_rr_fib_entry *fib_entry;
-+	struct sparx5_rr_fib_key key;
-+
-+	sparx5_rr_fib_info_to_fib_key(fi, &key);
-+
-+	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
-+	if (!fib_entry)
-+		return;
-+
-+	sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+}
-+
- /* The immediate lower device, unlike vlan_dev_real_dev() which walks
-  * past any intermediate vlan device.
-  */
-@@ -396,6 +740,252 @@ static bool sparx5_rr_dev_real_is_vlan_aware(struct sparx5 *sparx5,
- 	return vlan_dev_vlan_proto(dev) == htons(br_proto);
- }
- 
-+static bool sparx5_rr_fib_info_should_track(struct sparx5_rr_fib_info *fi)
-+{
-+	u32 tb_id = sparx5_rr_fib_info_tb_id(fi);
-+
-+	return tb_id == RT_TABLE_MAIN || tb_id == RT_TABLE_LOCAL;
-+}
-+
-+static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
-+				 struct sparx5_rr_fib_info *fi)
-+{
-+	struct sparx5_rr_fib_entry *fib_entry;
-+	struct sparx5_rr_fib_key key;
-+
-+	if (sparx5_rr_fib_info_should_ignore(fi))
-+		return 0;
-+
-+	if (!sparx5_rr_fib_info_should_track(fi))
-+		return 0;
-+
-+	sparx5_rr_fib_info_to_fib_key(fi, &key);
-+
-+	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
-+	if (!fib_entry) {
-+		/* Holds refs to kernel fib_info */
-+		fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
-+		return PTR_ERR_OR_ZERO(fib_entry);
-+	}
-+
-+	sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
-+
-+	return 0;
-+}
-+
-+static void sparx5_rr_fib4_event_work(struct work_struct *work)
-+{
-+	struct sparx5_fib_event_work *fib_work =
-+		container_of(work, struct sparx5_fib_event_work, work);
-+	struct sparx5 *sparx5 = fib_work->sparx5;
++	struct net_device *pdev = sparx5->router->port_dev;
++	struct vcap_control *vctrl = sparx5->vcap_ctrl;
++	u32 priority = sparx5_rr_lpm_prio(prefix_len);
++	struct vcap_rule *rule;
++	u32 mac_msb, mac_lsb;
 +	int err;
 +
-+	mutex_lock(&sparx5->router->lock);
++	sparx5_rr_split_mac(mac, 32, &mac_msb, &mac_lsb);
 +
-+	switch (fib_work->event) {
-+	case FIB_EVENT_ENTRY_REPLACE:
-+		err = sparx5_rr_fib_replace(sparx5, &fib_work->fi);
-+		if (err)
-+			dev_warn(sparx5->dev, "FIB replace failed, ip=%pI4h\n",
-+				 &fib_work->fi.fen4_info.dst);
++	rule = vcap_alloc_rule(vctrl, pdev, VCAP_CID_PREROUTING_L0,
++			       VCAP_USER_L3, priority, 0);
++	if (IS_ERR(rule))
++		return PTR_ERR(rule);
 +
-+		break;
-+	case FIB_EVENT_ENTRY_DEL:
-+		sparx5_rr_fib4_del(sparx5, &fib_work->fi);
-+		break;
-+	default:
-+		/* FIB_EVENT_ENTRY_APPEND only occurs for IPv6. */
-+		WARN_ON_ONCE(1); /* BUG */
-+		break;
-+	}
-+
-+	/* Release fib_info hold for workqueue. */
-+	sparx5_rr_fib_info_put(&fib_work->fi);
-+	mutex_unlock(&sparx5->router->lock);
-+	kfree(fib_work);
-+}
-+
-+static int sparx5_rr_fib6_append(struct sparx5 *sparx5,
-+				 struct sparx5_rr_fib_info *fi)
-+{
-+	struct sparx5_rr_fib_entry *fib_entry;
-+	struct sparx5_rr_fib_key key;
-+	int err;
-+
-+	if (sparx5_rr_fib_info_should_ignore(fi))
-+		return 0;
-+
-+	sparx5_rr_fib_info_to_fib_key(fi, &key);
-+
-+	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
-+	if (!fib_entry)
-+		return 0;
-+
-+	err = sparx5_rr_fib_entry_fib_info_add(fib_entry, fi);
++	err = sparx5_rr_lpm_rule_xip_add(rule, addr, prefix_len);
 +	if (err)
-+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
++		goto out;
++	err = vcap_rule_add_key_u32(rule, VCAP_KF_AFFIX, 0, 0);
++	if (err)
++		goto out;
++	err = vcap_rule_add_key_bit(rule, VCAP_KF_DST_FLAG, VCAP_BIT_1);
++	if (err)
++		goto out;
++	err = vcap_rule_add_action_u32(rule, VCAP_AF_MAC_MSB, mac_msb);
++	if (err)
++		goto out;
++	err = vcap_rule_add_action_u32(rule, VCAP_AF_MAC_LSB, mac_lsb);
++	if (err)
++		goto out;
++	err = vcap_rule_add_action_u32(rule, VCAP_AF_ARP_VMID, evmid);
++	if (err)
++		goto out;
++	err = vcap_rule_add_action_bit(rule, VCAP_AF_ARP_ENA, VCAP_BIT_1);
++	if (err)
++		goto out;
++
++	err = vcap_val_add_rule(rule, sparx5_rr_lpm_proto(addr));
++	if (!err) {
++		hw_route->vrule_id = rule->id;
++		hw_route->vrule_id_valid = true;
++	}
++out:
++	vcap_free_rule(rule);
 +
 +	return err;
 +}
 +
-+static bool sparx5_rr_fib6_rt_exists(struct sparx5_rr_fib6_entry_info *f6i,
-+				     struct fib6_info *rt)
++/* After the lookup vcap_del_rule() cannot fail, so the caller always
++ * drops the rule id.
++ */
++static void sparx5_rr_lpm_rule_del(struct sparx5 *sparx5, u32 vrule_id,
++				   const char *what)
 +{
-+	for (int i = 0; i < f6i->nrt6; i++)
-+		if (f6i->rt_arr[i] == rt)
-+			return true;
-+
-+	return false;
-+}
-+
-+/* How many of the siblings this entry tracks in a fib6 event. */
-+static unsigned int
-+sparx5_rr_fib6_tracked_in_event(struct sparx5_rr_fib_entry *fib_entry,
-+				struct sparx5_rr_fib6_entry_info *f6i)
-+{
-+	struct sparx5_rr_fib6_entry_info *tracked = &fib_entry->fi.fe6_info;
-+	unsigned int count = 0;
-+
-+	for (int i = 0; i < tracked->nrt6; i++)
-+		if (sparx5_rr_fib6_rt_exists(f6i, tracked->rt_arr[i]))
-+			count++;
-+
-+	return count;
-+}
-+
-+static void sparx5_rr_fib6_nexthop_prune(struct sparx5_rr_fib_entry *fib_entry,
-+					 struct sparx5_rr_fib6_entry_info *f6i)
-+{
-+	struct sparx5_rr_fib6_entry_info *tracked = &fib_entry->fi.fe6_info;
-+	unsigned int j = 0;
-+
-+	for (unsigned int i = 0; i < tracked->nrt6; i++) {
-+		struct fib6_info *rt = tracked->rt_arr[i];
-+
-+		if (sparx5_rr_fib6_rt_exists(f6i, rt)) {
-+			sparx5_rr_rt6_release(rt);
-+			continue;
-+		}
-+
-+		tracked->rt_arr[j++] = rt;
-+	}
-+
-+	tracked->nrt6 = j;
-+}
-+
-+static int sparx5_rr_fib6_del(struct sparx5 *sparx5,
-+			      struct sparx5_rr_fib_info *fi)
-+{
-+	struct sparx5_rr_fib_entry *fib_entry;
-+	struct sparx5_rr_fib_key key;
-+	unsigned int deleted;
-+
-+	sparx5_rr_fib_info_to_fib_key(fi, &key);
-+
-+	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
-+	if (!fib_entry)
-+		return 0;
-+
-+	deleted = sparx5_rr_fib6_tracked_in_event(fib_entry, &fi->fe6_info);
-+
-+	if (!deleted)
-+		return 0;
-+
-+	/* Full delete: every sibling the entry tracks is going away. */
-+	if (deleted == sparx5_rr_fib_info_nhs(&fib_entry->fi)) {
-+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+		return 0;
-+	}
-+
-+	/* Partial delete. Remove fi nexthops from fib_entry. */
-+	sparx5_rr_fib6_nexthop_prune(fib_entry, &fi->fe6_info);
-+
-+	return 0;
-+}
-+
-+static void sparx5_rr_fib6_event_work(struct work_struct *work)
-+{
-+	struct sparx5_fib_event_work *fib_work =
-+		container_of(work, struct sparx5_fib_event_work, work);
-+	struct sparx5_rr_fib_info *fi = &fib_work->fi;
-+	struct sparx5 *sparx5 = fib_work->sparx5;
 +	int err;
 +
-+	mutex_lock(&sparx5->router->lock);
-+
-+	switch (fib_work->event) {
-+	case FIB_EVENT_ENTRY_REPLACE:
-+		err = sparx5_rr_fib_replace(sparx5, fi);
-+		if (err)
-+			dev_warn(sparx5->dev, "FIB 6 replace failed.\n");
-+
-+		break;
-+
-+	case FIB_EVENT_ENTRY_APPEND:
-+		/* IPv6 adds and removes single nexthops, so fi only holds
-+		 * those and is merged with the entry.
-+		 */
-+		err = sparx5_rr_fib6_append(sparx5, fi);
-+		if (err)
-+			dev_warn(sparx5->dev, "FIB 6 append failed.\n");
-+
-+		break;
-+
-+	case FIB_EVENT_ENTRY_DEL:
-+		err = sparx5_rr_fib6_del(sparx5, fi);
-+		if (err)
-+			dev_warn(sparx5->dev, "FIB 6 delete failed.\n");
-+
-+		break;
-+
-+	default:
-+		WARN_ON_ONCE(1); /* BUG */
-+		break;
-+	}
-+
-+	/* Release fib6_info holds for workqueue. */
-+	sparx5_rr_fib_info_put(fi);
-+	mutex_unlock(&sparx5->router->lock);
-+	kfree(fib_work);
-+}
-+
-+static int sparx5_rr_fib6_work_init(struct sparx5_fib_event_work *fib_work,
-+				    struct fib6_entry_notifier_info *fen6_info)
-+{
-+	struct sparx5_rr_fib6_entry_info *fib6_info = &fib_work->fi.fe6_info;
-+	struct fib6_info *rt = fen6_info->rt;
-+	struct fib6_info **rt_arr;
-+	struct fib6_info *iter;
-+	unsigned int nrt6;
-+	int i = 0;
-+
-+	nrt6 = fen6_info->nsiblings + 1;
-+
-+	rt_arr = kzalloc_objs(struct fib6_info *, nrt6, GFP_ATOMIC);
-+	if (!rt_arr)
-+		return -ENOMEM;
-+
-+	fib6_info->rt_arr = rt_arr;
-+	fib6_info->nrt6 = nrt6;
-+
-+	rt_arr[0] = rt;
-+	fib6_info_hold(rt);
-+
-+	if (!fen6_info->nsiblings)
-+		return 0;
-+
-+	list_for_each_entry(iter, &rt->fib6_siblings, fib6_siblings) {
-+		if (i == fen6_info->nsiblings)
-+			break;
-+
-+		rt_arr[i + 1] = iter;
-+		fib6_info_hold(iter);
-+		i++;
-+	}
-+
-+	return 0;
-+}
-+
- static bool sparx5_rr_dev_addr_list_empty_rcu(struct net_device *dev)
- {
- 	struct inet6_dev *inet6_dev;
-@@ -487,6 +1077,72 @@ static int sparx5_rr_inetaddr_event_handle(struct sparx5 *sparx5,
- 	return NOTIFY_DONE;
- }
- 
-+/* Handle fib events. Called in atomic context, with rcu_read_lock(). */
-+static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long event,
-+			       void *ptr)
-+{
-+	struct fib6_entry_notifier_info *fen6_info;
-+	struct fib_entry_notifier_info *fen_info;
-+	struct sparx5_fib_event_work *fib_work;
-+	struct fib_notifier_info *info = ptr;
-+	struct sparx5_router *router;
-+	int err;
-+
-+	if (info->family != AF_INET && info->family != AF_INET6)
-+		return NOTIFY_DONE;
-+
-+	if (event != FIB_EVENT_ENTRY_REPLACE &&
-+	    event != FIB_EVENT_ENTRY_DEL &&
-+	    event != FIB_EVENT_ENTRY_APPEND)
-+		return NOTIFY_DONE;
-+
-+	router = container_of(nb, struct sparx5_router, fib_nb);
-+
-+	fib_work = kzalloc_obj(*fib_work, GFP_ATOMIC);
-+	if (!fib_work)
-+		return NOTIFY_BAD;
-+
-+	fib_work->sparx5 = router->sparx5;
-+	fib_work->event = event;
-+
-+	switch (info->family) {
-+	case AF_INET:
-+		INIT_WORK(&fib_work->work, sparx5_rr_fib4_event_work);
-+
-+		fen_info = container_of(info, struct fib_entry_notifier_info,
-+					info);
-+		fib_work->fi.fen4_info = *fen_info;
-+		fib_work->fi.fen4_info.info.extack = NULL;
-+		fib_work->fi.version = SPARX5_IPV4;
-+
-+		/* Hold fib_info while item is queued */
-+		fib_info_hold(fib_work->fi.fen4_info.fi);
-+
-+		sparx5_rr_schedule_work(router->sparx5, &fib_work->work);
-+		break;
-+	case AF_INET6:
-+		INIT_WORK(&fib_work->work, sparx5_rr_fib6_event_work);
-+
-+		/* Hold the route and all its siblings while queued. */
-+		fen6_info = container_of(info, struct fib6_entry_notifier_info,
-+					 info);
-+		err = sparx5_rr_fib6_work_init(fib_work, fen6_info);
-+		if (err)
-+			goto err_free_work;
-+
-+		fib_work->fi.version = SPARX5_IPV6;
-+
-+		sparx5_rr_schedule_work(router->sparx5, &fib_work->work);
-+		break;
-+	}
-+
-+	return NOTIFY_DONE;
-+
-+err_free_work:
-+	kfree(fib_work);
-+	return NOTIFY_BAD;
-+}
-+
- /* Called with RTNL. */
- static int sparx5_rr_inet6addr_valid_event(struct notifier_block *nb,
- 					   unsigned long event, void *ptr)
-@@ -758,6 +1414,29 @@ void sparx5_rr_port_fwd_update(struct sparx5 *sparx5)
- 	}
- }
- 
-+static void sparx5_rr_fib_flush(struct sparx5 *sparx5)
-+{
-+	struct sparx5_rr_fib_entry *fib_entry, *tmp;
-+
-+	list_for_each_entry_safe(fib_entry, tmp, &sparx5->router->fib_list,
-+				 fib_node)
-+		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
-+}
-+
-+/* Called when the initial fib dump has to be retried. */
-+static void sparx5_rr_router_fib_dump_flush(struct notifier_block *nb)
-+{
-+	struct sparx5_router *router = container_of(nb, struct sparx5_router,
-+						    fib_nb);
-+
-+	/* Drain queued fib work first, so it cannot race the flush. */
-+	flush_workqueue(router->sparx5_router_owq);
-+
-+	mutex_lock(&router->lock);
-+	sparx5_rr_fib_flush(router->sparx5);
-+	mutex_unlock(&router->lock);
-+}
-+
- /* Restore the reset values programmed by sparx5_rr_router_init(). */
- static void sparx5_rr_router_hw_deinit(struct sparx5 *sparx5)
- {
-@@ -810,11 +1489,16 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
- 	r->sparx5 = sparx5;
- 
- 	INIT_LIST_HEAD(&r->leg_list);
-+	INIT_LIST_HEAD(&r->fib_list);
-+
-+	err = rhashtable_init(&r->fib_ht, &sparx5_rr_fib_entry_ht_params);
++	err = vcap_del_rule(sparx5->vcap_ctrl, sparx5->router->port_dev,
++			    vrule_id);
 +	if (err)
-+		goto err_free_router;
++		dev_err(sparx5->dev, "Failed to delete %s LPM rule %u: %pe\n",
++			what, vrule_id, ERR_PTR(err));
++}
++
++static int sparx5_rr_fib_entry_hw_apply(struct sparx5 *sparx5,
++					struct sparx5_rr_fib_entry *fib_entry)
++{
++	unsigned char mac[ETH_ALEN] __aligned(2);
++
++	switch (fib_entry->type) {
++	/* Ensure kernel can respond with correct ICMP packets. */
++	case SPARX5_RR_FIB_TYPE_UNREACHABLE:
++	case SPARX5_RR_FIB_TYPE_PROHIBIT:
++	/* Trap traffic to the device, even with a default route. */
++	case SPARX5_RR_FIB_TYPE_TRAP:
++	/* Forwarding through a nexthop is not offloaded, so unicast
++	 * routes trap and the kernel forwards them.
++	 */
++	case SPARX5_RR_FIB_TYPE_UNICAST:
++		eth_zero_addr(mac);
++		return sparx5_rr_lpm_arp_entry_create(sparx5,
++						      &fib_entry->key.addr,
++						      fib_entry->key.prefix_len,
++						      mac, 0,
++						      &fib_entry->hw_route);
++	default:
++		dev_warn(sparx5->dev, "Fib entry offload, unhandled type=%d\n",
++			 fib_entry->type);
++		return -EINVAL;
++	}
++}
++
+ static void sparx5_rr_fib_entry_destroy(struct sparx5 *sparx5,
+ 					struct sparx5_rr_fib_entry *fib_entry)
+ {
+ 	list_del(&fib_entry->fib_node);
+ 	sparx5_rr_fib_entry_remove(sparx5, fib_entry);
++	if (fib_entry->hw_route.vrule_id_valid)
++		sparx5_rr_lpm_rule_del(sparx5, fib_entry->hw_route.vrule_id,
++				       "route");
+ 	sparx5_rr_fib_info_put(&fib_entry->fi);
+ 	kfree(fib_entry);
+ }
+@@ -443,6 +664,8 @@ sparx5_rr_fib_entry_fi_replace(struct sparx5_rr_fib_entry *fib_entry,
+ 	sparx5_rr_fib_info_init(fi, fi->version);
  
- 	r->sparx5_router_owq = alloc_ordered_workqueue("sparx5_router_owq", 0);
- 	if (!r->sparx5_router_owq) {
- 		err = -ENOMEM;
--		goto err_free_router;
-+		goto err_fib_ht_destroy;
+ 	sparx5_rr_fib_info_put(&old_fi);
++
++	fib_entry->type = sparx5_rr_fib_info_fib_type(&fib_entry->fi);
+ }
+ 
+ static void sparx5_rr_leg_base_mac_set(struct sparx5 *sparx5,
+@@ -560,6 +783,35 @@ static void sparx5_rr_leg_hw_deinit(struct sparx5 *sparx5,
+ 		 sparx5, REW_RLEG_CTRL(leg->vmid));
+ }
+ 
++static int sparx5_rr_lpm_link_local_create(struct sparx5 *sparx5)
++{
++	unsigned char zero_mac[ETH_ALEN];
++	struct sparx5_iaddr addr = { };
++
++	eth_zero_addr(zero_mac);
++
++	/* Trap traffic to fe80::/10 */
++	addr.version = SPARX5_IPV6;
++	addr.ipv6.in6_u.u6_addr8[0] = 0xfe;
++	addr.ipv6.in6_u.u6_addr8[1] = 0x80;
++
++	return sparx5_rr_lpm_arp_entry_create(sparx5, &addr,
++					      SPARX5_LINK_LOCAL_PREFIX_LEN,
++					      zero_mac, 0,
++					      &sparx5->router->link_local);
++}
++
++static void sparx5_rr_lpm_link_local_destroy(struct sparx5 *sparx5)
++{
++	struct sparx5_rr_hw_route *llocal = &sparx5->router->link_local;
++
++	if (!llocal->vrule_id_valid)
++		return;
++
++	sparx5_rr_lpm_rule_del(sparx5, llocal->vrule_id, "link-local trap");
++	llocal->vrule_id_valid = false;
++}
++
+ static struct sparx5_rr_router_leg *
+ __sparx5_rr_leg_alloc(struct sparx5 *sparx5, struct net_device *dev, u16 vmid,
+ 		      u16 vid)
+@@ -752,6 +1004,7 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
+ {
+ 	struct sparx5_rr_fib_entry *fib_entry;
+ 	struct sparx5_rr_fib_key key;
++	int err;
+ 
+ 	if (sparx5_rr_fib_info_should_ignore(fi))
+ 		return 0;
+@@ -762,15 +1015,22 @@ static int sparx5_rr_fib_replace(struct sparx5 *sparx5,
+ 	sparx5_rr_fib_info_to_fib_key(fi, &key);
+ 
+ 	fib_entry = sparx5_rr_fib_entry_lookup(sparx5, &key);
+-	if (!fib_entry) {
+-		/* Holds refs to kernel fib_info */
+-		fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
+-		return PTR_ERR_OR_ZERO(fib_entry);
++	if (fib_entry) {
++		sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
++		return 0;
  	}
- 	INIT_WORK(&r->legs_work, sparx5_rr_legs_work);
  
-@@ -846,10 +1530,16 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
+-	sparx5_rr_fib_entry_fi_replace(fib_entry, fi);
++	/* Holds refs to kernel fib_info */
++	fib_entry = sparx5_rr_fib_entry_create(sparx5, &key, fi);
++	if (IS_ERR(fib_entry))
++		return PTR_ERR(fib_entry);
+ 
+-	return 0;
++	/* The kernel routes whatever the hardware does not hold. */
++	err = sparx5_rr_fib_entry_hw_apply(sparx5, fib_entry);
++	if (err)
++		sparx5_rr_fib_entry_destroy(sparx5, fib_entry);
++
++	return err;
+ }
+ 
+ static void sparx5_rr_fib4_event_work(struct work_struct *work)
+@@ -786,8 +1046,9 @@ static void sparx5_rr_fib4_event_work(struct work_struct *work)
+ 	case FIB_EVENT_ENTRY_REPLACE:
+ 		err = sparx5_rr_fib_replace(sparx5, &fib_work->fi);
+ 		if (err)
+-			dev_warn(sparx5->dev, "FIB replace failed, ip=%pI4h\n",
+-				 &fib_work->fi.fen4_info.dst);
++			dev_warn_ratelimited(sparx5->dev,
++					     "FIB replace failed, ip=%pI4h\n",
++					     &fib_work->fi.fen4_info.dst);
+ 
+ 		break;
+ 	case FIB_EVENT_ENTRY_DEL:
+@@ -917,7 +1178,8 @@ static void sparx5_rr_fib6_event_work(struct work_struct *work)
+ 	case FIB_EVENT_ENTRY_REPLACE:
+ 		err = sparx5_rr_fib_replace(sparx5, fi);
+ 		if (err)
+-			dev_warn(sparx5->dev, "FIB 6 replace failed.\n");
++			dev_warn_ratelimited(sparx5->dev,
++					     "FIB 6 replace failed.\n");
+ 
+ 		break;
+ 
+@@ -1504,6 +1766,20 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
+ 
+ 	sparx5->router = r;
+ 
++	/* The VCAP API needs a port net_device, any port will do. */
++	for (int i = 0; i < sparx5->data->consts->n_ports; i++) {
++		if (!sparx5->ports[i])
++			continue;
++
++		r->port_dev = sparx5->ports[i]->ndev;
++		if (r->port_dev)
++			break;
++	}
++	if (!r->port_dev) {
++		err = -ENXIO;
++		goto err_workqueue_destroy;
++	}
++
+ 	sparx5_rr_port_fwd_update(sparx5);
+ 
+ 	/* Enable routing and global router options */
+@@ -1530,11 +1806,15 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
  		 ANA_ACL_VCAP_S2_MISC_CTRL_ACL_RT_SEL, sparx5,
  		 ANA_ACL_VCAP_S2_MISC_CTRL);
  
-+	r->fib_nb.notifier_call = sparx5_rr_fib_event;
-+	err = register_fib_notifier(&init_net, &r->fib_nb,
-+				    sparx5_rr_router_fib_dump_flush, NULL);
++	err = sparx5_rr_lpm_link_local_create(sparx5);
 +	if (err)
 +		goto err_router_hw_deinit;
 +
- 	r->inetaddr_nb.notifier_call = sparx5_rr_inetaddr_event;
- 	err = register_inetaddr_notifier(&r->inetaddr_nb);
+ 	r->fib_nb.notifier_call = sparx5_rr_fib_event;
+ 	err = register_fib_notifier(&init_net, &r->fib_nb,
+ 				    sparx5_rr_router_fib_dump_flush, NULL);
  	if (err)
 -		goto err_router_hw_deinit;
-+		goto err_unreg_fib_notifier;
++		goto err_link_local_destroy;
  
- 	r->inetaddr_valid_nb.notifier_call = sparx5_rr_inetaddr_valid_event;
- 	err = register_inetaddr_validator_notifier(&r->inetaddr_valid_nb);
-@@ -881,9 +1571,14 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
- 	unregister_inetaddr_validator_notifier(&r->inetaddr_valid_nb);
- err_unreg_inet_notifier:
+ 	r->inetaddr_nb.notifier_call = sparx5_rr_inetaddr_event;
+ 	err = register_inetaddr_notifier(&r->inetaddr_nb);
+@@ -1573,8 +1853,13 @@ int sparx5_rr_router_init(struct sparx5 *sparx5)
  	unregister_inetaddr_notifier(&r->inetaddr_nb);
-+err_unreg_fib_notifier:
-+	unregister_fib_notifier(&init_net, &r->fib_nb);
+ err_unreg_fib_notifier:
+ 	unregister_fib_notifier(&init_net, &r->fib_nb);
++err_link_local_destroy:
++	flush_workqueue(r->sparx5_router_owq);
++	sparx5_rr_fib_flush(sparx5);
++	sparx5_rr_lpm_link_local_destroy(sparx5);
  err_router_hw_deinit:
  	sparx5_rr_router_hw_deinit(sparx5);
++err_workqueue_destroy:
  	destroy_workqueue(r->sparx5_router_owq);
-+	sparx5_rr_fib_flush(sparx5);
-+err_fib_ht_destroy:
-+	rhashtable_destroy(&r->fib_ht);
- err_free_router:
- 	sparx5->router = NULL;
- 	mutex_destroy(&r->lock);
-@@ -904,10 +1599,13 @@ void sparx5_rr_router_deinit(struct sparx5 *sparx5)
- 	unregister_netdevice_notifier(&router->netdevice_nb);
- 	unregister_inetaddr_validator_notifier(&router->inetaddr_valid_nb);
- 	unregister_inetaddr_notifier(&router->inetaddr_nb);
-+	unregister_fib_notifier(&init_net, &router->fib_nb);
- 	disable_work_sync(&router->legs_work);
-+	flush_workqueue(router->sparx5_router_owq);
- 
- 	rtnl_lock();
+ 	sparx5_rr_fib_flush(sparx5);
+ err_fib_ht_destroy:
+@@ -1607,6 +1892,7 @@ void sparx5_rr_router_deinit(struct sparx5 *sparx5)
  	mutex_lock(&router->lock);
-+	sparx5_rr_fib_flush(sparx5);
+ 	sparx5_rr_fib_flush(sparx5);
  	sparx5_rr_router_legs_flush(sparx5);
++	sparx5_rr_lpm_link_local_destroy(sparx5);
  	sparx5_rr_router_hw_deinit(sparx5);
  	sparx5->router = NULL;
-@@ -915,6 +1613,7 @@ void sparx5_rr_router_deinit(struct sparx5 *sparx5)
- 	rtnl_unlock();
- 
- 	destroy_workqueue(router->sparx5_router_owq);
-+	rhashtable_destroy(&router->fib_ht);
- 	mutex_destroy(&router->lock);
- 	kfree(router);
- }
+ 	mutex_unlock(&router->lock);
 
 -- 
 2.52.0
