@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796670297;
-	b=HlrKyBLqkKSBCU6H7fyX8b/DpiHWD4KL0jP2jLTsAJKnXLO/ZML9DnGw0T/o25qn07IZ
-	 hiJWEwKsTHJMNZiOwHJBVxH84kjT1oFalcUVrdd7vfLidxIjZLI5gGoTIudFhUF+YCJH/
-	 tzuyLv6+UVTQQM21JHoggnKPmBQ+rWYpSZnivgCYvonCnFF+q67+QN6LePNoJ0s3wGsZ+
-	 xpbRQQ6IvC2qECRogYutNRlZ8K3pEUuXi9WAxhtFDKvSCwwjQuphp7NchNV93iV8K24C4
-	 9Ycp8LMbdcH6stSbO1OHLnpqaugehkPAKntQMwHhAB/AXwmXZ+6aNGlbnGmPsmr0Qow==
+	t=1796670293;
+	b=t3kw4UGAPL04Cwlly5AYQzAoLtWrh05zUHWhlUDi+8cwEUHyoa19s+D9KTju2zc7gSrF
+	 zl2i4BRrGdkeDAEjlGgiyn1aBGAu0ek+v0KiLlBUUFqwDDwROos8Mc2y/cDA/D4GARj9b
+	 bO5UXZsOT2wIP1Mw3M2myKDSA4PL+bkjQppbe6bp4DmM+/i6F8128d6MBzbrSQv3d5ZeF
+	 9GImibO0bWKRCNuF33D6DLnDbFrOFQtn/VfbE0mrbcz3HC7VrTg9cBZgfPualv2gLO8YM
+	 nP14HUdeMXY9HIbV3jtJeFBhmD86MI+RPyUpGmrkhUdo7ABokkoAio7UgRT1MlLCUTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670297;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=0a6Xj0py9L7ayd8dMKx4yHFvfjUeGt9/T7uZ7MVc2zvAICCMnbTPpJPOOkTkJ/EAu89S
-	 2lDkssMadPtIb6ACso7IyXXu0FYyrabN8ecCNkj/uLnBYe+FOZQkGSc+WvfUNcYjv/+2X
-	 +1V2g1a9qAs8Kuz/HUxe5bUlqsy2CO4iIAhsBooM9ICiRhrcZcbQwVG2hK/3Xs8n+r9CS
-	 ohJr3zRD7DgrGjSd1qf7YkHY7tZJIbCFuSTk6bEDJ+bc0kSLoHiVBH33Ap1BztevlS6Fi
-	 ub/KauL8yYzhLuZlJRomMvivLfnFk6c5nEzlp0TkTEJ6bLL2ZGUWhwTpYD0OuIKom9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670293;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	b=v0EjydTWBt4kw/1cgMm5pW85uVu4ODzpFCcXqiMWFHwY9+Nroo28E/fA8ccmf9EVrNn6
+	 HCVVlxo0zmHeQ4ZvvwK19Wc3vlLSH4/xkeyb5K/CbysUY7F4eCNavVkMVptUUkD6T2P6S
+	 sulWwE8t3/hR2EjKhVlU2nihO0Xc41UqpKgPYYZKOtuRA8ZWv8SCWZVpJjijAAoBuRJkR
+	 9kQf28NtdObZtfOVgrHELnEJK0hBiXwn484oZtbvNjO9WKKtwCBt/C9TL5FAnPZFxxIaF
+	 cUYV5u74I/TqQD+8deC8SMUgG70iGh2B5lpdCyeTYUAROtI4UR+DpNLVifzrFarWHqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fUd0NLH0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxsaFPij;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649FF606A33F;
-	Mon,  7 Dec 2026 19:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649FF606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5D8606A335;
+	Mon,  7 Dec 2026 19:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fUd0NLH0
-Received: from pengutronix.de (p20030102af17cb00e451786be06892e0.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:e451:786b:e068:92e0])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 783FE205BCA;
-	Mon, 07 Dec 2026 20:04:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796670290;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=fUd0NLH0Z1PoZpYyu1u2x6wiu5TaP9ED4wOmdhdJzLS1dZDFf7ER4EKAHzCNUSm7c/Z4w+
-	4yI4ptvsFWuvW1H5ViK0tUOiWzXL2mbxMUGEC7VaB1dR2Ai6zVhI+iWcs9M4oCwVhFQbSn
-	urPvqXMRkp08Sh7AOZ/GOXXBJh/1gddkMCl8fg/ASUIVM2Pob7AEjA7ZmvJYFpDjN5K31A
-	opVnScm5tUf2pwHZYyIbHEjKJLRDPlz3ggbb6F2jwYTipdtQx8REQ92KEXn6uzr3kva8p2
-	URIxplJZf3vFRZGHOHCaPwOS2hN59rsBPuDAGpKpbBGJvk0TvtYpQUMWkf/dWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796670290;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=BvJrwalr8dvZHff8TYM2zdofRV69Vrmd2Tl3gyFh4ve5glKHe/AXVsWDYiec4HNmkHcd5Q
-	C6lu6nscj+ZMTUchJC7J95wRq29nYOGFaHWw8AfrJnjHD6xih68AfOfPeeEwoReCdxohlJ
-	+pIpjGrMcUjsAoce0z7OqYj6nEWksbICMms9/wEizQPjYKTUI57vbTi5D5009ujRu4+CVf
-	h1h/dgMzCX2VOeU4P9sliaKJFDaU5rIi3pSpwHV99EEQUk1BqHxutkXA2o0Cj9wPigDqmB
-	ixxbvLipzrxnevJX6SZrFzqRi7gGb6Mok8vArApnumAv4e5MRKB+fQqUj5HgSA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796670290; a=rsa-sha256;
-	cv=none;
-	b=ZIuFr1AxGmnR9raR4kdzODJ4A2VxokwM+0wWZ9pXYiUEgYRduXdjEUJEtnextOTGeHFOaE
-	rDFUyx9DzSAuVyOahKBKHSL/jU3VOqYiU6vjCZu76EVF+XqC8avt9x/C42BNLT38V4KEFm
-	neC5sWa9dUSoh/qis+xA0vYIIKVfaPGS8DSLEOrxA/FokFq1x5kkrM0GhKtl5ZZF8oC4ay
-	sYlSky05bc0xAWmDB75sO9KW3oC5kLlhsUpZM5CIkQFObsIoZ3zg9IIBmNPln/Zzwxcv2n
-	AcWT7Uy1IYU4Rowdw85MB50Omdto/TrJ2V1oUpp2MYAJuj0S+b6yHk0sQqKiyw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	kernel@pengutronix.de,
-	linux-kselftest@vger.kernel.org,
-	fmaurer@redhat.com,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 9/9] selftests: can: check SO_J1939_PROMISC receive effect
-Date: Mon,  7 Dec 2026 20:03:08 +0100
-Message-ID: <20261207190408.3269333-10-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207190408.3269333-1-mkl@pengutronix.de>
-References: <20261207190408.3269333-1-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxsaFPij
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796670292;
+	b=m0OGu/TV2eFh5OLtINcM2YkePsZzPCxzst2elkNNo3m15l6HVdzNX9KI67wYplE9dde8
+	 qpzu9nw/bRkCx/USD+PlUVi7nwhdb1lOcwxm2pxxdut8vzpRetukO9o5/8cnzG1C7+SoH
+	 xE+Gq4aqyRAXpO7ubJSs6FXodlbovRyiPZNdBvdMKwyTJNJS+4hKRkEDK4HX90KtjSkTS
+	 BX/0XYawdQUODEG15TX23O4Xm9Ji26jtNy/nEktRh1EFDTg483d4QJ8XqhpdSJEfnObdL
+	 oMLB+U1lkJpK8iKTPLIcADOvcw+2W3GyMr3iU72udzwdvO4OH1BQGKd65rk9H0L+P6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796670292;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	b=dHG7VKORvT6v2ySrbRtES1rmjOEHvGAIIQhQF7yHF2jb/GV+XJmYVP6VrdI/OIBzBlGk
+	 i9e+BI42DDlriZLyp4o0Oc+hd5h/aBq3Al6OuVDtJxuQWy/D4xXI8OjcjSOHbQ7WfS8Qu
+	 F5RfTkgGp9ih8rBIBcK7kIR/sX18COC0+D+B7mMLpexIjsMZHmoohqdHJkhqUU5Q6BhsL
+	 DUKHXenasndZl9eFuN0FG/qio/9Xo4fCYhSWIgBngXlm9xNd1QJM0rpWu2j6AVR2Xoxue
+	 ZzzdoCdNIkg+aiwCFS3mhoDCS5eoLAwdadjNWirnlW9l0WHfT42Cj8bFiPkWHa1K/OA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F8BE1F00A11;
+	Mon,  7 Dec 2026 19:04:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670292;
+	bh=ekeN1/CxxE5m+1IaMmB19K4WQss1DITQYp+9/R+YmyA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TxsaFPijsXCJ7o9uTzXjUEsMbLTXUAmXqjy27VvrwghrbzvNtV4xD/qVu+yRU3y0T
+	 xoJFWpDXS3kYEEpJ2DBL8vrgiyImloLnKdOhbm2EAweYUNywAWTonEwPj3GWY9Wi4U
+	 W7zRY+O5CAtgaNTmL1QPwoMRlMDJN7Xu7e4P9IkB+1hWMSymdyZoBwhz+IOSSiSFDt
+	 rIJRPuowtwaF702zVhbnfw1ZEvVOPsm8dbSEiGbRNaV+rGWn4U6U4fLiGlQykPFujl
+	 Mp7dLR1PnnaggN8qE0fxYsWRAqhvlnypVhCxv8Tro2eY+NIuKNYP1/idweu+DAypO4
+	 4axrhb+w/yfPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 809FC50EA0;
+	Mon,  7 Dec 2026 19:04:51 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 22:04:50 +0300
+Subject: [PATCH net-next v11 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,192 +83,218 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-cs7542-ethernet-v11-1-caef8eda49a3@gmail.com>
+References: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+In-Reply-To: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796670290; l=5951;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=/xcfgFnegJa2sVj605MP6dZ+AGl0Uu01I2Cojdx1Cag=;
+ b=UCVU2ADUZMT3OX9AY0Y4RCgRl1UPq5ZZm41GfPRSIreCDWXsCUXy83OCakSSFLkvvpLJYJ6/e
+ jQzH3fzB676BUbQ8mesZox3zZHaGvoE6kv0WUDbAaPyTYNhSSS4QhGt
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Add a test that SO_J1939_PROMISC changes what the RX path delivers. The
-existing coverage only round-trips the flag through set/getsockopt, so a
-kernel that stores the flag but never acts on it still passes.
+Describe the CS7542 network engine register windows, interrupts, GMACs
+and reserved queue-manager memory. Require exclusive ownership of the
+seven NI/FE/TM/SCH/QM/DMA/NI-XRAM reset controls from the global provider.
+The shared DMA line includes both LSO and SSP. Use rgmii-id for the
+example switch peer which inserts RX and TX clock delays.
 
-The test uses one probe per filter. One probe goes to a different
-address from the bound one. The other has a different PGN. The test
-sends the probes three times: before the flag is set, while the flag is
-set, and after the flag is cleared. The probes must arrive only while
-the flag is set. After the flag is cleared, the test also sends a frame
-for the bound address and PGN. That frame must arrive.
-
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-9-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- .../selftests/net/can/test_j1939_opts.c       | 138 +++++++++++++++++-
- 1 file changed, 136 insertions(+), 2 deletions(-)
+ .../bindings/net/cortina,cs7542-ethernet.yaml      | 162 +++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-diff --git a/tools/testing/selftests/net/can/test_j1939_opts.c b/tools/testing/selftests/net/can/test_j1939_opts.c
-index bba057db9746..4493304f34c5 100644
---- a/tools/testing/selftests/net/can/test_j1939_opts.c
-+++ b/tools/testing/selftests/net/can/test_j1939_opts.c
-@@ -6,8 +6,9 @@
-  * and addressing: the SO_J1939_FILTER PGN whitelist, the SO_J1939_SEND_PRIO
-  * send priority seen in the CAN id (via a CAN_RAW peer, including the kernel's
-  * default), unconnected sendto(2), a wrong-family bind rejection,
-- * SO_J1939_ERRQUEUE TX-completion notifications, and set/getsockopt
-- * round-trips of SO_J1939_SEND_PRIO, SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
-+ * SO_J1939_ERRQUEUE TX-completion notifications, the SO_J1939_PROMISC receive
-+ * effect, and set/getsockopt round-trips of SO_J1939_SEND_PRIO,
-+ * SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
-  *
-  * Run by test_j1939_opts.sh, see j1939_tests.h.
-  */
-@@ -18,6 +19,10 @@
- /* arbitrary addresses */
- #define SA_TX			0x80
- #define SA_RX			0x90
-+#define SA_OTHER		0x50	/* neither SA_TX nor SA_RX */
-+static_assert(SA_OTHER != SA_TX && SA_OTHER != SA_RX &&
-+	      SA_OTHER <= J1939_MAX_UNICAST_ADDR,
-+	      "SA_OTHER must be a third unicast address");
- static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
- 	      SA_RX <= J1939_MAX_UNICAST_ADDR,
- 	      "SA_TX and SA_RX must be two different unicast addresses");
-@@ -167,6 +172,135 @@ TEST_F(j1939_opts, filter_pgn)
- 		TH_LOG("rx got another frame or an error after PGN_A");
- }
- 
-+/*
-+ * rx binds to (PROMISC_BOUND_DA, PROMISC_BOUND_PGN). Without SO_J1939_PROMISC
-+ * it must not get the probes below. Each probe differs from the binding only
-+ * in the address or only in the PGN, so each filter is tested on its own.
-+ */
-+#define PROMISC_BOUND_DA	SA_RX
-+#define PROMISC_BOUND_PGN	PGN_A
-+#define PROMISC_OTHER_DA	SA_OTHER
-+#define PROMISC_OTHER_PGN	PGN_B
-+static_assert((PROMISC_OTHER_DA != PROMISC_BOUND_DA) &&
-+	      (PROMISC_OTHER_PGN != PROMISC_BOUND_PGN),
-+	      "each probe must differ from the binding");
-+static_assert(J1939_IS_PDU1(PROMISC_BOUND_PGN) &&
-+	      PROMISC_BOUND_DA <= J1939_MAX_UNICAST_ADDR,
-+	      "the binding must be a unicast address and a PDU1 PGN");
-+static_assert(J1939_IS_PDU1(PROMISC_OTHER_PGN) &&
-+	      PROMISC_OTHER_DA <= J1939_MAX_UNICAST_ADDR,
-+	      "the probes must use a unicast address and a PDU1 PGN");
+diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+new file mode 100644
+index 000000000000..c5ba9b30e215
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+@@ -0,0 +1,162 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/cortina,cs7542-ethernet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+enum { PROBE_OTHER_PGN, PROBE_OTHER_DA, PROBE_NUM };
++title: Cortina Systems CS7542 network engine
 +
-+static const struct {
-+	uint8_t da;
-+	pgn_t pgn;
-+} promisc_probes[] = {
-+	[PROBE_OTHER_PGN] = { PROMISC_BOUND_DA, PROMISC_OTHER_PGN },
-+	[PROBE_OTHER_DA] = { PROMISC_OTHER_DA, PROMISC_BOUND_PGN },
-+};
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
 +
-+static_assert(ARRAY_SIZE(promisc_probes) == PROBE_NUM,
-+	      "promisc_probes needs one row per probe");
++description: |
++  The CS7542 network engine contains three GMACs, the network interface (NI),
++  forwarding engine (FE), queue manager (QM), traffic manager (TM), scheduler,
++  CPU XRAM interface and packet DMA. The CPU datapath uses the DMA-LSO TX
++  queue and QM-managed RX buffers. The complete DMA-LSO/SSP register block
++  and the combined reset domain must be exclusively owned by this device;
++  a separate SSP DMA consumer cannot operate concurrently. A NAND controller
++  using PIO does not consume that DMA block.
++  The three GMAC station addresses share their first five bytes in NI
++  registers; only the last byte is independent for each port.
 +
-+/*
-+ * Send every probe from tx and check that rx gets none of them. Keep
-+ * sending after a probe arrives, so each filter is checked on its own.
-+ * Return false if rx gets a probe or reports an error. Also return false
-+ * at once if a probe cannot be sent.
-+ */
-+static bool no_probe_received_ok(FIXTURE_DATA(j1939_opts) *self,
-+				 const uint8_t *buf, size_t len)
-+{
-+	bool ok = true;
-+	size_t i;
++properties:
++  compatible:
++    const: cortina,cs7542-ethernet
 +
-+	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-+		if (!j1939_sendto_ok(self->tx, buf, len, self->ifindex,
-+				     J1939_NO_NAME, promisc_probes[i].da,
-+				     promisc_probes[i].pgn)) {
-+			fprintf(stderr, "# sendto probe %zu failed: %d\n", i,
-+				errno);
-+			return false;
-+		}
-+		if (!recv_none_ok(self->rx)) {
-+			fprintf(stderr, "# rx got probe %zu or an error\n", i);
-+			ok = false;
-+		}
-+	}
-+	return ok;
-+}
++  reg:
++    items:
++      - description: NI registers
++      - description: Complete DMA-LSO and DMA-SSP registers
++      - description: FE registers and indirect table interfaces
++      - description: QM registers
++      - description: TM registers
++      - description: Scheduler registers
++      - description: CPU XRAM
 +
-+/* SO_J1939_PROMISC delivers frames that do not match the bound (addr, pgn). */
-+TEST_F(j1939_opts, promisc_receive)
-+{
-+	const pgn_t bound_pgn = PROMISC_BOUND_PGN;
-+	struct sockaddr_can match_src = {};
-+	uint8_t match_buf[CAN_MAX_DLEN];
-+	uint8_t tx_buf[CAN_MAX_DLEN];
-+	size_t i;
++  reg-names:
++    items:
++      - const: ni
++      - const: dma
++      - const: fe
++      - const: qm
++      - const: tm
++      - const: sch
++      - const: xram
 +
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+	memcpy(match_buf, tx_buf, sizeof(match_buf));
-+	match_buf[0] ^= UINT8_MAX;
++  interrupts:
++    items:
++      - description: GMAC0 CPU receive queue interrupt
++      - description: GMAC1 CPU receive queue interrupt
++      - description: GMAC2 CPU receive queue interrupt
 +
-+	self->rx = j1939_open(self->ifindex, PROMISC_BOUND_DA,
-+			      PROMISC_BOUND_PGN);
-+	ASSERT_GE(self->rx, 0);
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
++  interrupt-names:
++    items:
++      - const: eth0
++      - const: eth1
++      - const: eth2
 +
-+	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-+		TH_LOG("probe check without promisc failed");
++  cortina,global-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Global control syscon for network drive strength and status.
 +
-+	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 1))
-+		TH_LOG("setting SO_J1939_PROMISC failed: %d", errno);
++  resets:
++    items:
++      - description: Network interface reset.
++      - description: Forwarding engine reset.
++      - description: Traffic manager reset.
++      - description: Scheduler reset.
++      - description: Queue manager reset.
++      - description: Shared DMA-LSO/SSP reset, exclusively owned by this consumer.
++      - description: Network interface XRAM reset.
 +
-+	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-+		struct sockaddr_can src = {};
-+		bool got;
++  reset-names:
++    items:
++      - const: ni
++      - const: fe
++      - const: tm
++      - const: sch
++      - const: qm
++      - const: dma
++      - const: xram
 +
-+		ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+					    self->ifindex, J1939_NO_NAME,
-+					    promisc_probes[i].da,
-+					    promisc_probes[i].pgn))
-+			TH_LOG("sendto probe %zu failed: %d", i, errno);
-+		got = recvfrom_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+					 J1939_RECV_TIMEOUT_MS, &src);
-+		EXPECT_TRUE(got)
-+			TH_LOG("probe %zu not received despite promisc", i);
-+		if (!got)
-+			continue;
++  memory-region:
++    maxItems: 1
++    description: |
++      Reserved no-map DDR region used by the packet queue manager. Initial
++      support uses the upper 64 MiB of the 512 MiB DDR layout at 0x1c000000.
 +
-+		/* the probes carry the same payload, so check which one came */
-+		EXPECT_EQ(src.can_addr.j1939.pgn, promisc_probes[i].pgn)
-+			TH_LOG("probe %zu came with PGN 0x%05x", i,
-+			       src.can_addr.j1939.pgn);
-+	}
++  "#address-cells":
++    const: 1
 +
-+	/* with promisc cleared, the bound (addr, pgn) filters again */
-+	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 0))
-+		TH_LOG("clearing SO_J1939_PROMISC failed: %d", errno);
-+	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-+		TH_LOG("probe check after clearing promisc failed");
++  "#size-cells":
++    const: 0
 +
-+	/*
-+	 * Send a frame for the bound address and PGN. It must still
-+	 * arrive. A socket that receives nothing would pass the probe
-+	 * check after clearing, too. The frame has its own payload, so a
-+	 * late probe cannot be mistaken for it.
-+	 */
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, match_buf, sizeof(match_buf),
-+				    self->ifindex, J1939_NO_NAME,
-+				    PROMISC_BOUND_DA, PROMISC_BOUND_PGN))
-+		TH_LOG("sendto of the matching frame failed: %d", errno);
-+	ASSERT_TRUE(recvfrom_verify_ok(self->rx, match_buf, sizeof(match_buf),
-+				       J1939_RECV_TIMEOUT_MS, &match_src))
-+		TH_LOG("no matching frame after promisc was cleared");
-+	EXPECT_EQ(match_src.can_addr.j1939.pgn, bound_pgn);
-+}
++patternProperties:
++  "^ethernet-port@[0-2]$":
++    type: object
++    $ref: ethernet-controller.yaml#
++    unevaluatedProperties: false
++    properties:
++      reg:
++        maxItems: 1
++      phy-mode:
++        enum: [rgmii, rgmii-id, rgmii-rxid, rgmii-txid]
++    required:
++      - reg
++      - phy-mode
 +
- /* Without SO_J1939_SEND_PRIO the kernel's default priority is used. */
- TEST_F(j1939_opts, send_prio_default)
- {
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - interrupt-names
++  - cortina,global-syscon
++  - resets
++  - reset-names
++  - memory-region
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/reset/cortina,cs7542-reset.h>
++
++    ethernet@f0010000 {
++        compatible = "cortina,cs7542-ethernet";
++        reg = <0xf0010000 0x500>, <0xf0090000 0x800>,
++              <0xf0020000 0x4000>, <0xf0030000 0x400>,
++              <0xf0040000 0x800>, <0xf0060000 0x100>,
++              <0xf0400000 0x100000>;
++        reg-names = "ni", "dma", "fe", "qm", "tm", "sch", "xram";
++        interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "eth0", "eth1", "eth2";
++        cortina,global-syscon = <&global>;
++        resets = <&global CS7542_RESET_NI>,
++                 <&global CS7542_RESET_FE>,
++                 <&global CS7542_RESET_TM>,
++                 <&global CS7542_RESET_SCH>,
++                 <&global CS7542_RESET_QM>,
++                 <&global CS7542_RESET_DMA>,
++                 <&global CS7542_RESET_NI_XRAM>;
++        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
++        memory-region = <&qm_reserved>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-port@1 {
++            reg = <1>;
++            /* Fixed MAC-to-switch link; peer inserts RX/TX clock delays. */
++            phy-mode = "rgmii-id";
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
+
 -- 
 2.53.0
+
 
