@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617812;
-	b=JBpCN3HsCcMcAsQ9Ns5kdxylvshxnxn7wE0z9DuxLVb6ZzfPUgoGsjyYxW7Oy2A7eUhf
-	 ZOyE5NAYQrLCI9BHObbAEnGQ2F7Xoni/QumdBqUdmcBqpCHLVIHOF4VThricwvqC8hh/V
-	 QvcVafMV9bg8sL0kpa7Ucn5oCV6oU++p+BZk27S1WTOu4vZqVF9KSG4b/UrVvaViD2nlR
-	 qdAb2Z0DcB9/iJsz7u6IFN1MfEM5GEnlEKhWLEpmWiV45AW4WxbA9WegwdZaEJ8+WMmfo
-	 Ak387Wt3IHCu+g708730A4jl3BlBBWwK9xmb2HVQn0Vw0ELb82iY2A2GYTvwD2xQDQA==
+	t=1796617814;
+	b=E0B0usfwGid7wdg98TLZJVLgsrsLJq2PMIrGsTMqaknG5kwuJ2Vcp6PsKRBveFfiDTsq
+	 ofKObO3kP0gzrlYguljhZnuMwCBIh2eUdXpsDP8PMIi9pHSVP64MdBYGilPEuMDlCNoBP
+	 qtuJBRwtJIJbUtBgVuwLBMhYwuU6Xp8x39dBr0J8PNcvqldX9tVqIvTObtAlw5jAnHSm7
+	 RqHUKKKOCo2MtXdp/3JX36X7Ko+HHTCrfZ/ToXnCSXPdPmc3ETPH5fovzmoR9iIy/T0MD
+	 Jq+8/ZsQ8cwQuk7as/6ZbVOjXnOPNcCG66uFuKwAQdYjGCTIX8gNVJLvJ3/ELw8xyIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617814;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ouqnqU8rqWcD81iXRMTruFlXH02dc1yDoTqFjc6GGD0=;
-	b=wfXahC0FvgO2EFQ/i7vfzBbew5He7X/nWMuwKtERmckHjvzibK7nkh7uF8C+xQZa7HZi
-	 wGNsrT+MZ5h4fWUMYF62bBxgdPNCT0IJmtX5pwene2cZMdRN7XAmCbi70aUvt3XkSxmbt
-	 DToQJThKudDJG+uBYsa0scX9qPuM/gOb1nxGBbdUtGAtuWNSvOcHanD+6zIP7Iv+ZCAQt
-	 H3P57mVlF4MachxufDVCTZz4NZwP03V4SGN7neCp5s6KP7f1jO3nxOggDpGlSb0mBeoHx
-	 ZKLjFbNlmrMEGJpK8FfnT0kN4cgeea4TI/K8w6Ixda7gPNyWtBm0c8HgEaHWuWuOs1A==
+	bh=zOlO6SGqLOngsXhsC179cTVwYOQAzejksw6LTe6OxMA=;
+	b=TT4uxeZD8oeOlxYFBTxBHMUc3MliVIOiBNpCYZmxR3wXoedsJMUiVWp0sXxnqLnhyOhT
+	 hOCSQNwGDyCZhpKqOc704wdXJIeMa182izkOSTnMSh4MXp7RwdGoLHZRFVtV9Cp+up+oi
+	 ohNSr8c/32yRiZIYsIt9PoT3FOis7A9t9jSvczJzZ3l4pE0wK8muGSDPl3gm09f/kYdz9
+	 8LOYcOSn/QsP2zWZnGrW8qSQEflpwwKlK2Nn+p2i9gieIwaZwIOHVy0rgbJFL2KFzTZ9+
+	 dEehBR/THNt0dJJSQhL/f6bGdAJ4oo9lkZUDwfrfbARYX57X3khQNDSfxhC99XQAyQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZtIyUxv/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrZbCyhq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75860606A33C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183A3606A680;
+	Mon,  7 Dec 2026 04:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtIyUxv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264A81F0093B;
-	Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrZbCyhq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2D491F00A13;
+	Mon,  7 Dec 2026 04:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617812;
-	bh=ouqnqU8rqWcD81iXRMTruFlXH02dc1yDoTqFjc6GGD0=;
+	s=k20260515; t=1796617813;
+	bh=zOlO6SGqLOngsXhsC179cTVwYOQAzejksw6LTe6OxMA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZtIyUxv/Otv4MTokb1siA6hpaEs4cxPzRbUD1KqCBg8DlIW28V1PPuylcI7/vIktR
-	 YttLZfZIJedWcDzJLOiqGCfHRRO390np7hJXRPb94ta6uSe6B09lZopUSNyj8AfBno
-	 c5V9U1TZ37lfmK7MEZDd552efMhbRLHlemlHwUbFCN3vUqyWG6Q5ZBM4We+63POSKk
-	 ZMRFmGUxmFn9Y/98FkJHMvWfqO5RAljCBDLLweRLcB6ih+Z2Zv/rIMHb307dUs6NzC
-	 Rskx+EznyCBFND8DxFGRe9OFbyDKWVDZHRlV6reVX5oC7cjNkWxee/zMF2cFlvQ3sp
-	 iSMANFu8rIGJg==
+	b=YrZbCyhqd6BmEN2OEiqPLOQFP/G2lHihXqoFK5XRhAHQRsL9VuXd/b3e1XO90KDTw
+	 ufiYAZgotPIQXkhqpbPajJ/y7iIYe5i6qpje7Ly9Mc7RPA2+VtUp3J28j2CAvltRMw
+	 BcgMuefbFFFY9i1pm2HO94lXLFqcsFA21+0pLX81TnCX3ahqXIidaVqenrl5Q1kvm7
+	 yLaruGGtAco3nOQfU/aXYkt9a5lrDvbA7kPndhixLpcjNbP/UYO/aTx6K0UboA10pW
+	 amwI8qS/hoFQ9a0VKqjpoFplnbmnjWWEXAe7eluqv+MKB9XMAE203LUgJSeh0Ha/6C
+	 Ah2l4b7sp79hA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA1D3808236;
-	Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BC13808236;
+	Mon,  7 Dec 2026 04:30:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] seg6: check segments_left in the pulled SRH to fix
- an
- out-of-bounds read
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661781065.3387864.13461452945351540388.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 04:30:10 +0000
-References: <20261202063404.6809-1-juanagusnicco@gmail.com>
-In-Reply-To: <20261202063404.6809-1-juanagusnicco@gmail.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, horms@kernel.org, hangbin.liu@linux.dev,
- g.goller@proxmox.com, dsahern@kernel.org, julien.massonneau@6wind.com
+ <179661781215.3387864.4262140343375257412.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 04:30:12 +0000
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+To: zhu xin <zxyan0222@gmail.com>
+Cc: maxime.chevallier@bootlin.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, Jose.Abreu@synopsys.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  2 Dec 2026 01:34:04 -0500 you wrote:
-> get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-> to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-> reads the field where the packet data is, which can be a page
-> fragment. seg6_get_srh() then pulls the header into the linear area,
-> and nothing checks the field in that copy.
-> 
-> A sender that can still write to the fragment, as with an AF_PACKET TX
-> ring, can change the field from 1 to 0 between the two reads.
-> advance_nextseg() then decrements it to 255 and copies
-> srh->segments[255] into the IPv6 destination address, an out-of-bounds
-> read 4088 bytes past the start of the SRH:
+On Tue,  1 Dec 2026 17:12:56 +0800 you wrote:
+> STMMAC_DOWN was introduced by commit 34877a15f787 ("net: stmmac: Rework and fix
+> TX Timeout code") to mark the window where stmmac_reset_subtask() runs
+> dev_close()/dev_open().  However, the flag is only ever set and cleared
+> inside stmmac_reset_subtask(), yet most of its call sites treat it as if
+> it meant "interface is down".  That mismatch is not just misleading, it
+> is the source of an interrupt storm.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] seg6: check segments_left in the pulled SRH to fix an out-of-bounds read
-    https://git.kernel.org/netdev/net/c/229a3df3965f
+  - [net] net: stmmac: remove STMMAC_DOWN
+    https://git.kernel.org/netdev/net/c/86639dd80105
 
 You are awesome, thank you!
 -- 
