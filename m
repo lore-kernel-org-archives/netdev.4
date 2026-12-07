@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659614;
-	b=W9lUUuTADmGjDtOTOG1CPs36LBMP0GErIyY6mfDvNkCIBuuaKpU3b8L3zMOfLEkikH7q
-	 coJ1z5ywagTIsp7/VETPndOaCGT4IL6nzvO1HlaE5zYc2LiD81T5C/iBnsIXgmb4s7Ioj
-	 CnVWUi79ffYVsOhdmr639Pqe7zm9fVb68nd6GOQBaTZnyMrI6mxfuFR3IO+7fqPj5nfkx
-	 ENmnkrqYHFpNf7HEt7IKW5F6B17Vnc00Gl0VvURjnk8Hu0VPF7/BGaMEqoxlStrWZEC5J
-	 d/gqRrce5+jSLvBTYrM/gGVgY3W2xo3sEyEywW041AFRhUQe7deJAuR32hWfIsCehNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659614;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796659917;
+	b=qBUK9zFyZv4xWziXxcorAP5M1O6BEl8e19QUtMPTtc5ByK1pF8BoikFIeWCBfA/C1NtU
+	 WWayoZoq4FyNzFMZoqtGuHF8HBP5hh+QhHhKXLOXZnpvY/DjVaYUQaDHS6RNa3vL3JV+2
+	 1WJlNgU7usk+fga3VLilsf+scS7bPmq+KgMruyR4e2KlbBcAFh6FiDrYIh6uuQoMqV2hg
+	 UEUU6ZAZGQOlDDMXkTfhbtDo1WrB5HtnPic+i9bEIN0Eihh6AM/BXl62EpeSYQy/oD+R7
+	 Bs3rc1kbYQNVWV3aWdbMlgxIiXcFELOUUSWyRlqn2RtlJE8DQ6V+2McdxdMnr7okuKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
-	b=msDl6EJNTHDmPJ/fCVe2pZIHkisDE36BU88ZhKbzed2+I+4nsPbbhMJytpyT7gZYuJe9
-	 fLkb7aMm1RS+Oa2hXTEdEAJ+9QvbTVNwyyYNorVL+NLqWEGBmoIy7bF8nstWTqoRvRC13
-	 1Ijs7EMKQC9XyfTUtADsJEovDPcC7gxv1k/+HDgopUbjjpzzG0dOPIYgMmAUdCTdq+ozy
-	 PTDxQXNXSaKMmg9J8pDQd4kCiBn5CtiZA6dV/mwkZLUCSYC3GlrKd30zwnRoQtloi0AZd
-	 IFOUDJ4PdDwOUK0KXxf79AD4cS+JfDAp8ICa6MqeJD2ouflvOjz77Dq60hVLviXJYfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+	b=UsaJpLtv7QTlcRpH2EWp5agyHBEGGZ7IoPhkUzUUzzi058ZC7KHo0WwK0MHxFPrvWEXS
+	 mTV3b7/FsxBksTDwCKMr8Hsf2+2PUrU3HvrPr3h5wZLsQBXWbw6AUAm9f6t3MCjUua45q
+	 CI8Lmk3diB5mdkCojZ2fllWx+m56jhdCogRPzmwZgfKW/Cocw1qMpHEFSkcsoXGlqd/G6
+	 TmRih+u23/27zg54+HAwk4EU7Z7ed6oZn20MWkOu1IC3cE8DPDT+x1xSHB1wnxHWXS81C
+	 BkjeMODKiW9GwFaJfF938moaaJ93y/jI7VNwcxgTzpfF0V9Xl6tnLeBcYg2gYMizlcg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lHashT/t";
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX4+nvUF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05AE606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 16:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05AE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C41606FC73
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 16:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C41606FC73
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHashT/t
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so662788b3a.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 08:06:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JX4+nvUF
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so1465951b3a.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 08:11:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796659916; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LU1pH2DQrrFaaC/24BrP9pk8e8vqZdVh2HCpdtAoAdlOQUb6fe6u4U2jH9ElcT040+
+         9KtgwJ28onpEO2Hfd+JONO1g296iTsh/q3iA6kLhSbXx76gX6kTeRbi+GtzI20NI2XH/
+         MIq40Chz/NJIOH8euHOFHJc38/oz3YXawe9/1rXac6OdwbliisUVEAWWao3XDR8pncl4
+         tbyBTu42CnGKxC2//OunTopunJYRK63i8n8AGZuYo+H5BzOvEAHJSZZGqdWd8IY5UKKg
+         KK/XeQh6HDH4t50c5bcO6TX2RvcZxe2xj/BRbJpZc5doi1J228ODPAA1Noc+f2HFCJtt
+         NmfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        fh=hjxvJjUk07rpl9rVR5MngXmCDWaMvF5tl5ZCBzwErts=;
+        b=QOaleWOV7KEEYujkoJTZvPf9+EAa3h6P5Y5dmrn7UFlgLu4B1oj5RlhpyvNQuE1YWw
+         u/LLdM6QoeqTa72utRvoPtF8jJk5XLgvTFz4u8VaBrq5SssS5ZnkIaF18qSP7ubEyRzV
+         qj6QLvFauA3hZ+/K/TdzH9kIOFEP/tKoSYSKw7//EW9vf4phliAlj5Tp8drpeAGycOd0
+         dML1MNIEqsqG8duXS29NxtCM3FxSkSkgt8/a1JuE1D5L/DCD3gkB8oy0QLkIxugYklIw
+         l+6mzlV+USaoNU9G7Mi4Pz0Xq2wzBgJlTJu+kDhch3eGSlBx1X5NE6RRcvy3lO7ILaGp
+         kfMQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659613; x=1797264413; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796659916; x=1797264716; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
-        b=lHashT/tZVI7/bt0OKuiktM6xVYn7f2nYVQdewzyNjfc8YZ9wUXe4eVX0tDrZ5kvFr
-         wxI4AMa8rkZPVBP15zFtGLc8UsdXs2XXii4iQdfiUlcvWOUZj1/gwYbsn7s9UrdMlucM
-         L08nLasNziIqZ2ILa+Os6Nd2GHLsXAliZKshr6vQftUu2ZEu5PQ1TaByLg/gh+s3kr8w
-         O1DfG165NfPfHSv+CGFFpbQKTd9UB2oy9cy53VUGEC0sOjHx4goZJBgUa0fCLJaaO0Sc
-         XxWqZBf+YG1vmNHchqrb50vwo6WQ7T1ImU6oibBYmKCfILthHV6ssX4XkspoAwu2/yTY
-         kG2w==
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        b=JX4+nvUF3k+CG2iholSmYwGZ6vBd1MQoB91skn+mRIZnEt7jn/yuIIrwWzyLNOwJah
+         NZHrWwWBTfVTzijk6++mEqZ7AWKFTh4gw5mvxeFqt8NQe9DnT9HhsSHPMaI+9ux356Ls
+         K0q+wmI2AjfJljB6O3FFxWYgeOrZHZxG/vwUXlXUstWEeCd+Gd/LAvQTp+zdo8PdK5cD
+         OKLbtVcNeMOOl0WWx+7EuIYkLmf26pQrABNkH5lP7MgWRCnL1I44OZVpyMEn7kLGnN6X
+         Ymb/vfTHQJyahvhe6kd7p6jBVawBREBYgeEZ0xhN4CPO5nvY8M3EEvV1epLvwwVWtdDS
+         slKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659613; x=1797264413;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796659916; x=1797264716;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XonP5oAPC9jZUDgJyyHWQXNC9JifAYSl8FGdvjnPhOI=;
-        b=24ErT6EUjEy8Bi8QvBreQwdGvv+EYc+4ez+yeiyWh39oGxkZeTCzNR2pritvXZRFRV
-         ctnDltjyp9pU33o4N/rXPl2++psQU7V2McPdZI3clF1R4Rh4QFqIAs1KFoqfgJ2Dgk2S
-         hoiwKhU9KZkTbhpqfzb7ngl3KMJtDfcZM20ajsPqXhF74a+kTGoRhKBmJzD8w8vgeF49
-         +EcO6iZDB3X53GqyradwfWVPIdVv8h5Tznh+hVYirVtN7UvETdMVX9foUXSKtBqqJC+r
-         vPqTC6P96mQ/csIo06R+VsIpkydrdN66OB4lYwNF3xhCv7bvjrFmZ24tVfnQ40y4yJvg
-         oKKA==
-X-Gm-Message-State: APuU4Z80AibJR7MtlhNL6LJGw+EaWQQYrefBxBTynhLTNkKIVV6doavA
-	rXgHv7draYH44SUfKLnb47TJiLyFbIf5LBkI3qXM0xXVXt+Aw63oe2b5PJxERS32
-X-Gm-Gg: AZFdTZecfMKpn6fS1qHthoBvxH8nzd/I9AO6/Db6APj3b6gYTePaxmwSnDAJoQkVJDJ
-	uG0oZOkhdGyKPx3lXovOQFQbnJgmIiyNXqUd7Ib7+ximOlLp50+VQbDYa75Ojl1haQIo6msOB/6
-	V2GO0nE2Tww1kgK7KdgwC5OEmEhNlvuqAxo7MH+zPmdfjZ9iu1Vdi9OV3GGkgTy3Xf0W0ROayHB
-	Dc8o96PF9BooMnLSynY2hGsgE/SoT79aPeSbHriSGrn5y5EaBum8SPZRsRPGt4k0ZDDmTNAAoge
-	ZlXCmtR446wGa9cHMiatL/EtpY/m8On6zHca2emdd3oDLaSB19HwtE0V9qaUxeYBgWI4kLHOchY
-	jjL7l4y/2wVTSA8KD1fV98h2+aJ7kJioxi+6xp/TJz9USuH5qwnohI9yMl7ID/fO2iI3vR0vr/n
-	+V4nKShASoshz24qssOLW5zYhnyABPjNTAtiWOWhIdsXTEq858UDE7pCs2dDifyF1uxdco8U147
-	E2yakqkO93sEOTTuawtySWHmjZameCN5S3qODYehoswR2sHj6pfPTjjPCOU5Bw0XqTGt5Q5wO97
-	2pFUPn9vaE/2+yuEN07Vk7Iz41vjbn+ZIIZCm+GV
-X-Received: by 2002:a05:6a00:3d42:b0:8e0:d02a:bba6 with SMTP id d2e1a72fcca58-8e0d02abf8amr4706794b3a.41.1796659612667;
-        Mon, 07 Dec 2026 08:06:52 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0daf71c7asm2750176b3a.47.2026.12.07.08.06.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:06:52 -0800 (PST)
-From: Alex Guo <alexguo1023@gmail.com>
-To: netdev@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org, alice.michael@intel.com,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH iwl-net] ice: map 200G PHY types to a media type
-Date: Mon, 07 Dec 2026 16:06:47 +0000
-Message-ID: <179665960713.1196348.3940485650575641005@gmail.com>
-In-Reply-To: <179665804477.1184304.5098156870738807181@gmail.com>
-References: <179665804477.1184304.5098156870738807181@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=dYtzk1kQGoFVuPme87msDkmzeuB2Gxp4ijJ5Zhjilmc=;
+        b=bb1vdUgJKqARBXtomqqK+gK1XPSCWrWMaVm4FCs4T8MBdbERmowE8ZgfZ8cO7OHLSf
+         vSjpi7D44HDMM6iPt2riVCc4IukL3AojDpo8TQyXE/rS0rkK0Hp61psXrmO32q9MdnQg
+         T2/vBTHAcN2hL86jZeT+tIH49jel4kt9SMqaIkA6VqgGt23LLqkkMTnzcA9yKGxht/h9
+         mfeoyTQsarhDfMsrhaVeThNhMF4b3UK9a7p93hU66U4cds8kKRrEdoyFMCP6cOHnVnvu
+         pQvEz2tsDnrf+N9xui+PpxKrbo4J6k3R9OeqHxEomS1MgZSPsja0tp3DevXb4LUY5s7n
+         e40Q==
+X-Forwarded-Encrypted: i=1; AL+hErGELc/6Nxh5UKgIs8BjgagYROIbo/Af3zlMhM8ik/N3UU6T8HZM2ldChSo6aT12Y5lazmYGsPw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH8Z/Zeo3lfbU2XF4R+r+jy7612eMmBIBCRLwHIZG7Wviq67QY
+	zQ/7WcVzK9fdi0qBgKJvkn/eebvwSkIM6rexiymIQwlbgZkWggJibWRDfFVim3nGIyIkuN7d1TR
+	6gyQl6VlrRbcYE0ScuBUqWicbZlDE0WI=
+X-Gm-Gg: AZFdTZd3wNPCKkiPDo8Md/GwRseSTmd7VlMk2odvvk9W9Gp2w0n70KcxUKG1K/EvVXV
+	QBIR3HGi240W1AMWycHvAVW514DyawsPIkZ4TNTOUyDIWAFT/CZEswMKgTS2/qCJpm5Fh8l+sCb
+	AfUQY1m7jyYENGvUJnNf8Y2JwdG/RTn2n6e7VVsc5TZ/AoCUKu8a8AfRMqjjcX0uQq0GyuLWNpc
+	tPD5qiJdLaruLHWuv6yOJEWgaZHqaQeWgu0Z3F3KarhLwHeWxZJm+vjZN3fB9MKdfiqYZcxUXhI
+	+B8SYw8AnaRulE+QR/ygQRRjPVoS7ozrS/uTybxcYs1D6nTR1GZnZW5uizGvmlQ+FWA71s/JCIG
+	CIeSY6qIpdYA0GyCLPJQOHdvfe+llbGgbCtxpZVdUVdw4WjLi/F0YRU+u4Q5D5Or6qbN+otaLkU
+	CDaH4tbcheKNg7x9Klgouzd8tTR1ANiBiGyLNh
+X-Received: by 2002:a17:90b:2dc3:b0:3a6:f1d2:57f8 with SMTP id
+ 98e67ed59e1d1-3b5e0537a71mr9280542a91.2.1796659916078; Mon, 07 Dec 2026
+ 08:11:56 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,29 +105,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261202165010.50048-1-bugs@stellman-greene.com>
+In-Reply-To: <20261202165010.50048-1-bugs@stellman-greene.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Mon, 7 Dec 2026 11:11:42 -0500
+X-Gm-Features: Aa3M54qmKmoBo8i7W2jjUJQf3JODOGtplDWIRTkU0iqoRjcN4ssAg0FOkLaRwUw
+Message-ID: <CADvbK_fvg4J1C4JEothfZBFDpKRtb2iSnTOGkw+a4_1k0K3w_Q@mail.gmail.com>
+Subject: Re: [PATCH net] sctp: validate the Unrecognized Chunk cause length
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Wed, Dec 2, 2026 at 11:50=E2=80=AFAM Andrew Stellman
+<bugs@stellman-greene.com> wrote:
+>
+> From: Andrew Stellman <astellman@stellman-greene.com>
+>
+> sctp_cmd_process_operr() reads the chunk type inside an Unrecognized
+> Chunk cause without checking the cause length. A 4-byte cause passes
+> sctp_walk_errors(), so the type byte is read from past the cause. In
+> the case run, it comes from an ASCONF chunk bundled after the 8-byte
+> ERROR chunk, and asconf_capable is cleared.
+>
+> Check that the cause holds a chunk header before reading its type. A
+> short cause no longer disables ASCONF.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested only on net-next 19c484e12ed2 in arm64 QEMU with KASAN, with a
+> debug print added and an injected ERROR chunk: asconf_capable changed
+> from 1 to 0 without the fix and stayed 1 with it.
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude Opus
+> 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> A reproducer is available on request.
+>
+>  net/sctp/sm_sideeffect.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
+> index 35f540fb15fc..e9c77577dc0c 100644
+> --- a/net/sctp/sm_sideeffect.c
+> +++ b/net/sctp/sm_sideeffect.c
+> @@ -997,6 +997,10 @@ static void sctp_cmd_process_operr(struct sctp_cmd_s=
+eq *cmds,
+>                 {
+>                         struct sctp_chunkhdr *unk_chunk_hdr;
+>
+> +                       if (ntohs(err_hdr->length) <
+> +                           sizeof(*err_hdr) + sizeof(*unk_chunk_hdr))
+> +                               break;
+> +
+>                         unk_chunk_hdr =3D (struct sctp_chunkhdr *)(err_hd=
+r + 1);
+>                         switch (unk_chunk_hdr->type) {
+>                         /* ADDIP 4.1 A9) If the peer responds to an ASCON=
+F with
+> --
+> 2.53.0
+>
 
-(Resending to the lists as plain text; my earlier reply was rejected
-by the lists for containing HTML. Sorry for the noise.)
-
-Some missing information for reviewers:
-
-- How it was found: by an LLM-based static analysis tool that starts
-  from existing bug fixes and looks for other code with a similar bug
-  pattern. The report was then confirmed by reading the code:
-  ice_get_media_type() has no case for the ICE_PHY_TYPE_HIGH_200G_*
-  types, so they fall through to ICE_MEDIA_UNKNOWN.
-
-- Whether it was triggered: no, it has not been reproduced at runtime.
-  The report is based on code inspection only. The media type chosen
-  for each 200G PHY type follows the matching 100G type, so please
-  check that it is right for E830.
-
-- Testing: compile-tested only (x86_64 allmodconfig). It was not tested
-  on E830 hardware.
-
-Also adding Alice Michael, the author of the commit in the Fixes tag.
-
-Thanks,
-Alex
+Acked-by: Xin Long <lucien.xin@gmail.com>
