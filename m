@@ -1,62 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653723;
-	b=5IR50g6raryvlZ7gINhQVlhZnaA0UWEHFEOxmo4dTmMjjW68xvVF3L6Cm/bxWgUv2MXy
-	 SSSsZXoYsZ8gNnhnyOahHyYow1wnbPgYPLUwmWrKNZmHq55PiPGpUZb9dwhn2fElUxvWU
-	 qRGrvzYhssLO5Z0xt982eDCXPo7ugen6Uuu1Fag7zdeY3gtMu5wbCoyRWVuhnCHm4QWB+
-	 t+OJfxP24WM5qTGK1sRQ6E0ShDiORxlAbQR7HNsKaqwkz66BxRHLDrfFiB0fD4Cp3iR2A
-	 a1InMNLsNo++H8i+hL8X4GlsuNO4egl83MRCdbduEk3p3nB6BzUeOGA0YlgB6Lw0dmA==
+	t=1796653742;
+	b=mpUu/cYxt2Xp+Z0mpDOCKghKrn1sQaIetTpdF8FuiqoIto4jjuLGcDjULJiq6ozG7JZv
+	 y4+Mvb1FjDw72i5XYmpo3c0x1DmFdhioDjv5A0ZREcrk75avJGJZ1RtQ/skxlkXe9Qx3z
+	 TX9g1qqB58lTodY/DsCiDqKiXfRH1LjHsbP7B6HkmieIz7TgDscAUxZuAU3a12cvtxav/
+	 pv9asHHAV6nUXENJX8YdxjNH4ieAuHv6ouWlQbkC0/1i7yCrGTOyQj9uF5H3ZiZo0XZak
+	 3sr4OSdke7hiYO7NH9EXXfA7WjbzawJqMpJmXOYiyYZEpeU5GS5HR6CXHebDbC6iEwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653723;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=;
-	b=cJiErhiKDhQy5dLVgtyDBVqAervZb/Y3dmHc9YbxGzlp8TAv4Yxphm2uQRBQi5AIljwv
-	 Sa106IwnoGWjOlyBzwWwTt+3V7yF8FWOO84m78LLzdSly6PYGTauxnYSXIH0zCuHUu0DK
-	 TVGG5kdmvE6LK1szGApnGPLXkDqzvgjBixzkTooev0+2VutAUEVpyKi4zjtfbEMQvCINa
-	 f2oJsKJ78RdiAbT6YOSUFkeZ9Ptn+Hqv7QK7IqswrQkxBt52dOQ02aNnjMe94NA3jh3yM
-	 0wY7+SK21jD/Y1LZdyEb4Vin5JVRyMcf8QQhUHw7lpTgipOy6ns8BCUXaomV3ycN7FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653742;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
+	b=Fk9JQ7xJTv0WHBdzcRfjwic1OBT9HeK5quRhAK84jPH/q3SII9sxQR0oeX4F+g3KOB57
+	 iadYYAyVe0BhTxeDX3/Vu7E2S1XL463RxExJuIBGTNa8y9nG0cKAFxkbNrEW6qMe+eNgs
+	 HzxMDl7uXHRHrnSiaFRPyWnCFaFInTWAjQVdhSlT5Dsd/FWHo7dfRzA5z8gzBf/U0UdwD
+	 YaM80DCvhV8yRUVM5yk/kHIDPTN+ff4/lQnJEbGwqYabys/zmbVy4qraDefqI9uc4z34L
+	 oWc12J2IgwgHKkFskIyjPlNwO4HLETZ+F+NozOzrxF6EwoP85rTQPTsv2Z1b3TGIMFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9edK227;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311B606A31F;
-	Mon,  7 Dec 2026 14:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C09E606A31D;
+	Mon,  7 Dec 2026 14:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9edK227
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689401F00A1A;
-	Mon,  7 Dec 2026 14:28:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C461F00A13;
+	Mon,  7 Dec 2026 14:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653722;
-	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b9edK227NSiySHz2i2lbnHw8ogB3LtK+YWeqo4Kclh+vdZHab4CjcVaj20JNFj3ev
-	 vrC3BnEV/NC4x7oVB/hYr3sjSZbfTyxEZTz8zDXWQdCi5lVLL/Yuppy3qyABzdPTgM
-	 JepaY0ZINJRdIVvUCcBbAOKsclQ7GwFINxzOKDVAPyLUiMOAkJa+o6zUcluqna8AUZ
-	 Mmr8LXMXEgUDFA0cNZOB7Omkji2qi5POgLaLEh6gthgLpEnLEmiwzYZ05RCltaFwbB
-	 JhBaz90DcK9IbFAVVjcAsVzwQnZWRQmxfP93Dl9Lz4sSCCyQsGrHks2rQ6wQfjvn4U
-	 Spjk4ksJkxvvg==
-Date: Mon, 7 Dec 2026 15:28:40 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Chris Scott <gilroyscott1970@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
-	zhengping.zhang@airoha.com
-Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
- mailbox messages
-Message-ID: <axbCmHNww0OnHbaB@lore-desk>
-References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
- <20261207120955.88611-4-gilroyscott1970@gmail.com>
- <axazK1i6rGKqvSIs@lore-desk>
- <20261207141843.99971-1-gilroyscott1970@gmail.com>
+	s=k20260515; t=1796653742;
+	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=EDb53DkPGdOifSi2Xb5R2y4rG0NeZCBNQzaASqdrc6Wb1U/7x6pH81+hmoyFZK00x
+	 oyOr5Lv/x/fduqlbslqNhBHWibEOPoQi+C810BzXemgfoX7S7sMfpmpTW+jO807ILo
+	 D1RN0r7+j/6Gnk+imlUS9i9GkHdvtGYpzvnZJSlPom0ZT8K6Ov2hA2UpPaVGOLjeFN
+	 xdiI0gqyeJeFxIDvP6rjh5UO3N92CLG+CnQT+DKx2mBEJBTrNcHQxZ8QH4T4OBisrB
+	 8PXmKl9SXT5c3HM6tN/Bu/bpLE0jdSZOB7BPLJdD4XXN5Fm5RNKgpWM6JX0OvGmO1Z
+	 qjCZhssItpwQw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 06/15] xsk: Deliver packets and return
+ chunks explicitly
+In-Reply-To: <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-7-bjorn@kernel.org>
+ <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
+Date: Mon, 07 Dec 2026 15:28:58 +0100
+Message-ID: <878q21xiz9.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,65 +83,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7uA0XEgDT94IB/gL"
-Content-Disposition: inline
-In-Reply-To: <20261207141843.99971-1-gilroyscott1970@gmail.com>
-
---7uA0XEgDT94IB/gL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-> Hi Lorenzo,
->=20
-> Thanks for the review.
->=20
-> > why do you need to use __airoha_npu_send_msg() here? I do not think you=
- are
-> > waiting for a reply. I think you can just use airoha_npu_send_msg(). Am=
- I
-> > missiing something?
->=20
-> airoha_npu_ppe_stats_setup() does use the reply: right after the send it
-> does devm_ioremap() of ppe_data->stats_info.npu_stats_addr, and that
-> address is filled in by the NPU in its response. With
-> airoha_npu_send_msg() the reply is not copied back, so npu_stats_addr
-> would stay 0 and we would ioremap address 0. It is the only SET caller
-> that reads the response, so I kept it on __airoha_npu_send_msg() and
-> left airoha_npu_send_msg() without a copy-back for all the others.
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-ack, right. Thx for pointing this out.
+> On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
+te:
 
->=20
-> > can you just move it in the for loop above? Maybe you need to move even
-> > dma_set_mask_and_coherent() but I guess that's fine.
->=20
-> Sure, will do in v2: dma_set_mask_and_coherent() moves before the first
-> cores loop and the mailbox buffer is allocated there. The DMA pool is
-> already attached at that point (airoha_npu_reserve_mem_region() runs
-> before it), so the buffers still come from the pool.
->=20
-> I will wait for the other reviews before sending v2.
+>> diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
+>> index 60f01759a1d4..a319e8d83a97 100644
+>> --- a/include/uapi/linux/if_xdp.h
+>> +++ b/include/uapi/linux/if_xdp.h
+>> @@ -182,12 +185,20 @@ struct xdp_desc {
+>>
+>>  /* Flag indicating that the packet continues with the buffer pointed ou=
+t by the
+>>   * next frame in the ring. The end of the packet is signalled by settin=
+g this
+>> - * bit to zero. For single buffer packets, every descriptor has 'option=
+s' set
+>> - * to 0 and this maintains backward compatibility.
+>> + * bit to zero. Single buffer packets never set it, and this maintains
+>> + * backward compatibility.
+>>   */
+>>  #define XDP_PKT_CONTD (1 << 0)
+>>
+>>  /* TX packet carries valid metadata. */
+>>  #define XDP_TX_METADATA (1 << 1)
+>>
+>> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
+>> + * kernel is done with the UMEM chunk of the descriptor, and puts nothi=
+ng
+>> + * more in it. The chunk is userspace's again. An empty descriptor at t=
+he
+>> + * chunk carries only this flag, when the device let go of the chunk af=
+ter
+>> + * its last buffer.
+>> + */
+>> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
+>
+> I like the names here now. Much clearer.
+>
+> One nit here is that I do not think we need to mention driver specific
+> stuff in this file. It is fine to just say "An empty descriptor can
+> carry only this flag", "It is possible to get a descriptor back
+> without a packet (len =3D=3D 0) but with this flag set", or something like
+> that. The reason why is not important to the user.
 
-ack.
+Good point! I'll fix that.
 
-Regards,
-Lorenzo
+[...]
 
->=20
-> Regards,
-> Chris
+>> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
+>> index 0e33fd4d9fd5..f7db0d6f788a 100644
+>> --- a/net/xdp/xsk_mp.c
+>> +++ b/net/xdp/xsk_mp.c
 
---7uA0XEgDT94IB/gL
-Content-Type: application/pgp-signature; name=signature.asc
+>> @@ -39,9 +64,11 @@
+>>  /* Chunks a refill tops up to with released ones */
+>>  #define XSK_MP_RESERVE 32
+>>
+>> -/* &net_iov.mp_state: whether userspace or the kernel has the chunk */
+>> +/* &net_iov.mp_state */
+>>  enum {
+>> +       /* Userspace has the chunk */
+>>         XSK_MP_USER,
+>> +       /* The kernel has it */
+>>         XSK_MP_LENT,
+>>  };
+>
+> I think it would be much clearer with XSK_MP_KERNEL instead of LENT.
+> What do you think?
 
------BEGIN PGP SIGNATURE-----
+Indeed!
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxbCmAAKCRA6cBh0uS2t
-rL/AAQCmIMonSTDqRMuTxUohMLuBYHTWsCw3aNVb8bJYNTXIbwD+JLBB15z/8sY/
-feOeJbKH7mJvWUJ7jXG45NAK+qLGVgo=
-=a/Wm
------END PGP SIGNATURE-----
+> A nit is that the comments could go into the patch that introduces
+> this enum, patch 5 I believe.
 
---7uA0XEgDT94IB/gL--
+ACK, will fix!
+
+>> @@ -182,6 +221,104 @@ static u32 xsk_mp_take_released(struct xsk_mp *mp,=
+ struct page_pool *pp,
+>>         return n;
+>>  }
+>
+> Really nice that you managed to get rid of the locking. Just cross my
+> fingers that it will survive Sashiko :-).
+
+Magnus, don't jinx it!!!
+
+
+Thanks for taking a look!
+Bj=C3=B6rn
