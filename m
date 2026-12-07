@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659163;
-	b=QK7MjoL8mKU8PcwdTC4woe287d+M02AaCmoVIJSSst5vA7iyquXjGbtCP0R5KTHufCXY
-	 suSIMDR2/5A9CRw7zO/iZgUrQzIoEOhOPvIbqDC+RKO9+WTCSd4ZN/KZMKxtFjVIG4Xcl
-	 DHek2GOGMyn4UBLoyf6YySuq346ddJq72yWhGesJGTVPLQURsEvfn7eDj7+E+JDFLNIW4
-	 oR6zwecYJ/6HLYR0Xw2gKgGWpQ/rqedt+Kt7wxaHT59XwOEIojNSkmA/gTKANhDrTXhm6
-	 ROjt6qomag8jtS6+a2Xz8c5uqqxXTu5RerlCMa5vRXh4i0qNt3M8tsobDiOJBxKABfw==
+	t=1796659229;
+	b=EvOdRiQja1ymK6faIoCr6h1AsQ4uiaGKTd+NjC/B9yYJXlzPelopoYy6QJ4jU6gtjluq
+	 mr1BJ7Gp/IseMogo1jnD/OZGLw3+bhjmrtArU4qQ9muG+npzETAq9v0H/HqcZTbknGiMy
+	 i47NymAuSn5LmRSeupsNTKduQSjjJEQjHDQo+/TRb8wbwgo/rSyD4QJ2Yi3m8ptNQQ6MM
+	 +wF2MOJM+Z6mHAjUritP1lQ2fZrdO/yGOn6WeNk0uXMT5W5Qt5UpMdURt/LNGiiW6pCWw
+	 o+JMz2khJdk8muEAy0Jgv63qy5A208LWDtFMEuiB7RydVkwbRw1EEwDjO+y5nPGGngg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c2E4wZ2URyupn9AzVGjN9cmqrTKzcuPmR/xGXIMOPAY=;
-	b=M2hbSJ4z6jNA+ZSiKEA3iKds7TrHmHkyzhqMYlTotRiqvM627Nph+36A8S55Mt+NHhCK
-	 az31ufeYk49bgcQYZXarNKen79D2J843PFwMJ1Y7lGLiG3nIiuEUM9GC0AC+HngpK+OYS
-	 Ta0Tf4cYZ8MVecGWb70jaqIvqKu08wGy+xG70X/0hN7UrKgDgv52TUCBZL0Tkyz6RG91d
-	 PEXgnFKEPLW7p2m5no3P33k8QNtgKYAZggOwVqq+8eQpQsIyaWEterHk5CIHR+y2Yex1w
-	 VW+SSF3nRGaBvmqBcMN3lJy30r5u13sC1lJij+jzRdD6ESPoX72sfvF/snCSGclEmlg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+	b=LlG9VTWWJn2xksJoOU9cQ9as7LM5e/9A9OITppYaBYJzTe0XbmFu5T1Paf3lpQLbt27/
+	 +u6/cm1nmxmOtAEwoL4Ufsp/IKEmaZ4+wCaebkPIjDWJL1Yv2ehFxsjojXJ39M+yQ9T2j
+	 qRmc1v4fduz9GXxTVRxQnV/Dsk+2c+mWB6RE7sGpxHfO/Gi7TdFk6NIui1kPPszgik47S
+	 Kwq1rGvcoz31H03SWX/fbvzo4zrGq8YMDVA3ytdR3qkYFbkGdjdWDHzP/sIAlFwMAwvSi
+	 0/0gDjg/ISpW54VnKAYsyOUsMYt41LLh3+1zwbc8QBrSbVKJc34oGXyGFCDexPTC47w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhhSFslK;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E054606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 15:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E054606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EC8606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 16:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EC8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhhSFslK
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so523208b3a.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 07:59:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Stc4E7lk
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so35366035e9.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 08:00:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659162; x=1797263962; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c2E4wZ2URyupn9AzVGjN9cmqrTKzcuPmR/xGXIMOPAY=;
-        b=lhhSFslKH1SX/Onum6iHqyeLIEFqFDMKqDnA6TLozE4iGh3g10NojgJ/vWb0Xq3esx
-         hXUVheTErANtOL9le/Pye8XR50979WPUiSqD84k5sAA4rmJ7dZSLazUYMlUETIjIyGke
-         U2L2tjq+ujTLY2ZU1d8wMUHrPoEkyhBc9u2IpCWVc7xYDhA+x8jZSUK+Z0Z6jqlB4YvB
-         D+tz3loqF0pmrBqHBRzBo/YSjpWW9I2Hq4RboAGRTsCLCzK4uiZXoWcg4EJhf78QMbS4
-         AiKkI1yf8KDltdSYUmBQEQhZ7E64Z2PSLHHaY+ITUtFFrH3i5QVoqJxleTQ5jDwZQ5FK
-         rYUw==
+        d=gmail.com; s=20260707; t=1796659228; x=1797264028; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+        b=Stc4E7lkIVDMpgiU8kKZgEsjxsrwPSC18BI5YULuhYldGUvRqoCrRwxQTpZxGmlmrx
+         i/3YerGezQqGSt+RqV/1YY6SI/UjRSQfDuGIMRmvpWWm2OLyAn+TnFpMi8BfxbBhRii2
+         iOYVl7+73nBDmY3rQmLb0aVj6rEEsxlcxkDaFrxQXzKzGMnF8drxmyrmM/XatW54Si3H
+         WtsP942zTNjcyBtcclNw16vb05Okrzsvol+KCXZRMSWBz/9AmIXSSOO8XYK7rdu8HXpK
+         Il/1BLlKyximgrN0xLlKYFJPAO9uOfbuiqCy1xlt/Z9tfNzKPUWVJeWtwlD8uiD8hhpl
+         x4zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659162; x=1797263962;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c2E4wZ2URyupn9AzVGjN9cmqrTKzcuPmR/xGXIMOPAY=;
-        b=CSCHk5rpg4GveF+2pN09gZRpo4qptI42ApjSU9PBEJA4BWIIse0xzl0wHcGop6yw9V
-         ysO0kQr971E+aHP9IDGEF4eHtJ7o07kDXaujAIhzN0DmXMOgZXfBPRI1o6NyJ3wPi+oe
-         wHhhqG3i5GP8VP4jSh4Pzg/c9pcGOP99+UALs1s/vw9Q9oA3QtXN0RvqcXjpVCWdnkp3
-         bm+tNc5hEqI784W6mSQvVEB/IhrCy24Lk9MVxKTZnHUDo2rQmFAObQPTcpPPAxVnruqh
-         9owAH3qJy1WORzuj+x4Hl2P4p2BHzLACTC0OJVomrn1gkfIqHrCx9vzPFef7fvWEzeZt
-         SZ/w==
-X-Forwarded-Encrypted: i=1; AL+hErFhDtLjdMYVftLi7wcqRFslR2+oo/nQcxdHXzhen5iq6ShyY201yk4CNGCbUQt6eJ6QsxbxG90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaqL8gzt2bpd0sOZNDywuca2vmb9WfGdDh/75HPDyRKAaBN8UM
-	41qdf8gMDAHThzFtbWWSiqVyKB5pPHK0YF7wuge/qCKehKUsbGRJSExU
-X-Gm-Gg: AZFdTZddiXZbTVw6RNGqgRn665ODEW9HnJhtfqCNxT41EEuNK9vB81CnWDjgd96GxAk
-	FpxX6thOk0PEA/m/HzfoO5ycXgRqfE1Mn3ZRw4ciXAtXiCNKE9c5N8C5hJ+LWjMQrTdHTaOittv
-	tLUTzd6MJrVH/lM8SM81dZ0kqMFYlevtyCuwZ6rdoOc2jNiLqolwn9Qci7OdIHKwy0XscpDkKi7
-	Rc612/ZUCbs+fT6fbzJfZT763MWrBEbpxHmpE70RPdcecRh54C+pSthLD/Yj+97YFklVGhQoZ6v
-	UgWKcZEnXXUJYJCpz1pl84GNTVVPmSW/Uqwe64n2/r1cFbAs4cVFI3TSEbbc8Mh5AIDHJ/DnGRB
-	8hc2TWeFfB2lQFUkRkzwykZLhIJAyqFIgFY27nf7sSlerMmhwWQdhJx9TBzZc/Khs9HZYSqnE5h
-	7OTm6t/wQohVBoOv9YvALmqVqjHh4NbS6gGtSJdnYjUckfpdfi6tZDBgHwS2UYyMGFGErpoWuQT
-	G/MoBJNaEv/s/BOCgsdlLKrNxyc66hNU9LsnLjavBB3QgxwBiGEGho8vpctOK92ly9aPNNy9gvY
-	8fBpP3hZCBDbbf1TFj+E+jJlSnTohGuKZU04tWaSAaX59nEKzG1Sgki8Sus=
-X-Received: by 2002:a17:90b:4d81:b0:3b3:bf8f:9ccb with SMTP id 98e67ed59e1d1-3b5e06590c2mr10610119a91.18.1796659162476;
-        Mon, 07 Dec 2026 07:59:22 -0800 (PST)
-Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm23224040a91.0.2026.12.07.07.59.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 07:59:22 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: =?UTF-8?q?Th=C3=A9o=20Lebrun?= <theo.lebrun@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH net] net: macb: subtract TX ring DMA base when computing TBQP index
-Date: Mon,  7 Dec 2026 23:59:16 +0800
-Message-ID: <20261207155916.60538-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1796659228; x=1797264028;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Zr9/fUj+S4qysDwFye9feSTrgKT0+ZmOJ14EmpGbaDs=;
+        b=h1Xi/VzuVHls8zxk4T6YZSBAXBlOvJbHWWzGaCL92+pUyXTbtdn+WNIFZz5OX4gixs
+         kMnqIS3PLD7wd4Um2d9Xnk0/4jPTaUyhPiOzAypLzrl2ozlvzqBXkKBLSM5XOOLoIkeF
+         2qdLitC096JbE/Sof+Bkw/cCTBS8abLA7RsTocw7jn0kcXfeRN9fsugu+gurrYGDr5bS
+         pfQv04TYTmP6zIRYgrUmF5dL/fpQEWGQzqO5q3P28RcSC4GiXk9PuqlDbgYPkX9KnsT9
+         EtPptPbuhIX/lMJ/j5O5Mt5MfhdbEm5Gj9YrXaSiDOtMTLyN5rwCwTu5tZK4EDOvWzT3
+         Z7PA==
+X-Gm-Message-State: APuU4Z/gJM3PvbAyLUr4Rc7qWU+HkxfjyK1x3iyCpFecwKnTaIEy4q8B
+	MATukEz82HaKTgQygJ86FNFngzsbvZPhxZ71wanTLqdtj591fpZeRkbL
+X-Gm-Gg: AZFdTZecdajs+AYmarEYFu49B9eqS+D2Tit57Ckz86qiX3GjxiXDQTxqbny2DsWlFVO
+	808+gkkAhTxhW5eB2rtYZk8wlecmhyo9mBrC7UgAPPhyVI4rocQsCXbvB+uORvz8Wqvx5GPETwl
+	xThtXG2N3JATJMJMlf+Tqbe5Psr+tPA+fbfafkIdWzGwTX/niYgOQIWtAaiMBQ9LTZ0J5uI2OSm
+	alwiCJyEYLBOSQgoVHFvVHo8Cq2HZVvXP0riXu7pCXewmqjnuHb37gN0Bz7U2rSM3fYimsDvqP1
+	xmN+7mLF/NHvbWm+8MA29w20mLYRAUWUeLheLG32s0IqLy2Fc4O9ks+TZIjtISyCPZf3vfZJIDt
+	nwpPXT30t9ufTASCpM242wHy1IRR43GeK5NbhrARVxP93xrZZnyDK5G14tCy6Qn799TZBqWqkIe
+	UgQ7U3mASSeecJeZcqdAwegn5+Raq3lV86RR9STfvkIcNqe92y8RYDK23zbcIpWbepdOBu5Bd2E
+	4dnacxLzbKEGhZOCR/Ki55VH+BGuqb3hnZGJbTjmyYJquqBRqOuuN9A5OEjkR9fzIX1mWf62Pqv
+	i66h4j8T5OGvmFTmOnqs0q03KwwgMwhR1onxKnlFtrxEzWZ7GT8WEt55IS6U535NTMJzdFfnI5h
+	TnzP9iNyGi9/kj2lBRQJqvTBRIL905A208g==
+X-Received: by 2002:a05:600c:a48:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bbeb8ef5ebmr238135515e9.31.1796659227019;
+        Mon, 07 Dec 2026 08:00:27 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm429126225e9.3.2026.12.07.08.00.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:00:26 -0800 (PST)
+Date: Mon, 7 Dec 2026 18:00:26 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com, 
+	jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, peterpenkov96@gmail.com, maheshb@google.com, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v2] tun: reject iterators that are not user backed in
+ NAPI frags mode
+Message-ID: <xbpww6b3teovtyuf7ehldkfs2ehzjlfyngvpdqjjzrindn7pei@cvqvqhaidwkz>
+References: <20261204152303.1731917-1-janislacis06@gmail.com>
+ <179648532908.3146.9858580034054402326@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,52 +100,191 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179648532908.3146.9858580034054402326@kernel.org>
 
-In macb_tx_restart(), the hardware TBQP register holds the lower 32 bits
-of the current TX descriptor's DMA address, not a byte offset from the
-start of the ring. Dividing the raw TBQP register value directly by the
-descriptor size shifts the derived slot index whenever
-(lower_32_bits(txq->ring_dma) / desc_size) % tx_ring_size is non-zero --
-for instance with 24-byte descriptors (64-bit DMA + PTP), where 512 * 24
-= 12288 is not a power of two (at a low-32-bit ring base of 0x4000,
-hardware slot 0 yields (0x4000 / 24) & 511 = 170), or on multi-queue
-rings with per-queue descriptor-prefetch padding.
+On 05 Dec 15:42, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] tun: -EOPNOTSUPP in tun_napi_alloc_frags() triggers io_uring
+>   EAGAIN retry loop
+> 
+> Pre-existing issues:
+> - [High] tun_napi_alloc_frags() can still build a malformed skb after
+>   this patch.
+> 
+> --
+> 
+> tun: reject iterators that are not user backed in NAPI frags mode
+> 
+> This commit makes tun_napi_alloc_frags() reject iterators that are not
+> user backed, returning -EOPNOTSUPP. The reason is that the fragment loop
+> reads the iterator segments as struct iovec, and an io_uring fixed-buffer
+> write uses ITER_BVEC. Both early error paths now go through the free
+> label, so any skb cached in napi->skb is released.
+> 
+> Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+> 
+> > diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> > index ae05b1e58abaa..f0e254a194c8a 100644
+> > --- a/drivers/net/tun.c
+> > +++ b/drivers/net/tun.c
+> > @@ -1502,9 +1502,16 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+> >  	int err;
+> >  	int i;
+> >  
+> > +	if (unlikely(!user_backed_iter(it))) {
+> > +		err = -EOPNOTSUPP;
+> > +		goto free;
+> > +	}
+> > +
+> >  	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+> > -	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+> > -		return ERR_PTR(-EMSGSIZE);
+> > +	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN)) {
+> > +		err = -EMSGSIZE;
+> > +		goto free;
+> > +	}
+> 
+> [Severity: Medium]
+> Can returning -EOPNOTSUPP here cause trouble for the io_uring path this
+> patch is aimed at?
+> 
+> tun_chr_open() sets FMODE_NOWAIT, so io_write() makes the first attempt
+> with IOCB_NOWAIT set. If ->write_iter() fails with -EOPNOTSUPP while
+> IOCB_NOWAIT is set, io_write() turns it into -EAGAIN:
+> 
+> io_uring/rw.c:io_write() { ...
+> 	if (ret2 == -EOPNOTSUPP && (kiocb->ki_flags & IOCB_NOWAIT))
+> 		ret2 = -EAGAIN;
+> 	/* no retry on NONBLOCK nor RWF_NOWAIT */
+> 	if (ret2 == -EAGAIN && (req->flags & REQ_F_NOWAIT))
+> 		goto done;
+>     ...
+> }
+> 
+> For an IORING_OP_WRITE_FIXED or IORING_OP_WRITEV_FIXED write to an
+> IFF_NAPI_FRAGS queue, that leads to three different results.
+> 
+> With RWF_NOWAIT, userspace gets -EAGAIN. That looks like a temporary
+> condition, but the write can never succeed.
+> 
+> Without RWF_NOWAIT and with the device IFF_UP, the request goes to
+> io_arm_poll_handler(). tun_chr_poll() reports EPOLLOUT at once, so the
+> request is requeued and fails again in the same way. This continues
+> until apoll->poll.retries runs out (APOLL_MAX_RETRY is 128) and the
+> request is punted to io-wq. There the last attempt runs without
+> IOCB_NOWAIT and finally returns -EOPNOTSUPP. Every attempt also passes
+> through the drop label in tun_get_user(), so one rejected write adds
+> 129 to rx_dropped.
+> 
+> Without RWF_NOWAIT and with the device down, tun_napi_alloc_frags() is
+> still called, since the IFF_UP check in tun_get_user() comes after skb
+> allocation. The error is rewritten to -EAGAIN as before, but
+> tun_sock_writeable() needs IFF_UP, so tun_chr_poll() returns 0. The
+> request then waits for EPOLLOUT instead of failing, and can stay stuck
+> until the interface is brought up.
+> 
+> The function already returns -EINVAL for a bad segment layout. Would
+> -EINVAL, or some other errno that io_write() does not rewrite, be a
+> better choice for this check?
 
-This constant offset breaks the head comparison in both directions: when
-the shifted index happens to match head_idx while hardware is still
-lagging, macb_tx_restart() can skip setting NCR.TSTART and leave queued
-TX descriptors idle; conversely, when hardware has already caught up
-with unreaped completions, the shifted index can cause a redundant
-TSTART and spurious TXUBR interrupt.
+I reproduced the retry behaviour using the original reproducer, observing
+129 calls to tun_get_user() for a single write. I will change the error
+from -EOPNOTSUPP to -EINVAL.
 
-Subtract lower_32_bits(txq->ring_dma) from the TBQP register value
-before dividing by the descriptor size so tbqp reflects the actual
-ring-relative descriptor index.
+I'm not sure if I'm missing the meaning of -EOPNOTSUPP, but this
+io_uring error handling seems questionable to me.
 
-Found by code inspection while bringing up Phytium PE2204 GEM (64-bit
-DMA + PTP, 24-byte descriptors). Compile-tested on arm64.
+> [Severity: High]
+> This isn't a bug introduced by this patch, but can the same "sum of the
+> fragment sizes does not match skb->data_len" symptom still happen with an
+> ITER_IOVEC iterator that passes the new check?
+> 
+> Nothing here checks that len matches iov_iter_count(it). In tun_get_user(),
+> when msg_control is set (vhost-net zerocopy TX, TUN_MSG_UBUF), copylen is
+> cut short and zerocopy is set before the frags branch:
+> 
+> drivers/net/tun.c:tun_get_user() {
+>     ...
+> 	if (msg_control) {
+> 		...
+> 		copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
+> 		linear = copylen;
+> 		iov_iter_advance(&i, copylen);
+> 		if (iov_iter_npages(&i, INT_MAX) <= MAX_SKB_FRAGS)
+> 			zerocopy = true;
+> 	}
+>     ...
+> 		if (!zerocopy) {
+> 			copylen = len;
+> 			linear = min(hdr_len, good_linear);
+> 		}
+> 
+> 		if (frags) {
+> 			mutex_lock(&tfile->napi_mutex);
+> 			skb = tun_napi_alloc_frags(tfile, copylen, from);
+> 			...
+> 			zerocopy = false;
+>     ...
+> }
+> 
+> zerocopy is only cleared after the call, so the copylen = len reset is
+> skipped. tun_napi_alloc_frags() then gets copylen (128, or a hdr_len the
+> guest picks) while the iterator still covers the whole frame.
+> 
+> Inside tun_napi_alloc_frags(), linear is the length of the first
+> descriptor:
+> 
+> 	linear = iov_iter_single_seg_count(it);
+> 	err = __skb_grow(skb, linear);
+> 	...
+> 	skb->len = len;
+> 	skb->data_len = len - linear;
+> 
+> With a single 1500 byte descriptor, skb->len becomes 128 and
+> skb->data_len wraps to about 0xFFFFFAA4. skb_headlen() wraps back to 1500,
+> so the head copy and pskb_may_pull() both succeed. For a TAP device the
+> next step is:
+> 
+> tun_get_user()
+>   eth_type_trans()
+>     eth_skb_pull_mac()
+>       skb_pull_inline()
+>         __skb_pull()
+> 
+> That pull leaves skb->len below skb->data_len, and __skb_pull() calls
+> BUG().
+> 
+> Could a guest crash the host this way, just by sending a frame of 256
+> bytes or more in one descriptor with a zeroed vnet header?
+> 
+> A second case: the first descriptor is shorter than copylen and more
+> descriptors follow. Then data_len = copylen - linear, but frags[] gets the
+> full lengths of the later descriptors. That is the mismatch the commit
+> message describes, and the iterator is a valid ITER_IOVEC.
+> 
+> Reaching this needs vhost_net loaded with experimental_zcopytx=1, plus a
+> TAP queue created with IFF_NAPI_FRAGS (CAP_NET_ADMIN). vhost can still
+> attach to such a queue through tun_get_socket().
+> 
+> Would it make sense for frags mode to use copylen = len (or never set
+> zerocopy) in tun_get_user()? Another option is for tun_napi_alloc_frags()
+> to reject len != iov_iter_count(it).
+> 
 
-Fixes: 5ad7f18cd82c ("net: macb: Restart tx only if queue pointer is lagging")
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- drivers/net/ethernet/cadence/macb_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I will try to reproduce the issue. If I'm successful, I'll send a second
+patch.
 
-diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 5ad0e32e2b..3b3af01e00 100644
---- a/drivers/net/ethernet/cadence/macb_main.c
-+++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -2058,7 +2058,8 @@ static void macb_tx_restart(struct macb_queue *queue)
- 	if (txq->head == txq->tail)
- 		goto out_unlock;
- 
--	tbqp = queue_readl(queue, TBQP) / macb_dma_desc_get_size(ctx->info);
-+	tbqp = (queue_readl(queue, TBQP) - lower_32_bits(txq->ring_dma)) /
-+	       macb_dma_desc_get_size(ctx->info);
- 	tbqp = macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, tbqp));
- 	head_idx = macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, txq->head));
- 
--- 
-2.54.0 (Apple Git-157)
-
+pw-bot: cr
