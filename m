@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645426;
-	b=XJHzLE1pWXeCphvfYttB6co6JFsmQBA0r28ykaOxYde1m8lCasXNCHrz+Dw8zHJnrfuG
-	 n4mnAATBxGtirCjx41mHppXtbhVfAcTO+8d9tu+DKiruxV7G/l0ozrVAdsn37KQ1Iv2Xp
-	 8mfC006mhLWPxjRCmZhpeCFMah1PM258J3NCiaDbBnD6f6JyjGNCgkfmohl+bwfDK5csM
-	 z6gut0DgxZ/hv+c7rz/pxmmmy4K4uWBQCd92pQ1didhqwihh7+fWn1uFdEC/KaTF/q3PJ
-	 d5vfI3oRsgJUwVZ1xm64Ne9U9qLLMnXSmZT2UqqlpLh58W9tsHIkGLYYcL3odD4RwGw==
+	t=1796645432;
+	b=hMJg3ph5RPAhiNz/8/gRw/7S0L4NeOc81jj7/86i6PHuJszL7/qCKtFim8/dE9RRwpBC
+	 JE75lMivSn2LAP5uMXHP1sp7yRdQXjpWMRW/Lv5TrwzgIX6CDuhxEit7M1ObCqGlowGij
+	 wYba6Yr6XjKoZOPCLw5V9kT2WeEabqmyhx9Kj+2bew4uUm0/5yUK2hLug4h7zq3LETRHc
+	 EhxIPamLJrTRDvdDi3JcXsM5lbcEE7TRBWpiPJQpKYyYnLQBV2cru/5WhMVYsqxcNUJe3
+	 muRumcgqKoY3XsLbGLvvj0+8/Owr09Ad3dRi7Nn/qI/bpcEyLtN/YnyE0avdUdEQkjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=;
-	b=rq96SQnuQxQsFfv7Lw+IJcNKNjdaEOEVTgEqcsskUPk/6B7tHsq6Oz7rESeFlq5YeKaf
-	 0lxNgLvKl+gv5IeMJdxj2eP1TYkw/SDPInhfk/cI4wkDY+3a1cLCK7xaRwU89TFrVbk3A
-	 phjcaoSTDLkp8yG9dEtD5/8xQqO7f40NTiPmSuk6cxb28O0NBrSNTuMAjBz+HKepzS/j4
-	 y+Vv5fy4UhXOvcl/1/R/W5mmxjsW8aDprOcgHyGotRCyCAeed1Hjt7B73BpAE8831oFYM
-	 91BD0qOJ+/Hb5Q+9yKOluH+rLG0NRmO2+tDFhgjbTs0rkXXayGt0XGASKsrL1ruAumw==
+	bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
+	b=4mN7rBLrHUimCWfgcEcZsXc3cBVKmLM/SNJcqds6qF5fbC6FwQQAqQ3wJxOCunpksn0e
+	 f0D+sKaNwisTdfhm8luiHStKw4GMsum/3ZOfqQgQpyRAc2b50bxer5+ozPN98RuvrumfW
+	 ppfiDlyMSyIZLjuPfgq6caUc6T6mGB8rF3E1Q6ti/SFYIzpPZRGsQlKk7HKytPj7Bb3V0
+	 t+J7FB1cpm22VCRDBPpTgJDzxzx50l5jps+KmoqfGRz7iccw9diT1AsU3Amfy+CL5knxm
+	 oMDC0YCSzlehhoNNSkSSKoNWbBxTCUm/B9HF+RvDV5Rf17Kvf0rFaqwX/LbAkBYSLgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tjt4iUMl;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBbPnrSR;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDB9606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDB9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1E6606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:10:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB1E6606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tjt4iUMl
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38699cf08dfso4975986eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:10:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jBbPnrSR
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c71feeeaso4151732eec.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:10:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645424; x=1797250224; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796645431; x=1797250231; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=;
-        b=tjt4iUMl/iNSSneB40Qgp8/BS6kLj/mFdMkQKTJw1oJ+XQqRllDAL5kNKrodXynFgu
-         FPs0soIGYy7Ui0iBPc+8xBULoUem/liu0BLByMWuLxP/G6nbbBFh3tLIlEz2rE29Pqek
-         Emo2Ios4KMFu4H+IL0opEpz8dSQh81OK5H4EaAwoPOj77mtCQSydJCIXX+xMRse57+NH
-         UFVIYv0xPW0juLnSY7JtAVLAK2JDBTp6+R/n5/cbhv+VxFdB06bkjykL2Upl8i0rl7Q9
-         pt34UPpRAkagnvFZoDS7rNxp/cKbZY5J1BMjsupQQjCdg34T2B2pEKqg9IyUU/FkLWPi
-         33Tw==
+        bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
+        b=jBbPnrSRT6T4WBGtECo5FaGUYQh6dbFCV9D4hnZov5MtucIQEZtWAVzAu+Tk7fsFqP
+         rbJBJMDuT9Tz2F+ZHF6Dqvow1yTzvpjgVszbpeC3+5pepExci4F5d2hGC62li6D/9iER
+         yE78F1vYQmUHBNeM4ZVub6cVk9Yl6dfNjGB68torJ+TQSmuI7h8d3JLkGQ3dY+HKXYe+
+         i5V74HuGOODH4IciTzPAfKx7sScXl1YrBvxDe5dbxo5O45LcP4i1Ij2ZpTC8jv13jwAC
+         hs8nsH3uCxYE2sV9ss4oJxbBxmrb4yXfBMZ22C/CGSurXs1iJnI7IJVNVysbZsK43yvF
+         X0Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645424; x=1797250224;
+        d=1e100.net; s=20260707; t=1796645431; x=1797250231;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ne3pw+nNIDgriSlKbz43eDs6EoH04/TZe+IyDgcMSic=;
-        b=onzvdYtKQgA4vQBi3p22DXHsjzgvpTrp2pUTK4cO0vNMF6LpuP85wjnNWo0WIUFHdi
-         aRx8HqQreZ99CHnwZxbihUtJjg9N3YjYowcX1d/Jx/LwibFotvhI5fpLdge7m69owclx
-         rnH4T/LVZOtmHmMyx0RSpR/SEfX3PzeE8bpMqx8Rj4073z8a6RW2daEP8Ezmfy4HSHbm
-         AuI6mmBq1fdXOxyuqWeOs6XU/riRuBAmZcNHrtMBcBxpnPaUNQIjJE5HPtRSiSI9cwWg
-         Mrnf8unW5lSVZkh3DTCHchil2yCo5ysdRZaQ+0L5m3Jd1DInlcdkpH68qWHXgK8oIoCr
-         KfdQ==
-X-Gm-Message-State: AB4q+uErXssDE3Ia6WTqdEU5rG1UVmVW01EHBqvKOTSLRt7EEyP+0YkB
-	tVA6z+e9VOtKZNOjuE0AIx3JwwgUh2w1l2vEnJvxcZjyc05I+VGa6pi/UKIL/n71
-X-Gm-Gg: AZFdTZfx3KlRN7N9bkNF1mNshkf3rc8K9bxOEgBZALwpGR186U/dinPIhEDrXoWkMqd
-	G/rcHRPNiDwv64WCZEOOwTp4iH1rEUWtDf8ABBuIRQd3GC5WZ8PIsOvqIZzf5UNmfkMRlnj41sU
-	+GwMVCXRt8bsyBHNwLIDORqwPM8gklROOqbiVSafGYavY5XYQVdpA4bRgG0b4PrFWkjOzSRO1ht
-	+H+pKvg/jdPQ8NSvB+kuMkKJJIQx3CGeAfsUv/B1hiSFmntSxsuYp4p4HTIo1sfn4xb67VOln/Q
-	EEmmNQ//3lat41/zJa0fSoG5M/0yhb7meodaTfXgGbkKxeR3ZGR040cxtEKTdkPPiU8Ajo8fbj1
-	4c+cksQWxSquV/CCPQPxjL2hVgrK0YlKt9YbRAjmdOmUlK/wf6fGroYrUOdJ0FXczlLx8/+wgPY
-	NfnpsXIzJxx/d9cMLVnqFoT9urF0ar0sL955K/1tb369aCkHfeFxqdaju31mZuUPP95lpbZLjqc
-	k8DR1pxQ6NolMi579PC/XIF7/BROwsuhhLS2ce3SOhpxx0JjOksPzwY0sJ18P3mbIAWAcZsBYci
-	zKu332/CWIg=
-X-Received: by 2002:a05:693c:8959:20b0:386:a193:7eeb with SMTP id 5a478bee46e88-3875217eccamr8834685eec.30.1796645423531;
-        Mon, 07 Dec 2026 04:10:23 -0800 (PST)
+        bh=His/WbEvht1icfSI+8Mz6WBP0FHhbvRzjFHrRuzarPc=;
+        b=cVt54r+SsTSuw92OKHyJ8Zvoipf99w1E8P/yrV2AEdIj8UZVCARe6oiOG+5fkX9R/E
+         kJZVGHNYQILOK3X7swHlHBtLWQ/lksqnwdW8CbuUuPCwLb2lN63xnti+Tq7Kit/yFJ86
+         Lvs/NsO5KydCjmcJ8ED93JzDJazxOgEwZfGhwxaDrnJeAEFj1eBuVJSu/AemRm+djI4c
+         G4HR+VD7H4IP/ew5Uaq3QK2eya+LnAXDD5SDjsS+n5PBDEoTXrdoQ1asTjBvZ+timMPI
+         2dOhnP/2YHdU8MHj1bJo8ByfZ1p2wI/EJL5eM4WwwiEL4kYEhr7AiafAqf9H/52R5Vev
+         DHrg==
+X-Gm-Message-State: AB4q+uFlGoUk7REHRXVHwOiGnBwXlr/lwwyBIEUACxhf0uz46Dv+Q5er
+	Ml1JE5Ocv8X5jIXK0n94bQi22iqpBIoopOOT2tYJCgM4gotGrtHvv3OWqbdJE2D2
+X-Gm-Gg: AZFdTZfJTovEh1UJkF3SEMfzlW8bRN0kQU7L7Z0rOu39OO2EmN9fgq+y7u6xKJ+ubjm
+	zEkG8Ayky6MJVO1jmyM5OwZydORyrhp5dvWiX9C74UNx2K/67xEHndGBCJ3pu27T7M+sYB0L6Am
+	O1Qq2ipBRG+fp0D9V8BQSkLEbY0+/TmZ8aUd/1Z0J3I/oeC94urKflRj8x1v+OMU37yEsgubn0N
+	z486XL37dmnWyN5QXAwAEgx4ugp8YJE6qS7ZAI8mu23OFfGQbU0woM1ClpWIIdzjqYYZdpaJ65O
+	at9Svmr6xXD4D6uG2AzO4AopoLoXpVIcWqES6netAaRjMJmvS+BE8F8ANATzt5YSAhC15bo1zmc
+	xsNq3+NSGvCsLVl/uZfFDG9FRjB+q0S+Spm8+8GL7dgzOV0jO2gK5trb30cMd+KHLMbTElf4pX7
+	B5QwA8IW3fQGXACts5GWzM6Tp3vS1dJ2DSvw2uMcTSWlh14cJbwFtMzvVOkULw2bLRnnjZ7F63i
+	GQx9/FSocmIWtwp+6DRpTJSXP8oKAx8aUNTmSnzb9RJjzBxostmoqHHvuSUtBePNMDdngX3kjeK
+	x3DR1oR5oJc=
+X-Received: by 2002:a05:693c:2113:b0:386:a193:9afa with SMTP id 5a478bee46e88-387521540f3mr10510934eec.11.1796645430661;
+        Mon, 07 Dec 2026 04:10:30 -0800 (PST)
 Received: from plex ([2406:6d00:a27c:4200::7be])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:10:23 -0800 (PST)
+        Mon, 07 Dec 2026 04:10:30 -0800 (PST)
 From: Chris Scott <gilroyscott1970@gmail.com>
 To: netdev@vger.kernel.org
 Cc: lorenzo@kernel.org,
@@ -97,9 +97,9 @@ Cc: lorenzo@kernel.org,
 	pawlik.dan@gmail.com,
 	zhengping.zhang@airoha.com,
 	Chris Scott <gilroyscott1970@gmail.com>
-Subject: [PATCH net-next 1/3] dt-bindings: net: airoha: npu: add DMA pool memory region
-Date: Mon,  7 Dec 2026 22:09:53 +1000
-Message-ID: <20261207120955.88611-2-gilroyscott1970@gmail.com>
+Subject: [PATCH net-next 2/3] net: airoha: npu: attach a coherent pool in the NPU window
+Date: Mon,  7 Dec 2026 22:09:54 +1000
+Message-ID: <20261207120955.88611-3-gilroyscott1970@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207120955.88611-1-gilroyscott1970@gmail.com>
 References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
@@ -114,81 +114,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Daniel Pawlik <pawlik.dan@gmail.com>
-
 The EN7581 NPU can only address host DRAM at 0x80000000-0xbfffffff;
-higher addresses alias the lower 1 GiB. Allow an optional shared DMA
-pool, after the firmware region or after the WLAN regions, so coherent
-buffers shared with the NPU can be kept inside that window. The
-firmware region stays first for existing users.
+higher addresses alias the lower 1 GiB. The coherent buffers allocated
+on the NPU device are all shared with the NPU: since mt76 uses the NPU
+device as dma_dev, these are the NPU TX/RX descriptor rings, the HW-RRO
+ba_bitmap/addr_elem/msdu_pg/session buffers and the NPU TXD buffers.
+On a 2 GiB board nothing keeps them below 0xc0000000; they normally
+land there only because of early-boot allocation order. With low DRAM
+reserved away on W1700K the SoC hangs right after mt7996 firmware load.
 
-The original version of this patch was written with Codex; it was
-rebased onto net-next and its commit message rewritten with Claude
-(Anthropic).
+If the NPU node has an optional "dma" reserved-memory region, attach it
+as the device coherent pool so all of these come from the window. The
+next patch moves the mailbox buffers to coherent memory as well.
+
+Unlike a restricted-dma-pool this leaves streaming mappings alone.
+Packet buffers are passed through to the WiFi DMA engine: on W1700K
+with 96% of TX skbs and ~20% of RX page_pool buffers above 0xc0000000,
+host-path traffic and sha256 file round-trips stay intact, at the same
+throughput as without a pool, whereas a restricted-dma-pool (swiotlb
+bouncing) costs ~22% of host-path TX.
+
+A device coherent pool has no fallback once full; mt76 and the mailbox
+use ~10.7 MiB with MT7996, so the DT region should be 16 MiB.
+
+This patch was written with the help of Claude (Anthropic, claude-
+opus-5-5).
 
 Link: https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
-Signed-off-by: Daniel Pawlik <pawlik.dan@gmail.com>
-[chris: allow the dma region without the optional ba region in the
- WLAN layout]
+Tested-by: Daniel Pawlik <pawlik.dan@gmail.com>
 Signed-off-by: Chris Scott <gilroyscott1970@gmail.com>
 ---
- .../bindings/net/airoha,en7581-npu.yaml       | 41 ++++++++++++-------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ drivers/net/ethernet/airoha/airoha_npu.c | 27 +++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-index aefa19c5b4..85d1b2b58d 100644
---- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-+++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-@@ -42,22 +42,35 @@ properties:
-       - description: wlan irq line5
+diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+index edec6b1118..00f4e30550 100644
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -693,6 +693,31 @@ static const struct regmap_config regmap_config = {
+ 	.disable_locking	= true,
+ };
  
-   memory-region:
--    items:
--      - description: NPU firmware binary region
--      - description: NPU wlan offload RX buffers region
--      - description: NPU wlan offload TX buffers region
--      - description: NPU wlan offload TX packet identifiers region
--      - description: NPU wlan Block Ack buffers region
--    minItems: 1
-+    oneOf:
-+      - items:
-+          - description: NPU firmware binary region
-+          - description: Coherent DMA pool for buffers shared with the NPU
-+        minItems: 1
-+      - items:
-+          - description: NPU firmware binary region
-+          - description: NPU wlan offload RX buffers region
-+          - description: NPU wlan offload TX buffers region
-+          - description: NPU wlan offload TX packet identifiers region
-+          - description: NPU wlan Block Ack buffers region or coherent DMA
-+              pool for buffers shared with the NPU
-+          - description: Coherent DMA pool for buffers shared with the NPU
-+        minItems: 4
++static void airoha_npu_rmem_release(void *data)
++{
++	of_reserved_mem_device_release(data);
++}
++
++static int airoha_npu_reserve_mem_region(struct device *dev,
++					 struct resource *res)
++{
++	int err;
++
++	err = of_reserved_mem_region_to_resource(dev->of_node, 0, res);
++	if (err)
++		return err;
++
++	if (of_property_match_string(dev->of_node, "memory-region-names",
++				     "dma") < 0)
++		return 0;
++
++	err = of_reserved_mem_device_init_by_name(dev, dev->of_node, "dma");
++	if (err)
++		return err;
++
++	return devm_add_action_or_reset(dev, airoha_npu_rmem_release, dev);
++}
++
+ static int airoha_npu_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -729,7 +754,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
+ 	if (IS_ERR(npu->regmap))
+ 		return PTR_ERR(npu->regmap);
  
-   memory-region-names:
--    items:
--      - const: firmware
--      - const: pkt
--      - const: tx-pkt
--      - const: tx-bufid
--      - const: ba
--    minItems: 1
-+    oneOf:
-+      - items:
-+          - const: firmware
-+          - const: dma
-+        minItems: 1
-+      - items:
-+          - const: firmware
-+          - const: pkt
-+          - const: tx-pkt
-+          - const: tx-bufid
-+          - enum: [ ba, dma ]
-+          - const: dma
-+        minItems: 4
+-	err = of_reserved_mem_region_to_resource(dev->of_node, 0, &res);
++	err = airoha_npu_reserve_mem_region(dev, &res);
+ 	if (err)
+ 		return err;
  
-   firmware-name:
-     items:
 -- 
 2.53.0
 
