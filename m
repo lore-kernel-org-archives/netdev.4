@@ -1,119 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664335;
-	b=2HSbgZMRHGLKLVqJZ7+UshTR/7iP7yfVXY6vfuZFU3D7foZs6kX57L8U5oHdmPey+vbz
-	 muPspYxU8j0RtqjE3ab6/VLocl1Nk/WNYCnwkW/x+v75s4By7IgVswKGkpMLg0+PWM5Aw
-	 R4n7pBxfRL1eISz0ts6N4x+D8zRYdTk1z6zYY6fqZnnzZOrIr9FdwdhPM6ucDHjHkX4ko
-	 uybZlBoH56we3zW3loRrW0TGoElR/UXA1CnatdfY70g9nXSd5/EZgPXlaSrF9vX1XWgQn
-	 Ld8xuIdFGLXg6nhn0RZpknn5mJaUupx5nAjEz/iKWTe/t9o+2+BHbCyNiYMZVP/5eNQ==
+	t=1796664459;
+	b=v2ojbDoctlVz0YPzEVjofC4Mat+1oPf/Nz8VVIgaOPUDXFNZYS2+Q/QwbQDM6zbPIg3g
+	 7F3PpsloYJb9KlmbLxTza0247m3rpod/hLB0LN/A7d71JhpwrA5d8tX0M8VKFgS2dIvdB
+	 gFuuXZgyfvhIFqUwhWri0svWv1K4MZaZ1HaRimLyN7UYWpNKgsysl0F24rmiRlrpSd7j2
+	 /REAgOOpRSqvdtqbDhOdMnMtWbw1TowTwd2ZnI9yOROcq4frbGORAsohWxK5KV27F2cUH
+	 Ph5pzHhKyNVNnU5HQg/Lj8NhhCXRnkcNXo8OOPX4oh02tTiqKdxGsh9iT4YPAjiG2YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664335;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=;
-	b=gNlC4EmiVNzxLGtfoNJxB2zhwfRzDEWUTDSGRjGVrV5dPBtoGolYIpj9kxyliD/dUXp5
-	 LUsS2ZokT6IHKG8M67xuqZDLmhO1c9NFEDV5ac9FUcnr8ENSa6sM9JpF+P3dtrD5kB9EE
-	 YZ1vcv/FxyX7K0px3HIuTmFSvhovk1+aS16ChCLsWFf/UfROqQRd0oNp8A9ZsRiVVteVY
-	 FvQh17AKQVJEeRV/6gPki+lxK2jigJ9FQiPXpiT7YObolhIzhrr1S4nuwyoF+UKfwJEAJ
-	 z5pqgt2qMzjCgcaxTbMaHeK3klBYHRxKyyiSwc8fAzVWwUQPlhAAKuyio7WmJms7Fpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664459;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=s5Cd3ylq8INbV9gsgB+m6NUXKe3JaGsKTaCShspOskI=;
+	b=Udinmd/pYbRahU2cCN3NViT1TqTG/X4p3QFbLRr4zF1K8STjDCiIh6pf9QPJpiPCAQV/
+	 r/9U/oUFQmqgaiZ+LrCEWHN4gUd2aEKpCJPwrXp0g2MoZU3EVm6Gkotumt8ZycFAaqlxl
+	 ePlY54AAYiD4+Es2dclFAkHmPpCu788vjVHFkCh8WqjJJDc1fwyGDfwckR03bBYyDIHbv
+	 b3vvAn2LIRbcoo94x/SXBAIvFIXzEFXBgsCPdFg02rtAnmJc/XMtFkIitTUEhV3wi2afG
+	 1sV8CurFnCv9NWkucJ4W6sDAqKxAU4XoFagbj57znZlmQskYGguasYoUthGfDJODR7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/R4puxs";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E86606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04FA0606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=WAv5UZYM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yZ++Lop3
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 3227A140012C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:25:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 07 Dec 2026 12:25:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1796664334; x=1796750734; bh=TG+LhFY4M3
-	VhOhu12bPatM31ebf4lV4fc/D/K52aX+c=; b=WAv5UZYMew5rcarXk9amim4pS8
-	sTvCNHl2FzQ7FVeuAhf7w20FfdzjlZL1VJcpTnld21q6NB8kHGbs1FdvsEiSczmg
-	Haqhj89Fm2Pz6pY+M1VATqjsaqOmMNhed2bBoR/xUY3zgvwlsiP4i5kt0mvYUy7c
-	ICxNozP6Qx8utw0fte+mviSVDc42YLKHLihS63Vd/H593212DF9nScKzh8PSWdUU
-	X2AkamMSDEdClMqauhSJj4S1eOTp4wWofvBHPAWFeu8mxvTO33JmcrIaJsbuVCu7
-	Ih6W7vl6c4v0M0EKGaBGYMJyI1tKU7fMqyRg/T+rYP0cgwJ+eQhIoMJORyVw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796664334; x=1796750734; bh=TG+LhFY4M3VhOhu12bPatM31ebf4lV4fc/D
-	/K52aX+c=; b=yZ++Lop3u2vFIClurWjUNtiM3mU/kLaziCoCu8ZlOGL/sFJc6MR
-	6PPKFyZoIjU2aq+ZE/G8gYdv6npVv9ApBDHHWLBFMeuuj8jFQ5AW2vLeP/shgPwM
-	/IgemiE/e9guJn5qPpqb/KQCFzxa9jhAnhnjDYp6uzCILAiNySNUi0cDFpPGaGc0
-	1nUQoLbARjRdzTwuVikqlX7bEW2dmiFrvZ7vE6OwTV5K07XZ7kzslsNGAIf+sD0/
-	9kIT0txudOnXqu1oee5xuzN/pYfWH4Ufhw0C6H9lFw1HzKgTvo78JSpkBifzHMBe
-	MXv6i46A6aSootrBX3f0bDHKtjdLCC++1Og==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796664334; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:IM+LNcSXq02Zxt0ojCaB7xIg+HHKSwAkUMBTEqPhQrXgFIr
-	xkPgKtFO3bMtmrdQuUqt8J8hMgnTiNgrK+sUawvQo2kf63AAHQRJPKRBfwlMqHYj
-	fHa3RozEdrvK+UmN40c0YCiMrRN9XJ2UEgiRWmumUWXoJrDvA2bRg9eKMUAgE4FS
-	WY36EolpbBbZR7RAM4cnEgheYgdIpjz4I/hd+y1akdVuOemTKXl1cad+gKaXfhfd
-	B03HuQzZPGqxBuXCYmRaqupDjPDbgY7kld5n4MHfyqsM9JdfOSXlifyst2n3o8ia
-	zTg3sfUSzkneh1L81wJWu1vGRAjdlXXYHWNor3Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wzlDWOvqpnvuFe8pTeyQryq8LaQuSqOgZCxvtqxR1Hg=:6vSfquV0kKW9QoxuMoDAFhvBq11NEvuEx03Q2wdXOeY=;
-X-ME-Sender: <xms:DuwWa6OiYwH0RkqXvF5HZq7jmTvsthU473UkJuWLRKTJ-GgsrdUUOg>
-    <xme:DuwWa4CsN_Ic2hcwGMkBmLm7Ug0CBdNsQnwOctmPYBZPuG36C7ASLX96E_W15kz5W
-    gVzoObs0hTMKYBDPVC33j8Ok1OopZs8Cefz5S1Bx_s8we0IFQtzG-F6>
-X-ME-Received: <xmr:DuwWa3cwPMA5ltrOaDtP0HOaZ4hvZ0HQiztxDxnCINcP1SCYGGRG1Et1jwbzcHIsfJJs90NyN4Tb6yK32KI>
-X-ME-Proxy-Cause: dmFkZTFiUAsdw7DGzg7Yfu1KNi6QtTYh+Sx7Nf3UlItexHv6V+B4ArBUna76pyd4qltSKp
-    95lCro58lB/N9ACz1zGcHrQm1/PHx+e0TZuC4QWCN7uwBxI0VHJCGTAZ+/j+AQmvLQc4Rm
-    /Me9h0aBsiXSkOiFZz7rWoMt6Qs6H9kGKTG32NAkL0Sy0rhpG4/5idInCQqbBAx3FmnLSt
-    /7lTdNU3hDyUsTMrc3ng0+8yqvJ1Ts7uNXrbDKomEIWBX3PIQGiH0vZ9RlSR92fyYFeqMZ
-    i/ObknTJGSPnEwW9K7VpJ2NBFGgrKPZC+VYw8/1DNctA4K9LwcZAEaxgyrJ58IvjUqoet0
-    Nk2/v7gm1tAwgjLN83W2VMIo9CEfny9m6JuUtet6Gg039AMpVaErWTe7SqA6qdVlV52YOo
-    AwMOarKMNRkzPCW/fLI8GGSWaq31LI32cFpwF09wHprGptcvKQEqc3IKJ1RNn7PP7YMz23
-    Jd9Z5+43iVDnTL0/LTCYxfIC+hGRwzzZftBySdex8SoM9sfdZts7+JLjrdOFFGlwCdBjhT
-    Zor0vduBdAucdt7TrMwBiC9ryAtsV7yJpHoSosSbDMsxRhfdP5HXEjefbbyZe6YbUoiLlg
-    SHZuHOIoPCyQBqnoFwaS/ec9IjYwFEvzWMipdpVNsetIqg4XoYvXhTsPLS3A
-X-ME-Proxy: <xmx:DuwWa3OqyEGDj0hGpSFksMOYg7S_wJWYwxCwOOIlBo6CDFf84N0KkA>
-    <xmx:DuwWa3Jz1k_7U3hD0iIKWbDw5kfHKIbwQMIrn9Sx0MqfS2yetk6KGA>
-    <xmx:DuwWa3KR19PTZSwm-YZAtTLNOut-w_DYiMdq2nnJx2emKj3hpRR_CQ>
-    <xmx:DuwWax6qUFPDmXQsCwyHd4hRPuimc6iUUEfYWsE3yavOf5suVR1Vcw>
-    <xmx:DuwWa1ad8K6EKD4FT7rwJqn8IzpE2ls2j-_mfjY8hfrvyE00t45t_FuY>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 12:25:33 -0500 (EST)
-Date: Mon, 7 Dec 2026 09:25:33 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, 
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yedidya Feldblum <yfeldblum@meta.com>
-Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
- ENOMEM
-Message-ID: <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
-References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/R4puxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29AAA1F00936;
+	Mon,  7 Dec 2026 17:27:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796664458;
+	bh=s5Cd3ylq8INbV9gsgB+m6NUXKe3JaGsKTaCShspOskI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=R/R4puxs8SGMMDnBof9aiuLguCTonPJRoeVJ4E8DVCiRwiOj3jTdDeKdJSQW09L/7
+	 +Mq7IJDoYzBw3F+4ws8pFaZsrJMMkzQjt5Vw9CDfCOHs1HTYlVR6HWfCn5LCol/tp+
+	 KdDCcSW/TufjlK28g0EiSKmu2ADzhylenhaskUP4btZsr5ddFlsGdSIGx5U3jhlcIA
+	 81SQtTD361aiUAffH7a+SoE0+32ixSU1YDt13TWR36ffugxLHAkpqtAP3mRGKNWA4d
+	 fWJbiEBJEMz02jBg9iu7r8SpKNLe5T/AGTagzVUF7qAJnUZXD83idb4Q4QGrIWFwdQ
+	 M7ZsKmBjAm7DA==
+From: Simon Horman <horms@kernel.org>
+To: ahmadexp@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	milena.olech@intel.com,
+	pabeni@redhat.com,
+	richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 2/7] net: dsa: sja1105: keep pin function on PEROUT disable
+Date: Mon,  7 Dec 2026 17:27:29 +0000
+Message-ID: <20261207172729.417650-1-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-timecard-driver-v7-2-ahmadexp@gmail.com>
+References: <20261127-timecard-driver-v7-2-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -123,128 +68,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 10:07:04AM -0800, Juanlu Herrero wrote:
-> Copy fallback can return `-ENOMEM` with an empty freelist even when
-> reusable buffers are queued in the refill ring.
-> 
-> Drain pending returns on an allocation miss and retry once. Drop
-> `alloc_lock` before draining so buffer returns can acquire it.
-> 
-> Link: https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> Fixes: bc57c7d36c4c ("io_uring/zcrx: add copy fallback")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Yedidya Feldblum <yfeldblum@meta.com>
-> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> ---
-> Drain queued returns when copy fallback runs out of free buffers.
-> 
-> Testing: premature `-ENOMEM` after reusable returns, 20 liburing trials
-> per arm:
->   7.4-rc1:         20 before, 0 after.
->   7.1.3 backport:  20 before, 0 after.
-> The existing ZCRX suite and regression use loopback `ZCRX_REG_NODEV`.
-> 
-> Regression test:
-> https://github.com/jlhe97/liburing/commit/0509277390db1e25a340b7b5bf5dedb158c702f3
-> ---
->  io_uring/zcrx.c | 39 ++++++++++++++++++++++++++-------------
->  1 file changed, 26 insertions(+), 13 deletions(-)
-> 
-> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-> index 6d7abb1636e7f..35ad924970064 100644
-> --- a/io_uring/zcrx.c
-> +++ b/io_uring/zcrx.c
-> @@ -1517,17 +1517,12 @@ static void zcrx_return_buffers(netmem_ref *netmems, unsigned nr)
->  	}
->  }
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-timecard-driver-v7-0-ahmadexp@gmail.com?part=2
+---
+net: dsa: sja1105: keep pin function on PEROUT disable
+
+This commit moves the sja1105_change_ptp_clk_pin_func(priv, PTP_PF_PEROUT)
+call in sja1105_per_out_enable() into the on branch. With this change,
+stopping the periodic output no longer switches the shared PTP_CLK pin
+away from EXTTS.
+
+> diff --git a/drivers/net/dsa/sja1105/sja1105_ptp.c b/drivers/net/dsa/sja1105/sja1105_ptp.c
+> index da35805152e05..5d69d083f5ecc 100644
+> --- a/drivers/net/dsa/sja1105/sja1105_ptp.c
+> +++ b/drivers/net/dsa/sja1105/sja1105_ptp.c
+
+[ ... ]
+
+> @@ -751,6 +747,10 @@ static int sja1105_per_out_enable(struct sja1105_private *priv,
+>  		u32 pin_duration32;
+>  		u64 now;
 >  
-> -static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> -			 struct zcrx_ctrl *ctrl)
-> +static void io_zcrx_flush_rq(struct io_zcrx_ifq *zcrx)
->  {
-> -	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
->  	netmem_ref netmems[ZCRX_FLUSH_BATCH];
->  	unsigned total = 0;
->  	unsigned nr;
->  
-> -	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> -		return -EINVAL;
-> -
->  	do {
->  		struct zcrx_rq *rq = &zcrx->rq;
->  
-> @@ -1542,7 +1537,17 @@ static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
->  			break;
->  		cond_resched();
->  	} while (nr == ZCRX_FLUSH_BATCH && total < zcrx->rq.nr_entries);
-> +}
+> +		rc = sja1105_change_ptp_clk_pin_func(priv, PTP_PF_PEROUT);
+> +		if (rc)
+> +			goto out;
 > +
-> +static int zcrx_flush_rq(struct io_ring_ctx *ctx, struct io_zcrx_ifq *zcrx,
-> +			 struct zcrx_ctrl *ctrl)
-> +{
-> +	struct zcrx_ctrl_flush_rq *frq = &ctrl->zc_flush;
-> +
-> +	if (!mem_is_zero(&frq->__resv, sizeof(frq->__resv)))
-> +		return -EINVAL;
->  
-> +	io_zcrx_flush_rq(zcrx);
->  	return 0;
->  }
->  
-> @@ -1656,20 +1661,28 @@ static struct net_iov *io_alloc_fallback_niov(struct io_zcrx_ifq *ifq)
->  {
->  	struct net_iov *niov = NULL;
->  	unsigned area_idx;
-> +	bool reclaimed = false;
->  
->  	if (!ifq->kern_readable)
->  		return NULL;
->  
-> -	guard(spinlock_bh)(&ifq->alloc_lock);
-> -
-> -	for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> -		niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> -		if (niov) {
-> -			page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> -			return niov;
-> +retry:
-> +	scoped_guard(spinlock_bh, &ifq->alloc_lock) {
-> +		for (area_idx = 0; area_idx < ifq->nr_areas; area_idx++) {
-> +			niov = zcrx_get_free_niov(ifq->areas[area_idx]);
-> +			if (niov) {
-> +				page_pool_fragment_netmem(net_iov_to_netmem(niov), 1);
-> +				return niov;
-> +			}
->  		}
->  	}
->  
-> +	if (!reclaimed) {
-> +		io_zcrx_flush_rq(ifq);
-> +		reclaimed = true;
-> +		goto retry;
-> +	}
-> +
->  	return NULL;
->  }
->  
-> 
-> ---
-> base-commit: 0659e44ce739ecd856164c75a5325b7959a2921d
-> change-id: 20261120-b4-zcrx-fallback-reclaim-39d7a99f71dd
-> 
-> Best regards,
-> -- 
-> Juanlu Herrero
-> 
+>  		/* ptppindur: 32 bit register which holds the interval between
+>  		 * 2 edges on PTP_CLK. So check for truncation which happens
+>  		 * at periods larger than around 68.7 seconds.
 
-Hi Jens, Pavel,
+[Severity: Medium]
+The commit message says "Only select output mode when starting the
+generator". Does that still hold when a start request fails after this
+point?
 
-A gentle ping on this patch. Is there any additional testing or info I
-can give to help with the review?
+The pin switch now happens at the top of the on branch. That is before
+the checks and SPI writes that can abort the request:
 
--- 
-Juanlu Herrero
+	pin_duration = max_t(u64, ns_to_sja1105_ticks(pin_duration / 2), 1);
+	if (pin_duration > U32_MAX) {
+		rc = -ERANGE;
+		goto out;
+	}
+	...
+	rc = __sja1105_ptp_gettimex(priv->ds, &now, NULL);
+	if (rc < 0)
+		goto out;
+	...
+
+A failed ptppinst or ptppindur write in sja1105_xfer_u64() or
+sja1105_xfer_u32() also jumps to out.
+
+On SJA1105P/Q/R/S with EXTTS active, sja1105_change_ptp_clk_pin_func()
+sets avb->cas_master = true and writes AVB_PARAMS to the hardware. The out
+label only drops the lock:
+
+out:
+	mutex_unlock(&ptp_data->lock);
+
+	return rc;
+
+so cas_master is never restored.
+
+Take a PTP_PEROUT_REQUEST with a period above about 68.7 seconds while
+EXTTS is enabled:
+
+ptp_perout_request()->sja1105_ptp_enable()->sja1105_per_out_enable(on=1)
+  ->sja1105_change_ptp_clk_pin_func(priv, PTP_PF_PEROUT)
+  ->rc = -ERANGE, goto out
+
+Would this leave the PTP_CLK pin as an output with no generator running?
+At the same time, priv->ptp_data.extts_enabled is still true and the extts
+timer keeps polling. Userspace only gets an error from the PEROUT request.
+Nothing tells it that EXTTS has stopped capturing.
+
+The PTP core does not prevent this. ptp_perout_request() and period_store()
+pass the request to ops->enable() without checking which function pin 0 is
+assigned to.
+
+This gap also existed before the patch, when the call sat above if (on).
+The patch narrows it but does not close it.
+
+Could the pin function change happen after the validation and the
+ptppinst/ptppindur writes, just before the startptpcp commit? Or could
+the error paths restore the previous pin function?
