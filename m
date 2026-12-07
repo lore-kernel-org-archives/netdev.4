@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796685086;
-	b=JZ8dKuAnvh8FR/UedHAomdUFzt9KDX8rizAfwJ0ulITxosTjmbjbE1CYWgW8e4gcHXsi
-	 wYJCHagBHKKfHcAGc/G09qbn78rCXi2QWP/bWIEW/tJcLhNVlYaRVOM4w/M2EzFGwx4ka
-	 rR39jWG7ij5Uwo0k6niRLPFKTjQcqKFdoW0SGOOU9YCcmfpFFP1nlE8wQ3Hu0m/QEvFF1
-	 LfvKzs+Sm1fZab7Y1aANJLUVkRP80L8lp4WsY9JHIXQjSURV1mqnjVqMvt7t2M0wLQf6u
-	 Q0KxLG9K31Vnugn65HB2C7vxDynZYHBG1YkwhYyVznhAA84MEhfNzc4ua13Ju7YIMkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685086;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796685169;
+	b=kShej2EEpYsDnq9+pfjf8QpUKVyCcVIKsr6PVSZquU8FaM+SxK8X1P2s9NSEqD5VEwcd
+	 6uafcaUWb1ChhgkC9padQTFqLJ8yaUhV0htBRwRy/VeUGkN16BDRvNTimz4MK7Q6Nvpxx
+	 ZkeYJ5FCr995b5tso82yiBhCYr9FCHDgvJaORekHpdwJCiG9l3X4q9as31u8/xhf/9EhQ
+	 od/2MCnuBh8vQ4bf3NuHETba90uzJ/YbZfgYfwi2V/BlACBMZMi2bbUGsQSWnFHL0aU2S
+	 HFO4f++6kIkszZKgIKhGn8KggoD96lcYluUfRkSQKBJFzBhAHCioI5Bb44UvNFrQUrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=5U0xw2yIWzUeGRUg6YKPkYSaSK7RAZFLle7ByjIIS1w=;
-	b=qNYILLrAodTnV6hzYgxfACn2vv+qOMBTEDDcr7RgX5cnK+r9IrSBNOZWUAgWEELM9xSc
-	 QQ33gc2f2H7JAhoJ2W3s/yIwBVLRW2dd4P9M0H7juBxtFIfoiNu9plJf/aPVcXtwvdrtf
-	 g3jO6DUulbtFWXBmXiSsj1s5PyQx7RhsMtwvu6gNxpJfPDhpMXJYmHR1G5sXKfLDWZrBl
-	 22HbPBa1wLjUlCvCVxAFr6QajYEs+eBzjTwC5L+isueDe3oH9WEx/Ehxj3sA7UQ/ITNEH
-	 M/rS/2HXpdkzpLBz32iER8RNMf0ORSOcNWSWxFXcSIpNxgsGY+ViHe+8YZAhPmiYdSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
+	b=qP2DFRrjz0rA0IPRuJGDHLkeEQJlGA5/XxrJ7ThLbaXEwV6HxAHBzwwn72PRqpsnf0CJ
+	 N3MYOzrXE0UaDT/jLikv7cMdiFd1fJIU9o3a7AEBD11uBVCd1/LLINF3h3neV8vmuiuFf
+	 u5AsqEFJR6Y1UNZEI6xCybVyolZYodw2zviRx6c9ZZJs48LO4QNt4EnPUbWv8L1PRzZep
+	 hctyryWqF8HtWxQoAjalr/iA+U+rgTFrw/69hENmwyMrfMSkJDfMJsCoza7mroA71RnaV
+	 omOffNVUhXBCMqDYCBd2y2cshFb5FRnAivaSenwrXerMkcoryw8wzle0B7j9lYnODLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptjXA4Xd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1Y5iZJ9;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032EB606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032EB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E453606A32D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E453606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptjXA4Xd
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4573211a12.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 15:11:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796685084; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E824B8OgNVo2zcHs8jdrGWkIK9UiSDQG8EwXJgaXqogmDeIqE5Wau0KjlFO8tzrDm2
-         JiZfp0xiMTerCdEpprtsOTh2Q+910lAtmqa1pKTojUZLI77VdthPNZgfUii6Ot1xR8vV
-         HXgy1pbBJHIIvXWfxcRmA6/K79LWZlGi5R2UbhEY9e1vfoWi5HxNHMxETkfkcHCExxSW
-         fxQ9A/faH3helYNwBIy3tAcAb57OP5jasir8IaI3KnVRKlcHBHWL+R6I9f4MdN8fs2gW
-         qJviI0FznEM/7Fa75o1YFW65OjPjvkFtntXtUWwXP1mKrTrDyeF3mNFZgfiw6zPEfuom
-         5E1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5U0xw2yIWzUeGRUg6YKPkYSaSK7RAZFLle7ByjIIS1w=;
-        fh=4o12PRwkwY9GCwZZllgknWJl/hoZSbhM2YH97UQ59/s=;
-        b=mb06DXXZxlEKe3cpN7lkXAJUGTDhI9lUOhdaq+QW6ZWdOzIYWnlD++PbKd8xapgYw9
-         +o458oDWH8vWoMQLXSeo+zwQ5PLWiNRo60ruIpYdAtr2pQd+bcQqsoyjx//wE4+qrvNW
-         gQiNECUfz8NGZud//srJyxJZ97w4p3KvDY5ocPwBPkP1EMlZ4+rueex+vS8fnM4HfKmU
-         MeJavIPaLxeJGJBdMhF8VboJsM7YTxhBI31rvRU1i5RWXM8jmDhLi0DWkyT8W00JMPRN
-         NmmpPwjEXJkBzn6O4iJrim6csS7Kyb1+1ojHkaJ1WhqbGN6UvXQpwquJPrKTVdsMYyaM
-         Ddbg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1Y5iZJ9
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so38892525e9.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 15:12:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796685084; x=1797289884; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5U0xw2yIWzUeGRUg6YKPkYSaSK7RAZFLle7ByjIIS1w=;
-        b=ptjXA4Xd3dgR7U5DaHGRhdJmME8RqMhuX18TIU8krg1dqZ/7b6ABAH+hGyz266r4Oc
-         RRJhNLMijCbxZwyh8XFYXLG2Ylhw43mYfh5H7zvzErbLsPYl9w4uLpUi0pHseIMeqdEW
-         isMbBrtEh6QOd8cdrPS8Hd9Lex3MSGlXzR03SCWodHDmSmBaa99cWUvAzYxVpWVi+OF/
-         nMsRK5A+Rs14RBxyATmBu2k5suOiUXkW1AnREmkbcMhuz1FV67xWPHJq0tsZVreDo9gA
-         uCrt3AA5l8G+4Oz3TR5BtOe+a1oSmln7hs8VVjTwEjgThHFGS5U8cFWpc4Mc5o4WGTZk
-         oDdw==
+        d=gmail.com; s=20260707; t=1796685167; x=1797289967; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
+        b=m1Y5iZJ9oNaWArTolcN8Jn1LGotpK56VG1b+ZJCxzO4vqRKf2osc+EIZPf7j4LWq/V
+         ndJtwruN8JN56gvO0Ff+PMv4WB9Gqecqqu8EVqTBz66PYL15ini2oySHAC2T51MeJF8h
+         4L7bz5goIkirkN6qQotoMPbtFemuSaQU97n4ORBi90mE74kSC2HOhgWBNKnDZpNlke25
+         ohC/Bf/KaHHedlzI01rcXzUNrzwVksTIcz26hGOhP6ob/ljVN1NqKLc9eQVoR/G3EQ8c
+         VcUHtY+2m1x2wdG53+m7XrCmBzyVXfIO39utAcsYMbeMMYUiAA0ALs6z+rlQkWi2D4a+
+         aaXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685084; x=1797289884;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796685167; x=1797289967;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5U0xw2yIWzUeGRUg6YKPkYSaSK7RAZFLle7ByjIIS1w=;
-        b=yS0NZV1LourFsH8rPZZKFmgLLJ0TRpOqvLSFmuVVvTboiHG+aT2TILma4GaYnIJlhZ
-         kzfLIKE4stZZowexyG8i4eZF0vYXUwmo3PECAuQGMcsnohwFvb6BGmpx+kzRyE0qRZkJ
-         P9PJ39JDf1GXWedUjOii2aaiRhyTrmbEXHOmDwS7DJRRiaR410/lwutKsTqH7p5WQhkg
-         URXCwErBsNZczPS7Mzc+O/iYU7dHdI3ZdnKDQtXXaqEjDJ0FqNBqVUtekKb7LKNotdm9
-         hRPhrLSPM4EI+PIZ9b8zAWCCecFCHdnDWufkoKizrHLblXUvmJx0PKELwmhdD0ZYLxuj
-         hG1g==
-X-Forwarded-Encrypted: i=1; AL+hErEUuT8gfHhEEQ8ytcWH7vgOwUxrLMN3hqzhRUm+eb7/rGkrdj2OqUSNXcwgHBjeS7Qs4Mns3Sc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUxNkGLWPok1TaqvKjgJvipTB5ZRgaROKaop8z1GCcpTg4TGPg
-	ecEm01q/3KCCUpA/KMGTkWAsR+CIvMgAUu7U/b8q950V9ZU2GCZAKfkrCuBeTyRiwqAXv8CHDmV
-	hm7xUQtG9/Tk7IAp5RzNoFlZ1dZR2brQ=
-X-Gm-Gg: AZFdTZfsyycwr6ao6uFbVVw0Gs+/dPg7AjHwTnOEjadn8nOODzYtgGV2dHEoHuxLSwZ
-	BlftbrTgE76N70kw9EJDAfgCBnrfpddxgre0Inx9EkuZz9M9eVU4/S+XL9xbMWjbHm+3v5HmtWh
-	1S62TUuh3sxw2u5GJSfvWCGXwZ6InXuFsbKEfKb+TCBs04FOr5bGYX7ygMeeJMHrdaUq1bvIP0r
-	Z3E6ZHwVXvbcMQ3Lwqbz6XfhLr3lRWqWRDTLkhi+kRO0kfLOHltqoEJ4qnF6sO8paXXkosdmrN/
-	6+D7mS3/dZMWM/E2IJRa3TIEbxB3dkFRBIgoMCRNzI7556waXSa1BFxoNWzxlGkAqjYfk+Ho59z
-	bBnzB5Ucn8k9AOJijFRoYUu8ho28K3q93w6xDKWC49spyJBWLcIhmITAKEj+qAQHIvzLYVL4vSw
-	5x9Z5rc9X7HpbocmbniYAAEy1VBf5rS28lUf2EwIyMFxSCc80J
-X-Received: by 2002:a05:6402:548c:b0:6bb:d06e:d2a8 with SMTP id
- 4fb4d7f45d1cf-6bcc1f3bfaemr5866123a12.40.1796685084176; Mon, 07 Dec 2026
- 15:11:24 -0800 (PST)
+        bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
+        b=eagnRifto7oRKoA4PSIur7ecfouqMplGwGtp8ySL3rFXlaoQ/8W9FqaWVjMNaZQJws
+         HsrvmvzDab+o8YWmv8MLFSI7yxJR+1z/1CxUuFVz1bl5vPze4S3XaDhwxZ/VHT0jaXnB
+         d4a8cxU05LUDWuq0enD3o988OwyTTVY1QBqmICHWEwr0LTlcB069pjdcgrgO4cs38RSD
+         60WXn4Fb4CTZw1aS9N3e5AA24UFGsDYClfzUD5hTgoL7Ox8DePciR7CiGOrutlE1nklm
+         ik7SgCxnU8SDbhvkQgx6aZCYARldZHx3w7l9ZyH4+eKMHDA7PE7fEyU48dbYc+hK1zRx
+         NgJA==
+X-Forwarded-Encrypted: i=1; AL+hErG/+CvmHNtv1VpEYqFFfvt1Po5t4t//QhRyb6feXiZeLraBHgFj0w/gsbWpvaG9NsIfI+bDKjs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ULG7B4B7Iiu0+5QiEvsbEWYqgZsHaupeoMVrwIn1NHTH95869
+	LGnj2njRd+8mKM1QBO5bZ013bhxmvqXqetGu0f8I2y3/02q8zqxwuOOU
+X-Gm-Gg: AZFdTZetV5CBXiIs38d3rx+HIcYQSOKuMMIK8tgBzAhL/Xwm7L9c6SnrImgQG3I3+AZ
+	EJ9F8Tjm6R1GUh3baVgtmEOmcHTK6bFYRG25ZwrwXqByUf/W14P1OHZRODHfRFBSFvDPYG2PgiH
+	g5HGP7kxebq5OsVhcMfO2LMCcrLKB4aih21lVwJgTkhihsd2F00kMKCSRY8yFRtSzz2Y49ydXRc
+	1xz1cWn0qYIcsnIjSyjZuqNUVQwtKsAMVp8TjnOrwHLCBXKegRVMh09JR5+SPPGrT8uLNbBwqBy
+	u7l+/nA77L7JByueFBsmMw4i4bQWli/ucFy9Yjt2kNQ+vZbMB99jgcGw76SAP7921fzxcsrHBXt
+	QzwSQ/TyZXn0QwIPE9eJ9gHEZBaMVfhsiQh2DyXE0sS/6tmaYIFU75Drb0RgvZjlRh3Wer6VMlU
+	etpAppgouYYMAgCrCSdL7Vfxt8GPr2UFd01EtTUASjq2XkdtCx+etCnlojFiETz7rhN273SH8KU
+	Pno6T1TQUo+Nh9kC/ToskPoteMzu3PspjnGiPZUzJiY3he0qzcJDpLCn1ywggClV9CoFQAuZk/b
+	/Zyp+1fJ99sSgc1TtrdakQ5qh4f6ViBzrvKhCmrnPwAS+uuzjjjhLugmqhHDaEJW
+X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr228000175e9.28.1796685167307;
+        Mon, 07 Dec 2026 15:12:47 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07f60385sm16059485e9.4.2026.12.07.15.12.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 15:12:47 -0800 (PST)
+Date: Mon, 7 Dec 2026 23:12:46 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH] net: sendmmsg should count messages before copyout
+Message-ID: <20261207231246.3a9e1e26@pumpkin>
+In-Reply-To: <20261207144312.4092480-1-shawnq1@163.com>
+References: <20261207144312.4092480-1-shawnq1@163.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,522 +99,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Herman Semenoff <germanaizek0@gmail.com>
-Date: Tue, 8 Dec 2026 02:11:46 +0300
-X-Gm-Features: Aa3M54p1t_SfD37hu1vYJpAleDMwV9QTiT0yC_s8wTIdPS9fwUzre_1cNMdqVIc
-Message-ID: <CAMnMt5YJJwCeDObkwJi2cc7uonqTBXsLz2mATQ7cfdpkbuF1uw@mail.gmail.com>
-Subject: [PATCH v2 6/6] netxen_nic: convert printk, strcpy, and sprintf to
- modern helpers
-To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
-	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From 0c802cb6aceceeb6d63ef3cef31b377bf7bd0019 Mon Sep 17 00:00:00 2001
-From: Herman Semenoff <GermanAizek@yandex.ru>
-Date: Sun, 6 Dec 2026 22:37:52 +0300
-Subject: [PATCH v2 6/6] netxen_nic: convert printk, strcpy, and sprintf to
- modern helpers
+On Mon,  7 Dec 2026 14:43:12 +0000
+Shawn Shao <shawnq1@163.com> wrote:
 
-Clean up deprecated logging, string, sysfs, and DMA mask helpers:
-- Replace raw printk() calls with dev_*(), netdev_*(), and pr_info().
-- Replace strcpy() with strscpy().
-- Replace sprintf() in sysfs show callbacks with sysfs_emit().
-- Use dma_set_mask_and_coherent() when mask and cmask are equal in
-  nx_set_dma_mask().
+> Hello,
+> 
+> __sys_sendmmsg() increments datagrams only after writing the successful
+> message length back to userspace. If that put_user() faults, the datagram has
+> already been sent but datagrams remains zero, so the syscall returns -EFAULT.
+> The compat and native paths have the same ordering.
+> 
+> Count the message as soon as ___sys_sendmsg() succeeds, before the output
+> writeback. This preserves the sendmmsg() rule that an error is returned only
+> when no datagrams were sent.
 
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- .../net/ethernet/qlogic/netxen/netxen_nic.h   |  5 +-
- .../ethernet/qlogic/netxen/netxen_nic_ctx.c   | 25 +++----
- .../qlogic/netxen/netxen_nic_ethtool.c        | 17 +++--
- .../ethernet/qlogic/netxen/netxen_nic_hw.c    | 28 ++++----
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 26 +++----
- .../ethernet/qlogic/netxen/netxen_nic_main.c  | 70 ++++++++-----------
- 6 files changed, 79 insertions(+), 92 deletions(-)
+Haven't you just moved the inconsistency?
+Now a program will believe messages have been sent, but a read-only location
+for the msg_len will contain the wrong data.
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
-index 839c2ce1eab9..25704d110343 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
-@@ -1839,14 +1839,15 @@ static inline int
-netxen_nic_get_brd_name_by_type(u32 type, char *name)
-  int i, found = 0;
-  for (i = 0; i < NUM_SUPPORTED_BOARDS; ++i) {
-  if (netxen_boards[i].brdtype == type) {
-- strcpy(name, netxen_boards[i].short_name);
-+ strscpy(name, netxen_boards[i].short_name,
-+ NETXEN_MAX_SHORT_NAME);
-  found = 1;
-  break;
-  }
-  }
+I can't imagine any real program doing anything with -EFAULT other than
+logging a fatal error and exiting - it usually means everything is in a mess.
+It isn't like a partial transfer where reporting success makes sense.
 
-  if (!found) {
-- strcpy(name, "Unknown");
-+ strscpy(name, "Unknown", NETXEN_MAX_SHORT_NAME);
-  return -EINVAL;
-  }
+EFAULT is pretty much like SIGSEGV (at least one Unix I've used defaulted
+to generating SIGSEGV as well - you had to catch it to see the errno value).
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c
-index 79d6a819bf90..86a14b3e6a2d 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_ctx.c
-@@ -55,15 +55,14 @@ netxen_issue_cmd(struct netxen_adapter *adapter,
-struct netxen_cmd_args *cmd)
-  rsp = netxen_poll_rsp(adapter);
+David 
 
-  if (rsp == NX_CDRP_RSP_TIMEOUT) {
-- printk(KERN_ERR "%s: card response timeout.\n",
-- netxen_nic_driver_name);
-+ dev_err(&adapter->pdev->dev, "card response timeout\n");
+> 
+> The unprivileged AF_UNIX datagram reproducer places msg_len on a PROT_NONE
+> page. On the unmodified kernel, sendmmsg() returns -1/EFAULT while the peer
+> receives the datagram. With the patch, it returns 1 and the peer still receives
+> the datagram. Writable-output, invalid-input, and invalid-payload controls
+> behave as expected. The patched-kernel harness labels the positive case
+> NOT_OBSERVED and exits nonzero because its assertion expects the bug; the
+> return value and peer receive are the fixed behavior.
+> 
+> The Gist contains the reproducer, initramfs builder, kernel configuration, and
+> baseline/patched console output. The staged initramfs was rebuilt and rerun
+> after fixing its root-directory permissions; the unprivileged reproducer then
+> completed with all controls passing.
+> 
+> HEAD commit:    28a23309c8e40d651faf4cc3cc9b71458a11b987
+> git tree:       e278a1c710c228a94d5da930ac0404597987c57e
+> source version: Linux 7.4.0-rc5
+> architecture:   x86-64
+> compiler:       gcc 11.4.0, GNU ld 2.38
+> QEMU:           QEMU emulator version 6.2.0
+> 
+> Gist: https://gist.github.com/shaos26/781b3e555e8339484c85860a8d2197ca
+> PoC: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/26b502efa431555b37c3a9ab1831792a589a46cd/poc.c
+> Console output: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/ce97447120eba1b60cb22467229bd2e2b5bfc3ac/console-output.txt
+> Kernel config: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/39b94c93dfe48facdbad39f513506d2df1040007/kernel-config.txt
+> 
+> Thanks,
+> Shawn Shao
+> 
+> Fixes: 228e548e6020 ("net: Add sendmmsg socket system call")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> net/socket.c |    3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/socket.c b/net/socket.c
+> index 08658a9b8065d..d54ebcd525523 100644
+> --- a/net/socket.c
+> +++ b/net/socket.c
+> @@ -2853,6 +2853,7 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
+>  					     &msg_sys, flags, &used_address, MSG_EOR);
+>  			if (err < 0)
+>  				break;
+> +			++datagrams;
+>  			err = put_user(err, &compat_entry->msg_len);
+>  			++compat_entry;
+>  		} else {
+> @@ -2861,13 +2862,13 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
+>  					     &msg_sys, flags, &used_address, MSG_EOR);
+>  			if (err < 0)
+>  				break;
+> +			++datagrams;
+>  			err = put_user(err, &entry->msg_len);
+>  			++entry;
+>  		}
+>  
+>  		if (err)
+>  			break;
+> -		++datagrams;
+>  		if (msg_data_left(&msg_sys))
+>  			break;
+>  		cond_resched();
 
-  rcode = NX_RCODE_TIMEOUT;
-  } else if (rsp == NX_CDRP_RSP_FAIL) {
-  rcode = NXRD32(adapter, NX_ARG1_CRB_OFFSET);
-
-- printk(KERN_ERR "%s: failed card response code:0x%x\n",
-- netxen_nic_driver_name, rcode);
-+ dev_err(&adapter->pdev->dev,
-+ "failed card response code: 0x%x\n", rcode);
-  } else if (rsp == NX_CDRP_RSP_OK) {
-  cmd->rsp.cmd = NX_RCODE_SUCCESS;
-  if (cmd->rsp.arg2)
-@@ -351,8 +350,8 @@ nx_fw_cmd_create_rx_ctx(struct netxen_adapter *adapter)
-  cmd.req.cmd = NX_CDRP_CMD_CREATE_RX_CTX;
-  err = netxen_issue_cmd(adapter, &cmd);
-  if (err) {
-- printk(KERN_WARNING
-- "Failed to create rx ctx in firmware%d\n", err);
-+ dev_warn(&adapter->pdev->dev,
-+ "failed to create rx ctx in firmware: %d\n", err);
-  goto out_free_rsp;
-  }
-
-@@ -408,9 +407,8 @@ nx_fw_cmd_destroy_rx_ctx(struct netxen_adapter *adapter)
-  cmd.req.cmd = NX_CDRP_CMD_DESTROY_RX_CTX;
-
-  if (netxen_issue_cmd(adapter, &cmd)) {
-- printk(KERN_WARNING
-- "%s: Failed to destroy rx ctx in firmware\n",
-- netxen_nic_driver_name);
-+ dev_warn(&adapter->pdev->dev,
-+ "failed to destroy rx ctx in firmware\n");
-  }
- }
-
-@@ -488,8 +486,8 @@ nx_fw_cmd_create_tx_ctx(struct netxen_adapter *adapter)
-  adapter->tx_context_id =
-  le16_to_cpu(prsp->context_id);
-  } else {
-- printk(KERN_WARNING
-- "Failed to create tx ctx in firmware%d\n", err);
-+ dev_warn(&adapter->pdev->dev,
-+ "failed to create tx ctx in firmware: %d\n", err);
-  err = -EIO;
-  }
-
-@@ -513,9 +511,8 @@ nx_fw_cmd_destroy_tx_ctx(struct netxen_adapter *adapter)
-  cmd.req.arg3 = 0;
-  cmd.req.cmd = NX_CDRP_CMD_DESTROY_TX_CTX;
-  if (netxen_issue_cmd(adapter, &cmd)) {
-- printk(KERN_WARNING
-- "%s: Failed to destroy tx ctx in firmware\n",
-- netxen_nic_driver_name);
-+ dev_warn(&adapter->pdev->dev,
-+ "failed to destroy tx ctx in firmware\n");
-  }
- }
-
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_ethtool.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_ethtool.c
-index e7d8999049e1..f2bc0b304ada 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_ethtool.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_ethtool.c
-@@ -207,8 +207,8 @@ netxen_nic_get_link_ksettings(struct net_device *dev,
-  }
-  break;
-  default:
-- printk(KERN_ERR "netxen-nic: Unsupported board model %d\n",
-- adapter->ahw.board_type);
-+ netdev_err(dev, "unsupported board model %d\n",
-+   adapter->ahw.board_type);
-  return -EIO;
-  }
-
-@@ -423,8 +423,8 @@ netxen_validate_ringparam(u32 val, u32 min, u32
-max, char *r_name)
-  num_desc = roundup_pow_of_two(num_desc);
-
-  if (val != num_desc) {
-- printk(KERN_INFO "%s: setting %s ring size %d instead of %d\n",
--       netxen_nic_driver_name, r_name, num_desc, val);
-+ pr_info("%s: setting %s ring size %u instead of %u\n",
-+ netxen_nic_driver_name, r_name, num_desc, val);
-  }
-
-  return num_desc;
-@@ -514,8 +514,8 @@ netxen_nic_get_pauseparam(struct net_device *dev,
-  else
-  pause->tx_pause = !(netxen_xg_get_xg1_mask(val));
-  } else {
-- printk(KERN_ERR"%s: Unknown board type: %x\n",
-- netxen_nic_driver_name, adapter->ahw.port_type);
-+ dev_err(&adapter->pdev->dev, "unknown board type: %x\n",
-+ adapter->ahw.port_type);
-  }
- }
-
-@@ -592,9 +592,8 @@ netxen_nic_set_pauseparam(struct net_device *dev,
-  }
-  NXWR32(adapter, NETXEN_NIU_XG_PAUSE_CTL, val);
-  } else {
-- printk(KERN_ERR "%s: Unknown board type: %x\n",
-- netxen_nic_driver_name,
-- adapter->ahw.port_type);
-+ dev_err(&adapter->pdev->dev, "unknown board type: %x\n",
-+ adapter->ahw.port_type);
-  }
-  return 0;
- }
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_hw.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_hw.c
-index e96a268067f2..088d280573eb 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_hw.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_hw.c
-@@ -758,8 +758,8 @@ int netxen_config_intr_coalesce(struct
-netxen_adapter *adapter)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "ERROR. Could not send "
-- "interrupt coalescing parameters\n");
-+ dev_err(&adapter->pdev->dev,
-+ "could not send interrupt coalescing parameters\n");
-  }
-
-  return rv;
-@@ -785,8 +785,8 @@ int netxen_config_hw_lro(struct netxen_adapter
-*adapter, int enable)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "ERROR. Could not send "
-- "configure hw lro request\n");
-+ dev_err(&adapter->pdev->dev,
-+ "could not send configure hw lro request\n");
-  }
-
-  return rv;
-@@ -813,8 +813,8 @@ int netxen_config_bridged_mode(struct
-netxen_adapter *adapter, int enable)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "ERROR. Could not send "
-- "configure bridge mode request\n");
-+ dev_err(&adapter->pdev->dev,
-+ "could not send configure bridge mode request\n");
-  }
-
-  adapter->flags ^= NETXEN_NIC_BRIDGE_ENABLED;
-@@ -865,8 +865,7 @@ int netxen_config_rss(struct netxen_adapter
-*adapter, int enable)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "%s: could not configure RSS\n",
-- adapter->netdev->name);
-+ netdev_err(adapter->netdev, "could not configure RSS\n");
-  }
-
-  return rv;
-@@ -889,9 +888,9 @@ int netxen_config_ipaddr(struct netxen_adapter
-*adapter, __be32 ip, int cmd)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "%s: could not notify %s IP 0x%x request\n",
-- adapter->netdev->name,
-- (cmd == NX_IP_UP) ? "Add" : "Remove", ip);
-+ netdev_err(adapter->netdev,
-+   "could not notify %s IP 0x%x request\n",
-+   (cmd == NX_IP_UP) ? "Add" : "Remove", ip);
-  }
-  return rv;
- }
-@@ -911,8 +910,8 @@ int netxen_linkevent_request(struct netxen_adapter
-*adapter, int enable)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "%s: could not configure link notification\n",
-- adapter->netdev->name);
-+ netdev_err(adapter->netdev,
-+   "could not configure link notification\n");
-  }
-
-  return rv;
-@@ -938,8 +937,7 @@ int netxen_send_lro_cleanup(struct netxen_adapter *adapter)
-
-  rv = netxen_send_cmd_descs(adapter, (struct cmd_desc_type0 *)&req, 1);
-  if (rv != 0) {
-- printk(KERN_ERR "%s: could not cleanup lro flows\n",
-- adapter->netdev->name);
-+ netdev_err(adapter->netdev, "could not cleanup lro flows\n");
-  }
-  return rv;
- }
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index f8414c2e2db0..fee658774e90 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -359,7 +359,7 @@ static int do_rom_fast_read(struct netxen_adapter *adapter,
-  NXWR32(adapter, NETXEN_ROMUSB_ROM_ABYTE_CNT, 3);
-  NXWR32(adapter, NETXEN_ROMUSB_ROM_INSTR_OPCODE, 0xb);
-  if (netxen_wait_rom_done(adapter)) {
-- printk("Error waiting for rom done\n");
-+ dev_err(&adapter->pdev->dev, "error waiting for rom done\n");
-  return -EIO;
-  }
-  /* reset abyte_cnt and dummy_byte_cnt */
-@@ -438,8 +438,8 @@ int netxen_pinit_from_rom(struct netxen_adapter *adapter)
-  if (netxen_rom_fast_read(adapter, 0, &n) != 0 ||
-  (n != 0xcafecafe) ||
-  netxen_rom_fast_read(adapter, 4, &n) != 0) {
-- printk(KERN_ERR "%s: ERROR Reading crb_init area: "
-- "n: %08x\n", netxen_nic_driver_name, n);
-+ dev_err(&adapter->pdev->dev,
-+ "error reading crb_init area: n: %08x\n", n);
-  return -EIO;
-  }
-  offset = n & 0xffffU;
-@@ -447,8 +447,8 @@ int netxen_pinit_from_rom(struct netxen_adapter *adapter)
-  } else {
-  if (netxen_rom_fast_read(adapter, 0, &n) != 0 ||
-  !(n & 0x80000000)) {
-- printk(KERN_ERR "%s: ERROR Reading crb_init area: "
-- "n: %08x\n", netxen_nic_driver_name, n);
-+ dev_err(&adapter->pdev->dev,
-+ "error reading crb_init area: n: %08x\n", n);
-  return -EIO;
-  }
-  offset = 1;
-@@ -456,8 +456,8 @@ int netxen_pinit_from_rom(struct netxen_adapter *adapter)
-  }
-
-  if (n >= 1024) {
-- printk(KERN_ERR "%s:n=0x%x Error! NetXen card flash not"
--       " initialized.\n", __func__, n);
-+ dev_err(&adapter->pdev->dev,
-+ "n=0x%x error: NetXen card flash not initialized\n", n);
-  return -EIO;
-  }
-
-@@ -481,8 +481,9 @@ int netxen_pinit_from_rom(struct netxen_adapter *adapter)
-
-  off = netxen_decode_crb_addr(buf[i].addr);
-  if (off == NETXEN_ADDR_ERROR) {
-- printk(KERN_ERR"CRB init value out of range %x\n",
-- buf[i].addr);
-+ dev_err(&adapter->pdev->dev,
-+ "CRB init value out of range %x\n",
-+ buf[i].addr);
-  continue;
-  }
-  off += NETXEN_PCI_CRBSPACE;
-@@ -1410,11 +1411,10 @@ netxen_handle_linkevent(struct netxen_adapter
-*adapter, nx_fw_msg_t *msg)
-
-  module = (msg->body[2] >> 8) & 0xff;
-  if (module == LINKEVENT_MODULE_TWINAX_UNSUPPORTED_CABLE) {
-- printk(KERN_INFO "%s: unsupported cable: OUI 0x%x, length %d\n",
-- netdev->name, cable_OUI, cable_len);
-+ netdev_info(netdev, "unsupported cable: OUI 0x%x, length %d\n",
-+    cable_OUI, cable_len);
-  } else if (module == LINKEVENT_MODULE_TWINAX_UNSUPPORTED_CABLELEN) {
-- printk(KERN_INFO "%s: unsupported cable length %d\n",
-- netdev->name, cable_len);
-+ netdev_info(netdev, "unsupported cable length %d\n", cable_len);
-  }
-
-  /* update link parameters */
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-index 02119794329b..014cd73e70f9 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-@@ -239,8 +239,13 @@ static int nx_set_dma_mask(struct netxen_adapter *adapter)
-  cmask = mask;
-  }
-
-- if (dma_set_mask(&pdev->dev, mask) == 0 &&
--    dma_set_coherent_mask(&pdev->dev, cmask) == 0) {
-+ if (mask == cmask) {
-+ if (!dma_set_mask_and_coherent(&pdev->dev, mask)) {
-+ adapter->pci_using_dac = 1;
-+ return 0;
-+ }
-+ } else if (dma_set_mask(&pdev->dev, mask) == 0 &&
-+   dma_set_coherent_mask(&pdev->dev, cmask) == 0) {
-  adapter->pci_using_dac = 1;
-  return 0;
-  }
-@@ -784,16 +789,14 @@ netxen_setup_pci_map(struct netxen_adapter *adapter)
-  db_len = pci_resource_len(pdev, 4);
-
-  if (db_len == 0) {
-- printk(KERN_ERR "%s: doorbell is disabled\n",
-- netxen_nic_driver_name);
-+ dev_err(&pdev->dev, "doorbell is disabled\n");
-  err = -EIO;
-  goto err_out;
-  }
-
-  db_ptr = ioremap(db_base, NETXEN_DB_MAPSIZE_BYTES);
-  if (!db_ptr) {
-- printk(KERN_ERR "%s: Failed to allocate doorbell map.",
-- netxen_nic_driver_name);
-+ dev_err(&pdev->dev, "failed to allocate doorbell map\n");
-  err = -EIO;
-  goto err_out;
-  }
-@@ -855,7 +858,7 @@ netxen_check_options(struct netxen_adapter *adapter)
-  if (adapter->portnum == 0) {
-  if (netxen_nic_get_brd_name_by_type(adapter->ahw.board_type,
-     brd_name))
-- strcpy(serial_num, "Unknown");
-+ strscpy(serial_num, "Unknown", sizeof(serial_num));
-
-  pr_info("%s: %s Board S/N %s  Chip rev 0x%x\n",
-  module_name(THIS_MODULE),
-@@ -1098,8 +1101,8 @@ __netxen_nic_up(struct netxen_adapter *adapter,
-struct net_device *netdev)
-
-  err = adapter->init_port(adapter, adapter->physical_port);
-  if (err) {
-- printk(KERN_ERR "%s: Failed to initialize port %d\n",
-- netxen_nic_driver_name, adapter->portnum);
-+ netdev_err(netdev, "failed to initialize port %d\n",
-+   adapter->portnum);
-  return err;
-  }
-  if (NX_IS_REVISION_P2(adapter->ahw.revision_id))
-@@ -1217,15 +1220,13 @@ netxen_nic_attach(struct netxen_adapter *adapter)
-
-  err = netxen_alloc_sw_resources(adapter);
-  if (err) {
-- printk(KERN_ERR "%s: Error in setting sw resources\n",
-- netdev->name);
-+ netdev_err(netdev, "error in setting sw resources\n");
-  return err;
-  }
-
-  err = netxen_alloc_hw_resources(adapter);
-  if (err) {
-- printk(KERN_ERR "%s: Error in setting hw resources\n",
-- netdev->name);
-+ netdev_err(netdev, "error in setting hw resources\n");
-  goto err_out_free_sw;
-  }
-
-@@ -2145,26 +2146,19 @@ static int netxen_nic_check_temp(struct
-netxen_adapter *adapter)
-  temp_val = nx_get_temp_val(temp);
-
-  if (temp_state == NX_TEMP_PANIC) {
-- printk(KERN_ALERT
--       "%s: Device temperature %d degrees C exceeds"
--       " maximum allowed. Hardware has been shut down.\n",
--       netdev->name, temp_val);
-+ netdev_alert(netdev,
-+     "device temperature %d degrees C exceeds maximum allowed.
-Hardware has been shut down\n",
-+     temp_val);
-  rv = 1;
-  } else if (temp_state == NX_TEMP_WARN) {
-- if (adapter->temp == NX_TEMP_NORMAL) {
-- printk(KERN_ALERT
--       "%s: Device temperature %d degrees C "
--       "exceeds operating range."
--       " Immediate action needed.\n",
--       netdev->name, temp_val);
-- }
-- } else {
-- if (adapter->temp == NX_TEMP_WARN) {
-- printk(KERN_INFO
--       "%s: Device temperature is now %d degrees C"
--       " in normal range.\n", netdev->name,
--       temp_val);
-- }
-+ if (adapter->temp == NX_TEMP_NORMAL)
-+ netdev_alert(netdev,
-+     "device temperature %d degrees C exceeds operating range.
-Immediate action needed\n",
-+     temp_val);
-+ } else if (adapter->temp == NX_TEMP_WARN) {
-+ netdev_info(netdev,
-+    "device temperature is now %d degrees C in normal range\n",
-+    temp_val);
-  }
-  adapter->temp = temp_state;
-  return rv;
-@@ -2175,8 +2169,7 @@ void netxen_advert_link_change(struct
-netxen_adapter *adapter, int linkup)
-  struct net_device *netdev = adapter->netdev;
-
-  if (adapter->ahw.linkup && !linkup) {
-- printk(KERN_INFO "%s: %s NIC Link is down\n",
--       netxen_nic_driver_name, netdev->name);
-+ netdev_info(netdev, "NIC link is down\n");
-  adapter->ahw.linkup = 0;
-  if (netif_running(netdev)) {
-  netif_carrier_off(netdev);
-@@ -2184,8 +2177,7 @@ void netxen_advert_link_change(struct
-netxen_adapter *adapter, int linkup)
-  }
-  adapter->link_changed = !adapter->has_link_events;
-  } else if (!adapter->ahw.linkup && linkup) {
-- printk(KERN_INFO "%s: %s NIC Link is up\n",
--       netxen_nic_driver_name, netdev->name);
-+ netdev_info(netdev, "NIC link is up\n");
-  adapter->ahw.linkup = 1;
-  if (netif_running(netdev)) {
-  netif_carrier_on(netdev);
-@@ -2774,7 +2766,7 @@ netxen_show_bridged_mode(struct device *dev,
-  if (adapter->capabilities & NX_FW_CAPABILITY_BDG)
-  bridged_mode = !!(adapter->flags & NETXEN_NIC_BRIDGE_ENABLED);
-
-- return sprintf(buf, "%d\n", bridged_mode);
-+ return sysfs_emit(buf, "%d\n", bridged_mode);
- }
-
- static const struct device_attribute dev_attr_bridged_mode = {
-@@ -2805,8 +2797,8 @@ netxen_show_diag_mode(struct device *dev,
- {
-  struct netxen_adapter *adapter = dev_get_drvdata(dev);
-
-- return sprintf(buf, "%d\n",
-- !!(adapter->flags & NETXEN_NIC_DIAG_ENABLED));
-+ return sysfs_emit(buf, "%d\n",
-+  !!(adapter->flags & NETXEN_NIC_DIAG_ENABLED));
- }
-
- static const struct device_attribute dev_attr_diag_mode = {
-@@ -3460,7 +3452,7 @@ static int __init netxen_init_module(void)
- {
-  int ret;
-
-- printk(KERN_INFO "%s\n", netxen_nic_driver_string);
-+ pr_info("%s\n", netxen_nic_driver_string);
-
- #ifdef CONFIG_INET
-  register_netdevice_notifier(&netxen_netdev_cb);
--- 
-2.55.0
