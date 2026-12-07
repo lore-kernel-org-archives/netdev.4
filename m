@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645387;
-	b=HXQfYdOO8ePEAeLVGnB1DGo4XqiTHsifh7oVQPbd4J+pvJY3pMaofQYHbK9qCnwbFG8e
-	 lyRYK+wGBrQygLxOxQkVo5vBOO8jO6aN8xhmye1TdQ3PO1Di8JE2+91QPHFszds1qI6/k
-	 xY2QBvMZa57vMhWlLfsQ5CPZWVppDFshHCT57/+EsPjNQD2uPL1GVcqE3jLNUt6NpzScs
-	 jWLLwGPlgytpRCczyzOpCu576Wd8RxNhab4Z3OKgFAqpRMXiioYAifFb2J9+t9U5cyauP
-	 A1+2BB2ss5jrtLBbCECWr48RI+8frZ4pQjEeSPyC9AGVD0Ns47W/nclbKgPAKj0WGqQ==
+	t=1796645396;
+	b=w9VXpfPf0fHv9k19uFMN58Xyo4kWetZ+1KMtGkmeSQuOq+unMtvK8QJ940V/RVi4h+5o
+	 tL5ZzFw9ICq4VvX67Xx3gL/gp9RXkpBWI4dmCwkMDQBEyXs2aV7J94gn/UNyluu3Fv7a9
+	 UzEF8WxR+qyO8KsNBEsYcDLxaZLy8dORhXHoAqQCKHJFrPcXZtpoG/NrDmm9278EJSKHz
+	 ycaw1qf2qwFZETVr7IbUx2OB4Hb6xMvt0//br26glVzhZrwoyvSI0gYYhOw5DDMO8Muw7
+	 12btRgHew5ZtOvuyTBs/mXFxRxCCy0gwN+5Vhc6OLGG0v+4D1GHhga9X2d1Bkv7TKUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645396;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=WIlDcdI6Rt7KxVwYvA4PlvqL5IywSPL9p53uWAytN5A=;
-	b=pw32E1tWnOxeScyoAPNzX1ZgEQnAbUkFO/GkyYl1GA+1+MWIUyGJQ1ERQOxgUrWVPvhB
-	 bohVdxQEaoLLbRhKaEIOf2LEJebNLXPAti1JDm/UmCNy3IFm+jJY4XO/purRZsR6GxSzU
-	 qhnjV3mm3UnU1nWhWazq6jqdgzBnwduMacim/rpruiKSs7llP5l5limx/R8HmcMowsZa4
-	 19F23gjACVkklve+PYr1Kf9th7K2mY6OyO7cL1+5Zyp89JBwoEzOKW+Z58ZTZnNFjmR/M
-	 hA24KE5zI+uzurCNRO9LnUX66mN7n+3ZUGyoehRhBQMtJPBd9b6MG90e2ZmYARItSNg==
+	bh=2lA/duUql0f6AStirhQg33mJaX0dQQGCFOEDCR9ABTc=;
+	b=W6lLsuBmmYsP58jXwinTUgEYCTQoVYrmoyH0k+Cy6OcXUMnVAFS8ptIOWwZgskHM70zc
+	 DxIa+Od23H+Ye713onT/RK03SLN3KdD4Weah/tK6ofpuAb43SNgYI0NJIEfiod9U/4GSO
+	 sFI9lhCGGeHjwN/cL/tCA+swKEP7IiVwj7YBzw34azXfbqIKKzBQpGjRtegPkJOtLFYwb
+	 2kBAYrFqQ2u93DXVrx1xjpmeboM2NxDP8OGsgpier9RHzDaLA91J1YntZsGgYhg5YO820
+	 U9r/wWuHRFu13TOUF6jHV3RCEyILJfkN4TN2poMXz7aauSFthLXI++8c4iGqLbUcJZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a8sP18R0;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gnbvVIt/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693E9606A326
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693E9606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C30F606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C30F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a8sP18R0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gnbvVIt/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796645386;
+	s=mimecast20190719; t=1796645396;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=WIlDcdI6Rt7KxVwYvA4PlvqL5IywSPL9p53uWAytN5A=;
-	b=a8sP18R0r7kpCRy9ZDH8pqyAHCCzH/7EQpZoND84QX4atDKRixV6eAqV0Mg8H3BCh15inT
-	a0y8SAne3bvCc4L8hQJm/4+SPoMcCUPfWio0s/sWBDX4XggsZWG5qtxfI3wFcn2fPJGeP4
-	79Hv9h9RTVITCsPnxxhOjvt9kn9uYfM=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=2lA/duUql0f6AStirhQg33mJaX0dQQGCFOEDCR9ABTc=;
+	b=gnbvVIt/m+y8oSsw3x6KaYnQk3Cac7+RomfAv55TmRC0iFNGvbB//VKxeNy5o4AuZ0Xni9
+	filuVtCLr4RCFNeJy3e7gqK60ZjqcBqYAstZtfjgamDtWFywl0qkOjSN4iFh6qdIKe0wB7
+	ShJM/OY+kc9ygxgu0H98QwjeAf5uSNw=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-589-HSWyQ3WbNDaDaOc5rDX-1Q-1; Mon,
- 7 Dec 2026 12:09:41 +0000
-X-MC-Unique: HSWyQ3WbNDaDaOc5rDX-1Q-1
-X-Mimecast-MFC-AGG-ID: HSWyQ3WbNDaDaOc5rDX-1Q_1796645379
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-MRqoekT2M4aRwVnrDhZsbQ-1; Mon,
+ 7 Dec 2026 12:09:50 +0000
+X-MC-Unique: MRqoekT2M4aRwVnrDhZsbQ-1
+X-Mimecast-MFC-AGG-ID: MRqoekT2M4aRwVnrDhZsbQ_1796645388
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EDB21197701E;
-	Mon,  7 Dec 2026 12:09:38 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 814B6180288A;
+	Mon,  7 Dec 2026 12:09:48 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E2CF319560B0;
-	Mon,  7 Dec 2026 12:09:34 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 17F4519560AF;
+	Mon,  7 Dec 2026 12:09:43 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
-	Ivan Vecera <ivecera@redhat.com>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Shuah Khan <shuah@kernel.org>,
@@ -72,6 +71,7 @@ Cc: Petr Oros <poros@redhat.com>,
 	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
 	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
 	Jiri Pirko <jiri@resnulli.us>,
+	Ivan Vecera <ivecera@redhat.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -79,9 +79,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v7 09/14] dpll: dpllsim: Add support to set frequency on pins
-Date: Mon,  7 Dec 2026 13:08:44 +0100
-Message-ID: <20261207120849.1074905-10-poros@redhat.com>
+Subject: [PATCH net-next v7 11/14] dpll: dpllsim: Add support to adjust phase
+Date: Mon,  7 Dec 2026 13:08:46 +0100
+Message-ID: <20261207120849.1074905-12-poros@redhat.com>
 In-Reply-To: <20261207120849.1074905-1-poros@redhat.com>
 References: <20261207120849.1074905-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -96,177 +96,173 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Add support to set the frequency of input and output pins. The DPLL
-core validates the requested value against the supported frequency
-list the pin advertises, so the frequency_set callback only has to
-store it. The same per type tables that validate the configured
-frequency at live time serve as the supported list. The configfs
-attribute is rejected with EBUSY while the device is live, so only the
-netlink setter changes the frequency of a registered pin and the two
-cannot race. The frequency set over netlink is kept apart from the
-configured one, like the priority, so the attribute keeps showing what
-was configured and every live transition starts from it.
+Add support to get and set the phase adjustment of input and output
+pins. The pins advertise a granularity of 100 ps and a symmetric range
+whose ends are the largest multiples of the granularity that fit a
+32-bit signed value, so that the advertised ends themselves are
+settable, the core validates the requested value against both and the
+driver stores it. The adjustment is reset to zero every time the device
+goes live, so that repeated deploy cycles start from a known state. It
+becomes the baseline of the simulated phase offset measurements once
+those exist. The documentation of the simulator describes the range, the
+granularity and the reset, and says that a pin state set over netlink is
+not kept across a live transition either.
 
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
 v7:
-- no change, only the context of the dpllsim.h hunk moved with the
-  comment patch 3 changed
-
-v6:
-- no change, carry the Reviewed-by given to v5 (Ivan Vecera)
-
-v5:
 - no changes
 
-v4:
-- keep the frequency set over netlink apart from the configured one,
-  like the priority
-- document that values set over netlink are not written back to the
-  attributes
-- the Reviewed-by and Acked-by of v3 are not carried over, the
-  behaviour of the driver changed
+v6:
+- drop the Reviewed-by and the Acked-by, the documentation and the
+  comments changed since they were given
 
-v6: https://lore.kernel.org/all/20261202153223.2725780-10-poros@redhat.com/
-v5: https://lore.kernel.org/all/20261125090522.3777494-10-poros@redhat.com/
-v4: https://lore.kernel.org/all/20261112130359.840795-10-poros@redhat.com/
-v3: https://lore.kernel.org/all/20261109093523.931201-10-poros@redhat.com/
+v5:
+- describe the phase adjust range, its granularity and its reset in
+  the documentation, and that a pin state set over netlink is not
+  kept across a live transition either
+- give the phase adjust its own comment in the pin structure, it
+  starts from 0 and has no configured value
+- split the documentation sentence on values set over netlink, only an
+  input pin takes a state and neither the state nor a phase adjust has
+  a configfs attribute
+
+v6: https://lore.kernel.org/all/20261202153223.2725780-12-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261125090522.3777494-12-poros@redhat.com/
+v4: https://lore.kernel.org/all/20261112130359.840795-12-poros@redhat.com/
+v3: https://lore.kernel.org/all/20261109093523.931201-12-poros@redhat.com/
+v2: https://lore.kernel.org/all/20261105151852.1844305-12-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261103093910.596225-12-poros@redhat.com/
 ---
- Documentation/driver-api/dpllsim.rst | 10 +++++-----
- drivers/dpll/dpllsim/core.c          |  4 ++--
- drivers/dpll/dpllsim/dpll.c          | 20 ++++++++++++++++++--
- drivers/dpll/dpllsim/dpllsim.h       |  8 ++++++--
- 4 files changed, 31 insertions(+), 11 deletions(-)
+ Documentation/driver-api/dpllsim.rst | 13 ++++++---
+ drivers/dpll/dpllsim/dpll.c          | 40 ++++++++++++++++++++++++++++
+ drivers/dpll/dpllsim/dpllsim.h       |  2 ++
+ 3 files changed, 51 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/driver-api/dpllsim.rst b/Documentation/driver-api/dpllsim.rst
-index b50c8d4cb454e7..fd38f4c2ea19f1 100644
+index fd38f4c2ea19f1..df67b7c49bf1aa 100644
 --- a/Documentation/driver-api/dpllsim.rst
 +++ b/Documentation/driver-api/dpllsim.rst
-@@ -68,11 +68,11 @@ priority other than the default, and with ``ENOENT`` when a pin
+@@ -68,11 +68,16 @@ priority other than the default, and with ``ENOENT`` when a pin
  directory is being created or removed at the same time. An ``EINVAL``
  does not name the pin, the attributes of the pins show which one it is.
  
--Every live transition starts from the configured values. A priority set
--over netlink while the instance is live is reported back over netlink,
--it is not written to the ``prio`` attribute and is gone once the
--instance is taken down. The driver stores the priority, it does not
--select a reference by it.
-+Every live transition starts from the configured values. A frequency or
-+a priority set over netlink while the instance is live is reported back
-+over netlink, it is not written to the ``frequency`` or ``prio``
-+attribute and is gone once the instance is taken down. The driver
-+stores the priority, it does not select a reference by it.
+-Every live transition starts from the configured values. A frequency or
+-a priority set over netlink while the instance is live is reported back
++Every live transition starts from the configured values, and every pin
++starts disconnected and with a phase adjust of 0. A frequency or a
++priority set over netlink while the instance is live is reported back
+ over netlink, it is not written to the ``frequency`` or ``prio``
+-attribute and is gone once the instance is taken down. The driver
+-stores the priority, it does not select a reference by it.
++attribute and is gone once the instance is taken down. The same holds
++for the state of an input pin and for a phase adjust set over netlink,
++neither has an attribute. The driver stores the priority, it does not
++select a reference by it.
++Input and output pins accept a phase adjust in steps of 100 ps between
++-2147483600 and 2147483600 ps.
  
  Example
  =======
-diff --git a/drivers/dpll/dpllsim/core.c b/drivers/dpll/dpllsim/core.c
-index b292843fad4871..f90f7dfc168135 100644
---- a/drivers/dpll/dpllsim/core.c
-+++ b/drivers/dpll/dpllsim/core.c
-@@ -110,7 +110,7 @@ static ssize_t dpllsim_pin_frequency_show(struct config_item *item, char *page)
- 	struct dpllsim_pin *pin = to_dpllsim_pin(item);
- 
- 	guard(mutex)(&pin->dev->lock);
--	return sysfs_emit(page, "%llu\n", pin->frequency);
-+	return sysfs_emit(page, "%llu\n", pin->cfg_frequency);
- }
- 
- static ssize_t dpllsim_pin_frequency_store(struct config_item *item,
-@@ -127,7 +127,7 @@ static ssize_t dpllsim_pin_frequency_store(struct config_item *item,
- 	guard(mutex)(&pin->dev->lock);
- 	if (dpllsim_dev_frozen(pin->dev))
- 		return -EBUSY;
--	pin->frequency = val;
-+	pin->cfg_frequency = val;
- 	return count;
- }
- CONFIGFS_ATTR(dpllsim_pin_, frequency);
 diff --git a/drivers/dpll/dpllsim/dpll.c b/drivers/dpll/dpllsim/dpll.c
-index 8f1806d0030f24..8900f2042f5539 100644
+index 8900f2042f5539..d960b4a1cbab1a 100644
 --- a/drivers/dpll/dpllsim/dpll.c
 +++ b/drivers/dpll/dpllsim/dpll.c
-@@ -79,6 +79,19 @@ static int dpllsim_pin_frequency_get(const struct dpll_pin *pin,
+@@ -12,6 +12,11 @@
+ 
+ #include "dpllsim.h"
+ 
++#define DPLLSIM_PHASE_ADJUST_GRAN		100	/* ps */
++/* Largest multiple of the granularity, so the range ends are settable */
++#define DPLLSIM_PHASE_ADJUST_MAX \
++	(S32_MAX - S32_MAX % DPLLSIM_PHASE_ADJUST_GRAN)
++
+ static struct dpll_pin_frequency dpllsim_freq_1pps[] = {
+ 	DPLL_PIN_FREQUENCY_RANGE(1, 1),
+ };
+@@ -187,6 +192,33 @@ static int dpllsim_pin_prio_set(const struct dpll_pin *pin, void *pin_priv,
  	return 0;
  }
  
-+static int dpllsim_pin_frequency_set(const struct dpll_pin *pin,
-+				     void *pin_priv,
-+				     const struct dpll_device *dpll,
-+				     void *dpll_priv, u64 frequency,
-+				     struct netlink_ext_ack *extack)
++static int dpllsim_pin_phase_adjust_get(const struct dpll_pin *pin,
++					void *pin_priv,
++					const struct dpll_device *dpll,
++					void *dpll_priv, s32 *phase_adjust,
++					struct netlink_ext_ack *extack)
 +{
 +	struct dpllsim_pin *sim_pin = pin_priv;
 +
 +	guard(mutex)(&sim_pin->dev->lock);
-+	sim_pin->frequency = frequency;
++	*phase_adjust = sim_pin->phase_adjust;
 +	return 0;
 +}
 +
- /* The direction is configuration, written by the configfs store only,
-  * which is refused while the device is frozen. The callbacks run while
-  * the pin is registered, which is inside the frozen window, so no
-@@ -176,6 +189,7 @@ static int dpllsim_pin_prio_set(const struct dpll_pin *pin, void *pin_priv,
- 
++static int dpllsim_pin_phase_adjust_set(const struct dpll_pin *pin,
++					void *pin_priv,
++					const struct dpll_device *dpll,
++					void *dpll_priv,
++					const s32 phase_adjust,
++					struct netlink_ext_ack *extack)
++{
++	struct dpllsim_pin *sim_pin = pin_priv;
++
++	guard(mutex)(&sim_pin->dev->lock);
++	sim_pin->phase_adjust = phase_adjust;
++	return 0;
++}
++
  static const struct dpll_pin_ops dpllsim_input_pin_ops = {
  	.frequency_get = dpllsim_pin_frequency_get,
-+	.frequency_set = dpllsim_pin_frequency_set,
- 	.direction_get = dpllsim_pin_direction_get,
- 	.state_on_dpll_get = dpllsim_pin_state_get,
+ 	.frequency_set = dpllsim_pin_frequency_set,
+@@ -195,6 +227,8 @@ static const struct dpll_pin_ops dpllsim_input_pin_ops = {
  	.state_on_dpll_set = dpllsim_pin_state_set,
-@@ -185,6 +199,7 @@ static const struct dpll_pin_ops dpllsim_input_pin_ops = {
+ 	.prio_get = dpllsim_pin_prio_get,
+ 	.prio_set = dpllsim_pin_prio_set,
++	.phase_adjust_get = dpllsim_pin_phase_adjust_get,
++	.phase_adjust_set = dpllsim_pin_phase_adjust_set,
+ };
  
  static const struct dpll_pin_ops dpllsim_output_pin_ops = {
- 	.frequency_get = dpllsim_pin_frequency_get,
-+	.frequency_set = dpllsim_pin_frequency_set,
+@@ -202,6 +236,8 @@ static const struct dpll_pin_ops dpllsim_output_pin_ops = {
+ 	.frequency_set = dpllsim_pin_frequency_set,
  	.direction_get = dpllsim_pin_direction_get,
  	.state_on_dpll_get = dpllsim_pin_state_get,
++	.phase_adjust_get = dpllsim_pin_phase_adjust_get,
++	.phase_adjust_set = dpllsim_pin_phase_adjust_set,
  };
-@@ -238,8 +253,8 @@ static bool dpllsim_pin_frequency_valid(struct dpllsim_pin *pin)
  
- 	dpllsim_pin_props(pin, &prop);
- 	for (i = 0; i < prop.freq_supported_num; i++)
--		if (pin->frequency >= prop.freq_supported[i].min &&
--		    pin->frequency <= prop.freq_supported[i].max)
-+		if (pin->cfg_frequency >= prop.freq_supported[i].min &&
-+		    pin->cfg_frequency <= prop.freq_supported[i].max)
- 			return true;
- 
- 	return false;
-@@ -263,6 +278,7 @@ static void dpllsim_pin_reset(struct dpllsim_pin *pin)
+ static const struct dpll_pin_ops *
+@@ -217,6 +253,9 @@ static void dpllsim_pin_props(struct dpllsim_pin *pin,
  {
- 	pin->ops = dpllsim_pin_select_ops(pin);
+ 	prop->type = pin->type;
+ 	prop->board_label = config_item_name(&pin->item);
++	prop->phase_range.min = -DPLLSIM_PHASE_ADJUST_MAX;
++	prop->phase_range.max = DPLLSIM_PHASE_ADJUST_MAX;
++	prop->phase_gran = DPLLSIM_PHASE_ADJUST_GRAN;
+ 
+ 	switch (pin->type) {
+ 	case DPLL_PIN_TYPE_GNSS:
+@@ -280,6 +319,7 @@ static void dpllsim_pin_reset(struct dpllsim_pin *pin)
  	pin->state = DPLL_PIN_STATE_DISCONNECTED;
-+	pin->frequency = pin->cfg_frequency;
+ 	pin->frequency = pin->cfg_frequency;
  	pin->prio = pin->cfg_prio;
++	pin->phase_adjust = 0;
  }
  
+ /* Build sim->pins in registration order, the order the pins were created */
 diff --git a/drivers/dpll/dpllsim/dpllsim.h b/drivers/dpll/dpllsim/dpllsim.h
-index 73bb76bcfe473a..d72affd947397e 100644
+index d72affd947397e..4511c5f39d5024 100644
 --- a/drivers/dpll/dpllsim/dpllsim.h
 +++ b/drivers/dpll/dpllsim/dpllsim.h
-@@ -27,7 +27,7 @@ struct dpllsim_pin {
- 	/* Configuration, writable only until dpllsim_dev_frozen() */
- 	enum dpll_pin_type type;
- 	enum dpll_pin_direction direction;
--	u64 frequency;
-+	u64 cfg_frequency;
- 	u32 cfg_prio;
- 
- 	/* Resolved at live=1 */
-@@ -43,7 +43,11 @@ struct dpllsim_pin {
- 	 * the lock before that, when no callback of the pin can run.
+@@ -49,6 +49,8 @@ struct dpllsim_pin {
  	 */
- 	enum dpll_pin_state state;
--	/* Starts from cfg_prio at live=1, changed by the netlink setter */
-+	/*
-+	 * Start from cfg_frequency and cfg_prio at live=1, changed by the
-+	 * netlink setters
-+	 */
-+	u64 frequency;
+ 	u64 frequency;
  	u32 prio;
++	/* Starts from 0 at live=1, changed by the netlink setter */
++	s32 phase_adjust;
  };
  
+ struct dpllsim_dev {
 -- 
 2.56.1
 
