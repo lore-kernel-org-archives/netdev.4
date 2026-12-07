@@ -1,98 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796639689;
-	b=ImUpk7K0DOqj90SdJzF4i/XLtgnhYB0L71EPZW0sUSW/GO43SDOYt6VYmLHVgnF9rOKj
-	 yP2MrxjEsedeFEXIH6yddNE1ihDez9M8QoXCQEzF/Iyta4OUaYiRzjp9yu/izJzC9WBfK
-	 keTKEwMUkL4cs10I84Me+cMtBI/PB46R1GsULd1mVa/UPd83kkPgTF00/k2QiBo8Oag/k
-	 Cdd649Wseh2Q8Abf4ZlqCiGP8y7bVL3srP6Wxwg5VgAsFD6DpxRoLFeNs0G+/sPqVdnVh
-	 M7DpBteO9Zo5nFIbAnq3OQ9qj9s/tPLqWJGvnoJbXKKTnQXfW2keT5Y/catVt8UNS4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-	b=JQAJF9nHEOjMY0H2rdSoJQDMkqDbew5cL09WhdIFzkJ3L7CxQIVO6S4NzI8Hap+U8G3P
-	 DICngnGBOhmwJmRL8FLVR5ka5xp1PMfwgQeRQELcXwXCVGsq8UYQKKaTRgCg+jqHENE7B
-	 09deVPfhVA2ydvTgK05TE0edqWhG7XSaLmDT4+divI5R89linPTkH17nCCOkHjLcDd5U5
-	 GQDTIDQQAU00YdtmUY3vfmRaBiZUNCS9cS0DbYDe9DDzcUcRjyjX6GrUePZIPwLr5HXxj
-	 AoL/MvxNe9KwEh/iMvPxxdLnhPskFKX/wnUe0J6+5W0/IDFkJVhYFQB2kGMVTTciMGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEdGGYUt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796639768;
+	b=glmI+oLc34+G8W8UmJ4tGIxbQW0l3fPQ6IKf2m2SVTNH9KmRKpnFIuYKX27Z2ghJTwBx
+	 J9WTwTWdP67X5ZOoGNKi1dFPAroZ2BD3O1m16uYcxVPyln8D2Fy/kSURqOlplqMNjKEFc
+	 6GR/Jdt+ePF+9yHvbBOLrFCAsr7NVE8Gt29KlLg3R2bAl8PyHeQqdtDSwxDqUpNIOvbKY
+	 RqW1/IX3mUqjlAuoL/QI60TdIxfujhcOO90o0bvgZzHFignOl2nM2P+yUZp8FTf2vYrI8
+	 oDIDBpln0CKn9h2BAvDlHL0HYIegzvJuQjyEI79zjECQU19XLhe7qgJdMUUtU8ahM7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639768;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mry//e3sOz6Rph3LHKdRD1MMocTeIKsmRsGYV7dKPd8=;
+	b=AMykonl1IAkExtGRMzEbETzfELyJedqfpIe04Ig53GgtXMKmupTBdzVYFJIaXcs9fBVd
+	 zpDp5dd2QfbQP//8N+80nfGUN8uSbwyMN9hJJutPQJCKG1zZdDkA05IYzLCYb6aohD1mR
+	 xuMSGg91+zNa40WIYQjUomtG/AG6DtpwG3ap76woGKeFahS5OnLQJlxGDcHGlArYHfBUI
+	 DVHUNW5CEiPleZzYRA3ft3DR+U45LJjIbw96baQ1kOm8IOdFzkiHxnkMNqXxl5F8u3BN/
+	 wkGUm/2H2eZeAJRrbhi9ph7FsvAaDB/IFXXpkoJMmZNBqgoNwZZGNZZkXXJ8bmoX9wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+08WyXq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D21606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6D21606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0840C606A31D;
+	Mon,  7 Dec 2026 10:36:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEdGGYUt
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so4735278a12.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 02:34:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796639687; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LtXbaPC3uZjiPQaDFiEJ/dthRlEnC7GDhP3XsIYzYBucppHGzXduDEuLzbensDDPJc
-         ceokQUD4QxsURZYJeSERirh9IckPbvUZwOmEQ19s23b/4ItBcm0s3llnaPa1jf35dYGf
-         H+yvvaKs093dNe6+FB58XS29+GpaUY/KbaFACM3WwI/2u4tLhoNuHzN8c+3xDawSlgCw
-         lLFC/oNv/YdzdtDYtJued7Wy8qU/UR88GZ04FHpAAikW64DlYUDqNSk2fVWNkbMZ9d9b
-         neht86xKA/QIOfzM1Fh1jCpx+zcA8jtIOThlC/wS8ud9fWmkD6ZOU88xWQqx7I/nOG6a
-         LiOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        fh=F50T1qcMaLIubMV5cMFYfs8DkDhGAFit4BlidLEC5Z0=;
-        b=RNDC/JtgSaIqDBHHhIBRaa775mmq/xyfa2fsMUhhDgdVmBlxxB9Ze7bV/bw8IE7q2s
-         DXfY6KF9sVNyiux/i6k5UuiGfbJh+klWlxBHFaINH+3e34EZt5bfhxItaKoFWw/AVrxB
-         cdDTyqwWGtHyWZs198symUu6CWXvVjPDGqAUP+su+S721jkTeDpCub8r6Cn1exn9qUzK
-         KeMq+pCb79HULQu5fJAWMKcBYxbzixG2rJo6zsjuIbn5As5iNClM9425saAFOQKQAcgM
-         AgNkGcVSIsNzDZNwBtUi9sasmrE9EswECfVmPpJ9VTOTQ9V37GfWe90f9V9A9fqmW+lb
-         DSag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639687; x=1797244487; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        b=aEdGGYUtIBIt/sbBEYrdA0qDGHYAwY0HeQB1//ACPNNKGqdI9WpnK5PG6Lc/8xWGNz
-         mWxfFjBzjVFKxF20coaU+pIFaqj/KA7yHUnoC2BiwitYHHhZnXsWBxNcue2AjiPswYql
-         sYXUKmfedZhssJ72mkIIWnW9QROGqdOdxle8qFPBBWChR+D63CYlbtJTLXbJ55q1iy9O
-         MU9z0rk163iIHQz9y/DlcgCoo6r6lz8ippQwfN2O8AzXcr7lRNbkE2pj/0YilP/YJ2jO
-         UF8yzWYpCBPgL7CIWZkNYaBuY333hCubBnin0xwqT7xNSrVmwJ0EgibrmyVr7xK/QbqZ
-         IoLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639687; x=1797244487;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        b=BtjIg1qvakX22vwKTH1q8gYyy52HQuUvH6cul0MDtgGrsfFAChIv4ZYH/lNw7tJzvQ
-         B6+H6z9nUsrLepRfw+dK4cd6PuUEo1bCWLFXQUCG+Mnzou4PjgI6yy54cb1IosjHHZnx
-         7gQ3BiWH5X/NH/egjSyud2HMZqA45woxVz4eWQRGrLJK960RDR6LIAK7aaaTiMZg1xVz
-         D31jJz02hvKKMJzrO1WKf1Gm/6fRElj0HSTC4DO/svnILPhuMPmTEgUmET1OPrkOW32w
-         2O4il5NdREXCS8gpn0dP5Jx78JZSQdz9oL79BbF/D5F5aQMvTTAREBu9C5VYXG2GAw+L
-         vktA==
-X-Gm-Message-State: AB4q+uGzZbX6ysZ4V1Q4QIJj6L0Lz4T0z+5YnLKKbN0a6YfCa+umN9BS
-	zoXxo1xtM5cIJEuZBJgImOvRcMHA53zRSTXo/0BsWIdwEPNfwZQhWdSCn4Vp7Vs5pbXT6JDwWU/
-	7mY2btTLY+Z/ttWiqSQvT6Rp+g4P+9A4=
-X-Gm-Gg: AZFdTZdWXRXAybAYdeaNfwuuVOPpLXhyweWs+HgEQWhUzIBvePHKAUTSYKQ8UFZPqiQ
-	AMajs1m44KPpC1SWNHBzc8yt9mzuP5dNVDoMnw2rl3jndCCPmIVnO4qD7r+F2iJv5zs9A/7y9Ax
-	fxzmuN0FbzcM/1DV5N4Oc5Yj0YGqzLRS7NyR2THgzDDhIS2UAp6OtS9MS+eXdx3BhZBaZiyWS2O
-	r9wI8G/ksYctJxSC6Ldle7r7Qu+2KlBKiGWRtrsRxJbxlvZ2o/oLdk7NHKBXn7V+c5SfWFKDtRe
-	4yYv7gM/xrgQ3twBmqXGK5TBS3KCXdv/4zUa1iekuRBNSIlXAzimO4febc00SZOSFyQWpx0QuJy
-	mLUKa01v8/5G2pN8KW8R+gSRvnrEUV7l2eJvfpo81e2hYF0+cOqWVmXaf
-X-Received: by 2002:a05:6402:11:b0:6ba:13ce:6165 with SMTP id
- 4fb4d7f45d1cf-6bc9c6b58f8mr5478757a12.15.1796639687186; Mon, 07 Dec 2026
- 02:34:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+08WyXq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8EE1F00A07;
+	Mon,  7 Dec 2026 10:36:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796639767;
+	bh=mry//e3sOz6Rph3LHKdRD1MMocTeIKsmRsGYV7dKPd8=;
+	h=From:To:Cc:Subject:Date;
+	b=C+08WyXqAPPU4RMEf/ICSQFBahJ3PTyCLGuC6b6D/1nEczdWiJXmaxWlj8qmft5a5
+	 CYVV1b5RbMBUgXmww9iE2wV1VfHHjmfatAmDC1YWxpHcBYX0acT9Ql+uT6hQ/0iYsS
+	 2TciJgbRLvkdP4AuHeHZyDr6riOBjjC+sNYYukHr59z/JRAs5ZnhpjjTrWyX0UTBz/
+	 1db9yZGZuUM+zv43UD/Oee1yLh7JnYMVUxhi7qcTgYl/mk+Y/PHrb4rVR7HI+s4Dcg
+	 siL9D5TTERtffsxwB9b/iuDXDhSHEHkmKgL0SNv+4JweUOPk7LOQcrO11chW1kgOG5
+	 7WqM1wOE0zrOQ==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	intel-wired-lan@lists.osuosl.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Lecigne?= <clecigne@google.com>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Michal Kubiak <michal.kubiak@intel.com>
+Subject: [PATCH net v5 0/4] xsk: Keep the shared info of zero-copy buffers in kernel memory
+Date: Mon,  7 Dec 2026 11:35:50 +0100
+Message-ID: <20261207103558.3530745-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,45 +88,103 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
-In-Reply-To: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
-From: =?UTF-8?B?0JLRltC60YLQvtGA?= <vaksick@gmail.com>
-Date: Mon, 7 Dec 2026 12:34:35 +0200
-X-Gm-Features: Aa3M54o8YQEqY6S0yh8pQM6i8ihthT3rCYutkiua12PQYgkozhuUH0GV_uqMJAU
-Message-ID: <CAFhCxo258TdNj_AfUWg2MivaHMw480FnkD7tHGCiUFGFWm+xaA@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
- AC200 and AC300
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi James,
+A packet that AF_XDP receives in zero-copy mode over several buffers
+keeps its shared info, the fragment list and its count, in the UMEM,
+which userspace can write while the kernel uses it. A rewritten list
+or count makes the kernel read and write out of bounds.
 
-Tested v2 on two Orange Pi Zero 2W boards (H618 + AC300) on top of
-net-next 76c4fde24 (7.4.0-rc5), link partner ASIX AX88179 at
-100 Mbit/s, 3000 pings of 1400 bytes every 10 ms.
+Patch 4 moves the shared info into the buffer pool and lets the device
+write up to the end of each chunk. Patch 1 makes libeth count XSk
+XDP_TX buffers one by one, as it read the shared info at a later bulk
+flush. Patches 2 and 3 fix skb builders that relied on the old
+tailroom. The generic one sized the skb head from the frame size, and
+i40e, igb, igc and ixgbe read past the data.
 
-Mainline has no H616 PWM driver or EMAC1 DT yet, so for the test I
-added, in a separate local commit, the vendor pwm-sunxi-enhance driver
-(PWM5 in bypass mode providing the 24 MHz AC300 clock), a board DT with
-EMAC1 (RMII), the AC300 package node and the SID cell. Your patch is
-applied unchanged.
+Sashiko found the issues [1], Clément the one of patch 2 earlier [2].
+Patch 3 was reproduced on igb in QEMU.
 
-Board with SID 0x2c = 0x0505 (code 5):
-  - your patch programs 0x06 = 0x5800 (+5); link up, 0 % loss,
-    0 link flaps, 0 RX errors
-  - writing the old value 0x8800 (-8) at runtime: 10 link flaps in
-    20 s; back to 0x5800: 0 flaps in 20 s
+v5 was tested on igb and veth in QEMU with KASAN and kmemleak. The
+AF_XDP selftests give the same results as on net/main, and the patch 3
+reproducer faults without that patch and passes with it. v2 was also
+tested on virtio-net and on mlx5 hardware. None covers multi-buffer
+zero copy, XDP_TX on idpf or the generic skb builder, so i40e, ice,
+idpf and gve are only build-tested, patch 1 included. Intel folks,
+could you run your multi-buffer zero-copy and XDP_TX tests on them?
 
-Board with SID 0x2c = 0x0503 (code 3):
-  - 0x06 = 0x3800 (+3); link up, 0 % loss, 0 flaps, 0 RX errors
+Also found and not touched here: libeth may send only the first
+buffers of a multi-buffer XDP_TX or .ndo_xdp_xmit frame when the XDPSQ
+fills up, and drops the rest. The head stays on the ring without its
+last descriptor. Patch 1 fixes the count of such a frame for XSk
+XDP_TX, but for the other two the head still counts the whole frame.
 
-No "TX trim" warning on either board.
+Changes in v5:
+- Same code as v3, with the messages and tags of v4
+- Drop v4 patch 1, which made libeth count completed XDP_TX buffers
+  up. With an exact count, a partly sent non-XSk XDP_TX frame can
+  bring the in-flight count of idpf to 0 too early, and idpf then
+  completes XDP_TX buffers as XSk xmit frames. An idpf XDPSQ shared
+  with XSk xmit needs a wider idpf and libeth fix (Sashiko)
+- Patch 1: keep the old sign, as acked on v3
+- Rebase on net
 
-Tested-by: Viktor Lazarev <vaksick@gmail.com>
+Changes in v4:
+- New patch 1: count completed XDP_TX buffers up in libeth. v2 left
+  it for a separate fix, but patch 2 depends on it (Sashiko)
+- Patch 2: count up after patch 1, and describe a frame cut short by
+  a full XDPSQ (Sashiko)
+- Patch 3: give the worst case, the whole shared info (Sashiko)
+- Patch 5: state what a forged shared info allows, and the privilege
+  it needs (Sashiko)
+- Add Maciej's reviews, rebase on net
 
-Thanks,
-Viktor Lazarev <vaksick@gmail.com>
+Changes in v3:
+- Patch 2: describe the 2K chunk case and its impact (Sashiko)
+- Patch 4: give the shared info of the pool its own cache lines after
+  the data path members (Maciej)
+- Patch 4: say that backports need patches 1 to 3 (Sashiko)
+- Add Olek's acks, rebase on net
+
+Changes in v2:
+- New patches 2 and 3 (Sashiko, Clément)
+- Patches 1 and 4: kernel-doc, buffer flag and ordering fixes
+  (Sashiko)
+- Drop the selftest patch, it goes to net-next (Maciej)
+
+v4: https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.org/
+v3: https://lore.kernel.org/netdev/20261203095647.3448925-1-bjorn@kernel.org/
+v2: https://lore.kernel.org/netdev/20261130123737.125432-1-bjorn@kernel.org/
+v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
+
+[1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
+[2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
+
+Björn Töpel (4):
+  libeth: xsk: Count each XDP_TX buffer on its own
+  xdp: Size zero-copy skbs from the data, not the frame size
+  intel: Copy the exact length of XSk packets to skbs
+  xsk: Keep the shared info of zero-copy buffers in kernel memory
+
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
+ drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
+ drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
+ include/net/libeth/tx.h                      |  8 ++--
+ include/net/libeth/xdp.h                     |  9 ++++-
+ include/net/libeth/xsk.h                     |  6 ++-
+ include/net/xdp.h                            | 32 +++++++++++++---
+ include/net/xdp_sock_drv.h                   | 26 +++----------
+ include/net/xsk_buff_pool.h                  |  2 +
+ net/core/filter.c                            |  2 +-
+ net/core/xdp.c                               | 40 ++++++++++++++------
+ net/xdp/xdp_umem.c                           |  3 +-
+ net/xdp/xsk_buff_pool.c                      | 20 ++++++----
+ 14 files changed, 97 insertions(+), 63 deletions(-)
+
+
+base-commit: 229a3df3965f65d673a40b89433518812091eee5
+-- 
+2.53.1-Meta
+
