@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611614;
-	b=nGptW3dAnrNHgApknh8pu6B651o8H7cpG4Q4+G7zO+o9Eq/bSDIvloXbAt1NYJfcNj7F
-	 xEk9SA9wnMKm4hWVoQkSeDeF+mwa012h8paIh6GUfIzu/aQGnH/cKlawOZr/9dE7ePxrK
-	 xV+WTh29/7xZm9rrbKsYlHEQCKVxoYvE87KgXdeQ7WpMo+c2tKI9VR3OWaBEQdYNOMRny
-	 fhnv7TLX8BiwLe5v2zYRikEh5InVxdzOjgiRsUzsB7KOKIwloepbr5/+SDurR8kEM+3ey
-	 jswaHTqR8l9HredhoxkEr1fAvasdUwmrmTuRJjqpzt9lk47eXCtwmV9iVskGenkVk6A==
+	t=1796611937;
+	b=MemA8IawlrzAZJmPIcrHb9XBV1FFj2WaKjL2OVEJIwyfihHlx1LYLuKKLIuELzkC745Z
+	 0a2sNSeFXpkwZ5Qbvk4L1LIM1YpZDBbKv81J93BAMaGPxtBeVE6l9HDbVz+yNXbS6Kpf0
+	 3Dctjzg80M75lqLQhQaa5GOUEpCglfUQE6/h5QHmti9cuFpc2//ZKlPJ+urBUY0fnNJRx
+	 zB6wJD9Tc5Zo9R1hMxwgkaritnrqrG1pdZDlyYkvnL8kLxiESl9g9G79Glk724sMcGo8C
+	 4Wyl8MRjCxOIePn89spuLgxF1zU0Iu0mhcQAB61org1Zed2FdMYpi6/FhAMtySvxBVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611614;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DNbDcqSCcqMEf8Wwe7iEK5lV7TNC7QsnHEiaZ0ztYpI=;
-	b=qe4Q+YW3B7b/wK21mHMRVJ/90k/be2UKc/bf8Qq+5XRuJ0WqnbkaaKLTYSBWOYQnOrez
-	 3hy2/6dk5sSc6u7A4KCFMsJ7PfWkB3C8SslM156Up1XqXbQ7FMOXiRj7K7xJXiTL3Iusl
-	 uHiXnLyhM3oaTJDXnnQE8X+YaxPLh/PvXP6Bk8nQhi2okipUcwt8X49rECk8duf2ccCZ9
-	 3/HSJDw3zD4UE72/vAr+O7ATmHFrbbQXW8598vNdAN6BfmOkQixBEozA6TsaUPHw36vTV
-	 Tn/OU+tBce0AnaVjqPjD5tkcLaryya6OVZSLVynhXVsLBcLmtaCrHpOT3k8ZSt3rUEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611937;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=7dcwnJj2vA9bhQKn9/gRxbwaSZ3/ZpAApP3j+tALvFU=;
+	b=ynqaaIevZh96DyGhB9UXcGz0H4tr1uJfkWODchH3Bu9DS5iQ+3yr3sisSr696SmXFacR
+	 h91gjKkyGM6XPMqAh9fEd1orRunWGOvGvP2p5FcgofLR56pI9GdrbNv80aN0iM+l4QuTe
+	 fbtaBMtn+Irx5kXJdjAj9KRlnW3SERk3Fftzfj4SEvRzAoxO5l80ivB/63UYe+/5yhUsH
+	 x/KFIgSaKFIH+NEHJVCK3OolXhw1UmstgY0PNzc+1oAMAXC6yj/tNwi/Z+sQd4x3bcpc/
+	 Z3u2uzP6fe371ineRbibAB7L0NwbwVLQA5L+SVSy7MZxjN/VMrqd/UP8arFwLFpWV2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tjishkes;
-	arc=none smtp.remote-ip=91.218.175.211
-Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=mucse.com;
+	spf=pass smtp.mailfrom=mucse.com;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3836C606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 02:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3836C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tjishkes
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3OvdFHMEEtAVGX9WSYXBfu3KtjKZmRKuzk6aTXn0/4U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796611611; v=1; x=1797216411;
- b=tjishkesAwtnyWxSKsqES6VdYnaUvPMMTOKOnszVAcyD1p4sevk4AMnr2jNmk0aR2i/DoN3r
- EZpPdMQrYdIKp1tsg0maulXOStB7ZGbj3AAZJWeh9l7xY8Dkc8+wdZy/AA3bsATwTPEnmDBcmQV
- QK0nfF17BpDElqB9WME/6qUs=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a31fb23cc890fde6;
-	Mon, 07 Dec 2026 02:46:51 +0000
-X-Mizu-Trace-ID: a31fb23cc890fde6
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ad6cb451-0276-467e-8d87-f35e52f85bff@linux.dev>
-Date: Mon, 7 Dec 2026 10:46:49 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1119D606A31F;
+	Mon,  7 Dec 2026 02:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1119D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mucse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mucse.com
+X-QQ-mid: zesmtpsz3t1796611865t10d2f24e
+X-QQ-Originating-IP: 3cVZOWxfe4hqiqRLSngnL6DI9Uiekpj/wsSy9XToSh8=
+Received: from nic-Precision-5820-Tower.tail7b ( [203.174.112.180])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 07 Dec 2026 10:51:02 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7039743827607313796
+EX-QQ-RecipientCnt: 12
+From: Dong Yibo <dong100@mucse.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	vadim.fedorenko@linux.dev,
+	u.kleine-koenig@baylibre.com
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dong100@mucse.com,
+	yaojun@mucse.com,
+	Andrew Lunn <andrew@lunn.ch>
+Subject: [PATCH net-next v4 1/5] net: rnpgbe: Add basic ethtool support
+Date: Mon,  7 Dec 2026 10:51:00 +0800
+Message-ID: <589383052D677C02+20261207025100.2204691-1-dong100@mucse.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
+References: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,132 +68,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] netdevsim: add debugfs knobs to fail net-shaper
- ops
-To: netdev-bot+sashiko@kernel.org
-Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- zhaochenguang@kylinos.cn
-References: <20261201022735.3588142-1-chenguang.zhao@linux.dev>
- <179631887253.3146.4402323430500483472@kernel.org>
-Content-Language: en-US
-From: Chenguang Zhao <chenguang.zhao@linux.dev>
-In-Reply-To: <179631887253.3146.4402323430500483472@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: MCXpTX1kEWEBDLlB2yN3hyvoEDnHNdXC15GE69UvBXpvFMlb5dRE290E
+	SG72IS7BD+NCATfXVOAVlG+9tAusrfYjF+lK1S1+qWZqDbxux+31vYMhAb3FTC76xTp5qj6
+	roL63qAOudfKd+05xLRZptn+UKLIlnScssJpQZ5daWOt2yDNCA2QN0RfKT9qVvS0DrArdwq
+	GnGZWpxhuPm1iP+4csgRwAjTnJOTdOnsELXoabB9Cb0T+PLGFmsd/DXywvSdylgPzW+1GJQ
+	sOJQuvZf/I8kpbzDV5RIZnaisBQ9a1yo+3Obm81ZlQ1nqRgQzar8DIlcZwmh9PD2BsxlfbS
+	XtjU7DGv8BkTglh1qqqJ01WuA+ArnY7r2euxeq9ARXBneskpiyN9i1cIlfBPnCqzjNfNWV6
+	9OyBzU6daYAl68jwSMV3wkCtBLzGiHYz9gkExgnQJttc9eeaoeM6j8h6wF2V3wAXaPXEjPC
+	y0evsrrPgrqhLKo6K2YBvzZZ8mt+jdj9FTua8tle7h+DahujuzuQr0Zov6MeoBAvh3/w42P
+	7hSOGysJFXj2vmuctLZfzgGpn+9mOupIA0QprI86Jn/h+/04g3WrSFJA3jkldrdqs7b2ggM
+	2Heksbgk1gEJaaG/9W/ZWmYwVVz/UlTXBl7q+/uhy58+frphI1UV1gvYfbo6EpEbL7inpdu
+	8o/vRrbgwzpT7NWyGwjYq4GAIyIl//RWlVV7PrOib3kvcOSunWbih2iVp0bQEOYrH1y0zMO
+	+sFDqI4lp9508fgyHsoZjIfBeFHQF441KCksSKDDuhKasXxvgIHIDKqF7FWCgvPs5elym1X
+	dO/o8jQ2SjdqYGSScun827NwbKjvvgWdVuCzQfqrPADN9Gsc+2HFBO/FFYW/mPQna1CZ22n
+	ZdRK/kSSc2xlj5Nk8oxHW1d1tS4r1zgANWjnE/fvtCqeGWZM6A3O5Kx2H4K75UZMdPPETXt
+	LpWshBOMWAJrk9eFAVioMs3voy+3GtZ38pDGvFeeDCqjgePOsXbwr27IRGPaQTinB6m3hMp
+	5MpLKymhHB5vRscddUXW8oQiZ3w6qI929br7az/0RsuRSlRjVDFZF5PS1+/g8dU7TMzjvj6
+	A==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
+Add get_drvinfo and get_link callbacks to report the driver name,
+PCI bus address, firmware version and carrier state through ethtool.
 
-在 2026/12/4 01:27, netdev-bot+sashiko@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] The patch adds three netdevsim debugfs knobs for fault
->   injection: fail_shaper_set, fail_shaper_del and fail_shaper_group.
-> - [Low] The commit message says the net-shaper core "never rolls back a
->   driver failure against netdevsim" and adds all three knobs as the fix.
->
-> --
->
-> netdevsim: add debugfs knobs to fail net-shaper ops
->
-> This commit adds three per-PF debugfs bools to netdevsim:
-> fail_shaper_set, fail_shaper_del and fail_shaper_group. Each one makes
-> the matching net-shaper driver callback return -EINVAL with an extack
-> message. The goal is to let the net-shaper core's failure handling be
-> tested against netdevsim.
->
->> nsim_shaper_set(), nsim_shaper_del() and nsim_shaper_group() always
->> return success, so the net-shaper core never rolls back a driver
->> failure against netdevsim. Add per-PF debugfs bools that make those
->> callbacks return -EINVAL.
-> [Severity: Low]
-> Is this rollback rationale accurate for the del knob?
->
-> The core only calls net_shaper_rollback() after a failed ops->set in
-> net_shaper_nl_set_doit(), and in the rollback label after a failed
-> ops->group. A failed ops->delete just returns the error:
->
-> net/shaper/shaper.c:__net_shaper_delete() {
->     ...
-> 	ret = ops->delete(binding, &handle, extack);
-> 	if (ret < 0)
-> 		return ret;
->     ...
-> }
->
-> So fail_shaper_del never reaches any rollback logic. It only checks that
-> the error gets back to userspace, plus whatever partial state the core
-> leaves behind. For a NODE delete, for example, net_shaper_pre_del_node()
-> has already run before __net_shaper_delete() fails.
->
-> Could the commit message describe what each knob actually covers?
->
->> diff --git a/drivers/net/netdevsim/netdev.c b/drivers/net/netdevsim/netdev.c
->> index 0372a9bd63bbb..fce044a455be7 100644
->> --- a/drivers/net/netdevsim/netdev.c
->> +++ b/drivers/net/netdevsim/netdev.c
-> [ ... ]
->
->> @@ -1193,6 +1229,15 @@ struct netdevsim *nsim_create(struct nsim_dev *nsim_dev,
->>  					 &nsim_qreset_fops);
->>  	ns->vlan_dfs = debugfs_create_file("vlan", 0400, nsim_dev_port->ddir,
->>  					   ns, &nsim_vlan_fops);
->> +	if (nsim_dev_port_is_pf(nsim_dev_port)) {
->> +		debugfs_create_bool("fail_shaper_set", 0600, nsim_dev_port->ddir,
->> +				    &ns->fail_shaper_set);
->> +		debugfs_create_bool("fail_shaper_del", 0600, nsim_dev_port->ddir,
->> +				    &ns->fail_shaper_del);
->> +		debugfs_create_bool("fail_shaper_group", 0600,
->> +				    nsim_dev_port->ddir,
->> +				    &ns->fail_shaper_group);
->> +	}
-> [Severity: Medium]
-> Should this come with a selftest that uses the new knobs?
->
-> Documentation/process/maintainer-netdev.rst says:
->
->   netdevsim is reserved for use by upstream tests only, so any
->   new netdevsim features must be accompanied by selftests under
->   tools/testing/selftests/.
->
-> At this commit, a grep for fail_shaper only matches
-> drivers/net/netdevsim/netdev.c and netdevsim.h. Nothing under
-> tools/testing/selftests/ uses it.
->
-> The text below the --- line says the goal is to test the net-shaper
-> rollback, but no upstream test runs these paths:
->
-> net/shaper/shaper.c:net_shaper_nl_set_doit() {
->     ...
-> 	ret = ops->set(binding, &shaper, info->extack);
-> 	if (ret) {
-> 		net_shaper_rollback(binding);
-> 		return ret;
-> 	}
->     ...
-> }
->
-> The rollback label after a failed ops->group is in the same state.
->
-> tools/testing/selftests/drivers/net/shaper.py already runs against
-> netdevsim through NetDrvEnv. Could the set and group failure cases be
-> added there, checking that the hierarchy is unchanged after a failed
-> request?
->
->>  	return ns;
->>  
->>  err_free_netdev:
-> [ ... ]
->
+Signed-off-by: Dong Yibo <dong100@mucse.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+---
+ drivers/net/ethernet/mucse/rnpgbe/Makefile    |  1 +
+ drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h    |  3 +++
+ .../ethernet/mucse/rnpgbe/rnpgbe_ethtool.c    | 25 +++++++++++++++++++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_main.c   |  1 +
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c |  4 ++-
+ 5 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
 
-pw-bot: cr
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/Makefile b/drivers/net/ethernet/mucse/rnpgbe/Makefile
+index 17574cad392a..4d768324a82c 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/Makefile
++++ b/drivers/net/ethernet/mucse/rnpgbe/Makefile
+@@ -9,4 +9,5 @@ rnpgbe-objs := rnpgbe_main.o\
+ 	       rnpgbe_chip.o\
+ 	       rnpgbe_mbx.o\
+ 	       rnpgbe_mbx_fw.o\
++	       rnpgbe_ethtool.o\
+ 	       rnpgbe_lib.o
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
+index 4e9776b28bfb..2fe76c95da7c 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
+@@ -46,6 +46,7 @@ struct mucse_hw {
+ 	struct mucse_mbx_info mbx;
+ 	int port;
+ 	int speed;
++	u32 fw_version;
+ 	bool link;
+ 	u16 cycles_per_us;
+ 	u8 pfvfnum;
+@@ -257,6 +258,8 @@ int rnpgbe_set_rx_mode(struct net_device *netdev,
+ 		       struct netdev_hw_addr_list *mc);
+ void rnpgbe_set_link(struct mucse_hw *hw, bool linkup);
+ 
++extern const struct ethtool_ops rnpgbe_ethtool_ops;
++
+ /* Device IDs */
+ #define PCI_VENDOR_ID_MUCSE               0x8848
+ #define RNPGBE_DEVICE_ID_N500_QUAD_PORT   0x8308
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
+new file mode 100644
+index 000000000000..506233f62698
+--- /dev/null
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright(c) 2022 - 2026 Mucse Corporation. */
++
++#include <linux/ethtool.h>
++#include <linux/pci.h>
++
++#include "rnpgbe.h"
++
++static void rnpgbe_get_drvinfo(struct net_device *netdev,
++			       struct ethtool_drvinfo *info)
++{
++	struct mucse *mucse = netdev_priv(netdev);
++	u32 version = mucse->hw.fw_version;
++
++	strscpy(info->driver, KBUILD_MODNAME);
++	strscpy(info->bus_info, pci_name(mucse->pdev));
++	snprintf(info->fw_version, sizeof(info->fw_version), "%u.%u.%u.%u",
++		 version >> 24, (version >> 16) & 0xff,
++		 (version >> 8) & 0xff, version & 0xff);
++}
++
++const struct ethtool_ops rnpgbe_ethtool_ops = {
++	.get_drvinfo = rnpgbe_get_drvinfo,
++	.get_link = ethtool_op_get_link,
++};
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+index 708a7297233e..46981ef2542a 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+@@ -250,6 +250,7 @@ static int rnpgbe_add_adapter(struct pci_dev *pdev,
+ 	}
+ 
+ 	netdev->netdev_ops = &rnpgbe_netdev_ops;
++	netdev->ethtool_ops = &rnpgbe_ethtool_ops;
+ 	netdev->priv_flags |= IFF_UNICAST_FLT;
+ 	rnpgbe_sw_init(mucse);
+ 	err = rnpgbe_reset_hw(hw);
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
+index c6ce9dbee3d0..4a1893792751 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
+@@ -72,9 +72,11 @@ static int mucse_mbx_get_info(struct mucse_hw *hw)
+ 	int err;
+ 
+ 	err = mucse_fw_send_cmd_wait_resp(hw, &req, &reply);
+-	if (!err)
++	if (!err) {
+ 		hw->pfvfnum = FIELD_GET(GENMASK_U16(7, 0),
+ 					le16_to_cpu(reply.r.hw_info.pfnum));
++		hw->fw_version = le32_to_cpu(reply.r.hw_info.fw_version);
++	}
+ 
+ 	return err;
+ }
+-- 
+2.50.1
 
