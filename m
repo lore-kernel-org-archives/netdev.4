@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673236;
-	b=HYBIGrIqnINlnnlCQ0iRVtCIHPOozSDZCyac0D2tFFraPWkJodagYey7/k5LhDHS1j7e
-	 j9j14wlteRmGXqrxZwNruvEagj40a6/zxQiFk1gwdD/A2FY0Lc6A++XdnSdDFNdvvcocp
-	 XVBCST8He7KMB0n7rKU3V7R0KkaLCJcEUpMvT/+ED4DDfueCQS8R2SVXj73OYzztAcB+j
-	 XXkA4ac+Sj5/BvRQoMCDa0HMDmCII2tJ69Hi17nkYYfkxvqzYRxC5WpscDcmkNDTvC2nj
-	 kQSM2V4RRJQopDrbIRbfAa40QTfapS4mKXA+1h2DwmXgFfXJZX62aSiPlWA2bUrIe0w==
+	t=1796673339;
+	b=0CoV9vutV2TmriuNvjB9WS0spuR6ekrlxGr95T5qgQzNYt3YevxnqdZmmgIGYi+A7EpI
+	 VFTcp6YjzVPgty4IX5gOI4UmswT65xuqVMXw74dp5ALaolS+ANcUv6wf4HmeFZjc85mHr
+	 7GYGOmt0JoR0AyzbbSBc66YAVz4v50QdRcX1WrBQbB/uYgdtVM9sJ20b+WO6FUTMwjOar
+	 vpjjCc3yU5PHAlkhDI7HjM/TtVM2ovqHEK7BLr75bvG0GDzy5mPnrdYTOoUkLUboZ6pnF
+	 C15uP2BAMWrDURrctsYpd900uyWZzkhCleBtZzv2qzK4HavpGczKyXhiU9WydAjL4zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
-	b=1vulYnPc8iiN7i7kJCLd8XXbN9vq3FcnCXb1kBKLG+APcaqCMPFtNbCEWYGOJYi+Z2hX
-	 w0CfJMfnIC1Vbz65uPw4lnF1V6T3wkl8itplT6NfrEzhSxk07mppetFZIO9YMub2BMSAd
-	 /HVEgBi02hp22tkXKXCxOlG9UImma2/3ySJZT5GB14Sm8PnXlUSAz2jcIKC2ktggHVkD6
-	 vjwEQiXZuPGhkgFADytuhJLnns0RbLxTpq/IlEQx+Afp6HquJWbmbusYlItLM8LveMh9F
-	 gKMqCK+VABP0RifiuUUv5JJR/Gd+6/PyZsH6axUaxzDNhgQGU6pQYhRhP2uMZt2iIGQ==
+	bh=ACI1C9uo0awjUxCLAoHHljnnaw2T2AvFvd1OwARIcHg=;
+	b=3Pn2eYuEHKAGI2k+GR4qjtcbrgiRhLx2uFKoa+TPOiCQb2a1Zof8Ax/7oReUEan77lYd
+	 81stT5vH/cZErjBzlzhNrw0OBWOD+5U/btoox706G7UvLvJFYT4O6owC9bKt+ao1nQmQC
+	 aH+TtTIAKZhfSW6H+cvXv9vcT1+vfkIhXSfjhcPnOaum8FMqpUMbrBnCEFmy907XrrRO1
+	 aH/k6QwxLyVTQOKKYPFC3r9LtAqgCEeWPletxOQch5qzLkKh3xLRiwb0IMa4bf5opuPK7
+	 k0p+ngn7PgjUS7BEun7pmFG7/HYXgJhmn0PxZIj2bJz0cLXKK8ezkMWvNd/VtABeREw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QZ7h/zj9";
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=N1YNMbiP;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4249606A31C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4249606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA42606A31C
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA42606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ7h/zj9
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f038c6f3beso500226e0c.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:53:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=N1YNMbiP
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386d1859e1cso180389eec.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:55:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796673234; x=1797278034; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
-        b=QZ7h/zj9pY6EyZptF0NMMWWyPz3gW9nl8Gdole68QNmakwk0mEQj8Ncn5FLfinC1Lb
-         x+qdy9lLZGQqJg1XJoA5aaVt/HtoBg+hix81+GZbpJRaeT5BVuqBMkvxtM916R+O8CNa
-         teXASz4sCFVfMNERsrAyTTRln73F64TfF9sqbbsxyBuP77OoQRXjaDe0u5/CNZLBndBd
-         qmQuOrAsnhN0uYpmzRYAOLhuprXLGLvhFQsV98j6wDIEqwW4h8BPoS+6HEbvkSmtSu4c
-         IXuLLPeO0ZHrUR0zt4uPV66c5dPAcjEUcqLuIkKFzqegW/1X/FCLfS7/zU819F5aNepd
-         eZ9w==
+        d=ikotaslabs.com; s=google; t=1796673338; x=1797278138; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ACI1C9uo0awjUxCLAoHHljnnaw2T2AvFvd1OwARIcHg=;
+        b=N1YNMbiP90s1iN1bLIm2sm3Bfnfm0gHSE7ojdBx/kslQb5Usdx8z7oE2hJKa0Y8ZM4
+         HOhg/uMerixpEq/I0oPT8W3Yhg4QWDtS4W5+Wm6dy8//fnG9OnbbfKELhq1BjPAwTgBX
+         NhLbSxXFFX87mNvivJISwu1W2DMXlTqm0IUM3vuBLw3jTdM2ruQ3ywxREHJe0LeH3w0c
+         yflMU/ZX3mc4ZV3ecGOZX3dfEJmm+9pJQ8h90DOednESFQu/+BBw50X61wBferQZy64i
+         XAqKYpZGZs7aNSDh9PzcaWZiWi359RAFk6+FJix7A1VSxVl8APRECV00ZDB4azKO+zlT
+         VNfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796673234; x=1797278034;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
-        b=k8A1zdaLAADoPOfZbsJG0F9InmNWMoJnFUnnAgrEHc1ybFUEm5Wl3vrJuUDqcgobR7
-         YdJblPgAGWj1GWxuBUqNIVVS/5o8xZ9Gx1/A5eAFDt9vMJ7d8p8bHnpIpvrF74hMi3dZ
-         EH6+Yn+SXhCe85EnC11joq2zIlXD1SzH+O2BytYEIG8xc2LNfSRqekYU2D101IMFORO5
-         uuOOHlsxw+MwMvuESYWWX6T4M7jEPU46Wxul0h9p5R8BjBiuV6GcmxB2uQD04rjIvRpA
-         BqYnqsZF0M0ueMM4+aDE5pZni1ebcnA9EfaaCmeSBodKgNbdYNTvn+x6UsrkoGldGpLr
-         Qk6g==
-X-Forwarded-Encrypted: i=1; AL+hErFezhdjN9t/NPwxGIErEOF7xLyvAwilICayLPbZ4FIENBAFnHfoUD60fQsUNeNqqaFhSVGYRrk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqfEFrXOCe7B/71LCSrFeRi697iT2fDfcGhiy8Zp1vYOoKMk14
-	L8vj+VHUDPXcajn116/yl1pJWS65bm+pPFSzcgsQFki1/yp3JFej1NMyav1uLi6m72k=
-X-Gm-Gg: AZFdTZdt4UgyNFRF511OmuMR+Shmiiw0czgNfYXe83f+t7+NXVgG8ZDlzxM4DvOURtN
-	uARTJqubwVHamsEPIicXO1DwL4nQp151bAokd1kw7a2i3Gfj7g4ZgVzm03YOo8Csnh64Xn4TOH8
-	gEnYWpH5NR6rWfJnthiXaD3p26nM+Xt2XxR8LvJp/l/02wM7GJm8msGDgm9Ma++M6eJQvP5uwAT
-	VVDx9hT9f9B1hgVOE6hgvnj/MQ41MphFYE15HwX9vKV+7A9Sw8btDgtB0TGMH/fNma3IVQa+PZS
-	IOKCWvlB4cS1yzDZkrOW84nUqHRd/QIcZUeg9Y4xmIjGaL5dIH/s0K60WqryHbfjTfukIlMjMCn
-	ohchCOhQpMVqHb08FeWPJXTtKLyFCUqzQiW03XXbN74sIdWqvG6I5k11IoxUbczpDMQqxFqkll3
-	ZzyGftykxgb3k7/4RXFfBAADIHDDy+MDA3gKsekLnOWYTl8fMPxS4i/XwwzcsJ9gUvUTX0dJ5g4
-	aE2eUPn4qvFzEHzaEIVDv+k0rHz3mDxiM7Z8F9FaJsPuKn4YEYT4vhoRz5NT5hwJEAkweVxKJmj
-	/z6Hr4/uI+wyWqOPFeAWya8UVQcmQtCyDQo/0Y7eTinxuYuf3osbuuzD6uDziqVCIDUhCu0zU1z
-	CfpkkGcYRf3FvjlScQdNyRr9FC2AhdwejrAjSW9y75NpnSXBqNguHe+I=
-X-Received: by 2002:a05:6122:6c15:b0:5f0:3994:62e5 with SMTP id 71dfb90a1353d-5f039946638mr3721826e0c.15.1796673234520;
-        Mon, 07 Dec 2026 11:53:54 -0800 (PST)
-Received: from lvondent-mobl5 ([72.188.211.115])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f035a0bdb9sm2759766e0c.3.2026.12.07.11.53.53
+        d=1e100.net; s=20260707; t=1796673338; x=1797278138;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ACI1C9uo0awjUxCLAoHHljnnaw2T2AvFvd1OwARIcHg=;
+        b=AwaIi1iKZ0k5LnrPQvi5YRH46DZ3NedfvoFpLGw0htP9zO/dw9YlSbWJi5Dhx+UH22
+         ldaZCmLmwauX1zMNvxV7A7nWwyAL8HY3TqBTSFcvHV/hh1dEl+PBSshR7NlIh1W8T7wd
+         DrzlhdDhCjQ28IVCtw5oqIFirT5E2cd4EEwnidHK31Ut8ZbFsreu9cskRUItr83VHcXv
+         uB3clEJXpATI5tUPK9LKj3Jv/KlMONxbMfD5N6vejX4v+OEcfjLUFiKMXnOKFT95+R/y
+         PgOW2DTs4NF6S3l/P6RK0jIa1NXcVQirsVrsTIlOru+w45APaZGWHLyyaM6IGlSLbAVH
+         +F/g==
+X-Forwarded-Encrypted: i=1; AL+hErFnAzBjKRZnBUX/nP5j72yGYBpZiMGMIK5Jk9HbeHc8xVWFCt6z/yzaHEAwQwId0zNuedhL7hU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpVUv/ctdaBsJWto/Eu0XOJF2KFGCi9QsDGrgsiLoF5q/IF4jB
+	7uwFsTP/zLwXm06ShM2t5GEigukmvBQBY9/iNs1WL8IG/nflb75iNO+tkojdMGkaxtv5
+X-Gm-Gg: AZFdTZcT0LJtKdv916oSskI5Z5d0EWhGyeUVhBYmcsLVRDRKLI+rNvOgm/Utp7whna9
+	NJqeH60Tj2ISBc9iHwWqJf41CTOi+y98GK3UQcxTZTAucS5JLD5Ewb3vgYXOHSR6hlRB3X00LjI
+	65BBA9MNR6T0bCIfr256T5RPfTMZBnONueNSYqdTTWBrgOwYNw09IkN9Q5Bg/3dIG638xPcoVfp
+	lwnIWRNCbDLav1Fi46noJxw6K6gRoLFhx1J9oqcS2Nncru3c/YGda3VjJNe0hM6VwVJJ6WrF9F/
+	uSRHoQ7FYOjrdKcPdhnMxFz/gCcrbAKb5oPsZZAnn4iQaSu5CK6k8KZelxBfSSGhxjOmgBnRfgI
+	SxDR5isMJNmRKegk6pQ4mS3zdvaIBGN/DbG0XTRIYy6M9EnkyVec3UFb/uH1mHZkzoRCGsNLe/9
+	VJ8c204dEBRlE5ApWwaqPpJ3mxDD3V6gSCPqjGYUya5n1QQgEOdAPryvCzDecsmQaQnQtbKucuv
+	+hOyPDz65yNFNAaMpuqrqU0vX08+rhZLrePzvs9ZtKnotmc+o0/kIrlsemP5LnCG1/TX6oDOSC4
+	sJg+mNayJ3M5IiS0ZjtQRdddfF/S/uKpi3l245s2DSIjQnc/m2o8WxNYFs3v8asQs83aZxqDkcj
+	lr6AU7N9ff0ua+2BtGMvmS/tg1UQFX+aSIk/NmUeqqtVMeoeSywy6uPuuYStyrA==
+X-Received: by 2002:a05:7301:618a:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-389abcc28e2mr536131eec.1.1796673337636;
+        Mon, 07 Dec 2026 11:55:37 -0800 (PST)
+Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm48474699eec.11.2026.12.07.11.55.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:53:54 -0800 (PST)
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-To: davem@davemloft.net,
-	kuba@kernel.org
-Cc: linux-bluetooth@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [GIT PULL] bluetooth 2026-12-07
-Date: Mon,  7 Dec 2026 14:53:45 -0500
-Message-ID: <20261207195347.2245531-1-luiz.dentz@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 11:55:37 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Yudai Fujiwara <yudai@ikotaslabs.com>,
+	Satoki Tsuji <satoki@ikotaslabs.com>
+Subject: [PATCH net] sctp: only roll back unused implicit associations on send errors
+Date: Tue,  8 Dec 2026 04:55:16 +0900
+Message-ID: <20261207195516.1108605-1-ryosuke@ikotaslabs.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,151 +104,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following changes since commit 4fe38719e6738feaa90486e36b0790dd5d960a96:
+An addressed send can create an association and wait for send buffer
+space with the socket lock dropped. Its peer transport is already
+visible to other senders. If another sender queues a record before
+the creating send fails, rollback tears down an association that can
+still have receive events on the socket. With message interleaving, a
+peer can also deliver data before the initiating send copies its record.
 
-  Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_pcie_get_mac_access() (2026-11-20 10:57:23 -0500)
+Track the send calls sharing an uncommitted implicit association under
+the socket lock. Pin it across their waits. Once a send queues data, a
+receive accepts a data chunk, or the association moves to another
+socket, no pending send may roll it back. An interleaved connect wait
+returning -ESRCH leaves the handshake to SCTP, even when the waiting
+send did not allocate the association. This keeps a completed handshake
+usable and leaves timeout handling to the state machine. Otherwise
+leave rollback to the last unsuccessful sender and preserve a shutdown
+already in progress.
 
-are available in the Git repository at:
+A first-send EFAULT after I-DATA negotiation still removes an unused
+association locally, preserving the socket error and any COMM_UP
+notification already queued.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git tags/for-net-2026-12-07
+Tests on x86-64 with KASAN and lockdep covered overlapping sends,
+incoming data, handshake expiry, peeloff and the IPv4 and IPv6 SCTP
+VRF selftests.
 
-for you to fetch changes up to b8897792d795f804fd2ae4ebda050aa26ea99485:
+Codex assisted in finding the race, drafting the fix and testing it.
+Claude Opus 5.5 and Fable 5.2 assisted with review.
 
-  Bluetooth: 6lowpan: unlink closing device and protect RCU lookups (2026-12-04 11:05:55 -0500)
+Fixes: 4f0087812648 ("sctp: apply rhashtable api to send/recv path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+---
+ include/net/sctp/structs.h |  5 +++++
+ net/sctp/associola.c       |  3 +++
+ net/sctp/socket.c          | 44 +++++++++++++++++++++++++++-----------
+ net/sctp/ulpevent.c        |  3 +++
+ 4 files changed, 42 insertions(+), 13 deletions(-)
 
-----------------------------------------------------------------
-bluetooth pull request for net:
+diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+index b21f23b73..6895c533a 100644
+--- a/include/net/sctp/structs.h
++++ b/include/net/sctp/structs.h
+@@ -1891,6 +1891,11 @@ struct sctp_association {
+ 	 */
+ 	int sndbuf_used;
+ 
++	/* Senders that may roll back an implicit association, under the
++	 * socket lock. Once cleared, outstanding sends cannot roll it back.
++	 */
++	unsigned int initiating_sends;
++
+ 	/* This is the amount of memory that this association has allocated
+ 	 * in the receive path at any given time.
+ 	 */
+diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+index 4521be3bd..9a7132a2a 100644
+--- a/net/sctp/associola.c
++++ b/net/sctp/associola.c
+@@ -1091,6 +1091,9 @@ void sctp_assoc_migrate(struct sctp_association *assoc, struct sock *newsk)
+ 	assoc->base.sk = newsk;
+ 	sock_hold(assoc->base.sk);
+ 
++	/* A send on the old socket can no longer roll back this association. */
++	assoc->initiating_sends = 0;
++
+ 	/* Add the association to the new endpoint's list of associations.  */
+ 	sctp_endpoint_add_asoc(newsp->ep, assoc);
+ }
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index e97eb78e2..15cfeda19 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -1842,17 +1842,24 @@ static int sctp_sendmsg_check_stream(struct sctp_association *asoc,
+ static int sctp_sendmsg_to_asoc(struct sctp_association *asoc,
+ 				struct msghdr *msg, size_t msg_len,
+ 				struct sctp_transport *transport,
+-				struct sctp_sndrcvinfo *sinfo)
++				struct sctp_sndrcvinfo *sinfo, bool new_asoc)
+ {
+ 	struct sock *sk = asoc->base.sk;
+ 	struct sctp_sock *sp = sctp_sk(sk);
+ 	struct net *net = sock_net(sk);
+ 	struct sctp_datamsg *datamsg;
++	bool pending = new_asoc || asoc->initiating_sends;
+ 	bool wait_connect = false;
+ 	struct sctp_chunk *chunk;
+ 	long timeo;
+ 	int err;
+ 
++	/* A send can drop the socket lock before it queues its first record. */
++	if (pending) {
++		asoc->initiating_sends++;
++		sctp_association_hold(asoc);
++	}
++
+ 	err = sctp_sendmsg_check_stream(asoc, sinfo);
+ 	if (err)
+ 		goto err;
+@@ -1925,6 +1932,9 @@ static int sctp_sendmsg_to_asoc(struct sctp_association *asoc,
+ 		goto err;
+ 	}
+ 
++	if (pending)
++		asoc->initiating_sends = 0;
++
+ 	pr_debug("%s: we sent primitively\n", __func__);
+ 
+ 	sctp_datamsg_put(datamsg);
+@@ -1937,6 +1947,24 @@ static int sctp_sendmsg_to_asoc(struct sctp_association *asoc,
+ 	err = msg_len;
+ 
+ err:
++	if (!pending)
++		return err;
++
++	if (asoc->base.sk != sk || asoc->base.dead || !asoc->initiating_sends)
++		goto out_put;
++
++	/* A send returning -ESRCH leaves the association to SCTP. Otherwise
++	 * only the last unsuccessful sender may roll back, unless shutdown
++	 * is already in progress.
++	 */
++	if (err == -ESRCH)
++		asoc->initiating_sends = 0;
++	else if (!--asoc->initiating_sends && err < 0 &&
++		 asoc->state < SCTP_STATE_SHUTDOWN_PENDING)
++		sctp_association_free(asoc);
++
++out_put:
++	sctp_association_put(asoc);
+ 	return err;
+ }
+ 
+@@ -2031,7 +2059,7 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+ 			sctp_sendmsg_update_sinfo(asoc, sinfo, &cmsgs);
+ 
+ 			err = sctp_sendmsg_to_asoc(asoc, msg, msg_len,
+-						   NULL, sinfo);
++						   NULL, sinfo, false);
+ 			if (err < 0)
+ 				goto out_unlock;
+ 
+@@ -2066,11 +2094,6 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+ 
+ 			asoc = transport->asoc;
+ 			new = true;
+-			/* sctp_sendmsg_to_asoc() may release the socket lock,
+-			 * and the new asoc can be peeled off meanwhile.  Hold
+-			 * it, and free it on error only if sk still owns it.
+-			 */
+-			sctp_association_hold(asoc);
+ 		}
+ 
+ 		if (!sctp_style(sk, TCP) && !(sflags & SCTP_ADDR_OVER))
+@@ -2091,12 +2114,7 @@ static int sctp_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
+ 	sctp_sendmsg_update_sinfo(asoc, sinfo, &cmsgs);
+ 
+ 	/* Send msg to the asoc */
+-	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo);
+-	if (new) {
+-		if (err < 0 && err != -ESRCH && asoc->base.sk == sk)
+-			sctp_association_free(asoc);
+-		sctp_association_put(asoc);
+-	}
++	err = sctp_sendmsg_to_asoc(asoc, msg, msg_len, transport, sinfo, new);
+ 
+ out_unlock:
+ 	release_sock(sk);
+diff --git a/net/sctp/ulpevent.c b/net/sctp/ulpevent.c
+index 8920ca92a..34bfd13d0 100644
+--- a/net/sctp/ulpevent.c
++++ b/net/sctp/ulpevent.c
+@@ -742,6 +742,9 @@ struct sctp_ulpevent *sctp_ulpevent_make_rcvmsg(struct sctp_association *asoc,
+ 	sctp_chunk_hold(chunk);
+ 	event->chunk = chunk;
+ 
++	/* The receive event can outlive the initiating send. */
++	if (asoc->initiating_sends)
++		asoc->initiating_sends = 0;
+ 	sctp_ulpevent_receive_data(event, asoc);
+ 
+ 	event->stream = ntohs(chunk->subh.data_hdr->stream);
 
-Core:
-
- - hci_conn: Don't leak hci_conn when dequeuing its create command
- - hci_event: Requeue failed name resolutions
- - hci_event: Use the fallback address when no Local RPA
- - hci_event: Disconnect if the encryption key size is not valid
- - L2CAP: Don't lower the MPS of a credit based channel
- - L2CAP: Fix deferred LE channels being disconnected once accepted
- - L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
- - L2CAP: Fix leaking sockets released before their channel is deleted
- - L2CAP: Don't offer deferred channels before security is met
- - MGMT: Fix Read Advertising Features hiding instances
- - RFCOMM: Reject listen after socket shutdown
- - RFCOMM: Close DLC on TTY registration failure
- - 6lowpan: publish netdev after registration in setup_netdev()
- - 6lowpan: unlink closing device and protect RCU lookups
-
-Drivers:
-
- - btintel_pcie: Clear bus master before freeing DMA buffers
- - btmrvl_sdio: Bound fw dump count by memory table size
- - btusb: free skb and setup packet of deferred TX URBs
- - btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
- - hci_serdev: Unregister HCI before freeing the TX buffer
- - virtio_bt: fix skb double-free when send fails
-
-----------------------------------------------------------------
-Bilal Yazıcıoğlu (1):
-      Bluetooth: btusb: free skb and setup packet of deferred TX URBs
-
-Cen Zhang (4):
-      Bluetooth: RFCOMM: Hold the listener across child unlink
-      Bluetooth: RFCOMM: Close the socket before transferring its DLC
-      Bluetooth: RFCOMM: Reject listen after socket shutdown
-      Bluetooth: RFCOMM: Close DLC on TTY registration failure
-
-Daan Bouwman (1):
-      Bluetooth: btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
-
-Dickson Wu (1):
-      Bluetooth: hci_event: Requeue failed name resolutions
-
-Enjan Chou (1):
-      Bluetooth: hci_conn: Don't leak hci_conn when dequeuing its create command
-
-Haoli Zhang (1):
-      Bluetooth: RFCOMM: hold port reference during TTY registration
-
-Iaroslav Voitovych (1):
-      Bluetooth: MGMT: Fix Read Advertising Features hiding instances
-
-Leicheng Xie (1):
-      Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
-
-Luiz Augusto von Dentz (5):
-      Bluetooth: hci_event: Disconnect if the encryption key size is not valid
-      Bluetooth: L2CAP: Fix deferred LE channels being disconnected once accepted
-      Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
-      Bluetooth: L2CAP: Fix leaking sockets released before their channel is deleted
-      Bluetooth: L2CAP: Don't offer deferred channels before security is met
-
-Maoyi Xie (1):
-      Bluetooth: btmrvl_sdio: Bound fw dump count by memory table size
-
-Michael McAllister (1):
-      Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-
-Michal Dzik (2):
-      Bluetooth: hci_sync: Don't make a periodic advertising set connectable
-      Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
-
-Mingshu Liu (1):
-      Bluetooth: virtio_bt: fix skb double-free when send fails
-
-Qican Ma (1):
-      Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
-
-Simon Mikuda (11):
-      Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
-      Bluetooth: hci_event: Don't report a cancelled PA sync as failed
-      Bluetooth: hci_event: Terminate PA sync transferred while not pending
-      Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load length
-      Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
-      Bluetooth: hci_sync: Write the default page timeout to the controller
-      Bluetooth: SMP: Check the key size against le_min_key_size
-      Bluetooth: hci_event: Don't keep the handle of a failed PA sync
-      Bluetooth: hci_event: Terminate a PA sync nobody accepts
-      Bluetooth: hci_conn: Fix BIG cleanup while BISes are still bound
-      Bluetooth: L2CAP: Don't lower the MPS of a credit based channel
-
-Weihong Guan (1):
-      Bluetooth: hci_event: Use the fallback address when no Local RPA
-
-Yuho Choi (1):
-      Bluetooth: btintel_pcie: Clear bus master before freeing DMA buffers
-
-Zhao Li (1):
-      Bluetooth: hci_serdev: stop write_work before closing the port
-
-Zheng Shuhao (1):
-      Bluetooth: hci_sync: invoke destroy callbacks outside lock
-
-luob87709@gmail.com (2):
-      Bluetooth: 6lowpan: publish netdev after registration in setup_netdev()
-      Bluetooth: 6lowpan: unlink closing device and protect RCU lookups
-
- drivers/bluetooth/btintel_pcie.c |   4 +-
- drivers/bluetooth/btmrvl_sdio.c  |   4 ++
- drivers/bluetooth/btusb_main.c   |  24 +++++--
- drivers/bluetooth/hci_serdev.c   |  44 ++++++++++--
- drivers/bluetooth/virtio_bt.c    |   2 +-
- include/net/bluetooth/hci.h      |   2 +
- include/net/bluetooth/hci_sync.h |   1 +
- include/net/bluetooth/l2cap.h    |   3 +-
- include/net/bluetooth/rfcomm.h   |   2 +
- net/bluetooth/6lowpan.c          | 142 ++++++++++++++++++++++++++-------------
- net/bluetooth/af_bluetooth.c     |   6 +-
- net/bluetooth/hci_conn.c         |  47 ++++++++++---
- net/bluetooth/hci_event.c        |  56 +++++++++++++--
- net/bluetooth/hci_h4.c           |   5 ++
- net/bluetooth/hci_sync.c         |  69 ++++++++++++++++---
- net/bluetooth/l2cap_core.c       | 122 +++++++++++++++++++++++++++------
- net/bluetooth/l2cap_sock.c       |  49 ++++++++++++--
- net/bluetooth/mgmt.c             |   2 +-
- net/bluetooth/mgmt_config.c      |   8 +++
- net/bluetooth/rfcomm/core.c      |  23 +++++++
- net/bluetooth/rfcomm/sock.c      |  43 +++++++-----
- net/bluetooth/rfcomm/tty.c       |  54 +++++++++------
- net/bluetooth/smp.c              |   2 +-
- 23 files changed, 552 insertions(+), 162 deletions(-)
+base-commit: 13781efe819fdb9a5f5b786f7711214566dde6f0
