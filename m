@@ -1,61 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658172;
-	b=pvZerKJHlm99Y5qW+MYuHEOeQO5BAdH6cpB+UpPiCEd9XcdiwKSaPckUjb7vgKTJVTQr
-	 4sju/J2FR08rcAQoO0G96qyzOv4WXw0dOHy9/v0XhJw6GOyUIYSjDbTNsk2cKk7eVrShp
-	 LEcl//8QidCVxdzBZSuepUXR1Hxwajqi921BAuEcmpFrw7s91SZPMhvI0cJgRIePOAeiX
-	 Pm2/f20vNxcPpQaIisJK5xDn7xwb36T9OwDlBEI9pvvnISzRpWaOgo256F8PzOsQjwzZ1
-	 eNt+EDSjA+BaYgaBZKKbllpSeBBxPprf9/FbOpa+B2Z1vPG0U6hmRb/uC5VMPSg459w==
+	t=1796658318;
+	b=il9aZk2X+pBEuHQO6LlO2BJ08vRnNNF3b+6M0rYnEWjpi6DgUX4yzzT+NQCeFHdo3USH
+	 /4oU0QmiVb3KRiu4720PFk9HyqI5HB8ABUUVLewNWsiflBJlmZ/cNh1HDuaH4aCqwsQwE
+	 v11W/geWj8i5bS2913Zx+EtvhwYo5Bd3wzfNd7EkKbdFaAiHbQgsx9WPxEpz5Dquf5MdF
+	 grACC5/b7bLp/q7XDnVggr0yRE37/uAQAX67lclBzqba9dzZnqMpXx+0OcQkefztqe9pF
+	 qCR/HB/4shdnTSeLim4cvvJGMvWTNaeMsMI/4MvK5luodkiVAKMempVadr0WyPh/uZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658172;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=Ucg74K62Q26AdGCCd0Ph17h+EUO4YsQn/9zlfLMycLTaRD8JzZ47OqywAVZ25xbE77kT
-	 fFBpya1KTjkfOg/Fzgw/nKpB7m7dz5YMSWFzZjCLi/Pm9CYdmnMycXDerO0Q5D2bCdH1a
-	 95VZvAFw48To86TbcZu9wAJmq5RqifzbzY0/ZzZExEU7sDTFglOv+rne7cSeUi4SRFsoE
-	 ftpzPVj2FPxg0gy0Hu+BkdCTMI7arHLBcOxLappZ7HMehb9IVxgXmV0t2f3hlrWNjM9qe
-	 qKZxbXlTsG7IbjARoLsHwyOxVsZGh1RzZ9yQVfN3/k8aIXTUsu5SRQ5fRFrPxEjfFvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658318;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
+	b=ejvgovjNhccXdJR2d83FrgZohvD8/EjWJPOBkPdTOjERcPucfquizty/G8aiNStSmp30
+	 lF6jp4QnxHs82xYzNkZCQuSmF3gl1kZiDnSwq4PuPlKIPslhxCC1KQ9oJm9xer0Is0Gxx
+	 svWnjBAu6RG816K77+YbcfCuJWS6OSK3xNTjwxQ9RPv1QmxUEJfwjo0ga83veA/p7w8rg
+	 5ti8vJwm43fOsS8xPxQs0+mE+xHM5UUZY0XjcZlQEiCaG0dekiiIFfe18sfl0T50idDBd
+	 v5HnY/6q12ywHQIAjZ/Uy9qhmlzKM+naAqzCHiSxFHATWAOztrPK6BjsWzbXcl7FGBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRlzsz0H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA42A606A32D;
-	Mon,  7 Dec 2026 15:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5CE606A326;
+	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRlzsz0H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455651F00936;
-	Mon,  7 Dec 2026 15:42:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F96D1F00936;
+	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658171;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IRlzsz0HNVWCXEbJlMAQH8ljZC/D2YZ/qbwvOy6U0j/qhXx6C7RAIRbNhu6GEgpb9
-	 Bcl+3ETrgRLCIz5uHLQa/LtqDO6r9+XFJ8lEsNDg+bitB8XRpRQzTnK+g2KSmU+JlN
-	 k4P31FjZDGfWNRzuglqG9pUe+1oGyFh5KYCNxD+9YZx729+kxvdsyv7k2td/RSQOLH
-	 //ALmpzdIdcg2prsapWG132TGw5cjMq2C0L9wr+8fGkvMw8H2KmEQvcA5SFqVlFthS
-	 W6HOE5bi6Y8c76BR8HaIoPQ+lEq8v2h8x6+XoQ+8yTUu66IwC2r1FOfKRYiuKRqyfB
-	 sTZH21Xo98XFw==
-From: netdev-bot+sinfo@kernel.org
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH iwl-net] ice: map 200G PHY types to a media type
-Date: Mon, 07 Dec 2026 15:42:50 +0000
-Message-ID: <179665817086.3307.11705886694527164035@kernel.org>
-In-Reply-To: <179665804477.1184304.5098156870738807181@gmail.com>
-References: <179665804477.1184304.5098156870738807181@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796658318;
+	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SJcMkBJ3Hl++VriUXoEdm25qW6TL7/cNo/GwuSvkM4ZZSWDKWakx6wAagkI3+EDYO
+	 EreB91GMQjwmDXNtogdY+O9O0Jxd+pmyHPzoqO/GclSWtJmT+9dJqfoJ2jL8DXoLit
+	 ZWt5W7+S8gFZKDvPp6LnLFJm/D/lYBEMJRA7qyXW+xsaNFsd/jv36kcDx2CR87nOV1
+	 fJlTRG8SdH7Sd7ajim/f91J/8kioeAg0xpdYiSkbMiFJLHAYZbIOmZSXk0C9C+JLYf
+	 fQOA3O9sXRZ8o/nJeelAn54QnCspJvGTN8U6YCFsD+eKHoNU4Z5B3GCj/HLlaTvyhl
+	 NZo+o3I4gKsNA==
+Date: Mon, 7 Dec 2026 09:45:16 -0600
+From: Rob Herring <robh@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH 1/5] dt-bindings: net: allwinner,sun8i-a83t-emac: Add
+ Allwinner A733 GMAC210
+Message-ID: <20261207154516.GA497239-robh@kernel.org>
+References: <20261125130613.4191841-1-alastair@d-silva.org>
+ <20261125130613.4191841-2-alastair@d-silva.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,30 +68,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125130613.4191841-2-alastair@d-silva.org>
 
-Hi!
+On Thu, Nov 26, 2026 at 12:06:09AM +1100, Alastair D'Silva wrote:
+> The Allwinner A733 SoC integrates a Synopsys DWMAC 5.20 (GMAC210)
+> controller. Unlike earlier Allwinner SoCs that configure GMAC in a
+> shared syscon, A733 places the GMAC0 glue registers in a dedicated MMIO
+> region, so model them as a second reg entry rather than inventing a
+> syscon node. A733 also omits a power-domain wrapper, adds a second
+> reset, a PTP reference clock, multi-queue/LPI interrupts, and uses
+> 5-bit MAC delay fields in 180 ps steps (0..5580 ps).
+> 
+> Document allwinner,sun60i-a733-gmac210 with snps,dwmac-5.20 fallback
+> and its schema constraints so A733 device trees validate cleanly.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../net/allwinner,sun8i-a83t-emac.yaml        | 136 ++++++++++++++++--
+>  1 file changed, 126 insertions(+), 10 deletions(-)
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Based on your "dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 
+MSI-Lite0 clocks" patch, this one is not complete. Though that one looks 
+suspect as your bus or interconnect driver should handle bus clocks 
+other than the ones which go into the h/w block.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Also, I see a v3 from Jerome for the same thing. Please coordinate your 
+work.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Rob
