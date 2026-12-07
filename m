@@ -1,92 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657643;
-	b=N5cClEWgtPN1KSpKNMwvyyn0i//cm6e9IkPHKFD3nsHc1dY72xVCS2TcAyDH5KmX1Dcy
-	 A92ncF0RrjImMakfzRGgFgn2FwxPFRE7OHHQwKvT9JRt4bKgzbkKa26Bb7s7vyZJTxiEF
-	 Yaele61tjMIr7wpCLVjYDkdgQTZyZkA9S7m7eXM6elm18Ns8VNaLbqIIC0/NA50MC0XVf
-	 TT3M9nwxm+Cq+TqGo29xml1DUxncr3oApHU23rmeroJYxfmwZC0e+jWxpbKbYbIdwPWQd
-	 B09seXIdAhgnMCACgl8FE1Z5ALCldzUAILKzV9WmLGe1XU0vXTUUgXQbR8KTM613Iwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-	b=qJJxXl/DsFk7sgYpxmYLzdXMQscOxJ80qM/paTU/TOlP06AVL/Te+CxYuK6as56ZqIVe
-	 whchG469U0g/q1P/+G99BX9EK1ccbx5jCQWoJbfkCzThF7Lj0NFE0B73RIUSRxnNy8sd9
-	 GFTP8X5em8LI/y8PC53owUc5UmCaKkEk2rjtD26MYhTElu+UWeaRVwsigsTIs6I3XPnhl
-	 NWga4AMCn7UJUNz/jJK4gJXciOPlXbE0Z9iYKCnKZxnBIFnIyxD91SyGrE/ochIGOA6do
-	 HmYsIJ/aGpqfCPA8qvTOE97pks0KFDOES8mRAKzdMJhdy8T9xilkc8M1ojnpONWJKtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSsv060Z;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796657730;
+	b=X/N5mx8sgrz3A9dqfTBMU+3/bzX5dvoEhpFJ66vZGUaLb2TtFy+sIJZmU4K5xwhAQzas
+	 FfAN7jgC/Ijxn05NDCKh4A2ohB534uH2dg0nj1hdO6LlVZuhL4f9JwTSqNpTM/CtxqfJK
+	 CLW0wf9qUu9pTRF9CWzhnaOpi+F83JeLIaw5XdqZdArSf1RIoLxU5p/1F9EjsNIjjhsFu
+	 YxxNV0y0085zuw11sv9NiQcKKtakwiwKUBd1UTYjqG/BvDCa43BkcVz5JRZcmTC2hu/NU
+	 NGaccGepdwN3OggK+wV8+wLY2ztPJE5n2iltMkvUiNwItHySwd01R3puHDnNz1UE8Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657730;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	b=0FsuwCbFhBFD2Wzqb9nWRFI5k5iRBHWGLM2YrCFsZYp73XNIc3fj925CMci14N3S/F1G
+	 K+/Kb9xHjLDQYQ6egJKAdZEBLr7v0BfwOeGE3YzYz7x1S65cgAu/b216mGXXLActRWkS1
+	 gI8mTtf+IB2fAxc0lzX01gVSxGVtxqjFEbfC1wsuJ8t2p1A215qs3l6VIR8q2YPfSwQWE
+	 k/zhN3MaPWdYlzLZoGEbH5BPqKeA4pb8BtkNIE+gbz8CAjaKEvPgft2j/F+fx/eJwiDnl
+	 Lq3VBmRPUWQDcN3U6h3fNciWoddu6pcCa7HU4xjz9ey5oRwsiK2stW85vahVJQPxIhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwlthmf+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325CF606A33E;
+	Mon,  7 Dec 2026 15:35:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pwlthmf+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796657729;
+	b=IovelQQpOG6mjnBiGQPFT5ZqFk+DZdLben8KzMsePu1ogMB5TPlqa7cFehkipUUYKbEG
+	 u6NtchDmOh9h0CzUYazZTmwv8uW+ersKcu9OX5kW4gs7a+D8Ctn9pJjf2UtDsJxbpg3aK
+	 TSpwkmX+kNzsVVyQ1dDJR5bX8LxR8CflBJRZeMCPnlnDUG+S6oi6Eil9jLd2pacexAwP+
+	 ht5j2O6Ohk3pe0MOlNj+mRtmWvGrGI1qZcsiX97GulGGxkZScoDqsQVhK9dICygB+st2I
+	 wWm7+GQ5ZSgjyPpVSn3BFJ5iCs81dcaMMSQLorm0mc1jaly2vs+9EybjG0gMuk21BMg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796657729;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	b=pphPBuJrJ8x5yL34gr1/Fd0ndyQNKMt9Tq+94GoSkvep47o+gKoFKBzl/yNvqDNwXWQ3
+	 4Q1HagfVfqW2JvqSpuhf6qFUxe8ydBflEu8HCV5c/APT63HyRyWXlkpGNQZRg+0TH7So4
+	 j8bBpJ/FAkBQEb87M6Kq7g6IGW7ze+oIMAvjyyJ47oW1J52Qbv7JQ5wiGH9dpk7xCrW2L
+	 g7cu5rvp1jjAWVrQVrK9y33YVatYCpKqaOTLzJnFOqV/7Z5c5vYZRDtOCiciLcMsmLj47
+	 mvtIObTVOffcam/8gdW7qagDpImstLswigm7F2BixrGx2NP3FyW7ysb7zGwX50ssyvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B28A606A33D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 15:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B28A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSsv060Z
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1129317b3a.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 07:34:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657642; x=1797262442; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=gSsv060ZNXTnBS/4lQc9+3/9+pu0OXEGqsdTVHMlAG3gi0/SGrGqcow5VtdhpF+cW9
-         B1sFuk/JOdv94kttUTwcMq9RdMCAwDe6GbcYpiLrn1eZbscouv8lHenInL1Trwe5H/ZO
-         krJqsRIBzB3HAp6Zka8xJvoUe93GCOzQhUs9w3zIaI5AqJWgFeLgOpAYFs1fQBhc+UTW
-         13R6JP8kqo+Cim8qCbeOLZLH5fwYfunj7ueoOS7EYzYVN0aUyE0oa/CqTjjk+D+E227E
-         SP0RBUl8WhcnNs36l3/TKRhfEasmkizHFNWIiWAzEFXpf5K+ui7oz3NFs9jJlDRm2a8e
-         G8qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657642; x=1797262442;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
-        b=1KJiGuYcao5BorltjSMNR5KL6TN+NeoAbJbQ/NTO1+eUYX/v218qigx0wju5tt5HDY
-         xjZzfy63x0HgL4DNfWRKX+je9ujYX0wyCFdcTKWWNkaxiFKixTpYsGy5r5cSUG0poyRP
-         rKlzmAlc+srKJx07EkQeDBzeP3kexQFWc2rmyQCasYBjVSL1hVncY6nVWiPcv+0Wg51l
-         jlYgygDL9eYv4BDcxXv7C4duYjXrrodH23AaR9xK8WsrSqLLy90QZ7czbcR3MU4mA/Ng
-         2yQ8x+Km4Tgr6i4Mt+SGzi3BCXa/Zc6jeSZi2ioCWZLdFID2cOO1lyKpbogIOxCxIS+t
-         /Xlg==
-X-Gm-Message-State: APuU4Z/PhRidrlsuyFFFnd5HZkodMVj8+gtXxDzBYadbPgeQXd4hfePb
-	jkihhoBOAdPEw7gRUIu2E6JyIb4bp0i/k9mivwltTxNzukVGW2XYNFp1
-X-Gm-Gg: AZFdTZfUIV/k8ltt9aaJlUOjrwErery8Dpp0b4hTnG2waw3qFB/u3jJrgCUGl+4joWG
-	Ne9nn1jWq7HJbRtwOe28hhtGUS+3CDO/89knJ56gMikHHTiQalwgMeAg0ted2Lpz43RjSQvAJI9
-	x+OiGWoDrg656htC9a912MfONMryuy0HWYUq05KqH40/szcpbPG4Dzr0MgoKg0x45XEc8mnNM6L
-	nzqPubQIEHJJGmVuxis/G4HMQB+H83pGP0YPgBHUYcnA2e9SkiSfwzzsPIk4qHzP/IwekMtZ6n1
-	Kswx8Dmb5EB72jqcJ/V3qfJByghVTwLAYEffqWo24ywnfDxxc1vm2oA4Cm3A0WPHnYyR1V+ss1y
-	4zVeif+6g9IVwAv2DH9pzwfeE/jVKWAaJH3+Gui26FaXeYqI+FKlHwmVmIlkSKanI0km/rszKlj
-	hg6z6noTEwwU4vcN+anEcnmG8a2G0iQ5HrBKk5U+rjJo+zyayArDxUwDb8QkAEjruEDBj1ZOWDk
-	wLf8uvMk65q+CUVnoz5j4o/+FjQnPYf6Ky0PqHmW8tnaI1iwsMHcsZKz/gmTr9p18STHvMit0SC
-	ZLF7SCvzV8cf4BCidBOegke5ssUnK2LwapG/Z6wb
-X-Received: by 2002:a05:6a00:4fd4:b0:8e2:1e8e:26de with SMTP id d2e1a72fcca58-8e21e8e273dmr2723722b3a.6.1796657641710;
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm6209542b3a.22.2026.12.07.07.33.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
-Subject: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
-From: Alex Guo <alexguo1023@gmail.com>
-To: "Chester A. Unal" <chester.a.unal@arinc9.com>,
- Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Mon, 07 Dec 2026 15:33:55 +0000
-Message-ID: <179665763555.1182088.8020433850367911296@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 3EF701F00936;
+	Mon,  7 Dec 2026 15:35:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796657729;
+	bh=PKRSApU85atUBzwEqtjN/RIe4A4YAMl2BDSOEKpuEvI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Pwlthmf+b4+LyJxZphCVOYs+XqfRrH3SdHkMFpLjSdJ5XJrmA4AmFQj3PhvLA5lIO
+	 f5uAYKCMy7TTH+Pm8YAWT3oGNm0OYrtJHknfZ0OTaF7cBjtcytiEcLg5/HbYfmMbw5
+	 H83jYS/GYBrQd44rCUk8onGtlZ+cLZwuTDBKdmslp4MLDiInhT+Cm0xEr7lQH/ZscI
+	 PCL62ub3qwRL+FfMYc8GLv2gGFxPU5suWjYSbXNvrqXq0mPbR1fvldfctRviu4z+f8
+	 4xnMCqlmp+tv5woy/mhYMij1qYN0xmr/FeOP5kLtTXr1gSEBHHMFuzT4MuJzp4ngkk
+	 J/gp81ySTwdDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 94E7B50DC3;
+	Mon,  7 Dec 2026 15:35:28 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:35:27 +0000
+Subject: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,55 +81,90 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-smc-mr-v2-1-84586876eece@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAD7SFmsC/yWMwQqDMBAFf0XeuQFdSYT+injQuNUVTCWrIoj/b
+ mqPMwxzQjkKK97Zici7qHxDAnpl8GMbBjbSJwbl5ArKK6OzN3M01nYl+d5Z1xZI8RL5I8czqhF
+ 4RfOXunUT+/W3wHXdoECRTm8AAAA=
+X-Change-ID: 20261207-smc-mr-55b32cd656a1
+To: dust.li@linux.alibaba.com, alibuda@linux.alibaba.com, 
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: pabeni@redhat.com, linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, 
+ kuba@kernel.org, vulab@iscas.ac.cn, willemb@google.com, horms@kernel.org, 
+ edumazet@kernel.org, netdev@vger.kernel.org, guwen@linux.alibaba.com, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796657727; l=2138;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=x7TVtBoS7zuG47ZjcL3vxDh92s1Zwy7nnAqv1esVPZw=;
+ b=ZVT+XJ6zXapBvmzpXTuWGF47uzM7Gwb1zVBC209d2J9UejO2iu1WgUE7mSL+c5dKT1KWKZ4bu
+ YQ84/lJRWvEAa/q9L8ExTbTAn/6x4OUsBQ/nCXRBcAudjyBxvJOV1ZJ
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-mt7530_port_fdb_dump() walks the whole ARL table and reports every
-entry whose port map contains the port. Since MDB support was added,
-mt7530_port_mdb_add() installs multicast groups as static entries in
-the same ARL table, so these groups are also reported through the
-unicast FDB dump.
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-This happens whenever a multicast group is offloaded to a port, e.g.
-with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
-snooping: the group address then shows up in "bridge fdb show" as a
-static FDB entry of that port.
+When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+smc_ib_get_memory_region() returns -EINVAL with the memory region
+still allocated and its pointer left in buf_slot->mr[link_idx].
+The caller only undoes the DMA mapping and frees the SG table, and
+because buf_desc->is_map_ib[] is set only after this function
+succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
 
-Skip multicast addresses in the dump, as done for b53 in commit
-d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
+The stale pointer is also harmful: a retry takes the "already done"
+shortcut and treats a memory region that was never mapped as valid.
 
-Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Deregister the memory region and clear the slot before returning.
+
+Found by code inspection. It has not been seen triggered.
+
+Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
+v2 is Wentao's patch from November, resent with the review comments
+addressed, since no new version came:
+- Add the "net" tree to the subject prefix (Mahanta).
+- Drop the malformed Assisted-by line (Dust, Mahanta).
+- Say how the issue was found (netdev bot).
+- Add the Reviewed-by tags given on v1.
 
-Similar fixes:
-- d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()"): same
-  subsystem, ARL table shared by FDB and MDB, fixed with
-  is_multicast_ether_addr() in the dump.
-- 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
-  "bridge fdb show""): same bug and same fix shape (the seed of this report).
+I found the same leak independently and checked the fix. Compile
+tested on x86_64 (W=1, no new warnings).
 
-Other DSA drivers have the same pattern (qca8k, ocelot/felix, netc, dpaa2
-switch are separate reports); this patch only touches mt7530.
+v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
+---
+ net/smc/smc_ib.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- drivers/net/dsa/mt7530.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
+index daaa8a72da90..fa21d269196e 100644
+--- a/net/smc/smc_ib.c
++++ b/net/smc/smc_ib.c
+@@ -735,8 +735,11 @@ int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
+ 	}
+ 
+ 	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
+-			     buf_slot->sgt[link_idx].orig_nents)
++			     buf_slot->sgt[link_idx].orig_nents) {
++		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
++		buf_slot->mr[link_idx] = NULL;
+ 		return -EINVAL;
++	}
+ 
+ 	return 0;
+ }
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index d5a199293f78..c89c8e7334ba 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -1776,7 +1776,11 @@ mt7530_port_fdb_dump(struct dsa_switch *ds, int port,
- 	do {
- 		if (rsp & ATC_SRCH_HIT) {
- 			mt7530_fdb_read(priv, &_fdb);
--			if (_fdb.port_mask & BIT(port)) {
-+			/* The ARL table is shared by fdb and mdb entries,
-+			 * only report unicast addresses here.
-+			 */
-+			if (_fdb.port_mask & BIT(port) &&
-+			    !is_multicast_ether_addr(_fdb.mac)) {
- 				ret = cb(_fdb.mac, _fdb.vid, _fdb.noarp,
- 					 data);
- 				if (ret < 0)
--- 
-2.43.0
+
+
 
