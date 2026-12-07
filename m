@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672121;
-	b=5AQb3C1enak06fhOxx6JGR2eemcPYkGiDsNyuG6lVfKoOIc60m0r8iOoEfIusJiPFOKg
-	 GLpdipfHqJfKeh52o18X3UW1kLfze9YmgzzImRP1Ed1Ake5CzAzK13nmcDdENZwol+aCL
-	 UvO5aHxpXAz6vG+7lzJG1ygchnCKFtDxNMAWScChx1O+iAmXfcqs+nekTwJLAa7sLqziE
-	 FybGj8nTjGeK7VDa/CeOg55jGZ50TI+lZ7B1LaTlB8cCU+X8ddAIXuS9RKV3hnq4SPAq7
-	 9TAB1gZtJ+yOSImrSwAy8tmL9szq6DaBxYNZSBGtpUCOoX4va+hzKTvrVBdW0Ul0/5w==
+	t=1796672144;
+	b=W3HdbVEdriuR+njCifS5bO7kn9KJzKy+g2vC9td5d3MZXGRfezB3Fyxzr3wpIIaQZvzP
+	 srdVyUzNhGAtqvFTgqcz1UAD7ZDhgI8eJStm3PdAX0+kwvftktzzdBs7yU4BHTegYy6Ky
+	 19nxc0K7/yUY8F1SbIrWQUku1AQkJ5czIjczMbpqstrAg8tWkMsuF/T5n1vkRwnZQGBYO
+	 VybMEnymKxlj3SD3RajnrmTHbslK1BiQfZngFa8HxKzJHFc74nr+zZI/9q9HxJSVvfuS0
+	 nDu6drpOWrPozL49yHsSuovtyTRmL4O6APk4WgqOsdj8BNQYE8dQqb5jq6kx7GSXpFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672144;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
-	b=KP85fQh8yYBaGKhQQ0jBl9AeIm15z3ZtCX5mQqJdcSxOqs/oceADj0TB/BdxD4Y7pNK7
-	 sns8P/2RYXlkRtT59T73ZI6q1OJkMH/i/x5dd+SlxHmBHKSjSIrNMUVO6e9I5P8a4cILQ
-	 /2HMwUJ0qebUtxSJWO1vqWkrmWFNNZTADRnziiEJKjJrYQD1gmVt3HtPMPkoD6v3UCDfk
-	 YP7wYwgHkPAxGk3y2XvpIhZbUzj1pNotBoeGCkJTLm2SMyb9QOgTiz9Jv3mukWWBVJvtY
-	 9yQsTFFNH1ObWx0Ve2k6j/jOb11APARXP5xzZlfGPDHDCPPlpP8pKHXMekpq+8EkrXw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
+	b=xf1JURfMdU+w/Qur1FbMCFqNPTBdO0EacTWJEoN/fF653c7+YRIUS7izSRa4RDK9veiY
+	 qwUTm/AKsy2etGeBGVjqcbAM+NTL7LA1WVacPnWq14epA0TaSmW0wIF5YXvV6CFwR41bI
+	 ccDkwIszRKrw5z5DycXCQNt2hGKR9IWaMMeGvL+M6dILqbs5n1s5hg6CPVs/0eN0ZlZHf
+	 pyI4qaXCTWcs3hztLRJjZPMRfTdThd4g3PbbyTjcPWbi5jWiC1E7DCMzflUUN+BoxyC5j
+	 Vx3rX8Es0t3t+3znx8gqWMGJcxLZQNYOn1njhddSeD0EHcCAk7fPkSAtM+ksT7Q2ezA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KX0b89U+;
-	arc=none smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ju4uTv6g;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E87C606A680
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E87C606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1096C606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1096C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KX0b89U+
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-98301b325c4so985274241.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ju4uTv6g
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70b875f6f1fso3244568eaf.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:35:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672120; x=1797276920; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
-        b=KX0b89U+7xafl35g+GumVwUDYZtiN1w5RP4v7+yPiT5BfiT5YNhasEn77mgm/lTJ+o
-         qVD3PsRjSoE2Bwaa9RPdxZft19MgQ2dXDbHmBYpUM5CsSVNX+bBtEHfIH22hrG1m4PhB
-         Gmf2xAB66GyNGzUUpd9Ij2idiH8zOGluof8ioFfrQgGCyiRw6Et5NUHcpniibS04yprC
-         SpOSndqHluRP0uNnjsN7+rg1RALAOlPDE7Ma5eIeYiOw6mNRk8yVScq5QybFzVn4NdKl
-         orDtaKarSctFzGJTx2tAkAb7O8GuXJ3068FEQ4d8l45g6xZba+WOu47hRKaHpg/wDppE
-         AkJA==
+        d=gmail.com; s=20260707; t=1796672143; x=1797276943; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
+        b=Ju4uTv6g7IAxKdhVY0BNoTIgjeIVG260GTrNCEvaYYglA24Ww/MwpNdT6U+1EJ9+vm
+         J80RP0+Hh8FHUq3KF2wlDwRGEyU/gsymxN2cVYadIgYtYf/Hh1XqvsT0OfRWMUCh3SfA
+         U3y290ohym3oGGcpO6Q2Xv5GSKARYj21SYkwDXmu3DAnxrlR8+S54LA6NaN+AUZ02Xp7
+         OXt6HEKSQJLSYTnwle8/hNLj7FVvWYhXbNlw+EiS1H94p/fNsjLCMSE7TmSMwlhSvlEm
+         MAAKQpkaY5An+f3SUyR9QpaADYAX9hXAurwu5vKqW49M675Ev9JOXd+nFORB0m54tRYq
+         97iA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672120; x=1797276920;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mClII07PExfyTjTo8sz/non2cv5mL0MBahmuvdPQm0M=;
-        b=OiPKNibFbfpL6NzWOewdB+BnyK4C4OH7cwPF0dfdlvFfykAFJzGC3nFUq7k1WLUUOC
-         VxPfqcLHWyFSybByybDCqTYu8a6DKHidlxHCWH7rrWZ9nN+RTCbCohoKWWrGOse3FXhM
-         HwaCNvo22WYDPo4kIwSzQiXxM6+dIViIsiKAko3khJUi3uS+iPcYtJqHevdxbTbTHmvh
-         PbSyWBCXDA9cLQAj9F50kB3lTnGEaKYzVAAay1kK5ZyH8DcusSHzVxyhV8IDslI7sXNZ
-         cPBObMJd37MGH1f/RtLzpGMIHZ/vQuutjekJdDUi7O565jWaSZv5z5psUqQyP9VcORPq
-         v2Iw==
-X-Forwarded-Encrypted: i=1; AL+hErERGweANVh2Bi2NjJhQP57HVfoi7gzpnCMhKJnnQG1XHDD0GXjGzOv04MrD1uuBP465CW9JbLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBlttq7v0F6wh8socFR1fTh7CnBobCKdT+jw91O5NAi5j6T6Cl
-	rLalCV8Gpv681MjF+mDo1VbYVLcXknkDlypdGkERtHrlqzlgIpKtQCEg
-X-Gm-Gg: AZFdTZdli5ziOxQo/8fVgvKW1qEgzU7FeM7GC+DncMfzI44ILqLR4GXHMaXOrk5Plro
-	tPOE0ZNDzn1r1n+QH7uQ6hd46jdxNrjLSLJc/uFIia2sxD7tBBrtdQY2fv4mJr+zKxekkbj4J7b
-	M0Q7lX5q7ij7qG9PFHxjz2Vff2KR77Hg8eC5Wjv0dw/MZ+OE3nh0rf/DJDAK48J20e9MFXZ2vXU
-	9ABe0cuGDxppsyvDeGemapxUEy0g+aj4ST7a3Dp1uwvyotJcn6k0UDCyOK5VMP/LNZ5X3gpMick
-	w/2jwctaQqifxVJ5uBqim0u0ePihEAvuzdHS1/EFv9N9UAoNFmRcGHc5xx80UnfYkvMK0UJ/XDI
-	UW9mRwAMiz7C9SdAzKHU/3NPX2IjyuKuqwiHZmz3xF/0+VLctyTRnWyRLp3dHgFLKkIft7Iekg+
-	Bd4wTTwZ+IkuX74V21qztsASDG+nsWzI8qYKxCSCuQZOIecb2MokQ6LIu0/xtmr6Dyc752MTJdj
-	g7MAH4CVzq58XjIHEAoKzZlH/qtbCTCctMXvOYiqXkdyLH6w+JFl8mdYiXfE9oHwDBslW8fNZzm
-	KuFqoDTesl3x3/z3J34ePxFlI3IE25ECRwH/HYZTRI29TvQ6TT9ZhIH7Og7Uv0ltl/ymiWxuHy3
-	D5XfuwuLCdlSZfldtLjFCBXp9dxUCqSDUzb6e
-X-Received: by 2002:a05:6102:4412:b0:7c1:5862:a97c with SMTP id ada2fe7eead31-7daec9085e0mr10179864137.37.1796672120221;
-        Mon, 07 Dec 2026 11:35:20 -0800 (PST)
-Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a1038057cesm288982241.5.2026.12.07.11.35.19
+        d=1e100.net; s=20260707; t=1796672143; x=1797276943;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=lqfQxmInWk/8FTHgme3jvXsSvY341Fvxj+RrTDoWmdk=;
+        b=uOOPUqFmvmu3JrxOQRHsgBSXX7wLwjrn8ZJOq1+hcXajOBkHde1NUYNoxGQJ6STQ85
+         ZH6UVreQRLRjYAzeS6/dq56sQWJ/36I28YZKHknyp77Mk9iFEgpNQS/Kn4tPGcBbcPW3
+         ig3EviYJSzY9TFnIbeKu/iPMEcvuBL2txYchJ7gTtcKEUuZezpOBuAYLgQMQJ9R9WmR6
+         wfDQLhoXmazMOUe/UtAHkqeORu/M0JkuT6Vw0LhGhNTW7bSxOALRxGGXy7WRDwqcAv7b
+         OA2/CBUnbDglEoByxpwj7FhwJhSDh8s/YkOjVojYS/c0YZWPkJa7lxEsS5zUAfu76q6U
+         XYrw==
+X-Gm-Message-State: APuU4Z/Rh5/y7PYpAvJ+PAGYTiGa5oCObsVDpaTek0cXXb9jstDgguGl
+	ETHKeRRFRbv4US/B7UBkrPmKROoICwqJIZpU0CVFwicPZY0kq+InEfWl
+X-Gm-Gg: AZFdTZeQgnb43qGQdUJT9aZQfhmzmJ6Uerg0emKLTDBgfcGz+SFooGF/m/g2eimkzXa
+	HjOODB2iCSx6IxqfwYeyOK75DPSUT5FAJ8z7mHiG5OnPDP8hwo7tmA+8ST7k2bxyLZVY+KPQQhj
+	orm95Akc3fP0MvreD4VWbndMWm1dM3SnnbEsF0HH2M+s9MRX0OC7O9FA5tX0ulMFPU3ubNA5UXc
+	wDffXpZwG8gP7c6MPsmyd9qXoIaX5RUkJOlwNetxKc/PRUpxfB2cVl93lGWCiiUlrJAqsJGlLLV
+	R1Lj0CWB0WwQMIxXnYvUAoU2CMvIgAmMYd2/Yx95IzttGewoJb+7m8EDP6Ct5h5cin4mPP/asnf
+	hX7eld0dB0iIWbYYlYqISAq9o0PX6ZlHYlwtS2ibs+j4fCQDyazM67uEHGV/tEN+k67SuU/V7A1
+	k3iWGnHdNVq3Ov/fVREB7xBQn+Cyqnq9o5Np+QexxmvIekHwuJ2oBev+v75Bq3BmL5zIM7F7O3M
+	FhvE0om8/RY+U2E9uaDWljZ1/vbyDp60Zkmf58cPk+UWyOL05Zw5ITbWpil81LCOZk7moGLVqvT
+	PzbT0xWCug1+sad/UWH+8hRSlS/0qpEomNBwTiMT7tu95mSTNsW2vT2EKj0oSXftwu4NsrgpOBU
+	SHpZyEWF5J9NBjrIXN3tOhuoSAlKKC5Y4ILvTLECjIXSOhwP3A/rIFQkr8lXFhHXNsQskn5lRpm
+	LIstU6teTRlqFCiphxaAGtfmQbqQoNj12SLSr7+rHLOP1KVBVaEOmPtV0=
+X-Received: by 2002:a05:6820:1611:b0:6f8:2346:cd8e with SMTP id 006d021491bc7-71bf20a9580mr9434484eaf.80.1796672143000;
+        Mon, 07 Dec 2026 11:35:43 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8313082sm11858944a34.16.2026.12.07.11.35.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:35:19 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 11:35:07 -0800
-Message-Id: <DNER3VMWJC47.2DQKI601HV96@gmail.com>
-Cc: "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next
- Mailing List" <linux-next@vger.kernel.org>, "Mark Severson"
- <gr3yf0x87@skyn3tlab.com>, "Yonghong Song" <yonghong.song@linux.dev>
-Subject: Re: linux-next: manual merge of the bpf-next tree with the jc_docs
- tree
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Jonathan Corbet" <corbet@lwn.net>, "Mark Brown" <broonie@kernel.org>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "bpf" <bpf@vger.kernel.org>, "Networking"
- <netdev@vger.kernel.org>
-In-Reply-To: <878q203nzl.fsf@trenco.lwn.net>
-References: <awhFZdaQIUEMbV9W@sirena.org.uk> <878q203nzl.fsf@trenco.lwn.net>
-Content-Transfer-Encoding: 8bit
+        Mon, 07 Dec 2026 11:35:42 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Mon, 07 Dec 2026 12:35:37 -0700
+Subject: [PATCH net v6] net: stmmac: preserve RX checksum capability when
+ offload is disabled
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,11 +92,126 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XSzW4CIRAH8FcxnEsDLF/TU9+j6QHYQWm7ahfca
+ Izv3nHtYeNJEy7A5PcnM5xZxbFgZW+rMxtxKrXstrSxLyuWNmG7Rl562jMllJVSGl4PcSiN1zY
+ MIfHxyNMG03c9DDyFfYjlp7QTnyTHbK02znsAxUjbj5jLcU76YFts7PN2SN4XpnbNuJZtSm278
+ TS/Z5Jz8dPRtCg/KJtDZz1EfF8Pofy8pt0wp05q6brHXUWuMJBBA6TO23u3W7hKPO521/cCytx
+ 7kzsv7l29dNXjriY3OkUdyMqC6e9ds3Sf6K8h18QoA6BKEdLSvdzGOuLvgT5T+x94DBU53ZNPn
+ 8to4XUPoLVy6JNzfeiFDSBs9kZGnaQz1GDCLn+1MVUqoQIAAA==
+X-Change-ID: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
+To: netdev@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Mon, Dec 7, 2026 at 11:11 AM Jonathan Corbet <corbet@lwn.net> wrote:
->
-> So I pondered on this for some time, trying to figure out what was going
-> on here.  In the end, I reverted edb9f53371e4a, so that Linus only
-> receives one opinion on what the minimum version should actually be.
+The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offload
+is enabled after programming the requested state. A zero return is
+therefore expected when hw->rx_csum is zero.
 
-1.24 is the right minimum. Thanks.
+stmmac_hw_setup() treats every zero return as a lack of hardware support
+and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
+then reopening the interface loses the saved capability. Subsequent
+attempts to enable offload are rejected by stmmac_fix_features(), which
+uses plat->rx_coe to filter NETIF_F_RXCSUM.
+
+Only clear the capability if offload was requested but could not be
+enabled. Keep calling rx_ipc when offload is disabled so that the hardware
+is still programmed with the requested state.
+
+Found while investigating RX checksum offload behavior on H616. Maxime
+Chevallier reproduced the capability loss on AgileX5, CycloneV and
+STM32MP1 and verified that this change fixes it.
+
+Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v6:
+- Restore the v2 one-line fix, following Maxime's review.
+- Split live-enable failure handling into a separate net-next patch.
+- Remove the Sun8i prerequisite; the fix applies to net on its own.
+- Link to v5: https://patch.msgid.link/20261125-submit-stmmac-rx-checksum-capability-v1-v5-1-5bb1a9e2cb9c@gmail.com
+
+Changes in v5:
+- Base on posted Sun8i checksum-delivery v3 and retain its always-on
+  checker while adding the callback's enable argument.
+- Apply unrelated features in the same request when a live RX checksum
+  enable fails; report the active mask to ethtool.
+- Recheck a previously failed checker before RX starts. Recalculate
+  features only when the checker's availability changes.
+- When merging the RXALL series mentioned below, apply RXALL alongside
+  VLAN stripping even if RXCSUM is refused.
+- Link to v4: https://patch.msgid.link/20261122-submit-stmmac-rx-checksum-capability-v1-v4-1-b729bef2695d@gmail.com
+
+IPC readback confirms the register state, not whether frames already in
+the FIFO or ring were checked. The live NAPI and FIFO transition is
+unchanged.
+
+Changes in v4:
+- Repeat feature negotiation after a reset-time RX checksum retry fails,
+  so RXCSUM is masked before unrelated requested features are applied.
+- Link to v3: https://patch.msgid.link/20261120-submit-stmmac-rx-checksum-capability-v1-v3-1-e9e1fd85f380@gmail.com
+
+The sun8i checksum-delivery fix for net [0] renames the RX IPC callback.
+When merging, keep its new name and body, and add the bool enable
+argument from this patch. The RXALL series for net-next [1] also changes
+stmmac_set_features(); apply the RXALL setting after the RX checksum
+change succeeds.
+
+[0] https://lore.kernel.org/r/20261122-submit-sun8i-rx-features-v1-v2-1-24a2564f6edf@gmail.com/
+[1] https://lore.kernel.org/r/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com/
+
+Changes in v3:
+- Check a live enable before reporting hardware-verified checksums;
+  defer requests made while down to hardware setup.
+- Keep a failed enable from blocking unrelated feature changes and
+  recheck the saved request before RX starts on open and resume.
+- Pass the requested state directly to the MAC and document the
+  callback's return value.
+- Link to v2: https://patch.msgid.link/20261117-submit-stmmac-rx-checksum-capability-v1-v2-1-059f9499c386@gmail.com
+
+Changes in v2:
+- Correct the Fixes tag to reference the mainline commit.
+- Add Maxime Chevallier's Reviewed-by and Tested-by tags.
+- Include the discovery and hardware confirmation context.
+- Link to v1: https://patch.msgid.link/20261115-submit-stmmac-rx-checksum-capability-v1-v1-1-ea26fa3689be@gmail.com
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 39a65e9753ab..3a74f8d16b25 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -3738,7 +3738,7 @@ static int stmmac_hw_setup(struct net_device *dev)
+ 	stmmac_safety_feat_configuration(priv);
+ 
+ 	ret = stmmac_rx_ipc(priv, priv->hw);
+-	if (!ret) {
++	if (priv->hw->rx_csum && !ret) {
+ 		netdev_warn(priv->dev, "RX IPC Checksum Offload disabled\n");
+ 		priv->plat->rx_coe = STMMAC_RX_COE_NONE;
+ 		priv->hw->rx_csum = 0;
+
+---
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
+change-id: 20261115-submit-stmmac-rx-checksum-capability-v1-ef6645788992
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
