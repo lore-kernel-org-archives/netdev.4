@@ -1,67 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674832;
-	b=3CHzHUA4VNj+JvgNk1Hk7O0ePudxFgFn5JzrvqmmZ/3+7NrD7RdfMtiuR62hrzYysY+g
-	 4z9niLJsBDOs5aGfpmZ5OtFmqjSfO1lifxp+s4rb6/fvkFKjvmhQforL0TYfdQUGUyjdV
-	 Mr00q46XYYEdYS8raiyscvcdxBy4fIcrFUsyUt6TYDo+nEYf61bCWESPIpizoUZ6tnuDS
-	 b3iLQF5ld4nbxNF9bTHPyyMQLPpomEkUbOFpDVXRkhEHcKToPGfD9iu49YiTTv1+ZEKf2
-	 dqbJals0rlZo4B5kfNN5WPsUtXQsIhdGBHCeDjzYrNj10RwTmy/EDobWLFHwWj+sVLA==
+	t=1796675711;
+	b=VQ65ZkygJcWHaRaYQggRjo5nB8IfcnDgbOJmbmKgyUeJg9ljMkRN95zh7kay+GxOiyOL
+	 uY6O4w8ojVBlhRuYzUcn3B7Vc/Zkxh3+6ZEp3fsBlccFsuYJaoMNWWTa4lj/CJcx81SAK
+	 ilvr3e6aT2aGZfgV3AixKai9y1dMVBgFDmpLbIw8TnDLJ/A1yMBuP4zDq2u27cawf9ZGk
+	 RmStrIqI3L3Ul9Tfp5pSiCPOmac1gB2sAlAFRYw/jg84CmF4dmKGVAwmz+Q22iayUJaSl
+	 7ZOp6YXf043vhMyTzlETGU0XpCWn3Ec3vdDFiRcNirROEjvPEpVrsHdhqIbth7Q2apA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674832;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g1CeznbmZqKIiXakwSMsMRRuIBqJGQQ84O6lfNWvyOg=;
-	b=iAgEJmYXIGVY/RQRPI7vfUQZGQkVU8sw809iLJq1Fd3VL6YD735uJ2g6SNMut1JJ2qnK
-	 m6GR4mytc2t6sVYBEnjxWdK49+ASoCZoWW3DNGRMSxXvS/18bjvFvyvehIB9CiJGnLuSb
-	 4EajwZGIobcXn7FYyBcjVr+7tL9W/9zEnwEvFra7BcjOxz2G1MMNKnHPtLI26/mFZ93Yl
-	 7o3Vc70D/JodOpKCq8txOyjnlcY2bLOAH5d8CttIiMIGfEixnVsvtX88wpGJRxPHzXbf0
-	 WMGJd9gY/cXK2K+4b9UwbSTNByxSgyXm8Il3QGf7aymkR74EYlhXEBfuZvzuH3R300w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DAd2pFfvAiD6FP7Vc5D7Szx5KRWf2FQBUJHG/4AaHhc=;
+	b=Qq0nBxR3NyB/NWKGYABrDlgQQoBdi0B0ocpKnUPj3iSONftzJUYC7RfUwQOoUkmNgfm/
+	 LwIlsqP2MFw5H7osVQzLt3Nc6BCzMmiRM1IuwinWjkbxg1NV+CyJgTTt3PbDdI2zyANX8
+	 y4mk5irmU8JtAdUaR3g+u9a1sjYqVBB94schPVvhyq8jrE5Ppp11aYkA6k66wQDSqJWrR
+	 C2qQGREPzwEyukRKbuuDWs7XyWqoN81JCBFsCnBfooID0FCDte4mIA9B6Nra/O14c1ZB7
+	 h1eqw1S6vOoNdPKLaVmHbra8zforLSmJqr0cPQEv9Bt6DGduG3aYKYPZdX1QFQo9mZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1f6KTo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+QB2dvI;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DBB606A31C;
-	Mon,  7 Dec 2026 20:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EFF606A338
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50EFF606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1f6KTo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F171F0093B;
-	Mon,  7 Dec 2026 20:20:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674831;
-	bh=g1CeznbmZqKIiXakwSMsMRRuIBqJGQQ84O6lfNWvyOg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CS1f6KTov0JfB8RIFLoDslFYy4T9PyzLSB8+TcDCKKwmpsp3KZHuZpEByJg1k63S6
-	 +9ZrAtfRLNhvEYgH+SPqbugJoUQrs9ci6s2DIZqYg+YEv86CkTM+X/2VZnjJljZwcG
-	 gHet5NOzBLp5B9G3uOC0FHze60vXI6ogf6Uv2ixChhx3IaUUUh6NCei3+cb5pxztPv
-	 zOILUAwGQ6/hNjX6rbixDRedWaSjJZ+kz8CyhYKkoy7Bs5YjWBuC5H6zBAnbgyN6rY
-	 FIlb8cQSD6RIj4CefTTIHKvFF1sYpBw6/AeG2g0cPxUmePg83BTR/to+WdRAeuaEMa
-	 M8iWdjyWqDcZg==
-Date: Mon, 7 Dec 2026 20:20:25 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+QB2dvI
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so154397f8f.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:35:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796675710; x=1797280510; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DAd2pFfvAiD6FP7Vc5D7Szx5KRWf2FQBUJHG/4AaHhc=;
+        b=G+QB2dvI22Dxl1XR59QuAMJBllFY3GcEDb1qok2miU2tWZLTlaA7ADqlDSN7+3e2Zy
+         76PAG/yRtiqrMlwbkYp4WOEYzm+uzp7E3Ku3W9PmLu14ipXy5HW0A3Ai6mF9eXQ09B7/
+         +sdOg5bJB8wS7bWwklHHEFEG0JeeMin1LFBfV0jfM/RdJB+Ro/hR9Z8ghjzAuHfypCoG
+         zL66E+glz2h0gR5AbOaqWgf+EWf3nfmWgdANnc+s52FBi3FqvuG2dCDVRRwtqbZ3whms
+         5iLw5BSZ2bP1kd+pahRyJLaoDxvyOxDgPOPSh1nnPGCmhukJx+0lUTycXjy+uyhTjU3O
+         lbsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796675710; x=1797280510;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DAd2pFfvAiD6FP7Vc5D7Szx5KRWf2FQBUJHG/4AaHhc=;
+        b=LvSNJkXVUN6UGifF3p5mrrXIT8huB3fOybBZRzljXuKc1PAfi3wTrIR1Pr+Ie3dyQz
+         Tnu6f4H/40qTq/hWZqII4axNIMXtK43kHmH7W/FUSTXdcTupx5kLsFTVuNaV0ucVG6S0
+         KcF5ajGCPUo3cZNmslbNQtcLf2gbs/f4/vv4sa1PzGYRI//ozbUQbNp4ejgaSDkb/tQs
+         3wm/eIauEGh3mq7+ocRszglE/n1cEIsANMCf5jKxhdiq1MXSFTmzlgxqNPCx0vVPGv45
+         ltnpA0rSN3WVOR9MvW7vbN9QI9UwSXZVIuCr9zVp45v9hrSYot8GqfskjM87pKmu27MB
+         itLQ==
+X-Gm-Message-State: APuU4Z/ERRDDqUdLniHKRN++G5wVwqV6613dbwu1Kj75gY5qUjMmyIBL
+	755bG5zE8+tDPIJUKJU+dgtQpHTP4PASWlbT1HuDe1skqkneRAIwTEQxWVX6f9H3CYKFjql0
+X-Gm-Gg: AZFdTZe5guSUAQdtJsTDlLZCL6g/6rxa3gqUdgG+3ms40vOXAa8zHyqE+gUHizct/Kc
+	NxiStS9froki6g5N8IcMC8AvTCXBJ7BVQGS0cr9JjEOzpcu/ux5M1maoUycp96Bqjin78evCVT0
+	1SvQ3Dn1agwsK1cLZqOAjGOAe3GC2b7vOUF+wSG7mmDXeT6WdNCrO4meKQCMoowNxGKOFR4hvST
+	A5baBySIsPp9QWOMoT5jFDAunXYbwzIkfyQoK/62MYFjABjvyMtGVjZSQHT2IjJUUHMnXWJCPvN
+	gIrOw1QSQHH5VcSAAz/tYfEH8oZco7i2T2/sptXPUMb1ItAoSRIDROyUKyTPzraOsXSVLikpA1E
+	ekJcqjIoMGTrLkkO9L1tU5t+8JsW1Q7/53hIPyD/UOEPq2s7ZSU3FzMX9ujlugLLGA0OsiGCU8e
+	nZCjZm4I3EKybSjN3adrqaZC5P8+JtOT05A1QdLILE3APGeIYl79+4TDr5bIXcX/kjDG93HpGkQ
+	77ONqyoMRlVT0+N8r5S6tpDoZFmLSXqgol0vMAY2ol5xw2+EOvgk81XRVpYSPfc3Pop4i7Q0z8A
+	oXmetm2uzDFvO89qt9Rb6ezq/a42eskYJBjKoqC3qHwrWog=
+X-Received: by 2002:a05:600c:6206:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bc06bc10f7mr13258505e9.10.1796675709605;
+        Mon, 07 Dec 2026 12:35:09 -0800 (PST)
+Received: from nixos.tail416d29.ts.net ([46.56.66.94])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07e63626sm1678625e9.3.2026.12.07.12.35.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:35:09 -0800 (PST)
+From: Mathew Kastrama <mathewkastrama@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Russell King <linux@armlinux.org.uk>,
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA
- SYSTEMPORT
-Message-ID: <20261207-sagging-clarify-6be52e1684f7@spud>
-References: <20261206193516.136771-1-wafgo01@gmail.com>
- <20261206193516.136771-2-wafgo01@gmail.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Shuah Khan <shuah@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Leonard Lausen <leonard@lausen.nl>,
+	Mathew Kastrama <mathewkastrama@gmail.com>
+Subject: [PATCH net 0/2] ipv6: Honor throw routes in fib6_lookup()
+Date: Mon,  7 Dec 2026 22:34:36 +0200
+Message-ID: <20261207203438.433842-1-mathewkastrama@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,148 +108,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/dTXwdxCCsw+FgaI"
-Content-Disposition: inline
-In-Reply-To: <20261206193516.136771-2-wafgo01@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---/dTXwdxCCsw+FgaI
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+With custom IPv6 rules, fib6_lookup() stops at a throw route and returns
+it as a reject result instead of continuing with the next rule, as
+ip6_route_output() and IPv4 do. Since commit 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to
+fib6_lookup") in v7.1 this affects the nftables FIB expression, so an
+rpfilter like "fib saddr . iif oif exists" drops IPv6 traffic from
+prefixes that Tailscale (exit node) excludes with throw routes.
 
-On Sun, Dec 06, 2026 at 08:35:15PM +0100, Wadim Mueller wrote:
-> Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
-> SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
-> different, so it is not compatible.
->=20
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  .../net/brcm,bcm47622-systemport.yaml         | 81 +++++++++++++++++++
->  1 file changed, 81 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-s=
-ystemport.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systempo=
-rt.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.ya=
-ml
-> new file mode 100644
-> index 000000000000..ab489ec1a6ef
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-> @@ -0,0 +1,81 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
-> +
-> +maintainers:
-> +  - Wadim Mueller <wafgo01@gmail.com>
-> +
-> +description:
-> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
-> +  Not compatible with brcm,systemport, the DMA engine is different.
-> +
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: brcm,bcm47622-systemport
+Patch 1 makes fib6_rule_action_alt() return -EAGAIN for RTN_THROW.
+Patch 2 adds a check to nft_fib.sh next to the suppress_prefixlength
+checks added by Leonard Lausen.
 
-Not too keen on the familial compatible here, without any soc-specific
-ones because it seems like they have different features depending on
-device? At least, that's the only logic explanation I can come up with
-for why the number of interrupts varies.
+Reproducer (run as root, uses two throwaway network namespaces):
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    minItems: 2
-> +    items:
-> +      - description: INTRL2_0 interrupt controller output
-> +      - description: INTRL2_1 interrupt controller output
-> +      - description: INTRL2_2 interrupt controller output
-> +      - description: INTRL2_3 interrupt controller output
-> +      - description: INTRL2_4 interrupt controller output
+  #!/usr/bin/env bash
+  # Run as root. Works in two throwaway network namespaces, the host network is untouched.
+  # Prints PASS when the IPv6 FIB lookup skips a throw route like IPv4 does.
+  set -u
+  r=fib6throw-r a=fib6throw-a
+  trap 'ip netns del $r 2>/dev/null; ip netns del $a 2>/dev/null' EXIT
+  ip netns add $r
+  ip netns add $a
+  ip -n $r link add veth0 type veth peer name veth0 netns $a
+  for ns in "$r" "$a"; do ip -n "$ns" link set lo up; ip -n "$ns" link set veth0 up; done
+  ip -n $r addr add 192.0.2.1/24 dev veth0
+  ip -n $a addr add 192.0.2.2/24 dev veth0
+  ip -n $r -6 addr add 2001:db8:1::1/64 dev veth0 nodad
+  ip -n $a -6 addr add 2001:db8:1::2/64 dev veth0 nodad
 
-These descriptions are odd. Why are the inputs to this device named
-after the output port for the controller? Why are they not named after
-their functions, like I assume WoL is?
+  ping4() { ip netns exec $a ping -c 3 -W 1 192.0.2.1 >/dev/null; }
+  ping6() { ip netns exec $a ping -6 -c 3 -W 1 2001:db8:1::1 >/dev/null; }
 
+  ip netns exec $r nft -f - <<'NFT'
+  table inet rpf {
+  	chain pre {
+  		type filter hook prerouting priority -1;
+  		fib saddr . iif oif exists accept
+  		meta l4proto { icmp, ipv6-icmp } counter drop
+  	}
+  }
+  NFT
+  # Baseline: the reverse path filter passes both families without custom rules.
+  if ! ping4 || ! ping6; then
+  	echo "baseline ping failed, setup problem" >&2
+  	exit 1
+  fi
 
-pw-bot: changes-requested
+  # A throw route for the local prefix in a table consulted before main.
+  ip -n $r route add throw 192.0.2.0/24 table 100
+  ip -n $r -6 route add throw 2001:db8:1::/64 table 100
+  ip -n $r rule add pref 100 lookup 100
+  ip -n $r -6 rule add pref 100 lookup 100
 
-Thanks,
-Conor.
+  v4=FAIL v6=FAIL
+  ping4 && v4=PASS
+  ping6 && v6=PASS
+  echo "kernel $(uname -r)"
+  echo "ip -6 route get: $(ip -n $r -6 route get 2001:db8:1::2 2>&1 | head -1)"
+  echo "IPv4 rpfilter with throw: $v4"
+  echo "IPv6 rpfilter with throw: $v6"
 
-> +      - description: Wake-on-LAN (MPD) interrupt
-> +
-> +  interrupt-names:
-> +    minItems: 2
-> +    items:
-> +      - const: intrl2-0
-> +      - const: intrl2-1
-> +      - const: intrl2-2
-> +      - const: intrl2-3
-> +      - const: intrl2-4
-> +      - const: wol
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-names
-> +  - phy-mode
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    ethernet@80400000 {
-> +        compatible =3D "brcm,bcm47622-systemport";
-> +        reg =3D <0x80400000 0x10000>;
-> +        interrupts =3D <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
-> +                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
-> +        interrupt-names =3D "intrl2-0", "intrl2-1", "intrl2-2", "intrl2-=
-3",
-> +                          "intrl2-4", "wol";
-> +        phy-handle =3D <&phy8>;
-> +        phy-mode =3D "internal";
-> +    };
-> +
-> +    mdio {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        phy8: ethernet-phy@8 {
-> +            reg =3D <8>;
-> +        };
-> +    };
-> --=20
-> 2.56.1
->=20
+Output:
 
---/dTXwdxCCsw+FgaI
-Content-Type: application/pgp-signature; name=signature.asc
+  kernel 7.3.7
+  ip -6 route get: 2001:db8:1::2 from :: dev veth0 proto kernel src 2001:db8:1::1 metric 256 pref medium
+  IPv4 rpfilter with throw: PASS
+  IPv6 rpfilter with throw: FAIL
 
------BEGIN PGP SIGNATURE-----
+  kernel 7.3.7 + patch 1 (and 94df5595e31b)
+  ip -6 route get: 2001:db8:1::2 from :: dev veth0 proto kernel src 2001:db8:1::1 metric 256 pref medium
+  IPv4 rpfilter with throw: PASS
+  IPv6 rpfilter with throw: PASS
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcVCQAKCRB4tDGHoIJi
-0jJ7AQD+v5rEtXtR7MLAsMtQBHv9tZcgprKGYq75ZMykIZG0NgEA6VOtC2TsODhE
-MQIkYBJUWXrFIfDEte8SJ9/dDqj/Egc=
-=uhcI
------END PGP SIGNATURE-----
+Testing: on unpatched 7.3.7 the reproducer gives the output above and
+nft_fib.sh with patch 2 reports "FAIL: continue after throw route".
+On 7.3.7 with 94df5595e31b ("ipv6: Honor suppress_prefixlength in
+fib6_lookup()", which 7.3.7 lacks) and patch 1, the reproducer passes
+and nft_fib.sh reports "PASS: continue after throw route" and "PASS:
+suppress default route". The fibif4/fibtype4 checks and "address types
+match (iif not in vrf)" fail in the same way with and without patch 1
+in my VM, so they look unrelated.
 
---/dTXwdxCCsw+FgaI--
+The analysis, both patches and this letter were drafted with an AI
+coding assistant (Claude, Anthropic). I reviewed them and ran the tests
+above.
+
+Mathew Kastrama (2):
+  ipv6: Honor throw routes in fib6_lookup()
+  selftests: netfilter: cover IPv6 FIB throw routes
+
+ net/ipv6/fib6_rules.c                            | 3 ++-
+ tools/testing/selftests/net/netfilter/nft_fib.sh | 5 +++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+-- 
+2.56.1
+
