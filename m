@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666524;
-	b=IqqTvrUWXCqpkSk21XCYALOwN9OHl2TuElN4TdpAKTLCznOqwdi61J7LPainyYO5+jtG
-	 L1qKwrN0B0QJBb4GFJcxY7F0gsnD000PhUA2c2ycX0KVN8ZeQSMn7ysxJvYTmUKyYfnTh
-	 3MYloX8JrWC7FXYPtcPfVQfd62sDJZdSw+2om9utdg555miaWa2XS3H8NayPBN4ufF4WT
-	 JbBLVG5AC3tlsTfNdC7YzeZ0/yo63vkmwwwbBnUK2FCen68NeyunUZtBkOlRxErurqtqN
-	 Dxi0zYIrqOXhv/0F7xUWuqU/YzqWJO+dH2WS30d2pCC6nUhiP9xRP2XyqIPEr5LSYvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666524;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
-	b=HMH2i4ex9l7dIQINtGChMU1KuPNQvRHl5wNoI70JUp0K/vs2XrDkcVpbyygAlvnJGTu8
-	 zqP66WwtLvqVh6DbI0DWjIUzMKhBnp7yd1PbSWjB+ruIQNaIy2IsM+UI7JUgx9/rH4MmT
-	 /58UtnGWeVnKSZGhGlZwmdRsa9yeFqN+m8Vvk5enKuevyJbia8T+m4ywZ4ocHFIbOQ3w5
-	 582LoamkJpcD5SJ62JMuh3ttT27hECfKzqmR4rpslMuXggmbisXeF25PPdi/vppce5w1a
-	 wPot240jTg7+Kk1DMhGPMCrbuLcr7SNvDFjVoa7fT9IyUHrk5vDwVdHJaDPwfnmabAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aXV73biu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796666584;
+	b=cnjRXjbXUny3e9DsFpQJiaXTtIWe/LDS6j2rClwVwFZqPVDMHVh/YRuu49qEZJzcKR6H
+	 ScL36x5QS3+fTevOjr/cYSDVfCC28z/5KWzUO1nzEQvo9WuDLBK01zOHXYbSR7Vym2jcS
+	 OK43uNkzcl8Jzo+ajE5K3y0PZq5mR3cE5uQZr/CsCszDpwSAPMS2G+1REA+Kip0mKs3Cv
+	 92z9TvvEm3bkiPhQyRE4vWUtQAWazxgggVY+A+K6Nb0+8wPXfKEVS2TPClIjzQ7MeHngK
+	 6D6UvW5zLeRQ80EDwXMM0mCJoA+djaTg5Y7u4vNpAXipX+Dknnzn6dJGuOBc1fod4jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666584;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=FSqdObsroKTScIp9b45hg16lzLHTPH28c7AJZDDjNDk=;
+	b=jzYYPwFOr13JNVcOEZOI05BJPNeSDOUPCuRpJU1f5s2HP7xGsR1KmEdaIvrY1V/Rz1p9
+	 m6L0KvZtUYmu/KW9zu0jFD4H2BpsObHkDIK4CWcuYDNAgIM+G2/XYsWJ9r8vn2Prwr3sY
+	 ISmb8DXg1OtcocxQCCTt6U9oz63K0Yl+z+HinHAUqMhMq0QFpC/HELkgBwWY04TV3JjYd
+	 lZLjBOgmD/ef3xHSihm1BZjEzUjqsMEQTfmfDjcx1I/aoCEl1XDUBua5AMdT21gyNatrK
+	 TBcRW11ftoarYqWsjJOrJWgw+3V4CL0D6CZZ1NkTwuKeyqm+qZEuY30uXDqqeswm8/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDwQNQLM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E11A606A33C;
-	Mon,  7 Dec 2026 18:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E11A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E117860A260D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 18:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aXV73biu
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1800C201A8C;
-	Mon, 07 Dec 2026 19:01:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796666517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
-	b=aXV73biusjt0Yp1wmx81gW1mZVrIVuPcAw4jlEv7xbsaF+X0KA6zNXp08ib2zKwfKLuVen
-	TyTFOhg0MEXVfD8z8AiKviwSvj2DTYnOqHC2EmivG455eDNYkepaEnf8ZaIjvml9glNXY8
-	5fIsmLOwUJCMRuXwauexs8g3oI0UGsS7mOBzCVoCZamTiTqh7inv7E7386ElYa5bXk2D2B
-	VGh+ypsYSmu+uTqvYXzlZbIhvLERNrmF3JSAYPLW+hP5Ullc7Ju9qBXL/f30l2uDwnlKxL
-	ZCioF7P7nBmkdKaHLM4wSzmLTQSdZq3L6pJdVkZ+EMgmqxUOUDU8Liiu35MGjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796666517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
-	b=bWwIzQA93LGgVfN3x+biMoRvi2ezecKGEUM6CnNcBYwdrUfNQppXhvExsaJbNpMtFD4Zn1
-	0zkDMNBWnQ9L7Sl7dFXzHUWYsgXlzZyatjeLycpoj+2y4z/xojXaIlNtUKQDF6mKl/2Iif
-	t8/4FXyF8Jvbf37C32KKpUaLWOd4At5yPQgEqGYKZ9nO6X3eMAdjxmd5xGJ3iQFWZLf7aI
-	XxjOWLTxxDZcZz3Jz1kP3xMjqut1QigcEmYibEB9zEjbpImKSAiRTofVphK5Jf3MLPdPSK
-	ufFY/IrqHHnrvpm1s4azRszaKizAmf6qpQMcSxolotWS8F+QmMTQw028qCsELQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796666517; a=rsa-sha256;
-	cv=none;
-	b=bH+bkWHdzxQ8AhTnMohE0gtslUje3itPGTeNowFGPseekJXP8Vt6POqQnXTOD0V+/YsL8O
-	V8lMgZMpEm9lvfcTGY+SmmlzKcvq0tF3bRH+ouKokDK6U97dPa/S8v9HXZV76Uvw0B5Cw5
-	10wxlCJsYsNv4hNXQsTAO0GktAFFmfXtYUl1w2YRKP80iY9/VY0LKJcWfIvdbdUMLPEuUx
-	r9gy+Tt6Z1LUxpn3DMUR/KcSWjmHyOHGUQ8pi1Ok1YN6NrzUQQ01BW2I9ujZztbOzp7Cap
-	C2hFESNqdSnWDZoT0DQ6khgMbOelP8qmKoqvCvXhz6AV6nJMF8ZQwJIMtM6CCw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-Date: Mon, 7 Dec 2026 19:01:56 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, kernel@pengutronix.de, o.rempel@pengutronix.de
-Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
- once all channels are set up
-Message-ID: <20261207-upbeat-flashy-swine-2a02f8-mkl@pengutronix.de>
-References: <20261206173931.2992820-18-mkl@pengutronix.de>
- <179666533514.3148.1632499371940744479@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDwQNQLM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FE51F00ACD;
+	Mon,  7 Dec 2026 18:03:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666583;
+	bh=FSqdObsroKTScIp9b45hg16lzLHTPH28c7AJZDDjNDk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hDwQNQLMGahAsU5YbAd8maU8IX32lui6VR9qky2yY4qLWXxJTmgIiwSO5KUiAyM6j
+	 PlUkz1NSDWQdE4YO5/iCFzZpXdpq9CQ9OjsddZd3yQ9uM9XXrWSTbAs0lSM/ekJSyH
+	 ar4JMMKKC+6yTuQdmVX11gzZsC7wuzenDg+9bMzJdIiGva9iuIRNSMWvb40bQ9yxyJ
+	 OWUw8Dq+CvLns6qQBXigcBgIYTsYsKl6zZFSDRGRTJ8OR4bc7IWb/UFBimEvr7xm8y
+	 muQ/BOozyDrkab2JA8pEOqwCBWrEeVUivJgR7sapeNSFiP2NJfLMHkANZ5XPVU+U6m
+	 9JguD8xJEbZaQ==
+From: Simon Horman <horms@kernel.org>
+To: ahmadexp@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	milena.olech@intel.com,
+	pabeni@redhat.com,
+	richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 7/7] ptp: ocp: match ART DPLL frequencies to selectors
+Date: Mon,  7 Dec 2026 18:02:56 +0000
+Message-ID: <20261207180256.445111-1-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-timecard-driver-v7-7-ahmadexp@gmail.com>
+References: <20261127-timecard-driver-v7-7-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,62 +68,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="r2ujtm7ifpqdlnws"
-Content-Disposition: inline
-In-Reply-To: <179666533514.3148.1632499371940744479@kernel.org>
+Content-Transfer-Encoding: 8bit
 
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-timecard-driver-v7-0-ahmadexp@gmail.com?part=7
+---
+ptp: ocp: match ART DPLL frequencies to selectors
 
---r2ujtm7ifpqdlnws
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
- once all channels are set up
-MIME-Version: 1.0
+The ART input selector named 10Mhz now records 10 MHz instead of 1 MHz.
+ART connectors get their own DPLL frequency list with only 1 PPS and
+10 MHz. This makes core DPLL validation match the ART selectors.
 
-On 07.12.2026 17:42:15, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+> diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+> index 8e898d9291052..3bdd6e8959fdd 100644
+> --- a/drivers/ptp/ptp_ocp.c
+> +++ b/drivers/ptp/ptp_ocp.c
+> @@ -299,6 +299,11 @@ static struct dpll_pin_frequency ptp_ocp_sma_freq[] = {
+>  	DPLL_PIN_FREQUENCY_DCF77,
+>  };
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1 (1)
+> +static struct dpll_pin_frequency ptp_ocp_art_sma_freq[] = {
+> +	DPLL_PIN_FREQUENCY_1PPS,
+> +	DPLL_PIN_FREQUENCY_10MHZ,
+> +};
+> +
+
+[ ... ]
+
+> @@ -3140,8 +3145,8 @@ ptp_ocp_art_sma_init(struct ptp_ocp *bp)
+>  		.board_label = NULL,
+>  		.type = DPLL_PIN_TYPE_EXT,
+>  		.capabilities = 0,
+> -		.freq_supported_num = ARRAY_SIZE(ptp_ocp_sma_freq),
+> -		.freq_supported = ptp_ocp_sma_freq,
+> +		.freq_supported_num = ARRAY_SIZE(ptp_ocp_art_sma_freq),
+> +		.freq_supported = ptp_ocp_art_sma_freq,
+
+[Severity: Medium]
+This patch didn't introduce this, but do the ADVA and ADVA x1 boards have
+the same mismatch that this patch fixes for ART?
+
+Both ocp_adva_sma_op and ocp_adva_x1_sma_op use ptp_ocp_sma_fb_init() as
+their .init:
+
+static const struct ocp_sma_op ocp_adva_x1_sma_op = {
+	.tbl		= { ptp_ocp_adva_x1_sma_in, ptp_ocp_adva_x1_sma_out },
+	.init		= ptp_ocp_sma_fb_init,
+	...
+};
+
+ptp_ocp_sma_fb_init() gives every connector the generic list:
+
+	.freq_supported_num = ARRAY_SIZE(ptp_ocp_sma_freq),
+	.freq_supported = ptp_ocp_sma_freq,
+
+That list contains 1PPS, 10MHz, IRIG-B and DCF77. None of
+ptp_ocp_adva_sma_in, ptp_ocp_adva_sma_out, ptp_ocp_adva_x1_sma_in or
+ptp_ocp_adva_x1_sma_out has an entry with .frequency = 10000 (IRIG-B) or
+77500 (DCF77). ptp_ocp_adva_x1_sma_in also has no 10000000 entry:
+
+static const struct ocp_selector ptp_ocp_adva_x1_sma_in[] = {
+	{ .name = "PPS1",	.value = 0x0001,      .frequency = 1 },
+	{ .name = "TS1",	.value = 0x0004,      .frequency = 0 },
+	...
+
+dpll_pin_set_freq() only checks the request against
+pin->prop.freq_supported through dpll_pin_is_freq_supported(). On these
+boards, an IRIG-B or DCF77 request on any SMA pin passes core validation.
+So does a 10 MHz request on an ADVA x1 input pin.
+
+The request then reaches ptp_ocp_dpll_frequency_set(). No tbl[i].frequency
+matches, so the function falls through to a bare return with no extack
+message:
+
+	for (i = 0; tbl[i].name; i++) {
+		if (tbl[i].frequency != frequency)
+			continue;
+		...
+	}
+	return -EINVAL;
+
+Would it make sense to give the ADVA boards board-specific frequency lists
+too, so the DPLL pin capabilities match the selectors they actually have?
+
 >
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] can: peak_usb: RX decoders race with register_candev() on
->   sibling channel
-> - [Low] This patch moves dev_init(), dev_set_bus(dev, 0) and
->   dev_get_can_channel_id() in peak_usb_create_dev()=E2=80=A6
->
-> Pre-existing issues:
-> - [Low] On PCAN-USB Pro and the PCAN-USB FD family, the first channel's
->   dev_init() changes device state.
-
-Will fix.
-
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---r2ujtm7ifpqdlnws
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxb0kgAKCRDMOmT6rpmt
-0nQOAQDw1t3Pz+jEPKEgZuZkO2JG99Ry5WAV7oIgEUeyGZiuFQEAov0MsjDiMfCg
-fvDd6FaxLfXBl/ut5haG7xVO6OMXAwY=
-=qjLv
------END PGP SIGNATURE-----
-
---r2ujtm7ifpqdlnws--
+>  	};
+>  	u32 reg;
