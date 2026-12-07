@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658318;
-	b=il9aZk2X+pBEuHQO6LlO2BJ08vRnNNF3b+6M0rYnEWjpi6DgUX4yzzT+NQCeFHdo3USH
-	 /4oU0QmiVb3KRiu4720PFk9HyqI5HB8ABUUVLewNWsiflBJlmZ/cNh1HDuaH4aCqwsQwE
-	 v11W/geWj8i5bS2913Zx+EtvhwYo5Bd3wzfNd7EkKbdFaAiHbQgsx9WPxEpz5Dquf5MdF
-	 grACC5/b7bLp/q7XDnVggr0yRE37/uAQAX67lclBzqba9dzZnqMpXx+0OcQkefztqe9pF
-	 qCR/HB/4shdnTSeLim4cvvJGMvWTNaeMsMI/4MvK5luodkiVAKMempVadr0WyPh/uZw==
+	t=1796658505;
+	b=jMlDKfpsQ9eF6fMOrzaAHvvFa4OQL0fENB9cNqZT6DbUSnfbFfmTO8N4uyGVfRv0UTzB
+	 4PSm5xrY9i96Mwu+CcstgMfoUfmpyBKI30pQecFqYbc16c0D8tz9ZQt3lgDEZBiFoNwxT
+	 rAEX03BZRXqmVfAyVqukQsrp6twaH6Eot5ofvjfWqPXmcUyMRE4jyuTsaxOBflqZqqdjp
+	 ofp2Pg9lH/r9s//fb7aSa+NfKLtKMQq4UzBNl6bdi3HBv05UA/nSdVwIuEcVaz6zJ9ffT
+	 U6psNLAyXC2UWPKbqdeO1dWEA6xthvX6SSnUPDDeCcGbUb1IYFcMmEK9RZ4WscLokSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
-	b=ejvgovjNhccXdJR2d83FrgZohvD8/EjWJPOBkPdTOjERcPucfquizty/G8aiNStSmp30
-	 lF6jp4QnxHs82xYzNkZCQuSmF3gl1kZiDnSwq4PuPlKIPslhxCC1KQ9oJm9xer0Is0Gxx
-	 svWnjBAu6RG816K77+YbcfCuJWS6OSK3xNTjwxQ9RPv1QmxUEJfwjo0ga83veA/p7w8rg
-	 5ti8vJwm43fOsS8xPxQs0+mE+xHM5UUZY0XjcZlQEiCaG0dekiiIFfe18sfl0T50idDBd
-	 v5HnY/6q12ywHQIAjZ/Uy9qhmlzKM+naAqzCHiSxFHATWAOztrPK6BjsWzbXcl7FGBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658505;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=cYTCoZ1mnlcuSpN6hcODZL0tnAY0uedBEGWc4tFObHzbxjLOZpAGZe7tPzxdK8Ox6EWF
+	 8XWjh6bVbU8bpQ9bpnQQZfUZOsxnh0yYql6Y3sASuO5uxqvCMn0lgvjY7KEBsjo/lSdN4
+	 eL1iG4RSR1qxfd2wLPS0HP3/nbk6OV02WJK+tw099shTnjZyzV8kK3POMa0CdlkIY1duJ
+	 lkySJCvMtl7pZCKWl1cq2A79rrij9MhT+wtC6d3ZuzV2rlOwoWTtemx3TJXTWg3MsSq8c
+	 1w+ofKw6opg6G/B1u38v6clpUx/6OHsdgN+2XztlrUiCXYlb4c9El+C/hpFDSTDKBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="qslo7+u/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5CE606A326;
-	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D9606A31D;
+	Mon,  7 Dec 2026 15:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F96D1F00936;
-	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658318;
-	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SJcMkBJ3Hl++VriUXoEdm25qW6TL7/cNo/GwuSvkM4ZZSWDKWakx6wAagkI3+EDYO
-	 EreB91GMQjwmDXNtogdY+O9O0Jxd+pmyHPzoqO/GclSWtJmT+9dJqfoJ2jL8DXoLit
-	 ZWt5W7+S8gFZKDvPp6LnLFJm/D/lYBEMJRA7qyXW+xsaNFsd/jv36kcDx2CR87nOV1
-	 fJlTRG8SdH7Sd7ajim/f91J/8kioeAg0xpdYiSkbMiFJLHAYZbIOmZSXk0C9C+JLYf
-	 fQOA3O9sXRZ8o/nJeelAn54QnCspJvGTN8U6YCFsD+eKHoNU4Z5B3GCj/HLlaTvyhl
-	 NZo+o3I4gKsNA==
-Date: Mon, 7 Dec 2026 09:45:16 -0600
-From: Rob Herring <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qslo7+u/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=53+TBvp9
+Date: Mon, 7 Dec 2026 16:48:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=qslo7+u/MOLNmZGlV0Ur8AZA16LcAxrXBGQVny7LkhwioBZvU85P6oHH+hro9FyGhURBdB
+	4XniW38k1/OMTe0m+J1FZW18x0QuZ9I0IbHfNzucYNx0PEsUw+orSvy3j6ykRl8Qyskjhp
+	sUV3pnEvC2RLyC7r9k2P5xBJ/Ph8g+BxUWlo/P24ERJOL6/3MoJIFkashpBUEYYLH/SKiB
+	BC1xjeqr8vueJLDMdzHCJ75zrdaN1MlGtbNbGo8RkkCOabm4pX0W4m5i9Ad77hEjdFMoNR
+	3FPISb5pNVvkGbHXL7Ole2L0b8rVoDFD7QkfdLbLBVw2daVNLbo9eD9UqEhSxQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796658502;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1JfKZP+vkYD2mDM689auNU4X73duKGeQI1I0iq2bCQ=;
+	b=53+TBvp91dsbVUe9PtfYAULjJP10/to1Im1l9nBCNo1hc4EQSBhSaCJ/ozfhxrWMYHW9BT
+	+iN9x06A1TtubfCA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Florent Carli <fcarli@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH 1/5] dt-bindings: net: allwinner,sun8i-a83t-emac: Add
- Allwinner A733 GMAC210
-Message-ID: <20261207154516.GA497239-robh@kernel.org>
-References: <20261125130613.4191841-1-alastair@d-silva.org>
- <20261125130613.4191841-2-alastair@d-silva.org>
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] veth: disable preemption between the NAPI mark and
+ its wake-up
+Message-ID: <20261207154820.nKzjBDHm@linutronix.de>
+References: <20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com>
+ <20261204092007.CKM9zFQP@linutronix.de>
+ <CAJuRqcAyCDyxi3ijhPvpJQth85BnEzD7PWRcnOtV5FRcxp3L1A@mail.gmail.com>
+ <20261207093623.1JEfL_Wn@linutronix.de>
+ <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,34 +88,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261125130613.4191841-2-alastair@d-silva.org>
+In-Reply-To: <CAJuRqcBR=HpZ+ExWe485JFzuXMU=XzY2raPZEO6hS-HC8J9aDQ@mail.gmail.com>
 
-On Thu, Nov 26, 2026 at 12:06:09AM +1100, Alastair D'Silva wrote:
-> The Allwinner A733 SoC integrates a Synopsys DWMAC 5.20 (GMAC210)
-> controller. Unlike earlier Allwinner SoCs that configure GMAC in a
-> shared syscon, A733 places the GMAC0 glue registers in a dedicated MMIO
-> region, so model them as a second reg entry rather than inventing a
-> syscon node. A733 also omits a power-domain wrapper, adds a second
-> reset, a PTP reference clock, multi-queue/LPI interrupts, and uses
-> 5-bit MAC delay fields in 180 ps steps (0..5580 ps).
+On 2026-12-07 11:31:15 [+0100], Florent Carli wrote:
+> > veth is not real hardware. Why not have two interfaces, one for low and
+> > one for high priority.
+> [...]
+> > This part I don't follow.
 > 
-> Document allwinner,sun60i-a733-gmac210 with snps,dwmac-5.20 fallback
-> and its schema constraints so A733 device trees validate cleanly.
+> I agree that the two should be separated, and two interfaces help. They
+> leave a case open, which I explained badly. I also got one thing wrong
+> in my previous mail: on PREEMPT_RT, the backlog runs in the
+> backlog_napi threads only for packets queued from another CPU. For a
+> packet queued locally, ____napi_schedule() goes to use_local_napi, and
+> the task that runs NET_RX on that CPU handles it.
+
+This is enqueued on a remote CPU due to RPS?
+
+> With two interfaces, one of them for RT traffic only:
 > 
-> Assisted-by: LLM
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../net/allwinner,sun8i-a83t-emac.yaml        | 136 ++++++++++++++++--
->  1 file changed, 126 insertions(+), 10 deletions(-)
+> 1. An ordinary task B, which only sends on the other interface, is in
+>    process_backlog(). The RT sender A preempts it, on the same CPU.
+> 2. A sends. Its packet first crosses a veth without NAPI, so it goes
+>    to the backlog of this CPU. B already owns that backlog
+>    (NAPI_STATE_SCHED), so A only queues the packet.
+> 3. A sleeps. B continues, finds A's packet in the backlog, forwards it
+>    and calls veth_xmit() on the RT interface.
+> 4. B is preempted again, between napi_schedule_prep() and
+>    __napi_schedule(). The RT packets that other CPUs send to the RT
+>    interface now wait for B.
 
-Based on your "dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 
-MSI-Lite0 clocks" patch, this one is not complete. Though that one looks 
-suspect as your bus or interconnect driver should handle bus clocks 
-other than the ones which go into the h/w block.
+The part that both use the same backlog device is probably subject to
+delays.
 
-Also, I see a v3 from Jerome for the same thing. Please coordinate your 
-work.
+> > If it is contained with the nested version then it wouldn't even affect
+> > !RT traffic. It might yell if there is a preemptible path, I think
+> > ndo_start_xmit could be preeptible. I'm not entirely sure.
+> 
+> I went through the callers and found no preemptible path. netdevices.rst
+> documents ndo_start_xmit as called with BH disabled (interrupts
+> disabled for netconsole), and veth already relies on it: without NAPI,
+> veth_xmit() calls __netif_rx(), which has a lockdep assert for it.
 
-Rob
+Correct. I probably mixed it up with something else.
+
+> Florent
+
+Sebastian
