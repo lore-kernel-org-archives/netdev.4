@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613608;
-	b=5iIPobv2koWHvrWxqXs8VV/UNr6BsAP9k7AwYikq4sSYE/7H123CoUGiBrw+DIi+tw3E
-	 RpKpw6gA8Nh4ws7l/WahD2Wbrmmcg/oJB230m+G2NlfsdFFyPadMt0z6Pm5YG8mX7w5Dl
-	 0HHsD6PKCaUDuSi7H0pnM7P8+2QdtZcdGHm4N+67RwWZ+IhFuBDmbG+xqClyMw9RWpx6I
-	 edAwqYV9+wplid3PoTkYjF76t6awHo4iUxzJYsvT8q4qQQFBQnM7F/t13ie5fb4Oy5yS1
-	 P9pVbwYauUC5kTWWnvZQVuByReqP/RIJcTpTBJ1QHhKHg22CCvSkoflRSgESzagOxWw==
+	t=1796613614;
+	b=vh9BqRTh+9UiLmwHHlyuoZsImLR4omWoEwRnX5h7vQU2+T6z4mkmR9ly7Zrt0bEOJHv9
+	 Zh0747wpdQ/Pr5Xd7H7KvdkghpJQJR5WnXJsY90/+8q4W20zNnqCFPXs5XmlSVUjPFQ9X
+	 Cy0CmlVY0Xhm0/0LVFVmt1ZWJmMK5v6KQL6YJ8pGryBWlmwrUGFuLmGtrWwGX9exAv96M
+	 vQ+rh4E4p5IBfkAp504puyVh+XXr3aQnH18x9wrnMctdbb8lJzEL7ZB1OdKA0ncqM4iLl
+	 CmtQYsvgStcLLenJB6N1QwiscV0gvFf3NSyIjM4RLa0lP1Mh1IHp9hvqW5uJNp+Tv9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613614;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=y456DwXZXioIDM1g22hs8TaYOmkDUxrxGWz+Sv7timE=;
-	b=z8mktZK/0io+SetNp5a/tRy7wjTM1KoU/YfGh2ExKVtjNnPdLiUozLGcfaUW2fimIRS4
-	 pBzlyCFJERen9AYk+buRCyl+Cgw8wAoC3cleZmfLnr5BOyEifLy6ITq57gBPtPIDr9CtY
-	 qpeTpPzD0K5e/xdl7nGRspB/S4CPf4Qz7YLT4nbCoFsbzwnavnZg/EF+GCF8nJsDg7fEs
-	 iscycHtVVOQdm4j1L4J8CJ4O0N/4x+BI75Lgt/ceu46377eQRdskTGI9xRdMiNMQhGAMy
-	 hAO/Kj5RfZlUWsuq7BEPWTDNAyWDaXCAZXgTTw8AhTxSzX+bNshJFLX7eel/qRA8vCA==
+	bh=laCHZAxrQch4d+RJMN2HU4IKXzipJbjQJbSS4SvNd/s=;
+	b=SXIRNhcF8E/o4DndmgnjxYyEmAsJH9zIfiKCICbPDKmRQjUyZJ4H0bU/+X2IG6A32OWf
+	 jtpbEhkX/i29KHMvOLCucCpAQvh2Ew7G39fsgZ7X2/0gzp/UrssjqrDpoYGzjjBVc/n1X
+	 iq0mZ3S1tzP6l7FPBytVp+LBFjocNaUi33/UU6Gz+AkkoJZvDOmx1bmBjo4KoOmOAtqct
+	 gXDVBPxC/nAt8M6ZDNOZKIwhjCP4uMW+ep07XmzUqC9e19o2VuuniMiLE8pAiXs9/M1/m
+	 oE9EEWHiZoghd9L1diyhPB4YUFTck9N+7Nkdg1KvyLYXEreLrjDcJix/kILfFsWPGMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzL9ZSum;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/fJ8mgb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C57F606A31D;
-	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623ED606A335;
+	Mon,  7 Dec 2026 03:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzL9ZSum
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256851F0093B;
-	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/fJ8mgb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2737A1F00A07;
+	Mon,  7 Dec 2026 03:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613608;
-	bh=y456DwXZXioIDM1g22hs8TaYOmkDUxrxGWz+Sv7timE=;
+	s=k20260515; t=1796613614;
+	bh=laCHZAxrQch4d+RJMN2HU4IKXzipJbjQJbSS4SvNd/s=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AzL9ZSumRS0mRkrxzKn6o1rTABj29S6lgsxXBoNkmvRkbdKbLgjD4yZjIWxtc+AZz
-	 Gx8K2D+i6orHw6MDrOrSF1gJ23U136JvzEBAHLghrnB7PTIIDZLFP/XetNZMsGpCjn
-	 brkj6Rj6t7n2rLVF+FIXATSrWQ6Cp4YgyC+RcuKi0NEHyquGpZ3rupsdEklqAMsxCT
-	 +Mb6Dh8FNa4oAjKgwsAb1fPjpEM8fvivDx+HRr7dTkCPQHsVuNdtJUb+OMAESVrBlx
-	 wgqMUFBhEqMMG20VXxy8veCgZqx3Ki2/LLZWznq15/LH/l14IH/isTGzZJhYj0fYVj
-	 3kUf1fJqOyqRQ==
+	b=N/fJ8mgbnnUjw+R4HMdzKX7Dxv2KwYknYER7ZZR20mjhPbbluyH+icn7qtCzkM1kw
+	 ShpsEV0fWaUtwXzOLVdT2rcom22TrLvIB+0l4NHj7BtWowc1RyHT8tq6TeKc6C9/XJ
+	 nshTdTJ4ZUa0cFhj6do/NRarvl+8TWphn2m8WXzx68OkVW4fcBKjMMFSWBi71Esb9N
+	 4F90hvbzSjOq3KDETGUsFn5FkqPL3SD+hj8F6I2aGFRtfRjppNy1BDWzNoRllOQkzP
+	 VMU9UgSUB46C5n3gtmH/DrQ+oxqww0Vkg+7T5Lx9DuvKL+miz+JKEIxJjBpkfvn4Jo
+	 R7ictaIIqrKdg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB403808236;
-	Mon,  7 Dec 2026 03:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA0B3808236;
+	Mon,  7 Dec 2026 03:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dpaa2-eth: recycle XDP_TX buffers on partial
- enqueue
+Subject: Re: [PATCH net] net: team: wait for RCU grace period before rehashing
+ tx
+ ports
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661360690.3364559.8461983719199251288.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 03:20:06 +0000
-References: <20261130074406.98151-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261130074406.98151-1-zhiqizhangg@gmail.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, netdev@vger.kernel.org, bpf@vger.kernel.org
+ <179661361265.3364559.17406104363253332749.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 03:20:12 +0000
+References: <179602873965.13688.342290887566008585@126.com>
+In-Reply-To: <179602873965.13688.342290887566008585@126.com>
+To: Bilal Hashim <AeeSec@126.com>
+Cc: jiri@resnulli.us, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 15:44:06 +0800 you wrote:
-> dpaa2_eth_xdp_flush() clears xdp_fds->num before returning. That
-> makes the XDP_TX flush path lose the number of descriptors it tried
-> to enqueue. When enqueue retries stop after only a subset of the batch
-> has been accepted, dpaa2_eth_xdp_tx_flush() therefore skips its
-> cleanup loop and leaves the remaining frame buffers unrecycled while
-> still accounting only the successful descriptors.
+On Mon, 30 Nov 2026 16:52:19 +0800 you wrote:
+> In __reconstruct_port_hlist(), when a TX-enabled team port is disabled
+> or removed, every subsequent TX-enabled port is unlinked from
+> team->tx_en_port_hlist with hlist_del_rcu(&port->tx_hlist) and
+> immediately re-inserted into another hash bucket with
+> hlist_add_head_rcu(&port->tx_hlist, ...) without waiting for an RCU
+> grace period.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dpaa2-eth: recycle XDP_TX buffers on partial enqueue
-    https://git.kernel.org/netdev/net-next/c/34039135b164
+  - [net] net: team: wait for RCU grace period before rehashing tx ports
+    https://git.kernel.org/netdev/net-next/c/9a8d0f5d720c
 
 You are awesome, thank you!
 -- 
