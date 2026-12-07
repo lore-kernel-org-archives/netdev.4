@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648982;
-	b=pkmpo3wzDGPDnWwrOP0ph6D/qCPxbhjgyD67yuNJGkWe26KmEiWSVt7s1NFdWLYmrwBU
-	 MUnX6CwR68XOx9KXgw5AFLYeXVsiQnHf181hJlKVO21x8cIWQJ+/1XS8YinIp9ajBZXqt
-	 UB/vrLv/oTsARpP5CqXZZTTV3XQOISYm0t+VADeNxPpR0dOeJ3z6x8GlnyWxuuApQVa+X
-	 5swja2IpbMp+XfwRo5CaelGkIZtblYKE/Ee7T7FNoytTyYlDoPKthB8ewQnR8fuNBfXEt
-	 DXjc2QVOTnoCbwo0fjXRD8CpotcxzBVU38SCFYlHDvyoBFxNT4rNe4VMcAhGMVIcI1A==
+	t=1796648993;
+	b=Wexw69FcIIezaew57tJ3MFMNw98aXQi7L9FGVLpvV1O2S1/9nXNt+FoInAmvGLMsU8Ni
+	 0Q8KFAUvCCHQNhVWWBgy+q8KxPz4G6gA3vyzfw3BOmWJHLEm9ZAZilx74PglXDmh3K7AI
+	 IHoxxFTPmN7quGJxH2vhbuPJXz+rMzUl36sJT4GdHR3DvFjbuCcszooIQBSnm4Q9Jb90Y
+	 bgBiXac/AjuIBHw0fPvtHjYEm0q+tipXXz1gt/Fp6EYo1Rhyl7PMM2x7pZSPTKBj6kOss
+	 Va6KlDNQ1f/04BKevGE5MQUlvTLCBiM0RdNSMhEHuOvxUd+Bz0QYTOTVoQQpin+FWmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648993;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=WTFHGV1BF5sOrJAe9J2WWAa5MivOfoiMqubwJzOMtuI=;
-	b=o3uO5VUCR8gWjoqKZOxpXsY+GAuMr1EQCBH3AHdJRJeO6SX40/CFx8A5EI03LPFYSvEL
-	 1Gxlk6b7DGLo5kvJeR0tn++QpbwnptzL7j9x8b7H8F+9I1S2dyvA40Zbd1GV7JQNr7tUW
-	 xSoI8PW1eOTKJzk6RsgTnJY6dRb0ncXibg0vFAsmDAfBXgRDz7v7OAK/Rj0xusEY6djb+
-	 qQkSdLZMbrXJfh89DOBHFSlSXVOzlEaeWtwAmgpAH7/zYowxsTB0510gfqwpH3T9bVcft
-	 1cc6gLz2Ssmwlm8Vxaxof8I4yu6/Pet095Ejep8ut+8cIRqdi/4N7mRxbsnkPmDFA7A==
+	bh=tkkGsAgbstc5BJGeu6yCxx6aDNQ/g+gTgV79HALTitA=;
+	b=HJ2UixuwJdjtdPdLpIgdUcAd5fdIhxyxC+sg59M84fd7AqKQ9034NXXZfRhzTPZs1mux
+	 A67zpPtW09O1sCEYGZOAhxH2aY1KCMCxoSK5/f2QAvTNxp5TUlhlo6m03f1zt8n2YVkPh
+	 v6yo4kj/oAXj1JFAjbYWpe5ie8bMegOhMXCbig4rnKQN0yjvGinx1WlmyPkWfewRnmDmq
+	 Ra5pb+0gXGbxWajhyg5TwFvHJGGkDQEYvQT3NeCO20zVdr/pqPYrDqza7aeUy6MR4ezJL
+	 sXyHCb1KH+9esLKsdPPjTcQExVV/brb+jqFZvAhrcBtKMzrZn68nKbLAm8Al1fnc3Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sCOFBikS;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vzFkujOQ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9717D606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9717D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6902F606A32D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6902F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sCOFBikS
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vzFkujOQ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 475791A19BC;
-	Mon,  7 Dec 2026 13:09:40 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0C9334E418EE;
+	Mon,  7 Dec 2026 13:09:52 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 14FDE602E2;
-	Mon,  7 Dec 2026 13:09:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8689D11EA15D9;
-	Mon, 07 Dec 2026 14:09:33 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D44FF602E2;
+	Mon,  7 Dec 2026 13:09:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 141D311EA15D7;
+	Mon, 07 Dec 2026 14:09:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796648975; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796648986; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=WTFHGV1BF5sOrJAe9J2WWAa5MivOfoiMqubwJzOMtuI=;
-	b=sCOFBikSto6w1+rSm7Gyx2X+OZs08K/kgvDmqJAdYQGZnEay9BbUIM1VQHeF9YU52U+oUr
-	xL9iDrJtE+ZgIID0XNagBqZo2weW6l1Zsr3rIYvLRml9IAUiGlOipyjitmPcT3z72x0sVL
-	RfgAt6CJPIu36qWnKPzqDGO2R8IrQmGXVAzf682PT8KmdC4PNX8iCynykR7Hpui8ysSoci
-	Ec+GGll2AYICKepV6EsP2/M7BcnxicoCA2+Q5vlSjbXvjjv6wGNL2t3fOAhA7Ode8MsuuU
-	KeAn/0e7GnvmhFEMwV8Gb7JJjFhUYzAWhp8i3GVQxxy8rlfy0IZnxY7UtAo/1w==
+	bh=tkkGsAgbstc5BJGeu6yCxx6aDNQ/g+gTgV79HALTitA=;
+	b=vzFkujOQTeEWaASd4K+TAG2nDRK05jBNVBABD/9Qj9uz+XrlhEg2ZRIKAPZzaugqZxCKDm
+	NM/gyLvMkycIeY8YTX4zGacsWBJEl2jnP7Wv9tWa+G2IZVsRxOUdRNNmNmYsE1oLsBLJFR
+	eEHYrayvh22XH0fPOcJ5peRndNAETaqBwqLQ1UXdvrNsNy3s0nkrF1jdY7Y7beLeCIW/7a
+	AluIrC0cS+RYISrv0STAOZhvzpfs1ueF4en2wwS7StdPi68/I8fwEiI81pl+YdrQYzsZ89
+	3L6woO/crYqk9kzWgn49PaSaIRNIAY2SPqrbaoEi9Ek2WyL7bvGMpgXZs8KwwQ==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Mon, 07 Dec 2026 14:08:43 +0100
-Subject: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
- and VPWR regulator supply
+Date: Mon, 07 Dec 2026 14:08:45 +0100
+Subject: [PATCH net-next v2 3/8] net: pse-pd: si3474: Use new mW/uA
+ conversion helpers
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
+Message-Id: <20261207-feat_tps23861-v2-3-56cd36af4767@bootlin.com>
 References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
 In-Reply-To: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -83,67 +83,39 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPWR.
-Document the VDD and VPWR supply properties.
+Now that we have helpers for the mW/uA conversion, use them in the
+si3474 driver to avoid duplicating the code.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
-Change in v2:
-- Extend the vpwr supply description
-- Modify the vpwr supply devicetree example.
----
- .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ drivers/net/pse-pd/si3474.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-index 0b3803f647b7b..0c7427335c988 100644
---- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-+++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-@@ -30,6 +30,18 @@ properties:
-   reset-gpios:
-     maxItems: 1
+diff --git a/drivers/net/pse-pd/si3474.c b/drivers/net/pse-pd/si3474.c
+index c18df3c2ceb6e..c9b07914e4386 100644
+--- a/drivers/net/pse-pd/si3474.c
++++ b/drivers/net/pse-pd/si3474.c
+@@ -440,7 +440,6 @@ static int si3474_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
+ 	struct si3474_priv *priv = to_si3474_priv(pcdev);
+ 	u8 chan0, chan1;
+ 	u32 uV, uA;
+-	u64 tmp_64;
+ 	s32 ret;
  
-+  vdd-supply:
-+    description: Regulator that provides 3.3V VDD power supply.
-+
-+  vpwr-supply:
-+    description: |
-+      Regulator that provides 54V VPWR power supply. This supply powers
-+      the controller and is also the source of the power delivered to the
-+      PSE PIs, therefore the vpwr-supply property of the PIs references
-+      the same regulator. This is why the same vpwr naming is used.
-+      Describe the supply both at the controller and PSE PI levels to
-+      keep the power topology explicit.
-+
-   channels:
-     description: |
-       Defines the 8 physical delivery channels on the controller that can
-@@ -83,6 +95,7 @@ examples:
-         reg = <0x20>;
-         interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
-         interrupt-parent = <&gpiog>;
-+        vpwr-supply = <&vpwr>;
+ 	ret = si3474_pi_get_voltage(&priv->pcdev, id);
+@@ -462,10 +461,7 @@ static int si3474_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
+ 		return ret;
+ 	uA += ret;
  
-         channels {
-           #address-cells = <1>;
-@@ -111,7 +124,7 @@ examples:
-             pairset-names = "alternative-a", "alternative-b";
-             pairsets = <&phys0>, <&phys1>;
-             polarity-supported = "MDI", "S";
--            vpwr-supply = <&vpwr1>;
-+            vpwr-supply = <&vpwr>;
-           };
+-	tmp_64 = uV;
+-	tmp_64 *= uA;
+-	/* mW = uV * uA / 1000000000 */
+-	return DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
++	return pse_uA_to_mW(uA, uV);
+ }
  
-           pse_pi1: pse-pi@1 {
-@@ -120,7 +133,7 @@ examples:
-             pairset-names = "alternative-a";
-             pairsets = <&phys2>;
-             polarity-supported = "MDI";
--            vpwr-supply = <&vpwr2>;
-+            vpwr-supply = <&vpwr>;
-           };
-         };
-       };
+ static const struct pse_controller_ops si3474_ops = {
 
 -- 
 2.43.0
