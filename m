@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613072;
-	b=e+H3zO7wdzQQIUivQKlBWQhhNtcnZRfhReK2oODgo3/2jtn3CFnCU+s9bNY8T4RULjlx
-	 rCyATBnNpDp9WdtJFsCCSky5A3H6FN+cwJqBXh2RcokWIdD/z2VDygmwXxrAtk1lNM9dW
-	 L8Ig643zEu5RfJL7qSu0WFGfRKwHeXHdQZgE4Quv7icpFyVu2QCSatLaDUDRP/f/m8yk6
-	 wX3YqmuUAYvB0l2GRDq7sy1Rlrnye6q66wWXbQWiEyjoZlTUKL/BRnYa2s++LhkueiWT/
-	 AKpzkERIEO0jonv8K8J+g88FFwE0OrJSP+vbVUDNPs8C23i71lYhzj6wdRDg7cg9U7A==
+	t=1796613308;
+	b=fRJ3jHrTgyHj75VicgdkxGIvqEwwmNEmyR4xgroH0tUyAg7Tj5ncBPTVeIhDA3hxkDBO
+	 LlEKc2j6VR74udsEH1DkTUGoSQwPXeCJGOJuNGF6+Kcnb63JWhwyHrCEkEZmKjRXWVCMp
+	 odsaeHFdpm1DMoVwyCb/ke0kLFifTXgmPcznKSZ6z+RSuFvH5wy7y4I8fvAQdho9z4eJ9
+	 WxCBSw0Nk6pdxXOFp6F8a939UkKX9YFPnqVwkPWsYXSKJfV84fZgO8mbtpMi9V2I8sUSe
+	 jQoQ6YZTKFe/44cUjKDXpivfA+DHyBd6qast61hDAKt/sDWJzMApfdOT78K3r1NidXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
-	b=d26nS9lksBd406xiNVNmAmO4+XVP/VfhpBFn/itmcC06WRBRPosATq6A3LKucBd1vuDb
-	 awVKfjVtD+FAaikAKSk0FmZLR5NRIGmTxvXWIJkw+5e9AyfcS8HgmTPanb/mY0SJEfIyc
-	 JNGBSWQXjqbHrLtzXUcno8z6UVQexh/lb7ddvyeXhirM4kmHnlmV8LTmPJjnXhASn1daH
-	 QbZ3Y2ivOFnUT4ik9cdPzDCMxh9RfEWu2cYWjQSbAESRgiZt75jb6WmOKZQFW4ZawqXwH
-	 MMYBRQ0LMtat2tbAPO6TLtobuAeHw4isFZkQZ8gz1gvEAIF6XCHqd0UMZXEdbNk2Aew==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=k+EQU4jHy9/Qjm4XiOzqPJv5cKtHszsITe3J6k3H8GM=;
+	b=rOl1EFiUorCC+hQ34c9mZjY9Od1i5xofjVm0uwsW+57oN1AOso77QD7fsPmTAtonHt83
+	 ACJ/uaeYWUu8hQGJwpMO8LEwIdNEqIpVxg0i6xHmtDZqWw3QMf2e6Bp6B1BotHLmJFcbG
+	 KGFf5JJJmXb4y3GMCvh4zugxxVUTj4qiLk6IPlqg0F+GAbxCM2DCM9lZ+C7jUNtn/DNda
+	 hck1p5lVFFYDf+p1MuJ6y2f6U4LaGTVZZi2N3E7QlSjwCfKTbSA+137uOyxgk2yHnIkQs
+	 4f1aoU+lFFLyF/QqlV/7ijfyA23A8MiaUqm/rbKrf++FGB46a//pVtlULUTUtRnINNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhYyDKG;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="RFX2f/yz";
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11858606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11858606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9D3606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9D3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhYyDKG
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso2098044b3a.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 19:11:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RFX2f/yz
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8dfc23cde93so950477b3a.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 19:15:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796613071; x=1797217871; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
-        b=APhYyDKGwLmlShbMdDrjkHV8iNVm5WBICY4G48E0llHh7huVd0lIMceTAXddFnI+i4
-         XqcYm4jps6Zyv6HSW6dWovdmbBsnS7svoSzy+EIXLWlUnWnH9gaTAl44g8vmTSfFblCq
-         +KcxSumkMoAY6BNeRVyhcp1GzcvqBqj+W6KIXFKSbM4f45ci6DQTTQAGdTt9vk8+hCBr
-         fuIYryC+uxMZjY84nj3veKb2YRf8yck4hd8c3vd5Ld8vKFLSHEF9TkvPuVf850h0WPGj
-         S99M5uRhHODkl4szeGOMjUyDc/mY7fhbhspN9CVWz+0xcm3V1ObzekGCOu54VVi61p/N
-         g6jA==
+        d=google.com; s=20260707; t=1796613308; x=1797218108; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k+EQU4jHy9/Qjm4XiOzqPJv5cKtHszsITe3J6k3H8GM=;
+        b=RFX2f/yzxA+34dZbl/INxAVLjZFWURDJf5YUDTY8dxNaN3AwvJIgdWy9GWn02rRiJB
+         5Rz3UWq7sa9QTnCKKq69SbjT3/gX/eXjz1fnRhxf+ewkZ45AboPCt6pEnl9dDCjbwcRD
+         JIw12QkFW46Csb8SYUajch1VHiHGunBK5tMBVQsM7cakaod5DmiqC3JsyZeg4bXg2+82
+         1D0g++6LCWBllngCJPh9RrzL3zs6fKo4i1pQxDX2RxQ/XdNQaRw2iWpQLQkIlcMfiyAS
+         hZqt1P1/tTnFP++RULC3uAENH9jAQYiDm2t0NGTLssBhNOwbpAPYdTJpXxCJr4golbd1
+         TFeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613071; x=1797217871;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796613308; x=1797218108;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
-        b=LTkjoqGqnnvsrQZEeYXlUWZj24MujSypBA5ar3Q7ewz7qP5PNi9gKifs/qvWO8JRV1
-         Sdm6zCbXQu/0T8jMHkWZBeBxwbSl3pTXlN0SIe7ySjMoPylsi0/FdrJrzgVHuWqNmdrV
-         FQSdx0Q/HHl3KrA280GShHekRzU7MPiFKI6ahGj0ck/RWhimIR3yXrozOwI1DxatDXmk
-         wfv3Zr9QQmPqxbCCAYFvJsIfdGDeh6b/UEt0SaLr+ye36e9w5N7Nu/MmJvpc9bMk69+L
-         UOIZ99AGJenwOnrlQGuu+JqOWP72OTeKe4NV2Fi/ygbmmddeQ555VEJMwAzDE10cWFpz
-         bUiA==
-X-Forwarded-Encrypted: i=1; AL+hErE43FZW+A6sGWIxzbnwFi83bUsGCrBvFVtXQA9zvLSojS68BvTgc7wCjViK20WSZpiDQ7x789U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEOTUal36YfNyoGEM91DXR5tmxxAgTNbaIW+RNqTIR5bg4KFdV
-	6WkTiGplGYZbB+UwF4N9aqiLcgcsg1wb0c3hSstcq558Qcnkieo1IYOw
-X-Gm-Gg: AZFdTZdY2f1kiOli60RlwKnJWQPP4Hv0ql+mj0oXb+rbLJgIGzE9MPMpyWNDmkBnMaP
-	GxmwvRWGR4EFXlgKZxvfhF0aK5BFPA5IcM4J3hGUqHkUdZs5QCpFLUpSbWidujsKvtEJN6iHoBe
-	LzTaZEF3+b0YbWJy5f2Abn6TSPZ1Gh9e88IcnH+sPUfLYEwqCkMeLFb3eeUEYTkUtoEROPEUgVS
-	vF1S/vYbciqiWwNRw4lRnPr6wKGi7dEfcQHLSd7UiPMi+sLHe2LOKslvrxdOmdgX5+n1ZnER92Q
-	TqSqwdJK6SN1FcbywSMAbzob5c8EMaUw+/XUDMpNW/4WGJmTOzuHOqZiC8wrL/ZNEoT0/VUvHvr
-	BnwU//LZrEY6Z8kJoGO9UPFgC3tw2lYhTu3URXZhFrJxvvoqqIgQk7k64zSQ0bXafgp+eP6LacY
-	ovF8mKvXICCfaVNiViiaxCmCfbL1leKpTf6mIh6dN9lNmF4BQIRMhL8YlqeAYHA3xWeM73/825k
-	ewb1PVG9Q4A6igHHw3YyEwDr4l6mPURa9Ts5hU5iBKnMbT0HqXD0LAn6+1D5f/L2di74Xs+iD92
-	wNfNeWOVXYdigqvJ8J0OucpnWXm9yDWSw2acHTjxvb3v2daq2E4z9w8=
-X-Received: by 2002:a17:90b:1c01:b0:3ac:b764:8521 with SMTP id 98e67ed59e1d1-3b5cbcbe47amr9419725a91.38.1796613070843;
-        Sun, 06 Dec 2026 19:11:10 -0800 (PST)
-Received: from [127.0.0.1] ([219.152.236.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1a929f8cdsm789941b3a.14.2026.12.06.19.11.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:11:10 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net] net/sched: cls_u32: fix hnode UAF in u32_change
-Date: Mon, 07 Dec 2026 02:59:36 +0000
-Message-ID: <6f11cb528311461d8509dc220a21a306@kernelpatch.local>
-In-Reply-To: <179637065896.3146.17927365221769258223@kernel.org>
-References: <20261201075058.64049-1-alex000young@gmail.com>
- <179637065896.3146.17927365221769258223@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        bh=k+EQU4jHy9/Qjm4XiOzqPJv5cKtHszsITe3J6k3H8GM=;
+        b=z47PXT7qTawyFl5+MIrRnYL11x2C5hxaO2eCfKY2lgWwJ8LQnbw/CpNWyvlpNiRQk2
+         sluHC4f4pvLmI0T8NIv6SIra6gt8vlJLfQlVPVRNZKdUWcws5bgSLtLFaX2+UxTxYCEY
+         KWe/mjHgofCgmE5LB9/beunlocE9WNEIYBi14OaIM+/D5Nmb2VxOC5hA2qpNt+/L26C4
+         yGO5QI5xn0uTjMGgNG0Dxgm06L4cbaftZHGZtg1ajEBFcvkHCDsnaHrhgG/3zWCJUyV4
+         bM8QxfqT1AGvVf1Ry+VAHJTAIz/ebB+Kfj9exS0Z7zv+Dw96+UxQQgXUQBGZlncF4qXd
+         ja/g==
+X-Forwarded-Encrypted: i=1; AL+hErHXyMqYB1JdcnCEci0bJAfA6hxzThE0F5garIzl/SEBV01uY4Fqaq7AjeS8tVdfomFZnbg0uw0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSC4/jDGRZ0rTjXmZyDWOCBQkqmm77Ay60MG/YG8IWm9elr5Kf
+	vZdeIIzR1G8+VsvAqLDDmFB4iIviqgghVvlu7KOLEwqdBQcV3O1Ht9Tw4f7pJWWwXKDZxoo+gPu
+	SbMZtCA==
+X-Received: from pjbdj16.prod.google.com ([2002:a17:90a:d2d0:b0:3b4:1549:36a6])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:17cd:b0:3b3:c998:6d6d
+ with SMTP id 98e67ed59e1d1-3b5e0628800mr8782844a91.47.1796613307324; Sun, 06
+ Dec 2026 19:15:07 -0800 (PST)
+Date: Mon,  7 Dec 2026 12:14:28 +0900
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,77 +75,105 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207031505.1813000-1-kuniyu@google.com>
+Subject: [PATCH v2 net-next 00/10] tcp: Introduce Generic PLB.
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for the review. The hnode reference is now taken before every path =
-that can reach erridr and only for non-root hash tables.
+Currently, PLB (Protective Load Balancing) relies on ECN signals
+and is only hooked into DCTCP.  However, ECN is often unavailable
+in cloud VM and virtualised network environments, and widely deployed
+congestion control algorithms such as CUBIC and BBR cannot benefit
+from PLB.
 
-From f1ced8382a5f220f9a9cc308124ba4b63d126650 Mon Sep 17 00:00:00 2001
-From: zhuorao yang <alex000young@gmail.com>
-Date: Mon, 7 Dec 2026 10:33:49 +0800
-Subject: [PATCH v2] net/sched: cls_u32: balance hnode reference in u32_change
+This series introduces Generic PLB, a congestion-control-agnostic
+PLB mechanism triggered by a combination of packet loss and low
+delivery rate.
 
-u32_change() may drop RTNL while loading an action module. A non-root
-hash node can then be removed by a concurrent RTM_DELTFILTER, leaving
-the error cleanup with a stale pointer. Pin non-root hash nodes before
-any path that jumps to erridr, and drop the pin on both success and
-failure. Root hash nodes remain protected by their owning tcf_proto and
-cannot be removed through u32_delete().
+Generic PLB adds one per-netns sysctl knob:
 
-Fixes: e7614370d6f0 ("net_sched: use idr to allocate u32 filter handles")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
----
- net/sched/cls_u32.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+  net.ipv4.tcp_plb_loss_rehash_prob (default: 128, range: 0 - 255)
 
-diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
-index 91f4e6458785..666013c983c2 100644
---- a/net/sched/cls_u32.c
-+++ b/net/sched/cls_u32.c
-@@ -898,6 +898,7 @@ static int u32_change(struct net *net, struct sk_buff *in=
-_skb,
- 	struct nlattr *tb[TCA_U32_MAX + 1];
- 	u32 htid, userflags =3D 0;
- 	size_t sel_size;
-+	bool pin_ht =3D false;
- 	int err;
-=20
- 	if (!opt) {
-@@ -1122,6 +1123,14 @@ static int u32_change(struct net *net, struct sk_buff =
-*in_skb,
- 			return u32_kid_extack(err, extack);
- 	}
-=20
-+	/* Non-root hash tables can be removed by RTM_DELTFILTER while
-+	 * u32_set_parms() drops RTNL to load an action module.
-+	 */
-+	if (!ht->is_root) {
-+		refcount_inc(&ht->refcnt);
-+		pin_ht =3D true;
-+	}
-+
- 	if (tb[TCA_U32_SEL] =3D=3D NULL) {
- 		NL_SET_ERR_MSG_MOD(extack, "Selector not specified");
- 		err =3D -EINVAL;
-@@ -1216,6 +1225,8 @@ static int u32_change(struct net *net, struct sk_buff *=
-in_skb,
- 		rcu_assign_pointer(*ins, n);
- 		tp_c->knodes++;
- 		*arg =3D n;
-+		if (pin_ht)
-+			refcount_dec(&ht->refcnt);
- 		return 0;
- 	}
-=20
-@@ -1235,6 +1246,8 @@ static int u32_change(struct net *net, struct sk_buff *=
-in_skb,
- 	kfree(n);
- erridr:
- 	idr_remove(&ht->handle_idr, handle);
-+	if (pin_ht)
-+		refcount_dec(&ht->refcnt);
- 	return err;
- }
-=20
---=20
-2.56.0
+Every 5th Fast Recovery, tcp_plb_check_rehash_loss() computes a
+rehash probability in [0, 255] from rate_prob and floor, and
+rehashes the flow via tcp_plb_rehash() if a random number in
+[0, 254] is smaller than the probability:
+
+  prob = max(rate_prob, floor)
+  if (get_random_u32_below(255) < prob)
+      tcp_plb_rehash(sk);
+
+See patch 8 for detailed test results.
+
+Overview:
+  Patch 1 - 2 : Trivial non-urgent fixes (found by Sashiko and triggered)
+  Patch 3 - 6 : Factor out common PLB code from ECN-PLB
+  Patch 7     : Lower tcp_plb_suspend_rto_sec default for both PLB
+  Patch 8     : Introduce Generic PLB
+  Patch 9     : Packetdrill tests
+  Patch 10    : Deflake ecmp_rehash.sh
+
+
+Changes:
+  v2:
+    Patch 3:
+      * Update stale comment in tcp_plb_check_rehash()
+    Patch 4:
+      * Update doc, s/after an RTO/after an RTO triggers a rehash/
+    Patch 8:
+      * Increment plb_stale_hops and decay max_rate only when cur_rate degrades
+      * Add more detailed explanation in doc
+    Patch 9:
+      * Add --ip_version=ipv6
+
+
+  v1: https://lore.kernel.org/netdev/20261204085551.1518105-1-kuniyu@google.com/
+
+
+Kuniyuki Iwashima (10):
+  tcp: Return early when tcp_plb_check_rehash() does not rehash a flow.
+  tcp: Don't call get_random_u32_below(0) in
+    tcp_plb_update_state_upon_rto().
+  tcp: Move struct tcp_plb_state to struct tcp_sock.
+  tcp: Call tcp_plb_update_state_upon_rto() after rehash in
+    tcp_write_timeout().
+  tcp: Rename tcp_plb_check_rehash() to tcp_plb_check_rehash_ecn().
+  tcp: Factorise tcp_plb_rehash().
+  tcp: Lower tcp_plb_suspend_rto_sec default.
+  tcp: Introduce Generic PLB.
+  selftest: packetdrill: Add tests for Generic PLB.
+  selftest: net: Disable Generic PLB in ecmp_rehash.sh.
+
+ Documentation/networking/ip-sysctl.rst        |  39 +++-
+ .../net_cachelines/netns_ipv4_sysctl.rst      |   1 +
+ .../networking/net_cachelines/tcp_sock.rst    |   5 +
+ include/linux/tcp.h                           |   9 +
+ include/net/netns/ipv4.h                      |   3 +-
+ include/net/tcp.h                             |  21 +--
+ net/core/net_namespace.c                      |   2 +
+ net/ipv4/sysctl_net_ipv4.c                    |   7 +
+ net/ipv4/tcp.c                                |   6 +
+ net/ipv4/tcp_dctcp.c                          |  17 +-
+ net/ipv4/tcp_input.c                          |  15 ++
+ net/ipv4/tcp_ipv4.c                           |   3 +-
+ net/ipv4/tcp_plb.c                            | 143 +++++++++++----
+ net/ipv4/tcp_timer.c                          |   1 +
+ tools/testing/selftests/net/ecmp_rehash.sh    |   1 +
+ .../net/packetdrill/tcp_plb_loss_rate.pkt     |  84 +++++++++
+ .../packetdrill/tcp_plb_loss_rto_suspend.pkt  | 169 ++++++++++++++++++
+ .../net/packetdrill/tcp_plb_loss_tlp.pkt      | 105 +++++++++++
+ 18 files changed, 561 insertions(+), 70 deletions(-)
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_rate.pkt
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_rto_suspend.pkt
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_plb_loss_tlp.pkt
+
+-- 
+2.56.1.915.g69d5ec7298-goog
+
