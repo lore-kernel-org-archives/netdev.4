@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613610;
-	b=IVuV2KKwkPguLN9yKqosk1YAo/s6CKJT7pDT5SI/cBS01aMm29Ydcmc3+h1SUDuKCKEK
-	 JoWF8F15L1mxEex4aCC9Yr0VukUubahiu73mtKtGcmK2LNWBy2DaI4Sl615thW0u+TO7y
-	 huI1qPrs/IoRHxOWW8YS0R1UmSg1ijT8GbTPV9fu0NN4sMML+Z77K8mTacp7dy7IMjVlW
-	 /0D2eGV6JoZUuRIFAqhpUC+2Vhws+Ketz2yh9mVbIKOb+HbsssaHSwK+3MQLOOu7DoQl1
-	 kyZeGkZfaHSXL68Mx2jAaO0/DTP/mCG7rwRU2VDe12sOPCBt6OXYHk8o679EOaobAGg==
+	t=1796613611;
+	b=RMgo9tv8f33XgBkDD6WnWYmRTUBbKuWoiNcG2aYasWE71BD3CjvgkuZdyULQsE2YPhHu
+	 qBvryYhguCq/pFk+A+ccWwIb7RNh+MduxNNVFh2tvMtqOpZPz/Ib/Bpccsb9HxeaqXfLZ
+	 Xze+bwvq4I5BMuRxMptSUZDnlJhgzn2rrM8YMqdGTAcp5QNpkEu8d8yXUYPgFPav13iU6
+	 odXPxRYjddxe3p+Z4W3EufP6RzBXxlEtpPW9YXbptQuhrvc7Ncshc7Y5rEMai1R/3QKBq
+	 V4Bfcepu74Ec17pdce79yh6m/vbJuFrel+GmHc8w936zD8SvHvSOQhawv6I+y8z4hjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613611;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=7gJ/zznDuU+fhlvYbm8by4O7enuWdd2kr+Xgw5XxgC8=;
-	b=36FcQEUFHQdpEClv1HVNJvihk1soBgo3Hz3LXf/+aU+hJWcKQs+a4KSG62cZlj4DxSpZ
-	 Jv10CPx1AM7c8p5l5HEMy0fLJZRHNvqwuToW8npZO0jAtcHYnI2WwJgYtSSgvciOeZ5Yo
-	 VcmyjcTs8krzFv4LKltSYgtdr3eun42ndiqeVNQK8cRyfSAI/KEz84JM7cJ5T061wQiy1
-	 3Z1+gcpr7FoumQhy8UiDp0s0Ve5ZvJJ0uJ7AGmc3ALQJwQmJF3DtFseRZKVhK3xxdo4mq
-	 RLGOzZaS0OnzHkRZseYfPUxEl6OfEBOWWJWJb8CuEQWn40fK3Pf8+b48ZrGPf3vHOuA==
+	bh=ZA1aUQvogFIwWJnKIuCitNfWs4lQxVDYWGcSFE/wplk=;
+	b=elbJGZ5SrAYtNrkIFE3iktpDcFGQkbUAbQmca2gDhfW46DbzvzdHL5DdL13Phlqk8mUR
+	 RGxl2cZ+t3cCgYB2SV+rQg5vngKiBtGL/wX5r1602LGBIKzaP2Y5TwaIbnpFNnOzNPYTu
+	 uscK+X7Gx7cgcgPjmw+Tf21Oc2hqLfYKmGXASMkAiLRUW/dv6be+9o7mpNBgt1Hrf8Rrt
+	 N7ISnsLXs4EWvdHlwAFiFD8S+AdjYc1zmPjQDdnNUVxUX9zCDMotXo0lmALCJtHvlnqLS
+	 nUur074PgaLt8s9/nbOz7+1QgjMF4yN7yhZsw40RR4yu5ISJY9sSTSBY+0ZSzOwBB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofHcgMDf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P652gNVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B7E606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877B4606A32F;
+	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofHcgMDf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07831F00936;
-	Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P652gNVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F331F0093B;
+	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613609;
-	bh=7gJ/zznDuU+fhlvYbm8by4O7enuWdd2kr+Xgw5XxgC8=;
+	s=k20260515; t=1796613611;
+	bh=ZA1aUQvogFIwWJnKIuCitNfWs4lQxVDYWGcSFE/wplk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ofHcgMDfyeuZycqA+im8Kucwqytp1WaXdNZzIjH3z6XNYEuFfhr3JH0gaRI3txLY7
-	 Lux8wLQIlElp+R2NZDbtD964C1KT5Up9Jk/vHKptkn17NdA4f+CZlPojr0jp/xNYsL
-	 zC/Rr3c00MAXkubFdR8jNgHIN3jvaouv3YzolnJWHcK+eV7forcVprhT+djRWIZhg0
-	 cUetgc+67fHRUtwfCymKjWmezq5Rqqv550ll5+kLhNdZOMiQI1hOH93aCqc/qFDVzT
-	 zIv6GbT/pi4EXeetZSAd3tkP0QFfgdJjDMoc+BkQy8aP6ftpr5xUdgYwOXHyg/tmDj
-	 +OMLlTag4p17g==
+	b=P652gNVgBNI0FmYGfu+uSO0yr2jqbBW75E1JmKaR4my1E/uCUrvBNe/AOoOGhT1c0
+	 zwnp2ZDYONk0kNoU0HsJGXDxnl33SPErJE35v3aUKjK5x/tysD5MYm63x14g/AUNfT
+	 y26mH2c1zbUEsoNFFQObVpmekGxcAvqpSG5Q+zoxvpI1CFL5BZwnQJrspB+jf8OZf9
+	 oYGwTkWA0DCE2Itlj4MCE/C1L6Ylw07JgxuBhUkV3d/+plnaGMwLkKFAfmj6Hq6f5+
+	 ryRJtQB0H9nDfCX0f4uoFg3IRumtB2ykZxuR95Y2574l/AeRPnDX3/+E1AXzR0nCV7
+	 dF1TqkzLvg5ew==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C8D3808236;
-	Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA2B3808236;
+	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] ipv6: validate flowlabel ownership after cmsg
- override
+Subject: Re: [PATCH net 0/3] net/sched: fix the add notification of matchall
+ and
+ cgroup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661360814.3364559.3664573914157423920.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 03:20:08 +0000
-References: <cover.1795693858.git.caoruide123@gmail.com>
-In-Reply-To: <cover.1795693858.git.caoruide123@gmail.com>
-To: Ren Wei <weir@nebusec.ai>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- celston@katalix.com, jchapman@katalix.com, willemdebruijn.kernel@gmail.com,
- joe@dama.to, kuniyu@google.com, leitao@debian.org, jiayuan.chen@linux.dev,
- lirongqing@baidu.com, n0ps1edzz@gmail.com, vega@nebusec.ai,
- caoruide123@gmail.com
+ <179661360964.3364559.16147573356828974484.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 03:20:09 +0000
+References: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
+In-Reply-To: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
+To: Dave Seddon <dave.seddon.ca@gmail.com>
+Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, yotamg@mellanox.com, tgraf@suug.ch,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 11:02:19 +0800 you wrote:
-> From: Ruide Cao <caoruide123@gmail.com>
+On Sun, 29 Nov 2026 16:42:38 -0800 you wrote:
+> mall_change() and cls_cgroup_change() do not return the new filter to
+> their caller, so the notification for a matchall or cgroup add has no
+> handle and no options. Patches 1 and 2 are the one-line fixes; patch 3
+> adds two tdc tests that fail without them.
 > 
-> Hi Linux kernel maintainers,
-> 
-> This bug is tracked at: https://bugtracker.nebusec.ai/f/12090
-> 
-> We found an issue in net/l2tp/l2tp_ip6.c (l2tp_ip6_sendmsg()), and the
-> same pattern in net/ipv6/udp.c (udpv6_sendmsg()) and net/ipv6/raw.c
-> (rawv6_sendmsg()).
+> The other classifiers already return the new filter.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/3] l2tp: revalidate IPv6 flowlabel after ancillary data
-    https://git.kernel.org/netdev/net-next/c/10c7df771b60
-  - [net,2/3] ipv6: udp: revalidate flowlabel after ancillary data
-    (no matching commit)
-  - [net,3/3] ipv6: raw: revalidate flowlabel after ancillary data
-    (no matching commit)
+  - [net,1/3] net/sched: cls_matchall: return the new filter from mall_change()
+    https://git.kernel.org/netdev/net-next/c/951a67a0612e
+  - [net,2/3] net/sched: cls_cgroup: return the new filter from cls_cgroup_change()
+    https://git.kernel.org/netdev/net-next/c/8dff40e7d68d
+  - [net,3/3] selftests: tc-testing: check the echoed matchall and cgroup add
+    https://git.kernel.org/netdev/net-next/c/714c569c7d23
 
 You are awesome, thank you!
 -- 
