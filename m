@@ -1,114 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639369;
-	b=z2jXxhXZdOqvRDyTYr756Kxn6xB04btgPVKlLjRExBxo0x0NKHVIHOsTo+pvVh2vT+r3
-	 cPMNQEjcwSDewryiOkrjhjXp/glIKn+zMZ0CcclWUkF8DYFePIXVMaEq12vEm8c6Ux4gI
-	 Nz8RNHbECu6xzWijmMrfPFxHEFKsq2/h+xBoccM7eRh5SSeeof0rpGYal1FHXhf4spOla
-	 cBQGgE5PnK1NbUJCRoJCGUP6JbL9f+IWhfhrsh6cdvj+lnudSZRsszCXb/aXTC5Ik222s
-	 lnS9e99zOGE6mzz2wwWk3bZpgbJMPGpjKMOrRSSlNkVD3dqOUhS9BJgMehe/pZgTekg==
+	t=1796639406;
+	b=qCeP9XAJRCT39PsMKDasceXztmf0XjTW7YNw/ZnDCOScreuh9uBBK2QxkSThtEUGsoh8
+	 JxBds7RXdDCnrybOuGcGD2So1vyWN5Yco1pFOjgYOECXH/eu3BQNiOUQayU6+8bMeEGd9
+	 6591vuMY2iV8mDeOErT6odDoFOg0LukOGhexFZ36kw5B426qj15iJ2/bM8R1/BHf30Zv6
+	 M+s0HjiaQNxEkO3y6EpSrwu1AkJYVIu99wZdGFeYb6/tcFeuBKJosl+YpdOzbPlQZ6QqX
+	 KCSNpEBuPYP6TLLMUTpR2yfTtnT4rqrWNBp+RjF7jEguMT23xknp3LOI3SwdmgoxI9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=q6MqBXbUcC5iFPpkpQFirq7mMtLJDhG9TeK+C5x0r/A=;
-	b=LqB9YAXPkUulf4YVG7YxylaXXpQV/aY4Z+7HKTy5IsHo8XmBVMsb5a/Tt/VspDLpl+OX
-	 OmNAmnrcYwPY/JPXngNil8Caug0frtfz01Nvw3GQBnW4APNUoGOYe2Uz53aF4hMkQ3V7r
-	 og3B4owvNciUS56F+nBheo6z10bOX+CqQHOfYtenTskBJt8diuDzlIfNApN8lYmncQuge
-	 EhGNKHuUZGS/yvUdqj+/Z1EfdKQul55PtegX9rSolgIo8A+LyQDcN4bS8BY1pqGAILNsL
-	 YFcJTG84xiwiEqVCSdV9hYEVkloWsedOn7tMG03VgTM/syAJ/OpvcZgj7KC4QUZF8mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=6m3joE8X4uptkbQVNI4S9QJuERl2JBwE/hH9DZXTayM=;
+	b=bCq5y3Rb8L7tBb6RQ3UeN/ERg/kBbkpiokiV2VQb0iGueMrEZTx3NzcanKem2oUT/b76
+	 zeVDvmcyeXbljIML2kaYLbx6M9+KjWzjGFrdhvEey9smrmHvfy/rLgeJhCP+jR+jlOhWt
+	 kPGuP8qy6XUiLB6u0AnVYC5sPAEZenkXn70bvA0kb5Rwsna4JbhX7GEDcynVlFSN2i2tL
+	 xjuBTecfVK2rJsTlC6dtSWpN8abyxeZVyWkHmcGugvC8q1L+3mTIIwWg46XTz3ZvMjqDa
+	 Yqw5VpZzuBBtnh7cR3LI0zXiadLGYWQQ2/HXf25cV5vDJiQgwwNPDbCWUXvWNc/i9xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TtLg5KYF;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlJq9Epe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CBA606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05CBA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B44606A337
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TtLg5KYF
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c52640e8b95so398978766b.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 02:29:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796639367; x=1797244167; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q6MqBXbUcC5iFPpkpQFirq7mMtLJDhG9TeK+C5x0r/A=;
-        b=TtLg5KYFaHS0VyCSIMOfH15SEn4uhZUllnZR1dCnH9dF4pIKJhmhkWmv/Qvxuq+0wC
-         YYT8xo1oNHUB2kyJ3BbYUtx/hlYqONj8CBYnJ5sgf5+P1Bwa6EbMvdkclI0hrjW2F+J9
-         jTD3JwG15/aDmk9vXtoJ5pTnjVLHAsXmxiZtU0Ln0HONDNxmbR8pXY0B5BqeFig2wKQV
-         q1Us+xnPHup9zzf3cIjEDS1foAvLysO0d485v+wCYvqrpzDQ1l1av88Ivu8F16EODFq/
-         Ubq6ulasJTVEkL+Bmuq7BnJ2pVeTwkW9iw6TpLQ71cjOGAutoE5XSyRK+PvBpl5iefbC
-         Xg3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639367; x=1797244167;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q6MqBXbUcC5iFPpkpQFirq7mMtLJDhG9TeK+C5x0r/A=;
-        b=gB2lkWpVaS0vurJxerJ1IL2oG4WQuLha/fqbApZlC1ziB++pneXBTJwv3q03PvklXj
-         wf75l2VgdRGvbx1iZOzJwEPISG9RB9G+8DG/RmiTDwnFdWhtTa09RRmOUyYjpp6rWbZH
-         Q0b4OYa0NQzDY9Dln3sSs1DQOFMnLxUi9Gk2GXv09j46n0+Fd+YX1li4/qyaH+WOE+I4
-         QVJ21s90Soxscu8dM3lBcg/rmo6k2ghK2zfTjsehvJOq/XpTYZmMDDIQ5WVq0TBiLzO2
-         yIrEPoPUOYCB0hZ2Cy4KqVEsqJsfRjXNr3ocjK7GUZf2VHc9Mfuqcc+2dOc+ev7S7TqU
-         clMA==
-X-Forwarded-Encrypted: i=1; AL+hErH+QrjnLpU/6Ri9A7a5IsBhPkamqxgOnBpEdUivFV45hSZiSd1CPUx16mrE6ja6C/Wo2eByaBQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zrakb26eiW7Gy/V0G8PA/N9kjIWoUHuSGKRVhnGYNS7o5yLTP
-	cGAXtvntcy/eLmIJyFAlPV4Q/MP54pEDHgMNl5IW6Ok3OPva8kF7Pt78lNWdeOUERA==
-X-Gm-Gg: AZFdTZfqlj9pqBOBrKe1VztMFy4UGN2MO4em7qrZ162nmgwjl4EShcXjJ9SrsqCGPBd
-	Z8cyufASN3eDyr939u3VY0t3vBoxYuMtQ3vL+l9zRUdRyBTfUWENvUL3qlwe6YQr22ar315VTIt
-	MTvQDy9yl0ylaOR0Dla4xqizcSSJ2ytzmf70ao8K/DnvLBs25OZseAdzb81Tky5qgORi9yKzEgF
-	aIZxuZJcMuXT9HHE7OTL0DfB5ByuL4etqQ9NRD5xI5mkL4d6UCPw4Qq1APUg5QxsCHxUUjQ4Avm
-	12dj8+N1J0Rn8swz9AR1EKsc2GQPpRYy/vLly5FN6DcspCAeizd9NIY7SY1N5lrUPi6wfmMcA0N
-	OEI9OwwGVe+V1ItKDYcibLH7/QTyPOOvULxPr4kzw0rJ1R/8EQU+tBtQ3MwkZ6Dr7H1CYkd4V2V
-	IJ0c2L/c1oAEYFSTrfX9mD4vYsFmm+RJR4m2xmHosuKny/e6rOBsoAPNIHwHQs0BULW7wFg5pfG
-	SWEEpEpH1BUJqe0n6wHOTzY3yC8XS6PPegnCHdKR4NNkBKUvAnWW4yhknDXXVIIYJ4D7BS0N6Lc
-	hLqMJSkvD6yZHEsMrB0aQ12evhNx0cXI9XlmeGCHhlpnWPu+cLVWGby7Ff29+PfunQoNydaqrpk
-	jSDpdMlFDfcyjw+zW0IOXxCj5RqWkcB9m0GGl/+UdtO9aoUVHBA+GdMDb3TWyOGXoBZTH+49VkT
-	Chpg7LZAb8fOtemIRja/nlKwW9w+OpS9I/gy+mt7wWBqy1weel1b2zJCqolh9/v5kzFde7p7o47
-	Go7C2LbvWdrN0JWDSfXs51nYf9ebviWgaczIieAYBrjEzaasAQhrVUOq4f7IniUgSSdP4kxiAzG
-	LDPS5rXLTQ8=
-X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id a640c23a62f3a-c5276ec9e81mr529600866b.34.1796639367258;
-        Mon, 07 Dec 2026 02:29:27 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525afa332csm408867166b.0.2026.12.07.02.29.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:29:26 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: olteanv@gmail.com
-Cc: andrew@lunn.ch,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	alvin.sipraga@analog.com,
-	sdf.kernel@gmail.com,
-	linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	f.fainelli@gmail.com,
-	paweldembicki@gmail.com,
-	tobias@waldekranz.com,
-	daniel@makrotopia.org,
-	linux@armlinux.org.uk,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/7] net: dsa: bridge numbers across switches
-Date: Mon,  7 Dec 2026 11:29:27 +0100
-Message-ID: <20261207102927.3755632-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axZ3u564gg6VdjZN@skbuf>
-References: <20261206100504.1409651-1-julius@bairaktaris.de> <axWZAlNxFFH4Vko6@skbuf> <20261206230910.647001-1-julius@bairaktaris.de> <axZ3u564gg6VdjZN@skbuf>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlJq9Epe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251B81F00A11;
+	Mon,  7 Dec 2026 10:30:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796639406;
+	bh=6m3joE8X4uptkbQVNI4S9QJuERl2JBwE/hH9DZXTayM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=jlJq9Epeuu1+fQfW5kYCo4hQvldg9t7FdwY4+EKIq+NQF7vzxL987YI87g5IENboe
+	 tKUIFLYlCqBuv20vMr6W4Ne0s17z7/70KtkpGEJx1NCMWQDOaxNOoigyPtbCiBn/R4
+	 uplVpVE4AAYx0X8j7Ym8dDnHZVqQlD/U7TXAJc74tzeEu9hgXUvbOPi6ZNt41C4Vzl
+	 8M5rUDVgaXyGmexS5LgKgtF7MORS+AVnEnoX1f5OT29cf5NatV+M87Tm2oQQVokUTN
+	 dDmAoyMxl8Rw4MHUXGDRLPK/38mSFiSyBMl1sCjjubGvL9yV5sMDkhU42eGe0JZOfD
+	 mX9OuK/0Ntw/Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB913808236;
+	Mon,  7 Dec 2026 10:30:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,28 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2 0/3][pull request] Intel Wired LAN Driver Updates
+ 2026-11-25 (ice)
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179663940490.3559280.7012034074598264123.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 10:30:04 +0000
+References: <20261201005258.1323948-1-anthony.l.nguyen@intel.com>
+In-Reply-To: <20261201005258.1323948-1-anthony.l.nguyen@intel.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, andrew+netdev@lunn.ch, netdev@vger.kernel.org,
+ przemyslaw.kitszel@intel.com, maciej.machnikowski@intel.com,
+ grzegorz.nitka@intel.com, jacob.e.keller@intel.com
 
-On Mon, Dec 07, 2026 at 11:53:49AM +0200, Vladimir Oltean wrote:
-> There are a gazillion problems in this world, but as a general rule of
-> thumb, if it's an LLM that pointed you to them rather than they having
-> real world impact, direct all such patches to net-next. dsa_loop is not
-> a real world driver and may also be used non-real-world conditions.
+Hello:
 
-Understood. None of these was hit on real hardware, so I am withdrawing
-v2 from net. What the qca8k tag_8021q work needs will come to net-next.
+This series was applied to netdev/net.git (main)
+by Tony Nguyen <anthony.l.nguyen@intel.com>:
 
-> Also, the stable kernel (to which 'net' patches will be backported) is
-> supposed to be stable, so changing the locking scheme of a framework is
-> a major decision and the justification must be strong as well. Please
-> consider updating Documentation/networking/dsa/dsa.rst with the locking
-> rules you want to propose, explain why they're this way, and please
-> hand-type that part.
+On Mon, 30 Nov 2026 16:52:53 -0800 you wrote:
+> Maciek Machnikowski stops E825 PHY/PHC clock drift by holding the PTP
+> semaphore throughout PHY timer startup; protecting shared register
+> access from concurrent clock adjustments.
+> 
+> Grzegorz Nitka removes redundant PTP command programming to prevent
+> potential races with other PTP operations.
+> 
+> [...]
 
-I am dropping 7/7. If I come back to it, it will carry the dsa.rst
-change, written by me.
+Here is the summary with links:
+  - [net,v2,1/3] ice: ptp: serialize E825 PHY timer start with PTP lock and incval
+    https://git.kernel.org/netdev/net/c/70ea58b036c2
+  - [net,v2,2/3] ice: remove redundant cross-timestamp PTP command
+    https://git.kernel.org/netdev/net/c/7a1eb6afe95a
+  - [net,v2,3/3] ice: fix computation of ETF timestamps for E830
+    https://git.kernel.org/netdev/net/c/8ee8f5426b95
 
-pw-bot: cr
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Julius
+
