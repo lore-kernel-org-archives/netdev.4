@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659296;
-	b=EH/2UKs5zCLI700VqOJNxSCNgT0ZsUey9oGG8ac3p7ddqtXOnH2XKfCt2HrenB0P7WK4
-	 mc+KrTvY4mLDWQbk8b9EY0eRJA+mdxlBU/QjocasMyR1cTAR1PAk+2bQ0W+vWiLgSXZR1
-	 Bs4Dw9cL4Cn4qnZVbvV+OFop/0UbHrPB5G3FMTBbeeH+BeDCFfdyqWy973nHrt/TF9vGv
-	 AeZT+cx+vpvsEycVc9BQp9e1tid5HbW1XrhMVT0uTJIUS57ptFFrGShJi5DVbPvsFLNF4
-	 G1i6PxxVZE8cZMfEJhr0ewR1adyddICLJPTDaEwI5FE6KD2eu6sKXdmGJiboitEAXdg==
+	t=1796659331;
+	b=5pZGBcheHfO5H/KldD7K8vL0GFs2UQzitDbZoGcQp3x9XgFOvtMzmqvF4soSHkkJ9BMP
+	 MGy6y4qihhz0Vpf4VrU6pF2+mtiXZcHMGdY13iWHICo71yBNqo7HQlXBz0PHt8IxdHZnz
+	 gL6ppWLMbPW+pl93qlttoTL87npdGw2TIReHwlPOvlf3o2ZJuwSNN8OCWRmyrl47oh0+J
+	 AamsJINSBzx+byXXaAT1wufjHNCWfeDGFTDKwNsPUk96tG53JazX7OAIbjBz7LPY8vMY5
+	 JptEgGMuPoGm7No22rrBVyfSpW9rGy1+EvLRXXzCrVo4pgxxhbZ645avq5WufPCZ7BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659296;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rvC6An4HEB400wnD4wLafOmkIAc+mtURPWs7a0yuj/I=;
-	b=pS79vs4UaHT69Kdgc4xs23HgTNqoRVKEdCCi4n78xdHqIApsaVy8HsbyIC2Pa6Sot7tF
-	 rsiYZ13WwtPvXfSTuO4IEYWgttZDP4giEidXrfBWWhEYbhMIKVaFXcobGemF8CO6w3evi
-	 SZDwOl/zNW111e9kAVzDeDMW9dDWzR/b3zwudwhdqv1IR9gGyRY0U/1EKT/2EbMSLrd+h
-	 5B6BRM5dMMEhQ2JfrakXrnYBwCyr10h3VrZEH/XEryd0FX5yx7eSdFtoNI/KJilO2Peix
-	 PjigpOsHXg4o6iyHLT8tZpW97OmdijaH3Znv6kAk5TXFPJIW++uB0n4EUkysoJ7iqzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659331;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=grDbeKr2EMJS91NLajdLSKiLFyb20T+8rwZ2sK2ganw=;
+	b=dZbKt3/9KFm1uf/KoDIlM6wG5zOgeQ9Oo/grB8jnipXU3HhvOWbJGJX3dY0klaG98RGQ
+	 xCyh9rOF9Cw5JzdBTw8hFaKoEGK8SD72BQXfSgQuN+rvhiX/EHlpvreQkDmmOrYXrnETA
+	 ZhouENKxwgtnnnSA2cuQXbB9/eYVjZz+AIdm7rOFlSLy40kJsz18bPHC6r/VtQo8GnAz3
+	 vIW0kVK+/nLt4WJLQD8F4s1QIi+kLFKKm4KkBXxHv/+eQLTPxJ7U+ZlX46ahMkYFK3ZeG
+	 KgKlVBmllY0SqyyK+J8c2EnRDkLRiqY+mOlepuDPk0EieiEsii4NcvOZc6UuEr314+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1ks6nhM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C44E606A322;
-	Mon,  7 Dec 2026 16:01:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1ks6nhM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D429C1F00A15;
-	Mon,  7 Dec 2026 16:01:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659296;
-	bh=rvC6An4HEB400wnD4wLafOmkIAc+mtURPWs7a0yuj/I=;
-	h=From:To:Cc:Subject:Date;
-	b=E1ks6nhMZNW6/cLdcIQmhzpdjQYsEYE4A8+39oE4y2EkAGJo776npwPFTmwfWZUis
-	 1vgbkicX4MsUmoAanb6Irxc2uMFA8jvUBrHZIKkRKUmYce99ajhQeHrAFttJSXP7pP
-	 +yLnxFB/fOH7zqCuWRzlajR+gvgy4aK7U/5X8YHrSHnTvCp+R9Yzuk9rbUwT1+Asp0
-	 RoLMpd9XRnFudNrpowNDUbhQSdgxsa0BhnBWDo0RqKcWVUneFMuzHfIiLFY/MidTBr
-	 ot4+fxO0bfQailjs6uxwxSQBx/cHenHcEHee+CAsiOCSI/anPYIRuBj7ndxnt7RjSY
-	 mVpDV0AoMMsGA==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Lemon <jonathan.lemon@gmail.com>
-Subject: [PATCH net] xsk: Annotate the lockless accesses of cached_need_wakeup
-Date: Mon,  7 Dec 2026 17:01:26 +0100
-Message-ID: <20261207160128.3797634-1-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35EE4606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 16:02:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35EE4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so4175104b6e.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 08:02:10 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659330; x=1797264130;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=grDbeKr2EMJS91NLajdLSKiLFyb20T+8rwZ2sK2ganw=;
+        b=yeiy3jbT1gJewUM9iZoRDbdke59iYqo4lUvK1kv7K0S7sH/mwhA93cw9lRm434acBA
+         FG3tLgiZuwyw/m5qQMTBf2+YQ02qg/h65wk8+OeDjqprbqAX4959FTfPULH+AZ2xha5a
+         j0BMawkkLBm345OMpuA9QPBPAa/SRo+EsWq8u/UAz68JwV6xAWIEE9AJkrDlp4K3+YpB
+         ftwg9FhXrX6vAOCWyZxtbFbgAyAKQtMNnpRfrindvGagDFjpFSmxg2QulCxCzIJ97apX
+         LV6p9a2Q62+3IoITvI1/Tlpx+sMEPp0UynJIgxpyi5WvkIS2j7yrtNiNCFizDYiFfXDV
+         zJ4A==
+X-Forwarded-Encrypted: i=1; AL+hErHknxIC00YMjEiol2bAbn8Yy+uV1p7J4RC2aXzqMy29gFfyugBLclx7d90k85wWtezTvpkeE3c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kx/SfMpYdoUYLET3ble0v8Hvs/9pfxgN+EuKjASmF84hrNXqc
+	rJjZk+OGALhF7uZjXmzd0OecCC0TjyOKZHCxP4TP9RcxmSYv6j68+KH/Nfdl6hjNA55SoYzLc7D
+	9Z6JeGkn8ghLcZewO7F5QnjzqTN5EMOt/pML8g1HMXY8nwPgS70gZv7Xkayk=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,129 +58,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:13c4:b0:57e:cf09:f756 with SMTP id
+ 5614622812f47-57f207d8295mr9039770b6e.27.1796659329998; Mon, 07 Dec 2026
+ 08:02:09 -0800 (PST)
+Date: Mon, 07 Dec 2026 08:02:09 -0800
+In-Reply-To: <20261201085814.82573-1-alex000young@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16d881.7375a9b9.1d867b.110d.GAE@google.com>
+Subject: [syzbot ci] Re: netfilter: conntrack: serialize helper extension allocation
+From: syzbot ci <syzbot+ci53d57d49879c4422@syzkaller.appspotmail.com>
+To: alex000young@gmail.com, coreteam@netfilter.org, davem@davemloft.net, 
+	edumazet@kernel.org, fw@strlen.de, kuba@kernel.org, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, pabeni@redhat.com, pablo@netfilter.org, 
+	willemb@google.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Drivers set and clear the need_wakeup flags of a buffer pool from
-their NAPI, while sendmsg, recvmsg and poll read them in the context
-of the application, without a lock. Currently, all of these are plain
-accesses, so the compiler may tear or repeat them. Poll reads the
-flags twice: it may test one value and pass another to the driver.
+syzbot ci has tested the following series
 
-KCSAN reports the race with igb in zero-copy mode:
+[v1] netfilter: conntrack: serialize helper extension allocation
+https://lore.kernel.org/all/20261201085814.82573-1-alex000young@gmail.com
+* [PATCH net] netfilter: conntrack: serialize helper extension allocation
 
-  BUG: KCSAN: data-race in xsk_clear_rx_need_wakeup / xsk_poll
+and found the following issue:
+INFO: trying to register non-static key in nf_ct_helper_ext_add
 
-  read-write to 0xffff0000ca569ba5 of 1 bytes by interrupt on cpu 0:
-   xsk_clear_rx_need_wakeup+0x6c/0x90
-   igb_clean_rx_irq_zc+0xac0/0xb28
-   igb_poll+0x7ac/0x20c8
-   __napi_poll+0x64/0x218
-   net_rx_action+0x2c4/0x670
+Full report is available here:
+https://ci.syzbot.org/series/6761df87-b76d-4b3c-80ff-3b3a54bb4242
 
-  read to 0xffff0000ca569ba5 of 1 bytes by task 328 on cpu 2:
-   xsk_poll+0x14c/0x2e8
-   sock_poll+0x158/0x180
-   do_sys_poll+0x520/0x8a8
+***
 
-  value changed: 0x03 -> 0x02
+INFO: trying to register non-static key in nf_ct_helper_ext_add
 
-Write the flags with WRITE_ONCE(), and read them with READ_ONCE(), once
-in poll.
+tree:      net
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net.git
+base:      229a3df3965f65d673a40b89433518812091eee5
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/ac38eb7b-80da-4211-9d9f-aff64c934cfe/config
+syz repro: https://ci.syzbot.org/findings/10737bbe-8ad3-46bd-b701-be3b82948430/syz_repro
 
-Fixes: 77cd0d7b3f25 ("xsk: add support for need_wakeup flag in AF_XDP rings")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
+INFO: trying to register non-static key.
+The code is fine but needs lockdep annotation, or maybe
+you didn't initialize this object before use?
+turning off the locking correctness validator.
+CPU: 0 UID: 0 PID: 5897 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
+ register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
+ __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5162
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __raw_spin_lock_bh include/linux/spinlock_api_smp.h:182 [inline]
+ _raw_spin_lock_bh+0x36/0x50 kernel/locking/spinlock.c:205
+ spin_lock_bh include/linux/spinlock.h:353 [inline]
+ nf_ct_helper_ext_add+0x23/0xb0 net/netfilter/nf_conntrack_helper.c:187
+ xt_ct_set_helper net/netfilter/xt_CT.c:94 [inline]
+ xt_ct_tg_check+0x5d6/0xa00 net/netfilter/xt_CT.c:204
+ xt_ct_tg_check_v0+0x191/0x2c0 net/netfilter/xt_CT.c:251
+ xt_checkentry_target net/netfilter/x_tables.c:1115 [inline]
+ xt_check_target+0x619/0xca0 net/netfilter/x_tables.c:1138
+ check_target net/ipv4/netfilter/ip_tables.c:511 [inline]
+ find_check_entry net/ipv4/netfilter/ip_tables.c:553 [inline]
+ translate_table+0x17a1/0x1f70 net/ipv4/netfilter/ip_tables.c:717
+ do_replace net/ipv4/netfilter/ip_tables.c:1136 [inline]
+ do_ipt_set_ctl+0xa53/0xe20 net/ipv4/netfilter/ip_tables.c:1635
+ nf_setsockopt+0x26f/0x290 net/netfilter/nf_sockopt.c:101
+ do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
+ __sys_setsockopt net/socket.c:2424 [inline]
+ __do_sys_setsockopt net/socket.c:2430 [inline]
+ __se_sys_setsockopt net/socket.c:2427 [inline]
+ __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f0941da9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f0942d26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000036
+RAX: ffffffffffffffda RBX: 00007f0942035fa0 RCX: 00007f0941da9b59
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f0941e3a18b R08: 0000000000000248 R09: 0000000000000000
+R10: 0000200000000080 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f0942036038 R14: 00007f0942035fa0 R15: 00007ffe2b8be498
+ </TASK>
+BUG: sleeping function called from invalid context at ./include/linux/sched/mm.h:322
+in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 5897, name: syz.0.17
+preempt_count: 201, expected: 0
+RCU nest depth: 0, expected: 0
+INFO: lockdep is turned off.
+Preemption disabled at:
+[<0000000000000000>] 0x0
+CPU: 0 UID: 0 PID: 5897 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ __might_resched+0x36a/0x4c0 kernel/sched/core.c:9250
+ might_alloc include/linux/sched/mm.h:322 [inline]
+ slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ slab_alloc_node mm/slub.c:5011 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_node_track_caller_noprof+0xec/0x720 mm/slub.c:5662
+ __do_krealloc mm/slub.c:7075 [inline]
+ krealloc_node_align_noprof+0x19a/0x390 mm/slub.c:7096
+ nf_ct_ext_add+0x1f3/0x4a0 net/netfilter/nf_conntrack_extend.c:126
+ nf_ct_helper_ext_add+0x2f/0xb0 net/netfilter/nf_conntrack_helper.c:188
+ xt_ct_set_helper net/netfilter/xt_CT.c:94 [inline]
+ xt_ct_tg_check+0x5d6/0xa00 net/netfilter/xt_CT.c:204
+ xt_ct_tg_check_v0+0x191/0x2c0 net/netfilter/xt_CT.c:251
+ xt_checkentry_target net/netfilter/x_tables.c:1115 [inline]
+ xt_check_target+0x619/0xca0 net/netfilter/x_tables.c:1138
+ check_target net/ipv4/netfilter/ip_tables.c:511 [inline]
+ find_check_entry net/ipv4/netfilter/ip_tables.c:553 [inline]
+ translate_table+0x17a1/0x1f70 net/ipv4/netfilter/ip_tables.c:717
+ do_replace net/ipv4/netfilter/ip_tables.c:1136 [inline]
+ do_ipt_set_ctl+0xa53/0xe20 net/ipv4/netfilter/ip_tables.c:1635
+ nf_setsockopt+0x26f/0x290 net/netfilter/nf_sockopt.c:101
+ do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
+ __sys_setsockopt net/socket.c:2424 [inline]
+ __do_sys_setsockopt net/socket.c:2430 [inline]
+ __se_sys_setsockopt net/socket.c:2427 [inline]
+ __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f0941da9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f0942d26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000036
+RAX: ffffffffffffffda RBX: 00007f0942035fa0 RCX: 00007f0941da9b59
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f0941e3a18b R08: 0000000000000248 R09: 0000000000000000
+R10: 0000200000000080 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f0942036038 R14: 00007f0942035fa0 R15: 00007ffe2b8be498
+ </TASK>
+ip_tables: iptables: counters copy to user failed while replacing table
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
 ---
- net/xdp/xsk.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
-
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 48a835e53518..df195d31e11f 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -54,7 +54,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
- 		return;
- 
- 	pool->fq->ring->flags |= XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup |= XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup | XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
- 
-@@ -71,7 +72,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup |= XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup | XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
- 
-@@ -81,7 +83,8 @@ void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *pool)
- 		return;
- 
- 	pool->fq->ring->flags &= ~XDP_RING_NEED_WAKEUP;
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_RX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup & ~XDP_WAKEUP_RX);
- }
- EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
- 
-@@ -98,7 +101,8 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *pool)
- 	}
- 	rcu_read_unlock();
- 
--	pool->cached_need_wakeup &= ~XDP_WAKEUP_TX;
-+	WRITE_ONCE(pool->cached_need_wakeup,
-+		   pool->cached_need_wakeup & ~XDP_WAKEUP_TX);
- }
- EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
- 
-@@ -1378,7 +1382,7 @@ static int __xsk_sendmsg(struct socket *sock, struct msghdr *m, size_t total_len
- 		return 0;
- 
- 	pool = xs->pool;
--	if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-+	if (READ_ONCE(pool->cached_need_wakeup) & XDP_WAKEUP_TX) {
- 		if (xs->zc)
- 			return xsk_wakeup(xs, XDP_WAKEUP_TX);
- 		return xsk_generic_xmit(sk);
-@@ -1418,7 +1422,7 @@ static int __xsk_recvmsg(struct socket *sock, struct msghdr *m, size_t len, int
- 	if (xsk_no_wakeup(sk))
- 		return 0;
- 
--	if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-+	if (READ_ONCE(xs->pool->cached_need_wakeup) & XDP_WAKEUP_RX && xs->zc)
- 		return xsk_wakeup(xs, XDP_WAKEUP_RX);
- 	return 0;
- }
-@@ -1441,6 +1445,7 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 	struct sock *sk = sock->sk;
- 	struct xdp_sock *xs = xdp_sk(sk);
- 	struct xsk_buff_pool *pool;
-+	u8 need_wakeup;
- 
- 	sock_poll_wait(file, sock, wait);
- 
-@@ -1449,10 +1454,12 @@ static __poll_t xsk_poll(struct file *file, struct socket *sock,
- 		goto out;
- 
- 	pool = xs->pool;
-+	/* Drivers change it from their NAPI */
-+	need_wakeup = READ_ONCE(pool->cached_need_wakeup);
- 
--	if (pool->cached_need_wakeup) {
-+	if (need_wakeup) {
- 		if (xs->zc)
--			xsk_wakeup(xs, pool->cached_need_wakeup);
-+			xsk_wakeup(xs, need_wakeup);
- 		else if (xs->tx)
- 			/* Poll needs to drive Tx also in copy mode */
- 			xsk_generic_xmit(sk);
-
-base-commit: 229a3df3965f65d673a40b89433518812091eee5
--- 
-2.53.1
-
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
