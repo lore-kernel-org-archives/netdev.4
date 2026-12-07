@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636035;
-	b=Zv3BnADAishOjzImhDqq2l2BzKUnCL0i8krronalxer7MvBueE5hEgO5JEHdDUq1hETr
-	 m8PZvJwnk31uZjAAwYDXFjbdwGznV210IJ8jKI4F3YNQRGyA7Ob1dOIyvr6P2JvWpygCZ
-	 YQE4sh4XZIQ6VONkNUNgcmywjx3IplbRCzdHF3+C/BD4Ez7jgXfTxhNRIpvOZSjEXTy+B
-	 yvPdVS7v2n3eHz08jd3iWrXx/15UU9o34qpScw1BnuKbsp3EfboNLi0lMpGLH//Hy4J3Y
-	 jRUNUtKoBsZt9bqJSf1A7qKJudRglzqdUKTYzfapezW/dhzBZjvk9YOWM4UT62xj6iQ==
+	t=1796636038;
+	b=ppgSnp/Ww9WgQcCWSiekVGOT5nicD3daXJl8RTdxRYIh/3DG7x69UhH38ToxPuFW/Sbm
+	 Z6SsCuFhqxSwBwAq5QnJM+Jk/w5TJ5Ts8DjSFyG3/uYatMiwyApiH4UjHjfjGSH3gyXwu
+	 mCHVH0Lqi+acQ32C9vy0It0zS+9SY8t1kyxU47uN8rq4PjDGV/7CZPdZVCzFahKpC7s80
+	 1o0t8M63mUUpY67PspN7aOMZtQyig3fjS+7k3i5P78RUSZiTwoZLVrgn6nq6MqTSx8NKF
+	 F2/y5aMspnOD+wLGm4qapQSEHqOKLmN5gwp48g3XjfCyFpfQSZsaxg36FqBOcbG6Vlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636038;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=MotraIBWnOt2RjCWytXAr1Qvur5Z2IZ61SNgVbA2LB0=;
-	b=rWLtyHHJkEyq/wVhrEspZKrdSCt3tbo+QJVVCvCzlZd+Q/BHeny1LjptDE1pr9JdriUV
-	 f9RSbZ8Yre+lwap4Cp69wx0G3kJw1eVSM2fha74OvDCoIysXqwNOvZnG8En6j2mboKB/W
-	 WHpJYIM8phbzDZnlqwBkpHqocSmjtBs4biCOUJRgIco4xWR50sXdDjaCQWlwhN3l4VmZC
-	 F2E38SqRgcGKmDLSVLl252nblygYLuMmE1feU15LAgWnUuJPzeo6i3WqY5mxN+Nt/eSNg
-	 MGuuVG5mRQ8NgqvAS01S4Cf8fXU1QLfmrf4lb6eKUDVTwFTZoxIYJA/EW4iF3c57xUQ==
+	bh=Z69gCE/m8D2eRH88NvRM0W0rUhqrVFX/8B4QIIQzX7k=;
+	b=ndbNypqIu0QAqIfqZVWk80hGbVYWeszXCkhQYuVJI1J6HNAw4IfPr87bxDnPTYMrvlHU
+	 gkIrwhpJAvYQKSOddTBTmryb1Ked+1TeGuDpxOI7hF74nxZxVREKq5S6iVY9Uj9erGelR
+	 AIDo/kULYwixZuN/yB8722GiVKISiGAsB7x1EXMtUJJZpfCWRfj2W8mffjE60YZw2RGs1
+	 6wpV13/RTGcNBPCocE9XVbYlRG3gFi/Rh9UpbZcfyWK1HzbnwkJGAEGnDX4NIdb11D0s+
+	 vQQcHRcV4j4VcWUJNr3COxfShyqm+KDguHRI24f4iCmoDiDJzAwAsQIw29+B3KomMqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=yRyKjFTC;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="wH/WHehs";
 	arc=none smtp.remote-ip=195.10.208.55
 Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F622606A33F;
-	Mon,  7 Dec 2026 09:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F622606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4688D60A2618;
+	Mon,  7 Dec 2026 09:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4688D60A2618
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=yRyKjFTC
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wH/WHehs
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jjcNp6hKszNl8D;
-	Mon, 07 Dec 2026 10:33:46 +0100 (CET)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jjcNr3SzlzNldj;
+	Mon, 07 Dec 2026 10:33:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636026;
+	s=MBO0001; t=1796636028;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MotraIBWnOt2RjCWytXAr1Qvur5Z2IZ61SNgVbA2LB0=;
-	b=yRyKjFTC8NBRleTotEA/uPaeLKHdoKH/jBiUfoHrbiT5UbViEgYGIfT1sIA0o7g3bXTnSZ
-	soQ94NcYpI8s3dHeC6Y3C0xVe+fvTnez8yK0iQg395N8w+GLnBLtK4qe6UPbC0JxXtTNep
-	Gsf+E6vrD9VZQDtfq5zM7fM47zCI9R17kf/mIf6nkwz+t2ydFsDU0uOUegJ4spf+NVo/7b
-	idpJWp8pmIrjb6h/9X3i5jZ9tidhUsMCMcjJhGZET15UESS2bKcSecRfIJ/RzE/phPWdLT
-	4L/GPYdwO00HdbSc3DU7hz8YykN69dDrnMfm5qsmEG2Fs7xDFw3yXniWB49uNg==
+	bh=Z69gCE/m8D2eRH88NvRM0W0rUhqrVFX/8B4QIIQzX7k=;
+	b=wH/WHehsd/4TeE3nwq5MNjdOtGaR69rh9fZ3BSo3CkDfPFGAcJdiKzJGaLOSiyIHZSjOsV
+	Pm4OZzXyA2ENmMErNGtpQbJGG+OtUfANEy78a5kmbiluqQGNDUaCRaxAWrg4BbFCSnKNVk
+	zMUKDttRaF8t3e1wDuzyGEKMCvfpgZVmF73Rk4hxHBTIdnQ8m3Q56NKV48Z9v+oFnZ1sve
+	F/gh5nBFXKQzDydMaJjJyKJRrktmCHXlHPj9wZ+9reW/jmmMkdcCnmXjoz5LaJdRX+bsi9
+	oCPGXNxuAcBw9+kSUbhoDKsf5zSSCfQfKP6C1O/aBtvlK0ylH3o+Z6B07Lw9/g==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -79,9 +79,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
 	ipv6@lists.monostack.org
-Subject: [RFC net-next v3 09/15] net: ipxlat: add translation preparation and dispatch
-Date: Mon,  7 Dec 2026 10:33:15 +0100
-Message-ID: <d6edabe92830c9a26b642e7eacf7fd2582c6daa0.1796635693.git.ralf@mandelbit.com>
+Subject: [RFC net-next v3 10/15] net: ipxlat: add ICMP informational translation
+Date: Mon,  7 Dec 2026 10:33:16 +0100
+Message-ID: <41d757b10d861b0c9a9d6dc3e85e50c63d71c66e.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
 References: <cover.1796635693.git.ralf@mandelbit.com>
@@ -94,307 +94,444 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcNp6hKszNl8D
+X-Rspamd-Queue-Id: 4jjcNr3SzlzNldj
 
-Expose a two-stage engine interface which validates and caches packet
-metadata before rewriting.
+Translate ICMP echo requests and replies in both directions, including
+incremental conversion of complete checksums and reseeding of partial
+checksums.
 
-Preparation tells packets with an unmapped address apart from those
-ipxlat does not handle; both may continue unchanged in their original
-family. A packet with an unmapped address is handed back even when it
-fails validation, so only packets of the translation domain are dropped
-as untranslatable and native traffic selected by a broad rule is left to
-the stack.
-
-Mark translated DF-clear IPv4 packets so IPv6 output owns any required
-fragmentation or refragmentation.
-
-Validation can record the ICMP error RFC 7915 prescribes for a packet it
-drops without emitting it. A helper sends that pending error to the
-sender while the original headers and the ingress device are still
-available.
+Decline ICMP errors until quoted-packet translation is available.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
- include/net/ipxlat.h |  58 +++++++++++++
- net/ipxlat/core.c    | 188 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 246 insertions(+)
+ net/ipxlat/Makefile       |   2 +
+ net/ipxlat/core.c         |  15 +++--
+ net/ipxlat/icmp.h         |  76 +++++++++++++++++++++++++
+ net/ipxlat/icmp_46.c      | 110 ++++++++++++++++++++++++++++++++++++
+ net/ipxlat/icmp_64.c      | 116 ++++++++++++++++++++++++++++++++++++++
+ net/ipxlat/translate_46.c |   4 ++
+ net/ipxlat/translate_64.c |   4 ++
+ 7 files changed, 323 insertions(+), 4 deletions(-)
+ create mode 100644 net/ipxlat/icmp.h
+ create mode 100644 net/ipxlat/icmp_46.c
+ create mode 100644 net/ipxlat/icmp_64.c
 
-diff --git a/include/net/ipxlat.h b/include/net/ipxlat.h
-index 3932bddb7799..6241e759cc86 100644
---- a/include/net/ipxlat.h
-+++ b/include/net/ipxlat.h
-@@ -16,6 +16,7 @@
- 
- #include <linux/in6.h>
- #include <linux/types.h>
-+#include <net/ip.h>
- 
- struct ipxlat_prefix4 {
- 	__be32 addr;
-@@ -157,4 +158,61 @@ struct ipxlat_pktinfo {
- 	} pending_icmp_err;
- };
- 
-+/* ipxlat_prepare result: a GSO aggregate translation cannot keep as one */
-+#define IPXLAT_SEGMENT	1
-+
-+/**
-+ * ipxlat_prepare - validate a packet and record its translation metadata
-+ * @cfg: validated, immutable translation configuration
-+ * @skb: packet to prepare
-+ * @pi: parser state to fill in
-+ *
-+ * The caller must own @skb exclusively. Preparation does not rewrite packet
-+ * bytes and leaves @skb->cb alone. On success it sets the transport header
-+ * offset. %-ENOENT means an address has no mapping, even if ipxlat could
-+ * not have translated the packet, and %-EOPNOTSUPP that ipxlat does not
-+ * handle it; either way it may continue unchanged in its original family.
-+ * Any other error means the packet must be dropped.
-+ *
-+ * Return: 0 when @skb is ready for ipxlat_translate, %IPXLAT_SEGMENT when it
-+ * is a GSO aggregate without a cross-family GSO mapping, which the caller
-+ * must segment and prepare one segment at a time, or a negative errno.
-+ */
-+int ipxlat_prepare(const struct ipxlat_config *cfg, struct sk_buff *skb,
-+		   struct ipxlat_pktinfo *pi);
-+
-+/**
-+ * ipxlat_translate - translate one prepared skb without consuming it
-+ * @net: namespace in which translation runs and whose IPv4 ID state is used
-+ * @skb: prepared packet to translate
-+ * @pi: parser state filled in by ipxlat_prepare
-+ *
-+ * The caller must provide a non-NULL @net and must not change @skb or @pi
-+ * between preparation and translation. Successful translation of a
-+ * DF-clear IPv4 packet sets @skb->ignore_df and marks the resulting IPv6
-+ * packet as locally owned for target-family fragmentation. A harness which
-+ * scrubs the skb must preserve both properties.
-+ *
-+ * Return: 0 with @skb in the translated representation, or a negative errno
-+ * with the packet representation unspecified, in which case the caller must
-+ * discard it.
-+ */
-+int ipxlat_translate(struct net *net, struct sk_buff *skb,
-+		     struct ipxlat_pktinfo *pi);
-+
-+/**
-+ * ipxlat_emit_icmp_error - send the error recorded for a dropped packet
-+ * @dev: device the packet was received on, NULL if locally originated
-+ * @skb: packet with its original-family headers, dropped by the caller after
-+ *	this call
-+ * @pi: parser state filled in by ipxlat_prepare
-+ *
-+ * Sends the ICMP or ICMPv6 error preparation recorded, if any, to the remote
-+ * sender of @skb. Locally originated packets get no error, their sender
-+ * learns about the failure from the failed send instead. IPv6 takes the
-+ * ingress interface from @skb->dev, which this helper points at @dev.
-+ */
-+void ipxlat_emit_icmp_error(struct net_device *dev, struct sk_buff *skb,
-+			    const struct ipxlat_pktinfo *pi);
-+
- #endif /* _NET_IPXLAT_H_ */
+diff --git a/net/ipxlat/Makefile b/net/ipxlat/Makefile
+index b0fab158c7b3..2190cad37c7f 100644
+--- a/net/ipxlat/Makefile
++++ b/net/ipxlat/Makefile
+@@ -12,3 +12,5 @@ ipxlat-objs += packet6.o
+ ipxlat-objs += transport.o
+ ipxlat-objs += translate_46.o
+ ipxlat-objs += translate_64.o
++ipxlat-objs += icmp_46.o
++ipxlat-objs += icmp_64.o
 diff --git a/net/ipxlat/core.c b/net/ipxlat/core.c
-index 85037446291e..6355893b4b9b 100644
+index 6355893b4b9b..e16f878abfb9 100644
 --- a/net/ipxlat/core.c
 +++ b/net/ipxlat/core.c
-@@ -11,7 +11,195 @@
-  *		Ralf Lici <ralf@mandelbit.com>
-  */
+@@ -22,6 +22,7 @@
+ #include <net/ipxlat.h>
+ #include "address.h"
+ #include "packet.h"
++#include "icmp.h"
+ #include "translate_46.h"
+ #include "translate_64.h"
  
-+#include <linux/icmp.h>
-+#include <linux/icmpv6.h>
- #include <linux/module.h>
-+#include <net/icmp.h>
-+#include <net/ip.h>
-+#include <net/route.h>
-+#include <net/ipv6.h>
-+
-+#include <net/ipxlat.h>
-+#include "address.h"
-+#include "packet.h"
-+#include "translate_46.h"
-+#include "translate_64.h"
-+
-+#define IPXLAT_GSO_TYPES \
-+	(SKB_GSO_TCPV4 | SKB_GSO_TCPV6 | SKB_GSO_DODGY | SKB_GSO_TCP_ECN | \
-+	 SKB_GSO_TCP_ACCECN | SKB_GSO_TCP_FIXEDID | SKB_GSO_UDP | \
-+	 SKB_GSO_UDP_L4)
-+
-+int ipxlat_prepare(const struct ipxlat_config *cfg, struct sk_buff *skb,
-+		   struct ipxlat_pktinfo *pi)
-+{
-+	int ret, err;
-+
-+	DEBUG_NET_WARN_ON_ONCE(skb_shared(skb));
-+	memset(pi, 0, sizeof(*pi));
-+
-+	switch (ntohs(skb->protocol)) {
-+	case ETH_P_IP:
-+		ret = ipxlat_v4_validate_skb(skb, pi);
-+		if (unlikely(ret == -EOPNOTSUPP))
-+			return ret;
-+
-+		/* Only packets whose addresses are mapped belong to the
-+		 * translation domain. The others might be native traffic and
-+		 * are handed back unchanged, even those ipxlat could not
-+		 * translate, so a validation error only drops packets of the
-+		 * domain.
-+		 */
-+		err = ipxlat_46_convert_endpoints(cfg, ip_hdr(skb),
-+						  pi->is_icmp_err, &pi->saddr6,
-+						  &pi->daddr6);
-+		/* endpoints can't be converted: hand it back to the caller */
-+		if (unlikely(err == -ENOENT))
-+			return err;
-+		/* ours but couldn't be validated: drop */
-+		if (unlikely(ret))
-+			return ret;
-+		/* ours but forbidden by RFC 6052, or the translated address is
-+		 * one no node may use: drop
-+		 */
-+		if (unlikely(err)) {
-+			ipxlat_mark_icmp_drop(pi, ICMP_DEST_UNREACH,
-+					      ICMP_PKT_FILTERED, 0);
-+			return err;
-+		}
-+
-+		if (unlikely(pi->l4_proto == IPPROTO_ICMP))
-+			return -EOPNOTSUPP;
-+		break;
-+	case ETH_P_IPV6:
-+		ret = ipxlat_v6_validate_skb(skb, pi);
-+		if (unlikely(ret == -EOPNOTSUPP))
-+			return ret;
-+
-+		/* as above; native traffic includes Neighbor Discovery */
-+		err = ipxlat_64_convert_endpoints(cfg, ipv6_hdr(skb),
-+						  pi->is_icmp_err, &pi->saddr4,
-+						  &pi->daddr4);
-+		if (unlikely(err == -ENOENT))
-+			return err;
-+		if (unlikely(ret))
-+			return ret;
-+		if (unlikely(err)) {
-+			ipxlat_mark_icmp_drop(pi, ICMPV6_DEST_UNREACH,
-+					      ICMPV6_ADM_PROHIBITED, 0);
-+			return err;
-+		}
-+
-+		if (unlikely(pi->l4_proto == NEXTHDR_ICMP))
-+			return -EOPNOTSUPP;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	skb_set_transport_header(skb, pi->l4_off);
-+
-+	/* only plain TCP and UDP aggregates have a cross-family GSO mapping;
-+	 * tunnel and fraglist ones keep headers translation cannot reach, so
-+	 * they are translated one segment at a time
-+	 */
-+	if (unlikely(skb_is_gso(skb) &&
-+		     (skb_shinfo(skb)->gso_type & ~IPXLAT_GSO_TYPES)))
-+		return IPXLAT_SEGMENT;
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(ipxlat_prepare);
-+
-+int ipxlat_translate(struct net *net, struct sk_buff *skb,
-+		     struct ipxlat_pktinfo *pi)
-+{
-+	bool frag_source;
-+	int ret;
-+
-+	/* preparation leaves such aggregates to the caller to segment */
-+	DEBUG_NET_WARN_ON_ONCE(skb_is_gso(skb) &&
-+			       (skb_shinfo(skb)->gso_type & ~IPXLAT_GSO_TYPES));
-+
-+	switch (ntohs(skb->protocol)) {
-+	case ETH_P_IP:
-+		frag_source = !(ip_hdr(skb)->frag_off & htons(IP_DF));
-+
-+		if (pi->l4_proto == IPPROTO_UDP) {
-+			/* calculate the csum of a csumless UDP packet */
-+			ret = ipxlat_46_prepare_udp_csum(skb, pi);
-+			if (unlikely(ret))
+@@ -68,8 +69,11 @@ int ipxlat_prepare(const struct ipxlat_config *cfg, struct sk_buff *skb,
+ 			return err;
+ 		}
+ 
+-		if (unlikely(pi->l4_proto == IPPROTO_ICMP))
+-			return -EOPNOTSUPP;
++		if (unlikely(pi->l4_proto == IPPROTO_ICMP)) {
++			ret = ipxlat_46_icmp_preflight(cfg, skb, pi);
++			if (ret)
 +				return ret;
 +		}
+ 		break;
+ 	case ETH_P_IPV6:
+ 		ret = ipxlat_v6_validate_skb(skb, pi);
+@@ -90,8 +94,11 @@ int ipxlat_prepare(const struct ipxlat_config *cfg, struct sk_buff *skb,
+ 			return err;
+ 		}
+ 
+-		if (unlikely(pi->l4_proto == NEXTHDR_ICMP))
+-			return -EOPNOTSUPP;
++		if (unlikely(pi->l4_proto == NEXTHDR_ICMP)) {
++			ret = ipxlat_64_icmp_preflight(cfg, skb, pi);
++			if (ret)
++				return ret;
++		}
+ 		break;
+ 	default:
+ 		return -EOPNOTSUPP;
+diff --git a/net/ipxlat/icmp.h b/net/ipxlat/icmp.h
+new file mode 100644
+index 000000000000..d28dc4dee479
+--- /dev/null
++++ b/net/ipxlat/icmp.h
+@@ -0,0 +1,76 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
++ *
++ *  Copyright (C) 2024- Alberto Leiva Popper <ydahhrk@gmail.com>
++ *  Copyright (C) 2026- Mandelbit SRL
++ *  Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ *  Author:	Alberto Leiva Popper <ydahhrk@gmail.com>
++ *		Antonio Quartulli <antonio@mandelbit.com>
++ *		Daniel Gröber <dxld@darkboxed.org>
++ *		Ralf Lici <ralf@mandelbit.com>
++ */
 +
-+		ret = ipxlat_46_translate(skb, pi);
-+		if (unlikely(ret))
-+			return ret;
++#ifndef _NET_IPXLAT_ICMP_H_
++#define _NET_IPXLAT_ICMP_H_
 +
-+		/* Record IPv6 fragmentation ownership in the control block.
-+		 * DF-clear IPv4 packets may be fragmented by the target route,
-+		 * while IP6SKB_FRAG_SOURCE lets reassembly and ip6_fragment
-+		 * preserve an existing translated Fragment Header.
-+		 */
-+		memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
-+		skb->ignore_df = frag_source;
-+		if (frag_source)
-+			IP6CB(skb)->flags |= IP6SKB_FRAG_SOURCE;
++#include <linux/ipv6.h>
++
++#include <net/ipxlat.h>
++
++/**
++ * ipxlat_46_icmp_preflight - check whether an ICMPv4 packet is translatable
++ * @cfg: immutable translation configuration
++ * @skb: validated packet carrying ICMPv4
++ * @pi: parser state of @skb
++ *
++ * This check includes quoted endpoints and runs before any packet bytes are
++ * rewritten.
++ *
++ * Return: 0 when translatable or %-EOPNOTSUPP when the packet should be left
++ * in its original representation.
++ */
++int ipxlat_46_icmp_preflight(const struct ipxlat_config *cfg,
++			     struct sk_buff *skb, struct ipxlat_pktinfo *pi);
++
++/**
++ * ipxlat_46_icmp - translate ICMP payload after outer 4->6 L3 rewrite
++ * @skb: packet carrying ICMPv4 transport payload
++ * @pi: parser state of @skb
++ *
++ * Handles both ICMP info translation and ICMP error quoted-inner rewriting.
++ *
++ * Return: 0 on success, negative errno on translation failure.
++ */
++int ipxlat_46_icmp(struct sk_buff *skb, const struct ipxlat_pktinfo *pi);
++
++/**
++ * ipxlat_64_icmp_preflight - check whether an ICMPv6 packet is translatable
++ * @cfg: immutable translation configuration
++ * @skb: validated packet carrying ICMPv6
++ * @pi: parser state of @skb
++ *
++ * This check includes quoted endpoints and runs before any packet bytes are
++ * rewritten.
++ *
++ * Return: 0 when translatable, %-EOPNOTSUPP when the packet should be left in
++ * its original representation, or another negative errno for invalid input.
++ */
++int ipxlat_64_icmp_preflight(const struct ipxlat_config *cfg,
++			     struct sk_buff *skb, struct ipxlat_pktinfo *pi);
++
++/**
++ * ipxlat_64_icmp - translate ICMP payload after outer 6->4 L3 rewrite
++ * @net: namespace owning the IPv4 identification state
++ * @skb: packet carrying ICMPv6 transport payload
++ * @pi: parser state of @skb
++ * @in6: snapshot of original outer IPv6 header
++ *
++ * Handles both ICMP info translation and ICMP error quoted-inner rewriting.
++ *
++ * Return: 0 on success, negative errno on translation failure.
++ */
++int ipxlat_64_icmp(struct net *net, struct sk_buff *skb,
++		   const struct ipxlat_pktinfo *pi, const struct ipv6hdr *in6);
++
++#endif /* _NET_IPXLAT_ICMP_H_ */
+diff --git a/net/ipxlat/icmp_46.c b/net/ipxlat/icmp_46.c
+new file mode 100644
+index 000000000000..8950262756fa
+--- /dev/null
++++ b/net/ipxlat/icmp_46.c
+@@ -0,0 +1,110 @@
++// SPDX-License-Identifier: GPL-2.0
++/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
++ *
++ *  Copyright (C) 2024- Alberto Leiva Popper <ydahhrk@gmail.com>
++ *  Copyright (C) 2026- Mandelbit SRL
++ *  Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ *  Author:	Alberto Leiva Popper <ydahhrk@gmail.com>
++ *		Antonio Quartulli <antonio@mandelbit.com>
++ *		Daniel Gröber <dxld@darkboxed.org>
++ *		Ralf Lici <ralf@mandelbit.com>
++ */
++
++#include <net/ip6_checksum.h>
++
++#include "icmp.h"
++#include "packet.h"
++#include "transport.h"
++
++/* RFC 7915 Section 4.2: only echo request and reply are translated, other
++ * informational messages stay in their original family
++ */
++static int ipxlat_46_icmp_map_info_type_code(const struct icmphdr *in,
++					     struct icmp6hdr *out)
++{
++	switch (in->type) {
++	case ICMP_ECHO:
++		out->icmp6_type = ICMPV6_ECHO_REQUEST;
++		out->icmp6_code = 0;
++		out->icmp6_identifier = in->un.echo.id;
++		out->icmp6_sequence = in->un.echo.sequence;
 +		return 0;
-+	case ETH_P_IPV6:
-+		return ipxlat_64_translate(net, skb, pi);
++	case ICMP_ECHOREPLY:
++		out->icmp6_type = ICMPV6_ECHO_REPLY;
++		out->icmp6_code = 0;
++		out->icmp6_identifier = in->un.echo.id;
++		out->icmp6_sequence = in->un.echo.sequence;
++		return 0;
 +	default:
-+		DEBUG_NET_WARN_ON_ONCE(1);
 +		return -EINVAL;
 +	}
 +}
-+EXPORT_SYMBOL_GPL(ipxlat_translate);
 +
-+void ipxlat_emit_icmp_error(struct net_device *dev, struct sk_buff *skb,
-+			    const struct ipxlat_pktinfo *pi)
++int ipxlat_46_icmp_preflight(const struct ipxlat_config *cfg,
++			     struct sk_buff *skb, struct ipxlat_pktinfo *pi)
 +{
-+	if (!dev || !pi->emit_icmp_err)
-+		return;
++	const struct icmphdr *icmp4;
++	struct icmp6hdr mapped = {};
++	int err;
 +
-+	/* A harness may run after NAT, so the offending packet can carry a
-+	 * translated source with no route back. The ndo variants address the
-+	 * error to the pre-NAT source; conntrack then treats the error as
-+	 * related and also restores the quoted packet.
-+	 */
++	if (pi->is_icmp_err)
++		return -EOPNOTSUPP;
 +
-+	switch (ntohs(skb->protocol)) {
-+	case ETH_P_IP:
-+		/* __icmp_send requires an input route on the offending packet.
-+		 * Rebuild it if the original route was dropped.
-+		 */
-+		if (!skb_dst(skb)) {
-+			const struct iphdr *iph = ip_hdr(skb);
++	icmp4 = (const struct icmphdr *)(skb->data + pi->l4_off);
++	err = ipxlat_46_icmp_map_info_type_code(icmp4, &mapped);
++	return err ? -EOPNOTSUPP : 0;
++}
 +
-+			if (ip_route_input_noref(skb, iph->daddr, iph->saddr,
-+						 ip4h_dscp(iph), dev))
-+				return;
-+		}
-+		icmp_ndo_send(skb, pi->pending_icmp_err.type,
-+			      pi->pending_icmp_err.code,
-+			      htonl(pi->pending_icmp_err.info));
-+		break;
-+	case ETH_P_IPV6:
-+		/* icmp6_send takes the offending packet's ingress interface
-+		 * from skb->dev: its namespace, the check whether the packet
-+		 * was addressed to us, link-local scope, l3mdev and the
-+		 * per-device counters. After routing skb->dev is the egress
-+		 * device, and the caller drops the packet right after.
-+		 */
-+		skb->dev = dev;
-+		icmpv6_ndo_send(skb, pi->pending_icmp_err.type,
-+				pi->pending_icmp_err.code,
-+				pi->pending_icmp_err.info);
-+		break;
++static __sum16 ipxlat_46_icmp_info_csum(const struct icmphdr *in,
++					const struct icmp6hdr *out,
++					const struct ipv6hdr *out_ip6,
++					unsigned int l4_len)
++{
++	struct icmp6hdr icmp6_zero = *out;
++	struct icmphdr icmp4_zero = *in;
++	__wsum csum;
++
++	icmp4_zero.checksum = 0;
++	icmp6_zero.icmp6_cksum = 0;
++	csum = ~csum_unfold(in->checksum);
++	csum = csum_sub(csum, csum_partial(&icmp4_zero, sizeof(icmp4_zero), 0));
++	csum = csum_add(csum, csum_partial(&icmp6_zero, sizeof(icmp6_zero), 0));
++	return csum_ipv6_magic(&out_ip6->saddr, &out_ip6->daddr, l4_len,
++			       IPPROTO_ICMPV6, csum);
++}
++
++static int ipxlat_46_icmp_info_outer(struct sk_buff *skb)
++{
++	const struct icmphdr icmp4 = *icmp_hdr(skb);
++	const struct ipv6hdr *ip6 = ipv6_hdr(skb);
++	struct icmp6hdr *icmp6 = icmp6_hdr(skb);
++	unsigned int l4_len;
++	int err;
++
++	err = ipxlat_46_icmp_map_info_type_code(&icmp4, icmp6);
++	if (unlikely(err))
++		return err;
++
++	l4_len = ipxlat_skb_l4_len(skb);
++	if (skb->ip_summed == CHECKSUM_PARTIAL) {
++		icmp6->icmp6_cksum = ~csum_ipv6_magic(&ip6->saddr, &ip6->daddr,
++						      l4_len, IPPROTO_ICMPV6,
++						      0);
++		return ipxlat_set_partial_csum(skb, offsetof(struct icmp6hdr,
++							     icmp6_cksum));
++	}
++
++	icmp6->icmp6_cksum = ipxlat_46_icmp_info_csum(&icmp4, icmp6, ip6,
++						      l4_len);
++	skb->ip_summed = CHECKSUM_NONE;
++	return 0;
++}
++
++int ipxlat_46_icmp(struct sk_buff *skb, const struct ipxlat_pktinfo *pi)
++{
++	if (unlikely(pi->is_icmp_err))
++		return -EINVAL;
++
++	return ipxlat_46_icmp_info_outer(skb);
++}
+diff --git a/net/ipxlat/icmp_64.c b/net/ipxlat/icmp_64.c
+new file mode 100644
+index 000000000000..27334ffd16d1
+--- /dev/null
++++ b/net/ipxlat/icmp_64.c
+@@ -0,0 +1,116 @@
++// SPDX-License-Identifier: GPL-2.0
++/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
++ *
++ *  Copyright (C) 2024- Alberto Leiva Popper <ydahhrk@gmail.com>
++ *  Copyright (C) 2026- Mandelbit SRL
++ *  Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ *  Author:	Alberto Leiva Popper <ydahhrk@gmail.com>
++ *		Antonio Quartulli <antonio@mandelbit.com>
++ *		Daniel Gröber <dxld@darkboxed.org>
++ *		Ralf Lici <ralf@mandelbit.com>
++ */
++
++#include <net/ip6_checksum.h>
++
++#include "icmp.h"
++#include "packet.h"
++#include "transport.h"
++
++/* RFC 7915 Section 5.2: only echo request and reply are translated, other
++ * informational messages such as Neighbor Discovery stay in IPv6
++ */
++static int ipxlat_64_icmp_map_info_type_code(const struct icmp6hdr *in,
++					     struct icmphdr *out)
++{
++	switch (in->icmp6_type) {
++	case ICMPV6_ECHO_REQUEST:
++		out->type = ICMP_ECHO;
++		out->code = 0;
++		out->un.echo.id = in->icmp6_identifier;
++		out->un.echo.sequence = in->icmp6_sequence;
++		return 0;
++	case ICMPV6_ECHO_REPLY:
++		out->type = ICMP_ECHOREPLY;
++		out->code = 0;
++		out->un.echo.id = in->icmp6_identifier;
++		out->un.echo.sequence = in->icmp6_sequence;
++		return 0;
 +	default:
-+		DEBUG_NET_WARN_ON_ONCE(1);
-+		break;
++		return -EINVAL;
 +	}
 +}
-+EXPORT_SYMBOL_GPL(ipxlat_emit_icmp_error);
++
++static __sum16 ipxlat_64_icmp_info_csum(const struct icmp6hdr *in,
++					const struct icmphdr *out,
++					const struct ipv6hdr *in_ip6,
++					unsigned int l4_len)
++{
++	struct icmp6hdr icmp6_zero = *in;
++	struct icmphdr icmp4_zero = *out;
++	__wsum csum, pseudo_csum;
++
++	icmp6_zero.icmp6_cksum = 0;
++	icmp4_zero.checksum = 0;
++
++	csum = ~csum_unfold(in->icmp6_cksum);
++	pseudo_csum = ~csum_unfold(csum_ipv6_magic(&in_ip6->saddr,
++						   &in_ip6->daddr, l4_len,
++						   NEXTHDR_ICMP, 0));
++	csum = csum_sub(csum, pseudo_csum);
++	csum = csum_sub(csum, csum_partial(&icmp6_zero, sizeof(icmp6_zero), 0));
++	csum = csum_add(csum, csum_partial(&icmp4_zero, sizeof(icmp4_zero), 0));
++	return csum_fold(csum);
++}
++
++static int ipxlat_64_icmp_info_outer(struct sk_buff *skb,
++				     const struct ipv6hdr *in_ip6)
++{
++	const struct icmp6hdr icmp6 = *icmp6_hdr(skb);
++	struct icmphdr *icmp4 = icmp_hdr(skb);
++	unsigned int l4_len;
++	int err;
++
++	err = ipxlat_64_icmp_map_info_type_code(&icmp6, icmp4);
++	if (unlikely(err))
++		return err;
++
++	if (skb->ip_summed == CHECKSUM_PARTIAL) {
++		/* ICMPv4 has no pseudo-header so discard the IPv6 seed and let
++		 * checksum completion cover the translated ICMPv4 message
++		 */
++		icmp4->checksum = 0;
++		return ipxlat_set_partial_csum(skb, offsetof(struct icmphdr,
++							     checksum));
++	}
++
++	l4_len = ipxlat_skb_l4_len(skb);
++	icmp4->checksum = ipxlat_64_icmp_info_csum(&icmp6, icmp4, in_ip6,
++						   l4_len);
++	skb->ip_summed = CHECKSUM_NONE;
++	return 0;
++}
++
++int ipxlat_64_icmp_preflight(const struct ipxlat_config *cfg,
++			     struct sk_buff *skb, struct ipxlat_pktinfo *pi)
++{
++	const struct icmp6hdr *icmp6;
++	struct icmphdr mapped = {};
++	int err;
++
++	if (pi->is_icmp_err)
++		return -EOPNOTSUPP;
++
++	icmp6 = (const struct icmp6hdr *)(skb->data + pi->l4_off);
++	err = ipxlat_64_icmp_map_info_type_code(icmp6, &mapped);
++	return err ? -EOPNOTSUPP : 0;
++}
++
++int ipxlat_64_icmp(struct net *net, struct sk_buff *skb,
++		   const struct ipxlat_pktinfo *pi, const struct ipv6hdr *in6)
++{
++	if (unlikely(pi->is_icmp_err))
++		return -EINVAL;
++
++	return ipxlat_64_icmp_info_outer(skb, in6);
++}
+diff --git a/net/ipxlat/translate_46.c b/net/ipxlat/translate_46.c
+index 59310507a2ab..20c371788006 100644
+--- a/net/ipxlat/translate_46.c
++++ b/net/ipxlat/translate_46.c
+@@ -18,6 +18,7 @@
+ #include <net/ipxlat.h>
  
- MODULE_DESCRIPTION("IPv6<>IPv4 stateless translation engine (SIIT)");
- MODULE_LICENSE("GPL");
+ #include "address.h"
++#include "icmp.h"
+ #include "packet.h"
+ #include "transport.h"
+ #include "translate_46.h"
+@@ -196,6 +197,9 @@ int ipxlat_46_translate(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
+ 	case IPPROTO_UDP:
+ 		err = ipxlat_46_translate_udp_csum(skb, &outer4);
+ 		break;
++	case IPPROTO_ICMP:
++		err = ipxlat_46_icmp(skb, pi);
++		break;
+ 	default:
+ 		err = 0;
+ 		break;
+diff --git a/net/ipxlat/translate_64.c b/net/ipxlat/translate_64.c
+index d3ba724b571e..a3bd1efd08aa 100644
+--- a/net/ipxlat/translate_64.c
++++ b/net/ipxlat/translate_64.c
+@@ -17,6 +17,7 @@
+ #include <net/udp.h>
+ 
+ #include "translate_64.h"
++#include "icmp.h"
+ #include "packet.h"
+ #include "transport.h"
+ 
+@@ -213,6 +214,9 @@ int ipxlat_64_translate(struct net *net, struct sk_buff *skb,
+ 	case IPPROTO_UDP:
+ 		err = ipxlat_64_translate_udp_csum(skb, &outer6);
+ 		break;
++	case IPPROTO_ICMP:
++		err = ipxlat_64_icmp(net, skb, pi, &outer6);
++		break;
+ 	default:
+ 		err = 0;
+ 		break;
 -- 
 2.56.1
 
