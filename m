@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685169;
-	b=kShej2EEpYsDnq9+pfjf8QpUKVyCcVIKsr6PVSZquU8FaM+SxK8X1P2s9NSEqD5VEwcd
-	 6uafcaUWb1ChhgkC9padQTFqLJ8yaUhV0htBRwRy/VeUGkN16BDRvNTimz4MK7Q6Nvpxx
-	 ZkeYJ5FCr995b5tso82yiBhCYr9FCHDgvJaORekHpdwJCiG9l3X4q9as31u8/xhf/9EhQ
-	 od/2MCnuBh8vQ4bf3NuHETba90uzJ/YbZfgYfwi2V/BlACBMZMi2bbUGsQSWnFHL0aU2S
-	 HFO4f++6kIkszZKgIKhGn8KggoD96lcYluUfRkSQKBJFzBhAHCioI5Bb44UvNFrQUrw==
+	t=1796685343;
+	b=NT8gPV3uNx+uRCNmDzjKzCENcvMBQloNkXQLRXKee6+B0/7Akqwrvi7OtNGmILE2PEQd
+	 nlaZhdsWOe+KYRH4DDabAodozUhXDAGXSZyY9cOFkyaTPkfwhBgWOg/p+EETyD1/dgVfx
+	 lnRAyXGxRM8nXT5/gFB4jCFFruUb3dAuK+YTsBT6mcvnxTHAHUlae8j2l9vfZDRV+RfXN
+	 JI2UiHeWXOWNCJdxGteNtKAd5OiSZBmzkjgrsmbDgVDPGN+YmdtEUwSSjtx81kpA61/Bb
+	 jOYT/uIhwhY3B+P0Xuo64W6yyR0558qYWmcMlL3/GJLfxN1LDL0C7KWt+oYCVgPwSYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
-	b=qP2DFRrjz0rA0IPRuJGDHLkeEQJlGA5/XxrJ7ThLbaXEwV6HxAHBzwwn72PRqpsnf0CJ
-	 N3MYOzrXE0UaDT/jLikv7cMdiFd1fJIU9o3a7AEBD11uBVCd1/LLINF3h3neV8vmuiuFf
-	 u5AsqEFJR6Y1UNZEI6xCybVyolZYodw2zviRx6c9ZZJs48LO4QNt4EnPUbWv8L1PRzZep
-	 hctyryWqF8HtWxQoAjalr/iA+U+rgTFrw/69hENmwyMrfMSkJDfMJsCoza7mroA71RnaV
-	 omOffNVUhXBCMqDYCBd2y2cshFb5FRnAivaSenwrXerMkcoryw8wzle0B7j9lYnODLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685343;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
+	b=Ol28PtPHt/PwnNfsyTll1Jc/LgHd6EYqwe1Rxn3NG2ErQxx+qiEQWntcglvmJOq///5L
+	 7oXvXI9butoNibmA0lhuIxKmqtl4pEfVptad1wuuB4ybXmYnOLauYl44CnW80jMz2jw/5
+	 +o2E/ANR8DwsJxyQXni+zO0HOnVWjTwEv2m5OmywLnl3n8ngrHYeOPamzK8lj2vrfaBBy
+	 LIYXyaLouZEgKncNULJHfhOrjYz7OnGpfjQOXpekmdzJ9xro2/HhtfY4gMM54tiBpWJUo
+	 hWrgCrVJF/l76ftInyXOzw8hBHq1aUDzylgkDB7dyFnNmuQBHKACA2vW4b/AhuZW8Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1Y5iZJ9;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E453606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E453606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33578606A31D;
+	Mon,  7 Dec 2026 23:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1Y5iZJ9
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so38892525e9.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 15:12:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796685167; x=1797289967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
-        b=m1Y5iZJ9oNaWArTolcN8Jn1LGotpK56VG1b+ZJCxzO4vqRKf2osc+EIZPf7j4LWq/V
-         ndJtwruN8JN56gvO0Ff+PMv4WB9Gqecqqu8EVqTBz66PYL15ini2oySHAC2T51MeJF8h
-         4L7bz5goIkirkN6qQotoMPbtFemuSaQU97n4ORBi90mE74kSC2HOhgWBNKnDZpNlke25
-         ohC/Bf/KaHHedlzI01rcXzUNrzwVksTIcz26hGOhP6ob/ljVN1NqKLc9eQVoR/G3EQ8c
-         VcUHtY+2m1x2wdG53+m7XrCmBzyVXfIO39utAcsYMbeMMYUiAA0ALs6z+rlQkWi2D4a+
-         aaXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685167; x=1797289967;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SFh2MxxKcgoVeazJ8V+a5QRUM2TApEmG/wy01mfC4Lc=;
-        b=eagnRifto7oRKoA4PSIur7ecfouqMplGwGtp8ySL3rFXlaoQ/8W9FqaWVjMNaZQJws
-         HsrvmvzDab+o8YWmv8MLFSI7yxJR+1z/1CxUuFVz1bl5vPze4S3XaDhwxZ/VHT0jaXnB
-         d4a8cxU05LUDWuq0enD3o988OwyTTVY1QBqmICHWEwr0LTlcB069pjdcgrgO4cs38RSD
-         60WXn4Fb4CTZw1aS9N3e5AA24UFGsDYClfzUD5hTgoL7Ox8DePciR7CiGOrutlE1nklm
-         ik7SgCxnU8SDbhvkQgx6aZCYARldZHx3w7l9ZyH4+eKMHDA7PE7fEyU48dbYc+hK1zRx
-         NgJA==
-X-Forwarded-Encrypted: i=1; AL+hErG/+CvmHNtv1VpEYqFFfvt1Po5t4t//QhRyb6feXiZeLraBHgFj0w/gsbWpvaG9NsIfI+bDKjs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ULG7B4B7Iiu0+5QiEvsbEWYqgZsHaupeoMVrwIn1NHTH95869
-	LGnj2njRd+8mKM1QBO5bZ013bhxmvqXqetGu0f8I2y3/02q8zqxwuOOU
-X-Gm-Gg: AZFdTZetV5CBXiIs38d3rx+HIcYQSOKuMMIK8tgBzAhL/Xwm7L9c6SnrImgQG3I3+AZ
-	EJ9F8Tjm6R1GUh3baVgtmEOmcHTK6bFYRG25ZwrwXqByUf/W14P1OHZRODHfRFBSFvDPYG2PgiH
-	g5HGP7kxebq5OsVhcMfO2LMCcrLKB4aih21lVwJgTkhihsd2F00kMKCSRY8yFRtSzz2Y49ydXRc
-	1xz1cWn0qYIcsnIjSyjZuqNUVQwtKsAMVp8TjnOrwHLCBXKegRVMh09JR5+SPPGrT8uLNbBwqBy
-	u7l+/nA77L7JByueFBsmMw4i4bQWli/ucFy9Yjt2kNQ+vZbMB99jgcGw76SAP7921fzxcsrHBXt
-	QzwSQ/TyZXn0QwIPE9eJ9gHEZBaMVfhsiQh2DyXE0sS/6tmaYIFU75Drb0RgvZjlRh3Wer6VMlU
-	etpAppgouYYMAgCrCSdL7Vfxt8GPr2UFd01EtTUASjq2XkdtCx+etCnlojFiETz7rhN273SH8KU
-	Pno6T1TQUo+Nh9kC/ToskPoteMzu3PspjnGiPZUzJiY3he0qzcJDpLCn1ywggClV9CoFQAuZk/b
-	/Zyp+1fJ99sSgc1TtrdakQ5qh4f6ViBzrvKhCmrnPwAS+uuzjjjhLugmqhHDaEJW
-X-Received: by 2002:a05:600c:3b04:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bbeb8bcf84mr228000175e9.28.1796685167307;
-        Mon, 07 Dec 2026 15:12:47 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07f60385sm16059485e9.4.2026.12.07.15.12.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 15:12:47 -0800 (PST)
-Date: Mon, 7 Dec 2026 23:12:46 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Shawn Shao <shawnq1@163.com>
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH] net: sendmmsg should count messages before copyout
-Message-ID: <20261207231246.3a9e1e26@pumpkin>
-In-Reply-To: <20261207144312.4092480-1-shawnq1@163.com>
-References: <20261207144312.4092480-1-shawnq1@163.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59211F00936;
+	Mon,  7 Dec 2026 23:15:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796685342;
+	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=m0OkK3YsLe8To0m9902MBA5e9Q64gms0UIZMOisIT/Hmx49AKMJRD38gJoYojOLKD
+	 D+/7lgjbNFZG32aDfXWj5tToxRhnRNixQs0ZJlJ+IOkMOUM0ADbpsUpGx0tUjS8twI
+	 uTU6v+8KKPAwMLWxg6HCF1My/IvTn33sks4zb9u+bNN+L1zAhz7q6Hgz4D6+/rAfZS
+	 ZBICwVdkkXJAYpqUE9VnWJJA8EaqdZEdZdoUye6w3xW8Qw3dp/6Z7PjO8sJUUhOprD
+	 aw2FALQhsoabjIsWnlYjhcqUkF/dBKxVgpTqjM8REZ37QnC4XytcMdcgmkgr/IqOW2
+	 VjhG0MZEbO6HA==
+Subject:
+ Re: [PATCH v2 1/2] netconsole: give the console of each target a unique name
+From: netdev-bot+sashiko@kernel.org
+To: chris@chrisdown.name
+Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ skhan@linuxfoundation.org, gustavold@gmail.com,
+ linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
+ printk@lists.linux.dev, kernel-team@meta.com, andriy.shevchenko@intel.com,
+ sashiko-bot@kernel.org
+Date: Mon, 07 Dec 2026 23:15:41 +0000
+Message-ID: <179668534141.3148.14317893941174293446@kernel.org>
+In-Reply-To: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
+References: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,96 +67,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon,  7 Dec 2026 14:43:12 +0000
-Shawn Shao <shawnq1@163.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> Hello,
-> 
-> __sys_sendmmsg() increments datagrams only after writing the successful
-> message length back to userspace. If that put_user() faults, the datagram has
-> already been sent but datagrams remains zero, so the syscall returns -EFAULT.
-> The compat and native paths have the same ordering.
-> 
-> Count the message as soon as ___sys_sendmsg() succeeds, before the output
-> writeback. This preserves the sendmmsg() rule that an error is returned only
-> when no datagrams were sent.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Haven't you just moved the inconsistency?
-Now a program will believe messages have been sent, but a read-only location
-for the msg_len will contain the wrong data.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I can't imagine any real program doing anything with -EFAULT other than
-logging a fatal error and exiting - it usually means everything is in a mess.
-It isn't like a partial transfer where reporting success makes sense.
+- [Medium] netconsole: target_list_lock held across O(N) scan in
+  make_netconsole_target()
 
-EFAULT is pretty much like SIGSEGV (at least one Unix I've used defaulted
-to generating SIGSEGV as well - you had to catch it to see the errno value).
+--
 
-David 
-
-> 
-> The unprivileged AF_UNIX datagram reproducer places msg_len on a PROT_NONE
-> page. On the unmodified kernel, sendmmsg() returns -1/EFAULT while the peer
-> receives the datagram. With the patch, it returns 1 and the peer still receives
-> the datagram. Writable-output, invalid-input, and invalid-payload controls
-> behave as expected. The patched-kernel harness labels the positive case
-> NOT_OBSERVED and exits nonzero because its assertion expects the bug; the
-> return value and peer receive are the fixed behavior.
-> 
-> The Gist contains the reproducer, initramfs builder, kernel configuration, and
-> baseline/patched console output. The staged initramfs was rebuilt and rerun
-> after fixing its root-directory permissions; the unprivileged reproducer then
-> completed with all controls passing.
-> 
-> HEAD commit:    28a23309c8e40d651faf4cc3cc9b71458a11b987
-> git tree:       e278a1c710c228a94d5da930ac0404597987c57e
-> source version: Linux 7.4.0-rc5
-> architecture:   x86-64
-> compiler:       gcc 11.4.0, GNU ld 2.38
-> QEMU:           QEMU emulator version 6.2.0
-> 
-> Gist: https://gist.github.com/shaos26/781b3e555e8339484c85860a8d2197ca
-> PoC: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/26b502efa431555b37c3a9ab1831792a589a46cd/poc.c
-> Console output: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/ce97447120eba1b60cb22467229bd2e2b5bfc3ac/console-output.txt
-> Kernel config: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/39b94c93dfe48facdbad39f513506d2df1040007/kernel-config.txt
-> 
-> Thanks,
-> Shawn Shao
-> 
-> Fixes: 228e548e6020 ("net: Add sendmmsg socket system call")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> net/socket.c |    3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/socket.c b/net/socket.c
-> index 08658a9b8065d..d54ebcd525523 100644
-> --- a/net/socket.c
-> +++ b/net/socket.c
-> @@ -2853,6 +2853,7 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
->  					     &msg_sys, flags, &used_address, MSG_EOR);
->  			if (err < 0)
->  				break;
-> +			++datagrams;
->  			err = put_user(err, &compat_entry->msg_len);
->  			++compat_entry;
->  		} else {
-> @@ -2861,13 +2862,13 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
->  					     &msg_sys, flags, &used_address, MSG_EOR);
->  			if (err < 0)
->  				break;
-> +			++datagrams;
->  			err = put_user(err, &entry->msg_len);
->  			++entry;
->  		}
+> diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
+> --- a/drivers/net/netconsole.c
+> +++ b/drivers/net/netconsole.c
+> @@ -1877,16 +1919,35 @@ static struct config_group *make_netconsole_target(struct config_group *group,
+>  	if (!nt)
+>  		return ERR_PTR(-ENOMEM);
 >  
->  		if (err)
->  			break;
-> -		++datagrams;
->  		if (msg_data_left(&msg_sys))
->  			break;
->  		cond_resched();
+> +	in_use = bitmap_zalloc(MAX_CONSOLE_INDEXES, GFP_KERNEL);
+> +	if (!in_use) {
+> +		kfree(nt);
+> +		return ERR_PTR(-ENOMEM);
+> +	}
+> +
+>  	/* Initialize the config_group member */
+>  	init_target_config_group(nt, name);
+> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
+>  	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
+>  		 name);
+>  
+>  	/* Adding, but it is disabled */
+> +	dynamic_netconsole_mutex_lock();
+> +	mutex_lock(&target_cleanup_list_lock);
+>  	spin_lock_irqsave(&target_list_lock, flags);
+> -	list_add(&nt->list, &target_list);
+> +	index = netconsole_free_console_index(nt->console.name, in_use);
+> +	if (index >= 0) {
+> +		nt->console.index = index;
+> +		list_add(&nt->list, &target_list);
+> +	}
+>  	spin_unlock_irqrestore(&target_list_lock, flags);
+> +	mutex_unlock(&target_cleanup_list_lock);
+> +	dynamic_netconsole_mutex_unlock();
+> +	bitmap_free(in_use);
+> +
+> +	if (index < 0) {
+> +		config_group_put(&nt->group);
+> +		return ERR_PTR(index);
+> +	}
+>  
+>  	return &nt->group;
+>  }
 
+[Severity: Medium]
+This keeps target_list_lock held, with interrupts off, for the whole
+walk of target_list and target_cleanup_list in
+console_indexes_in_use(). It also covers the find_first_zero_bit()
+over the 4 KB in_use bitmap. Before this patch the lock only covered
+the list_add().
+
+target_list_lock is also what netconsole_device_lock() takes, so it is
+the nbcon device_lock that nbcon_emit_one() grabs for every threaded
+write. With many targets, every mkdir in configfs now does two things:
+
+ - It keeps IRQs off for an O(N) strcmp() walk over large
+   netconsole_target structs.
+ - It stalls every netconsole printer thread for that long.
+
+Creating N targets also becomes O(N^2). The commit message tests up to
+32768 targets sharing a name, so this is not only theoretical.
+
+As far as I can tell, every place that adds to or removes from either
+list also holds dynamic_netconsole_mutex or target_cleanup_list_lock.
+console.name and console.index don't change once a target is on a
+list. If that is right, could netconsole_free_console_index() run
+under just the two mutexes, with target_list_lock taken only around
+the list_add()? The lockdep_assert_held(&target_list_lock) and the
+comment above the function would need to change to match. Or is there
+a writer I'm missing that only holds target_list_lock?
+
+Separately, a name shorter than seven characters gives an untruncated
+console name that no other target can share, so the index is always 0.
+Is it worth skipping the bitmap_zalloc(), the two mutexes and the scan
+in that case?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796594604.git.chris%40chrisdown.name
