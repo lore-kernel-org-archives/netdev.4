@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676237;
-	b=J08VgAOPmvS4GJVVIdwAxuTrxJ61HKgBDQjGK0xyd1bQ7VdcPfJt3m6sGUDu9dJ17EMX
-	 mceBPWsjsLqKo9OAYXummRUgYttpmCqjo1nd+/c9vG9uxmPQQCoTMr0UQuIBPoxqhW88E
-	 MkYvL812BIOVugaqFiy/dKtn9E0v88SdKu+6i2NLjvjd+tmnr5jcpIM+hcDfhUwn6uHwq
-	 RawG6tFkJYUcU0tw1UexQ67Mz79rtvOKT0d25rRjC42ne0IF8CeHIOKcDxoArOwKIkJix
-	 FjcXypOBXiVi919TaDTRmmTIgymYMDj6cluXrVZVhu7B6FszyJbhCQCuRQj+9uqutfg==
+	t=1796676315;
+	b=qxoO71RlC11LPx8cbw5HDOobF+fBqxqTF3xZoey3ENs800YkPnjs21ppdggeNTRy+Gyw
+	 kzYYhbpbH3OFVxEZkDRwegHBe4LwThd2coWX5Gp080pa/ja2iVHzljtYrp4eMi9E+WcYO
+	 zC8bI2PGClJTGB3JEgDS1ZP+zDPTd+jjVRVvAvlx62s2xrrhlKzZdVDvKN6XBlqKOZ2Q6
+	 8rwV9hTNRnJW6Fo3/SNMyxwabe2+juwH6efKUoDYwjWSUJ7Mwu+xruslX2ckZWwda4uxR
+	 hjOyVK68tk5GHmEGid05WYDzXCnjZthiCUFsJcv//Zx0ZvAXAt+zQ+D1Qsalb5arH/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676315;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=WcE/ZDkM8T8nxIgPQrhZIvo4VpdOEFOh4N707rRpmow=;
-	b=5mHTrC2nxJx/pU2vAzio4tNCNxIlCvzNLsF43+AZNLHbz7lhdxbDuJM9oQdAJlHzuRMj
-	 OrqDOb49Is0fLhJypvZcnyBao1De4rWsJB/kMM7IHyJPOKT2xKNkVJfQexmlXYAU9kaHT
-	 xtoOoDPX40dH5g5HGUprpIqvLom68NNTpfSGW1AyfWY08cb9jRfrjNlyYeIPgWU1BvWwp
-	 NkQp/T93MVOhXLeEQ3sfDNR8ChDQj3HhGPOnPapmsFbWMfEkM5Te3XHz6Jm5N5OTDKEHn
-	 UHJCHVdIAzXCP0Gv57+rLZ/AZuuuahVqVS9c4YOvAWoKP3z4HOcMb54gfUHgAGFZT/g==
+	bh=UEzAESRiOlorvLCms9iSrMLNz7+zucd/2ZzDu1GeQrM=;
+	b=Plz3thd+o839hCAw2mRc6DuLYI6L7tH4ZGwywaZY3vMjD9emiw5dGi2uhkDIOQ24kfcj
+	 4VjvlLjbBobkWZf3Ee2md1zdz1sCPB1vYO9BNoRpXygpY4cbmhIWpFwcJe1AFNwnIYW+a
+	 ytmdyywdmuaz4GR6mYv7NiqFR6ov9NoNM4SlAi+IZWcmtvBb01yzogbRQP7IJAucl2F0/
+	 iqk1cufnl5dc+8Q+5riWtmv8rYBwvsldkj5ZCsVHrdsTlYG6H9LqRE0DpyvG43I+MfFWg
+	 skh/+ObFnsYm+oDZK6TRvhSX8ToejWdlnh6vfdnoN69KcT1p23Kvp4xgSnccVH+OAhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Doo41KHt;
-	arc=none smtp.remote-ip=66.163.184.147
-Received: from sonic309-21.consmr.mail.ne1.yahoo.com (sonic309-21.consmr.mail.ne1.yahoo.com [66.163.184.147])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=WeJkzHFv;
+	arc=none smtp.remote-ip=66.163.187.147
+Received: from sonic316-21.consmr.mail.ne1.yahoo.com (sonic316-21.consmr.mail.ne1.yahoo.com [66.163.187.147])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D263A606A33C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D263A606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F26C606A32D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F26C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=Doo41KHt
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=WeJkzHFv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796676235; bh=WcE/ZDkM8T8nxIgPQrhZIvo4VpdOEFOh4N707rRpmow=;
+ t=1796676313; bh=UEzAESRiOlorvLCms9iSrMLNz7+zucd/2ZzDu1GeQrM=;
  h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=Doo41KHt8foOAxlfBiQzP9t2llzZOmOzshKusC8imNFKADTTvILRZr9ofRY+XdC/4Yo9rYloRMh
- JLvyd+7I3NuI32NrqvDi2cCQRkqmGK0uaD/B2PDJUCMPhPmhMr4riCTUusXYpZibZNxXDYZTOv68O
- 2C6hIBqD/PNIzGxvqRjYIp9JoOefUP9CeKIDICFnLxdaZtwwtSTPlXGp9z7x6OjGTI2jAihDmWrIF
- HE9DDmTfPSYV8GbA6RLSRPRL9yGZEk56xldAnGukDt3SZXUIJX7I3Fxw8IsOiliRSzmh25O4+r5Kj
- 7W1P8xReBCk4l2LLshvPcv9i+LVAVP/f/YZA==
+ b=WeJkzHFvxui4vqsVgKrvISOY6aYiAguuzAtrKWA3buU7BELTolOPL2hDUJznv2lXWJC4Z249dYv
+ E3QtMn4pXVD/ERE3qdeYpKVTe62ne2mDqjQmh+MgLNfxoV3lYPO9lTwn0g7uJi/pA3UgkXciWiyNC
+ ph0Ps33RoytFKWBPYJwWFFAKZbS6x7l84cdtQzhJ7BX5JblMFtvZLOtktZxCV6OOcwnDKbwqVvR6W
+ XsoGeLk7mmaAICYG+zb6zaixE7lAwKQnG7q4NtjA5ENezgB1CpHDNzsMBDZEKsasKTGCfYOPBQAxi
+ L4wCGiccoep3hZ6doW70+PMVptzpIVpUuKcA==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796676235; bh=xHpTgd96H5OkyOuDuxkJSwY5Y3dnqwYZ6K99fpOat83=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=HUauj57F8i4oVO1aWaoQbxMCs8p
- OaA4NvK03z4YBjyWRM60cBbmslYYhFy9VqUiydjaLtEwt5y8k4zaE394qhk4CFXME98qIgn9F2AGj
- EH9ZL4hn8Ax10hGrdhAfmAbgNLoM4o+qdH16YxNXiBqiw+OYbkeQeyNeyx+60BVvbEsyCIQMj6j1e
- 9ICPRZrGpfL69gjE/sV68YReIFeAfyBJwwmhEbmIYxkIpuy7MFP9jhWcdxvZksmGiDbHOvBbBszR/
- asEEmTk4VwEDGdpgrvCJ9NoWgZnyGL2awauugNsYHbsNvS3YzR0YzbwOy4e75haI+VQRKELFjDq9m
- twFhfPw==
-X-YMail-OSG: IaWnfjcVM1lIZ.BERG3yQlF2ixm3qSirgKUEqqzXb.iYB1pzep_3z3_5JE5sOjc
- 2zBFFF925..jTMTuzPHx1eLecNPoh9sjyowytvSpsFUr9Ru_i6.00CuvXKvRIHHQhZx26wHv9lVs
- gOXWoaNKs2VFg_fjuAefHN76pOFeOW7nyaCUv5c.OLXErw6R6c5.UDpz2YRnjCceyp544xeAFL6R
- WW7UiSdND4j3zU_hYhohU2N5kecobumxTQUBv7.zZqXElp5hbmbmvy1XdA1xJi11siQ00SgsmfaS
- 6Q6c0EJxiebqYY0TF.549ab07zXZzR9n0ar9Y2B9sZ6Geben7Re4RnYplxd9TWLJJpjg1ARWlikR
- uC8ZbmQkCQ879RH2Q5MVp4qaOh3a4tOq83bCCdg.UmW7g2FSPX_kVEOlGsMhCc.oHVb8hFles9wj
- 6IYJV67_FNQH2D906AB7AZnBjZaaHIU4mSwI3cLg58fZOSS9f8sck0fzCXFvp0ks.W4Rg56B_Lv.
- D0Rh46qu5SubepGWn0zroIv9X_JZaWXtM1hOdLc2wGwnRiZb_d88.lgJZ45xym_rBMBeyRivEK7S
- 5cWRbHMn05TuLa847tvTSIV093QywLBNXz.jvz3U6vFY8UF6Ly3wx9FDZFrPIH5uuxyO9BB82jIa
- iIzXEXDsu3jUeV70pbcCXhQ7jsEBEJ_T0HKAJRE8bhiHKSC6THRVj_oS5_ZVohiaZvmru9KvX_Ku
- oz5P5akqdYkaAcnBT8gyFYqYpnwfkphvDMZXqiIedXZcd3HIb9fKC7bwJ_eHUP5j.Pf58RaA2pn9
- RpkEEwgAdgiSpwbiZx.3JUpqX_VfKO19tGaokNlwEWY.95Sh4vZevIkeT2jddP7Y3cASzo_TBnqZ
- rwF6djpo33Fce5uKCTdCS1rcWoNTt.AvtpnmxHanJjgf4aEoVzWLKMdW4cQqKcSCjSwy6w6.uEwM
- 3TQZVy1CiShdagZXOUxcXO.jB_R3QJAc1Ra1fG87qZNaFbqPgDmkCi1W5DpHQ98dHmiOrN0QJ1Dr
- kmimHbn1z6VKD7xhPKJYEYpLtBpVsY0aZiHyJA39wWj0Gfm.ntNIf571pgfqPs23BCQi2NyfIYsI
- 4sxXwmHmCN2umeajVu2TR7yqu90St5AevZFtoVCpm9jTLc8Yrlfgx95UDxhHn1rLQfKk2p3YqOCD
- QZ57j3Cn6KriE0VX7Zvo0gD0ntqDCEbSPxNnp.kILQLAoOPd5nPODC7bHZ_d_wWap8ablt68OWLy
- Z04WPaY9qZQ8N1AwjLN47mBiWBgXFR4y5Hb4Bk_gltlFOVmSHrEoux.w9V1p_gI2e.je6ZVcvjaL
- B6gZwpU8j7kd4q0UNlru1TCEJz9d8a8wFj1PcxGyMBqItkGKeJOW_lCsLYRHiwSAtKws6NBhme.S
- I_9yXBSAvN5GWqYWxFAe9Ei1HpnxCzAJ2tD76tFWhf446Drbgo9HlscOO4IzEfhG0AxLjgbyPyVy
- lXnV2txrVzsQDfMIEGmxkFkBMvWv5zQLDiuephzvivFStk0nxT7StqzqRccVB4_NKFng2Ct5GC3Z
- Gk.Cg8o0qcnywz1ZFAYoOEyYqxI64XVpRUbCpxZ82uWm7dW7EsSH3RQxNuk6qj63sNBvhq6FLq4Z
- lX9YUb1TrdSzM8ZWXeeMJKuG32U7DjMSLK3.PWG3ouDnPEAYCMaRmw9PtGeMwH4dA4kXC3j2r3SH
- j7D6c3mluQuWIXuxw9TeSztuTCGznegkA_GzcFZ7ljjx5WBqEdjf_TShNk5gJFB4Pv0eRQYXkGK8
- Rkxn_g2IwvyvOs8EaKLOji253kkPyZNCsr9KFz_Fkw3jb_Ay2x_TedX40Eip35a6sqr3T1ic_GcF
- 3VdX93IXcmLCYt73wCFiCfkeXipm8Um5Ck1uTcz_HNdBUjZeY.AcwjQZJB7Alfk43IDeNEM50M44
- LVTYtVMhoULoem.5RPe9JImm3f44fPtIQUwcCUbMRBVuvY41DS_5sfuL9u7kTmJ.goniJgEtxdVQ
- SuI0kh7_AtjooqVEu1VLfmDgCc1I_6Lne0XeR7WjafL6_LdCVczi1JLiBv0C_2Xqo3IKMzLRK79I
- HA7XDy53nK4uqBkENQqp7HfQjnOq1puWhlBWKcVFyqeLU7m6FmoZXNGMkFnwxCg55MENrGgSk7wV
- kXfgA1LfiLuzqYgEaxyiWxx4diX7AohCgPc3eToLDBrOnRPLaihECF0LqiJcsbB_Ow40TXthfsdV
- M8F16jpCOJt.xbXG_J2Z_C3D_ADbWBgxFVzJAm9hOD1KXwY_LUDTYM.sF7BBxHbosTKYYrOdlWWB
- zj3zENZDF6U07pxD8gN4h5n8Lav4QXYgNffMC8eMLKCz3HtQ-
+ t=1796676313; bh=nI0HPKBijGvWuUfLDWs9T1B5132DAt/fT3D1gTr2ZS9=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=C8ko1k5BvzHGex9jiPvdtbmGMca
+ vUFMJUxUX93VPoXAsYP7eYn+aJMPhD1bGOXgfhS8ZHfTez4avQsA3xI+JUrHvimmHsyScH/XPRXZ2
+ xT+fMo09KLGX/eybsTn0WPaF8UPBWQgSh8q5/uifz4Nvyx0oblFan+PVKChbje0VB1pFTK1in3P+1
+ sL8LTbf9T3//j6lDccqj1wZH7Km60SE8szL45xBpeHJGuGln07GOtW6cQ1DhJz/ZWm4V2hCrluFEE
+ AarHJw7SsONGXfS003E061gh19NvYKt7Y3nJEgyv0TFHa+xcjckx+n5x9aDlUI0jZhFwo+8IrlkRX
+ EwbYj4w==
+X-YMail-OSG: igXaK9oVM1nbyDezzmfi6NpX0MJRk6fzW8CsB20qJ3NNTpELyIWz2mqg9p6EUuX
+ 6kptYxI9utB7MnSruqQVhgHz_n2pX6OwN2lNYj7haEPrk1mKfHGFrcNW_NjQETzbzsDWjA3Ze00T
+ _NIw3CKHW.oRgSXEu364COZoPIqpfDff68UUlWXhcdGp0_ObkGA1ej.TnJgTuAza2atque6scSob
+ WqCt1TwvjGkcUFfZ0dRcN2JAmbOpMUnQ3pDYwQEeGmI2OM74__aYSaaL.EBWKaWPynQhw9FNt_DS
+ d3PVlXjtnPR6PuvPkqOhYF.qUsaeNF4uMCWgEjvVLFIlsVtmzD5ATk4eENj5m4Ub3QpE13nVJR55
+ WLfum2BBRFJINBRlsPwz4jaq6K6YTcBl4CCxKSe7eq0ECUHkIK2ua9SdYWHhwoB3m8hDYA8a5C7J
+ LWrOG2IRPgd8c2fvEYuTnklE8vztwdvDMnHr6_NZAgJPefCY7BzJS366YfBILTjM.IHQXVKHiXp7
+ 2HbI88SYPesJU7PH9K.o7CqX3c86JXT5Xo_O2LlVMEj7LgskLIDXZ3zVYGNVzBMa_YvtQLbvTBeC
+ Cqol9Sn8q6sKT777KjlxZ2.qebrYF9WE40_1bbCJtxF7q3gSUmAdCHPd2L3UW8ogWYJTFCxzgYPn
+ D7yMHhKksnsTIZH2rMWq9_8ZSRmH1bgeQbmkW3P3JgLfq4NvO3swuOKcwQPvQcxN2h1jGxJmLnCt
+ 98RUZbls2ncYzOw4PW6rj2EyKI4TwXPo.1k2CA.km9jbXo2nX6ZcstwGrJcIHtLQgt6Fg96tn0za
+ msQh6Yg302.eVDugv6nSSzEcVRe.LtEwnhyTxRLZ7aT8cSSJIehAC1QPj2jllRl5v02B7LmLBd3Q
+ s.O2JcGl.nEoaK7vPUTQDjvH09wOAVy0d8WMbOzRzNstnIW5oqK4thjrUgTtxZcLx5u3hC5DtARw
+ pehNV0fr2QxnhF.x2b7fO117Gh44HcIbY2bSQUU853UHUg4rjiJXK3g5gNmleJwaxVOLW.oW2DO.
+ oN2ubUrBuDnsIF05tHn3QZ.ZmzisqY4EcnIuezOEzXu74HEQVIZDMGxFCcXos4V4mWIkKsL0ySW6
+ 9Y9ggOWBKymKjcuW6K46XV2TpFKhr6vuk9ZEgBAT4GB3wVTLIDFsWPF_ZhiaONxe23LqxYsd88dH
+ SKwhTGAab7lHTHkWbYDjWQbNGUqrgMfU4F8hEqNhXj78rWyqZkePTD32RD8nO9Uf.enxlL_vKfV5
+ PoiI8XPlAGAoqQK8zVIsLnwtECqe7o.7ajyLYHlfNIbIDfTDdDjiLyKrFGJ1jWtv7pu0Izv.xaPs
+ nLKe4Vk4idRvaHM1fjcEdZKdWHdNaFsVTATjB_j7s4nRIbknD2Z1dVVH7vhSz9XXekmCLhmIlCM8
+ izlO4p9Qb4WHfbUr7xPwDylBwVpXn9eLN1siud95zGTaeEhdQBmBrs49XL4XMwVs9sQQ0OfjAo5u
+ sr.ScW5NQzpGrEVhxkH8ZazZLGEWDZMSs_Zm0HGo1BTnqwlqe3uVOE3HPmGAA2Cai15WnuMTzuw8
+ VIygH8_NkQT9HsKAFOuaIPpOMbLGlLxcmKBk9.2xSw37Ah1gGYo8DXbfApsbBr2nolVXfUbTJISA
+ 7XTXoupDsJOaxkKHOFIgvba18H7MbTbU5LMlqq5ew1lGR3jWumWYWAl2OAOB_5_kgz7l3o5dVXCZ
+ C1NDotsa3orTGcgc2PzdDuNLGhFmURDXwYYS0GG4JjRQupvZMDVK67LswwRTWQLqI6gTylWZf2DY
+ qHyEWN9Eu3Z9Tj_F5ymyUCKhMVFB9543nx21xcV6.2nkqw7XPLvpCOdr2K77COhSz2vqIN8anU.a
+ oISuVwoW15eWvA0t6V5iUfOwR95gyBs1i2iMVHgDQv_a7h5PrMlcXFMMyKAYpRlmRMnk7SohsC7u
+ q7hwW24EaZtxyTcHm2AcPwqkYNIe9gJKrJ6FP1Gwo.dBaSs_1W6BJLKhM9MHRuT7LqqH9Kk9.Wxu
+ dZyn0xDB2p8QMvV1UGnn2BBwMug6tKoIMUuahwsaHRxQ9pFKoJTt6efAEIZ_A6Y4Y5rCD7qZo2Uc
+ AtxXrBkeD1gX54KOmBWVb10vzGO5ScWAkzilCDsx0X8HR1DI82w3VVPaTmwusAjd6XdDWEucrxKE
+ kHNBF9qsVC7OF6Evn6AGjeb6Y.Skh0YrOnErzb1EmQ3qXm1u9VaWnFGZHcWvcVqt7LTDlwOjzW5X
+ 6nbkWvR9Ab05LvEouXAXNaYd0_65OtZau2_85TGl3S2z3FqDI.0KYekr99hu_uYEjARmyJzb9JSg
+ s_lXYHlzjWhZrNwJ9VPIiOWXhyppHkeyEGY8Y2DzxwCDM3oQ-
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 1b13da08-8349-4d43-8a18-ac1cc4c0c8fa
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.ne1.yahoo.com with HTTP; Mon, 7 Dec 2026 20:43:55 +0000
-Received: by hermes--production-ir2-7c4859dc89-vw2vb (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID bd42447250855d9c7c2471cd5e879042;
-          Mon, 07 Dec 2026 20:43:49 +0000 (UTC)
-Message-ID: <176f28e4-c7a2-44b3-ac53-f0085eb29597@yahoo.com>
-Date: Mon, 7 Dec 2026 21:43:47 +0100
+X-Sonic-ID: cfa8fb50-e10d-464c-9e69-889e36258aad
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Mon, 7 Dec 2026 20:45:13 +0000
+Received: by hermes--production-ir2-7c4859dc89-lmzdv (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 42816d87973eff66b6eea96327c93903;
+          Mon, 07 Dec 2026 20:45:07 +0000 (UTC)
+Message-ID: <4233c911-ae09-4308-8728-8b9dbb42567c@yahoo.com>
+Date: Mon, 7 Dec 2026 21:45:03 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,8 +99,8 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v21 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
+Subject: [PATCH net-next v21 08/15] net: dsa: realtek: rtl8365mb: refactor
+ PVID handling
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -116,456 +116,253 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-The hardware structure of 4K VLAN table entries has changed between
-silicon families. Family D's CVLAN entry is two 16-bit words rather
-than three: there is no third word extending member/untag past bit 7,
-and no priority/meter fields at all. The FID field is restricted to a
-narrower 2-bit width. The chip itself supports both IVL and SVL.
+The PVID helpers (rtl8365mb_vlan_port_get_pvid(),
+rtl8365mb_vlan_pvid_port_set() and rtl8365mb_vlan_pvid_port_clear())
+work on a VLAN MC table index, which only family C has. Family D stores
+a raw VID in a per-port register, so it needs its own implementation, and
+also needs its PVID registers cleared at setup.
 
-IVL_EN (bit 3, versus bit 14 on family C) follows vlan4k->ivl_en. On
-family D, vlan_4k_ivl records the last successfully programmed
-switch-wide state, and rtl8365mb_vlan_4k_port_set() uses that state for
-new entries. vlan_4k_ivl_valid records whether it is reliable. Family C
-keeps IVL always enabled, as before.
+Move the helpers behind struct rtl8365mb_family_info, as already done
+for the VLAN 4k accessors: the existing code becomes the family C
+implementation (rtl8365mb_c_vlan_port_get_pvid() and the like), and
+the three functions above only call it through the vlan_port_get_pvid,
+vlan_pvid_port_set and vlan_pvid_port_clear pointers in the family
+info. Also add a vlan_port_reset_pvid hook, implemented as a no-op on
+family C (rtl8365mb_c_vlan_port_reset_pvid()) so existing setup
+behavior is preserved. The callers are not changed. The following patch
+adds the family D implementation without any is_d() check in the shared
+code.
 
-When a vlan_filtering change flips this switch-wide state,
-rtl8365mb_d_vlan_4k_refresh_ivl() updates IVL_EN across the active 4K
-entries, so existing VLANs, including those programmed before filtering
-was enabled, switch between SVL and IVL immediately. A reliable cached
-state avoids scans that would not change it. If a best-effort rollback
-cannot restore every entry, invalidate the state so the next filtering
-operation scans all used VIDs again.
+No functional change.
 
-After a successful switch-wide IVL_EN change, flush the dynamically
-learned L2 entries on every user port, so that none learned with the
-previous SVL/IVL key remains, whatever the chip does on its own. Such
-entries must not occupy LUT slots or become visible again after a later
-toggle. Static entries are intentionally retained: their lookup key is
-derived from the VID, so VID 0 stays in SVL/FID 1 and non-zero VIDs stay
-in IVL.
+The family C functions are not static because they are referenced from
+the family C info in rtl8365mb_main.c.
 
-Do not advertise vlan_filtering_is_global: ingress and egress VLAN
-filtering remain per-port, and only the learning key used by active VLAN
-entries follows a switch-wide policy. VLAN-unaware traffic is meant to
-use the SVL key with VID 0, which the L2 patch implements together with
-port-based FID 1. The L2 patch limits the switch to one offloaded bridge
-by rejecting a second bridge with -EOPNOTSUPP, so all offloaded ports
-share the same VLAN filtering mode.
-
-The update visits only the VIDs in use, tracked in the vlan_4k_used
-bitmap in struct realtek_priv. rtl8365mb_vlan_4k_port_set() keeps it up
-to date under vlan_lock, so a toggle does not read all 4094 entries over
-the slow management bus (about 5 s per toggle on an RTL8367S-VB; 20-30 ms
-with the bitmap). The bitmap covers the entries written by this driver:
-an entry that was already in the table before the driver loaded is not
-visited. An entry that loses its last member is written back with IVL_EN
-cleared, as in its reset state, so that it is not left in IVL after it
-drops out of the bitmap. The rewrite itself is a separate function,
-rtl8365mb_d_vlan_4k_set_ivl(), which does a best-effort restore of the
-previous IVL_EN values if a read or write fails part way through, without
-flushing L2 entries, and logs any entry it could not restore. If that
-rollback is incomplete, the cached state is invalidated and a later
-filtering operation retries the complete scan.
-
-Reusing the three-word family C layout on family D would read a third
-word that does not exist as a distinct table word on family D's die.
-Whatever data happens to be in that register would be folded into
-member/untag bits [10:8] on read, and written back on every
-read-modify-write cycle in rtl8365mb_vlan_4k_port_set(). Give family D
-its own two-word pack/unpack instead, which matches the vendor switch API
-for this chip family (it writes only 0x0510/0x0511 for a CVLAN entry):
-add rtl8365mb_d_vlan_4k_read() and rtl8365mb_d_vlan_4k_write(). The
-shared code reaches them through the vlan_4k_read and vlan_4k_write
-pointers in struct rtl8365mb_family_info, so the pack/unpack code needs
-no is_d() check.
-
-Nothing points to them until the family D info is added together with
-the chip table entry in the last patch. They are non-static and declared
-in rtl8365mb_vlan.h because struct rtl8365mb_family_info in
-rtl8365mb_main.c references them.
-
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 ---
- drivers/net/dsa/realtek/realtek.h        |  13 ++
- drivers/net/dsa/realtek/rtl8365mb_main.c |  22 +++
- drivers/net/dsa/realtek/rtl8365mb_vlan.c | 225 ++++++++++++++++++++++-
- drivers/net/dsa/realtek/rtl8365mb_vlan.h |   7 +
- 4 files changed, 265 insertions(+), 2 deletions(-)
+ drivers/net/dsa/realtek/rtl8365mb.h      |   8 ++
+ drivers/net/dsa/realtek/rtl8365mb_main.c |   4 +
+ drivers/net/dsa/realtek/rtl8365mb_vlan.c | 101 +++++++++++++++++++++--
+ drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 ++
+ 4 files changed, 111 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/realtek.h b/drivers/net/dsa/realtek/realtek.h
-index dacb780..3d908ae 100644
---- a/drivers/net/dsa/realtek/realtek.h
-+++ b/drivers/net/dsa/realtek/realtek.h
-@@ -8,6 +8,8 @@
- #ifndef _REALTEK_H
- #define _REALTEK_H
+diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
+index be0f49e..c59e657 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb.h
++++ b/drivers/net/dsa/realtek/rtl8365mb.h
+@@ -9,6 +9,8 @@ enum rtl8365mb_family {
+ 	RTL8365MB_FAMILY_D,
+ };
  
-+#include <linux/bitmap.h>
-+#include <linux/if_vlan.h>
- #include <linux/phy.h>
- #include <linux/platform_device.h>
- #include <linux/gpio/consumer.h>
-@@ -65,6 +67,17 @@ struct realtek_priv {
- 	 * deleting port VLAN memberships and PVID configurations.
- 	 */
- 	struct mutex		vlan_lock;
-+	/* VIDs with a non-empty 4K VLAN entry written by rtl8365mb on family
-+	 * D (left empty by other chips and drivers), protected by vlan_lock.
-+	 * Lets a switch-wide update visit only the entries in use instead of
-+	 * reading all 4094 over the slow management bus.
-+	 */
-+	DECLARE_BITMAP(vlan_4k_used, VLAN_N_VID);
-+	/* Last switch-wide IVL_EN state programmed successfully on family D,
-+	 * and whether that state is reliable. Protected by vlan_lock.
-+	 */
-+	bool			vlan_4k_ivl_valid;
-+	bool			vlan_4k_ivl;
- 	/* l2_lock is used to prevent concurrent modifications of L2 table
- 	 * entries while another function is reading it. l2_(add,del)_mc
- 	 * is an example that first read current table entry and then
++struct dsa_switch;
++struct netlink_ext_ack;
+ struct rtl8365mb_jam_tbl_entry;
+ struct rtl8365mb_vlan4k;
+ 
+@@ -23,6 +25,12 @@ struct rtl8365mb_family_info {
+ 			    struct rtl8365mb_vlan4k *vlan4k);
+ 	int (*vlan_4k_write)(struct realtek_priv *priv,
+ 			     const struct rtl8365mb_vlan4k *vlan4k);
++	int (*vlan_port_get_pvid)(struct realtek_priv *priv, int port,
++				  u16 *pvid);
++	int (*vlan_port_reset_pvid)(struct realtek_priv *priv, int port);
++	int (*vlan_pvid_port_set)(struct dsa_switch *ds, int port, u16 vid,
++				  struct netlink_ext_ack *extack);
++	int (*vlan_pvid_port_clear)(struct dsa_switch *ds, int port, u16 vid);
+ };
+ 
+ const struct rtl8365mb_family_info *
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 2e35452..61ab324 100644
+index 61ab324..3f8b557 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -2333,8 +2333,21 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
- 	if (ret)
- 		goto undo_set_framefilter;
+@@ -765,6 +765,10 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+ 	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
+ 	.vlan_4k_read = rtl8365mb_c_vlan_4k_read,
+ 	.vlan_4k_write = rtl8365mb_c_vlan_4k_write,
++	.vlan_port_get_pvid = rtl8365mb_c_vlan_port_get_pvid,
++	.vlan_port_reset_pvid = rtl8365mb_c_vlan_port_reset_pvid,
++	.vlan_pvid_port_set = rtl8365mb_c_vlan_pvid_port_set,
++	.vlan_pvid_port_clear = rtl8365mb_c_vlan_pvid_port_clear,
+ };
  
-+	if (rtl8365mb_is_d(priv)) {
-+		mutex_lock(&priv->vlan_lock);
-+		ret = rtl8365mb_d_vlan_4k_refresh_ivl(ds, port, vlan_filtering);
-+		mutex_unlock(&priv->vlan_lock);
-+		if (ret)
-+			goto undo_egress_mode;
-+	}
-+
- 	return ret;
- 
-+undo_egress_mode:
-+	/* The previous state was the opposite of the new one, see below */
-+	(void)rtl8365mb_port_set_vlan_egress_mode(priv, port,
-+		vlan_filtering ? RTL8365MB_VLAN_EGRESS_MODE_REAL_KEEP :
-+				 RTL8365MB_VLAN_EGRESS_MODE_ORIGINAL);
- undo_set_framefilter:
- 	if (prev_accepted_frame != accepted_frame)
- 		rtl8365mb_vlan_port_set_framefilter(priv, port,
-@@ -2467,6 +2480,15 @@ static int rtl8365mb_vlan_setup(struct dsa_switch *ds)
- 	struct dsa_port *dp;
- 	int ret;
- 
-+	if (rtl8365mb_is_d(priv)) {
-+		/* The reset leaves the empty family D VLAN table in SVL. */
-+		mutex_lock(&priv->vlan_lock);
-+		bitmap_zero(priv->vlan_4k_used, VLAN_N_VID);
-+		priv->vlan_4k_ivl = false;
-+		priv->vlan_4k_ivl_valid = true;
-+		mutex_unlock(&priv->vlan_lock);
-+	}
-+
- 	dsa_switch_for_each_available_port(dp, ds) {
- 		/* Disable vlan-filtering for all ports */
- 		ret = rtl8365mb_port_vlan_filtering(ds, dp->index, false, NULL);
+ /**
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-index 566c6bc..897a13b 100644
+index 897a13b..b02b8ae 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-@@ -47,14 +47,19 @@
+@@ -887,7 +887,7 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
+ }
+ 
+ /*
+- * rtl8365mb_vlan_port_get_pvid - Retrieve the port PVID
++ * rtl8365mb_c_vlan_port_get_pvid - Retrieve the port PVID (family C)
+  * @priv: realtek switch private structure
+  * @port: port index
+  * @pvid: pointer to store the retrieved VLAN ID
+@@ -897,7 +897,8 @@ static int rtl8365mb_vlan_get_pvid_mc(struct realtek_priv *priv,
+  * Context: Can sleep. Takes and releases &priv->map_lock.
+  * Return: 0 on success or a negative error code on failure.
   */
- 
- #include "rtl8365mb_vlan.h"
-+#include "rtl83xx.h"
- #include "rtl8365mb_table.h"
- #include "rtl8365mb.h"
- #include <linux/if_bridge.h>
-+#include <linux/if_vlan.h>
- #include <linux/lockdep.h>
- #include <linux/regmap.h>
- 
--/* CVLAN (i.e. VLAN4k) table entry layout, u16[3] */
-+/* CVLAN (i.e. VLAN4k) table entry layout: u16[3] on family C, u16[2] on
-+ * family D
-+ */
- #define RTL8365MB_C_CVLAN_ENTRY_SIZE			3 /* 48-bits */
-+#define RTL8365MB_D_CVLAN_ENTRY_SIZE			2 /* 32-bits */
- #define RTL8365MB_CVLAN_ENTRY_D0_MBR_MASK		GENMASK(7, 0)
- #define   RTL8365MB_CVLAN_MBR_LO_MASK			GENMASK(7, 0)
- #define RTL8365MB_CVLAN_ENTRY_D0_UNTAG_MASK		GENMASK(15, 8)
-@@ -66,6 +71,10 @@
- #define RTL8365MB_CVLAN_ENTRY_D1_METERIDX_MASK		GENMASK(13, 9)
- #define   RTL8365MB_CVLAN_METERIDX_LO_MASK		GENMASK(4, 0)
- #define RTL8365MB_CVLAN_ENTRY_D1_IVL_SVL_MASK		GENMASK(14, 14)
-+/* Family D CVLAN entry, word 1 (family D has no word 2) */
-+#define RTL8365MB_D_CVLAN_ENTRY_D1_IVL_EN_MASK		GENMASK(3, 3)
-+/* FID_MSTI in the vendor API: the same bits hold the FID or the MSTI */
-+#define RTL8365MB_D_CVLAN_ENTRY_D1_FID_MASK		GENMASK(1, 0)
- /* extends RTL8365MB_CVLAN_ENTRY_D0_MBR_MASK */
- #define RTL8365MB_CVLAN_ENTRY_D2_MBR_EXT_MASK		GENMASK(2, 0)
- #define   RTL8365MB_CVLAN_MBR_HI_MASK			GENMASK(10, 8)
-@@ -231,6 +240,45 @@ int rtl8365mb_c_vlan_4k_read(struct realtek_priv *priv, u16 vid,
+-int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
++int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid)
+ {
+ 	struct rtl8365mb_vlanmc vlanmc;
+ 	u8 vlanmc_idx;
+@@ -911,6 +912,43 @@ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
  	return 0;
  }
  
-+int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
-+			     struct rtl8365mb_vlan4k *vlan4k)
++/*
++ * rtl8365mb_c_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
++ * (family C)
++ * @priv: realtek_priv pointer
++ * @port: the port number
++ *
++ * Family C is left as it was before family D support: its PVID registers are
++ * not touched at setup, to preserve existing driver behavior.
++ *
++ * Return: 0.
++ */
++int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
 +{
-+	u16 data[RTL8365MB_D_CVLAN_ENTRY_SIZE];
-+	int val;
-+	int ret;
-+
-+	ret = rtl8365mb_table_query(priv, RTL8365MB_TABLE_CVLAN,
-+				    RTL8365MB_TABLE_OP_READ, &vid, 0, 0,
-+				    data, RTL8365MB_D_CVLAN_ENTRY_SIZE);
-+	if (ret)
-+		return ret;
-+
-+	/* Unpack table entry */
-+	memset(vlan4k, 0, sizeof(*vlan4k));
-+	vlan4k->vid = vid;
-+
-+	/* member/untag: d0[7:0]/d0[15:8] on both families. Family C
-+	 * extends these into data[2] bits [2:0]/[5:3] for its 9th-11th
-+	 * ports; family D represents ports 0-7 in the first word and has
-+	 * no third table word, so data[2] must not be read.
-+	 */
-+	val = FIELD_GET(RTL8365MB_CVLAN_ENTRY_D0_MBR_MASK, data[0]);
-+	vlan4k->member = FIELD_PREP(RTL8365MB_CVLAN_MBR_LO_MASK, val);
-+
-+	val = FIELD_GET(RTL8365MB_CVLAN_ENTRY_D0_UNTAG_MASK, data[0]);
-+	vlan4k->untag = FIELD_PREP(RTL8365MB_CVLAN_UNTAG_LO_MASK, val);
-+
-+	vlan4k->fid = FIELD_GET(RTL8365MB_D_CVLAN_ENTRY_D1_FID_MASK,
-+				data[1]);
-+	/* Family D has no priority/meter fields in this entry -
-+	 * left zeroed by the memset() above.
-+	 */
-+	vlan4k->ivl_en = FIELD_GET(RTL8365MB_D_CVLAN_ENTRY_D1_IVL_EN_MASK,
-+				   data[1]);
-+
 +	return 0;
 +}
 +
- int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
- 			      const struct rtl8365mb_vlan4k *vlan4k)
- {
-@@ -277,6 +325,161 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
- 				     data, ARRAY_SIZE(data));
++/*
++ * rtl8365mb_vlan_port_get_pvid() - Retrieve the port PVID
++ * @priv: realtek switch private structure
++ * @port: port index
++ * @pvid: pointer to store the retrieved VLAN ID
++ *
++ * Returns the port PVID if defined or 0 if not, as implemented by the chip
++ * family.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success or a negative error code on failure.
++ */
++int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port, u16 *pvid)
++{
++	const struct rtl8365mb_family_info *fi;
++
++	fi = rtl8365mb_get_family_info(priv);
++
++	return fi->vlan_port_get_pvid(priv, port, pvid);
++}
++
+ /*
+  * rtl8365mb_vlan_port_get_framefilter() - Get the ingress frame filtering mode
+  * for a port
+@@ -973,8 +1011,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
  }
  
-+int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
-+			      const struct rtl8365mb_vlan4k *vlan4k)
-+{
-+	/* Bit 2 of word 1 is SVLAN_CHK_IVL_SVL in the vendor API; like
-+	 * the other bits not described above, it is written as zero, as
-+	 * the vendor API does for this chip family.
-+	 */
-+	u16 data[RTL8365MB_D_CVLAN_ENTRY_SIZE] = { 0 };
-+	u16 vid;
-+	int val;
-+
-+	/* Pack table entry value */
-+	val = FIELD_GET(RTL8365MB_CVLAN_MBR_LO_MASK, vlan4k->member);
-+	data[0] |= FIELD_PREP(RTL8365MB_CVLAN_ENTRY_D0_MBR_MASK, val);
-+
-+	val = FIELD_GET(RTL8365MB_CVLAN_UNTAG_LO_MASK, vlan4k->untag);
-+	data[0] |= FIELD_PREP(RTL8365MB_CVLAN_ENTRY_D0_UNTAG_MASK, val);
-+
-+	data[1] |= FIELD_PREP(RTL8365MB_D_CVLAN_ENTRY_D1_IVL_EN_MASK,
-+			      vlan4k->ivl_en);
-+	data[1] |= FIELD_PREP(RTL8365MB_D_CVLAN_ENTRY_D1_FID_MASK,
-+			      vlan4k->fid);
-+	/* No priority/meter/member-untag-extension fields exist in
-+	 * family D's 2-word entry - data[1] and data[0] above are
-+	 * the whole entry, and data[2] is not part of it at all.
-+	 */
-+
-+	vid = vlan4k->vid;
-+	return rtl8365mb_table_query(priv, RTL8365MB_TABLE_CVLAN,
-+				     RTL8365MB_TABLE_OP_WRITE, &vid, 0, 0,
-+				     data, RTL8365MB_D_CVLAN_ENTRY_SIZE);
-+}
-+
-+/* Family D has no EFID. Use IVL while at least one user port is VLAN
-+ * filtering and SVL otherwise. The family D L2 helpers use the matching
-+ * key for static FDB/MDB entries. @port/@filtering override the state of
-+ * the port being changed, giving the target state both on normal calls
-+ * and on DSA's error-restore path. The policy is switch-wide, but family
-+ * D allows at most one offloaded bridge, so all its offloaded ports share
-+ * the same VLAN filtering mode.
+ /*
+- * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID and associated
+- * VLANMC entry
++ * rtl8365mb_c_vlan_pvid_port_set() - Configure a port's PVID and associated
++ * VLANMC entry (family C)
+  * @ds: dsa switch instance
+  * @port: port index
+  * @vid: target VID
+@@ -988,8 +1026,8 @@ rtl8365mb_vlan_port_set_framefilter(struct realtek_priv *priv,
+  * Takes and releases &priv->map_lock.
+  * Return: 0 on success, or a negative error code on failure.
+  */
+-int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
+-				 struct netlink_ext_ack *extack)
++int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack)
+ {
+ 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
+ 	struct realtek_priv *priv = ds->priv;
+@@ -1081,7 +1119,32 @@ undo_vlan_mc_port_set:
+ }
+ 
+ /*
+- * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
++ * rtl8365mb_vlan_pvid_port_set() - Configure a port's PVID
++ * @ds: dsa switch instance
++ * @port: port index
++ * @vid: target VID
++ * @extack: netlink extended ACK for error reporting
++ *
++ * Configures the PVID as implemented by the chip family.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
 + */
-+static bool rtl8365mb_d_want_ivl(struct dsa_switch *ds, int port,
-+				 bool filtering)
-+{
-+	struct dsa_port *dp;
-+
-+	dsa_switch_for_each_user_port(dp, ds) {
-+		if (dp->index == port ? filtering :
-+					dsa_port_is_vlan_filtering(dp))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/* Set IVL_EN of every 4K entry in use to @want_ivl. If the current state is
-+ * known, a failed update is rolled back to it. If it is unknown after an
-+ * earlier rollback failure, leave it invalid on error so a later call retries
-+ * the complete scan. Must be called with &priv->vlan_lock held.
-+ */
-+static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
++int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				 struct netlink_ext_ack *extack)
 +{
 +	const struct rtl8365mb_family_info *fi;
 +	struct realtek_priv *priv = ds->priv;
-+	struct rtl8365mb_vlan4k vlan4k;
-+	bool rollback_failed = false;
-+	bool can_rollback;
-+	struct dsa_port *dp;
-+	unsigned int failed;
-+	unsigned int vid;
-+	int ret;
-+
-+	lockdep_assert_held(&priv->vlan_lock);
 +
 +	fi = rtl8365mb_get_family_info(priv);
-+	can_rollback = priv->vlan_4k_ivl_valid;
 +
-+	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
-+		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
-+		if (ret)
-+			goto rollback;
-+		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
-+			continue;
-+
-+		vlan4k.ivl_en = want_ivl;
-+		ret = fi->vlan_4k_write(priv, &vlan4k);
-+		if (ret)
-+			goto rollback;
-+	}
-+
-+	/* Dynamic entries were learned with the previous IVL/SVL key and must
-+	 * be discarded. Static entries are intentionally kept: their key is
-+	 * derived from the VID, so VID 0 stays in SVL/FID 1 and a non-zero VID
-+	 * stays in IVL.
-+	 */
-+	dsa_switch_for_each_user_port(dp, ds)
-+		rtl83xx_port_fast_age(ds, dp->index);
-+
-+	return 0;
-+
-+rollback:
-+	if (!can_rollback)
-+		return ret;
-+
-+	/* Best effort: restore IVL_EN on the entries rewritten so far (without
-+	 * flushing L2 entries). IVL_EN is switch-wide, so before the scan
-+	 * every entry in use had the old value (!want_ivl) and every entry
-+	 * below @failed that now has want_ivl was rewritten above. The entry
-+	 * that failed is included: its write may have reached the chip before
-+	 * the error was reported.
-+	 */
-+	failed = vid + 1;
-+	for_each_set_bit(vid, priv->vlan_4k_used, failed) {
-+		if (fi->vlan_4k_read(priv, vid, &vlan4k)) {
-+			rollback_failed = true;
-+			dev_warn(priv->dev, "VID %u: IVL_EN rollback read failed\n",
-+				 vid);
-+			continue;
-+		}
-+		if (!vlan4k.member || vlan4k.ivl_en != want_ivl)
-+			continue;
-+		vlan4k.ivl_en = !want_ivl;
-+		if (fi->vlan_4k_write(priv, &vlan4k)) {
-+			rollback_failed = true;
-+			dev_warn(priv->dev, "VID %u: IVL_EN rollback failed\n",
-+				 vid);
-+		}
-+	}
-+	if (rollback_failed)
-+		priv->vlan_4k_ivl_valid = false;
-+
-+	return ret;
++	return fi->vlan_pvid_port_set(ds, port, vid, extack);
 +}
 +
-+/* Must be called with &priv->vlan_lock held. */
-+int rtl8365mb_d_vlan_4k_refresh_ivl(struct dsa_switch *ds, int port,
-+				    bool filtering)
-+{
-+	struct realtek_priv *priv = ds->priv;
-+	bool want_ivl = rtl8365mb_d_want_ivl(ds, port, filtering);
-+	int ret;
-+
-+	/* Avoid a full scan only when the cached hardware state is reliable. */
-+	if (priv->vlan_4k_ivl_valid && want_ivl == priv->vlan_4k_ivl)
-+		return 0;
-+
-+	ret = rtl8365mb_d_vlan_4k_set_ivl(ds, want_ivl);
-+	if (!ret) {
-+		priv->vlan_4k_ivl = want_ivl;
-+		priv->vlan_4k_ivl_valid = true;
-+	}
-+
-+	return ret;
-+}
-+
- static int
- rtl8365mb_vlan_4k_port_set(struct dsa_switch *ds, int port,
- 			   const struct switchdev_obj_port_vlan *vlan,
-@@ -314,7 +517,22 @@ rtl8365mb_vlan_4k_port_set(struct dsa_switch *ds, int port,
- 		vlan4k.untag |= BIT(port);
- 	else
- 		vlan4k.untag &= ~BIT(port);
--	vlan4k.ivl_en = true; /* always use Independent VLAN Learning */
-+
-+	if (!rtl8365mb_is_d(priv))
-+		vlan4k.ivl_en = true;
-+	else
-+		/* An emptied entry goes back to its reset state, so that
-+		 * it is not left in IVL after it leaves vlan_4k_used. If the
-+		 * cached state is invalid after a rollback failure, use the last
-+		 * known state here; the next refresh will rescan every used VID.
-+		 */
-+		vlan4k.ivl_en = vlan4k.member && priv->vlan_4k_ivl;
-+
-+	/* The write may reach the chip even if an error is reported, so mark
-+	 * a populated entry as used before writing it.
-+	 */
-+	if (rtl8365mb_is_d(priv) && vlan4k.member)
-+		set_bit(vlan->vid, priv->vlan_4k_used);
++/*
++ * rtl8365mb_c_vlan_pvid_port_clear() - Remove a port's PVID configuration
++ * (family C)
+  * @ds: dsa switch instance
+  * @port: port index
+  * @vid:  VLAN VID for PVID
+@@ -1093,7 +1156,7 @@ undo_vlan_mc_port_set:
+  * Takes and releases &priv->map_lock.
+  * Return: 0 on success, or a negative error code on failure.
+  */
+-int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
++int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
+ {
+ 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
+ 	struct realtek_priv *priv = ds->priv;
+@@ -1166,3 +1229,25 @@ undo_set_framefilter:
  
- 	ret = fi->vlan_4k_write(priv, &vlan4k);
- 	if (ret) {
-@@ -322,6 +540,9 @@ rtl8365mb_vlan_4k_port_set(struct dsa_switch *ds, int port,
- 		return ret;
- 	}
- 
-+	if (rtl8365mb_is_d(priv) && !vlan4k.member)
-+		clear_bit(vlan->vid, priv->vlan_4k_used);
-+
- 	return 0;
+ 	return ret;
  }
- 
++
++/*
++ * rtl8365mb_vlan_pvid_port_clear() - Remove a port's PVID configuration
++ * @ds: dsa switch instance
++ * @port: port index
++ * @vid:  VLAN VID for PVID
++ *
++ * Removes the PVID as implemented by the chip family.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
++{
++	const struct rtl8365mb_family_info *fi;
++	struct realtek_priv *priv = ds->priv;
++
++	fi = rtl8365mb_get_family_info(priv);
++
++	return fi->vlan_pvid_port_clear(ds, port, vid);
++}
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-index 009b127..625d4c1 100644
+index 625d4c1..62ee59c 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
 +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-@@ -24,6 +24,10 @@ int rtl8365mb_c_vlan_4k_read(struct realtek_priv *priv, u16 vid,
+@@ -28,6 +28,12 @@ int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
  			     struct rtl8365mb_vlan4k *vlan4k);
- int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+ int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
  			      const struct rtl8365mb_vlan4k *vlan4k);
-+int rtl8365mb_d_vlan_4k_read(struct realtek_priv *priv, u16 vid,
-+			     struct rtl8365mb_vlan4k *vlan4k);
-+int rtl8365mb_d_vlan_4k_write(struct realtek_priv *priv,
-+			      const struct rtl8365mb_vlan4k *vlan4k);
++int rtl8365mb_c_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid);
++int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
++int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack);
++int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
  
  int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
  				 u16 *pvid);
-@@ -43,4 +47,7 @@ int rtl8365mb_vlan_4k_port_del(struct dsa_switch *ds, int port,
- int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
- 				 struct netlink_ext_ack *extack);
- int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
-+
-+int rtl8365mb_d_vlan_4k_refresh_ivl(struct dsa_switch *ds, int port,
-+				    bool filtering);
- #endif /* _REALTEK_RTL8365MB_VLAN_H */
 --
 2.53.0
 
