@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653635;
-	b=haANa4jOlLcKt0hMAxPPBu5UHaX472qnnWQE2TEfYrRY7Un1QG4tmCXiDaCclfIv+PsJ
-	 d7MqweWdArZvsJq1hp6h7tFOZFmfhtpO6vNlrqpZbeGjmVq+/lVSxO4nl+HoenCGdexZD
-	 iPj/s9zGKkqXaz/qyyL3Y0n2fg0vIaeIKty9PPU10/JVwyJ52d9j6/ugTnJw6uyBfPNSo
-	 ioW+IAksH66eGV93SSKoIUaKwLjFPxk5aj7H5cCXq4bVycx4HaM/KWJtb+xFgk06zUDXU
-	 D31gerLU+V815yFxC99gU+Z1Fvbg/WAxXqaDPiGH8yRt1SqhLUlCf6rndpooA48SGUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653635;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=zADd993ZtLs5SWJIrmYTX9JZxqUP4E4lQPh3FafUWIY=;
-	b=zPO0+vuZzPi1uq57b9LUJKYBbRJh8izKgDEtbGSUzEZ2vmLdF6BnWIb1Yj6YYHUpioyF
-	 nKNbJKoskTiJThiPP1xigIS9uSzWcgjeFQ2iuMCwbaqh02liGIH4kKZJuvqi9v9EYfwVD
-	 8nLn1l6SMeoGebLb2kbWMOck5TKeBsFZH3IFIGPM78J/VYCXZE9U5KmvUs7IduPF3ZGoS
-	 4m1Yu243rYyAi9MpQBndTbK8Av5wj/d0kEoY5IqOdoRtqGMu/C4K2tCA2adQgJMjcFse6
-	 t53fNRm5uBESuR9drhSgJ7rD3nCb8EksAXsf27BLzq39dn05oZwTcclibmVFtFuItkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TNHZGn8m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653723;
+	b=5IR50g6raryvlZ7gINhQVlhZnaA0UWEHFEOxmo4dTmMjjW68xvVF3L6Cm/bxWgUv2MXy
+	 SSSsZXoYsZ8gNnhnyOahHyYow1wnbPgYPLUwmWrKNZmHq55PiPGpUZb9dwhn2fElUxvWU
+	 qRGrvzYhssLO5Z0xt982eDCXPo7ugen6Uuu1Fag7zdeY3gtMu5wbCoyRWVuhnCHm4QWB+
+	 t+OJfxP24WM5qTGK1sRQ6E0ShDiORxlAbQR7HNsKaqwkz66BxRHLDrfFiB0fD4Cp3iR2A
+	 a1InMNLsNo++H8i+hL8X4GlsuNO4egl83MRCdbduEk3p3nB6BzUeOGA0YlgB6Lw0dmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653723;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=;
+	b=cJiErhiKDhQy5dLVgtyDBVqAervZb/Y3dmHc9YbxGzlp8TAv4Yxphm2uQRBQi5AIljwv
+	 Sa106IwnoGWjOlyBzwWwTt+3V7yF8FWOO84m78LLzdSly6PYGTauxnYSXIH0zCuHUu0DK
+	 TVGG5kdmvE6LK1szGApnGPLXkDqzvgjBixzkTooev0+2VutAUEVpyKi4zjtfbEMQvCINa
+	 f2oJsKJ78RdiAbT6YOSUFkeZ9Ptn+Hqv7QK7IqswrQkxBt52dOQ02aNnjMe94NA3jh3yM
+	 0wY7+SK21jD/Y1LZdyEb4Vin5JVRyMcf8QQhUHw7lpTgipOy6ns8BCUXaomV3ycN7FQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9edK227;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAFF606A333;
-	Mon,  7 Dec 2026 14:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAFF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2311B606A31F;
+	Mon,  7 Dec 2026 14:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=TNHZGn8m
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EB91F2017DC;
-	Mon, 07 Dec 2026 15:27:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796653621;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zADd993ZtLs5SWJIrmYTX9JZxqUP4E4lQPh3FafUWIY=;
-	b=TNHZGn8mEl+G8TuEhxj99js/ZGjr+FZchDs/jm5zCF/2cm5QhJCCSNNWo6ZsUYO4KHOAIB
-	YlSw6fij2r7ejxt9p/GJsJNsjnuWbeUmxubOV7TsUdiGzG/0MdqP/vnNO0vZITjsuLO9Dq
-	/R9Y3WIDmBv9IWqMbm3v5chDQ6y5Ao656ImkdT+HmJ8GLxvZoIFWu0Pcl0Fu7B6d4Qn91O
-	WgSrhzqeILNiEYrt41Ew3U7vwdsSbCG2lO0dsTsGHHHQ9/XgQfoJWPnTvtwnUUTXeiX7Ne
-	jzoGhjvIQCNmTdyiMMMDVNiFUK71XrHJYz89hD3hnuHUAngtxlxlxU3m6y+8hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796653621;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zADd993ZtLs5SWJIrmYTX9JZxqUP4E4lQPh3FafUWIY=;
-	b=NUGgBWb59K9hMQ+PRkj3Xg9RdOl76y4MOzWcqYxhr6rxuRe/MRPgzovz2m0PbXVc8XFM/6
-	+xHk8e+LKUdSyYld9VAGncFDx4tWqgMiUKWzKIMGn7XsrbUt8IzCjjpBQJ2orTHRjIwMgI
-	UE4a3f6dk7VJ4j0HV26SpkRtUsEW+LvBuY4qvtm5kNMJto4PjgT9py3hPmdMnpP7M61yMr
-	bOU4maVUoppnYnJ6ubOc9O595MBxeWNF4+8ABSX1psiq7ngbDLUtzcR/QVP0GLM1LLWV4r
-	mUspr+rZbPfVZ9YZaEhJVvSwayEW74197vrbrkt/KONlDg+1eSFXh7wcKnRH1g==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796653621; a=rsa-sha256;
-	cv=none;
-	b=PEnZ7pCO/3UZdNjfdeEFYZOo6ZLbLx9xQyTFBc7fzi9kAXRKa+psS/BruUk2tVp7i7LpgR
-	/+m1Y4DRZ2acHLmInbwZfjacZYzmGV5HJRKku8kxi/rIgQablcMo/d5ufB32z/mPHu+RUr
-	d7tQ2B4JBU8yiYEcJbbP4+/uGyYlqy+UJPzfwjFols3fSM6rCISLBN9it/ZkEMocjS8sFz
-	d8Qe/28QJDu5DDcS0I+2iJ3M1f5ehbG5hQfjwog2sEGHgwwyOq3p0NpCyE9CORrOiiEZ7P
-	uYNtiAQO5pFMfVbRMan/fL6Mo/hVOrQd5g1r5zuKx1qdER/V0T1eNFsPoXTuaw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=rhi@pengutronix.de
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1059)
-	id DA74438002A; Mon, 07 Dec 2026 15:27:01 +0100 (CET)
-From: Roland Hieber <rhi@pengutronix.de>
-Date: Mon, 07 Dec 2026 15:26:51 +0100
-Subject: [PATCH 1/2] ARM: dts: imx6qdl-icore: fix 'clocks' / 'clock-names'
- mismatch
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9edK227
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689401F00A1A;
+	Mon,  7 Dec 2026 14:28:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796653722;
+	bh=GDm1q5Z51/dNkrfZ5qj8ut2FB7jz5AGIdlAMgw73mYo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b9edK227NSiySHz2i2lbnHw8ogB3LtK+YWeqo4Kclh+vdZHab4CjcVaj20JNFj3ev
+	 vrC3BnEV/NC4x7oVB/hYr3sjSZbfTyxEZTz8zDXWQdCi5lVLL/Yuppy3qyABzdPTgM
+	 JepaY0ZINJRdIVvUCcBbAOKsclQ7GwFINxzOKDVAPyLUiMOAkJa+o6zUcluqna8AUZ
+	 Mmr8LXMXEgUDFA0cNZOB7Omkji2qi5POgLaLEh6gthgLpEnLEmiwzYZ05RCltaFwbB
+	 JhBaz90DcK9IbFAVVjcAsVzwQnZWRQmxfP93Dl9Lz4sSCCyQsGrHks2rQ6wQfjvn4U
+	 Spjk4ksJkxvvg==
+Date: Mon, 7 Dec 2026 15:28:40 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Chris Scott <gilroyscott1970@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com
+Subject: Re: [PATCH net-next 3/3] net: airoha: npu: use coherent memory for
+ mailbox messages
+Message-ID: <axbCmHNww0OnHbaB@lore-desk>
+References: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+ <20261207120955.88611-4-gilroyscott1970@gmail.com>
+ <axazK1i6rGKqvSIs@lore-desk>
+ <20261207141843.99971-1-gilroyscott1970@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,59 +66,65 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
-References: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
-In-Reply-To: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Richard Cochran <richardcochran@gmail.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
- Roland Hieber <rhi@pengutronix.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796653621; l=1304;
- i=rhi@pengutronix.de; s=20261207; h=from:subject:message-id;
- bh=oNweBYRZJbjJDPXqSmrpuhV+d45kvSptn3Iq92y1wEQ=;
- b=n6SCmK3w6nE20hNTtvNtcmxT0HhYuyPqToX47j0kG/y6QCmjCn9TzSWpJ7+wa3+LNP8+4xQ2m
- TnOtJnWDI8+Dm4Njzb0UOAqBihnTtx7P8imsLJsnepAa94ZZeN68uzI
-X-Developer-Key: i=rhi@pengutronix.de; a=ed25519;
- pk=7hK3a66eGgF/KjGBASxtPv9fpQNKixAzvo4r/A2f64A=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7uA0XEgDT94IB/gL"
+Content-Disposition: inline
+In-Reply-To: <20261207141843.99971-1-gilroyscott1970@gmail.com>
 
-Kernel commit f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk
-support") (merged in v5.10-rc1) added the 'ptp' clock as the third item
-in imx6qdl.dtsi, and thereby moved the 'enet_clk_ref' to the fourth
-item. Make sure that imx6qdl-icore.dtsi follows suit, using the
-'enet-ref' clock as a suitable provider for 'ptp' like in imx6qdl.dtsi,
-and therefore make sure that the number of 'clocks' items matches the
-number of 'clock-names' items.
+--7uA0XEgDT94IB/gL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Roland Hieber <rhi@pengutronix.de>
----
- arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> Hi Lorenzo,
+>=20
+> Thanks for the review.
+>=20
+> > why do you need to use __airoha_npu_send_msg() here? I do not think you=
+ are
+> > waiting for a reply. I think you can just use airoha_npu_send_msg(). Am=
+ I
+> > missiing something?
+>=20
+> airoha_npu_ppe_stats_setup() does use the reply: right after the send it
+> does devm_ioremap() of ppe_data->stats_info.npu_stats_addr, and that
+> address is filled in by the NPU in its response. With
+> airoha_npu_send_msg() the reply is not copied back, so npu_stats_addr
+> would stay 0 and we would ioremap address 0. It is the only SET caller
+> that reads the response, so I kept it on __airoha_npu_send_msg() and
+> left airoha_npu_send_msg() without a copy-back for all the others.
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-index 9975b6ee433d1daf4ed24bf2b91f167fbaa398ff..104b4c897c53a0af02bf733605001d883f7fe9cc 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-@@ -150,7 +150,10 @@ &clks {
- &fec {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_enet>;
--	clocks = <&clks IMX6QDL_CLK_ENET>, <&clks IMX6QDL_CLK_ENET>, <&rmii_clk>;
-+	clocks = <&clks IMX6QDL_CLK_ENET>,
-+		<&clks IMX6QDL_CLK_ENET>,
-+		<&clks IMX6QDL_CLK_ENET_REF>,
-+		<&rmii_clk>;
- 	phy-mode = "rmii";
- 	phy-handle = <&eth_phy>;
- 	status = "okay";
+ack, right. Thx for pointing this out.
 
--- 
-2.47.3
+>=20
+> > can you just move it in the for loop above? Maybe you need to move even
+> > dma_set_mask_and_coherent() but I guess that's fine.
+>=20
+> Sure, will do in v2: dma_set_mask_and_coherent() moves before the first
+> cores loop and the mailbox buffer is allocated there. The DMA pool is
+> already attached at that point (airoha_npu_reserve_mem_region() runs
+> before it), so the buffers still come from the pool.
+>=20
+> I will wait for the other reviews before sending v2.
 
+ack.
+
+Regards,
+Lorenzo
+
+>=20
+> Regards,
+> Chris
+
+--7uA0XEgDT94IB/gL
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxbCmAAKCRA6cBh0uS2t
+rL/AAQCmIMonSTDqRMuTxUohMLuBYHTWsCw3aNVb8bJYNTXIbwD+JLBB15z/8sY/
+feOeJbKH7mJvWUJ7jXG45NAK+qLGVgo=
+=a/Wm
+-----END PGP SIGNATURE-----
+
+--7uA0XEgDT94IB/gL--
