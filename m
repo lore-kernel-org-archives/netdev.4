@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613611;
-	b=RMgo9tv8f33XgBkDD6WnWYmRTUBbKuWoiNcG2aYasWE71BD3CjvgkuZdyULQsE2YPhHu
-	 qBvryYhguCq/pFk+A+ccWwIb7RNh+MduxNNVFh2tvMtqOpZPz/Ib/Bpccsb9HxeaqXfLZ
-	 Xze+bwvq4I5BMuRxMptSUZDnlJhgzn2rrM8YMqdGTAcp5QNpkEu8d8yXUYPgFPav13iU6
-	 odXPxRYjddxe3p+Z4W3EufP6RzBXxlEtpPW9YXbptQuhrvc7Ncshc7Y5rEMai1R/3QKBq
-	 V4Bfcepu74Ec17pdce79yh6m/vbJuFrel+GmHc8w936zD8SvHvSOQhawv6I+y8z4hjQ==
+	t=1796613613;
+	b=aY4QDikdLGguZlEdDKaSJWzr7ZXZZi+CmAGIg4hJxL0veUmeUl6ZwUZfDzAwTcKTUh5O
+	 ELgBekyc68o2+top32cujhzusV69lg7Aa/HJvDv65eDZD1tV9sbMULAwjoMKNOG9Sv8w5
+	 RflTw2jn4KO1cIUF+9u0QNXh8DwJJHlu3OAB/CLRbTVPfTvoe3jpZHUPj/5xzC8PuTCUw
+	 2ji5f6CHOMzaAUdPlqX6m2eBV1GcL8Uc1hcy2kLoAsqUMCotNPUaLrQPqyd86fLWh+vYI
+	 xJY9qle9PC2CY+xA64BJ6mQLtW/wq3957lxo2gS7r734qze0VLfn27vzYhXQPv77+hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613613;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ZA1aUQvogFIwWJnKIuCitNfWs4lQxVDYWGcSFE/wplk=;
-	b=elbJGZ5SrAYtNrkIFE3iktpDcFGQkbUAbQmca2gDhfW46DbzvzdHL5DdL13Phlqk8mUR
-	 RGxl2cZ+t3cCgYB2SV+rQg5vngKiBtGL/wX5r1602LGBIKzaP2Y5TwaIbnpFNnOzNPYTu
-	 uscK+X7Gx7cgcgPjmw+Tf21Oc2hqLfYKmGXASMkAiLRUW/dv6be+9o7mpNBgt1Hrf8Rrt
-	 N7ISnsLXs4EWvdHlwAFiFD8S+AdjYc1zmPjQDdnNUVxUX9zCDMotXo0lmALCJtHvlnqLS
-	 nUur074PgaLt8s9/nbOz7+1QgjMF4yN7yhZsw40RR4yu5ISJY9sSTSBY+0ZSzOwBB1A==
+	bh=J1b0DJJrZ6F3oebcHUctStc+mepM7HIp2kDwHtRBB9k=;
+	b=POZiEYJwz6Sw5cKkIzEM/9Z86cSFSZBk3WHZc6K3sY7AVII/f6mX5qCNXPjZacDPteUv
+	 fte95J9kDmcRl6jZFqRBekK2n0DMwR8h9lKic7tRyf3bA1dMO+JHvgDJzowg9TTJrkkwM
+	 Kn8JfQcfbu+qYVlqp5B2RbmtlR80xUvsPBgb2W9hu4RxHydYQRbpLpKmcER0Cfdavi7Pd
+	 DnwD/B1SCioImGuwN0lLNg+NlVoZ5mysROV1vfVqPy9kXMBexDhGW/MJhc2kHZcflyGHG
+	 6YaKcg2bK/RhG8k/G59mcpJmJAeyTspWxo0C8yNGgpz/BBa23vWy3iE+/kGx3FEnwbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P652gNVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4eoSPGh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877B4606A32F;
-	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06669606A332;
+	Mon,  7 Dec 2026 03:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P652gNVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F331F0093B;
-	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4eoSPGh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E4E1F00A07;
+	Mon,  7 Dec 2026 03:20:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796613611;
-	bh=ZA1aUQvogFIwWJnKIuCitNfWs4lQxVDYWGcSFE/wplk=;
+	s=k20260515; t=1796613612;
+	bh=J1b0DJJrZ6F3oebcHUctStc+mepM7HIp2kDwHtRBB9k=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=P652gNVgBNI0FmYGfu+uSO0yr2jqbBW75E1JmKaR4my1E/uCUrvBNe/AOoOGhT1c0
-	 zwnp2ZDYONk0kNoU0HsJGXDxnl33SPErJE35v3aUKjK5x/tysD5MYm63x14g/AUNfT
-	 y26mH2c1zbUEsoNFFQObVpmekGxcAvqpSG5Q+zoxvpI1CFL5BZwnQJrspB+jf8OZf9
-	 oYGwTkWA0DCE2Itlj4MCE/C1L6Ylw07JgxuBhUkV3d/+plnaGMwLkKFAfmj6Hq6f5+
-	 ryRJtQB0H9nDfCX0f4uoFg3IRumtB2ykZxuR95Y2574l/AeRPnDX3/+E1AXzR0nCV7
-	 dF1TqkzLvg5ew==
+	b=C4eoSPGhi7zRB8AY3jTzLyJDlBwvzWk50rDucrP0jMdaIwN/LX+hVtisoPStcNWRV
+	 +46mkDpVHdSd0aZnZ5+jKMJugAdjoVA/Qjaju69qepU8vxPuatmiz/HpOHs3jsM7nI
+	 SCcEio3T8l3ACcf7XpVKGq9Vbucyz3+u+751ifeqflPWSHT1l64y12GUESNB0jGIFz
+	 BQWbj23BoDZZ590+cXKdLXemA+8WoDxjf4qcc9E5jFfEc6P1U9k/Y2P1QkNRQjRWiw
+	 G9Ayrg4I1+OYw9q0Yyt5QjfMAHdqXYa2InfJAVyHfHJbhs/nWZ/E3ZOsxPKehhZvv6
+	 tnjUF3IC+IlLg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA2B3808236;
-	Mon,  7 Dec 2026 03:20:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AEC3808236;
+	Mon,  7 Dec 2026 03:20:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] net/sched: fix the add notification of matchall
- and
- cgroup
+Subject: Re: [PATCH net-next v2] net: stmmac: dwmac-sun8i: Drop received MAC
+ control frames
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661360964.3364559.16147573356828974484.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 03:20:09 +0000
-References: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-In-Reply-To: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-To: Dave Seddon <dave.seddon.ca@gmail.com>
-Cc: netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, yotamg@mellanox.com, tgraf@suug.ch,
- shuah@kernel.org, linux-kselftest@vger.kernel.org
+ <179661361115.3364559.341028820660175283.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 03:20:11 +0000
+References: <20261128-sun8i-emac-ctl-frames-v2-1-fdfb23123c38@gmail.com>
+In-Reply-To: <20261128-sun8i-emac-ctl-frames-v2-1-fdfb23123c38@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, clabbe.montjoie@gmail.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 29 Nov 2026 16:42:38 -0800 you wrote:
-> mall_change() and cls_cgroup_change() do not return the new filter to
-> their caller, so the notification for a matchall or cgroup add has no
-> handle and no options. Patches 1 and 2 are the one-line fixes; patch 3
-> adds two tdc tests that fail without them.
+On Sat, 28 Nov 2026 17:28:09 +0000 you wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
 > 
-> The other classifiers already return the new filter.
+> sun8i_dwmac_set_filter() sets CTL_FRM_FILTER to "receive all control
+> frames", so every PAUSE frame reaches the stack and is counted in
+> rx_dropped. Leave it at 0, "drop", as the Allwinner BSP does; the MAC
+> still obeys PAUSE.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/3] net/sched: cls_matchall: return the new filter from mall_change()
-    https://git.kernel.org/netdev/net-next/c/951a67a0612e
-  - [net,2/3] net/sched: cls_cgroup: return the new filter from cls_cgroup_change()
-    https://git.kernel.org/netdev/net-next/c/8dff40e7d68d
-  - [net,3/3] selftests: tc-testing: check the echoed matchall and cgroup add
-    https://git.kernel.org/netdev/net-next/c/714c569c7d23
+  - [net-next,v2] net: stmmac: dwmac-sun8i: Drop received MAC control frames
+    https://git.kernel.org/netdev/net-next/c/77591cd15c22
 
 You are awesome, thank you!
 -- 
