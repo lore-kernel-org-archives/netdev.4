@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617810;
-	b=Vg8jHv83JXE5PbnYUf+eqUNBqSzCVEU4enyDhPRBFtywI49y9K9+6dx/Qpk6qMnCI91Q
-	 VbUHVnzq66W657jYVZcSxOj5CICVxajsqt1cnKq0I3cfwpRnD8UfKJq4gwlecnHuGI+N7
-	 ULS9q36vCTDaty79snJ0ieDey7nndwA5s2dBllIEgxX6wN5+kx3+fsuB9Ymfu8dbnMGqk
-	 W6HXlyyliInele9IyZ9imKan/Q+GQYrFJJH/9G6JuTX8ocQE/asvEjZhjQyvhopS9qdvd
-	 PwpL0Hz+Ds42hHJ9cEuAl2z/FOSK1DgwOBCodMwl2SeQP/yalWebSi427sZh0y1VsUw==
+	t=1796617812;
+	b=JBpCN3HsCcMcAsQ9Ns5kdxylvshxnxn7wE0z9DuxLVb6ZzfPUgoGsjyYxW7Oy2A7eUhf
+	 ZOyE5NAYQrLCI9BHObbAEnGQ2F7Xoni/QumdBqUdmcBqpCHLVIHOF4VThricwvqC8hh/V
+	 QvcVafMV9bg8sL0kpa7Ucn5oCV6oU++p+BZk27S1WTOu4vZqVF9KSG4b/UrVvaViD2nlR
+	 qdAb2Z0DcB9/iJsz7u6IFN1MfEM5GEnlEKhWLEpmWiV45AW4WxbA9WegwdZaEJ8+WMmfo
+	 Ak387Wt3IHCu+g708730A4jl3BlBBWwK9xmb2HVQn0Vw0ELb82iY2A2GYTvwD2xQDQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617812;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=/7Wmxd+GlfBcP3qewHpUv9jWY3Mh6AQX2r6Oj99C7IA=;
-	b=oKa36dsq1Xx5RzUxb0I6kJkIs5bwNk2kjJSgfcrD9VX6MLmqdHXZxqTK5uzDQaW928/e
-	 6jWdjP3nJ5nN+2rVNaAeCwly9WTrPsmi/9tKOkP528Mww0zvLf4AK8fDUF7W2NhDRaHmp
-	 OHyKGcwpSsPxyEUBjIlkxSLfEkTSHmbXDH9CJ3X9jKzat+zghE1Qc/wdIjio9zuAHZtVE
-	 qdsUA2BV6zLHtIHZ/SALfNBj5lWXxxxp+EwRVluhKNWyPVwGDL0PhACbqpGXcMVrhCecl
-	 cyzjsoBU3deAlHNzHQUP6OlFnXBHym+pwJREIbGNqtBDURCWVj7XpzrGW4kSI4YjzSA==
+	bh=ouqnqU8rqWcD81iXRMTruFlXH02dc1yDoTqFjc6GGD0=;
+	b=wfXahC0FvgO2EFQ/i7vfzBbew5He7X/nWMuwKtERmckHjvzibK7nkh7uF8C+xQZa7HZi
+	 wGNsrT+MZ5h4fWUMYF62bBxgdPNCT0IJmtX5pwene2cZMdRN7XAmCbi70aUvt3XkSxmbt
+	 DToQJThKudDJG+uBYsa0scX9qPuM/gOb1nxGBbdUtGAtuWNSvOcHanD+6zIP7Iv+ZCAQt
+	 H3P57mVlF4MachxufDVCTZz4NZwP03V4SGN7neCp5s6KP7f1jO3nxOggDpGlSb0mBeoHx
+	 ZKLjFbNlmrMEGJpK8FfnT0kN4cgeea4TI/K8w6Ixda7gPNyWtBm0c8HgEaHWuWuOs1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvPV1Iij;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZtIyUxv/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAEE606A33B
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75860606A33C
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvPV1Iij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFD21F0093B;
-	Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtIyUxv/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264A81F0093B;
+	Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617810;
-	bh=/7Wmxd+GlfBcP3qewHpUv9jWY3Mh6AQX2r6Oj99C7IA=;
+	s=k20260515; t=1796617812;
+	bh=ouqnqU8rqWcD81iXRMTruFlXH02dc1yDoTqFjc6GGD0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QvPV1IijXqpgm+dcGiKkhqd86m2GuHnFEbWeKtwiyFtqpOAGnBa3jIu0MH27clKTW
-	 na3uJE4CF3BmEsgcj7a+3HFBHkqljncisfLwv/eJjnTqnZeXVjoafNtl7PsQACIG8R
-	 1dvtWfEUQz7DJW2QXpvY0Ee9biQFKYB1gGH26AX7uCOpHDUn+bWmNfww5XrM1jRS4O
-	 oubD62aeG6aZz4zh9RK/xKko1+qrdqnqCTgNUcOMOIRVNFF0aE70t12SOKTbqdppLm
-	 oE4ZlXkWPDvyb3ZGZr8IQpMbZ60kg9NVn0NE6kjBIQL5NJyaBOhHO5TC1hwp3+AoM/
-	 uE7UA8W/epurQ==
+	b=ZtIyUxv/Otv4MTokb1siA6hpaEs4cxPzRbUD1KqCBg8DlIW28V1PPuylcI7/vIktR
+	 YttLZfZIJedWcDzJLOiqGCfHRRO390np7hJXRPb94ta6uSe6B09lZopUSNyj8AfBno
+	 c5V9U1TZ37lfmK7MEZDd552efMhbRLHlemlHwUbFCN3vUqyWG6Q5ZBM4We+63POSKk
+	 ZMRFmGUxmFn9Y/98FkJHMvWfqO5RAljCBDLLweRLcB6ih+Z2Zv/rIMHb307dUs6NzC
+	 Rskx+EznyCBFND8DxFGRe9OFbyDKWVDZHRlV6reVX5oC7cjNkWxee/zMF2cFlvQ3sp
+	 iSMANFu8rIGJg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C5D3808236;
-	Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA1D3808236;
+	Mon,  7 Dec 2026 04:30:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] ipv6: validate flowlabel ownership after cmsg
- override
+Subject: Re: [PATCH net v2] seg6: check segments_left in the pulled SRH to fix
+ an
+ out-of-bounds read
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661780939.3387864.5427505064479024126.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 04:30:09 +0000
-References: <cover.1795693858.git.caoruide123@gmail.com>
-In-Reply-To: <cover.1795693858.git.caoruide123@gmail.com>
-To: Ren Wei <weir@nebusec.ai>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- celston@katalix.com, jchapman@katalix.com, willemdebruijn.kernel@gmail.com,
- joe@dama.to, kuniyu@google.com, leitao@debian.org, jiayuan.chen@linux.dev,
- lirongqing@baidu.com, n0ps1edzz@gmail.com, vega@nebusec.ai,
- caoruide123@gmail.com
+ <179661781065.3387864.13461452945351540388.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 04:30:10 +0000
+References: <20261202063404.6809-1-juanagusnicco@gmail.com>
+In-Reply-To: <20261202063404.6809-1-juanagusnicco@gmail.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, horms@kernel.org, hangbin.liu@linux.dev,
+ g.goller@proxmox.com, dsahern@kernel.org, julien.massonneau@6wind.com
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 30 Nov 2026 11:02:19 +0800 you wrote:
-> From: Ruide Cao <caoruide123@gmail.com>
+On Wed,  2 Dec 2026 01:34:04 -0500 you wrote:
+> get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
+> to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
+> reads the field where the packet data is, which can be a page
+> fragment. seg6_get_srh() then pulls the header into the linear area,
+> and nothing checks the field in that copy.
 > 
-> Hi Linux kernel maintainers,
-> 
-> This bug is tracked at: https://bugtracker.nebusec.ai/f/12090
-> 
-> We found an issue in net/l2tp/l2tp_ip6.c (l2tp_ip6_sendmsg()), and the
-> same pattern in net/ipv6/udp.c (udpv6_sendmsg()) and net/ipv6/raw.c
-> (rawv6_sendmsg()).
+> A sender that can still write to the fragment, as with an AF_PACKET TX
+> ring, can change the field from 1 to 0 between the two reads.
+> advance_nextseg() then decrements it to 255 and copies
+> srh->segments[255] into the IPv6 destination address, an out-of-bounds
+> read 4088 bytes past the start of the SRH:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/3] l2tp: revalidate IPv6 flowlabel after ancillary data
-    (no matching commit)
-  - [net,2/3] ipv6: udp: revalidate flowlabel after ancillary data
-    https://git.kernel.org/netdev/net/c/3a2fdc77a688
-  - [net,3/3] ipv6: raw: revalidate flowlabel after ancillary data
-    https://git.kernel.org/netdev/net/c/0240cf9464ce
+  - [net,v2] seg6: check segments_left in the pulled SRH to fix an out-of-bounds read
+    https://git.kernel.org/netdev/net/c/229a3df3965f
 
 You are awesome, thank you!
 -- 
