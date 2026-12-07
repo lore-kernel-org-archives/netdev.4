@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648285;
-	b=K0808J9SG7t7i0uiM7chuF0mGOGcOThnQ180TfSlkR5D+wawV0+L5Lh/VIF5+FdeXZIb
-	 90hq4pE5RRyCMsTcDtYTAz7mnAgIrVsIZvCntcwoM0T29N/Bt0ne2DbDufGGnC1s+BCJN
-	 Xce9Amfkb7FmdWdFRRP9sBXZifnEikWcrxcaXtnYDFBLnFoZLb5O3It2BZNcp6ZMLEzz2
-	 uz3hpab7apfJi8Zrd4XAj7n+02hWjL0GDCMpQv8VroX8qSPPhd7EHoodfXgFDe9RnEEPC
-	 5dXqEysC1h6lvDmXAcjwrBGdi+ZPDaK5hCjU2Q729L0l/PjKdsEDmyDLTDfetuUzVFg==
+	t=1796648286;
+	b=TCZnOwMZ1HSN/uGgSLLcSmZpo5OpWPKFK2SCKlPAya9qU8kQWJrLzYnGPpV6iNbm1qFZ
+	 muyav72yXHiKS/oHaFj4VgDux4wu7o/1fvBUIlQnoB58RyhI9TrZ//2wNWOjopylQeM8m
+	 3uh7p8U5X8zaB8Ebza8lYLM0Lf93YiwNx+Mm6PkFQ+cy7LsCnNfLfTUEH/fqyzgbWehwN
+	 YDUp7htakZkM+ohrdlyngoMnnvRwHpu8Hr9s+WjnXGsmwY18+HiPo9Ny9l/PejbYa/8io
+	 nDxHenHsfSAtQIdhCxQBsSmM0nWTAA5q8tLCdQMcevLpXuAxjoeKP+j5zQwETe27+Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KlOPuREV/MtIABLjOINTs6m3rQfSnE327hRRAeQodwc=;
-	b=bE4pIVXRpBwXMLMnwdfHDKy5R9SHDnowMRIdwQIEDm2nqjEWI8zc4jfEYnxgyTqwFD7B
-	 mVOG0m1R09eMJYGIdqFcL8kFPqONM9VXwA9BpqKjUjTtXZrzYA+1XCMOgIES3Q+0rjOZd
-	 NHSpJAPbw92l5UjSFH8I/iUWSXgQJgUiO5KNO0VnE++nZkPYVIEeoZn+UnRkPLL9Md4Rb
-	 2JiPaSVdPUrkKG9hqi5g5PTqD1b+ecAbnZKyPHTNEatCwWDZHjBcOyxPMV3zOTctA04vs
-	 OlUYPq73DTv+tu1VpqkIj3ONysg9fipYHBsHyh8Ht2kRak//S1Xw4xfaolboXt+dMcg==
+	bh=ZZ/5R3lqS2lRFFW89gjm37a9cgdrsHm86Efweo/lbcs=;
+	b=c69aQm+bhqlcCMs0dUH5uiE2qYYNKoH431OYB/gsuhSyjJQrfr18L5RiEY4/DISJnzUV
+	 arCc4GRX4TYfvXjdajJcL6dle9sy5KLEIqUpMOhjJ2V79684igVZZ4KVB09wWKa+JWbe5
+	 JAX4YsYIRXCSVW9WyYKvaI0ORRuE1dBN0Yl9gyxlo6ZCqMihyPqeLTRGg0XSSzvQpTLRo
+	 vv7tjJRrEGi0q4HlTlbYOl5G+0b3lAirlvMdJm/H9NKzp5q//xgCytR4EcROy/NSBB0wn
+	 Js9x7Mwu7ApMkG5yOllftxH/pJ2/lfqYjOUWpZ5KpblNVhXT10kJmKSm15oDQB/4YKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=duWFYyiP;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EsjDUzCg;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B9760A260B
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B9760A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B408606A333
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B408606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=duWFYyiP
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso3429512a12.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:58:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EsjDUzCg
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso4072246a12.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796648283; x=1797253083; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1796648284; x=1797253084; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KlOPuREV/MtIABLjOINTs6m3rQfSnE327hRRAeQodwc=;
-        b=duWFYyiPaRgYjFjF6SY4PnUUNDNzdx53QKN5yDn6/vodg0mj2wjvNENrK9zwt5WQU4
-         FmaTtPvePkSE/xJngsaTD/a5WfoF6U5LqIOoVKsYnRjzM/LLLBRaI30VUzb8o9rFDtYA
-         VEvO3kv1MUY+eVZsJBXCi3NbVmfXGNlUKb2UePpod8EbRhNc8+zhGy1XQdefp0m1hql5
-         /F7Dv4V290GFTXKZF0xChYrDymwlokK+kgvVCKavjrHX1hNXoOlDOY7vwhWb+yX0I6cv
-         cfkoYtK85kCnK4ZqSowZp3pCnzIBQykwDuKb/BzJgLF737xWaAgwVYbz0M3KVFqXHlN3
-         x5lQ==
+        bh=ZZ/5R3lqS2lRFFW89gjm37a9cgdrsHm86Efweo/lbcs=;
+        b=EsjDUzCgT/8iiUTtrNuEwkEhsZE3y3UrEmb7s4eFlYSgatTy9Ca9+f0tTAOeHFykdj
+         aQLUk+rK+HP12wG0xAxYyy13WKJPUxrdWy6bFzQc4W4/ll+fkXmfV6GKmPvCo7KLVNHc
+         5i8UgPNLwodUSDT1lh4Nti6WGGMbFHb1FUlFDj9v0UVZGUiA8okbjZ2KcyjuNUvnqFu0
+         GIpGAsqZRS2yI/zd0Vnv/rBzB+M6ZrnJBZldUIMFgIz2sQ83pgtgqF8493PYwSkAJywc
+         oGrTzfsO/Jw1U/OV59al6J17lFz2lLbEp+UEp6jlXz+8Juj+RpLkAIt/zxzZdFeM/M2y
+         1UhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648283; x=1797253083;
+        d=1e100.net; s=20260707; t=1796648284; x=1797253084;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KlOPuREV/MtIABLjOINTs6m3rQfSnE327hRRAeQodwc=;
-        b=q14fwI4Qo7dHlNpMPxbMG7eW6lGcwjtnIl5SE30ApqDbhE3/h64jJzXmF9ii24ZMwO
-         H8jhtfT+iTLY4fbMMKGn2sQ1yuywcG5/JSrWXwNjeHMmK5dHSHXpSmTRJs8ckDUu97Kw
-         jjU3P5yWrztc12trMCuPZGC1dU4sxkiI8vGnHz0+CgpuE9ERLzOnde70u5q5/kdTuN+R
-         2FFHnznIdpWL0503W3CkXg0H/V23yyzrnnX5Rv7PSBJTD6VawORY48+tPlldPGIfIXvU
-         AduvhWGNC1IfyfBLwFdflFM008M2zIYHabWgTVDc/3iD1KvT3W+XmNPm5ZVYgfvohleD
-         xozw==
-X-Gm-Message-State: AB4q+uFBrY6/9ZBTCKd7QUxfHqY2poyRiPr8vUosaUuISsARA2oSV/HD
-	Rns04jPTy91KVsQh/nOvvtPGG2dlFL2+bwYhhXRLJOX8l4icRAqBxzeDWUqYGWL9bmY=
-X-Gm-Gg: AZFdTZfMMzG84m0YMXUYr4cKptyGhPgerVlZqjhobQ9e5ce/knzbjHUtNo/ONS9cumX
-	x2im16oU1ki6phHv5xpbhFfciAb4UzuLv98S1wQlR/BHXOj87aJvkK5OMgKpo0xPG0QinhSUOWR
-	IFbDLVJt7kVBlz8lovg0batr0CsdKbrcCFoAOYkSX0jD+jY6eEZ5NwvwvJh9hZgz3qq7BNBwvy/
-	s9PTZ4N0jRJ2TsMNOMAhCvJVJ063o1CZZZNQt4riMZTtW2adtOPYuGp/Nxp9axRbN9sVlw4LOFX
-	EcR9TVEdtFH4gZHg+hBnL9ndnI0Vf8V1Ok2Quinj76gzxynbaflsP9xh6NkkwhfPoeMLLDcozuR
-	E2UB/b/YQyP+HGzAzE9TQkROPgQEAB8d6Ra8dH062P45+niMNGW7sK/+G8zARHzICNiREcW8efz
-	XVHpMXVCcKbckPdUtW3Wcb9CH3zV5GLWxBIbbsHJgbLilh+NFqNUeHWHSqyxtFNihxBkHEiykzl
-	gxmoHqFU16tOakR1oNJbljayPvPJxQoAQPafbmZDvfvSP9TAETMUir3tzK+JzxY5ajw11+q0YcK
-	6EzZr8c2rVrenx536/lan6AvIBLSxmwe9/Un163LbrRkKf8qmJ2lTte5Gn4qpPh1NsLBgRSq1K2
-	RHUBgki5qfJe10g88NVH5xZZDZixoGXRsEXOqWr2PV2w=
-X-Received: by 2002:a05:6402:c9e3:b0:6ba:1347:5cd with SMTP id 4fb4d7f45d1cf-6bcc04e445dmr5157795a12.2.1796648283410;
-        Mon, 07 Dec 2026 04:58:03 -0800 (PST)
+        bh=ZZ/5R3lqS2lRFFW89gjm37a9cgdrsHm86Efweo/lbcs=;
+        b=K3i0j9CuONxdpkfGm88Msmz+G3K1A1mpvsOV3EwLf4guTYqfVdLpvRRoy3BCXay5cx
+         g3AO9PxWYTlUpBDhkorZWZWNi0dgNdzGaFOFdxwwB8zo6P8xMl7IjcQ9QKgrLuOUWKRp
+         P9HePFipqiPq01gAclZJOPyrZuCZfWdM6e9x6GMyqVQ3pLHYuHHMStJhVymwlu7wjOJY
+         WM/qe9yvZfX0wmoVx1kl6eZc38W07iBU+4VEWzpiPWi4hPnzlrq+NMTSA31aPlxOljNV
+         4WkCntYCuEFPYIqb1juxpcibKMrlblva4GfPBvmIrRJ7ptxlTri4D4huAArP7swlp61I
+         UUsA==
+X-Gm-Message-State: AB4q+uF84AC7wP/IidlT5OdU5Xjwcpf5JGe5eJG1oaRj1KrT6ViLaMyz
+	Vwp6Q3BJmXPpPuPOWrgQaAYAXcBsAJqyCjlH/E+yx+61phZkFAhbH0Ia8NkZNUyhVoU=
+X-Gm-Gg: AZFdTZeIKlGcsQ7V44ciLXg7Vsbi1YUAZqBjSFL3xquo7vlXUUE5Ven7mXX91aDeodw
+	T44qwhrBoFSIxlCx+K7ALGO+6QowiPpLRCNmyBnHkd3ZQpzyR5fags8R4VVU/+Jp6Q7s5TWhvm1
+	wvBnKogdXLgrD9DoIcFAFLOkagGgLbLSc71iFBfa7ZfBitfJ29AZsNJDTAbXxpOhSPl8Vl+VRiu
+	SPaoF9aico8hQim2XZB2C/+1/B7gbn92kI8b7Fc58QgxqEbl54lyVj7EwnRdFmUwVtfKyY/o62t
+	vcuqF40iTf9Khlu0luYw5wGx96Hmk/ipTUtBovEfO6PQvTxdg9xqxZNAx7zBNk3dNPqyH1X6C63
+	ZlSHlSCbr8cF/xZhD7EvY8kAgZ3RfzQxz7AeoElNKEIgd+MKup5Fkc4mOJEyUUvSDxVO/EDVhzW
+	q1hSY4YQ1mOruH8P6u7jaciKdwcsiPVTjdmWyUO337ri5ww2kRs88tJSMGbtTohkAdOYHWZjTgP
+	VixheB6zHWcKpI9/vLtT05osGKFzCaHCSz2KioRjH3cxY4kK5hqynNTtly+Qz/qxTH/6kshGr37
+	2QRQWe0l+iJRxJv1/Vavr8Ki1h2A8eQIcdY2loJCI1KYobdzJ+SMo2a9cyKRiNeoeprA86tsOcO
+	GpJHBJ3m5uQOq1tUqIQyfUM0m8gsl2kjkuDxO5m0+WBY=
+X-Received: by 2002:a05:6402:1cc9:b0:6b8:9727:7dda with SMTP id 4fb4d7f45d1cf-6bcc0615508mr5669974a12.6.1796648284613;
+        Mon, 07 Dec 2026 04:58:04 -0800 (PST)
 Received: from cloudflare.com (2a01-110f-4920-e500-bd49-b4c8-fe58-8735.aa.ipv6.supernova.orange.pl. [2a01:110f:4920:e500:bd49:b4c8:fe58:8735])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfb9857sm3149098a12.14.2026.12.07.04.58.02
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm421522466b.43.2026.12.07.04.58.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:58:02 -0800 (PST)
+        Mon, 07 Dec 2026 04:58:04 -0800 (PST)
 From: Jakub Sitnicki <jakub@cloudflare.com>
-Date: Mon, 07 Dec 2026 13:57:46 +0100
-Subject: [PATCH net-next v2 09/10] selftests/bpf: Test passing metadata to
- seg6local End.BPF hook
+Date: Mon, 07 Dec 2026 13:57:47 +0100
+Subject: [PATCH net-next v2 10/10] selftests/bpf: Test passing metadata to
+ sk_skb stream verdict hook
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-bpf-meta-gated-tracepoints-v2-9-2a3082d3420e@cloudflare.com>
+Message-Id: <20261207-bpf-meta-gated-tracepoints-v2-10-2a3082d3420e@cloudflare.com>
 References: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
 In-Reply-To: <20261207-bpf-meta-gated-tracepoints-v2-0-2a3082d3420e@cloudflare.com>
 To: netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
@@ -114,185 +114,93 @@ Cc: bpf@vger.kernel.org, kernel-team@cloudflare.com,
  Eric Dumazet <edumazet@kernel.org>
 X-Mailer: b4 0.16.0
 
-Test accessing the metadata stash from lwt_seg6local context:
-- TC tags the encapped packet leaving NS1,
-- NS2 runs End.BPF for fd01::1 which reads the stashed metadata back,
-- NS3 receives the packet and decapsulates it.
-
-Note that End.BPF cannot deliver locally since seg6_lookup_nexthop rejects
-loopback routes, hence a three netns setup is necessary.
+Tag the packet with bpf_trace_skb() from TC on loopback and stash metadata
+in a BPF map keyed by the skb address; the verdict program reads the entry
+on skb delivery to a socket in the sockmap.
 
 Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
 ---
- .../bpf/prog_tests/xdp_context_test_run.c          | 189 +++++++++++++++++++++
- tools/testing/selftests/bpf/progs/test_xdp_meta.c  |  16 ++
- 2 files changed, 205 insertions(+)
+ .../bpf/prog_tests/xdp_context_test_run.c          | 98 ++++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/test_xdp_meta.c  | 16 ++++
+ 2 files changed, 114 insertions(+)
 
 diff --git a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-index f722f91aaf20..90811cbe763f 100644
+index 90811cbe763f..7c68532be4dc 100644
 --- a/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
 +++ b/tools/testing/selftests/bpf/prog_tests/xdp_context_test_run.c
-@@ -1456,6 +1456,193 @@ static void test_skb_trace__lwt(struct test_xdp_meta *skel, const char *name,
- 	netns_free(ns);
+@@ -1643,6 +1643,102 @@ static void test_skb_trace__seg6local(struct test_xdp_meta *skel)
+ 	unlink(SEG6_PIN_PATH);
  }
  
-+#define SEG6_PIN_PATH "/sys/fs/bpf/skb_trace_seg6local"
-+
 +/*
-+ * Test metadata passing across TC egress -> seg6local End.BPF hook.
-+ *
-+ * Topology:
-+ *
-+ *     NS1           NS2            NS3
-+ *   lo veth1 <-> veth2 veth3 <-> veth4 lo
-+ *
-+ * NS1 encaps fb01::2 with SRH (segments fd01::1,fd01::2) on output and
-+ * tags the skb at TC egress on veth1. NS2 runs End.BPF for fd01::1,
-+ * which reads the stashed metadata, then forwards to NS3
-+ * (seg6_lookup_nexthop rejects loopback routes with
-+ * local_delivery=false, so End.BPF cannot deliver locally). NS3 has
-+ * fd01::2 local, decapsulates, and delivers the inner UDP (dst=fb01::2)
-+ * to a local socket for test synchronization.
-+ *
-+ * The TC program drops non-test packets, so NDP is bypassed with a
-+ * static neighbor entry on the NS1->NS2 hop.
++ * Test metadata passing across TC ingress -> sk_skb verdict hook.  TC ingress
++ * tags the skb on loopback; the verdict program reads the metadata stashed
++ * for it on skb delivery to a socket in the sockmap.
 + */
-+static void test_skb_trace__seg6local(struct test_xdp_meta *skel)
++static void test_skb_trace__sk_skb(struct test_xdp_meta *skel)
 +{
-+	LIBBPF_OPTS(bpf_tc_hook, tc_hook, .attach_point = BPF_TC_EGRESS);
++	LIBBPF_OPTS(bpf_tc_hook, tc_hook,
++		    .ifindex = 1 /* IFINDEX_LO */,
++		    .attach_point = BPF_TC_INGRESS);
 +	LIBBPF_OPTS(bpf_tc_opts, tc_opts, .handle = 1, .priority = 1);
-+	struct bpf_link *put_link = NULL;
-+	struct nstoken *nstoken = NULL;
-+	struct sockaddr_in6 dst = {};
++	struct bpf_link *verdict_link = NULL;
++	struct bpf_link *tp_link = NULL;
++	struct sockaddr_in addr;
++	socklen_t addr_len = sizeof(addr);
++	struct netns_obj *ns = NULL;
 +	char buf[TEST_PAYLOAD_LEN];
-+	int client_fd = -1;
-+	int server_fd = -1;
-+	ssize_t bytes;
++	int c1, p1;
++	int map, zero = 0;
++	ssize_t n;
 +	int ret;
 +	int i;
 +
 +	reset_skb_trace_test_state(skel);
 +
-+	unlink(SEG6_PIN_PATH);
-+	ret = bpf_program__pin(skel->progs.seg6local_meta_read,
-+			       SEG6_PIN_PATH);
-+	if (!ASSERT_OK(ret, "pin seg6local"))
++	ns = netns_new("tc_to_sk_skb", true);
++	if (!ASSERT_OK_PTR(ns, "netns_new"))
 +		return;
 +
-+	put_link = bpf_program__attach(skel->progs.skb_free);
-+	if (!ASSERT_OK_PTR(put_link, "put_attach"))
-+		goto cleanup_pin;
-+
-+	SYS(cleanup_put, "ip netns add seg6_1");
-+	SYS(cleanup_put, "ip netns add seg6_2");
-+	SYS(cleanup_put, "ip netns add seg6_3");
-+
-+	/* NS1 <-> NS2 veth pair; static NDP since TC drops NS/NA */
-+	SYS(cleanup_put, "ip -n seg6_1 link add veth1 type veth peer name veth2 netns seg6_2");
-+	SYS(cleanup_put, "ip -n seg6_1 link set dev veth1 up");
-+	SYS(cleanup_put, "ip -n seg6_2 link set dev veth2 address 02:00:00:00:00:02");
-+	SYS(cleanup_put, "ip -n seg6_2 link set dev veth2 up");
-+	SYS(cleanup_put, "ip -n seg6_1 -6 addr add fb00::12/16 dev veth1 scope link nodad");
-+	SYS(cleanup_put, "ip -n seg6_2 -6 addr add fb00::21/16 dev veth2 scope link nodad");
-+	SYS(cleanup_put, "ip -n seg6_1 -6 neigh add fb00::21 lladdr 02:00:00:00:00:02 "
-+		     "nud permanent dev veth1");
-+
-+	/* NS2 <-> NS3 veth pair */
-+	SYS(cleanup_put, "ip -n seg6_2 link add veth3 type veth peer name veth4 netns seg6_3");
-+	SYS(cleanup_put, "ip -n seg6_2 link set dev veth3 up");
-+	SYS(cleanup_put, "ip -n seg6_3 link set dev veth4 up");
-+	SYS(cleanup_put, "ip -n seg6_2 -6 addr add fb00::34/16 dev veth3 scope link nodad");
-+	SYS(cleanup_put, "ip -n seg6_3 -6 addr add fb00::43/16 dev veth4 scope link nodad");
-+
-+	/* NS1: source address + SRH encap on output + route for fd01::/16 */
-+	SYS(cleanup_put, "ip -n seg6_1 link set dev lo up");
-+	SYS(cleanup_put, "ip -n seg6_1 -6 addr add fb01::1/128 dev lo nodad");
-+	SYS(cleanup_put, "ip -n seg6_1 -6 route add fb01::2 encap seg6 mode encap "
-+		     "segs fd01::1,fd01::2 dev veth1 via fb00::21");
-+	SYS(cleanup_put, "ip -n seg6_1 -6 route add fd01::/16 dev veth1 via fb00::21");
-+
-+	/* NS2: seg6local End.BPF for fd01::1, then forward to NS3.
-+	 * Use open_netns so the pinned prog on bpffs is accessible.
-+	 */
-+	nstoken = open_netns("seg6_2");
-+	if (!ASSERT_OK_PTR(nstoken, "open seg6_2"))
-+		goto cleanup_put;
-+
-+	SYS(cleanup_nstoken, "ip link set dev lo up");
-+	SYS(cleanup_nstoken, "sysctl -wq net.ipv6.conf.all.forwarding=1");
-+	SYS(cleanup_nstoken, "ip -6 route add fd01::2/128 dev veth3 via fb00::43");
-+	SYS(cleanup_nstoken, "ip -6 route add fd01::1 encap seg6local "
-+		     "action End.BPF endpoint pinned " SEG6_PIN_PATH " dev veth2");
-+
-+	close_netns(nstoken);
-+	nstoken = NULL;
-+
-+	/* NS3: decap point + UDP server.
-+	 * fd01::2 local triggers SRH decap (segments_left=0).
-+	 * fb01::2 local delivers the inner UDP to the socket.
-+	 */
-+	nstoken = open_netns("seg6_3");
-+	if (!ASSERT_OK_PTR(nstoken, "open seg6_3"))
-+		goto cleanup_put;
-+
-+	SYS(cleanup_nstoken, "ip link set dev lo up");
-+	SYS(cleanup_nstoken, "sysctl -wq net.ipv6.conf.all.seg6_enabled=1");
-+	SYS(cleanup_nstoken, "sysctl -wq net.ipv6.conf.lo.seg6_enabled=1");
-+	SYS(cleanup_nstoken, "sysctl -wq net.ipv6.conf.veth4.seg6_enabled=1");
-+	SYS(cleanup_nstoken, "ip -6 addr add fd01::2/128 dev lo nodad");
-+	SYS(cleanup_nstoken, "ip -6 addr add fb01::2/128 dev lo nodad");
-+
-+	server_fd = start_server(AF_INET6, SOCK_DGRAM, "fb01::2", 1234, 0);
-+	if (!ASSERT_GE(server_fd, 0, "start_server"))
-+		goto cleanup_nstoken;
-+
-+	close_netns(nstoken);
-+	nstoken = NULL;
-+
-+	/* NS1: write skb_ext at TC egress on veth1, then send.
-+	 * TC egress fires after seg6 encap, on the encapped packet.
-+	 */
-+	nstoken = open_netns("seg6_1");
-+	if (!ASSERT_OK_PTR(nstoken, "open seg6_1"))
-+		goto cleanup_server;
-+
-+	tc_hook.ifindex = if_nametoindex("veth1");
-+	if (!ASSERT_GT(tc_hook.ifindex, 0, "ifindex veth1"))
-+		goto cleanup_nstoken;
++	tp_link = bpf_program__attach(skel->progs.skb_free);
++	if (!ASSERT_OK_PTR(tp_link, "tp_attach"))
++		goto cleanup_netns;
 +
 +	ret = bpf_tc_hook_create(&tc_hook);
 +	if (!ASSERT_OK(ret, "bpf_tc_hook_create"))
-+		goto cleanup_nstoken;
++		goto cleanup_tp;
 +
-+	tc_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write);
++	tc_opts.prog_fd = bpf_program__fd(skel->progs.tc_meta_write_port);
 +	ret = bpf_tc_attach(&tc_hook, &tc_opts);
 +	if (!ASSERT_OK(ret, "bpf_tc_attach"))
 +		goto cleanup_tc;
 +
-+	client_fd = socket(AF_INET6, SOCK_DGRAM, 0);
-+	if (!ASSERT_GE(client_fd, 0, "socket"))
++	map = bpf_map_create(BPF_MAP_TYPE_SOCKMAP, NULL, sizeof(int),
++			     sizeof(int), 1, NULL);
++	if (!ASSERT_GE(map, 0, "bpf_map_create"))
 +		goto cleanup_tc;
 +
-+	dst.sin6_family = AF_INET6;
-+	dst.sin6_port = htons(1234);
-+	inet_pton(AF_INET6, "fb01::2", &dst.sin6_addr);
++	verdict_link = bpf_program__attach_sockmap(skel->progs.sk_skb_meta_read,
++						   map);
++	if (!ASSERT_OK_PTR(verdict_link, "attach_sockmap"))
++		goto cleanup_map;
 +
-+	bytes = sendto(client_fd, test_payload, TEST_PAYLOAD_LEN, 0,
-+		       (void *)&dst, sizeof(dst));
++	if (!ASSERT_OK(create_pair(AF_INET, SOCK_STREAM, &c1, &p1), "create_pair"))
++		goto cleanup_verdict;
 +
-+	close_netns(nstoken);
-+	nstoken = NULL;
++	if (!ASSERT_OK(bpf_map_update_elem(map, &zero, &c1, BPF_NOEXIST), "map_update"))
++		goto cleanup_pair;
 +
-+	if (!ASSERT_EQ(bytes, TEST_PAYLOAD_LEN, "sendto"))
-+		goto cleanup_client;
++	if (!ASSERT_OK(getsockname(c1, (struct sockaddr *)&addr, &addr_len),
++		       "getsockname"))
++		goto cleanup_pair;
++	skel->bss->target_port = addr.sin_port;
 +
-+	/* Receive decapsulated packet -- synchronizes with seg6local */
-+	nstoken = open_netns("seg6_3");
-+	if (!ASSERT_OK_PTR(nstoken, "open seg6_3"))
-+		goto cleanup_client;
++	n = send(p1, test_payload, TEST_PAYLOAD_LEN, 0);
++	if (!ASSERT_EQ(n, TEST_PAYLOAD_LEN, "send"))
++		goto cleanup_pair;
 +
-+	bytes = recvfrom(server_fd, buf, sizeof(buf), 0, NULL, NULL);
-+	ASSERT_EQ(bytes, TEST_PAYLOAD_LEN, "recvfrom");
++	n = recv_timeout(c1, buf, sizeof(buf), MSG_DONTWAIT, IO_TIMEOUT_SEC);
++	ASSERT_EQ(n, TEST_PAYLOAD_LEN, "recv");
 +
 +	/* Poll every 10 msec up to 1 sec */
 +	for (i = 0; i < 100 && !skel->bss->test_pass; i++)
@@ -305,58 +213,55 @@ index f722f91aaf20..90811cbe763f 100644
 +	ASSERT_EQ(skel->bss->tracked_count, 0, "tracked_count");
 +	ASSERT_TRUE(is_map_empty(skel->maps.meta_map), "stash drained");
 +
-+cleanup_nstoken:
-+	close_netns(nstoken);
-+cleanup_client:
-+	if (client_fd >= 0)
-+		close(client_fd);
++cleanup_pair:
++	close(c1);
++	close(p1);
++cleanup_verdict:
++	bpf_link__destroy(verdict_link);
++cleanup_map:
++	close(map);
 +cleanup_tc:
 +	bpf_tc_hook_destroy(&tc_hook);
-+cleanup_server:
-+	close(server_fd);
-+cleanup_put:
-+	SYS_NOFAIL("ip netns del seg6_3");
-+	SYS_NOFAIL("ip netns del seg6_2");
-+	SYS_NOFAIL("ip netns del seg6_1");
-+	bpf_link__destroy(put_link);
-+cleanup_pin:
-+	unlink(SEG6_PIN_PATH);
++cleanup_tp:
++	bpf_link__destroy(tp_link);
++cleanup_netns:
++	netns_free(ns);
 +}
 +
  void test_skb_trace_cross_hook(void)
  {
  	struct test_xdp_meta *skel = NULL;
-@@ -1485,6 +1672,8 @@ void test_skb_trace_cross_hook(void)
- 	if (test__start_subtest("lwt_xmit_to_tc"))
- 		test_skb_trace__lwt(skel, "lwt_xmit_to_tc",
+@@ -1674,6 +1770,8 @@ void test_skb_trace_cross_hook(void)
  				    skel->progs.lwt_xmit_meta_write, "xmit", true);
-+	if (test__start_subtest("tc_to_seg6local"))
-+		test_skb_trace__seg6local(skel);
+ 	if (test__start_subtest("tc_to_seg6local"))
+ 		test_skb_trace__seg6local(skel);
++	if (test__start_subtest("tc_to_sk_skb"))
++		test_skb_trace__sk_skb(skel);
  
  	test_xdp_meta__destroy(skel);
  }
 diff --git a/tools/testing/selftests/bpf/progs/test_xdp_meta.c b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-index 5c7ff7464ecd..a21cf1ad73cd 100644
+index a21cf1ad73cd..e90bbf40445c 100644
 --- a/tools/testing/selftests/bpf/progs/test_xdp_meta.c
 +++ b/tools/testing/selftests/bpf/progs/test_xdp_meta.c
-@@ -947,4 +947,20 @@ int lwt_xmit_meta_write(struct __sk_buff *ctx)
+@@ -963,4 +963,20 @@ int seg6local_meta_read(struct __sk_buff *ctx)
  	return BPF_OK;
  }
  
-+/* Read stashed metadata from seg6local End.BPF */
-+SEC("lwt_seg6local")
-+int seg6local_meta_read(struct __sk_buff *ctx)
++/* Read stashed metadata from sk_skb stream verdict hook */
++SEC("sk_skb/stream_verdict")
++int sk_skb_meta_read(struct __sk_buff *ctx)
 +{
 +	__u8 *meta_have;
 +
 +	meta_have = bpf_map_lookup_elem(&meta_map, &ctx);
 +	if (!meta_have)
-+		return BPF_OK;
++		return SK_PASS;
 +	if (!check_metadata(meta_have))
-+		return BPF_OK;
++		return SK_PASS;
 +
 +	test_pass = true;
-+	return BPF_OK;
++	return SK_PASS;
 +}
 +
  char _license[] SEC("license") = "GPL";
