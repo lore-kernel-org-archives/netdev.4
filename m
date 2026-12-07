@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679231;
-	b=NKbYZgRyr2W3y0S+B2QLl9iuqvIi0jTx+XLPBHtDS3AyDq5FaeIoYzXdZA7JgO6uo9KJ
-	 0Ss+dwnIHJQ9NFuTZsEKWGFnQOLqWyaSRA3acPNE/6OtRzuRRF+E/DiiT+LBv7xTWtxjm
-	 0Np8IiXmzhDkq61XXzPRKEzBBzDbSqaSFSLIcKTbajzrzeMB++81LI/KzwdXMbl1PxV17
-	 KHE+F2jlSyK1XsytWHsLifS+5L9ObDwbfurjrzSJ0LcgCAJ8Nq9ERPD9pscrn9AYRjH5L
-	 Twc+/uuKMxUT0Y72kImrWHsqg+ZVV8AgcJfwcCL/42I8RTMwy0hr/LvRLo342l4jvyw==
+	t=1796679417;
+	b=3fvJScmOw4slQ7rWFCk1IJDrJBvYRO7W8cmTvBnobEefIEkEORRjCuxH09vpAumQUC6r
+	 sFIrrL1HrGmDmNRwz2+NHLUPW5bVsel4ZzGGoeOrKxeC98LWnvYCktIEvp+ncnJQcnUNd
+	 RqSvhOx+kPXkmJwJ6BkJbI6Wfv+9Gn0IWyoIC2RKhrjuE55V7UW5JSix4y76764BnQtcL
+	 xQZ83Yc6+zOS+l8+BDPxatczHuZplt7tyd9gSzxPJXh3xVuVHXVDSpgMbwUPMRejlvif9
+	 QVPkiPZLQfod6GAHnra7Awr4VhblZChd4Y4rp+ClPnpVAkVMQuOlUc3+d8vQ/CZznsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
-	b=hct5lptKmQ1kU6bvzdMXpm9+Vkw1ODyXK5SNbRvjRgvTK343xEUK3o4sZNJ6z9nDAAxO
-	 V2WLqTMayk+LkSY+KcvGsKQHNJ+FNSC7Xubh1dKFS4htbNzYfORnp5jnyPDd2oodwfppr
-	 MnTYXMAD6cykLItb57HB2yb6ChlOXCzSlL4VdBgTXlgZaJaAkgqgnrMQ5Ir0Er36wxaUm
-	 XOWYELxRob9/ZE/wVc45Z7zq45QuBKZmwtDf0k8hNuB7p/LREdEb+d4RdcQpY+1IVP7j5
-	 lCZWkzi34E5AVm6swLyAwC9cb0762uxPndvmEQ6DE5fDGFqD2B4CFdokraLrnUph8Tg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+	b=2+6LgbYw/Iop3q/o3ZDs0xMixJ37e8kI2DzbuOEZkjfVuW/6DuxJYaFen7+etcSqCprY
+	 QS9kTmTrk7cYFerxPvJ49QRBl8qTw3lOPopnrsfcbROW4Qa14BDhafkcgIUHOaEofvslZ
+	 aififOxdE93ZAoC7vWabRNeVSIY/3OA6FUEn61rqf+GWcZL2mGwtVTrdatqhgfp7hlkyA
+	 546o+0dXTjmeQu1sI37nVCiRuwT7gFkQI0bwMfbLglc1n1MqI24eJbfUjY2eGnNdG9uyu
+	 r3L81uqgd4laMqx3ygmCnNe4+1mQzceLjSdWK4ztoMEnwO+qMhUGVgZuTDJLbg9qHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WvC+qV6Q;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AB1606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:33:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16AB1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8232606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8232606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WvC+qV6Q
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386bd881d39so6931847eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:33:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb66245c51so1928015e9.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:36:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679230; x=1797284030; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
-        b=WvC+qV6QbfsH8ZCCz7L9otyLronAFz4hcvRRr8FF+xV9HKaN9OLhimtEyL7s6DpLsM
-         Iinomh0iUiwGCFJIVmHnTlQIPDA1YJkfyD6+8TXjghJnPsaIb53DXyupBbVytUeq1LOA
-         GK/grG0SovpJ9zUI2HjIJLKzCU/E8M/ZXbHIDnmXSV8GXmV+NcAFk5bgeWIrCT23ZRdV
-         XpggT5VIplg1YjDbuVFq8V0htbOub2HYpaGOuj29Hbb6gerNV5wWZCahC0kEab8ZqUfw
-         0z3xT4CGXlRrZxjk0VVBQKqD4c6FuRsCAbpG+dn4m3aq/NkTixLxnuQBmytnFHAReQgv
-         +e9g==
+        d=gmail.com; s=20260707; t=1796679415; x=1797284215; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=OTVLbbwnztCLoXIWa9fzQcWjjRtaJ6TB+HNJvf49xmkWAZxV8WbxTfAX4WJUAe1QQV
+         24wI/fQ/poakuZOFUsKal8y6z5MUNkshu9P0sDiDLeajMl5vc2y4TQp+TmrBGdM5zkp3
+         gLjZgGmJyRbRu9U7ll4PxbE0sd+WsTWROyAsga7gXnZPQvb9gALBXdXJMwt2KNXX2sio
+         SJXJwHucFvU0lCoWr8xV1bVVV68nqzQBLckaSE2m4LQ2B0XEq1toeO2oEAo5J3NI4Xkd
+         TxJedFmuIPtsc6vtpTvvScOeF7JH49lA1LeNaCl6etb53gE0dR9QXqwI95TWxeakNo8s
+         UYhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679230; x=1797284030;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=D6M8wZMlf1ACDa6FGmpFlWCKuQ5JE1U3Dr+xspBTaYs=;
-        b=KYXc4d+4LXmpHeVjWJbQlKiMpBhS9aIxqSxGTdpBX6gHzncfD1kQQ0iV2PcOffVHSK
-         /6CyD/MW7gGoo1W00g+FH6Hs6Dx0nMd6+MzteZNrDnu4glcMkFLt4pijrRQztlUiy3dB
-         bzWKp1Dawo/vyOl8vlAud4BH2yt70UZCBPQkcjom9LvivlXFYYK34Ofv20gCYdFsyF0g
-         10CxM99gP1xZPQVenQYUBPBoWgq3V/qMaH+UKdFsZHZNhveh4f/y0KXyfyoKBJr8Yz+O
-         HdEB3ErQi2D2nFWIvTvdFtkvf27VJCzbTWEWTnfiUHi3XFOFvRmhGLkxJykmlvR/9kA9
-         OBGw==
-X-Forwarded-Encrypted: i=1; AL+hErFu0gzGUCxL+iK5nLYqwH8Tq89T3kdC7lrOjpNzdrr/vgcokmR9WdfX/lLadhDNKRAEhMI0g9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8gDwKt5Rvp62W3dEzWYNz5aTyFv4oK3a2fPcqlsqAGiylPqr3
-	bOpFYzKLVN29QKY8FIisw5Ju3QSRczNwWN2c5VBomg3eDKQZqBANGxzKQnOwIUIqj60=
-X-Gm-Gg: AZFdTZdEfbGv6KsLDdwx6IUOgLKOQyhGqR/QYheg+vgLLG0+zIEdt0+ogEkbpDtWups
-	sUOJ2NERC2xo3gVwWb4oHnTWWETIoXCZ1P8HLBhRUlB2PEmytGvv7PSIpFp0PH4vRBiPLs2XIT6
-	8mUwkMphS/1xAOd7LypyvnMFI1p3fJGzTiH/bSlzcj7ZXGaBBH9KuWKAWnAX/t7TxG767iKdQpi
-	rBN78EgFV89NeHKs813xwZI6h2JAjA3mqRUpbcUlhMpdWlpiRVaP+gUC8ruJF+j2U3DPpzaTgjP
-	xv+jPixxHZNqSMuXGIcrQiP9pcRNYcUx1BhZp5WHUwv00TM/2gLGfq5HSynNf/fyKDfnyjK6yZB
-	Gf9POYvX7rDRmfbLdGpPBfj3vPfxy3uCLMF+DAeMbwlyvCM+Ru9oWmGWkaPaBcjuWUOSeqJKzXN
-	vvlADBVYorFUqBfGqJ10+9EEWJBSgP/sZsJKbtdCXvmiRRhRybnfq8s+PRq11tcx9/P706fSpiR
-	gYegDcv+YcB9/9d1QwNCrqzFu9lbXCbJk6Q8HMxN7834Le/+spEkOvW6YtvD6ff/nA+WDiOfu3A
-	Y5lFDBb7+RZ+U+ZgqUT7gl9bax2+ggUXzg/j6XifVuujn0M8jJAthJe0fGZgyBUHalNxfUahVSU
-	alPydTdxrSdx44VGzfH+pRHRz620xptWabVcsINriN9f2A6W+
-X-Received: by 2002:a05:693c:69d4:b0:387:48df:e851 with SMTP id 5a478bee46e88-3875218b950mr10912685eec.36.1796679229870;
-        Mon, 07 Dec 2026 13:33:49 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm40572809eec.17.2026.12.07.13.33.49
+        d=1e100.net; s=20260707; t=1796679415; x=1797284215;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=Fnuq++sYKaTLAHxGRxBRrwAAkJ0KIciW/rDR2jgON5YY9fI0wCthccBc5WF5TrjZY2
+         yOWf57dHiSwPbOPQMH+Awx2fdk+xvYVi7zZ5F70ESeMc/e/8+oEGwHT/x7Ral08YLUwI
+         t7fKcABFfAu2L0yzIkIc+B4ruUfzi8LG53HfFRwGOfsUEvqRj3nkZ1lpnvGgYLqXXSNo
+         Pg8vO+NfZkxmudNb6SCNZWAJJ0d57Fbn4Be3jbCGKaxpRRBt3MGjQG0PIjcBkWnBRmcI
+         epM19vv0nkDFjH3z7r+jNwLPwdTM48B/81xVyRsNxCHuI54pA7E2P8gS/loLI6x7+zJ9
+         wABA==
+X-Gm-Message-State: APuU4Z81gH3u6864lDmXqdZEu8EuqPMDwGyOXbpcmi12nsKsAzvI+bMT
+	J1qPduRAIY7/tHjgPbLi2cAiPUflapFnCoMJ0ZqRChzwLMAIKip0SksUse0z31hbpXI=
+X-Gm-Gg: AZFdTZdKORg1U7q+RHeTm+ZooCeUp7dPAbEnrM1l6TA28U4do5IrCX6aul79Pb8vc6f
+	i5nTW7vyavEktR6VFidAAPZWBAqdlgZfNVfpou10/GjxcDA9nIVPPCBIkY7ZPFA/WZks5I1H25D
+	hHnlzOWLClAZaY8+peOZfDvwgKGfkltQZwICohPUB8BBjgNfxwOjkZhZ8SUuvdd9JtgMCOYYDlK
+	+J/D82hfPhNt617O3jbUfdwkpeDYNaUdsK7Bjg22Wx86NxU86wbtws9iDYUk24fbb9YWz7OPWq8
+	4Zb3z9VkvAsq2eDwy9PDAxYs9Q2kmn3NFy7ad3mSB6WwOjoxNXqVTElAcrJIb4F6Bav+0ETth2k
+	NhFiVkiDtNTq5PVCXJ435za/si5FkJ9sY9pRjK6zaiTA8ZLdSorFdoPyi1NFMMIrOG/Zu8gt8ja
+	S1+5HsmoT5d1j0eNqiceNXafJE8DdKFPYGke+8QxIODwqx5gkLF822GZV8x4HlZLrUf7vQiZG0p
+	c4c5zwngEzmLBQG3Dfc1b0qx+VLhfJzx3boXYowfVDjBbUtQf4bWPbgorc7EkKAWNW7vgjvjvmx
+	uPhwrVBwkIAQ60QOLDPJC66hhrJ+NvXzErtZaySSttyr6cD6zuc/RN0+KEOGYX/2uuuU/2X/Fow
+	9MW1CXAGLdC6OrL90KVnhVNYNVt/zxHixCjcto/quosvodGMXY70pC3s+skS2
+X-Received: by 2002:a05:600c:502a:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bbf109d05amr194305395e9.1.1796679414391;
+        Mon, 07 Dec 2026 13:36:54 -0800 (PST)
+Received: from L-022584.energy.envision.com (dynamic-077-012-155-244.77.12.pool.telefonica.de. [77.12.155.244])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm17951305e9.0.2026.12.07.13.36.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:33:49 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:33:49 -0700
-Subject: [PATCH] net: qrtr: tun: honor IOCB_NOWAIT on read
+        Mon, 07 Dec 2026 13:36:53 -0800 (PST)
+From: Xin Xie <xiexinet@gmail.com>
+To: netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	shuah@kernel.org,
+	kees@kernel.org,
+	petr.wozniak@gmail.com,
+	qingfang.deng@linux.dev,
+	fmaurer@redhat.com,
+	luka.gejak@linux.dev,
+	bigeasy@linutronix.de,
+	xiaoliang.yang_1@nxp.com,
+	skhawaja@google.com,
+	liuhangbin@gmail.com,
+	stable@vger.kernel.org,
+	sdf.kernel@gmail.com,
+	xiexinet@gmail.com,
+	lukma@denx.de,
+	fmancera@suse.de,
+	danishanwar@ti.com
+Subject: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
+Date: Mon,  7 Dec 2026 22:36:48 +0100
+Message-ID: <20261207213652.1989-1-xiexinet@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,66 +116,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-qrtr-v1-1-47f9704c33a2@kernel.dk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDWpRhRXEQtqMBbFtH4ScXfF8
- lu8d4FDJnRQRhcw7uRotgFJHIEZGzugoC4YlFRZoqQWdj4a8mJlz0LnbS6NlmmBCKFYGHs6v1t
- V/3ZbO6Hx7wLu+wFgOuANbwAAAA==
-X-Change-ID: 20261207-nowait-qrtr-78b80c7049ee
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
- Jens Axboe <axboe@kernel.dk>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Treat IOCB_NOWAIT like O_NONBLOCK when waiting for a packet, and set
-FMODE_NOWAIT on the tun file so io_uring can attempt reads inline.
+HSR and PRP tag, number and de-duplicate each frame on the wire. GRO
+and GSO can hand them one skb holding several frames, which the lower
+device then drops or which goes out with a single tag or RCT and
+sequence number.
 
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: netdev@vger.kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- net/qrtr/tun.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Patch 1 segments GSO skbs before per-frame processing, outside
+seqnr_lock. They come from GRO on a port, or from a container attached
+to a PRP RedBox interlink through veth:
 
-diff --git a/net/qrtr/tun.c b/net/qrtr/tun.c
-index 9726db31fc7e..b4e3b1f824bd 100644
---- a/net/qrtr/tun.c
-+++ b/net/qrtr/tun.c
-@@ -43,6 +43,7 @@ static int qrtr_tun_open(struct inode *inode, struct file *filp)
- 	tun->ep.xmit = qrtr_tun_send;
- 
- 	filp->private_data = tun;
-+	filp->f_mode |= FMODE_NOWAIT;
- 
- 	ret = qrtr_endpoint_register(&tun->ep, QRTR_EP_NID_AUTO);
- 	if (ret)
-@@ -64,7 +65,8 @@ static ssize_t qrtr_tun_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	int count;
- 
- 	while (!(skb = skb_dequeue(&tun->queue))) {
--		if (filp->f_flags & O_NONBLOCK)
-+		if (filp->f_flags & O_NONBLOCK ||
-+		    iocb->ki_flags & IOCB_NOWAIT)
- 			return -EAGAIN;
- 
- 		/* Wait until we get data or the endpoint goes away */
+  container/netns                  host PRP RedBox
+  prp0-peer ---- veth ---- prp0-int (interlink RX)
+                                  |
+                           split GSO into frames
+                                  |
+                           sequence number + RCT
+                              /          \
+                           LAN A        LAN B
 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-nowait-qrtr-78b80c7049ee
+Some old Linux PRP senders put one RCT on a whole GSO skb; patch 1
+drops such aggregates when it can detect them. With GRO_HW off on
+virtio-net, the host may segment them first and the RCT arrives as
+payload; upgrade the sender or disable GSO and TSO on its master.
 
-Best regards,
---  
-Jens Axboe
+Patch 2 adds the recursion check Paolo suggested [1]. Master TX,
+interlink input and the supervision senders hand frames to the ports
+with seqnr_lock held, so a port that leads back into an HSR/PRP device
+in the same call chain takes a seqnr_lock under it. syzbot's bridge
+topology gives a lockdep report; a tc redirect from a port to its own
+master deadlocks. The locked section is now marked, and a frame that
+reaches it again is dropped and counted. Unlike the sketch, the mark
+is kept in struct netdev_xmit (per task on PREEMPT_RT), set with BH
+off, and the report is a rate-limited message.
+
+The mark is shared by all HSR/PRP devices: inside a locked section, any
+frame that reaches an HSR/PRP master transmit or interlink input in
+the same call chain is dropped, also an unrelated one dequeued from a
+master's qdisc. Passing them needs seqnr_lock released before the port
+transmit, which is left to net-next [2].
+
+Patch 3 adds selftests.
+
+Tested on a lockdep kernel: the new and existing hsr selftests pass,
+and the syzbot reproducer no longer reports recursive locking.
+PREEMPT_RT is compile-tested only; GSO skbs with unreadable fragments
+are untested. No new W=1 warnings.
+
+No stable backport is requested.
+
+Based on net 6902a2bb708c; also applies to net-next. Patches 1 and 2
+conflict with Sebastian's pending net-next series [3]; their notes give
+the resolution.
+
+Changes since v10:
+- Dropped the GRO patch (v10 patch 1), as Paolo asked [4], with its
+  tests.
+- The port type refusal (v10 patch 2) is replaced by the recursion
+  check [1], which also fixes the redirect deadlock from the AI review
+  of v10 [5]. Unlike announced in that thread, the refusal is gone:
+  the check covers the syzbot report alone.
+- Patch 1 (was 3): GSO skbs with unreadable fragments (for example
+  device memory) are left whole, as before this series; dropping them
+  broke their local delivery. Reviewed-by dropped with the code change.
+- Patch 3 (was 4): GRO policy and port refusal cases removed, cases
+  for GRO on the interlink port and the redirect added. Single-producer
+  cases now send from one CPU (raised in [5]). Reviewed-by dropped.
+
+[1] https://lore.kernel.org/netdev/923664db-2b04-4440-8b07-2965c1e97aa0@redhat.com/
+[2] https://lore.kernel.org/netdev/20260805-hsr_deadlock-v1-1-d8a6f06fc5a8@kylinos.cn/
+[3] https://lore.kernel.org/netdev/20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de/
+[4] https://lore.kernel.org/netdev/6aae7800-5306-4839-a4c8-56265a0fae45@redhat.com/
+[5] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117141922.20-1-xiexinet@gmail.com
+
+v10: https://lore.kernel.org/netdev/20261117141922.20-1-xiexinet@gmail.com/
+v9: https://lore.kernel.org/netdev/20261112153333.20-1-xiexinet@gmail.com/
+v8: https://lore.kernel.org/netdev/20261107220544.20-1-xiexinet@gmail.com/
+v7: https://lore.kernel.org/netdev/20261009201324.17-1-xiexinet@gmail.com/
+v6: https://lore.kernel.org/netdev/20260809121455.1745-1-xiexinet@gmail.com/
+v5: https://lore.kernel.org/netdev/20260807140751.1351-1-xiexinet@gmail.com/
+v4: https://lore.kernel.org/netdev/20260803222211.877-1-xiexinet@gmail.com/
+v3: https://lore.kernel.org/netdev/20260731090224.18-1-xiexinet@gmail.com/
+v2: https://lore.kernel.org/netdev/20260724161253.79-1-xiexinet@gmail.com/
+v1: https://lore.kernel.org/netdev/20260722171836.196-1-xiexinet@gmail.com/
+
+Xin Xie (3):
+  net: hsr: segment GSO before per-frame forwarding
+  net: hsr: detect transmit recursion
+  selftests: net: hsr: verify segmentation and ordered forwarding
+
+ include/linux/netdevice_xmit.h                |    3 +
+ net/hsr/hsr_device.c                          |   24 +-
+ net/hsr/hsr_forward.c                         |  215 +++
+ net/hsr/hsr_forward.h                         |    4 +
+ net/hsr/hsr_slave.c                           |   12 +-
+ tools/testing/selftests/net/hsr/Makefile      |    7 +-
+ tools/testing/selftests/net/hsr/config        |    6 +
+ .../selftests/net/hsr/hsr_gro_superpacket.py  | 1199 +++++++++++++++++
+ .../selftests/net/hsr/hsr_gro_superpacket.sh  |    9 +
+ .../net/hsr/hsr_ordered_forwarding.sh         |    9 +
+ 10 files changed, 1469 insertions(+), 19 deletions(-)
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.py
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.sh
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_ordered_forwarding.sh
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+-- 
+2.53.0
 
