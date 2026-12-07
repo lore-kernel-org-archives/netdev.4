@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796620553;
-	b=kgR4cfAoJcJw+pQ6a7qZTw6Vs/8ZwG8zqvurRnlSo4rbnwbaACj/6t7Ltj5oO5vh2iJ1
-	 e0EpnjHvB3q5JDkBCqHyBiav3K5SijJYjCm9XZ1aUaN3zg9WDHWtDK/MXixTHvTXNqUEH
-	 ZEj64coZer7sp29+UQLnpWZU5vKdQN+MYxyP8LuXydiwni0fnqUCaXLX13WgV6Ga50KPy
-	 M0Emz8FOvwUkK39LAJGF+FDhaMYQlPm29ToFMU11Isp3dqoA9NG3M/LNyun2XDB0NvBei
-	 ksiHj3dwMgLXDNaRkkpnbBXbq1zTyDqj15lRthrylkrz9nOhcpDBOQz+7yy2Ze9X/dg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620553;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fVsVWjFswE1194q2QVPhNLcMKnHB9uPF+EKlrjX2sGM=;
-	b=zhsh9F/TMEx0JhBdn2MkPj9/8YyLnjRQBDx0Mr6v/D6Ao8GS1VVBlQpJyQJd5dTLz8YZ
-	 MO8ODav+cRCIAp4LMTy/WvXbQFcYbzvExMygertX2gm6SHmReRXjlJ1hyWB4VEGZyJ77E
-	 z1oOphJkRPFHuxf6Ecnwbt4XfM0kq+PvQHpN64GNoDMLLN+5AWs8kHwRt1ZWQUfOTh3CD
-	 BNFjmuyXPRyGPjvsDFhUEZuY4v6cMpSZUJ0faPJ+mXmJdP1mzGHQN59gA++zZnqqZBPyS
-	 QPqY49izji2PXHWUivK7dk32D3QyrmRv4Ok1hFeE53GHbx0O9+f9occDvRNOQKkDxzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=BIv4iUIW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.49
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012049.outbound.protection.outlook.com [52.101.66.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796621588;
+	b=CY9JNHPm7Z+wato/iZvcV6zrITBlr5Dy3AKAVV6rkYqOFhnoufr4eNf9Lzn7c1fPr8q0
+	 VHOgPM+g/IQRsK4Ou2C+9aZbvwcFNmsDJ1tJZxDm6BnejTOD4rBy6hiLMJrJl7739OQNw
+	 PsYByzEzvIPCNeQK/205lQ88b9HyNRVlxKld+izHwhaLOyGGeum+iTlrQbYdmpnxRBQNt
+	 V5EdYkEsBAVtUdPCvhrvnc2nLIsB/hz0F+QK8cWAw2lJ2ojZG3Nx5P+fap3YWBQRzjRww
+	 7LBbYHKDrc8V8vFR89pAm6lsZIZxg0BEXxnNTmioezAcGVRdaEhnaFdXiwZGnGkB4dQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/bjq5ioIhQIpqxfRdAC0zszDZzgoHsykqseXBbhugNM=;
+	b=LaY+S9po0naL+ZmBb4DGl6R1CNtJBjDOwX9ir1sGydNgHoJ4W/njGZqQP336PcPxjHVG
+	 EbmmLbIQ+4VwZhxryZyBB8DKh8PvwE3v4mhD20Hct9vfA74rPL8sA83J9ktvRJDFahFp7
+	 L4qB9Vj9Au4UW5+V6LOnW7H3ZlOLgg81b3p/t8DNrXq+qsRmurikEtDa+mo3i9MwbLwvE
+	 fe+wv3oNr4HbMDjIyGxhb05sCg8tcVoJVd8qR5zlu+co3fDjGWSNca0fKWCQbJsjU75qG
+	 pgDeY9snS3xSH0FjiStVFK1yLqHLb6x6a21OlJQp81TvTFrRcdvsEy5zh8RyT/e/FMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5S9xszI;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044D8606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 05:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FFC606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 05:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FFC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=BIv4iUIW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=paRv6HN81mPY1ypVzF883OmfyuMEyUXVOA3qFncLw+OxkCDwclvAWEF1U3WYYcn4gGaU2RBHVW1OoBRKffyhQqmzkbvar4SCrF6KyL1cisQ6HHZSCLdjAdPWtRHHpyN3HPsmF9cjLpHcUXk/r7uGw9RsujkXljUWS1YfH4QUyYbvjZEkpDvVqx0bGWR+DUssXl5tMtqC+65eZAU6Zbel2gXyiucNdhIpzmlx5kISzIKz/fCEqQNC5sJPX9eGVitLDFEY+ig7rVq0ig5VgDshfTzgVihCNbutAU2c0zKQsUfa78odgVFF0NHD41ObQMrguhzHm6haTlLh3EzZYvor8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fVsVWjFswE1194q2QVPhNLcMKnHB9uPF+EKlrjX2sGM=;
- b=BLXVas8k1d6mFbwXvE05+ZwjeFwzZpBSLSahOsLql5wnWv7JzMG2RcWcPc2l15eOZgDqtlrfdynbgzv4keU7BsqvrkX85+Dh+tfDZBSUZ1V2Sf16h8aW3sr+PmQGBT/GAzOvoMJSqKhP2HUcTPx6wHfdOzFtcO0E7CUxUGVj7YTtbF4mM1ZWDTFGhTIeZ++X373eWb/nO5eiB/rTgdaSnlx15pxQLrksqDVTd4HDefMHmLKPetYNqDHWjF73t8ew/0LHWykjrzM+Bfpah/hF7LZV/Uz1UPciBdBNYbdqQVbTk0vdf6yR8/5jhQaD1lU63AhNqhT/gnsoA6YsYeHyng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fVsVWjFswE1194q2QVPhNLcMKnHB9uPF+EKlrjX2sGM=;
- b=BIv4iUIWtwh68ZNZLCW33XZYKbRHr1Mfh8APKJF5swJQ3Nc4G6lMylKpFdvH6jNu2PygCYWd3hZZxBdluDGMlytMygvCNmW2zCLu1rwNAR6TBVgcfniNes0jNay8gPQTYm0V3XV+C1xTO9Sjf6Sur618MgmmHq+BUc6vLDdSi5qAlWgWCpxqIfP35ZGKCtLsOaFT3LidCq6yvdjBWKL3WdM/sNO5hoSt64Og+wOvyLXilp3FXnqPf1SqZwyB6O+Oyk3lGXZfN2EHZkhwnEbmCbwSLOY9BIFH8a5L+X/4Wpdo5xtCmR6McvKpYzgsJEXh3a4K1eBQCQVwKm7eQ+/gWQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:17e::23)
- by DB4P189MB2312.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
- 05:15:49 +0000
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5]) by AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 05:15:49 +0000
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E5S9xszI
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1786721f8f.2
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 21:33:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796621587; x=1797226387; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/bjq5ioIhQIpqxfRdAC0zszDZzgoHsykqseXBbhugNM=;
+        b=E5S9xszIxwLWcJ8bd2xSZ+gAbHlYzeMbtFvJwPJpOPM900x36g5JozGQhOhWL2K8GR
+         Nv5euCL1s6BQh7xILBAd0va7alAxlum7ePrpxyTekuwICQUe7wz6N0w1rKRESoIssR1H
+         etVPTBQqLiuPZF/l+Q4QAFOsHGWtj5cZUQRSS868d0jdJBZQG1KpdKLmKvwl34lQqvKX
+         9g+1jhOj64viGy+3WUcGFkVcH2TXXOyShjd/xi4oBwNP2ki2eNlHOtDpW4Dw1uh6nqUS
+         /R1NyfzKj0djv5J77ewPlqDncTAm5OtnnQxMELlldzfu767kXAEjyTi2a0KCs6Gbw384
+         7j+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796621587; x=1797226387;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/bjq5ioIhQIpqxfRdAC0zszDZzgoHsykqseXBbhugNM=;
+        b=dm2LxVnMVe+iulcu0mNQCYfayFpvXPeDovOlh/iBRR+d3P4tXREFfrLssIwxFO/VHK
+         oskgz2thFPUjG3I75+FPHoz0AnzTjhawmr3TEhJPVWau2/iExM22YZeNwCJJklt0OR3t
+         +7/oZ4XQ0pRP9/Nd7Mk/JzXYcoL0OyI4KHB427pRbRSpug1vYhfvG0bDjlRcyoY7FaY3
+         j2EJzd0Mo9jioIqsk9xKKlAZz6Ns3D8T9Xt11NFgsTRAHX4DTKd23s9pKqtj4l3iQ+56
+         yPeX8RoSlKGmttdDOHBLHkUO2dh9SEVhVU933z5pRQp7nbOgnzEDEVv+KJYXFRbuqTfl
+         Mn6g==
+X-Gm-Message-State: AB4q+uFR1ryXYHoI/pwG/R2PuJUsLRW90BQZRHUVIHNNyRBKt5VIB7Ar
+	n3W1dPGSa5NoYHYXT5XY/S86MKXesS6KplPvQlJ2TijPjYLe7MKy6LzZ9SLsMg==
+X-Gm-Gg: AZFdTZeSlyxx8hUv1oLcbZHQSV12fPSwKg3O2r96JYDfE2yfmRLXiqXhukBQqav3oUY
+	j/IZguI5qBlDjUjOaTwzOP1OUqajuRfTP0TKpzksFaGz4Y/Ntv6mjYwPeNVBl8149Dk/IN4UqIq
+	bSOzqe70cVoRZmYoisQcE/XOUBfFyMxs6l9qTCJ8FChu+REMbXTBAqkGfpccdYfgDCqXoVmtZ1I
+	6FRWU7W0B/04NXMIlrqljaWePrDSbXpjEI0wwaCxXOMDnBWr0vCWm0Epy8qdZwftTh/SNYw7XtS
+	Foi3XmuPEJeQHqHTWjFo3Tr2VApluiF49bYoiYBfd964XgIaNfx7ML9PEHrfVcBW/xkPL07M05d
+	Qg9YDRYt0mOEvJM8q+Ioubn3eVr6rd/2hsznh+JooVdzfBPQq8by3TyoJO35PHVZYBiZcdclTpK
+	51fvw70iWsnxXodvjAz1fCzVj0U143vqniAe2Ku/1mvIyj21kzN0aJO7R8sM1ZvzUd5EHr4U2fw
+	Ahik+qX0x2B5RR0L4Z2T7bwj1PRuwpJC2COy5fsxQZdfHCBbFNySMweyPjV+BQOhwWJ6dp+SKq/
+	JS7OviDSIVwq3rEbqOLlrbCqINKXhVJkW/NEDLiN7PcSb/c=
+X-Received: by 2002:a05:6000:29c3:b0:48a:f59f:8b70 with SMTP id ffacd0b85a97d-4d1ec44bcbcmr13095338f8f.46.1796621586540;
+        Sun, 06 Dec 2026 21:33:06 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:1::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426821asm21545091f8f.45.2026.12.06.21.33.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:33:05 -0800 (PST)
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
 To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
 	edumazet@kernel.org,
+	kuba@kernel.org,
 	pabeni@redhat.com,
-	jmaloy@redhat.com,
-	horms@kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	willemb@google.com,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Andrew Stellman <astellman@stellman-greene.com>
-Subject: [PATCH net v3 2/2] tipc: reject SYN sent from a connection-oriented socket to a datagram server
-Date: Mon,  7 Dec 2026 12:14:06 +0700
-Message-ID: <20261207051503.97059-3-tung.quang.nguyen@est.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207051503.97059-1-tung.quang.nguyen@est.tech>
-References: <20261207051503.97059-1-tung.quang.nguyen@est.tech>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR06CA0008.apcprd06.prod.outlook.com
- (2603:1096:4:186::23) To AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:17e::23)
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v2 00/11] selftests: drv-net: Test tc-flower police offload
+Date: Sun,  6 Dec 2026 21:32:54 -0800
+Message-ID: <20261207053305.1619757-1-mohsin.bashr@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,114 +98,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM7P189MB1137:EE_|DB4P189MB2312:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5455bea7-daa2-474b-b5a8-cfea374eef0d
-request-id: baf7aa0b-80b4-4b4b-7389-08df542127d8
-X-MS-Office365-Filtering-Correlation-Id: baf7aa0b-80b4-4b4b-7389-08df542127d8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|10070799003|376014|7416014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	r0pGxS186BWLRtoQkeooXpz3eATCwZft7QOD3hFJixJsJ89TOLw/FhwqN0Vt3qVfZCtiTzzyHZA2zVwNojLT8JQI/7lcY7jNcCy/xS2nRw+Rs2HsG5syZfOZ/ZzkoYBe5WORA+qICN/TdX0saAY00ENSMT1vro9rN6Oox6k4mMwJQxZn+028bEHC9LKyqp2CdbNN7x/YkTBdV1zJOyQ7VN1558bmS6jUqbQKqre0IX3PXGaCr80I5AojeflFLY8kfrwhCSz/6Pk7YYWxdO7SSBlziuWAkY3YI9OcTL+rbF9gms2KKC8DNarF/6TsLtkEXs/nTtsK39wEL8wvcG9Mo5mCC5OXIaUymdXwtNEJDYyk3jeffrvpItBfFrljZ7n+cxgADsOTZy9xvtTcJprKKzOiNcqsME2NR6SQimZa73TaNfv5qPSF0Pfgg8Okmi26JaF7OMvU+Hql0tjF4YrrJqM/12X08iGUCWS64FC5+qiMs+ekr07e+KzzSWNkrti2AFYjS5EIteSnYZpxdea3vuFxWNThLfxp24f3+WrsNZN+XuHYRewPz5ES1Cy7GVQ63bOZgyOfsrtlfI8HwvCzdX4WvFJLGbjDSyHNr3igTJQm58IjESpni26hQJcARNf3
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(10070799003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261009223027099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Q5zSz60QyywkTTUun3GqAdu1o0wUMV5diTFtQm++0RiIf+fB85OH5zf914pY?=
- =?us-ascii?Q?NVggzgZerQR9o68oS1EXHV45XL5RXpmBlPZwLwpy4rK5BAwgGeLncsR/9Q0N?=
- =?us-ascii?Q?6VO35wKAke618iheffB2CN6AIVQlitEHv7FC+maXd49hOIOdXXa27mOfPj0G?=
- =?us-ascii?Q?YND85gTUbXzbF7qXbxFTwF2O4iZ+C8LPkUN6zVmRcpbqeDBHD1hnxHLii9Jr?=
- =?us-ascii?Q?Tn7vRkzI+Dbvr+vzDdoulH4UvsQGjtuVXbHN000wdYSDsU4OELZvSgnv0sbW?=
- =?us-ascii?Q?zUjM3/c0dISa2FTC4eUa6e5uAAMkMSqHCjo2Fl09HN5P7tFh13FpZHYxRFb8?=
- =?us-ascii?Q?i65jiWqeHNtgSEXj1f59+sp7zuHDIiQKyM5bPkIKkI3oUTY5xpywgs1rF9OF?=
- =?us-ascii?Q?z5arFOHpj8pHEQUEQ77AIu0dsRTfbyGrBzkNXl8fuPMLtyEU6oJdYl+0IxbZ?=
- =?us-ascii?Q?39CWjENCIirmvy7yv1JO919V8V5/k9bl2TtHOtxRHyuPz9GURt5+cK+gz0yK?=
- =?us-ascii?Q?4hl+jZVBzEuR63rLdxu7L9REwkb7dzOG4fFgPUZUIk1ECHqL5dFtLKIDI+NT?=
- =?us-ascii?Q?sWcQjdfVHY3rL7QPqxkHWLFowKmy/Vc0aX4iZaNr00jryj4jxL+vYVsDOMOD?=
- =?us-ascii?Q?raY3cznxCGY+wUz9qPJahmwyjy3oVVSd9WdAjWtp6r5IyqnobHJ3hX7ZuX0B?=
- =?us-ascii?Q?ylzuP9QWZPxqi3/XwSBb7XRju65/YjlGf9aJY9ExoCKJyU+iPtXs3f/x+f/3?=
- =?us-ascii?Q?6wsdB9dHunOyY+mjhdAmgRZvAxJFT8eslRN72UEG4GOGr7DoRY8C/L1etqzO?=
- =?us-ascii?Q?TXfjdntyUVbiLFwEPw6M3zPj8bHlf2AH5NGiVosmY753UYwufg2o0MQeS54K?=
- =?us-ascii?Q?R6j1Ka95ZdBLQ2f1Sy2DWXHqtHF+PqzrpgeX9CmCAwMbMthIb4osVXOs7za/?=
- =?us-ascii?Q?j9/XhKQVcyVKdi7semHj6+uQZMTfDv56MjgUPMXDe73ULyYJoSlL9QAGBuQl?=
- =?us-ascii?Q?mNIHGcOSFl9R6rCg+//sD6FoZZ/L2nWVzaNcSlvcx1QRDya2sW+FLZdmEjQC?=
- =?us-ascii?Q?M0mLvxkAdiYC+IWWHTGHzY9+Tvuy/TsjoiuDkdRaK6KPbN4xB9bSWO+EJ8do?=
- =?us-ascii?Q?WSabxZwFlXrpyr3J/DLSzZgFVeLVG2P3oL7Uv6c1RelwtOyjrJ12a1z78Ywy?=
- =?us-ascii?Q?FLORpGZPYix0umIVSEVVVEhSnpoj6mFOMHNwxJbpE7FvKWSFqY7TGE93w+sn?=
- =?us-ascii?Q?KoTfpTNvuwaM+5vjGzcA9LjtmTXS5CMStOay9Y2Ojya5PhXfhyxIqFw4o+1q?=
- =?us-ascii?Q?7amyf2VJu6E4gQaLngObXYneM37vltE5ANUak9MwM25GM7avN41iOAj0KgDP?=
- =?us-ascii?Q?rSVt1zythWBcaYwoDn0XcDojChLYyxDH7LF0kLsPUkyShkbgm+Rz3sJ5Pb9n?=
- =?us-ascii?Q?wP8ZZVHhoh9/5FffdbDDGoc/ziPmdVfv/YhS+r4XdTaGEHhD5Vjyrlk/tCv5?=
- =?us-ascii?Q?dB8han8hhhspL1uRqqj93UFY1EQBMjrlxv03d+9pSBFgBXxFXBDPG+DZ4vXC?=
- =?us-ascii?Q?WgKW4uMnjHRw01Y3ozi8TfWNhd/SwNpWiMvJBKjcqyJSOn9V70yZlRsGC7Xd?=
- =?us-ascii?Q?KmfbBnBsPYrxMt5uHGmQgqIs14Ok1faBhLEHmV+YGpfvZjxzAcn/aLq7Mj0X?=
- =?us-ascii?Q?bYqE+A3ZPVZ4PD8HSSNFYSaWuWuwRZvgGRQQ73+xthkFt4NbdRABm6dxJqG1?=
- =?us-ascii?Q?hlyruxIVqc8wQpxFBBmtbKefrjrhy3TJ1xUUc7hIOW91NSSQ7eUcJNDW0lh3?=
-X-MS-Exchange-AntiSpam-MessageData-1: s0ZLbkEdRuZxvcB+io1WqdDy7eRok/KFsPY=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: baf7aa0b-80b4-4b4b-7389-08df542127d8
-X-MS-Exchange-CrossTenant-AuthSource: AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 05:15:48.9745
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Jyzf+Onv6+iCQwQmv2ePrazQ/URemVZzI2x2RrN5whFopDw/eEGGPbgzc/kkPdHc5hHo8KxK3dEsNnysg0VzfVO+D9Ad9lrKNI31cv0uphs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4P189MB2312
+Content-Transfer-Encoding: 8bit
 
-For connection-oriented messaging, the address types that can be used are
-service addresses or socket addresses on the client side, and service addresses
-or service ranges on the server side.
+From: Mohsin Bashir <hmohsin@meta.com>
 
-However, the current implementation allows a server socket that is neither
-SOCK_STREAM nor SOCK_SEQPACKET to receive a SYN or an implicit connection
-message. This violates the TIPC protocol specification.
+At Meta, we intend to use tc-flower ingress rate limiting to limit the
+ingress rate of containers. Each container has its own IPv6 address,
+and a tc-flower rule on that destination address with a police action
+limits the traffic the NIC delivers to it. This series adds
+tc_flower_police.py, a drv-net test that covers this use case on any
+device that offloads it. The existing police tests either need a switch
+topology, only cover the software action, or are tied to a single
+driver.
 
-The issue can be reproduced as follows:
-1. Run a datagram (connectionless) server that binds to a service range.
-2. Run a connection-oriented client that sends (via sendto()) an implicit
-   connection message to the server.
-3. Read from the server socket. The server still receives the connection
-   message, which is unexpected behavior.
+Patch 1 extends Iperf3Runner to send UDP at a given rate and read the
+results on the receiver. Patches 2-8 cover the offload itself, and the
+last 3 patches check that policing keeps working across channel and ring
+changes and a link flap, and next to ntuple steering and RSS contexts.
 
-Fix this by sending a reject message (TIPC_ERR_NO_PORT) when the server socket
-is neither SOCK_STREAM nor SOCK_SEQPACKET.
+The series was tested on mlx5 (ConnectX-7) in switchdev mode, with
+commit 07d08c5579bc ("net: mlx5: Allow police as the last action of a TC
+rule"). mlx5 does not offload peakrate and overhead and has no ntuple
+filters in switchdev mode, so those tests skip. police_no_leak skips
+because the device accepts all 1025 rules.
 
-Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
-Reported-by: Andrew Stellman <astellman@stellman-greene.com>
-Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
----
-v3:
-- Correct step 2 in production steps in changelog (remove "client that binds
-  to service address").
-- Replace msg_connected(hdr) with msg_is_syn(hdr) and use msg_type(hdr) to
-  get message type in while loop.
+# TAP version 13
+# 1..22
+# ok 1 tc_flower_police.offload_flags
+# ok 2 tc_flower_police.police_no_leak # SKIP Device accepted all 1025 rules, cannot fill it
+# # Unpoliced UDP rate 200 Mbit/s
+# ok 3 tc_flower_police.link_baseline
+# ok 4 tc_flower_police.police_rate
+# ok 5 tc_flower_police.police_isolation
+# ok 6 tc_flower_police.police_dst_prefix
+# ok 7 tc_flower_police.police_params.exceed_pipe
+# ok 8 tc_flower_police.police_params.peakrate # SKIP Not offloaded: Error: mlx5_core: Offload not supported when peakrate/avrate/overhead is configured.
+# ok 9 tc_flower_police.police_params.overhead # SKIP Not offloaded: Error: mlx5_core: Offload not supported when peakrate/avrate/overhead is configured.
+# ok 10 tc_flower_police.police_params.pkts_rate
+# ok 11 tc_flower_police.police_independent
+# ok 12 tc_flower_police.police_shared_action
+# ok 13 tc_flower_police.police_priority.slow_first
+# ok 14 tc_flower_police.police_priority.fast_first
+# ok 15 tc_flower_police.police_delete
+# ok 16 tc_flower_police.police_channels
+# ok 17 tc_flower_police.police_ring_size
+# ok 18 tc_flower_police.police_with_ntuple.ntuple_first # SKIP Device does not support ntuple-filters
+# ok 19 tc_flower_police.police_with_ntuple.police_first # SKIP Device does not support ntuple-filters
+# ok 20 tc_flower_police.police_rss_ctx # SKIP Device does not support ntuple-filters
+# ok 21 tc_flower_police.police_link_flap
+# ok 22 tc_flower_police.police_add_while_down
+# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:6 error:0
+ok 1 selftests: drivers/net/hw: tc_flower_police.py
 
-v2: https://lore.kernel.org/netdev/20261204003240.63452-3-tung.quang.nguyen@est.tech/
+Changes in v2:
+- Patch 3: Update commit message to highlight that the test only catches
+  a leak in the bottleneck resource that limits the number of rules.
+- Patch 6: Drop the plain police rule check after a rejected option,
+  police_rate already covers it.
+- Patch 7: Offer 80% of the police rate per flow in police_shared_action,
+  so that one flow alone cannot reach it. Look for a free police index
+  from 1 up, since some devices use the index as the policer slot.
 
- net/tipc/socket.c | 3 +++
- 1 file changed, 3 insertions(+)
+v1: https://lore.kernel.org/netdev/20261204000521.3396802-1-mohsin.bashr@gmail.com/
 
-diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 4ed895b75bf3..486620193a60 100644
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -2377,8 +2377,11 @@ static void tipc_sk_filter_rcv(struct sock *sk, struct sk_buff *skb,
- 	/* Validate and add to receive buffer if there is space */
- 	while ((skb = __skb_dequeue(&inputq))) {
- 		hdr = buf_msg(skb);
-+		mtyp = msg_type(hdr);
- 		limit = rcvbuf_limit(sk, skb);
- 		if ((sk_conn && !tipc_sk_filter_connect(tsk, skb, xmitq)) ||
-+		    (!sk_conn && msg_is_syn(hdr) &&
-+		    (mtyp == TIPC_NAMED_MSG || mtyp == TIPC_DIRECT_MSG)) ||
- 		    (!sk_conn && msg_connected(hdr)) ||
- 		    (!grp && msg_in_group(hdr)))
- 			err = TIPC_ERR_NO_PORT;
+Mohsin Bashir (11):
+  selftests: drv-net: Iperf3Runner: Support UDP and server side results
+  selftests: drv-net: Add tc-flower police offload test
+  selftests: drv-net: tc_flower_police: Test that rules do not leak
+  selftests: drv-net: tc_flower_police: Test the policed rate and its
+    scope
+  selftests: drv-net: tc_flower_police: Test destination prefix rules
+  selftests: drv-net: tc_flower_police: Test police parameters
+  selftests: drv-net: tc_flower_police: Test multiple policers
+  selftests: drv-net: tc_flower_police: Test rule removal
+  selftests: drv-net: tc_flower_police: Test policing across
+    reconfiguration
+  selftests: drv-net: tc_flower_police: Test policing with ntuple
+    steering
+  selftests: drv-net: tc_flower_police: Test policing with RSS contexts
+
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../drivers/net/hw/lib/py/__init__.py         |   4 +-
+ .../drivers/net/hw/tc_flower_police.py        | 828 ++++++++++++++++++
+ .../selftests/drivers/net/lib/py/load.py      |  49 +-
+ 5 files changed, 869 insertions(+), 15 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+
 -- 
-2.53.0
+2.53.1-Meta
 
