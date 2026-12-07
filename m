@@ -1,52 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677130;
-	b=pWxol9FZmMKujmqOArWOscDkhawGZTSYoa4LYst7DUFYGSSnC87uKLxf/LudJiXCComP
-	 7jbhyybt57/n9ino5WEJp1zdXeih/BgkKmAeyIdhc5mTkQyro9TwVWFwOdoruT+VvPEaB
-	 sKtViwSnD3+a1DJT8qrUgK+dXHjqe2H4q4aTsGlcimNZdGo1B9PctCuuqgQh+lEzXsLOl
-	 v/AwGlf3AkaXM7AWmiQSdbcnp/IDb2chvRFy1XboID6BrM2hrogIk/M+jj3wxobCeh+Hf
-	 xUH7vV598Hai1465Nd6xxpuXSNFCf1mNvSN18fWHlwjawF99kvPtRVsJAZpuMrjRHRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677130;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E3UFfbLz3MdGz14TvAhhu+mNYWD83pEIZAozcta7Hio=;
-	b=FrbPTXpDEFS6SR1phYoIgrnpNqTM6Wwax0uxBukBS8+zLH8LF56BkgxmxjxzDBvzcD+Z
-	 HTJVQU/zEsxeKcLmXtGTHMioC/yJUwwWf0xdsSFb/dK39hNZZDZi06vDHsx3CX/Q2eIDl
-	 /XjDQl/vpwANe3Tz5Ra/kB/VewCzyAK5uIKG7Q7DUFgQnkptMiX4NoVcsjy1mMERTej+K
-	 LUCQ9FuLHH408v8uIkR1nYIXM7dhyQtRAuaUvNZSNPmlqY2E05L0wFkTOOyQFKRlIxO62
-	 BKnMWeVOMVNKoD8Riz+YKwDqCGwVikwEY9dE/ho85XlMgPKrzG9L2TW+sfFB5I/J7TQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=r6J2cPEi;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677144;
+	b=dYzskdzdiVByrUXrR4VEjyNxbuEC/wItlOW+mU2RmwSJoRN7n7S2Sgj/wrtGzfGfTCEu
+	 HSUDH8XTrAZrj2kV4cBjWjO1YVdr4sqbBjlCwOpKrn+RU4lcrjj+lxqD/p5s+pxtA9s+j
+	 NbiexeuaJSY29yZTAfB8/Sr+vpxAjsHv/N7/1u48N6eGZWPtymz2oDqOFAwwg8B4DB50e
+	 slOuNAMYsHhpZzbwt6JUZsq29ej5wRbHioc+bj1cx5xsIS1slN9zQCxEeLE5yyosDA3zt
+	 U0WC3prqn8OFzSMKWi+SPi4rlQL3K+55NNZea9JvL49Eouu6xlLvFHTTyxncIGWnC1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+	b=A0HcPQHUTi7YZ1QE7folr2UxSrBMU22cEVimz+Ozc/h0LPLqkbwyQ0QDdTltY9GYTxG6
+	 Fvk6UVHd2/uG6x3810p7lZgr9bUwoXC+rzQKL8wxIDHAXCBNgwxADnbniPd+MZrGz5f57
+	 1VC1nbQ/r3bzw0ZjEwMb9zP2dyLub0iAQC3UURG1HgbkxayerSAdn0vpwSoVLIAFpt5+T
+	 EusccX82fXW3a83qWQoOyMOZVuw+9G5DuulnogpURhYBaGdq0POMClSJPecUWcUvqKUZA
+	 f58hfAIqgsBawXm01hv/mGt3Etepb5nrZQYREvySa2RMdZygWtr1jKnEIyYY7z2jHkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="C/eKaKF0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5DE606A32D;
-	Mon,  7 Dec 2026 20:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5DE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3306606A336
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3306606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=r6J2cPEi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796677120; bh=OF5HW5oO2HKmQx+M/jvdyDkiAU2wFVCsvdX7LDFLp5o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=r6J2cPEipTltGEW44GqFxXqc4gY9SqAT4S1AJbx/rGd1CXHzcXYv7S++CeDvBQpcz
-	 pLreBiGh2UUjJCJJ9Xnsu6Q/uJ3jWv0DTmF++N4aO+PAGwnyGH52AdhPkcfb+cfmv4
-	 6nViZiOLI/WzDaUDvanM4DT2Q+IL7SQ8k9amEryd5RmcVOxE2++2aFjre0XhVt0aS+
-	 VqJrXMmLoA1EKrAQUgcqFltwz7CMpOKTyA5IDADJzjIjyrh8qd++diHwvoCWtKE9te
-	 vL0VZCwR13CFy+o67BS2KwmUYoK+qdt0xs5bfywj7X5Gc6RuRDIk+NEjHcFfnJvKWw
-	 gGTCjjgRnSB5g==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 6D27444C0BCF;
-	Mon,  7 Dec 2026 21:58:38 +0100 (CET)
-Message-ID: <8bed926a-ec78-49be-918c-10035f58763a@corp.free.fr>
-Date: Mon, 7 Dec 2026 21:58:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=C/eKaKF0
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so143728b3a.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:59:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796677143; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bfrh7fbzP0M4dKjM2ehvXeFlqn9ktsCZPKiR+FYwrKGOSaqe7gCFFdtl+8dISSTLOP
+         syCsBkel2A8Rk/emB4zMSzNuFlfn7B7PRpb4YSkGoa6ka4iwyDvJ7jy1H5k134zyrWgE
+         A0FTvUSsjR0/1fDvL/qEDbMxNZdzNxYo0dde66VnEaiwK7ZsfHV9SbnKLv9Bdd6bqyqa
+         7unUPymXqy4L90NyaH966dHMiCyXxSsA3prhn/zKU5SLnWtaOFIoyREtSSobXlEwjn0x
+         jcJ3Kl6XS2SXNbfsWHFihEO5wzPLI1/4wkmKD7cs+47nbJqKioNfBeqOmxK46KDmnDE4
+         MxGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        fh=cratTlmtKiV6ivlAtTt3eoOs1GC8nliRZHUFqWU3Mkg=;
+        b=O1i/+J3r3KT3ET6tBmixm1RYoLSFzPiH0G5O685AEMjoKGenn0tQ2grNIekNj7nBw7
+         qowdwOjxTwqBKxvxuHV+/niBqBpNw3c22bLCYFW7LcSHWIEdZXm1qqcBhfgM/H0DyII0
+         PnB+KB9X86jdVScTKvcuUThhhyqMpn66uhzwsKREpTJzMYaJRQOMAI/AGN2AKjCOoUgC
+         fEgf/nAnUCkiqwtY9FFL5d3BzjSaGBwzApW7Ggv1sBRkRHnqdVBki/YNdFraw9Na1fsd
+         igSSoB+NlTOWvhRZkxo/Ewc+ayhnNEAQGrUrn5qNf8NXVth45KcC6SUXTYR4f+bHTXxo
+         xa4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796677143; x=1797281943; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        b=C/eKaKF009PYfWgucZM/ZwTZniF5/3UDTCG7jgaKug49ODZQSdFfrfwFjFM+8y0NbB
+         XAgQEi6YRMEecQFpMxsuNv1uNAD27WuGboy+fLyhnaxC6CTSt8d3GcVflzdaCF4tcGj0
+         TGlmg0U6CSdIgMuoSm0RQiyu2PrNoT6M9C4bJD57zUC7pWuVjKNkKHU2pW5rVUHPjnqD
+         Lr8vmDLIPzQvW8zKx4c+VCDPPUXoIwhn0QlnaEWygt/FIquNVpSgYhGXZuvNGEqdUqE2
+         vPEE2yWBcl+BjcwZ4zsduQltIz1cII4RFkIQv37Z4V6jlaXnoDu8OOpjYi/+8/b08xFA
+         gkkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677143; x=1797281943;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        b=Rb8z955VE+bm6cH7aC8F9VD+gsEDxS6K5yeH/Ar9j62zXTmx9emUi92YIz6GmRuaQP
+         ygEKWSZL0Qcz0OqLifY44zQPI4pSRwJVAX2XcD1FbjivCIAmrfDt0ECK9L/A9YVwXeJC
+         G4jDsQjxgGKGVXEKgPZLQe58zGOYzgYewGaSMEqnbVIy/BrKxdcbd/hQkCx+p91lG9N9
+         GbhDTFvZZIn1PF5oYOHBHiW3I1hnZNw/6yAPO64l7M1U/EgScmecXL55aSFlAwnD8J6g
+         rcjnfia41pcDhOqNYgkShe8RN6xWYOgdwMeQCS1y6ZEKwkF0breiPy087XTbpI8qsJEK
+         GfTw==
+X-Forwarded-Encrypted: i=1; AL+hErEP5m8/VpBWSTkdJQkwl/z9AAhBhiThwZ2WJxvUNDSkrVn91z9kHn22tUvn0stEWBBn6sz9iN0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBXuRZEDPVpah3wkPz9oCdkTEPE/aZwvUVa+dhJl31hKnyuEwr
+	0XNFUyoSsnoG9xXMYbG8jqsjjHIdl0q8KBB2Gej2Hr+AmA2af/Jt3CuY6nlIZUL/F5z2daHeu/Z
+	1mwvi5BClJXfkZM5xiNP0qrRJ4vUMiO0pB+QR08ov
+X-Gm-Gg: AZFdTZc/selXxXzZ3d06SBDbz0dKPetJNeOaa47yu1FD1KmxPIBCE6RwB/CfnjaJnuW
+	LzXGnZ+gy5gbzV7iQAu9mjuKNkfrdR3iEG15h1QDo1sdwOpTVWPPoe59rGdQ/NdKQgEy+yEdagw
+	kD3ykgIJ+dmPm/1N7Fq9RCoQYgMBj2z5C0glAbuKQQ1S9aXljeb3d3tWKtZFv95edXFwMHGp1Mi
+	GBgaF+n0N8j3pJHXue8LuVN9AFGm2+UU+0RDEVFO/ejAC2gKtjIhBGG6qUbqUpJ+Yp/AtC7cKd2
+	AoalVlh0JDrZAgRh6IzjqVHsNyHgcSOIUlpNe7eG0av2Pap7QY1okusiS+HH+fQbRJZCFzbhb1B
+	qI0G4zcl8v+RJQ7CZy2sCf7i46W0yN8MYirZfHHyPpIniB59yVa6svRBrPvKF8qrifgN1
+X-Received: by 2002:a05:6a00:4c13:b0:8c6:37f1:16cb with SMTP id
+ d2e1a72fcca58-8e3a07cef35mr411739b3a.47.1796677143116; Mon, 07 Dec 2026
+ 12:59:03 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,69 +104,181 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next V5 1/7] net/mlx5e: Generalize TC <-> IPsec mutual
- exclusion
-To: Cosmin Ratiu <cratiu@nvidia.com>,
- "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
- "edumazet@kernel.org" <edumazet@kernel.org>, Tariq Toukan
- <tariqt@nvidia.com>, "davem@davemloft.net" <davem@davemloft.net>,
- "sd@queasysnail.net" <sd@queasysnail.net>,
- "willemb@google.com" <willemb@google.com>,
- "pabeni@redhat.com" <pabeni@redhat.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "kuba@kernel.org" <kuba@kernel.org>
-Cc: "parri.andrea@gmail.com" <parri.andrea@gmail.com>,
- "doruk@0sec.ai" <doruk@0sec.ai>, Boris Pismenny <borisp@nvidia.com>,
- "daniel.zahka@gmail.com" <daniel.zahka@gmail.com>,
- Jianbo Liu <jianbol@nvidia.com>,
- "davem@davem-thinkpadp1gen8.ibmlond.csb"
- <davem@davem-thinkpadp1gen8.ibmlond.csb>,
- "ralf@mandelbit.com" <ralf@mandelbit.com>, "leon@kernel.org"
- <leon@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "joasantonio108@gmail.com" <joasantonio108@gmail.com>,
- "linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
- Dragos Tatulea <dtatulea@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- "lcy8047@gmail.com" <lcy8047@gmail.com>, Mark Bloch <mbloch@nvidia.com>,
- "horms@kernel.org" <horms@kernel.org>, Saeed Mahameed <saeedm@nvidia.com>,
- "aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
- Gal Pressman <gal@nvidia.com>, Patrisious Haddad <phaddad@nvidia.com>
-References: <20261129120331.1910180-1-tariqt@nvidia.com>
- <20261129120331.1910180-2-tariqt@nvidia.com>
- <fa2825eb-5e1e-4028-8a2d-8e877449d4d4@corp.free.fr>
- <64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <64935ec449f56b584c3c0a968b13fd019291b51c.camel@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
+ <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+ <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com> <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
+In-Reply-To: <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 7 Dec 2026 15:58:51 -0500
+X-Gm-Features: Aa3M54pV3H5V0NEvtzLfwkWlIWSsr14EgGz2wLOxpw6LEHhmQDN6b_XEeNHOFQ8
+Message-ID: <CAHC9VhTQmHQ7jaEKzaUG5fAeQNQZaqsxjt=A7OcVUXNqw7enKg@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
+	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
+	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 7, 2026 at 8:21=E2=80=AFAM Christian Brauner <brauner@kernel.or=
+g> wrote:
+> On Sun, Dec 06, 2026 at 09:28:57AM -0500, Paul Moore wrote:
+> > On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kerne=
+l.org> wrote:
+> > > On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
+> > > > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.c=
+om> wrote:
+> > > > > What has been changed then ?  Any context ?
+> > >
+> > > What I objected to last year was that
+> > >
+> > > a) only having lsm support wasn't good enough. We also needed to be a=
+ble
+> > >    to turn this off completely without it.
+> > > b) fds cannot magically disappear or the fd list cut short as this
+> > >    messes up the order. With -EBADF in the slot, an opt-in and a flag
+> > >    the order is fine and it's transparent.
+> > >
+> > > > bpf lsm can do a part of this filtering already:
+> > > >
+> > > >   hook                 runs in  socket types      limit
+> > > >   -------------------  -------  ----------------  -----------------=
+-------
+> > > >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of th=
+e skb
+> > > >   file_receive         recvmsg  all               final fput() in r=
+eceiver
+> > > >
+> > > > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
+> > > > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
+> > > > unix_stream_sendmsg() has no such hook.
+> > >
+> > > We woulde us it in at a bunch of cases. Two immediate ones that we
+> > > already tried writing:
+> > >
+> > > (1) System services that have to accept fds from unprivileged peers
+> > >     but must never end up holding certain types of files. FUSE files =
+are
+> > >     an obvious example but there's an a lot more.
+> > >
+> > >     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
+> > >     Filtering in recvmsg() doesn't help either because by then the
+> > >     receiver may hold the last reference and has to put it.
+> > >
+> > > (2) Request filtering. A service is sent sockets or pidfds with xattr=
+s
+> > >     set on them and wants to reject the ones for requests it doesn't
+> > >     want to handle based on those xattrs (they can be read locklessly=
+).
+> > >
+> > > sk_filter() is a good place:
+> > >
+> > > * we're in the sender's context
+> > > * we know the receiver
+> > > * the files haven't been queued yet
+> > >
+> > > The crucial part for is that a file we reject is dropped right there =
+and
+> > > never makes it to the receiver otherwise the receiver will be
+> > > responsible for cleaning it up which can be abused for a targeted DOS=
+.
+> > >
+> > > So file_receive() doesn't work for this. socket_sock_rcv_skb throws o=
+ut
+> > > the whole skb so it doesn't work either. We need to be able to filter
+> > > for fds we expect and want.
+> > >
+> > > The receive side has most of the pieces already since we did a lot of
+> > > work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that a=
+n
+> > > LSM denies in recvmsg() keeps its slot and gets the errno instead of
+> > > truncating the array naturally preserving the order and thus allowing
+> > > very targeted drops while leaving the array itself alone.
+> > >
+> > > So what we need is:
+> > >
+> > > * a per-file verdict in sendmsg() for all socket types, after
+> > >   unix_scm_to_skb() and before scm_stat_add():
+> > >   - unix_dgram_sendmsg() next to sk_filter()
+> > >   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fd=
+s
+> > >
+> > > * the file needs to be dropped right in sendmsg(). It can never show =
+up
+> > >   in the receive queue, the inflight accounting of the gc graph
+> > >
+> > > * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
+> > >   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC=
+ as
+> > >   that will result in an abort in userspace.
+> > >
+> > > * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them=
+ a
+> > >   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
+> > >
+> > > Given that last time there was opposition to the idea of letting lsms
+> > > modify data there's no need to pursue an lsm implementation.
+> >
+> > While removing a portion of the data passed, e.g. dropping a passed
+> > file descriptor, isn't something we want to support in the LSM layer,
+> > but reassigning a file descriptor to a null/dummy/EBADF/etc. file
+> > based on a security configuration is reasonable for a LSM and
+> > something at least two of the LSMs do today; albeit not quite as
+> > needed/described above, but I see no reason why that couldn't be
+> > added.
+>
+> Silently dup()ing the file descriptor to /dev/null like selinux does
+> during exec is not enough and it's also a cause for subtle data bugs.
+> The reason selinux can't do this during exec is that it is not ok to
+> just silently lose a file descriptor so dup()-ing to /dev/null is the
+> best shot.
+>
+> For SCM_RIGHTS it is the correct behavior though because the caller can
+> learn at _receive time_ what fds were dropped. It must inspect the
+> array. After exec you cannot require a task to re-evaluate it's
+> non-cloexec file descriptors.
+>
+> So for SCM_RIGHTS dup()-ing the fd to something else is worse because
+> instead of the other side immediately realizing that a file descriptor
+> didn't get sent it will end up using a file descriptor that is a sink
+> potentially dumping a bunch of important data into /dev/null without
+> ever realizing that.
+>
+> So we want to keep the array in tact, inform the other side that fds
+> were dropped and raising -EBADF in the position in the array. If that's
+> acceptable that's great, if not then that's also ok and then we can
+> proceed with a bpf only solution.
 
+I only mentioned the existing AppArmor and SELinux fd dup'ing to show
+that there is precedent for the LSM manipulating the file descriptors.
+As I mentioned, the existing manipulation isn't quite the same as what
+you are describing here, but I still believe there is broad precedent,
+and I don't have a problem supporting that in the LSM.
 
-On 12/7/26 3:58 PM, Cosmin Ratiu wrote:
-> But if you look closely, in switchdev mode, the flow_tag isn't set by
-> IPsec (there's a rx != ipsec->rx_esw in patch 6 of this series),
-> there's no PSP nor MACsec in switchdev mode, so the original
-> restriction could be relaxed to allow IPsec and TC to coexist in the
-> FDB domain.
-> 
-> But that is a separate change. You are welcome to submit those patches
-> if you want, I can help reviewing them. But please don't make rule
-> behavior conditional from skip_sw - treat that as an optimization, not
-> as a condition for changing behavior.
+As far as the SCM_RIGHTS fd passing access control is concerned, from
+a LSM perspective it would be preferable if the -EBADF fd substitution
+was done in the socket/SCM code based on a decision made in the LSM
+hook as opposed to the individual LSM hook callbacks being responsible
+for the substitution.  Not only does this ensure a consistent behavior
+for blocking the passing of SCM_RIGHTS fds, it also opens the door to
+granting visibility of the SCM_RIGHTS fds to all the enabled LSMs who
+want it (of course this would require the hook to behave slightly
+differently than the typical fail-fast behavior seen in most hooks).
 
-Thank you for your reply Cosmin.
+However, if there is no general agreement on how to handle the
+rejection of a SCM_RIGHTS fd, e.g. -EBADF, then we would have to move
+that code into the LSMs.  I tend to believe that would not be the best
+approach, but in this particular case it isn't something I feel strong
+enough about to raise an objection.
 
-will try to adapt our current code and submit it to you.
-
-I will send you off-list current code status my side, in fact we are 
-running a patchset to make it work in NIC mode too, by introducing a 
-post-decrypt chain in order for tc to match rules and keep the same 
-order as FDB doamin (and tc sw filter) (a recirculation mechanism has 
-been introduced earlier for RSS, Jianbo if I remind, I plugged the 
-post-decrypt chain here).
-
-
-Thanks,
--- Alexandre
+--=20
+paul-moore.com
