@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674674;
-	b=NoSobJ1Oos04gnsOU/S1/g9xxNBzcVCSSkNgG9/WUko/zO1xKts5yYaFf6EBIRvP6i9s
-	 u9NJpFgcuxRaztw5b1kP78AcTSIovQbVZqolPZKtazaINEX/Z2TmBM6bqS23JyUlys1ug
-	 QeC3AfDJl1LScBIsx8QwQxwpUD6+z2O8WKTuM0gX/M05tml/GVV/ZpVx42ym5hNbMNCBh
-	 u9V3wgjhh35gCDVJeyAu6YdXQdlyhmQNJuXSCSZz2Ess/svXapEZBer6IcDzWSfcJVoIc
-	 Md0SaLZhNBQnGRsChCMZfp0SBfd+bLaNd9wLNzHBc+HCUMG/VkzBqRzizevL0CLP8jw==
+	t=1796674832;
+	b=3CHzHUA4VNj+JvgNk1Hk7O0ePudxFgFn5JzrvqmmZ/3+7NrD7RdfMtiuR62hrzYysY+g
+	 4z9niLJsBDOs5aGfpmZ5OtFmqjSfO1lifxp+s4rb6/fvkFKjvmhQforL0TYfdQUGUyjdV
+	 Mr00q46XYYEdYS8raiyscvcdxBy4fIcrFUsyUt6TYDo+nEYf61bCWESPIpizoUZ6tnuDS
+	 b3iLQF5ld4nbxNF9bTHPyyMQLPpomEkUbOFpDVXRkhEHcKToPGfD9iu49YiTTv1+ZEKf2
+	 dqbJals0rlZo4B5kfNN5WPsUtXQsIhdGBHCeDjzYrNj10RwTmy/EDobWLFHwWj+sVLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-	b=0Amf2uvSV/M0B9ZEn0ePfhnm24dsan4RRUysPWAWw54/d0BAkeSxtyHZ3SssNwpHkiaA
-	 sov62XjRZ78A87uIICDRGN6x2k+cAXPTitHoYa3PHnavHncTTl/Oa6e8PLHNYuGhLXVCf
-	 M0PVdtQTePgTVtD1IqtETwsgs4GwKsJgFzHzaMN49UXyjQt9J4iIdOQUkGcQMbF7D9t5n
-	 bS+pgj5Bv7yGw4SmWIEwiYvY7CWd2vFh9qZjpXS+BL2p6GCSDCCOM5HvfH0kie8WZy8VP
-	 l4dgHIHLF3c3Z5kMmk7sZKzbyd+GS9pdEfSKvzre9tFVt2qzJEHISmCnnN76tXdNMtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674832;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g1CeznbmZqKIiXakwSMsMRRuIBqJGQQ84O6lfNWvyOg=;
+	b=iAgEJmYXIGVY/RQRPI7vfUQZGQkVU8sw809iLJq1Fd3VL6YD735uJ2g6SNMut1JJ2qnK
+	 m6GR4mytc2t6sVYBEnjxWdK49+ASoCZoWW3DNGRMSxXvS/18bjvFvyvehIB9CiJGnLuSb
+	 4EajwZGIobcXn7FYyBcjVr+7tL9W/9zEnwEvFra7BcjOxz2G1MMNKnHPtLI26/mFZ93Yl
+	 7o3Vc70D/JodOpKCq8txOyjnlcY2bLOAH5d8CttIiMIGfEixnVsvtX88wpGJRxPHzXbf0
+	 WMGJd9gY/cXK2K+4b9UwbSTNByxSgyXm8Il3QGf7aymkR74EYlhXEBfuZvzuH3R300w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=GRD5EH2K;
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1f6KTo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18994606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:17:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18994606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DBB606A31C;
+	Mon,  7 Dec 2026 20:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=GRD5EH2K
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71bb0f27587so2301319eaf.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:17:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796674673; x=1797279473; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-        b=GRD5EH2K3iwuk7pwF6tnihkY8lwLvEM1VFhjkP62LUZfBqdRV24byg5oB+hSavVzG8
-         tB0ZJOETnBne70HyVp6R0yneRgYEPl7CPOkY+01RoL+ofev13hyP2mfK/5znr9D3mAZ+
-         RPrSENibWg36b8GZ2ZzR7bnYFNuNB7K9LGMUM8bKgn6gxpLpRwbcvi5l4KdhLx/9ZZAb
-         yW8g6qTdSGvY5XevfC4oxa0FTgln+ueoxjXkwD1NPwv6RjyOexhco2wt0OaXuYE5TdGO
-         8muHotQpj6kRsFbbcnig/RN8UPyf7JlvzhOsJqBCTuJct3Mb6eam2mK7Qf/81r+96o8f
-         nFGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674673; x=1797279473;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ajScTwqwSb5CNhPmz1kQVAHIf14P2fL7Eq4jHGYM3I=;
-        b=ReOCqxbOC09NLKfBME3CpSfq9GLtkQzsTwmurUAxPqCEvvO8HTJWwdxJipGwYaNTMA
-         grnuQUsj4LBAcZtmg5T+dNICyUAmWQRPedS13qnyEa0bGPQCGQ9kr8/54C4QFVnvX+EJ
-         uy+kZ4UUaDEMDIv+e+MkRUhwnlFSShCqlhhH/7WaNRKTmm8Yg2LpiL5HpoSUBqWlPxRA
-         2m0E1cbt32KVCV/IDP0pFEVoCAfwui5uu+u+ryeR1ucmGfuylOX1/dR5x7VLwEH82aJX
-         MzPIwz4jtnApK+l54qsiM3UpORJp1+ESmjh4jQrGxCQS/oZM4SI9AWHhrICxL4+MV2i3
-         7zlQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0ou5wYmtyC5gdXtsAuw1qAVc513NiYOVH+6T+IKqtb+/fR47lRm5sa9l1waGEGT7jBKYu7T0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RDwy7YQG1ybtjAEzUWmPru4id21bNdLI051/IMwoW0qAND5Om
-	4o5aL1ZarXk0hc8/C65nqAUyAWIyT9E3kqyfHco7Q0VyX+yI0O4ZyIrSyHNIQVoos5E=
-X-Gm-Gg: AZFdTZd7dV7RZZUPhvfh3h1XAmQws62MNWmCJWSCIEX/Xa52wCasQfDMqZPsq26qxtR
-	1sM4XYVTZKu0YxDsMMUbnwNLd1WVEf9jLAwx4qxMQH5LKuTA1o66lpfcHFmLGVes4pulIpzkLhX
-	U/HC/WPVD4E+80qrgmb9w7lBVsxemleR7CuVq9MDK/mtGAILrvY1wTVkKQtUIcly4lUVZv8N79q
-	rqf1w8WyVTmTAn5iiBlJ/pkF9FbNXOJwCmSnufETPZjDi2CCk/77Ne5HKbR/sbXUf2zaMq1yrPQ
-	mLr0N4d7TtT+hCiTSxWBoQ1XvgXLP6HvVp65aHkceqbbO+iCo7kx2CTB2ZpOYJ6TOumXZQLWLJ1
-	Zr83y5kDnS3FiUErXDbnifKOB6csySy0rMcq/5Td0Nd0SYq0rhG/8HsbWYNXtTB3t8bpwBvByIs
-	qOaSpY/t+f0p+pVjYQYkmHW9W44/wMp+Ug+uKALCxbPc5t9TReh/AzwvqzEsWrWyywwCqetEQg5
-	ZJR53vxYPMuM7v5okpPhidwiHkCm1IJXaJp6lIp4TyI98QjCP6hLemKfNFngwnLiM/WXRAy53fN
-	gAjzQvPMEcjWf7D9ADTDPwP4/6JkrxD6
-X-Received: by 2002:a05:6820:8917:b0:71a:e4a8:bed3 with SMTP id 006d021491bc7-71bf22c12a8mr7259674eaf.77.1796674672937;
-        Mon, 07 Dec 2026 12:17:52 -0800 (PST)
-Received: from 20HS2G4 ([2a09:bac6:bf21:3064::4d2:5e])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beee02c30sm10980890eaf.0.2026.12.07.12.17.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:17:52 -0800 (PST)
-Date: Mon, 7 Dec 2026 14:17:49 -0600
-From: Chris Arges <carges@cloudflare.com>
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Paulos Yibelo <habte.yibelo@gmail.com>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	virtualization@lists.linux.dev, linux-um@lists.infradead.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH RFC net v12 0/7] more virtio-net csum hardening
-Message-ID: <axcTz7ExI5fDrrwi@20HS2G4>
-References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1f6KTo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F171F0093B;
+	Mon,  7 Dec 2026 20:20:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796674831;
+	bh=g1CeznbmZqKIiXakwSMsMRRuIBqJGQQ84O6lfNWvyOg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CS1f6KTov0JfB8RIFLoDslFYy4T9PyzLSB8+TcDCKKwmpsp3KZHuZpEByJg1k63S6
+	 +9ZrAtfRLNhvEYgH+SPqbugJoUQrs9ci6s2DIZqYg+YEv86CkTM+X/2VZnjJljZwcG
+	 gHet5NOzBLp5B9G3uOC0FHze60vXI6ogf6Uv2ixChhx3IaUUUh6NCei3+cb5pxztPv
+	 zOILUAwGQ6/hNjX6rbixDRedWaSjJZ+kz8CyhYKkoy7Bs5YjWBuC5H6zBAnbgyN6rY
+	 FIlb8cQSD6RIj4CefTTIHKvFF1sYpBw6/AeG2g0cPxUmePg83BTR/to+WdRAeuaEMa
+	 M8iWdjyWqDcZg==
+Date: Mon, 7 Dec 2026 20:20:25 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Russell King <linux@armlinux.org.uk>,
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Broadcom BCMBCA
+ SYSTEMPORT
+Message-ID: <20261207-sagging-clarify-6be52e1684f7@spud>
+References: <20261206193516.136771-1-wafgo01@gmail.com>
+ <20261206193516.136771-2-wafgo01@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,68 +71,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="/dTXwdxCCsw+FgaI"
+Content-Disposition: inline
+In-Reply-To: <20261206193516.136771-2-wafgo01@gmail.com>
+
+--/dTXwdxCCsw+FgaI
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-08 01:34:20, Showta Ishizaki wrote:
-> Michael's series again, now v12. Patches 1-4 and 6 are his; patches 5
-> and 7 are mine. v11 did not link with CONFIG_PACKET=m, sorry about
-> that. The other changes come from Sashiko's review of v11.
-> 
-> Changes since v11:
-> - Rebased on net 6902a2bb708c. 7ea2308ccebc changed the conditions
->   around the two pskb_trim() calls that patch 2 moves.
-> - Patch 4: has_eth compares header_ops->parse_protocol with
->   eth_header_parse_protocol(). eth_header_ops is not exported.
-> - Patch 4: skb->protocol is put back when validation fails. On an
->   IFF_TUN device, a frame with proto 0 in the packet info header that
->   failed validation went on as ETH_P_IP.
-> - Patch 4: af_packet reads dev->header_ops and dev->type once.
-> - Patch 4: on a device whose link layer header is not Ethernet,
->   AF_PACKET no longer validates; the checksum is completed and GSO is
->   dropped. On an NBMA ipgre device the sender writes the template the
->   outer IP header is built from, and a frame that validated as IPv4/UDP
->   left as another IP protocol, still CHECKSUM_PARTIAL.
-> - Patch 5: with an odd number of bytes between the outer UDP header and
->   the inner transport header, or with padding behind the datagram,
->   lco_csum() gave a wrong outer checksum. The inner checksum is
->   completed then, and the outer one summed in full. A UDP length that
->   does not fit the frame is refused on both paths.
-> - Patch 5: with a Routing header in the outer IPv6 header, the
->   pseudo-header takes the final destination from it (RFC 8200, 8.1).
->   Type 2 and segment routing headers are read; a packet with another
->   type is dropped, where it used to leave with a wrong checksum.
-> - Patch 6: the netns is read under RCU.
-> - Patch 7 is new. The validation dropped GSO packets with NSH in front
->   of the IP header, and tools/testing/selftests/net/nsh_gso.sh sent
->   nothing. It is a separate patch so that it is easy to drop, or to
->   fold into patch 4.
-> 
-> I replied to Sashiko with what I measured for each finding, and why
-> some are left as they are.
-> 
-> The two issues Michael listed as open in v7 are still open, hence the
-> RFC: the inner packet of a tunnel can have a valid header at
-> inner_nh_offset that overlaps the real transport header, and completing
-> the checksum at input breaks nf/BPF programs that edit the payload and
-> rely on CHECKSUM_PARTIAL.
-> 
-> For the bot that asked on v10 and v11: the issue is not theoretical.
-> It was reported by Paulos Yibelo, with more variants from the people
-> credited in patch 4. Injecting, through a tap with a virtio_net_hdr, a
-> frame whose csum_start and csum_offset point away from the transport
-> checksum, a kprobe on __dev_queue_xmit() showed the skb still
-> CHECKSUM_PARTIAL with csum_start inside the payload.
-> 
-> I ran the checks from v9 to v11 and the new ones on the base, on v11
-> rebased and on v12, in a VM. Apart from the changes above, the only
-> difference between v11 and v12 is that a tagged frame that fails
-> validation on a vlan device now leaves with the skb->protocol it has
-> without the series. nsh_gso.sh passes with patch 7. The um vector
-> driver builds at each patch with W=1; I did not run it.
->
+On Sun, Dec 06, 2026 at 08:35:15PM +0100, Wadim Mueller wrote:
+> Add binding for the SYSTEMPORT Ethernet controller in BCM47622 family
+> SoCs. It uses the same UniMAC as brcm,systemport but the DMA engine is
+> different, so it is not compatible.
+>=20
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  .../net/brcm,bcm47622-systemport.yaml         | 81 +++++++++++++++++++
+>  1 file changed, 81 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-s=
+ystemport.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systempo=
+rt.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.ya=
+ml
+> new file mode 100644
+> index 000000000000..ab489ec1a6ef
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> @@ -0,0 +1,81 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
+> +
+> +maintainers:
+> +  - Wadim Mueller <wafgo01@gmail.com>
+> +
+> +description:
+> +  SYSTEMPORT Ethernet controller in BCM47622 family SoCs (e.g. BCM6755).
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
 
-Tested patches on an x86-64 system. This mitigates test-cases I have.
-I did not test the UM or little-endian patches, for the others:
-Tested-By: Chris Arges <carges@cloudflare.com>
+Not too keen on the familial compatible here, without any soc-specific
+ones because it seems like they have different features depending on
+device? At least, that's the only logic explanation I can come up with
+for why the number of interrupts varies.
+
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    minItems: 2
+> +    items:
+> +      - description: INTRL2_0 interrupt controller output
+> +      - description: INTRL2_1 interrupt controller output
+> +      - description: INTRL2_2 interrupt controller output
+> +      - description: INTRL2_3 interrupt controller output
+> +      - description: INTRL2_4 interrupt controller output
+
+These descriptions are odd. Why are the inputs to this device named
+after the output port for the controller? Why are they not named after
+their functions, like I assume WoL is?
+
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+> +      - description: Wake-on-LAN (MPD) interrupt
+> +
+> +  interrupt-names:
+> +    minItems: 2
+> +    items:
+> +      - const: intrl2-0
+> +      - const: intrl2-1
+> +      - const: intrl2-2
+> +      - const: intrl2-3
+> +      - const: intrl2-4
+> +      - const: wol
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - phy-mode
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    ethernet@80400000 {
+> +        compatible =3D "brcm,bcm47622-systemport";
+> +        reg =3D <0x80400000 0x10000>;
+> +        interrupts =3D <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names =3D "intrl2-0", "intrl2-1", "intrl2-2", "intrl2-=
+3",
+> +                          "intrl2-4", "wol";
+> +        phy-handle =3D <&phy8>;
+> +        phy-mode =3D "internal";
+> +    };
+> +
+> +    mdio {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        phy8: ethernet-phy@8 {
+> +            reg =3D <8>;
+> +        };
+> +    };
+> --=20
+> 2.56.1
+>=20
+
+--/dTXwdxCCsw+FgaI
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcVCQAKCRB4tDGHoIJi
+0jJ7AQD+v5rEtXtR7MLAsMtQBHv9tZcgprKGYq75ZMykIZG0NgEA6VOtC2TsODhE
+MQIkYBJUWXrFIfDEte8SJ9/dDqj/Egc=
+=uhcI
+-----END PGP SIGNATURE-----
+
+--/dTXwdxCCsw+FgaI--
