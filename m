@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652783;
-	b=l7hj0G3S0MFSOGJ2rUJyiBsoxZRxN6ZUbLnnmEQ9TPmrO4ntYexjbwo2Ai5Rf9TY75QN
-	 SG69hz5fx7GvLyXm2e949HeETYHZtIA8K9vaDcaDgtNTifudJFgQ6rmvxLmiP0sENBkWa
-	 puLLZENIoi+gFjb6u1nn0xAI7E7SKDNjGdOS7tuyzxTpRsRZeG/snydYA5ncKiG82c3EJ
-	 A2lO+us/3zq+ueFCrjXQz+dwoLLkfRgz2YAvJh/mO5TtZl9TLZgH6vzLzzPXTJ5nafDpL
-	 +CruRPCiqW+8Hakrrvu25CkfXOhhQKUZ5qB1gEByx7LKBf7kBoqAF2I1SsBWISO007A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652783;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
-	b=aOB2ApPqLI/HWUVras/09JlUM0C9cwbYpBLUfOE58GVLVEVP+obzXwsp0+DZlIjYm2ie
-	 sc2PLEiFyy8mtkV/M8UlB8yxYo78UMtgB5wL1jzRHXGt0LKt29BYZs5L6G6aJu5kJ2Qex
-	 j788xCy8NbYvfp+zal/o+Sq5CQmVuNihXs+w9sgONe67PVX756kkJVKRo1rYhHiem0Otp
-	 Akh90am60jOoRv8KqjGDm/tZHE9+sWDY7axa1/GSx67l1vXeZvnAu107v3VaXmbqfriVv
-	 5dkwJjbifDQ/qbQvE0FL0Q0KiT9sp5l6BQQVL+doB8f4+44hUY/owHqN0kUWtCaTZvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtxkN4Q+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD2A606A321;
-	Mon,  7 Dec 2026 14:13:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtxkN4Q+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796652783;
-	b=G1oXxN5zm9EgQIMn/FeVKnv3xRFQLBcRddQexa8H6GcUrT4KPZI54+5fw2vZ+PE9ivCT
-	 Ij/tvSGKmeCripmGNZqGRtWVUnarJHwj2a3v71jsGAeKvYn3s5V8XqREavmF2NTAZPkFT
-	 9MdCFxu9tx7YHICiQp0YLVrhRHDVuBgGE0hfrmF83k9Dv45GBHIqiKbOgP3ocLjncgMYe
-	 RU8a8jk610CpUE7SDtHCFUyCa3gdUUJHVRhp2oPt4y0lfPWgQ12R9AHiTpVGl5Une+xz8
-	 FpbcdCA0Voimocui9jkWZQJLPqXNMeaVME+V1vfeGY1m8NcyPvFSKlIhnW2Y4dHc/Zg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796652783;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
-	b=jSpCoAmmXthEBpCAvDuFYhjxklT0sM4XQFtiLwgRIATMxO5dNzKwvTNZsZHdujQfxrW0
-	 Icbq3OgvGlaQATK+kAYMdts4FhXP2J5D4kze56IvVXbLI6U59WhY3Pf0chCrSsIxEgzHz
-	 3JMvFL4o469AaX75ILpfKKVnDHllXVDc+WWcX6osHMF2Kx3Cx665cgUYpCcnjVmScemAs
-	 8tEFAfagjxPssxTK0UifpzY8LidNptPMvglFhoRaXZPpHRUl9i33Cz4PRvU1cWzaXL/3v
-	 uXzDh2ndIOwP1MNxCsO9Y+zL8Ij2dTv9Kr8pqFNIqqjpy7hcw9uQsrekgD9RTKJQHGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796653037;
+	b=R+O+ktv/9BSFwmRzsqML4sRQGQ/b3VnuQHpOCAHMN9N7F6OBdxnHOHiucUugYfZa1E4s
+	 5jjIk0ZeKux0sKr9lmDc81aKJlnaPNOHF5N9NJhjJ66dUmzNSdDsoYcvJXS7siHUHx0T3
+	 LKdklw5bmrkxs+7zJq0BGvtttbdd0aeXntTKtHJEaCz2dWmHRlawYnReG1zNROqJsRkck
+	 dvh+5t6wEJIB8N1ldDTu/44LJPC8MqxU/q4ig92XFZnRM8M25QqWaO1kqQaY/a2yy9bH+
+	 Oo3+g8fQm/95QG/rJwiOH6y66/LQI26zmzsBoZXxwI3L170RB1ggyRcRxcXRGv1KGeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653037;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+	b=d5fVNFLnsS6KnuTF8enEpklLJPn8mXFmGGAkzliXzdS9ZiJLky5WwAf6a6pSGu8+UtF1
+	 Epeq0kmndtEzi3CX8Q9E5FwhgbpYcQ9n5oDXpRv3uE04NFHnnhiROMMUdguk8I1+kyMKl
+	 jc6zi/zTV2iF6bXjt2x6KGSr2TJ2+ol6ajPU+48zQzvTWWyjjpQQJR7xHfoAMd6DMRgH/
+	 eROatxW/jE86pwXH3jyGLfuzCd6sCxnHW3NcBGIhSAyDGC/QU5hA6HYpnS5/h1/0Aucwg
+	 U/8NbtT9blToVTUgAXRCBhG4D1H+6pM/Y50GsQT9hj+cawoK39FCuLknVUkEntL3OMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A46A81F00A12;
-	Mon,  7 Dec 2026 14:13:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652783;
-	bh=uNlqwsLCB42Kr2vukPN+6VwBIIXwPU5+nbgDgHkJ5+0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AtxkN4Q+jMpKkKuQfaeHi3qu86/BuVwbKieIzMe+lWL2BxymF14owA+G6Dr0qucUw
-	 ZvfcZX7IgaBSoqRmQl3NWc0zQAHgJOa+I9e8cmvqyw0d5u19XAwIGuxsXtaUvtY36V
-	 vEtOe0NdfSuQRQHGoUshqy5b3ojfMQgZCITR+Tn2lKgRzFLpPMD6dVAq3u1Nj5HE2+
-	 3WBLepeqstu+2P0B3G22Qt0yUrXWvTZ7sHjbuZM0L0UX9du2BCc/zK8z0MsKNdWkth
-	 MgSUyuKqvYgjD7vkSsr19hXCJwog3CMH9E5iYRytwtHFLCS8Bhxq5pShEkM1tL2EdJ
-	 5OrfjzuGjU2JA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0343D50D5A;
-	Mon,  7 Dec 2026 14:13:02 +0000 (UTC)
-From: Florent Carli via B4 Relay <devnull+fcarli.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 15:12:39 +0100
-Subject: [PATCH net v2] veth: disable preemption between the NAPI mark and
- its wake-up
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A920606A32F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A920606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=DZYvBHcK
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso144312a91.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:17:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1796653037; x=1797257837; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=DZYvBHcKx778rfFiHXQUaCpX35ZZeapb0m+aHD9zzW263PMoKNxXmIr+tSWsM87PkC
+         qCsDF1LZCXYEMsU1SToEEc5HB1gS1BcZ5k1qfG/YrsGSsFdWqS6rcbDuqrNIH3r2hNMy
+         W7EXPR3+sr0U4vBuD4UN2W4pizSUpnaK8MqGG3puSGFrAojpijHoby2T+KpIR2HDzLCj
+         CkjVIL5eDdM718YgEmbEsF8JPk7D5Kdy+6h1DjohrvAxF+E/2c2oLEbJIIDL+34MtZol
+         O0xYQtn/F54maunkboMBaZgfxPQo0y9TbX+KYhzRtftr9eBBAa0Obytfwz0VzStgb5wJ
+         G6oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796653037; x=1797257837;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ziPYML1Ysxyw+PnMxM3z3MVoiuUX/vcPz096bWt1Ydg=;
+        b=S4bBDhUKChGFVSFdKjd2WzsqD79akbTKxCD2uCooLpgw7nKIJC552nRMe7rbn2VPDl
+         DtLCMUxD7VO4yc978MGSfRJ6gZLmJLVo/ndni3ywL1YQc3ZBdLf1C6Qt9S6xhQQjVNhN
+         Mp4XOkAex+wwQCtjVNEmASUwvE/8ZhM7JBw7T0fnp8+RA07q2l/Un12m89SPFBS2tScV
+         BhYumC/Tb8+H+5iImRE/LMVz10DGtEKC5T0kFW1y3Vu+6bacoKDxcbERejgGg2hJbXvf
+         +fx3C36sWp1fgsQijaOdNDleEjZyJKsrSHPtGN8JFWgCzdzXfY7yysls9XvjpXsn/VAa
+         aIHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGRkOovNziIEaAna1vbJkTeM+4FAo44jXbSLUcQCdlArvaSUavkmkCRBXkSGsEIlMVZIV2FYQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeOVaypi2Ql7ApO5AHXqDYZKIV1rnKthXAXzVtGqNQ746xR1qn
+	d8SOYHNaP0tTGbBxpuS7JXlPupG8be1AT0Z8p05PIv0eifY1IhT1FpXTAMMNEEfUsHg=
+X-Gm-Gg: AZFdTZdJPHCSqYQm8AZwJyvdV4l7wEcA3l7syH0lWZPb+WRtY9FgyX30Tnx4U5I4FLs
+	ufeRE4ufsqdktIE/Pgh3MQf7LCIOD0oBXm2Iw511IwBuAHe+v/QFjnIoCHyWUrTCWxrWexOgisZ
+	ePypc+t7ROIcgPWEM5ViGyLII/UsF4BPnVIJXnP6Ca3WnLHIAASXkm0De6CNL3JUdC0/Oex3B8I
+	Q1OlYEEq30RDGAx9SuCJ/FVKg7SCiDesQIsxWwrTyMqLt1h34JTmG2Agu9ZDdXGXFl+PU3oqBjl
+	+lRDwK8yi+47ZwRiI0C3vyFw3E4h7Mor9ujcxN+e14d9u0xZtLrjw9Spt8qQnLCyz8DlLE/ZycV
+	owpv89IicR/iyIoSkVynV2Wmf1lyK4wdY3XuG4w2OwaQLPfh5Ni6YAAVCiFzSWPMXE/M/VWQ1SK
+	Jm6m9FFVWQdH2sM+KGk0KxpO77YKIhE8Orbfp4pZ76fP/T7sphNEkIxTHbDIiTZXdJY9lhmRkTn
+	IPlEdM0RpcWFfh/JNCkWXn08JSxvTLycy+zZY1gtCPf7VTBQjuUualY8mqtQLDYYHNGeqNdtD9c
+	pbJPriXJMb4taQX7SoCwx4x0u0SMZG7F0ZCV1nq3c3+vUf2meG9mf/6o63uN
+X-Received: by 2002:a17:90b:5607:b0:3ad:5c64:c7a0 with SMTP id 98e67ed59e1d1-3b5e064cb69mr9849513a91.38.1796653036635;
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+Received: from rmustafin-laptop ([118.69.61.65])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm22889307a91.6.2026.12.07.06.17.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:17:16 -0800 (PST)
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Rustam Mustafin <rmustafin@cloudlinux.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
+Date: Mon,  7 Dec 2026 21:17:07 +0700
+Message-ID: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,179 +104,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-veth-napi-rt-v2-1-8f018a24ae21@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANa+FmsC/1WNwQ6CMBBEf4Xs2TVtxSKc/A/DocIWNpFC2qbRE
- P7dpvHi8c1k3uwQyDMF6KodPCUOvLoM6lTBMBs3EfKYGZRQWipxwURxRmc2Rh9R2lY3NzuSNDX
- kyebJ8rvoHuAoQp/DmUNc/adcJFmqn63+tyWJEoV6tkLY5ip0c58Ww6/zsC7QH8fxBbtgtPatA
- AAA
-X-Change-ID: 20261203-veth-napi-rt-1f9678fde1a4
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: netdev@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- bpf@vger.kernel.org, Toshiaki Makita <toshiaki.makita1@gmail.com>, 
- stable@vger.kernel.org, Florent Carli <fcarli@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796652781; l=6661;
- i=fcarli@gmail.com; s=20261204; h=from:subject:message-id;
- bh=c4Sa5LTm2jzU47sJHlTdZa4dts3eBeJXwH2rLP7aLiE=;
- b=k9TrhwWRMqTD0xJgxHvEkKZNbjzA0gHcEWs5upFRuNNkRjs5TyswD+fEjHHGF3v//nfbE9XUR
- zNGaiybxOfmCFa4rYusblalmgFaQlAjLNywpV+68YLCyxi9zh0lQvck
-X-Developer-Key: i=fcarli@gmail.com; a=ed25519;
- pk=LtXAbmnVRRI6IWayDMMvVruZ5HRJ3iDEu1u1zxGXq1Q=
-X-Endpoint-Received: by B4 Relay for fcarli@gmail.com/20261204 with
- auth_id=1740
-X-Original-From: Florent Carli <fcarli@gmail.com>
-Reply-To: fcarli@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Florent Carli <fcarli@gmail.com>
+__xfrm6_output() decides how to report a too big frame by looking at
+its sk argument, but xfrm_local_error() reports to skb->sk and
+dereferences it unchecked.  The two differ for a UDP tunnel: vxlan,
+geneve and other udp_tunnel6_xmit_skb() users pass the tunnel socket as
+sk, while a frame they forward has no skb->sk.  When such a frame takes
+an IPv6 tunnel mode xfrm bundle and exceeds its MTU, xfrm_local_error()
+oopses:
 
-On PREEMPT_RT the callers of __veth_xdp_flush() are preemptible: the
-BH-disabled sections of the transmit path leave preemption enabled
-there. A producer can be preempted after napi_schedule_prep() has
-marked the peer's NAPI as scheduled, before __napi_schedule() wakes it
-up. Every later producer then sees rx_notify_masked or
-NAPI_STATE_SCHED set, queues its packet in the ptr_ring and returns.
-When the peer runs threaded NAPI, its thread then sleeps until the
-preempted producer runs again. The other producers do not block on a
-lock, so priority inheritance cannot shorten the wait.
+  Oops: general protection fault, probably for non-canonical address
+  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+  RIP: 0010:xfrm_local_error+0x92/0x190
+  Call Trace:
+   <IRQ>
+   xfrm6_output+0x599/0xae0
+   udp_tunnel6_xmit_skb+0x713/0xd90
+   vxlan_xmit_one+0x1ebc/0x3490
+   vxlan_xmit+0x1369/0x6540
+   dev_hard_start_xmit+0xe3/0x5b0
+   __dev_queue_xmit+0x18e7/0x3550
+   ip6_output+0x360/0xec0
+   ip6_forward+0x1573/0x35c0
 
-A low priority producer can thus hold the packets of every higher
-priority producer of the same veth for as long as it stays preempted.
-Keeping RT and non-RT traffic on separate interfaces helps and leaves
-a case open: a packet that reaches the veth through the per-CPU backlog
-is transmitted by the task that runs NET_RX on that CPU, which can be
-an ordinary task even when the packet comes from an RT one.
+Commit 1620c88887b1 ("xfrm: Fix the usage of skb->sk") changed both the
+IPV6_DONTFRAG test and the local error test from skb->sk to sk.  Test
+skb_to_full_sk(skb) in both, as xfrm6_tunnel_check_size() does.
 
-We traced this on a real machine, with periodic packets delivered
-through a veth whose peer runs threaded NAPI to a real-time reader on
-an isolated CPU, and a nice 19 test sender: the sender was preempted
-for 4.33 ms, the peer's NAPI thread was not woken during that time,
-then was woken 4 us after the sender ran again and polled 23 packets at
-once.
+A frame without a socket then goes to ip6_fragment(), which sends an
+ICMPv6 Packet Too Big, also when the tunnel socket sets IPV6_DONTFRAG,
+where it was dropped silently.  For callers that pass a NULL sk, such as
+ip6_tunnel, the error goes to skb->sk again, as before 1620c88887b1, and
+a request or timewait socket that vrf passes as sk is no longer read as
+a full socket.
 
-Mark and wake with preemption disabled. preempt_disable_nested() does
-it on PREEMPT_RT only; elsewhere the callers already run with BH, and
-so preemption, disabled. __napi_schedule() takes raw locks only and
-masks interrupts itself, so it is fine to call with preemption
-disabled on PREEMPT_RT.
+Found by an AI code review agent. Reproduced on an unmodified kernel
+under KASAN with a frame forwarded through vxlan over an IPv6 ESP
+tunnel, and verified in virtme-ng; the xfrm selftests pass.
 
-This covers threaded NAPI. Without it, __napi_schedule() leaves the
-poll to the softirq of the producer's CPU, which normally runs when the
-producer leaves its BH-disabled section: a preemption anywhere in that
-section can still hold the packets of the other producers.
-
-Reproducer, in a PREEMPT_RT guest of this tree (4 vCPUs, each on its
-own host CPU): a veth pair, the peer with GRO on and threaded NAPI,
-its thread SCHED_FIFO 50 on CPU 2; a SCHED_FIFO 50 task sends a
-timestamped packet every 250 us from CPU 1; a nice 19 task sends
-100k packets/s on the same veth from CPU 3, where a SCHED_FIFO 10 task
-runs in bursts; a SCHED_FIFO 60 packet socket reader on the peer
-measures the delay of each periodic packet.
-
-Each kernel ran on two sets of host CPUs, 600 s (2.4M periodic
-packets) per burst length. Packets delayed over 1 ms on set A / set B,
-and the worst delay:
-
-  bursts             before                     after
-  1 ms every 1.2 ms  98 / 102, max 2.3 ms       0 / 93 (*), max 0.64 ms
-  4 ms every 5 ms    2105 / 2024, max 4.1 ms    0 / 0, max 0.74 ms
-  10 ms every 12 ms  2241 / 2035, max 10.1 ms   0 / 0, max 0.62 ms
-
-(*) all in a single stall of 24 ms, which was not traced.
-
-To check the window itself, the test kernels also took a parameter
-that delays 50 us between napi_schedule_prep() and __napi_schedule()
-(not part of this patch). With the 1 ms bursts, over 480000 packets:
-29671 over 1 ms before, none (max 0.58 ms) after. With the delay and no
-bursts, both stayed under 0.31 ms.
-
-Tested on this tree: the reproducer above with PREEMPT_RT, and
-tools/testing/selftests/net/veth.sh in a 4-vCPU guest with PREEMPT_RT
-and without it (PREEMPT, PROVE_LOCKING, DEBUG_PREEMPT): all 60 checks
-pass. Without PREEMPT_RT, packets sent through dev_queue_xmit(),
-dev_direct_xmit(), pktgen, a tc redirect, XDP redirect and XDP_TX raise
-no lockdep warning either.
-
-Fixes: 948d4f214fde ("veth: Add driver XDP")
-Cc: stable@vger.kernel.org # 6.12.x
-Signed-off-by: Florent Carli <fcarli@gmail.com>
+Fixes: 1620c88887b1 ("xfrm: Fix the usage of skb->sk")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
 ---
-Notes (not part of the commit message):
 
-- Guest runs with the patch showed rare stalls of 13 to 24 ms, including
-  the one in the table. Two of them were traced: a vCPU showed no
-  activity for that time, which points to the host.
-- v1 was also tested on the system where we hit this: the Debian 7.3.4
-  PREEMPT_RT kernel with only veth.ko rebuilt, and a nice 19 task
-  sending 2000 packets/s through the same veth as the periodic packets.
-  Without the patch: 6 late (3 over 3 ms) and 2 lost periodic packets in
-  30 min, the first after 14 min. With it: none in 60 min.
-- The reproducer (a small C program and the scripts that build and boot
-  the guest) can be posted if useful.
-- The analysis, the reproducer and this patch were prepared with an AI
-  coding assistant (Claude); I reviewed and tested them and stand by
-  them.
----
-Changes in v2:
-- Use preempt_disable_nested() (Sebastian).
-- Limit the comment and the commit message to threaded NAPI, where the
-  patch helps (Sashiko review, Sebastian).
-- Drop the veth_poll() hunk: with threaded NAPI the thread re-schedules
-  itself, so a preemption there only delays its own NAPI (Sashiko
-  review). The helper goes with it.
-- Cc stable from 6.12 on: PREEMPT_RT cannot be enabled on x86 before,
-  and preempt_disable_nested() does not exist before 6.1.
-- Explain why separate RT and non-RT interfaces leave a case open
-  (Sebastian's question).
-- Also tested without PREEMPT_RT, with lockdep and DEBUG_PREEMPT,
-  through eight transmit paths (Sebastian's question about a
-  preemptible ndo_start_xmit).
-- New numbers: in the reproducer, the bursts no longer keep one fixed
-  phase against the nice 19 sender.
-- Link to v1: https://lore.kernel.org/r/20261204-veth-napi-rt-v1-1-02b900f75067@gmail.com
----
- drivers/net/veth.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Notes:
+    Assisted by Claude Opus 5.5 (claude-opus-5-5).
+    
+    v3: add how the bug was found
+    v2: https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
+    v2: also use skb_to_full_sk(skb) for the IPV6_DONTFRAG test, as the
+    review of v1 suggested; drop the code comment.
+    v1: https://lore.kernel.org/all/20261114125552.1319352-1-rmustafin@cloudlinux.com/
+    
+    Tested with KASAN on 7e1392a42ea2: a frame forwarded through vxlan over
+    IPv6 ESP oopses without the patch and not with it.  Through ip6ip6 over
+    the same ESP tunnel, a too big frame is dropped as before; ping now gets
+    EMSGSIZE on its error queue instead of a Packet Too Big.
+    
+    Not touched here:
+    - iptfs_is_too_big() has the same mismatch (IPv6 oops, IPv4 silent drop);
+      it was pointed out in two reviews:
+      https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+      https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+    - skb_to_full_sk() can read a freed listener when a bpf syncookie request
+      socket is redirected and queued; the bpf_sk_assign series handles it:
+      https://lore.kernel.org/all/20261119142231.2612515-2-razor@blackwall.org/
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index faa837acea7b7ec14445ce54708bb4dd2b9d7fd7..05dcade3c02a353da27865a9cecb0cf255bc54d6 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -303,11 +303,18 @@ static void __veth_xdp_flush(struct veth_rq *rq)
- {
- 	/* Write ptr_ring before reading rx_notify_masked */
- 	smp_mb();
-+	/* Once napi_schedule_prep() has marked the NAPI, the other producers
-+	 * leave the wake-up to this caller. On PREEMPT_RT the callers are
-+	 * preemptible: with threaded NAPI, a preemption here would hold the
-+	 * wake-up back for all of them.
-+	 */
-+	preempt_disable_nested();
- 	if (!READ_ONCE(rq->rx_notify_masked) &&
- 	    napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
- 		__napi_schedule(&rq->xdp_napi);
- 	}
-+	preempt_enable_nested();
- }
+ net/ipv6/xfrm6_output.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+index 44b221a09a0c..d38311645908 100644
+--- a/net/ipv6/xfrm6_output.c
++++ b/net/ipv6/xfrm6_output.c
+@@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
  
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-
----
-base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
-change-id: 20261203-veth-napi-rt-1f9678fde1a4
-
-Best regards,
+ 	toobig = skb->len > mtu && !skb_is_gso(skb);
+ 
+-	if (toobig && xfrm6_local_dontfrag(sk)) {
++	if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+ 		xfrm6_local_rxpmtu(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
+ 	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+ 		skb->ignore_df = 1;
+ 		goto skip_frag;
+-	} else if (!skb->ignore_df && toobig && sk) {
++	} else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
+ 		xfrm_local_error(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
 -- 
-Florent Carli <fcarli@gmail.com>
-
+2.52.0
 
