@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663226;
-	b=bwSpa8D6/j3bJN4xRRfAzlyFqLi/yDJ6lTDcQi3kldHvxr4xm1aIeYBXcco7awUPYxZA
-	 b8jJeYOYngflKooUq+58UUnqADYXWRLchUJUCQUXdAKXJHhBrNrM52STtXWHfCJIh81It
-	 CWwCsOkh1UhhXZTMCqRB1P01YG1/dZe9l5VO1R5z7Ai1u5ycPiA2iKJvFlNpESVqYoV4n
-	 UAsIT/Kk62OTOFlpSfZKACn9N3I6q9EHJkrc9mtWIlfnplCvypcTf6OyCrLzMmEZ34jK3
-	 BkfVAkOZpAm1slVs/JIhCqr7nq8IpegkRYE2ranXP7c2vPFy62wqFd152UGS4Rzrkmg==
+	t=1796663478;
+	b=aLWqhfYplVm8jRFVk97Aq5S9tWqbyacHo96vSNcB0Zzhs0yVtaeau8RBDX7gGscsSMH+
+	 Ghpt9G/mWKb4EoZZqKAzl8YYWCFuZy9RXnigC01iXSsFwyOsyMcHU1sB0Pc7punNVh9EG
+	 I0d37+j0raofSg8E0lvcIRCkmj/NqMhE/7aIYm892vsJ1JLiY5fMSn88iOw8tP7lXUybP
+	 VAThGiEoocrHMtu+Tw2RwOzbK5F2Da8OI137KNGu6Q9zF5mHGlG4CJfrBJ4kU/0Rqpg2x
+	 8thih6X0O7HL7opf4FwMB951qDg3kK1gD1sMGtVOan8wogMIIYlu74B7t1iHyDImcEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-	b=W2fP5zkxJNVr9Hq59avPy67b/J11PCnATFJy169/QJ6f35ItJ8z356i3lYmKNITV+5sg
-	 XWZr18tklcG+MvvYtAOx4qRQyYAJBXAhhN8Ir+F2WSu7LB8Nl+6nMgwJgkYuRsVjgu3Gw
-	 mA4gHoVcbGYKH5FsBPvFzNUkTsPwMIKYZaNYP4jbNmEbaC6DcW8H7h45O2Kz4ripXBhlL
-	 j9lzTIEDADtCgzFxKEtBAj4upuuVoFI+pK14/7ZBMAqaQONrqRbwp8nliR1xypF9FmTaB
-	 v1V5YQHmnbiPCHR5RbMTYJmBlB9KOLg9pOK4hnKmtCmNr7hy5AMQVzvhS01piKkNwiw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=S9XQrZtieE8Eyii+xokl0MiFuSG2tAD/SrDrlhE3l9Q=;
+	b=wRASqxmJYcX1HPU2MjvLtw7Li8RAuy0aycB+kPAIBIWdO7x0c6hkQNUusCDFBSorqXc7
+	 mFJT08A6IK5ATUR6opZQRWwHyUeYjnG9olI+ACjR5yfk6GDy9+oBL2C1FUd4czBbVg9Rz
+	 kTQ/bqa5vjUZ+7TyQn7Xeu/qV1gJd/RzQDiQucwQ3XWTlpdawyjiEskGSHDQliCNPp1Pd
+	 co02WYkx5/GF5wXUr+uMg9hd5F86V0k8QO7OqjCs6eSSDFZzDEo8HAkk1Lr2sEGWl130f
+	 Hc4ZLE/F/yy1UOX5oufe831KNe+6PU3xGMo2A6z6us2YfRJmSLstVqJ5O1CgdtxJhng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="BFfNPz/U";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3iqNjCZ;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EBA606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EBA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972FF606A337
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972FF606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BFfNPz/U
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso48946eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y3iqNjCZ
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-385d8a00598so4971679eec.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:11:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=BFfNPz/UQIif3yK+KQTV3NO8lEdxVprfe1vGimZF0RueEmv2IalMmgGni/cQ5g51OH
-         utQ75Fc/UKdF/EY1IlF4/PHNYgzc9SU0sQN3BgU8gdHnwJIqLRIiODIW4g4JT6ma9xW5
-         S3J7B58YckPaSlU2wALgLH1W/jGel8jeAR165iZ4C9N6IpYVm8D2Ec0RXkInsSvbN8ZK
-         fDORf/H6pxkr7mzsSq9wiD9+XiESAoizJPWagK2lSahqzjqX1bBb75FZGpndzITPDL/D
-         YZQu2QJhrLEX1/yVyUgZxuHRDMEV65RkjotFvLtqBMusW4yGWXLMrgMkaV4VDtVtEap2
-         yelA==
+        d=gmail.com; s=20260707; t=1796663477; x=1797268277; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S9XQrZtieE8Eyii+xokl0MiFuSG2tAD/SrDrlhE3l9Q=;
+        b=Y3iqNjCZ4inqTamfn1i3gNQKqFZkIt5F/kpUOL0nZjjrnA+KdqYpVOFTXoP62ionxs
+         HtkTTUBXfMYghIBqIWryVcGqs8JupnQoG03n0mhRL8VaxbO9Dunp1x5rlEiMOuxP5PoW
+         haIOQ0P49UAfTyaE9eG0aAjcOFLyEE5PVUNb1Ph3rsyV7WEkobwztE3LiExNJkKQxYAc
+         zUppdn8AzGjjrPIr9ZeGSbRk6WSMmkCUzp2lB+kIKwQAcRUyPR+M/emDgaeunIK+1s7O
+         Rt50A9I0iUd5P13tubfpIQ4FDn5W/h0A4/TARU2lSLp4igT8Vml03zjuzcA4+DJ2+tX4
+         WtJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=iYP4H7ckXghqvee8WpdiUgkthGFlydUNo4jlCQ1z5ZOqpn+emKdpFUL3nbuXvMIElH
-         RXreemIto55s5sJwkQbP2sXgZgNth5C0db4h1ugDDTMfPRlDO4beDYt28VuA5kZA/64t
-         +J1yFbE/ezPicURwnjHGlwN5t/GsfNqIOPTX+ZZfUppv9fc8xj5dQnTJXuncmAOGBOxC
-         xjlWxb5/pJvTnqVqGtGIt+mHSqlCQu07+brCUCnXdYyrhA7PrtDwIyDZP6pLW+laOwk9
-         dBvH2VoXJkSMdA2jqZFcHB+3fgSDQvY1B5js31u7ONNAPbdx5iYp2cELrMdVqSmx7zU4
-         QEVw==
-X-Forwarded-Encrypted: i=1; AL+hErGlgU74Vmhf/9w+QMJDCaZpSsOHxHI4BlIWXOKUwHVn0f9FW5zYss6Z9LzGPflcuUX5KhZ91Ws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWeZlODeBLO7OecDGWZUxx/780vIKEwV3WsOqBwuc0R7cytM5N
-	Zts2m48YTr3iQaXsSHuB2ZA6V/uECh6AjEFuvR3ImNrEVxzXGe7aHFx9SfRiaCJ9nTk=
-X-Gm-Gg: AZFdTZcUP6Jgd0PNwqxbmxF4DHooo+/kJ/sPrWh90O/kRjQZrqHRlgBTRhdVbnKUGcS
-	i+Y+tIInu2mEKswjEM8v65sA1SJ88gCgfDJuHgHWMcmgEbb9gxDAyiiTGdVgstajirwaVnWWPQW
-	rKTl6/WmfRJYS35wxERjg5WgginoQWQTVT/jgnYaQB8DI11EIaatZrTVZM73vCPr6v8HYhUoWw2
-	3k5cOMG39MdDsmsnKEV+Jm2Cw5xpKDhEi4pbtpPMFZ05tT5QT+dSzUb7PMcO83vE0w3Kq8DPNpK
-	VBos5c/1zpXdRp/KCNnPuPuCIBsG0OAvsM3blpkljnAjgszzJZIWpzf2kcjLed3pgwuEhhrPBW6
-	4fgymxMAWU7VdbpsIfOuDuGmjApNgEWS5xWU9/ugyhO0FPr5suY++9EmrgbehAPSZZoePeAx7lm
-	n83UsL7u3ApzugkfzKIG+LTODy7cpNSy3d7+aTMw7TKRwTFaXPhyMq65CKE5GJz0wv/nit1Z+tO
-	2ZdXDKztBxudKbYwXAfwZQXg8uidl9s3OjKGip30Iii4yYyGJoQbKNFTcegYJXSHkDKbl98z7Li
-	tfHIpKlyXQUKrJo4P+oa03harWT9spsI0K52pJlEN50AJmOOzPv+eaTZ+pWWk5PwTey7v7r3LBQ
-	w+RUACHioAZq1TEvevFQe7oQmloPf0CUEXvMT5IwMY6EC48kT
-X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
-        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
+        d=1e100.net; s=20260707; t=1796663477; x=1797268277;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S9XQrZtieE8Eyii+xokl0MiFuSG2tAD/SrDrlhE3l9Q=;
+        b=c0X8gV5pHY9oc3Yj5Puf908cdXUEt1VZAlAfeEE21MzY9zyhINDfbdKM7ZP4ZUbJOE
+         z0vHnF1yvhyFETPz3CaUssfr0ComISVplwbESQ9tx95H1XG75se0m0dLHobsl0upzbcc
+         QPZc21SiVwPWmmb59DRmbeteuw/V60pFtvcAAKLsESulwtm8Uaa7n2CPhjWkh3mW6yDc
+         evuxxhOBA4Q97FiwqJ0KnGyIQ7eMONgQjNpc6b2b0ci7AZtnn0hkX7OGPLSeHTMQr6LG
+         WRCC3jnSbYkabHhlE4tEcmpHR/1rPKg8hGsnvZPdOghnrOHVBbqIUDX31t4pX2JNvZ0r
+         do1w==
+X-Gm-Message-State: AB4q+uFq90qbrEkPQ/h+2YSMSHujVWIJlRSP7JPg+gMYP5f0g3qte95R
+	3jfgAQABVBBa08ETW8Hat2O1/xPBJ7mYBNh6rqjBY3gizX0yCiM2IAC3YnCxcaK/4sY=
+X-Gm-Gg: AZFdTZeiAYDJ1RXp0Psh9hn3+f9lnY6vLSQYh7c5HbtFH/En62gGCDclV4exPDtLQtY
+	VbaO2N9zile01/g8eVAbqQfhscnFARefdHC60VfpIXHK/XP7Jcp42HEme+AYBwCT8eXdBpK96Xu
+	fLCxb1JSQScHzFobFCTtbs75uIEPiqDvMsQB6qHWnkpW8GCijfoF4rmU3UIfuiQQEOHzZY4OP5c
+	p3zm81dS+0F5ddfAwYxPhqk7dfEX9S72QMqX5C4UJVuXniB6Y40mqbSxpN/zYromiPv6m4W1c09
+	/lMBgsIXtp4TNRYttpUCO4w5Ws2uHxsvfMS9mGHVYjx+CSiAAh620BQqjeJxib4AtlJMZuDJonw
+	mNVIUSI4mdss7H+W3C0AAIoFlwBR7WvwwXUICI0wZiA3EHNTs+WA5WwNAAtdPCAgqS6QwISDSSk
+	OiPfp9LO0TEm0xH8S3cXRJFcjSY2luqSMPgjmIARPs+eA5BFnuxm8qoMdz43DuHv+eLWkgYHO1u
+	+nrxsPxl9GItgyiuLJdz+YbmCdctLnZ+7wDWyFERwZcTN73KzsWGmp4RPaLg35FPl6Yj2hF0Noq
+	yRLtqKoCFXQIIkehCUPdZ7vppvxCJpxbjAzLrFJzMoJ72vkpvP296eI5oQm/zaXyNisLw4EmY9N
+	vMQ==
+X-Received: by 2002:a05:7301:f24:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38751fc5337mr12247309eec.5.1796663476379;
+        Mon, 07 Dec 2026 09:11:16 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm45771014eec.4.2026.12.07.09.11.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
- kernel-tls-handshake@lists.linux.dev, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Donald Hunter <donald.hunter@gmail.com>
-In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:07:02 -0700
+        Mon, 07 Dec 2026 09:11:15 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>
+Cc: netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
+	linux-sctp@vger.kernel.org,
+	bpf@vger.kernel.org,
+	co+c4bff1ab7d214997@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH net v3] net: move security_sk_clone() out of sock_copy()
+Date: Mon,  7 Dec 2026 09:11:02 -0800
+Message-ID: <20261207171102.3101477-1-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,73 +110,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
 
+sock_copy() calls security_sk_clone() while newsk is only partially
+copied: newsk->sk_bpf_storage still points to the parent's storage,
+newsk->sk_omem_alloc and locks are not initialized, and sk_clone()
+only sets newsk->sk_refcnt to 2 later.
 
-On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
-> As discussed in [0], this is the DRBD 9 rework series, for
-> for-7.x/drbd and linux-next, and later the block tree.
-> 
-> The in-tree driver is DRBD 8.4. Development has continued out of tree
-> as DRBD 9 [1] for more than ten years, and the two have diverged a long
-> way. This series brings the in-tree driver up to DRBD 9: multi-peer
-> replication, a transport abstraction with a TCP transport, the new
-> state machine and meta-data format, and an optional DRBD 8.4
-> compatibility layer. The patches are grouped by topic. Some of them are
-> large, because they replace most of a file.
-> 
-> [...]
+An lsm/sk_clone_security BPF program calling bpf_sk_storage_get() on
+newsk reads or modifies the parent's storage even without BPF_F_CLONE.
+With BPF_SK_STORAGE_GET_F_CREATE and init_on_alloc off,
+refcount_inc_not_zero(&newsk->sk_refcnt) can succeed on uninitialized
+slab bytes and publish storage to newsk->sk_bpf_storage, which
+sk_clone() immediately overwrites with NULL. Freeing newsk then skips
+bpf_sk_storage_free() and leaves a dangling owner pointer in the map:
 
-Applied, thanks!
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_uncharge (net/core/bpf_sk_storage.c:308)
+  Write of size 4 at addr ffff88800dda8170 by task kworker/u4:2/33
+  Call Trace:
+   bpf_sk_storage_uncharge (net/core/bpf_sk_storage.c:308)
+   bpf_selem_unlink_nofail (kernel/bpf/bpf_local_storage.c:424)
+   bpf_local_storage_map_free (kernel/bpf/bpf_local_storage.c:878)
+   bpf_map_free_deferred (kernel/bpf/syscall.c:933)
+   process_one_work (kernel/workqueue.c:3495)
+   worker_thread (kernel/workqueue.c:3659)
+   ...
+  Allocated by task 131:
+   sk_prot_alloc (net/core/sock.c:2275)
+   sk_clone (net/core/sock.c:2517)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   ...
+  Last potentially related work creation:
+   __sk_destruct (net/core/sock.c:2420)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2265)
+   ...
 
-[01/21] drbd: mark as BROKEN during DRBD 9 rework
-        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
-[02/21] drbd: extend wire protocol definitions for DRBD 9
-        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
-[03/21] drbd: introduce DRBD 9 on-disk metadata format
-        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
-[04/21] drbd: add transport layer abstraction
-        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
-[05/21] drbd: add TCP transport implementation
-        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
-[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
-[07/21] drbd: add DAX/PMEM support for metadata access
-        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
-[08/21] drbd: add optional compatibility layer for DRBD 8.4
-        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
-[09/21] drbd: add application/resync IO synchronization documentation
-        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
-[10/21] drbd: rework sender for DRBD 9 multi-peer
-        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
-[11/21] drbd: replace per-device state model with multi-peer data structures
-        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
-[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
-        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
-[13/21] drbd: rework activity log and bitmap for multi-peer replication
-        commit: c84a736fd1c02c80e83d54e1072162898681d43d
-[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
-        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
-[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
-        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
-[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
-[17/21] drbd: rework the netlink core for DRBD 9
-        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
-[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
-        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
-[19/21] drbd: add the "drbd2" genl family
-        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
-[20/21] drbd: update monitoring interfaces for multi-peer topology
-        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
-[21/21] drbd: remove BROKEN for DRBD
-        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+Move security_sk_clone() out of sock_copy() to after newsk is
+initialized and before it is exposed: before security_inet_csk_clone()
+in inet_csk_clone_lock() and mptcp_sk_clone_init(), and before
+sctp_sock_migrate() in sctp_clone_sock().
 
-Best regards,
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+v3:
+  - Drop Assisted-by tag, sk_clone() kerneldoc, bpf_sk_storage.{h,c}
+    changes, and sk_prot_alloc() initialization (Kuniyuki Iwashima).
+v2: https://lore.kernel.org/netdev/20261205172057.53933-2-bestswngs@gmail.com/
+v1: https://lore.kernel.org/netdev/20261202185641.4035600-2-bestswngs@gmail.com/
+
+ net/core/sock.c                 | 1 -
+ net/ipv4/inet_connection_sock.c | 1 +
+ net/mptcp/protocol.c            | 1 +
+ net/sctp/socket.c               | 2 ++
+ 4 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5675053625e6..fda72d07bb24 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2262,7 +2262,6 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
+ 
+ #ifdef CONFIG_SECURITY_NETWORK
+ 	nsk->sk_security = sptr;
+-	security_sk_clone(osk, nsk);
+ #endif
+ }
+ 
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index aa0678a1823d..68ad8e198110 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1277,6 +1277,7 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
+ 
+ 	inet_clone_ulp(req, newsk, priority);
+ 
++	security_sk_clone(sk, newsk);
+ 	security_inet_csk_clone(newsk, req);
+ 
+ 	return newsk;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index bba84018cb67..990133baa18b 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -3767,6 +3767,7 @@ struct sock *mptcp_sk_clone_init(const struct sock *sk,
+ 	msk->subflow_id = 2;
+ 
+ 	sock_reset_flag(nsk, SOCK_RCU_FREE);
++	security_sk_clone(sk, nsk);
+ 	security_inet_csk_clone(nsk, req);
+ 
+ 	/* this can't race with mptcp_close(), as the msk is
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 85ac4952e9cb..9e8c3bdc2083 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -4963,6 +4963,8 @@ static struct sock *sctp_clone_sock(struct sock *sk,
+ 	sk_sockets_allocated_inc(newsk);
+ 	sock_prot_inuse_add(sock_net(sk), newsk->sk_prot, 1);
+ 
++	security_sk_clone(sk, newsk);
++
+ 	err = sctp_sock_migrate(sk, newsk, asoc, type);
+ 	if (err)
+ 		goto out_release;
 -- 
-Jens Axboe
-
-
+2.56.1
 
