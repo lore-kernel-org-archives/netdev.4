@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680661;
-	b=cR0YSX4GJJbZkV0v7Mabk33ay7uxtJcpwqJieIpzNMQVEhAmjhTFBEXIB/mdeKRUD8hZ
-	 GSZKoR2mO5BiN+vLti3zn+8IvPJN445Eiigqm/dSAsl5S9ImEAYwj4NlqZC3W0QrkPGqQ
-	 rT0onOphe879++WRVu6w+am9guPLPYEv3zPTREkWQod4DFZQXKusjYwnkw8tSrRuLkoCv
-	 KzJmndGKibsX1lc8zNchIf+X9E+w4ELN70NevBgV1j1Fy6dVe19akTsI64HVqT9qdRrsa
-	 gT6XQgGB5hpnCgurCHv31SLZYc5kx1/BIYVTZGZ0dhX8h1kkK/E18mIjAeNu1QEb9pQ==
+	t=1796680662;
+	b=2S13BWVXdbNrKWzbGV6SdeqmBZ76G5SqRt1G4Q1Do3a2m3juPkQ+Ss9d8NeR7R6aMUUc
+	 k5vaq1zD0CtcDrq8IG9NEqRRt9Yjv/cQRVyM6JvA4csJ/4iXM9bOvLT1vzS1PUN1cyQWz
+	 GF6MFkHzPkTY/zqeFa8rPdqQYU0z7J0+O4fG7169x9lBG0LbrUEEPEhgvfN59kBtpFbC/
+	 cm9xtubXunfDS9resg5dFp+rSw1GUB1egeJTmRZE/nko4iIJJ8CeNv/jzSJoViYzBoxnf
+	 hXFm8hRR1pDyAhHwlhjs+tiVhisCYlkmHNEZKTjt5JWn+N8czbakgfS2bHFa/9NO6gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
-	b=CcEmitk780pmx+FfzMUVDJWkRFFtkCzTpgZfNGNmPlwrNuNa7IOM6ynHWHI4UIJN69Fk
-	 kVzoSKoiVntxsBdDvK2bIWVzQ1FOK1tmg7flmt81nbAykimdqHC7nmF7GtCsXGl+5yQwi
-	 EttGtsSuHLdLQp+E6mS88WyEYp2oTnouzagdWTQFCtc70lzGxoATM3PpQbQxLTUP0ATxN
-	 RD1oC09/E5VihGR90ixOz0wAJORO68GdCOLdPWAQUQDwtqTr5JvLYgekiGyA3I8L02EhC
-	 tdJgnaO/wOa8iMRUL/iMezjRALfiDCAEYPVaNUHP/Jm0am5h2FzhBH5L/4WBsBI/auQ==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ah5TKWoK0tFdOi7hrTVAnfKVzT9y97yEsGoDInS1E+o=;
+	b=5JjORqF61xG8seTwGpR+2ZvsOJlMGREfzwbg/M0HCKrusu0pqIjlN57lQNIsGYUBP2pK
+	 HXznmKDUBtn26y/YTAt/yRQ+e//HDXsmd4UrwRAx5wCHicGSC5Ux6KVbdCjpkbfNVqN3Q
+	 +nCqGvxw+fLgds/J5xVbYupdNHPFPNJfk11E7lCYFpbOt/u3Pg36Dvuy/uv3k2KFv42Bb
+	 WMwwXjUWIBCcslfNwKRQh4BRpRxl3Ui2zJB2Ya+JdpOrIHvsgVMkApbdEXHMjI++N1/Xw
+	 eBjoV5asrAaCMWX6tIMH2JISCLY6W+40Pzs8U4r1/s7u0ZBVlCftxdh67Zot26KAqrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WS6dlYx9;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MLHcBoKO;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E02E606A31C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E02E606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA22B606A689
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA22B606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WS6dlYx9
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so5643479a91.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:57:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MLHcBoKO
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17b9759d2so50424575ad.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:57:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796680660; x=1797285460; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
-        b=WS6dlYx9nAcykpUgR45r6NQVmK9NmOYcnB2/yyD+vqBeE951KKnVMh3NfK0Zq9DPGa
-         ehU6OWBWFkNUw99bdmPgVIRqO3sIG/JulXG7R7oaYm8jem/qOxUj+qXCq198i/ebAT6z
-         1FSWOfHti9rgrEHqi3EE2O2zHFQfW6KxafTZuPMdvQGE7sEE8o9/IAVOnhdLG8pA+9FU
-         5DjZJeuBFWm7wiaUyP82++ylFVoqW2ymtaOGZVeTuiZ1QdSwnj3NmjdLydAwt7NIbgp2
-         CE0A44YYEeU/my0KX/7zZzzsMT2VBHl7XrLSzq0FUCGjLBQQmPRK/fG5tZO0S/SzJf0g
-         Eajg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680660; x=1797285460;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796680661; x=1797285461; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XDFeVbwItNykEKwZlk1dfIZ/Phl4CygKOmlDJGmijTI=;
-        b=zJ0CWDR6MNrjQkQfgQHsOn8BL9fCRUIvnOBlPKSQz+6BbVFvRpLg4VJ3EgxQQ8H3UE
-         0PhLCxFrBNw9Pe6NPtYbeN5KYv6EqrmI7hhIdnwoNNDd8fC3SLbJOD9+rbdm60lrXlXF
-         FJXIOGozLWoNAnlSMiQz1wvIBtSKY2Pc2h+PHRJnGbp92iqH3C5gKFvha/YMFSp3S/w9
-         iPHPzAW7jV8wkblsauVtzhSCMGb353GHos0R09vzLcotnSQw9xguTaMBgMvxbgstFfdn
-         mJ22M5yfVJUVDrDNjiRyxQjZ974/zqeg3a2gf9wQh89SKqRCiXYWCgfn6NVTfpKzLPqK
-         OZFw==
-X-Gm-Message-State: AB4q+uE8bRqMHadv6qgI4oADzPO5V8XCJKS99ADqNdtLa5AcCbxx2U0I
-	Z4u6WSBLG65ePrUtBNOpJF2AHcqLDZViCokkCHhsUVZGWz4/lIB8+d04v5VH39EmOTK+KltGLK+
-	BxXANysGwx/JrVT+dl4GY78P+4YKrRmwMAxzgLAr4IJHc2khE4dqmFBsQlVjxKx/Wtx2ir5W9oV
-	0YbP5X4/ep5XPdmfpbHrL5mRHPSGFbqXs=
-X-Received: from pgmb2-n1.prod.google.com ([2002:a05:6a02:6ac2:10b0:ce1:5095:5532])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:57ce:b0:3b5:35eb:5e94
- with SMTP id 98e67ed59e1d1-3b5e0684b69mr11702377a91.41.1796680659453; Mon, 07
- Dec 2026 13:57:39 -0800 (PST)
-Date: Mon,  7 Dec 2026 21:57:36 +0000
+        bh=ah5TKWoK0tFdOi7hrTVAnfKVzT9y97yEsGoDInS1E+o=;
+        b=MLHcBoKOvFZLN79ldtwOcqsziewic0jRQx4ouRCdxa4Za5l94d+rsOewEOT3ohYa3v
+         hj0oHiXrvGRl4JDSGNPeo+8PmCxJ+ETeceJU+JCpxXX8TSmjLnvTM4/+HgobKhtaACOm
+         WCtQmrZnK71DqKZ0jFL92j5WWn8qY85lVkcmWdKdNvIF7mG1CWRzU9R4E0L2eqsJ4s+6
+         9tbBliOox0kVrKr2Ow9a1p5rt2G497EqEoUwTflquaHuQhMkc+XuHbiwIiXf/vlgSZVS
+         bOLYaAAzUfMXpoBc+WLqEeI4/AEz6i3g7fvwmF7vgSuVb4i+jeBrGKz4GDNCRykTbH9d
+         9JNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796680661; x=1797285461;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ah5TKWoK0tFdOi7hrTVAnfKVzT9y97yEsGoDInS1E+o=;
+        b=jBoVizJheCrlwo63IjE8O3Wu91akNcFNBB4Jtze+Tpdedypi0SDs6OVjyRs5eFV1Qm
+         HgvzU8cyDfbaKkqFWu9tFJpVp6qgzJdM3M1kXeypjQhclpdH2Mb0Z0ME89FqSn46+NGE
+         Vxut3qUygf8lfWmKyfRptBAuexwT2oWB09/jXDWXqJ9s5MyY1zlzQmPR/YjvuAHf7AyT
+         Ik9GdzmGHWvhstF3GMv/jvbQEAm+C7zuAZPXb/xUP+j1U24073kR0lnanR+TbaITuEg/
+         jDcXBeuQbu3t0mGFuQ+ktMF3c5lgon0dPXMb1on2QZHJs4Io46PP+J/+jXMUhhuzjso/
+         f4sA==
+X-Gm-Message-State: AB4q+uEx/iuNNU946hkQ/oSC2PjNcIyzl+Y8kXJ32JHjZcY3maxzEirw
+	9l/VX8MpjbXaxMd8AE+yj5yB9vEIM2CXz2myfMJ2v/ZH4r/E0bEZPxU8r0NQ76efzQj3gmRDr55
+	FIdc0q7LwPAQgrWrAB+33+uP2YQR8ZnNYCHVOeu9ip6uKz6C1b1DZbgN2y37vJ4Xw082wPhacZe
+	QlAdG1eMETKCu32IYryqJ/SsMKhymawKA=
+X-Received: from plpd6.prod.google.com ([2002:a17:903:1b66:b0:2f0:6688:a0ac])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2a8b:b0:2df:aed3:2ac0
+ with SMTP id d9443c01a7336-2f1ba135b59mr125991745ad.10.1796680660889; Mon, 07
+ Dec 2026 13:57:40 -0800 (PST)
+Date: Mon,  7 Dec 2026 21:57:38 +0000
+In-Reply-To: <20261207215739.3458898-1-tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,9 +78,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261207215739.3458898-1-tavip@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207215739.3458898-1-tavip@google.com>
-Subject: [PATCH net v2 0/3] tcp: fix zerocopy leftover copy and mid-frag recv_skip_hint
+Message-ID: <20261207215739.3458898-3-tavip@google.com>
+Subject: [PATCH net v2 2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
 	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -89,60 +92,61 @@ Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
 	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When TCP receive zerocopy is used with copybuf enabled on skbs larger
-than the caller's mapping buffer (such as GRO, coalesced, or BIG TCP
-skbs), two bugs in tcp_zerocopy_receive() cause sustained fallback from
-zerocopy to copying:
+In tcp_zerocopy_receive(), when copied_seq lands in the middle of a page
+frag (offset_frag != 0), the loop breaks with zc->recv_skip_hint still
+set to skb->len - offset, the entire remaining length of the skb.
 
-1. After the mapping loop fills zc->length while >= PAGE_SIZE bytes
-   remain in the current skb, tcp_zc_handle_leftover() still runs using
-   zc->recv_skip_hint (the remaining skb length) and copies copybuf_len
-   bytes out of the next mappable page, misaligning copied_seq mid-frag.
+For multi-frag skbs (such as GRO or BIG TCP skbs), this overstates the
+number of unmappable bytes: after skipping only the remainder of the
+current frag (and any subsequent unmappable frags), the remaining full
+page frags in the same skb are mappable. Returning skb->len - offset
+causes callers to read() the whole skb instead of realigning to the next
+mappable frag, and causes tcp_zc_handle_leftover() to over-copy past the
+frag boundary when copybuf_len exceeds the remaining bytes of the frag.
 
-2. When copied_seq is mid-frag (offset_frag != 0), tcp_zerocopy_receive()
-   breaks with zc->recv_skip_hint left as skb->len - offset instead of
-   computing the exact bytes to the next mappable frag, forcing callers
-   or copybuf to copy the remainder of the skb instead of realigning at
-   the next page boundary.
+When offset_frag is non-zero, compute the remaining bytes in the current
+frag and scan subsequent frags with find_next_mappable_frag() directly so
+zc->recv_skip_hint covers only the bytes up to the next mappable frag,
+avoiding a redundant skb_advance_to_frag() walk.
 
-Patch 1 skips tcp_zc_handle_leftover() when length == zc->length and at
-least PAGE_SIZE bytes remain in the skb, preserving sub-page tail
-straggler copying. Patch 2 computes the exact recv_skip_hint directly
-from the current frag via find_next_mappable_frag() when offset_frag is
-non-zero. Patch 3 adds a kselftest covering both fixes and sub-page tail
-straggler copying for IPv4 and IPv6.
+Discovered by code inspection while investigating low TCP receive
+zerocopy rates with BIG TCP and copybuf enabled. Reproduced on an
+unmodified kernel with the new tcp_zerocopy_receive selftest added in
+this series, and tested against it and tcp_mmap.
 
-An AI coding assistant helped with code analysis, drafting the fixes,
-the new tcp_zerocopy_receive selftest, and commit messages. All changes
-were reviewed and verified against the new selftest and tcp_mmap on a
-locally built kernel.
+Fixes: 05255b823a61 ("tcp: add TCP_ZEROCOPY_RECEIVE support for zerocopy receive")
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Octavian Purdila <tavip@google.com>
+---
+ net/ipv4/tcp.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Patch 1: Carry Reviewed-by from Kuniyuki Iwashima.
-- Patch 2: Compute recv_skip_hint directly using frags and
-  find_next_mappable_frag() instead of calling
-  tcp_zerocopy_set_hint_for_skb() to avoid a redundant
-  skb_advance_to_frag() walk (Kuniyuki Iwashima); update Fixes tag to
-  05255b823a61.
-- All patches: Drop obsolete Assisted-by tag (Kuniyuki Iwashima) and
-  rebase onto latest net.
-
-v1: https://lore.kernel.org/netdev/20261204054107.96092-1-tavip@google.com/
-
-Octavian Purdila (3):
-  tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
-  tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
-  selftests: net: add TCP_ZEROCOPY_RECEIVE leftover and hint tests
-
- net/ipv4/tcp.c                                |  16 +-
- tools/testing/selftests/net/.gitignore        |   1 +
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/tcp_zerocopy_receive.c      | 428 ++++++++++++++++++
- 4 files changed, 444 insertions(+), 2 deletions(-)
- create mode 100644 tools/testing/selftests/net/tcp_zerocopy_receive.c
-
-
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index b94d5b2d77daf..83f6596370571 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -2291,8 +2291,20 @@ static int tcp_zerocopy_receive(struct sock *sk,
+ 			}
+ 			zc->recv_skip_hint = skb->len - offset;
+ 			frags = skb_advance_to_frag(skb, offset, &offset_frag);
+-			if (!frags || offset_frag)
++			if (!frags)
+ 				break;
++			if (offset_frag) {
++				u32 remainder, left;
++
++				remainder = skb_frag_size(frags) - offset_frag;
++				if (zc->recv_skip_hint <= remainder)
++					break;
++				left = zc->recv_skip_hint - remainder;
++				zc->recv_skip_hint = remainder +
++					find_next_mappable_frag(frags + 1,
++								left);
++				break;
++			}
+ 		}
+ 
+ 		mappable_offset = find_next_mappable_frag(frags,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
