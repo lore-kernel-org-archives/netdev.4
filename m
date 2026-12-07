@@ -1,124 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663072;
-	b=g61WkT+uXaMU3L4BRF0EO4P/+tsIlh1Av7L0667lUPEsih8f+elFr9RIlkwfSqlvyT+s
-	 r+g0NO0qZMDe+4/8UMMoLJDOTAjJD6RzLRtIKqIVDHZ6LFQ+ZK380USC+6J9wqVHo1jb1
-	 5AfiNBQ95mjUQkZEvbIYVIBh0EJaMAiAhvV//NItI2orjNc11akrZhs5pGHny3yN2ffMZ
-	 EtrQijPRCvlighbbBp1YhXcqx4BNBYAiwqJTg3KrMQMAbQ+EqNKswlRHoNh3BE2HiZAN0
-	 kGGrX3CQzXRzvGs9Bk1nBZ7NfzCyVjPFv0qApxc1BcSEf1uPlD3H/lgQnz70U/a1IXQ==
+	t=1796663226;
+	b=bwSpa8D6/j3bJN4xRRfAzlyFqLi/yDJ6lTDcQi3kldHvxr4xm1aIeYBXcco7awUPYxZA
+	 b8jJeYOYngflKooUq+58UUnqADYXWRLchUJUCQUXdAKXJHhBrNrM52STtXWHfCJIh81It
+	 CWwCsOkh1UhhXZTMCqRB1P01YG1/dZe9l5VO1R5z7Ai1u5ycPiA2iKJvFlNpESVqYoV4n
+	 UAsIT/Kk62OTOFlpSfZKACn9N3I6q9EHJkrc9mtWIlfnplCvypcTf6OyCrLzMmEZ34jK3
+	 BkfVAkOZpAm1slVs/JIhCqr7nq8IpegkRYE2ranXP7c2vPFy62wqFd152UGS4Rzrkmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663072;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-	b=SXwdRZsFuZTQIZJRVqMY1GVF23lC8JG6N+n/vm8NrtxbAqGdCeumu1RC87C9EQh3bZWz
-	 IZu//NLUv8qhgyuZ0HA0rTiNxqEmtwdMgRcLAdmgzVgBnFQEX+sxu88J9xlC0lG0i2MEM
-	 APvmlv4JTy3jLLmB9hro+RlPVL1MsXmWCL9Mal68ty+orNyajecUp56zAZn1qXKSLmZP9
-	 LECAuBPqdeAg3ETqtezThc9Yrzn41aXC08sOZCQ+TI2QOYoa9lfeSFsaUdR2z9dR+O5Am
-	 o1icCV0FSfLltQ/5BwL6y6JAQZEep+UF9s+Xir7vECg0fJZBNZXe9SczvBlsv8l07sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+	b=W2fP5zkxJNVr9Hq59avPy67b/J11PCnATFJy169/QJ6f35ItJ8z356i3lYmKNITV+5sg
+	 XWZr18tklcG+MvvYtAOx4qRQyYAJBXAhhN8Ir+F2WSu7LB8Nl+6nMgwJgkYuRsVjgu3Gw
+	 mA4gHoVcbGYKH5FsBPvFzNUkTsPwMIKYZaNYP4jbNmEbaC6DcW8H7h45O2Kz4ripXBhlL
+	 j9lzTIEDADtCgzFxKEtBAj4upuuVoFI+pK14/7ZBMAqaQONrqRbwp8nliR1xypF9FmTaB
+	 v1V5YQHmnbiPCHR5RbMTYJmBlB9KOLg9pOK4hnKmtCmNr7hy5AMQVzvhS01piKkNwiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tr/LTw7f";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="BFfNPz/U";
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D8606A321;
-	Mon,  7 Dec 2026 17:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EBA606A32D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EBA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tr/LTw7f
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=BFfNPz/U
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso48946eec.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796663072; x=1828199072;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-  b=Tr/LTw7fqd82q3c8RkqhEUfoW5S8NY4GvZBSkQSADUjvsS3QziE/b26u
-   YS23qO80IIwpXkNAHypFRDmGlOsaOlvNdZbfN9lvx+qKK5hCxf/mBthsn
-   OHm/XJcWC+0rVWieFW9KO+8/brdxc5JkqJBxPdX2hkJXkEVSYQS/iAHJo
-   j4P4JZXa1dp6x3JHslk79NIN9uo9ibmmyVaxDilSSLNa7P19gOEPzz2aG
-   M+SyCjKwEvs2kryQaKfQ4E6KdiQV4V6O0FFS6++uxwJpUC00067X7C86a
-   5FCaGkfN34Iz3tywFp9M0KZxBYXwFIHozdm2HsLU7vTrFBMM/zm1XCVpO
-   w==;
-X-CSE-ConnectionGUID: 63IHNrd9SzuJapXsgz3yFw==
-X-CSE-MsgGUID: xmbp3Wq0SQCmvPV2Oh/dvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5587225"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5587225"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:30 -0800
-X-CSE-ConnectionGUID: NfqFSi6kTQC/tRPKcqbcGQ==
-X-CSE-MsgGUID: MVyeJrdgR1ChdIW+ElPIHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14855967"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:17 -0800
-Date: Mon, 7 Dec 2026 19:04:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
- registration
-Message-ID: <axbnD3-T2KRrQ0m6@ashevche-desk.local>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=BFfNPz/UQIif3yK+KQTV3NO8lEdxVprfe1vGimZF0RueEmv2IalMmgGni/cQ5g51OH
+         utQ75Fc/UKdF/EY1IlF4/PHNYgzc9SU0sQN3BgU8gdHnwJIqLRIiODIW4g4JT6ma9xW5
+         S3J7B58YckPaSlU2wALgLH1W/jGel8jeAR165iZ4C9N6IpYVm8D2Ec0RXkInsSvbN8ZK
+         fDORf/H6pxkr7mzsSq9wiD9+XiESAoizJPWagK2lSahqzjqX1bBb75FZGpndzITPDL/D
+         YZQu2QJhrLEX1/yVyUgZxuHRDMEV65RkjotFvLtqBMusW4yGWXLMrgMkaV4VDtVtEap2
+         yelA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
+        b=iYP4H7ckXghqvee8WpdiUgkthGFlydUNo4jlCQ1z5ZOqpn+emKdpFUL3nbuXvMIElH
+         RXreemIto55s5sJwkQbP2sXgZgNth5C0db4h1ugDDTMfPRlDO4beDYt28VuA5kZA/64t
+         +J1yFbE/ezPicURwnjHGlwN5t/GsfNqIOPTX+ZZfUppv9fc8xj5dQnTJXuncmAOGBOxC
+         xjlWxb5/pJvTnqVqGtGIt+mHSqlCQu07+brCUCnXdYyrhA7PrtDwIyDZP6pLW+laOwk9
+         dBvH2VoXJkSMdA2jqZFcHB+3fgSDQvY1B5js31u7ONNAPbdx5iYp2cELrMdVqSmx7zU4
+         QEVw==
+X-Forwarded-Encrypted: i=1; AL+hErGlgU74Vmhf/9w+QMJDCaZpSsOHxHI4BlIWXOKUwHVn0f9FW5zYss6Z9LzGPflcuUX5KhZ91Ws=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWeZlODeBLO7OecDGWZUxx/780vIKEwV3WsOqBwuc0R7cytM5N
+	Zts2m48YTr3iQaXsSHuB2ZA6V/uECh6AjEFuvR3ImNrEVxzXGe7aHFx9SfRiaCJ9nTk=
+X-Gm-Gg: AZFdTZcUP6Jgd0PNwqxbmxF4DHooo+/kJ/sPrWh90O/kRjQZrqHRlgBTRhdVbnKUGcS
+	i+Y+tIInu2mEKswjEM8v65sA1SJ88gCgfDJuHgHWMcmgEbb9gxDAyiiTGdVgstajirwaVnWWPQW
+	rKTl6/WmfRJYS35wxERjg5WgginoQWQTVT/jgnYaQB8DI11EIaatZrTVZM73vCPr6v8HYhUoWw2
+	3k5cOMG39MdDsmsnKEV+Jm2Cw5xpKDhEi4pbtpPMFZ05tT5QT+dSzUb7PMcO83vE0w3Kq8DPNpK
+	VBos5c/1zpXdRp/KCNnPuPuCIBsG0OAvsM3blpkljnAjgszzJZIWpzf2kcjLed3pgwuEhhrPBW6
+	4fgymxMAWU7VdbpsIfOuDuGmjApNgEWS5xWU9/ugyhO0FPr5suY++9EmrgbehAPSZZoePeAx7lm
+	n83UsL7u3ApzugkfzKIG+LTODy7cpNSy3d7+aTMw7TKRwTFaXPhyMq65CKE5GJz0wv/nit1Z+tO
+	2ZdXDKztBxudKbYwXAfwZQXg8uidl9s3OjKGip30Iii4yYyGJoQbKNFTcegYJXSHkDKbl98z7Li
+	tfHIpKlyXQUKrJo4P+oa03harWT9spsI0K52pJlEN50AJmOOzPv+eaTZ+pWWk5PwTey7v7r3LBQ
+	w+RUACHioAZq1TEvevFQe7oQmloPf0CUEXvMT5IwMY6EC48kT
+X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
+        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+ kernel-tls-handshake@lists.linux.dev, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ Donald Hunter <donald.hunter@gmail.com>
+In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
+Date: Mon, 07 Dec 2026 10:07:02 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -128,23 +109,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-On Mon, Dec 07, 2026 at 05:40:50PM +0100, Konrad Dybcio wrote:
+
+On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
+> As discussed in [0], this is the DRBD 9 rework series, for
+> for-7.x/drbd and linux-next, and later the block tree.
 > 
-> Clock registration functions allow the clocks to be associated with
-> their provider, e.g. to track their runtime PM state. Pass the nearby
-> struct device ptr to enable that.
+> The in-tree driver is DRBD 8.4. Development has continued out of tree
+> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+> replication, a transport abstraction with a TCP transport, the new
+> state machine and meta-data format, and an optional DRBD 8.4
+> compatibility layer. The patches are grouped by topic. Some of them are
+> large, because they replace most of a file.
+> 
+> [...]
 
-lpss->dev is physical device, so this looks correct to me.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Applied, thanks!
 
+[01/21] drbd: mark as BROKEN during DRBD 9 rework
+        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
+[02/21] drbd: extend wire protocol definitions for DRBD 9
+        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
+[03/21] drbd: introduce DRBD 9 on-disk metadata format
+        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
+[04/21] drbd: add transport layer abstraction
+        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
+[05/21] drbd: add TCP transport implementation
+        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
+[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
+[07/21] drbd: add DAX/PMEM support for metadata access
+        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
+[08/21] drbd: add optional compatibility layer for DRBD 8.4
+        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
+[09/21] drbd: add application/resync IO synchronization documentation
+        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
+[10/21] drbd: rework sender for DRBD 9 multi-peer
+        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
+[11/21] drbd: replace per-device state model with multi-peer data structures
+        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
+[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
+        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
+[13/21] drbd: rework activity log and bitmap for multi-peer replication
+        commit: c84a736fd1c02c80e83d54e1072162898681d43d
+[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
+        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
+[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
+        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
+[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
+[17/21] drbd: rework the netlink core for DRBD 9
+        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
+[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
+        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
+[19/21] drbd: add the "drbd2" genl family
+        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
+[20/21] drbd: update monitoring interfaces for multi-peer topology
+        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
+[21/21] drbd: remove BROKEN for DRBD
+        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
+Jens Axboe
+
 
 
