@@ -1,94 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677214;
-	b=JsP9Bel1g7u3Zi94he0/n/urNbOASAvPXWBGcNr/6rJwg9YVrXrSJbjanEYlOPU0RA7p
-	 H7oVEjCnaB1Vl68sfAZ/UdnT28x708mxZPtbfXYH/aIrrp7u03+rrDyFafXUm9iuUZqGu
-	 4wTVhnHDLqro4DcF/IGnDdTYx4/Xrs8npB5w05Uyqml+BD2OiPMdxybGjqaE86faFuyVM
-	 1DJ5pK0oTYvwGP9ocP/xtnmY6uPWwhGYb+9LCzOW+c1eXSUaLpn+47NkU6B88I8XQ22PI
-	 DznQrBiPajJsoFQcC1LCw+f66HrMm+NB0eNOFZFxz4ASORbWhWqNCWpI8aK/WEiis7g==
+	t=1796677223;
+	b=LfAOcdgRPbGlOBOu8dF7oY1whQ2lo9E+CWaNgjSYMIiIaGIUVvDU1Reju1r/J+/Ihe4q
+	 iA4VeZNm+nhzSkf+puRkcYf02Puh+JX4nT5gKa2TcKFU/VTyTV9y+hzyTfW5mraxhTEbS
+	 vXk5CEC4cg9kGdX28dEToyo3v76G/+uGiH4QvoTb15KzKCaT7HFmI2Qkm/+kXYOIvpM5N
+	 pJHUzZ8RRn29Qyo+aoYB+wYV97OmQbHrxiOV3u8MmbSipu9dsd30FU22ivQ/R/+S6FTAs
+	 lxNk3FRYqVEfLRaKBzPZS5589kDrXzE1XbCrL2pPc4hQSIBftR0Nic3hQ+Vha5jYGxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677214;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=5DYBiOHoS8ywn8sWaub44sqv4ebjRp/LsKbLUfCRUD0=;
-	b=iDHUomv6fJwn38r+54PoWqQWNWYMl1GMz/+1+WLg8hbJ5S8CMyGdbtnaqeYprvIWGshx
-	 ZwMx93BVn1vSGxiAgoRVynN/mQ7FFQhHwCLfLqqdRTU+TxXn5Gu6TJz6twywJ6HvWjx68
-	 XWD0njcyD7Fvsb9ZIInfjx5CUzOD+9PNbiyouGzvCs/YTHL5gTB3WBmynhg+6GPpub1Td
-	 bt0Qw+dJhGWWnVHXYh1FovXxatZ5uidYrD0U3ALr//fGhnEaYYBqJNMa/+9aiUjxmk5N7
-	 7/bZ5UJcxfmbgT8nrU96V77gGsufoL1Be33GSbcjg/wb/lJSmBMuoCwKaDS1xylLhlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2jHd4B1RsLDVrsOk8bWyhQvzGyGkaipWUyDRGCt2TZU=;
+	b=LtzWDu4a4LUEKh/Lw+O7Er4dZdSYV/2Lidt2AWrgcTz81BNdUzr5xaC/lUGdZ2wc7vSj
+	 ln9fgZzs8+GIOCpNmMMoiwcibkQONwcRAB45QT/stZyRMyfhuIdoGWCNsBIXzOu6+It/P
+	 VBDDdFp6ZN3dH+kMR+mQFPk8ZbWfHmPYT9s3v2KeM1S8CjdJujQq55foxBIZ1jn0hXL8J
+	 aB8e4Ufcdf5S97JempDhm6cii0gPk4XgLhWZmYrYWheh5s6HbvqsjvO6bYfXLu1jm/hLR
+	 c6sP7WhLx8wPDyzl03maQ1Q8FuL4D1PZW9ObSrqGK/jOJ3ZMLcHSvqv50VVCbLVkymQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oWRt0ycL;
-	arc=none smtp.remote-ip=66.163.184.44
-Received: from sonic317-33.consmr.mail.ne1.yahoo.com (sonic317-33.consmr.mail.ne1.yahoo.com [66.163.184.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4eANVF6;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC78606A68B
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC78606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBC6606A339
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBC6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=oWRt0ycL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796677168; bh=5DYBiOHoS8ywn8sWaub44sqv4ebjRp/LsKbLUfCRUD0=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=oWRt0ycLW2svk2mpKxB5w2PYQUwWYp+HpzWjKxi46G+sMgRkCR4dpsCwquOimXvte7qcPHtSHDk
- EqUmIOTqKOlYGvDMNMEuM8fzhZ3KEZ0JaUOiV8qPFxnAbQDMeO1UnOSQJ6W22P3Ms1RKeDynntw6N
- /v6srx3BIam3ksjl9MSqTUSASs6WR2VBQvSfVz+pUu2/zBgdeNA41WWa9tKqW9o0r+WZFaTP8y3xe
- eUKCJG7Ysd+A5SR/nxtJUGg1LOETjRDQ0zu1SBxzB2zUAHYeVF+lT2bhGMM81KXzHVehN2HWTT+4S
- vBmVJhYOu/wmmk99Hb7Hz6TL9UOTKVQx94Fw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796677168; bh=qJyKdQhJcFpR3QA3wdt3h0IzAyz8SuF68tudN1QtvN9=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=NAMGvTaRDSVEF3nBZi5vz2MIttn
- WX17+6IgekkNQ6K0B3WzEGRy0PcR2HXzolx0k235Ub7oVtx637tbtXwcbe5OuMud6D5xwYQ2cN4WO
- 4is+PdPTnLKXWzcduxPjxwbaQptrWqBoDBGLnwDKwNE5tWhgrwiWpsMy0Z/LFxnHS+j1itQjld8qU
- FVo681mTmvZI140QDlDzoqve/5FORqKi5d10nUwbhxU6mC5H3Hzb3UAscXL4CShOF+6qbeizX/XRW
- ETNDSm/3Yobx3SiuaDllmwoIz/yO2f71XdzgIdIA498pkQTtyldKt4mt1RQ6nZ8XGhG9rT4X+HwH2
- tYD069A==
-X-YMail-OSG: 95azs8sVM1m2bUklck4i43uNW1QK.9mEaaw7bP2ZCPwpuMzPOgIj.cu1Xdq2kSw
- bdh3e.8SiAkejIlaZ6GYm_ua4zcLG.1LBVfm76n58udLsoIW9CCZwyHOnKm2KkSmha8lO0D_5LiP
- p4.r3CLh4s3xm8VaKax5IuQv6tQ_JX1s5Rs9qtDLWY.pJMayjKhanCcUVjEs4YQb4Gcv.PWEZmEu
- fSoswbGjzUbSHPW8dRXYSFYUSF8pq9h9tBMRIv1OM42YoNa5N_YiXASo46GOKf5_.VDsBII8QauA
- SOkNniRC4pRH7tlmgMdRI7_jYqYgrlulRfyctvfm2bt6BxD0Z.VmcrEumzUoNW3UtRrPF1IvR9zH
- XaLp8nVjVswEDifNy1886He1QvT5K22IDBKeBlf4Of3NmBguJWrfqheZ57ZQWD4kJkHHmw.awoiv
- 078qRexdCfR_2HYOsLsil0QjXpgLQbBl636A_O.uUfjD0LbetQtaxADzqx34ERY5OikkJgASj3SS
- D3hNPv3DtbbKUmVsKlbMtS_IJXFNZOYKm6XJLuTfy55HttLVGWHsaJ6sQ1PTshtbGl4Av9DQS98F
- qvfD9dDSh7An8txADY2sX70Qnnr5w8wczC0TgCLN6_ZVaA.krSnXx8tzR5NtWrTgpYhijVbuy1X2
- 8tL9IrBWALgf1Rw.5wszFQ1iR5Xsz9Lfw.gXVvYhPoXFpwCRapS6xvSOkhuxNf6vhoWPSbOUEIjg
- NBRk0e.Y0KA1k.5XCCA12Grhl_Br4bXaBl3bxRIZI3URp0J2RLO3Bm2K18iofKENY9taThya95VH
- PmYqgMnDC_j7A2nnl8Ox5v9FzDlgbirrWocb4Ik7SwXQuAsPj5LOUZziSqWUwvm.KEUDUaCYtwrp
- ybQbv4K9exdkPe0.XRH5CAe_g6y74UfmMbUE.csGj1_PaWdu9kc0YFt5wwfy9uuTkRmSpLrUlKGa
- icVBVvIAw4PMPBqz5vf1Q6Gich7YTU1VavMdl_Lr.bHDqQNoJ.mnJpRfHjw7sp07gjLOUAXdkWdo
- Upa6m1pkE4ZC7icVpnDu5maWmQIjS3jthqvVAojbJUDsNDoOUmc.4_EFqpsgiHbFEaUY1MDm0hlf
- yg014KEGqlMbqHBVTP7Xojay8L_iXDmTnkH890iY8ajhrw5VvF4TEI3.1aGrmwA0mKNurPn3p0ci
- 4QJSq01fX59nspvVBE3x6qKGLDSL.pKFSghkUv0XJSW_wLtBm_jIFSwcMCKOntHEfj3kNsf5ZgDS
- lkJJ8tn5OL2ftECCm7oAV4UtysOCQNZjU0CbBFjydWP9yIzZ19nOJ3W5zaE6kzM5gGChWYdKQ70a
- BSW6MlJ8o9t13QxwsUURe4F8Spam._Y6SxX3NmycH1aX5sfFmP76H1WkataI5Jn5oKD3WYf7xhKZ
- mqVDmczrBCarcDZHLIiKjF60IUsh7LXIZwUpwinwdBhT.7dZXTdGLb3QGVZX.kT8A6dOKbuRDa0u
- r7w3n.drT6LGxAZQeyki0VOn93xUswb_em6nteF_4P59q8Vl.hb0gFM8vVIkx2JerG6___vNm90e
- VdFJxhMp0JR76NAHFUj_lYmvtl2QaD8Ih3CpFFLrkllzw7p2FOD7_xTPxBcOav1NPstPa7kmpVuM
- a7VVKH0NH38TDKJ755VYCmxJczRwfeny84GNJsyI1SUfjcrjtC.sfwuKGUp3NeioFv5s7xbzjsrh
- X8ByUYdxvR1BiZul9P.TsDKbokYcutmoT.PSWoADYaCNBpAJYohDNmxnIAly2i4IcERxwas84VtP
- N6aeFPp6XwC3ds6TPABfEQ3kk8tf9tm8gh5UsY2H7GQDnxcJGniUBgWTFqqD8Fz2Jov6sFqOyPPY
- wIslf1kLgQ_VFVJn.Uma1rZRg_6Ej_OYlpED58OTwLx_DB9cwppVO7wKWVsWN6uIRzxsuWrYF582
- S2h661HSvMPe7.3_6DJOLIjgz3Exc7OSMOU_3Qixkuuh24M5WdBikr9EdNCiVFb.RzSFUbHphSnL
- 3mZxkgV9hrAFP6dJcfvOVmP0VwV2M_ZTWBwfGjNQ5Prk2NYfdc3J_tYoMGN5a1wJ1MA9YMK.XBE9
- qVcEwgEpxbysOPMq5Uy_wBIEhriZXIbjknj3xChCpEEcvOdBiJu_.pNt2En_nqkng8ll6bX6HQ9R
- hxxKOMI5NmdtK_nKhCNQt4VrI7wuTLWw0chyZOHcxh1MYa5kPvFr9U_rxbgGjjqvJvohVvn6GH0M
- Vs_BUm164xKndbOf7Uhbn_IVHPSW8Hr9tx.hEJSQBFq3FYOTo2ZtyKVxOejPHe0osTIQmPHaC2Mb
- 9mTCqP6lS49cKni8Q4o5LzrzSXVf98gzOBikhpz9NKsLfav3TtA--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 0f5f6564-1191-4126-ac3e-d02e20a058a3
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Mon, 7 Dec 2026 20:59:28 +0000
-Received: by hermes--production-ir2-7c4859dc89-fxzr8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4dd4ee909ed786bbdbe9835e5cc2e372;
-          Mon, 07 Dec 2026 20:59:21 +0000 (UTC)
-Message-ID: <8fd95022-33be-42fc-94b8-65aa42ef8210@yahoo.com>
-Date: Mon, 7 Dec 2026 21:59:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4eANVF6
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0458cc9easo38348915ad.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:00:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796677222; x=1797282022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2jHd4B1RsLDVrsOk8bWyhQvzGyGkaipWUyDRGCt2TZU=;
+        b=f4eANVF6SfSl/7cbbG6SzeWI40N3Cz2Js+FXwCEQcwuF6hLVrY8JQaBFACHzb8yupd
+         wD5xArDF40WplqTgLMYrQJf36f3U3uEzYucAMQg2p7gdZihJX53gccJdYION7L8Farmn
+         kPWyg9HlNReGH+dJSCEbfxRNrN4GdpiZyE2GNjN7TSN6qa4vQ1oAjKNPy6LrLUncllzD
+         oQd7C7z8gAgSEfOgRl40LZ9yEl50v0hXHoEpYhCCell/hjaVhH+Hk5Bct5I8zVfwAZqZ
+         n8RLgLPveyg5XXGMg3EBI1t8BkszNihwJhgARu0xXI4+pGLpOng8iZAwGLQnix76tKJd
+         jQFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677222; x=1797282022;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2jHd4B1RsLDVrsOk8bWyhQvzGyGkaipWUyDRGCt2TZU=;
+        b=iHejKfTMe5IlO6T8Tg7tYLRu7NNDttefxdtOxhuJBykcQsSIHZFsmrPqLJwkSGG3EW
+         6z1YGXEOAnNG8aZ0EoFbtdPTOjjTQ74LOghcrFaebKRsOypSL8Atz60M4AQHhi1lpGvd
+         Gu9AKsBoY3y9MQ+/PMTblI3+oBIA0Ps7qRZ5B7nK/prZimLnHHDzovNOxzRKJdm3yN1U
+         CQ37Bky83uNlbZ7T3Kf87nEJPNIeWcZdAsh2PSPn8UoZ3Pk2aTcMt+E7Wp7fUFilx8gO
+         TcFasf2fyvSCOpMJiUpXqd2asrhY6rEMv5aNbMrfGQtjyqiZznNO6oPbwcyzYUVx/PRC
+         qKIw==
+X-Gm-Message-State: AB4q+uEm4Gkx31GiDnT53IvzH6F9W9Mqh+64uyOAGSrtmCxfyWX7s6RO
+	3Iv0O0fTrhjyXKiAs28Mf3NIOnJ3zioGADBn/YlSRjuXfj2twc0VMz8l
+X-Gm-Gg: AZFdTZfJUoK4lZ2sJNVA9pwhd+zi8TpEVy50WAj27rzWHdgme4TpjIuSPDDgK2u7R8L
+	CELA1FqBaSxnM8O/EdDbNdLRJBr3gUZkuKFg6AXQU5q8Dp2P9ldvDWmYIpSMqecz9GR5+oKOguF
+	WX7U8UcOmepE7f4mi0ET2RXvlXxBN/Y1fS0ggSMbqGF0V7/pp17bVy9F1X5myg4OK6/8g+ouiqk
+	QA2PoM/e1SYEtLUwYtAS2Xc+7IV9BNbUiUzflVOvY2Rycije27jEY8NZMicAq7IeN/kA+I84UHM
+	QLirB1D6P9P/k67xTDMDNj+cnnpJMq+NJ59iWKV8uyMrPPGY9PSMlYpgaMbR3LDJ47m+hjWby6f
+	jYUKInjforeUF9nEg9A2IWcuVjN613Jv8nU0HoJyAZi+p+pwe4zr0FUKoIY9r4sNvsYCScLJ5rS
+	6+JqZGfcNyujNL8uIJWZhHgRW1WTRcA5RffmlJztMt2UoxaXWDtJHt+O1tLAIJ5U2hsaIv5q5Db
+	3OdsjaEz3MmWVL/81nx4t6e5T6V/lvrLAEMtFbJgamKSNKHk8xYn/LmJZLbdg63Q0B/426op/la
+	0ZhSPAsn0aPpxxFKLnpEjQLXBaFEbJXiHuhoBieKYiYqZASOg8o45AlFgu0B1S6OGJ+8UD2jRS9
+	lm91pE8TWJh/pVkDewPRxQ5uW8SMQhaDiBsqOiV/TRSAd49Uo1hmzCOzAZLkzytw14psnPeXmMQ
+	k=
+X-Received: by 2002:a17:902:e949:b0:2ef:ee1b:8e52 with SMTP id d9443c01a7336-2f1ba19b7d2mr109341375ad.32.1796677221554;
+        Mon, 07 Dec 2026 13:00:21 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3b362d622sm22330735ad.17.2026.12.07.13.00.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:00:21 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org,
+	kuba@kernel.org,
+	bhelgaas@google.com,
+	robin.murphy@arm.com,
+	saeedm@nvidia.com,
+	leonro@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Date: Mon,  7 Dec 2026 20:58:57 +0000
+Message-ID: <20261207205900.4033348-12-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,281 +108,1110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v21 14/15] net: dsa: realtek: rtl8365mb: use PCP
- numbering on family D
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <7e21a9eb-14f5-40b1-ab9b-c88434d294e9@yahoo.com>
-Content-Language: pl
-In-Reply-To: <7e21a9eb-14f5-40b1-ab9b-c88434d294e9@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Transfer-Encoding: 8bit
 
-Family C has separate per-port registers for the 802.1p PCP given to
-untagged frames (0x0851-0x0852) and for the port's default internal
-priority (0x0877-0x0878). The shared QoS layer hands the backend internal
-priorities that are 802.1Q traffic types (Best Effort is 1, Background is
-0) and writes the untagged PCP separately.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Family D has no 0x0851-0x0852 registers: its per-port PVID register at
-0x0700 + port holds only the 12-bit VID, and
-dal_rtl8367d_vlan_portPvid_set() rejects any priority != 0. On an
-RTL8367S-VB the PCP of a newly inserted 802.1Q tag follows the frame's
-internal priority, so writing the traffic type as is made untagged
-frames leave an egress-tagged port with PCP 1 (Background) instead of
-PCP 0 (Best Effort).
+Add the data path. A queue consists of:
 
-The vendor API numbers family D internal priorities like PCP values:
-dal_rtl8367d_qos_init() maps each PCP to the same internal priority, sets
-the port priority to 0 and leaves 1p remarking disabled at reset. Do the
-same for the PCP mapping and port priority, relying on the hardware
-default for remarking. On family D, convert between traffic types and the
-chip's numbering at the register boundary: for the port priority, the
-PCP-to-priority and DSCP-to-priority tables, and the priority-to-queue
-table. The PCP of a newly inserted tag then matches the traffic type
-whichever source classified the frame, and each traffic type still lands
-in the same queue as before.
+  EQ ------ interrupt, one per queue
+   |
+   +-- rx CQ <-- RQ    8 buffers of 256K, each with a spare
+   |
+   +-- tx CQ <-- SQ    frames are copied into the arena
 
-Add the family D implementations of the qos_iprio_to_hw and
-qos_hw_to_iprio hooks introduced by the previous patch. Make the
-qos_set_untag_pcp hook optional and leave it unset on family D, which
-cannot assign a configurable PCP to untagged ingress frames. Use the
-absence of that capability to reject PCP trust, while keeping port-based
-default priority and DSCP trust supported. The family D hooks are wired
-up by the patch that adds the first family D chip, so this patch changes
-no behaviour yet.
+probe() allocates the memory, open() creates the objects in the card.
 
-Also reword the apptrust error message in rtl83xx-qos.c to
-"unsupported apptrust selector or order; dscp must precede pcp": the
-error is also returned for a selector other than dscp or pcp and for a
-repeated one, not only for a wrong order. This changes only the message
-text.
+Receive: the RQ is striding, many frames share a buffer. The IOMMU makes a
+buffer contiguous for the card. So posting one writes a single address,
+and needs no UMR. poll() reads the owner bits of up to 64 CQEs, and then
+needs only one barrier.
 
-Gustavo Foletto Mora, who reported the issue, confirmed on a TP-Link
-EX511 v2 with the baseline QoS configuration (no CONFIG_DCB) that
-untagged frames leave tagged with PCP 0, tagged frames keep their PCP,
-and the QoS registers read back in PCP numbering. Neither the rejection
-of PCP trust nor DSCP trust was exercised on hardware, as both need
-CONFIG_DCB.
+Send: xmit() puts the headers that the card needs into the WQE. The rest
+of the frame is one segment, also with TSO. The kernel limits the frames
+in flight. The SQ has room for all of them, so it is never full.
+tx_flush() asks for one completion for the whole batch.
 
-Reported-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-7067296792
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Interrupt moderation is 8 usec for rx and 32 usec for tx. With 8 usec for
+tx, each TSO frame of a stream would cause an interrupt.
+
+If a completion reports an error that stops its queue, poll() returns an
+error, and the kernel restarts the driver. Other rx errors only drop the
+frame.
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- drivers/net/dsa/realtek/realtek.h       |  7 ++--
- drivers/net/dsa/realtek/rtl8365mb.h     |  3 +-
- drivers/net/dsa/realtek/rtl8365mb_qos.c | 56 +++++++++++++++++++------
- drivers/net/dsa/realtek/rtl8365mb_qos.h |  2 +
- drivers/net/dsa/realtek/rtl83xx-qos.c   |  2 +-
- 5 files changed, 52 insertions(+), 18 deletions(-)
+ drivers/net/bpf_nic/progs/mlx5.bpf.c | 764 +++++++++++++++++++++++++++
+ drivers/net/bpf_nic/progs/mlx5.h     | 217 ++++++++
+ 2 files changed, 981 insertions(+)
 
-diff --git a/drivers/net/dsa/realtek/realtek.h b/drivers/net/dsa/realtek/realtek.h
-index ffaf901..3f8e2d8 100644
---- a/drivers/net/dsa/realtek/realtek.h
-+++ b/drivers/net/dsa/realtek/realtek.h
-@@ -190,9 +190,10 @@ struct realtek_ops {
- 	 * priority. A *_prio getter returns an iprio or a negative errno.
- 	 */
- 	int	(*qos_get_port_prio)(struct realtek_priv *priv, int port);
--	/* Set the priority of @port to @iprio, and make @untag_pcp the PCP
--	 * given to untagged frames on @port. @untag_pcp is an 802.1p
--	 * priority, not an iprio.
-+	/* Set the priority of @port to @iprio. Where supported, also make
-+	 * @untag_pcp the PCP given to untagged frames on @port. Hardware without
-+	 * a separately configurable untagged PCP must reject PCP trust.
-+	 * @untag_pcp is an 802.1p priority, not an iprio.
- 	 */
- 	int	(*qos_set_port_prio)(struct realtek_priv *priv, int port,
- 				     u8 iprio, u8 untag_pcp);
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index b87b7bc..0ada87b 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -36,7 +36,8 @@ struct rtl8365mb_l2_mc;
-  * @l2_mc_to_data: pack a multicast L2 table entry
-  * @qos_iprio_to_hw: convert a traffic type to a hardware priority
-  * @qos_hw_to_iprio: convert a hardware priority to a traffic type
-- * @qos_set_untag_pcp: program the per-port untagged PCP where supported
-+ * @qos_set_untag_pcp: program the per-port untagged PCP, or NULL if the
-+ *	family has no configurable untagged PCP (family D)
-  */
- struct rtl8365mb_family_info {
- 	enum rtl8365mb_family family;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-index d422955..a525fab 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-@@ -22,8 +22,11 @@
- #include "rtl8365mb_qos.h"
+diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/progs/mlx5.bpf.c
+index c1d02b29f31f..704adb608538 100644
+--- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
++++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
+@@ -931,6 +931,733 @@ static int mlx5_function_teardown(struct bpf_nic *nic)
+ 	return mlx5_cmd_exec(nic);
+ }
  
- /* The shared rtl83xx-qos.c layer hands this backend internal priorities
-- * that are 802.1Q traffic types. The chip's own priority is derived from
-- * them through the qos_* hooks of struct rtl8365mb_family_info.
-+ * that are 802.1Q traffic types, one per traffic type. Family C stores them
-+ * as they are. Family D numbers its internal priorities like PCP values, as
-+ * its vendor API does, and takes the PCP of a newly inserted 802.1Q tag from
-+ * the internal priority, so it converts them at the register boundary
-+ * through the qos_* hooks of struct rtl8365mb_family_info.
-  */
- static_assert(RTL8365MB_NUM_INTERNAL_PRIOS == IEEE8021Q_TT_MAX);
++/*
++ * The data path. Rings and buffers are in the arena. WQEs are the descriptors,
++ * and CQEs are the completions:
++ *
++ *   tx:  frame --xmit()--> SQ --tx_flush(), doorbell--> card --> wire
++ *                                                         |
++ *        bpf_nic_tx_done() <--poll()-- tx CQ <--CQE-------+
++ *
++ *   rx:  wire --> card --frame--> buffer of the RQ
++ *                   |
++ *                   +--CQE--> rx CQ --poll()--> bpf_nic_rx() --> stack
++ *
++ *   irq: CQE --> CQ --event--> EQ --MSI-X--> NAPI --> poll()
++ *                ^                                      |
++ *                +--arm-- irq_enable() <--no more work--+
++ */
++
++/*
++ * Take the next completion, if there is one. Look for a whole batch at a time,
++ * since a batch needs only one barrier.
++ */
++static struct mlx5_cqe64 __arena *mlx5_cq_next(struct mlx5_cq __arena *cq)
++{
++	u32 ci = cq->cons_index, size = cq->size, pi;
++	struct mlx5_cqe64 __arena *cqes = cq->cqes;
++
++	if (ci == cq->prod_index) {
++		for (pi = ci; pi - ci < MLX5_CQ_BATCH; pi++) {
++			u8 op_own = READ_ONCE(cqes[pi & (size - 1)].op_own);
++
++			if ((op_own & MLX5_CQE_OWNER_MASK) != !!(pi & size))
++				break;
++		}
++		if (pi == ci)
++			return NULL;
++		cq->prod_index = pi;
++		/* Read the CQEs and their frames after the owner bits */
++		bpf_nic_dma_rmb();
++	}
++	WRITE_ONCE(cq->cons_index, ci + 1);
++	return &cqes[ci & (size - 1)];
++}
++
++static void mlx5_cq_set_ci(struct mlx5_cq __arena *cq)
++{
++	cq->db->set_ci = cpu_to_be32(cq->cons_index & MLX5_CI_MASK);
++}
++
++static void mlx5_cq_arm(struct bpf_nic *nic, struct mlx5_cq __arena *cq)
++{
++	u32 sn = READ_ONCE(cq->arm_sn) & MLX5_CQ_SN_MASK;
++	u32 ci = READ_ONCE(cq->cons_index) & MLX5_CI_MASK;
++	u64 val = sn << MLX5_CQ_SN_SHIFT | ci;
++
++	cq->db->arm = cpu_to_be32(val);
++	bpf_nic_write64(nic, mlx5_uar(MLX5_CQ_DOORBELL),
++			cpu_to_be64(val << 32 | cq->obj.id));
++}
++
++/*
++ * This can run beside the next poll(), so it only reads what poll() writes. The
++ * card interrupts if it has CQEs that poll() has not seen.
++ */
++SEC("struct_ops")
++int BPF_PROG(mlx5_irq_enable, struct bpf_nic *nic, u32 queue)
++{
++	struct mlx5_channel __arena *c = &mdev->channels[queue];
++
++	mlx5_cq_arm(nic, &c->rx_cq);
++	mlx5_cq_arm(nic, &c->tx_cq);
++	return 0;
++}
++
++/* A CQ sends one event each time it is armed, so the EQ cannot fill up */
++static void mlx5_poll_comp_eq(struct bpf_nic *nic,
++			      struct mlx5_channel __arena *c)
++{
++	u32 ci = c->eq.cons_index;
++	struct mlx5_eqe __arena *eqe;
++	struct mlx5_cq __arena *cq;
++
++	while ((eqe = mlx5_eq_next(&c->eq))) {
++		u32 cqn = be32_to_cpu(eqe->cqn) & MLX5_CQN_MASK;
++
++		cq = cqn == c->rx_cq.obj.id ? &c->rx_cq : &c->tx_cq;
++		WRITE_ONCE(cq->arm_sn, cq->arm_sn + 1);
++	}
++	/*
++	 * Arm the EQ here, not in irq_enable(). That can run beside the next
++	 * poll(), and an old index could get to the card after a new one.
++	 */
++	if (c->eq.cons_index != ci)
++		mlx5_eq_update_ci(nic, &c->eq, true);
++}
++
++static u8 mlx5_cqe_opcode(struct mlx5_cqe64 __arena *cqe)
++{
++	return cqe->op_own >> CQE_OPCODE_SHIFT;
++}
++
++static int mlx5_poll_tx_cq(struct mlx5_channel __arena *c,
++			   struct bpf_nic_poll *poll)
++{
++	struct mlx5_cqe64 __arena *cqe;
++	u32 index, frames;
++
++	while ((cqe = mlx5_cq_next(&c->tx_cq))) {
++		if (mlx5_cqe_opcode(cqe) != MLX5_CQE_REQ)
++			return -EIO;
++
++		index = be16_to_cpu(cqe->wqe_counter) % MLX5_SQ_SIZE;
++		frames = c->sq.frames_at[index];
++		bpf_nic_tx_done(poll, frames - c->frames_done);
++		c->frames_done = frames;
++	}
++	mlx5_cq_set_ci(&c->tx_cq);
++	return 0;
++}
++
++/* These errors stop the RQ. After others, such as a long frame, it goes on. */
++static bool mlx5_rq_has_stopped(struct mlx5_cqe64 __arena *cqe)
++{
++	return mlx5_cqe_opcode(cqe) != MLX5_CQE_RESP_ERR ||
++	       cqe->syndrome == MLX5_CQE_SYNDROME_LOCAL_QP_OP_ERR ||
++	       cqe->syndrome == MLX5_CQE_SYNDROME_LOCAL_PROT_ERR ||
++	       cqe->syndrome == MLX5_CQE_SYNDROME_WR_FLUSH_ERR;
++}
++
++static bool mlx5_csum_ok(struct mlx5_cqe64 __arena *cqe)
++{
++	/* In a tunnel the bits are about the inner headers */
++	return (cqe->hds_ip_ext & CQE_L3_OK) && (cqe->hds_ip_ext & CQE_L4_OK) &&
++	       (cqe->l4_l3_hdr_type & CQE_L4_HDR_TYPE) &&
++	       !(cqe->tls_outer_l3_tunneled & CQE_TUNNELED);
++}
++
++/* Returns the number of frames, 0 or 1 */
++static int mlx5_handle_rx_cqe(struct mlx5_rq __arena *rq,
++			      struct mlx5_cqe64 __arena *cqe,
++			      struct bpf_nic_poll *poll)
++{
++	u32 offset = be16_to_cpu(cqe->wqe_counter) * MLX5_STRIDE_SIZE;
++	u32 strides = be16_to_cpu(cqe->filler_consumed_strides);
++	u32 id = be16_to_cpu(cqe->wqe_id) % MLX5_RQ_SIZE;
++	u32 flags = 0, hash = 0;
++
++	rq->consumed_strides[id] += strides & CQE_CONSUMED_STRIDES;
++
++	if (mlx5_cqe_opcode(cqe) != MLX5_CQE_RESP_SEND) {
++		if (mlx5_rq_has_stopped(cqe))
++			return -EIO;
++		flags = BPF_NIC_RX_ERROR;
++	} else if (strides & CQE_FILLER) {
++		/* No frame: the next one did not fit into this buffer */
++		return 0;
++	}
++
++	if (cqe->rss_hash_type & (CQE_RSS_HTYPE_IP | CQE_RSS_HTYPE_L4))
++		hash = be32_to_cpu(cqe->rss_hash_result);
++	if (cqe->rss_hash_type & CQE_RSS_HTYPE_L4)
++		flags |= BPF_NIC_RX_HASH_L4;
++	if (mlx5_csum_ok(cqe))
++		flags |= BPF_NIC_RX_CSUM_OK;
++
++	rx_buf_pass(&rq->bufs[id], poll, offset, be16_to_cpu(cqe->byte_cnt),
++		    hash, flags);
++	return 1;
++}
++
++/* The RQ is a linked list, so one WQE stays with the driver as its end */
++static void mlx5_post_rx_wqes(struct mlx5_rq __arena *rq)
++{
++	rq->db->rcv = cpu_to_be32((u16)(rq->tail + MLX5_RQ_SIZE - 1));
++}
++
++static void mlx5_refill_rq(struct mlx5_rq __arena *rq)
++{
++	u32 tail = rq->tail;
++
++	while (rq->consumed_strides[tail % MLX5_RQ_SIZE] >= MLX5_NUM_STRIDES) {
++		u32 id = tail++ % MLX5_RQ_SIZE;
++		u64 addr = dma_addr(rx_buf_post(&rq->bufs[id]));
++
++		rq->wqes[id].data.addr = cpu_to_be64(addr);
++		rq->consumed_strides[id] = 0;
++	}
++	if (tail == rq->tail)
++		return;
++
++	rq->tail = tail;
++	bpf_nic_dma_rmb();	/* be done with a buffer before it goes back */
++	bpf_nic_dma_wmb();	/* write the WQEs and free the CQEs first */
++	mlx5_post_rx_wqes(rq);
++}
++
++static int mlx5_poll_rx_cq(struct mlx5_channel __arena *c,
++			   struct bpf_nic_poll *poll)
++{
++	struct mlx5_cqe64 __arena *cqe;
++	u32 frames = 0;
++	int ret;
++
++	while (frames < poll->budget && (cqe = mlx5_cq_next(&c->rx_cq))) {
++		ret = mlx5_handle_rx_cqe(&c->rq, cqe, poll);
++		if (ret < 0)
++			return ret;
++		frames += ret;
++	}
++	mlx5_cq_set_ci(&c->rx_cq);
++	mlx5_refill_rq(&c->rq);
++	return 0;
++}
++
++SEC("struct_ops")
++int BPF_PROG(mlx5_poll, struct bpf_nic *nic, struct bpf_nic_poll *poll)
++{
++	struct mlx5_channel __arena *c = &mdev->channels[poll->queue];
++	int err;
++
++	mlx5_poll_comp_eq(nic, c);
++	err = mlx5_poll_tx_cq(c, poll);
++	if (err)
++		return err;
++	return mlx5_poll_rx_cq(c, poll);
++}
++
++static void mlx5_set_data_seg(struct mlx5_wqe_data_seg __arena *dseg,
++			      void __arena *data, u32 len)
++{
++	dseg->byte_count = cpu_to_be32(len);
++	dseg->lkey = cpu_to_be32(mdev->mkey.id << MLX5_MKEY_INDEX_SHIFT);
++	dseg->addr = cpu_to_be64(dma_addr(data));
++}
++
++/* Add a WQE of @ds_cnt segments, and fill in its control segment */
++static struct mlx5_tx_wqe __arena *mlx5_sq_push(struct mlx5_sq __arena *sq,
++						u8 opcode, u32 ds_cnt)
++{
++	struct mlx5_tx_wqe __arena *wqe = &sq->wqes[sq->pc % MLX5_SQ_SIZE];
++	u32 index = (u16)sq->pc << MLX5_WQE_CTRL_WQE_INDEX_SHIFT;
++	u32 qpn = sq->obj.id << MLX5_WQE_CTRL_QPN_SHIFT;
++
++	wqe->ctrl.opmod_idx_opcode = cpu_to_be32(index | opcode);
++	wqe->ctrl.qpn_ds = cpu_to_be32(qpn | ds_cnt);
++	wqe->ctrl.fm_ce_se = 0;
++	wqe->ctrl.general_id = 0;
++	sq->pc += DIV_ROUND_UP(ds_cnt, MLX5_SEND_WQEBB_NUM_DS);
++	return wqe;
++}
++
++static void mlx5_set_eth_seg(struct mlx5_wqe_eth_seg __arena *eseg,
++			     struct bpf_nic_tx *tx, u8 __arena *data, u32 ihs)
++{
++	u8 csum = MLX5_ETH_WQE_L3_CSUM | MLX5_ETH_WQE_L4_CSUM;
++	u8 __arena *hdr = eseg->inline_hdr;
++
++	eseg->swp_offsets = 0;
++	eseg->cs_flags = tx->l4_offset ? csum : 0;
++	eseg->swp_flags = 0;
++	eseg->mss = cpu_to_be16(tx->mss);
++	eseg->flow_table_metadata = 0;
++	eseg->inline_hdr_sz = cpu_to_be16(ihs);
++	eseg->inline_hdr[0] = 0;
++	eseg->inline_hdr[1] = 0;
++
++	for (u32 i = 0; i < ihs; i++)
++		hdr[i] = data[i];
++}
++
++SEC("struct_ops")
++int BPF_PROG(mlx5_xmit, struct bpf_nic *nic, struct bpf_nic_tx *tx)
++{
++	struct mlx5_sq __arena *sq = &mdev->channels[tx->queue].sq;
++	u8 opcode = tx->mss ? MLX5_OPCODE_LSO : MLX5_OPCODE_SEND;
++	u32 len = tx->len, ihs, ds_cnt_inl, ds_cnt, room;
++	struct mlx5_tx_wqe __arena *wqe;
++	u8 __arena *data;
++
++	/*
++	 * The SQ is never full. It has room for all frames that can be in
++	 * flight, and for the NOPs below, which take less than one WQE.
++	 */
++	BUILD_BUG_ON((BPF_NIC_TX_FRAMES + 1) * MLX5_MAX_WQEBBS > MLX5_SQ_SIZE);
++
++	data = tx_buf_copy(&sq->buf, tx);
++	if (!data)
++		return -EFAULT;
++
++	/*
++	 * The WQE has the headers that the card needs. The card fetches the
++	 * rest of the frame from the copy:
++	 *
++	 *   | ctrl | eth | headers (ihs bytes) | address of the rest |
++	 */
++	ihs = tx->hdr_len ?: min(len, mdev->min_inline);
++	ds_cnt_inl = DIV_ROUND_UP(MLX5_INLINE_OFFSET + ihs, MLX5_SEND_WQE_DS);
++	ds_cnt = ds_cnt_inl + (len > ihs);
++
++	/* A WQE does not wrap around the end of the ring */
++	room = MLX5_SQ_SIZE - sq->pc % MLX5_SQ_SIZE;
++	if (room * MLX5_SEND_WQEBB_NUM_DS < ds_cnt) {
++		while (room--)
++			mlx5_sq_push(sq, MLX5_OPCODE_NOP, 1);
++	}
++
++	wqe = mlx5_sq_push(sq, opcode, ds_cnt);
++	mlx5_set_eth_seg(&wqe->eth, tx, data, ihs);
++	if (len > ihs) {
++		struct mlx5_wqe_data_seg __arena *segs = (void __arena *)wqe;
++
++		mlx5_set_data_seg(&segs[ds_cnt_inl], data + ihs, len - ihs);
++	}
++	sq->last = wqe;
++	sq->frames_sent++;
++	return 0;
++}
++
++SEC("struct_ops")
++int BPF_PROG(mlx5_tx_flush, struct bpf_nic *nic, u32 queue)
++{
++	struct mlx5_sq __arena *sq = &mdev->channels[queue].sq;
++	struct mlx5_tx_wqe __arena *wqe = sq->last;
++
++	if (!wqe)
++		return 0;
++	sq->last = NULL;
++
++	/* One CQE completes the whole batch */
++	sq->frames_at[wqe - sq->wqes] = sq->frames_sent;
++	wqe->ctrl.fm_ce_se = cpu_to_be32(MLX5_WQE_CTRL_CQ_UPDATE);
++
++	bpf_nic_dma_wmb();	/* write the WQEs before the doorbell record */
++	sq->db->snd = cpu_to_be32((u16)sq->pc);
++
++	/* Ring the doorbell with the first 8 bytes of the last WQE */
++	bpf_nic_write64(nic, mlx5_uar(MLX5_BF_OFFSET), *(u64 __arena *)wqe);
++	return 0;
++}
++
++/*
++ * Queues. A channel has these rings, and each arrow is a report of the card:
++ *
++ *   SQ --CQE--> tx CQ --+
++ *                       +--event--> EQ --> MSI-X vector of the queue
++ *   RQ --CQE--> rx CQ --+
++ *
++ * A ring is created after the one that it reports to.
++ */
++
++/* WQEs need a memory key. One is enough, since the IOMMU limits the DMA. */
++static int mlx5_create_mkey(struct bpf_nic *nic)
++{
++	void __arena *in, *mkc;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_MKEY,
++			   MLX5_ST_SZ_BYTES(create_mkey_in));
++	mkc = MLX5_ADDR_OF(create_mkey_in, in, memory_key_mkey_entry);
++	MLX5_SET(mkc, mkc, access_mode_1_0, MLX5_MKC_ACCESS_MODE_PA);
++	MLX5_SET(mkc, mkc, lw, 1);
++	MLX5_SET(mkc, mkc, lr, 1);
++	MLX5_SET(mkc, mkc, relaxed_ordering_read,
++		 MLX5_CAP_GEN(mdev, relaxed_ordering_read));
++	MLX5_SET(mkc, mkc, relaxed_ordering_write,
++		 MLX5_CAP_GEN(mdev, relaxed_ordering_write));
++	MLX5_SET(mkc, mkc, pd, mdev->pd.id);
++	MLX5_SET_TO_ONES(mkc, mkc, qpn);
++	MLX5_SET(mkc, mkc, length64, 1);
++	return mlx5_create_obj(nic, &mdev->mkey, MLX5_CMD_OP_DESTROY_MKEY);
++}
++
++/* What all queues share */
++static int mlx5_create_resources(struct bpf_nic *nic)
++{
++	void __arena *in;
++	int err;
++
++	err = mlx5_alloc_obj(nic, &mdev->pd, MLX5_CMD_OP_ALLOC_PD,
++			     MLX5_CMD_OP_DEALLOC_PD);
++	if (err)
++		return err;
++	err = mlx5_alloc_obj(nic, &mdev->td, MLX5_CMD_OP_ALLOC_TRANSPORT_DOMAIN,
++			     MLX5_CMD_OP_DEALLOC_TRANSPORT_DOMAIN);
++	if (err)
++		return err;
++	err = mlx5_create_mkey(nic);
++	if (err)
++		return err;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_TIS,
++			   MLX5_ST_SZ_BYTES(create_tis_in));
++	MLX5_SET(create_tis_in, in, ctx.transport_domain, mdev->td.id);
++	err = mlx5_create_obj(nic, &mdev->tis, MLX5_CMD_OP_DESTROY_TIS);
++	if (err)
++		return err;
++
++	return mlx5_alloc_obj(nic, &mdev->q_counter,
++			      MLX5_CMD_OP_ALLOC_Q_COUNTER,
++			      MLX5_CMD_OP_DEALLOC_Q_COUNTER);
++}
++
++/* Set how much of each frame the card needs to find in the WQE */
++static void mlx5_set_min_inline(void __arena *vport_ctx)
++{
++	u32 cap = MLX5_CAP_ETH(mdev, wqe_inline_mode);
++	u32 mode = MLX5_INLINE_MODE_NONE;
++
++	if (cap == MLX5_CAP_INLINE_MODE_L2)
++		mode = MLX5_INLINE_MODE_L2;
++	else if (cap == MLX5_CAP_INLINE_MODE_VPORT_CONTEXT)
++		mode = MLX5_GET(nic_vport_context, vport_ctx,
++				min_wqe_inline_mode);
++
++	/* The card may take the priority from DSCP in the IP header */
++	if (mode == MLX5_INLINE_MODE_L2 && MLX5_CAP_GEN(mdev, qcam_reg))
++		mode = MLX5_INLINE_MODE_IP;
++
++	mdev->inline_mode = mode;
++	if (mode == MLX5_INLINE_MODE_L2)
++		mdev->min_inline = MLX5_INLINE_L2_SIZE;
++	else if (mode != MLX5_INLINE_MODE_NONE)
++		mdev->min_inline = MLX5_INLINE_L4_SIZE;
++}
++
++static int mlx5_query_vport(struct bpf_nic *nic)
++{
++	u32 outlen = MLX5_ST_SZ_BYTES(query_nic_vport_context_out);
++	void __arena *ctx, *out = &mdev->cmd.out;
++	int err;
++
++	mlx5_cmd_init(MLX5_CMD_OP_QUERY_NIC_VPORT_CONTEXT,
++		      MLX5_ST_SZ_BYTES(query_nic_vport_context_in));
++	err = mlx5_cmd_query(nic, outlen);
++	if (err)
++		return err;
++
++	ctx = MLX5_ADDR_OF(query_nic_vport_context_out, out, nic_vport_context);
++	mlx5_set_min_inline(ctx);
++	return 0;
++}
++
++static int mlx5_alloc_cq(struct bpf_nic *nic, struct mlx5_cq __arena *cq,
++			 struct mlx5_cq_db __arena *db, u32 size)
++{
++	cq->db = db;
++	cq->size = size;
++	cq->cqes = dma_alloc(nic, size * sizeof(*cq->cqes));
++	return cq->cqes ? 0 : -ENOMEM;
++}
++
++static int mlx5_alloc_channel(struct bpf_nic *nic,
++			      struct mlx5_channel __arena *c)
++{
++	struct mlx5_db __arena *db;
++	int err;
++
++	db = dma_alloc(nic, sizeof(*db));
++	c->rq.wqes = dma_alloc(nic, MLX5_RQ_SIZE * sizeof(*c->rq.wqes));
++	c->sq.wqes = dma_alloc(nic, MLX5_SQ_SIZE * sizeof(*c->sq.wqes));
++	c->sq.buf.mem = dma_alloc(nic, TX_BUF_SIZE);
++	if (!db || !c->rq.wqes || !c->sq.wqes || !c->sq.buf.mem ||
++	    rx_bufs_alloc(nic, c->rq.bufs, MLX5_RQ_SIZE, MLX5_RX_BUF_SIZE))
++		return -ENOMEM;
++	c->rq.db = &db->rq;
++	c->sq.db = &db->sq;
++
++	err = mlx5_alloc_cq(nic, &c->rx_cq, &db->rx_cq, MLX5_RX_CQ_SIZE);
++	if (err)
++		return err;
++	err = mlx5_alloc_cq(nic, &c->tx_cq, &db->tx_cq, MLX5_TX_CQ_SIZE);
++	if (err)
++		return err;
++	return mlx5_alloc_eq(nic, &c->eq);
++}
++
++/* The heap frees nothing, so probe() allocates rings, and open() reuses them */
++static int mlx5_alloc_channels(struct bpf_nic *nic, u32 nr)
++{
++	u32 eqs = MLX5_CAP_GEN(mdev, max_num_eqs) ?:
++		  BIT(MLX5_CAP_GEN(mdev, log_max_eq));
++	int err;
++
++	nr = min(nr, eqs - MLX5_NUM_ASYNC_EQS);
++	nr = min(nr, BIT(MLX5_CAP_GEN(mdev, log_max_rq)));
++	nr = min(nr, BIT(MLX5_CAP_GEN(mdev, log_max_sq)));
++	mdev->num_channels = nr;
++
++	for (u32 i = 0; i < nr; i++) {
++		err = mlx5_alloc_channel(nic, &mdev->channels[i]);
++		if (err)
++			return err;
++	}
++	return 0;
++}
++
++static int mlx5_set_cq_moderation(struct bpf_nic *nic, u32 cqn, u32 period)
++{
++	void __arena *in, *cqc, *select;
++
++	if (!MLX5_CAP_GEN(mdev, cq_moderation))
++		return 0;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_MODIFY_CQ,
++			   MLX5_ST_SZ_BYTES(modify_cq_in));
++	MLX5_SET(modify_cq_in, in, cqn, cqn);
++	select = MLX5_ADDR_OF(modify_cq_in, in,
++			      modify_field_select_resize_field_select);
++	MLX5_SET(modify_field_select, select, modify_field_select,
++		 MLX5_CQ_MODIFY_PERIOD | MLX5_CQ_MODIFY_COUNT);
++	cqc = MLX5_ADDR_OF(modify_cq_in, in, cq_context);
++	MLX5_SET(cqc, cqc, cq_period, period);
++	MLX5_SET(cqc, cqc, cq_max_count, MLX5_CQ_MODERATION_PKTS);
++	return mlx5_cmd_exec(nic);
++}
++
++static int mlx5_open_cq(struct bpf_nic *nic, struct mlx5_cq __arena *cq, u8 eqn,
++			u32 period_mode, u32 period)
++{
++	u8 op_own = MLX5_CQE_INVALID << CQE_OPCODE_SHIFT | MLX5_CQE_OWNER_MASK;
++	u32 i, size = cq->size;
++	void __arena *in, *cqc;
++	int err;
++
++	cq->cons_index = 0;
++	cq->prod_index = 0;
++	cq->arm_sn = 0;
++	cq->db->set_ci = 0;
++	cq->db->arm = cpu_to_be32(MLX5_CQ_INIT_CMD_SN);
++
++	bpf_for(i, 0, size) {	/* see arena_memset() */
++		cq->cqes[i].validity_iteration_count = 0xff;
++		cq->cqes[i].op_own = op_own;
++	}
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_CQ,
++			   MLX5_ST_SZ_BYTES(create_cq_in));
++	cqc = MLX5_ADDR_OF(create_cq_in, in, cq_context);
++	MLX5_SET(cqc, cqc, cq_period_mode, period_mode);
++	MLX5_SET(cqc, cqc, log_cq_size, __builtin_ctz(size));
++	MLX5_SET(cqc, cqc, uar_page, mdev->uar.id);
++	MLX5_SET(cqc, cqc, c_eqn_or_apu_element, eqn);
++	MLX5_SET64(cqc, cqc, dbr_addr, dma_addr(cq->db));
++	mlx5_cmd_put_pas(cq->cqes, size * sizeof(*cq->cqes));
++	err = mlx5_create_obj(nic, &cq->obj, MLX5_CMD_OP_DESTROY_CQ);
++	if (err)
++		return err;
++	return mlx5_set_cq_moderation(nic, cq->obj.id, period);
++}
++
++/* The WQ is the last field of its command. The list of pages follows it. */
++static void mlx5_set_wq(void __arena *wq, void __arena *wqes,
++			struct mlx5_wq_db __arena *db, u32 log_size,
++			u32 log_stride)
++{
++	MLX5_SET(wq, wq, pd, mdev->pd.id);
++	MLX5_SET(wq, wq, log_wq_sz, log_size);
++	MLX5_SET(wq, wq, log_wq_stride, log_stride);
++	MLX5_SET64(wq, wq, dbr_addr, dma_addr(db));
++	mlx5_cmd_put_pas(wqes, BIT(log_size + log_stride));
++}
++
++/* Timestamps are not used, but the format must be one that the card has */
++static u32 mlx5_ts_format(u32 cap)
++{
++	if (cap == MLX5_TIMESTAMP_FORMAT_CAP_FREE_RUNNING)
++		return MLX5_TIMESTAMP_FORMAT_FREE_RUNNING;
++	return MLX5_TIMESTAMP_FORMAT_REAL_TIME;
++}
++
++static int mlx5_open_sq(struct bpf_nic *nic, struct mlx5_sq __arena *sq,
++			u32 cqn)
++{
++	u32 inline_cap = MLX5_CAP_ETH(mdev, wqe_inline_mode);
++	void __arena *in, *sqc, *wq;
++	int err;
++
++	sq->last = NULL;
++	sq->pc = 0;
++	sq->frames_sent = 0;
++	sq->db->snd = 0;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_SQ,
++			   MLX5_ST_SZ_BYTES(create_sq_in));
++	sqc = MLX5_ADDR_OF(create_sq_in, in, ctx);
++	MLX5_SET(sqc, sqc, cqn, cqn);
++	MLX5_SET(sqc, sqc, tis_lst_sz, 1);
++	MLX5_SET(sqc, sqc, tis_num_0, mdev->tis.id);
++	MLX5_SET(sqc, sqc, flush_in_error_en, 1);
++	MLX5_SET(sqc, sqc, ts_format,
++		 mlx5_ts_format(MLX5_CAP_GEN(mdev, sq_ts_format)));
++	if (inline_cap == MLX5_CAP_INLINE_MODE_VPORT_CONTEXT)
++		MLX5_SET(sqc, sqc, min_wqe_inline_mode, mdev->inline_mode);
++
++	wq = MLX5_ADDR_OF(sqc, sqc, wq);
++	MLX5_SET(wq, wq, wq_type, MLX5_WQ_TYPE_CYCLIC);
++	MLX5_SET(wq, wq, uar_page, mdev->uar.id);
++	mlx5_set_wq(wq, sq->wqes, sq->db, MLX5_LOG_SQ_SIZE,
++		    MLX5_LOG_SEND_WQE_BB);
++	err = mlx5_create_obj(nic, &sq->obj, MLX5_CMD_OP_DESTROY_SQ);
++	if (err)
++		return err;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_MODIFY_SQ,
++			   MLX5_ST_SZ_BYTES(modify_sq_in));
++	MLX5_SET(modify_sq_in, in, sqn, sq->obj.id);
++	MLX5_SET(modify_sq_in, in, sq_state, MLX5_SQC_STATE_RST);
++	MLX5_SET(modify_sq_in, in, ctx.state, MLX5_SQC_STATE_RDY);
++	return mlx5_cmd_exec(nic);
++}
++
++static void mlx5_init_rq(struct mlx5_rq __arena *rq)
++{
++	rq->tail = 0;
++	rq->db->rcv = 0;
++	for (u32 i = 0; i < MLX5_RQ_SIZE; i++) {
++		struct mlx5_rx_wqe __arena *wqe = &rq->wqes[i];
++
++		wqe->next_wqe_index = cpu_to_be16((i + 1) % MLX5_RQ_SIZE);
++		mlx5_set_data_seg(&wqe->data, rx_buf_post(&rq->bufs[i]),
++				  MLX5_RX_BUF_SIZE);
++		rq->consumed_strides[i] = 0;
++	}
++}
++
++static int mlx5_open_rq(struct bpf_nic *nic, struct mlx5_rq __arena *rq,
++			u32 cqn)
++{
++	void __arena *in, *rqc, *wq;
++	int err;
++
++	mlx5_init_rq(rq);
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_RQ,
++			   MLX5_ST_SZ_BYTES(create_rq_in));
++	rqc = MLX5_ADDR_OF(create_rq_in, in, ctx);
++	MLX5_SET(rqc, rqc, cqn, cqn);
++	MLX5_SET(rqc, rqc, vsd, 1);	/* VLAN tags stay in the frame */
++	MLX5_SET(rqc, rqc, counter_set_id, mdev->q_counter.id);
++	MLX5_SET(rqc, rqc, ts_format,
++		 mlx5_ts_format(MLX5_CAP_GEN(mdev, rq_ts_format)));
++
++	wq = MLX5_ADDR_OF(rqc, rqc, wq);
++	MLX5_SET(wq, wq, wq_type, MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ);
++	MLX5_SET(wq, wq, end_padding_mode, MLX5_WQ_END_PAD_MODE_ALIGN);
++	MLX5_SET(wq, wq, log_wqe_num_of_strides,
++		 MLX5_LOG_NUM_STRIDES - MLX5_MPWQE_LOG_NUM_STRIDES_BASE);
++	MLX5_SET(wq, wq, log_wqe_stride_size,
++		 MLX5_LOG_STRIDE_SIZE - MLX5_MPWQE_LOG_STRIDE_SZ_BASE);
++	mlx5_set_wq(wq, rq->wqes, rq->db, MLX5_LOG_RQ_SIZE,
++		    MLX5_LOG_RX_WQE_SIZE);
++	err = mlx5_create_obj(nic, &rq->obj, MLX5_CMD_OP_DESTROY_RQ);
++	if (err)
++		return err;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_MODIFY_RQ,
++			   MLX5_ST_SZ_BYTES(modify_rq_in));
++	MLX5_SET(modify_rq_in, in, rqn, rq->obj.id);
++	MLX5_SET(modify_rq_in, in, rq_state, MLX5_RQC_STATE_RST);
++	MLX5_SET(modify_rq_in, in, ctx.state, MLX5_RQC_STATE_RDY);
++	err = mlx5_cmd_exec(nic);
++	if (err)
++		return err;
++
++	mlx5_post_rx_wqes(rq);
++	return 0;
++}
++
++static int mlx5_open_channel(struct bpf_nic *nic,
++			     struct mlx5_channel __arena *c)
++{
++	u32 mode = MLX5_CQ_PERIOD_MODE_START_FROM_EQE;
++	int err;
++
++	c->frames_done = 0;
++	mlx5_eq_update_ci(nic, &c->eq, true);
++	err = mlx5_open_cq(nic, &c->tx_cq, c->eq.obj.id, mode,
++			   MLX5_TX_CQ_MODERATION_USEC);
++	if (err)
++		return err;
++
++	if (MLX5_CAP_GEN(mdev, cq_period_start_from_cqe))
++		mode = MLX5_CQ_PERIOD_MODE_START_FROM_CQE;
++	err = mlx5_open_cq(nic, &c->rx_cq, c->eq.obj.id, mode,
++			   MLX5_RX_CQ_MODERATION_USEC);
++	if (err)
++		return err;
++
++	err = mlx5_open_sq(nic, &c->sq, c->tx_cq.obj.id);
++	if (err)
++		return err;
++	return mlx5_open_rq(nic, &c->rq, c->rx_cq.obj.id);
++}
++
++static int mlx5_open_channels(struct bpf_nic *nic)
++{
++	u32 nr = mdev->num_channels;
++	int err;
++
++	for (u32 i = 0; i < nr; i++) {
++		err = mlx5_create_eq(nic, &mdev->channels[i].eq, i + 1, 0);
++		if (err)
++			return err;
++	}
++	for (u32 i = 0; i < nr; i++) {
++		err = mlx5_open_channel(nic, &mdev->channels[i]);
++		if (err)
++			return err;
++	}
++	return 0;
++}
++
++/* Count the frames that were dropped because an RQ had no room */
++static void mlx5_update_missed(struct bpf_nic *nic)
++{
++	void __arena *in;
++	u32 count;
++
++	in = mlx5_cmd_init(MLX5_CMD_OP_QUERY_Q_COUNTER,
++			   MLX5_ST_SZ_BYTES(query_q_counter_in));
++	MLX5_SET(query_q_counter_in, in, counter_set_id, mdev->q_counter.id);
++	if (mlx5_cmd_query(nic, MLX5_ST_SZ_BYTES(query_q_counter_out)))
++		return;
++
++	count = MLX5_GET(query_q_counter_out, &mdev->cmd.out, out_of_buffer);
++	bpf_nic_rx_missed(nic, count - mdev->out_of_buffer);
++	mdev->out_of_buffer = count;
++}
++
+ /* The ops that sleep */
  
-@@ -63,11 +66,11 @@ static_assert(RTL8365MB_QOS_PORT_QMAP_SEL_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
+ /* The cards of this driver, for probe() and for the loader */
+@@ -977,6 +1704,18 @@ int BPF_PROG(mlx5_probe, struct bpf_nic *nic, const struct bpf_nic_hw *hw)
+ 	if (err)
+ 		return err;
  
- static_assert(RTL8365MB_QOS_QMAP_DEFAULT < RTL8365MB_QOS_NUM_QMAPS);
++	err = mlx5_create_resources(nic);
++	if (err)
++		return err;
++	mdev->last_probe_obj = mdev->last_obj;
++
++	err = mlx5_query_vport(nic);
++	if (err)
++		return err;
++	err = mlx5_alloc_channels(nic, hw->max_queues);
++	if (err)
++		return err;
++
+ 	return 0;
+ }
  
--/* 802.1p (PCP) -> internal priority remap */
-+/* 802.1p (PCP) -> hardware priority remap */
- #define RTL8365MB_QOS_1Q_REMAP_REG(_pcp) \
- 	(0x0865 + (_pcp) / RTL8365MB_QOS_SELS_PER_REG)
+@@ -990,6 +1729,24 @@ int BPF_PROG(mlx5_remove, struct bpf_nic *nic)
+ 	return mlx5_function_teardown(nic);
+ }
  
--/* PCP given to untagged frames, one 3-bit field per port */
-+/* PCP given to untagged frames, one 3-bit field per port (family C only) */
- #define RTL8365MB_QOS_PORT_UNTAG_PCP_REG(_p) \
- 	(0x0851 + (_p) / RTL8365MB_QOS_SELS_PER_REG)
++SEC("struct_ops.s")
++int BPF_PROG(mlx5_open, struct bpf_nic *nic)
++{
++	int err;
++
++	err = mlx5_open_channels(nic);
++	if (err)
++		return err;
++
++	return 0;
++}
++
++SEC("struct_ops.s")
++int BPF_PROG(mlx5_close, struct bpf_nic *nic)
++{
++	return mlx5_destroy_objs(nic, mdev->last_probe_obj);
++}
++
+ SEC("struct_ops.s")
+ int BPF_PROG(mlx5_service, struct bpf_nic *nic)
+ {
+@@ -1003,6 +1760,7 @@ int BPF_PROG(mlx5_service, struct bpf_nic *nic)
+ 			mdev->lost = true;
+ 		/* Note the last heartbeat. Only a slow command checks it. */
+ 		mlx5_poll_heartbeat(nic);
++		mlx5_update_missed(nic);
+ 	}
  
-@@ -83,7 +86,7 @@ static_assert(RTL8365MB_QOS_PORT_UNTAG_PCP_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
- static_assert(RTL8365MB_QOS_PORT_PRI_REG(RTL8365MB_QOS_MAX_PORTS - 1) <=
- 	      0x0878);
+ 	if (mdev->lost)
+@@ -1014,5 +1772,11 @@ SEC(".struct_ops.link")
+ struct bpf_nic_ops driver = {
+ 	.probe		= (void *)mlx5_probe,
+ 	.remove		= (void *)mlx5_remove,
++	.open		= (void *)mlx5_open,
++	.close		= (void *)mlx5_close,
+ 	.service	= (void *)mlx5_service,
++	.xmit		= (void *)mlx5_xmit,
++	.tx_flush	= (void *)mlx5_tx_flush,
++	.poll		= (void *)mlx5_poll,
++	.irq_enable	= (void *)mlx5_irq_enable,
+ };
+diff --git a/drivers/net/bpf_nic/progs/mlx5.h b/drivers/net/bpf_nic/progs/mlx5.h
+index 3a0848fdcdbb..92d8f3291b4d 100644
+--- a/drivers/net/bpf_nic/progs/mlx5.h
++++ b/drivers/net/bpf_nic/progs/mlx5.h
+@@ -29,6 +29,12 @@
  
--/* DSCP -> internal priority, one table for the whole chip */
-+/* DSCP -> hardware priority, one table for the whole chip */
- #define RTL8365MB_QOS_DSCP_PRI_REG(_d) \
- 	(0x0867 + (_d) / RTL8365MB_QOS_SELS_PER_REG)
+ #define USEC_PER_MSEC		1000
+ #define NSEC_PER_MSEC		1000000ULL
++#define VLAN_HLEN		4
++
++/* linux-next renames these fields. Use the new names once that is merged. */
++#define pci_relaxed_ordered_read	relaxed_ordering_read
++#define order_write_after_write		relaxed_ordering_write
++#define mkc_order_write_after_write_ro	relaxed_ordering_write
  
-@@ -152,8 +155,9 @@ static const u8 rtl8365mb_qos_apptrust_src[] = {
- 	[RTL83XX_APPTRUST_PCP]	= RTL8365MB_QOS_PRIDEC_1Q,
+ #include "linux/mlx5/mlx5_ifc.h"
+ #include "linux/mlx5/mlx5_ifc_macros.h"
+@@ -72,8 +78,10 @@
+ #define MLX5_ISEG_HEALTH_COUNTER	0x1010
+ 
+ /* Registers in a UAR, which is a page of BAR 0 */
++#define MLX5_CQ_DOORBELL		0x020
+ #define MLX5_EQ_DOORBELL_ARM		0x040
+ #define MLX5_EQ_DOORBELL		0x048
++#define MLX5_BF_OFFSET			0x800
+ #define MLX5_CI_MASK			0xffffff
+ #define MLX5_EQN_SHIFT			24
+ 
+@@ -151,6 +159,7 @@ struct mlx5_cmd_prot_block {
+ #define MLX5_LOG_EQ_SIZE		8
+ #define MLX5_EQ_SIZE			BIT(MLX5_LOG_EQ_SIZE)
+ #define MLX5_EQ_POLLING_BUDGET		64
++#define MLX5_NUM_ASYNC_EQS		2
+ #define MLX5_EQE_OWNER_INIT_VAL		1
+ #define EC_FUNCTION_MASK		BIT(31)
+ 
+@@ -166,6 +175,158 @@ struct mlx5_eqe {
+ 	u8	owner;
  };
  
--/* The 1Q source also classifies untagged frames, by the PCP given to untagged
-- * frames. Ranked above DSCP, it would hide DSCP from untagged IP frames.
-+/* On family C the 1Q source also classifies untagged frames by their configured
-+ * PCP. Ranked above DSCP, it would hide DSCP from untagged IP frames. Family D
-+ * has no configurable untagged PCP and rejects PCP trust.
-  */
- static_assert(RTL83XX_APPTRUST_DSCP < RTL83XX_APPTRUST_PCP);
- 
-@@ -240,6 +244,17 @@ int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
- 						 untag_pcp);
- }
- 
-+/* Family D numbers its internal priorities like PCP values */
-+int rtl8365mb_d_qos_iprio_to_hw(u8 iprio)
-+{
-+	return ieee8021q_tt_to_pcp(iprio);
-+}
++/* Completion queues */
++#define MLX5_RX_CQ_MODERATION_USEC	8	/* short, for low latency */
++#define MLX5_TX_CQ_MODERATION_USEC	32
++#define MLX5_CQ_MODERATION_PKTS		128
++#define MLX5_CQ_MODIFY_PERIOD		BIT(0)
++#define MLX5_CQ_MODIFY_COUNT		BIT(1)
++#define MLX5_CQN_MASK			0xffffff
++#define MLX5_CQ_SN_SHIFT		28
++#define MLX5_CQ_SN_MASK			3
++#define MLX5_CQ_INIT_CMD_SN		(2 << MLX5_CQ_SN_SHIFT)
 +
-+int rtl8365mb_d_qos_hw_to_iprio(u8 hw)
-+{
-+	return ieee8021q_pcp_to_tt(hw);
-+}
++#define CQE_TUNNELED			BIT(0)
++#define CQE_RSS_HTYPE_IP		0x0c
++#define CQE_RSS_HTYPE_L4		0xc0
++#define CQE_L3_OK			BIT(1)
++#define CQE_L4_OK			BIT(2)
++#define CQE_L4_HDR_TYPE			0x70
++#define CQE_FILLER			0x8000
++#define CQE_CONSUMED_STRIDES		0x7fff
++#define CQE_OPCODE_SHIFT		4
++#define MLX5_CQE_OWNER_MASK		1
 +
- /* Convert an internal priority (an 802.1Q traffic type) to the value the
-  * chip uses. Return the value or a negative errno.
-  */
-@@ -270,10 +285,13 @@ int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port)
- int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
- 				u8 untag_pcp)
- {
-+	const struct rtl8365mb_family_info *fi;
- 	u32 reg = RTL8365MB_QOS_PORT_PRI_REG(port);
- 	u32 mask = rtl8365mb_qos_sel_mask(port);
- 	int hw, ret;
- 
-+	fi = rtl8365mb_get_family_info(priv);
++#define MLX5_CQE_SYNDROME_LOCAL_QP_OP_ERR	2
++#define MLX5_CQE_SYNDROME_LOCAL_PROT_ERR	4
++#define MLX5_CQE_SYNDROME_WR_FLUSH_ERR		5
 +
- 	ret = rtl8365mb_qos_check_port(priv, port);
- 	if (ret)
- 		return ret;
-@@ -282,10 +300,11 @@ int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
- 	if (hw < 0)
- 		return hw;
- 
--	ret = rtl8365mb_get_family_info(priv)->qos_set_untag_pcp(priv, port,
--								 untag_pcp);
--	if (ret)
--		return ret;
-+	if (fi->qos_set_untag_pcp) {
-+		ret = fi->qos_set_untag_pcp(priv, port, untag_pcp);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
-@@ -369,8 +388,8 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
- 	struct dsa_port *dp;
- 	int hw_prio, ret;
- 
--	/* The table is indexed by the chip's priority, not by the traffic
--	 * type.
-+	/* The table is indexed by the chip's priority, which is the traffic
-+	 * type on family C and the PCP on family D.
- 	 */
- 	for (hw_prio = 0; hw_prio < RTL8365MB_NUM_INTERNAL_PRIOS; hw_prio++) {
- 		int tt = rtl8365mb_qos_hw_to_iprio(priv, hw_prio);
-@@ -523,6 +542,7 @@ static int rtl8365mb_qos_apptrust_check_shared(struct realtek_priv *priv,
- int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
- 			       const bool *trust, unsigned int n)
- {
-+	const struct rtl8365mb_family_info *fi;
- 	u32 reg = RTL8365MB_QOS_APPTRUST_REG(rtl8365mb_qos_apptrust_src[0]);
- 	u32 mask = 0, val = 0;
- 	bool any = false;
-@@ -531,10 +551,20 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
- 	if (n != ARRAY_SIZE(rtl8365mb_qos_apptrust_src))
- 		return -EINVAL;
- 
-+	fi = rtl8365mb_get_family_info(priv);
++struct mlx5_cqe64 {
++	u8	tls_outer_l3_tunneled;
++	u8	rsvd0;
++	__be16	wqe_id;
++	u8	rsvd1[8];
++	__be32	rss_hash_result;
++	u8	rss_hash_type;
++	u8	rsvd2[11];
++	u8	hds_ip_ext;
++	u8	l4_l3_hdr_type;
++	u8	rsvd3[14];
++	__be16	filler_consumed_strides;
++	__be16	byte_cnt;
++	u8	rsvd4[7];
++	u8	syndrome;	/* the reason, in a CQE for an error */
++	__be32	sop_drop_qpn;
++	__be16	wqe_counter;	/* in a striding RQ: the first stride */
++	u8	validity_iteration_count;
++	u8	op_own;
++};
 +
- 	ret = rtl8365mb_qos_check_port(priv, port);
- 	if (ret)
- 		return ret;
- 
-+	/* Without a configurable PCP for untagged frames, the switch cannot
-+	 * assign the requested PCP before 802.1Q priority classification.
-+	 */
-+	if (!fi->qos_set_untag_pcp && trust[RTL83XX_APPTRUST_PCP]) {
-+		dev_err(priv->dev, "PCP apptrust is not supported on this chip\n");
-+		return -EOPNOTSUPP;
-+	}
++/* Work queues */
++#define MLX5_SEND_WQE_DS		16
++#define MLX5_LOG_SEND_WQE_BB		6
++#define MLX5_SEND_WQE_BB		BIT(MLX5_LOG_SEND_WQE_BB)
++#define MLX5_SEND_WQEBB_NUM_DS		(MLX5_SEND_WQE_BB / MLX5_SEND_WQE_DS)
++#define MLX5_WQE_CTRL_WQE_INDEX_SHIFT	8
++#define MLX5_WQE_CTRL_QPN_SHIFT		8
++#define MLX5_WQE_CTRL_CQ_UPDATE		(2 << 2)
++#define MLX5_ETH_WQE_L3_CSUM		BIT(6)
++#define MLX5_ETH_WQE_L4_CSUM		BIT(7)
++#define MLX5_MKEY_INDEX_SHIFT		8
 +
- 	for (i = 0; i < n; i++)
- 		any |= trust[i];
++#define MLX5_CAP_INLINE_MODE_L2			0
++#define MLX5_CAP_INLINE_MODE_VPORT_CONTEXT	1
++#define MLX5_INLINE_MODE_NONE			0
++#define MLX5_INLINE_MODE_L2			1
++#define MLX5_INLINE_MODE_IP			2
++#define MLX5_INLINE_L2_SIZE			(ETH_HLEN + 2 * VLAN_HLEN)
++#define MLX5_INLINE_L4_SIZE			128
++
++#define MLX5_LOG_RX_WQE_SIZE			5
++#define MLX5_MPWQE_LOG_NUM_STRIDES_BASE		9
++#define MLX5_MPWQE_LOG_STRIDE_SZ_BASE		6
++
++struct mlx5_wqe_ctrl_seg {
++	__be32	opmod_idx_opcode;
++	__be32	qpn_ds;
++	__be32	fm_ce_se;
++	__be32	general_id;
++};
++
++struct mlx5_wqe_eth_seg {
++	__be32	swp_offsets;
++	u8	cs_flags;
++	u8	swp_flags;
++	__be16	mss;
++	__be32	flow_table_metadata;
++	__be16	inline_hdr_sz;
++	u8	inline_hdr[2];	/* it goes on in the next segments */
++};
++
++struct mlx5_wqe_data_seg {
++	__be32	byte_count;
++	__be32	lkey;
++	__be64	addr;
++};
++
++/* A basic block (WQEBB) of the SQ. A WQE can take more than one. */
++struct mlx5_tx_wqe {
++	struct mlx5_wqe_ctrl_seg ctrl;
++	struct mlx5_wqe_eth_seg eth;
++	struct mlx5_wqe_data_seg data[2];
++};
++
++struct mlx5_rx_wqe {
++	u8	rsvd0[2];
++	__be16	next_wqe_index;
++	u8	rsvd1[12];
++	struct mlx5_wqe_data_seg data;
++};
++
++/* Doorbell records: counters that the card reads from memory */
++struct mlx5_cq_db {
++	__be32	set_ci;
++	__be32	arm;
++} __cacheline;
++
++struct mlx5_wq_db {
++	__be32	rcv;
++	__be32	snd;
++} __cacheline;
++
++struct mlx5_db {
++	struct mlx5_cq_db rx_cq;
++	struct mlx5_cq_db tx_cq;
++	struct mlx5_wq_db rq;
++	struct mlx5_wq_db sq;
++};
++
++/*
++ * A WQE of the RQ is a buffer for many frames. Each frame takes as many strides
++ * as it needs:
++ *
++ *   |<--------------- MLX5_RX_BUF_SIZE --------------->|
++ *   | stride | stride | stride | stride | ... | stride |
++ *   | frame 0         | frame 1| frame 2  ... | unused |
++ */
++#define MLX5_LOG_RQ_SIZE	3
++#define MLX5_LOG_NUM_STRIDES	10
++#define MLX5_LOG_STRIDE_SIZE	8
++#define MLX5_RQ_SIZE		BIT(MLX5_LOG_RQ_SIZE)
++#define MLX5_NUM_STRIDES	BIT(MLX5_LOG_NUM_STRIDES)
++#define MLX5_STRIDE_SIZE	BIT(MLX5_LOG_STRIDE_SIZE)
++#define MLX5_RX_BUF_SIZE	(MLX5_NUM_STRIDES * MLX5_STRIDE_SIZE)
++#define MLX5_RX_CQ_SIZE		(MLX5_RQ_SIZE * MLX5_NUM_STRIDES)
++#define MLX5_CQ_BATCH		64
++
++#define MLX5_LOG_SQ_SIZE	10
++#define MLX5_SQ_SIZE		BIT(MLX5_LOG_SQ_SIZE)
++#define MLX5_TX_CQ_SIZE		MLX5_SQ_SIZE
++#define MLX5_INLINE_OFFSET	offsetof(struct mlx5_tx_wqe, eth.inline_hdr)
++#define MLX5_MAX_WQEBBS \
++	DIV_ROUND_UP(MLX5_INLINE_OFFSET + BPF_NIC_TX_MAX_HDR + \
++		     sizeof(struct mlx5_wqe_data_seg), MLX5_SEND_WQE_BB)
++
+ /* The rest is the state of the driver. Counters of rings are free running. */
  
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-index 70c50ab..70608fa 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-@@ -35,5 +35,7 @@ int rtl8365mb_c_qos_iprio_to_hw(u8 iprio);
- int rtl8365mb_c_qos_hw_to_iprio(u8 hw);
- int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
- 				  u8 untag_pcp);
-+int rtl8365mb_d_qos_iprio_to_hw(u8 iprio);
-+int rtl8365mb_d_qos_hw_to_iprio(u8 hw);
+ /* Something that a command has created in the card */
+@@ -199,6 +360,50 @@ struct mlx5_eq {
+ 	u32 cons_index;
+ };
  
- #endif /* _REALTEK_RTL8365MB_QOS_H */
-diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
-index f294222..37b8450 100644
---- a/drivers/net/dsa/realtek/rtl83xx-qos.c
-+++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
-@@ -196,7 +196,7 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
++struct mlx5_cq {
++	struct mlx5_obj obj;
++	struct mlx5_cqe64 __arena *cqes;
++	struct mlx5_cq_db __arena *db;
++	u32 size;
++	u32 cons_index;
++	u32 prod_index;		/* end of the batch that poll() has found */
++	u32 arm_sn;		/* number of events, to arm the CQ with */
++};
++
++struct mlx5_rq {
++	struct mlx5_obj obj;
++	struct mlx5_rx_wqe __arena *wqes;
++	struct mlx5_wq_db __arena *db;
++	struct rx_buf bufs[MLX5_RQ_SIZE];
++	u32 tail;		/* WQEs that were used up */
++	u32 consumed_strides[MLX5_RQ_SIZE];
++};
++
++struct mlx5_sq {
++	struct mlx5_obj obj;
++	struct mlx5_tx_wqe __arena *wqes;
++	struct mlx5_wq_db __arena *db;
++	struct mlx5_tx_wqe __arena *last;	/* NULL after tx_flush() */
++	struct tx_buf buf;
++	u32 pc;
++	u32 frames_sent;
++	/* For a WQE that gets a CQE: how many frames were sent up to it */
++	u32 frames_at[MLX5_SQ_SIZE];
++};
++
++/* What the kernel calls a queue */
++struct mlx5_channel {
++	/* poll() */
++	struct mlx5_eq eq __cacheline;
++	struct mlx5_cq rx_cq;
++	struct mlx5_cq tx_cq;
++	struct mlx5_rq rq;
++	u32 frames_done;
++
++	/* xmit() */
++	struct mlx5_sq sq __cacheline;
++};
++
+ struct mlx5_dev {
+ 	bool enabled;		/* from ENABLE_HCA to DISABLE_HCA */
+ 	bool initialized;	/* INIT_HCA has run */
+@@ -215,9 +420,21 @@ struct mlx5_dev {
+ 	} caps;
  
- 		if (slot < 0 || slot <= prev) {
- 			dev_err(priv->dev,
--				"unsupported apptrust order; supported: dscp, pcp, dscp pcp\n");
-+				"unsupported apptrust selector or order; dscp must precede pcp\n");
- 			return -EOPNOTSUPP;
- 		}
+ 	struct mlx5_obj __arena *last_obj;
++	struct mlx5_obj __arena *last_probe_obj;
+ 	struct mlx5_obj uar;
+ 	struct mlx5_eq pages_eq;	/* polled, never armed */
  
---
-2.53.0
-
++	struct mlx5_obj pd;
++	struct mlx5_obj td;
++	struct mlx5_obj mkey;
++	struct mlx5_obj tis;
++	struct mlx5_obj q_counter;
++	u32 out_of_buffer;
++	u32 inline_mode;
++	u32 min_inline;
++	u32 num_channels;
++	struct mlx5_channel channels[BPF_NIC_MAX_QUEUES];
++
+ 	/* pages_cmd can run while cmd does, see mlx5_cmd_run() */
+ 	struct mlx5_cmd cmd;
+ 	struct mlx5_cmd pages_cmd;
