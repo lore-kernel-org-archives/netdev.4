@@ -1,89 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650359;
-	b=dIHCVbuorayRHY3J1CaYX3V4upIXRZ2x4ijw+Fk6FBq9MNmpq038FoLRSqopvF+dukGI
-	 VrxKiY9nUeJECGHI7XP/s1WF9M+Z6uXcVOkP4QR6ZMGINit2u3P9cNOayleDacgHMdzLK
-	 D/Np6RF6s541Ir/dCZhltL5DeN7hGL3yeW3Su09Q4cU3yp8wacQaw9GEpM9+TNuDHJghQ
-	 aP8QGvbC3qIMTXkkaRA1cswNv1sui1wccHi3pbJ4IckauFUBA0LSGsEoeqz/QMlrWa/7/
-	 oynAAUvL7jJ+Bx6q1EBslaX6uJwRUJpMxLbE0OxLzjbRJfwq6phoyRgLV6/qagTOLHA==
+	t=1796650646;
+	b=HIxd3gm6ZTcOm7uBJUoKaW47pZVN9tmFNuS0Ov9CVO8WRUt3UqUvnxrrjI8bJ/etfLYS
+	 nxCPL6uigbpezytH5ebIQVuBk7/kUvBwACbKbm2r5EtWS+yfixJtxuo7khnAaGXa4vLLk
+	 tYmCYbrwzMhA0fzUP/PkXVXFun5s83VCR8GHEfZ63tH7egNTwofpwdXTvs2ENQD92mzMw
+	 0gVieM5VSvoKeb81IAicnLO+/n49L+2GurLnzfEQqM3aNIE0K93a0ArXId+ooKIO8XYp0
+	 cHQhH6tgzRulUhidSafpALDGbEbg08AgF9ibFyGwueRNK30sPrIV1TaOzbk0fr4rI9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
-	b=hQC186EBNreWvD3PK/4si7DEqot0usCCOAu++7SLK635URKdKRqtNRQX7caqqkc/frZf
-	 rlQd+rqELNAvvNdLxPEdVZgZ7J8SrZNMHXN0atjiKLkdWrbAnLcc5Fhpx0/X12LXSIb+/
-	 WCps2eQaFfTsxQb+Oes4DDQ9c8W2lavyYl8hpD33rYJrqQaiDT4wNCILQz8xDthV79MI4
-	 LBwvVT78nY8pExe6vovdYWmc1OzXGblXiAt3cTe0j5wJT3qPCxogip2T6F4LsKggdY2oc
-	 uiNPHlUYt/B7uVBvyACK5dz2frSQPT4sBHQo5UT1lZqJx2aU2hGmOtnQ//Rxvz0BbCg==
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+	b=jTaxGWyHETtYj+w0QbJxeTeB2pCJINVnKMK6fVAMGQpBYeNjyZ/XMj4aM/3YbkboQbMN
+	 H1QZsY50zdmQXqv5JdELN4R3asaTWHH3d37X5O9sFZak/NA9kVHEv0V2hqyz0QO1PUFTD
+	 Jl/2q7oE//sdDjG1iPQ7GmnlNbupj2A9FENKnb2xBvXYo/TVM7v3GLf+agiRDC6qBWTV1
+	 l0KLmY2UJ/FRQJRHTXYtaYMUzKoPCZUg27mUjW+ir1h06P2B+qdM+D5qQF3ldYgoIR/Th
+	 VI618tfyHeT28S9qLu75tn8ifU493BUZCamX4wiZRqoGKZ03TXb4V62e3I+U14UpvzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b="S1fVUpo/";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B1D606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796C606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7796C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=S1fVUpo/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so1259925e9.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 05:32:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91e7af9a67fso23960126d6.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796650357; x=1797255157; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
-        b=S1fVUpo/TZw73P6L53OhOPbQiBMiCIOF+dSwBsEhYD+e7mGHPCwke+oYhj4h3Kkb2i
-         BWxOg8+QEfXOhTajcQgUfRZpUSLnvK/fDR7FndUJ/BHHMSxs/FhKkUeEphh9IX6urd+H
-         tkBembMGlwH9f2RHVSXyYVVkcGVPNjT5nnbdokBqpXKHXtiuzp1KBecuIQIUpO5UkMZM
-         AbrtbvfkC29Q7UfNIKCwmzPKVmBIX/yaHPC96ShjzOBQhoaCALnsUjAHbCdauG+urJfP
-         chW5mawTksXT6PTIuFdriKPsc53nARGVNtdUWjzwV7g6HplFkRZvd0M62bILP2KzfiVi
-         FFbw==
+        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
+         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
+         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
+         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
+         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
+         YYmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650357; x=1797255157;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
-        b=wfDnliKfr1iPek6yAhuUboIERCNTVvefbmBqprY/BqtFe3jY8aNTlhGg6/ArKd5R7E
-         ydanWWZdP4QEnNhc+emXFOHipmHhcX25Y+fyYDI9MsoJfQ9ehDZr1AWj0+kdQVBNBXSH
-         d/8f/GRlnXMpwEMR2ZsdWe69PQGHQCqBmwqXO2DfZW1sxaaRWsTTfZw3F7x/tyyaBTQ7
-         dXs4iJ+MHdpKETNr665EE4dILClk5l/+PJ/dBLhbhTRUkzGGg9L9HiI9Kgd364daES/P
-         prXUH+k/uVbsiBDLazYzNyNiw8bBKhqP8XZPdwjygxwll4DY0cgupf0MNBeYOVl0hWXS
-         kIrw==
-X-Forwarded-Encrypted: i=1; AL+hErHUbEc2iWRwp3OT73U1jD9n42EJwMscP8qfqhocJICd9eU+kkwXI+7PLPH6bVczQp9rgs95x1Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BuxSgjMJZ15g63mbSYn1Bdbnx+KMFAvhZCtuNO0IMLEOj/X1l
-	VUasaEl1xtEMj3zu5MZKV2ro1TvkV6IV97PsDqUVMTGafd4KzmNej588jCE2ZGUNk9Y=
-X-Gm-Gg: AZFdTZdBJdOPmwALEKrJYGshOB2zPAj5VFUox1oxjpkGjkKQoZPAssOw4COQ3avXLUJ
-	8th4H5TAGI28Z/uyKiIBnGLXkAekR0oqsGp9tdXFPnBWOu89rlTWclSb9Bm/2IJgZ/uk3k6iFex
-	VYw1xSJQWOPB0tTwzFt75k/bc2Nq9hAqJdSkou8DNEEsnq2rvyJxWvM/w835Xx7JJ/ReTuot9sY
-	qCWI3jF8T/tiFv8D7CmfK556mbtbQwVbFKAFCpRjcBwE4Ov91TsV91wQTwip3DV4hTUS6JN2nV2
-	r72lkDPwxHVAndOvpF1qCYcWbnU3YfloGkH9WmtM0SvvPgHjQgDbQPObQTulizXNIzyWNDmGhE1
-	c5xy5VTmJ0bxbnb4hCXDtUUcZKukt3QgTyWS/5EhlalwO11syr1pRtNvFeYF71+CMe55+zxIN9y
-	1n51ekEG4+H0+pEfUtAAw2aSDiaP55kxPnE2/Gii8IRao1p1Rv3wuSjJau0aFd4IfDKGGLjohLA
-	eZI4dQtuxGwzLk5dvuFl9lPvXA7CKNIdajEILfz6VsdSTRGSGY7qkMql0fqTrdax/Di/PPV7+xo
-	9LXMu1lS4ncx/aoVeueujFRDgH6lwDAIoMiivRObXIC8p8/0Beg0+x3sN/CXHBY/zzBYfWSILN9
-	nOY0x
-X-Received: by 2002:a05:600c:8a6:b0:4bb:e1df:7a9a with SMTP id 5b1f17b1804b1-4bbf109d60bmr100933495e9.1.1796650356569;
-        Mon, 07 Dec 2026 05:32:36 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17d428asm218290135e9.4.2026.12.07.05.32.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 05:32:36 -0800 (PST)
-Message-ID: <5cdec21a-b5df-4234-9500-77bece297c68@6wind.com>
-Date: Mon, 7 Dec 2026 14:32:35 +0100
+        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+        b=iLK8SdfG1rUhVTCV1TQf2APJ1WeVzJPBprmqhtzGq2Ai7GckxgjxAg3IwRIMuVP03n
+         SesjFjJsF08x3A1ofJCVAmFcfOBkAUVIsLyD/SqI5J/eCLSLISQsa/2TmQ2j9uKOoQMv
+         Y4h9LqfzfEZjRiElmgop5XougvgAhkG/MJ7ZYVUMr4vnFRAMycY5ycLkW22FecR4YP6B
+         MBLrKCx3A2F5+F6ZHkSCAFuGEHbuQps2TE9ArmjJ0bRhBM+blFmJStcqaYuLR9npngiH
+         cQdlD+c6b0t/yA7LlMe8gOh402YpXM3BCjePB38LU1JCRTIyv56AZhdg9ZpRjUmpB4uv
+         UiJw==
+X-Forwarded-Encrypted: i=1; AL+hErHO+rI5lCIRyx6hcGJsM2hUw8ARyIav78RbUnzNMNBxnXAiqdL/05fDWKuNGOGHk4Neb9JwSgQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAHfL3FPu6ywdTNgmjARiry32Pn5Ck8DBSj85mGHBYMnV3s1dc
+	F/JsVznqcPppdzeol5mifElW9MRAycO6x4jLAR2D3Ma59TiG3F/ZNi3ibTEm+I0yanw=
+X-Gm-Gg: AZFdTZeHcMfra0Jd1QdHuKmulwHBa2/QxAD8nW4U/H5cpwabm6bft7xo3ZmQXjzLD+O
+	UPYox6vKPYfB88euauQOVIT/GTMViYa0WCwr7qOe+hm25ezVgGkEMKWsz6pc4VVY3YdOaV5we0P
+	5/j0eSq4jh8hx6pLeDCyJ/qs/uTvlgVxQtmIzEytTngH7cF5wkXwBGOD+Euyy85wNofUimOH7Pu
+	4L+oPjmu3Yn6VY8M+p3LHKWn1Uq8HswRVtba4qM5JW1hQDYtWDRfTHw+TtWMuGKeNd2ClrLTTHp
+	eNxj5xzXQYwhfSL8qzCy0JDKzlw37OXPABmpUCr9HXdUUCDuzjQ2P3RGzMgeygvSUimjXNKWT3R
+	Gh4Ekb0o9oK3CtvYk/0+8WIsHtkmjySOB3CcBY7tc8QtjNWtLhSeIjlCogwOb4ktYlBdeX59Vga
+	5yipqXRYMQEOM+pNKbpK2dkfOKUn91B0uujObnRbHqPbn9YuMNuPQs+jEm2WQJOyG1t6Vzkurja
+	CbDPbXBxHuPsPoUNjOPrQfwq5OenEMCfo7ihi+d947Lw5lRmswMfCeJiITePVj0OoF9nTADvh2F
+	3BRUaS8D+usYcb6kWf0Xxurw6KDvGiOK8sZE2k3MGBewSes/Z8xiqYvy7K/7aWO336Dd2TfHFox
+	JlwIqOTf6KOx6WUR9y2UY+OdsQN/Hp0Y=
+X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
+        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xaYuC-0000000HZtm-0vp5;
+	Mon, 07 Dec 2026 09:37:24 -0400
+Date: Mon, 7 Dec 2026 09:37:24 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Leon Romanovsky <leon@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
+ through sysfs
+Message-ID: <20261207133724.GM1074888@ziepe.ca>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+ <yq5a33s9pogf.fsf@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,95 +135,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH net v3] pppox: drop queued packets on channel handoff
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, willemb@google.com, andrew+netdev@lunn.ch,
- jchapman@katalix.com, horms@kernel.org, qingfang.deng@linux.dev,
- netdev@vger.kernel.org, stable@vger.kernel.org
-References: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
- <179649328278.3146.6698236366190635617@kernel.org>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <179649328278.3146.6698236366190635617@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
 
-Le 05/12/2026 à 18:54, netdev-bot+sashiko@kernel.org a écrit :> Thank you for
-your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
+> Leon Romanovsky <leon@kernel.org> writes:
 > 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> > From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+>  [ ... 249 lines skipped ... ] 
 > 
-> - [Medium] A deferred purge callback from an earlier binding can empty
->   the receive queue of a later, still-readable PPPoE connection.
-> - [Medium] `po->purge_pending` is the only signal that `po->purge_rcu`
->   may be passed to call_rcu() again, but it is published without…
+> > +static ssize_t trust_policy_store(struct device *dev,
+> > +				  const struct device_attribute *attr,
+> > +				  const char *buf, size_t count)
+> > +{
+> > +	int policy, ret;
+> > +
+> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
+> > +	if (policy < 0)
+> > +		return policy;
+> > +
+> > +	ret = device_trust_set_policy(dev, policy);
+> > +
+> > +	return ret ? ret : count;
+> > +}
+> > +static DEVICE_ATTR_RW(trust_policy);
+> > +
 > 
-> --
-> 
-> pppox: drop queued packets on channel handoff
-> 
-> This patch removes the synchronize_net() and the drain to ppp_input()
-> from PPPIOCGCHAN. In their place it takes a socket reference and queues
-> an RCU callback that purges the receive queue. If a purge from an
-> earlier binding is still pending, PPPIOCGCHAN waits for a grace period
-> and purges synchronously, and pppox_exit() now calls rcu_barrier().
-> 
->> diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
->> index a6f72c813bef9..605054013a34d 100644
->> --- a/drivers/net/ppp/pppox.c
->> +++ b/drivers/net/ppp/pppox.c
->> @@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
->>  EXPORT_SYMBOL(unregister_pppox_proto);
->>  EXPORT_SYMBOL(pppox_unbind_sock);
->>  
->> +static void pppox_purge_rcv_queue(struct rcu_head *head)
->> +{
->> +	struct pppox_sock *po = container_of(head, struct pppox_sock,
->> +					     purge_rcu);
->> +	struct sock *sk = &po->sk;
->> +
->> +	skb_queue_purge(&sk->sk_receive_queue);
-> 
-> [Severity: Medium]
-> Can this callback drop frames that belong to a later connection on the
-> same socket?
+> Should we have a bus-level callback here? For example, for a PCI device
+> in a confidential-computing guest, the callback could reject a
+> transition to the fully trusted state unless the device has been
+> accepted through TDISP and is in the TDISP_RUN state.
 
-Right, only PPPoE allows reconnecting a bound socket. I will wait for a pending
-purge in the reconnect path of pppoe_connect().
+Why?
 
-> 
-> [Severity: Medium]
-> Is purge_pending ordered strongly enough to make reusing purge_rcu
-> safe?
-> 
-> rcu_do_batch() clears the callback pointer just before calling the
-> callback:
-> 
-> kernel/rcu/tree.c:rcu_do_batch() {
->     ...
-> 		f = rhp->func;
-> 		debug_rcu_head_callback(rhp);
-> 		WRITE_ONCE(rhp->func, (rcu_callback_t)0L);
-> 		f(rhp);
->     ...
-> }
-> 
-> When the queue is empty, skb_queue_purge() in pppox_purge_rcv_queue()
-> returns with no barrier at all. When it is not empty, the spin_lock and
-> spin_unlock pair does not order an earlier store before a later one. So
-> the func = 0 store and the purge_pending = false store are unordered.
+It is a weird choice, but there is no technical reason to prevent a
+user from selecting that configuration.
 
-Right, I will use smp_store_release()/smp_load_acquire().
+Realistically there won't often be a difference between adversarial
+and full in a CC VM unless there is special driver support. There is
+rarely a vIOMMU in a CC VM, and we already have forced swiotlb
+protections.
 
-pw-bot: cr
+Jason
