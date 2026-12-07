@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670842;
-	b=lTXtrbhSbEtjy3ewN/kMrlEQkSicGNOiIpCwcmbhqYhBnSPx+5X9gUA28YmKpcuOz1hg
-	 W1sLJiwhgWAW63Ds6XA/Gz8356fESG/Esmylmgep70onBgySJciim61CUB0WpU3RlJcAt
-	 riaRbRIRW6Qri8Vz3kyZBBp4WfDIgd+CaK4f5XcoAWLhv9C+huz5kJHnB8PQiECa3gGnU
-	 HFZYcs70rh1zOHcUoQSobwM0A6H+1bOKxBB/CtoFF7iEwmMxirtiZG/9XuXpOjA1sqZUC
-	 vn890s31kcr5TKuizH9D/DZH4HM+Kzc6im2Q12jjgJ5hW0czqho5sLRBBna9GdmGqyg==
+	t=1796670844;
+	b=BrpTodMy0+iBepn7gcY2MA4e9H1Mk0RSkTChG3lzZWOBT5blaRqasZdEnPes5C7HwVsY
+	 gvbuhUkbMDKpw+WxxHDiXoWDzsTi5FfzhA6NPSsauNaeaWmquw998V7C08dKkGv/GNk61
+	 cGii2HXWXba/j+cUO6k4E0oz7BcExSxEHe/cN2dXAHQyU5N7RMQs2ZRzpzwD/7/Xty1r4
+	 NNnVlwRTOK9NQfSd8q19Bl1cY0lviafMEhW/cqwo1T/ds/1Ik4rghBul4zBkWDKZR8Mmd
+	 RK+PEfZpASlnOFCVB1rzELSxgAcdFn/M9ahJIKpDS1BfwrBZJsnp4TKC6Dk5rLzEVVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KzakFsy7v9QxLcTBgSEYYNRZV/57bhPopYY4L1D5rYM=;
-	b=RvH9fzuWreviaIe/fzyJPqJWThtjD+KT9TIyWdmaZAtoZavuZ1yu/AiNkcdgAyNn04N8
-	 vUzn5YWgwBv5K4fVwmNgLAMLVfUh9BvHWCwiVtCuXPQUu7H/D6JMIqdvBkzlxO48BmEt6
-	 i4Pfmy6sSp/9HzylKbflUxn6XYT7u5pN4W7VOTBBHTh3a/x4Zl8M8U0wwRxs0Gnfs5pxs
-	 WxKgR4Puh3mzt/DUCgoLwgzKVzG/cadgydhptBAU6wT2iRdQPARTbZfomZujPB23aGfx3
-	 RZPBLFJtV4RraDOxlLiP84wVryPPmjsguuac3biVsGdJIqhExd7012FUICn/Lg28bEA==
+	bh=6Hpr5XlhcgNtYuBnNESU8ljoa8DyUR3Bj3E44cSANLI=;
+	b=dnGPkrH0/5oI25dCVVbkwNVUxQ+/4sR/00NAl2Br6p0ATk+1PoauRMl3CkxBa84PTrtw
+	 8Oar9oD+hgPihLs0l/FDVg1aLJXpuiuwVUQo2p9NZc37O1wifSCEv2RlsFggNRIZaVwYX
+	 dIynlQ/oioRbnIaYPEPvlO67Bxx6LkusyEWpIcc4N489ZqfBorlYEjHEif+roUfQ5Qzd8
+	 etjCJf+LUldLgiJJPiJO0IcFqD0i5aNm/BsDYwGqp2gD8J82vkbK69FJzZpkciKd5G4Ep
+	 0mM461tPTEEhMvfRNyE5YThbF/gA1UTGssUop1ZB5q4yx9HrxJDOuGcD5Nvk7x6HlYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpICmnUy;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK2L4CDo;
+	arc=none smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A65D606A334
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A65D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEC8606A33C
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFEC8606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpICmnUy
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4ada9579947so2156535fac.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:14:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vK2L4CDo
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4a76f63b243so138924fac.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:14:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796670841; x=1797275641; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796670843; x=1797275643; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KzakFsy7v9QxLcTBgSEYYNRZV/57bhPopYY4L1D5rYM=;
-        b=gpICmnUyKdhidvBrqv2DkEJZqeHd7v5/aPqjf8rbWjqCppamAPqVHk0twGRI67ADdN
-         SlLNJI9Xr16ma5DXUR0+I1bVk7Sle9GNyGLGUXKR8HNb94EBsSEJd1HlVSASSqELGokO
-         CVqBTnL8J+WAmWtUKHWajQX21yyu2Wjoz7jgI779pD3ROe70lYLk7rzH6HJo7x4cz557
-         KUx71ZHH3hIX+ReN1i5tmnOZ0dCUnrv0BmLhfYdplnyawE2+CyWdqEaDhwY0t+aD7Dml
-         PJdR5vNOCfEID3ZLwRVSCd3zKeMWG0q9NXQ8STjnf3FpRqEhIfwsbd200GmzAC1FUiMQ
-         sDKQ==
+        bh=6Hpr5XlhcgNtYuBnNESU8ljoa8DyUR3Bj3E44cSANLI=;
+        b=vK2L4CDomG8FfhPOZT+HEcz7zR4pBpzg4p9+pyHSQRU9TqaBa0If8u9jSdU1NZsagG
+         +SBu/6NHdgvIu0EuQ+xDe94IsM2/Gtx50O0YC+e4kl697k/GPSM8rnAIqbj8m1opHu+/
+         FI9lUrWuVXgyc0qE2tf7uuv3KV3Wfsi1335pjOgYRyEROvbbGfCCY9rKIoU2KSRolpn6
+         w+QnWrlMuwvOsRibMhOQsHDkNsOxW7cSZXFRY1pAChD4BSSDbMkfvDPFkVB6k2T5froS
+         pMlmJAaEd51ee4GUdvlBtPWQyjk0i/njwkez2gWvihwBszXLMFb0+7HTp8MXyjlXM3Kr
+         3MLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670841; x=1797275641;
+        d=1e100.net; s=20260707; t=1796670843; x=1797275643;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KzakFsy7v9QxLcTBgSEYYNRZV/57bhPopYY4L1D5rYM=;
-        b=OU8O+2BxnmAOxuvpU3xUBj9Mpm+ZOhZVzm1+omRylgj0Z5/O9WmW1V9uSKpMSD9OpU
-         MnkRIOkw4JlatpprfSqFlKElxmGYXyvcRA4xrJoHP6KnzM3PsCun30rpDnbneFrlF6rh
-         1FuCO3iwlGFs7KL2P5SSWM0mNZnJy8yXCioa/j+ukhqGOgbH+37S0s27ASWyA9Ws0VZM
-         RcfxRW8QmywAGzZz1uhfgMcINa6qo+FJv5rOnkIpFSuLSJHPMzpBH1RGT5gpR+1Nryoj
-         VmFcW4La9GDH4BJmPztn9FkGjYWmyAlu0y5qddnwvh+DhZkmhJlBKyJX0K5HtsJ392Bg
-         m09g==
-X-Gm-Message-State: APuU4Z+VgYhVtLefF62Xty0kx9gfsyCRRLLA1IpuJFHD7qgSf4QimNtb
-	NWyN/TRBaJUhc+u44NAPxeUMMvRtyAKn/vc2viPiyOvHl/0PaCW9USMr
-X-Gm-Gg: AZFdTZerUFpzfgb5y8A5C9NARMJNouLne5N1+GH1wXCUB7Aw6qfMSQMMlxnE1FGYPvL
-	L7n08vlZa+GZk7V2rqfluiB5nlAp3rKiNMJdBPPDvYyq/+/NC4ykstAs8Oa5SPyMcY1iEjwkMEM
-	LxwugalHT64p2Ne4JUK4IIX4TlxaktYpxaFJQqrM2xJ7kJH3vweV78yMlQA34qvGopcnJq8Bw4/
-	xex2eXgD1Jr+tz8uEbJ693QJFllsN4WVpIMEAALhd2Dg1WdMbDSdCMkvNiYdUsBoY/Vf0OJ9ZrS
-	thBQsG6l3Yz0eiOXsABaCpVbCipLcKj+17dfowDlejtqxL+ynI4evFXq7izaTD78kuVK0bu616S
-	73FyqRqf3wDiiqdhwgrZgbBPxEeFcDFK5F7vHKt+0z2Rzz62f0d+BdNpCsvScta3KNAOkr3n8YZ
-	theZWzG+2z70PxNLuZ/CwEGY1DSZSkl/OIW4TKwqJQoMTM1U7+uT7T4qmb1uMs+iitZYH1qnrgk
-	eApUNjxK+pHDpzhHXD0dJqDoQFIu0HRpiXqFpRxCowBC9H8cfMoXlTWQiuA8gMDEVWrOZCi0C49
-	2hxZjpqWjEichguwrBFql6qK1RjQBDGTkUp1CieqXd/+EV+Rd9opdarPY40QvLlAeer3OFH92GI
-	+DsdY6U4PkYzUXTBjHDG5iFOJ1mu1fgODAuSmndnpgd/Tv6bLQsZ3k1fp/ao9BnegtB3cbE00nE
-	KURjSoKP7sQkymiMYvBmfEAvR9NulFXK4w3edQ/Sygfb7YgLX605R2TMU=
-X-Received: by 2002:a05:6808:1a22:b0:4d6:90f3:74a3 with SMTP id 5614622812f47-57f208567b5mr9685750b6e.46.1796670841106;
-        Mon, 07 Dec 2026 11:14:01 -0800 (PST)
+        bh=6Hpr5XlhcgNtYuBnNESU8ljoa8DyUR3Bj3E44cSANLI=;
+        b=QQUyEs2W5U+lnewodjBlkKcnSBAkitb22PXXcjJ5auAxgbG67UOB4YqPDr9X7biXTs
+         w/HK8JcsypFmN0TMjB32gCHAzyXvBvlNTeUD3qOSLquyv2eLLlsJ/JDwL5mx0fwsLthP
+         aot2BhYUbe7DTe8h23ihkG5rTQHlzdVQo7STjuAbKSof2Ndiah0eFzJT/1FeLlJcjJTW
+         REllFb3B4xU5SlUGA92Afeuesy0xbncOR9TQ5JRBwBmcZ/wZ0WxrDeHuqCsLpxMwQqHn
+         mJJ9sFtx8wK0MHviVlCSYcjlPCqJoQTUet3z4O1atQbzWDsLkzaMX759G362SGzB6Q9u
+         3YKw==
+X-Gm-Message-State: APuU4Z+55BcRx0pL5mAULXYQoXNvQzB6IEqaaBRHFlge8BQli71SfTYa
+	Mmuqi+MSzis7pKNuB6tLc1bHk3jy0zoJxHgdMTyiFZ6GxJgYryGKJCZ3
+X-Gm-Gg: AZFdTZdKK9x/sIf3D13D3hX+3W8CvXsdfDEIW7/HaWxFwLoOO9eawVXMu73G0nZoGoD
+	4p4ZIs+EFA/akx+xmlQE7CX5RKQicK2lEebTGO1UUkxVr6ztNXhXCJQHZwP7Yvmln+w/eL5cMge
+	6KQna/Q5DLV4aODqN/NVA+VkA2ORxAggNJ9JcsxgVrLWO+0HgO6FTQMCVDqpNcwhFox3mhVfBP0
+	LOmwTMN8rJnWWz8EdxSZhHGXEawfRgonAOaTmXpD8JKbARoLv/VDPVsMTHbknQGsm8xYj9ydTbT
+	8axUFGik+E1+Z33gVwBfZt/s+mppezzzLNs4HZHudGgFEs9IjbWxffPpXw3YjFN929lTWPDyZbT
+	M0+5yA5CVEgYC72/ntI7saZfHciX0Ru8hpZTM/QHmsD9VKk+wTB0TWL5Lzj4WGN5+S36IPvfvGl
+	ln9wrPXRSsptjDUSWJMvHfUiZLeDf/vTcRtPgIY6vfNybNvzaBcJ4JOjqF84uDM8rwabok4vMlH
+	0dMVX59vh/QUywG7UEVN7fX98cR0KaFos8gu+cvGkWwRJpoEp/ctFcFFvSahndoqWRP627XJdsx
+	wOkH2OKyF8ghgKS2iwZneyt2F5esAVyr1kQslE2bb8VJY3E1xvMW56fQW3Bwd8dlRBNK1Dwrk9h
+	+9vbe7rPAcHadWUVQqHB8fH1EZ/iP7U6qRjsDbHcR7aZAWM3J5dxo/7VNr5tmGNNMGDoIM4BDAg
+	j0WBkiGCQk4lkpsTdgCq8k3m2bAqqD9n8f99VCBSsu/ZX0Gkl4WRz/SbM=
+X-Received: by 2002:a05:6808:c123:b0:573:9bd:3ff8 with SMTP id 5614622812f47-57f7ac81099mr355495b6e.33.1796670842662;
+        Mon, 07 Dec 2026 11:14:02 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm7791944b6e.10.2026.12.07.11.13.59
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm7791944b6e.10.2026.12.07.11.14.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:14:00 -0800 (PST)
+        Mon, 07 Dec 2026 11:14:02 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 12:12:27 -0700
-Subject: [PATCH net-next v5 3/6] net: stmmac: pass the MAC context to
- set_mac()
+Date: Mon, 07 Dec 2026 12:12:28 -0700
+Subject: [PATCH net-next v5 4/6] net: stmmac: dwmac-sun8i: serialize
+ receive control updates
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-sun8i-rxall-v1-v5-3-218cf8d99913@gmail.com>
+Message-Id: <20261207-submit-sun8i-rxall-v1-v5-4-218cf8d99913@gmail.com>
 References: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
 In-Reply-To: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
 To: netdev@vger.kernel.org, 
@@ -116,194 +116,294 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-On sun8i, starting and stopping the MAC changes the same receive
-control register as the phylink flow-control callback. The set_mac()
-callback gets only an MMIO address, so it cannot use the per-MAC lock
-to serialize their register updates.
+A link-up event can race with RX queue reconfiguration on sun8i. If
+phylink reads RX_CTL1 before the queue stops RX DMA and writes its
+pause settings afterward, it restores the old DMA enable bit. The
+opposite ordering can lose the new pause thresholds. RX_CTL0 has the
+same problem: starting or stopping the MAC for XDP reconfiguration can
+overwrite a change to RX pause, or the flow-control callback can
+restore a stale receiver enable bit.
 
-Pass the MAC context to set_mac() as for irq_modify(). Each backend
-gets the same register base from hw->pcsr.
+Use the same per-MAC lock for all live read-modify-writes to RX_CTL0
+and RX_CTL1. Rename irq_ctrl_lock to reg_lock to reflect its wider use.
+Keep the TX and RX enable writes together when starting or stopping
+the MAC. Reset and core initialization can still write RX_CTL1
+directly before the live users run.
 
+Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
+Fixes: ac746c8520d9 ("net: stmmac: enhance XDP ZC driver level switching performance")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/common.h        |  4 ++--
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c   |  3 ++-
- drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c    |  3 ++-
- drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c     |  3 ++-
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c |  3 ++-
- drivers/net/ethernet/stmicro/stmmac/hwif.h          |  2 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c   | 16 ++++++++--------
- 7 files changed, 19 insertions(+), 15 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/common.h       |  6 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 81 +++++++++++-----------
+ .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |  4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |  4 +-
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  4 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c         |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |  4 +-
+ 7 files changed, 52 insertions(+), 53 deletions(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
-index 95d272e87524..add63eea97fa 100644
+index add63eea97fa..3ccd84fad2f9 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/common.h
 +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-@@ -676,13 +676,13 @@ void stmmac_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
- 			 unsigned int high, unsigned int low);
- void stmmac_get_mac_addr(void __iomem *ioaddr, unsigned char *addr,
- 			 unsigned int high, unsigned int low);
--void stmmac_set_mac(void __iomem *ioaddr, bool enable);
-+void stmmac_set_mac(struct mac_device_info *hw, bool enable);
+@@ -655,10 +655,8 @@ struct mac_device_info {
+ 	bool additional_32_addr;
+ 	bool additional_64_addr;
  
- void stmmac_dwmac4_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
- 				unsigned int high, unsigned int low);
- void stmmac_dwmac4_get_mac_addr(void __iomem *ioaddr, unsigned char *addr,
- 				unsigned int high, unsigned int low);
--void stmmac_dwmac4_set_mac(void __iomem *ioaddr, bool enable);
-+void stmmac_dwmac4_set_mac(struct mac_device_info *hw, bool enable);
+-	/* This spinlock protects read-modify-write of the interrupt
+-	 * mask/enable registers.
+-	 */
+-	spinlock_t irq_ctrl_lock;
++	/* Serializes updates to shared MAC control registers. */
++	spinlock_t reg_lock;
+ };
  
- void dwmac_dma_flush_tx_fifo(void __iomem *ioaddr);
- 
+ struct stmmac_rx_routing {
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index f9c39c0f3bfb..0851cfb9cda0 100644
+index 0851cfb9cda0..5fac7284eb14 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -657,8 +657,9 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
- 	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
+@@ -20,16 +20,12 @@
+ #include <linux/platform_device.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/regmap.h>
++#include <linux/spinlock.h>
+ #include <linux/stmmac.h>
+ 
+ #include "stmmac.h"
+ #include "stmmac_platform.h"
+ 
+-/* General notes on dwmac-sun8i:
+- * Locking: no locking is necessary in this file because all necessary locking
+- *		is done in the "stmmac files"
+- */
+-
+ /* struct emac_variant - Describe dwmac-sun8i hardware variant
+  * @syscon_field		reg_field for the syscon's gmac register
+  * @soc_has_internal_phy:	Does the MAC embed an internal PHY
+@@ -448,25 +444,28 @@ static void sun8i_dwmac_dma_stop_tx(struct stmmac_priv *priv,
+ 	writel(v, ioaddr + EMAC_TX_CTL1);
  }
  
--static void sun8i_dwmac_set_mac(void __iomem *ioaddr, bool enable)
-+static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
+-static void sun8i_dwmac_dma_start_rx(struct stmmac_priv *priv,
+-				     void __iomem *ioaddr, u32 chan)
++static void sun8i_dwmac_update_rx_ctl1(struct mac_device_info *hw, u32 clear,
++				       u32 set)
  {
-+	void __iomem *ioaddr = hw->pcsr;
++	unsigned long flags;
+ 	u32 v;
+ 
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+-	v |= EMAC_RX_DMA_START;
+-	v |= EMAC_RX_DMA_EN;
+-	writel(v, ioaddr + EMAC_RX_CTL1);
++	spin_lock_irqsave(&hw->reg_lock, flags);
++	v = readl(hw->pcsr + EMAC_RX_CTL1);
++	writel((v & ~clear) | set, hw->pcsr + EMAC_RX_CTL1);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
++}
++
++static void sun8i_dwmac_dma_start_rx(struct stmmac_priv *priv,
++				     void __iomem *ioaddr, u32 chan)
++{
++	sun8i_dwmac_update_rx_ctl1(priv->hw, 0, EMAC_RX_DMA_START | EMAC_RX_DMA_EN);
+ }
+ 
+ static void sun8i_dwmac_dma_stop_rx(struct stmmac_priv *priv,
+ 				    void __iomem *ioaddr, u32 chan)
+ {
+-	u32 v;
+-
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+-	v &= ~EMAC_RX_DMA_EN;
+-	writel(v, ioaddr + EMAC_RX_CTL1);
++	sun8i_dwmac_update_rx_ctl1(priv->hw, EMAC_RX_DMA_EN, 0);
+ }
+ 
+ static int sun8i_dwmac_dma_interrupt(struct stmmac_priv *priv,
+@@ -545,24 +544,23 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+ 					      void __iomem *ioaddr, int mode,
+ 					      u32 channel, int fifosz, u8 qmode)
+ {
+-	u32 v;
++	u32 threshold;
+ 
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+ 	if (mode == SF_DMA_MODE) {
+-		v |= EMAC_RX_MD;
+-	} else {
+-		v &= ~EMAC_RX_MD;
+-		v &= ~EMAC_RX_TH_MASK;
+-		if (mode < 32)
+-			v |= EMAC_RX_TH_32;
+-		else if (mode < 64)
+-			v |= EMAC_RX_TH_64;
+-		else if (mode < 96)
+-			v |= EMAC_RX_TH_96;
+-		else if (mode < 128)
+-			v |= EMAC_RX_TH_128;
++		sun8i_dwmac_update_rx_ctl1(priv->hw, 0, EMAC_RX_MD);
++		return;
+ 	}
+-	writel(v, ioaddr + EMAC_RX_CTL1);
++
++	if (mode < 32 || mode >= 128)
++		threshold = EMAC_RX_TH_32;
++	else if (mode < 64)
++		threshold = EMAC_RX_TH_64;
++	else if (mode < 96)
++		threshold = EMAC_RX_TH_96;
++	else
++		threshold = EMAC_RX_TH_128;
++
++	sun8i_dwmac_update_rx_ctl1(priv->hw, EMAC_RX_MD | EMAC_RX_TH_MASK, threshold);
+ }
+ 
+ static void sun8i_dwmac_dma_operation_mode_tx(struct stmmac_priv *priv,
+@@ -660,8 +658,10 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
+ static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
+ {
+ 	void __iomem *ioaddr = hw->pcsr;
++	unsigned long flags;
  	u32 t, r;
  
++	spin_lock_irqsave(&hw->reg_lock, flags);
  	t = readl(ioaddr + EMAC_TX_CTL0);
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c
-index 02aa1a3dd1e2..8563ac77bcc2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c
-@@ -215,8 +215,9 @@ void stmmac_dwmac4_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
+ 	r = readl(ioaddr + EMAC_RX_CTL0);
+ 	if (enable) {
+@@ -673,6 +673,7 @@ static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
+ 	}
+ 	writel(t, ioaddr + EMAC_TX_CTL0);
+ 	writel(r, ioaddr + EMAC_RX_CTL0);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
  }
  
- /* Enable disable MAC RX/TX */
--void stmmac_dwmac4_set_mac(void __iomem *ioaddr, bool enable)
-+void stmmac_dwmac4_set_mac(struct mac_device_info *hw, bool enable)
+ /* Set MAC address at slot reg_n
+@@ -762,25 +763,25 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+ 				  unsigned int pause_time, u8 tx_cnt)
  {
-+	void __iomem *ioaddr = hw->pcsr;
- 	u32 value = readl(ioaddr + GMAC_CONFIG);
- 	u32 old_val = value;
+ 	void __iomem *ioaddr = hw->pcsr;
++	unsigned long flags;
+ 	u32 v;
  
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c b/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
-index a0383f9486c2..7d957fae6820 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
-@@ -264,8 +264,9 @@ void stmmac_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
- EXPORT_SYMBOL_GPL(stmmac_set_mac_addr);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	v = readl(ioaddr + EMAC_RX_CTL0);
+ 	if (fc & FLOW_RX)
+ 		v |= EMAC_RX_FLOW_CTL_EN;
+ 	else
+ 		v &= ~EMAC_RX_FLOW_CTL_EN;
+ 	writel(v, ioaddr + EMAC_RX_CTL0);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
  
- /* Enable disable MAC RX/TX */
--void stmmac_set_mac(void __iomem *ioaddr, bool enable)
-+void stmmac_set_mac(struct mac_device_info *hw, bool enable)
- {
-+	void __iomem *ioaddr = hw->pcsr;
- 	u32 old_val, value;
+-	v = readl(ioaddr + EMAC_RX_CTL1);
+-	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+-	       EMAC_RX_FLOW_CTL_TH_DEACT);
++	v = 0;
+ 	if (fc & FLOW_TX)
+-		v |= EMAC_RX_FIFO_FLOW_CTL |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
+-				EMAC_RX_FLOW_CTL_TH_2K) |
+-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
+-				EMAC_RX_FLOW_CTL_TH_4K);
+-	writel(v, ioaddr + EMAC_RX_CTL1);
++		v = EMAC_RX_FIFO_FLOW_CTL |
++		    FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
++		    FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
++	sun8i_dwmac_update_rx_ctl1(hw, EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
++				   EMAC_RX_FLOW_CTL_TH_DEACT, v);
  
- 	old_val = readl(ioaddr + MAC_CTRL_REG);
+ 	v = readl(ioaddr + EMAC_TX_FLOW_CTL);
+ 	v &= ~(EMAC_TX_FLOW_CTL_EN | EMAC_TX_FLOW_CTL_ZQP_FRM_EN |
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+index 66337cfd9824..78eada27ef97 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+@@ -70,11 +70,11 @@ static void dwmac1000_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) | disable;
+ 	value &= ~enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
+ }
+ 
+ static int dwmac1000_rx_ipc_enable(struct mac_device_info *hw)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+index efbe2ec4c213..8a30856b3a79 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+@@ -71,11 +71,11 @@ static void dwmac4_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) & ~disable;
+ 	value |= enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
+ }
+ 
+ static void dwmac4_update_caps(struct stmmac_priv *priv)
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index d5bcbd6dfadf..88804321dd0c 100644
+index 88804321dd0c..21c01b59e589 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -49,8 +49,9 @@ static void dwxgmac2_update_caps(struct stmmac_priv *priv)
- 		priv->hw->link.caps &= ~(MAC_10 | MAC_100);
+@@ -36,11 +36,11 @@ static void dwxgmac2_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) & ~disable;
+ 	value |= enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
  }
  
--static void dwxgmac2_set_mac(void __iomem *ioaddr, bool enable)
-+static void dwxgmac2_set_mac(struct mac_device_info *hw, bool enable)
- {
-+	void __iomem *ioaddr = hw->pcsr;
- 	u32 tx = readl(ioaddr + XGMAC_TX_CONFIG);
- 	u32 rx = readl(ioaddr + XGMAC_RX_CONFIG);
- 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-index 6849b58ba2f8..7ee5a25e36ba 100644
---- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-@@ -318,7 +318,7 @@ struct stmmac_ops {
- 	/* Change the interrupt enable setting. Enable takes precedence. */
- 	void (*irq_modify)(struct mac_device_info *hw, u32 disable, u32 enable);
- 	/* Enable the MAC RX/TX */
--	void (*set_mac)(void __iomem *ioaddr, bool enable);
-+	void (*set_mac)(struct mac_device_info *hw, bool enable);
- 	/* Enable and verify that the IPC module is supported */
- 	int (*rx_ipc)(struct mac_device_info *hw);
- 	/* Enable RX Queues */
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 421c6a8c15ab..ae25a3f64fed 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1091,7 +1091,7 @@ static void stmmac_mac_link_down(struct phylink_config *config,
- {
- 	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
- 
--	stmmac_mac_set(priv, priv->ioaddr, false);
-+	stmmac_mac_set(priv, priv->hw, false);
- 	if (priv->dma_cap.eee)
- 		stmmac_set_eee_pls(priv, priv->hw, false);
- 
-@@ -1191,7 +1191,7 @@ static void stmmac_mac_link_up(struct phylink_config *config,
- 				   phy_modes(interface), speed, ERR_PTR(ret));
+ static void dwxgmac2_update_caps(struct stmmac_priv *priv)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+index 8d26b43ab2a6..df7ce8051ff5 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+@@ -341,7 +341,7 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
+ 		needs_setup = false;
  	}
  
--	stmmac_mac_set(priv, priv->ioaddr, true);
-+	stmmac_mac_set(priv, priv->hw, true);
- 	if (priv->dma_cap.eee)
- 		stmmac_set_eee_pls(priv, priv->hw, true);
+-	spin_lock_init(&mac->irq_ctrl_lock);
++	spin_lock_init(&mac->reg_lock);
  
-@@ -3804,7 +3804,7 @@ static int stmmac_hw_setup(struct net_device *dev)
+ 	/* Fallback to generic HW */
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
+index b6b5ef7c8fc4..8b1ad7e1445d 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
+@@ -73,7 +73,7 @@ static void stmmac_fpe_configure_pmac(struct ethtool_mmsv *mmsv, bool pmac_enabl
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&priv->hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&priv->hw->reg_lock, flags);
+ 	value = readl(ioaddr + reg->int_en_reg);
+ 
+ 	if (pmac_enable) {
+@@ -88,7 +88,7 @@ static void stmmac_fpe_configure_pmac(struct ethtool_mmsv *mmsv, bool pmac_enabl
  	}
  
- 	/* Enable the MAC Rx/Tx */
--	stmmac_mac_set(priv, priv->ioaddr, true);
-+	stmmac_mac_set(priv, priv->hw, true);
- 
- 	/* Set the HW DMA mode and the COE */
- 	stmmac_dma_operation_mode(priv);
-@@ -4310,7 +4310,7 @@ static int __stmmac_open(struct net_device *dev,
- 	stmmac_release_ptp(priv);
- ptp_error:
- 	stmmac_stop_all_dma(priv);
--	stmmac_mac_set(priv, priv->ioaddr, false);
-+	stmmac_mac_set(priv, priv->hw, false);
- 
- 	return ret;
+ 	writel(value, ioaddr + reg->int_en_reg);
+-	spin_unlock_irqrestore(&priv->hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&priv->hw->reg_lock, flags);
  }
-@@ -7382,7 +7382,7 @@ void stmmac_xdp_release(struct net_device *dev)
- 	free_dma_desc_resources(priv, &priv->dma_conf);
  
- 	/* Disable the MAC Rx/Tx */
--	stmmac_mac_set(priv, priv->ioaddr, false);
-+	stmmac_mac_set(priv, priv->hw, false);
- 
- 	/* set trans_start so we don't get spurious
- 	 * watchdogs during reset
-@@ -7456,7 +7456,7 @@ int stmmac_xdp_open(struct net_device *dev)
- 	}
- 
- 	/* Enable the MAC Rx/Tx */
--	stmmac_mac_set(priv, priv->ioaddr, true);
-+	stmmac_mac_set(priv, priv->hw, true);
- 
- 	/* Start Rx & Tx DMA Channels */
- 	stmmac_start_all_dma(priv);
-@@ -8538,7 +8538,7 @@ int stmmac_suspend(struct device *dev)
- 		stmmac_pmt(priv, priv->hw, priv->wolopts);
- 		priv->irq_wake = 1;
- 	} else {
--		stmmac_mac_set(priv, priv->ioaddr, false);
-+		stmmac_mac_set(priv, priv->hw, false);
- 		pinctrl_pm_select_sleep_state(priv->device);
- 	}
- 
-@@ -8702,7 +8702,7 @@ int stmmac_resume(struct device *dev)
- 
- error_stop_dma:
- 	stmmac_stop_all_dma(priv);
--	stmmac_mac_set(priv, priv->ioaddr, false);
-+	stmmac_mac_set(priv, priv->hw, false);
- error_unlock:
- 	stmmac_legacy_serdes_power_down(priv);
- 	mutex_unlock(&priv->lock);
+ static void stmmac_fpe_send_mpacket(struct ethtool_mmsv *mmsv,
 
 -- 
 2.53.0
