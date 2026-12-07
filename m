@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646127;
-	b=CbupZDkGP/VE6ns0lF8GUDEU2AYq4pb0FQ3eoARGsarmnXsoulpVJBUYtAEcctkQxDlh
-	 uJ3ihXq9HeDWbtgnQuxILKERGSGpsRzq/zrU17U8AEjiYSTXuMLPBSGeqQoQVlSpvqlOW
-	 7kHAL7juqPW1IV0lhiws8W5xWFeHS/z4jY+fv2ydDL91ybZcXD8pKsBOIIL2ga8mQVaZH
-	 2WlXmqI2vl0DxVbgvgG3uq0vPf9NcYYcXEO7DvyDoZBsdYHmzHY5uzdfceewgOxl3t3XH
-	 AnZB6yO2vzXxmxl1j4FoLqSgE5mfzlQq1azfQk7oJS6W+XE40dMGOXxz7yjEMHrUgmg==
+	t=1796646405;
+	b=rWUvOhlN7/fPLf0/egXD/HFgTxYEGnnouAONueZ+UqB/jYuv6gqbtgDM7Xp4VxR0rHgd
+	 ydezJfNZNE8HSpw3Et0lNUi6l4r6OuaSYCDpe0zD0G6uFj2qF+Tz7FFwMcX6r+jUkTtYL
+	 YO3CJttjwNeehfHQlSb0Cd5DVytnPo2hrQTS4nDUpWjEFSgJB88E3dKjGwQ45FAMgwSnB
+	 w3iemwqMv1opgvWZNhI0UlIv/bDoPHx1TaFw0E1vl/KtmwIfx7Ble9XfY9Kx8XU8V/vHG
+	 JQNer5W87cFU8ExepDiS3BIa3T33zlsIwqBwHKnJ167VgLiU6xH21f8yCxHofB0tqVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646127;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=f1F/ISfCIxVkGiNK2bGLCAY8yjvXGdERROWBLoRRn/Q=;
-	b=FnNXHXZnoNDpbT44z0YteTqJylafaFntOp0CrpMeF/yRIFf6aPuCLyirSRbxrNw3reQx
-	 R50RaMTHz5NRRd1HFO6EQYwGiJLAgsj//0LrEebHEGlkxBaDua69CPX3mBchhMhi2Zg+Y
-	 f+lAnLPReQ8mcl/UzSxbFWhMudOb3IQGFFJMcN53zzBtcPGU17hAs7rfWTdWCccsBkMFP
-	 MKmRwbEH6bMdiYjS/HPDliM9RJV/YGSnZPQ09qIv+RargL8PGgT05CgFoW+s4ZDoRiFlB
-	 i0iwJs9qdxfCaZ1GU/v7XroSpsmhT+oulCA83AyaNadfmwoMFHUDimfEJ27DyJr5ogA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646405;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:CC:X-Mailer;
+	bh=5y5UZdrcf0v2mJutjkRPD7CAd1RTPS3nNZUQ+t9UAGU=;
+	b=uXzrBhadonDTOIVTxhIGGVwaRHt/lPC34GIp6YNsOtzPLWHiaBgwLR8CvZ0HE8aS9FdW
+	 6PwHJ6MDMLgYd4B9nJBshKIfC+gcdU64VugqsoX8I3vJVzTWq81ctlC+dhXPY4lavIB6f
+	 UJ/bEB8o8VlxE/N6iejihHr4UIEvNdSRxM6ghf4oUkoy47TXEk/MVyNfOsXZG3JlBbWd/
+	 xHlj/lge8B07fiCgZOLKl4DtI56EjG7ewA5QdQdSV0lVrNxlkRt5czmhso8QHFRTKzEU5
+	 jT4+fUNM1S9U6SZ044AxnUXTN5B/EtqgBQH4vtS1xE/WIFo5tkkXyFpsg2QCjZ5oY5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=176tS6w7;
-	arc=none smtp.remote-ip=212.227.17.10
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Tqd2uPdH;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B33F606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B33F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2B9606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2B9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=176tS6w7
-DKIM2-Signature:  i=1; m=1; t=1796646124;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:cj9lKAVJCkeuEt6JVNZOe/sTFG5k
-   txNiVWEDPdjcsp16UVeTi0EBion/Jan68+1WLhj0gMaHlEIUOcbOs3TBcz+X9UOF0aT39NYw7vx
-   1FAzwmC0+8kdi5EoPEgYGbhydPkR2njDJd8g9vIPAS8OipJRW8dCICeC5nqZQfpQgg6og0cM9Hb
-   y3quVRhoqerG1JfyIXkGsk0rlz4QWRMjRpV7aS4/LWJ6bHVFpJXyul2r8Sqgq1Q9ojFC8BHnj+E
-   +X6oX2ylS6E+vnj3Hv8G9e7YLCMLWX1YffrU3m5SeOnuCx9/cMzleCtKzejYvvZhuU30Agxs1/o
-   /v0wF5TTwsq4OQ==;
-Message-Instance:  m=1;
- h=sha256:
-   8OvYiBNxYIzJY1NPgoiaAx2je0aW0tWK2KiGDdGMIqc=:
-   9LQsfnmP4Eu7/219ceEJFBScOQBppkt8uC4v7c+J3HI=,
-  sha512:
-   nynKBki85ZFuXyabNbTKhY0twGk38xOM7/LambNYX+YKuNxbAabeNTcJ+hGNR+DJxG/340MAPiU+mLapu0ogDA==:
-   vRgTIkxHCyWovZERGU8pB+rJjK3l4+RodmdMwjReZO4jS5LvijuIc/+63DcD8ew2c1QJbpQiVsWA58cyOuzAPw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1796646120; x=1797250920; i=jonas@jonasjelonek.de;
-	bh=f1F/ISfCIxVkGiNK2bGLCAY8yjvXGdERROWBLoRRn/Q=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=176tS6w7fVgWE1/wxxTSlWjr41jK1tjfSftOuErgogY9ebsqnoKyHHccpS9rAEcm
-	 VBDc6Dnba7npAeZXWKmIS4+2S+Ihd081xawecv6W10SMljfQ1k45yd+TXANx7PkYz
-	 fqMypBqJMz2wckEC7uB1mHqQOJsV+t9QfpnT0hbVYm9n56NVUlZf79uAoJfv9rAL8
-	 PF6r4Gprg9gAD55HnNFJdKbSV1rbEix+2jTM8JJZJ9pYlrJxsCxyOx8ftXfLi9Sfz
-	 M35JRAAbuE9BbSxGK++tohcSRY3DcWicvtQ1Rs7CFw/+635Fbe+Kr4HfQ92kAD8lR
-	 0cXtJRCAh6rzicDJyg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue109
- [213.165.67.113]) with ESMTPSA (Nemesis) id 1M3DBb-1xbvIz200T-00FtIB; Mon, 07
- Dec 2026 13:22:00 +0100
-Message-ID: <5d88d2d9-e642-4178-ac0c-43827160c1d4@jonasjelonek.de>
-Date: Mon, 7 Dec 2026 13:21:58 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Tqd2uPdH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796646414; x=1828182414;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=PmyooJwgZZbjvEEX9bcLBlQf3Oy73w3k6zp+d5vc8IY=;
+  b=Tqd2uPdHML9Km5QM5Ij/BUWK437RnXxGhS3wXhv2ABp7vEs+58I0jZ0m
+   SO2R0Gl5M8eQYgplOmJgmjpC1yIs7TFq89aXn8ruQjPhjdmbAYADOLYjp
+   1ackr9Iq+Tdv+9yM7cmI/gZ4q00YK5a7QZJA+Q8ZDNtGkKBqIZRplbXXt
+   rDT3IBFa3py570wW+DlMeX569TyGDAQwZ3HG5fEIUEMBFvzo1RkHPm5IC
+   OKgu9T37NgKpt3JXi5rsCy2/6r5iW25n8FLa73gbsILf93Vz5UWFJclN5
+   w/Y9X68k+0ZFfTzqN7Tr8q8CQzAPdYJro9n+1ww8/hPcQEVQV4mtYs5WO
+   w==;
+X-CSE-ConnectionGUID: b6xQc+51SoqvwguFo84fgg==
+X-CSE-MsgGUID: MB+DP+qqTmmh0mE4kwz89w==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="67557609"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:26:53 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 05:26:43 -0700
+Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 7 Dec 2026 05:26:41 -0700
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: [PATCH net-next 0/9] net: sparx5: track FIB entries and trap them
+ to the CPU
+Date: Mon, 7 Dec 2026 13:26:15 +0100
+Message-ID: <20261207-sparx5-l3-fib-tracking-v1-0-bb83dbbff918@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,160 +77,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
- power management
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- russell@personaltelco.net
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
- <20261207121314.51890-1-pabeni@redhat.com>
-Content-Language: en-US
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-In-Reply-To: <20261207121314.51890-1-pabeni@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:IcYwgv6E/o5E//02g2T0GbB/eBM+KFMBxb98WPCQe7a6/296kTv
- AR3IZo6S2I/F7UmGzqaqqcUm60ZnaCUV/FCVwxIxvZpbeGSxK+o+nbxuebKzyhYH+MR1nx3
- lXO8Gv34amx7iQBY+EkuTlkWcsYumCNPi2y/m6iK299pnzCqN+fuYa4oBcFiFv7WS0rFqcg
- ADV3g6Cu4eeoF5tsh0oLA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:I/ehhz8VYLY=;MmqfKDEP3jZ/tUoLdJJ1NdPFMIh
- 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
- QDkMc+vLvM4yJJjROQA==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOelFmsC/x3MTQqEMAxA4atI1ga0/uB4FZlF1VSDQ5S0DIXi3
+ S0uv8V7CTwpk4exSKD0Z8+nZNRlActuZSPkNRtMZfraVC36y2rs8Neg4xmD2uVg2dDR3A9m/dh
+ 2cJDjS8lxfMcTCAUUigG+9/0AZpfrP3IAAAA=
+To: Steen Hegelund <Steen.Hegelund@microchip.com>, Daniel Machon
+	<daniel.machon@microchip.com>, <UNGLinuxDriver@microchip.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: b4 0.15-dev
 
-Hi Paolo,
+This is the second series adding L3 unicast routing offload for IPv4 and
+IPv6 to Sparx5 and LAN969x. This series adds the LPM VCAP, tracks every
+route of the main and local tables, and gives each one an LPM rule that
+traps to the CPU. The kernel still routes every frame, but the hardware
+now holds a rule for every prefix it has room for, which the later
+series turn into forwarding rules.
 
-On 07.12.26 13:13, Paolo Abeni wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
-> Full review at: https://netdev-ai.bots.linux.dev/sashiko/
-> ---
-> --- Patch [1]: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does=
- dynamic power management ---
-> commit 7275aa2ad476a8b502987cb485c3135f0a78be13
-> Author: Russell Senior <russell@personaltelco.net>
->
-> net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
->
-> This commit adds a SET_POWER_MGMT_MODE command to both dialects: 0x17
-> for Gen1 and 0x10 for Gen2. rtpse_mcu_register() issues it to put the
-> MCU into dynamic power management with port priority (mode 0x02). Probe
-> fails if the command fails, and the mode is selected before the
-> disable-ports GPIO is deasserted.
->
->> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/ps=
-e-pd/realtek-pse-mcu-core.c
->> index c70b09ca20122..e382045932e9e 100644
->> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
->> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-> [ ... ]
->
->> @@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse=
-_mcu_ctrl *pse, bool enable)
->>  	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
->>  }
->> =20
->> +static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
->> +{
->> +	struct rtpse_mcu_msg req, resp;
->> +	const struct rtpse_mcu_opcode *opc;
->> +	int ret;
->> +
->> +	opc =3D &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
->> +	if (!opc->valid)
->> +		return -EOPNOTSUPP;
->> +
->> +	rtpse_mcu_msg_init(&req, opc->op);
->> +	req.payload[0] =3D RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
-> [Severity: Medium]
-> [Finding: main-7-1]
-> [Sources: opus-5-5]
-> Is the global power budget that this mode checks against ever set?
->
-> This function writes only the mode byte. enum rtpse_mcu_cmd has no
-> budget command, and neither the Gen1 nor the Gen2 opcode table maps
-> one. In the Gen1 command family, 0x18 (next to 0x17) is the set global
-> power budget command.
->
-> The only budget reference in the driver is in rtpse_mcu_register():
->
->     pse->pcdev.supp_budget_eval_strategies =3D PSE_BUDGET_EVAL_STRAT_DYN=
-AMIC;
->
-> pse.h says PSE_BUDGET_EVAL_STRAT_DYNAMIC compares "the current
-> consumption per ports compared to the total power budget". It also
-> says this mode "is managed by the PSE controller". pse_core does not do
-> its own budget accounting for this strategy.
->
-> If a board's firmware defaults to a non-managed mode, the MCU used to
-> ignore its stored budget. With this patch, every probe makes the MCU
-> enforce whatever budget the firmware holds.
->
-> If that budget is below the real supply, or zero, could PDs be refused
-> or shed? If it is above what the PSU can deliver, could the PSU be
-> over-committed?
->
-> The commit message says the driver should "ensure that the MCU performs
-> dynamic power management with priorities as advertised". Should the
-> budget also be programmed here, or at least read back and logged, so
-> that the policy is actually established?
->
->> +
->> +	ret =3D rtpse_mcu_do_xfer(pse, &req, &resp);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
->> +}
-> [ ... ]
+Every route gets a rule of its own because the LPM VCAP is one flat
+table: a prefix without a rule is decided by whichever shorter rule
+covers it. Once rules forward, a route the hardware cannot forward must
+still trap rather than fall to a covering forwarding route. The one
+exception is a route whose rule cannot be installed, for example when
+the LPM VCAP is full. It is reported offload_failed and its traffic
+falls to the covering rule, as with mlxsw.
 
-See my response to that in [1]. If you'd like this to be handled in
-a specific way, please suggest so.
+Patch 1 fixes a latent bug in the VCAP rule move algorithm. LPM is the
+first VCAP with rules of coprime size, and inserting or deleting such
+rules desyncs the hardware and software addresses.
 
-[1] https://lore.kernel.org/all/502140fa-a266-432d-ab32-56c8ce898f49@jonas=
-jelonek.de/
+Patch 2 rate limits the error messages of a full VCAP, which with LPM
+any route add can hit.
 
-Best,
-Jonas
+Patches 3-5 prepare the shared VCAP API. They add the LPM keysets and
+actionsets to the autogenerated model, make actionset decoding aware of
+type_id, which tells apart the two LPM actionsets of equal length, and
+add vcap_val_add_rule() with LPM debugfs output.
+
+Patch 6 adds the LPM VCAP implementation for sparx5 and lan969x.
+
+Patch 7 registers the FIB notifier and tracks IPv4 and IPv6 FIB entries.
+
+Patch 8 programs a trapping LPM rule for every tracked entry, and an
+IPv6 link-local trap.
+
+Patch 9 reports the trap and offload_failed flags of the routes.
+
+The plan for series adding l3 routing offload:
+
+  1: the routing registers and router legs, in net-next [1]
+  2: track FIB entries and trap them to the CPU, with the LPM VCAP
+     (this series)
+  3: main and local table arbitration, FIB rule refusal and neighbour
+     host routes
+  4: forwarding through a single nexthop, ECMP and blackhole routes
+  5: routes through nexthop objects
+
+[1] https://lore.kernel.org/r/20261125-sparx5_l3_routing-v4-0-86a9bac28fcf@microchip.com
+
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+---
+Jens Emil Schulz Østergaard (9):
+      net: microchip: vcap: fix rule move for rules of coprime size
+      net: microchip: vcap: rate limit the messages of a full VCAP
+      net: microchip: vcap: add lpm vcap to autogen vcap api
+      net: microchip: vcap: make vcap actionset decoding type_id aware
+      net: microchip: vcap: add vcap_val_add_rule() and LPM debugfs output
+      net: sparx5: vcap: add lpm vcap implementation
+      net: sparx5: track IPv4 and IPv6 FIB entries
+      net: sparx5: trap tracked FIB entries to the CPU
+      net: sparx5: report the offload state of trapped routes
+
+ .../microchip/sparx5/lan969x/lan969x_vcap_ag_api.c |  373 ++++++-
+ .../microchip/sparx5/lan969x/lan969x_vcap_impl.c   |   12 +
+ .../net/ethernet/microchip/sparx5/sparx5_main.h    |   10 +
+ .../net/ethernet/microchip/sparx5/sparx5_router.c  | 1097 +++++++++++++++++++-
+ .../ethernet/microchip/sparx5/sparx5_tc_flower.c   |    7 +-
+ .../ethernet/microchip/sparx5/sparx5_tc_matchall.c |   18 +
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.c |  373 ++++++-
+ .../ethernet/microchip/sparx5/sparx5_vcap_ag_api.h |    6 +-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.c   |   53 +-
+ .../ethernet/microchip/sparx5/sparx5_vcap_impl.h   |    5 +
+ drivers/net/ethernet/microchip/vcap/vcap_ag_api.h  |   94 +-
+ drivers/net/ethernet/microchip/vcap/vcap_api.c     |  211 ++--
+ drivers/net/ethernet/microchip/vcap/vcap_api.h     |    4 +-
+ .../net/ethernet/microchip/vcap/vcap_api_client.h  |    2 +
+ .../net/ethernet/microchip/vcap/vcap_api_debugfs.c |   11 +-
+ .../net/ethernet/microchip/vcap/vcap_api_kunit.c   |   81 +-
+ 16 files changed, 2227 insertions(+), 130 deletions(-)
+---
+base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
+change-id: 20261204-sparx5-l3-fib-tracking-feb682d9a48f
+
+Best regards,
+-- 
+Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+
