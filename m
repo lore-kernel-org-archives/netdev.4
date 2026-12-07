@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610548;
-	b=Fib7frCdRHLLUCqpAgOi8byrl8Z/oeq4+52nKD0uCSs5CEGd4QLLkrz+HzfTt3MrPtU6
-	 L2l5TcgcTJ9mYMfay5t2o7F4qGLSXrE6meA1/pvk65zFlE1+3tepip0YCLGz2N0uEl5Jj
-	 4WWqjJMhRIId6Qs2GKs/5xmM5uegR4bFmhVgpAdkXiqb6KiuMz1dhK0DyOm7uYC6G4XrI
-	 vUBVD/A9QGwctOaSUdltNyL5HngkgRCtpU/lOPtidZiliZGTadCTewWHaFt6XnjBG7s0U
-	 mpVhPmfdpB9thy4T6T6QWNtDXKulMjXpX3sEh96MIdnTpfNYLhVQAL8wKoZfQpFFoxA==
+	t=1796610852;
+	b=x441AmhAM4o32PciyeyqAVKYTufHlJigl3wEV9CQ/gdw5L1XUoCwzNTI0kvQFDy22cCc
+	 uj75TqeLfkhxyPOWTEhjPDvLw+99wDxFxOsKn+fCuK1OKHUKc05OQJsJjAhzR6D7GCUuA
+	 LrERN/6q1ZgF4ShpF4xzBZhDwKxxGfdKMUSp1GridBlitkwSv9OgkF8APwG6Ka8x6g0pE
+	 BrqkO7D0Xh8/UJ4KXZ/6ikNxmyqALbM2I+HCN1WlIiYTEJQvc6qVsliLTWD0QAmzqHUO1
+	 no4STLUZtC7yPu+/nhW6BDh4TqTyWFTrukttIHGjUDA7CUcw/xqgMZx+TouDBT2pRjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610548;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	b=1kPTV++JxzHkdUnzHxNDbbpgMIeJmYNrGcdPHZZ7GfLRyXA1/0PP3VyYlmT64RHraA5c
-	 PUaAhU41IueCNl81v1b+D46ozRph+/R38Wi7Uc/tUMEpPqI5FcrOvGJO73KXXSkA5Ee5U
-	 a2PjSgC2hoaWmqZVY4ebHbxBOwe/UjVBLJgAmkY/FPSR+MhMNs0dZInLzXsqK8fRpQYxO
-	 mFBS0ZUDj1Q3MJsNaPEmi2isCYKCadZhoeC7yTDZaHENbI9201kXKfBWH6oJS+zANFUeA
-	 L7BqhNp486vgCDVUDcwHldCYS0t4y1t4tVUDu73rR5N2bL7H30Sasr5EPnw+2gSzt7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610852;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vBzHKE2dHkpYa8tTP5/qCSlrjSNGRIjGfD3UPGCNkHc=;
+	b=GhK0YWTRa289UmGgYKRSzjZWmfByX8YzJL+t5DROvOqEfV0pzRPIBFtPx9ejgwuq7tb/
+	 ggd7BCVZvI7jycVj7MomsV0kHXuTuVS++oKVWOhAQijoESpyksUowkIoV43+JOGnUmefk
+	 fJo5JUyJP0B0WCn8KY+hwDkwZjuw5VCDcPEgpOn14vRsD+M9PyG1yuCZlDKGiZDqwMRh2
+	 zHQMtmL47lUszKB3+Wr+OF5VprWwNBUc9i1jjwkEXyrZM4raw3omLyFuVS6nRqNVd4TLR
+	 pDJekYDCrS+Kul0o1P0qYRB88Nnk+FohF+Qepf+bZEB/VOW0htwb3CdN44eHhH8C7vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="W7BO/Rjz";
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DEB7606A69D;
-	Mon,  7 Dec 2026 02:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DEB7606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EEt5IkbA;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B39F606A322
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 02:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B39F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=W7BO/Rjz
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 397BE20B7185;
-	Sun,  6 Dec 2026 18:29:05 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 397BE20B7185
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796610546;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=W7BO/RjzSSOknpZD47Ajxknwuwp/77AQBwIE3NzMkCxQTi6JsFcCJxmO/oD3U9LoF
-	 BJzw4f2aHp7NrRS9JjgvD7goZsYMT+0O6IMVXJqGFA6p4pguzVYA89CQ3cX7SEmggJ
-	 GmploknMyb31iTVzukPdxGR2XOJcEW77ix+ZVrJU=
-From: Wei Hu <weh@linux.microsoft.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@google.com,
-	andrew+netdev@lunn.ch,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gargaditya@linux.microsoft.com,
-	kees+treewide@kernel.org,
-	kees@kernel.org,
-	mawasthi@linux.microsoft.com,
-	weh@microsoft.com,
-	edumazet@kernel.org
-Subject: Re: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-Date: Mon,  7 Dec 2026 02:29:01 +0000
-Message-ID: <20261207014110.hwc-v13-sashiko-p5.weh@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179644540466.3146.14682429380154028120@kernel.org>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com> <179644540466.3146.14682429380154028120@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EEt5IkbA
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5383d650f2dso54561271cf.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 18:34:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796610851; x=1797215651; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vBzHKE2dHkpYa8tTP5/qCSlrjSNGRIjGfD3UPGCNkHc=;
+        b=EEt5IkbAZimFzx/jIdJaCEgXXJvZZ4xQYcm5IqTAPM0dIK/7aMCd7HN/WEoOp2FRT1
+         wjfLbDTiH4F6R8sIjNUTPndy6Q2iieDp0tt300k9JhpOxSWR9pkSYD8WCdcHDT3vpD0c
+         4REoT6xGfIhkMdwlf1cdbFZnQWhicepUcTJFvMuyhUeZoYQSbP2zgWp2rzhBa9ooFw9S
+         cFdITPUPvZ6GhHqhTGPKGUH0OpE0/pdgbaHnIWITaZIlsjs3VcgtRiW+Kww9G4D72DcA
+         iGdxAQv2LrFdigkdK0WES7mok/7BoiF2q0VdH7Xpiz0SBqDAOtwk3A4r6utPW0HJq8oy
+         BZgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796610851; x=1797215651;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vBzHKE2dHkpYa8tTP5/qCSlrjSNGRIjGfD3UPGCNkHc=;
+        b=diGLEBflsEgqZYSa4TdGwVGPscHCgIufLd6VQHHx4fbVgUAnKRy1AKL/lD2rw8rkfc
+         O+x7p2NcHQpwi62ZJ46xvohefKuH3ygC8t9AgV75Z8xXtPi3omvMaEysxpeGa086lhCo
+         uMibyLK+fqi2aBEYomNFPbGFfabX+NTiQkjUtT+NQnBAKCVIzQLhcS2ilQec4bKvFztm
+         aYYdp2w2jhIILeXLfb/l3z0xaaNYRyPaARjdWtYBfBPXfi5iViHPWGcCmJ9bQtcjjr2u
+         eCqJvAMVQ+5Yr2JciBQBlj9OKZ7ng1gGHFN8zIp3D3PO/rLqp7LmsnX9jk9iMVhw2BK4
+         je+w==
+X-Gm-Message-State: APuU4Z+ivGqsKLgIudw6/Oxj26MGiYB3V4UZOmShY5XpAW8G01b988uN
+	uGgdGC5AXN3arSHEcRucoF32LknpwZXDns4erVJeuN/71vdz7/WSFRf7HynURoN9bqLYl6Locxh
+	Oc699tDUnww==
+X-Received: from qvbev5.prod.google.com ([2002:a05:6214:a85:b0:91f:9071:a1ab])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1aa4:b0:55d:3689:913
+ with SMTP id d75a77b69052e-55e38f91bd0mr131425911cf.77.1796610850798; Sun, 06
+ Dec 2026 18:34:10 -0800 (PST)
+Date: Sun, 06 Dec 2026 21:34:10 -0500
+In-Reply-To: <axBjnrzbdiNAjumX@devvm16445.scu0.facebook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,31 +78,66 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261130174609.314114-1-sdf.kernel@gmail.com> <87bj75zanl.fsf@all.your.base.are.belong.to.us>
+ <axBjnrzbdiNAjumX@devvm16445.scu0.facebook.com>
+Message-ID: <willemb.e46ec01c2fea@google.com>
+Subject: Re: [PATCH net-next v2 0/4] selftests: replace iperf with kperf and
+ add RR
+From: willemb@google.com
+To: Stanislav Fomichev <sdf.kernel@gmail.com>, 
+	"=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com, 
+	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch, 
+	edumazet@kernel.org, shuah@kernel.org, sdf@fomichev.me, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
 
-On Sat, Dec 5, 2026, netdev-bot+sashiko@kernel.org wrote:
-> Does this now fail the whole probe on the depth-one bootstrap
-> channel?
-
-Yes. In v13 a missing or zero initial depth or message size returns
--EPROTO before the driver even tests the bootstrap channel. Upstream
-does not require those reports to try depth one. I've fixed this in
-the v14 respin.
-
-An incomplete initial report now skips the depth upgrade and tests the
-existing channel. A missing size uses the allocated bootstrap buffer
-size in that direction only. For example, if MAX_REQUEST is absent but
-MAX_RESPONSE is 1024, the VF can receive up to its 4 KiB buffer size,
-but it still cannot send more than 1024 bytes. If the bootstrap test
-fails, its error is returned and the channel is not published. Checks
-on a rebuilt channel are unchanged.
-
-The host regression reproduced the rejection on the submitted v13 and
-passed on v14, including the asymmetric case above and an injected
-bootstrap test failure. This was not a hardware test.
-
-Thanks,
-Wei
-
-pw-bot: cr
+U3RhbmlzbGF2IEZvbWljaGV2IHdyb3RlOg0KPiBPbiAxMi8wMSwgQmrDtnJuIFTDtnBlbCB3cm90
+ZToNCj4gPiBTdGFuaXNsYXYgRm9taWNoZXYgPHNkZi5rZXJuZWxAZ21haWwuY29tPiB3cml0ZXM6
+DQo+ID4NCj4gPiA+IEZyb206IFN0YW5pc2xhdiBGb21pY2hldiA8c2RmQGZvbWljaGV2Lm1lPg0K
+PiA+ID4NCj4gPiA+IFJlY2VudGx5IGFkZGVkIGlwZXJmIHRocm91Z2hwdXQgcnVucyAoOTE4Njk2
+LTkyNDE2NikgaGF2ZSBub3QgYmVlbiAgDQo+IHN0YWJsZToNCj4gPiA+DQo+ID4gPiAgIGt0YXAt
+bWV0cmljLWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQiLCJ2
+YWx1ZSI6OTkuNjA1MDgzMDUyMDEyNzl9DQo+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICANCj4g
+eyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQiLCJ2YWx1ZSI6OTAuNjU4MTY4NTE0
+MzAwMDZ9DQo+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwi
+bmFtZSI6InRocm91Z2hwdXQiLCJ2YWx1ZSI6OTIuMDI3OTU2MjE4NzIzNzl9DQo+ID4gPiAgIGt0
+YXAtbWV0cmljLWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQi
+LCJ2YWx1ZSI6OTguNzg4NjMzNjU3MTQ3NDd9DQo+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICAN
+Cj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQiLCJ2YWx1ZSI6MTAzLjM4MTU3
+MTk1ODA4NzQ4fQ0KPiA+ID4gICBrdGFwLW1ldHJpYy1qc29uOiAgDQo+IHsiZ29hbCI6ImhpZ2hl
+ciIsIm5hbWUiOiJ0aHJvdWdocHV0IiwidmFsdWUiOjkzLjY0MTM3MjM5MDIxMTA2fQ0KPiA+ID4g
+ICBrdGFwLW1ldHJpYy1qc29uOiAgDQo+IHsiZ29hbCI6ImhpZ2hlciIsIm5hbWUiOiJ0aHJvdWdo
+cHV0IiwidmFsdWUiOjEwMS43MzU3ODAzNTQ2Mzc3M30NCj4gPiA+ICAga3RhcC1tZXRyaWMtanNv
+bjogIA0KPiB7ImdvYWwiOiJoaWdoZXIiLCJuYW1lIjoidGhyb3VnaHB1dCIsInZhbHVlIjo3OC4x
+NTMwNDIyMzA3NzQyMn0NCj4gPiA+ICAga3RhcC1tZXRyaWMtanNvbjogIA0KPiB7ImdvYWwiOiJo
+aWdoZXIiLCJuYW1lIjoidGhyb3VnaHB1dCIsInZhbHVlIjoxMDMuNzk1MzY1ODc4MTgwNDN9DQo+
+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRo
+cm91Z2hwdXQiLCJ2YWx1ZSI6OTEuNDg4NDMwMTcyMzc2OTJ9DQo+ID4gPiAgIGt0YXAtbWV0cmlj
+LWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQiLCJ2YWx1ZSI6
+NzUuMjc4ODUxODc3MTgyNTl9DQo+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICANCj4geyJnb2Fs
+IjoiaGlnaGVyIiwibmFtZSI6InRocm91Z2hwdXQiLCJ2YWx1ZSI6MTAzLjUzMjMwMzMyMDU1MzV9
+DQo+ID4gPiAgIGt0YXAtbWV0cmljLWpzb246ICANCj4geyJnb2FsIjoiaGlnaGVyIiwibmFtZSI6
+InRocm91Z2hwdXQiLCJ2YWx1ZSI6OTIuMDQyODQ1OTk4MzI4MDV9DQo+ID4NCj4gPg0KPiA+IE5p
+Y2UgZ2V0dGluZyBSUiBzdGF0cyBpbiEgQ3VyaW91czsgdGhlIGtwZXJmIGNvcHkgcnVucywgYXJl
+IHRoZXkgYXMNCj4gPiBzdGFibGUgYXMgdGhlIGRldm1lbSBydW5zIG5vdz8NCj4gPg0KPiA+IEZv
+ciB0aGUgc2VyaWVzOg0KPiA+IFJldmlld2VkLWJ5OiBCasO2cm4gVMO2cGVsIDxiam9ybkBrZXJu
+ZWwub3JnPg0KDQo+IFRoYW5rcyBmb3IgdGhlIHJldmlldyEgRm9yIHRoZSBsYXN0IDMgcnVucyAo
+OTM2NjQ4IDkzNjE2OSA5MzU2ODgpLA0KPiB0aGUgY29weSBydW5zIGxvb2sgbW9yZSBzdGFibGU6
+DQoNCj4gIyAjIGt0YXAtbWV0cmljLWpzb246IHsiZ29hbCI6ImhpZ2hlciIsIm5hbWUiOiJ0aHJv
+dWdocHV0IiwidmFsdWUiOjgzLjY2M30NCj4gIyAjIGt0YXAtbWV0cmljLWpzb246IHsiZ29hbCI6
+ImhpZ2hlciIsIm5hbWUiOiJ0aHJvdWdocHV0IiwidmFsdWUiOjg0LjQzMn0NCj4gIyAjIGt0YXAt
+bWV0cmljLWpzb246IHsiZ29hbCI6ImhpZ2hlciIsIm5hbWUiOiJ0aHJvdWdocHV0IiwidmFsdWUi
+OjgzLjk2Nn0NCg0KPiBaZXJvY29weSBub3Qgc28gbXVjaDoNCj4gIyAjIGt0YXAtbWV0cmljLWpz
+b246IHsiZ29hbCI6ImhpZ2hlciIsIm5hbWUiOiJ0aHJvdWdocHV0IiwidmFsdWUiOjY2LjYzM30N
+Cj4gIyAjIGt0YXAtbWV0cmljLWpzb246IHsiZ29hbCI6ImhpZ2hlciIsIm5hbWUiOiJ0aHJvdWdo
+cHV0IiwidmFsdWUiOjY2LjI5M30NCj4gIyAjIGt0YXAtbWV0cmljLWpzb246IHsiZ29hbCI6Imhp
+Z2hlciIsIm5hbWUiOiJ0aHJvdWdocHV0IiwidmFsdWUiOjc4LjY2fQ0KDQo+IEFuZCB6ZXJvY29w
+eSBiZWluZyBzbG93ZXIgdGhhbiB0aGUgY29weSBpcyBzb21ldGhpbmcgdGhhdCBuZWVkcyB0bw0K
+PiBiZSBmaXhlZCBhbnl3YXkuIFplcm9jb3B5IG5lZWRzIGEga2VybmVsIGZpeA0KPiAoaHR0cHM6
+Ly9naXRodWIuY29tL2ZhY2Vib29rZXhwZXJpbWVudGFsL2twZXJmL3B1bGwvNDYpIGFuZCBhIGhv
+c3QNCj4gc2V0dXAgKHdoaWNoIEknbSBnb25uYSBmb2xsb3cgdXAgc2VwYXJhdGVseSkuDQoNCkkn
+bSBhZnJhaWQgdGhpcyBoYXMgYSBjb25mbGljdCBvbiBjdXJyZW50IG5ldC1uZXh0LiBQbGVhc2Ug
+cmViYXNlIGFuZA0KcmVzdWJtaXQuDQo=
