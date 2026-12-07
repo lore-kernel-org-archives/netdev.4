@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640008;
-	b=kyHw02cYCgeOJZHSa0qxHtMt9UoLMkLyOeqAtYG8QPRWNsnMDx8NtMCYEPivMHvA3iOK
-	 fS2NZUbADI+bFDdd4BXONLVYmTDDfAr8Cs1+N+kmFrVcRQpK//N8kDG75+fexzUfS6iB6
-	 2zk67caXHuSu6bGKbCRMe+DNRWrTCZRpzTnhxjz7rViNkqhTduiQfS9Gzx0UdSqJohbuV
-	 lSqV+KbC3RChjz8y9CwJdFmgb0Ky0CrH1VFgKIsOxXSzWtE7fqcTrKvylKBCEjehJDzXA
-	 cmPe2x9vrZimhZ1FF+Z7oIJBul0vuzxnJ12GbejjrYt+PzapBDK9zBpQEqGJuH/wxCQ==
+	t=1796640007;
+	b=RyeTBfkXYneY12E4bbKey2LV5JcqUsJrPNfgVvEep0P4/NS9slN/lB3W1EColj/dsz9g
+	 pYZIkt8kRd3QIavB3mV0JUGEMXIorg2+GqWwEX8PDdDFSISlfybrJ5J7QsP/lbunpeIYe
+	 74zp1l1amdCrl4NKD0o0Z8FF9evt6MWgJxwN4uGLKyh7vbT8jrKjSwnaSuHDEG0uOgXQZ
+	 sQkfQfRx4pCosI7N1iTVY5bvdx3oC4SkIwu2kwyc62vkgZcQJcHBF2IY9DJfTykIMp12M
+	 YWskWkQVTdq9Pb7njRYOWhsRb+sJVQjtWNDz3vOnCa5t1fvV9SFEVvT97Ho1scgam1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZlHJS7F1zVCLii8/Ssc1F5wqdDfcF4WEQxCAZHRNijY=;
-	b=yeZOMuw/xpg6tmqOE8Re1nE+JsbIoHJ7VraeS/07SUBG3BUfEul1pzv9q7QpReMhyVVc
-	 LO+HdQJRTKuHMZQNkPPqa57qQHNqet59Po3+ccyyYF0w+lUou/LOOKDTC+6fRPjLXugwx
-	 5EMxd8dZnXDhKQXgoKHdbVHeQdsa3NNOaYTugr7+nmyR23wG1L5HzxlkggF6wbtxQMxDb
-	 peWBJyf5pZh9yagGYrfh3LykJd2rr5VfSkzLHUIlwXZR47Q/AFKgOBiwbZEKLtjSuMtNs
-	 8hIAOj6XIc2L3FcS/QY2/v6GFclNqI0yY+TFj/oLb4xCxGi+ehiJxUKFnfB9thu4stg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=jNfY7VmFUT1KVbPVr7mbaajaERQ3rZmVJ9xjh5UOcvQ=;
+	b=HIfyfiAMbUG5Aiz7RbsomhTAPWyBntIKYxNk2lQJrNXoaLDIQTwUchHwVjjQ5d1QPNPs
+	 ZC74QRAqYcxEAX1gcWneR+GfgtQeuXDlVBDLPP3szNnNmillA7muaO5MeUyCKxT13sFNp
+	 pd5yI/QEBG2reXrvT79dH6O28VAQ5vHs2Pcn/wbcf2f5CW9rs2V7gna9qquf9/+J9LbBq
+	 CKw5skv5vTBg84XPhLOT0h1K+EvgwcNShgQrNHyIQ+53EsZPe/AhIu8WEHt20SytB++ou
+	 be9nroPLvP2UgeFbJ3epFCSB3hIV614eFLzGWfcDtma4cRQLqz5fXB2p4xd+dKO1heQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=a5TSz+UG;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTb0l5pF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0E6606A33B
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0E6606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8FD606A335;
+	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=a5TSz+UG
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5545be0390so2747366b.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 02:40:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796640006; x=1797244806; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZlHJS7F1zVCLii8/Ssc1F5wqdDfcF4WEQxCAZHRNijY=;
-        b=a5TSz+UGZB7DXinBrwTqPFkvJ33fBurOnxXdI2PQ595uhGBUbKAY+1c4yVWX8UUsqO
-         lmSYOjLdKXzT9VKI0rDnz07lP0F+CazGTtdTDfc2zaSepvM+08zpEQWQNIccyL8Bddc2
-         eK56H4CCMKjFUiDEoFYn3P0QwJOnEmgldbLP8jsAsQD1WOvA7nECbvVKJ+MzURwn4Ox+
-         TaA3qgsV3Q2GrTyemfdmw8QR3ZVt65yzxqErs9MNBMSHWSa5HE0tfsMbYCqTmxrZeV6f
-         Etny4mLwMSPib+FUZgjxdxy4WtW+WluEvoAJvV6BBI7w7ch7j6fQkI7Ts+AisCx8LnMZ
-         Yb6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796640006; x=1797244806;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZlHJS7F1zVCLii8/Ssc1F5wqdDfcF4WEQxCAZHRNijY=;
-        b=XlZ+sr9rZwYL54xePnnehWHrBxHDq19RUqzIeTGxsvY3RBx9AToCknjiVygle5b77u
-         CcsJ2WMywpzq6QKCfuIQqJZQKU9EwbFdhFF3h6z/jQOjNXWn20UYosL5wjBpd60tYvKy
-         Vm6qfCVTkUQuwMZvqpjkedDhlGqxIfJiFJs/olNlNw4Vw4FNtNPImiI+jthVuFDhu5cE
-         A6Lcq8dKDDvhWPkQM9eI/14M/ICJ704dl499JOGAZOYaXP1pfxchlllTWA4qtZYm3FcU
-         7lbzRZnR3jNrvCrq57DwmusGMXJ0Yy4OmcQvdViOPzC/De7MoWJacJq3yOQM2gTisu3W
-         ul6A==
-X-Gm-Message-State: APuU4Z/3pIVya8OytJH5PR4V3S92iEOsoXU60b07UwXkejaGREK3EwsK
-	RgOnawkX2zfE1w9dc+t+Yak3T1G/gQ/7bQg2gXrlqrWCvYzQ9iEYPQDm9lyv/YoDHQ==
-X-Gm-Gg: AZFdTZd1LnAktS9TWpe5cPAhep+ln3ol0mEkdUzb7/kv/KjwnKFZd6nipbdIYqZZAil
-	uoBaK20AM0IpQQQDdRxEISx7pBSVxv2eXCKB8p3Q7187fqY/ESMt1Zy2maK0Sv4WPYCiXJp+lI7
-	HMorW4ABjgDNGMuWl+6SzUok0FFa47+6tJobpsxouEglaz9DimCsMdptdqa4pf0QilzbqxxJ2oP
-	twp8vfCI4i6PcyYCwi54kiIsz3u7LzF4RzyZkBWa9E/k1BKZ9qoK9of5hoCaBy3vfOoD1UneKsx
-	IDfbt+BMDnAbmnl6QxrbKAXZq2+RTGqeZV4Sb+nEFhDkKTBqIC8R/BUuShDkJrXHIsJPdRkc6o3
-	ZQrLlP5cff0I/miPPp2tp4jgnOTmbIdE9KdHjE3Q5OtYAsBgDeDGOdGNhp1T1QoHVKjE2rWt7JL
-	yBv22Xva51305evAdbpy8fScu9Dzf9y7GFA6sESTWukhn+vQLQV05yDrdg+tVOAowX78MTzcVpw
-	QfdwD7i9r+OLUwAEzpFQ7GRsIFMBbyhhJ0FJdhUuhAprncd8v+iI2Yq+/NDPvxgMgqMDyXy7986
-	tOJGMwJ36+grwgfo/O5Qkeu9wtVYf5/1/EqbIBVFDFR+A8apEEB5pD90QmFJhhs7a5WuU7F3hAC
-	gUd+SiDqoYr2wv62J4aUokMYffFAt1XKjdxYCzWWk8e3UPnW6wmsEHLWj2DnmBQ/W3Hoj0gh4Lt
-	qDX7e4Jv2C1yK5NjGtIzsnKHMYhAc920EHiVU3gC3LyxHOrxf9x+4iOmludpE2ax61MorLlArjm
-	/VJlfYBcwO+9iNjcoX3MkmwtYpoEIYiIyAh97BruKlzz90kfqzb+Z8fruQ8yRQZ0/9Xa9f++Sri
-	mvFKH+RwzzKu
-X-Received: by 2002:a17:907:7b82:b0:c55:4d0a:cec8 with SMTP id a640c23a62f3a-c554d0ad1f3mr210169366b.1.1796640006287;
-        Mon, 07 Dec 2026 02:40:06 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3821basm415265966b.30.2026.12.07.02.40.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:40:05 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: mmyangfl@gmail.com
-Cc: netdev@vger.kernel.org,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Subject: Re: [PATCH net-next v6 6/7] net: dsa: destroy the bridge port before the leave on join rollback
-Date: Mon,  7 Dec 2026 11:40:06 +0100
-Message-ID: <20261207104006.3783826-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207022358.37700-7-mmyangfl@gmail.com>
-References: <20261207022358.37700-1-mmyangfl@gmail.com> <20261207022358.37700-7-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTb0l5pF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633FE1F00A07;
+	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796640007;
+	bh=jNfY7VmFUT1KVbPVr7mbaajaERQ3rZmVJ9xjh5UOcvQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=bTb0l5pF9KgF2dkPlTzSrE5HU4XiluGmuW7O/FnPoi46wnIL+8GFFQ3rlJRuJPZYL
+	 xhorBEjCqogZ5qQBP1+aOj8jpZD4f1FQBXYF3K1MJmrpgZqTMoFOjPejqSxso4SG1W
+	 c9rbZ5wnHkQGIy3eW1dhK1Nz7s46BQzYTNNihm/0KOEPrOEQwxRsqZZzO/MH5YTWf/
+	 HjLGfA+gYVwONgGuj4Fhzu/y1fdweFaRNY7muTVcaDIWAz5rNJz+H3EMAY3VQ9pP+n
+	 OvXAn6LJfO1xC2c/4O9pp2tdUY8ym3evHZ+/q42JBmR50++XIwXNqaSxeSTZ0s74Vf
+	 eVDxs6X9A2lEQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A993808236;
+	Mon,  7 Dec 2026 10:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,21 +53,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 0/5] net: ethernet: ti: am65-cpsw: Add
+ 10GBASE-R/XFI support for J784S4
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179664000615.3564770.4703499822737357825.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 10:40:06 +0000
+References: 
+ <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
+In-Reply-To: 
+ <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
+To: Leonardo Costa <leoreis.costa@gmail.com>
+Cc: vkoul@kernel.org, rogerq@kernel.org, neil.armstrong@linaro.org,
+ mani@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, c-vankar@ti.com, s-vadapalli@ti.com,
+ nora.schiffer@ew.tq-group.com, matheus.barbosa@toradex.com,
+ linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, leonardo.costa@toradex.com
 
-On Mon, Dec 07, 2026 at 10:23:55AM +0800, David Yang wrote:
-> +	dsa_port_bridge_destroy(dp, br);
-> +	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
+Hello:
 
-Looks right to me, this is the same order dsa_port_bridge_leave() uses.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-The leave path also calls dsa_port_switchdev_unsync_attrs() after the
-broadcast, which the rollback still doesn't. So if the join fails in
-dsa_port_switchdev_sync_attrs() after the flags or STP state were
-already applied, the port ends up standalone but still learning and
-in the bridge's STP state. That can be a separate patch on top though.
+On Mon, 30 Nov 2026 08:02:42 -0300 you wrote:
+> This patch series adds support for the 10GBASE-R network protocol over
+> XFI for the TI J784S4 SoC family. The J784S4 has a CPSW9G with support
+> for USXGMII/XFI on ports 1 and 2.
+> 
+> The patches introduce the following changes:
+> 
+>  - Patch 1: Make phy-gmii-sel accept 10GBASE-R using the shared
+>    USXGMII/XFI encoding, and enable it for J784S4.
+> 
+> [...]
 
-I'll drop my 6/7, which did the same reordering, in favour of this one.
+Here is the summary with links:
+  - [net-next,1/5] phy: ti: gmii-sel: Add 10GBASE-R mode for J784S4
+    https://git.kernel.org/netdev/net-next/c/1182ca9352bf
+  - [net-next,2/5] net: ethernet: ti: am65-cpsw: advertise asymmetric pause support
+    https://git.kernel.org/netdev/net-next/c/b2f020d7d7b9
+  - [net-next,3/5] net: ethernet: ti: am65-cpsw: Add 10GBASE-R support
+    https://git.kernel.org/netdev/net-next/c/cf21641edfa8
+  - [net-next,4/5] net: ethernet: ti: am65-cpsw: Add PCS for 10GBASE-R ports
+    https://git.kernel.org/netdev/net-next/c/ce4a0fb3b210
+  - [net-next,5/5] net: ethernet: ti: am65-cpsw: Enable 10GBASE-R/XFI mode for J784S4 CPSW9G
+    https://git.kernel.org/netdev/net-next/c/f1960285c9f7
 
-Reviewed-by: Julius Bairaktaris <julius@bairaktaris.de>
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
