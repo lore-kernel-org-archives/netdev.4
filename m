@@ -1,45 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679004;
-	b=RkBuP6pDjPQv9HAvB6Q3MiIzeGfEQ7pAGe4s2yokdP9T7oMp3vdg4hKbSeLcYHPUMcR8
-	 2/TqiYk4iaJssofoJZ4vTrJxC0iOnV/dCjPXoDPkztv68BqJLbUeULtaGhU7LBfjldYvv
-	 L1MsMSC8zFYevB/1aFW4/1Ov3y2BkNB/b6UrpLzGAbI7ZKxuxhdvxjEu+p0szmF4CgcAh
-	 6gMiI0oS5tyBcRi3+r0xfQwRb0rjzIoPS4XMRVNDOfD0NVHMTiesarHtcV1WSd3Aj8Jei
-	 FVOLvf+Jjf+jHAmTN1459UgmReol3UGoeg1UGIzifBzQhKKAMrS1byPdRzoO8EpAtkA==
+	t=1796679162;
+	b=27F8/V77zXqbIEoLKoHf+3chN2+ypMsQSFxRbZdAQVbhJm9cW1NbrLX0jVxcR/SL04Ly
+	 jgLiwDPAFHdryOiAavDEwvOaY8F6ejYw5nbj5qxtp15GwPIaXF1Gk72rM3i4ltwnhebhR
+	 MbJqPH886BzDV4jCdmTWNU5rSIA6WMIyJVUARIpNWKl7mDiflNWzBu6f3TMsT96WMWCoY
+	 dBorKTwViot4CJkc0JRKJwm+K6yvQEW64HSZ73ZeR061DdHvf7CAgEHCuHtbNGKWszfTF
+	 zEP/d2uc8Jmc835xaTvESHTpAD1oHUyJnZv/5YCgA293b4Ec7QqqORulF2HsAEmfcuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679004;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
-	b=n8DKAFv4msUR7qoNmXtin2fSWengSd4VDsosjREv1aKpnyNMUNXash3fC1OZ8WKXChug
-	 VRlEm9z6AseVr2UxDwP+oDVueulxQMfPDo8M+jqrdFqQNxVqs6A/lq3dlOVq/KJ6xcC0D
-	 iHkJx47KyRh2VvTJEv6TKPthQ4ERPNNSLvQrQOLNo9K2A4B3nGk98thNr8aKKyITbPa0j
-	 vD4LHItUp8X6JW789ud2xNv/e6jC/lEXvPa5PG7S2MiyIPd/XpoeCtCnlvZycq+cnfNmp
-	 8oFWH3CbQn26k/UxrRWNHVqFa2XBoehqgg4zwDRwZAQ2Cf99hjieyMAnGmfK+caYOuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679162;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+	b=wZWLu6H1rdORo2cduKJSzDjv7i1ftXExJKn6Cc6QCavWPeHp0Yco6xlJHSEaNciqe0z5
+	 6CBRbb6C/CRszD3Hdh1RDI7r/hLSgsSH836iA9LYO23N4fLWEQHj0HTdoYAK4ZM/fKNvR
+	 ZrAXn9yQBL8C714/WkdcTrdfBJpN8ZAUR9zyvZrLOzonYgAzNtEozKIGi6ZgcGMvdfTqn
+	 meBb7MF4/iUJ6R6Zj7PGKCdB8Skmeu01d6u21S/Cd6fe8ZBIy+NYjRNLfz1zLz38/irIk
+	 iqfcLtioRIhn6Gt+uK7WQQZwQSY/5K14VX3aEwY/WcKQEw5qXzZLEeZjqoJynah2UCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SRZ1D7U7;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A9F606A31D;
-	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA86606A333
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA86606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1D61F00A10;
-	Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679004;
-	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PhepECVEmwCP6aAnFY4PApf8YL0EGHD79FLT4b9OfVa2w3xY5LdIuG6AqZrafXtOI
-	 BD/DAmebInW05h99SLkLFvzjXDPGtJsPM4eRM+DczhrgirZD4wEJ+TpNQ2Sgx7HXsd
-	 Xf97UZfTHxGfCn1F30xg2jhj6t8XKSl42FGYxvZGuUaBfJWbscRqwARiK7S5pKvLqk
-	 0pPJCivQWoEKTDZpUiQ7Crar/LP7AZoRC3jrXsI9E9TIMyoAkwdIlKtcV6g8QpZ3go
-	 99yClpgb27VCI5zOSkRCDZp5Yg6ZtCt6rHz0t6VrtpZsYIErKGs87dGdiEThLqe9Da
-	 EHL3p3xWWL/gA==
-Content-Type: multipart/mixed; boundary="===============2343720894969371418=="
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SRZ1D7U7
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so5611476c88.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:32:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796679161; x=1797283961; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+        b=SRZ1D7U7eB700qg/8eWQyj5uMAxpqiLt7GjqS8Him9xc7HeUzAVKqcuhOxxqQXAQWh
+         H+91JtafhwbcGU3boxrPByD+lkVRJNt0aTkaLfaYODQHjlBGay04M19COBZ6gvLQPLsC
+         O5UBqLcrxjHcjcyFsBQzzYgMQjhUPxBx5Au1fdFr/JDNEbLCdfMIBx6gHuIGYzeBnILQ
+         eHTxoo/fgla/hqQgMJBKYZAo7zKgT6EmG80u4pH1V5Z8hkTtVm7mIqNMgp7TX+7NCbIs
+         tkn8K+MfUH8uxBkcGchXjuvlL1waXumTAWEvJYem70CaVtiushaEg2c1vPNOwnpRResb
+         NDCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679161; x=1797283961;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+        b=i0FH+0VYTg3vRt98tyiiCmy5DqHMIsGMxUwbP/vGS+dCV9IHvQ7aBY1pc+HAJql4UH
+         CxSxl+OSOEWJjdPFTN1LX62ZX777jZ3SxfCPiwvXLXVq7hmsmptU3C8tn1NfFipHNfgJ
+         OpX1fSl9YSsvyv/GUtYrFYGtYlG29TTpEtLO/PyMKA6nma06PSJpab0JEWWUeJvoCWff
+         tvJz93lr/wc60CYGdd4K57v9ECaAniq3ogBQ+MWlu2rqGsjEZ+1egEQVP0uJJlyr8yrN
+         fNrU/qqttWNOmGUqykbGpC+ceT17E7Oc7hBDq2YWppo7gBCGCmGggH+nbXB2nhXzXbUz
+         3ADg==
+X-Forwarded-Encrypted: i=1; AL+hErHsdNAGXv2mmuneusKUwJqKSKTZG7Rmjx3DSWyEv0hdEfVyMWnIS9kDYrYwPjIyXL+g60qw4yk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvgbjea7QulTY3cJWW5vrFIKYVW21W9W/8TPp9ZgmqFw3HkLN/
+	iVFD6pFK5PRYv4L255JkGfJP4nn8iSbanxtB+V+INTuNnvJap2k7Kl6UAl0CbMBZgOY=
+X-Gm-Gg: AZFdTZflUM5Dscb2cpX0dMAYoSw0XPBSpGowEx53jOrFVox5VxuCrCTZ28BovKB9PQB
+	0pJFGTFz8HhQbreaChVb8k46F+yTXCLsuBNEt38a2mKtmZ1BUbj/ukUreHBTc1u2O+r8MFPuRBs
+	YOrc4yltRfk8pQT1DiYl/mTBtAM2cHkcr5mpsyivmXay15I63cyo0M9zn+tD9QMXELvKdOhv+Kn
+	LTUXgL+BqvshkZQBEG8foJUufRQAQYqY9swWpKSOmSfrYlgDcOLFycv6zWE4uyEAOyjinZtrH9d
+	4aBhoOc1maXFKwh5KPCD6yttR+w+PBHy1X7T+dubOinqWmhayr34RhGRMLgj1oPUZEZQzIrMh0E
+	O5XBogw7wrF4yjw2VliB2pEw1MfbpVQ4rnTxuSTY/PQsktdZoOz6wCyg6rUhj10I0oVj2qJ9AyV
+	1UKqnrg8qf6CXHcXUIeyssFmC2leTMeJrR535c6wl8OHqetE/0xOqAKihbCi2DfwjnLCu37JbqB
+	tdlPs/tZ8Iydq2nN913OO1X0ga8hl7p0vXJCI7OE904iwuFQ7dUdPGtjI6mtZP57yu4PELyCnQ/
+	jp/BpVmjBXtMeIUXTcVNyKrRVE7X3EiO6NpLINmd8FvFzQ6Baj5ArdBEWmLgtjdMu/ANNmqDX3N
+	7O5m+OBOqOngh2WrdH0lRvx0ogHgbUC25T6Y6M/95xOWpkGEQZw==
+X-Received: by 2002:a05:7300:d10a:b0:386:b896:319c with SMTP id 5a478bee46e88-387522101a7mr12443900eec.35.1796679160841;
+        Mon, 07 Dec 2026 13:32:40 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:32:40 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Date: Mon, 07 Dec 2026 14:32:38 -0700
+Message-Id: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,80 +92,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c4f503f1d4733fd99a8c6a65d4c70f0e0cba1582ed3ada48b5474b2f5f049df1@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 09/12] selftests: drv-net: Test bugs in a NIC driver in BPF
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
-
---===============2343720894969371418==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw6AIBAA0auYrSUBCki8irEAXHUt0AD+Qry7q
+ OUrZjJEDIQRmipDwJ0iLb5A1BW4yfgRGfXFILlUQnLN/HIYSiyli9nBKW2V0MZxKMEacKDzm7X
+ d77jZGV16D3DfD7norsduAAAA
+X-Change-ID: 20261207-nowait-tty-bfc67b617ac0
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-> selftests: drv-net: Test bugs in a NIC driver in BPF
+Hi,
 
-TL;DR: Selftest issue, not a kernel bug: bpf_nic.sh fails instead of skipping
-when the IOMMU or interrupt remapping is missing, so the driver is refused
-with -EPERM. Should it skip?
+ttys have no way of being told that a single read or write shouldn't
+block. IOCB_NOWAIT is never looked at, and the files don't set
+FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+io-wq or issues it inline once poll says the tty is ready, where it can
+then sleep in io_uring_enter().
 
-> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
-> new file mode 100755
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+Patches 1-2 are prep. The line discipline read and write ops get the
+kiocb rather than the file, and the read op becomes an iov_iter based
+one, which gets rid of the 64 byte bounce loop and the cookie
+continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+failing a nowait write with -EINTR because io_uring task work is
+pending, and patch 6 adds a selftest for the io_uring case.
 
-[ ... ]
+One behavior change to note from patch 2: with VMIN above 64, a
+non-canonical read no longer returns after the first 64 bytes.
 
-> +	begin "load"
-> +	if ! load igb; then
-> +		echo "The driver does not start on $NIC, see dmesg"
-> +		exit "$ksft_fail"
-> +	fi
-
-[ ... ]
-
-> +if [ ! -e "$IGB/$NIC/net" ] || [ ! -e "$IGB/$PEER/net" ] ||
-> +   [ ! -e /sys/bus/pci/drivers/bpf_nic ]; then
-> +	log_test_skip "needs CONFIG_BPF_NIC, and two igb cards in NIC and PEER"
-> +	exit "$EXIT_STATUS"
-> +fi
-> +require_command socat
-
-this isn't a bug, but should a missing IOMMU setup be a skip here rather
-than a failure?
-
-The skip check above covers CONFIG_BPF_NIC, the two igb cards and socat,
-but not the IOMMU setup.  bpf_nic_check_isolation() in
-drivers/net/bpf_nic/dma.c refuses the card with -EPERM when no IOMMU
-translates its DMA, or when its interrupts are not remapped.  That
-happens with a boot without intel_iommu=on, a QEMU run without
--device intel-iommu,intremap=on, or a kernel without CONFIG_IRQ_REMAP
-(CONFIG_BPF_NIC does not depend on it).
-
-In those cases load igb fails in setup(), which runs exit "$ksft_fail",
-and run_one() records 'not ok' for a missing feature.
-
-A subsystem pattern for selftests flags this: exiting with a status other
-than KSFT_SKIP when a feature or config option is missing breaks the
-"unconfigured" rule in Documentation/dev-tools/kselftest.rst.
-
-Mitigating points: the directory is in SKIP_TARGETS, the test only runs
-when NIC and PEER name two igb cards, the header asks for intel_iommu=on
-and intremap=on, and the failure message points to dmesg.  With no IOMMU
-the card is refused before any buggy driver runs, so nothing unstable
-happens.
-
-Could a check before setup() skip with $ksft_skip, for example by looking
-for $PCI/$NIC/iommu_group, or by testing whether the refusal message
-appears in the log?
-
-
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Daan De Meyer (2):
+      tty: n_tty: don't fail IOCB_NOWAIT writes on signals
+      selftests/tty: test that io_uring doesn't sleep on a pty
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============2343720894969371418==--
+Jens Axboe (4):
+      tty: pass the kiocb to the line discipline read and write ops
+      tty: turn the line discipline read op into a read_iter
+      tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+      tty: set FMODE_NOWAIT on tty files
+
+ drivers/bluetooth/hci_ldisc.c                   |   7 +-
+ drivers/input/serio/serport.c                   |  10 +-
+ drivers/net/ppp/ppp_async.c                     |   6 +-
+ drivers/net/ppp/ppp_synctty.c                   |   5 +-
+ drivers/tty/n_gsm.c                             |  15 +-
+ drivers/tty/n_hdlc.c                            |  60 ++----
+ drivers/tty/n_null.c                            |   6 +-
+ drivers/tty/n_tty.c                             | 195 ++++++++++--------
+ drivers/tty/pty.c                               |   1 +
+ drivers/tty/tty_io.c                            | 112 ++++------
+ include/linux/tty.h                             |   8 +-
+ include/linux/tty_ldisc.h                       |  16 +-
+ net/nfc/nci/uart.c                              |   7 +-
+ tools/testing/selftests/tty/.gitignore          |   1 +
+ tools/testing/selftests/tty/Makefile            |   2 +-
+ tools/testing/selftests/tty/config              |   1 +
+ tools/testing/selftests/tty/tty_io_uring_test.c | 258 ++++++++++++++++++++++++
+ 17 files changed, 466 insertions(+), 244 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-tty-bfc67b617ac0
+
+Best regards,
+--  
+Jens Axboe
+
