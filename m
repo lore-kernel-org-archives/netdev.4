@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638888;
-	b=CNwhy5yoPJYv9KBRDndTEB/yjygc9FCK0PJK3cns8KBjpztfqD7/n59a1Bpgp8JAgANR
-	 H1E63253p7c8VGUyK339WBhJpOuwAWrD0Y0zuy1S8B//VT2XBEHhoeeUUdytCnEZ2giBq
-	 Ri51TZpuoRBmOdUz7sMVl0G9MYl1KqvgQcYbDHXOT90XT9A1jp1EJX5AjRAz7rZzJAiVZ
-	 rxrJmmeNYqZVSMDBJcoqNZwF6v8jgTUWvgZiWgW8iUzUc981CWIM2UC4AiemtmYYvsmET
-	 Z7zljBOxbl9Jocnr4MoBaW+HGn7nLTYbZ/lxwbRfFt6ETggOdQ9jnb8r0XtCbJP+AaQ==
+	t=1796638901;
+	b=33nnPWkkmEjW+3nwDCX++UGPKv5XAc73QonzKCiveBSaiU6aZu1dOTHFR8gp5EDzZbb0
+	 GYkdIAJG3gnvxxtulCGKZGG6I8RPcsUsn2K6S5nC+iEGIjZuh6D/Vny0m5zexDpb7QcWC
+	 aiQ72elJEeYiNjZGd+pjSYiLC3XnQx+quRddvG2mXIEbFzIJbElGYmYbwKkhsD0tnbMvL
+	 0sz+zpM1LqTZSrb4XFOkNGcvdeWl1tCY5KhBaoHPMWWmg1rKwPh1u0jNLqHcP1zI77zr4
+	 Am8gPKo30tdCAx4C6pLWHhi5VhuFt6pmWFPtlAQ1Y1LRmvIwtsTeMcy2uA3a9FAIG4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638901;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=yWfgcmbG+7AHDH/S/7qs3VYC3f0uT7w0a8KRAXAGRYY=;
-	b=pu2ryvoilzuIG4G70aoijtb7QnAZF9K+BJnGnqTaGDwx8TX+Xs5bD4jepc0pypllAoua
-	 6GjD7EuCdP61eISzw2kvGPjxi0M4PUJ0EHzeU0PX5rvcl1O9BnhOvheZy4lwz/muA+Pn2
-	 K6QUrNrDFHItZUgziT6RlNa70qjeETm9yuQ8hJVsVipEF5PJZRWxRUP3uj0Yik87V0XC1
-	 D4kvm1IOA9uzk7iEym57wcz1EpBos/Gx4wZSoyKlxkK/qdSHI2RFCvORZwBfNpJQMy+FF
-	 WXmM1MuSU3Ld2iwsAJbX9scDr3E3Oy+L9cXbNPVUdJ4Vdf3eHSAR2MDxcdg7REbnF0g==
+	bh=9EIa+ArWr/7KiGNuHr8ZTuoaUbNawL0HmMWEAKmDTrs=;
+	b=BUYRtKm6NSeoGrNHyS6ZJGhN8NZgDdF8Nu/WMfNWruXWP89BbhH2+UVvnFDSvt8imTKF
+	 1XIQsoGkfl/QtT+jT2M6ChsRlSA9pDOAy67qoZuPVg+y5WH5HE4XNygJoeLMZnt7mGz8X
+	 O4tUPZn8bCDFkzsHwmVosxLges+rHf7MjiKrNSx2VAHJvztcF3RJ/wKIUU+Fy2ldZtGze
+	 GVWBGcANEc5N/ywvMM4PBXx4+iKs/45/GgwZPS5/7bdBVGz7RRu0Qfa/9mPeUBoYGhu8S
+	 ZgfW4UjB6fJ+M7Yatdk5OGnFww83Lq1VL7RBFr8keCicZbB7uxS74UPwPeRWG9E0wEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KE1re1Sy;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jOEQR6HE;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88721606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88721606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9951A606A339
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:21:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9951A606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KE1re1Sy
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jOEQR6HE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796638887;
+	s=mimecast20190719; t=1796638900;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yWfgcmbG+7AHDH/S/7qs3VYC3f0uT7w0a8KRAXAGRYY=;
-	b=KE1re1Sy44Ky7sUSMB6ef/gkoaSxLajBcLY0mcDxhHVnq6nIsGDxA5Y8/CZBQ5Q0WzIAlZ
-	Ie7Dwhh5RX/3990R/GNaK58x0YYc2d14zHQHSfHVIRChK/tUbrQz4bxqkKleKUXSg1kAqR
-	BdGHa9LKyXd+g49m+86wMCY/ipW6MoQ=
+	bh=9EIa+ArWr/7KiGNuHr8ZTuoaUbNawL0HmMWEAKmDTrs=;
+	b=jOEQR6HEOElBYqbmAzVpuufjTi6zKBdVHiudlwI0jcaHFNoGBisXAr5zqGEwRRcEbYVm3k
+	wmHVEwOf9k0ZvQrhHZJ5fD3/HPtBiTm0ln4SCuWVZpAmcurjjmopckln+0FlPT75VzLVBj
+	wD3Sn/XLUrK0HrkroDtOji4HJhtNlzQ=
 Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-48-sG-Len-DOuKs3l3-cZckIw-1; Mon,
- 7 Dec 2026 10:21:22 +0000
-X-MC-Unique: sG-Len-DOuKs3l3-cZckIw-1
-X-Mimecast-MFC-AGG-ID: sG-Len-DOuKs3l3-cZckIw_1796638879
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-628-Y8rI8gZvOyWl9OgmLlTfYQ-1; Mon,
+ 7 Dec 2026 10:21:36 +0000
+X-MC-Unique: Y8rI8gZvOyWl9OgmLlTfYQ-1
+X-Mimecast-MFC-AGG-ID: Y8rI8gZvOyWl9OgmLlTfYQ_1796638893
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3F396195FCFA;
-	Mon,  7 Dec 2026 10:21:19 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 409F8195FCC1;
+	Mon,  7 Dec 2026 10:21:33 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EF3B11801A79;
-	Mon,  7 Dec 2026 10:21:12 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E809D1801A7A;
+	Mon,  7 Dec 2026 10:21:26 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -90,9 +90,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Ivan Vecera <ivecera@redhat.com>,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v2 06/10] ice: keep adding MAC filters after one that already exists
-Date: Mon,  7 Dec 2026 11:20:23 +0100
-Message-ID: <20261207102028.1027184-7-poros@redhat.com>
+Subject: [PATCH net v2 08/10] ice: detect a PF reset that does not complete
+Date: Mon,  7 Dec 2026 11:20:25 +0100
+Message-ID: <20261207102028.1027184-9-poros@redhat.com>
 In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -107,32 +107,19 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-ice_add_mac() returns as soon as one entry of the list fails, including
--EEXIST for a filter that is already programmed for the VSI. The rest of
-the list is never added. ice_vsi_sync_fltr() treats -EEXIST as success,
-so the skipped addresses are considered synced and their traffic is
-dropped until they are removed and added again.
+ice_pf_reset() polls PFGEN_CTRL.PFSWR for up to
+ICE_GLOBAL_CFG_LOCK_TIMEOUT + ICE_PF_RESET_WAIT_COUNT iterations, but
+the timeout check after the loop still compares the counter with
+ICE_PF_RESET_WAIT_COUNT alone. When the reset never completes the loop
+ends with cnt == 5300, the check does not match and the function
+returns success with PFSWR still set. A reset that completes just when
+the counter reaches ICE_PF_RESET_WAIT_COUNT is reported as a failure
+instead.
 
-In a test that adds 50 multicast addresses to a port in a burst with
-the port MAC address in the middle of it, 19 of them were left without
-a filter.
+Check the PFSWR bit read last instead of the loop counter, the same
+way i40e_pf_reset() does after its poll loop.
 
-Continue with the next entry on -EEXIST and report it once the whole
-list has been processed. Other errors still stop the loop.
-
-There is no i40e counterpart of this fix, i40e keeps its MAC filters in
-a hash with a state per filter and syncs them differently. It was found
-while building a reproducer for the MAC filter overflow handling that
-i40e fixed in commit e58872398684 ("i40e: fix disabling overflow
-promiscuous mode") and commit 7363115efb04 ("i40e: do not force filter
-failure in overflow promiscuous").
-
-Commit bbb968e8b34c ("ice: Fix issues updating VSI MAC filters") dealt
-with the same problem for the VF MAC filter requests, which are now
-added one by one with -EEXIST tolerated, but left ice_add_mac() and the
-PF filter sync as they were.
-
-Fixes: 89f3e4a5b762 ("ice: Do not bail out when filter already exists")
+Fixes: c9a12d6d2091 ("ice: Increase timeout after PFR")
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
@@ -143,26 +130,24 @@ v2:
 - dropped the Assisted-by tag, the process documentation no longer asks
   for it
 
-v1: https://lore.kernel.org/all/20261002130752.2597259-7-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-9-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_switch.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_switch.c b/drivers/net/ethernet/intel/ice/ice_switch.c
-index d873eda9af8260..ecd021bbc98f89 100644
---- a/drivers/net/ethernet/intel/ice/ice_switch.c
-+++ b/drivers/net/ethernet/intel/ice/ice_switch.c
-@@ -3636,7 +3636,9 @@ int ice_add_mac(struct ice_hw *hw, struct list_head *m_list)
- 
- 		m_list_itr->status = ice_add_rule_internal(hw, ICE_SW_LKUP_MAC,
- 							   m_list_itr);
--		if (m_list_itr->status)
-+		if (m_list_itr->status == -EEXIST)
-+			status = -EEXIST;
-+		else if (m_list_itr->status)
- 			return m_list_itr->status;
+diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
+index 90e01eb49ea210..5ee035407fda8d 100644
+--- a/drivers/net/ethernet/intel/ice/ice_common.c
++++ b/drivers/net/ethernet/intel/ice/ice_common.c
+@@ -1289,7 +1289,7 @@ static int ice_pf_reset(struct ice_hw *hw)
+ 		mdelay(1);
  	}
  
+-	if (cnt == ICE_PF_RESET_WAIT_COUNT) {
++	if (reg & PFGEN_CTRL_PFSWR_M) {
+ 		ice_debug(hw, ICE_DBG_INIT, "PF reset polling failed to complete.\n");
+ 		return -EIO;
+ 	}
 -- 
 2.56.1
 
