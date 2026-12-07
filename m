@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644020;
-	b=ckX7N+D/2X5Du4eKzTHbiLT5jzHu6Dd6AxEOR/6THNqxkSCCpFWlFv/ieZy/Ul/ea+5i
-	 HwfrKqCPYVa75w1D85pkeadRPmc1fK+TSC4MgEUpjcejblSjIGO8gFoWDyioLjQGeKkon
-	 2jq7x+vZPg8keHhpzrPlAh6ZE3+TIiyPKNks/cMzQZppxWeJA0XGHnYI6f7HVG7i4s4m3
-	 imkm/I3f1fkBYeeDIzW5WH2YM46dq9R2zuiOp1HdeOYfEdzVYabwYP1MQwJm14C0dZduR
-	 9bYFMe8sJ221M7C2xZGe8ABsXeeIkN+mWu/qcl0zZz75iCofsG5ChRJETpzGacAQGhQ==
+	t=1796644155;
+	b=2uhXLFnLYkdBFi5FuBFpJFKulg2OLjeLunAM/ZdRWVSXu1VQ5KaU7BiIuKAw5N5dxRbN
+	 szjA7fxKVIRe1WqEqUwF9vkFZhspQ2fSoZRSjdlYKArO7W3Fphgg++lB4ATgMaVEebXKh
+	 W++PXAspuyxMTBgycnKOejsIwrImjamBWGfGahpl7iuk0fMI3lu+2yjL+ms6lNmYlU2oL
+	 9S/auNIbhxJLe20TY3NSvYZjTRHXANKveyJH6cneHd2/f291kG5Xy3cYKMgJars4uLes1
+	 Hufy1EPCQ6IrLaxuAjMB5HoIhxVvjJNeQ2q6h+Bs9cLDoyEXPLbcxcsxPO9+sqrTnYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644020;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=wLf7fBSCtPFrd5QAmKv71weL4XvQb/hZwDkOCTcBzsc=;
-	b=yJOLRdPXOcdo11fRJhvXvVzrEYYc2w6srOzjVCPjQ1SIOAU6w6KBL9/5pW6vGFTYU/0W
-	 lwKfBYjq+Qt6ShItaPeFBTrSPQp8DPdv7M4Y8K/rnWxqZKoOotgzW4QhrtFAjS2vNCV0+
-	 Bu56a+jj2F8wDnGHst+Jm0nTawfvAaGfgwdbzE5qgc+m0IjSB1touXuYT+tPnEOrOnDRP
-	 hXPLZZsUiKSIYZTI5FoRTHq4e3EdhmbZ6WMSMYXBC7COOUhBL1T0fonZOnHJ6XrRc5hCv
-	 8N+RS7hPWhReR7AI42WOkECbiog/3CCMEw1urjq1Gnor9YMAWVv6yI3QKHvMb/2w8aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=boWlwlmWSPlBFxseSYFM88LrzDyWNDymoQP70D6zeDc=;
+	b=AqP8oDEpTFSHvVzQUcsNpZ8CYACY8tdTvgRwdMmzJkYBXAA9snTpVRWNKPyWWdvGOWy5
+	 Gugt+cY9FREzW40iQ03iesADCKbfllVC8f1hf/8dSViDuDEQoCQKvhKJvfYXAL0M3u15B
+	 BsHxW+LpddDrd6+rV2HmSbR2pLf9geFCFHdtWKRU5+mDTiMAQvOqKebXkQkmtrnKdiYa7
+	 TJFsgu6wO21IC7nA2ij0hFQ7ykvvWckA82w/9b75GAMY+uYZVPjvJDlDnEjngwJIVDpxy
+	 a50+/13HERancwiQ1Un2vBrZ/iV8TudkK9d2WD7kQRO2gsVITvnxn30WUGZP7yLHTng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpPANfsy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POHCtesN;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8067606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961BA606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:49:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 961BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpPANfsy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4C11F00936;
-	Mon,  7 Dec 2026 11:46:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644020;
-	bh=wLf7fBSCtPFrd5QAmKv71weL4XvQb/hZwDkOCTcBzsc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kpPANfsy9/G+mKaRk7EYhZzj3lLZR9fpZPbPv+r/+7xWq2zqAbJZl+b10A/kukoYU
-	 yaks4P9v2+OPfhuaZ0e2bfeN8/96G4jC+7AmoyJyB+2yDPf3w/3sqnPRbJ4D/l1kHg
-	 NIOzpv/O2v2aIe9uMKIz+ghdBrVlJ5fhoQ4fni7NAdWaOV7Gnt+BYLjlDFFp4fYJ7N
-	 vBAf87OR/Tj849jKpdZ4gib4HPbdYYP2Sz0t2g4SNpP68d2zlC0VXRWGzaiwp8qwTY
-	 u3KquFgKY4EUWAcgm9JPSE+1g1MRUADn7l32dTDjpMwpogXdw2dTc/nZ50DxDJmN3m
-	 eq9UDfXNhmavQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id DD2EC198003A;
-	Mon,  7 Dec 2026 06:46:57 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 07 Dec 2026 06:46:57 -0500
-X-ME-Sender: <xms:r5wWaz8f3M4F8uY5jIfFJI6sWRd6E7opqT7vb7mh4TxkhIp3ROzh6A>
-    <xme:r5wWa6i7biMIhH2QLObPUFyNeXzdioVUY-LqKHwPapBVU8YdZIwnJsvXNS9t4gqAL
-    kT6qSB5J6Etwap8WGEc1c13njZizIVlLNQBHzb6OQAIHVRJgh_tBTTM>
-X-ME-Proxy-Cause: dmFkZTEUr8H6vFnnNSRir4ENdRyUAhWgwOjcJiIGETpV/T3R5O+Fb3UPKIwYCm3VwqKeZd
-    VEIfXUj3biiNo1+on/NBwPMJWBCjMFOvjN0K/cXgZ4dM6V8CkZBeH6any3pVPdGkPxsNA0
-    amOa/QO/sqnavtWXgBH28hgXULi5YtPeXpmWndGENCi96K9Ogd8pZ4U2O6gANUZeQ+45V5
-    hZ4XBwt7tLrvJ37R3QYsttHaKQiEUqycQSQqgsL7meG0y9LelVpRrmeumWKuA/BhAZIsTL
-    w6LbN9Z6O7+hgBFuCrVATxDJgn967at0XDfmKZMTD4x9m2X4kzrPWd6OPuhfXsVQlw2iFy
-    eYHbbvy7RaXPV9hIOr1aNO206m2XgTjG/s+M7zgfBYBK6YoX1CX4P7l5ccN13aNDRTXPcY
-    n3tvDw0SkG4AQTjUX8Rz3yU9+JWfu6VKij1sDbpdlzYRpNSqdBxClDMBX2g4WXssrNuToK
-    /ALA5D8BVlVyU9pM6vvyoicUoluUSz+c1PoTqAN2cl5YQHSAWqB2BQNmy0ij/tNoAOvJZo
-    fmL/qzh/ZRSexRixg/ObkF6CNrzfElSvSL/sWxL0fMyUaK1i/3MT4DPTeahs+8YAUu/YaU
-    u1fH1+/DGvvOSymbYglioNTeIn4ku40u0jy+YzhkxBvBunUe+e14Ar7hAxOQ
-X-ME-Proxy: <xmx:sZwWaxg_ZogfscrWFLYWQ0lSj1-n4fbD8ndjGF08fVgHEad1Rz7xeg>
-    <xmx:sZwWa3mqBh2HEgn-aVhzG9CWnE5Zh1qq61EWICgFms1VTA16hDwWpQ>
-    <xmx:sZwWawXiFbWg0Xd0lEd4XysSWMBFO-X2m5E4_90_jkn9uxrTtCsa7g>
-    <xmx:sZwWa8uL_KAPwOfYrQNVl18R8lvooSn0Q91EXY9RX1yKoPWjdsRPNA>
-    <xmx:sZwWaz713CO0Qr0rYEAwpIb-4FquoSwWXsN_cRJSgtKFvqskABiNhvvP>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id D2C612F8005A; Mon,  7 Dec 2026 06:46:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POHCtesN
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so292825b3a.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 03:49:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796644154; x=1797248954; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=boWlwlmWSPlBFxseSYFM88LrzDyWNDymoQP70D6zeDc=;
+        b=POHCtesNcO58pRFfJP7HN7nrcxgHoO10AuId9I1zTOmNubFlHBnZUNyNmDsVN/69Fa
+         grlSnkg/Nv4rbWyrpuDWf8DkLBdsmRWAhz03ESoK2nPTgYbnc0hLyAMKbPuZTGtGwqpm
+         /sTz2Cm4zqWqXQCtIBY/qYWs9c6RzeILiiijtCGXkeAIUJZmxyDNTkIyS+47hLSq+4fi
+         oh+jMu/i28QRvhG8G26pCrlVKtt6v5vY2dOZz9YrmNtLTrUK19TDvCnTnyyPApRRbAdO
+         KFbOreY8dWsdSUiTE0kwvtN0pIN67aQbqaB3OKDGbgCJjkmyOuITR3JPgQZBt5vDEVxQ
+         1GZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796644154; x=1797248954;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=boWlwlmWSPlBFxseSYFM88LrzDyWNDymoQP70D6zeDc=;
+        b=hduFE8cpC95EcVr31t2QAEs0SnZNRhsHzz0uH80PCNv7gkOeI6sR4d4P6ozrb72C57
+         u0DA0cYaR8VmK/q/BKktWbk+iJRUJHF+m0jiC4jrtGlJw0TiNrzCoELuifll2AoyBW0k
+         fY54Mg4G8p9hCANoS5maPmJD3rBgTIVE1YvuSmefdtrSTVMEoSXmCcAbfuWFEeewFmqI
+         1nzQjwZN8ZcFbz/ein5BSDjQ47IRt9hbg7pCDrCasUK50NGQKWg9bcS9ehsrWciHyIcX
+         X9TY5bs/gkV5BnoZn7TPU8s+DmrtaMx4MmdaG97ZJHEzSbmSt93MdDlmmIl2snit9bkF
+         q94A==
+X-Forwarded-Encrypted: i=1; AL+hErE2BbH34Ol8JkPtipXtKLbcbT63cKCCQW1g3ukyRs4GVVKpKJoyIrn0Wi4fjkEcZENH6Dg3ybw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xAWcRiEA0yNMqWt7C9bVIcs6Ve2YSM5/yHROj/o+rWW/4Qd50
+	1yDizndRp1So0ykcU+XTpdVEDFSYckVP3dsVjFCt+npXFJfh6cn6+mfT
+X-Gm-Gg: AZFdTZfPHx1DS+gVMK+bR1Ks+kWzY3y5Y+bIMArX1STvFvOFmbSqnbGNNTWfJgtLzmW
+	P64RFViBkm6Qm39dtknuZlJHdniHPbe5Ge7MKTwhwpcef/tnKJGF5Qk7WNr7fHSWBMcmat7Y7kk
+	AHoMuenND0e2cxozKw7z/KPws2rN2XQC+hl5rbVVgAsKpolPoNM2V/lZ4CcIp6y2hTy6VyppQl9
+	z9Icr1lj2hnq80T2QObpJytR7HAYuVshRqy7phsR4lTLjjJGTRwp+5k2wRasHXD2wq1h7mHu0TH
+	JuaJjdUWdO2FHThbAvw+9DUEsQgpOvF0zYXHhTfU/6/MAsSN/4oEW9dzIFW+5jLRGFF7tXquNGd
+	+9He4W2urZzme3XzKiBWD8KjlkvFdJDrOA2daTzMC9Qf3K++aNTlNX0dnhKvH+E3pvlg/40dMg2
+	zWSxwPQHkAIDlVi/KCDDfSPEcb2RKVOrKTYUckywqQ3jjOjc5FwJf//QJIRjNlKGUYN4OHZYH6/
+	RHAmbghY4qxoP1GlSwhdbJ5ZKChUw8T0639Lefa2SuBwy0L0KGjrCAxLQVNf4pZIGfVyx/dIO6t
+	XTEhEgSoBG26G7Z6N5zVNCndhCZ7N9nzxV0s/0TrE3ueYeCzoDr5C/qunskUqzf0OmdXpq5BsVJ
+	FT9rV+cC/D7zUSZ3oWW2GPPStixhcAw9PhRwNAYWaaJ0Swgc=
+X-Received: by 2002:a05:6a00:ac07:b0:8a0:5d8f:665d with SMTP id d2e1a72fcca58-8de2f19516cmr8199214b3a.58.1796644153643;
+        Mon, 07 Dec 2026 03:49:13 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1aef606bdsm1588496b3a.26.2026.12.07.03.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 03:49:13 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Wei Fang <wei.fang@nxp.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/3] net: fec: ptp: guard disabled PTP clock with tmreg_lock and preserve reload_period
+Date: Mon,  7 Dec 2026 19:49:03 +0800
+Message-Id: <20261207114906.2893788-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,94 +104,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A1NuX5y_GTEo
-Date: Mon, 07 Dec 2026 12:46:27 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: willemb@google.com, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, linux-mips@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Message-Id: <0c07e5d8-de3f-499e-a53e-d5dfcc4950ae@app.fastmail.com>
-In-Reply-To: <willemb.1d854c02a7876@google.com>
-References: <20261128154953.2664-1-kaloz@kernel.org>
- <20261128154953.2664-3-kaloz@kernel.org> <willemb.1d854c02a7876@google.com>
-Subject: Re: [PATCH net-next v2 2/2] net: sgi: ioc3-eth: do not wait for the link timer
- in ioc3_init
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Willem,
+This series fixes missing fep->ptp_clk_on guards in the FEC PTP driver
+and preserves an active PEROUT reload_period when a competing PPS
+request is rejected.
 
-On Fri, Dec 4, 2026, at 05:30, willemb@google.com wrote:
+1. Replace fep->ptp_clk_mutex with fep->tmreg_lock (initialized in
+   fec_probe() before fec_enet_clk_enable(), keeping sleeping
+   clk_prepare_enable()/clk_disable_unprepare() calls outside the
+   spinlock) so atomic PTP paths can synchronize with fep->ptp_clk_on.
+2. Check fep->ptp_clk_on under fep->tmreg_lock in fec_ptp_adjfine(),
+   fec_ptp_enable_pps(), fec_ptp_pps_perout(), fec_ptp_pps_disable(),
+   and fec_pps_interrupt(), and prevent fec_ptp_pps_disable() from
+   clearing the shared FEC_TCSR channel while PPS is active.
+3. Move fep->reload_period = PPS_OUPUT_RELOAD_PERIOD into
+   fec_ptp_enable_pps() under fep->tmreg_lock after the clock and
+   perout_enable checks.
 
-<snip>
+Discovery, scope, and testing:
+The fec_ptp_adjfine(), fec_ptp_enable_pps(), fec_ptp_pps_disable(), and
+reload_period issues were found by source-code inspection with
+AI-assisted analysis (not observed on production hardware).  Wei Fang
+pointed out the same disabled-clock issue in fec_pps_interrupt() and
+fec_ptp_pps_perout() during review of v1 and suggested replacing
+ptp_clk_mutex with tmreg_lock.
 
->      [severity: medium, confidence: high]
->      Leaving ip->ioc3_timer running across resets introduces a bug when
->      ioc3_alloc_rx_bufs() fails in ioc3_error() or ioc3_timeout(). Bot=
-h error
->      paths return early after ioc3_stop(), ioc3_free_rx_bufs(), and =20
-> ioc3_init()
->      have freed/unmapped all RX skbs and reset the chip, but ioc3_stop=
-() only
->      writes 0 to regs->emcr without clearing EMCR_TXDMAEN | EMCR_TXEN |
->      EMCR_RXDMAEN | EMCR_RXEN from ip->emcr. Previously ioc3_init() st=
-opped
->      ioc3_timer before that failure return; now ioc3_timer() fires 1.2=
-s later
->      and ioc3_setup_duplex() executes writel(ip->emcr, &regs->emcr), t=
-urning
->      RX/TX DMA back on against reset ring registers and freed buffers.
->
->      Clearing EMCR_TXDMAEN | EMCR_TXEN | EMCR_RXDMAEN | EMCR_RXEN in i=
-p->emcr
->      inside ioc3_stop() (which already runs under ioc3_lock in both re=
-set =20
-> paths,
->      while ioc3_start() unconditionally sets them again) prevents
->      ioc3_setup_duplex()=E2=80=94even an already in-flight timer callb=
-ack on another
->      CPU=E2=80=94from re-enabling DMA on a stopped chip.
+This series only addresses clock-gated MMIO accesses, shared-channel PPS
+protection in fec_ptp_pps_disable(), and reload_period preservation.
+Separate fec_ptp_stop() teardown ordering, pre-existing PEROUT
+enable/disable interleaving, and PTP core sysfs/ioctl serialization
+(ptp_sysfs.c period_store()/pps_enable_store() not yet holding
+ptp->pincfg_mux) are intentionally left out of scope.
 
-Agreed. After a failed reset the timer writes the stale RX and TX
-enables in ip->emcr back to the chip within 1.2 s. The same write could
-already come from ioc3_set_multicast_list() before this patch. v3 patch
-6 clears those bits in ip->emcr in ioc3_stop(), as you suggest, which
-also covers a timer callback already waiting on ioc3_lock.
+Stable backport note:
+Patch 2/3 depends on the tmreg_lock conversion in patch 1/3.  Stable
+backports must include patch 1/3 before patch 2/3.
 
-Testing this on an SGI Fuel with the allocation failure injected ran
-into two older bugs on that path. The interrupt handler goes on to
-ioc3_tx() over the emptied TX ring and oopses, and close frees the old
-RX buffers a second time. v3 patches 1 and 2 fix both. Patch 9 also
-stops the queue when the reset fails, so the watchdog retries it.
+No physical i.MX FEC hardware is available; each patch was built
+individually with W=1 (x86_64 and arm64) and applies cleanly to net and
+net-next.  The series was tested in x86_64 QEMU (KASAN + lockdep) using
+drivers/net/ethernet/freescale/fec_ptp.c with a mock MMIO clock-gate
+detector, /dev/ptp0 ioctls, irq_work hardirq invocations of
+fec_pps_interrupt(), delayed perout_timer hrtimer callbacks, a
+multi-queue soft-reset model retaining FEC_TCSR/FEC_TCCR across
+stop/open, deterministic mid-hrtimer_cancel() interleavings (clock-off and
+PPS-enable), PPS-active PEROUT disable checks, and 200 iterations of
+concurrent soft-reset stress (0 illegal MMIO accesses, 0 warnings).
+Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
 
->      [severity: low, confidence: high]
->      On SMP systems, leaving ioc3_timer() running across ioc3_error() =
-and
->      ioc3_timeout() also allows ioc3_timer() -> mii_check_media() ->
->      ioc3_mdio_read() (which does not hold ip->ioc3_lock) to race with
->      ioc3_mii_init() (which holds ip->ioc3_lock) on regs->micr / =20
-> regs->midr_r.
->      (Missing ioc3_lock around mii_check_media() in ioc3_timer() is =20
-> pre-existing
->      against ethtool/ioctl, though this patch widens it to the reset p=
-aths.)
+Changes in v2:
+- Per Wei Fang's review, remove fep->ptp_clk_mutex and guard
+  fep->ptp_clk_on with fep->tmreg_lock instead (patch 1/3), keeping
+  clk_prepare_enable()/clk_disable_unprepare() outside the spinlock.
+- Extend disabled-clock guards to fec_pps_interrupt(),
+  fec_ptp_pps_perout() (clearing perout_enable when gated before the
+  channel is armed), and fec_ptp_pps_disable() (returning -EOPNOTSUPP
+  both before and after hrtimer_cancel() and propagating the error from
+  fec_ptp_enable(), plus returning -EBUSY if fep->pps_enable is active
+  so PEROUT disable does not clear an active PPS channel); release
+  tmreg_lock before ptp_clock_event() in fec_pps_interrupt() (patch 2/3).
+- Document how the issues were discovered in the cover letter and
+  commit messages per netdev-bot feedback.
+- Link to v1: https://lore.kernel.org/all/20261207070110.2593457-1-shunsheng1218@gmail.com/
+- Link to Wei Fang's review: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
 
-Agreed. v3 patch 4 takes ioc3_lock around mii_check_media() in
-ioc3_timer(), which also covers the ethtool and ioctl paths, and credits
-your report. Patch 12 keeps the PHY found at probe, so the reset paths
-no longer rescan the MDIO bus, and bounds the MDIO waits.
+Yaohan Li (3):
+  net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+  net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
 
-v3 also arms the timer only in ndo_open. Probe finishes the PHY setup
-before registering and leaves the link setup to the timer's first run
-(patch 5), and ioc3_close() stops the chip under ioc3_lock (patch 7).
-The other new patches fix the RX refill on allocation failure (8), take
-ioc3_lock in the interrupt handler (10), unmap completed TX buffers
-(11) and set ETCSR when the chip is started (13).
+ drivers/net/ethernet/freescale/fec.h      |  1 -
+ drivers/net/ethernet/freescale/fec_main.c | 29 +++----
+ drivers/net/ethernet/freescale/fec_ptp.c  | 95 +++++++++++++++--------
+ 3 files changed, 78 insertions(+), 47 deletions(-)
 
+-- 
+2.34.1
 
-Thanks,
-Imre
