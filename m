@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796681563;
-	b=ZZt5P0AwW1QeG3hpfMblx8KrrqXEFk9U+Pyr5zm89JJb8k5o3TsNQbY0uO+c1o14whFG
-	 UNbV98NavhkWGzsumiHhUy7XQ2b6FTf2/zyS8Hi0tmrl2X06OU028yNARI5b2pExvrJux
-	 jsKRlx25mYeVU69Cas73fb7KCZwwI/YDyrova0cUSV9owSjazv8e2P+krRuJFhVBEcAOg
-	 R53DwDn4cmrKkJxtAAYE8JasSRQAhDm1BsbEvd14bhu1kF0FLqEjT0Ey+IvarVQVzDbVC
-	 GcCE5EEFFdu8PXS6uQPfWL3mbDPILzd3ZRQ3cC9H+FoQKZuE+Ayx65KPe3dc3Bhjv0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681563;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	b=XNWA698rZ8TIbfAzetYuWtcv9cN37usafeCk6ywgvds7KfeTnlFMaDbzCOiCpEF6fqoD
-	 XojXAP+/qsiZCN/thi/vrF6+TIlea9ruj9pm3TUo6NOunb14vaU3m9XNRppbx2qzviX3i
-	 sl24eT09jQOGcqrPpU38FA446SKrR1PwsAoPyADnNAhHZ5YFsj/VlxOPl8NtaVYxh4xVp
-	 0YLg1zBoYTopEpDnAkdYzpEcX2sb6oohYIcA2XaYXRv088wlikfWLiq1bY6OvZJrUStrQ
-	 tNQZw6G4BhuHsIV3u15ksIUjB6KfgxSBglQvrXVrvcP//16SYgh8tNb/cddIrHrAagA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB75606A31D;
-	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqLQwUJ5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796681562;
-	b=W6uO8K1MJdownBxnXdlHZLTJuKOeKvgXeCjsydl+sWFOXpi3NzcLzGT3Eo07Fqldcw2W
-	 xL2AQFSHu8Fb3Tz3qVT9kY6WwTSqbnKBgi3Er8SAVACcVva1A1MGyrwYWEPy+5YW7saGS
-	 BpsffXxLNn7HO8w6NK6bq0InfNUss6a/glIHQaDX/ztqXNiVLmS3QryiPbcEVboua3yct
-	 Tk4c+zMK5Dopftc88lfjwHSffoB9w1ctwdYNXZw810Xanlc/1e15ru35XQasB7QDsuP+9
-	 a1VOPBCwIUdf02d92PRvX4tFnmf83Wq+KArl+RH1rWT0pBtvvJHVkF93FYCvVCf+a2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796681562;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	b=Q2Vcbe0Dd97Z80Xq6V3z0KqUvFZLjSpuyUZY+RSrIFFz4rX2TOrwLACL+3IxIBgSyRq1
-	 5g9zlyoFrwtNTzVBNEVJv/Km6E981211a3FQLrArrndrMhQurm5gehcejsGNxnnlIBr3z
-	 YYQgsgDewy3dPpc/gLAfdmFgEtJZz3cRWwLGiA+FZJLtzQRsPUmcQ2GGa/xWtNlga/o2q
-	 T8H+CTstxsH8F0CbNeLFJptAkSMArUk+mxo8QXMj2L/CdGBYVirl7oquOwrNudYZUM6hm
-	 Sa3Z0vn3RXF8xNYm1RLWVnHurEvgjGEfJO7Wa8hlKzZMx7Oj5izeZRB2IMVpG/3vfQQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796681578;
+	b=JPXEx4Rst1QxG6EpQeKz4Js/gms1jSjdbmOsmhYmV8ZNDUI4yfAPwCFUhicVBZZqSnxO
+	 kZHi5nz/R4XglNW9xIuHV6eIc/IKCLTXBPKcElEkEwOxRrJ1r+9wXBHq57W6OXC0aB+rW
+	 UgAq8E0OrqEoiOF/Ah0izH4xO6wSsR69ilsAu7ZvQQ2wcB2+ZC2zBL086BF5YlyMQOMSt
+	 P2M0wpCN0pAkzCvmJDzClbaZapTow0fo/MdWW8wWXDcWxOYVz6XybQdBQG5VwDbmmm9Jy
+	 VLCLYG5Kn+x0TKfJJMfJsrvzEAc6CBTKPCYzRsstXU4vedCYkCBZABw9ykmPoIkQI7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2rKExSdMnXaeS9ntEASUJKOqobQGx9WxF3vJfqj9TtA=;
+	b=DhbdZLwro7FL7e2t2dpvkXuUVrtbhhINiq1jOkrkp8tCshYP26/acAMPEEBML+aO29ot
+	 TxOYFmd0pVu9mkHnHES0/V1ridcRAntrnx0pCD68Xyr/7p7rIN1/UI55oi7jhLE27uJ1N
+	 Rs2rsPrdlD4CyxWwQEwzXnyd+yvx6vzxBvkR0PjpNUbRXB/IWhUkofUT8a9SplK81F+f6
+	 3BqD6lscorB7AERG7fTQ9fpBvlyCJOkqii1kVxlCPCTGAgxNuWyX2EYl3i6bwXeXljlbt
+	 0HsdCUB0OsdcqGjBGh739te79u/CP/lbPtSp5W9GON05CcTty4cd8hXq2+yKXn51XoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=qQS0yVX6;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F9711F00936;
-	Mon,  7 Dec 2026 22:12:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681562;
-	bh=48c5LRqWbkHJ2lOldYdDRBZFWHrYa1va9+yuTDj8XwU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XqLQwUJ5ullV71LJdXzYaX61izvCdGnBODwwN+mBzBIaomxV0YdlAjkCgrwP9kcto
-	 NtfyUkBgSzU7jDUmZD0vJ4ITd5gtaBdcxxFHg75ha+mkN/J5R669YUspIL8qCr5eqi
-	 cNx7w3HGWP57Sz8j1XMiRPqbPyIQNzO1WSAIo4gN0QIVKsZgfrwI6gWuqNgc7zyyBz
-	 gkLJBWLZZYqSB9aHQ502y6fXdVbPDLVaJIVrhoTXzcfpBAIZQDHxVKidxROluIHhC6
-	 YpHaaza4rnQ+iQbH6WrmjOdGStSkNJtPdzKcYQFUYHY4atZR+oV8lwbmw6wDov+vVZ
-	 9635tFltTznVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90BE941335;
-	Mon,  7 Dec 2026 22:12:41 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 16:12:39 -0600
-Subject: [PATCH net] net: usb: smsc95xx: check for a full RX header in each
- loop iteration
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A742606A33B
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 22:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A742606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=qQS0yVX6
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so1690519a91.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 14:12:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796681577; x=1797286377; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2rKExSdMnXaeS9ntEASUJKOqobQGx9WxF3vJfqj9TtA=;
+        b=qQS0yVX6UVGCIpfvFyqoa8XqU0ADmCFXKhRvqfe4f+cNPMVPLr4hmmKk/k/5YKV1b9
+         zylyZYgQ19hvqOh1HSOsAA+59QqbQmvmWCmi+i3pSSZUm2SZOD9BTNrVZZIPNa5ahqm4
+         tOk+t6tCZCYjlMEmrmm7vg3eV/1RhjygnjS+AHP/XMkHNh9flFhodg38/fJdPautBUHC
+         /NzsS8v43dYlzDlXuTgAf6DpbCfC2oVKETq9i0XJSu12KGefNwrvccYuXm8PHJXpLgVv
+         0Nt8XfD9zOOWu73TYBe8Cg5oQoudDWTZeRT89xAC9+7+Nk7SR+DifJaK32M8v6s5u0F2
+         RRiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681577; x=1797286377;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2rKExSdMnXaeS9ntEASUJKOqobQGx9WxF3vJfqj9TtA=;
+        b=Ib5j/RTQSHQRo7FtSwJV7Zy9sWbvc32Stkm6RfYASQF6hopTXR7KF5r47DqX5y4UqC
+         tFvS8Duh9PWrhre+VnxPtDE0GAAwUeKZ5fn4Rx2s8TTMdWzgzgnKzY9fPAr+mM/bY9SX
+         BdGocJRv7OhYUG/+NQFlHpk7OZGPANKps0lkOEB5+DGVuv+FGRL+GqCZs93OR7tMUIqG
+         GQG4caZpQ0EJ+aN2kpHgRYfMB3VbvIqH5iZCbYf6RQ5fzVAIFl7c3tCsgY3ymGP7qlDA
+         h/LX4E8yHCoARm5DWZ+7JNJ8Brd7dnHpemnWkIOp52/Glt9QR3pky0pv8o7eoMOuvyWA
+         tH1g==
+X-Forwarded-Encrypted: i=1; AL+hErEiQ8J/F7iVxYPYP1sm63NmCpLHgQI1eFcbUji1Eeopnmwx8jceGmLQCbZqs5icw8Fe554+4LE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj54j3HcQwrBvZSjDpGxZQg08c6/wZtu45nDp/kUMth6oMn1wM
+	zyOT86CUDDZmswzlnlFsLIFgsH2H9oRJ4jqEN7ZYriUM5Eq4vsd5RlD5uY89nrjhbP45ppErYVr
+	lbX9FYWe9+zD2igZrtxzAauUQynIQpWT5p0FtC4e4G/O4SyqLXz1c
+X-Gm-Gg: AZFdTZcxrjeq6eVTpViIEyW6cLGxtKwVb8QKdTDPi05V34WMiXucz36C3FelewFp79r
+	M4N22jFaCsuv4aVdhIQ0K2uO6CsoHastAINy+deZadVmiogp3tctt/gLiKOKu9OlJYRqHcAKw3L
+	s4gjX1m/Vizj8/BuX/FQbw6eWAHjoD6HSWPO0C7Pr2NPUk9b2zgRG0HewcVnjVjjgFNGRuw9BmV
+	e20nNQhzE4akqHSlPhmh5zCqeuy4bH1pSumVPbIP7GSBQ9uusVHnvSk7gQe2HIYlx5Lqm6EdvTh
+	ZBd0bQfgRNouezu4dH+QbcV+cuLtHjJ5ShpYXptEX6NJXflGTJ0j0CtWFiNifnBnHPGUSp+10rT
+	fhSNLcYDaWScL4SD2ZLZbU0KKs7s=
+X-Received: by 2002:a17:90b:384e:b0:3b0:dbc5:c56b with SMTP id 98e67ed59e1d1-3b5e053869cmr9889168a91.6.1796681576922;
+        Mon, 07 Dec 2026 14:12:56 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84f7cc65esm90043a91.3.2026.12.07.14.12.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 14:12:56 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	syzkaller@googlegroups.com
+Subject: [PATCH ipsec v2] xfrm: policy: avoid an undefined shift when testing the auth algorithm
+Date: Mon,  7 Dec 2026 15:12:55 -0700
+Message-ID: <d1012b09-c24e-4cbe-ae1f-754185cca905@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,82 +102,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-kbug-l1971-v1-1-3881e192f2a2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFcvF2sC/yWMQQqDMBQFryJvbeAngqFeRVwk6df+KqkkWgri3
- Zva5QzMHMichDO66kDit2R5xQK6rhAeLk6s5F4YhkyrDVk1+31Si75ZrZzzZEPjqSGHEqyJR/l
- csx6RNwx/mXf/5LD9NjjPL/2+3qdzAAAA
-X-Change-ID: 20261207-kbug-l1971-aab07c3b030a
-To: Steve Glendinning <steve.glendinning@shawell.net>, 
- UNGLinuxDriver@microchip.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796681560; l=1600;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=QkYEdlDGbC4YA/Fj2pxg5alGztFk14QplPg9iPQgn1w=;
- b=RcKrgWcmDxH0WAVjBYb+hhuqd9EadJNhKvndEGbvhjm1njVJMtG7VJzqR1i5FfNR15h2Sd3eh
- EvhXrKhGsykAchdlufDD8yoVkoYlAFY14bjlPiwdzZmUI88ijHrNZml
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+xfrm_state_ok() tests the template's 32-bit aalgos mask with
+1 << x->props.aalgo, but digest_null's ID, SADB_X_AALG_NULL, is 251.
+A digest_null SA checked against a template that does not allow all
+algorithms then triggers a UBSAN shift-out-of-bounds report.
 
-A short trailing fragment in the URB buffer makes smsc95xx_rx_fixup()
-read the next status word past the received data. If the length
-decoded from it is zero, no bytes are consumed and the loop spins
-forever in usbnet's softirq receive path.
+Fix this by treating an ID that does not fit in the mask as not set,
+as aalg_tmpl_set() in af_key.c does.
 
-Check the remaining length before each header read.
+This changes what such a template accepts on some CPUs. The old result
+was undefined and in practice depended on the CPU: x86 takes the shift
+count modulo 32, so for digest_null it tested bit 27 of aalgos, which
+names no algorithm. A template with aalgos set to ~0 but ealgos or
+calgos restricted, installed with XFRM_MSG_NEWPOLICY or as a socket
+policy, therefore admitted inbound digest_null SAs there; it now
+refuses them, as af_key.c does. Templates that allow all algorithms
+(all three masks ~0, as iproute2 and PF_KEY set them) do not reach
+this test and are not affected.
 
-Found by a static analysis tool.
-
-Fixes: 2f7ca802bdae ("net: Add SMSC LAN9500 USB2.0 10/100 ethernet adapter driver")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+An AI coding assistant was used to write this patch; I reviewed and
+tested the result.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/usb/smsc95xx.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/usb/smsc95xx.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+v2: the commit message describes the change in behaviour, in place of
+v1's "no functional change" note, which was wrong (Sashiko's review;
+Steffen Klassert asked for it in the changelog). The note on the AI
+coding assistant moves below the ---. The code is unchanged.
 
-diff --git a/drivers/net/usb/smsc95xx.c b/drivers/net/usb/smsc95xx.c
-index 130a460c1f54..0e0d778095d5 100644
---- a/drivers/net/usb/smsc95xx.c
-+++ b/drivers/net/usb/smsc95xx.c
-@@ -1888,6 +1888,12 @@ static int smsc95xx_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 		unsigned char *packet;
- 		u16 size;
- 
-+		if (unlikely(skb->len < 4 + NET_IP_ALIGN)) {
-+			netif_dbg(dev, rx_err, dev->net,
-+				  "short header len=%u\n", skb->len);
-+			return 0;
-+		}
-+
- 		header = get_unaligned_le32(skb->data);
- 		skb_pull(skb, 4 + NET_IP_ALIGN);
- 		packet = skb->data;
+v1: https://lore.kernel.org/all/928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net/
 
----
-base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
-change-id: 20261207-kbug-l1971-aab07c3b030a
+Found with syzkaller (our own run, not syzbot).
+Validated: reproduced on ipsec master with CONFIG_UBSAN_SHIFT, without
+kernel changes or fault injection:
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+  UBSAN: shift-out-of-bounds in net/xfrm/xfrm_policy.c:3399:39
+  shift exponent 251 is too large for 32-bit type 'int'
 
+Tested in x86 KVM guests on ipsec master, two boots each, without and
+with this patch:
+- template with aalgos 0: UBSAN report before, none after; the packet
+  is refused (XfrmInTmplMismatch) either way.
+- template with aalgos ~0 and ealgos restricted: delivered before
+  (with a UBSAN report), refused after, without one.
+- template with all three masks ~0: delivered either way.
+Not tested: other architectures. By their shift instructions, arm64
+also takes the count modulo 32 (bit 27), while 32-bit ARM, PowerPC and
+s390 give 0 and already refused these SAs; no build for them was
+checked. tools/testing/selftests/net/xfrm_state.sh fails 9 of its 10
+ICMP checks in our guest with and without this patch, line for line,
+so it says nothing here; xfrm_policy.sh was not run.
+
+History, from the pre-git tree [1]:
+- 6c55c29fabc2 ("[IPSEC]: Add transform engine and AH
+  implementation.", 2002) wrote the test, against a single algos mask;
+  4a618fbe0113 ("[NET]: IPSEC updates.", 2002) split it into aalgos.
+- 3bab27b68626 ("[IPSEC]: Clean up key manager algorithm handling.",
+  2003) added digest_null and SADB_X_AALG_NULL = 251, a KAME value.
+- af_key.c guarded its copy of the test in f398035f2dec ("[IPSEC]:
+  Avoid undefined shift operation when testing algorithm ID", 2007).
+
+ealgos is not tested here, so SERPENT (252) and TWOFISH (253) don't
+hit this.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git
+
+ net/xfrm/xfrm_policy.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index d2e938d4db9aa..b980d915a24a6 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -3396,7 +3396,9 @@ xfrm_state_ok(const struct xfrm_tmpl *tmpl, const struct xfrm_state *x,
+ 		(x->id.spi == tmpl->id.spi || !tmpl->id.spi) &&
+ 		(x->props.reqid == tmpl->reqid || !tmpl->reqid) &&
+ 		x->props.mode == tmpl->mode &&
+-		(tmpl->allalgs || (tmpl->aalgos & (1<<x->props.aalgo)) ||
++		(tmpl->allalgs ||
++		 (x->props.aalgo < BITS_PER_TYPE(tmpl->aalgos) &&
++		  (tmpl->aalgos & (1U << x->props.aalgo))) ||
+ 		 !(xfrm_id_proto_match(tmpl->id.proto, IPSEC_PROTO_ANY))) &&
+ 		!(x->props.mode != XFRM_MODE_TRANSPORT &&
+ 		  xfrm_state_addr_cmp(tmpl, x, family)) &&
+
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
+--
+2.53.0
 
