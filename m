@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686209;
-	b=0dwxyQZSv1ic340DtoWj+byjy2gPox/MCfMQKjPBBJ4k4cjLnS3iUMSLNjZ3X2apqTW0
-	 z8rT36LP0E9oi58zdQMulXBbvLhgUHceNrWzspC3YEiRV7NJhrswHh3ti5v2+6Jemv82m
-	 w2esGBNkPILn5myK0DrLYW/y1DdwRIxkWyRjjq+75emRW1FWnKehbEuPCvISe+aEalml5
-	 uuQTESDJzfb1tL5RT+fIjD+HAszkCaJZ9k3JhWFjiLlQ/2swk6CqaKKFJ8dWzwLFKeYQ9
-	 uMWv6SzPfiSsfQLVUrPc8VJFlvAFvcKfoJrsfOLfBmxa9fWm5keZgqw4J2UU8PnrYmA==
+	t=1796686666;
+	b=H08+igOhW4r1cenpq7+HXE0eYANttZRqHi5HLjHmG9QXL/QjRgVfBgzM+/uqszFMB4V8
+	 Pqy58lqjfYTe6EkC4pmTNK1scgGXhczNojh/Iw5Z4GAymo1F7GisRmpT8iASDKa3FdTzW
+	 JggW8QVUe0oSVpiFQVOflWq1DL2QDRNxxQdc9x1wp4DjcoG8uBHKgV3o7fA7Hniwd3Ysv
+	 xyAimH44zzwDcMOTaaLfpMlWYS+KyFVTZqoN8MN6FVj303SKdD0aVu/Lg872MwzLQrIPx
+	 Ed6qzmn9fNxuan4eAvl1n353VVxW4DuJXkUDEP1XlWo3pF8tJrr5RRaTqDUkYkZln1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
-	b=FffScsOIbpYXlVcapP7Fre/jVPuQnl3v8EQFhIRkS4ldpNURASlb1hSNWeIcVXOZ47KD
-	 PtSYNAMVyqM1cvwQe1Ie9JWbBdmaydQovs3GEZ3a1KdhJjq0ArrTuNZaJXLRBq09i4/yX
-	 xjAnhXgvqku89dBExn5gaJkL8Its3xqOtzIrw8IyhTSgqjpehdEKOIPoZgF3jaGgpqhuS
-	 G+YK1+pDWImXiMzclP8JCChQuTSzRRHXt+tJBzwhFGXM+CVbl48pyCHNzAxi14kO/xAB1
-	 MAA3idm+dvE4lxhJ6ZpfSg2FaHEzlJ4xlaERkr/LmLFpTTTcXPtVFOexQG2jtS7koRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686666;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=uObAFsNMB4NgN+ZpsoiqNp3OYONv0x1YD27JaFs/icU=;
+	b=1Ep9IpLKx/962Gpoflmxy3owcusX/aTpg5iI7Yyj1f5OqxjUM017oh/cKguT2O2TOIt1
+	 FxHnKuomb5RRsmCx/jv0qPNV3pWs5ydWn3FwLNbzg3NXmZjYY5f5xc8x1uGRUXsMI8PRp
+	 ABoCOMakaezuwLRZERZGCHRMpAUGhTtfwLvbeJ3l57tPwTj/S6fPxe8Up/js2dfYCvj2t
+	 pdeiGAI3qUBO8uvquNeTgBa4n/cxS0tH9+IrYSuOSe1oO0srvoyIsyelCVTVUTO2RgNgv
+	 BD8irI3IP4YmPC70cyv1ZXYaEOnODk8ytUfTSW1hjzGIvsMOu1rnZaf83NxywOv6QBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ykPIRYKE;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650AA606A330;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F253606A32D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F253606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FF1F00936;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686209;
-	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=nL8nzvDRacIqIjq7jxvHysDdFjQ8VxHaofHTWJ7eSH0vbT4MO16mH0+cImSMEailQ
-	 WRpjmZWnwlCgrB8KVTqiaMEnrxPAvnt/zMxdH+z9kvl6lj5sn0WdKXGBzKFqKyBWQ6
-	 6SYAWoZxie3oYwhXT5pFyQtNiigUxNBWCIqRYcbrLgaobepQ8O6Mu5oGCl/Xwnrk2w
-	 Jp0j6eXAoaYe6fQ1fA+5KDdPVYX0Z8nZkz/1wdxs+UmbTm5tfH0Iq9zHz4waQqqBLp
-	 84IGUtPLd37WZafEqocX2VKhu+GNSFed7DjmJiBGNsVHsmCEZ5mFOGyHfkY305PFnl
-	 bC/ewJQJvBnOw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3E3800455;
-	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ykPIRYKE
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 01A85EC012C;
+	Mon,  7 Dec 2026 18:37:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 07 Dec 2026 18:37:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796686664; x=1796773064; bh=uObAFsNMB4NgN+ZpsoiqNp3OYONv0x1YD27
+	JaFs/icU=; b=ykPIRYKEXNRnM0i7kbnI7djbVljEd2/LWae9OE8j/vljaO35vnm
+	YxiGdWfdtddaKsJbXtD3W30hUWX2O2pfGNFjYXQNNjuBw5SHue3wS7HitwdBxgpC
+	NmWjTwYl+Mfp58I98UoQFxqm0w+7xe2tEHZAILoHo8CgabwDEQXLhhL9/Zh3jOue
+	kkXRKP3D5S28wrElZPfXJqdwSuuqisoxiNtwnAgqmeIKsVA+oMepvFOrlpWYTVmR
+	7xd1vPYDE+k2nXKyvxpddNnFw9eCpgOfcqxXzONYUigY4v8FsblbkOkMmTBWPLxh
+	FzShk//pLTmqjHmVNhAK/pPH8XopKN/ZtyA==
+X-ME-Sender: <xms:SEMXa1WLfSXtgPX9lch06deO9JkL6uDr1m6oTfl9Imq8QQzVLYYqyA>
+    <xme:SEMXa6z4fhrpOAwU41NOr_5ge6GwZv_Vw9TrS-TpoqI-UMdVsHYChQrDE12RAVKc4
+    IcRJqLKGBODJufBq5YX8eII3OTyWAUO74Do57Tl1npRJlLnlQtR3m0>
+X-ME-Received: <xmr:SEMXa0zxdOHOHxeCNICzvOAmhAiWYC4jCrQPDfb9b0zakMhKJwqLKNvAO9zNiIfwRG5OMnvCiYJ6QRf67VxYRBW5WCZMZX9qq8w>
+X-ME-Proxy-Cause: dmFkZTGSgYQlPOytETvUrQLXv7JKpsrL3HGJYa51BtM9UPyN7Q+hv2icdl+bn/Ut6151Uy
+    oHC3VmXubZhilbKYUL6Zl9xQ46QdOChz3M7znZlbMnqop2RVcyIGzDQvsfY7xmEcDwwhiF
+    3RrVSYuHTscf2DUnLklmQ7fToYSgGb10u76nP3KvR8TW2ZgMIIyTqrbUL2kBVD4czGW9SX
+    hUprKqjRhOOqMa90GJIJtE5LUoHvx3bqI8WwxFhAZNQJ7ecFdhAO4iizXMmxkJzFVgZOd0
+    cXGYrJtXuI/F48Y+LLvMLUT/iIjveWtsTpDsHv7uvlsgF7UwtJbYdGv4zQeh6jLpgrS9My
+    lrDvqBzPJULiCbWdbltCVOSvBR9Wh2ICG8JCjl53+5kwt3rQBDQJr9FmTobYllY8SCfR2T
+    VznAxD5rLRAgdMLsI5rOH5cxjHHjyTdbTPC77CsAp6sEt2hYjH2Xiv/0iHJvuBhhNhfNSe
+    MbUE4b3ab+mwjO0UOCzIG8SgFCldbiFEfIZVq7MNbl4e45mxVeJAwtkD/vE0PTALhF1pJl
+    3VhTnrkD9C8mROaNnp2m/HIyL3ic8E6IaB/V/EsfE8Jzadv5mA7j0/+h24hcONOIDGGycO
+    u7SXHNH/Eb4SlXwVwOe8YxvOD6k4zcUEt24omq65B5vle6KasKo4mzXq4THA
+X-ME-Proxy: <xmx:SEMXa31EwwdSjtXMT1b47xbdGtrn-jkDOgf7wfIP6NFhBEKnLd05Jg>
+    <xmx:SEMXa6oKZClWRRaHGGjcEZD-vbvNM9qwRW_L7pqwx3lFMlwun92mTg>
+    <xmx:SEMXa1DGxQLWrNQUlo0ty2e0G4sMFgRgp8h4NMthFtL4NuqPzSTzuw>
+    <xmx:SEMXazrh3FJTU-HN1or5Bqgu_Q5WRyNMdygFkf2d6pvwmCKvC9mKJQ>
+    <xmx:SEMXayZIHNT7UBCVx0KPT6x9kcPom1IwJ9r9A6yoHYhliWbfOLULdJyN>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 18:37:41 -0500 (EST)
+Date: Tue, 8 Dec 2026 10:37:35 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+    Dominik Brodowski <linux@dominikbrodowski.net>, 
+    Arnd Bergmann <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+    linux-m68k@lists.linux-m68k.org, netdev@vger.kernel.org, 
+    Greg Ungerer <gerg@linux-m68k.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S. Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+    Simon Horman <horms@kernel.org>
+Subject: Re: [PATCH] net: ethernet: mcf8390: remove driver that cannot compile
+ for supported HW since 6.13
+In-Reply-To: <20261207212759.14162-1-enelsonmoore@gmail.com>
+Message-ID: <ddde1e2e-7954-6bab-9a83-747105eca321@linux-m68k.org>
+References: <20261207212759.14162-1-enelsonmoore@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,67 +98,20 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v7 0/9] psp,
- tls: don't send offloaded contents in cleartext
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 23:30:07 +0000
-References: <20261124010601.3995693-1-toddfreed@meta.com>
-In-Reply-To: <20261124010601.3995693-1-toddfreed@meta.com>
-To: Todd Bert Freed <toddfreed@meta.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
- bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
- daniel.zahka@gmail.com, dsahern@kernel.org, dtatulea@nvidia.com,
- edumazet@kernel.org, idosch@nvidia.com, kuba@kernel.org,
- john.fastabend@gmail.com, leon@kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- mbloch@nvidia.com, pabeni@redhat.com, raeds@nvidia.com,
- rrameshbabu@nvidia.com, sd@queasysnail.net, saeedm@nvidia.com,
- shuah@kernel.org, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
- willemdebruijn.kernel@gmail.com
-
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
-> While working on adding support for socket-less PSP associations, I
-> noticed the case of IPv6 extension headers was not being handled
-> properly for PSP packets. It will be relevant with that series, because
-> it adds UDP support, for which the inner packet needs to be inspected
-> to set the PSP nexthdr.
-> 
-> That led me to various other ways the encryption offload path could
-> transmit packets unencrypted.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
-    https://git.kernel.org/netdev/net/c/bfc41dd2f61c
-  - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension headers
-    https://git.kernel.org/netdev/net/c/ad1ce01d218a
-  - [net,v7,3/9] net: don't fragment decrypted skbs
-    https://git.kernel.org/netdev/net/c/7a4b2f431908
-  - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
-    https://git.kernel.org/netdev/net/c/098c4ae912cd
-  - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 errors
-    https://git.kernel.org/netdev/net/c/b9fe7a5d3164
-  - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
-    https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
-  - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with extension headers
-    https://git.kernel.org/netdev/net/c/4eafd2d7241b
-  - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren't fragmented
-    https://git.kernel.org/netdev/net/c/63cf85c4aa0b
-  - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum seed
-    https://git.kernel.org/netdev/net/c/2e45e2a99a7e
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Content-Type: text/plain; charset=us-ascii
 
 
+On Mon, 7 Dec 2026, Ethan Nelson-Moore wrote:
+
+> The fact that no one has fixed this indicates that this hardware is not 
+> being used anymore.
+
+Apparently you can't build it, but that means little -- absent A LOT of 
+flawed assumptions:
+
+1) All users build mainline within 2 years.
+2) There is no stable branch that pre-dates the breakage.
+3) Users are unable to fix broken mainline code out-of-tree.
+4) Mainline users replace hardware when the mainline driver breaks.
+5) Mainline users will not resume using the hardware once the bug is 
+   fixed.
