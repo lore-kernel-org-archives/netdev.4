@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645416;
-	b=nOKzzU3Ms1gjQPQ7VwSZ/rwUvvXOpnqQaD3ewsT8+NCJ2s1RR9wzGHa7XVWuaFf3Hj4M
-	 u40xFdi/VyhRDFjMQQ3aBW1QzN37LDcJyG62K19ksxbeBOcCbY7mmolSV5ufRiy0JxRhz
-	 ACPctlYc27akAjph7p/KAXCs7523T6cK7ij+WTNQH0WpYq5jojNVNHwuqt4L1mCJ3BdOS
-	 1/Ci2kalAEx/qtc/hBUos9nDSD0C8+jaNTgdV2u9UMcfXAqOe7XyAzTTmkYIm+3XgVtZJ
-	 CeBeSEu9yPTl/JSlMurvRb6tWoROSk7YM+1n6W1LA/YDSbkBTlMnnFEBcyXhtqYJIHg==
+	t=1796645418;
+	b=Wflhe4mNSLHIIj/Tkp6eHgWJKAREG8vJYK8TbvlkV/gQ/gMqR6/+YCMJZdazhTvZWdij
+	 r8VTmUIjRJxI3RdaLHrkXXnSEx7MNWDLupr/inxCNZoWnYjiNNMEgCF+MZ7Gx66sIYU4l
+	 76DNmFuW4JVDHb1RYY4aeAg4q3ihdAvuMmcG3KtK9F63NVa3rjsfyRynUx1W5lYltH0QS
+	 /+q9rLKul0/DjiFTJRfvSkS/eBPUKCgyaBkHpCs1ABB8J/mynBeIJ1wZAHJTMlS5qnUdE
+	 McNwaSuuqiIblCCUdumhqO4J78bLNpRRSv8g/Zxc3OaSFrgbECi5qV99lTTKYXEf3Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lam4GZPDGbsilqJ9LN/LAxDcHnXOhiTVqeKfgAx/kwk=;
-	b=najc17nTdZpcYzQZQBtXe9WjtwNt52CWTTYpStwrUbQYRA3mSsWcV4szVnpJrZph5TUb
-	 86vL7vDjqQbZeLEzBZzztIEQm1DwQG8a0jVNRC4EBZAYvy6NMAsL7g/HxxKOzVNvknhL6
-	 IKnSTKJe6/uTXPvwYTtrHtgJ6a5NLc1AeCca34+3ZCjXQ+BHdWJ7111ERu37ORTQw7ZHQ
-	 Ni+zT0F8/caQIiXDW1rx1JbW/+eqHNeFpNnPzNzbBL2ZBTnweI1lu1cCvsgKFbMS6Vegb
-	 oVDJ5bQIZfNgFGhExJysU2TCUVvVOGlLAUBIoe1VnbT4MQVD6wkBKZEBS471NtgtDqQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=;
+	b=xMjiGq8XltPqs9aO+hce+3FT2lGTMCSKRE6kyQxS9nH3JfWSb3V6bGR84IwsTiWvE4Kp
+	 0udIi0AOetJcT5sJ9y7TBrGxgzlSDo5nUVTsRmChLjuYTGIBCmcYnNObmY7xIn7lYC81b
+	 KLnZrkdhhlm5o2nT96LS2LIjtFqg/N0T9Xvx+mMGzoXvzmEUBNOx+Qpz1guclvE4t1TBK
+	 daJN4luM9mvxYjsm4ILPGUcc/I0cIjejKMUaw1fGPronHVHzFll1NiArdFdPgPM8WaweW
+	 IOEYD5BrY5d5ymMd4XVlPtKZE5izDm7NGELiDRr4pNfSijWdNvQ5LqKqGUCjXainUBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=W9KZDKqh;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCNusmTV;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6011606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6011606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB049606A684
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB049606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=W9KZDKqh
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1962008a91.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:10:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCNusmTV
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3866a784546so4558898eec.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:10:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796645414; x=1797250214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796645417; x=1797250217; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lam4GZPDGbsilqJ9LN/LAxDcHnXOhiTVqeKfgAx/kwk=;
-        b=W9KZDKqhs7XZrH67Sh1XxBX74hq0uDYHek6ltOrqfdmhDrCe/cRwB4rDELyNwTNOiG
-         bMmvmuVBMmgQukYhJ6T0ybKU2peTKym8COuc1YlDNadAbwv7Sr+7GNe6T5kynNdI7TVX
-         2sIddMFsprelaEfDRZ077nma92Bpv2z5P/N/w=
+        bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=;
+        b=YCNusmTV6V7EOJwVSXTEtEVxj8e0qWI8gckDSrTv3uGUpfEo0vF5rRuBRoxl0obTuz
+         ymUJWhDIeWFCnxUAKk3M1sSzW8c3fk/4FxsACqmBI52U3pxFsWFGUZnJb62A2YLuECuv
+         a2doBGqfhOdAdW7iLymSu6wQsZRR5435Xo9ZFvIwCxU03FjRxWEt7C+xyBLHzETc2Cn5
+         JJgkIJFXfOS3uHePKZc1XV/aiAE06lUXtz4LkiTZxlwc9dzgre+8Xv4s0SvXuDkY1961
+         3tRrwirtRCpvNFZXMuHa//8nGiDjVgvG2uGBYn1PT094eAofgMbudyqu+S13ImGJH8xa
+         AoEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645414; x=1797250214;
+        d=1e100.net; s=20260707; t=1796645417; x=1797250217;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lam4GZPDGbsilqJ9LN/LAxDcHnXOhiTVqeKfgAx/kwk=;
-        b=BDtEOmC95bR3ex1nlVTJpdrn7uD0iq2iZjC3A5Kc6Ofxb+McPCCnnTFoHoznO2zCBd
-         HLZ/bROcgzz4AsdTgSUycbeL/D8qICsxgzc7N4Nzs1FjQmHooAFrKbNkKER1eF19kSlN
-         3d5bUpIxRwnCkStira9wnvnWyqKNA8ch5+ITABiVVmrn0PEBcIVfxRBSPi2vUiss1S3w
-         nHAJ/Qog/f0/3ik68ASPSTs/RejlbfctfWVxeqvWbEaXzh3ly3qkG6EnioiPyS2QShBw
-         LuWgNdpPnZ2G+Nnag4tQdjQQv8tvhEqDN9LNsjtBDqn06HqAqnIer2srYYGMC2wubKUk
-         HHJA==
-X-Forwarded-Encrypted: i=1; AL+hErFTbtqpXVNRJPS+OEo3D04/ynOX4iXRfPcU04W3Dyr7qWPQPDjejquVpPcufC1mFcV3+yOVFR8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbcLqj03wMPTXFre9vmnzHOvXbDKhK2vkGU7WQrTrgKqZZP+iL
-	NtEO+d5IXZjXsbecbDdtHs70lmkpNiZbOe+rUZUWmndwtuzjrM6RvTAj938WhDCDleI=
-X-Gm-Gg: AZFdTZejydx5YdbQFMLCw93TlhnCJFHQPbgV9gaTzbFChjsMcSI1y8zoYzds5WD7Vr2
-	krkK16hik5a7EwHnepakeJjTtHc+vSYRqncgocKoSfgFFO4SFskFBUke/lVInpvfF14obXNmjS6
-	HNj4QmMk5sSikG6/u2iwvdjHZXorBSVX0Qn1BTgGW9gY+SGpOf/x8O8Pb7t4IvuAGg58VeaiQZG
-	XTH5E1koSHneDz4ag9mTudkjZm5x4e6nQVPn4ZV0v/BidBfx5TWhcHkW1FmiZ2eA0sJu24uG1RD
-	lMnOGSRiiOs/e1eLjlvfzHFA1E+bq8TvEu+xq9VogrUulggaAwew8qDNYIeR5iIqSpdBgWW1CDO
-	7xDrT53mfPJpuWcFG+yt5udxYqgD41UUhAb0Xqcs/7A1V6+hVN4bWnf+dmV2i8+0gZNDoQMhNG3
-	NiMBwHJXqujHvGIyu0g3IxR7aR89ms6sjKxtxII876C6DnP3HV0lVQJU035yfbTeSH05xfwujhu
-	TTJOUu3pAX7UAy0O7PRymzQIVDHdwZEh21w3QxFxbhgzs8z7YX70UL2IXP4n/NHwVOcQgtcLojI
-	WCaTnTaMQZsc9O9r7G/FDTNb+HuYVs+eVgBSHYXi1pFiBOht3jElqDXDbxzJ/YTOjPMAaHS1umw
-	dPrfP7eRJYt2u0fAsgbYZAb4Xkk4OfZkgxfqhfNAbq5zcM1n1k9U1IUPc3rsEc7z3
-X-Received: by 2002:a17:90b:3d8f:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b7e56e688emr4149497a91.25.1796645413889;
-        Mon, 07 Dec 2026 04:10:13 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm17320284a91.0.2026.12.07.04.10.09
+        bh=+2OXgjGxiHf6e08wnDuYEmFm+YW1o+EU/CaXYaOtVnc=;
+        b=HOn57NgSTRaiT7qn5BGvG5qEMY2ekg2hgdqGdHPkcIqtNnbNWxBzPPsZwpe5+lBSHt
+         gmCEqvi7gMqaHiNDdj+omQ7iMJCNyQ/SJMFyVgYAxDkH3DLaNreKVCvTkXapVWUiRZNd
+         g7+pPfFJ4sWLZsy6eQFK2r9zsWh5kd5tZfh1ibXMa1yXBF8R5ucc2eTQqi74n+Yv4vQh
+         n+e691WNiCQ8qUZq6uIP65c7G81mPUlLcDZ59QYVz0nkdY6ItWktdmOEs86upfTSt7gA
+         W6dsyub/5JrFTsfuqMg+yxxNV4vPCiFYMa3cLTymxatHTkH8FVyl1KeWyXhOJ6+enBpR
+         fMHw==
+X-Gm-Message-State: AB4q+uEiT+CkP8S7O37vuSPEuwEtUeL+Q8QsnQ/UAqd5UXvwLHMA9zWJ
+	cGLjIpAen41mbUy2WE4kl5KQ5io+Sw3+JYzHXQW7chN+Dv93tNgE4rNdpmc3bjrR
+X-Gm-Gg: AZFdTZcA7MJrVIAkshS4J1NlspNlvjhIluRd15yz+4sDnC9xD6ueqINqwCEH1D2aLrv
+	1PHlQRFZiWOlIaSvm9/1wKbi+Dv8Ecme6SdqqFAhDBRY/ze8sTkHekc4QBY0TyNTz8PkhmnXYkE
+	FCLRrt3B6Xp4OdNc2zLFGtWoA0Tw/nBOgpwzlguFKIggBcBVwNAWVMSkhq1W8uOHSIUcCFLHN0q
+	txcteyAMn4ItHGz5tE4v7xnXBpIpakKbA1CaDWzcLD2XF56dqpPYv/VHef5cHyPo0hwzKEli8hQ
+	Kcev1hkT/gTcObRXWlh8BukX3ryJNgKGW9VOTtwEB3mxEZP/dGsJIAgUYVfDhJPERRwkVOugvIr
+	uw46h4HmwKWe/O7QnAT4yO3sNqu8P7lOYWVK5rZlafsBkP1nxy3nB8+bzH+Un8kv0UhvqefcNV/
+	0VhpWCPPhDcWvq2tqlebPLVyBZvd6t4nQAc0liLECv+wXqotvE6NRykMkqkJCvYO7BQPE/E1Viw
+	2IiArCdtG+kGEcayhWqBHSZxcaufe2c6boyQCRkv+Sl7l4ahRhVfDcQ+GXfa/pfUH2D+bIYaWrr
+	BH0WMUjn0e0=
+X-Received: by 2002:a05:7301:92d:b0:386:b827:de97 with SMTP id 5a478bee46e88-3875215c56cmr11200672eec.34.1796645416401;
+        Mon, 07 Dec 2026 04:10:16 -0800 (PST)
+Received: from plex ([2406:6d00:a27c:4200::7be])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm38093781eec.16.2026.12.07.04.10.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:10:13 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Allison Henderson <achender@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Avinash Repaka <avinash.repaka@oracle.com>,
+        Mon, 07 Dec 2026 04:10:16 -0800 (PST)
+From: Chris Scott <gilroyscott1970@gmail.com>
+To: netdev@vger.kernel.org
+Cc: lorenzo@kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH net v3] net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
-Date: Mon,  7 Dec 2026 17:40:06 +0530
-Message-Id: <20261207121006.2416725-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	pawlik.dan@gmail.com,
+	zhengping.zhang@airoha.com,
+	Chris Scott <gilroyscott1970@gmail.com>
+Subject: [PATCH net-next 0/3] net: airoha: npu: keep NPU-shared DMA buffers in the NPU window
+Date: Mon,  7 Dec 2026 22:09:52 +1000
+Message-ID: <20261207120955.88611-1-gilroyscott1970@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,228 +110,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and clears
-ic->i_cm_id only afterwards, so in between the field points at freed
-memory.  The FRMR paths - rds_ib_get_mr() from sendmsg()'s
-RDS_CMSG_RDMA_MAP handling, rds_ib_post_reg_frmr(), and rds_ib_post_inv()
-from the MR pool flush - read it with nothing that excludes the teardown,
-and rds_ib_post_inv()'s NULL test does not catch a dangling pointer (it
-is inlined into rds_ib_unreg_frmr()):
+The EN7581 NPU can only address host DRAM at 0x80000000-0xbfffffff;
+higher addresses alias the lower 1 GiB, as confirmed by Airoha [1].
+On boards with 2 GiB of RAM nothing keeps the buffers the NPU reads
+and writes inside that window:
 
-  BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
-  Read of size 8 at addr ffff888022d67010
-   rds_ib_unreg_frmr+0x119/0x860
-   rds_ib_flush_mr_pool+0x685/0x9f0
-   rds_ib_flush_mrs+0x57/0xc0
-   rds_release+0xc9/0x220
+- the mailbox buffers are streaming-mapped kzalloc() memory, which on
+  arm64 bounces through swiotlb; on W1700K the swiotlb pool is at
+  0xff6cf000, so the NPU version query reads back 0.0 and mt76 does not
+  bind NPU offload (this is the issue behind the earlier "use coherent
+  DMA for mailbox messages" / cacheline-buffer postings [2]);
 
-Clear ic->i_cm_id with WRITE_ONCE() before destroying it, here and on
-the failure paths of rds_ib_conn_path_connect(), and have each reader
-take one READ_ONCE() snapshot.  rds_ib_post_reg_frmr() now tests it as
-rds_ib_post_inv() does and returns -ENODEV like rds_ib_get_mr(), so
-__rds_rdma_map() starts a reconnect and rds_sendmsg() returns -EAGAIN.
-Only valid pointers are published: rds_ib_conn_path_connect() stores the
-new cm_id after its IS_ERR() test, and the passive side uses WRITE_ONCE().
+- the coherent buffers mt76 allocates on the NPU device (NPU TX/RX
+  rings, HW-RRO and TXD buffers) currently land in the window only
+  because of early-boot allocation order; reserving low DRAM away makes
+  the SoC hang right after mt7996 firmware load.
 
-This does not serialise the two sides: a reader that has already loaded a
-non-NULL pointer can still be preempted before using it.  Closing that
-would mean giving the registration path the exclusion the other users of
-ic->i_cm_id have, which is a larger change than this one.
+Patch 1 adds an optional "dma" shared-dma-pool region to the NPU
+binding. Patch 2 attaches it as the NPU device coherent pool, so every
+coherent allocation on the NPU device comes from the window. Patch 3
+moves the mailbox to per-core coherent buffers, which then come from
+that pool.
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+Streaming mappings are deliberately left alone. Packet buffers are only
+passed through to the WiFi DMA engine; restricting them with a
+restricted-dma-pool or a bus DMA limit forces swiotlb bouncing and cost
+~22% of host-path WiFi TX in testing, and the default swiotlb pool is
+itself outside the window on these boards.
 
-Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registration mode")
-Cc: stable@vger.kernel.org
-Suggested-by: Allison Henderson <achender@kernel.org>
-Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
- net/rds/ib_cm.c   | 45 +++++++++++++++++++++++++++++++--------------
- net/rds/ib_frmr.c | 20 ++++++++++++++++++--
- net/rds/ib_rdma.c |  7 ++++++-
- 3 files changed, 55 insertions(+), 17 deletions(-)
+Testing: the driver changes of this version were tested, backported to
+OpenWrt kernel 6.18.60, on a Gemtek W1700K (EN7581 + MT7996, 2 GiB)
+with a 16 MiB pool: the pool is assigned at 0xbf000000-0xbfffffff, the
+NPU version query is correct, all three bands come up and PPE flows
+are bound under offloaded WiFi traffic, with no warnings. Daniel tested
+the RFC version on the same board with 6.18.57, including MLO. With
+the RFC version on 6.18.55 and 7.3-rc6 all mt76 NPU rings/RRO/TXD
+buffers come from the pool (~10.7 MiB used), host-path and offloaded
+WiFi throughput are unchanged versus no pool, and boot still succeeds
+with low DRAM reserved away. On net-next the series was build-tested
+with W=1 (airoha and mt76 incl. MT7996_NPU, at each patch), checkpatch
+--strict and dt_binding_check.
 
-diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-index 16bfeaaf3b97..7a79fc1b87aa 100644
---- a/net/rds/ib_cm.c
-+++ b/net/rds/ib_cm.c
-@@ -901,7 +901,7 @@ int rds_ib_cm_handle_connect(struct rdma_cm_id *cm_id,
- 	BUG_ON(cm_id->context);
- 	BUG_ON(ic->i_cm_id);
- 
--	ic->i_cm_id = cm_id;
-+	WRITE_ONCE(ic->i_cm_id, cm_id);
- 	cm_id->context = conn;
- 
- 	/* We got halfway through setting up the ib_connection, if we
-@@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 	struct sockaddr_storage src, dest;
- 	rdma_cm_event_handler handler;
- 	struct rds_ib_connection *ic;
-+	struct rdma_cm_id *cm_id;
- 	int ret;
- 
- 	ic = conn->c_transport_data;
-@@ -990,24 +991,31 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 	else
- #endif
- 		handler = rds_rdma_cm_event_handler;
--	ic->i_cm_id = rdma_create_id(&init_net, handler, conn,
--				     RDMA_PS_TCP, IB_QPT_RC);
--	if (IS_ERR(ic->i_cm_id)) {
--		ret = PTR_ERR(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+	cm_id = rdma_create_id(&init_net, handler, conn,
-+			       RDMA_PS_TCP, IB_QPT_RC);
-+	if (IS_ERR(cm_id)) {
-+		ret = PTR_ERR(cm_id);
- 		rdsdebug("rdma_create_id() failed: %d\n", ret);
- 		goto out;
- 	}
-+	/* Publish only a valid cm_id: the FRMR paths in ib_rdma.c and
-+	 * ib_frmr.c read ic->i_cm_id without a lock and test it for NULL
-+	 * only, so they must never see an error pointer.
-+	 */
-+	WRITE_ONCE(ic->i_cm_id, cm_id);
- 
- 	/* rds_ib_laddr_check() only vouched for the local address being
- 	 * on an IB device; the address resolution below picks the device
- 	 * on its own, so restrict it to the same kind.
- 	 */
--	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
-+	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
- 	if (ret) {
- 		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
--		rdma_destroy_id(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+		/* Clear it before the free, as rds_ib_conn_path_shutdown()
-+		 * does, for the same lockless readers.
-+		 */
-+		WRITE_ONCE(ic->i_cm_id, NULL);
-+		rdma_destroy_id(cm_id);
- 		goto out;
- 	}
- 
-@@ -1045,10 +1053,10 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
- 				(struct sockaddr *)&dest,
- 				RDS_RDMA_RESOLVE_TIMEOUT_MS);
- 	if (ret) {
--		rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_cm_id,
-+		rdsdebug("addr resolve failed for cm id %p: %d\n", cm_id,
- 			 ret);
--		rdma_destroy_id(ic->i_cm_id);
--		ic->i_cm_id = NULL;
-+		WRITE_ONCE(ic->i_cm_id, NULL);
-+		rdma_destroy_id(cm_id);
- 	}
- 
- out:
-@@ -1077,6 +1085,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
- {
- 	struct rds_connection *conn = cp->cp_conn;
- 	struct rds_ib_connection *ic = conn->c_transport_data;
-+	struct rdma_cm_id *cm_id;
- 	int err = 0;
- 
- 	rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
-@@ -1178,7 +1187,16 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
- 		if (ic->i_recvs)
- 			rds_ib_recv_clear_ring(ic);
- 
--		rdma_destroy_id(ic->i_cm_id);
-+		/* Clear the pointer before freeing what it points at, so a
-+		 * reader that loads it from here on sees NULL instead of a
-+		 * dangling pointer.  rds_ib_get_mr(), rds_ib_post_reg_frmr()
-+		 * and rds_ib_post_inv() read ic->i_cm_id without holding
-+		 * anything that excludes this teardown, so a reader that
-+		 * loaded it just before can still use it after the free.
-+		 */
-+		cm_id = ic->i_cm_id;
-+		WRITE_ONCE(ic->i_cm_id, NULL);
-+		rdma_destroy_id(cm_id);
- 
- 		/*
- 		 * Move connection back to the nodev list.
-@@ -1186,7 +1204,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
- 		if (ic->rds_ibdev)
- 			rds_ib_remove_conn(ic->rds_ibdev, conn);
- 
--		ic->i_cm_id = NULL;
- 		ic->i_pd = NULL;
- 		ic->i_send_cq = NULL;
- 		ic->i_recv_cq = NULL;
-diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-index 8397aa4a17ac..358916c07c9c 100644
---- a/net/rds/ib_frmr.c
-+++ b/net/rds/ib_frmr.c
-@@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr, bool drop)
- static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
- {
- 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-+	struct rdma_cm_id *i_cm_id;
- 	struct ib_reg_wr reg_wr;
- 	int ret, off = 0;
- 
-@@ -164,7 +165,22 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
- 			IB_ACCESS_REMOTE_WRITE;
- 	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
- 
--	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-+	/* Test it the way rds_ib_post_inv() does.  This catches a teardown
-+	 * that has already cleared ic->i_cm_id; it does not exclude one in
-+	 * progress, which can still destroy the QP or the cm_id under this
-+	 * post.  -ENODEV is what rds_ib_get_mr() reports for the same
-+	 * condition, and __rds_rdma_map() turns that into
-+	 * rds_conn_connect_if_down() and rds_sendmsg() into -EAGAIN, so the
-+	 * caller retries once the connection is back.
-+	 */
-+	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
-+	if (!i_cm_id || !i_cm_id->qp) {
-+		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-+		ret = -ENODEV;
-+		goto out_inc;
-+	}
-+
-+	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
- 	if (unlikely(ret)) {
- 		/* Failure here can be because of -ENOMEM as well */
- 		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-@@ -270,7 +286,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
- {
- 	struct ib_send_wr *s_wr;
- 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
--	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-+	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
- 	int ret = -EINVAL;
- 
- 	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
-index db7e92e7bd29..b85486734a4b 100644
---- a/net/rds/ib_rdma.c
-+++ b/net/rds/ib_rdma.c
-@@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
- 	struct rds_ib_device *rds_ibdev;
- 	struct rds_ib_mr *ibmr = NULL;
- 	struct rds_ib_connection *ic = NULL;
-+	struct rdma_cm_id *i_cm_id;
- 	int ret;
- 
- 	rds_ibdev = rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
-@@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
- 
- 	if (conn) {
- 		ic = conn->c_transport_data;
--		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
-+		/* One snapshot: the teardown can clear ic->i_cm_id between
-+		 * two loads of it.
-+		 */
-+		i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
-+		if (!i_cm_id || !i_cm_id->qp) {
- 			ret = -ENODEV;
- 			goto out;
- 		}
+mainline en7581.dtsi does not have an NPU node yet, so there is no DTS
+change here; boards using the WLAN offload need a 16 MiB pool, others
+only need the mailbox (1 MiB is plenty).
+
+Tools: patch 1 was originally written with Codex and patch 3 with
+Cursor; patch 2 was written with Claude (Anthropic), which was also
+used to rebase patches 1 and 3 onto net-next, rewrite their commit
+messages and prepare the changes since the RFC.
+
+Changes since RFC [3]:
+- dt-bindings: allow the dma region without the optional ba region in
+  the WLAN layout (Sashiko review)
+- npu: move the dma pool setup into airoha_npu_reserve_mem_region()
+  together with the firmware region lookup (Lorenzo)
+- npu: airoha_npu_send_msg() no longer copies the reply back; the only
+  SET caller that reads it, airoha_npu_ppe_stats_setup(), asks for it
+  explicitly (Lorenzo)
+
+[1] https://lore.kernel.org/r/atCRsquzA1UxSpCc@mediatek.com
+[2] https://lore.kernel.org/r/20260809152813.585797-1-pawlik.dan@gmail.com
+[3] https://lore.kernel.org/r/20261024154150.45733-1-gilroyscott1970@gmail.com
+
+Chris Scott (1):
+  net: airoha: npu: attach a coherent pool in the NPU window
+
+Daniel Pawlik (2):
+  dt-bindings: net: airoha: npu: add DMA pool memory region
+  net: airoha: npu: use coherent memory for mailbox messages
+
+ .../bindings/net/airoha,en7581-npu.yaml       | 41 +++++---
+ drivers/net/ethernet/airoha/airoha_npu.c      | 97 +++++++++++++++----
+ include/linux/soc/airoha/airoha_offload.h     |  3 +
+ 3 files changed, 107 insertions(+), 34 deletions(-)
+
+
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
 -- 
-2.34.1
+2.53.0
 
