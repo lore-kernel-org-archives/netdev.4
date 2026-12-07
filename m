@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629887;
-	b=uX80mDSOqUhIa+NuxsMjKRIR8KANtZIbEYrnf5JauGph1SacT+XCEUqzpARdkFQl0zjE
-	 WegaVnU9V3GKhABa5BckXIEVgvqtxCBJ5kzUQqzUr4wjGFnqt9kJCS2TkF3JN3rXMKa6e
-	 FT+n205zqNllhjsdCrmokH2LIy8Mn8N009NUUkAAtvPVX10v4BlzsGJ0EoTlWAe26FNno
-	 /keE6UYaSKmBDw1c2DjFAJgdxD/Lt0qNjkjUkXEi2dgTJ/6RVxN3ZorXv62/XGfXip4q4
-	 ntkwYQ6qtLiGtfto27WrgmF0kL6AdIjxlXC96bmy4JUrTWrstUMs0QlnMulBWs586Zw==
+	t=1796629893;
+	b=JSqLbl9cw4t6mYObb9HTlE87VekGdl5blsB2aBjIalE48F2+E08eS9/j7FndwJq2bDg+
+	 M/HoHMjFCdF3QoeNpbNwRGdSMaHeId2lafD0RB/pjeAmQlFnyabFYQ4SAgCJ0zj6jL+/u
+	 n0NkkubeLS9ocUoY5m9To8Tn3NBAZaaSK5v+aKXAbSjn2fkoq171o6w4ohXt14h9jl5wx
+	 N6C7Ut7Cg5eySAyJU9xn6yMZp1pRce5ZjKdP6Huwgn3gdbim0NO0mT9WBOiIpgLcxcHRD
+	 OczalCDhvtgIpKizRa440PudfNZrWyNuq3rD5AzEsLL6zP1xKsa8oLFyzt3PA3GDX6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629893;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=Q8svqpqPr8bxHx1idxYow6cEjsqt26ul0as5Zm4CltA=;
-	b=5G9KpUaV7LFEzu1bzmXILzLXhXa15YL/Uv0p3LRKG9pfFyOzTd7PNh/iIiw0MVByaUHV
-	 p5GIyEwo3BnQGGnuVuBnrgir9qVbfQVabgPNkKEdaHrR5dAxk2ANsq66SL5W1IQoEw3jB
-	 sVoWCBy1D0qTGOrWinRS+WQ24aS4TwaHbmB0iAhd+Jyntnn5ZLG9PKFPYV1L8UlMHZbin
-	 l237BNMkYqwNji2wc6Wl+hMg70J6xTi5MprG7dhO6+5qj1NxzM8KmMUlhBLQwtKDoNdwT
-	 8sdS33K5qIcL5CJaC8FBV9U1q2plhYyFoKZ1FfenVx1m2YIHg79LV2sLJ6fsuw0XYTw==
+	bh=pH0C6TwCzkqHiM0QbGKH5tR9k5zlW7cx1ECSNQAMXVM=;
+	b=Yh01NuCu9gwHXT/b99oHxHfzcDBeZ6zcBekFZYTNQKBgcd7x2qJYQ9F25P5xRKhz+Z6z
+	 xmNNNaoaVcg2bBYmWyiej4+0bpFo+a3KlJY5PqpIIrLVlkOixAsl3UkoDZ80H8jYsSqXM
+	 DXsnutiCHMLMX0qBdN1Cm5k5cJMI0xKjmpgm/ovcHlDX7oCoyrRwqn+/eVvLXvb9eEtRz
+	 AY4AMdLmt7NSC05Zo1Dmk+FebAsEiB4EaAD4C6G9UsxMhbF3Jk4KxThcxurqBtACYtGjW
+	 zEG1it+LTzV1/68hew5gbOB5PRJ5QGQQV2lArTgz3s3IZz69846ywpoFJa/RW74w/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="EMq/GvP1";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="HTfA8/Qt";
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65AE606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B65AE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E71606A326
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E71606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EMq/GvP1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HTfA8/Qt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796629886;
+	s=mimecast20190719; t=1796629893;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Q8svqpqPr8bxHx1idxYow6cEjsqt26ul0as5Zm4CltA=;
-	b=EMq/GvP1asWWNYpikRpE17U0E163EjxEIdxLNF5Al5iSs9GXoPtmfhapExo63c4+6rhcYl
-	5VDH2po4JcasUKGmvruPgDE0TGf1TSWaakj0AvwBXKqf8BLBlN58pAxI3S6HvUPOGQ5wlH
-	PLofIf05ct90XJVaSlHUgAkF4fz//30=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=pH0C6TwCzkqHiM0QbGKH5tR9k5zlW7cx1ECSNQAMXVM=;
+	b=HTfA8/QtUc1dSdIJbWHJuHlZGtwNZ74BpR33mA0gy4DSJaGGT+mjkH8DwLBv9XyXC9Pdf6
+	IUaUm4Dhp0VCj/Vxj/lXsmegPz3va/45If5YXcbw9ayB3qFZUcm3TQ8aHhroeGIdOCasYi
+	0+RE7+7pCiDXkfoMP2hUgKIWz040/6w=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-rSP-9zDHOjWH37JFQZTiKQ-1; Mon,
- 7 Dec 2026 07:51:21 +0000
-X-MC-Unique: rSP-9zDHOjWH37JFQZTiKQ-1
-X-Mimecast-MFC-AGG-ID: rSP-9zDHOjWH37JFQZTiKQ_1796629879
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-39-J0Xh4l6GMlu1_TII3RHsnw-1; Mon,
+ 7 Dec 2026 07:51:27 +0000
+X-MC-Unique: J0Xh4l6GMlu1_TII3RHsnw-1
+X-Mimecast-MFC-AGG-ID: J0Xh4l6GMlu1_TII3RHsnw_1796629884
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8F1A71955DC0;
-	Mon,  7 Dec 2026 07:51:18 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3A62C1955BFE;
+	Mon,  7 Dec 2026 07:51:24 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8AFF218011F0;
-	Mon,  7 Dec 2026 07:51:12 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 089C318011F1;
+	Mon,  7 Dec 2026 07:51:18 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -80,11 +80,11 @@ Cc: Petr Oros <poros@redhat.com>,
 	pabeni@redhat.com,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v6 02/14] selftests: dpll: add test library and device lifecycle tests
-Date: Mon,  7 Dec 2026 08:51:00 +0100
-Message-ID: <20261207075109.961071-1-poros@redhat.com>
-In-Reply-To: <179631216428.3146.5011387728926987110@kernel.org>
-References: <20261202153223.2725780-3-poros@redhat.com> <179631216428.3146.5011387728926987110@kernel.org>
+Subject: Re: [PATCH net-next v6 03/14] dpll: dpllsim: Add configurable pins
+Date: Mon,  7 Dec 2026 08:51:01 +0100
+Message-ID: <20261207075109.961071-2-poros@redhat.com>
+In-Reply-To: <179631216590.3146.3449157327076348594@kernel.org>
+References: <20261202153223.2725780-4-poros@redhat.com> <179631216590.3146.3449157327076348594@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,23 +97,10 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Thank you for the review. On the record of the last created device you
-are right. dpllsim_delete_device() left the name in
-DPLLSIM_CREATED_NAME, so the cleanup handler of a script could remove a
-directory someone else had created under the name of a device the run
-removed long before. In v7 the name is dropped once
-dpllsim_delete_device() reports the device deleted, whether it removed
-it or found it gone already. That also covers the early returns of
-dpllsim_create_device(), there is no name of a removed device left for
-them to keep. A device that could not be removed keeps its name, so
-that the cleanup handler tries again.
-
-On the run directory v7 takes both of your suggestions. An existing
-directory that is a symlink or belongs to another user is refused, and
-so is a symlink in place of the lock file, the script skips. The lock
-file is opened for appending, so nothing is truncated should the name
-lead elsewhere.
-
-The header of the stress script no longer points at descriptions the
-tests do not have.
+Thank you for the review. You are right about the comment, and I agree
+with the analysis that nothing races. In v7 the comment says that what
+follows it is guarded by dev->lock while the pin is registered and that
+dpllsim_pin_reset() writes it without the lock before that, when no
+callback of the pin can run. The fields the later patches add follow
+under the same comment, so it covers them as well.
 
