@@ -1,106 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674270;
-	b=PyUSVAPO8VcPo1eTHwDaVcDIHQEFA4+7OkBrxmfNP2dEoYESSTEeKhNPhSlef6RZJoRG
-	 lTjf/iQ3oqqxIGhFakZVE6QAbHhJ0E5g3Gb8fvOqvZp63pawPi60TjeqFdz32nBIcBcNC
-	 tYlFvNIx9rYaU8WIevg+0/SZ4nPLMn/Il01UduNSVC6ErJe9wLU1r9wogHDBO5AJu4oqM
-	 j7RMMpJbsq2YXI0hkq/BxoBLXXRZwvbvns66EiOijM1DYT3rRj5kaFveFa8fdvadj8vXJ
-	 HImhSzJu3MP5xBaSil0LmBYq50B2x+OIXFue2WoOcuv6sxcKRkMiZwNN1Iqp5v1p6TQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674270;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796674450;
+	b=NaAW8zMhoyTeJa0Tzd97Zjb9o6Xc//gWdnhYcx4Pyi90S2aFW0h9aZ/OfJspPDPFXwtu
+	 AaoSK1RibpZIGkDveSG1NmqMdGmq/TEZyxXzyruru0M17EbhBbXXlcRJ5oSnhVa01MASx
+	 m9MjzaLuDJHkTRyiPpZJFiLrdPC6SoNP06OAdvvvsSLSVhVBRnQejqoYJ311p3TkGk70+
+	 gxgwv4Un2HUeyW2fcRofKVe3NevhdXpIZCGV/KzfGf6F0gngNfc7HfmghdHPAWnG5q55C
+	 66EBLSkjsQXldzpUg5OPtXR7630rkerh5Ttzt0/FC/LlzRqBLWz+xOchxtoTSD4LMyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=w52G6/weaDNE5idOXW8NT1LxbUyqqngBKk3LwrxsAuw=;
-	b=LlY59DtF7u7toWQJ2YUliT5YtKxhtQxGhaq7vaytdISRMK92So+Cve02Kur+L+surSpL
-	 XRXMjTylg/TAJuYJ/RgMJHVaVKOhfajUMK2yvRGpozRG2VLSQi58QgKezjt6WwcacVMQw
-	 ixtI8jZxIoyAiLWwaJj6s5IXp8Z5EsqWPTO7ZzfPffbYSZMCSjSplS4Wp3SoG6Ji0v/P5
-	 JqKwDsYdemZZfCQoyCxfwjyxPR6as/I9WlrfJt/12si97pW1cKCRPvG8twIJOp5x5tSeA
-	 K4kMD7Zu37PPstxF27gE1KBY+A1iZSz5TVKMwXPr31+Zl/7yCdfP+WQ5K4QiCnLG5Ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=emPKkzEh;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=yG+WJPUxVdz6qwH/HCREfyZiKi8WZoo/lf9XA7yszuY=;
+	b=y3Av22oIDu3POhKR38U3b7F9a9OLLFqqKlx5iQxahfudNXmv6BX+RhR1mLNHDdyw7Kj4
+	 6/1myrS3h8c+C9gbpfc+q3/g4dCaIK5PUjUZI/zAcvYCOApyoj1XTSRZPV5GxYqmYOS7O
+	 N92iRIRitnOIq9MwnEWZ3CMe1yarKKXKgDcr564tbWkPD9oQu4OUqjuqPVbgG1e1i2Y01
+	 uIyF/qnkPoCRTqruu+IK3Z7YRqYUySILB/FZo5fLkNE3C58TrxjtKgyUOvwigUngteBDh
+	 Uu4jb5BrnSpb8Jc29U/eqAHmBV/RLiqYdFLTYGnooiUHoWTmLbfuDrCKTLELdHI/UFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b="CzPj/5mE";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B53606A684
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B53606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91E2606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:14:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=emPKkzEh
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03920c477so33239675ad.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:11:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=CzPj/5mE
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so2480274b6e.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:14:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796674449; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AMknyHh94Vs6Sy4tk6yBqsB1+o1R90iwsue7zkhSCaNk/vRkax83+9uGs95wMkbMCa
+         0LrvnJxF65BTm3AD5lrhRBR5aaxVvODcKkdlNgi4p4/YMLo6NEZ+uWtY/Cpi20b5DdKg
+         M430mZ7xmWiLm4fcFzw4JMYC4wHdDA4rPTewv2xvZgn3Zk8FTpMNQt6GVfeBxTv5mj7n
+         aKeOD+Hb81lMkfV5tLZmkTSYuOHERmUovUaDKxsRKOBHTkHjLMvL2lig+uLgKtPC92eg
+         XiivFODGhtUDfrAnaxQ2Pd4BxQ0bn5YY3r3xYLgL13jeB7ceZfY48PO+k19Syjm/gN+l
+         CN2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=yG+WJPUxVdz6qwH/HCREfyZiKi8WZoo/lf9XA7yszuY=;
+        fh=m0kKenaKPtBt+736ncEAsxaDQVSxx0FooHIyJ9GZ6lw=;
+        b=owfjTYAwDk6H40JnYX5UgI75ccZmBN+k2stfa17XDHLer6X+oiFa+BHUbFcJgYupAu
+         W3g68eSdE4IfOz1RvAjZIXiTSw/fGD9AO3skwqUYEcIbR2JfLM7POyGyKeBuq8BhpiO4
+         Cg4IgM61DTqt/BzjHoBjibMvgaNShHQ1Ci2lBUG8qyrJZDFNpOPPyFZNQeDDEYIPBMww
+         RfAMK19qp7KcxsrQHZGvwHvyYR5nzGWTTYQNInmGNxRtE3+1USbxUC5uVGHkuSzO3NPn
+         Trqb2Zvi0sdhj7hgik28+7QNLFTXwainXN8Gv/v24/L/U588NW65L0B6Pcp61YQNib/q
+         VH9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796674269; x=1797279069; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=ikotaslabs.com; s=google; t=1796674449; x=1797279249; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w52G6/weaDNE5idOXW8NT1LxbUyqqngBKk3LwrxsAuw=;
-        b=emPKkzEhbp6fkm2a6aWTBj2eLKEql4R10hst+8gXnFBXm7maY9SiNdAioZ0jEMtgGL
-         z3vOHsLk7pUAZ/atx90k0re+ppa7KsI01KdiPwXDvJWwGjvo5aHTj9AZyw6Qd4PSGBNv
-         UPs1KIwgGvTbcRXAa6YRI5t5GLxrV/ddeYFgINxv2aN1iMfZ7v7j/jOiRq+riHLppHFj
-         /kzpRJjkYTaDpoZclg5MHb7fmuEouUaP4NSM9zQv5ktKbTjzGoBRYeeZJ0zP0L9gCIoh
-         TkXJHqzo74thd6+SxNVCPHp550Wu/0ZYIPS51SjSneJAErEdjyGoads2GkcTH16ph3Vg
-         +znQ==
+        bh=yG+WJPUxVdz6qwH/HCREfyZiKi8WZoo/lf9XA7yszuY=;
+        b=CzPj/5mE4I9bdnI5NHwQUCDLMg+KqjVnaywUa/GSogw5e3eMgH9J2V9Qj55EYuyyA8
+         Z8gunhJFR0DXSyfMUIS2oBiboCt5DwaPsc8ciFULJ4eMRo5HCxh6r+MKbhXwGhweiWv+
+         +Lbgg1AdAsSx5PAzfWxXarq7Aip/XCadQmLYWUCrkK1mnjJa8q3OIni8pF6nxuVsx8Vv
+         CAYNzrcCWdia548Akl6odqazBVe6Dxq9xcT9nOj+lNVdi37P0TDmZlTBW5np9kkDlo7b
+         9OMM18HWcdsZlg2Yhudah6qKUcnwuta76H3cLzzmqveU+WDjRXKsMQKELnFDHFcp3VSE
+         jt1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674269; x=1797279069;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w52G6/weaDNE5idOXW8NT1LxbUyqqngBKk3LwrxsAuw=;
-        b=DoocqkpZkPpM49nrUzgdBEsdz+gJOXySFFyDNq7dBfsM/yFgn7YBDxLWa6OROVsf26
-         yoZupezsOfGdaKEwnTITMHUo3cOWf99lU4OR/Jbc6yB4KWgM+Kl9+MNLIDUVFpMeBM6Q
-         IBcgxwsBfEd85jRqrN0OOEhHXYT79JmyqTw5axefbY866/UU5jxYTozmowVHu+ZFpiOv
-         SCab44XGXe9k1dRw0w+RVN965y1cJnmS+PxU3VhTjKBtHluuH8XvFWLs3XOMed0XuDUf
-         Adc4wp2TCi3cJtYoN18UVwEeQda1J0E1bHZ+j7/FB3bJjntYJdW7PAB9QGh9VBwhJ26/
-         efUA==
-X-Forwarded-Encrypted: i=1; AL+hErFUNqUyGI+xg1dVU6AhRY0LCK4xdqhRqMT0uT1zMVkihjYXcPnG4PouvcW4s8kJ/Y5HtVpq6Ag=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvvVsH3qQPjYfkB8yzPnBz7YjIrQx5QDQWMo8GAwAuj7J+PCk2
-	xKz9c+ed9UkAo/1jG9QybJjiAhyKAq14mNG89PpcCM6vcAF5b2FV/dgUcC2Bx8F7ELk=
-X-Gm-Gg: AZFdTZfoICkV1LJqIo5TDBPeTJn7aKmsHg9Kp+tetwuESGoyMmPrbE29PVwo3tYaspD
-	adFUBmRtHhQCUyEUImwO6sNJ6GKwhvcP/rXme3+uKpg9l2NVAvmOvpkaYlSM9jTL/QpT4wChELA
-	LN0E22TS0YFRxnr5nWk0ZHEqMrYXQgu+LFUTSimarVsB3g6IGuahbbnzkgyrM8wljWxugls1wnn
-	X9smDBPQO/jpzgvLXfdHZ2XsM79KcZP3Iqh5WUDXHP8K0QFxOQkdpY+OcDj2eZl/cpVSHb11dQ9
-	UbsjwTpzX2jpELOYeWoo0gm77FaSETdLYPRUejTlGMc889C3sOcnJwPe1dJTZx2sWOklSoGJvLE
-	1lxDi12VdIF9Q2RZ6mOmGeN0WyeP52EEXz48y5b232NXDq2YqchPy1pP6i16t7ukNx9YCEiP/bc
-	ffnk1Ka+sPePAlhtUWGQhDrHWHMe1mfK4J0WxEYv6PeN9t7kQDvdZJSW6kYUl6tJK2pC/LT1C/F
-	CAOOR9nRiWGeHEGwbEkat+vDg/hj9PTXoADU1tSHnFalZMd3ONkQFV7t1qw4OtyktrrXujtb/q/
-	WgLcprcJkrbPogqz4Z2ZZvAffODYUWS3i8KI3aPDJA==
-X-Received: by 2002:a17:902:ce07:b0:2f0:5bc6:6bc8 with SMTP id d9443c01a7336-2f1ba16f8b1mr109517295ad.25.1796674269574;
-        Mon, 07 Dec 2026 12:11:09 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5a::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3d69aa6b1sm15355945ad.24.2026.12.07.12.11.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:11:09 -0800 (PST)
-Date: Mon, 7 Dec 2026 12:11:08 -0800
-From: Joe Damato <joe@dama.to>
-To: Michael Chan <michael.chan@broadcom.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, bjorn@kernel.org
-Subject: Re: [PATCH net] bnxt_en: Fix NIC lockup caused by stale NQ consumer
- index
-Message-ID: <axcS3PIG2NJuo/8H@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Michael Chan <michael.chan@broadcom.com>,
-	netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, bjorn@kernel.org
-References: <20261204200334.2294555-1-joe@dama.to>
- <179650142046.3148.16138117899076184982@kernel.org>
- <axb7NUUCq8cjf/BG@devvm20253.cco0.facebook.com>
- <CACKFLi=kCau+yvw9aSoEwyCYbbDG9bgCKSWRnJPSEAujg-ZxHA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796674449; x=1797279249;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yG+WJPUxVdz6qwH/HCREfyZiKi8WZoo/lf9XA7yszuY=;
+        b=YyZixbT1fJ9J/ZlQb+vv2JzMbY+Mw8rl25k9ElmqSMA0KcXcH5pJScU9D9Eu/B6afR
+         IYNOMwTkknTkHgDpn58P1rDNyD5tSM6FT8EZ0m+KmvI8kQBHfHUKC4j8kZ1K/4uPh28F
+         bNwKrWhnaDdCj1Q+f03sBI5EUb9Yux+K9drTkEOQPXXjDmLTxHKpqKb7CmV0Y/A3V4tj
+         Ut4+8CNKzGfY2ryq1h0UGcDnp4QZovehgK5sL/+jSckfAGcierOKAJx8PipgAB9f78Fs
+         EG7geX9FMfLNwz+2UUwERxXMLPNn4M4ykLWGxCmgTNO461SYKffHAYrOJbMkgoC2uKqY
+         BDZw==
+X-Forwarded-Encrypted: i=1; AL+hErGiBRnOe/KL7+brw86dgjW8i7YwZWFUsS/crCYsmGOO2dnY0Yz662QVk1RtUsZg4ceTQF0Nt7Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fEUhPcrR9522qQcQ8kYza9RgEIk+nJnILetBE5hpNwuV2xEDS
+	FjEAXDPesxC9HefoHfwtQonCiozZ3ZERIsGS9JSq6a90AHAy41oc30Qq+mk85qxFpDFukK6/lHv
+	ldtAW2NdKGUK68cr/EPsakB+rHyrwu35RDI3QhqiTldE=
+X-Gm-Gg: AZFdTZcCVjlzaAADx4LLUyfmXVIh6kR4MvM+gHskYzFkxEFcZJwV1p1E5cvrfZxNMog
+	fNn0IzpzDyr6Ot5/d7oS5CSYEKphVKu0rJo5kVyUqaD0lYLiJJa1jP7cs+yf5X7Z7qRTum02yC6
+	4MAoMt4aln0a66oyT79KOVgNqFwS3YQhegzahvpHlkDSoawejbdqjGu3HzT5Qc3eXbQj0eGTJEa
+	dlIu/5PCmPWxDzGepaUOWctJvY62yknw/Uu9F6XEXtpWB5yEbaBvPeKvRHLLyL4SFfNrmxYx/MO
+	8s2Aqhos0J2eapKHxt6HrCcWjkLTuqk3gdCkcaYNR5ti70mdh5qYDv34PwAHTeZExMOwp/z0u69
+	iE2X2xByjjcdihKKTKIj8XHrzOT4YM4WbE2UBqbGmsHb8qtwmXRBX+Wk3IvBWQoF3YnqF5vtBIB
+	o3gQmMn2ZWkbZUYaFzLHEE5OWpiaDqAUs+PtsQGtKQjM+VoLF14ad5RzaIr7Peax4afgC5Op5ve
+	QU2hdWNgtuLPG5RrDKsM566dXxGuV3qvA==
+X-Received: by 2002:a05:6808:30a9:b0:577:2255:61b5 with SMTP id
+ 5614622812f47-57f2071b53dmr10680074b6e.30.1796674448944; Mon, 07 Dec 2026
+ 12:14:08 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 14:14:08 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 14:14:03 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,75 +109,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CACKFLi=kCau+yvw9aSoEwyCYbbDG9bgCKSWRnJPSEAujg-ZxHA@mail.gmail.com>
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 7 Dec 2026 12:13:57 -0800
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+In-Reply-To: <axcF9lQeP3CMkhe6@devvm29614.prn0.facebook.com>
+References: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+ <179640224249.3305.2809250812772533091@kernel.org> <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
+ <axcF9lQeP3CMkhe6@devvm29614.prn0.facebook.com>
+Date: Mon, 7 Dec 2026 14:14:08 -0600
+X-Gm-Features: Aa3M54rgQcAss89oE73ghJuU87LNhqz-bUDdDcwckX_4Zibl-h_D6rAqyeZs71g
+Message-ID: <CAN2NGG5VFcWfZ784KkdH8RRmzumwBVLWxs1by_Hs2FUEwUPbew@mail.gmail.com>
+Subject: Re: [PATCH net] vsock: avoid narrowing the receive queue length to int
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: netdev-bot+sinfo@kernel.org, sgarzare@redhat.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 11:45:43AM -0800, Michael Chan wrote:
-> On Mon, Dec 7, 2026 at 10:30 AM Joe Damato <joe@dama.to> wrote:
-> >
-> > On Sat, Dec 05, 2026 at 08:10:20PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > > [Severity: High]
-> > > Does this new branch also run from netpoll? If so, can it leave the NQ
-> > > disarmed with nothing left to re-arm it?
-> > >
-> > > poll_one_napi() in net/core/netpoll.c sets NAPI_STATE_NPSVC and calls
-> > > napi->poll(napi, 0) for every NAPI on dev->napi_list. That includes
-> > > idle ones whose NQ is armed in hardware. It never sets
-> > > NAPI_STATE_SCHED, and it does not schedule the NAPI afterwards.
-> > >
-> > > With budget == 0, bnxt_poll_p5() never takes the budget exhaustion
-> > > break, and __bnxt_poll_work() does not set has_more_work. Suppose an NQE
-> > > is already visible, for example a TX completion for netconsole output
-> > > that landed before the MSI-X fired. Then raw_cons advances, nq_moved
-> > > is true, the loop falls into the !NQ_CMP_VALID() path, and it calls
-> > > napi_complete_done(). That returns false right away because
-> > > NAPIF_STATE_NPSVC is set, with no reschedule and no timer.
-> > >
-> > > The new else branch then writes BNXT_DB_NQ_P5(), i.e. DBR_TYPE_NQ.
-> > > bnxt_disable_int() and bnxt_queue_stop() use the same doorbell, through
-> > > bnxt_db_nq(), to mask the NQ on P5 chips.
-> > >
-> > > When poll_one_napi() clears NPSVC and returns, the NAPI is not
-> > > scheduled, no deferral timer is pending, and the NQ is no longer
-> > > armed. RX, TX completions and, on ring 0, HWRM async events on that NQ
-> > > would then stall until the TX watchdog resets the device.
-> > >
-> > > Before this patch nothing was written on this path, so an armed NQ
-> > > stayed armed. The comment above the write also assumes the NAPI stays
-> > > scheduled, which is not true for netpoll.
-> > >
-> > > The legacy bnxt_poll() handles this case explicitly: it re-arms with
-> > > BNXT_DB_CQ_ARM() when budget is 0. Should bnxt_poll_p5() do something
-> > > similar? For example, it could issue BNXT_DB_NQ_ARM_P5() when budget is
-> > > 0. Or it could avoid calling napi_complete_done() for budget == 0
-> > > altogether, as Documentation/networking/napi.rst asks.
-> >
-> > I think the above might apply for Björn's patch which was just applied [1],
-> > but I could be wrong (added Björn to the CC list just incase).
-> >
-> > Maybe Broadcom can help: does a P5 DBR_TYPE_NQ write cancel an interrupt
-> > that's pending but not yet sent?
-> 
-> Yes, I think Sashiko is right.  BNXT_DB_NQ_P5() will disable the NQ
-> interrupt.  So netpoll can leave interrupts disabled forever.
+Hi Bobby,
 
-Thanks for checking.
+> Would it be possible to add a test for this in vsock_test?
 
-Maybe something like this might work? If you think so, too, I'll send a patch
-to net as a fixes for Björn's patch.
+Yes. Since it needs ~2 GiB of memory, how about making it opt-in?
+If that sounds good, I'll add it.
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 9f8ceca047f7..9f16d71caad1 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3427,7 +3427,10 @@ static int bnxt_poll_p5(struct napi_struct *napi, int budget)
- 				cpr->cp_raw_cons = raw_cons;
- 				BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
- 			}
--			if (napi_complete_done(napi, work_done))
-+			if (!budget || napi_complete_done(napi, work_done))
- 				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
- 						  cpr->cp_raw_cons);
- 			goto poll_done;
+> Possibly an SIOCINQ test too?
+
+Yes. I can add that too using the same setup to check that SIOCINQ
+reports INT_MAX with the separate fix.
+
+Thanks,
+Ryosuke
