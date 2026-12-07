@@ -1,58 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.181.193.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652294;
-	b=JcbDm3cgIyzCHLM9eXzDtBdASfASxQFHqu3o+gZ/gDdJUb/doCkz4rqL7p6zBibVL2Yh
-	 1tMa0mLFb10+UjQne1g4VHr5HrBob7qYPRk2i7TQ40AFFdBtlC1mngZ7IrNJlQrVBVVDS
-	 0A+S0tNqT+V7MQ0TPhwYXW/w6VR2mFo887GMOE9diwFFeALaB8JEtNtC96YKzOOiyQPSL
-	 O+eEYY79DYfbr1tLiI4qogFKW9WtT8j4Eqzdhk9qv7V78o6asX2hTcELA9QPzHZsyhO9P
-	 QoShN9PzUerkrEXjCUoX+dIx+FTcEpyAKLH67U04Q0qJ6teyO45jXva46MNgiQxeXQg==
+	t=1796652488;
+	b=sfS6DjZFZmAsqOhiGSFMOVsxOxzjUZF1BUguwgmnMQzneLjfANHOIUuxUSiU5YFOIlML
+	 BxPkQ6nIP+SytpHTfLC2MEWWr91C1AOdKyz+RhuFmTupce3uXfcfpE7ZEAyIeEu7iecsh
+	 oimnxzyCbILJ3So6WFWpCv5+d2hL75sG8+AT7cRfO3CrpO5WEYDCtvAGbkqdKSw00TSPg
+	 OA19bM91daf5ZqnS4CQa1IHxfVjMX2ad+1wyq9TJ3WxuPw5HHmW2Mjje6I4uDmBpQpnwa
+	 WHX2GCQbu1xx2zbOQg0aFi1wM/wx/ny/2LBsoyWWU7OdH4fLooVx5VXUzYhai1BPmYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652294;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1tBFfeoaKQ9FKIiRS8WkbJjU6fJM/kIGMZ0I2zSYsT8=;
-	b=P4QBjtT/c3Q8yt8eVN3++I7F9pmm2HGpeUQCP7kiTfdsERl2q9YQREiNmcWRU1g9Xrtg
-	 ZEgF2+xx3Ntc5FlwiJqRbmt2SBYx5GEMq/qsUgerswwvS3TtHHxBLhw9kEQJrPgXFrUSS
-	 3AN6fLApz5f+DKDgkazolNfYW0p7Ikwfbv4vFLWnTgf07Lzkj5dUyYVn1W2brpEfueTYt
-	 NZjlphAExq1sEU/wRxNJNkzRIgD1uK0JSKz1jig++By0XSb9yQPd/68hMH5Nzds3EF3vh
-	 OxFv8OPP0yCp2DmVOZmJ05/+bXmAIG73V/Gp+WXELhdGvduzcWS1Etg+XmOrvQMSo3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652488;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Ru8a8MJPdYLeI9oocRAFKrSZirJOt6i3IjLkuGiW5fM=;
+	b=muk2RNZC94ClVOqeGCemGp0ctpcluzmwElmeysqv8jQjMZ9ICSeWJ94eLcRn21GAi/r8
+	 +GNcc2kwc/DLXiVjlJm+N/GBJI3wpILeLMJjDkwbeMymF870hG8Yzsr9I+l8thpN6NGga
+	 eirjkbflQOUTUikDK6b47FmnR2tvtsCtEn/E7ZF3AZWQ2p7jBsz11wSwQmT4mQsmvmZbB
+	 VgvIEY2xQoREKITxoiEXCz4FiJPFu89W9ea14FdAUpNYJ0NAJQampA0peIQT99cZoXMum
+	 1pe45rRtP0kXxThm9/sFmdjk5yLEwkLaHkKCqFcMDRmR+Qunv12QF4/ff0KC0uOerMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKsOhuP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=auroraos.dev;
+	spf=(null) smtp.mailfrom=auroraos.dev;
+	arc=none smtp.remote-ip=95.181.193.9
+Received: from mail.auroraos.dev (unknown [95.181.193.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8366C606A68D;
-	Mon,  7 Dec 2026 14:04:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKsOhuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142A01F00936;
-	Mon,  7 Dec 2026 14:04:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652294;
-	bh=1tBFfeoaKQ9FKIiRS8WkbJjU6fJM/kIGMZ0I2zSYsT8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VYKsOhuPSVExjf/8wOvu2WOYdwvP/0jgE0uq6HGueBjXoEuj4U1oDF/2L0kIXt7FO
-	 W981Rt5hkn9OW3ZTFCrBaxly0Jfawwe4qis9HL8qEhpokuwY0fzsOV5WN3JBkn2m/Q
-	 hB+OxpWLvoZU3vFeafl6I61fOrgGIbMyrFS+qLUjudkbu/UML7y4RQIk6uFhZSyIId
-	 7mYYb7anHs+LyBLHL1+EOuhQB+fInSFau1x+OVLMl+1MeyW9NtVTyWjlx8YeXgcrI9
-	 g3Thf9t9qgDRM95gN2WOvJrso9dKjEA8VXtTLpnLvy00HNhpCp2vdVAvSB8u9wHq5o
-	 h8Ej9/1Kb48FQ==
-Date: Mon, 7 Dec 2026 14:04:49 +0000
-From: Simon Horman <horms@kernel.org>
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Subject: Re: [PATCH net] netlabel: fix a race in
- netlbl_unlhsh_condremove_iface()
-Message-ID: <20261207140449.GJ192805@horms.kernel.org>
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01ED4606A31F;
+	Mon,  7 Dec 2026 14:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01ED4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=auroraos.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=auroraos.dev
+Received: from [192.168.2.104] (91.78.12.19) by exch16.corp.auroraos.dev
+ (10.189.209.38) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1847.3; Mon, 7 Dec 2026
+ 17:07:58 +0300
+Message-ID: <9eb5ddb0-4969-47b7-97cb-9e3c6d4b8320@auroraos.dev>
+Date: Mon, 7 Dec 2026 17:07:55 +0300
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,37 +45,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: usb: replace GPLv2 license headers with
+ SPDX-License-Identifier
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, Jakub Kicinski
+	<kuba@kernel.org>, Peter Korsgaard <peter@korsgaard.com>, Simon Horman
+	<horms@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
+	<andrew@lunn.ch>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	<linux-usb@vger.kernel.org>, <netdev@vger.kernel.org>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>
+References: <20261206221614.307652-1-enelsonmoore@gmail.com>
+Content-Language: en-US
+From: Sergey Shtylyov <s.shtylyov@auroraos.dev>
+In-Reply-To: <20261206221614.307652-1-enelsonmoore@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: exch16.corp.auroraos.dev (10.189.209.38) To
+ exch16.corp.auroraos.dev (10.189.209.38)
 
-On Fri, Nov 27, 2026 at 05:23:24PM +0800, Linkui Xiao wrote:
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
-> 
-> netlbl_unlhsh_condremove_iface() unlinks an interface entry and queues it
-> for freeing without checking ->valid, so it can do both a second time for
-> an entry that somebody else has already removed.
-> 
-> netlbl_unlhsh_remove() looks the entry up under RCU, drops the lock,
-> removes the address entry and only then calls condremove_iface().  If a
-> NETDEV_DOWN notifier runs in between it takes netlbl_unlhsh_lock, clears
-> ->valid and does list_del_rcu() plus call_rcu() on the same entry, and
-> nothing serialises the notifier against a STATICREMOVE doit, which only
-> holds genl_lock.  The second list_del_rcu() then dereferences the
-> LIST_POISON2 that the first one left in ->prev, and the second call_rcu()
-> queues an rcu_head that is already queued, so the entry is freed twice.
-> 
-> The default entry can hit the same thing without any notifier: smackfs
-> reaches netlbl_unlhsh_remove() through netlbl_cfg_unlbl_static_del() and
-> is not serialised against a concurrent STATICREMOVEDEF, so two callers can
-> each remove one address from the same entry and both find it empty.
-> 
-> Check ->valid before unlinking, the way netlbl_unlhsh_netdev_handler() and
-> netlbl_domhsh_remove_entry() already do.  Everything that invalidates an
-> entry does so under netlbl_unlhsh_lock, so the check is reliable.
-> 
-> Fixes: 8cc44579d1bd ("NetLabel: Introduce static network labels for unlabeled connections")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+On 12/7/26 1:15 AM, Ethan Nelson-Moore wrote:
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+> A few files in drivers/net/usb contain GPLv2 boilerplate text in
+> their header comments. Replace this text with SPDX-License-Identifier
+> comments.
+> 
+> These changes were largely scripted.
+> 
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+> ---
+>  drivers/net/usb/ch9200.c | 6 +-----
+>  drivers/net/usb/dm9601.c | 5 +----
+>  drivers/net/usb/sr9700.c | 5 +----
+>  drivers/net/usb/sr9800.c | 5 +----
+>  drivers/net/usb/sr9800.h | 5 +----
+>  5 files changed, 5 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/net/usb/ch9200.c b/drivers/net/usb/ch9200.c
+> index 5cd825f26420..b7aaab4c147d 100644
+> --- a/drivers/net/usb/ch9200.c
+> +++ b/drivers/net/usb/ch9200.c
+> @@ -1,10 +1,6 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+>  /*
+>   * USB 10M/100M ethernet adapter
+> - *
+> - * This file is licensed under the terms of the GNU General Public License
+> - * version 2. This program is licensed "as is" without any warranty of any
+> - * kind, whether express or implied
+> - *
+>   */
+> 
+>  #include <linux/kernel.h>
+
+   Please consider using --no-git-fallback with scripts/get_maintainer.pl --
+I don't see what do I have to do with this patch (other than sending couple
+patches for this driver earlier).
+
+[...]
+
+MBR, Sergey
 
