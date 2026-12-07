@@ -1,74 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796615494;
-	b=Ld2n9DS5WETl64WcT6zfQWDt2AygnAutbKu4K8Sxzh5Uwiny4C4PdcD2VgSblS2/hTe4
-	 D9uL9n9PxETJ/zJ+PojTT64asToIik6feN4zUPsNAxSi+oxHugBKPByKD0RxPZjCY+j3p
-	 A867HNKl5pjY4iZ3f9Y+2hC49V176q1WmL/mykfgTDNiP18g2CHWCk7Ep7LrFcCQU2BYa
-	 iy1V8chntNy5wSCA+aU8Mc/N+WttcGdYIVT/90ujp2H64eT5kjS5uXmWHYI0DNElGFonj
-	 /txZXagvA0zdpKgvIjRWKxkefskm3aJtCQRK47FmzIXeDvKmPAKejIU8yTFzT/d/I2w==
+	t=1796615556;
+	b=x7wGBle3YhBqIWFE1zTyeigOMCXpjQINmvzYJNu8AuWhDCUdVChAQu+Bni2XdCQ8+y4k
+	 yiSYrsGHsSXssQfm2Yc/8qIPZbeilXQ+z00tCLr+MhL/+n/Hc0eYarH+MfQEl8U2BlLRg
+	 ePXxE4VcWo2NZwNd6bOyt/NdpKRL9gWzJqOQcPq89wT24QeLnllwiBX4GoXNWVcqAsayH
+	 Oq/wNMouk2jIfOLPjc+hkXGEomRzqryyPLDft3CpWfr7rA9Vlt2fpJ79S/1ycv4HENZXH
+	 wLsK3xpunjqS3RnD2PbYXHkHNs+F9ooPS0fL5Cr9xSeeAu6U157TgNq5ctLE8T7Bg1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796615494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-	b=T19Tsy9NCnq1O7HwDxOA+MZJ0wv0W8bvArjwGDvnIkqcasZN08TEY3vpei6B/yuT9DSI
-	 OybcFugylNzKemq+0ggLde0KtBSU9WrhKQudlGRH7VVG+F18c36pJiBvactYVM/r44man
-	 z7dO659CTYhsYdSIYM2/pZcqci+ArFrm8rdg6iKbtGMjpMw2xzkKjUweeXNi8E/Zi9zrA
-	 dM3jF+ire6VocDz3E7vMh2EsJczRY0UEyPAYDqm4oVOgy24Suk/s0fM7JHPVySo1tsz35
-	 kHAdb1W5lFeUAFbWtHmdTFnGh9BrtEd6cUezl39SXxfFIzNgyIaZ6J4FF78UQNseayA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796615556;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=ls+gS9ALkyagJhLqN8kvBWadAPJapOHuUzCrFIr+xvk=;
+	b=yVwB0NmyB0oZsA6tI+ODXMsACzJAGpd3RgVAuOTBwRN1YRF6NgpBG8LVschrrgg4xAxv
+	 sU5k9VBUPQHGZ2dGQ2DhiOuVxpUQLPe1GqHz7ANGjcunbiuc3ZGkuetPqWLMyC09ojD2u
+	 v+ju5NxClWzLXqH13TTU2VR57A/wTCw6mLSl3U1fpjlqLn2fmp8M0wbfJ+bWh+ywf/QZZ
+	 2yquOkA92NySORm1VP88LLiEKQWaKFzOkZx7YqMGxfvuWPG683NIwGhBsUIZcghvWobAq
+	 t3c0sFVJbdXpVzXKNm3u3b/i1gjbCmirUTPltR/xHdl+1aHL569N8tt9LBSMXEy655Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="gs+p/ML+";
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MIPMEvWj;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F90606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F90606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C2F606A31D;
+	Mon,  7 Dec 2026 03:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C2F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gs+p/ML+
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949dc497896so299301485a.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 19:51:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796615493; x=1797220293; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-        b=gs+p/ML+3Jn2mKX94uzAgxR4aHwYeSkQTW/UXYK+4ZAWMbzxGCWY3U5u3gxg3MuvZK
-         ePU4Q4wyCWd1dhE6ko73yjyvjNfXwxwDeqLMnC8MqhbLlaJ6CfkLY+B8rCarMTVaQYwq
-         TtkIYpo1ZaXefdzfdr58NsosbY0+lsKtxgmeP5kKOdDfN0338OvsiitcdalNUDjTCqat
-         8RE8Ffe14uk4NGhkPlHsgYvbJtCmqn/9r5fVMmuDGFD+ECjWcqOmicN5LsConOmsQ3uW
-         1Poi0UuskgS2bsr0yeb6JdvILXsCd6A2BZW8dlCDSY/IJyvZwVoh7DPoWr1d66ihc7J9
-         HmpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796615493; x=1797220293;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GfIPvxXiTaYAC64wTPpeRU6wAjIEE8yzAoeJWfi1W5o=;
-        b=xMWOsSFaimalUTf6a3Z2ly42rKRrswArF+uLpWs999LafUPXZPSQ6y/ig3gF3rVWIj
-         BOhsntn2pWCynTrrpZDBOQnw/LdnToMTkNV2CugQtJtpELQjYkPezqYq9gt9ufIKPvwE
-         IJIrEATlPKcWZrAGMDd78LRmYXSdlXYZ2AG1AfuCozDXRW4wAMlOMbomcWKjBtrrKFxC
-         lit2ci5W8yjpqodZ7D3T82Y7wh8IzwYjjZBlLPzKZzzdKrNP4neZ5bIJUG4Md5mzyL5Q
-         CAe+nVG3m1azqzdhHYN2cn0qUyszUbfDezfkphrYFSFGtdKxktEDmTZqpf8rHrT26eEL
-         lSAA==
-X-Forwarded-Encrypted: i=1; AL+hErHlK/vv4Uh/a5p22L5yrasaftRpSQNuNeV7pnyqC5zSxWTUplh9GFOUmPfkNC191JOQvvXZ5TM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xZpqN+cjAqCEloRiyDXTl2fUloQUKGKDXyxpV31TbbHLYZMr6
-	FqHu/jfVODcfsf1GYYiDh07Q1nweQCMDrXESJZn46iKllvctSGqOK+NY8Pmm/0f3+LzOB29XsRG
-	BT/kVvwjmEQ==
-X-Received: from qkhb23.prod.google.com ([2002:a05:620a:4f7:b0:946:957c:ad24])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2607:b0:93e:78b7:fa4e
- with SMTP id af79cd13be357-94a827d84c2mr1298727585a.37.1796615493219; Sun, 06
- Dec 2026 19:51:33 -0800 (PST)
-Date: Sun, 06 Dec 2026 22:51:32 -0500
-In-Reply-To: <20261112075445.3555341-1-piyus@iiitd.ac.in>
+	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MIPMEvWj
+Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73SATY2243970;
+	Sun, 6 Dec 2026 19:52:14 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pfpt0220; bh=ls+gS9ALkyagJhLqN8kvBWa
+	dAPJapOHuUzCrFIr+xvk=; b=MIPMEvWjWaRu4p5LdJmjDlGp47G7ogR7oTHORiz
+	f509xPtQPZCkYgj54EhGIeLQgX40YT6B5xbDjNipoMQLwZBKHpYeSFx8pD69jXzv
+	h4JO0tM1Ru+3b8te/XfjeAXcSo14UewGghsCVilVq9iPFM7wUww6onEYHESSh04U
+	OdJXXCaYubiOD4muNa6zKbza+Y62qDpV9SwCRJGoXN4/+cRm+Tlkxg93Ybgm4N/g
+	bMLMlhT4L5EFCt/i8KiCKE0fDvLqbhWcv9ygw4c6sLjABsKmLqXFXUmh3E1mb5fd
+	qI1Dx1uPqvGYwj6Qf9+iIogaVy0BXxlft193ycWS4zEwsBQ==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jd48bsjrr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 06 Dec 2026 19:52:14 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Sun, 6 Dec 2026 19:52:13 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 6 Dec 2026 19:52:13 -0800
+Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
+	by maili.marvell.com (Postfix) with ESMTP id 2EBAD5B6927;
+	Sun,  6 Dec 2026 19:52:08 -0800 (PST)
+From: <nshettyj@marvell.com>
+To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: Rakesh Kudurumalla <rkudurumalla@marvell.com>,
+        Nitin Shetty J
+	<nshettyj@marvell.com>,
+        Sunil Goutham <sgoutham@marvell.com>,
+        "Ratheesh
+ Kannoth" <rkannoth@marvell.com>,
+        Geetha sowjanya <gakula@marvell.com>,
+        Subbaraya Sundeep <sbhatta@marvell.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, "Simon
+ Horman" <horms@kernel.org>
+Subject: [PATCH net v5] octeontx2-af: Fix BPID leaks in NIX backpressure enable/disable
+Date: Mon, 7 Dec 2026 09:22:20 +0530
+Message-ID: <20261207035221.1170815-1-nshettyj@marvell.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,144 +88,430 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261112075445.3555341-1-piyus@iiitd.ac.in>
-Message-ID: <willemb.24906a6726805@google.com>
-Subject: Re: [PATCH net] net/sched: act_csum: bound the IPv6 jumbo payload length
-From: willemb@google.com
-To: Piyus Kedia <piyus@iiitd.ac.in>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	netdev@vger.kernel.org
-Cc: davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-kernel@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>, 
-	Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-ORIG-GUID: FH4liJe6fHndAW8xDnPjUt_rX8ciUc6G
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwNyBTYWx0ZWRfXwbI1v90T9RA3
+ HnPMFjfhu/B5cRSwKLsjl0zEcqKqUXP6ADkV5oA/Zimi/ymcPmu69++kzXFqffmQmPiZrhuKYHv
+ 5XQu0kQPODozVMGgF9fkWoell1obYGo=
+X-Authority-Analysis: v=2.4 cv=DoDDa2/+ c=1 sm=1 tr=0 ts=6b162d6e cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=qit2iCtTFQkLgVSMPQTB:22 a=9R54UkLUAAAA:8 a=M5GUcnROAAAA:8
+ a=bBTJ0andApo_sZp8WhsA:9 a=YTcpBFlVQWkNscrzJ_Dz:22 a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-GUID: FH4liJe6fHndAW8xDnPjUt_rX8ciUc6G
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwNyBTYWx0ZWRfX2wCvJ1UFIs3Y
+ NSbWAIPbQQAduKTgH+MF7BYSP0OiyLaEzPl4u9snaVVS9cvi90owZxTAVFu5rk6++7453X2w9XT
+ YCD0Fm7Azpoj/67VZFxFl/+1bkheIM26Fkrf8takAopmuapvoWH6xBbq3iW+w2noyyfPEhr8kbE
+ Opa6UEL9Vzgb+Rfe+HVlSlGyHX4momwmZHmgKfmM1gX0FZkstxt+YHVNHhYbsgZRtokN7v0PhPW
+ 7kRGk66ORHizBb76WAlAmfymAFfmXgyAtlSL+O3U/Hkl4dYGe8eRaRDPbypE1dRVF2a2w9IoYBG
+ eqkYC6N0n4FS4stxblSRJlpPCwvUz1oOaX/gJ1M5bHAO2vl7YLKcZVrzyH5Yntif3CCStfVdvIP
+ LMAx+7ITMDBokueY4XoKGXk6b5cuUyHmPmkPw6jvyWh5kp7Afm/+w2K471ZJQUflU9QdGvpQ6FL
+ PBmK4LUWUniRU5rFPNw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 
-Piyus Kedia wrote:
-> tcf_csum_ipv6_hopopts() takes the payload length out of a hop-by-hop
-> jumbo option and stores it unchecked:
+From: Rakesh Kudurumalla <rkudurumalla@marvell.com>
 
-> 	case IPV6_TLV_JUMBO:
-> 		optlen = xh[off + 1] + 2;
-> 		if (optlen != 6 || len < 6 || (off & 3) != 2)
-> 			/* wrong jumbo option length/alignment */
-> 			return 0;
-> 		*pl = ntohl(*(__be32 *)(xh + off + 2));
+For LBK interfaces, rvu_nix_get_bpid() allocates a BPID from the free
+pool on every call. nix_bp_enable() called it once before the channel
+loop and then again after programming each channel, including the last
+one, so every NIX_BP_ENABLE request leaked one BPID whose result was
+never used.
 
-> tcf_csum_ipv6() then hands ipl = *pl + sizeof(struct ipv6hdr) to the
-> per-protocol handlers as the extent of the packet, so a 32-bit value
-> chosen by whoever built the header reaches the length they read.
+Fix the leak by allocating one BPID per programmed channel. Also fix
+these related problems in nix_bp_enable() and nix_bp_disable():
 
-> Both guards downstream fail on such a value.  In
-> tcf_csum_skb_nextlayer(), ipl + ntkoff is an unsigned int plus an int, so
-> an ipl just under 2^32 wraps to a small number and pskb_may_pull()
-> succeeds without pulling anything, while ipl < hl stays false precisely
-> because ipl is huge.  tcf_csum_ipv6_udp()'s UDPLITE arm then admits any
-> 16-bit length, since ul <= ipl - ihl compares against ~4.29e9, and
-> csum_partial() reads that many bytes off the end of the skb.  (The plain
-> UDP arm is not affected: it requires ul == ipl - ihl.)
+- In nix_bp_enable(), allocate the BPIDs up front, before touching any
+  channel register. If an allocation fails, release the LBK BPIDs
+  obtained so far and return, leaving the channels unmodified.
+- Report the BPID actually programmed for each channel in the
+  response instead of deriving it from the first channel's BPID. LBK
+  BPIDs come from a shared pool and need not be contiguous.
+- In nix_bp_disable(), release only the BPID read back from the
+  channel, and only if it lies in the LBK free pool and is owned by
+  the requesting pcifunc. Previously a BPID below free_pool_base
+  (e.g. the reset value 0) caused an out-of-bounds __clear_bit() that
+  an LBK VF could trigger, and fn_map/ref_cnt were cleared for every
+  BPID owned by the function, so FLR could no longer reclaim the rest.
+- Iterate over chan_cnt with a counter instead of a u16 channel
+  number, which wrapped and never terminated when chan_base +
+  chan_cnt went past 0xFFFF.
+- Reject requests whose channels fall outside the function's RX
+  channels (NIX_BPIDS_PER_LMAC for CGX, rx_chan_cnt otherwise), in both
+  nix_bp_enable() and nix_bp_disable(). Previously LBK had no such
+  check, SDP was only checked against sdp_bpid_cnt and nix_bp_disable()
+  did not validate the range at all.
+- Snapshot chan_base, chan_cnt and bpid_per_chan once with READ_ONCE()
+  so the validated values are the ones used even if the mailbox request
+  changes underneath.
+- In nix_bp_enable(), look up the NIX block with nix_get_struct_ptrs()
+  and fail the request if that lookup fails, instead of using the
+  result of rvu_get_blkaddr() unchecked.
+- Keep a request with chan_cnt == 0 a successful no-op that allocates
+  nothing, as SDP VFs can legitimately have 0 rings.
 
-> With payload_len 0xFFFFFFCA, a UDPLITE header claiming 60000 bytes and a
-> 704-byte skb, KASAN reports:
+The per-channel release logic is factored into nix_bp_free_lbk_bpid()
+and nix_bp_chan_disable(). rvu_nix_get_bpid() now takes pcifunc and the
+snapshotted request values instead of the request pointer.
 
->    BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0  
-> lib/checksum.c:119
->    Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
->     tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
->     tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
->     tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
->     tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
->     tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
->     tc_run+0x31a/0x460 net/core/dev.c:4491
->     __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
->     ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
->     rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
->     rawv6_sendmsg+0x10d3/0x1260 net/ipv6/raw.c:908
->    The buggy address belongs to the object at ffff888025964000
->     which belongs to the cache skbuff_small_head of size 704
->    The buggy address is located 0 bytes to the right of
->     allocated 704-byte region [ffff888025964000, ffff8880259642c0)
+Fixes: d6212d2e41a0 ("octeontx2-af: Create BPIDs free pool")
+Signed-off-by: Rakesh Kudurumalla <rkudurumalla@marvell.com>
+Signed-off-by: Nitin Shetty J <nshettyj@marvell.com>
+---
+The original issue of calling rvu_nix_get_bpid() after the last channel
+is programmed was found during internal code review. The other code
+changes in the patch were added to address Sashiko AI review comments.
+the code changes are validated on CN10K silicon.
 
-> The packet is generated locally through a raw AF_INET6 socket with
-> IPV6_HDRINCL and leaves an Ethernet device, so skb_network_offset() is
-> non-zero and the sum above wraps.  Reaching it needs a clsact qdisc with
-> a csum action carrying TCA_CSUM_UPDATE_FLAG_UDPLITE, which is
-> CAP_NET_ADMIN in the network namespace - reachable by an unprivileged
-> user through a user namespace.  The folded checksum of the out-of-bounds
-> bytes is written into the packet and transmitted.
+Changes in v5:
+- Address Sashiko AI review comments on
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261119085434.2598197-1-nshettyj%40marvell.com
+- Keep allocated BPIDs in a local array in nix_bp_enable() and never
+  read them back from the shared mailbox response
+- Snapshot chan_base, chan_cnt and bpid_per_chan once with READ_ONCE()
+  in nix_bp_enable() and nix_bp_disable() so validated values are the
+  ones used
+- Pass pcifunc and the snapshotted values to rvu_nix_get_bpid() instead
+  of the request pointer, so it doesn't read the mailbox again
+- updated commit message
 
-> Bound the length the way nf_ip6_check_hbh_len() already does for the same
-> option: a jumbogram carries payload_len 0 and more than IPV6_MAXPLEN
-> bytes, and the length it claims must be backed by the skb.  Once *pl is
-> bounded, ipl cannot exceed skb->len, the sum in
-> tcf_csum_skb_nextlayer() no longer wraps, and the UDPLITE comparison is a
-> real bound again.
+Changes in v4:
+- Address Sashiko AI review comments on v3:
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260928065718.3378580-1-nshettyj%40marvell.com
+- nix_bp_enable(): allocate all BPIDs up front and program the channels
+  afterwards. On failure only the LBK BPIDs obtained so far are
+  released and the channels stay untouched. This replaces the v3
+  nix_bp_enable_unwind(), which disabled already-programmed channels
+- nix_bp_enable(): a request with chan_cnt == 0 is a successful no-op
+  (rsp->chan_cnt = 0) again instead of returning
+  NIX_AF_ERR_INVALID_BPID_REQ, since SDP VFs can have 0 rings
+- nix_bp_enable() and nix_bp_disable(): iterate on a counter bounded by
+  chan_cnt instead of a u16 channel number, which wrapped and never
+  terminated when chan_base + chan_cnt went past 0xFFFF
+- Reject requests whose channels go past the function's RX channels
+  (NIX_BPIDS_PER_LMAC for CGX, rx_chan_cnt otherwise). LBK had no such
+  check
+- nix_bp_disable(): release only the BPID read from the channel, and
+  only if it is in the LBK free pool and owned by the requesting
+  pcifunc. v3 still cleared fn_map/ref_cnt for every BPID owned by
+  the function, so FLR could not reclaim the rest
+- Factor the per-channel release logic into nix_bp_free_lbk_bpid() and
+  nix_bp_chan_disable()
+- Use GENMASK_ULL() for the 64-bit channel config
+- Reorder local variable declarations and update comments
+- Expand the commit message to cover the above
 
-> Per Documentation/process/generated-content.rst: the out-of-bounds read
-> was found by an AI-driven fuzzing harness, developed
-> jointly by Kapil Vaswani and myself, which exercised the csum action
-> under KASAN on x86_64.  The root-cause analysis, this changelog and the
-> patch were written with the assistance of a large language model,
-> and reviewed by hand; the before/after testing below
-> the --- was run by us.
+Changes in v3:
+- Address Sashiko AI review comments on v2:
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260910031604.1045397-1-nshettyj%40marvell.com
+- Free allocated BPIDs on allocation failure in nix_bp_enable()
+- Report the BPID written per channel instead of reconstructing it
+- Validate the BPID range in nix_bp_disable() before freeing it
 
-> Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets  
-> checksums")
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> ---
-> Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
-> same image before and after; only net/sched/act_csum.o and the relink  
-> differ
-> (kernel build #2 unpatched, #3 patched):
+Changes in v2:
+- Address Sashiko AI review comments on v1:
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260901102500.1534911-1-nshettyj%40marvell.com
+- Move the rvu_nix_get_bpid() call for LBK from before the loop into
+  the loop body
+- Validate req->chan_cnt before allocating BPIDs
+- Update commit message and Fixes tag
+---
+ .../ethernet/marvell/octeontx2/af/rvu_nix.c   | 174 ++++++++++++------
+ 1 file changed, 122 insertions(+), 52 deletions(-)
 
->                jumbo length  payload_len   before            after
->    variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit 0
->    variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit 0
->    control     none (PadN)   16            not run           ok
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+index 199723d5ec94..0b5f4c1d0315 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+@@ -19,8 +19,9 @@
+ #include "cn20k/npc.h"
+ 
+ static void nix_free_tx_vtag_entries(struct rvu *rvu, u16 pcifunc);
+-static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+-			    int type, int chan_id);
++static int rvu_nix_get_bpid(struct rvu *rvu, u16 pcifunc, int type,
++			    u16 req_base, u8 req_cnt, u8 bpid_per_chan,
++			    int chan_id);
+ static int nix_update_mce_rule(struct rvu *rvu, u16 pcifunc,
+ 			       int type, bool add);
+ static int nix_setup_ipolicers(struct rvu *rvu,
+@@ -599,18 +600,61 @@ static u16 nix_get_channel(u16 chan, bool cpt_link)
+ 	return cpt_link ? chan | BIT(11) : chan;
+ }
+ 
++static void nix_bp_free_lbk_bpid(struct rvu *rvu, struct nix_bp *bp,
++				 u16 bpid, u16 pcifunc)
++{
++	int idx;
++
++	/* Skip channels never enabled (reset value 0) or not using an LBK bpid */
++	if (bpid < bp->free_pool_base ||
++	    bpid >= bp->free_pool_base + bp->bpids.max)
++		return;
++
++	idx = bpid - bp->free_pool_base;
++
++	/* Only release the bpid if it is owned by this function. */
++	mutex_lock(&rvu->rsrc_lock);
++	if (bp->fn_map[idx] == pcifunc) {
++		rvu_free_rsrc(&bp->bpids, idx);
++		bp->fn_map[idx] = 0;
++		bp->ref_cnt[idx] = 0;
++	}
++	mutex_unlock(&rvu->rsrc_lock);
++}
++
++static void nix_bp_chan_disable(struct rvu *rvu, struct nix_bp *bp,
++				int blkaddr, u16 chan, bool cpt_link,
++				int type, u16 pcifunc)
++{
++	u16 chan_v = nix_get_channel(chan, cpt_link);
++	u64 cfg;
++
++	cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
++	rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
++		    cfg & ~BIT_ULL(16));
++
++	if (type != NIX_INTF_TYPE_LBK)
++		return;
++
++	nix_bp_free_lbk_bpid(rvu, bp, cfg & GENMASK_ULL(8, 0), pcifunc);
++}
++
+ static int nix_bp_disable(struct rvu *rvu,
+ 			  struct nix_bp_cfg_req *req,
+ 			  struct msg_rsp *rsp, bool cpt_link)
+ {
+ 	u16 pcifunc = req->hdr.pcifunc;
+ 	int blkaddr, pf, type, err;
+-	u16 chan_base, chan, bpid;
+ 	struct rvu_pfvf *pfvf;
+ 	struct nix_hw *nix_hw;
+ 	struct nix_bp *bp;
+-	u16 chan_v;
+-	u64 cfg;
++	u16 chan_base;
++	u16 req_base;
++	u8 req_cnt;
++	int i;
++
++	req_base = READ_ONCE(req->chan_base);
++	req_cnt = READ_ONCE(req->chan_cnt);
+ 
+ 	pf = rvu_get_pf(rvu->pdev, pcifunc);
+ 	type = is_lbk_vf(rvu, pcifunc) ? NIX_INTF_TYPE_LBK : NIX_INTF_TYPE_CGX;
+@@ -629,26 +673,19 @@ static int nix_bp_disable(struct rvu *rvu,
+ 		return err;
+ 
+ 	bp = &nix_hw->bp;
+-	chan_base = pfvf->rx_chan_base + req->chan_base;
+-	for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
+-		chan_v = nix_get_channel(chan, cpt_link);
+-		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
+-		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
+-			    cfg & ~BIT_ULL(16));
+ 
+-		if (type == NIX_INTF_TYPE_LBK) {
+-			bpid = cfg & GENMASK(8, 0);
+-			mutex_lock(&rvu->rsrc_lock);
+-			rvu_free_rsrc(&bp->bpids, bpid - bp->free_pool_base);
+-			for (bpid = 0; bpid < bp->bpids.max; bpid++) {
+-				if (bp->fn_map[bpid] == pcifunc) {
+-					bp->fn_map[bpid] = 0;
+-					bp->ref_cnt[bpid] = 0;
+-				}
+-			}
+-			mutex_unlock(&rvu->rsrc_lock);
+-		}
++	/* CGX may use up to NIX_BPIDS_PER_LMAC channels (PFC) */
++	if (type == NIX_INTF_TYPE_CGX) {
++		if ((u32)req_base + req_cnt > NIX_BPIDS_PER_LMAC)
++			return NIX_AF_ERR_INVALID_BPID_REQ;
++	} else if ((u32)req_base + req_cnt > pfvf->rx_chan_cnt) {
++		return NIX_AF_ERR_INVALID_BPID_REQ;
+ 	}
++
++	chan_base = pfvf->rx_chan_base + req_base;
++	for (i = 0; i < req_cnt; i++)
++		nix_bp_chan_disable(rvu, bp, blkaddr, chan_base + i, cpt_link,
++				    type, pcifunc);
+ 	return 0;
+ }
+ 
+@@ -666,8 +703,9 @@ int rvu_mbox_handler_nix_cpt_bp_disable(struct rvu *rvu,
+ 	return nix_bp_disable(rvu, req, rsp, true);
+ }
+ 
+-static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+-			    int type, int chan_id)
++static int rvu_nix_get_bpid(struct rvu *rvu, u16 pcifunc, int type,
++			    u16 req_base, u8 req_cnt, u8 bpid_per_chan,
++			    int chan_id)
+ {
+ 	int bpid, blkaddr, sdp_chan_base, err;
+ 	struct rvu_hwinfo *hw = rvu->hw;
+@@ -676,9 +714,9 @@ static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+ 	u8 cgx_id, lmac_id;
+ 	struct nix_bp *bp;
+ 
+-	pfvf = rvu_get_pfvf(rvu, req->hdr.pcifunc);
++	pfvf = rvu_get_pfvf(rvu, pcifunc);
+ 
+-	err = nix_get_struct_ptrs(rvu, req->hdr.pcifunc, &nix_hw, &blkaddr);
++	err = nix_get_struct_ptrs(rvu, pcifunc, &nix_hw, &blkaddr);
+ 	if (err)
+ 		return err;
+ 
+@@ -696,14 +734,14 @@ static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+ 	 */
+ 	switch (type) {
+ 	case NIX_INTF_TYPE_CGX:
+-		if ((req->chan_base + req->chan_cnt) > NIX_BPIDS_PER_LMAC)
++		if ((req_base + req_cnt) > NIX_BPIDS_PER_LMAC)
+ 			return NIX_AF_ERR_INVALID_BPID_REQ;
+ 		rvu_get_cgx_lmac_id(pfvf->cgx_lmac, &cgx_id, &lmac_id);
+ 		/* Assign bpid based on cgx, lmac and chan id */
+ 		bpid = (cgx_id * hw->lmac_per_cgx * NIX_BPIDS_PER_LMAC) +
+-			(lmac_id * NIX_BPIDS_PER_LMAC) + req->chan_base;
++			(lmac_id * NIX_BPIDS_PER_LMAC) + req_base;
+ 
+-		if (req->bpid_per_chan)
++		if (bpid_per_chan)
+ 			bpid += chan_id;
+ 		if (bpid > bp->cgx_bpid_cnt)
+ 			return NIX_AF_ERR_INVALID_BPID;
+@@ -717,13 +755,13 @@ static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+ 			mutex_unlock(&rvu->rsrc_lock);
+ 			return NIX_AF_ERR_INVALID_BPID;
+ 		}
+-		bp->fn_map[bpid] = req->hdr.pcifunc;
++		bp->fn_map[bpid] = pcifunc;
+ 		bp->ref_cnt[bpid]++;
+ 		bpid += bp->free_pool_base;
+ 		mutex_unlock(&rvu->rsrc_lock);
+ 		break;
+ 	case NIX_INTF_TYPE_SDP:
+-		if ((req->chan_base + req->chan_cnt) > bp->sdp_bpid_cnt)
++		if ((req_base + req_cnt) > bp->sdp_bpid_cnt)
+ 			return NIX_AF_ERR_INVALID_BPID_REQ;
+ 
+ 		/* Handle usecase of 2 SDP blocks */
+@@ -732,8 +770,8 @@ static int rvu_nix_get_bpid(struct rvu *rvu, struct nix_bp_cfg_req *req,
+ 		else
+ 			sdp_chan_base = pfvf->rx_chan_base - hw->sdp_chan_base;
+ 
+-		bpid = bp->cgx_bpid_cnt + req->chan_base + sdp_chan_base;
+-		if (req->bpid_per_chan)
++		bpid = bp->cgx_bpid_cnt + req_base + sdp_chan_base;
++		if (bpid_per_chan)
+ 			bpid += chan_id;
+ 
+ 		if (bpid > (bp->cgx_bpid_cnt + bp->sdp_bpid_cnt))
+@@ -750,13 +788,25 @@ static int nix_bp_enable(struct rvu *rvu,
+ 			 struct nix_bp_cfg_rsp *rsp,
+ 			 bool cpt_link)
+ {
+-	int blkaddr, pf, type, chan_id = 0;
+ 	u16 pcifunc = req->hdr.pcifunc;
++	u16 bpids[NIX_MAX_BPID_CHAN];
+ 	struct rvu_pfvf *pfvf;
++	struct nix_hw *nix_hw;
++	int blkaddr, pf, type;
+ 	u16 chan_base, chan;
+-	s16 bpid, bpid_base;
++	struct nix_bp *bp;
++	u8 bpid_per_chan;
++	u16 req_base;
++	u8 req_cnt;
+ 	u16 chan_v;
++	s16 bpid;
+ 	u64 cfg;
++	int err;
++	int i;
++
++	req_base = READ_ONCE(req->chan_base);
++	req_cnt = READ_ONCE(req->chan_cnt);
++	bpid_per_chan = READ_ONCE(req->bpid_per_chan);
+ 
+ 	pf = rvu_get_pf(rvu->pdev, pcifunc);
+ 	type = is_lbk_vf(rvu, pcifunc) ? NIX_INTF_TYPE_LBK : NIX_INTF_TYPE_CGX;
+@@ -771,37 +821,57 @@ static int nix_bp_enable(struct rvu *rvu,
+ 	if (cpt_link && !rvu->hw->cpt_links)
+ 		return 0;
+ 
++	if (!req_cnt) {
++		rsp->chan_cnt = 0;
++		return 0;
++	}
++
+ 	pfvf = rvu_get_pfvf(rvu, pcifunc);
+-	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NIX, pcifunc);
++	err = nix_get_struct_ptrs(rvu, pcifunc, &nix_hw, &blkaddr);
++	if (err)
++		return err;
++
++	bp = &nix_hw->bp;
+ 
+-	bpid_base = rvu_nix_get_bpid(rvu, req, type, chan_id);
+-	chan_base = pfvf->rx_chan_base + req->chan_base;
+-	bpid = bpid_base;
++	/* CGX may use up to NIX_BPIDS_PER_LMAC channels (PFC) */
++	if (type == NIX_INTF_TYPE_CGX) {
++		if ((u32)req_base + req_cnt > NIX_BPIDS_PER_LMAC)
++			return NIX_AF_ERR_INVALID_BPID_REQ;
++	} else if ((u32)req_base + req_cnt > pfvf->rx_chan_cnt) {
++		return NIX_AF_ERR_INVALID_BPID_REQ;
++	}
+ 
+-	for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
++	chan_base = pfvf->rx_chan_base + req_base;
++
++	/* Get all bpids first so a failure leaves the channels untouched */
++	for (i = 0; i < req_cnt; i++) {
++		bpid = rvu_nix_get_bpid(rvu, pcifunc, type, req_base, req_cnt,
++					bpid_per_chan, i);
+ 		if (bpid < 0) {
+ 			dev_warn(rvu->dev, "Fail to enable backpressure\n");
++			if (type == NIX_INTF_TYPE_LBK)
++				while (i--)
++					nix_bp_free_lbk_bpid(rvu, bp,
++							     bpids[i], pcifunc);
+ 			return -EINVAL;
+ 		}
+ 
++		bpids[i] = bpid & 0x3FF;
++		rsp->chan_bpid[i] = ((req_base + i) & 0x7F) << 10 |
++				    bpids[i];
++	}
++
++	for (i = 0; i < req_cnt; i++) {
++		chan = chan_base + i;
++		bpid = bpids[i];
+ 		chan_v = nix_get_channel(chan, cpt_link);
+ 
+ 		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
+ 		cfg &= ~GENMASK_ULL(8, 0);
+ 		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
+ 			    cfg | (bpid & GENMASK_ULL(8, 0)) | BIT_ULL(16));
+-		chan_id++;
+-		bpid = rvu_nix_get_bpid(rvu, req, type, chan_id);
+-	}
+-
+-	for (chan = 0; chan < req->chan_cnt; chan++) {
+-		/* Map channel and bpid assign to it */
+-		rsp->chan_bpid[chan] = ((req->chan_base + chan) & 0x7F) << 10 |
+-					(bpid_base & 0x3FF);
+-		if (req->bpid_per_chan)
+-			bpid_base++;
+ 	}
+-	rsp->chan_cnt = req->chan_cnt;
++	rsp->chan_cnt = req_cnt;
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
 
->    before, variant A: Read of size 4 at addr ffff888024cb6340, task 11851
->    before, variant B: Read of size 4 at addr ffff88805fe8e9c0, task 9555
-
-> Both faulting runs reach csum_partial() through the trace above.  After  
-> the
-> patch both programs run to completion with every setup step succeeding and
-> all four sendto() calls accepted, so the packets do travel the egress path
-> and the action simply refuses the length:
-
->    ntkoff=14 pl=0xffffffca ipl=0xfffffff2 ipl+ntkoff=0x00000000 \
->        ipl-ihl=0xffffffc2 ul=60000
-
-> The control is the same program with the jumbo option replaced by a PadN  
-> and
-> a UDP-Lite length of 8, which is inside the packet.  It was run on the
-> patched kernel only, since what it is there to show is that the patch did
-> not break the path: the walker still accepts an ordinary hop-by-hop option
-> and csum_partial() still runs over the 8 bytes the packet really has.   
-> Only
-> an unbacked jumbo length is rejected.
-
-> Reproducer: not included here.  This bug was found with AI assistance,  
-> which
-> Documentation/process/security-bugs.rst says to treat as public; the same
-> paragraph says not to post the reproducer publicly.  It is a short shell
-> script plus a ~40-line C sender, tested, and available on request.
-
-> Conditions it needs: a clsact qdisc with a csum action carrying
-> TCA_CSUM_UPDATE_FLAG_UDPLITE, on an Ethernet-type device, with the packet
-> locally generated so that skb_network_offset() is 14 and the sum in
-> tcf_csum_skb_nextlayer() can wrap.  CAP_NET_ADMIN in the network  
-> namespace,
-> which CONFIG_USER_NS makes reachable by an unprivileged user.
-
->   net/sched/act_csum.c | 25 +++++++++++++++++++++----
->   1 file changed, 21 insertions(+), 4 deletions(-)
-
-Commit f544de87c3ee ("net/sched: act_csum: reject over-long packets
-before adding the offset") has already landed in net and conflicts with
-the tcf_csum_skb_nextlayer() change here. Please rebase on current net
-and repost only what remains needed (targeting net if a concrete bug such
-as pl + sizeof(*ip6h) wrap still triggers, or net-next for stricter RFC
-2675 jumbo validation).
-
-pw-bot: cr
