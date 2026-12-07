@@ -1,102 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626624;
-	b=l2DlhIJJTTiCUHFybTTjHHgEhdugIpX86MI5uf/pQmOyxn8Qt2XGyVLSAc+XQAwZWnGz
-	 LssPBDCdwZi64aSFPrknZjCM9BKlRriL4FN88NywjbAKLS0m1hPO/8S/GRAZUlbzytuWU
-	 6SElTnCO7czYpocpmijSMis4K/qpKiFd/SLqvbxY2A7bTU5/nPY9KSAqcf9PRZsZtgUOZ
-	 HNqHZa1BFXB7l/VbEqZrEn+7QV8nGJ3VLnO4hhlGXESmv0PWle/5gNZo2P+TfPH3t7YQK
-	 kEhR8ZjzPchbgPSNIxPPv7P9VXrXwTjRg864VvAC84lOQesI7XPgOKcIgu8hcSMyLSQ==
+	t=1796626687;
+	b=Y5MyyGvhkhu35wkR91tL54VYMLIUl0W7KpQmjqHv04x2Rl8vgzi13Tvsej2mQlcfxblP
+	 KIEefbL8xjVj7od96NhKy3J2jb+MMjuVa0XCy4Cc7fqHp/GL69c7mJTC2eYLDbfarmkz8
+	 a+/D/uVaHjkhBMvz4lgCzOajgvJmZdIjbgJWD4d68F94tb9wVhOb30xNuoqSuohejr6Cd
+	 Rc75syQlzoCRO7CjKiW9Ev5T+UIDZu3JRAHHoLgwVbNc3zFynWV8bgoW6iB3520jsmC/p
+	 W1bc8xgapeMI1res8y7Yt7bGZeInoIwFMpdiH/eUF3SHEG/1r+bR1OedJjY6W6YIMiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626624;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+ZCZmDKgNWL+5fpknzBZa8+SpkqsOPV/H8RIX9qbqAA=;
-	b=ZKzlx3l/lX7Yj4LKarvF+Z3jjABpNnSN8KwKqjYeLnLkhoiF0EjhWx80VW6x56UaWB0a
-	 COpSRzKuwNlGvRF/bzlaWjFQ1S0b6tyT1e8Kozc+h29LEnwCHW8bJUkkZlNkB0FoekKC4
-	 k7B5ejC/UwZsgXvhq6yBzxeUAO+riq5kiwcEv3tpw7ssYF6oYuIxFk0OGZ2GteltbWrRx
-	 +5RaLWvm8v3lxnwxXQsRxatPzPPVm3w961GYYy9tdXtlKe2VTwZaaBvRMhWDcYZ0ChDlf
-	 B/Z/pPWPja5bUPAYEEiv3EoyhsuTlg85utm6yIMcrSHmx03XjmjgRKdveWWRdCIWJEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626687;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
+	b=Y5HJWHcxETXlFjVHqiLkxTZjdCKAy0QXd0oT1P0D6StW18qO2ykPaGZEOqZ7448ZObNh
+	 UkU5b4jaLqcmdtBl6d6dsmVkXlUxdFexaoAny91SBmn92D+pHxEQzD19LfS5vLCz/QKbx
+	 T2lpCec1mQNx43l7QQcWdSGhSu0cywlFc8TQODYL5q77jTJ28d6idbKoyNwPVFzGQZqej
+	 eC/6Lw8uhw0rQmBMNlYOwMt1cVXUBEM6zfovylpf9wbLIlg/htu50gJG2zFfsevttChG9
+	 BA3mq77zSDmHSYRf6T/FqQXt8i9w7e1lL2YaZ2L2ggJtDUaWwMXx7G45f0TeUQKWQyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFEmRJMO;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AB9606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 06:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AB9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA311606A31D;
+	Mon,  7 Dec 2026 06:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFEmRJMO
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so2875727eec.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 22:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626623; x=1797231423; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ZCZmDKgNWL+5fpknzBZa8+SpkqsOPV/H8RIX9qbqAA=;
-        b=kFEmRJMO3hZCCz42SigT/gEEw3v4b3YjUuW7zY4dXD7z8wyUaOCLgH5zvqQT8HExz2
-         LXmpp3Wt5i23j3q72uW4LprEEX2b9IkwHxendY3OxKWmNJswTluzCstt3LVqRuv68qhp
-         SDQ3VpiV+svLuAK+eYDCxWeMS4fJUZJZtjE06BC0HPoR8WW79rYmKTpO+pqFpfxVLtSx
-         YnG17ulmhxMmALDzsgmCMzZ+rqtXwlWDLQpk0VVzfQBWk8kQXq49IwzRGrkzgBjN6L4b
-         rCwM7Un2fPWK2FnaLhn+GZR3cge++u5li1ZMtLveqkacV+qinQZ+rd0Gm8BCSvVRxy53
-         mF3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626623; x=1797231423;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ZCZmDKgNWL+5fpknzBZa8+SpkqsOPV/H8RIX9qbqAA=;
-        b=FzmTOpCmlP3zlLLc7+wF/EIiV7RUupwHjWfBuJYNv1vHK1qAcZLSyAG5raClZ2lm4N
-         uu3pICJMqE1fS1MrcwxTwR5Hgl6jpS9bX5JGjYBeazD+GnCqiaEntXGniRIUBZ+Z+p6X
-         eVquPa9lZZPu1nbGurxokkwm2BZUYxMTBm+nBZn2VD31Lt6Xzg5Bxtt0M8pyYDHC0kyl
-         6GSzX7oUWf19Eehzb07qrO3dasD8AC+Icrne3BPy0fPw5Dd0r06L7e7g+Tnx7z746GuK
-         JAEYMBzIaKLx5GTF49+WJUt5Z6sWAXvmYLgGSVRFI+JyUQIB4cF0TzY7/o5QNi5RxeTW
-         ubXw==
-X-Gm-Message-State: AB4q+uH02RwfP5ZwevNAbJ3y+vMq93TN9ic1LpgTH+GDqVdowXcv9Gpa
-	MEX9Nnk/sNrXrPMyUl65FwL5jFlB5iqO4tqL6spUETwZ2QSb7eRf0uQf
-X-Gm-Gg: AZFdTZfxjYvfaWkUHKTCQMAtNQfIJK5AkasNw9iaVI57gsZ4RBjBIlrtKaZuioNERJw
-	/pqSHKjIy4pNYklZi9bMEsTvZlHrhrh+xYaqAhhzAaFkphbv/o79T8nsfM5V/ppzguGiVah/t3L
-	I6HGmQdRwcoMn8Wl52Qy7rHC0dx6un0xw92SvX0BmH3J+hsoKmvPPdP1D0gFdPt3N9gYX53rMIz
-	u/PS/SsnE275XSovHnt+wUEKQHM9wJp/1JiZslXyM5Z6b0TyaFV2GRV7YWEDkUa0S7QC4TevgNs
-	BBoBHhfcHhBYme248rHLxXhQmfwwmy/xedNE+AKY73XVXgZP7F6/hCotTo8HW1WG00AWdsqypoe
-	eN7k1SxZc9aEauUlAY7VtNkpM5UNDlg+wEKibvj+7LaHAAVHyETQiOLGoSC3g/nrLhRWxogXSY4
-	zGTHZ11NgjkNzBNeDTxHGsN88V03vw+YVyoKzEC4SMmmOvah4yQKPSp1ij1GRvUZHoH6vki3Xmd
-	svu0zLUzqE6LzJH6QZrcHAAgCRAGtXl+ikT6PFX+zcLbTk6vEFoZWZETpvYfuz9EUa0PHRYiAER
-	KY8tNIEV/3Dgqv+2Te7fw7oupxLDsoPlD+IGA/+NJW/oUxPEyAkLt9S8PBP9vSOV6vgrF8NWkdB
-	qPq2YcU7RbBwZdia+vpN3Qci0TOR/jKQz94K3Ho5zjfjkT0cxyq7zKZkptPvwGEQ48K/0cpFbDF
-	MklJJKeHDFxcepmaAqAw==
-X-Received: by 2002:a05:7300:8d:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38751fc5b63mr10081143eec.3.1796626623133;
-        Sun, 06 Dec 2026 22:57:03 -0800 (PST)
-Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm40699120eec.23.2026.12.06.22.57.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 22:57:02 -0800 (PST)
-From: Ahmad Byagowi <ahmadexp@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	richardcochran@gmail.com,
-	rmk+kernel@armlinux.org.uk,
-	vadim.fedorenko@linux.dev,
-	vladimir.oltean@nxp.com
-Subject: Re: [PATCH net v7 0/2] ptp: serialize requests and stop active EXTTS
-Date: Sun,  6 Dec 2026 22:57:01 -0800
-Message-ID: <20261206-timecard-core-validation-reply-ahmadexp@gmail.com>
-In-Reply-To: <179580748014.3294.48327702061857218@kernel.org>
-References: <20261127-timecard-core-v7-0-ahmadexp@gmail.com> <179580748014.3294.48327702061857218@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CC11F0093B;
+	Mon,  7 Dec 2026 06:57:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796626687;
+	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ey4+pN4pWiP/VNcsJQCxiDMV1fTDHfv4gatZTCkhxeO/bNZfwPPcWOjUXcremKi7v
+	 k+hd4d1wUUxa3mjbDJO5F/gf720tFa9vtE16Qmlw4WJF2jMFU/DIsppGX/tWbyaYGy
+	 0zUp9YkQ2390vxVuFRpJAxho8XTqINbXFJEFEYJ01BEfbJG0NGcvcaIzfLGjgGcsxV
+	 uEpxugvKAv3Usz92OkUtOre7Q8kBP246Y4y/ZlHfEMZ3NNAONDhEsb8wU3wbDV3No1
+	 vLV6jjYGIlAUVcx8XLkJZ1Xb774Ow/Z3e8+ayp3S9wg+UcayOeUVWBIMix+78NZX8J
+	 da6LFZoJPNwFg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
+ through sysfs
+In-Reply-To: <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+Date: Mon, 07 Dec 2026 12:27:52 +0530
+Message-ID: <yq5a33s9pogf.fsf@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,32 +93,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
->  - Whether the issue was actually triggered, or is only theoretical
+Leon Romanovsky <leon@kernel.org> writes:
 
-The issues were identified during callback and teardown review. I did
-not observe a failure on a physical Time Card or switch, and there
-is no hardware stack trace to report. The effects were reproduced in
-local tests with controlled scheduling and modeled register and IRQ
-operations:
+> From: Leon Romanovsky <leonro@nvidia.com>
 
-1. Sysfs locking: holding pincfg_mux blocks the enable callbacks with
-   the fix. Omitting the lock on each of the three sysfs paths made
-   the callback run while the test held the mutex. The harness also
-   checks callback errors, permission failures and interruption.
+ [ ... 249 lines skipped ... ] 
 
-2. EXTTS teardown: an unassigned enabled channel is stopped after
-   userspace operations drain, and idle unassigned channels are left
-   alone. Reinstating the blanket disable failed the idle-channel
-   assertion. Skipping the last tracked channel left it armed.
+> +static ssize_t trust_policy_store(struct device *dev,
+> +				  const struct device_attribute *attr,
+> +				  const char *buf, size_t count)
+> +{
+> +	int policy, ret;
+> +
+> +	policy = sysfs_match_string(device_trust_policy_names, buf);
+> +	if (policy < 0)
+> +		return policy;
+> +
+> +	ret = device_trust_set_policy(dev, policy);
+> +
+> +	return ret ? ret : count;
+> +}
+> +static DEVICE_ATTR_RW(trust_policy);
+> +
 
-Both source-derived harnesses passed 100 runs each against v7. Nine
-out-of-tree KUnit cases also passed in QEMU with KASAN, lockdep and
-DEBUG_ATOMIC_SLEEP. Those tests exercise the real PHC unregister
-path and sysfs handlers with a test clock and modeled callbacks.
-No kernel or driver was installed on physical hardware for this run.
+Should we have a bus-level callback here? For example, for a PCI device
+in a confidential-computing guest, the callback could reject a
+transition to the fully trusted state unless the device has been
+accepted through TDISP and is in the TDISP_RUN state.
 
-Thanks,
-Ahmad
+-aneesh
