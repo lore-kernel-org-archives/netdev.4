@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608217;
-	b=TEL5uPZ5kclnLrdiEWoL28WH0yVOL2GoXUiXIxpwZzkk1WbNBTs+SYHzbl9ZFkUHDfcH
-	 oftBcgFQhoL3q4vAW6hmqb+PBsafGcdoaxEohDGleMDIo59+P3F3Y00ANFi46D3P9t7/J
-	 QU1+dVdc+6VPyv/hr8/o1svu7GC+SQjAsuY/6DuEQNvRnUiX+lKqOSDueyAD663BNZLPK
-	 t7RneTkghxs44MsS1miJa6+G1/e7qkjlhp7Bc04qpQxtREEqzMEQbA+28JNSorDe3xjfX
-	 7kTxFrUaTNE6aTUeGn3T06SrwFhmAeJtWFL2UBnBwPWDRbFP16IqUl/hrZJnVuTCTKQ==
+	t=1796608221;
+	b=nrJ2iFPdKvYaxOAcz7uMOcybJ/BkHNY2EYZaFZQSG3Yg17aEWSczEVs/NodoUOagnKVr
+	 4DvgXu4l4D1bdljQ9iombWTB7wcpiSJc01ZlMpdZM5kKxM69jSuaA/tCxbWYHO30CSwPF
+	 b0LLYcixm1rH9iGwDOBIriuYh7VHG3nB8oFOEyVjwiS5hs3FqSBVlxIESaTbteQmXkWe2
+	 Qo999/VLeBzErtLqJwwZ6nd8ym6sP5S0QFwfUSXJ1tsbVO9+KEjW073xdioxNHyJO/LK7
+	 JoOKxg1+Yx5wQMkWVVnAK2gxjpH+fc5I/cO5Yf9cLiihJUuYim48Q0ChwdurKyQkP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608221;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qefKvmSM1DIdfXIH9jZnM66FwBTNpeeHzpTLWR88b+o=;
-	b=MEMZHz5zW6BxZDJ90cyhDQITLL0yeXll9uqXLcjqUB1maOPC+oVjEp6Qs/+jbVP0S1C9
-	 o5Hg6afeCzXIhjqnqsBxDbHcomLTVo9N32x2aFR6bJsXfoerJLc5BQZ6sCaAOn33ETN+0
-	 IrN42PBAI9IZyD5a+esUSmaUlSyysV+ERvfOcEIkxN6L6bnKKALGoZM0Q+LAauiJWyYGa
-	 yOgoabPfxp4dRwjXEZRX9UYpRSTZB/12EN3reL2EKcN8xv/gFPk1voET6DCWlzUn+2505
-	 SBvUDptcG2xsf+aCEkY5iABl83e2nteYa7nc3X9sqr4l7POopGcMnOxtbjS/MjkhATw==
+	bh=PEMfA0UAhZS+0VFZrDZDaBw+1EtJc8oSr1txvpWTPc4=;
+	b=Mw1OiRYh48u08BYvBmJ87xhro8gbTnzZKOlnyGbjgtIaDh36HvQQZNHLTA1Z9I61zSfk
+	 bojGtUZPRCbppzFq8QUxiQJYO82UwUItGNebuO9hoacidqv67MWur9teCaKVfbtvmmeGC
+	 edI4TZFRnzezPiPIilmLoHV7gT8T9UXvOROp2MM1yT201Qtg/sNI0hwgwjpXDethTi1Iq
+	 ocr52jjg60W168M2yh7O4+wDyBLYO1EGoUWi6uF94H9u9ygIY3FFeeyZzajof+Z0yIc9K
+	 oNBcQ+J+ZMcGMaMhd2ueQrem0HUsLxe1E8RLFtI8GjTJsI/UCNsiANpVEOgySIwH2LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dGrjRCHL;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VfG2BBEG;
+	arc=none smtp.remote-ip=43.163.128.48
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65979606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65979606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED4E606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:50:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED4E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dGrjRCHL
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VfG2BBEG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796608211; bh=qefKvmSM1DIdfXIH9jZnM66FwBTNpeeHzpTLWR88b+o=;
+	t=1796608212; bh=PEMfA0UAhZS+0VFZrDZDaBw+1EtJc8oSr1txvpWTPc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dGrjRCHL3JkQn7+X8t5NXZPk2Tu0zB8Ty2QWl/B59EPe2nA+I8WzzUeIKtNS6/3H8
-	 Ckf8RhKit/a83cf9eDObX/FMbT3G/DK7vYu+nCiEzo2KmbCQtL0lljtyLIAsLgShi+
-	 HxHPiTfxKmzMmRTumHBU4RiPoUzt0VO3o1jcFGQo=
+	b=VfG2BBEGtyQZouH71Q39YZHw4+Pqan5fFHK5bJDSBKYKiswxLN4gAv5a4d66MQy7r
+	 FqhyYeL5TAKXe6spcMRobPzzCbjeSOBW3ZC44TviuKHFcnzD2RhnSLE5W/S0G5XJkz
+	 vtn2KyI0ZSwX5Q7SdRzmWWX7tGQaOyDar4RwiSeY=
 Received: from localhost.localdomain ([124.112.248.24])
 	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
 	id C879F6A6; Mon, 07 Dec 2026 09:50:07 +0800
-X-QQ-mid: xmsmtpt1796608207tn06rf2rx
-Message-ID: <tencent_0611D918B7BD7B4B9ACA45953B80AE5D3906@qq.com>
-X-QQ-XMAILINFO: MwoEXPhRg/2Gk8VpJ5dRaX/Fa8X8M/TWFpbXSX5J3jhz3bytqWX2+fuI0xJ3f6
-	 dDRWgS9rdzJA5jgy8FqcVAK5dTjnX49czHm5IahIuC8L2dqtTRBxsWtgt9b0LEipHZPpTrZB6HFy
-	 XMSXbH5cNp0d3tvi51S+eA1V5qRUq+hCdUKFpscMOcDZOdzQ8PDFAdUgG7F0g4IBodCbhWamftsd
-	 f1J3nW5g61k7fH4jEnSmaLEnMxi24VjVDCoFUxxYD1tWdk6cTVT8t1R1lnsfg3hk064IgmAF7+MR
-	 +8K5Nmqf1tCh6ZaoYGSy8RXMHkzEeEGezhUx3dtHhp9zItNy3eduly2f5REbqMtSD91vLpc7PoBV
-	 /XUzlb7eTSuFbzD7VWeKdxZkfXksmR7BXhnUQzGVDjB5akXbadCT/vzTakkqld/Lgf5+77mRYgI9
-	 NtsrjLPaTFb5htv8FglYHAUCEJKC91N9kPfZgGvrwP1e954etBl/7IzavhmK4lXLOlaskFOZIrKu
-	 77lyJSPmS6j2iJbR+4SaShVCiC0/arPltA5zVs5t6ozbqvk3jkFL89OuWM7l4SUKaFy6PiEpsCvG
-	 8Gj6Ies4tgGwqfgIcIrcjE/F1jCHDA7tmY0tfV2xbVRBHdWxG39qLtFHB+0Kyv0icUMjiFggbqFN
-	 8TcM7hOY6iRpdi2BNjtDYPneBC4o3WTaRJxo/SvVJgCL+3iDeYvo00ZUFuwnQVPwrpgQOtmFq6V/
-	 +GezLB4GtwGqW1Zbu2mytMY4waOhTh9qER3sl5TmofgS38Bxdp6fUvItzLQMxpeprpuzIBm7T2Mx
-	 JJa8mXEMUWPnw6WF9lHCf4yknjpePgRJB9lX00Pv0BsU3jsNdimWhwxlqcn9XoojJPxfBof6fzoC
-	 s0TD9GhXQmLkcbOkR7S2zB/dgjHtNxYLByBpUWRp4s+tHimWaRhBCmCFzI/P5puqBhQKbr0KXfkY
-	 eQ+HGKLy7mO2B7TRizMc7pfvxqclTG3UpND7qS9cVVwQurT61BvedyvSo7guN3DdCT3hczitL5kU
-	 F3cq4j2mKVx6di8UhcwBZnc55oObgr+6pzZRCNMS1hgvFylyzup0WBZt0pyb0=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1796608209twp2ue5ox
+Message-ID: <tencent_417B90EE4E3931991637A2BB4D5AE045A406@qq.com>
+X-QQ-XMAILINFO: MjWYeZx6uaLNKCcrCq4PHd/GzSrHu/B6PL78jqh5ekGnz+NjFtgZSXUkqRUER9
+	 YqsrFwCNSfHQGXcnWkySVzy/RR7WdOcwg7U/ExPcolf7x/ruI6J1OD8hHuyODIO1pCGRxlqWRIdt
+	 tmSmiz0vo9/Dj8+1pyuRWkT7Yn8bz7UW1KvyoD0nppR76zr+JhmHKWxDJc430CypwljlnY3XzmUP
+	 PBuXnWD3i5XjykigXtukw/cZKB1x8QBant7Zq5L/6WNcjx9AiPc/7k/ODeYjSSdA8H808jraCnKr
+	 KqC6gNfyBQ/OvWIY/VC+be1luCciVSLOi9qQAmqpTmnDfPIYcSsskSnKilr4sIHM7i9cj5g1knzU
+	 ZNOZtSeU1s0haH9egEhYLfvTOeIy8EyIA/oGEAcxRZzd6/Ff9JnRe1XGvMkaM3VfZGv47Rd/J4P5
+	 Pj4Lq73vuuMxHl6ZdjTvyfKf5E/aRJOKel5MhqAD4FM0CZlSvgJmcSTBF3Vb1pZ9QSC8ExFFXpGZ
+	 kRIcyqNzObEv4AZpg/mEMWq4STC5yUId67U7Wv4jGtEs01eDTHn9BSrrFKAwpSatguPrM+d0d/AI
+	 qKb3gJl+2VftkJUhLvPkbzJ5GOD62yih0Sm9R5e3xsRSWR9WjYqfia723QJmxhdhCxN1esazwc0Y
+	 8r/+AYZ+PYhozKOnqZNCo6nlLLkzHFzMKilHVsJN4oVXv8hE5gU8ok7sViysH9g+lSlMXwNT27Dq
+	 LXbLB7B1k27afn8fNnJKa6l1V2pqJex7J3XnX0Ec28fe95EsAHQDs9Wfmmy9PBcuH5eyBjNTitgR
+	 fQZqEzdmNlyQ4VQodXAAJFZuLupI1xhJkl4WI9MpgPHRy4k/vv041HT1BXE/9morzz4D6f2nYRxm
+	 l9OfRYqgLVzRUe2o0bWLfYjM+4LqQfhCmCMF80iyWkTaz04WtZfS/5zJP59iRGpCAtFy7gTyKzbB
+	 7K72ILUFKwlW9Ic03BDON/Wj+CWUYryGQevsxE1CTuFOhWfKIgCfQ2/zPj2iMBVxqyP9hUnaVXv3
+	 1L9k0KgmjaiKCD6lcmmIHS9N5+eQCHy+A9UAHQL58hYescv+kg
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 Sender: superskidder@qq.com
 From: Yu Gao <SuperSkidder@qq.com>
 To: netdev@vger.kernel.org
@@ -76,12 +76,12 @@ Cc: Martin Schiller <ms@dev.tdt.de>,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	linux-x25@vger.kernel.org
-Subject: Re: [PATCH net v3 2/3] net: lapbether: bound the receive queue
-Date: Mon,  7 Dec 2026 09:50:06 +0800
-X-OQ-MSGID: <20261207015007.22333-1-SuperSkidder@qq.com>
+Subject: Re: [PATCH net v3 3/3] net: lapb: transmit frames outside the protocol lock
+Date: Mon,  7 Dec 2026 09:50:07 +0800
+X-OQ-MSGID: <20261207015007.22333-2-SuperSkidder@qq.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179649235448.3146.5216638636094775268@kernel.org>
-References: <20261202-lapb-unlock-v3-v3-2-65b6ce65141b@qq.com> <179649235448.3146.5216638636094775268@kernel.org>
+In-Reply-To: <179649235593.3146.905729325799246245@kernel.org>
+References: <20261202-lapb-unlock-v3-v3-3-65b6ce65141b@qq.com> <179649235593.3146.905729325799246245@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,20 +93,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> - [Medium] The new limit check in lapbeth_rcv()
->   (drivers/net/wan/lapbether.c) runs before lapb_data_received() and...
+v4 sends from a BH work item in LAPB. tx_running, the drain in
+lapbeth's NAPI poll, schedule_tx() and lapb_transmit_pending() are
+gone, which covers the Medium point and the three Low ones.
 
-Right. v4 moves the limit to where the indications are queued. A data
-frame gets NET_RX_DROP there, so LAPB has processed N(R) by then and
-only leaves the frame unacknowledged.
-
-> - [Medium] The patch is titled 'bound the receive queue', but the bound
->   only applies to indications that start in lapbeth_rcv().
-
-Right as well. In v4 every producer goes through the same function.
-Connect and disconnect indications are not dropped there; one replaces
-the ones at the tail of the queue that it makes irrelevant, which
-bounds them too.
-
-pw-bot: cr
+The BUG_ON in the SCA drivers behind hdlc_x25 is not new. v4 leaves
+hdlc_x25's transmit path as it is today, so it adds no call sites
+there.
 
