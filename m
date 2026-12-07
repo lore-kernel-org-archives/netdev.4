@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678996;
-	b=Bi2DQZp9ER6A2tmT73nPL/VALX+DK8LDAHyyfvJY6Yptey09jqlOZ44vlh/dq/+d4D63
-	 BJFiDddvJg/xKeBXzOXqxcSgp6f0POVGe3MMKANQx/B7efxI0i07uqqmJBnhU05W2iLPf
-	 lFCZ9XQ+51g57Ox3vjifdHEeM7Pcn0LoDtZibR9Of0j4wbo9zTp2I8mU/4y1WJ+l50kQb
-	 0XyP3mYr1z53fHxaU1fNh3ukIszSjB1SePkxSpz7+UNK4JW0M1/Qa/9RXdp2PzqQZQ9+J
-	 kz26w8jOpJl0a3GaeHWBI9cU05WPUbRgGuFj/SgFzoWFSBAWYDI71pW7yeXUur1kMgA==
+	t=1796679008;
+	b=5VVhIwYwy26LJOhWAotUo4PJF2HxkVqi3CrtMaxClRLAqSM8Eq3KZ1C7IydiEtBFikRn
+	 w3fCZwSePotQaK+gv8u3t3jq4qyplvd0aWZiugbD6w/nlUd37+LCj7zQ3vxrk6cA5n0tb
+	 odX+F+Xze+So+ZGBjtNApHoR05yKZ/4elhtwr9I1ro7upy+bcoMqyBuef9cgWj6y6Ei1K
+	 CWeFrHVBFz0CP+IXTFktokz3dWOyWcXl4ggyXFQ2ZuvehhArTVC1h1TpjJujDW5n5dGE0
+	 HhYMKPSz2EMLK5tqSsakxHYe1KL77UJWnjnlenylvhEuJscZjmIASEwkfIwd1XobM2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679008;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
-	b=x8TaiA8VrSmiAU1pFotT9aGTlgf88dAzNLzbe0zj6OWB8fxTw1e0Y0twz6xeneapNKt/
-	 BJ2xq+1oLa4CRG1fj/6TfWWf+ChiEhVrCYk9A1Kt8kIT9MuzNxIjDIkUKgGABTpeOzMCA
-	 hF7Unxsb7wx9QOey4feRewcDNVD3ep0vSTnJfPLfIKsuyEx/qNBVGmi52sObDaC1Nh4bP
-	 jO1bki1w54TKNXLBIEd5HM6oIyFegTGJ6742ANZ4146WmmFAQ67qZrhR4HQUQeE/E7+Gg
-	 B5egsqkPu+U8mPZjMne0rXJ16Cl0JfT20q6tB9KtutJR0+KKcVt9YJDUPMOtfffgcLg==
+	bh=6EKx6n3nlt1V9t1MyMXwvOZQmzdbI1GcY0u4NO4L5o4=;
+	b=5rwLSuOSqPg/nKeRtYKkY+f1w9ARA5dPKxo1VfOV/qt9R9ye8mxswmYvn05Ir0YUlyCs
+	 SShzP2B4L6B0TA8b0LnWrbI0808biMTUGfhGMN17SGejbv7gXVSjquovrY4uRl7iHBlx6
+	 fYaRkevDtVyybiX3bVLU4Cz1ueNtkgrnUHiSZZbd7eN76kT9BE2HYACQQv9qgMRXNrb0v
+	 2Q/av4A1jLQ+MEUAcVhSWj1oJPKEE0p/bZN3FKYzGB79o9GR0At3VHy5hVb1tdDPtJ3i8
+	 RkEdrgchYYxe0RwoSHsl6nkU90eiKDMST/VkLU6ow3pJ6/x9rzsXg6slQ7umYJ13QUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOwKIkvA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0254606A32D;
-	Mon,  7 Dec 2026 21:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86E6606A330;
+	Mon,  7 Dec 2026 21:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H9fGE46V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD061F00A04;
-	Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOwKIkvA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3A11F00936;
+	Mon,  7 Dec 2026 21:30:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678996;
-	bh=t/lLx31FurEjCUdN54yt4EVCUcYrkHXQ26vAdkaFxD0=;
+	s=k20260515; t=1796679007;
+	bh=6EKx6n3nlt1V9t1MyMXwvOZQmzdbI1GcY0u4NO4L5o4=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=H9fGE46VKlihZQw0MZ79yzuvb055Rjs5E1j4q965GKNVlpcAmy+nszZsPMNvpO4ZM
-	 yfjPuOiApK428Qaqd2hyBrsPIRV0xQ8WiTD2l/UsU75ZrJ1oYHrLHdxTKgTiwXZvDp
-	 JaFJ3i/uYW1w4DYVehU6yEO4nB2DMiVcOHnofb9btcJIFJ+rkieWigdj79KbezkulV
-	 mHERKSa6+gCGX0RWf2z2kpl+REA6tU83XvgxlvTsJ6HbCEt5mSmt2Qmkn67J0U1Iiy
-	 X1tPBd6xgDTfuZ6/M+NSejVXhqRdmlFN1g4ihTbdGUGd1cD4oEI/TQze2LgWmEx4m/
-	 QXXX7fxPLIwqQ==
-Content-Type: multipart/mixed; boundary="===============0121001818993136467=="
+	b=AOwKIkvALNsSKYD66G310+Ya68Auh3cjqUzwD6deWLv84ZjsSRoraS6GzhWJIQO2X
+	 GVl50Z71VP9tI5oFzo/MSTpuTr6s9J54kYKzBkOjbVM+3I0OWEeXtYkSuBIf78Jmmz
+	 1/Hh0BogthKUB/SfqrXiRuoGFaFyGipwGPFnSEtYMX0NXHdYJ1aHQcWztJrH+4xckx
+	 JYhlorxJhc6E26Is9lX1pCc22uXtfSKho/woMb+HXLpEQIZ3dDZ+696OCRrAVAq0wf
+	 bkq7EdtO347+yJSZdsvQARZxPIYxKLiK52U9eA6LP9eHfDC9LOXB/CSqx97NSWbXeA
+	 ppsSwDLyz0mCw==
+Content-Type: multipart/mixed; boundary="===============7501013980524815531=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,69 +49,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <eadacf23dd138f0d9c9361f2078d47729c90699d7cf121120d825b1c7cc0609f@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 01/12] net: bpf_nic: Define the interface of NIC drivers in BPF
+Message-Id: <891c5ce857a3e5e4947f059a6b266bdd5e7e29bf7f715f53212cd71bb274552a@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
 From: bot+bpf-ci@kernel.org
 To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:29:54 +0000 (UTC)
+Date: Mon,  7 Dec 2026 21:30:06 +0000 (UTC)
 
---===============0121001818993136467==
+--===============7501013980524815531==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> net: bpf_nic: Define the interface of NIC drivers in BPF
+> net: bpf_nic: Add a driver for igb
 
-TL;DR: Documentation only: the bpf_nic.rst irq_enable() flow and
-CONFIG_BPF_NIC requirements look incomplete versus later patches (busy-round
-exit, napi_complete_done() false, PREEMPT_RT, unwinder).
+TL;DR:
+- igb_own_phy() release after an op timeout may write all ones to SW_FW_SYNC,
+  possibly making later opens fail with -EBUSY
+- igb_service() may leave rx_missed_errors at 0 by not reading RQDPC drops
 
-> diff --git a/Documentation/networking/bpf_nic.rst b/Documentation/networking/bpf_nic.rst
+> diff --git a/drivers/net/bpf_nic/progs/igb.bpf.c b/drivers/net/bpf_nic/progs/igb.bpf.c
 > new file mode 100644
 > --- /dev/null
-> +++ b/Documentation/networking/bpf_nic.rst
+> +++ b/drivers/net/bpf_nic/progs/igb.bpf.c
 
 [ ... ]
 
-> +    irq_enable()    ------->   enable the interrupt
+> +/* Take or drop the PHY, which is shared with the firmware */
+> +static int igb_own_phy(struct bpf_nic *nic, bool own)
+> +{
+> +	u32 func = bpf_nic_read32(nic, E1000_STATUS) & E1000_STATUS_FUNC_MASK;
+> +	u32 mask = func ? E1000_SWFW_PHY1_SM : E1000_SWFW_PHY0_SM;
 > +
-> +The stack runs after poll() has returned. There is one irq_enable() for a round
-> +of NAPI, when no work is left.
+> +	for (int i = 0; i < 200; i++) {
+> +		u32 sync;
+> +		bool ok;
+> +
+> +		/*
+> +		 * Ignore a timeout: an op that was cancelled can have left the
+> +		 * semaphore taken.
+> +		 */
+> +		igb_wait(nic, E1000_SWSM, E1000_SWSM_SMBI, 0);
+> +		igb_modify(nic, E1000_SWSM, 0, E1000_SWSM_SWESMBI);
+> +
+> +		sync = bpf_nic_read32(nic, E1000_SW_FW_SYNC);
+> +		ok = (bpf_nic_read32(nic, E1000_SWSM) & E1000_SWSM_SWESMBI) &&
+> +		     !(own && (sync & mask << 16));
+> +		if (ok)
+> +			igb_modify(nic, E1000_SW_FW_SYNC, mask, own ? mask : 0);
 
-Is this description complete?  In bpf_nic_napi_poll() (txrx.c, later in the
-series), after BPF_NIC_BUSY_ROUNDS (1024) full-budget rounds, or when the CPU
-is dying, the code does:
+Can this write all ones into SW_FW_SYNC when the op has run out of time?
 
-    work--;
+After the op deadline, bpf_nic_read32() returns U32_MAX, while
+bpf_nic_write32() still calls writel().  Documentation/networking/bpf_nic.rst
+says registers read as all ones after that point.
 
-and falls through to napi_complete_done() and ops->irq_enable() even though
-work is left.
+On the release path (own == false), every test passes on all-ones reads:
 
-Also, no irq_enable() is issued when napi_complete_done() returns false.
+    func = 0xFFFFFFFF & E1000_STATUS_FUNC_MASK  -> mask is E1000_SWFW_PHY1_SM
+    SWSM & E1000_SWSM_SWESMBI                   -> non-zero
+    own && ...                                  -> skipped
 
-ops.h says irq_enable() runs "at once if it has work", so should the text
-cover these cases?
+so igb_modify(nic, E1000_SW_FW_SYNC, mask, 0) reads U32_MAX and writes
+0xFFFFFFFB back.  That marks every software and firmware semaphore as taken,
+and on function 0 it does not release this port's own PHY0 bit.
+
+A reachable path is igb_open() -> igb_start_phy() -> igb_own_phy(nic, true)
+succeeds -> MDIC write -> igb_wait(MDIC) -> BPF_NIC_OP_TIMEOUT expires ->
+igb_own_phy(nic, false).
+
+SW_FW_SYNC is shared by both ports and the firmware, so the next open's
+igb_own_phy(nic, true) would see "sync & mask << 16" and fail with -EBUSY
+on every restart.  The other port's driver would also be unable to take the
+PHY or NVM semaphores.  It is not verified whether a function reset or
+CTRL.RST clears this register on real hardware.
+
+Should an all-ones read of E1000_STATUS or E1000_SW_FW_SYNC be treated as a
+failure, skipping the read-modify-write?  Alternatively, could the write
+kfuncs skip writes after the deadline?
 
 [ ... ]
 
-> +Loading a driver
-> +================
-> +
-> +The kernel needs CONFIG_BPF_NIC, on x86-64 or arm64. The PCI function needs:
+> +SEC("struct_ops.s")
+> +int BPF_PROG(igb_service, struct bpf_nic *nic)
+> +{
 
-Is this requirement complete?  The Kconfig added later in the series
-(drivers/net/bpf_nic/Kconfig) makes BPF_NIC depend on:
+[ ... ]
 
-    BPF_SYSCALL && BPF_JIT && DEBUG_INFO_BTF
-    INET && PCI_MSI && IOMMU_DMA && !PREEMPT_RT
-    (X86_64 && UNWINDER_ORC) || ARM64_CONTPTE
+> +	bpf_nic_set_link(nic, status & E1000_STATUS_LU, speed);
+> +	bpf_nic_rx_missed(nic, bpf_nic_read32(nic, E1000_MPC));
 
-An x86-64 kernel with the frame-pointer unwinder, or with PREEMPT_RT, matches
-the text but cannot enable the option.  The loader error "the kernel lacks
-CONFIG_BPF_NIC or a kfunc" would then point the reader at the wrong cause.
+igb_open_queue() sets E1000_SRRCTL_DROP_EN on every rx queue:
+
+	bpf_nic_write32(nic, E1000_SRRCTL(n),
+			IGB_RX_BUF >> E1000_SRRCTL_BSIZEPKT_SHIFT |
+			E1000_SRRCTL_DESCTYPE_ADV_ONEBUF |
+			E1000_SRRCTL_DROP_EN);
+
+With DROP_EN, a frame that arrives when a queue has no free descriptor is
+dropped by that queue and counted in E1000_RQDPC(n).  MPC counts a different
+case, frames lost because the on-chip packet buffer was full.  The C driver
+treats them separately: igb_update_stats() reads E1000_RQDPC(i) per queue
+and adds MPC on top.  The C driver also sets DROP_EN only for some queues
+(igb_setup_srrctl()), while this driver sets it always.
+
+When NAPI falls behind and a 256-entry ring runs dry, can these drops go
+unreported, leaving rx_missed_errors at 0?  That seems at odds with the
+bpf_nic_rx_missed() description, "count frames that the device has dropped
+for lack of room".
+
+Should igb_service() also report E1000_RQDPC(i) for i < nr_queues?  On the
+82576 that register clears on read.
+
+No later commit in the series changes igb.bpf.c.
 
 
 ---
@@ -119,4 +171,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============0121001818993136467==--
+--===============7501013980524815531==--
