@@ -1,120 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650228;
-	b=LjBS/Fuu+FvLifihAntECT77z4bHS3M06EnCqQ+3R7drXU6JCQd7hXeBRtrA4Igb3OY1
-	 H1tx7uxzXoCJnQ25Z7S3VhaWGy1TDArrC8Irxb70ryRukZnidAXFyGSJVor114XvMViqE
-	 +4jUsc4SE/zlgvyTslqhqqFNZ+I02Sh6FcKwAWAc+vrdCBQZptabqhYjoeqGMNVMo7ezR
-	 RbrjP1JGVG1CzIwudZ+XEf0fgFQxRueyimlMJyP2ydb38pIiL/3cBkw3xA+3RVBT5KUf6
-	 CO9WWzCX4h4y8x41MaPdWsETAi5o8uVT0xQUr4Y6SJumFesouYPqwMrvYvCri5LFPUA==
+	t=1796650359;
+	b=dIHCVbuorayRHY3J1CaYX3V4upIXRZ2x4ijw+Fk6FBq9MNmpq038FoLRSqopvF+dukGI
+	 VrxKiY9nUeJECGHI7XP/s1WF9M+Z6uXcVOkP4QR6ZMGINit2u3P9cNOayleDacgHMdzLK
+	 D/Np6RF6s541Ir/dCZhltL5DeN7hGL3yeW3Su09Q4cU3yp8wacQaw9GEpM9+TNuDHJghQ
+	 aP8QGvbC3qIMTXkkaRA1cswNv1sui1wccHi3pbJ4IckauFUBA0LSGsEoeqz/QMlrWa/7/
+	 oynAAUvL7jJ+Bx6q1EBslaX6uJwRUJpMxLbE0OxLzjbRJfwq6phoyRgLV6/qagTOLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650228;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KYsfHCQBMNy8d35Ud4u9z7pbpekrPyB1KkhvKBSmGuY=;
-	b=lLg/hmhsQQGLSy0Vb5+f4z+jOS5dfTIAGLhfs/HrN2wxh3XPfI+F/JgapRowo4gZvYtc
-	 roa15h3uuloW6gjPyAhlYfgfUNqeb0GNLqt8z8YB/Pl2mN+7KbjRRLFGb9jmHZZbB0kwd
-	 QR2tY4PvkiIyBW13qRq9kTz44WrmpVU7/aJiaoz7/O2JC7ATeAR3vHUjc7J6Ko98+BoqE
-	 eSWGTa3c81S0cQSz17okXJnrTOgQ17dvWQuaVsyDIkRMxl4Lw5EuO7n9bq2Ekl2uv9Ni4
-	 pPH3rO5grhOMdUgwdqbdfap8dgs+BUdKj6uPJILUJOb+G3zptiJTmcLCmMj9K1/0nYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
+	b=hQC186EBNreWvD3PK/4si7DEqot0usCCOAu++7SLK635URKdKRqtNRQX7caqqkc/frZf
+	 rlQd+rqELNAvvNdLxPEdVZgZ7J8SrZNMHXN0atjiKLkdWrbAnLcc5Fhpx0/X12LXSIb+/
+	 WCps2eQaFfTsxQb+Oes4DDQ9c8W2lavyYl8hpD33rYJrqQaiDT4wNCILQz8xDthV79MI4
+	 LBwvVT78nY8pExe6vovdYWmc1OzXGblXiAt3cTe0j5wJT3qPCxogip2T6F4LsKggdY2oc
+	 uiNPHlUYt/B7uVBvyACK5dz2frSQPT4sBHQo5UT1lZqJx2aU2hGmOtnQ//Rxvz0BbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=H65GuhHt;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=ClZIFEjh;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b="S1fVUpo/";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCC5606A31D;
-	Mon,  7 Dec 2026 13:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCC5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B1D606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B1D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=H65GuhHt;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=ClZIFEjh
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796650226; bh=KYsfHCQBMNy8d35Ud4u9z7p
-	bpekrPyB1KkhvKBSmGuY=; b=H65GuhHtwMjagucYT/OgebL2KlZNuIoK64BX0wu95SqmHiyeIz
-	/BNsK6nRZnshL/5ARD25Gh3OlbOQb6YL9JCw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796650226; bh=KYsfHCQBMNy8d35Ud4u9z7p
-	bpekrPyB1KkhvKBSmGuY=; b=ClZIFEjhn4O6XKjcDFr9cXo/H8XsAKA1TPbJB8k+oFzlUCQnwb
-	5CDYdCNU6SKQSjii2tMizZTcdI/viIRaYI54Q//XXZYP7iNR+u3yiUll2jASsrF4/z9xQ4818GU
-	MWN2JFeYu7EERemxBk1CGpDjLdd6V2Q5PrSKXWH/OBSQsfDfm0o41b2TjJMILoeJMn/z0YQg99O
-	FFPVBzxdeqw49az/51OC8XMiouND93q+OtNMHFCEm+fc5d+4oxEa78h5OsHzXWUtQv5jg6Q2tMY
-	VnSHxWtSZbYJDrKh7tHjCUA4flDdfHiACdKUzViapvuMYPbG1skQ2gVoPUba624C+qQ==;
-Message-Instance: m=1; h=sha256:A1C8jQsRMVMbaAd97lrmVIwIP7BQY2deV7LRk5Tq
-	HOc=:nQ7IFuw1NC3PJ+ssb/6hnwY/hpbJwxUKKx8bsXYK1Yo=;
-DKIM2-Signature: i=1; m=1; t=1796650226; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
-	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
-	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PGtvbnJhZC5keWJjaW9A
-	b3NzLnF1YWxjb21tLmNvbT4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdl
-	ci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5l
-	dGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:/g51ShIh
-	LPNhQitPHQbNdsLR2+Ml/M2RnHq00dCSqF4dYTyJkbv/oqyCNS60Lh6FGX1S/OqBfvXxy4er
-	IAdaDA==|v2-mldsa44-20261206:mldsa44:Nf45KiZNu+Z8IiUKL0S1s0SUhAp3ZzTk9S9p
-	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
-	AAAAAAAAAAAAAAAAABMfLz0=|v2-rsa-20261206:rsa-sha256:hcAXKHzQXl3zhkxPmgXN
-	Kb3Rz/9JUo5CzqQIgR6adpiL2Ivrb/03sLDrVQDJ1IsSFh5NzZTHH+sNGtQY8uHsGgR1Nvi7
-	UdlDd4PbzRRIvt6YRzvHL2ygmqnDdtk3+PDKac553E/RmWeLIy4Gu3hrnl+JmzTgsjKtHhZO
-	arVI8TwWjHdr9ekHhs+4gbpUg40hFdlI5SNRMNQSszlLJdypOJ30QhuqVMxlITFKD9OeFmvy
-	x9bi+sicOLoksBVGNGPtdY4beH2upb3SK3XVWHmQFpgKnXY7eu0tD8C19iXWUuFEMesjREne
-	zbU5JEyajLLjrnnEY0hKH18aGvPwpK8U5Q==;
-Message-ID: <f69372ad-3068-4fc6-a715-a25c6ac6588d@mainlining.org>
-Date: Mon, 7 Dec 2026 16:30:24 +0300
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=S1fVUpo/
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so1259925e9.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 05:32:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796650357; x=1797255157; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
+        b=S1fVUpo/TZw73P6L53OhOPbQiBMiCIOF+dSwBsEhYD+e7mGHPCwke+oYhj4h3Kkb2i
+         BWxOg8+QEfXOhTajcQgUfRZpUSLnvK/fDR7FndUJ/BHHMSxs/FhKkUeEphh9IX6urd+H
+         tkBembMGlwH9f2RHVSXyYVVkcGVPNjT5nnbdokBqpXKHXtiuzp1KBecuIQIUpO5UkMZM
+         AbrtbvfkC29Q7UfNIKCwmzPKVmBIX/yaHPC96ShjzOBQhoaCALnsUjAHbCdauG+urJfP
+         chW5mawTksXT6PTIuFdriKPsc53nARGVNtdUWjzwV7g6HplFkRZvd0M62bILP2KzfiVi
+         FFbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796650357; x=1797255157;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2O+aNwz/hGbVx/2rn/pVSK7b7p0sCY+Tt5qD4J9el+w=;
+        b=wfDnliKfr1iPek6yAhuUboIERCNTVvefbmBqprY/BqtFe3jY8aNTlhGg6/ArKd5R7E
+         ydanWWZdP4QEnNhc+emXFOHipmHhcX25Y+fyYDI9MsoJfQ9ehDZr1AWj0+kdQVBNBXSH
+         d/8f/GRlnXMpwEMR2ZsdWe69PQGHQCqBmwqXO2DfZW1sxaaRWsTTfZw3F7x/tyyaBTQ7
+         dXs4iJ+MHdpKETNr665EE4dILClk5l/+PJ/dBLhbhTRUkzGGg9L9HiI9Kgd364daES/P
+         prXUH+k/uVbsiBDLazYzNyNiw8bBKhqP8XZPdwjygxwll4DY0cgupf0MNBeYOVl0hWXS
+         kIrw==
+X-Forwarded-Encrypted: i=1; AL+hErHUbEc2iWRwp3OT73U1jD9n42EJwMscP8qfqhocJICd9eU+kkwXI+7PLPH6bVczQp9rgs95x1Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BuxSgjMJZ15g63mbSYn1Bdbnx+KMFAvhZCtuNO0IMLEOj/X1l
+	VUasaEl1xtEMj3zu5MZKV2ro1TvkV6IV97PsDqUVMTGafd4KzmNej588jCE2ZGUNk9Y=
+X-Gm-Gg: AZFdTZdBJdOPmwALEKrJYGshOB2zPAj5VFUox1oxjpkGjkKQoZPAssOw4COQ3avXLUJ
+	8th4H5TAGI28Z/uyKiIBnGLXkAekR0oqsGp9tdXFPnBWOu89rlTWclSb9Bm/2IJgZ/uk3k6iFex
+	VYw1xSJQWOPB0tTwzFt75k/bc2Nq9hAqJdSkou8DNEEsnq2rvyJxWvM/w835Xx7JJ/ReTuot9sY
+	qCWI3jF8T/tiFv8D7CmfK556mbtbQwVbFKAFCpRjcBwE4Ov91TsV91wQTwip3DV4hTUS6JN2nV2
+	r72lkDPwxHVAndOvpF1qCYcWbnU3YfloGkH9WmtM0SvvPgHjQgDbQPObQTulizXNIzyWNDmGhE1
+	c5xy5VTmJ0bxbnb4hCXDtUUcZKukt3QgTyWS/5EhlalwO11syr1pRtNvFeYF71+CMe55+zxIN9y
+	1n51ekEG4+H0+pEfUtAAw2aSDiaP55kxPnE2/Gii8IRao1p1Rv3wuSjJau0aFd4IfDKGGLjohLA
+	eZI4dQtuxGwzLk5dvuFl9lPvXA7CKNIdajEILfz6VsdSTRGSGY7qkMql0fqTrdax/Di/PPV7+xo
+	9LXMu1lS4ncx/aoVeueujFRDgH6lwDAIoMiivRObXIC8p8/0Beg0+x3sN/CXHBY/zzBYfWSILN9
+	nOY0x
+X-Received: by 2002:a05:600c:8a6:b0:4bb:e1df:7a9a with SMTP id 5b1f17b1804b1-4bbf109d60bmr100933495e9.1.1796650356569;
+        Mon, 07 Dec 2026 05:32:36 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17d428asm218290135e9.4.2026.12.07.05.32.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 05:32:36 -0800 (PST)
+Message-ID: <5cdec21a-b5df-4234-9500-77bece297c68@6wind.com>
+Date: Mon, 7 Dec 2026 14:32:35 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -125,94 +94,94 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, Vladimir Lypak <vladimir.lypak@gmail.com>,
- Sireesh Kodali <sireeshkodali1@gmail.com>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
- <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
- <b2255c18-7e73-42b9-bf09-50d13d05c2fa@mainlining.org>
- <b6148897-af01-4e76-ba4e-375a6f3d3d42@oss.qualcomm.com>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <b6148897-af01-4e76-ba4e-375a6f3d3d42@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH net v3] pppox: drop queued packets on channel handoff
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, willemb@google.com, andrew+netdev@lunn.ch,
+ jchapman@katalix.com, horms@kernel.org, qingfang.deng@linux.dev,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+References: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+ <179649328278.3146.6698236366190635617@kernel.org>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <179649328278.3146.6698236366190635617@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Le 05/12/2026 à 18:54, netdev-bot+sashiko@kernel.org a écrit :> Thank you for
+your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] A deferred purge callback from an earlier binding can empty
+>   the receive queue of a later, still-readable PPPoE connection.
+> - [Medium] `po->purge_pending` is the only signal that `po->purge_rcu`
+>   may be passed to call_rcu() again, but it is published without…
+> 
+> --
+> 
+> pppox: drop queued packets on channel handoff
+> 
+> This patch removes the synchronize_net() and the drain to ppp_input()
+> from PPPIOCGCHAN. In their place it takes a socket reference and queues
+> an RCU callback that purges the receive queue. If a purge from an
+> earlier binding is still pending, PPPIOCGCHAN waits for a grace period
+> and purges synchronously, and pppox_exit() now calls rcu_barrier().
+> 
+>> diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
+>> index a6f72c813bef9..605054013a34d 100644
+>> --- a/drivers/net/ppp/pppox.c
+>> +++ b/drivers/net/ppp/pppox.c
+>> @@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
+>>  EXPORT_SYMBOL(unregister_pppox_proto);
+>>  EXPORT_SYMBOL(pppox_unbind_sock);
+>>  
+>> +static void pppox_purge_rcv_queue(struct rcu_head *head)
+>> +{
+>> +	struct pppox_sock *po = container_of(head, struct pppox_sock,
+>> +					     purge_rcu);
+>> +	struct sock *sk = &po->sk;
+>> +
+>> +	skb_queue_purge(&sk->sk_receive_queue);
+> 
+> [Severity: Medium]
+> Can this callback drop frames that belong to a later connection on the
+> same socket?
 
-07.12.2026 16:19, Konrad Dybcio пишет:
-> On 12/7/26 2:09 PM, Nickolay Goppen wrote:
->> 07.12.2026 16:08, Konrad Dybcio пишет:
->>> On 12/7/26 1:46 PM, Nickolay Goppen wrote:
->>>> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->>>> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->>>> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->>>> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->>>> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
->>>> ---
->>>>    drivers/net/ipa/Makefile                           |   2 +-
->>>>    drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
->>>>    drivers/net/ipa/gsi_reg.c                          |  12 +-
->>>>    drivers/net/ipa/gsi_reg.h                          |   8 +-
->>>>    drivers/net/ipa/ipa.h                              |   6 +-
->>>>    drivers/net/ipa/ipa_cmd.c                          |  78 ++---
->>>>    drivers/net/ipa/ipa_cmd.h                          |  20 +-
->>>>    drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
->>>>    .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
->>>>    drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
->>>>    drivers/net/ipa/ipa_endpoint.h                     |   6 +-
->>>>    drivers/net/ipa/ipa_gsi.c                          |  18 +-
->>>>    drivers/net/ipa/ipa_gsi.h                          |  12 +-
->>>>    drivers/net/ipa/ipa_main.c                         |  16 +-
->>>>    drivers/net/ipa/ipa_mem.c                          |  14 +-
->>>>    drivers/net/ipa/ipa_power.c                        |   4 +-
->>>>    drivers/net/ipa/ipa_table.c                        |  28 +-
->>>>    drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
->>>>    drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
->>>>    19 files changed, 632 insertions(+), 503 deletions(-)
->>> A 1000+ lines of diff with no commit message doesn't spark
->>> confidence. Please describe follow the obligatory:
->>>
->>> https://docs.kernel.org/process/submitting-patches.html#describe-your-changeslore
->>>
->>> and if possible, split up this commit into smaller, more
->>> digestible chunks
->> Oh, my bad, forgor to add a description
-> Please also run b4 prep --check for the next submission which
-> will run checkpatch on the whole patchset, it will point out
-> some obvious problems like this one.
->
-> If you're into that, you can prompt an LLM with something simple
-> like:
->
-> """
-> We're in a linux kernel tree, don't build it, don't edit .config.
-> Review the patches on this branch.
-> """
->
-> It's not as good as sashiko, but it gets you ~80% there for a
-> couple cents (with the cheap models at API rates) or next to
-> nothing if you have subscriptions/a local setup
+Right, only PPPoE allows reconnecting a bound socket. I will wait for a pending
+purge in the reconnect path of pppoe_connect().
 
-This series was made using deepseek and local qwen4, and I've sent it 
-for some feedback
-from knowledgeable people
+> 
+> [Severity: Medium]
+> Is purge_pending ordered strongly enough to make reusing purge_rcu
+> safe?
+> 
+> rcu_do_batch() clears the callback pointer just before calling the
+> callback:
+> 
+> kernel/rcu/tree.c:rcu_do_batch() {
+>     ...
+> 		f = rhp->func;
+> 		debug_rcu_head_callback(rhp);
+> 		WRITE_ONCE(rhp->func, (rcu_callback_t)0L);
+> 		f(rhp);
+>     ...
+> }
+> 
+> When the queue is empty, skb_queue_purge() in pppox_purge_rcv_queue()
+> returns with no barrier at all. When it is not empty, the spin_lock and
+> spin_unlock pair does not order an earlier store before a later one. So
+> the func = 0 store and the purge_pending = false store are unordered.
 
->
-> Konrad
+Right, I will use smp_store_release()/smp_load_acquire().
 
--- 
-Best regards,
-Nickolay
-
+pw-bot: cr
