@@ -1,69 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610177;
-	b=3eFH3svYeA+PnK3l4i6cFEbjOPHXIN1ApVZSYV+sdQvp8T76Mn682J+lcqcS2s+sSDql
-	 9lX0cPkcej2AQwAGGBu6UN3VyUrLPceQ9soT5i060NPpdIsKT4rFlkssY8kJAbpQdYT3j
-	 horQ4wM1rEyv1Z+Hfka9OG3IHGRHtbRE2gETsCC2hzFAh8EWUrJvovW4vg+0F9EeR3YkG
-	 NR+Hmt0L36Wni82a9GkaUtN0Ax2DT8mu/QFasHd4j3RO2/IABrzw1cJLex/BqbsgL/P5+
-	 70a0nBVXzoKA88kAtdJdaiRflAwnnHXHEghJTkSlGfPueIX8Q6cdtlk5nnFH06+g7Sw==
+	t=1796610252;
+	b=N79GWemnp3hBfHCY2DYmEFH6cF6Hjio6fwpJ29kd+uXR52MZ+TdiAqX7f5MRhJui8m0T
+	 WyPtB5lQDIbRQnLH4I9bcmGqyJwpUgf71iUIoA0yC6Q3BDsF2O9PiXwiY9zPQFgxhf2zQ
+	 SauvCWdoTZckFygXScN/vOH1LxpN5ORZBFvGgfPInBlTgzYyJocKPSJNxHcYa7ieMkDi8
+	 cj1rlttrseNw+TLqF3OFFFF0RB3w/et2AN19iOpm4/+Yuya4rHpsUTJLk/hYcSlfhk2bL
+	 NVNYXUgXsm8njX+zyC9phoZWYZaG1uNU2Quz8HTOsZzp+Pq83+BeBoxtIIhXAeZdGbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610177;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WthWZCCmzldn3PCmwhaajKH6CR1McjVHaPNuGNAika4=;
-	b=Qd4LCuK/PegrbFYsrDba0eJk7L0ZC7lQdFY5BXxjthzSokTARAYhpbQPIHdcAvWXRpNy
-	 Iht7rmepPL7Yaqi/dkdLTjNwOqXWBSAzD8JtYLdUOtTHD1ETzogHvXL2pTzK5ypdaUnPr
-	 9Jy/cgwNpdxUivdX5i1RC3bNNGMF5TXB5WQ9NheHk8GgjdxpKlAp8xkolfqddqSWC6KF8
-	 86q9PGKYhTsb8dcLLiwMaZYQ1OZeur7LEEX6BClIuak+JGUnNKt3g/Sxenu1nNgJH/LfN
-	 /zAxejX4uo1S7O3O/vF7wcbgCmMyocrs0izsdKJYaUt60/5w9yHH86BF1buik5zVmog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XG9nW7LeI5jOkSYcxVsV1LO3n84mZ7+YrPacvDxjZHQ=;
+	b=IAnogXeO92xhD56QrFf6yJ6nF1wM+w/XrO4fSUV0gTkGICuGSon9Svpx4o9lt8AKKYhg
+	 uwYQTsZceOxekYWYa/4eVWif+FoqmDFaBx8UaONZfZXub1iKHTZaCpH3O8/x8m5orX4F+
+	 +pxoDbvoRwyD9Aos9kOhVHiZFTDusDnxrSf0yxvEd7uqTP3zVKhnmfBrafBQ1LvRzl+Az
+	 UxoW4VuwbMuWTSP581z6WqEWFLbNK4gha4y4Ke7ZhlGzhbiCKYt+qibV/dmKPM/L2oAsd
+	 s73Kxl88H5MIe352urmscL+VAJtwF+fdOz+D4O9fSCbFPgPQmHDO8EM7TOUJ9Mlww9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CDDy7avd;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3548606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 02:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3548606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P4OhLa43;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84979606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 02:24:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84979606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CDDy7avd
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P4OhLa43
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f04b676219so17699055ad.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 18:24:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=CDDy7avduuFNAuFNLV624YRexFxooUjVvCeniKR+RDSU5yz7RGajRp4AptT4DgM5c3VWjVFKM+YPB
-	 yltVzKIBx9SeXUsNQwJSg/zVcJVCBrbSk/0p/fnQM4NYGAaCJ8qSsgEc2I+8w0nWRww8nU8qwvTnf7
-	 m54oQpRg0gE5kufE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b16187c99c-55bac;
-	Mon, 07 Dec 2026 10:22:52 +0800 (CST)
-X-RM-TRANSID:2ee86b16187c99c-55bac
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from debian.localdomain (unknown[39.144.156.219])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b16187a796-e938c;
-	Mon, 07 Dec 2026 10:22:52 +0800 (CST)
-X-RM-TRANSID:2ee56b16187a796-e938c
-From: caoping@cmss.chinamobile.com
+        d=gmail.com; s=20260707; t=1796610252; x=1797215052; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XG9nW7LeI5jOkSYcxVsV1LO3n84mZ7+YrPacvDxjZHQ=;
+        b=P4OhLa43tYGwoBC3Og1QswsdMB4WJK7rjtq/wQdRgq5cchSqlBaUZq+MGMJT14UR5Y
+         qU6JbCUZTPOMmP7OvteRk8Rz2kJHTw3Lis8He2j6XS9b+ZLCSDqRjCRJISBzr/NGTZEC
+         3u9zaVPQgKV0WkUfNixkdWO23Z+396wNr91el7wpcpUyVWU3x+X4UvZmpgT/z1wmdrAQ
+         gnnqpcu9o4OgqmPOU2KR2l9LPjV1UEin/IqfV6vXvp2l2yx2lSjZ4bwZ/GW4LN6OZw0L
+         vee/+vzLbI4WJHIxSJsneO33Hdh8zWIjM34sVvnSS0VXtoko3Twt+X/xyrMBwqgyOQty
+         UFLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796610252; x=1797215052;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XG9nW7LeI5jOkSYcxVsV1LO3n84mZ7+YrPacvDxjZHQ=;
+        b=vu4dpc/QKkR8Ll9KH5UQdlSNEh06Lci/4FxCpDyW888Jykp4nVYvYVS6uezR8bDdr1
+         zHyEOtwxzPXaEZ6CUrQAPTjywcISGEgCWT9IDS8gLI27FIMLrBBYcsw9/AXce8D1a5jM
+         SBHM8HuNq3D0b6kjv/M4S/0LI9JMlfDAQoleUhKPcVI6e5Pmu5TwGRb7tI9FAZZKIfjo
+         F8ghu52+5cS2B6Ed2oB1S8UQWBRb6lGLxVHwtv4bPF0xL1aHgeKcVsLKZKGrTBQO6sEE
+         gO1lzS9ucvczixoNZFM7LDsIGvFuixQlxfd78paDsH72fHzRchNy+FNJYmq5/Ea402VI
+         F1GA==
+X-Gm-Message-State: AB4q+uGDEsD1/HKEOKyftX+g577GCXmxhDo0HWqvmSCjPrQR4rfDmZtx
+	TSTtls4/7ec0zlkGZCUbWSKb06wHM3VKEVNOhXPeXHAjwzFIB4nC10q/6/1WRsTy
+X-Gm-Gg: AZFdTZeoWrTRGTVqF0TvLxMQ6E7ZHGXa3M6+FWlyegYHB07XR83tFyZVR5Kr/NRniVh
+	MXcFqAAnZ2BpUPWeLC6r/d3MCt2VmYsSOrGZ/q5s3WE4UUpRhLDCfLAu+7EvuanKTgs8UCQvJ5d
+	oMf5Djr+tns715kZ4Cd/2p0ppgetf3QXIuF+v3yCRfYDI813PNknpANUFcVwg3ZFZYbvXPZoqYq
+	023ZanQlOrV8+kmQ7DwxvMmrOtC326FrRQj1kdWxK5sgtlwznhnEsk2dks0Rtfr6pffEPpLOmj7
+	NWLgZZ3YVW9gmw0aXOHGM+nTxWDstY5T2FrSjPiQZwZgOtdoaUggjaWzAsXebrQ32ChAcEyLj18
+	ZXRVjF48TmfMLMJj6CNfrir2b4n8a7C8iCSCG2OJ9ZUJi74aGAw49NMXjPJ9/69FIMFAC2roLDT
+	RO9qQqI4gFPJwW0UzSxy92pZFXnYi+gNqosbpZjJSpuCKnyBEp4r7H4nfQ/NyXJ/rSrkjBFRsAU
+	TRilz//Q08CNFyoSn0XynCklxy/MUQn/iDQCQR3rKfD36OOgkD/w86+M/QoCd+qH86bkCFX8r5u
+	WMxmmMgc//P442V/jiIZonazkFu5ggrLr1HbsZFW9TA85rxwlVNmS1U=
+X-Received: by 2002:a17:902:ccc4:b0:2f1:af0a:5b94 with SMTP id d9443c01a7336-2f1ba15840amr84709375ad.22.1796610251534;
+        Sun, 06 Dec 2026 18:24:11 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac1:76a0:d30::1d0:db])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0e3sm40003505ad.33.2026.12.06.18.24.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:24:11 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
 To: netdev@vger.kernel.org
-Cc: kuba@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	idosch@nvidia.com,
-	rahul.priolkar@asu.edu,
-	yotam.gi@gmail.com
-Subject: [PATCH net] netdevsim: serialize psample enable and disable
-Date: Sun,  6 Dec 2026 18:22:50 -0800
-Message-ID: <20261207022250.1198354-1-caoping@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.47.3
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net-next v6 0/7] net: dsa: motorcomm: Reject isolated redirect targets
+Date: Mon,  7 Dec 2026 10:23:49 +0800
+Message-ID: <20261207022358.37700-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,178 +101,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Caoping <caoping@cmss.chinamobile.com>
+Port isolation takes after REDIR judgment, but software delivers such
+frames. Reject such offloading and handle bridge changes.
 
-nsim_dev_psample_enable() and nsim_dev_psample_disable() run from debugfs
-writes. Neither takes a lock, and both act on is_active and the
-psample->group reference:
+Although triggered on YT9215S, target to net-next for low severity but
+major refactor.
 
-	if (psample->is_active)
-		return -EBUSY;
-	psample->group = psample_group_get(devlink_net(devlink),
-					   psample->group_num);
-	schedule_delayed_work(&psample->psample_dw, delay);
-	psample->is_active = true;
+v6:
+ - fix build warning
+v5: https://lore.kernel.org/r/20261206022040.4020726-1-mmyangfl@gmail.com
+ - reject bridge join that break redirect rules
+ - ensure no frames are dropped during isolation update
+v4: https://lore.kernel.org/r/20261204101300.3680838-1-mmyangfl@gmail.com
+ - do not block hairpins on standalone ports
+ - derive port isolation masks on the fly
+v3: https://lore.kernel.org/r/20261201081459.2104904-1-mmyangfl@gmail.com
+ - compute the isolation masks in pre_bridge_flags
+ - fix code type
+v2: https://lore.kernel.org/r/20261129115556.1669188-1-mmyangfl@gmail.com
+ - recompute redirect rules on bridge changes
+ - reject bridge flags that break redirect rules
+v1: https://lore.kernel.org/r/20261127142732.1337041-1-mmyangfl@gmail.com
 
-disable() clears the flag, cancels the work and drops the reference, with
-no lock either.
+David Yang (7):
+  net: dsa: motorcomm: Remove local cpu_ports_mask
+  net: dsa: motorcomm: Do not block hairpins on standalone ports
+  net: dsa: motorcomm: Derive port isolation masks on the fly
+  net: dsa: motorcomm: Reject isolated redirect targets
+  net: dsa: motorcomm: Reject bridge changes that break redirect rules
+  net: dsa: destroy the bridge port before the leave on join rollback
+  net: dsa: motorcomm: Recompute redirect rules on bridge changes
 
-Two enable() calls that both read is_active == false each take a
-reference, but only one pointer is kept, so a later disable() drops one
-of them and the other is leaked. Two disable() calls that both read
-is_active == true each call psample_group_put() for the same reference,
-so the refcount is dropped twice for a single enable.
+ drivers/net/dsa/motorcomm/chip.c | 309 +++++++++++++++++++++++++------
+ drivers/net/dsa/motorcomm/chip.h |  11 +-
+ drivers/net/dsa/motorcomm/tc.c   | 150 ++++++++++++++-
+ drivers/net/dsa/motorcomm/tc.h   |   8 +-
+ net/dsa/port.c                   |  12 +-
+ 5 files changed, 412 insertions(+), 78 deletions(-)
 
-psample_group_get() and psample_group_put() update the refcount under
-psample_groups_lock, so the refcount itself is safe. What is not atomic
-is the netdevsim state transition and the reference taken or dropped
-along with it. I add a per-device mutex to both handlers, so the state
-check and the reference it guards cannot be split by another writer.
-Holding the lock across cancel_delayed_work_sync() keeps enable() from
-arming the work while disable() is cancelling it.
-
-nsim_dev_psample_exit() still drops the reference without taking the
-lock. The knob is created with debugfs_create_file(), which wraps the
-write in debugfs_file_get()/put(), so debugfs_remove_recursive() returns
-only after any in-flight writer has finished. When it returns, no writer
-can be running. The delayed work is cancelled before the put, inside the
-existing is_active check, and the work never takes the mutex, so the
-put cannot race it either.
-
-Rahul Priolkar reported the reference imbalance and the resulting
-use-after-free on netdev. I reproduced the leak on
-v7.4-rc4 with two kernels that differ only in this file. Two threads,
-pinned to different CPUs, write "1" to
-/sys/kernel/debug/netdevsim/netdevsim1/psample/enable at the same time;
-then the knob is written "0" once. The refcount is read back through the
-psample generic-netlink GET_GROUP dump, and nothing else uses the group:
-
-  unfixed kernel: 20 references after 500 rounds, 72 after 2000, and the
-  count never comes back to 0
-  patched kernel: 0 after 2000 rounds
-
-A second enable() that is serialized behind the first still returns
--EBUSY, and a second disable() returns -EINVAL, on both kernels. I did
-not reproduce the KASAN use-after-free, because those kernels were built
-without KASAN.
-
-Fixes: a8700c3dd0a48 ("netdevsim: Add dummy psample implementation")
-Reported-by: Rahul Priolkar <rahul.priolkar@asu.edu>
-Link: https://lore.kernel.org/all/6b119c46.be2e0958.18ba9b.19f8@mx.google.com/
-Cc: <stable+noautosel@kernel.org> # netdevsim is a test harness, it's never loaded on production systems
-Signed-off-by: Caoping <caoping@cmss.chinamobile.com>
----
- drivers/net/netdevsim/psample.c | 42 ++++++++++++++++++++++++++-------
- 1 file changed, 34 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/netdevsim/psample.c b/drivers/net/netdevsim/psample.c
-index 1e71c3da4def..9403e721e5cc 100644
---- a/drivers/net/netdevsim/psample.c
-+++ b/drivers/net/netdevsim/psample.c
-@@ -6,6 +6,7 @@
- #include <linux/etherdevice.h>
- #include <linux/inet.h>
- #include <linux/kernel.h>
-+#include <linux/mutex.h>
- #include <linux/random.h>
- #include <linux/slab.h>
- #include <net/devlink.h>
-@@ -21,6 +22,11 @@
- #define NSIM_PSAMPLE_L4_DATA_LEN	100
- 
- struct nsim_dev_psample {
-+	/* Serializes enable/disable so that psample_group_get() and
-+	 * psample_group_put() stay paired, and protects group/is_active
-+	 * against concurrent debugfs writers.
-+	 */
-+	struct mutex lock;
- 	struct delayed_work psample_dw;
- 	struct dentry *ddir;
- 	struct psample_group *group;
-@@ -135,37 +141,51 @@ static int nsim_dev_psample_enable(struct nsim_dev *nsim_dev)
- 	struct nsim_dev_psample *psample = nsim_dev->psample;
- 	struct devlink *devlink;
- 	unsigned long delay;
-+	int err = 0;
- 
--	if (psample->is_active)
--		return -EBUSY;
-+	mutex_lock(&psample->lock);
-+	if (psample->is_active) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
- 
- 	devlink = priv_to_devlink(nsim_dev);
- 	psample->group = psample_group_get(devlink_net(devlink),
- 					   psample->group_num);
--	if (!psample->group)
--		return -EINVAL;
-+	if (!psample->group) {
-+		err = -EINVAL;
-+		goto out_unlock;
-+	}
- 
- 	delay = msecs_to_jiffies(NSIM_PSAMPLE_REPORT_INTERVAL_MS);
- 	schedule_delayed_work(&psample->psample_dw, delay);
- 
- 	psample->is_active = true;
- 
--	return 0;
-+out_unlock:
-+	mutex_unlock(&psample->lock);
-+	return err;
- }
- 
- static int nsim_dev_psample_disable(struct nsim_dev *nsim_dev)
- {
- 	struct nsim_dev_psample *psample = nsim_dev->psample;
-+	int err = 0;
- 
--	if (!psample->is_active)
--		return -EINVAL;
-+	mutex_lock(&psample->lock);
-+	if (!psample->is_active) {
-+		err = -EINVAL;
-+		goto out_unlock;
-+	}
- 
- 	psample->is_active = false;
- 
- 	cancel_delayed_work_sync(&psample->psample_dw);
- 	psample_group_put(psample->group);
- 
--	return 0;
-+out_unlock:
-+	mutex_unlock(&psample->lock);
-+	return err;
- }
- 
- static ssize_t nsim_dev_psample_enable_write(struct file *file,
-@@ -205,6 +225,7 @@ int nsim_dev_psample_init(struct nsim_dev *nsim_dev)
- 		return -ENOMEM;
- 	nsim_dev->psample = psample;
- 
-+	mutex_init(&psample->lock);
- 	INIT_DELAYED_WORK(&psample->psample_dw, nsim_dev_psample_report_work);
- 
- 	psample->ddir = debugfs_create_dir("psample", nsim_dev->ddir);
-@@ -257,6 +278,11 @@ int nsim_dev_psample_init(struct nsim_dev *nsim_dev)
- void nsim_dev_psample_exit(struct nsim_dev *nsim_dev)
- {
- 	debugfs_remove_recursive(nsim_dev->psample->ddir);
-+	/* The knob is gone and debugfs_remove_recursive() has waited for
-+	 * in-flight writers, so drop the reference without taking the lock.
-+	 * Do not take it before the removal above: that would deadlock with
-+	 * a writer that is already inside the handler.
-+	 */
- 	if (nsim_dev->psample->is_active) {
- 		cancel_delayed_work_sync(&nsim_dev->psample->psample_dw);
- 		psample_group_put(nsim_dev->psample->group);
-
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
-2.47.3
-
-
+2.53.0
 
