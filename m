@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640527;
-	b=zJFzNgWlqsx8XG/DjoYbO1AlbZyLM13nkBS1ZYYALzBgnMqAJCiIw/FivqnbUDvpEE9k
-	 mnY9p67LiOx06OjhAok0obt1h4kcjr7CNvntTOhOTGO7s4Ne6rEWiUY98UJrPl4zWZ6yd
-	 xymX3/jYnAnuMIZqoMpfIlUxYD4c1xdQFIb8/6A2MiK/SRhGelC59AtqCeNPRBH9dxCnY
-	 yBXgD8GB6JVQN346rMmQbii0yvjU48lVW0RlEClCSWSIMBVEtyalfPdmu+rvkeCIi7hWI
-	 WS2firvfe/8oXHLAs4RjMiB/W0LgP4JUq2Muub0CWjLpV3lA1Sx3qSXhqsRHkLLqEoA==
+	t=1796640813;
+	b=irW5VHjHpxI9BxNGmQLY5qGyt4DCGVv4BRa2M4e4nkNGDDGJOIWyWRx9PTeYvhQ01w9z
+	 36zpB3aO5qCLqdmLWm87LcT7bTtyMZa4hC0b5o7x8f6YrR/oE3257knX/5zLomoSIunL0
+	 0ystTrmHQSk6RrFfKvCU5HdkHAJz1JYcq5GaiQWR5ecJ/elP4oLl3UAIhkJO0x9MA9LrQ
+	 Q3JyxCB/xymdmVPOa17VhT6zzf2MpGWBkZPuKxnphyiDCI8H+VhTcAhkybePV2yj9obDy
+	 +4Os1Wmoq9yfS4vK/1dpmblm4mRe1tvaQr0c+C78vc5lnw6Xob6vB4uTTusFtFrvXlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640813;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oAQyu/wcj2GqmMLdsxUQgXynnmZiz7oe17vYbgSM7ic=;
-	b=bLcFfbXv/2NrBDdzFriHADeiCkRbLiGV9LbFTse2yILRmsc2mh7veRhinT7I75ckozG/
-	 XgxhttMXQtdTC7RABdz1USyuW8P1wgosx4QbQwxfq2KT/m55bE9yDvWIXCHB+oOGa9X2g
-	 E66BTGdU4mNiMkI0eCyc6JjVbMbVSfaDXlA0Y/byRRNBL4h+4g+eGFmKad0Cch7TsK5DM
-	 NHRQooSZLNtlD5mMyRcYWSRBTh+EsB4DKOX+C5DZ4ZmzVYWkWDhA21CPtuzivV+k4E6Jx
-	 G84l9ugeMvr/cdtJI4lanv2caWfp7AYlrTFMUx1F/sA4ZRaXiwpirbi+kkwsrWK2jpg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JU2coo5HL+xTWrIVnGkZQ3yHWBv/Acl8nXkQvwlbElM=;
+	b=OB6G33KqgWhDre2jgbuPmBY574hdugMsYhuFWafEQmH7flznoNfpGNlVDACLAbVvrujn
+	 ik61zGMTIWpXswldxU5GnfPYM1HXvHWe0nvW6kGU5DP97IkO0tsV5jmGwvniASSF3Le6p
+	 kHh92iLhk48Hs2v0tpPiB7C+C4z0Ls6WKc+myAfD8YjQJp2xiJ9oEatWNCcvJt4xqHWXR
+	 tAksAUSXDcS+JgS9XJroSokx/LZmQHwALMEQ1FAyqt3ZW5M8ttIMlwPj1uxzEP5tLahsD
+	 UUc4h++bBZtbK5OSMqifgSmXWYI9ctb8jCDgil9mHv4TkcuugResMmoNxiFgL4NEGkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pCougXGB;
-	arc=none smtp.remote-ip=95.215.58.77
-Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WyLvYcCT;
+	arc=none smtp.remote-ip=91.218.175.31
+Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F008606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F008606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC3E606A322
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:53:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC3E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pCougXGB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WyLvYcCT
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CMCbRPERlIpovTduckjHqWdNbqfUZRPnI9p8VicoH64=;
+DKIM-Signature: a=rsa-sha256; bh=ftTREKa5P/ja4eVeg0n5Q0son+Bm+HVgk/iUwU+9HDQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796640524; v=1; x=1797245324;
- b=pCougXGBQYICBw0pVDz7m6Jkd2jFgzcR9mIK5HKn8306KDtr+Gx7TFQBf6dwqAJ6ZTq3khE2
- IXbO1Eg7KXv/dKZoMjVZ2QMFzU0bqJYQ0tOPyfyOCJBUk4ldbfADKUVTdy8IxCjPymPAd5tpNNj
- WzEgyMMLQT26l91ojOcSYQIc=
+ t=1796640810; v=1; x=1797245610;
+ b=WyLvYcCTN4QzhBS9MluKSkf0x3x8N2pXlwRpakN4gLTdizT1nJmirUVk804exTSvSqHn5Tb8
+ DifZvzlBGQIi3WPLU4995lBDetDJHN7uUkxpz+z/G1oxolZSxGBVG8k+HsL5bOXM9Dngxu2l35J
+ hVQ2GBLorFuHddbwWjE5uP2U=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2c77bf75339c6faf;
-	Mon, 07 Dec 2026 10:48:44 +0000
-X-Mizu-Trace-ID: 2c77bf75339c6faf
+Received: by smtp.migadu.com with ESMTPS id 3019444c20ff103f;
+	Mon, 07 Dec 2026 10:53:30 +0000
+X-Mizu-Trace-ID: 3019444c20ff103f
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <dce8c962-396c-4ac8-aece-c27926dd6a54@linux.dev>
-Date: Mon, 7 Dec 2026 18:48:33 +0800
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Junseo Lim <zirajs7@gmail.com>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Yuqiang Sun <izaiahsun@gmail.com>,
+	Peter Oskolkov <posk@google.com>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
+Date: Mon,  7 Dec 2026 18:52:42 +0800
+Message-ID: <20261207105311.172384-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,163 +88,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] tcp: fix scheduler starvation in
- tcp_sendmsg_locked()
-To: Tahsin Erdogan <tahsin@meta.com>, netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Ray Zhang <sgzhang@google.com>,
- Joe Damato <joe@dama.to>, stable@vger.kernel.org
-References: <20261206112432.2391601-1-tahsin@meta.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261206112432.2391601-1-tahsin@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+After an lwt prog pushed an IPv6 header, bpf_lwt_xmit_reroute() hands
+skb->sk to ip6_dst_lookup_flow(). When the flow has no source address,
+the lookup reads inet6_sk(sk)->srcprefs, and inet6_sk() is NULL for
+example when:
 
+ - skb->sk is a request_sock, e.g. for a SYN-ACK.
+ - skb->sk is an IPv4 socket, the IPv6 header was pushed on an IPv4
+   packet.
 
-On 12/6/26 7:24 PM, Tahsin Erdogan wrote:
-> On a non-preemptible kernel, a large TCP send can keep a CPU executing
-> within tcp_sendmsg_locked() long enough to trigger the soft-lockup
-> watchdog:
->
->   watchdog: BUG: soft lockup - CPU#0 stuck for 22s! [repro:139]
->   Call trace:
->    skb_free_head
->    ...
->    virtnet_poll_tx
->    __napi_poll
->    net_rx_action
->    handle_softirqs
->    ...
->    __local_bh_enable_ip
->    __release_sock
->    __sk_flush_backlog
->    tcp_sendmsg_locked
->    tcp_sendmsg
->    ...
->    __sys_sendto
->
-> Every 16 newly allocated SKBs, tcp_sendmsg_locked() calls
-> sk_flush_backlog(). Incoming ACKs processed there release enough send
-> memory for the send loop to continue, but flushing the backlog does not
-> guarantee a scheduling point.
->
-> Commit 16c610162d1f ("net: call cond_resched() less often in
-> __release_sock()") reduced the cond_resched() checks from every backlog
-> SKB to once every 16 SKBs, but left two gaps. First, the final SKB of
-> each backlog pass was not counted. A pass containing a single SKB
-> therefore did not advance the counter. Second, the counter was local to
-> one __release_sock() invocation, so separate invocations that each
-> processed fewer than 16 counted SKBs could not call cond_resched().
->
-> Commit c4e4056b2135 ("net: count last skb of each sk_backlog pass in
-> __release_sock()") fixed the first gap by counting every SKB across all
-> passes within one invocation. However, the counter still resets between
-> separate sk_flush_backlog() calls. If each call processes fewer than 16
-> SKBs, none reaches the 16-SKB count needed to call cond_resched().
->
-> Repeated calls that each consume a short backlog can avoid cond_resched()
-> indefinitely. Fix this in __release_sock() by calling cond_resched() at
-> least once for every non-empty invocation without restoring the old
-> per-SKB frequency. If the first backlog batch contains fewer than 16
-> SKBs, call cond_resched() when that batch ends and use its SKB count to
-> space subsequent calls 16 SKBs apart.
->
-> Keeping this policy in __release_sock() covers all backlog-draining
-> callers and keeps cond_resched() at the existing point where the socket
-> spinlock is released and bottom halves are enabled.
-> We have observed this soft lockup repeatedly in production and reproduced
-> it on demand on arm64 hardware. It is also reproducible on v6.18.66 with
-> CONFIG_PREEMPT_NONE in an arm64 QEMU guest using two TCP connections over
-> separate virtio NICs. A single 1.5 GiB send runs on CPU 0 while the second
-> connection continuously sends from CPU 1. RX interrupts for both NICs are
-> delivered to CPU 0, and the QEMU peers ACK every received segment. The
-> watchdog reports CPU 0 stuck for 22 seconds, with 84-85% of its time spent
-> in softirq context. Since v6.18.66 includes the backlog-pass fix, this
-> confirms that fix alone does not prevent the lockup. With this change, the
-> 1.5 GiB send completes without triggering the watchdog.
->
-> PREEMPT_NONE is unavailable on arm64 starting with v7.0, so this arm64
-> reproducer does not apply to current upstream. The fix remains relevant to
-> affected stable branches.
->
-> Fixes: 16c610162d1f ("net: call cond_resched() less often in __release_sock()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tahsin Erdogan <tahsin@meta.com>
-> ---
-> v2:
->   - move the fix to __release_sock(), avoiding cond_resched() from
->     BH-disabled tcp_sendmsg_locked() callers
->   - guarantee at least one call per non-empty invocation, then space
->     subsequent calls 16 SKBs apart
->   - update the commit message to describe the new policy
-> v1: https://lore.kernel.org/netdev/20261205012134.1218271-1-tahsin@meta.com/
->
->  net/core/sock.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
->
-> diff --git a/net/core/sock.c b/net/core/sock.c
-> index 5ed63d2d8976..8dfe80ed7f6c 100644
-> --- a/net/core/sock.c
-> +++ b/net/core/sock.c
-> @@ -3334,8 +3334,12 @@ void __release_sock(struct sock *sk)
->  	__acquires(&sk->sk_lock.slock)
->  {
->  	struct sk_buff *skb, *next;
-> +	int last_resched_nb = 0;
->  	int nb = 0;
->  
-> +	/* Call cond_resched() at least once per non-empty backlog drain.
-> +	 * Space subsequent calls 16 SKBs apart.
-> +	 */
+KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
+RIP: 0010:ip6_route_output_flags+0x279/0x4c0
+Call Trace:
+ <TASK>
+ ip6_dst_lookup_tail.constprop.0+0x26e/0x1050
+ ip6_dst_lookup_flow+0x101/0x1e0
+ bpf_lwt_xmit_reroute+0xc18/0x18b0
+ bpf_xmit+0x28f/0x400
+ lwtunnel_xmit+0x2a7/0x620
+ ip_finish_output2+0xa67/0x1f80
+ __ip_finish_output+0x510/0x7e0
+ ip_finish_output+0x2f/0x320
+ ip_output+0x171/0x3e0
+ ip_push_pending_frames+0x200/0x260
+ raw_sendmsg+0x114c/0x3680
+ inet_sendmsg+0xdf/0x100
+ __sys_sendto+0x3ef/0x500
+ __x64_sys_sendto+0xe0/0x1b0
+ x64_sys_call+0x1375/0x27e0
+ do_syscall_64+0xe7/0x630
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ </TASK>
 
+Pass the full socket, and no socket if it is not an IPv6 one while the
+flow has no source address.
 
+Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+v1 -> v2 : Just resend it.
+v1: https://lore.kernel.org/bpf/20261122041401.189733-1-jiayuan.chen@linux.dev/
+---
+ net/core/lwt_bpf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-It also adds back a cond_resched() for small backlogs, which is what
-16c610162d1f tried to avoid.
-
-
-
-Since 7dadeaa6e851 ("sched: Further restrict the preemption modes"),
-PREEMPT_NONE is only left for ARCH_NO_PREEMPT archs (alpha, hexagon,
-m68k), and the plan is to get rid of cond_resched() eventually.
-
-16c610162d1f landed in 6.18, so in practice only 6.18.y needs this.
-
-I'd rather look forward and not touch the cond_resched() policy in
-__release_sock() upstream. How about a 6.18.y only patch?
-
->  	while ((skb = sk->sk_backlog.head) != NULL) {
->  		sk->sk_backlog.head = sk->sk_backlog.tail = NULL;
->  
-> @@ -3350,10 +3354,22 @@ void __release_sock(struct sock *sk)
->  
->  			skb = next;
->  
-> -			if (!(++nb & 15))
-> +			if (++nb - last_resched_nb == 16) {
->  				cond_resched();
-> +				last_resched_nb = nb;
-> +			}
->  		} while (skb);
->  
-> +		if (!last_resched_nb) {
-> +			/* The first batch had fewer than 16 SKBs, so
-> +			 * cond_resched() was not called. Call it now to ensure
-> +			 * at least one call, even if the backlog is not
-> +			 * refilled.
-> +			 */
-> +			cond_resched();
-> +			last_resched_nb = nb;
-> +		}
-> +
->  		spin_lock_bh(&sk->sk_lock.slock);
->  	}
->  
->
-> base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
+index 72c86ff2a847..33f710d92106 100644
+--- a/net/core/lwt_bpf.c
++++ b/net/core/lwt_bpf.c
+@@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
+ 		fl6.daddr = iph6->daddr;
+ 		fl6.saddr = iph6->saddr;
+ 
+-		dst = ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
++		if (ipv6_addr_any(&fl6.saddr) &&
++		    sk && sk->sk_family != AF_INET6)
++			sk = NULL;
++
++		dst = ip6_dst_lookup_flow(net, sk, &fl6, NULL);
+ 		if (IS_ERR(dst)) {
+ 			err = PTR_ERR(dst);
+ 			goto err;
+-- 
+2.43.0
 
