@@ -1,97 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657761;
-	b=zjT4MUzXLTf7cIcz1zyv1Ij+GsqtOmZ99d+5czc60Er5YMFOPmzjU1/TNfZZGBiV0Zlz
-	 9kj9JwCkR0HaQWYZTCbOPSlynSOouUQDHSc/V/gSoGRyYY2pHRFRIeBjpTrMmu1zKg83B
-	 JQvcK8znsB+gBz6p1RKCnGKlLH0uqM8NgMBXoyUoArfsSRZdENKqrmmp1HgBS+RRaGtmV
-	 5IwrWlNq/mJH78vMBiyXvh6UTgEnM10ltVlEmEV+gBMv9If8/jWMRyJ3UUb/Oru3zUzmO
-	 UrbRXzsWwCIFYB2gedL2jWO3de+346TkMyVO0w5eEG+s36BjeOyBeilSchx4SQGndaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657761;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=;
-	b=X6IZJ7dstT61lXd9TMF81in7yAg4hd6f6z+0NynTDLGe1Jguun9PGXuR3Mp2+msw8xl3
-	 sHH6Gqc0cZh410gJKPZfaYVal+0VB/NxygFEgi+UpEZW4iUGyl5HHmyci4ndsR12fgUsx
-	 r2DIGYRntW8fzz8GJdwNcRxqYGrLg+tZ48tEJeyRuAdgPNHJDrqJCD5GOkM5YS9FaqipW
-	 tYRc8D2a/vTVxf3sSYUA9mnTRlpjQQ9GY5v1ScgVAq6BufK3gun67mklkVfYnshJsQAfJ
-	 fi13Ggoz0bk6Hyzp1kNEBDKk0JdHaFalAjK0wvxOqeFhKnEFiXFSZpOn0tALdX20MUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xe3VBfFo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.47
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013047.outbound.protection.outlook.com [52.101.83.47])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657783;
+	b=km0mt+jAE/5Q8y5ZX7l4OX1lGe/O3pypge11o1XoWXJNX0CWwcE56x528G+vCfNZlY5Q
+	 svUmaOa4cuWQ7gmiYfKlYAe1CYmt0m83m5LMGePakpeSU9FA45Oo5UJ0UfL/X62bN7pv7
+	 u6uC+F+bOrrgMcLu/bX/U+s98anU9UBpcjbSdgucSY7JbbbbFU56Zcwn62nk1DgNr4ZJy
+	 zcsdxODuHwAlgI11ARiT0qH5lfUFNdvc0k2dlJGSZNfEExiXGvgLy2462Wz+Y5U75xIbX
+	 U2TJ0IyuIW+kK5sW6cd+31ggcspupJ0QWP7MNPLuzEAA9Ah6mQ0JfQeHeXPCrvrcuAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+	b=j3OTgZ4ptdszPlx2/bEiLF6Rxb2Y7TijtPuU5EmcyHn6r6LnM5SoqTV4wun9w9sM8AOO
+	 WCaIY1OLhqu2CH3sO2BXn6/eIt6kbx6n9PBKN/e8Ts+vsJaGYk0Mnr0Abj2JWoxRmEcck
+	 +7YdxIyKADu2wqAFAr91d9BRN/6T/oioGTtl/erFDoKLwmAljxkUxNWI8G3Ok/fFAbk/H
+	 TAuTJ71XZhN3rvw83s/dg0//WH0phvHLXxzLLHzqJP0izob0udL+NsssG5p7eYp84QA8u
+	 ajV1irrKtbBH0rCuNCRjWnyUTzpcta3uAsesztpFOfis1hTRuqQQgQ2rh93LVzuWk+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=ThiE7oay;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38E7606A681;
-	Mon,  7 Dec 2026 15:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38E7606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F61E606A33D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 15:36:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F61E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xe3VBfFo
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ohojz/VdjqnSLUI/GylBaWy7WPhnfqOtejjvwHOCysT5TS0w6oSU7JGjWEBprlNQBNucJO5pCRtuDQ8svmQzbqepgwoJ0ME0BxVaG/Rp0eWaT5FhpxTQPqhm5XDyCUBr4ROX0sRanj7OMn0kWFdSOB/brUwBk0bis6ajtWfFi5fRFbVeZ1EFk285CFiMxzKKGFd6oeTewbm2UvjCif8kEMZaS3SPRFCz6Q7+3TPI7oA8j4hXRB5SgP5S3d0boB1kNOFJHbQ2c9jF4nb/xpelvoUyHz+CZ8QenjC1rdtpVLSJPljf9jHVsm1/ajb201lGnVcxevDs/cMDdHQypcvAaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=;
- b=Z6FvQSTeGbDhjthNky+/S0sfeZmHKp4ijS7m9b2luLQbYlmQ+G10fePL++nWQgITqy4D3R3PdnPdLW+J+G/rDF6HIhp+spTPK2eKYx/Ym6oTtvW6/N0LOBsT8/JkFYEeuRXAbIZQeVT1nen4hut6WjRGnfJuUQMNOIe8hGpfZ1FcuXiYQQoztR5zf5p6YN4Xic2wVyp4QPBqcwlehhY2hcn5byrqS7YUkk0PsXmkXC/dCZ3pyZyZfUsU/8SHYVqWsH5WsQbOivLXT0mx59i9QpkHQbtL25UbefIOzgbL1/vlnJabzxXAAjGpU4poBFXAIIp8fFl54gps1rgpB3CeWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o7EE0LDKMCj4ZbMpkqo8OZwgEVBE+DW+/X9KuKG4JAA=;
- b=xe3VBfFoOXPX9BMuaiEKYJbCjqrnAq7e2JP7Udek810mCLczUvBmJMywi+YC7HfzBaq7HL6KxlhwDFeUnDXQUso8gDb/bqHf94LKkOKPrgZuwyRSybCMeBTiCpZ5h5y+Xpbwu6afE9AC8uBRisrN8FE4gXMEvmxUguOEBpTvBR33/su4j/fSxraVnJDns2pkQwSHi5m/80YYGqL0DeaNGNSvV6UZiDkFm7sML56QK8hhpE8/cW50ByrL2o3Hvv1bDWYksybMbdoYwwNhXjkz7ifN9d+LIMse+cSKVs/1UzA2y9Ip5pyzokGe/zLwo16dl7NXt7hkgmTX6JXZDZM1Hw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM8PR04MB7252.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 15:35:55 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:35:55 +0000
-Date: Mon, 7 Dec 2026 09:35:47 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Roland Hieber <rhi@pengutronix.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: imx6qdl-icore: fix 'clocks' /
- 'clock-names' mismatch
-Message-ID: <axbSU2cqzgITV7PR@SMW015318>
-References: <20261207-dts-imx6qdl-icore-v1-0-60c8aebe9891@pengutronix.de>
- <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-dts-imx6qdl-icore-v1-1-60c8aebe9891@pengutronix.de>
-X-ClientProxiedBy: CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=ThiE7oay
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8633b750a12so1708960a34.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 07:36:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1796657781; x=1797262581; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+        b=ThiE7oaytLy+gOchOrjz6kszWl5quakFep7Qs7Ha+xOZHUlDvtch6ToaZtUZplwJzR
+         ABCINmLGEJ9zr3562qAHFQsIX5KTNYDQrMDS5eo0CqzSqgpI8+Ii48O4GQ8olAdtm5Rl
+         cZcV3Q4HicE/NYFR2jycauOTVrjTvkIzV25Do=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657781; x=1797262581;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G+reeHtmqZQy8Wq+a9L5sYUM9li45EDkOAizhbqI4lg=;
+        b=RYyWHkxnTJU3cdA8KhETBlPokn+U2tmLVFRKwBaieGtCFrs/pReEYrQwN5juSFCArm
+         KT7KL5LU0r7VH3A3/0OwwLC/tVT/4yy+FS1H979w0t4HNFfxxa+ijbL81agdPLBdPXGL
+         X97EaM/znI6mcAIfH6RF/8siFPlnQU9KQlJO/bI2xuh6ipQ3vYVDhhT+5hy0jze2pIq6
+         zTmlgf3kA4pNjq0dYMcrag2E3db7c4crB6XmNun23WoOlhYY8fX/4WQmjI8zcTTDM32B
+         Ohy9Ka88L7tlS6ZQfHC92asHv9LszMFNXv8ioeoBOuv6O+sOcHl4J5yqeM6IPhM5z6ZW
+         28Lg==
+X-Gm-Message-State: APuU4Z8aImfNzkNrVQOdQ5ZJPEGgq9FDuvsPVL25DE0NbOR7b0gs0DnG
+	s7dR9mXtZbfoyaCzxGkD/gF/AzJx44RpwZaCJPYzoLas+nRCYIxTOjH3Vt2STQ0q8Q==
+X-Gm-Gg: AZFdTZfZ6YON3ZGPHD8bGP0zAQU3bc0zz7p+9a8mTx6jI5ITgzag5IC3pVOIZ8BxhDv
+	ZmKhGMifGsioWNTd5vo6Rh8l3KI6x9NrR38AzwW+MiyLVfjoTCvmXKSpK1l1gSkCOYNUrgYxj/o
+	YoM6or8L70osDIJxtg7xFHj59LqRZVxHej8CzhauIA2aMUn1CosuiLWUdAdwfRwvnQCnTNwTfvJ
+	nN2xvdhZoIMh2MJz44EZXU99oSIbKNTTdVf0huJk3LHEmrFE/pZ+wuH7jws4Z/rCZCT1EIkTMH1
+	h9y7ov+EaMgmM1Se5zp6jPbhqNW7F8+UFRW9moJE0hgHg+9Wzncsfbnr5ZO88aYtjUs5kRPwYPv
+	i5kaiPTaXuFwjjH4Y1UEKuA3tQ1BcmV0/opXQVCHWkIArYs0vl7E+MPCZx2Zg1iyna77GWNRrSD
+	jDNPUtwSpmIcQqUn9RnzbGOz0Kl3BAgtwNUSqDaAwnEcBsVsuuGryJK86h4N8PP/M3hI1Qyc0WQ
+	6xuJF1KHXrfrTvObFbfBxzbzzCHkCwvTE1r05Fs0VEkM4JVDLSolWMSoDfLDQbWDf+r4g354MrA
+	4NMvyD7lD2iw6q4GYVBpO3VpcQ==
+X-Received: by 2002:a05:6830:a8b:b0:863:959c:7994 with SMTP id 46e09a7af769-863f89152dbmr10034166a34.1.1796657780990;
+        Mon, 07 Dec 2026 07:36:20 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-863f81e6241sm11205127a34.4.2026.12.07.07.36.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 07:36:20 -0800 (PST)
+Message-ID: <8c26d851-0ae7-466e-9e89-3b54b0559b0a@ieee.org>
+Date: Mon, 7 Dec 2026 09:36:18 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,101 +87,196 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7252:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 14b84812-f098-48af-a80c-0e1e3b1803a9
-request-id: 03cab451-a2df-4c55-fbe9-08df5477c881
-X-MS-Office365-Filtering-Correlation-Id: 03cab451-a2df-4c55-fbe9-08df5477c881
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|1800799024|376014|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	a/3WiXv4Z7JTMhtMofnmoAkExxk3uorQNNuVZbve73sDzcDWYE+x68nxISozFyaicdaUMd9hSA+Xlne2Br1tNBPq19fMoRqqv1U1+S4jm5N0Zb4wFFeWJPNfXvyw/dlTKrScRSZX4rcyoMcXKNtwp15LwEL0JRA7SgKCvSuhzeI26NYHYLvjvvqmkr3VUqw2FYB3b9ZXai6oLxgJcg0lMY2NSfrJVoXla6kLyyFxdwfKR8Xqb8dOzSvoXKNulRh5aY400WZ0xb03byIAQcT/VsihNNKXGUDQQ/ov+CnNqAsKqWhneCHPwxJaHkDV9NfebBTZI75bXXhJThF1USAz7TTn4b0JUkz8C9E1fQPcBEmOvr3v3HB9E7liNBzQskKGw1jREowiWupZ7sIBG9DNaQC0ZbtJwg018tF8AUab94gVMlbsxRVtw+XJSM+pTOmkeWyCNLA36c8GYPsEY/jeKFn9QxKwUY7TBsV/nb7AK8zITRCnJx7mpf2C+hTQpZmjELumKPRWoLw+PqSCEHYVgySA1q4Wd/Dztz5XeHS3hSqhbz+iG8niT4obLyB5jsR9bqavD0TqkLMrjnE//vrG0v51coN/NP6ok5Sdws6dHlmD2btBAQlVgKlTOa8S1iDPWmMHg+XJ8PV0foSaTcW5Gi4us1tpBE5E5CKYWFM0j6k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(1800799024)(376014)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6DpL+ZkCPSl3NjB3CBuXloqCQMehd1szg3Go2O1ORrSSU+zmkqbvDhLni/C0?=
- =?us-ascii?Q?CGHyfI1uQc3zA7KqRABEzbS7ERn9qDXVcS/np9SSMbINFutlyWmOPn0M9bGP?=
- =?us-ascii?Q?RmtJImmmg9LeqOaPaT6wWIUBk0sP7UcoRHDvyH7zbNZvo1/rbbfuu/pSrGn/?=
- =?us-ascii?Q?QYiyvx60wiAzTyr9lLlgAcH6HnUqJa8YJqvuwMIq2mWyyMrVJ7bUYCCtjY0c?=
- =?us-ascii?Q?gj48zNCD6QqOGbY42iRc5bKmR9hP7zyhKOJEihsuRmEIa/fud7ji49wbXsV4?=
- =?us-ascii?Q?t1b7KWJegPYUZvZ2TE/GJdmRuM3R7dy6D8QQrNbxAjnD7o/9Yi7n35QrKOGb?=
- =?us-ascii?Q?VKe+qSY8zBmpSP877x52Zam48Rd6LYs93M2oqX8MBSezmxD0p11KIbnXhg9f?=
- =?us-ascii?Q?SZQbpvybOwELRSYBpuzgtejSss8jSywrm1TcUBopcI9FCMjdkCujrcp0xzJT?=
- =?us-ascii?Q?46IoXUhlaF2YL6GnzATLzQUuMCvY5J/wDzgbhrGYOFuE96lO1zbbl4tSQpmW?=
- =?us-ascii?Q?yRVUvvqOm2VdxV+QXe9RiF0PZAzRPmKDWdsvZJjD+OBJvhEC37+hfcCw+8b4?=
- =?us-ascii?Q?QQljRVEvEPXeF6VhYoWIfqp7VLddVmfD9r3rQMmQXBAedPMKRHLaC6yDSIQI?=
- =?us-ascii?Q?4x1+OY3so4j0tueUBiMuhogcRRtOyl6ZVl0UdQkPCJDg9vGk1JLD6xAFtd1u?=
- =?us-ascii?Q?ZjMcnZ68vTmMSg4EMRY1U8URvvzp0qw9gi7R66FO+bdWfPoaQwfKabVERspF?=
- =?us-ascii?Q?rUrV9QzV8n8l+KT3jxjBnhyBRLOtVTPZi4z/GmruwzS3md9AzXz0mTxZFVTi?=
- =?us-ascii?Q?T+a0/MaPURugEEWdNOOEUFmm4xSv+/FwDQvfL5ZaXpViZfiOY6ZjLVNXZu32?=
- =?us-ascii?Q?/iq8fC/icsx1wf+fxj2CbP28LtIYdbXmVIsioD0275Ui5woSIJmuPZkxUocX?=
- =?us-ascii?Q?2J9XOkHXdqLEkPDNYQqgat/H9hWVqLGFXHpjVj4twI+G/bVEwUPIJzcQLxsw?=
- =?us-ascii?Q?H6dhy/+iIbAw/HRCMc1hDQjBgsY7NdfC0y6b9E7NF4upEG194COd52lop4iT?=
- =?us-ascii?Q?B+lsaJ9P9guwB0dBdljNqYmt0F1pqmpdwEI9nNRK4aJKiG4Ji4SLkqcmZwt4?=
- =?us-ascii?Q?zp4aA81P5EjuDSTIHhh/caZ794CSwOj8VDfhrWEMOCk2Nws5LT5YhmpuUoiX?=
- =?us-ascii?Q?B+DBRIoU0bU44kIREnEerOlnfaqLNIS10n3SxdkKAyxvPndYamA1gjc16I7P?=
- =?us-ascii?Q?mYhYnEjD6/3mZGq/gkwYX4aZZbiKpHKHNAUpJkkbV5kHewS6a2QeCTmnL49v?=
- =?us-ascii?Q?TWAl92f40w1veUUq7m5JU124Lw9Clf624OuLaUBaOUJCowudvJ2aQlPnvNLX?=
- =?us-ascii?Q?p85EwDQmJvPIJkm/osiCnXFIh5aKrTH+kP76xO6fJQxE5LZIqLC9Y2YyXQW2?=
- =?us-ascii?Q?AGBfTmv59GJTtzo7BB1UfA2WI3kv/vjJPCaQPMTY8SsSHuzEXvDgGDAN52Yi?=
- =?us-ascii?Q?Qc5C0YU7gq4cfeKVscSmrerOPmO/zdoWYajB07IP/EU57oD8EiR0kh2J0l0B?=
- =?us-ascii?Q?qIAD7m3oDP3w2oEkYOlPBKwVL/yyJjsIN1f2rzFPJQ4izfBnQ5q5yT1NJEHv?=
- =?us-ascii?Q?/DvXv07PgHQCh07GE77Fe0hy8GeZgG9mhUEZ9WJAR4rZetZGbx4JdIlFCHlD?=
- =?us-ascii?Q?24J3dGIDqqUmw/qoPcxfRqZqcX6xckT0idv4fQoI86I6HThicfHOqXDCPqU1?=
- =?us-ascii?Q?iBKqAT5a3W3Ka8tK+XTua2zrQxQU01TIsZO5qu/0aTJc70mwMTiY?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03cab451-a2df-4c55-fbe9-08df5477c881
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:35:55.4334
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QsKXGmzc8ALONEjuiFECPYzHVKEZnv/oqbmZn0Vr9om1yoT4ByEpP0wm0vMMux7Arxc2cICHY2gV6LEvV+8gH+pBPDoRsXOMd66yQ9MQr/Zv7Z5uYqMXM7IamkInBAR6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7252
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/16] net: ipa: ipa2 support
+To: Nickolay Goppen <setotau@mainlining.org>, Alex Elder <elder@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, Sireesh Kodali <sireeshkodali1@gmail.com>,
+ Vladimir Lypak <vladimir.lypak@gmail.com>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 03:26:51PM +0100, Roland Hieber wrote:
-> Kernel commit f3e7dae323ab ("ARM: dts: imx6qdl: add enet_out clk
-> support") (merged in v5.10-rc1) added the 'ptp' clock as the third item
-> in imx6qdl.dtsi, and thereby moved the 'enet_clk_ref' to the fourth
-> item. Make sure that imx6qdl-icore.dtsi follows suit, using the
-> 'enet-ref' clock as a suitable provider for 'ptp' like in imx6qdl.dtsi,
-> and therefore make sure that the number of 'clocks' items matches the
-> number of 'clock-names' items.
->
-> Signed-off-by: Roland Hieber <rhi@pengutronix.de>
+On 12/7/26 6:46 AM, Nickolay Goppen wrote:
+> This series adds support for ipa2 to the existing ipa driver
+> It's a modernized version of this series:
+> https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
+
+Looking at my feedback in 2021, it seemed fairly positive and
+encouraging.
+
+I have not really reviewed the current series at this point.
+
+The project to provide upstream support for IPA began in early
+2019.  We (I) began with downstream IPA code, and evolved it (for
+close to a year) to make it possible to even consider sending it
+out for upstream review.  As part of that refactoring process, it
+became clear that many, many things were obviously wrong, or
+inefficient, or hard to understand/read, and so on, so the actual
+structure of the code changed fundamentally from what we started
+with.  It originated with Qualcomm's downstream code, but it's
+really a completely different driver now.
+
+There was a conscious decision made when this upstream IPA code
+project began to completely ignore anything prior to IPA v3.0.
+The reason was that the BAM and GSI interfaces to the hardware
+(used for pre-3.0 and 3.0+ versions of IPA, respectively) were
+quite different, and trying to do both made the result considerably
+harder, and would not permit making a lot of the cleanups and
+optimizations that got made.  (In fact, IPA v3.5.1 was the first
+version supported, and the earlier ones were sort of added but
+I don't recall whether they really got tested.)
+
+The other reason it was not considered was that, even in 2019,
+BAM was "old" and was never going to be used for future versions
+of IPA.  So including support for "ancient" hardware wasn't viewed
+as necessary, or even worthwhile, given it might interfere with
+the maintainability of the upstream code.
+
+I'm actually very impressed that you have had success getting
+this working at all.  I scanned through your changes, and
+while they seem a bit simpler than what I would have expected,
+you don't supply the kind of informative explanation of what
+you're changing for me to want to even dig much deeper.
+
+Patch 2, for example, seems to add an entirely new "ipa_dma"
+abstraction, and I don't know how that differs from the
+"gsi" structure that was there before.  That patch provides
+absolutely no introductory text.
+
+At this point though, I'm a little skeptical that this can be
+done very cleanly, and even if you managed to do that, I'm
+not going to spend much time trying to evaluate what you've
+done without having better overviews of the nature of your
+changes.
+
+					-Alex
+
+
+> Basic description:
+> IPA v2.x is the older version of the IPA hardware found on Qualcomm
+> SoCs. The biggest differences between v2.x and later versions are:
+> - 32 bit hardware (the IPA microcontroler is 32 bit)
+> - BAM (as opposed to GSI as a DMA transport)
+> - Changes to the QMI init sequence (described in the commit message)
+> 
+> The fact that IPA v2.x are 32 bit only affects us directly in the table
+> init code. However, its impact is felt in other parts of the code, as it
+> changes the size of fields of various structs (e.g. in the commands that
+> can be sent).
+> 
+> BAM support is already present in the mainline kernel, however it lacks
+> two things:
+> - Support for DMA metadata, to pass the size of the transaction from the
+>    hardware to the dma client
+> - Support for immediate commands, which are needed to pass commands from
+>    the driver to the microcontroller
+> 
+> Separate patch series have been created to deal with these (linked in
+> deps).
+> 
+> This patch series adds support for BAM as a transport by refactoring the
+> current GSI code to create an abstract uniform API on top. This API
+> allows the rest of the driver to handle DMA without worrying about the
+> IPA version.
+> 
+> Testing:
+> This series was tested on the sdm660-xiaomi-clover-plus
+> (not in mainline yet).
+> Pings are working, and web pages can be fetched using browser.
+> 
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 > ---
->  arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-> index 9975b6ee433d1daf4ed24bf2b91f167fbaa398ff..104b4c897c53a0af02bf733605001d883f7fe9cc 100644
-> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-icore.dtsi
-> @@ -150,7 +150,10 @@ &clks {
->  &fec {
->  	pinctrl-names = "default";
->  	pinctrl-0 = <&pinctrl_enet>;
-> -	clocks = <&clks IMX6QDL_CLK_ENET>, <&clks IMX6QDL_CLK_ENET>, <&rmii_clk>;
-> +	clocks = <&clks IMX6QDL_CLK_ENET>,
-> +		<&clks IMX6QDL_CLK_ENET>,
-> +		<&clks IMX6QDL_CLK_ENET_REF>,
-> +		<&rmii_clk>;
-
-Can you add clocks-names here also?  clocks and clock-names should be
-paired eventhough informaiton is duplicated.
-
-Frank
-
->  	phy-mode = "rmii";
->  	phy-handle = <&eth_phy>;
->  	status = "okay";
->
+> Nickolay Goppen (16):
+>        net: ipa: add IPA v2.x version definitions
+>        net: ipa: refactor GSI code
+>        net: ipa: add IPA v2.x register definitions
+>        dmaengine: qcom: bam_dma: add the IPA BAM configuration
+>        dt-bindings: dma: qcom,bam-dma: add IPA v2.x options
+>        net: ipa: add support for using BAM as a DMA transport
+>        net: ipa: add support for IPA v2.x commands and table init
+>        net: ipa: add support for IPA v2.x endpoints
+>        net: ipa: add support for IPA v2.x memory map
+>        net: ipa: add support for IPA v2.x in the driver's QMI interface
+>        net: ipa: add WAN filter rule handling
+>        net: ipa: add support for IPA v2 microcontroller
+>        net: ipa: add IPA v2.6L initialization sequence support
+>        net: ipa: add hw config describing IPA v2.x hardware
+>        dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
+>        arm64: dts: qcom: sdm630: add IPA node
+> 
+>   .../devicetree/bindings/dma/qcom,bam-dma.yaml      |   22 +
+>   .../devicetree/bindings/net/qcom,ipa.yaml          |   41 +-
+>   arch/arm64/boot/dts/qcom/sdm630.dtsi               |   67 ++
+>   drivers/dma/qcom/bam_dma.c                         |  221 ++--
+>   drivers/net/ipa/Makefile                           |    8 +-
+>   drivers/net/ipa/bam.c                              |  580 ++++++++++
+>   drivers/net/ipa/data/ipa_data-v2.5.c               |  257 +++++
+>   drivers/net/ipa/data/ipa_data-v2.6L.c              |  256 +++++
+>   drivers/net/ipa/gsi.c                              |  319 +++---
+>   drivers/net/ipa/gsi_reg.c                          |   12 +-
+>   drivers/net/ipa/gsi_reg.h                          |    8 +-
+>   drivers/net/ipa/ipa.h                              |   47 +-
+>   drivers/net/ipa/ipa_cmd.c                          |  253 +++--
+>   drivers/net/ipa/ipa_cmd.h                          |   31 +-
+>   drivers/net/ipa/ipa_data.h                         |    3 +
+>   drivers/net/ipa/{gsi.h => ipa_dma.h}               |  183 +++-
+>   .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |   61 +-
+>   drivers/net/ipa/ipa_endpoint.c                     |  268 +++--
+>   drivers/net/ipa/ipa_endpoint.h                     |    6 +-
+>   drivers/net/ipa/ipa_gsi.c                          |   18 +-
+>   drivers/net/ipa/ipa_gsi.h                          |   12 +-
+>   drivers/net/ipa/ipa_interrupt.c                    |   22 +-
+>   drivers/net/ipa/ipa_interrupt.h                    |   11 +
+>   drivers/net/ipa/ipa_main.c                         |  111 +-
+>   drivers/net/ipa/ipa_mem.c                          |  161 ++-
+>   drivers/net/ipa/ipa_mem.h                          |    9 +
+>   drivers/net/ipa/ipa_modem.c                        |    6 +
+>   drivers/net/ipa/ipa_power.c                        |    4 +-
+>   drivers/net/ipa/ipa_qmi.c                          |  426 +++++++-
+>   drivers/net/ipa/ipa_qmi.h                          |   20 +
+>   drivers/net/ipa/ipa_qmi_msg.c                      |  555 ++++++++++
+>   drivers/net/ipa/ipa_qmi_msg.h                      |  156 ++-
+>   drivers/net/ipa/ipa_reg.c                          |   33 +-
+>   drivers/net/ipa/ipa_reg.h                          |    4 +
+>   drivers/net/ipa/ipa_resource.c                     |    4 +
+>   drivers/net/ipa/ipa_smp2p.c                        |   11 +-
+>   drivers/net/ipa/ipa_sysfs.c                        |   28 +-
+>   drivers/net/ipa/ipa_table.c                        | 1116 +++++++++++++++++++-
+>   drivers/net/ipa/ipa_table.h                        |   21 +
+>   drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       |  185 ++--
+>   drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |   89 +-
+>   drivers/net/ipa/ipa_uc.c                           |  164 +--
+>   drivers/net/ipa/ipa_uc.h                           |   11 +
+>   drivers/net/ipa/ipa_version.h                      |   20 +
+>   drivers/net/ipa/reg/ipa_reg-v2.5.c                 |  240 +++++
+>   drivers/net/ipa/reg/ipa_reg-v2.6L.c                |  240 +++++
+>   include/linux/dma/qcom_bam_dma.h                   |    4 +
+>   47 files changed, 5519 insertions(+), 805 deletions(-)
+> ---
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> change-id: 20261207-qcom-ipa2-support-d798e3e9378e
+> prerequisite-change-id: 20261201-qcom-bam-dmux-qmap-6879f7f485ff:v1
+> prerequisite-patch-id: 71bdb8aa4d64bb86c63f2fe88794413dc18bd4fe
+> prerequisite-patch-id: 5c9324904715cf9f0229848b1eb04d78f1b9e8f0
+> prerequisite-patch-id: ee994a0a518d6ec629d3f643af49c15c946d142e
+> prerequisite-change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e:v2
+> prerequisite-patch-id: 72656713837004f8457fcf036fb81f4a446a447f
+> prerequisite-patch-id: 8e321a2a598c8dc92b28bce52b39b8cad42cd077
+> 
+> Best regards,
 > --
-> 2.47.3
->
->
+> Nickolay Goppen <setotau@mainlining.org>
+
