@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665863;
-	b=rKM1RkGoszOuNS9xk6ee4QuQUw/W0bdCjHOd6CISYImcidug45ny+t1Ou+0dUsFCXvOK
-	 vASQlYPnqtwIn1Xzdvs3cO6AqNLziW96o9wEZordEnZ3uMWuMz3fnIA9DdYhOm7J78B1y
-	 e3CzftpeOfMbIb9UGI3V/OThSSSXA9peUrcJ5nMBkxvN7tYfE5sLUhv9eGDzVLWCMnkYG
-	 o8CPmwPHtXxskpPOCDBTl+rLh8FY5Lpno9kY2DzNjSaLQehs3gO8MCSDfYiyQFX37m0gL
-	 hTkgGbrUSU2g1cfsq6CaHesUdhjme6XXG78kLTu0e2V7DjyBvMNDgOQw0AVqs8KF25A==
+	t=1796665948;
+	b=dkejdQy7c5vnCOni0RRWhjlmsO02t4TW9vQo/oPf5aXJFytmCu3Ktrgqzq50APYNYbxG
+	 jJ77NnDiryTpDmfeFv2Ph/V6UL1kOUL9LzjJJMYGtAW3nsv9FbiLcXEbkhDxjOB2iYhRf
+	 QHMQ9lT7T++wPUHUc6yq5KSw4kxpb03//Y5zLLbLBn6DjxLV7V1B7VWpee9i8gZZX+jdy
+	 aWX+a2NF2AG66pqnXlbbZV3DaDIED/o1hdBkEa8jsOOMNRxgL1YBy8yoURLocluca85x4
+	 Uopx5k4M0ep6x9VrGiesprQR+2sckwfMixSasqzu6kKJsQoyOGa2gmo0x2hBnS7BSAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665863;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fENU4/c4IL0MplulXG4xB8HPETHdupxJd4it7REzXOs=;
-	b=QDRB0TKkxssnqsxk2Zu3KqGBRRjwuZkXCIMsTUOS+CV+xmSHsuXUUTvx9LX7fgvRAGPz
-	 i6HBXqwh9xLD0H1VZfpbff6mYmbngSe4US7iY58gDYPwUJwXWyiwO8b2wpsT9YCm9W7kA
-	 xFrerSeVyf9VVdDULp4eb5tK28AmUhKUNlNaulfEPzT/stkQaPSTR6Myeps/lAF4YzFZ4
-	 VypXlLpdk8mu1hHgN2xUr5AS2Zdoe9vbZSnJhT8wr9iw/o7PMLnhax3gKITwjtNwnlFIO
-	 V2CLGNuNN3pOqTgQ9GM9uiI/+YIYY1ASGAB4H2t4buIQ4tiJQkMuSGykpXVdFCyx+Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=SXX+AwNLFIk6DBIiap1CKyDI4oOMe+yuxIxauH3Fgdo=;
+	b=TeW0hGRJui4oDWhYX5w/fnuSllMRmGuDxyY0RajaaGeUU4RvRzAN9BqnM4G/OujjFXoF
+	 2mCUuY7fOc4CUzS/llrENxIrtdpwY1nKc4djgVIK9O60mKLVnH4Mt1fvLP5S9+xqpTPCS
+	 8AeJE2x4OJO9j/SDgigHpMJLW3T3Gg+SHSygd2nRUj0vCIOfl+J1RjJN1Z3zHkea0FFH/
+	 nCZYqmbyqsZBzCJQF9+wfkzWaT7tvJlS6gnifD8UwaipO8qMM0Ljkh9GluLTBrBfH6l16
+	 C8QFuMysTAQDfyg4u7vIXZ/tINLQ1VBpaUxh5bGb0OJE+uPPXfiSv5hcOgS3mTQ81+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0063606A6BD;
-	Mon,  7 Dec 2026 17:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0063606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 23CF9C92F3; Tue,  8 Dec 2026 02:51:02 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Michael S. Tsirkin <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	David S. Miller <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v12 7/7] virtio_net: validate checksum metadata behind
- NSH headers
-Date: Tue, 08 Dec 2026 01:34:20 +0900
-Message-ID: <20261207.rfcv12.87594.7.zakinko@snowrabbit.org>
-In-Reply-To: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
-References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A104ta39;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD991606A330
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:52:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A104ta39
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4F71F00936;
+	Mon,  7 Dec 2026 17:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665948;
+	bh=SXX+AwNLFIk6DBIiap1CKyDI4oOMe+yuxIxauH3Fgdo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A104ta396P0gbqqDsz5lsG8zB6WYMaH0EpcA0UuntSo+wvN5gcOIwdhrye4VZWC2t
+	 kkO43nJEO789iNg1WpdA+X2AxYnk/uEySxGev9NxBndMZEaxjP1XJgeJf8Z0KuXifo
+	 PSCIwmqlsWOUkNoYe8nRJEUjkfgbRy/Ncz2Nje8H17DRotSLlSnYSvCqrFTU2ClXZ+
+	 g+Ki1f6tU6zmOBKrUHmTJXWlcRxk4vRzmgKA1aLI/sZH7Bm0AbmpiqyEX6/c4YBnhQ
+	 6dLw6luiIrG0tXSVpXtHdcCwzbhMFSC2LZgMzSIf8RHwbwXcIJy51A16N0VnYacfRA
+	 ImMzbp68M7mHg==
+Date: Mon, 7 Dec 2026 17:52:23 +0000
+From: Simon Horman <horms@kernel.org>
+To: Ahmad Byagowi <ahmadexp@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com, davem@davemloft.net,
+	edumazet@kernel.org, jiri@resnulli.us, kuba@kernel.org,
+	milena.olech@intel.com, pabeni@redhat.com, richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 3/7] ptp: ocp: preserve timestamp routes on DPLL
+ frequency changes
+Message-ID: <20261207175223.GO192805@horms.kernel.org>
+References: <20261127-timecard-driver-v7-0-ahmadexp@gmail.com>
+ <20261127-timecard-driver-v7-3-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,87 +63,76 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261127-timecard-driver-v7-3-ahmadexp@gmail.com>
 
-The checksum validation only finds a transport header behind IPv4 or
-IPv6, so a GSO packet with NSH in front of the IP header never matches
-and is dropped.  The stack can segment such a packet: nsh_gso_segment()
-skips the NSH headers and hands the rest to the GSO handler of the next
-protocol.  tools/testing/selftests/net/nsh_gso.sh sends exactly this
-through a packet socket with a vnet header, and fails.
+On Fri, Nov 27, 2026 at 11:22:58AM -0800, Ahmad Byagowi wrote:
+> DPLL frequency set uses a table index as a hardware selector and can
+> replace timestamp or counter destinations selected through sysfs.
+> Use the encoded selector on inputs and outputs, including ART. Keep
+> auxiliary input routes while replacing the frequency-bearing source.
+> Reject a zero-encoded 10 MHz selection when auxiliary routes make it
+> unrepresentable, without changing the register or connector state.
+> 
+> Serialize the read and write against sysfs, PTP pin assignments and
+> DPLL direction changes. Keep the existing MMIO spinlock inside the
+> register accessors.
+> 
+> For readback, mask out the enable bit and report the configured nominal
+> frequency when combined input routes agree. Report zero when there is
+> no unambiguous frequency. This does not measure the input signal.
+> 
+> Developed with coding-assistant support using v6 review feedback.
+> 
+> Fixes: 09eeb3aecc6c ("ptp_ocp: implement DPLL ops")
+> Link: https://lore.kernel.org/r/179579808134.3135.14342336954222031404@kernel.org
+> Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 
-Skip NSH headers the same way before looking for the IP header.  Only
-IP directly behind NSH is followed; an inner Ethernet frame is left
-unvalidated as before, so it is dropped when GSO and gets its checksum
-completed otherwise.
+* This patch makes several distinct changes. And should be split into
+  separate patches. E.g.:
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- include/linux/virtio_net.h | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+  1. Correct serialisation
+  2. Update ptp_ocp_dpll_frequency_set() to pass tbl[i].value
+     to ptp_ocp_sma_store_val()
+  3. Preserve aux input routes in ptp_ocp_dpll_frequency_set()
+  4. Update ptp_ocp_dpll_frequency_get() to handle combined input routes
 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 42a3ef34a0d6..199ede853602 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -12,7 +12,9 @@
- #include <net/ip.h>
- #include <net/ip6_checksum.h>
- #include <net/ipv6.h>
-+#include <net/nsh.h>
- #include <net/tcp.h>
-+#include <net/tun_proto.h>
- #include <net/udp.h>
- #include <uapi/linux/tcp.h>
- #include <uapi/linux/virtio_net.h>
-@@ -114,6 +116,37 @@ static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
- 	return disabled;
- }
- 
-+/* nsh_gso_segment() gives up once the GSO recursion count passes
-+ * IP_TUNNEL_RECURSION_LIMIT, and the IP header behind NSH counts too.
-+ */
-+#define VIRTIO_NET_NSH_MAX_DEPTH	4
-+
-+/* Skip NSH headers as nsh_gso_segment() does, to the IP header behind
-+ * them.  An Ethernet frame or MPLS behind NSH is not followed.
-+ */
-+static inline bool
-+virtio_net_nsh_l3_start(struct sk_buff *skb, int *nhoff, __be16 *proto)
-+{
-+	int depth;
-+
-+	for (depth = 0; *proto == htons(ETH_P_NSH); depth++) {
-+		const struct nshhdr *nsh;
-+		unsigned int len;
-+
-+		if (depth == VIRTIO_NET_NSH_MAX_DEPTH)
-+			return false;
-+		if (!pskb_may_pull(skb, *nhoff + NSH_BASE_HDR_LEN))
-+			return false;
-+		nsh = (const struct nshhdr *)(skb->data + *nhoff);
-+		len = nsh_hdr_len(nsh);
-+		if (len < NSH_BASE_HDR_LEN)
-+			return false;
-+		*proto = tun_p_to_eth_p(nsh->np);
-+		*nhoff += len;
-+	}
-+	return true;
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -152,6 +185,9 @@ virtio_net_l3_start(struct sk_buff *skb, bool has_eth, int *nhoff,
- 			if (!*proto)
- 				return false;
- 		}
-+		if (*proto == htons(ETH_P_NSH) &&
-+		    !virtio_net_nsh_l3_start(skb, nhoff, proto))
-+			return false;
- 	} else {
- 		const struct iphdr *iph;
- 
+* It appears that this patch introduces a bug which is then fixed
+  in patch 5/7. I think that can be avoided by squashing that patch into
+  #4 above.
+
+* Please prefer locking without using guard()
+
+  Quoting documentation:
+
+  ### Using device-managed and cleanup.h constructs¶
+
+  Netdev remains skeptical about promises of all “auto-cleanup” APIs,
+  including even devm_ helpers, historically. They are not the preferred
+  style of implementation, merely an acceptable one.
+
+  Use of guard() is discouraged within any function longer than 20 lines,
+  scoped_guard() is considered more readable. Using normal lock/unlock is
+  still (weakly) preferred.
+
+  Low level cleanup constructs (such as __free()) can be used when building
+  APIs and helpers, especially scoped iterators. However, direct use of
+  __free() within networking core and drivers is discouraged. Similar
+  guidance applies to declaring variables mid-function.
+
+  Link: https://docs.kernel.org/process/maintainer-netdev.html#using-device-managed-and-cleanup-h-constructs
+
+* There is an AI-generated review of this patch, which appears to raise
+  some valid issues. I forwarded it as a separate email.
+
+  - It flags calling mutex_destroy(&bp->sma_lock) in ptp_ocp_detach()
+    alongside cpld_lock
+
+  - And that masking SMA_SELECT_MASK causes an enabled input with an empty
+    selector to match the zero-encoded "10Mhz" entry on SMA2-SMA4
+
+  Link: https://lore.kernel.org/all/20261207173554.424102-1-horms@kernel.org/
+
 -- 
-2.54.0 (Apple Git-157)
-
+pw-bot: changes-requested
