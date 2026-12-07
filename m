@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645391;
-	b=KCnxnLBiTcKQXfT7qjxStZVXadnL5Q8kOauZ1ldUOOacHx910uBpl1UtMWM0wQE82ooP
-	 biwzd0FgoX60vUqDbNxqOZZQL+ioG/9l5uoSPWTRLa6rBIdXUwlBhwOP37LSJizOfatWW
-	 CTE3lhI3lb2SiPqSSXaOMdLUpFKiku+ZTJ20uD9jSNJ/HChfiSHLzRG38FTZDkwU7+aDk
-	 cy6rZK6OqOES7gw0gaUURZ5zDqDVwbhM+pXGVPFBjMl1vkUmhBPfHTEP1IXJAgEhlENwI
-	 JT5XUoYRsfhiandVmoGLQmhCU/s8K1PwG6rcTEhmlbSKcWFnEAscifnqLzYsz4qXkTw==
+	t=1796645401;
+	b=0umuzRPR1LdNSuWgOOpzl2iBSiNOZqsEPCCXLsDSpcqNESfet+rtJU0bnVyYSIYS+86F
+	 GixHJ2tgAL7mb2NZn8hYgHOKmm5YAjwFUcD0kh5xFxLlbebQzGWmF2QE7zvprsdE0CTed
+	 1d6SJx8fXSm5GqAawVRgO0M+2L4MY8/luU/qsaNFRa/5f4Y/PCx9vfXD0x8q8UFnD0yAN
+	 Pra6uOCM8T+ftYiWOXxCWQcFgQDvgai1+Lcg6t2n4s8HcoYNcTIkVdcvQvx5XlJClkq4F
+	 mg5NXOl1t3LUK41YC9hY31vJmu2XOHCZlajnNP4Qs2TThnvO2tBaVwBXVMZwDHCZmRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645401;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=dLCVuXQGg5KhbX3OGBI38Si+jAJr9CWKqcdDYtioSFk=;
-	b=eC9+v9mXzpTF7PkxsGnaDbb7xcg4vqXLflvlAXL0s90H839yMLOzblhqJpLOvnehchFG
-	 lDfS+ZwPXmcO6i2VhgLPF4zPST7x6I5W/zB/CVZgA455ZakCI8hzsAG67m1IN54na25Aj
-	 WUDO5DMteqQM1VaHCLsYDeSYf5ddo+ilNYE3gsvbGrfL8HgxiNEDAoTop8i4tOm8llgyf
-	 X9IPadLEvLMk9G6a33CBgBZpGgPlk0vZxtOedmbw1XqQ8EXfkTZ2hnQKTM7E3LRBXw5wo
-	 rgBrhWDe5E6nQ/uy5lLwl0Sizrc/UQAP/huqesfZrQol/uA/WpmEeBvy+ueaqrDDGhA==
+	bh=zZsNdjXDMEktwvIujYXOrwISxu81/0QWPW4SecekgzE=;
+	b=nIPPIaCZBuExVrz9lpTXGAeV4iVjSGCAXLeFmRf991Feydy4qsULUYN9mNHZtavwsiPX
+	 7sOL2UY4oraHQbaLosIqmP9FyjeAkR1NRzjXvyi29lD2gnaI98LnoV2PmjTCVEkJ3K7tk
+	 JLtQ4kG7VWVSciTlcube+iPSKSNOmUZycwRViDPP8C972YMZQe/QL6faGg/29vXSlbc0m
+	 AODAUvCBqgAvm67uXT/lzLJQvjyEcSkadS2VgK9L8h9dqDThmpGwj9upuP5VYgv1DLWlZ
+	 qs3F6D3sIvjtc0F+7tDB5AWZG8wPYCTQ6Zb14Qq5CMLDZ+zsqeINYE7fHyjWNUbHALA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JcmXcFpF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NWcCLSi1;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008CF606A326
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 008CF606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E6F606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E6F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JcmXcFpF
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NWcCLSi1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796645391;
+	s=mimecast20190719; t=1796645400;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dLCVuXQGg5KhbX3OGBI38Si+jAJr9CWKqcdDYtioSFk=;
-	b=JcmXcFpF0QSI7jDbiRfLO2l8MCEirxTBzQrYh6Ra6LNuLcZmBDbXhQjX5fslfA5J5SlggX
-	FWDv8qbWi0SJB3S46eYph32ERSCRgTLgapNX5zglT4AeMO2rIqY/taVwDrQ3bPceJgkQjf
-	N53nF5OwY7tQil5OPmXLbby/8pHUn1E=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=zZsNdjXDMEktwvIujYXOrwISxu81/0QWPW4SecekgzE=;
+	b=NWcCLSi14c3Sb1+f/QFvXlPQMKKqeNTgn0uoAe+kxit5+wUsD5LQ1jeivtXuSrT3H4BwFQ
+	D2WEDL8a76D4uFRorGyvvylkudAik+ZaA2mjse1I4UPh7O7sX2EnadWtC2Yit8LBrLiiWA
+	bDvcqwPyhlai7ituYS/9MObDCF5gpwQ=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-586-OAilsvIMP92U2hYQUYJQqA-1; Mon,
- 7 Dec 2026 12:09:45 +0000
-X-MC-Unique: OAilsvIMP92U2hYQUYJQqA-1
-X-Mimecast-MFC-AGG-ID: OAilsvIMP92U2hYQUYJQqA_1796645383
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-620-XxTCf850PhSzHzTaMhyixQ-1; Mon,
+ 7 Dec 2026 12:09:55 +0000
+X-MC-Unique: XxTCf850PhSzHzTaMhyixQ-1
+X-Mimecast-MFC-AGG-ID: XxTCf850PhSzHzTaMhyixQ_1796645393
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A3D131805A20;
-	Mon,  7 Dec 2026 12:09:43 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 129F71944AB0;
+	Mon,  7 Dec 2026 12:09:53 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5578819560AF;
-	Mon,  7 Dec 2026 12:09:39 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E8B7719560AF;
+	Mon,  7 Dec 2026 12:09:48 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -79,9 +79,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
-Date: Mon,  7 Dec 2026 13:08:45 +0100
-Message-ID: <20261207120849.1074905-11-poros@redhat.com>
+Subject: [PATCH net-next v7 12/14] selftests: dpll: add pin phase adjust test
+Date: Mon,  7 Dec 2026 13:08:47 +0100
+Message-ID: <20261207120849.1074905-13-poros@redhat.com>
 In-Reply-To: <20261207120849.1074905-1-poros@redhat.com>
 References: <20261207120849.1074905-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -96,318 +96,315 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Add a test that picks a supported frequency other than the current one
-from the frequency-supported list of an input pin, sets it, reads it
-back and restores the original value. Both ends of every advertised
-range are candidates, so that a pin advertising a single range wider
-than one value still has one. On a device provided by the user the
-candidate closest to the current frequency is taken, an end of a wide
-range is far from what the input carries. It skips when the dpll tool
-lacks the frequency keyword of pin set, and the restore is deferred
-before the pin is changed so that an interrupted run restores it too.
-The core refuses a frequency outside the supported ranges, so a pin
-whose current frequency is not in them could not be put back, and the
-test bails out on such a pin before it touches it. The pins of zl3073x
-are left alone altogether, the driver reports the restore of a frequency
-it cannot program back as done, and so are those of a built in driver,
-which cannot be told from it. The frequency belongs to the pin and not
-to one of its parent devices, which is why the pin the script picks must
-not be the reference of any of them, and on a device provided by the
-user it must rank below the reference as well, a matching frequency
-could make the device switch to it. A pin that reports no frequency or
-advertises a single frequency only is a skip on a device provided by the
-user and a failure on the device the script created, whose ext pins
-advertise several, the gnss pin advertises 1 Hz only.
+Add a test that reads the phase adjustment range and granularity a pin
+advertises, picks another value, sets it, reads it back and restores the
+original value. On the device the script created that is the largest and
+the smallest multiple of the granularity inside the range. On a device
+provided by the user it is the value one granularity step away from the
+current one, the end of the range can be a large phase step there, 2.1
+ms on zl3073x. The test skips when the dpll tool lacks the phase-adjust
+keyword of pin set, and a negative value is passed behind the separator,
+the tool would take it for an option of its own. A pin that reports no
+phase adjustment, no range or a range too narrow to pick a different
+value is a skip on a device provided by the user and a failure on the
+device the script created, whose pins report a wide range.
 
-The driver may refuse the candidate. For a driver without a frequency
-setter the core refuses every supported value with EOPNOTSUPP, the
-current one included, so the test writes that back before it defers the
-restore and ends there when it is refused. A driver with constraints of
-its own refuses values the advertised ranges allow. On a device provided
-by the user a refused set is a skip that names the reason the tool
-reported, which the setter keeps in DPLL_LAST_ERR, on the created device
-the simulator accepts every advertised value and the refusal is a
-failure. A refused restore is taken as in the state test, the deferred
-one tries again.
+The core refuses a value outside the advertised range and one that is
+not a multiple of the granularity a driver reports, the current value
+included, so a pin that sits at such a value could not be put back. The
+test bails out on either before it touches the pin. It then writes the
+current value back, which changes nothing and which the core refuses
+with EOPNOTSUPP for a driver without a setter, and defers the restore
+once that went through, so that an interrupted run restores the value
+too.
+
+The granularity is only reported by drivers that have the core enforce
+one. A missing one on the device the script created is a failure there,
+its simulator reports one, and without it the step on hardware is 1 ns.
+A driver may refuse a value for a granularity of its own or for any
+other constraint the interface does not advertise. A refused set is
+therefore a skip on a device provided by the user, with the reason the
+tool reported, and a failure on the device the script created, whose
+simulator accepts every value its range and granularity allow. The test
+ends there, a value that was not set has nothing to read back.
 
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
 v7:
-- leave the pins of zl3073x alone in the frequency test. The driver
-  lists the current frequency of a reference whether or not it can
-  program it back and reports the restore of one it cannot as done, so
-  the pin stayed at the target, and nothing in the dump tells such a pin
-  beforehand. A driver that is built in reports the module name kernel
-  and cannot be told from it, its pins are left alone as well
-- drop the sub-Hz reference of zl3073x as the example of the supported
-  range check from the comment and the description, the check stays
+- no changes
 
 v6:
-- take the pin of the frequency test on a device provided by the user
-  only when it ranks below the reference, a frequency that matches its
-  signal could make the device switch to it
+- check both ends of the phase adjust range on the device the script
+  created, the negative one included, keep the deferred restore armed
+  across them, a refused target must not disarm what the other one
+  changed, and leave an end that does not fit out instead of ending
+  the test there
+- report a missing phase adjust granularity on the created device as a
+  failure, its simulator reports one
+- pass the separator to the dpll tool before a negative phase adjust,
+  it would take the value for an option of its own
+- correct the comment on the rounding of the bounds, the truncation
+  already rounds the usual bounds inward, the explicit steps cover a
+  positive minimum and a negative maximum
 - drop the Reviewed-by and the Acked-by, the test changed since they
   were given
-- name the zl3073x case in a comment at the restore, a driver may
-  swallow the refusal of a value it cannot program and leave the pin
-  changed, which the readback reports
 
 v5:
-- on a device provided by the user take the supported frequency
-  closest to the current one, an end of a wide range is far from what
-  the input carries
-- check that the pin is still spare before the test, and write the
-  current frequency back before the restore is deferred
-- correct the commit message, the divisibility rule of zl3073x is for
-  output pins and the gnss pin of the simulator has one frequency
-- say in the changelog that it is the core that refuses the values for
-  a driver without a setter, and drop that case from the comment on a
-  refused candidate, it ends at the write back now
+- on a device provided by the user step from the current phase adjust
+  by the granularity or by 1 ns, the end of the range is a phase step
+  of 2.1 ms on zl3073x
+- check that the pin is still spare before the test
+- write the current phase adjust back before the restore is deferred,
+  like the priority and the frequency tests do
 - name the reason the tool reported when the restore fails
 - report a value that cannot be read back as such, not as a wrong one
-- a pin of a connected reference sync pair is not taken any more, see
-  patch 6
-- skip the deferred restore once the test restored the frequency
+- fail on the created device when the range is too narrow to pick
+  another value, a skip there would hide a regression of the simulator
+- skip the deferred restore once the test restored the phase adjust
   itself, a refused repeat would fail the run
 - leave the deferred restore out when nothing was changed, and take a
   refused restore of the test like the state test does, a skip when
   nothing failed before it, the deferred one tries again
 - count the pin as changed from before the set of the new value, see
   patch 6
-- keep the keys frequency-supported, frequency-min and frequency-max in
-  the jq filter, every dpll release prints them and the netlink spec
-  names them so
-- say in the description that a refused restore is taken as in the
-  state test, it still called it a failure on either device
+- the 2.1 ms of zl3073x in the description is S32_MAX ps, the end of
+  the phase adjust range the driver advertises
 
 v4:
-- bail out before touching a pin whose current frequency is not among
-  the supported ones, it could not be restored
-- tell a failed query from a pin without a frequency, check that the
-  value is a number and log a deferred restore that fails
-- name the arguments of dpll_pin_set_frequency like the other setters
+- bail out when the current value lies outside the advertised range,
+  it could not be restored
+- tell a failed query from a pin without a phase adjust or a range and
+  log a deferred restore that fails
 
 v3:
 - follow the move of the selftests to
   tools/testing/selftests/drivers/dpll
 
-v6: https://lore.kernel.org/all/20261202153223.2725780-11-poros@redhat.com/
-v5: https://lore.kernel.org/all/20261125090522.3777494-11-poros@redhat.com/
-v4: https://lore.kernel.org/all/20261112130359.840795-11-poros@redhat.com/
-v3: https://lore.kernel.org/all/20261109093523.931201-11-poros@redhat.com/
-v2: https://lore.kernel.org/all/20261105151852.1844305-11-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261103093910.596225-11-poros@redhat.com/
+v6: https://lore.kernel.org/all/20261202153223.2725780-13-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261125090522.3777494-13-poros@redhat.com/
+v4: https://lore.kernel.org/all/20261112130359.840795-13-poros@redhat.com/
+v3: https://lore.kernel.org/all/20261109093523.931201-13-poros@redhat.com/
+v2: https://lore.kernel.org/all/20261105151852.1844305-13-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261103093910.596225-13-poros@redhat.com/
 ---
- .../selftests/drivers/dpll/dpll_features.sh   | 172 ++++++++++++++++++
- .../selftests/drivers/dpll/dpll_lib.sh        |  10 +
- 2 files changed, 182 insertions(+)
+ .../selftests/drivers/dpll/dpll_features.sh   | 167 ++++++++++++++++++
+ .../selftests/drivers/dpll/dpll_lib.sh        |  16 ++
+ 2 files changed, 183 insertions(+)
 
 diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-index bbfbd6305fdb96..c2d6b5e9428d70 100755
+index c2d6b5e9428d70..af30ebd7363b67 100755
 --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
 +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-@@ -36,6 +36,7 @@ input_pins=()
- ALL_TESTS="
+@@ -37,6 +37,7 @@ ALL_TESTS="
  	test_pin_state_transitions
  	test_pin_priority_get_set
-+	test_pin_frequency_set_get
+ 	test_pin_frequency_set_get
++	test_pin_phase_adjust_set_get
  "
  
  ##############################################################################
-@@ -570,6 +571,177 @@ test_pin_state_transitions()
+@@ -571,6 +572,172 @@ test_pin_state_transitions()
  	log_test "DPLL pin state transitions"
  }
  
-+test_pin_frequency_set_get()
++test_pin_phase_adjust_set_get()
 +{
-+	local before target after reason json near=true
++	local before target after json min max gran step reason msg changed
++	local -a targets
 +
 +	RET=0
 +
 +	if [ -z "$PIN_TUNE_ID" ]; then
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
 +		    "no spare input pin"
 +		return
 +	fi
-+	if ! dpll_pin_set_supports frequency; then
-+		log_test_skip "DPLL pin frequency set/get" \
-+		    "dpll tool lacks pin set frequency"
++	if ! dpll_pin_set_supports phase-adjust; then
++		log_test_skip "DPLL pin phase-adjust set/get" \
++		    "dpll tool lacks pin set phase-adjust"
 +		return
 +	fi
-+	# zl3073x lists the current frequency of a reference whether or not
-+	# it can program it back, and reports the restore of one it cannot
-+	# as done, the pin would be left at the target with no way back.
-+	# Nothing in the dump tells such a pin beforehand, so the pins of
-+	# that driver are left alone, and those of a driver that is built
-+	# in, which reports the module name kernel and cannot be told from
-+	# it.
-+	case "$DPLL_MODULE_NAME" in
-+	zl3073x|kernel)
-+		log_test_skip "DPLL pin frequency set/get" \
-+		    "the driver may not restore the frequency"
-+		return
-+		;;
-+	esac
-+	pin_tune_spare "DPLL pin frequency set/get" || return
++	pin_tune_spare "DPLL pin phase-adjust set/get" || return
 +
-+	# A selectable pin that outranks the reference and does not
-+	# qualify, because its nominal frequency does not match the signal
-+	# it carries, starts qualifying once the test sets the matching
-+	# frequency, and the device would leave its reference for it. On
-+	# a device the user provided the pin is taken only when it ranks
-+	# below the reference on every device it is registered on, the
-+	# check the state test runs before it offers a disconnected pin.
-+	# The simulator reports no reference, so the check does not run
-+	# there.
-+	if [ -z "$DPLL_CREATED_DEVICE" ]; then
-+		pin_ranks_below_refs "$PIN_TUNE_ID"
-+		case $? in
-+		0)
-+			;;
-+		1)
-+			log_test_skip "DPLL pin frequency set/get" \
-+			    "the spare input pin could take the reference"
-+			return
-+			;;
-+		*)
-+			check_err 1 "pin dump failed"
-+			log_test "DPLL pin frequency set/get"
-+			return
-+			;;
-+		esac
-+	fi
-+
-+	# A query that failed is not a pin without a frequency.
-+	if ! before=$(dpll_pin_get_frequency "$PIN_TUNE_ID"); then
++	# A query that failed is not a pin without a phase adjust.
++	if ! before=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID") ||
++	   ! json=$(dpll_pin_json "$PIN_TUNE_ID"); then
 +		check_err 1 "pin $PIN_TUNE_ID query failed"
-+		log_test "DPLL pin frequency set/get"
++		log_test "DPLL pin phase-adjust set/get"
 +		return
 +	fi
 +	if [ -z "$before" ]; then
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-+		    "frequency not reported"
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "phase adjust not reported"
 +		return
 +	fi
-+	if ! [[ "$before" =~ ^[0-9]+$ ]]; then
-+		check_err 1 "frequency '$before' is not a number"
-+		log_test "DPLL pin frequency set/get"
++	if ! [[ "$before" =~ ^-?[0-9]+$ ]]; then
++		check_err 1 "phase adjust '$before' is not a number"
++		log_test "DPLL pin phase-adjust set/get"
 +		return
 +	fi
-+	if ! json=$(dpll_pin_json "$PIN_TUNE_ID"); then
-+		check_err 1 "pin $PIN_TUNE_ID query failed"
-+		log_test "DPLL pin frequency set/get"
++
++	# Pick a target inside the advertised range different from the
++	# current value and a multiple of the granularity.
++	min=$(jq -r '.["phase-adjust-min"] // empty' <<< "$json")
++	max=$(jq -r '.["phase-adjust-max"] // empty' <<< "$json")
++	gran=$(jq -r '.["phase-adjust-gran"] // empty' <<< "$json")
++	if [ -z "$min" ] || [ -z "$max" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "no adjust range"
 +		return
 +	fi
-+	# The core refuses a frequency outside the supported ranges, the
-+	# current one included, and a driver may report one it does not
-+	# offer. Such a pin could not be restored, so bail out before it is
-+	# touched.
-+	if ! jq -e --argjson cur "$before" \
-+		'any(.["frequency-supported"][]?;
-+		     .["frequency-min"] <= $cur and
-+		     .["frequency-max"] >= $cur)' <<< "$json" &> /dev/null; then
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-+		    "current frequency is not a supported one"
++	# The core refuses a value outside the range or off the
++	# granularity, the current one included. A pin that sits at such a
++	# value could not be put back, so bail out before the restore is
++	# scheduled.
++	if [ "$before" -lt "$min" ] || [ "$before" -gt "$max" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "current phase adjust outside the adjust range"
 +		return
 +	fi
-+	# A driver without a frequency setter refuses the current value as
-+	# well, writing it changes nothing otherwise. The restore is
-+	# deferred once that went through.
-+	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
++	if [ -n "$gran" ] && [ $((before % gran)) -ne 0 ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "current phase adjust not a granularity multiple"
++		return
++	fi
++	# For a driver without a phase adjust setter the core refuses the
++	# current value as well, writing it changes nothing otherwise. The
++	# restore is deferred once that went through.
++	if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"; then
 +		reason=${DPLL_LAST_ERR%%$'\n'*}
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-+		    "cannot write the frequency back${reason:+, $reason}"
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "cannot write the phase adjust back${reason:+, $reason}"
 +		return
 +	fi
 +	TUNE_CHANGED=0
-+	defer tune_restore dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"
++	defer tune_restore dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"
 +
-+	# Pick a supported frequency different from the current one. Both
-+	# ends of every supported range are candidates, so a pin with a
-+	# single range still has an alternative unless it is one value wide.
-+	# On hardware the one closest to the current frequency is taken, an
-+	# end of a wide range is far from what the input carries, the
-+	# simulator is checked with the first one.
-+	[ -n "$DPLL_CREATED_DEVICE" ] && near=false
-+	target=$(jq -r --argjson cur "$before" --argjson near "$near" \
-+		    '[.["frequency-supported"][]? |
-+		      .["frequency-min"], .["frequency-max"] |
-+		      numbers | select(. != $cur)] |
-+		     if $near then min_by(if . > $cur then . - $cur
-+					  else $cur - . end)
-+		     else .[0] end // empty' <<< "$json")
-+	if [ -z "$target" ]; then
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-+		    "no alternative supported frequency"
-+		return
-+	fi
-+
-+	# A driver with constraints of its own may refuse the candidate, a
-+	# skip on a device the user provided, the simulator accepts every
-+	# advertised value.
-+	TUNE_CHANGED=1
-+	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$target"; then
-+		TUNE_CHANGED=0
-+		reason=${DPLL_LAST_ERR%%$'\n'*}
-+		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-+		    "cannot set frequency=$target${reason:+, $reason}"
-+		return
-+	fi
-+	after=$(dpll_pin_get_frequency "$PIN_TUNE_ID")
-+	if [ -z "$after" ]; then
-+		check_err 1 "cannot read the frequency back"
-+	elif [ "$after" != "$target" ]; then
-+		check_err 1 "frequency expected $target, got '$after'"
-+	fi
-+
-+	# A refused restore is taken like in the state test, the deferred
-+	# one tries again. A driver may also report a restore as done
-+	# without doing it, as zl3073x does for a frequency it cannot
-+	# factorize back into a base and a multiplier, see above. The pin
-+	# is left at the target then, which the readback reports and the
-+	# interface cannot undo.
-+	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
-+		reason=${DPLL_LAST_ERR%%$'\n'*}
-+		reason=${reason:+, $reason}
-+		if [ "$RET" -eq 0 ]; then
++	if [ -n "$DPLL_CREATED_DEVICE" ]; then
++		# The simulator is checked at both ends of its range, the
++		# negative one included. A missing granularity on it is
++		# broken tooling, its driver reports one. Shell division
++		# truncates towards zero, which already rounds a negative
++		# bound up and a positive one down, towards the inside of
++		# the range. The explicit steps below cover the opposite
++		# case, a positive minimum or a negative maximum. An end
++		# that still does not fit, or that is the current value, is
++		# left out and the other one is checked on its own.
++		if [ -z "$gran" ]; then
 +			dpll_log_test_skip_or_fail \
-+			    "DPLL pin frequency set/get" \
-+			    "cannot restore frequency$reason"
++			    "DPLL pin phase-adjust set/get" \
++			    "no phase-adjust granularity"
 +			return
 +		fi
-+		check_err 1 "cannot restore frequency$reason"
++		targets=()
++		target=$((max / gran * gran))
++		[ "$target" -gt "$max" ] && target=$((target - gran))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
++		target=$((min / gran * gran))
++		[ "$target" -lt "$min" ] && target=$((target + gran))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
 +	else
-+		TUNE_CHANGED=0
++		# On hardware the end of the range can be a large phase step,
++		# 2.1 ms on zl3073x, which the outputs see once the pin becomes
++		# the reference. Step by the granularity, or by 1 ns when the
++		# driver reports none, towards the inside of the range.
++		step=${gran:-1000}
++		targets=()
++		target=$((before + step))
++		[ "$target" -gt "$max" ] && target=$((before - step))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
 +	fi
-+	after=$(dpll_pin_get_frequency "$PIN_TUNE_ID")
-+	if [ -z "$after" ]; then
-+		check_err 1 "cannot read the restored frequency back"
-+	elif [ "$after" != "$before" ]; then
-+		check_err 1 "frequency not restored, got '$after'"
++	if [ "${#targets[@]}" -eq 0 ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "range too narrow"
++		return
 +	fi
++	for target in "${targets[@]}"; do
++		# A driver may enforce a granularity it does not report or
++		# another constraint, a skip on a device the user provided,
++		# the simulator accepts every value its range and granularity
++		# allow. A refused set puts the changed flag back instead of
++		# clearing it, an end checked before it may have left the pin
++		# changed and the deferred restore has to stay armed for it.
++		changed=$TUNE_CHANGED
++		TUNE_CHANGED=1
++		if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$target"; then
++			TUNE_CHANGED=$changed
++			reason=${DPLL_LAST_ERR%%$'\n'*}
++			msg="cannot set phase-adjust=$target"
++			[ -n "$reason" ] && msg="$msg, $reason"
++			dpll_log_test_skip_or_fail \
++			    "DPLL pin phase-adjust set/get" "$msg"
++			return
++		fi
++		after=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID")
++		if [ -z "$after" ]; then
++			check_err 1 "cannot read the phase adjust back"
++		elif [ "$after" != "$target" ]; then
++			check_err 1 "expected $target, got '$after'"
++		fi
 +
-+	log_test "DPLL pin frequency set/get"
++		# A refused restore is taken like in the state test, the
++		# deferred one tries again.
++		if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"; then
++			reason=${DPLL_LAST_ERR%%$'\n'*}
++			reason=${reason:+, $reason}
++			if [ "$RET" -eq 0 ]; then
++				dpll_log_test_skip_or_fail \
++				    "DPLL pin phase-adjust set/get" \
++				    "cannot restore phase-adjust$reason"
++				return
++			fi
++			check_err 1 "cannot restore phase-adjust$reason"
++		else
++			TUNE_CHANGED=0
++		fi
++		after=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID")
++		if [ -z "$after" ]; then
++			check_err 1 "cannot read the restored phase adjust back"
++		elif [ "$after" != "$before" ]; then
++			check_err 1 "phase-adjust not restored, got '$after'"
++		fi
++	done
++
++	log_test "DPLL pin phase-adjust set/get"
++}
++
+ test_pin_frequency_set_get()
+ {
+ 	local before target after reason json near=true
+diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+index 8b113413cb894c..257a50193431b9 100644
+--- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
++++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+@@ -501,6 +501,11 @@ dpll_pin_get_prio()
+ 	__dpll_pin_dev_field "$1" "$2" '.prio'
+ }
+ 
++dpll_pin_get_phase_adjust()
++{
++	__dpll_pin_field "$1" '.["phase-adjust"]'
 +}
 +
  ##############################################################################
- 
- cleanup()
-diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-index 47fb1e081937d5..8b113413cb894c 100644
---- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-+++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-@@ -550,6 +550,16 @@ dpll_pin_set_prio()
- 			     prio "$prio" 2>&1 >/dev/null)
+ # Pin setters
+ #
+@@ -560,6 +565,17 @@ dpll_pin_set_frequency()
+ 			     2>&1 >/dev/null)
  }
  
-+# $2: frequency in Hz
-+dpll_pin_set_frequency()
++# $2: phase adjust in ps. The separator keeps the tool from taking a
++# negative value for an option of its own.
++dpll_pin_set_phase_adjust()
 +{
 +	local pin_id=$1
-+	local frequency=$2
++	local phase_adjust=$2
 +
-+	DPLL_LAST_ERR=$(dpll pin set id "$pin_id" frequency "$frequency" \
-+			     2>&1 >/dev/null)
++	DPLL_LAST_ERR=$(dpll pin set id "$pin_id" phase-adjust -- \
++			     "$phase_adjust" 2>&1 >/dev/null)
 +}
 +
  ##############################################################################
