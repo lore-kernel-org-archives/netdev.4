@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796649765;
-	b=YKHn7X2FShLMsKVTKEzvoqwHbeXk6sAPUKuTqK42l2Rf5VPxm6PnVM1MiGLXvhyp6XM/
-	 tB/FMjOzKbZFwhSSMHNwu8m2IkutsYB6jNqGJnpe6H/xCseUjvOP5VTdjHzi9JdHzEJwg
-	 9YfZsGhyGaTZUdqWqg0f/OPpqDvkeRl8neK+KdqlUf9dufa4tnFGrcq2ntf44UDNdeUqG
-	 j6YPy39iE4cIi9OeISkejiYqftoSAKwjWNyAd7Y9iyMAiASXdARx8rZhKXJcX4VJMIe7o
-	 vnhwAZH5Xo4vbD/nsesqt6KjNZbCxLIK7kCkqWvhJrr8O1f2QAjfR+CEWO83d3UHOww==
+	b=i+30gCm8OFv3qWIA2dnuR+fjmteK8fkBvs3gjA5oW4tgvpfz7GMgmvkSqLpGDDPuaoPA
+	 8ViXkX5etJEgm0iSxCTbgkA6dQyGYataVmKnndnSttvI0jGq/l9PO/V8W5j14Ho9TCCLE
+	 koZeJewHtixRUfuHt5ddG0aLCIs4/EnyvgCkMTyQaj5R5EBs36VI+BPX44DBfT8uFRkB6
+	 Jd9Gz/jaTZU+XVvAc7wtq3JCx2JicylZSwDtpZ3iAvQeFVY+afKfBmA6S10TTNgIm4zOI
+	 lcp7KR2NKgPD1LKwWcyAwFQn/fdhNDZ84YF3mXT7RSdBsiG6hLIH9FeFrcqE3lv/1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796649765;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8OLzaFakT2frlYaSPH56D9yHx2nmB0+P4nx8aYpijWw=;
-	b=ZB5NHcEfCmcfOmT9HPT1jyAKa7viRzClVy35nDAIMZbIvqg5zWj+Gf5i2de0d/iEwUhy
-	 52oXGvrjMHJWjjnz5erz4Hia4k7IG+FZqz3f72wIJJH8OrNWGr+1jDaY3XW8ZgD7zKKN6
-	 JGzXfMGOI7WTOHtcEfZJDLwDpEyD9uxftj15NbNlVheuaA+u8agR/xm+OAA33NTK62Doy
-	 GnFFEm0rcxszFR+O/RC0gAO9wGcDgulMGiZz4J7TnSO8EJa99EzevKCVGrZ9hrWWCvNo3
-	 /MPuh6hygO6VJ3H//Knt3JvxCFWjyUH/4gjq/QSSzun4J8d14KZlbijqixaSmE4rhsw==
+	bh=k8aXSQm2x/Ckg54ZEGjalaIN7QM/4tX8lpbq9nBQgl8=;
+	b=4b7MnVg4+k6tYFyHZYM5dWbHSK5exQ6iNbMUWlOSF3yEdCHOYBZ2fJPXYvqzEuQWwMf4
+	 v5eumyDfJvo+ETmYV5j8CByxqCASuPThR1c97UwTmX305QKS+dDYBCl9mbFxhzL/qM2Ji
+	 0pmOXYWgwgDkbBeUKUgkkUSh7kA5EhX2/CXKsTAKZ/FnyJyxMud5xeZGd7I39Z9qwtFtK
+	 xAn86S+vjmn0dxJmuhYrh5G9y7XVOa01JVsjBlrcyjp5YBZbaVyJkSddAdw3DiQVI03Fp
+	 aJ19HuJbvCQhqKvUFMfIskLINiz+6yRCagd/2nUnB+3uloW0VwN40r/Jg2FXDaga/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jaeyeong.cc;
 	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=QLcOyWxC;
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=dINLi96F;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB4E606A689
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:22:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB4E606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDFE606A334
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BDFE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=QLcOyWxC
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=dINLi96F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1796649755; x=1796908955;
-	bh=8OLzaFakT2frlYaSPH56D9yHx2nmB0+P4nx8aYpijWw=;
+	s=protonmail2; t=1796649762; x=1796908962;
+	bh=k8aXSQm2x/Ckg54ZEGjalaIN7QM/4tX8lpbq9nBQgl8=;
 	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=QLcOyWxC0OKUFIlBKjpvMCAJS1ZyGhC4fqoPJ60FLCbnUHck6XX/odhx9JqNP55q8
-	 GPZuJwNdjqGax92SrkzI5Ez040POhLLNKFn8Ajt+Zyzby+TnqWvrEkR7klXJ4eRnaH
-	 lXnCmHzKMRCKuFij1rH33XzlHGVnGchr8jg2hyG80EhMvpdHHllJbN/X1ICrWEVGcG
-	 slXNWPqxf2kynC4mVWfcJOZ2KvkkXCoYpI91QKdhqOu7wRtW6IBzz7CkZmOGK8+qWr
-	 kx7Xu43d7Xvco5TXqVhFnRQIr5xBnVUwWwi4lfxgMv9LAAJn+0c9e3vLQnEnhHNrD6
-	 Y+LGXzGdOmjUg==
-Date: Mon, 07 Dec 2026 13:22:27 +0000
-To: Martin Schiller <ms@dev.tdt.de>
+	b=dINLi96FzcWFQukFQgUmhFCRCHmFlewrdZWSUeZExO2FwZ06Lwxm33TC6kMa7jIk6
+	 M8y42uXe57N4FztGwDJ5uknkIbUb+T4qbpTnsOl5TD8UH/C1ythtkhT+XaBOZeoy2b
+	 dAZaBHy2GWiKxUy9OapVIIgodScaki/09a6xghrqqdTc1+ef6H2gfE/IUMqh5WRsHS
+	 YesV8eR8Abjxvq+KXRgBaPzIDN8FFc7q18CTWDaeSSEGiI2HA17URhBVSTu/ECuJM2
+	 gxQ83h6rMdmmQBk29VUnPZJaesysQXnXb25rdLv339o/9zGxmjEt+Y0SuhgXUY+8TZ
+	 p5Iv07vDR5sBA==
+Date: Mon, 07 Dec 2026 13:22:34 +0000
+To: Samuel Mendoza-Jonas <sam@mendozajonas.com>
 From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-x25@vger.kernel.org, netdev@vger.kernel.org
-Subject: [PATCH net] net: x25: serialize route updates with device teardown
-Message-ID: <179664974081.59020.2605713911817216042@jaeyeong.cc>
+Cc: Paul Fertser <fercerpav@gmail.com>, "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Subject: [PATCH net] net/ncsi: lock the channel queue while selecting a TX channel
+Message-ID: <179664975203.59020.15320931917946647738@jaeyeong.cc>
 Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: aff49fac4bd5344b7305049e9d3b2fccb2e67982
+X-Pm-Message-ID: 0b49df3582d27df0a6e65a19a41d382e0c2ee28b
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,70 +64,91 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-X.25 routes keep a net_device pointer without holding a device
-reference.  They are removed on NETDEV_DOWN, but x25_route_ioctl() checks
-IFF_UP and inserts the route without RTNL.  Device teardown can therefore
-remove existing routes between the check and insertion, leaving the newly
-inserted route to outlive the device.  Reading /proc/net/x25/route then
-dereferences the freed net_device.
+ncsi_channel_is_tx() walks channel_queue without ndp->lock or an RCU
+read-side critical section.  Writers remove entries with list_del_init()
+under ndp->lock.  If a writer removes the entry currently being visited,
+its next pointer becomes self-referential and the configuration worker
+can loop forever, stopping NC-SI configuration.
 
-Hold RTNL across device lookup and route update so NETDEV_DOWN cannot
-pass the check before insertion.  Also remove routes on
-NETDEV_PRE_TYPE_CHANGE and NETDEV_UNREGISTER as a final teardown
-safeguard.
+Protect both channel_queue walks with ndp->lock and use the regular list
+iteration helpers while the lock is held.
 
+Fixes: 8d951a75d022 ("net/ncsi: Configure multi-package, multi-channel mode=
+s with failover")
 Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 ---
- net/x25/af_x25.c    | 1 +
- net/x25/x25_route.c | 6 +++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ net/ncsi/ncsi-manage.c | 34 ++++++++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index 802688d5ad568..4f8ed4cd33f21 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -228,6 +228,7 @@ static int x25_device_event(struct notifier_block *this=
-, unsigned long event,
- =09=09=09break;
- =09=09case NETDEV_PRE_TYPE_CHANGE:
- =09=09case NETDEV_UNREGISTER:
-+=09=09=09x25_route_device_down(dev);
- =09=09=09x25_link_device_down(dev);
- =09=09=09break;
- =09=09case NETDEV_CHANGE:
-diff --git a/net/x25/x25_route.c b/net/x25/x25_route.c
-index b28055f852df4..78772669ea412 100644
---- a/net/x25/x25_route.c
-+++ b/net/x25/x25_route.c
-@@ -14,6 +14,7 @@
+diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
+index c5cf2ca0385c1..dc4d660951087 100644
+--- a/net/ncsi/ncsi-manage.c
++++ b/net/ncsi/ncsi-manage.c
+@@ -859,6 +859,8 @@ static bool ncsi_channel_is_tx(struct ncsi_dev_priv *nd=
+p,
+ =09struct ncsi_channel_mode *ncm;
+ =09struct ncsi_channel *channel;
+ =09struct ncsi_package *np;
++=09unsigned long flags;
++=09bool is_tx =3D true;
 =20
- #include <linux/if_arp.h>
- #include <linux/init.h>
-+#include <linux/rtnetlink.h>
- #include <linux/slab.h>
- #include <net/x25.h>
+ =09/* Check if any other channel has Tx enabled; a channel may have alread=
+y
+ =09 * been configured and removed from the channel queue.
+@@ -868,30 +870,42 @@ static bool ncsi_channel_is_tx(struct ncsi_dev_priv *=
+ndp,
+ =09=09=09continue;
+ =09=09NCSI_FOR_EACH_CHANNEL(np, channel) {
+ =09=09=09ncm =3D &channel->modes[NCSI_MODE_TX_ENABLE];
+-=09=09=09if (ncm->enable)
+-=09=09=09=09return false;
++=09=09=09if (ncm->enable) {
++=09=09=09=09is_tx =3D false;
++=09=09=09=09goto out;
++=09=09=09}
+ =09=09}
+ =09}
 =20
-@@ -174,15 +175,18 @@ int x25_route_ioctl(unsigned int cmd, void __user *ar=
-g)
- =09if (rt.sigdigits > 15)
- =09=09goto out;
++=09spin_lock_irqsave(&ndp->lock, flags);
++
+ =09/* This channel is the preferred channel and has link */
+-=09list_for_each_entry_rcu(channel, &ndp->channel_queue, link) {
++=09list_for_each_entry(channel, &ndp->channel_queue, link) {
+ =09=09np =3D channel->package;
+ =09=09if (np->preferred_channel &&
+ =09=09    ncsi_channel_has_link(np->preferred_channel)) {
+-=09=09=09return np->preferred_channel =3D=3D nc;
++=09=09=09is_tx =3D np->preferred_channel =3D=3D nc;
++=09=09=09goto unlock;
+ =09=09}
+ =09}
 =20
-+=09rtnl_lock();
- =09dev =3D x25_dev_get(rt.device);
- =09if (!dev)
--=09=09goto out;
-+=09=09goto out_unlock;
+ =09/* This channel has link */
+ =09if (ncsi_channel_has_link(nc))
+-=09=09return true;
++=09=09goto unlock;
 =20
- =09if (cmd =3D=3D SIOCADDRT)
- =09=09rc =3D x25_add_route(&rt.address, rt.sigdigits, dev);
- =09else
- =09=09rc =3D x25_del_route(&rt.address, rt.sigdigits, dev);
- =09dev_put(dev);
-+out_unlock:
-+=09rtnl_unlock();
- out:
- =09return rc;
+-=09list_for_each_entry_rcu(channel, &ndp->channel_queue, link)
+-=09=09if (ncsi_channel_has_link(channel))
+-=09=09=09return false;
++=09/* Default to this channel if no queued channel has link. */
++=09list_for_each_entry(channel, &ndp->channel_queue, link) {
++=09=09if (ncsi_channel_has_link(channel)) {
++=09=09=09is_tx =3D false;
++=09=09=09break;
++=09=09}
++=09}
+=20
+-=09/* No other channel has link; default to this one */
+-=09return true;
++unlock:
++=09spin_unlock_irqrestore(&ndp->lock, flags);
++
++out:
++=09return is_tx;
  }
+=20
+ /* Change the active Tx channel in a multi-channel setup */
 --=20
 2.43.0
 
