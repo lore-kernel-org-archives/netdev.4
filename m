@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636024;
-	b=SysL/SPfjR/Sao/X6k9Tr+4lLL8kJp4cBwl8WVmyJrrUyTqUwT7eliYRxu4P+1WO/EzH
-	 nwD9VCTu8kohwkbWt2rrCbJ3W39juwoKpCP9dLxtq2DpOiLr5sPxIiAomO7Jo0vd9ygOF
-	 jaXJjPTNCNt1Dzw4j7bBTW2i3mBcwapKG2Uf5irY6nsV3PnLx0UJ/u33/tPm9nwLW7IjS
-	 qY2qa07JMwtK1FzpKWgTJjdMbng/KaRVVucyc47Hk8HcQEehorFuZV7kZiF6phVci1SDQ
-	 U9gX9PddzReCjs1OaOjY9R7ye0fkwfdbzp2FiKwABZlrz36nPJwgK3kAeyusQJEwpUQ==
+	t=1796636029;
+	b=nFKJcgnyVuux1qzgBphTT6GXEb/9QhawXHgKASOWbyCZSgCJo3NxoI31+WWtCaqCcs/5
+	 fOTrIxkN8NJr3J+jng21t2Tf19pmyPyA7fYS+I0q8umQcb8+sQjY8l5wf44fJBGwLbWOG
+	 fuVpGwyMN7XyP9L93zfGnJqvdHGmcxTHu6YyGyBqIVkIq6yAf0zX8aMpgxbX8DO7wB2BT
+	 h6ty7wYQ0OssbQjJkM2ieoKAN6X/sHCREuWdzYQusLntVAJe98Jt19vUF4BGmwCAdzm5U
+	 XK+2ude4n4YnWTSq+U49Vl17Z75PnwQ9+rLmF9hkV3Q4Emt7OYqMdOj8l3IKvCWP7Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636029;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=HenXefg/WVvKKO9PONrKs0sMjB5haawTh5kFezv04Qw=;
-	b=uebtqXTfbHSzB/gpC61bw8M53b9EcPXpVlM2Jgi5u9VsEi1NVl82Knsm9tZtrDCMUDRO
-	 39miuEKAHQoTRBogJSBKUijwuwbE0+OOwX2/Zvrc0teWgAH8xZt0B41JXGliNyb8+Wghy
-	 2ZKwpXaqg8UMwvambKlIbKwuZLxSuv3sUDojv7klNAwmwlOahkISomz2tyxzZI+f9JXUc
-	 qCtU9AiQVr0/kMzbTTiQ2Zl7sE3j2PtmNR5TUllc5g0i2MwOoEkgAlfBGYFpw4Rj1D/bn
-	 IAPFyuo398hr7WBlVCJxts1/B7Unz67Q5vUCwCFi8+ZBC+KXfctIg8NgZXLzT4erThA==
+	bh=d/OYD5dwLPHDTJEQ5uYR3V3yu0d4stbFWOC0s8fuqGo=;
+	b=JxeVl6MS5scNLAxzPYuX3HUOzpOsLWfrv3cN49dY8U5Vv+ZUodJ7xaVP4+Hvu/GQA74h
+	 SDUKXAQlkzgfPRONsk+FxH6LE8ADtDuJ07B2FN6KD/o9zEJmAKNlJaNnevsi+X3iyzqHD
+	 XenYJY//z3eT3osP9B45Dabqv2WhA8CurcmzUBhF3HBJruuDydHgcmImbzg9Yph+v8J9T
+	 Z7MowIZonlyB00CUZozAtCRlKX02YyzGXQvH/58JYqpFuXQ5OZejY7QsRLx0u4SO8T2iz
+	 x1UuwzCr/UB2U44FfSkJM3o2MgUT7ToXdbmeUE5nkfb5fH9lo0+1jzDucnMd1N30Meg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LDWgzVpN;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="al/Bi3w7";
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B389C606A333;
-	Mon,  7 Dec 2026 09:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B389C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C582606A338;
+	Mon,  7 Dec 2026 09:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C582606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LDWgzVpN
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=al/Bi3w7
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jjcNY5YTjzKmKN;
-	Mon, 07 Dec 2026 10:33:33 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jjcNh3MFfzLlb5;
+	Mon, 07 Dec 2026 10:33:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636013;
+	s=MBO0001; t=1796636020;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HenXefg/WVvKKO9PONrKs0sMjB5haawTh5kFezv04Qw=;
-	b=LDWgzVpNYQFeb00cJgs0gar5HUIH/4nDm6jWoq4GssOWDEOUqejUMDsOjIBFMb0B4RxXmx
-	3vZhZR0cv6JbHoQbOJqGoUNMOnmIePSk+Ht+qIxPRzGR4OVDscoHceAAnDMlKA0By9OEkQ
-	qbxesxON1wMMJxz4DDpnV2UcDaloHZSPIAet4MkZMlBbsqtC0JAhC6vQz2WmdFgfWAku4r
-	a4QkoEv/BNgNxblw2RUOoTcg+FRVAZh7bc95ZYI1kkj4r/Z26dwP3hLVgbf+IFnwswL6dg
-	AgI9De8aVKcmZNzWaRZ56rQDa+hrBqtDp+4wn/XyauLzljofDsiRQa/zkz95aA==
+	bh=d/OYD5dwLPHDTJEQ5uYR3V3yu0d4stbFWOC0s8fuqGo=;
+	b=al/Bi3w7L2wD1MhfLwermMX1oG8bZMlkpYZuRLQ7meDrRSPyBE7klYeuX0wDOB+kiU9fmn
+	1WTfjhGLkRnC6LaoKsXDs0xZbOf7aXCoC9WZStk9bNIvfjGYziImdPMwobV+wPim40NUmF
+	+XTIs7IaNiNuheYgris8XJhttjnBJNtAxXcQUMfi+nPG2Tnb991wPEWX2gg5c4xf52vqkL
+	K+9F/N9VZVnGyWajQFQu/HEs1MCmsbYrt9ECtnlYX3/+By9QBdoDLNu5+ST8bFMS2EM0zJ
+	xTZlIuwU3L8QH3aV0f1cST8fw32nHKh84O6olW7HqPw91Z/suTjAx2mOVvpsAQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -79,9 +79,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
 	ipv6@lists.monostack.org
-Subject: [RFC net-next v3 01/15] ipv4/ipv6: add helpers to inject packets into receive processing
-Date: Mon,  7 Dec 2026 10:33:07 +0100
-Message-ID: <3dac5511abf01b9419bf5e3e3f5c5264c80eca51.1796635693.git.ralf@mandelbit.com>
+Subject: [RFC net-next v3 05/15] net: ipxlat: add packet metadata and header helpers
+Date: Mon,  7 Dec 2026 10:33:11 +0100
+Message-ID: <d1f2c4619411f1dda896925a52c09505aae8a06e.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
 References: <cover.1796635693.git.ralf@mandelbit.com>
@@ -96,281 +96,298 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcNY5YTjzKmKN
+X-Rspamd-Queue-Id: 4jjcNh3MFfzLlb5
 
-A stateless IPv4/IPv6 translator replaces a received packet with a new
-packet of the other family, which must continue at that family's
-PRE_ROUTING hook as if it had been received on the original device.
-ip_rcv_core and ip6_rcv_core cannot be reused: they reinitialise the
-control block the caller has already set up.
+Define the per-packet parser state a harness provides while a packet is
+prepared and translated, together with offset, length, fragment and
+pending-error helpers shared by the two protocol families.
 
-Add ip_rcv_inject and ip6_rcv_inject. They set the receive state the
-core functions would otherwise derive from the header (the transport
-header and, for IPv6, nhoff, which local delivery reads the next header
-through), account the packet as received and run PRE_ROUTING with the
-normal input continuation. ip6_rcv_inject still drops the packet when
-IPv6 is disabled on the device, as ip6_rcv_core does, and applies the
-same RFC 4291 address checks, which move into a helper both share. The
-continuation remains in IP core, so it stays valid if NFQUEUE holds the
-packet after the caller's module has gone.
-
-Reported-by: David Härdeman <david@hardeman.nu>
-Link: https://lists.sr.ht/~dxld/ipv6-monostack/%3C20261118163257.861432-1-david@hardeman.nu%3E
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
- include/net/ip.h     |   1 +
- include/net/ipv6.h   |   1 +
- net/ipv4/ip_input.c  |  37 +++++++++++
- net/ipv6/ip6_input.c | 150 +++++++++++++++++++++++++++++++------------
- 4 files changed, 149 insertions(+), 40 deletions(-)
+ include/net/ipxlat.h |  66 +++++++++++++++
+ net/ipxlat/packet.h  | 198 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 264 insertions(+)
+ create mode 100644 net/ipxlat/packet.h
 
-diff --git a/include/net/ip.h b/include/net/ip.h
-index 5035b313a26b..a04725264721 100644
---- a/include/net/ip.h
-+++ b/include/net/ip.h
-@@ -170,6 +170,7 @@ int ip_build_and_send_pkt(struct sk_buff *skb, const struct sock *sk,
- 			  struct ip_options_rcu *opt, u8 tos);
- int ip_rcv(struct sk_buff *skb, struct net_device *dev, struct packet_type *pt,
- 	   struct net_device *orig_dev);
-+int ip_rcv_inject(struct sk_buff *skb);
- void ip_list_rcv(struct list_head *head, struct packet_type *pt,
- 		 struct net_device *orig_dev);
- int ip_local_deliver(struct sk_buff *skb);
-diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index 13fba0628f62..20891c5c2982 100644
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -1016,6 +1016,7 @@ static inline __be32 flowi6_get_flowlabel(const struct flowi6 *fl6)
- 
- int ipv6_rcv(struct sk_buff *skb, struct net_device *dev,
- 	     struct packet_type *pt, struct net_device *orig_dev);
-+int ip6_rcv_inject(struct sk_buff *skb);
- void ipv6_list_rcv(struct list_head *head, struct packet_type *pt,
- 		   struct net_device *orig_dev);
- 
-diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index c74886b1f445..7cc443fc18e9 100644
---- a/net/ipv4/ip_input.c
-+++ b/net/ipv4/ip_input.c
-@@ -499,6 +499,43 @@ static int ip_rcv_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	return ret;
- }
- 
-+/**
-+ * ip_rcv_inject - inject a locally built packet into IPv4 receive processing
-+ * @skb: IPv4 packet which replaced a packet received on skb->dev
-+ *
-+ * Let a caller which replaced a received packet with a new IPv4 packet, for
-+ * example by translating it from IPv6, continue at IPv4 PRE_ROUTING as if
-+ * @skb had been received on skb->dev.
-+ *
-+ * The caller owns the packet contents: it must provide a complete, validated
-+ * IPv4 header at the network header, set skb->protocol, initialise IPCB,
-+ * including iif, and leave no dst attached, since input routing reuses a
-+ * valid one. This helper sets the receive state that ip_rcv_core would
-+ * otherwise derive from the header, namely the transport header, and
-+ * accounts the packet as received. The remaining ip_rcv_core checks are
-+ * skipped.
-+ *
-+ * Context: softirq, under rcu_read_lock.
-+ * Return: the result of the PRE_ROUTING hook or of the continued input path.
-+ */
-+int ip_rcv_inject(struct sk_buff *skb)
-+{
-+	const struct iphdr *iph = ip_hdr(skb);
-+	struct net *net = dev_net(skb->dev);
-+
-+	/* account the packet as ip_rcv_core would */
-+	__IP_UPD_PO_STATS(net, IPSTATS_MIB_IN, skb->len);
-+	__IP_ADD_STATS(net, IPSTATS_MIB_NOECTPKTS + (iph->tos & INET_ECN_MASK),
-+		       max_t(unsigned short, 1, skb_shinfo(skb)->gso_segs));
-+
-+	/* the transport header follows the IPv4 header and its options */
-+	skb->transport_header = skb->network_header + ip_hdrlen(skb);
-+
-+	return NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING, net, NULL, skb,
-+		       skb->dev, NULL, ip_rcv_finish);
-+}
-+EXPORT_SYMBOL_GPL(ip_rcv_inject);
-+
- /*
-  * 	Main IP Receive routine.
+diff --git a/include/net/ipxlat.h b/include/net/ipxlat.h
+index 8f0dade6b061..3932bddb7799 100644
+--- a/include/net/ipxlat.h
++++ b/include/net/ipxlat.h
+@@ -91,4 +91,70 @@ void ipxlat_config_free_rcu(struct ipxlat_config *cfg);
   */
-diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
-index 6dc1211eade6..74ad9fe0530b 100644
---- a/net/ipv6/ip6_input.c
-+++ b/net/ipv6/ip6_input.c
-@@ -119,6 +119,115 @@ int ip6_rcv_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
- 	return dst_input(skb);
- }
+ int ipxlat_config_validate(const struct ipxlat_config *cfg);
  
-+/* address checks of RFC 4291, shared with packets injected by ip6_rcv_inject */
-+static bool ip6_rcv_addrs_valid(const struct sk_buff *skb,
-+				const struct ipv6hdr *hdr,
-+				const struct net_device *dev)
++/**
++ * struct ipxlat_pktinfo - per-packet parser state
++ * @l4_off: outer L4 header offset
++ * @payload_off: outer payload offset
++ * @fragh_off: outer IPv6 Fragment Header offset, or 0 if absent
++ * @inner_l3_off: quoted inner L3 offset for ICMP errors
++ * @inner_l4_off: quoted inner L4 offset for ICMP errors
++ * @inner_fragh_off: quoted inner IPv6 Fragment Header offset, or 0
++ * @l3_hdr_len: outer L3 header length including extension headers
++ * @l4_proto: outer L4 protocol (or nexthdr for IPv6)
++ * @inner_l4_proto: quoted inner L4 protocol
++ * @is_icmp_err: packet is ICMP error and carries quoted inner packet
++ * @saddr6: translated outer IPv6 source address for 4->6
++ * @daddr6: translated outer IPv6 destination address for 4->6
++ * @inner_saddr6: translated quoted IPv6 source address for ICMP 4->6
++ * @inner_daddr6: translated quoted IPv6 destination address for ICMP 4->6
++ * @saddr4: translated outer IPv4 source address for 6->4
++ * @daddr4: translated outer IPv4 destination address for 6->4
++ * @inner_saddr4: translated quoted IPv4 source address for ICMP 6->4
++ * @inner_daddr4: translated quoted IPv4 destination address for ICMP 6->4
++ * @emit_icmp_err: datapath must emit translator-generated ICMP on drop
++ * @pending_icmp_err: ICMP type/code/info cached for deferred emission
++ * @pending_icmp_err.type: ICMP type to emit
++ * @pending_icmp_err.code: ICMP code to emit
++ * @pending_icmp_err.info: ICMP auxiliary info (e.g. pointer/MTU)
++ *
++ * The IPv6 and IPv4 address fields share storage, since each direction only
++ * fills the ones of its target family.
++ *
++ * Harnesses provide this state, typically on the stack, and pass it unchanged
++ * from ipxlat_prepare to ipxlat_translate and ipxlat_emit_icmp_error. Its
++ * contents are private to the engine.
++ */
++struct ipxlat_pktinfo {
++	u16 l4_off;
++	u16 payload_off;
++	u16 fragh_off;
++	u16 inner_l3_off;
++	u16 inner_l4_off;
++	u16 inner_fragh_off;
++	u16 l3_hdr_len;
++	u8 l4_proto;
++	u8 inner_l4_proto;
++	bool is_icmp_err;
++	union {
++		struct {
++			struct in6_addr saddr6;
++			struct in6_addr daddr6;
++			struct in6_addr inner_saddr6;
++			struct in6_addr inner_daddr6;
++		};
++		struct {
++			__be32 saddr4;
++			__be32 daddr4;
++			__be32 inner_saddr4;
++			__be32 inner_daddr4;
++		};
++	};
++	bool emit_icmp_err;
++	struct {
++		u8 type;
++		u8 code;
++		u32 info;
++	} pending_icmp_err;
++};
++
+ #endif /* _NET_IPXLAT_H_ */
+diff --git a/net/ipxlat/packet.h b/net/ipxlat/packet.h
+new file mode 100644
+index 000000000000..1e95e31dcf2e
+--- /dev/null
++++ b/net/ipxlat/packet.h
+@@ -0,0 +1,198 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
++ *
++ *  Copyright (C) 2024- Alberto Leiva Popper <ydahhrk@gmail.com>
++ *  Copyright (C) 2026- Mandelbit SRL
++ *  Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ *  Author:	Alberto Leiva Popper <ydahhrk@gmail.com>
++ *		Antonio Quartulli <antonio@mandelbit.com>
++ *		Daniel Gröber <dxld@darkboxed.org>
++ *		Ralf Lici <ralf@mandelbit.com>
++ */
++
++#ifndef _NET_IPXLAT_PACKET_H_
++#define _NET_IPXLAT_PACKET_H_
++
++#include <net/ip.h>
++#include <net/ipv6.h>
++
++#include <net/ipxlat.h>
++
++/* bytes from the transport header to the end of the packet */
++static inline unsigned int ipxlat_skb_l4_len(const struct sk_buff *skb)
 +{
-+	/*
-+	 * RFC4291 2.5.3
-+	 * The loopback address must not be used as the source address in IPv6
-+	 * packets that are sent outside of a single node. [..]
-+	 * A packet received on an interface with a destination address
-+	 * of loopback must be dropped.
-+	 */
-+	if ((ipv6_addr_loopback(&hdr->saddr) ||
-+	     ipv6_addr_loopback(&hdr->daddr)) &&
-+	    !(dev->flags & IFF_LOOPBACK) &&
-+	    !netif_is_l3_master(dev))
-+		return false;
++	return skb->len - skb_transport_offset(skb);
++}
 +
-+	/* RFC4291 Errata ID: 3480
-+	 * Interface-Local scope spans only a single interface on a
-+	 * node and is useful only for loopback transmission of
-+	 * multicast.  Packets with interface-local scope received
-+	 * from another node must be discarded.
-+	 */
-+	if (!(skb->pkt_type == PACKET_LOOPBACK ||
-+	      dev->flags & IFF_LOOPBACK) &&
-+	    ipv6_addr_is_multicast(&hdr->daddr) &&
-+	    IPV6_ADDR_MC_SCOPE(&hdr->daddr) == 1)
-+		return false;
++/* return the L4 length of one segment rather than the GSO aggregate */
++static inline unsigned int
++ipxlat_skb_l4_seg_len(const struct sk_buff *skb,
++		      const struct ipxlat_pktinfo *pi)
++{
++	const struct skb_shared_info *shinfo;
 +
-+	/* RFC4291 2.7
-+	 * Nodes must not originate a packet to a multicast address whose scope
-+	 * field contains the reserved value 0; if such a packet is received, it
-+	 * must be silently dropped.
-+	 */
-+	if (ipv6_addr_is_multicast(&hdr->daddr) &&
-+	    IPV6_ADDR_MC_SCOPE(&hdr->daddr) == 0)
-+		return false;
++	if (skb_is_gso(skb)) {
++		shinfo = skb_shinfo(skb);
++		/* legacy UFO's gso_size already includes the UDP header */
++		if (shinfo->gso_type & SKB_GSO_UDP)
++			return shinfo->gso_size;
 +
-+	/*
-+	 * RFC4291 2.7
-+	 * Multicast addresses must not be used as source addresses in IPv6
-+	 * packets or appear in any Routing header.
-+	 */
-+	return !ipv6_addr_is_multicast(&hdr->saddr);
++		/* TCP and UDP-L4 GSO sizes describe payload bytes only */
++		return pi->payload_off - pi->l4_off + shinfo->gso_size;
++	}
++	return skb->len - pi->l4_off;
++}
++
++/* the Traffic Class straddles the priority and flow label fields */
++static inline u8 ipxlat_get_ipv6_tclass(const struct ipv6hdr *hdr)
++{
++	return (hdr->priority << 4) | (hdr->flow_lbl[0] >> 4);
++}
++
++/* fragment offsets in bytes */
++static inline u16 ipxlat_get_frag6_offset(const struct frag_hdr *hdr)
++{
++	return be16_to_cpu(hdr->frag_off) & IP6_OFFSET;
++}
++
++static inline u16 ipxlat_get_frag4_offset(const struct iphdr *hdr)
++{
++	return (be16_to_cpu(hdr->frag_off) & IP_OFFSET) << 3;
++}
++
++/* an unfragmented packet counts as its own first fragment */
++static inline bool ipxlat_is_first_frag6(const struct frag_hdr *hdr)
++{
++	return !hdr || ipxlat_get_frag6_offset(hdr) == 0;
++}
++
++static inline bool ipxlat_is_first_frag4(const struct iphdr *hdr)
++{
++	return !(hdr->frag_off & htons(IP_OFFSET));
 +}
 +
 +/**
-+ * ip6_rcv_inject - inject a locally built packet into IPv6 receive processing
-+ * @skb: IPv6 packet which replaced a packet received on skb->dev
++ * ipxlat_replace_l3 - replace an outer or quoted L3 header in place
++ * @skb: packet containing the L3 header
++ * @old_l3_end: current offset immediately after the L3 header
++ * @new_l3_end: desired offset immediately after the L3 header
++ * @transport_off: transport header offset after replacement
 + *
-+ * Let a caller which replaced a received packet with a new IPv6 packet, for
-+ * example by translating it from IPv4, continue at IPv6 PRE_ROUTING as if
-+ * @skb had been received on skb->dev.
-+ *
-+ * The caller owns the packet contents: it must provide a complete, validated
-+ * IPv6 header at the network header, set skb->protocol, initialise IP6CB,
-+ * including iif and any flags describing how the packet was built, and leave
-+ * no dst attached, since input routing reuses a valid one. This helper sets
-+ * the receive state that ip6_rcv_core would otherwise derive from the header
-+ * and accounts the packet as received. Like ip6_rcv_core, it drops the packet
-+ * when IPv6 is disabled on the receiving device; the remaining ip6_rcv_core
-+ * checks are skipped.
-+ *
-+ * Local delivery reads the next header through IP6CB nhoff and expects the
-+ * first extension header, such as a Fragment Header, at the transport
-+ * header, so both are reset to follow the fixed IPv6 header.
-+ *
-+ * Context: softirq, under rcu_read_lock.
-+ * Return: %NET_RX_DROP when IPv6 is disabled on the receiving device,
-+ * otherwise the result of the PRE_ROUTING hook or of the continued input path.
++ * The caller must provide valid offsets and enough headroom. Bytes following
++ * @old_l3_end remain unchanged, and the network header is reset to @skb->data.
 + */
-+int ip6_rcv_inject(struct sk_buff *skb)
++static inline void ipxlat_replace_l3(struct sk_buff *skb,
++				     unsigned int old_l3_end,
++				     unsigned int new_l3_end,
++				     unsigned int transport_off)
 +{
-+	struct inet6_dev *idev = __in6_dev_get(skb->dev);
-+	struct net *net = dev_net(skb->dev);
-+
-+	/* account the packet as ip6_rcv_core would */
-+	__IP6_UPD_PO_STATS(net, idev, IPSTATS_MIB_IN, skb->len);
-+
-+	if (!idev || unlikely(READ_ONCE(idev->cnf.disable_ipv6))) {
-+		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-+		kfree_skb_reason(skb, idev ? SKB_DROP_REASON_IPV6DISABLED :
-+					     SKB_DROP_REASON_NOT_SPECIFIED);
-+		return NET_RX_DROP;
-+	}
-+
-+	/* the addresses come from a translation, not from a validated header */
-+	if (unlikely(!ip6_rcv_addrs_valid(skb, ipv6_hdr(skb), skb->dev))) {
-+		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_IP_INHDR);
-+		return NET_RX_DROP;
-+	}
-+
-+	__IP6_ADD_STATS(net, idev,
-+			IPSTATS_MIB_NOECTPKTS +
-+				(ipv6_get_dsfield(ipv6_hdr(skb)) &
-+				 INET_ECN_MASK),
-+			max_t(unsigned short, 1, skb_shinfo(skb)->gso_segs));
-+
-+	/* any extension header starts right after the fixed header */
-+	skb->transport_header = skb->network_header + sizeof(struct ipv6hdr);
-+	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
-+
-+	return NF_HOOK(NFPROTO_IPV6, NF_INET_PRE_ROUTING, net, NULL, skb,
-+		       skb->dev, NULL, ip6_rcv_finish);
++	skb_pull(skb, old_l3_end);
++	skb_push(skb, new_l3_end);
++	skb_reset_network_header(skb);
++	skb_set_transport_header(skb, transport_off);
 +}
-+EXPORT_SYMBOL_GPL(ip6_rcv_inject);
 +
- static void ip6_sublist_rcv_finish(struct list_head *head)
- {
- 	struct sk_buff *skb, *next;
-@@ -245,31 +354,6 @@ static struct sk_buff *ip6_rcv_core(struct sk_buff *skb, struct net_device *dev,
- 			IPSTATS_MIB_NOECTPKTS +
- 				(ipv6_get_dsfield(hdr) & INET_ECN_MASK),
- 			max_t(unsigned short, 1, skb_shinfo(skb)->gso_segs));
--	/*
--	 * RFC4291 2.5.3
--	 * The loopback address must not be used as the source address in IPv6
--	 * packets that are sent outside of a single node. [..]
--	 * A packet received on an interface with a destination address
--	 * of loopback must be dropped.
--	 */
--	if ((ipv6_addr_loopback(&hdr->saddr) ||
--	     ipv6_addr_loopback(&hdr->daddr)) &&
--	    !(dev->flags & IFF_LOOPBACK) &&
--	    !netif_is_l3_master(dev))
--		goto err;
--
--	/* RFC4291 Errata ID: 3480
--	 * Interface-Local scope spans only a single interface on a
--	 * node and is useful only for loopback transmission of
--	 * multicast.  Packets with interface-local scope received
--	 * from another node must be discarded.
--	 */
--	if (!(skb->pkt_type == PACKET_LOOPBACK ||
--	      dev->flags & IFF_LOOPBACK) &&
--	    ipv6_addr_is_multicast(&hdr->daddr) &&
--	    IPV6_ADDR_MC_SCOPE(&hdr->daddr) == 1)
--		goto err;
--
- 	/* If enabled, drop unicast packets that were encapsulated in link-layer
- 	 * multicast or broadcast to protected against the so-called "hole-196"
- 	 * attack in 802.11 wireless.
-@@ -282,21 +366,7 @@ static struct sk_buff *ip6_rcv_core(struct sk_buff *skb, struct net_device *dev,
- 		goto err;
- 	}
- 
--	/* RFC4291 2.7
--	 * Nodes must not originate a packet to a multicast address whose scope
--	 * field contains the reserved value 0; if such a packet is received, it
--	 * must be silently dropped.
--	 */
--	if (ipv6_addr_is_multicast(&hdr->daddr) &&
--	    IPV6_ADDR_MC_SCOPE(&hdr->daddr) == 0)
--		goto err;
--
--	/*
--	 * RFC4291 2.7
--	 * Multicast addresses must not be used as source addresses in IPv6
--	 * packets or appear in any Routing header.
--	 */
--	if (ipv6_addr_is_multicast(&hdr->saddr))
-+	if (!ip6_rcv_addrs_valid(skb, hdr, dev))
- 		goto err;
- 
- 	skb->transport_header = skb->network_header + sizeof(*hdr);
++/**
++ * ipxlat_pktinfo_rebase_offsets - shift cached offsets after skb relayout
++ * @pi: parsed packet metadata
++ * @delta: signed byte delta applied to cached offsets
++ *
++ * All cached absolute offsets include the old outer L3 length. Apply the same
++ * delta to keep them pointing at the same logical fields after replacement.
++ */
++static inline void ipxlat_pktinfo_rebase_offsets(struct ipxlat_pktinfo *pi,
++						 int delta)
++{
++	pi->l4_off += delta;
++	pi->payload_off += delta;
++
++	if (unlikely(pi->is_icmp_err)) {
++		pi->inner_l3_off += delta;
++		pi->inner_l4_off += delta;
++
++		if (pi->inner_fragh_off)
++			pi->inner_fragh_off += delta;
++	}
++}
++
++#ifdef CONFIG_DEBUG_NET
++/**
++ * ipxlat_pktinfo_offsets_valid - validate offset order and bounds
++ * @pi: parsed packet metadata
++ *
++ * Checks that L4 precedes payload, quoted L3 follows the outer payload and a
++ * quoted Fragment Header lies inside the quoted L3 area before quoted L4.
++ *
++ * Return: true if cached offsets are internally consistent.
++ */
++static inline bool ipxlat_pktinfo_offsets_valid(const struct ipxlat_pktinfo *pi)
++{
++	if (unlikely(pi->payload_off < pi->l4_off))
++		return false;
++
++	if (pi->is_icmp_err) {
++		if (unlikely(pi->inner_l3_off < pi->payload_off))
++			return false;
++		if (unlikely(pi->inner_l4_off < pi->inner_l3_off))
++			return false;
++		if (unlikely(pi->inner_fragh_off &&
++			     pi->inner_fragh_off < pi->inner_l3_off))
++			return false;
++		if (unlikely(pi->inner_fragh_off &&
++			     pi->inner_fragh_off >= pi->inner_l4_off))
++			return false;
++	}
++
++	return true;
++}
++#else
++static inline bool ipxlat_pktinfo_offsets_valid(const struct ipxlat_pktinfo *pi)
++{
++	return true;
++}
++#endif
++
++/**
++ * ipxlat_mark_icmp_drop - record an ICMP error for a dropped packet
++ * @pi: parser state of the dropped packet
++ * @type: ICMP or ICMPv6 type
++ * @code: ICMP or ICMPv6 code
++ * @info: ICMP or ICMPv6 auxiliary information
++ */
++static inline void ipxlat_mark_icmp_drop(struct ipxlat_pktinfo *pi, u8 type,
++					 u8 code, u32 info)
++{
++	pi->emit_icmp_err = true;
++	pi->pending_icmp_err.type = type;
++	pi->pending_icmp_err.code = code;
++	pi->pending_icmp_err.info = info;
++}
++
++/**
++ * ipxlat_v4_validate_skb - validate and summarize an IPv4 packet
++ * @skb: packet to validate
++ * @pi: parser state to fill in
++ *
++ * Ensures required headers are present and consistent, populates
++ * &struct ipxlat_pktinfo for subsequent 4->6 translation, and may mark a
++ * translator-generated ICMP action on failure paths.
++ *
++ * Return: 0 on success, negative errno on validation failure.
++ */
++int ipxlat_v4_validate_skb(struct sk_buff *skb, struct ipxlat_pktinfo *pi);
++
++/**
++ * ipxlat_v6_validate_skb - validate and summarize an IPv6 packet
++ * @skb: packet to validate
++ * @pi: parser state to fill in
++ *
++ * Ensures required headers are present and consistent, populates
++ * &struct ipxlat_pktinfo for subsequent 6->4 translation, and may mark a
++ * translator-generated ICMP action on failure paths.
++ *
++ * Return: 0 on success, negative errno on validation failure.
++ */
++int ipxlat_v6_validate_skb(struct sk_buff *skb, struct ipxlat_pktinfo *pi);
++
++#endif /* _NET_IPXLAT_PACKET_H_ */
 -- 
 2.56.1
 
