@@ -1,45 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679000;
-	b=hHOSOiQxhiWR8u2Dm+acHO1ubofhLqxYIkoeso37AOjDZNa215q74H1MT0a3FKrw6vpd
-	 dwIyiTpe7aaNhgBKjb2m9rLc5hf7j6pxVkNSO8cdGS92QoeaLuZ8k117ouMo0m5mg0UC2
-	 G5BzzK/msiFiv4yAhAEsIeGiy5G+6h+JPs86HFFCdUd7DMds4jnUWeafll4DNmUB4SJGS
-	 VhW3AHaGsViJXfbtl0KMp60vvKFF5cCTWXLU2gsS+Kp/ZLyolspkdw2ZTkxGrXF45zGTC
-	 krM5l16Oz9w8NONTou73Ma3lHyYpZD+0NynQfXby7HOX1SYCRxyigcle7d3vqO2pdFA==
+	t=1796679014;
+	b=iikS7bmJR+Pl/GBUKfzbFJirZJZaoJCrkAePEQkQ8Z4Wnnh02JMyy9NS+9qiuyMENpFq
+	 99GBEgTor76zl5tshzif+UyfC4zdlKnpk8VBdFSyb/YjIunOs1PimAJWXlmoilx2xx/jN
+	 psBPIozukm0Y8WsAgE3aPl5vxfJb6s+XsC7a7Bb7wdNekJ636BFdsvzAkAhb+I1+RMjZX
+	 ZD4K0J3yiCXtHILcKed4lfE+90PFdBbghUGi+tU6ebLlWsvWz+NG8rlrszJabEVFcnwsS
+	 5HHtdioh7TS2rF4NoWJTbA73HD1pydE0EsaQlzhmKMR/UCbFLLkxuGOK6PFUI9/GuAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679000;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
-	b=k3ANM7hpH/lad7kn9CYtdGDQpfip4yfDMdsmWD73CLg7mIZD+fl9C+1zyGR1x3UChKFI
-	 Ks9Zj2NEOVDfqyquTUyQ7sIG1YXnmcEMQQqhZNiLc7HZ1UneYOkOD4okI85eUvPHI63g/
-	 aEN50rXWTfBgVnRpooJENiRuEc/E2iEOpeoBvAauIpfBNBq/hrkIa+qKSIN7kAjAN2zX1
-	 00YBcZhOEXS4ZlMU+Lt2RmSU8aUEb9q+vpwCQb13vSPQcD0RuEwjXMdcFqpUweQLyzzZd
-	 GvqKRGRIXycKIJeqD2dc1QUr6drhPlpw1f1RL7L2mIyPMHLtjPwYujhZOabF6wnHvbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679014;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
+	b=mtSWmEVH7zWH4Y8nR2tpcXbjYrX2dQTY3Zndle8MR229DrqsPfjLd23gdSeLP79xpC6c
+	 kkk8vCJH5vqIL17ajecw6EwCNWwJ+tGo+vvCqOKuX02tkZOuhM6lBY9KCei57YjRhTUA9
+	 xkXcAfIbDEIRKlKeuVGpFynwxP4JpegsGXbs2dqlZMKtQaFZKk6nCQSU+2xejkkrugQ0J
+	 XmheHOA0q1YER3vGzpbYYtYv4O5Rc9l4xJ9jZZf17BFU2mOqBouzaxN9W7kymqc5D7YzZ
+	 +OLZR2g2kLqwDIraFtBfAtObhRofvXKQ1aSPSJOL4LSYhxYuY78gMgUeWQYSnzbJDZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546A6606A31C;
-	Mon,  7 Dec 2026 21:30:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0173A606A698;
+	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6Xx7adE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590A31F00A04;
-	Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06E11F00A07;
+	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679000;
-	bh=mk3pprF3F9a7STbxnnjUXNkQMjG7Zk9gN3uKKSbC0KM=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=a6Xx7adE3JapDJpIw6777NCL82DvTD+Rk0bUMYzeSdXcOhcBKu2Pyyu5/ghYNA2OR
-	 cmzwmOxEFlh9GqgYDzrQaIsRO8XO1w1nwnhFlL0g/GG5uPmUu4SJ736PLhJr1WvzeH
-	 oJTGYCC3cUIojtho2Vq8lwg+jDj/AZ/p86UqitAnvyY+NwGmYLT1bA94yQd2s2f6mt
-	 wMU011lXfXh/YYv/0b7SsAGYjUNye5Ur+nA9tRJcYowK4KsPZlLYwFshccWFOdul2R
-	 P9u3xLxLcTQ7FSFOISaqOmUAj9OhAGbQstKc2fwF/PDbbmMRve9iPyTr3dMCZT1S74
-	 hHkdUU9n/EgFQ==
-Content-Type: multipart/mixed; boundary="===============5838660633897250981=="
+	s=k20260515; t=1796679013;
+	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=b0jYOfNtkZrdGSq4GgXlyIfCvhVu5VSSwz1fosoGYxar8go1Gp+douky/EsE2sC+k
+	 sLh1jONSIccmAK5VWTDZr9ZD6JQ/OMeVMXTiLkwrrUStBeaNncCWYLsBVaJAR0qB6s
+	 GQBJY6hcx4ao+LDArfGlGLij3Hb2j+t8ZqhlVNlaBU8l9xTULbJDRu4VNy5HSltxA3
+	 93pVMlOblcluPnHDoY+ICUbc0xzUinPln0AiR+gmVfHjjADd7CUgAuosl5pf1orHH9
+	 feBOSaC4XVqEleqeyxB69IIhw0lu4dID31NqxBzgboRepxELaQgOUm/vkkqyS3qepO
+	 pLSz50NfmpXhA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BD6380044D;
+	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,121 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <1789a3bb515850e10f829211a50cd9973a958794ae614eddd2bab2fcd412ac6e@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-3-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 02/12] net: bpf_nic: Let a device reach the arena and nothing else
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:29:58 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] 6lowpan: don't take RTNL in the short_addr debugfs
+ getter
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179667901214.271656.5243092551303320580.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 21:30:12 +0000
+References: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ kaixuan.li@ntu.edu.sg, linux-wpan@vger.kernel.org,
+ linux-bluetooth@vger.kernel.org, netdev@vger.kernel.org
 
---===============5838660633897250981==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hello:
 
-> net: bpf_nic: Let a device reach the arena and nothing else
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-TL;DR:
-- bpf_nic_dma_unmap_all() page_ref_count() > 2 may wrongly uncharge arena
-  pages shared by devices or user mappings, or skip socket-held ones
-- isolation check may miss IOMMU_RESV_DIRECT_RELAXABLE identity mappings, so a
-  bad descriptor could reach RMR/RMRR memory
+On Mon,  7 Dec 2026 07:36:18 +0000 you wrote:
+> Reading /sys/kernel/debug/6lowpan/<dev>/ieee802154/short_addr can
+> deadlock against deleting that lowpan device.
+> 
+> lowpan_short_addr_get() takes RTNL. The lowpan device is deleted with
+> RTNL held, either by "ip link del" or when the underlying wpan device
+> goes away, and the deletion removes the device's debugfs directory.
+> debugfs removal waits for reads that are still running on the removed
+> files. So if a read is waiting for RTNL at that moment, the deletion
+> waits for the read, the read waits for RTNL, and RTNL is never
+> released:
+> 
+> [...]
 
-> diff --git a/drivers/net/bpf_nic/dma.c b/drivers/net/bpf_nic/dma.c
-> new file mode 100644
-> --- /dev/null
-> +++ b/drivers/net/bpf_nic/dma.c
+Here is the summary with links:
+  - [net] 6lowpan: don't take RTNL in the short_addr debugfs getter
+    https://git.kernel.org/bluetooth/bluetooth-next/c/6b29fb2a2d55
 
-[ ... ]
-
-> +int bpf_nic_check_isolation(struct pci_dev *pdev)
-> +{
-[ ... ]
-> +	else if (dev->iommu->require_direct)
-> +		why = "the platform has mapped memory for it";
-
-The commit message says the driver refuses a card "for which the platform
-has mapped other memory".  Does this test cover all of the platform
-mappings?
-
-dev->iommu->require_direct is only set for IOMMU_RESV_DIRECT regions.  In
-iommu_create_device_direct_mappings():
-
-    if (entry->type == IOMMU_RESV_DIRECT)
-        dev->iommu->require_direct = 1;
-
-    if ((entry->type != IOMMU_RESV_DIRECT &&
-         entry->type != IOMMU_RESV_DIRECT_RELAXABLE) ||
-        !iommu_is_dma_domain(domain))
-        continue;
-    ... iommu_map(domain, addr - map_size, addr - map_size, ...)
-
-IOMMU_RESV_DIRECT_RELAXABLE regions are identity-mapped into the DMA domain
-as well, but they do not set require_direct.  bpf_nic keeps the default
-DMA domain (iommu_is_dma_domain() is required above, and bpf_nic_attach()
-uses dma_iova_try_alloc() on it), so those mappings stay live.
-
-Such regions come from IORT RMR nodes with ACPI_IORT_RMR_REMAP_PERMITTED on
-ARM64, and from RMRRs of USB and graphics functions on Intel.  For such a
-card every check passes, yet a wrong address in a descriptor can reach the
-RMR/RMRR memory instead of faulting in the IOMMU.
-
-Should this also refuse devices that have IOMMU_RESV_DIRECT_RELAXABLE
-regions, for example by walking iommu_get_resv_regions() for both direct
-types?
-
-[ ... ]
-
-> +void bpf_nic_dma_unmap_all(struct bpf_nic *nic)
-> +{
-> +	static DEFINE_MUTEX(uncharge_lock);	/* devices can share pages */
-[ ... ]
-> +	xa_for_each(&nic->dma_pages, index, page) {
-> +		/*
-> +		 * A socket can still hold this page. Uncharge it, so that the
-> +		 * cgroup does not pay for it and for the next driver too.
-> +		 */
-> +		if (page_ref_count(page) > 2)
-> +			memcg_kmem_uncharge_page(page, 0);
-> +		put_page(page);
-> +	}
-
-Is a fixed threshold of page_ref_count(page) > 2 right here?  It assumes
-exactly one arena reference and one bpf_nic reference, and treats any
-extra reference as a socket.
-
-If two devices have mapped the same arena page (the uncharge_lock comment
-says devices can share pages), the count is 1 (arena) + 1 (device A) + 1
-(device B) = 3.  At A's reset this calls memcg_kmem_uncharge_page() although
-no socket holds the page.  The page is still owned by the arena and mapped
-by B, and memcg_data is cleared, so the later free in arena_free_pages()
-does not uncharge it.
-
-arena_vm_fault() also takes a reference for each user space mapping of an
-arena page, so a DMA page touched by user space (the drivers use
-BPF_F_MMAPABLE arenas) is uncharged the same way.
-
-The opposite case also looks possible.  The commit message says "bpf_nic
-holds a reference to each mapped page, even if the driver frees the page".
-If the driver freed a mapped page, for example in remove(), and one unread
-skb frag still holds it, the count is 1 (bpf_nic) + 1 (socket) = 2.  The
-page is not uncharged, which is the case the commit message describes:
-
-> Otherwise sockets that nobody reads fill the cgroup of the driver, until
-> its probe() runs out of memory.
-
-Could the decision use a known count of owners instead of a fixed
-threshold, for example by checking whether the page is still in the arena
-with vmalloc_to_page(arena + offset) == page and counting how many bpf_nic
-mappings hold it?  The same "== 2" assumption is reused later in
-bpf_nic_rx_busy() in txrx.c.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============5838660633897250981==--
