@@ -1,92 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796604723;
-	b=b49bQ9+NV9rDrqJiCkU6kLPaOqQSwfpX8fg7fXFLIEvo00WItfI098nyuJR4mzN/6TbV
-	 75oV56Cw6+C1SlIhFRtmQLj2Gae8fF0ALQ7KqnioxBLoDu3+NYsiRueQPPF8+BfHwuU1D
-	 oDHtngI8f+cA4LXu3s7hVY1gKeseaTkRbchYwHSaGwFGKEPHZgkQMStzO2VCiAScFBuKE
-	 PSTSwMmAriOjXz5bjSXu+a3BTYuCIpxei4jygngS4qb+nduBdKdknG8Sk6sdPVPYmZur0
-	 4xUJXhxdPE6j44x1SWcaG4vYTszK9JInnVzgFR/2IyBBFHl56yW3hDGEdWgLCX/rQdA==
+	t=1796605206;
+	b=LKNBO5R3rzxbZuuKJAVBVyUHpYhO32W21YpzF2U/p2KJEFp1WZ6XTvcK5Sfzh62KVmkf
+	 /WIp92HsB+6qN4BhtpPfKaiGPdkcxF9O4xJeBEpY5IMss0mJHH8XrkwqSzM5i02aqRWRW
+	 aWbNJCqMqNYWnyZSW/ACsFblvYzJNnDYXG9uzmL52W23prbTAPyXBj5zJ5NYdcs2hSmk4
+	 vAsvrl+3qsGh5Y/1YJcK5nvUl/AmbeanMyo1rGJsYRWOz9cFzsRHGBHy4BdKQcsLgSM4H
+	 PpbVvqfEi8zb7cMeMx4roBgdaX6hNYheQydxUJm7a0ifN4MTEE1k+B+/BvRnDKuUkUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796604723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
-	b=pOCsN49XccJiDaPWGiESqyu2RGxykwU26m8wky7/f8Nc8kW3umaj+G2UftUA6IU/1sm/
-	 8LHLL92nNxywkXBmbrUqd0AJQ5pQSriWizLsTQg9+iSldo8DpDx6VcGvLiD+dLNp5jF4U
-	 3HKsN4FcLFRKN9+SdCUe6oZh9yJSIwobuywOOgP4BXdBX2W2WdDOBc8o9ejbMkD121i9u
-	 PORK/G3abBHQzVnTKjr4E/Is6u6554AFDynnBlLkqRF+u4jpciUcVlwG+DislsdJQ01vm
-	 HHiea5htZ/bErJPHHEgQp30gtJoojYTip431a3TRWhaAKDj3ffCF//nEg+MR8yWL+SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605206;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8Uuh494+FlQIas96IrEDyUQzdHcDRFEoAbQ9d4DXozs=;
+	b=JpOH7vDNGnRJ1wMU3OZnfN/2luZM47teiN10nEE2TkLB3HzkHGkhhs1PyZaLlbNhu80Q
+	 8CVQk9EGSOiwvnOCTUDAdvtpIojlXKVYd40WWlaUcFBOPhqBi6NFQLD/sTy4YuoWeg/1o
+	 t7zGkHVWDzOf5PAJXGbdzDoMQP8UIacXDebi7kErpLBQfLJig2OaOds3y09Ql+aFp5i2u
+	 14gqKvj5VHBtUGnrROsYjvA/n+NBbbACwxXbrMZpbCTX9YTJ8Mkzk6XvYtyRneI2PR1+T
+	 KqJVanJ1y7oLohiAGwwaBrloxTA4KhYrx8aaG7zd74CMKwAh1VIKdK2mZ8P74go1h8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DSa9/J47";
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ej5eVe9J;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0814D606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 00:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0814D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13AC606A326
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13AC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSa9/J47
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5df1f13so3339625c88.0
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 16:52:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796604722; x=1797209522; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
-        b=DSa9/J47JNUxwu/yphmVXAj+IX7T712BSWGhA5+rZ17+AX1vWzX57jv04af8gr2GJo
-         J01cxw5X+qybEvCtlRfE8TobS1iv5p9MNnPsGCM+eDiShpx5hqA0c2IZbQt3urxT1Tuy
-         aCZy0LZr2yiYS+TOhW7BNBZWVNAR2+aifsWW/th/UEEPH6po5OCARhlEoQEjPC1zNXx3
-         7n5+rgwrO93zN9T5vOZ0tEiPXVB4QQAClio29f7cWPMQxxorNMTYVO1TuLGceEZAlAk0
-         g2GovHJMiar9+10cw835kEFp7Pw0forknaxD/72gNjN+QOqoYRUVTdGwQOQwz1x6RBgG
-         7hFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796604722; x=1797209522;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
-        b=yfVrhQjQCbHsuUavRL4IIFhMpgew+e9PoUW5wi6vFuB69Fi9lAj/wvWitw47R1kBiw
-         jAhVsczrNXYgtzCe+I6bqnnJouNM+mxwkRfo/6Dle94KZRD2sf0MdVyTPj+13Ku+2/bD
-         6sThRxCjkbq9ReGvGqVv/WQoZtcT+VI+I49CPNtwaBm837eXnKWiKgl1Jq9ZUC5AQz/0
-         YjiNdR+Mj76qpHk7h0zO7nnyUhy8JOefO/HBQwWK1aN6wbF0uw/1WeHEz0L89/e0O7n6
-         p0Hy3ze1UqfaaL8C/Cp4zLbNZEikIYaY1AvVvAUod3rZUl1jsgam+rlc8McRKc6IKUvc
-         6AoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFA2Ti5UmSXhrnYJ1JXB/nrgXmjaOkdZAN1A4UdRpZR82r2vSwqA5LaD0GnCSgyCWsatcckzYM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kux9/e+lvYXvCgiIKnWnTRzLlXw6MGofnGkI1ZIufN2x6lP8v
-	rk2TkCy9qxit02mMJcWMdl8Bsw9YPPuIZrTCGQlC7+zllBPFn+goZVKv
-X-Gm-Gg: AZFdTZcJs9khj7w0iKawMSUmQ6uInaUPdaEY3/3O/gZDu/4j9x0W+CaichRtuLv08sB
-	IyIT2wfUt23E8YVZgvEflevFsYfXmAlncQfyM8NnN4uXLi/8d5bndz2BIxyHetutUHGaQVm3Zu6
-	Kkr8B4OtBU97xuLwr20sea+uMaYzmApxD9oTsOQiIeovJJPgzsIdSSMGYCcrBvHVh1bIpZH5JxJ
-	eD/M9U4SJPkeMM+ulse3jQbkv+QOEVxVCpcE1Fif3ZdDppCTIwiJb8NyHmfSZFtwL3yaAhTgANK
-	Ex9WaL0efGkKbb293AXxBC/cBwp5Nro9VoiG3FPXwVyIM5wLnGBwbzKMnBOsQKNIRKZ1qx+NTip
-	Obnfm3SYN/shHgH29mRioSkKM/8BXCipS4FevsMqmxrwp0HLCYX/+v2mPrlcTkvEhRJvN+/uo4m
-	sXg7W+Ru+mcCgmal8Yl5pPJBWYlvTwgihz8IbQjiF/KBlp4erMad6TSbzHmRo145yuo3Hna8tUq
-	DV2ilZe+4bDQpIUzaT7bCuAIrYDdqMbsvaZPlzQqxfVmsjDrQtUOs8OsNBpMum9x2wr9Nhn5nRU
-	eiKp/pIH5mQ0VVXvFKgUcrYEsVQVuiQmOXtSAt8wGFJvwYRuOZ7sS4sG12eP8ScIWQ==
-X-Received: by 2002:a05:7022:150a:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1b5d7139cc3mr11277340c88.25.1796604721961;
-        Sun, 06 Dec 2026 16:52:01 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm30595600c88.4.2026.12.06.16.52.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:52:01 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Pavel Begunkov <asml.silence@gmail.com>,
-	io-uring@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] io_uring/zcrx: check the DMA address alignment of large rx buffers
-Date: Mon,  7 Dec 2026 00:51:57 +0000
-Message-ID: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ej5eVe9J
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70UR29718577;
+	Mon, 7 Dec 2026 00:59:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=8Uuh49
+	4+FlQIas96IrEDyUQzdHcDRFEoAbQ9d4DXozs=; b=ej5eVe9JaanwQ/wxC0e9Cw
+	Etmqzxhx7bUhDQeHbba6ic8Xcl6GSBkLl6J3h5AcsEbD6bNT4giMC1/srUO0/5yA
+	mms2lIoL8uKVaHVsDAt10HPzUe+9IlTOPwDsESZB3qJgfiy/opPi6skU6GRHKbtk
+	qyCzcbyxmdN5KgvvaaUmnEKBVB/ZdMUK1vQIu0SaiB3Sc46OkTb/REEJ6rQ3dRf/
+	P/2Zoe10UiYJjayt4KKSDFKoLiX7dqDXHY1rSyg+xST5bCgQFETzHtnVDklXlF4b
+	pVurOyTcuYNoDqwdw3l+ZXSwmmwmYNV0aMvhdzP6TjuSmGQyhXXAHfxppLnJOk4Q
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c6r0j-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 00:59:40 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70JCQn587614;
+	Mon, 7 Dec 2026 00:59:39 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gu0rm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 00:59:39 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B70xceJ28705378
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 00:59:38 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F1ABE5805F;
+	Mon,  7 Dec 2026 00:59:37 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CF0B358054;
+	Mon,  7 Dec 2026 00:59:35 +0000 (GMT)
+Received: from [9.61.244.170] (unknown [9.61.244.170])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 00:59:35 +0000 (GMT)
+Message-ID: <6fd02a17-207e-4427-b9ed-b3ee7240ad77@linux.ibm.com>
+Date: Sun, 6 Dec 2026 16:59:35 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,63 +86,205 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v9 05/13] ibmveth: Register subordinate RX queues
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+        sshegde@linux.ibm.com, nnac123@linux.ibm.com, andrew+netdev@lunn.ch,
+        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
+        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
+        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
+References: <20261201190216.62407-6-mmc@linux.ibm.com>
+ <179649975501.3148.9601292630063618554@kernel.org>
+Content-Language: en-US
+From: mingming cao <mmc@linux.ibm.com>
+In-Reply-To: <179649975501.3148.9601292630063618554@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b1604fd cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=obabalB3z-T1mEotEmAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ccUaeGebyEoB2jdMapN0hqMcRXdgqxHy
+X-Proofpoint-GUID: 2ayTIkl0DfVk-qllLS_WYoNiMFGf9nCB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA3MCBTYWx0ZWRfXwDHe9d77Ef/A
+ sSEgE6vos4Oe+1TSZIccCT79affks/EE9Vks3wSyhLgJxuPKNHP1r8scvqJ7G64qxhs3lg+BIy0
+ 3rJ4vMbOttY50FKdbHSqNl6Me8iShCY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA3MCBTYWx0ZWRfX+aRrEhbBvuDm
+ saWKedniuAEoIb+nVUzvwmK6xBweyOIHn37Y9hvg4/aeoQjoKvlUmeO3jNNIQa7w85R4pzvdODh
+ eCJplPueFVf59M4pCL2QMgDJHmNULrSv6cotPlZObJReCdneQi/FnWkTb6zmnxg9pKFdJ2gvigk
+ f9nflF5y5ds9hN23WABS6pQPLaXYed25U4GPQtRophLvNrgV5r8zQDW55pk+DuQFkGOdbDdCCMr
+ SId+EaBSA3rxvZkwBrU9j4C+Q6ClHWx9W8YCvo5piESgKYsvNLGPDFDlF/PcJyaR7ZubJHNVCYh
+ vWyFAzAM34zu5sS1x3DPOoKFp7v0BQWXglCq+bUbgiOq5352Lqap6f3gGQQLmmfB7KJY+shwrFi
+ PCxO1LoOIHcVXTA1jeF+id59Snq8a7YJyhMbx2/eQBM0hndNsrwEPIMe5RFDx3Yw5lFBSyhGTdK
+ XTXfkBTO0txKE2HKrJw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060070
 
-With rx_buf_len set, io_area_max_shift() checks that every DMA segment
-of the area is a multiple of the buffer size, but not that it starts
-aligned to it. io_populate_area_dma() cuts niovs from the segment
-start, so they all inherit the misalignment. For example, without an
-IOMMU, a 1MB user area that starts 64K into a 2MB huge page is a single
-segment. It is accepted with an rx_buf_len of 128K, and its niovs are
-only 64K aligned. A dma-buf can have the same layout.
 
-Page pool pages of the rx page order are always aligned to their size.
-mlx5 relies on that: it maps rx pages with MTT entries of the rx page
-size, a mode it uses only for naturally aligned mappings. devmem
-rejects such sg entries when binding a dma-buf with a large rx page
-size.
+On 12/5/26 11:42 AM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In MQ mode, ibmveth_free_all_queues()
+>    (drivers/net/ethernet/ibm/ibmveth.c) calls ibmveth_leak_rx_memory()…
+> - [Low] ibmveth_leak_rx_memory() in drivers/net/ethernet/ibm/ibmveth.c
+>    prints adapter->num_rx_queues, which struct ibmveth_adapter declares…
+>
+> --
+>
+> ibmveth: Register subordinate RX queues
+>
+> This patch prepares for multi-queue RX. In multi-queue mode it registers
+> RX queues 1..N-1 with H_REG_LOGICAL_LAN_QUEUE after queue 0 and maps each
+> queue's interrupt. It also leaks the RX memory, instead of freeing it,
+> when H_FREE_LOGICAL_LAN fails with anything other than H_PARAMETER.
+>
+>> diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
+>> index 236992ded33a9..5783c0ce34a35 100644
+>> --- a/drivers/net/ethernet/ibm/ibmveth.c
+>> +++ b/drivers/net/ethernet/ibm/ibmveth.c
+> [ ... ]
+>
+>> @@ -1228,12 +1258,49 @@ static long ibmveth_register_logical_lan(struct ibmveth_adapter *adapter,
+>>   	return rc;
+>>   }
+>>   
+>> +/**
+>> + * ibmveth_leak_rx_memory - Keep the RX memory PHYP may still own
+>> + * @adapter: ibmveth adapter structure
+>> + *
+>> + * Forgets each queue's ring, buffer list and pool buffers and the filter
+>> + * list without unmapping or freeing them, so the free paths skip them
+>> + * and their TCEs are not reused by later mappings.
+>> + */
+>> +static void ibmveth_leak_rx_memory(struct ibmveth_adapter *adapter)
+>> +{
+>> +	struct ibmveth_buff_pool *pool;
+>> +	int i, j;
+>> +
+>> +	netdev_err(adapter->netdev, "leaking RX memory of %d queues\n",
+>> +		   adapter->num_rx_queues);
+> [Severity: Low]
+> This isn't a bug, but num_rx_queues is declared as unsigned int in struct
+> ibmveth_adapter. Should this be %u instead of %d?
+>
+>> +
+>> +	for (i = 0; i < adapter->num_rx_queues; i++) {
+>> +		adapter->rx_queue[i].queue_addr = NULL;
+>> +		adapter->buffer_list_addr[i] = NULL;
+>> +		adapter->buffer_list_dma[i] = 0;
+>> +		for (j = 0; j < IBMVETH_NUM_BUFF_POOLS; j++) {
+>> +			pool = &adapter->rx_buff_pool[i][j];
+>> +			pool->free_map = NULL;
+>> +			pool->dma_addr = NULL;
+>> +			pool->skbuff = NULL;
+>> +		}
+>> +	}
+>> +	adapter->filter_list_addr = NULL;
+>> +	adapter->filter_list_dma = 0;
+>> +}
+> [ ... ]
+>
+>> @@ -1243,6 +1310,68 @@ static void ibmveth_free_all_queues(struct ibmveth_adapter *adapter)
+>>   	if (lpar_rc != H_SUCCESS)
+>>   		netdev_err(adapter->netdev,
+>>   			   "h_free_logical_lan failed: %ld\n", lpar_rc);
+>> +
+>> +	if (lpar_rc != H_SUCCESS && lpar_rc != H_PARAMETER &&
+>> +	    adapter->multi_queue)
+>> +		ibmveth_leak_rx_memory(adapter);
+>> +}
+> [Severity: Medium]
+> Can this abandoned RX memory ever be reclaimed?
+>
+> ibmveth_leak_rx_memory() clears these fields:
+>
+>    - rx_queue[i].queue_addr
+>    - buffer_list_addr[i] and buffer_list_dma[i]
+>    - each pool's free_map, dma_addr and skbuff arrays
+>    - filter_list_addr and filter_list_dma
+>
+> The driver keeps no other record of them. The rings, buffer list pages,
+> filter page and every pool skb therefore stay allocated and DMA mapped
+> until reboot.
+>
+> On the next open(), ibmveth_register_logical_lan() fails against the
+> still-registered LAN, so it frees the LAN and retries:
+>
+> 	if (rc != H_SUCCESS && try_again) {
+> 		rc = ibmveth_free_logical_lan(adapter);
+>
+> 		try_again = 0;
+> 		goto retry;
+> 	}
+>
+> If that free succeeds, PHYP no longer owns the old memory. Nothing goes
+> back to unmap and free it.
+>
+> Could these leaks also pile up?
+>
+> ibmveth_close() calls ibmveth_free_all_queues() on every close/open pair.
+> These pairs come from ibmveth_reset(), the MTU change, pool sysfs,
+> set_csum and set_tso paths. The open() error paths (err_unregister and
+> out_unregister_queues) call it too.
+>
+> Each later H_FREE_LOGICAL_LAN failure would abandon another full set of RX
+> memory, and nothing limits the total. Once "ibmveth: Enable multi-queue
+> RX" is applied, that commit's message puts this at about 270 MB for 8
+> queues. The held TCEs would also shrink the space left for later
+> dma_map_single() calls in replenish and TX LTB setup.
+>
+> The commit message says PHYP fails H_FREE_LOGICAL_LAN only with
+> H_PARAMETER. If so, this path is dead, but the driver cannot check that.
+> multi_queue is not set in this commit, so the path only becomes reachable
+> later in the series. The logic is the same at the end of the series.
+>
+> The commit message says the leak is intended:
+>
+>    MQ mode then leaks the RX memory, still mapped, so whatever PHYP still
+>    writes lands in memory nothing else uses.
+>
+> Should it also say that this memory is never reclaimed and that repeated
+> close/open cycles can leak more sets?
 
-Check the segment address too, so a misaligned area fails registration
-with -ERANGE, as a misaligned segment length does.
 
-Found, fixed and tested by Claude Code, I handled the review process.
+Thanks for the review.
 
-Fixes: 795663b4d160 ("io_uring/zcrx: implement large rx buffer support")
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
----
-Tested in a QEMU VM without a vIOMMU, with an emulated e1000e. The NIC
-has no memory provider support, so an area that passes the area checks
-fails later, with -EOPNOTSUPP, when the queue is opened. 1MB areas,
-both user memory in a 2MB huge page and a udmabuf made from a hugetlb
-memfd:
+The leak is intentional. If H_FREE_LOGICAL_LAN fails with anything
+other than H_PARAMETER, PHYP may still own the queues and DMA into
+their buffers. Freeing or unmapping that memory would let PHYP write
+into pages the kernel has already reused, so leaving it alone is the
+safer choice.
 
-  area offset  rx_buf_len  before        after
-  0            128K        -EOPNOTSUPP   -EOPNOTSUPP
-  64K          128K        -EOPNOTSUPP   -ERANGE
-  4K           128K        -EOPNOTSUPP   -ERANGE
-  64K          64K         -EOPNOTSUPP   -EOPNOTSUPP
+In practice this should not run. PowerVM is expected to fail this hcall
+only with H_PARAMETER, when no LAN is registered. The single-queue
+driver has always logged a failed free and released the memory anyway,
+and we have not seen that go wrong.
 
-I don't have mlx5 hardware to show what the NIC does with a misaligned
-page.
+To leak more than one set, firmware would have to fail the free again
+on a later close, so the device is already in a firmware error path.
 
- io_uring/zcrx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks
 
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 9ee53a458dbf..48007b88f794 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -92,7 +92,7 @@ static int io_area_max_shift(struct io_zcrx_mem *mem)
- 	unsigned i;
- 
- 	for_each_sgtable_dma_sg(sgt, sg, i)
--		shift = min(shift, __ffs(sg_dma_len(sg)));
-+		shift = min(shift, __ffs(sg_dma_len(sg) | sg_dma_address(sg)));
- 	return shift;
- }
- 
-
-base-commit: fc66b07da5f49aed1740b2007bf69e8774e17a1b
--- 
-2.53.0
+Mingming
 
