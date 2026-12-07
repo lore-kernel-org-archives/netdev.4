@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642449;
-	b=ADHiEo163meQrX3sevpcMO0gWsek9kL5oMmaqS2DqHYxVaS5odYTCXImY0NTlM/FTiiy
-	 fglx/wuUbt5Hhv356aLjocOsXVGRY7kiTwRRhUE+8WKYp2NYi0qjK8VC6ThUNjoTQBW+R
-	 lWNm938PDp1DJkhzCkXVRL3Ax42kLMX4L+UgI4rD9xAnUWuXTkruI4/WxZI/A8vOVoupi
-	 bBlUmgtsflZ75VvoADFLQ29ugn3pyapvYgl/BxjqzVocCeliYBhyGBNA9aL6Skhy92GAH
-	 sf4FPUE8Mdr91LZRXxU7vqPL0sA5n0Vq7M7sgqQukLOZM/sgJQGQMyidYx/rPxJ1CQg==
+	t=1796642557;
+	b=3uEFT0Uj8r0lsfYEU/Aeq7LtATkSSlnzDAUvD66IkD8wSJpCViRv2sqBKQ6WYuVlEIT6
+	 OSRxLdM/GRXvmEtlKnMlmwu+QuqWJDoJs2ye45y5hiTHC+m6jG3YfDOpryzMicxt4JSGV
+	 Cn/dlAzhBEple6c8ZG7yfjoxxFbOCT5QP8zN8UG9JP/yWWJOA3V3F/2XXXe5cSNiExPGk
+	 2smzVfXNxPGZKky1g0SYb5Zw67oXqe85mS/dm/IPoYQ7AW6y0t6771hLQH0K1ZDAUlZZk
+	 jCbCMcX6SXFV7AyxpbaiyT/22u8yE/SQdf68uuG3iHrUFcewJoALA8nMeYyXufynffw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642449;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
-	b=NygbcQrxrQOMYVztxrWLErsDCUAZcy8FM1N+bUm16mt+CEUYhlpUHLYQcOPXDpLcY3Go
-	 Aqkscig+xV3PgTOr+lzBBhwdurmZwNDn2ZV1QLdM1hW7aJOIfRymGoU5AtBbt/hEh9gGW
-	 MAH7cCTJpskcoUquICYDwWRFZod3O3b8hZBRADWfkMo+5TxKwkY5rdwe+mlQ8glTeM6dG
-	 m3GJwc+fDZCsuKk1/K9oDNodir8bTH5Rvh9WQV3rnwqB3HC9dOyWA4AxuL7un/hfyZVxm
-	 C1WxDXe/x84XMY8l5GNinrxIbpDr6QTTo0y63nKMfrwFrJE+znch8O93E8VXTj5ibPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642557;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:CC:Subject:To:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=FHxm/I3fuleTiRYsZv/iYkitXotBr8uzjDiTgJZyoko=;
+	b=LW5r9+drQfhwYhRAhJkB9pYddptkPznyIgGYY2bnHdUzwOIsvMyR5NRhTx3t0ED4W9Re
+	 lRcbqlv4EfScOSOZSJ9E0GNCOisVwNMAOXQvzpdjfzqi9yy6mA4QaG9q0hDUb1xqeNz8z
+	 kRvRDUn64t0rgtDOj8O5eIzwdnB+aqF+318nfn9cW7F5Okujvt5X7AjD45KH4I9rtScRf
+	 IO012t6Il/dQdLC6TzhHEJItbsK95DnPTLdBwFH5T3T0ubr4N5mUe2r85vai1xplFrfyq
+	 vZKZPTVePgvNKBpZCytF/exZdbKK8uzyfaWth9FPincXao873EE0ddGhbAOupOf7GRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KGtktHpt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ws94pvuT;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RzCzbLCj;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA685606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA685606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF31A606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF31A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KGtktHpt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ws94pvuT
-Date: Mon, 7 Dec 2026 12:20:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796642447;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
-	b=KGtktHptXU+kAjMmSUVKYWlkGqHmlaH9fctp6T53t1xSMO/p0t0KhnBOVUqC8bObb2gLoC
-	2dB5gkkxcRbhw+/a+0Q84FZ8OdExIaeF9iK5brW69Ri0IPDx1zAkPLr99E4NMaEgK6lXfL
-	m9tAj/VNSOTNtyvNWphfTFrOHdipOdVV35/cB+FQEOAAsFHu4qKaCXFEghMflzEmoNoe1o
-	NPcA276zQx6ZYAMcbdnk4JG4IGja1vSw6KY76gPyoMSqCg5ov/8ZT46iFcs6N+92XuNo5E
-	rplRdGg9EEsVH7AkTMhGDIlCWOd0mtu6HLvICw37NGTyXSFubEB1MMKzG6MTQQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796642447;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
-	b=ws94pvuT2zn4UPrqduhn2ukcc0rERUU61ElJJ/S0xD2yWnWaPAfm3KQzQ5OKb70o3ghFMj
-	vXJ4lZ2RVQKOB6CQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
-	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net,
-	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com,
-	pabeni@redhat.com, praneeth@ti.com, pratheesh@ti.com,
-	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
-	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
-	edumazet@kernel.org
-Subject: Re: [PATCH net-next v14 5/8] hsr: Use the port and header
- information in hsr_forward_skb()
-Message-ID: <20261207112045.Qh9yrpuq@linutronix.de>
-References: <20261203-hsr_ptp-v14-5-1511ffd4c362@linutronix.de>
- <179640695343.3146.6076172404925884597@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RzCzbLCj
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=FHxm/I3fuleTiRYsZv/iYkitXotBr8uzjDiTgJZyoko=;
+	b=RzCzbLCjCG+8ns0q6xRyk3zO587whxb1njvXinxWzsyZZsDHTX3zFQQ8bNqEpBqoqreGBo+8o
+	kfyTSZjL2Cc57k5Va60bAnDqAc0yfUYn+2qGBCJb/7hPUYiAItE3aTXQZCUYrk3Wm9raYejWvXf
+	OTdFfAgC7hnu52a4JRjpsMY=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jjfmb73Mqzcb3G;
+	Mon,  7 Dec 2026 19:21:03 +0800 (CST)
+Received: from kwepemo500018.china.huawei.com (unknown [7.202.195.199])
+	by mail.maildlp.com (Postfix) with ESMTPS id B489D4057D;
+	Mon,  7 Dec 2026 19:22:31 +0800 (CST)
+Received: from [10.67.121.233] (10.67.121.233) by
+ kwepemo500018.china.huawei.com (7.202.195.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 19:22:30 +0800
+Message-ID: <6990f117-3462-4da3-9a60-00219868d14d@huawei.com>
+Date: Mon, 7 Dec 2026 19:22:30 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,34 +62,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <179640695343.3146.6076172404925884597@kernel.org>
+User-Agent: Mozilla Thunderbird
+CC: <shaojijie@huawei.com>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next] net: ksz884x: skip buffer cleanup for
+ unallocated descriptor rings
+To: Wanhui Fu <fuwh1120@163.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <arend.vanspriel@broadcom.com>,
+	<aleksandr.loktionov@intel.com>, <jacob.e.keller@intel.com>,
+	<rdunlap@infradead.org>, <yiconghui@gmail.com>,
+	<u.kleine-koenig@baylibre.com>, <Tristram.Ha@micrel.com>
+References: <20261204103411.1695198-1-fuwh1120@163.com>
+From: Jijie Shao <shaojijie@huawei.com>
+In-Reply-To: <20261204103411.1695198-1-fuwh1120@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemo500018.china.huawei.com (7.202.195.199)
 
-On 2026-12-04 17:55:53 [+0000], netdev-bot+sashiko@kernel.org wrote:
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->=20
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-=E2=80=A6
-> - [Medium] The commit message says the new behaviour "is only used in the
->   pure software version" and that HW offload "need[s] to be addressed=E2=
-=80=A6
-> - [Low] Only hsr_fill_frame_info() (net/hsr/hsr_forward.c:680-686)
->   handles the new has_hsr_header flag.
->=20
-=E2=80=A6
-> [Severity: Medium]
-> The commit message says "This is only used in the pure software version",
-> but is that enforced anywhere in the code?
->=20
-> hsr_dev_xmit() parses the inline header for every ETH_P_1588 skb. It does
-> not look at hsr->fwd_offloaded or at the NETIF_F_HW_HSR_* features of the
-> slaves:
-=E2=80=A6
 
-This makes it work for the software support case. Hardware offload will
-be looked into later/ next.
+on 2026/12/4 18:34, Wanhui Fu wrote:
+> ksz_alloc_mem() sets the RX and TX descriptor counts before
+> allocating the descriptor rings. If allocation fails, pcidev_init()
+> calls ksz_free_mem() to clean up both rings. ksz_free_buffers()
+> uses the descriptor count to walk the ring, which can cause a NULL
+> pointer dereference when the software ring was never allocated.
+>
+> Skip buffer cleanup when desc_info->ring is NULL.
 
-Sebastian
+I'm unsure whether this belongs in net rather than net-next,
+the rest of the patch LGTM.
+
+Reviewed-by: Jijie Shao <shaojijie@huawei.com>
+
+>
+> Found it by self-developed static analysis tool and compile-
+> test passed.
+>
+> Fixes: 8ca86fd83eae ("net: Micrel KSZ8841/2 PCI Ethernet driver")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> ---
+>   drivers/net/ethernet/micrel/ksz884x.c | 3 +++
+>   1 file changed, 3 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/micrel/ksz884x.c b/drivers/net/ethernet/micrel/ksz884x.c
+> index 773fdd215a15..7d55c4a1ce2e 100644
+> --- a/drivers/net/ethernet/micrel/ksz884x.c
+> +++ b/drivers/net/ethernet/micrel/ksz884x.c
+> @@ -4204,6 +4204,9 @@ static void ksz_free_buffers(struct dev_info *adapter,
+>   	struct ksz_dma_buf *dma_buf;
+>   	struct ksz_desc *desc = desc_info->ring;
+>   
+> +	if (!desc)
+> +		return;
+> +
+>   	for (i = 0; i < desc_info->alloc; i++) {
+>   		dma_buf = DMA_BUFFER(desc);
+>   		if (dma_buf->skb)
