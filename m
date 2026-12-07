@@ -1,64 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.79.152.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796604113;
-	b=E0lnDABITBllkYLthZct6jIeSymtsHiW1jBkAmPSb9FqzdN1hpbazQPpQMT3VgDUynpB
-	 N5OLY+jPByXOtgXnARau3qqUBbmryd0SzLstK7FRBmOz9HkCCh7S1gVyUwM4KU3tNgUN3
-	 uFtISXd/sve7mkO+xTiMn6Yq2or8kKf8VVKRO21a4hFUfjN9FV1qMxPck2Hng4jeWwGls
-	 ukH1qm4TgFPMPY9GZxErA65/J87i9N+0md98+yAB/yr0uK/0xC17io2+EiAkDaX6vOysr
-	 /m2/aCBTSEIx30KRWH9DHIu0eONm4H5QxOU4iNFCQ1o17FzSvL7jJnBB7xS/xyjCQVg==
+	t=1796604723;
+	b=b49bQ9+NV9rDrqJiCkU6kLPaOqQSwfpX8fg7fXFLIEvo00WItfI098nyuJR4mzN/6TbV
+	 75oV56Cw6+C1SlIhFRtmQLj2Gae8fF0ALQ7KqnioxBLoDu3+NYsiRueQPPF8+BfHwuU1D
+	 oDHtngI8f+cA4LXu3s7hVY1gKeseaTkRbchYwHSaGwFGKEPHZgkQMStzO2VCiAScFBuKE
+	 PSTSwMmAriOjXz5bjSXu+a3BTYuCIpxei4jygngS4qb+nduBdKdknG8Sk6sdPVPYmZur0
+	 4xUJXhxdPE6j44x1SWcaG4vYTszK9JInnVzgFR/2IyBBFHl56yW3hDGEdWgLCX/rQdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796604113;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CRM114-Version:
-	 X-CRM114-CacheID:X-CRM114-Status:X-CRM114-Notice;
-	bh=0rmZ+0aVW67varGGWoWG0RCrQDScVY92RiYXIngBH1k=;
-	b=heNsK/WThdJn6mxLqhGiVtmmMG5VIzt5zFc4rIwX/mdedYA0EMav+V91HVNomGJXKA40
-	 XufMNEK2IDTMhJOusoPLd8bubXL4magK/xVCZehq4EGAIRPSGxICkeuIf417vtAPnT3Cq
-	 TlbMKIwWu+PujfLydasc1evMSs/Wcb7WRoUDoS1jDF2/isHYecWofBoyBmSJOSgIYn1b1
-	 HmroKK9es8mNzbhqrZ69hc3nY6cM9pn+4Pf/+Y4J5RIA/cX8SJxDoye6njXtp9kSVQqSQ
-	 htr2T2aHZYN+pSotm6m9/8iBZ7XfTIbU+P29cd6SBW6c2yQ+P3YbTKLYlkue6TSS3TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
+	b=pOCsN49XccJiDaPWGiESqyu2RGxykwU26m8wky7/f8Nc8kW3umaj+G2UftUA6IU/1sm/
+	 8LHLL92nNxywkXBmbrUqd0AJQ5pQSriWizLsTQg9+iSldo8DpDx6VcGvLiD+dLNp5jF4U
+	 3HKsN4FcLFRKN9+SdCUe6oZh9yJSIwobuywOOgP4BXdBX2W2WdDOBc8o9ejbMkD121i9u
+	 PORK/G3abBHQzVnTKjr4E/Is6u6554AFDynnBlLkqRF+u4jpciUcVlwG+DislsdJQ01vm
+	 HHiea5htZ/bErJPHHEgQp30gtJoojYTip431a3TRWhaAKDj3ffCF//nEg+MR8yWL+SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mleia.com;
-	spf=none smtp.mailfrom=mleia.com;
-	dkim=pass header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX;
-	dkim=pass header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX;
-	arc=none smtp.remote-ip=178.79.152.223
-Received: from mail.mleia.com (mleia.com [178.79.152.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DSa9/J47";
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED24606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 00:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED24606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mleia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mleia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0814D606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 00:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0814D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=UyVp76eX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796604110; bh=lrxug+wv4NUr7qmKRBeRWrXsqggVRQUYHyLAzNTA9/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UyVp76eXjvCMP3c7/B9a7s8pN+7MTItSuTo7/jyh83PibXfWXcekifeHOOaqTh8qR
-	 N3yQ9WpF2UsnuomNNLHJq4rq9hxvCaSy4xLjg8IRRhtVnQWh/pU4/jdspswYQshZqk
-	 ROXe95B8uT7dYsqy3yJhQdFeXhfwCtdGs8W+6BBdO0eKx4SB4yi/U1Urft/2ah9wUy
-	 QFEQJlI3HXosXdAzFFGWhdJGcFjOqy1ildbosmmMWM8FbIBBRM7BjYdP4kXczhWNBu
-	 1Q+J64xgs6hyLM1fwas86fSmF82imcDDCuRu5kG7EJ1Xq3IcK98mQH0JVrwqSk0YdB
-	 Rmc7AnMY1AG0g==
-Received: from mail.mleia.com (localhost [127.0.0.1])
-	by mail.mleia.com (Postfix) with ESMTP id C659C417118;
-	Mon,  7 Dec 2026 00:41:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796604110; bh=lrxug+wv4NUr7qmKRBeRWrXsqggVRQUYHyLAzNTA9/0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UyVp76eXjvCMP3c7/B9a7s8pN+7MTItSuTo7/jyh83PibXfWXcekifeHOOaqTh8qR
-	 N3yQ9WpF2UsnuomNNLHJq4rq9hxvCaSy4xLjg8IRRhtVnQWh/pU4/jdspswYQshZqk
-	 ROXe95B8uT7dYsqy3yJhQdFeXhfwCtdGs8W+6BBdO0eKx4SB4yi/U1Urft/2ah9wUy
-	 QFEQJlI3HXosXdAzFFGWhdJGcFjOqy1ildbosmmMWM8FbIBBRM7BjYdP4kXczhWNBu
-	 1Q+J64xgs6hyLM1fwas86fSmF82imcDDCuRu5kG7EJ1Xq3IcK98mQH0JVrwqSk0YdB
-	 Rmc7AnMY1AG0g==
-Message-ID: <9bafd781-0be6-48c9-935c-bba06214139f@mleia.com>
-Date: Mon, 7 Dec 2026 02:41:48 +0200
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSa9/J47
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5df1f13so3339625c88.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 16:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796604722; x=1797209522; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
+        b=DSa9/J47JNUxwu/yphmVXAj+IX7T712BSWGhA5+rZ17+AX1vWzX57jv04af8gr2GJo
+         J01cxw5X+qybEvCtlRfE8TobS1iv5p9MNnPsGCM+eDiShpx5hqA0c2IZbQt3urxT1Tuy
+         aCZy0LZr2yiYS+TOhW7BNBZWVNAR2+aifsWW/th/UEEPH6po5OCARhlEoQEjPC1zNXx3
+         7n5+rgwrO93zN9T5vOZ0tEiPXVB4QQAClio29f7cWPMQxxorNMTYVO1TuLGceEZAlAk0
+         g2GovHJMiar9+10cw835kEFp7Pw0forknaxD/72gNjN+QOqoYRUVTdGwQOQwz1x6RBgG
+         7hFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796604722; x=1797209522;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TPSvnesoQMtG08L/NWYI6uoOW4kViah+3VpgHEQhq5E=;
+        b=yfVrhQjQCbHsuUavRL4IIFhMpgew+e9PoUW5wi6vFuB69Fi9lAj/wvWitw47R1kBiw
+         jAhVsczrNXYgtzCe+I6bqnnJouNM+mxwkRfo/6Dle94KZRD2sf0MdVyTPj+13Ku+2/bD
+         6sThRxCjkbq9ReGvGqVv/WQoZtcT+VI+I49CPNtwaBm837eXnKWiKgl1Jq9ZUC5AQz/0
+         YjiNdR+Mj76qpHk7h0zO7nnyUhy8JOefO/HBQwWK1aN6wbF0uw/1WeHEz0L89/e0O7n6
+         p0Hy3ze1UqfaaL8C/Cp4zLbNZEikIYaY1AvVvAUod3rZUl1jsgam+rlc8McRKc6IKUvc
+         6AoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFA2Ti5UmSXhrnYJ1JXB/nrgXmjaOkdZAN1A4UdRpZR82r2vSwqA5LaD0GnCSgyCWsatcckzYM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kux9/e+lvYXvCgiIKnWnTRzLlXw6MGofnGkI1ZIufN2x6lP8v
+	rk2TkCy9qxit02mMJcWMdl8Bsw9YPPuIZrTCGQlC7+zllBPFn+goZVKv
+X-Gm-Gg: AZFdTZcJs9khj7w0iKawMSUmQ6uInaUPdaEY3/3O/gZDu/4j9x0W+CaichRtuLv08sB
+	IyIT2wfUt23E8YVZgvEflevFsYfXmAlncQfyM8NnN4uXLi/8d5bndz2BIxyHetutUHGaQVm3Zu6
+	Kkr8B4OtBU97xuLwr20sea+uMaYzmApxD9oTsOQiIeovJJPgzsIdSSMGYCcrBvHVh1bIpZH5JxJ
+	eD/M9U4SJPkeMM+ulse3jQbkv+QOEVxVCpcE1Fif3ZdDppCTIwiJb8NyHmfSZFtwL3yaAhTgANK
+	Ex9WaL0efGkKbb293AXxBC/cBwp5Nro9VoiG3FPXwVyIM5wLnGBwbzKMnBOsQKNIRKZ1qx+NTip
+	Obnfm3SYN/shHgH29mRioSkKM/8BXCipS4FevsMqmxrwp0HLCYX/+v2mPrlcTkvEhRJvN+/uo4m
+	sXg7W+Ru+mcCgmal8Yl5pPJBWYlvTwgihz8IbQjiF/KBlp4erMad6TSbzHmRo145yuo3Hna8tUq
+	DV2ilZe+4bDQpIUzaT7bCuAIrYDdqMbsvaZPlzQqxfVmsjDrQtUOs8OsNBpMum9x2wr9Nhn5nRU
+	eiKp/pIH5mQ0VVXvFKgUcrYEsVQVuiQmOXtSAt8wGFJvwYRuOZ7sS4sG12eP8ScIWQ==
+X-Received: by 2002:a05:7022:150a:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1b5d7139cc3mr11277340c88.25.1796604721961;
+        Sun, 06 Dec 2026 16:52:01 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm30595600c88.4.2026.12.06.16.52.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 16:52:01 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Pavel Begunkov <asml.silence@gmail.com>,
+	io-uring@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] io_uring/zcrx: check the DMA address alignment of large rx buffers
+Date: Mon,  7 Dec 2026 00:51:57 +0000
+Message-ID: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,72 +96,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ethernet: replace GPLv2 license headers with
- SPDX-License-Identifier
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Paolo Abeni <pabeni@redhat.com>, bui duc phuc <phucduc.bui@gmail.com>,
- Li Youhong <liyouhong@kylinos.cn>, Frank Li <Frank.Li@nxp.com>,
- Andrew Lunn <andrew@lunn.ch>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Jakub Kicinski <kuba@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Marek Vasut <marex@nabladev.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-stm32@st-md-mailman.stormreply.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Marcin Wojtas <marcin.s.wojtas@gmail.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Simon Horman <horms@kernel.org>
-References: <20261206222830.341855-1-enelsonmoore@gmail.com>
-From: Vladimir Zapolskiy <vz@mleia.com>
-In-Reply-To: <20261206222830.341855-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.8.0 (BSD) ) MR-49551924 
-X-CRM114-CacheID: sfid-20261207_004150_848630_DB113712 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message. 
+Content-Transfer-Encoding: 8bit
 
-On 12/7/26 00:27, Ethan Nelson-Moore wrote:
-> Many Ethernet-related files in contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to remove the file path from the
-> header of one file, which is bad form, and fix a small formatting issue.
-> 
-> These changes were largely scripted.
-> 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
->   drivers/net/ethernet/allwinner/sun4i-emac.c         | 5 +----
->   drivers/net/ethernet/allwinner/sun4i-emac.h         | 5 +----
->   drivers/net/ethernet/freescale/fec_mpc52xx.c        | 6 +-----
->   drivers/net/ethernet/freescale/fec_mpc52xx.h        | 8 ++------
->   drivers/net/ethernet/freescale/fec_mpc52xx_phy.c    | 5 +----
->   drivers/net/ethernet/freescale/xgmac_mdio.c         | 5 +----
->   drivers/net/ethernet/marvell/mvmdio.c               | 5 +----
->   drivers/net/ethernet/marvell/mvneta.c               | 5 +----
->   drivers/net/ethernet/marvell/mvneta_bm.c            | 5 +----
->   drivers/net/ethernet/marvell/mvneta_bm.h            | 5 +----
->   drivers/net/ethernet/moxa/moxart_ether.c            | 5 +----
->   drivers/net/ethernet/moxa/moxart_ether.h            | 5 +----
->   drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c | 5 +----
->   drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c | 5 +----
+With rx_buf_len set, io_area_max_shift() checks that every DMA segment
+of the area is a multiple of the buffer size, but not that it starts
+aligned to it. io_populate_area_dma() cuts niovs from the segment
+start, so they all inherit the misalignment. For example, without an
+IOMMU, a 1MB user area that starts 64K into a 2MB huge page is a single
+segment. It is accepted with an rx_buf_len of 128K, and its niovs are
+only 64K aligned. A dma-buf can have the same layout.
 
-Acked-by: Vladimir Zapolskiy <vz@mleia.com> # NXP LPC18xx
+Page pool pages of the rx page order are always aligned to their size.
+mlx5 relies on that: it maps rx pages with MTT entries of the rx page
+size, a mode it uses only for naturally aligned mappings. devmem
+rejects such sg entries when binding a dma-buf with a large rx page
+size.
 
->   include/linux/davinci_emac.h                        | 7 +++----
->   15 files changed, 18 insertions(+), 63 deletions(-)
-> 
+Check the segment address too, so a misaligned area fails registration
+with -ERANGE, as a misaligned segment length does.
 
+Found, fixed and tested by Claude Code, I handled the review process.
+
+Fixes: 795663b4d160 ("io_uring/zcrx: implement large rx buffer support")
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
+Tested in a QEMU VM without a vIOMMU, with an emulated e1000e. The NIC
+has no memory provider support, so an area that passes the area checks
+fails later, with -EOPNOTSUPP, when the queue is opened. 1MB areas,
+both user memory in a 2MB huge page and a udmabuf made from a hugetlb
+memfd:
+
+  area offset  rx_buf_len  before        after
+  0            128K        -EOPNOTSUPP   -EOPNOTSUPP
+  64K          128K        -EOPNOTSUPP   -ERANGE
+  4K           128K        -EOPNOTSUPP   -ERANGE
+  64K          64K         -EOPNOTSUPP   -EOPNOTSUPP
+
+I don't have mlx5 hardware to show what the NIC does with a misaligned
+page.
+
+ io_uring/zcrx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+index 9ee53a458dbf..48007b88f794 100644
+--- a/io_uring/zcrx.c
++++ b/io_uring/zcrx.c
+@@ -92,7 +92,7 @@ static int io_area_max_shift(struct io_zcrx_mem *mem)
+ 	unsigned i;
+ 
+ 	for_each_sgtable_dma_sg(sgt, sg, i)
+-		shift = min(shift, __ffs(sg_dma_len(sg)));
++		shift = min(shift, __ffs(sg_dma_len(sg) | sg_dma_address(sg)));
+ 	return shift;
+ }
+ 
+
+base-commit: fc66b07da5f49aed1740b2007bf69e8774e17a1b
 -- 
-Best wishes,
-Vladimir
+2.53.0
+
