@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796672280;
-	b=fCB13LGT7bJ+563nBuheygpgRWVFMk0OyKOVwzRUD9wa4epd2/N1bauFGhlyzGEDDfk1
-	 zBsXresum4nCqbkCy8Zm+vENoDNnaQquHv5MqRNRPs93w/kmsZy7zE0vCBE99w+oMAVKV
-	 oz5aF2koRC/vPJsMgiiyiiOm9SNYEGS02YCo9tmtWqxs8Q+eUqejVlBqLOddaYBvvYkod
-	 v9UYS13TVEa0+TKoXUL7oIDUAqc8NjIuUwoY9DDGlmpuTh/7CPf6/AiCncfbewLN1ztXo
-	 EIMeelguhZs7LuOPWWLR8LIG7SA8qVGDQQnhVc4OCoCL7Svni5RylFaXPikaDFRT4ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672280;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
-	b=MVDJLKHKI/H2E1zUmKC5zLFX5bmKhecBLhoQtxUJZpVFytGi75aMOMwhBcjiZXRbaxaa
-	 FJ0D+2vTSkCDzNPgua53JC9aAkrtj7CZgFlD4OalX5nDNvmJjxOcWm3U5a9VRPaELGEus
-	 6UzH0I4svnURkBH7gDtEbGAe9AP0lN45XFCKePS5vtvtH9zpGw+QHgt7J325NpZp9bg3D
-	 U7JrFgE9NdYGRS076Ertio3hHL/9Bwq9PqmepFQSr37ylYqu32oCkVALRA6iGqZitKLcz
-	 7ipQKVSccKcnynK1p9wsI5Nzid/yJYqjHXY4RvYFsh6GPappgM0LLawld2wUI+1x/Sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f81KBC35;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796672512;
+	b=VX04JjkaPCOTldzAYH1+yBYgXNDc4h31ZbKCQx0lJOmH5pSXND7Z2SQvuIKlDhzMJo9L
+	 FLQ093BwVTeB9QoABD46yz3NcoSkEOlU+F6z/pTTPaI8rPenkedhYi0RmKMOuknGKvaQJ
+	 HJSCaof4Ab/DwEzY0/NxQ4n3vQFjkLoOWo9Qha5+QkVVN215c/nHmqMbPPStG0pq0bfOI
+	 znKYokvRAACfZhRs9dyUuDabSxdA2DLoUfzroVyHeYrYVV5yn7sQ5ycegQ73Q3R85817H
+	 yFk/RIFT55o0EvVtSMbLQK2oLIA9LRkyg4WhwHR5/PWWgPac4t+VFtUqj6osYiMm0pg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672512;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=4/tkPv5XfkuKeUNECYkYaNSL+f7JalYdeg2h8X3pYMo=;
+	b=h80WpZp5iW1679Z2+SyQXqTxJdEUEWbbUnLKWa2Anb05X08EWF3Hrw/LKAJpV/ia4I4y
+	 ykgu3r5sZ0D9kM7+KlHvzHwjnlzFT+qkYBYScDo2wvT/rUxiWyeC3lCWfHyE2TqFZfsu4
+	 VTqWfM4dftUhIN2i54YngcPWsBNVNNRynY0rO0lBgE/pdGF6vT3GnpXMXt9Lq9BrdctOt
+	 W8RmSmZDywQ/k0nCXdD1GxW8KGUCgH0gRsMEK7MuYMZGtmBrPh0erq/Ya95jdoiQG/EpM
+	 PLlVx9Qy/57i9yWXicRvx2S2so3+BWxBZCrfKpvt0u7gSeKbhv0wbhLl9rGuYPfRn0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=PKiouoe5;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B42D606A32F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B42D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF35B606A31C;
+	Mon,  7 Dec 2026 19:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF35B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f81KBC35
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so29885381fa.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:37:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796672278; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q/CKgYwqqsGgxT6bJ4cD8DeiGwzRGCgBkhd5BRQk8GpapKFdBO2KVAQlOI2xNLX3vH
-         pNYMwyFD6eagzSiEP3lmWY4ZrSrpp/WTRIaI/9oivgvmPtuDgw/lJTF0TzbtE0KdhaG6
-         di/MXA9tC0KLl2Kv4EY5wiPHgBadqph3VTwFLuE0Gkc+k+hA+H6ar6oECPfjpzRdmz6Z
-         92uFBfQuTlcZ6vWEbuQTXELwIRs1CDlu48BZZypoJQr24cMZdYy1C33Y12GfZHJS2b7/
-         JXqF+tSPpalPwDmOAX6gQFFIxBy7zPHEcuFlWMv7NMsvvlj53dXK1+3zGLaXTHfhgR6Y
-         wrCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
-        fh=c7/2uDAzZZpNbdl6My2LQRM2RqcjwQMaNEgevEH661Y=;
-        b=ASDkjF4DIFcgWq3uhfhfgIVSr4A8ubebF3jrDl7uj9gTHFn+CG9OjGdyLDjQLFFP04
-         DU1DcnmuXlnWlwsw6wSFW2eUcedkzy7bQt6DqbLVbxXUSmNUrkoBOUBoOO8/N6KRT6HR
-         O4/w9oa28M8FBpav8t6i6NlpcDIi2jFJ0GFrXFg/Z44pbdutK0ZjSqYPM8biPpQLXUy4
-         GEWiE9qPcvpEjjjIKYhC/8+OCGHqRL5VZRuShU1vCUOw9NlJME3+QdAGR7QYAP25tS2p
-         AX4HBCuYhT/t2rePDWvaDKvRr4sGfa0XBr0g7FvxpyPzXA8wxLzrjWXaNLGU458KDRVH
-         xqkQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672278; x=1797277078; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
-        b=f81KBC35849FPVIvp8j9TtjbY+QE9Dw0DmMfhRbi9AKupUvQad34AvXsEO9YYPzFd+
-         j5qYqyRsCETz1cIaAU/VSJEdnwmEpwathcxThgTD8BfwOtbR66Eq7uS0djGaF6R7oxJu
-         z9/PPg4PXt4mTXczixBpm9Q+Nixfrhpzt5w0vobN19o5XsEiMMTwxKo/ye+/bCeQoPn+
-         tp9W4Ue++BBz6vF/NFPyU/3h/JJWvG0kFXyRpciWxbv7HetGAi2nVVBQmlxB0mhu1j0t
-         kKQQDEu+dFKCtdl773F1CwD5L/LqEdqZ6knadFOpsbt6mJHP1c1RALcG10UY0rrwH8cw
-         +mqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672278; x=1797277078;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bTt7ZbFw6HLrOeTDnGPY6Qhk/zY2Wvu0k/RJpBq3HyA=;
-        b=pHfl5lT/jLz58D1pGZc5y1YHU33DsqeVckibyN+MtlUwrpNC1NV/jTTzu2zHLrClh6
-         8Nf11xFbAhy0a5iTXQG9F2Vj3BWNR+nnldrrK1ESjyT6VfI9zniV9Otxq+eYONOyvQT3
-         ggg89H+SU9QnjN0Dj6hZTGGevQeTXKwMLHqgg6Sw2XlQi7QSaRkfqwHAbrn9v8YXbMil
-         yUsf9jw0pr4VW8PL3OIHKSIFRGt81T2U6FE4NAOKrdD+VsfXQa5CuhJO0alj3uhonG5j
-         TFwIXnjWgex1P08gqzwdamS/jhMM9crw/Bz3eEKxw7DSSFR90ZoNRea0SVgNtmLGNTzO
-         OfqA==
-X-Forwarded-Encrypted: i=1; AL+hErGPwIBv0ZdNKSqnVLkpOH3TxRsPb3XqOhJgPG9CPDs2oSak14ObY/EtQTHuyzmSNZYFUUy/Z30=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2Lk0uiXoZGLG43irLTLoU+6rWte8TRYgsOPbHl2xKE//CW09y
-	1ayNDOQ3h3N5W2CHLFiiTT0Rj8e25ofmLo4BvIMVhJ3Pnniolsx4qr486Odt08ihkjpq3cF2Htd
-	I7hb0eqKumoXVvxoTT3DTD4ACUNt+2Ww=
-X-Gm-Gg: AZFdTZfk3W4crXjwfjH3blav4m3zYwc+IQi41Vqv+VgDWdLtfVq7VmwLepPcFMYeuTh
-	SX0bJIXb0gdRKb+8hg8bxBq52Ux38vSYyPGw0fUw5W9iE0pc7lfBlQ83NUWhrCJMwXI3QcuQ4Qf
-	sUSiO+gc8GFdiKvyu7rkwo6td19abqJL4WBpZkuFOmaMHwjgIdJoPgEwb46F3+Pit5xoXEL2mW0
-	RrIAhI8NIVCPLsBJyE92448P6dFy9YvqGWTqUJgkLp323izgiNthOP/fBYTSEopC7F1fre6R2X1
-	gPr1gCSUcJn7z2Lw64Lu2O7X50RK+dJW3ZGpxChPwp+cwkIGl6kUjVlRlqmkvfHVaHP93HTNYjw
-	aA3gFPGTHrni9JCRR73bRCE4ch+SZdNTZhdXbpuwASUJcXrYruefecsTd4oHe466TvvH35pvXFe
-	6CRuzKM9Woiih26+aTjdRKtsbVmw==
-X-Received: by 2002:a05:6512:a86:b0:5c3:35fd:125e with SMTP id
- 2adb3069b0e04-5c3861aa30fmr2529771e87.65.1796672277978; Mon, 07 Dec 2026
- 11:37:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=PKiouoe5
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net BBFBD40662
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796672510; bh=4/tkPv5XfkuKeUNECYkYaNSL+f7JalYdeg2h8X3pYMo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=PKiouoe5b/uAdFjAtFiYW5MrLMuKtD89B4x0jruhrvzd1LcTbxefEpWwr/qC86z0D
+	 CwsBMLtYm8QyikeUBEKGu6abOicsU73hspQ82mujgckWseET7pngBnzWxFGpwvq4xv
+	 nos52QcmSY2smUYAnHuSIxr3687H88IIUzCb9MulCzyYJV70DGgwHnbTJnSRzuR0MS
+	 vRyYGCj1M832LS/oVgstH0npaJfIxo+okBIicexlfZKQIis24bzE0SDW09BJxV8Tzb
+	 vD9QyGD5Q1UTO4dwq4SpPXpOCPRDi8MfuDjcK2a6kaJO+FfWzbaP7oAnb4p32mY+wh
+	 wB+qM6z+bHVlQ==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id BBFBD40662;
+	Mon,  7 Dec 2026 19:41:50 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mchehab@kernel.org,
+ aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
+ tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com, Omokefe
+ Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Subject: Re: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing
+ regression
+In-Reply-To: <20261203211616.10272-1-emmaonana18@gmail.com>
+References: <20261203211616.10272-1-emmaonana18@gmail.com>
+Date: Mon, 07 Dec 2026 12:41:49 -0700
+Message-ID: <87zeug2802.fsf@trenco.lwn.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,69 +71,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1790693249.git.stefano.r@variscite.com> <9a0f70dc168278a484bb336835bf2e419a9d089d.1790693249.git.stefano.r@variscite.com>
-In-Reply-To: <9a0f70dc168278a484bb336835bf2e419a9d089d.1790693249.git.stefano.r@variscite.com>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Mon, 7 Dec 2026 16:37:46 -0300
-X-Gm-Features: Aa3M54q2buQNnGKrMBlpWjhKORxAwk96ChiiYUqeUPeceK4yMDRS2-oCjf3-9G4
-Message-ID: <CAOMZO5CEC2x=6wTFNnzE+iD0Ok3pTx_gr_n814vBdppWdD-Mqg@mail.gmail.com>
-Subject: Re: [PATCH v4 05/13] dt-bindings: net: micrel: Fix RMII clock select
- property type
-To: Stefano Radaelli <stefano.radaelli21@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com, 
-	Stefano Radaelli <stefano.r@variscite.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Shawn Guo <shawnguo@kernel.org>, Joseph Guo <qijian.guo@nxp.com>, 
-	Josua Mayer <josua@solid-run.com>, Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, 
-	Mehmet Fide <mehmet.fide@screeningeagle.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, 
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
-	Stefan Eichenberger <eichest@gmail.com>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-Hi Stefano,
+Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com> writes:
 
-On Tue, Sep 29, 2026 at 12:17=E2=80=AFPM Stefano Radaelli
-<stefano.radaelli21@gmail.com> wrote:
+> kernel-doc reports struct_group_tagged() members as excess because
+> the macro transformation rewrites it to an anonymous struct and drops their
+> member names.
 >
-> From: Stefano Radaelli <stefano.r@variscite.com>
+> Keep the tag and member name when transforming struct_group_tagged(). The
+> nested members are then recorded as names such as fast.order; accept the
+> existing unqualified @order documentation tag during validation.
 >
-> The binding describes micrel,rmii-reference-clock-select-25-mhz as a
-> boolean. dt-schema requires properties ending in -mhz to contain an
-> unsigned integer value. A bare property therefore produces a
-> property-units.yaml type warning.
+> Add a regression test based on struct page_pool_params.
 >
-> Describe 25 MHz selection as <1> and keep the property restricted to
-> KSZ8021, KSZ8031, KSZ8081 and KSZ8091 PHYs, which have the RMII
-> reference clock select bit. The driver checks only for the property
-> presence, so this does not change runtime behavior.
->
-> Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+> Reported-by: Randy Dunlap <rdunlap@infradead.org>
+> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
+> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
+> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+> ---
+> v4:
+>   - Rebase onto docs-next; drop the Assisted-by tag.
+> v3: https://lore.kernel.org/all/20261129114700.12614-1-emmaonana18@gmail.com/
+>   - Previous posting.
+>  tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
+>  tools/lib/python/kdoc/xforms_lists.py |  2 +-
+>  tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
+>  3 files changed, 41 insertions(+), 2 deletions(-)
 
-In linux-next 20261207, I still get:
+Applied, thanks.
 
-arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dtb: ethernet-phy@1
-(ethernet-phy-ieee802.3-c22):
-micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
-from schema $id: http://devicetree.org/schemas/property-units.yaml
-arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dtb: ethernet-phy@3
-(ethernet-phy-ieee802.3-c22):
-micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
-from schema $id: http://devicetree.org/schemas/property-units.yaml
-arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dtb:
-ethernet-phy@1 (ethernet-phy-ieee802.3-c22):
-micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
-from schema $id: http://devicetree.org/schemas/property-units.yaml
-arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dtb:
-ethernet-phy@3 (ethernet-phy-ieee802.3-c22):
-micrel,rmii-reference-clock-select-25-mhz: True is not of type 'array'
-from schema $id: http://devicetree.org/schemas/property-units.yaml
-
-Could you please take a look?
+jon
