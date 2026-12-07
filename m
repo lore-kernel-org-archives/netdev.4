@@ -1,67 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623531;
-	b=wv+DIXsxZeMBUQzVpzOIAA6/S3CQCUDxdrDOjAlgZLsxuhQ9wBvE7mBnqHIZmx6aJieY
-	 MKzeQqNFTsEv9LIh633TXO77VkGWUGyDq3CPnqaiy5CesXFqET/sZFESka41AWJg9yYus
-	 VpkbnQQewvcbL/eWM6y/kAZA3xJ+zUwIyF8xGys5XTp97m9VasDKOZtO9r9uOKDjJdYsa
-	 gEo3X8vBYlKQCunvCv6sa7pSio3u0RCTT2rjlVdyWyFkGWmfpb7viLDc4881fV9pIsiZg
-	 1Bm36eRBZ8e9qXZFeeSecq2X/WncWe2Ar1QgpK40wXwUhFYIzxQfHQHXHcnAevlJhWA==
+	t=1796623536;
+	b=uOaagYqr4YY3VubpqQ+XJXGfHaT+hzmGKj7jAEKapzg0RTEA/2fDr3ZMA6P6NaeMGJ7P
+	 uSEFTi/i37wW9GdIvpwaIzcio00zPNpecGDkWAa+J3d3FIUevH6WsFKeOpc6ZPiQB3hmq
+	 SHHPt5xpgRVUedNN+U5rkaOEqCInLCzPowyMqSEIZRxDo9eWL+qhhUqO6Qo8W+Se0/oOJ
+	 XPoR8JL1BMM9mU2F9QzyTcaL2+PD76O1pCA8iB+5lV3hSgQXnwWFTPXosTAECaSR4DZst
+	 yoiwn7Da7BGU0xnVUd0gyXTV2il95PRsx4T2ZEJX03t/jOr0pWXlXZLHFtlINCirb9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623531;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lbs6zjrbkPq1xR5DkgV6A6WksnoEUHieDY20LbF2B2k=;
-	b=Ki2fv+kiUpI9KsmgQV9oN+iqg51QmBqFkty1Ln/O6YJe/xO1j3C7l3JnWp/z8LRlk+kD
-	 SfKNCVKcVOAvJgaGqdLsqrHg2mb9X6UkuXYu+ZE97vuxmS2VikncuZUshLEcQpl+eDX7o
-	 TVk3SkQVDbQeP1hAaPZkMw49tHq9ky3BCAAO4kkmGMVfBdRux0XvtxieREtMks+G3F1jo
-	 XPXcoksdWJ7WnLQn3kykyCHvapOPwmuOOE2jOS8Z85nrP7uyhXrJIU5+WeVYWV/xs2WIG
-	 y4o571BCnkaFlOJi2Rp14DDWqyzPHRFqmKeR+v96YlCxWknqeEuLI/jJtuwfR/QVPww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1N1NQAt0sa8jV8f694uoKMtbKYFudrvGIl0fouTcBX0=;
+	b=MIflffn8TeTpM6CKUZ3BBkZoGIm1tvcWKI2OuFN2HvzXIywlgGE5mxuMejPB255JmEy0
+	 OyeYCu+JC8LGVd44Ea0CgyJRx44FM9yjcmfq2eM6y9JmxOfFF+cj+YI5NGwYVqiqhYG+d
+	 SAZpGjeG3dQqY/V2FGX6V+RNVZ3esjezJmSaPL58Pn/LPzyQDqQsq8+Pv18Z8Pcghd13K
+	 nKjIcn3YnxUVBIcFJjVkCqqkt6jKGFKaYCoGtr1msaWuWeaOUw3e1grkWrAz9EQmMPO5w
+	 /IFr5jFV53M/C9RGXR8QdBEz9yVwE8RSNyH06EE9kIvVW+NlgbMgJveHTOY+CGZpOhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rsYSdlKC;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1D6E606A6AB;
-	Mon,  7 Dec 2026 06:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D6E606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmQmrBwv;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2CC606A687
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 06:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E2CC606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=rsYSdlKC
-Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id E41C720B7198; Sun,  6 Dec 2026 22:05:24 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E41C720B7198
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796623524;
-	bh=lbs6zjrbkPq1xR5DkgV6A6WksnoEUHieDY20LbF2B2k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=rsYSdlKCTlUMf2cEoBMILoa6BFWYO8XhSKxxL0/BOTUlW8w3IzJFrrgw1RafKSDg9
-	 tbC9YupowuTYY3I9V1n6CxOB90nE/NzdRwl+/1rBly/1Z8B/jPuXRc4F2Y8SYafhFU
-	 ZzwU3Lh9OWxoUyTm7FfD7GfWOGFv//6ySB0r+SL4=
-From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-To: linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	juvazq@linux.microsoft.com,
-	linmq006@gmail.com,
-	gregkh@linuxfoundation.org,
-	kys@microsoft.com
-Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 9/9] net: hv_netvsc: do not wait forever for the host on a rescinded channel
-Date: Sun,  6 Dec 2026 22:05:09 -0800
-Message-ID: <20261207060510.511998-10-ernis@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
-References: <20261207060510.511998-1-ernis@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmQmrBwv
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1444018a91.1
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 22:05:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796623534; x=1797228334; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1N1NQAt0sa8jV8f694uoKMtbKYFudrvGIl0fouTcBX0=;
+        b=AmQmrBwv4TitskPVWGon1ruBrMvPGduVXlO6hpYd5Y2vfGn7unbBbaSa/W8UriTm00
+         oxgviLuCY0JWw/fKv9TqqWL6yUqBtonSwpjenK/cbktMCvexQfoVCqeErKkawmgY5sLK
+         rnFIHzKr7MrJotGw5xHLthSq0Zuc6J2sRjYWA8uvPQXMSZpPtQYHp+kcplaCZHivu68j
+         kz3IGs/6sIqe5vczIOOjNsvTczbEcKqhiEHYrC1VdhF5FOA/PkTBpJnWvEQDU2hgk0ys
+         o2+ddk/C4kC7rar8KFnlr5lfX8wyNg8RSAaAyQF+kQVfiZXPugZOyt1bv6IP9h3YztFq
+         1gbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796623534; x=1797228334;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1N1NQAt0sa8jV8f694uoKMtbKYFudrvGIl0fouTcBX0=;
+        b=wOjIy6ieYF2kyRJJ9X2tOq5TZYUTHKoX8YUMmejQ9DIwFqN0wpEcyGlm/B6awiiUUb
+         21YA5a1d7/6QjFnmPT6f5Zk26HcoXtLz8qg64HHN1UPxQCDvBTjQJNyn1hyD1Ice+2aL
+         N+GWvEpyZqouF7qni0pyYTsuioW2nmnyBWG80YxZhQSxnmNZqq7Ky4/CwnI/OnIiZ7K4
+         a2Ovlw1UPbO2eKADjUDRXsob+7qNvDRYYRUDVtEPc1Zj0pYoGXWJYV/BUE531tOXTNM5
+         h2z/iSxR6ORNWeDplcRw77wkCv3NL+D5OGR/4FWSwZqwvfC9Uv9gDX8DgqYpVE0EaNkD
+         tZgg==
+X-Gm-Message-State: AB4q+uFNSxfPqOfZ9HoNeA5kquRKV0baXgTNavI0ynWGwuxAMIq0g4Hr
+	dVDVCMQuru7yUdueGqh/Uuwq1zm2e/wHwYP1fBa4nTWZAvC+2PyQ/CPK
+X-Gm-Gg: AZFdTZezn0af+tmq7EexX2WB4ZKJth/tVBESZ2xg6Ri/8L6ngeprZEwrNidXlm0AIJZ
+	DagCX/tTksP7LZRzH4uVmHY0HDKmTNe9jYeoC/OrXkpoB/hxbyn8wo3433K0+1g4r8yPtj38K7V
+	3eGgQ2TuYhh3fGB9cDw1lS3rLMQKvnJt1tlKU4IXPtK4xs/oyB8QYrLmnIbHSyXXPuxLkE6hrvS
+	L8w33zT1aIfHadAag3sUVbO40Iz9YCYgjC3emItvAjL+F1CYYZCLkKQ+TRqWo0a5wQk+8m1SrsH
+	JTkzvxDagQoGwFTLAguH3miCeongOSRA69Hby5xE55uxe8mwXI/jq6bhB5gGC4UVH6BasyOHPfy
+	qjkoYuV8ltbh70BmtBa/AiojamI4zFL3fTTGf4VRyL1iPnLLpnelH6tQcgDMBItCdLOrykqMMvW
+	G/uvFHMF0F2EXcwUpNKyBqhpgH+NSavqA9877cR7OB/xP/tg9qV39ZTM1JnFA3f1zauBZ33DAfB
+	Ve5UyYxfEfPuwC1CRRugbaWSBmql4/X3IQNAw0O9AR2sp646qzWFfKpNES/Z+T9VSISx7I0lEu8
+	UkWixxOTe3qdVKzjAUpGgcYHzhY+ynC/V8nY9im20zo/j7IAB50TLIs8PiNA+Q==
+X-Received: by 2002:a17:90b:58c6:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b5e0537a88mr8374185a91.8.1796623533521;
+        Sun, 06 Dec 2026 22:05:33 -0800 (PST)
+Received: from ?IPV6:2620:10d:c085:21e1::1133? ([2620:10d:c090:400::5:2e46])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168f6d43sm6196511a91.4.2026.12.06.22.05.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 22:05:33 -0800 (PST)
+Message-ID: <49123dd6-86b4-4e3b-a9c5-47d462f49954@gmail.com>
+Date: Sun, 6 Dec 2026 22:05:31 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,293 +90,155 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 0/6] e1000e: add XDP support
+To: Matteo Croce <technoboy85@gmail.com>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Nemo D'ACREMONT <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
+References: <20261204204400.87468-1-technoboy85@gmail.com>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-RNDIS requests, subchannel setup and HALT draining can wait forever
-after primary-channel rescind prevents further host completions. These
-waits can hold RTNL, blocking removal and preventing release of the
-channel identifier.
 
-Poll the response and drain conditions at one-second intervals and stop
-when the primary is rescinded. Return -ENODEV from request/setup waits
-and leave the drain loop on rescind. Disable the transmit path before
-RNDIS teardown to stop new ordinary sends.
 
-An aborted waiter can unlink a request while the receive path is still
-using it. Take a reference under the request-list lock and release it
-after processing the response, so cancellation does not free the
-request too early.
+On 12/4/26 12:43 PM, Matteo Croce wrote:
+> This series adds XDP support to the e1000e driver, with multi-buffer
+> frames, XDP_TX, XDP_REDIRECT and .ndo_xdp_xmit.
+> 
+> As suggested in the v4 review, the Rx path is reworked first: the three
+> Rx routines, and the clean_rx and alloc_rx_buf function pointers, are
+> replaced by a single routine using the libeth helpers, and XDP is built
+> on top of it:
+> 
+> - patch 1 processes Tx completions from NAPI also in MSI-X mode (82574),
+>    as page_pool buffers can't be returned from hard interrupt context;
+> - patch 2 disables NAPI in e1000e_down(), as a page_pool tied to a NAPI
+>    instance can only be destroyed while the NAPI is disabled;
+> - patch 3 removes the packet split Rx routine;
+> - patch 4 replaces the two remaining Rx routines with a single one:
+>    buffers are allocated from a libeth page_pool and assembled into an
+>    xdp_buff, which can span multiple descriptors, then converted into an
+>    skb;
+> - patch 5 adds XDP support, including XDP_TX and XDP_REDIRECT, for both
+>    single and multi-buffer frames;
+> - patch 6 adds .ndo_xdp_xmit, so that the device can be a redirect
+>    target, with or without a program attached.
+> 
+> The hardware only supports power of two Rx buffer sizes, so it is always
+> programmed for 2 KB buffers, and frames bigger than that span multiple
+> descriptors. With the standard MTU, long packet reception is disabled
+> and frames never exceed a VLAN tagged frame, so the buffers are
+> allocated just big enough for it, two per 4 KB page.
+> 
+> The device has a single Tx queue, shared with the regular transmit path,
+> so XDP_TX and .ndo_xdp_xmit place the frames on it with the Tx queue lock
+> held. The libeth_xdp Tx helpers assume dedicated XDP queues, e.g. a frame
+> can be split across bulk flushes, so like ice the Tx side is handled by
+> the driver.
+> 
+> Attaching or removing a program resets the device, as the Rx buffers
+> are reallocated with the XDP headroom. Programs without frags support
+> are rejected when the MTU allows jumbo frames, and the MTU can't be
+> raised above 1500 while one is attached.
+> 
+> User visible changes: the copybreak module parameter and the
+> rx_header_split ethtool statistic are removed, as the copy and the
+> header split Rx paths they refer to are gone.
+> 
+> Tested in QEMU, with three emulated 82574L devices connected to the same
+> hub, one of them moved into a network namespace as the remote end:
+> - drivers/net/xdp.py selftest: 21 of 27 tests pass, the other 6 are the
+>    qstats ones, as e1000e doesn't report queue stats; same result with
+>    MSI-X and with legacy interrupts;
+> - UDP frames reflected with XDP_TX, with a redirect to the same device
+>    and with a redirect to another e1000e without a program attached:
+>    250 single buffer frames of 18 to 1472 bytes and 450 multi-buffer
+>    frames of up to 8972 bytes in each mode, none lost or corrupted;
+> - 60 seconds of bidirectional TCP traffic (8.95 GB) while about 180k
+>    frames were reflected onto the same Tx rings with XDP_TX and redirect,
+>    with 17 reconfigurations in the meantime (ring sizes, MTU, program,
+>    link down and up): no corrupted frame, and the device works normally
+>    afterwards;
+> - no page_pool left with in-flight pages after the interfaces go down;
+> - the same on a kernel with KASAN, lockdep, DMA API debugging, kmemleak
+>    and a strict IOMMU, without any warning or leak report.
+> The other driver selftests give the same results with and without this
+> series. ping.py's native XDP tests fail, as they ping right after
+> attaching the program, while the link is still down after the device
+> reset; without this series one of them is skipped, the other fails.
+> 
+> Tested on an Intel 82574L (PCIe x1), connected at 1 Gbps through a
+> switch to a Realtek RTL8111, which generates the traffic with pktgen.
+> The RTL8111 can't send more than about 0.53 Mpps of 64 byte frames,
+> below the 82574L line rate, and the 82574L handles all of them in every
+> mode, so this is the load of the CPU handling its interrupts at that
+> rate, with generic XDP before the series and native XDP after it:
+> 
+>                       before    after
+>    no program           53%      51%
+>    XDP_DROP             19%     4.5%
+>    XDP_PASS             58%      54%
+>    XDP_TX               28%     8.5%
+>    XDP_REDIRECT         28%      11%
+> 
+> XDP_REDIRECT sends the frames back on the same device, as there is no
+> other e1000e. TCP throughput is 941 Mbit/s in both directions, with and
+> without the series, and with and without a program attached. The
+> XDP_TX and redirect tests done in QEMU pass also on hardware, with
+> MSI-X, MSI and legacy interrupts, and with the link at 100 Mbps. The
+> device keeps working after 12 reconfigurations under 0.15 Mpps of
+> XDP_TX and redirect traffic, without leaving page_pool pages in flight.
+> 
+> v4: https://lore.kernel.org/all/20260323182823.5813-1-teknoraver@meta.com/
+> 
+> v5:
+> - rework the Rx path to use libeth with a single Rx routine, and add
+>    multi-buffer support (Maciej)
+> - take the Tx queue lock for XDP_TX, as the ring is shared with the
+>    regular transmit path (Aleksandr)
+> - don't put the program reference on ndo_bpf failure, it's done by the
+>    core (Aleksandr), the interface is now reset with down/up which can't
+>    fail
+> - .ndo_xdp_xmit still stops at the first frame which doesn't fit: the
+>    caller frees the remaining ones and reports them as dropped with the
+>    xdp_devmap_xmit tracepoint, so they are not lost silently (Aleksandr)
+> - clean the Tx ring from NAPI also in MSI-X mode, freeing XDP buffers
+>    from the hard interrupt handler was not allowed
+> - fix the cover letter, this series is not about AF_XDP (Maciej)
+> v4: bugfixes
+> v3: removed a leftover file.
+> v2: added a missing 'select PAGE_POOL' which triggered a build failure
+> with some configurations.
+> 
+> Matteo Croce (6):
+>    e1000e: clean the Tx ring from NAPI in MSI-X mode
+>    e1000e: disable NAPI when bringing the interface down
+>    e1000e: remove packet split Rx
+>    e1000e: use libeth for Rx buffer management
+>    e1000e: add XDP support
+>    e1000e: add .ndo_xdp_xmit support
+> 
+>   .../device_drivers/ethernet/intel/e1000e.rst  |   15 -
+>   drivers/net/ethernet/intel/Kconfig            |    1 +
+>   drivers/net/ethernet/intel/e1000e/e1000.h     |   66 +-
+>   drivers/net/ethernet/intel/e1000e/ethtool.c   |    1 -
+>   drivers/net/ethernet/intel/e1000e/netdev.c    | 1853 +++++++----------
+>   drivers/net/ethernet/intel/e1000e/param.c     |    6 -
+>   6 files changed, 792 insertions(+), 1150 deletions(-)
+> 
+> 
+> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 
-Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
----
- drivers/net/hyperv/netvsc_drv.c   |  10 ++-
- drivers/net/hyperv/rndis_filter.c | 126 ++++++++++++++++++++++++++----
- 2 files changed, 121 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index 3db5703d1..7dffa684f 100644
---- a/drivers/net/hyperv/netvsc_drv.c
-+++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -2683,8 +2683,16 @@ static void netvsc_remove(struct hv_device *dev)
- 	if (vf_netdev)
- 		netvsc_unregister_vf(vf_netdev);
- 
--	if (nvdev)
-+	if (nvdev) {
-+		/*
-+		 * Stop the tx path before tearing down the rndis device, so
-+		 * no new packets are queued to a possibly already-rescinded
-+		 * VMBus channel while rndis_filter_device_remove() is
-+		 * draining outstanding completions.
-+		 */
-+		netvsc_tx_disable(nvdev, net);
- 		rndis_filter_device_remove(dev, nvdev);
-+	}
- 
- 	unregister_netdevice(net);
- 	list_del(&ndev_ctx->list);
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index d4e0bc5b9..a99d4caa2 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -18,6 +18,7 @@
- #include <linux/if_vlan.h>
- #include <linux/nls.h>
- #include <linux/vmalloc.h>
-+#include <linux/refcount.h>
- #include <linux/rtnetlink.h>
- #include <linux/ucs2_string.h>
- #include <linux/string.h>
-@@ -31,6 +32,7 @@ static void rndis_set_multicast(struct work_struct *w);
- struct rndis_request {
- 	struct list_head list_ent;
- 	struct completion  wait_event;
-+	refcount_t refs;
- 
- 	struct rndis_message response_msg;
- 	/*
-@@ -92,6 +94,7 @@ static struct rndis_request *get_rndis_request(struct rndis_device *dev,
- 		return NULL;
- 
- 	init_completion(&request->wait_event);
-+	refcount_set(&request->refs, 1);
- 
- 	rndis_msg = &request->request_msg;
- 	rndis_msg->ndis_msg_type = msg_type;
-@@ -115,6 +118,12 @@ static struct rndis_request *get_rndis_request(struct rndis_device *dev,
- 	return request;
- }
- 
-+static void rndis_request_put_ref(struct rndis_request *req)
-+{
-+	if (refcount_dec_and_test(&req->refs))
-+		kfree(req);
-+}
-+
- static void put_rndis_request(struct rndis_device *dev,
- 			    struct rndis_request *req)
- {
-@@ -124,7 +133,40 @@ static void put_rndis_request(struct rndis_device *dev,
- 	list_del(&req->list_ent);
- 	spin_unlock_irqrestore(&dev->request_lock, flags);
- 
--	kfree(req);
-+	rndis_request_put_ref(req);
-+}
-+
-+/*
-+ * Has the primary vmbus channel been rescinded, e.g. because the vNIC is
-+ * being hot-removed?  Once it is, the host stops processing the ring buffer,
-+ * so every unbounded wait on host activity in this file has to give up.
-+ */
-+static bool netvsc_channel_rescinded(struct net_device *ndev)
-+{
-+	struct net_device_context *ndev_ctx = netdev_priv(ndev);
-+
-+	return ndev_ctx->device_ctx->channel->rescind;
-+}
-+
-+/*
-+ * Wait for the host to respond to an RNDIS request.  Several callers hold
-+ * RTNL across this wait, and blocking forever there deadlocks the rescind
-+ * handler, which needs RTNL too.  Setting of chan->rescind does not wake the
-+ * completion, so poll it.  Returns -ENODEV once the channel is gone.
-+ */
-+static int rndis_wait_for_response(struct rndis_device *dev,
-+				   struct rndis_request *request)
-+{
-+	while (!wait_for_completion_timeout(&request->wait_event, HZ)) {
-+		if (netvsc_channel_rescinded(dev->ndev)) {
-+			netdev_err(dev->ndev,
-+				   "RNDIS request 0x%x aborted, channel rescinded\n",
-+				   request->request_msg.ndis_msg_type);
-+			return -ENODEV;
-+		}
-+	}
-+
-+	return 0;
- }
- 
- static void dump_rndis_message(struct net_device *netdev,
-@@ -312,6 +354,8 @@ static void rndis_filter_receive_response(struct net_device *ndev,
- 		 * field
- 		 */
- 		if (request->request_msg.msg.init_req.req_id == *req_id) {
-+			/* Keep the request alive after dropping request_lock. */
-+			refcount_inc(&request->refs);
- 			found = true;
- 			break;
- 		}
-@@ -352,6 +396,7 @@ static void rndis_filter_receive_response(struct net_device *ndev,
- 		netvsc_dma_unmap(((struct net_device_context *)
- 			netdev_priv(ndev))->device_ctx, &request->pkt);
- 		complete(&request->wait_event);
-+		rndis_request_put_ref(request);
- 	} else {
- 		netdev_err(ndev,
- 			"no rndis request found for this response "
-@@ -695,7 +740,9 @@ static int rndis_filter_query_device(struct rndis_device *dev,
- 	if (ret != 0)
- 		goto cleanup;
- 
--	wait_for_completion(&request->wait_event);
-+	ret = rndis_wait_for_response(dev, request);
-+	if (ret != 0)
-+		goto cleanup;
- 
- 	/* Copy the response back */
- 	query_complete = &request->response_msg.msg.query_complete;
-@@ -835,7 +882,9 @@ int rndis_filter_set_device_mac(struct netvsc_device *nvdev,
- 	if (ret != 0)
- 		goto cleanup;
- 
--	wait_for_completion(&request->wait_event);
-+	ret = rndis_wait_for_response(rdev, request);
-+	if (ret != 0)
-+		goto cleanup;
- 
- 	set_complete = &request->response_msg.msg.set_complete;
- 	if (set_complete->status != RNDIS_STATUS_SUCCESS)
-@@ -891,7 +940,10 @@ rndis_filter_set_offload_params(struct net_device *ndev,
- 	if (ret != 0)
- 		goto cleanup;
- 
--	wait_for_completion(&request->wait_event);
-+	ret = rndis_wait_for_response(rdev, request);
-+	if (ret != 0)
-+		goto cleanup;
-+
- 	set_complete = &request->response_msg.msg.set_complete;
- 	if (set_complete->status != RNDIS_STATUS_SUCCESS) {
- 		netdev_err(ndev, "Fail to set offload on host side:0x%x\n",
-@@ -958,7 +1010,10 @@ static int rndis_set_rss_param_msg(struct rndis_device *rdev,
- 	if (ret != 0)
- 		goto cleanup;
- 
--	wait_for_completion(&request->wait_event);
-+	ret = rndis_wait_for_response(rdev, request);
-+	if (ret != 0)
-+		goto cleanup;
-+
- 	set_complete = &request->response_msg.msg.set_complete;
- 	if (set_complete->status == RNDIS_STATUS_SUCCESS) {
- 		if (!(flag & NDIS_RSS_PARAM_FLAG_DISABLE_RSS) &&
-@@ -1046,8 +1101,9 @@ static int rndis_filter_set_packet_filter(struct rndis_device *dev,
- 
- 	ret = rndis_filter_send_request(dev, request);
- 	if (ret == 0) {
--		wait_for_completion(&request->wait_event);
--		dev->filter = new_filter;
-+		ret = rndis_wait_for_response(dev, request);
-+		if (ret == 0)
-+			dev->filter = new_filter;
- 	}
- 
- 	put_rndis_request(dev, request);
-@@ -1111,7 +1167,11 @@ static int rndis_filter_init_device(struct rndis_device *dev,
- 		goto cleanup;
- 	}
- 
--	wait_for_completion(&request->wait_event);
-+	ret = rndis_wait_for_response(dev, request);
-+	if (ret != 0) {
-+		dev->state = RNDIS_DEV_UNINITIALIZED;
-+		goto cleanup;
-+	}
- 
- 	init_complete = &request->response_msg.msg.init_complete;
- 	status = init_complete->status;
-@@ -1176,8 +1236,21 @@ static void rndis_filter_halt_device(struct netvsc_device *nvdev,
- 	/* Force flag to be ordered before waiting */
- 	wmb();
- 
--	/* Wait for all send completions */
--	wait_event(nvdev->wait_drain, netvsc_device_idle(nvdev));
-+	/*
-+	 * Wait for all send/recv completions to drain.  A rescinded channel
-+	 * never delivers them, and this is the wait that keeps the guest from
-+	 * sending CHANNELMSG_RELID_RELEASED.  It is on a waitqueue rather than
-+	 * a completion, so it cannot use rndis_wait_for_response().
-+	 */
-+	while (true) {
-+		wait_event_timeout(nvdev->wait_drain,
-+				   netvsc_device_idle(nvdev) ||
-+				   netvsc_channel_rescinded(dev->ndev),
-+				   HZ);
-+		if (netvsc_device_idle(nvdev) ||
-+		    netvsc_channel_rescinded(dev->ndev))
-+			break;
-+	}
- 
- 	if (request)
- 		put_rndis_request(dev, request);
-@@ -1306,7 +1379,18 @@ int rndis_set_subchannel(struct net_device *ndev,
- 		return ret;
- 	}
- 
--	wait_for_completion(&nvdev->channel_init_wait);
-+	/*
-+	 * A rescinded channel never completes this, and this function is
-+	 * called with RTNL held, which would block the rescind handler in
-+	 * netvsc_remove() forever.  Bail out once the channel is gone.
-+	 */
-+	while (!wait_for_completion_timeout(&nvdev->channel_init_wait, HZ)) {
-+		if (netvsc_channel_rescinded(ndev)) {
-+			netdev_err(ndev, "sub channel allocate aborted, channel rescinded\n");
-+			return -ENODEV;
-+		}
-+	}
-+
- 	if (init_packet->msg.v5_msg.subchn_comp.status != NVSP_STAT_SUCCESS) {
- 		netdev_err(ndev, "sub channel request failed\n");
- 		return -EIO;
-@@ -1320,9 +1404,23 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	nvdev->num_chn = 1 +
- 		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
- 
--	/* wait for all sub channels to open */
--	wait_event(nvdev->subchan_open,
--		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
-+	/*
-+	 * Wait for all sub channels to open.  If the device is rescinded while
-+	 * they are being offered, netvsc_sc_open() is not called for the
-+	 * remaining ones and open_chn never reaches num_chn.
-+	 */
-+	while (atomic_read(&nvdev->open_chn) != nvdev->num_chn &&
-+	       !netvsc_channel_rescinded(ndev)) {
-+		wait_event_timeout(nvdev->subchan_open,
-+				   atomic_read(&nvdev->open_chn) == nvdev->num_chn ||
-+				   netvsc_channel_rescinded(ndev),
-+				   HZ);
-+	}
-+
-+	if (netvsc_channel_rescinded(ndev)) {
-+		netdev_err(ndev, "sub channel open aborted, channel rescinded\n");
-+		return -ENODEV;
-+	}
- 
- 	/* Read OPEN results after observing the completion count. */
- 	smp_rmb();
--- 
-2.34.1
-
+It may just be me but somehow I do not see patch-5 in the series.
