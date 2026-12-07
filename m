@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646436;
-	b=buAJsmD7MeJG7I59qdV42bOvtMwhKerHo2Qqp1XfwCJc34dE7VHAmFWUyvwKPDJfAZxr
-	 grjYMysKTiXhAjVbR/jseO1lzY6BjxA2MGr6OkTx203g/6BBF+3ZfezO9JkAU/DzkGAhC
-	 6H5X8ryJajQia4aUChC7f9WyRqy7CjJoQzGyPBYQkGFz4BaeLzdoOxY4GbpCRF1S6gJ80
-	 T6nzIlaOH+IXIHpTwldeO7xdvfyJuZhzBYATO4n51yA7qv8kd/Z/WFDnoF/Hr4xkuhw9d
-	 KM1ATcvAuxSofdAgHnCC6133ngTmBdp4Zb/y5tLvPRnCYScTrfjc/MKkcf/3ZZdc0ag==
+	t=1796646817;
+	b=DnONdKZqBr7K/k8+QPv1W+4Zrjf1ipyJEgghCH2sGTLW7W2x3Rip1tYK+wQhQ1VJYWZJ
+	 kIJhX7FZZwMNB060nspnZw5jzHisLAX4yblmIBKJmh81Ok3uneZRbiREPmlnqGn88RSQD
+	 H429e6J0Q3CxoD5AcAaVmWaon3JAfLauSrjWFqHxhJ2zlv73Np5lcOlpXfb/v2NUG5xb/
+	 wEeqX9SwVswGPkE+1bJjax+z5eg4m0Me7ZaJj0g2X+KUJfOXqvkdtMwysKq6PAk7wB6w9
+	 SolAqIoQAyv6/jeLrZhnOOVUU8IwozJpj0Zk2vxDfTHDddAzOfVqnAPr5m9yNBaL+Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646436;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=;
-	b=GafRzFkt+nGtEZ7peR6/B9qdc+sVIWcb00OgS26MBrtnEdUihZ/fSRP1Kyn6G5dfa6dq
-	 T/zprgwjPbZFWzj7rXfSRIViYLehhiEstMS3+jj0vQZTtUtWVt7OQ/uatTwXK6j6DBEiS
-	 Sqyvn8FdVizy6Ie86cHMDgY15G9W8c0qclBYqGEzJRhaap4GYYNv2XNiDpI4tfIe0eFYP
-	 PzfT7fvrVTQr213Gkt8enE4kYP92T6cy2xO9Bws6FSS+xtERlJR+qARalzjb58c8SNncG
-	 JZL4Hk/4Ug5XpJn+6ZZz219QMZyCbl6cRSfyeRPow0iKuO+eLkmLxdHXad78QtX3A5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646817;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=FXlUis8Uwh3z9vM81tChHWmulYX08aoNRzzIJtAXvC8=;
+	b=ONfhzf8mT83nf7zAAFyvfm4rH8kfGjoBHh+t++Ta5RNJSB0Jxrtgc0Ildr/yJL6bYkL6
+	 OffQoRC9IbXX7zuRWJo5c5d8HWGkhFZbDhJKrnr/JPhswee39OZedDTSYfjTFp9t33Dqq
+	 Mi2Vkq2vg/ejlQC9ruUEgjt0U3IrBQZHYXTQ3m8QDNrP9nxx7/ezZQBS2Yfjkgl5DYjYy
+	 TtkKsYyaui9/B7Uqvcu/dy0BQVET9BxZZufmx6caaNglIpqeAZxHQ5KWQhrpgaRmh4RGR
+	 Yb0B3x3YMgY3tnRRLZtkEqpWK6yOa/KlUpk4LBtcAiiZDpWY8JZhHW/n61bJyaWDLwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832A6606A321;
-	Mon,  7 Dec 2026 12:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832A6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=; b=EYPL+DW4ZqOB/oS88Pm2lvngew
-	7P/hEcnTYuNfVxCLAjkcKBvuGdo9n+wdEG1Q75Ia+TOMcc4JS/S+2vb8A1J+qVL3Kc9xw63kHHfu1
-	UPO4ECWJjwyyeseZQAoiZMcN2Amp1BwFSahrg7LlZ0x3NdcZ3OUTwcPxwpaz20BBzD02hWQC9bFxU
-	+ucP630CcKzpZJfj+YcCLod60L71ZgajnKUA4cD2Wohhc/XEY6PlBefHUJV4BOVUhWLYmYoH5UKPe
-	P7UK3ZK6+FZM+n+GNO/mqkrXBhK61uA6yk0pRqqgeBihL8EkPNo6vcrUCDpk4et6D9P6jRLCsC0FQ
-	7CCMo+Hg==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoH-0005xJ-19;
-	Mon, 07 Dec 2026 13:27:13 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoG-000Bh0-2t;
-	Mon, 07 Dec 2026 13:27:12 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
- UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Subject:
- Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x switch family
-Date: Mon, 07 Dec 2026 13:27:11 +0100
-Message-ID: <6332899.lOV4Wx5bFT@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
-References:
- <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <2863005.mvXUDI8C0e@steina-w> <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B4606A685
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 704B4606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57eec0f63e8so2887646b6e.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 04:33:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646816; x=1797251616;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FXlUis8Uwh3z9vM81tChHWmulYX08aoNRzzIJtAXvC8=;
+        b=YF8EiL7zt9XwFeEff8x0MdDDMQ9S2SJ/JZhRgmWask3+7mzUpC0IF1QvxbvobYsgeZ
+         sIT0YhtlmriFEDDHYG0fb3pi/uMSm36DXk/FV48gBrHVHD6reYD6aeiYOWGLGkpHf+mj
+         I0+J1e+sHzkv8jcEU7vIhOK3n9yE8k2/IjyI1/p/nfD2O4qy9iQCz/JcUsvQhhj6J3nM
+         6iszOIePSixkxw3K53kKvU8bRptZZ/Ub65a5nasHQyf1lz2spvQSg/vm8miKLZTaP5xn
+         WdZDEiIsMTbWuv8Mr+WNtVHfmAgnnpkGlmJ/KDiIeLI8bAI2YDy6ZA0hg9U0ratE6xq0
+         uOgw==
+X-Forwarded-Encrypted: i=1; AL+hErGush1p/n5unerjBQkRfZX07mDmtKbbdvZQuClkZ/PHRCSV74XNjGqskr8YJslap8xFRj0ZxGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+F0Iv+OP0gH1k0yUX6eCZc9+nxGCTRiaxDJ8Bf4raHSmSqYfeN
+	N82CtNSPe05njsw5xGaQH1fkyte+IVjv5Ar2t8/6+cOHUJVAiHLBC9exB5FkcnKXD6MKkgPGlR0
+	zWyGmf9pSaKk9T/dHjiOEG955osiuvpj6h+yUBT/fhq1LpOMJLSbPKOhEoM8=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,52 +58,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28204/Mon Dec  7 07:25:44 2026)
+X-Received: by 2002:a05:6808:1811:b0:567:c9d6:b2b2 with SMTP id
+ 5614622812f47-57f20806496mr8340507b6e.47.1796646816667; Mon, 07 Dec 2026
+ 04:33:36 -0800 (PST)
+Date: Mon, 07 Dec 2026 04:33:36 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16a7a0.fe9f304b.d2479.019f.GAE@google.com>
+Subject: [syzbot] Monthly wireless report (Dec 2026)
+From: syzbot <syzbot+list119b17d63ad77c24ff9b@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
+	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Emil,
+Hello wireless maintainers/developers,
 
-Am Montag, 7. Dezember 2026, 11:36:22 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Jens Emil Schulz =C3=98stergaard:
-> Hi Alexander,
->=20
-> On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
->=20
-> [...]
->=20
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  "#address-cells":
-> >> +    const: 1
-> >> +
-> >> +  "#size-cells":
-> >> +    const: 1
-> >
-> > These switches have a nRESET pin. Should a 'reset-gpios' property added=
- here as well?
->=20
-> The chips do have an nRESET pin. On the boards I have, nRESET is driven
-> by a reset supervisor on the board reset line, so I cannot test driving
-> it from a host GPIO.
+This is a 31-day syzbot report for the wireless subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/wireless
 
-I suspected already something like this.
+During the period, 0 new issues were detected and 0 were fixed.
+In total, 13 issues are still open and 220 have already been fixed.
+There are also 7 low-priority issues.
 
-> I can add an optional reset-gpios, even without driver support. Support
-> in the driver can follow when tested, so the delay after releasing
-> nRESET before the first SPI access is verified.
+Some of the still happening issues:
 
-Please do so. Thanks
+Ref Crashes Repro Title
+<1> 2528    Yes   INFO: task hung in reg_process_self_managed_hints
+                  https://syzkaller.appspot.com/bug?extid=1f16507d9ec05f64210a
+<2> 1392    Yes   INFO: task hung in crda_timeout_work (8)
+                  https://syzkaller.appspot.com/bug?extid=d41f74db64598e0b5016
+<3> 370     Yes   INFO: task hung in ath9k_hif_usb_firmware_cb (3)
+                  https://syzkaller.appspot.com/bug?extid=e9b1ff41aa6a7ebf9640
+<4> 49      Yes   BUG: workqueue lockup in reg_todo
+                  https://syzkaller.appspot.com/bug?extid=b733a65a200ab7aa2cbe
+<5> 25      Yes   INFO: task hung in cfg80211_event_work (4)
+                  https://syzkaller.appspot.com/bug?extid=5506b2556159a1ab6923
+<6> 120     Yes   INFO: task hung in reg_todo (4)
+                  https://syzkaller.appspot.com/bug?extid=8f72a490f8e8879ee7e6
 
-Best regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
