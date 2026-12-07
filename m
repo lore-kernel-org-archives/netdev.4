@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629728;
-	b=CrLE7VRyC0JGDJPNHCIJornTuUqfb5fhbBSE37N3al2Jfskeq9NnZh86NuyiaAkfhnfC
-	 VZHeK8OVE0QNtS7YcS7EwchP3Xg7MWwGiJUtizAHLaYERtbZD2RO21ByHZs1OPR2Yfvf2
-	 DhZH8gfjQXWde1fmaqZOJriIiTDBfM4kcGm+RWU9/Ftvt5TpYkHTUJLGIy7gOKZ5LB831
-	 KUOkN6s791fbhxsCCcpLM2Mlokp6lI9+TkpKXW9ryyETIwhnjF49R45XOlvMDumf8qlwj
-	 eDwCjShU1ux8Zs9lULeQzZg9807W+22VodOTrogx3DXGpo52Hfg2mShAiATmtVXVxXA==
+	t=1796629887;
+	b=uX80mDSOqUhIa+NuxsMjKRIR8KANtZIbEYrnf5JauGph1SacT+XCEUqzpARdkFQl0zjE
+	 WegaVnU9V3GKhABa5BckXIEVgvqtxCBJ5kzUQqzUr4wjGFnqt9kJCS2TkF3JN3rXMKa6e
+	 FT+n205zqNllhjsdCrmokH2LIy8Mn8N009NUUkAAtvPVX10v4BlzsGJ0EoTlWAe26FNno
+	 /keE6UYaSKmBDw1c2DjFAJgdxD/Lt0qNjkjUkXEi2dgTJ/6RVxN3ZorXv62/XGfXip4q4
+	 ntkwYQ6qtLiGtfto27WrgmF0kL6AdIjxlXC96bmy4JUrTWrstUMs0QlnMulBWs586Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629728;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=dwM2beHQXCGjCv+WzgmgIXbxn8NUoY+bfVwNF49t9Ac=;
-	b=Mfas/96g1r5YWh+xTuJS793FMPYn0Zv92Ba/erauDujsqKy9uGxo9twfHVfOjNZqPYGN
-	 Im2P9cAycUBo/OiH8/ymi+KeOAa5eyKCs6wpXBg54y6/gVZ1UTkEl0lWAm1atIihOk75b
-	 jBbZ+mN+UZ/YOYSQYVpvoxx1l+Y9cGzaNXrabhEPkhkML8YAQ3/eJlIO3k8/Nzc8eldgT
-	 z96qXVaXMjwUPkDMq/frhKhzfT4Uy28gpf+W2uyJTbmAriDdHohhSWafql5R7L1DtUpRp
-	 IxlhjW3f5/gZ/W8L5pwh1uX2mnxcvVGRyqRvp3K75+5oF6IoLecnHMB1tQmfP+s8UsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629887;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=Q8svqpqPr8bxHx1idxYow6cEjsqt26ul0as5Zm4CltA=;
+	b=5G9KpUaV7LFEzu1bzmXILzLXhXa15YL/Uv0p3LRKG9pfFyOzTd7PNh/iIiw0MVByaUHV
+	 p5GIyEwo3BnQGGnuVuBnrgir9qVbfQVabgPNkKEdaHrR5dAxk2ANsq66SL5W1IQoEw3jB
+	 sVoWCBy1D0qTGOrWinRS+WQ24aS4TwaHbmB0iAhd+Jyntnn5ZLG9PKFPYV1L8UlMHZbin
+	 l237BNMkYqwNji2wc6Wl+hMg70J6xTi5MprG7dhO6+5qj1NxzM8KmMUlhBLQwtKDoNdwT
+	 8sdS33K5qIcL5CJaC8FBV9U1q2plhYyFoKZ1FfenVx1m2YIHg79LV2sLJ6fsuw0XYTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="t/t8LPhO";
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="EMq/GvP1";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98500606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98500606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65AE606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B65AE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=t/t8LPhO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796629736; x=1828165736;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=dEnjso9yTQSiVE/JtBDb1W21CbCTWzZn8TJbE1BAwro=;
-  b=t/t8LPhOzHCg2pAcraY4QLWcGYXQ0vuTsnRq/oRiipNoZo0A9HhnGt8x
-   up/TY+BmixLX1Oi344reH8OWfpnOo28+aG0upVlvzxaO9HhDG70Noe1Sx
-   sRWa3Q+1DIrytRbh/zjkGSj0Iy+y96XoVxVD7qwMf8lCBEldlXs9VTr7x
-   KhVW1hDmZPuPaBCWPtNWP+SMJkQ5FNeGpA5DJMRq3KEpKmWtAX1+bBY9g
-   zubUAK2uZ/p8MKMMno/zoiqG0+qIu5PlQY0pYL/M54fP52iXYTSOELEm7
-   vPBz2kGtqfgTkxILQrceuTzDg4UTesqpiusRYsyTGDl3yxgw/Zhuk4y7v
-   w==;
-X-CSE-ConnectionGUID: dE6CHZHxRku7MnSIIoczqQ==
-X-CSE-MsgGUID: cRk1rY26SCW3FpA3+ob7Mw==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="67754977"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:48:55 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:48:46 -0700
-Received: from che-ll-i17164.microchip.com (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 00:48:42 -0700
-From: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
-To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
-	<linux@armlinux.org.uk>
-CC: <netdev@vger.kernel.org>, <UNGLinuxDriver@microchip.com>,
-	<Parthiban.Veerasooran@microchip.com>, Parthiban Veerasooran
-	<parthiban.veerasooran@microchip.com>
-Subject: [PATCH net-next v5 5/5] microchip: lan865x: fix use-after-free in lan865x_remove()
-Date: Mon, 7 Dec 2026 13:18:17 +0530
-Message-ID: <20261207074817.735437-6-parthiban.veerasooran@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
-References: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EMq/GvP1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796629886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q8svqpqPr8bxHx1idxYow6cEjsqt26ul0as5Zm4CltA=;
+	b=EMq/GvP1asWWNYpikRpE17U0E163EjxEIdxLNF5Al5iSs9GXoPtmfhapExo63c4+6rhcYl
+	5VDH2po4JcasUKGmvruPgDE0TGf1TSWaakj0AvwBXKqf8BLBlN58pAxI3S6HvUPOGQ5wlH
+	PLofIf05ct90XJVaSlHUgAkF4fz//30=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-rSP-9zDHOjWH37JFQZTiKQ-1; Mon,
+ 7 Dec 2026 07:51:21 +0000
+X-MC-Unique: rSP-9zDHOjWH37JFQZTiKQ-1
+X-Mimecast-MFC-AGG-ID: rSP-9zDHOjWH37JFQZTiKQ_1796629879
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8F1A71955DC0;
+	Mon,  7 Dec 2026 07:51:18 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8AFF218011F0;
+	Mon,  7 Dec 2026 07:51:12 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	shuah@kernel.org,
+	rdunlap@infradead.org,
+	jani.nikula@intel.com,
+	vadim.fedorenko@linux.dev,
+	arkadiusz.kubalewski@intel.com,
+	jiri@resnulli.us,
+	ivecera@redhat.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v6 02/14] selftests: dpll: add test library and device lifecycle tests
+Date: Mon,  7 Dec 2026 08:51:00 +0100
+Message-ID: <20261207075109.961071-1-poros@redhat.com>
+In-Reply-To: <179631216428.3146.5011387728926987110@kernel.org>
+References: <20261202153223.2725780-3-poros@redhat.com> <179631216428.3146.5011387728926987110@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,43 +95,25 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-cancel_work_sync(&priv->multicast_work) was called before
-unregister_netdev(). With the netdev still registered and IFF_UP,
-a concurrent multicast join or promisc change can call
-ndo_set_rx_mode() -> lan865x_set_multicast_list() ->
-schedule_work(&priv->multicast_work), re-queuing the work after
-cancel_work_sync() returns.
+Thank you for the review. On the record of the last created device you
+are right. dpllsim_delete_device() left the name in
+DPLLSIM_CREATED_NAME, so the cleanup handler of a script could remove a
+directory someone else had created under the name of a device the run
+removed long before. In v7 the name is dropped once
+dpllsim_delete_device() reports the device deleted, whether it removed
+it or found it gone already. That also covers the early returns of
+dpllsim_create_device(), there is no name of a removed device left for
+them to keep. A device that could not be removed keeps its name, so
+that the cleanup handler tries again.
 
-oa_tc6_exit() and free_netdev() then free priv->tc6 and priv->netdev,
-leaving the queued work to dereference freed memory (use-after-free).
+On the run directory v7 takes both of your suggestions. An existing
+directory that is a symlink or belongs to another user is refused, and
+so is a symlink in place of the lock file, the script skips. The lock
+file is opened for appending, so nothing is truncated should the name
+lead elsewhere.
 
-Fix by moving cancel_work_sync() after unregister_netdev().
-unregister_netdev() clears IFF_UP which prevents ndo_set_rx_mode()
-from being invoked, closing the race window. The subsequent
-cancel_work_sync() drains any work queued before IFF_UP was cleared.
-
-Fixes: 5cd2340cb6a3 ("microchip: lan865x: add driver support for Microchip's LAN865X MAC-PHY")
-Signed-off-by: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
----
- drivers/net/ethernet/microchip/lan865x/lan865x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/microchip/lan865x/lan865x.c b/drivers/net/ethernet/microchip/lan865x/lan865x.c
-index bd670c1c5d47..f5c136832941 100644
---- a/drivers/net/ethernet/microchip/lan865x/lan865x.c
-+++ b/drivers/net/ethernet/microchip/lan865x/lan865x.c
-@@ -422,8 +422,8 @@ static void lan865x_remove(struct spi_device *spi)
- {
- 	struct lan865x_priv *priv = spi_get_drvdata(spi);
- 
--	cancel_work_sync(&priv->multicast_work);
- 	unregister_netdev(priv->netdev);
-+	cancel_work_sync(&priv->multicast_work);
- 	oa_tc6_exit(priv->tc6);
- 	free_netdev(priv->netdev);
- }
--- 
-2.43.0
+The header of the stress script no longer points at descriptions the
+tests do not have.
 
