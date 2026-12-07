@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617809;
-	b=uzLVN9PEpzsOxbnXtq2WH4O6UmnxO1uI7pOc164cTL+0wf/PriC6zQJTLOW+zFRek/0V
-	 ye9quisgpl7YJEU+LONwar87KKfQIx83bgjjHlloJ6aGLODX2nJR+oFg7fyZmOZ3lT3X0
-	 XHVIRoBEHJz++gSe3heUSEnXtYgpFpNjx48aZE8QhvE7o9tDaFbpi8B6tw9eXPXPO9umL
-	 xpR801F0k481/D/mWpfFhkjtvagDqBB7970YTlL+eHTG4KUU5CuRDzivpx7yUWrrdYVSV
-	 vdfDoR3gfvkij0Grvfew/kVUSa6cNg3z7ns+bhGzsAySSSlPfaovI2oqL8Ii3F9NrWw==
+	t=1796617810;
+	b=Vg8jHv83JXE5PbnYUf+eqUNBqSzCVEU4enyDhPRBFtywI49y9K9+6dx/Qpk6qMnCI91Q
+	 VbUHVnzq66W657jYVZcSxOj5CICVxajsqt1cnKq0I3cfwpRnD8UfKJq4gwlecnHuGI+N7
+	 ULS9q36vCTDaty79snJ0ieDey7nndwA5s2dBllIEgxX6wN5+kx3+fsuB9Ymfu8dbnMGqk
+	 W6HXlyyliInele9IyZ9imKan/Q+GQYrFJJH/9G6JuTX8ocQE/asvEjZhjQyvhopS9qdvd
+	 PwpL0Hz+Ds42hHJ9cEuAl2z/FOSK1DgwOBCodMwl2SeQP/yalWebSi427sZh0y1VsUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617810;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=NGhLwGN0H3EL7R1yUI76qjkhdhQMbgDn7AqcX6MKsME=;
-	b=K8lWVZ+asL5dSszPX6UCPcAnCCiI2y48is/DG6J8FdVZb31J/9C+rIoq3TNSrmNDhUZb
-	 ItRrYeGvk2J0w/VawUg5iDX/nYyCFOHjY3ZvrNP5cPr0mFUwepK5Hm/BGx/LvT/9Xa5oP
-	 MyG4ymoFon1posb9pM+HEMEtS6IgnPheyAZRR+a0qDGRsg1vyR1CnNEoRNheQgDTpNBAp
-	 jgHcmsM0Nn0bdpoASiQL3I4L/XkcnE8ps6RijYTpnbH5bLApUgP9aUYrgoVFrym9oSMRK
-	 csTEMCIixNmPNbBkMz9fSH9mR/I/Br74dsPKAcRq09+PdSmhy3VGRqhx1lnsPtdO5gg==
+	bh=/7Wmxd+GlfBcP3qewHpUv9jWY3Mh6AQX2r6Oj99C7IA=;
+	b=oKa36dsq1Xx5RzUxb0I6kJkIs5bwNk2kjJSgfcrD9VX6MLmqdHXZxqTK5uzDQaW928/e
+	 6jWdjP3nJ5nN+2rVNaAeCwly9WTrPsmi/9tKOkP528Mww0zvLf4AK8fDUF7W2NhDRaHmp
+	 OHyKGcwpSsPxyEUBjIlkxSLfEkTSHmbXDH9CJ3X9jKzat+zghE1Qc/wdIjio9zuAHZtVE
+	 qdsUA2BV6zLHtIHZ/SALfNBj5lWXxxxp+EwRVluhKNWyPVwGDL0PhACbqpGXcMVrhCecl
+	 cyzjsoBU3deAlHNzHQUP6OlFnXBHym+pwJREIbGNqtBDURCWVj7XpzrGW4kSI4YjzSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCt+KXfo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvPV1Iij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC1E606A330
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 04:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAEE606A33B
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCt+KXfo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6367C1F0093B;
-	Mon,  7 Dec 2026 04:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvPV1Iij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFD21F0093B;
+	Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617809;
-	bh=NGhLwGN0H3EL7R1yUI76qjkhdhQMbgDn7AqcX6MKsME=;
+	s=k20260515; t=1796617810;
+	bh=/7Wmxd+GlfBcP3qewHpUv9jWY3Mh6AQX2r6Oj99C7IA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iCt+KXfoDoj3VHlxIv3nFnDfXC31endh32KHeGR2ODgTuMh51ofaDdub8LF0TBPr9
-	 bBqIrXz+aTMXnibymuYBMOlwf1iHuM0v1Ia40TQgzAEMCkXrNzte5Zjb0GKqAx5hNG
-	 Jmzsez7QRZ/Y5o+iw6jR18LtdYOb6RlsukrsJwaDM2kEJBQdtvRFs1pY3dWXu/X9Qf
-	 pYu6XtjfqX1isJEdy6gFbKmfdZ34yIL5/cgZGcrIOeD+/dZpsu+Y++P5BhSqAviJhN
-	 y6S4uxurpjv20ru5Ntm+yCNlWDpxg5rb2Yf3VLK7c1EiozUjIyGvKsEEup4G6rHujr
-	 2XnKNomdBSnmw==
+	b=QvPV1IijXqpgm+dcGiKkhqd86m2GuHnFEbWeKtwiyFtqpOAGnBa3jIu0MH27clKTW
+	 na3uJE4CF3BmEsgcj7a+3HFBHkqljncisfLwv/eJjnTqnZeXVjoafNtl7PsQACIG8R
+	 1dvtWfEUQz7DJW2QXpvY0Ee9biQFKYB1gGH26AX7uCOpHDUn+bWmNfww5XrM1jRS4O
+	 oubD62aeG6aZz4zh9RK/xKko1+qrdqnqCTgNUcOMOIRVNFF0aE70t12SOKTbqdppLm
+	 oE4ZlXkWPDvyb3ZGZr8IQpMbZ60kg9NVn0NE6kjBIQL5NJyaBOhHO5TC1hwp3+AoM/
+	 uE7UA8W/epurQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B1B3808236;
-	Mon,  7 Dec 2026 04:30:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C5D3808236;
+	Mon,  7 Dec 2026 04:30:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] bnxt_en: Acknowledge the NQ before completing NAPI
+Subject: Re: [PATCH net 0/3] ipv6: validate flowlabel ownership after cmsg
+ override
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179661780790.3387864.10588970994007504226.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 04:30:07 +0000
-References: <20261203112343.3524699-1-bjorn@kernel.org>
-In-Reply-To: <20261203112343.3524699-1-bjorn@kernel.org>
-To: =?utf-8?b?QmrDtnJuIFTDtnBlbCA8Ympvcm5Aa2VybmVsLm9yZz4=?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
+ <179661780939.3387864.5427505064479024126.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 04:30:09 +0000
+References: <cover.1795693858.git.caoruide123@gmail.com>
+In-Reply-To: <cover.1795693858.git.caoruide123@gmail.com>
+To: Ren Wei <weir@nebusec.ai>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ celston@katalix.com, jchapman@katalix.com, willemdebruijn.kernel@gmail.com,
+ joe@dama.to, kuniyu@google.com, leitao@debian.org, jiayuan.chen@linux.dev,
+ lirongqing@baidu.com, n0ps1edzz@gmail.com, vega@nebusec.ai,
+ caoruide123@gmail.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu,  3 Dec 2026 12:23:39 +0100 you wrote:
-> On P5 and newer chips, NAPI tells the device how far it read the NQ
-> with a doorbell. Currently, a poll that finds the NQ empty does so
-> only with the IRQ re-arm, after napi_complete_done() returns true. It
-> returns false while busy polling or deferring IRQs, so a NAPI that
-> completes without re-arming never frees the notifications it reads.
-> Once the NQ is full, the device stops notifying of RX and TX
-> completions. TX times out, the reset fails to free and allocate rings,
-> and the device stays down.
+On Mon, 30 Nov 2026 11:02:19 +0800 you wrote:
+> From: Ruide Cao <caoruide123@gmail.com>
+> 
+> Hi Linux kernel maintainers,
+> 
+> This bug is tracked at: https://bugtracker.nebusec.ai/f/12090
+> 
+> We found an issue in net/l2tp/l2tp_ip6.c (l2tp_ip6_sendmsg()), and the
+> same pattern in net/ipv6/udp.c (udpv6_sendmsg()) and net/ipv6/raw.c
+> (rawv6_sendmsg()).
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] bnxt_en: Acknowledge the NQ before completing NAPI
-    https://git.kernel.org/netdev/net/c/bde171e8b8ed
+  - [net,1/3] l2tp: revalidate IPv6 flowlabel after ancillary data
+    (no matching commit)
+  - [net,2/3] ipv6: udp: revalidate flowlabel after ancillary data
+    https://git.kernel.org/netdev/net/c/3a2fdc77a688
+  - [net,3/3] ipv6: raw: revalidate flowlabel after ancillary data
+    https://git.kernel.org/netdev/net/c/0240cf9464ce
 
 You are awesome, thank you!
 -- 
