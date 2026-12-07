@@ -1,82 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606532;
-	b=tXTAhn2efAh0y+EApFsGbDB0GiQ4c0iv4M7PBvL0r92TP64Fq+i+j2dcvxsUxbmtzhAq
-	 qi29xDOoyb14inS6/PE97zbczYz2LSrFCoTVSFt3AQNkPsgmMCk+0w1zs+zBFVE7yxUut
-	 c2dvB4lvBsZdjR4QHp21ItcICBqx/LtzpcJeq5V8lsgWSw22AxKCR5iSaWPMT3REbOPEL
-	 B2scqJL8p6egHrZ6cquv51WvazGoUetPabQHYEfiMtqds99YgdTB6CPPNx1VVd50xnzMJ
-	 9S1w32+00jOBSIy4e3bxvAfBDSn67R5e8xhAxqUPm88zttAT43uHcdOf/X4IATVf2aQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606532;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=D8gCYX/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=;
-	b=ewGHT8eJ5sJdKSiMBl4sLFKjTdn4e58d9WwI5XqC2SNiqrQI62MAOhQZQCbSbmU4lALg
-	 GeAEEl61SC2qSCOsNIJnYWGdPYyxqn7BXYPra9qc4EIgoQv+mXhx7dq2fkPFMbU8xR6Zy
-	 G/tDmPQ2HD+qY7eUL5nWq8Uj81MAzto3rUXtZmyr9UMzEzITJV80dfQkq9o8aVfDZOaYP
-	 ik2x7NIpenF9UzfMTbdfTuGmGhl+28Bx9ImzKSJl9V6PY3m/ti0XVOsfac/MruBfVLt4w
-	 xLWTNkLDWPdz+pBjKFbiAK4CqRsHfQwwwMP3O8xlwQOqkwfZjXAmPlB3+IOgh+Eh8gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796606644;
+	b=q6GPm+JLGKsR/ArCKtwuqCPNDFaQjDdKA55EnXQ6b28o5Mxv1WK8RsicQ3zQK19M64Dj
+	 p8USvlphMhO4fXe5CG5HHUwhHcNB/IYlpEGdhmJwu9gEnGERBIorh3aIsmzeNqQCgyOMg
+	 qMuPWGFeWsqR03P+qVFT2Uwyml7mPNDmRuRyVpr+JAJiFUMX18KSeJidhuFyVsf+No6sZ
+	 Nu0G11rvIR//EAT9dWlqH2wC5p3jP6PvHCuAGBgZcJ1Ilm2ECmh6hgowfq99QxvJTLQU+
+	 TLVV2GqsJ1YHUuQ85pdEjm0auSRNWlVIfzQONLVHJ62pDElkIqBelTlKVMKhoqpy6Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606644;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=;
+	b=iQcjclWFn0kL6oSrr6i9DshdlDrDtH0h1yIrJT1usVULv4ykY1z/nmXgckleTl0jzfUa
+	 LczWt04fpN3pF0efy5P5YBiINCMdPIw0cXcosdHK1j+t4GfH8Izm+iz0gzudmwtr5TBBL
+	 ANasQyjjLrcsiQwwLh2h/QjJE38Wcw4vGDYRZeZOxkcsOrXG3hkXpekumyp4N56AmXV31
+	 sDL6BpuGZ+l3aeaoi02mR1ek58v2Sq2DjzajHgEeq618LTPFSVGqdjOs5hrfVFMVZ2woy
+	 525Qz6b0Yyzwp/+sqqVkS7arKlspqHw+QuJQzaK5GDnLj3D3xn3KL6VCtPllmNmmnYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yiyuzhou.io;
+	spf=pass smtp.mailfrom=yiyuzhou.io;
+	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83892606A339
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83892606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA450606A31F;
+	Mon,  7 Dec 2026 01:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA450606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NxgLamK5
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70UGv73647568;
-	Mon, 7 Dec 2026 01:21:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=D8gCYX
-	/6ClKkM1F3iy4UbXHYcEfs5H8x+38oNYrsEXk=; b=NxgLamK5pPK7TY+Icp8H2y
-	bsKNFmakKZBPBY+h9Lnnr+MWW8tWk88idbgA2gnRXiVQGZ2R2sUpNXMZbHgL+93W
-	lX7FteHWeRkmHSQwYa8+lcQx3xyqzgegIpHXROLxN2uoe5V2+a9/cfN22AzvsChI
-	zuG5OQfxRHbwA0axdnAWFV9iEjZ2L/aaaPafOdBWNkyFFFLQfnANxqH9qdd4KWvn
-	QokzvwcVUzwddT9exxreqdBhzBMHuo6cjpz24ZjQlWeMu/1wDX/VawMt37HA5E3u
-	1ncwrOczKUsvKk09i/2tNnCZD7Nz4ZRnO+A3b+L0LXuan2YiPMYpY4jI5qwGZXjw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7bxa7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B70JKHG3144754;
-	Mon, 7 Dec 2026 01:21:47 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk38gp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 01:21:47 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B71LjHE58917132
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 01:21:45 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0D6475805A;
-	Mon,  7 Dec 2026 01:21:45 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DCB8D58054;
-	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
-Received: from [9.61.244.170] (unknown [9.61.244.170])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 01:21:42 +0000 (GMT)
-Message-ID: <3dd87ced-1364-47d6-bed4-9054a7e8d410@linux.ibm.com>
-Date: Sun, 6 Dec 2026 17:21:42 -0800
+	dkim=pass (1024-bit key) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U
+ARC-Seal: i=1; a=rsa-sha256; t=1796606557; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=WubWxiw5gVTziyn7Hv3wfg6XDRD5GogsiutYROhz/zUudfTscH7a1wkYpH6srkXNouBSSqpCzFvzZiiJGuWeU2dVGjGZj3l91cQTd9Z3rZP7WypiMkaNS5NrOycgZi4zCU69TStH9r2T0g0I+qbMRdrnI+toYkSnMiTFVG1uaFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796606557; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; 
+	b=d4slp0rYKt0ITDWJ+6yViIHpV+dM4855UbmR3owB4oFaP1tLjhlZN6NPVQzDyzS6ZriTRU3EKBQh4sN4G02oR8xTHDDOzJMSa0mUZww4PKmtlUJ2mlwFwy2VKwAORPAaqjzq/Uj7HrXqEwrjuVnZ9YjJYmUGibtV+TF8eOLcVgE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=yiyuzhou.io;
+	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256; b=YDsnXz4UVevOo3euAzyyF45s057ft8fex7l0MPlzLqedNe9VWrHuEIrQVG4IQqmj5yE40MPXMq66wXXuo+ljhh63XHV78zarHzjY16UDpCTfx0mqcnRWQxNFKbncpUNUAcT7w+Lz8gNxzunny83/I92NhnqNyCPFvAiiSeQC8JQ=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796606555654368.3514030312725;
+	Sun, 6 Dec 2026 17:22:35 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yiyu Zhou <yiyu@yiyuzhou.io>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Alex Austin <alex.austin@amd.com>,
+	Andy Moreton <andy.moreton@amd.com>,
+	Brian Norris <briannorris@chromium.org>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Nilesh Javali <njavali@marvell.com>,
+	GR-QLogic-Storage-Upstream@marvell.com,
+	"Theodore Ts'o" <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kees Cook <kees@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-tegra@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	netdev@vger.kernel.org,
+	linux-net-drivers@amd.com,
+	linux-wireless@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH] treewide: fix typo "accomodate"
+Date: Sun,  6 Dec 2026 17:22:24 -0800
+Message-ID: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,237 +120,307 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v9 07/13] ibmveth: Add the MQ RX buffer submit
- hypercall
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
-        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
-        sshegde@linux.ibm.com, nnac123@linux.ibm.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
-        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
-        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
-References: <20261201190216.62407-8-mmc@linux.ibm.com>
- <179649975684.3148.8777282288439223886@kernel.org>
-Content-Language: en-US
-From: mingming cao <mmc@linux.ibm.com>
-In-Reply-To: <179649975684.3148.8777282288439223886@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX5BI7zE6aAdy0
- ZiopaaukKmmZAn+XQVUBYqQGWRkcj8jC+TQMrShICmU6sj00hs1M3vmhUuwWj54laViV94Z42sG
- 1gejt59qSkuctGZo4gGgiD68vGePdTNM1/4CbviV4RuqznNPxnO36plj7TSVquBre8yY2HawMl8
- gGCc1oQOM29JjY6hcWOb45PIfI+7MTP3HMRXbPSF7nMv5zJwvDAYIUZp1CuiyKf6NlrK2UL4lpM
- 5+ElTOUnEUNWOqHo4Xn2KoP2PYAL5Ff3b3jM3cfOypYIVSF2DcqHfBDxNPVBNrCFLfR3EDULhuX
- NTft0I/aSYFdGLjutPJQ4JsssGdhnyl4P1g4Mg1Ujz3Gg7Rs97TLbzk+6uwpWgZtN2UhY3ysMy7
- pfae1/j7Hc5nHlT+hQg0SyQz8Qan0af60hfZMrF5Rtkboex7EdYgipYyy3GQYSuYIf8Lvszvgsx
- ZwCImSFrv4woWqYpWQw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwMCBTYWx0ZWRfX2xgfB4heQY3/
- 5mQt8Yop4CTWX1ddLkOclplAMztYqZAX5CNzutSAIsljku2EdW8VbYLGh5b+XRAud0yl/L/ap4b
- 1D+MFX/fqoLpkw+vRUemipRJbrxNvgQ=
-X-Proofpoint-GUID: _N21kVj8_8-aFy7-DikSZNvKcjFVn4DT
-X-Proofpoint-ORIG-GUID: GC5gqo-fFtcBOIvL6fa-iCwKwwOIAoR5
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b160a2c cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=4hO9etltHmefvQRE8pIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070000
+X-ZohoMailClient: External
 
+Correct "accomodate", "accomodated" and "accomodation" to their proper
+spellings. scripts/spelling.txt already lists this typo for checkpatch.
 
-On 12/5/26 11:42 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] ibmveth: race on mq_hfunc and work in ibmveth_reset() and
->    ibmveth_close()
-> - [Low] (Baseline: not confirmed.) The concern says the 12-buffer MQ
->    capability in the commit message cannot be reached, because probe sets…
->
-> --
->
-> ibmveth: Add the MQ RX buffer submit hypercall
->
-> This adds ibmveth_add_logical_lan_buffers(). It chooses between the
-> legacy RX buffer hcalls and the new H_ADD_LOGICAL_LAN_BUFFERS_QUEUE
-> hcall, which packs two addresses per argument for up to 12 buffers per
-> call. It also adds reset handling for an unexpected H_FUNCTION from the
-> MQ hcall, and splits IBMVETH_MAX_RX_PER_HCALL (now 12) from the legacy
-> limit IBMVETH_MAX_RX_REGULAR (8).
->
->> diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
->> index 1a9499438930f..cafbed3d15125 100644
->> --- a/drivers/net/ethernet/ibm/ibmveth.c
->> +++ b/drivers/net/ethernet/ibm/ibmveth.c
-> [ ... ]
->
->> +	if (adapter->multi_queue) {
->> +		unsigned long buffersznum = (buff_size << 32) | filled;
->> +		unsigned long ioba[IBMVETH_MAX_RX_PER_HCALL / 2] = {0};
->> +		unsigned long handle = adapter->queue_handle[queue_index];
->> +		int i;
->> +
->> +		/* Even descriptors go in the high 32 bits of an ioba word,
->> +		 * odd ones in the low 32 bits.
->> +		 */
->> +		for (i = 0; i < filled && i < IBMVETH_MAX_RX_PER_HCALL; i++) {
-> [ ... ]
->
->> @@ -2846,7 +2937,7 @@ static int ibmveth_probe(struct vio_dev *dev, const struct vio_device_id *id)
->>
->>   	if (ret == H_SUCCESS &&
->>   	    (ret_attr & IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT)) {
->> -		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_PER_HCALL;
->> +		adapter->rx_buffers_per_hcall = IBMVETH_MAX_RX_REGULAR;
-> [Severity: Low]
-> Can the 12-buffer path in ibmveth_add_logical_lan_buffers() be reached
-> with this change?
->
-> The commit message says:
->
->      It packs two buffer addresses per argument, so one call carries up
->      to 12 buffers instead of 8.
->
-> ibmveth_probe() now sets rx_buffers_per_hcall to either
-> IBMVETH_MAX_RX_REGULAR (8) or 1. ibmveth_replenish_buffer_pool() limits
-> filled to that value:
->
->      batch = adapter->rx_buffers_per_hcall;
->      ...
->      for (filled = 0; filled < min(remaining, batch); filled++) {
->
-> So the MQ hcall never gets more than 8 descriptors here, even after
-> multi_queue is set.
->
-> The commit message does say nothing sets multi_queue yet. The later
-> patch "ibmveth: Enable multi-queue RX" sets rx_buffers_per_hcall to
-> IBMVETH_MAX_RX_PER_HCALL when multi_queue is set, which makes the
-> 12-buffer path reachable.
->
-> That later change is still inside the
-> IBMVETH_ILLAN_RX_MULTI_BUFF_SUPPORT branch, though. Without that
-> attribute, the MQ hcall posts one buffer per call. That still works,
-> but each call carries only one buffer. Is tying MQ batching to the
-> legacy multi-buffer attribute intended?
-Ah,  This patch does not set multi_queue yet, so replenish still uses
-the current 8-buffer batch when firmware has the multi-buffer
-attribute, or 1 without it. The later enable-MQ patch raises that
-to 12 only when multi_queue is on. Gating the 12-buffer pack on
-the same multi-buffer attribute is intended.
->>   		netdev_dbg(netdev,
->>   			   "RX Multi-buffer hcall supported by FW, batch set to %u\n",
->>   			    adapter->rx_buffers_per_hcall);
-> [ ... ]
->
->> @@ -1578,8 +1658,19 @@ static void ibmveth_reset(struct work_struct *w)
->>   	rtnl_lock();
->>   
->>   	if (netif_running(netdev)) {
->> +		bool hfunc = READ_ONCE(adapter->mq_hfunc);
->> +		bool give_up = hfunc && adapter->mq_hfunc_reopened;
->> +
->>   		dev_close(netdev);
->> -		dev_open(netdev, NULL);
->> +		/* Firmware that returns MQ H_FUNCTION again after a reopen
->> +		 * would do so on every reopen; leave the device down rather
->> +		 * than close and reopen forever.
->> +		 */
->> +		if (give_up)
->> +			netdev_err(netdev,
->> +				   "MQ buffer add H_FUNCTION again after reset, leaving device down\n");
->> +		else if (!dev_open(netdev, NULL))
->> +			adapter->mq_hfunc_reopened = hfunc;
->>   	}
->>   
->>   	rtnl_unlock();
-> [Severity: Medium]
-> Can the give-up logic in ibmveth_reset() be defeated when more than
-> one replenish attempt sees H_FUNCTION?
->
-> ibmveth_replenish_task() keeps walking the remaining active pools
-> after ibmveth_replenish_buffer_pool() has set mq_hfunc and called
-> schedule_work() for one of them. The next pool hits H_FUNCTION too and
-> calls schedule_work() again. Once multi_queue is enabled later in the
-> series, every RX queue's poll can do the same.
->
-> The workqueue clears the pending bit before ibmveth_reset() runs.
-> Suppose one of those later schedule_work() calls lands while
-> ibmveth_reset() is waiting for rtnl_lock(), or is in napi_disable()
-> via dev_close() -> ibmveth_close() -> ibmveth_cleanup_rx_interrupts().
-> Then adapter->work is queued again. Nothing in ibmveth_close() cancels
-> it, so a second ibmveth_reset() runs as soon as the first one drops
-> rtnl.
->
-> The flag handling doesn't cope with that.
->
-> First, an H_FUNCTION can be lost. ibmveth_reset() samples mq_hfunc
-> before dev_close(), while NAPI is still running. ibmveth_close() then
-> clears mq_hfunc and mq_hfunc_reopened once NAPI is stopped. So an
-> H_FUNCTION recorded between the sample and the return from
-> napi_disable() is lost.
->
-> Second, the stale reset clears the give-up state. In the second
-> reset, the reopened device's first poll may not have reached the MQ
-> hcall yet (threaded NAPI, deferred softirq). In that case hfunc reads
-> false and give_up is false. The device is closed and reopened again,
-> and mq_hfunc_reopened is set back to false. The next H_FUNCTION then
-> starts the cycle over. The device can keep bouncing instead of being
-> left down after one retry.
->
-> So the outcome of the reset depends on how NAPI polls and work
-> execution interleave, not on one serialised decision. This is the
-> flag-as-synchronization pattern that tends to break.
->
-> Would something along these lines work?
->
-> - Stop the pool loop in ibmveth_replenish_task() once mq_hfunc is
->    set.
-> - Schedule the reset only on the false-to-true transition of
->    mq_hfunc.
-> - Make the give-up decision in ibmveth_reset() after dev_close() has
->    quiesced NAPI, so no poll can still be writing mq_hfunc.
->
-> How should the flags be cleared? Clearing them unconditionally in
-> ibmveth_close() also wipes the state the reset path depends on.
-> Should only the reset path, or a user-initiated close, clear them?
+All changes are in comments. The copy of include/uapi/linux/elf.h under
+tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+maintainers sync it separately.
+Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+---
+ arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+ drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+ drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+ drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+ drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+ drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+ drivers/scsi/atp870u.c                                | 2 +-
+ drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+ fs/jbd2/transaction.c                                 | 2 +-
+ fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+ include/linux/i2c-atr.h                               | 2 +-
+ include/linux/time64.h                                | 2 +-
+ include/uapi/linux/elf.h                              | 2 +-
+ lib/rcuref.c                                          | 2 +-
+ 18 files changed, 22 insertions(+), 22 deletions(-)
 
-
-Yes, that interleaving is possible if
-H_ADD_LOGICAL_LAN_BUFFERS_QUEUE returns H_FUNCTION after probe has
-enabled multi-queue mode, and more than one replenish path queues the
-reset work.
-
-That condition should not happen on PowerVM. Once the partition uses
-multi-queue, PowerVM blocks migration to a host without multi-queue
-support, so the MQ buffer-add hcall should not disappear underneath the
-driver. If firmware did return H_FUNCTION anyway, the failure mode here
-is repeated resets, not memory corruption or data corruption.
-
-The state machine can still be tightened: stop the pool loop once
-mq_hfunc is set, schedule the reset only on the false-to-true
-transition, and make the give-up decision after dev_close() has stopped
-NAPI. I can send that as a follow-up.
-
-
-Thanks,
-
-Mingming
+diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+index ab2a80e59011..dac0ce89b4af 100644
+--- a/arch/powerpc/mm/book3s64/hash_native.c
++++ b/arch/powerpc/mm/book3s64/hash_native.c
+@@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+ 	 * We need 14 to 65 bits of va for a tlibe of 4K page
+ 	 * With vpn we ignore the lower VPN_SHIFT bits already.
+ 	 * And top two bits are already ignored because we can
+-	 * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
++	 * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+ 	 * of 12.
+ 	 */
+ 	va = vpn << VPN_SHIFT;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+index f8ad4688c58f..a196f37b549a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+@@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+  * Ensure that the VCPU BO has a 32-bit GPU address,
+  * or return an error code when that isn't possible.
+  *
+- * To accomodate that, we put GART to the LOW address range
++ * To accommodate that, we put GART to the LOW address range
+  * and reserve some GART pages where we map the VCPU BO,
+  * so that it gets a 32-bit address.
+  *
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+index 72fc28feefb2..ff2da754ff40 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+@@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+ 	cw4.region.top = cw4.region.base + mail_fb->size;
+ 
+ 	/**
+-	 * Doubled the mailbox region to accomodate inbox and outbox.
++	 * Doubled the mailbox region to accommodate inbox and outbox.
+ 	 * Note: Currently, currently total mailbox size is 16KB. It is split
+ 	 * equally into 8KB between inbox and outbox. If this config is
+ 	 * changed, then uncached base address configuration of outbox1
+diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+index 54880e5d5256..6cd95f87ca3f 100644
+--- a/drivers/gpu/drm/tegra/hdmi.c
++++ b/drivers/gpu/drm/tegra/hdmi.c
+@@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+ 
+ 	/*
+ 	 * Tegra30 and later use a slightly modified version of the register
+-	 * layout to accomodate for changes related to supporting HDA as the
++	 * layout to accommodate for changes related to supporting HDA as the
+ 	 * audio input source for HDMI. The source select field has moved to
+ 	 * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+ 	 * per block fields remain in the AUDIO_CNTRL0 register.
+diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+index 3ffa672ca29f..8e5a7756f8ab 100644
+--- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
++++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+@@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+ {
+ 	struct pgcache *pgcache = NULL;
+ 
+-	/* Check if request can be accomodated in previous allocated page.
++	/* Check if request can be accommodated in previous allocated page.
+ 	 * But in XDP mode only one buffer per page is permitted.
+ 	 */
+ 	if (!rbdr->is_xdp && nic->rb_page &&
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+index fa4ea1258d29..3ff613f6d3c9 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+@@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+ 	/* If programmable channels are present then configure
+ 	 * channels such that all channel numbers are contiguous
+ 	 * leaving no holes. This way the new CPT channels can be
+-	 * accomodated. The order of channel numbers assigned is
++	 * accommodated. The order of channel numbers assigned is
+ 	 * LBK, SDP, CGX and CPT. Also the base channel number
+ 	 * of a block must be multiple of number of channels
+ 	 * of the block.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+index 199723d5ec94..5505bb0a8c72 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+@@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+ 		return 0;
+ 	}
+ 
+-	/* Get free SCHQ count and check if request can be accomodated */
++	/* Get free SCHQ count and check if request can be accommodated */
+ 	if (hw->cap.nix_fixed_txschq_mapping) {
+ 		nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+ 		schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+@@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+ 	mutex_lock(&rvu->rsrc_lock);
+ 
+ 	/* Check if request is valid as per HW capabilities
+-	 * and can be accomodated.
++	 * and can be accommodated.
+ 	 */
+ 	for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+ 		rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+index 7fadd0e1329c..0124d1ea09f0 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+@@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in hprio zone then
+ 	 *      search range: ref_entry to end.
+ 	 * - If reference entry is in hprio zone and if
+-	 *   request can be accomodated in non-hprio zone then
++	 *   request can be accommodated in non-hprio zone then
+ 	 *      search range: 'start of middle zone' to 'end'
+ 	 * - else search in reverse, so that less number of hprio
+ 	 *   zone entries are allocated.
+@@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in lprio zone then
+ 	 *      search range: 0 to ref_entry.
+ 	 * - If reference entry is in lprio zone and if
+-	 *   request can be accomodated in middle zone then
++	 *   request can be accommodated in middle zone then
+ 	 *      search range: 'hprio_end' to 'lprio_start'
+ 	 */
+ 
+@@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+ 	hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+ 	fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+ 
+-	/* Check if request can be accomodated in the middle zone */
++	/* Check if request can be accommodated in the middle zone */
+ 	if (fcnt > req->count) {
+ 		start = mcam->hprio_end;
+ 		end = mcam->lprio_start;
+diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+index b81b0aa460d2..0d91f4f36298 100644
+--- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
++++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+@@ -6861,7 +6861,7 @@
+ /***********************************/
+ /* MC_CMD_CLP
+  * Perform a CLP related operation, see SF-110495-PS for details of CLP
+- * processing. This command has been extended to accomodate the requirements of
++ * processing. This command has been extended to accommodate the requirements of
+  * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+  * SF-120509-TC and SF-117282-PS.
+  */
+diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+index ecbe864b0797..061ee3e2a8ca 100644
+--- a/drivers/net/wireless/marvell/mwifiex/pcie.c
++++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+@@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+  * are filled with payload length and payload type. Then this payload
+  * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+  * Download ready interrupt to FW is deffered if Tx ring is not full and
+- * additional payload can be accomodated.
++ * additional payload can be accommodated.
+  * Caller must ensure tx_param parameter to this function is not NULL.
+  */
+ static int
+diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+index c608d22ad2c6..ed00d3625467 100644
+--- a/drivers/scsi/atp870u.c
++++ b/drivers/scsi/atp870u.c
+@@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
+ 			}
+ 	while (1) {
+ 	/*
+-	 * The funny division into multiple delays is to accomodate
++	 * The funny division into multiple delays is to accommodate
+ 	 * arches like ARM where udelay() multiplies its argument by
+ 	 * a large number to initialize a loop counter.  To avoid
+ 	 * overflow, the maximum supported udelay is 2000 microseconds.
+diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+index 88bae1166a24..62e85531a3ce 100644
+--- a/drivers/scsi/qla2xxx/qla_iocb.c
++++ b/drivers/scsi/qla2xxx/qla_iocb.c
+@@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+@@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+ 
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 85d84d909f78..505a65ac3970 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+  * Note: because j_state_lock may be dropped depending on the return
+  * value, we need to fake out sparse so ti doesn't complain about a
+  * locking imbalance.  Callers of add_transaction_credits will need to
+- * make a similar accomodation.
++ * make a similar accommodation.
+  */
+ static int add_transaction_credits(journal_t *journal, int blocks,
+ 				   int rsv_blocks)
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c289737366f..f3b76c1f87ef 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+  * I.e., kerberos is not supported to the DSes, so no pricipals.
+  *
+  * That means that one common function will suffice, but when
+- * principals are added, this should be split to accomodate
++ * principals are added, this should be split to accommodate
+  * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
+  */
+ static int
+diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+index b52a7b9ec536..3f4d5dca5394 100644
+--- a/include/linux/i2c-atr.h
++++ b/include/linux/i2c-atr.h
+@@ -24,7 +24,7 @@ struct i2c_atr;
+  * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+  *                    Mappings will only be added or removed as a result of
+  *                    devices being added or removed from a child bus.
+- *                    The ATR pool will have to be big enough to accomodate all
++ *                    The ATR pool will have to be big enough to accommodate all
+  *                    devices expected to be added to the child buses.
+  * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
+  */
+diff --git a/include/linux/time64.h b/include/linux/time64.h
+index 9934331c7b86..49f8f25e4644 100644
+--- a/include/linux/time64.h
++++ b/include/linux/time64.h
+@@ -36,7 +36,7 @@ struct itimerspec64 {
+  * Limits for settimeofday():
+  *
+  * To prevent setting the time close to the wraparound point time setting
+- * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
++ * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+  * should be really sufficient, which means the cutoff is 2232. At that
+  * point the cutoff is just a small part of the larger problem.
+  */
+diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+index ee30dcd80901..91995dbd3ad3 100644
+--- a/include/uapi/linux/elf.h
++++ b/include/uapi/linux/elf.h
+@@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+ #define NT_AUXV		6
+ /*
+  * Note to userspace developers: size of NT_SIGINFO note may increase
+- * in the future to accomodate more fields, don't assume it is fixed!
++ * in the future to accommodate more fields, don't assume it is fixed!
+  */
+ #define NN_SIGINFO      "CORE"
+ #define NT_SIGINFO      0x53494749
+diff --git a/lib/rcuref.c b/lib/rcuref.c
+index 5bd726b71e39..6e7aa8dea2c3 100644
+--- a/lib/rcuref.c
++++ b/lib/rcuref.c
+@@ -147,7 +147,7 @@
+  * All reference count increment/decrement operations are unconditional and
+  * only verified after the fact. This optimizes for the good case and takes
+  * the occasional race vs. a dead or already saturated refcount into
+- * account. The saturation and dead zones are large enough to accomodate
++ * account. The saturation and dead zones are large enough to accommodate
+  * for that.
+  *
+  * Memory ordering
+-- 
+2.56.1
 
