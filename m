@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796685008;
-	b=p/JD8CycDHA9p8bOA8lcqOY2dM1nE4SUDpaNrBQT65oI+J+7DPW/yFzcHRya4/Qko7S4
-	 TDN1XaFjPMdAQO0FAQe1JCwYNyHqQ8VnhthKlcM/VzPiX7JrJMpRG84YrYqcrFrzNYfcX
-	 1tctO2i4MEC2UycGeJXjo8GVxAVxBVL0UYjYZuhx1DM1xn97BiM/bIlhC4xhVFptC8poT
-	 YtfQDrdBblZagVvQZ/r4JQLhxhXe/UaUPF6P/vAsjrMU83UxGdaTg1orhzaGyDGkFB8Ds
-	 +0u3FgbpDxsE2bsrKldQao8Eji2LjQp6+RWC6xmhUQ/+IBt7tlCVKNOAGsFeQvCeJgg==
+	t=1796685038;
+	b=3lpsRk5mgO0IXTAagHPtP1v5ZF/7TJNLiwSt7FQyD1ga4G1HuevMVCcbttdWJjOdNxUs
+	 iEgJYsaHj+H5Z6V0ig4uk/z/9CkRtzxQJk5TfOeNpwgVDMXb46ky+24WfxefQ3yRN2nWs
+	 rmKxTUEc0BYMOR33ERyNAOO0jK/gsk2UZMvTYFgulDJqNYl+011SuOUPljIc6PnuRo8vf
+	 wcj+7m8+HUNf/P2gXg8gg/2EfMFyi9r8/B7SEVu5y1c8IodS4Cvudmn/zmQWcSYsXS9cC
+	 pPGxBfawAuVHGJ+IPaDY8JnI72UQYoLrwteKIZK86r1wfxhsAzjZyjwq9kv9Gn9P+lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
 	 Content-Type;
-	bh=f8iLMjbqr31rVRw+D4vYPVvUxdph/qI3zDhrylbekZU=;
-	b=lNyor8tWwCss6YRmdX4vUYCILK8MS8BUZjfiAO4hbODHQmoWC2n5gTUeNSUyREKHyEI4
-	 xG+ki+cwp0SYKzFF+awyMiRIAeR8IMiHiGPiqzFGaXsgkOqPMCt3KVXTz9NfmT+ZEpXVR
-	 v3baL/YeIYkARaqki8X8bTUsC6ULmid3JSaNaouUInC6/mCMsrsFotKuLjJSk0RdzVZoJ
-	 vfMQH+v9s6QDmk1YTFftJdXhKs6DQS4HOw2dr9E8FdNV6CBey6QzcRxkbGM2obJrBPQtV
-	 0kr+AqpuTB/gdSbEfSjiN3h+XUMIIViTh1nWpKk9cqeQxJynvwnXwxo9CBD0133Gm2g==
+	bh=xhy9yxMRDWHb8bObzt4hzp6XPYSzn7VbPT2f0Ds1/7U=;
+	b=h6IDHCpA2nUqK8on5y5wvIUV9a5TZEk6OcacSaY/IuKOv5YjAEbRcG9j6t2xeXFGYfnt
+	 PTsIX/vkm3H4fBSXWYPQdYZLMZLVMz56+eA8toigYBdfv2v8cUApfgG/cjSNIWhhi8Vhn
+	 hCiTMOqd9HQ7IBH54sueGNZ/SUUoft8BS3jxyv4xetY5E77FsJ7DwqcRAq1G5KG4HnisF
+	 z1Mru1MY02Cx6BksTgzG2siiB/Gbkac9sD4crvgvGG/JupMhCvoqcWWaP6SSIiSEfjJUy
+	 9BvWQ0ohXKaxsoBmJFHZBEp057V5WdImZDB/UvPRTz7Tm/59zflm73hHNt3hRl4XxWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EE/Xjq1w";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVEz3WZE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF4A606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF4A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF22606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 23:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF22606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EE/Xjq1w
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso4974347a12.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 15:10:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796685007; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVEz3WZE
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so5540395a12.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 15:10:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796685036; cv=none;
         d=google.com; s=arc-20260327;
-        b=ajWOMEQPLXiWjqyxK5oJMoJF/NhUtasMYoXh9rs1GdTnGKwlWGq4ZXpTnqmaTL7svR
-         s6C68HUaCq48sF81N7UIiZ7SubMqOtu1SkyPqUGoqQNFJtNV1jQ8p7/BjU4OiFw5q+wx
-         5bDNZXILKCe6dYyghV2XqQnUU7o3uSpVdEC4Db1CT1PGG7yzrUuOVu9rLAcpliMcFJIh
-         OVBUoaCdA0eOLE7cfngiIyiNJRWUvnjwWohyiiRAbCPItIi3QN6KNJY5CGsPJlst8JLf
-         3suQwgMmTAhkG6nlcvkgtGbZhzYcGnHRxALbVkcq8LeLvwZoG63kgeckW+/bIgrSMKqr
-         FLnw==
+        b=Pw8Tvd3f+D1UTK9gyMJpTrUBPp2tAIu9YfF8QnXwWIAsc9mubc1jhGPXYhCDYOJ267
+         Hyj5jEpsyQsUzAS5EuLf2AwmN8IuzZsY2Feujl0UhbD1nABWxWtFZ/MfFDZTCsQY78n2
+         1+oNmGL9iSzmYROfpVxNiHko7DkSzVuzcGuP160ooDDutcf/B02TIzYJpvuFEsXkIi+I
+         yOaxU4/6YUEA05+ekAExD7zgFxi5XrformAjYcjQKQy9Olwo2MylK+bV9gQIuFrwpxwM
+         xfceQiuaUWZ4uttxZ3D6rHWSOdfchBdSDt+aCfobkKhsSjhEjP+KWarOWrGf1xl8ecyo
+         Nufg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=f8iLMjbqr31rVRw+D4vYPVvUxdph/qI3zDhrylbekZU=;
-        fh=wsCjizNylWq1Ss6/SYbCKC+evkN5+a6sh0Vj2UHzfm8=;
-        b=PnLKAOpOsu4Ga4D9HAc7wdPYr4cqjawaXAfW3ZwpDKyo+2CGJVQ7TeRjnRYy58hOGb
-         2kvEfqSjiOuBJrg4+wUF66Qg58xsu0gRphc4/oRHAu1avxR7e2HiU23OfXd1vDaEgGfP
-         99Ds5GZHY+9pYXXzsMoDDQicj+puwuLKlPiPO7+MTg+h/Tzl5abefRGBwASRRWI9RezW
-         /KRhTR1rMQ4s3sxJFrYTouupLNARK5QL8Gft8cSubIi14gEg7R6PKpvpZ1vycPnbrrOq
-         4YNfEkaH+oO455SLlXDyu5gwKGquVgY8g4vrYXXu3R1KB+iRdVo5kJOS/2SCkBBzv705
-         HZ1w==;
+        bh=xhy9yxMRDWHb8bObzt4hzp6XPYSzn7VbPT2f0Ds1/7U=;
+        fh=yOdh6q0szzb2c5Y8oJ7MC08Ju7UtvSCKeK/fbkQIY0I=;
+        b=XfXT8Vq/J1iydMieUdem6nwvWEq/D8f7KIq3pEjAHvCVikJPVJKzsnInXPB+2JbV3i
+         uYY+oaSXOGe1lqLgYyJt9vLNCDdCWLcEeA9Tf4p5kVOzUyYKlLM7bgGW5U96Pwru8tnv
+         3cgUdFYmU9anmSZrSa40//BZm+QMvLuPUAtRIUH5hloACY57EANbVtBv+fw05HSW2SV5
+         Ap+U0zLHM9FC1YRiV59TcEvRWpC9JzVp5LkyumbJJ+/hdTp8bKx0jVYX0ZjzapSThezA
+         s07yecH392IYOLXzorGdwOZpGqoDRRAD33Ka9q4zYsW7zU0Zq1Rmxq9HWSoVSZNNPTr9
+         1sxA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796685007; x=1797289807; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796685036; x=1797289836; darn=vger.kernel.org;
         h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=f8iLMjbqr31rVRw+D4vYPVvUxdph/qI3zDhrylbekZU=;
-        b=EE/Xjq1wZ44BJXzt0u/3KpObYMRkMgs92gD1dpmOinDps0ZC1P4y6WACk31vxJfeBj
-         RdU+gILRcepPOPBWd7NlKm4Gegkov+UA90g+MCCr2apG15VssNFlklhyPcp9tDOBmpxt
-         L7W8NJOyAyb8bCWO8By8IFMOMqu55ECtKk7FwahWRMu4asDjOjR5kkO1m59NBlXiWFG6
-         BXUKZB1bqVBq4T5cap83f1/ERNWRB2wt1nZNvz+QsDawMoL5yu2ACBixm5GmhmsZZOyd
-         2ECh92/ehZksN0QodwXv8fLWq2Ez7mUI/GBZFi2xLaxwUu5HhFWm3wtnCoD8IPzpfu0H
-         UtjQ==
+        bh=xhy9yxMRDWHb8bObzt4hzp6XPYSzn7VbPT2f0Ds1/7U=;
+        b=nVEz3WZE+Fg4hMo1ac0b5tsbbpvE825c4xIZ5Hev/TPpmZh8vkLnlsLeu/dG2O6Yle
+         woCjKUqpPun7oIHn6sZhpEJ1u+s4j5uemi9mMIXU1PM/InA/AkYorF2eq26QcuW0oDtt
+         XewXKvD1syMvYJxRSiVVKcXVB8WZVT+G/edOTiMA1B1Cd2ZBIGZDgsfsqQCYxZHEC36E
+         3POuBXs85xEEQmFgra4p/2srv+Nuh7IX/QTKBAlKZN7YL9XH6rLNijaS/77WHZ5RZ5UY
+         wHD485BludFh4s+u9uZDjINH2bRUYu7qXv13ocFuSKWIJgwU5FUWRfvaeZv05uhUz1dB
+         /GdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685007; x=1797289807;
+        d=1e100.net; s=20260707; t=1796685036; x=1797289836;
         h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f8iLMjbqr31rVRw+D4vYPVvUxdph/qI3zDhrylbekZU=;
-        b=GM4ML+2DiGk0kMKcRR8rBe8vTaueITa8mRyg1tnJuvDZJ44o1C8RH81Yk+VntymMqA
-         vZgTD0760ilVVWwKRXsisme8O4l6VGL2JPnmQR1tRTEI9LbnpAwyYvSDkOss1EoI4Fxb
-         WDOKCO/LnY9PaeuY8q7XykmJju0hu11ZPFZWsXRaLnckFcJFGkxNALX9ndZP4rXpclWU
-         HbtTsKAaij0A9r1tOFeCZimMOvwmLToxqNuNi4qm+oE0HZ9qjzlKbz2WlV0MYhTAIz8G
-         szYEheBYghrayIU3fb4d6jImoTsC2GLBNvlnUqE6yZqpBoJldNq44FoVF12AN8xmXMvE
-         Vi+A==
-X-Forwarded-Encrypted: i=1; AL+hErEE/3rXLvdaAzav6/n7+SXFUE27psXh0HiZm0wDvM7EYkPP5ZxTedrATd4cth7OGZCb7gK6b5A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsMDlCmaz+XEAUiI9krzG7XgnXjfjqT5gD0oCHrOe1qgXSRqR0
-	ur2QXsqaEeQ4u5qSJGlEp21ryEEmOCY2IVmRVsUA7C0r81tt7gcMbftbIC2TFyA0vsuOjSIX9q7
-	5C3a/mKLh1rjTYTddO4U1uw2L2tNy7eM=
-X-Gm-Gg: AZFdTZcfdItcWCymarw+2ZVBBAJq/L7W5L0/uVAC7Qg3yUv9tOGqSmSXxcs/IfsHiEM
-	9wb4awd89An/8GzRpDhzuWrhj36alR+UIDW01NnLYNKiSJuY64yhFbtAHy4JIOM/4Wmcplh8AXm
-	umsjmp5ttD0exPgCTx4Oh6yYhyFECzpVYIPW1PlnKtjHdFKtObfOolLuGQDDvNaNyD+k8v4OYi/
-	5FBBhZt8KKKY3rqx+mmUlWQMdJytPkIUX4CcMwVlj9PNN/6q5dwNn7EoiL+PpzphZ+ivCAvbS9p
-	8NgPHjbWmn9tecpFJiaKhzaI60NsX89abQsfZK5uOq6MgS7tFvS2dv2Cq6Z1zr1cNtj2OEzmxY/
-	0ll7NWPC4USXykrJXT35Trf0Y2PHYeFDfjlM85WuvOuoETsG0vx/gg6hC7IjYJ5GVYJPy4/m1LK
-	ScS+QnFiMdRdQ5L35rUh7RD9yjy3hqv86KE1yM8Ip6ZC8W3Iiy
-X-Received: by 2002:a05:6402:c9e3:b0:6bd:2fdd:4d0b with SMTP id
- 4fb4d7f45d1cf-6bd2fdd4ed3mr2571414a12.42.1796685006812; Mon, 07 Dec 2026
- 15:10:06 -0800 (PST)
+        bh=xhy9yxMRDWHb8bObzt4hzp6XPYSzn7VbPT2f0Ds1/7U=;
+        b=fgp3gpA/niiXNHpm7skXZ04C7UmjNlGuzQLdq1sdlk42TrOpqJx7QXN/WQjTJqBFVw
+         JGiAX0A4SAq6k0NpPv3fuXA+b3RLYa/GysJh2mOtGRFrhKd+RYu7UsjGnllXjeKbLJTX
+         WotiiYZlQbEEMt0hAmNR7qdbEQYNWuZIxa6xb5zycgqtLU9bPWeT2C84nghlvgnaDLW5
+         xlFz7T/2zPLDC3D2LwWxVF8J/8gAbGQ2dvVwUu055/lyy06PQwksfBy52VpO+jNCSt6h
+         1Rokmhc9A6gjkuXpn0nRF+uWe6sJ6s+py8wbdGXwragUAtdG8OaWk8R2ISV7Q5iKTVr6
+         m7wA==
+X-Forwarded-Encrypted: i=1; AL+hErGKzf++VFjo6sR+1/haS0a4urBW/TOFWlkOhV+HF10WKFQUHaUsXKtf9vWVE0cZF73ZJUNFUdk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECK+wPg/9mZ7VFUywDpiD34b8v1ayR00UDZ2dC3X3264DBE3vd
+	clIefWzSwFC5x/Axr+uQjUSIjHa7H/gd3gMYf1Cqb9xWi5GjRPWMeoRx5sKTihvLFvnoOBlldvO
+	rD1KROcsgrB0GFjNodOTVLqNEYvB6Fws=
+X-Gm-Gg: AZFdTZfTEpFDj+k8D5bi1sCHk5dlJT9Rd0ZNq34CDm5N6s+aWV4+jeCU9PLDQb1NIIY
+	U+a9gL0R5iwtvvKJIKtEgb/D1gCW38DbaiBcuTq8G6gj+J+LFHFHB3tk4ONC010TO+a+7eGLCru
+	F7GCp3+6yx/NH0IlCce9eZbZ2LCT8tMW+hjs8dL1Herf8sy6lSkW+qoRk4TzHHIEFyrfu42j91x
+	l3ntJx/HgSl6S6ftdZFkuLQwm0D5E7C7UF4ftqXMgkq52W4NaIYGIDZYxM84Dcg/zsBTtbdYdp4
+	B/TU/RD1muMm6froFyY3Te5iqtZk8QV8kgD/j5lJfrojAXtAf/Zho1KXhoKBi4cjHIm2IRtNm3P
+	2rGDQrgrWwD846yU8d0OQsVOihRz6n7o0iG+7JQYLPOl7gUgm4XcIYKDPlIshhIckHPZbSHJwUM
+	mPDS+IsxYqn+hYjBgaODjSGbdkNvdsb6KDASV2+C4d52CC2rOp
+X-Received: by 2002:a05:6402:5410:b0:6bc:a8dc:54d9 with SMTP id
+ 4fb4d7f45d1cf-6bcc192c276mr6726863a12.22.1796685035890; Mon, 07 Dec 2026
+ 15:10:35 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,11 +103,11 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Herman Semenoff <germanaizek0@gmail.com>
-Date: Tue, 8 Dec 2026 02:10:30 +0300
-X-Gm-Features: Aa3M54rS5_Nnzogjf7wg0-rbDVgFbWtQJx3xl03qiPXHPMiU0S7i0suZG0RPPXs
-Message-ID: <CAMnMt5bpp4MrjVDkCiVE=hsKqkJAfynRFNweWCNDuCrrcz3z8A@mail.gmail.com>
-Subject: [PATCH v2 3/6] netxen_nic: order RX/TX descriptor reads with
- READ_ONCE() and dma_rmb()
+Date: Tue, 8 Dec 2026 02:10:59 +0300
+X-Gm-Features: Aa3M54r9z3myaLTCKs-boRzyl-rJrZVeD6QHQ5CWpgR1hNMkCWSrzuyqnrkhtJQ
+Message-ID: <CAMnMt5Zj5JFp9vw=1iWAGpa9K_jX2g9JqGPqC6GRftOKkTDeJA@mail.gmail.com>
+Subject: [PATCH v2 4/6] netxen_nic: separate TX and RX stats onto distinct
+ cache lines
 To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
 	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
@@ -116,67 +116,42 @@ To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-From 68671e8b71f62e6d82009d098bf1764b7fd3d8d3 Mon Sep 17 00:00:00 2001
+From c0914785a404a28e8bbb61426b46504f5d8f71c6 Mon Sep 17 00:00:00 2001
 From: Herman Semenoff <GermanAizek@yandex.ru>
-Date: Mon, 7 Dec 2026 17:20:16 +0300
-Subject: [PATCH v2 3/6] netxen_nic: order RX/TX descriptor reads with
- READ_ONCE() and dma_rmb()
+Date: Mon, 7 Dec 2026 17:20:34 +0300
+Subject: [PATCH v2 4/6] netxen_nic: separate TX and RX stats onto distinct
+ cache lines
 
-Use READ_ONCE() when polling device-written RX status descriptors and
-TX hw_consumer indices, and issue dma_rmb() before reading the rest of
-the descriptor or freeing completed TX buffers.
-
-Only execute dma_rmb() in netxen_process_cmd_ring() when there are
-actually TX completions to process (sw_consumer != hw_consumer),
-avoiding the barrier on the common RX-only interrupt path.
+Group TX counters together and place RX counters on a separate cache
+line using ____cacheline_aligned in struct netxen_adapter_stats to
+avoid false sharing between ndo_start_xmit() and NAPI polling.
 
 Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 ---
- drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/qlogic/netxen/netxen_nic.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index ab5e6f2a33fa..f8414c2e2db0 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -1703,11 +1703,12 @@ netxen_process_rcv_ring(struct
-nx_host_sds_ring *sds_ring, int max)
+diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+index a8100bf19108..839c2ce1eab9 100644
+--- a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
++++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+@@ -593,13 +593,14 @@ struct netxen_hardware_context {
+ struct netxen_adapter_stats {
+  u64  xmitcalled;
+  u64  xmitfinished;
+- u64  rxdropped;
+  u64  txdropped;
++ u64  txbytes;
++ /* RX counters are written from NAPI, TX counters from ndo_start_xmit. */
++ u64  rxdropped ____cacheline_aligned;
+  u64  csummed;
+  u64  rx_pkts;
+  u64  lro_pkts;
+  u64  rxbytes;
+- u64  txbytes;
+ };
 
-  while (count < max) {
-  desc = &sds_ring->desc_head[consumer];
-- sts_data0 = le64_to_cpu(desc->status_desc_data[0]);
-+ sts_data0 = le64_to_cpu(READ_ONCE(desc->status_desc_data[0]));
-
-  if (!(sts_data0 & STATUS_OWNER_HOST))
-  break;
-
-+ dma_rmb();
-  prefetch(&sds_ring->desc_head[get_next_index(consumer,
-      sds_ring->num_desc)]);
-
-@@ -1799,7 +1800,10 @@ int netxen_process_cmd_ring(struct
-netxen_adapter *adapter, int budget)
-  return 1;
-
-  sw_consumer = tx_ring->sw_consumer;
-- hw_consumer = le32_to_cpu(*(tx_ring->hw_consumer));
-+ hw_consumer = le32_to_cpu(READ_ONCE(*tx_ring->hw_consumer));
-+
-+ if (sw_consumer != hw_consumer)
-+ dma_rmb();
-
-  while (sw_consumer != hw_consumer) {
-  buffer = &tx_ring->cmd_buf_arr[sw_consumer];
-@@ -1853,7 +1857,7 @@ int netxen_process_cmd_ring(struct
-netxen_adapter *adapter, int budget)
-  * There is still a possible race condition and the host could miss an
-  * interrupt. The card has to take care of this.
-  */
-- hw_consumer = le32_to_cpu(*(tx_ring->hw_consumer));
-+ hw_consumer = le32_to_cpu(READ_ONCE(*tx_ring->hw_consumer));
-  done = (sw_consumer == hw_consumer);
-  spin_unlock_bh(&adapter->tx_clean_lock);
-
+ /*
 -- 
 2.55.0
