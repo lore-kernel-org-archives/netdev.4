@@ -1,89 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670846;
-	b=XM2Vb6R45UwciQX0wqMK2jpDqYJoo0HLLFVSxKd+FXeffs9BB9fLy2ndB8HlWaqhgEjW
-	 o5CpKiiRp4Tvi8WbcbQzbbLtbdoCIGcw79Wcn4fTzPazcNPWgRvIJHR3qDQNLkyk7Vv3k
-	 PNRVKouNUht0bGv76TmKtwi5YxpMfRufp5J2EgRbgLFQRtldDH7ww12B7cq3exdatUYrU
-	 V125gIMPls9vPd5pI7KE0y267nGMS7lnOYzFGZlVxUUNGfBQUrx5nPM7inqwC74ejmMWU
-	 scY5jTN4N74lF+aF2njTg9adk1iC+EA82zzTIX+xjTN3zMwkd4fSwKuoVAnOgOlsccA==
+	t=1796671013;
+	b=yukGlNxXVzgxLueXWCojjD2SF4hDXTvIbmzoAnQh9t7B/CGojS+QBVuvQsOXR1I6zYh3
+	 0NtAhIvuxlwWRsEmvm3BlARJGfl+he3w/QK3ukrX8NuG260F3rTMGBVAlO+yMqgA1a2m1
+	 q4bC1OH8ujdcC/o0ggW1I8JweiOkzbKbG9ED4sdLZxUeWXIhPj5+SXrji7+hsJffHFg//
+	 XIW/boi8FC8Ne4tRcUmlHj9RVDGwSEPyif7dZHx0EtdiYBMXx0y3gsZHzllAmaShsGhYm
+	 sVAH3C6BWnqy/5YAKmGghaOxwX0omcACRuapC8db5LXmhwx1ZBtlBu/NNgUYXuMATjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7MBr7Hql91Tje6RrElNF5lvHqNs5qpgZXK4nmxPuJsA=;
-	b=APigK0JumNgBqhADAc7gnJ+JXr0UTvoMwf1LA23dkBWm8/79bNsct088OEJMxJUNx55o
-	 W64k0IkwkZ5a8ZUgx0ocnlNA/37GM5Dqm+nTSUaNNe0w83nRdVOnbsptJuIR7KpIAGVtA
-	 bV1+ePXIp6lriE7/2cQQ7eEBsQQ7JQXojwwz/FvOGUL1N/7/T4FIk2jnBVq8wKzd4ar43
-	 lbDbFBBpT+A3QQynhf/M1JMqvVskzic7QF3KWqC8+dBjgwyhfGP2sjVM9wV+hqNBbjq3f
-	 RzXBfkrUqy5ui2cMfz/Ndd1C4GF0PPhLcGo+MABrDco82IvnKnYhUa0lalwcRxXr/WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671013;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=GORp6FiGFtFyTaho4SmCNVR3qMSSVDprEYulKGb2a7I=;
+	b=Cw0oH+Y09dhL7q2rgPf3eWdr3i5/f40mZy5RZJ5/Ol8g3ZRndDiOG6Zuwj37TUFJ0SB+
+	 r0dYHVqbPkyu3truEKYXCv8nLGTVUFyTBUAskNpUhoxonI/NPqYYnzIh/ib2WFq4hKnhT
+	 S/ib87KBN8bsbn9RJAU/srHsTfbX102m4GuxAXVc/UNLvp6OQC2VMSfBQh0AtrmM8IVY9
+	 QldTuE1iocIrV331YusLjVvJ3hu5WASDtTn758K3tk/6MUskz3dBVEXvv9lEDGAoOXU33
+	 BtQ50J4KuiVH+m8qBl6jCFa5pv6bw5FIkVyA2iAbglkTTWX91T7+A7/0Ocu++WlDnzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irkbWdwV;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dIY+lP4U;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C3F606A68B
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C3F606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622B8606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irkbWdwV
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-85a5455bd3cso1946113a34.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:14:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796670845; x=1797275645; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7MBr7Hql91Tje6RrElNF5lvHqNs5qpgZXK4nmxPuJsA=;
-        b=irkbWdwVW3UHT295tv7BiiQsXu2KcT7j61y27OPkWMpK4KFbIBzlFmXeR4b1QRUXhj
-         bEX3MMoWZ7IcbPc/0IrpLo148IBw4pyxheHKkxXsNEQ3HG/0mY6VJojVLw/OIC1BUChH
-         gvSCcDBbcvyYyowdiTasYKHSNaCSKl6a8QF5vwrHZXuSQFTkuKCYly3tTW/ALadCZ0b8
-         W18vVOVpUh3JmFWqKqNJ/ir6w3bZ92tyUTl/KDmKUGXSCvpzmzSK1C2AZhfmSEAoQISY
-         XiIcB6j7K4EyiiTNEX0E2L3lh1HEH/fM+nFla1w2/s4TQNjkp5xxgUPS1/BOenImprz1
-         Z7KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670845; x=1797275645;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7MBr7Hql91Tje6RrElNF5lvHqNs5qpgZXK4nmxPuJsA=;
-        b=Hw1ML8wF3otAdJm37REFjcFojVaqhztpdacaBRrT0AnbZUmIYR+x4wItLGmNRznmWB
-         uciaJybu/JOmTuRhXci2GAR2n6V35Z9RkjT1vOxDN04WQ5yBaTr6gKY/061svMYV6X5w
-         FPsgDY8yhZlSVH4QvdLPqUswgQwBOEaRdCGEgTYx+Cwjiu2ku5+1XLt/xmWicRK8U6Iy
-         YruoorwFYh4cc97ecICAcVu7o9Oz6XRGJ/FkPXF+Dy+yBzxHe27E80IPv34NqcvAJkKU
-         OJ7qPXuuualo9aTsiogXc9MiDBjAV0bIItMsR04B26tQEVLXaoUu5lR3mGUVjNkfc9ai
-         a6qg==
-X-Gm-Message-State: APuU4Z91GhMyx6NRN8gPUMWutM3E3LPv1GpNGt6spwhyj+i9aB9MEor1
-	FF+GAd9EHidNzGQ2FAwuekjwS9IfD3VNdANOaVhjxo3uxlA64IWauAhD
-X-Gm-Gg: AZFdTZcVGginYpfwEEgTkihXplcO7RaVj1ZKnswmiX4ezd9VM5RqD5K5cjjSPelDKPa
-	5+Ana5KanGjsjHyVeoQMlCsNoEgpQdyMMkA5b+u3K21K4XDaBxG1flSWUH2d0JtuEQF/POK7+mP
-	bdAOPB2V/IOZVDMKurTqmncIoHh71PVmJdAkgJRxdkCDD+QeOx7T3ziTPx+JAoT6xJi5xjTdnou
-	g3I9dncLS1T0r6236T17xneQ+BSbFN+Ud204eLwg+mQO9Tu0BQiLg9KaH3QCsxXEltgCaz4Vqrk
-	uJ/IPlogHpBRtpfDPmu9DT4PzFPRDynbcxgBnWsTC8fK+LxZ0kz1luAIbu7fxO7xhlBqRD/Jge5
-	f/NhKZ/faapFetkuj0UgF9CQy4gIwybo++EfdnPU11Mf/qpGFkEbiWKl5I5oMaQmbCqWSbWGMO5
-	EsuZcaNbcuJRMztAw5k8E8D3HWsOAw/LZci5xtc4MoPCVnpjfTqhifqhGGYEG/ViTtCQemNsCbi
-	HW2sxGVX2kTqsKorX8h4vlMF7phHp839Faf9scqBMYmOjUnXwR4vCYLnmqW+8Pl2kLRQKuttpDS
-	YNSBSm/YaypSmc/Du0vx9FLLFw2m6/BF+yXYQgvr9P7bq35sSWEP+WuWYTUzNibYm5//3cSyX/7
-	rMQrt5IKpyXVz8COr3JN+npWixZoz2fzi1svj/GU+UPU7AjI9/GKgyOh/3dDNT5C40XFM7qT5S4
-	xvpDUoDnTWZClwEx+Fs6mnqsC2BKG4qGSMJlhW5LmPA9tzj/jWInmgWZY=
-X-Received: by 2002:a05:6808:2396:b0:4b9:e88f:89dd with SMTP id 5614622812f47-57f207d6c9bmr9928219b6e.43.1796670845496;
-        Mon, 07 Dec 2026 11:14:05 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm7791944b6e.10.2026.12.07.11.14.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:14:05 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 12:12:30 -0700
-Subject: [PATCH net-next v5 6/6] net: stmmac: dwmac-sun8i: support ethtool
- rx-all
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dIY+lP4U
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B7GTtBa1933700;
+	Mon, 7 Dec 2026 11:16:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GORp6FiGFtF
+	yTaho4SmCNVR3qMSSVDprEYulKGb2a7I=; b=dIY+lP4UuuVVSthnLXAAF2hg514
+	dJfF/2KH7uCHlPOb/lIGDiPw8hEQ7dXqa1VnLt1WT72BQcVV4PgZYn7zMtye8ZjQ
+	StS4VhtQE8kYSWHuSAWqW6OtjHJdvF7w3diqiDDKxTlwGPLs3GjN1q568NhBPnUt
+	vM2vs/11CxFKCTtriAvG/RO49FS3kRXHdkcCsLNMWWgTiPv9msIKnEVwfHk/fv/+
+	ypUJHIMTY8D9YH+phh37tarBnD1yQbrXZcZg1Az5jZhmbf+fe/hU+LXn97vM6tKq
+	fUoEWeFgedncbKXW0Upugiu8i0QLgud5ToLxClFZ48ESZQNWZwlcaWdJtmg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jcf5dbywk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 07 Dec 2026 11:16:07 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
+ 2026 19:16:07 +0000
+Date: Mon, 7 Dec 2026 11:16:06 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+CC: <netdev-bot+sinfo@kernel.org>, <sgarzare@redhat.com>,
+        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <arseny.krasnov@kaspersky.com>
+Subject: Re: [PATCH net] vsock: avoid narrowing the receive queue length to
+ int
+Message-ID: <axcF9lQeP3CMkhe6@devvm29614.prn0.facebook.com>
+References: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+ <179640224249.3305.2809250812772533091@kernel.org>
+ <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,96 +78,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-sun8i-rxall-v1-v5-6-218cf8d99913@gmail.com>
-References: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
-In-Reply-To: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
-To: netdev@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- LABBE Corentin <clabbe.montjoie@gmail.com>, 
- Willem de Bruijn <willemb@google.com>, Nicolai Buchwitz <nbb@tipi-net.de>, 
- Ong Boon Leong <boon.leong.ong@intel.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
+X-Authority-Analysis: v=2.4 cv=RotQvymK c=1 sm=1 tr=0 ts=6b1705f8 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=wotx2eH62JlsNQ5pKuYA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NiBTYWx0ZWRfX996x0s1S4z1d
+ vAqUKjQ0iDAY4IKs7jba0qSLPTBcW7vj3i/MAhPh7ZVBaXUN52d2AVoDNph0pz+ERC7vGSAHfit
+ CDNYBkG6h0DuKLXpsMtNHmmgyLBpomxZgH0mmK22A4B7gUvpY3EghZcp8ud8cvfaxvCoqX9N3zQ
+ HiQ/1FRZkPAGbjJC3URZ4RvavGyEwrEcfOikCJhbOELFgg/6Qo4QooFtD9e257ouVP2xE0gEPEZ
+ hElWl+Kf8ZydJQ0OUdsud+8+/HgwmO9evovTetsuopfAz+2MLDigWOfiCYC5KfbKABlaM/ERn+l
+ hJgmmfFzSRGawPeXW4aVKoN0qfQeGxYXTLocwQ/xmFoIdp9ZAm6ejk4QuVCckUcbU4JU6SQ8SZj
+ nmUic4B/SoTDNBIHUuY1MTp5CEWOBpHX3rHyvBEcLO32SB/7QXP2PaJFe7SpwMS0ebrwbEobkFC
+ ZIpgarvU48qpAfeqydQ==
+X-Proofpoint-ORIG-GUID: qwbS74ILdTZOlLFv6SMOqilD0nCL0JUB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NiBTYWx0ZWRfX/asAIfe4g9xi
+ XXA1HE9UuGaOkcGxjnaX5+tKQTqZSHqI4GAb922Aja21p060Z5JoicG7EsTUaqjEApyIVTBIGf7
+ XHaoOfLeQBkpHBv0auTSseMSaiPhNjo=
+X-Proofpoint-GUID: qwbS74ILdTZOlLFv6SMOqilD0nCL0JUB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
 
-Allow packet captures to see complete frames that the sun8i MAC
-forwards with wire errors. Mark these frames, including runts, as
-errored with an unverified checksum so stmmac can deliver them when
-rx-all is enabled. Incomplete frames and DMA errors still require a
-drop.
+On Sat, Dec 05, 2026 at 01:39:16AM +0900, Ryosuke Iwahashi wrote:
+> I found this during an LLM-assisted review of the VSOCK code for
+> kernelCTF. With 2,147,549,184 bytes queued, a one-byte MSG_PEEK
+> returned -2147418112 on the unpatched hardened-v1-7.2-rc5 build and 1
+> with the patch applied.
+> 
 
-Set runt forwarding from the rx-all setting at initialization and
-update just that bit under the RX_CTL1 lock when the setting changes
-on a running interface. Keep error forwarding enabled in both modes so
-checksum failures still reach the stack.
+Would it be possible to add a test for this in vsock_test?
+Possibly an SIOCINQ test too?
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+[...]
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 5fac7284eb14..5ce312bc0ca8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -193,6 +193,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
- 
- /* Used in RX_CTL1*/
- #define EMAC_RX_MD		BIT(1)
-+#define EMAC_RX_RUNT_FRM	BIT(2)
- #define EMAC_RX_ERR_FRM		BIT(3)
- #define EMAC_RX_TH_MASK		GENMASK(5, 4)
- #define EMAC_RX_TH_32		0
-@@ -652,7 +653,16 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
- 	writel(v, ioaddr + EMAC_BASIC_CTL1);
- 
- 	/* Forward checksum failures to software before starting RX. */
--	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
-+	v = EMAC_RX_ERR_FRM;
-+	if (dev->features & NETIF_F_RXALL)
-+		v |= EMAC_RX_RUNT_FRM;
-+	writel(v, ioaddr + EMAC_RX_CTL1);
-+}
-+
-+static void sun8i_dwmac_set_rx_all(struct mac_device_info *hw, bool enable)
-+{
-+	sun8i_dwmac_update_rx_ctl1(hw, EMAC_RX_RUNT_FRM,
-+				   enable ? EMAC_RX_RUNT_FRM : 0);
- }
- 
- static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
-@@ -1084,6 +1094,7 @@ static const struct stmmac_ops sun8i_dwmac_ops = {
- 	.dump_regs = sun8i_dwmac_dump_mac_regs,
- 	.rx_ipc = sun8i_dwmac_rx_ipc,
- 	.set_filter = sun8i_dwmac_set_filter,
-+	.set_rx_all = sun8i_dwmac_set_rx_all,
- 	.flow_ctrl = sun8i_dwmac_flow_ctrl,
- 	.set_umac_addr = sun8i_dwmac_set_umac_addr,
- 	.get_umac_addr = sun8i_dwmac_get_umac_addr,
-@@ -1156,7 +1167,10 @@ static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *
- 	if (unlikely(runt || (status & wire_errors))) {
- 		if (runt && !(status & RDES0_LENGTH_ERROR))
- 			x->rx_length++;
--		return discard_frame;
-+		/* Keep a complete Ethernet header after stripping the FCS. */
-+		if (len < ETH_HLEN + ETH_FCS_LEN)
-+			return discard_frame;
-+		return rx_error_frame;
- 	}
- 
- 	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
-
--- 
-2.53.0
-
+Best,
+Bobby
