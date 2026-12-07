@@ -1,105 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796629645;
-	b=sG7qQUbsGgrlmZjrU0FBrAJml66axFw2sp/H2qv0TwkGO32DAEQajKFKI5IXKaedYYnQ
-	 2kF/R6z2q+quw9E89YPeSPCO7lO0/TibSlXVNB1KpQ7nayeEpBAZc9TaXTtSwyE6hMGNu
-	 iLak3R7B22UBn9Ci+dJDa2lVB18/U0rT19qxXPr4ux1VcBBMa1Oj9gHEo0EVx9Ryf8A5+
-	 1SDpDmD36RPimIDQNCyb3l40LP3tYbvY9dP6+PV20xUSCMgDAfAfGDbOP1JvqMxTkCIJ7
-	 tNDU8gN8w1nqbOdUEmvK49vcpi7ihD63nZcEWP+4GZf1t4fO9MRO8q0Sag4O/MVAzKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629645;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=;
-	b=vZl0OqEnolCluzMVnI+Wt+nDCSKTzbrLWXuM+ikGg4OIWRyc+9Jw+Ty7f7g5zpRvsTpD
-	 W7vu2e8weKCLCdRP4BNPzJ2xGcpuzj5VfGGI8lm0ZAM/WfmlEfsQ5UPIUtlIPP/hVwYcR
-	 GL6YdDA2nYCznyoAsmY0jejflwD6xxoMpG5ztTNa1hWGj3Xy1rDhH7SOlAb5YUCOjnajF
-	 jXax+mIRk5RlBiD+EqPqcLpv4BEvmsU1EgDtFSCjY37NDpySxpQvmFT4Av3Rwuf+kE4Mc
-	 TC7cszvLmZnjZ4KcN7OMbH0+xOiyZe4G054bWxTZryld4Z9aWYxSxgyFyIiYEL7zobw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oWCn6aEl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.5
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011005.outbound.protection.outlook.com [40.107.130.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629714;
+	b=olpX9cJgawE5Oil+F2r0djoKSrHHQN2tKm4CjvldNKW5nKezW91MXUh+nTJfDaMgMqXo
+	 klBjsRhwEh1VkR7m00FvSEUxb7gPH7PGwTTGwts6heaLvVxuJ9v63UIFpygSb9qEEO12V
+	 cXfW54coM8yvTW1YMWW0re77qX42WD8xTfpEz2WwSUtmRefiXbFEL+N+rHpSCbybN/bwE
+	 oHKtGeiNbgmPGIc0OU3Bnop9RK3lU/lOUZrUP4e4rFoh4/vyFUlaCjr8bB2+wLAfdatJi
+	 WYrWPS78e8IrkyPVyT0/FEHv7KhE85xNoYtM3ZzgZ6HETIzj64NUAEQlDMGgjqAzLyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629714;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=O0PXsHpr9ugTJSVxj7Ja7jr3y9aNSUofeWFrPY2smlY=;
+	b=Of2McgtLbqDYpvx6aaAFL8++KL0Nk0n80Aniq0l84dq6SkavSjzo1iOuE5nh1Nu2V0vN
+	 txRLwPAm0Jrv3UgIUA/Y7sshDD7QZOZNB2gak39sTPAGI5vcxJH4T2/4lEVHxGDccdl2k
+	 V9wexdyCMtfrQanIdNQcheM3o5L5jdJPAHf7VK999azMM4g3aJmg0M/yQs3ZcfDT2DIzR
+	 bdeGToITVcf2r/O7rS+SRLLmNzVXS9K/BBbaaBzkE3f2skC73Hmi0zqHygNC4PWhqJkJs
+	 oFDtKz8pSLmIDst5zd/XsZVgJ+srAXUIgdrUQ47216GWezfKIVFHh7fRICuOb3Mn4uQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0HAnCj2M;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0329606A334
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0329606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1A7606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:48:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oWCn6aEl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YZie0sAS2Xui1IgjE4yUhml+5aGTQaSMn4Q+V1COAoqVvbA4ZNvB2p67NdMXXWJWQC8IYfUek/K24qtgETi7Ty0iHler45P+VSmeJYF0rIHZhl0nus+NE9yQepCgvF07UHybyoIqDBjhqtNmpIGRpYSE3oouvjuUZnJEEBoyJcpa+a1hcdh1FWBJqbA2oumaupA+ug2nu4B44pjS5li0/xX4Q0sL/suFG6/n48V9QCpGmHVCK8k76nQqTD78rowngc+EnAhhPOCzS1pD38tyM892ZwpJyBUwwaXfs7mEr9vaKQBNNOT6727AbIDAgHu6auxOVTikx6Z887nIHbUruA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=;
- b=MjB9rt2gL7WIXkJJLvWRjvTKPes9pzcl+dYPI0ugjp4egUxulltqGqbNKzG28cPkrk/wDEvDw2bxnR0QW/UUb2IOEYOWuDqrSPkk75P6CU1KzJoXT43FJ/qxo+xFEbR9l6CZcttxfdaSJlEA4PFqCMtjPVQo5Iv8CCgxzRwW2sKdqMVFvGEwdrO6LJcoHofRSkSVqAjJCQj2ELEZOHeqXTPnBupcPy7x9j30tTfgPVApefPtT15+/BD6sZ/4iJJ7uwHPEeyLEgI+oQpahiHust9EHMpoF6kkVsB3lJoCEjetURU0T/hFEjAKxzw+1+wzYRriVdlnL+NLqoMKAbaT+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/UELgNCQUn91WWvmIkS9luPNWkAZ2pRYBYr/XoxCkTU=;
- b=oWCn6aElvcN6ZSTQ4lO8UyIF/eZsnN27oYuvkkbzNhON6rdVW91F9DnZz8T6Vx2qIODRquZ3HGyQ7BsQv3ls6ZCIDMtoplcrZqNYaV84POitZQxWeMUm3PwLat8F8c1PiN9+uSvKtNh2Gm6x8qTla5BlWLO6ZxDe8k1TuoMjW+XKCRybv+s4dZT7MbZtqqdMwI3p+w3VaP6VCYrdTdc+pIdkbNHvTYnJwnxB4lb67UXR3/NWkBALMn/5IlYjzqhlSN/yaf6HPIXqQYjbXl/MXXEmmaeKruUQQWhQ5Hcc6QkfJdExLFTfGXNRoJTcYSBA4kmkW+YN5a7saj75V2JcKA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by MI9PR04MB847236.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 07:47:21 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 07:47:21 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Mon,  7 Dec 2026 15:51:07 +0800
-Message-Id: <20261207075107.1711731-15-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
-References: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR02CA0155.apcprd02.prod.outlook.com
- (2603:1096:4:c9::18) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0HAnCj2M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796629713; x=1828165713;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Z6iW0FkxUf7Dp9suiVCaupf53PgKEVu62HKOziQZK08=;
+  b=0HAnCj2MIKjHUI01q8g1CsOqcjDiRdnn+9/6j1H7EDefh4G1eZWG/SYI
+   sjCR8RZAnya2yhRvgrnReV/em5HqqR8Q9Y45plKt9um4R4JdS+L6z22TN
+   kGHxxJR/9HSr92IAwR4IYXckhqI6GabaGaicWjTMGFvLhzvPg5WYoNxI6
+   Uj5hxzjnKMuqvGotLJvZo/UFrknibEYqz4iM14B+HaTRoDGZB9st/5aZM
+   vqd96jIF6TO30iY6sqYqV9ElIKwp4wgYhOKxubes83DiNifeXsgCF128w
+   a0GN1MRYwQoQ1F+mPqcwWP19phvhGlpmWCQ78sFh1wsSGOpyFmLsI9RW0
+   g==;
+X-CSE-ConnectionGUID: d7U+yJmTQ5G65XMZaDan5g==
+X-CSE-MsgGUID: OXQOk7nbSVmpNQAjC9+/Tw==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="66549146"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:48:27 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 7 Dec 2026 00:48:26 -0700
+Received: from che-ll-i17164.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 00:48:22 -0700
+From: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+	<linux@armlinux.org.uk>
+CC: <netdev@vger.kernel.org>, <UNGLinuxDriver@microchip.com>,
+	<Parthiban.Veerasooran@microchip.com>, Parthiban Veerasooran
+	<parthiban.veerasooran@microchip.com>
+Subject: [PATCH net-next v5 0/5] net: microchip_t1s: fix collision detection on PLCA status change
+Date: Mon, 7 Dec 2026 13:18:12 +0530
+Message-ID: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,232 +81,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|MI9PR04MB847236:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f597bd01-5389-4b81-9ba7-69bf034fdae2
-request-id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Office365-Filtering-Correlation-Id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|11063799006|261009223027099003|921020|22082099003|18002099003|261028144727099003|10067099003|56012099006|261102130727099003|261102123227099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	vvn6PNR5Y0xWqXUuduuv0zfQomvn0l9Dvx9BUFEgGUvodmQeH/GuWcm/BE55WsQZBz4Nr1TH5piCEQaUFbbYC9Zb2ITq9I1gtdoV+KSrz7KWPAWHWiuOSTX0ITVhS9519g21nI6dMHJSTi3b0SdSsFx6Msyyj4pNQPwsLaefkPjUDFJnTyv1U/fFPDqw5ESE3MJ7lTdDToqwOZqf/jrts9Lne6G7gIhyqad+QQBiZC9bzVBBv4dmcDcKeq4PPLqmXRepS88xaCMedZoKVn3741C56xfpf4bKlJ0FkO/iitBwR3KxYHxObNfmTNAJlVPBKFJ2KvMRjhH0Jh3LfkBxN5eqPHP5lGvyqVVs2YNdhKyAZ+mtQSQoR8TMUqffvju9anAOMO+lkKAZ3A1lpK12Jt6Rz19g8mCiD9ObfH2CMM9b4X5NEbH5cF/IA8gvE5uTNfw0tGsjrZTbOkxu2GZxwug0jNoqKRNxnWFaChQ627ypLtFc+9auZVeR+uRUvmo9U2MbMXmKDVMuuCTAuBaKaXNLRjbvsmLN27E52YXKeUq87RmeUIscRi0djVFFLyhL9kOTke2/86Qo63jCz8wPuP3tvF2JGAWnhPSUu0ZWsLOqcA8rQoYbViRQW0xCnK2V06iWAbUUqN8cdn4kjqNFNTSjsHdLnSf03uts+ySRntQCYZ3CW+UFAn1Adu5qcKUxIBVTypBs2ionm7ki4vqPkg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xTGX8dVX89+4CzyTCUN4MGWRtXnUc17NARZ6pOoglcnQplPsGCMw/DkVvzVs?=
- =?us-ascii?Q?OOSycED8LW07o7uYhq/YUqFFfQ9QPor+DG4lrvvbxOIcc/UtAtEeW57rdUTx?=
- =?us-ascii?Q?kZW/qUHag/apVhnEy0UGE+maj66FTTVIwqtmCQD3T7R4DKaVTA4itGU5Hsaj?=
- =?us-ascii?Q?S7xkFEy/ojC62JbnbWTI7dWG+eMga0Y9+OasiE8PH8xZ71x9P9V7niew4aOy?=
- =?us-ascii?Q?3NhtKdBU3I7ZGoCs683a0CQl6ipIfK+a3Q7kjIt01i35YA62oRtcCL0dCIf4?=
- =?us-ascii?Q?pt3B6gOnlpnTj7pyxkUGh47toLnxfkwhO/0AIx4MNbQm+PcwIKlfTOOoxML3?=
- =?us-ascii?Q?mfTACtmHccZU5znc+JhqW1yQNzaD7HJByiE0Bk4hr+RgOoJ2WH1H8xRQnhAe?=
- =?us-ascii?Q?i0hMcH2fJwcZDjq85ozvFv18mgrscrQz16Iiy8mxTy2YHmnTOVgsBXx1nHmC?=
- =?us-ascii?Q?M3WopmxJz4wOmmMTH63K9gsSzLjMj1d1HLb7x3w/iFff0oraSLWAsFPls0VA?=
- =?us-ascii?Q?bwHLKSL+oIUrWI8t03fSNuSgTI3X61+eJJ0WctxU3Hbxh4xRZPMABBBeITRU?=
- =?us-ascii?Q?0KDvZK3PMSLZn6oelNJ8GSXVVGNbgz2l8LWoxhrZBdJjIdwZgPiNn+d0xvMU?=
- =?us-ascii?Q?kEeWUthNAgI8x2g5l6+6KtwSQ6bn47sfyis8NbFnjEdfpR5CvK5OofEvsSe9?=
- =?us-ascii?Q?oAbvdgZMvmFB9YZyFNRjlZ0TAk6uPjLlYZpaZul8N9P15E59XXXKvbwk57CL?=
- =?us-ascii?Q?oAYVMwdvX+PGUoC5ZEbPW/qGh8PWVdztpd8NwaSkODaQaiBboWPDDJHwCu5T?=
- =?us-ascii?Q?EF/uGKoT9Fv0T5+G5L68pxa07828p22jx587R7+mq2e13txD0sA+pxwoKKpl?=
- =?us-ascii?Q?k0XVz/VmLqXOubFiA2uUXDv9FxIpOSrOOVnWPDLLekbaACWEpUNKOVN+iymI?=
- =?us-ascii?Q?eaL7F36JW5DLu0lKCZPj3Uc1a5i9M7ofBjCinrSdGEKrx1c1fKTk/0yZC5yk?=
- =?us-ascii?Q?F4KrFuz1JmhMnv6/F3okiKUv+ZbiEuJSp7tqYaBXcjW0IvQqg7PwOohNqZjQ?=
- =?us-ascii?Q?dLvbPacqg4RoJWsHGbjIeIeu7F3FmZFHR6Cyih0SVGl9Tl0WM61UDOQcZel2?=
- =?us-ascii?Q?AZcOUR08/HdiGFCQF9ZR9kztIu8x9bGcIJvl73sFsx8hmIMIX23wB4xxVsk5?=
- =?us-ascii?Q?XXjDTQMfNpid2Q9SP5h4tPx83Qpq8wAHAv8Oq7iZ0I/hr9WM21Fsur0lTNvQ?=
- =?us-ascii?Q?uuFM9VmpXfw1/7t9fmz8InS8+nUytCRWgsAmXSdGT5sdAnTS0By0XLAWpSrs?=
- =?us-ascii?Q?yprEl6Tkbbyvki2UGNeC/lXKsmHsqhzncZi6gjNvUyas1b12gKgKsyxz40eH?=
- =?us-ascii?Q?d9wE5FDqaoQvAzWr/Cp5U3l2TxFqqLuVjp+1GmziefDdKgPQZFjKWrRu60qe?=
- =?us-ascii?Q?iVU5VdXKegVT9UAs+nlqqw/DQoh96Be84RwfZz0Q52ZOjB1n6mISCGwI0aei?=
- =?us-ascii?Q?/9KjdQ6jFCFf+6k6dGZRc8LmLBL02pPoT2m2rjJKNbY1R71vj5VVSWE5q8he?=
- =?us-ascii?Q?+04hPJUxCvBlIjj9xChvd2D8dQ13pGA5xHPKI/CFs9v816KggFcECzkTg5gN?=
- =?us-ascii?Q?qsBMHFqq6+RMORHK/ZaSjHX8kKirhi8wICoPUwL1zgXLqo3t/3+Ja4pGwaau?=
- =?us-ascii?Q?d3ZZigby2PE4US0Fj8RaZSldEtHOjs1ii4FxgaHCa+rz0Wh1TeWhBp82JKnp?=
- =?us-ascii?Q?AcaLl38SQKuHH8CfiEb5jUhZbXgp2CzHXqQiO6lMZbnN/fvmdG4m?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7037eb87-2243-4544-bc2c-08df54365360
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 07:47:21.5093
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FmpKsmj8bPLve7gaDiY/TG/dBgfIpI8mkxGV058v2XY5cqSjK6Cv2V1sIqV3+BoWMTgSNkYNgp8REecblnZ2Y31YiqtpARKpKbsSYlB3ZhsvdSwIQzwd+/+OcbA/bLPs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB847236
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Wei Fang <wei.fang@nxp.com>
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
+In a 10BASE-T1S multidrop network, the PHY can autonomously change its PLCA
+state based on BEACON availability. The existing collision detection logic
+only synchronized CDEN on explicit PLCA configuration changes, leaving it
+stale across autonomous PLCA status transitions.
 
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
+This series fixes that gap by tracking PLCA status changes through the PHY
+interrupt path, providing a polling fallback for PHYs without a routed
+interrupt, and improving collision detection and link-status handling for
+LAN867X Rev.D0.
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 112 +++++++++-----------
- 1 file changed, 49 insertions(+), 63 deletions(-)
+The OA TC6 MAC-PHY SPI driver delivers the in-band PHY interrupt to phylib
+through a nested virtual IRQ. LAN865X enables this path for its internal
+PHY, which has no dedicated interrupt line. This allows the PHY driver to
+receive PLCA status change interrupts through the MAC-PHY SPI interface.
 
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 4e3aa41ae826e..5d8ad91782514 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
- 	}
- }
- 
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
-+
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
- {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -1003,82 +1044,27 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				       NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU,
-+				       0);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
- {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
--
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	/* RSS table only supports entry_id 0, so setting compare_eid to
-+	 * true is meaningless, so set it to false.
-+	 */
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
- }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
+For LAN86XX PHYs, collision detection state is synchronized across explicit
+PLCA configuration changes, PHY interrupt handling, and the polling status
+path. A per-PHY mutex serializes collision-detection control updates
+between PHY configuration and interrupt handling.
+
+LAN867X Rev.D0 uses its hardware CCMFC mechanism to autonomously gate
+collision forwarding based on live PLCA_Status, avoiding the software CDEN
+toggling used on older revisions. Its link-status handling also accounts
+for the optional PRSCTL1 CSMA/CD fallback, selecting the semaphore source
+when the PHY can autonomously fall back to CSMA/CD.
+
+Previous submission (v4 RESEND):
+https://lore.kernel.org/netdev/20260929125928.611784-1-parthiban.veerasooran@microchip.com/
+
+Changes in v5:
+Addresses Sashiko AI review feedback on v4 RESEND.
+- Patch 1: Read PLCA_CTRL0.EN directly from hardware in
+  lan86xx_update_cden() instead of using the cached priv->plca_enabled
+  field, eliminating divergence after suspend/resume with power loss.
+  Remove the now-dead plca_enabled field from struct lan86xx_priv.
+- Patch 2: Add phy_irq_dispatched bool to struct oa_tc6 as a shadow of
+  the hardware mask bit, preventing redundant mask_hw() calls across
+  multi-chunk SPI transfers and double-dispatch races. Reschedule the
+  PHY IRQ worker on unmask_hw() failure to self-recover from transient
+  SPI errors. Gate cancel_work_sync() on tc6->phy_virq to avoid a WARN
+  on drivers that do not set OA_TC6_PHY_INT.
+- Patch 3: Add Cc: stable annotation to Patch 2 as a machine-readable
+  prerequisite dependency. Replace "critical" with an accurate latency
+  description in the commit message.
+- Patch 4: Explicitly set CDEN (bit 15) alongside CCMFC in
+  lan867x_revd0_config_init() to handle kexec from an older kernel.
+  Drop PSTC monitoring from lan867x_revd0_config_intr() and
+  lan867x_revd0_handle_interrupt() since
+  lan867x_revd0_update_link_selection() is a no-op on PLCA status
+  transitions; CCMFC handles collision gating autonomously.
+- Patch 5 (new): Fix use-after-free in lan865x_remove() by moving
+  cancel_work_sync() after unregister_netdev(). unregister_netdev() clears
+  IFF_UP, closing the race window where ndo_set_rx_mode() could re-queue
+  multicast work after cancel_work_sync() returns.
+
+Changes in v4:
+Addresses Sashiko AI review feedback on v3.
+- Add a polling fallback to synchronize CDEN from the live PLCA status for
+  PHYs without a routed PHY interrupt.
+- Serialize accesses to the collision-detection control register across
+  PLCA configuration, interrupt configuration, interrupt handling, and
+  status polling to avoid races.
+- Preserve the tri-state semantics of plca_cfg->enabled, so an ethtool
+  request with the attribute set to -1 does not unintentionally modify CDEN
+  or Rev.D0 link-status configuration.
+- Fix the OA TC6 virtual IRQ masking path so disabling the nested PHY IRQ
+  also masks the in-band PHY interrupt source, and retain deferred dispatch
+  to phylib.
+- Enable the OA TC6 virtual PHY interrupt for LAN865X and clarify that this
+  completes the collision-detection fix for LAN865X. Add the corresponding
+  Fixes tag.
+- Update LAN867X Rev.D0 interrupt handling to use the cached PLCA enable
+  state and current CSMA/CD fallback configuration instead of re-reading
+  the complete PLCA configuration on every PLCA status change.
+- Preserve cable-test polling when the Rev.D0 PHY interrupt path is
+  enabled.
+- Clarify the Rev.D0 CDEN/CCMFC behavior and document that CDEN remains
+  enabled by default while CCMFC autonomously gates collision forwarding
+  from PLCA_Status.
+- Correct commit-message and register-comment details identified during
+  review.
+
+The LAN865X fix depends on the OA TC6 virtual IRQ support, so the series
+should be applied together.
+
+Changes in v3:
+Addresses Sashiko AI review feedback on v2.
+- Patch 1: Synchronize CDEN with live PLCA status before unmasking
+  PSTCM, closing a window where a status change could be silently
+  dropped. Use phy_interrupt_is_valid() instead of testing PHY_POLL
+  alone. Treat plca_cfg->enabled as tri-state so an ethtool call that
+  omits the enable attribute no longer disables collision detection.
+  Factor shared STS1/IMSK1 sequences into helpers reused by patch 4.
+- Patch 2: Replace dummy_irq_chip with a proper irq_chip implementing
+  mask/unmask via bus_lock/bus_sync_unlock, closing an interrupt-storm
+  risk. Select IRQ_DOMAIN in Kconfig. Defer PHY interrupt dispatch to a
+  workqueue so the chunk-processing thread stays independent of
+  phydev->lock.
+- Patch 3: Add Fixes: 78341049fbcd, since this patch is required for
+  the fix to take effect on LAN865X. Document that CDEN correctness
+  relies on the hardware reset default.
+- Patch 4: Give Rev.D0 its own config_intr() instead of branching
+  inside the shared one, so CCMFC-owned CDEN can never be touched by
+  the shared resync. Skip link-status updates when enabled == -1.
+  Correct the AN1760 -> AN1699 reference. Resync Rev.D0 link status on
+  interrupt (re-)enable, closing the same dropped-edge window as patch
+  1. Account for Rev.D0's autonomous PLCA-to-CSMA/CD fallback
+  (PRSCTL1): force semaphore mode when that fallback is enabled, since
+  PLCA_Status is meaningless once the PHY has already fallen back.
+
+Changes in v2:
+- Patch 2: Introduce OA_TC6_PHY_INT quirk flag to guard the virtual IRQ
+  infrastructure; PHYINT is optional per the OA TC6 standard. Move
+  oa_tc6_phy_irq_setup()/oa_tc6_phy_irq_teardown() into
+  oa_tc6_mdiobus_register()/oa_tc6_mdiobus_unregister(). Populate all
+  mii_bus->irq[] entries with the virtual IRQ before mdiobus_register()
+  so phy_device_create() picks it up regardless of the PHY's MDIO
+  address, keeping mii_bus->irq[] and phydev->irq consistent.
+- Patch 3 (new): Pass OA_TC6_PHY_INT quirk flag from the LAN865X driver
+  to enable the virtual IRQ infrastructure for LAN865X.
+
+
+Parthiban Veerasooran (5):
+  net: phy: microchip_t1s: fix collision detection on PLCA status change
+  net: ethernet: oa_tc6: deliver the PHY interrupt to phylib
+  microchip: lan865x: enable PHY interrupt via virtual IRQ
+  net: phy: microchip_t1s: fix collision detection for LAN867X Rev.D0
+  microchip: lan865x: fix use-after-free in lan865x_remove()
+
+ drivers/net/ethernet/Kconfig                  |   1 +
+ .../net/ethernet/microchip/lan865x/lan865x.c  |   6 +-
+ drivers/net/ethernet/oa_tc6.c                 | 237 ++++++++++++
+ drivers/net/phy/microchip_t1s.c               | 340 +++++++++++++++++-
+ include/linux/oa_tc6.h                        |   3 +
+ 5 files changed, 573 insertions(+), 14 deletions(-)
+
+
+base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
 -- 
-2.34.1
+2.43.0
 
