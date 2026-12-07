@@ -1,88 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625333;
-	b=0I5j8FdgwiTqrPcPRc7nWezmZZGsHONh239jWh5XURC7WAN/80Tg4BlEju6AWFPe1ubC
-	 NGRQJz5Z+hZ/ZYhJ205qRxsE08HmY5bZMpK8xP5aWvg4XIvMKcwC6MLABngX5gvuFNoqy
-	 5GbeHFNKCfBrHaAjF4ZFOjBfnT04AaqayBZWXx1GpecaS7rL7/Vcg83tVuvZKw41JQvme
-	 I0tpqCTX3a8fRUVqsxCX6daxD69GjyeT+C9ptBliYgse+rIpfwQTuOqGIKtWkLTHdtN50
-	 yrGQ6eMSIe95oOHHU0kcBCrPwhHuSp27VxQzcf2GDIe73ryE7/QaHq36pqdIDoRaJlg==
+	t=1796625436;
+	b=h/b9vdnvpddUFR7KrMRXtPXUL0kfnJAlhaJ1ctBi22tDMr/M0OsvI3cIou4VVqlhzY4Y
+	 p3v2NxtB4sVUj4hhrbrA5KOy4r+3scDj9AzFMKIL1DrzBrnxVbtqL7B2njDfuH1Gv2yKT
+	 Wp53EaHfydRbj7SDjbu1KluEcxWTRBHPxhwdgQ3koflffteSFeQLcIJpy9PKpbcDRdXTq
+	 cFTFijazqvwjOMSK7VbLtfKw30gYey2AL5o8d2xszVt4aYRUHKaH6ayPKp5hm7mxtLFOX
+	 Fc+Bn1vLCRxrFnNo2mVYfoSnuGWEzZuzim9xLsGKGjXA7zmUYkuqBvoGRYbUHUwfGHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625333;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=JYnhkJsZ3YZihpqlNocxqXaX9BcSxcg28pisNrGW1ng=;
-	b=Oi4ZLY3ri+cxsdkMq2SzMB6SwoXXliYfnAJ+6rzL5KuhHqqsuq3YBiTLxEEoATm93mRR
-	 V3jFJ1R0JW2kt+0aKKuurYz1t2JtnC9LhimTRUNpHbbfg7gM7zQuYgPuHPIEt8yNK3+EI
-	 GJ2hiw4kkDz20V9Dpd2QisVOZnaBKv+yGAL6Zen+KqRGVUGIE5+08Eeiv0ENmBmYqfIP/
-	 huDWDPiPhpe5LvQb/Q6Y4uPpBNyekwpjuiIGS66yAEVHnCX+DLwmN+njNJYgkmWsYTBzw
-	 JEeuLvVo3v1LtuQhGiB0DqyNVqELXiMppb7uoh81OYynuZ0QPztQNpZ01evPXqOkWCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625436;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=ZbqXqLJQHxXsKcviwNGBS/VbZQrkEFS5rvh6I7qLrt8=;
+	b=0jBLGAEvJePdwPLEPttryBSQRYrS0ZPJeVh2BErFCYMJA+3NigXlRq+XqnucE5pRtp13
+	 JlKp4kBTtTtpLAsN8auMth42WrXgY5gFLRb84vaadghs07mnZ360OtJnHn7FGy/VEE/rz
+	 RZiTCz9AivKqSquDgrVivz6QHH/IUddW2QhS7PqG3EFVBwAdVuUPc7GVR/VQjq+xA7Kcv
+	 XtSvAVwzNnfJugrMVMbbjH4PvP1z7tKBD+mw2pbn05VEFlt7zGNwExYWuhuW40Wnf7Gwq
+	 Q9kexx96QwqciRyGYXZqoACGDVP78G7YDWpcXCEQM9K1jXpM4k8qYje69tYz4B3uO8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=skrFX4FH;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ouHiAyUO;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC4606A322
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 06:35:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DC4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2F8606A337
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 06:37:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2F8606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=skrFX4FH
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-57e49de1d8bso1564446b6e.2
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 22:35:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796625332; x=1797230132; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JYnhkJsZ3YZihpqlNocxqXaX9BcSxcg28pisNrGW1ng=;
-        b=skrFX4FHi/ZroV6pHr7F6v29KWP99xIccnr4gS23vBXpVsEprCx1vyNBeR2Xn/wezs
-         UTapHGAHVaaV08sFLLztwQvPya4gaF2dhC7UaM125pYpvAPb+B59xobFyPM0AAyMmp+5
-         nCnqqnFq3/EpWAeIF71LqXuADgpjQJrFrkxZUvEpe+/LAu3TkO/WMBSWrKwlk1aT/Hp8
-         2QYqppNV/FAS7JCkQo7QIb3RYi4gwx+d/OwTnBJzNxc5w9J9BzSYox1XVk6LVU+7zkZm
-         6LXI4q+p6jQuljnK2+QGBwqqYo5unj6S7YoDUH+NtzGf0ve+1UcAhCOOsm6EL3DkQaow
-         hDUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796625332; x=1797230132;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JYnhkJsZ3YZihpqlNocxqXaX9BcSxcg28pisNrGW1ng=;
-        b=IjwCFsewJNPbHqT8Hj14szfbWC4N4DTGzRS3ZX+m66ZM1M99DaCPDKZRM1SSWznlaY
-         aBjKE0rbKG0F4AT+gwPbwEVK+EmKdgqbsWcctVWobMCvh8reqUaInKy46790ocfG1KRs
-         0CIslimVlX0lCnn1+9m8KjcNkZCxmK/w3ZlU+4NQyuf/leCiuH5gnnj036amRxVZMPa0
-         qgpIGzvYj9KR7LGcTWpnclHj2oDnmbHv3zySh+HABbB9LMbOfVOA0lVnoM/FlTadQhgc
-         QJ4UhAXhlMtkUgfFkoavW2HePE3nzW5IKhZJj0u0KA3+UA/FyUectoFKxcDeZFrp20JS
-         7zng==
-X-Gm-Message-State: APuU4Z/zj2PVAhwKpZszuAlie7KyuFYym5l0+ZA5Tj3lA9Sb76UIqdbn
-	8/37R7/pxYPjyu5wpxLaBoBxFN9asvdFWnmp+rH+rGovNXjBoZLoGt543UFaZTTR
-X-Gm-Gg: AZFdTZc04L1dHe/Q2jnkN7VF0L62iCBXmLDsAomXnEydIyH6Hz+0QVHy9FTKXGJry5s
-	KpaVis6LmBHQ28glEgQcC5hd2fSk9vnhDiGxC511mfV9Zr4iUlg6WdMom+4P8x7JdFeW35NlwrT
-	ZEV9kTiAI/w+pGUawIUxk1vIUzn7AulpWK4PIynlfCRGd0agUNFRQoz/rVcHRajCxsQHrw4FZJb
-	vHZFF0eXaHhf7s/YhA0vb+zMn2fuNv6DHazGDYr50yPw6oVxR7hwLfgDMeeImyg0Y76xwhEkfVh
-	TpSfLuN+4vFN47UIVvrJImu03Uf57dMMqVEUoaY9ZZ56Ruq9t6XwZKvnEYM/bEt/J0a24Xv7yd/
-	GTC1XF34c8Incsn0abh4BopIrMpgEIsV6/OVA6OZdVdfxH5ZyDZcIWkA4O66E3vrgfWk2Tehlgc
-	InnXmNH/vt9zDI2c0ip85UxGkRc8JDJlN/R4wdSff+m1jZpbKjRekKDT9JzGcFIRNcY2CaT1d2j
-	7c9fnS0k9Pwxwn+2QOeZNBGtiqqnajDwR8RVLE6uAShTWzBZ0CxVocx4FtKTRp5HqPzcl96ITEB
-	HpRskgchpsSqf8NvCrxdVRUbqaKKeHfuFmUc78CHmFb0YTdEzM3kkqjJb9P7vuOylySzOknWE2W
-	LOqsdR2gDrvlI4CkFrn+RqAvcH3NBjU60z1ZkLWpBYZkV14uzcILYUow09tje0AYTjt2xFylrAd
-	/sbNAvIzXid+IynuXOAiY8fvsADeUmDqdiqmyUlp8zeYymuVThhauVokE=
-X-Received: by 2002:a05:6808:2216:b0:572:6ee:8b65 with SMTP id 5614622812f47-57f203f8ea7mr8626732b6e.3.1796625332369;
-        Sun, 06 Dec 2026 22:35:32 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a839csm7130837b6e.9.2026.12.06.22.35.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 22:35:31 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 06 Dec 2026 23:35:21 -0700
-Subject: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
- AC200 and AC300
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ouHiAyUO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Zb
+	qXqLJQHxXsKcviwNGBS/VbZQrkEFS5rvh6I7qLrt8=; b=ouHiAyUOnuk8ltc8cQ
+	ww9uZYo/5kyE6YLmsg9TtiOPhLzaJ8TtzPl4BaiL8G/kQEZUUtoJMuGxMHPbnvqi
+	KPbFhjouzCpfUBPVUIA5yb6ogdDqTRIVqpNSIETiIdzwQ0tsEIg5BBimSNxv98JC
+	Mu3Zvso4VpaD2zwHYIZssMmYA=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H9nyUxZr2MLMNw--.11943S5;
+	Mon, 07 Dec 2026 14:36:44 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: justinlai0215@realtek.com,
+	larry.chiu@realtek.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH net 3/3] rtase: Release RX rings and page pool on IRQ setup failure
+Date: Mon,  7 Dec 2026 14:36:32 +0800
+Message-Id: <20261207063632.4093196-4-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261207063632.4093196-1-fuwh1120@163.com>
+References: <20261207063632.4093196-1-fuwh1120@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,274 +68,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OSw7CIBCGr2Jm7Shg62vlPUwXFAcZY6kBbNqY3
- l2oF3D5P/Ll+0CkwBThvPpAoIEj9z4HtV6BcdrfCfmWMyih9lKJGuO77TihNqMQSC83YRoxBe5
- wkCiF2O2UPJCoasiIVyDL44K/gqcEza/MkAeZVMDl1upI2AbtjStVPm47zb5MjmPqw7T4DXLh/
- KdSbNDa403YfXU6mfZyz8znxvQdNPM8fwH9uEz/+gAAAA==
-X-Change-ID: 20261205-submit-acx00-ephy-tx-trim-v1-10033217e045
-To: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: Viktor Lazarev <vaksick@gmail.com>, linux-sunxi@lists.linux.dev
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H9nyUxZr2MLMNw--.11943S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr43CFWkXr1UXryrAFWfuFg_yoW8GF4xpr
+	WUJayUCF4xXw47WanxGw4kXrn8JayIya4xGrZYk3W5Zr9xAr9aqFyDJF9Iqr1fCrWkuF13
+	trn09w48uwn5Ca7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbYFAUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7Rx0FGsWU-zazwAA3W
 
-On an Orange Pi Zero 2W with an AC300 fused at 0x6, the 100BASE-TX
-link to an ASIX AX88179 repeatedly drops when the vendor driver
-programs 0x9. The link stays up with the factory code.
+If request_irq() fails after rtase_init_ring() succeeds,
+rtase_open() calls rtase_free_desc() while the rings are still
+linked and the receive pages and page pool are still allocated.
 
-Mainline copied the vendor driver's +3 offset and four-bit mask for
-both packages. The TX trim field uses four-bit two's complement, so
-adding 3 to factory codes 5, 6 and 7 and keeping the low four bits
-selects -8, -7 and -6. In sweeps of all 16 settings, these gave the
-three weakest outputs: 28-33% below the AC200 test board's own factory
-level and 35-43% below the AC300 board's.
+Call rtase_unlink_rings() and rtase_rx_clear() before
+rtase_free_desc() on this error path.
 
-None of 1,705 H616 SID readings contained a negative factory trim.
-The 1,694 AC300 readings covered codes 0 to 7; 865 were 5 through 7.
-The 11 AC200 readings covered codes 0 to 3.
-
-Use the factory trim without an offset on AC300. Keep the AC200 offset:
-on the same single-ended scope setup, the 100BASE-TX outer idle-level
-span was 118.80 mV on AC200 (fuse 1, programmed 4), 3.2% above the
-115.15 mV measured on AC300 at its factory code of 6. Without the
-offset, the AC200 span was 109.59 mV, 4.8% below the AC300 span.
-
-Decode the factory trim as signed and check it before accepting the
-adjusted value. If either is outside 0 through +7, warn at probe and
-program +7. This also catches an AC200 fuse of 0xd: it encodes -3
-even though adding the offset gives zero. None of the 1,705 H616 SID
-readings would trigger the warning.
-
-Fixes: 6cc2fbceb49b ("net: phy: add X-Powers AC200/AC300 EPHY driver")
-Reported-by: Viktor Lazarev <vaksick@gmail.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Fixes: ea244d7d8dce ("rtase: Implement the .ndo_open function")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
-Changes in v2:
-- Use FIELD_GET() and sign_extend32() to decode the four-bit factory
-  trim without a signed left shift.
-- Link to v1: https://patch.msgid.link/20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com
----
- drivers/net/phy/xpowers/ac200.c | 24 ++++++++++--------------
- drivers/net/phy/xpowers/ac300.c | 13 +++++--------
- drivers/net/phy/xpowers/acx00.c | 30 ++++++++++++++++++++++++------
- drivers/net/phy/xpowers/acx00.h |  6 ++++--
- 4 files changed, 43 insertions(+), 30 deletions(-)
+ drivers/net/ethernet/realtek/rtase/rtase_main.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/phy/xpowers/ac200.c b/drivers/net/phy/xpowers/ac200.c
-index 3718878e3994..9b724a2a4f17 100644
---- a/drivers/net/phy/xpowers/ac200.c
-+++ b/drivers/net/phy/xpowers/ac200.c
-@@ -209,15 +209,14 @@ static int ac200_ephy_ctl_power_on(struct acx00_ephy_control *control,
- struct acx00_ephy_control *
- ac200_ephy_ctl_create(struct phy_device *phydev,
- 		      struct device_node *package_node,
--		      bool has_calibration, u8 calibration)
-+		      bool has_configuration, unsigned int fuse)
- {
- 	struct device *dev = &phydev->mdio.dev;
--	unsigned int internal_calibration;
- 	struct device_node *ac200_node;
- 	struct ac200_ephy_ctl *priv;
- 	struct i2c_client *client;
- 	unsigned long clk_rate;
--	u8 bps_effuse_code;
-+	s8 bps_effuse_code;
- 	struct clk *clk;
- 	int ret;
- 
-@@ -259,21 +258,12 @@ ac200_ephy_ctl_create(struct phy_device *phydev,
- 		goto out_put_client;
- 	}
- 
--	if (!has_calibration) {
--		ret = regmap_read(priv->regmap, AC200_EFUSE_EPHY_REG,
--				  &internal_calibration);
-+	if (!has_configuration) {
-+		ret = regmap_read(priv->regmap, AC200_EFUSE_EPHY_REG, &fuse);
+diff --git a/drivers/net/ethernet/realtek/rtase/rtase_main.c b/drivers/net/ethernet/realtek/rtase/rtase_main.c
+index d56ada2dcc91..c85b1c284d10 100644
+--- a/drivers/net/ethernet/realtek/rtase/rtase_main.c
++++ b/drivers/net/ethernet/realtek/rtase/rtase_main.c
+@@ -1162,7 +1162,7 @@ static int rtase_open(struct net_device *dev)
+ 		ret = request_irq(pdev->irq, rtase_interrupt, 0, dev->name,
+ 				  ivec);
  		if (ret)
- 			goto out_error;
--		calibration = internal_calibration;
+-			goto err_free_all_allocated_mem;
++			goto err_clear_rings;
  	}
  
--	/* The vendor driver supplies no transfer function beyond this offset. */
--	bps_effuse_code = (calibration + AC200_EPHY_BPS_EFFUSE_OFFSET) &
--			   FIELD_MAX(AC200_EPHY_BPS_EFFUSE_MASK);
--	priv->ephy_ctl =
--		FIELD_PREP(AC200_EPHY_BPS_EFFUSE_MASK, bps_effuse_code);
--	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
+ 	rtase_hw_start(dev);
+@@ -1180,7 +1180,9 @@ static int rtase_open(struct net_device *dev)
+ err_free_all_allocated_irq:
+ 	for (j = 0; j < i; j++)
+ 		free_irq(tp->int_vector[j].irq, &tp->int_vector[j]);
 -
- 	clk = clk_get(&client->dev, NULL);
- 	if (IS_ERR(clk)) {
- 		ret = PTR_ERR(clk);
-@@ -297,6 +287,12 @@ ac200_ephy_ctl_create(struct phy_device *phydev,
- 		goto out_put_client;
- 	}
++err_clear_rings:
++	rtase_unlink_rings(tp);
++	rtase_rx_clear(tp);
+ err_free_all_allocated_mem:
+ 	rtase_free_desc(tp);
  
-+	bps_effuse_code = acx00_ephy_tx_trim(phydev, fuse,
-+					     AC200_EPHY_BPS_EFFUSE_OFFSET);
-+	priv->ephy_ctl |= FIELD_PREP(AC200_EPHY_BPS_EFFUSE_MASK,
-+				     bps_effuse_code);
-+	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
-+
- 	priv->control.power_on = ac200_ephy_ctl_power_on;
- 	priv->control.power_off = ac200_ephy_ctl_power_off;
- 	priv->control.set_interface = ac200_ephy_ctl_set_interface;
-diff --git a/drivers/net/phy/xpowers/ac300.c b/drivers/net/phy/xpowers/ac300.c
-index 37e40c16cece..68534e6f4d19 100644
---- a/drivers/net/phy/xpowers/ac300.c
-+++ b/drivers/net/phy/xpowers/ac300.c
-@@ -15,7 +15,6 @@
- #include "../phylib.h"
- #include "acx00.h"
- 
--#define AC300_EPHY_BGS_EFFUSE_OFFSET	3
- #define AC300_EPHY_CLK_RATE_24_MHZ	24000000
- #define AC300_EPHY_CLK_RATE_25_MHZ	25000000
- #define AC300_EPHY_CLK_RATE_27_MHZ	27000000
-@@ -317,12 +316,12 @@ static void ac300_ephy_clk_put(void *data)
- 
- struct acx00_ephy_control *
- ac300_ephy_ctl_create(struct phy_device *phydev,
--		      struct device_node *package_node, u8 calibration)
-+		      struct device_node *package_node, unsigned int fuse)
- {
- 	struct device *dev = &phydev->mdio.dev;
- 	struct ac300_ephy_ctl *priv;
- 	unsigned long clk_rate;
--	u8 bgs_effuse_code;
-+	s8 bgs_effuse_code;
- 	int ret;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
-@@ -370,11 +369,9 @@ ac300_ephy_ctl_create(struct phy_device *phydev,
- 	}
- 	priv->sys_control |= AC300_SYS_CONTROL_ENABLE_BITS;
- 
--	/* The vendor driver supplies no transfer function beyond this offset. */
--	bgs_effuse_code = (calibration + AC300_EPHY_BGS_EFFUSE_OFFSET) &
--			   FIELD_MAX(AC300_EPHY_BGS_EFFUSE_MASK);
--	priv->ephy_config =
--		FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK, bgs_effuse_code);
-+	bgs_effuse_code = acx00_ephy_tx_trim(phydev, fuse, 0);
-+	priv->ephy_config = FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK,
-+				       bgs_effuse_code);
- 	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
- 
- 	priv->control.power_on = ac300_ephy_ctl_power_on;
-diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
-index cee6c7ff0278..f08ee52b8fdb 100644
---- a/drivers/net/phy/xpowers/acx00.c
-+++ b/drivers/net/phy/xpowers/acx00.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/bitops.h>
- #include <linux/device.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -24,6 +25,8 @@
- #define ACX00_EPHY_CONFIG_VARIANT_AC300		BIT(8)
- #define ACX00_EPHY_CONFIG_CALIBRATION_LOW	BIT(9)
- 
-+#define ACX00_EPHY_TX_TRIM_MAX			7
-+
- #define ACX00_PAGE_SELECT_REG			0x1f
- #define ACX00_PAGE_SELECT_MASK			GENMASK(12, 8)
- #define ACX00_PAGE_0				0
-@@ -93,6 +96,25 @@ struct acx00_ephy_priv {
- 	bool xmii_rx_clock_inverted;
- };
- 
-+s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset)
-+{
-+	s8 factory = sign_extend32(FIELD_GET(ACX00_EPHY_CONFIG_CALIBRATION_MASK,
-+					     fuse), 3);
-+
-+	/*
-+	 * The four-bit two's complement trim wraps from maximum TX amplitude
-+	 * at +7 to minimum at -8. The offset can also hide a negative fuse
-+	 * value, so check the factory trim as well as the sum.
-+	 */
-+	if (factory >= 0 && factory + offset <= ACX00_EPHY_TX_TRIM_MAX)
-+		return factory + offset;
-+
-+	phydev_warn(phydev, "TX trim fuse %#lx (%d), adjusted %d; using +%d\n",
-+		    fuse & ACX00_EPHY_CONFIG_CALIBRATION_MASK, factory,
-+		    factory + offset, ACX00_EPHY_TX_TRIM_MAX);
-+	return ACX00_EPHY_TX_TRIM_MAX;
-+}
-+
- static int acx00_ephy_read_page(struct phy_device *phydev)
- {
- 	int ret;
-@@ -200,7 +222,6 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 	bool selectable;
- 	bool fixed_ac300;
- 	bool has_configuration;
--	u8 calibration;
- 	u32 base_addr;
- 	u16 configuration = 0;
- 	int ret;
-@@ -269,9 +290,6 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 		}
- 	}
- 
--	calibration = FIELD_GET(ACX00_EPHY_CONFIG_CALIBRATION_MASK,
--				configuration);
--
- 	priv->use_low_calibration_tuning =
- 		priv->is_ac300 &&
- 		!!(configuration & ACX00_EPHY_CONFIG_CALIBRATION_LOW);
-@@ -282,12 +300,12 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 	if (priv->is_ac300)
- 		priv->control =
- 			ac300_ephy_ctl_create(phydev, package_node,
--					      calibration);
-+					      configuration);
- 	else
- 		priv->control =
- 			ac200_ephy_ctl_create(phydev, package_node,
- 					      has_configuration,
--					      calibration);
-+					      configuration);
- 	ret = PTR_ERR_OR_ZERO(priv->control);
- 
- out_put_node:
-diff --git a/drivers/net/phy/xpowers/acx00.h b/drivers/net/phy/xpowers/acx00.h
-index 7df6084c7a77..321949b2be3e 100644
---- a/drivers/net/phy/xpowers/acx00.h
-+++ b/drivers/net/phy/xpowers/acx00.h
-@@ -17,12 +17,14 @@ struct acx00_ephy_control {
- 			     phy_interface_t interface);
- };
- 
-+s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset);
-+
- struct acx00_ephy_control *
- ac200_ephy_ctl_create(struct phy_device *phydev,
- 		      struct device_node *package_node,
--		      bool has_calibration, u8 calibration);
-+		      bool has_configuration, unsigned int fuse);
- struct acx00_ephy_control *
- ac300_ephy_ctl_create(struct phy_device *phydev,
--		      struct device_node *package_node, u8 calibration);
-+		      struct device_node *package_node, unsigned int fuse);
- 
- #endif
-
----
-base-commit: 229a3df3965f65d673a40b89433518812091eee5
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
-change-id: 20261205-submit-acx00-ephy-tx-trim-v1-10033217e045
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.25.1
 
