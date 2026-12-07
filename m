@@ -1,161 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679560;
-	b=IPcn297pL3zhA9h/29XKI20VrEuXTXaDx3KXkC5ptgFBQeZ/i5NeAdOQawcWipq3lWTm
-	 btxTrsChEXH82aVGGjdhQyu/LSYlNHs1xRfiw93N3aKXnZDgavwnZ4Er4oHl9nKLjoa+B
-	 jlGCDCOU4TzHQzX+P1pfNeoOLc1XQ5dA5kgB2qYEs9y1vCJGUneMVjcr/qRwSjt/ztiYl
-	 q9YcogRqy3lnR8JP9XT8D+NqigLFvKIRZ/3EBrmK53zXj3VZqcGFDId/kDv713msmQEjt
-	 ve6rh2ffxXSui9Q3Zr+2fnkbDhSK+Xg0p3jm9N5x4u2HoekYrDN5tXl2IZ2xx4/aPCg==
+	t=1796679668;
+	b=ZYnBSoM9P6wyVPt0fJrRmF647TKktYlLEFBm6AqtwrpIy/mrCMuT2svBMdtR1DQYVttR
+	 sDkilyj14J/t4EjjRezjE07OS/V2L4u/2jO8G7uCGhzyMNGPRINv8An3AMv6DnrdTjweH
+	 cBYQWJzum9IJXSAPJcEfDgNKCjTGsSFPRBhltMDsUG90sWNhuBmsi48V0pd0ccwJeldaN
+	 L47TIGiWQaqaMLI/sszSKXCvp7ClELbktZ8u/bOo1ynAXfmPe+Q4z2oAFXi5FiACQ9q5w
+	 aXZ4IzwgfAYM87hVFzuLEeb1F6WSVYMwdoRym/Xvd44WEcQAHa+crbwtwTOaLTjFnHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679668;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-	b=TjdcP4A/P3QoXnvhREnaI7aRZE/ddTHzfzWiL630aHeJp09fa+T0wkjlPA75BIgtaBkF
-	 AyKJvzVT738rVIMX5ArHnmZGZ4eJcz3gb/FXecypKqAVwFYK9FN54y1BRI31PuE4tcN11
-	 nDmcICAvnqlqvf+DNisbqqjjEq55NkcfxJJxXWxKP7yARkbQ+tbyjhFcr2ihqS+JkKDeE
-	 Fnro0WLdQS5q/y6kkt+4DhO0/Zm+Y9c/94VrlsL1bFHnLV5Ur9580CYsWGP9EAs4p3X3k
-	 RaG7EBkuaw3e1UilpMUKmikW0GR9usyLnSMq6ee8YjeWB9WDd4HC8rY07iXPYhpMeiA==
+	bh=w1TgrEe/xK/kaL7KsHfgJU9n7lugObLPiv21QbpqFq8=;
+	b=aAUaLtPNTd4CwQuqLdY2D6XpNxfu7XFSTDmmP+MYSddR/Wwx4wRysCe8H0qUM3yfndnH
+	 V5n+k6Ai24r/MoljyVvW6pYoMG0vE3OQaWQlLOr4dVFuULyaxv5JHqatVnV/r5VNXlrDa
+	 3mSZI7Faw17IzMAb7uJudYBdvd5PcGNU2fSr3QlHLsmyhC/eCFIlv+oTIFpmtJ7/oG0mO
+	 9NMvRLBwDygGi1zFrejkfRshrFW0g8rYDcUOAHNTEFiHM5bS15S+RYT+V5IMM9x+dLTpR
+	 cBaD/TqqsKnC4x0to26KANxtQIsfvEXpXwIPNkoO7mEn7KGAaTU68PnqEB1CKtgP2Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8OYi5RJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80575606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80575606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6413606A336;
+	Mon,  7 Dec 2026 21:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26274255e9.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796679558; x=1797284358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=HxvGdIpb/Tse+FMF6n9gJ1Jf8CaD0D9x9Mxybm/6N5NxUmJmv92Wr9XsyjO/odCven
-         XuiY3mAt/jqAgJxAYqOGI/fNPzAGZE/Onbk1LZyzRIzyhPtJ9KRIXDwt+fHGbCzgckpx
-         mBBrX6rwpBX6J34cPksTJTvzCXWChCInfDRFw5VbJcSsA0mv91fZzesbk1UOOLn56Mq3
-         C4OjjrNM3vaVk3HEWKV7gDlFY9RwwCNUC2LgC1yNHEs48oLVQOYg2iiYKGcIyLUKoSI4
-         Q5ig4hJKdjaKX25L814oflF8N6wNuqvS/VO5mAMJoW9BuXOhQ155xDqMblDXFQI6aC1r
-         SEWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679558; x=1797284358;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=wuZ7ViAVb7SViKsJeqMbjJ4ZM9WZL5AdmoGMD+y6AtxowS70F9pxKwrh/uPW2cW2/S
-         tmwgW2HlGcDAyDfcEGqIWRUiLcOaGpaH3Q0/bJmQ3ZzT+I9ZyFI3x8lMPC/Gk08MDua1
-         P4JBc71FKGy1DP8C3TGm4GE+hdLopnGpbErDi0GNDOryU1EbhorVL5mZ6epTFDbkeS8I
-         BE9sJ/a8GjSMzcmXOjzq/bK8b6rlzS0eR9a2bo9svhjfWqve1bv5R3tawiiaQrF/Hi4h
-         xUhP/4zA+eb/3Vq8a1r8mDkAKiCn/rP4MbZpAlzfqUPGM4nmueCVWGw1sv0nmzEMpyBY
-         E9nA==
-X-Gm-Message-State: APuU4Z+EERLfkz9E6h1cfkMJakJvL80iVljagsprQSj6q+3BI5Wnixkr
-	pRqQ+AYqU4TGhkiNBxU9+UrkgWZP59WuqcU9cx0UntnzO9Gj9n4C0qoER7meOQixcUk=
-X-Gm-Gg: AZFdTZcep2FtxqC7a0OC9Y7uRgLuMlk5YcfpVjEQVbZHmPhohFVECqbRF78sGv8W2PA
-	WIELzHwCi/HwIG0OGI6a/BYhmE0ShsYPoWgWxmwkE1lIeUQJegRRDmISjTQnCVL1z+MEIZxPycW
-	TYX5P5Ot5AMwgC7rEpk9W7Pp+1/ZZNnCOgTnMWEXmtiIxy/g+wiMPPw9+XhCP2Uv4YhOs9GRBrK
-	OqBfQhrcmhuxAHZv3XfaLyqGZLMUQvqcLtYRcR5NiKkcd8Tan25R9Uz6JO7vH06hOTPdU14M7Vg
-	kvmzQ6IsbLWuUdSksOsBigp6ATj/nHHKLEChpFg3pvyqxJMjww4rR8k4h6Fg7K6ZIveTSFw4EDr
-	jseRixu3Bs6aW3ywLMAFnlVpZJI7B3QJ3ZHyJk8v66z221Bk6cQkBsheV5+x0bkh6sSD31NE1OC
-	fqCjEoMiBqyLbOVG1qMTHyOUR/t0notxPia8hDgNF9JTbhdHQEETRtd1jKJygTzNj069e5OfMtN
-	NyvL02BCrOfnK+4pMJPcW90HgscV7kivpBxpFRfGctUOmQ/MSy44F6VGeef6V3F0gmlQEQZdYth
-	LyynYMmTcuNYuxmxSBejF8C3U/ENsweJGy3pLW0Z0AWoZBxx5ZEq8XC+512D4bNQo3/MSrgCJUL
-	ZWEA=
-X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr256704225e9.4.1796679557937;
-        Mon, 07 Dec 2026 13:39:17 -0800 (PST)
-Received: from L9JK9NPFH9 ([104.28.20.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c01020sm15462415e9.15.2026.12.07.13.39.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 13:39:16 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	David Keogh <dkeogh@amazon.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Alasdair McWilliam <alasdair@mcwilliam.dev>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Breno Leitao <leitao@debian.org>,
-	=?UTF-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	nh-open-source@amazon.com,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"Remy D. Farley" <one-d-wide@protonmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Roulin <aroulin@nvidia.com>,
-	Anil Kaushik <anilkaushikwireless@gmail.com>,
-	Demos Ra <demosthenes.ra@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Joe Damato <joe@dama.to>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Li RongQing <lirongqing@baidu.com>,
-	Louis Scalbert <louis.scalbert@6wind.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Song Liu <song@kernel.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Wang Zhan <wang.zhan@smartx.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zhou Qiuyue <n0ps1edzz@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jeff Layton <jlayton@kernel.org>,
-	Tianyi Gao <tianyi.gao@linux.dev>
-Subject: Re: [PATCH net-next v3 09/11] veth: add VETH_INFO_TX_EXTRA_HEADROOM
-Date: Mon,  7 Dec 2026 21:39:05 +0000
-Message-ID: <20261207213905.78690-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
-References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-10-tianyi@cloudflare.com> <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8OYi5RJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3743F1F00936;
+	Mon,  7 Dec 2026 21:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679668;
+	bh=w1TgrEe/xK/kaL7KsHfgJU9n7lugObLPiv21QbpqFq8=;
+	h=Date:From:To:Cc:Subject;
+	b=G8OYi5RJi8Ps/zupg/9Pj304+sQ1Ern83dy3TtTVHkK6bZEeRmpfZdvG4cuRoPb2o
+	 T8rnT4D05WfxQQ8fUFxtKv+APBsy+QP5bWzkVVcy4AjCjUQjz3Q8g1xHCqRk+wKIB6
+	 MpuF0ZxEa6PohBjs0TKJIvjaI8YP/OsWtCemybFEI7lYMSrCSaGvgfyTZh+tiW3xPa
+	 g2hxKCYalZSu4cv6XlkJtzwOnN6WDDawDxs9ckzK+8kHJF8Lg0vG9DSG1CKLuqYrWh
+	 5GwBOBNcCRo5uZq44RTGt8rReGJvDWMU+DLMMMQlzHKIfmScAfsB0FGq97B/pe0TXq
+	 Z80rF0oUZFI8Q==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id BF134780043;
+	Mon,  7 Dec 2026 16:41:07 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:41:07 -0500
+X-ME-Sender: <xms:8ycXa6sWE0nbZ5QnCJFXwjeT7VvOyvUa_Lg4Z1cZcq9dxt_OCvm7lQ>
+    <xme:8ycXa6QcsU4j70Kcfrs8VtJZ7QAxp773P0Ix2s53sW4D4XqStF4HoJPRe4ErK1leg
+    BPCzykDEMHW2Dj5_Imvm7gPb-zhIE-T1ZpK7MNvuwBeXfQY4NzW3IE>
+X-ME-Proxy-Cause: dmFkZTGfqn6I+mNiijGJQkKfyqJtp2nOHRRlR7Fhz/L005ogSF2FVoLZFXWVY5gNo5ZAd8
+    vah0a/ndORRcFKklVePQTV2R5RjY2fsYf0k8XV+lPnr408fFFYqOh1NoQV7IJcM52Yh/ae
+    U8rjK8M5WieZx9llmTO04zuLFdNe61j5vd0sLaalmot1DCHr4utgrLwMxFMr7V5OwJJmGo
+    pcBF7iDxfp2hz7MTeRkjqVVxvHbevK016EXepAEtymygirgN97i4raHOuiqAqVn4430mEX
+    kU5xHx9JBIVRCHMebMeG7nw194HJc9jKwz7lSmRSj8JwuY8Onr6ac73BNTeioJzVfFtjYM
+    Bvtk1Xofn1zAjr+REu8aUibgeOLxIbI9yw91Ft1+5Mica4seWw7oIyh2inbLPt9pKYv9K9
+    I6yz6jwwjq9e6dd3FH+LkHMPBrMEoRXpBDglv6fKfuuBXeLxsyPlbEQnV2itApJm4g3cHg
+    AW83oX58zsKWA19/JeY2v+ZCNP+JxAnVx7cr5WCYN/yWYuMAEPJP84l/o+7/XDG/M8apny
+    ZqAKct8y4lsIfTK4Hs9PVdN56ViLs0sxwucTe4q/Nc5xzL0Y76xZEec+rRwaFFzFuFGfP2
+    4UufhPqQ4F8j4vc11udS0bCEddFFq2BhtwuysZeJ9zCq359U58Ho+j7vxTww
+X-ME-Proxy: <xmx:8ycXazcK-EL4z_NwlIt7c42y-0E74EisNIscIvE0nrjv1QaMFWt1mg>
+    <xmx:8ycXa5qK6pQeDM-htMtqOtshXU7e_phsuKo6_-6ZRVhJZDcNFO-VFA>
+    <xmx:8ycXax-jGUdtztpCKv2N2hbTn-jA_kE0BfcpjIMdEOQcZz0kYM9HPQ>
+    <xmx:8ycXay6lRKfSSCQRPapftizlEvRRLjJookMboNCzT4kO_jxa0dlw0A>
+    <xmx:8ycXazghwQbR5nobvI2OllniSYpKOV8AIr8CpLk0dkvVw28_qaUPVI3d>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 654E4F60088; Mon,  7 Dec 2026 16:41:07 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -165,113 +77,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+X-ThreadId: ACsle0jVJ7oJ
+Date: Mon, 07 Dec 2026 16:40:47 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ bpf@vger.kernel.org, netdev@vger.kernel.org
+Cc: eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com,
+ sdf@fomichev.me, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261207213431.15950-1-mason@kernel.org>
+Subject: [PATCH bpf v2] bpf: Restore transport_header from csum_start
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Willem,
+GSO packets are dropped on redirect if a BPF program has removed part of
+their TCP header and put it back.
 
-Thanks for the review.
+bpf_skb_net_hdr_pop() moves transport_header past the removed bytes, but
+bpf_skb_net_hdr_push() doesn't restore it:
 
-On Thu, 3 Dec 2026 03:17:37 +0000, Willem de Bruijn wrote:
-> On Tue, Nov 24, 2026 at 12:59 PM Tianyi Gao <tianyi@cloudflare.com> wrote:
-> > ---
-> >  Documentation/networking/netdevices.rst |  5 +++
-> >  drivers/net/veth.c                      | 44 +++++++++++++++++++++++++
-> >  include/linux/netdevice.h               |  5 +++
->
-> veth and core networking code should be split.
->
-> a callback just for this is unfortunate.
+    bpf_skb_adjust_room()        /* removes 8 bytes of the TCP header */
+      bpf_skb_net_hdr_pop()      /* transport_header = TCP header + 8 */
+    bpf_skb_adjust_room()        /* adds them back */
+      bpf_skb_net_hdr_push()     /* doesn't change transport_header */
+    skb_do_redirect()
+      qdisc_pkt_len_segs_init()  /* no TCP header there: packet dropped */
 
-I will remove the callback in v4. This also removes the core code
-from 9/11, so it changes only veth.
+The fix used here is to set transport_header from csum_start when the
+bytes are added back.
 
-> >         unsigned int            requested_headroom;
-> > +       unsigned int            tx_extra_headroom;
->
-> u16 to be consistent with tx_extra_headroom in net_device?
->
-> consider reducing both even to 8b to minimize overhead (even if it
-> fits in holes today, that is opportunity cost).
+Packets that aren't CHECKSUM_PARTIAL have no csum_start, so they stay as
+they are. So do tunnel packets.
 
-See below.
+Fixes: a9d08fe60fa7 ("bpf: Move the transport header with the moved headers")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is v2 of an AI generated fix for a low severity bug in my commit
+a9d08fe60fa7, on top of bpf/master.  AI generated tests reproduce it, and the
+packets arrive with the patch.
 
-> > +static unsigned int veth_get_tx_extra_headroom(const struct net_device *dev)
-> > +{
-> > +       const struct veth_priv *priv = netdev_priv(dev);
-> > +
-> > +       return priv->tx_extra_headroom;
-> > +}
->
-> Let's avoid this complexity with the added callback.
->
-> If all sources just add their length, then they can also subtract it
-> unconditionally.
->
-> Downside is some overallocation, e.g., in the case of XDP. Is that
-> problematic, does it cause a fall-over to a next bigger buddy
-> allocator order?
+v1->v2:
 
-Yes, if needed_headroom is not 0. For example, a bridge with a vxlan
-port sets needed_headroom to 64. A fixed 256 on top of that gives 320
-bytes of headroom, against 256 in v3. Then an IPv4 UDP packet needs
-kmalloc-4096 instead of kmalloc-2048 from a payload of 1350 bytes. In
-v3 this starts at 1414 bytes. For IPv6 the two limits are 1337 and
-1401 bytes.
+- Restore transport_header in bpf_skb_net_hdr_push(), and only if it may have
+  been removed.  v1 could move it outside the packet (Sashiko).
+- The message says what stays as it is (BPF CI, Sashiko).
 
-Jesper suggested 192 instead of 256 for generic XDP and veth [1]. With
-192 in total, every payload up to 1472 bytes stays in kmalloc-2048,
-with or without the bridge. That is a separate change, so I will keep
-XDP_PACKET_HEADROOM in v4.
+If a program removes both the IP and the TCP header, the packet isn't
+CHECKSUM_PARTIAL any more, so it stays as it is too (Sashiko).
 
-> If the issue is that needed_headroom can change between XDP adding and
-> removing with it, then perhaps keep an extra net_device field just for
-> xdp_headroom instead. Easier done if both can be u8 (words, for
-> instance).
+Two kinds of programs that work today can break.  If one removes TCP options for
+good and then adds bytes behind the IP header, its packets can be dropped.  If
+one puts the IP header back and then cuts the packet in front of the TCP header,
+bpf_skb_change_tail() returns -EINVAL.
 
-Yes, openvswitch changes it in ovs_update_headroom() under ovs_mutex
-only. So needed_headroom can change at any time.
+v1: https://lore.kernel.org/all/20261206235046.15950-1-mason@kernel.org/
 
-I will take this approach in v4. The XDP part moves out of
-tx_extra_headroom into a new xdp_headroom field next to
-needed_headroom. tx_extra_headroom, xdp_headroom and the copy in
-veth_priv are all a u8 in units of 4 bytes.
+ net/core/filter.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-> Then the arithmetic between needed_headroom, tx_extra_headroom and
-> xdp_headroom has to be done on every allocation, but they're all
-> adjacent and two adds are not expensive.
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 4e1e1b71049cd..a921ada402ef7 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3408,7 +3408,7 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
+  * bytes at @off. Both move the bytes in front of @off together with skb->data,
+  * and leave the rest of the packet where it is. Return true if the transport
+  * header is in the part that moves. A transport header that is equal to the
+- * network header stays equal to it.
++ * network header stays equal to it, unless it was removed.
+  */
+ static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
+ {
+@@ -3422,6 +3422,10 @@ static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
+ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ {
+ 	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
++	/* bpf_skb_net_hdr_pop() leaves a removed transport header at @off. */
++	bool trans_removed = skb->ip_summed == CHECKSUM_PARTIAL &&
++			     skb->transport_header == skb_headroom(skb) + off &&
++			     skb->transport_header >= skb->csum_start;
+ 	int ret;
+ 
+ 	/* There's no need for __skb_push()/__skb_pull() pair to
+@@ -3432,7 +3436,10 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ 	if (likely(!ret)) {
+ 		skb->mac_header -= len;
+ 		skb->network_header -= len;
+-		if (trans_moves)
++		if (trans_removed)
++			skb_set_transport_header(skb,
++				max_t(int, skb_checksum_start_offset(skb), off));
++		else if (trans_moves)
+ 			skb->transport_header -= len;
+ 	}
+ 
 
-An XDP attach on the peer sets xdp_headroom to 256 bytes, and a
-detach sets it to 0. Each allocation reserves, in bytes:
-
-    min(max(needed_headroom, xdp_headroom) + tx_extra_headroom,
-        needed_headroom + 512)
-
-needed_headroom is read at each allocation, so a later change takes
-effect at once.
-
-The extra headroom, XDP part included, is at most 512 bytes, as in
-v3. Any number of tcx programs can still be attached.
-tx_extra_headroom is the veth attribute plus their tags, capped at 512
-bytes.
-
-veth writes its attribute to tx_extra_headroom once, when it creates
-the pair. tcx keeps the capped value it added in struct tcx_entry, so
-a detach subtracts exactly what it added. For example, a veth
-attribute of 128 and two tcx tags of 256 give 512, and a detach of
-both gives 128 again. Therefore the core no longer needs the callback.
-
-The maximum of 512 bytes is 128 units. veth rounds up an attribute
-that is not a multiple of 4, and reports the rounded value. tcx
-rounds up the sum of the tags.
-
-I will also convert xdp_helper to getopt (4/11) as suggested, and keep
-the BPF maintainers in Cc.
-
-Let me know if you have any questions on the plan. I plan to post v4
-later this week.
-
-[1] https://lore.kernel.org/all/afe441ca-d616-4132-ae68-95d3ae5e111f@kernel.org/
-
-Thanks,
-Tianyi
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
