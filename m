@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638912;
-	b=HluAZd6E9UWS+lWmhZljQTF3xtH22ODtOymo3OlzcVfYLETO5NASfRqNdWxt38KoNyiA
-	 7mo37NFp0JBx3Bf/zheqIVaZObZClMX7Z+u97nXPP0NMqJOOzuuZsJjdpafLzbWQ6Al+6
-	 rmHNDVutcb9ToLZEyfwwA/yscX6p3a+M/IbYXpjkCGgIxT72I6y5Eju9/2hSl6/CKVf1u
-	 FxzPmYYb1yugsJVgOGwgT2vfOu0+E3giwvjBZ/2eJZj7b+0W2L28Y6ZvfISxmomsqWD/d
-	 B6/8tqinF3HITbavGFe2kfNdZ8g0PT6/lg4LgeXrL7j4L6Pw8+UmelOipBo5aVajyHg==
+	t=1796638913;
+	b=s/QaHM+7x7CO0jz0qhbhjqtXcf5+44QFu5uzsNVyg2Xbwk7Fb0jSmoDmi72ar4eeSKUN
+	 VySRzAgtqrHe8q9ne+IhhNA/kNUhUYOLhPogIZchhAZfrsD2Naid9UKZVT5e21MB4IAm6
+	 PGToABemG6KXd8u14KRzttMCF0tdUIAzTHW7Iia/CZ9ndwAyIoIO/dtLcBDSseGHScdN6
+	 nCq30JO4POceE5i5DIpjdK9tTX9aZHmbNqCEdB1E4M32MF55xToLF+rrbPLbmeL00oUvJ
+	 s3ouSlV0zR21XVcJOFInz4Qz0g/SaVNZ0vuxo98pcbv3awUbFSeiTLCdn+uPCTz1W0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638912;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=1OU0J/aatHMz16yszRzGVZR3ZCi5eEzWcw+nsGq0T/0=;
-	b=OkLGeHmubrrz6FzxJts2eEDXmbI3A4+lNC232jR8dH3kR1ZwEAbnoewGRaOq1uSljJXq
-	 VeBpiBzxyAn58uaO08HaMpBoqyvLI9/qixMP6OUkg8Cnjp1Z6IOUHY+Zl1oRcsb1607FS
-	 e+86GUSt3n+twTULePr5yAi9mrUj0+UFxOI8FuY9ZxD3fCa4IHEeo9lOELG0StOv90mAZ
-	 pgVx0EQQfxzlIC3/PpkHPj3JqLvB3i1LRbv55xnlR1069BVGF8WEOjMolqA96hZIUqiPn
-	 d+ms3uUe5NSGEQVl3bAYQxR2O6zl43Og9D8bh49oRrMj5SoeIVSQqwJdIY80M77k4qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638913;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=FRKGQU9y5gy02U6yUhSRZ+lIswe/uRongFOySUbezfQ=;
+	b=eUKtNA/kDqM5jqmEAbEZhENAJI0R8sFvijtl5MkXmABSfGjgW7rZfbduU9YO5QwIunQQ
+	 ypjLtdOhQ5XKuzn4I+E3LAW+HxAtpM25GKFlozKMWIVrXTgIDMv9PEFnL8m+M2DCulbJS
+	 TVq7ONlrKknRFYE4+WKIMQuiB7hQ0/FZhqWatbxBP6x1NjmeiIFtuPTbI1dIet5ok8usK
+	 9fCxZ9SeGiXU7DnLW0kM1lkCgIp3VfIsuO/T/GLJV3zCympSDMevFR1TpWNZ4bFgY84Qv
+	 EgTr+FtlJONWWic+3W9zoLI9UQvTdp629BtgfIiCQWxWZg5CDbREfb9Akdnm9QKhG7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ADGWy5YM;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfgvUTeG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BA5606A32F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BA5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C62B606A322;
+	Mon,  7 Dec 2026 10:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ADGWy5YM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796638912;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1OU0J/aatHMz16yszRzGVZR3ZCi5eEzWcw+nsGq0T/0=;
-	b=ADGWy5YMsiwU1jaiiqnOdJfG8JQ2iPjBdQ9wPaqXrCMXr/bmy1FG8e+t83RpKHyMV/MDi/
-	bcj/KH+qzV0TyE9lNCjipL3lsUggNwKnc6vvun9cLsmuR4MJgmJePRSy0p4B5Ol1p4fVed
-	V95L5zz94nH65ge5YpslGZOP8sIdx20=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-407-4qxlEsJDP7exblLePUalbQ-1; Mon,
- 7 Dec 2026 10:21:49 +0000
-X-MC-Unique: 4qxlEsJDP7exblLePUalbQ-1
-X-Mimecast-MFC-AGG-ID: 4qxlEsJDP7exblLePUalbQ_1796638906
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 82D901802573;
-	Mon,  7 Dec 2026 10:21:46 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2E9761801A7C;
-	Mon,  7 Dec 2026 10:21:39 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Henry Tieman <henry.w.tieman@intel.com>,
-	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Preethi Banala <preethi.banala@intel.com>,
-	Kiran Patil <kiran.patil@intel.com>,
-	Dan Nowlin <dan.nowlin@intel.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Ivan Vecera <ivecera@redhat.com>
-Subject: [PATCH net v2 10/10] ice: fix unsigned stat widths
-Date: Mon,  7 Dec 2026 11:20:27 +0100
-Message-ID: <20261207102028.1027184-11-poros@redhat.com>
-In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
-References: <20261207102028.1027184-1-poros@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfgvUTeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C441F00A10;
+	Mon,  7 Dec 2026 10:21:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638912;
+	bh=FRKGQU9y5gy02U6yUhSRZ+lIswe/uRongFOySUbezfQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IfgvUTeG242bAypbuCfev/UV28fSe3s7B9J7G1BB9C/JfV3K8wB4IkINpymG/7Wz+
+	 tNBVzFi9QdnIrnR/0PRyntuzf0VGitVVcjOTWqbfhcNkv8kU9uVJWkIijYAGLpmNxh
+	 M2l+mIG3eHZlpY76vOQtgLCZJ0nIf+I60iqsGggGhMxrhYWrswN58Uz+UiuWZRr+tx
+	 vs/0jHAQmeDjW6LjIn+lAhaijA1upPI/srr3NVLjemK8DlRqAtmeHBoK7CyTrLVPAr
+	 +mQVH3s0uT3I8nl11pBa41rPRmPrS6ues+cjYWXxYQY7MrHtJCs28vI30RWynBcBGf
+	 T3EH6sX20EW0w==
+Message-ID: <5446c7d5-dcd3-44e6-9c5e-afba4d7c7c8c@kernel.org>
+Date: Mon, 7 Dec 2026 11:21:47 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,55 +51,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from
+ becoming ID 0
+Content-Language: fr
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Kalpan Jani <kalpan.jani@mpiricsoftware.com>, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev
+References: <179654229702.483753.14916978481562491065@skku.edu>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <179654229702.483753.14916978481562491065@skku.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-tx_restart, tx_busy, rx_buf_failed and rx_page_failed in struct ice_vsi
-are u32, but ice_update_vsi_ring_stats() fills them with sums of the
-64-bit per ring counters. The values are truncated and the ethtool
-statistics exported from them wrap at 2^32 while the ring counters keep
-counting.
+Hi Kyuwon,
 
-Make them u64 like tx_linearize next to them.
+(Please don't cc CIs/Bots next time.)
 
-i40e fixed the same truncation in commit 3b8428b84539 ("i40e: fix
-unsigned stat widths").
+On 06/12/2026 09:03, Kyuwon Cho wrote:
+> The in-kernel path manager can classify the endpoint linked to the initial
+> subflow as ID 0 even when that endpoint has a nonzero port. The resulting
+> port-bearing ID 0 ADD_ADDR is stored with that port, but ID 0 removal looks
+> for the required portless form. The stale announcement then makes a later
+> announcement hit the warning in mptcp_pm_announced_alloc().
+> 
+> Normalize MPC endpoint lookups to port zero, and only rewrite an endpoint's
+> ID to 0 when its port is zero. This prevents the invalid port-bearing ID 0
+> entry instead of making removal accept it.
 
-Fixes: fcea6f3da546 ("ice: Add stats and ethtool support")
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
----
-v2:
-- repost directly to netdev, no functional change
-- dropped the Assisted-by tag, the process documentation no longer asks
-  for it
+Or said differently: a port-bearing endpoint cannot become ID 0.
 
-v1: https://lore.kernel.org/all/20261002130752.2597259-11-poros@redhat.com/
----
- drivers/net/ethernet/intel/ice/ice.h | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+(no need to send a v3)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 432da05c48c08a..a14e290ef27aff 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -345,10 +345,10 @@ struct ice_vsi {
- 	u64 tx_linearize;
- 	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
- 	unsigned int current_netdev_flags;
--	u32 tx_restart;
--	u32 tx_busy;
--	u32 rx_buf_failed;
--	u32 rx_page_failed;
-+	u64 tx_restart;
-+	u64 tx_busy;
-+	u64 rx_buf_failed;
-+	u64 rx_page_failed;
- 	u16 num_q_vectors;
- 	/* tell if only dynamic irq allocation is allowed */
- 	bool irq_dyn_alloc;
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
+Cheers,
+Matt
 -- 
-2.56.1
+Sponsored by the NGI0 Core fund.
 
