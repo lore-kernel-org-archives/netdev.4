@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640813;
-	b=irW5VHjHpxI9BxNGmQLY5qGyt4DCGVv4BRa2M4e4nkNGDDGJOIWyWRx9PTeYvhQ01w9z
-	 36zpB3aO5qCLqdmLWm87LcT7bTtyMZa4hC0b5o7x8f6YrR/oE3257knX/5zLomoSIunL0
-	 0ystTrmHQSk6RrFfKvCU5HdkHAJz1JYcq5GaiQWR5ecJ/elP4oLl3UAIhkJO0x9MA9LrQ
-	 Q3JyxCB/xymdmVPOa17VhT6zzf2MpGWBkZPuKxnphyiDCI8H+VhTcAhkybePV2yj9obDy
-	 +4Os1Wmoq9yfS4vK/1dpmblm4mRe1tvaQr0c+C78vc5lnw6Xob6vB4uTTusFtFrvXlQ==
+	t=1796640834;
+	b=xPdDm28ILzrD9jebRpHdHRdyGYvfbzE6fnHFGCK80NcCeHcTwHJMEexWQowPOQUfeF1E
+	 DQfNFzT3mNN0Cb6TG2DkzCdz9Jm/U/bkYUJ9WGJMrSfHQjqCaI4VOwNkDDqQMInaoDq9f
+	 RTcepkOYOiY0FV3tv3NLLGkD7Ig/j0X1u0AWXXqxiMSIkV/baADqy5lrhht3cdpxBxaqF
+	 Tw06mutVcxXL5YZayvIwFj1rBqC6pyShhm68TV7YcPeRfVsn/2+Xv+skitgVoN9tFiv5V
+	 gi1TXYBFOiOXj79nifFf5AonoI2kE6vdZJi0RX0xpB1RrAoLo1PUVfQyoAArfD4pBfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640834;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JU2coo5HL+xTWrIVnGkZQ3yHWBv/Acl8nXkQvwlbElM=;
-	b=OB6G33KqgWhDre2jgbuPmBY574hdugMsYhuFWafEQmH7flznoNfpGNlVDACLAbVvrujn
-	 ik61zGMTIWpXswldxU5GnfPYM1HXvHWe0nvW6kGU5DP97IkO0tsV5jmGwvniASSF3Le6p
-	 kHh92iLhk48Hs2v0tpPiB7C+C4z0Ls6WKc+myAfD8YjQJp2xiJ9oEatWNCcvJt4xqHWXR
-	 tAksAUSXDcS+JgS9XJroSokx/LZmQHwALMEQ1FAyqt3ZW5M8ttIMlwPj1uxzEP5tLahsD
-	 UUc4h++bBZtbK5OSMqifgSmXWYI9ctb8jCDgil9mHv4TkcuugResMmoNxiFgL4NEGkg==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lb38nMxOfAlLbtezAc3dRCaDpF4QbPhXFYzRnbMlPHM=;
+	b=PiJR1b0574g5EAV4SoWRVW+jvHknIV7vSzOaDaGZ4Mru8Nx1OT9Wcbsy8MhuCscR7jjc
+	 uohfJZ8mYofxW+iiJ0eIRARrwaJ/PvHVuIa51/LMh2RnEQ7U9sJs0lytRDA1HVE03F8aR
+	 E/aEboMLjbK139dZw/cibXPZaHBUa3a+O+ZOVnwPhrYR46RcbpuqJBL42LXGneUviDDMZ
+	 NtXGXcOe2+LjFGMZF+tznfnCbH/le9eCNv941WxClBOE6ADHrf4tInJe1oiNl3TcWeq/P
+	 ERU1trqmKhIQLZEiRyYuhCMMq0vFZCVr5ZzOoX5+6kHS134kqtVvRI3JnqKDAaVSbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WyLvYcCT;
-	arc=none smtp.remote-ip=91.218.175.31
-Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FKZ15oLN;
+	arc=none smtp.remote-ip=91.218.175.43
+Received: from mta0.migadu.com (out-43.mta0.migadu.com [91.218.175.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC3E606A322
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC3E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BD6606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BD6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WyLvYcCT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FKZ15oLN
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ftTREKa5P/ja4eVeg0n5Q0son+Bm+HVgk/iUwU+9HDQ=;
+DKIM-Signature: a=rsa-sha256; bh=JwIXtkgmQnvWYqCsXOrCGYCDMk1uEahCPH3Tnd+gNFQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796640810; v=1; x=1797245610;
- b=WyLvYcCTN4QzhBS9MluKSkf0x3x8N2pXlwRpakN4gLTdizT1nJmirUVk804exTSvSqHn5Tb8
- DifZvzlBGQIi3WPLU4995lBDetDJHN7uUkxpz+z/G1oxolZSxGBVG8k+HsL5bOXM9Dngxu2l35J
- hVQ2GBLorFuHddbwWjE5uP2U=
+ t=1796640831; v=1; x=1797245631;
+ b=FKZ15oLNAgFAU19bI6BW6i5qhIhKNLEGMZAQSSRT8br1OanJNadSB4fygarlxeQL6f+yCYYo
+ iUFDqPl+SofebJNZN4aS2hBMr5+UXhJope1sH5TtKXOYwf2l1BvhCaQ/Af04+zjPqCvhiyPr1iK
+ OjmlVfPMjhhF9MUQ8bc5F4Cw=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3019444c20ff103f;
-	Mon, 07 Dec 2026 10:53:30 +0000
-X-Mizu-Trace-ID: 3019444c20ff103f
+Received: by smtp.migadu.com with ESMTPS id dd73ae44f87320ff;
+	Mon, 07 Dec 2026 10:53:51 +0000
+X-Mizu-Trace-ID: dd73ae44f87320ff
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
@@ -55,30 +56,31 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Martin KaFai Lau <martin.lau@linux.dev>,
 	Song Liu <song@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Junseo Lim <zirajs7@gmail.com>,
 	Leon Hwang <leon.hwang@linux.dev>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Junseo Lim <zirajs7@gmail.com>,
 	Yuqiang Sun <izaiahsun@gmail.com>,
 	Peter Oskolkov <posk@google.com>,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
-Date: Mon,  7 Dec 2026 18:52:42 +0800
-Message-ID: <20261207105311.172384-1-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf v2 2/2] selftests/bpf: test lwt_xmit reroute of an IPv4-in-IPv6 encap
+Date: Mon,  7 Dec 2026 18:52:43 +0800
+Message-ID: <20261207105311.172384-2-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207105311.172384-1-jiayuan.chen@linux.dev>
+References: <20261207105311.172384-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,67 +92,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After an lwt prog pushed an IPv6 header, bpf_lwt_xmit_reroute() hands
-skb->sk to ip6_dst_lookup_flow(). When the flow has no source address,
-the lookup reads inet6_sk(sk)->srcprefs, and inet6_sk() is NULL for
-example when:
+Add a test where an lwt_xmit prog pushes an IPv6 header with a ::
+source on an IPv4 packet and reroutes. On an unfixed kernel this
+dereferences inet6_sk() of the IPv4 socket and crashes; here reaching
+the end is the pass.
 
- - skb->sk is a request_sock, e.g. for a SYN-ACK.
- - skb->sk is an IPv4 socket, the IPv6 header was pushed on an IPv4
-   packet.
-
-KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
-RIP: 0010:ip6_route_output_flags+0x279/0x4c0
-Call Trace:
- <TASK>
- ip6_dst_lookup_tail.constprop.0+0x26e/0x1050
- ip6_dst_lookup_flow+0x101/0x1e0
- bpf_lwt_xmit_reroute+0xc18/0x18b0
- bpf_xmit+0x28f/0x400
- lwtunnel_xmit+0x2a7/0x620
- ip_finish_output2+0xa67/0x1f80
- __ip_finish_output+0x510/0x7e0
- ip_finish_output+0x2f/0x320
- ip_output+0x171/0x3e0
- ip_push_pending_frames+0x200/0x260
- raw_sendmsg+0x114c/0x3680
- inet_sendmsg+0xdf/0x100
- __sys_sendto+0x3ef/0x500
- __x64_sys_sendto+0xe0/0x1b0
- x64_sys_call+0x1375/0x27e0
- do_syscall_64+0xe7/0x630
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
- </TASK>
-
-Pass the full socket, and no socket if it is not an IPv6 one while the
-flow has no source address.
-
-Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
 Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 ---
-v1 -> v2 : Just resend it.
-v1: https://lore.kernel.org/bpf/20261122041401.189733-1-jiayuan.chen@linux.dev/
----
- net/core/lwt_bpf.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../selftests/bpf/prog_tests/lwt_reroute.c    | 20 ++++++++++++++--
+ .../selftests/bpf/progs/test_lwt_reroute.c    | 24 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 72c86ff2a847..33f710d92106 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
- 		fl6.daddr = iph6->daddr;
- 		fl6.saddr = iph6->saddr;
+diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c b/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
+index 6c50c0f63f43..01387c0f1b19 100644
+--- a/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
++++ b/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
+@@ -18,8 +18,8 @@
+  *
+  *    ip route add 10.0.0.0/24 encap bpf xmit <obj> sec "<section_N>" dev link_err
+  *
+- *  Here <obj> is statically defined to test_lwt_reroute.bpf.o, and it contains
+- *  a single test program entry. This program sets packet mark by last byte of
++ *  Here <obj> is statically defined to test_lwt_reroute.bpf.o.
++ *  The lwt_xmit program sets packet mark by last byte of
+  *  the IPv4 daddr. For example, a packet going to 1.2.3.4 will receive a skb
+  *  mark 4. A packet will only be marked once, and IP x.x.x.0 will be skipped
+  *  to avoid route loop. We didn't use generated BPF skeleton since the
+@@ -42,6 +42,7 @@
+  * --------------------------------
+  *  1. Reroute to a running tun device
+  *  2. Reroute to a device where qdisc drop
++ *  3. Reroute an IPv4 packet with a pushed IPv6 header
+  *
+  *  For case 1, ping packets should be received by the tun device.
+  *
+@@ -241,11 +242,26 @@ static void test_lwt_reroute_qdisc_dropped(void)
+ 		close(tun_fd);
+ }
  
--		dst = ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
-+		if (ipv6_addr_any(&fl6.saddr) &&
-+		    sk && sk->sk_family != AF_INET6)
-+			sk = NULL;
++static void test_lwt_reroute_push6(void)
++{
++	SYS(out, "ip link add link_err type dummy");
++	SYS(out, "ip link set lo up");
++	SYS(out, "ip addr add dev lo " LOCAL_SRC "/32");
++	SYS(out, "ip link set link_err up");
++	SYS(out, "ip route add %s dev link_err encap bpf xmit obj %s sec push6_zerosrc",
++	    TEST_CIDR, BPF_OBJECT);
 +
-+		dst = ip6_dst_lookup_flow(net, sk, &fl6, NULL);
- 		if (IS_ERR(dst)) {
- 			err = PTR_ERR(dst);
- 			goto err;
++	ping_once("10.0.0.2");
++out:
++	return;
++}
++
+ static void *test_lwt_reroute_run(void *arg)
+ {
+ 	netns_delete();
+ 	RUN_TEST(lwt_reroute_normal_xmit);
+ 	RUN_TEST(lwt_reroute_qdisc_dropped);
++	RUN_TEST(lwt_reroute_push6);
+ 	return NULL;
+ }
+ 
+diff --git a/tools/testing/selftests/bpf/progs/test_lwt_reroute.c b/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
+index 1dc64351929c..c969962926e6 100644
+--- a/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
++++ b/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
+@@ -4,7 +4,9 @@
+ #include <bpf/bpf_endian.h>
+ #include <bpf/bpf_helpers.h>
+ #include <linux/if_ether.h>
++#include <linux/in.h>
+ #include <linux/ip.h>
++#include <linux/ipv6.h>
+ 
+ /* This function extracts the last byte of the daddr, and uses it
+  * as output dev index.
+@@ -33,4 +35,26 @@ int test_lwt_reroute(struct __sk_buff *skb)
+ 	return BPF_LWT_REROUTE;
+ }
+ 
++SEC("push6_zerosrc")
++int test_lwt_reroute_push6(struct __sk_buff *skb)
++{
++	struct ipv6hdr h = {};
++
++	h.version = 6;
++	h.payload_len = bpf_htons(skb->len);
++	h.nexthdr = IPPROTO_IPIP;
++	h.hop_limit = 64;
++	/* 2001:db8::3, a fake address */
++	h.daddr.s6_addr[0] = 0x20;
++	h.daddr.s6_addr[1] = 0x01;
++	h.daddr.s6_addr[2] = 0x0d;
++	h.daddr.s6_addr[3] = 0xb8;
++	h.daddr.s6_addr[15] = 0x03;
++
++	if (bpf_lwt_push_encap(skb, BPF_LWT_ENCAP_IP, &h, sizeof(h)))
++		return BPF_DROP;
++
++	return BPF_LWT_REROUTE;
++}
++
+ char _license[] SEC("license") = "GPL";
 -- 
 2.43.0
 
