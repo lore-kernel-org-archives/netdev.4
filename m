@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634513;
-	b=hZFHbFyhJWjVKqPjUbwkDPri897fCpFc/eZD0fZl/APtzeXPufuKKcSUtLRbdQBIu1SH
-	 vx94/KvPbX27YxXV72t3DJ3FBvP9DNGEGKw53JKHzURoNEp/YfvTfbwCcIFNQ9GncKUFL
-	 q/u1g9Xt/PLjYRld+EMaRMfkaCjBcrwwNF821D8jXoomWYmU4M23Qb/k8v81JXBciCJW5
-	 XlzG+DAId+h1JZzoSKr+KDzcz9t2DPNGrSP5eLAr75wCTEIrQmKjyccYcFaOXaQ4FzCFL
-	 cIf8rI66jb1DokE+tBsm2stb5yo/kOd+UAe2tpvdYMseJlQlnvnd8KZ3SwwLJHNCMsw==
+	t=1796634514;
+	b=TRlDrYBgn3+SieduF6Guk2I6p8aX4Q50mu6CSCx3dKEYfigBdzyCuM5khkBdv/DljqMu
+	 +BZMABk6qTFX3c/0G95iwTDdyyB2JJ8ec/8l2QCstUcQnY5HxbyOjhnfbmC24BwUo055M
+	 1Zau2nYf5+ggeSJMahOMOox+AVsKY3dQUolMHTsODafXnraV8B8sXie9wbhg6A9n8eZTB
+	 Da24BjW562malyfR8aiNqadNwyCjlihsItiDIxLdPgr27gTzoT9CZpwyocM51pKem1rMM
+	 XXFK3Tysb38yIYs34XUTMzQ6ZssQGLzZaWG9zDwBBf0AeW2xZJRO23nbdlru02vUESg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634514;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=21hBeZLr+un7Jpkas2hMYrld2ucoNme7TYeTeR68yv4=;
-	b=R/srhcwpLHkUwwWygegMZJjju6Ukzc2QRgX4R6plii/luabR9K7ICQ1tn0foGncOOYRz
-	 GKegr7HSIu9tiZ+vFcaqkPpXy4KC3Br407jD0+QhUMJyxRlY4TSt4Ejz6ROzJtcBD1GU5
-	 ypicgafdQvQejYB3O64XdG+jTVFQ1VquEqftM23z9p5Jo33Kxe/Y9A1UkiyjiUO/tZ1Ks
-	 /pN2oksykgLoJdGpBLytpaCVUxaq8adEpjH/+CWnsoW0ehgQWHzVOF7jsIBWafoW9XFye
-	 qLgXGlXvtZbfB5M/D1BPR8WIhYh9JynJciNjFcBO5B/6LMV5NPMEadTfURN9smzzBvQ==
+	bh=cNQXPEt4hS8eAXQYriHTsFiS3z2de8MrHs7eQjrI3fY=;
+	b=Xo6QiG/jJ/Xz00XlgOUgUBAg8xNqlRBodjVIwCYrvcXe59HBpNJxdABhZ7ee/mK0XMuX
+	 tozrxzhIOiPaAi/d/oaH+7hJQecn4rd7yIx9oNWnO71A6HW1Qe2bSiE12Du9pMlpvUZoR
+	 CjpVrDti5utHuG/IymnpNauNWRuKL8k6tkFUzJHEcYtQO/ZZjgSalIEuRYWdDSucbUn5y
+	 TCFgzSpQBqld/eQvfZ8VhBk3MkklvWGKNz5gXF0LULtUzXEgKf+DXSPh0IN6en+KNEBWX
+	 nzCzCU3P7s71l++V0XalnjuYTy/EFumM2wU7YAPtJ4OI/ehYUjYwiBAjtV88HBSfN0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ioA2EyYJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JtqsLcvG;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FRjka9xy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h3WDKvAM;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FE1606A68E
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22FE1606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF3F606A33D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF3F606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ioA2EyYJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JtqsLcvG
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76ju6j3274737
-	for <netdev@vger.kernel.org>; Mon, 7 Dec 2026 09:08:32 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FRjka9xy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h3WDKvAM
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jvoN1026184
+	for <netdev@vger.kernel.org>; Mon, 7 Dec 2026 09:08:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	21hBeZLr+un7Jpkas2hMYrld2ucoNme7TYeTeR68yv4=; b=ioA2EyYJDG+nk4hB
-	W/80S17W8NhNdS6vRKzvcGXtC4ceRPo6sL7CR5yD0ODgfu2hEXuMCI3wUOL9wqG0
-	GPRCdBjJdEJF9yvysqwOzkdq47tNBvPcaDRjZSC+2qcSb/f3IWNKC5a+erPwyvbo
-	5PWpx7C1a/umhPp1ypXO5iCeGBqzAq4jySxlio4mGJmHZgH3Dh/kUXGsLGYy62kx
-	OYK8Dihfg/5OdoZR2byqND5vkQsob9AKWp2M43YDSfSDZpE6OePdZf28csmp3TXl
-	4EqCWXqOiYsxxX5LdL0TX1Eu3oTyCTF7RxylW/F0IVXptvco/lReOX1zt7ni86hj
-	zAz0/g==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbn4xt4v-1
+	cNQXPEt4hS8eAXQYriHTsFiS3z2de8MrHs7eQjrI3fY=; b=FRjka9xynL+3+Lou
+	N9kMIYeeAvwwlgY701Lp9f5XeWLvkJsLbZvETqb0ZlFm4N2yBe5kfrzaAh6mcCyX
+	yM+5874nKO3E6ynPeB9SREio+UvZMijMKCa8gQsfBkWwV3VYDnTJLrAuaqJOr3Tb
+	Vw7aq3aC9SfKf+QaUgmujfSJ4GpXi4CwyTfhA4j+Mc3ZSbSl1aMGqYNjSxcFZcYa
+	HIW15OSBxCs0dmDvQPIPwgcbiaSrCrCB7zWPO/4xXXxWW219LcBt1AZCnDWns3yX
+	iiPuxlYfXccAtI4tif5ZAxewchzk7tu1f92HL394MLbI8VtbRonC/3nDise2lfrp
+	OiExfA==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbshpkcr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:08:32 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so335901185a.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 01:08:32 -0800 (PST)
+	for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:08:33 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-98a9c848bf0so437262241.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 01:08:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796634511; x=1797239311; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796634513; x=1797239313; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=21hBeZLr+un7Jpkas2hMYrld2ucoNme7TYeTeR68yv4=;
-        b=JtqsLcvGxvZUOek5HbBKwnUXXaIS7pzEZo1k8cyzS+cbzXi1VIMmF0NopbTUcHw8gr
-         HYznGpGj3T0KsGKjobN1NPHFvTEDjOHYrGnyPEATHpQkUAfKnQA4EmwMLw+3QM1q/N1l
-         6q6YoC2XOAfcQWFcd0Vk0wycmsRj12J1T1TWEsRZEIQC5gSV2QxeYwYGC3HnPkXOizSY
-         /VTLI+b5iBEYroMefwL2wCMNJdqQHqEEMxN26KM1FNuiBrJx2WRm/a9mRcl92tNrO3Kx
-         LGv3/F9/j2YPZeLHxR4b6Or60CoPtQ9hrGOveshRkuHAphMSbFvU8FG3oMhlkMeFTqM+
-         VswA==
+        bh=cNQXPEt4hS8eAXQYriHTsFiS3z2de8MrHs7eQjrI3fY=;
+        b=h3WDKvAMIJHjC7LUHEMyjUIeqQfa+V88LRopsPY13L64eDHEBJYSi0StbloZktznIQ
+         AilyEVFQSmFnxZRbztGakpzPbm0PUPJUi1k617iNOuwNoKzsiD8XG1WOB50aQwgqWtqf
+         us/8YbDfaQHlizgOpXtpXF8E6g7oH4MJee6nUmTNTDqWDNSMGnrFCMMj2iTEfXdc3klx
+         hpMduTVqnI5g9RPuYbCA6amO1j9QNAP+/7Y5HFJhx9hduJqz4trKQIe76p442VGrlZTK
+         s+q/LoUP9MyO7JuZMCmoY4XY2v21R3U80Nvimv05tPPR4/pXFOxbeCpB7Jg4UP+M53Fg
+         kMmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634511; x=1797239311;
+        d=1e100.net; s=20260707; t=1796634513; x=1797239313;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=21hBeZLr+un7Jpkas2hMYrld2ucoNme7TYeTeR68yv4=;
-        b=hPFC0Ogw8tm2AesO6NwmB/8NgX1TcxMUyk2MhyWETzD4rK7kJPNvJ+nT7OK2kauoOL
-         s3GJTlIyvI6V2XrNIeyx+KLLH6yQaiXrCkSe43t8l3+JZwPRFWcAXH2vcwj0syQte79O
-         eM8tGA7n2XhcLjb8ADXvRz4nVwgDbuaYVk8X5GuVrxBgfbcmu1IyDEhXLDr1biJ983R4
-         Z+qm8H+up6XgGufCZtAxFIp/oeKDlXjnDa2xjYdZ1mYKRqr8QpQX2AsrfG17lgs2S0iZ
-         6ucFQLdVyqiXMR4JZ9ApqARQOCI0WXnzeAKKPBBg//Cd5LL6V2SuAdI/i3m+/GpslwSV
-         cutA==
-X-Forwarded-Encrypted: i=1; AL+hErHIZGc6xl7+J10wn8VZydDMQL9wE/HVGdIezbXzSOFoQ1G4i3mgfDx7s6+mkGVZO3BVt4xdsr4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+R0JucV1S50ITeHxjKyxydG3YnhFDB3Oz+BUeNeGqx5RuEf1zt
-	0y9iKtFkpD3ESEAZpeYXSbv56bZG4js8uN+iwr5dMJwa72UJWib09y787nW/3Bft7XCq/C4LhbH
-	WU+DPoYiJxxaSQc9EDJMQOqTrYA/OMVZTVCJ2OkPVe4vpsjOYdTxrmAmZYPU=
-X-Gm-Gg: AZFdTZcSEXMzThJCNGPLAzP2nO/6gfAAjTJivW39nBbMsDyqSPpfl6hd+zhVAS6cYWt
-	KkIYdujGeJfuaWKpe2418cXx4uzPHtBMl4uBCEdyITuFCpPES/3TaiRqReD0gQHbxpJS+JsxUtS
-	iR8DXYa5Osm0eD9v22BWJa2CJ4pQ+nEeaN9R3i2t4B170bXT1+q2Zo5SsHaCKRigDBOahADs/9F
-	usAx9OYbNRTioH18r3RiXt9A1o6GmvPeXvN/y1Dze06yAANYpoqoer1IjaEEcyx/bSBSaP/3obJ
-	Yti31yPBJzmDdMeppg+7Rmx1jCcgixMuNWsfTZkjslGusaC/AtRDXqg+43JWinmtpX0lD98Fd2C
-	unFAjvV9S1i2wIxIimNIycngOAO0+jEGFqlVKUVZKLHuBqaPdlxHu68KCW/dgQzQ=
-X-Received: by 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id af79cd13be357-94a8268864emr1396078685a.5.1796634511068;
-        Mon, 07 Dec 2026 01:08:31 -0800 (PST)
-X-Received: by 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id af79cd13be357-94a8268864emr1396075085a.5.1796634510391;
-        Mon, 07 Dec 2026 01:08:30 -0800 (PST)
+        bh=cNQXPEt4hS8eAXQYriHTsFiS3z2de8MrHs7eQjrI3fY=;
+        b=AYVW552lozjWmAm90ZO6Ea14DQKXCtGMtE8snGcWOzETxIbIQqBuUBzNao6d6KD1gW
+         I0Mt6E/XhcAlV/KOKr4fLlHUc7RIowyMIXruvWY5xLhPA8n5z/CYAT/qsZiLXNj1jY+v
+         NmEUhIjAf2YiM1L5JAQ1LLV06e2lGtKDFxa15kGODesoB31/9Bdg3VgLh91t7SSZfQO9
+         NBfkCL7AWo+qMC+hFvEJlseHVVO7Of+FLMWKFCZHUofBUbzCDrlIeUyK0AVF0lJDhMa/
+         MIbzFYUHOOjTAX0pQQjrFqDwvtcsSxHN7aNVpZP/I9GImDl/iP5zacvoEWjo7uq3k0H+
+         VPDA==
+X-Forwarded-Encrypted: i=1; AL+hErFPHO/bKlv9stlbeBZGZDJ+qtC/OTCoGctcv6SWQAhEf1Dvtk+amKNL4+AKZU4zl23uQclmP1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuKeTdIDmqVX3UWzydCxccspSdesBZQ1w6OIOA2fCrweoitmez
+	8u8bPjvhhBCJnDKgzCLaLv8Pe3Z6Un0Y9P+G0EYyaCdZQSj/y58wp23jWe4s9D/wv6+Ct9wk45G
+	d8nYaUl3hlbOihotUsuXYKxlNdpFh7Kr2t2NGBE30TOcNx+inFviALox8eZE=
+X-Gm-Gg: AZFdTZeyb87AiNB0gUjLLq0Q8tYcqGiuiTIHIlc3OIQUftCjuGZqB07Mh/9r7S7dnbF
+	Y3eewzIJW30O7hXIwmBhm1vkziKaGN9e8YV/Ljxk0yeh072cXLV/OM+wcpYpPeRMNKXHumxNgGM
+	I62KLI0s4+dD4Ok7PPeISt4E6ZBX/jPdaxSKCmSUsIh9AxEjIDOK0xSpcuc/NwRJN4UqYT4BuGl
+	bzLz8qjO0sJg1AyohdbvkzMrwfuzxdf9yp7OBGoCs8noCDl+5/umQ361rTlcnn0poPxGxAEQodK
+	+lkgzKdi94Fc0RJRT390R4oA4vwNu1fkR5O2XPSmxHYPBr1/sFeZ7KWDftegpOvn3ua4Punsn7X
+	F/VmDPfP5drV5gULmvg5hysIzfJVoaXIQ4oiXr0JC8JrwPocpwzBBCLC4HLBVtpw=
+X-Received: by 2002:a05:6102:6110:20b0:7db:177e:826a with SMTP id ada2fe7eead31-7db177e9995mr1809779137.15.1796634512632;
+        Mon, 07 Dec 2026 01:08:32 -0800 (PST)
+X-Received: by 2002:a05:6102:6110:20b0:7db:177e:826a with SMTP id ada2fe7eead31-7db177e9995mr1809762137.15.1796634512013;
+        Mon, 07 Dec 2026 01:08:32 -0800 (PST)
 Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm258561105e9.0.2026.12.07.01.08.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e0bsm23892745f8f.38.2026.12.07.01.08.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:08:29 -0800 (PST)
+        Mon, 07 Dec 2026 01:08:31 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 10:08:12 +0100
-Subject: [PATCH nf-next v4 3/8] net: ip6_tunnel: add IPv4 over IPv6
- flowtable tunnel offload
+Date: Mon, 07 Dec 2026 10:08:13 +0100
+Subject: [PATCH nf-next v4 4/8] net: netfilter: nf_flow_table: use tunnel
+ encap proto for route lookup
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-flowtable-sw-accel-ip6ip-sit-v4-3-7c5cfc0eb94d@oss.qualcomm.com>
+Message-Id: <20261207-flowtable-sw-accel-ip6ip-sit-v4-4-7c5cfc0eb94d@oss.qualcomm.com>
 References: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
 In-Reply-To: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
 To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
@@ -130,96 +130,99 @@ Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
         netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
         Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: OI-SbJk3NPZ9AyqzrHWd8U2V1mpf0EXs
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX/HUeiRGAdAwU
- Lh17MWlm1Z2INFbpf8Wt0MRY+A4pzYn9lFLhMhyjs17mWtkaDMgWHOU8LqexQuQQ8BDeJSC98cz
- Ko6343XG1udrp+xFwqktlsyVPlFixac=
-X-Authority-Analysis: v=2.4 cv=QvLLTlyd c=1 sm=1 tr=0 ts=6b167790 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXy2v1/McB3/nA
+ D1SR++/ZLWdmERjIxrSyjTP7GHK2mGSZSUZFQsTv7L5S4vwFCculQ0oQqMy49Xa1GTaT06IPnf1
+ KJQoFYYueZ15E39sWHSrXHEkHi/Kc2c=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX+3wcz86ojP6X
+ 98r2pAbno/LQSUdyCgoNDN18YWxX90xXAiKim1uP4wOLwUsEiI5CNa/izpmCLiXelDMV095sIne
+ vg5hoEIQ1KC5eYiEsaWTfhqy/fimq4MDM/ACbc0yCbrtbxv+lXblyl+CPR8efy4XEvipZb+EwvD
+ Zz3IlkfMJ4ju7orZgtGu4FDRCRc3KUPA8LiYhD89NOUu9Jk2t3a/jDxoTet57VRCE0wCPL4ZVFR
+ ltDeNvv9BIDekCxz4Td10wKaxzU8fiCIE4GZR82nnPTy/iIptcFZhjVRN4FBJG39R3+oQgUxjp1
+ I21FOF6nYhOR/t+qlFRaWHcsmZ7vTCtcZOWb5MwNCWVNuuJEhBmD6wsu9jeH/AoL8jwgmxyCJg4
+ BcEn41ChHVBuEcRYKGKrpRZ/yu5CYOsAFnlxrUfjV+wEM0RXIrHNaowvshcGsUBXdO4D+70U9TE
+ IDcBkxXFtADgFRqDO8w==
+X-Authority-Analysis: v=2.4 cv=ONiyTiaB c=1 sm=1 tr=0 ts=6b167791 cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=j_WIp6COnZI3mYKyEBAA:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: OI-SbJk3NPZ9AyqzrHWd8U2V1mpf0EXs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX7wXBjCk+Gerv
- zSGIOqscytUXuroAuRAehZ4eSK/NtYowt4WwT14yj513eCWEA96KIrJVpwKIl75UnId3MsIkQ7w
- bkrHXHnx6qGK6MYcXCD6H+PoioB9DnoodekH6s9yYW3kAiMbsOccPn5NN0m1gXcsXVBufaR2uez
- 5afI6P9D1HJnUgHg7yFsF+h2zgLBeIxK2uO2S0z5ah/7LhMvoDK6Aez+a/haJ+yinW0RSwvpkaC
- 96njONiwdPzY3XpjtnaW1UsnlZqKx/BpS0aZIdPoE4NlAXMuuXtRTd9eqFvPbbWMbZGA+PjnuMI
- DSMcS2QgIC6xMhn8RBuB1aELxRoiVpr7qcUzRAWWXvmW//vl5p7eb4a5e+NJmJtSRp3G4OcuSBy
- UxPLKW+0R4Iaa8Hnb2IE3KrzXD63opfDyqNZOg6mxEc1QVE5Xb2kF4mZIFxt/2vZgcLk484SVbk
- oD4HX+udLZJbKqFhPvg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=BwFUO5JFP4DfzLIXruUA:9 a=QEXdDO2ut3YA:10
+ a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-ORIG-GUID: WjP2c_HjjHkfNCBqSbwRf1NBm1vd9NYE
+X-Proofpoint-GUID: WjP2c_HjjHkfNCBqSbwRf1NBm1vd9NYE
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0
- phishscore=0 spamscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ priorityscore=1501 spamscore=0 suspectscore=0 lowpriorityscore=0 phishscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070026
 
-Allow ip6_tnl_fill_forward_path() to set the inner protocol for IPv4
-packets (IPPROTO_IPIP) in addition to IPv6 (IPPROTO_IPV6), so that the
-flowtable can offload IPv4-in-IPv6 tunnels.
-
-Return -EOPNOTSUPP for any other ethertype, and when the tunnel is
-configured for a specific inner protocol (t->parms.proto) that does not
-match the inner packet protocol, so the fast path does not bypass the
-check enforced by ipxip6_tnl_xmit() and ipxip6_rcv().
+For IP tunnels, resolve the MTU and the dst cookie against the tunnel's
+inner IP protocol (tun.encap_proto) instead of the flow's l3proto, so
+the correct header size and route cookie are used when the flow is
+carried over a tunnel.
+This is a preliminary patch to support IPv4 over IPv6 and SIT tunnel
+flowtable offload.
 
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 ---
- net/ipv6/ip6_tunnel.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ net/netfilter/nf_flow_table_core.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 64a184bca467..920eb231945a 100644
---- a/net/ipv6/ip6_tunnel.c
-+++ b/net/ipv6/ip6_tunnel.c
-@@ -1840,13 +1840,11 @@ static int ip6_tnl_fill_forward_path(struct net_device_path_ctx *ctx,
- 				     struct net_device_path *path)
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index d5652e45ee04..5a78c0c0a48a 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -76,9 +76,10 @@ struct flow_offload *flow_offload_alloc(struct nf_conn *ct)
+ }
+ EXPORT_SYMBOL_GPL(flow_offload_alloc);
+ 
+-static u32 flow_offload_dst_cookie(struct flow_offload_tuple *flow_tuple)
++static u32 flow_offload_dst_cookie(struct flow_offload_tuple *flow_tuple,
++				   u8 l3_proto)
  {
- 	struct ip6_tnl *t = netdev_priv(ctx->dev);
-+	u8 tproto = READ_ONCE(t->parms.proto);
- 	struct dst_entry *dst;
- 	struct flowi6 fl6;
- 	int err;
+-	if (flow_tuple->l3proto == NFPROTO_IPV6)
++	if (l3_proto == NFPROTO_IPV6)
+ 		return rt6_get_cookie(dst_rt6_info(flow_tuple->dst_cache));
  
--	if (ctx->ether_type != cpu_to_be16(ETH_P_IPV6))
--		return -EOPNOTSUPP;
--
- 	if (t->parms.flags & (IP6_TNL_F_USE_ORIG_TCLASS |
- 			      IP6_TNL_F_USE_ORIG_FLOWLABEL |
- 			      IP6_TNL_F_USE_ORIG_FWMARK))
-@@ -1858,6 +1856,20 @@ static int ip6_tnl_fill_forward_path(struct net_device_path_ctx *ctx,
- 	if (!(t->parms.flags & IP6_TNL_F_IGN_ENCAP_LIMIT))
- 		return -EOPNOTSUPP;
+ 	return 0;
+@@ -100,9 +101,15 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ {
+ 	struct flow_offload_tuple *flow_tuple = &flow->tuplehash[dir].tuple;
+ 	struct dst_entry *dst = nft_route_dst_fetch(route, dir);
++	u8 l3_proto = flow_tuple->l3proto;
+ 	int i, j = 0;
  
-+	switch (ctx->ether_type) {
-+	case cpu_to_be16(ETH_P_IP):
-+		path->tun.inner_proto = IPPROTO_IPIP;
-+		break;
-+	case cpu_to_be16(ETH_P_IPV6):
-+		path->tun.inner_proto = IPPROTO_IPV6;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
+-	switch (flow_tuple->l3proto) {
++	if (route->tuple[!dir].in.tun.encap_proto) {
++		/* For IP tunnels we need to consider tunnel IP protocol. */
++		l3_proto = route->tuple[!dir].in.tun.encap_proto;
 +	}
 +
-+	if (tproto && tproto != path->tun.inner_proto)
-+		return -EOPNOTSUPP;
-+
- 	memcpy(&fl6, &t->fl.u.ip6, sizeof(fl6));
- 	fl6.flowi6_mark = t->parms.fwmark;
- 	fl6.flowi6_proto = 0;
-@@ -1867,7 +1879,6 @@ static int ip6_tnl_fill_forward_path(struct net_device_path_ctx *ctx,
- 		path->type = DEV_PATH_TUN;
- 		path->tun.src_v6 = fl6.saddr;
- 		path->tun.dst_v6 = fl6.daddr;
--		path->tun.inner_proto = IPPROTO_IPV6;
- 		path->tun.encap_proto = AF_INET6;
- 		path->tun.dst = dst;
- 		path->dev = ctx->dev;
++	switch (l3_proto) {
+ 	case NFPROTO_IPV4:
+ 		flow_tuple->mtu = ip_dst_mtu_maybe_forward(dst, true);
+ 		break;
+@@ -130,7 +137,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		if (route->tuple[!dir].in.num_tuns) {
+ 			flow_tuple->dst_cache = dst;
+ 			flow_tuple->dst_cookie =
+-				flow_offload_dst_cookie(flow_tuple);
++				flow_offload_dst_cookie(flow_tuple, l3_proto);
+ 		} else {
+ 			dst_release(dst);
+ 		}
+@@ -144,7 +151,8 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
+ 		flow_tuple->dst_cache = dst;
+-		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
++		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple,
++								 l3_proto);
+ 		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
 
 -- 
 2.56.1
