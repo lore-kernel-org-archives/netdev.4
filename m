@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657105;
-	b=XsMOEUyd8QBTVtbs+gYVPECXpWEwf91km4odUjMDg4o0Bhz85KWMdv+zHErHq29aoJwv
-	 N/E5os7Euw+epCTJ26z+9oPEsrI/fID4YolVHf6quov3u+cKMvoDUyZ7+ENsK04YXIkjQ
-	 v7zudVxT5xkdgZm9LQcuvfM8wWO+3hY2n+NEd3uQ5Iu5R1d4h/F7PFqiytjnXpRW51mBU
-	 JDR8w1uFiYsaJ57yg2KceeCM5bcR3hfnTA4RabWesdElh+Khh/30QLVTyA+QwnO7lo80H
-	 XGh6aHKbBxTh2E/0Nndg5CnaLlk7FtTCnOBqcvgLSDzaDQWMu7EDL2uub+ya5GO/VCw==
+	t=1796657643;
+	b=N5cClEWgtPN1KSpKNMwvyyn0i//cm6e9IkPHKFD3nsHc1dY72xVCS2TcAyDH5KmX1Dcy
+	 A92ncF0RrjImMakfzRGgFgn2FwxPFRE7OHHQwKvT9JRt4bKgzbkKa26Bb7s7vyZJTxiEF
+	 Yaele61tjMIr7wpCLVjYDkdgQTZyZkA9S7m7eXM6elm18Ns8VNaLbqIIC0/NA50MC0XVf
+	 TT3M9nwxm+Cq+TqGo29xml1DUxncr3oApHU23rmeroJYxfmwZC0e+jWxpbKbYbIdwPWQd
+	 B09seXIdAhgnMCACgl8FE1Z5ALCldzUAILKzV9WmLGe1XU0vXTUUgXQbR8KTM613Iwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657105;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=H9wdzC11KcnKqh/IhDrpEGlBqR48vPzd6s89d+PwMT4=;
-	b=uH4JZa7eONw1GLo4TyPN+Lydn9wtq5aXXovHD977mnutQh6G9YKzt+G0vQAJ1C+k501A
-	 s6L87BCpVHAN37KmSyHEO2lmCai0/waWoFQxN1jhT/diefa5O1AozzMgLR58OfH9WX939
-	 GbKZPJxtBgac8EVHC8VdKIUcK8hDEFbH+oh2/DyUnultKVRbT0n3zcBc4b+YBcXeOuu9g
-	 rhEetKhKgkAYhUVOQhi4J3lQrPrnJsJPFz2wGxY4OiAmKRhyS3UnA7aOxGHJP6acPYli4
-	 k9lNFHqtfrMxg1vUkMM50ILAia+oBFrMYdOseDvFVEPo6oKvqq9zjV9G3dGLVsdUyJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
+	b=qJJxXl/DsFk7sgYpxmYLzdXMQscOxJ80qM/paTU/TOlP06AVL/Te+CxYuK6as56ZqIVe
+	 whchG469U0g/q1P/+G99BX9EK1ccbx5jCQWoJbfkCzThF7Lj0NFE0B73RIUSRxnNy8sd9
+	 GFTP8X5em8LI/y8PC53owUc5UmCaKkEk2rjtD26MYhTElu+UWeaRVwsigsTIs6I3XPnhl
+	 NWga4AMCn7UJUNz/jJK4gJXciOPlXbE0Z9iYKCnKZxnBIFnIyxD91SyGrE/ochIGOA6do
+	 HmYsIJ/aGpqfCPA8qvTOE97pks0KFDOES8mRAKzdMJhdy8T9xilkc8M1ojnpONWJKtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PkavK4iX;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PkavK4iX;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSsv060Z;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314FA606A321;
-	Mon,  7 Dec 2026 15:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314FA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B28A606A33D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 15:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B28A606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PkavK4iX;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=PkavK4iX
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 535411FE6E;
-	Mon,  7 Dec 2026 15:25:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796657101; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=H9wdzC11KcnKqh/IhDrpEGlBqR48vPzd6s89d+PwMT4=;
-	b=PkavK4iXJoec1V9l12tG1242OmValVpAvqojOAISTx6D28uup2sH5BMAZGhq40n2mIVWKC
-	dg6dTgp60ZNGhS6RLzwoxLSnXGDhw50LCc+jocq0FOUXjRrhCCBGGcll7Xb3ytUt6Fq6fK
-	vVY2hAHd+GSHwlOqmGyVNuC6+LOgAYQ=
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1796657101; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=H9wdzC11KcnKqh/IhDrpEGlBqR48vPzd6s89d+PwMT4=;
-	b=PkavK4iXJoec1V9l12tG1242OmValVpAvqojOAISTx6D28uup2sH5BMAZGhq40n2mIVWKC
-	dg6dTgp60ZNGhS6RLzwoxLSnXGDhw50LCc+jocq0FOUXjRrhCCBGGcll7Xb3ytUt6Fq6fK
-	vVY2hAHd+GSHwlOqmGyVNuC6+LOgAYQ=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E2A22137AC;
-	Mon,  7 Dec 2026 15:25:00 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id K3LbLMzPFmtjIwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Mon, 07 Dec 2026 15:25:00 +0000
-Message-ID: <38304b89-5511-4a4c-a035-5cbc78d8cd6a@suse.com>
-Date: Mon, 7 Dec 2026 16:24:59 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gSsv060Z
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1129317b3a.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 07:34:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796657642; x=1797262442; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
+        b=gSsv060ZNXTnBS/4lQc9+3/9+pu0OXEGqsdTVHMlAG3gi0/SGrGqcow5VtdhpF+cW9
+         B1sFuk/JOdv94kttUTwcMq9RdMCAwDe6GbcYpiLrn1eZbscouv8lHenInL1Trwe5H/ZO
+         krJqsRIBzB3HAp6Zka8xJvoUe93GCOzQhUs9w3zIaI5AqJWgFeLgOpAYFs1fQBhc+UTW
+         13R6JP8kqo+Cim8qCbeOLZLH5fwYfunj7ueoOS7EYzYVN0aUyE0oa/CqTjjk+D+E227E
+         SP0RBUl8WhcnNs36l3/TKRhfEasmkizHFNWIiWAzEFXpf5K+ui7oz3NFs9jJlDRm2a8e
+         G8qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796657642; x=1797262442;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DSyeJTdaVBM/Up0plg8IXvIkv1Qyf51EP+4fH1tzf5I=;
+        b=1KJiGuYcao5BorltjSMNR5KL6TN+NeoAbJbQ/NTO1+eUYX/v218qigx0wju5tt5HDY
+         xjZzfy63x0HgL4DNfWRKX+je9ujYX0wyCFdcTKWWNkaxiFKixTpYsGy5r5cSUG0poyRP
+         rKlzmAlc+srKJx07EkQeDBzeP3kexQFWc2rmyQCasYBjVSL1hVncY6nVWiPcv+0Wg51l
+         jlYgygDL9eYv4BDcxXv7C4duYjXrrodH23AaR9xK8WsrSqLLy90QZ7czbcR3MU4mA/Ng
+         2yQ8x+Km4Tgr6i4Mt+SGzi3BCXa/Zc6jeSZi2ioCWZLdFID2cOO1lyKpbogIOxCxIS+t
+         /Xlg==
+X-Gm-Message-State: APuU4Z/PhRidrlsuyFFFnd5HZkodMVj8+gtXxDzBYadbPgeQXd4hfePb
+	jkihhoBOAdPEw7gRUIu2E6JyIb4bp0i/k9mivwltTxNzukVGW2XYNFp1
+X-Gm-Gg: AZFdTZfUIV/k8ltt9aaJlUOjrwErery8Dpp0b4hTnG2waw3qFB/u3jJrgCUGl+4joWG
+	Ne9nn1jWq7HJbRtwOe28hhtGUS+3CDO/89knJ56gMikHHTiQalwgMeAg0ted2Lpz43RjSQvAJI9
+	x+OiGWoDrg656htC9a912MfONMryuy0HWYUq05KqH40/szcpbPG4Dzr0MgoKg0x45XEc8mnNM6L
+	nzqPubQIEHJJGmVuxis/G4HMQB+H83pGP0YPgBHUYcnA2e9SkiSfwzzsPIk4qHzP/IwekMtZ6n1
+	Kswx8Dmb5EB72jqcJ/V3qfJByghVTwLAYEffqWo24ywnfDxxc1vm2oA4Cm3A0WPHnYyR1V+ss1y
+	4zVeif+6g9IVwAv2DH9pzwfeE/jVKWAaJH3+Gui26FaXeYqI+FKlHwmVmIlkSKanI0km/rszKlj
+	hg6z6noTEwwU4vcN+anEcnmG8a2G0iQ5HrBKk5U+rjJo+zyayArDxUwDb8QkAEjruEDBj1ZOWDk
+	wLf8uvMk65q+CUVnoz5j4o/+FjQnPYf6Ky0PqHmW8tnaI1iwsMHcsZKz/gmTr9p18STHvMit0SC
+	ZLF7SCvzV8cf4BCidBOegke5ssUnK2LwapG/Z6wb
+X-Received: by 2002:a05:6a00:4fd4:b0:8e2:1e8e:26de with SMTP id d2e1a72fcca58-8e21e8e273dmr2723722b3a.6.1796657641710;
+        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128bf1f0sm6209542b3a.22.2026.12.07.07.33.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:34:01 -0800 (PST)
+Subject: [PATCH net] net: dsa: mt7530: skip multicast entries in
+ mt7530_port_fdb_dump()
+From: Alex Guo <alexguo1023@gmail.com>
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>,
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Mon, 07 Dec 2026 15:33:55 +0000
+Message-ID: <179665763555.1182088.8020433850367911296@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,164 +95,55 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] xen-netback: size the queue name for multi-digit
- ids
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>,
- Wei Liu <wei.liu@kernel.org>, Paul Durrant <paul@xen.org>
-Cc: xen-devel@lists.xenproject.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------cwSzW1c5ndAmflWq0T0XuE6R"
-X-Spamd-Result: default: False [-9.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	NEURAL_SPAM_LONG(3.49)[0.998];
-	BAYES_HAM(-3.00)[100.00%];
-	SIGNED_PGP(-2.00)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[intel.com:email,imap1.dmz-prg2.suse.org:helo,suse.com:email];
-	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,intel.com:email,chinamobile.com:email];
-	HAS_ATTACHMENT(0.00)[]
-X-Spam-Score: -9.80
-X-Spam-Level: 
-X-Spam-Flag: NO
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------cwSzW1c5ndAmflWq0T0XuE6R
-Content-Type: multipart/mixed; boundary="------------2LNUmh8yB5Bq0y0p5R0yQV5I";
- protected-headers="v1"; hp="clear"
-Message-ID: <38304b89-5511-4a4c-a035-5cbc78d8cd6a@suse.com>
-Date: Mon, 7 Dec 2026 16:24:59 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] xen-netback: size the queue name for multi-digit
- ids
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>,
- Wei Liu <wei.liu@kernel.org>, Paul Durrant <paul@xen.org>
-Cc: xen-devel@lists.xenproject.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
+mt7530_port_fdb_dump() walks the whole ARL table and reports every
+entry whose port map contains the port. Since MDB support was added,
+mt7530_port_mdb_add() installs multicast groups as static entries in
+the same ARL table, so these groups are also reported through the
+unicast FDB dump.
 
---------------2LNUmh8yB5Bq0y0p5R0yQV5I
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+This happens whenever a multicast group is offloaded to a port, e.g.
+with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
+snooping: the group address then shows up in "bridge fdb show" as a
+static FDB entry of that port.
 
-T24gMDIuMTIuMjYgMDU6NDIsIEFpYmluZyBDaGVuIHdyb3RlOg0KPiB4ZW52aWZfY29ubmVj
-dCgpIG5hbWVzIGVhY2ggcXVldWUgd2l0aA0KPiANCj4gCXNucHJpbnRmKHF1ZXVlLT5uYW1l
-LCBzaXplb2YocXVldWUtPm5hbWUpLCAiJXMtcSV1IiwNCj4gCQkgYmUtPnZpZi0+ZGV2LT5u
-YW1lLCBxdWV1ZS0+aWQpOw0KPiANCj4gUVVFVUVfTkFNRV9TSVpFIGlzIElGTkFNU0laICsg
-NSwgd2hpY2ggaGFzIHJvb20gZm9yIGEgdGhyZWUgZGlnaXQgcXVldWUNCj4gaWQuICBUaGUg
-aW50ZXJmYWNlIG5hbWUgY2FuIGJlIDE1IGNoYXJhY3RlcnMgYW5kICV1IGNhbiBwcmludCB0
-ZW4NCj4gZGlnaXRzLCBzbyB0aGUgZm9ybWF0IGNhbiBwcm9kdWNlIDI4IGJ5dGVzIGluY2x1
-ZGluZyB0aGUgdGVybWluYXRvciBpbnRvDQo+IGEgMjEgYnl0ZSBidWZmZXIuICBnY2Mgbm90
-aWNlcyB0aGlzIGluIGEgVz0xIGJ1aWxkLCBhbmQgQ09ORklHX1dFUlJPUg0KPiB0dXJucyBp
-dCBpbnRvIGEgYnVpbGQgZmFpbHVyZToNCj4gDQo+ICAgIGRyaXZlcnMvbmV0L3hlbi1uZXRi
-YWNrL3hlbmJ1cy5jOjc4Mzo2NTogZXJyb3I6ICcldScgZGlyZWN0aXZlIG91dHB1dA0KPiAg
-ICAgIG1heSBiZSB0cnVuY2F0ZWQgd3JpdGluZyBiZXR3ZWVuIDEgYW5kIDEwIGJ5dGVzIGlu
-dG8gYSByZWdpb24gb2YNCj4gICAgICBzaXplIGJldHdlZW4gNCBhbmQgMTkgWy1XZXJyb3I9
-Zm9ybWF0LXRydW5jYXRpb249XQ0KPiANCj4gVGhlIGlkIGlzIGJvdW5kZWQgYnkgdGhlIG11
-bHRpLXF1ZXVlLW51bS1xdWV1ZXMgdmFsdWUgdGhhdCB0aGUgZ3Vlc3QNCj4gcmVxdWVzdHMs
-IHdoaWNoIHhlbi1uZXRiYWNrIHZhbGlkYXRlcyBhZ2FpbnN0IHRoZSBtYXhfcXVldWVzIG1v
-ZHVsZQ0KPiBwYXJhbWV0ZXIsIGJ1dCBnY2MgYW5hbHlzZXMgdGhlIGZ1bGwgcmFuZ2Ugb2Yg
-JXUuDQo+IA0KPiBTaXplIHRoZSBidWZmZXIgZm9yIHdoYXQgdGhlIGZvcm1hdCBhbGxvd3M6
-IElGTkFNU0laICsgMTIgY292ZXJzIHRoZSAxNQ0KPiBjaGFyYWN0ZXIgaW50ZXJmYWNlIG5h
-bWUsICItcSIsIHRlbiBkaWdpdHMgYW5kIHRoZSB0ZXJtaW5hdG9yLCBhbmQNCj4gSVJRX05B
-TUVfU0laRSwgd2hpY2ggZGVyaXZlcyBmcm9tIGl0LCBzdGlsbCBmaXRzIHRoZSAiLXR4IiBh
-bmQgIi1yeCINCj4gc3VmZml4ZXMuDQo+IA0KPiBObyBmdW5jdGlvbmFsIGNoYW5nZSBmb3Ig
-dGhlIGRlZmF1bHQgY29uZmlndXJhdGlvbi4NCj4gDQo+IFJlcG9ydGVkLWJ5OiBrZXJuZWwg
-dGVzdCByb2JvdCA8bGtwQGludGVsLmNvbT4NCj4gQ2xvc2VzOiBodHRwczovL2xvcmUua2Vy
-bmVsLm9yZy9yLzIwMjYwNjExMTEwNy5rOG5mMk9DbC1sa3BAaW50ZWwuY29tLw0KPiBTaWdu
-ZWQtb2ZmLWJ5OiBBaWJpbmcgQ2hlbiA8Y2hlbmFpYmluZ0BjbXNzLmNoaW5hbW9iaWxlLmNv
-bT4NClJldmlld2VkLWJ5OiBKdWVyZ2VuIEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0K
-SnVlcmdlbg0K
+Skip multicast addresses in the dump, as done for b53 in commit
+d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()").
 
---------------2LNUmh8yB5Bq0y0p5R0yQV5I--
+Fixes: 5a30833b9a16 ("net: dsa: mt7530: support MDB and bridge flag operations")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
---------------cwSzW1c5ndAmflWq0T0XuE6R
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Similar fixes:
+- d42bce414d1c ("net: dsa: b53: skip multicast entries for fdb_dump()"): same
+  subsystem, ARL table shared by FDB and MDB, fixed with
+  is_multicast_ether_addr() in the dump.
+- 02c652f54650 ("net: dsa: sja1105: hide all multicast addresses from
+  "bridge fdb show""): same bug and same fix shape (the seed of this report).
 
------BEGIN PGP SIGNATURE-----
+Other DSA drivers have the same pattern (qca8k, ocelot/felix, netc, dpaa2
+switch are separate reports); this patch only touches mt7530.
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsWz8wFAwAAAAAACgkQsN6d1ii/Ey/E
-lQgAnhY9rcAyAtEzpxh2gd1ohHpYKmzqLRjLwZA2C1mSDp1zIffyeO9JtO8gPBxjqlcuNGtwVBRy
-8BCmJCqP8xsp26E6IsxBgVjeLRXe+hPvf8YJYUGE0yVp9oukcTnPnCCt2uvcQsf3jryDlI/M7g6g
-xm4dtjcLEP+5UkB/PnYa9y4gT84NEQEtdEP8jDslq4TYqWgumAHCuA+m6sP+OsG0/lEeNU7x3JYi
-HhH/pb38oVeNdvyGdY/1k/Du6VxrNaVFXDngF0Muav3KeCIDbr1zqDEYiQBAoh98Ivv49u9Y/19s
-dtRNi5c3Atm4YqwzskCN24nanqxf08rfqsbSNyH73g==
-=RA+J
------END PGP SIGNATURE-----
+ drivers/net/dsa/mt7530.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---------------cwSzW1c5ndAmflWq0T0XuE6R--
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index d5a199293f78..c89c8e7334ba 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -1776,7 +1776,11 @@ mt7530_port_fdb_dump(struct dsa_switch *ds, int port,
+ 	do {
+ 		if (rsp & ATC_SRCH_HIT) {
+ 			mt7530_fdb_read(priv, &_fdb);
+-			if (_fdb.port_mask & BIT(port)) {
++			/* The ARL table is shared by fdb and mdb entries,
++			 * only report unicast addresses here.
++			 */
++			if (_fdb.port_mask & BIT(port) &&
++			    !is_multicast_ether_addr(_fdb.mac)) {
+ 				ret = cb(_fdb.mac, _fdb.vid, _fdb.noarp,
+ 					 data);
+ 				if (ret < 0)
+-- 
+2.43.0
+
