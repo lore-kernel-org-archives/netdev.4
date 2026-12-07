@@ -1,115 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672821;
-	b=OeoBpI08qYHLeZEuRjb5BO3CJDaAombVvDuxrFvX4745yn4V5o54fb7Jdpu7wfDd4J5k
-	 9bcLVMGvxDQYw0DAxRCClUDQqiIEYto1nCkAJhs74Cbl/erz6Gtc9RHhQO/cVegRzIY49
-	 UsSU2KvPWn6YzaErDzWYIWTNYcMkZZJI05mVwg0ORIUzyqJmvdyk4LOKfJq1CN63qosHf
-	 uv7Q/HqWcG9DAOUB5b+O6JECunG5dCJNHfCe6GdHFGih/J4PVoHqlrFkWYnjJaJwN3S40
-	 q20m1Ruf4Dutzva6LlulYneuXw9OQETTXdyz5a9mRXog9yEQNeKt0koq7/lt7Bl9c0w==
+	t=1796673236;
+	b=HYBIGrIqnINlnnlCQ0iRVtCIHPOozSDZCyac0D2tFFraPWkJodagYey7/k5LhDHS1j7e
+	 j9j14wlteRmGXqrxZwNruvEagj40a6/zxQiFk1gwdD/A2FY0Lc6A++XdnSdDFNdvvcocp
+	 XVBCST8He7KMB0n7rKU3V7R0KkaLCJcEUpMvT/+ED4DDfueCQS8R2SVXj73OYzztAcB+j
+	 XXkA4ac+Sj5/BvRQoMCDa0HMDmCII2tJ69Hi17nkYYfkxvqzYRxC5WpscDcmkNDTvC2nj
+	 kQSM2V4RRJQopDrbIRbfAa40QTfapS4mKXA+1h2DwmXgFfXJZX62aSiPlWA2bUrIe0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672821;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=1GArCCW1V0w3H7OTepTvfbcD1GB+oFDrHelcRPVK/Kk=;
-	b=a7Kk9GJOyGWoxJJUCC04cv5mP0BoUMio0pwS1MPyB+QvjF2F48l0mFexZsSnRGgP1CwE
-	 G0L12CLxFy83Nab1nV7pa0K2n63VuOBMZ/z8vqRvP0sMsSgvFL/dV5yC2W1HDR/vDQN5R
-	 VYDsmN93oVp7CkpA66STXxU18T01Vhm57Hhs74vxCfEm5DZkte5n/BItn1JGd1NSq5Mi1
-	 2bjKJyrFSj90FXASWLzd4BYBPioS+kn3Z+g9+lCiyeawoIzIdocrndANXktbjhgQUi4GY
-	 JX4XHNWHQTiaLKYL+lNQZssrjOkSDm63LeutJHfT3RCuv+pyZzEd1trK0WOW7iwTISA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673236;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
+	b=1vulYnPc8iiN7i7kJCLd8XXbN9vq3FcnCXb1kBKLG+APcaqCMPFtNbCEWYGOJYi+Z2hX
+	 w0CfJMfnIC1Vbz65uPw4lnF1V6T3wkl8itplT6NfrEzhSxk07mppetFZIO9YMub2BMSAd
+	 /HVEgBi02hp22tkXKXCxOlG9UImma2/3ySJZT5GB14Sm8PnXlUSAz2jcIKC2ktggHVkD6
+	 vjwEQiXZuPGhkgFADytuhJLnns0RbLxTpq/IlEQx+Afp6HquJWbmbusYlItLM8LveMh9F
+	 gKMqCK+VABP0RifiuUUv5JJR/Gd+6/PyZsH6axUaxzDNhgQGU6pQYhRhP2uMZt2iIGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="cmo/iaV9";
-	arc=none smtp.remote-ip=74.125.82.226
-Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QZ7h/zj9";
+	arc=none smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DEE606A6B1
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DEE606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4249606A31C
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4249606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=cmo/iaV9
-Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-387609bc451so174903eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:46:59 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672819; x=1797277619;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1GArCCW1V0w3H7OTepTvfbcD1GB+oFDrHelcRPVK/Kk=;
-        b=xIhn7eZlqrlsrVzCjOb9nNgNjD/FtZDIpdgWsbeNS/VNBd1SDs/DcxpbKpUyc1cHMD
-         HCDEfQASzMX94FYXntBM68p0IW40Ey2Y+5DV85ijbwl9BtMBhTZjlqlkaJrzyFCnCKD3
-         qRR3Pxqxjv5eYOfkYBzXRKAKhOj2eADjGnsWRUYpRjHapvdizqMhtnc5+ySC5PsP29Gs
-         EeETpuzOnZvEzQqmz1ra9ri5IeE4j2gFDpYb+/SKxwO6UQoN7XI1VoqGjYXJTC7l9kD7
-         hS1Xc8686FqtHciD8aPOPcMYlzyciZ97qaHGczVaVnYAUe/xENf1k9cS5KOxp5xpUOT5
-         Y2yg==
-X-Gm-Message-State: AB4q+uF0L52llApq14ioNJ69MsFYVOiZ8b2XxDZl5EqtvfeOG3d4lB9u
-	udFbAXaB+cq+Ec5ScO6mIP8CMTRzV4+UZCL8bMs6+IzHOw37CHt+1UFMBcMsQ4bg/zyhuxEGYWG
-	uMq4SGtzGIUG/px2T06W8tkgfc7de6Mc75PR/p22WORtL9i7ZbnPdc8HtGNzv2HWqmzkSVxNJy/
-	gSx2GlJkZe/ey0c6dkHMkEQhC3uukw//lAHqykzTDkEURdlYD4pkn6HTqYqgyDdk0pcWxU+6ubK
-	9w/w7QtlF192Op0
-X-Gm-Gg: AZFdTZe1dEmIdVMF7jYuVsz8zK+W2+Z5OjQB/oKppahRf3tVyI7VyLEHuxusq9O5ajr
-	e2Lm80O2LCsHxysxibkAA+yONq9bA/LazX6gcPffuNmCLv+lsOz1OPd0cZhMz5U0DnTzTdtHZV3
-	z7hhLvdKWip4W7J6gHIhhBvMj9UStEyQuO/wPY7mFiz7brByxunKVnLtAlBPJgClBSfEAac0ZX5
-	hJ5mUgDL4909Od0syH0CK433Rd8eQcPvW7B5CSCrb6oWUanYgDozdWZWqIzeOLXq6nP3vBPstUW
-	Yw4+SlZT86JNpK6DFznpVwPYayw+c8A5VYmRLkAecMILFhPjeTHE/wTQnqG1h3Jq2E/3KpAI7nf
-	yhGyrqnrf/2t8gNzHWyfuXGbA6EiMQvfxM9qLelmJlhD3F/ABuUcYUPvDhUp0sLgUTQ65Qluajp
-	txDhikTxdMObFWjPojBTb2MDcaQ0x23W2DzJqr520XcXg=
-X-Received: by 2002:a05:7301:6198:b0:386:1901:d994 with SMTP id 5a478bee46e88-389abcff861mr537598eec.5.1796672818474;
-        Mon, 07 Dec 2026 11:46:58 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-387521f8766sm1799688eec.22.2026.12.07.11.46.57
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 11:46:58 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3425098ae4bso162188eec.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:46:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZ7h/zj9
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f038c6f3beso500226e0c.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:53:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796672817; x=1797277617; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1GArCCW1V0w3H7OTepTvfbcD1GB+oFDrHelcRPVK/Kk=;
-        b=cmo/iaV9pSn2kkNRvzpPlKGjlL8JRD2D28WZk1P+jDTDkKO5veqGgRPhb1cWsgR+im
-         GbbWsRzlaXGmEL0eM7tRW4wPAn14mubtMLqfojihUIbm6NY0if39yE6yPdWDpO4HLobg
-         KMcVc+aSjiA6oXGABWIfXIpFPguWpG4U0CuTE=
-X-Received: by 2002:a05:7023:e5f:20b0:1b5:c3a2:fce with SMTP id a92af1059eb24-1b5f3756a8amr470520c88.5.1796672816724;
-        Mon, 07 Dec 2026 11:46:56 -0800 (PST)
-X-Received: by 2002:a05:7023:e5f:20b0:1b5:c3a2:fce with SMTP id a92af1059eb24-1b5f3756a8amr470475c88.5.1796672815927;
-        Mon, 07 Dec 2026 11:46:55 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm38046662c88.1.2026.12.07.11.46.54
+        d=gmail.com; s=20260707; t=1796673234; x=1797278034; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
+        b=QZ7h/zj9pY6EyZptF0NMMWWyPz3gW9nl8Gdole68QNmakwk0mEQj8Ncn5FLfinC1Lb
+         x+qdy9lLZGQqJg1XJoA5aaVt/HtoBg+hix81+GZbpJRaeT5BVuqBMkvxtM916R+O8CNa
+         teXASz4sCFVfMNERsrAyTTRln73F64TfF9sqbbsxyBuP77OoQRXjaDe0u5/CNZLBndBd
+         qmQuOrAsnhN0uYpmzRYAOLhuprXLGLvhFQsV98j6wDIEqwW4h8BPoS+6HEbvkSmtSu4c
+         IXuLLPeO0ZHrUR0zt4uPV66c5dPAcjEUcqLuIkKFzqegW/1X/FCLfS7/zU819F5aNepd
+         eZ9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796673234; x=1797278034;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KFSnlsvFqAyYxptSe97ZqTCVwrL5mWFab12XQhswHjA=;
+        b=k8A1zdaLAADoPOfZbsJG0F9InmNWMoJnFUnnAgrEHc1ybFUEm5Wl3vrJuUDqcgobR7
+         YdJblPgAGWj1GWxuBUqNIVVS/5o8xZ9Gx1/A5eAFDt9vMJ7d8p8bHnpIpvrF74hMi3dZ
+         EH6+Yn+SXhCe85EnC11joq2zIlXD1SzH+O2BytYEIG8xc2LNfSRqekYU2D101IMFORO5
+         uuOOHlsxw+MwMvuESYWWX6T4M7jEPU46Wxul0h9p5R8BjBiuV6GcmxB2uQD04rjIvRpA
+         BqYnqsZF0M0ueMM4+aDE5pZni1ebcnA9EfaaCmeSBodKgNbdYNTvn+x6UsrkoGldGpLr
+         Qk6g==
+X-Forwarded-Encrypted: i=1; AL+hErFezhdjN9t/NPwxGIErEOF7xLyvAwilICayLPbZ4FIENBAFnHfoUD60fQsUNeNqqaFhSVGYRrk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqfEFrXOCe7B/71LCSrFeRi697iT2fDfcGhiy8Zp1vYOoKMk14
+	L8vj+VHUDPXcajn116/yl1pJWS65bm+pPFSzcgsQFki1/yp3JFej1NMyav1uLi6m72k=
+X-Gm-Gg: AZFdTZdt4UgyNFRF511OmuMR+Shmiiw0czgNfYXe83f+t7+NXVgG8ZDlzxM4DvOURtN
+	uARTJqubwVHamsEPIicXO1DwL4nQp151bAokd1kw7a2i3Gfj7g4ZgVzm03YOo8Csnh64Xn4TOH8
+	gEnYWpH5NR6rWfJnthiXaD3p26nM+Xt2XxR8LvJp/l/02wM7GJm8msGDgm9Ma++M6eJQvP5uwAT
+	VVDx9hT9f9B1hgVOE6hgvnj/MQ41MphFYE15HwX9vKV+7A9Sw8btDgtB0TGMH/fNma3IVQa+PZS
+	IOKCWvlB4cS1yzDZkrOW84nUqHRd/QIcZUeg9Y4xmIjGaL5dIH/s0K60WqryHbfjTfukIlMjMCn
+	ohchCOhQpMVqHb08FeWPJXTtKLyFCUqzQiW03XXbN74sIdWqvG6I5k11IoxUbczpDMQqxFqkll3
+	ZzyGftykxgb3k7/4RXFfBAADIHDDy+MDA3gKsekLnOWYTl8fMPxS4i/XwwzcsJ9gUvUTX0dJ5g4
+	aE2eUPn4qvFzEHzaEIVDv+k0rHz3mDxiM7Z8F9FaJsPuKn4YEYT4vhoRz5NT5hwJEAkweVxKJmj
+	/z6Hr4/uI+wyWqOPFeAWya8UVQcmQtCyDQo/0Y7eTinxuYuf3osbuuzD6uDziqVCIDUhCu0zU1z
+	CfpkkGcYRf3FvjlScQdNyRr9FC2AhdwejrAjSW9y75NpnSXBqNguHe+I=
+X-Received: by 2002:a05:6122:6c15:b0:5f0:3994:62e5 with SMTP id 71dfb90a1353d-5f039946638mr3721826e0c.15.1796673234520;
+        Mon, 07 Dec 2026 11:53:54 -0800 (PST)
+Received: from lvondent-mobl5 ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f035a0bdb9sm2759766e0c.3.2026.12.07.11.53.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:46:55 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: netdev@vger.kernel.org
-Cc: Nicolai Buchwitz <nb@tipi-net.de>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Michael Walle <michael@walle.cc>
-Subject: [PATCH net-next v3 5/5] net: phy: broadcom: Recover BCM54210E from aborted cable tests
-Date: Mon,  7 Dec 2026 11:46:40 -0800
-Message-ID: <20261207194640.1454021-6-florian.fainelli@broadcom.com>
+        Mon, 07 Dec 2026 11:53:54 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: davem@davemloft.net,
+	kuba@kernel.org
+Cc: linux-bluetooth@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [GIT PULL] bluetooth 2026-12-07
+Date: Mon,  7 Dec 2026 14:53:45 -0500
+Message-ID: <20261207195347.2245531-1-luiz.dentz@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207194640.1454021-1-florian.fainelli@broadcom.com>
-References: <20261207194640.1454021-1-florian.fainelli@broadcom.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,191 +97,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Nicolai Buchwitz <nb@tipi-net.de>
+The following changes since commit 4fe38719e6738feaa90486e36b0790dd5d960a96:
 
-A stuck ECD run can leave the PHY in PHY_CABLETEST indefinitely.
-Time out after five seconds. phylib reports completion without
-pair results, so log the timeout to distinguish it from a
-successful test.
+  Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_pcie_get_mac_access() (2026-11-20 10:57:23 -0500)
 
-Reset the PHY from bcm54xx_config_init() while it is still in
-PHY_CABLETEST, which phylib reaches through phy_init_hw() when a
-cable test is aborted. This covers timeout, status read errors and an
-interface stop during the test. A reset stops the ECD engine
-before the defaults, including auto power-down, are re-applied.
+are available in the Git repository at:
 
-The reset is done there rather than in a .soft_reset callback, since
-phy_init_hw() would otherwise clear phydev->suspended after every call,
-including when no reset took place. It is best effort: a failure is
-logged and config_init() still runs to completion.
+  git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git tags/for-net-2026-12-07
 
-A soft reset may clear register settings outside config_init().
-Flush the clear-on-read statistics counters beforehand, and preserve
-the LED routing as well as the enabled wake filters and interrupt mask
-across the reset without changing the host IRQ wake state. The
-PTP timestamping configuration is re-applied by config_init(). The
-normal initialization sequence reapplies the driver's defaults,
-including its LED configuration.
+for you to fetch changes up to b8897792d795f804fd2ae4ebda050aa26ea99485:
 
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
-Co-developed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
- drivers/net/phy/broadcom.c | 95 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 93 insertions(+), 2 deletions(-)
+  Bluetooth: 6lowpan: unlink closing device and protect RCU lookups (2026-12-04 11:05:55 -0500)
 
-diff --git a/drivers/net/phy/broadcom.c b/drivers/net/phy/broadcom.c
-index ea581fc4dbce..6e6aebffee5c 100644
---- a/drivers/net/phy/broadcom.c
-+++ b/drivers/net/phy/broadcom.c
-@@ -30,12 +30,16 @@ MODULE_DESCRIPTION("Broadcom PHY driver");
- MODULE_AUTHOR("Maciej W. Rozycki");
- MODULE_LICENSE("GPL");
- 
-+/* An ECD run takes less than a second */
-+#define BCM54XX_CABLE_TEST_TIMEOUT_MS	5000
-+
- struct bcm54xx_phy_priv {
- 	u64	*stats;
- 	struct bcm_ptp_private *ptp;
- 	int	wake_irq;
- 	bool	wake_irq_enabled;
- 	bool	brr_mode;
-+	unsigned long cable_test_timeout;
- };
- 
- /* Link modes for BCM58411 PHY */
-@@ -465,10 +469,83 @@ static int bcm54811_config_init(struct phy_device *phydev)
- 	return bcm5481x_set_brrmode(phydev, priv->brr_mode);
- }
- 
-+/* Reset the PHY to stop an ECD run that did not complete, the engine cannot be
-+ * stopped otherwise. This is best effort: the caller goes on to re-initialize
-+ * the PHY regardless, so failures are only logged and never skip config_init().
-+ *
-+ * Called from the cable test abort path with phydev->lock held.
-+ */
-+static void bcm54210e_cable_test_reset(struct phy_device *phydev)
-+{
-+	static const u16 wol_regs[] = {
-+		BCM54XX_WOL_MPD_DATA1(0), BCM54XX_WOL_MPD_DATA1(1),
-+		BCM54XX_WOL_MPD_DATA1(2), BCM54XX_WOL_MPD_DATA2(0),
-+		BCM54XX_WOL_MPD_DATA2(1), BCM54XX_WOL_MPD_DATA2(2),
-+		BCM54XX_WOL_MASK(0), BCM54XX_WOL_MASK(1), BCM54XX_WOL_MASK(2),
-+		BCM54XX_WOL_INT_MASK,
-+	};
-+	struct bcm54xx_phy_priv *priv = phydev->priv;
-+	u16 wol_values[ARRAY_SIZE(wol_regs)];
-+	bool restore_wol = false;
-+	int wol_ctl, led_ctl, ret;
-+	unsigned int i;
-+
-+	/* The statistics are clear-on-read, do not lose what was counted
-+	 * since the last read.
-+	 */
-+	bcm_phy_update_stats_shadow(phydev, priv->stats);
-+
-+	/* Preserve the programmed wake filters and interrupt routing. The LED
-+	 * routing is preserved regardless of Wake-on-LAN being enabled.
-+	 */
-+	led_ctl = bcm_phy_read_exp(phydev, BCM54XX_TOP_MISC_LED_CTL);
-+
-+	wol_ctl = bcm_phy_read_exp(phydev, BCM54XX_WOL_MAIN_CTL);
-+	if (wol_ctl >= 0 && (wol_ctl & BCM54XX_WOL_EN)) {
-+		restore_wol = true;
-+		for (i = 0; i < ARRAY_SIZE(wol_regs); i++) {
-+			ret = bcm_phy_read_exp(phydev, wol_regs[i]);
-+			if (ret < 0) {
-+				restore_wol = false;
-+				break;
-+			}
-+
-+			wol_values[i] = ret;
-+		}
-+	}
-+
-+	ret = genphy_soft_reset(phydev);
-+	if (ret < 0) {
-+		phydev_err(phydev, "Failed to reset PHY after cable test: %d\n",
-+			   ret);
-+		return;
-+	}
-+
-+	if (led_ctl >= 0)
-+		bcm_phy_write_exp(phydev, BCM54XX_TOP_MISC_LED_CTL, led_ctl);
-+
-+	if (!restore_wol)
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(wol_regs); i++)
-+		bcm_phy_write_exp(phydev, wol_regs[i], wol_values[i]);
-+
-+	bcm_phy_write_exp(phydev, BCM54XX_WOL_MAIN_CTL,
-+			  wol_ctl & ~BCM54XX_WOL_RST);
-+}
-+
- static int bcm54xx_config_init(struct phy_device *phydev)
- {
- 	int reg, err, val;
- 
-+	/* phylib reinitializes the PHY before leaving PHY_CABLETEST on an
-+	 * abort. Reset the ECD engine before the defaults, including auto
-+	 * power-down, are applied below.
-+	 */
-+	if (phy_id_compare_model(phydev->drv->phy_id, PHY_ID_BCM54210E) &&
-+	    phydev->state == PHY_CABLETEST)
-+		bcm54210e_cable_test_reset(phydev);
-+
- 	reg = phy_read(phydev, MII_BCM54XX_ECR);
- 	if (reg < 0)
- 		return reg;
-@@ -1481,6 +1558,7 @@ static int bcm54xx_disable_autonomous_eee(struct phy_device *phydev)
- 
- static int bcm54xx_cable_test_start(struct phy_device *phydev)
- {
-+	struct bcm54xx_phy_priv *priv = phydev->priv;
- 	int val, ret;
- 
- 	/* The ECD run never finishes on a line without energy while auto
-@@ -1499,20 +1577,33 @@ static int bcm54xx_cable_test_start(struct phy_device *phydev)
- 	if (ret < 0) {
- 		bcm54xx_adjust_rxrefclk(phydev);
- 		bcm54210e_apply_master_mode(phydev);
-+		return ret;
- 	}
- 
--	return ret;
-+	priv->cable_test_timeout = jiffies +
-+		msecs_to_jiffies(BCM54XX_CABLE_TEST_TIMEOUT_MS);
-+
-+	return 0;
- }
- 
- static int bcm54xx_cable_test_get_status(struct phy_device *phydev,
- 					 bool *finished)
- {
-+	struct bcm54xx_phy_priv *priv = phydev->priv;
- 	int ret;
- 
- 	ret = bcm_phy_cable_test_get_status(phydev, finished);
--	if (ret < 0 || !*finished)
-+	if (ret < 0)
- 		return ret;
- 
-+	if (!*finished) {
-+		if (time_before(jiffies, priv->cable_test_timeout))
-+			return 0;
-+
-+		phydev_warn(phydev, "Cable test timed out\n");
-+		return -ETIMEDOUT;
-+	}
-+
- 	/* Put auto power-down and the forced master mode back the way
- 	 * config_init() left them, the cable test cleared MII_CTRL1000.
- 	 */
--- 
-2.56.1
+----------------------------------------------------------------
+bluetooth pull request for net:
 
+Core:
+
+ - hci_conn: Don't leak hci_conn when dequeuing its create command
+ - hci_event: Requeue failed name resolutions
+ - hci_event: Use the fallback address when no Local RPA
+ - hci_event: Disconnect if the encryption key size is not valid
+ - L2CAP: Don't lower the MPS of a credit based channel
+ - L2CAP: Fix deferred LE channels being disconnected once accepted
+ - L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
+ - L2CAP: Fix leaking sockets released before their channel is deleted
+ - L2CAP: Don't offer deferred channels before security is met
+ - MGMT: Fix Read Advertising Features hiding instances
+ - RFCOMM: Reject listen after socket shutdown
+ - RFCOMM: Close DLC on TTY registration failure
+ - 6lowpan: publish netdev after registration in setup_netdev()
+ - 6lowpan: unlink closing device and protect RCU lookups
+
+Drivers:
+
+ - btintel_pcie: Clear bus master before freeing DMA buffers
+ - btmrvl_sdio: Bound fw dump count by memory table size
+ - btusb: free skb and setup packet of deferred TX URBs
+ - btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
+ - hci_serdev: Unregister HCI before freeing the TX buffer
+ - virtio_bt: fix skb double-free when send fails
+
+----------------------------------------------------------------
+Bilal Yazıcıoğlu (1):
+      Bluetooth: btusb: free skb and setup packet of deferred TX URBs
+
+Cen Zhang (4):
+      Bluetooth: RFCOMM: Hold the listener across child unlink
+      Bluetooth: RFCOMM: Close the socket before transferring its DLC
+      Bluetooth: RFCOMM: Reject listen after socket shutdown
+      Bluetooth: RFCOMM: Close DLC on TTY registration failure
+
+Daan Bouwman (1):
+      Bluetooth: btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
+
+Dickson Wu (1):
+      Bluetooth: hci_event: Requeue failed name resolutions
+
+Enjan Chou (1):
+      Bluetooth: hci_conn: Don't leak hci_conn when dequeuing its create command
+
+Haoli Zhang (1):
+      Bluetooth: RFCOMM: hold port reference during TTY registration
+
+Iaroslav Voitovych (1):
+      Bluetooth: MGMT: Fix Read Advertising Features hiding instances
+
+Leicheng Xie (1):
+      Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
+
+Luiz Augusto von Dentz (5):
+      Bluetooth: hci_event: Disconnect if the encryption key size is not valid
+      Bluetooth: L2CAP: Fix deferred LE channels being disconnected once accepted
+      Bluetooth: L2CAP: Fix rejecting all Enhanced Credit channels if one is refused
+      Bluetooth: L2CAP: Fix leaking sockets released before their channel is deleted
+      Bluetooth: L2CAP: Don't offer deferred channels before security is met
+
+Maoyi Xie (1):
+      Bluetooth: btmrvl_sdio: Bound fw dump count by memory table size
+
+Michael McAllister (1):
+      Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
+
+Michal Dzik (2):
+      Bluetooth: hci_sync: Don't make a periodic advertising set connectable
+      Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
+
+Mingshu Liu (1):
+      Bluetooth: virtio_bt: fix skb double-free when send fails
+
+Qican Ma (1):
+      Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
+
+Simon Mikuda (11):
+      Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
+      Bluetooth: hci_event: Don't report a cancelled PA sync as failed
+      Bluetooth: hci_event: Terminate PA sync transferred while not pending
+      Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load length
+      Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+      Bluetooth: hci_sync: Write the default page timeout to the controller
+      Bluetooth: SMP: Check the key size against le_min_key_size
+      Bluetooth: hci_event: Don't keep the handle of a failed PA sync
+      Bluetooth: hci_event: Terminate a PA sync nobody accepts
+      Bluetooth: hci_conn: Fix BIG cleanup while BISes are still bound
+      Bluetooth: L2CAP: Don't lower the MPS of a credit based channel
+
+Weihong Guan (1):
+      Bluetooth: hci_event: Use the fallback address when no Local RPA
+
+Yuho Choi (1):
+      Bluetooth: btintel_pcie: Clear bus master before freeing DMA buffers
+
+Zhao Li (1):
+      Bluetooth: hci_serdev: stop write_work before closing the port
+
+Zheng Shuhao (1):
+      Bluetooth: hci_sync: invoke destroy callbacks outside lock
+
+luob87709@gmail.com (2):
+      Bluetooth: 6lowpan: publish netdev after registration in setup_netdev()
+      Bluetooth: 6lowpan: unlink closing device and protect RCU lookups
+
+ drivers/bluetooth/btintel_pcie.c |   4 +-
+ drivers/bluetooth/btmrvl_sdio.c  |   4 ++
+ drivers/bluetooth/btusb_main.c   |  24 +++++--
+ drivers/bluetooth/hci_serdev.c   |  44 ++++++++++--
+ drivers/bluetooth/virtio_bt.c    |   2 +-
+ include/net/bluetooth/hci.h      |   2 +
+ include/net/bluetooth/hci_sync.h |   1 +
+ include/net/bluetooth/l2cap.h    |   3 +-
+ include/net/bluetooth/rfcomm.h   |   2 +
+ net/bluetooth/6lowpan.c          | 142 ++++++++++++++++++++++++++-------------
+ net/bluetooth/af_bluetooth.c     |   6 +-
+ net/bluetooth/hci_conn.c         |  47 ++++++++++---
+ net/bluetooth/hci_event.c        |  56 +++++++++++++--
+ net/bluetooth/hci_h4.c           |   5 ++
+ net/bluetooth/hci_sync.c         |  69 ++++++++++++++++---
+ net/bluetooth/l2cap_core.c       | 122 +++++++++++++++++++++++++++------
+ net/bluetooth/l2cap_sock.c       |  49 ++++++++++++--
+ net/bluetooth/mgmt.c             |   2 +-
+ net/bluetooth/mgmt_config.c      |   8 +++
+ net/bluetooth/rfcomm/core.c      |  23 +++++++
+ net/bluetooth/rfcomm/sock.c      |  43 +++++++-----
+ net/bluetooth/rfcomm/tty.c       |  54 +++++++++------
+ net/bluetooth/smp.c              |   2 +-
+ 23 files changed, 552 insertions(+), 162 deletions(-)
