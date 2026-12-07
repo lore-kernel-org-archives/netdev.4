@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608221;
-	b=nrJ2iFPdKvYaxOAcz7uMOcybJ/BkHNY2EYZaFZQSG3Yg17aEWSczEVs/NodoUOagnKVr
-	 4DvgXu4l4D1bdljQ9iombWTB7wcpiSJc01ZlMpdZM5kKxM69jSuaA/tCxbWYHO30CSwPF
-	 b0LLYcixm1rH9iGwDOBIriuYh7VHG3nB8oFOEyVjwiS5hs3FqSBVlxIESaTbteQmXkWe2
-	 Qo999/VLeBzErtLqJwwZ6nd8ym6sP5S0QFwfUSXJ1tsbVO9+KEjW073xdioxNHyJO/LK7
-	 JoOKxg1+Yx5wQMkWVVnAK2gxjpH+fc5I/cO5Yf9cLiihJUuYim48Q0ChwdurKyQkP4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608221;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PEMfA0UAhZS+0VFZrDZDaBw+1EtJc8oSr1txvpWTPc4=;
-	b=Mw1OiRYh48u08BYvBmJ87xhro8gbTnzZKOlnyGbjgtIaDh36HvQQZNHLTA1Z9I61zSfk
-	 bojGtUZPRCbppzFq8QUxiQJYO82UwUItGNebuO9hoacidqv67MWur9teCaKVfbtvmmeGC
-	 edI4TZFRnzezPiPIilmLoHV7gT8T9UXvOROp2MM1yT201Qtg/sNI0hwgwjpXDethTi1Iq
-	 ocr52jjg60W168M2yh7O4+wDyBLYO1EGoUWi6uF94H9u9ygIY3FFeeyZzajof+Z0yIc9K
-	 oNBcQ+J+ZMcGMaMhd2ueQrem0HUsLxe1E8RLFtI8GjTJsI/UCNsiANpVEOgySIwH2LA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VfG2BBEG;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796608277;
+	b=gHoC1N1flf+9O7z5zUuFnr3iBaEa8gkL/b7wMAkd1EnucaBPvzaeTGYcmD6UwuuXyj1D
+	 4EL0ivRTZd+SGdtFiCqs9zgWnTsHgiQA0iiOeeQFzJ4ZHKn1qb6oIjk4Cy4l+1FnCb1XN
+	 RGwG8nCt7RoeNCPvU/7qnZswI0837Cn7NTUeoIjMkc7IoQ6eX86ILGNVm5pPy0UDwaT6e
+	 SPU44W799yednzUxqLpHwebertA1PV3ZgYUuntYK3XvDZtZ21jJjpl11mGGNrBP+j32iG
+	 DQSdiYixqtQjL02i8u5F9GjyQNmNFbFZUxBOMUpIUmjcqGBEc2/rqo/Et4+ANawj8kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nMJrM/tF69ttf8WBGBCa7VQv8/+JdA/uGCwjAvtD6Ng=;
+	b=3383otYKrcwvzyLV4qCdj5KF/1JX7x5ZVpSsghcxy9vJx/wzW+FD8jwV6QkigodSrxuz
+	 tfId19VpaZ1WRvP8IYwBn5OVRcG7PqycPntoaZrOrQdBV2iNZHFlKd5wS4LPlcd2uQsFn
+	 ruW/IBb8pjuW3l3ZI9omDs1q1I7VWJ05HyHHzStoPlRWBRlSAoJjGYP0vVIT4owEOWmBu
+	 vsLq/1v0l+R301tqwhMccvxQBfvBt64JRdS+CAr36aWJzD3sLmwYbqEu1nfI+2oEwu3SP
+	 n7lqcGlYMG5XxKVxdjW+RbzvZCPKNOUa5QeBbs3kzm5EqLgqCexEPDBzh2Gr11Cb67Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYTrTIea;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED4E606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED4E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A51606A326
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 01:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A51606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=VfG2BBEG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796608212; bh=PEMfA0UAhZS+0VFZrDZDaBw+1EtJc8oSr1txvpWTPc4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VfG2BBEGtyQZouH71Q39YZHw4+Pqan5fFHK5bJDSBKYKiswxLN4gAv5a4d66MQy7r
-	 FqhyYeL5TAKXe6spcMRobPzzCbjeSOBW3ZC44TviuKHFcnzD2RhnSLE5W/S0G5XJkz
-	 vtn2KyI0ZSwX5Q7SdRzmWWX7tGQaOyDar4RwiSeY=
-Received: from localhost.localdomain ([124.112.248.24])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id C879F6A6; Mon, 07 Dec 2026 09:50:07 +0800
-X-QQ-mid: xmsmtpt1796608209twp2ue5ox
-Message-ID: <tencent_417B90EE4E3931991637A2BB4D5AE045A406@qq.com>
-X-QQ-XMAILINFO: MjWYeZx6uaLNKCcrCq4PHd/GzSrHu/B6PL78jqh5ekGnz+NjFtgZSXUkqRUER9
-	 YqsrFwCNSfHQGXcnWkySVzy/RR7WdOcwg7U/ExPcolf7x/ruI6J1OD8hHuyODIO1pCGRxlqWRIdt
-	 tmSmiz0vo9/Dj8+1pyuRWkT7Yn8bz7UW1KvyoD0nppR76zr+JhmHKWxDJc430CypwljlnY3XzmUP
-	 PBuXnWD3i5XjykigXtukw/cZKB1x8QBant7Zq5L/6WNcjx9AiPc/7k/ODeYjSSdA8H808jraCnKr
-	 KqC6gNfyBQ/OvWIY/VC+be1luCciVSLOi9qQAmqpTmnDfPIYcSsskSnKilr4sIHM7i9cj5g1knzU
-	 ZNOZtSeU1s0haH9egEhYLfvTOeIy8EyIA/oGEAcxRZzd6/Ff9JnRe1XGvMkaM3VfZGv47Rd/J4P5
-	 Pj4Lq73vuuMxHl6ZdjTvyfKf5E/aRJOKel5MhqAD4FM0CZlSvgJmcSTBF3Vb1pZ9QSC8ExFFXpGZ
-	 kRIcyqNzObEv4AZpg/mEMWq4STC5yUId67U7Wv4jGtEs01eDTHn9BSrrFKAwpSatguPrM+d0d/AI
-	 qKb3gJl+2VftkJUhLvPkbzJ5GOD62yih0Sm9R5e3xsRSWR9WjYqfia723QJmxhdhCxN1esazwc0Y
-	 8r/+AYZ+PYhozKOnqZNCo6nlLLkzHFzMKilHVsJN4oVXv8hE5gU8ok7sViysH9g+lSlMXwNT27Dq
-	 LXbLB7B1k27afn8fNnJKa6l1V2pqJex7J3XnX0Ec28fe95EsAHQDs9Wfmmy9PBcuH5eyBjNTitgR
-	 fQZqEzdmNlyQ4VQodXAAJFZuLupI1xhJkl4WI9MpgPHRy4k/vv041HT1BXE/9morzz4D6f2nYRxm
-	 l9OfRYqgLVzRUe2o0bWLfYjM+4LqQfhCmCMF80iyWkTaz04WtZfS/5zJP59iRGpCAtFy7gTyKzbB
-	 7K72ILUFKwlW9Ic03BDON/Wj+CWUYryGQevsxE1CTuFOhWfKIgCfQ2/zPj2iMBVxqyP9hUnaVXv3
-	 1L9k0KgmjaiKCD6lcmmIHS9N5+eQCHy+A9UAHQL58hYescv+kg
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-Sender: superskidder@qq.com
-From: Yu Gao <SuperSkidder@qq.com>
-To: netdev@vger.kernel.org
-Cc: Martin Schiller <ms@dev.tdt.de>,
-	hdanton@sina.com,
-	davem@davemloft.net,
-	horms@kernel.org,
-	xie.he.0141@gmail.com,
-	andrew+netdev@lunn.ch,
-	edumazet@kernel.org,
-	corbet@lwn.net,
-	willemb@google.com,
-	linux-doc@vger.kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-x25@vger.kernel.org
-Subject: Re: [PATCH net v3 3/3] net: lapb: transmit frames outside the protocol lock
-Date: Mon,  7 Dec 2026 09:50:07 +0800
-X-OQ-MSGID: <20261207015007.22333-2-SuperSkidder@qq.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179649235593.3146.905729325799246245@kernel.org>
-References: <20261202-lapb-unlock-v3-v3-3-65b6ce65141b@qq.com> <179649235593.3146.905729325799246245@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYTrTIea
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b32daac9d7so18315667b3.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 17:51:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796608276; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jZDBK+WDrB+AIk0WKHKcQ8CoeCEqlN3dwzSsb9v9Tf5RexeUxm5PeNFBO2dBXHh4K/
+         OjV8aCmrPned/6w6w0HMahSA+PnJwYQ331M4bVxAtlN6nhtHNJ7idRg+6XcXagiwXkIL
+         EQ83pSvRqu2aWEfuSAJmI9OdwdEovcfSWbGPhz1KOfIOdfy+5DaLbwUN1VeuYKZCCX94
+         BTj4zMbWwGvLLtZ4oB1YMO3QaO1KtJGMsCqoMh4wPoRRz9DpkDY8x10IkO6608lpUrPl
+         EPBwEhDPI6OOgEKT/wEm9IDD7ilORCTjtmBM5jU9JOWnf5mp7Qo+4c1Lb6u0WmYDkXlx
+         KSxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nMJrM/tF69ttf8WBGBCa7VQv8/+JdA/uGCwjAvtD6Ng=;
+        fh=F1sN0KIGIy+aD87vRpA6wFFkbF83UcKyOLnG+ve8GiI=;
+        b=asM4O1DWTM+gHQxXmtJ3bcDdDb0aQhSUq5hNGWlXu1PyAjh02QNhz7Tdk8RuabyBxJ
+         Q8RRp/ztbegb3bixFRL8sAh0Y3zqAptzmYLUdME7AEgGMCsCqcRWiiDhlign8lOBKMVr
+         cHNlbfBvZKryRnW4ne3pWP/pH9eGC0IJt6nVOI+sGVfgQKEDKF94z1iCF97X8mYgZfWz
+         4gbectajm0h8QzSLmRm7o8HOthEfkemTbspAzXmiXV8b5n1L/dC96YypRGilG0+1WkL2
+         2UJ2DD7to2c1rwaxu2f6n2/BPxofoSPo5fZ8JHHzLd/T/XIfySXW+Y/FkWNnXpziiA19
+         GuOA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796608276; x=1797213076; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nMJrM/tF69ttf8WBGBCa7VQv8/+JdA/uGCwjAvtD6Ng=;
+        b=mYTrTIea51BzRS/oq9zVydvF6L/0XqsghMW8n6Qci/u+K9D4gv3gjs3Zf3KZaSE1II
+         iS7RzN/T9GO/3xuNgnd00cdKMvz68tkbzE1SjyyDYWKmZCvLo8kAcd9jXDFfTDlmiAzL
+         twQZwr0UB+VC9mgfdPQESNO/hqBCuBtWVspm+jkzCn6QVCERXMyKkMLQmKDx/TZ/Z+Tm
+         Qbk9EqWthcZsUmmMq0JUhtvwi16vJ2P0Mv8ezWVjJqpBQWUhyMl5EZMiTzgyHMIVPfc+
+         Il+nVUv+n237UfwzUv3hRj/Dcgq1tXwk4vcM+NQ2QUQhZjNPoQAaNoTvGL2NGb4J4l7r
+         yfDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796608276; x=1797213076;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nMJrM/tF69ttf8WBGBCa7VQv8/+JdA/uGCwjAvtD6Ng=;
+        b=zRATJPJcn73mZe3ZAICyCP2rjMsGNYrTt7xz6i4i3rnRM3nm4SzqEiLFX0ks9PUXPN
+         8KHKlNGrBGDJdIRozt07dp4gTo/iGKRn5uQH1aCOdaSU5SSsDwSTG5KaU457gqYJgdjD
+         jL0GEBGmdGjEoBcGjvZ2WmX030x42STnxgWHb7OqbzOgSJNAV8sq3Z7T0RQO464PIZ+C
+         cbP7TlvGApR4ypdOFVLpeX9+KHxx+LPgJ5xCM4hJyEvsvJExQnX7qFdSK0wHwnEr2XJC
+         Xnz0NYwm3Q5UzZSMkmdztCkCBPm1A+PStnv24w2lZ+FUvQxIYy/PB+8troZt/dBYZfz0
+         BqYg==
+X-Forwarded-Encrypted: i=1; AL+hErH1Qua4kAneujcgkklRsBv+wx8m6HfgnZZVXlb0y0etPNjvrs4FqC6qTegIRDLqeB8hxbzNk78=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9r5Umf5lPeFWXgufRthlKvjqDjO6d5AZTaAIZUaKMDRsCWpvG
+	tclvMnyfgtQ3Oz5N9xnsHwP9WT3GMIQvxSXqjtSLxQTaGBnJvK6H0DLQRJr3JZo6gAibzWLSqj5
+	hXoEzsy2cxGPb40uhnvwm8sSOEOxBVQM=
+X-Gm-Gg: AZFdTZerXjK1Jaf6ciUZ8P9PEPX5iGzUqmDcptw6DRIW9iwCdTlAbBXmYDjXvK4IAS1
+	aJi4UcRFiCnwUHtyaTUPq10WG68taNNsvq9lVz/JM4RUxSKJ+t+t34eWn8LpzvP5cuCGQ64cyzc
+	KkLArMkHlr3XHzrBcvncQ+UBrMBL9ACzVLa+yeBxi+SzlhfMAQrvCtax3ufwvsaarBjJvtnY02D
+	m9GH/CIvSSQ83rdJnXSCHCEYHxfgMcEhnjlnLUHdD2tqQ2XImks89yAM8FzcLf6F3wNux5H2fRI
+	qN/ar5E7J4o59zy8sUUH9xjFUwd7bJvajD/JIwODoQdG/QjGbf1xQ8sEmAK8lMWNrWhRmvmqCXX
+	RwPd8fKrOnp8fs3TT3ZqipGU4GjnV1F2XSA48x0lS3qBx8vATFLpMDIGJ5LvN8lrz6ug1EU/naE
+	Cwi5TiCVViYyHA
+X-Received: by 2002:a05:690c:112:b0:8b5:d95:da05 with SMTP id
+ 00721157ae682-8b5f596eefdmr54566397b3.5.1796608276088; Sun, 06 Dec 2026
+ 17:51:16 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,13 +105,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207013537.329845-1-ansuelsmth@gmail.com> <20261207013537.329845-8-ansuelsmth@gmail.com>
+In-Reply-To: <20261207013537.329845-8-ansuelsmth@gmail.com>
+From: Qingfang Deng <dqfext@gmail.com>
+Date: Mon, 7 Dec 2026 09:51:03 +0800
+X-Gm-Features: Aa3M54qTdo4VX9G1yxyL8SZ5EmtFXzKfR63isrjyw9G35MQfbjo2MR6SjifJZpY
+Message-ID: <CALW65ja+=fk1hcEQn3fqdoywNNGJu5etAYzj5cAu30N2FC6+oQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v7 7/7] net: phy: mediatek: add calibration logic
+ for AN7583
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Daniel Golle <daniel@makrotopia.org>, SkyLake Huang <SkyLake.Huang@mediatek.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Joris Vaisvila <joey@tinyisr.com>, 
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-v4 sends from a BH work item in LAPB. tx_running, the drain in
-lapbeth's NAPI poll, schedule_tx() and lapb_transmit_pending() are
-gone, which covers the Medium point and the three Low ones.
+On Mon, Dec 7, 2026 at 9:36=E2=80=AFAM Christian Marangi <ansuelsmth@gmail.=
+com> wrote:
+>
+> Similar to Airoha AN7581 Switch PHY also the Airoha AN7583 SoC
+> requires dedicated calibration and tuneup to make EEE correctly work.
+>
+> Airoha AN7583 differ from AN7581 by having a dedicated table for
+> calibration and additional EEE logic tuneup.
+>
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> ---
+>  drivers/net/phy/mediatek/airoha-ge-soc.c | 231 ++++++++++++++++++++++-
+>  drivers/net/phy/mediatek/mtk.h           |   1 +
+>  2 files changed, 229 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/m=
+ediatek/airoha-ge-soc.c
+> index 86d675cf80bd..e50eb2957a17 100644
+> --- a/drivers/net/phy/mediatek/airoha-ge-soc.c
+> +++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
+> @@ -160,6 +160,106 @@ static u8 an7581_zcal_to_r45ohm[64] =3D {
+>          52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30, =
+ 28,  27,  25
+>  };
+>
+> +/*
+> + * 2 chip revision
+> + * TXMR or discrete
+> + * 2 MDI type
+> + * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
+> + * 4 PHY
+> + */
+> +static int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX][MDI_TYPE=
+_MAX][CALIB_CONST_TYPE_MAX][4] =3D {
 
-The BUG_ON in the SCA drivers behind hdlc_x25 is not new. v4 leaves
-hdlc_x25's transmit path as it is today, so it adds no call sites
-there.
+Nit: You can constify all the arrays, if they are not modified at runtime.
 
+Kind regards,
+Qingfang
