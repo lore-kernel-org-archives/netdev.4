@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683745;
-	b=07qYh5X0RnjyyYnyBWOrAF6Rbkw3kspvUzhLuxxtlcdaaYh9nwDSFVldvDqioKsZx5Up
-	 DiuFKYo1JTAZ/sSQUP5lT0Jz/G6RIISXq6NxjEkmIWvXOLgkmBq5T/Uczbb2yfIahNP17
-	 14cuI4kMYzmvNOgZnAUVyObjjZm0eFRn8KYEJnz4wvEQlIpiCoyMsRO7dwQvyE6EYvUUU
-	 HZSMaF24vABbM/1HL53JpxlPbkecMgPiZmDiFqtdGApG4j/Zhf7V+D9rv9SLQLSTh2Zbh
-	 x1lGDpRD4AA9GXgG3hYFd5Lma5i6mfKkr/1LC75pyaz/FFhotENuEDe7hAShya/hGmw==
+	t=1796683740;
+	b=j9hMzEJ7g6AEQ7FpbLTzGqLDxdLk0JmP3TBkJ7K4yhGlA3AFIp+y1CT3fUILFiqjzm76
+	 fly2ImrzdSwRDTHghyOwnA6TLpnmKM77INCFSsjY4f1XZ/wmjmdK9fDo7x+Bsq4RGLyvq
+	 MiauKFT8h0X6hvCyliv0n/6DKdxpb9yxpS7HRwHYxTYe93tsQMy0Op1AOXEgUKWbv/Y3Y
+	 KPE/Q1D1WSmxofOwaHgRAy5W1z6jfudq/9WTqkCW/Ci2c9TPQCKgktAsMKH+z0ULmgDi8
+	 f/qtSJNUs30k5C/0jdV7/NkqfpMbaAj3rehbhVouJyxDbrUWsQw0fayS0QSEecFtYzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683740;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=S250Kp53u9rzZtjnRJHdPqimQiKjURRr+Tg7zGb6CVQ=;
-	b=k73sWenbCVurtZL/ENf13OWxJka0YKfk1auGNdFD2s4YXUrL+m90CCyTDc/fCsV/J9tN
-	 Un6BrsIVQBJ6NzNfQ8bL/hZNJCnAwb0pg/4Ef9mKJwNLN7bPfAUeaVgXqK1kmxHL3WJA3
-	 EmjPmD3zRLexMEmom2ZzP32wE18zIt6u3H+NWRjcY1aW2kwxP8gCYZy21IjR2Y0A7Ns8h
-	 OoCIQgvaF/tqKnTcDz/qFiKzruZrss4xb/6PunegNJTSysvwNFbbiRuRkmoJWnyQMEP2I
-	 37z8Pgs7++6Lc66Ya3xVp+3XmQzw76k6l9seFS4PRvLpI2U9/OBhl5p3bC7MA5gkZig==
+	bh=YAHCZUgnfeBFCQI/0u4VqhkbcBqVIRCYZm3WLdGmi4U=;
+	b=TT/BhkcpszFwK5evnNvDvXBDFtD41Urx+iRtMaiiNOrGV+98699CNhqv/zRjdRzaZrDq
+	 bMeABaI344DP/RqTW2mIGooFGgDlCBhxC+4lkklNEqZG+rWTp47Rcdrexkd7LKiB5FKF4
+	 E2Vvmhjti3ueXDrxx0bB7+jOtz0+Qu6hUiUfPZoH49jCPs6d2OYp29ffnkKmDh0v7fLNB
+	 A/79R2asjVM8xqHaayOZkHGXDIejJua3bH9N3VkTRXrAw139P2lLapbmG7DSkij8w2p8B
+	 Hq52MPkKvfHJ5STheQ7AULLoRjoGal5k1JSfL5aDk377FRQgWXMj0wRr2cR/e0LsCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=d+zgCHDD;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=U0uELp3D;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B095B606A68A;
-	Mon,  7 Dec 2026 22:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B095B606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742B3606A685;
+	Mon,  7 Dec 2026 22:49:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 742B3606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=d+zgCHDD
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVoSI4179330;
-	Mon, 7 Dec 2026 14:48:05 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=U0uELp3D
+Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JW7BQ847155;
+	Mon, 7 Dec 2026 14:47:58 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=S250Kp53u9rzZtjnRJHdPqimQiKjURRr+Tg7z
-	Gb6CVQ=; b=d+zgCHDDMsFh5oGLzh/mUpb9JMedUJ+8hT5K7VvMTtZNd6TLbmcUq
-	gkf5X+/2ZdgltOuyDDGpdsLtzjFPYMHEdOe3dfnGTvFQPxTvGhFnJQFRVsoZ1rzP
-	tddH0pNTFrtn52402biui8rNOgYM6THfL5BK8lhCgfwwPcLQKab2teScnwNzMk8B
-	bX87dDzbIKitOyxGs95oL/1LwbTo8GgHwh4OB1GEwzKur80vfz5mvvb6QbZLrtFG
-	cNexxb/uXnis/1NPbfqKoDt0WWvGciGENA0sCcJVEvYLoBzzNnA7kVT0NVJLJZF6
-	+MgvhGsD/YH19oB9tBC7xJRfjcF9Jl5Tg==
+	pps82601-s2048-2026-q3; bh=YAHCZUgnfeBFCQI/0u4VqhkbcBqVIRCYZm3WL
+	dGmi4U=; b=U0uELp3DQxIaaInVFnyiq5Eqtq6hPVGQ7aHyY1NiNA0sCPCF2NLnf
+	7Df59DNJPTN3HI2wYrtvIQJFFKJmRKvBvTLLkl4A5lI501f/3A9Yyzy5aFuTkh8c
+	oztvOSl7EHfP4/feQZf1o/zl52KCYXQfO/LtLSRBjehjnuVPs6i6tpoL0VdDnmVj
+	rM5QRjhruCVrQclL5RpUTr5UBZ2u2NR7dNP2hG8E7EQHn/pE+pO/oXxeDiuG+1XQ
+	P5bvu3zmccNeyvRVhX+VskMEMGVnaqbdZ2Av7g8ufbIKvv4pw2Zi1WGp2BuUTHQH
+	z/fTWtqAJzgirMQN/oMkrhgXtQmHzjcyg==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd52nsuwq-1
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd58a99yt-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:48:04 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+	Mon, 07 Dec 2026 14:47:58 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
  (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:48:03 +0000
+ 2026 22:47:57 +0000
 From: Todd Freed <toddfreed@meta.com>
 To: <netdev@vger.kernel.org>
 CC: "David S. Miller" <davem@davemloft.net>,
@@ -121,9 +121,9 @@ CC: "David S. Miller" <davem@davemloft.net>,
  Fastabend <john.fastabend@gmail.com>,
         Stanislav Fomichev <sdf@fomichev.me>,
         Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 10/13] selftests: drv-net: psp: test that software encap on ingress drops
-Date: Mon, 7 Dec 2026 14:47:23 -0800
-Message-ID: <20261207224731.1740952-11-toddfreed@meta.com>
+Subject: [PATCH net-next v4 03/13] psp: declare psp_assoc_set_tx() in psp.h
+Date: Mon, 7 Dec 2026 14:47:16 -0800
+Message-ID: <20261207224731.1740952-4-toddfreed@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 References: <20261207224731.1740952-1-toddfreed@meta.com>
@@ -138,212 +138,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-GUID: CgbroWLr7SHuKki2m4iReuV3p6Psy3pI
-X-Proofpoint-ORIG-GUID: CgbroWLr7SHuKki2m4iReuV3p6Psy3pI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX96ITDH+4ceJ8
- D1qYpTbF1arTp6Y2qJB7DjJ/2f1oT+46Q1dMGfpTolqNYG157Hv7X7+s7z+86zu+QwVm6x7KKLo
- xh3zzXgsrUCUPpln8WLAeia5dfNPdFA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXwAbRP+ilSGLN
- RurYltmd8xyhCjgKtZQx855iOJQZAFvTQdfXpn2n3estbDZTwYZZUyNYVMvBCMUJo4hltH6MZW3
- VGkZAZKZETiQ3MTEsdVzy7HLTqVXjwZKuxdHeROL2gSDSW6bp2yk0BVMJC/9tX87W02jZVxic0U
- dvVLY98uwnF5jKlZUs4GyqxPipKbgWkwBBeVa+SDGEQokLdNOt001GByhcDuAbuKvuzcr3jrZMk
- 6WWRt5gRGs457e1dsg6dIEOFiWD3xyo1lHiyAYhdp3pF0raL5ZWgghXSQmTt1nF55BKBxNIfrtZ
- kq4nFwD6/LasDR+ttMYFqNWJkH+odFC8PcsQOrOhEC3bmCZMycROZJj/xTYQpvsZ1WPAqOIfSgo
- 8loO56jsJTyupOjtb/UMlRa9D1zyTkgsStI04aAG3coibYPWQLkn+O98iCp8XjADpaF+m3NmjJC
- oUV90RTN+1uOW67sQ4A==
-X-Authority-Analysis: v=2.4 cv=S7hMU4sP c=1 sm=1 tr=0 ts=6b1737a4 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX/xaybecv3JIY
+ PCkVHMi1oWdPoahD5v515XlRVb9G7TQ2dzutaZeZxp3HzZdqABVYmQg6tZa2xySJwsQcXzYhHvh
+ eYUAfMuyZKEletPSos0FasvtEXaIaAiCtAZudQpbKGcoLCLKRjoqWgWswfXXmszQmkZ0UIwffdI
+ R8CmDekPzf9XehwkfCI6fDrX4z9LGiO7/3CUwLvyVv3b17Gp26d70/6LLM23egF98IvmE7WZdl4
+ 805cPgQf+oeXrkvPPMgw1J3SqvHXhSskJOGjtmav5JOTmD89fkuGa+nKPISF0TmFROXkrjXpVu4
+ iPVP6AW4+v+7/KOc3WL1/qA4K0bqnwgr9V9mok4q4j8jeOTyNHZbes+8q4HbIRByK1HjlB7a7MU
+ Tb70ssOXA0IHnyX2yAntIylC7I50wc9M7yP+fVq1ObqmFRi14ZbD8Z39OdLF22XOTCr4iaqDZKf
+ gNW+tabHkLC0BGmNXOQ==
+X-Proofpoint-ORIG-GUID: h9M3bNHQv3gInmmA3YKKkbiMq0VUHX1D
+X-Proofpoint-GUID: h9M3bNHQv3gInmmA3YKKkbiMq0VUHX1D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX44LiQAJBvusr
+ HQJ/QZdmnYY5ckiad2R/CEC7wJkDOhfMbyj2irTQZlX1wy0f0EpJSHPI6QpOEQCqAxwipurlUZ0
+ i3vWR2IsH7QVHYK7IrsnmytgLUPKHbo=
+X-Authority-Analysis: v=2.4 cv=A5f5rKWG c=1 sm=1 tr=0 ts=6b17379e cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=jCddH8ec0KUNCymVuxII:22 a=VabnemYjAAAA:8 a=Z55hf_5ASEzYxWb-OaIA:9
- a=O8hF6Hzn-FEA:10 a=gKebqoRLp9LExxC7YDUY:22
+ a=U_y8lYiYyhHBU5rMqhb2:22 a=VabnemYjAAAA:8 a=FmbL48aYcJvIc3pBxYIA:9
+ a=gKebqoRLp9LExxC7YDUY:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-Encap on ingress isn't supported: the action drops the packet.
+Socket-less PSP associations will need to install a Tx key the same way
+sockets do.
 
-Verify it on traffic of a client behind a veth, with encap on the veth's
-ingress: forwarded, the packets must not reach the remote in clear text,
-and to a local address, they must not reach the local socket.
-
-  data_tc_encap_routed  routed packets are dropped by encap, IPv4 and
-                        IPv6
-  data_tc_encap_local   so are packets to a local address
+Make psp_assoc_set_tx() non-static, and declare it in net/psp/psp.h.
 
 Signed-off-by: Todd Freed <toddfreed@meta.com>
 ---
- tools/testing/selftests/drivers/net/psp.py | 144 ++++++++++++++++++++-
- 1 file changed, 142 insertions(+), 2 deletions(-)
+ net/psp/psp.h      |  3 +++
+ net/psp/psp_sock.c | 15 ++++++++++++---
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-index 82f6c77c49ce..0153bd7efbe7 100755
---- a/tools/testing/selftests/drivers/net/psp.py
-+++ b/tools/testing/selftests/drivers/net/psp.py
-@@ -22,7 +22,7 @@ from lib.py import ksft_variants, KsftNamedVariant
- from lib.py import KsftSkipEx, KsftFailEx, CmdExitFailure
- from lib.py import NetDrvEpEnv, NetDrvContEnv
- from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
--from lib.py import NetNSEnter
-+from lib.py import NetNS, NetNSEnter
- from lib.py import bkg, rand_port, wait_port_listen
- from lib.py import cmd, ip, tc
+diff --git a/net/psp/psp.h b/net/psp/psp.h
+index 0cfc82c6c711..687bedde5ea9 100644
+--- a/net/psp/psp.h
++++ b/net/psp/psp.h
+@@ -29,6 +29,9 @@ void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net);
+ struct psp_assoc *psp_assoc_create(struct psp_dev *psd);
+ struct psp_dev *psp_dev_get_for_sock(struct sock *sk);
+ void psp_dev_tx_key_del(struct psp_dev *psd, struct psp_assoc *pas);
++int psp_assoc_set_tx(struct psp_dev *psd, struct psp_assoc *pas,
++		     struct psp_key_parsed *key,
++		     struct netlink_ext_ack *extack);
+ int psp_sock_assoc_set_rx(struct sock *sk, struct psp_assoc *pas,
+ 			  struct psp_key_parsed *key,
+ 			  struct netlink_ext_ack *extack);
+diff --git a/net/psp/psp_sock.c b/net/psp/psp_sock.c
+index cba1b85336ff..89d97e5ff37c 100644
+--- a/net/psp/psp_sock.c
++++ b/net/psp/psp_sock.c
+@@ -231,9 +231,18 @@ int psp_sock_assoc_set_rx(struct sock *sk, struct psp_assoc *pas,
+ 	return err;
+ }
  
-@@ -1493,6 +1493,145 @@ def _tc_act_pkts(dev, pref, host=None):
-     return _tc_act_stats(dev, pref, host)["packets"]
+-static int psp_assoc_set_tx(struct psp_dev *psd, struct psp_assoc *pas,
+-			    struct psp_key_parsed *key,
+-			    struct netlink_ext_ack *extack)
++/**
++ * psp_assoc_set_tx() - install a Tx key for an association
++ * @psd:	PSP device, must be locked
++ * @pas:	association, must belong to @psd and not have a Tx key yet
++ * @key:	Tx SPI and key
++ * @extack:	netlink extended ack
++ *
++ * Return: 0 on success, negative errno otherwise.
++ */
++int psp_assoc_set_tx(struct psp_dev *psd, struct psp_assoc *pas,
++		     struct psp_key_parsed *key,
++		     struct netlink_ext_ack *extack)
+ {
+ 	int err;
  
- 
-+def _fwd_client(ipver):
-+    """
-+    Set up a client in a netns behind veth psp-fwd0, and forward its
-+    traffic: only from psp-fwd0, the host's own forwarding settings stay as
-+    they are. Return a UDP socket of the client.
-+    """
-+    ns = NetNS()
-+    defer(ns.__del__)
-+    ip(f"link add psp-fwd0 type veth peer name psp-fwd1 netns {ns.name}")
-+    defer(ip, "link del psp-fwd0")
-+    if ipver == "4":
-+        fwd = "/proc/sys/net/ipv4/conf/psp-fwd0/forwarding"
-+        local, client, plen = "198.51.100.1", "198.51.100.2", 24
-+    else:
-+        fwd = "/proc/sys/net/ipv6/conf/psp-fwd0/force_forwarding"
-+        local, client, plen = "2001:db8:fe::1", "2001:db8:fe::2", 64
-+    if not os.path.exists(fwd):
-+        raise KsftSkipEx(f"{fwd} not supported")
-+    # Goes away with the device
-+    with open(fwd, "w", encoding="utf-8") as fp:
-+        fp.write("1")
-+    # IPv6 may be disabled on new devices
-+    if cmd(f"ip addr add {local}/{plen} dev psp-fwd0 nodad",
-+           fail=False).ret:
-+        raise KsftSkipEx(f"can't add {local} to a new device")
-+    ip("link set psp-fwd0 up")
-+    ip(f"-n {ns.name} addr add {client}/{plen} dev psp-fwd1 nodad")
-+    ip(f"-n {ns.name} link set psp-fwd1 up")
-+    ip(f"-n {ns.name} route add default via {local}")
-+
-+    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
-+    with NetNSEnter(ns.name):
-+        s = socket.socket(family, socket.SOCK_DGRAM)
-+    defer(s.close)
-+    return s
-+
-+
-+def _remote_filter(cfg, pref, proto, match):
-+    """
-+    Add a flower filter on the remote's ingress, to count what gets there.
-+    In software only: drivers refresh the counters of offloaded filters
-+    periodically, and these counts must be exact.
-+    """
-+    _tc_clsact(cfg.remote_ifname, host=cfg.remote)
-+    tc(f"filter add dev {cfg.remote_ifname} ingress pref {pref} handle 1 "
-+       f"protocol {proto} flower skip_hw {match}", host=cfg.remote)
-+    defer(tc, f"filter del dev {cfg.remote_ifname} ingress pref {pref} "
-+          f"handle 1 protocol {proto} flower", host=cfg.remote)
-+
-+
-+def _tc_encap_ingress(proto, port, tx):
-+    """ psp encap on psp-fwd0's ingress, which software drops """
-+    _tc_clsact("psp-fwd0")
-+    tc(f"filter add dev psp-fwd0 ingress pref 10 protocol {proto} "
-+       f"flower ip_proto udp dst_port {port} "
-+       f"action psp encap assoc {tx['id']}")
-+
-+
-+@ksft_variants(_get_ip_variants())
-+def data_tc_encap_routed(cfg, ipver):
-+    """ Test software encap on ingress drops routed packets """
-+    cfg.require_ipver(ipver)
-+    _init_psp_dev(cfg)
-+    _require_tc_psp(cfg)
-+
-+    proto = _tc_proto(ipver)
-+    _, tx = _sockless_assocs(cfg)
-+    s = _fwd_client(ipver)
-+
-+    port = rand_port(socket.SOCK_DGRAM)
-+    _remote_filter(cfg, 10, proto,
-+                   f"ip_proto udp dst_port {port} action drop")
-+
-+    def remote_pkts():
-+        return _tc_act_pkts(cfg.remote_ifname, 10, host=cfg.remote)
-+
-+    def send(n):
-+        for _ in range(n):
-+            s.sendto(b'0123456789', (cfg.remote_addr_v[ipver], port))
-+            time.sleep(0.01)
-+        time.sleep(0.2)
-+
-+    # Without encap the packets are forwarded to the remote, unless
-+    # something else, e.g. a FORWARD policy, stops them
-+    send(10)
-+    sent = remote_pkts()
-+    if not sent:
-+        raise KsftSkipEx("forwarded packets don't reach the remote")
-+
-+    # Encap on ingress isn't supported: the action drops the packets.
-+    # They must not reach the remote in clear text.
-+    _tc_encap_ingress(proto, port, tx)
-+    send(10)
-+    ksft_eq(_tc_act_pkts("psp-fwd0", 10), 10)
-+    ksft_eq(_tc_act_stats("psp-fwd0", 10)["drops"], 10,
-+            comment="dropped by encap")
-+    ksft_eq(remote_pkts(), sent)
-+
-+
-+@ksft_variants(_get_ip_variants())
-+def data_tc_encap_local(cfg, ipver):
-+    """ Test software encap on ingress drops packets to a local address """
-+    cfg.require_ipver(ipver)
-+    _init_psp_dev(cfg)
-+    _require_tc_psp(cfg)
-+
-+    _, tx = _sockless_assocs(cfg)
-+    s = _fwd_client(ipver)
-+    fam = "inet" if ipver == "4" else "inet6"
-+    addrs = ip("addr show dev psp-fwd0", json=True)[0]["addr_info"]
-+    local = [a["local"] for a in addrs
-+             if a["family"] == fam and a["scope"] == "global"][0]
-+
-+    family = socket.AF_INET if ipver == "4" else socket.AF_INET6
-+    with socket.socket(family, socket.SOCK_DGRAM) as srv:
-+        srv.bind((local, 0))
-+        srv.settimeout(0.5)
-+        port = srv.getsockname()[1]
-+
-+        # Without encap the packets are delivered, unless something
-+        # else, e.g. an INPUT policy, stops them
-+        s.sendto(b'clear', (local, port))
-+        try:
-+            got = srv.recv(64)
-+        except socket.timeout as e:
-+            raise KsftSkipEx("the client's packets aren't delivered") from e
-+        ksft_eq(got, b'clear')
-+
-+        # Encap on ingress isn't supported: the action drops the
-+        # packets, rather than let them be received
-+        _tc_encap_ingress(_tc_proto(ipver), port, tx)
-+        s.sendto(b'encap', (local, port))
-+        with ksft_raises(socket.timeout):
-+            srv.recv(64)
-+        ksft_eq(_tc_act_pkts("psp-fwd0", 10), 1)
-+        ksft_eq(_tc_act_stats("psp-fwd0", 10)["drops"], 1,
-+                comment="dropped by encap")
-+
-+
- def removal_device_tc(cfg):
-     """ Test removing a PSD with tc actions holding its assocs """
-     cfg.require_nsim()
-@@ -2019,7 +2158,8 @@ def main() -> None:
- 
-                 cases = [data_basic_send, data_mss_adjust,
-                          rekey_rx_basic, rekey_tx_basic, rekey_both_sides,
--                         data_tc_basic_send]
-+                         data_tc_basic_send, data_tc_encap_routed,
-+                         data_tc_encap_local]
- 
-                 if has_cont:
-                     cases += [
 -- 
 2.53.1-Meta
 
