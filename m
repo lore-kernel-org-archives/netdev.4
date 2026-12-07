@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642416;
-	b=xjjySZKt2qxV+n6rIVoatSxF8P6GPOxk73hwiLr4aQgvXkIUVfVq0mXLQVtYiCwhJ2/k
-	 mrw53oBcbltMRYmM7TOB/qrlGY//lASbbjyG+GLY5+4SF0L9d2xE9JAmrpn2jy3ncY2aF
-	 jCt3X/Oqdo0OijhSNsrrmaUwHVoFeyFl3TVFbvkWBCJMZLaFYkPcF1QQWihsUcOcIGF6/
-	 84gAhbOOEObwQ91+iEoH/LaxRi7viiHe0pRJWXZzJAj9UKoeqk7fducLIMgrtdzxkqdDO
-	 ObcbPlbLiJC2y12vjsXU+rIXm5mGIbhU0flmVty+1C0SwN+aMiA/Sv1jc69E3QVzszQ==
+	t=1796642449;
+	b=ADHiEo163meQrX3sevpcMO0gWsek9kL5oMmaqS2DqHYxVaS5odYTCXImY0NTlM/FTiiy
+	 fglx/wuUbt5Hhv356aLjocOsXVGRY7kiTwRRhUE+8WKYp2NYi0qjK8VC6ThUNjoTQBW+R
+	 lWNm938PDp1DJkhzCkXVRL3Ax42kLMX4L+UgI4rD9xAnUWuXTkruI4/WxZI/A8vOVoupi
+	 bBlUmgtsflZ75VvoADFLQ29ugn3pyapvYgl/BxjqzVocCeliYBhyGBNA9aL6Skhy92GAH
+	 sf4FPUE8Mdr91LZRXxU7vqPL0sA5n0Vq7M7sgqQukLOZM/sgJQGQMyidYx/rPxJ1CQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642416;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
-	b=trC9Jm/Qhef0qm3SuRQb4a8fVJBAFO7bliO8bSuxGLVoEQ+K1M5PCZGvSspmrXydgPQ+
-	 0bckPvDFWLSQg/VTYDx7+hCNjBKXetbqZwAtD49xPBTpit1xETfqVA/GnbZgy7Abwdu+e
-	 c6a5sEmgYPz6kyZz2BsKDZEdUP/S30CePUuYZWDlXEaEdid0pAVth+4/ahWFjakA0DqXK
-	 ArVvs7+Ej0DKFtO7s35djrZ67FNWuuzcmYL382dvLt+w/hEPRyPKq2t/sZwPkAxWpMSmx
-	 FUAPwRoAvFgBF/ieiYnO06X35Gty2Vg2J0DKqLYPjvB7M8yyIxse/Jvc2qlWdqodxNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642449;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
+	b=NygbcQrxrQOMYVztxrWLErsDCUAZcy8FM1N+bUm16mt+CEUYhlpUHLYQcOPXDpLcY3Go
+	 Aqkscig+xV3PgTOr+lzBBhwdurmZwNDn2ZV1QLdM1hW7aJOIfRymGoU5AtBbt/hEh9gGW
+	 MAH7cCTJpskcoUquICYDwWRFZod3O3b8hZBRADWfkMo+5TxKwkY5rdwe+mlQ8glTeM6dG
+	 m3GJwc+fDZCsuKk1/K9oDNodir8bTH5Rvh9WQV3rnwqB3HC9dOyWA4AxuL7un/hfyZVxm
+	 C1WxDXe/x84XMY8l5GNinrxIbpDr6QTTo0y63nKMfrwFrJE+znch8O93E8VXTj5ibPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KGtktHpt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ws94pvuT;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFE6606A31F;
-	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA685606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA685606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AB31F00936;
-	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642416;
-	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HRD7E4GJbCy+uSgx0fHWcVuhDP+K2xaIhXv8iSX9VHipdYQa2kBJrK2j7ldBLjig6
-	 SDgixXMEgqj6Nkm4Tr1vQu3Y9+qRD/GxYrcGPkySR7hRVJ+o8r8HD5JxvtasZ2IxUD
-	 bx9BjI5DFJcwqbhT5PgfA1pDdp9luGOM8zzucldq/3wk9hPXjWTZiiCho5SFdM3DHo
-	 bn+/cZ6aT6vZyfmk0wKZCr8r72c7gNuy60WLT5sN/993fgT1FWPq4bcK0SKnkdJU3t
-	 vvkeiHphqk4A2sWpAERCGhg6cEVzwMkmUFtuDuzZoNTzfhkhctqQuWGLp3H6znHO6Q
-	 eaz33+lmIp/Aw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D13808236;
-	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KGtktHpt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ws94pvuT
+Date: Mon, 7 Dec 2026 12:20:45 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796642447;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
+	b=KGtktHptXU+kAjMmSUVKYWlkGqHmlaH9fctp6T53t1xSMO/p0t0KhnBOVUqC8bObb2gLoC
+	2dB5gkkxcRbhw+/a+0Q84FZ8OdExIaeF9iK5brW69Ri0IPDx1zAkPLr99E4NMaEgK6lXfL
+	m9tAj/VNSOTNtyvNWphfTFrOHdipOdVV35/cB+FQEOAAsFHu4qKaCXFEghMflzEmoNoe1o
+	NPcA276zQx6ZYAMcbdnk4JG4IGja1vSw6KY76gPyoMSqCg5ov/8ZT46iFcs6N+92XuNo5E
+	rplRdGg9EEsVH7AkTMhGDIlCWOd0mtu6HLvICw37NGTyXSFubEB1MMKzG6MTQQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796642447;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v2QnwhjOC+m0gkul43SCTc9XdtQypQVWUgVXlepZ3pg=;
+	b=ws94pvuT2zn4UPrqduhn2ukcc0rERUU61ElJJ/S0xD2yWnWaPAfm3KQzQ5OKb70o3ghFMj
+	vXJ4lZ2RVQKOB6CQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net,
+	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com,
+	pabeni@redhat.com, praneeth@ti.com, pratheesh@ti.com,
+	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+	edumazet@kernel.org
+Subject: Re: [PATCH net-next v14 5/8] hsr: Use the port and header
+ information in hsr_forward_skb()
+Message-ID: <20261207112045.Qh9yrpuq@linutronix.de>
+References: <20261203-hsr_ptp-v14-5-1511ffd4c362@linutronix.de>
+ <179640695343.3146.6076172404925884597@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,61 +80,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v5 0/6] net: stmmac: dwmac-sun8i: Fix the EPHY
- and
- MDIO mux ordering
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179664241464.3586378.8310956802309636817.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 11:20:14 +0000
-References: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
-In-Reply-To: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org, p.zabel@pengutronix.de,
- linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-stm32@st-md-mailman.stormreply.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179640695343.3146.6076172404925884597@kernel.org>
 
-Hello:
+On 2026-12-04 17:55:53 [+0000], netdev-bot+sashiko@kernel.org wrote:
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+=E2=80=A6
+> - [Medium] The commit message says the new behaviour "is only used in the
+>   pure software version" and that HW offload "need[s] to be addressed=E2=
+=80=A6
+> - [Low] Only hsr_fill_frame_info() (net/hsr/hsr_forward.c:680-686)
+>   handles the new has_hsr_header flag.
+>=20
+=E2=80=A6
+> [Severity: Medium]
+> The commit message says "This is only used in the pure software version",
+> but is that enforced anywhere in the code?
+>=20
+> hsr_dev_xmit() parses the inline header for every ETH_P_1588 skb. It does
+> not look at hsr->fwd_offloaded or at the NETIF_F_HW_HSR_* features of the
+> slaves:
+=E2=80=A6
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+This makes it work for the software support case. Hardware offload will
+be looked into later/ next.
 
-On Sat, 28 Nov 2026 17:36:59 +0000 you wrote:
-> Chen-Yu Tsai pointed out that the probe error path and remove() put the
-> EPHY clock and reset before sun8i_dwmac_exit() uses them (patch 1).
-> Sashiko and Maxime Chevallier pointed out that the EPHY lookup and the
-> mux registration run after register_netdev(), and Maxime suggested
-> registering the mux in the MDIO setup (patches 2, 5 and 6). Patch 2
-> replaces "Defer probe when the EPHY clock is not ready" [1]. Patches 3
-> and 4 make the stmmac probe error path, which a mux failure now takes,
-> undo runtime PM and the resets as remove() does. Patch 4 also asserts
-> the resets only after the MDIO bus is gone, so mdio_exit() runs with
-> the MAC out of reset.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v5,1/6] net: stmmac: dwmac-sun8i: Put the EPHY clock and reset after the MAC
-    https://git.kernel.org/netdev/net-next/c/b842e3e88a5a
-  - [net-next,v5,2/6] net: stmmac: dwmac-sun8i: Get the EPHY clock and reset before the MAC probe
-    https://git.kernel.org/netdev/net-next/c/5a4c05fc5951
-  - [net-next,v5,3/6] net: stmmac: Balance runtime PM when the probe fails
-    https://git.kernel.org/netdev/net-next/c/629dffe918d9
-  - [net-next,v5,4/6] net: stmmac: Assert the resets after unregistering the MDIO bus
-    https://git.kernel.org/netdev/net-next/c/820aa9645ec5
-  - [net-next,v5,5/6] net: stmmac: Add MDIO init and exit platform hooks
-    https://git.kernel.org/netdev/net-next/c/8e6b1d3194a4
-  - [net-next,v5,6/6] net: stmmac: dwmac-sun8i: Register the MDIO mux in the MDIO setup
-    https://git.kernel.org/netdev/net-next/c/8c030d8e6901
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sebastian
