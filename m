@@ -1,103 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613596;
-	b=EWaYclN5D5cvtVrLrxUTESzT5xQq6h3raNMG3tLU2lMFgw8WeXzyci54aYcsfVmSeyhN
-	 odj768/BECP3048Lukqg2zwpuLb5hfmjl9YThFG5wgCSZYnFKSx/dVLuX7hFSRqPXM+nz
-	 yx0MAw19VUsBlMrgMgqXMzO0ulxtvBNYiin6lG9Vng50bpqC8wD0wWJPOftZ/Amch9Kx6
-	 EI56jsZFQcXAMIMGU0jm9YtxaPj0sBZrmRF8uc/s/i81y4qsXNhpik8q0lyJxLoOyLRq3
-	 K4F2hDPYNSHzgauttSXjZS2pHg2AwaJBvlWQwrxhouzbSWdM7H2SGnXE+pWLXW8XPlA==
+	t=1796613610;
+	b=IVuV2KKwkPguLN9yKqosk1YAo/s6CKJT7pDT5SI/cBS01aMm29Ydcmc3+h1SUDuKCKEK
+	 JoWF8F15L1mxEex4aCC9Yr0VukUubahiu73mtKtGcmK2LNWBy2DaI4Sl615thW0u+TO7y
+	 huI1qPrs/IoRHxOWW8YS0R1UmSg1ijT8GbTPV9fu0NN4sMML+Z77K8mTacp7dy7IMjVlW
+	 /0D2eGV6JoZUuRIFAqhpUC+2Vhws+Ketz2yh9mVbIKOb+HbsssaHSwK+3MQLOOu7DoQl1
+	 kyZeGkZfaHSXL68Mx2jAaO0/DTP/mCG7rwRU2VDe12sOPCBt6OXYHk8o679EOaobAGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b5AayyQ7d3t6rqHXDh9Z5PzmnjgDkhTbE4Eyr7gZRQo=;
-	b=RX68uXKIbKFp4cUpCJ72FGZ4gahBOHcdp3aOrvWSbofr2tjcvzRdHgx89TDEEHTutKdn
-	 cr3FTfnlvkA3cEmdhfDj4MCvK1HEhTSdxWbSeEl8uK0sDNnOTlIq/aoy3hWwvN8Oyo0Pi
-	 LQ0imYCILpYnyQP1kOKtYVZIbPgZCCrikW+JexZ4FgSDJWBgaMbOmDzUGgs9BCwlNd0Fs
-	 RRdM092KVdWobVp5Uf2loTvei9j9fVZ/Ovtfb6UOdkXexRjBBV6Q8ekDrpzkQOouSVTOs
-	 2otmiANipiJQx0wMnG11GVw4BqRdmutC1vxjVbyiUPuiUFLjSV5WqoMUknJj8y8lLlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613610;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=7gJ/zznDuU+fhlvYbm8by4O7enuWdd2kr+Xgw5XxgC8=;
+	b=36FcQEUFHQdpEClv1HVNJvihk1soBgo3Hz3LXf/+aU+hJWcKQs+a4KSG62cZlj4DxSpZ
+	 Jv10CPx1AM7c8p5l5HEMy0fLJZRHNvqwuToW8npZO0jAtcHYnI2WwJgYtSSgvciOeZ5Yo
+	 VcmyjcTs8krzFv4LKltSYgtdr3eun42ndiqeVNQK8cRyfSAI/KEz84JM7cJ5T061wQiy1
+	 3Z1+gcpr7FoumQhy8UiDp0s0Ve5ZvJJ0uJ7AGmc3ALQJwQmJF3DtFseRZKVhK3xxdo4mq
+	 RLGOzZaS0OnzHkRZseYfPUxEl6OfEBOWWJWJb8CuEQWn40fK3Pf8+b48ZrGPf3vHOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bedIR8lZ;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofHcgMDf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E496F606A322
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E496F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B7E606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bedIR8lZ
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1935312a91.1
-        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 19:19:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796613595; x=1797218395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b5AayyQ7d3t6rqHXDh9Z5PzmnjgDkhTbE4Eyr7gZRQo=;
-        b=bedIR8lZf7R7r5bFnjmmYP+yZ+0TlTgabhrEDma1j+lik8s5T1vxda5qBuTjpKffDp
-         GJCMCZSFd7jigh0dh+iqVdIRFmh6x9/0l7qdmIrvSYxzk4MsmSgY5KeRiPXLRBJ3jrJU
-         FzoUo70nqSXeSd80luKAKXPF2q1mcIqwg9CVEw4sw8WlIzVoe4JpE7cd/7u0g15NUKQ9
-         lcBa83pJfOMmjMwymN+H1U06kKikCXtbZalAx0dFEczeFQq81FsbPJGWqKRjBMO6mL/2
-         CzeqIwOarDe1IK0hilTadWCE1kIG9bQCkzxrN4gBIXEkaa1HWl1XY3tElp8W8CiUDvct
-         ojuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613595; x=1797218395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b5AayyQ7d3t6rqHXDh9Z5PzmnjgDkhTbE4Eyr7gZRQo=;
-        b=GJcGN4nKcKP9ng4OSC56qAwqbsbn92tp/z5m3Tp8tow8fBBUCSfPIg0XYlbhR4M+u8
-         LxMzgXLax7q+r8rKv3Nz048/qaTs2jK95PaVZ1aMATbty7RUbyNZcjusCl6Jhyu44Tju
-         yoaaN7IX4+31xrzrq5Tu2vSt08Fob2F/Yoie5SabyK/AqX0HMCeEeG1Vl3vso2BjZtMZ
-         VFnafQILFrAIt2n3G4CUP9qMg32epSy/GxOsxEI30FhTULcG7/GauWWgnVZc89OClqmT
-         0urVpHKbCkvu2j1L0lgUF1TFTA45j4HpBgLf4bkNMijIw723Oa2bicgWUCs92CpUTAVw
-         BJyw==
-X-Forwarded-Encrypted: i=1; AL+hErEePUBpnS+I40UN42bQMW86nNPB+1Faa09AodPakVtAUjbHSW0HtBfyGS2v4NGcfPM7yFpwdbk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIGoKIfykWVEB5CIkotrtFcUXNmZNd9NqlznZy7q+d5gQxxANC
-	6XqHKDEGvWRoGDvPNynU6dewsLG27jPb0+pRY9dmiIMoNMGPzhhZKkTSJTe0jS07q+DxdkbfAH6
-	5JP9JznrtpIRnIOwwhHoSGCnT536SqFlH8NJ7tMDvL2JBKFQgBSKF
-X-Gm-Gg: AZFdTZf/qet1dnt3CeP0iyZzIsAJBmwKb+VP3pU2/UcJXmEwlgKLAThFNvYzp3Om3kv
-	Ti5bRryCpSDfsq4pA0NCRUztxzbxYl5uYQ8UKZjy8Q1a8Q8kQwDOf5ChXUM5GMpJinXeltrzpMX
-	xTFm4NgZRPiMVxpqIT0oOA+PJjv6wYHT0e6Blcin+5AWA1ELUjzLNZsicF8LwItq1/ZADT7luC/
-	xFUQnLanWPC1UNgcZ1vHDHdQkf7StGzXKR93ZqdMKK9J41GaTSDx16KlXHFtPGxh0omfDjXX8nZ
-	DsNU538wSgb+xwzOYGJ14CdvpehiJ2qtNCZR5DSqO39fowQOA+QViTzmeOx3bMdhhKFwlwv6NpP
-	zRXQxDPB3CqyZM+2YYE6mFNo+lbQ=
-X-Received: by 2002:a17:90b:1d45:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b5e0652b31mr8285290a91.26.1796613595086;
-        Sun, 06 Dec 2026 19:19:55 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b616610855sm2057858a91.1.2026.12.06.19.19.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 19:19:55 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: netdev-bot+sashiko@kernel.org
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH ipsec 3/3] xfrm: iptfs: keep outer packets within pkt_size
-Date: Sun,  6 Dec 2026 20:19:54 -0700
-Message-ID: <0351b770-db21-4ad0-b06b-48dd6bb21fff@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <179601434315.3146.14435933528551398228@kernel.org>
-References: <d72476bc-56b1-4d0a-8e1b-e21107a51564@mid.andrii.net> <179601434315.3146.14435933528551398228@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofHcgMDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07831F00936;
+	Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796613609;
+	bh=7gJ/zznDuU+fhlvYbm8by4O7enuWdd2kr+Xgw5XxgC8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ofHcgMDfyeuZycqA+im8Kucwqytp1WaXdNZzIjH3z6XNYEuFfhr3JH0gaRI3txLY7
+	 Lux8wLQIlElp+R2NZDbtD964C1KT5Up9Jk/vHKptkn17NdA4f+CZlPojr0jp/xNYsL
+	 zC/Rr3c00MAXkubFdR8jNgHIN3jvaouv3YzolnJWHcK+eV7forcVprhT+djRWIZhg0
+	 cUetgc+67fHRUtwfCymKjWmezq5Rqqv550ll5+kLhNdZOMiQI1hOH93aCqc/qFDVzT
+	 zIv6GbT/pi4EXeetZSAd3tkP0QFfgdJjDMoc+BkQy8aP6ftpr5xUdgYwOXHyg/tmDj
+	 +OMLlTag4p17g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C8D3808236;
+	Mon,  7 Dec 2026 03:20:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,41 +53,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/3] ipv6: validate flowlabel ownership after cmsg
+ override
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179661360814.3364559.3664573914157423920.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 03:20:08 +0000
+References: <cover.1795693858.git.caoruide123@gmail.com>
+In-Reply-To: <cover.1795693858.git.caoruide123@gmail.com>
+To: Ren Wei <weir@nebusec.ai>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ celston@katalix.com, jchapman@katalix.com, willemdebruijn.kernel@gmail.com,
+ joe@dama.to, kuniyu@google.com, leitao@debian.org, jiayuan.chen@linux.dev,
+ lirongqing@baidu.com, n0ps1edzz@gmail.com, vega@nebusec.ai,
+ caoruide123@gmail.com
 
-Sashiko (netdev AI review) wrote:
-> This check only runs when the SA is created, against the header_len the
-> SA has at that point. Is it also needed on the migration path, given that
-> the new comment in iptfs_get_cur_pmtu() says migration can change
-> header_len?
-[...]
-> Take AES-GCM as an example. On IPv4 the overhead is 52 bytes with 4-byte
-> alignment, so iptfs_user_init() accepts a pkt_size of 60 to 79. After
-> migration to IPv6 the overhead becomes 72. __iptfs_get_inner_mtu(x,
-> pkt_size) then returns 0, and iptfs_get_cur_pmtu() returns
-> min(pmtu, 0) = 0. UDP encap adds 8 bytes and opens a similar window.
-[...]
-> Could the pkt_size check be repeated in the clone path of
-> iptfs_init_state() after __iptfs_init_state() recomputes header_len, so
-> that such a migration fails instead of creating an SA that drops all
-> traffic?
+Hello:
 
-Yes, it is needed there, and the example is right (from the code; I
-have not run it yet). A migration clones the SA with its pkt_size and
-sets header_len again for the new family and encapsulation, and
-nothing checks the one against the other. When pkt_size then leaves no
-room for data, iptfs_get_cur_pmtu() returns 0 and the migrated SA
-sends no data: without dont-frag, iptfs_output_queued() drops every
-packet, and with dont-frag iptfs_is_too_big() turns each one away and
-reports an MTU of 0. Before this patch such an SA, without dont-frag,
-kept sending, in outer packets larger than pkt_size.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-It takes a pkt_size less than 20 bytes above the smallest one the SA
-accepts, for a move from IPv4 to IPv6, so it is a corner case, but the
-series should not add it. In v2 the clone path of iptfs_init_state()
-repeats the check after __iptfs_init_state(), and such a migration
-fails, as creating the SA with that pkt_size on the new family does.
+On Mon, 30 Nov 2026 11:02:19 +0800 you wrote:
+> From: Ruide Cao <caoruide123@gmail.com>
+> 
+> Hi Linux kernel maintainers,
+> 
+> This bug is tracked at: https://bugtracker.nebusec.ai/f/12090
+> 
+> We found an issue in net/l2tp/l2tp_ip6.c (l2tp_ip6_sendmsg()), and the
+> same pattern in net/ipv6/udp.c (udpv6_sendmsg()) and net/ipv6/raw.c
+> (rawv6_sendmsg()).
+> 
+> [...]
 
-Andrii Tereshchenko
+Here is the summary with links:
+  - [net,1/3] l2tp: revalidate IPv6 flowlabel after ancillary data
+    https://git.kernel.org/netdev/net-next/c/10c7df771b60
+  - [net,2/3] ipv6: udp: revalidate flowlabel after ancillary data
+    (no matching commit)
+  - [net,3/3] ipv6: raw: revalidate flowlabel after ancillary data
+    (no matching commit)
 
-pw-bot: changes-requested
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
