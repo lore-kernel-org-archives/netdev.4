@@ -1,50 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638350;
-	b=bi82xQS63dCo229VAV6ArgqBDNsHA0WhxfLUyiGAFN/ed3B3m7frmlkpLzPLybBaCyp3
-	 NXkBpb1MEbMLOvG4aRZsuLARx1wnEDsmeP5JgiuO9MA5oqQSbS/3xgJwEQIgIrsbPEnC+
-	 4FkQm+98Tr2zthejbAcaEAcpOBh2u6+utL6X1Z9oLLkrv8ggkVuxbtgl9P/LgWQsNd18T
-	 USC9BJYQc5nsb/1bMQpfvHkVApA2HtEd2Ad0Gqe9xjGvLWYSF00hDBjUuFO/BnHCR1w41
-	 D8+8+eOuhGyOcpkSZH2gj/TuCg5m/XIVJ8qsRT0o5tFhhifndwag7mNb1Ws/G3idhBg==
+	t=1796638477;
+	b=cehQ2kL5zBfLXJDj+2OlJ+PymFfJkm3PWE5OeLECTkrEiAgmnseGIpePlYIyFB9HNvJj
+	 yZyR3P1/lLIdmlzEIOPLHAthQEpuvOubRT7TgvGwW0BiaSg53UohBpK3fvnPET6nJAJRy
+	 8vdBDUhvI691T+WwnWth1k774V7Z7p3IpoEiRylK1MybToC7dJAuh2dNfmk4C+zlzeL8k
+	 HHy6wQnap/LHHxvadtqrpsoJTY1EuH9baTVdbl9t6eZV885e5c6fslqe4Q9zNORyUYmpu
+	 c7GExVtXQla7dH8B4u+OvaIM1JccdQzecXbQCJ13h7hFnRk7qIUYsAp0AsBrhxEdfhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638350;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RLUPZaEHlUlP+tl7uzu27N1lQ/91gmfkaGUgwiLE6UU=;
-	b=dueya5RH+wM4kbU5Y94DBOT3WY0ygEJw1sbfI4jqRg4MXd/rZIhTJ+TjU1vzNirHtt2g
-	 ibSmxBtMhZ539R4mNUNEiPFGYZAPjAj1/WSlOp1raMEjuA/HlBj10Fu8XMNvsgHriBSV/
-	 V5GSN2hi+CxXFGIvoSvp1UwWZ69tfDk7v15CBz1Cy+3ztKOgp9NHvQZWiq+nfmwjingrI
-	 0yfCUDg/8FDOPNpaaNU+zcBjSexF8S48JInuJNp8XgrQmea0kfOJoA67j/us2kSCn8if/
-	 h9JdThOvULdevHD9yUc8/JPrvCG7Mxh2dZ2hq+SFmbRUQ7kgehl09TlQixQ4OJ/iq2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638477;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0H1r1stLxpnh917QOWb4NSyyHpgJ3An3NP87Mio30a8=;
+	b=XFLjP81LKWZgzsb8JJOLG43oRmUeKodFdT+99/FluRFAWC392LukNTfTuxvbazTTUdu+
+	 HYLJWrymb2r53KINKKLcznYXEat9le05+g8IzvwPVgiKzDaiuY3UfLfoAKfgvXit7M4ET
+	 Uy6I/ydAKVxYyA2O8uwFDl8DdO0mDfwXhnxHeYEx6sXCWdYh6uzeWifNccO592tQIDJyC
+	 bkakwkYPhOIQIm+/697cXqJNn6u6y0ygR/J1g9WKT99sG8lRQikHuAp6+iaupqcC5zpJW
+	 TC8X2zL3SJbOPhpiCpCRD6Z+u1R4iVkqdeCuC3LrKCwv0FsIAsKVdsaLd9HI6SRp0KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=strlen.de;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E532606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E532606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 464ED6028A; Mon, 07 Dec 2026 11:12:21 +0100 (CET)
-Date: Mon, 7 Dec 2026 11:12:20 +0100
-From: Florian Westphal <fw@strlen.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	David Miller <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>, netdev@vger.kernel.org,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: Re: [PATCH 0/22] pull request (net): ipsec 2026-12-01
-Message-ID: <axaGhM-b6q-nqMJU@strlen.de>
-References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
- <cbb38c8c-db96-4aa2-98f1-4cc57c579b25@redhat.com>
- <axaAnuWPAjcPn60c@gauss4>
- <38ce7c6f-d0ff-4205-9609-ed3843a190c7@redhat.com>
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Fuc7Ih0q;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C3AA606A324;
+	Mon,  7 Dec 2026 10:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3AA606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Fuc7Ih0q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Fuc7Ih0qfLACuhCRZojDX8u5AvZPL62xqSoiLi9ogy973k6x8qCaDVgQcujsQEjh6/Ilihr+j7t0v
+	 6g2pHvmIkqFR5UMBveyUC/NrFRvw6a9cLriWJVMBhzkpo6vv0rhXwL+47k0BgSAOTHvdb+tzr6G4J3
+	 BvYXw3yRT8UczFQ4=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1687048f6-88499;
+	Mon, 07 Dec 2026 18:14:33 +0800 (CST)
+X-RM-TRANSID:2ee36b1687048f6-88499
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b168705775-facbf;
+	Mon, 07 Dec 2026 18:14:33 +0800 (CST)
+X-RM-TRANSID:2ee36b168705775-facbf
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: [PATCH] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
+Date: Mon,  7 Dec 2026 18:15:58 +0800
+Message-ID: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,52 +71,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <38ce7c6f-d0ff-4205-9609-ed3843a190c7@redhat.com>
+Content-Transfer-Encoding: 8bit
 
-Paolo Abeni <pabeni@redhat.com> wrote:
-> On 12/7/26 10:47, Steffen Klassert wrote:
-> > Looks like sashiko can find different issues
-> > whenever you resend the same patch.
+flow_offload_work_stats() guards the flow timeout update with
 
-Yes.
+	offload->flow->timeout = max_t(u64, offload->flow->timeout,
+				       lastused + flow_offload_get_timeout(offload->flow));
 
-> > So I wonder if it really
-> > makes sense to mirror the patches back to the list after they
-> > are applied. IMHO all the review should happen before the patches
-> > are applied. I'd try the next PR without mirroring the paches,
-> > like some other subsystems do as well, unless something stands
-> > against that from your side.
-> 
-> Are all the xfrm patches posted on netdev before being merged? i.e.
-> are there any patches landing on `ipsec@lists.linux.dev` only?
-> 
-> In the general case, the Nipa sashiko is slightly more accurate than
-> the public sashiko instance, relaying only on the latter could yield
-> worse coverage.
+but flow->timeout is a u32 in the (u32)jiffies domain, while lastused is
+a u64 timestamp reported by the driver.  Before the 2^32 jiffies boundary
+the comparison happens to work: the zero-extended u32 is in the same
+range as lastused.  Once jiffies_64 passes 2^32 (49.7 days at HZ=1000),
+the zero-extended u32 is always smaller than lastused + timeout, so
+max_t() unconditionally picks the hardware-derived expiry.  A stale
+hardware lastused -- for example after the hardware rule has been
+evicted from the device table while the software fastpath keeps
+refreshing the flow -- then pulls the expiry backwards on every stats
+run, and nf_flow_has_expired() tears down a live flow.  The flow is
+re-created and re-evicted in a loop instead of staying offloaded.
 
-The main issue for netfilter is this causes massive delays in the
-delivery pipeline. We've had LPEs going unfixed for months because of
-this.
+Compare the two expiry values with nf_flow_timeout_delta(), the signed
+(u32)jiffies-domain delta already used by nf_flow_has_expired() and
+nf_flow_offload_stats().  A hardware-derived expiry is then applied only
+when it actually extends the lifetime of the flow; never shortening it
+from a stale hardware timestamp is deliberate.
 
-At this point, more AI just defers real fixes with little to no gain,
-quite the contrary.
+The truncation of lastused + timeout to u32 is intentional: both operands
+are expiry stamps in the (u32)jiffies domain, which is the domain
+nf_flow_timeout_delta() and nf_flow_has_expired() operate in.
 
-All of the AI tools can still run on merged patches and I would
-say that 'ignore sashiko, followup' rather than 'iterate until
-it doesn't report anything' becomes mandatory.
+Found by code inspection during review of the flowtable timeout
+handling; no runtime trigger has been observed yet.
 
-Alternatively, submaintainers should perhaps split PRs into
-two:
+Fixes: c29f74e0df7a ("netfilter: nf_flow_table: hardware offload support")
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/netfilter/nf_flow_table_offload.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-One MR with patches (just like its now), so netdev-sashiko eats
-and reports on them too AND an 'AI drive by' MR only containing
-nitpick fixes that we really don't need to be re-reviewed a second
-time.  That MR could then also contain a lot more patches at once
-since it would be a pure MR.
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 4365859..a203d54 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -1011,6 +1011,7 @@ static void flow_offload_tuple_stats(struct flow_offload_work *offload,
+ static void flow_offload_work_stats(struct flow_offload_work *offload)
+ {
+ 	struct flow_stats stats[FLOW_OFFLOAD_DIR_MAX] = {};
++	u32 timeout;
+ 	u64 lastused;
+ 
+ 	flow_offload_tuple_stats(offload, FLOW_OFFLOAD_DIR_ORIGINAL, &stats[0]);
+@@ -1019,8 +1020,11 @@ static void flow_offload_work_stats(struct flow_offload_work *offload)
+ 					 &stats[1]);
+ 
+ 	lastused = max_t(u64, stats[0].lastused, stats[1].lastused);
+-	offload->flow->timeout = max_t(u64, offload->flow->timeout,
+-				       lastused + flow_offload_get_timeout(offload->flow));
++	timeout = (u32)(lastused + flow_offload_get_timeout(offload->flow));
++
++	if (nf_flow_timeout_delta(timeout) >
++	    nf_flow_timeout_delta(offload->flow->timeout))
++		offload->flow->timeout = timeout;
+ 
+ 	if (offload->flowtable->flags & NF_FLOWTABLE_COUNTER) {
+ 		if (stats[0].pkts)
 
-As-is, the process is totally broken, IMO.
 
-I am now deleting security@ reports after superficially reading them
-because of the large existing backlog.
