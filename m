@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636850;
-	b=4dYPfNMLwyxFNCl4LV+wGC6+pwIVgg/9Bs0PRjA0xQUlK6MM5H4DDXS408Qcj6wXLLFo
-	 5V6+aSj3X/xhEEQsGul2fNQCv4dLTDj6zm1JOkdmqy/XDJUNxvh3MMOf8UAL+x+tXOoEH
-	 5HuJwb/fCD9gjKqfZvcTaV1xgOtmIhnHJgHpK+z81pPazqyvXQYPwGvesu8Jyq4dsqgWS
-	 uI6YUV+In8x+/kgot7Y0KQ4X5Cpyx8CtEM+Il6KxXLJGerRKEN6gmzQ7SOj31PR8omstT
-	 gLsiF39U70uyZgyyV1DNVFBV4OflQCffpSVo/A5jjhqrsM/YPqVCKKF3yeZ88QsNOQA==
+	t=1796637235;
+	b=X67WeorknQI2o92rMWoSlcdJWP7IQANMnmFUVJ85qHJzhUuNQOuHQn21l0LyJs1NuCzg
+	 hHKdpwd3puvqn+BunTbrPhjDQteESnyIYMLdiUaWBrEO1hTrDKyVdwdu56SfeEl1at6k4
+	 0yIS3sIDSd1hnqgeui3/bLMBXUNTlbnZrm9XrQl9bWGtD7YhLzZ4oBMHtYB6I5UcjB1Lu
+	 vZW6S1/cGjdspx0dBs3mupXs3M/wI5buZn/cP/XOOwEUP3oSLpdP15fHyA/4bvBgu+Iyw
+	 u+6rGTg/aDsQ+cdj7iB8HaLuNd9ONX3c4Jam92S5rzXPbuAXnWwtSToqR6bGDNKpxLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636850;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=LA4OVS5S0v53krNI3SnF9VIrvKScYA2Wwczch7Rksag=;
-	b=kPGpnhRWp/QcEb3Jx2si4To7ti5+n8boh7qFFOzmsKI/zgoVmEEMZdErJ19jhLwlJyHa
-	 qrLZvsxXLqL19iFZGNQmwtO0Ipka7bPRxi0tgN9edLnWAthtDIvHCB2sRNuGzZJNfegfD
-	 pzxIWbO1cuH7+jHyQY/AjZ1NFuTfL6yyv4i0rzrjX1iE3o7aYTpR7knzvoknA3nrgL0JU
-	 jdMo+idRsnHrP5/6S1Pa7zVNPeneTxVc/4USv+OIOyOgqyPbuVdxJVkB1foNEQ/A5zxhl
-	 c4J5+LzRyp+8W93PokxgxfujF5/XqvHxCiyXtdI1lS/dATxSK2Rqf2mOjVn8nupjcOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+	b=N/ZFqzykla5d/zaiADhQuJDZa8fshSqLI0SiZyeMmfDNsT7EQBhHA9nCqVGIhylxnM6R
+	 UGRbFvc9ynJpouIWL5vOQik33jMn6ruxFShPb8A5SxTQENO6Di+8gqT7IbuJNCK9Pp+PJ
+	 64k2FcV/mHupM3mP8b9PdH6htpowW3PJz44DkmQzOcovZ7GM1H5bdevycRvqXdiaXMWmq
+	 Ipoy9BxKs0V9Y2F2U5JVzXXpiFjn+ktcOUwnrpunXKyA36Jtz+hm40+GQmFUILotvHnxt
+	 xeyN7TyCN6ouog+KY44Tk4pr0pJkiGdC9/w1s3VNHjYoukrRdRqa4L1u+bpRLR4P9CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bMhpnpkB;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ue8J9t;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A2606A333
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE7A2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE41606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE41606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bMhpnpkB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796636859; x=1828172859;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=FQVi7wzmrJi0z+iDcikyzM6zVdH4VQBBBPbHUsSTKDA=;
-  b=bMhpnpkBHWqXTXy3xTr538R5FNmxLDTr38qzu1DiMGQMkwAptQCKNxMA
-   R4Mi08dhGorcPaKtsjiqQ0OreYICvHhCjt70aKGO0StMif3zxQuUz3E8N
-   R0Ke3ekJgVTb1o0xJ7cUDjyghxGwRWdoZro0HQihDxU3bkQIZE7k9/RXo
-   RcwAgRWix7NtETVWopPaqnOttW0oQCMWx4/daD/uoMzPowNlsfF1Mo8f1
-   DZvtVGcuQsyJgi3WRbV9efZQAaBAfdG7rS4YX5Zhcb/b7cA/tMgQgn/u8
-   9oQOG331vaChJh0B2kBvrCgQpqev32OVu6gWHX2nq4WesPUrOjNLkslxO
-   Q==;
-X-CSE-ConnectionGUID: 7nsmQdbnQlug3KPM6GebEg==
-X-CSE-MsgGUID: ZfkX0CXGS6mDYyALWAqFAg==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="298960564"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 02:47:38 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 7 Dec 2026 02:47:28 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex01.mchp-main.com
- (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Mon, 7 Dec 2026 02:47:25 -0700
-Date: Mon, 7 Dec 2026 10:47:25 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <casper.casan@gmail.com>,
-	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<haoxiang_li2024@163.com>
-Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
- bridge leave
-Message-ID: <20261207094725.tikq63llzovrerew@DEN-DL-M70577>
-References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
- <179639723737.3146.2801107171885145585@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B1ue8J9t
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e1b9f9so594045e9.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 01:53:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796637233; x=1797242033; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+        b=B1ue8J9twrNv/WSBzkv5zQanHYlrhdVcJAZQ1KcmYxgm47cb5wH1n8AEs5JqbVsYMk
+         qOa3C5E7IVModOzNGiev2PCA/xsBqytPFWH9WSKMjMI3IpNn4hH/FLFANEORxYFQuFcE
+         wmzvoUf/w9M/f3JFclHu8+58nVHKTkaI62YuDQEnbWUTtRp9KKH1hV6y1+tNCmNToVGw
+         sjmClENYLSOQ8T4ehiCfEgOen40NEDfm2j73rqFqH6ZzARzTNczXwTeCOwOonpLdhBnJ
+         +r1hv/VoZqgnf3UuTY3wDogW60yq7qH+pxVdNxy87ui4XhuTJXZywFDSLBntGUyFn74p
+         tL8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796637233; x=1797242033;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=00RjpA+eEvJC2RMKqYaCWcaCAxEC72HAaLZ/0bOniJw=;
+        b=T/QdmmXAYWUUVzc0RZclWX7Sm7YDlVboK+x3/bQ/5kAiNxiddu/ZmunE73xF614kZB
+         ddWZJdp6BpcC89OW+KGsZQtPwbUAWZNwoG6gRihYPT95/HcclTGnw1gCLp2YgYfUHPLt
+         e1yorD47SOL3Eu9qh1BvdZisCdoHs/6FHAv/L5RDKRtdU7hcVCd8VaLn1MRZFziBT4Hw
+         m4N3//Gk0SZqKtcIAxXkyR510G4RTRhCs0LlD7HGo8z9/uHuBGQhZjcbzMOimj1G/9yQ
+         NdnchUF+iDhy4WQiFyCMQchK3qDTnq2YmgPrKv0gOZLY+3iNMFIWOQkkxkfaYmG6qckd
+         hpmQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5YpGaxv3X4O03aql1CBnK+rqr1Jv14LI0psNZTQsHBW7W5LEe3OBUELLE/A4LERzw/Qjfink=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XNjn4H7K+5AzgpWwUMtNWs4eU98U9RfxFWmtg4YcC8HRiqoo4
+	OkVhvRfUIuW5GEXa7PKaOey+5u2kdMpvFVFRWNyqtUT9Nmkba2T1Tejp
+X-Gm-Gg: AZFdTZcrmkkmavXkKq83pI3iPWV/M4g7fyc7UxorzOShAKxsO8WzGuVYREiFT65kg2m
+	dNI5XWmOilRle1KvRlqdFXJMqVKx3AMmbmxmK/MUFBOtSpwrggWXLcuu0dKX7NbB+DaJ4FQJcHe
+	83EpexgchRCdBfv7AAslSkuRtZlqUWcMUjJIVp6CXqTIiI6wJETbpnX40IdgnwGEVt9rrWRyobd
+	MFz/Nns9iNbbUkdk1yttvcyStvfSpat9v3qY10/1uz1pIMoWvfLhVjAlmuOgVWkBY1nHg5Ih9rV
+	TUN9GLPrvSsdS+gjaVDMqgFMcfyhZP8LfB9LX27r4CehxJbZa2y6UU1iK0k4cAWinZadvbd3QSA
+	iVb3jix1KxpWxKNh6Dg5Tk7/pm2ocJ/HZbx3c4/4U0nq50uXarfi1KUdR/2j6AmGoAcGcCc5fPG
+	dz9OrjyyJ7xHnFZ2yjoACRSgLS2W4gjocyI9PX5/YAjRzDz5t2JIj8dW5IX6UIFj94PNklGZ5ac
+	/I8GSRA/k55tkpC1spJRjCpDgNAt8AY2NhRHammKEzjsvJYqKkNny5FnhCseGYwk2QLoSTr6dUY
+	NXWEbu4mDcR0yCNN48vk
+X-Received: by 2002:a05:600c:4754:b0:4bb:7ad9:301f with SMTP id 5b1f17b1804b1-4bbf10aa453mr146503735e9.2.1796637232879;
+        Mon, 07 Dec 2026 01:53:52 -0800 (PST)
+Received: from skbuf ([2a02:2f04:d204:2901:9a7e:f3cf:f681:8e3a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17160desm173148915e9.2.2026.12.07.01.53.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 01:53:52 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:53:49 +0200
+From: Vladimir Oltean <olteanv@gmail.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: andrew@lunn.ch, netdev@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, alvin.sipraga@analog.com, sdf.kernel@gmail.com, 
+	linusw@kernel.org, florian.fainelli@broadcom.com, f.fainelli@gmail.com, 
+	paweldembicki@gmail.com, tobias@waldekranz.com, daniel@makrotopia.org, 
+	linux@armlinux.org.uk, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 0/7] net: dsa: bridge numbers across switches
+Message-ID: <axZ3u564gg6VdjZN@skbuf>
+References: <20261206100504.1409651-1-julius@bairaktaris.de>
+ <axWZAlNxFFH4Vko6@skbuf>
+ <20261206230910.647001-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,97 +102,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179639723737.3146.2801107171885145585@kernel.org>
+In-Reply-To: <20261206230910.647001-1-julius@bairaktaris.de>
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+On Mon, Dec 07, 2026 at 12:09:10AM +0100, Julius Bairaktaris wrote:
+> On Sun, Dec 06, 2026 at 07:19:57PM +0200, Vladimir Oltean wrote:
+> > What problem are you really trying to solve here? What made you write
+> > these patches?
 > 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+> While working with an LLM on a tag_8021q tagger for qca8k in OpenWrt,
+> I had it review the bridge number code that tag_8021q relies on, and
+> that review and the ones of v1 and v2 flagged these. I reproduced them
+> with dsa_loop in QEMU.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch flushes all MDB entries, host groups included, on
->   the last bridge leave (sparx5_port_bridge_leave(),…
-> 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but
->   sparx5_register_notifier_blocks() registers the atomic switchdev…
-> - [Low] The new ctx filter in sparx5_handle_port_obj_add() (`if
->   (info->info.ctx && info->info.ctx != netdev_priv(dev)) return 0;`,…
-> 
-> --
-> 
-> net: sparx5/lan969x: remove MDB entries on last bridge leave
-> 
-> This patch flushes all MDB entries when the last sparx5 port leaves the
-> bridge, before hw_bridge_dev is cleared. It also ignores MDB add/del while
-> no bridge is offloaded. To restore host groups, it has the bridge replay
-> its MDB on join and filters out replayed objects that belong to other
-> ports.
-> 
-> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > index dac4dd833127a..5bd5d3474e54a 100644
-> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> 
-> [ ... ]
-> 
-> > @@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
-> >  	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
-> >  
-> >  	clear_bit(port->portno, sparx5->bridge_mask);
-> > -	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
-> > +	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
-> > +		sparx5_mdb_flush(sparx5);
-> >  		sparx5->hw_bridge_dev = NULL;
-> > +	}
-> 
-> [Severity: Medium]
-> This flush also removes the host groups. The commit message relies on the
-> MDB replay at the next join to bring them back. Is the replay guaranteed
-> to happen?
-> 
-> br_switchdev_mdb_replay() returns early when multicast snooping is off:
-> 
-> net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
->     ...
-> 	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
-> 		return 0;
->     ...
-> }
-> 
-> Turning snooping back on in br_multicast_toggle() only calls
-> br_multicast_open() and br_multicast_enable_all_ports(). Nothing replays
-> the MDB to switchdev.
-> 
-> For example:
-> 
->   bridge mdb add dev br0 port br0 grp 239.1.1.1 permanent
->   ip link set br0 type bridge mcast_snooping 0
->   ip link set <last sparx5 port> nomaster   -> sparx5_mdb_flush()
->   ip link set <port> master br0             -> replay skipped
->   ip link set br0 type bridge mcast_snooping 1
-> 
-> After this, the bridge MDB still has the host group, but the switch has no
-> PGID/MAC entry and no CPU copy for it. sparx5_port_bridge_join() unsyncs
-> the standalone mc list. Would the host then stop receiving this group's
-> traffic from the sparx5 ports?
-> 
-> Before this patch, the host group's hardware entry was not touched on
-> leave, so this sequence kept working.
+> Julius
 
-This depends on disabling multicast snooping, which sparx5 does not handle. It
-ignores SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED, so the hardware is already out of
-sync with the bridge while snooping is off.  Before this patch, the host entry
-survived only because nothing was ever removed. The same entries leaked on every
-bridge delete.
+OK, so it sounds like the LLM used you to write these patches, rather
+than the other way around.
 
-Toggling snooping will be handled properly once support for that is upstreamed.
+You can absolutely ignore LLM produced feedback if it is irrelevant to
+what you're trying to do. In fact I even prefer you to ignore it, if the
+alternative is to produce a soup of words that reviewers will have to
+untangle.
 
+There are a gazillion problems in this world, but as a general rule of
+thumb, if it's an LLM that pointed you to them rather than they having
+real world impact, direct all such patches to net-next. dsa_loop is not
+a real world driver and may also be used non-real-world conditions.
+
+Also, the stable kernel (to which 'net' patches will be backported) is
+supposed to be stable, so changing the locking scheme of a framework is
+a major decision and the justification must be strong as well. Please
+consider updating Documentation/networking/dsa/dsa.rst with the locking
+rules you want to propose, explain why they're this way, and please
+hand-type that part. It's not that I'm anti-AI (I'm not), but it's the
+one thing I can ask to ensure that I'm not the first human reading it.
