@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674023;
-	b=uaFsLdHrwtHc56vlWxpnSlXzUOM3gRsWe9/S0ESLAnrMgQ7wTNxCFJfVX8NReDQW+GHL
-	 0mwgPlwzjhAQTB1FKzJRMbaVteqUHZ+kU/ls1lq+HjJkGeYwJ/RoSV9Zr6M5jypRrzIod
-	 X24zTav9LtoEacXRGkFUAleI+VA88kiSLId4OF4H/njv3whfCpJbs+jS/dV3Y6B5fUZYe
-	 UaX59La5tCc77bM8kt4He29qYpJ01bXzY5jP5Ts+hEiwJ2Xsn9bvBhVeWA7cM4Iq6eWQe
-	 pRIfMVge6teYW3cOawbgFqjHPJDNIGNDIor6jdqniM3ub3BPi9ICkCXuxKqZqJg8JUg==
+	t=1796674126;
+	b=McP2tFZVyYZC4BAP4Syf66eRhG605r0X57kiTWauUllt8wUzClJwxBDjZnh+ehRIzKWS
+	 PNXk38eDuf1iyME99zlr1MPcIqBUrEpMeKCltmSz4mzE9OsNs/Z65aOf2WsfqFuF54CA/
+	 K/syZZWsXbqojjZq1S+r3f3Kuk3xb7r4l+auzyJM+8+G0a6rWdHkYwxfcdg1p6JWrBADk
+	 Qsn2wFRh9xNUtmkbAE8F2Ik3t0dDyqt5sGwWwCLrq/VcD8AsqB2AxIrmOLrhbWg3MfT/3
+	 IGGAdAYlGWY2oRbwf99Xlwc8YB/bOkBq8ZqaZXu7XGgIduI1tmWDU7SePct1GzTidOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674023;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ODcTm+UdmZanHIGlFG5BFxA757E2r4eD59u1UEc9QUk=;
-	b=TCNUkDBuF4IDwYQWCUd3GYKq0z/9Giu3Q3koocZLium7IK2BgEZrHfglQUj5jd/FeCVd
-	 4bwESskrhvvFMz91nZVNFpbUFvJmyRaE04UcZmIrrT6kdgaAF8c0sYSD456+B0Y+orua7
-	 gyWjVcBKQC/B8G4YMxs1zYQ3aTBmvvd2UT0cJYBVzzvOcofq06bto59cpq8L8wO/jsFgA
-	 IW/sB4DyjaXVNoxcUKdnWki8y/e+J3vdV+7NREjVtjKCyb1BqhaUH7cm+kmUFRclfih3E
-	 miah2OHcAygvIWLwo+a6LnFVfakpH844TxD8Bxp/RpeIF3MjLeT+5Nn5FKa1PjFEytw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=LIqDLc2OufNZRrbSxhGARvq87Bnu3/RmS/T2MUDsGiQ=;
+	b=J7J0CAYgNvVLFq8yyQEQtsyXP0zzbFf+cXhsUsWkzkwjnNA85M1fsnj1znbG27dmQcoc
+	 PGqSRvnBie5MYUWfzM/WVVWuTv7QvwND6+Uo7GdTvEvzKUVqAC5b/8wSUA941dNZhyWh0
+	 HFlTSUD3Ap9iZ57OAxxkBunNhxRFj0DMKCNJ+XRY37Ir7OFzJkj66wYbWL1docjAthfE2
+	 /9d/Hnh2QEB+O3RZ71cgI2E3IZNlGTWswQe5d427cKRr86Y9vbBF7RA71ZNwrVcXoiWQT
+	 OGIhRpWj8QfyT+pTRejLPKobfofyT3iDg7W4GLUNNsTx3hwstBXRB3lSnZV3hxfQSOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZSBryUVa;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mzLicrr7;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1529606A31C
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1529606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651E3606A31C
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 651E3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZSBryUVa
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mzLicrr7
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so3966924a12.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:08:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796674021; x=1828210021;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ODcTm+UdmZanHIGlFG5BFxA757E2r4eD59u1UEc9QUk=;
-  b=ZSBryUVaXHo47hRQHo2CeSxXkDPwDIlZaX2SdgbfW1arX0PWwrCTIb8w
-   9YadQpEqRA6vqRN75mtNeOCQ39QhBo3iQh3jt/pTWq9404RGoeR5FngQ8
-   1NLXGNGFlLevYB4G5oQGnYAKxX+iSkdP84+h8m5H3O4OBM385P9szAlq1
-   I6vQchpss1fd2l/vYA3r1fAX2WIdt7NRl+OoZU3OU97rEwKyKz4Sz+WK2
-   jrLFS3QylfUttgKi4CDXd7Z53/QIo3gijbmeGTRE7vNRUnZ9FPi1Jj/iD
-   WVVSCWeWF5DLX4QhZ2lZ3Yyp7HrHN+FFxq3N55Pz2yi851RHtXv17wob+
-   g==;
-X-CSE-ConnectionGUID: OSmYzip/TUmW8hDJcXnw2g==
-X-CSE-MsgGUID: XGdEnaAzREmoVREYt8JUpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5516839"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5516839"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 12:07:01 -0800
-X-CSE-ConnectionGUID: 6sRJfIYFTWSt0GO+sbulSQ==
-X-CSE-MsgGUID: Kgo8/TkOTC2fZNM1QVZYmA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15256534"
-Received: from unknown (HELO localhost.igk.intel.com) ([172.28.191.211])
-  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 12:07:00 -0800
-From: Maciek Machnikowski <maciej.machnikowski@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: maciek@machnikowski.net,
-	netdev@vger.kernel.org,
-	vadim.fedorenko@linux.dev,
-	Maciek Machnikowski <maciej.machnikowski@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH iwl-net v2] ice: fix slow signal rise on SDPs
-Date: Mon,  7 Dec 2026 15:06:37 -0500
-Message-ID: <20261207200637.151741-1-maciej.machnikowski@intel.com>
-X-Mailer: git-send-email 2.56.1
+        d=google.com; s=20260707; t=1796674126; x=1797278926; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LIqDLc2OufNZRrbSxhGARvq87Bnu3/RmS/T2MUDsGiQ=;
+        b=mzLicrr7VX0go82i2hH0YJ+53At5WsFBZFDl+nHcQ1l0WNbdQoCsAQUO6ZNNPrRN1C
+         JxG4kg1hxmm/UU5Wg2I8rbkLLoYDxN1G9UuOJFyy2EbwDl175rNs2NoqjpYmrRlzJWh0
+         iexqPQNELICkqQZP4ClJkBkogqfKSNk4NJ0VN2pKuGDWHas4btp+V04csUf4DHjZPDgS
+         8DdgN0SXbwU8uZ6n+e1ImFa0mDffSz7m5V+p+c7D9e5ZdaXGGgp+RJELZsXPML8ycoUp
+         4Ji6rO9NZ9Pd/2BsjE67RuWQ9hv8bWpEGdTEtzLoNy8TJIMauwxf22cj+juI2M9YPiOc
+         YBRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796674126; x=1797278926;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LIqDLc2OufNZRrbSxhGARvq87Bnu3/RmS/T2MUDsGiQ=;
+        b=NQd3B2gY9cwjodZ0PA/R8JuZ5L19GXH6kITZCI3HZOEziuS73jwqWlPKCYMUqrez0X
+         gp30Wx2lCfYgyYgqNE7S11zCxoy/rBHhCHX80QaKzklZ6O3Aw2+b6kXCCmUqvRTrOQnC
+         01XroH4R78ecvV7i6pZgcM+4gnUmXuB6HrdCKQ30fQ06Ql7M3ndTRWuCEjv+lUn/Fi5+
+         Rxtj2eqp3T8M+cLLsXkVRnFJW8w86wtvzkqWJleimah/GG9JlBNXgjY73PCXF2vOQoUv
+         pumZUxr5eFhIloIIus9+W8NHzivqVR13wi8aGZHW4Si9xvoyJLydcBYSvXinnb9VT6U9
+         RS4g==
+X-Gm-Message-State: APuU4Z9bXQrEuLuPJvH1mkkylH9RZVzUeJRZvMX3o/2DLx5wCy5UB2C/
+	GuTvpIqqc+8rULq2XJjn+kAhPrmnwWJyhMbz5m66XhUwq2mGPHybszK9YTuTh1H5yWseCp/sNcD
+	nCu+HQOEitd4NWHWayavGWzazJX2misIppWg6rIlcgl6/BUKjzY8Jl5Qog4Z3N/07Ub1t6eprcn
+	hCztjuzJ6fd3GeBNyo3ZsLYxLW8H4vFQA=
+X-Received: from pgbcs8.prod.google.com ([2002:a05:6a02:4188:b0:cd6:24a5:115])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:3a46:b0:40a:56b8:2551
+ with SMTP id adf61e73a8af0-415616498demr11678707637.17.1796674125538; Mon, 07
+ Dec 2026 12:08:45 -0800 (PST)
+Date: Mon,  7 Dec 2026 20:08:36 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,85 +75,133 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <cover.1796673102.git.tavip@google.com>
+Subject: [PATCH net v2 0/8] net: fix unreadable net_iov skb handling across
+ networking paths
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: Mina Almasry <almasrymina@google.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Kaiyuan Zhang <kaiyuanz@google.com>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, John Fastabend <john.fastabend@gmail.com>, 
+	Jakub Sitnicki <jakub@cloudflare.com>, Jiayuan Chen <jiayuan.chen@linux.dev>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When an SDP (Software Definable Pin) is configured as a periodic output,
-the driver already sets PIN_DIR (output) and PIN_FUNC (routing the pin
-to the timer's AUX output) in GPIO_CTL, but leaves TRI_CTL cleared. Per
-the hardware definition, TRI_CTL (bit 5) is meaningful only for single
-ended GPIOs configured as output and driven high: 0b tristates the pin,
-1b drives it high.
+Device-memory TCP and io_uring zcrx bind RX queues to page_pool memory
+providers whose net_iov fragments cannot be mapped or read by the CPU.
+While standard TCP devmem traffic uses flow steering onto isolated RX
+queues, several networking paths either propagate stale skb metadata,
+mix readable and unreadable fragments across frag_list without
+propagating skb->unreadable, or attempt to map or copy payload fragments
+on the CPU when unexpected protocol traffic or socket options interact
+with unreadable skbs:
 
-With TRI_CTL cleared, the pin is driven low but tristated instead of
-driven high, so the high level comes only from the pull-up and the
-rising edge is slow. A device that timestamps this signal sees the
-rising edge late. The measured delay was ~6 us, and it depends on the
-board and the load on the line. This adds an offset and jitter between
-the PHC and the device that consumes the signal. Examples are a second
-NIC using EXTTS, a DPLL input or a measurement instrument.
+1. GRO pull failure, reuse, and readability parity (patches 1-3):
+   napi_frags_skb() calls napi_reuse_skb() while fragments remain
+   attached on Ethernet header pull failure and napi_gro_frags()
+   dereferences the resulting NULL skb; napi_reuse_skb() leaves stale
+   skb->unreadable and skb->pp_recycle state on cached napi->skb heads;
+   and skb_gro_receive() / skb_gro_receive_list() do not reject merging
+   skbs with mismatched readability.
 
-The problem was found during development, while validating periodic
-output signal quality with an oscilloscope. It was not found by static
-analysis.
+2. IP fragment reassembly and devmem TX validation (patch 4):
+   inet_frag_reasm_finish() chains unreadable fragments onto a readable
+   head's frag_list without propagating head->unreadable, and
+   inet_frag_reasm_prepare() omits clone->unreadable on the wrapper skb.
+   Propagating head->unreadable also requires validate_xmit_unreadable_skb()
+   to handle unreadable frag_list members safely when head's own frags[0]
+   is a readable page.
 
-To reproduce, enable a 1 PPS periodic output on one of the SDPs, e.g.:
+3. Generic skb helpers, skmsg, strparser, and kTLS (patches 5-6):
+   __skb_to_sgvec() and __skb_send_sock() assume CPU-readable paged
+   frags; sk_psock_skb_ingress_enqueue() and strp_recv() livelock on
+   permanent unreadable-frag failures (and strp_recv() drops
+   head->unreadable across frag_list appends); and tls_strp ignores
+   skb_copy_bits() errors in WARN_ON_ONCE(), advancing lengths over
+   uninitialized pages.
 
-  testptp -d /dev/ptpX -L <pin>,2
-  testptp -d /dev/ptpX -p 1000000000
+Patches 7-8 add KUnit regression tests in net_test covering GRO pull
+failure, napi_reuse_skb() (both regular and page_pool-backed heads), GRO
+readability mismatch, IPv4 defrag and validate_xmit_skb_list(),
+skb_to_sgvec(), skb_send_sock_locked(), and strparser, verifying
+page_pool and dmabuf binding reference counts remain balanced.
 
-and probe the pin with an oscilloscope. The rising edge is delayed by
-~6 us.
+Verified with net_core KUnit tests in QEMU (32/32 pass).
 
-Set TRI_CTL, the only missing bit, whenever the pin is configured as an
-output, so it is actively driven high. TRI_CTL has no effect while the
-pin is driven low, so it is safe to set it also when the periodic output
-is disabled. With this change the rising edge delay drops from ~6 us to
-~50 ns. This has no effect on pins that are not single ended SDPs, such
-as the differential 1PPS output.
+Tooling disclosure:
+An LLM coding assistant was used during code inspection and drafting the
+fixes and KUnit tests. All patches were reviewed, edited, built, and
+tested by the author.
 
-This change was tested on E835-CCQDA1 and E830-XXVDA2. It is firmware
-agnostic.
+Changes since v1:
+https://lore.kernel.org/r/cover.1796329894.git.tavip@google.com
 
-Fixes: 172db5f91d5f ("ice: add support for auxiliary input/output pins")
-Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Signed-off-by: Maciek Machnikowski <maciej.machnikowski@intel.com>
----
-v2:
-- always set TRI_CTL, also when disabling the output (Vadim)
-- add tested hardware to the commit message
-v1: https://lore.kernel.org/intel-wired-lan/20261201080620.149128-1-maciej.machnikowski@intel.com/
+- Patch 1: Carried Reviewed-by from Mina Almasry (unchanged).
+- Patch 2: Avoid reusing skbs whose linear head itself is a page_pool
+  page (e.g. tun IFF_NAPI_FRAGS + generic XDP skb_pp_cow_data()) so
+  clearing pp_recycle cannot free a page_pool head through the buddy
+  allocator; drop Reviewed-by due to code change.
+- Patch 3 (new): Reject GRO merges across mismatched readability in
+  skb_gro_receive() and skb_gro_receive_list() (suggested by Mina
+  Almasry).
+- Patch 4: Instead of rejecting mixed-readability IP fragments (which
+  could drop datagrams for io_uring zcrx consumers), propagate
+  fp->unreadable onto head->unreadable when chaining onto frag_list in
+  inet_frag_reasm_finish(), copy head->unreadable onto clone in
+  inet_frag_reasm_prepare(), and update validate_xmit_unreadable_skb()
+  to handle readable frags[0] plus unreadable frag_list members.
+- Patch 5: Pre-validate the requested [offset, offset + len) range in
+  __skb_send_sock() before sending linear head bytes so partial prefixes
+  are not transmitted and -EFAULT is not masked; drop the upfront
+  !skb_frags_readable() checks in sk_psock_verdict_apply() and at
+  strp_recv() entry, guarding instead the cold skb_linearize() and
+  !pskb_pull() failure paths and propagating head->unreadable when
+  strp_recv() appends to frag_list.
+- Patch 6: Handle skb_copy_bits() errors generically across tls_strp
+  via ERR_PTR propagation and strp abort (with no explicit
+  !skb_frags_readable() checks in TLS), and clear skb->unreadable on the
+  freshly allocated readable copy in tls_strp_skb_copy().
+- Dropped v1 patch 6 (TCP-MD5 / TCP-AO) and v1 patches 9-10 (devmem.py
+  selftests for kTLS and TCP-MD5/AO) to revisit separately per review.
+- Dropped the obsolete Assisted-by: LLM commit trailers in favor of the
+  tooling disclosure in this cover letter.
+- Patches 7-8: Verify pointer equality on napi_reuse_skb() reuse, add
+  tests for page_pool-backed head_frag non-reuse, GRO readability
+  mismatch, mixed-readability IPv4 defrag + validate_xmit_skb_list(),
+  spanning skb_send_sock_locked() with zero bytes sent, and strparser
+  frag_list propagation / mid-message pull failure; synchronously kill
+  and drain fragment queues on error paths; use kunit_skip() when
+  CONFIG_STREAM_PARSER is not reachable.
 
- drivers/net/ethernet/intel/ice/ice_hw_autogen.h | 1 +
- drivers/net/ethernet/intel/ice/ice_ptp.c        | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Octavian Purdila (8):
+  net: gro: free skb on napi_frags_skb() header pull failure
+  net: gro: reset unreadable and pp_recycle in napi_reuse_skb
+  net: gro: do not merge skbs with mismatched readability
+  inet: frag: propagate unreadable flag during fragment reassembly
+  net: skbuff, skmsg, strparser: reject unreadable frags
+  tls: handle skb_copy_bits() errors in tls_strp
+  net: kunit: test unreadable net_iov GRO handling
+  net: kunit: test unreadable net_iov defrag and skb helpers
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-index 082ad33c53dc..1d538a04196c 100644
---- a/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-+++ b/drivers/net/ethernet/intel/ice/ice_hw_autogen.h
-@@ -154,6 +154,7 @@
- #define GLGEN_CLKSTAT_SRC			0x000B826C
- #define GLGEN_GPIO_CTL(_i)			(0x000880C8 + ((_i) * 4))
- #define GLGEN_GPIO_CTL_PIN_DIR_M		BIT(4)
-+#define GLGEN_GPIO_CTL_TRI_CTL_M		BIT(5)
- #define GLGEN_GPIO_CTL_PIN_FUNC_S		8
- #define GLGEN_GPIO_CTL_PIN_FUNC_M		ICE_M(0xF, 8)
- #define GLGEN_RSTAT				0x000B8188
-diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-index 30bc2d8aed9e..10ff28e0bf5a 100644
---- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-@@ -1761,7 +1761,8 @@ static int ice_ptp_write_perout(struct ice_hw *hw, unsigned int chan,
- 	wr32(hw, GLTSYN_AUX_OUT(chan, tmr_idx), val);
- 
- 	/* 4. write GPIO CTL reg */
--	val = GLGEN_GPIO_CTL_PIN_DIR_M;
-+	/* TRI_CTL=1 drives SDPs high instead of tristating them */
-+	val = GLGEN_GPIO_CTL_PIN_DIR_M | GLGEN_GPIO_CTL_TRI_CTL_M;
- 	if (!!period)
- 		val |= FIELD_PREP(GLGEN_GPIO_CTL_PIN_FUNC_M,
- 				  8 + chan + (tmr_idx * 4));
+ net/core/dev.c            |  39 +-
+ net/core/gro.c            |  21 +-
+ net/core/net_test.c       | 875 +++++++++++++++++++++++++++++++++++++-
+ net/core/skbuff.c         |  45 +-
+ net/core/skmsg.c          |  18 +-
+ net/ipv4/inet_fragment.c  |   2 +
+ net/strparser/strparser.c |   6 +
+ net/tls/tls_strp.c        |  64 +--
+ net/tls/tls_sw.c          |   9 +-
+ 9 files changed, 1030 insertions(+), 49 deletions(-)
+
+
+base-commit: 654084d994427e8c77dad06a906f851b4c1759c3
 -- 
-2.56.0
+2.56.1.987.g2ec0ab4260-goog
 
