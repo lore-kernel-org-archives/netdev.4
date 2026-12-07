@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644170;
-	b=uG0TNU8EVB2AwiSw4O1XZ5kNAA2+6FwgIiBWFzJGJwyikOABo/2WXg3CqpPtykt8U/i5
-	 e3ADM1PMy3tdkYnrt4sMiMTSSmql07c3I6R8en9DFjvr1jbvpURKyy+ZU7K+QpdeLinQz
-	 urujHyyiRiAkcmqK2JmFXSkX4yroxMoL3WgBTjdsAZ9rntqpaX1YqGDpejXgnHXaMTany
-	 eFs2FZMqNuaVTzdW/eTTeZBNvlvE0Estu9Z8Qu6zid/E+35qvIheGURXQD74vtUNWm5kO
-	 EPyxU7sbC77mazMNshCysJkUbhxUuguRoTkNuyW5AW3U6tMGUSqwYjfOVImPRvlhnPw==
+	t=1796644172;
+	b=UG9rhmEeBmIelR5gxBssxsu5bBDQCYtGNStnfdxHwAJ66MsF+fymECxE5BSnj2ScgSs2
+	 c/7t/rw+5OFXNxAA/K2W8heKNICTZeS5i57QDgP0bGqs7Yfr2ECi/K0L2ibQYtHWe0VSP
+	 MdJww8Oiy9XUoU8MoizYrPjW2uyMlTdpiycx9PModqPv1rHFtJ4I1Fwa5w+/589nLNPiM
+	 Vz0OeuM/QKXAJqM1b0Ylz482BSZrGRUjBoFlXpHzZJ8lRmaEXvHRAjwrfTAuUvMvoLOT4
+	 7ZG/hmIFqvZkyes9rqxLm1uR3xFRvNIZfQJJkAPScDTxHKaKxab9x++ADRJBK22hGRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644172;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7N6sCYlMMl/Nv9roV7S1sRo1Xo1XcT8lv7kh8Ajd28c=;
-	b=jhaHv/HlOCcPhdDIczSp5dU/8ZWiZc1IEI/7Tpu3vu7dy21qRIiIyLEc2VoY7evKj/qv
-	 wqJwOnYUUBEdwiKIzBMvmV6s/wN5J8kbfWjg42hXQm3hBZFrxLUwxl/VukVKE/Zh7gnKN
-	 ME7gjhwTvuc83Q9QprmQ5cB/SURtvwQJ18N8Mlvzi33OC+k4FOBfVx7XNibl3b72stkxI
-	 iBH97+vhIkmiksEH3swY0DzHSBhQ13PLAp/DhPsbTr483DKN7dOfwbDQDVuzPpCBOVezx
-	 cdIN4dMhjiyFm6mfc94zfXK8OrCgPa+3YWsNug0JLxd4m08PgBQ3BI2Zpnvwnl5rXuA==
+	bh=xz6VdEn5UbH1/Uo1zNgXI0wvbJiBrpuKWZeYPhn11sA=;
+	b=gvrckHQwJtkETj6l+Y0JZ2DJIQhXr14Jlt7AdTJZYzPyFoAYtHz27tuEQ15kO9DCm2oF
+	 HZ8S/vbpXsplqfxEQANpA3FAs7q3CB8jjGMYAMUxVOEnINgrghR1qD/IJWEb/rnwjYnHe
+	 r5H4YQxCFMvbG+9qf6umdyO90OnC+TeT37egO1gKkWiELcGwrK4YPww/wev1y+/YOHvli
+	 U1/f/WbWvlbAeS6Zz+q1h2oQwBQYKDJetmDix3HBX+BNkqpkLc7pmuAtaU68xBoBEwqh+
+	 af1ZQmMq4nRBYNqTUayX6z6rZQG8iu++8fbGKL2wVojT+GNod7tPgEowEzlgMM8PCCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7UzisXf;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cfm1mfm0;
+	arc=none smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE545606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE545606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755E7606A336
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 11:49:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 755E7606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7UzisXf
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1600506a91.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 03:49:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cfm1mfm0
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so554069e87.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 03:49:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796644169; x=1797248969; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796644171; x=1797248971; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7N6sCYlMMl/Nv9roV7S1sRo1Xo1XcT8lv7kh8Ajd28c=;
-        b=N7UzisXfHrjUyIClleCoJSAHYBj2qaP3En2l689UIjSpwxrnV0FiFXSJNdaw0sDAeq
-         JpG9IThebPtmAnvu2f1PqIOFcTpfwPk0QHxrRar11lMFhWOS7moyiiw4dZEONlubqQue
-         IfmtgpOiqyKU7VFeZN/XcF5BdGrc3q7a68g1D/90gSr6ld9kV2OrE8dW7MSnETIZ9f5T
-         ArEtpsZd1J0wi9eObohSUBnTNXX5RPiNuuNblFFKlLMYpkOxP1q99mXCS/jVWM7yRYMq
-         +AZrP++zwawF6ryMkF4vrihEXlXJpU7ka2ScmOlw6GG7W0T8jU6D/0wTn9DhMERdL6aW
-         HP0A==
+        bh=xz6VdEn5UbH1/Uo1zNgXI0wvbJiBrpuKWZeYPhn11sA=;
+        b=Cfm1mfm0hSu+UFK6ouQIpFu/CRRgiioE5OpYQmqgOsA2fGmNLcVCg9FFCMRXQmXuSi
+         ufKNoR9zeJEp5N1m4eFJsPUF+Um7kAtaRSHrDnJRnw28ukuSDZ2H361gmOboqmGj/qKM
+         tl0GHWE2TkZc2C09Fypmr9BRJPrCOuNLAm+41OJWdIr+JZs5AXk50Gl/8aFh0X1UyeFY
+         TL4XQnSZp+RQNcJ19Vw5UZUVJWe94Kx/aK/Kmd0AmE0445eLDYDcs/FDqqpb3Y7f1m4V
+         922GnSX2cnetiFBeKgZuXoBPNyvOpSdj6PiZ+UB/4e3XvxqnU7M8hr+4NGFRWmOK03BW
+         PlFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796644169; x=1797248969;
+        d=1e100.net; s=20260707; t=1796644171; x=1797248971;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7N6sCYlMMl/Nv9roV7S1sRo1Xo1XcT8lv7kh8Ajd28c=;
-        b=yox+mPkHBlnUmaJRCrCeXS7yvlr+/YLLtmoTD1UPV3f8xR+Ztst+Sw9kgsiNYM5ZZf
-         zl8bEndBcHfhA9f7s1CDSbYH4yI9lPxoP+J7QWqV3cp+MLP+vbARdWZNr4kJ+XzvCnRn
-         YHVwtlXVAebincBayJrymtZwkdnJ55+qeufzr/cojNrUVeRBNtuQ89c/keUmgtVZFtM3
-         WO24giLAnaUDLbSgjeDhyoKiprkWJjglabjhkH7Tjb/eGB0KmrMiCJis7sUXXyFxL7AS
-         Lxp2zCW6lbkaWnwfeuPjED3fb1f+8LyIppfrO4gTfXiBzNoS76dwFoTDve2tv/V4RbRc
-         nsOg==
-X-Forwarded-Encrypted: i=1; AL+hErGmvgcQEqeZCGVdFOFXlK9XE2gDOAu2DkYGyyFEt4D+RApKfVT/vFOZHEMA4tmweC16t50ObvU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtDkkZalrsAxFpK4/njugYVtA1bMXIF4+LsMFzxcoaqid8VPlN
-	QR5tyXsAaqgrc7eIcbIRRMH6aBqjYe+IBLDXFPLOV1gXpPPhNocM/GDH
-X-Gm-Gg: AZFdTZerWU+AQRDP4hkCKyINvBNxMasLpNIyoML1JURn7g+Ol+7sq8DbTIFkd1eDT2k
-	EF6Gy/sjADaCh0rbziGJRVZCvYbgxGl/sts3rQ/eKLLSSQ+T8FTquvRf3eZoe5pMNrqDN5mUb9P
-	A+c+wHQWYT85373wsv7q/hOqgl22ZJCSpRoZrSm8NnGdoXtjWFiTPT2g/Ya9BgcoMyjfhkl8lcP
-	fPIYuBHNMFouQqmXlpGqteFDMfi1+UjpZcd9/vxDead4mytL0dyAJrLIfZTCvVThWIYEbtBV16P
-	0cJN8wwyZV4u3desma944lgQ4AxRlflg3dlbkPFAn6M9WA4ByIdp6aFyTtt1CUKk5/aht6th5uZ
-	UROHVLv0Wlx38NTHLY6t0sGNuR80nvjF1jHezyU2dsPbKsgyEEVosazDgnPUO1KDb0zDLt2Qqgs
-	be74oJVd2ZJsxe1A330Jxci9DFfTwciu//re1wlEmJc7VsOoGcto72riug031TQGevlkMPrYfI8
-	YkEtsLsje+cRvOsOzh6ER7YuQqqo346qMQEy3MZtj9c4fQFO7htDKSga1gHJS18V+T8VLs7jw4W
-	MxBYN+Z73MDpuLmM1qMYVflKRDcNghJQlCqUFldolhJGgd5cbBYyzD7TlcuJl8Xv6z2F5ydON9v
-	7egroFyHPrH8L5T3tx+JmpBGUQQvb7sskLW/5ezalSuSeJLA=
-X-Received: by 2002:a17:90b:5848:b0:3b0:9941:8d42 with SMTP id 98e67ed59e1d1-3b5e060748bmr8029087a91.33.1796644169005;
-        Mon, 07 Dec 2026 03:49:29 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1aef606bdsm1588496b3a.26.2026.12.07.03.49.24
+        bh=xz6VdEn5UbH1/Uo1zNgXI0wvbJiBrpuKWZeYPhn11sA=;
+        b=2pF9cFRRDp9YSHU/wQWHpM5vJ0M+z8PZyLsPypeMzFglaaNJYD5VogXNar+q6eSoVv
+         kDPnOLjIuzNlXNbLvRehpzEJCudYaIIa8JHxXwtd3bZo3KJ40zmqnyFajDKe1RGqGUxr
+         NMCvgRRNh8aSS8np1gU3mKssJXfCcdQm6XXhfW1YjJJTv+QAZNZ/m7+BreCl3oSoJGjz
+         Vo8DmG+W2kEb3Dx5O09ZTKiltL0VeLxwkRkRzK0XJPtzMg/vbWIcDaUqWObr0eDIEj6e
+         jPaf1DtLY8hABszu3hJy3cYx79caC/bwOLKR17S7D0bE1F9aHFgMZ3lYCvvpaZ0OW2RC
+         RmxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEza5D3qO6jX4y89JJo8x2/iRNXZmyazmDeMJWvvNcvAEXu51mTZ7QY8da2cV92m+d88zfhi7g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmM0AWcW0ljA3UuSCE7aZZOU9HZda63hC6vGD+beDg/G0NhQkw
+	ZCPKSt82hkzcrmzmoaTUhtf1nVwrQmVGaeqLfnlaCYJYVGDzFshQRsyG
+X-Gm-Gg: AZFdTZcAVcgEFrOaaeSGlgAS/fyi+4+wj5Ar4CUaHO1QWeg9wgAfgSKtmgvJc+7pDKO
+	rqQJf/n3soeMoSPHeASR8mR+dbNcmT3xBygTW7l2xIo3TyQxo1ILQsRXYpuI+fc3CLzYyxfL6/3
+	GpXyN1d8Q8s+7ZWO2Q1Z7FUXr8zFgcH/DhO/YZGCfjOO/xFWviPtJvds6JbLkfYjXHKoLWcZXus
+	rTkrgY0wIeh3Ji2AGryATBBGuDJiN8NQI1zqW1JPFpn3REU7ti5e0z/bRT02vv3ArZA18GCkSxr
+	pdeJOJBSuJWq2oCQKjEuufBp763h/QsZh+Ohs/mZ7ln6YUVp7DxK6XuYEjvToyGYBBdqmUNbswp
+	BHjnrYfmvcTEgsItVf0aKXnDJmTrosOcIqsWDo/9/xlgCHZfdOEZX3cXs1gsSpDRG2/PuTfN8l8
+	KnbVuDffGsKYQYcniM6Q41ckbNTLyma1wr9CTJnEdgzKqTBdQNUqlZ0fzPaqZEcqkpOswWj1HC1
+	fkLSO4wJPyt7E9wVoN8ztHQKsDqGvfFrkybz8ZsXf6OcouoLQ6kWcjAKDvJ0EzpZ8xKbaagzI58
+	Q3dYUyi7mUcro2HMaeDSCfOvDI5ZHSSTyzFr70BZPe9pCl1ptTfCUFlzuWF3wvztqgZK/szsnDc
+	hBBsBvo9jBKqdq5lig0nC9EhAQeOVZbsquVRb8PxRkgK2ZJ4c5B2+sD0QdhFTgX+LHHfyfXeis1
+	nxlGMFQhHbDyBrvaZ47xHSKl11qa9UVQI=
+X-Received: by 2002:a05:6512:3e1a:b0:5c3:9e05:141 with SMTP id 2adb3069b0e04-5c39e05035fmr818101e87.58.1796644170549;
+        Mon, 07 Dec 2026 03:49:30 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa637dsm2802572e87.75.2026.12.07.03.49.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:49:28 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Wei Fang <wei.fang@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+        Mon, 07 Dec 2026 03:49:30 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Murali Krishna <muralikrishna2444b@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Frank Li <frank.li@nxp.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	imx@lists.linux.dev,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 3/3] net: fec: ptp: do not overwrite reload_period when PEROUT is active
-Date: Mon,  7 Dec 2026 19:49:06 +0800
-Message-Id: <20261207114906.2893788-4-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207114906.2893788-1-shunsheng1218@gmail.com>
-References: <20261207114906.2893788-1-shunsheng1218@gmail.com>
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH net v3] net: qrtr: smd: hold packets that arrive before probe has finished
+Date: Mon,  7 Dec 2026 13:49:25 +0200
+Message-ID: <20261207114925.2580347-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207061625.364368-1-muralikrishna2444b@gmail.com>
+References: <20261206002248.1636316-1-gabin278@gmail.com> <20261207061625.364368-1-muralikrishna2444b@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,58 +109,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In fec_ptp_enable(), the PTP_CLK_REQ_PPS path sets fep->reload_period to
-PPS_OUPUT_RELOAD_PERIOD before taking fep->tmreg_lock and before
-fec_ptp_enable_pps() checks fep->ptp_clk_on and fep->perout_enable.
-Requesting PPS while PEROUT is active returns -EBUSY, but still corrupts
-the active PEROUT period used by fec_pps_interrupt().
+On Mon, Dec 07, 2026 at 11:46:08AM +0530, Murali Krishna wrote:
+> Since that touches the same callback, would you like to fold it into
+> your series, or should I send it separately once yours is applied? I'm
+> happy either way.
 
-Move the fep->reload_period assignment into fec_ptp_enable_pps() under
-fep->tmreg_lock inside the enable branch after those checks.
+Hi Murali,
 
-Found by source-code inspection with AI-assisted analysis.
+Thanks for reproducing it. Please send it separately once this one is
+applied. I'd like to keep this patch to the probe side. I had planned
+the same fix, so I'll leave it to you.
 
-Fixes: 350749b909bf ("net: fec: Add support for periodic output signal of PPS")
-Fixes: c0a1f3d7e128 ("net: fec: do not allow enabling PPS and PEROUT simultaneously")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
----
-Compile-tested individually with W=1 on x86_64 and arm64; applies cleanly
-to net and net-next.  No physical i.MX FEC hardware is available;
-verified in x86_64 QEMU (KASAN + lockdep) with fec_ptp.c and /dev/ptp0
-ioctls (with PEROUT reload_period=100000000, unpatched overwrites it to
-1000000000 on -EBUSY; patched preserves it).
-Assisted by AI (Claude/Gemini); all code and testing reviewed by the author.
+One thing to keep in mind on top of this patch: once remove() has
+cleared the driver data, a late packet goes to the hold path instead
+of being dropped. It stays in the device resource until the driver
+core frees it at unbind, so that is fine, but the comment above
+qrtr_smd_held_lock will need an update, since the callback then takes
+the lock for every packet.
 
- drivers/net/ethernet/freescale/fec_ptp.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-index 5b5a22804b2e2..f855e957ba81e 100644
---- a/drivers/net/ethernet/freescale/fec_ptp.c
-+++ b/drivers/net/ethernet/freescale/fec_ptp.c
-@@ -145,6 +145,8 @@ static int fec_ptp_enable_pps(struct fec_enet_private *fep, uint enable)
- 	}
- 
- 	if (enable) {
-+		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
-+
- 		/* clear capture or output compare interrupt status if have.
- 		 */
- 		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(fep->pps_channel));
-@@ -562,11 +564,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
- 	int ret = 0;
- 
- 	if (rq->type == PTP_CLK_REQ_PPS) {
--		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
--
--		ret = fec_ptp_enable_pps(fep, on);
--
--		return ret;
-+		return fec_ptp_enable_pps(fep, on);
- 	} else if (rq->type == PTP_CLK_REQ_PEROUT) {
- 		u32 reload_period;
- 
--- 
-2.34.1
-
+I can test your patch on a Redmi Note 5 Pro (sdm636, GLINK) when you
+send it.
