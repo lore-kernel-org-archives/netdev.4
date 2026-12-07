@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666203;
-	b=dmu1EYfd3yFOk6CXExL1TtQONVCJPvsEMDHMpJwBOQLKVOH0L5UCmTRrIrYeY4IKot+M
-	 xVUGy7+VHiMJ9YHXgJbTJvIuexmAJ7ssKXhzu8w6vpTYJJT9PcW9i2z57P2cjBmVsjFyZ
-	 As4UgaUrLvZLmIqKk/ShItO3camIF91CDTukti0XHKQk4g9znH2cE8rMXdOkG3lRAgs0B
-	 gT8jCn3vjGLEsvbK/Y7L8FhJ9kWnnDdUVCiMS2C0OQqyDOD0D+nQ/TBYGjNkqr3koKe/m
-	 +A5nHPy1y0cUU6nbsybi1/cz9E+eba/ahisiiYnjKBK+olrpG8zsnb2FzXAGRAM5gtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GCCadG3xzE0b/5ql7EbE2jz0K19ZGvrZmlMOrrse+ro=;
-	b=K/VqWPL51xbsim7DsavwVnclXv8ZJIc+hNedXDKpBjHsbm6aLtj+9QtiEgDdR2KjrWwU
-	 g8VmQXJhDuURgztkuq47eIoMoZ2eisynuSH0uTShj93bCU3lY7dV9apCny+E44VorstOZ
-	 meUPbXnyxU1UP77iGKofbpvWKba8LPEa341obVKVr9NmpiMDX4BlCbaEQ1j/poFJ8eI2x
-	 mJeBSZNykmy+3zwlbxMwvQ39ShrsDuUswDGSUT3uLD04UQghZteFGSG1V9YkYEEB4cT30
-	 mQHFi4Ka1kVXQ+jZfkhtzI/ywj2z26P0yzRTs/5tIW1Zr5ZTOB5BoIteB+hzvYSpbig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsyjrAeN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.42
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796666291;
+	b=oTnIUbHu96BIOhcxV5bMNSly5uZAFN/7yjzo8UR6fGP/hx9myCvygLGp6yYetB/UyzqP
+	 UqWSp8ZY6rH7oE+856m7JDrMZHuKFfEypC1isfxzV35m3OJimqJ/1QQ3vU8sOpMaOiflz
+	 8QRFXcMVsLUALeczUa7qWRrXJv5Nj7PlqvRqvFlt0gqwKTx4AD4dbRpWqz6U3Ggc6fc5F
+	 7GhDIKjlh+O4esWQpJYWAtJK9ZHCxsTm/bseBmmG9ivpFTraotKtc9orIGWiMEu+FXQI9
+	 1ODDRE1cHwRsQzD5etVx4faWXUVMaK0FhAuihcMXFTU99Dp8CVY9EOh+t+H9fOMLjhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666291;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=pexAvkG5/ZBnTH9qOC6DmpSS039l3LeAs0d0swm5tcs=;
+	b=YyHdq5F+pM5ka3dcc0zv/Oni03y5rUUMh4TOu33r1E6HpfeYHSdTBBTY/wn65vQSe/g8
+	 jXCGq2fUMmMl12MLzoafbjt7oHfDM7poM1wM9oxJ3m4jv6S11XlPr6CeILXaj7mUQM7Ds
+	 Fq7CNtR5x6WSghIdHhgvEWN5anVgbo3iB7DqpMF3VGkaFUg/PtdpLqybxvEH31jsE3RFv
+	 uOo0tVyFbLypDh/UecqCD1W1rU/UjmeZ2TI65v+Y+yQL05u8ZFRopDnQzsTur9W0Wc4Ud
+	 vJ2u1tEwzNIZw2ogGhiNo0NrRTlPZ8Uys0+crfJKb5w2djqAcvGZAGxXuiX2kA9J7kA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4fIVq8U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9F7606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB9F7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF71606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KsyjrAeN
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7d2d18f1bf5so2109487137.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 09:56:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796666202; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YjPSM2H/dcxVvUJGap3GKrc5yelVfOLkOxJfsyNIGQGq+Od5uru5xjMewfDI/68lkJ
-         C9v6mqh+AJRjjJjmjW1iuwpK449x7v7C9gJ0wGXgiTtNw3fIVvmuPDSNK/Lyj+q/aKsY
-         qcHH63oD1uk+u7pVih8hei5Y89J73e2A1oSNuYtMKrpaMsyrJRvGYCKooXpUBUrZbrk9
-         VInygIOf4OBpTUxhhtNg/J8Cop6tN4aUbg4NfrdC9pnM/LMly/ZC001aehkDFayJ3YGP
-         bF5gX7slpTEgwDWzXuNgR6dkNDxYVGRrSVHdXVaECZLKfGpwCOojjjWFNJ6RGCc023gb
-         Va+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GCCadG3xzE0b/5ql7EbE2jz0K19ZGvrZmlMOrrse+ro=;
-        fh=Ib0htetFnw/n4vwfQVAi5ToZghUNkkWAwlTR/3mCACk=;
-        b=DpTHJRS282ypeBBfY+dehFlVH9s9u/dJT/zpZMwEtwx8n8bZ7uTafnno2M2T5O/cbD
-         PWlSenNXcJNiFMANvZ4KfVwanI4KShcUwqA3aPiiXc66NAg6OJ18FHfYH+ItReJe41J2
-         lSGAk4NlIc1noBzAA6+OsYBENa+BhXXEhgsfOzlAsDD4T7Aja7VQYhEx3CWkHLoAOSLH
-         mzBMY/s4YK2CdnF5gr9yuBJxEIF5zWeaC+MbrmY/6Hov+ZtancyLIf6yh1pj85DyGyRF
-         TP8Kyzq3bsXqrtWLtatpkxsthSx9foFUP1sYzp5wwrvKqdGWfysWUbt+FR+Gsect6ZOB
-         jVmQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796666202; x=1797271002; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GCCadG3xzE0b/5ql7EbE2jz0K19ZGvrZmlMOrrse+ro=;
-        b=KsyjrAeNDmBdWP6dW+oTFVD01yV88QPnCZrUecRlpfqSqoAoDkwULKB4IJgya8c+0F
-         yd+s72CzD50Lkm7TzgKESJpJFKwvmq/Ahjs9NM3iD++N9Wugb4bbcRn+0eAKzKx0zjz2
-         ot7aCKmclPW3RkMW16hwqN8q509c7Td6ULOQsyhCktwQVUgK7JHctDV96aoDwYEjmj+6
-         cDI/voYyDJLB4qPfj6wF8hi1IG5q43wQrL04QzfjYbCiXoiGn5GJDNp++c+TF43mmEqv
-         tJz6VM7cXwFRWngOTxg1nn7s1IkumqgAuhEinLArt/FSqzIaTBEWGC4+w8jtVMXsbNVb
-         YF+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666202; x=1797271002;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GCCadG3xzE0b/5ql7EbE2jz0K19ZGvrZmlMOrrse+ro=;
-        b=pngP6OpZSavt4awBjVOhKwjrjubdiplvNOCfo6zYYyUsTAFpsI0o5CebyQxdXCXiZM
-         G2sFlvinTJwgWOLyOz/MPycFdRJ0T+QsLdPoahE4P21g2jVpi92hm26nRKxWaJiVI8p8
-         /kPPSbvrJCWCOGS3cYmNC7VEYzX6joOLjik8Fz2tdiDHW82i+F2Y/vZI4BkaEL1xeMWp
-         DUYkSezRBZofQOltjWbVp8vDfiuRQy1pYIBQJAxVFNpMc5/e0GMbZarAegJ8wIlhatWk
-         PRBPz7vI649kadPYcxv2RQmoL5Y3R07geaoniEzfVzN8U+8vFHC633BxbXmp+hie8E4e
-         la/w==
-X-Gm-Message-State: AB4q+uE7woRq6DGKsYUbvpKEJitlD6atDvkLTfVvyCA3iUQGcV7wRIEt
-	gY0ab6geG05Jxk1z2vJfuTcE5BaybDNyAcDUOEqq+M53z3IKyAF7hqiGcjw4AYgBqlMCXMYQG0e
-	6sg9WRtzTvntqFAuNKC2Fmb6SEC1eBDg=
-X-Gm-Gg: AZFdTZeI+tJZTu6WNqvyXyB/uYuAVci4lWgHFKgE1E529PZLQPCHH2DmtDJJ5Zhgvmu
-	4wAFQbL34G8MB4qJzHHn2q3rNCgsMwzGIhWtOyXOFVfdeNmCjU5eiLoPa0A8b+LbTvDL4qTkQFx
-	TEMmvPtNEfLtfGSk9um6cjUJewn9hjN0dOjROwHN4d7m9JdpXCYMsuC+vcCLvCS2nqRMtbLSKXb
-	wT7r1AKgNu6yHD892SGx69eDTmk5FCt9einLeVBVDg2lBb1bzDayy7G0pWy24F09kPcKdQaAsxD
-	tsoO+Jf1TdL4e1ZZzt8CERF+Y1yzjktktay+3YL1aVUz6113ljltxvp2yf0046nvlHoIU26Uz9k
-	MWg6Bqmy5YluCAuOEYi6evklizivVVut2EZF1Y5NtnuzQf2jCbVj91pDQ28TyWXYuLhQG3KMPTH
-	HTwbdoEzBdLVF2iEtfwQ1/d7DGbXRNAhL0U4xpIRJnb8ykVnVAuSKkmstO0xK6QezVFE5BtvWvM
-	pcnIvL5tOAa3nydPCJadzP0MCBgvoY=
-X-Received: by 2002:a05:6102:6b0a:b0:7db:1890:ba70 with SMTP id
- ada2fe7eead31-7db1890c0c6mr4337750137.9.1796666201788; Mon, 07 Dec 2026
- 09:56:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b4fIVq8U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB5E1F00936;
+	Mon,  7 Dec 2026 17:58:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666290;
+	bh=pexAvkG5/ZBnTH9qOC6DmpSS039l3LeAs0d0swm5tcs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b4fIVq8UHoHNg3lXTEUdnvUKOIkvzv8akgkdCBUkTC9lpD7dvg+ZsmiYYZjC8AK3N
+	 WvHRCpXtppa6dnW7Sk98SUELUtr60NVuRVNvmevvljhfI1dWkAw8Tfo0oQj5jATuVa
+	 jvQvCWMeO8WDGWtl0MrDQHdvZ7ngLxRwQYz7QsvF0M24U6K2cOrYSVKGmnxhYn1vj7
+	 iDvenf13nOQDrk39lz8wn/dpM5Ju55ovVDfhOWxwnliIpgBplQB2YoKwopAsTSoqnv
+	 5YJYsF0+DQHtaxa2rmOU4Ss4UPICASshPdwSb9fF8HNWHaU2bbxllO+rhtyZTBIK+W
+	 SjEKeHfgZhdVg==
+From: Simon Horman <horms@kernel.org>
+To: ahmadexp@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	milena.olech@intel.com,
+	pabeni@redhat.com,
+	richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 4/7] ptp: ocp: recover SMA direction from both enable bits on bind
+Date: Mon,  7 Dec 2026 17:57:51 +0000
+Message-ID: <20261207175750.441680-2-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-timecard-driver-v7-4-ahmadexp@gmail.com>
+References: <20261127-timecard-driver-v7-4-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,56 +68,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
- <CAFhCxo258TdNj_AfUWg2MivaHMw480FnkD7tHGCiUFGFWm+xaA@mail.gmail.com>
-In-Reply-To: <CAFhCxo258TdNj_AfUWg2MivaHMw480FnkD7tHGCiUFGFWm+xaA@mail.gmail.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 7 Dec 2026 10:56:29 -0700
-X-Gm-Features: Aa3M54rCesr4rHWaU9f8aqQCgV0Tw3T-qDgoJ_kxBNPTq6jUaVGqv5x7HhPRk0k
-Message-ID: <CADvTj4rrRTpAN1-G=RcgTp+VbMKAg4A=ZVvpv7vHY5iJgJLU9g@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
- AC200 and AC300
-To: =?UTF-8?B?0JLRltC60YLQvtGA?= <vaksick@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 3:34=E2=80=AFAM =D0=92=D1=96=D0=BA=D1=82=D0=BE=D1=80=
- <vaksick@gmail.com> wrote:
->
-> Hi James,
->
-> Tested v2 on two Orange Pi Zero 2W boards (H618 + AC300) on top of
-> net-next 76c4fde24 (7.4.0-rc5), link partner ASIX AX88179 at
-> 100 Mbit/s, 3000 pings of 1400 bytes every 10 ms.
->
-> Mainline has no H616 PWM driver or EMAC1 DT yet, so for the test I
-> added, in a separate local commit, the vendor pwm-sunxi-enhance driver
-> (PWM5 in bypass mode providing the 24 MHz AC300 clock), a board DT with
-> EMAC1 (RMII), the AC300 package node and the SID cell. Your patch is
-> applied unchanged.
+This is an AI-generated review of your patch. The human sending this
+email says "I am forwarding this AI-generated review for
+completeness. The change it proposes seems more like a nice-to-have
+rather than a requirement for this series."
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-timecard-driver-v7-0-ahmadexp@gmail.com?part=4
+---
+ptp: ocp: recover SMA direction from both enable bits on bind
 
-FYI I have a series adding mainline H616 PWM support here if you'd
-like to test that out as well:
-https://lore.kernel.org/all/20261104-h616-pwm-v8-v12-0-8ed39b0dba69@gmail.c=
-om/T/
+On bind, this patch reads both the input and output enable bits to work
+out the direction of the configurable FB and ADVA SMA connectors. A
+connector with both bits clear is reported as disabled (IN: None). A
+connector with both bits set keeps its per-connector default.
 
->
-> Board with SID 0x2c =3D 0x0505 (code 5):
->   - your patch programs 0x06 =3D 0x5800 (+5); link up, 0 % loss,
->     0 link flaps, 0 RX errors
->   - writing the old value 0x8800 (-8) at runtime: 10 link flaps in
->     20 s; back to 0x5800: 0 flaps in 20 s
->
-> Board with SID 0x2c =3D 0x0503 (code 3):
->   - 0x06 =3D 0x3800 (+3); link up, 0 % loss, 0 flaps, 0 RX errors
->
-> No "TX trim" warning on either board.
->
-> Tested-by: Viktor Lazarev <vaksick@gmail.com>
->
-> Thanks,
-> Viktor Lazarev <vaksick@gmail.com>
+Link: https://lore.kernel.org/r/179579808276.3135.5382400825629748441@kernel.org
+
+> diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+> index 3781f6582b7b7..6cf060d3b1a17 100644
+> --- a/drivers/ptp/ptp_ocp.c
+> +++ b/drivers/ptp/ptp_ocp.c
+> @@ -2926,13 +2926,22 @@ ptp_ocp_sma_fb_init(struct ptp_ocp *bp)
+>  		for (i = 0; i < OCP_SMA_NUM; i++)
+>  			bp->sma[i].fixed_dir = true;
+>  	} else {
+> -		reg = ioread32(&bp->sma_map1->gpio1);
+> -		bp->sma[0].mode = reg & BIT(15) ? SMA_MODE_IN : SMA_MODE_OUT;
+> -		bp->sma[1].mode = reg & BIT(31) ? SMA_MODE_IN : SMA_MODE_OUT;
+> +		u32 inputs[] = { ioread32(&bp->sma_map1->gpio1),
+> +				 ioread32(&bp->sma_map2->gpio1) };
+> +		u32 outputs[] = { reg, ioread32(&bp->sma_map1->gpio2) };
+>  
+> -		reg = ioread32(&bp->sma_map1->gpio2);
+> -		bp->sma[2].mode = reg & BIT(15) ? SMA_MODE_OUT : SMA_MODE_IN;
+> -		bp->sma[3].mode = reg & BIT(31) ? SMA_MODE_OUT : SMA_MODE_IN;
+> +		for (i = 0; i < OCP_SMA_NUM; i++) {
+> +			u32 mask = SMA_ENABLE << (16 * (i & 1));
+> +			bool input = inputs[i / 2] & mask;
+> +			bool output = outputs[i / 2] & mask;
+> +
+> +			bp->sma[i].disabled = !input && !output;
+> +			/* If both are active, retain this connector's default. */
+> +			if (!output)
+> +				bp->sma[i].mode = SMA_MODE_IN;
+> +			else if (!input)
+> +				bp->sma[i].mode = SMA_MODE_OUT;
+
+[Severity: Medium]
+Can the disabled state still be lost on bind when SMA1 or SMA2 comes up
+with both enable bits set?
+
+In that case this loop keeps the default SMA_MODE_IN. Probe also leaves
+the output enable in sma_map2->gpio2 set. If "IN: None" is then written
+to sma1 or sma2, ptp_ocp_sma_store_val() sees no direction change:
+
+drivers/ptp/ptp_ocp.c:ptp_ocp_sma_store_val() {
+    ...
+	sma->disabled = !!(val & SMA_DISABLE);
+
+	if (mode != sma->mode) {
+		if (mode == SMA_MODE_IN)
+			ptp_ocp_sma_set_output(bp, sma_nr, 0);
+		else
+			ptp_ocp_sma_set_inputs(bp, sma_nr, 0);
+		sma->mode = mode;
+	}
+    ...
+	if (sma->disabled)
+		val = 0;
+
+	if (mode == SMA_MODE_IN)
+		val = ptp_ocp_sma_set_inputs(bp, sma_nr, val);
+    ...
+}
+
+So ptp_ocp_sma_set_output(bp, sma_nr, 0) is never called. Only the input
+half is cleared, and the pair ends up as input=0 and output=SMA_ENABLE|sel.
+
+Until the next bind, the hardware output enable stays set on a pin that
+sysfs reports as "IN: None". ptp_ocp_sma_fb_get() reads only the input
+register in IN mode, so this is not visible.
+
+On the next bind (module reload or unbind/bind), this decoder computes
+disabled = false and takes the else if (!input) branch. The connector
+then comes back as an enabled OUT connector.
+
+In this state, the commit message claim that the disabled state "is
+already represented by the register pair" does not hold.
+
+It is unclear whether this state happens in practice. The driver's own
+direction changes always zero the other register, so both bits being set
+could only come from FPGA reset defaults or an earlier external owner.
+The new comment does handle that state explicitly, though. In this
+sub-case the behaviour is the same as before the patch, so this looks
+like a gap in the fix rather than a new regression.
+
+The same code is used by the FB, ADVA and ADVA x1 sma ops. Later patches
+in the series do not touch ptp_ocp_sma_fb_init() or
+ptp_ocp_sma_store_val().
+
+Would it make sense to clear the opposite-direction enable when disabling
+in ptp_ocp_sma_store_val()? Another option is to normalise a both-set
+pair at bind.
+
+> +		}
+>  	}
+>  }
