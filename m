@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679218;
-	b=kyPg5MD/myd/FE4k0djQrPZ0LeN3p6yjXSXQhT2NaLHgbUgpxu9RJtrn5c4gE4CZ+PHA
-	 lIRZIbPRGS2SqIf6OKwveUJ9tzV4w2inDgiZZrLhZFIZ/uvSX5eB3SvUESobJqgMN5MAH
-	 CrkQy3a0KE2hQmV10H2IuG0H8paQX2XRFfuXW7I+zjBcpnXtZ1jHXGgjeJf5b3FWGZ7Sr
-	 NirNNwaEb7K2kPhSiYlt4Qs+GbRmcu6x0dgwibz2U9vfJjuzxa+9FFDRkcFUieRmNc0dP
-	 2KcYxu6s5tA76pflPFx6HwUGsQNmDXxfFHtoiwNlEYUiyl1C5zN24u65sqGQbKOAcIA==
+	t=1796679219;
+	b=CdSWqe5f0QQZ5crKw1xLeAGu6G2vOxSUEhpgDyLCXAoKy4iXuDS8deukC9VPRyLAxytL
+	 xS89M5sG+9m8n4HYLM5OFlCGFSoB9f7KxvpLlqGQh10Q2JEPv33UxELw2MQe1COelC93f
+	 DzZmZw5BEA0cvdU14VynmXhKsTv8epi/kJ/JTpsVrWH94PBbOP1kUCxxvjNPXSQ9qKW9a
+	 PL7zDccgyucYzdLzqEd+TUJncdIR/GzbIwGNjydR18d7KI7Qn5vBhezfMxb9tu0Nyesea
+	 j+25Crlo3vcw7RixSHEibjSar851gJ/+Aukp7GMWhPvWSLVwU5YIfAhuMCw+iiNV8cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679219;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=PRSqERaGlOXHtwOkdRCoh2cYP/CSSTcLilhWuyrqJoE=;
-	b=AhyRjTznNNOWfDFamEqMfOw7Kw9ldg7J2iECETuDMrXJ6aSzMffij7CT6UU0Lq9qfUyu
-	 5RKKuWa0z6Js6AOYunW68h91NGlUukYHAFFz/m2nisaAmjiDO0CTABbXYKBPnEtpex7c+
-	 h1SJp6ou3OmC/UWhRPSsWBw2N4BuRmdK8ysqriF7sK+vwyr2FV/+s5vATewLQG4n4foHP
-	 diYOGZslcJczgoxAMxrYV3toGMALG50hQNCEexvvj3niZI1X+tL6EsiXk5uqMREVUoBiu
-	 Jrc2xFH/Kxj1mXtUkNh3VDS9o+XAxgzk8dJlgrmowA8ne3ZdgWXfBHKTPtqyN8cgnrA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
+	b=4zT30UM57DOux4KM1OR2Yg325Kp4bDEbvUGPGKvmn+pMdGevihiYnIABMvf50F8NzqUm
+	 BBRxMocWZJMzDssd+h8kOGDqm3QKjYuLdhjwtHo10yigGHH/3AGov1IEkX9dwCiVxh3Fm
+	 4dtu1OveOPQ+IlKhmVtiyTvMDxGq5MVnWb1HhY+0ZoWogRd5Wi0HzhAJxARFbYshrsJDI
+	 AyxjifNV/2++fT6ANcLGRqAIoI8bhkvcrR4GoW1tkvkklW86nQQVjikxX+FWsm1k3BW8k
+	 9URZGxyBXDh/uZbAKdvA2R/urR+Jy8d2zlMKn2MprRYOxnOmpWgHf/N7ye1kuuVDXrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=smG3mJMD;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eJ7+vvrO;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22641606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22641606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A37606A33F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 21:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A37606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=smG3mJMD
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-170135e43c7so400889c88.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:33:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eJ7+vvrO
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-18818daa3e7so182406c88.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 13:33:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679217; x=1797284017; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PRSqERaGlOXHtwOkdRCoh2cYP/CSSTcLilhWuyrqJoE=;
-        b=smG3mJMDIJgo0fv2gEPgQ1N5x46ASaAH8P7DedJfFMpynr8FmXH+B9rpbQ73xI10w1
-         IixlHX58DEageCZd5wBrLoN78EZoBetcJU5QjYZ682VGrRvUQRRr7lhU4s1QqF8B1p6s
-         PuDTHaYcu21bb4siGZKF36+0r34r6HOaqaqyT8YNXuDZLysP93p4GxkcpGvA3HIEzkTp
-         09U+dGwvvw3Hlvo1rG051hC7KOjzE5EY9F4KjvF27TjVlLC2Q1IKGfejk/IkMxCopWfu
-         sm3GAQxV3V8oYkGTEP5Qp1w/J6/EAC6lJj3O9ldAR8RcoSvKg3y0RMlSADjo2tcdDnxr
-         Ksgw==
+        d=kernel.dk; s=google; t=1796679218; x=1797284018; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
+        b=eJ7+vvrOUahS4Z+Ix54xlkcs+x9hqhWC5yAlQawN6lX/aU8VQiwGTWAETdLK3uO2aR
+         yXcDsELnfXXtXx4WP/G/RqkLRfi1OxFTAtEwD3XlfzeIGaDlu4LJiCMNYU0krC494aMX
+         Bi7hm+N8D3oqBdUcspYE/onbEVfFGcY0oiug5CG0m/HV4HVFbnB3Qfxpsn0BlKMxWj+z
+         O7YKMagk68SxeOWm09dbhOBqs6xQAxPa2mnTBClMtgunHX2TXllrG5lWVtrcJTlXCNhC
+         vCYcZG6k2+vy/4lFHPJ9N5KjfjH+C7hKnrf+A/MKgEiApn1jphdIAS3zHfnRkhI2krnn
+         7w5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679217; x=1797284017;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PRSqERaGlOXHtwOkdRCoh2cYP/CSSTcLilhWuyrqJoE=;
-        b=Y4aW9V7PDK6be3qojmcAIUVQ1zlfJ8UMQEw4wYw1SekdyU+fkmSr/3F1hIaLG+sp+Q
-         GBbo/EeQDL+5tGFp0tKZFUfc1RPORKh/8mWOgO2Rkvn9r3XMvKrvNU91G/IEX/yeD85C
-         JErV7a/UWE4qcCIPCIccvDNPAVHLhL/36OgGRKzBqAPp3a4IclHCYUAejVGcx4SAy1Dt
-         9iIHS8l0WbnEwPLu/rnu8/9nPlWqi/Q4ZnaFxeoauV+9670v8KMhjhgkJi2jdWRFnc+s
-         HMyntkA0j/nwTEss4UHlEQgRVbo43VHfz4TJsvmpiJUIfu2bM75DvG94+fjEoUFBUMqL
-         7f/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGt9K+b1xukzXSjvUxqPZh2BQc5F2Qmuc55CH2mUxF+NpYw5IbDuQtS3I6gTJQQCWInX+/AQJw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vhNY7xnPZJHt0fvmQ1YPirpMp/KGNYeQUSH+ICx2L6kKVPGHY
-	A+B2WznWUBnxCWWrxYHTgPhCigl4LEP7p5Yd/U9hFg6SXLr8DE1wIdVpnP0tGr9sygQ=
-X-Gm-Gg: AZFdTZcipiOQ7zj6s3GecSRNKUnKCythAhfox3rHoY3IVu8Rw2IAb/Q/nqyjdW5QY1i
-	4/3TuolSeJfN25Y7mn+XrAoa+lsMGRjvGcdEqWykTjx2wymLtIDyg3yv0cQCBD772CTuMfM/7HI
-	B6ppe+gupwt0DmHRAzP3uX3cURt5cMVJYNRpTKSQQ4b/JlaxHxZgDQbKXH961Xgve8JuUhqRnOA
-	S3LAPlu1UR9YMW1yF4e/xz9TM31OlDCLlD+BXZguD8Y01WCvxzJmecDBHbA+VZqT9dcdvWf3a96
-	1xffYzac0MKAfoV5y85ONFtjBnXZU+gdnfw+ezf5Dtxda8432HX1MoHz2+HKkb/+j8bf3rnoQgq
-	ZlwuBRia8G2soV9ArPAUMA1Sht74gHfQ54dPHUYBSiAM5n+buU+XxVmrhj99sFaWzhk7EFWTYaG
-	kt8yGEQOdotyPrlLyLlL+usaHrq30GfXC0CUoJ0wBwS4b3yr2AEFex16pAHBuBJ9NBzmnx+mz9s
-	dgCZwCdpK9RTZLXPEP2fnBSNhmYjBDWilnMOrMkzKYWQ68xdl4JmhxHuYqqYIHBoSkadh/7BTj1
-	9Gx53Ev0gLjINc5AYvc/VIBT7T5L+UG14Bv7lL5UKPsYg/z/FwCOBQERAhxHPwvtZ6yoIZG4Pm5
-	126QEitWL3vKnw7U9cvo4JAgwl0EiCF1BNZyQ60usnvGRwupq
-X-Received: by 2002:a05:7022:b150:10b0:1b5:c3a5:3e6 with SMTP id a92af1059eb24-1b5d6fd1b65mr12270194c88.0.1796679217059;
-        Mon, 07 Dec 2026 13:33:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796679218; x=1797284018;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
+        b=mUDnW60lxlhm0iGDNMG2MdZ3hh6nixmpS+ssG3oUM93lUFvDRqHqbdXYcJAvCB5iFy
+         vns5DqpBfR2HbW6VxSuKqbfE/Y05Qv2Ccm0rTlFHhQDMPrHVgBxygEbEUkMmm6hryOYC
+         7gL631ed0nXqvr1pfTeKIWjHP6+21oGbAaH5wz3SjIPFuJYb5xxLXY9nB0kYJSjmKVuz
+         P2K2efp+Fbv7vnUPnHWqliC1KCIDhVH96Vut/MmJxgoXeZDmr5KbZyrGBFD6Fu4jbR4a
+         6Y/JLdF0cJRtpkgw4+BweLJPZITHLikdW3Il6CCdk+3oo3IhsKxlAh/OU9rCEOa/MF56
+         j6tg==
+X-Forwarded-Encrypted: i=1; AL+hErFFfeTulpph/vQ3nSPgAkEBuOutqwNwLNaZLGfF6DWWojCzGaftmhUKZNRrPxVzNBOJ8IXsR6E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pgHEOZTOh5Vz0+jR6gVICuJ5WoX5gB5zCHV+0fcRcv3mJMXzR
+	m/WUYO3fgoHrglGU2UvvyOmyHdStnTgVqYDdPOX5vjNErwor++lcVltdhq2M2o137JY=
+X-Gm-Gg: AZFdTZfgDU9Nh5SM5cqcffqni0NjzyWsNXuofm69TKzs4nWjmet4vEPwAKvWav6aYKL
+	owbdd90TOhcTrOSEPHwSKm6NXuVGAnTPk2ffu/dNTZVsIXWiysAWfLtV7HIr/KOzk8vLppVuLNm
+	reAqGtdZYTttrIClvFYTiZaTb0W4Hwx6SGwnnl3r7f7txgXE1axYWDSQajoDmuP7D980wi9MKcZ
+	//RQpt0m6A/XVFYFB+M2+B/IIEb3CXlCfH1AbKI6lLc/u9yDJbV+9wD/pcwKeM4BgBdv/vzBChW
+	EaH+SN97oP/62LX5l9pZhH0uDPmu7FUhoyk1ejlSFra/FlDlUViPRrzSOzl+W2fZCQJq+Ay22fJ
+	gVw9qfc2sSE12zNMi+IiQLzT8as1C45PUWy7/BaZ1n+mGSAY6bup/Mk8XIAV5JLa5pQWSu7SKbA
+	NKZcL0KUhbF1di18bynKtovLrhD+3MMvtnIm+SUCdx2sz+Mu6dDQ1YzEMN9IxWaOs20PHQfemdF
+	jS96Oo93FCunZTqR8MrvMGGS3GzAJEVLPfaLXOccf4MZOT+OUuQf1mMxcfHb/CVBnyJ2hkvKwd0
+	tEUR+qgwx7M5ij13i4eA5VMCukqBJQCcv7/tt+lEZkvodjStHyCV2TaUo/RIFN7zNnePZQ5S3bN
+	GyZRS8UyL5l0V+ddbKjTjW2S0iKVnm635WK+Hv0qugDMNRMzq
+X-Received: by 2002:a05:701a:cc82:10b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b5f373d2cdmr723832c88.3.1796679218099;
+        Mon, 07 Dec 2026 13:33:38 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5f1e40452sm3541430c88.5.2026.12.07.13.33.36
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5f1e40452sm3541430c88.5.2026.12.07.13.33.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:33:36 -0800 (PST)
+        Mon, 07 Dec 2026 13:33:37 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 0/3] vhost, vduse: honor IOCB_NOWAIT on reads
-Date: Mon, 07 Dec 2026 14:33:35 -0700
-Message-Id: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
+Date: Mon, 07 Dec 2026 14:33:36 -0700
+Subject: [PATCH 1/3] vhost-net: honor IOCB_NOWAIT for IOTLB message reads
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,11 +93,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDWhERVXEYuqoWPRSqd+EnF3x
- fJbvHcBYyBkaLMLAu7E5F1CmWdgrHYzChqTQRayLmWhhPOHpih26zmKytQKG62xqSSkZA040fn
- tuv43b8OCJr4PuO8H4OtIC3AAAAA=
-X-Change-ID: 20261207-nowait-vhost-4c67e8aae842
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261207-nowait-vhost-v1-1-229d49a6e670@kernel.dk>
+References: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
+In-Reply-To: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
 To: "Michael S. Tsirkin" <mst@redhat.com>, 
  Jason Wang <jasowangio@gmail.com>, 
  =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
@@ -109,30 +108,43 @@ Cc: Jens Axboe <axboe@kernel.dk>, kvm@vger.kernel.org,
  virtualization@lists.linux.dev, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Hi,
+Treat IOCB_NOWAIT like O_NONBLOCK when reading IOTLB messages, and set
+FMODE_NOWAIT on the device file so io_uring can attempt reads inline.
 
-vhost-net and vhost-vsock IOTLB message reads and vduse request reads
-only look at O_NONBLOCK when deciding whether to wait. Treat
-IOCB_NOWAIT the same way and set FMODE_NOWAIT on the device files, so
-RWF_NOWAIT works and io_uring can attempt these reads inline rather
-than handing each one to io-wq.
-
+Cc: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: "Eugenio Pérez" <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org
+Cc: virtualization@lists.linux.dev
+Cc: netdev@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
-Jens Axboe (3):
-      vhost-net: honor IOCB_NOWAIT for IOTLB message reads
-      vhost/vsock: honor IOCB_NOWAIT for IOTLB message reads
-      vduse: honor IOCB_NOWAIT when reading requests
+ drivers/vhost/net.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- drivers/vdpa/vdpa_user/vduse_dev.c | 4 +++-
- drivers/vhost/net.c                | 4 +++-
- drivers/vhost/vsock.c              | 4 +++-
- 3 files changed, 9 insertions(+), 3 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-nowait-vhost-4c67e8aae842
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 4b325e771645..4662cf89d119 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -1398,6 +1398,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+ 			vqs[VHOST_NET_VQ_RX]);
+ 
+ 	f->private_data = n;
++	f->f_mode |= FMODE_NOWAIT;
+ 	page_frag_cache_init(&n->pf_cache);
+ 
+ 	return 0;
+@@ -1852,7 +1853,8 @@ static ssize_t vhost_net_chr_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	struct file *file = iocb->ki_filp;
+ 	struct vhost_net *n = file->private_data;
+ 	struct vhost_dev *dev = &n->dev;
+-	int noblock = file->f_flags & O_NONBLOCK;
++	int noblock = file->f_flags & O_NONBLOCK ||
++		      iocb->ki_flags & IOCB_NOWAIT;
+ 
+ 	return vhost_chr_read_iter(dev, to, noblock);
+ }
 
-Best regards,
---  
-Jens Axboe
+-- 
+2.55.0
 
