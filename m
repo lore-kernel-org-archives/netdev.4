@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796677144;
-	b=dYzskdzdiVByrUXrR4VEjyNxbuEC/wItlOW+mU2RmwSJoRN7n7S2Sgj/wrtGzfGfTCEu
-	 HSUDH8XTrAZrj2kV4cBjWjO1YVdr4sqbBjlCwOpKrn+RU4lcrjj+lxqD/p5s+pxtA9s+j
-	 NbiexeuaJSY29yZTAfB8/Sr+vpxAjsHv/N7/1u48N6eGZWPtymz2oDqOFAwwg8B4DB50e
-	 slOuNAMYsHhpZzbwt6JUZsq29ej5wRbHioc+bj1cx5xsIS1slN9zQCxEeLE5yyosDA3zt
-	 U0WC3prqn8OFzSMKWi+SPi4rlQL3K+55NNZea9JvL49Eouu6xlLvFHTTyxncIGWnC1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677144;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796677156;
+	b=tQWbM96h/d/aj8I33RWqe3eSUEsY79bPQYEPKcdii7im2Ff+Qz+hSfrFoR9Ba2dapYib
+	 j3EPlueBx4oIE36nU3z7bGJuXRXktb1qWTbAr/LUiZ1S82n3fbWQLfx4ZjGwv2FEDj9/P
+	 OXMq9EOqUe4ZVahyUveFZx7118OqKoVof8WIrvHoKnp5QaOFuRegB7lXCPDaueaa4ZgFf
+	 QJyBpvMwVVBaY6LgxVwuBXsKYlNMJzYMKl6VdFy2bFxmX9DqS3+ggUt+2653eJ08xwCsA
+	 EegLdYbx2ryhUOnFnGonjrdin9hd7QDvTt/EDCLp4U6rUKMPU45F2QF9wBSeKYRucxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677156;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
-	b=A0HcPQHUTi7YZ1QE7folr2UxSrBMU22cEVimz+Ozc/h0LPLqkbwyQ0QDdTltY9GYTxG6
-	 Fvk6UVHd2/uG6x3810p7lZgr9bUwoXC+rzQKL8wxIDHAXCBNgwxADnbniPd+MZrGz5f57
-	 1VC1nbQ/r3bzw0ZjEwMb9zP2dyLub0iAQC3UURG1HgbkxayerSAdn0vpwSoVLIAFpt5+T
-	 EusccX82fXW3a83qWQoOyMOZVuw+9G5DuulnogpURhYBaGdq0POMClSJPecUWcUvqKUZA
-	 f58hfAIqgsBawXm01hv/mGt3Etepb5nrZQYREvySa2RMdZygWtr1jKnEIyYY7z2jHkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="C/eKaKF0";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
+	b=JvfDALEcI6TtGuiILPwEZSaLXYJEmtylBgMEloi/sCXQnZnUQ55l9+dkktG80josNbQb
+	 VEb+fp7iBRkJklQIf72CvAvwjvBNJfmgAK3vyCB2Ut++c1ulMF550uCf9oQAcRRo8qV6x
+	 756NweY9d9wT6Nqgu7vhK+M/QH7onWknizfwAaN3QuRBIThKFAewNxpZ5tJc43L+T/hS4
+	 ajLjFfN2GK2rb/9xemR+ogl04PcWKKDQWP/JJ5JknqFj7V1V6toaA0dVJqQk//s6tG62j
+	 3y0RWBF+RSeWZGMXxmwxFqe07kMpzLD57UyuYXJEqdiuuPDG719c1LOSBqki3KCc55g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tWhNcGvD;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3306606A336
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3306606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB7A606A33F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 20:59:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB7A606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=C/eKaKF0
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so143728b3a.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:59:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796677143; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bfrh7fbzP0M4dKjM2ehvXeFlqn9ktsCZPKiR+FYwrKGOSaqe7gCFFdtl+8dISSTLOP
-         syCsBkel2A8Rk/emB4zMSzNuFlfn7B7PRpb4YSkGoa6ka4iwyDvJ7jy1H5k134zyrWgE
-         A0FTvUSsjR0/1fDvL/qEDbMxNZdzNxYo0dde66VnEaiwK7ZsfHV9SbnKLv9Bdd6bqyqa
-         7unUPymXqy4L90NyaH966dHMiCyXxSsA3prhn/zKU5SLnWtaOFIoyREtSSobXlEwjn0x
-         jcJ3Kl6XS2SXNbfsWHFihEO5wzPLI1/4wkmKD7cs+47nbJqKioNfBeqOmxK46KDmnDE4
-         MxGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
-        fh=cratTlmtKiV6ivlAtTt3eoOs1GC8nliRZHUFqWU3Mkg=;
-        b=O1i/+J3r3KT3ET6tBmixm1RYoLSFzPiH0G5O685AEMjoKGenn0tQ2grNIekNj7nBw7
-         qowdwOjxTwqBKxvxuHV+/niBqBpNw3c22bLCYFW7LcSHWIEdZXm1qqcBhfgM/H0DyII0
-         PnB+KB9X86jdVScTKvcuUThhhyqMpn66uhzwsKREpTJzMYaJRQOMAI/AGN2AKjCOoUgC
-         fEgf/nAnUCkiqwtY9FFL5d3BzjSaGBwzApW7Ggv1sBRkRHnqdVBki/YNdFraw9Na1fsd
-         igSSoB+NlTOWvhRZkxo/Ewc+ayhnNEAQGrUrn5qNf8NXVth45KcC6SUXTYR4f+bHTXxo
-         xa4g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tWhNcGvD
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso697592b3a.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 12:59:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796677143; x=1797281943; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
-        b=C/eKaKF009PYfWgucZM/ZwTZniF5/3UDTCG7jgaKug49ODZQSdFfrfwFjFM+8y0NbB
-         XAgQEi6YRMEecQFpMxsuNv1uNAD27WuGboy+fLyhnaxC6CTSt8d3GcVflzdaCF4tcGj0
-         TGlmg0U6CSdIgMuoSm0RQiyu2PrNoT6M9C4bJD57zUC7pWuVjKNkKHU2pW5rVUHPjnqD
-         Lr8vmDLIPzQvW8zKx4c+VCDPPUXoIwhn0QlnaEWygt/FIquNVpSgYhGXZuvNGEqdUqE2
-         vPEE2yWBcl+BjcwZ4zsduQltIz1cII4RFkIQv37Z4V6jlaXnoDu8OOpjYi/+8/b08xFA
-         gkkA==
+        d=gmail.com; s=20260707; t=1796677155; x=1797281955; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
+        b=tWhNcGvDtK0UF3FRs0O2j9QaS9ZxI5zi6xoGcycAdI8laMLMqPAKqyLs0cifivqjVV
+         XaSGjMjd7tXvUqmUbYNbcq2B7SGdwHZwkrpEiQneGIgzPAc7eRn/v7PF43EmEjCOILd9
+         xelr/UFMH9cw0uDelxMt7VwBU9yLluiEr19y1efHhbPw99TgoCFueb6luHP7jI5GT7sR
+         iPiQ6wZ5Iub3s9PQkP5uKJsMu79Zg6ZF9mS6qShFFB0vSBiNhejvGmCN+FFUFv+lK+Ah
+         axhwEkg4VHfput1CRiLwAK9ywE+fQbsf5sJkYuP084OiFC/2wzf4kgoAu3qqtbnoZPSr
+         s4Wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677143; x=1797281943;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
-        b=Rb8z955VE+bm6cH7aC8F9VD+gsEDxS6K5yeH/Ar9j62zXTmx9emUi92YIz6GmRuaQP
-         ygEKWSZL0Qcz0OqLifY44zQPI4pSRwJVAX2XcD1FbjivCIAmrfDt0ECK9L/A9YVwXeJC
-         G4jDsQjxgGKGVXEKgPZLQe58zGOYzgYewGaSMEqnbVIy/BrKxdcbd/hQkCx+p91lG9N9
-         GbhDTFvZZIn1PF5oYOHBHiW3I1hnZNw/6yAPO64l7M1U/EgScmecXL55aSFlAwnD8J6g
-         rcjnfia41pcDhOqNYgkShe8RN6xWYOgdwMeQCS1y6ZEKwkF0breiPy087XTbpI8qsJEK
-         GfTw==
-X-Forwarded-Encrypted: i=1; AL+hErEP5m8/VpBWSTkdJQkwl/z9AAhBhiThwZ2WJxvUNDSkrVn91z9kHn22tUvn0stEWBBn6sz9iN0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBXuRZEDPVpah3wkPz9oCdkTEPE/aZwvUVa+dhJl31hKnyuEwr
-	0XNFUyoSsnoG9xXMYbG8jqsjjHIdl0q8KBB2Gej2Hr+AmA2af/Jt3CuY6nlIZUL/F5z2daHeu/Z
-	1mwvi5BClJXfkZM5xiNP0qrRJ4vUMiO0pB+QR08ov
-X-Gm-Gg: AZFdTZc/selXxXzZ3d06SBDbz0dKPetJNeOaa47yu1FD1KmxPIBCE6RwB/CfnjaJnuW
-	LzXGnZ+gy5gbzV7iQAu9mjuKNkfrdR3iEG15h1QDo1sdwOpTVWPPoe59rGdQ/NdKQgEy+yEdagw
-	kD3ykgIJ+dmPm/1N7Fq9RCoQYgMBj2z5C0glAbuKQQ1S9aXljeb3d3tWKtZFv95edXFwMHGp1Mi
-	GBgaF+n0N8j3pJHXue8LuVN9AFGm2+UU+0RDEVFO/ejAC2gKtjIhBGG6qUbqUpJ+Yp/AtC7cKd2
-	AoalVlh0JDrZAgRh6IzjqVHsNyHgcSOIUlpNe7eG0av2Pap7QY1okusiS+HH+fQbRJZCFzbhb1B
-	qI0G4zcl8v+RJQ7CZy2sCf7i46W0yN8MYirZfHHyPpIniB59yVa6svRBrPvKF8qrifgN1
-X-Received: by 2002:a05:6a00:4c13:b0:8c6:37f1:16cb with SMTP id
- d2e1a72fcca58-8e3a07cef35mr411739b3a.47.1796677143116; Mon, 07 Dec 2026
- 12:59:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796677155; x=1797281955;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
+        b=w2aL5fvEnwT+txsMOO74Ez2E48aHDxe7vw/GOIPI7iE8du+qrzxgM262qXDSxV5vgX
+         2w+XxTYSMzvfiotNcC2tpcjBeok/BSkMx6YUKhWLU3LD3rtTgMrIWUNgJGcOVhcyKotk
+         XRPiwrWsYJ3aDoJj6lwH6Zm7tzqYu9QS5k/Z0GQBsGGKtho2PYbSapodLJTQNqmSxvZw
+         fEY1eIg9/VbdQqWjq7sUAUJLvRtx2vtgcWt+VG5dQBEE7TtmUB7OFoI0MeVmlSNnDPDZ
+         Nur3V7Kc8UcdqtgxzCEg9yPnSX69eSE5iOZrZYijqROPfaL581mb9JBx1kJUnjLy1pXt
+         ZR+w==
+X-Gm-Message-State: APuU4Z9HhoPwUcBj9tbl5b6yEBtAjQxIpw2HEwdPjsl+KVhEA4O3ncxt
+	+PmN8+G6nCbZrvaACz0I3kUhFMchkyLvSwWFve84zT/eDJ/0h6OrIKVS
+X-Gm-Gg: AZFdTZcDnwHU7iPqHEnr3QwEnc5NnrEFyVDkvEOfFMb9dNLJrYPx7QfeXcXeH3n3J22
+	ywz8FYgqE6wU0w2N8jdVoXFJklyeIqRjiYt3jEMUS9MLGo22luFVWl9rU/F8UHvrld0sSPW51Av
+	K6rDjqhkYlYPWr9J38HI55EnsaB2BrMffQem+zN7Y48zng97BGgS11qxEO9c0OhjQa/F4eK5XOz
+	4AsA6L0T73nMEX8SHeaojShRqJoUrWZ9k7yjSRabLGQD3zZX89LCSfCDNqZ0thw4KdXzO9JgKP1
+	OuN8Z1kEkD/yVP/WmhwsxcR0iBRPek7d1kGE/eb7xrpzH5eVKPmyyDB8QAExLVYW/+oE2E07ewd
+	pPeXRSrf0zg9prHdyn+E1Q32KlqKxQRK1a+2xbFKiXJccuq9t6AOADwwBBFdXGHuOZoxhyYvZ6+
+	5NiGjbEWnNsAnsHrkriWr8nel05CJAurnSONgIeUdEbgdWezbkV5YS4HrMWwu/CRfA/geP9eKYV
+	djzVTvBPHtUY853KSTzQw2l5ExwRBNfaW+wQ34cAOOuvz8YhDyos0lNLcOBhYXyEWekG5Ayla1b
+	zAOG0NAYRpvT/Ubrnv2aOhUdCYIgIitpxBRMhiKBcPX/K3400FKiDu27rcBBRhQuaiE1Z+5Nr7e
+	Xk3IunvXQN/Nx4T9IYdg0XafdK0uz8uiD7TBKW6VaIDnnjMoNhIGhbyB/GiSVcMy4uqhfPzSWgQ
+	==
+X-Received: by 2002:a05:6a00:90a8:b0:8e1:f4ea:1d7c with SMTP id d2e1a72fcca58-8e1f4ea2c96mr3212295b3a.42.1796677154698;
+        Mon, 07 Dec 2026 12:59:14 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm6602528b3a.31.2026.12.07.12.59.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 12:59:14 -0800 (PST)
+From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+To: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	torvalds@linux-foundation.org,
+	gregkh@linuxfoundation.org,
+	kuba@kernel.org,
+	bhelgaas@google.com,
+	robin.murphy@arm.com,
+	saeedm@nvidia.com,
+	leonro@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+Date: Mon,  7 Dec 2026 20:58:46 +0000
+Message-ID: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,181 +104,319 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
- <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com> <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
-In-Reply-To: <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
-From: Paul Moore <paul@paul-moore.com>
-Date: Mon, 7 Dec 2026 15:58:51 -0500
-X-Gm-Features: Aa3M54pV3H5V0NEvtzLfwkWlIWSsr14EgGz2wLOxpw6LEHhmQDN6b_XEeNHOFQ8
-Message-ID: <CAHC9VhTQmHQ7jaEKzaUG5fAeQNQZaqsxjt=A7OcVUXNqw7enKg@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
-	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
-	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
-	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
-	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
-	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
-	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 8:21=E2=80=AFAM Christian Brauner <brauner@kernel.or=
-g> wrote:
-> On Sun, Dec 06, 2026 at 09:28:57AM -0500, Paul Moore wrote:
-> > On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kerne=
-l.org> wrote:
-> > > On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> > > > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.c=
-om> wrote:
-> > > > > What has been changed then ?  Any context ?
-> > >
-> > > What I objected to last year was that
-> > >
-> > > a) only having lsm support wasn't good enough. We also needed to be a=
-ble
-> > >    to turn this off completely without it.
-> > > b) fds cannot magically disappear or the fd list cut short as this
-> > >    messes up the order. With -EBADF in the slot, an opt-in and a flag
-> > >    the order is fine and it's transparent.
-> > >
-> > > > bpf lsm can do a part of this filtering already:
-> > > >
-> > > >   hook                 runs in  socket types      limit
-> > > >   -------------------  -------  ----------------  -----------------=
--------
-> > > >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of th=
-e skb
-> > > >   file_receive         recvmsg  all               final fput() in r=
-eceiver
-> > > >
-> > > > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> > > > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> > > > unix_stream_sendmsg() has no such hook.
-> > >
-> > > We woulde us it in at a bunch of cases. Two immediate ones that we
-> > > already tried writing:
-> > >
-> > > (1) System services that have to accept fds from unprivileged peers
-> > >     but must never end up holding certain types of files. FUSE files =
-are
-> > >     an obvious example but there's an a lot more.
-> > >
-> > >     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
-> > >     Filtering in recvmsg() doesn't help either because by then the
-> > >     receiver may hold the last reference and has to put it.
-> > >
-> > > (2) Request filtering. A service is sent sockets or pidfds with xattr=
-s
-> > >     set on them and wants to reject the ones for requests it doesn't
-> > >     want to handle based on those xattrs (they can be read locklessly=
-).
-> > >
-> > > sk_filter() is a good place:
-> > >
-> > > * we're in the sender's context
-> > > * we know the receiver
-> > > * the files haven't been queued yet
-> > >
-> > > The crucial part for is that a file we reject is dropped right there =
-and
-> > > never makes it to the receiver otherwise the receiver will be
-> > > responsible for cleaning it up which can be abused for a targeted DOS=
-.
-> > >
-> > > So file_receive() doesn't work for this. socket_sock_rcv_skb throws o=
-ut
-> > > the whole skb so it doesn't work either. We need to be able to filter
-> > > for fds we expect and want.
-> > >
-> > > The receive side has most of the pieces already since we did a lot of
-> > > work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that a=
-n
-> > > LSM denies in recvmsg() keeps its slot and gets the errno instead of
-> > > truncating the array naturally preserving the order and thus allowing
-> > > very targeted drops while leaving the array itself alone.
-> > >
-> > > So what we need is:
-> > >
-> > > * a per-file verdict in sendmsg() for all socket types, after
-> > >   unix_scm_to_skb() and before scm_stat_add():
-> > >   - unix_dgram_sendmsg() next to sk_filter()
-> > >   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fd=
-s
-> > >
-> > > * the file needs to be dropped right in sendmsg(). It can never show =
-up
-> > >   in the receive queue, the inflight accounting of the gc graph
-> > >
-> > > * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
-> > >   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC=
- as
-> > >   that will result in an abort in userspace.
-> > >
-> > > * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them=
- a
-> > >   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
-> > >
-> > > Given that last time there was opposition to the idea of letting lsms
-> > > modify data there's no need to pursue an lsm implementation.
-> >
-> > While removing a portion of the data passed, e.g. dropping a passed
-> > file descriptor, isn't something we want to support in the LSM layer,
-> > but reassigning a file descriptor to a null/dummy/EBADF/etc. file
-> > based on a security configuration is reasonable for a LSM and
-> > something at least two of the LSMs do today; albeit not quite as
-> > needed/described above, but I see no reason why that couldn't be
-> > added.
->
-> Silently dup()ing the file descriptor to /dev/null like selinux does
-> during exec is not enough and it's also a cause for subtle data bugs.
-> The reason selinux can't do this during exec is that it is not ok to
-> just silently lose a file descriptor so dup()-ing to /dev/null is the
-> best shot.
->
-> For SCM_RIGHTS it is the correct behavior though because the caller can
-> learn at _receive time_ what fds were dropped. It must inspect the
-> array. After exec you cannot require a task to re-evaluate it's
-> non-cloexec file descriptors.
->
-> So for SCM_RIGHTS dup()-ing the fd to something else is worse because
-> instead of the other side immediately realizing that a file descriptor
-> didn't get sent it will end up using a file descriptor that is a sink
-> potentially dumping a bunch of important data into /dev/null without
-> ever realizing that.
->
-> So we want to keep the array in tact, inform the other side that fds
-> were dropped and raising -EBADF in the position in the array. If that's
-> acceptable that's great, if not then that's also ok and then we can
-> proceed with a bpf only solution.
+From: Alexei Starovoitov <ast@kernel.org>
 
-I only mentioned the existing AppArmor and SELinux fd dup'ing to show
-that there is precedent for the LSM manipulating the file descriptors.
-As I mentioned, the existing manipulation isn't quite the same as what
-you are describing here, but I still believe there is broad precedent,
-and I don't have a problem supporting that in the LSM.
+The goal is a more secure kernel. Most bugs in a NIC driver should no
+longer crash the kernel or corrupt its memory.
 
-As far as the SCM_RIGHTS fd passing access control is concerned, from
-a LSM perspective it would be preferable if the -EBADF fd substitution
-was done in the socket/SCM code based on a decision made in the LSM
-hook as opposed to the individual LSM hook callbacks being responsible
-for the substitution.  Not only does this ensure a consistent behavior
-for blocking the passing of SCM_RIGHTS fds, it also opens the door to
-granting visibility of the SCM_RIGHTS fds to all the enabled LSMs who
-want it (of course this would require the hook to behave slightly
-differently than the typical fail-fast behavior seen in most hooks).
+bpf_nic is sched_ext for NIC drivers. It is less than 2000 lines of C, it
+is off by default, and it does not change the stack.
 
-However, if there is no general agreement on how to handle the
-rejection of a SCM_RIGHTS fd, e.g. -EBADF, then we would have to move
-that code into the LSMs.  I tend to believe that would not be the best
-approach, but in this particular case it isn't something I feel strong
-enough about to raise an objection.
+A NIC driver handles input from the network and from the card. A driver in
+C can write to all kernel memory. One wrong pointer in it is a crash or a
+security hole. A BPF program cannot write to kernel memory. It keeps its
+rings and buffers in a BPF arena. So make the driver a BPF program:
 
---=20
-paul-moore.com
+  bug in the driver        driver in C              driver in BPF
+  -----------------        -----------              -------------
+  NULL pointer             kernel crash             driver is restarted
+  write past a ring        memory corruption        stays in the arena
+  use after free           memory corruption        stays in the arena
+  frame length too big     memory corruption        frame is dropped
+  wrong DMA address        card can overwrite       IOMMU blocks the card
+                           kernel memory
+  DMA to a buffer that     card can overwrite       IOMMU blocks the card,
+  the kernel has freed     kernel memory            or it hits the arena
+  wrong page refcount      memory corruption        driver has no refcounts
+  endless loop             CPU lockup               driver is restarted
+  ----------------------------------------------------------------------
+  after the bug            reboot                   load the fixed driver,
+                                                    sockets stay open
+
+The kernel keeps the netdev, the skbs, PCI and the IOMMU. The driver
+programs the card:
+
+        sockets, TCP/IP
+              ^
+              | skbs
+              v
+  +-----------------------+  ops: xmit, poll, ..  +-----------------------+
+  | bpf_nic, in C         | --------------------> | NIC driver, in BPF    |
+  |                       |                       |                       |
+  | netdev, NAPI, skbs    | <-------------------- | descriptors, doorbells|
+  | PCI, interrupts, IOMMU|  kfuncs: rx, tx_copy  | setup of the card     |
+  +-----------------------+                       +-----------------------+
+              ^                                               ^
+              | copy or lend frames                           | load, store
+              v                                               v
+  +-----------------------------------------------------------------------+
+  | arena: rings, buffers, state of the driver                            |
+  +-----------------------------------------------------------------------+
+              ^
+              | DMA. The IOMMU maps pages of the arena and nothing else.
+              v
+            card
+
+What each side can reach:
+
+            kernel memory    arena              registers (BAR 0)
+  driver    read only        read and write     with kfuncs
+  card      nothing          mapped pages       -
+
+Send a frame:
+
+  bpf_nic (C)                driver (BPF)               card
+  -----------                ------------               ----
+  check the headers
+  xmit()          ------->   find room in the arena
+  copy the frame  <-------   bpf_nic_tx_copy()
+                             write descriptors
+  tx_flush()      ------->   ring the doorbell  ----->  read the frame
+                                                        from the arena,
+                                                        send it
+  NAPI            <-----------------------------------  interrupt
+  poll()          ------->   read the completion
+                  <-------   bpf_nic_tx_done()
+  free the skb
+
+Receive a frame:
+
+  bpf_nic (C)                driver (BPF)               card
+  -----------                ------------               ----
+                                                        write the frame
+                                                        to the arena
+  NAPI            <-----------------------------------  interrupt
+  poll()          ------->   read the descriptor
+  check the length,  <----   bpf_nic_rx()
+  copy or lend the frame
+                             post a free buffer  ---->  can use the buffer
+  pass the skb to GRO
+
+The kernel copies a small frame into an skb. It lends a large one: the skb
+has a copy of the headers, and its frags point into the arena. The driver
+posts a spare buffer in place of a lent one. If the spare is still lent,
+the kernel copies the frame. So a slow reader never stops a queue.
+
+There is no page_pool, because it assumes a driver without bugs. Such a
+driver has to return each page exactly once. One put too many is a use
+after free, and one too few is a leak. In bpf_nic only the kernel takes and
+drops references to pages. So the whole class of bugs with a wrong refcount
+is gone.
+
+The IOMMU solves another class of bugs: the driver gives a buffer back to
+the kernel, but the card writes to it later. With a driver in C the buffer
+can have a new owner by then, and the kernel crashes. bpf_nic holds a page
+as long as the card can reach it. Late DMA lands in the arena, or is a
+fault in the IOMMU.
+
+The kernel cancels an op that loops for too long, or that touches a page of
+the arena that is not allocated. When an op is cancelled or returns an
+error:
+
+  carrier off -> stop the driver -> reset the card -> start the driver
+
+An update of the bpf_link takes the same path with a new driver. On a 400G
+card under load, traffic stops for 0.8 seconds when the mlx5 driver is
+updated. TCP connections survive, and there is nothing to configure again.
+
+This is the difference to rmmod and insmod of mlx5_core. For the networking
+stack the netdev never goes away:
+
+                           rmmod + insmod       update of a driver in BPF
+                           --------------       -------------------------
+  netdev                   removed, new one     stays, bpf_nic owns it
+  addresses, routes        gone                 stay
+  qdiscs, tc, bond ports   gone                 stay
+  cached routes of TCP     dead                 stay valid
+  driver                   replaced             replaced, with its arena
+  card                     reset                reset
+
+The state of a TCP connection is in the socket: sequence numbers, timers and
+all data that the peer has not acknowledged. The driver has none of it. The
+socket finds its way out by a cached route, and that points to the netdev,
+not to the driver. So for TCP an update is a short loss of packets:
+
+  carrier off -> frames are lost -> carrier on -> TCP retransmits
+
+Frames that were received, but not read yet, stay valid too. The skb holds
+the pages of the old arena.
+
+rmmod does not wait for the users of a netdev. It unregisters the netdev
+while sockets still send through it. They have no route until user space
+has configured the new netdev.
+
+The verifier checks the new driver while the old one still runs. If the new
+one does not start, the old one runs again.
+
+Each driver is built into a binary of its own:
+
+  bpf_nic_igb 0000:01:00.0        # take the card from the driver in C
+  bpf_nic_igb.fixed 0000:01:00.0  # load the fixed driver
+  bpf_nic_igb 0000:01:00.0 off    # give the card back
+
+The driver is trusted not to be malicious. Loading one takes CAP_BPF,
+CAP_PERFMON and CAP_SYS_RAWIO. Some bugs are not contained:
+
+- A driver that drops or damages frames. The kernel does not notice.
+- A driver that posts a buffer while it is lent. The card then overwrites
+  payload that the stack has already checked or authenticated, and a user
+  can read frames of other sockets.
+- PCIe errors that the platform makes fatal.
+- Bugs in bpf_nic itself, less than 2000 lines of C.
+
+The goal is to have bpf_nic and the drivers in BPF in the tree. A driver in
+the tree can also be built into vmlinux, as a light skeleton. Then no extra
+tools or binaries are necessary to run it. That is a follow-up. bpf_nic
+replaces no driver in C.
+
+The series is for bpf-next, since it depends on the recent improvements of
+the verifier. It will be a separate pull request in the merge window.
+
+Questions and answers:
+
+  Is the problem real?     In two years about 2100 fixes went into
+                           drivers/net/ethernet. More than 400 of them
+                           mention a crash, memory corruption or a hang.
+
+  Does it get in the way   No. It has its own directory and its own
+  of anyone?               option in Kconfig, and replaces nothing.
+
+  Why not Rust?            It is not one or the other. Safe Rust prevents
+                           most memory bugs, but a panic still takes the
+                           kernel down, and Rust does not stop an endless
+                           loop or a wrong DMA address. Soon Rust will
+                           compile to BPF, that is work in progress. Then
+                           a driver in Rust gets both.
+
+  Why not VFIO?            It takes the card away from the stack. Here the
+                           sockets, TCP and all tools stay.
+
+  Why not reload a         After an oops a module cannot be reloaded. And
+  module?                  a reload removes the netdev.
+
+  Will vendors ship        A driver has to be GPL, the verifier refuses
+  blobs?                   others.
+
+  Will vendors leave       The ops are not UAPI. A driver out of the tree
+  the tree?                can break in any release.
+
+  Who maintains it?        I and my bots will maintain it.
+
+  Why no page_pool?        It trusts the driver, see above.
+
+There are two drivers. igb is the example, and runs in QEMU. mlx5 shows the
+performance. Both have RSS, checksum offload, TSO and jumbo frames. bpf_nic
+needs x86-64 or arm64, and an IOMMU that isolates the card and remaps
+interrupts.
+
+Native XDP, netpoll, SR-IOV, PTP, RDMA, devlink and PREEMPT_RT are not in
+this series, to keep the driver minimal yet fully usable. XDP as it is now
+is probably not optimal anymore. When the driver itself is BPF, we can do
+better: XDP 2.0, that is integrated with the driver and has access to all
+offloads of the hardware.
+
+mlx5 has run on a VF of a BlueField-3, a 400G card on PCIe Gen5 x16. It ran
+in an arm64 guest with 64K pages, with IPv6 and an MTU of 1500. Other
+setups, a PF too, have run only on a software model. These numbers are from
+a slightly older version, between two VFs of one card, in Gbit/s:
+
+                                           mlx5_core    BPF
+  TCP receive, 1 stream                           54     53
+  TCP receive, 1 stream, hardware GRO            >70      -
+  TCP receive, 1 stream, all frames copied         -     36
+  TCP receive, 32 streams                        245    263
+  TCP receive, 32 streams, all frames copied       -    235
+  TCP send, 1 stream                              53     54
+  TCP send, 32 streams                           291    290
+  TCP send, 1 stream, writes of 500 bytes        8.2    6.9
+  TCP both ways, writes of 3000 bytes            105     89
+  UDP receive, 8 readers, UDP_GRO, 200 bytes      60     56
+  UDP send, 1 flow, 200 bytes                   1.26   1.09
+
+mlx5_core had the IOMMU in passthrough mode. Hardware GRO was off, except
+in the row that names it, since the BPF driver has none. All frames are
+copied when the readers are slow. To receive, the BPF driver uses no more
+cycles than mlx5_core. To send bulk data, it uses 50% to 65% more, mostly
+for the copy.
+
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+
+Alexei Starovoitov (12):
+  net: bpf_nic: Define the interface of NIC drivers in BPF
+  net: bpf_nic: Let a device reach the arena and nothing else
+  net: bpf_nic: Add the netdev and the data path
+  net: bpf_nic: Add the PCI driver
+  net: bpf_nic: Register the struct_ops
+  net: bpf_nic: Add the loader and what drivers share
+  net: bpf_nic: Add a driver for igb
+  selftests/bpf: Load the NIC drivers
+  selftests: drv-net: Test bugs in a NIC driver in BPF
+  net: bpf_nic: mlx5: Bring up the firmware
+  net: bpf_nic: mlx5: Add the queues
+  net: bpf_nic: mlx5: Add steering, RSS and the port
+
+ Documentation/networking/bpf_nic.rst          |  240 ++
+ Documentation/networking/index.rst            |    1 +
+ MAINTAINERS                                   |   10 +
+ drivers/net/Kconfig                           |    2 +
+ drivers/net/Makefile                          |    1 +
+ drivers/net/bpf_nic/Kconfig                   |   15 +
+ drivers/net/bpf_nic/Makefile                  |    6 +
+ drivers/net/bpf_nic/dma.c                     |  170 ++
+ drivers/net/bpf_nic/netdev.c                  |  352 +++
+ drivers/net/bpf_nic/nic.h                     |  113 +
+ drivers/net/bpf_nic/ops.h                     |  154 +
+ drivers/net/bpf_nic/pci.c                     |  336 +++
+ drivers/net/bpf_nic/progs/Makefile            |   42 +
+ drivers/net/bpf_nic/progs/driver.h            |  239 ++
+ drivers/net/bpf_nic/progs/igb.bpf.c           |  564 ++++
+ drivers/net/bpf_nic/progs/load.c              |  181 ++
+ drivers/net/bpf_nic/progs/mlx5.bpf.c          | 2527 +++++++++++++++++
+ drivers/net/bpf_nic/progs/mlx5.h              |  585 ++++
+ drivers/net/bpf_nic/struct_ops.c              |  331 +++
+ drivers/net/bpf_nic/txrx.c                    |  483 ++++
+ tools/testing/selftests/Makefile              |    3 +-
+ tools/testing/selftests/bpf/Makefile.skel     |    9 +-
+ tools/testing/selftests/bpf/config.x86_64     |    2 +
+ .../selftests/bpf/prog_tests/bpf_nic.c        |  100 +
+ .../selftests/bpf/progs/bpf_nic_fail.c        |   46 +
+ .../testing/selftests/bpf/progs/bpf_nic_igb.c |    5 +
+ .../selftests/bpf/progs/bpf_nic_mlx5.c        |    5 +
+ .../selftests/drivers/net/bpf_nic/Makefile    |   27 +
+ .../drivers/net/bpf_nic/bad_probe.bpf.c       |    4 +
+ .../selftests/drivers/net/bpf_nic/bpf_nic.sh  |  355 +++
+ .../selftests/drivers/net/bpf_nic/buggy.bpf.c |  144 +
+ .../selftests/drivers/net/bpf_nic/config      |   15 +
+ .../selftests/drivers/net/bpf_nic/settings    |    1 +
+ 33 files changed, 7066 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/networking/bpf_nic.rst
+ create mode 100644 drivers/net/bpf_nic/Kconfig
+ create mode 100644 drivers/net/bpf_nic/Makefile
+ create mode 100644 drivers/net/bpf_nic/dma.c
+ create mode 100644 drivers/net/bpf_nic/netdev.c
+ create mode 100644 drivers/net/bpf_nic/nic.h
+ create mode 100644 drivers/net/bpf_nic/ops.h
+ create mode 100644 drivers/net/bpf_nic/pci.c
+ create mode 100644 drivers/net/bpf_nic/progs/Makefile
+ create mode 100644 drivers/net/bpf_nic/progs/driver.h
+ create mode 100644 drivers/net/bpf_nic/progs/igb.bpf.c
+ create mode 100644 drivers/net/bpf_nic/progs/load.c
+ create mode 100644 drivers/net/bpf_nic/progs/mlx5.bpf.c
+ create mode 100644 drivers/net/bpf_nic/progs/mlx5.h
+ create mode 100644 drivers/net/bpf_nic/struct_ops.c
+ create mode 100644 drivers/net/bpf_nic/txrx.c
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_nic.c
+ create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_fail.c
+ create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_igb.c
+ create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
+ create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/Makefile
+ create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/bad_probe.bpf.c
+ create mode 100755 tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+ create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/buggy.bpf.c
+ create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/config
+ create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/settings
+
+
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
