@@ -1,71 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633331;
-	b=cHZwm/wLVc7iHxBrGcRlikpoLBKyea9RC4vkManGCjiCoBJPU1dojF65TN4Tn8WFRWgD
-	 0Fx96Wsk21H2teDTN1UqicPfUYCMVRomAGjmEMdlqtG3IN24+T/wFEG/pb0cxK/EdEzZu
-	 kPHxVnVkAZUoiAYGnwefQ4ZB49LyH3nakjyQQCE3a3qPtZfpFt2gtequ8RmkbzTZUbFBP
-	 e2nEPUMXlcjGS9DQ1FgwF+wVpH1u0yqGJFrpK3g76Qo+lauecx5D9W6kDzkpaQXJPhs+K
-	 cE8s1n+zPgQ1ScLJYJdbzWyeOalR0CT12dwt6EMcyqSw2doSoHUiYhXBQZTEZAvRMVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633331;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate-ID:X-purgate-type:X-purgate;
-	bh=yjJJRueXrAoacZJ0PcROqlikbNyNlp4S0/PRFNM+ooY=;
-	b=jGz3ys9vngDMBDB7ZKhHRZwcRlHEJdIvik6paimz4EYdm3A9T+s37GsscxLo/yWeefbV
-	 I8eEM7YrAtFvww2n19lteOeSXFch6DzS5xJSvlm6O1P5OFSlQmKas3eLdHu+v4e1M2hOq
-	 SMHg9MyFDrNWLSSnb2x5Ba/QhzIgI0/JBjXDbY7ufV8SMg7ygKAjETltBuIM3ELiI98Mo
-	 2AVW41lxl7j/g42HQxE0YvMq0xtWnLHAeTuMsknXmgLYo+r3lrIn2yal6bzXJwc+64S9x
-	 DbjsX+H2F+lxpS31wjhP3lLcDEGwATPOZwc4G5CukVD/vbjDW0Ng6MvM5KuWS4UXfpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=idtqYfyP;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796633873;
+	b=y6XLrMCspQ3lJ/Pfy7jPA0gCvnSGzyo81yXHpmcjrEkRHE3aoTgLFQXDBeLbUn/sqSAE
+	 Jcfxkdq6o/5ZnC436k92RpcJq00MfCrE1ukcHoDc33E+X+W84qegdqm+Fsna3yExY/xDM
+	 MnRWhRTbvzaPxd5vEjCWDpPLkBtrpwxXhLDYVx+PmijyQcf2uzAB6yosez37WFjvshYXS
+	 +K4HcX9e8RduzGX7V8AIrWBl4WS4i5iWTJv3zx64BdmCn3wwBjp3HI67P7+i5LGbOf62T
+	 oC+yPznp1bbVPDdmRdhHecU8vAtavyKl2tEGj1FdsmibMuohw/mxII0p6rhmL0OGAUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633873;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
+	b=m8WEYE0XpOhWgacWIBtBXWjE9W5/15hh7n/YvjtOGNdugu/IMrdrFZlR2EGi9ilNvEBQ
+	 b8bkExOULRUlsprZzzfi4xBeZRFCfUbvrleRr729C1Q4xdlEt8fCtNQ2LQkd0nkFGm3H3
+	 sa0mNjwOy25YIbDqY8EnMdsnMOiOQ9xELbxxV5OCezFOs7V26RmwuX4mM4eaGirUdvGfX
+	 Q2ij83vnCzeQqFhw9XoTcr3fSsj2A2qZ4bBsTNmRqJFzhpK76KZ8ML9/6ZXqe3Oji8NZJ
+	 ou30POC/uEycTUfLX1pgtGJmklMNVwuwQnWTQZ9rNOhQdRC2Iz7fNEoTieQ0FWJoPiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VsZ1bmDv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.67
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010067.outbound.protection.outlook.com [52.101.84.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF00606A321;
-	Mon,  7 Dec 2026 08:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF00606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA014606A31D;
+	Mon,  7 Dec 2026 08:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA014606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=idtqYfyP
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6815da45b7=ms@dev.tdt.de>)
-	id 1xaUOs-0000fd-NT; Mon, 07 Dec 2026 09:48:46 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xaUOr-0000dy-U1; Mon, 07 Dec 2026 09:48:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796633324;
-	bh=yjJJRueXrAoacZJ0PcROqlikbNyNlp4S0/PRFNM+ooY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=idtqYfyPsMEsov4uF6UZMbr9bdkSILvmgGZAwrkol0TxjeAYZ4lYJ5U2wOLmByKAa
-	 UNxbkSVr45WxH8GRIfgg/9JtsatGxwoijqjAoVN26TbozQmhHGeGA9qOpJ/juaT+RM
-	 QH8Dm8uVyvOPF4Ym2gqRnhy9mBWvSfN2IENq/74YzZmd1n+Urmhb+CXGAIWkUB3A0W
-	 h779k0HcYwNe6gzKdmpkyycsigkDpnrTSoJto3llTJnONgNTyfO4ooBeYovoamJLQB
-	 TtTwQurivXmZxvvzLy9VH0j383LReV/4ijG2RGQTm6aEtZMlFm0aMfDZ3OgcSMSOPG
-	 CDphY3VzFunfA==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id E2163240047;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id C43B2240045;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id 8FD3E2B657;
-	Mon,  7 Dec 2026 09:48:44 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Date: Mon, 7 Dec 2026 09:48:38 +0100 (CET)
-Subject: [PATCH net v4 1/2] net/x25: re-check x25->neighbour after
- re-acquiring the socket lock
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=VsZ1bmDv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=us6cNBVhSBCRwJl9db/w4I8kEBx7eaRd6P9JFL6v8u7OTRd3Q5u9slzX23c8GmJI4WUVRIVX0weBu4jrNNW22BoHmRswr6RAcoplE0uo6UWStpO76SjG4vzvfwGCx0ezGDaeyJWsJfQBaPUDj2XV5Ogaln6ddr2oaLrt28Cvp/pR5ZIHIt6oGaj0BBaAgZcoqmVFpTvTHyMHiDR12hswRbtlJPLCCywz9ycvE55xzXSSyfVj03E4IopG19mPCEpTtJzc8jgKpGR7LMnEo4iarHtOdTSM8MzchxAGGxVlK74cV27uRgM6+s/tlxBAt5A1ONkE7pxyxW05GWmaxgD5mA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
+ b=YiyJC0fweGqFVx7lPxiYJxDv3YjbGbkxTD3/QO4mrHt8j5XcEUBsLroGqL4jXAfX8/WUDkbTV4n8FEpE8Wd1e8YMXCd6JiGF1X8ujGGwS4zvUac08yVEuKsqIcXWSy7pDbkPtNZp0P5sJ0BXSLSSoF79ugagN+aOIIGFtAivrQhsxa3WgWegrI3EG1zcQySCh8K/92cuW+R3+9C0dHJObdcMy/y1LfFOENtAAK2eJitA/vTSBYrZ1HIS9E2Q1ppfRW2+gseijxULPHP2guCgsQeeSSHCA+0JBxoW/RpAGGOMoPM8766rKa3UrJXdSiNew3zJrm24I+EVIHXNDoHGEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6R7Yh6r75HW1mXL/2F4OJerahL8oWBvbFUH9zJb0Jgw=;
+ b=VsZ1bmDv3xgPOOa/jw1vZxkUctYo7w3jVK+Hi7n50dJjdYMqmlYfGIOpPmVCjDMdsCVWiPSbR3yGgVlhpFx0zojdD4H/SYmKJosV4UdrDFAwTQMqtBsFZhluDln+fS+5UmdW/xkAuzbGvkgakPK9LNwYuo/uHEjK9m6t5Lcx7CO3mDrg/W9wtfG+3zF7zOSs8tjTX14112BeOV600xk6oYVKupiRk3JEbCuCQHQluPVME5aIdJ1YBPOy7wC/Tioq9sMqGaZMhjJxk7sWgZM5vZH8vNey3TFd/Wmd2tg5jsx6eZG2j9OJSwPXThFY8dn1C7+EaX3tUOj+7G5el2elxQ==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by DB8PR04MB6890.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 08:57:48 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 08:57:48 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Yaohan Li <shunsheng1218@gmail.com>
+CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard
+ Cochran <richardcochran@gmail.com>, "imx@lists.linux.dev"
+	<imx@lists.linux.dev>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>
+Subject: RE: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
+ PTP clock is disabled
+Thread-Topic: [PATCH net 1/2] net: fec: ptp: guard PPS enable and adjfine when
+ PTP clock is disabled
+Thread-Index: AQHdhhjIG5Gi5X9z6kaNMgMBOMC36bdRQXVg
+Date: Mon, 7 Dec 2026 08:57:48 +0000
+Message-ID:
+ <AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207070110.2593457-1-shunsheng1218@gmail.com>
+ <20261207070110.2593457-2-shunsheng1218@gmail.com>
+In-Reply-To: <20261207070110.2593457-2-shunsheng1218@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB8PR04MB6890:EE_
+x-ms-publictraffictype: Email
+client-request-id: 036cd30a-f0a1-4cca-a8a2-fdab6897aea8
+request-id: 70b807ea-af9e-4469-62a6-08df54402aec
+x-ms-office365-filtering-correlation-id: 70b807ea-af9e-4469-62a6-08df54402aec
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|19092799006|7416014|23010399003|376014|1800799024|11063799006|4143699003|6133799003|261009223027099003|261021123027099003|261021121427099003|3023799007|22082099003|18002099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ DzkAEdr66tP1iI3PGio+Ofz9hEJzXRQQHa6LOg7/0kM752j8i0p/nCclyBLumw05ImXOU4T6R2fiKTOQegTe3oPnwxc+EC8dhV6xVewEuszoJFFGv7NHMZ3BlORratNRlV+0gxu/K7XFdx3lyTlH5BdrH0Kq7eFBdD7YOftjTT6sFllebmIb0IObK/kmKhsrudo6kX+e7PZB2fRQJkbM5nb65A/rv0yEGbMAVFvIUzrOBDBF6PtOjacLUB3PPQhPk1VYx3/Z4dC/Ey9rmMgb6L2B4vsaEwe2sz9RLq+ELcp+t4faM5CRv+lXurxISEro63BrRRsUsuJVa3XDKTnY3dJHDF40tPSKC1d47o+4nv1yoULih9VR/Mtc9xF7JwrSjzl1iZd+EOOYiPb/kZkNa/xz1u2iCxob/gUEczz5cAoUS+FuNZJykRHlTJWPfmCWkF9BVyf+A2u80MahU6mg3OiLwtM+5gHdmbrdlX55DryAubmVqvCqw/+vLh/qmny9aOEd4Oeg4lwse7DBwiFWe9cbPsb/LYjIqx6N3IdQBjGYMTfNpk/a/WpHEXtNfm8PPKNZoPEXArr13BDvfrHon6g4txHJc97exSJDe/6ZYMqT5TLrK7vmHW6ZIO7YQrmxfZB/2oUApzROBaT4ijEcmw6Cluie6pPbzS7iAYMts7UoXJgLoMDptEOUUf1lmgbY9C0+a5kiqmTbFBjusWNWBQ==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(7416014)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?lSNpXDCfGM2+9c8itlSZ5kTAC0QneRlajpKB4qmIPDrVZxSKeIc0/nxSm/Lc?=
+ =?us-ascii?Q?t5y4t8HMn2xHSDRf0hnQ8FO0pH3vs7QZAjGNylzFMAXSxns73BCh0NvH251y?=
+ =?us-ascii?Q?0gcf57+0/H5C6tCzaT6hyrNCqhqDM152P16lcf2dTbPa0FAL5icYothZ1dyF?=
+ =?us-ascii?Q?QheNOaHSwtblND4Qq/J6pAuMIdzMAyfb3wqP4MuO7k1y6gajVtwwvz3cy5Ku?=
+ =?us-ascii?Q?tfbpLQX5q0qFgfZjvdeyaIm9G7gPogNV2bGh9GbqafbF8dVFvKjgiMoPGb/4?=
+ =?us-ascii?Q?fgxf8Xr8OEDc7zxyvIHgNeeTZFK3SUNcKQsShzrKSODEeqdbR+KzvJ27pdgb?=
+ =?us-ascii?Q?8cO82mzdWKoswgijG98MxKE0xH7lC5WYEzsybhkp9ZIE2b+1Oqq/MMufN+Cr?=
+ =?us-ascii?Q?icYYdGZxHve/twvchJyrppLNCddqlO9TKm3daTGHvROmmsIvNR5SUv5hnEYA?=
+ =?us-ascii?Q?Hp5TeipOdApE4g0yuspZ/2pCW7URxN/0AdPEE1PWJBD/mbSAvO+2FVMMOfai?=
+ =?us-ascii?Q?lCO0Zxr0kP0F9tscBsDdIX/q62eSRpwahdpPBTGoWbKsWv3toVfiKGaxAcUC?=
+ =?us-ascii?Q?ThGpG46kxKLFfM5C3UiF4NfLoJAdYFJCykyzLqNheDl3bVASm/3hKJeEBPCm?=
+ =?us-ascii?Q?874ZT1l7GlSo/cKDLXjMSifuuX3YFhWVNnn3rTSPDoDWzchtYXhpoeJUPJj8?=
+ =?us-ascii?Q?wz4zsOdBr6cL1gF93S6BZuZS+Tve8GgYSCKD1sAPi5pvjb3/rMpkXRb5Ny29?=
+ =?us-ascii?Q?1av8pEKs5fhevMRkvIytUqyGBuU3FOZrfPfQx/i8VpFdapnHTwM2ANQaldeq?=
+ =?us-ascii?Q?UF9Y8GwUYH6A9vT8+93xry7hiYhereU8vV70yjvBVOcZW7YqJmejzy70Acgd?=
+ =?us-ascii?Q?pxdCXhYHEv4EMmZwS7nZMSVOKJnsRwxsF2MOoYWpNIV6slAz/xtxn8bIZXpB?=
+ =?us-ascii?Q?6eiFHb2cPshjXV6AGGZFnvZAGyyuGYm+WbJyPXn5krhMMS1lVD0HWh8jXCRS?=
+ =?us-ascii?Q?wnqgdUF1DNUAOWCCrlnOjyLJQEx4iIxMr2QULpHGbr0lVTelGtmnBCkhEt+b?=
+ =?us-ascii?Q?YGytjWQ78KB6l7VJZDRHTIY9NgcqM78Hj5Qu2u3+4OoIGcGdGWBUB754m69v?=
+ =?us-ascii?Q?IWkBH/AmIQAswwbrl8e8I42muw9lZtpvlYmqp2G2n7dtw5g4MBMdH79DQC9x?=
+ =?us-ascii?Q?F+2UpFCl/sA12XAqKS3fQ6sTLsyPYGSOMQMoCalgdUc+7N0Yu8Vz7gHlkAPB?=
+ =?us-ascii?Q?pgSo2qkbdHS9q+o+dKkJ8dWolcbz5QDMDSDcGqO1F6G/X/e/psopoYDcARq0?=
+ =?us-ascii?Q?L0Rn+2Hs3+9qOJlybznmuMqYTPPmnMf8T/FM8KP76PkuKQUlMhk28OSpXsj2?=
+ =?us-ascii?Q?KXO1cBI3lbGTpRItduxEuiTIuayJBjSbtAHog6n69beUB/YhUhoize99vyeX?=
+ =?us-ascii?Q?LpwW+rrAGdz7Mj//baCXrIUBCpwGPj8bWSJ6N70y+9UWUiONjIig3MMbd71z?=
+ =?us-ascii?Q?S8DXLtZeYst+O2abFynqocXo5OrtZJvlCB236oHoflCQ/ptd0SnU/KjN76Z1?=
+ =?us-ascii?Q?Gh+1gvcMrOBq6Gm/TY1HUM/EAceGABktXzrvCc2rkn161gVMyyfGh0241SjC?=
+ =?us-ascii?Q?z+Lr6t/p6Y/Cp5gikcvhVCy8ulhyVDrmsoedmruFLMjJRyYuZfIOuasyeBKz?=
+ =?us-ascii?Q?8XTNtd3IPvXMUJvnSHmiq080GhvPLNbMyfRlMVFLjZUXN6B+?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,132 +151,118 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de>
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
-	Duoming Zhou <duoming@zju.edu.cn>,
-	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796633324; l=3996;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=kNtturSVft/BDGJVmKrbNpD5/lSWvw9qiZ1VOKBCmRc=;
- b=2x4tBPEtJ7qhm+0682pzwCIzdn7elNzzPL3OH+S6j0jS5ZKFV/aztWD4PZhSppsuVbIYBu4Wt
- aSdYDv1JyPoAoBN+Jc3VrpEHbAnVwxdvBYmfRkVOQy4VmUc3lg/AVZQ
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate-ID: 151534::1796633326-327FA326-3F8C26D2/0/0
-X-purgate-type: clean
-X-purgate: clean
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70b807ea-af9e-4469-62a6-08df54402aec
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 08:57:48.4527
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nxeuXRp3GCZjmASkLUx8X1uNFgW9XfFehhbnbfgW0/zMJQiq3fgfymsqCXu8vh9a9kLNxHuWJodIMEexd3wsXQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6890
 
-x25_sendmsg(), x25_output() and x25_recvmsg() release the socket lock
-while they wait for memory or data, and use x25->neighbour once they
-own the socket again. The call may have been cleared in the meantime:
-x25_disconnect() drops the neighbour reference and sets x25->neighbour
-to NULL, for example when a CLEAR REQUEST from the peer or a link
-failure is processed in softirq context while the socket is not owned.
+> When the interface is down, fec_enet_clk_enable() clears fep->ptp_clk_on
+> and gates the PTP clock before runtime PM gates the IPG and AHB clocks.
+> Accessing ENET/PTP registers while these clocks are off can hang i.MX6SX =
+and
+> i.MX8MQ systems, as noted in commit 91c0d987a978 ("net: fec: ptp:
+> avoid register access when ipg clock is disabled") and commit 6a4d7234ae9=
+a
+> ("net: fec: ptp: avoid register access when ipg clock is disabled").
+>=20
+> fec_ptp_adjfine() and the PTP_CLK_REQ_PPS branch of fec_ptp_enable() stil=
+l
+> touch PTP registers without taking fep->ptp_clk_mutex or checking
+> fep->ptp_clk_on (and fec_ptp_enable_pps() polls FEC_TCSR with interrupts
+> disabled).
+>=20
+> Guard both callbacks with fep->ptp_clk_mutex and fep->ptp_clk_on,
+> matching fec_ptp_gettime(), fec_ptp_settime(), and PTP_CLK_REQ_PEROUT.
+>=20
+> Fixes: 6605b730c061 ("FEC: Add time stamping code and a PTP hardware
+> clock")
+> Fixes: 278d24047891 ("net: fec: ptp: Enable PPS output based on ptp clock=
+")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> ---
+> Compile-tested with W=3D1 on net (x86_64 and arm64).  No physical i.MX FE=
+C
+> hardware is available; verified in x86_64 QEMU (KASAN + lockdep) using
+> fec_ptp.c with mock MMIO and /dev/ptp0 ioctls (unpatched writes
+> FEC_TCSR/FEC_ATIME_* while ptp_clk_on is false; patched returns -
+> EOPNOTSUPP/-EINVAL with zero MMIO writes, including stop/reopen and
+> concurrent clock toggling).
+> Assisted by AI (Claude/Gemini); all code and testing reviewed by the auth=
+or.
+>=20
+>  drivers/net/ethernet/freescale/fec_ptp.c | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c
+> b/drivers/net/ethernet/freescale/fec_ptp.c
+> index 0574a1a187020..22a24c67c5607 100644
+> --- a/drivers/net/ethernet/freescale/fec_ptp.c
+> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
+> @@ -395,6 +395,12 @@ static int fec_ptp_adjfine(struct ptp_clock_info *pt=
+p,
+> long scaled_ppm)
+>         else
+>                 corr_ns =3D fep->ptp_inc + corr_inc;
+>=20
+> +       mutex_lock(&fep->ptp_clk_mutex);
+> +       if (!fep->ptp_clk_on) {
+> +               mutex_unlock(&fep->ptp_clk_mutex);
+> +               return -EINVAL;
+> +       }
+> +
+>         spin_lock_irqsave(&fep->tmreg_lock, flags);
+>=20
+>         tmp =3D readl(fep->hwp + FEC_ATIME_INC) & FEC_T_INC_MASK; @@ -
+> 406,6 +412,7 @@ static int fec_ptp_adjfine(struct ptp_clock_info *ptp, lo=
+ng
+> scaled_ppm)
+>         timecounter_read(&fep->tc);
+>=20
+>         spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+> +       mutex_unlock(&fep->ptp_clk_mutex);
+>=20
+>         return 0;
+>  }
+> @@ -533,9 +540,15 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp=
+,
+>         int ret =3D 0;
+>=20
+>         if (rq->type =3D=3D PTP_CLK_REQ_PPS) {
+> -               fep->reload_period =3D PPS_OUPUT_RELOAD_PERIOD;
+> +               mutex_lock(&fep->ptp_clk_mutex);
+> +               if (!fep->ptp_clk_on) {
+> +                       mutex_unlock(&fep->ptp_clk_mutex);
+> +                       return -EOPNOTSUPP;
+> +               }
+>=20
+> +               fep->reload_period =3D PPS_OUPUT_RELOAD_PERIOD;
+>                 ret =3D fec_ptp_enable_pps(fep, on);
+> +               mutex_unlock(&fep->ptp_clk_mutex);
+>=20
+>                 return ret;
+>         } else if (rq->type =3D=3D PTP_CLK_REQ_PEROUT) {
+> --
+> 2.34.1
 
-sock_alloc_send_skb() only notices this if the disconnect happened
-before its error checks. A disconnect during the allocation, or before
-lock_sock() returns, leads to a NULL pointer dereference when
-x25_sendmsg() builds the packet header or in the fragmentation loop of
-x25_output(). In x25_recvmsg(), x25_disconnect() leaves x25->condition
-alone, so if the receiver was busy, x25_check_rbuf() sends an RR
-through x25_write_internal(), which dereferences x25->neighbour too.
+fec_pps_interrupt() and fec_ptp_pps_perout() have the same problem.
+Could you fix the issue in these two functions based on this series?
 
-Re-check x25->neighbour after lock_sock(): fail with -ENOTCONN in
-x25_sendmsg() and x25_output(), and skip x25_check_rbuf() in
-x25_recvmsg(), which still returns the data it has dequeued. Fragments
-already queued by x25_output() have been purged by x25_disconnect() at
-that point.
+These two functions cannot use mutexes, so I suggest removing all
+ptp_clk_mutex from the driver and replacing them with tmreg_lock,
+as it is a spin_lock.
 
-The x25_sendmsg() and x25_output() cases were also pointed out by the
-netdev AI review of an earlier version of the x25_kill_by_neigh() fix.
-Krystian Kaniewski found the x25_recvmsg() case by code inspection and
-reproduced all three in QEMU without modifying the kernel: a second
-thread owns the socket, stalled in a userfaultfd copy, while sendmsg()
-or recvmsg() waits with the lock dropped, and a CLEAR REQUEST from the
-peer goes to the backlog. Without this patch, KASAN reports a NULL
-pointer dereference in x25_sendmsg(), in x25_output() or, called from
-x25_check_rbuf(), in x25_write_internal(). With it, send() fails with
-ENOTCONN and recv() returns the data.
-
-Fixes: 4becb7ee5b3d ("net/x25: Fix x25_neigh refcnt leak when x25 disconnect")
-Reported-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Closes: https://lore.kernel.org/all/02419845-bab8-4e36-9a98-6830761da1b9@gmail.com/
-Link: https://lore.kernel.org/all/179121364205.434549.10310203820251738113@kernel.org/
-Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Tested-by: Shuai Liu <847807867@qq.com>
-Reviewed-by: Shuai Liu <847807867@qq.com>
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
----
- net/x25/af_x25.c  | 10 +++++++++-
- net/x25/x25_out.c |  6 ++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index 802688d5ad5687850764d0b779c72f039097b3d5..98febf1aa3898711b28d9c624520314a89bfc7cc 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -1174,6 +1174,12 @@ static int x25_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	lock_sock(sk);
- 	if (!skb)
- 		goto out;
-+
-+	/* The call may have been cleared while the socket was unlocked */
-+	rc = -ENOTCONN;
-+	if (!x25->neighbour)
-+		goto out_kfree_skb;
-+
- 	X25_SKB_CB(skb)->flags = msg->msg_flags;
- 
- 	skb_reserve(skb, X25_MAX_L2_LEN + X25_EXT_MIN_LEN);
-@@ -1359,7 +1365,9 @@ static int x25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 		msg->msg_namelen = sizeof(*sx25);
- 	}
- 
--	x25_check_rbuf(sk);
-+	/* The call may have been cleared while the socket was unlocked */
-+	if (x25->neighbour)
-+		x25_check_rbuf(sk);
- 	rc = copied;
- out_free_dgram:
- 	skb_free_datagram(sk, skb);
-diff --git a/net/x25/x25_out.c b/net/x25/x25_out.c
-index f8922b0e23a4f17c1f5f74aa24806a35325e92dd..d237e1bf28f00526868e3bce2e39397773518442 100644
---- a/net/x25/x25_out.c
-+++ b/net/x25/x25_out.c
-@@ -78,6 +78,12 @@ int x25_output(struct sock *sk, struct sk_buff *skb)
- 				return err;
- 			}
- 
-+			/* The call may have been cleared while unlocked */
-+			if (!x25->neighbour) {
-+				kfree_skb(skbn);
-+				return -ENOTCONN;
-+			}
-+
- 			skb_reserve(skbn, frontlen);
- 
- 			len = max_len > skb->len ? skb->len : max_len;
-
--- 
-2.47.3
+clk_prepare_enable(fep->clk_ptp) and clk_disable_unprepare(fep->clk_ptp)
+do not require lock protection because fec_enet_clk_enable() does not have
+concurrency issues when it is called within fec_probe(). When called by oth=
+er
+functions (such as fec_enet_open/close() and fec_suspend/resume()), it is
+protected by the generic RTNL lock.
 
