@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654533;
-	b=jGgb2QayZT1xUE01MWlaIv7Ppb6MQMJRHrtCJgkNBD4a3qYpC1iykAeF8g+1U2EPwPRm
-	 p5eCt7MmvrckIvolfTY0V3s0Tk8uv6AJoPkRdgZGoSypvA5opp25DGgVIZ3uzFXMj7Ae7
-	 WQ/fFNnzzfBAjXtAjqW5wgo+MDTzJOOr7WXQ3GBxW1pSKjvWKxM56EAwmvS+7/ncJQxTp
-	 O+HSOfsBYkEdhmkmZmIC0UzdvzCpuE46rQQsv7c3vzfYqIM29U9rJFH/Wt/sX3ICqaZ/N
-	 ZIaB0Dr4jqoDc60bHbVpAxL6nme2CsBjR6HvtlVDoSVEnvzCMPexzWyCfXji8KwD/hA==
+	t=1796654640;
+	b=oI9cCDzlNmGjUwl38LDXtSCOUj94c116Y/Yhbp+SFY8S/jiK42iJ2/sfbgc1I5GbcvS5
+	 GLjwmuYb7GsAhE690vvgLT/YiQtkEtdPvWUmFdb+8oty8NOPB7Ocb4yxM3lFZl9Vz4zCf
+	 nlOATt3FLJqqsrEgT8vDjkutH3buG0YDizY+X6vEZ3QE+6WXqGKCHdJUT64151Xl/zRZn
+	 NviN27szpgr+xdEyapXk4Vf+oL0YccQsoZLUR59kuL4rVEKyZeAHXgDiBXpwiYAXrzFWq
+	 I7qAas74m3NnzcAcHN9Eb9pFZwaJzsn+Nv4IkMEzvFeVAuNhqh1pKsClbfXwDLQSr1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-	b=dH4dFXgX/o3oakCGfaii+SdpL1JWP4FBGihyPBW0vPndOsiY0N4nawV0SrrhWRQQe+Lr
-	 lI6/M3E/JFiCdcfspLGIfRhgpAVcPZmJAEBnwemfDEVdhPy+8R5t56drWo9eqmVIr9OrX
-	 0LuUp08buFLjUgno6ctlZRFEZIuBQfekt0Ddx/cAMNmMDGJPTXijufelDxCfDhAJ3KBEx
-	 f8ARoo8FgRBlItV2FK2JrCQiyfg6qrhZof5pvIQdM64fpAZaedWSoeu/I62HRNw7s4LdO
-	 zV+1yrfcrlMC69EVUkPnwHRAY8fbEnmy2oIvngkumEAERi1P4T1LpjDywn80vztxSxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654640;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GPEqLCTFdr7aSQuo0jEC1Y6ESOK5X0/QXW9EsHFYsms=;
+	b=sBuEmBU0P+yJFksy/uAnJRYtOfTzcTFN6nrlwRCzfNHk2AZ8pTcbs+Yqy+8NbQJJ/XWu
+	 X0/8RsC4Nc5te+I2eDg/UNPV6gsS2mTiNt6z50v4xL06Fre7kDwQWnRypwC1JcW6TKJzI
+	 lz9bwP6HrKgar8nzHk57vMIxszDa4dxaSCGCdEBc17YJHCaQgaoF/HwrC47OZGkZ73oXr
+	 KoCDT4PNYSX5WFdU3Ij+uVWOYN4G07MpizR3MIt0dIMTRp4OOX+kwWvg/0lwphWqgpzKN
+	 KE0nlyOwlH1sULncgBIluC0oSpAlF4I+QczqZ0OOtoukqg6+DEQTYpvf3awOUXBYWtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JlmZtVAk;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CwZM8ou2;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D219F606A688
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D219F606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C51606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JlmZtVAk
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17b9759d2so45424295ad.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:42:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796654532; x=1797259332; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-        b=JlmZtVAkKJyo9Vy2AhhHhS2oby9D4GB77IL9N6qaNHBAdvusBNQyoWyk8Qn3fqR/Vg
-         U3eE29RgUJuzY4YBF01SwqWRtrFXlEgEucpbFOVVbZ6ZyXvCTJfOkWtEzrQDv7MYm2qH
-         Op3dzELUkmBl5jpzOUz4Ldh+GPH1g8OQ+k9TOBRfYPB8f5vIeLAizYOSE64d0imr7fMu
-         wz78JjfpZAz7aKT//Jg7J5mfewzaAx0dkVfTIyGE4q2EMHp6sTLZxIKSJhqNJddFaFcM
-         Co9txNTafqS93q02A2Xs65ntEn95TF0AsoReXAsD8RjX+WkTPgimTaRuRQjE1+qOQx0v
-         BsJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654532; x=1797259332;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-        b=TdlmVipqnW2buKLthpxXOMuof4PCSzrkH2NChyudfhfz7Hv1E4WxOfD4Kkq8e54+OE
-         lFfYs6fFTB94IFpUIaew72NhX+57aFeX4BHa0bBFz6S16k6+I5QpgpPSxarhN6pJJ+rW
-         9rjikSi+n6k7HUf0P0wSeyB/02m2eo8PDxpwjr7+sDRIQhgB85MdP238WxZ3c+CTr/ed
-         SMrT7O4+bGeEckcYisJ6i1WpNIIkND/YD3tQ6LE23IX7Oj+XVKSLm3GvjKkYq+0cf13V
-         8s/a1mUf8vObykYtxvfOftDYRhNRXTFCGNGIkHQ1wLgVmQ+0qxey9KnkMrOyBV9GHl+O
-         tYng==
-X-Gm-Message-State: AB4q+uG07S4ptZhOCfWV5TaK74JoHOLhkHx+EvPHN3iQFRy9C4xQlXTU
-	LNSOXm/IHIOvrte/wm9jaVBe9Bcvuv65bVRb9WWQ3ZOyiRnHXbNFitRcMoTqI3AmB3ibhcsOnNC
-	wc1iY+Q==
-X-Received: from plblo5.prod.google.com ([2002:a17:903:4345:b0:2e8:bfd5:b889])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:3c68:b0:2ef:e25e:e13c
- with SMTP id d9443c01a7336-2f1b9e789e2mr106013065ad.5.1796654531886; Mon, 07
- Dec 2026 06:42:11 -0800 (PST)
-Date: Mon, 7 Dec 2026 23:42:11 +0900
-In-Reply-To: <20261204054107.96092-2-tavip@google.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CwZM8ou2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=GP
+	EqLCTFdr7aSQuo0jEC1Y6ESOK5X0/QXW9EsHFYsms=; b=CwZM8ou2jAggrJxHxR
+	kVBQ1NKD396030ar6QpoGPmsh92rZEjDJRZxBTje4YhcCqEBj15wXdoidrxayEx3
+	03ipmaQq0lfMzd29G2HX4E6XedPjJ8kemrRaSNJyIfc+bsxJmdDPQGe/uJHhW8I9
+	djbYSVoOi0gZsimP13XUObBqo=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDX3yQAxhZrd+NWNA--.23263S2;
+	Mon, 07 Dec 2026 22:43:13 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: edumazet@kernel.org,
+	kuniyu@google.com,
+	pabeni@redhat.com,
+	willemb@google.com
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	horms@kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH] net: sendmmsg should count messages before copyout
+Date: Mon,  7 Dec 2026 14:43:12 +0000
+Message-Id: <20261207144312.4092480-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,50 +63,87 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204054107.96092-1-tavip@google.com> <20261204054107.96092-2-tavip@google.com>
-Message-ID: <axbDfJb__Kxu53M9@google.com>
-Subject: Re: [PATCH net 1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
-	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
-	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDX3yQAxhZrd+NWNA--.23263S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr47tF4Duw4UAr4fJF47urg_yoW5CrWkpr
+	Z8tFy5Kr1rtFyUZanIgF4IqFyfur1Ikw1UG3yUJw10vwsxJFn3ArW0kr1rtFWUtrn5GrWS
+	v3yqga4YgF4DXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7SdDUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0AISIGsWxgKJ9gAA3m
 
-On Fri, 04 Dec 2026 05:41:05 +0000, Octavian Purdila wrote:
-> In tcp_zerocopy_receive(), zc->recv_skip_hint tracks the remaining unread
-> bytes in the current skb while mapping pages into the user VMA. When the
-> mapping loop finishes because length reached zc->length while at least
-> PAGE_SIZE bytes remain in the current skb, zc->recv_skip_hint still holds
-> those remaining bytes rather than an unmappable skip length.
-> 
-> Because tcp_zc_handle_leftover() runs before zc->recv_skip_hint is
-> cleared for length == zc->length, a caller that supplies a copybuf gets
-> copybuf_len bytes copied out of the next mappable page. That advances
-> copied_seq into the middle of a page frag, forcing subsequent
-> TCP_ZEROCOPY_RECEIVE calls on the same skb to fall back to copying. This
-> commonly triggers when GRO, coalescing, or BIG TCP produces skbs larger
-> than the user's receive mapping buffer.
-> 
-> Skip tcp_zc_handle_leftover() when the requested mapping length was
-> filled and at least PAGE_SIZE bytes remain in the skb, while preserving
-> sub-page tail straggler copying when fewer than PAGE_SIZE bytes remain.
-> 
-> Observed while investigating low TCP receive zerocopy rates in
-> throughput benchmarks with BIG TCP and copybuf enabled, and confirmed
-> via code inspection. Reproduced on an unmodified kernel with a BIG TCP
-> loopback reproducer and the new tcp_zerocopy_receive selftest added in
-> this series, and tested against both as well as tcp_mmap.
-> 
-> Fixes: 18fb76ed5386 ("net-zerocopy: Copy straggler unaligned data for TCP Rx. zerocopy.")
-> Assisted-by: LLM
+Hello,
 
-nit: this tag is obsolete.
+__sys_sendmmsg() increments datagrams only after writing the successful
+message length back to userspace. If that put_user() faults, the datagram has
+already been sent but datagrams remains zero, so the syscall returns -EFAULT.
+The compat and native paths have the same ordering.
 
-> Signed-off-by: Octavian Purdila <tavip@google.com>
+Count the message as soon as ___sys_sendmsg() succeeds, before the output
+writeback. This preserves the sendmmsg() rule that an error is returned only
+when no datagrams were sent.
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+The unprivileged AF_UNIX datagram reproducer places msg_len on a PROT_NONE
+page. On the unmodified kernel, sendmmsg() returns -1/EFAULT while the peer
+receives the datagram. With the patch, it returns 1 and the peer still receives
+the datagram. Writable-output, invalid-input, and invalid-payload controls
+behave as expected. The patched-kernel harness labels the positive case
+NOT_OBSERVED and exits nonzero because its assertion expects the bug; the
+return value and peer receive are the fixed behavior.
+
+The Gist contains the reproducer, initramfs builder, kernel configuration, and
+baseline/patched console output. The staged initramfs was rebuilt and rerun
+after fixing its root-directory permissions; the unprivileged reproducer then
+completed with all controls passing.
+
+HEAD commit:    28a23309c8e40d651faf4cc3cc9b71458a11b987
+git tree:       e278a1c710c228a94d5da930ac0404597987c57e
+source version: Linux 7.4.0-rc5
+architecture:   x86-64
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           QEMU emulator version 6.2.0
+
+Gist: https://gist.github.com/shaos26/781b3e555e8339484c85860a8d2197ca
+PoC: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/26b502efa431555b37c3a9ab1831792a589a46cd/poc.c
+Console output: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/ce97447120eba1b60cb22467229bd2e2b5bfc3ac/console-output.txt
+Kernel config: https://gist.githubusercontent.com/shaos26/781b3e555e8339484c85860a8d2197ca/raw/39b94c93dfe48facdbad39f513506d2df1040007/kernel-config.txt
+
+Thanks,
+Shawn Shao
+
+Fixes: 228e548e6020 ("net: Add sendmmsg socket system call")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+net/socket.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/net/socket.c b/net/socket.c
+index 08658a9b8065d..d54ebcd525523 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -2853,6 +2853,7 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
+ 					     &msg_sys, flags, &used_address, MSG_EOR);
+ 			if (err < 0)
+ 				break;
++			++datagrams;
+ 			err = put_user(err, &compat_entry->msg_len);
+ 			++compat_entry;
+ 		} else {
+@@ -2861,13 +2862,13 @@ int __sys_sendmmsg(int fd, struct mmsghdr __user *mmsg, unsigned int vlen,
+ 					     &msg_sys, flags, &used_address, MSG_EOR);
+ 			if (err < 0)
+ 				break;
++			++datagrams;
+ 			err = put_user(err, &entry->msg_len);
+ 			++entry;
+ 		}
+ 
+ 		if (err)
+ 			break;
+-		++datagrams;
+ 		if (msg_data_left(&msg_sys))
+ 			break;
+ 		cond_resched();
+-- 
+2.34.1
+
