@@ -1,85 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654021;
-	b=jM32Ys6vbU/QbqYzG4x9Obq1Us2hcaf6nDL6RuvN8PK2RONBqFaiVJmFHucgdOTeY1DA
-	 RJokqxhEPLGZHX2v3FIsYhdUhmXMystKXNo0TCVp1kQuSrNzxiQsri3U+X8vi6RjqH5XY
-	 6ULO0JmbholunJXsMPtxEB6YqmEjA2Dgv6L76b96iAj9C6ryd+bCbc+SW0ETVYq8wpG8c
-	 883mmgb+x1udQ+MmiU/wJ79YcfHKJVnI/cRePQnRyxPweCox/ZA7DPyWy1ISXlZGmqrTB
-	 92J6wC8t00xqGJK243YQ+4l/4nP/2x/atUOqlaQJm7C/8Pl0gL4ygGA11hlClvoIWVg==
+	t=1796654076;
+	b=xlzSqelrc4LJkHM4VXqAptkNOlQinoB/zEHgpI3cxTtjFs2ls5wzKDuxln1BACOUIJdu
+	 exXN+wUfjs3EGHuATnuvqNi7XjyWa51XOzApXFg/J4ReVdcVTpTNaM8VB1BBmVLAWXv1o
+	 rHPX35qjPIwzyXp80sKrJRFFdlVTt4HWEuRVlP0w7MuiJTKNKJPseToOQYrES2UJA6cFU
+	 WpL+ClW+kyp5nqkOtqWQszt2bwbD+nGZxYG3Zdeo5bWINtYO+AzQ9oiIVOEY7O2KfTeta
+	 fc9itcNk1WDzhVDSxxtzQbSoV0pXqcdiAqZKG8zUYTebdv+nSAKmr5ZqX9abpBqAP/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CFP8Rtunp4b94pfkGwMwfQfIb/ZCEJ9CUEK2990HNGc=;
-	b=FmJ/Ya9CjrkiZIP87+n7Rs/uHqIWmzK75YhJhvoAB/hrxvVk/9WGR29hKfgj5Doug0rK
-	 D/vAm6IWJZT0WbNw6yvG+eECI1LDhiWVYKSaqMGwuuZycrj461iIr8dXoQEqEaBdIZUxz
-	 Z82P/x5pSxb9otBFOX7Hb8SUWA4/DxFwWU6ReoIq9DduCq7l1qkUecItJRYl3AO69RGbh
-	 liz/qPwpnXHFaMqSQ+U6MEucZ2Fdd/WliwurPq4+tDTqgAtrr5gGKdWjSlAzea1NyqDNI
-	 61I1M4dy3QldYz569XIcoHpPppTh9EbL7/0gW4W2egxF3AKx6PYfOjausM38zR+f6Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654076;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nWq6CjKt4vmp0a5i6kKeTYTiXvHdyK+s083eYzFQJe4=;
+	b=khuqvFiztOQ1+6Uqz6XtbUIL3msmsJvBxKb2DAHw6Gvg4mvwkwZ7qPznT6srD6ylwAVw
+	 SZQj7HrJ//8ROt3XFm6/pjG4dabPMcGOsMQ0cl9yOmnoxGpVyZmC6ZPN5toT3Ld+b07tG
+	 6+b0jEtc+FWqomROhlqNqAmThh3pcCFtCth2I14KZcjIh9/uxgFWr3GHEMqJ5/BcoYhQp
+	 T9HB42efGVhRhWDMY4aYbadAbHeJzkTmc3a5I051kiuIH3dUsPk8rAurf6sUA7BVivot0
+	 vlDjOK4+OElYOtJTaI895DoixZ5EsPnG+BWqOKMdXUN6bZifwnwCp+58OkVPQAlggSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ieee.org;
-	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=WbrrfXqO;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G65AF8CT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K2bFvieS;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4F4606A33D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4F4606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B12C606A321
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B12C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=WbrrfXqO
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-490d838b425so1646268fac.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:33:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G65AF8CT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K2bFvieS
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APqpR1527233
+	for <netdev@vger.kernel.org>; Mon, 7 Dec 2026 14:34:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=nWq6CjKt4vmp0a5i6kKeTYTi
+	XvHdyK+s083eYzFQJe4=; b=G65AF8CTaAJGtnraXJE2IBZQTOqO8r+Pv+rSyvwx
+	oktzO385Z3aPOyHUWbjXUkPwiG9/pHgZcivyej64kGc6nSKGTd3Ogeyon99QP5fa
+	+BfQBFsYUQShkBf7//9XjlBk+mY6u9TiUNwKkhAgsYt3ar3EyVaUGlvUaNKWCTlq
+	Nr1KHoWdWKeppQOwO8KhsgohFvXLzlvwyXXNyhHRvUC7O+mPDVYdx3mgtlByOMVa
+	BqHgc68W8pYyBDux7cwLiRWkDyYSVamQ1pIdV5L4frkRMczPSaDXcrmZ0waJg8n3
+	INe5hOGEk6cR1XX3HB/dAJ6ol/DEhVM91lJ5U9+3ub+llA==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsgxxu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 14:34:34 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9907539aff7so2584090241.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:34:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1796654016; x=1797258816; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CFP8Rtunp4b94pfkGwMwfQfIb/ZCEJ9CUEK2990HNGc=;
-        b=WbrrfXqOdj5L1KKQIbyjuGqaYWotFvXPTQ95dWzxQpZmODvqiCMHNHwHgNIQiH4f5c
-         H/6nfMWIGlhx9tjhEANrm7+vU5/o7MxPz+NrKOSMASWw4eX+JerBpatqSG9gXOq699KT
-         Zg8ewxt96RQgaHoh6O8kgyGtVhSCGf4ohwT5w=
+        d=oss.qualcomm.com; s=google; t=1796654073; x=1797258873; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nWq6CjKt4vmp0a5i6kKeTYTiXvHdyK+s083eYzFQJe4=;
+        b=K2bFvieSxbmDskX+Nxddx0hrnHVjnAUOxre9NZPiHWXL96rA+Su8zU0kd3cfO3osQ5
+         N8HxHsrwzFQgQhx5A6XMDTdCGfKrF+vdOsibwsWCejHZx5Lm4bFqk+uC0XQa1u9oQxum
+         jWiUBwMf8A5Hnrm+diGaAGhKpx8pXnyDmtqPnnXeVe35EEzXbENRTxPz479RaU7BKXYT
+         hWlTxINJDUozrUUA+0yVUe9FjYa/vqzP45rS84SoM+oLY0qdP/Y+pZofySy8raNHFugX
+         DEsQ1d3PMPp+HGe2Nout2VMWjRitecQ0zvxma/YYXD5ze2tD1tdV0qfHtIuqZkn9Z8A+
+         vtJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654016; x=1797258816;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CFP8Rtunp4b94pfkGwMwfQfIb/ZCEJ9CUEK2990HNGc=;
-        b=obXa1iyUXlw7TYtc80iZtjgKl7yw4AGpz3+VqU7lMx6uIDDcpeh9oA7KpU3EhFcVF5
-         JB1c8k97Gde3ec7YgnzjsojL+0LTF1Y9Fq5bSWxwq3O+gvXBO+e2kE8c6qMvHR6lCKPQ
-         PLRPw2lRfsGqNyOTv0E37Z1yn289H5rUj+1NPxeOAj+XFXESv4On3122Z2deY7a4atqD
-         dglDpKoQR+6V7WKVHr8rtxYBJjh+S7vDlcy9E8c3Orf7WxWAtAEH+7MCYQcTlPlkBH/U
-         eWO+m+d9hIhpDaDc9ZfgF52sR43r4VHtWP9Xgqw4+VkambY/ZvHbO+t7ix+Ifvn0V/7M
-         ypWw==
-X-Forwarded-Encrypted: i=1; AL+hErHSJO2Huexv4g6mC2sEhTa5rq+QbXAtCBptrkmRDAe+N41BY9TucmQ8bNvqexPmQeJ8A9qXzpI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3Z//G84Ru9vbzU5x2GAbGZ3gCo6dsx/4WeIoJrWj/RvU/aiYK
-	CiSnsB97Ipu6WIG4FpDUzDwRHwMAZlixBV06yNqzGCLxBbxuGFBU3dX8aS7KNwVQ8g==
-X-Gm-Gg: AZFdTZdUSXH6GSyhYTvrQLB8XPtHg/OztYwJAInIe17ahvtkia727NB0MhGktOdW3GG
-	ydC/HlJY1E0MVXROgq7t34Nxgaabc7FPGa1u5IRIM+g4dJLKC/xSw2RiX8z7+cENSBTj4RY1uRF
-	VGy/9qNyIbUOdf12KE2GvItiC5bBXr3aj1m/zs2krX6kg263JoADej/a3mtZFMaXh3KXp3J7+i8
-	ampaB2b0lO/nLUEQlQDe1UhyFk/pGdd73eICdsobKCVbXT8m6dZJXTJ4uz5u/iey3yCdFl+05+U
-	WLBJIa3DQtEc7tXKnpk0p+mEDC1dWZrhvGAtxbD128ZWvFOmojTNLCbNDX7awOJ5rwURCBcmSxk
-	UFpeUzk3aLgy0rShI46d2cn1T1HNhIrlkb/3gVS2Rj0qrjJ2ez8oEWe0apgO60iF3uqbOjfvIF0
-	BpP4T/ukWtw/YCBIC0K2E5iIFgkGuj8PcEPFA/IUekbMgcFVqUQkqaygWEdnd8Gt69Qu4cATFPO
-	+7oSU4JKAbFom2Ksk+jmJG6FHQK/HHNGwnondmNQ8wW0i502QY2xSx3nCWdfCx1GwMyE8ilB5NR
-	b+SGNyfjRyus9dIyxvdpXbZm0A==
-X-Received: by 2002:a05:6808:10cc:b0:568:e61:dd02 with SMTP id 5614622812f47-57f208207ccmr9611018b6e.43.1796654016056;
-        Mon, 07 Dec 2026 06:33:36 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id 5614622812f47-57f1f664f91sm8002322b6e.5.2026.12.07.06.33.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 06:33:35 -0800 (PST)
-Message-ID: <c01c9748-a7c8-4c24-816d-540095beb7c8@ieee.org>
-Date: Mon, 7 Dec 2026 08:33:34 -0600
+        d=1e100.net; s=20260707; t=1796654073; x=1797258873;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nWq6CjKt4vmp0a5i6kKeTYTiXvHdyK+s083eYzFQJe4=;
+        b=eanDIy7wLwEoRKn0ZaMrH2uBq8FCVPO9VfllYQvU8d+cF8cOvxFpDYpro7iycmv/OY
+         N29pbDA4nDRbNV1bDZTt5L6q0Jbo477rmvVpPmRvKOMn07CRzBnQjVOGHPxEpSSq/TR+
+         NhyYXAi5aLa+bL/n6UpFppBEcNxE5EMosK481zpKQXLqCVnnhUxWnumUI6p6KximnTKf
+         gOC1C6z6P8btDiUgrG7gCo4Mchp0U4ixrXxANkNjk3wLm/QFVfY6C03kW9onE7fpQ5Ti
+         vyEtQ8S2/HD2cS5f+2UNZKHpwflL3XBKykImvm9Vs1PXjnC9hbIYI9rTrugzJ6jb/HjH
+         Mq1w==
+X-Forwarded-Encrypted: i=1; AL+hErHTNtIv17GY5cbiTAnjLTaTTag8jxLzze/h/0w7la3VIlu4LskaB7exlHwR2XwXjZ3Nss9yD7M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBELLzY5QwnDw1mioDueVlopqhegjd0BbZI3HctfsGMpAF8/P4
+	LxA/xcJO7QmW50AkgkvYyDommQ24CArywk0gc1Zkuu4ezeO5P7Lx27z/Jk4lpprm3JZdBJZq9QF
+	OeLy/ruRB/LbQp4C4XJ8L2ld6lAWVoD9+l7oa9nHwmr2E89r9pP51thHC7aM=
+X-Gm-Gg: AZFdTZfAlyiV+Vpv9FeXPF3DjsNI78bDFv02/c93sW25TJ+vcQTLru9vLwAtkfIvlT5
+	DGtXN6zIXixJojTUelY9X/zWAkn0Q5mZzhY+nO5ATaD7bpy2xKiruJGGPqU8EfjtVqzbXik0Xw9
+	F/D4UdYHti2LgwCsbBvSIuPJikd/62xfkFn1shsOGqbbFlsZrgeGAFT2ji6Da9+7le97t1kiQ4L
+	UDbBjjGZ1+ITMu2MCc39yui5ZNmb7osA81g7bZQG697m+P7+JrJ+t8fDZQo5Yr1oVlO+ibqXN0m
+	bsXD2byq+jRy4A3TN1gPEupBR0eEdew2WvW/sCrGk5lHa5Z8YP+bpo9R815KGFOh6558J/WlAwI
+	yM/rARsKzZVMYyuDPwfAVWnk5Kke4RjBSdxrD722tZAMG1tMiXU7eUV6QgpwWbQ==
+X-Received: by 2002:a05:6102:8098:b0:7d2:b348:6355 with SMTP id ada2fe7eead31-7daec806b1emr9726846137.23.1796654073344;
+        Mon, 07 Dec 2026 06:34:33 -0800 (PST)
+X-Received: by 2002:a05:6102:8098:b0:7d2:b348:6355 with SMTP id ada2fe7eead31-7daec806b1emr9726809137.23.1796654072511;
+        Mon, 07 Dec 2026 06:34:32 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08a6fsm25173155f8f.56.2026.12.07.06.34.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:34:31 -0800 (PST)
+Date: Mon, 7 Dec 2026 15:34:30 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Suraj Jaiswal <quic_jsuraj@quicinc.com>,
+        Serge Semin <fancer.lancer@gmail.com>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH net 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+Message-ID: <axbD9gec_j6knHb_@lore-desk>
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+ <20261207-safety_fix-v1-2-ff8edc23f44c@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,125 +135,353 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: ipa: ignore BYE for nodes other than the modem's
-To: Murali Krishna <muralikrishna2444b@gmail.com>,
- Alex Elder <elder@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org
-References: <20261207034316.310232-1-muralikrishna2444b@gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@ieee.org>
-In-Reply-To: <20261207034316.310232-1-muralikrishna2444b@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fDpvxXPVbycEq1M9"
+Content-Disposition: inline
+In-Reply-To: <20261207-safety_fix-v1-2-ff8edc23f44c@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0NyBTYWx0ZWRfX/wg8aUNOIJUD
+ QNoVfTqYuqQjIBrPYJqEek0d7n8hH5ts2hM63QmTW6Ea++P1IZL4KYA5cGLUGQZgy2V3HtM3UQ0
+ nXX55VsEVc49j6GE3+/HyfwBVhB7SB8=
+X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b16c3fa cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=sGVZy9uve_VbvAK9J9IA:9 a=CjuIK1q_8ugA:10 a=zrttui6e-pzIgLd-qFgA:9
+ a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-ORIG-GUID: 7ZwG4tBTIKqTONSDtZ1Zr7m67OI1-DN1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0NyBTYWx0ZWRfXw8m0Ovlxije9
+ KpaHisiVC+Nlzn3hEHu+DX2DCEIi/Mj2cfBuDoGsXRafP4OWlYoX2AM8O4/cSVJ81Cj7EF6gFtf
+ IjCAgnZUu09u7MwmnepdpzJaScnLURWNQwtDcWCfDuwSkiaLX+9g3U1bbyhUdp71F99kjQumqdo
+ WkI2dlaxk6z4DeqmBaHjEY0BPSIDu6Kb3vmzMdmFAbP8CYELOntcWr+O1kDKObkOQ9xChmBht7H
+ WbLlEgflKAHaMHhIjTaFo/UijFRzYGrTlUN5y/z974UDgLLpMsOX9QKgGeWGnNQsDPdusAM2jXy
+ AUiJ086+O7DBNzSySlBcjTiDO76agy2JhTVkJ2zwKYOtzMlUmnNjG1lrOmz/Tlm/AZ/+01CYuUY
+ QHy7Kqjmo/n0oW3c1xLc/fBinmk6TQfEKY/9lPYxgDKdGApJRgqQaymIElOSTtcFUkLiSha+b5+
+ A6GSgsb26yEUFAw+Hwg==
+X-Proofpoint-GUID: 7ZwG4tBTIKqTONSDtZ1Zr7m67OI1-DN1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070047
 
-On 12/6/26 9:40 PM, Murali Krishna wrote:
-> When any QRTR node goes away, the name server sends a BYE carrying
-> that node's id to every local server (ctrl_cmd_bye()), and the QMI
-> helpers pass the id to the handle's bye callback. ipa_server_bye()
-> ignores the id and treats every BYE as the modem going away: it clears
-> modem_sq and the modem_ready, indication_requested and indication_sent
-> handshake flags, whichever node the BYE was for.
+--fDpvxXPVbycEq1M9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-That sounds like a problem...  And while your description of the
-consequences in the IPA driver is nice and complete, this alone
-is enough to show that handling it when it isn't talking about
-the modem node going away is a bug worth fixing.
-
-I guess it's enough for me to just state this problem, because
-given this, *whatever* IPA does is erroneous, because it was
-meant only to handle the BYE coming from the modem.
-
-> A BYE for another node is sent whenever another QRTR endpoint is
-> unregistered: for example when another remote processor using GLINK or
-> SMD stops or crashes, when an MHI device's IPCR channel is removed, or
-> when /dev/qrtr-tun is closed after it has carried traffic.
-> 
-> That state is used only by the AP/modem QMI handshake, at boot and
-
-What state?  You're talking about the modem_sq, modem_ready,
-etc. mentioned in the first paragraph?  If so you could make
-it clearer by rearranging this a bit.
-
-(I think your description overall is very good, however.)
-
-I have one more comment below, but I think you can safely
-simplify this patch description.
-
-					-Alex
-
-> after a modem restart. A BYE for another node during the handshake can
-> stall it. If modem_ready is cleared after the INIT_DRIVER response,
-> nothing sets it again until the modem's QMI service reappears, normally
-> when the modem restarts, so ipa_qmi_ready() never calls
-> ipa_modem_start() and the modem network device is not created. A
-> zeroed modem_sq also makes a pending INIT_DRIVER request or
-> INIT_COMPLETE indication fail with -EINVAL. A BYE that arrives after
-> the handshake has no immediate effect: nothing reads this state again
-> before the modem's next restart, which resets it anyway.
-> 
-> Ignore a BYE for any node other than the modem's. Until the modem's
-> QMI service has been seen its node is not known, so keep resetting on
-> any BYE in that case, as before. The only other in-tree bye callback,
-> in the Qualcomm USB audio offload driver, already checks the node.
-> 
-> This was found by an AI code review agent while reviewing a QRTR
-> selftest that closes /dev/qrtr-tun, and confirmed by reading the code.
-> The Sashiko AI review of an earlier, withdrawn IPA patch had noted in
-> passing that ipa_server_bye() ignores its node argument [1]. On a
-> distribution 7.0 kernel, with no kernel change, closing /dev/qrtr-tun
-> after it has carried one frame from a test node delivers a BYE for that
-> node to an unrelated local QRTR server socket, which is the message
-> IPA's QMI server gets; without the frame, no BYE arrives. The IPA reset
-> itself has not been triggered, and the fix is build-tested only (arm64,
-> W=1): I have no IPA hardware. The fix and this message were drafted
-> with an LLM coding assistant and reviewed by me.
-> 
-> Fixes: 530f9216a953 ("soc: qcom: ipa: AP/modem communications")
-> Link: https://lore.kernel.org/178915233401.219967.3094305844336909787@kernel.org [1]
-> Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+> MAC fault HW interrupt is enabled by default at power-on. Stale status
+> accumulated during boot asserts the HW interrupt line before the handler
+> is registered. When the safety IRQ is registered in stmmac_open() on
+> ifconfig up, the IRQ fires immediately. On a PREEMPT_RT system, ifconfig
+> is preempted continuously, leading to RCU stalls and a watchdog crash.
+>=20
+> Rework dwxgmac3_safety_feat_config() to mask all FuSa interrupt
+> enables and drain stale status registers when called with a zeroed
+> safety_cfg. Add such a call at the end of stmmac_hw_setup() before
+> request_irq(). When called with NULL (existing call in
+> stmmac_safety_feat_configuration() after request_irq), skip
+> disable/drain and re-enable all features directly.
+>=20
+> Rework stmmac_safety_feat_configuration() to support both HW fault
+> interrupt enable and disable. Disable the fault HW interrupt before
+> registering the safety IRQ and enable it back after link UP.
+>=20
+> Fixes: 5c2215167d12 ("net: stmmac: Add driver support for common safety I=
+RQ")
+> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 > ---
->   drivers/net/ipa/ipa_qmi.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-> index d771f3a71f94..17a14de4b802 100644
-> --- a/drivers/net/ipa/ipa_qmi.c
-> +++ b/drivers/net/ipa/ipa_qmi.c
-> @@ -154,6 +154,13 @@ static void ipa_server_bye(struct qmi_handle *qmi, unsigned int node)
->   
->   	ipa_qmi = container_of(qmi, struct ipa_qmi, server_handle);
->   
-> +	/* We get a BYE when any node goes away.  Once the modem's node
-> +	 * is known, ignore those for other nodes.
-> +	 */
-> +	if (ipa_qmi->modem_sq.sq_family == AF_QIPCRTR &&
-
-Is it actually necessary to verify that the family
-field is AF_QIPCRTR?  The existing code assumes it.
-
-Will any messages actually arrive that are *not* that
-family?  If so, this function should ignore all such
-messages (first, separate from your new check for
-matching node).
-
-Please, either:
-- Drop the first part of this if statement if possible
-     or
-- Add a new patch that returns early if the sq_family
-   is not AF_QIPCRTR, then add "this" patch to return
-   early if it is not the modem's sq_node.
-
-
-> +	    node != ipa_qmi->modem_sq.sq_node)
-> +		return;
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  1 +
+>  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    | 86 ++++++++++++++++=
+++----
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 56 ++++++++++----
+>  3 files changed, 115 insertions(+), 28 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
+/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b..b9c185c3bbbf 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -278,6 +278,7 @@
+>  #define XGMAC_MEUIS			BIT(1)
+>  #define XGMAC_MECIS			BIT(0)
+>  #define XGMAC_MTL_ECC_INT_ENABLE	0x000010c8
+> +#define XGMAC_RXFCEIE			BIT(16)
+>  #define XGMAC_RPCEIE			BIT(12)
+>  #define XGMAC_ECEIE			BIT(8)
+>  #define XGMAC_RXCEIE			BIT(4)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index 09194b9d8322..38de6ff94439 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> @@ -839,26 +839,80 @@ static int
+>  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+>  			    struct stmmac_safety_feature_cfg *safety_cfg)
+>  {
+> +	/* all_safety_feats is used when safety_cfg is NULL (enable everything)=
+ */
+> +	struct stmmac_safety_feature_cfg all_safety_feats =3D {
+> +		.tsoee =3D 1,
+> +		.mrxpee =3D 1,
+> +		.mestee =3D 1,
+> +		.mrxee =3D 1,
+> +		.mtxee =3D 1,
+> +		.epsi =3D 1,
+> +		.edpp =3D 1,
+> +		.prtyen =3D 1,
+> +		.tmouten =3D 1,
+> +	};
+>  	u32 value;
+> =20
+>  	if (!asp)
+>  		return -EINVAL;
+> =20
+> -	/* 1. Enable Safety Features */
+> +	if (safety_cfg) {
+> +		/* 1. Mask all safety interrupt sources */
+> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
+> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
 > +
->   	/* The modem client and server go away at the same time */
->   	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
->   
-> 
-> base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+> +		value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
+> +		value &=3D ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
+> +		writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
+> +
+> +		value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+> +		value |=3D XGMAC_DPP_DISABLE;
+> +		writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
+> +
+> +		/* 2. Drain stale status registers */
+> +		readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
 
+in dwxgmac3_handle_mac_err(), in order to clear XGMAC_MAC_DPP_FSM_INT_STATU=
+S,
+we do read() and then write the reg. Is it necessary even here?
+
+> +
+> +		value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> +
+> +		value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+> +
+> +		value =3D readl(ioaddr + XGMAC_DMA_DPP_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_DMA_DPP_INT_STATUS);
+> +
+> +		/* All-zero cfg: disable-only path, return without re-enabling */
+> +		if (!safety_cfg->tsoee && !safety_cfg->mrxpee &&
+> +		    !safety_cfg->mestee && !safety_cfg->mrxee &&
+> +		    !safety_cfg->mtxee && !safety_cfg->prtyen &&
+> +		    !safety_cfg->tmouten && !safety_cfg->edpp &&
+> +		    !safety_cfg->epsi)
+> +			return 0;
+
+should we add this kind of check even for GMAC4/DWMAC5?
+
+> +	} else {
+> +		safety_cfg =3D &all_safety_feats;
+> +	}
+> +
+> +	/* 3. Enable ECC control */
+>  	writel(0x0, ioaddr + XGMAC_MTL_ECC_CONTROL);
+> =20
+> -	/* 2. Enable MTL Safety Interrupts */
+> +	/* 4. Enable MTL Safety Interrupts */
+>  	value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
+> -	value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
+> -	value |=3D XGMAC_ECEIE; /* EST Memory Correctable Error */
+> -	value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error */
+> -	value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error */
+> +	value |=3D XGMAC_RXFCEIE; /* RXF Memory Correctable Error */
+> +	if (safety_cfg->mrxpee)
+> +		value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
+> +	if (safety_cfg->mestee)
+> +		value |=3D XGMAC_ECEIE;  /* EST Memory Correctable Error */
+> +	if (safety_cfg->mrxee)
+> +		value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error */
+> +	if (safety_cfg->mtxee)
+> +		value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error */
+>  	writel(value, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
+> =20
+> -	/* 3. Enable DMA Safety Interrupts */
+> +	/* 5. Enable DMA Safety Interrupts */
+>  	value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+> -	value |=3D XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Error */
+> -	value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
+> +	value |=3D XGMAC_DCEIE;  /* Descriptor Cache Memory Correctable Error */
+> +	if (safety_cfg->tsoee)
+> +		value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
+>  	writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+> =20
+>  	/* 0x4: Only ECC Protection for External Memory feature is
+> @@ -867,16 +921,18 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, u=
+nsigned int asp,
+>  	if (asp =3D=3D 0x4)
+>  		return 0;
+> =20
+> -	/* 4. Enable Parity and Timeout for FSM */
+> +	/* 6. Enable Parity and Timeout for FSM */
+>  	value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
+> -	value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
+> -	value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
+> +	if (safety_cfg->prtyen)
+> +		value |=3D XGMAC_PRTYEN; /* FSM Parity Feature */
+> +	if (safety_cfg->tmouten)
+> +		value |=3D XGMAC_TMOUTEN; /* FSM Timeout Feature */
+>  	writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
+> =20
+> -	/* 5. Enable Data Path Parity Protection */
+> +	/* 7. Enable Data Path Parity Protection */
+>  	value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
+> -	/* already enabled by default, explicit enable it again */
+> -	value &=3D ~XGMAC_DPP_DISABLE;
+> +	if (safety_cfg->edpp)
+> +		value &=3D ~XGMAC_DPP_DISABLE;
+>  	writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
+> =20
+>  	return 0;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index ca4c7fb11b73..86e022cdf6ec 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1086,11 +1086,43 @@ static int stmmac_mac_finish(struct phylink_confi=
+g *config, unsigned int mode,
+>  	return 0;
+>  }
+> =20
+> +static void stmmac_safety_irq_configuration(struct stmmac_priv *priv, bo=
+ol en)
+> +{
+> +	if (priv->sfty_irq > 0 && priv->sfty_irq !=3D priv->dev->irq) {
+> +		if (en)
+> +			enable_irq(priv->sfty_irq);
+> +		else
+> +			disable_irq(priv->sfty_irq);
+> +	}
+> +}
+> +
+> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, b=
+ool en)
+> +{
+> +	if (priv->dma_cap.asp) {
+> +		if (en) {
+> +			netdev_info(priv->dev, "Enabling Safety Features\n");
+> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
+> +						  priv->plat->safety_feat_cfg);
+> +		} else {
+> +			netdev_info(priv->dev, "Disabling Safety Features\n");
+> +			struct stmmac_safety_feature_cfg disable_cfg =3D {};
+> +
+> +			stmmac_safety_feat_config(priv, priv->ioaddr,
+> +						  priv->dma_cap.asp, &disable_cfg);
+> +		}
+> +	} else {
+> +		netdev_info(priv->dev, "No Safety Features support found\n");
+> +	}
+> +}
+> +
+>  static void stmmac_mac_link_down(struct phylink_config *config,
+>  				 unsigned int mode, phy_interface_t interface)
+>  {
+>  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
+> =20
+> +	stmmac_safety_feat_configuration(priv, false);
+> +	stmmac_safety_irq_configuration(priv, false);
+> +
+>  	stmmac_mac_set(priv, priv->ioaddr, false);
+>  	if (priv->dma_cap.eee)
+>  		stmmac_set_eee_pls(priv, priv->hw, false);
+> @@ -1200,6 +1232,9 @@ static void stmmac_mac_link_up(struct phylink_confi=
+g *config,
+> =20
+>  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
+>  		stmmac_hwtstamp_correct_latency(priv, priv);
+> +
+> +	stmmac_safety_irq_configuration(priv, true);
+
+I guess this can run concurrently (without RTNL) with __stmmac_open() and w=
+e can call
+enable_irq() before running request_irq(). Agree?
+
+Regards,
+Lorenzo
+
+> +	stmmac_safety_feat_configuration(priv, true);
+>  }
+> =20
+>  static void stmmac_mac_disable_tx_lpi(struct phylink_config *config)
+> @@ -3705,17 +3740,6 @@ static void stmmac_mtl_configuration(struct stmmac=
+_priv *priv)
+>  		stmmac_mac_config_rss(priv);
+>  }
+> =20
+> -static void stmmac_safety_feat_configuration(struct stmmac_priv *priv)
+> -{
+> -	if (priv->dma_cap.asp) {
+> -		netdev_info(priv->dev, "Enabling Safety Features\n");
+> -		stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
+> -					  priv->plat->safety_feat_cfg);
+> -	} else {
+> -		netdev_info(priv->dev, "No Safety Features support found\n");
+> -	}
+> -}
+> -
+>  /* STM32MP25xx (dwmac v5.3) states "Do not enable time-based scheduling =
+for
+>   * channels on which the TSO feature is enabled." If we have a skb for a
+>   * channel which has TBS enabled, fall back to software GSO.
+> @@ -3787,8 +3811,10 @@ static int stmmac_hw_setup(struct net_device *dev)
+>  			return ret;
+>  	}
+> =20
+> -	/* Initialize Safety Features */
+> -	stmmac_safety_feat_configuration(priv);
+> +	/* Disable and drain FuSa HW before IRQ registration to prevent
+> +	 * a default-enabled safety IRQ storm during request_irq().
+> +	 */
+> +	stmmac_safety_feat_configuration(priv, false);
+> =20
+>  	ret =3D stmmac_rx_ipc(priv, priv->hw);
+>  	if (!ret) {
+> @@ -3993,6 +4019,8 @@ static int stmmac_request_irq_multi_msi(struct net_=
+device *dev)
+>  			irq_err =3D REQ_IRQ_ERR_SFTY;
+>  			goto irq_error;
+>  		}
+> +		/* disable the irq at bootup and only enable at link up */
+> +		stmmac_safety_irq_configuration(priv, false);
+>  	}
+> =20
+>  	/* Request the Safety Feature Correctible Error line in
+> @@ -4130,6 +4158,8 @@ static int stmmac_request_irq_single(struct net_dev=
+ice *dev)
+>  			irq_err =3D REQ_IRQ_ERR_SFTY;
+>  			goto irq_error;
+>  		}
+> +		/* disable the irq at bootup and only enable at link up */
+> +		stmmac_safety_irq_configuration(priv, false);
+>  	}
+> =20
+>  	return 0;
+>=20
+> --=20
+> 2.34.1
+>=20
+>=20
+
+--fDpvxXPVbycEq1M9
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxbD9gAKCRA6cBh0uS2t
+rGkMAP0c1NO9WNlgu3mqkwyn+CiOEJTF6oLSVHTPosTA7wjQBgEA9wXy4QM6rhyi
+qMRimkvO0w14tMdD32Ht89VTgA6uKQg=
+=Eci/
+-----END PGP SIGNATURE-----
+
+--fDpvxXPVbycEq1M9--
