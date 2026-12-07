@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629716;
-	b=wJCd9v+69pxil7DPLSl67UAuU6dGPRr7yTRNBo1zcLTJEDcYs6zEk6pY2/J4W91Se/EK
-	 YiuPnOb2o07nrKwtv75WeVUj0HFasZbmchg1XCB+hQq+A0yUkzvN6XYF2TF0fizZHSvl+
-	 sm7FhoBQ6q2fRwo9uskL1WqkPTjq8QRIGCHOzskTGpM71nFdP6OfXbvsSl+d1WP3EzQD1
-	 DNg9P04b2OnV8lwGbr8OCvKOTykBPsvmv6kaIXAXsgKoFkcZIcQazmSP+6yWMvGHfSIRQ
-	 5WJDrcyFr10QBrEuRU3vv+6shAUSCn/clG4AxIErf8qhQCGB3RVeO8rX4EKJ4q8I/0A==
+	t=1796629718;
+	b=YwUGsd+e8JqHnkE1ZGENJkqz5kdrOagCx6BhalkcCbxqEKrEjV2GV53V+39eHPNoykwW
+	 9O/922O26er65+Mfhjk8s/OkptXUboovO4eziTU0ZGa89brMJ+SnTvu3QE++uQkJJ3HDF
+	 ZIQoSLkaDY1zA65BfnRojRbnlDbvPDLUDdj6HS5Umv61xDS0DG4Q0vNuoFERXGO72/XPs
+	 RREHyQj7Lc5Eb1/eentQQqS0okVI6fqJCU+E/QdKpc4Ga/Qj+1sNmmQA/7naOYVPQ57Fg
+	 tZXokH3kmYKYYyvoiAGeFk5qRJlmCfYufGMNDaYqzFygXM6j5/J77udk/pZXReV2/rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629718;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=vNlDZE8e+b8Tc+GH0NHv0oIeugoTt4KgBo6j1km0zjY=;
-	b=Ocm5B6mW9KqFEraMgnOiuNmm8JL1LSlpEnY2AUobemBTYsOtnKUUN5Ld6WJYgTBxIsTK
-	 0vUXzVJZEcjrCjJbSikNr0kQOo5I3s4u1VMKoqe4aUAK6HcMHlAUMQAGYtMlpaQcRjAmV
-	 vzEZOGmqlXe2bAtfSC57tgcUw17tu48/Cd7drgJDi2sTTmEWAm2ndujdxhouhzF+T7YTk
-	 gjiw9++wYf52RlrxDRZ8CATmTqqQUoYixVMJIl1lqFvPMMzlgejU27OBFUyKTgd8141I0
-	 kIZARu2NdI0grlLI1LMTfgUYm1eNLxkyOfiKyJ77Qg+oguVc8G54g1W182wszkqSCPQ==
+	bh=PC/NsjjcuQFwQsH5VxCLCqvm136EvkptQUmVaSa1tOk=;
+	b=5BLRt3Bxm1fTRXeMCUN54u9LzftdacKTI67B2WPWZrDdEyQ01XSaoyNGkyipoQMY8GDx
+	 HJikov+a2FcB1Za1VXci87iSAEN2fp0b0jtN56vg1YdveorkJaIFAVO7rBmsVlv3OJKgt
+	 NEXt4YPpsDtSHOvtUuBqWil7AjlbNgtaaLgqOc0y9+1ZiPDbpUS+H1xs3yoldpm7parGm
+	 3IpuosGncVYIIGHrgWlMwc8xzNuWVxqve3nZjwD0Xrhw9sjcFxybXjNI/+M86WP1eGT3i
+	 6hdpTkMpoQ1k3LCA/0XzfeWtri6Zzm9vRB/xtpAqH765k11NcuJZO3WsZ2/JZuyp35w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bCw6OSgA;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=IFb37VRJ;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86257606A332;
-	Mon,  7 Dec 2026 07:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86257606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FC0606A33F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 07:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FC0606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bCw6OSgA
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=IFb37VRJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796629715; x=1828165715;
+  t=1796629717; x=1828165717;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=y87Apb+iWLrY+RxwAxFl1YTsZ5bdqCyExS33luTZzJ8=;
-  b=bCw6OSgASgYs8Th+13IuQ2Q15TzjEWyeToFrHgk1AiVX1xj4Lyck5kPr
-   HxlT6Ndcd0e5QWyadVJkE1Qetp4eaGc+sIxlwDaBn0Tb5TmNVRYm/Utq8
-   oGkzxDtt4DjLHBOHMKHLZ2B8Ss8yiLhLHltjk7/NrG6y7fBYyHtTFwFTi
-   YyM8tWpKdB+3wDgEpkXJJREieQOo5KKHDkaD8MP4G26wdoHt4IzaOGeMb
-   vRMM3l7d2Mr02+fCpvFjv6e9RcQwXVwOsLCg0aqwbTC2J3oEPyaT4ZSjz
-   jbanqSMWHdI6Ixq6T+fV+OkDYPN9vQy9/TMSYKYBFtM5aT8+n0eE7qQbe
-   g==;
-X-CSE-ConnectionGUID: LiqwI4uTRC26/FYeftjPJg==
-X-CSE-MsgGUID: IPMNlxsOQ0Oy1/pCakhlPQ==
+  bh=TYcaerzFINlZTZaKR35I+/P2byi8iiDCEiJ/MT3iRTc=;
+  b=IFb37VRJB/eO+uzvU6FXNJV5TZbP0a9MGFKsPSTWZK37BBQHl0YPqmmQ
+   yXKP4/wNcm/StlfsNuwDhYsdwd6G0ELJs98m3Radv5wqQL5xcQhWauJkI
+   CbS7r5SQVr1qmoIYQJI0ArFjWDvakWX0svoX6y3LptqJEBYdsLwmW8Zob
+   qWLQ19sQI+9rgAINAOPARcamwkzIM2Jai4LdzDUTDt5eHUDIpfNw5kIIt
+   8J9OsbofSmpdEoo9DTaRoVu2+pY6gqADuHCXYZ4l5/lpTTXM9byCox0TY
+   dLaiAZNM5Rwj4OBw/rutohkk3JzFWEULyFLnUf6jp0iizM6S8tLVMtayq
+   w==;
+X-CSE-ConnectionGUID: sgfUugKcQxmIik1+GHUZWg==
+X-CSE-MsgGUID: P2atIt/7Tde87TcJ2+YKng==
 X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="66549157"
+   d="scan'208";a="298954901"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:48:35 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 00:48:31 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:48:34 -0700
+ 15.1.2507.58; Mon, 7 Dec 2026 00:48:30 -0700
 Received: from che-ll-i17164.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 00:48:31 -0700
+ 15.1.2507.58 via Frontend Transport; Mon, 7 Dec 2026 00:48:27 -0700
 From: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
 To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
 	<kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
 	<linux@armlinux.org.uk>
 CC: <netdev@vger.kernel.org>, <UNGLinuxDriver@microchip.com>,
 	<Parthiban.Veerasooran@microchip.com>, Parthiban Veerasooran
-	<parthiban.veerasooran@microchip.com>, <stable@vger.kernel.org>
-Subject: [PATCH net-next v5 2/5] net: ethernet: oa_tc6: deliver the PHY interrupt to phylib
-Date: Mon, 7 Dec 2026 13:18:14 +0530
-Message-ID: <20261207074817.735437-3-parthiban.veerasooran@microchip.com>
+	<parthiban.veerasooran@microchip.com>
+Subject: [PATCH net-next v5 1/5] net: phy: microchip_t1s: fix collision detection on PLCA status change
+Date: Mon, 7 Dec 2026 13:18:13 +0530
+Message-ID: <20261207074817.735437-2-parthiban.veerasooran@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
 References: <20261207074817.735437-1-parthiban.veerasooran@microchip.com>
@@ -86,395 +86,380 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-The OA TC6 standard defines PHY interrupt delivery via the SPI status
-register as optional. The PHY has no dedicated interrupt line in that
-case; its interrupt is signalled through the MAC-PHY SPI interface, but
-phy_mac_interrupt() can't make the PHY driver read and acknowledge its
-own status registers. Expose it to phylib instead as a nested virtual
-IRQ, gated by a new OA_TC6_PHY_INT quirk flag for drivers that route
-PHY interrupts in-band.
+Collision detection was only updated on explicit ethtool PLCA changes,
+missing autonomous PLCA-status transitions driven by BEACON presence.
+When PLCA went offline, CDEN stayed disabled, leaving CSMA/CD running
+unprotected.
 
-When set, a nested virtual IRQ is created in oa_tc6_mdiobus_register()
-before mdiobus_register(), and all mii_bus->irq[] entries are populated
-with it so phy_device_create() picks it up regardless of MDIO address.
-Teardown is integrated into oa_tc6_mdiobus_unregister().
+Add lan86xx_config_intr()/lan86xx_handle_interrupt() to track PSTC and
+update CDEN in COL_DET_CTRL0 accordingly, resyncing before unmasking to
+avoid racing a genuine interrupt. CDEN also depends on PRSCTL1's
+autonomous CSMA/CD fallback bit: a missing BEACON only means CSMA/CD is
+active if fallback is enabled. read_status() also resynchronizes CDEN,
+providing a polling-based fallback when the PHY interrupt is
+unavailable. A per-PHY lock serializes COL_DET_CTRL0 access, since
+config_intr() isn't guaranteed to run under phydev->lock while
+handle_interrupt() is.
 
-A custom irq_chip (oa_tc6_phy_irq_chip) implements mask/unmask via
-irq_bus_lock/irq_bus_sync_unlock, writing the mask bit to hardware over
-SPI. The interrupt starts masked (hardware reset default) and is only
-unmasked when phylib requests it, so disabling the nested IRQ actually
-masks the hardware source too, preventing interrupt storms.
+Also fix plca_cfg->enabled being treated as boolean instead of tri-state
+(-1 = "don't change"), which could disable CDEN on an unrelated ethtool
+write.
 
-Dispatch is deferred to a workqueue rather than run synchronously from
-the threaded IRQ: phy_interrupt() takes phydev->lock and PHY
-handle_interrupt() issues synchronous SPI transfers, either of which
-would otherwise stall the single thread pumping every TX/RX data chunk.
-PHYINT is level triggered and stays asserted until acked, so a no-op
-reschedule on an already-pending work item can't lose or duplicate an
-event.
+Wired to LAN867X Rev.C1, C2 and LAN865X Rev.B0/B1. Rev.B1 is
+unsupported/undocumented silicon and stays out of scope. Rev.D0 is
+handled separately (follow-on patch).
 
-Select IRQ_DOMAIN in Kconfig for the irq_domain APIs used here.
-
-Prerequisite for "net: phy: microchip_t1s: fix collision detection on
-PLCA status change" (Fixes: 78341049fbcd) to fully cover the LAN865X
-internal PHY.
-
-Cc: stable@vger.kernel.org # Prerequisite for LAN865X CDEN fix
+Fixes: 78341049fbcd ("net: phy: microchip_t1s: configure collision detection based on PLCA mode")
 Signed-off-by: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>
 ---
- drivers/net/ethernet/Kconfig  |   1 +
- drivers/net/ethernet/oa_tc6.c | 237 ++++++++++++++++++++++++++++++++++
- include/linux/oa_tc6.h        |   3 +
- 3 files changed, 241 insertions(+)
+ drivers/net/phy/microchip_t1s.c | 240 ++++++++++++++++++++++++++++++--
+ 1 file changed, 229 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
-index c2b0161d0bec..9b102a91c36a 100644
---- a/drivers/net/ethernet/Kconfig
-+++ b/drivers/net/ethernet/Kconfig
-@@ -151,6 +151,7 @@ config OA_TC6
- 	tristate "OPEN Alliance TC6 10BASE-T1x MAC-PHY support" if COMPILE_TEST
- 	depends on SPI
- 	select PHYLIB
-+	select IRQ_DOMAIN
- 	help
- 	  This library implements OPEN Alliance TC6 10BASE-T1x MAC-PHY
- 	  Serial Interface protocol for supporting 10BASE-T1x MAC-PHYs.
-diff --git a/drivers/net/ethernet/oa_tc6.c b/drivers/net/ethernet/oa_tc6.c
-index 8e86cfde6d1c..5847dea46b38 100644
---- a/drivers/net/ethernet/oa_tc6.c
-+++ b/drivers/net/ethernet/oa_tc6.c
-@@ -10,6 +10,8 @@
- #include <linux/gpio/consumer.h>
- #include <linux/iopoll.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
-+#include <linux/irqdomain.h>
- #include <linux/mdio.h>
+diff --git a/drivers/net/phy/microchip_t1s.c b/drivers/net/phy/microchip_t1s.c
+index 73c23d311d72..e0ec8b8f6967 100644
+--- a/drivers/net/phy/microchip_t1s.c
++++ b/drivers/net/phy/microchip_t1s.c
+@@ -10,6 +10,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
  #include <linux/phy.h>
- #include <linux/oa_tc6.h>
-@@ -72,6 +74,12 @@ struct oa_tc6 {
- 	struct phy_device *phydev;
- 	struct mii_bus *mdiobus;
- 	struct spi_device *spi;
-+	struct mutex phy_irq_lock; /* Serialises irq_bus_lock/sync_unlock */
-+	bool phy_irq_masked; /* Shadow of OA_TC6_INT_MASK0_PHY_INT_MASK */
-+	bool phy_irq_dispatched; /* Set while PHY IRQ is in flight */
-+	struct irq_domain *phy_irq_domain;
-+	int phy_virq;
-+	struct work_struct phy_irq_work;
- 	struct mutex spi_ctrl_lock; /* Protects spi control transfer */
- 	spinlock_t tx_skb_lock; /* Protects tx skb handling */
- 	void *spi_ctrl_tx_buf;
-@@ -531,6 +539,181 @@ int oa_tc6_mdiobus_write_c45(struct mii_bus *bus, int addr, int devnum,
- }
- EXPORT_SYMBOL_GPL(oa_tc6_mdiobus_write_c45);
++#include "mdio-open-alliance.h"
  
-+static int oa_tc6_phy_irq_unmask_hw(struct oa_tc6 *tc6)
-+{
-+	u32 regval;
-+	int ret;
-+
-+	mutex_lock(&tc6->phy_irq_lock);
-+
-+	if (READ_ONCE(tc6->phy_irq_masked)) {
-+		ret = 0;
-+		goto unlock;
-+	}
-+
-+	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
-+	if (ret)
-+		goto unlock;
-+
-+	regval &= ~OA_TC6_INT_MASK0_PHY_INT_MASK;
-+	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
-+
-+unlock:
-+	mutex_unlock(&tc6->phy_irq_lock);
-+
-+	return ret;
-+}
-+
-+static void oa_tc6_phy_irq_work(struct work_struct *work)
-+{
-+	struct oa_tc6 *tc6 = container_of(work, struct oa_tc6, phy_irq_work);
-+	int ret;
-+
-+	/* Dispatched off the SPI chunk-processing thread so that
-+	 * phy_interrupt() taking phydev->lock and issuing synchronous SPI
-+	 * control transfers from PHY handle_interrupt() cannot stall the single
-+	 * thread pumping TX/RX data chunks.
-+	 */
-+	handle_nested_irq(tc6->phy_virq);
-+
-+	ret = oa_tc6_phy_irq_unmask_hw(tc6);
-+	WRITE_ONCE(tc6->phy_irq_dispatched, false);
-+	if (ret) {
-+		dev_err(&tc6->spi->dev, "Failed to unmask PHY interrupt: %d\n",
-+			ret);
-+		schedule_work(&tc6->phy_irq_work);
-+	}
-+}
-+
-+static int oa_tc6_phy_irq_mask_hw(struct oa_tc6 *tc6)
-+{
-+	u32 regval;
-+	int ret;
-+
-+	mutex_lock(&tc6->phy_irq_lock);
-+
-+	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
-+	if (ret)
-+		goto unlock;
-+
-+	regval |= OA_TC6_INT_MASK0_PHY_INT_MASK;
-+	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
-+
-+unlock:
-+	mutex_unlock(&tc6->phy_irq_lock);
-+
-+	return ret;
-+}
-+
-+static void oa_tc6_phy_irq_mask(struct irq_data *irqd)
-+{
-+	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
-+
-+	WRITE_ONCE(tc6->phy_irq_masked, true);
-+}
-+
-+static void oa_tc6_phy_irq_unmask(struct irq_data *irqd)
-+{
-+	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
-+
-+	WRITE_ONCE(tc6->phy_irq_masked, false);
-+}
-+
-+static void oa_tc6_phy_irq_disable(struct irq_data *irqd)
-+{
-+	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
-+
-+	WRITE_ONCE(tc6->phy_irq_masked, true);
-+}
-+
-+static void oa_tc6_phy_irq_bus_lock(struct irq_data *irqd)
-+{
-+	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
-+
-+	mutex_lock(&tc6->phy_irq_lock);
-+}
-+
-+static void oa_tc6_phy_irq_bus_sync_unlock(struct irq_data *irqd)
-+{
-+	struct oa_tc6 *tc6 = irq_data_get_irq_chip_data(irqd);
-+	u32 regval;
-+	int ret;
-+
-+	ret = oa_tc6_read_register(tc6, OA_TC6_REG_INT_MASK0, &regval);
-+	if (ret) {
-+		dev_err(&tc6->spi->dev, "Failed to read INT_MASK0: %d\n", ret);
-+		goto unlock;
-+	}
-+
-+	if (READ_ONCE(tc6->phy_irq_masked))
-+		regval |= OA_TC6_INT_MASK0_PHY_INT_MASK;
-+	else
-+		regval &= ~OA_TC6_INT_MASK0_PHY_INT_MASK;
-+
-+	ret = oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
-+	if (ret) {
-+		dev_err(&tc6->spi->dev, "Failed to write INT_MASK0: %d\n", ret);
-+		/* Note: on SPI failure, mask state is undefined until next
-+		 * sync. This follows genirq's regmap_irq_sync_unlock() pattern
-+		 * since the callback returns void and has nowhere to propagate
-+		 * errors.
-+		 */
-+	}
-+
-+unlock:
-+	mutex_unlock(&tc6->phy_irq_lock);
-+}
-+
-+static struct irq_chip oa_tc6_phy_irq_chip = {
-+	.name                   = "oa_tc6_phy",
-+	.irq_mask               = oa_tc6_phy_irq_mask,
-+	.irq_unmask             = oa_tc6_phy_irq_unmask,
-+	.irq_disable            = oa_tc6_phy_irq_disable,
-+	.irq_bus_lock           = oa_tc6_phy_irq_bus_lock,
-+	.irq_bus_sync_unlock    = oa_tc6_phy_irq_bus_sync_unlock,
-+};
-+
-+static int oa_tc6_phy_irq_map(struct irq_domain *domain, unsigned int irq,
-+			      irq_hw_number_t hwirq)
-+{
-+	irq_set_chip_data(irq, domain->host_data);
-+	irq_set_chip_and_handler(irq, &oa_tc6_phy_irq_chip, handle_simple_irq);
-+	irq_set_nested_thread(irq, true);
-+	irq_set_noprobe(irq);
-+
-+	return 0;
-+}
-+
-+static const struct irq_domain_ops oa_tc6_phy_irq_domain_ops = {
-+	.map = oa_tc6_phy_irq_map,
-+};
-+
-+static int oa_tc6_phy_irq_setup(struct oa_tc6 *tc6)
-+{
-+	INIT_WORK(&tc6->phy_irq_work, oa_tc6_phy_irq_work);
-+
-+	tc6->phy_irq_domain =
-+		irq_domain_create_linear(NULL, 1,
-+					 &oa_tc6_phy_irq_domain_ops, tc6);
-+	if (!tc6->phy_irq_domain)
-+		return -ENOMEM;
-+
-+	tc6->phy_virq = irq_create_mapping(tc6->phy_irq_domain, 0);
-+	WRITE_ONCE(tc6->phy_irq_masked, true);
-+	if (!tc6->phy_virq) {
-+		irq_domain_remove(tc6->phy_irq_domain);
-+		return -ENOMEM;
-+	}
-+
-+	return 0;
-+}
-+
-+static void oa_tc6_phy_irq_teardown(struct oa_tc6 *tc6)
-+{
-+	irq_dispose_mapping(tc6->phy_virq);
-+	irq_domain_remove(tc6->phy_irq_domain);
-+}
-+
- static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
- {
- 	int ret;
-@@ -562,9 +745,25 @@ static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
- 	snprintf(tc6->mdiobus->id, ARRAY_SIZE(tc6->mdiobus->id), "%s",
- 		 dev_name(&tc6->spi->dev));
+ #define PHY_ID_LAN867X_REVB1 0x0007C162
+ #define PHY_ID_LAN867X_REVC1 0x0007C164
+@@ -18,8 +19,8 @@
+ /* Both Rev.B0 and B1 clause 22 PHYID's are same due to B1 chip limitation */
+ #define PHY_ID_LAN865X_REVB 0x0007C1B3
  
-+	if (tc6->quirk_flags & OA_TC6_PHY_INT) {
-+		ret = oa_tc6_phy_irq_setup(tc6);
-+		if (ret) {
-+			mdiobus_free(tc6->mdiobus);
-+			return ret;
-+		}
-+		/* Populate all irq[] entries before registration so
-+		 * phy_device_create() picks up the virtual IRQ regardless of
-+		 * the PHY's MDIO address.
-+		 */
-+		for (int i = 0; i < PHY_MAX_ADDR; i++)
-+			tc6->mdiobus->irq[i] = tc6->phy_virq;
-+	}
++/* PHY interrupt status 2 register */
+ #define LAN867X_REG_STS2 0x0019
+-
+ #define LAN867x_RESET_COMPLETE_STS BIT(11)
+ 
+ #define LAN865X_REG_CFGPARAM_ADDR 0x00D8
+@@ -27,6 +28,21 @@
+ #define LAN865X_REG_CFGPARAM_CTRL 0x00DA
+ #define LAN865X_REG_STS2 0x0019
+ 
++/* PHY interrupt status 1 register */
++#define LAN86XX_REG_STS1		0x0018
++#define LAN86XX_STS1_PLCA_STS_CHANGED	BIT(11)
 +
- 	ret = mdiobus_register(tc6->mdiobus);
- 	if (ret) {
- 		netdev_err(tc6->netdev, "Could not register MDIO bus\n");
-+		if (tc6->quirk_flags & OA_TC6_PHY_INT)
-+			oa_tc6_phy_irq_teardown(tc6);
- 		mdiobus_free(tc6->mdiobus);
- 		return ret;
- 	}
-@@ -575,6 +774,8 @@ static int oa_tc6_mdiobus_register(struct oa_tc6 *tc6)
- static void oa_tc6_mdiobus_unregister(struct oa_tc6 *tc6)
- {
- 	mdiobus_unregister(tc6->mdiobus);
-+	if (tc6->quirk_flags & OA_TC6_PHY_INT)
-+		oa_tc6_phy_irq_teardown(tc6);
- 	mdiobus_free(tc6->mdiobus);
- }
- 
-@@ -624,6 +825,8 @@ static void oa_tc6_phy_exit(struct oa_tc6 *tc6)
- 	if (tc6->quirk_flags & OA_TC6_BROKEN_PHY)
- 		return;
- 
-+	if (tc6->phy_virq)
-+		cancel_work_sync(&tc6->phy_irq_work);
- 	phy_disconnect(tc6->phydev);
- 	oa_tc6_mdiobus_unregister(tc6);
- }
-@@ -780,7 +983,12 @@ static void oa_tc6_disable_traffic(struct oa_tc6 *tc6)
- 	netif_tx_disable(tc6->netdev);
- 	oa_tc6_drop_tx_skb(tc6, skb);
- 	oa_tc6_free_ongoing_skbs(tc6);
-+	/* Serialize INT_MASK0 write with phylib's mask/unmask to prevent
-+	 * read-modify-write races in oa_tc6_phy_irq_bus_sync_unlock().
-+	 */
-+	mutex_lock(&tc6->phy_irq_lock);
- 	oa_tc6_write_register(tc6, OA_TC6_REG_INT_MASK0, regval);
-+	mutex_unlock(&tc6->phy_irq_lock);
- 	oa_tc6_read_register(tc6, OA_TC6_REG_STATUS0, &regval);
- 	oa_tc6_write_register(tc6, OA_TC6_REG_STATUS0, regval);
- 	dev_err(&tc6->spi->dev, "Device interrupt disabled to avoid interrupt storm");
-@@ -813,6 +1021,34 @@ static int oa_tc6_process_extended_status(struct oa_tc6 *tc6)
- 		return ret;
- 	}
- 
-+	/* Dispatch the PHY interrupt to phylib via the nested virtual IRQ so
-+	 * the PHY driver reads and acknowledges its status. This is deferred
-+	 * to a workqueue rather than dispatched synchronously here, since
-+	 * phy_interrupt() takes phydev->lock and PHY handle_interrupt() issues
-+	 * synchronous SPI control transfers, which would otherwise block this
-+	 * thread.
-+	 *
-+	 * Mask the hardware interrupt immediately to avoid wasting SPI cycles
-+	 * on redundant STATUS0 reads until the worker runs and phylib acks it.
-+	 * PHYINT is level triggered and stays asserted until acked, so every
-+	 * RX chunk footer would re-read STATUS0 until the worker schedules.
-+	 * Gate on phy_virq (the actual resource) rather than just the flag to
-+	 * be self-consistent if OA_TC6_BROKEN_PHY skips initialization.
-+	 */
-+	if (tc6->phy_virq && !READ_ONCE(tc6->phy_irq_masked) &&
-+	    !READ_ONCE(tc6->phy_irq_dispatched) &&
-+	    FIELD_GET(OA_TC6_STATUS0_PHY_INT, value)) {
-+		WRITE_ONCE(tc6->phy_irq_dispatched, true);
-+		ret = oa_tc6_phy_irq_mask_hw(tc6);
-+		if (ret) {
-+			dev_err(&tc6->spi->dev,
-+				"Failed to mask PHY interrupt: %d\n", ret);
-+			WRITE_ONCE(tc6->phy_irq_dispatched, false);
-+		} else {
-+			schedule_work(&tc6->phy_irq_work);
-+		}
-+	}
++/* PHY interrupt mask 1 register */
++#define LAN86XX_REG_IMSK1		0x001C
 +
- 	if (FIELD_GET(OA_TC6_STATUS0_RX_BUFFER_OVERFLOW_ERROR, value)) {
- 		oa_tc6_look_for_new_frame(tc6);
- 		net_err_ratelimited("%s: Receive buffer overflow error\n",
-@@ -1471,6 +1707,7 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
- 	tc6->spi = spi;
- 	tc6->netdev = netdev;
- 	SET_NETDEV_DEV(netdev, &spi->dev);
-+	mutex_init(&tc6->phy_irq_lock);
- 	mutex_init(&tc6->spi_ctrl_lock);
- 	spin_lock_init(&tc6->tx_skb_lock);
- 
-diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
-index 27f652d4920b..1c8cc263c5e5 100644
---- a/include/linux/oa_tc6.h
-+++ b/include/linux/oa_tc6.h
-@@ -30,6 +30,7 @@
- 
- /* Status Register #0 */
- #define OA_TC6_REG_STATUS0			0x0008
-+#define OA_TC6_STATUS0_PHY_INT			BIT(7)
- #define OA_TC6_STATUS0_RESETC			BIT(6)	/* Reset Complete */
- #define OA_TC6_STATUS0_HEADER_ERROR		BIT(5)
- #define OA_TC6_STATUS0_LOSS_OF_FRAME_ERROR	BIT(4)
-@@ -43,6 +44,7 @@
- 
- /* Interrupt Mask Register #0 */
- #define OA_TC6_REG_INT_MASK0				0x000C
-+#define OA_TC6_INT_MASK0_PHY_INT_MASK			BIT(7)
- #define OA_TC6_INT_MASK0_HEADER_ERR_MASK		BIT(5)
- #define OA_TC6_INT_MASK0_LOSS_OF_FRAME_ERR_MASK		BIT(4)
- #define OA_TC6_INT_MASK0_RX_BUFFER_OVERFLOW_ERR_MASK	BIT(3)
-@@ -68,6 +70,7 @@ struct oa_tc6;
- 
- enum oa_tc6_quirk_flag {
- 	OA_TC6_BROKEN_PHY = BIT(0),
-+	OA_TC6_PHY_INT    = BIT(1),
++/* PLCA Reconciliation Sublayer Control 1 Register (PRSCTL1). Bit 10 controls
++ * whether the PHY autonomously falls back to CSMA/CD mode when no BEACON is
++ * observed while PLCA is enabled, versus staying pinned to PLCA mode regardless
++ * of BEACON presence.
++ */
++#define LAN86XX_REG_PRSCTL1               0x0035
++#define PRSCTL1_PLCA_FALLB_TO_CSMACD_EN   BIT(10)
++
+ /* Collision Detector Control 0 Register */
+ #define LAN86XX_REG_COL_DET_CTRL0	0x0087
+ #define COL_DET_CTRL0_ENABLE_BIT_MASK	BIT(15)
+@@ -136,6 +152,29 @@ static const u16 lan867x_revd0_fixup_values[8] = {
+ 	0x001C, 0x0C0B, 0x8C07, 0x9660,
  };
  
- struct oa_tc6_quirks {
++struct lan86xx_priv {
++	/* Serializes CDEN state synchronization. */
++	struct mutex cden_lock;
++};
++
++static int lan86xx_probe(struct phy_device *phydev)
++{
++	struct lan86xx_priv *priv;
++	int ret;
++
++	priv = devm_kzalloc(&phydev->mdio.dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	ret = devm_mutex_init(&phydev->mdio.dev, &priv->cden_lock);
++	if (ret)
++		return ret;
++
++	phydev->priv = priv;
++
++	return 0;
++}
++
+ /* Pulled from AN1760 describing 'indirect read'
+  *
+  * write_register(0x4, 0x00D8, addr)
+@@ -430,6 +469,60 @@ static int lan867x_revd0_link_active_selection(struct phy_device *phydev,
+ 			     LAN867X_REG_LINK_STATUS_CTRL, value);
+ }
+ 
++static int lan86xx_fallback_to_csmacd(struct phy_device *phydev)
++{
++	int ret;
++
++	ret = phy_read_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_PRSCTL1);
++	if (ret < 0)
++		return ret;
++
++	return !!(ret & PRSCTL1_PLCA_FALLB_TO_CSMACD_EN);
++}
++
++/* Collision detection must stay disabled while the device is actually operating
++ * in PLCA mode, and enabled while it is actually operating in CSMA/CD.
++ * A missing BEACON (pst == 0) only means the device is running CSMA/CD if
++ * autonomous fallback is enabled (PRSCTL1 bit 10); if fallback is disabled,
++ * the device stays pinned to PLCA mode regardless of BEACON presence,
++ * so collision detection must remain disabled.
++ */
++static int lan86xx_update_cden(struct phy_device *phydev)
++{
++	struct phy_plca_status plca_st;
++	int fallback, plca_en, ret;
++	u16 cden;
++
++	plca_en = phy_read_mmd(phydev, MDIO_MMD_VEND2, MDIO_OATC14_PLCA_CTRL0);
++	if (plca_en < 0)
++		return plca_en;
++
++	fallback = lan86xx_fallback_to_csmacd(phydev);
++	if (fallback < 0)
++		return fallback;
++
++	ret = genphy_c45_plca_get_status(phydev, &plca_st);
++	if (ret < 0)
++		return ret;
++
++	/* PLCA disabled                          -> CDEN enabled
++	 * PLCA enabled + BEACON                  -> CDEN disabled
++	 * PLCA enabled + no BEACON + fallback    -> CDEN enabled
++	 * PLCA enabled + no BEACON + no fallback -> CDEN disabled
++	 */
++	if (!(plca_en & MDIO_OATC14_PLCA_EN))
++		cden = COL_DET_ENABLE;
++	else if (plca_st.pst)
++		cden = COL_DET_DISABLE;
++	else if (fallback)
++		cden = COL_DET_ENABLE;
++	else
++		cden = COL_DET_DISABLE;
++
++	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_COL_DET_CTRL0,
++			      COL_DET_CTRL0_ENABLE_BIT_MASK, cden);
++}
++
+ /* As per LAN8650/1 Rev.B0/B1 AN1760 (Revision F (DS60001760G - June 2024)) and
+  * LAN8670/1/2 Rev.C1/C2 AN1699 (Revision E (DS60001699F - June 2024)), under
+  * normal operation, the device should be operated in PLCA mode. Disabling
+@@ -444,10 +537,14 @@ static int lan867x_revd0_link_active_selection(struct phy_device *phydev,
+ static int lan86xx_plca_set_cfg(struct phy_device *phydev,
+ 				const struct phy_plca_cfg *plca_cfg)
+ {
++	struct lan86xx_priv *priv = phydev->priv;
+ 	int ret;
+ 
+-	/* Link status selection must be configured for LAN8670/1/2 Rev.D0 */
+-	if (phydev->phy_id == PHY_ID_LAN867X_REVD0) {
++	/* Link status selection must be configured for LAN8670/1/2 Rev.D0.
++	 * Only update link status selection if enabled is explicitly specified
++	 * (not -1, which means "don't change").
++	 */
++	if (phydev->phy_id == PHY_ID_LAN867X_REVD0 && plca_cfg->enabled != -1) {
+ 		ret = lan867x_revd0_link_active_selection(phydev,
+ 							  plca_cfg->enabled);
+ 		if (ret)
+@@ -458,14 +555,15 @@ static int lan86xx_plca_set_cfg(struct phy_device *phydev,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (plca_cfg->enabled)
+-		return phy_modify_mmd(phydev, MDIO_MMD_VEND2,
+-				      LAN86XX_REG_COL_DET_CTRL0,
+-				      COL_DET_CTRL0_ENABLE_BIT_MASK,
+-				      COL_DET_DISABLE);
++	if (plca_cfg->enabled != -1) {
++		mutex_lock(&priv->cden_lock);
++		ret = lan86xx_update_cden(phydev);
++		mutex_unlock(&priv->cden_lock);
++		if (ret)
++			return ret;
++	}
+ 
+-	return phy_modify_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_COL_DET_CTRL0,
+-			      COL_DET_CTRL0_ENABLE_BIT_MASK, COL_DET_ENABLE);
++	return 0;
+ }
+ 
+ static int lan867x_revd0_config_init(struct phy_device *phydev)
+@@ -493,6 +591,9 @@ static int lan867x_revd0_config_init(struct phy_device *phydev)
+ 
+ static int lan86xx_read_status(struct phy_device *phydev)
+ {
++	struct lan86xx_priv *priv;
++	int ret;
++
+ 	/* The phy has some limitations, namely:
+ 	 *  - always reports link up
+ 	 *  - only supports 10MBit half duplex
+@@ -503,7 +604,114 @@ static int lan86xx_read_status(struct phy_device *phydev)
+ 	phydev->speed = SPEED_10;
+ 	phydev->autoneg = AUTONEG_DISABLE;
+ 
+-	return 0;
++	/* LAN867X Rev.B1 is unsupported/undocumented silicon (absent from the
++	 * current AN1699 and datasheet) and is kept out of scope for the CDEN
++	 * tracking below.
++	 */
++	if (phydev->phy_id == PHY_ID_LAN867X_REVB1)
++		return 0;
++
++	/* When no PHY interrupt is available, phylib polls read_status().
++	 * Use the PLCA status from that poll to resync CDEN.
++	 */
++	priv = phydev->priv;
++	mutex_lock(&priv->cden_lock);
++	ret = lan86xx_update_cden(phydev);
++	mutex_unlock(&priv->cden_lock);
++	return ret;
++}
++
++/* Read LAN86XX_REG_STS1, which clears the latched status bits on read. */
++static int lan86xx_read_clear_sts1(struct phy_device *phydev)
++{
++	return phy_read_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_STS1);
++}
++
++/* Mask (mask bit = 1) or unmask (mask bit = 0) the given STS1 bits in
++ * IMSK1.
++ */
++static int lan86xx_set_intr_mask(struct phy_device *phydev, u16 mask,
++				 bool enable)
++{
++	if (enable) {
++		/* A mask bit of 0 enables the corresponding interrupt. */
++		return phy_clear_bits_mmd(phydev, MDIO_MMD_VEND2,
++					  LAN86XX_REG_IMSK1, mask);
++	}
++
++	return phy_set_bits_mmd(phydev, MDIO_MMD_VEND2, LAN86XX_REG_IMSK1,
++				mask);
++}
++
++static int lan86xx_config_intr(struct phy_device *phydev)
++{
++	struct lan86xx_priv *priv = phydev->priv;
++	int ret;
++
++	if (phydev->interrupts == PHY_INTERRUPT_ENABLED) {
++		/* Read to clear any pending status before enabling. */
++		ret = lan86xx_read_clear_sts1(phydev);
++		if (ret < 0)
++			return ret;
++
++		/* STS1 may have cleared a PSTC event that occurred while the
++		 * interrupt was masked, so synchronize CDEN with the current
++		 * PLCA state before enabling PSTC.
++		 */
++		mutex_lock(&priv->cden_lock);
++		ret = lan86xx_update_cden(phydev);
++		mutex_unlock(&priv->cden_lock);
++		if (ret)
++			return ret;
++
++		return lan86xx_set_intr_mask(phydev,
++					     LAN86XX_STS1_PLCA_STS_CHANGED,
++					     true);
++	}
++
++	ret = lan86xx_set_intr_mask(phydev, LAN86XX_STS1_PLCA_STS_CHANGED,
++				    false);
++	if (ret)
++		return ret;
++
++	/* Read to clear any pending status after disabling. */
++	ret = lan86xx_read_clear_sts1(phydev);
++	return ret < 0 ? ret : 0;
++}
++
++static irqreturn_t lan86xx_handle_interrupt(struct phy_device *phydev)
++{
++	struct lan86xx_priv *priv = phydev->priv;
++	irqreturn_t ret_irq = IRQ_NONE;
++	int sts1, ret;
++
++	/* Reading the status register clears the latched event bits. */
++	sts1 = lan86xx_read_clear_sts1(phydev);
++	if (sts1 < 0) {
++		phy_error(phydev);
++		return IRQ_NONE;
++	}
++
++	if (sts1 & LAN86XX_STS1_PLCA_STS_CHANGED) {
++		/* AN1760/AN1699: disable collision detection while actually
++		 * operating in PLCA mode; re-enable it only once actually
++		 * operating in CSMA/CD (see lan86xx_update_cden()).
++		 *
++		 * https://www.microchip.com/en-us/application-notes/an1760
++		 * https://www.microchip.com/en-us/application-notes/an1699
++		 */
++		mutex_lock(&priv->cden_lock);
++		ret = lan86xx_update_cden(phydev);
++		mutex_unlock(&priv->cden_lock);
++		if (ret < 0) {
++			phy_error(phydev);
++			return IRQ_NONE;
++		}
++
++		ret_irq = IRQ_HANDLED;
++	}
++
++	return ret_irq;
+ }
+ 
+ static struct phy_driver microchip_t1s_driver[] = {
+@@ -521,8 +729,11 @@ static struct phy_driver microchip_t1s_driver[] = {
+ 		PHY_ID_MATCH_EXACT(PHY_ID_LAN867X_REVC1),
+ 		.name               = "LAN867X Rev.C1",
+ 		.features           = PHY_BASIC_T1S_P2MP_FEATURES,
++		.probe              = lan86xx_probe,
+ 		.config_init        = lan867x_revc_config_init,
+ 		.read_status        = lan86xx_read_status,
++		.config_intr        = lan86xx_config_intr,
++		.handle_interrupt   = lan86xx_handle_interrupt,
+ 		.get_plca_cfg	    = genphy_c45_plca_get_cfg,
+ 		.set_plca_cfg	    = lan86xx_plca_set_cfg,
+ 		.get_plca_status    = genphy_c45_plca_get_status,
+@@ -531,8 +742,11 @@ static struct phy_driver microchip_t1s_driver[] = {
+ 		PHY_ID_MATCH_EXACT(PHY_ID_LAN867X_REVC2),
+ 		.name               = "LAN867X Rev.C2",
+ 		.features           = PHY_BASIC_T1S_P2MP_FEATURES,
++		.probe              = lan86xx_probe,
+ 		.config_init        = lan867x_revc_config_init,
+ 		.read_status        = lan86xx_read_status,
++		.config_intr        = lan86xx_config_intr,
++		.handle_interrupt   = lan86xx_handle_interrupt,
+ 		.get_plca_cfg	    = genphy_c45_plca_get_cfg,
+ 		.set_plca_cfg	    = lan86xx_plca_set_cfg,
+ 		.get_plca_status    = genphy_c45_plca_get_status,
+@@ -541,6 +755,7 @@ static struct phy_driver microchip_t1s_driver[] = {
+ 		PHY_ID_MATCH_EXACT(PHY_ID_LAN867X_REVD0),
+ 		.name               = "LAN867X Rev.D0",
+ 		.features           = PHY_BASIC_T1S_P2MP_FEATURES,
++		.probe              = lan86xx_probe,
+ 		.config_init        = lan867x_revd0_config_init,
+ 		.get_plca_cfg	    = genphy_c45_plca_get_cfg,
+ 		.set_plca_cfg	    = lan86xx_plca_set_cfg,
+@@ -554,8 +769,11 @@ static struct phy_driver microchip_t1s_driver[] = {
+ 		PHY_ID_MATCH_EXACT(PHY_ID_LAN865X_REVB),
+ 		.name               = "LAN865X Rev.B0/B1 Internal Phy",
+ 		.features           = PHY_BASIC_T1S_P2MP_FEATURES,
++		.probe              = lan86xx_probe,
+ 		.config_init        = lan865x_revb_config_init,
+ 		.read_status        = lan86xx_read_status,
++		.config_intr        = lan86xx_config_intr,
++		.handle_interrupt   = lan86xx_handle_interrupt,
+ 		.read_mmd           = genphy_read_mmd_c45,
+ 		.write_mmd          = genphy_write_mmd_c45,
+ 		.get_plca_cfg	    = genphy_c45_plca_get_cfg,
 -- 
 2.43.0
 
