@@ -1,65 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669819;
-	b=nG1KH8/Gl7Gyeunkcb2ICmURhiyY12TmjuqhzW/5r5jcrz8pqJgdWuTuopnGhT5zjvsc
-	 pk6fB71OzQb59rHp0nqe3e/BqUKRALNPFAidCYd/8e1hrKFUPWvNgW3BIb60D9nX8HAej
-	 bx/FqIkcvMkwehFgfB4fIYG5uEnaXyvLztLEPhab5fAIwyMfI2IyCWZ0lQgqYX7PfaGEH
-	 WrBSdJ1/uf88MAOyK7ZAlvwRepR8DLKiHkR1KmOCk/OsSSLJ3TmM0HVXDQ6S0sFIXGv3n
-	 wSg94PsXV94Y9BMLvLFebjtisuwEvMr5e6m+EzbpBRhHkQqXnA65bqGyDyFMjVjbwbg==
+	t=1796670025;
+	b=2FF3M7oJvtqbUU6HuH9l7YElun+IthsMI43SFgkjpDDw5nmTDZFymnDLPgRW1PvtiW5e
+	 ad1DCba2xbaQQ9Gyfn/BncAdASYZ+cxjv+AV+3vPnMGukyLMKtqZhbSD1u5FUk6Bkuddd
+	 QCkBn0LjOsS92NssCl9SG7oFR6lAa/MnjQr64Tyr6cZE76NdgtrKYJ/5Y0nMU7g6MZYlc
+	 8hMx3OLaFOEXcQAboC0R0rE5Jmyms9TlwYkgtKkrtPwDFcm6pGBUfNQIs6+vdNxlGqI1G
+	 JBcJHuCm5t/IGI8OOobKE/XC6iundEpPaTUPplHj+1CbFtgk2lpEMchdENKdLLtNmjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669819;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=75FhW1/KcuUiBKmyi9eDNSr6+9it0NiVpAkq+ixWG6g=;
-	b=RJP//d2ARjSYZAlMW+BHIES+NRLN6W0WMmtdSS6CSI3b/6PeXu0BfzS6RKwjhvl4qPRP
-	 Rgcs/B5NZCRSZaapzDOlc/gZMzGRvUtMLGTYDO7bXPfpdXWLEw6EZLLD/0WcjaALllD9b
-	 +kBJop6aKnc22O5XzSq07fyhwep4ds0Xcxyx2J60OaUyCGhr03CmKBQ6yPYAdOw53YMoa
-	 cwMEPD8zXHhi2crEe1sQa112EhTbBteDWElJcckDfw9SaLecq3GhnEZIpewF9ykQ8N+iv
-	 eyGT5NnOlvAnDAfOK1yGT4gvARwXOQAdjO2ALCGb3FZb6YrB96O/20cbwXGmaRS318g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=nxq42UBGWKnmYtnYoLNFvp+3axsFtBm4sDCS7J6sfP0=;
+	b=h4rwscbdzR3GP99uf6obXtCV2c+XU+tLNhRUgRV70axElJnWX+tmd6xJlXf+zl8EXbSb
+	 u0ayd2IsHF0u2KKEgJfrVZKYkrG9XqHj6aODguoydkAPKDlk5CLWwv3s1M8tKGMeW343v
+	 SnE4DeBJYIAkpmhXG6htCtHQH/v6URCOzXWz9jG7eu1Irj766NDVumVvM8vTDXFrzXPgO
+	 B2VE9zMJWtTLYPnZ7uzE6ZR/63dKwDinEnXbFPUblcm4A1qqPUs5zqw+n5RiTDgP0GgdD
+	 NmGfB3+h3Yq7obYldChBcZzH8nwaqoJJPa/i3sRIXyuBsKoR/6BkybwlLo2xB9bqi8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgKkj2ub;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--eugenehlee.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AhQZk7Su;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE20606A31D;
-	Mon,  7 Dec 2026 18:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3D0606A334
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D3D0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--eugenehlee.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgKkj2ub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A7D1F00A12;
-	Mon,  7 Dec 2026 18:56:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669819;
-	bh=75FhW1/KcuUiBKmyi9eDNSr6+9it0NiVpAkq+ixWG6g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GgKkj2ubqmIG8DpTHQScA3W8N4Xh/ZfxxqbIk6KyOLiI5SGUJGRoJUJ7XGdb40D8m
-	 gpksahEweeZ0pPMnXUzw/89yCmw105jepB9yMRtWO20U8MoR42hv0bQz2IvaXSMRoo
-	 qjd8ccWaprf+0mgPysTxja/CvRC9+xvoxsb8g/5BtmPMsZn44W7iVYrsjN9BgDmwEa
-	 VoSvx37+DzjJRAwbhlTFp2wmv1VZc3LqhXCMzei1zvpyn5SZdeLJqyeewIIzxZEcPF
-	 xmLTMaljhMA4kDdDpAKOIe32q+J+moWaTCuOEx4YBoFj5h/wcdnUAiLTFrJEY2X0Ok
-	 ogGm8LV+fp2nQ==
-Date: Mon, 7 Dec 2026 12:56:57 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Paul Louvel <paul.louvel@bootlin.com>
-Cc: "David S. Miller" <davem@davemloft.net>, devicetree@vger.kernel.org,
-	Miquel Raynal <miquel.raynal@bootlin.com>, netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>, Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Pascal Eberhard <pascal.eberhard@se.com>,
-	Jerry Ray <jerry.ray@microchip.com>,
-	Bo Mellberg <bo.mellberg@se.com>
-Subject: Re: [PATCH net-next 1/3] dt-bindings: net: dsa: lan9303: add
- Microchip LAN9354 compatible
-Message-ID: <179666981670.2454881.4639672462267661265.robh@kernel.org>
-References: <20261126-lan9303-leds-v1-0-a96731317859@bootlin.com>
- <20261126-lan9303-leds-v1-1-a96731317859@bootlin.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AhQZk7Su
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17334f36fso35266175ad.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:00:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796670022; x=1797274822; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nxq42UBGWKnmYtnYoLNFvp+3axsFtBm4sDCS7J6sfP0=;
+        b=AhQZk7SuqGQKRUpOJbGcE6gWxd7lpozcEZIukKl6AvOVr/868R5AsYQB1jbgyGnGFB
+         +5/GMXrtafxbr3et1nsKW5cm0ah3ZnLIWJIluzxfkrf4ddgL8SOHxAjIbIrxp9q/LbbB
+         O84AwETac+NKhwKtKf2Sz4vCeJAVJL+WQ8BN7ljYPnSbPteZZN2hW+LCdflZn5jfsUFr
+         /+8CkU94FWWwXtu80auyWfbL44p0bCKL/ia/skCO6ddcuSjV/1HoiiacnFQmgd/YZdfr
+         ExprCSbFqqIuUMf71Wha6iO+JrWiuO7RqNAeScdADRHYOXlFCfHtUWz0lPvrumTxbxRu
+         u+2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796670022; x=1797274822;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nxq42UBGWKnmYtnYoLNFvp+3axsFtBm4sDCS7J6sfP0=;
+        b=cQONJm9TEMohqy/1rUE2MfhUsfQ+sZbff1JX7mIm2YHgBm1TgwSzy56POpU86xZW8K
+         5KtKkrMx/2zGBpqXPo710g6m9/Q1vsWYIYwlza6xJy37JfDLZcczFABdZz2e/+A5i3TY
+         SsVT8Wqt/UhRCExYakXWvlsp0Mg/ZzKOxPDYByKgJv8kVK3qkkDfRAlRWG1rYuioJBt6
+         VGs8AqYjda06apL5fG71m10Qry5NRLRnQS2hlLF+cvRO7R55kx9mnDiPPOWiWlohM6h+
+         hCnx5l4uc5IwkRoM1ZwYtbkpAooEwPd0Np9AUdYBs6AlU5biJHPUXgApfArZHr52XZf3
+         0DxA==
+X-Gm-Message-State: AB4q+uHj9T4uqFYBv/jhZSRXgB7Xn/gztTcrEMIl6Zvw+U3GiqHeqUFk
+	eWRKmL9vNLwBMTky0XHZ1QfeCp/dO9HzXvxh7u6THpMg5aghk70g0e96eUmeiWaLXzqd+GP8kwK
+	NAWLjhjnWyGaMZBMNgJmueg==
+X-Received: from pjbgd10.prod.google.com ([2002:a17:90b:fca:b0:3b7:e483:45a7])
+ (user=eugenehlee job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2d4e:b0:3ab:5832:72af with SMTP id 98e67ed59e1d1-3b5e0622a67mr9061675a91.32.1796670022399;
+ Mon, 07 Dec 2026 11:00:22 -0800 (PST)
+Date: Mon,  7 Dec 2026 19:00:18 +0000
+In-Reply-To: <179641106575.3146.8858224123043442972@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,26 +76,74 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-lan9303-leds-v1-1-a96731317859@bootlin.com>
+Mime-Version: 1.0
+References: <179641106575.3146.8858224123043442972@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207190018.1027426-1-eugenehlee@google.com>
+Subject: Re: [PATCH net] gve: Move XPS configurations to preserve user settings
+From: Eugene Lee <eugenehlee@google.com>
+To: netdev-bot+sashiko@kernel.org, joshwash@google.com
+Cc: netdev@vger.kernel.org, hramamurthy@google.com, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	jordanrhee@google.com, willemb@google.com, przemyslaw.kitszel@intel.com, 
+	maolson@google.com, nktgrg@google.com, amaan.cheval@gmail.com, 
+	awogbemila@google.com, csully@google.com, eugenehlee@google.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Fri, Dec 4, 2026 at 11:04 AM, <netdev-bot+sashiko@kernel.org> wrote:
+> > Store the CPU affinity mask assigned to each notify block in
+> > gve_setup_notify_blocks() and reuse it when configuring XPS rather than
+> > duplicating the CPU affinity calculation logic.
+>
+> [Severity: Medium]
+> Is this only a de-duplication? The formula removed from
+> gve_tx_add_to_block() does not look at the NUMA node:
+> [...]
+> Could the commit message mention this change in default TX steering?
+> This patch is also tagged Cc: stable. Trees older than d991666b7b699a do
+> not have gve_get_node_mask() or cur_cpu here, so would a backport need a
+> different approach?
 
-On Thu, 26 Nov 2026 15:13:43 +0100, Paul Louvel wrote:
-> The driver has matched "microchip,lan9354-mdio" since commit 13248b975038
-> ("net: dsa: LAN9303: Add basic support for LAN9354"), but the binding only
-> documents the two SMSC compatibles. A board using the LAN9354 therefore
-> fails dtbs_check even though the driver binds.
-> 
-> Add the compatible to the enum and mention the LAN9354 in the title and
-> description.
-> 
-> Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
-> ---
->  Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml | 10 ++++++----
->  1 file changed, 6 insertions(+), 4 deletions(-)
-> 
+Yes, this is not just deduplication. Reusing block->affinity_mask
+allowed default XPS and IRQ affinity to align. I will update the commit
+message in v2. The older stable trees before d991666b7b69 would likely
+need a separate backport.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> > + block->affinity_mask = cpumask_of(cur_cpu);
+> > + irq_set_affinity_and_hint(block->irq, block->affinity_mask);
+>
+> [Severity: Medium]
+> Can block->affinity_mask name an offline CPU here?
+> When priv->numa_node is NUMA_NO_NODE, gve_get_node_mask() returns
+> cpu_all_mask.
 
+Yes, the affinity mask can name an offline CPU here since
+gve_get_node_mask() returns cpu_all_mask. Will fix gve_get_node_mask()
+to use cpu_online_mask instead in v2.
+
+> > if (netif_running(priv->dev)) {
+> > err = gve_adjust_config(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+> > - return err;
+> > + if (err)
+> > + return err;
+>
+> [Severity: Medium]
+> What happens to the XPS mappings for newly added TX queues if
+> gve_adjust_config() fails after gve_queues_start() has already committed
+> the new config?
+> [...]
+> [Severity: Low]
+> Does gve_alloc_notify_blocks() need to clear XPS for the queues it
+> drops when it clamps the TX queue count?
+> [...]
+> Or would it be simpler to defer the offline XPS setup until the queues are
+> actually started?
+
+Yes, the new queues would stay unmapped on a partial failure. I will
+move the gve_set_xps_mapping() call from gve_adjust_queues() to
+gve_queues_start() and track the configured TX queue count in gve_priv
+so resets don't overwrite existing mappings. This also defers offline
+queue count changes until the queues actually start.
+
+pw-bot: cr
