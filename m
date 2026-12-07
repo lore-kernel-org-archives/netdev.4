@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655090;
-	b=waxGOWAjWsVjXJuM+7c+V7DV+14MsrP5tdOu7ZSYtc50qQFRaI1gQpW+phctnnUbJKzm
-	 6IqUFEIIl7KPcFly8f7zIDtVcO8F8yJHw2x2gsTJ9ubBLmPV3HoToe5tc6uE+N8y6PMVr
-	 SrAg0aYhGAPNswKumaHjV269SYsrKG645O3g9sf7oWr6e+N4R6pmL/s8ABuvMy0Ygakpx
-	 NR6+SPA2Yfm5u/NEfRYkHvgiuuKfO+5gPwg9xfnYeds5vEsuGvWEQoqS6IuRj05w8dIP4
-	 9NsqTCw2OKzgjpE4SqDSiDVzHoc70Eg+4X9IFFujOX+SmYAwzGiK9uUDUJJlbDTbrqw==
+	t=1796655119;
+	b=JTUsTApbJtG/7Q+lJtHYJYjivzKBfmJJOllIlOjmMc6Sr0nj3oqPQnEkVnntxxuU0qCO
+	 pxQr5WjTPRuZBmmcGg5yzOPxz9EBvg4FRp9x7SpEJ8apFq4tzlmIbrW3a44xz4pCZiydG
+	 BFSmEOcXiujbO03TGvcEO6o0vWNnXhUEhQ2WUf93IJtRdRq2Jq749ZpDhqU1+kSHWOuMi
+	 I3pVxvKuWoCCzxXxEeZL2yQXiCaFW2pwJbg0zj6KVaX7a+Qo/o7dGokCgDk+4bT4kSynD
+	 FCqVnV/fa2gFje7u3MuQTbIxVIjaIxKIvMVDlQ5Cy1qss1jLj4L6XS7E0/upD3gklrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=bOZF8lTFl+xwBdok0qn/hCaewSxGFDcOFBtxKwQCXxA=;
-	b=HnR+vyEkbxiCd2plx5if2zKyKBiLrg7eWDBlwi/EFNnWNxIxvXQwBsX7Qs9B+gj60mh/
-	 CzyO/SlEx5uK5c+559XGXMpakPB7rjApqAgV1MN1eHaqz74UBzJTJ/MJ8k/zVQ6RNJB4g
-	 ObQ3t6nTejh6qqiH+Xt4MdqqjQ1qboQ+vV4k+bgV1wrkonB4nNud9ZrM07zsqDuXT7zrU
-	 ZgJ2qykS6sy6FxGtb0PNjpMIjBVkYVPPCNwPy3tIAYzAp9lSUHUwbsxOIqlFBWPJw7Dsu
-	 /IfufEEFfdemdXuzaHqYeFo4p1xRgtZeJpT/Bqgm4WkfDcpScw2lB845k1rw4tBf3nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
+	b=xwCmjRn4BuueSxVcGX8ZBuwlaPOaEnhJIN0OkPFLrqALlIFP3WgURDg14z63GIbD8QP5
+	 TzSJ9M9pkLEMzVdf9qfSz5syYicuAOI82eScA8ObMqylwKuo7Oase9azzptY5FP1XFP7M
+	 SD57BQ/gt63dkdHR6H2YuQ7F5/DNyiiE9rwgWM/RxJS2Au5fhga/iKxD1u68w5P4DiZ2R
+	 NSjrQ8NI5os1LS9Fzp9eEEyZJTqTR8ly1mD36xuiBTKPopUv2SDL/lxrsE25oPpyBEUvE
+	 TZ9gY+IM1XilBHvv5RCsrZrwR1ACJGRnlFq68+L9SnIb1T0FfJ/QAx+21J/N+Ec/Pmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="osS/AH4M";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOPo5G4x;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3556606A683;
-	Mon,  7 Dec 2026 14:51:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A231606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:51:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A231606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osS/AH4M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D755C1F00A1D;
-	Mon,  7 Dec 2026 14:51:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655090;
-	bh=bOZF8lTFl+xwBdok0qn/hCaewSxGFDcOFBtxKwQCXxA=;
-	h=Date:From:To:Cc:Subject;
-	b=osS/AH4MeeLED9Vs620skfJm74LJsmly7DLXFNSrW+qFwUAfXstpehDgc+VIu08Oz
-	 NUraqIErZo45U9fyQzBq6ONAc41cVHj5rGkbcjfLN24tE2wB+HzemMSyB/EPusOgoB
-	 BsweJSEGtSDPzi0EQZ2uP8zo5lTb/rAOpHsBr+F09wcTNSBUDTGp/MkxnlZ1urlPkS
-	 F0zMbdLUMRLk1rEInsrysBa41ZbPKzyd5cCDqTj5b/6J4HPKAXWsXq//Y2SN+8Ju7k
-	 Puu0/DYEEWVZdD0/zMIwA5rkFNYhJBYsI4PzzwuvSBvOLcjVlU8k0s2YZpa1/IRw09
-	 5+9TXQOAKhsPQ==
-Date: Mon, 7 Dec 2026 14:51:26 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOPo5G4x
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so2680620eec.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:51:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796655118; x=1797259918; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
+        b=UOPo5G4xbNqyybJGCUcjdhlqmly6jLxA58LuA2UVDKhtX5JLfrYIf5UP/DjSO7pGrP
+         jxya4SYv88WfplncicmbcpG+7HuW0EUSiQWfSJtRQKrlmCTjkcICZlXEFlwvgKMkg2a5
+         yGzwCVjWAuJwzXbpZLP6cibY/DmwB7eDYDgyVFtAZoOaqQxZbeUKOhjV5POHwrWTLHHL
+         ksbEZ5zFTTyct8kG+xoDYZvj/G5aqEzFATitEKLIsDAPoQzw1ZAZOF6LonKF5jBy+xT4
+         UbxElUUaJG7D1DmEPHNvbZwFRqlej5WMFlH2EIPfHLDa7YNN/KOEWaE957J1NMZ6mI6Z
+         0nAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655118; x=1797259918;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
+        b=VVt0mUIr/xjO/IMDi4l5377VU5MSen6cBQfIfo2A6ymxuQGzAfeZRYh8IiXhJ9ZA6H
+         v1Nfs+494f3QQ+npD6ZzUOGsdTTfeapKAoQZuFvVgeJunw6B5lBE2ohuIDGrv5ob+NAe
+         s39JTgmq1azItNFEZfqR+0n0TixIcl08u1q7mAa3Bn+UNHqYiXLjNxXGBpM4+HIPrHZf
+         BdxmqrgXWvbNeS3HjyT1YKWqqEdSSdD/sKP02ZAUXUo2c0pCIT2DcIPp6VruF5htsSIU
+         QI4m07ZVXMkgGwk8OSu6/3O5QQb6ZzAdOPr4/cuTL9ji1J8cG0orlOSLuqVh+UcWcWPF
+         SPjA==
+X-Forwarded-Encrypted: i=1; AL+hErFuEWFu0S/p6HlC/L7MY3QJnU2le7zwiPHDdPQYAXpqflW+CA06qEjBQPYBt7z38GNlcTE0wXo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFzXAuLOwfAj1z4zmctV1dZ6PwLPS+ofOUKZRR4Uc4alVL8B6w
+	wzofzQj6T4195FO0dpaet/WTUCCxcp6mp0i33Wz89DTMtnFTAAXOJG0=
+X-Gm-Gg: AZFdTZd9raqQ1UZ/7BF/NrLMQAN1YiCLjyBuaIf5HYSZnwz/Untv/cfmtygbdSU3atT
+	g4iW2l3LcygzoWHiw4HejqVZOWPuRMXLhU7nrfxo4wvEC5DuL2yV0SZGA/JuvEZEJ/mP/Nvzks4
+	MeWw/rKTjG7zLW6SZ9tiPhEaHm/aG2xYQ7cwC0U01tmNrfKYh/26LFf4Rbtjgr/ODX8RNY/I+fP
+	bX4BummC/q0YxUWMWLw8wTXQlPFOiLb67xMBw+zamIRrdIFBNm8AFxQmfVMT4SnsB8zvQ03uVOS
+	+N0E9go9p4cgCOeLF6EerarPx90XUy7UhB1a+EqXpslnaoStdcbArMxTiesDToW5BfcTMyJIGeX
+	35q/sgNtnAVsFk9gYe5fBDIwYqBkxc6332UydmBWOQ7kxGUuKis1DK1A4+BShJlS3n5PzPPyktB
+	EP4TzZ5YPUzZBax5GbHgbfHvQ6LVY9LNkAy8Bfvh12JweQ0vghfi00hsgaupHfdZB4XkvEuVo0k
+	QXqNS4AagHVD2fW97ggYLFDJYn+qET2jcoglCGPh2U+/8ePXDaQuUxkNtPEUZiXRxIZ/387bsBa
+	81lkbTQUkZNVe9m9Mw/oZpH+
+X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff72mr2585121eec.23.1796655117875;
+        Mon, 07 Dec 2026 06:51:57 -0800 (PST)
+Received: from localhost ([2a09:bac5:3fa8:11c3::1c5:177])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm49283829eec.0.2026.12.07.06.51.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:51:57 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Alex Elder <elder@ieee.org>
+Cc: Alex Elder <elder@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: Bin Luo <luob87709@gmail.com>, Christian Brauner <brauner@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the net-next tree with the vfs-brauner
- tree
-Message-ID: <axbH7iJwCtf2eaeX@sirena.org.uk>
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: ipa: ignore BYE for nodes other than the modem's
+Date: Mon,  7 Dec 2026 20:20:55 +0530
+Message-ID: <20261207145119.407849-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <c01c9748-a7c8-4c24-816d-540095beb7c8@ieee.org>
+References: <20261207034316.310232-1-muralikrishna2444b@gmail.com> <c01c9748-a7c8-4c24-816d-540095beb7c8@ieee.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,172 +102,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GVGchyyFePjtlxUc"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+Hi Alex,
 
---GVGchyyFePjtlxUc
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thanks for the review.
 
-Hi all,
+> Is it actually necessary to verify that the family
+> field is AF_QIPCRTR?  The existing code assumes it.
 
-Today's linux-next merge of the net-next tree got a conflict in:
+The sq_family test isn't checking the family of a received message; a
+BYE carries only a node id. It tells whether modem_sq has been filled
+in: modem_sq is all zeros until ipa_client_new_server() sets it, and 0
+is a valid QRTR node id, so sq_node alone can't tell.
 
-  net/core/pktgen.c
+> Please, either:
+> - Drop the first part of this if statement if possible
+>      or
+> - Add a new patch that returns early if the sq_family
+>    is not AF_QIPCRTR, then add "this" patch to return
+>    early if it is not the modem's sq_node.
 
-between commit:
+I don't think either works. Without the sq_family test, until the
+modem's node is known only a BYE for node 0 would reset the state.
+Returning early instead would ignore the modem's BYE until
+ipa_client_new_server() runs. Nothing in the driver orders the
+modem's INDICATION_REGISTER request after that, so if it came first,
+indication_requested would not be cleared. That's why v1 keeps
+resetting on any BYE until the modem's node is known.
 
-  e56830768743f ("net: pktgen: let go of a renamed device when it is unregi=
-stered")
+So I'd keep the test and explain it in the comment. In v2 I'll do
+that and shorten the description as you suggest, making clear that
+"that state" means modem_sq and the three flags.
 
-=66rom the vfs-brauner tree and commit:
-
-  d5cf954cebe4f ("net: pktgen: hold if_lock across pktgen_find_dev() in __p=
-ktgen_NN_threads()")
-
-=66rom the net-next tree.  Again, this is a bit nasty and really needs
-double checking.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc net/core/pktgen.c
-index 8a732aa1e8b7a,39362cef91d56..0000000000000
---- a/net/core/pktgen.c
-+++ b/net/core/pktgen.c
-@@@ -1961,64 -2024,26 +1961,70 @@@ static const struct proc_ops pktgen_thr
-  };
- =20
-  /* Think find or remove for NN */
- -static bool __pktgen_NN_threads(const struct pktgen_net *pn,
- -				const char *ifname, int remove)
- +/* a device added under this name, on any thread */
- +static bool pktgen_name_in_use(const struct pktgen_net *pn, const char *i=
-fname)
- +{
- +	struct pktgen_thread *t;
- +
-- 	list_for_each_entry(t, &pn->pktgen_threads, th_list)
-- 		if (pktgen_find_dev(t, ifname))
-++	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
-++		bool found;
-++
-++		if_lock(t);
-++		found =3D pktgen_find_dev(t, ifname);
-++		if_unlock(t);
-++		if (found)
- +			return true;
-++	}
- +	return false;
- +}
- +
- +/* mark every use of @dev for removal, on any thread */
- +static bool pktgen_mark_dev(const struct pktgen_net *pn,
- +			    const struct net_device *dev)
-  {
-  	struct pktgen_thread *t;
-  	struct pktgen_dev *pkt_dev;
- -	bool exact =3D (remove =3D=3D FIND);
- +	bool marked =3D false;
- =20
-  	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
-- 		rcu_read_lock();
-- 		list_for_each_entry_rcu(pkt_dev, &t->if_list, list) {
-+ 		if_lock(t);
- -		pkt_dev =3D pktgen_find_dev(t, ifname, exact);
- -		if (pkt_dev) {
- -			if (remove) {
- -				pkt_dev->removal_mark =3D 1;
- -				t->control |=3D T_REMDEV;
- -			}
- -			if_unlock(t);
- -			return true;
-++		list_for_each_entry(pkt_dev, &t->if_list, list) {
- +			if (pkt_dev->odev !=3D dev)
- +				continue;
- +			pkt_dev->removal_mark =3D 1;
- +			t->control |=3D T_REMDEV;
- +			marked =3D true;
-  		}
-- 		rcu_read_unlock();
-+ 		if_unlock(t);
-  	}
- +	return marked;
- +}
- +
- +/*
- + * A device can be named like pgctrl or a thread file. Threads are still
- + * being created while the first thread file is writable, so match thread
- + * names by prefix. Called with pktgen_thread_lock held.
- + */
- +static bool pktgen_proc_name_taken(const struct pktgen_net *pn,
- +				   const char *name)
- +{
- +	const struct pktgen_thread *t;
- +	const struct pktgen_dev *pkt_dev;
- +
- +	lockdep_assert_held(&pktgen_thread_lock);
- +
- +	if (!strcmp(name, PGCTRL) || str_has_prefix(name, PG_THREAD_PREFIX))
- +		return true;
- +	rcu_read_lock();
- +	list_for_each_entry(t, &pn->pktgen_threads, th_list) {
- +		list_for_each_entry_rcu(pkt_dev, &t->if_list, list) {
- +			if (pkt_dev->entry && !strcmp(name, pkt_dev->procname)) {
- +				rcu_read_unlock();
- +				return true;
- +			}
- +		}
- +	}
- +	rcu_read_unlock();
-  	return false;
-  }
- =20
-@@@ -3757,13 -3772,19 +3763,14 @@@ static int pktgen_thread_worker(void *a
-  }
- =20
-  static struct pktgen_dev *pktgen_find_dev(struct pktgen_thread *t,
- -					  const char *ifname, bool exact)
- +					  const char *ifname)
-  {
-  	struct pktgen_dev *p, *pkt_dev =3D NULL;
- -	size_t len =3D strlen(ifname);
- =20
-- 	rcu_read_lock();
-- 	list_for_each_entry_rcu(p, &t->if_list, list)
-+ 	lockdep_assert_held(&t->if_lock);
-+=20
-+ 	list_for_each_entry(p, &t->if_list, list)
- -		if (strncmp(p->odevname, ifname, len) =3D=3D 0) {
- -			if (p->odevname[len]) {
- -				if (exact || p->odevname[len] !=3D '@')
- -					continue;
- -			}
- +		if (!strcmp(p->odevname, ifname)) {
-  			pkt_dev =3D p;
-  			break;
-  		}
-
---GVGchyyFePjtlxUc
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWx+0ACgkQJNaLcl1U
-h9CBzAf/U4QfILzZM2bYOuUgllf0/9CoCPWPzG7iiIi7D7PwHV1cnmSvNo8TIhgk
-XlOVZ1FCvFQxFkhadS60WF9nZDkNqzw7qhh4PodJsWhFf4rBIbcrTAROzFd8cAj1
-n9/HLFT3W0tKLwrzFeJIyvfWYEPUi4DO1y6N4PIVgMIlLzngFb2UM6lpYRMhs2C8
-UY+r7ZGG6rPz/3j/TcKcxgF/qjtD3LUO/77ty5gu5zbDSuZWKT3a5kJAmpSiRCad
-i0+oe+7L1nTe7dNndwiaVcaXivkg1i1k73UH1jFprRcZXb9vk/FKQh77pyymuOXa
-TgGxkSufzxmA96rIygajW9snFwOvTA==
-=yGRP
------END PGP SIGNATURE-----
-
---GVGchyyFePjtlxUc--
+Murali
