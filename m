@@ -1,99 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671601;
-	b=IwnYzsMWnCgBYmppRWJmhCIrti3eUaSNy8+muhXoKlahQuhVcYgSUNMVncny7DGK4ml1
-	 39fLmjgwuRClDvf87UGiqWIwHAwYWRJPvDtzD7xaEUxD8Cq/1RF87TtizgPr7eDRJBymZ
-	 u+M9yM+DyocZoeYNjoJo1FPRkslYjqVS+iZdiTWNtkERjCZIF+bKMtvYWPl9VAY00ThsS
-	 A4A0DrFOr+ECAkSDg30lvPGW5rwj+H3RvIgn3Y54WfL28Sr5K+eNana67I5jvYImLqDB1
-	 TjbVecWzO4x5D6I2naLyLEF9FodUg7RSRfq6lJ38m1tepFBAeQ39QvXCjREA2urXDfg==
+	t=1796671746;
+	b=n6QF7nP3/gst0SOwULzL5YoO1Xn2F0KUUHJtGC2YO4IHE3cWxkBE/WBwOEcExjocLKWe
+	 Tv5//gLFtj1G+NIxQzcVDkeccYlotKKa+vhM6qJ9HaUmI40l5S6XwhOd+D2W9NKqmMQBP
+	 LsLbeeW3OG6ut+V+D0JecAOtF9UR6UXnJ5oK6ORuyl5+eXl6+8zJY8awWoKMnSzb64DLO
+	 1L8NxUr81Uu4pL7MHQ71wfC6gce16jP3hzo31wo6Yc81QWtwm3gK2dQ81PE1LpZTibAj5
+	 0MBoWlsla+B4/vWkn1zQ5OhDtuNbFWPslx3RjnHOKJI6mhrRZvd4DARI3/IOpwrExtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671601;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=Dp5lKPZwousAyTJkXunesimHOKkAmHRj9qnLuHX2nSk=;
-	b=RCnGEAMc0ueOAsFROHoj5I+Ezk+XSdhxoCfpk+DenByAWslJ2QRI27lEgVzVPHhpTp8w
-	 2g5s6eEvYvOvp/9Crcd1dgARF7wbXofsjxZmb7hYzWNket5FT12X9sZoalQZyYjbkI65c
-	 rKQ4VYiGwNpAx8q4nBaavG1fQTMje7zvOnyRgY8XyxpfEaXHk8KCJatruYHG3HRHeAmeN
-	 hB5Bsvtk0CBPP/UVq9vQTgj+RclBOMlkecZD687AjAwWeNHHnQjpDwqQ2QCb1NhZ7eIz3
-	 Zri4QNNyASurlcULXuzEdPSWMGvyGoRGEWBofgeH0U86l8wGzARSCNgFwYDFr/k99fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671746;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/5TlDkQkza4j67RyO/X17WLdbveo0tAG1I7Nk2FVW38=;
+	b=0KmK51uny3JVg/VYwHVduzSgcFtaM/Ws2soZUEQjmwcwOqToYMBliExMm44AwZrGecFu
+	 ajm15Kz5WQqbYdh2J+yGhQyJ+NiMbTK5wsSaJA+N4y/0MxbeFWe1Cz2RVyP/if+os5Qrv
+	 P8k7Cv/jxHprvETD88AY9wKm9MDnz30lZfr7dGeO6PYTWRi/c3hE8Ui3/cKiHx90DQJVF
+	 SoagSSvRDTtYVg1X2NJH+2dJ5pNXusot9r0TiHJqok3N3r5hlPLZQ9cTqycRWA7YiJepE
+	 JikusNEXoXHr2vnYdIprg3j/5rFTCntCOmh4wjsX8HIfcxooraJOEOk/Vja7uv18Vyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J3yyqL9t;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub8dHns9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B802C606A32D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 19:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B802C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB2F606A33F;
+	Mon,  7 Dec 2026 19:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J3yyqL9t
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso1980891a91.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:26:40 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671600; x=1797276400;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Dp5lKPZwousAyTJkXunesimHOKkAmHRj9qnLuHX2nSk=;
-        b=mbAMe2gy5gSCdagO84nNOakez+aFz2L/C/W9r/8LQ3E07bFJ8VZd0Plta0H1TNZs1o
-         euHBsAhJBvD49h26hgdvpRREXwvKTzcrlg3EizDcnID3GW+aVpw60/VNcXRvkciO6W4Q
-         3EANjz3OYw2AlxLAuGq9fHJ3z8BHBnG7ddQIPEFTfWWb4+Szw8aPWa47r0/HcqSmj0VT
-         eb0qfctXnMnPyT+WP3ZOrpzuaCHCH3NIcLnNMI6MCD8RJSOWgICyeodw0utHXtsMEpho
-         hu+/WH5uc5g8y2XMFsTNDCXJErJnChqYJlaMKENd2rpvHUNNmopiHY1QDmqMjoFRsP7A
-         lFPQ==
-X-Gm-Message-State: AB4q+uHU0gDRwAn0TSyr3MLr3zCi4jfGsXm0G5Yj8NeIjTRqi/9eenVJ
-	nIc/+o0Wx60ccGIV1Qn1j+yNnlgt1nyx7hPPbVxj5/E3PY/s/3YlWCoogJLVy3yE58abSKLd8AE
-	Wx0H1Di2GpWpNJzluZFi5pPe/UVBZb5ulwP3yycuuDhJlMgM9mp4nYG7gI+//a3cMP5FkaLT0EC
-	8KMldmNzmclBsC7EsCR3QMvBHL5U7tnDJBzpQRjYgglf1Khc/fhj8HoOu6ft0+/ow7MqdB/QT1J
-	DGVtTVa3/oHGf/6
-X-Gm-Gg: AZFdTZfb6LggBwWKh9cgx84mqXjWieyn5pPen8vZQgFmq7f1YhLTQxHVwAvE2K9JvqF
-	fqYWV+GbUbmQ89VlKIQgbHiySjH9eF9E7EoRb0/3Kb6XBhssoA4q9DrjziK2P7JR2fSsOTAr4mu
-	xc4QO1/JasCtp8STUbTYcF1dk87k/d/sooqUWFf3gadJ39Xyy9Gvhx9tMdDWjall8vhg1JdN9Bx
-	/Ui4zF5qiM+g8xAUHGIKfIf2oMI+C/o3vHK7iXdkyka+/hSQT0Ka+45giScVCEwvhIMsHvbfd8A
-	92gLKk6GAgJQnUiQw//0uii/ogWKM8gpUWVaiq8zwOEgGQBWgbLt7ApLSEgctYcaXhCPxMLyooU
-	ysvRUoUTBmR2KNKZWnjS38ri4Qx1rCZZ4K5f/HU5kKoz17LkwYOb1ZsZKKTAvlcddsac1RHx3mf
-	0NAIA056BMvHY8TUkywGWG7BEIaN1sXGXhiIxFFGaZ
-X-Received: by 2002:a17:90b:3ccf:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b5e0697bf8mr9994552a91.40.1796671599941;
-        Mon, 07 Dec 2026 11:26:39 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b84e713427sm40430a91.3.2026.12.07.11.26.39
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 07 Dec 2026 11:26:39 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921d9a3a6edso76359726d6.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 11:26:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796671599; x=1797276399; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dp5lKPZwousAyTJkXunesimHOKkAmHRj9qnLuHX2nSk=;
-        b=J3yyqL9tM+udrHUipV27iippiTzM+qnVJk1yE3eqW36NspEy5B3FwcoJMkYD+n1cp1
-         0mJ1sLzFZ8iwW7JOF69Kz68gj/RPi/IWTg0YjKYXoW+T8m+CadGgwiYTFGzpoJUrCnsx
-         OF0+KBjtghqdjxx6BChLfQEaZh/t+O3qrZr2k=
-X-Received: by 2002:a05:6214:d0c:b0:921:161a:b17e with SMTP id 6a1803df08f44-921e23b7d52mr176764136d6.3.1796671598660;
-        Mon, 07 Dec 2026 11:26:38 -0800 (PST)
-X-Received: by 2002:a05:6214:d0c:b0:921:161a:b17e with SMTP id 6a1803df08f44-921e23b7d52mr176763696d6.3.1796671598117;
-        Mon, 07 Dec 2026 11:26:38 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057e439sm96929116d6.22.2026.12.07.11.26.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 11:26:37 -0800 (PST)
-Message-ID: <476d3927-e1c0-4cac-b4c6-f3e0693970b3@broadcom.com>
-Date: Mon, 7 Dec 2026 11:26:35 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub8dHns9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620C01F0093B;
+	Mon,  7 Dec 2026 19:29:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671745;
+	bh=/5TlDkQkza4j67RyO/X17WLdbveo0tAG1I7Nk2FVW38=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ub8dHns94Q/Mfb5LUJ5dNR1Lq/4Q2QTw1L8o7AHWqLwhs3D6w31i6AR7bj9qw0Dqf
+	 y5dBiRt9TjKnOXljv3n0ygCHPScOyRuBoM8s3BtApgYtN6iNJoUUOwMsTtZtvsImZQ
+	 x1PJuc8y++NHiQhGiZTdl+K+L8dS7TF/eomiRDbDnVWL/VSRq7LqU5BV9zT9QhKBMQ
+	 C/MqItGx6uqcKNPQZVAMoW4iHiHomeXKyD0pxaCvniosY1VuEH0MQyHyWyNjYabyTb
+	 Q380B/uxGgcnxSTdpztVQK4+4DeZNVHPeJoz34EBrbbWcSixGLB31pchiyBbaKNsYO
+	 0m0OB0y1phK2g==
+Date: Mon, 7 Dec 2026 19:29:00 +0000
+From: Conor Dooley <conor@kernel.org>
+To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+	maxime.chevallier@bootlin.com,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next v2 1/8] dt-bindings: pse-pd: ti,tps23881: Add
+ VDD and VPWR regulator supply
+Message-ID: <20261207-decipher-canola-d46222fee34b@spud>
+References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
+ <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,80 +68,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 3/4] net: phy: broadcom: Wire-up cable tests
- for BCM54210E
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, nb@tipi-net.de,
- bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com
-References: <20261204233633.3790143-4-florian.fainelli@broadcom.com>
- <179651565536.3148.15517909109675965375@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <179651565536.3148.15517909109675965375@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="9+UU3XM+2H4+oN+T"
+Content-Disposition: inline
+In-Reply-To: <20261207-feat_tps23861-v2-1-56cd36af4767@bootlin.com>
 
-On 12/5/26 16:07, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] On BCM53573 boards, one successful cable test on a BCM54210E
->    silently drops the forced-master setting.
+--9+UU3XM+2H4+oN+T
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Yes. _bcm_phy_cable_test_start() writes 0 to MII_CTRL1000 and nothing 
-re-applied PHY_BRCM_EN_MASTER_MODE on the completion path, and 
-genphy_config_aneg() does not restore it since the request comes from 
-dev_flags. In v3 the master mode setup is factored out of 
-bcm54210e_config_init() into bcm54210e_apply_master_mode(), which is now 
-also called after a completed cable test and when 
-bcm_phy_cable_test_start() fails after having cleared the register. The 
-abort path is covered by phy_init_hw() re-running config_init(). The 
-commit message describes this.
+On Mon, Dec 07, 2026 at 02:08:43PM +0100, Kory Maincent (AddSecure) wrote:
+> The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPWR.
+> Document the VDD and VPWR supply properties.
+>=20
+> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+> ---
+> Change in v2:
+> - Extend the vpwr supply description
+> - Modify the vpwr supply devicetree example.
+> ---
+>  .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 +++++++++++=
+++++--
+>  1 file changed, 15 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yam=
+l b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> index 0b3803f647b7b..0c7427335c988 100644
+> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+> @@ -30,6 +30,18 @@ properties:
+>    reset-gpios:
+>      maxItems: 1
+> =20
+> +  vdd-supply:
+> +    description: Regulator that provides 3.3V VDD power supply.
+> +
+> +  vpwr-supply:
+> +    description: |
+> +      Regulator that provides 54V VPWR power supply. This supply powers
+> +      the controller and is also the source of the power delivered to the
+> +      PSE PIs, therefore the vpwr-supply property of the PIs references
+> +      the same regulator. This is why the same vpwr naming is used.
+> +      Describe the supply both at the controller and PSE PI levels to
+> +      keep the power topology explicit.
 
-pw-bot: cr
--- 
-Florian
+If these are channels of the same device, does it not make sense to drop
+it from the child nodes?
+
+Or is the device re-exporting the supply to external devices connected
+to the channels/is the supply also attached to the external devices
+connected to the channels.
+
+I dunno what PSE PI so I cannot tell, but I don't think connecting it in
+both places is the correct topology unless there are independent
+connections to the channel and parent.
+
+> +
+>    channels:
+>      description: |
+>        Defines the 8 physical delivery channels on the controller that can
+> @@ -83,6 +95,7 @@ examples:
+>          reg =3D <0x20>;
+>          interrupts =3D <8 IRQ_TYPE_LEVEL_HIGH>;
+>          interrupt-parent =3D <&gpiog>;
+> +        vpwr-supply =3D <&vpwr>;
+> =20
+>          channels {
+>            #address-cells =3D <1>;
+> @@ -111,7 +124,7 @@ examples:
+>              pairset-names =3D "alternative-a", "alternative-b";
+>              pairsets =3D <&phys0>, <&phys1>;
+>              polarity-supported =3D "MDI", "S";
+> -            vpwr-supply =3D <&vpwr1>;
+> +            vpwr-supply =3D <&vpwr>;
+>            };
+> =20
+>            pse_pi1: pse-pi@1 {
+> @@ -120,7 +133,7 @@ examples:
+>              pairset-names =3D "alternative-a";
+>              pairsets =3D <&phys2>;
+>              polarity-supported =3D "MDI";
+> -            vpwr-supply =3D <&vpwr2>;
+> +            vpwr-supply =3D <&vpwr>;
+>            };
+>          };
+>        };
+>=20
+> --=20
+> 2.43.0
+>=20
+
+--9+UU3XM+2H4+oN+T
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcI/AAKCRB4tDGHoIJi
+0g/SAQDkb1qKpitphd8lnVZ1nZYMCP5EWfD8uAF0HDiL15ZdxwD/eG5CAD1spPl3
+PNyMBJRpta+2UGo41jSPqKnFXFj9dA8=
+=I8pM
+-----END PGP SIGNATURE-----
+
+--9+UU3XM+2H4+oN+T--
