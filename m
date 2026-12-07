@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655119;
-	b=JTUsTApbJtG/7Q+lJtHYJYjivzKBfmJJOllIlOjmMc6Sr0nj3oqPQnEkVnntxxuU0qCO
-	 pxQr5WjTPRuZBmmcGg5yzOPxz9EBvg4FRp9x7SpEJ8apFq4tzlmIbrW3a44xz4pCZiydG
-	 BFSmEOcXiujbO03TGvcEO6o0vWNnXhUEhQ2WUf93IJtRdRq2Jq749ZpDhqU1+kSHWOuMi
-	 I3pVxvKuWoCCzxXxEeZL2yQXiCaFW2pwJbg0zj6KVaX7a+Qo/o7dGokCgDk+4bT4kSynD
-	 FCqVnV/fa2gFje7u3MuQTbIxVIjaIxKIvMVDlQ5Cy1qss1jLj4L6XS7E0/upD3gklrw==
+	t=1796655455;
+	b=fi99x0+Cl/fE87KNte6/k8J1NBz0xJyvA+FfibVh3UytxrgKYmtGBEc+HbfWwXiNN9AS
+	 LpJ0ZT1PT1Xyh+ct7BHu49Gjm4RUF7BoYHlIcVS/MiydVN8JcMNO9a5Auk5rudd58laJ/
+	 d/ZPieSZvzOUvVUNPtHyrlV4eZJQPjRoYP5RRbebze9Sog8lwwdpUO88IrUq1CU6J0ZNy
+	 e6SMMQeiF/KM3DxZSac6EHAN9xRwaHermNihtPm3aCt/TM/tyyC0DDCeSPm33r9/tADm6
+	 mpTQKc1izfuO6U8u1E1McCIEnDi/JufJLNnszN+Q/PKO+LMt4EzX+51MWjY0ANU+Sgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
-	b=xwCmjRn4BuueSxVcGX8ZBuwlaPOaEnhJIN0OkPFLrqALlIFP3WgURDg14z63GIbD8QP5
-	 TzSJ9M9pkLEMzVdf9qfSz5syYicuAOI82eScA8ObMqylwKuo7Oase9azzptY5FP1XFP7M
-	 SD57BQ/gt63dkdHR6H2YuQ7F5/DNyiiE9rwgWM/RxJS2Au5fhga/iKxD1u68w5P4DiZ2R
-	 NSjrQ8NI5os1LS9Fzp9eEEyZJTqTR8ly1mD36xuiBTKPopUv2SDL/lxrsE25oPpyBEUvE
-	 TZ9gY+IM1XilBHvv5RCsrZrwR1ACJGRnlFq68+L9SnIb1T0FfJ/QAx+21J/N+Ec/Pmw==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=iWTVUz7/DnqEhcnv+WDqVV3yA4ls9g/FwKBUFzyhuJo=;
+	b=Gcg/0PAx3BI8XuPKda+wv2LiKSWvfFspMFfUnxlEL4+l+4dpkYGDOShzyZ3dCIX5zr1S
+	 zcpaw4d13bry4yhqrnqPAy4Wp82iLH284jyQ7voKamPtJrirWuzVDKb8qMxS4lPjF7x0V
+	 EooHeUwT4c4kV54uu/sIBf57S+GmPF+K181Pxm6RrzdRqD7NziO+7h9RMuQPs8nwQ8ygK
+	 +8M0NrdRgO4aPRoRz5o6IQdMXVu+QUJR0OYo8/8dm/jt5ZNS66xNTQzpEQqT+mzEIu+Fk
+	 yvAthxe7WrCYzzA5SboHhpW3n2BqjKozJezR/5K+NsnJeRr2lJPH9/eaJ1oeounUcZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOPo5G4x;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FoWmZwiY;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A231606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A231606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A40606A697
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 14:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A40606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOPo5G4x
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so2680620eec.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:51:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FoWmZwiY
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce138b2a7c7so1059187a12.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 06:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796655118; x=1797259918; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
-        b=UOPo5G4xbNqyybJGCUcjdhlqmly6jLxA58LuA2UVDKhtX5JLfrYIf5UP/DjSO7pGrP
-         jxya4SYv88WfplncicmbcpG+7HuW0EUSiQWfSJtRQKrlmCTjkcICZlXEFlwvgKMkg2a5
-         yGzwCVjWAuJwzXbpZLP6cibY/DmwB7eDYDgyVFtAZoOaqQxZbeUKOhjV5POHwrWTLHHL
-         ksbEZ5zFTTyct8kG+xoDYZvj/G5aqEzFATitEKLIsDAPoQzw1ZAZOF6LonKF5jBy+xT4
-         UbxElUUaJG7D1DmEPHNvbZwFRqlej5WMFlH2EIPfHLDa7YNN/KOEWaE957J1NMZ6mI6Z
-         0nAQ==
+        d=google.com; s=20260707; t=1796655452; x=1797260252; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iWTVUz7/DnqEhcnv+WDqVV3yA4ls9g/FwKBUFzyhuJo=;
+        b=FoWmZwiYXqvt5JS+Gjyjck90tnctUE3Q6k2Fw0iEmPQ0uV7CLBW5Kqp94LhR3Vpbv8
+         htt9tNFZMSZTn4P+vILqF7D7i0DXOESFQ9toPIYGZXyNb5x/fDP/A2UeVDQm3Sp85/Sr
+         +aRACz5MlVK9FJos5SLz/MiNs4Pe+7yc6lbAOsCpoA7lhMuHSVXFcG7RnylxkrsuZKTR
+         UDrNDtyf89/HLwYEBDAJcBGBAyWhZh6I80bu/5MYhqe9b9Wi/D6pdq7kiUdyItd9QZkt
+         dN3kNvLDKlC+d/yJqsZt1XClhT3VWURJLVviH1qxlMXMH0sTW9w4yAe/fSpXwa8Fb1tN
+         i6/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655118; x=1797259918;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i4rrUYHb3FwUTXkxgdyGqlRgIsIiE9+PGxtgUtXWj8c=;
-        b=VVt0mUIr/xjO/IMDi4l5377VU5MSen6cBQfIfo2A6ymxuQGzAfeZRYh8IiXhJ9ZA6H
-         v1Nfs+494f3QQ+npD6ZzUOGsdTTfeapKAoQZuFvVgeJunw6B5lBE2ohuIDGrv5ob+NAe
-         s39JTgmq1azItNFEZfqR+0n0TixIcl08u1q7mAa3Bn+UNHqYiXLjNxXGBpM4+HIPrHZf
-         BdxmqrgXWvbNeS3HjyT1YKWqqEdSSdD/sKP02ZAUXUo2c0pCIT2DcIPp6VruF5htsSIU
-         QI4m07ZVXMkgGwk8OSu6/3O5QQb6ZzAdOPr4/cuTL9ji1J8cG0orlOSLuqVh+UcWcWPF
-         SPjA==
-X-Forwarded-Encrypted: i=1; AL+hErFuEWFu0S/p6HlC/L7MY3QJnU2le7zwiPHDdPQYAXpqflW+CA06qEjBQPYBt7z38GNlcTE0wXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFzXAuLOwfAj1z4zmctV1dZ6PwLPS+ofOUKZRR4Uc4alVL8B6w
-	wzofzQj6T4195FO0dpaet/WTUCCxcp6mp0i33Wz89DTMtnFTAAXOJG0=
-X-Gm-Gg: AZFdTZd9raqQ1UZ/7BF/NrLMQAN1YiCLjyBuaIf5HYSZnwz/Untv/cfmtygbdSU3atT
-	g4iW2l3LcygzoWHiw4HejqVZOWPuRMXLhU7nrfxo4wvEC5DuL2yV0SZGA/JuvEZEJ/mP/Nvzks4
-	MeWw/rKTjG7zLW6SZ9tiPhEaHm/aG2xYQ7cwC0U01tmNrfKYh/26LFf4Rbtjgr/ODX8RNY/I+fP
-	bX4BummC/q0YxUWMWLw8wTXQlPFOiLb67xMBw+zamIRrdIFBNm8AFxQmfVMT4SnsB8zvQ03uVOS
-	+N0E9go9p4cgCOeLF6EerarPx90XUy7UhB1a+EqXpslnaoStdcbArMxTiesDToW5BfcTMyJIGeX
-	35q/sgNtnAVsFk9gYe5fBDIwYqBkxc6332UydmBWOQ7kxGUuKis1DK1A4+BShJlS3n5PzPPyktB
-	EP4TzZ5YPUzZBax5GbHgbfHvQ6LVY9LNkAy8Bfvh12JweQ0vghfi00hsgaupHfdZB4XkvEuVo0k
-	QXqNS4AagHVD2fW97ggYLFDJYn+qET2jcoglCGPh2U+/8ePXDaQuUxkNtPEUZiXRxIZ/387bsBa
-	81lkbTQUkZNVe9m9Mw/oZpH+
-X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff72mr2585121eec.23.1796655117875;
-        Mon, 07 Dec 2026 06:51:57 -0800 (PST)
-Received: from localhost ([2a09:bac5:3fa8:11c3::1c5:177])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm49283829eec.0.2026.12.07.06.51.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:51:57 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: Alex Elder <elder@ieee.org>
-Cc: Alex Elder <elder@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: ipa: ignore BYE for nodes other than the modem's
-Date: Mon,  7 Dec 2026 20:20:55 +0530
-Message-ID: <20261207145119.407849-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <c01c9748-a7c8-4c24-816d-540095beb7c8@ieee.org>
-References: <20261207034316.310232-1-muralikrishna2444b@gmail.com> <c01c9748-a7c8-4c24-816d-540095beb7c8@ieee.org>
+        d=1e100.net; s=20260707; t=1796655452; x=1797260252;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iWTVUz7/DnqEhcnv+WDqVV3yA4ls9g/FwKBUFzyhuJo=;
+        b=c3j3Jbkc+D3rL4Z5RkapmvHYcpArDO3/z21XF/47mE27gm+6A1AKhyJ4QBVhpyLdjC
+         uPrmYJdaxn/VmL6yIQiLSAFGqYS2MPl6nCCsqscaHM9VxHir2R6QyfEKwR6NUAH3fBlP
+         VefYwYuy17II8W9v0vDyi/DnMDoT51EKw3qFJOkNvNJaHtA2QJYJ8Ji7tEWwwWMhK03V
+         D8m5RZD6Z2mSIUk0Xf/dlQlOdaCPkOA1CS5fQuZXiJLJFps91KacOSf2yAtWo4F/GWHW
+         ptA06oTWtAPJNDJepnA7Pz1+YJkLyArNdbiSgUEPsqcT2LqUCflPttnfC4asAxU+6W7O
+         BzEw==
+X-Gm-Message-State: APuU4Z8BOcCNV56a5/Vwt+Lwebc4fR8I57w82yaQ4/BwGRKLNzV/T/xX
+	C8WTteRZR3Lda0lbuDu3fOha1pkMHg9RTF7wAwxZg3DfHlzoUM+skGlgBOr708Mu/0sO/O0Szc6
+	ByznVNw==
+X-Received: from pgca12-n2.prod.google.com ([2002:a05:6a02:638c:20b0:cca:d82:90fc])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:d84:b0:40d:f5c0:8533
+ with SMTP id adf61e73a8af0-41562921f42mr11619100637.68.1796655451840; Mon, 07
+ Dec 2026 06:57:31 -0800 (PST)
+Date: Mon, 7 Dec 2026 23:57:31 +0900
+In-Reply-To: <20261204054107.96092-3-tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,38 +76,86 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261204054107.96092-1-tavip@google.com> <20261204054107.96092-3-tavip@google.com>
+Message-ID: <axbFzq0klamxNIQ3@google.com>
+Subject: Re: [PATCH net 2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
+	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
+	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Hi Alex,
+On Fri, 04 Dec 2026 05:41:06 +0000, Octavian Purdila wrote:
+> In tcp_zerocopy_receive(), when copied_seq lands in the middle of a page
+> frag (offset_frag != 0), the loop breaks with zc->recv_skip_hint still
+> set to skb->len - offset, the entire remaining length of the skb.
+> 
+> For multi-frag skbs (such as GRO or BIG TCP skbs), this overstates the
+> number of unmappable bytes: after skipping only the remainder of the
+> current frag (and any subsequent unmappable frags), the remaining full
+> page frags in the same skb are mappable. Returning skb->len - offset
+> causes callers to read() the whole skb instead of realigning to the next
+> mappable frag, and causes tcp_zc_handle_leftover() to over-copy past the
+> frag boundary when copybuf_len exceeds the remaining bytes of the frag.
+> 
+> Call tcp_zerocopy_set_hint_for_skb() before breaking when offset_frag is
+> non-zero so zc->recv_skip_hint covers only the bytes up to the next
+> mappable frag.
+> 
+> Discovered by code inspection while investigating low TCP receive
+> zerocopy rates with BIG TCP and copybuf enabled. Reproduced on an
+> unmodified kernel with the new tcp_zerocopy_receive selftest added in
+> this series, and tested against it and tcp_mmap.
+> 
+> Fixes: 0c3936d32f75 ("net-zerocopy: Set zerocopy hint when data is copied")
+> Assisted-by: LLM
+> Signed-off-by: Octavian Purdila <tavip@google.com>
+> ---
+>  net/ipv4/tcp.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index b94d5b2d77daf..bc9548c4212b7 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -2291,8 +2291,13 @@ static int tcp_zerocopy_receive(struct sock *sk,
+>  			}
+>  			zc->recv_skip_hint = skb->len - offset;
+>  			frags = skb_advance_to_frag(skb, offset, &offset_frag);
+> -			if (!frags || offset_frag)
+> +			if (!frags)
+>  				break;
+> +			if (offset_frag) {
+> +				tcp_zerocopy_set_hint_for_skb(sk, zc, skb,
+> +							      offset);
 
-Thanks for the review.
+here we know frags && offset_frag, we can skip skb_advance_to_frag()
+like this
 
-> Is it actually necessary to verify that the family
-> field is AF_QIPCRTR?  The existing code assumes it.
+if (offset_frag) {
+	u32 remaindar = skb_frag_size(frags) - offset_frag;
 
-The sq_family test isn't checking the family of a received message; a
-BYE carries only a node id. It tells whether modem_sq has been filled
-in: modem_sq is all zeros until ipa_client_new_server() sets it, and 0
-is a valid QRTR node id, so sq_node alone can't tell.
+	if (zc->recv_skip_hint > remaindar) {
+		zc->recv_skip_hint =
+			find_next_mappable_frag(frags + 1,
+						zc->recv_skip_hint - remaindar)
+			+ remaindar;
+	}
+	break;
+}
 
-> Please, either:
-> - Drop the first part of this if statement if possible
->      or
-> - Add a new patch that returns early if the sq_family
->    is not AF_QIPCRTR, then add "this" patch to return
->    early if it is not the modem's sq_node.
 
-I don't think either works. Without the sq_family test, until the
-modem's node is known only a BYE for node 0 would reset the state.
-Returning early instead would ignore the modem's BYE until
-ipa_client_new_server() runs. Nothing in the driver orders the
-modem's INDICATION_REGISTER request after that, so if it came first,
-indication_requested would not be cleared. That's why v1 keeps
-resetting on any BYE until the modem's node is known.
 
-So I'd keep the test and explain it in the comment. In v2 I'll do
-that and shorten the description as you suggest, making clear that
-"that state" means modem_sq and the three flags.
-
-Murali
+> +				break;
+> +			}
+>  		}
+>  
+>  		mappable_offset = find_next_mappable_frag(frags,
+> -- 
+> 2.56.1.915.g69d5ec7298-goog
+> 
