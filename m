@@ -1,82 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645610;
-	b=yK5wdWuMx7hwz6Cw2ZoDosDS+ialVimwQDRtSU03maUbWOJcVH02HzNqfLk/7S+fg3qD
-	 KD+BQN1BWyCYf9cJWKIbZ6rvEDySURLTGVV8DHqhq9x0WNXBybgPeuZNyrBo/+ZL3RF9R
-	 249TAjdF5gYZE8FCGpo4LLhuXF3Xdj8P0tFOINRYwjQmiPKxM0Y7O/ysxWRizralNtUVd
-	 rjOQ724ci3jUsgD9cw5JR8qM11+i+kLkWTeS2ajQIhVn7ao8ZyoiCjfUJJyq6xgmo6hGY
-	 06tSZqPFmnDRbp6xF1t/lDEOtwOYqihHNj6nPhNCFillzyEfZjRRJ1D8er18hQL2QLQ==
+	t=1796645914;
+	b=ZCxue5Xv//BjOVCyn3IXP8YRkq0w+L7te2bz4FDKP5Rutwjh6le3doZ5D/CNArvh2GCP
+	 KkR+Y1a9vvb1qF+pBGeTPXw9H3+DASogJ1QCGFztAe1WNz/MeVwaCCtx5vw1RWS+xlqku
+	 KmT9/upzSazyJjIuQdCfLWvRQ6bElRzhUBuCcjKROiEZZ+FpSU6EVaFyGhZW/IDucnLXR
+	 32UEXlbNRUHJYYn616tHVMqef8KVTO2O/F3olPOtTbME9T26ZzTbXiRlaibnLx3bWMZfA
+	 yu27bNPxfgjdawkg5P7WzsxHeqBcPC/1HexopHAL3I4FOT+wItHxJXM42HP8vQsD7dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645610;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=GmYlCc8Ztv9nBqotB9TzwCykE5srwqlcyJWonLkLOzA=;
-	b=RSTHcbPkJg2jbpfMEda0CmFDksB/nVcoiRBbTuOEWwrFn/UOoGcJ48oeu3zuiVXPn9Uw
-	 NIwcY1jugGJ7QLXRjuPBf/Q2Edo5x3UexVQQJXZ+e+jxK3WseeEwQQNdDVSG+5WkwV2Fr
-	 GkLfBAe9ejeWnJb474zXnpjkyl4hSSU0POHxL2GE9LSMw/GN9z1aE3+pl6JtXE1vX3sAL
-	 r0dJBlT47Wy0GV+eIxQ/6OT5fof/Byr13VvIs5biR0lJPxsnEZd917oyx7xXZhwVcsF3c
-	 JGIVutI19FsZhfYSVQvnf4Lcjq5ZIL1ky+AxKt4ZXCXO78AJVbJlMvzxnjMYWa02YFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645914;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=g4Wh65QbZJAG0b9GDFaDNrkxMcx7Jb3AB1qXEjYif2d+BX1q/P51J5W+a58BuCRUjsZd
+	 9SUtZbjZxhXwIfrkp08G0KtOVh+ZXb5O+x37mk+7l39GwKRy/+k8HCyuQM9gNLKQ8IQau
+	 8ds2rhZEuUfR+f7u5aIXwxzOmK9Gibjfv0WTUF/JGF84EpaAbMqWt1QkLf1KPm3Opbaj3
+	 U4pj3/BsWS3nygMbcN0fYwpqFxKSi1RJS2o296mrxq2HW0WfEVSljlECHZJxB5j71FR1j
+	 yWzzrY5vnCevT5AE4g6dKAhyoHHVwpwWDcmm+/e/sBUqbthU5rbTylgaJfhlmcBEBXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hQPuUmuo;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUhSuf8s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF2D606A324
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 12:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF2D606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3478606A31D;
+	Mon,  7 Dec 2026 12:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hQPuUmuo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796645609;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GmYlCc8Ztv9nBqotB9TzwCykE5srwqlcyJWonLkLOzA=;
-	b=hQPuUmuoEigoqbAj74xLaLwo8VRAO1v5Bljz5zCO296aTTrbE/2ycuyi4xQlnmReR/xRcy
-	2AoPnIjUA7woCHfjbDb/GO9HWpJrquW0UAnSDkPtQA7SoQ4QQCxlrf4P5IG8d8xRn24w+a
-	NcxEvuakCLqRNFOo9jckDTsn7dgmjMU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-20-0uJuQ9sXMEGC00ce2WDhWA-1; Mon,
- 7 Dec 2026 12:13:25 +0000
-X-MC-Unique: 0uJuQ9sXMEGC00ce2WDhWA-1
-X-Mimecast-MFC-AGG-ID: 0uJuQ9sXMEGC00ce2WDhWA_1796645603
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5F5E018052F7;
-	Mon,  7 Dec 2026 12:13:23 +0000 (UTC)
-Received: from pabeni-thinkpadp1gen8.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 62DA53000397;
-	Mon,  7 Dec 2026 12:13:19 +0000 (UTC)
-From: Paolo Abeni <pabeni@redhat.com>
-To: jonas@jonasjelonek.de
-Cc: o.rempel@pengutronix.de,
-	kory.maincent@bootlin.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	russell@personaltelco.net
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
-Date: Mon,  7 Dec 2026 13:13:14 +0100
-Message-ID: <20261207121314.51890-1-pabeni@redhat.com>
-In-Reply-To: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUhSuf8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EBC81F00936;
+	Mon,  7 Dec 2026 12:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645913;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bUhSuf8sLuBL8kxef8s2ahCkauHGi8HpYC/TCBctncPxagLCvcB81z+RV7IDL00ZG
+	 /pMEqSuM4BQZricy3SUXEhh831yRz6nNrXSjCk82/dCkOQAh7+Pu8Y0nf8YBBwZCni
+	 OrUk0XawgLnqVC16RTL3J3M8oUkBJ9WCcTxCpwvvhm8aQwrkP3TAamm9DuAh8Ukt7c
+	 gtzO4/Cxk/Wax/6r9XQIfOLaZLE6c/rWfl3qgqA9tDDy53OVJUteooZt940JZ/QgXP
+	 WvY/P9lWJ81N0J6Zw7Bit8CD/rtsDyom+I/W7PGczlDVdkAyepE55jKlT6rAX04URw
+	 FRpaZUSdHVPOQ==
+From: netdev-bot+sinfo@kernel.org
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Cc: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Suraj Jaiswal <quic_jsuraj@quicinc.com>,
+ Serge Semin <fancer.lancer@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+Subject: Re: [PATCH net 0/2] net: stmmac: Fix regressions from dedicated
+ safety IRQ support
+Date: Mon, 07 Dec 2026 12:18:31 +0000
+Message-ID: <179664591192.3307.9932457537290365759@kernel.org>
+In-Reply-To: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,90 +74,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/
----
---- Patch [1]: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management ---
-commit 7275aa2ad476a8b502987cb485c3135f0a78be13
-Author: Russell Senior <russell@personaltelco.net>
+Hi!
 
-net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This commit adds a SET_POWER_MGMT_MODE command to both dialects: 0x17
-for Gen1 and 0x10 for Gen2. rtpse_mcu_register() issues it to put the
-MCU into dynamic power management with port priority (mode 0x02). Probe
-fails if the command fails, and the mode is selected before the
-disable-ports GPIO is deasserted.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-> index c70b09ca20122..e382045932e9e 100644
-> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
-> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-[ ... ]
-
-> @@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse_mcu_ctrl *pse, bool enable)
->  	return (resp.payload[0] == 0x0) ? 0 : -EIO;
->  }
->  
-> +static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
-> +{
-> +	struct rtpse_mcu_msg req, resp;
-> +	const struct rtpse_mcu_opcode *opc;
-> +	int ret;
-> +
-> +	opc = &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
-> +	if (!opc->valid)
-> +		return -EOPNOTSUPP;
-> +
-> +	rtpse_mcu_msg_init(&req, opc->op);
-> +	req.payload[0] = RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
-
-[Severity: Medium]
-[Finding: main-7-1]
-[Sources: opus-5-5]
-Is the global power budget that this mode checks against ever set?
-
-This function writes only the mode byte. enum rtpse_mcu_cmd has no
-budget command, and neither the Gen1 nor the Gen2 opcode table maps
-one. In the Gen1 command family, 0x18 (next to 0x17) is the set global
-power budget command.
-
-The only budget reference in the driver is in rtpse_mcu_register():
-
-    pse->pcdev.supp_budget_eval_strategies = PSE_BUDGET_EVAL_STRAT_DYNAMIC;
-
-pse.h says PSE_BUDGET_EVAL_STRAT_DYNAMIC compares "the current
-consumption per ports compared to the total power budget". It also
-says this mode "is managed by the PSE controller". pse_core does not do
-its own budget accounting for this strategy.
-
-If a board's firmware defaults to a non-managed mode, the MCU used to
-ignore its stored budget. With this patch, every probe makes the MCU
-enforce whatever budget the firmware holds.
-
-If that budget is below the real supply, or zero, could PDs be refused
-or shed? If it is above what the PSU can deliver, could the PSU be
-over-committed?
-
-The commit message says the driver should "ensure that the MCU performs
-dynamic power management with priorities as advertised". Should the
-budget also be programmed here, or at least read back and logged, so
-that the policy is actually established?
-
-> +
-> +	ret = rtpse_mcu_do_xfer(pse, &req, &resp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return (resp.payload[0] == 0x0) ? 0 : -EIO;
-> +}
-
-[ ... ]
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-This is an AI-generated review.
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
