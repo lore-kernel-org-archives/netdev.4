@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796613038;
-	b=gTN+bawK1YzT7Y+tUvgGucFPAjj2sN7YZCxa6ZIFEikoxuNFamHHQxVvtZz6UUEQa5ad
-	 JFpu0ryKjcMKuycl4angUtMyiVROPyqgPhL/g7AW1Ex6LAeyvCeLAhjrJS0VNKrpd2M5L
-	 up6WgJHbTkKAIZ/FMOeFI/Lo97C1iBvoTfICV6K4fE8iTQzt0N0XUpidJo7b4L3H/g6h0
-	 hcJf2cGhhmPEDBExxUHbH41crGxMXj1TWmM68wK0vpg3vCjKEcrmjX6T3iTGseFhue+YE
-	 26duOKi3pu/+pr6T/Pgfu3ykvqvAxRFQBIY3bvnM2iafmN9cuJ6cDAt856MO3yKoTIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613038;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=u1idZmrPKulZvM9l4QlFgT+m5txD961ELvOPIDBVXsk=;
-	b=nqi8ZC3wjMAnQiQNJwkClDLD+7XU/ceSBaQQm6N7pmftxaR+0/gSGkFfu0WstlQilqWD
-	 NeQtdfKgjyjbiPrf6cdwtX+Zy1WP49k4QBKPY/OrK34AoMHZX+nTl4dY3S+/gKGim2ufU
-	 QR8ebgiCbU8lM4t5QnBpDgc2FyhvMWRuACcoQeOzUd3GL5DpKDdQPPwU0v4MP/Uo2mzN+
-	 PrWshxAln6rnY/a7VusmwOGWFmAfvSkcIhej+l7neV4VWQ9Sq+qtKpq6PAUR/YK6DzSBe
-	 lLZDhfZTHn0i6ALtbsSQa2v4md0KqKLQ/QUuhMDhrWNuHr2Tod8wHwxrYDe83L7g2BA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=0qklKjs3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.63
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011063.outbound.protection.outlook.com [52.101.70.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796613072;
+	b=e+H3zO7wdzQQIUivQKlBWQhhNtcnZRfhReK2oODgo3/2jtn3CFnCU+s9bNY8T4RULjlx
+	 rCyATBnNpDp9WdtJFsCCSky5A3H6FN+cwJqBXh2RcokWIdD/z2VDygmwXxrAtk1lNM9dW
+	 L8Ig643zEu5RfJL7qSu0WFGfRKwHeXHdQZgE4Quv7icpFyVu2QCSatLaDUDRP/f/m8yk6
+	 wX3YqmuUAYvB0l2GRDq7sy1Rlrnye6q66wWXbQWiEyjoZlTUKL/BRnYa2s++LhkueiWT/
+	 AKpzkERIEO0jonv8K8J+g88FFwE0OrJSP+vbVUDNPs8C23i71lYhzj6wdRDg7cg9U7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796613072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
+	b=d26nS9lksBd406xiNVNmAmO4+XVP/VfhpBFn/itmcC06WRBRPosATq6A3LKucBd1vuDb
+	 awVKfjVtD+FAaikAKSk0FmZLR5NRIGmTxvXWIJkw+5e9AyfcS8HgmTPanb/mY0SJEfIyc
+	 JNGBSWQXjqbHrLtzXUcno8z6UVQexh/lb7ddvyeXhirM4kmHnlmV8LTmPJjnXhASn1daH
+	 QbZ3Y2ivOFnUT4ik9cdPzDCMxh9RfEWu2cYWjQSbAESRgiZt75jb6WmOKZQFW4ZawqXwH
+	 MMYBRQ0LMtat2tbAPO6TLtobuAeHw4isFZkQZ8gz1gvEAIF6XCHqd0UMZXEdbNk2Aew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhYyDKG;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9381F606A31F
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9381F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11858606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 03:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11858606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=0qklKjs3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PIYyIpLIj4QEen3Dgh4CDUgI6gUMNuSjQyRnohJSg2J9aOhp8U9EPEcVLPhrxKg3buFe+vwrhr7TUBTNUAajEzbRx2E50qtnZgsfP2sE1Gc5UzvSz3dml2XhXN3ubl+ibJtLJO016uevV+MxGiVlRgF0yzRNwqzsKjjXRcQlK1dNyXh5FoQIMtJWY9UFn+0GWpalFUc1pFr5jMp5UYdHPRsLPTixdlcOY5FveMOLuWpu7b0AIaMRrC4wnPB69HG9C/wZouS9eAuWis+RTwN2GokZZ+emkKsffFwRReLdXo2gwfs7l27Fb1NM8ciaQ/vWMsIjmP5kt3JoMO3Bk5IYXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u1idZmrPKulZvM9l4QlFgT+m5txD961ELvOPIDBVXsk=;
- b=dHvOXTtttM0lE5BW16+QylDiC0DBWmWr2hz6Yh5sZ7Ga/V96C7nMAInFBVWVJvDreff9jSzFu1WrHRIcX43YI2bvHCzAOgGxc1scg20lP+763576+wHVSGuu0bYPYy0Jkypaxvkt+p8tEPqZhdRswJWQRLQfhNwEX/vZLdu7pu87RStFt7+9WWCW+bnNiTvr30rLyMaKHX/WhHItObSyk46vz0sb2yWwjzE1dU18pPbYNB1O7LOom7mwxslttL2iW4YurrLta/7GQc3KyIhq0Ht54SFp68oQhdgX6CzVXnS4tR48M/PcbhiKYb8N/hfNc7LZwDWUQzf74sYlXZ223A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u1idZmrPKulZvM9l4QlFgT+m5txD961ELvOPIDBVXsk=;
- b=0qklKjs3Jpjjwm3YhL9TGu413Khf7/OpBH6YPJ99E02V2U+CJptjfoGxJacQXHnGh0VGj5+vx4XYR94VBO5y4xNJ8R9OG2F8D9XcauFmV0RRgyfBDCebz+UReskXZLuwsU7vKKEZjc424Sv3ZxjRRHgnEIeWzKLkMKek8wMbo2zZPWSqYFxQmqp3csXBwt29t8eS7RtX231lh7AdnrrSzLp/yL+usx+eTWaDJAkM5Ck8BBIpGjsk7m13bMY6yKHbJyE/6JaSzyAJ5EaPLwLt13o29qP/HjMHYEYFqq6fHzCQ4ei4VbykGmyoXgJZGNGdNDzop0murG86wXXGctjpew==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:17e::23)
- by GVXP189MB2030.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
- 03:10:32 +0000
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5]) by AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 03:10:32 +0000
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	jmaloy@redhat.com,
-	horms@kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	willemb@google.com,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH net v2] tipc: fix memory leak on error path in tipc_mcast_xmit()
-Date: Mon,  7 Dec 2026 10:10:16 +0700
-Message-ID: <20261207031024.18775-1-tung.quang.nguyen@est.tech>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR06CA0243.apcprd06.prod.outlook.com
- (2603:1096:4:c8::19) To AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:17e::23)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APhYyDKG
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso2098044b3a.0
+        for <netdev@vger.kernel.org>; Sun, 06 Dec 2026 19:11:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796613071; x=1797217871; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
+        b=APhYyDKGwLmlShbMdDrjkHV8iNVm5WBICY4G48E0llHh7huVd0lIMceTAXddFnI+i4
+         XqcYm4jps6Zyv6HSW6dWovdmbBsnS7svoSzy+EIXLWlUnWnH9gaTAl44g8vmTSfFblCq
+         +KcxSumkMoAY6BNeRVyhcp1GzcvqBqj+W6KIXFKSbM4f45ci6DQTTQAGdTt9vk8+hCBr
+         fuIYryC+uxMZjY84nj3veKb2YRf8yck4hd8c3vd5Ld8vKFLSHEF9TkvPuVf850h0WPGj
+         S99M5uRhHODkl4szeGOMjUyDc/mY7fhbhspN9CVWz+0xcm3V1ObzekGCOu54VVi61p/N
+         g6jA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796613071; x=1797217871;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iRyWjglbF6roK1BlG6Iau0Y9ZylnanIGviJr3ZmqQAI=;
+        b=LTkjoqGqnnvsrQZEeYXlUWZj24MujSypBA5ar3Q7ewz7qP5PNi9gKifs/qvWO8JRV1
+         Sdm6zCbXQu/0T8jMHkWZBeBxwbSl3pTXlN0SIe7ySjMoPylsi0/FdrJrzgVHuWqNmdrV
+         FQSdx0Q/HHl3KrA280GShHekRzU7MPiFKI6ahGj0ck/RWhimIR3yXrozOwI1DxatDXmk
+         wfv3Zr9QQmPqxbCCAYFvJsIfdGDeh6b/UEt0SaLr+ye36e9w5N7Nu/MmJvpc9bMk69+L
+         UOIZ99AGJenwOnrlQGuu+JqOWP72OTeKe4NV2Fi/ygbmmddeQ555VEJMwAzDE10cWFpz
+         bUiA==
+X-Forwarded-Encrypted: i=1; AL+hErE43FZW+A6sGWIxzbnwFi83bUsGCrBvFVtXQA9zvLSojS68BvTgc7wCjViK20WSZpiDQ7x789U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEOTUal36YfNyoGEM91DXR5tmxxAgTNbaIW+RNqTIR5bg4KFdV
+	6WkTiGplGYZbB+UwF4N9aqiLcgcsg1wb0c3hSstcq558Qcnkieo1IYOw
+X-Gm-Gg: AZFdTZdY2f1kiOli60RlwKnJWQPP4Hv0ql+mj0oXb+rbLJgIGzE9MPMpyWNDmkBnMaP
+	GxmwvRWGR4EFXlgKZxvfhF0aK5BFPA5IcM4J3hGUqHkUdZs5QCpFLUpSbWidujsKvtEJN6iHoBe
+	LzTaZEF3+b0YbWJy5f2Abn6TSPZ1Gh9e88IcnH+sPUfLYEwqCkMeLFb3eeUEYTkUtoEROPEUgVS
+	vF1S/vYbciqiWwNRw4lRnPr6wKGi7dEfcQHLSd7UiPMi+sLHe2LOKslvrxdOmdgX5+n1ZnER92Q
+	TqSqwdJK6SN1FcbywSMAbzob5c8EMaUw+/XUDMpNW/4WGJmTOzuHOqZiC8wrL/ZNEoT0/VUvHvr
+	BnwU//LZrEY6Z8kJoGO9UPFgC3tw2lYhTu3URXZhFrJxvvoqqIgQk7k64zSQ0bXafgp+eP6LacY
+	ovF8mKvXICCfaVNiViiaxCmCfbL1leKpTf6mIh6dN9lNmF4BQIRMhL8YlqeAYHA3xWeM73/825k
+	ewb1PVG9Q4A6igHHw3YyEwDr4l6mPURa9Ts5hU5iBKnMbT0HqXD0LAn6+1D5f/L2di74Xs+iD92
+	wNfNeWOVXYdigqvJ8J0OucpnWXm9yDWSw2acHTjxvb3v2daq2E4z9w8=
+X-Received: by 2002:a17:90b:1c01:b0:3ac:b764:8521 with SMTP id 98e67ed59e1d1-3b5cbcbe47amr9419725a91.38.1796613070843;
+        Sun, 06 Dec 2026 19:11:10 -0800 (PST)
+Received: from [127.0.0.1] ([219.152.236.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1a929f8cdsm789941b3a.14.2026.12.06.19.11.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:11:10 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net] net/sched: cls_u32: fix hnode UAF in u32_change
+Date: Mon, 07 Dec 2026 02:59:36 +0000
+Message-ID: <6f11cb528311461d8509dc220a21a306@kernelpatch.local>
+In-Reply-To: <179637065896.3146.17927365221769258223@kernel.org>
+References: <20261201075058.64049-1-alex000young@gmail.com>
+ <179637065896.3146.17927365221769258223@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,101 +101,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM7P189MB1137:EE_|GVXP189MB2030:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 87bfb8a4-ac0d-4c15-a0a3-f7caec7301a4
-request-id: 17b25958-328a-4a32-a52d-08df540fa769
-X-MS-Office365-Filtering-Correlation-Id: 17b25958-328a-4a32-a52d-08df540fa769
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|366016|376014|7416014|23010399003|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	gRNN46u4VfCso5+n7N87UQeZgfh3xRSQmV7aX8PKor12tf35ec1cXJ3AsCSAU+44uQN9Y3bi/Cs3e/2muzZV67KdRdlkFwYHV4dMjuF+ZguZFx23i7qAPioTHqZdBK7eHxaltFoOPPPesTTJ5l1WCCfH0xB7CvlugueGox1aed0++k3VIZcuuyDcx51I19qRW6zUxfsPDRMljA9iGHzdSvqCaCrHPewxAcU2Jw/k7t+I3cEbx6iar1L3fuDODKSdtJ7QQ7InIOTnTUMZYu1Zzf3B7xKo7qDT9wrbvTrFvX/cpDlsppkRZYrFFt32iwGue9qjoAxnFv+hxPA0phgLzs+Yj6CK1meEOtj1bUSd6tzdxPGlpTNhaA2zsXzIoWY8ze1K6qC5Ax96JEOJkim9BDS5ovs0UcJBnxSkdQAKoleuGpjz97Pp1DrHKUV64eK1iScI/Y34lb7nxoK4Bi3K4YiZE4zHprYuqk4iU3rx8JG94HygE8WAA1rC7mtiwH5Ja9VsaD5fdAwwY+BJPbdJCO3URstNiHVONjcLT1wJklt112NvH6rt9gRb9gHN1xzlAfNV45kUgmX80NfH5zrTXfu7slkZvXk2V50xcucYE4enaT9+1w1jpeQro5TIfeP5
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(376014)(7416014)(23010399003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tGydMXKHORxrdYX5ZKCZesgfYRg5Mrkl/pm0/HDxdWwpuYh9mWjqEfF7R01T?=
- =?us-ascii?Q?aHKzRjLi3DYyyTgv4CpKfzoY+E+qWFzMPnrhjB007TnJ45WVcsrhFerfNroM?=
- =?us-ascii?Q?8kzty4SXyjESwQmgYTgWuWbTe2qQyzRsOnKzEw3VwLzs26OVG+Ge2ZK4EcZY?=
- =?us-ascii?Q?iNiXniX2kJ+nHcmxqEZ00IyocMPS2E97LLUcdqwxW36TmXKvee6cEnXyFPrN?=
- =?us-ascii?Q?qTyxOTIUSz80h7Og68N5+LYHoZmm17dWzhLe/e8dwhNx2N30SRV/78dYu6A7?=
- =?us-ascii?Q?/11bNmT998DdM5u/o5JVgQwEkfh1v49Kn9XiEUd0jX5Zq5n47Vy9MDrtEg24?=
- =?us-ascii?Q?/9b+8KnTzstupi08pe+JjWbbueDm3pWP92NSkdg9JuDqhZ2hitHB1442Y0Uk?=
- =?us-ascii?Q?AWZ7N5NDC7oZ6u8S424kbV2aqd41KdV1/FiegtSNOuFA0tWGv6wxKwFJ9bK8?=
- =?us-ascii?Q?XWop78IGavGGQSIWKZ7JATbt24QRqKbDAzVEG1hifmVblMiby6T87RWNK1ew?=
- =?us-ascii?Q?vDDvPdSUu+KCh/c+75dsZPy0bB9XOMSczPD7Bj8L7kl0ah4IO3EX0UQvTt7q?=
- =?us-ascii?Q?4C6O6kIr8R1xMVIeLopA026WhbZeDEPiVQssx+cEIkvm98k9ponq3P5y63IT?=
- =?us-ascii?Q?jta8nslcDHtlEGFwgmV6L73yk2sBMVpD1pzvv3yVUPEfsIDWk47Qo7Gm6SHu?=
- =?us-ascii?Q?0/BQA5QreBoZOpgb55pIJ5XlnT/nx0Fh6bPi5kM65wgaHkKbMACwleC0KEdv?=
- =?us-ascii?Q?MIULhpGhhtgILukGG0ApERydaYo02/IkvvUfkUiifvpq45KlpdFrh8eFzyhB?=
- =?us-ascii?Q?om7yRckroM0t1z8tDyX/p71Jf4+iZCnTEmxV5ZyY6yJ+y4ijuXjzRjOSGTIe?=
- =?us-ascii?Q?OBRyaf2AtvY16uHvJ5ZstMzCENTGAocJKuK8hGDi8VA2WqI9qQj6NfXnxM2d?=
- =?us-ascii?Q?PK30sCkyI1aHotSp0idTJdztdyN9XYn1OPD79SVtAuC1i9idaSJyt5ATNgdl?=
- =?us-ascii?Q?a+1SkROG26aVqJ80jRA+FPpzsyhWul/vCp9pQGKbi1BUy7JDkw7iwSRcH0oL?=
- =?us-ascii?Q?p3TQILI+B255XyWGbmqX2B+WVGxoIgkBBWbPXlEtfLbk0ZgbB4nExL2zY9Wb?=
- =?us-ascii?Q?ttLgs8l4JQr4HTy3zf1SGyxCLhvV4yf9yLgZUyzWefSshvIGbRprydZh9l4x?=
- =?us-ascii?Q?n3zt0T38+eifzHsADUoyh9v78GM7aNTpoX1mCshYbKpc389lv8idDuhGLWfs?=
- =?us-ascii?Q?f5eDmKxRePZ/MvuE1gml/8qGS5k+Alzhe/sofL5bNRy4FimSsvoRRdT+CO3C?=
- =?us-ascii?Q?ZHQhOResAaoPZZUQeTw8Umav6qeAUC5a9ugXdMsUUDVtNgeJ0hdkVN+Ybda2?=
- =?us-ascii?Q?mort2Vv74C9xfj5iuBF9azc/Ybe6B5k207qKooC3vIAQxRoCH1Zr3HTXQvTp?=
- =?us-ascii?Q?R0oBEc2C8/WMcUHNLuvGhcWlr8L/hnyFRXVW3aVxETqx/I6PEhcBImNKzOoU?=
- =?us-ascii?Q?68k7QgU/bryNi/LfLiVdRrVEz6n2qSulzWtdIz4fIWNlO6Nf/Gye1k+OCabU?=
- =?us-ascii?Q?aOwElvZ94YQpdn46BQWgADSvItMc5yjB8STo7DxxWZVxlyqBKDjzi65EUi3d?=
- =?us-ascii?Q?hyiALwS8p2pO8QWp539XCPIn4EifT6MqVLVRL8adowAsHwlj2RkyjGhG0J/8?=
- =?us-ascii?Q?04+CZB+yq5cCZiRklaybVaM1YptAxKRKInz1AceOCIXGZV+Niidrn5RSl6wq?=
- =?us-ascii?Q?A0/d7PSCE0EXdInSRLiECYL7sisKMmQnss1SjkVTQFvofEpkEkFFPFEaPjQY?=
-X-MS-Exchange-AntiSpam-MessageData-1: 34Sz9HKjwVLQAaU6yy7BSWvnBZSWiq9CbbE=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17b25958-328a-4a32-a52d-08df540fa769
-X-MS-Exchange-CrossTenant-AuthSource: AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 03:10:32.0712
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J6sB0l5tvDSdWFiUCWcDN/Q3VkMJnMkq3ykbehfhJhwHnVsFuFF6Huz9L9o9z5e6AIiCPKcEmfaidyEM3UTYjpGgzpRC9Y/tH5AW4ntw3T8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB2030
 
-If tipc_mcast_send_sync() fails to send a SYN message,
-tipc_mcast_xmit() returns without freeing the SKBs in the
-local queue.
+Thank you for the review. The hnode reference is now taken before every path =
+that can reach erridr and only for non-root hash tables.
 
-This issue was found through code inspection.
+From f1ced8382a5f220f9a9cc308124ba4b63d126650 Mon Sep 17 00:00:00 2001
+From: zhuorao yang <alex000young@gmail.com>
+Date: Mon, 7 Dec 2026 10:33:49 +0800
+Subject: [PATCH v2] net/sched: cls_u32: balance hnode reference in u32_change
 
-Fix this by freeing the local queue before returning from
-tipc_mcast_xmit().
+u32_change() may drop RTNL while loading an action module. A non-root
+hash node can then be removed by a concurrent RTM_DELTFILTER, leaving
+the error cleanup with a stale pointer. Pin non-root hash nodes before
+any path that jumps to erridr, and drop the pin on both success and
+failure. Root hash nodes remain protected by their owning tcf_proto and
+cannot be removed through u32_delete().
 
-Fixes: dca4a17d24ee ("tipc: fix potential hanging after b/rcast changing")
-Co-developed-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Fixes: e7614370d6f0 ("net_sched: use idr to allocate u32 filter handles")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
 ---
-v2: remove tipc_msg_reassemble() from the changelog and incorrect Fixes
-    tag. Sorry Haoxiang Li for my mistake. But purging the localq after
-    pkts is better.
-v1: https://lore.kernel.org/netdev/20261204021148.91313-1-tung.quang.nguyen@est.tech/
+ net/sched/cls_u32.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- net/tipc/bcast.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/net/tipc/bcast.c b/net/tipc/bcast.c
-index 10d1ec593084..d95b3c62a2c9 100644
---- a/net/tipc/bcast.c
-+++ b/net/tipc/bcast.c
-@@ -424,8 +424,9 @@ int tipc_mcast_xmit(struct net *net, struct sk_buff_head *pkts,
- 		tipc_sk_mcast_rcv(net, &localq, &inputq);
+diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+index 91f4e6458785..666013c983c2 100644
+--- a/net/sched/cls_u32.c
++++ b/net/sched/cls_u32.c
+@@ -898,6 +898,7 @@ static int u32_change(struct net *net, struct sk_buff *in=
+_skb,
+ 	struct nlattr *tb[TCA_U32_MAX + 1];
+ 	u32 htid, userflags =3D 0;
+ 	size_t sel_size;
++	bool pin_ht =3D false;
+ 	int err;
+=20
+ 	if (!opt) {
+@@ -1122,6 +1123,14 @@ static int u32_change(struct net *net, struct sk_buff =
+*in_skb,
+ 			return u32_kid_extack(err, extack);
  	}
- exit:
--	/* This queue should normally be empty by now */
-+	/* These queues should normally be empty by now */
- 	__skb_queue_purge(pkts);
-+	__skb_queue_purge(&localq);
- 	return rc;
+=20
++	/* Non-root hash tables can be removed by RTM_DELTFILTER while
++	 * u32_set_parms() drops RTNL to load an action module.
++	 */
++	if (!ht->is_root) {
++		refcount_inc(&ht->refcnt);
++		pin_ht =3D true;
++	}
++
+ 	if (tb[TCA_U32_SEL] =3D=3D NULL) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Selector not specified");
+ 		err =3D -EINVAL;
+@@ -1216,6 +1225,8 @@ static int u32_change(struct net *net, struct sk_buff *=
+in_skb,
+ 		rcu_assign_pointer(*ins, n);
+ 		tp_c->knodes++;
+ 		*arg =3D n;
++		if (pin_ht)
++			refcount_dec(&ht->refcnt);
+ 		return 0;
+ 	}
+=20
+@@ -1235,6 +1246,8 @@ static int u32_change(struct net *net, struct sk_buff *=
+in_skb,
+ 	kfree(n);
+ erridr:
+ 	idr_remove(&ht->handle_idr, handle);
++	if (pin_ht)
++		refcount_dec(&ht->refcnt);
+ 	return err;
  }
- 
--- 
-2.53.0
-
+=20
+--=20
+2.56.0
