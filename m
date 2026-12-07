@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796670292;
-	b=e7xaKdjKt2gY52bjEVnuyhqoJt/hLpb4FJikTHByUrPytSknCjpXXNc1EPYXOT+obX6L
-	 KYIMTK3PrQrSs171FHKwfn1Pr4pRdrVhM20xLpp7q0uxE+Io2oBvnBbYgHgvxUq5NN5rU
-	 8NQ5BqROXT2FtWipLw5kXhsgTJUAxOg91bj8pEBpLPIfZ2OvW76A3O+KfXZpbUKjpBawZ
-	 Yl3lHA1ZUrQIj0RWmJki3H4L/pH3olGMZYdpRDnxLTEA3w2gDD6Wdz1otoPnN8wy4zE2v
-	 8qOAVSWXLbaf+VPaC9Q2gKBN6aOGfzTWl+j5M8/HHbdN8G3Y3FrKrsvdXCeuF8Vc2hQ==
+	t=1796670294;
+	b=aXrPHcqetWuqR234YUETS9MBSReef7Nlv4k7cXuiEHEnL8lDnddicYWnRbV7wz/mo3pB
+	 7EZIsvxwavn4z7HSEwCpxg30m2SmS+WLrVGSjzE4BlZs6OBBEC+ZQbZ5XuJSv/PknJsL4
+	 1yruwkPgAVAt1NKzSY/5vofiRcWf1QyzC5vqQUME4HDpwCyFxduSWkFQqFHO6gPq104tI
+	 cLCMC7iuTWVg4oYAvRxa+YjgZ5czi11VYCTKAmCEzJmUp6BZJJqUvpJNCg0ri+eaU0TPV
+	 QJnR33EqJPBkkK5NbpbKyV8X+F75wjh814QURwfRK9uDcgAIwnvjsQR8nJxHvPChykw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670292;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=muwXE8of6gJLkwcxCyDygxq4bvnrZzXASHpvxfYXo5k=;
-	b=5AHVOVgzFeYiIAYrFKAuUSaxXCRiDK0G6ee8xE0uf1PyzYAvAR1gIOa1QSaG2dKAoXKg
-	 rYiqpav/MydHOAnLsshRUwEykpzBFfAbBDx6Qo8FI7wNuFfkMatviCNXaRhhSsa6Qzeq7
-	 kzFFsmKfq9LwnBm8m79QL550hlDTtpS315BjXdytsTxzfIsQ8oRs4RTIU40ME/RWV/nDT
-	 CePdPLU/4RzhkYC8OLw4IC2DnThqgsOMNeBuCamCIVBuO9Mhe5yhUMyLUIm5IrvIo8XRF
-	 Bc7bQc9+EKfwKR3Ffkipc5jo2tDigOkKyDyH6Qd1+Uqq5T6gj3UmlSFRe8DUM7WPFDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670294;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8FUmWNAmr0EZyYo2dtQgp6VgVU+nsz+B+L/nGWhXTg8=;
+	b=xXBKLrGTyCVpB1o7ifmjuc4rShQLioVZC/VmH6U9yjEttb55IhJzvVLc4ltEy4S7OPWb
+	 wzXnmV/pGTBsgaJfraDpayFlHEkiHzzprzdoTE88jo3jbHVAOE/cOFg9380vrzIRUyPPO
+	 79c4IVkkcg/PdbhOvd1EjobDPmJ5A9qQ1cU/ZkARrvgfOS/BiO/0ejWnxf5dR11CPWDIA
+	 xY/9u5zeMZqGLUpIE0kR/LMNxj7xKeuXDbYSzijmDh5U8L2Br8O6YbwczBLgfkeq9MARO
+	 z19tyAnLXaREkA395Eh/nyZuIBFkdGaIA4JR9hpVjSCDaccUzC5xNdXJJ5Oo6CF2yrQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N9VguPXY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmcYL75X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087C6606A32D;
-	Mon,  7 Dec 2026 19:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087C6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFE9606A31D;
+	Mon,  7 Dec 2026 19:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N9VguPXY
-Received: from pengutronix.de (p20030102af17cb00e451786be06892e0.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:e451:786b:e068:92e0])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1F076201AEF;
-	Mon, 07 Dec 2026 20:04:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796670286;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=muwXE8of6gJLkwcxCyDygxq4bvnrZzXASHpvxfYXo5k=;
-	b=N9VguPXYivXqXQYSr64MsNfSBczsuA4aQUXuvDOdUXRp5vteLZimFsgPficVvEIvxQSFbl
-	HgDjv6fC5KakHj73qUlPF4t6ocdHjIFH+sU29AxHBocVV2voXQx22Q7a70xyHP+HO0sd8j
-	NUdw6MqmpZEf23emJKsbuy529UBrOvgc4lHF+ty8CjwaP1Bz/RmToAEPu8Lb5WA7BCllXY
-	SM+jtM3QHbcWmHN3w3QO2HnyQy8JDMkPIpIWDIlJGdAdwpPvaMqCByvZqPDj3AljBxtkJP
-	vKUbrS/06v8I+Ofm7mQAlAApbeyL1saSjNQb2WjUeZocK4oiym4HdLkEfhlGkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796670286;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=muwXE8of6gJLkwcxCyDygxq4bvnrZzXASHpvxfYXo5k=;
-	b=amwYilWf4PAhe8gUsNnz+JTmCrOidqe8WjKKC2u4pbO00lN4OYa2xGxx2DHAcCAvrDZl9t
-	jebaxITDZJT9k6BOo1ooB4+uY+EFTDvCw24Io6Y6DvTR4YdySYISFDLM/EAqdoW25WKPi6
-	hUC6b0g9nesDJPJDMNRLcFiCAoT4ivdwV9BS69bjpuV1sQOyFOSKepABTIRWtPY36GS29b
-	G71cutOj3IcZywLMon3z88bnrd6Ibf7j4jB/gBt0rqwXU8cq9TyN9eaaNflJuHD6Ek/SzP
-	DNecTgF2f5kuMQdeAr/OIRprN/EeJThyYMlOMZQlADkZ2gQZEBvRgo1VVgScfg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796670286; a=rsa-sha256;
-	cv=none;
-	b=Qj3XI+06Jda1i4gqe9KWPDx/asV/mWB/ohAjy63PWQzzPC+IofplchzdzpOFOSj2Xaex+/
-	BcfDWoJQ3gHzF19NYKsOQ1HGbMI3NUzDzQDkl0fLvb1Xl7Ej2aVtJWrXNViJu6NmWEQwwR
-	AGLxV/Xx1JWIx/80OyJtR5oGBGz1sAPeOT1yP9bTGWpPNZdoRneBAkwGTW5OIbW/O35cGi
-	fo2c7/nPEir6s0TEJZxaaUseRJ6gpTVEShvkPqrbsA33J3TDjxfga3ZgSJ+X3k9q70/KYI
-	HMXA6kPlfVZk677g3MuQM2923RXemSVahOru35Rk0QDCJMtO5BZR8tFCZhLU5A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	kernel@pengutronix.de,
-	linux-kselftest@vger.kernel.org,
-	fmaurer@redhat.com,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 8/9] selftests: can: cover J1939 transport abort and timeout paths
-Date: Mon,  7 Dec 2026 20:03:07 +0100
-Message-ID: <20261207190408.3269333-9-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207190408.3269333-1-mkl@pengutronix.de>
-References: <20261207190408.3269333-1-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmcYL75X
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796670294;
+	b=gllpQJK3gmckBnI87WxGqiFXhWmCTvWvg7UvNglb/81WQpJ8e6uEI+GAXUB0E8p3nbAC
+	 Ue9lsNBkgDHCdsQQK/YZfACDsIMfpYSokwDOuijNrN7O0ugbKGk/uYqgtwDQMKcPg+GYq
+	 GO0k7bklBRk8iNilCrY4EcgwkcooE8REz/HjJD+q7SvOtu0eQVWSHrnA1b1K5jOnqy3Lq
+	 8sKojTinhlJyYk5DRkrKgKt6jOtBvCEtkK9ySpRo+b7NQTUs4ni4ceUJVpk9sY7kCgEWj
+	 A+efQyZ8uUvL7vtIld5tL6FdT8MQCqV7nGVyLs2HCIU9iPB4n4rN40k/FfSQdVYuYXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796670294;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8FUmWNAmr0EZyYo2dtQgp6VgVU+nsz+B+L/nGWhXTg8=;
+	b=3BAWXaPN5M+IT4dZNMdViDZfbjMxEzyE1V2SzjJNSraL1CKayUe9LDPtkV4vvc19g2Ou
+	 XlWpERbWIe9TJJOj8EpRxXmssivv0aObcQ74GjMPjv8J5sEn37AXWiXrN6lJTQorivWAC
+	 eQtiAYQBkfWrxeOX7sPTwsvkqe5BzgWEU3btxh9/pB/6B2ddVsXBQGcSv0sFJPcn5lrG0
+	 FRg8N4DSrjvfxOL1ex1ZBhBR/xqvBK17Au8WQFSRb75p0J5FZ3AXxWUE0nXHNt1YzW20u
+	 KLnYsOEZ1JyBHjE9PvQMHgrtlYCR7DphRXBvoVVREXQaX+aPd3CLBnMivToMq82zp7w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 555DA1F00A15;
+	Mon,  7 Dec 2026 19:04:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670294;
+	bh=8FUmWNAmr0EZyYo2dtQgp6VgVU+nsz+B+L/nGWhXTg8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HmcYL75XCKHVLuU9tsdCde+bGpIUKCybYQBJVEKBhFK9mUGV1o1f75qy2nrQoKGn8
+	 bl5ndOIVFKXh5G5tNsQU2s0H6emGNRkjzupxzJ99AV9OD3sxJCZovibOZApgFvrKE8
+	 8CcaIO19m24ysnZGzV5jdFRoByslrbFf3UsvIr384sXJ+QY+8rM3OaTEy3amcnB93h
+	 iAOoz1NJUrz6XvCl10+ZBQj4zZ1uiBj4CVMzUoa/pkti7jeCkGbO8++wvm07e58T6+
+	 VxNJ8X1x3smf65v7V9e9yBOhQc/2k0Y8ZM/ov2+hmIugdy/sdlUp/dQlNz6p486Esr
+	 YzCIu97F4/3jw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D148F50EA5;
+	Mon,  7 Dec 2026 19:04:51 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 22:04:52 +0300
+Subject: [PATCH net-next v11 3/3] MAINTAINERS: Add CS7542 network engine
+ support
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,366 +83,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-cs7542-ethernet-v11-3-caef8eda49a3@gmail.com>
+References: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+In-Reply-To: <20261207-b4-cs7542-ethernet-v11-0-caef8eda49a3@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796670290; l=843;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=SiG4geUUiiLi0V1NZ79byd1lBikIXd37Qs82HStYriQ=;
+ b=Pdjkzqw1tpdFPH26Y6YVmsRZplsankA6/cJ4/tUkPltWBnRa4Ye3NUV3/KTKsfq80wLS59mLy
+ zk2UxLYuSxGBaZ1wPtoKxOeVjwc/rQk+S4S4ecqzHzoAoDOVIdxOs3o
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Add transport edge cases to the multi-frame tests. The round-trip tests
-only run transfers that succeed, and no TP transfer there is split into
-CTS blocks. They leave out these cases:
+Cover the Ethernet binding and network engine datapath. The shared
+global reset provider is maintained separately under global control.
 
-- a CTS that asks for fewer packets than the message has
-- the T3 timeout, when no CTS follows the RTS
-- the T2 timeout, when no DT follows the CTS
-- an Abort from the peer
-
-The timeouts must end in a Connection Abort. The Abort from the peer must
-cancel an incoming session.
-
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-8-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../testing/selftests/net/can/j1939_helpers.h |   7 +-
- .../selftests/net/can/test_j1939_multi.c      | 271 +++++++++++++++++-
- 2 files changed, 276 insertions(+), 2 deletions(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-index 193bcdb4e6ca..790540323156 100644
---- a/tools/testing/selftests/net/can/j1939_helpers.h
-+++ b/tools/testing/selftests/net/can/j1939_helpers.h
-@@ -12,7 +12,12 @@
-  *
-  * Timing modes: timer checks use relaxed bounds by default, so that slow
-  * machines such as QEMU in CI pass. Set J1939_STRICT_TIMING in the
-- * environment (any value) for tight bounds on a real machine.
-+ * environment (any value) for tight bounds on a real machine:
-+ *
-+ *	J1939_STRICT_TIMING=1 ./test_j1939_multi.sh
-+ *
-+ * Where a bound differs between the modes, the check picks it with
-+ * j1939_timing_ms().
-  */
- #ifndef __SELFTESTS_NET_CAN_J1939_HELPERS_H__
- #define __SELFTESTS_NET_CAN_J1939_HELPERS_H__
-diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-index 410e602a475c..ad1085472cbb 100644
---- a/tools/testing/selftests/net/can/test_j1939_multi.c
-+++ b/tools/testing/selftests/net/can/test_j1939_multi.c
-@@ -5,7 +5,8 @@
-  * A CAN_RAW socket plays the transport peer against the kernel J1939 stack,
-  * in both directions. It takes the other side of the RTS/CTS/DT/EOMA
-  * exchange, for TP with a short message and for ETP with a payload that
-- * spans several CTS blocks (DPO windows).
-+ * spans several CTS blocks (DPO windows). The tests also cover the TP CTS
-+ * block limit and the TP abort and timeout paths.
-  *
-  * Known stack race: the stack updates a session from the loopback echo of
-  * its own TP and ETP frames. A CAN_RAW peer on the same vcan can read
-@@ -58,6 +59,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CMD_RTS		0x10
- #define TP_CMD_CTS		0x11
- #define TP_CMD_EOMA		0x13
-+#define TP_CMD_ABORT		0xff
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 27bfe399c54c..7268b0796edb 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7213,6 +7213,13 @@ M:	Jaya Kumar <jayakumar.alsa@gmail.com>
+ S:	Maintained
+ F:	sound/pci/cs5535audio/
  
- #define ETP_CMD_RTS		0x14
- #define ETP_CMD_CTS		0x15
-@@ -72,6 +74,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CTS_NEXT_OFF		2
- #define TP_EOMA_SIZE_OFF	1	/* le16 */
- #define TP_EOMA_PKTS_OFF	3
-+#define TP_ABORT_REASON_OFF	1
- 
- /* TP.CM_RTS max packets per CTS: no limit (SAE J1939-21:2001 section 5.10.3) */
- #define TP_RTS_NO_LIMIT		0xff
-@@ -118,6 +121,67 @@ static_assert(J1939_NUM_PKTS(ETP_SIZE) % ETP_CTS_MAX_PKTS != 0,
- #define TP_CTS_ALL		J1939_NUM_PKTS(TP_SIZE)
- static_assert(TP_CTS_ALL <= UINT8_MAX, "the TP.CM packet counts are one byte");
- 
-+/*
-+ * arbitrary limit on packets per CTS, sent in the RTS, below the packet
-+ * count of TP_SIZE
-+ */
-+#define TP_CTS_LIMIT		3U
-+static_assert(J1939_NUM_PKTS(TP_SIZE) > TP_CTS_LIMIT,
-+	      "TP_SIZE must need more packets than TP_CTS_LIMIT");
-+static_assert(J1939_NUM_PKTS(TP_SIZE) % TP_CTS_LIMIT != 0,
-+	      "the last TP CTS window must be partial");
++CS7542 CORTINA NETWORK ENGINE
++M:	Fil Dunsky <filipp.dunsky@gmail.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
++F:	drivers/net/ethernet/cortina/cs752x_*
 +
-+/*
-+ * Connection Abort reasons (SAE J1939-21:2001 Table 6); the kernel names them
-+ * J1939_XTP_ABORT_*.
-+ */
-+#define ABORT_REASON_BUSY	1
-+#define ABORT_REASON_TIMEOUT	3
-+
-+/*
-+ * TP responder T2: wait for the next DT after CTS (SAE J1939-21:2001
-+ * section 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T2_MS		1250
-+/*
-+ * TP originator T3: wait for a CTS after RTS (SAE J1939-21:2001 section
-+ * 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T3_MS		1250
-+
-+/*
-+ * Bounds for the time from before the test opens its socket to the kernel's
-+ * abort.
-+ * The values below are guesses, not spec values.
-+ */
-+
-+/* relaxed (default, for slow VMs): catches a timer that fires early or never */
-+#define TP_RELAXED_EARLY_MS	450
-+#define TP_RELAXED_LATE_MS	1250
-+#define TP_RELAXED_MIN_MS(t)	((t) - TP_RELAXED_EARLY_MS)
-+#define TP_RELAXED_MAX_MS(t)	((t) + TP_RELAXED_LATE_MS)
-+
-+/* strict: also catches a doubled timer */
-+#define TP_STRICT_EARLY_MS	100
-+#define TP_STRICT_LATE_MS	200
-+#define TP_STRICT_MIN_MS(t)	((t) - TP_STRICT_EARLY_MS)
-+#define TP_STRICT_MAX_MS(t)	((t) + TP_STRICT_LATE_MS)
-+
-+/* for any timer: the relaxed bounds must contain the strict bounds */
-+static_assert(TP_RELAXED_EARLY_MS >= TP_STRICT_EARLY_MS,
-+	      "the relaxed minimum must not be above the strict one");
-+static_assert(TP_RELAXED_LATE_MS >= TP_STRICT_LATE_MS,
-+	      "the relaxed maximum must not be below the strict one");
-+static_assert(TP_T2_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T2_MS must exceed TP_RELAXED_EARLY_MS");
-+static_assert(TP_T3_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T3_MS must exceed TP_RELAXED_EARLY_MS");
-+/* so that strict mode catches a doubled T2 or T3 */
-+static_assert(TP_STRICT_LATE_MS < TP_T2_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T2_MS");
-+static_assert(TP_STRICT_LATE_MS < TP_T3_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T3_MS");
-+
- FIXTURE(j1939_multi)
- {
- 	int ifindex;
-@@ -567,6 +631,116 @@ TEST_F(j1939_multi, tp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
- }
- 
-+/*
-+ * TP RX, per-CTS block limit: the RTS asks for at most TP_CTS_LIMIT packets
-+ * per CTS, fewer than the message has. Each CTS from the kernel must ask
-+ * for TP_CTS_LIMIT packets, or for the rest.
-+ */
-+TEST_F(j1939_multi, tp_rx_cts_block_limit)
-+{
-+	struct can_frame frame;
-+
-+	ASSERT_TRUE(tp_rx_roundtrip_ok(self, TP_CTS_LIMIT, &frame))
-+		TH_LOG("TP RX round-trip against the raw peer failed");
-+
-+	/* frame is the kernel's EOMA */
-+	EXPECT_EQ(get_le16(&frame.data[TP_EOMA_SIZE_OFF]), TP_SIZE);
-+	EXPECT_EQ(frame.data[TP_EOMA_PKTS_OFF], J1939_NUM_PKTS(TP_SIZE));
-+}
-+
-+/* Set *min_ms and *max_ms to the abort bounds of a TP timer of timer_ms. */
-+static void tp_abort_window(int timer_ms, int *min_ms, int *max_ms)
-+{
-+	*min_ms = j1939_timing_ms(TP_RELAXED_MIN_MS(timer_ms),
-+				  TP_STRICT_MIN_MS(timer_ms));
-+	*max_ms = j1939_timing_ms(TP_RELAXED_MAX_MS(timer_ms),
-+				  TP_STRICT_MAX_MS(timer_ms));
-+}
-+
-+/*
-+ * Wait until max_ms after t0 for the kernel's Connection Abort to the peer
-+ * and store it in *frame; *elapsed_ms gets the time from t0 to its arrival.
-+ */
-+static bool recv_abort_timed_ok(int raw, const struct timespec *t0, int max_ms,
-+				struct can_frame *frame, long *elapsed_ms)
-+{
-+	struct timespec now;
-+	bool ok;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	if (*elapsed_ms > max_ms)
-+		return false;
-+
-+	ok = recv_kernel_cm_ok(raw, TP_CM, TP_CMD_ABORT, frame,
-+			       max_ms - *elapsed_ms);
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	return ok;
-+}
-+
-+/*
-+ * Wait for an error on s and return it (SO_ERROR), or 0 if none came within
-+ * J1939_RECV_TIMEOUT_MS.
-+ */
-+static int sock_wait_error(int s)
-+{
-+	struct pollfd pfd = { .fd = s };
-+	socklen_t len;
-+	int err;
-+
-+	if (poll(&pfd, 1, J1939_RECV_TIMEOUT_MS) <= 0)
-+		return 0;
-+	if (!(pfd.revents & POLLERR))
-+		return 0;
-+
-+	len = sizeof(err);
-+	if (getsockopt(s, SOL_SOCKET, SO_ERROR, &err, &len))
-+		return 0;
-+	return err;
-+}
-+
-+/*
-+ * TP TX, RTS->CTS timeout: the J1939 socket starts a TP transmit; the raw peer
-+ * receives the RTS but never answers with a CTS. The kernel must give up after
-+ * T3 (TP_T3_MS), send a Connection Abort and report the error to the sender.
-+ *
-+ * The kernel starts T3 when it sends the RTS, and starts it again when it
-+ * receives its own RTS back from the CAN echo (j1939_xtp_rx_rts() in
-+ * net/can/j1939/transport.c). The wait is timed from before the socket is
-+ * opened, so a delay in this test cannot make the abort look early.
-+ */
-+TEST_F(j1939_multi, tp_tx_rts_cts_timeout)
-+{
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
-+
-+	fill_pattern(payload, sizeof(payload));
-+	tp_abort_window(TP_T3_MS, &min_ms, &max_ms);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_tx_start_session_ok(self, payload, sizeof(payload),
-+					   &frame));
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not send a Connection Abort within %d ms",
-+		       max_ms);
-+
-+	/* the T3 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+
-+	/* j1939_xtp_abort_to_errno() reports a timeout as EHOSTUNREACH */
-+	EXPECT_EQ(sock_wait_error(self->j1939), EHOSTUNREACH)
-+		TH_LOG("the sender did not see the aborted session");
-+}
-+
- /*
-  * ETP RX: the CAN_RAW peer transmits an ETP message to the J1939 socket.
-  * The kernel requests blocks with ETP.CTS; raw answers each with a DPO and
-@@ -689,6 +863,101 @@ TEST_F(j1939_multi, etp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
- }
- 
-+/* Send a TP.CM_Abort control frame from the peer to the kernel. */
-+static bool send_abort_ok(int raw, uint8_t reason)
-+{
-+	uint8_t dat[CAN_MAX_DLEN];
-+
-+	cm_dat_init(dat, TP_CMD_ABORT);
-+	dat[TP_ABORT_REASON_OFF] = reason;
-+	return peer_send_cm_ok(raw, TP_CM, dat);
-+}
-+
-+/*
-+ * Open a TP RX j1939 socket, send an RTS that allows all packets in one CTS
-+ * and check that the first CTS asks for all of them.
-+ */
-+static bool tp_rx_start_session_ok(int *j1939, int raw, int ifindex,
-+				   struct can_frame *cts)
-+{
-+	unsigned int sent = 0;
-+
-+	if (!tp_rx_open_and_send_rts_ok(j1939, raw, ifindex, TP_CTS_ALL))
-+		return false;
-+
-+	if (!recv_kernel_cm_ok(raw, TP_CM, TP_CMD_CTS, cts,
-+			       J1939_RECV_TIMEOUT_MS))
-+		return false;
-+
-+	return cts_accept_ok(cts->data[TP_CTS_PKTS_OFF],
-+			     cts->data[TP_CTS_NEXT_OFF], sent,
-+			     J1939_NUM_PKTS(TP_SIZE), TP_CTS_ALL);
-+}
-+
-+/*
-+ * TP RX timeout: the CAN_RAW peer opens a session with RTS but never sends the
-+ * data; the kernel's T2 timer must abort the session and emit a TP.CM_Abort.
-+ * The kernel starts its receive timer when it gets the RTS
-+ * (j1939_xtp_rx_rts()). It starts it again as T2 when it sends the CTS
-+ * (j1939_session_tx_cts()) and on the CAN echo of that CTS
-+ * (j1939_xtp_rx_cts_one()). The wait is timed from before the socket is
-+ * opened.
-+ */
-+TEST_F(j1939_multi, tp_rx_timeout)
-+{
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
-+
-+	tp_abort_window(TP_T2_MS, &min_ms, &max_ms);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not abort the stalled rx session");
-+
-+	/* the T2 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+}
-+
-+/*
-+ * TP RX abort: the CAN_RAW peer aborts an open session; the kernel must cancel
-+ * it and deliver nothing to the J1939 socket.
-+ */
-+TEST_F(j1939_multi, tp_rx_abort_from_raw)
-+{
-+	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+
-+	fill_pattern(payload, sizeof(payload));
-+
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(send_abort_ok(self->raw, ABORT_REASON_BUSY));
-+
-+	/*
-+	 * Send all DT frames anyway. A kernel that ignored the abort would
-+	 * deliver the message.
-+	 */
-+	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
-+					TP_FIRST_PKT, num_pkts, payload,
-+					sizeof(payload)));
-+
-+	EXPECT_TRUE(recv_none_ok(self->j1939))
-+		TH_LOG("socket delivered data despite the abort");
-+}
-+
- int main(int argc, char **argv)
- {
- 	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
+ CTU CAN FD DRIVER
+ M:	Pavel Pisa <pisa@cmp.felk.cvut.cz>
+ M:	Ondrej Ille <ondrej.ille@gmail.com>
+
 -- 
 2.53.0
+
 
