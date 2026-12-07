@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649004;
-	b=5lGVaELupnOrpl4vtoTDT53w6LMUx5w1/1Zaxiwwmxz0GB8qiYv2QNQk3ss5euAvAwio
-	 zZp93fe0V8go6bicDOJEyKgrLGXgV3TuGxYLAoOxYuODxXOg5DItWic3xduKG+ZaIJ1tj
-	 nl7F5TFbPzMv5lWtdrI0BQxEi5vGC+sTGMfiJPWUJPh9MP9irx9qf7BaTPbpctbCJ3pJ4
-	 1d89o8owZFNS9wCznT+hqR52KipsuSCv5ENoQUEEsYVTcAGEoicUz7XocNteO3xe7HCRT
-	 NZ1FV+AgseyKwGbdbRnGDZZ8y19KrxUiVc1AmyMf0/t8QZGhxqpbo8+WqbqBtIIgaJQ==
+	t=1796649157;
+	b=X9tECvFNkkzusg+jpAA+eM3l1ysQKkfJp+TcM9lXYz92hB0nfq6wQi6t6Wn+fdGpUIhW
+	 tW/vaUp9fuHRZK+hnm+u+JLR1Yw8rpQNPkDOf61QjWCoVT4MsVa5lj7MlT4BpUiEAIEo2
+	 sBjDUeVUdqaD2lR3E5FXmjZN04oTNH7MecbOV1/rlug3CikLSDzykIM7hcGhwi1N8egMB
+	 thNaraUE2hqwXTnaf9XQDE8RXRN1FWvGSbC9UbGjYPAKDSHTZ4+7UqX2kx17olwUUcZQN
+	 6vlDboKlRoLd+7cmJTzson4z7Xfkg71Ws9tcbB3kLvz/2IXJ46qBDLOanKROGXRHTYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649004;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
-	b=tPhv96s/jMAh+1I4YpI3r6LfMJQK4n6peoQu0vOBZitJO5KS9qDzu1+NYceGAcCLxWOI
-	 YyBnSsNIzvXz62uAJ6EvTIGCW6bk0wNsazu8VnWqLsAXR3Yloquq5Cj/os+/DgnIB3wI4
-	 6qbXiysW4iI2np0Qt1z7sxjSxhPTJD8b3bOc+DmXuD2j6rlEdnnfBNgtiKtzki7G4xrq2
-	 kF72gE7BGa6rhv9emZ9OLBkAjBX6ltovNP0dh28ix+TqTPOFhzt7hUid+BVLWFH/Lyna5
-	 nIaF341q1h+vN5LigSwBVD9g5niMFvSJIgKN9eXckdK/mtR6oych4REEuDXoOpgGCSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649157;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=c9AMf0yAWDYuuZKt/Vj+pE2yQiCSnX5pruImmVvxCZo=;
+	b=BRM7bJMh61G/RxDMn+L/BDTjJJUpJRAPHvufu6P7VH6TBcolP16nPSENPLW3w7+/2yJp
+	 RN6jIZAHSld3m3+lZcTy5VJEUxpdlR1U1r/GwNyVttuNm/0S2Jv5/G/LCZpnHlNrzEyzI
+	 0zp6IhGnVwRjSGEGpwAwtojKbmgIQIioIGBBaH3r0FNr6Yc3ys2f9fJWxPCwSMeDIgvrU
+	 gMhPC32/NKDqVqYp3IFi+yj6sbg0X6CvIhTRqStNdh8x2MgBjACKjs3hYCr0khTxdDHjv
+	 GGUl55gnXY0QH2KxydDsY0IY0FG3GjSYzCjPz45YkCbQAwrMEaXRuS/8+ry6KI2mzSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=b6WjjCpB;
+	arc=none smtp.remote-ip=74.125.82.98
+Received: from mail-dl1-f98.google.com (mail-dl1-f98.google.com [74.125.82.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E135D606A6AC;
-	Mon,  7 Dec 2026 13:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E135D606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFCA606A322
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AFCA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yy4iEvm2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 944484E418EA;
-	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61076602E2;
-	Mon,  7 Dec 2026 13:10:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0FDB511EA15C5;
-	Mon, 07 Dec 2026 14:09:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796649001; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=NYhc4WGyrbgQwibsQSBULsPGJkkzsKOayP92OJMpvVQ=;
-	b=yy4iEvm27kEWRHZOyMs/I/7RZOJWvap1Uo1buWhlkxOus7MMEoZQ9ujDP4yx0ktgQuhygE
-	KKensSxVCKii+tZXnNMX9y/cwgHyJFBNPi6/rutovghyp3Z4hXtydrSSMWEKimGCbh0Y8A
-	FGOlbPzT1Fj1Nqv0WDoPZawatcKTuVIHLfyX9I7PQrDFgBchoumbaQjpa44Mkej88KijdN
-	AbMfCMztTUqLMjMqLjqfES2OWsrghVaK4nc1+QNtQySjrhc2JvAbfH95p39BDBAxzfKrV3
-	0pUCWD+tMdoTrzluTFMKhaixOmFe9wIZYFNlSHgDXU4hQBeExvvXRqjcxeCo+w==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Mon, 07 Dec 2026 14:08:50 +0100
-Subject: [PATCH net-next v2 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=b6WjjCpB
+Received: by mail-dl1-f98.google.com with SMTP id a92af1059eb24-1b5d5f12565so2220809c88.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 05:12:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1796649156; x=1797253956; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c9AMf0yAWDYuuZKt/Vj+pE2yQiCSnX5pruImmVvxCZo=;
+        b=b6WjjCpBQR1A/aNWSg54Q7zpN7FwiEh1eEfVWhzxacOW7WqSmYk9JBDN00a2CvSmtV
+         poSIs1K3Fj7JjNYhTnk9fC+bOOISGwypwTX53MjyOF0bSgzANFmBht1yo9DsB3eS6wqi
+         PwoTmiAKMtka8gX6RVgZtgMeK053O3ADJC/fnGvxFhc01QWW/96iytR/cLqM2kyEJBpn
+         wxeAeK4ua7a7YgLz8JUiwncWFvb8dmmNkM98lxJLRDUVhu9Qbw4Tkcz4nF/aLLt+WSGe
+         OabLNzxtI4vITxnNBCjPIyQo5kfInj2cCywHccKI8Ika7wp5z7GNWR2ASXZo7PbFXLGr
+         hgVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796649156; x=1797253956;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c9AMf0yAWDYuuZKt/Vj+pE2yQiCSnX5pruImmVvxCZo=;
+        b=Qz+5OKz7vztPmFYQo4EqrJv1LKyWSY7m0YKXEPSbSi01PcrzqRjUZVp6pwI7QSClXF
+         CoCWGJrPU67pMXGA0B34OXcsUzb7eS9nSDjPAYvihH6lrAM+jjurymF1QxZGUJqqBzSo
+         26eQBoZ65Nkm1EZItj9dJgt+GCGQFiQbfn2g5mqrYOekM4RCV9Vg5L94+IxFXS/oMYqD
+         CvE2G5D48VYBctDDd42/6VPb17KkGxgAI+czexK5nShxwyWBqjIiHLpODXBhz8b4ErZC
+         ga8/mlJH1gP09EXjAUiu1GC1g2SHrqstLRRXJy14LbKcFlm+ZFBp0UGhu9undWMxY4lV
+         dRwQ==
+X-Gm-Message-State: APuU4Z86yp9CqqUAmGaYrWoOz3zHdoZkEi13oqwz+stP+nh8j9cTolwr
+	n1trNmEYyYRntFArBcJ/js1xYSYlS/Olpp4vsRso74jk/tgzOxAAhzBFzXk6AXj53ZgD94E33Ah
+	8fYf3euPLAEU2x9LV+vjbLpITiQ1H9AyC0y9p
+X-Gm-Gg: AZFdTZdNb0CV8N6xaxMlycpFp0sQSMiaKDAmqWbcqKXSiNGk0NT0HbDE9db3veTt6GI
+	N7x04P6l69G18XFn+17eBaOwg53/mrn0cDyTTms41CpK7McP7aNQNmYrU6Ejf+fsaupPIlhyoZy
+	BZbGsAnq2Aa33mVwEOpEdvCGTtWVAVAhm2Y66f/TTn7HlkjWZV/I8Xb1MyEr0bbYVA6Wm9YAby7
+	JdJPvdfdtXGluA0eW8Osctg2/GTX9UQyA3pgjRngwIodANS67ISj7rip5x178Hk2LT7HSFzn63U
+	sMSLcjICAHjRpXfZ8Qt+XBmbmmEz1Y+7vyNEfw1PCnyozg+eDBAT37zR+zfOGLVJ1WzQBrT7FDP
+	9Vwi3gD9Q/ka98Iy+g8E+spZ+uMyHRTg8gfdVwDE=
+X-Received: by 2002:a05:7022:294:20b0:1b5:3417:9bc9 with SMTP id a92af1059eb24-1b5d7233662mr9994541c88.26.1796649155530;
+        Mon, 07 Dec 2026 05:12:35 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3875223453asm1753619eec.29.2026.12.07.05.12.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:12:35 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id D98CB3400DA;
+	Mon,  7 Dec 2026 05:12:04 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: hangbin.liu@linux.dev
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] selftests: fib_nexthops: Reset rc before the no valid neighbor tests
+Date: Mon,  7 Dec 2026 13:12:04 +0000
+Message-ID: <20261207131204.1535284-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axZyHMpvjvy_9WuA@fedora>
+References: <axZyHMpvjvy_9WuA@fedora>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,93 +107,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-feat_tps23861-v2-8-56cd36af4767@bootlin.com>
-References: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
-In-Reply-To: <20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
+Hi Hangbin,
 
-Move the required initialization sleep time out of reset, now that probe
-can power up the chip itself.
+> Each run_cmd will reset "rc". The later checking only make sure the
+> system works good.
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
+You're right. This patch can be dropped. Sorry for the spam.
 
-Change in v2:
-- Move the msleep out of reset.
----
- drivers/net/pse-pd/tps23881.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 8348545dc7ad0..be65bdf7b5467 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -1442,6 +1442,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1462,6 +1463,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-@@ -1470,17 +1477,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
- 		usleep_range(5, 10);
- 		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
--
--		/* TPS23880 datasheet indicates the minimum time after power on reset
--		 * should be 20ms, but the document describing how to load SRAM ("How
--		 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
--		 * indicates we should delay that programming by at least 50ms. So
--		 * we'll wait the entire 50ms here to ensure we're safe to go to the
--		 * SRAM loading procedure.
--		 */
--		msleep(50);
- 	}
- 
-+	/* TPS23880 datasheet indicates the minimum time after power on reset
-+	 * should be 20ms, but the document describing how to load SRAM ("How
-+	 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
-+	 * indicates we should delay that programming by at least 50ms. So
-+	 * we'll wait the entire 50ms here to ensure we're safe to go to the
-+	 * SRAM loading procedure.
-+	 */
-+	msleep(50);
-+
- 	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_DEVID);
- 	if (ret < 0)
- 		return ret;
-
--- 
-2.43.0
-
+Tim
