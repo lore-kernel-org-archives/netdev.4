@@ -1,49 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679014;
-	b=iikS7bmJR+Pl/GBUKfzbFJirZJZaoJCrkAePEQkQ8Z4Wnnh02JMyy9NS+9qiuyMENpFq
-	 99GBEgTor76zl5tshzif+UyfC4zdlKnpk8VBdFSyb/YjIunOs1PimAJWXlmoilx2xx/jN
-	 psBPIozukm0Y8WsAgE3aPl5vxfJb6s+XsC7a7Bb7wdNekJ636BFdsvzAkAhb+I1+RMjZX
-	 ZD4K0J3yiCXtHILcKed4lfE+90PFdBbghUGi+tU6ebLlWsvWz+NG8rlrszJabEVFcnwsS
-	 5HHtdioh7TS2rF4NoWJTbA73HD1pydE0EsaQlzhmKMR/UCbFLLkxuGOK6PFUI9/GuAQ==
+	t=1796679004;
+	b=RkBuP6pDjPQv9HAvB6Q3MiIzeGfEQ7pAGe4s2yokdP9T7oMp3vdg4hKbSeLcYHPUMcR8
+	 2/TqiYk4iaJssofoJZ4vTrJxC0iOnV/dCjPXoDPkztv68BqJLbUeULtaGhU7LBfjldYvv
+	 L1MsMSC8zFYevB/1aFW4/1Ov3y2BkNB/b6UrpLzGAbI7ZKxuxhdvxjEu+p0szmF4CgcAh
+	 6gMiI0oS5tyBcRi3+r0xfQwRb0rjzIoPS4XMRVNDOfD0NVHMTiesarHtcV1WSd3Aj8Jei
+	 FVOLvf+Jjf+jHAmTN1459UgmReol3UGoeg1UGIzifBzQhKKAMrS1byPdRzoO8EpAtkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679014;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
-	b=mtSWmEVH7zWH4Y8nR2tpcXbjYrX2dQTY3Zndle8MR229DrqsPfjLd23gdSeLP79xpC6c
-	 kkk8vCJH5vqIL17ajecw6EwCNWwJ+tGo+vvCqOKuX02tkZOuhM6lBY9KCei57YjRhTUA9
-	 xkXcAfIbDEIRKlKeuVGpFynwxP4JpegsGXbs2dqlZMKtQaFZKk6nCQSU+2xejkkrugQ0J
-	 XmheHOA0q1YER3vGzpbYYtYv4O5Rc9l4xJ9jZZf17BFU2mOqBouzaxN9W7kymqc5D7YzZ
-	 +OLZR2g2kLqwDIraFtBfAtObhRofvXKQ1aSPSJOL4LSYhxYuY78gMgUeWQYSnzbJDZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679004;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
+	b=n8DKAFv4msUR7qoNmXtin2fSWengSd4VDsosjREv1aKpnyNMUNXash3fC1OZ8WKXChug
+	 VRlEm9z6AseVr2UxDwP+oDVueulxQMfPDo8M+jqrdFqQNxVqs6A/lq3dlOVq/KJ6xcC0D
+	 iHkJx47KyRh2VvTJEv6TKPthQ4ERPNNSLvQrQOLNo9K2A4B3nGk98thNr8aKKyITbPa0j
+	 vD4LHItUp8X6JW789ud2xNv/e6jC/lEXvPa5PG7S2MiyIPd/XpoeCtCnlvZycq+cnfNmp
+	 8oFWH3CbQn26k/UxrRWNHVqFa2XBoehqgg4zwDRwZAQ2Cf99hjieyMAnGmfK+caYOuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0173A606A698;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A9F606A31D;
+	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0jYOfNt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06E11F00A07;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1D61F00A10;
+	Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679013;
-	bh=acTNlwbe3U/I92n/fz0lYNuukPPVo29s64f1IrfFIPM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=b0jYOfNtkZrdGSq4GgXlyIfCvhVu5VSSwz1fosoGYxar8go1Gp+douky/EsE2sC+k
-	 sLh1jONSIccmAK5VWTDZr9ZD6JQ/OMeVMXTiLkwrrUStBeaNncCWYLsBVaJAR0qB6s
-	 GQBJY6hcx4ao+LDArfGlGLij3Hb2j+t8ZqhlVNlaBU8l9xTULbJDRu4VNy5HSltxA3
-	 93pVMlOblcluPnHDoY+ICUbc0xzUinPln0AiR+gmVfHjjADd7CUgAuosl5pf1orHH9
-	 feBOSaC4XVqEleqeyxB69IIhw0lu4dID31NqxBzgboRepxELaQgOUm/vkkqyS3qepO
-	 pLSz50NfmpXhA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BD6380044D;
-	Mon,  7 Dec 2026 21:30:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796679004;
+	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=PhepECVEmwCP6aAnFY4PApf8YL0EGHD79FLT4b9OfVa2w3xY5LdIuG6AqZrafXtOI
+	 BD/DAmebInW05h99SLkLFvzjXDPGtJsPM4eRM+DczhrgirZD4wEJ+TpNQ2Sgx7HXsd
+	 Xf97UZfTHxGfCn1F30xg2jhj6t8XKSl42FGYxvZGuUaBfJWbscRqwARiK7S5pKvLqk
+	 0pPJCivQWoEKTDZpUiQ7Crar/LP7AZoRC3jrXsI9E9TIMyoAkwdIlKtcV6g8QpZ3go
+	 99yClpgb27VCI5zOSkRCDZp5Yg6ZtCt6rHz0t6VrtpZsYIErKGs87dGdiEThLqe9Da
+	 EHL3p3xWWL/gA==
+Content-Type: multipart/mixed; boundary="===============2343720894969371418=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,47 +49,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] 6lowpan: don't take RTNL in the short_addr debugfs
- getter
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179667901214.271656.5243092551303320580.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 21:30:12 +0000
-References: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
-In-Reply-To: <20261207073618.4119793-1-zhangjiayi1014@gmail.com>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: alex.aring@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- kaixuan.li@ntu.edu.sg, linux-wpan@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, netdev@vger.kernel.org
+Message-Id: <c4f503f1d4733fd99a8c6a65d4c70f0e0cba1582ed3ada48b5474b2f5f049df1@mail.kernel.org>
+In-Reply-To: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
+Subject: Re: [PATCH bpf-next 09/12] selftests: drv-net: Test bugs in a NIC driver in BPF
+From: bot+bpf-ci@kernel.org
+To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
 
-Hello:
+--===============2343720894969371418==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This patch was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> selftests: drv-net: Test bugs in a NIC driver in BPF
 
-On Mon,  7 Dec 2026 07:36:18 +0000 you wrote:
-> Reading /sys/kernel/debug/6lowpan/<dev>/ieee802154/short_addr can
-> deadlock against deleting that lowpan device.
-> 
-> lowpan_short_addr_get() takes RTNL. The lowpan device is deleted with
-> RTNL held, either by "ip link del" or when the underlying wpan device
-> goes away, and the deletion removes the device's debugfs directory.
-> debugfs removal waits for reads that are still running on the removed
-> files. So if a read is waiting for RTNL at that moment, the deletion
-> waits for the read, the read waits for RTNL, and RTNL is never
-> released:
-> 
-> [...]
+TL;DR: Selftest issue, not a kernel bug: bpf_nic.sh fails instead of skipping
+when the IOMMU or interrupt remapping is missing, so the driver is refused
+with -EPERM. Should it skip?
 
-Here is the summary with links:
-  - [net] 6lowpan: don't take RTNL in the short_addr debugfs getter
-    https://git.kernel.org/bluetooth/bluetooth-next/c/6b29fb2a2d55
+> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+> new file mode 100755
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+[ ... ]
+
+> +	begin "load"
+> +	if ! load igb; then
+> +		echo "The driver does not start on $NIC, see dmesg"
+> +		exit "$ksft_fail"
+> +	fi
+
+[ ... ]
+
+> +if [ ! -e "$IGB/$NIC/net" ] || [ ! -e "$IGB/$PEER/net" ] ||
+> +   [ ! -e /sys/bus/pci/drivers/bpf_nic ]; then
+> +	log_test_skip "needs CONFIG_BPF_NIC, and two igb cards in NIC and PEER"
+> +	exit "$EXIT_STATUS"
+> +fi
+> +require_command socat
+
+this isn't a bug, but should a missing IOMMU setup be a skip here rather
+than a failure?
+
+The skip check above covers CONFIG_BPF_NIC, the two igb cards and socat,
+but not the IOMMU setup.  bpf_nic_check_isolation() in
+drivers/net/bpf_nic/dma.c refuses the card with -EPERM when no IOMMU
+translates its DMA, or when its interrupts are not remapped.  That
+happens with a boot without intel_iommu=on, a QEMU run without
+-device intel-iommu,intremap=on, or a kernel without CONFIG_IRQ_REMAP
+(CONFIG_BPF_NIC does not depend on it).
+
+In those cases load igb fails in setup(), which runs exit "$ksft_fail",
+and run_one() records 'not ok' for a missing feature.
+
+A subsystem pattern for selftests flags this: exiting with a status other
+than KSFT_SKIP when a feature or config option is missing breaks the
+"unconfigured" rule in Documentation/dev-tools/kselftest.rst.
+
+Mitigating points: the directory is in SKIP_TARGETS, the test only runs
+when NIC and PEER name two igb cards, the header asks for intel_iommu=on
+and intremap=on, and the failure message points to dmesg.  With no IOMMU
+the card is refused before any buggy driver runs, so nothing unstable
+happens.
+
+Could a check before setup() skip with $ksft_skip, for example by looking
+for $PCI/$NIC/iommu_group, or by testing whether the refusal message
+appears in the log?
 
 
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
+--===============2343720894969371418==--
