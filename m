@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611971;
-	b=Jwlnuf9auLn3nWqg6i7TQppDuv3rcqikzXXrSVibUk72bYKl4LyPyFt7MtHqhIFVowzJ
-	 vo6jQf4vaaatbLs6fmrBwaycqR6/jJEHm7P+FhrqvVVSoeBVOHDpEjCSxGxDuOdDY4d0m
-	 U678NQtF6rFAZNrutWH9258KYmFUq75BydfJ43Mr1oy4TmC6XRLSxlC7liymZo4g+QpPk
-	 EpmPtOqgsEbjRu4fMKgILDybaw6ol3jGYc2PjKrElUCPmGh4OZnVrIDa5knMFTkzM8/Va
-	 oFr9GLFyHNQVen2hUQo/J7ummgy3K49wQPSQ/F/spTmH8qiQMJJQOcBPKfTNaVZeyhg==
+	t=1796612007;
+	b=Ln5aZUr02xvKU7gbCc0L9ScVcKcZMRKHt74lO5vVjhctpb70sKTWxMfZNSU8tZV+pdDa
+	 lkdVVUDotXp8SfD/cXvqu95LR2bgzRnWx32lswdMkkfGqpopwP6+GMd/fEK/ghVZHWKrJ
+	 ttFPO0tH7T7MpFz6VRNT1vvdg3cGyeSjmpVjeM72+CyWl8gKZB9unK/IYtn/qCkS2p0y6
+	 vp1/gm7ehUh2k9+Agi8mIyj3ywin8asopYIgr/j86mxFSAgUi/asksMBfJbekxinZz4Za
+	 XOn96ig5ZhqMmirxCR5rzkgYYTssdx8qJ/z6AR6xyHr7lg83Eezo4seWrythiarWneg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612007;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
 	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=EcGAoXkc6CBWYEQgurTtop8BUNlzyUWLOnM7wMjG+ks=;
-	b=ITm4Qyi+Oo4crXD82q8vQG/d5tzFVBZSUj3TJBpG5qdoBar6M9jf/D4NScTG+ZjFhlNO
-	 PH7im8l/Fzi90UEm/oRsE8E/DjsV7uqMnQafbfnwBToMczW2O47Qku9AYXgMLjYWjc9kV
-	 2Ak2fVKTbKwxNBphcOlVU036OrOvMxOk1oKB31e/c0ngTzJzS1MquUNB/JSA7ODzY4utE
-	 /SX80ILBQ2a9/0oBfE+PA/8dZuAAIdUIegpkXSC7KYgn9w+tqC3aqT++6cDWUkf9fPXlF
-	 q/ktMEezNGREV4UB9ssFunBs/CQleHkPeUERoWlupmPeDHR08Nu+ZLNRwtjo5mpQgkA==
+	bh=FQ6JJAXdTKAV+XGc1CCUz3dbYUIZ1O2QBMcSrAbJX8g=;
+	b=M6eTqQjj0gP+zfrE3qplN326oVczAyBeH0vbZH1/nzHQrVgxFj2l5q1BsWCe8/EJUhDa
+	 Zsi41ItCM8Vxl0RB/Z2YK53u7klwpQcLP9WTspR/tk+B+MiRk5saGwFjnAKhsffj+QcLT
+	 syp7eQ+w/zCUoDPxlV/S2XkeZYuekwIWHXbKYJtLWmVE/UAk9rlx8za81oGlhXB34LeIM
+	 v9GlG92Hl2LkjwqcY35/PwE34HyImtx51mD544W/ZCn/sdK2GN33jQp4FHpmsK2mKTG96
+	 DguVm29l4/5v9lDPDBUO0rPHVagI2BHRAaLANm2LmLrQnpGjFO6gMWPz0g/EAfESeaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mucse.com;
 	spf=pass smtp.mailfrom=mucse.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECA3606A321;
-	Mon,  7 Dec 2026 02:52:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECA3606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3867A606A33F;
+	Mon,  7 Dec 2026 02:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3867A606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mucse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mucse.com
-X-QQ-mid: zesmtpsz9t1796611912t2e893b36
-X-QQ-Originating-IP: zt7OKSFIfHldCSeJqlkWVqJDd77bcsJb8YoTmHXfSlw=
+X-QQ-mid: esmtpsz16t1796611876tb33019df
+X-QQ-Originating-IP: 0gGYKnD+LrjF3wb8bd3tTPtcM9Vq6SD0LaeaS76q8s8=
 Received: from nic-Precision-5820-Tower.tail7b ( [203.174.112.180])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 07 Dec 2026 10:51:49 +0800 (CST)
+	id ; Mon, 07 Dec 2026 10:51:13 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1326424921137406729
+X-BIZMAIL-ID: 15694563503983961986
 EX-QQ-RecipientCnt: 11
 From: Dong Yibo <dong100@mucse.com>
 To: andrew+netdev@lunn.ch,
@@ -52,9 +52,9 @@ Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	dong100@mucse.com,
 	yaojun@mucse.com
-Subject: [PATCH net-next v4 5/5] net: rnpgbe: Add hardware and queue statistics
-Date: Mon,  7 Dec 2026 10:51:48 +0800
-Message-ID: <4C136E3131AB0607+20261207025148.2204811-1-dong100@mucse.com>
+Subject: [PATCH net-next v4 2/5] net: rnpgbe: Report link settings through ethtool
+Date: Mon,  7 Dec 2026 10:51:12 +0800
+Message-ID: <99BAEBCE8E446AA4+20261207025112.2204720-1-dong100@mucse.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
 References: <25EA837B857E65F1+20261207024924.2204574-1-dong100@mucse.com>
@@ -69,651 +69,427 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
-X-QQ-XMAILINFO: MD4sJBF2yUQ81R4EOM73bvT9fWCDSTkpMxIBKftL1G8CGaJoAVU8uuyD
-	mqNlbTWl5QXNILo0UXq6YYnhXK2Ezse7Dib84noz73y9+wHd53/zDRnhgo/XEL5d1ueO/eb
-	WqSbyY9LCfMKR5dHSI9tqHwvjkqHQuoZqFW1VREjLR0hyLbucy5nkLowgiPMWROSmag7udT
-	z+2l8Mc5d0hwevHASDd5izIDneXPr9UlgZ34qDnD8MgYcMcDLGZPIXpdjtd7EBI3S3Sdj9v
-	/baJN4KcNTz8fInX2UNOctC9QGGuJbRSneXsHeA4Y1aj5eFDeAM6EN7R1UFmwgP8MGN19Vw
-	iImTdIktKoIZ3Yaw2vEOJa8oPXDO4xGtOhgeSUZ2zQ7+vAzSfZCkjfvkkl0958x8BSkQboH
-	2U9eDijXQNcwXK7BaprIizstJHGDLJM5SGy/x6howZYNQIISyPi/rsGVSzzOaS3sjJr7gT4
-	82lJZ5qcFNCh/H62AnieJ9zMMT5B1Y1JwV6GxSi14B2rf0FSP4Cg0Bfwl9EQ1rr68ri6L9V
-	+PvOZt8dfiCHj2aS7qa5fDeRz9WGw8fJQyVo6Qaaf64E5iSUO14hFF23XM6sqMAPyXJv2PJ
-	GIgMsvpmp+jERsUlzRbmTAiHctqZVOP2t9Drdg6kdd39xPQqmgMLMN9HknByYV1bdgvhxS0
-	w8IzayKEU1ugL831pjO7ut/cM8TF1xqtHFn7LIStLdpf/nDK64k7v05gztW5rlaKWREraN9
-	xCZaf7xG76K3ue81eCDoFoaZ0Fa/08a6Zmul29IKGBnLciV0Lk6EIF6jGcu1gO94OtXHjul
-	VmJA8IjgD+U4GK9160uSIHwLKQ1ogF5z7ivWgR5ii3lcuAnK/wOTX4Lo3V/zF5YqXrUl9/B
-	gOgcrVxxjACi+6ALrWX1zstPKmpad1/3GGpCxNRyFFPAu475jfhrG3fb6IY3/0vZXvCFkJQ
-	4OOVzNISReYsvjS3mq2ifrtzuMKsQVMBFy8dx8RG6xsV7Rn0sGNJIpSmxEHGqEgwadpkxvh
-	qaUYMiuZc29mteCWWCTLgpdJj3LS3bE8m81s6/x56pMIo+gRn1BLAq1waNXA+geiHaD/lqg
-	HDBsnNPtRAybH6uMe30efjQaLj0H1hdtKMquoBHHMTvq/1XSeFAUT0=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+Feedback-ID: esmtpsz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: NqlQHeD3iZu/2h+tvXBmrJ4Y2J7Nj8IUJjtPkANoPCLzto4XToslYGWg
+	fovh27ZrnNd5uTjn+GYvoHYrj96uY+9JZ8nnHDcaBwJdIM5GMoX4LNaWPoIB8xdIkw5DigU
+	5AsOVBaN9f7m5tzp3MIXaExgBez4Go1GXwzG/1giXI1Ef6rjBjztiv8hR8+i5/aOa6AetEm
+	BrXqH1hQJTZNc8AA4hGaxTRmFyhW5855TW4LKcbFX2DqpMIpN2F8OT/PPaRzrM8fbEV2djz
+	UTc1qHqo8TORXiOcKCt0kBVglK0l1+b3gTvm3DAbb6lyPfmc9Nlt/hJCasnDyVBBCy63Glk
+	Lt5udi/8UPy7oUTwbzV0UHZaZSs0zgbgWXdf6tyD1EfVIgd1iEVwEFDV6vSHWfuFjM9YYoH
+	9ObXfMximJig6LrAJFih9yuGqnN4TcDmTPq+7tBef3zOUsyJOfGpG+RY4I9AMQ8N+/zxRQ7
+	G253l/7DkUT/eiWJ3TRLAadP1jmqCsj9dguvExcy0AbD/uoy8L1lq7DWy7kDWrrWmZU8ucz
+	ztZi2x7ZL2ukVq9jih79Qf8Eu/UKPJXDfu1fq6cwpUvWuNaM40ixNOQ/0tmP2AdvceXPry7
+	BeHGp3yrhj5yGth96nip1rzy58JZxObXIsSc+uCQUl7nivfBqEJpvhm6rik4VBFSUls22Tf
+	kBTeWKTL6newNEGArEXVq6OhQ/cd48WyiYYPrTGp33nlfFGy6BANsi4uChukIfkmNFyZII7
+	2uPi4rfOXZAkHle4KdpFokoUYUDPzkI2NRyFgFpsNMn6SaEg1V7ZU3NckhiBRmQWAOvUvdj
+	eYmJtytqFktLVxJIgfjZ2ql7vgyoyMhvIjn5bOVGkkS15+QiTLN8xLybHSyoc1DferBdP29
+	KxEfKOvIoHQJl3GgoBFoZuColm5J0oeQRkGVsTLRUgjQg3VK+3Bz6BXbcQ+Tp4pNv/lNqiM
+	BzlK/XUSJZMrsPIqpF1UKBrzEfPQuKfgAQXpGolbscUqrfaOSHSiWaasZ/H8Cnl7cPOMsd5
+	t3R+86m+MZiotxuKOjjuFR3E517DASfQZYNsAWdOV+6IvnQ4YwTwU7eBmMaGg=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 
-Add hardware receive CRC-error and multicast counters to
-ndo_get_stats64. Accumulate the non-clearing 32-bit counters from the
-service task while the interface is open, take a final sample on close
-and retain totals across interface down/up cycles.
+Add get_link_ksettings support to report supported and advertised
+link modes, autonegotiation, port type and PHY address. Report copper,
+fibre and backplane link modes from firmware, with autonegotiation
+support on copper ports.
 
-Skip hardware sampling while the PCI channel is offline. Check the DMA
-version register before accepting all-ones counter values, and retain
-the previous snapshots and totals when sampling fails. Reject unreadable
-initial snapshots during probe.
-
-Report per-queue RX and TX packet and byte counters through netdev queue
-statistics. Count only RX packets delivered to the networking stack in
-both ndo_get_stats64 and queue statistics, so the totals remain
-consistent after driver-side drops. Report those drops in rx_dropped
-and combine RX page and skb allocation failures in rx-alloc-fail.
-Include inactive queues in device totals.
-
-Remove the drop-path RX packet and byte accounting and the drop_bytes
-bookkeeping. Keep drop reasons and NAPI work accounting separate from
-the delivered packet counters.
-
-Expose per-queue TX DMA mapping failures through ethtool statistics.
+These devices support autonegotiation only on TP ports. Configure TP
+ports with autonegotiation enabled and fibre and backplane ports with
+fixed 1 Gb/s full duplex.
+Report no advertisement for these fixed non-TP configurations.
 
 Signed-off-by: Dong Yibo <dong100@mucse.com>
 ---
- drivers/net/ethernet/mucse/rnpgbe/Makefile    |   1 +
- drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h    |   6 +-
- .../ethernet/mucse/rnpgbe/rnpgbe_ethtool.c    |   3 +
- drivers/net/ethernet/mucse/rnpgbe/rnpgbe_hw.h |   3 +
- .../net/ethernet/mucse/rnpgbe/rnpgbe_lib.c    |  45 ++--
- .../net/ethernet/mucse/rnpgbe/rnpgbe_main.c   |   9 +
- .../net/ethernet/mucse/rnpgbe/rnpgbe_stats.c  | 241 ++++++++++++++++++
- .../net/ethernet/mucse/rnpgbe/rnpgbe_stats.h  |  37 +++
- 8 files changed, 320 insertions(+), 25 deletions(-)
- create mode 100644 drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
- create mode 100644 drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.h
+ drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h    |  13 ++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_chip.c   |  34 ++++-
+ .../ethernet/mucse/rnpgbe/rnpgbe_ethtool.c    | 119 ++++++++++++++++++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_main.c   |   7 ++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c |  29 +++++
+ .../net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.h |  26 ++++
+ 6 files changed, 226 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/Makefile b/drivers/net/ethernet/mucse/rnpgbe/Makefile
-index 4d768324a82c..2b498a3f297a 100644
---- a/drivers/net/ethernet/mucse/rnpgbe/Makefile
-+++ b/drivers/net/ethernet/mucse/rnpgbe/Makefile
-@@ -10,4 +10,5 @@ rnpgbe-objs := rnpgbe_main.o\
- 	       rnpgbe_mbx.o\
- 	       rnpgbe_mbx_fw.o\
- 	       rnpgbe_ethtool.o\
-+	       rnpgbe_stats.o\
- 	       rnpgbe_lib.o
 diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
-index 8574377e3a22..90b32d6ac6f6 100644
+index 2fe76c95da7c..83267d475257 100644
 --- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
 +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe.h
-@@ -13,6 +13,7 @@
- #include <linux/workqueue.h>
+@@ -39,11 +39,21 @@ enum {
+ 	mucse_fw_link_report_en,
+ };
  
- #include "rnpgbe_hw.h"
-+#include "rnpgbe_stats.h"
- 
- enum rnpgbe_boards {
- 	board_n500,
-@@ -121,6 +122,9 @@ struct mucse_queue_stats {
- 	u64 bytes;
- 	u64 length_errors;
- 	atomic64_t dropped;
-+	atomic64_t page_alloc_failures;
-+	atomic64_t skb_alloc_failures;
-+	atomic64_t dma_map_failures;
- 	struct u64_stats_sync syncp;
- } ____cacheline_aligned_in_smp;
- 
-@@ -161,7 +165,6 @@ struct mucse_ring {
- 	u16 next_to_clean;
- 	dma_addr_t dma;
- 	unsigned int size;
--	u32 drop_bytes; /* bytes in the current frame being dropped */
- 	struct mucse_queue_stats *stats;
- 	enum mucse_rx_drop_reason drop_reason;
- } ____cacheline_internodealigned_in_smp;
-@@ -231,6 +234,7 @@ struct mucse {
- 	struct net_device *netdev;
++struct mucse_link_config {
++	u32 supported;
++	u32 advertising;
++	u32 speed;
++	u16 status;
++	u8 phy_addr;
++	u8 duplex;
++};
++
+ struct mucse_hw {
+ 	void __iomem *hw_addr;
+ 	void __iomem *ring_msix_base;
  	struct pci_dev *pdev;
- 	struct mucse_hw hw;
-+	struct mucse_hw_stats hw_stats;
- 	struct mucse_ring *tx_ring[RNPGBE_MAX_QUEUES]
- 		____cacheline_aligned_in_smp;
- 	struct mucse_ring *rx_ring[RNPGBE_MAX_QUEUES]
+ 	struct mucse_mbx_info mbx;
++	struct mucse_link_config link_config;
+ 	int port;
+ 	int speed;
+ 	u32 fw_version;
+@@ -51,6 +61,8 @@ struct mucse_hw {
+ 	u16 cycles_per_us;
+ 	u8 pfvfnum;
+ 	u8 duplex;
++	u8 mdix_ctrl;
++	u8 mdix;
+ };
+ 
+ struct rnpgbe_tx_desc {
+@@ -249,6 +261,7 @@ struct mucse {
+ int rnpgbe_get_permanent_mac(struct mucse_hw *hw, u8 *perm_addr);
+ int rnpgbe_reset_hw(struct mucse_hw *hw);
+ int rnpgbe_setup_default_link(struct mucse_hw *hw);
++int rnpgbe_init_link_config(struct mucse_hw *hw);
+ int rnpgbe_send_notify(struct mucse_hw *hw,
+ 		       bool enable,
+ 		       int mode);
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
+index dcc8233e024e..3a2f62f0630d 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_chip.c
+@@ -64,12 +64,42 @@ int rnpgbe_reset_hw(struct mucse_hw *hw)
+  * rnpgbe_setup_default_link - Configure the default link settings
+  * @hw: hardware information structure
+  *
++ * The default configuration relies on GET_LANE_STATUS reporting at least
++ * one mode in RNPGBE_DEFAULT_ADV for TP ports and RNPGBE_FW_ADV_1000_FULL
++ * for fibre and backplane ports. TP ports use the supported subset of the
++ * default mask for autonegotiation. Fibre and backplane use fixed 1 Gb/s
++ * full duplex.
++ *
+  * Return: 0 on success, negative errno on failure
+  **/
+ int rnpgbe_setup_default_link(struct mucse_hw *hw)
+ {
+-	return mucse_mbx_set_link(hw, RNPGBE_DEFAULT_ADV, true, 0, 0,
+-				  ETH_TP_MDI_AUTO);
++	u32 advertising = hw->link_config.supported & RNPGBE_DEFAULT_ADV;
++	bool autoneg = hw->link_config.status & MUCSE_LINK_TP;
++	u8 duplex = DUPLEX_UNKNOWN;
++	u32 speed = SPEED_UNKNOWN;
++	int err;
++
++	if (!autoneg) {
++		advertising &= RNPGBE_FW_ADV_1000_FULL;
++		speed = SPEED_1000;
++		duplex = DUPLEX_FULL;
++	}
++
++	err = mucse_mbx_set_link(hw, advertising, autoneg,
++				 autoneg ? 0 : speed, autoneg ? 0 : duplex,
++				 ETH_TP_MDI_AUTO);
++	if (!err) {
++		hw->link_config.advertising = advertising;
++		hw->link_config.speed = speed;
++		hw->link_config.duplex = duplex;
++		if (autoneg)
++			hw->link_config.status |= MUCSE_LINK_AUTONEG;
++		else
++			hw->link_config.status &= ~MUCSE_LINK_AUTONEG;
++	}
++
++	return err;
+ }
+ 
+ /**
 diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
-index b76086ac9468..44600a8e1feb 100644
+index 506233f62698..bebbfabe74e8 100644
 --- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
 +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_ethtool.c
-@@ -248,4 +248,7 @@ const struct ethtool_ops rnpgbe_ethtool_ops = {
- 	.get_link = ethtool_op_get_link,
- 	.get_link_ksettings = rnpgbe_get_link_ksettings,
- 	.set_link_ksettings = rnpgbe_set_link_ksettings,
-+	.get_sset_count = rnpgbe_get_sset_count,
-+	.get_strings = rnpgbe_get_strings,
-+	.get_ethtool_stats = rnpgbe_get_ethtool_stats,
- };
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_hw.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_hw.h
-index 674d4d23c4b0..f48a25761e69 100644
---- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_hw.h
-+++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_hw.h
-@@ -17,6 +17,7 @@
- #define MUCSE_N210_RING_MSIX_BASE      0x29000
- #define M_DEFAULT_N210_MHZ             62
+@@ -2,9 +2,127 @@
+ /* Copyright(c) 2022 - 2026 Mucse Corporation. */
  
-+#define RNPGBE_DMA_VERSION             0x0000
- #define RNPGBE_DMA_STATUS              0x0008
- #define TX_AXI_RW_EN                   0xc
- /* DMA_STATUS_REG[23:20]: tx_wr, tx_rd, rx_wr, rx_rd done status. */
-@@ -36,8 +37,10 @@
- #define RNPGBE_LINK_ST                 0x000c
- #define RNPGBE_DMA_AXI_EN              0x0010
- #define RNPGBE_TX_MIN_PKT_LEN          33
-+#define RNPGBE_DMA_RX_MULTICAST(_n)    (0x4018 + 0x100 * (_n))
- 
- #define MUCSE_ETH_OFF(_n)              (0x10000 + (_n))
-+#define RNPGBE_ETH_RX_FCS_ERRORS       MUCSE_ETH_OFF(0x8954)
- #define RNPGBE_RX_RAR_LOW(_n)          MUCSE_ETH_OFF(0xa000 + 4 * (_n))
- #define RNPGBE_RX_RAR_HIGH(_n)         MUCSE_ETH_OFF(0xa400 + 4 * (_n))
- #define RNPGBE_RX_MCAST_HASH(_n)       MUCSE_ETH_OFF(0xac00 + 4 * (_n))
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-index b7b0c45a0f66..43f3d6c0b851 100644
---- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-+++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-@@ -4,6 +4,7 @@
+ #include <linux/ethtool.h>
++#include <linux/linkmode.h>
  #include <linux/pci.h>
- #include <linux/netdevice.h>
- #include <linux/iopoll.h>
-+#include <linux/jiffies.h>
- #include <linux/etherdevice.h>
- #include <linux/vmalloc.h>
- #include <net/netdev_queues.h>
-@@ -201,8 +202,10 @@ static bool mucse_alloc_mapped_page(struct mucse_ring *rx_ring,
- 	}
  
- 	page = page_pool_dev_alloc_pages(rx_ring->page_pool);
--	if (unlikely(!page))
-+	if (unlikely(!page)) {
-+		atomic64_inc(&rx_ring->stats->page_alloc_failures);
- 		return false;
-+	}
- 	dma = page_pool_get_dma_addr(page);
- 
- 	bi->dma = dma;
-@@ -367,7 +370,6 @@ static bool rnpgbe_is_non_eop(struct mucse_ring *rx_ring,
- 		/* place skb in next buffer to be received */
- 		rx_ring->rx_buffer_info[ntc].skb = skb;
- 	} else {
--		rx_ring->drop_bytes = skb->len;
- 		/* too much frags, force free */
- 		dev_kfree_skb_any(skb);
- 		rx_ring->drop_reason = MUCSE_RX_DROP_RESOURCE;
-@@ -509,7 +511,6 @@ static int rnpgbe_clean_rx_irq(struct mucse_q_vector *q_vector,
- 			cleaned_count++;
- 			/* Length errors override resource drops. */
- 			rx_ring->drop_reason = MUCSE_RX_DROP_LENGTH;
--			rx_ring->drop_bytes = 0;
- 
- 			/* Free the partial skb from a previous non-EOP
- 			 * descriptor before advancing next_to_clean.
-@@ -536,23 +537,17 @@ static int rnpgbe_clean_rx_irq(struct mucse_q_vector *q_vector,
- 
- 		if (unlikely(rx_ring->drop_reason != MUCSE_RX_DROP_NONE)) {
- 			cleaned_count++;
--			if (rx_ring->drop_reason == MUCSE_RX_DROP_RESOURCE)
--				rx_ring->drop_bytes += size;
- 
- 			/* Count the packet once at EOP, using its final drop
- 			 * reason even across NAPI polls.
- 			 */
- 			if (rnpgbe_test_staterr(rx_desc, M_RXD_STAT_EOP)) {
- 				if (rx_ring->drop_reason ==
--				    MUCSE_RX_DROP_LENGTH) {
-+				    MUCSE_RX_DROP_LENGTH)
- 					total_rx_length_errors++;
--				} else {
--					total_rx_bytes += rx_ring->drop_bytes;
--					total_rx_packets++;
-+				else
- 					total_rx_dropped++;
--				}
- 				rx_ring->drop_reason = MUCSE_RX_DROP_NONE;
--				rx_ring->drop_bytes = 0;
- 				work_done++;
- 			}
- 
-@@ -571,16 +566,14 @@ static int rnpgbe_clean_rx_irq(struct mucse_q_vector *q_vector,
- 			skb = rnpgbe_build_skb(rx_buffer, size);
- 
- 		if (!skb) {
-+			atomic64_inc(&rx_ring->stats->skb_alloc_failures);
- 			cleaned_count++;
- 
- 			/* drop until eop if multiple descriptors */
- 			if (rnpgbe_test_staterr(rx_desc, M_RXD_STAT_EOP)) {
--				total_rx_bytes += size;
--				total_rx_packets++;
- 				total_rx_dropped++;
- 				work_done++;
- 			} else {
--				rx_ring->drop_bytes = size;
- 				rx_ring->drop_reason = MUCSE_RX_DROP_RESOURCE;
- 			}
- 
-@@ -600,12 +593,7 @@ static int rnpgbe_clean_rx_irq(struct mucse_q_vector *q_vector,
- 			continue;
- 
- 		/* verify the packet layout is correct */
--		size = skb->len;
- 		if (rnpgbe_cleanup_headers(skb)) {
--			if (size >= ETH_HLEN) {
--				total_rx_bytes += size;
--				total_rx_packets++;
--			}
- 			/* we should clean it since we used all info in it */
- 			total_rx_dropped++;
- 			rx_desc->wb.cmd = 0;
-@@ -1428,7 +1416,6 @@ static void rnpgbe_clean_rx_ring(struct mucse_ring *rx_ring)
- 
- 	rx_ring->next_to_clean = 0;
- 	rx_ring->next_to_use = 0;
--	rx_ring->drop_bytes = 0;
- 	rx_ring->drop_reason = MUCSE_RX_DROP_NONE;
- }
- 
-@@ -1456,7 +1443,7 @@ void rnpgbe_down(struct mucse *mucse)
- 	int err;
- 
- 	spin_lock_irqsave(&mucse->link_lock, flags);
--	mucse->link_event_ready = false;
-+	WRITE_ONCE(mucse->link_event_ready, false);
- 	mucse->link_pending = false;
- 	hw->link = false;
- 	hw->speed = 0;
-@@ -1491,6 +1478,7 @@ void rnpgbe_down(struct mucse *mucse)
- 			 err);
- 		dev_warn(&hw->pdev->dev, "Port is not truly down\n");
- 	}
-+	rnpgbe_update_stats(mucse);
- 	rnpgbe_clean_all_rx_rings(mucse);
- }
- 
-@@ -1527,7 +1515,7 @@ int rnpgbe_up_complete(struct mucse *mucse)
- 	hw->speed = 0;
- 	hw->duplex = 0;
- 	mucse_hw_wr32(hw, RNPGBE_LINK_ST, M_DEFAULT_ST);
--	mucse->link_event_ready = true;
-+	WRITE_ONCE(mucse->link_event_ready, true);
- 	spin_unlock_irqrestore(&mucse->link_lock, flags);
- 	/* Firmware checks RNPGBE_LINK_ST (driver's last-received link state)
- 	 * and only asserts LINK_CHANGE_EVT when it differs from the actual link
-@@ -1541,6 +1529,7 @@ int rnpgbe_up_complete(struct mucse *mucse)
- 		return err;
- 	}
- 
-+	schedule_delayed_work(&mucse->serv_task, HZ);
- 	return 0;
- }
- 
-@@ -1760,8 +1749,10 @@ static int rnpgbe_tx_map(struct mucse_ring *tx_ring,
- 	dma_unmap_addr_set(tx_buffer, dma, 0);
- 
- 	for (;; frag_idx++) {
--		if (dma_mapping_error(tx_ring->dev, dma))
-+		if (dma_mapping_error(tx_ring->dev, dma)) {
-+			atomic64_inc(&tx_ring->stats->dma_map_failures);
- 			goto err_unmap;
-+		}
- 
- 		/* record length, and DMA address */
- 		dma_unmap_len_set(tx_buffer, len, size);
-@@ -1961,6 +1952,8 @@ void rnpgbe_get_stats64(struct net_device *netdev,
- 		stats->rx_errors += length_errors;
- 		stats->rx_length_errors += length_errors;
- 	}
+ #include "rnpgbe.h"
++#include "rnpgbe_mbx_fw.h"
 +
-+	rnpgbe_get_hw_stats(mucse, stats);
- }
- 
- static int mucse_alloc_page_pool(struct mucse_ring *rx_ring)
-@@ -2115,7 +2108,6 @@ static void rnpgbe_configure_rx_ring(struct mucse *mucse,
- 	ring->next_to_clean = mucse_ring_rd32(ring, RNPGBE_RX_HEAD) %
- 			      ring->count;
- 	ring->next_to_use = ring->next_to_clean;
--	ring->drop_bytes = 0;
- 	ring->drop_reason = MUCSE_RX_DROP_NONE;
- 	mucse_ring_wr32(ring, RNPGBE_RX_SG_LEN, M_DEFAULT_SG);
- 	mucse_ring_wr32(ring, RNPGBE_RX_FETCH, M_DEFAULT_RX_FETCH);
-@@ -2259,4 +2251,9 @@ void rnpgbe_service_task(struct work_struct *work)
- 	struct mucse *mucse = container_of(work, struct mucse, serv_task.work);
- 
- 	rnpgbe_process_link_subtask(mucse);
-+	rnpgbe_update_stats(mucse);
-+
-+	/* Leave an immediate invocation queued by a link event unchanged. */
-+	if (READ_ONCE(mucse->link_event_ready))
-+		schedule_delayed_work(&mucse->serv_task, HZ);
- }
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
-index 09d499dc10ee..6acc6b2df4fe 100644
---- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
-+++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
-@@ -177,8 +177,11 @@ static void rnpgbe_sw_init(struct mucse *mucse)
- 	for (i = 0; i < RNPGBE_MAX_QUEUES; i++) {
- 		u64_stats_init(&mucse->tx_stats[i].syncp);
- 		atomic64_set(&mucse->tx_stats[i].dropped, 0);
-+		atomic64_set(&mucse->tx_stats[i].dma_map_failures, 0);
- 		u64_stats_init(&mucse->rx_stats[i].syncp);
- 		atomic64_set(&mucse->rx_stats[i].dropped, 0);
-+		atomic64_set(&mucse->rx_stats[i].page_alloc_failures, 0);
-+		atomic64_set(&mucse->rx_stats[i].skb_alloc_failures, 0);
- 	}
- }
- 
-@@ -255,6 +258,7 @@ static int rnpgbe_add_adapter(struct pci_dev *pdev,
- 
- 	netdev->netdev_ops = &rnpgbe_netdev_ops;
- 	netdev->ethtool_ops = &rnpgbe_ethtool_ops;
-+	netdev->stat_ops = &rnpgbe_stat_ops;
- 	netdev->priv_flags |= IFF_UNICAST_FLT | IFF_LIVE_ADDR_CHANGE;
- 	rnpgbe_sw_init(mucse);
- 	err = rnpgbe_reset_hw(hw);
-@@ -314,6 +318,11 @@ static int rnpgbe_add_adapter(struct pci_dev *pdev,
- 	}
- 
- 	netif_carrier_off(netdev);
-+	err = rnpgbe_init_stats(mucse);
-+	if (err) {
-+		dev_err(&pdev->dev, "Read hardware counters failed %d\n", err);
-+		goto err_remove_mbx;
-+	}
- 	err = register_netdev(netdev);
- 	if (err)
- 		goto err_remove_mbx;
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
-new file mode 100644
-index 000000000000..350dfad256da
---- /dev/null
-+++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
-@@ -0,0 +1,241 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright(c) 2022 - 2026 Mucse Corporation. */
-+
-+#include <linux/ethtool.h>
-+#include <linux/pci.h>
-+#include <net/netdev_queues.h>
-+
-+#include "rnpgbe.h"
-+#include "rnpgbe_stats.h"
-+
-+struct rnpgbe_queue_stat {
-+	char name[ETH_GSTRING_LEN];
-+	unsigned int offset;
++static const struct {
++	u32 fw_mode;
++	u32 ethtool_mode;
++} rnpgbe_tp_modes[] = {
++	{ RNPGBE_FW_ADV_10_HALF, ETHTOOL_LINK_MODE_10baseT_Half_BIT },
++	{ RNPGBE_FW_ADV_10_FULL, ETHTOOL_LINK_MODE_10baseT_Full_BIT },
++	{ RNPGBE_FW_ADV_100_HALF, ETHTOOL_LINK_MODE_100baseT_Half_BIT },
++	{ RNPGBE_FW_ADV_100_FULL, ETHTOOL_LINK_MODE_100baseT_Full_BIT },
++	{ RNPGBE_FW_ADV_1000_FULL, ETHTOOL_LINK_MODE_1000baseT_Full_BIT },
 +};
 +
-+#define RNPGBE_QUEUE_STAT(_field) \
-+	{ #_field, offsetof(struct mucse_queue_stats, _field) }
-+
-+static const struct rnpgbe_queue_stat rnpgbe_tx_queue_stats[] = {
-+	RNPGBE_QUEUE_STAT(dma_map_failures),
-+};
-+
-+static void rnpgbe_get_queue_stats_rx(struct net_device *netdev, int idx,
-+				      struct netdev_queue_stats_rx *stats)
++static void rnpgbe_link_modes(unsigned long *modes, u32 fw_modes)
 +{
-+	struct mucse *mucse = netdev_priv(netdev);
-+	const struct mucse_queue_stats *queue;
-+	unsigned int start;
-+
-+	queue = &mucse->rx_stats[idx];
-+	do {
-+		start = u64_stats_fetch_begin(&queue->syncp);
-+		stats->packets = queue->packets;
-+		stats->bytes = queue->bytes;
-+	} while (u64_stats_fetch_retry(&queue->syncp, start));
-+	stats->alloc_fail = atomic64_read(&queue->page_alloc_failures) +
-+			    atomic64_read(&queue->skb_alloc_failures);
-+}
-+
-+static void rnpgbe_get_queue_stats_tx(struct net_device *netdev, int idx,
-+				      struct netdev_queue_stats_tx *stats)
-+{
-+	struct mucse *mucse = netdev_priv(netdev);
-+	const struct mucse_queue_stats *queue;
-+	unsigned int start;
-+
-+	queue = &mucse->tx_stats[idx];
-+	do {
-+		start = u64_stats_fetch_begin(&queue->syncp);
-+		stats->packets = queue->packets;
-+		stats->bytes = queue->bytes;
-+	} while (u64_stats_fetch_retry(&queue->syncp, start));
-+}
-+
-+static void rnpgbe_get_base_stats(struct net_device *netdev,
-+				  struct netdev_queue_stats_rx *rx,
-+				  struct netdev_queue_stats_tx *tx)
-+{
-+	rx->packets = 0;
-+	rx->bytes = 0;
-+	rx->alloc_fail = 0;
-+	tx->packets = 0;
-+	tx->bytes = 0;
-+
-+	/* Queue counters persist across interface down/up. Include any queues
-+	 * outside the active range when reporting device totals.
-+	 */
-+	netdev_stat_queue_sum(netdev, netdev->real_num_rx_queues,
-+			      netdev->num_rx_queues, rx,
-+			      netdev->real_num_tx_queues,
-+			      netdev->num_tx_queues, tx);
-+}
-+
-+const struct netdev_stat_ops rnpgbe_stat_ops = {
-+	.get_queue_stats_rx = rnpgbe_get_queue_stats_rx,
-+	.get_queue_stats_tx = rnpgbe_get_queue_stats_tx,
-+	.get_base_stats = rnpgbe_get_base_stats,
-+};
-+
-+static bool rnpgbe_read_counter(struct mucse_hw *hw, u32 reg, u32 *value)
-+{
-+	*value = mucse_hw_rd32(hw, reg);
-+	/* A counter may legitimately be all ones. Check MMIO access using
-+	 * the DMA version register before accepting such a value.
-+	 */
-+	return *value != U32_MAX ||
-+	       mucse_hw_rd32(hw, RNPGBE_DMA_VERSION) != U32_MAX;
-+}
-+
-+static int rnpgbe_read_stats(struct mucse *mucse, u32 *crc_errors,
-+			     u32 *multicast)
-+{
-+	struct mucse_hw *hw = &mucse->hw;
 +	int i;
 +
-+	if (pci_channel_offline(hw->pdev))
-+		return -EIO;
-+	if (!rnpgbe_read_counter(hw, RNPGBE_ETH_RX_FCS_ERRORS, crc_errors))
-+		return -EIO;
-+
-+	for (i = 0; i < mucse->num_rx_queues; i++) {
-+		u32 index = mucse->rx_ring[i]->rnpgbe_queue_idx;
-+
-+		if (!rnpgbe_read_counter(hw, RNPGBE_DMA_RX_MULTICAST(index),
-+					 &multicast[i]))
-+			return -EIO;
++	for (i = 0; i < ARRAY_SIZE(rnpgbe_tp_modes); i++) {
++		if (fw_modes & rnpgbe_tp_modes[i].fw_mode)
++			linkmode_set_bit(rnpgbe_tp_modes[i].ethtool_mode,
++					 modes);
 +	}
++}
++
++/**
++ * rnpgbe_init_link_config - Cache firmware link capabilities and configuration
++ * @hw: hardware information structure
++ *
++ * Query before port-up: repeated GET_LANE_STATUS commands can prevent
++ * firmware from completing forced 10 Mb/s link setup. Runtime link state
++ * comes from link events instead.
++ *
++ * Return: 0 on success, negative errno on failure
++ */
++int rnpgbe_init_link_config(struct mucse_hw *hw)
++{
++	struct mucse_link_info info;
++	int err;
++
++	err = mucse_mbx_get_link(hw, &info);
++	if (err)
++		return err;
++
++	hw->link_config.supported = le32_to_cpu(info.supported);
++	hw->link_config.advertising = le32_to_cpu(info.advertising);
++	hw->link_config.status = le16_to_cpu(info.status);
++	hw->link_config.phy_addr = info.phy_addr;
 +
 +	return 0;
 +}
 +
-+/**
-+ * rnpgbe_update_stats - Accumulate the hardware counters
-+ * @mucse: device private structure
-+ */
-+void rnpgbe_update_stats(struct mucse *mucse)
++static int rnpgbe_get_link_ksettings(struct net_device *netdev,
++				     struct ethtool_link_ksettings *cmd)
 +{
-+	struct mucse_hw_stats *stats = &mucse->hw_stats;
-+	u32 multicast[RNPGBE_MAX_QUEUES];
-+	u32 crc_errors;
-+	int i;
++	struct mucse *mucse = netdev_priv(netdev);
++	struct mucse_hw *hw = &mucse->hw;
++	u32 supported, advertising;
++	unsigned long flags;
++	u16 status;
++	int mode;
 +
-+	spin_lock_bh(&stats->lock);
-+	if (rnpgbe_read_stats(mucse, &crc_errors, multicast))
-+		goto unlock;
++	status = hw->link_config.status;
++	supported = hw->link_config.supported;
++	advertising = hw->link_config.advertising;
++	ethtool_link_ksettings_zero_link_mode(cmd, supported);
++	ethtool_link_ksettings_zero_link_mode(cmd, advertising);
++	ethtool_link_ksettings_zero_link_mode(cmd, lp_advertising);
++	cmd->base.autoneg = AUTONEG_DISABLE;
++	cmd->base.speed = SPEED_UNKNOWN;
++	cmd->base.duplex = DUPLEX_UNKNOWN;
++	cmd->base.eth_tp_mdix = ETH_TP_MDI_INVALID;
++	spin_lock_irqsave(&mucse->link_lock, flags);
++	if (netif_carrier_ok(netdev) && hw->link) {
++		cmd->base.speed = hw->speed;
++		cmd->base.duplex = hw->duplex ?
++				   DUPLEX_FULL : DUPLEX_HALF;
++		if (status & MUCSE_LINK_TP)
++			cmd->base.eth_tp_mdix = hw->mdix;
++	}
++	spin_unlock_irqrestore(&mucse->link_lock, flags);
 +
-+	/* These counters do not clear on read or FLR. Unsigned differences
-+	 * extend them across wraparound; RESET_HW clears them during probe.
-+	 */
-+	stats->rx_crc_errors += (u32)(crc_errors - stats->rx_crc_errors_prev);
-+	stats->rx_crc_errors_prev = crc_errors;
-+	for (i = 0; i < mucse->num_rx_queues; i++) {
-+		stats->multicast += (u32)(multicast[i] -
-+					stats->multicast_prev[i]);
-+		stats->multicast_prev[i] = multicast[i];
++	if (status & MUCSE_LINK_TP) {
++		rnpgbe_link_modes(cmd->link_modes.supported, supported);
++		rnpgbe_link_modes(cmd->link_modes.advertising, advertising);
++		ethtool_link_ksettings_add_link_mode(cmd, supported, TP);
++		ethtool_link_ksettings_add_link_mode(cmd, supported, Autoneg);
++		if (status & MUCSE_LINK_AUTONEG) {
++			cmd->base.autoneg = AUTONEG_ENABLE;
++			ethtool_link_ksettings_add_link_mode(cmd, advertising,
++							     Autoneg);
++		}
++		cmd->base.port = PORT_TP;
++		cmd->base.phy_address = hw->link_config.phy_addr;
++		cmd->base.eth_tp_mdix_ctrl = hw->mdix_ctrl;
++	} else {
++		if (status & MUCSE_LINK_BACKPLANE) {
++			mode = ETHTOOL_LINK_MODE_1000baseKX_Full_BIT;
++			ethtool_link_ksettings_add_link_mode(cmd, supported,
++							     Backplane);
++			cmd->base.port = PORT_NONE;
++		} else {
++			mode = ETHTOOL_LINK_MODE_1000baseX_Full_BIT;
++			ethtool_link_ksettings_add_link_mode(cmd, supported,
++							     FIBRE);
++			cmd->base.port = PORT_FIBRE;
++		}
++		if (supported & RNPGBE_FW_ADV_1000_FULL)
++			linkmode_set_bit(mode, cmd->link_modes.supported);
 +	}
 +
-+unlock:
-+	spin_unlock_bh(&stats->lock);
-+}
++	if (cmd->base.autoneg == AUTONEG_DISABLE) {
++		cmd->base.speed = hw->link_config.speed;
++		cmd->base.duplex = hw->link_config.duplex;
++	}
 +
++	return 0;
++}
+ 
+ static void rnpgbe_get_drvinfo(struct net_device *netdev,
+ 			       struct ethtool_drvinfo *info)
+@@ -22,4 +140,5 @@ static void rnpgbe_get_drvinfo(struct net_device *netdev,
+ const struct ethtool_ops rnpgbe_ethtool_ops = {
+ 	.get_drvinfo = rnpgbe_get_drvinfo,
+ 	.get_link = ethtool_op_get_link,
++	.get_link_ksettings = rnpgbe_get_link_ksettings,
+ };
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+index 46981ef2542a..31871b244882 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_main.c
+@@ -2,6 +2,7 @@
+ /* Copyright(c) 2020 - 2025 Mucse Corporation. */
+ 
+ #include <linux/pci.h>
++#include <linux/ethtool.h>
+ #include <linux/skbuff.h>
+ #include <net/rtnetlink.h>
+ #include <linux/etherdevice.h>
+@@ -169,6 +170,7 @@ static void rnpgbe_sw_init(struct mucse *mucse)
+ 	mucse->tx_ring_item_count = M_DEFAULT_TXD;
+ 	mucse->rx_ring_item_count = M_DEFAULT_RXD;
+ 	mucse->tx_work_limit = M_DEFAULT_TX_WORK;
++	mucse->hw.mdix_ctrl = ETH_TP_MDI_AUTO;
+ 
+ 	for (i = 0; i < RNPGBE_MAX_QUEUES; i++) {
+ 		u64_stats_init(&mucse->tx_stats[i].syncp);
+@@ -258,6 +260,11 @@ static int rnpgbe_add_adapter(struct pci_dev *pdev,
+ 		dev_err(&pdev->dev, "Hw reset failed %d\n", err);
+ 		goto err_powerdown;
+ 	}
++	err = rnpgbe_init_link_config(hw);
++	if (err) {
++		dev_err(&pdev->dev, "Get link capabilities failed %d\n", err);
++		goto err_powerdown;
++	}
+ 	err = rnpgbe_setup_default_link(hw);
+ 	if (err) {
+ 		dev_err(&pdev->dev, "Setup link failed %d\n", err);
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
+index 4a1893792751..469818b83d70 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.c
+@@ -242,6 +242,33 @@ int mucse_mbx_set_link(struct mucse_hw *hw, u32 advertising, bool autoneg,
+ 	return err;
+ }
+ 
 +/**
-+ * rnpgbe_init_stats - Initialize counter snapshots after the probe reset
-+ * @mucse: device private structure
++ * mucse_mbx_get_link - Query firmware link settings and capabilities
++ * @hw: hardware information structure
++ * @info: firmware link information returned on success
 + *
-+ * Return: 0 on success, -EIO if hardware counters cannot be read
++ * Return: 0 on success, negative errno on failure
 + */
-+int rnpgbe_init_stats(struct mucse *mucse)
++int mucse_mbx_get_link(struct mucse_hw *hw, struct mucse_link_info *info)
 +{
-+	struct mucse_hw_stats *stats = &mucse->hw_stats;
++	union mbx_fw_cmd_req_u req = {
++		.r = {
++			.datalen = cpu_to_le16(MUCSE_MBX_REQ_HDR_LEN +
++					       sizeof(req.r.get_link)),
++			.opcode = cpu_to_le16(GET_LANE_STATUS),
++			.get_link.port = cpu_to_le32(hw->port),
++		},
++	};
++	union mbx_fw_cmd_reply_u reply = {};
++	int err;
 +
-+	spin_lock_init(&stats->lock);
++	err = mucse_fw_send_cmd_wait_resp(hw, &req, &reply);
++	if (!err)
++		*info = reply.r.link_info;
 +
-+	return rnpgbe_read_stats(mucse, &stats->rx_crc_errors_prev,
-+				 stats->multicast_prev);
++	return err;
 +}
 +
-+/**
-+ * rnpgbe_get_hw_stats - Add cached counters to the interface statistics
-+ * @mucse: device private structure
-+ * @stats: interface statistics to update
-+ */
-+void rnpgbe_get_hw_stats(struct mucse *mucse, struct rtnl_link_stats64 *stats)
-+{
-+	spin_lock_bh(&mucse->hw_stats.lock);
-+	stats->rx_crc_errors += mucse->hw_stats.rx_crc_errors;
-+	stats->rx_errors += mucse->hw_stats.rx_crc_errors;
-+	stats->multicast += mucse->hw_stats.multicast;
-+	spin_unlock_bh(&mucse->hw_stats.lock);
-+}
+ /**
+  * mucse_mbx_phyup - Request that firmware bring the PHY up or down
+  * @hw: pointer to the HW structure
+@@ -435,6 +462,8 @@ static void mucse_mbx_fw_req_handler(struct mucse_hw *hw,
+ 
+ 		hw->speed = le16_to_cpu(req->link_stat.st.speed);
+ 		hw->duplex = req->link_stat.st.flags & DUPLEX_BIT;
++		hw->mdix = FIELD_GET(ST_STATUS_MDIX_MASK,
++				     le16_to_cpu(req->link_stat.st.status));
+ 		rnpgbe_set_link(hw, mucse_link_is_up(hw, req));
+ 		/* update regs to notify link info is received */
+ 		mucse_update_link_status_reg(hw, req);
+diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.h
+index 93ce0e796442..221b4fabe163 100644
+--- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.h
++++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_mbx_fw.h
+@@ -15,6 +15,7 @@ enum MUCSE_FW_CMD {
+ 	GET_MAC_ADDRESS = 0x0602,
+ 	RESET_HW        = 0x0603,
+ 	LINK_CHANGE_EVT = 0x0608,
++	GET_LANE_STATUS = 0x0610,
+ 	LINK_REPORT_EN  = 0x0613,
+ 	PHY_LINK_SET    = 0x0630,
+ 	SET_PHY_UP      = 0x0800,
+@@ -27,6 +28,24 @@ enum MUCSE_FW_CMD {
+ #define RNPGBE_FW_ADV_10_HALF		BIT(10)
+ #define RNPGBE_FW_ADV_100_HALF		BIT(11)
+ 
++struct mucse_link_info {
++	u8 reserved0[4];
++	__le16 status;
++	u8 phy_addr;
++	u8 reserved1;
++	__le32 speed;
++	__le32 reserved2[4];
++	__le32 supported;
++	__le32 phy_id;
++	__le32 advertising;
++} __packed;
 +
-+/**
-+ * rnpgbe_get_sset_count - Return the number of queue counters
-+ * @netdev: network interface
-+ * @sset: requested string set
-+ *
-+ * Return: counter count, or -EOPNOTSUPP for other string sets
-+ */
-+int rnpgbe_get_sset_count(struct net_device *netdev, int sset)
-+{
-+	struct mucse *mucse = netdev_priv(netdev);
++#define MUCSE_LINK_UP		BIT(0)
++#define MUCSE_LINK_FULL_DUPLEX	BIT(1)
++#define MUCSE_LINK_AUTONEG	BIT(2)
++#define MUCSE_LINK_TP		BIT(7)
++#define MUCSE_LINK_BACKPLANE	BIT(12)
 +
-+	if (sset != ETH_SS_STATS)
-+		return -EOPNOTSUPP;
-+
-+	return mucse->num_tx_queues * ARRAY_SIZE(rnpgbe_tx_queue_stats);
-+}
-+
-+/**
-+ * rnpgbe_get_strings - Report the queue counter names
-+ * @netdev: network interface
-+ * @sset: requested string set
-+ * @data: buffer for fixed-width counter names
-+ */
-+void rnpgbe_get_strings(struct net_device *netdev, u32 sset, u8 *data)
-+{
-+	struct mucse *mucse = netdev_priv(netdev);
-+	int i, j;
-+
-+	if (sset != ETH_SS_STATS)
-+		return;
-+
-+	for (i = 0; i < mucse->num_tx_queues; i++)
-+		for (j = 0; j < ARRAY_SIZE(rnpgbe_tx_queue_stats); j++)
-+			ethtool_sprintf(&data, "tx_queue_%d_%s", i,
-+					rnpgbe_tx_queue_stats[j].name);
-+}
-+
-+static void rnpgbe_get_queue_stats(const struct mucse_queue_stats *queue,
-+				   const struct rnpgbe_queue_stat *table,
-+				   unsigned int count, u64 *data)
-+{
-+	int i;
-+
-+	for (i = 0; i < count; i++) {
-+		const void *counter;
-+
-+		counter = (const u8 *)queue + table[i].offset;
-+		data[i] = atomic64_read(counter);
-+	}
-+}
-+
-+/**
-+ * rnpgbe_get_ethtool_stats - Report the queue counter values
-+ * @netdev: network interface
-+ * @stats: ethtool statistics request
-+ * @data: buffer for values in the order returned by rnpgbe_get_strings()
-+ */
-+void rnpgbe_get_ethtool_stats(struct net_device *netdev,
-+			      struct ethtool_stats *stats, u64 *data)
-+{
-+	struct mucse *mucse = netdev_priv(netdev);
-+	int i;
-+
-+	for (i = 0; i < mucse->num_tx_queues; i++) {
-+		rnpgbe_get_queue_stats(&mucse->tx_stats[i],
-+				       rnpgbe_tx_queue_stats,
-+				       ARRAY_SIZE(rnpgbe_tx_queue_stats), data);
-+		data += ARRAY_SIZE(rnpgbe_tx_queue_stats);
-+	}
-+}
-diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.h b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.h
-new file mode 100644
-index 000000000000..da43cc46e5d4
---- /dev/null
-+++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.h
-@@ -0,0 +1,37 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright(c) 2022 - 2026 Mucse Corporation. */
-+
-+#ifndef _RNPGBE_STATS_H
-+#define _RNPGBE_STATS_H
-+
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+
-+#include "rnpgbe_hw.h"
-+
-+struct ethtool_stats;
-+struct net_device;
-+struct netdev_stat_ops;
-+struct rtnl_link_stats64;
-+struct mucse;
-+
-+struct mucse_hw_stats {
-+	/* Protects the hardware snapshots and software totals. */
-+	spinlock_t lock;
-+	u64 rx_crc_errors;
-+	u64 multicast;
-+	u32 rx_crc_errors_prev;
-+	u32 multicast_prev[RNPGBE_MAX_QUEUES];
-+};
-+
-+extern const struct netdev_stat_ops rnpgbe_stat_ops;
-+
-+int rnpgbe_init_stats(struct mucse *mucse);
-+void rnpgbe_update_stats(struct mucse *mucse);
-+void rnpgbe_get_hw_stats(struct mucse *mucse, struct rtnl_link_stats64 *stats);
-+int rnpgbe_get_sset_count(struct net_device *netdev, int sset);
-+void rnpgbe_get_strings(struct net_device *netdev, u32 sset, u8 *data);
-+void rnpgbe_get_ethtool_stats(struct net_device *netdev,
-+			      struct ethtool_stats *stats, u64 *data);
-+
-+#endif /* _RNPGBE_STATS_H */
+ struct mucse_hw_info {
+ 	u8 link_stat;
+ 	u8 port_mask;
+@@ -47,6 +66,8 @@ struct mucse_hw_info {
+ } __packed;
+ 
+ #define ST_STATUS_LLDP_STATUS_MASK        BIT(12)
++/* MDI-X status uses ETH_TP_MDI_* encoding: 0 on link down, 1 MDI, 2 MDI-X. */
++#define ST_STATUS_MDIX_MASK               GENMASK(11, 10)
+ 
+ #define DUPLEX_BIT                        BIT(0)
+ struct st_status {
+@@ -87,6 +108,9 @@ struct mbx_fw_cmd_req {
+ 			__le32 nr_lane;
+ 			__le32 tp_mdix_ctrl;
+ 		} phy_link_set;
++		struct {
++			__le32 port;
++		} get_link;
+ 		struct {
+ 			/* LINK_REPORT_EN uses its own 16-bit payload layout:
+ 			 * status precedes port_mask.
+@@ -123,6 +147,7 @@ struct mbx_fw_cmd_reply {
+ 			} addrs[4];
+ 		} mac_addr;
+ 		struct mucse_hw_info hw_info;
++		struct mucse_link_info link_info;
+ 	};
+ } __packed;
+ 
+@@ -156,6 +181,7 @@ int mucse_mbx_get_macaddr(struct mucse_hw *hw, int pfvfnum,
+ 			  u8 *mac_addr, int port);
+ int mucse_mbx_set_link(struct mucse_hw *hw, u32 advertising, bool autoneg,
+ 		       u32 speed, u32 duplex, u32 mdix_ctrl);
++int mucse_mbx_get_link(struct mucse_hw *hw, struct mucse_link_info *info);
+ int mucse_mbx_phyup(struct mucse_hw *hw, bool is_phyup);
+ int mucse_mbx_link_report(struct mucse_hw *hw, bool is_report);
+ void mucse_fw_irq_handler(struct mucse_hw *hw);
 -- 
 2.50.1
 
