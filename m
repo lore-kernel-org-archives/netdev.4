@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636835;
-	b=cljWSa8jdqQO9IxSwAMS7GV8r+LKKxaQUTP6GZBrfjiHGdV5ot4WUtFiSoV/S5S+5631
-	 nxPlEOKq0yun3FGAlPHzqioXRkFV53Eob6rn/84kR7Na1swLaRtZBgV6eV7nd7uCB7AH8
-	 0reOSlGYWdoozydCoV2KKxTv+OdL/ZXLrq3EFpiiBxxWloV/bWSizS3+HZMm+0fm4gDtO
-	 H2i5E9Yw1l1dRQZOYNT99Zrj6NKfGO8tIjx1nSGMLt4+iJJ3Bg0gWA7czy8ll3nz4YR9F
-	 JSib87/sJkPaVIsJKE6/nC6hjNIhkA9BXl6Lw99J/xKELYZuBwQQloX0CDP8/IpXBJA==
+	t=1796636850;
+	b=4dYPfNMLwyxFNCl4LV+wGC6+pwIVgg/9Bs0PRjA0xQUlK6MM5H4DDXS408Qcj6wXLLFo
+	 5V6+aSj3X/xhEEQsGul2fNQCv4dLTDj6zm1JOkdmqy/XDJUNxvh3MMOf8UAL+x+tXOoEH
+	 5HuJwb/fCD9gjKqfZvcTaV1xgOtmIhnHJgHpK+z81pPazqyvXQYPwGvesu8Jyq4dsqgWS
+	 uI6YUV+In8x+/kgot7Y0KQ4X5Cpyx8CtEM+Il6KxXLJGerRKEN6gmzQ7SOj31PR8omstT
+	 gLsiF39U70uyZgyyV1DNVFBV4OflQCffpSVo/A5jjhqrsM/YPqVCKKF3yeZ88QsNOQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636835;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=GUKrqOZeVU05rhV+hv5ExvKlT+L8fEDCIXnqIz30jFM=;
-	b=HhG1I7S8YQ/Rychp47lckZCHN+XQ80ten+Rg+FfApbOTdvbyO/AXzXPgcNFzi2oX3m/8
-	 R4rqoN5Fyw96CyNe60zNnJ+bF8YeLnSIx+BGXCDVdKZ0z1PjiIJJoNyTIKAXzJsjWDVtC
-	 KVZeeBQ9KKo7LhJHDKEfLBltPstg36CNlM+PIwNZykz0xt5L8gqVYEDESWDmcWAqRBENv
-	 8ZVdwm7HZ5sbmIvfe6VCu/DSTJEXa7WCWYg08KRpShSedZaMd6WrXalOCR1GqlBRaxZ3p
-	 tBJW/lDHWIfrCB4D6pLuTikeI1odPemaA/VyyVDuBVYCY/OJkFpRzBjI1qybcUeyQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636850;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=LA4OVS5S0v53krNI3SnF9VIrvKScYA2Wwczch7Rksag=;
+	b=kPGpnhRWp/QcEb3Jx2si4To7ti5+n8boh7qFFOzmsKI/zgoVmEEMZdErJ19jhLwlJyHa
+	 qrLZvsxXLqL19iFZGNQmwtO0Ipka7bPRxi0tgN9edLnWAthtDIvHCB2sRNuGzZJNfegfD
+	 pzxIWbO1cuH7+jHyQY/AjZ1NFuTfL6yyv4i0rzrjX1iE3o7aYTpR7knzvoknA3nrgL0JU
+	 jdMo+idRsnHrP5/6S1Pa7zVNPeneTxVc/4USv+OIOyOgqyPbuVdxJVkB1foNEQ/A5zxhl
+	 c4J5+LzRyp+8W93PokxgxfujF5/XqvHxCiyXtdI1lS/dATxSK2Rqf2mOjVn8nupjcOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SyNc+M8H;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bMhpnpkB;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A75606A322
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A75606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7A2606A333
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 09:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE7A2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=SyNc+M8H
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 0A99420684;
-	Mon,  7 Dec 2026 10:47:12 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id ZciKtXxOOdfD; Mon,  7 Dec 2026 10:47:11 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 85B962067A;
-	Mon,  7 Dec 2026 10:47:11 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 85B962067A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796636831;
-	bh=GUKrqOZeVU05rhV+hv5ExvKlT+L8fEDCIXnqIz30jFM=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=SyNc+M8HTYXm7T0L0Vb2le/jQGonA3qOKQxDF+kBIO7eewescUxFIkK5/pjIikNQ8
-	 1QOjx+DrgjAsFLy0nrYdWAtwr33Ld2fUslsHwY00tc/G5o4G3xHyetvGrru4dFtvFa
-	 jHH3thl8t2v4kffCNjV6mE7q3HMjTWNpigAqBOmGHaivgSB8McIHbUei7f6oMWJDPv
-	 FCE96TLImgLSWmDMn1XaDC2H0Wl0megA8H6BxkV4E+BT4MuZ3t70Ji4W2SfOI14LCS
-	 oimudVZXJA00rDHeoslN64w6XnmtYnfgjLvltlUV7JxptJfag/VG4R2um2RIJduqf+
-	 MU9JwYWdSCGhg==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Mon, 7 Dec
- 2026 10:47:10 +0100
-Received: (nullmailer pid 1113693 invoked by uid 1000);
-	Mon, 07 Dec 2026 09:47:10 -0000
-Date: Mon, 7 Dec 2026 10:47:10 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Paolo Abeni <pabeni@redhat.com>
-CC: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH 0/22] pull request (net): ipsec 2026-12-01
-Message-ID: <axaAnuWPAjcPn60c@gauss4>
-References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
- <cbb38c8c-db96-4aa2-98f1-4cc57c579b25@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=bMhpnpkB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796636859; x=1828172859;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=FQVi7wzmrJi0z+iDcikyzM6zVdH4VQBBBPbHUsSTKDA=;
+  b=bMhpnpkBHWqXTXy3xTr538R5FNmxLDTr38qzu1DiMGQMkwAptQCKNxMA
+   R4Mi08dhGorcPaKtsjiqQ0OreYICvHhCjt70aKGO0StMif3zxQuUz3E8N
+   R0Ke3ekJgVTb1o0xJ7cUDjyghxGwRWdoZro0HQihDxU3bkQIZE7k9/RXo
+   RcwAgRWix7NtETVWopPaqnOttW0oQCMWx4/daD/uoMzPowNlsfF1Mo8f1
+   DZvtVGcuQsyJgi3WRbV9efZQAaBAfdG7rS4YX5Zhcb/b7cA/tMgQgn/u8
+   9oQOG331vaChJh0B2kBvrCgQpqev32OVu6gWHX2nq4WesPUrOjNLkslxO
+   Q==;
+X-CSE-ConnectionGUID: 7nsmQdbnQlug3KPM6GebEg==
+X-CSE-MsgGUID: ZfkX0CXGS6mDYyALWAqFAg==
+X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
+   d="scan'208";a="298960564"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 07 Dec 2026 02:47:38 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 7 Dec 2026 02:47:28 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex01.mchp-main.com
+ (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Mon, 7 Dec 2026 02:47:25 -0700
+Date: Mon, 7 Dec 2026 10:47:25 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <casper.casan@gmail.com>,
+	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<haoxiang_li2024@163.com>
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+Message-ID: <20261207094725.tikq63llzovrerew@DEN-DL-M70577>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+ <179639723737.3146.2801107171885145585@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,24 +83,97 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Disposition: inline
-In-Reply-To: <cbb38c8c-db96-4aa2-98f1-4cc57c579b25@redhat.com>
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179639723737.3146.2801107171885145585@kernel.org>
 
-On Wed, Dec 02, 2026 at 05:06:15PM +0100, Paolo Abeni wrote:
-..
-> Sashiko had some feedback with high and mid priority, could you please
-> double check if valid or if could be deferred to later work?
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The patch flushes all MDB entries, host groups included, on
+>   the last bridge leave (sparx5_port_bridge_leave(),…
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but
+>   sparx5_register_notifier_blocks() registers the atomic switchdev…
+> - [Low] The new ctx filter in sparx5_handle_port_obj_add() (`if
+>   (info->info.ctx && info->info.ctx != netdev_priv(dev)) return 0;`,…
+> 
+> --
+> 
+> net: sparx5/lan969x: remove MDB entries on last bridge leave
+> 
+> This patch flushes all MDB entries when the last sparx5 port leaves the
+> bridge, before hw_bridge_dev is cleared. It also ignores MDB add/del while
+> no bridge is offloaded. To restore host groups, it has the bridge replay
+> its MDB on join and filters out replayed objects that belong to other
+> ports.
+> 
+> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > index dac4dd833127a..5bd5d3474e54a 100644
+> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> 
+> [ ... ]
+> 
+> > @@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+> >  	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
+> >  
+> >  	clear_bit(port->portno, sparx5->bridge_mask);
+> > -	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
+> > +	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+> > +		sparx5_mdb_flush(sparx5);
+> >  		sparx5->hw_bridge_dev = NULL;
+> > +	}
+> 
+> [Severity: Medium]
+> This flush also removes the host groups. The commit message relies on the
+> MDB replay at the next join to bring them back. Is the replay guaranteed
+> to happen?
+> 
+> br_switchdev_mdb_replay() returns early when multicast snooping is off:
+> 
+> net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+>     ...
+> 	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+> 		return 0;
+>     ...
+> }
+> 
+> Turning snooping back on in br_multicast_toggle() only calls
+> br_multicast_open() and br_multicast_enable_all_ports(). Nothing replays
+> the MDB to switchdev.
+> 
+> For example:
+> 
+>   bridge mdb add dev br0 port br0 grp 239.1.1.1 permanent
+>   ip link set br0 type bridge mcast_snooping 0
+>   ip link set <last sparx5 port> nomaster   -> sparx5_mdb_flush()
+>   ip link set <port> master br0             -> replay skipped
+>   ip link set br0 type bridge mcast_snooping 1
+> 
+> After this, the bridge MDB still has the host group, but the switch has no
+> PGID/MAC entry and no CPU copy for it. sparx5_port_bridge_join() unsyncs
+> the standalone mc list. Would the host then stop receiving this group's
+> traffic from the sparx5 ports?
+> 
+> Before this patch, the host group's hardware entry was not touched on
+> leave, so this sequence kept working.
 
-Btw. The all the feedback was either already replied on the original
-patch submisstion, or new. I.e. not found by netdev sashiko when
-originally posted. Looks like sashiko can find different issues
-whenever you resend the same patch. So I wonder if it really
-makes sense to mirror the patches back to the list after they
-are applied. IMHO all the review should happen before the patches
-are applied. I'd try the next PR without mirroring the paches,
-like some other subsystems do as well, unless something stands
-against that from your side.
+This depends on disabling multicast snooping, which sparx5 does not handle. It
+ignores SWITCHDEV_ATTR_ID_BRIDGE_MC_DISABLED, so the hardware is already out of
+sync with the bridge while snooping is off.  Before this patch, the host entry
+survived only because nothing was ever removed. The same entries leaked on every
+bridge delete.
+
+Toggling snooping will be handled properly once support for that is upstreamed.
 
