@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649700;
-	b=pNZjW/yJN9/DOlREJiuW+BsWlne/szxpAzWfPWvArF4pmEfbc1DnyC7xtiKOm+EkxWBL
-	 z7UgiiaBfzFFbzI3k320UsiPWltasKf6p7oJctyh2vSK+qBGakPyMlywZLOaAd1I9aiMO
-	 2RFdsyQ0yvGM0cl4vAd2sEl72btBc92VzAOPCRgzSPQxvg8fM/jm/VMxoCZgxJxxnibwy
-	 xPP/gwjg2NdxP8G6K9hh1SP1e2FKyuNafW/Ohn6TcVMyGW79i4ojq0hHaAp2+oHz2iKlq
-	 ppTDdkJ/ya4zL4K2cDM2AXGO+98Z5YYenEzTQghgE9SmOAiCcIVGeNflinMforNUzpg==
+	t=1796649765;
+	b=YKHn7X2FShLMsKVTKEzvoqwHbeXk6sAPUKuTqK42l2Rf5VPxm6PnVM1MiGLXvhyp6XM/
+	 tB/FMjOzKbZFwhSSMHNwu8m2IkutsYB6jNqGJnpe6H/xCseUjvOP5VTdjHzi9JdHzEJwg
+	 9YfZsGhyGaTZUdqWqg0f/OPpqDvkeRl8neK+KdqlUf9dufa4tnFGrcq2ntf44UDNdeUqG
+	 j6YPy39iE4cIi9OeISkejiYqftoSAKwjWNyAd7Y9iyMAiASXdARx8rZhKXJcX4VJMIe7o
+	 vnhwAZH5Xo4vbD/nsesqt6KjNZbCxLIK7kCkqWvhJrr8O1f2QAjfR+CEWO83d3UHOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649700;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qxp6Qw5n+SBm4k+Rp/P2Me0H6BzEezG81mxxs03QBws=;
-	b=w4LsHHsEWJxTLnll+qXjVFLyvo2Gm36DwQOFnvWpS9TGg8BpUMQaMTjBQ//sc6CJCDPq
-	 Q7MRuWC331h5apVi3jXMiweIgQzKgeK0ncZ2BTmGpjFjQS2YhPmFSYFLv5SMRc1dK6HeX
-	 NvxyxS7iPjf51PZLKU6Vt6RqmWTkXA9WEUWfX0WUPShWB+BT0mJbCgoEGn1l+dUKaLCJ6
-	 XlfKA+1HomlgWUccqghPUwP/aYzvWvor2acyv3cho216RtGfTlE8JrQoOT8j+Ol67QIWZ
-	 0zzMCsSsNFBES7HhNdAhAok3fAn1RZn3uc4bGiUQEJ/Nm42hjELc/P80KLdPepwWPMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649765;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8OLzaFakT2frlYaSPH56D9yHx2nmB0+P4nx8aYpijWw=;
+	b=ZB5NHcEfCmcfOmT9HPT1jyAKa7viRzClVy35nDAIMZbIvqg5zWj+Gf5i2de0d/iEwUhy
+	 52oXGvrjMHJWjjnz5erz4Hia4k7IG+FZqz3f72wIJJH8OrNWGr+1jDaY3XW8ZgD7zKKN6
+	 JGzXfMGOI7WTOHtcEfZJDLwDpEyD9uxftj15NbNlVheuaA+u8agR/xm+OAA33NTK62Doy
+	 GnFFEm0rcxszFR+O/RC0gAO9wGcDgulMGiZz4J7TnSO8EJa99EzevKCVGrZ9hrWWCvNo3
+	 /MPuh6hygO6VJ3H//Knt3JvxCFWjyUH/4gjq/QSSzun4J8d14KZlbijqixaSmE4rhsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHGsFwNq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=QLcOyWxC;
+	arc=none smtp.remote-ip=79.135.106.25
+Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD12B606A682;
-	Mon,  7 Dec 2026 13:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB4E606A689
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB4E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHGsFwNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B391F0093B;
-	Mon,  7 Dec 2026 13:21:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649700;
-	bh=qxp6Qw5n+SBm4k+Rp/P2Me0H6BzEezG81mxxs03QBws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lHGsFwNqVqBhJiUNimOTyBkKYWwhRaePRiAjHyXI1eEkJc3b8bmWCjf6Z6MVZuS45
-	 QfFe+ZnduvYpfYbgLVJG/+JFOYRGT8fMD7aStWzB2G4SfkiM/W72Xerf/pFDetZTcN
-	 3kCem2cBvGO6o2H0BGKULuMhqCkpMbTgw93/n6z/PFXTRNfwTm5xnsdMsJ9kZLQhY9
-	 Bgl3YjbaBG0spTeM9wHSAJEJHkY5Kf0M0DUHj0EA4sI8BMbU4kduAy3fuTm3xJGMET
-	 Vs5kJjSglz1V3rFCo4jAl12jW74E83PvViMGifCtFpGDo8WsGjVE49iqMZNYnhi/00
-	 wL+UeikkGdtUQ==
-Date: Mon, 7 Dec 2026 14:21:30 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, 
-	haoluo@google.com, jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, netdev@vger.kernel.org, 
-	omosnace@redhat.com, sdf@fomichev.me, selinux@vger.kernel.org, serge@hallyn.com, 
-	song@kernel.org, stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-Message-ID: <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com>
- <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
- <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
- <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=QLcOyWxC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1796649755; x=1796908955;
+	bh=8OLzaFakT2frlYaSPH56D9yHx2nmB0+P4nx8aYpijWw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=QLcOyWxC0OKUFIlBKjpvMCAJS1ZyGhC4fqoPJ60FLCbnUHck6XX/odhx9JqNP55q8
+	 GPZuJwNdjqGax92SrkzI5Ez040POhLLNKFn8Ajt+Zyzby+TnqWvrEkR7klXJ4eRnaH
+	 lXnCmHzKMRCKuFij1rH33XzlHGVnGchr8jg2hyG80EhMvpdHHllJbN/X1ICrWEVGcG
+	 slXNWPqxf2kynC4mVWfcJOZ2KvkkXCoYpI91QKdhqOu7wRtW6IBzz7CkZmOGK8+qWr
+	 kx7Xu43d7Xvco5TXqVhFnRQIr5xBnVUwWwi4lfxgMv9LAAJn+0c9e3vLQnEnhHNrD6
+	 Y+LGXzGdOmjUg==
+Date: Mon, 07 Dec 2026 13:22:27 +0000
+To: Martin Schiller <ms@dev.tdt.de>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: "David S.Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-x25@vger.kernel.org, netdev@vger.kernel.org
+Subject: [PATCH net] net: x25: serialize route updates with device teardown
+Message-ID: <179664974081.59020.2605713911817216042@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: aff49fac4bd5344b7305049e9d3b2fccb2e67982
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,116 +62,73 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 09:28:57AM -0500, Paul Moore wrote:
-> On Sat, Dec 5, 2026 at 6:42 PM Christian Brauner <brauner@kernel.org> wrote:
-> > On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> > > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > > > What has been changed then ?  Any context ?
-> >
-> > What I objected to last year was that
-> >
-> > a) only having lsm support wasn't good enough. We also needed to be able
-> >    to turn this off completely without it.
-> > b) fds cannot magically disappear or the fd list cut short as this
-> >    messes up the order. With -EBADF in the slot, an opt-in and a flag
-> >    the order is fine and it's transparent.
-> >
-> > > bpf lsm can do a part of this filtering already:
-> > >
-> > >   hook                 runs in  socket types      limit
-> > >   -------------------  -------  ----------------  ------------------------
-> > >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the skb
-> > >   file_receive         recvmsg  all               final fput() in receiver
-> > >
-> > > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> > > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> > > unix_stream_sendmsg() has no such hook.
-> >
-> > We woulde us it in at a bunch of cases. Two immediate ones that we
-> > already tried writing:
-> >
-> > (1) System services that have to accept fds from unprivileged peers
-> >     but must never end up holding certain types of files. FUSE files are
-> >     an obvious example but there's an a lot more.
-> >
-> >     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
-> >     Filtering in recvmsg() doesn't help either because by then the
-> >     receiver may hold the last reference and has to put it.
-> >
-> > (2) Request filtering. A service is sent sockets or pidfds with xattrs
-> >     set on them and wants to reject the ones for requests it doesn't
-> >     want to handle based on those xattrs (they can be read locklessly).
-> >
-> > sk_filter() is a good place:
-> >
-> > * we're in the sender's context
-> > * we know the receiver
-> > * the files haven't been queued yet
-> >
-> > The crucial part for is that a file we reject is dropped right there and
-> > never makes it to the receiver otherwise the receiver will be
-> > responsible for cleaning it up which can be abused for a targeted DOS.
-> >
-> > So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
-> > the whole skb so it doesn't work either. We need to be able to filter
-> > for fds we expect and want.
-> >
-> > The receive side has most of the pieces already since we did a lot of
-> > work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
-> > LSM denies in recvmsg() keeps its slot and gets the errno instead of
-> > truncating the array naturally preserving the order and thus allowing
-> > very targeted drops while leaving the array itself alone.
-> >
-> > So what we need is:
-> >
-> > * a per-file verdict in sendmsg() for all socket types, after
-> >   unix_scm_to_skb() and before scm_stat_add():
-> >   - unix_dgram_sendmsg() next to sk_filter()
-> >   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
-> >
-> > * the file needs to be dropped right in sendmsg(). It can never show up
-> >   in the receive queue, the inflight accounting of the gc graph
-> >
-> > * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
-> >   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
-> >   that will result in an abort in userspace.
-> >
-> > * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
-> >   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
-> >
-> > Given that last time there was opposition to the idea of letting lsms
-> > modify data there's no need to pursue an lsm implementation.
-> 
-> While removing a portion of the data passed, e.g. dropping a passed
-> file descriptor, isn't something we want to support in the LSM layer,
-> but reassigning a file descriptor to a null/dummy/EBADF/etc. file
-> based on a security configuration is reasonable for a LSM and
-> something at least two of the LSMs do today; albeit not quite as
-> needed/described above, but I see no reason why that couldn't be
-> added.
+X.25 routes keep a net_device pointer without holding a device
+reference.  They are removed on NETDEV_DOWN, but x25_route_ioctl() checks
+IFF_UP and inserts the route without RTNL.  Device teardown can therefore
+remove existing routes between the check and insertion, leaving the newly
+inserted route to outlive the device.  Reading /proc/net/x25/route then
+dereferences the freed net_device.
 
-Silently dup()ing the file descriptor to /dev/null like selinux does
-during exec is not enough and it's also a cause for subtle data bugs.
-The reason selinux can't do this during exec is that it is not ok to
-just silently lose a file descriptor so dup()-ing to /dev/null is the
-best shot.
+Hold RTNL across device lookup and route update so NETDEV_DOWN cannot
+pass the check before insertion.  Also remove routes on
+NETDEV_PRE_TYPE_CHANGE and NETDEV_UNREGISTER as a final teardown
+safeguard.
 
-For SCM_RIGHTS it is the correct behavior though because the caller can
-learn at _receive time_ what fds were dropped. It must inspect the
-array. After exec you cannot require a task to re-evaluate it's
-non-cloexec file descriptors.
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+ net/x25/af_x25.c    | 1 +
+ net/x25/x25_route.c | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-So for SCM_RIGHTS dup()-ing the fd to something else is worse because
-instead of the other side immediately realizing that a file descriptor
-didn't get sent it will end up using a file descriptor that is a sink
-potentially dumping a bunch of important data into /dev/null without
-ever realizing that.
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index 802688d5ad568..4f8ed4cd33f21 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -228,6 +228,7 @@ static int x25_device_event(struct notifier_block *this=
+, unsigned long event,
+ =09=09=09break;
+ =09=09case NETDEV_PRE_TYPE_CHANGE:
+ =09=09case NETDEV_UNREGISTER:
++=09=09=09x25_route_device_down(dev);
+ =09=09=09x25_link_device_down(dev);
+ =09=09=09break;
+ =09=09case NETDEV_CHANGE:
+diff --git a/net/x25/x25_route.c b/net/x25/x25_route.c
+index b28055f852df4..78772669ea412 100644
+--- a/net/x25/x25_route.c
++++ b/net/x25/x25_route.c
+@@ -14,6 +14,7 @@
+=20
+ #include <linux/if_arp.h>
+ #include <linux/init.h>
++#include <linux/rtnetlink.h>
+ #include <linux/slab.h>
+ #include <net/x25.h>
+=20
+@@ -174,15 +175,18 @@ int x25_route_ioctl(unsigned int cmd, void __user *ar=
+g)
+ =09if (rt.sigdigits > 15)
+ =09=09goto out;
+=20
++=09rtnl_lock();
+ =09dev =3D x25_dev_get(rt.device);
+ =09if (!dev)
+-=09=09goto out;
++=09=09goto out_unlock;
+=20
+ =09if (cmd =3D=3D SIOCADDRT)
+ =09=09rc =3D x25_add_route(&rt.address, rt.sigdigits, dev);
+ =09else
+ =09=09rc =3D x25_del_route(&rt.address, rt.sigdigits, dev);
+ =09dev_put(dev);
++out_unlock:
++=09rtnl_unlock();
+ out:
+ =09return rc;
+ }
+--=20
+2.43.0
 
-So we want to keep the array in tact, inform the other side that fds
-were dropped and raising -EBADF in the position in the array. If that's
-acceptable that's great, if not then that's also ok and then we can
-proceed with a bpf only solution.
+
