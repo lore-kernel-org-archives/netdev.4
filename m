@@ -1,93 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796651956;
-	b=Xu75gfRUOyPa2G+2112DqNVM0UMn8MTkHkU0z8kq4gdavg17SK7k01gCnkYNFz7Ds1ko
-	 4fkLYRv1Ep+isOWTYSxvlLEU8HHDj48R2Hvkh+FiIjo6zpumTOkLeJDL9ckBh+IHCMzFJ
-	 otGTOexC+qyvjk/NcK8UEbm/hNzVquRIUe3O0udjRNewwLE8MoCqG3c5ul+MOMR1Qr7Q8
-	 xYLJ1hBpck0foUIAdEYnBgxRrSgE7tj3hJJnfVa2ZpWlOtLSaU0UTTQV1+waolK2psSJN
-	 GLCXU7oiJdwUtG6xKKoNGQjb+jcDPDzYNgKSVrK2Mt0jXpIWacVXNcet8FAS13i4YVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651956;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZPSSIJ0LeYM0ohB3b//tnE8tDZfJcvC612acyt++K7E=;
-	b=k44tIWZv28ZcmKo0C8lF3WzanfQfRTIRfU9gbYrVzQ04GNm/VTskDU0J0O9xBaHhdiTY
-	 mkynXY/f049VPsQnZWYjbv3BoPZ1yxvCYm88SlLk8/1TknotXk3h9Ov7GpmKj+eJ1LwwC
-	 DG4Jd/OTsgOViJuY1OzVPRbcM32IUa2TuGX9hzTIjD26IRRWtzbWUw44bKYmhM0HyIFi5
-	 g8+Mcw5EvajjA3v2MIeqhw1xzcmtU9KcnPFH3/0nXKUqhDks6KK1JTSVO8BnmvbrnLSH7
-	 ruzTlhFeHhPspTqvkExR8aI74kwpMRWPWHeiRGWYpA1I4fmF85YZ8QX10N+j3AZr1vA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jms5cLax;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010001.outbound.protection.outlook.com [52.103.66.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796651979;
+	b=P6OKLf9geySCcBd0FjuBNPVCgeIh12NcH9bMn+hKgXuIWC0ABxxAJxegDnBeFhc3ZpTq
+	 MrvLuxhZgJTKTe2UPaquTSjDBRlGJuJAjWdEHNDmNweyAFagUb3cebzPhvEUJU/8LPkcO
+	 ++2OWAUzXQmKj565ubyQEW4BgdKwex8wARvs06XsHbkbq+Bs+Y26ZS3d9lqs3+uX1+4qK
+	 lJETXkDGu1EJcKYcVMxaoq8eijVnv56BQnzIP6INt7TLN5DMy/fKYhIGk1lZ8j9uURN1a
+	 sxjjNtVf2/Sz1L6Lu7TOWMRw+fpNZLSw7RZROkBUArEQlWA50jQcYU5dkMGajFey29Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651979;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
+	 Subject:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
+	 X-Citrus-Version:X-Citrus-ID:X-Citrus-Virus-Scanned:
+	 X-Citrus-Spam-Score:X-Citrus-Spam-Report:X-Citrus-Spam:
+	 X-Citrus-Trust;
+	bh=iNsPgrYo+siMvQSjjQWMe9rcDrUUHe11A3gIHWfpeX4=;
+	b=xnPRuGK2g9TuLza62aK+J6uRV57qc2ZbbuASRySsZ0p0gXGsKqrIG8493t6RY9ZEpn9+
+	 jvDDPRN9oPwKwI5Vx0QmYmIFnf/tv84z4x135kacptAm/fLDIZFIrVUzICbaAg06LZjO2
+	 7bbnQKgNyFS99jr0UiTq2Rq4paGX6xXATrqzhh3bGZli+udlUQFCVrHypYoECmBkLwrj5
+	 V7n36rKCkPTNecRMY52Ulm/9H003mlBtGkA7teVJjqdHBCzivLJmc2kNvphh5Lkv8WpN/
+	 asOiYhpoq3ao3kPLYf6KMTyNTX1K45/NLfOJh2AZgO6hLoH7SyR86Ntd7lr9qpTu63g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=dciUngwk;
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CD606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 800CD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B77606A31D
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Jms5cLax
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J3tal9FfKTML+xOY6tv8m4BMTnx/SYGhoUngRvzKjjYk29jifYl+E2hpkVDb/OgdYewCnwgqQMU73Qy/X21fJXtAfO4NdP5oTZIsHJvOXsT19euJDt92Hopm0cFyn2nh1twoX8iVMHQFmG5rbzRHWI/r7SBtIFXf6bf1J9b5bHzCut76Ed+U+tOrGz/SI6PStd24vsTBLxJR00aKp774t67aXtjtKk9u/xz+f5WInH9rTGtFIQwV9dwM7BeBDPzGLMPM3E5vOcEUkkJS+DoxUdS5tbMosmtPvEpFoG+x2uKVWNWyC/A09uIinE2dk997ByPJ5x0QawFYprd0SEthnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZPSSIJ0LeYM0ohB3b//tnE8tDZfJcvC612acyt++K7E=;
- b=nFp45ebnh3OtfYRalXzBujkfFTBt2W6ntG7rKf6SFaDn76U644FnB9dAkFaI2mizhxSugVqVno8azFN04spaziX1trzNQiaIvEms+yOLGvw3zgRifN2+QsXrTPSrIie3f1C9Lhx3CmqCnMm83jW2v7gqX//AD0mAqeGxznx6HZAGrYsh61ckQKA/5yy0pXSsRKK1B4mPGYJgpvujU87a/gLwPwCKHftLPWfwUixzMyLB8nVgfeB9qgi3KT/Mk8ekxVMiArP+4TKKK/fCyxF0JZmadf8fc51qby5ySSLgBSUpoh9FPAYfjF56wt1GXoaZdvWL3y1p3OcfJU2YHxFiHg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZPSSIJ0LeYM0ohB3b//tnE8tDZfJcvC612acyt++K7E=;
- b=Jms5cLax8qFIQYjR75ckYn/xfZ9o82YA3yz5mTtEGe1Au+6we/19TzUGJlP34u1MC+CYoAePFhXWAfkkfNtVv1EyXDgBPW380/TO5l9HReL7XHUwuDexV5lDfaSWIQDrfpAUGiWwyhrh96zB1X8NmNfSIMK2Pp8hpjAwUCAWF6PwQ9C78xG45mh7YYcEchzGumFnZhucx5nS1NhKCX8Os3CFGbk60qB4cSrC/wgN3Wbenc9ehws7aL6/GiDai26lxOd89IzMwMPyvZtvnwJmq/9G7g6++yxEyKQktqF0BifXrKDjdvW0RupyZQde5WDgSHXEnoOwQw2E2TN5xLs0XA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY7PR01MB17938.jpnprd01.prod.outlook.com (2603:1096:405:39e::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:59:12 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:59:12 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: =?us-ascii?Q?Re:_[PATCH_net_2/2]_vhost=5Fnet:_drop_TX_packets_w?=
-	=?us-ascii?Q?ith_a_bad_header_in_the_XDP_batch_path?=
-Message-ID:
- <OS3PR01MB10251EA8AFAE703FF475BD621E7572@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, <netdev@vger.kernel.org>, 
-	<virtualization@lists.linux.dev>
-In-Reply-To: <20261206132636.17250-3-yanhaishuang@cmss.chinamobile.com>
-References: <20261206132636.17250-3-yanhaishuang@cmss.chinamobile.com>
-Date: Mon, 7 Dec 2026 13:59:06 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TPYP295CA0059.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:8::20) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <81e97eb0-6f82-4c95-878f-425d48cc0d57@milk.local>
+	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=dciUngwk
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1796651931;
+	bh=thXDYZkG7PQ7iul3LhkC9Mqoa2Q5r/AwFfdhuxWFBDw=;
+	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:X-Sender:
+	 Content-Transfer-Encoding:Content-Type;
+	b=dciUngwkGnxV4zzqITTqDcywpW1Pr4oJnBUPpA7wQVpWYp/VTMATvd/wZyBNa67pF
+	 8F0yQUm69VPd3MNAr6+WjrwTh/QzHLBF+tUaLEFtTJdn7HGshmndpSTq9cwxygITl6
+	 XNwwLW/rW6mng+MYTqLb19CZAHMczYbq5qiOTlvo=
+Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6B7DwnfR027965
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 7 Dec 2026 13:58:50 GMT
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,88 +58,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY7PR01MB17938:EE_
-X-MS-Office365-Filtering-Correlation-Id: e22b740e-53bf-4576-fd0e-08df546a4560
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|25031999004|22091999003|24121999003|24021099003|55001999006|19110799012|8060799015|25010399006|51005399006|6090799003|5072599009|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?Ykc0d1FnK0ZzN0E0cC9rZGpySXk4U1NudGRoV0FlYW9Xa2J5aitiVm1reVBw?=
- =?utf-8?B?WEF3M0dQWit4K3Y4YVhrT3RzcmlyVS9ERmJyKzIwVG11TGtwbjd2d2xlMjJI?=
- =?utf-8?B?M0ZUb3NxalNwUzM3YWtzSzN6WGIrcmFUU3RueUtRWGkvS1pWOCtzdGJFRTQ4?=
- =?utf-8?B?MFk3S0tMa3I3K1dBbGlLK3JJTTB3SVFaQUVyRHp1Y2plSTIrcVdRM1R3RElX?=
- =?utf-8?B?NWoyNkoxUnFBYmhaUTZZS0h4V2R4UUQxRlcvUHVzOVpoUkp0N3JPd0RUZWYz?=
- =?utf-8?B?L29LYXdQcjRjWVJxdURBSTFvaWR4WE81c3hXeVJVaGJPMWlqSTFtaWFuLzk0?=
- =?utf-8?B?QlZackdLZTQ3aDNsUEQzeWJ4TGNucFV5c2F3WTl6WkQ0Snpod1ZQaXNoN29J?=
- =?utf-8?B?Q2N5Z25wVTBtZXNXdHM4Q0syelVTWHh0L21pTnhRcUs3dVM0MXhGazZoVnRu?=
- =?utf-8?B?TjQ4YWF4Y2ZXMG1ubmEwdnNOVHJSRjVFdm1EdmZLWXM0cVM4NWJUN3RZbm5x?=
- =?utf-8?B?VFMwM2ltL2dueVJYQ0c4bkVZcnNwSjh1NHZ2aW9sQm4xNnl2eCs4Q3J0UW1t?=
- =?utf-8?B?bGpNc3UrM0FGSHFBRjB3M0lPa2N3bHVQZ1pjRGl1YlI3WEVBMlNlT2ZOVlgw?=
- =?utf-8?B?SUwyd0w2eEpGODArM25aSUx6U3hNQjdqYXlrUG5VYy9VTkc2aDFNV1Q5cDZk?=
- =?utf-8?B?ODYrbFhEQkg5aER3Yk44MXNMeGNRNVdQTXpvZFBvMjVFaFVSL0dvVmx1WUEr?=
- =?utf-8?B?VmJodzlzNzNuc1BEQ1dQaCtyb3hkUmNKNVVYOWo0M3pXazVwUFJZSjB4czJl?=
- =?utf-8?B?a3F3dXdnWC9tTndBM05ZbTBXYmNTY1d0VENSMEk2Wi81bTJQSk1PNGUyVTNk?=
- =?utf-8?B?NERsSHlnSiszaTUydmNKYmNVa2w0amprekxuRGJub2pBVlgxOElXY3RiRFNj?=
- =?utf-8?B?c05jS3FFdmNVTG5HUWJFRUpJQXBTbHRFMmNyaFFjd051QzZHdTFoVmRHNC9z?=
- =?utf-8?B?TDk5RUN2b1hRWFlhcFNSblZLT21OL3NkODdaTU95VW5MTmdwVzlmZEQycldF?=
- =?utf-8?B?a0hteDgzVFhUNVhJTVVldXRLU3loREg5anVQdjlhNGpwbm5ENVY4OWlVZW5t?=
- =?utf-8?B?N0YyN29rOGh2ai84aTlzMEhFN0tuMFJFZ2grUzh5bUpQMW0ydnc0K0JiTmZK?=
- =?utf-8?B?Rk96ek0xNVJkZ3ROSWxEYi9IbkEwYWdmOCt0TWVtTXFNRHUrTHh4Y1NRamk3?=
- =?utf-8?B?RVNUNWRSdXh3cE04WGlmaU00MENCdmJGVkVOV1hTU09sd0JHVW54VVhpTGgr?=
- =?utf-8?B?NzZWdUZ0N3psbUo3UFBjUVNYVlZobDdyTFZ6cDQrY0hodlpCL2phWDFNQXJr?=
- =?utf-8?B?YXRtMXhtc3o4QVQxbU52TXNhbnh6TmIwSUJBWkpSNGUzcG1jM0VRTlN0NHZ5?=
- =?utf-8?B?SDZKOElmeVllOXVsY2xKcjlsSVR3RnVObFVNcG5HNFpsNjNMK2RyNEdoMzBN?=
- =?utf-8?Q?PbC+Oc=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SDlZY3A0d0g1Tk0raEdhK3VWOU9SYkZtZDhJRkhhVTZrNDlGL0lSK0NDbTV5?=
- =?utf-8?B?SkVBdzY4b3ZPcDRhQngxK1JBS1dvNG9jMDZOUjdMdkJxU0NoNU5EMmxhYWor?=
- =?utf-8?B?Y3RubVRJL2U5ajNBREdRRlpRaUUydFN4RldtaHJYNW5TNk8wSlVtVTZGdTQv?=
- =?utf-8?B?Z0F1R2hEVnkvdDEvVjVIYWI0c3d0LzFHOEhWeEo0cGZGWUxyZDFTVEFEZTd6?=
- =?utf-8?B?aENOWTFVdEtueHlLbGJ3L3ZicEJ0VURYR29pSmlOMU9nTm41QlV2YlRSVDRM?=
- =?utf-8?B?WjgvOEJtcXIxZHQxK21jbjYxVXA2ZEt5UmFTdHdQWXNRS3VpMlhhZHF1cytk?=
- =?utf-8?B?dzVZNnBJVGxJTUNrNVQ4ZWtpM0ZpUGNjSUIwcWQzaXc5QWFpME9ISm5RbVJC?=
- =?utf-8?B?MnpwdzFza0VENmltanI4by9uMlRKWC9veG4yQ3E3UGxmcUNlNCthR1ZRNzF0?=
- =?utf-8?B?U1lyU05XTnNXM2YwMkdHeHJadTBHTU1pWS9MSUFSaWVpNXNNTi9CcHlMZnFH?=
- =?utf-8?B?WjNSZ2VPcElILzAxUGkzbzZyQVRGeUpFZWd2RkNuempVb2hKOFQ2bFlML1E5?=
- =?utf-8?B?YXV0WUEwSk0vbjYzaURnU04wN3JXbGNSbW9JbFpiSGxEY2svdEZhcTRCWGNx?=
- =?utf-8?B?eHBIZTJtWHRYRE0rYno0clhDNHVrc3JqVzJHaFpxaExTYzdjMFp6bWZMT1VW?=
- =?utf-8?B?cmRxTFYwUGc3SXhDdklYM3NvWG1tNlZvLytENEx5ajRkRzZWMU9OWjQ1OXd3?=
- =?utf-8?B?THJadkpVcTEzSHJZRWVPVFJOdzd6bElFeHc0VzRlcnJGQ0NYS0MxWmJBYWhr?=
- =?utf-8?B?ci9pV3JabmhZQTJNcXVpMEszdnB3cmJLVlB5Sld0ck1qRXVySFVBZE9yY25h?=
- =?utf-8?B?MWcrMS9ZN3ljeEFTY3FONnZtWlFESXI3WlhCaWlSSzBHWW5qYVZ1bWFDd09F?=
- =?utf-8?B?emVxOHFCUndXWkJ5bWRyWmRabTJWV0ZNNkZKYWxXMnQ3RXJNakZLaWZqekVl?=
- =?utf-8?B?TjNQTzFIU1FLdGdvN3ErajNwaDMyZ0xjR0huQzlubVlWVVBZY1FUVlBKVGRV?=
- =?utf-8?B?dlpjL0hsUGpGZHBheC9vY3pDOHhWd3RmQ0xMUE0zd3VINUp3ak5iWG5QQksy?=
- =?utf-8?B?akNEWG1ndi9ISTU2Tm82QnhVV2lXcGltazdDRURrR2dUQjA0QWh1Zm9YS1VN?=
- =?utf-8?B?ZnRBbnZzSzZieHN6aHNKWStjOVBDNk5TWlBnUlhZOE56anIzQkZPcFhSUWFM?=
- =?utf-8?B?NUExelVnWTcyemhrL2E0eDFTWnFjSjJ3UXE0UVl6enB0YnVrTTdobU53dU9H?=
- =?utf-8?B?OTloVkh0VzdVMGk2bnFuL2pVTnlCMTc2Uk0wc1pTYjAwTy9hVjROdXl2SENQ?=
- =?utf-8?B?NFpRVUdJQjBDTFphT3c1ZURCN3hJYmtuMnkzZTh3L0FhVWVnMUhrUTN0NzFD?=
- =?utf-8?B?Z0k3NlJkWnIxZjZ1R1RUSEdEODZLazBqTHNhbUU0a3QrRzNtNDRHVDdKUlF5?=
- =?utf-8?B?L21BVEVZWTV0dG1JM2x6WVVFVnRud09mT2hzUVNVc3NlSWQ5MTZSMnUvQW1z?=
- =?utf-8?B?Y3Y0d0lMODk2RlVUcDBJVVpTYldWbWFxZ2pWRUN3VCt1TEI1ck5xb0NVaVMr?=
- =?utf-8?B?RURVOTFjeDVnbW0zWlM0QnlFWnYzS0RzejliYUViWnhKT1FkTGY4QWkyTGIw?=
- =?utf-8?B?YmtFNFg4UUhVeXNGSTgzby9uYkZlY25wVkZHT0NhS2JTQ21ESGJ1Nk5OSGFi?=
- =?utf-8?B?UDNnbEFtQ0VXV2JaUUZZc1ZkYmJDTTByVWpPSlUwbHVLQjdiTkxaZVdGd1JG?=
- =?utf-8?B?ODZpRjVla3NVNTVwZzh6blJuY3VDZXMzMVV0QktvNTBLaDZWMkpGTjdiZGkw?=
- =?utf-8?Q?zP+WIyvecNlNR?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: e22b740e-53bf-4576-fd0e-08df546a4560
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:59:11.9699
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB17938
+Date: Mon, 07 Dec 2026 13:58:46 +0000
+From: da@citrus-it.co.uk
+To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
+Cc: chopps@labn.net, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+        netdev@vger.kernel.org, ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: iptfs: restart the seq read at 0 in
+ __input_process_payload()
+Message-ID: <91795a30b0868add99b805c1d6004efe@citrus-it.co.uk>
+X-Sender: da@citrus-it.co.uk
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 106B7DwnfR027965
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -3.0
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP 0.33
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-> +				pr_debug("Fail to build XDP buff: err %d", err);
+When __input_process_payload() finds that the seq read has stepped
+past the start of its data (skbseq->stepped_offset), it restarts it
+with skb_prepare_seq_read(save, data, tail, skbseq). skb_seq_read()
+adds that start offset to every offset it is given, but the code that
+follows keeps passing absolute offsets (data). The next reads therefore
+go to about twice the intended offset. Past the end of the packet,
+iptfs_pskb_extract_seq() or iptfs_pskb_add_frags() fails
+(XfrmInError), the next header read fails (XfrmInBufferError), and the
+rest of the outer packet is dropped; still inside it, the wrong bytes
+would be copied into the inner packet.
 
-Missing \n?
+The restart only happens when the outer packet is non-linear and an
+inner packet starts beyond the fragment the read began in. Seen on
+virtio-net receivers with a 9000-byte outer MTU: 7,754-byte outer
+packets in two page fragments, the first 2,654 to 6,110 bytes long,
+mostly at the start of a flow.
 
-Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Restart the read at 0 instead, so that the absolute offsets stay
+correct.
+
+Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
+mainline, with per-site counters added: in four iperf3 runs through
+the tunnel, before the fix 249 restarts, each followed by a failed
+copy (XfrmInError +249), and 159 failed header reads (XfrmInBufferError
++159); with it, 703 restarts and no errors, and throughput went from
+3.7-3.8 to 5.2-5.6 Gbit/s. The mainline version builds without
+warnings (W=1) but has not been run.
+
+The cause was found and this patch written with an AI assistant
+(Claude, by Anthropic), working from our per-site counters, kernel log
+and the source; the testing is ours.
+
+Fixes: 6c82d2433671 ("xfrm: iptfs: add basic receive packet (tunnel
+egress) handling")
+
+Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+
+---
+ net/xfrm/xfrm_iptfs.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a182..1be323ad9e4 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1048,12 +1048,14 @@ static bool __input_process_payload(struct
+xfrm_state *x, u32 data,
+ 
+ 		if (unlikely(skbseq->stepped_offset)) {
+ 			/* We need to reset our seq read, it can't backup at
+-			 * this point.
++			 * this point. Restart it at 0: the reads below pass
++			 * absolute offsets, and skb_seq_read() would add the
++			 * start offset to them.
+ 			 */
+ 			struct sk_buff *save = skbseq->root_skb;
+ 
+ 			skb_abort_seq_read(skbseq);
+-			skb_prepare_seq_read(save, data, tail, skbseq);
++			skb_prepare_seq_read(save, 0, tail, skbseq);
+ 		}
+ 
+ 		if (first_skb) {
+-- 
+2.43.0
+
+Regards,
+
+Duncan Austin
+
+da@citrus-it.co.uk
+-- 
+Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
+Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
+Registered in England and Wales | Company number 4899123
 
