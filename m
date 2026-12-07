@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622571;
-	b=A8MmS0hrtmxonBkjfUoCDmkRsK7+rx+VCm+ra8LJYCzusE6VimeqHdd5F855pAGdG6Lt
-	 Ijm/TJOzg3kx0qIAA6fWsP68FDJ+PJuLe47wbbzjcaklCo8gYg7spLe7JyF0C1PlvVhBe
-	 PpuHfrVcfJIErnZoNik69uDTBsJmVgJqlcEUOhmzQL7n2OGhp8IkYKTVc98F29Sm0RgSb
-	 cfNoEBNePQxHDRcw+BabHIN5n6kNhuoQhCkJ/taY1q87bbvhkA5pLJDyGfdnq3aUNLpRt
-	 bq/256h/VZ3KzXYG9bJohTF6mbMkq0fEdZpxTdJKG8w7bqYcIlOYeSuudyQrvX9lr5Q==
+	t=1796622985;
+	b=WWerQGscYIes58WtUiz6GELx08zrcvc2PEmmjZl+84aaR62PW13a+MjNPsZ4awrRomrZ
+	 OKMXgMITm8Mk9pnlH4wOvxDq8ix2SoQjZcvQm98WftQOz40lkKY5zW62+rn6/B0S1glhc
+	 BkzJ16dXQRm2rWXbMXq14B+5OQQc8WXKwYK5tSpsG8W6SC976sxjrhm1A2exO71V3r02r
+	 FHzD0YsOfAb00teYG1Z6o8imS4xRhNeWy1DB49OqKVJnyFAXmHoLAflN+3DG64EOXO+OT
+	 jgLAKU83A23KG/gAsizlM5l2C8b1Tt99i0/jjsTQtElxYF6XGYeqEL88QfnKguo682w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622571;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
-	b=nUlnPz+hyMkMw8EvQT3guBneBJsT7dxxz2wpPjwemCnCzFDzvDV015FYuMd2wfHQWIbJ
-	 NdHDNPjgjRzNmCsTLTLO0cYagjyNNgxDHYXBgtTJ/4l2R+S2RQNbXbfAVzvBNFA0opYkz
-	 61p3e2dYlw418Hq909fg7x5MDsJ7Slr5ptE289K35pdaw5TIGg6oMVIJ07Gh85s5/RnM6
-	 1zIShdBVGHz7/0aufB6ebWo3dae1izXIdZGDbyTwYA1fc4B7zs6Q/J25Wt/PcbzQif2Oj
-	 zqZ9gTkcWOnptxAUpAjDHBvYFUkvVpBhT2SmVFzl+Mf42rMUp9lWkVn/HF9RqdgUsvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622985;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=5y/o1N9M/kelDmiE82iMvff3RUHOgJid5ReoMKaFTxg=;
+	b=nb404b/WvwDx49Hkkr6rqkpGZdHWBnQ1eCLC+kB06qiQ8ZbJ54QLp/M7EevhwQRXOVfp
+	 3+yrGaCljpj+qFTeVXBTdC3cZU41L27gfZCWmJ5zJnvI5rC6EZURX9vtet9IynM0Wi0nI
+	 hl5+PvTqpcZLzdCaXMPWzzQycEYnRZAnQ2Ert77psxWSy4TZxkm9LifoApLMN6/aNBgrF
+	 M1/s6uZxuBos5uUPRbNIcA3FzcBFVx8ieNglTNyWRI/7q9LMlicIPMMRfXU8f+52Wq73g
+	 fu1ZZqowGBvpy8Oc/8Edo/SbGQJ2U6y48loL35IqdYsqzGohApLdRyUvfWrB4SZI52Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BC4D606A31F;
-	Mon,  7 Dec 2026 05:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY;
+	arc=none smtp.remote-ip=67.231.156.173
+Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BE5606A31D;
+	Mon,  7 Dec 2026 05:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BE5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 29CCD20B7186; Sun,  6 Dec 2026 21:49:29 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29CCD20B7186
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796622569;
-	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=V8wJsqdZpCd4swMbKQ+S78dd1dwxRGwRZYbGzIblUxZKyddRgCEEUwEZNyLxkxaMj
-	 kX7wAjcYgMEqLG5GeXuddba9U3NER3G5c1KchncWw1VKTlOnySElRKYeBBy+TT4XMJ
-	 BIfex5t081OIHSjB0EtuWIIHKnjlnt8W0FQ0555w=
-Date: Sun, 6 Dec 2026 21:49:29 -0800
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
-	bpf@vger.kernel.org, "K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-Message-ID: <axZI6S6yBP8bgOGS@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
- <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=FJHlXNwY
+Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73STLJ1345063;
+	Sun, 6 Dec 2026 21:56:07 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pfpt0220; bh=5y/o1N9M/kelDmiE82iMvff3R
+	UHOgJid5ReoMKaFTxg=; b=FJHlXNwYFeiu4BI5qdVfooHSyOu/0z6psBhp3tqqp
+	97is974KkCg/bnMclpR6PefTE1UPSkVlziZrcMMqFDKd24ALlCaza15HD6KTt6H/
+	3WiaV85aN5npQjYHcSYpi5prVcA+5jZeTzgljoDS4O7apSU3/rj4whGgP09nA9qi
+	MTpYmVfZjs+Y2tqed1b43DTIirGL3FLALeSL7PpWLRn+hSYopHCtLSDWfkh/Vhy9
+	0uMhkV/wUbIh4SQ8zEkMQ7TRVQXQoVo1nE8HszxpBXT6ctcVHaTlUeMVHQXXhum7
+	Mjtx4KnDB9DGixEDIqYhRXo5OOD1FSnxLUnyZuwlSyGDw==
+Received: from dc5-exch05.marvell.com ([199.233.59.128])
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jdkbmrfp9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 06 Dec 2026 21:56:06 -0800 (PST)
+Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
+ DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Sun, 6 Dec 2026 21:56:05 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
+ (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 6 Dec 2026 21:56:05 -0800
+Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
+	by maili.marvell.com (Postfix) with SMTP id 14C7B3F7040;
+	Sun,  6 Dec 2026 21:56:01 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:26:00 +0530
+From: Ratheesh Kannoth <rkannoth@marvell.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+CC: <sgoutham@marvell.com>, <gakula@marvell.com>, <sbhatta@marvell.com>,
+        <bbhushan2@marvell.com>, <andrew+netdev@lunn.ch>,
+        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] octeontx2-pf: Fix potential SQ buffer leaks on
+ allocation failure
+Message-ID: <axZKcF28vTqIr31m@rkannoth-OptiPlex-7090>
+References: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,168 +83,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
+In-Reply-To: <20261204130235.2418526-1-liguangshuo@mail.sdu.edu.cn>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX1Pr60/qXg68G
+ QLqFv/IybjX2BRgA4w6JvO7m+aI5YA9sW4GlvOc8+IZfsK5970UqKNwjNxiFXWrCb9QX1IFSiJv
+ gM3HOf1N0M2vZUGbzc6KH8O01ltTC++jEN8jH1ScEcwy9AOyHiLluQEhAPQdyfminsvlyIQ3CKb
+ oZB99V539cbRsTWn7xLfyM2TFjNaWAKya2BAmPtPQfgGWvbBOgObt8aA4MIISAZ7vR2q6nWIxjA
+ WnPa2uPqGnGxoi91hNUwwERTm46pko4TVof3mjyzqPPmBjukQVWjyyBXB65nEK6TTikrXEEqNWE
+ IABaK5T7lZPbQhegpMmnkFLl050+VxbD1Z2K1g1NwqEJAnaXadUjpTGtK9bomIVDHvscE9/96rG
+ uTJnfzf28GijkYo9968vZOVRKIKKN6CmlkUrpESzC/WZMB6dX3niqER0aVHcyg3PK+W/Rp6WBcZ
+ iXBU3JXa+5PrN60JLvw==
+X-Proofpoint-ORIG-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
+X-Authority-Analysis: v=2.4 cv=MonHeGae c=1 sm=1 tr=0 ts=6b164a76 cx=c_pps
+ a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=X6WDQYxAEMkcQEeh3_sA:9
+ a=CjuIK1q_8ugA:10 a=wU6CqTgRoXS9cGK_lSIY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfX0PzEXxg60gzX
+ 8ceyhR+FALn3L7lIRdr6J6KFOwhB5+Dn7nYhuPXs6yAdbcD4Yu8GXosUl/AIEQb7qyI/f90clzD
+ pRInodKvbKqhtubfCq+N4f2LqQX3JXM=
+X-Proofpoint-GUID: vMF3gx4dmHgw-djL3HzdYUZQGHREF-Pn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 
-On Fri, Dec 04, 2026 at 11:47:35AM +0100, Jesper Dangaard Brouer wrote:
-> 
-> 
-> On 12/3/26 12:30, Shradha Gupta wrote:
-> > XDP programs attached to a MANA netdevice currently cannot access the
-> > receive RSS hash or its protocol type. They must either recompute the
-> > hash or operate without metadata that the hardware has already
-> > provided.
-> > 
-> > Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-> > programs can use the same receive-hash information as the skb path.
-> > Keep the hash value packet-local for coalesced receive completions, and
-> > decode the NDIS hash-type bitmask with protocol-specific L4 types
-> > taking precedence over L3-only types. Return -ENODATA when no
-> > recognized hash type is present.
-> > 
-> > Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-> > Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> > ---
-> >   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
-> >   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
-> >   include/net/mana/mana.h                       |  7 +++
-> >   3 files changed, 63 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > index 494267b30..5aec18b19 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > @@ -10,6 +10,54 @@
-> >   #include <net/mana/mana.h>
-> > +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> > +{
-> > +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> > +	if (hash_type & NDIS_HASH_IPV4)
-> > +		return XDP_RSS_TYPE_L3_IPV4;
-> > +	if (hash_type & NDIS_HASH_IPV6)
-> > +		return XDP_RSS_TYPE_L3_IPV6;
-> > +	if (hash_type & NDIS_HASH_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L3_IPV6_EX;
-> 
-> Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
-> 
-> Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over
-> NDIS_HASH_TCP_IPV6.
-> 
-> Other drivers have a lookup table to avoid this kind of if-statements,
-> but I assume you have some good reason for not doing a lookup table(?)
-> 
-> --Jesper
+On 2026-12-04 at 18:32:35, Guangshuo Li (liguangshuo@mail.sdu.edu.cn) wrote:
+> SQ aura setup can fail after allocating buffer pointer arrays and
+> buffers for earlier queues. Its caller takes the RQ cleanup path and
+> does not release these SQ allocations.
 >
+> Free the recorded SQ buffers and their arrays before returning the
+> allocation error. Leave aura and pool teardown to the existing caller.
+>
+> This issue was found by our static analysis tool under development.
+>
+> Fixes: caa2da34fd25 ("octeontx2-pf: Initialize and config queues")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> index b11389a841d1..caccc3b2878f 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> @@ -1610,6 +1610,14 @@ int otx2_sq_aura_pool_init(struct otx2_nic *pfvf)
+>  	}
+>
+>  err_mem:
+> +	if (err) {
+> +		otx2_sq_free_sqbs(pfvf);
+> +		for (qidx = 0; qidx < hw->non_qos_queues; qidx++) {
+> +			sq = &qset->sq[qidx];
+> +			kfree(sq->sqb_ptrs);
+> +			sq->sqb_ptrs = NULL;
+We need to handle this at "fail:" label, right ? (for allocated ones).
 
-Hi Jesper,
-
-You are right, _EX type should take precedence.
-I will fix the ordering and send out a v2
-
-Thanks,
-Shradha.
- 
-> > +
-> > +	return XDP_RSS_TYPE_NONE;
-> > +}
-> > +
-> > +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-> > +			    enum xdp_rss_hash_type *rss_type)
-> > +{
-> > +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-> > +	enum xdp_rss_hash_type hash_type;
-> > +
-> > +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-> > +	    !mxdp->cqe->rx_hashtype)
-> > +		return -ENODATA;
-> > +
-> > +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-> > +	if (hash_type == XDP_RSS_TYPE_NONE)
-> > +		return -ENODATA;
-> > +
-> > +	*hash = mxdp->pkt_hash;
-> > +	*rss_type = hash_type;
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-> > +	.xmo_rx_hash		= mana_xdp_rx_hash,
-> > +};
-> > +
-> >   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
-> >   {
-> >   	u16 txq_idx = skb_get_queue_mapping(skb);
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > index 95bf153c3..6bfc3cff1 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> > @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
-> >   	struct net_device *ndev = rxq->ndev;
-> >   	u16 rxq_idx = rxq->rxq_idx;
-> >   	struct napi_struct *napi;
-> > -	struct xdp_buff xdp = {};
-> > +	struct mana_xdp_buff mxdp = {
-> > +		.cqe = cqe,
-> > +		.pkt_hash = pkt_hash,
-> > +	};
-> > +	struct xdp_buff *xdp = &mxdp.xdp;
-> >   	struct sk_buff *skb;
-> >   	u32 act;
-> > @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
-> >   		return;
-> >   	}
-> > -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-> > +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
-> >   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
-> >   		return;
-> > @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
-> >   	if (act != XDP_PASS && act != XDP_TX)
-> >   		goto drop_xdp;
-> > -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-> > +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
-> >   	if (!skb)
-> >   		goto drop;
-> > @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
-> >   	ndev->netdev_ops = &mana_devops;
-> >   	ndev->ethtool_ops = &mana_ethtool_ops;
-> > +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
-> >   	ndev->mtu = ETH_DATA_LEN;
-> >   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
-> >   	ndev->min_mtu = ETH_MIN_MTU;
-> > diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-> > index 84afc4199..1085266e3 100644
-> > --- a/include/net/mana/mana.h
-> > +++ b/include/net/mana/mana.h
-> > @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
-> >   	u32 rx_wqe_offset;
-> >   }; /* HW DATA */
-> > +struct mana_xdp_buff {
-> > +	struct xdp_buff xdp;
-> > +	const struct mana_rxcomp_oob *cqe;
-> > +	u32 pkt_hash;
-> > +};
-> > +
-> >   struct mana_tx_comp_oob {
-> >   	struct mana_cqe_header cqe_hdr;
-> > @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
-> >   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
-> >   extern const struct ethtool_ops mana_ethtool_ops;
-> > +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
-> >   extern struct dentry *mana_debugfs_root;
-> >   /* A CQ can be created not associated with any EQ */
-> > 
-> > base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
+> +		}
+> +	}
+>  	return err ? -ENOMEM : 0;
+>
+>  fail:
+>
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
