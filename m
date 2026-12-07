@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796664927;
-	b=28rdsQUM3VxTs5H8gCyE3nX/167jdPh5F8x28Bdm2xlfFY+Iu5raZSgLqMrVXj4KSd+a
-	 Vy4y1wJTQjagEWMVhtj6R27D3g+RH0jGipShypbPnpQT8+e/gU6NEzSRG+N/YeyreC1EM
-	 iDE+TB9TFvzYwTHZzr1RPpUOCQNKHSJwCG750SHSa9KTMUX5EaMYz0liZ90VyYdQbag+5
-	 W//ex1Mr7Uu8HHBeuj/Hz7GPOY0oUIS+3tQ/CDb2q9jV9qpVm3SX3xWSsU4i51FW/3xVA
-	 h+wqa/PearxdNmOvNEAk9Ra/1EXLm5MXg3dqspi+ombc20pV+kxnazVDsC86dfE+0XQ==
+	t=1796664973;
+	b=3cSCwYnUKqtlbWSrV0A6wSDlnNUuKMO+MKdf+snu45lbZ05kabtmNCG1HDkBmLg5yPmt
+	 wgtWxCZWR3hJa5NQYSg6L63kJ5yBaRevEycRxtXM8iLeDq7+usTASB8j4/P9C+jMkidAq
+	 qEBMR6xO9EJKDl4+egmxnY7n8C/7lSqZa7Rtmw8jjHwle4UUWT/cGe61puL2uUxVbTPhg
+	 eqNscMoOvlcz2vgm/8Ux4dmDcP6wF21/YK4bYM7cHFF7l+shLKNr/YfPfGlRcPSvXYvkl
+	 54ez+0IzkZsxbvXaWNFyfgBrs6LnIrnxT9qi6SpGWwhLo7fogHWxVWIGeOLUqOLXksg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664927;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rJ8wQWiu2ETJHCPi3sefWaFi79E/mCO2SLIsIUV9XvU=;
-	b=cNDLcHluf0bRoITjM5vDCOKIkWlgRzQkGsvORb9rgP26Lnnyk00AwRQHDP2Hc9z2USb5
-	 Ze8GQ1ZOHbxAsS/46F6rbUbn8VIPeXglwjySaL0ax5pB12X9RjjybcoGwmyKx0LS3AK8j
-	 byhXeDKaH5o2sH99FlKyNMqk/eV2kSY/7jCZxHAYBlaCBR3CKaDID3gOXLFwbMt+Njq/L
-	 MA/N3CoQslCHovKSaqiwZZzQ029N30t+mkkkE3j37sJH0sjfl04qu2e98DW0G5dD9T4Kr
-	 EP89NuSSOg+u7OSRxU7394/v1tKV+pxpLyOqs2pZLsc6xjl7nyeBdGTUD6A0UQLBEpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664973;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Lbyrb7Ddo+EkyVdS2kf3uj+0Yc8oUOxmrvkMgU3dgb4=;
+	b=44RHqdxmh2D2ygzdIWCVu8tFSNsGgHwFnUMAijY5RGZ7KfprgdCImpeON9zrOFxUiqnJ
+	 RlGBppsZybI6ZA8raDba1/nyNQJWfExvUpQczPQ2eGQ5d0LXg7NVOVduWNCYBIHdzF2Yq
+	 D31Roykp4HuW3g69gB5ve+8qatBSazyegVPkTV5uJR14oOShX7MnVMEbphZwVXxiuLH16
+	 g7oKMB3hTf3EsG+kwLgwNxrCUTYfdsS2wnLWXCAHINvFjfzjKz+4mSbL5vgMpc7xo5BvX
+	 FS7QF836/bhoS+O730NdIWxpnBH1m5OFsAhhAeJfxYXtCDWsMdKcvbvhQ1KVSWPu2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2OcSpkk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8icMG3b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843E3606A31D;
-	Mon,  7 Dec 2026 17:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97068606A322
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 17:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2OcSpkk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44261F00936;
-	Mon,  7 Dec 2026 17:35:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8icMG3b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37B01F00936;
+	Mon,  7 Dec 2026 17:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664927;
-	bh=rJ8wQWiu2ETJHCPi3sefWaFi79E/mCO2SLIsIUV9XvU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y2OcSpkkyjJY30PJasi++GtzYnSPe3tu6WIvnDBQuzRLKZIDnr72lSgW5BtJQzITQ
-	 xN1QV27n0AIqP/l2151yMdH5ZQbEAdAsi/1p4d23CjPGbdAaXIjdv9w2CHDZj5x7tb
-	 +z77aZtIm1mK7KaJQPzBwIVFZUktagtP2iskObYeHqv6Y/2vtOVY7ZsXagE1Gyli1G
-	 JFuSZuhHy+a2WK/oJf5FrpcEjVk7vyr+oEMOcEhV/Twz2bJUYYEm+eltmwQ4aynjs9
-	 cLBobbAVan11Zgt26y0FgRHECBB6D4JaAK91Wo8XcvSmIlqMEaGd7XYmAPX3g01GlO
-	 lOJAzMK9RrN4A==
-Date: Mon, 7 Dec 2026 11:35:24 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	Richard Cochran <richardcochran@gmail.com>,
-	Dipa Mantre <dipa.mantre@oss.qualcomm.com>,
-	Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Ajinkya Inchure <ainchure@qti.qualcomm.com>, netdev@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Khalid Faisal Ansari <khalid.ansari@oss.qualcomm.com>,
-	Monish Chunara <monish.chunara@oss.qualcomm.com>,
-	linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
-	Sravani Tella <tella@hu-tella-hyd.qualcomm.com>
-Subject: Re: [PATCH v3 1/3] dt-bindings: arm: qcom: add Monaco Draco EVK board
-Message-ID: <179666492444.1393583.1437179167551665836.robh@kernel.org>
-References: <20261126-monaco-draco-v3-0-0b603afa1328@oss.qualcomm.com>
- <20261126-monaco-draco-v3-1-0b603afa1328@oss.qualcomm.com>
+	s=k20260515; t=1796664973;
+	bh=Lbyrb7Ddo+EkyVdS2kf3uj+0Yc8oUOxmrvkMgU3dgb4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b8icMG3bqwemseN+0Qyf0M5GFBOddo86vEtuexvs31+pHrh7uM6xvF/GmFp954zQo
+	 eHX7ouiX29ChzDFYMjZ2BkfZDxNYV7mJbuqNdqE6KlBeyuLkQjqaTiabISe6mu3rZg
+	 hS5rG2m1knXFuiKMDssuAupriUzli20rfClc2dTSETukamoBMy0ddy2JPOPwK8w59O
+	 d+PfX3goGLaGEYmbBXCRDh49FqbKDe2bA7Hbzm4H2l+iMbczXTpVBXYCFIaDFQPkbU
+	 1ByOvYaqcFCbHjViTboWcVKDRv802Qv5lqKHqj68x3zUI7NJZfv/N6W7dAd7VpyUnc
+	 HmMa6h3q63Nmw==
+From: Simon Horman <horms@kernel.org>
+To: ahmadexp@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	jiri@resnulli.us,
+	kuba@kernel.org,
+	milena.olech@intel.com,
+	pabeni@redhat.com,
+	richardcochran@gmail.com,
+	vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net v7 3/7] ptp: ocp: preserve timestamp routes on DPLL frequency changes
+Date: Mon,  7 Dec 2026 17:35:54 +0000
+Message-ID: <20261207173554.424102-1-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-timecard-driver-v7-3-ahmadexp@gmail.com>
+References: <20261127-timecard-driver-v7-3-ahmadexp@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,24 +68,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-monaco-draco-v3-1-0b603afa1328@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-timecard-driver-v7-0-ahmadexp@gmail.com?part=3
+---
+ptp: ocp: preserve timestamp routes on DPLL frequency changes
 
-On Thu, 26 Nov 2026 16:04:20 +0530, Faruque Ansari wrote:
-> Document the compatible strings for the Qualcomm Monaco Draco AC
-> System-on-Module (SoM) and its Monaco Draco EVK board.
-> 
-> The SoM is populated with a QCS8300 SoC, two PMM8654AU PMICs, eMMC and
-> UFS storage. The SoM is then connected to the EVK carrier board, which
-> provides a multitude of connectors for peripherals.
-> 
-> Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
+DPLL frequency set now programs the table's encoded selector value
+instead of the table index, and keeps auxiliary input routes. A new
+sma_lock mutex serializes the sysfs, PTP pin and DPLL paths that touch
+SMA routing. Frequency readback now masks the enable bit and reports a
+nominal frequency when the combined input routes agree.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Link: https://lore.kernel.org/r/179579808134.3135.14342336954222031404@kernel.org
 
+> diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
+> index 625a85b2dc7e5..3781f6582b7b7 100644
+> --- a/drivers/ptp/ptp_ocp.c
+> +++ b/drivers/ptp/ptp_ocp.c
+
+[ ... ]
+
+> @@ -5899,7 +5929,9 @@ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+>  	u32 val;
+>  	int i;
+>  
+> +	guard(mutex)(&bp->sma_lock);
+>  	val = bp->sma_op->get(bp, sma_nr + 1);
+> +	val &= SMA_SELECT_MASK;
+>  	tbl = bp->sma_op->tbl[sma->mode];
+>  	for (i = 0; tbl[i].name; i++)
+>  		if (val == tbl[i].value) {
+
+[Severity: Low]
+With the enable bit masked off, an enabled input with an empty selector
+(0x8000 in the register) now matches the "10Mhz" entry, whose .value is
+0x0000. Does that hold for every connector?
+
+The sysfs code only treats an empty input selector as 10 MHz on SMA1:
+
+sma1_show()
+    return ptp_ocp_sma_show(bp, 1, buf, 0, 1);
+
+sma2_show()
+    return ptp_ocp_sma_show(bp, 2, buf, -1, 1);
+
+SMA3 and SMA4 also pass -1. ptp_ocp_show_inputs() prints the default
+name only in this case:
+
+    if (!val && def_val >= 0) {
+
+ptp_ocp_dpll_direction_set() calls ptp_ocp_sma_store_val(bp, 0, mode,
+sma_nr + 1), which writes SMA_ENABLE alone into the input field.
+
+After SMA2, SMA3 or SMA4 is switched to input through DPLL, would this
+pin read back as a 10 MHz input while sysfs shows "IN:" with nothing
+routed? Before this patch the unmasked 0x8000 matched no entry, and the
+read returned -EINVAL.
+
+The -EBUSY check in ptp_ocp_dpll_frequency_set() ("Some boards encode
+10 MHz as an empty selector") also treats selector 0 as 10 MHz on all
+connectors. The commit message says readback reports "the configured
+nominal frequency", but neither path makes a per-connector distinction.
+
+The only evidence that SMA2-4 lack a 10 MHz path is the default_in_val
+values in the sysfs code, not firmware documentation. This is still the
+same at the end of the series. The later patch only adds a special case
+for disabled inputs.
+
+[ ... ]
+
+> @@ -5981,6 +6034,7 @@ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>  	 * ptp_ocp_register_resources(), so this sentinel cannot overwrite an
+>  	 * adapter number the i2c notifier stores during registration.
+>  	 */
+> +	mutex_init(&bp->sma_lock);
+>  	mutex_init(&bp->cpld_lock);
+>  	spin_lock_init(&bp->cpld_adap_lock);
+>  	bp->cpld_i2c_adap_nr = -1;
+
+[Severity: Low]
+The comment on this block says it comes "Before the first error path
+that calls ptp_ocp_detach(), so mutex_destroy() runs on an initialised
+mutex". However, ptp_ocp_detach() only does this:
+
+    mutex_destroy(&bp->cpld_lock);
+
+Should ptp_ocp_detach() also call mutex_destroy(&bp->sma_lock)?
+
+The probe error paths after this point (out_dpll, out_dpll_put,
+out_devlink, out) and ptp_ocp_remove() all reach devlink_free() without
+destroying sma_lock. With CONFIG_DEBUG_MUTEXES, the debug checks then
+cannot catch a use of sma_lock after teardown. No later patch in the
+series changes ptp_ocp_detach().
