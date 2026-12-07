@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638867;
-	b=hMQVCAks65lAUlxXmN1cnNiSjbZoo5xFjQ4WUo7g2dfm4JtKyCam61wJ8jpxWSJOYtj/
-	 TYfyd98TR7O3WfSJZ1mHUCxiVNpxPemUu8/io4Dhfj2h3r269Gu3fRW78GRj+pejbrOoe
-	 uQooSmxGWG5ehRJliEr5b4BRo30DFcTJbb34ETMUKQ0Z/vzmLRm85HhoBe4Y1zZi4wbCB
-	 JqCLvsw8PPGwzK0+WSSof8N9hU3w7xLF5OEOcfG8zN7yPy6boZogait0tOxC8A7s5h7pV
-	 Xe1P+DhqSxFA4zSoMi5++MolowpC+m63sWathtv+HF1kTRtctFCBEdZfA+7C/2rqcYg==
+	t=1796638874;
+	b=wsUgrE4y61B+MVuhNfbzwtdV2lgDr7fZ4Kkuk5cMfYtEgkzqg1skRMT5OgigkQYSK/po
+	 XWjoEPvPEva5pigI77FsSYZ9XV2H0qxCjAyPOp8lNZa3s4FK946y9DGEZCWfiTSINvH63
+	 Gmbl9inGMg9wlpQJVXaVIPwMNmiXVfckUqmfRRJRKZ4UITP1MYeP6ji0FnhKw7js203mM
+	 DY+BRAAHMeXGIX7W5tGg2BKz9tw95CyOxFMfk7pmNTWDVcS/CcRMGGaWF2kOT7w3BPfWx
+	 NB2c7eRZxyeecipZ/4JQvnqIB5yHgd80nmQKNmkRSIkz5ub+HukOEH+IOBbysvyPLGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638874;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
-	b=vugfIp6H6YvqmLr21zSsY/vwHjTtmjPa2kDGUqfUH1b3zDdabLcB0dlskS13tCuEuXDi
-	 FB76hQVdnRzuNbswPxPiyaJlF6jHyBwgEAyErUvY2rrWAU/RbNd8/ecxHJZNmFhLKWMcw
-	 xaSoK3zdWw5O2vFIkLhad4Rj2sMIBMB5GIW2epl6Rw5QQTiGYS2SjDfFx3tQxPr6kejtP
-	 jUKPdOdrEvwDvEJd3qZp/9mKOSTinOGvzmjG40qpJ4u/Xn+LVdMeBrEc5NQXiAmQwZq5H
-	 y9AEi7e2OAO2N1TtqQRtVey53ZaCIRGdO+qffo0/H2G1/0c9qkCj856M4d04Oxemd/A==
+	bh=Tpr6GZf9OUpubQYYEBMfELGs50F12jedJx7U7yWBxZU=;
+	b=ON/ponYIURgwk6utYd1HIxDKIdPo7ohKyRAQt1xpxNvcWFJFP4KIp7UEPjGUFLYrWBnm
+	 aCmkkJ7B4SjaXQKcF2GEBuxy/1Dodb94FI63AhSm9z1LLYjU9IPlUGU3VWbbEEnbopJVv
+	 qEH7h/MNranSBuEzIAY98OB/DmPlYGIPDZYYjOehjCTFhmR6TKAw5kQ33am+kFsA3ZYcC
+	 1CbEXtLg2aCiZI5iioQS8OmqbL1XrxI5V1TKRONZqSWR9XtCt/hQyJ2hdBx5/qlm5GIqx
+	 GuDJR92nB28tPqb/97VKDiY8czaYYkEa/uwOujRk478vIVVQbpqTfpIsPkur66B0XrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=czz4DhF7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XD0bsVfm;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D3C606A31D
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D3C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB811606A339
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 10:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB811606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=czz4DhF7
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XD0bsVfm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796638866;
+	s=mimecast20190719; t=1796638873;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1aJdyGybpvjLaXJktItEGsjS0X05EiMQW3XsjLDte5Q=;
-	b=czz4DhF7aNoPVcVHdXGz1HXR5ytXbKJZkWm2gEhuVka6N8qjLtgl84AmdSTzN3OsRnYHzq
-	geCnNxa+LZM7NRcyt/Tm8phrv7GhAPMuhTAmcABmtyQhG08pjfRF9VgAay0NIKkWKdZI4K
-	odd/lpG0V5xPuJqUazK8f3O5fpJfrno=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=Tpr6GZf9OUpubQYYEBMfELGs50F12jedJx7U7yWBxZU=;
+	b=XD0bsVfmVYkn2NkN7fE6flqss+zTBtrn9iUVob/uaIzsKzIQJpNrD3AKeiFavyLem9fPUW
+	xbaoxpfarLGtKs0Z+S5RD/fLa0KiKKaA2sYvVjF85K4HqSKnCMzcUHqExwazNhgTpaxrGf
+	FC09h5WnEWKqTxZmxTt/4VvcZecNbXY=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-338-xh6mTgwZNPycs8aGLVwRhg-1; Mon,
- 7 Dec 2026 10:21:02 +0000
-X-MC-Unique: xh6mTgwZNPycs8aGLVwRhg-1
-X-Mimecast-MFC-AGG-ID: xh6mTgwZNPycs8aGLVwRhg_1796638859
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-663-1rDxCQbjNUmA3YnSTFIzYg-1; Mon,
+ 7 Dec 2026 10:21:09 +0000
+X-MC-Unique: 1rDxCQbjNUmA3YnSTFIzYg-1
+X-Mimecast-MFC-AGG-ID: 1rDxCQbjNUmA3YnSTFIzYg_1796638866
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E7164193FA86;
-	Mon,  7 Dec 2026 10:20:58 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CFC1E1944D1F;
+	Mon,  7 Dec 2026 10:21:05 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C1AEC18004F7;
-	Mon,  7 Dec 2026 10:20:52 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4F5E81801A7C;
+	Mon,  7 Dec 2026 10:20:59 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -88,10 +88,11 @@ Cc: Petr Oros <poros@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Ivan Vecera <ivecera@redhat.com>
-Subject: [PATCH net v2 03/10] ice: stop the LAN Tx queues when ice_vsi_open() fails
-Date: Mon,  7 Dec 2026 11:20:20 +0100
-Message-ID: <20261207102028.1027184-4-poros@redhat.com>
+	Ivan Vecera <ivecera@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Subject: [PATCH net v2 04/10] ice: restore the default XPS map after a netdev TC change
+Date: Mon,  7 Dec 2026 11:20:21 +0100
+Message-ID: <20261207102028.1027184-5-poros@redhat.com>
 In-Reply-To: <20261207102028.1027184-1-poros@redhat.com>
 References: <20261207102028.1027184-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -106,29 +107,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-ice_vsi_cfg_lan() adds the LAN (and XDP) Tx queues to the scheduler and
-enables them in hardware. If anything after it fails in ice_vsi_open(),
-for example requesting the MSI-X vectors, the error path only frees the
-ring memory and leaves the queues configured. Every following open then
-fails to add the same queues again and the netdev can not be brought up
-until the driver is reloaded:
+ice_cfg_xps_tx_ring() programs the default XPS map only once per ring,
+guarded by ICE_TX_XPS_INIT_DONE. netdev_reset_tc() and
+netdev_set_num_tc() drop all XPS maps of the device, but the bit is never
+cleared, so the default map is not programmed again.
 
-  ice 0000:04:00.2: Failed to set LAN Tx queue context, error: -5
-  ice 0000:04:00.2 enp4s0f2np2: Failed to open VSI 0x0010 on switch 0x0002
+Since commit 122045ca7704 ("ice: config netdev tc before setting queues
+number") ice_vsi_open() calls ice_vsi_cfg_netdev_tc() after the Tx
+queues have been configured, so the map is wiped right after it was
+written on every open and stays empty:
 
-Stop the Tx queues on the error paths that run after ice_vsi_cfg_lan().
-The ice_up_complete() failure path already does it through ice_down(),
-so let it skip the new step.
+  # cat /sys/class/net/enp4s0f0np0/queues/tx-*/xps_cpus
+  0000
+  0000
+  ...
 
-There is no i40e counterpart of this fix, i40e does not add its Tx
-queues through the admin queue. It was found while verifying the
-previous patch. With the IRQ unwind fixed the warnings were gone, but
-the netdev still could not be opened again after the forced
-request_irq failure.
+A DCB reconfiguration ends the same way through ice_vsi_cfg_tc().
 
-Fixes: cdedef59deb0 ("ice: Configure VSIs for Tx/Rx")
+Clear ICE_TX_XPS_INIT_DONE in ice_vsi_cfg_netdev_tc(), which resets the
+netdev TC state, and configure the netdev TCs in ice_vsi_open() before
+the Tx queues so the default map is applied after the reset, not before
+it.
+
+i40e fixed the same stale bit in commit 82e0572b2302 ("i40e: Fix not
+setting default xps_cpus after reset").
+
+Fixes: 122045ca7704 ("ice: config netdev tc before setting queues number")
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
 v2:
@@ -136,46 +143,53 @@ v2:
 - dropped the Assisted-by tag, the process documentation no longer asks
   for it
 
-v1: https://lore.kernel.org/all/20261002130752.2597259-4-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261002130752.2597259-5-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_lib.c  | 6 ++++++
+ drivers/net/ethernet/intel/ice/ice_main.c | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/net/ethernet/intel/ice/ice_lib.c b/drivers/net/ethernet/intel/ice/ice_lib.c
+index 910951a1795024..c54b87e2ce4706 100644
+--- a/drivers/net/ethernet/intel/ice/ice_lib.c
++++ b/drivers/net/ethernet/intel/ice/ice_lib.c
+@@ -3267,6 +3267,12 @@ void ice_vsi_cfg_netdev_tc(struct ice_vsi *vsi, u8 ena_tc)
+ 	if (vsi->type == ICE_VSI_CHNL)
+ 		return;
+ 
++	if (vsi->tx_rings)
++		ice_for_each_txq(vsi, i)
++			if (vsi->tx_rings[i])
++				clear_bit(ICE_TX_XPS_INIT_DONE,
++					  vsi->tx_rings[i]->xps_state);
++
+ 	if (!ena_tc) {
+ 		netdev_reset_tc(netdev);
+ 		return;
 diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 5533f5d2a38dc2..2857f83fc5ef71 100644
+index 2857f83fc5ef71..d06bd5f28509fa 100644
 --- a/drivers/net/ethernet/intel/ice/ice_main.c
 +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -7501,13 +7501,13 @@ int ice_vsi_open(struct ice_vsi *vsi)
+@@ -7499,6 +7499,9 @@ int ice_vsi_open(struct ice_vsi *vsi)
+ 	if (err)
+ 		goto err_setup_rx;
  
++	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
++		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
++
  	err = ice_vsi_cfg_lan(vsi);
  	if (err)
--		goto err_setup_rx;
-+		goto err_stop_tx;
- 
- 	snprintf(int_name, sizeof(int_name) - 1, "%s-%s",
- 		 dev_driver_string(ice_pf_to_dev(pf)), vsi->netdev->name);
- 	err = ice_vsi_req_irq_msix(vsi, int_name);
+ 		goto err_stop_tx;
+@@ -7509,9 +7512,6 @@ int ice_vsi_open(struct ice_vsi *vsi)
  	if (err)
--		goto err_setup_rx;
-+		goto err_stop_tx;
+ 		goto err_stop_tx;
  
- 	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
- 		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
-@@ -7533,8 +7533,14 @@ int ice_vsi_open(struct ice_vsi *vsi)
- 
- err_up_complete:
- 	ice_down(vsi);
-+	ice_vsi_free_irq(vsi);
-+	goto err_setup_rx;
- err_set_qs:
- 	ice_vsi_free_irq(vsi);
-+err_stop_tx:
-+	ice_vsi_stop_lan_tx_rings(vsi, ICE_NO_RESET, 0);
-+	if (vsi->xdp_rings)
-+		ice_vsi_stop_xdp_tx_rings(vsi);
- err_setup_rx:
- 	ice_vsi_free_rx_rings(vsi);
- err_setup_tx:
+-	if (bitmap_empty(pf->txtime_txqs, pf->max_pf_txqs))
+-		ice_vsi_cfg_netdev_tc(vsi, vsi->tc_cfg.ena_tc);
+-
+ 	if (vsi->type == ICE_VSI_PF || vsi->type == ICE_VSI_SF) {
+ 		/* Notify the stack of the actual queue counts. */
+ 		err = netif_set_real_num_tx_queues(vsi->netdev, vsi->num_txq);
 -- 
 2.56.1
 
