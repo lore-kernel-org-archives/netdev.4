@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630466;
-	b=IOJlyzxh0Tk4XImA0BID3A717kJDe9Dc0zpezy2sLKU6C6kJmJTpyP0qxWzTyc52hUKE
-	 HkimtGEFd5TDI82p3Zo3wNOJKi/IYq/HjHAX+w1VfU74etF0iDBNfFeTMJ5otXSINGUiT
-	 jMeVLY92YLtyllp5R7LzHtPERGzSqr7kqLVKlVqiHYF6lJFBGDNxltBC9qlzWLJr8q/3a
-	 EQojuXVppunEG+GzleI9glTg30SZzOPCZoKdMG/0TQCrv6Eum+2Lpef4aOdDrFyUWyBYS
-	 vfSTLc/73u29lVK5Q7O8CttrX2clPEcpSz/hqb0/b0zh7+KmxH21NDV/LbUOc2MKdiw==
+	t=1796630463;
+	b=de4d6K4qr6Kt/LRSuiH4caNLUwCQOprxPxQlN9JP2VfFM9s++v6+4tSOiNr7RN2Sld1v
+	 9ydnkJ05hoNKy5WtJXlS3U1Vls5bbNQyddWNc/sUcGYXdUNZL7b1Up0yoGCwlYNduOuJu
+	 C8qXNgEwrMY66wRqvR1sV9b2U7g8hIixBTcsIlLKjFZ6ecuywcJJBuY4/BFo2wC0JTtbe
+	 538wTKXBUw0zc4t8dr59CfXUt40T08JrGJE/kxSpYKUR3ChsT14O8vRkcTg+kUv7oDTFM
+	 LBrugzBjTZxf3PqoLJML9ezWxeADv8hj+Z0YVB/QxbnzaQKr0SkRdhmVbQHU/YLvBRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=;
-	b=p1E4h5LjR4iQjrGefP13u9Tc0npcvNXqKsbu08OSEHJR7YHMQkm8uzAxwgOhzdeeoiaO
-	 OZfYOBXb2g8izwevmfOKz4Vv33sEnE7U0xWJN7aQwBgRqdmVWZa6W8f3J4HN79Ue7JrOO
-	 0LijUz6lU3BAyIYeE3VeXJx0AhYVfwtwhC34BLA1jdrCVqjKhNa9KDMdXKt0jgKCVKK4G
-	 33doqgDA5L2jhZ5ercOlVsMY4ST2eTr2W9o1TGiD2C+api0zbYIPVIM2NO8nflaskJntq
-	 BbxbY8GCxY7SmQ9vFwXPAmJqN6bjKhzaCGAwymYVP47ZA0wa5rPxh+nOo++tEKf4+SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630463;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	b=PVvPeVrzbEHJa8IYRnbvUm+N4IvRbKadReYCwTrPAWcVg+kp3Ef95+EB7d84HIEogPTp
+	 g7YfG+uTjkoLSGwyMtTfX0cp5CIDhK76kqin0A267Fq8ek5JdHPu3amRLXa/kylFBD33P
+	 rd0SFp7x+vxtrIO3ePL99WX2luduiXJL2Sr5qVDl8JkPJ5jzaDUQOEqY8sVpRLNzZf0g4
+	 ZaMJFAJdKhblzXhP5aks5h8hc9xVZWcNvt31YLHuPt7WV8Gup//I7iI8n9c8U/RxoKb7W
+	 LpO+ZIrOtAREnX8CJBQOUgzyEgBDnrkNuZnVYpvUxOwecRAZkj2/le+f7BlqHaAbODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrHTmslG;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4B4606A321
-	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 08:01:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4B4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F52606A31F;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrHTmslG
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso1384224a91.3
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 00:01:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796630465; x=1797235265; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=;
-        b=xrHTmslGe2ifOdN5ymC18RgJBVfQN9I6ZLRINfp/40a3rc/pvEYncFLRkw6pAO3Odj
-         3ASZXN+7OaJmRMdw1QpjZXbnbQcoUF5C6VnSZK2YY9mXEPrDFsiCUK4hZjIQdqPs31F9
-         u7HBjAQTExkU/ylcg1KWerCktDVWDm2JrvwVwdZWqd1cNZZbQnIsmoqfHmmJ72GGfCsy
-         rAbmDa8TvY+xcdmFUxtPP6FLRVoJ72nC0wBpgMurhzMD/fXdQ62r9Njs4ePsVrkuQgQQ
-         q6/nURrrneQFvZQ18Yx2sHWlf0Mb8G7PPxl2MvAmUr0GOY0CDrvryJStiYungh4fRU3b
-         PeIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630465; x=1797235265;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bhJlRDHM+PdSR3rULkBq5sjmkbjE+2zSm9dqHqYDrHQ=;
-        b=w26BbFoMYk7oF2D/WNe0mAjdVa9XGnglDvU/xERVNrOrWbvp/g8JTILOTK5x48MUEp
-         u8M5c0T+OMwihswWoEp1eVkWWpsrMAWaw8RzrzxAenHGur/nvRNl83GRY3ipzFQK34lA
-         4gziGWMoKUi59IctSpGhy7juQFWx5JvxB5Upb4LKxRWD5Pvf10i2pnXcM/DBF3IP8Btb
-         /wYSloyB+jgTRPuT4SaEmitpeDj4v6dPYfaCZ8bffcSwbeJsk5eAThi49ZztkzmfL3P3
-         sP9k/mGhqLlMwKqOvI1o11nBIbuEP8Im1Bzao4/tZD8OQx1VbAuudJzjyIkBL6QvTHaa
-         KDWw==
-X-Gm-Message-State: AB4q+uHfdx8BNkcBPBDxn8wlVokUJous6qOWTwoRfE1JjaI8XYV5CPBM
-	XMCXhokjvSXh3xl65Pdceh4IBo7vT5SR2sgs/odFvy09oUWcNADJ9XQI
-X-Gm-Gg: AZFdTZeOWVNURylJtByY3tWlLwjL+c0ncry1BG6TPK0PGoBV3ldzU7yGz/UMBpl2icq
-	U+SlFCac0YI3arsUE5FjYaLS9wbtQPKDAgytDz8+pfmt3iVlAT2cUXNpdR6RNmqX5aZHmLoWzb4
-	8LInCytKpR0u1N4A/Ky8REcWtBeQrT7TxZ79VPQgrCBog8kHRIj17IromkLV2v2ujpu4dI1JzXp
-	pAQACkVo9D79V1suILNXtJzAhF63/PmLulD8732KuGc3+TCq6sqHi2Fa7mv/AGXgZt9ySM7/TlS
-	FKfH5R/XTOVFzytzN7GSMdeij2CXcbm263/W7v2SbbBAbu275VZ/rqr5O+LWa7b7vEVBOaLNWSr
-	rAcZWUEsKlWEnAb01Zmk72G+xOBxOkriyzeEuIe9qO+8hJo5YFe+mii4b7HIhtP0DUnvSfIx3fF
-	jajxNOBRKB00v2pYevXFn0ZFW8BoLPbA8nIw9oPn8YYTTLPI3bHs4CN4Jbe8OqJJPEazdX/C2Uz
-	LTdpPcFcY5+7Wvnrlu6qjIqm458Xp3QaBc0CqskX4fNZVEnYW5dJhuzD1YpqHD66B4SeXRMDist
-	G2ggDY/G5iFW0I6uQD1tL1HB5M37
-X-Received: by 2002:a17:90b:390a:b0:3b4:1bf1:9894 with SMTP id 98e67ed59e1d1-3b5e0639662mr8618229a91.33.1796630464744;
-        Mon, 07 Dec 2026 00:01:04 -0800 (PST)
-Received: from server227.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8dfb3cc7b48sm3101584b3a.46.2026.12.07.00.01.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:01:04 -0800 (PST)
-From: Zxyan Zhu <zxyan0222@gmail.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9861A1F0093B;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630462;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ok+luNUEomW8lOuco+y1sISrNXOhO89JKjSQX4kkKj0bQ9w1rhRQaTiiaHavw50uw
+	 /GlEVKvDgYl+EgRLkEo2LJRUJI4rJQix+RXV5Y8fnNxiUGj6elmjY48Lh/4hlPlRJp
+	 hBdFgs1v3Y+xm/+wB571LabkfH+fm5OOkflWYC3gP5S211c1Mqkw3O/CBR3QzdCvOA
+	 IpyDrJBd9X9wpvYWj74lzh5gLMXVSnTnEdvYGGnhuhO3q6Gnp/C9AN40KRKWfEbj1H
+	 dcjxP1HSgoTSyD7ukw3HXJTiW/Qm2Cuv2yaAPWGzHVGjx7szWaN3WNCaAEEcbYCayI
+	 NFM50S2hjwvLw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xaTec-00000007AqC-09U0;
+	Mon, 07 Dec 2026 09:00:58 +0100
+Date: Mon, 7 Dec 2026 09:00:58 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	Zxyan Zhu <zxyan0222@gmail.com>
-Subject: [PATCH net-next] net: stmmac: enable the XGMAC CSR parity checker
-Date: Mon,  7 Dec 2026 16:00:58 +0800
-Message-Id: <20261207080058.1529334-1-zxyan0222@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,59 +106,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 
-DWC_xgmac protects the safety-relevant control registers with parity:
-parity is generated for each write to the protected CSRs and validated
-on application reads and on a periodic safety read.  A mismatch is
-reported through the CPI bit of MAC_DPP_FSM_Interrupt_Status, which
-the driver already logs when it handles MAC safety interrupts.
+On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> A successful CDC-ACM control probe can claim its data interface before
+> registration. If data registration fails, cleanup can race with module
+> unload when no tty is open:
+> 
+> Thread A (cleanup)                            Thread B (unload)
+> 
+> usb_driver_release_refused_claim(data)
 
-The feature is selected by DWCXG_ASP_ALL, so it is present in every
-ASP configuration that reaches this point (0x1/0x2/0x3); the EASP-only
-configuration (ASP 0x4) has already returned above.
+This function is not added until later in this series so this
+commit message does not make much sense as it stands.
 
-Enable the checker by setting CPEN of MAC_SCSR_Control.
+>  usb_unbind_interface(data)
+>   acm_disconnect(data)
+>    usb_driver_release_interface(control)
+>     device_release_driver(control)
+>      device_release_driver_internal()
+>       __device_release_driver()
+>        klist_remove() [last bound interface]
+>                                               delete_module()
+>                                                acm_exit()
+>                                                 usb_deregister()
+>                                                  driver_unregister()
+>                                                   bus_remove_driver()
+>                                                    driver_detach()
+>                                                     [empty list]
+>                                                free_module()
+>    [resumes in freed acm_disconnect()]
+>    tty_port_put()
+> 
+> The empty list lets unload skip the USB device lock and free the module
+> before the callback returns. Hold a module reference through registration
+> or cleanup, preparing for the cleanup added next.
+> 
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-Tested on XGMAC 3.10 and 3.40 cores.
-
-Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h      | 2 ++
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c | 7 ++++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-index 1fd501728b18..db6616222857 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-@@ -174,6 +174,8 @@
- #define XGMAC_TMOUTEN			BIT(0)
- #define XGMAC_MAC_FSM_ACT_TIMER_TMR		GENMASK(9, 0)
- #define XGMAC_MAC_FSM_ACT_TIMER_NTMRMD		GENMASK(19, 16)
-+#define XGMAC_MAC_SCSR_CONTROL		0x00000164
-+#define XGMAC_CPEN			BIT(0)
- #define XGMAC_MDIO_ADDR			0x00000200
- #define XGMAC_MDIO_DATA			0x00000204
- #define XGMAC_MDIO_C22P			0x00000220
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-index d5bcbd6dfadf..3aa61e37a9f2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-@@ -889,7 +889,12 @@ dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
- 		writel(value, ioaddr + XGMAC_MAC_FSM_ACT_TIMER);
- 	}
- 
--	/* 5. Enable Data Path Parity Protection */
-+	/* 5. Enable CSR Parity Protection */
-+	value = readl(ioaddr + XGMAC_MAC_SCSR_CONTROL);
-+	value |= XGMAC_CPEN; /* CSR Parity Feature */
-+	writel(value, ioaddr + XGMAC_MAC_SCSR_CONTROL);
-+
-+	/* 6. Enable Data Path Parity Protection */
- 	value = readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
- 	/* already enabled by default, explicit enable it again */
- 	value &= ~XGMAC_DPP_DISABLE;
--- 
-2.34.1
-
+Johan
