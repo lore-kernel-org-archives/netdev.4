@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609986;
-	b=jPEqh8WjWsMe3MmSU8NcrYDJgqP5+ferQ5ecDRNZ+YSK6FWBKX+3Y1wml6qihk37oacF
-	 J8dLIAgibyxPWWzRCmvvxs9bzAxj27uiSLnh0/g6w00bxOFoIR/sNJMqEf4xc6lTHUxah
-	 qTbwfy3BDp7Hhri1A0GwMbx28xJSFus66ak/BdTgucwKV9HAW76bAPqfwG2WDJizuJ1TM
-	 wJyEPNOjhEgvyyZpfhuKMwcyZeq9PdRBqha2wCXeCr/PQa+lQtW/c62TCaW2JmmxA+7Uy
-	 IwiW5m9Is3PrLLHOKqilI6RhyRNDcgig7SsENtokIXEr2rYTom2Up9esyjw2xe4AwgQ==
+	t=1796610177;
+	b=3eFH3svYeA+PnK3l4i6cFEbjOPHXIN1ApVZSYV+sdQvp8T76Mn682J+lcqcS2s+sSDql
+	 9lX0cPkcej2AQwAGGBu6UN3VyUrLPceQ9soT5i060NPpdIsKT4rFlkssY8kJAbpQdYT3j
+	 horQ4wM1rEyv1Z+Hfka9OG3IHGRHtbRE2gETsCC2hzFAh8EWUrJvovW4vg+0F9EeR3YkG
+	 NR+Hmt0L36Wni82a9GkaUtN0Ax2DT8mu/QFasHd4j3RO2/IABrzw1cJLex/BqbsgL/P5+
+	 70a0nBVXzoKA88kAtdJdaiRflAwnnHXHEghJTkSlGfPueIX8Q6cdtlk5nnFH06+g7Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609986;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
-	b=oPjUO+WCY9MRV92wGC1mwIpemKRzzJffvYbdmFg9tqqg2hsbjUKp0k35EANOwHTmbvRm
-	 WSWEh/evQJBDruaCxHivvA4FAQg5xqPL+WodnreFE+KDaiqmtlq+TBkAa2aRz0gHzk0Z0
-	 y0lZIU/10XjvxdF1SXiTB8aahFylC3EV32Sp81CtaDvGn1OGb7fYJ8ELaAYRua02/MIKi
-	 MFi8+XQibrb3ioOidjeILuVf9mJGOEtMNCdb8CSfDerkePpiM9ZSXn9v/9QJ+iCjN5b6Z
-	 +yjquakr43Lk34vtZ6WBAQziDcVI6Zb12hDZMABO+MB34wPhoy9DjURM4r86341GDCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610177;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WthWZCCmzldn3PCmwhaajKH6CR1McjVHaPNuGNAika4=;
+	b=Qd4LCuK/PegrbFYsrDba0eJk7L0ZC7lQdFY5BXxjthzSokTARAYhpbQPIHdcAvWXRpNy
+	 Iht7rmepPL7Yaqi/dkdLTjNwOqXWBSAzD8JtYLdUOtTHD1ETzogHvXL2pTzK5ypdaUnPr
+	 9Jy/cgwNpdxUivdX5i1RC3bNNGMF5TXB5WQ9NheHk8GgjdxpKlAp8xkolfqddqSWC6KF8
+	 86q9PGKYhTsb8dcLLiwMaZYQ1OZeur7LEEX6BClIuak+JGUnNKt3g/Sxenu1nNgJH/LfN
+	 /zAxejX4uo1S7O3O/vF7wcbgCmMyocrs0izsdKJYaUt60/5w9yHH86BF1buik5zVmog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E8A606A31F;
-	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CDDy7avd;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3548606A31F
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 02:22:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3548606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dBaZs09F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404A91F00936;
-	Mon,  7 Dec 2026 02:19:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796609986;
-	bh=rIYrNbfX6fy9by/vyfWuoMcTbeK6Nt4Bl+GRHXl8v/8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dBaZs09FrMYB9KejjGB78CwMGa5ojIc5Klq4Vv67unGk1BgzNWkD1Qr6JhFsJNzSS
-	 Qni5wOaVy0pNSFy+V16szzYkZ0opdTx2zSUaifG+3W/A3fL0i6NhJu/cEVCGavmeSy
-	 enZYvLi8V3cftjuxH7ysRc4Ns9zm8xaffc2DAQI0VTbKfcEHFx+l66GZN6xPjd+VyM
-	 qdWa0mx9AkFCdYKj96YVRjuzfHeeZJ6e+n3Tm6x6EHnLlPEoFMx8fIr9zRvms8SGev
-	 +9LZ7B0J4VoVX5ApojOH7+hdulbj0yByYub412QegrPRpdQ77gFua8QiOHCJ5W426E
-	 ljtLE8uXgaaRg==
-Message-ID: <bc3931e87d14861907f3bf92a863d356cb8aeb7d.camel@kernel.org>
-Subject: Re: [PATCH net v8] net/rds: check the loopback address directly
-From: Allison Henderson <achender@kernel.org>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 06 Dec 2026 19:19:45 -0700
-In-Reply-To: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
-References: <20261204103955.790-1-chenaibing@cmss.chinamobile.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CDDy7avd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=CDDy7avduuFNAuFNLV624YRexFxooUjVvCeniKR+RDSU5yz7RGajRp4AptT4DgM5c3VWjVFKM+YPB
+	 yltVzKIBx9SeXUsNQwJSg/zVcJVCBrbSk/0p/fnQM4NYGAaCJ8qSsgEc2I+8w0nWRww8nU8qwvTnf7
+	 m54oQpRg0gE5kufE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b16187c99c-55bac;
+	Mon, 07 Dec 2026 10:22:52 +0800 (CST)
+X-RM-TRANSID:2ee86b16187c99c-55bac
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from debian.localdomain (unknown[39.144.156.219])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b16187a796-e938c;
+	Mon, 07 Dec 2026 10:22:52 +0800 (CST)
+X-RM-TRANSID:2ee56b16187a796-e938c
+From: caoping@cmss.chinamobile.com
+To: netdev@vger.kernel.org
+Cc: kuba@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	idosch@nvidia.com,
+	rahul.priolkar@asu.edu,
+	yotam.gi@gmail.com
+Subject: [PATCH net] netdevsim: serialize psample enable and disable
+Date: Sun,  6 Dec 2026 18:22:50 -0800
+Message-ID: <20261207022250.1198354-1-caoping@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,155 +73,180 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Aibing,
+From: Caoping <caoping@cmss.chinamobile.com>
 
-Thanks for sticking with this all the way through v8!  The code looks good
-to me, and it builds and tests cleanly.  The sashiko review only found low
-level text nits this time, but a few of them are worth fixing:
+nsim_dev_psample_enable() and nsim_dev_psample_disable() run from debugfs
+writes. Neither takes a lock, and both act on is_active and the
+psample->group reference:
 
-On Fri, 2026-12-04 at 18:39 +0800, Aibing Chen wrote:
-> __rds_conn_create() decides whether a connection is loopback by calling
-> rds_trans_get_preferred() with the destination address.  That runs from
-> the rdma_cm handler path, where cma_ib_req_handler() already holds
-> rdma_cm's handler_mutex, so the check either takes that mutex again
-> through the IB transport's ->laddr_check()/rdma_destroy_id() or holds
-> rds_trans_sem under it, which lockdep reports as circular or recursive
-> locking once a connection is established.
+	if (psample->is_active)
+		return -EBUSY;
+	psample->group = psample_group_get(devlink_net(devlink),
+					   psample->group_num);
+	schedule_delayed_work(&psample->psample_dw, delay);
+	psample->is_active = true;
 
-The handler's mutex is never taken again.  rdma_destroy_id() locks the
-probe id's own handler_mutex, a different instance of the same lock
-class. So, the above message should be revised. Something like:
+disable() clears the flag, cancels the work and drops the reference, with
+no lock either.
 
-rdma_destroy_id() there locks the probe id's own handler_mutex, a
-different instance of the lock class the handler already holds, and
-rds_trans_sem ends up taken under handler_mutex.  Lockdep reports these
-as recursive and circular locking, but neither is a real deadlock since
-the probe id is private.
+Two enable() calls that both read is_active == false each take a
+reference, but only one pointer is kept, so a later disable() drops one
+of them and the other is leaked. Two disable() calls that both read
+is_active == true each call psample_group_put() for the same reference,
+so the refcount is dropped twice for a single enable.
 
->=20
-> All the decision needs is whether the destination is a local address, so
-> check that directly instead of probing every transport: compare against
-> the loopback network for IPv4-mapped addresses, inet_addr_type() for
-> IPv4 and ipv6_chk_addr() for IPv6.
->=20
-> This is the same answer rds_tcp_laddr_check() gives, without taking any
-> transport lock in the rdma_cm handler context.
->=20
-> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Link: https://lore.kernel.org/all/6f68f3e15dcbe159ccb4503f27329de05c12504=
-7.camel@kernel.org/
-> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-> ---
-> Note for stable: this uses ipv6_chk_addr(), so stable trees where IPv6
-> can be built as a module need "depends on IPV6 || !IPV6" on CONFIG_RDS.
-> ---
->  net/rds/connection.c | 42 ++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 38 insertions(+), 4 deletions(-)
->=20
-> diff --git a/net/rds/connection.c b/net/rds/connection.c
-> index c752a8623..e4143907f 100644
-> --- a/net/rds/connection.c
-> +++ b/net/rds/connection.c
-> @@ -35,6 +35,7 @@
->  #include <linux/slab.h>
->  #include <linux/export.h>
->  #include <net/ipv6.h>
-> +#include <net/route.h>
->  #include <net/inet6_hashtables.h>
->  #include <net/addrconf.h>
-> =20
-> @@ -169,6 +170,42 @@ static void __rds_conn_path_init(struct rds_connecti=
-on *conn,
->   * For now they are not garbage collected once they're created.  They
->   * are torn down as the module is removed, if ever.
->   */
-> +/*
-> + * Check whether addr is a local address without going through the
-> + * transports: this runs from the rdma_cm handler path, where asking a
-> + * transport's ->laddr_check() would take rdma_cm's handler_mutex again
-> + * or call into RDS transports under rds_trans_sem.
+psample_group_get() and psample_group_put() update the refcount under
+psample_groups_lock, so the refcount itself is safe. What is not atomic
+is the netdevsim state transition and the reference taken or dropped
+along with it. I add a per-device mutex to both handlers, so the state
+check and the reference it guards cannot be split by another writer.
+Holding the lock across cancel_delayed_work_sync() keeps enable() from
+arming the work while disable() is cancelling it.
 
-Same nit here about the mutex verbiage that the commit message had. =C2=A0
+nsim_dev_psample_exit() still drops the reference without taking the
+lock. The knob is created with debugfs_create_file(), which wraps the
+write in debugfs_file_get()/put(), so debugfs_remove_recursive() returns
+only after any in-flight writer has finished. When it returns, no writer
+can be running. The delayed work is cancelled before the put, inside the
+existing is_active check, and the work never takes the mutex, so the
+put cannot race it either.
 
-Also, the new helpers ended up between __rds_conn_create() and its header
-comment, so the two comments now run together.  Please move the helpers abo=
-ve
-the "There is only every one 'conn'" comment so that the original comment f=
-or=20
-__rds_conn_create stays with that function.
+Rahul Priolkar reported the reference imbalance and the resulting
+use-after-free on netdev. I reproduced the leak on
+v7.4-rc4 with two kernels that differ only in this file. Two threads,
+pinned to different CPUs, write "1" to
+/sys/kernel/debug/netdevsim/netdevsim1/psample/enable at the same time;
+then the knob is written "0" once. The refcount is read back through the
+psample generic-netlink GET_GROUP dump, and nothing else uses the group:
 
-> + */
-> +static bool rds_conn_addr_is_local(struct net *net,
-> +				   const struct in6_addr *addr, int dev_if)
-> +{
-> +	bool ret =3D false;
-> +
-> +	if (ipv6_addr_v4mapped(addr)) {
-> +		if (*(u8 *)&addr->s6_addr32[3] =3D=3D IN_LOOPBACKNET)
+  unfixed kernel: 20 references after 500 rounds, 72 after 2000, and the
+  count never comes back to 0
+  patched kernel: 0 after 2000 rounds
 
-Optional, but since this is a new helper, ipv4_is_loopback(
-addr->s6_addr32[3]) reads easier than the cast and keeps sparse happy.
+A second enable() that is serialized behind the first still returns
+-EBUSY, and a second disable() returns -EINVAL, on both kernels. I did
+not reproduce the KASAN use-after-free, because those kernels were built
+without KASAN.
 
-> +			return true;
-> +		return inet_addr_type(net, addr->s6_addr32[3]) =3D=3D RTN_LOCAL;
-> +	}
-> +
-> +	if (ipv6_addr_loopback(addr))
-> +		return true;
-> +
-> +#if IS_ENABLED(CONFIG_IPV6)
-> +	if (ipv6_mod_enabled()) {
-> +		struct net_device *dev =3D NULL;
-> +
-> +		rcu_read_lock();
-> +		if (dev_if)
-> +			dev =3D dev_get_by_index_rcu(net, dev_if);
-> +		if (!dev_if || dev)
-> +			ret =3D ipv6_chk_addr(net, addr, dev, 0);
-> +		rcu_read_unlock();
-> +	}
-> +#endif
-> +
-> +	return ret;
-> +}
-> +
->  static struct rds_connection *__rds_conn_create(struct net *net,
->  						const struct in6_addr *laddr,
->  						const struct in6_addr *faddr,
-> @@ -179,7 +216,6 @@ static struct rds_connection *__rds_conn_create(struc=
-t net *net,
->  {
->  	struct rds_connection *conn, *parent =3D NULL;
->  	struct hlist_head *head =3D rds_conn_bucket(laddr, faddr);
-> -	struct rds_transport *loop_trans;
->  	struct rds_conn_path *free_cp =3D NULL;
->  	unsigned long flags;
->  	int ret, i;
-> @@ -249,9 +285,7 @@ static struct rds_connection *__rds_conn_create(struc=
-t net *net,
->  	 * can bind to the destination address then we'd rather the messages
->  	 * flow through loopback rather than either transport.
->  	 */
-This comment no longer matches the check.  Something like "If the
-destination address is local then we'd rather the messages flow through
-loopback rather than either transport." would fit.
+Fixes: a8700c3dd0a48 ("netdevsim: Add dummy psample implementation")
+Reported-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+Link: https://lore.kernel.org/all/6b119c46.be2e0958.18ba9b.19f8@mx.google.com/
+Cc: <stable+noautosel@kernel.org> # netdevsim is a test harness, it's never loaded on production systems
+Signed-off-by: Caoping <caoping@cmss.chinamobile.com>
+---
+ drivers/net/netdevsim/psample.c | 42 ++++++++++++++++++++++++++-------
+ 1 file changed, 34 insertions(+), 8 deletions(-)
 
-> -	loop_trans =3D rds_trans_get_preferred(net, faddr, conn->c_dev_if);
-> -	if (loop_trans) {
-> -		rds_trans_put(loop_trans);
-> +	if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
->  		conn->c_loopback =3D 1;
->  		if (trans->t_prefer_loopback) {
->  			if (likely(is_outgoing)) {
->=20
->=20
-With those changes, feel free to add:
-Reviewed-by: Allison Henderson <achender@kernel.org>
+diff --git a/drivers/net/netdevsim/psample.c b/drivers/net/netdevsim/psample.c
+index 1e71c3da4def..9403e721e5cc 100644
+--- a/drivers/net/netdevsim/psample.c
++++ b/drivers/net/netdevsim/psample.c
+@@ -6,6 +6,7 @@
+ #include <linux/etherdevice.h>
+ #include <linux/inet.h>
+ #include <linux/kernel.h>
++#include <linux/mutex.h>
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <net/devlink.h>
+@@ -21,6 +22,11 @@
+ #define NSIM_PSAMPLE_L4_DATA_LEN	100
+ 
+ struct nsim_dev_psample {
++	/* Serializes enable/disable so that psample_group_get() and
++	 * psample_group_put() stay paired, and protects group/is_active
++	 * against concurrent debugfs writers.
++	 */
++	struct mutex lock;
+ 	struct delayed_work psample_dw;
+ 	struct dentry *ddir;
+ 	struct psample_group *group;
+@@ -135,37 +141,51 @@ static int nsim_dev_psample_enable(struct nsim_dev *nsim_dev)
+ 	struct nsim_dev_psample *psample = nsim_dev->psample;
+ 	struct devlink *devlink;
+ 	unsigned long delay;
++	int err = 0;
+ 
+-	if (psample->is_active)
+-		return -EBUSY;
++	mutex_lock(&psample->lock);
++	if (psample->is_active) {
++		err = -EBUSY;
++		goto out_unlock;
++	}
+ 
+ 	devlink = priv_to_devlink(nsim_dev);
+ 	psample->group = psample_group_get(devlink_net(devlink),
+ 					   psample->group_num);
+-	if (!psample->group)
+-		return -EINVAL;
++	if (!psample->group) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
+ 
+ 	delay = msecs_to_jiffies(NSIM_PSAMPLE_REPORT_INTERVAL_MS);
+ 	schedule_delayed_work(&psample->psample_dw, delay);
+ 
+ 	psample->is_active = true;
+ 
+-	return 0;
++out_unlock:
++	mutex_unlock(&psample->lock);
++	return err;
+ }
+ 
+ static int nsim_dev_psample_disable(struct nsim_dev *nsim_dev)
+ {
+ 	struct nsim_dev_psample *psample = nsim_dev->psample;
++	int err = 0;
+ 
+-	if (!psample->is_active)
+-		return -EINVAL;
++	mutex_lock(&psample->lock);
++	if (!psample->is_active) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
+ 
+ 	psample->is_active = false;
+ 
+ 	cancel_delayed_work_sync(&psample->psample_dw);
+ 	psample_group_put(psample->group);
+ 
+-	return 0;
++out_unlock:
++	mutex_unlock(&psample->lock);
++	return err;
+ }
+ 
+ static ssize_t nsim_dev_psample_enable_write(struct file *file,
+@@ -205,6 +225,7 @@ int nsim_dev_psample_init(struct nsim_dev *nsim_dev)
+ 		return -ENOMEM;
+ 	nsim_dev->psample = psample;
+ 
++	mutex_init(&psample->lock);
+ 	INIT_DELAYED_WORK(&psample->psample_dw, nsim_dev_psample_report_work);
+ 
+ 	psample->ddir = debugfs_create_dir("psample", nsim_dev->ddir);
+@@ -257,6 +278,11 @@ int nsim_dev_psample_init(struct nsim_dev *nsim_dev)
+ void nsim_dev_psample_exit(struct nsim_dev *nsim_dev)
+ {
+ 	debugfs_remove_recursive(nsim_dev->psample->ddir);
++	/* The knob is gone and debugfs_remove_recursive() has waited for
++	 * in-flight writers, so drop the reference without taking the lock.
++	 * Do not take it before the removal above: that would deadlock with
++	 * a writer that is already inside the handler.
++	 */
+ 	if (nsim_dev->psample->is_active) {
+ 		cancel_delayed_work_sync(&nsim_dev->psample->psample_dw);
+ 		psample_group_put(nsim_dev->psample->group);
 
-Thanks for working through this!
-Allison
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+-- 
+2.47.3
+
+
+
