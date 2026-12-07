@@ -1,120 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648973;
-	b=4oi6drH/CjLcOjUSRmWxwHY4KsQjEdjiDmlnyQZe3kVfEYjpwSchMeCwLTI+/0bIlXqq
-	 bF+p3aUX0CFKpyX7oiTGtA5q1heOYgU53ztfPycb7Z/nS4jkrEumAc64fCDMtnNOgnnR+
-	 AmeEPaVjCbcvRbA1D+VzFVinHSi0MYWWtI549Eu+nCYQcm6zzstbVa61B9e89NZhDdxrP
-	 0K+2YXwNf53gwgL6xvWB8rv+EeqjGzoxllNuppUM9ZJ8BUxGcgPUtqQ06d8NvFEKVsxRq
-	 awl7wEHnhtdpPwwrP4dTAp4P0NTmjMGJVWu3w+9XMSEuT+YyocNBq2dxDTlbp4L94pQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648973;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kM/wcXsOrD7AKDXm5j081q+zOOEn3qRH19ByVU+LZac=;
-	b=pZC2j10rrYtj4fRkWp7oKUp5wB9khMxiM22y57yU3pkneCujVaPohvpNDPyejDd05vn1
-	 jaU359HI9fVLigoJ7ffhPopSdrSNcUy3FBIChTaw4sn+jmgEM9HTK5gsqjHfRYemxTcw/
-	 xvbfNO5piLQIXuuddLW14LjbdoaVQXEV5TKwa1q/nPiGmgo9APSeLsEKXTrR1PHGEE2l6
-	 AMDRPKr2YR2SUs9UkNow9Y2Fk6ps4URzUYYQJnNK1VQP2RV/pTWXoMJGRX27JnZeltKv4
-	 Ikqvv2Imr9438e4Lq4Tq4CiBxW+TJXBhA5MlSG2naOvPWMdjIt6D30dugNfSR/xpk4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="vQU/wuBh";
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796648976;
+	b=tthw5zz25HbieJB9o7P1bmChPJjVc5v4IqqvOiWT207z4M56dbb1ATbOS0mNYZS+UVj5
+	 usjVVUo6htOL3e/sO9VlgrbbsKeGf/N9TpqcI+qdy5yeBCj2RFrlB+gRQffr6ofrJagCD
+	 nv2HmEU77KgF8EIqz36AM99YsSAdQLqdAe5kwLyfz+bnbVZMdgBNl130XqXRh5vAuQ8nB
+	 Ecx5xL0S3gkbzs2ICSTl7isFVSqXT4xSw7Kzb7+ifzD20h/9qh0GAQetUtQHmoiONL756
+	 xmoqjRRma+ZwvuODO/L+EJQgBy1FCkBsI9C+3i2/PVEXmwxN1mPlnxEIBYdGRVprcyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5IkpUiJczN0b79AhTHltHyMhNiTRY89aHIS5qXYaVu8=;
+	b=h51oIRzL/IGkUDYyePUlSQi8pbyNnuB/DmLlrcUoPSChtQWl8rsir2Cgi7rlNwdsPD8w
+	 pou3ElDYk7JbytgYzhLWlJh+nfPz2EqXpDRf7yKD3hFerWetHTKoBWUoBHP8459oDDasN
+	 iqe9Cs8QQjaZbsA1VIfAKU2J7OwzRxdYme+H4NCVwwOYD46Eh0RG55GMu88y5PI0NZSnR
+	 HtA84hqnGSN+/gzutT0Mqg4NxWwGSL8uIn8cNMsmN2bgRziMDYeZul5Nl5ZStZ2U0EYl4
+	 BL5Is/g2AHVIL4EL/Jt1M7FKXNOf05z8/nJIxP8pVT88iAyG4KFxvG/OIhCTSszOQeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FjJjmJDn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CB1606A31D;
-	Mon,  7 Dec 2026 13:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904EA606A332
+	for <netdev@vger.kernel.org>; Mon,  7 Dec 2026 13:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904EA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=YV4Pfung;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=vQU/wuBh
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
-	zOOEn3qRH19ByVU+LZac=; b=YV4PfungT0x7zoq+ywKqRZ+OTnFWsicPHK7jiPf/tI2NcJn5/R
-	YF4Toi16wEb5ZkauSXrPk93YmiVT25fW28Bw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796648958; bh=kM/wcXsOrD7AKDXm5j081q+
-	zOOEn3qRH19ByVU+LZac=; b=vQU/wuBhuEihijOaUSTtvi7RHrZeHtqCVXnqfJwxclZNezCuB1
-	dcRQ4TpUrPVPoZys9bxftptVyVU7/D5tZP8Wh7QV5YdPrXGn4X3KeW8vwEUTCIHsWI+zQ2WiztD
-	qvPI6jcat8ILaUqHJQfzATmjrZMi4xQsO+UONUTUsohcldaV8R4NEGnXMRt67+E7YpETfkdHGxj
-	wZ7LwY6n1lHDyHk6RKLS2Ty11z1wiuixS9+cbrKVw4B9aKUs/492BqUGYQf3tv/53Cp70kDp5sI
-	pjF8LApcyZxWvd4UEpIfFQb3VwiaKPXRVEtazF3RNrKcATemhl6U7R9kBonlz75br8A==;
-Message-Instance: m=1; h=sha256:o4FBZ734qZQV7rIGa8BOmp04bN7aAqjUU/X109Lh
-	oyM=:sG7W9kUnmo/IpdFNwN/1LZTuYSuFNGN+qmrtwfFwMHc=;
-DKIM2-Signature: i=1; m=1; t=1796648958; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHZsYWRpbWlyLmx5cGFrQGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5l
-	bC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNv
-	bm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5v
-	cmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZr
-	b3VsQGtlcm5lbC5vcmc+,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PGtvbnJhZC5keWJjaW9A
-	b3NzLnF1YWxjb21tLmNvbT4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdl
-	ci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5l
-	dGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:4dfBikJ9
-	5Q0kFziPKgbEK3ZtoU6GABhmovXE3HvIjqODyCU8isvp45xP9n4fKNYOghwHxTwwml2gFMe9
-	c2a6Cg==|v2-mldsa44-20261206:mldsa44:4UGZUqkllCIkBVvPZdNI8yLuQgegVCSx3z5O
-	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
-	AAAAAAAAAAAAAAAAAA0ZIzc=|v2-rsa-20261206:rsa-sha256:PhVTlCbmd5MK44N0EYOV
-	+ztB8+3R/ncNJKfXp9kMRqshB/2kqVlIyAI3WukNZc8/D8cZDZzHoYO2speyvrsDtlo5QTU0
-	Qqfrir9fU5DkgPrNvE2ybaumwY/kmwqJlcN7riUWDwJI5RrPK+vc5XiOzFCJaG/c9OvUV4cs
-	duqZt/jugGkVIncIi/b76jn7HsUZlcmjwZQ2GT4Gc+a1Rv+nACRoOf0fkmVyqwIhMXIgXD9B
-	gHZVgXqXn0Wn/LVitqNDW1BKiicfNm8EGMsCQPOOFvNBgYnEmpmY9xNiCgZD/yzH/jpRIILD
-	0hY6o8E5S7Xu79Q7Aqng3mkoWZGOA4KC4g==;
-Message-ID: <b2255c18-7e73-42b9-bf09-50d13d05c2fa@mainlining.org>
-Date: Mon, 7 Dec 2026 16:09:17 +0300
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FjJjmJDn
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5477837c88.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 05:09:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796648975; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JJFRYwEURX56KonNd0KMfSatBEYKQkEW8nIkvWztC/I4A15v3BcTNhm/Z0LAEFh2G1
+         R9IqToN443R25ZK6LqyLGdZRpQZ4yPmu/fJONw+s1Jie7FodM80NsvFF42PxWG3vmQx7
+         /ZtGFDylV1ARKPvchDODULcv+kd+/aN67uQp6VejY578Nr/zm9Hhksgd2r0O6GMTfJOd
+         5IeZEUl3zkT5Kt8zGNfPKLkr5NPBGIguP7TukhX8wxDpIfvM6WoSckA5ZjAFtf1g7srF
+         8ys/0n5PawpOiJlENMITN+OCqn9kIVr+wtNpti+WSp0faS4xauDOVN2TNFpWoXzMiHXS
+         6abw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5IkpUiJczN0b79AhTHltHyMhNiTRY89aHIS5qXYaVu8=;
+        fh=PGEpxyT25jiFzNxzm9SMHHiiCmONu5uywK10BA0XFzA=;
+        b=ZxVlYDit0RKvVaeIVu/7nLXli6jrpw0yDIWvGLVHyCzYWLKqtaHdO8Nr/gc0H3j/Kb
+         tDazn3QSvM1c9hap1BTq6yVi4ec52JFKv53xtaATbnPCDJcFVKAKok7h84dGqq9jUtyi
+         O+RKOmeTAm6/NEV6xBqmgQEiH93lfZmfHOsVMCT3wr6K9lxhWeqejbfPa0mRBsNRoXXq
+         d2azynm3qPxUzK1XN4S2kvP60A20F2jGSgS/tvltXJLELuixsQDPjNvrcEabc6T6ESj5
+         5882Gv9pDHOUqja0JK33z+2C6417V6thwHHOD1D5D65YjgfS208csh/U3a9F/k7MJIji
+         Bl8w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796648975; x=1797253775; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5IkpUiJczN0b79AhTHltHyMhNiTRY89aHIS5qXYaVu8=;
+        b=FjJjmJDnp0n9ykWcNdoohYmMs8N10DfGCvHvdYnuXnaLh7Da2RJ2ezsYSuibzgp2Vz
+         RcvhHIJSQaXV31YMVRaI6WQipR6yIhuXm0YRyzmGjQXblUxyxxT6yXcRTjzG7AZotFyT
+         FoiAwGUvOtIsFIOf1f7YL6PdMkPmrVlXySsruPrIcsiEh9ZpQb3oZLSh9Cbpxs4UzHXc
+         BIHPhwW8KurnSNNr2qpkvnbkLG6NaLfPyB6SU8Hc7U9VgEeqMdmluLI/7cK0N47udl40
+         0eoX5QAkjglaoRQ5bkh8bNMLbI9ibvjtB6Rz3a7X7+xpNuw7fENDG3aE38pMXaVHUiMU
+         fzlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648975; x=1797253775;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5IkpUiJczN0b79AhTHltHyMhNiTRY89aHIS5qXYaVu8=;
+        b=slUPNxAOaaR5Fac78D6ZDJwyp4YGJSUnhYb0IFIEuELJDUzduVHjum2jD3nw1bKquy
+         6Pnhgsv7ShH+Z58eOFIDmvml0ZnM3cjDHLOKCMD7ceL12PGfMYCYjPzAHEINv5WwQ9/E
+         Cil4pdPHtGLHceVemCwj7968Y+4KyadCCrlI+abS/EXweZzKJmfhb105FLzzHJbW3JQG
+         MEvdbKeWTdNNZdgg0qeC80T1zDtgn+aNhDJNh8xJRQn36hExmqrGoPJ74zmiz4sgBfn+
+         OoSz7rmBTvZ4lSiXfaF+8tYNv9yWlcXpbCp1Qrt/AfHmR0yF/zxKwZvzDqnB4EYp0kSI
+         M8Ag==
+X-Forwarded-Encrypted: i=1; AL+hErFBWRgTOVXVCz1daePH3nycSi7BSPRG1NjL26SIV2zzTcHIFQE18PonPF4hWxzgZ3seiA4Adis=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FPmQwpHRke9tW/qQHVVwrp5ASYizTA9yvlcu1S4heGZyVI1cN
+	T2sJJNiaIQuCOOZK146NmZF+3KC56iOpkJUtjcABLV2OKejOtzvnE6aXwC/LGF6+gYkS4CJZDAc
+	lSQfTn5dyr1IrKNBPQGEzL6Yv2KxtKsCA4Q8O59VR
+X-Gm-Gg: AZFdTZcTl4/QX9edKZ+Gy5qTaqDmJKuZSvLuE8lebBk8BpGuTmTJ6RO4PN+2l1lheDg
+	gFQ0aYjuk2Coszu92BorTTtjRxgoUCkbmEgIo4WWw8mmYUXV2r/bSRhsduIMrpzkzPoMrlJFMhk
+	u+TDJfZrWL5aqAdZ2jjnLKvBYrSXnCRbR8ws2YuBLQVkTw7QzC3BQPqrb4ZZTg+fDBVKjunAWsJ
+	Oxj4U6AszqgEP5eqFqQLNakjM6GR6gatI+Sn0wXqNWVZcEwNN+VXonF3THvfJfhbctg4xtYqMh+
+	6fwFlwxO3W2NOcMQLz+ORsMgArOUg+5SvNdI2WcxCorW3G8DT4tdt1dRxyF4U4iCOLZQGHC4LKQ
+	2jl5dF3snMiPUMZU/FxMugZHv1XITYiKOcgjJvc4kVE9Es04vqyZCZZxk4KdQMH7Se51U9cTdS9
+	EIqndt+td9zj2uWYBTc4putQgTRc3k2BKFylp9xP7pF38Uft8M
+X-Received: by 2002:a05:701b:20ce:10b0:1b5:e38d:302b with SMTP id
+ a92af1059eb24-1b5e38d31d9mr5496459c88.27.1796648974027; Mon, 07 Dec 2026
+ 05:09:34 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -124,71 +105,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, Vladimir Lypak <vladimir.lypak@gmail.com>,
- Sireesh Kodali <sireeshkodali1@gmail.com>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
- <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
-Content-Language: ru-RU, en-US
-From: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <5af63cd1-031f-415f-bec7-af9866718111@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261205054245.2964596-1-shawnq1@163.com>
+In-Reply-To: <20261205054245.2964596-1-shawnq1@163.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Mon, 7 Dec 2026 05:09:22 -0800
+X-Gm-Features: Aa3M54rRYh4zFkrUCBNNYZg0hloZCueT0d4Zb_Q74RZTGyxSWpJ1KzsXdvWDWoY
+Message-ID: <CAAVpQUAHO8L-9JDcbQmyrddsjrtMsbZj8qdKyK1EbNXRB03R1Q@mail.gmail.com>
+Subject: Re: [PATCH] net: preserve recvmmsg count after timeout copyout failure
+To: Shawn Shao <shawnq1@163.com>
+Cc: edumazet@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	davem@davemloft.net, kuba@kernel.org, horms@kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-07.12.2026 16:08, Konrad Dybcio пишет:
-> On 12/7/26 1:46 PM, Nickolay Goppen wrote:
->> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
->> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
->> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
->> ---
->>   drivers/net/ipa/Makefile                           |   2 +-
->>   drivers/net/ipa/gsi.c                              | 319 +++++++++++----------
->>   drivers/net/ipa/gsi_reg.c                          |  12 +-
->>   drivers/net/ipa/gsi_reg.h                          |   8 +-
->>   drivers/net/ipa/ipa.h                              |   6 +-
->>   drivers/net/ipa/ipa_cmd.c                          |  78 ++---
->>   drivers/net/ipa/ipa_cmd.h                          |  20 +-
->>   drivers/net/ipa/{gsi.h => ipa_dma.h}               | 183 ++++++++----
->>   .../net/ipa/{gsi_private.h => ipa_dma_private.h}   |  61 ++--
->>   drivers/net/ipa/ipa_endpoint.c                     |  74 ++---
->>   drivers/net/ipa/ipa_endpoint.h                     |   6 +-
->>   drivers/net/ipa/ipa_gsi.c                          |  18 +-
->>   drivers/net/ipa/ipa_gsi.h                          |  12 +-
->>   drivers/net/ipa/ipa_main.c                         |  16 +-
->>   drivers/net/ipa/ipa_mem.c                          |  14 +-
->>   drivers/net/ipa/ipa_power.c                        |   4 +-
->>   drivers/net/ipa/ipa_table.c                        |  28 +-
->>   drivers/net/ipa/{gsi_trans.c => ipa_trans.c}       | 185 ++++++------
->>   drivers/net/ipa/{gsi_trans.h => ipa_trans.h}       |  89 +++---
->>   19 files changed, 632 insertions(+), 503 deletions(-)
-> A 1000+ lines of diff with no commit message doesn't spark
-> confidence. Please describe follow the obligatory:
+On Fri, Dec 4, 2026 at 9:43=E2=80=AFPM Shawn Shao <shawnq1@163.com> wrote:
 >
-> https://docs.kernel.org/process/submitting-patches.html#describe-your-changeslore
 >
-> and if possible, split up this commit into smaller, more
-> digestible chunks
-Oh, my bad, forgor to add a description
+> __sys_recvmmsg() replaces a positive message count with -EFAULT when it
+> cannot copy the remaining timeout back to userspace. The datagrams have
+> already been dequeued and copied to userspace at that point, so the error
+> hides completed receives from the caller.
 >
-> Konrad
+> Keep the received count when the optional timeout copyout fails.
+>
+> Tested on x86_64 with QEMU TCG. A read-only timeout mapping receives two
+> datagrams and returns 2; writable, PROT_NONE, empty-queue, NULL-timeout,
+> and pselect controls pass.
+>
+> Link: https://gist.github.com/shaos26/d697e44ff0f9bd801f61f2ce00a2dd51
+> Fixes: a2e2725541fa ("net: Introduce recvmmsg socket syscall")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+>  net/socket.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+>
+> diff --git a/net/socket.c b/net/socket.c
+> index 08658a9b8065d..02b7e813c902c 100644
+> --- a/net/socket.c
+> +++ b/net/socket.c
+> @@ -3151,11 +3151,11 @@ int __sys_recvmmsg(int fd, struct mmsghdr __user =
+*mmsg,
+>         if (datagrams <=3D 0)
+>                 return datagrams;
+>
+> -       if (timeout && put_timespec64(&timeout_sys, timeout))
+> -               datagrams =3D -EFAULT;
+> -
+> -       if (timeout32 && put_old_timespec32(&timeout_sys, timeout32))
+> -               datagrams =3D -EFAULT;
+> +       /* The datagrams are already consumed; preserve their count on co=
+pyout. */
+> +       if (timeout)
+> +               put_timespec64(&timeout_sys, timeout);
+> +       if (timeout32)
+> +               put_old_timespec32(&timeout_sys, timeout32);
 
--- 
-Best regards,
-Nickolay
+This changes longstanding uAPI behaviour and leaves timeout
+unstable.
 
+pw-bot: rejected
