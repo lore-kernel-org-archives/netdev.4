@@ -1,49 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653210;
-	b=SG41Y+FFh754lBXTcM/zuQbWnuTWLxvDAHPUnWQTfysiOMJBwgps/qP/7u7ewJ8XKUrF
-	 v5AWU+Ao6yQlxaZ2aX/2Rx7bmJz+ReOA9iuPwBdbQlF10F5O66CUg5LMlRIvF0+CoeO18
-	 5hEry3qQwUUd+urZA4LKJOaNxfDmE2lizUUKwyuGnBpqWXryLCTnwT9dBpuHGJ5MWUFCp
-	 NxQhbRCUIBUp19Ab4UWkyu46FhI6HS2ZZ870GJhVGgpGCy+h6ScEN8kqMIdfza0cb6la2
-	 LNWOcbRbVnIzPHr6GRLYS8RxFF9HhxvMJ5Oy+Z5ACrWMPxtN/R/bBK3V0hsoyNLRsng==
+	t=1796653235;
+	b=Fnlko3TiB5fW8/zs9o6CblmzGS6em+yQlLM/5dTwtGFsdXAaFtl+gxaZVZGgsOzdbFRc
+	 w/k0s1zCWffAW8D4S3yCpDkKwN0pUQDJmZft6rD23JoXX7xC65tC4BPPHYlJBVu1I+fNx
+	 x9/zZw5h/pT3Zi+UmiygvPHSTwLNyeQdlJ/Uzf9WplYzc3uwNgZ7T9g2MLGC/jltIfVxw
+	 t/PYeH+d2651ssTrkgi4HwkhF6d3s22g9CbD4Twu6L2m/rEb0fBzNZ58UyOVvpL6M9eIi
+	 XHuvb33TTMYtNnlgZARUQdbJuEesnRzWjVcSAZyL+QmoeWWL3TrOC4Tz5Rtu8RXVH1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=7tbJMIuKLSvaNQJBW6EqUQhKQhJ9Zaczt1iGBO1wCEY=;
-	b=iLlF5MQVXaYkPHH+v1aGYsYeOPgbQcD7UEqkmKhe24gGY+nzhJ658AF53hTqgpGx/6ky
-	 LCj+4OwSB2IP9bBHy3B2PBB2RVC+C6Ik0i00U4QyoK5yb5K8QfRmfOCAwgShFQ+id1HRO
-	 RkXC80RhsiFQ5H3R0M1tOpQTfHCjOFZXMT8PyiF+MY7DYCbpXOwEduxiTO/KMydnLoxLu
-	 yDHmyTnQQKWX6N/Ory9Jb9wXuvvNEGHtdVO2Evnj9rnrZezGl+VCGyVucFpI9ahR4puYP
-	 FaqsXRkkMmWDklFPyEHgk5GWt+JEP9m5nswhpdiybHaarxtZ5B29Aoc6gGk2OXxJIkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653235;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=SZSeRalmlWAkOhQtnZyGxmVfFXz1Lg4OHXGyuaE24oY=;
+	b=tt7h8gDjxHZuuj1HeGoV7gXjmsovz3iliZNJa5M4RPLrnVAxFHKRGV5cueYJTGXeQmRH
+	 Ay7/GFo7ZhMu33GZTvZsq2s3PxM7et7solMuufqJ8vFOey8TQvrWYL6wcge4nkHjgh6jT
+	 7EJH/PvynEgDOLCu7J99q99CVltyCV4tw8DVwNvAvfsHP0OcIaK18kPSjBqsGTzmNE4Lu
+	 iG9uOi/437HxeNnAKxy9IHnmwz4PgzWksmg5urtZDF6aXyU0K+WtVZFt0ABX/UsC/ijOH
+	 fvruteO7gRzCi6qXn1mJvVVaTBLqb895zC/1oMCiA15M7L80xAgCvdsbg9Bi/MYCdrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLUMVoqw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSAbatuW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE32606A321;
-	Mon,  7 Dec 2026 14:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00E3606A31D;
+	Mon,  7 Dec 2026 14:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLUMVoqw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A271F0093B;
-	Mon,  7 Dec 2026 14:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSAbatuW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF80A1F0093B;
+	Mon,  7 Dec 2026 14:20:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653210;
-	bh=7tbJMIuKLSvaNQJBW6EqUQhKQhJ9Zaczt1iGBO1wCEY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jLUMVoqwWTQehXDNrcSvmT4sjjH4GVkPIGFpaAWyDjhxN+mqTH/BrasPyZ/O1Nh8I
-	 +FggYCSH+zMYuH1mkpfHYRbIGzd9abzYChSf12xD7nc2T1gbH5H3VgUYZV2QCkaPnF
-	 V0s9cOg4wSbtEIUqs4zks2aLbanRQXPasYafPHuhg9q8ALOrmlhyD+EnYhC8FqlMLY
-	 3ANWc1g9WwcBeFdnNGFr3DxulHHo629lkVcic+0DtCw5+NhyIfWfcrmNHk2B0m8GtZ
-	 RPMK888GYDljgwPSOCAz80vXl2wXRxYy+yZ/FER29BurpNgQSTF0j1hpbmokUBFJ7U
-	 81dU07m3TLwxA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9A73808236;
-	Mon,  7 Dec 2026 14:20:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796653234;
+	bh=SZSeRalmlWAkOhQtnZyGxmVfFXz1Lg4OHXGyuaE24oY=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=eSAbatuWch//YqIti2sWHSSd67NVBNT6L3UXlMr+RzeNqth86dnbR6z0Pm3lpxrLK
+	 NbpTWstwSJridNHxGu6TNXVRhv3Ev/Bplt9tyijRLoa5NtILUlkWmfqh73IUomaH/u
+	 JjJkxdUU96LbTThMOBiy0PUIWGSBhgP75XOUPu6foEwpl0pV9GjLfadpbfrmf1HHFP
+	 aNPMFLHVu4FF/Y1BI9e9JZ6nUyiLSd0h1yyTcnXqfsdRlxkrg40oPGAuZ977mkA0Pc
+	 aZ0JooMebNUU9kHlYT9TZbntiNUreRb+mIMNQxxmr3PogIlju0XyfsfU8GynT8i7Fa
+	 aQ3si1I85IMxQ==
+Content-Type: multipart/mixed; boundary="===============4956609476529714608=="
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +49,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 0/1] netdevsim: fix the inverted queue count check
- in
- flow control
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179665320864.3699870.7345897368966636161.git-patchwork-notify@kernel.org>
-Date: Mon, 07 Dec 2026 14:20:08 +0000
-References: <179601706910.5004018.0000.310885856232254824@gmail.com>
-In-Reply-To: <179601706910.5004018.0000.310885856232254824@gmail.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: kuba@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, leitao@debian.org,
- willemb@google.com, jiayuan.chen@linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Message-Id: <793dcf16ae45cd50439d18917481d4260e5e4806d83b053a0c68546f88a758bb@mail.kernel.org>
+In-Reply-To: <20261206235046.15950-1-mason@kernel.org>
+References: <20261206235046.15950-1-mason@kernel.org>
+Subject: Re: [PATCH bpf] bpf: Restore transport_header from csum_start
+From: bot+bpf-ci@kernel.org
+To: mason@kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,bpf@vger.kernel.org,netdev@vger.kernel.org
+Cc: eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,sdf@fomichev.me,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 14:20:31 +0000 (UTC)
 
-Hello:
+--===============4956609476529714608==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+> bpf: Restore transport_header from csum_start
 
-On Mon, 30 Nov 2026 14:56:49 +0900 you wrote:
-> nsim_start_peer_tx_queue() can wake a TX queue past the end of the
-> peer's TX queue array after the device is relinked to a peer with fewer
-> TX queues; KASAN reports a slab-out-of-bounds read in nsim_poll(). The
-> cause is that the queue count checks in nsim_start_peer_tx_queue() and
-> nsim_stop_tx_queue() compare the RX device's TX queues with the TX
-> device's RX queues. The patch compares the right pair, which also keeps
-> the woken queue inside the peer's TX queue array.
-> 
-> [...]
+TL;DR: bpf_skb_adjust_room() fix only covers CHECKSUM_PARTIAL GSO skbs.
+Non-partial ones (virtio-net GSO, LRO) may still get a wrong transport_header
+and be dropped as bad GSO. If intended, the commit message should say so.
 
-Here is the summary with links:
-  - [net,v3,1/1] netdevsim: fix the inverted queue count check in flow control
-    https://git.kernel.org/netdev/net-next/c/d61ae230f2f0
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+[ ... ]
+
+> @@ -4029,6 +4029,14 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
+>  	if (!ret && !(flags & BPF_F_ADJ_ROOM_NO_CSUM_RESET))
+>  		__skb_reset_checksum_unnecessary(skb);
+>  
+> +	if (!ret && skb_is_gso(skb) && skb->ip_summed == CHECKSUM_PARTIAL &&
+> +	    !skb->encapsulation) {
+> +		int thoff = skb_checksum_start_offset(skb);
+> +
+> +		/* While the header is removed, csum_start is in front of off. */
+> +		skb_set_transport_header(skb, max_t(int, thoff, off));
+> +	}
+> +
+>  	bpf_compute_data_pointers(skb);
+>  	return ret;
+>  }
+
+The commit message says "bpf_skb_adjust_room() corrupts a GSO skb's
+transport_header if a program removes TCP header bytes and adds them back",
+but the fix only applies when skb->ip_summed == CHECKSUM_PARTIAL.  Are GSO
+skbs that are not CHECKSUM_PARTIAL still affected?
+
+One source is __virtio_net_hdr_to_skb() (PACKET_VNET_HDR, tun/tap), which
+accepts TCP GSO without VIRTIO_NET_HDR_F_NEEDS_CSUM, leaves ip_summed at
+CHECKSUM_NONE and sets the transport header itself:
+
+    } else if (gso_type) {
+        /* gso packets without NEEDS_CSUM do not set transport_offset. ... */
+        ...
+        skb_set_transport_header(skb, keys.control.thoff);
+    }
+
+Another source is LRO skbs that arrive as CHECKSUM_UNNECESSARY.  With
+BPF_F_ADJ_ROOM_NO_CSUM_RESET they stay CHECKSUM_UNNECESSARY, and otherwise
+__skb_reset_checksum_unnecessary() turns them into CHECKSUM_NONE.
+
+For such an skb the sequence from the commit message looks unchanged:
+
+    bpf_skb_adjust_room(-8, NET)
+      bpf_skb_net_hdr_pop()    /* transport_header = TCP header + 8 */
+    bpf_skb_adjust_room(+8, NET)
+      bpf_skb_net_hdr_push()   /* transport_header unchanged */
+    new block skipped          /* ip_summed != CHECKSUM_PARTIAL */
+    skb_do_redirect()
+      qdisc_pkt_len_segs_init()
+
+adjust_room sets SKB_GSO_DODGY, so qdisc_pkt_len_segs_init() would parse the
+TCP header at the wrong offset.  th->doff is read from byte 20 of the real
+TCP header, which is 0x01 for the usual NOP,NOP,TS option layout, giving
+tlen = 0 < sizeof(struct tcphdr) and SKB_DROP_REASON_SKB_BAD_GSO.
+
+There is no csum_start to recover the header from for these skbs, so the
+scoping may be intentional.  If so, could the commit message say that
+non-CHECKSUM_PARTIAL GSO skbs remain affected, or explain why they are not?
 
 
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47836873091
+--===============4956609476529714608==--
