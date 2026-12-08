@@ -1,83 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726004;
-	b=Mvjot6sWEayG7aiPkBQjBjhWMnNQwbuXzJvkun49gi5SMeG1rl3hCEYOVHOrKZ8Bl1kN
-	 EJr0RnRduji87qIYkJTSME6zilpq9MkNmGZlrmqUpZ4ME7zVYWRcQuHCzQM+1IafG4919
-	 GgphsV3PuuTQIOXE6Sgp3gtt28UPzIZP8KU02YzGFbwdH07HaSrSk9RK+uBX0ovv0NO+4
-	 UkR4oQsaCVMcMthz+WK+o3IYhJzSTAxEIh4p/AAx3O6P+dZQX/Vou9N2Tm8noP4HtDi9g
-	 xDbJEfMMc7b517G8IFry1TYnFNEDX6Eyra/2I+pfPtm/acNiViiny97eeTFtsHtMUwA==
+	t=1796727206;
+	b=MWQYHVxA5yBRsvOk2wlbYrZNmdpl8zdFw6Q0Biv1DfW5XTFsbHzYAT8RbgidXj5yUdlh
+	 hI0HtvfcqH0sreYRtLycPNTLfJEte2KYmzsrHtmMXQrCJQquM6pWxwUiJ0vXGaqPETtfF
+	 2+8M8idKKQt9IaskqTXhAEf9Gn2cGfJot5Nf51LKIf9kjJJ7qBfZ4LPXA/apbZsu/PmUr
+	 HlCQuqeSwLFnL8FG3VODonVUTF9CDK2oeVBGjjzIbFqpJaW0kl8Jdg/ajxlJaE5vARoIe
+	 hgDEVE9ZnbYx8b6LAaMDvpHtNtqbv+88hconWRs+QXL9m9pT9Ejx7e+inBFimrJFTBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726004;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:CMS-TYPE:X-CPGSPASS:cpgsPolicy:
-	 X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=8O71Uygg3L4Vzy8NMxJCJQcB5oohocKuHxjsBS2BLL8=;
-	b=MtBsbx1QteKzDAnVsA6FdxZYdpSSeIQppkPrkMj28QhI8e5drhTT0geRHLz2sWESMOQL
-	 qC1OhvjLj0SG66NA24BCi1LBZO+42FwTEmfju0Sp03jkDnUyzyjifxc+6fQIMmE+Qweir
-	 xxP5KrnEB3fpRx1uI9QRd7IcyuuTvT83c+4qDEKfGewnKUffqVB27kZD4ncqk2EUQxwVf
-	 Rz0dlt+AXvI+gZ2cwJVP5DhPuGTXgEe802c2wfjiMlN6Bun1rYfzMqTMy+FvIPONskoh4
-	 wWIDGlF30BUpRmGSxTlE3iEwluaGddq5dYUh3d+CkyxHkRmAlVKvGEBYgWM6lD14AdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727206;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mcHtBI76Rs9F7GDFn+ogbO8KOp6NlNOmBcNR5uQLgN0=;
+	b=xDl/b0AgnIBp7P4o1y6mTXn5ZyOoOmQecPoSmdHpfmETqcCle1oX3A81/1WLx0HkAi58
+	 7gj3b0LFIPFfJ0wBWT0q2K6fYVSzsPJ4bWLtlAI6bwuWXVpeCB1JAsWRdxUoZojQBPGa8
+	 h6UJaccdxl0ZqpqGkWgvYDfUHkVxFz9X7D3jgArru2P+LHNK3kVJdCIxhBaym3CU2Al9L
+	 hEgjmX1SPQVc6BUORv06hH1LJ4I1Tt9n7Wp3aQ40TaWpK/oK3t4jdgYqZmN20jyfaElxu
+	 ARgLRFpcuALEJbPwkG/xGxMJGEJJ657t+tI5U1VjNfVY1D8cJBq0UmAtmFg6UZZZq8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IIg9aPln;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oJ//Vaz1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F539606A33E
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 10:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F539606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4EE606A31D;
+	Tue,  8 Dec 2026 10:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=IIg9aPln
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261208103321epoutp0294f0909fee32000c6b242530a265dc0d~vQMd9UoZJ3180331803epoutp02e
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 10:33:21 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261208103321epoutp0294f0909fee32000c6b242530a265dc0d~vQMd9UoZJ3180331803epoutp02e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796726001;
-	bh=8O71Uygg3L4Vzy8NMxJCJQcB5oohocKuHxjsBS2BLL8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=IIg9aPlncK3XrSj2Yx8NuAJWfAWRFOe+IFyjdFhWMmgJnNrzxZPlPTZVOXdqy2bW0
-	 7tJ6bhlwCbcx0ctENmNrqaddcn5D9m0HzY97gQ+eEDaz4PAuGa9fR76+ddnNh8WFwo
-	 HttnB3LpOd+H+i+b/Q5G/8TJwIgMS7tifueEnBA0=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261208103320epcas5p1d73612690742951a610c518bc434fdd2~vQMdGJitq2130821308epcas5p11;
-	Tue,  8 Dec 2026 10:33:20 +0000 (GMT)
-Received: from epcas5p2.samsung.com (unknown [182.195.38.87]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jkFg41pn7z3hhTB; Tue,  8 Dec
-	2026 10:33:20 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103319epcas5p317b2c2d14ecb575ccce9b48fbb51ad50~vQMbjvYsX2840028400epcas5p3r;
-	Tue,  8 Dec 2026 10:33:19 +0000 (GMT)
-Received: from ws2030076956.sa.corp.samsungelectronics.net (unknown
-	[107.99.235.31]) by epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261208103315epsmtip1e09028e093ef47d631b7f1a8410e6990~vQMX1F4aT2803328033epsmtip1q;
-	Tue,  8 Dec 2026 10:33:15 +0000 (GMT)
-From: Irlanki Sandeep <irlanki.s@samsung.com>
-To: kuniyu@google.com
-Cc: alexei.starovoitov@gmail.com, ameryhung@gmail.com, andrii@kernel.org,
-	ast@kernel.org, bpf@vger.kernel.org, corbet@lwn.net, cpgs@samsung.com,
-	daeil2.hwang@samsung.com, daniel@iogearbox.net, davem@davemloft.net,
-	edumazet@google.com, g.pokhra@samsung.com, irlanki.s@samsung.com,
-	kuba@kernel.org, linux-kernel@vger.kernel.org, lorenzo@google.com,
-	madhan.raj@samsung.com, maze@google.com, motomuman@google.com,
-	ncardwell@google.com, netdev@vger.kernel.org, pabeni@redhat.com,
-	r.kumawat@samsung.com, raj.kumars@samsung.com, ramyashree.s@samsung.com,
-	sharmasagarika@google.com, sporeba@google.com, srihari.k@samsung.com,
-	ts413.lee@samsung.com
-Subject: [PATCH bpf-next v11 2/2] selftests/bpf: add selftests for
- bpf_tcp_ops ecn_init
-Date: Tue,  8 Dec 2026 16:03:56 +0530
-Message-Id: <20261208103356.495507-3-irlanki.s@samsung.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208103356.495507-1-irlanki.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJ//Vaz1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C001F00A04;
+	Tue,  8 Dec 2026 10:53:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796727206;
+	bh=mcHtBI76Rs9F7GDFn+ogbO8KOp6NlNOmBcNR5uQLgN0=;
+	h=From:To:Cc:Subject:Date;
+	b=oJ//Vaz1Z8CJ5NRJgfvbOnVpCKMElK0INi3Bz1ijVAslAKKiXPn4C0odbLfESDyLb
+	 9m/kfUgZFArGrsx85htk3MxPwv6/+wSnd6jNMDULSMM4jeZSkQQZHnsYbOuDD/R/y6
+	 vdeXKxJVvC9n361mWqGPELgRf1CWTcJLkQxxpOLFhNO1wBNQb8oaVrL6NPX5GswyeL
+	 GEOyY4z7SeXiPp1zHz2fSIA+Xc4RrFs5GpYVYxmy4iEGqdJVVt40cf0X853JGmJ12L
+	 cfpeDPw9EkF0Yvae0LfSC7zzJMoO5kY2M+lmdopxmu5hU+2WxMdvADGhybVrzrh9qv
+	 tUMS7bo6NtD1A==
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+To: niklas.soderlund@ragnatech.se,
+	paul@pbarker.dev,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	sergei.shtylyov@cogentembedded.com,
+	mitsuhiro.kimura.kc@renesas.com
+Cc: claudiu.beznea@tuxon.dev,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before freeing the rings
+Date: Tue,  8 Dec 2026 12:53:19 +0200
+Message-ID: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,344 +68,119 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261208103319epcas5p317b2c2d14ecb575ccce9b48fbb51ad50
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-065,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261208103319epcas5p317b2c2d14ecb575ccce9b48fbb51ad50
-References: <20261127132411.2523201-1-irlanki.s@samsung.com>
-	<20261208103356.495507-1-irlanki.s@samsung.com>
-	<CGME20261208103319epcas5p317b2c2d14ecb575ccce9b48fbb51ad50@epcas5p3.samsung.com>
 
-Add a bpf_tcp_ops struct_ops selftest for the new ecn_init callback. It
-runs over IPv4 and IPv6 loopback connections. For each case the test sets
-net.ipv4.tcp_ecn, and the BPF program returns the ECN mode for the active
-and the passive side. The seven cases are:
+From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-- BPF enables classic RFC3168 ECN while the sysctl disables ECN.
-- BPF enables AccECN while the sysctl disables ECN.
-- Client requests AccECN, server accepts only classic ECN: negotiation
-  ends at RFC3168.
-- Server BPF refuses ECN while the sysctl allows it.
-- Client BPF returns no ECN while the sysctl allows it.
-- Out-of-range return value (6) falls back to the sysctl.
-- Negative return value falls back to the sysctl.
+Testing suspend to RAM on RZ/G3S with an SSH connection active led to a
+crash once (see the stack trace above). The crash was later reproduced
+by running suspend/resume in a loop with an iperf3 server running and
+an SSH connection active; it took ~2 hours of testing to reproduce it.
 
-For each case the test checks that ecn_init() runs once on the
-active side. On the passive side it runs once when the SYN requests
-ECN (AccECN or ECE+CWR). If the client's SYN requests neither, the
-kernel skips the call and the test expects no passive invocation.
-When the program runs, bpf_get_retval() must be seeded with the
-sysctl value on that side. The negotiated ECN mode on the client
-and accepted sockets must match the expected value.
+ravb_suspend() calls ravb_close() directly, without going through
+dev_close(), so the qdisc stays active while the device is closed.
 
-Signed-off-by: Irlanki Sandeep <irlanki.s@samsung.com>
+ravb_close() stops the TX queues at the beginning, but ravb_poll()
+unconditionally wakes up the TX queue it serves through
+netif_wake_subqueue(). If a NAPI poll runs after the queues were stopped
+but before napi_disable(), the queue is woken up again. A packet sent
+afterwards (e.g. a TCP ACK from the delayed ACK timer) then reaches
+ravb_start_xmit() after ravb_ring_free() has freed the TX rings, leading
+to a NULL pointer dereference on priv->tx_skb[q]:
+
+Call trace:
+ ravb_start_xmit+0xb4/0x7b4 (P)
+ dev_hard_start_xmit+0x90/0x140
+ sch_direct_xmit+0xe8/0x31c
+ __dev_queue_xmit+0x414/0xe34
+ ip_finish_output2+0x430/0x574
+ __ip_finish_output+0xac/0x184
+ ip_finish_output+0x34/0x120
+ ip_output+0x6c/0x108
+ __ip_queue_xmit+0x168/0x41c
+ ip_queue_xmit+0x14/0x20
+ __tcp_transmit_skb+0x540/0xe34
+ __tcp_send_ack.part.0+0xe0/0x174
+ tcp_send_ack+0x28/0x38
+ tcp_delack_timer_handler+0x9c/0x108
+ tcp_delack_timer+0x14c/0x198
+ call_timer_fn.constprop.0+0x24/0x80
+ expire_timers+0xa0/0xd8
+ run_timer_base+0x124/0x144
+ run_timer_softirq+0x1c/0x44
+ handle_softirqs+0x144/0x2c0
+ __do_softirq+0x14/0x20
+ ____do_softirq+0x10/0x1c
+ call_on_irq_stack+0x30/0x48
+ do_softirq_own_stack+0x1c/0x28
+ __irq_exit_rcu+0xa8/0x118
+ irq_exit_rcu+0x10/0x1c
+ el1_interrupt+0x40/0x60
+ el1h_64_irq_handler+0x18/0x24
+ el1h_64_irq+0x78/0x7c
+ console_flush_one_record+0x2cc/0x390 (P)
+ console_unlock+0x7c/0x150
+ vprintk_emit+0x210/0x2a4
+ dev_printk_emit+0x90/0xbc
+ __dev_printk+0x3c/0x88
+ _dev_info+0x60/0x88
+ dpm_run_callback.constprop.0+0x64/0x134
+ device_suspend+0x148/0x464
+ dpm_suspend+0x160/0x280
+ dpm_suspend_start+0x74/0x7c
+ suspend_devices_and_enter+0x70/0x764
+ pm_suspend+0x1f8/0x2c4
+ state_store+0x8c/0x110
+ kobj_attr_store+0x18/0x2c
+ sysfs_kf_write+0x7c/0x94
+ kernfs_fop_write_iter+0x134/0x1cc
+ vfs_write+0x358/0x414
+ ksys_write+0x68/0xfc
+ __arm64_sys_write+0x18/0x24
+ invoke_syscall+0x54/0x10c
+ el0_svc_common.constprop.0+0xc0/0xe0
+ do_el0_svc+0x1c/0x28
+ el0_svc+0x30/0x198
+ el0t_64_sync_handler+0xa0/0xe4
+ el0t_64_sync+0x198/0x19c
+ Code: f945b2c0 1ac20869 1b028d29 1ad30921 (f821781a)
+ ---[ end trace 0000000000000000 ]---
+ Kernel panic - not syncing: Oops: Fatal exception in interrupt
+ Kernel Offset: disabled
+ CPU features: 0x0,80000000,00800050,02300a02,0800e21b
+ Memory Limit: none
+ ---[ end Kernel panic - not syncing: Oops: Fatal exception in interrupt ]---
+
+The TX timeout work cannot restart the queues in this window, as it
+requires rtnl_lock(), which is held by all callers of ravb_close().
+
+Call netif_tx_disable() after NAPI is disabled and the TX timeout work is
+cancelled, so that the TX queues are stopped synchronously with any
+in-flight transmission and cannot be woken up anymore before the rings are
+freed.
+
+The fix was tested by running suspend/resume in a loop for ~17 hours,
+with an iperf3 server running and an SSH connection active.
+
+Fixes: c156633f1353 ("Renesas Ethernet AVB driver proper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
-v10 -> v11:
- - No changes.
+ drivers/net/ethernet/renesas/ravb_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
- .../bpf/prog_tests/bpf_tcp_ops_ecn.c          | 224 ++++++++++++++++++
- .../selftests/bpf/progs/bpf_tcp_ops_ecn.c     |  57 +++++
- 2 files changed, 281 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c
-new file mode 100644
-index 000000000000..f74791676585
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_tcp_ops_ecn.c
-@@ -0,0 +1,224 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Samsung Electronics Co., Ltd. */
+diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+index 5a07cc0180d8..89ee2baf145c 100644
+--- a/drivers/net/ethernet/renesas/ravb_main.c
++++ b/drivers/net/ethernet/renesas/ravb_main.c
+@@ -2386,6 +2386,8 @@ static int ravb_close(struct net_device *ndev)
+ 		napi_disable(&priv->napi[RAVB_NC]);
+ 	napi_disable(&priv->napi[RAVB_BE]);
+ 
++	netif_tx_disable(ndev);
 +
-+#include <test_progs.h>
-+#include <network_helpers.h>
-+#include "cgroup_helpers.h"
-+#include "bpf_tcp_ops_ecn.skel.h"
-+
-+#define CGROUP_PATH	"/bpf_tcp_ops_ecn"
-+#define TEST_NETNS	"bpf_tcp_ops_ecn"
-+
-+/* Must match progs/bpf_tcp_ops_ecn.c */
-+#define TCP_ECN_MODE_DISABLED	0x00
-+#define TCP_ECN_MODE_RFC3168	0x01
-+#define TCP_ECN_MODE_ACCECN	0x10
-+
-+struct ecn_case {
-+	const char *name;
-+	int sysctl_ecn;		/* net.ipv4.tcp_ecn in the test netns */
-+	int retval_active;	/* ecn_init() return value, active open */
-+	int retval_passive;	/* ecn_init() return value, passive open */
-+	__u32 mode_client;	/* expected ECN mode on the client socket */
-+	__u32 mode_server;	/* expected ECN mode on the accepted socket */
-+	bool passive_runs;	/* ecn_init() runs on passive side: SYN requests ECN */
-+};
-+
-+/*
-+ * net.ipv4.tcp_ecn / ecn_init() values (enum tcp_ecn_mode): 0 == no ECN,
-+ * 1 == accept + request RFC3168 ECN, 3 == accept + request AccECN.
-+ */
-+static const struct ecn_case ecn_cases[] = {
-+	{
-+		/* The sysctl disables ECN; BPF negotiates RFC3168 ECN. */
-+		.name = "bpf_enables_classic",
-+		.passive_runs = true,
-+		.sysctl_ecn = 0,
-+		.retval_active = 1,
-+		.retval_passive = 1,
-+		.mode_client = TCP_ECN_MODE_RFC3168,
-+		.mode_server = TCP_ECN_MODE_RFC3168,
-+	},
-+	{
-+		/* The sysctl disables ECN; BPF negotiates AccECN. */
-+		.name = "bpf_enables_accecn",
-+		.passive_runs = true,
-+		.sysctl_ecn = 0,
-+		.retval_active = 3,
-+		.retval_passive = 3,
-+		.mode_client = TCP_ECN_MODE_ACCECN,
-+		.mode_server = TCP_ECN_MODE_ACCECN,
-+	},
-+	{
-+		/*
-+		 * The client requests AccECN but the server only accepts
-+		 * RFC3168 ECN (< 3): negotiation degrades to RFC3168.
-+		 */
-+		.name = "passive_clamps_accecn",
-+		.passive_runs = true,
-+		.sysctl_ecn = 0,
-+		.retval_active = 3,
-+		.retval_passive = 1,
-+		.mode_client = TCP_ECN_MODE_RFC3168,
-+		.mode_server = TCP_ECN_MODE_RFC3168,
-+	},
-+	{
-+		/* The server refuses ECN although the sysctl allows it. */
-+		.name = "passive_refuses_ecn",
-+		.passive_runs = true,
-+		.sysctl_ecn = 1,
-+		.retval_active = 3,
-+		.retval_passive = 0,
-+		.mode_client = TCP_ECN_MODE_DISABLED,
-+		.mode_server = TCP_ECN_MODE_DISABLED,
-+	},
-+	{
-+		/*
-+		 * The client does not request ECN although the sysctl
-+		 * allows it, so there is nothing for the server to accept.
-+		 */
-+		.name = "active_disables_ecn",
-+		.passive_runs = false,
-+		.sysctl_ecn = 1,
-+		.retval_active = 0,
-+		.retval_passive = 3,
-+		.mode_client = TCP_ECN_MODE_DISABLED,
-+		.mode_server = TCP_ECN_MODE_DISABLED,
-+	},
-+	{
-+		/*
-+		 * Return values above TCP_ECN_IN_ACCECN_OUT_NOECN fall back
-+		 * to the sysctl on both sides.
-+		 */
-+		.name = "fallback_above_range",
-+		.passive_runs = true,
-+		.sysctl_ecn = 1,
-+		.retval_active = 6,
-+		.retval_passive = 6,
-+		.mode_client = TCP_ECN_MODE_RFC3168,
-+		.mode_server = TCP_ECN_MODE_RFC3168,
-+	},
-+	{
-+		/* Negative return values fall back to the sysctl too. */
-+		.name = "fallback_negative",
-+		.passive_runs = true,
-+		.sysctl_ecn = 1,
-+		.retval_active = -1,
-+		.retval_passive = -1,
-+		.mode_client = TCP_ECN_MODE_RFC3168,
-+		.mode_server = TCP_ECN_MODE_RFC3168,
-+	},
-+};
-+
-+/*
-+ * Connect over loopback and accept() the child socket, so that
-+ * passive_established is guaranteed to have run: the listener is woken
-+ * up only after tcp_rcv_state_process() moved the child to established.
-+ */
-+static void do_ecn_connect(int family)
-+{
-+	const char *addr = family == AF_INET ? "127.0.0.1" : "::1";
-+	int server_fd, client_fd, accepted_fd;
-+
-+	server_fd = start_server(family, SOCK_STREAM, addr, 0, 0);
-+	if (!ASSERT_GE(server_fd, 0, "start_server"))
-+		return;
-+
-+	client_fd = connect_to_fd(server_fd, 0);
-+	if (ASSERT_OK_FD(client_fd, "connect_to_fd")) {
-+		accepted_fd = accept(server_fd, NULL, NULL);
-+		if (ASSERT_OK_FD(accepted_fd, "accept"))
-+			close(accepted_fd);
-+		close(client_fd);
-+	}
-+
-+	close(server_fd);
-+}
-+
-+static void test_ecn(int cgroup_fd, struct bpf_tcp_ops_ecn *skel, int family)
-+{
-+	struct bpf_link *link;
-+	char buf[128];
-+	int i;
-+
-+	link = bpf_map__attach_cgroup_opts(skel->maps.ecn_ops, cgroup_fd, NULL);
-+	if (!ASSERT_OK_PTR(link, "attach_ecn_ops"))
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(ecn_cases); i++) {
-+		const struct ecn_case *c = &ecn_cases[i];
-+
-+		snprintf(buf, sizeof(buf), "%d", c->sysctl_ecn);
-+		if (!ASSERT_OK(write_sysctl("/proc/sys/net/ipv4/tcp_ecn", buf),
-+			       "write_sysctl_tcp_ecn"))
-+			break;
-+
-+		skel->bss->ecn_retval_active = c->retval_active;
-+		skel->bss->ecn_retval_passive = c->retval_passive;
-+		skel->bss->ecn_seed_active = -1;
-+		skel->bss->ecn_seed_passive = -1;
-+		skel->bss->ecn_active_cnt = 0;
-+		skel->bss->ecn_passive_cnt = 0;
-+		skel->bss->ecn_mode_client = 0xdead;
-+		skel->bss->ecn_mode_server = 0xdead;
-+
-+		do_ecn_connect(family);
-+
-+		/*
-+		 * ecn_init() runs once on the active side. On the passive side it
-+		 * runs only if the SYN requested ECN (tcp_ecn_create_request()).
-+		 */
-+		snprintf(buf, sizeof(buf), "%s: active_cnt", c->name);
-+		ASSERT_EQ(skel->bss->ecn_active_cnt, 1, buf);
-+		snprintf(buf, sizeof(buf), "%s: passive_cnt", c->name);
-+		ASSERT_EQ(skel->bss->ecn_passive_cnt, c->passive_runs ? 1 : 0, buf);
-+
-+		/* bpf_get_retval() must be seeded with the sysctl value. */
-+		snprintf(buf, sizeof(buf), "%s: seed_active", c->name);
-+		ASSERT_EQ(skel->bss->ecn_seed_active, c->sysctl_ecn, buf);
-+		snprintf(buf, sizeof(buf), "%s: seed_passive", c->name);
-+		ASSERT_EQ(skel->bss->ecn_seed_passive,
-+			  c->passive_runs ? c->sysctl_ecn : -1, buf);
-+
-+		snprintf(buf, sizeof(buf), "%s: mode_client", c->name);
-+		ASSERT_EQ(skel->bss->ecn_mode_client, c->mode_client, buf);
-+		snprintf(buf, sizeof(buf), "%s: mode_server", c->name);
-+		ASSERT_EQ(skel->bss->ecn_mode_server, c->mode_server, buf);
-+	}
-+
-+	bpf_link__destroy(link);
-+}
-+
-+static void run_ecn_subtest(int family)
-+{
-+	struct bpf_tcp_ops_ecn *skel = NULL;
-+	struct netns_obj *ns = NULL;
-+	int cgroup_fd;
-+
-+	cgroup_fd = test__join_cgroup(CGROUP_PATH);
-+	if (!ASSERT_GE(cgroup_fd, 0, "join_cgroup"))
-+		return;
-+
-+	ns = netns_new(TEST_NETNS, true);
-+	if (!ASSERT_OK_PTR(ns, "netns_new"))
-+		goto done;
-+
-+	skel = bpf_tcp_ops_ecn__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		goto done;
-+
-+	test_ecn(cgroup_fd, skel, family);
-+
-+done:
-+	bpf_tcp_ops_ecn__destroy(skel);
-+	netns_free(ns);
-+	close(cgroup_fd);
-+}
-+
-+void test_bpf_tcp_ops_ecn(void)
-+{
-+	if (test__start_subtest("ipv4"))
-+		run_ecn_subtest(AF_INET);
-+	if (test__start_subtest("ipv6"))
-+		run_ecn_subtest(AF_INET6);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c b/tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c
-new file mode 100644
-index 000000000000..596566148858
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/bpf_tcp_ops_ecn.c
-@@ -0,0 +1,57 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Samsung Electronics Co., Ltd. */
-+
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+/* TCP_ECN_MODE_* bits of tcp_sock::ecn_flags, from include/net/tcp.h */
-+#define TCP_ECN_MODE_RFC3168	0x01
-+#define TCP_ECN_MODE_ACCECN	0x10
-+#define TCP_ECN_MODE_ANY	(TCP_ECN_MODE_RFC3168 | TCP_ECN_MODE_ACCECN)
-+
-+int ecn_retval_active;		/* ecn_init() return value, active open */
-+int ecn_retval_passive;		/* ecn_init() return value, passive open */
-+int ecn_seed_active;		/* bpf_get_retval() seen on active open */
-+int ecn_seed_passive;		/* bpf_get_retval() seen on passive open */
-+__u32 ecn_active_cnt;
-+__u32 ecn_passive_cnt;
-+__u32 ecn_mode_client;		/* negotiated ECN mode, client socket */
-+__u32 ecn_mode_server;		/* negotiated ECN mode, accepted socket */
-+
-+SEC("struct_ops")
-+int BPF_PROG(ecn_ops_ecn_init, struct sock *sk, struct request_sock *req)
-+{
-+	if (req) {
-+		ecn_passive_cnt++;
-+		ecn_seed_passive = bpf_get_retval();
-+		return ecn_retval_passive;
-+	}
-+
-+	ecn_active_cnt++;
-+	ecn_seed_active = bpf_get_retval();
-+	return ecn_retval_active;
-+}
-+
-+SEC("struct_ops")
-+void BPF_PROG(ecn_ops_active_established, struct sock *sk,
-+	      struct sk_buff *skb)
-+{
-+	ecn_mode_client = ((struct tcp_sock *)sk)->ecn_flags & TCP_ECN_MODE_ANY;
-+}
-+
-+SEC("struct_ops")
-+void BPF_PROG(ecn_ops_passive_established, struct sock *sk,
-+	      struct sk_buff *skb)
-+{
-+	ecn_mode_server = ((struct tcp_sock *)sk)->ecn_flags & TCP_ECN_MODE_ANY;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_tcp_ops ecn_ops = {
-+	.ecn_init = (void *)ecn_ops_ecn_init,
-+	.active_established = (void *)ecn_ops_active_established,
-+	.passive_established = (void *)ecn_ops_passive_established,
-+};
-+
-+char _license[] SEC("license") = "GPL";
+ 	/* Free all the skb's in the RX queue and the DMA buffers. */
+ 	ravb_ring_free(ndev, RAVB_BE);
+ 	if (info->nc_queues)
 -- 
-2.34.1
+2.43.0
 
