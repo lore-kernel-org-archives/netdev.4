@@ -1,51 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.132.42.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736726;
-	b=yG7bYI4JLRWbReBOZcA/urjbhGJ3xDIaCr6eVayM84oHP/wRxUhM/BWh1BR235IV06PE
-	 aD/lDLZIYJmbN2wUZR9/f3hTmSqN+NXqZt1QSbJ1ldhyxUrVq0XDtyqzPh3mE1M93sbWJ
-	 GCRVp1gMmHtNyhXr5pivUL5VVwH9RBONj1FlEoS34vqRWOUPrM18bdeX6bod+ovn1g4X7
-	 P04bplTOSsRNq7D2ylpPMvTXk24EqBcU/dakNQ4dfPtJg8Krj/WBPMHqW3pAO6hzNvOpA
-	 XmxuyvUcktiiBm7P383PVdrq1JpSR0k+ULKNQ40W+HAsuhsEftlLAB/ytrc+vAQ/TfQ==
+	t=1796736861;
+	b=HVcJx+fqDtxdlEEoJxk6hGTo3W1ogPoqdCMVXqosHkq1OWJmRvJGhxQrlYHpYycfO8dD
+	 o+S2Q9pNWmINCXP87F3WoMwSHL+oVwW7sMHJ2vKioQYHo3hOYa2dBs99qaalozawnX/Rb
+	 IcPJwPd2YupxJVInsPPWrA31WFyMYrhSxqvpoJDRNE/9nsfe/w1Kfc90VGmFF4PISC2/R
+	 lhebWQhfdf5vLwUccd3srGwoFGNrnuas7ucWTKW+wvs6mWLzbZccUexcws0/BYZOf/Fuo
+	 xsSArlsI6YVkqcmhKMUimyJFGnKdm7d/gox0CsseW+ra/qOORV8N0ff9J3rcIKU9kCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736726;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PkiTD/69uytizWgi2FyagEojuIA0mGo1o2pYV4knZ+k=;
-	b=kd1hZ2BmgRl5+fuFyEPru/k1rbinFttp05V+rQUqUEXIFrYWOUdra/NPQxHjZGDILsEy
-	 9OGm3Oaak6Ae1pyqMoLxgKdXx6cxMS4qiSdocNALatC9L/NwDwqleLXQ9Cj+/QzGNVpYC
-	 4ejECIe+LArpXPQNq/RFMME9e4b/vkIHYQwM4JdUORjYCfgZhrQnL0wp3kZKPnTM7QCX4
-	 GUcDZzak55eu3PayP/MlKVXcmGQCxTcxQbGW3UZKcog6OcWI9TTvx8/aKFK94Wn5ZnCtU
-	 Qydh5ZepM9yEqTrPNX6bnLcCQT2kLzRAyfo4qV33p16FgXABGOJWOa69Rhw1Dg+nLrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736861;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
+	b=obiuxdGrWRsxt6zo/6GuqOODqJlqSbilfsnjDLtVxzZAMYWVm7t54MW+Pe/ZJH62if3h
+	 V3apkAtcLUBWae0d/a7es6EuqhZhNxqoleyQRa8vRaBne0Sgw4QQBnsAo1Rr4KJ2EJgnJ
+	 7V6MH2L9uR6g46to3N32avblx53UIhe2GkvbClGorjzj4LILGCaKP6zk3x2yFZL+uxIP4
+	 GpMKP/0DAiw9PRXYG/lYslylvbm12g+A2H5M3Bg2ge/zzXQkOqFaSdliQlKWuhg8UUrFp
+	 b5BJrweY1BfOO+GrDMAQJdsRmEbNu7vkuKqyHGocRxSppoCamq2lviXwoi6FVaan2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=phenome.org;
-	spf=none smtp.mailfrom=hal.phenome.org;
-	arc=none smtp.remote-ip=91.132.42.103
-Received: from hal.phenome.org (hal.connected.by.freedominter.net [91.132.42.103])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E7F606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=phenome.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=hal.phenome.org
-Received: by hal.phenome.org (Postfix, from userid 0)
-	id D7599FF94C; Tue, 08 Dec 2026 14:31:56 +0100 (CET)
-Date: Tue, 8 Dec 2026 14:31:56 +0100
-From: Antony Antony <antony@phenome.org>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>, Ilan Tayari <ilant@mellanox.com>,
-	netdev@vger.kernel.org, ipsec@lists.linux.dev
-Subject: Re: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
-Message-ID: <axgGzLV0O8LfSqWz@bern>
-References: <20261206230503.627379-1-julius@bairaktaris.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB8606A32D;
+	Tue,  8 Dec 2026 13:34:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ1mnmCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D873F1F00A06;
+	Tue,  8 Dec 2026 13:34:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796736860;
+	bh=l9zozv5JyqBcbbXcH2U71IGjr4cE3F6E7V8WFwY7tT4=;
+	h=Date:From:To:Cc:Subject;
+	b=oQ1mnmCw/VBJezQGFJMMwa1opQ7LpEdQ1gDfHgS4w94G8o8caPtnu1uFHaeoq/Qdz
+	 73cnjxoV3pPhDl0IZqNgqH3axb5a2AGnMQKPtcOPc/TxI89Oj2a1FNLJEHjFSTY0DT
+	 DVFoEMeWn8lPwKQZY5CA8C/N8Rcwmb3JbFCfSs0HP/ubAviijmISmg6JVwc5d/C+KC
+	 jAGo2exlRKR81A61Cy5bhM3gqR/VpqJXDN20ahlTSiesXrXS0tRVYhTqV8YIMv7yuM
+	 YS87sPJwuFbx5hUeISfdz9WtGSD3H4vk2CsmlKnKpKeoJ6zqqsFFAAjbPG3zqs1Kk4
+	 l1hcrYBzlPFdQ==
+Date: Tue, 8 Dec 2026 13:34:15 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Networking <netdev@vger.kernel.org>
+Cc: Daniel Zahka <daniel.zahka@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Todd Freed <toddfreed@meta.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: linux-next: manual merge of the net-next tree with the net tree
+Message-ID: <axgHV6Q8up5BHe5L@sirena.org.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,42 +60,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="l+nTPn5r6N/Aza5r"
+Content-Disposition: inline
+
+
+--l+nTPn5r6N/Aza5r
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206230503.627379-1-julius@bairaktaris.de>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 12:05:03AM +0100, Julius Bairaktaris wrote:
-> xfrm_output() marks a GSO skb as encapsulated whenever
-> xfrm_dev_offload_ok() accepts the state. That covers a state bound to
-> an offload device and also every ESP state without one once the ESP
-> offload type for its family is registered (esp4_offload/esp6_offload
-> built in or loaded): xfrm_set_type_offload() sets x->type_offload for
-> every new state, and xfrm_dev_offload_ok() returns true when no device
-> is set, so the packet takes the ESP GSO path in software.
-> 
-> Transport and tunnel mode save the inner transport header for it. The
-> BEET encap functions do not, so inner_transport_header keeps whatever
-> the skb had. For a forwarded TCP packet that was never encapsulated it
-> is unset, qdisc_pkt_len_segs_init() gets a negative inner transport
-> offset and drops every GSO packet as SKB_DROP_REASON_SKB_BAD_GSO: TCP
-> over a BEET SA stops as soon as the packets are GSO, with or without
-> crypto offload.
-> 
-> Save the inner transport header in xfrm4_beet_encap_add() and
-> xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
-> already saved it.
-> 
-> Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> Found while chasing GSO drops on forwarded tunnel traffic. Tested in
-> QEMU with network namespaces on net 6902a2bb708c: a forwarded TCP
-> stream merged by GRO into an ESP BEET SA, once offloaded to netdevsim
-> and once with no offload device. Without the patch both GSO packets are
-> dropped as SKB_DROP_REASON_SKB_BAD_GSO in each case; with it they are
-> segmented and handed to the device.
+Hi all,
 
-I am curious.
-Do you have a testcase? would you like to share it?
-Is it something to add tools/testing/selftests/net/xfrm_state.sh? Would
-it fit into that test script model? with software offload.
+Today's linux-next merge of the net-next tree got a conflict in:
+
+  tools/testing/selftests/drivers/net/psp.py
+
+between commit:
+
+  4eafd2d7241ba ("selftests: drv-net: psp: test ipv6 tcp socket with extens=
+ion headers")
+
+=66rom the net tree and commit:
+
+  33db05d42abef ("selftests: drv-net: psp: add rekey tests")
+
+=66rom the net-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc tools/testing/selftests/drivers/net/psp.py
+index 9c1d4c59b1aca,67577f722b3b8..0000000000000
+--- a/tools/testing/selftests/drivers/net/psp.py
++++ b/tools/testing/selftests/drivers/net/psp.py
+@@@ -22,14 -22,16 +22,18 @@@ from lib.py import KsftSkipEx, KsftFail
+  from lib.py import NetDrvEpEnv, NetDrvContEnv
+  from lib.py import Netlink, NlError, PSPFamily, RtnlFamily
+  from lib.py import NetNSEnter
+ -from lib.py import bkg, rand_port, wait_port_listen
+ -from lib.py import ip
+ +from lib.py import bkg, ctl_file_write, rand_port, wait_port_listen
+ +from lib.py import ip, tc
+ =20
+  TCP_ULP =3D 31
+ +IP_MTU_DISCOVER =3D 10
+ +IP_PMTUDISC_OMIT =3D 5
+ =20
+ =20
++ _PSP_MAX_KEY_LEN =3D 32
++ _PSP_ASSOC_MSG =3D f'!IBB2x{_PSP_MAX_KEY_LEN}s'
++=20
++=20
+  def _get_outq(s):
+      one =3D b'\0' * 4
+      outq =3D fcntl.ioctl(s.fileno(), termios.TIOCOUTQ, one)
+@@@ -1432,7 -1436,7 +1672,8 @@@ def main() -> None
+                                                           timeout=3D1)
+ =20
+                  cases =3D [data_basic_send, data_mss_adjust,
+-                          data_send_ipv6_exthdr]
+++                         data_send_ipv6_exthdr,
++                          rekey_rx_basic, rekey_tx_basic, rekey_both_sides]
+ =20
+                  if has_cont:
+                      cases +=3D [
+
+--l+nTPn5r6N/Aza5r
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsYB1cACgkQJNaLcl1U
+h9AB9Qf/ZYzufsqxmKPamFmUXYGPqxZAxaOHGXSvUwhTcaqM8HedPzD7AUaVgJ1d
+q/1+tNRADluaPcLweE0MYEVlxQdmXP5XAQJKJZWIkYk33PPPR3UzDdEi9bQtx/JB
+Q6T3jGMWH4xUlrBCsXnrOKvT8Nd+odFTqges7mpk/TGymvUD5GatJwX4zMSCQLYr
+sEm+Ws5rcBMa+bPL/2Vxp5pahp33R31A66k5mDKUO5Ar0fF+cjBbqWaZHJEutPZd
+oasNnEKMLaH831R+Bsu1IhcPByx8Sb1m0lD8QN2tGz6uPUOde2XNWlWl5RP63mLx
+KRxqHI2nQ6fRS5H8g3GHbqivCP6X5A==
+=tahk
+-----END PGP SIGNATURE-----
+
+--l+nTPn5r6N/Aza5r--
