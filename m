@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796729116;
-	b=Mzp4mxtdEmrHjtAohX4CJiTYuX6x+Lb+h03tJjXwyoDmog/33VvBAeKhLroIy16hL607
-	 UJSZi7kOuYRervNeTgMNEkrJYFd8QdpN0xcypr3jVilpgzQx8Q2KdX2LKNyYB0XNxHM4V
-	 2k+FErUUBPwzGUEB7k95GDVccecXNWJyFPce6MtedEMkWWcmfPBjv2+Xj9+7TMEyuAen5
-	 7hAEJGDsbp7PLKqvXJYixdiJXTIMTsTr0FLxkvrdlBQ/H7rbMQW8Ift3ba47A0lUg13QG
-	 Nh1tRJy0OCYSjkdZ7ja7rLww32YY4Q5I3gb3RkqTSh6t8sCmEIDL/ejB7c27JajB8jw==
+	t=1796729531;
+	b=KZWHgxNJM2GV2HiYA6ifOgClJXiFqv4pUvCgg/3IG7duXj+2/GLC+1mh4+goLfcEA6as
+	 HpibuW1qNIb9Hi6b5arrmhYLzCVMfOD4xGgIlNUO3k/YoKWusCQUGvRqRyU30/s0PTfFc
+	 37d5nWbXRpaGAmiEVomReHyIdyygFqg4uhR38Eu7/cEMPxgDWapw07kNqTJ85w5thQrHu
+	 qL6J0qcwQ+dL8dnPzRINzDFcOd5vn9LScriiaEXAeB3CY894Q6G/tBoVczXLNIcJQWAQk
+	 cQrjF1OFwW2CWblzXhq9NjelnIw1PODFHKNbN2rQYjE3YWxNznvOpCppLxIM+W2TH8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
-	b=dG3Fwgl23QrrFOSZJtMtNHt2ekjHLQriuikcLltJcfild0wDjcgjmle7A28pCd6OtEAC
-	 h/Stz4e/nGWyXuORSXWNyioSuS1/4lLWoc4CN4AI3VYxGgD0THpg9YpA508i1FFfMgotq
-	 PvHPki54K2V5Pvee29S/IVOz7ZbCiFIE2SzNTXvcjYaEq7hpFVembhMrVSbVt6lVpPFnS
-	 p9BtCNf6REmvpo1XmpSHel9Kb3LbY/vTLspirt4k3UzDpYFIkKcJIQDNugMVrKV5nQiZM
-	 LlyonzSNBExdd6pprnOaPSbI9upoIxVJCTCvObF2iScpqFRop9u5Af4myB4cWWZRdvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729531;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=EL0RCnpq45bhnfKIJ+mcbFw1peLhYIrVZ0KlcV06tsc=;
+	b=yOy4oReujzaz+JM9UQYhpPaDNTmsOgnuX9WX9KmQR8NPy8RNOe2Uh4pJogEYVA6gYRem
+	 zC5ARTEX194rtQKh9Gex9AuI+9QlmWsNAR2zmykB1ATSN16UII20XsVrs7hBU6Sb++X1u
+	 YBMakwse4Toyz7IO/i8QlT7IVC3kKm1RNeSOzjVZ2AEY6vCFtpTugubg3KFfbynYHrJWu
+	 UgIqWkm/MAUctOT7PXuGiDKVNkXqZHOQMJRcEH3PqmSdklalUHwbCjXuo4yi3WjsNSER9
+	 Lwx+7jAPLxfU7hfnJPzY8opj/yBQ+PONxO1qjjw33STusi22sDLICRHxDBVBltVQlrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=b1aQk942;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF292606A339
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 11:25:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF292606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A026606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 11:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A026606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce12f7fb764so284763a12.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 03:25:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796729115; x=1797333915; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
-        b=Px3hZho24fGQoElxgBU9IqU17s5lsRx2de2CxvZ15EZaecoaodtK2k24Gn9zBxo3Lt
-         NPnpqzvYOoDMweuNrmtl3F375G2seeLnGuMGylv4bC7P1ijPQZLOUUEpgFXxqDX7Wrkl
-         S9FMvIZr4sUmtcCh/+DAO2RjHFNNIguyBlPlo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729115; x=1797333915;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
-        b=DhO7WmcZhvbveYrHssLHEC8IRW9vK1DxkRleH0Z6O7kiRK/0Eouz6rN1w6P+8dO84g
-         r5yrKyNK3bGyLyttX+xOiRwgQAaMxJjqT5k1nJiTvyhOdWYdjtjiqAvC+iA/F0A3VgO+
-         qbC1lUL0aT9e+qYKOSSrQ9h3CwvgJqxwDWRPfcOj3sqns55xKNzw22g8AuVAec++liCT
-         5f8vqmkZ+IeeBQishDGATZTkhx64V6PzCjVL/M1zaRJ7htOVpCiTfTgz3vlSTrIXKWcO
-         A7PelAAgjaRZcbNN1MOo10YElBtXV/ZI+NR7ijPYwl4X/C1G1q2Rg2WaxuDoY3CdO0mx
-         6L9w==
-X-Forwarded-Encrypted: i=1; AL+hErGq8lDzIfbfZZ1FPUk/gM7A6YcmLJ31hB515ycSCPiMi+RB90JhuHBDlosl3kATVEG1jEEDWM8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHL5nLL4LU7wvnIatSxYCQLpsS6pOxf1rkLJ8MhBPWsmFRtWheB
-	l5YxX+ctLETggwTbJMVTQM1dQtR7vxpIli88vjsIKdzdkNAZgpgY6Q6+LTH0ue/pGSo=
-X-Gm-Gg: AZFdTZeqTnuDBBQu441mMDUwQTVP9XsDutjAbXcnmEh+ioSmtA2yS/yxN4ksg334kdl
-	599spUi28pDCW7Ri5u8KmC6NXyNXCddCqd2fNtdpZDzi7FgPRFK3BKLfMnoeQeNdqq1gKkijmkj
-	Om3A5qSWUkZEskKz5uFtUht01Gu32pKWrRArdxznZ8Zuf2l7dVKwoa8VkbJViEkpbiMeiu/3m8M
-	V4bGaH8FC+58Asj3nUPaRCp+xPSyXs+lpma8c99vrJGEMuiqNdxKUHLtzNaKThJaV/yUiOaVZkN
-	ZbHMeE+ij2uiVowupdA+bRnDIWW5P1E5gre/qRswgnZCKB4pcO4F72hKRcefgyIYJu960d9/+m1
-	HtJzLMJjz8ssEY6RPSn1FelE7zf9MQLdjrAnkoHCMo0HwGFjlIHyMTHb29ApWdmfySBEIbZ7C2E
-	INRAijAzrS+135WtqRCOARpESWctvgvurfUT/of6PqX2/FLbsu4/AFip3NIrrAAl8u33VgexnWl
-	WDYjrJMeMDgKwLVmYrwNpnI5w3SSbP2iILz4bnD/+FGfv9kQXiyOGxFXPx0+McvP321c84SxPmn
-	cdZi4JZ7VBaH/kvrva9nFFgzPJ8NiIwHffeDHvFSoFpORvGw/bo05L1ZeTDiBvun3RNAVERjQhK
-	yIS39wAvyD7zcLAE+vYg+iWMsSVa2RiELxkqfvBifREivj8V5ZkgM8o21SvidmJYPQ95yOY9Kjx
-	yPiobwhsAqog==
-X-Received: by 2002:a17:90b:4990:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b5e06ecf3emr11111812a91.58.1796729115111;
-        Tue, 08 Dec 2026 03:25:15 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd2066asm3967827a91.7.2026.12.08.03.25.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 03:25:14 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN IE
-Date: Tue,  8 Dec 2026 16:55:10 +0530
-Message-Id: <20261208112510.4039322-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=b1aQk942
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 78788A15A1;
+	Tue, 08 Dec 2026 12:31:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796729521; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=EL0RCnpq45bhnfKIJ+mcbFw1peLhYIrVZ0KlcV06tsc=;
+	b=b1aQk942Oyyq6kF3FFSgl4z5b1uCMea7VD2tAeEY6w6KHeVlQZBduSYvrrhpPJNBSoyBVz
+	4ahzQp8ZP56BrK4YeNCPyAmhgg1QvvDFlkQIROL1P3amzaNnj3HHIlSVSFF7J5XKEx+XsX
+	xgWOyiewpQhsYF5AqplhAJLYwMI0HjaWAana1imNIRrkduhMPebpsi2WX/M51Red/JRlLE
+	g0KxEWRyVVJi+5mUO+RXGn4yUfp2uCYJ4gCkUqIWxgm3MZi7ks03mnfSFl+O0pAteQnstX
+	tjnvAohDZTQqivyl0Pg+vWLYe1M2sEMKeZg2XcJNZl83T54zUnVJO8cDvAClAA==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,103 +53,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 12:31:58 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org, Doug Berger <opendmb@gmail.com>, Broadcom
+ internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>
+Subject: Re: [PATCH net-next v2 2/2] net: bcmgenet: add support for
+ NETIF_F_RXFCS
+In-Reply-To: <20261207180003.1342136-3-florian.fainelli@broadcom.com>
+References: <20261207180003.1342136-1-florian.fainelli@broadcom.com>
+ <20261207180003.1342136-3-florian.fainelli@broadcom.com>
+Message-ID: <cd9d48d311cebb4531502dbe7fa9f696@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes for the mesh
-setup IEs once, but two helpers copy from them: mesh_add_rsn_ie() copies
-the RSN IE and mesh_add_vendor_ies() copies everything from the first
-vendor IE onward.  If the RSN IE comes after a vendor IE, both copy it.
+On 7.12.2026 19:00, Florian Fainelli wrote:
+> Allow the Ethernet FCS to be delivered to the network stack, which is
+> useful for packet capture and for debugging link-level corruption.
+> The feature is off by default and is toggled with "ethtool -K <dev>
+> rx-fcs on|off".
+> 
+> bcmgenet_set_features() now programs CMD_CRC_FWD in UMAC_CMD according
+> to NETIF_F_RXFCS, and keeps RBUF_SKIP_FCS in RBUF_CHK_CTRL in sync so
+> the RX checksum block ignores the forwarded FCS. CMD_CRC_FWD now simply
+> mirrors NETIF_F_RXFCS, so priv->crc_fwd_en and the FCS trimming in
+> bcmgenet_desc_rx() are no longer needed and are removed.
+> 
+> The hardware checksum does not cover the FCS, so it cannot be reported
+> as CHECKSUM_COMPLETE for frames that still carry it. Add an
+> ndo_fix_features callback that clears NETIF_F_RXCSUM while
+> NETIF_F_RXFCS is set, so that "ethtool -k" reports the real state.
+> 
+> Frames already queued in the RX rings were written with the previous
+> setting and cannot be told apart from new ones, so ndo_fix_features
+> also pins NETIF_F_RXFCS to its current value while the interface is
+> running. Other feature changes are not affected. The request is kept in
+> the device's wanted features, and bcmgenet_close() calls
+> netdev_update_features() so that it takes effect once the interface is
+> down. Changing the feature while the interface is down only needs the
+> register update. The open and resume paths re-apply the current
+> features and are not affected.
+> 
+> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> ---
 
-The RSN IE is also copied twice when NL80211_MESH_SETUP_IE is longer
-than 255 bytes, because ifmsh->ie_len is a u8.  If the truncated length
-ends inside an element, ieee80211_ie_split_vendor() returns a position
-past it, the u8 offset in mesh_add_vendor_ies() wraps (256 becomes 0)
-and the whole blob is copied again.  With a 511-byte blob that starts
-with the RSN IE:
+> [...]
 
-  BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon
-  Write of size 479 at addr ffff8880203ac07b by task poc/9462
-   __asan_memcpy (mm/kasan/shadow.c:106)
-   ieee80211_mesh_build_beacon (net/mac80211/mesh.c:1110)
-   ieee80211_start_mesh (net/mac80211/mesh.c:1187)
-   ieee80211_join_mesh (net/mac80211/cfg.c:3636)
-   __cfg80211_join_mesh (net/wireless/mesh.c:214)
-   nl80211_join_mesh (net/wireless/nl80211.c:15923)
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 
-Store the length and the offsets derived from it as size_t, as struct
-mesh_setup does, and only look for the RSN IE before the first vendor
-IE.  Peering frames are built by the same two helpers and get the same
-fix.
-
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
-
-Fixes: 2b5e19677592 ("mac80211: cache mesh beacon")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-v3: fold in "wifi: mac80211: store the mesh IE blob's length without
-truncating it", so this no longer depends on it, and drop the clamp
-(Sashiko review).  New subject.
-v2: https://lore.kernel.org/r/20261125043805.883952-1-piyus@iiitd.ac.in/
-Tested with KASAN on d70570cf8003 (mac80211 as in mainline c3500c5ef648):
-two 511-byte layouts and one with the RSN IE after a vendor IE wrote past
-the beacon in 9 of 9 runs before, v2 in 6 of 6 of the 511-byte ones, this
-patch in 0 of 9; a control ran clean on all three.
-
- net/mac80211/ieee80211_i.h |  2 +-
- net/mac80211/mesh.c        | 12 ++++++++----
- 2 files changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index 7a64aef6890d..e0f1bc0a618f 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -826,7 +826,7 @@ struct ieee80211_if_mesh {
- 	int num_gates;
- 	struct beacon_data __rcu *beacon;
- 	const u8 *ie;
--	u8 ie_len;
-+	size_t ie_len;
- 	enum {
- 		IEEE80211_MESH_SEC_NONE = 0x0,
- 		IEEE80211_MESH_SEC_AUTHED = 0x1,
-diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-index 8f8814125375..5259c27567a9 100644
---- a/net/mac80211/mesh.c
-+++ b/net/mac80211/mesh.c
-@@ -354,7 +354,7 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
- 			struct sk_buff *skb)
- {
- 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
--	u8 offset, len;
-+	size_t offset, len;
- 	const u8 *data;
- 
- 	if (!ifmsh->ie || !ifmsh->ie_len)
-@@ -377,14 +377,18 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
- int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_buff *skb)
- {
- 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
--	u8 len = 0;
-+	size_t prefix, len;
- 	const u8 *data;
- 
- 	if (!ifmsh->ie || !ifmsh->ie_len)
- 		return 0;
- 
--	/* find RSN IE */
--	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
-+	/*
-+	 * Only search before the first vendor IE: mesh_add_vendor_ies()
-+	 * copies everything from that point onward.
-+	 */
-+	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
-+	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
- 	if (!data)
- 		return 0;
- 
--- 
-2.34.1
-
+Thanks
+Nicolai
