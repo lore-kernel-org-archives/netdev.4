@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796697250;
-	b=MgAc+cADzpsriG3tE6vCyHlhfVhEEelzlMylLQZl9Jh++tmaCN1O3NyBSTSA9NO7i/64
-	 bX187CUgi2alvRUHuLB49kcByfYPD95CYHHYYOox5oBJUdTouBMNDCeCAGU57ArboB6/R
-	 tOJM2LFSxUUrGXw2zN+qxzwbP+ce2/zRBHi2pZ8w71gZ/Oq126h+mwgLJNGVfCEgFLesp
-	 TzVxcq3hKD3xsNrmT1vz6T0XOjsFrfCsxIjypxo5jJNGFhW9+ILGuopyRShoBc9nVZqSu
-	 9HIbOTgXCSzaht66Wfu8ucfDAYJnpH1/3D0fAkK4QR+y5H9YdIpx5mhPgRtYqQuPfXQ==
+	b=r6ttBNUoZHmWpCSmiZiovoBAJDHSS+30HvM0X9sEZXMUYPnC6bMIyaeUW7FmwkWMeDPY
+	 xREdzJXdTPE19Zf4XYIFDuTBjUPhc+A5G+24lxi6G8weDZIWv1DiA41Iaaf9fve+1eVDm
+	 eAycxnd3ds5N8GgPZBgTiO1h0pk61nDDJL9SkKkgt/kaCsAxVAoIGzoTHAdQzyTc9/kIS
+	 4//R6ZXZTHQpVy/CoNd7yr6PsL6E6vdipZ0MDzdgFMpHaBPchuGaHLbFhDuo1K7iPXpIM
+	 OASmtsxNe7GHmClSu+UZNXrevNfe0ofsaWzPA6Pp/qiKpJVs2JVxxg0bIgs/7QGkTQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796697250;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rvuYvZMiT3FOhwkjq13Xp0KFD3Kd8LZW9kWTaF1ZgrY=;
-	b=ErE04TVCt19/5OukWucS1FT00zoaVGFBBZcjdNrSTP3ji+cE/eIiwmPH6SYnvh8mvzmc
-	 HtfTSQEYNaV6fRu8OdfTCviUBVkHQWiO8hgS7B3voI9CTsMiPtXnpuUsDwibNr7OmWzLI
-	 Dcv3BNWJkH09EZDU7Iy6uGJAEgIdBSuNhTnDUvTALjFEKvAZEFAcLMK9HM8DB/34o8pAu
-	 86+pH3MzwwFFhycTe9bxCoVydNFGauA2Tj7PyRgovlRTu+0mzIHohV0oFG+QakKvTzMWB
-	 L+CHCxhtwdkT+kAouGDnLLjDDNf+ji6FFbXOdYCdFrMHwHrK0rLhu2tgCa7cMEDUEXg==
+	bh=RCwS2ghDDIE9JePtGKXlbEIZIO74UyxiO7tUptyfZtc=;
+	b=GQf+uzn5eWmsn/dcyKYDI9aFBngZUIJL3o8bBZuXPyWk0+YMydGC/+gffYplWpK7ak0J
+	 7yzwTx8wrsJ3F5EoWQFsqRAxY5oL+rva20RARznE1DWENUSaw1HW5TbVqUEIXY5zFlqK8
+	 cDFZv5W+dCaReeD9EvEDJryHqckIt6js7wax5KbJjiiUcjg1sL5tZyAU6/81GwKZzVAT7
+	 Oe+WEszrSiwFZumeaAfhbU3RkMgJP+zNErnI3IoXqWnK0jAv7pposWlIfk71ZgNFZa9Dh
+	 sYQ5TZCt7AKo6HgtzOqWUSXf68gPajsOySml6DtkFI9taY8VtFcSsBj3YYcsTRFd3YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3yadtrD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E2/yeSx8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4CA606A692
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF31606A682
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3yadtrD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15941F0092B;
-	Tue,  8 Dec 2026 02:34:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2/yeSx8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BC31F00A04;
+	Tue,  8 Dec 2026 02:34:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697249;
-	bh=rvuYvZMiT3FOhwkjq13Xp0KFD3Kd8LZW9kWTaF1ZgrY=;
+	s=k20260515; t=1796697250;
+	bh=RCwS2ghDDIE9JePtGKXlbEIZIO74UyxiO7tUptyfZtc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c3yadtrDniGCo3OmxOhd9g0ZsModVhzswHSWSa1YjIgqQHHlXwKv6zYVXCqB4AzyK
-	 4+Bx3wQ1LP/EOUWGj+HKxXhNNXqjHTYip+7bw4e6cjM5pfF8otJnCY23x00Hub/Y75
-	 Z2n2cGO0QLvmv36gtqpngiLTxXPp6mfLeLFO3nRbkxbjL5Q2UvUcIkXDzzVcOv8p49
-	 fvGITVM+3SjR1jBEZ//LIPk1inbD/FJZMMoAMsB8egsyBO5zw2ZNjgv9ghM6TGaoyq
-	 p8kpL0MwDMtsMXY2h9uEmMKI2VPOUy63hNI1QDWwtXa4hri0V7GQ+OiJFK2mok6WlP
-	 AzfOcJIJeFtlQ==
-Subject: Re: [PATCH net-next v6 6/7] net: dsa: destroy the bridge port before
- the leave on join rollback
+	b=E2/yeSx8iku+PHJHa+7kkADHx7Nzq3Tlp5ufPxFm5QXevSnaOzn457ADXKlgVxjFs
+	 QYO0nzjci9sA8VSciCoJmZP7No3fAT6g6aJR/7vznbOWP1jJU+O/GBP/vbVnuipdop
+	 elmVx/JOe519mI3HAdBDZ6/9XJxXVpaH3wIhuMP3IjN14VlwBTmROCkodTlr8PkYNi
+	 fTbH5uUa4GjwtyVoNnMkhh4AxvuBEjQGcjCsNbpnDO4CHEcttSKBB2aTVS2Ry1z2aR
+	 M/gM+2+U8mT7HMko79uU0gJnlqlO/sqnONzN7E3czBpsOV+sfwSMptQr/0XHLVSASQ
+	 2YSdaaN1Y/IKg==
+Subject: Re: [PATCH net-next v6 7/7] net: dsa: motorcomm: Recompute redirect
+ rules on bridge changes
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  willemb@google.com, horms@kernel.org
-Date: Tue, 08 Dec 2026 02:34:08 +0000
-Message-ID: <179669724854.3148.4408853868458262559@kernel.org>
-In-Reply-To: <20261207022358.37700-7-mmyangfl@gmail.com>
-References: <20261207022358.37700-7-mmyangfl@gmail.com>
-X-sashiko-severity: Low
+Date: Tue, 08 Dec 2026 02:34:09 +0000
+Message-ID: <179669724969.3148.13810341676816472505@kernel.org>
+In-Reply-To: <20261207022358.37700-8-mmyangfl@gmail.com>
+References: <20261207022358.37700-8-mmyangfl@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,137 +64,323 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 3 · Low: 2
 
-- [Low] The patch fixes a real hardware isolation bug, but the commit has
-  no Fixes: tag and does not say what users see.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] dsa_port_bridge_join() can oops through a NULL dereference (or a
-  use-after-free) when switchdev_bridge_port_offload() fails partway…
+- [High] NULL pointer dereference in yt921x_isolation_calc()
+  (drivers/net/dsa/motorcomm/chip.c:1379), reached through the new…
+- [Medium] The new BR_HAIRPIN_MODE/BR_ISOLATED block in
+  yt921x_bridge_flags() (chip.c:1551-1569) looks like two revisions…
+- [Medium] yt921x_acl_refresh() can leave the hardware and the software
+  flag out of sync.
+- [Medium] net: dsa: motorcomm: yt921x_acl_refresh() skips sibling
+  bridge/LAG ports
+- [Low] The comment on yt921x_acl_refresh() (tc.c:1406) says "Return 1 if
+  any skip_sw rules are now invalidated".
+- [Low] Error paths skip the untrap pass and drop the trap-pass result.
 
 --
 
-net: dsa: destroy the bridge port before the leave on join rollback
+net: dsa: motorcomm: Recompute redirect rules on bridge changes
 
-This commit reorders the error rollback in dsa_port_bridge_join() so that
-dsa_port_bridge_destroy() runs before DSA_NOTIFIER_BRIDGE_LEAVE is
-broadcast. Drivers' port_bridge_leave() then see the port as unbridged, as
-they already do on the normal leave path. The JOIN failure path now destroys
-the bridge port directly and returns.
+This commit reloads non-skip_sw redirect ACL rules around bridge join,
+leave and hairpin/isolated flag changes. A trap pass runs before the
+isolation masks are updated and an untrap pass runs after. It also
+exports yt921x_isolation_calc() for the new yt921x_acl_refresh() in tc.c,
+and warns when skip_sw redirect rules get invalidated.
 
-> The join rollback broadcasts DSA_NOTIFIER_BRIDGE_LEAVE before the bridge
-> port is destroyed, so drivers' port_bridge_leave() see the port still
-> bridged, while anywhere else (join / leave) promise the effective
-> configuration is applied before that method is called.
->
-> Mirror the normal leave path and destroy first.
-
-[Severity: Low]
-The code isn't wrong here, but should this have a Fixes: tag and a
-description of what users see?
-
-Before this change, the rollback broadcast DSA_NOTIFIER_BRIDGE_LEAVE while
-dp->bridge was still set. Drivers that rebuild forwarding state from
-dp->bridge inside port_bridge_leave() would keep the rolled-back port in
-the bridge's forwarding domain.
-
-For example, mv88e6xxx_port_bridge_leave() calls mv88e6xxx_bridge_map().
-That function remaps every port where this check is true:
-
-    if (dsa_port_offloads_bridge(dp, &bridge)) {
-
-It also calls mv88e6xxx_port_vlan_map(), which uses dsa_port_bridge_same().
-Both would count the leaving port as a bridge member. After a failed join,
-the standalone port could still forward to and from the other bridge ports
-in hardware.
-
-A failed join is not hard to trigger. dsa_switch_ageing_time() returns
--ERANGE when the bridge ageing_time is outside ds->ageing_time_min/max, and
-switchdev_bridge_port_offload() can also fail.
-
-The LEAVE-before-destroy order in the rollback seems to come from:
-
-Fixes: 5961d6a12c13 ("net: dsa: inherit the actual bridge port flags at join time")
-
-947c8746e2c3 ("net: dsa: assign a bridge number even without TX
-forwarding offload") kept the same order.
-
-The other fixes in this series have Fixes: tags. Without one here, might
-stable backporters miss this patch?
-
-> diff --git a/net/dsa/port.c b/net/dsa/port.c
-> index 54c9709840952..66dba29fade84 100644
-> --- a/net/dsa/port.c
-> +++ b/net/dsa/port.c
+> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+> index 0bc03ead8d36b..d7165de930594 100644
+> --- a/drivers/net/dsa/motorcomm/chip.c
+> +++ b/drivers/net/dsa/motorcomm/chip.c
 
 [ ... ]
 
-> @@ -534,9 +536,11 @@ int dsa_port_bridge_join(struct dsa_port *dp, struct net_device *br,
->  					&dsa_user_switchdev_blocking_notifier);
->  	dsa_flush_workqueue();
->  out_rollback_unbridge:
-> -	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
-> -out_rollback:
-> +	/* Align with dsa_port_bridge_leave(), so that drivers' implementations
-> +	 * always see the port unbridged.
-> +	 */
->  	dsa_port_bridge_destroy(dp, br);
+> @@ -1496,12 +1496,41 @@ yt921x_bridge_join(struct yt921x_priv *priv, int port)
+
+[ ... ]
+
+>  static int
+>  yt921x_bridge_flags(struct yt921x_priv *priv, int port,
+> -		    struct switchdev_brport_flags flags)
+> +		    struct switchdev_brport_flags flags,
+> +		    struct netlink_ext_ack *extack)
+>  {
+>  	u32 mask;
+>  	int res;
+> +	int ret;
+>  
+>  	if (flags.mask & BR_LEARNING) {
+>  		bool learning = flags.val & BR_LEARNING;
+> @@ -1520,9 +1549,23 @@ yt921x_bridge_flags(struct yt921x_priv *priv, int port,
+>  	/* BR_BCAST_FLOOD: we can filter bcast, but cannot trap them */
+>  
+>  	if ((flags.mask & BR_HAIRPIN_MODE) || (flags.mask & BR_ISOLATED)) {
+> -		res = yt921x_isolation_refresh(priv, BIT(port), true);
+> -		if (res)
+> -			return res;
+> +		int res1;
+> +		int res2;
+> +
+> +		res1 = yt921x_acl_refresh(priv, port, false);
+> +
+> +		ret = yt921x_isolation_refresh(priv, BIT(port), true);
+> +		if (!ret) {
+> +			int res2 = yt921x_acl_refresh(priv, port, true);
+> +
+> +			if (!res)
+> +				res = res2;
+> +		}
+> +		if (ret)
+> +			return ret;
+> +
+> +		res2 = yt921x_acl_refresh(priv, port, true);
+> +		yt921x_acl_refresh_extack(priv, port, res1, res2, extack);
+
+[Severity: Medium]
+The trap pass only looks at rules whose srcs or dsts include the port
+being changed. But yt921x_isolation_refresh(priv, BIT(port), true) in
+yt921x_bridge_flags() commits isolation for the whole bridge, because
+yt921x_isolation_calc() widens the mask with bridge_ports_mask. Doesn't
+that break the trap-then-isolate ordering for the other bridge ports?
+
+For a bridged LAG, BR_ISOLATED and BR_HAIRPIN_MODE live on the shared
+bridge port. br_setport() updates p->flags right after it queues the
+deferred SWITCHDEV_ATTR_ID_PORT_BRIDGE_FLAGS. The deferred
+__switchdev_handle_port_attr_set() then calls
+yt921x_dsa_port_bridge_flags() for each lower port in turn.
+
+Take bond0 with P0 and P1, and a non-skip_sw redirect rule from P1
+back to P1 (hairpin being cleared) or from P1 to an isolated port. On
+the call for P0:
+
+  - the trap pass skips that rule, because P0 is in neither srcs nor
+    dsts
+  - the isolation commit right after tightens P1's isolation register
+    from the already updated flags
+
+The rule keeps redirecting in hardware until the call for P1 traps it.
+Matching frames are dropped in between, which is what the comment
+above yt921x_acl_refresh() says the two passes should prevent.
+
+The same window exists without a LAG. If flag updates for two ports of
+one bridge are both queued before the deferred work runs, the first
+call commits the second port's new mask before that port's rules are
+trapped.
+
+yt921x_acl_refresh() already computes isolation_masks for every user
+port. Could the BIT(port) filter just be dropped? Or could it use the
+ports mask that yt921x_isolation_refresh() is about to commit?
+
+[Severity: Medium]
+Is this block left over from an earlier revision? A few things look off.
+
+The untrap pass runs twice: once inside if (!ret) and again after it.
+
+The inner int res2 shadows the outer res2. Its value goes into res, which
+is never read after that. So the result of the untrap pass that actually
+reprograms the hardware is thrown away.
+
+res is only assigned in the BR_LEARNING branch. For a hairpin-only or
+isolated-only change, if (!res) reads an uninitialized variable. Wouldn't
+clang's -Wsometimes-uninitialized flag this?
+
+yt921x_acl_refresh() updates aclrule->sw_assisting before it calls
+yt921x_acl_commit(). If a commit fails in the first untrap pass, the
+second pass skips that rule and returns 0 or 1. Does the failure then
+never reach yt921x_acl_refresh_extack()?
+
+The bridge_join and bridge_leave paths use a simple sequence: res1, then
+the operation, then res2, then extack. Should this one do the same?
+
+>  	}
+>  
+>  	return 0;
+
+[ ... ]
+
+> @@ -1609,13 +1652,25 @@ yt921x_dsa_port_bridge_leave(struct dsa_switch *ds, int port,
+
+[ ... ]
+
+>  	mutex_lock(&priv->reg_lock);
+> +
+> +	res1 = yt921x_acl_refresh(priv, port, false);
+> +
+>  	res = yt921x_bridge_leave(priv, port);
+> +	if (res)
+> +		goto end;
+
+[Severity: Low]
+If yt921x_bridge_leave() fails, the goto end skips the untrap pass and
+also skips the yt921x_acl_refresh_extack() call for res1. Rules that the
+trap pass already switched to FWD_TRAP keep sw_assisting set. Any error
+or skip_sw result in res1 is never reported.
+
+The same thing happens in two other places:
+
+  - yt921x_dsa_port_bridge_join() when yt921x_bridge_join() fails
+  - yt921x_bridge_flags() when yt921x_isolation_refresh() fails and it
+    returns ret directly
+
+In the join case, dsa_port_bridge_join() in net/dsa/port.c does not call
+port_bridge_leave on this rollback. Nothing refreshes those rules, so
+they stay trapped through the CPU until a later refresh touches the same
+port.
+
+Should these error paths still run the untrap pass against the restored
+isolation, and report res1?
+
+> +
+> +	res2 = yt921x_acl_refresh(priv, port, true);
+> +	yt921x_acl_refresh_extack(priv, port, res1, res2, NULL);
+> +
+> +end:
+>  	mutex_unlock(&priv->reg_lock);
+
+[ ... ]
+
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index b4c531ea96641..00c6f5ab02b30 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+> @@ -1394,6 +1394,86 @@ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
+>  	return 0;
+>  }
+>  
+> +/* To ensure no frames are dropped during isolation update, two passes are
+> + * required for refreshing: trap rules (redirect to software) which may be
+> + * blocked by the new mask, then untrap fully offloadable ones after new mask
+> + * is applied.
+> + *
+> + * Only non-skip_sw rules are refreshed: skip_sw rules cannot be degraded,
+> + * port_bridge_leave() cannot be rejected (return value is void), nor can tc be
+> + * told which rule got invalidated.
+> + *
+> + * Return 1 if any skip_sw rules are now invalidated.
+> + */
+
+[Severity: Low]
+The function can also return a negative errno from yt921x_acl_commit().
+Could the comment mention that?
+
+Also, "now invalidated" doesn't seem to match what the code can detect.
+For skip_sw rules, inability is set whenever the rule is blocked under
+the current masks:
+
+	if (!aclrule->sw_assisted) {
+		if (assisting)
+			inability = true;
+		continue;
+	}
+
+No earlier state is kept, so a rule that was already invalid gets
+reported again.
+
+For example, take a skip_sw redirect rule from A to B, installed while
+both ports are bridged. When A leaves the bridge, the warning fires, which
+is correct. After that, every bridge leave or hairpin/isolated change on B
+finds the same rule blocked. yt921x_acl_refresh_extack() then prints
+"Could not reload some redirect rules ..." again for an unrelated event.
+
+Is that intended?
+
+> +int yt921x_acl_refresh(struct yt921x_priv *priv, int port, bool untrap)
+> +{
+> +	u16 isolation_masks[YT921X_PORT_NUM];
+> +	bool inability = false;
+> +	int res;
+> +	int ret;
+> +
+> +	yt921x_isolation_calc(priv, NULL, isolation_masks);
 
 [Severity: High]
-This is a pre-existing issue, but can work items still queued on dsa_owq
-dereference a NULL or freed dp->bridge after this rollback?
+Can this NULL ports_maskp be dereferenced? yt921x_isolation_calc() in
+chip.c starts with:
 
-The code jumps straight to out_rollback_unbridge when
-switchdev_bridge_port_offload() fails. That failure can happen partway
-through FDB replay:
+	struct dsa_switch *ds = &priv->ds;
+	u32 ports_mask = *ports_maskp;
+	...
+	ports_mask = dsa_user_ports(ds);
+	if (ports_maskp)
+		ports_mask &= *ports_maskp;
 
-switchdev_bridge_port_offload()
-  br_switchdev_port_offload()
-    nbp_switchdev_sync_objs()
-      br_switchdev_fdb_replay()
-        dsa_user_fdb_event()
-          dsa_schedule_work(&switchdev_work->work);
+The initializer reads *ports_maskp before the if (ports_maskp) checks.
+This is the first caller that passes NULL. The existing callers,
+yt921x_isolation_calc_port() and yt921x_isolation_refresh(), both pass a
+stack address.
 
-Each replayed entry allocates a work item with GFP_ATOMIC and queues it on
-dsa_owq. If a later allocation fails, the replay returns -ENOMEM.
-nbp_switchdev_sync_objs() passes that error up:
+The call happens before the ACL block loop. It is reached on every bridge
+join, leave and hairpin/isolated change, even with no ACL rules
+installed, and priv->reg_lock is held at that point.
 
-	err = br_switchdev_fdb_replay(br_dev, ctx, true, atomic_nb);
-	if (err && err != -EOPNOTSUPP)
-		return err;
+ports_mask is overwritten by dsa_user_ports() right after. Could the
+initializer just be dropped?
 
-br_switchdev_port_offload() then calls only nbp_switchdev_del(). It does
-not cancel the works that are already queued.
+> +
+> +	ret = 0;
 
-Only out_rollback_unoffload calls dsa_flush_workqueue(). This path goes
-straight to dsa_port_bridge_destroy(), which sets dp->bridge = NULL and may
-kfree() the struct dsa_bridge.
+[ ... ]
 
-The queued works run later, without rtnl:
+> +			entid = YT921X_ACL_ENT_PER_BLK * blkid + i;
+> +
+> +			if (aclrule->sw_assisting != assisting &&
+> +			    assisting != untrap) {
+> +				aclrule->sw_assisting = assisting;
+> +				res = yt921x_acl_commit(priv, entid, 0);
+> +				if (res && !ret)
+> +					ret = res;
+> +			}
 
-dsa_user_switchdev_event_work()
-  dsa_port_bridge_host_fdb_add() / dsa_port_fdb_add() / dsa_port_lag_fdb_add()
-    .bridge = *dp->bridge,
+[Severity: Medium]
+What happens to the rule state if yt921x_acl_commit() fails here?
+sw_assisting is updated before the commit and is not restored on failure.
 
-Would that be a NULL pointer dereference, or a read of the freed
-struct dsa_bridge?
+yt921x_acl_commit() writes several registers in sequence: ACT, BLK_CMD
+modify, BLK_KEEP, ACLn_ENTRY, then BLK_CMD commit. A failure can leave the
+hardware entry in its old state or half-written, while software already
+records the new state.
 
-The normal leave path through dsa_port_pre_bridge_leave() flushes before
-the destroy, and so does out_rollback_unoffload. This patch moves
-dsa_port_bridge_destroy() ahead of the LEAVE broadcast, so pending works now
-have less time to finish while dp->bridge is still valid.
+Later refreshes only commit when aclrule->sw_assisting != assisting, so
+the entry would not be retried until the rule is deleted.
 
-Could dsa_flush_workqueue() move below the out_rollback_unbridge label, so
-that both rollback paths flush before dsa_port_bridge_destroy()?
+The callers also carry on after a trap-pass failure. In
+yt921x_dsa_port_bridge_join(), yt921x_dsa_port_bridge_leave() and
+yt921x_bridge_flags(), a negative res1 is only passed to
+yt921x_acl_refresh_extack() as a message, and the tighter isolation masks
+are committed anyway:
 
-> +	dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info);
->  	return err;
->  }
+	res1 = yt921x_acl_refresh(priv, port, false);
+
+	res = yt921x_bridge_leave(priv, port);
+
+Port isolation is applied after the REDIR decision. Wouldn't a rule whose
+trap commit failed keep redirecting in hardware to a port that isolation
+now blocks, so those frames get dropped? That conflicts with the "no
+frames are dropped during isolation update" goal in the comment above.
+
+A failed untrap commit has the reverse effect: the hardware keeps
+trapping while software thinks the rule redirects.
+
+Should sw_assisting be restored when the commit fails? And where the
+operation can still be rejected, should a trap-pass failure stop the
+isolation update?
+
+> +		}
+> +	}
+> +
+> +	return ret ? ret : inability ? 1 : 0;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207022358.37700-1-mmyangfl%40gmail.com
