@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731519;
-	b=4lCxoaMr+q+DNe6Oi00WWMbqNlSWqVUWUek/IqfNIpD88HWI5kj5CtGdOlkBhXcoTHMZ
-	 EkHtkgV2BgDkF0ZxZfHZu9c/gc9uOIzD0owcstrF2zwAYOZvpwBnP1PFviiXhCfcuoArn
-	 s0T78+eVRAxY8RuFlT/mN+wRkbz9TiK/rol0TaXFKi4DCkFiPuaPe/9stjlx1BW2zHcG4
-	 HKa4UitU9UyW3RbcDDAbGfOvNuaLuaPmKv/EJJuayGOu4uhYUsquEMnK0lHMoZT8yHHyf
-	 9DgNV4cQzXf7jKbOP26Q9+ywsEh55tKK4/5R93ibqYuBbTTCA+F7w09pJiHkcBR7K+Q==
+	t=1796731522;
+	b=rJhIS7drJMUBfMtl8jToapIxsL4FkXbbHtAO06hMuzUhGoD7CeEfJNYlm+kXieDsFk2j
+	 u8r3F9fRTGmHay1U44URAqk9ns9hgKyiuoMPC4MlzkhEagdpKPAo9l/NH6JgnYEb2p8BF
+	 tx5TIJgIW9QxtRvQsYtGyIEr8jxMKqHUwhNzwAc485Lvk4N+vBWeF7Wq0blLV2s7RIMOX
+	 YFfWGcch6HsIBB94mMZ6OPKi2obDR7wUCd+/7KegF55la8nr11g1Si3988M4PczIX4ImA
+	 VJ4pap61dIf5B3a8foSMZx9LZerldtx0zLryRGWy/FDwnCTMXjXWJR7AhcwNJ88IVCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731519;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:Message-Id:Mime-Version:
-	 In-Reply-To:X-Original-From:Content-Transfer-Encoding:Content-Type:
-	 Received:References:X-Lms-Return-Path:To:From:Subject:X-Mailer;
-	bh=MRC5E5pcXcRWOVYrZB+JDmpU/bc6mztsjL2RmMqWV3c=;
-	b=cxY51uI9Dml2GvKsiRtUIUMT05qVEu4xx333oQamaOsNYQ+Jck0lAiXKyZQMx9zH19gF
-	 cRYJnsZ85zKuMrSPZyoJnHTlUaj3rKj9SZgCgwP60Xq5Sk3/Z+/iKnLdzh/R+FDtz4cO1
-	 Y/YwEvaHkn5XTRar3MkLCSXzd7lXPfgjUv46bwuSjiqhaQWlVud6SMg8HEolAaxQK4sA4
-	 kZZHlEY85IDJlJpIrJfbQusP/YXYnCgA/UoXuO+vqOmk+lVtfwVgJa8FPDXfjp7u/q4yP
-	 yldqUjnMMukXiSv35n7gJacsor7YgwBW7a4CD+F1K29RHxYG8IguRFKSsO0g7dU0a1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731522;
+	h=DMARC-Filter:DKIM-Signature:Cc:From:X-Original-From:Date:
+	 Content-Type:References:X-Lms-Return-Path:Content-Transfer-Encoding:
+	 Subject:Mime-Version:X-Mailer:In-Reply-To:To:Message-Id:Received;
+	bh=KlGRU/grrPysg4Go2K9q8Ei5MVO0tGuumH0O5nnDErg=;
+	b=UtOz0TCrsmKtElCyyP3AaFIUr6esV5q8GrtJDzhmKUbRft/gCfcvgt+Fmy6FmuBpS0gs
+	 gJlqk6qrkWRoN+19EZF8omstulPj8t1A116CfW08aN8rPQAWb0bgmlULi1SfYlr1LmArg
+	 XNpcHyQ6R7sOvmIO97SWJmTAu3f0J+KvePIkvO96ijC2yzp399YaKcvUTLNVKtzhRFxBb
+	 R470hdA8W5HWep3Yjc7FzmQEQ+kahwZZ3xBKeUKshGaeoocycr9/eDyF7HQmr6PcgT0ut
+	 RRmdPcmd6YMoQXB7k8BkylYJzcbyw3s9Pv1Iv7J8mAjFBh8mkbJxOUgvIfcFDPi7xeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=yunsilicon.com;
 	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=Gdh+jQb4;
-	arc=none smtp.remote-ip=209.127.231.56
-Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=g4wzogcS;
+	arc=none smtp.remote-ip=209.127.231.48
+Received: from va-2-48.ptr.blmpb.com (va-2-48.ptr.blmpb.com [209.127.231.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A1F606A33F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A1F606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07948606A33F
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07948606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=Gdh+jQb4
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=g4wzogcS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796731513; h=from:subject:
+ s=feishu2403070942; d=yunsilicon.com; t=1796731516; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=MRC5E5pcXcRWOVYrZB+JDmpU/bc6mztsjL2RmMqWV3c=;
- b=Gdh+jQb4BHa/29qmPJCxI5YskFlA1wU0YnaIXpanhyeMOSUT84wWpmeBeXlxQKsgh5FJrj
- nibgc4M5IWw246NVBrjN9APCVrdTuMLqK6LQvSqSTPXp081qr8OBCpZLr77uZBGyZ5seAn
- ktrIA/mfieYkHYmulB9F5p7V5weNsvVO7ocEdZYOhY11P4ID61R1lKFXDhM5HiV2lSrNty
- GCTbTlM1L8XdUl3gt1OvoWlRe9eBSxRUrXU9/DSZaC6lb+RvBCKHJ1Qd84hSQClE2NNE0o
- T8xFBHZNv6tLp0WqGNjOyHP5vD9jREZ3Xf8htwg+7G/yzm3pAexsQjr8GYrdPg==
+ bh=KlGRU/grrPysg4Go2K9q8Ei5MVO0tGuumH0O5nnDErg=;
+ b=g4wzogcSZXt5FWEYQkvnvlMZVUmxLWWQ8qZoKoeDBYKq4A3lXurO82WUfWLCLTc7VQOuOP
+ fYbuuawlD4TZAkyrj0TDThBle+uLOe6ePlISGYc5WaPmwHWad5SylxAp+GicJsi67Q86rW
+ mPMw97WAjy46xgT00RVZbCl3JnItYlGeTobLOLnG5dx83cPFQUQl3mFd+12/XIiRzeCZeb
+ R3tbd7IFYdjSSGY2MRQ0KmfKMMhxu7sulyi77IWfryDfR3WenQqTYqwpV1DiZbM6rldjvH
+ XtoHFOsFaFOaVLEeaGUqVg7pwqa0IRH2nkSuanvZTm1q82zKDbW5Em/nJBdj6w==
 Cc: <weihg@yunsilicon.com>, <netdev@vger.kernel.org>, 
 	<kerneljasonxing@gmail.com>
-Date: Tue, 08 Dec 2026 20:05:11 +0800
-Message-Id: <20261208120509.692010-7-tianx@yunsilicon.com>
+From: "Xin Tian" <tianx@yunsilicon.com>
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+Date: Tue, 08 Dec 2026 20:05:14 +0800
+Content-Type: text/plain; charset=UTF-8
+References: <20261208120454.692010-1-tianx@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b17f27a+ced2ab+vger.kernel.org+tianx@yunsilicon.com>
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH v3 07/11] net/xsc: add the ethernet netdev
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,654 +62,729 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261208120454.692010-1-tianx@yunsilicon.com>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Received: from DESKTOP-TGBQGEC.localdomain ([180.152.18.210]) by smtp.feishu.cn with ESMTPS; Tue, 08 Dec 2026 20:05:11 +0800
-References: <20261208120454.692010-1-tianx@yunsilicon.com>
-X-Lms-Return-Path: <lba+26b17f277+7cf96e+vger.kernel.org+tianx@yunsilicon.com>
 To: "Andrew Lunn" <andrew+netdev@lunn.ch>, 
 	"David S. Miller" <davem@davemloft.net>, 
 	"Eric Dumazet" <edumazet@google.com>, "Jakub Kicinski" <kuba@kernel.org>, 
 	"Paolo Abeni" <pabeni@redhat.com>, "Leon Romanovsky" <leon@kernel.org>, 
 	"Junxian Huang" <huangjunxian6@hisilicon.com>
-From: "Xin Tian" <tianx@yunsilicon.com>
-Subject: [PATCH v3 06/11] net/xsc: add CQ and QP helpers
-X-Mailer: git-send-email 2.25.1
+Message-Id: <20261208120512.692010-8-tianx@yunsilicon.com>
+Received: from DESKTOP-TGBQGEC.localdomain ([180.152.18.210]) by smtp.feishu.cn with ESMTPS; Tue, 08 Dec 2026 20:05:13 +0800
 
-The data path needs completion and queue-pair objects that the firmware
-allocates on request and that raise their own completion and error
-events. Provide their lifecycle and the event dispatch.
+Register the ethernet interface: bind the auxiliary device, read the MAC
+address from the firmware, program the MTU, and wire up open/close.
+
+ndo_start_xmit only drops frames, so the interface is safe to bring up
+before a data path exists.
 
 Signed-off-by: Xin Tian <tianx@yunsilicon.com>
 ---
- .../ethernet/yunsilicon/xsc/common/xsc_core.h |  69 +++++++
+ drivers/net/ethernet/yunsilicon/Kconfig       |   1 +
+ drivers/net/ethernet/yunsilicon/Makefile      |   1 +
+ .../ethernet/yunsilicon/xsc/common/xsc_core.h |  35 +++
+ .../net/ethernet/yunsilicon/xsc/net/Kconfig   |  16 ++
+ .../net/ethernet/yunsilicon/xsc/net/Makefile  |   9 +
+ .../net/ethernet/yunsilicon/xsc/net/main.c    | 270 ++++++++++++++++++
+ .../net/ethernet/yunsilicon/xsc/net/xsc_eth.h |  29 ++
+ .../yunsilicon/xsc/net/xsc_eth_common.h       |  29 ++
+ .../net/ethernet/yunsilicon/xsc/pci/Kconfig   |   1 +
  .../net/ethernet/yunsilicon/xsc/pci/Makefile  |   2 +-
- drivers/net/ethernet/yunsilicon/xsc/pci/cq.c  | 130 +++++++++++++
- drivers/net/ethernet/yunsilicon/xsc/pci/cq.h  |  13 ++
- drivers/net/ethernet/yunsilicon/xsc/pci/eq.c  |  83 ++++++++
- .../net/ethernet/yunsilicon/xsc/pci/main.c    |   5 +
- drivers/net/ethernet/yunsilicon/xsc/pci/qp.c  | 181 ++++++++++++++++++
- drivers/net/ethernet/yunsilicon/xsc/pci/qp.h  |  14 ++
- 8 files changed, 496 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/cq.c
- create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/cq.h
- create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/qp.c
- create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/qp.h
+ .../net/ethernet/yunsilicon/xsc/pci/adev.c    | 129 +++++++++
+ .../net/ethernet/yunsilicon/xsc/pci/adev.h    |  14 +
+ .../net/ethernet/yunsilicon/xsc/pci/main.c    |  10 +
+ 13 files changed, 545 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/net/Kconfig
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/net/Makefile
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/net/main.c
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth.h
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_common.h
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/adev.c
+ create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/adev.h
 
+diff --git a/drivers/net/ethernet/yunsilicon/Kconfig b/drivers/net/ethernet/yunsilicon/Kconfig
+index ffdfdf4bf..231661a4a 100644
+--- a/drivers/net/ethernet/yunsilicon/Kconfig
++++ b/drivers/net/ethernet/yunsilicon/Kconfig
+@@ -22,5 +22,6 @@ config NET_VENDOR_YUNSILICON
+ if NET_VENDOR_YUNSILICON
+ 
+ source "drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig"
++source "drivers/net/ethernet/yunsilicon/xsc/net/Kconfig"
+ 
+ endif # NET_VENDOR_YUNSILICON
+diff --git a/drivers/net/ethernet/yunsilicon/Makefile b/drivers/net/ethernet/yunsilicon/Makefile
+index b2924ccaf..54a3122fe 100644
+--- a/drivers/net/ethernet/yunsilicon/Makefile
++++ b/drivers/net/ethernet/yunsilicon/Makefile
+@@ -6,3 +6,4 @@
+ #
+ 
+ obj-$(CONFIG_YUNSILICON_XSC_PCI) += xsc/pci/
++obj-$(CONFIG_YUNSILICON_XSC_ETH) += xsc/net/
 diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-index 6a7a9bf15..8d2eda622 100644
+index 8d2eda622..56e8c9465 100644
 --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
 +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-@@ -8,10 +8,14 @@
+@@ -7,6 +7,7 @@
+ #define __XSC_CORE_H
  
  #include <linux/pci.h>
++#include <linux/auxiliary_bus.h>
  #include <linux/bitfield.h>
-+#include <linux/completion.h>
+ #include <linux/completion.h>
  #include <linux/interrupt.h>
- #include <linux/list.h>
-+#include <linux/radix-tree.h>
- #include <linux/workqueue.h>
- 
-+#include "common/xsc_cmd.h"
-+
- #define XSC_PCI_VENDOR_ID		0x1f67
- 
- #define XSC_MC_PF_DEV_ID		0x1011
-@@ -81,6 +85,49 @@ struct xsc_irq_info {
- 	char			name[XSC_MAX_IRQ_NAME];
+@@ -44,6 +45,20 @@ enum {
+ 	XSC_MAX_IRQ_NAME	= 32
  };
  
-+enum xsc_event {
-+	XSC_EVENT_TYPE_COMP			= 0x0,
-+	XSC_EVENT_TYPE_CQ_ERROR			= 0x04,
-+	XSC_EVENT_TYPE_WQ_CATAS_ERROR		= 0x05,
-+	XSC_EVENT_TYPE_INTERNAL_ERROR		= 0x08,
-+	XSC_EVENT_TYPE_WQ_INVAL_REQ_ERROR	= 0x10,
-+	XSC_EVENT_TYPE_WQ_ACCESS_ERROR		= 0x11,
++/* adev */
++#define XSC_PCI_DRV_NAME "xsc_pci"
++#define XSC_ETH_ADEV_NAME "eth"
++
++enum xsc_adev_idx {
++	XSC_ADEV_IDX_ETH,
++	XSC_ADEV_IDX_MAX,
 +};
 +
-+/* qp */
-+struct xsc_core_qp {
-+	void			(*event)(struct xsc_core_qp *qp, int type);
-+	u32			qpn;
-+	atomic_t		refcount;
-+	struct completion	free;
-+	u16			eth_queue_type;
-+};
-+
-+struct xsc_qp_table {
-+	/* protect radix tree */
-+	spinlock_t		lock;
-+	struct radix_tree_root	tree;
-+};
-+
-+/* cq */
-+struct xsc_core_cq {
-+	u32			cqn;
++struct xsc_adev {
++	struct auxiliary_device	adev;
 +	struct xsc_core_device	*xdev;
-+	atomic_t		refcount;
-+	struct completion	free;
-+	unsigned int		vector;
-+	unsigned int		irqn;
-+	void			(*comp)(struct xsc_core_cq *cq);
-+	void			(*event)(struct xsc_core_cq *cq,
-+					 enum xsc_event);
 +};
 +
-+struct xsc_cq_table {
-+	/* protect radix tree */
-+	spinlock_t		lock;
-+	struct radix_tree_root	tree;
-+};
-+
- struct xsc_cmd;
- 
- struct xsc_core_device {
-@@ -104,6 +151,8 @@ struct xsc_core_device {
- 	struct xsc_caps		caps;
- 	struct xsc_cmd		*cmd;
- 	struct xsc_eq_table	eq_table;
-+	struct xsc_qp_table	qp_table;
-+	struct xsc_cq_table	cq_table;
- 	struct xsc_irq_info	*irq_info;
+ /* alloc */
+ struct xsc_buf_list {
+ 	void			*buf;
+@@ -59,6 +74,23 @@ struct xsc_buf {
+ 	unsigned long		size;
  };
  
-@@ -125,6 +174,26 @@ void xsc_clear_cmdq_err_status(struct xsc_core_device *xdev, u32 status);
- int xsc_core_vector2eqn(struct xsc_core_device *xdev, int vector, u32 *eqn,
- 			unsigned int *irqn);
- 
-+/* cq/qp resource */
-+int xsc_core_create_resource_common(struct xsc_core_device *xdev,
-+				    struct xsc_core_qp *qp);
-+void xsc_core_destroy_resource_common(struct xsc_core_device *xdev,
-+				      struct xsc_core_qp *qp);
-+int xsc_core_eth_create_qp(struct xsc_core_device *xdev,
-+			   struct xsc_create_qp_mbox_in *in,
-+			   int insize, u32 *p_qpn);
-+int xsc_core_eth_modify_qp_status(struct xsc_core_device *xdev,
-+				  u32 qpn, u16 opcode);
-+int xsc_core_eth_destroy_qp(struct xsc_core_device *xdev, u32 qpn);
-+int xsc_core_eth_modify_raw_qp(struct xsc_core_device *xdev,
-+			       struct xsc_modify_raw_qp_mbox_in *in);
-+int xsc_core_eth_create_cq(struct xsc_core_device *xdev,
-+			   struct xsc_core_cq *xcq,
-+			   struct xsc_create_cq_mbox_in *in,
-+			   int insize);
-+int xsc_core_eth_destroy_cq(struct xsc_core_device *xdev,
-+			    struct xsc_core_cq *xcq);
++struct xsc_frag_buf {
++	struct xsc_buf_list	*frags;
++	unsigned long		npages;
++	unsigned long		size;
++	u8			page_shift;
++};
 +
- /*
-  * Link event callback registration. The events are dispatched from the PCI
-  * layer's own workqueue; unregister detaches the callback and waits for one
++struct xsc_frag_buf_ctrl {
++	struct xsc_buf_list	*frags;
++	u32			sz_m1;
++	u16			frag_sz_m1;
++	u16			strides_offset;
++	u8			log_sz;
++	u8			log_stride;
++	u8			log_frag_strides;
++};
++
+ /* eq */
+ struct xsc_eq {
+ 	struct xsc_core_device	*dev;
+@@ -133,6 +165,9 @@ struct xsc_cmd;
+ struct xsc_core_device {
+ 	struct pci_dev		*pdev;
+ 	struct device		*device;
++	int			adev_id;
++	struct xsc_adev		**xsc_adev_list;
++	void			*eth_priv;
+ 
+ 	/* async event plumbing, owned by the PCI layer */
+ 	struct work_struct	event_work;
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig b/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig
+new file mode 100644
+index 000000000..43ff988e4
+--- /dev/null
++++ b/drivers/net/ethernet/yunsilicon/xsc/net/Kconfig
+@@ -0,0 +1,16 @@
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++# All rights reserved.
++# Yunsilicon driver configuration
++#
++
++config YUNSILICON_XSC_ETH
++	tristate "Yunsilicon XSC ethernet driver"
++	depends on YUNSILICON_XSC_PCI
++	depends on NET
++	help
++	  This driver provides ethernet support for
++	  Yunsilicon XSC devices.
++
++	  To compile this driver as a module, choose M here. The module
++	  will be called xsc_eth.
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/Makefile b/drivers/net/ethernet/yunsilicon/xsc/net/Makefile
+new file mode 100644
+index 000000000..db289d974
+--- /dev/null
++++ b/drivers/net/ethernet/yunsilicon/xsc/net/Makefile
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: GPL-2.0
++# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++# All rights reserved.
++
++ccflags-y += -I$(srctree)/drivers/net/ethernet/yunsilicon/xsc
++
++obj-$(CONFIG_YUNSILICON_XSC_ETH) += xsc_eth.o
++
++xsc_eth-y := main.o
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/main.c b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+new file mode 100644
+index 000000000..e9033f35d
+--- /dev/null
++++ b/drivers/net/ethernet/yunsilicon/xsc/net/main.c
+@@ -0,0 +1,270 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++ * All rights reserved.
++ */
++
++#include <linux/netdevice.h>
++#include <linux/etherdevice.h>
++#include <linux/auxiliary_bus.h>
++#include <linux/irq.h>
++
++#include "common/xsc_core.h"
++#include "common/xsc_cmd.h"
++#include "xsc_eth_common.h"
++#include "xsc_eth.h"
++
++static void xsc_eth_build_nic_params(struct xsc_adapter *adapter)
++{
++	struct xsc_eth_params *params = &adapter->nic_param;
++
++	params->mtu = ETH_DATA_LEN;
++}
++
++static void xsc_eth_netdev_init(struct xsc_adapter *adapter)
++{
++	netif_carrier_off(adapter->netdev);
++}
++
++static void xsc_set_port_admin_status(struct xsc_adapter *adapter,
++				      enum xsc_port_status status)
++{
++	struct xsc_event_set_port_admin_status_mbox_out out;
++	struct xsc_event_set_port_admin_status_mbox_in in = {};
++	int err;
++
++	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_SET_PORT_ADMIN_STATUS);
++	in.status = cpu_to_be16(status);
++
++	err = xsc_cmd_exec(adapter->xdev, &in, sizeof(in), &out, sizeof(out));
++	if (err)
++		netdev_err(adapter->netdev,
++			   "failed to set port admin status %s, err=%d\n",
++			   status == XSC_PORT_UP ? "up" : "down", err);
++}
++
++static int xsc_eth_open(struct net_device *netdev)
++{
++	struct xsc_adapter *adapter = netdev_priv(netdev);
++
++	adapter->opened = true;
++
++	xsc_set_port_admin_status(adapter, XSC_PORT_UP);
++
++	return 0;
++}
++
++static int xsc_eth_close(struct net_device *netdev)
++{
++	struct xsc_adapter *adapter = netdev_priv(netdev);
++
++	adapter->opened = false;
++
++	netif_carrier_off(adapter->netdev);
++
++	xsc_set_port_admin_status(adapter, XSC_PORT_DOWN);
++
++	return 0;
++}
++
++static int xsc_eth_set_hw_mtu(struct xsc_core_device *xdev,
++			      u16 mtu, u16 rx_buf_sz)
++{
++	struct xsc_set_mtu_mbox_out out;
++	struct xsc_set_mtu_mbox_in in;
++	int err;
++
++	memset(&in, 0, sizeof(struct xsc_set_mtu_mbox_in));
++	memset(&out, 0, sizeof(struct xsc_set_mtu_mbox_out));
++
++	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_SET_MTU);
++	in.mtu = cpu_to_be16(mtu);
++	in.rx_buf_sz_min = cpu_to_be16(rx_buf_sz);
++	in.mac_port = xdev->mac_port;
++
++	err = xsc_cmd_exec(xdev, &in, sizeof(struct xsc_set_mtu_mbox_in), &out,
++			   sizeof(struct xsc_set_mtu_mbox_out));
++	if (err) {
++		netdev_err(xsc_dev_to_netdev(xdev),
++			   "failed to set hw_mtu=%u rx_buf_sz=%u, err=%d, status=%d\n",
++			   mtu, rx_buf_sz, err, out.hdr.status);
++		return err;
++	}
++
++	return 0;
++}
++
++static netdev_tx_t xsc_eth_xmit_stub(struct sk_buff *skb,
++				     struct net_device *netdev)
++{
++	dev_kfree_skb(skb);
++	return NETDEV_TX_OK;
++}
++
++static const struct net_device_ops xsc_netdev_ops = {
++	.ndo_open		= xsc_eth_open,
++	.ndo_stop		= xsc_eth_close,
++	.ndo_start_xmit		= xsc_eth_xmit_stub,
++};
++
++static void xsc_eth_build_nic_netdev(struct xsc_adapter *adapter)
++{
++	struct net_device *netdev = adapter->netdev;
++
++	netdev->netdev_ops = &xsc_netdev_ops;
++
++	netdev->min_mtu = ETH_DATA_LEN;
++	netdev->max_mtu = ETH_DATA_LEN;
++	netdev->mtu = ETH_DATA_LEN;
++}
++
++static int xsc_eth_nic_init(struct xsc_adapter *adapter)
++{
++	xsc_eth_build_nic_params(adapter);
++	xsc_eth_netdev_init(adapter);
++	xsc_eth_build_nic_netdev(adapter);
++
++	return 0;
++}
++
++static int xsc_eth_get_mac(struct xsc_core_device *xdev, u8 *mac)
++{
++	struct xsc_query_eth_mac_mbox_out *out;
++	struct xsc_query_eth_mac_mbox_in in;
++	int err;
++
++	out = kzalloc_obj(*out, GFP_KERNEL);
++	if (!out)
++		return -ENOMEM;
++
++	memset(&in, 0, sizeof(in));
++	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_QUERY_ETH_MAC);
++
++	err = xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
++	if (err || out->hdr.status) {
++		netdev_warn(xsc_dev_to_netdev(xdev),
++			    "get mac failed! err=%d, out.status=%u\n",
++			    err, out->hdr.status);
++		err = -ENOEXEC;
++		goto exit;
++	}
++
++	ether_addr_copy(mac, out->mac);
++	netdev_dbg(xsc_dev_to_netdev(xdev),
++		   "get mac %02x:%02x:%02x:%02x:%02x:%02x\n",
++		   mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
++
++exit:
++	kfree(out);
++	return err;
++}
++
++static void xsc_eth_l2_addr_init(struct xsc_adapter *adapter)
++{
++	struct net_device *netdev = adapter->netdev;
++	u8 mac[ETH_ALEN] __aligned(2) = {0};
++	int ret = 0;
++
++	ret = xsc_eth_get_mac(adapter->xdev, mac);
++	if (ret) {
++		netdev_warn(netdev, "get mac failed %d, generate random mac...",
++			    ret);
++		eth_random_addr(mac);
++		netdev->addr_assign_type = NET_ADDR_RANDOM;
++	} else if (!is_valid_ether_addr(mac)) {
++		netdev_warn(netdev, "invalid mac %pM from firmware, generate random mac...\n",
++			    mac);
++		eth_random_addr(mac);
++		netdev->addr_assign_type = NET_ADDR_RANDOM;
++	} else {
++		netdev->addr_assign_type = NET_ADDR_PERM;
++	}
++	eth_hw_addr_set(netdev, mac);
++}
++
++static int xsc_eth_nic_enable(struct xsc_adapter *adapter)
++{
++	struct xsc_core_device *xdev = adapter->xdev;
++
++	xsc_eth_l2_addr_init(adapter);
++
++	return xsc_eth_set_hw_mtu(xdev, XSC_SW2HW_MTU(adapter->nic_param.mtu),
++				  XSC_SW2HW_RX_PKT_LEN(adapter->nic_param.mtu));
++}
++
++static int xsc_eth_probe(struct auxiliary_device *adev,
++			 const struct auxiliary_device_id *adev_id)
++{
++	struct xsc_adev *xsc_adev = container_of(adev, struct xsc_adev, adev);
++	struct xsc_core_device *xdev = xsc_adev->xdev;
++	struct xsc_adapter *adapter;
++	struct net_device *netdev;
++	int err;
++
++	netdev = alloc_etherdev(sizeof(struct xsc_adapter));
++	if (!netdev)
++		return -ENOMEM;
++
++	netdev->dev.parent = &xdev->pdev->dev;
++	adapter = netdev_priv(netdev);
++	adapter->netdev = netdev;
++	adapter->pdev = xdev->pdev;
++	adapter->dev = &adapter->pdev->dev;
++	adapter->xdev = xdev;
++	xdev->eth_priv = adapter;
++
++	err = xsc_eth_nic_init(adapter);
++	if (err) {
++		netdev_err(netdev, "xsc_eth_nic_init failed, err=%d\n", err);
++		goto err_free_netdev;
++	}
++
++	err = xsc_eth_nic_enable(adapter);
++	if (err) {
++		netdev_err(netdev, "xsc_eth_nic_enable failed, err=%d\n", err);
++		goto err_free_netdev;
++	}
++
++	err = register_netdev(netdev);
++	if (err) {
++		netdev_err(netdev, "register_netdev failed, err=%d\n", err);
++		goto err_free_netdev;
++	}
++
++	return 0;
++
++err_free_netdev:
++	xdev->eth_priv = NULL;
++	free_netdev(netdev);
++
++	return err;
++}
++
++static void xsc_eth_remove(struct auxiliary_device *adev)
++{
++	struct xsc_adev *xsc_adev = container_of(adev, struct xsc_adev, adev);
++	struct xsc_core_device *xdev = xsc_adev->xdev;
++	struct xsc_adapter *adapter = xdev->eth_priv;
++
++	unregister_netdev(adapter->netdev);
++
++	free_netdev(adapter->netdev);
++
++	xdev->eth_priv = NULL;
++}
++
++static const struct auxiliary_device_id xsc_eth_id_table[] = {
++	{ .name = XSC_PCI_DRV_NAME "." XSC_ETH_ADEV_NAME },
++	{},
++};
++MODULE_DEVICE_TABLE(auxiliary, xsc_eth_id_table);
++
++static struct auxiliary_driver xsc_eth_driver = {
++	.name = "eth",
++	.probe = xsc_eth_probe,
++	.remove = xsc_eth_remove,
++	.id_table = xsc_eth_id_table,
++};
++module_auxiliary_driver(xsc_eth_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Yunsilicon XSC ethernet driver");
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth.h b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth.h
+new file mode 100644
+index 000000000..6b3a115ab
+--- /dev/null
++++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth.h
+@@ -0,0 +1,29 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++ * All rights reserved.
++ */
++
++#ifndef __XSC_ETH_H
++#define __XSC_ETH_H
++
++#include "common/xsc_core.h"
++#include "xsc_eth_common.h"
++
++struct xsc_adapter {
++	struct net_device	*netdev;
++	struct pci_dev		*pdev;
++	struct device		*dev;
++	struct xsc_core_device	*xdev;
++
++	struct xsc_eth_params	nic_param;
++
++	/* true between ndo_open and ndo_stop */
++	bool			opened;
++};
++
++static inline struct net_device *xsc_dev_to_netdev(struct xsc_core_device *xdev)
++{
++	return ((struct xsc_adapter *)xdev->eth_priv)->netdev;
++}
++
++#endif /* __XSC_ETH_H */
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_common.h b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_common.h
+new file mode 100644
+index 000000000..bad6cadc2
+--- /dev/null
++++ b/drivers/net/ethernet/yunsilicon/xsc/net/xsc_eth_common.h
+@@ -0,0 +1,29 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++ * All rights reserved.
++ */
++
++#ifndef __XSC_ETH_COMMON_H
++#define __XSC_ETH_COMMON_H
++
++#include <linux/netdevice.h>
++#include <linux/if_vlan.h>
++
++#define XSC_SW2HW_MTU(mtu)	((mtu) + ETH_HLEN + VLAN_HLEN * 2 + ETH_FCS_LEN)
++#define XSC_ETH_RX_MAX_HEAD_ROOM	256
++#define XSC_SW2HW_RX_PKT_LEN(mtu)	\
++	((mtu) + ETH_HLEN + XSC_ETH_RX_MAX_HEAD_ROOM)
++
++enum xsc_port_status {
++	XSC_PORT_DOWN      = 0,
++	XSC_PORT_UP        = 1,
++};
++
++struct xsc_eth_params {
++	u32	mtu;
++	u32	sq_size;
++	u32	rq_size;
++};
++
++#endif
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig b/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig
+index a27a37b3a..a78096c50 100644
+--- a/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig
++++ b/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig
+@@ -8,6 +8,7 @@ config YUNSILICON_XSC_PCI
+ 	tristate "Yunsilicon XSC PCI driver"
+ 	depends on PCI
+ 	depends on NET
++	select AUXILIARY_BUS
+ 	help
+ 	  This driver provides the PCI core for Yunsilicon XSC
+ 	  ethernet devices.
 diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile b/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
-index 7a32e0320..552cd5f46 100644
+index 552cd5f46..9cdc31f9d 100644
 --- a/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
 +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
 @@ -6,4 +6,4 @@ ccflags-y += -I$(srctree)/drivers/net/ethernet/yunsilicon/xsc
  
  obj-$(CONFIG_YUNSILICON_XSC_PCI) += xsc_pci.o
  
--xsc_pci-y := main.o cmd.o eq.o pci_irq.o alloc.o doorbell.o
-+xsc_pci-y := main.o cmd.o eq.o cq.o qp.o pci_irq.o alloc.o doorbell.o
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c
+-xsc_pci-y := main.o cmd.o eq.o cq.o qp.o pci_irq.o alloc.o doorbell.o
++xsc_pci-y := main.o adev.o cmd.o eq.o cq.o qp.o pci_irq.o alloc.o doorbell.o
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c
 new file mode 100644
-index 000000000..39e1967a3
+index 000000000..c3122a3ba
 --- /dev/null
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.c
-@@ -0,0 +1,130 @@
++++ b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.c
+@@ -0,0 +1,129 @@
 +// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
++/*
++ * Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
 + * All rights reserved.
 + */
 +
-+#include <linux/export.h>
++#include <linux/auxiliary_bus.h>
++#include <linux/idr.h>
 +
-+#include "common/xsc_core.h"
-+#include "common/xsc_cmd.h"
-+#include "cq.h"
++#include "adev.h"
 +
-+void xsc_init_cq_table(struct xsc_core_device *xdev)
++static DEFINE_IDA(xsc_adev_ida);
++
++static const char * const xsc_adev_name[] = {
++	[XSC_ADEV_IDX_ETH] = XSC_ETH_ADEV_NAME,
++};
++
++static void xsc_release_adev(struct device *dev)
 +{
-+	struct xsc_cq_table *table = &xdev->cq_table;
++	struct xsc_adev *xsc_adev =
++		container_of(dev, struct xsc_adev, adev.dev);
 +
-+	spin_lock_init(&table->lock);
-+	INIT_RADIX_TREE(&table->tree, GFP_ATOMIC);
++	kfree(xsc_adev);
 +}
 +
-+static int xsc_create_cq(struct xsc_core_device *xdev, u32 *p_cqn,
-+			 struct xsc_create_cq_mbox_in *in, int insize)
++static int xsc_adev_add(struct xsc_core_device *xdev, int idx)
 +{
-+	struct xsc_create_cq_mbox_out out;
++	struct auxiliary_device	*adev;
++	struct xsc_adev *xsc_adev;
 +	int ret;
 +
-+	memset(&out, 0, sizeof(out));
-+	in->hdr.opcode = cpu_to_be16(XSC_CMD_OP_CREATE_CQ);
-+	ret = xsc_cmd_exec(xdev, in, insize, &out, sizeof(out));
++	if (!xdev->xsc_adev_list)
++		return -ENODEV;
++
++	if (xdev->xsc_adev_list[idx])
++		return 0;
++
++	xsc_adev = kzalloc_obj(*xsc_adev, GFP_KERNEL);
++	if (!xsc_adev)
++		return -ENOMEM;
++
++	adev = &xsc_adev->adev;
++	adev->name = xsc_adev_name[idx];
++	adev->id = xdev->adev_id;
++	adev->dev.parent = &xdev->pdev->dev;
++	adev->dev.release = xsc_release_adev;
++	xsc_adev->xdev = xdev;
++
++	ret = auxiliary_device_init(adev);
 +	if (ret) {
-+		pci_err(xdev->pdev, "failed to create cq, err=%d out.status=%u\n",
-+			ret, out.hdr.status);
++		kfree(xsc_adev);
 +		return ret;
 +	}
 +
-+	*p_cqn = be32_to_cpu(out.cqn) & 0xffffff;
++	ret = auxiliary_device_add(adev);
++	if (ret) {
++		auxiliary_device_uninit(adev);
++		return ret;
++	}
++
++	xdev->xsc_adev_list[idx] = xsc_adev;
++
 +	return 0;
 +}
 +
-+static int xsc_destroy_cq(struct xsc_core_device *xdev, u32 cqn)
++static void xsc_adev_del(struct xsc_core_device *xdev, int idx)
 +{
-+	struct xsc_destroy_cq_mbox_out out;
-+	struct xsc_destroy_cq_mbox_in in;
++	struct xsc_adev *xsc_adev;
++	struct auxiliary_device *adev;
 +
-+	memset(&in, 0, sizeof(in));
-+	memset(&out, 0, sizeof(out));
-+	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_DESTROY_CQ);
-+	in.cqn = cpu_to_be32(cqn);
++	if (!xdev->xsc_adev_list)
++		return;
 +
-+	return xsc_cmd_exec(xdev, &in, sizeof(in), &out, sizeof(out));
++	xsc_adev = xdev->xsc_adev_list[idx];
++	if (!xsc_adev)
++		return;
++
++	xdev->xsc_adev_list[idx] = NULL;
++
++	adev = &xsc_adev->adev;
++	auxiliary_device_delete(adev);
++	auxiliary_device_uninit(adev);
 +}
 +
-+int xsc_core_eth_create_cq(struct xsc_core_device *xdev,
-+			   struct xsc_core_cq *xcq,
-+			   struct xsc_create_cq_mbox_in *in,
-+			   int insize)
++int xsc_adev_init(struct xsc_core_device *xdev)
 +{
-+	struct xsc_cq_table *table = &xdev->cq_table;
-+	u32 cqn;
++	struct xsc_adev **xsc_adev_list;
++	int adev_id;
 +	int ret;
-+	int err;
 +
-+	ret = xsc_create_cq(xdev, &cqn, in, insize);
-+	if (ret) {
-+		pci_err(xdev->pdev, "xsc_create_cq failed, err=%d\n", ret);
-+		return ret;
++	xsc_adev_list = kcalloc(XSC_ADEV_IDX_MAX,
++				sizeof(struct xsc_adev *),
++				GFP_KERNEL);
++	if (!xsc_adev_list)
++		return -ENOMEM;
++	xdev->xsc_adev_list = xsc_adev_list;
++
++	adev_id = ida_alloc(&xsc_adev_ida, GFP_KERNEL);
++	if (adev_id < 0) {
++		ret = adev_id;
++		goto err_free_adev_list;
 +	}
-+	xcq->cqn = cqn;
-+	xcq->xdev = xdev;
-+	atomic_set(&xcq->refcount, 1);
-+	init_completion(&xcq->free);
++	xdev->adev_id = adev_id;
 +
-+	spin_lock_irq(&table->lock);
-+	ret = radix_tree_insert(&table->tree, xcq->cqn, xcq);
-+	spin_unlock_irq(&table->lock);
++	ret = xsc_adev_add(xdev, XSC_ADEV_IDX_ETH);
 +	if (ret)
-+		goto err_insert_cq;
++		goto err_dalloc_adev_id;
++
 +	return 0;
 +
-+err_insert_cq:
-+	err = xsc_destroy_cq(xdev, cqn);
-+	if (err)
-+		pci_err(xdev->pdev, "failed to destroy cqn=%u, err=%d\n",
-+			xcq->cqn, err);
++err_dalloc_adev_id:
++	ida_free(&xsc_adev_ida, xdev->adev_id);
++err_free_adev_list:
++	kfree(xsc_adev_list);
++	xdev->xsc_adev_list = NULL;
++
 +	return ret;
 +}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_create_cq);
 +
-+int xsc_core_eth_destroy_cq(struct xsc_core_device *xdev,
-+			    struct xsc_core_cq *xcq)
++void xsc_adev_uninit(struct xsc_core_device *xdev)
 +{
-+	struct xsc_cq_table *table = &xdev->cq_table;
-+	struct xsc_core_cq *tmp;
-+	int err;
++	if (!xdev->xsc_adev_list)
++		return;
 +
-+	spin_lock_irq(&table->lock);
-+	tmp = radix_tree_delete(&table->tree, xcq->cqn);
-+	spin_unlock_irq(&table->lock);
-+	if (!tmp) {
-+		err = -ENOENT;
-+		goto err_delete_cq;
-+	}
-+
-+	if (tmp != xcq) {
-+		err = -EINVAL;
-+		goto err_delete_cq;
-+	}
-+
-+	/* xsc_cq_completion() looks the cq up and takes its reference
-+	 * inside the RCU read-side section; synchronize_rcu() waits that
-+	 * out before the tree reference is dropped so it never touches a
-+	 * freed cq. xsc_eq_cq_event() serializes via table->lock instead;
-+	 * any use past those sections is protected by refcount/free.
-+	 */
-+	synchronize_rcu();
-+
-+	err = xsc_destroy_cq(xdev, xcq->cqn);
-+	if (err)
-+		pci_err(xdev->pdev, "failed to destroy cqn=%u, err=%d\n",
-+			xcq->cqn, err);
-+
-+	if (atomic_dec_and_test(&xcq->refcount))
-+		complete(&xcq->free);
-+	wait_for_completion(&xcq->free);
-+	return err;
-+err_delete_cq:
-+	pci_err(xdev->pdev, "cqn=%u not found in tree, err=%d\n",
-+		xcq->cqn, err);
-+	return err;
++	xsc_adev_del(xdev, XSC_ADEV_IDX_ETH);
++	ida_free(&xsc_adev_ida, xdev->adev_id);
++	kfree(xdev->xsc_adev_list);
++	xdev->xsc_adev_list = NULL;
 +}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_destroy_cq);
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/cq.h b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.h
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/adev.h b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.h
 new file mode 100644
-index 000000000..46ad9cb52
+index 000000000..d5c2c940e
 --- /dev/null
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/cq.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-+ * All rights reserved.
-+ */
-+
-+#ifndef __XSC_CQ_H
-+#define __XSC_CQ_H
-+
-+#include "common/xsc_core.h"
-+
-+void xsc_init_cq_table(struct xsc_core_device *xdev);
-+
-+#endif /* __XSC_CQ_H */
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c b/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-index 720523996..236e9d227 100644
---- a/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/eq.c
-@@ -12,7 +12,9 @@
- #include "common/xsc_cmd.h"
- #include "common/xsc_core.h"
- #include "alloc.h"
-+#include "cq.h"
- #include "eq.h"
-+#include "qp.h"
- 
- enum {
- 	XSC_EQE_SIZE		= sizeof(struct xsc_eqe),
-@@ -52,8 +54,63 @@ static void eq_update_ci(struct xsc_eq *eq, int arm)
- 	xsc_update_eq_ci(eq->dev, eq->eqn, eq->cons_index, arm);
- }
- 
-+static void xsc_cq_completion(struct xsc_core_device *xdev, u32 cqn)
-+{
-+	struct xsc_cq_table *table = &xdev->cq_table;
-+	struct xsc_core_cq *cq;
-+
-+	rcu_read_lock();
-+	cq = radix_tree_lookup(&table->tree, cqn);
-+	if (likely(cq))
-+		atomic_inc(&cq->refcount);
-+	rcu_read_unlock();
-+
-+	if (!cq) {
-+		dev_err_ratelimited(&xdev->pdev->dev,
-+				    "Completion event for bogus CQ, cqn=%u\n", cqn);
-+		return;
-+	}
-+
-+	if (!cq->comp)
-+		pci_err(xdev->pdev, "cq->comp is NULL\n");
-+	else
-+		cq->comp(cq);
-+
-+	if (atomic_dec_and_test(&cq->refcount))
-+		complete(&cq->free);
-+}
-+
-+static void xsc_eq_cq_event(struct xsc_core_device *xdev,
-+			    u32 cqn, int event_type)
-+{
-+	struct xsc_cq_table *table = &xdev->cq_table;
-+	struct xsc_core_cq *cq;
-+
-+	spin_lock(&table->lock);
-+	cq = radix_tree_lookup(&table->tree, cqn);
-+	if (likely(cq))
-+		atomic_inc(&cq->refcount);
-+	spin_unlock(&table->lock);
-+
-+	if (unlikely(!cq)) {
-+		dev_err_ratelimited(&xdev->pdev->dev,
-+				    "Async event for bogus CQ, cqn=%u\n", cqn);
-+		return;
-+	}
-+
-+	if (cq->event)
-+		cq->event(cq, event_type);
-+	else
-+		pci_err(xdev->pdev, "cq->event is NULL, cqn=%u\n", cq->cqn);
-+
-+	if (atomic_dec_and_test(&cq->refcount))
-+		complete(&cq->free);
-+}
-+
- static int xsc_eq_int(struct xsc_eq *eq)
- {
-+	struct xsc_core_device *xdev = eq->dev;
-+	u32 cqn, qpn, queue_id;
- 	struct xsc_eqe *eqe;
- 	int eqes_found = 0;
- 	int set_ci = 0;
-@@ -63,6 +120,32 @@ static int xsc_eq_int(struct xsc_eq *eq)
- 		 * checked the ownership bit.
- 		 */
- 		dma_rmb();
-+		switch (eqe->type) {
-+		case XSC_EVENT_TYPE_COMP:
-+		case XSC_EVENT_TYPE_INTERNAL_ERROR:
-+			queue_id = FIELD_GET(XSC_EQE_QUEUE_ID_MASK,
-+					     le16_to_cpu(eqe->queue_id_data));
-+			cqn = queue_id;
-+			xsc_cq_completion(xdev, cqn);
-+			break;
-+
-+		case XSC_EVENT_TYPE_CQ_ERROR:
-+			queue_id = FIELD_GET(XSC_EQE_QUEUE_ID_MASK,
-+					     le16_to_cpu(eqe->queue_id_data));
-+			cqn = queue_id;
-+			xsc_eq_cq_event(xdev, cqn, eqe->type);
-+			break;
-+		case XSC_EVENT_TYPE_WQ_CATAS_ERROR:
-+		case XSC_EVENT_TYPE_WQ_INVAL_REQ_ERROR:
-+		case XSC_EVENT_TYPE_WQ_ACCESS_ERROR:
-+			queue_id = FIELD_GET(XSC_EQE_QUEUE_ID_MASK,
-+					     le16_to_cpu(eqe->queue_id_data));
-+			qpn = queue_id;
-+			xsc_qp_event(xdev, qpn, eqe->type);
-+			break;
-+		default:
-+			break;
-+		}
- 
- 		++eq->cons_index;
- 		eqes_found = 1;
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-index afe96ba32..de395350e 100644
---- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-@@ -7,8 +7,10 @@
- 
- #include "common/xsc_cmd.h"
- #include "common/xsc_core.h"
-+#include "cq.h"
- #include "eq.h"
- #include "pci_irq.h"
-+#include "qp.h"
- 
- static const struct pci_device_id xsc_pci_id_table[] = {
- 	{ PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MC_PF_DEV_ID) },
-@@ -159,6 +161,9 @@ static int xsc_pci_init(struct xsc_core_device *xdev)
- 		goto err_cmd_cleanup;
- 	}
- 
-+	xsc_init_cq_table(xdev);
-+	xsc_init_qp_table(xdev);
-+
- 	err = xsc_irq_eq_create(xdev);
- 	if (err) {
- 		pci_err(pdev, "failed to create irq/eq: err=%d\n", err);
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c
-new file mode 100644
-index 000000000..b0027b13f
---- /dev/null
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.c
-@@ -0,0 +1,181 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-+ * All rights reserved.
-+ */
-+
-+#include <linux/gfp.h>
-+#include <linux/export.h>
-+
-+#include "common/xsc_core.h"
-+#include "common/xsc_cmd.h"
-+#include "qp.h"
-+
-+int xsc_core_create_resource_common(struct xsc_core_device *xdev,
-+				    struct xsc_core_qp *qp)
-+{
-+	struct xsc_qp_table *table = &xdev->qp_table;
-+	int err;
-+
-+	/* initialize before the insert: once in the tree, the qp can be
-+	 * found and referenced by the async event handler
-+	 */
-+	atomic_set(&qp->refcount, 1);
-+	init_completion(&qp->free);
-+
-+	spin_lock_irq(&table->lock);
-+	err = radix_tree_insert(&table->tree, qp->qpn, qp);
-+	spin_unlock_irq(&table->lock);
-+	if (err)
-+		return err;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_create_resource_common);
-+
-+void xsc_core_destroy_resource_common(struct xsc_core_device *xdev,
-+				      struct xsc_core_qp *qp)
-+{
-+	struct xsc_qp_table *table = &xdev->qp_table;
-+	struct xsc_core_qp *tmp;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&table->lock, flags);
-+	tmp = radix_tree_delete(&table->tree, qp->qpn);
-+	spin_unlock_irqrestore(&table->lock, flags);
-+	if (!tmp) {
-+		pci_warn(xdev->pdev, "qp 0x%x not found in tree\n", qp->qpn);
-+		return;
-+	}
-+
-+	if (atomic_dec_and_test(&qp->refcount))
-+		complete(&qp->free);
-+	wait_for_completion(&qp->free);
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_destroy_resource_common);
-+
-+void xsc_qp_event(struct xsc_core_device *xdev, u32 qpn, int event_type)
-+{
-+	struct xsc_qp_table *table = &xdev->qp_table;
-+	struct xsc_core_qp *qp;
-+
-+	spin_lock(&table->lock);
-+
-+	qp = radix_tree_lookup(&table->tree, qpn);
-+	if (qp)
-+		atomic_inc(&qp->refcount);
-+
-+	spin_unlock(&table->lock);
-+
-+	if (!qp) {
-+		dev_err_ratelimited(&xdev->pdev->dev,
-+				    "Async event for bogus QP 0x%x\n", qpn);
-+		return;
-+	}
-+
-+	if (qp->event)
-+		qp->event(qp, event_type);
-+	else
-+		pci_err(xdev->pdev, "qp->event is NULL, qpn=0x%x\n", qp->qpn);
-+
-+	if (atomic_dec_and_test(&qp->refcount))
-+		complete(&qp->free);
-+}
-+
-+void xsc_init_qp_table(struct xsc_core_device *xdev)
-+{
-+	struct xsc_qp_table *table = &xdev->qp_table;
-+
-+	spin_lock_init(&table->lock);
-+	INIT_RADIX_TREE(&table->tree, GFP_ATOMIC);
-+}
-+
-+int xsc_core_eth_create_qp(struct xsc_core_device *xdev,
-+			   struct xsc_create_qp_mbox_in *in,
-+			   int insize, u32 *p_qpn)
-+{
-+	struct xsc_create_qp_mbox_out out = {};
-+	int ret;
-+
-+	in->hdr.opcode = cpu_to_be16(XSC_CMD_OP_CREATE_QP);
-+	ret = xsc_cmd_exec(xdev, in, insize, &out, sizeof(out));
-+	if (ret) {
-+		pci_err(xdev->pdev, "failed to create sq, err=%d out.status=%u\n",
-+			ret, out.hdr.status);
-+		return ret;
-+	}
-+
-+	*p_qpn = be32_to_cpu(out.qpn) & 0xffffff;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_create_qp);
-+
-+int xsc_core_eth_modify_qp_status(struct xsc_core_device *xdev,
-+				  u32 qpn, u16 opcode)
-+{
-+	struct xsc_modify_qp_mbox_out out = {};
-+	struct xsc_modify_qp_mbox_in in = {};
-+	int ret;
-+
-+	in.hdr.opcode = cpu_to_be16(opcode);
-+	in.qpn = cpu_to_be32(qpn);
-+	in.no_need_wait = 1;
-+
-+	ret = xsc_cmd_exec(xdev, &in, sizeof(in), &out, sizeof(out));
-+	if (ret) {
-+		pci_err(xdev->pdev, "failed to modify qp %u opcode=0x%x, err=%d out.status %u\n",
-+			qpn, opcode, ret, out.hdr.status);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_modify_qp_status);
-+
-+int xsc_core_eth_destroy_qp(struct xsc_core_device *xdev, u32 qpn)
-+{
-+	struct xsc_destroy_qp_mbox_out out;
-+	struct xsc_destroy_qp_mbox_in in;
-+	int err;
-+
-+	err = xsc_core_eth_modify_qp_status(xdev, qpn, XSC_CMD_OP_2RST_QP);
-+	if (err) {
-+		pci_err(xdev->pdev, "failed to set sq%u status=rst, err=%d\n",
-+			qpn, err);
-+		return err;
-+	}
-+
-+	memset(&in, 0, sizeof(in));
-+	memset(&out, 0, sizeof(out));
-+	in.hdr.opcode = cpu_to_be16(XSC_CMD_OP_DESTROY_QP);
-+	in.qpn = cpu_to_be32(qpn);
-+	err = xsc_cmd_exec(xdev, &in, sizeof(in), &out, sizeof(out));
-+	if (err) {
-+		pci_err(xdev->pdev, "failed to destroy sq%u, err=%d out.status=%u\n",
-+			qpn, err, out.hdr.status);
-+		return err;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_destroy_qp);
-+
-+int xsc_core_eth_modify_raw_qp(struct xsc_core_device *xdev,
-+			       struct xsc_modify_raw_qp_mbox_in *in)
-+{
-+	struct xsc_modify_raw_qp_mbox_out out = {};
-+	int err;
-+
-+	in->hdr.opcode = cpu_to_be16(XSC_CMD_OP_MODIFY_RAW_QP);
-+
-+	err = xsc_cmd_exec(xdev, in, sizeof(struct xsc_modify_raw_qp_mbox_in),
-+			   &out, sizeof(struct xsc_modify_raw_qp_mbox_out));
-+	if (err) {
-+		pci_err(xdev->pdev, "failed to modify sq, err=%d out.status=%u\n",
-+			err, out.hdr.status);
-+		return err;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(xsc_core_eth_modify_raw_qp);
-diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/qp.h b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.h
-new file mode 100644
-index 000000000..068bfe801
---- /dev/null
-+++ b/drivers/net/ethernet/yunsilicon/xsc/pci/qp.h
++++ b/drivers/net/ethernet/yunsilicon/xsc/pci/adev.h
 @@ -0,0 +1,14 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
 + * All rights reserved.
 + */
 +
-+#ifndef __XSC_QP_H
-+#define __XSC_QP_H
++#ifndef __XSC_ADEV_H
++#define __XSC_ADEV_H
 +
 +#include "common/xsc_core.h"
 +
-+void xsc_init_qp_table(struct xsc_core_device *xdev);
-+void xsc_qp_event(struct xsc_core_device *xdev, u32 qpn, int event_type);
++int xsc_adev_init(struct xsc_core_device *xdev);
++void xsc_adev_uninit(struct xsc_core_device *xdev);
 +
-+#endif /* __XSC_QP_H */
++#endif
+diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+index de395350e..6e07a5847 100644
+--- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
++++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+@@ -7,6 +7,7 @@
+ 
+ #include "common/xsc_cmd.h"
+ #include "common/xsc_core.h"
++#include "adev.h"
+ #include "cq.h"
+ #include "eq.h"
+ #include "pci_irq.h"
+@@ -170,8 +171,16 @@ static int xsc_pci_init(struct xsc_core_device *xdev)
+ 		goto err_cmd_cleanup;
+ 	}
+ 
++	err = xsc_adev_init(xdev);
++	if (err) {
++		pci_err(pdev, "xsc_adev_init failed: err=%d\n", err);
++		goto err_irq_eq_destroy;
++	}
++
+ 	return 0;
+ 
++err_irq_eq_destroy:
++	xsc_irq_eq_destroy(xdev);
+ err_cmd_cleanup:
+ 	xsc_cmd_cleanup(xdev);
+ err_io_unmap:
+@@ -188,6 +197,7 @@ static void xsc_pci_fini(struct xsc_core_device *xdev)
+ {
+ 	struct pci_dev *pdev = xdev->pdev;
+ 
++	xsc_adev_uninit(xdev);
+ 	xsc_irq_eq_destroy(xdev);
+ 	xsc_cmd_cleanup(xdev);
+ 	iounmap(xdev->bar);
 -- 
 2.43.0
