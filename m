@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770143;
-	b=mIEt+t349/c1bbrxvsscI6nEy7g7WvTHLua1iU0315LLd3Tk7tMAS5JKbIi6r7+anBRk
-	 IPkbHDlH1ZA5u0u66a0dLbJ2kNHOleDIsQp/ymhHr7YQIGvBuzVPiwCoRbuRIp9Pnlh74
-	 20AH2PFxEX7ToHvPJ/gMqNnz+PaP/uXSp9nWDUQVPQxKJ6Pba6d5W14FKZd8wMg/LTR+5
-	 ypnPohF9hZqzq0fDg28Kfgp5cjsSieyJ078bt5OTdz2hz8/+9/VKCaplXgCN6fqk2TEt/
-	 DKwfhamHyHihUlSu/6zs6sjaLFGX6uWYuYBqH7XQKPcSKtpoKlzKu04E5pTxfkipz7Q==
+	t=1796770248;
+	b=tsFNxYHlr2VZ9gMKgmoVQRnf6TmSHF8HT4Xz2ycVanyXF16aEyfiF80fdzXkhVhPQOMw
+	 KM2yGmBi/4ABZQQkqptY7l3xWUZ1pN9eIP8y8/6c8uvvxnEey0gaVchIpNRm4XTT3fH07
+	 zqviLwWFgmM8mKPKUFhMa+lz1kQ4TgKmFkxr8lZJuQMI9od5Lgf2YY0PRO2Ws+sl5J86R
+	 R36/27DB4NrqhpnYaegl07WcuEMDE5zT6UGiUz+8KSj/vEVJMYOAMJgj4V5CXzTNT3MlY
+	 Dn/Qxyzi485wzJjH+NE0u5bIIn2Qkmzxj/RRq7BuioeonhUYV7zoluQ9T4zhA7Kd6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770143;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Och1RqVJPRtQHQX3Ya8nFZqMuGD2JNBTUslM4JG/fho=;
-	b=0aoL0qY5M40G7kidIEbBzQC7VjrGriTfEs1LIzLZz9wTELZRBx4Z5OM98dUYl+GZ3jGX
-	 sCDg7K1c/t9kHovqLVSoeoB7PcGYwe7ozfa/+Gy2w01ZjAB7/1xLe57H2qP9tYKVwIxbC
-	 ypfP4mDDbTM1tXPAYAhyHJGsTphKUFRha/l3AbXgaJuW9HZAOzTfk6wVI2pk6cmMR7wcF
-	 yGin9lUhSMdCF61FzbgCntrJHxVr6VlE5tbl5//fEu7nCP+Og08PKxdSrMpung79bWUXb
-	 sD/9miQ2ZFbQFgX82jn7EN8J+GNEsJQ5DdAqB+xajvINVhNEkkZzOmw4z4OfNXG59iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=+cGitJzU5hQnZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=;
+	b=WZhJ8FlEt8ee4AAQgyNEqd6Kvo2Hdn6pSm3aeScIYjI4zZm0pERVGJqIr6B8l0BayCjJ
+	 Gts6eMcDODgfGoqR6RAQn4pDJQ/ZZOUOVgGP34yPbssjkTadH/WyGCA5P5kMgOQwPJhtU
+	 mApUhF+6NXfAPuEY64Slon3hlQ/i89TYCrO/JUnbqrqBhJKwo353ooUBy2IzKGLLJv7TI
+	 Oy/TDP6ZyZq9EuufXnwQasac16z8Ux6LCAYg1aIpNfUuRQuSPl+RPVsellz9G5l128ZHO
+	 pE2nVf+CSUg8+MtLW0aRhs4C1Y442gMw5wUj7Fg5HqF4koR3+PJ0g9yuY+PoD0rN9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olAUXf97;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C3B606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 22:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E07606A31D;
+	Tue,  8 Dec 2026 22:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olAUXf97
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21E61F0092B;
-	Tue,  8 Dec 2026 22:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770142;
-	bh=Och1RqVJPRtQHQX3Ya8nFZqMuGD2JNBTUslM4JG/fho=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=olAUXf978Lh9u0cEqt6ymlzYy/UMsA8r7mbu1hP2f8aC50zM6cc17H8+9mDCp44Cy
-	 7WB86xVdqd2MAWXfoAd1LhhFoYDmh7CzCI+I8xoYn1Xy8Fldlg0aBrWUvksjtwJMXJ
-	 0m6tRz6cjZfaX1EBMB1IWEPtK+NojbaZds4oElw5g+AJCtKDR95ffaN+KGhMSP1rzT
-	 TyxvmVZTVBTtV3fwSWx2ZNgFvfEaW+Ex14O6YizIH3t1/NynDR1g1fYeUgNQjDTBzE
-	 oPpbJ/oWORadTuCS8p+LQ6HCI4Ld9bOjTJi5PaM6wvArDI1/91oQ9M7KyKcD3fpReM
-	 CtA1hUPI1O55g==
-Subject: Re: [PATCH net] bnxt_en: Re-arm the NQ after a netpoll poll
-From: netdev-bot+sashiko@kernel.org
-To: joe@dama.to
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
- pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- bjorn@kernel.org, netdev-bot+sashiko@kernel.org
-Date: Tue, 08 Dec 2026 22:49:01 +0000
-Message-ID: <179677014147.3148.6877685575941883901@kernel.org>
-In-Reply-To: <20261207223627.1713589-1-joe@dama.to>
-References: <20261207223627.1713589-1-joe@dama.to>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8MldgP847385;
+	Tue, 8 Dec 2026 14:50:34 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+cGitJzU5hQ
+	nZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=; b=Np8du9hDi5P5FPC2bLZF0FFEOzg
+	wWQaRxxtuf1OixR3fEng62EUkSSJfCR62vLbSyjPp4QDK1wcJ1PUtKbmtOqlrntH
+	umMEQabC3G/jK5wMP/zMKJrHDuDNywPjF4vSawTApsZET6p7MtwqhowgKCxiOQES
+	Vav4RglhCsRe6v92MDPlBr4wxFijlQdrGz2yXVCYvU6nEVtAyuv+72MgRNGhZu2U
+	riiV5RU2fy+xeppLEoDd7QmhZPuodnDGrGcUrcF+FlId26cVKDvMyQICqYryZwJ0
+	td+wEvizF40Otx7eeBGRRo5kucHBYZE1Y1zo+z9Asp1ESlAeF0mP6KZ3fkw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jeehgnm0v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 08 Dec 2026 14:50:33 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 8 Dec
+ 2026 22:50:20 +0000
+Date: Tue, 8 Dec 2026 14:50:20 -0800
+From: Todd Freed <toddfreed@meta.com>
+To: Daniel Zahka <daniel.zahka@gmail.com>
+CC: <patchwork-bot+netdevbpf@kernel.org>, <netdev@vger.kernel.org>,
+        <davem@davemloft.net>, <andrew+netdev@lunn.ch>, <bjorn@kernel.org>,
+        <borisp@nvidia.com>, <cratiu@nvidia.com>, <dsahern@kernel.org>,
+        <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
+        <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
+        <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
+        <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
+        <tariqt@nvidia.com>, <weiwan@google.com>,
+        <willemdebruijn.kernel@gmail.com>
+Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
+ cleartext
+Message-ID: <axiJrI6liK5j3erj@devvm71050.cco0.facebook.com>
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+ <DNFEMH96QA20.K1JGIG413420@gmail.com>
+ <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
+ <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,146 +87,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX9dqZiYySUCMz
+ IRfqAgHx+xRNYDUGb/hHE/dKvJ3MsHk80iCRL9GcIysqI08RREo5g1cLqOsyXIOIHQcOAkyQxKN
+ lLrCIQQrMyR0wa64w1cXr3U98efis6c=
+X-Authority-Analysis: v=2.4 cv=Vapir1p9 c=1 sm=1 tr=0 ts=6b1889b9 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=eCL691sO_mA3zyWXniIA:9
+ a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-ORIG-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX2JLn+RK305wJ
+ pxLg+15wHOJeiB9B5sezFkJjCQEqs5MOZqK1Kt492JdBh5DeejCaxv/hn/99nKH1Kvz5AP543pX
+ Uervgtd37SZF9WwTkQX44RF9Ui6n+49rqklVmucoSeqM0DNzB8e6NF4a7lXPM2XRxT1r2x9jtyR
+ caqJoKye0ZOTvx8lnkNN75imvdKvHYlssC4AyAKmfQklCAKnK9TJchOagF17ElgdSxEBBZ0Pzgc
+ bM3A1rNwHoNa1l57FivCo6LfwC0m+G/kd0a9tSh6/WKAljRTxQqQYVZcHmAw4A03zwi4DrB+U0p
+ QdSIip8H7u22vR0yISPoNFfFtDki8lG2YyqtDrHzdWhlAl//DegDv6V3ss97q6l1nzbHnRAdMYb
+ PViKfJKT90hCXueSl1Dpo+X2pZ2Wtxm75U+7pjMeBAsNRgOtFbcBJEH31nbLEM++UuQMc6Wfaxy
+ jg0I3Ohn1mKFUG5VpqA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Dec 08, 2026 at 13:56, Daniel Zahka wrote:
+> > The drop isn't intended as uAPI. ip6 extension headers support can
+> 
+> My interpretation of the selftest patch is that it is asserting this as
+> part of the uapi now.
+> 
+> > still be added in net-next. The selftest(s) would be changed to check
+> > sent-encrypted instead of not-sent.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+hmm. Is there some change I should make?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+To my way of thinking, the tests exist to verify that actual behavior
+matches expected behavior. That would be accurate in this case. It's
+natural that a future behavior change would entail changing selftests,
+no?
 
-- [Medium] In bnxt_poll_p5()
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c:3430), the new condition…
-- [Medium] bnxt_en: unconditional NQ arm on budget 0 in bnxt_poll_p5()
-
---
-
-bnxt_en: Re-arm the NQ after a netpoll poll
-
-This patch makes bnxt_poll_p5() write the NQ arm doorbell whenever the
-poll budget is 0. Under netpoll, napi_complete_done() returns false. A
-poll that consumed NQ entries could therefore leave the NQ interrupt
-disabled.
-
-Link: https://lore.kernel.org/netdev/CACKFLi=kCau+yvw9aSoEwyCYbbDG9bgCKSWRnJPSEAujg-ZxHA@mail.gmail.com/
-
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index 9f8ceca047f7b..246beb0bae1cb 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -3427,7 +3427,7 @@ static int bnxt_poll_p5(struct napi_struct *napi, int budget)
->  				cpr->cp_raw_cons = raw_cons;
->  				BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
->  			}
-> -			if (napi_complete_done(napi, work_done))
-> +			if (!budget || napi_complete_done(napi, work_done))
->  				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
->  						  cpr->cp_raw_cons);
->  			goto poll_done;
-
-[Severity: Medium]
-When budget is 0, this writes BNXT_DB_NQ_ARM_P5() on every netpoll
-poll, even when raw_cons == cpr->cp_raw_cons and this poll never wrote
-the NQ doorbell at all. Is that intended?
-
-poll_napi() calls bnxt_poll_p5(napi, 0) for every NAPI on
-dev->napi_list whose poll_owner is -1. The core sets poll_owner to -1
-in several states where it deliberately leaves the NQ disarmed:
-
-    napi_poll()
-        __napi_poll()
-            napi_complete_done() returns false because of
-            napi_defer_hard_irqs and gro_flush_timeout, so
-            napi->timer is pending
-        netpoll_poll_unlock()
-
-    busy_poll_stop()
-        netpoll_poll_unlock()
-        clear_bit(NAPI_STATE_SCHED, &napi->state)
-        napi_timer_start()    /* SO_PREFER_BUSY_POLL */
-
-    napi_threaded_poll_loop()
-        netpoll_poll_unlock() between iterations
-
-    bnxt_msix()
-        napi_schedule(), before the softirq has polled
-
-Could an idle netpoll poll in one of these windows re-arm the NQ and
-let hard interrupts fire while the core expects them to stay masked?
-poll_napi() walks every NAPI of the device. If so, this would defeat
-napi_defer_hard_irqs, SO_PREFER_BUSY_POLL and IRQ suspension on all
-queues, not only the one netpoll needed to service.
-
-It also adds a 64-bit MMIO doorbell write per idle ring on each
-netpoll_poll_dev(). __netpoll_send_skb() can call that in a loop with
-interrupts disabled while the TX queue is stopped.
-
-When this poll did consume NQ entries, the budget 0 path now writes
-BNXT_DB_NQ_P5() and then BNXT_DB_NQ_ARM_P5() back to back with the
-same cpr->cp_raw_cons. Is the first write still needed in that case?
-
-Would it work to handle !budget ahead of the BNXT_DB_NQ_P5() block and
-issue a single BNXT_DB_NQ_ARM_P5(&cpr->cp_db, raw_cons) only when
-raw_cons != cpr->cp_raw_cons? That would cover the case described in
-the commit message without touching rings that netpoll found idle.
-
-[Severity: Medium]
-Does this arm the NQ on every netpoll poll, including idle polls where
-raw_cons == cpr->cp_raw_cons? Before this patch, an idle budget 0 poll
-wrote no NQ doorbell at all.
-
-This could matter in the driver-internal close path. __bnxt_close_nic()
-stops TX first, then tears down the rings, and only disables NAPI after
-that:
-
-__bnxt_close_nic()
-    bnxt_tx_disable(bp);
-    ...
-    bnxt_shutdown_nic(bp, irq_re_init);
-        bnxt_hwrm_ring_free()
-            bnxt_disable_int_sync(bp);
-            /* NQs are then freed in firmware */
-    ...
-    bnxt_disable_napi(bp);
-
-This close path runs from the reset task, from ethtool ring and channel
-changes, and from the FW reset close. None of these take
-npinfo->dev_lock, and netif_running() stays true throughout.
-
-With a netconsole bound to a P5+ device, the TX queues are stopped at
-this point. __netpoll_send_skb() then calls netpoll_poll_dev() over and
-over, which reaches bnxt_poll_p5(napi, 0) while NAPI is still enabled.
-
-Could a netpoll poll in that window re-arm an NQ that
-bnxt_disable_int_sync() has just disarmed? The comment in
-bnxt_hwrm_ring_free() says:
-
-	/* The completion rings are about to be freed.  After that the
-	 * IRQ doorbell will not work anymore.  So we need to disable
-	 * IRQ here.
-	 */
-
-Could it also write an ARM doorbell for an NQ that firmware has already
-freed? bnxt_disable_int() guards against that case:
-
-		if (ring->fw_ring_id != INVALID_HW_RING_ID)
-			bnxt_db_nq(bp, &cpr->cp_db, cpr->cp_raw_cons);
-
-The new path in bnxt_poll_p5() has no equivalent check.
-
-Some context: a NAPI already running from the IRQ could re-arm in the
-same window before this patch. The legacy bnxt_poll() has also armed on
-budget 0 without conditions for a long time. With this patch, P5 does
-the same, and the arm now happens on every idle netpoll poll.
-
-The commit message describes the bug as "a poll that consumes NQ entries
-writes the NQ doorbell without the arm bit". Would it be enough to arm
-in the budget 0 case only when this poll actually advanced the NQ
-consumer?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207223627.1713589-1-joe%40dama.to
+-Todd
