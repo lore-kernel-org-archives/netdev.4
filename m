@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746225;
-	b=HBlduO92d7Gq5MHYLOzx4zB0txgpGeUeackF/bZv0xz4Ypq2ss2kNP+O5olJar2cXJQ5
-	 Ogmk3TpxfRs439okDKCwN5fl7zMWLhVjDqHiT+5DbvLA+fQ8r/GI+cWTaWyT6ROp+pi9W
-	 W844yb72NpGA2WV0Rraw8LtlUzmdHgx8qPxhSwoJU4C3TsYom1LLNF40c7SbnFMllotym
-	 U9UUB7sWGPb9Gjfe3bKKCx/i/Kjq0GMAJFK3nXqaQpSAHCo3sH/Pqd58t/RGg5u67Y+fZ
-	 EK0ABeq3tOG88ndcc5fiPXQjlzcJzXcyLNgB7VgUA2IyAyHzgJvtli6yulGpFL7Hp8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746225;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=lxDx9s3gTxrgjIvy4RBsBaoeRTM19UzUfdBXbd5Ogj8=;
-	b=UpIKD9jAX9CkZ7iME62hlDgs7bwiRIj0Mv5mBGXXbj9GPmSFYkENRsZ1ZxRNXpb+Ge1q
-	 datyLIW3K8DLquQuObUEJDV8Nm+86rVKt+/dBj315lWCm2g3qhh7YZuWfi7VyuYA4ugxN
-	 QxK7il70TAF/GKQ8CpJSJE1WLSsz6Yq04GXWo4JzjtBrmD+KKaM4nwq5bBsvUOd73AaEo
-	 +57TEyJ1a/AQVLPRQcqnuvHxmvscxTleeZpYj3XltQuYJlm+Ji45A4PK/Ga1Fa5VeZY+q
-	 mK8i3M8sZbxR1bW9I+SIgWKXUGFAfuN+1w8fZWPeDjMBRxe/zkPZ9Vc7No2l5Par+MQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZyDhQxzZ;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796746285;
+	b=TU2QUICrnvaXUpSJ3F+UjZDVWXCESAU/Hi9wAvGr2EA+7sOj6FRjXsyRPLAN7QQgOpO1
+	 hRiZCpjraingyQi+6y1FhodWRWK9dTUZO+2+klr6Ee8tC+lNVZROqmQl2a8PfeLazdMdR
+	 tmbpGzWeHvIc/LXS6siPLkXjIzmB/EymbG8hKiFS6VYmqWhTCVA5lVaczZaY2KqnABvIo
+	 4+Os4CElHd/SsxozOUjo6U6y04yZxvsvrBWcJd1wDg0ICrDrkVKxqe+Iqe/r9GoxT3VHB
+	 rRP+1R1Z88Bo0bHzXYonFpSTL6PNskKMTeJsOLL2CXHXLCmKjAD3bfJsFKpc6ce2EDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746285;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
+	b=epTvBZ0tPPrvOga9v0LDdCtymAdjVsZnDU+1H1T3rM+FwKsb3ZqwO/oZ3vbN4KGdPIlX
+	 maFzSml/cr4VKWJTB6XH/GxA4ePKftPXlGgaRiJuxJJa6bWqA9elojnd3RZzzHSHq1phY
+	 oxCoxgZMaCuSia0vvg1+gDvB+EjLGS958qEpli2geer2oA2ufGIBKYZ7M6KYbX1WxfAMv
+	 x6LZ6izFCJPMTXGjIFWnva/wz9iF+XK7PUy4gQaJd43bBexCa0rUPSHcPG5StWpK4kbG/
+	 QDQompum7F3PpFYQMsfT9II4iBZOk0mo837WA3uom8Pk+mJaKYeqil2tUfbCnpEF4jA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=goQYCdSC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.20
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012020.outbound.protection.outlook.com [40.93.195.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40606606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40606606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A28606A31D;
+	Tue,  8 Dec 2026 16:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44A28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZyDhQxzZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796746225;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=lxDx9s3gTxrgjIvy4RBsBaoeRTM19UzUfdBXbd5Ogj8=;
-	b=ZyDhQxzZhE0IHgb3dUo4Sa3Fd01o/U1MaExl5V6Enf7Yin1maA0HWaRuqJR2EVNIaWCoSM
-	Q3aewV4SVHhkjlfFgMoai6V+nXtN7aeElYrMuCAtJ9j508hvEw5D8T2Qg6W5sDbCtmn6s0
-	T9wF0aLi6gY87t3dnRKK2loRBJmJXKo=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-368-T_ln6azvPomOiKQYkT6Qdw-1; Tue,
- 8 Dec 2026 16:10:20 +0000
-X-MC-Unique: T_ln6azvPomOiKQYkT6Qdw-1
-X-Mimecast-MFC-AGG-ID: T_ln6azvPomOiKQYkT6Qdw_1796746218
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0DE12193C86A;
-	Tue,  8 Dec 2026 16:09:52 +0000 (UTC)
-Received: from jramaseu-thinkpadt14gen5.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 13FED30003AF;
-	Tue,  8 Dec 2026 16:09:48 +0000 (UTC)
-From: Jakub Ramaseuski <jramaseu@redhat.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: poros@redhat.com,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	Jakub Ramaseuski <jramaseu@redhat.com>
-Subject: [PATCH iwl-next v2 0/2] ice: share RSS hash profile IDs between PFs
-Date: Tue,  8 Dec 2026 17:05:53 +0100
-Message-ID: <20261208160555.1348468-1-jramaseu@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=goQYCdSC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vRIUvW69Xy8GhR9KpjOcrOPGturaVu4228HcY2YNwrDSTsNK25PYAlzYcLikApSg6Td+i0ocvmXdpVo6jAfP/mjJazaLTs+/NSElTsgjxi8k1H8G/0wY8bdMeHnB7WuT30hi8CdYWyAQbOFNDgJ3LuyC4aK7bnVyMKCdWflsCCWo1h2a3BXjfN1X+UV6fyWyHrpf1pgnj0Do0NJ7DZLxr9Exkv40Yxnnm8ilcBYBZNBtjHnUQt1MTh9KySz2rJ6+80dh43b8OJg0Rvr1ANH366RpzaBfnjIdwRJoCyWT4zeTb8HGiJbX+kmUpvYiYZ1h2vWufudVSCfJB2PUPl+ToA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
+ b=ywOTyFfMiIW3RMedE0iffir+2YhDnTWrPfqlr8pCitZI9SVwljgexTClgmRVQp6CVGVcrmW8+wYfgxUoSQHR1NPjOeE0fhAiFx1nJ4h3x6v9V+gGUnojXqhpYbI6yZmb1p9qHOzj3CfFfDP0mzgG2mX2vVDxQuP7JDTe9WA1YFqhSqCENhuYNJT9Sp9J9S8OQ6QAXwPHUk2aUHs8dmgFO/CEhU4WtPxzF3AHQtDRyxGm3rM8e0z3UhOPkVtOAgVPPG4ZajSjh3IWyjl+zCXGL5Qt9dP4hWUru0N0wA0+pu6SfMOazWz+iyX5pheu9icInAGM9dj1CDfbnY/U4vdkQg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0ZVU6Y/hR73bQUi4Ohl//lKPCEqghhB/iiFu6TMGCQc=;
+ b=goQYCdSCQuJheK9+lElDY7MOAw/4v2LDALhYNlXQ+tSf6rA21hz+7fXCv0/k1KQWua9FO5YGAb3uLzflrEVsGZ8H9PliDvEd5Y7Y5OsbFIlOZMyblpHpsN2cSFqCQCCQlGX4EHnRPk8JGf23a9oHOk8SqgVuP+UrcmcZMyox1XSvuCpQmNeRl9xQoiMw8WBLfU32nnqe4KQ6QIrruv1u1lPFKyKNBYK26h2fmZyNnOECSwaNaSk2nTmIHG6ikfiVah1cU5S01T0mOUmiUpvpk/if8WYm/BusDsclnkLleX2mxQQfylapC2JA3spiIgTfotKis+eNoT8M7O3uwqktJA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LV2PR12MB863586.namprd12.prod.outlook.com (2603:10b6:404:300::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 16:11:22 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 16:11:22 +0000
+Date: Tue, 8 Dec 2026 18:11:13 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH net-next v2 0/2] ipv6: keep fib6 node serials from going
+ backwards
+Message-ID: <20261208161113.GA1197463@shredder>
+References: <cover.1796737684.git.ralf@mandelbit.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796737684.git.ralf@mandelbit.com>
+X-ClientProxiedBy: TLZP290CA0009.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::18) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,94 +101,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV2PR12MB863586:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07b7f1e3-66fb-4c36-4717-08df5545e6bc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|1800799024|376014|23010399003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	/zJFWD+jr260QJUbnzLzD46qv/CIAhEk9GyajBm3X8SCtXBcQSqiefXrgA9nI/7VEdgMGkMSZVNPTtTREvc43T2AA9Dcr1aCn/Wd1PV9SdDvbGY32MnWGoDVJeVZYoCKu4YIzQ6ZzspRQUheCJ/m3FR57r+hKNtTBhfTbsn+Qf1pWFXlA889V0ynEQhGj9mtMgas4bz2XbGIyf8HX6BU3tXteSEI9fLL+bKEero2D64dyCczwIEpqSZX9aBNi3Mv30UPuejysVen5VCa1uVXpPxaWGDNU1XuYJSC41QxkiNyNOTy7XbhkWt4NAmxYaOuo9dkpNLveZOtcZRBjMS56HUto+FJ6UEVXmfBiTarAHxoVvYB6SueiSE1H+mNFxVVpP1s+XcMu4PhBqzB3ENYG5pw5iyl0Pq9QJs5KoabKxh0pdpElqNWBbkSR1uIhlFro1uLohvKCn128un+mP7fgsi0KQC0QE5ypTVcyCIeZ3Q6b1N1jQ8bUFEjAO9wP3NGyx1XVpS94q0R+IwkHc7SO17I+AsKRAgx6dhAot8r2JKZacJpqRygSgflrxq4/V18KvW1zL7OAU+AuV+AM7ei4bZpE5d/yuG2RdhDWgVtC3q6eObW1s2Xr/1G7uRv7EireIuFb7TJImPqSbQHPuE7wb0jbYHzLOk6IuH4zglje04=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iqZokT7XTG+XtxbnQJPo9ZNFQfYrdFd4W37Jr9+Dh8Ana9mcc21exyAcnDn+?=
+ =?us-ascii?Q?d1YY94RYGLGQupwZ63OymROI17NUUD9Iw4jwYE/OCEO/G9lfGJl+xTbcukKO?=
+ =?us-ascii?Q?8Npl0H0W/NYP5G4zuzpZ1i27Q80jQb7LUj8Mu8yp2GdPC29w1HIxZiVve5/P?=
+ =?us-ascii?Q?NMLTUxkfhMCF0Je9KJlP50Z3XcQXBYTiBAT7jfDVw9qxzhOOhDclEGDwPrBa?=
+ =?us-ascii?Q?6IhUfGtjo4Re+IuqVzTvTIBIrXdKLNgusYUg8E2gIqKr2Y3tZ63z/Ld65ART?=
+ =?us-ascii?Q?c3dVTZCz1seh5O90UlSfbbi3YP9w8XqC+NxO8Lcz9u/CDnsDbWvyciX923QJ?=
+ =?us-ascii?Q?oXku+MYXtH1DnChVBtc2NadEUht1jfHCFoetQtDXZf2TPSr0sHSEPv799v8e?=
+ =?us-ascii?Q?YYLC6/yDl/RYNfOpP52vANiiM8E6OH7F4KBEtjOMNLMNyqsI8LdXJfc4AUNd?=
+ =?us-ascii?Q?QA+E7ra9DkI57TLQzCEX7XuwFteLGazXZ5fo43madr7IOmraHxCB/JEf4+1g?=
+ =?us-ascii?Q?9WhPBu0OyxrsZrALf3m7NkSON/0ObAgqAcAqtk6J+mxXBs0iJEhYA8mOrP70?=
+ =?us-ascii?Q?R23lkYtYC3AajlhhAW5FQvsYp3awQkYPm58SEKldvXt0y8b5IH+Nay6I9nkJ?=
+ =?us-ascii?Q?G2rv9TUsbQ8raJ43nGCKHeBx3XM/OJJMn+EZAMpZ6WrdlMiKB+a7Hse0eQS3?=
+ =?us-ascii?Q?RyLcQfnkDD8tD3bltn3xhlWtv0u9mqKNpQwGLZ1w7GndaepMwC8+DKmN3tf8?=
+ =?us-ascii?Q?F7LcLDacBpRjZemwZ4UAp76dvYf3WbMowOtJg6WORRoN/7PHKiMhkWJhZa4X?=
+ =?us-ascii?Q?fb2IRactXgIal70fT6PbatxUNL+qai0oa776djebZz9A7zHb6Le8Axiinxm5?=
+ =?us-ascii?Q?VCSCCDiV0C+2dm9cE+4bwu1q3OOKNTN9Y2AZEAMh9x6PKSKB//IUkpMjNOss?=
+ =?us-ascii?Q?lGl2ei/1626QuS3oNwV3hZukGFSktjsSQnvGeDwUY9fkhnaCseOlMZZau08f?=
+ =?us-ascii?Q?AyDSGk9h9FOlbk+XLT99/Ez5rX3Z/hj9bieZq2EXCwyzmSXpTV8iuBZNut94?=
+ =?us-ascii?Q?rpTNWQstXQTNyua3ityqWorTT1IhbGMlOv/D81oQVOWDn4MnHbB5Sh9NhXtY?=
+ =?us-ascii?Q?Gs3mOTLWJTeOP8Oy9r5rYFElLteOHlLxsUq8bhXwTz0Lv4QGQ/xBvLU6YXTs?=
+ =?us-ascii?Q?2HD7yGwrKrmhtopDPBPcY+OiJdQoQHG4XgKWcKgLyl5nxOClXkGFMKrAGiPk?=
+ =?us-ascii?Q?2pFH6UUClTGOUzMj0wATNfARJSNtbuz9OQLHnNuykx1lMa0JKmlAPkO/aB05?=
+ =?us-ascii?Q?aGRxdu0yI5KGSC2OhlnyvslCbGQqjFi+1dPHpTP1Yf31gLMU0ZdbM/kSb1eS?=
+ =?us-ascii?Q?8fWbXal0LaspWhuZHWkWHokxA9C8jhxnByPAk/M75z6fCbICsmsxoTKdr5mT?=
+ =?us-ascii?Q?nQDwF0lFZeT43FfmyGbVn3Kw1MgCwa/xBHRWKDbhQZbWB+AFc4pYp1p7s/RK?=
+ =?us-ascii?Q?Vd4PtOjOVjRufjJFhTmoc/9BZZUQZHAMpIOt/cyNncq2ZBMyFEjEKQRschy2?=
+ =?us-ascii?Q?ofz4veBl4WMITGEMLyx5GHz2+j6tHKq49MhDFZz63AArrknHquVQYBGXwcT0?=
+ =?us-ascii?Q?PBAAeLCDFE1Y3o+xkmuCNYZaNr7mvTWqXtcJJtxxomorRdV1HPhsH8mvj2M5?=
+ =?us-ascii?Q?v27/2UvjBP4RG/R2g79LuJw3+S1NpP5Qs6ZITNBNr1R7q1E4?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07b7f1e3-66fb-4c36-4717-08df5545e6bc
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:11:22.3729
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PN570BpuPnNn0UEoCGlBShZGRZcQiG1kk9/P2TjzP5FuxVAVf7C3gi55MKWBmmu7NZMLfybWXw+Qo+KogxrEnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB863586
 
-The DDP package gives all PFs of a device 126 RSS hash profile IDs, and
-since commit a6d63bbf2c52 ("ice: Implement RSS settings for GTP using ethtool")
-the default RSS configuration of each PF takes 19 of them. On devices
-with 8 PFs, like the E830-XXVDA8F, the PFs probed last lose part or all
-of their default RSS, and RSS configurations requested later fail,
-for example for VFs:
+On Tue, Dec 08, 2026 at 04:53:36PM +0100, Ralf Lici wrote:
+> Hi,
+> 
+> Two writers can give a fib6 node a serial older than the one it had,
+> or one that fib6_new_sernum never allocates: ip6_link_failure writes -1
+> into the node of a default route, and fib6_flush_trees allocates its
+> serial before walking the tables, so it can overwrite a newer serial
+> stamped by a concurrent route change.
+> 
+> Validating dsts by comparing serials by age, as Ido suggested [1],
+> needs node serials to only move forward, so both writers have to be
+> fixed before the respin of "ipv6: tie dst validation to the lookup that
+> returned the dst" [2].
+> 
+> Patch 1 stamps the default route node with a fresh serial on link
+> failure, and patch 2 allocates the flush serial under each table's
+> lock.
 
-  ice 0000:6c:00.0: ice_add_rss_cfg failed for VF 0, VSI 2, error:-5
-
-The PFs configure the same profiles, and firmware already lets them
-share an ID - what is missing is a way for a PF to find the ID another PF
-uses for an extraction sequence. This series keeps a list of the shared
-IDs in struct ice_adapter.
-
-Dropping part of the default RSS configuration, for example the 12 GTP
-entries added by a6d63bbf2c52, would also make it fit, but it would take
-the default GTP hashing away from users, which feels more like
-a step back, and it only moves the limit: without sharing, the IDs
-grow with the number of PFs times the configurations of each,
-so VFs and ethtool settings can exhaust them again. With sharing,
-they grow with the number of distinct configurations.
-
-Patch 1 fixes a profile ID leak on the error paths of ice_add_prof(). It
-is independent of the rest and comes first, so that it can be backported
-on its own.
-Patch 2 shares the IDs of the default RSS configuration, which fixes the
-exhaustion.
-Patch 3 shares the IDs of all RSS profiles added through the flow API
-(ethtool, VFs, replay).
-
-On an E810-CQDA2 split to 8 PFs, with a VF on each PF and the same
-"rx-flow-hash" settings on every VF, the PFs hold 126 IDs and fail 70
-allocations before the series, and hold 37 IDs with no failures after
-it.
-
-Patch 2 and 3 were also checked on an E830-XXVDA8F with
-one VF per PF and "rx-flow-hash {tcp,udp}{4,6} fn" on each,
-all 32 changes succeed with no ice errors.
-
-The series is for iwl-next although patches 1 and 2 carry Fixes tags:
-sharing profile IDs between PFs is a new feature rather than a plain
-fix, and patch 2 builds on the shared devlink instance holding struct
-ice_adapter, added by
-commit 6381ef1b1338 ("ice: use shared devlink to store ice_adapters instead of custom xarray")
-which is not in net, and it is too large for net.
-
-Notes for reviewers:
-- CORER, GLOBR and EMPR clear the IDs of all PFs, and every PF empties
-  the list while preparing for such a reset, before it can allocate
-  again. A PF that prepares late can drop entries made by a PF that has
-  already rebuilt; that only costs sharing, the IDs stay valid and are
-  freed as private ones. Skipping the flush on some PFs would instead
-  let a PF join an ID the reset freed, which firmware may meanwhile have
-  given to a PF the list does not track (DPDK, a PF assigned to a VM).
-- Sharing relies on the device serial number identifying one device,
-  like the rest of struct ice_adapter; E825C and devices without a
-  serial number don't share.
-
-Changes in v2:
-- Squash patches 2 and 3, so the series no longer adds the shared flag
-  and __ice_flow_add_prof() only to remove them again (Przemek)
-- Use scoped_guard() instead of guard() (Przemek)
-- Name the error variables in new code err, declare the loop counter
-  in the loop header (Przemek)
-- Drop the special case for devices without a serial number (Przemek)
-- Drop the comments that repeat the code, reword the one on stale
-  entries (Przemek)
-- Drop the zero initialization of struct ice_rss_hash_cfg, which only
-  the shared flag needed
-- Link to v1: https://lore.kernel.org/all/20261126123114.893916-1-jramaseu@redhat.com/
-
-Jakub Ramaseuski (2):
-  ice: release the profile ID on ice_add_prof() error paths
-  ice: share RSS hash profile IDs between PFs
-
- .../net/ethernet/intel/ice/devlink/devlink.c  |   2 +
- drivers/net/ethernet/intel/ice/ice_adapter.c  |  12 +
- drivers/net/ethernet/intel/ice/ice_adapter.h  |   7 +
- .../net/ethernet/intel/ice/ice_flex_pipe.c    | 355 +++++++++++++++++-
- .../net/ethernet/intel/ice/ice_flex_pipe.h    |   9 +-
- .../net/ethernet/intel/ice/ice_flex_type.h    |   1 +
- drivers/net/ethernet/intel/ice/ice_flow.c     |   5 +-
- drivers/net/ethernet/intel/ice/ice_main.c     |   5 +
- 8 files changed, 384 insertions(+), 12 deletions(-)
-
--- 
-2.56.0
-
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
