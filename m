@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689969;
-	b=YnCUWQd7JUow6l3GZpOPRnCxovzE5VMe1D5o9vNZFACyclDEn8BLoTVpvEkWawUqyWES
-	 p+11s2WxupNk4oqe3tubIGXRlK97TU3RFL42wf8DZiVw7z5EADRnCC8vQ89zCRyThCAHu
-	 GQJoQ2RqcYvQtAElV0Ihzlb6lo1pcIP3sNRsp9dOkLMWDW0BcpI1rvDWMZ5uR+FqrPiAW
-	 z6DWEhmyVMaaBsqCOZEhi9Rn8N/4BiMCl60iOx8pufXHPwDgGUkWWa4g2vDmlS3VbfMMT
-	 YEtPgK6zCDyK+LQYVrbXzS6M2aYKwjxOzxmgjklCZp5pkUs2326EFchi/+6HMAOjwrw==
+	t=1796689970;
+	b=fD64um7AMT/LmK1W68R8LI6gVPsdj4dJzcUtIkwaYH262gLNeEk4bUzhgBmmL+DbBWVH
+	 z4wKM20iv8bftl7jryMx7gmbpAcDoGx99mA+zuce6JU4XZ+RqCP5d4QVBER+gPjC98q7q
+	 TNJQdHFkOs3bZ5BurbMai4v+LfC9jZ4KD+atyrlDYniO6UKAhJ5kd2L4ByonAocpNlDXZ
+	 5cHjvez9l9dDobh2vf253UxvxZ5gQ1SxClZ2GR9uc9L5heUBn+fSlhvig4vmstByGt+OK
+	 CJ8TS901poa8mYe4TOx9MSx4rdAMQXutVA8Jvu1v7l/4yiP7JzNo0KuwU168dkG8LhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4ysUPlKP31rjm2qm04+hZlz4SsMED+I46p9ZEVd+stA=;
-	b=3fnXzgsvMD0ZsyeOOxJTSRKN2E8hTOGaJ1JMaEnJvT7ltGr9Ess55MIU3YAqzeFV8OgJ
-	 8M/oi1cHvoh6NeHy5kUbMXn/n1IjffxpTyTvUXsb6Y2tvV4gC/a/0h1xpin9njLVjcVNO
-	 Me0NRbiNL0rS8je0Rj0BwMtcixSGFVIhRQWvxYn0eXr3Bg+aNhVw8mlRt7LSzlhJx2620
-	 Qmb3RhNd+bypbcU8BE80SoRvsGAwbSJOzeJw7xBDv0k+2dSOS7ShTntce4I2HwQwrIkqc
-	 H4m/kwcoC4ph7qD6VqDCS1NBE0Skwtoh/l7mNjUZt7gGyov0p37G2kIVuJHJ5Z03bVQ==
+	bh=65T3Mlj4/H7OjzavpBvH0KgWu9bH0QmabNsIBSmS+so=;
+	b=agIEO/xI4KVnTwd7ejrbK6Y6jsFtoYeb2HC+Lv7dRcmrM7+zzV05IN4aIRTNmO64Gx+s
+	 u+03Xhk6ZKj2JL2MwY6e8C6+H2s15IcL87lnpZwOtpSJaVmevBNqwLLq92S+FcZQw0so2
+	 efwGW/+Hqjy5cCLJmF2VFET+p+LzZn+AmKUWFRoAFzp5uzo2FrhrVsvCg0R5mQVdo1gnf
+	 5sF8veEkVVGXQM7yTpEvE4cbVkPIfvDTnZ3M0nAyan3NIv+Jj3x7842nRZEbW0izXD1Ze
+	 YO9fx3icClNeaSw/80oeN8QQoUTI1bYXyqHwDnHIqcQ1GFyLx60LVuBiTx6Smc8XTlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fi/FII2F";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kZ/Ltdma";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2856606A6AA
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 00:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2856606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F06606A33A
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 00:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F06606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fi/FII2F
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5adf7eacdso4624132c88.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 16:32:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kZ/Ltdma
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f12565so2824846c88.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 16:32:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796689968; x=1797294768; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796689965; x=1797294765; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4ysUPlKP31rjm2qm04+hZlz4SsMED+I46p9ZEVd+stA=;
-        b=Fi/FII2FBCSX7onDILuKxPgFg6j/3ECs9VZjdiHn89HV2uxJF4WthbceB2PFn+iYD9
-         FCbtkgb5ECvxM1wszRmBQECF+mj3ZMvhfUKmqVlAOZsUjzFEsDP2g2wKzbVp8dDta8kZ
-         GwzDrs/M6qDQ4rndfCmfKl8OOJn6Kw8BW38TTXvNXRUFq+Qdnye5gaORhYs/+RAVNWi8
-         1Nm57pAI5oyeyeLVEe6qooo+OD1oN0fPazr8PSvlne+bsrn34fQwJKl/bG8t7TAOvFZ1
-         3vywwJjExMzLFFgchzK5QeVOb1DRFjU2pXE6RnOwofJyLDwpeBQGC2y3W4ARZ83COt1n
-         N+6Q==
+        bh=65T3Mlj4/H7OjzavpBvH0KgWu9bH0QmabNsIBSmS+so=;
+        b=kZ/LtdmaQH0CC+oQJBlFmc9GCEHweAYRutqnLwHGbYvFdObY//22weHaw6aoioQhTy
+         21UQ+5LU8ncapYdZrjGEQ99QbiyjiHMoMdjbaex/avipxLEU+WdphhE8pgQAPdKQzoyo
+         zAE9EZb8V5h+R4WS6Igf1EeEJLK6/OP8VyKJg9wHmI9JCzkz3+IhY0W3KoNQX9TA3Yei
+         stqtMAQ/X+wTkyPuZid62rE9lVaZy97kHROtP8eHgKThbYdtslaR+QshmLPNgyHrUGor
+         XrMhpBP2KhdlRNi1hk2/HKBTemY26JQlJytei6ck++CssJy5j0dwbJeAO9Wdmml9n/Dw
+         KawQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689968; x=1797294768;
+        d=1e100.net; s=20260707; t=1796689965; x=1797294765;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4ysUPlKP31rjm2qm04+hZlz4SsMED+I46p9ZEVd+stA=;
-        b=Y3leHQec4cZjumwEevtLCWXjfh1pLvvi9EonSJtoWFORxIu9AlDCADnfv3FoS2bryg
-         HJccZb/8hSMGkZwZJKIYO+oRagC3WQa/LVBdtJ4ibB/h2S8lPipm88ykvpDDDdWU7lpT
-         f5XPHYnCH0BqzkuoxFTgKuGCnd8Od5YkuGb0AOgwhmOOOPjgRtXMPWj91whi8Jgqa2+o
-         H9/FjsFAbOeZxhzH61sQcUcg4eqCaDo6FKY1mM/p2/bm4gnAvkvr+/4tE3WXssHirjlV
-         Ah7S/G97HmxuDK1X0AEwBjmVyZXneCa+HObtxs8FthgOiGPAr5azrm9HIAPScUNIy492
-         +WVw==
-X-Gm-Message-State: APuU4Z+2IqkIdt+SsMyg+9w9eO365zV+Pgqri4FSj9BWkjcW/lZdh/h5
-	PoUlM82Z9MfTvbNwsYu4HPf37/WZScsUO7Mer+4nLHIyKT3VdloO/oixVusOxJKOsEg=
-X-Gm-Gg: AZFdTZfKv8PE6BqWrg5lxBXZyeP3Sb/PvFlaY3vP3Um/18temWXiPKHCZX1bnurQQFS
-	9M/BfMQYv9HECOBQ8w2L9GoeJtXdiqB2Yw1zGCqsTIwstur7nqDIgu8xUmnb2aFl1BpQrNo++Bm
-	pniMFBxWq02gTIqHMxxvIICIcwU9OcFiEvz1RoKnt6XFpwzyGPFIPDkxdkN/5KC9GfXmj1pvjgl
-	KT3TBdKcDatRqWvc+2nYhOeeOIK5NrwZtSBfRikoIG2O1GL/amKzF5NZePh0gopaGlwrdgyHjF3
-	HxlZfeFbGkBCdcKTGJEFmV3Ee/ijNoIA/rqANuf0Yk29CACkvpPis0i8DOtlVOmkELC+uXbqL5r
-	Z/tdsXeyrqcrhvWhtHwFsJ8BEJ2wAV8ePuYV6657SGwREyVPAuuGGaPhgCh9w5BvSYblGAyEISs
-	dW3jy+Xf7hia/CAowJugl91pEHIMZ32VIptDYM6+QQ1KOogMPTrMSMbyINVnSR2x6h4ibptwmZg
-	te84Gk3MB34rm1T2G+M9n6SHvhN837yZQTHOq4So1n5dbykO3GgdWjkvDiMGcYcKs4hTW3jROJc
-	Y2g+zUYGQssaXyBOnWW0qMEExm3W6pT1kmAglpws38YqVtRspxxk2DEQVokOFow+Pyn/0dFO6Vj
-	q9RcQPn8KHkUxe46/Z5laNx0uCJaZ8RaIVY6sbC7tXIkbkzM7vzoJJ8xhSIKLiCATg6Rfr3z82X
-	cZ+KZBhd1+f26PkW6/iA==
-X-Received: by 2002:a05:701b:4516:10b0:1b5:9075:2334 with SMTP id a92af1059eb24-1b5d70e3337mr11569910c88.12.1796689967653;
-        Mon, 07 Dec 2026 16:32:47 -0800 (PST)
+        bh=65T3Mlj4/H7OjzavpBvH0KgWu9bH0QmabNsIBSmS+so=;
+        b=t04x/ZgVRARTx40CIYvwk7+iZTY9MKKB89zIDvz5lUZBGxmt1lk1n0i3a9tFVIWbBq
+         Kaxd/sCmJ+PU9brOBKnrgnoaw3kyCXhEw8rJ3TtPwn91uWIbbr81sY+rg++h8U513PmS
+         JlH0YlI0zDgAVo027P12DdZRnpONI4bPXzba5f6zC2WCtUWXpDo5T1CZOfBCoJiL7n2q
+         VvWuDe2dzj9A5AOqJpnyMhSalExf3LS1I2SnaSsH6vIN0ods/DyVH9w7AJwSU3GfaasK
+         aau+0U35LxSWBY0fiBum+w1bmwFRoWV5RsSrkiEQ5JDHeQmwqgaLQ6G4vjz/N58Pa7Gj
+         nU6Q==
+X-Gm-Message-State: APuU4Z/ENVst/8jnc4qtI4/1KN6uoN42mMMfMa78Yhvklsox4kyr5G7A
+	sKf7IsMKyeGvDazWE5UOvj6fONvGIcKVJy8VjQPFvVuEDyVenFtac4BtH1vnxDbyOQg=
+X-Gm-Gg: AZFdTZduXIVAgnvS5TkbDhDHQwGs0T9sBe2rIH7ykPbgA7GPxVyNYTYUGMpLzGTqnda
+	mxdrimd4tr9pW5tVpemhgru9sI7zlIhKJZ4EA/h3PpFczIWB8JodOrDoVIFaQdrBPEv2nScRN6U
+	fIBFhzhvdeX3L6DiXxyhDHkI6TtaDq+YdaAxNWMXRekIm6FsOtWUCy3rORCkGSzEPQC1VUb/3yV
+	q4Pj9WGOggLshPeAGDFqCRkaI+qMdwW0ocDrDkb4Kcj+6QnkURWhaQAGKcG8yeC2yHRd24RI1aE
+	s+GF7CQHJH4WlxTN3A06zj8bI1SEDPHgsfL3hbAOzv0YwTFUMpaDgkfqaBHURUjzRuceAopHyjK
+	K7scLvCkxvc9HQTINelFUTPYDwa3ivGO+5VnWtlK98HabdIHiyaGnv2uscaisvyN08XlSNqJ32R
+	L0NusJtdaJSpwxVFSy9KOCjMgKpylXm3I3ftc9Bm79stveHFi/5G/7H/P5WLhlJj68Xl34LRGYN
+	vKovpRcpqP1nSWQwsO1YheDqqVPHqW2qTmeshDQbXAb8agjmt846GGFf8YxVvZoaIRLUgLb7rMV
+	5ZJjDPk6MnBYWH/4mE8zBSCPMWK39mq+2yOWJzXThEL4txACRrjbo7EfTMI/WjaLAc/VRxsvbTx
+	sUh3lDnbsdmvHJA3pk4vwjNqJZruB3qbVQoRvlA+FDMWnQWR1jqmN8uzPvxHIaPnPXG2a//6XTY
+	sh6mwWH77scfOJx0Xupg==
+X-Received: by 2002:a05:701b:4346:b0:1b3:beea:eee5 with SMTP id a92af1059eb24-1b5d705ed11mr10151993c88.1.1796689965216;
+        Mon, 07 Dec 2026 16:32:45 -0800 (PST)
 Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm39761061c88.4.2026.12.07.16.32.46
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm39761061c88.4.2026.12.07.16.32.44
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 16:32:47 -0800 (PST)
+        Mon, 07 Dec 2026 16:32:44 -0800 (PST)
 From: Ahmad Byagowi <ahmadexp@gmail.com>
 To: netdev@vger.kernel.org
 Cc: richardcochran@gmail.com,
@@ -88,10 +88,12 @@ Cc: richardcochran@gmail.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	vadim.fedorenko@linux.dev,
-	andrew+netdev@lunn.ch
-Subject: [PATCH net v8 3/8] ptp: ocp: preserve auxiliary SMA routes on DPLL changes
-Date: Mon,  7 Dec 2026 16:32:36 -0800
-Message-ID: <20261208003241.28083-4-ahmadexp@gmail.com>
+	andrew+netdev@lunn.ch,
+	arkadiusz.kubalewski@intel.com,
+	jiri@resnulli.us
+Subject: [PATCH net v8 1/8] ptp: ocp: serialize SMA routing across sysfs, PTP and DPLL
+Date: Mon,  7 Dec 2026 16:32:34 -0800
+Message-ID: <20261208003241.28083-2-ahmadexp@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208003241.28083-1-ahmadexp@gmail.com>
 References: <20261208003241.28083-1-ahmadexp@gmail.com>
@@ -106,68 +108,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A DPLL frequency request replaces the complete input selector,
-discarding timestamp and frequency-counter routes selected through
-sysfs. Preserve routes without a nominal frequency, and replace
-only the routes associated with a nominal frequency.
+Connector direction, enable state and routing are shared by sysfs,
+PTP pin verification and DPLL. Individual register writes are
+protected by the MMIO spinlock, but that does not serialize the
+whole route change or a reader's view of direction and registers.
 
-Zero-encoded 10 MHz cannot be combined with any other selector.
-Return EBUSY without touching the registers if auxiliary routes
-would otherwise hide a 10 MHz selection.
+Use a mutex around the SMA accessors in those paths. Keep the
+spinlock inside the register accessors. Initialize the mutex before
+resources can use it and destroy it after the DPLL, sysfs and PTP
+callbacks have been removed.
 
-The interaction was identified in the routing paths and validated
-with a modeled PPS1 and TS1 input. The host test checks that an IRIG
-frequency change preserves TS1 and that an incompatible 10 MHz
-request leaves the input unchanged.
+Code review identified the locking gap. The missing SMA mutex
+destruction was identified in the review forwarded by Simon Horman.
+A host fixture runs the driver callbacks with a controlled interleaving
+of sysfs and DPLL operations and modeled registers. No card was tested.
 
 Fixes: 09eeb3aecc6c ("ptp_ocp: implement DPLL ops")
+Link: https://patchwork.kernel.org/comment/27445092/
+Link: https://patchwork.kernel.org/comment/27445189/
 Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
 ---
- drivers/ptp/ptp_ocp.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ drivers/ptp/ptp_ocp.c | 65 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 48 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/ptp/ptp_ocp.c b/drivers/ptp/ptp_ocp.c
-index 8f385f177e97b..df29175877a1d 100644
+index 625a85b2dc7e5..d5b5e85ddf31b 100644
 --- a/drivers/ptp/ptp_ocp.c
 +++ b/drivers/ptp/ptp_ocp.c
-@@ -5892,9 +5892,10 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
+@@ -417,6 +417,7 @@ struct ptp_ocp {
+ 	u32			ts_window_adjust;
+ 	u64			fw_cap;
+ 	struct ptp_ocp_signal	signal[OCP_SIGNAL_NUM];
++	struct mutex		sma_lock; /* serializes routing and connector state */
+ 	struct ptp_ocp_sma_connector sma[OCP_SMA_NUM];
+ 	const struct ocp_sma_op *sma_op;
+ 	struct dpll_device *dpll;
+@@ -3382,18 +3383,23 @@ ptp_ocp_sma_show(struct ptp_ocp *bp, int sma_nr, char *buf,
+ {
+ 	struct ptp_ocp_sma_connector *sma = &bp->sma[sma_nr - 1];
+ 	const struct ocp_selector * const *tbl;
++	ssize_t len;
+ 	u32 val;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	tbl = bp->sma_op->tbl;
+ 	val = ptp_ocp_sma_get(bp, sma_nr) & SMA_SELECT_MASK;
+ 
+ 	if (sma->mode == SMA_MODE_IN) {
+ 		if (sma->disabled)
+ 			val = SMA_DISABLE;
+-		return ptp_ocp_show_inputs(tbl[0], val, buf, default_in_val);
++		len = ptp_ocp_show_inputs(tbl[0], val, buf, default_in_val);
++	} else {
++		len = ptp_ocp_show_output(tbl[1], val, buf, default_out_val);
+ 	}
++	mutex_unlock(&bp->sma_lock);
+ 
+-	return ptp_ocp_show_output(tbl[1], val, buf, default_out_val);
++	return len;
+ }
+ 
+ static ssize_t
+@@ -3433,6 +3439,7 @@ ptp_ocp_sma_store_val(struct ptp_ocp *bp, int val, enum ptp_ocp_sma_mode mode, i
+ {
+ 	struct ptp_ocp_sma_connector *sma = &bp->sma[sma_nr - 1];
+ 
++	lockdep_assert_held(&bp->sma_lock);
+ 	if (sma->fixed_dir && (mode != sma->mode || val & SMA_DISABLE))
+ 		return -EOPNOTSUPP;
+ 
+@@ -3473,11 +3480,13 @@ ptp_ocp_sma_store(struct ptp_ocp *bp, const char *buf, int sma_nr)
+ 	enum ptp_ocp_sma_mode mode;
+ 	int val;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	mode = sma->mode;
+ 	val = sma_parse_inputs(bp->sma_op->tbl, buf, &mode);
+-	if (val < 0)
+-		return val;
+-	return ptp_ocp_sma_store_val(bp, val, mode, sma_nr);
++	if (val >= 0)
++		val = ptp_ocp_sma_store_val(bp, val, mode, sma_nr);
++	mutex_unlock(&bp->sma_lock);
++	return val;
+ }
+ 
+ static ssize_t
+@@ -5788,6 +5797,7 @@ ptp_ocp_detach(struct ptp_ocp *bp)
+ 		clk_hw_unregister_fixed_rate(bp->i2c_clk);
+ 	if (bp->n_irqs)
+ 		pci_free_irq_vectors(bp->pdev);
++	mutex_destroy(&bp->sma_lock);
+ 	mutex_destroy(&bp->cpld_lock);
+ 	device_unregister(&bp->dev);
+ }
+@@ -5838,10 +5848,13 @@ static int ptp_ocp_dpll_direction_get(const struct dpll_pin *pin,
+ 				      struct netlink_ext_ack *extack)
+ {
  	struct ptp_ocp_sma_connector *sma = pin_priv;
++	struct ptp_ocp *bp = priv;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	*direction = sma->mode == SMA_MODE_IN ?
+ 				  DPLL_PIN_DIRECTION_INPUT :
+ 				  DPLL_PIN_DIRECTION_OUTPUT;
++	mutex_unlock(&bp->sma_lock);
+ 	return 0;
+ }
+ 
+@@ -5856,12 +5869,18 @@ static int ptp_ocp_dpll_direction_set(const struct dpll_pin *pin,
+ 	struct ptp_ocp *bp = dpll_priv;
+ 	enum ptp_ocp_sma_mode mode;
+ 	int sma_nr = (sma - bp->sma);
++	int err;
+ 
+-	if (sma->fixed_dir)
+-		return -EOPNOTSUPP;
+-	mode = direction == DPLL_PIN_DIRECTION_INPUT ?
+-			    SMA_MODE_IN : SMA_MODE_OUT;
+-	return ptp_ocp_sma_store_val(bp, 0, mode, sma_nr + 1);
++	mutex_lock(&bp->sma_lock);
++	if (sma->fixed_dir) {
++		err = -EOPNOTSUPP;
++	} else {
++		mode = direction == DPLL_PIN_DIRECTION_INPUT ?
++				    SMA_MODE_IN : SMA_MODE_OUT;
++		err = ptp_ocp_sma_store_val(bp, 0, mode, sma_nr + 1);
++	}
++	mutex_unlock(&bp->sma_lock);
++	return err;
+ }
+ 
+ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
+@@ -5874,16 +5893,25 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
  	struct ptp_ocp *bp = dpll_priv;
  	const struct ocp_selector *tbl;
-+	u32 val, aux = 0;
  	int sma_nr = (sma - bp->sma);
- 	int err = -EINVAL;
--	int i;
-+	int i, j;
++	int err = -EINVAL;
+ 	int i;
  
- 	mutex_lock(&bp->sma_lock);
- 	if (sma->fixed_fcn) {
-@@ -5906,7 +5907,27 @@ static int ptp_ocp_dpll_frequency_set(const struct dpll_pin *pin,
- 	for (i = 0; tbl[i].name; i++) {
- 		if (tbl[i].frequency != frequency)
- 			continue;
--		err = ptp_ocp_sma_store_val(bp, tbl[i].value, sma->mode,
-+
-+		if (sma->mode == SMA_MODE_IN) {
-+			val = bp->sma_op->get(bp, sma_nr + 1) & SMA_SELECT_MASK;
-+			if (sma->disabled)
-+				val = 0;
-+
-+			for (j = 0; tbl[j].name; j++) {
-+				if (!tbl[j].frequency && (val & tbl[j].value))
-+					aux |= tbl[j].value;
-+			}
-+
-+			/* Some boards encode 10 MHz as an empty selector. */
-+			if (!tbl[i].value && aux) {
-+				NL_SET_ERR_MSG(extack,
-+					       "10 MHz cannot coexist with the current SMA routes");
-+				err = -EBUSY;
-+				goto unlock;
-+			}
-+		}
-+
-+		err = ptp_ocp_sma_store_val(bp, tbl[i].value | aux, sma->mode,
- 					    sma_nr + 1);
- 		break;
- 	}
+-	if (sma->fixed_fcn)
+-		return -EOPNOTSUPP;
++	mutex_lock(&bp->sma_lock);
++	if (sma->fixed_fcn) {
++		err = -EOPNOTSUPP;
++		goto unlock;
++	}
+ 
+ 	tbl = bp->sma_op->tbl[sma->mode];
+-	for (i = 0; tbl[i].name; i++)
+-		if (tbl[i].frequency == frequency)
+-			return ptp_ocp_sma_store_val(bp, i, sma->mode, sma_nr + 1);
+-	return -EINVAL;
++	for (i = 0; tbl[i].name; i++) {
++		if (tbl[i].frequency != frequency)
++			continue;
++		err = ptp_ocp_sma_store_val(bp, i, sma->mode, sma_nr + 1);
++		break;
++	}
++unlock:
++	mutex_unlock(&bp->sma_lock);
++	return err;
+ }
+ 
+ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+@@ -5899,8 +5927,10 @@ static int ptp_ocp_dpll_frequency_get(const struct dpll_pin *pin,
+ 	u32 val;
+ 	int i;
+ 
++	mutex_lock(&bp->sma_lock);
+ 	val = bp->sma_op->get(bp, sma_nr + 1);
+ 	tbl = bp->sma_op->tbl[sma->mode];
++	mutex_unlock(&bp->sma_lock);
+ 	for (i = 0; tbl[i].name; i++)
+ 		if (val == tbl[i].value) {
+ 			*frequency = tbl[i].frequency;
+@@ -5977,10 +6007,11 @@ ptp_ocp_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto out_disable;
+ 
+ 	/* Before the first error path that calls ptp_ocp_detach(), so
+-	 * mutex_destroy() runs on an initialised mutex, and before
++	 * mutex_destroy() runs on initialised mutexes, and before
+ 	 * ptp_ocp_register_resources(), so this sentinel cannot overwrite an
+ 	 * adapter number the i2c notifier stores during registration.
+ 	 */
++	mutex_init(&bp->sma_lock);
+ 	mutex_init(&bp->cpld_lock);
+ 	spin_lock_init(&bp->cpld_adap_lock);
+ 	bp->cpld_i2c_adap_nr = -1;
