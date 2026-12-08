@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700005;
-	b=Yucw7jQL8g3MNZI/g2HROOF5gqQUz6QntP4SOxhejuvhLV4IHQLYXI7YQ0IFkPOcoqTu
-	 Ny50nPVJ/doej6BI6aG6ehauq79hVTFkg8BuBXnkX/r3Ls26au0PmDIMlk3+GTO+phmeR
-	 zmHAC4g5AZbSOGJWHY7gxmbZ2uyIEGQf6xdFdJi/+7oDt+t9H12YQ979M5HhDMzWhY5Pk
-	 C9gJxpYIKfWAhILq3SwOFXpmQ6na7T3Lco9u+JXIo28PNA0hUvVcIEiq9o+tPJNq44H4h
-	 5ePtdxkcMTBV1uRDrSO10S6S3KRi99a3RYxISjEMtHljjgEyKoiHysQmRKwpOyw+GOQ==
+	t=1796700009;
+	b=a/g67m8rbcnaQPgBGdob168fKGMFLBwqpZI7Z3tYIApfglTFr/RIOSMieQ/RkmszEPaC
+	 WoWkWglG1OkZOJNu8DiTecQcXx9UnYHLNRpTxlQkANhkk9LHO7jpQfjFfwmMZstaRbknq
+	 1jFvM16/IG99Q+jdTkEBpGQZV1J1wgChQ+UkvSDRTsFPdhWgXLY4LQxnyywBgenXQRzsG
+	 DH1q+RaLdO7q9bt4o09hV6uCu45ffXi2g/Nu2s9K45E1P/3tC3gBR+oi27woLyjJMFYFP
+	 1W4py9OOqgCpCCa1P5xbJwd513i9Drwl7m4cN0EM8yQWHOW8FTVTCIkaXapmYhKqSWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=VWPZCsv0O/OGizLJtQDj7QiSTfINFX9kKgF5Gm8dWcw=;
-	b=T5G26GaxkHrdQqM49sGxPNof+LLygxncqBMVz9uhBd6iiWsTNQD52DA4tOsAKo+k7wWr
-	 1xHz8LmsRa24IGRkQGJclak/hb59DIRHESdlHIvTjZoor+8gLBXyEeHnrwHWMNOX1ngCB
-	 JDN0KR2/fiVKVkiBSW6ASlYRBcn5zkF7VArePuIyr4eQzI/MomFeb8G71C9C/a7EZgQ6J
-	 GumOs22WTrO0XNBeOU3s0Ssetk8rjIDkBqkxU/Qx5BrVUap+KYChE/k07YhuyhpmxfyzQ
-	 VupQubqvI5t/Z367BcxkRc4iWuzXmuRfku+Fgb6ZV+00QS3l6ng/WLP/wLco8/TPg6Q==
+	bh=ZreI957np7BKYUWnj5II1ZYJosfn+nWFkHgEEJ7LDv8=;
+	b=rR2eO1terd3mTHZJR8YKSKsiIOkueuVjMRi9FLQzHo3EeEg83ia6oz63t0kQ89+osmL1
+	 g1YRaXtKLSYvWQ59W8Q7zQwnetSHiMb9B22ZYtktp1BJqqrdmTS1oYGRXe/OgmT3az/cI
+	 Uh5azRIQDZ1I+abZ3naOm7eZTicF3xkuwyAdf6MreFLG1NZep39djX/zLjrG3QagCL8T2
+	 I0kOqf7SuJLR3JqIv5GmwUfAyABTm7W8erWwbu1L2SBuI+ydoV6LdapNmeuLctXHZk3Ai
+	 x8XeHxa6WZtjZZ0+QPxGQgwLVmGtcBFbWA3XMxyisYkzoBucL2eN9q4AmBMYT7NJtww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5oSbr7a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATEJKoKn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8549606A31D;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123D8606A333;
+	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5oSbr7a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6598D1F0092B;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATEJKoKn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A491F0092B;
+	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796700005;
-	bh=VWPZCsv0O/OGizLJtQDj7QiSTfINFX9kKgF5Gm8dWcw=;
+	s=k20260515; t=1796700008;
+	bh=ZreI957np7BKYUWnj5II1ZYJosfn+nWFkHgEEJ7LDv8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=f5oSbr7awwG0nUXwk4x3bTNO7dTNOSo8fn4fil6JXBlyVC51mEq+jo/rOW8vtOqPm
-	 QFe8iI0XeUace0Ar13SYpDzFBuTZJi8cw8V8dJnWOpInsEf3qXvlpGpAFoHGpGX/bf
-	 Hvw9UhqrK/iykbdKdPDujKqkSIjyqnauwNbYa0K0g6B3kWYCdUCPMi65Vk/ioLmfff
-	 LKzcdAO1NuPxm9Xx8mRWapgZN+JKui+vmn7RzIXqzbifz8TYvkegGpu4ZqsXC6ryWL
-	 IhAKWApzjdBqMy4qosVU7PMq34UkLYltUIYTWMdb7XiRCM5AzU076iDp8a8oIra9RR
-	 XKAv56vJpg2aQ==
+	b=ATEJKoKnKGp17VNfaM1faKFri+kw1+xXpZgYWLPHrvpsMVOEh0GGtTbiyfJ+aRsE+
+	 9CEKiasNVNfoKAqCzD7/CxZHBTJtjeasu4+hPpN+Gst+YEWHsL51bgk479YVEEgfq2
+	 DUvepqM3OnRkn8bddniHNQmSg21oz7TIg6ki46XnwbePjeKLrLw40sIgb6sHi6zTkT
+	 BjDgJDcO1LgGsrqjvGwPaD2Q0ZeTGBdnTRHEKUuN4QXXUpdGC1zZ1NVjIAjtRKpzcE
+	 ONM2usdSSm15XBnmpi0n8NJIhp1mn3Lpupvvu2zkfjuPw8jlOZDRA2J4Ea6TMjRYbj
+	 Y0HlPIB692evQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AC03924A6D;
-	Tue,  8 Dec 2026 03:20:05 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BFC3924A6D;
+	Tue,  8 Dec 2026 03:20:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] tcp: Skip congestion control updates for the same
- instance
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179670000415.439357.10310015883955796781.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 03:20:04 +0000
-References: <20261204064347.1236840-1-p@1g4.org>
-In-Reply-To: <20261204064347.1236840-1-p@1g4.org>
-To: Paul Moses <p@1g4.org>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, edumazet@kernel.org,
- ncardwell@google.com, kuniyu@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- martin.lau@kernel.org, kuifeng@meta.com, ast@kernel.org,
- stable@vger.kernel.org
+ <179670000714.439357.14711772461701534226.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 03:20:07 +0000
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ linux@armlinux.org.uk, lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 04 Dec 2026 06:44:11 +0000 you wrote:
-> bpf_struct_ops_map_link_update() invokes the subsystem update callback
-> even when the link already uses the new map. For TCP congestion control,
-> tcp_update_congestion_control() then adds and removes the same list
-> entry, which can corrupt tcp_cong_list.
+On Thu,  3 Dec 2026 08:31:36 +0100 you wrote:
+> On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
 > 
-> Return success without changing the list when the old and new
-> congestion control ops are identical.
+>  - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
+>    params,
+> 
+>  - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
+>    sending pause frames
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] tcp: Skip congestion control updates for the same instance
-    https://git.kernel.org/netdev/net/c/39920e20d7e3
+  - [net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
+    https://git.kernel.org/netdev/net-next/c/fa54bbfafb9e
 
 You are awesome, thank you!
 -- 
