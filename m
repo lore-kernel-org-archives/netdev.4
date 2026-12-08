@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762087;
-	b=CuEyO/YGB1NerN36qe30s6NGzH0ldgbnN6YT80XzpMJOWAHMx9a0sCkqOHIhcKodb0mW
-	 y1oHlixtyJDWWRGOE2ptHilQPjy8X/tantvIC+r9dNvg7yvvCUh9np3GrQfgG/NJT28I+
-	 gzxvzE3W2ORLzM7q9yi3Vt2X694KfhM2tsHelPbg5+5g5kH8iA1UhSypx08NQFUZ0w12I
-	 PvXwimKWLpE3LnwMoW0S1IxFjVmqF2kvzd4WEIOJZwbSXuEdx6wlsJ3i88fX6OICRG/rF
-	 T00MVBy8i6U4kimFV4XwbHmP7unAkoE2SpEkGr0eQecxsrtoTD662zpWu7Ka8y4mD+Q==
+	t=1796762100;
+	b=QxC4Uu7bGSbgW85xLoe5q+jm0f+6GQIXwPoVpq5YTh+XrZ1hSa4fJdISKZfGvRdKhr5h
+	 SelM52aWC5OX9OjQ1tvubchq6euw5XzULeiYjM9PaBLlUUCsM5PuCJb5+1AXCL3O6Dx7P
+	 6hrNKwmdi6l/oeO2cEBafHKWbfQd/TILpS1YjC2NhQhfMxz+X3vXq1ZGGZUQsE6AEJxt/
+	 vBdA1KkPcDvUeQgHnDzRyhK5jXbLceomAOgN/GpceZzyBw7lfjxcPt0FVcCle/ZJMBOD8
+	 ViGHDhvbcR+xE/Bdtgc2LKgx+xGlYseMgzXZynjGr4KtHG6WHvwrcQWKe4swlaTguRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762100;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
-	b=BButGIIrmR/eNBltCFlcPKbT1AcZ/I5i5AmEPQsZiFpBkDzyqJOk1EX3jfvCCq2gCB9Y
-	 PscT6+eFFQkTtGqLphFOo8xM8VGjhas8mrAgJdo1UNMZEq8Rok/scbhfgOeOClR78gFo/
-	 f/u/uDmFZ2n5eG02y6JrQvM6VDt3i2LrSFPXSPeYfqSURb/FrkHg4Lcv/D4rDPd1p8AJf
-	 2iZCw6xfCSwRx9VM+KYVy6DOnUWopzmyLhYDGpMgindwHmT1aIONPoMTb1Oky6UD8ABrs
-	 ialkEZj/b2jgoHdWtHZ6/LSWv712TKC13qzCud+rSlAAmz82uDRli+hU/S3bYTMG7/g==
+	bh=2iMT/wSyzyXfAZccQJUsELcC33DUvP81NpBGPknSP5w=;
+	b=2Yj1xMq6UNc18/76fPGrGZxmTf1r4yaHQOQqEJAtEguYMzXA1SJAJNOHg8u/4o86zHAT
+	 h2Dw103s2hdrSN1GMOfSDxI+9fUrk924OiVbJqU78ikv1KWH3MK0g8EYs+mpuTFpjSzG9
+	 4C7NkHUY2GfFVvvzqgBXv5bNOQxj6d9Zh2vGbYCiFKSMQSqCjqGd38rfoLVr8AW5mOYXZ
+	 9SADWjcpJtsMJeL+hw8bNUgzpUFBWhtYNBnDJIjebx/rVpyNmWOZa7voQhtQycSFLMrre
+	 isj5Wwm3thoqJfAwVqrpmvLCuQjFN0y+13eDtl6aIyBPLauWoozP9NvkeO34YKYlKdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KaCvQ3sr;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Z436mmrx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39DF606A33E;
-	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39DF606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFE5606A6AE;
+	Tue,  8 Dec 2026 20:34:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFE5606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KaCvQ3sr
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Z436mmrx
 Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D01E4201923;
-	Tue, 08 Dec 2026 21:34:40 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D248B2022EA;
+	Tue, 08 Dec 2026 21:34:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762080;
+	s=20260414; t=1796762093;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
-	b=KaCvQ3srea+xr2AZtB5AHMoDoU5TW97zCI7bryjXnm68h9Mg8qyei+fanTe+B/TbtlfHp/
-	TE8v1rzSMHO5+9GMv6xHMIrmdLfWX++4f3ouXkn96njvBmhzFkhVrioSsVaRIlp95bq5Or
-	ZuJtFqC1sTNLibHP1a3cX+iQvPO6oa9wj5QXthtv6mOXmXEVktXKW0ho2EYN58C8sv7wsy
-	7QZP/oHl+vhzspFngm0JKRuVTnVgqA7Jr34e3SBmJn59br06++AiacZRvHmMqR92y5famS
-	dFlfKfLMXwYvqxYdh10ocnsChpGmX/mFtytkPm8BvJ5C6q1NteDNvLxcSfzmhQ==
+	bh=2iMT/wSyzyXfAZccQJUsELcC33DUvP81NpBGPknSP5w=;
+	b=Z436mmrxZWYaBu+z1aIP2BWJLjBD8xmzTIZCNXVUL9obhB7UuIRdVwKq5/QoO+oKUd7lnZ
+	QDEs1X/zvUWv0hs9oKfWk4siuuJhpTIeRDE0x13eWqdV6wV/XvhNijdADAEGUL0+XsJB6I
+	1HXlsYsn2Q7dCOfUMRww0lVUxqFaAA765vdvxr5XSfiYQN8Iczlw2nS9SwX+2LXODR8XCw
+	vuUXKe6K1cGUUlYN3OUWcmb0xsbg8CkwskpRpRNNhEmkYslDMZG2q3B+tigXXrQXXp3mcP
+	3fHaWC0ctw/ceLzaDeMYnKUgSXAseiYX33v+V2b3ierw7OaAhkLiEEY7bfaheQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762080;
+	s=20260414; t=1796762093;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
-	b=MGdEnv33F1e5+7VupgsDy+tWrj/6PQNICEq9zQ/XLbm6NUgsE77qzXC2X2PHASpDEg7NU+
-	494Nb7TlLBVKC7UPWFQFR2qOnDAfw82wnOtZK3kWBNygF+BrlFYmZ66Vn+V/33H4O1cbMr
-	R0sMM2uB4ekCxI/TazSIgBuVoVfbnjnM5+y36uuHi0iQvMFsZKpmY5c6TsGqxLPVh3diKa
-	cwJkKNE7lwDdBuzrjt73Qa0EPf+yZ9N8vQkWyc9VntedsvcW7bmH4lNrW/78OeUmx6JOOy
-	tXMv1j+l9tPdUfsXHZo2R2Ckf9UfuU5aws/20ZolQ1enCt6pLLY4UewA15MnSw==
+	bh=2iMT/wSyzyXfAZccQJUsELcC33DUvP81NpBGPknSP5w=;
+	b=NGbz7OotgYThCPffp2PX3dIIS2TX80AdS1jkHVJz98K/FPM/D7555PoXtX/yeG3MUyIQaY
+	RXx6BSJOy8fW1aDRmCB1Qe2jvSYIEKVBl4gxm0hWi0YKfwvyz/PKYrmoQbOqRwgOY/HtyG
+	QXPMvIyEYdpwjOvXucz6akuZBsJlLcAF1axwWmz8MCWHohQm5aM6EMVr2G5pRZmTezXMX/
+	cJkS6sdWYlFLX+dMGbIftK+BBdsOzhvp6Oxp1SFpu5xgqU38QRCZVqT6Df/wcn5wXn43Ww
+	GE2Yb4tEtqpcay8KJjBfMg+du01iRSa/aerDLE3fDsb52D+brSrCLvme2l9D2g==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762080; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762093; a=rsa-sha256;
 	cv=none;
-	b=G5+QEQcXOSeMlEueK3xPKq9q09A5dkYHUYqMKZ2xSS8u2nvrFF8vVQ0PL7a796p9KtUrcU
-	IrhiSMSd0bwOCBDE6p9e1zCa3UgLFDWMr7ErCIp3UHjvIf0VfC3D7nXdgFJik6t9XFJ5kA
-	emQvelOwQweHt3dTAQt3YHQZNNZY40BxijNXc816lwq8S15aqPF3iK2DQ5iTJwvLa7rd3G
-	Mx5SBk5unZ5FMsMRz8nUAG6gf0vLpvEBg+uqxRXmhySnCcIg+x+gBakr1KZMISt857Ye21
-	MbfUQBqIzgADJIykdZZsjw/EzTODnXNPEKWVKwKbSYwyKI4t3JhFh83R0x8vvQ==
+	b=QepA5vcH4npjEP3WPNZKUSjlrV3FdSjXnExQMBrPuKVJ3vFkHj5M5swd/CRsRkjzVfX7h4
+	YScYqi81B5E/ywlNIMcfpG7ahQuMLngD9eEROwIPFMv8JT1MeuBJ36LkbL45QRKD/7Yp43
+	qj1InFOlCJQawauHi0EMxeYgpiW/1sXbhI0XTRqQltp6o/gS59l4gubRAglnoK4FHIE7VU
+	YPAYicaj4O6ga0R1Bi8NTJUVLuKGgBydfTubeAfm4a6oJkNuE6sy4tN4CoN2hpPTmcuT5+
+	bBtx37Y3j9jtwtWbCCTRhFQvIclP+27eoptBvFYUDslHd0t/MXpuU7HlSA3A/Q==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 22/33] can: isotp: drop frames without N_PCI
-Date: Tue,  8 Dec 2026 21:30:29 +0100
-Message-ID: <20261208203310.3507667-23-mkl@pengutronix.de>
+Subject: [PATCH net-next 25/33] can: isotp: check the data length of the last CF
+Date: Tue,  8 Dec 2026 21:30:32 +0100
+Message-ID: <20261208203310.3507667-26-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
@@ -99,37 +99,44 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-isotp_rcv() reads the address extension and the N_PCI without checking
-the CAN frame data length. So frames with CAN_DL < ae + N_PCI_SZ are
-processed with the data bytes beyond CAN_DL, e.g. as SF, CF or FC.
+A CF shorter than LL_DL is only allowed as last CF and therefore has to
+carry all missing bytes of the PDU. But the missing bytes were compared
+with the payload of a full CF. So a short CF without all missing bytes
+was accepted and the reception continued with further CFs.
 
-Drop these frames as N_PDUs without N_PCI do not comply with
-ISO 15765-2. The content of the N_PCI is checked afterwards when the
-specific N_PDU type is processed.
+Drop a short CF when the missing PDU bytes exceed its possible payload
+(cf->len - ae - N_PCI_SZ). Padding is still possible as it only
+increases cf->len. isotp_rcv() ensures cf->len >= ae + N_PCI_SZ, so
+the payload size can not underflow.
+
+As only CFs that do not comply with ISO 15765-2 are affected and the
+copied CF data stays within the receive buffer, there is no Fixes tag.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-13-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-16-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/isotp.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/can/isotp.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index fffd33935f83..e662d4972d65 100644
+index 3acbb806ebc5..66331b65819a 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -797,6 +797,10 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
+@@ -693,8 +693,10 @@ static int isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
  
- 	cf = (struct canfd_frame *)skb->data;
+ 	/* CFs have usually the LL_DL length */
+ 	if (cf->len < so->rx.ll_dl) {
+-		/* this is only allowed for the last CF */
+-		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
++		/* only the last CF may be shorter: drop it when the
++		 * missing PDU bytes exceed its possible payload
++		 */
++		if (so->rx.len - so->rx.idx > cf->len - ae - N_PCI_SZ)
+ 			return 1;
+ 	}
  
-+	/* frames without N_PCI (and AE) are no N_PDUs */
-+	if (cf->len < ae + N_PCI_SZ)
-+		return;
-+
- 	/* if enabled: check reception of my configured extended address */
- 	if (ae && cf->data[0] != so->opt.rx_ext_address)
- 		return;
 -- 
 2.53.0
 
