@@ -1,89 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724477;
-	b=XmwDaUKX9ult8ebtXYdarXTC6hisQwP7Dkhz60IItK2RMoPDf67FuXKKEbmesx9RV2rw
-	 fiEBUkLlNNTlWMwv+76fnIKj8uZ/u5iep4tCnYnKoITs7qSOMSgKL7W1NdL8qo4CxmTqH
-	 DsTp7trFnT3pSGLBQSnaal/RnpJcpRuocNfpb7fh3XOtx0+j5qwm7NfFRMw67gWsIdMkQ
-	 dYaRPoLUUEwmtBQF2v+cHKvZaqhrSAA5Op1/7OhrGhTPd6UhfrMm/LpPnU9DMLEJRaTYt
-	 2Ftih0elcUH1EZdTcFCENKFMe1HCf3Z2zURCyeSfJSatSZIXppPI1wTU14+Ju3hXTeg==
+	t=1796724502;
+	b=le7DlSy14HvB4wI+a5SOchz7GhbKC8qDGU9aiQcGWOnzXbrYG6gxZR3x4OB0YWoDrkXY
+	 lEJFqHiKm17znB9WheOF8N9tiZ1s0tgiQoQ0CkTBa/ZkuOxUBKpBshkcx810pNJJZ4494
+	 p0YeWIuacZ8Uno8/QYNFW+6XgMxAsR4hy7h8GvtWy7EqdSOZDnSywTDTW0Wl/H/eiKgae
+	 upBOvMeA8DV/EhrM6DANIa2khWxHwpIPIjollxf9re2k7U7fNrpr7W+4tKfxnRwEafwSq
+	 /sfTNhAyUBr+TakQ1awZFNllLVYoRqeHT0SvxKOcKePbiL1XairM8Ch66ankZpjc1hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
-	b=DXI/Lsr07h5zAqVKjHCreae5dWW2kpMHjRWbyzYC2+z+hKV9C2BBQqczdWqE+Qw/nPBg
-	 lF6EOnwwWT14oYmWAkpGMLyA4GRmdcccWDRcLYG318ELZ1WPTC1tX94L31xJ8TvzNrI5K
-	 Oq37AgM2Jlkhc4oAFZ4IssJOgPPHO/YZsp+hJFdFONXpb/wMC/jLJgjQEI/fPCYaTZYM5
-	 ge0AabUYj9R3LvtcnAPpnRRHwRqqtXYZ9xbdO6/Bzh8vEKSE7v2eQC/RFoU3ZdQYdDsXi
-	 O6NkU043rw49e2dMKlh2/OZ1+mXAzHgbtVQK3FVXDCCqYqgq1wvwqjCIHkAnw5WlpjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724502;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=AZgBAZDxUDn0mdSfPlYarWR5yUtvs6x03pMRMqNZYW8=;
+	b=LgGZDi+yyjsZVXraI0Kuam/bTkuYHyRCy/9dcbK2ZzuUIkIFqIYFSuzi+nMOhsVIdI9Q
+	 kODplITVSjtEcBAXPf8BGicFckLSfOKTqADOFUlE8Sg2vXO3OvM9sJQ85aSIatKgMegkA
+	 Wc8rpxkOUBjMQ+jh9sz92C3EpT51HkfE7e6hX/BWyr6+eeeIM4b9T3tPJVBMuL0DFKB86
+	 l95o1gBbtbMYL85p484BLYCNZMd5bUiDHh7rH4X+AG8o+ehEsVO+SqHF7e9B767aPKOs/
+	 YVE+FV9tDmWRlCJdn0zrJ29eBes3na5IU7PrNxWj1mi4zi+FecptH9hF9h3TciTZktg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxoCOy3s;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="PPlVaw/m";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F93B606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 10:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F93B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C60A606A335
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 10:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C60A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxoCOy3s
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1325088a12.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 02:07:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796724475; x=1797329275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
-        b=TxoCOy3sgimw2ymg4IURPP3gZ4Avuj/1Yzo7IWutpGY5fIFTUkczj38A1CPeioyRwn
-         Nj5C1S6ctd9B1x9fESw6/Vfj1oGKon8MhhzDK09yOObjbnIHzyPucT1YCmqhgUlPbjCA
-         ReNC66TQg5a7yjn2KgVcvf8zzv92qlI7yBPMfhx/v6VQ3Y8VQNw4A/F00EWKPtQcJyRl
-         JiuuHNxQzhLI6IlaHLcaJseRLYX40CDSIdJewvVZMEStvLxXQEdkrJCzVbBVgj6MxEWU
-         6TapRl5qZzCpiA9WYFhz4XYM2KqKR2JbxEbp9serL/Kl+/HDo0QNdofP0OuJwvRYZnEA
-         OELA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724475; x=1797329275;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QBRU3sOugkyfv9YDqBITX6VzKm2Tug0xq9EpE1RqJTE=;
-        b=RElqGRGap3vAtfqvXaBO58P+Vg+ggsGQETpWw9czWqbwoxGVKz25rNyI58PXSgW9Xo
-         yCNwVUUpG9DIIVoPsrsvig3J2Zi6Gq3FVoWMLQTA79C3bzMAtuUYlUbmdQMUomqou+/u
-         PpYWqNafo9UR6iPK9zojt9HafnZzSqAWmjdyuD+6rpyjQwgwYZPAiaXnvcSY38ym7cmM
-         NtuivNWn67J5SezdA5vlmhys8hmUwc+B6bmU+LkAcOL6xbZh63Upcv12zjNRpWMYMXx9
-         wGyXeCU1EPzIvV8m2q+zllD3PZO97YACbmv5Lscy1afRrUyHjVDhaeXaVy79MZ+1GnKN
-         xB/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGlikXjBjU08bIXbq/HPe5aW77cYXLjjsSJS3qqWD02uhq4AmMjv+QIsQgQx3LhqLOeEYnvtC0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z945dWFJpifCVWoawIU8ja/GTh/d8DMsUAY/j/3qpueeaAhZM3c
-	LAMmUXcZKhPGKDIQKwBLYqKxCcEy7l+nkzLUjvs/cYt11CfmBoYcF09qoTHMUonWUJgWvw==
-X-Gm-Gg: AZFdTZf+yhWXWRAcFCm1hjYoFLjPyCTpjSmQNs/XwkRvftMPSbKzaPSNWqCU4MBGE7t
-	7IcLL/SKHw3U1t/o0yICL/O8IprMuV8ItBG7AirOQYJmTqDnU+jhvauAk9+4kbi9R3uJo2crtLu
-	wCclikhSbA+ey30WIhcsV/nvgaDKmieMH+Yu8yQN2x/QPjmHEs17Hj9/U3eEa2+aLLT6vym+LgA
-	g1iBDg9mWnaZxJ56Ut4UIIoNgAP616pVJo49BECJjXH1fGL5mOuf6Sxi0wghmUTf9+1FnqKxi5h
-	ON/IjCOu2+g8+l45RgFMAJLGQIKuMA/cbBty8WVNH7dxhFCeIe3qHck8Kao7N5npyMDkRecNMrT
-	IiSbQfLjPMz5c6N140t48elG0wSOxmIW7NGfOKWkStAQJEMA4YoHx8+Ddqban3u8dbA7U5ZJhyO
-	PcRfKuKohyQLjnnFmSbWryx2PjwnDgxkw/tuoyOJ0ZCdiEwtzt4dCozzLX5oNvk48Th372KTmMP
-	048vyDGksxDAr0lOfhw9RK0oooW9ayfgXAt3eJMXo8A7aFACOw7pf9EuIRvYFLA2jCeZ3JfjWYO
-	IkQjl/RGVmBFQSwD9zCjtpkau/UhwL+vLQnbrhR1Cwc8Mpbjeo7KQyxuOT6BrKMQenXyT9MNNiD
-	ayk0bK4L1q36jJ4Q6bXhRnn/TtvS4WoyBMMA1ZmlAa3V9v/yiuLeWObnuaoTp80qipdNaYycNfw
-	BWPoJ824tCsAVqsvpTWl79rqxrEssKm5bVSitOPKAEN53oBm6mFK/NoxHhA3zH5A==
-X-Received: by 2002:a17:907:96a4:b0:c2e:4397:7c82 with SMTP id a640c23a62f3a-c5576788aebmr166880366b.6.1796724475101;
-        Tue, 08 Dec 2026 02:07:55 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b4013a8sm506420666b.56.2026.12.08.02.07.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 02:07:54 -0800 (PST)
-Message-ID: <e90212c3-4c52-4c78-a91f-d9c2bc4db0aa@gmail.com>
-Date: Tue, 8 Dec 2026 11:07:53 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PPlVaw/m
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id CD660C08C92;
+	Tue,  8 Dec 2026 10:08:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 23BE260259;
+	Tue,  8 Dec 2026 10:08:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 09F1F11EA0BDD;
+	Tue, 08 Dec 2026 11:08:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796724499; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=AZgBAZDxUDn0mdSfPlYarWR5yUtvs6x03pMRMqNZYW8=;
+	b=PPlVaw/mlXozEinb5USRfVIO1b1fdCUniyvD7+6gRpyaeAD8zimswzxolzktDq2d9lOH6i
+	a407cKKOr+sbWfMhYEjZJOGaggn9lsvafeYJhiUlYEjj5nCPtjWD9QjJAF/S1l/zwcFRCY
+	h7REC9YQIp/+HOEhZxL3T2uIGmS/r0G5QqPKe06dXevdeohVr9I/4bHUsEwC/IoYC5W9+C
+	ne9ix/lcGgsBM/XnzVjxtrDNLkEE5lXf1gsBZlpP/fTA77ngOalnyTD3g4YQ5LnVplA7WJ
+	ipltkKpaJkYMaMIx5DTQ5GceR+YfzFvUiqxE6WdYVpZb1ylUHzLxwis7nE8+Kg==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,24 +58,100 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [syzbot] [batman?] INFO: rcu detected stall in rtnl_newlink (5)
-To: syzbot <syzbot+2e90866706ad999df132@syzkaller.appspotmail.com>,
- a@unstable.cc, antonio@mandelbit.com, b.a.t.m.a.n@lists.open-mesh.org,
- davem@davemloft.net, edumazet@google.com, horms@kernel.org, kuba@kernel.org,
- linux-kernel@vger.kernel.org, marek.lindner@mailbox.org,
- mareklindner@neomailbox.ch, netdev@vger.kernel.org, pabeni@redhat.com,
- sven@narfation.org, sw@simonwunderlich.de, syzkaller-bugs@googlegroups.com
-References: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <67fc8e73.050a0220.2970f9.03bf.GAE@google.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 11:08:16 +0100
+Message-Id: <DNF9OEO3JZFT.2XAXAWLHF2SR1@bootlin.com>
+Cc: "Conor Dooley" <conor.dooley@microchip.com>, <netdev@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+To: "Harry Bit" <idleassetsd@gmail.com>, "Andrew Lunn"
+ <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: Re: [PATCH net] net: macb: subtract TX ring DMA base when computing
+ TBQP index
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261207155916.60538-1-idleassetsd@gmail.com>
+In-Reply-To: <20261207155916.60538-1-idleassetsd@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-#syz fix: net/sched: taprio: do not replay missed entries in advance_sched()
+Hello Harry,
 
-It is a duplicate of already fixed issue.
--- 
-Krystian Kaniewski
+On Mon Dec 7, 2026 at 4:59 PM CET, Harry Bit wrote:
+> In macb_tx_restart(), the hardware TBQP register holds the lower 32 bits
+> of the current TX descriptor's DMA address, not a byte offset from the
+> start of the ring. Dividing the raw TBQP register value directly by the
+> descriptor size shifts the derived slot index whenever
+> (lower_32_bits(txq->ring_dma) / desc_size) % tx_ring_size is non-zero --
+> for instance with 24-byte descriptors (64-bit DMA + PTP), where 512 * 24
+> =3D 12288 is not a power of two (at a low-32-bit ring base of 0x4000,
+> hardware slot 0 yields (0x4000 / 24) & 511 =3D 170), or on multi-queue
+> rings with per-queue descriptor-prefetch padding.
+>
+> This constant offset breaks the head comparison in both directions: when
+> the shifted index happens to match head_idx while hardware is still
+> lagging, macb_tx_restart() can skip setting NCR.TSTART and leave queued
+> TX descriptors idle; conversely, when hardware has already caught up
+> with unreaped completions, the shifted index can cause a redundant
+> TSTART and spurious TXUBR interrupt.
+>
+> Subtract lower_32_bits(txq->ring_dma) from the TBQP register value
+> before dividing by the descriptor size so tbqp reflects the actual
+> ring-relative descriptor index.
+
+Is this commit message LLM generated? It is super hard to read and gives
+too much info.
+
+The only way I could check your patch was sensible was by reading the
+code, then using example values to figure out that the computed offset
+was indeed incorrect.
+
+Please work on that! It doesn't get better the longer it gets, quite the
+contrary. Thanks.
+
+> Found by code inspection while bringing up Phytium PE2204 GEM (64-bit
+> DMA + PTP, 24-byte descriptors). Compile-tested on arm64.
+
+This paragraph is brief, clear, useful. It however doesn't mention if
+you faced the bug on Phytium hardware or not. After all,
+macb_tx_restart() isn't called in the normal path.
+
+> Fixes: 5ad7f18cd82c ("net: macb: Restart tx only if queue pointer is lagg=
+ing")
+> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
+> ---
+>  drivers/net/ethernet/cadence/macb_main.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ether=
+net/cadence/macb_main.c
+> index 5ad0e32e2b..3b3af01e00 100644
+> --- a/drivers/net/ethernet/cadence/macb_main.c
+> +++ b/drivers/net/ethernet/cadence/macb_main.c
+> @@ -2058,7 +2058,8 @@ static void macb_tx_restart(struct macb_queue *queu=
+e)
+>  	if (txq->head =3D=3D txq->tail)
+>  		goto out_unlock;
+> =20
+> -	tbqp =3D queue_readl(queue, TBQP) / macb_dma_desc_get_size(ctx->info);
+> +	tbqp =3D (queue_readl(queue, TBQP) - lower_32_bits(txq->ring_dma)) /
+> +	       macb_dma_desc_get_size(ctx->info);
+>  	tbqp =3D macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, tbqp));
+>  	head_idx =3D macb_adj_dma_desc_idx(ctx, macb_tx_ring_wrap(ctx, txq->hea=
+d));
+
+Actually, re-reading macb_tx_restart(), I wonder if we couldn't simplify
+it greatly! The whole computation you are fixing could be avoided by
+setting TSTART in all cases.
+
+I'll send a patch and CC you.
+
+Thanks,
+
+--
+Th=C3=A9o Lebrun, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
