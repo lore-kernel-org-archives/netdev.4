@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796764743;
-	b=Dx6OzoOAl6xcrOAOPN3dVcFuuigKEV69/QdLDSvMRVssfylrQ6M1FLTHkz2aCgOWesQ4
-	 h4oYH/frDFq0x6gnUSku4lKhsQmkGBU+RiHriK4I6tIaEtI/kSVi5tOemo+gi5FFeh+dU
-	 kKIrbh2Pk9sUghNEsjoJhTYI0IObNEEcwYbNqXkuApyZfOfolY1A2ZHMuzG0jDnEWrd14
-	 os4F65Sys2yFQf6YCmpV2bpUP+Y9i9W18SBj3ooHtb7LWB+NqVPpu05HtJwbQ0q3LFUfV
-	 kF7D8kNsTGm1rn1t201RbSqrUdWTn612pM+HoiGrSyzsEwAoj0EusNaX7Epdf2Eyiyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VP9UE1RI7sxKkyXBQJjmYQDRL/0ma8UTrAF9dEZf6tI=;
-	b=SRgRfaUiZdX+JxSZZUfB0gtgxE9cGYmypXTFYzFf0MMqYWgevHZWqXFpGnG35YGY/8xr
-	 Hv8ChXOkgeDswriFy2IEW180imlPl7D0VnwC+EhApmyIoji7OUfxiFiWqmskwA00OWsy7
-	 9NfjUIvtTh4aLVFC3i8knhIGNwQQWoEyGK6n4TUnAJ7e70kSJOClFYdYPYGBegWt9jnnw
-	 uStantmCIUeY2juVHzdDZUHfeiK4BOvUjWZcJX3z0UZLILmbWub2XGTNIwCzdvlhoh2dp
-	 2u3nKWpXWbRVijS+4gM4VTF8sIz7l1FFn7RIoWOuOTNFn0uhO27/tG5Lo0Iq/wv4xaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=USRxiFOz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765200;
+	b=Tc/zRCof1wEFygrJhiWgxyM4/sJrZwiPIPFm/AvjXOwaDL58KOhcCB36fHxgJf69pBIF
+	 pl9y9yPuXT89lCEfywGz/41WqdiGSWroN0x+5YXpqjzIxTCSr99zFDnflThd4q022+zXu
+	 E8zbxlKNtA+3go3bCdhrYj1WYEoy0LbQNEJekJOxJN1hMyekxYmjJJPbBAKzUkbdRDq6u
+	 iUaslIXSR/QFUf6DI5lhc3k+a++n7NhcOG6iDJwUAIIC+tclaAtCi6u0eo6i644PkWSMu
+	 fVe3sUo60b0pznYQYeQlRtIEAaIZT2TyVYdMlQIttbz/XyWh61/LRtBnq+jfoe4RgfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765200;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HDnd0XFKPqJt8WVm/+GpOqzKrYnNm4n6u+3Wf1GxoDA=;
+	b=TysfUUAXsKv24+91/95r/pTedP+LzCLOJ/vcdOImgQXkmki11IYU7ZV2YPdTNZixwk9K
+	 NQPsmd8gdaDUWoVdaohDJoZacnoMRzazgcxNzHI5vNpWz5/RB4u8euj9tqV0/Yx+AjWwO
+	 oAAWB/zscdtdl1+k9UbCqcbQbmJ0x7f+Cg/Hu7zVkU9DT6Ml5/nQzNiEU2GYonmsL6yS4
+	 2oXLaXNmZnUe6We+MR+8iaAzngHyFKCfiqbtju7N8YrWzN8zLfAsnizR8Q/uY9aF39gdJ
+	 jUpgHdz4JVr+mOXB/eOG8PFzDt2MArsPxgleNhhYz1v9TRnCtuib9R+2kugvoZQvuDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="e6j/3Tby";
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DF9606A336
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 21:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34DF9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6E2606A334;
+	Tue,  8 Dec 2026 21:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6E2606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=USRxiFOz
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0213202fdso1643895ad.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 13:19:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796764741; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g3buPZ8cRG/8osyfilw/kxkLXQnUtsNfhWE5vxyUJUxI6C3FrhKVGBJCDY5WwhmTJc
-         +8EMCs012UU1kcrpuKfogx6OSiW0ybTFPXO3NSQswVAJUtlM5+CLCJaLji7jeLt6TXJ9
-         AmkIiNMGu3YLSqPQxcVLXrnfLHTG7f8FTEaw+/EHFub6JBEnTNdBbxMdrDIxIWd6AvOY
-         GXq+j/s1w7fJS73FH/elnDlcQaCbCC19yLHGGqdh10i+IAfTp0t5yl/XtbmE3JXINJ0+
-         nEeNDVaXK0pUBYqAcDnDmZMxo740WCV0OzhoQCDmR5CBnq5FUCgMZwngvWCjZGPGodBb
-         LEbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VP9UE1RI7sxKkyXBQJjmYQDRL/0ma8UTrAF9dEZf6tI=;
-        fh=m9PmE8j+qzzftu2PQHJ0jb+gsNgnDx5XQUuf7zwkK5A=;
-        b=Vc1PjCHoGaYnnTs3DB/DCudF4h5lYtWPnqbWGFWZLhm/ACeB9R8GnSonKmWV7PwQld
-         ihj2ibYmKgBH9xL7n3fEqUooPv9TRYSIxSLXPSQ96HaZiML5ltRhI3fjiyy8E5Lt1A4L
-         l5j/xsjDRp7JWpWUb+4wvdv/ZshP/7vHvbbwbzcmZhUg5mUwI7wrZsmIwPnipenw09NH
-         GwSIV5Kbf1kDL5s5v4plKi2xlwB3rth5rahipcvv98Sc9sBUJW4GeFa2aB2BfhsO3F9+
-         /HL2AlNRs+xeUmQTS83f3dPkII7dOxu+GREFbdYcEyx49F0qYGBk1xp1HSegcXAY8/BD
-         juhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796764741; x=1797369541; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VP9UE1RI7sxKkyXBQJjmYQDRL/0ma8UTrAF9dEZf6tI=;
-        b=USRxiFOzzY0XDwIKoHjtoOcJSxVeIgjiRsUyde/yddGB+3nGCeOJLT+luEVZ3IZ+gL
-         y4XsNeSm0XGqBx+aETYTzpfqOUh0vbjkZjdP5Y4O6X8Lm6uPayws2yZCMfzpqeFssCv+
-         Hg7ICJ/vWuFjdB2wrBqbvQm1Yjvnb4+G45rCuUhg+oTxrFRW5sOlBtLKBohjSFFuNd+m
-         IOwGmhiBSk5ZC0VJfPFK9LUT4JxEuRjM83OGeaDFLIeROB9YrcfCSs1hoGzgUC2o12Bj
-         9wJZRo0pO1Nkz1JtnKzgtv4cfgFcfbeDWP/SguXi2bJ9jCfHXO0VUQb/XHGafyC3c2mI
-         4Dew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764741; x=1797369541;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VP9UE1RI7sxKkyXBQJjmYQDRL/0ma8UTrAF9dEZf6tI=;
-        b=pjMkfQjnlEgQ+2fWYPr7ABkXJ9EwkwD1+V3RLMTPw+vumKYVwdLjUqYYmghgfZYbWF
-         WAwUsHOsVBCANUzxxxBvWZKXG3nZZu4WFyVG9NqBxYl8mEWK7iG6u6G5zW1tDhCchh6O
-         QCPz0oEjOdrgzTmeiKQs6XrGPJ2t4IyYE+pKw1Ax2PEspAck8PtdxwrKiHxYhljqYhX1
-         fbJKxqvJSQkNFOJJKUyuiTPIgpvsY1gIPPwMd4LtvwrJevcbcbvn8mnf45+qkTkNWrvm
-         7vrph/NaKUgWUfHKqxGnwe5vUGAtDQuPuHQ1iK2R07TrKg95DvL/Yph6l7Mr2tRI2cIf
-         ccyw==
-X-Gm-Message-State: AB4q+uEtIRH9XPc+Bt5U3SCkn6u3DbuDDjkLtk+o+/5QtwlKEqBMBc35
-	Rh2WGmbLyFglt7bSqjmTVYx+0QOzsnfxAeFVYyM5lRpwv8r56523FhzkeLmOC83+QuH4AumOxdJ
-	UOTMs2XPhyU2S5itkGCqE7jca+dWIOGqTx63nb1/E
-X-Gm-Gg: AZFdTZeGEoaLVty/jF9pOnd3Vlm3wG3JilnvQRGKkQJ9XiMViEG2o7PSkOUR9sWFreX
-	/1yAEQd2PdeJ/3xYZ3Ol3mlTa03j7WnG4I0PU0ayjSKZ/7xhRYR+EjGX7aCMhuXvp0err5hD52w
-	UkKqHvw8Hqk8jop12I4eAU0GSv9XtH4FeRL4U8/cNdGacX8GfIJRqtUOj31WTKSZtF/bM16fBkY
-	Ri5BIFEbJPJ2oa4qOCovqWS2nAyGjpCbygtZV1OIdS+OPQG8c/K10ARoOGHCRYEJY363a1PUCVb
-	Jbd/JEXoYHgABFAqzciHfH/Sqje4h7XxILFZfi43GmGaRhnhvru+io8PsW/v5/OPCPXws8vI5DA
-	lMzc+BcmQVkFRK/EtbbSqLcwWw8ULD2SSYiwrlBUiMZ0ghea7PKQqJN+NSC/8zPUY9tiomrRlrn
-	hB7r3f9376r7Y8/g==
-X-Received: by 2002:a17:902:c404:b0:2e9:6b5b:3db6 with SMTP id
- d9443c01a7336-2f42c43e17fmr5526335ad.30.1796764741382; Tue, 08 Dec 2026
- 13:19:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6j/3Tby
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796765200; x=1828301200;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=pCxlytogc0TKDz8EaVmVOTmOYiQ5jVfkVDXjBsg/7zI=;
+  b=e6j/3TbyecWS/4YGekJga23ZcPoCes5YcwC6qQe6HcjpS04gv+KXtPv7
+   BFYnLrLRmnUgC9/xCugAulaOUFZsHXxKM1Dm4QTvl2uoMMnCieienUVli
+   b+tHvroUAjHboCFVG255/aC2oE1OedN5QUpOpAzkAKDQt9DYc3laI7zEg
+   t9RnnbsiYBASJ4M5hUKT6GxOAoqQnkRQVGhdysiKA5TZMyG5Eh7kNR1lJ
+   FNUR/9KE5bfNUF3SCHvv/U376RyzCOfijDanc3e4CYAZN565LJDJG5FSN
+   FS986LQYp2XpNhZO8Frf4U7SmorsS/TFZj5e7WvqteIfdQH23RAGr80AZ
+   A==;
+X-CSE-ConnectionGUID: fkHnBBkOTWahWx1DOZ4ynw==
+X-CSE-MsgGUID: 0yjaBE62Q9iSNuwwhVHmKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70056"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="70056"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:26:39 -0800
+X-CSE-ConnectionGUID: nFyHrdQtQpqiHOimwSzWEA==
+X-CSE-MsgGUID: uYgtVOM5QreqjZhsBSUwfg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15227068"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 13:26:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xb2hh-000000001Dj-09EX;
+	Tue, 08 Dec 2026 21:26:29 +0000
+Date: Wed, 9 Dec 2026 05:25:56 +0800
+From: kernel test robot <lkp@intel.com>
+To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
+	Boris Pismenny <borisp@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Pedro Tammela <pctammela@mojatatu.com>,
+	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+	=?iso-8859-1?Q?Asbj=F8rn_Sloth_T=F8nnesen?= <ast@fiberby.net>,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	Toke =?iso-8859-1?Q?H=F8iland-J=F8rgensen?= <toke@redhat.com>
+Subject: Re: [PATCH net-next v4 06/13] net/sched: add act_psp for psp
+ transport mode
+Message-ID: <20261209051914.2Wv6LeFY-lkp@intel.com>
+References: <20261207224731.1740952-7-toddfreed@meta.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,61 +103,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
-In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 8 Dec 2026 16:18:47 -0500
-X-Gm-Features: Aa3M54oYbeq6f94Nffr3DtBUDvNKscZOEv98jEctrByOEkaOiLuz9rfVAg0qvX4
-Message-ID: <CAHC9VhTfm_kvDmUf8FxJxo7qYmaBNYmjC9Vt3HHMzfD9yTWj+w@mail.gmail.com>
-Subject: Re: [PATCH net] netlabel: fix a race in netlbl_unlhsh_condremove_iface()
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, James Morris <jmorris@namei.org>, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207224731.1740952-7-toddfreed@meta.com>
 
-On Fri, Nov 27, 2026 at 4:24=E2=80=AFAM Linkui Xiao <xiaolinkui@126.com> wr=
-ote:
->
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
->
-> netlbl_unlhsh_condremove_iface() unlinks an interface entry and queues it
-> for freeing without checking ->valid, so it can do both a second time for
-> an entry that somebody else has already removed.
->
-> netlbl_unlhsh_remove() looks the entry up under RCU, drops the lock,
-> removes the address entry and only then calls condremove_iface().  If a
-> NETDEV_DOWN notifier runs in between it takes netlbl_unlhsh_lock, clears
-> ->valid and does list_del_rcu() plus call_rcu() on the same entry, and
-> nothing serialises the notifier against a STATICREMOVE doit, which only
-> holds genl_lock.  The second list_del_rcu() then dereferences the
-> LIST_POISON2 that the first one left in ->prev, and the second call_rcu()
-> queues an rcu_head that is already queued, so the entry is freed twice.
->
-> The default entry can hit the same thing without any notifier: smackfs
-> reaches netlbl_unlhsh_remove() through netlbl_cfg_unlbl_static_del() and
-> is not serialised against a concurrent STATICREMOVEDEF, so two callers ca=
-n
-> each remove one address from the same entry and both find it empty.
->
-> Check ->valid before unlinking, the way netlbl_unlhsh_netdev_handler() an=
-d
-> netlbl_domhsh_remove_entry() already do.  Everything that invalidates an
-> entry does so under netlbl_unlhsh_lock, so the check is reliable.
->
-> Fixes: 8cc44579d1bd ("NetLabel: Introduce static network labels for unlab=
-eled connections")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-> ---
->  net/netlabel/netlabel_unlabeled.c | 2 ++
->  1 file changed, 2 insertions(+)
+Hi Todd,
 
-Looks good to me, thanks!
+kernel test robot noticed the following build warnings:
 
-Acked-by: Paul Moore <paul@paul-moore.com>
+[auto build test WARNING on d61ae230f2f0abf745283676f206950e8e545bf8]
 
---=20
-paul-moore.com
+url:    https://github.com/intel-lab-lkp/linux/commits/Todd-Freed/psp-get-netns-from-net_device-instead-of-sock/20261207-144714
+base:   d61ae230f2f0abf745283676f206950e8e545bf8
+patch link:    https://lore.kernel.org/r/20261207224731.1740952-7-toddfreed%40meta.com
+patch subject: [PATCH net-next v4 06/13] net/sched: add act_psp for psp transport mode
+config: i386-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209051914.2Wv6LeFY-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   net/sched/act_psp.c: In function 'tcf_psp_md_create':
+   net/sched/act_psp.c:218:24: error: return from pointer to non-enclosed address space
+     218 |                 return ERR_PTR(-ENOENT);
+         |                        ^~~~~~~~~~~~~~~~
+   net/sched/act_psp.c:218:24: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
+   net/sched/act_psp.c:240:16: error: return from pointer to non-enclosed address space
+     240 |         return ERR_PTR(-ENOMEM);
+         |                ^~~~~~~~~~~~~~~~
+   net/sched/act_psp.c:240:16: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
+   net/sched/act_psp.c: In function 'tcf_psp_init':
+   net/sched/act_psp.c:299:28: error: passing argument 1 of 'IS_ERR' from pointer to non-enclosed address space
+     299 |                 if (IS_ERR(md)) {
+         |                            ^~
+   In file included from include/linux/cleanup.h:6,
+                    from include/linux/jump_label.h:78,
+                    from include/linux/dynamic_debug.h:6,
+                    from include/linux/printk.h:620,
+                    from include/asm-generic/bug.h:31,
+                    from arch/x86/include/asm/bug.h:195,
+                    from arch/x86/include/asm/alternative.h:9,
+                    from arch/x86/include/asm/barrier.h:5,
+                    from include/asm-generic/bitops/generic-non-atomic.h:7,
+                    from include/linux/bitops.h:28,
+                    from include/linux/kernel.h:23,
+                    from include/linux/skbuff.h:13,
+                    from include/linux/ip.h:16,
+                    from net/sched/act_psp.c:14:
+   include/linux/err.h:76:69: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
+      76 | static __always_inline bool __must_check IS_ERR(__force const void *ptr)
+         |                                                         ~~~~~~~~~~~~^~~
+   net/sched/act_psp.c:300:39: error: passing argument 1 of 'PTR_ERR' from pointer to non-enclosed address space
+     300 |                         ret = PTR_ERR(md);
+         |                                       ^~
+   include/linux/err.h:63:70: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
+      63 | static __always_inline long __must_check PTR_ERR(__force const void *ptr)
+         |                                                          ~~~~~~~~~~~~^~~
+   net/sched/act_psp.c: In function 'tcf_psp_md_create':
+>> net/sched/act_psp.c:241:1: warning: control reaches end of non-void function [-Wreturn-type]
+     241 | }
+         | ^
+
+
+vim +241 net/sched/act_psp.c
+
+   202	
+   203	/* One dst per CPU: the CPUs encapsulating with the action don't share the
+   204	 * dst's refcount
+   205	 */
+   206	static struct metadata_dst * __percpu *
+   207	tcf_psp_md_create(struct net *net, struct nlattr *id_attr,
+   208			  struct netlink_ext_ack *extack)
+   209	{
+   210		struct metadata_dst * __percpu *md;
+   211		struct psp_assoc *pas;
+   212		int cpu;
+   213	
+   214		pas = psp_assoc_get_by_id(net, nla_get_u32(id_attr));
+   215		if (!pas) {
+   216			NL_SET_ERR_MSG_ATTR(extack, id_attr,
+   217					    "PSP association not found");
+   218			return ERR_PTR(-ENOENT);
+   219		}
+   220	
+   221		md = alloc_percpu(struct metadata_dst *);
+   222		if (!md)
+   223			goto err;
+   224		for_each_possible_cpu(cpu) {
+   225			struct metadata_dst *md_cpu = psp_md_alloc(pas);
+   226	
+   227			if (!md_cpu) {
+   228				tcf_psp_md_free(md);
+   229				goto err;
+   230			}
+   231			*per_cpu_ptr(md, cpu) = md_cpu;
+   232		}
+   233		/* the dsts hold their own references on the association */
+   234		psp_assoc_put(pas);
+   235	
+   236		return md;
+   237	
+   238	err:
+   239		psp_assoc_put(pas);
+   240		return ERR_PTR(-ENOMEM);
+ > 241	}
+   242	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
