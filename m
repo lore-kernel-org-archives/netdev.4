@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747953;
-	b=e2RBnMT7FdwJ5mxP88ZzEtuNwl9ZpC4878yQw5PxcLeePRpfDk4Rn2gvEaqABvjifkWw
-	 LPVMCqEq5RBdLNjDi7+TX/GFVJgyD4e2zR2pugzZNqPPs/QeuegxbUWivFNM4Wpy7p/hC
-	 l7ZiQgS0GeQ6TM9RErh1bdOyp0PoHiVqL4U7t4y2nv/WLayoGN74mIwzqqIgyEolXqef3
-	 PeEWcFzrNH5acHjdeLYohOLLxa3P59NqiThWjwOZJg/GS/DMXuKpF46waLQUvvbjzlYzz
-	 4kxEQWM2z4u89kJdafs/XD2VEBNLvwxahUdqY5uBKJZGFm5V4c4gYLkiwCWOorjvtvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747953;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796748363;
+	b=zJ4ipWdyM9/fDJepSB7LHUK4z11JwgwTy5++pdVg3abW8W4Ch2ZmGIEPKYwSSW7iHerQ
+	 U+C6cxXPR7YR9ONUHeDukFMde0zjWM5ud21DUfNAyW/GO0FHSLu9Y3eu6Y/b1ichmFd06
+	 quAbUpUHMKrIxjHjZS4NtDhPUNN+jFKmqchWRUSosXXu3PCZGoiWKEIz2mGOq7EIMaIo1
+	 9O61XEyQDUxbuO2WoQjWwlen8aDA5/Vy/tUb2H2LdXWEJ0RcTtqrHFdyUfx6BSG6f2/s2
+	 MnToUTjCxgtcUdYm3OuM56qU755LwOexVOTsa5UImtZ5RG+pqENSoSGV9rMqtS9d9iA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+tDJet35d4fgbAycegBlO003ewEnzRx1U9GKroO1rbE=;
-	b=QUfJKBeWs5T6Hg5tpk+tU+wZXKYwUPAPMci+FR11MN2UmBBXA7yb1hBpAB+7XY5a4i0S
-	 E4L3eDr5ANW9k8AC0SKiyDq+f+pSTkl0OET0v/ZB0JiOMudjvz7QHmrCKiqZV/yXXw4uH
-	 lKXscSnRID49FzrkASNmTsjeds1lUQ1QsJ7X7wAU/Y5Z/Wzu9VgZdNDvOxp1x0Tyk8p53
-	 fGCJzSkVuFHCt+Zc9GqSwLm35XAxpJ8zWviIWVrDJ3yPcEj9+dPFq3eTuaWX3lnzRVL2y
-	 tslRRPBx3fEFgkEOVmPlkv0aMQUknwvZCRcVMJasKl+Q2vCMlMlfOwHS5A9OkOD0CZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
+	b=LW+1zSWxMPYGbNbZyO93VyEQ35nHsFR3VmeCrogd7ryc/C9+O9+zAZMxvoegQcCfpTHx
+	 g2kZI848T3suZX5f1Ca8wELnxPOqwTg7FF+6t15OBjGf0I53qLEohmEqjWONjo7niO1Di
+	 ToX0Wa1YLbNlbvIXgUPpMmX/PeuRYSfuxqQhCJRovkczrCgtK64iQv8iA963XEHsutxSO
+	 Fl1RGPrjYl4SIQbgKyPHLJXdhlevjrKW1UanR7BNHnJSehhbEaeH3EYWuoWIvyG2S3YBh
+	 fIB7CQDpPLhLK/VVCvPl9JG5LvVy2ATn5QmxUeOpoQn+povn+RqEU7Itv21QgbmAAdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uD7E+rCb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj06AA++;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCA5606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCA5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B89D606A685
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B89D606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uD7E+rCb
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce13249fff8so602661a12.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:39:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796747951; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D6zp7E2kRkR9kb8hj52fgyJDbHL857kpZgyQUPu4QLSJpht6Ig8rS63XK5qom5SVO1
-         glq2GFDYu7CBmwAcZjcIcNxr6C9G3TpTewYikICBOmHE7NRdpW2Z7bR+1D3OZ8WXl3I0
-         F/5OLYtpaB3mYG/VzQr9hpZqZYf059u62Cizln8qfsGh+wkN3aEXHIhjHxGi/YbQvI59
-         eVoRhMHAmya0M0qacLjl28DJMCeGx+dnAJI9+cqhz4ggoqAdi6am7NRfYXLHSLLtExdP
-         w/qympwJ2MDHdnZLYQXrmEgC88yMZutyJ0+KjlJtxbCfqUExCja+HRkk373QBRNAfAUa
-         xQPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+tDJet35d4fgbAycegBlO003ewEnzRx1U9GKroO1rbE=;
-        fh=Oukpw9nahpR1+Lk5UDUda1HZvND9+ZoOrwxdvwwJ9ME=;
-        b=kgaBpixVq66CBltlXZvpiohJuaMZsnUkdeaFAKGMDGHGWlkPKMB0G56gC6i3cKtnv6
-         /4CKYHlPEOgCGCYyEeI6f41Ey90OFkRfJGq00FR/2ZgIsoYNhSaFqxldvRQq3i3sqeWO
-         jImpiJ0VBSWGDDmakGWc0GPucQICculktkaUEfdGbNgZDABg2p41/nkXCKAmwMWrdYIB
-         /LxDaqCR41ZqoCq3na7zwZtfNLSx2d0ZytBaeJj7u2UNJUjXtORrS5o5GIlNlb0JkHCO
-         ngP4TTAWKYKNySTV6r7t4xVD5Rz1+EVEcOAwEb+lYsYzzcePYCWgWaGh3UjP693DEg9O
-         Jc3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj06AA++
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so64359f8f.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:46:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747951; x=1797352751; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+tDJet35d4fgbAycegBlO003ewEnzRx1U9GKroO1rbE=;
-        b=uD7E+rCbhrtvITPPxrtg18d4dWuiCGArlKv8XZtN0F/TDylrgwM1FurNKH4K94mtbf
-         oIPmTlCMci+xV2RDiPBihCcizogQPT+xGHOzv/GaB8BQTFju28wpJwH/hMWHkwFHfeA8
-         hmYnEsxSLzScAbghqsyPFTSqz8xIi8AGVNi9QJa+ljQx3sT4XtmR6fK+BrKAj4+1A++V
-         fdDXzDU2ErHHDu5P+9MEaCZbPqUIEtjaG7bHHrpz1yQF8eOkgJAyM8Dg7vaY2kig4BTR
-         AaYCJt7mFic7nZq8cMDKbXjNBwg2e2RQnQvumUlAntMFlWgqrFWw5n8OnsOBZSIuBsqn
-         Q6fg==
+        d=gmail.com; s=20260707; t=1796748361; x=1797353161; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
+        b=Aj06AA++ZcNYJuEVP5WWdDXh+m3u8gpcwP5dUyCqARtcPmScAQiCmpywrqsfWd7wD0
+         m7sGSfws4M4hawt4cAyGtp11O7nGL7v3jcZVjGSZ2YIcN7cnQyKpMyrvqFx9hmAq7JIq
+         /193GipIf+3bP/Kb/VXK0Erzn1qwn2SjW7+FpKGbn7k4/iTRIDT90gAZz3P95GVbEgg1
+         Ka+cZPQA7noPy/bS98Hiaetn2Bp3DfUxRtFI7wK8GeuMloc2wXCtF0OCrWDZojhvE5yT
+         dRd5aRFDprykG14gg7TgchhtI1HbHI2stGt3Bn0YvoRJIZEy48+AQytP3/0Yqg9VUXj7
+         Y1gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747951; x=1797352751;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796748361; x=1797353161;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+tDJet35d4fgbAycegBlO003ewEnzRx1U9GKroO1rbE=;
-        b=yn5ITPpNopAsUaCpuR/f2nH1xuD/VREAIKg0MlVmYvk6l3cYOjSyb9hoH2dyQ2UCP9
-         6A6hA8WNj+f+bKx7UEALx4B2SGzCR/kuu864haukVQavX3+4i34Ts09GVn0hRZo5W72z
-         5RI3WfJHc68A3hZouSgFUKXZCJJrgvFxUCfzcwpgfKevFY794pYyCQ1R/QX29HwvyaPq
-         tT6vaIvSHhyW93Rvu0M0GsaPd7gAXquZ/qRX3LxYqxnDyoRd2vD2oHkrcGak7UQU5sf1
-         3vOfdnG+JJA7rMgy3jP7TFpEzWWxxHaYhTvbj9995XSY9rIncyatOV67XfZ2gCN2HNm9
-         Tzyg==
-X-Forwarded-Encrypted: i=1; AL+hErEMFgpVrSLJCTYx4wvc4ip+P0uOVsxttp6PiHHbV5bfZWHP2EM8mmutZTlw4fe2DwJBQ2QtjgE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9B2+wW2Mt6rDf5PBYUxmNFR31wcfuXUMOi+ajg7DUcl7wk5wZt
-	6Wxyj5Xe3yzWaCgK7CblWqj+brHKtAPix4ipWA/XruWPa55CUb7jEI5pe4uDVQQY4NAlpT5zpR+
-	h+Fd896JZscP1evkyQhKvEWjvUWw3dv4=
-X-Gm-Gg: AZFdTZeM/iAs+vSaRO6v/kX7oo0xjpkgIjbePmZ/HoEYOqdob/BkIy3OO1tEZbdEV6Y
-	TEPvF/m7MWokOiL3XVyf1usAGMXZzoYRYyNUNluNKmQzeUjdJzSf3YA/w6WbHym0zt+RZwYUMME
-	sKUOvOEICoHCnWLQEsgg330u4NpK5Mdycic2gT+rz6Fs0IhdPFQpnQ9Av24eDorRi8ZeJ1PEozb
-	c8OmK021X9nMzVbJ9YkaNipt/71NYQqciff0OMIWh0D+9jJNsGJ32IZolqz5idLwp5kDOGCqeDZ
-	L0ctJo8l+wbyYVy+l6qd4trAC+JnwltUmHyXIN1Fd9aXt3ohovKQC8a3mNSQiY050EJkGIg5/3C
-	L/uWFnMwm+6x5O8EplgiO2nhCJMvkZ9IDS+f+OZroqb+NWhH65dLixsuNvls4AWo76SK5TF7OFW
-	PhoZGIsqBeCAaNUOM0VZFwVxhBiAAHl7qZVferKQ==
-X-Received: by 2002:a05:6a20:7fa8:b0:3eb:3c15:48f with SMTP id
- adf61e73a8af0-41ac5a49d24mr2832985637.32.1796747951475; Tue, 08 Dec 2026
- 08:39:11 -0800 (PST)
+        bh=IPKhVviTRIQVSJ+/B4VlBK2X1GMQLcYwKhMd6AdMUo0=;
+        b=xBHzDdLziiWFP/G/HKVnnAdEVl+DzAvzwYdkoUrI35OBNXsl6F1hm/2X7F0J3V4c5w
+         VYkHc6hCEePPBfrugbdYh9TeAtHLoiFppf7PjLc4+WLZwheAp+dWPrOBnVHOQA2wplRy
+         ROdMuKSVGPctbYlFBP45BsMTNvJWQzcFOefSUrTm0QEGT3QMO41qWNxCJjP5iSA5Sttj
+         HNYLEXhXfMzXwCRMdSs/xXznWcey2c3cIAxbSwtfiorG6gqJnWu9fBTDs9bQBd3YEhdq
+         zVy3SL5qBbGQr2h2aJRc7TvAWoupN0pZbP8todV34ffcYlL2Q2PxbbOwIt1DM9BHkQus
+         8Tuw==
+X-Forwarded-Encrypted: i=1; AL+hErHCnffAOixdEyWT1sGIpAz0f1seFR0+9Tm2V0cae0/Xku9aRn0KS44pxvu8tOSHJBJDzW9TbJw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAgLcDjSYAhC1ABGUFBg0JJ3+UA6deTZuAcGnQInpN37f75n3l
+	vNSduOrMVvwTsB5C6bTdwqt4Mw/zR3TT0tXNpntmlEewHxoM7fra7QkV
+X-Gm-Gg: AZFdTZeyGzbf6xJ7uLXz7zzHnf7/WhZ3YEhqWguOWrNf5aoU/xAK5b+DZFbvafpoTD/
+	9wrKzciMqtcsZaJrofJMiT1o272o9EokgHG7hDZcKr6Zi91b72qUAcUOVeCrCZGJi3azaFJdMni
+	VxqA/qSvS4JI9Y9unbZ66C7Bvg8N9dAPreLD4b9udKd9+7bdtkHljeUqnmFpppbVg3eTwKkNNyP
+	/UYWC68u6GNWLDXLS86G3+k5XcEyXBg7s+H0kquhb3VWsXGEqoRG9fcQGPoM6GPa6/heqTDqEcJ
+	+z4wGtvM9ie60MZ/UOPG6KhfUCu06o4AMWQbf4LzykVBLlOeTcijXChurhL3RzpdF//cKSpPDn1
+	r+oKXTNmRiJGBWDHslcGfsH45/e99t7JqxC1HVdmqc+fKf4jqo0jB4VQYc1y2+tFciOWmT8fBZm
+	+os2iae7y3cDy1PoX2LpqYxM5+jf/Xvyi2IGaeLR+jZdssGJxSpBPSG9KacKTXsWIR5QzpUN3aZ
+	9J9DOiEJ/pyYIc2NU+WhitPHLNrkjVjDrurBkV86rkbqBZcxeVNSfvKxLooHS9WgenjHGEdGGZn
+	oh9VwnOn2w+gH7N5EzYBTSYP/RnbdwXDD4c=
+X-Received: by 2002:a05:6000:988:b0:4a7:5eea:fd1b with SMTP id ffacd0b85a97d-4d1ebca09f3mr26141226f8f.49.1796748361388;
+        Tue, 08 Dec 2026 08:46:01 -0800 (PST)
+Received: from smtpclient.apple ([45.128.223.51])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73f2sm205106f8f.8.2026.12.08.08.45.56
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:46:00 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,101 +89,60 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207195516.1108605-1-ryosuke@ikotaslabs.com>
-In-Reply-To: <20261207195516.1108605-1-ryosuke@ikotaslabs.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Tue, 8 Dec 2026 11:38:58 -0500
-X-Gm-Features: Aa3M54ppVrbNRSpHDIngJ44GRU-KD6zkHHBVsBQRJL2F2Qo1Iq_cZnlEpI0lEfg
-Message-ID: <CADvbK_c68GhNw8Ek2TcXmVDugVDFn-+dx_mq2WpbXXjcWL-2Bg@mail.gmail.com>
-Subject: Re: [PATCH net] sctp: only roll back unused implicit associations on
- send errors
-To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Yudai Fujiwara <yudai@ikotaslabs.com>, Satoki Tsuji <satoki@ikotaslabs.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope
+ and sendslope
+From: Jack Wang <163wangjack@gmail.com>
+In-Reply-To: <20261206133353.7315f255@pumpkin>
+Date: Wed, 9 Dec 2026 00:43:46 +0800
+Cc: andriy.shevchenko@linux.intel.com,
+ vinicius.gomes@intel.com,
+ jhs@mojatatu.com,
+ xiyou.wangcong@gmail.com,
+ jiri@resnulli.us,
+ davem@davemloft.net,
+ edumazet@google.com,
+ kuba@kernel.org,
+ pabeni@redhat.com,
+ horms@kernel.org,
+ victor@mojatatu.com,
+ mhm.dawod@gmail.com,
+ esalomatkina@ispras.ru,
+ netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <1E6556D9-541C-46B0-9E36-E02278A01D29@gmail.com>
+References: <20261205073304.86227-1-163wangjack@gmail.com>
+ <20261205073304.86227-3-163wangjack@gmail.com>
+ <axPz7kAf0hEBQa-v@ashevche-desk.local>
+ <B815AF4F-9212-46D2-914C-E5A3392EA7AF@gmail.com>
+ <20261206133353.7315f255@pumpkin>
+To: david.laight.linux@gmail.com
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-On Mon, Dec 7, 2026 at 2:55=E2=80=AFPM Ryosuke Iwahashi <ryosuke@ikotaslabs=
-.com> wrote:
->
-> An addressed send can create an association and wait for send buffer
-> space with the socket lock dropped. Its peer transport is already
-> visible to other senders. If another sender queues a record before
-> the creating send fails, rollback tears down an association that can
-> still have receive events on the socket. With message interleaving, a
-> peer can also deliver data before the initiating send copies its record.
->
+On Sun, 6 Dec 2026 13:33:53 +0000, David Laight wrote:
 
-Hi, Ryosuke,
+> Does that actually work?
 
-Can you try fixing by rolling back only a still-unused implicit
-association in sctp_sendmsg()? like changing the check under the
-'if (new)' branch to:
+Yes, unlike READ_ONCE(), atomic64_read() and atomic64_set() prevent =
+64-bit tearing.
 
-                if (err < 0 && asoc->base.sk =3D=3D sk && !asoc->base.dead =
-&&
-                    sctp_state(asoc, CLOSED))
-                        sctp_association_free(asoc);
+> 32bit x86 would have to use cmpxchg to do a 64bit read in a single =
+instruction.
 
+On 32-bit x86 they use lock cmpxchg8b.
 
-Also, as it's checking !asoc->base.dead with the fix, as a improvement you =
-can
-delete these ESRCH returns for already dead asoc in sctp_sendmsg_to_asoc():
+I verified this on a 32-bit SMP kernel (ARCH=3Di386) under =
+qemu-system-i386 -smp 2, testing concurrent cbs_change() and TX dequeue =
+in cbs_dequeue_soft():
 
-@@ -1886,15 +1886,11 @@ static int sctp_sendmsg_to_asoc(struct
-sctp_association *asoc,
-                if (asoc->ep->intl_enable) {
-                        timeo =3D sock_sndtimeo(sk, 0);
-                        err =3D sctp_wait_for_connect(asoc, transport, &tim=
-eo);
--                       if (err || sk->sk_shutdown & RCV_SHUTDOWN) {
--                               err =3D -ESRCH;
-+                       if (err || asoc->base.dead)
-                                goto err;
--                       }
-                        err =3D sctp_sendmsg_check_stream(asoc, sinfo);
--                       if (err) {
--                               err =3D -ESRCH;
-+                       if (err)
-                                goto err;
--                       }
-                } else {
-                        wait_connect =3D true;
-                }
+- Before Patch 2: objdump confirms 64-bit accesses compile into two =
+32-bit mov instructions. Using tc to change sendslope between 0 and -1 =
+(with an injected delay) produces torn reads in cbs_dequeue_soft(): =
+-4294967296 (0xffffffff00000000) and 4294967171 (0x00000000ffffff83).
 
-and in sctp_wait_for_sndbuf():
-@@ -9340,11 +9341,10 @@ static int sctp_wait_for_sndbuf(struct
-sctp_association *asoc,
-        for (;;) {
-                prepare_to_wait_exclusive(&asoc->wait, &wait,
-                                          TASK_INTERRUPTIBLE);
--               if (asoc->base.dead)
--                       goto do_dead;
-                if ((!*timeo_p) || (transport && transport->dead))
-                        goto do_nonblock;
--               if (sk->sk_err || asoc->state >=3D SCTP_STATE_SHUTDOWN_PEND=
-ING)
-+               if (sk->sk_err || asoc->state >=3D SCTP_STATE_SHUTDOWN_PEND=
-ING ||
-+                   asoc->base.dead)
-                        goto do_error;
-                if (signal_pending(current))
-                        goto do_interrupted;
-@@ -9374,10 +9374,6 @@ static int sctp_wait_for_sndbuf(struct
-sctp_association *asoc,
+- After Patch 2: no torn reads occur, and objdump shows =
+atomic64_read_cx8 and atomic64_set_cx8.
 
-        return err;
-
--do_dead:
--       err =3D -ESRCH;
--       goto out;
--
- do_error:
-        err =3D -EPIPE;
-        goto out;
-
-Thanks.
+Thanks
+JW
