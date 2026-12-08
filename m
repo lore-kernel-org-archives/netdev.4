@@ -1,70 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709316;
-	b=jqySPnR+u96UwN5AzAmvMf8B1eaVXmZ/e1pkj+oz7BQTU2QTrXksfUwGpUVAPsC8U3Fn
-	 48osDpnV/JEVR7OcDuvzv46CP9R42LcC8Yb26ooER6d9bwJ2LBzQfuLwHohsT9ZWQEYik
-	 VH+rYleNj42AcNg29dqeoxNfZqZA8u/xNebN43G1MI2HcUAOUClZEVAuMXPMR1gR6wkbF
-	 lg2k6Uvd9CBfiSWItWHiPgDxWj1t5mZCtKt0pOG+CuDZBBqINYXUFmGhYUjFAhkMdXd7q
-	 74f4YvBw0/N3Q5Eq2gcVVp5IM689/1EC3pjqRZxZYeESkHaYoo274DS4LcewOG+gj8w==
+	t=1796709341;
+	b=hFsE25UQNQWLOo7zID9ev0zMdnT82bNeKdts31iaFbPUbZasL6AnukwwM9cKAIPMAC4u
+	 HJcV0/49AZp8Fyt5hqddsEVgsaBNerC13xK+rpcBNKGLg3QX6r7rp2sbgnJ4TM/DjcI0n
+	 d745M4Ta3H/5F3BBaFpbyyP+cc2cwrnU8zRMNmXJNkgKQSCczY92zII79QMAQsYaDZhfs
+	 fWKVeDu21ScwneVp6TZoagOkAtxQyMTWS5YlWjkeXVn7SJFeMCw4LIikPvQ6gFtVob+4A
+	 Zi1q+eJiUqWMbK3uaQBS2x2/73oa0/Imc0/y7IYSoIotCr/nUqHFLiuO86t2sVg56VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709316;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S59UkVFuH3fUVaHx9YdyFWRe9IS7podHc3TM9ZUSvIw=;
-	b=NJSfPNqhxEW1xVMKEJebpJg9DtSq9b7WR77Aj6BQe+lFnpmToawf0QSyshXe0DX1HEBg
-	 5773O5x/gzUA/xgxqn/B/LstOkRJn0XRXfzY0QZ8/IsK2JOldVQjfdsNem+zBuf300mRw
-	 GA2sIS+Llp2t48QZb1U1Z3OUGIi36YJTn4rFWwLJvZxbdsPJX+/hal6cm2QacIOrAkHlU
-	 RMWcmVXPZPgoJZt70AhbTPyQJGIhPxnM6PD37SYdBUR1g5TkHiJGrrsvRMXO8CAmm7Her
-	 K/Y0xbvU0qZyz0lWgtTLQyyaE5JcapE+e3s47MjXndI+qUPp97N/rB+NDzV4dQwj5RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709341;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=5kHN3Cf9F1ij6ZzoGve19+JxYrOBVPRuUaZkShQcGkE=;
+	b=5i8QyelcTV9uCmE+CjWpVQ12qmEnX8goPtIarwnTQ6mOXNhNRO3cdSA6gL0Gfp0savq4
+	 i15hSBTS8ydgIqUjESQXrRBjjGUgIoHxh7Al8kuIEVesw41Cq000B5r/N568k1gaNvjbW
+	 czXk2oUPHCrgG20F6C2JKOrQuM+J0GyK24gooVFUo4YiQMNU6OCJgPC1KtHJ5tDPFd1k4
+	 u19RD3QCQQsebQTgR0kbdQHS4MxxKQRdWU4IZQ3r2sGNTlqdbbFkTV/IcO8SS3vuM2YuQ
+	 OK8twoCDAeNqf74RuY2Vn0aeeJrYgQaH3Ktk1WV2HeTmNzMptKn346zWQHdNfB8bDuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqnMm8s3;
-	arc=none smtp.remote-ip=95.215.58.4
-Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=RuZY4uRS;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6001606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 05:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6001606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43267606A31D;
+	Tue,  8 Dec 2026 05:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43267606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vqnMm8s3
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Qgkxs7Js6HpYxkIH+lSBC1gAXg3iNwTmow/b/egD4/Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796709310; v=1; x=1797314110;
- b=vqnMm8s3tfJ5P0cv9sat4glyC5rI7jg1ef3zCzoDIGgE/jbirIbZ6QYlctHuxIELy/PBfn8f
- 7p9rnEY0i/Vubc9gbqHE0MQTuqZeF/PzvRIW0TUllBeheoWf7jhs2VhQcFR/FUWOSWGVUBY6CV3
- 6cXwcyyBZshfgL7qpRhluHsM=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 10d92d7a0144221e;
-	Tue, 08 Dec 2026 05:55:08 +0000
-X-Mizu-Trace-ID: 10d92d7a0144221e
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 13:54:56 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	Hui Peng <benquike@gmail.com>, Dickson Wu <dickson.wu@certik.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH net v2 2/2] ipv6: rpl: unclone the skb before modifying
- the packet
-Message-ID: <axebsGU__VpjpxLY@fedora>
-References: <20261206184514.38-1-andrea.mayer@uniroma2.it>
- <20261206184514.38-3-andrea.mayer@uniroma2.it>
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=RuZY4uRS
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B85rolP71591208, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796709231;
+	bh=5kHN3Cf9F1ij6ZzoGve19+JxYrOBVPRuUaZkShQcGkE=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=RuZY4uRSeNwF4zGkNPl/0NgoAKtpt823cj3p+pBfUZpYB71HaCEycn/Ih1ySiUNPz
+	 MwkIL1tqm6ruwgG7YXK5sxzmWJu/BNGSI1ZP0OaovUkAm+KQm72JVz7K4urwiVfGJt
+	 wzOpJAPh44kSXOmz2mfVs4lmh4hmkBdDozXUpSa1581U3hfeTcIYKy1ebSNOWByNjx
+	 priRkwUxTYb0JuSTqj9abGH6m4X4C1zbmeB1N2lj9dgPmdS6QFfb/CR/knFh5ao5TD
+	 Aclh67osHMgR2rhhyDZmYUvduTBSiD7VhyZxUZkZDhM8wVsYeoy48kT05AtzaNZegg
+	 xq/GSbQPvkn6Q==
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B85rolP71591208
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 8 Dec 2026 13:53:51 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS3.realsil.com.cn (172.29.17.103) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 13:53:50 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Tue,
+ 8 Dec 2026 13:53:50 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: "hkallweit1@gmail.com" <hkallweit1@gmail.com>, "linux@armlinux.org.uk"
+	<linux@armlinux.org.uk>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de"
+	<nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
+	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: RE: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Thread-Topic: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Thread-Index: AQHdgXihFBjiA5JQPEmfm0L2ky3ffLdJNdiAgAFZ3RD//4XHAIAAitxwgAIgnACABeoEgA==
+Date: Tue, 8 Dec 2026 05:53:50 +0000
+Message-ID: <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-3-javen_xu@realsil.com.cn>
+ <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+ <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
+ <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
+ <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+ <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
+In-Reply-To: <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,77 +96,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206184514.38-3-andrea.mayer@uniroma2.it>
 
-Hi Andrea,
-On Sun, Dec 06, 2026 at 07:45:13PM +0100, Andrea Mayer wrote:
-> ipv6_rpl_srh_rcv() modifies the SRH and the IPv6 destination address
-> without ensuring the packet data is writable. The skb may be cloned, for
-> example by an AF_PACKET socket receiving on the ingress device.
-> ipv6_rpl_srh_rcv() then writes into the packet data shared with the
-> clone. A read from that socket can return the modified packet instead of
-> the received one.
-> 
-> Fix this by replacing the existing pskb_expand_head() with skb_cow(),
-> which also unclones a cloned skb, and still makes room for the new
-> header. After patch "ipv6: rpl: fix skb->csum updates in
-> ipv6_rpl_srh_rcv()", Segments Left and the destination address are
-> written into the packet after this call. On failure, the packet is
-> dropped with SKB_DROP_REASON_NOMEM.
+>
+>> But for single chip, the firmware contains mixed configurations for
+>> both MAC and PHY. It has strict timing requirements. During execution,
+>> it uses PHY_MDIO_CHG to dynamically switch the access target. The
+>> sequence is interleaved and cannot be split to into two separated
+>> phases.
+>
+>I can understand the sequence is interleaved in the firmware file. But wha=
+t it
+>not clear to me is why you cannot do the split at runtime? The PHY ignores=
+ all
+>requests to the MAC. The MAC ignores all requests to the PHY.
+>
+>What goes wrong when you do split it?
+>
 
-Would you please help explain why the "Segments Left and the destination
-address are written into the packet after this call"? Cause the code
-is upper the skb_cow(). Do you mean the change is after looped_back?
+Some of the registers written on the MAC side are shared between MAC and in=
+ternal PHY. The sequence requires the writes on the two sides to be interle=
+aved in a fixed order. Splitting it into two part would break the order the=
+ hardware requires.
 
-Thanks
-Hangbin
+Thanks,
+Javen
 
-> 
-> Depends on patch "ipv6: rpl: fix skb->csum updates in ipv6_rpl_srh_rcv()".
-> 
-> Found by the Sashiko review of an SRv6 patch, and reproduced in a VM
-> without kernel changes or error injection: an AF_PACKET socket on the
-> ingress device reads the modified packet. With this patch, it reads the
-> packet unmodified, as it was received. The failure path was tested with
-> failslab.
-> 
-> Fixes: a2f4c143d76b ("ipv6: rpl: Fix Route of Death.")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925133807.32-1-andrea.mayer%40uniroma2.it
-> Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-> Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-> ---
->  net/ipv6/exthdrs.c | 15 ++++++---------
->  1 file changed, 6 insertions(+), 9 deletions(-)
-> 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 2df32872bced..843f78d2c6c0 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -584,15 +584,12 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
->  	skb_postpull_rcsum(skb, skb_network_header(skb),
->  			   -skb_network_offset(skb));
->  	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
-> -	if (unlikely(!ohdr->segments_left ||
-> -		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
-> -		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
-> -				     GFP_ATOMIC)) {
-> -			__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)), IPSTATS_MIB_OUTDISCARDS);
-> -			kfree_skb(skb);
-> -			kfree(buf);
-> -			return -1;
-> -		}
-> +	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
-> +		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
-> +				IPSTATS_MIB_OUTDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_NOMEM);
-> +		kfree(buf);
-> +		return -1;
->  	}
->  
->  	oldhdr = ipv6_hdr(skb);
-> -- 
-> 2.43.0
-> 
