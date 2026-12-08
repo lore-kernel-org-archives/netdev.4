@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713758;
-	b=mOQpw9pmXOYNNeBrgD+5IJDCsuR+bZh3tKhAyOeayiu8naUWnbButxP/bVZDD3sr2o6t
-	 zvBEhQdn7fbBelq0NG+wSekY6qINC3J5Vo6Fl74QZ4oFRBfpM7HpwVV6Bq231SO9k1nkA
-	 1o+YsDRXSJF0YM5UetyqRhV0Cmi1HiXRiIRismzxjyOxiISt1n1xaX5AYdb4MdZjjDBx9
-	 zU5RZTn5pE780Y23OjPCf3hnT0iQY1rSS1dhYEYKqdkfMxPz8cF+/20fH/zcqmdS2e+Jl
-	 e7gjK+//p05aG3T9cOpChlTyTPj1y4bflDkwh4GPoNvlTRzVh949ZuI3/fvMR+wlZaw==
+	t=1796713763;
+	b=ww1L+AGwXqXG+Lp+dJXMZL3/H7dpVaGroGGhS6GGW8kCsq2BdWYMNfcLdjQuYoZl0aGF
+	 D1dOiFCobUvkqSDbROJ3Q+zndeNMtDaEGwXZH2lmC5M95QpyibwXc6ZepklEz5jCSCSES
+	 nCK9wlC96HBNpy2OMzB2C0fD/whlXAU3QpWcpHNoxpVZWeWR9TlqbG/Iw2zADYgc+grZK
+	 LjvggwzcJCjEfPefk+AJ92zZzXD1v/elkHYm9PKnDTD7qKsfPOlxXKW+YGKMkPm4AD7hR
+	 +hgCrEdWWp2LXbu53sSEgCoQQRxcBZd8ssLS5CFpHQBTMMMxq/baX5Vkn1IV+xrqMFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713763;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=l6EH7q28Xx0KqPvbGnbAl2ibfhtAntQUjQU1Om22pK8=;
-	b=SO3TRparqb4YwbQptCfr+XO0XmPeZQvTdISzO16yJk8vEPG/3njluL8i7gZ620LkRLUg
-	 /l4nXcq1BTD63ZRAgj4+vHXh3dQTkGlLQfTvFZipOtyQbjztlB5oxJtlGNLq1Sy+BgF5+
-	 0xG2btbypBdaNPl4DS/E68oLzKSY+Iwd0T3XdsW7TCTpi9+5tOFG+52MgU+aGXus2ITtJ
-	 z84Keutxp+Be6QBY0gkc6h++Mep7m/xrPrUx0EnF/0cKP5YdqiK1me623M4rSdBehMVXd
-	 pemqUMos7+DdSojOPN7W6lFDMROHX5fiNn7KdFND4g1F1tACgimWDVhuwK1KMGFpDEw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GIFqHN7KYS1HdXRm7tZTyiJceSOiffg5jIMJLrl+ExQ=;
+	b=5sKOBDfBjQEF/uvd64+3QQd6GPW4dx5oY6Kgznc55uKU/9z3ouCor1qryHrIArUzGHj1
+	 0fDSozfHzIOPudeo3v8XhZ4W630jlqyhWBaukf2mzuvKoA3nvGebGa5zubS53QdJdnTt9
+	 zKpyD/lahZNViyoNNIeXqLhB8piOukZsk9ElLCBxeV5R0GfUmIfgVw5fDiJr8FnsBFYxw
+	 UJPwfyy2fZDCMCI1LyI5k7d1akI44+4C0L/Fbxa/ExeSuFrJDMoSJxSGvmsB/Dljke1X/
+	 AOLMe0qXz5e94aogRUl27r17TQCszhyk69zKfeBq9f2sTm2+lT9JQ6yUZOQVhxctexQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=ubuntu.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714A7606A338
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 07:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 714A7606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC727606A697
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 07:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC727606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=ubuntu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3874cf36e63so6549277eec.0
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 23:09:17 -0800 (PST)
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so5656763eec.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 23:09:22 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713757; x=1797318557;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l6EH7q28Xx0KqPvbGnbAl2ibfhtAntQUjQU1Om22pK8=;
-        b=v5MBZmh+oncoPD6dlQ+zHtgmIHybct9qFFVot44T7hL03rbkeMvRLT0sEqIQVG4oLk
-         DyxKeyypEwggfOTGftoDzFuItfDYBKMIPkS28LDDHqzrl3f59y2FnbL34YBu1/pCPJOt
-         gki/gj2OvSXz7LfXodgp50t66JgOec8s07nHxSDCw5w7Fd7q4AlWdzOLe+K4Fh0N7x4Y
-         rfvPWFOSWzCluy9i+Lkwvsk+1hUWLc6FO0qJ2Jzj3yLwvikp7v1fRGSEmG6rTeZj3TDP
-         D0XiwMz3/DhUS5PbRIGilADJyxXy+5w3LaKJkK6nSJdOpiiX8LNP/ZAdh78P7DLgezBC
-         x0LQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4sWc2Mq0w8aTNrWdYhFZdu2yQ/+gEfT4C9xjOVUzfkgJhBLqbggtSnpIy0eSbLK3rGw1FKwM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJlS5u4owIybteQoeQkkz9CIkrpN2+vwrOtBMCD9kriBoPiEGt
-	kaDLK3utqk9U0HLXoBH42fjZGawAhYEy7awIO5iBNevRWNpAG/7KgNyK
-X-Gm-Gg: AZFdTZfdfWqpszsLOc7sX8rOadfNr8/ElXZ0ai+6E0Q5VSqC1QVG8RrXCwBoUWIUgbI
-	kE+yoAuz9HGh2a9lMmVZ7jLzsGfotnN7kvF/zs1LzWYx6DjlTDB0rWJMLAQ3NkoHO+btqZQ/7HU
-	e6OVvMGpUCk9FQrxDYALhmbG9u67GnodNmhLSoXrEqtHQtO758IxMPZ+67OGVR4uqT2ue8PV97D
-	bi7MKCGeHXYUKJwvGAsSRvYmRoZQE+QNrckzejkBPlWfnzhEkX7Rj9MjGyak3Wc6KfrQsCkjY8X
-	nXyN8pgULiOyXwKSLpCQ5WL4hcxttGEj2IHosRkJMM2sTCXCamGdw3X2qS0eQMsp7e2bqJ+eVLl
-	3XynZG6/uX5TklZfK30qTTy9MYKPZsaWycuW5iUkDhEuYFhnIJXJy18e+iZearYjvDmyGjfcR36
-	nPCOjOkBELq9gDa2Zm17o9wH+GwSoOs8l6QIwqiC1PNIZ5aS/Q3NHETWSbPLYVXRFLKqEkCgqnu
-	vi0WCRzUBftzK09cQ8oIixUJgoBPZEOnZCDHn8iDQHBxN3ckXws+6pyZ0Xyo/DNpmpx4Hs19N5d
-	rQLQlYXuParkC1Ms3cciwd+VMJ95KHMn+AE=
-X-Received: by 2002:a05:693c:4150:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-38752199c53mr14552774eec.34.1796713756616;
-        Mon, 07 Dec 2026 23:09:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796713762; x=1797318562;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GIFqHN7KYS1HdXRm7tZTyiJceSOiffg5jIMJLrl+ExQ=;
+        b=mewxOHIMF/Vk/vAilcErGM3YT4HRnjPaQ5xzQQ8U3u/wSuVV+P569L0OlJQcwGh/YL
+         1AArNTbu1GKSdo0PIJO5bfppMFYCa62U7zXEUkElJsTheGAOlbJ8QEe6FP4o6G4LwdCg
+         5CH7Az7N3z1CvL4LAOlb0RLiVcUlXgO73MEed2j3e1YkWlZ7edmtRMKLrCU4hDETkJKF
+         dnaeTQhpqZVTKLrGanNP0Do3nPtKJiG778JkXHwQHHWSv1FgDPbIkKmh282pcM8wKTno
+         CciJLvNVLiTDDMFdgcOkH1KwzGO3RhthKj5UpD/PGyTGm3aAzW1h2hgf2KclcZFmFI25
+         6I4w==
+X-Forwarded-Encrypted: i=1; AL+hErGooNw1c0p2KonSf4upmkrzX4P669i7BkiDI8enHxLGJnHPe/u482xKHLpIqD5yiOPLzRhP9jc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmbNxQ5Yi4scXH9pN2pLrJ+MEEWFLTklHaWcRA6RJDkIYvLr3i
+	yDJAyJ7iw1ojjCt4VwH5cEMwYApBtKxrCRAxBtglQ3O0CAfV5X2HwsFj
+X-Gm-Gg: AZFdTZeUu65XzCg9EbU/oZ8RY3m/5lGn40ZDo66l95jKw0b95ff7v7wrMVuVyLozLOA
+	6tN0ymaCY+bZ9g1KZD8c8FyHHP7GAcVYNS+QVn+9dkwnqRkX22oXlK6mwQSERIlLymQpGWC+7uh
+	Irjutv2zI/4pws10k6yj+jJGUgTsku3UqvjjpbVgrLK4FnavPkU9ENV3d1XjWLsMrAHVuYSlXWC
+	WfOPocOywVEBMbdDX0KiwzhZzVt0ikAPZ+wW9FsYcbGfINQTMUt1Fz5HXq6C+lOboVU9auI9TIu
+	eFFfn5HlFfhsZqgFhRtAjoiqOxdILgVcBL/26R7pl1IszWULRIuMx7pivgOoTuJI3Gxm7M2usek
+	HWHc6k63Jsdqrng8AwkSKXtT1aaBlzQyyIcKRB5ykl6EnddWZ9GsKIKLXT5lRm4tVwMjdnfmWmk
+	pX7OqeYlwkTsBBD3LnPsqBCwgvDP6B9kmNuHk/2AOzdtFbUQHKntdtDla+D9TRNp34I5aW64Jh8
+	MFoUnYZD6ECkbmzIaAJcDKBLpGrKkhczcrPGwPsRrN518UK89nrr/mMSXD8Te3aBzB7UFQqPeqA
+	Pg8R38snB7ZBBw==
+X-Received: by 2002:a05:7301:618b:10b0:386:cef4:1ffc with SMTP id 5a478bee46e88-3875215e1abmr11743115eec.12.1796713761798;
+        Mon, 07 Dec 2026 23:09:21 -0800 (PST)
 Received: from x1c ([103.158.43.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm49652858eec.27.2026.12.07.23.09.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm49652858eec.27.2026.12.07.23.09.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 23:09:16 -0800 (PST)
+        Mon, 07 Dec 2026 23:09:21 -0800 (PST)
 From: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
 To: bpf@vger.kernel.org
 Cc: varunrmallya@gmail.com,
@@ -76,10 +77,12 @@ Cc: varunrmallya@gmail.com,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Pragyansh Chaturvedi <r41k0u@ubuntu.com>
-Subject: [PATCH bpf v2 0/2] bpf: Back the full raw_tp context in test_run (OOB read fix)
-Date: Tue,  8 Dec 2026 12:39:03 +0530
-Message-ID: <20261208070905.128385-1-r41k0u@ubuntu.com>
+Subject: [PATCH bpf v2 1/2] bpf: Back the full raw_tp context in test_run
+Date: Tue,  8 Dec 2026 12:39:04 +0530
+Message-ID: <20261208070905.128385-2-r41k0u@ubuntu.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208070905.128385-1-r41k0u@ubuntu.com>
+References: <axPUDKyHAFXUXdp_@x1c>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,53 +94,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The verifier records the furthest ctx byte a program may read in
-prog->aux->max_ctx_offset, but bpf_prog_test_run_raw_tp() validates
-only the program being run and then hands a ctx_size_in-sized copy to
-whatever the program tail-calls.  A caller that never touches ctx
-(max_ctx_offset 0) passes the gate, runs with an 8-byte (or NULL)
-ctx, and a tail-call target reads past the copy.  With KASAN and
-BPF_JIT_KASAN:
+BPF_PROG_RUN for RAW_TRACEPOINT compares ctx_size_in with the
+max_ctx_offset of the program that it runs. The target of a tail call
+gets the same context:
+
+  first:   bpf_tail_call(ctx, ...)      max_ctx_offset 0, ctx_size_in 8
+  target:  r0 = *(u64 *)(ctx + 88)      out of bounds
+
+The target is not known before the run, and the tail_call_reachable
+flag of the entry program does not fully account for who can reach
+the ctx: a freplace extension that contains a tail call can attach to
+a raw_tp program that has none (bpf_tracing_prog_attach() rejects that
+combination for SYSCALL targets only). With ctx_size_in 0 the entry
+even runs with a NULL ctx.
+
+Allocate MAX_BPF_FUNC_ARGS zeroed u64 slots (the raw_tp verifier
+limit, see bpf_tracing_ctx_access()) unconditionally. The first
+ctx_size_in bytes come from userspace; the remaining bytes up to the
+limit are zero. Empty input keeps its old semantics: ctx_in is not
+touched.
+
+With KASAN and BPF_JIT_KASAN the unpatched kernel reports:
 
   BUG: KASAN: slab-out-of-bounds in bpf_prog_..._target+0x2a/0x259
-  Read of size 8 at addr ffff888103c8af18 by task ld-linux-x86-64/104
-  Not tainted 7.4.0-rc4-gf7b94a6f8311 #1
+  Read of size 8 at addr ffff88810486a818 by task rawtp_chain_leak/285
    bpf_prog_..._target+0x2a/0x259
    __bpf_prog_test_run_raw_tp+0x5b8/0x900
    bpf_prog_test_run_raw_tp+0x42f/0x7e0
   The buggy address belongs to the cache memdup_user-8 of size 8
 
-Patch 1 gives the copy the full size the verifier permits for raw_tp
-programs (MAX_BPF_FUNC_ARGS u64 slots, zeroed) unconditionally, so the
-guarantee no longer depends on the entry program's tail_call_reachable
-flag.  Patch 2 adds a selftest for the zero-fill.
+The copy is accounted now. It comes from kmalloc-cg, not from the
+caches of memdup_user().
 
-v1: https://lore.kernel.org/bpf/axPUDKyHAFXUXdp_@x1c/
+Fixes: 1b4d60ec162f ("bpf: Enable BPF_PROG_TEST_RUN for raw_tracepoint")
+Signed-off-by: Pragyansh Chaturvedi <r41k0u@ubuntu.com>
+---
+ net/bpf/test_run.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-v1 -> v2:
-- Allocate the full raw_tp verifier limit unconditionally instead of
-  U16_MAX padding gated on tail_call_reachable. This also covers the
-  freplace-extension vector.
-- Fixes: tag corrected to 1b4d60ec162f ("bpf: Enable
-  BPF_PROG_TEST_RUN for raw_tracepoint").
-- Allocation via kzalloc_objs(). copy_from_user() skipped for empty
-  input, preserving its old semantics.
-- Comment style in test_run.c (multi-line comment convention)
-- selftest: check a[0] too, and enforce unrolling portably with the
-  paired "#pragma clang loop unroll(full)" + "#pragma GCC unroll 12"
-  pattern used in verifier_trip_count.c.
-- selftest text made accurate: the 8-byte run may read zeros by luck
-  on unpatched kernels. The empty run faults on a NULL ctx there, so
-  it runs last.
-
-Pragyansh Chaturvedi (2):
-  bpf: Back the full raw_tp context in test_run
-  selftests/bpf: Test raw_tp test_run ctx backing for tail calls
-
- net/bpf/test_run.c                            | 18 +++--
- .../selftests/bpf/prog_tests/tailcalls.c      | 46 ++++++++++++++
- .../selftests/bpf/progs/tailcall_raw_tp_ctx.c | 37 +++++++++++
- 3 files changed, 95 insertions(+), 6 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/progs/tailcall_raw_tp_ctx.c
+diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+index 8b8c4e9ded9..3479d6bf177 100644
+--- a/net/bpf/test_run.c
++++ b/net/bpf/test_run.c
+@@ -782,6 +782,7 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+ 	__u32 ctx_size_in = kattr->test.ctx_size_in;
+ 	struct bpf_raw_tp_test_run_info info;
+ 	int cpu = kattr->test.cpu, err = 0;
++	__u64 *ctx;
+ 	int current_cpu;
+ 
+ 	/* doesn't support data_in/out, ctx_out, duration, or repeat */
+@@ -804,13 +805,18 @@ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+ 	if (prog->sleepable && (kattr->test.flags & BPF_F_TEST_RUN_ON_CPU))
+ 		return -EINVAL;
+ 
+-	if (ctx_size_in) {
+-		info.ctx = memdup_user(ctx_in, ctx_size_in);
+-		if (IS_ERR(info.ctx))
+-			return PTR_ERR(info.ctx);
+-	} else {
+-		info.ctx = NULL;
++	/*
++	 * A tail call hands the ctx to another program; back everything
++	 * the verifier lets a raw_tp program read.
++	 */
++	ctx = kzalloc_objs(*ctx, MAX_BPF_FUNC_ARGS, GFP_KERNEL_ACCOUNT);
++	if (!ctx)
++		return -ENOMEM;
++	if (ctx_size_in && copy_from_user(ctx, ctx_in, ctx_size_in)) {
++		kfree(ctx);
++		return -EFAULT;
+ 	}
++	info.ctx = ctx;
+ 
+ 	info.retval = 0;
+ 	info.prog = prog;
 -- 
 2.53.0
+
