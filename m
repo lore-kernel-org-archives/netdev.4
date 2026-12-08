@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740614;
-	b=i2WpohhdPu6WK1dBtMq7OzgzDWA+aPPtHlts/CoNFLcuZW54KPs9JE4o9DHV4tNqsGA5
-	 qfxIpnauLUupz88R7WNcqwRw4jHzEVYw5d8/3FM8MJbsmMWzChzrl15/cK55WV7HTq20y
-	 XQpFWzvakjMrPDWhAoc279y0ZVfwvIFY/KB+tSsUM7Zvs1mkxQwPc81ZuYx+MFmWDxdQc
-	 6//x7PiCMeA3qale9YQpN01ALtXHndEm7nbYkYBjjJARKjrpTxEAxbsVnUqjT8VafmxSa
-	 ZQRCba6IbamYWaQBif3jUscqoo8QjJwC5SVXfkYpwX/7EVJCHTlOk0lJOtX8/G0Gw5g==
+	t=1796740638;
+	b=5M0XAv07LHfPOTHzG9nJqsX19hVgwBBIGv2aP24MpPyjfH9hn5W9DyksMFxuqtgiemKy
+	 q9M+C69n8sHTLKxaA8JLCwJXn3AOTERc1nP/K0zkxKuq64Sx49sDOFXZV11pcgkbavuwm
+	 eHwstsekQ5etSP3S0wF6JAbyZCZzBcadEA69gqDKttgaiRD7rb+Dzj5j+NAhfeJyW8dRS
+	 D/GdT3g38joEhjFm/LWTLoHnKuxINvYpYAhuL9UN9qbNMUtOVFN2PgYZ14wTUrhdXgtA9
+	 l7itHp71ZpEFUv7eGz1dq31wLLzDyJRo5diYRNVCK9Xe1uGnr/PVMc+ywd23RevbrBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
-	b=qEo7MN6sx3BwdKGVj2FDBEdcMymfLX0K4V0wdSgTv1DeESBjmPTZfDZywPLdIVYI9ttC
-	 /rLCyVu9vbRv7m639ZRlMgQNmJWOkNNqgcEtXn6xopwQaJW4LW+ADLoCbkvvbgT+KCOQ+
-	 wCnARlZmBvvDs5WLs2es0F+xsfLYsFeCdwNd/IshSSoDNmSL8KrwDpGPAjuzFub9PkNvW
-	 M6tnxDWgdsQh9r0ZiV0KDRPjkF3/qUSQdBBk+pFp7b/EolNYMyUbJ5nTgPkWa7HrwzcPU
-	 tBhQPKqDJIvPazJkt87zR2zwdCGgI8VuZmW9O0PFp3bDO/gUkTaTVeJ+VQBU3Q2hL0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iMcEJxVV27u25t4jJnC7StpjoflIgYxKJGuR34PN3oQ=;
+	b=mePW1FhQBSfpAxNSR+OO67u3Y5QauLV6rj+QkIePJruXnFVCPVspuCIfLo1rMKunXLco
+	 bDcxJh3KKN5qGL7vXwNV+lg3WTA/ohi32PHokU2sMdR08JBllvjWqtjxPOsEfJskEX86i
+	 mQxBycG8ZJjSDvlMcR1tsqYV635UgVin+EFCHr7Iawk/jiTFzX8eHhb+CEJiSz7dmDotc
+	 Z0xZ1ZSCSEpIQFDqqFT8LFMOtYYJQuc2Q9p7RRB1Rn+a5Xnod6KGMWJ4B6nKxLRYukvbq
+	 MZdz4Xn13dkr4rjW3iuwIgUkAQNw/JrhjZZIkXjAkmERSFORsovm7zK5svHIn1VkrmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6wm3tV3;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze9Fk5Et;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7222D606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7222D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183A2606A32F;
+	Tue,  8 Dec 2026 14:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6wm3tV3
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02f04a426so36364935ad.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:36:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796740614; x=1797345414; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
-        b=J6wm3tV3YPIntnJA6+f35vWHT0V3ZUd2rd0ThB9foxnUiUoQnLpLYpn6QqzyfeRuZW
-         XQkqCVVGJysubPGuLh8k2zwMVS/J5CHozVf0sCbJrTvp8QZHTmUlBqRtAFgDyH1/yArk
-         +a3hfRHJfcoiBQUE5O9nmWUXWw4JDtBNOHDcMWQQbhN6RGA71toKcyGUkggD+dVF+1yT
-         fHix/hjleKl4HuZSyx+EKAomxHOPYR2vQbNbBexDW6l0MIsVsesLo0+vUo5C/V9EOLEX
-         TjmT6KlMkyfhckQpe20LGLqyljaCoAtDo084duI/LHDdbT4UTARB7irK1GCIBP8Xkx34
-         jnBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796740614; x=1797345414;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pRbfGOCth5GSrMcrdwHoY9fKPG2yOQPupjXKJEvLJXI=;
-        b=ywSNHzMk/txVQsaftnWc5roufNeOPP2PTqCeNFBIo82IJhYSdRYLxRZkGStl2DBrju
-         k8VDZTjZdBUCNbFE8Rx9MQY5TXEsNe5BTlcVgCdvZ5AhW9NKw2gxJYpF6dnb84LfW9pM
-         RS2JgOm1cNbqJPsy/egkpnCaQdKEjWE23FcIfx/jVOgJmiDsQouK8a0BcPfRg2LEZzea
-         wOc6oAo3bqROWEc+TaIMmMosrjEPFKRvI4luVVP94GNGdV0pRjxNSmi4fu/NSg3nvUfC
-         vfkMM6JKtCeZNzaILatc3T9MAM0bmyIZf2hALE+BZodcH80kFUMf+aLJ+tXz9LV8ghE6
-         Pa1w==
-X-Gm-Message-State: AB4q+uEF22jyPDgLC1WGn17iQ69iTUH8/9xHUVZlOOwZdGdGlW2GCI3n
-	qR+ugIAc8sqaFK0fXr0UYqx/9dRlSfwwrc7vslAqNZBn5/uwCf/h2kTHTWXBWAP4bGg=
-X-Gm-Gg: AZFdTZfqvS4xP0WCww2RU1cYAv9hsyih84J39yJH04YjkZln0ubILfjktSpXhUCCGMd
-	TEVgDcKkO9QEMjc92RDf5oSrPncwESdbZ3Wk2g7fsMVZ9P1Qc1V1ynfrTNeXngaIMK693ui15+A
-	KERB+Oy/CAXIMIU+74MueCcfdr8Sp6yt5Lv6A0gqLwrFUvtYT6ZUGtzC2N26FIQ6L6WepqERikg
-	Ydt9+PR6pxYHy8B79lssD/n1I+EFKLFtvVfQAtSuFyFDYdm62MVG7r1a78+2xvr+RhVpOGCJSdU
-	KjcbVw/Qcds8PtiE9cdhJo0z5TMst/rdYPz9rjrkaKpW18nBbkmnl0hJYKOANQ3dVtR2IYMz6ve
-	MtklGt+L6YSeOMUptU1742/xyVNnGN8ra8CIcOnj4f8nglw3GwFdXfDNqVhB8hVwoGR3A80T9fI
-	wE1k+A9zfdRrtrwh90vGUAB8JdzmFuOvdXM6KncFXVdKvotFoLk3kq7DoEbTR2as6NWnBKpvHaO
-	EythQURd04LLOivh52qPLPkStAY+Gd+FopjUGH0uulF0HpJuGfvNCs4Hh7GT0eT3E6oKdQvjqv4
-	wmLet+6DcC1ecU4o0FuVdf4iZoIAUqJSQ7Yz3SrCncyprLAmVITk8LMdKT1AOCkOou/52fEW9+f
-	Yq7dH1/4cEw==
-X-Received: by 2002:a17:902:ce82:b0:2f1:1420:24d3 with SMTP id d9443c01a7336-2f1ba223736mr144283595ad.52.1796740613520;
-        Tue, 08 Dec 2026 06:36:53 -0800 (PST)
-Received: from patch.eml (n11212047167.netvigator.com. [112.120.47.167])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3bdbc4a8esm35249995ad.28.2026.12.08.06.36.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:36:51 -0800 (PST)
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev@vger.kernel.org, dev@openvswitch.org
-Cc: Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>,
- Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
-Subject: [PATCH net-next] openvswitch: give the CT limit exit helpers their
- real pointer type
-Date: Tue, 08 Dec 2026 22:36:39 +0800
-Message-ID: <20261208223639.82501-1-xuyuqiabc@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze9Fk5Et
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090EB1F00A04;
+	Tue,  8 Dec 2026 14:37:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740637;
+	bh=iMcEJxVV27u25t4jJnC7StpjoflIgYxKJGuR34PN3oQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Ze9Fk5EtEuGUi1EflZPGdOXs4Rqju1cFWDozzcDwNwsv69xmhIW2GLtxBM1lzUnv9
+	 eWY2bD70fssNTBQ2DAeIwUtmKEi3o33A3IFIYhPU/Av+QAibfiHDk2l3emIyWiipeF
+	 mdejJ5X+RX60N7XHg2XHpdEF/blxELX4W1diHNcOkNzdwBJsiZMg8xs7q+VRui7twa
+	 f3rg+gQzKPm1B6k51Pe9GeQJErWMn47hKHpIkep+lERZw6Lwf8ejUlF+IMtFAc8EV3
+	 3FAlOh5Tggc6VY/YgqWvNxKk8uNTgMP+jTav80po3WmhDxsymCvmkCL1YIq2tX3KhM
+	 HVOP24wOq3eXg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, Magnus Karlsson
+ <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Andrii
+ Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar
+ Kartikeya Dwivedi <memxor@gmail.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, intel-wired-lan@lists.osuosl.org, =?utf-8?Q?Cl?=
+ =?utf-8?Q?=C3=A9ment?=
+ Lecigne <clecigne@google.com>, Michal Swiatkowski
+ <michal.swiatkowski@linux.intel.com>, Sriram Yagnaraman
+ <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>,
+ Michal Kubiak <michal.kubiak@intel.com>
+Subject: Re: [PATCH net v5 4/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
+References: <20261207103558.3530745-1-bjorn@kernel.org>
+ <20261207103558.3530745-5-bjorn@kernel.org>
+ <c40201ad-406b-45f6-9177-20fdc3a66f70@nvidia.com>
+Date: Tue, 08 Dec 2026 15:37:14 +0100
+Message-ID: <877bhjx2hx.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,56 +81,86 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-ovs_ct_limit_exit_start() returns the detached RCU pointer through void *,
-so rcu_replace_pointer() has to convert struct ovs_ct_limit_info * to
-void *.  sparse reports that conversion as an incompatible initializer
-because the macro types its temporary from the replacement argument.
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-Return the real pointer type from ovs_ct_limit_exit_start() and take the
-same type in ovs_ct_limit_exit_finish(), instead of casting the NULL
-replacement argument.  No functional change.
+> On 07.12.26 11:35, Bj=C3=B6rn T=C3=B6pel wrote:
+>> diff --git a/include/net/xdp.h b/include/net/xdp.h
+>> index 07231adfb5f8..052402766988 100644
+>> --- a/include/net/xdp.h
+>> +++ b/include/net/xdp.h
+>> @@ -178,17 +189,26 @@ xdp_prepare_buff(struct xdp_buff *xdp, unsigned ch=
+ar *hard_start,
+>>=20=20
+>>  /* Reserve memory area at end-of data area.
+>>   *
+>> - * This macro reserves tailroom in the XDP buffer by limiting the
+>> - * XDP/BPF data access to data_hard_end.  Notice same area (and size)
+>> - * is used for XDP_PASS, when constructing the SKB via build_skb().
+>> + * This reserves tailroom in the XDP buffer by limiting the XDP/BPF data
+>> + * access to data_hard_end.  Notice same area (and size) is used for
+>> + * XDP_PASS, when constructing the SKB via build_skb(). Buffers with
+>> + * %XDP_FLAGS_SINFO_EXT keep the shared info elsewhere and reserve none.
+>>   */
+>> -#define xdp_data_hard_end(xdp)				\
+>> -	((xdp)->data_hard_start + (xdp)->frame_sz -	\
+>> -	 SKB_DATA_ALIGN(sizeof(struct skb_shared_info)))
+>> +static __always_inline void *xdp_data_hard_end(const struct xdp_buff *x=
+dp)
+>> +{
+>> +	u32 tailroom =3D SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+>> +
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		tailroom =3D 0;
+>> +	return xdp->data_hard_start + xdp->frame_sz - tailroom;
+>> +}
+>>=20=20
+>>  static inline struct skb_shared_info *
+>>  xdp_get_shared_info_from_buff(const struct xdp_buff *xdp)
+>>  {
+>> +	if (xdp->flags & XDP_FLAGS_SINFO_EXT)
+>> +		return READ_ONCE(xdp->rxq)->ext_sinfo;
+> Future improvement suggestion for CONFIG_DEBUG_NET: track the xdp_buf
+> owner in __xdp_buff_add_frag() and check it here against xdp. To catch
+> places that assume that sinfo is not shared. Does it make sense?
 
-Fixes: 403f96c32c9e ("openvswitch: Fix CT limit teardown use-after-free")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261206192628.ueMIjtzc-lkp@int=
-el.com/
-Assisted-by: LLM
-Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-Reviewed-by: Ren Wei <weir@nebusec.ai>
----
- net/openvswitch/conntrack.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+It does, and sounds useful -- the pool builds one packet at a time, so a
+check like that would catch a user that keeps the shared info of an
+older buffer, right? I'll look at it for net-next.
 
-diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index d3326edcabf7..17a957d170b1 100644
---- a/net/openvswitch/conntrack.c
-+++ b/net/openvswitch/conntrack.c
-@@ -1631,7 +1631,8 @@ static int ovs_ct_limit_init(struct net *net, struct ov=
-s_net *ovs_net)
- 	return 0;
- }
-=20
--static void *ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
-+static struct ovs_ct_limit_info *
-+ovs_ct_limit_exit_start(struct ovs_net *ovs_net)
- {
- 	return rcu_replace_pointer(ovs_net->ct_limit_info, NULL,
- 				   lockdep_ovsl_is_held());
-@@ -1641,9 +1642,9 @@ static void *ovs_ct_limit_exit_start(struct ovs_net *ov=
-s_net)
-  * RCU grace period must elapse before this function runs.  The pernet core
-  * guarantees the grace period between the .pre_exit and .exit callbacks.
-  */
--static void ovs_ct_limit_exit_finish(struct net *net, void *data)
-+static void ovs_ct_limit_exit_finish(struct net *net,
-+				     const struct ovs_ct_limit_info *info)
- {
--	const struct ovs_ct_limit_info *info =3D data;
- 	int i;
-=20
- 	if (!info)
---=20
-2.56.1
+[...]
 
+>> diff --git a/net/xdp/xsk_buff_pool.c b/net/xdp/xsk_buff_pool.c
+>> index 5ec092f7cb6f..28bdc63551bf 100644
+>> --- a/net/xdp/xsk_buff_pool.c
+>> +++ b/net/xdp/xsk_buff_pool.c
+>> @@ -229,12 +237,7 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+>>  		segs =3D 1;
+>>  	}
+>>=20=20
+>> -	/* open-code xsk_pool_get_rx_frame_size() as pool->dev is not
+>> -	 * set yet at this point; we are before getting down to driver
+>> -	 */
+>> -	frame_size =3D __xsk_pool_get_rx_frame_size(pool) -
+>> -		     xsk_pool_get_tailroom(mbuf);
+>> -	frame_size =3D ALIGN_DOWN(frame_size, 128);
+>> +	frame_size =3D xsk_pool_get_rx_frame_size(pool);
+>>=20=20
+> I like the cleanup. But is this appropriate for a fix?
+
+Hmm! I can respin with only the move of the shared info, and keep the
+tailroom of multi-buffer pools and the headroom limit as they are.
+Giving the device the whole chunk, and this cleanup, would then go to
+net-next once the fix is in.
+
+Would you prefer that, or is it fine as is?
+
+> Either way:
+> Acked-by: Dragos Tatulea <dtatulea@nvidia.com>
+
+Thanks!
+
+Bj=C3=B6rn
 
