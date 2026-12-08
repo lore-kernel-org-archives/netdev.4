@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689740;
-	b=jyha7/+9UPM8Ao7MY93otvwv3HsOz+RuBe23K71FrKCSS5rW2x0N2cUa3So6NJAnkqWd
-	 stcklsrFFLiSUdG4/wrGmY69E5omejqG0hOgTciI5kcGOzsn2IjNr79nf9Hl2pIZy6HYW
-	 RqJZXLZY5Po5fqB32gcyz3sr+yHriUmTJ+7qUXNWEOl9ZwoW0xmPu4/GQpCnV1n6HoaAc
-	 +H4bVmbrEPFiq02/ej55JZq9HweAZMNlbhANtNh7+lFHOQvOuoAES8qqQEfX8vK0F25sy
-	 YYue4/nSVnECIpu0O764hBr6NXbEFdKuAUGJseX/hHEf6lkon8wsqjIrZYXrrZXs0MQ==
+	t=1796689908;
+	b=WBvbmd95lycT8XupDZY842cZswBWM6/IZgGTXSNYi9smPd4tKVY4CtlakO2L8vWf+VIs
+	 x6aIBgM2sp96BYGLUFYmJ3KLQlgmwjq/Js+1QMDjDscdVXNBgy2a2Qm4r5SQMiKyisFrN
+	 MC3tBPaJjU+6cm/mlDQWMZzbaQvDorUS4D2T2mVv2433Y/Igeg8iGqIgP4sjgTAggt1bp
+	 TRNCV/yZLH/7MuWNHPgRV5CeSKtJluQXZLebWJ++I2ic0yeAl3YgweHczxKKO2GJejsYk
+	 b2Z7y5/Z8yG9yZSw753FeuAr0mXKMElJILac6lh7NHycZNXhH6La/uvcdwNFROzOA9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689908;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yFBkQEj5GznEQYEdNNW0Z4u6IM3MHHsnFdi490TvAo4=;
-	b=4ZKC872t2odVz/pK+0mQDdnfQbjYVsnU4U3tcxmyRKq/Sp9mnsEZBM82jmPP2OjZuDrY
-	 veUd7DW9FkA4b0to2XnLBKUL0aD1BaZME3ySq+GesNKXwzEikKKN5ID226isc1cufyrpc
-	 IOa+ZaxZnUlN4cA764qXTFQbTndUBT1OOYwgjPGPrtU92qe2VaQFPApi0hbhSX/Ig7UJF
-	 T1jIAxV0466SujXyRMoIzbLb40anT92ffWIEFBOroRmzXlxbMsPdfSd1HrSyNBExA6OsP
-	 vz747D4uw4CQrSNpWhynlrLbB8LNiNorPY79zZM+mHI/WzqfQqGH2JxVLakHAHF8RHQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+	b=TA5hJbe7bqaPtz55qajxhBB9QxipAEzJMFHYQUKUiUVWJwXJih79VrnGI8KXGgnNSMXW
+	 YqEExPaTqPi1p2L6vl1M8gy+5cLrpLyVlG+9G0tpC5fYCw03xO2X1DQ7L5qXiV1zkr9Fl
+	 MOpiDKAbesGlBHFZGFi/h6Qa1aNgWWhW2b7ofgm96mUuwmsaMIdNow5yrOqWlZuJMASe7
+	 b+9RdHvnoXm62NUEppXduNHj/N0VFouyxf4LYdBa8BgIZA2HgfJL9gQsy9IjRl8akHP1v
+	 N/FvGmH2bcCJA5wuUiJ/faP2bJIYBBMXO02DZo2pgFdCNHClPh+jpvS+inyGEsdXrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCM9hzTd;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CB5606A681
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 00:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8CB5606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340BA606A6B3
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 00:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340BA606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCM9hzTd
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f12565so2823247c88.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 16:28:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Osogxm39
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9213659143bso82122036d6.0
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 16:31:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796689739; x=1797294539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yFBkQEj5GznEQYEdNNW0Z4u6IM3MHHsnFdi490TvAo4=;
-        b=VCM9hzTdWnBoBtTXhFCLi6KMrq266ffiFfVRSvPLXjCZemX4O/w7Ur6twSMfV8dTrh
-         pBm8UqflZreaHJ3aNgadA8qFWGT2+/HRPy6uHom41nJSLVVoDutc0+OhbuBsNF2NbPPW
-         tLvsohe3kbeEMOPrv9uIcXZYwgxdroy7N6hkncost3FWAMEAi6JlTWld+WZMtQ/xPULS
-         d+PW5nQ1htaeVTd7JnRJbrtgjZJDbeoMRnfReMD4mK+iZyLuBIo0s9lY/fxuZew84B+c
-         xwoX637d91jId8FYExSjrqNxGiCGpqqBVOGH/68EMZ5S+blUgt8ydZLutBRcvz1gG8aG
-         mkDw==
+        d=google.com; s=20260707; t=1796689905; x=1797294705; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+        b=Osogxm39q4kCW0ocJFAxxMMvwg7ltbzWGJ0xFNkMoZAQK4Kaxin/gggGRBZTkueTDS
+         /UXQFo5htROyJZL2I+O5nmvAe9W/mF0SkfaT9GKLATHOxeb98TyaV2NGJCT5758wdQT9
+         2lxZ/933PQJR/u5GrXb5ck+uaEdKOcNbqjegJtulO+ULz6G30nqHxs0A3OVPYuf+92Fk
+         W+8F+F7RxCmTLAx36F2n1Uk8m2HiwbV0PIzfx/Bvu4ISzHmqQJGIPxZ19T8lIKy8oubf
+         xNee2tSQLPRWTrQX5Gjwxayq3y3KOZyIMftMFGT+qCUFco6tJSlMBy0piJ6payxNxkMk
+         MQfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689739; x=1797294539;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yFBkQEj5GznEQYEdNNW0Z4u6IM3MHHsnFdi490TvAo4=;
-        b=s7GnXKQoZ++bh03lgNGYXxjNXC9zawSwwnrw5xuNYKygAnW/iOB+Beqd4q8lTEq3IU
-         wPG09xSG1aK1uSmFse+pq+3pjRQHEyguT/WyP6p/x+eN5QYZJfK03qWDk9gzWsOwbfNh
-         2pFSQs5f8zzddDrV1l1er5RkuV4lb3pYmaiXindcVSrIFjRujXiB0tyNUw9xKXWepkSh
-         MziOZ6P1pJRcX15ygI/W3DjvT8/QYr/B+9GgA/WxbeX7+xUMwTqEmR15ImcnNdXPBW43
-         vGPBzwMaNHdMbcIrI1P8nKOuD1lae5iuQtlem8bz7ckFXspP9BFO/AS5qiHfTWCJSrDL
-         44Rw==
-X-Gm-Message-State: APuU4Z8bJe7i9NrGvtourSnUZgLR86TJpN+9qCjCQzJMdkWVbiwXPrDA
-	3J2O871FboZjukP36MJMx8YzFUv91Ex9G8G53/QCVyXvH67yn2YmLUHM3RVpra/yI/Y=
-X-Gm-Gg: AZFdTZdAIOHXVxgFSJUVFEBFIF5Nc6RaMRm4c2HkHtuu8aAg4XjvoEug8fetC0qb594
-	K6v1tz7lEw+tSqcz6BvebcfusNBVami1TVdWHJlETBpOurf/cDtVnULs/BqAWjR41Y2T7rwHy9E
-	T9JZWC+e6+UDngc7z8QFFOD+h51czB3aaCs48nX/nF/wxelRs6FvvfOXTkWgKR4w9OUMBmm3ca9
-	+PER1YWf2b6BbI5RUb2rfUUXcPTUIf7EanFN09HyXZGVldLVySmTrWDbYAyAvrASWX85adcEpsB
-	gdoasntlALnduJdHOLyt90H08gn4m4IjpPBMFZXFeJwpZmBH1T92t54BoS+0fU1v4XZrGOM5Fgs
-	iQ0BUamNb3qSs8xiP6HLgv7QRlnynTAdG9HWKn7LZXI5yx9w5UvZ1++5Z6pBrzF1LdkhPuPDqTD
-	D3xITZGKDWIRoHzXL9vl24qWLnmDj14EwpjlCLvJXT8HdTzmqgnmN4KAUdYnvTDHoUrGfo4JLSD
-	uPliyUtY55JXCXrCMFvdwRP53u0S5c7tEnunmvFX3R7d/kkMQWiyWDj9RJ4VW+XgniEB1BCexc9
-	C+v+zvtZvNUxNUhKrY9h+z1NpGW0oBd65k7OkOdHb95D2huMYMxuxLtZ/6qbG6dr2xcLQSs8iiw
-	DFyMWqTzRB98ZhDzcPcNjASyXaDefLKeZ2wY0lP6p6mdgvdGlUUFMHOHYRZuTHwiNQy+jiN7pYf
-	ppeqiqJrIDZISE07/Eww==
-X-Received: by 2002:a05:7022:b18c:20b0:1b5:1c22:6fea with SMTP id a92af1059eb24-1b5d6fd6067mr11508768c88.0.1796689738572;
-        Mon, 07 Dec 2026 16:28:58 -0800 (PST)
-Received: from Mac.net (198-27-228-154.fiber.dynamic.sonic.net. [198.27.228.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6451976sm36201550c88.10.2026.12.07.16.28.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 16:28:58 -0800 (PST)
-From: Ahmad Byagowi <ahmadexp@gmail.com>
-To: netdev@vger.kernel.org
-Cc: richardcochran@gmail.com,
-	horms@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	olteanv@gmail.com,
-	andrew@lunn.ch,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v8 2/2] net: dsa: sja1105: keep pin function on PEROUT disable
-Date: Mon,  7 Dec 2026 16:28:52 -0800
-Message-ID: <20261208002852.27463-3-ahmadexp@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208002852.27463-1-ahmadexp@gmail.com>
-References: <20261208002852.27463-1-ahmadexp@gmail.com>
+        d=1e100.net; s=20260707; t=1796689905; x=1797294705;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iHPoltWvkUtXTMRFaRkBdO1uLLn9CTYBFC6D/tNXl4s=;
+        b=ZdHQcHc3po9UD7IXMED6dB3qqbFhubTcMb5GfZHgPMEIDuxyT7BVMqXbbo9QDMp5e7
+         c1PZ9bz0n9wGYGyNhgeE0XAoHaMJoJNURVj42AiCnWPHQ/VCmyMCmwcAVgh9kF99fAjj
+         By2+l0YighzRfZjJTM9o+bFh6QujEG2V47sNX0GEm3lklKzwZDv6ziaC1Iq7NpdHWZmL
+         oJxihHEodzFIl+AyVI7gpefraBEGAeamqMjl7+c2pRX+v8NJQ6wwTpAqdJ8Ah5A5bW8r
+         ob6yRci2WXqUzNZ0GhL0YOSmHUEJJmXrP07gYlFxNwqeLK5gxXldyFMkBeZL4adn/5Ao
+         di+A==
+X-Forwarded-Encrypted: i=1; AL+hErE+O6ugwTCZH2MZw3WTCW5Gujn1yGgtZAVzX64aY4WjWgh9Dqlp/58aUTxaIQmsKuqGbyDYPMY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PBhX3Efs0PQ/Nox3ex3AJzJ30zTgDnrbnu7U+eJpxe6Eos5HM
+	/HEUwH7aQKXLn8ncNxMHiEaBSpp4UOjyHOG00VlcesrfQMr603vvKKz4NAA0MRKCmF7atFo94kW
+	K3M/r64I8XA==
+X-Received: from qkbd22.prod.google.com ([2002:a05:620a:31f6:b0:945:e9b7:7c18])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3190:b0:93c:2c15:e510
+ with SMTP id af79cd13be357-94a82dec593mr1844880885a.37.1796689904766; Mon, 07
+ Dec 2026 16:31:44 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:31:44 -0500
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,55 +77,124 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+Message-ID: <willemb.db3cc3627685@google.com>
+Subject: Re: [PATCH net-next v2 0/2] net: dsa: realtek: rtl8365mb: offload ETS
+ strict priority
+From: Willem de Bruijn <willemb@google.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca <luizluca@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>
+Cc: "=?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?=" <alvin.sipraga@analog.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel@pengutronix.de, 
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Content-Type: text/plain; charset="utf-8"
 
-Stopping periodic output currently switches the shared PTP_CLK pin
-to output even if it is configured for EXTTS. Select output mode
-only on an enable request, after validating the period and writing
-ptppinst and ptppindur. Keep the existing stop command.
+Oleksij Rempel wrote:
+> This series adds strict priority egress scheduling to the rtl8365mb
+> switch ports.
+> 
+> It uses the ETS qdisc interface, as ksz9477 does for the same setup.
+> When ets was chosen there, the priomap problem described below was not
+> clear. ksz8 uses ets the same way. Solving the priomap problem in
+> sch_ets later is likely simpler than moving these drivers to another
+> interface.
+> 
+> By default, the driver sets all queues of a port to weighted fair
+> queuing (WFQ) with equal weights. No queue is served before another.
+> 
+> To enable strict priority on a port:
+> 
+>   tc qdisc replace dev lan1 root handle 1: ets strict 8
+> 
+> The qdisc must have as many bands as the port has queues, eight on
+> this switch.
+> 
+> To go back to the default:
+> 
+>   tc qdisc del dev lan1 root
+> 
+> These commands change only the egress scheduling of the port they
+> name, also for frames that the host sends on it. Frames that the
+> switch sends to the host leave through the CPU port, which stays on
+> WFQ.
+> 
+> The ETS priomap is not offloaded. The figure shows how the switch picks
+> the egress queue of a frame that leaves on lan1:
+> 
+>  lan2 (ingress), forwarded frame          host, frame sent on lan1
+> 
+>  port default    PCP        DSCP          skb->priority (TC_PRIO_*)
+>  802.1Q prio  (trusted)  (trusted)                 |
+>      |            |          |                     | priomap
+>      | pcp_to_tt  |pcp_to_tt | dscp_to_tt          | (TC_PRIO -> band)
+>      v            v          v                     |
+>  +------------------------------+          +-------v-------+
+>  | traffic type (TT)            |          | sch_ets band  |
+>  | DSCP > PCP > port default    |          | strict: 0 1st |
+>  +--------------+---------------+          +-------+-------+
+>                 |                                  | software only
+>                 |                                  | DSA tag, no class
+>                 |                          +-------v-------+
+>                 |                          | CPU port      |
+>                 |                          | default -> TT |
+>                 |                          +-------+-------+
+>                 |                                  |
+>                 +----------------+-----------------+
+>                                  |
+>                                  v
+>                      +-----------------------+
+>                      | TT -> traffic class   |
+>                      +-----------+-----------+
+>                                  |
+>                                  v
+>                      +-----------------------+
+>                      | lan1 egress queue     |
+>                      | strict: highest first |
+>                      +-----------------------+
+> 
+> The switch and the ets qdisc use different inputs:
+> 
+> - For a forwarded frame, the switch takes a traffic type from the port
+>   default, the PCP or the DSCP. It then maps the traffic type to a
+>   traffic class and a queue.
+> - The ets priomap maps skb->priority values (TC_PRIO_*) to a band.
+>   Unlike mqprio and taprio, sch_ets does not set the netdev traffic
+>   classes (prio_tc_map).
+> 
+> The driver therefore does not use the priomap to program the traffic
+> type to traffic class map of the port. It cannot check the priomap
+> against that map either, because the two maps have different inputs:
+> skb->priority values on one side, traffic types on the other. The
+> driver accepts any priomap and does not offload it.
+> 
+> Tested on an RTL8365MB-VC.
+> 
+> ---
+> Changes in v2:
+> - Link to v1: https://lore.kernel.org/r/20261124-rtl8365mb-ets-strict-v1-0-6ab01ad545c8@pengutronix.de
+> 
+> ---
+> Oleksij Rempel (2):
+>       net: dsa: realtek: rtl8365mb: default the egress scheduler to WFQ
+>       net: dsa: realtek: rtl8365mb: offload ETS strict priority scheduling
+> 
+>  drivers/net/dsa/realtek/realtek.h        |  14 ++++
+>  drivers/net/dsa/realtek/rtl8365mb_main.c |   8 +++
+>  drivers/net/dsa/realtek/rtl8365mb_qos.c  | 107 ++++++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/rtl8365mb_qos.h  |   3 +
+>  drivers/net/dsa/realtek/rtl83xx-qos.c    | 108 +++++++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/rtl83xx-qos.h    |   2 +
+>  6 files changed, 242 insertions(+)
+> ---
+> base-commit: 81159a672c331993566a12ad8e07532b38355cba
+> change-id: 20261123-rtl8365mb-ets-strict-113214ad321a
+> 
+> Best regards,
+> -- 
+> Oleksij Rempel <o.rempel@pengutronix.de>
+> 
 
-An invalid period or a failure reading the PHC or writing either
-timing register now leaves the pin function untouched. A failure
-of the final start command after the mux switch is unchanged.
-
-The early mux switch on failed enable requests was identified in the
-review forwarded by Simon Horman. A standalone test executes the
-driver callback with modeled clock and SPI operations and injected
-failures. It fails with the old ordering and passes with this change.
-No physical switch was tested.
-
-Fixes: 747e5eb31d59 ("net: dsa: sja1105: configure the PTP_CLK pin as EXT_TS or PER_OUT")
-Link: https://patchwork.kernel.org/comment/27445068/
-Link: https://patchwork.kernel.org/comment/27445090/
-Signed-off-by: Ahmad Byagowi <ahmadexp@gmail.com>
----
- drivers/net/dsa/sja1105/sja1105_ptp.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/dsa/sja1105/sja1105_ptp.c b/drivers/net/dsa/sja1105/sja1105_ptp.c
-index da35805152e05..62e0563fba259 100644
---- a/drivers/net/dsa/sja1105/sja1105_ptp.c
-+++ b/drivers/net/dsa/sja1105/sja1105_ptp.c
-@@ -733,10 +733,6 @@ static int sja1105_per_out_enable(struct sja1105_private *priv,
- 
- 	mutex_lock(&ptp_data->lock);
- 
--	rc = sja1105_change_ptp_clk_pin_func(priv, PTP_PF_PEROUT);
--	if (rc)
--		goto out;
--
- 	if (on) {
- 		struct timespec64 pin_duration_ts = {
- 			.tv_sec = perout->period.sec,
-@@ -785,6 +781,10 @@ static int sja1105_per_out_enable(struct sja1105_private *priv,
- 				      &pin_duration32, NULL);
- 		if (rc < 0)
- 			goto out;
-+
-+		rc = sja1105_change_ptp_clk_pin_func(priv, PTP_PF_PEROUT);
-+		if (rc)
-+			goto out;
- 	}
- 
- 	if (on)
+Realtek DSA maintainers, PTAL
