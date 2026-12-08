@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743513;
-	b=xupoinbW1NNLE48hUoE3FgGDr+hNeXSzgqKLTV5AEIjICXmqQjPn5xC2ll8jlpwHo5yY
-	 TGJuAQm1UNOpQ8VLD1qrYlGL3W1ZXdze4q/rkLdXupGjX9SWeNYOa6w0giCrpv+9Y1PLM
-	 SQnWFBCUnY66MJ5HXsy5xVddIEhKawC1TH8gbi7cbupBKW/5TLEqRP6FoPRSv24mjh1Ke
-	 sZ0dLq93quQOUPHnBaS2GoarOBwLUUzQSfWeHyg40x4M8NPf570s5ir5Dk8hTh+VHtKrV
-	 IuWf8alSXLojI0I8COAhl2We0Fo7SBfS1mtJ/EyegJqP2LZeonrEHXBBYUCVLkYZohw==
+	t=1796743576;
+	b=igHCgnIyX7jtKhs5i9cDsJ1+e3K0R1O7s2phyZ+GcnAHVfdl4cOTGxVXjdIwmZEZmGSI
+	 Oi7qK9nJPy+u2b+1+bu8RXjwH0550FodAs5s0lBsOksV+KEXQ8kPBM0fO4OCvCOUx1JBM
+	 bGqI2QZiTvm5dJr8oLUGIuRKs3iKomP1ql1eIxMCotq0Q+rKJdSctHdxqLd16KrN6P+v+
+	 VCZesjROXKRZO4hIDjYGqf8sInjVnXsOAeKmkNEXMyPUtcQf44yDdADiMkQCoQFdWAnY+
+	 fc8AMvLq5KBN6mphJ4s2zSQTF+H4DpyHDtocsZqHwg/RVyZeM7fWFe88VpBxbgFJOtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743513;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=;
-	b=XEXAT4b8R6TeX2Anl1L4Fb9f4hL+XDWKPPKn8cgnNNKpaMBX3VUs4nXP+663uJ/viwda
-	 XDqtrKWWTxaOOxGfIkwKLtiL0pKeu67mB6X7pnVqmbB643fDIvBZGWPPm08QVbE4hKlHq
-	 PJJ5CV8xrIbzMPyrTtM5pJD67QUUUxAce26Y80kkZzHp2XX+XKUNxIyyqoDCiicDiZJp0
-	 zZgPXGFb8C2TvJdrns3zr/lxVIzxL1DHQBfjtFWekkCTPCiTjhkmg29/0rMWmN3nkBvem
-	 o4lppK1lU6eEhHDlxuPKxdubPQvpTAK1ylWLxcXavLrnTtgHrXR46cEXV26feVqm2XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743576;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dx7p5gcOQWf+ea39Ay26vXVH1eOrBo7zt8hQLh6PU1A=;
+	b=buGi7/BHBvDtWbNUk5hcgOGCLb2j3JeDXmC3oxIz0+aP6Ty6qQf3U+lm8OnPLL5FvMsN
+	 SDqnPbWhhpb81EvD6ZyPdctVhvJ8wK7i2agZJCG4ToSnzbJMkJF50S5M+KXIeJ0UV2ISN
+	 uGLLkDmArEvD3tizZfHSYlPFXHvGjlJOUdQijhKtoR/pGYBNmw9KvMXu8xTNOhBuuG3DC
+	 ikoRmNk0NTuPXMybPHrDXv4MOTlH+zKbY8wjPvvg3kFibXrlHbvlwTRwsvt7B2z58AXNo
+	 EjB02haq5zHIBqEsHyTVaR4jo9e/juNRx92cVQQw5qx7k5nLma5OcPwA21ugoh48yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn2WC9Jz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881E7606A32F;
-	Tue,  8 Dec 2026 15:25:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881E7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81977606A335;
+	Tue,  8 Dec 2026 15:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=eF6NgyOD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=//wsayjXBCPSNKQaK5tP+ztxvbgPOUvACX9Ty2GpO5A=; b=eF6NgyODUYtRsDbzDQa/De8Iyk
-	Jb9f8655ApMGCSGPICF04DPfTlDXRU98iwSp+Vn1+zFJvAYMqWJjVkwVw6+ySluHQNR47AVm3/Yx8
-	w78pFmTdtJpeHdz0qjsgfvMXFTrlyXLJFTvNq6q0tp0TR77LxLfAP7c85t87YZBh7s5Y=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xax3Z-003xB2-If; Tue, 08 Dec 2026 16:24:41 +0100
-Date: Tue, 8 Dec 2026 16:24:41 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Javen <javen_xu@realsil.com.cn>
-Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Message-ID: <3f57bda8-a032-4eec-a6c4-541f48a5fe5c@lunn.ch>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
- <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
- <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
- <442df8997b3e455894e44c59418822b6@realsil.com.cn>
- <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
- <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cn2WC9Jz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4DB1F00936;
+	Tue,  8 Dec 2026 15:26:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796743576;
+	bh=dx7p5gcOQWf+ea39Ay26vXVH1eOrBo7zt8hQLh6PU1A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Cn2WC9Jz0lYfX7EW2xI1Pi2CqHbd2vOK1wwSBMRbQ+ocU1c5ZBhxrjprnWCgli788
+	 6eqBdX3zs41QYAFjeG8Q3/YGEfujP+zpfUa3yrL5Vt3Z9pfwf4hlyTs11u7L6DLgp+
+	 pRw0Pzmg1uVWiOzmCVyjIjTUAEj3Ufbtq0pH8zt/v+ejS4mVp9XepwFm0pYGTjj9KM
+	 o3/TUfA8e9AG06Ruhxaj678CkLH1nnXzFfCpXJkDSlUbRDalzOxkrIvhHr1RIG8j2i
+	 DIhfAeiv2CQdc5haWEhE54q9apPzexHZlmM02N+8umecWSNPP3Yef3oU0vQkGk5heP
+	 n3Uzq0SNd23zg==
+Message-ID: <bf4b0ccd-4aed-4ba1-8091-95c4d8cfedaf@kernel.org>
+Date: Tue, 8 Dec 2026 16:26:10 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,42 +51,122 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0e93995e54454161bb84d73361fa7a97@realsil.com.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 0/5] veth: add Byte Queue Limits (BQL) support
+To: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>
+Cc: kernel-team@cloudflare.com, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Chris Arges <carges@cloudflare.com>, Mike Freemon <mfreemon@cloudflare.com>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+ Breno Leitao <leitao@debian.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org, fcarli@gmail.com,
+ Tianyi Gao <tianyi@cloudflare.com>
+References: <20260612083530.1650245-1-hawk@kernel.org>
+ <b242abfe-d022-446b-9bdb-79161f6afd3c@tu-dortmund.de>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <b242abfe-d022-446b-9bdb-79161f6afd3c@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 05:53:50AM +0000, Javen wrote:
-> >
-> >> But for single chip, the firmware contains mixed configurations for
-> >> both MAC and PHY. It has strict timing requirements. During execution,
-> >> it uses PHY_MDIO_CHG to dynamically switch the access target. The
-> >> sequence is interleaved and cannot be split to into two separated
-> >> phases.
-> >
-> >I can understand the sequence is interleaved in the firmware file. But what it
-> >not clear to me is why you cannot do the split at runtime? The PHY ignores all
-> >requests to the MAC. The MAC ignores all requests to the PHY.
-> >
-> >What goes wrong when you do split it?
-> >
+
+
+On 12/8/26 14:17, Simon Schippers wrote:
+> On 6/12/26 10:35, hawk@kernel.org wrote:
+>> From: Jesper Dangaard Brouer <hawk@kernel.org>
+>>
+>> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+>> latency by dynamically limiting in-flight packets in the ptr_ring and
+>> moving buffering into the qdisc where AQM algorithms can act on it.
+> 
+> Hi,
+> 
+> with the recent veth fixes in, I could get back to the BQL series. Here
+> is my current version, so that we don't duplicate work.
+> 
+> The changes since v7:
+>    - Move coalescing from veth into the completion cacheline of struct
+>      dql, with a new completion function, so hardware drivers are
+>      unaffected.
+>    - Read the clock only when the completions cross a step of limit/16
+>      to limit/8, instead of for every packet.
+>    - Use BQL sysfs (byte_queue_limits/coal_usecs) instead of ethtool
+>      tx-usecs, which fits better now that the window is in struct dql.
+>    - Add the missing smp_rmb() before completion. Without it, a weakly
+>      ordered CPU could read a stale num_queued in dql_completed() and
+>      hit its BUG_ON().
+> 
+> I think it is ready. The benchmarks look good, with at most 2.7% less
+> throughput without rules, and I can't think of much to improve further.
+
+Fine that throughput is still good, but the most important results for
+me is the AQM works which allow up to improve latency.  This is also
+part of your results[0] (reproduced below).  The results are really good
+for our production use-case that have a slow consumer (simulated with
+3500 iptables rules) RTT p99 reduced from 13.5 ms to 1.02 ms.
+
+                                BASE                V8
+                                RTT avg  RTT p99    RTT avg  RTT p99
+   one 64 byte UDP stream,
+   3500 rules                   13.1 ms  13.5 ms    0.79 ms  1.02 ms
+   pktgen, 1000 rules           3.26 ms  3.72 ms    0.24 ms  0.29 ms
+   pktgen, 100 rules            0.38 ms  0.44 ms    0.19 ms  0.25 ms
+   two UDP streams, 100 rules   0.61 ms  0.69 ms    0.30 ms  0.68 ms
+
+[0] 
+https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql#results
+
+> The only idea I have left is to end the NAPI poll early with softirq
+> NAPI. That lowered the latency there, but the patch was too ugly and it
+> can be addressed separately.
 > 
 
-> Some of the registers written on the MAC side are shared between MAC
-> and internal PHY. The sequence requires the writes on the two sides
-> to be interleaved in a fixed order. Splitting it into two part would
-> break the order the hardware requires.
+Our latest trick is to change the scheduler priority of the threaded
+NAPI threads.  It has a significant latency improvement to change the
+EEVDF time slice (e.g. 300 usec instead of 2.8ms our default) and this
+can be combined with a negative nice value (e.g. at -10 nice we see
+packet latency gets close to RT policy, but the kthread stays a normal
+policy task). (No kernel changes needed - except Tianyi's changes for
+making it easier to get the PIDs for veth - c6d21717a602 ("veth: link RX
+queues to their NAPI instances") (Author: Tianyi Gao))
 
-O.K, so you have a bad design, which hopefully the next generation of
-the silicon will fix.
 
-But there are lots of other layering violations you can fix.
+> I now benchmark with my new veth-txq-wake-bench [1] instead of
+> veth-backpressure-performance-testing. The commands and results for
+> this series are in veth-bql/README.md.
 
-I suggest you start by replacing all calls to rtl_ephy_write() and
-rtl_ephy_read() using phy_write() and phy_read(). Being able to
-clearly see PHY code in the MAC driver will then make it easier to
-move it, step by step, into the PHY driver. I think you can do a lot
-of cleanup before converting to phylink. The conversion to phylink
-tends to be a single big patch, so doing as much as you can before
-hand helps.
+[0]
 
-     Andrew
+> 
+> I added you both as Co-developed-by to patches 1, 3 and 4, as they
+> build on your work up to v7. Is that okay with you? If so, please send
+> me your Signed-off-by.
+
+This is okay with me.
+
+Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+
+> 
+> How should we continue? Should I post this as v8?
+
+Yes, awesome! It would be awesome if you takeover the BQL patchset and
+post this as V8.  (It was on my todo list for this week, but I've been
+sick since the weekend). It makes sense that you takeover given your
+recent changes to veth (e.g. the __ptr_ring_check_produce() tricks).
+
+I see you have dropped the watchdog changes.  I guess, I will pursue
+those changes myself (in net-next as Willem just asked me to drop the
+net-git tree change for the watchdog).
+
+--Jesper
+
+> 
+> [1] https://github.com/simoschip2000/veth-txq-wake-bench
+> 
+> Thanks,
+> Simon
+
