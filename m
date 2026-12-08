@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796751044;
-	b=GZ0uBMXB0mGi8lLKYvvkoXc4I5MOzVGE/EJekFNYEtSOWVaS/xIl5odQh0x8AuyCV9yD
-	 oKkSC8Hh+ahiHky0Lh7dqr5EPsNw4DN4iW2p7mB610LIoWsKJGxxcwkyDxL33IvIn+g5s
-	 MH3D7oiwdT/JbOU4RSOUGW88ZSznUfuE61j4izhTnV9z7Q0pWnXfFKuBnQgYun9NhwBHE
-	 fjpDaO1U6YvJCps9yU8Sv9mzXlhUBFuAnJAPIr+8D4BEpI8/T3NLp3Vge9b+f4Cn+fogR
-	 d8qXWiXgmU2v8na7Pqnod/3KLEa9NUMxs4U1A0gyI9l1Gj3YVCqW1eZqhZi/siY6KJA==
+	b=bEeI6LDKa8h3b9YWKbcls/aFrzbSF+uO7WtQSPM59E425w3PTZwQhnM6Gh+ElfepvemQ
+	 lOCfU9PERXmwMSzgudG8fJnS7XR6xfIL9/kZiLPIat2vvW1ShmPWMtA601DyIVbyyg0Lt
+	 5WwyQBJ5yyy3kskRXluTWYNRJ40wKGggLX52AJ5ZgsWWO0gMeZwtZJWKYdwEznQZbr4bS
+	 qqHovZYBsmP/3FkhgnL+EmPiO5ZTskNu6qpxHVXLlVuGO47k3+w6RN1q7ypGBPc5xzq2I
+	 bOJTjVd1NceWJiMs369Vh9ChxwWPPjWqs3SK8ODWb/ykMzGjbw7YDYva8gDpqc/o6gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796751044;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=UBuyQf6ZrUE0cGzi3zmP2YlRmtrR3OF74B6Lvwmpoww=;
-	b=WaCE0EJaYzc82YOGtumV4d9pwfajCUnSwl3UnFmpTZFp4TQMvm8QoRXunJ8Tlaz3JMEv
-	 iKIYTKY0tVC4uEG2REncvJWHTWRoogK7dX8o+kvyMF42AESv2jRKk2VzwxQInBFE3lGDR
-	 uvmoWRmYgCZPAMDJIQpGQ8AT2fuJFgvFPGZo86Z9lNwDUVIaUNYqKwIvPGd2tIi1Xuo+F
-	 mwuPAzxn2Gy6cR7phh2Dx4bwv916IoDtLyMJT9qCLsTNPJfvoQClloYX5zd5MCekPzXVr
-	 Zh7P3wYAjHAn7ascAPZpv1s+KxW3TQfx7pIjiMRznyWsUON5BcQW8lkEPV01i+oWYLQ==
+	bh=F29DvQUuKXQ5+KN3tuSSGWl2GHcjeThhOYUagjCsecc=;
+	b=hgqNR6qO512hcPfyLDJSq7LNcxJH5ftK+1mJsMwOEJo3gH8nAHH/3EvTFkOHOUylYGLn
+	 cV7lxUBLdyS0rFYMdURPhszZ/vhXsGAkatIa4hYrV0Cdeq5YY/9D4HbVmlg7ReoC/IkoS
+	 rOuJx9rXJIPC99z5pB6tvHAyT7ab2PvxPHaRGXTlE4++uA93jOoTUo379Hc3+XGrvhiss
+	 IxZkPue5FT9c7xgR0Pz0+4F/JBe0OXQ6atMG+QTUtXZHOsp5USxxEfhhW4uRLfwoKmSRD
+	 xDwWpwST6WLF+SuD+VGbN5L/M2v/oxLjyFVyH5nunm8XYsheY5kpITQVGggOBE5Z/qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=c127.dev;
 	spf=pass smtp.mailfrom=c127.dev;
-	dkim=pass header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=KdxlO86j;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=gN2P225P;
+	dkim=pass header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=G9xVjH6c;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=H4sk8ZYS;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777E6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD556606A336
 	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:30:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777E6606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD556606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=c127.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=c127.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=KdxlO86j;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=gN2P225P
-DKIM-Signature: a=rsa-sha256; b=KdxlO86j230rM1YLEWlkw6Iu+4ofEHqNapIlR01pRPFcqx4kF8f8njEHudUQjibcwtDtfssmUTONhXFz5PA0XpxI1wek9gY4WMy91LTGCC4sYzrwjSzFReecHUrmHAweg9noL4jS0f7Z37nmU//Jt0rSUC2nZ5x2LstbOpb4rxqYTEX6ktmzu9fIbPbOKi2+T0NXZklpbuVuCVS1pOk9Tj5+KbC/sR3MFkK/obiYIS/zrePRRf30hVfDzwU1gqosz/dNlgdRDPYIGkQpESp1EUfHPLhr6WgdclXOfLmgjKYicsnra177T7sk/DffjmXFObrZCJag1IXLR5JX8B4KbA==; s=purelymail1; d=c127.dev; v=1; bh=Vu3EJa5qIaMlEhtpneDL1eqwXaB1uMLkyU4w1vj65t0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=gN2P225Pc7LA68QJfCmqqZrC1dS3gY/+HJwDCpERL35xqTQBt3+fHmSOz84DZTidoRa8AL7FlbxI0qSDvB671hzvsC+w/fzXGHySPyD5wLfCZQV93oItordgrKKOdW0ekMHauwn2ZVmOl9vM5IQ3Zc6trZhCVr0CiGEiGrt85d7Wdu3aWtBd14eOUcbyvlADW0CYE+3w4RWJQA0jBlqo72RPkUMwtTTp18pvhIKMrj/H7HZhsVWQVkHdZMWbZPuYTtTOSySOV8LmHaWdm2706zfi9Dl7ARzvkNbxkt8Sm4BhPjNXI2JpCy36vKn3oA1CPI59ojpp2bowYo03nBcKoA==; s=purelymail1; d=purelymail.com; v=1; bh=Vu3EJa5qIaMlEhtpneDL1eqwXaB1uMLkyU4w1vj65t0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=G9xVjH6c;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=H4sk8ZYS
+DKIM-Signature: a=rsa-sha256; b=G9xVjH6cg57MrmF4vnLl+V3EaeYYRgkOs2HnPpfPXJhtgpKyseYzr+pcbWBcYSBqkUVnCxSf8R1bi6/f4LJ8Azlg4FDKvTnSeaXrwRLX8KYmHbsJC9mM3dyhO9hyB8/KgRXJJXmb3zEeIbY9wE7XSQZbHm9KkPcnFRIronjqZnfuhYJRy+JVx9Yoqq76sig4MQg2db3H/hME0pASeywdv3+PONDX70Nqs1Sjq1ZyjjUQu368AI3ZRpYM2ZgTiUQNLtTWxtOrLJB93n5+RHXr1ssYZmfF/FTq/e8+SbaHQsjkJFY5ndjAN9XL6jV85E/Jsro/Whhk3trkbDMGR9x/Vg==; s=purelymail1; d=c127.dev; v=1; bh=UXxJF0CGlvWR+zsg4X6oOR5DDHQohWGziIyGcVTLHvk=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=H4sk8ZYSF1IuZrfqxQijfEKxFXRTa0IrldrPYsRHNHyhuQuAF83Pf7jgKd7H4hRqmrMw0rkcRvuUiTHuY/tAV/ObxhEWH/P+akYxMNNPHx6JhOePOCccwvKgUPvfbf6SSzbPk/fmxFjEGLhEPRyE7Soa95OHF8B7NFmEQR+/khZjH+0HaYCNhy8vsv+vNQSYLVRFBT3Qr7rA14deI7hZ7901RoCOPnzAlRfgkA1zHbUh7Ywn+6O6sUkbmflIpz1QbFFN+08FQM2czG0bJpxAMQRQDvB67ovkx0RoiOvPKpA9qfs0bUkBnzS9i/MnQB3DOuRaQRzZN4mwT3/K50aQtA==; s=purelymail1; d=purelymail.com; v=1; bh=UXxJF0CGlvWR+zsg4X6oOR5DDHQohWGziIyGcVTLHvk=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1017243:43747:null:purelymail
 X-Pm-Original-To: netdev@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -287625002;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1251935180;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 08 Dec 2026 17:30:20 +0000 (UTC)
+          Tue, 08 Dec 2026 17:30:19 +0000 (UTC)
 From: Johan Alvarado <contact@c127.dev>
 To: Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
@@ -59,9 +59,9 @@ Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	Johan Alvarado <contact@c127.dev>,
 	Pengfei Zhang <zhangfeionline@gmail.com>
-Subject: [PATCH net-next v2 3/3] net: stmmac: motorcomm: mask the MSI vector during NAPI
-Date: Tue,  8 Dec 2026 12:30:11 -0500
-Message-ID: <20261208173011.28240-4-contact@c127.dev>
+Subject: [PATCH net-next v2 2/3] net: stmmac: add an opt-in MSI vector mask for NAPI
+Date: Tue,  8 Dec 2026 12:30:10 -0500
+Message-ID: <20261208173011.28240-3-contact@c127.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208173011.28240-1-contact@c127.dev>
 References: <20261208173011.28240-1-contact@c127.dev>
@@ -78,119 +78,268 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-On the YT6801, an RI or TI set while the DMA channel interrupt is
-masked for NAPI raises no MSI on unmask. During a 64-byte UDP TX flood,
-bpftrace shows over 1300 gaps longer than 2 ms between
-stmmac_napi_poll_tx() calls per 10 s run.
+With one MSI per DMA channel, stmmac masks the channel interrupt in
+DMA_CHAN_INTR_ENA during NAPI. On the YT6801, an RI or TI set while
+masked raises no interrupt on unmask. The event waits for an unrelated
+interrupt or the TX coalesce timer.
 
-The glue INT_MODERATION register, set to 200 us by motorcomm_init(),
-adds up to 200 us of RX latency on top of RIWT (ethtool -C rx-usecs).
-With rx-usecs 33, the median ping RTT is 0.32-0.36 ms with
-INT_MODERATION at 0 and 0.53-0.54 ms at 200.
+Add STMMAC_FLAG_NAPI_MASK_MSI_VEC. When it and STMMAC_FLAG_MULTI_MSI_EN
+are set, the RX and TX MSI handlers disable their vector with
+disable_irq_nosync() and the poll enables it again. The DMA channel
+interrupt stays enabled. The irq core resends events raised during the
+poll on enable_irq(). The vendor driver does the same.
 
-Under MSI-X with CONFIG_HARDIRQS_SW_RESEND, set
-STMMAC_FLAG_NAPI_MASK_MSI_VEC and INT_MODERATION to 0. Without the
-resend, for example on LoongArch, keep the vector mask off and
-INT_MODERATION at 200 us.
+The channel records which vector it disabled, and a completing poll
+undoes only its own mask. The TX timer and the shared interrupt keep the
+DMA mask. The TX timer leaves TIE alone while the TX vector is masked.
+stmmac_enable_all_dma_irq() and stmmac_enable_rx/tx_queue() re-enable a
+vector left disabled by napi_disable() on open, resume and XSK pool
+changes. Freeing the interrupts clears the record.
 
-The vector mask alone keeps ping RTT at 0.80-0.87 ms, and moderation 0
-alone drops 64-byte UDP TX to 50.2-50.8 kpps.
+The resend uses irq_retrigger() or CONFIG_HARDIRQS_SW_RESEND. A glue
+sets the flag only when one of them is available. Setting
+IRQ_DISABLE_UNLAZY instead would add two PCIe writes per NAPI cycle.
 
-Orange Pi 5 Pro (RK3588S, YT6801 on PCIe 2.0 x1), 7.3.6 backport,
-default coalescing (rx-usecs 328, tx-usecs 5000, tx-frames 25), iperf3
-to a peer one routed hop away, 10 s per test, 5 interleaved runs,
-min-max. TX poll gaps are gaps over 2 ms traced with bpftrace.
-
-                              before        after
-  ping RTT (ms)               0.82-0.86     0.60-0.66
-  TCP RX (Mb/s)               917-923       931-935
-  TCP TX (Mb/s)               826-866       839-867
-  UDP 64B TX (kpps)           67.3-68.1     76.9-78.7
-  TX poll gaps per run        1381-1587     14-298
-  UDP 64B RX loss (%)         0.65-1.60     0.01-0.06
-  CPU, TCP RX (%)             10.1-12.4     11.6-13.9
-  RX interrupts/s, TCP RX     1751-1776     2999-3007
-  TX interrupts/s, UDP TX     884-928       7684-8492
-
-RIWT alone now times RX interrupts, which accounts for the extra CPU.
-
-motorcomm_resume() calls motorcomm_init(). The setting survives resume.
-Link down/up during a UDP flood left no unbalanced enable_irq() warning.
-
-With a single MSI only the moderation change applies:
-
-                              before        after
-  ping RTT (ms)               0.62-0.74     0.63-0.66
-  UDP 64B TX (kpps)           71.9-78.9     76.4-78.9
-  UDP 64B RX loss (%)         0.68-2.20     0.01-0.03
-  CPU, TCP RX (%)             9.2-13.2      13.6-14.1
-
-TCP throughput did not change.
+The default is unchanged. The vector mask is untested on dwmac-intel
+and dwmac-loongson.
 
 Signed-off-by: Johan Alvarado <contact@c127.dev>
 ---
- .../ethernet/stmicro/stmmac/dwmac-motorcomm.c  | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   3 +
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 112 ++++++++++++++++--
+ include/linux/stmmac.h                        |   1 +
+ 3 files changed, 107 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-index 41e440ed141e..d2a8b311a886 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
-@@ -63,6 +63,7 @@ struct motorcomm_efuse_patch {
-=20
- struct dwmac_motorcomm_priv {
- =09void __iomem *base;
-+=09u32 int_moderation;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/eth=
+ernet/stmicro/stmmac/stmmac.h
+index fcc395321816..b3eb4b0d8491 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -146,6 +146,9 @@ struct stmmac_channel {
+ =09struct stmmac_priv *priv_data;
+ =09spinlock_t lock;
+ =09u32 index;
++=09/* RX/TX MSI vector disabled for NAPI, STMMAC_FLAG_NAPI_MASK_MSI_VEC */
++=09bool rx_vec_masked;
++=09bool tx_vec_masked;
  };
 =20
- static int motorcomm_efuse_read_byte(struct dwmac_motorcomm_priv *priv,
-@@ -178,8 +179,8 @@ static void motorcomm_init(struct dwmac_motorcomm_priv =
-*priv)
- {
- =09writel(0x0, priv->base + MGMT_INT_CTRL0);
-=20
--=09writel(FIELD_PREP(INT_MODERATION_RX, 200) |
--=09       FIELD_PREP(INT_MODERATION_TX, 200),
-+=09writel(FIELD_PREP(INT_MODERATION_RX, priv->int_moderation) |
-+=09       FIELD_PREP(INT_MODERATION_TX, priv->int_moderation),
- =09       priv->base + INT_MODERATION);
-=20
- =09/*
-@@ -265,6 +266,7 @@ static void motorcomm_free_irq(void *data)
+ struct stmmac_fpe_cfg {
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/ne=
+t/ethernet/stmicro/stmmac/stmmac_main.c
+index 15a3fa41879c..10660e216e94 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -2592,6 +2592,78 @@ static void stmmac_stop_tx_dma(struct stmmac_priv *p=
+riv, u32 chan)
+ =09stmmac_stop_tx(priv, priv->ioaddr, chan);
  }
 =20
- static int motorcomm_setup_irq(struct pci_dev *pdev,
-+=09=09=09       struct dwmac_motorcomm_priv *priv,
- =09=09=09       struct stmmac_resources *res,
- =09=09=09       struct plat_stmmacenet_data *plat)
- {
-@@ -277,6 +279,16 @@ static int motorcomm_setup_irq(struct pci_dev *pdev,
- =09=09res->irq=09=3D pci_irq_vector(pdev, 5);
-=20
- =09=09plat->flags |=3D STMMAC_FLAG_MULTI_MSI_EN;
++/* Mask a channel interrupt for NAPI. With STMMAC_FLAG_NAPI_MASK_MSI_VEC
++ * and per-channel MSIs, the MSI vector is disabled instead of the DMA
++ * channel interrupt, so an event raised meanwhile is resent by the irq
++ * core (lazy disable) when the vector is enabled again. Called with
++ * ch->lock held.
++ */
++static void stmmac_napi_mask_irq(struct stmmac_priv *priv, u32 chan,
++=09=09=09=09 u32 dir)
++{
++=09struct stmmac_channel *ch =3D &priv->channel[chan];
 +
-+=09=09/*
-+=09=09 * The vector mask needs the irq core to resend an MSI raised
-+=09=09 * while the vector is disabled. Without it, keep the glue
-+=09=09 * moderation: turning it off alone lowers TX throughput.
++=09if ((priv->plat->flags & STMMAC_FLAG_NAPI_MASK_MSI_VEC) &&
++=09    (priv->plat->flags & STMMAC_FLAG_MULTI_MSI_EN)) {
++=09=09if (dir =3D=3D DMA_DIR_RX && !ch->rx_vec_masked) {
++=09=09=09ch->rx_vec_masked =3D true;
++=09=09=09disable_irq_nosync(priv->msi->rx_irq[chan]);
++=09=09=09return;
++=09=09}
++=09=09if (dir =3D=3D DMA_DIR_TX && !ch->tx_vec_masked) {
++=09=09=09ch->tx_vec_masked =3D true;
++=09=09=09disable_irq_nosync(priv->msi->tx_irq[chan]);
++=09=09=09return;
++=09=09}
++=09}
++
++=09stmmac_disable_dma_irq(priv, priv->ioaddr, chan, dir !=3D DMA_DIR_TX,
++=09=09=09       dir !=3D DMA_DIR_RX);
++}
++
++/* Enable the MSI vectors stmmac_napi_mask_irq() disabled for @rx/@tx and
++ * clear @rx/@tx for them. Called with ch->lock held.
++ */
++static void stmmac_napi_unmask_vec(struct stmmac_priv *priv, u32 chan,
++=09=09=09=09   bool *rx, bool *tx)
++{
++=09struct stmmac_channel *ch =3D &priv->channel[chan];
++
++=09if (*rx && ch->rx_vec_masked) {
++=09=09ch->rx_vec_masked =3D false;
++=09=09enable_irq(priv->msi->rx_irq[chan]);
++=09=09*rx =3D false;
++=09}
++=09if (*tx && ch->tx_vec_masked) {
++=09=09ch->tx_vec_masked =3D false;
++=09=09enable_irq(priv->msi->tx_irq[chan]);
++=09=09*tx =3D false;
++=09}
++}
++
++/* Undo stmmac_napi_mask_irq() or a DMA mask from the other NAPI
++ * schedulers when a poll completes. Called with ch->lock held.
++ */
++static void stmmac_napi_unmask_irq(struct stmmac_priv *priv, u32 chan,
++=09=09=09=09   bool rx, bool tx)
++{
++=09stmmac_napi_unmask_vec(priv, chan, &rx, &tx);
++=09if (rx || tx)
++=09=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, rx, tx);
++}
++
++/* Enable the channel interrupts when a queue (re)starts. A NAPI stopped
++ * by napi_disable() may have left its vector disabled.
++ */
++static void stmmac_start_chan_irq(struct stmmac_priv *priv, u32 chan,
++=09=09=09=09  bool rx, bool tx)
++{
++=09bool vrx =3D rx, vtx =3D tx;
++
++=09stmmac_napi_unmask_vec(priv, chan, &vrx, &vtx);
++=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, rx, tx);
++}
++
+ static void stmmac_enable_all_dma_irq(struct stmmac_priv *priv)
+ {
+ =09u8 rx_channels_count =3D priv->plat->rx_queues_to_use;
+@@ -2604,7 +2676,7 @@ static void stmmac_enable_all_dma_irq(struct stmmac_p=
+riv *priv)
+ =09=09unsigned long flags;
+=20
+ =09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, 1, 1);
++=09=09stmmac_start_chan_irq(priv, chan, true, true);
+ =09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09}
+ }
+@@ -3179,7 +3251,11 @@ static int stmmac_napi_check(struct stmmac_priv *pri=
+v, u32 chan, u32 dir)
+ =09if ((status & handle_rx) && (chan < priv->plat->rx_queues_to_use)) {
+ =09=09if (napi_schedule_prep(rx_napi)) {
+ =09=09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, chan, 1, 0);
++=09=09=09if (dir =3D=3D DMA_DIR_RX)
++=09=09=09=09stmmac_napi_mask_irq(priv, chan, dir);
++=09=09=09else
++=09=09=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, chan,
++=09=09=09=09=09=09       1, 0);
+ =09=09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09=09=09__napi_schedule(rx_napi);
+ =09=09}
+@@ -3188,7 +3264,11 @@ static int stmmac_napi_check(struct stmmac_priv *pri=
+v, u32 chan, u32 dir)
+ =09if ((status & handle_tx) && (chan < priv->plat->tx_queues_to_use)) {
+ =09=09if (napi_schedule_prep(tx_napi)) {
+ =09=09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, chan, 0, 1);
++=09=09=09if (dir =3D=3D DMA_DIR_TX)
++=09=09=09=09stmmac_napi_mask_irq(priv, chan, dir);
++=09=09=09else
++=09=09=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, chan,
++=09=09=09=09=09=09       0, 1);
+ =09=09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09=09=09__napi_schedule(tx_napi);
+ =09=09}
+@@ -3475,7 +3555,12 @@ static enum hrtimer_restart stmmac_tx_timer(struct h=
+rtimer *t)
+ =09=09unsigned long flags;
+=20
+ =09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
++=09=09/* A vector masked by a deferred NAPI completion is unmasked by
++=09=09 * the poll, which then leaves TIE alone.
 +=09=09 */
-+=09=09if (IS_ENABLED(CONFIG_HARDIRQS_SW_RESEND))
-+=09=09=09plat->flags |=3D STMMAC_FLAG_NAPI_MASK_MSI_VEC;
-+=09=09else
-+=09=09=09priv->int_moderation =3D 200;
- =09} else {
- =09=09dev_info(&pdev->dev, "failed to allocate MSI-X vector: %d\n",
- =09=09=09 ret);
-@@ -351,7 +363,7 @@ static int motorcomm_probe(struct pci_dev *pdev, const =
-struct pci_device_id *id)
- =09=09=09=09     "failed to read MAC address from eFuse\n");
++=09=09if (!ch->tx_vec_masked)
++=09=09=09stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index,
++=09=09=09=09=09       0, 1);
+ =09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09=09__napi_schedule(napi);
+ =09}
+@@ -3878,6 +3963,15 @@ static void stmmac_free_irq(struct net_device *dev,
+ =09struct stmmac_msi *msi =3D priv->msi;
+ =09int j;
+=20
++=09/* NAPI and the TX timers are stopped here, so no lock is needed.
++=09 * With MULTI_MSI_EN the vectors are not shared, so request_irq()
++=09 * sets their disable depth back to 0.
++=09 */
++=09for (j =3D 0; j < ARRAY_SIZE(priv->channel); j++) {
++=09=09priv->channel[j].rx_vec_masked =3D false;
++=09=09priv->channel[j].tx_vec_masked =3D false;
++=09}
++
+ =09switch (irq_err) {
+ =09case REQ_IRQ_ERR_ALL:
+ =09=09irq_idx =3D priv->plat->tx_queues_to_use;
+@@ -6220,7 +6314,7 @@ static int stmmac_napi_poll_rx(struct napi_struct *na=
+pi, int budget)
+ =09=09unsigned long flags;
+=20
+ =09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, 1, 0);
++=09=09stmmac_napi_unmask_irq(priv, chan, true, false);
+ =09=09spin_unlock_irqrestore(&ch->lock, flags);
  =09}
 =20
--=09ret =3D motorcomm_setup_irq(pdev, &res, plat);
-+=09ret =3D motorcomm_setup_irq(pdev, priv, &res, plat);
- =09if (ret)
- =09=09return dev_err_probe(&pdev->dev, ret, "failed to setup IRQ\n");
+@@ -6249,7 +6343,7 @@ static int stmmac_napi_poll_tx(struct napi_struct *na=
+pi, int budget)
+ =09=09unsigned long flags;
+=20
+ =09=09spin_lock_irqsave(&ch->lock, flags);
+-=09=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, 0, 1);
++=09=09stmmac_napi_unmask_irq(priv, chan, false, true);
+ =09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09}
+=20
+@@ -6302,7 +6396,7 @@ static int stmmac_napi_poll_rxtx(struct napi_struct *=
+napi, int budget)
+ =09=09/* Both RX and TX work done are complete,
+ =09=09 * so enable both RX & TX IRQs.
+ =09=09 */
+-=09=09stmmac_enable_dma_irq(priv, priv->ioaddr, chan, 1, 1);
++=09=09stmmac_napi_unmask_irq(priv, chan, true, true);
+ =09=09spin_unlock_irqrestore(&ch->lock, flags);
+ =09}
+=20
+@@ -7306,7 +7400,7 @@ void stmmac_enable_rx_queue(struct stmmac_priv *priv,=
+ u32 queue)
+ =09stmmac_start_rx_dma(priv, queue);
+=20
+ =09spin_lock_irqsave(&ch->lock, flags);
+-=09stmmac_enable_dma_irq(priv, priv->ioaddr, queue, 1, 0);
++=09stmmac_start_chan_irq(priv, queue, true, false);
+ =09spin_unlock_irqrestore(&ch->lock, flags);
+ }
+=20
+@@ -7357,7 +7451,7 @@ void stmmac_enable_tx_queue(struct stmmac_priv *priv,=
+ u32 queue)
+ =09stmmac_start_tx_dma(priv, queue);
+=20
+ =09spin_lock_irqsave(&ch->lock, flags);
+-=09stmmac_enable_dma_irq(priv, priv->ioaddr, queue, 0, 1);
++=09stmmac_start_chan_irq(priv, queue, false, true);
+ =09spin_unlock_irqrestore(&ch->lock, flags);
+ }
+=20
+diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
+index a67f1f71eb28..3f431088d762 100644
+--- a/include/linux/stmmac.h
++++ b/include/linux/stmmac.h
+@@ -211,6 +211,7 @@ enum dwmac_core_type {
+ #define STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY=09BIT(14)
+ #define STMMAC_FLAG_KEEP_PREAMBLE_BEFORE_SFD=09BIT(15)
+ #define STMMAC_FLAG_SERDES_SUPPORTS_2500M=09BIT(16)
++#define STMMAC_FLAG_NAPI_MASK_MSI_VEC=09=09BIT(17)
+=20
+ struct mac_device_info;
 =20
 --=20
 2.56.1
