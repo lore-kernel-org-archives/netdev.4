@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746691;
-	b=ps0P/9KzUEZuUocN9A1vFBTwpaxGdLY9aTKV7K5oqXthiryaWGJRnta0UOYc4LVeYGLQ
-	 7vRcgYmDjEzCn5j2wMj5nw3HyWskYJa/aB9mmFGBQgBvUvawltX3eW6wpmlcmTNdPhHXO
-	 ICdotF3ACOO3RU3nrK1UYC4S02T96Jt00HgE1hx558sBaTsFNMH9Su4QaXjX/fwbjDUwk
-	 pyzRruFyrRv9qcWryCVs0/xcdne1Zh6T1/lgDm+5eLOdz3Weqsrqxethl0l4/rMIOxI4M
-	 S0lIyAZ1UybbpMueqEKdEPzxyDw3HyzmiVa3Q1PZ3slDHlhE9j5Wt+04nlKgN+gdn1w==
+	t=1796746779;
+	b=IECDHH0s+uA1Xj6igEjC7xO9uiOUU8dxgM2yX6JsH703r3/tco6ZNMa3BY1EoYrnmLyu
+	 Ekk/QuW7zTqgc4aujBT6iGhjEzgKYJRHeNs3TT15ySO9TqXI8iDVH5mFshlOk/4/TdrAX
+	 6wRpNfI+sLNDiZxFjgSqcSesLAI9mF5zj7Kl4Aj5O0+YwQjW7QaVwsxI0t9v1dHc2T9g4
+	 7LUF1ab+ON6kQhTwSAn6DgcZsKy9qF7vE1TbOES5tm56CzN35EvBiJr8CY3ffx4AHDf9d
+	 ufl3PbnYHpn+9HhBKJWkjPbIP5y3+gLTM2+N21t/XRRPC6++9JX08v5ucJwg/6MfxgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746691;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=XhpSbwx3cw448foyMFmdrJvOVo1ZjrfW9NTQPcA5vJUFgn0BtZ1RBim6D+mKVA13EvmA
-	 xMoast0Cp59G/I+W29FBM75ixpdMrBqqiG9Kfp3atpkc4Dx63abDso1kFdqSiS/R1VSZe
-	 T10pbNpSY2nXn2ixFvBddaN2IuAeVIoPMHvTJjepSlMQJQIG2VGZ8NDqxYc0Ntl3mO+4R
-	 F/hd60hC8Vtyc4z7gl/LqRoOF/H+0LGDAT+SF7jfhVr5vbWgQUhIL+Z2Nz5XrxzGidMNW
-	 6Cdyh2tVwd8Ohg0tcKAlW9AEVC3PrykvrqXxBA+dH8MNmyVAv+AGzA4rFc142TiYqDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=l6DgbpVo65oF4jySl9UQVamNbOibDcTToOJZJKfaxtA=;
+	b=zWt5BjNe2dgLcyfLcibCBLGWTbn8ZFlUfJimIR/wiqRl/EwobgbsDYFf+ZZSIQLpk2PD
+	 TijTNA2Eok6WxCo7Ahsjnbl/YL+q1KfOCa0oVVxQMX2jZRRjBNyJeSLtnt9xXHv5clwA8
+	 gg1n7rbawz3I8CAmu/5O5zMhZrRq4hEawyJEPW8qL0R/8/2BvXWGe5taOnSzVXkw/AtUQ
+	 SCUgHccGaM9iTs+mdFq7iy+sJk+JLP656Uakvp6O10TqDJchzMtvyK9jnLu6Vf7OHbBBL
+	 Kvt3g/NhM8z6XOZIYmhAInYx4UjtYRwi9d5TuYqhV3LSUs0vq6Cpm0m0vRrHRyvU5iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I19AVH2Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QEF+5NsE;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2365606A334;
-	Tue,  8 Dec 2026 16:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C412606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C412606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I19AVH2Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3771F00A06;
-	Tue,  8 Dec 2026 16:18:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796746691;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I19AVH2Zw3v7QlxANO59rS9OY2YqYS7KBbzaEvcps9t96RBYgdE9+soJpb0Dn3B2R
-	 KqzRRQ7WmRX/9FHHoU5kzO9Cx2ItQsqwW5rrtaayxWBKwBGbJU7u5EIbcMJICzyhDj
-	 Yo2p31wuVrQpJeIRqsNg1qnMjtFC2SUnB6qLyuIYrNOzI7kPD9FMVxUAQQgLYmBT1a
-	 DQ/x4snG42JSMggqNkldy0XU2fPg0F7Oyifk6wIxqxcntkTFWVdAF4/BpBMnW5Zw0i
-	 UGPPd2iY/iweR/RZRshi+mlph4VSxtzMkI1Aq1hVcTLBNejBZdS0vZAhFCPDxphtly
-	 opwr50ex9Oa2Q==
-From: netdev-bot+sinfo@kernel.org
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org,
- Antonio Quartulli <antonio@mandelbit.com>, David Ahern <dahern@nvidia.com>,
- Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v2 0/4] ipv6: move superseded pcpu dsts to the
- uncached list
-Date: Tue, 08 Dec 2026 16:18:10 +0000
-Message-ID: <179674669036.3307.7698511211950159973@kernel.org>
-In-Reply-To: <cover.1796746099.git.ralf@mandelbit.com>
-References: <cover.1796746099.git.ralf@mandelbit.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QEF+5NsE
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d62b80650so124084031cf.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 08:19:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796746778; x=1797351578; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l6DgbpVo65oF4jySl9UQVamNbOibDcTToOJZJKfaxtA=;
+        b=QEF+5NsEYOTffI42JF/Y4Syr52aw0a4msi7h8tzHV2HQIF8J2A31oFpCwybiu9fY1t
+         jMMH6siRuBr5OfjKR4k3usOIlQ8Xe4k/QKIWXDeCxvm6rRDfOxo+ZMuKUt6MLn9qhA2S
+         iVHrl3npHUNAKJi+Gaa38mwj5r8EPfTvZ9qYSPRC2MJ7/30llde0cmowP2eFxfQC0SZy
+         74WL+6uCo7sJcX00IuTKABuc1NcFUU4ieplbNCqZNr8VMB0C/EqcXc52M3Glsoax+bQG
+         hogfYe68In1IHcQaUQolLwQIdvubBvoPX5yj1XzCKxiufXsNU45KPmFUeUsUh68bdfvx
+         tdvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746778; x=1797351578;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l6DgbpVo65oF4jySl9UQVamNbOibDcTToOJZJKfaxtA=;
+        b=KMFWuz/KwsfznwLLuX5EuUujbAd/x8xAwgp9gpy2UStorBi+G59iTzvb4x+ywD4lYR
+         ot3uP1w4K+N4WazN8SdzS8rJtDZu58r4rfGEH6zmD2pBLH3jdbWaxxayPYBiAkM5HR3U
+         Tchoqhm3ZMGfgbfMwxsInSXCd/6/1cPmZTfPVs6CuYGkkP95elFid/6ahePP8xZunvxT
+         bo5HOXS9PDiEmdTPzRrvnhaYUXZ9AKeQ+XWTjUa1Zy/bQXiwBS6ZwuRkoeGIcJ+F6Pit
+         2/6v0qS5ybtLfumrfxqrqAfCqDcbJe5hdnBVoenMYz0wV3/f3oUB0oYcUOg4O+74o9iw
+         vvvA==
+X-Forwarded-Encrypted: i=1; AL+hErGl9vzyepu2phLSzyWTAt9zdM+2+uSyJp8AQEvpB08AHHExNKwWqCQdPu45xnWpuUH4mNmZu6M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8p9zSXsPJVxCKi9YN8USF6k8lUFyFkbtT7Jp5BISBTPtQVsVxa
+	IFiP+ejwPMQHgaCvksxQFp3/HChxzNxo8Qqa76MNawMUvsHZGJ9Mu/K+CjIfctOi7Mte/LWe8Pu
+	6TPSREH5ngw==
+X-Received: from qtxu13.prod.google.com ([2002:a05:622a:14cd:b0:549:43f8:a436])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:40cb:b0:54b:6814:ffd5
+ with SMTP id d75a77b69052e-55e38d7efd3mr207544481cf.48.1796746777977; Tue, 08
+ Dec 2026 08:19:37 -0800 (PST)
+Date: Tue, 08 Dec 2026 11:19:37 -0500
+In-Reply-To: <179670014294.25670.8244957379947486146.b4-reply@b4>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,27 +77,29 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261130031453.15554-1-mdshahid03@gmail.com> <179609503866.3146.730672463716113079@kernel.org>
+ <willemb.2289dc378a528@google.com> <willemb.11a26608d0051@google.com> <179670014294.25670.8244957379947486146.b4-reply@b4>
+Message-ID: <willemb.37fac705eab8@google.com>
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
+From: Willem de Bruijn <willemb@google.com>
+To: mdshahid03@gmail.com, willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, mdshahid03@gmail.com, tariqt@nvidia.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com, 
+	ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Hi!
+mdshahid03@ wrote:
+> Hi Willem,
+> 
+> Thanks for review.
+> 
+> One clarification regarding your review: should the discovery and testing 
+> information requested by netdev-bot+sinfo be included directly in the commit 
+> message, or would you prefer it in the cover letter / patch description?
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+If there is one patch, no need for a cover letter.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+It's best to include in the commit message itself.
