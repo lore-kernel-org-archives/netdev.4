@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693415;
-	b=1C3OOT8r5PaLBeoFSYE3F+s51Bz6DiVmyMl45SveBwcrgWiUuGGvwvojXlP+RDrOdaTZ
-	 zGUjo8iTeWCmeC7chIy5phchOZwkN2FVBoCLhj0DYKY1ipq7wDJ6YG9YBsHhHBSyHUBud
-	 W61JA4bvMMVgIflt3CPX8d6KoUxa9HAhUROs4d+pnlA0wpGDueXownaQJS9yo9Rt2CLjQ
-	 EfvddECn1IwghanYoRFwd2yAK6cwmnhE+7njjI+A94cg64HbASQXnd30072XbIoPeZLRY
-	 KVGkZKjBXJ+RAG4jcv3WBsP/KRzjNjBVkWdKcSOfeLJTh0DaXpkWojeq01/oiRSg9zw==
+	t=1796693417;
+	b=OXsS1bkEyWE+yDyVSCctccVqCRaEWTJUM6SEPwExqaf06Titly9LWbaF1ST6xsxwg/oY
+	 s7StEb+hneTNetvjkzP2w+zzMmOsXUBnwqqDCeu8qdy1lb8XaOXuXdMW3XpT6drPSwtv9
+	 qgasK6/7sMbwsGoNiJw1gyWIwEF9+1isqGU+Cbi9+VRHCTC79ssexZC3QtVM6BwxUr89c
+	 TxnlLG826YDxNeV7GbJwIn/b7t6teCmEKSq8DtAQknm4lBNE1ZdWmdtBsuxo5pfN44L/+
+	 ohxyj2l6JOs0XaBZBM/1JNVPerM17TLE6wCyffNYX/JkIXHtWXd6uDxEKY7w2yo4ZBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693417;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=+eX2FwuKdNE3Ji6yO+v+RJ1kxxe8o3z5KxQKms86cp8=;
-	b=LtMXXCwOdMd5FWNUYgqzLKyEca3l1VMWqWlKl84JsplBXhYLGKJn7iUzIun6w6/VoylU
-	 oAJrKh6m712v++SxmjG49vxpgEoOiZNhFTzlqGM9H7GEj7lgPRff66YXDgNdVlubir5F+
-	 ijnliJsjSU/yMStlt9pXUI3P5nR/yayD1xF5aWoriUnAMGKV8vvkOZFx7DREBQozo7yCy
-	 IflKOY8E+WBJNSU/tZWUB2eUdHFxsbKrsGmvwaCcwCM/Nz+v22Fr2ukVsoH9b9sgSXDqO
-	 VpI/GwIM42Im07yaq5xh3JulI2/ISoFSP95n1hDvpXiS5KLfAYnJVpWBRck5pn4zTDw==
+	bh=tu57y0P+oVkFhXt716xokwAtyFb/8DGCxsmb5VLeIDU=;
+	b=3VvayNk+qEcdhrV4mlfeSuyUwQ8nXBewReNeyouJvwSLwL5HhE08nV13I3BiWEMxkk5r
+	 K46E6+yeII9W0RaWFO8Iw7lktTp1vrm+qM7lnsyIJAVGD5A77HIh6TfjhypP9C9T0Iy+z
+	 BPHiCGeKNY6VwLntngbtvbiw8kTivZI+kDe6RAIGbn8FnbFeTew3ldpz7AEifUbAezie5
+	 2gLUkNukuCRnq1zig/n7dDypLQhDYH/2Gimgv2aSrpDm1BvhBMa9eC/sp/q2j+nHSEwlm
+	 DXppj9Wl5IY2wWUo9oHGFpwk9jJtgyRNwOstj4OLBRrd+2GZSstff/0PJcgwjiwIpwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VhaJy2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDC7BTaU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1745606A33B
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51683606A699;
+	Tue,  8 Dec 2026 01:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VhaJy2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64BDC1F00A11;
-	Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDC7BTaU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8BA1F00A12;
+	Tue,  8 Dec 2026 01:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693415;
-	bh=+eX2FwuKdNE3Ji6yO+v+RJ1kxxe8o3z5KxQKms86cp8=;
+	s=k20260515; t=1796693416;
+	bh=tu57y0P+oVkFhXt716xokwAtyFb/8DGCxsmb5VLeIDU=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=B0VhaJy2rO7nBYSx9Goc2UA+62soRdzMa1CTatFiPFYVx/jQ0ji28w8vqai+2sDbO
-	 EYq+Dj86/YDX0ayxu6yNzisy49zB40MfwrObrDykOpbzRLEJ+TnthCVqm9z9VAal1v
-	 Zbzt47fQhfNLwaPiK6DqsAuz9mp9P8ckYrmXwRgLcyNAhd3tmhcYbXKw3owUh1biim
-	 EE4XvIvjWmbOqBThhB0PCpo3ylBw1jSY6YyPUaEK5n0J4nGp0E/nf++ePevjMy1TEy
-	 DkLIMkBfvIbaYRk9CM7wjKuUAKN9UjlePCdqRtcr5IP88yVm+RfhQLU5jDcCtDCNww
-	 MlGAiSP/+8ZkQ==
+	b=WDC7BTaUmmzFyoSXOuHlF2R7GJpCYM66WmPSBVM2UmvoCyBOwRgMmwFzHQrzFGUBA
+	 Mn+LhTnVCaUllX/UGqNkt9+Mk2LYb+IXJaU6YCjlEIcBBQBoroerLdZ9aW/ur4JBOA
+	 dhPyKpNO2xxETgiSVVkIQWOv0OK9/Q4fyTDMo+w+98OEZb5YLZkQj0hNRmpDZMcqKC
+	 7PNNO1Yca+HeG3jaPl+wYse3ULe0c6dVFaAZTa+M+wxXRDC4RVKq7Ml0vMF5xfSkx5
+	 gkdeWP7AvLvKW9P8q5Ogf0Ez9Q+hzAKupaZkzNvoe0KF8aj9CZZRxB+s2KniTFUwrE
+	 Hag1UzFpsiolA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B123800466;
-	Tue,  8 Dec 2026 01:30:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3E813800466;
+	Tue,  8 Dec 2026 01:30:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: cirrus: ep93xx: fix the probe error path
+Subject: Re: [PATCH net v2] net: sched: fully initialize tcf_chain before
+  publishing it with RCU
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669341390.393359.17512882995492990218.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:13 +0000
-References: <20261201-s2p-v04-v1-1-23946f9466c9@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-v04-v1-1-23946f9466c9@mbzuai.ac.ae>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: hsweeten@visionengravers.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linux@roeck-us.net,
- miquel.raynal@bootlin.com, linusw@kernel.org, krzk@kernel.org,
- jeff@garzik.org, buytenh@wantstofly.org, andriy.shevchenko@linux.intel.com,
- vkoul@kernel.org, nikita.shubin@maquefel.me, arnd@arndb.de,
- netdev@vger.kernel.org
+ <179669341540.393359.481583746747053398.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:15 +0000
+References: <20261130090211.153867-1-18983559317@163.com>
+In-Reply-To: <20261130090211.153867-1-18983559317@163.com>
+To: Binbin Deng <18983559317@163.com>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 01 Dec 2026 02:57:25 +0400 you wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On Mon, 30 Nov 2026 17:02:11 +0800 you wrote:
+> tcf_chain_create() publishes a newly allocated struct tcf_chain with
+> list_add_tail_rcu() before initializing chain->block, chain->index and
+> chain->refcnt; mutex_init(&chain->filter_chain_lock) also happens after
+> the publication.
 > 
-> ep93xx_eth_probe() maps the registers before it looks up the PHY and
-> allocates the net_device. The early returns for a missing "phy-handle"
-> or "reg" do not unmap them. The error path calls ep93xx_eth_remove(),
-> which does nothing when the allocation failed, and does not unmap the
-> registers when reserving the memory region failed, because the mapping
-> is stored in the private data only after that.
+> tcf_chain_lookup_rcu() walks block->chain_list without any lock and
+> reads chain->index for every packet that is classified with a tc chain
+> redirect (TC_SKB_EXT) attached. A concurrent lookup can therefore
+> observe a half-initialized chain, e.g. match chain index 0 against a
+> chain whose index has not been stored yet, or fail to match a chain
+> that is being created; traffic falling into the window is transiently
+> dropped or steered into the wrong chain.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: cirrus: ep93xx: fix the probe error path
-    https://git.kernel.org/netdev/net-next/c/24db371f0ed1
+  - [net,v2] net: sched: fully initialize tcf_chain before publishing it with RCU
+    https://git.kernel.org/netdev/net-next/c/975481cbbeff
 
 You are awesome, thank you!
 -- 
