@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739008;
-	b=drH8gSwgaozqUGtN/z66w6KLLbXs32gAfJUMWVChzL63fLAFpk0X8+SWd147Ew6WGYjv
-	 JLXWSsgzMe4oSMistxs+s4kc3rLxmRmT4f55YswOlHbl4SfDlwxg0CBzMc6KykPQ2WPPz
-	 Qf4F6gCy1pvjdhTIb7PJZBVUR1R4fkpAUaXKa8StuN0yWx1FG3yCc3hVQ7DgUtp9BK5yT
-	 ctFZRwvsOKMC+24U+0qU1Ztuo0jJoNQzQq+bHOVQjy/E7g09yXmiq3htn4BLb7oIIl+wE
-	 q357Sig56xA6gr7RplX1Py2OJjZ4MmFU3W4A89DitZXEmbDIFmjmkpYx6iwkzjjd2+A==
+	t=1796739287;
+	b=RkU8hsWgusPnS1HZ/IEYZdI+dRwygbmXkhPBdoiWi4zvPup6zA5kcVQHm1UnGUfvxx2X
+	 umiO6F9/J0jeu/UD/t2soljka6EoQiOzx/xtBw7l91EX3hH2Mk0zMYeEzkTBVLKUjp41w
+	 q1bRAK+D14VSfTJjAs4+xYMGnNCfZc6UP6LtXDDUacBRzx6R3Cvsy++h7XxqnYIapqstw
+	 cPZ/d8jMpy9PHuk44IkGoB4TX+4mBQqcsQRn+l421qQLIqMS6ehWqMEcqDPFCuJeOUO0c
+	 0dNVWHBG72KL1LkCLMuezdQzAzRPT1re0eIlQjU4pHWJvZBKxAqk6nDwSHj7ub//5MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739008;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=yXHfyLdA1t9BiRyzWNMgYXaja3gvrmXulqpl/aW4tEc=;
-	b=Ez3iQV1fh9RAsSAPddoiyW6bnlioJRJX0APYuIFJIjtuq2dk1gXVfK5BZfviqWVP+KbM
-	 heRZV/nvYLTS1rDb8EVgR6ijVMUPY2IC617yrsRSIdu6QuS0/fcZq4pMRZ4SIenAv3OtS
-	 wcpqS5gNtgnoIh6YYZItid/03eQM+o1mHOESxDqaV7C4HbMd3qQ8WAuoXPF+ZfOWR51UJ
-	 eZrqqQgPBx3XAI8aLHWHDt00luN0iQT5w54Uo5Qv+ifovEcYZ8n3aHPCSgq3LwfKuPjpH
-	 KbiEfelXnOXLSkg/uW+SVTOtSowGQdQu0qpnEY1siyF9BdL8BHi7zW5d8YSJUvJNt5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739287;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=0yHZXmXfZyS3T/LitJ3KTT6fOmqyVaO4pUEbUT++eF8=;
+	b=rKLnTZ++njl6T3xG8KzT6tTJKNyDX3S60yGqvzj4M3XVS41uCDWqiO1ZwKTkKAyjs6cS
+	 kZzZtBeH7Nbg2USnuT5wxNjpxXYWdvnb5qip1okQHGnEaOdSwTSb7S+ghUq1NNxeKE5ki
+	 M9zFUzGN3dxAx4p0pFGBj93t2E0ErGOQm7ZQvGCn0Ng0Gfgu7w3oHpRx4MALA0bH5ZJmx
+	 QFJ8dO+XbXLy2NeNK1ji09AO0kYxBwIPuncwtPkonhQyIBuEC1E1Du+9xOwwBtcAaj5J5
+	 nvfke1jJMHaMPJRRByOrVmX9AMoxeT6uReZVTSUlPt31SAtYQUOXq1XWepn4XmhXRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+gSWvR4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=PrvlZdpQ;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67B5606A698
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120DB606A338
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120DB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X+gSWvR4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FF31F0092B;
-	Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796739007;
-	bh=yXHfyLdA1t9BiRyzWNMgYXaja3gvrmXulqpl/aW4tEc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X+gSWvR4KAb7Nw4uRN6+70BoQ0J8VD457nKgSYKuK4c20lByyjCPGVNs70rr4xLeA
-	 0oyjTB+1IQD4N+diZoq5E9fA9hkdESHAkCj/odwSEiapd4B81lBZ50yDI3Pkx0jIUG
-	 VcfkhWCOQ+8vORuB42MWNtcCpMYieegSDPb4aGQOewqjQjqE+W6navn6216Pdb2gJO
-	 010VxEFOOWoas4ok2ONvVwbQkV94saIKPvTEm+YUIzAMdVgACh/qJb6pB+RD31j84X
-	 P4HeIwF8lA0ImBYVj/RTMvB6rrGlKs+GnoNUNWTgrF9iNAqeyTSHoWyJ7HPts41uvy
-	 thhKzhKeHkDvA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59AE23808236;
-	Tue,  8 Dec 2026 14:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=PrvlZdpQ
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23AFDA164A;
+	Tue, 08 Dec 2026 15:14:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796739283; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0yHZXmXfZyS3T/LitJ3KTT6fOmqyVaO4pUEbUT++eF8=;
+	b=PrvlZdpQpe5U13lmnPy/lZUhh9ewf/yM8kuDkqaK+wYBechQbGRvTX6rJcFbr+owBXkez8
+	FdCpV997p3pbGpmaQBEGmKaZ/UFMBG1whXUwqqXZW0fFHgbQcUfaKjBI8SEwLSiV+avQTe
+	adJQuUXe06AH/IrUS5QzpJlku+6xYVl1Yr4CBjAqpsKOslmUoM5DsptrnMQ2QDdr05GY1W
+	H3zyxOfALUoGp7saAxMjoHKWWW6qr4RNG9MV7wZSFHbvm+OMHzaR6i0Qs5oYjB2lV6qqEF
+	ya1lJlrzUrMfjm1DkMb8JoOr7I7cjWXoEmeU5PgycxNquTZRqC5n/esD3q2K+g==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,52 +53,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] net: fix resource release in three old drivers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179673900615.736255.5827530618089587868.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 14:10:06 +0000
-References: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, chris@zankel.net,
- linux@dominikbrodowski.net, ratbert.chuang@gmail.com, netdev@vger.kernel.org,
- jcmvbkbc@gmail.com
+Date: Tue, 08 Dec 2026 15:14:40 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org, Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, Michael
+ Walle <michael@walle.cc>
+Subject: Re: [PATCH net-next v3 4/5] net: phy: broadcom: Restore PTP
+ timestamping config on PHY init
+In-Reply-To: <20261207194640.1454021-5-florian.fainelli@broadcom.com>
+References: <20261207194640.1454021-1-florian.fainelli@broadcom.com>
+ <20261207194640.1454021-5-florian.fainelli@broadcom.com>
+Message-ID: <5da4773f83148c8cf279796ff3172b2a@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 01 Dec 2026 23:12:59 +0400 you wrote:
-> Three small fixes for resources that probe or remove do not release
-> correctly: the register region of xtsonic, the net device of
-> xirc2ps_cs when its config fails, and the memory region of ftmac100.
+On 7.12.2026 20:46, Florian Fainelli wrote:
+> The hardware timestamping configuration is programmed into the PHY by
+> bcm_ptp_hwtstamp_set() and cached in struct bcm_ptp_private, but
+> bcm_ptp_config_init() does not re-apply it. If the PHY is reset and
+> initialized again, the cached state claims that timestamping is enabled
+> while the TX/RX event modes and SLICE_CTRL are back to their defaults,
+> so no timestamps are inserted or captured.
 > 
-> I found these with spec2patch. I model-checked the probe and remove
-> paths of each driver with CBMC against formal specifications of the
-> kernel APIs they call. The specifications are checked against the kernel
-> source, and some of them are proved in Rocq against a transcription of
-> the kernel code. I also checked lock usage separately. With the help of
-> an AI coding assistant (Claude); I reviewed the analysis and the fix.
-> None of these was hit at runtime; all three were found statically.
-> Compile-tested only, not tested on hardware.
+> Split the register programming out of bcm_ptp_hwtstamp_set() and 
+> re-apply
+> it from bcm54xx_ptp_config_init() when a configuration is active. This 
+> is
+> needed by the upcoming BCM54210E cable test recovery, which resets the 
+> PHY.
 > 
+> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+
 > [...]
 
-Here is the summary with links:
-  - [net,1/3] net: natsemi: xtsonic: fix release of the register memory region
-    https://git.kernel.org/netdev/net-next/c/66d88ca2606b
-  - [net,2/3] xirc2ps_cs: free the net device when xirc2ps_config() fails
-    https://git.kernel.org/netdev/net-next/c/8c2f8ceb1562
-  - [net,3/3] net: ftmac100: release the memory region with release_mem_region()
-    https://git.kernel.org/netdev/net-next/c/1587be1183e2
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks,
+Nicolai
