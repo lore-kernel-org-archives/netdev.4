@@ -1,76 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688006;
-	b=rUnN0mrNLGgXQlGq9ek2D4iFOyzkZlctIhvjFg+pSxAgjrBnNTHCHFUEQ5dEoct3P3AX
-	 MfafGja11LIZbymHatWY22ZTx6viZ5eEy/C1cQGBBZJZSFetfTY3cw5hBn29Ghv05ljL9
-	 iX5KW6lcYU/CloTg9l26FW3i1lIjZoQyLcuQMNN2v2vRg9KPdNbR0/v2myb0+p8Ru9qGd
-	 mEwvJuBIrKCGb/vRMbgI0LSzNIkcmmQ6s2+l4H/nvsBXxdk8TCYCWvwpRX80ikFfc3OCG
-	 +WwQ1qddA//lEGQ6zXVA0xwWLGjsWTM0+iJ39vDiv3dMPCplLaierVAnUKJjchSQ1Mg==
+	t=1796688100;
+	b=juvGh3lzibM1j64ZUXHwh3m9FK0pUjTNAzh8XH5y5B0gWfJQW3zVwgkMLBhMhbFkkHGa
+	 bHvpKyTeZqEB6p+HkmJnCR74w3QYQIHZlfIZbNzlXu8R9GjJH8zdzCui/LEtVUdwb+B1O
+	 VbajBPgfkLric9VoX4bj1QYjEX6NylkF+9Kzu6u4tCJV2/K2G6nkvTz2v5pixI1FweKt/
+	 leB8GR9aPzI9ncNTG45DRSLdTbsiI4FHqSK/yYiO4MvrS5k1cr3av1igmyFyQM+od/Q73
+	 tSVaNHP32vayxipjLMQSsxtJ1OfbuTbiFVhnnTquOliLQ3Dz0wQR7Db81ocA3r8oS+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688006;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UiGDS1MhiJziyWCk8GvT/PnV25S02UUwyHJnQMUu68k=;
-	b=NjDn2dKaurYQK5049d5amMlSojrBT16xmncBkrtEV/3WRDcdMrECU9YNWmmdGbYnZLq5
-	 BQ2dLm/7kStKdWn1/snG/5u4YNwOnpkdhjrr5kDgUhye03OA64N0Vr/sHZsrxFs/avxvx
-	 An7sF6fEWzZvMspQMUd6CY3qOL1WrECK6jkkZwtDDlwv8u4gtSuONMgYiUv+fiegIgQHg
-	 azGjg0gvvVUfJxxa9yNjTckl6jH2uJG9Y7NM20CyWhJqoNDY6QoibL8s4Gwl77D1w7TjF
-	 nGTMUJTJhzfennWJx9AB12GPt01eoZ0CjGYm1BK5XFxCyJGD14PS1EMtZidNjPbOCHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688100;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f7Z1JSKoONbfkBVPKFuvYLBQopPQzuCZAKrXakE1yAk=;
+	b=37cQdr/3SkOYU69RnqOvwcYYCg/PFtLuua0MnXNXH0OwC0H1Fsv0wxU/RJqA4rQd6hnM
+	 alRvy4Jgbat/MUNzvTAAN0gzwS8iV9OGoffpTLhvRBy1DqiKU20qvdhda8MXOb1+lMZnd
+	 YFCX12THRTvHWhQ+uHkvSRXdKSwSvx969Eok8hLaoJmz/pM3VLzALxU4dyrtIhRvCp+b9
+	 Pb0JvJJVcIizoAfuYD5SRAEPeGTxBdalx/uVvWO/4VMn1dNEBIf9iZUzRYLEsGJVlK5QD
+	 2aCu3NfB1JyXCNb6Pmu/vwewwh0TC4o/abV2xC4/oBlHd7ykBB7KPkZSiUmvRMYWQ6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BckxhSNl;
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CbeONWhh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8241C606A330
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 00:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8241C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA1A606A31D;
+	Tue,  8 Dec 2026 00:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BckxhSNl
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921e1950a0dso78077376d6.2
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 16:00:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796688005; x=1797292805; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UiGDS1MhiJziyWCk8GvT/PnV25S02UUwyHJnQMUu68k=;
-        b=BckxhSNlOElx4e1OJUfnrKgvyfo8hDra3WdYGa1bC3zrhnqPl9XB+sx/cLLkJg4rAb
-         kHWycJKSse2FGGQAQUWrvoMUuN3wwYHzfaFdHUqgB/N7uJwCkfsmbUonriLIqI6E62NQ
-         F5edNO8C5zgmlVep+sA3I2Uz/q7bdnHvj+0I5EEx6f8thX0Wr/3ZZB+Ge+Aoo1likaUk
-         TM7NqfKPd22G1X3gyP7+2taJU7vAcsavCeGlOAhqpxlEnH9E+LNk7x3XHGmBzdji08ju
-         aN8PYBWtecrIL2DjIF93d2B5H71Pi0S/NrPCWzjfZT50lTViLuza+RmPkiZdcUGx0+ux
-         PnXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796688005; x=1797292805;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UiGDS1MhiJziyWCk8GvT/PnV25S02UUwyHJnQMUu68k=;
-        b=SOl8T8Sbjt4SeUBr5QY74nZ/wMPBrQnc8Iz/XZen072dGIorAlfJkARN300Lb0/bBZ
-         gYysPuRlR+OWHKIp28eVzp5rOaOjjwLTtdebhUL1KqnCSgcMtZBz4/4MimvWiM/D4cpi
-         w5tCZmiWUIHqcALTYrvk006qns45Vo+LOP3EbuzFLj8MVux5gvl95gXIWDSZVIXmPU09
-         nSczFeROC93B8aQ7TUr8Y+aCFvzrUolqonKfkANaz8jjGhT7hmYj11QAekyB6Z9WUqnp
-         7zwF9QLUiGWg5bFTeu9ahd7MLtgTO0GYlApid9i2+nn18SnhBDFBMOtUeBT9YBwlvQBY
-         SG+w==
-X-Forwarded-Encrypted: i=1; AL+hErECEKGI9QjpJa4OZcbyUz/KzdHzWLUD72JvqqTb6kdAC21bdlP8SEn60vUVtlH0Ky/eqgInAEo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVlQTMhRShyjt+6BLuc3l7+FX9wsRZ7XfiBJryaERct+tfhUB7
-	x76n047DafkzwnJSKC59gqnMrfFoMRd8qzwNh0P67bD/qCMutqwb3SdzxYOeE08n+P6nOWRLViP
-	gP38synZJlA==
-X-Received: from qvpr9.prod.google.com ([2002:ad4:4049:0:b0:91e:9e07:831])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:6014:b0:921:f513:d8dd
- with SMTP id 6a1803df08f44-921f513dad4mr123023636d6.40.1796688005116; Mon, 07
- Dec 2026 16:00:05 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:00:04 -0500
-In-Reply-To: <CACQ4AchvFKU4X0_VOeYSdUEKwLFa0Gvu1QNKw6OUDOFKuFOZdQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CbeONWhh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B841F00936;
+	Tue,  8 Dec 2026 00:01:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796688100;
+	bh=f7Z1JSKoONbfkBVPKFuvYLBQopPQzuCZAKrXakE1yAk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CbeONWhhdW5ff8owPL9OQvEjNMaizRiYW6NDuxbCUvzgw1wfmYzgeyUhAmGsE7UcG
+	 L4NcUpSNJ2f6HnlOTcuXRb8hGvsI43kuEuuNUombBTqUlyq1CDI7wgbR0KEbDpn3PT
+	 +j/Tq8JERIYd2wK+Ru+XzRgCfKLLiHDSc/24AWUw=
+Date: Tue, 8 Dec 2026 09:01:36 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
+	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+Message-ID: <2026120844-marlin-abroad-828f@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,85 +56,42 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130050729.893-3-juanagusnicco@gmail.com> <179610295315.3146.15580051983330492569@kernel.org>
- <CACQ4AchvFKU4X0_VOeYSdUEKwLFa0Gvu1QNKw6OUDOFKuFOZdQ@mail.gmail.com>
-Message-ID: <willemb.20bb076e6c8b1@google.com>
-Subject: Re: [PATCH net v2 2/3] udp: Ignore a connect()-set device in the bind
- conflict check
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, willemb@google.com, 
-	willemdebruijn.kernel@gmail.com, dsahern@kernel.org, idosch@nvidia.com, 
-	shuah@kernel.org, tpluszz77@gmail.com, brauner@kernel.org, 
-	alice.kernel@fastmail.im, kylebot@openai.com, joe@dama.to, leitao@debian.org, 
-	xudu@redhat.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
 
-Juan Agustin Niccolini wrote:
-> > - [High] The fix covers UDP but not L2TP-over-IPv6, which has the same
-> > bug.
-> Duplicate of the one raised on patch 1. Preexisting issue.
->=20
-> > - [Medium] The commit message presents the cross-user takeover as close=
-d,
-> > but the same victim sequence still allows an equivalent takeover=E2=80=
-=A6
->=20
-> Addressed in note 2 of this patch:
->=20
-> "- connect() also narrows the local address of a wildcard-bound
->   socket, which opens the same window through the address. It is not
->   fixed here: connect() moves the socket to the secondary hash slot of
->   the narrowed address, so a specific-address bind on a busy port never
->   scans it. Closing that needs either a full scan on every bind or no
->   rehash on connect, which slows down binds or lookups on busy ports,
->   so I leave it for a separate patch."
->=20
->=20
-> > - [Medium] The patch changed udp_sk_reuseport_match() to compare dif2 =
-=3D
-> > udp_bound_dev_if(sk2), the device bind() reserved, which is 0 for a=E2=
-=80=A6
->=20
-> This only happens on top of the case documented on note 2 and does
-> not add anything. Severity is none.
+On Mon, Dec 07, 2026 at 08:58:50PM +0000, Alexei Starovoitov wrote:
+> From: Alexei Starovoitov <ast@kernel.org>
+> 
+> After a bug in a BPF driver the state of the card is unknown. So a driver
+> always starts on a card that was just reset:
+> 
+>   attach ------------------+
+>   update ------------------+        bpf_nic_reset_prepare()
+>   op failed ---------------+          close(), remove()
+>   op was cancelled --------+-->     reset of the PCI function
+>   tx timeout --------------+        bpf_nic_reset_done()
+>   resume from suspend -----+          unmap all DMA
+>   PCIe error --------------+          probe(), open(), configure()
+> 
+> There is only this one path. If the driver keeps failing, the pause
+> between restarts doubles from 1 to 30 seconds.
+> 
+> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
+> of devices, and binds through driver_override.
 
-Is that complete?
+Ugh, really?  We are trying to get rid of driver_override and want to
+taint when that happens.  Please use a real pci device table, that way
+you get all the proper functionality of autoloading and the like.
+Otherwise you are attempting to do all of that in userspace and that's
+only going to cause problems in the long term (i.e. look at the mess
+that dpdk and virtio does with overrides...)
 
-This doesn't depend on wildcard narrowing (note 2); it also happens on
-a specific global-address bind (e.g., [2001:db8::1]:P, same UID,
-SO_REUSEPORT):
+override was a developer option that seems to have been abused by people
+thinking it was a valid solution for ignoring the kernel infrastructure,
+let's not keep that going here.
 
-- If sk2 (dev=3D0) binds [2001:db8::1]:P and connects to fe80::1%eth0,
-  and sk3 (SO_BINDTODEVICE(eth0)) then binds [2001:db8::1]:P,
-  udp_lib_lport_inuse() sees dif2 =3D=3D 0 and allows sk3, while
-  udp_reuseport_add_sock() compares raw sk2->sk_bound_dev_if =3D=3D eth0
-  and places both in a fresh reuseport group (with has_conns =3D=3D 0,
-  since udp_lib_hash4() detached sk2). Once sk2 disconnects, packets
-  for [2001:db8::1]:P on other interfaces can be delivered to sk3,
-  breaking SO_BINDTODEVICE(eth0) isolation.
+thanks,
 
-- Conversely, a second ([2001:db8::1]:P, dev=3D0) SO_REUSEPORT bind now
-  takes the early exit in udp_sk_reuseport_match() (dif2 =3D=3D 0), while
-  udp_reuseport_add_sock() skips sk2 (eth0 !=3D 0) and splits the group.
-
-Perhaps update udp_reuseport_add_sock() to also compare
-udp_bound_dev_if(sk2) instead of sk2->sk_bound_dev_if?
-
-> > - [Medium] udp_bound_dev_if() reads another socket's SOCK_CONNECT_DEV
-> > flag, then its sk_bound_dev_if, then the flag again, without that=E2=80=
-=A6
->=20
-> Addressed in note 1 of this patch, though the window is wider than
-> "within two loads" says.
->=20
-> The case in the commit message cannot race: connect() of a
-> wildcard-bound socket rehashes it under hslot->lock, which the bind
-> scan holds, so the device cannot be set and cleared during the scan.
-> What is left is a connect() that fails and rolls back, and a socket
-> bound to a specific address.
-
+greg k-h
