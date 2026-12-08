@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796748842;
-	b=T8JoV+YRPgfvq+H21Pf06RrRsZsMsrH7EsV3r7ABC9gQoUvs/FyFqnmtgK5q43YI0N0N
-	 okMXD+XsnQEJR++UDAGMjv2Fnk5deiMnyFdNe9ARp7pryWw7SA/bdVIXXcPEZnE7lgrxG
-	 XggBExV/qWwSvXx3L7vVeqhcV+zPsm8m97TOJpGnpT49GO8rSCfi2/OiTMdAVDeNOL1iL
-	 wgF89YiWwPK8nCBzLxw86JzahCSvnaJZegE1CKQwZ2Ue1UzRSwUzlu3j+c2SnLK94P3aE
-	 hdRS254s4TuUkhvKaPGTwWoBoEKtkRJfy+q/Fh6D4Fd5x/A8yTLi2v+ERPg8luQr9iA==
+	b=0uGZB1GMUfdHygKXlvbIp0+M1TYrZlJLBLQklYAWtfBdM+2M4BI4cHlfx1rM1VjzbmQe
+	 vOjpIMetS/E+BxPi48UGC09ZXiEbkPmhkufTSJq1eSu6Jf7RLtoATLhlvLqla6L61ZqwT
+	 tXutYEODH1jsLLaIIbiK/q9IChSD2p2RekLCnopAVTsRAMgvuenXtolgoHwUULk6DJFT/
+	 WJQurN21SSuvtWDQ1CmzMJDl1BACR7lYaX4XVu1iEcN0MKm6/2DIkSxArVc1aUH/ccgLF
+	 ege1oN1dRhHQP68qJ26t4ZuvrE++isvQZ77FxyWpVxeCIxT/NIqko1Max73vF36Gofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796748842;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ege7UTMAEtKXBaGJ1u/PTp5pPfPI4t3sgpaVOoZFVNM=;
-	b=d5DMBoOx5b/QTum+AXAFGHARU9EKXdwA9HgtHOzrB18Q8sOTHd1JrIfeUXP3jyg3tCQD
-	 8YO9i2CVyTjlNTI+f6ZHGfpmGiq0oBOhwErWnsbKW9WpmxqNRSHcIhWN/F1pDILZdcJI+
-	 7SIuZ6gRkUy17eSOR6jimVZxdsS3PCGHSmZxAa87TAqLgk3enaFZgFa1xW9prOQAX+EQw
-	 vdjmi+DMbwxv0zPjsy9e3mW6DI/QIk0+p9NNpo14XNsOXNN1NsfWZqHkVGJ/+ZvlKEw8x
-	 OWr/keO0CDX0ojJ7R5S+EuxjTLPjb2/K3qexXk4n7MgpsLV3fvfNGyC0TKArp7xI9uw==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pFkrX17XPvomth01VSfrSF9jCsp/iwb/VP8xRmC+l8g=;
+	b=pckYXl10kdWR6jQZAlwZMfq6+VmidCQsbm6HQPP/Zbz/c/TVCbP4Y8dlGRB7aTxyzq2z
+	 SgtDdwnEYOJhHw5MfYTPBIDqWsBUW03vxVA92rfkupS/KQsgNRZwKsJCJXZLpACcJ7/4f
+	 BJmcOjehQiIoqKwtYTMO7Mu41QQPYyYPpFAP6u7FbdISjwUUT/z49tkOpGIvAHxQMksi5
+	 zXd8ZmZKnd+3ZMxN7sJYsCN9hwct96P4Pnf9car5Uv2NPs4XPYOjsOTVzg/2zVrRucm8W
+	 Z2S2dWQBriNmrPQcJh2oog9wedIGnVgN8ANb5kG0dmxONCixNmoMYz3gFEg/k7hhqTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fj6s+Nn4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5TztVB7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43B6606A31D;
-	Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ED2606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fj6s+Nn4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302BB1F00A04;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5TztVB7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18D871F0092B;
 	Tue,  8 Dec 2026 16:54:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796748842;
-	bh=Ege7UTMAEtKXBaGJ1u/PTp5pPfPI4t3sgpaVOoZFVNM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fj6s+Nn4d5D/GHfXttFt+83Dt53LXtKtZ2YRW/oMHlUgqOB1UJc4gRZUzacSYJJtA
-	 T5FW937RagLGjUOGYbBTYXuVlueQsojR7BQSYHGcj1EqN9idMuUcDNj0QBIUor0A7x
-	 mYksm3VKHBUwm0YTciJM3IFcafXBNY0XypGuX5uXXynaELosLDA4PSBO48TrBbASn4
-	 p7RizFu0EaDY+mDTiSLlKBGXTEWlV7KkhRuygeUmln4G3kv8zn5CUGJTlapOTTgeIe
-	 7rid1D7pDu6tOHIkk/VFV58ri3DuatKOhUbCQ78IWQYwIYZWlJ+CCwVnNkjufZ1Dv8
-	 VT8UR/7twwK2w==
-Date: Tue, 8 Dec 2026 10:54:00 -0600
-From: Rob Herring <robh@kernel.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, conor+dt@kernel.org,
-	davem@davemloft.net, devicetree@vger.kernel.org,
-	edumazet@kernel.org, krzk+dt@kernel.org, kuba@kernel.org,
-	linux-kernel@vger.kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net-next v2 1/6] dt-bindings: net: describe the Northstar
- flow accelerator
-Message-ID: <20261208165400.GA934221-robh@kernel.org>
-References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
- <20261201182227.3990791-2-florian.fainelli@broadcom.com>
+	bh=pFkrX17XPvomth01VSfrSF9jCsp/iwb/VP8xRmC+l8g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P5TztVB7vLLcav+cTqAizLS8gLRwZcCI2oVYmBCE9EemVzAWvjcw6GuJMbM5McfzC
+	 YSoBNh12eqnDrwTBeixU9u3+8LFjnvNH1gmlWSbPtX7iWnSFFb1xni6916M6Kuoxuy
+	 2hRet3hsdEH6yFv2vInMUmxX1Wh9tx+sCglvrukYy2eSKG3gr5uXpwY+JnCkEM2Nvu
+	 USAN28qU6rUra3u5iz2fZKIhe9S/+51RQAvrRMwDqwqyATbEG2DdrKTQHu5CqS96GX
+	 Zp/8DZs34BgGGCnIkf+0PrKGIBxB0o4Sk6RO0H/7IPxIa+rAsO3bIf/w+R6hO0LuPo
+	 GtBS7GxJSI09A==
+Subject: Re: [PATCH net-next] net: phy: bcm7xxx: add BCM47622 GPHY support
+From: netdev-bot+sashiko@kernel.org
+To: hjf3108@gmail.com
+Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
+ bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
+Date: Tue, 08 Dec 2026 16:54:01 +0000
+Message-ID: <179674884155.3148.13532702522568636490@kernel.org>
+In-Reply-To: <20261207045314.623520-1-hjf3108@gmail.com>
+References: <20261207045314.623520-1-hjf3108@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,145 +63,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201182227.3990791-2-florian.fainelli@broadcom.com>
 
-On Tue, Dec 01, 2026 at 10:22:22AM -0800, Florian Fainelli wrote:
-> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
-> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
-> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
-> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
-> the inline lookup. Keep existing boards unchanged unless their topology
-> explicitly opts in.
-> 
-> The accelerator registers belong to the AXI MAC + flow accelerator block
-> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
-> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
-> so the consumer schema is selected by the property and restricted to the
-> GMAC2 node name.
-> 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-> ---
-> Changes in v2:
->   - Describe the AXI MAC/FA block and the register placement within the
->     GMAC3 4 KiB BCMA window; clarify that FA has no separate DT clock or
->     reset input and correct port 5 to IMP1.
->   - Explain property-based schema selection for BCMA GMAC nodes and
->     restrict the consumer to GMAC2 (ethernet@26000).
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 +++++++++++++++++++
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 33 ++++++++++++
->  MAINTAINERS                                   |  2 +
->  3 files changed, 87 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-> new file mode 100644
-> index 0000000000000..69dcfd060589b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-> @@ -0,0 +1,52 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm4708-fa.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom Northstar BCM4708 and BCM5301X flow accelerator
-> +
-> +maintainers:
-> +  - Florian Fainelli <f.fainelli@gmail.com>
-> +
-> +description: |
-> +  The flow accelerator is part of the AXI MAC + flow accelerator block, which
-> +  also contains the four GMAC cores enumerated by BCMA. It is inline between
-> +  GMAC2 and switch port 8 (IMP0); GMAC0 and GMAC1 bypass it. The GMAC2 BCMA
-> +  Ethernet node references this register block through a
-> +  brcm,flow-accelerator phandle. Miss packets carry a prepended accelerator
-> +  descriptor in place of the embedded switch tag.
-> +
-> +  The registers are in the same 4 KiB BCMA window as the GMAC3 core (the
-> +  loopback port of the block), above the 0x800 bytes that the GMAC3 node
-> +  describes. The accelerator is part of that block and has no clock or reset
-> +  input of its own in the device tree.
-> +
-> +  Switch port 5 (IMP1), connected to GMAC0, provides a second CPU path for
-> +  exceptions that must bypass the accelerator, including TCP control,
-> +  low-TTL and oversized packets. Describe that CPU port with an ethernet
-> +  phandle to GMAC0 and an internal, 1 Gbps full-duplex fixed link in the
-> +  switch's ports node. Port 8 remains the data connection to GMAC2.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - brcm,bcm4708-fa
-> +      - brcm,bcm53011-fa
-> +      - brcm,bcm53012-fa
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    flow-accelerator@18027c00 {
-> +        compatible = "brcm,bcm53011-fa";
-> +        reg = <0x18027c00 0xc0>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> new file mode 100644
-> index 0000000000000..c560731987bed
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-> @@ -0,0 +1,33 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/brcm,bcm5301x-gmac.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Broadcom Northstar BCMA GMAC flow accelerator connection
-> +
-> +maintainers:
-> +  - Florian Fainelli <f.fainelli@gmail.com>
-> +
-> +description: |
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Don't need '|' here.
+Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-> +  BCMA enumerates the Northstar GMACs, and their nodes have no compatible
-> +  string. This schema is therefore selected by the brcm,flow-accelerator
-> +  property and describes the optional inline flow accelerator connection on
-> +  GMAC2, connected to switch IMP0.
-> +
-> +select:
-> +  required:
-> +    - brcm,flow-accelerator
-> +
-> +properties:
-> +  $nodename:
-> +    pattern: "^ethernet@26000$"
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-That's very specific...
+- [Medium] The new BCM7XXX_28NM_BCA_GPHY entry in
+  drivers/net/phy/bcm7xxx.c uses the shadow-counter statistics path…
+- [Medium] BCM7XXX_28NM_BCA_GPHY sets .resume = genphy_resume, which only
+  clears BMCR_PDOWN.
+- [Low] The comments in bcm63158_config_init() give register names that
+  contradict the existing MISC register map for the same (reg, chl)…
+- [Low] The comment and function name don't match what the patch
+  registers, and the commit message doesn't match either.
+- [Low] bcm63158_config_init() runs ten MDIO steps and ignores every
+  return value, then returns 0 unconditionally.
+
+--
+
+net: phy: bcm7xxx: add BCM47622 GPHY support
+
+This patch adds support for the internal Gigabit PHY of the BCM47622 /
+BCM6755 to the bcm7xxx driver. It adds a new AFE setup routine,
+bcm63158_config_init(), and a new BCM7XXX_28NM_BCA_GPHY() driver entry
+macro. It also adds PHY_ID_BCM47622 to brcmphy.h.
+
+> diff --git a/drivers/net/phy/bcm7xxx.c b/drivers/net/phy/bcm7xxx.c
+> index 44147e4ab294d..202b2c9b34017 100644
+> --- a/drivers/net/phy/bcm7xxx.c
+> +++ b/drivers/net/phy/bcm7xxx.c
+> @@ -140,6 +140,41 @@ static int bcm7xxx_28nm_a0_patch_afe_config_init(struct phy_device *phydev)
+>  	return 0;
+>  }
+>  
+> +/* BCA SDK GPHY setup, shared by BCM63158, BCM63178, BCM47622 and BCM6756 */
+> +static int bcm63158_config_init(struct phy_device *phydev)
+
+[Severity: Low]
+This isn't a bug, but the comment and the function name don't match what
+the patch registers. Only PHY_ID_BCM47622 is added to bcm7xxx_driver[]
+and bcm7xxx_tbl[]. There are no BCM63158, BCM63178 or BCM6756 IDs in
+drivers/net/phy or include/linux/brcmphy.h.
+
+The commit message says "BCM47622 / BCM6755", but this comment says
+BCM6756. Is one of them a typo?
+
+BCM47622 is the only user of this function and of the _config_init
+parameter of BCM7XXX_28NM_BCA_GPHY(). Should the naming follow BCM47622
+instead?
+
+> +{
+> +	/* Dummy read, see bcm7xxx_28nm_config_init() */
+> +	phy_read(phydev, MII_BMSR);
+> +
+> +	/* AFE_TX_CONFIG_0, turn off AOF */
+> +	bcm_phy_write_misc(phydev, 0x39, 0x1, 0x0000);
+> +
+> +	/* AFE_TX_CONFIG_1, 1000BT AB symmetry Iq */
+> +	bcm_phy_write_misc(phydev, 0x3a, 0x2, 0x0bcc);
+> +
+> +	/* AFE_TX_IQ_RX_LP, LPF bandwidth */
+> +	bcm_phy_write_misc(phydev, 0x39, 0x0, 0x233f);
+> +
+> +	/* AFE_TEMPSEN_OTHERS, RCAL +6 LSB for 100 instead of 112 Ohm */
+> +	bcm_phy_write_misc(phydev, 0x3b, 0x0, 0xad40);
+
+[Severity: Low]
+Are these register names right? They don't match the existing MISC
+register map for the same (reg, chl) pairs. drivers/net/phy/bcm-phy-lib.h
+has:
+
+#define AFE_TX_CONFIG			MISC_ADDR(0x39, 0)
+#define AFE_VDCA_ICTRL_0		MISC_ADDR(0x39, 1)
+#define AFE_HPF_TRIM_OTHERS		MISC_ADDR(0x3a, 0)
+
+bcm_cygnus_afe_config() in bcm-cygnus.c uses these names:
+
+  (0x3A, 0x01) AFE_TX_CONFIG_1
+  (0x3A, 0x03) AFE TEMPSEN_OTHERS
+  (0x3B, 0x00) AFE_FUTURE_RSV
+
+Here, (0x39, 0x1) is labeled AFE_TX_CONFIG_0 and written with 0x0000.
+Elsewhere in the tree that address is the Iq bias control. The
+bcm7xxx_28nm_*_afe_config_init() helpers write 0xa7da to AFE_VDCA_ICTRL_0,
+and cygnus writes 0xA7C8 there.
+
+The other names conflict too:
+
+  (0x39, 0x0) is labeled AFE_TX_IQ_RX_LP
+  (0x3a, 0x2) is labeled AFE_TX_CONFIG_1
+  (0x3b, 0x0) is labeled AFE_TEMPSEN_OTHERS
+
+If the BCA GPHY uses a different AFE layout, could that be noted here? If
+it doesn't, do these writes go to the wrong registers?
+
+Could the existing MISC_ADDR() macros also be used here, the way
+DSP_TAP10 is used below?
 
 > +
-> +  brcm,flow-accelerator:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: |
-> +      Phandle to the BCM4708, BCM53011 or BCM53012 inline flow accelerator.
-> +      Only GMAC2 (BCMA Ethernet core unit 2, ethernet@26000) has this
-> +      connection.
+> +	/* DSP_TAP10, master current -4% as RCAL makes R smaller */
+> +	bcm_phy_write_misc(phydev, DSP_TAP10, 0x091b);
 > +
-> +additionalProperties: true
+> +	/* Change rx_on_tune 8 to 0xf */
+> +	bcm_phy_write_misc(phydev, 0x21, 0x2, 0x87f6);
+> +
+> +	/* Change 100Tx EEE bandwidth */
+> +	bcm_phy_write_misc(phydev, 0x22, 0x2, 0x017d);
+> +
+> +	/* Enable ffe zero detection for Vitesse interoperability */
+> +	bcm_phy_write_misc(phydev, 0x26, 0x2, 0x0015);
+> +
+> +	bcm_phy_r_rc_cal_reset(phydev);
+> +
+> +	return 0;
+> +}
 
-This doesn't work. Whatever nodes have this property need to have a 
-complete schema (i.e. one that defines what properties are allowed).
+[Severity: Low]
+Should the return values of bcm_phy_write_misc() be checked here? It
+returns a negative errno when the write to MII_BCM54XX_AUX_CTL or to the
+expansion register fails. Every result is dropped, and
+bcm63158_config_init() always returns 0.
 
-Rob
+If an MDIO write fails, phy_init_hw() treats the PHY as configured even
+though the trims were only partly applied.
+
+bcm_phy_r_rc_cal_reset() returns void. If only its second write (the
+deassert) fails, the R_CAL/RC_CAL engine stays in reset and no error is
+reported.
+
+The older AFE helpers in this file also ignore these errors, but this
+function is new code.
+
+[ ... ]
+
+> @@ -917,7 +952,26 @@ static int bcm7xxx_28nm_probe(struct phy_device *phydev)
+>  	.suspend	= bcm7xxx_28nm_suspend,				\
+>  }
+>  
+> +#define BCM7XXX_28NM_BCA_GPHY(_oui, _name, _config_init)		\
+> +{									\
+> +	.phy_id		= (_oui),					\
+> +	.phy_id_mask	= 0xfffffff0,					\
+> +	.name		= _name,					\
+> +	/* PHY_GBIT_FEATURES */						\
+> +	.flags		= PHY_IS_INTERNAL,				\
+> +	.soft_reset	= genphy_soft_reset,				\
+> +	.config_init	= _config_init,					\
+> +	.suspend	= genphy_suspend,				\
+
+[Severity: Medium]
+Does this lose the PHY counters across suspend? This entry uses the
+shadow counter path:
+
+  .probe     = bcm7xxx_28nm_probe
+  .get_stats = bcm7xxx_28nm_get_phy_stats
+
+Every other entry here that uses these stats callbacks sets
+.suspend = bcm7xxx_28nm_suspend:
+
+static int bcm7xxx_28nm_suspend(struct phy_device *phydev)
+{
+	struct bcm7xxx_phy_priv *priv = phydev->priv;
+
+	mutex_lock(&phydev->lock);
+	bcm_phy_update_stats_shadow(phydev, priv->stats);
+	mutex_unlock(&phydev->lock);
+
+	return genphy_suspend(phydev);
+}
+
+genphy_suspend() alone does not save the clear-on-read hardware counters
+into priv->stats.
+
+On resume, this path issues BMCR_RESET and clears the counters:
+
+  mdio_bus_phy_resume()->phy_init_hw()->genphy_soft_reset()
+
+bcm_phy_get_stat() only adds the hardware counts into the shadow when the
+counters are read. Any counts since the last ethtool --phy-statistics read
+would then be lost on each suspend/resume cycle.
+
+Commit 32cd651d14fc ("net: phy: broadcom: Save PHY counters during
+suspend") fixed this same problem in this driver.
+
+Could this entry use .suspend = bcm7xxx_28nm_suspend instead? That
+function already ends with genphy_suspend().
+
+> +	.resume		= genphy_resume,				\
+
+[Severity: Medium]
+Does this need to re-apply the AFE settings on resume? genphy_resume()
+only clears BMCR_PDOWN. Every other entry in bcm7xxx_driver[] re-runs its
+workaround setup on resume, for example:
+
+static int bcm7xxx_28nm_resume(struct phy_device *phydev)
+{
+	int ret;
+
+	/* Re-apply workarounds coming out suspend/resume */
+	ret = bcm7xxx_28nm_config_init(phydev);
+	...
+}
+
+bcm7xxx_28nm_ephy_resume() and bcm7xxx_16nm_ephy_resume() do the same.
+The 40nm EPHY uses .resume = bcm7xxx_config_init.
+
+On an interface down/up, phy_stop() moves the PHY to PHY_HALTED, and the
+state machine calls phy_suspend()->genphy_suspend(). phy_start() then
+resumes through __phy_resume()->genphy_resume(). phy_init_hw() is not
+called on this path, so bcm63158_config_init() does not run again.
+
+The other 28nm PHYs appear to lose their misc register settings in
+power-down. If this GPHY does too, would these settings be back at their
+power-on defaults after ifdown/ifup?
+
+  - AOF off
+  - Iq
+  - LPF bandwidth
+  - RCAL
+  - DSP_TAP10
+  - rx_on_tune
+  - 100TX EEE bandwidth
+  - FFE zero detect
+  - the R_CAL/RC_CAL reset
+
+> +	.get_sset_count	= bcm_phy_get_sset_count,			\
+> +	.get_strings	= bcm_phy_get_strings,				\
+> +	.get_stats	= bcm7xxx_28nm_get_phy_stats,			\
+> +	.probe		= bcm7xxx_28nm_probe,				\
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207045314.623520-1-hjf3108%40gmail.com
