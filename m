@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706858;
-	b=izIAGd+YlNhq80kjmS8xT7DU3W6p0KbLT5lp9g/0a5f4yyVvQtdXXpnG4J+36EbPYviR
-	 9bcl6hQoDsZxKreKycHgYUXwSrdgU/R3uuuhMN1SQV2ZI4pFAYEQcvZsOQ+JNLfJeAqx0
-	 fs2LLAQtw+ixXaRmiVdRXS5c6MIiq9Cv2jjG29I/j+N3xhV+Q5LpGXWeyY7s2mSm85wsd
-	 LcmvMw0ABg6vjqdg4LR1kbUwNwtqUIqoHFcd36e01+RGlQHRBFOnqsayhx6/CMpLct+Xs
-	 Yney8tmcz0irItG7UEl1hDjhAIoOpjtS5MJSspfCJmbHpGVbNjLgW3nEdb0SNn5YIWA==
+	t=1796706893;
+	b=vo6hAjcUzWkAPfxHitGPxpt6lhxoasFTKfcBFSU29HqrC7PWNJvmXUUwT7TJj0M9hh+S
+	 2NWBhJwwAOtmlFLRlt/rEAdxD1955Pk2XfSo46pywPos17JeFOgjyO97b84n+Zh99mQqB
+	 dWdndkU2NpmYCSS/19uy+B33qZZB58509VinYqEobu3/3DllBB6tFsunZ1+hhGlWwhSk/
+	 Pme9ib1do/Q1oz9rAfBxNyo0oRRw/bKoncbELStMR7A3AW6sWoFsTXh86dGnwzyCTC11E
+	 MM03fBObUuRQ4KeqzeQDfXkrgH/kB2M8M3SDwIUIi2LpvvSqWcwEiUuTt3hFnZDQfZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706858;
-	h=DMARC-Filter:DKIM-Signature:X-Mailer:X-Lms-Return-Path:Subject:
-	 Message-Id:Mime-Version:Content-Type:Cc:From:To:
-	 Content-Transfer-Encoding:Date:X-Original-From;
-	bh=XmdUzefB3cggxS/Gne7zoSP5SDBvjmXdk4I9Qn9b65E=;
-	b=Hb5gubdk4p1ZzNkWlYfWcNWB8QxRWgR7sYRK5r/pgY+LsCNpqGeSqz7iHyi/42g53+qh
-	 fOl0j+F0L7ocxd1eRzA6bysgZjygM5CwT/RRcTfDUAvwVtj9X43Pk2K7bnraavDlwneYn
-	 ZdNJRS0MrG41am2SpYxFZKWyZsaKMgPUM2fQNoB5ZwUA19rXkRFAsdnNWn61nbXfrHbYw
-	 2xEWRKOFLfY4JoIiZyxS81+VdRQAMiYm673AVgbdop+G0xWjBwovSqm8rkIrmOqhaCfDO
-	 NEgKxzNWkTCnUf/4Sr+kBMOeultmAxBfzNFbeuUN0jIR5LXBy109A1kqYm1u4nScEkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706893;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:Content-Type:
+	 X-Lms-Return-Path:Content-Transfer-Encoding:References:Subject:Date:
+	 Mime-Version:X-Mailer:X-Original-From:To:Cc:In-Reply-To;
+	bh=pSJkx0kC26CK66Z1hRu8QAX9+WH8yvQeSXXQIlE7wts=;
+	b=crXe6pdph9W+gJHoWuWH3PkO7roZ5At/+o+WBH9+k/rQA6KLx8cu1UqcLA7phibeKseS
+	 qGcjayHs5dRbjArMSfoYG43L9DY6IcVDKEt1VrTitqV7OJkrhCN7ggQFVNUNmvYqaiEKH
+	 E3PY0oBFHdB6S5K4G1T1IRgYCI0iPG4zVDyGKVsdivDs23CH1DNZ2KC6thWH2X7OasAor
+	 OS0WPFaBrt/crHhBRXqwBOs8jMZ6wJUuO98CX/Dx45zDyibMd0pLtOkLxFBFTA4JDSZxc
+	 6fBCEW/ymJ45ATaDlRdqLAHUTYBO1C1s4wIL9ZMmTeaN216iist/Py6pawg6n+TaREw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dC92VsL8;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=eXzh6X5+;
 	arc=none smtp.remote-ip=209.127.231.114
 Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E6C3606A686
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 05:14:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E6C3606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3976F606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 05:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3976F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dC92VsL8
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=eXzh6X5+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796706852; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796706889; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=XmdUzefB3cggxS/Gne7zoSP5SDBvjmXdk4I9Qn9b65E=;
- b=dC92VsL8t8uWGyAkzfVpDL9lzKd/SOoU53nrQwecpHrKc66WmNSdbpNwWWBsXspNVnnVZG
- AYSvZlFaHyjHF3boeMu5i8jpsjJeWjJ9fLe4FQwgM9I+pSC3gbsZWUs1gat3Q57kK31DcO
- S+1UcmzSuIBW5H2W9qwSkSiFrvKnUFlyJxBdcisMrzmYd3ptlGJKIoCUYUgSHSC+O83u4a
- GzBdvt54bAv1U3BTa6GLadsIu9qVsTe05BWybykx27J+Qa77E1B/uyfgXYA/ttIGR6gNE9
- mAKHTwnJ4kaBcd/oT4RXdGGd1oyXTsHa3JieQp5H7a4/59jlNv5YgjJoswkmNw==
-X-Mailer: git-send-email 2.50.1
-X-Lms-Return-Path: <lba+26b179222+12489a+vger.kernel.org+wangliang.w@bytedance.com>
-Subject: [PATCH net 0/2] vxlan: invalidate cached routes on learned MAC migration
-Message-Id: <20261208051402.62287-4-wangliang.w@bytedance.com>
+ bh=pSJkx0kC26CK66Z1hRu8QAX9+WH8yvQeSXXQIlE7wts=;
+ b=eXzh6X5+Ml1+3tLa28wo42wdSlZWayL0O3SNgSTglsrbhnJH4Ya+SlPkNm0hIY60uJy0FE
+ DDciXFHkpbJXcUsTKCjL4yd2j7CFsei8imVUfQt/GwV6TEtWs2woyMPDWrBcYPkJqpBqsX
+ AKj/CwTiyM16Nw9Vum3t/jmRO2BK5ITTzaylEkWy+ooSwu6W8Uxz8Hp6ySKiwHeMy934X6
+ dpt9z9EfwDlLlXydRR3spRc4UrUA65VfWmrQ+5JXEa/QFhP9ZDesw6I8za+spWIyMJ7Ivw
+ G9QA2wRnJwLP25R11tDGBlsLhk6y+z2qlRMdQ60Jd460xWw/mXARcQZ0GlPZCw==
+From: "Wang Liang" <wangliang.w@bytedance.com>
+Message-Id: <20261208051402.62287-5-wangliang.w@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b179248+8cbd57+vger.kernel.org+wangliang.w@bytedance.com>
+Content-Transfer-Encoding: 7bit
+References: <20261208051402.62287-4-wangliang.w@bytedance.com>
+Subject: [PATCH net 1/2] vxlan: reset destination cache on MAC migration
+Date: Tue,  8 Dec 2026 13:14:04 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,101 +60,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+X-Mailer: git-send-email 2.50.1
+X-Original-From: Wang Liang <wangliang.w@bytedance.com>
+To: <netdev@vger.kernel.org>
 Cc: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>, 
 	<kuba@kernel.org>, <pabeni@redhat.com>, <willemb@google.com>, 
 	<horms@kernel.org>, <shuah@kernel.org>, 
 	<linux-kselftest@vger.kernel.org>, 
 	"wangliang.w" <wangliang.w@bytedance.com>
-From: "Wang Liang" <wangliang.w@bytedance.com>
-To: <netdev@vger.kernel.org>
-Content-Transfer-Encoding: 7bit
-Date: Tue,  8 Dec 2026 13:14:03 +0800
-X-Original-From: Wang Liang <wangliang.w@bytedance.com>
+In-Reply-To: <20261208051402.62287-4-wangliang.w@bytedance.com>
 
 From: "wangliang.w" <wangliang.w@bytedance.com>
 
-A learned MAC can migrate to another VTEP while its per-CPU destination
-cache retains a route to the old VTEP. When the two VTEPs require different
-underlay gateways or interfaces, the FDB shows the new destination but
-subsequent unicast traffic fails to reach it.
+When a learned MAC moves to another VTEP, vxlan_snoop() updates the
+remote IP address without invalidating the remote destination's route
+cache. Subsequent unicast packets can therefore use the previous VTEP's
+cached route even though the outer destination address has changed.
+If the two VTEPs require different underlay routes, this can prevent
+unicast traffic from reaching the new VTEP.
 
-Patch 1 resets the remote destination cache in vxlan_snoop(), matching the
-existing reset in vxlan_fdb_replace(). Patch 2 adds a network-namespace
-regression test covering IPv4 and IPv6 outer tunnels and both migration
-directions after warming caches on two CPUs.
+Reset the destination cache before updating the remote IP address, as
+vxlan_fdb_replace() already does. The reset lazily invalidates all per-CPU
+entries without freeing cached routes in the receive path. This applies
+to both IPv4 and IPv6 outer tunnels.
 
-The issue was validated on the upstream base below using two-CPU x86_64
-QEMU guests with the same kernel configuration and test initramfs. No
-kernel instrumentation or delay injection was used to trigger the bug.
-The unpatched kernel passes learning, cache warming and FDB migration,
-then fails unicast delivery for both outer families. With the one-line
-fix, all 12 checks pass, including migration back to the original VTEP.
-The reproducer also fails as expected on a BSK 5.15 host kernel.
+LLM assistance (TRAE) was used to review a supplied cache-invalidation
+proposal against the VXLAN and dst_cache source. It affected the
+one-line fix, the associated reproducer, and this changelog. Prompt
+summary: verify cached-route behavior during learned-MAC migration,
+prepare a minimal upstream fix and regression coverage, and validate it
+before and after the change on a two-CPU VM.
 
-Validation:
-- GCC 12.2.0 runtime kernel builds with W=1: pass, no compiler warnings.
-- Upstream unpatched regression: both outer families fail at delivery.
-- Upstream patched regression: all 12 checks pass on CPUs 0 and 1.
-- Clang 19.1.7 full allmodconfig with W=1: fails in unchanged Coda code
-  due to unused-but-set-variable warnings promoted by WERROR.
-- Clang 19.1.7 VXLAN directory under allmodconfig with W=1 and WERROR:
-  all four sources compile and the module object links without warnings.
-- Clang 19.1.7 full allyesconfig with W=1: fails in the same unchanged
-  Coda code due to unused-but-set-variable warnings promoted by WERROR.
-- Clang 19.1.7 VXLAN directory under allyesconfig with W=1 and WERROR:
-  all four sources compile and built-in.a is assembled without warnings.
-- Strict checkpatch with human sign-offs: fix clean; selftest has only the generic
-  new-file MAINTAINERS warning. Existing entries cover the new test.
-- Both email patches apply with git am and reproduce the final files.
+A network-namespace reproducer confirmed the issue on an unpatched
+upstream kernel: the FDB migrates correctly, but unicast delivery fails
+after warming the caches on two CPUs. With this change, delivery
+succeeds for IPv4 and IPv6 in both migration directions.
 
-An initial GCC allmodconfig build encountered a pre-existing
--Werror=format-truncation diagnostic in kernel/locking/lockdep_proc.c.
-That file is unchanged from the upstream base. Clang 19 allmodconfig
-also encounters pre-existing unused-but-set-variable errors in Coda.
-These files match the upstream base, and no warnings have been suppressed.
-Both Clang full configurations failed in unchanged Coda code. The
-focused VXLAN builds passed for CONFIG_VXLAN=m and CONFIG_VXLAN=y,
-retaining W=1 and CONFIG_WERROR=y. Whole-kernel build validation remains
-limited by these baseline failures; no warnings have been suppressed.
+Fixes: 0c1d70af924b ("net: use dst_cache for vxlan device")
+Cc: stable@vger.kernel.org
+Signed-off-by: wangliang.w <wangliang.w@bytedance.com>
+---
+ drivers/net/vxlan/vxlan_core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-AI assistance and inputs: TRAE provided LLM assistance. The input was a
-supplied proposal to invalidate the per-remote VXLAN destination cache
-on learned-MAC migration, together with the VXLAN/dst_cache
-implementation and existing networking selftests.
-
-Prompt summary for this extended session: review the proposed failure
-mechanism and the introducing commit; implement a minimal upstream fix
-and a CPU-pinned network-namespace regression test; validate unpatched
-and patched kernels on a two-CPU VM; prepare the patch series,
-descriptions, and AI-assistance disclosure.
-
-Affected content: the one-line kernel fix, the shell regression test and
-Makefile registration, both changelogs, this cover letter, and the local
-validation report and test harness. Validation used network namespaces,
-mausezahn, taskset, traffic-control ingress counters, QEMU guests,
-compiler builds, and checkpatch in validation mode. The observed
-outcomes and full-build limitations are listed above.
-
-The human Signed-off-by lines are preserved as the final trailers.
-The human submitter retains full responsibility for reviewing the
-generated content, confirming GPL-2.0-only compatibility, certifying
-the DCO, and defending the submission during review. AI assistance
-is disclosed in prose following generated-content.rst. Upstream commit
-1e035297ffda ("docs: remove Assisted-by references") removed the
-Assisted-by trailer requirement in October 2026.
-
-wangliang.w (2):
-  vxlan: reset destination cache on MAC migration
-  selftests: net: cover learned VXLAN FDB migration
-
- drivers/net/vxlan/vxlan_core.c                |   1 +
- tools/testing/selftests/net/Makefile          |   1 +
- .../selftests/net/test_vxlan_fdb_migration.sh | 280 ++++++++++++++++++
- 3 files changed, 282 insertions(+)
- create mode 100755 tools/testing/selftests/net/test_vxlan_fdb_migration.sh
-
-
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+index d11028b37472..6ee071cd2d28 100644
+--- a/drivers/net/vxlan/vxlan_core.c
++++ b/drivers/net/vxlan/vxlan_core.c
+@@ -1482,6 +1482,7 @@ static enum skb_drop_reason vxlan_snoop(struct net_device *dev,
+ 				    "%pM migrated from %pIS to %pIS\n",
+ 				    src_mac, &rdst->remote_ip.sa, &src_ip->sa);
+ 
++		dst_cache_reset(&rdst->dst_cache);
+ 		rdst->remote_ip = *src_ip;
+ 		vxlan_fdb_notify(vxlan, f, rdst, RTM_NEWNEIGH, true, NULL);
+ 	} else {
 -- 
 2.50.1 (Apple Git-155)
