@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693410;
-	b=AvpbyrpZufGdFcPYPGjswEvWk/AWRsmyL19DITa8xkw7RMZ+LiX75LMfJQ/ciyh8eYfK
-	 DFQ+boZGLTphMSbs8LKvvxtZOw0zGf3/UOOA2eQTym6IAlwUMsdpqJcDYx+QTnW1yWBNj
-	 JDJHbSnlygK5h5gyqFo0yv5IwM4D6E38f7CFNcwNH83ahx33EfWbPWvu0XhrUufJbBNYU
-	 Ow6NJXMzru2inr3jKxxAlwMcYUbvYaBloEN2yVWIQyAohHlquVjVpervnnvxuiYXt0Fj1
-	 dPjPo/DIcA41i3uq9QKpvQABObjHB3IIWDJMDnP6KWi32LumDlBW4II373pbXFKH5pA==
+	t=1796693414;
+	b=xrUFXkCJm8gQ5PG+Sm13aWNpggF3j8s8WFcSE0FKz23iSzSd2Fs1i5BIg5vjVm/2ebzs
+	 CYtFNqPEuZeXDDb4VL9dKoPTIODcaNGLse94kxU/xg+JpggcHiaLIHjwtXIAqth+/nI/C
+	 B0tXNSzptOP4qYhUdPlnYekd0iyNhUB7i/bvDRgTFzCR93G647uYJEBCZZ7wuYi6Manav
+	 6SPhWqTWttD13NqwpLHOo6xZImKEL/bdHqt2n4WLGmb2BpwC4HEmRoL1jrrL2cL23bgRz
+	 539ceKlQe6pRzVot3oOJZeDrRO2mA+f9AyKZaVjtNHFVeuUbUjX4tjNsXffngT1n8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796693414;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=b6Uh0WIeC+8AZAWy1ChlIeVSYWgJ4y2gQWLcnfiIY8k=;
-	b=qcq5Gr0rJi/NHG0M9/o8cfzMNfAzFt3K6HEqUNTFl1GLjDTzX4KlI3WX0PPcgMDVLt6I
-	 N8k+oMGK6D6zhSQc4+T3xDhV9hE5h43t1apq6xyRJWRJcyN5Bair/NorrNsLXBx/tCDFz
-	 Qw4tBv7Cju1rs8Pyz0uhDiDOdVUucr+wAgDda9nHTWDIQxBdELVMUdykdFnNbW5IGxrnF
-	 ECA6nNfx4WE6xOEmD0LOnYdKd85OKe4FaUXFpTgcTMNZG2bOBrkTD3q39QGuTPhLjmi38
-	 RKaU2iqc3apPsiYwqDTqEWJG5FTONjWSr0hPgvNNkjt26P76wcCCohFUAN++KQH/owA==
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
+	b=b21MalXwLi+RuYkj/901XUfgBeJk9plcvBYF7K2tmQ4ZUo1bFeHer6N4wVr2F6Th+H0G
+	 zbyPS301YoNpoJH9KNzrdoOY05pBUYZ+Us+r63g21eohqaF0G19VuXodKlmAxBbHuff7W
+	 bgyYh/7IfYuFr7MKuyv7flcegX/yBQE2UnyEwatP+7fN37bMbpnghxROaBfV+C4SdLDZL
+	 Tyn0dQXHl//oJ976uAp6wAOEcLA9R6Sevli1O/ARquW0KkZC+OH32AOKpibiPMn4g/a3j
+	 V/FYbexkNF5LkwS4D5DYh8Lb4Y4odVfBbZBCSRl08XHUY/LU0c2jQLHuv0v50rMAeeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3dEfLDm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44248606A68C
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 01:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48924606A68C;
+	Tue,  8 Dec 2026 01:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3dEfLDm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26411F00A11;
-	Tue,  8 Dec 2026 01:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPyRIHVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9EA1F00A11;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796693409;
-	bh=b6Uh0WIeC+8AZAWy1ChlIeVSYWgJ4y2gQWLcnfiIY8k=;
+	s=k20260515; t=1796693413;
+	bh=KTiUSiAOgHUkbezW5KDFUJQTk0p45vfmAsDJTTsnN9k=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=A3dEfLDmm1snXYzVBNEu0iL/zOeic7rAIeQDjKblRAEbza4VbEjg9WTJ2225OZl8y
-	 3jGHDsI/Sd2KyJfJ7fZ7P0EenSDcVe6CmhFI5sF6mVGZ7okaeZYWVcF/PwizcgCOih
-	 F42t/IpNlrM97ucBqAsAFOp+sWsWvf47GWWq5Ov6J2vHLTgI/Z70S4AfE/jY2gGQlp
-	 dfukhQXIribKd9STC2V1pK1VLU5K0N2SXyx2Y7au9ySjcu4jhYAulY5iZyvVMIIzH+
-	 OER9m8hCFQtpmoKVopixIsXG7cHEYCgKDKnayGCgs3LgN0dWL/h0GmAytdHCiMadrs
-	 B/jf8at5hkkKw==
+	b=nPyRIHVcFnHY5gwxhoERXQ0g/q26vOMYF/KaeGi5S15IW19eDGv5P3ESc4ZB8JjPu
+	 +e67wiYTY2yNjPysRN5mRe3iEoROE1o2lyjwvBZwxQeEfTspzH/3YFzSXzCE0Md04a
+	 QOa3v3AHEEJ6FieHavIra5eGdXv/hTXPJSXeBs3ws4VvE4f+VLnIu4sO4+cIfwCbnm
+	 6ECUXYYiaqhItUoqUNNvHFexEDyCRn1n+QcKUB6Q8vD9jqnccOXxGfzHbuJtNEpV6p
+	 AQXAbl3O2X4vypQwAgsKATdav5BoyMVBzdAwPg2FCNH+tyRcrgYm+AJ+Xp1nD8GxNl
+	 kV81udlDDT3zA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C023800466;
-	Tue,  8 Dec 2026 01:30:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C733800466;
+	Tue,  8 Dec 2026 01:30:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v1 net] tcp: Skip active TFO blackhole detection for
- passive
- sockets.
+Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
+ request
+ fails in xmit
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179669340840.393359.9156331603426099218.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 01:30:08 +0000
-References: <20261201104011.2286047-1-kuniyu@google.com>
-In-Reply-To: <20261201104011.2286047-1-kuniyu@google.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
+ <179669341239.393359.13532549709589429022.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 01:30:12 +0000
+References: <20261201174325.1434854-1-irogers@google.com>
+In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: horatiu.vultur@microchip.com, daniel.machon@microchip.com,
+ UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  1 Dec 2026 19:40:10 +0900 you wrote:
-> tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
-> tp->syn_data, and tp->syn_data_acked to pause active Fast Open
-> globally when an outbound TFO connection hits consecutive timeouts.
-> 
-> However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
-> to 1 on passive child sockets when accepting data in SYN.
+On Tue,  1 Dec 2026 09:43:25 -0800 you wrote:
+> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+> skb, and lan966x_port_xmit() returns that negative errno directly from
+> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
+> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+> is never freed or requeued, leaking the sk_buff and its socket
+> sk_wmem_alloc accounting (which can eventually stall the sending PTP
+> socket once its send buffer fills).
 > 
 > [...]
 
 Here is the summary with links:
-  - [v1,net] tcp: Skip active TFO blackhole detection for passive sockets.
-    https://git.kernel.org/netdev/net/c/a315bda185d4
+  - [net,v2] net: lan966x: Free skb when PTP TX timestamp request fails in xmit
+    https://git.kernel.org/netdev/net-next/c/a0e707594f4e
 
 You are awesome, thank you!
 -- 
