@@ -1,99 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765259;
-	b=zQJXOyvgUIf7uMp3NRTfyhuQ/TVZy+Q6FSQ+rRAvN8v4XUnjwFeB1+RpwzzAwHzsi0q0
-	 lrpWgvDCz6k+Okv1S93z6HZHPQ9Qwe25OEyQKj8nvZHYhI3OUtqiuerppHLJCt8XIZaqz
-	 yKwk/wN7X2nGBg0D2UwmTL+zVoMfQLMQs2r8H1+UYATEcEZk7dVv9AuwmPNOhyy7macov
-	 ofOPvveuk7P/k1DeOxDsK5IogFZGKm0wFisUqFQIiNn6hC70aRtEmo3NguoW64IAaI1qg
-	 PhUe0a8EPES/S/yeh6/R6B6cMfL174QV6SaL4ACXIfenReyRjV/znBNibwW8fZne8dg==
+	t=1796765365;
+	b=p+iCaRf/Dzs4Z1MHmeX/hbX9IlEt3romVXKyKp8nvdD9ZfAkfyH3Pp5rMYF8Usaqu2Jh
+	 VP3xaUkgewADOZO2AXwXigeS8IfnLxCbCC7SDXssKcO2GZyviOy9rImLUCA7zfiWAePqs
+	 n4lPS3nlm9XH1ZlrQpXWk9jyAsnabNT6/Hayf8+pfsLYzg57TtXck38G/okYpVcZjAUNm
+	 iDaPbCW+1U/Am8rpQ5f+BE0atF/qW/t8Mu4hkYIz61VZVyKRqXVFlFxE2Z7Jnk+AKDd40
+	 J9xAGo2sOT86+3a9qoVTXnemrz4sqlC/dBtKPGas+VH/71y2Q9ce+2tDZLdvV/KEXSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765259;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-	b=txorJf9mzEYYYA9m0KPA4/icSiYtHDLP+R3SLHi/at7PskAidqSr8RR2akTxWXavX1Cq
-	 1ETc9Itv5YpGKa/l5G98NwGLixHclx/DRvHGaGVVmOvDXX3p6wjITd0FM5QpdbVL83/sV
-	 3G1JssQlfC5giii+Ji39Q/CO50su5dIXQHJSQAdqw25mqzTakNbiO9wxRKWiCV5ON371x
-	 CkFJjKwLPU6Y6C/PCQ/88tRxrTvhxp5+5HrPzElGrfKKJKPzTRLy2Sz3ftE/JvE7oOd07
-	 P7CoQt3GjEa/ykkYbNlbbt3D/75nNMo6uMXZf7274ReCjDZ9aqPWxVH9ur9V1/MaReQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765365;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=mAjchXQndPovg+dQdztsf6mUbiITOXXWTsz29pH45YA=;
+	b=sXHUDmysN74vEEdEJcgC0DeSdJPjB49pXT/se2Dad9nHcUSgFDBMAfbTNJRabx4amP6a
+	 DanqBtnmbZmfsQak/Shvxvy+SmCV/2gBJAKR9xEnMWqeT0n1ZABJDmE1DGAIojbfn6orp
+	 rM9q1/BFgqZgAxaMst5iB+yFd+pjNNoxy4rkLJEM1JH1ydAoCmyWhA6ZszjpRxunttpeQ
+	 4vxqIqeQByNjEL0C7OKle3ixVn+QK7jAxLz7xjvqtEfvTXY9t9bn8M32xbkSdl0mtqM/A
+	 kBYSh+VUgxl6B7X0TvVYl22Stgs8KmhCyS/6iTu0szrZD2s5tUCPqaQkPO4goe9sakg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ddzZ53gK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460A1606A333
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 21:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460A1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E77F606A31D;
+	Tue,  8 Dec 2026 21:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E77F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0426a65e0so1741475ad.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 13:27:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765257; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NkWO7dtyGTggUrD3VKdZaluMsW64m/986cqG7O5Z3mLCeCGel+Xuo5Oe2U9M2UVDT8
-         EoL4PNxbiipQmA7sSbkJRtErdUdqFu4SLzMSVCIvyXsyrbSu6dVJKVqNyFoD6kyUgunw
-         pnPzwM+BMCmjZanr/4l1TvUEQhrS5+OMYZj2FLUL+J++6KDANr1E4fgZbhV7GEbE3Uuo
-         bbIFJUEDy3ej+9pQLCXak0oDriSx6EowZvbrZn5KfH7NxzAEsxf+n4ZJBt8LvUJw6B26
-         /cPuHyvBEg8YMp7snvl5kad4Ua9d3QRYkbh2dRC3tlhI+HS/lLKgO9uPwXFWns9U1kj4
-         C56g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        fh=m9PmE8j+qzzftu2PQHJ0jb+gsNgnDx5XQUuf7zwkK5A=;
-        b=WSSHYUdFLQ+PxjqOG7e8Dvs3FbckPpjizhbyzRAc+nJlbcCYspLZ58+TnMGILHYqBm
-         s4tc27INSXuCFagsenAxLhMsXZ9bU23bCHfy0p+dUNyUbpyomJrhn7vNpljxqcG+nVhb
-         2qo4xNFJD+Tbi+8j1YXA99a6TQDTu13dcskzmbKFSrLKB5IwfeKd4sOs7Br4oymptUCN
-         MWDwovxxUH9dY4eGQ0erpGNh7aLteIpKlYFoUwf9sarWvXbJVi2421YPuZL4tdsFYPIN
-         OHnoOX89mJ2PMHxJ3HCZS7HaSa11Sm393jA4IG3sv8QdmQcNt6XXp2vqxpLASJ+u9ljw
-         GXNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796765257; x=1797370057; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=MN2rY5M623mwPqfm4jsfMjnZfC089gonUFCxgbmYEcxeoQnQJg6xEOnKKwdUhJkAFc
-         R/KKCNnxdpi9EKKzzd5uJq2arBfcz/P0V9x3Nj43gZXlRCXONV+paULgG9pX1syLKFOY
-         pr4QvHWDqrqxVWDaXKwIpmr57UMbSuK0IN5WXQKbifQD+zNampGbOiwr4Y0mY6qaQtDW
-         gMN4ZB51tQlYX2x4MHsqrIkuqDOyDT+GBeaQ1z9YMgCuiZSsGTrff70evFniwoXg+bQ5
-         55d3nEHTKEh0KkIOL0oIlTKbBHvv7TFzXaVtn+yuO+pdudIsJ2T9+vbXe1pPH8hkTRHI
-         ITjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765257; x=1797370057;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=egD90nFhjrckqMuXvnSVsif23yIZUJC0AhtFZGBZMM0NyqOdBhkEVScX5MBdlnyPMZ
-         9uoHl8YwXhadgOdci3+4XKn5XWGv5D/nddMPCvn+u7L6M4kqrgEbCZBfHUbdz2oU1i8w
-         JGP2nwLHNCF4ez8s1HVajU6b6PC1JmPx2JWC3mytPBk8PvOi9184nqMtOX7ozxSmCDT8
-         8zEO1U85mLR0m3MJpYhewrcbWwo7pVoeYlGEz3GW7TSipimTGLZqmxmlXXszLwbw7SYv
-         jaLlVzrpkDXQce53rvIlxvHoXckEqBTZNMZFUzVNytpy5ZroU3fXaNyNc7dnJPsUW9yE
-         tFkg==
-X-Gm-Message-State: AB4q+uF6eII6bTifsvnPcj/QJuwFfqTNRhVVXbATk115Da8X6PH2xYbT
-	24uhINO3kGzRx1Sq4TTF8RX1tSsHOs1wIR1MNAcjVeW00TxewLVk9wRCAvgtje9j9K+1sMrlreB
-	OnSC+nm+WlTXiHyVEGsYjjsZ0C/PWKIh1KBwgfz8S1D8YjZ2Sdc3nyA==
-X-Gm-Gg: AZFdTZfI0hxqaI0itCX+vQu+RgOMMmT11AV9VAVOHUwhhAmCNslPHR+fX+r/pslFpxY
-	9JzKibhKuCGvY08TDFr7n7O934P5eMEyYxz58B9bxuuStk9kKO/47/FkxWnESGHTJ9H9TZLvePw
-	DmiILPxycfiuBQz9bCIXMxGuD9OiTwKMz536+2xo3bQx6MEe5dDw0Dh2S/rIv2ibSFu1F8au+8q
-	uMqqB8yjOSF6WDxDpqdBaJW78ugFkAqqPc2kTElt9icX0JZBvo7+UXr4OpbIa4CzjOy0Q3K8IGT
-	qivlV3hGGOsMWNi5scZhpAO+YI5dKk8rotLHieYYENaep+OAiJikgAQ0qqE9svAAJEi27yNg9VC
-	h8zoKAoJFVbZw58KCnNqEolZJMYEaYML2EnHBQ1wNb3/gOtiOHVw/C7effuqFHIArCSJP
-X-Received: by 2002:a17:902:da90:b0:2ef:fb5c:36d8 with SMTP id
- d9443c01a7336-2f42c5373b3mr5643315ad.29.1796765257618; Tue, 08 Dec 2026
- 13:27:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ddzZ53gK
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1B625200F7A;
+	Tue, 08 Dec 2026 22:29:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796765358;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mAjchXQndPovg+dQdztsf6mUbiITOXXWTsz29pH45YA=;
+	b=ddzZ53gKrc7+OhVPx2tOYQEgocFXpk5Trw6zb5WLTb/XvzRKwi+x2hhlzUUn2Y/I3QC8qm
+	Pt1RXuoX8NrFYsdw4xgbDeq2+lnzP0Pyz7s1zqVWR0q0wFeJG113bgvMNHr5Cck0ASDe85
+	xRLMRFd1RuCefIC2dCWW65pPZognYg/neTW4sO37O7v8ghOSY820T5bx1q/lV9IuKaiwIj
+	RVJ6ZZ6KFSX4ELLSY9XDtOm7GuVN6LVGr7MFHt75Cf6RE0uXzZ8omq73l3BHiFN78VbdQv
+	V+cm9wawwRjM3wxGOTlLnDzMJePCHe2dbITRLEmRkYIiCh0AWqe8oU3veL5iqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796765358;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mAjchXQndPovg+dQdztsf6mUbiITOXXWTsz29pH45YA=;
+	b=VBQqvPLx97rsccgRt9Go8GJ75/QGnsVOVYdu36UnEU4lxhG5SVP4FxswGTu5M4IfMQ28FC
+	Zj8SfbaEwggfwXXYUnTfSZ1IkYdddfbKdVOGrPHoe9AFo0d7cbSnf9CRt5+GDDSYpJZgJq
+	aSAdO4daynUfAVX2ZwJW5NyzXZ4EofDKrbCpqMcfuMbNwRikBxoxj93Bzv7NOA084M3ALj
+	W10Z/Umadot/OlsCcCw7IhX9pfJMQpJbPm4uR421h1uPKMc7cNDjij4QIBKZqipypCg8xa
+	zqsd71thSTi99YMpgue2wI9lhOzmA2Ui9XuuDjpGQHRAJWUhX85VHqUJtv6NlA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796765358; a=rsa-sha256;
+	cv=none;
+	b=bVc0vxMzNxpN+odHcEj02db0jjyk670mMRycE2+c/4XM2MKZVX33MXt6IexL0yMNcB7wio
+	gXtqXiClYrZ3PZ8A0muG7QigzjooOv25ySfAVmsMfvTvtJnrZ+i7sKoJRLlCbDZH6mBXCd
+	66S4eT/2Olm+Lm3ufd2ANbeHs0YeHHiooKFgA6nK6stejcLOPHOMYtYLg7D9qMa3JuDSY0
+	7feB8I8W+6w/qaH6H72Q41Q2LoQaQ+X8d7qfXHRYcpxRsdA4+ymfmYipX+nKmizI8e2vxq
+	AO5a1zSSOnQHkpF5XC3oR207gpG98KmWF6nptFFOkRkj2wh8NBsKfdt9DMi5RQ==
+Date: Tue, 8 Dec 2026 22:29:17 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
+ the CAN tests
+Message-ID: <20261208-arboreal-electric-chamois-32ed64-mkl@pengutronix.de>
+References: <20261208203310.3507667-1-mkl@pengutronix.de>
+ <20261208203310.3507667-2-mkl@pengutronix.de>
+ <179676230895.3307.29352569514239016@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,61 +90,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092325.3563681-1-xiaolinkui@126.com> <20261127092325.3563681-2-xiaolinkui@126.com>
-In-Reply-To: <20261127092325.3563681-2-xiaolinkui@126.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 8 Dec 2026 16:27:23 -0500
-X-Gm-Features: Aa3M54o2kGFoSh-YK7Px5ZgqaeEMJjqSrsxSP6bNjO44FBXA5y7ftxu5ZztCF78
-Message-ID: <CAHC9VhQqFM0cu0hXbSaxXbn2LgWWefkc0m-1ymhmc-+=A2YvOQ@mail.gmail.com>
-Subject: Re: [PATCH net] netlabel: fix duplicate IPv4 entries in the
- staticlist dump
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, James Morris <jmorris@namei.org>, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="25zltgyzblwnxscx"
+Content-Disposition: inline
+In-Reply-To: <179676230895.3307.29352569514239016@kernel.org>
+
+
+--25zltgyzblwnxscx
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
+ the CAN tests
+MIME-Version: 1.0
 
-On Fri, Nov 27, 2026 at 4:24=E2=80=AFAM Linkui Xiao <xiaolinkui@126.com> wr=
-ote:
+On 08.12.2026 20:38:28, netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
 >
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 >
-> netlbl_unlabel_staticlist() keeps its dump progress in cb->args[]: the
-> bucket, the offset of the interface in that bucket, and the IPv4 and IPv6
-> offsets in that interface.  It clears iter_addr4 once the whole IPv4 list
-> of an interface has been walked, so if the skb fills up while the IPv6
-> list of the same interface is being dumped, cb->args[2] is saved as zero.
-> The next round resumes on that interface and dumps its IPv4 entries a
-> second time, which shows up as duplicated lines in "netlbl_unlabel -l".
->
-> This needs an interface that carries both IPv4 and IPv6 static entries an=
-d
-> a configuration large enough for the dump to span more than one netlink
-> message, but once it does the duplication is reproducible on every dump.
->
-> Clear both address counters when an interface is started instead of when
-> it is finished.  The skip counters still have to be cleared only after
-> their own list has been walked in full, otherwise the offset saved for th=
-e
-> interface where the previous dump stopped would also be applied to the
-> interfaces that follow it.
->
-> netlbl_unlabel_staticlistdef() dumps a single interface and never resets
-> these counters, so it is not affected.
->
-> Fixes: 866358ec331f ("netlabel: fix our progress tracking in netlbl_unlab=
-el_staticlist()")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
-> ---
->  net/netlabel/netlabel_unlabeled.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-This also looks good, thanks!
+Patches 1...9 add CAN J1939 self test, that are no fixes.
 
-Acked-by: Paul Moore <paul@paul-moore.com>
+Patch 13 is a fix, problem has not been reported by a user, but found by
+LLM.
+
+Patches 10...12, 14...33 improve the CAN protocols, refer to their patch
+description for details.
+
+regards,
+Marc
 
 --=20
-paul-moore.com
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--25zltgyzblwnxscx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxh2qwAKCRDMOmT6rpmt
+0ictAQCu4ozyyxMlP+lVFUtiiAE36m6fH2fvx5umGBlTlHi0KQEA0+0KjKz8Aaep
+SBq2MF1elm3HSR77XQ5JhMw7X6biCgU=
+=e6/f
+-----END PGP SIGNATURE-----
+
+--25zltgyzblwnxscx--
