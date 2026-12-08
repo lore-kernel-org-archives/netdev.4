@@ -1,88 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715890;
-	b=tgL9Ta+/WENqZdYV5O/ingfDa7QSWsikFQ3USc+ebi8pK8AGPPSmJpy4PCX7vIFGZXx7
-	 WbymTvEQuO+7w773hMf3HVffLF2L2p2dYqQY4nmf8LpXw8bav6uVsxX2uYeeimw+L9Xx4
-	 EfgAragrkfDQCYvwuF+oKivYSoxjZjjtvckvmRcb3Ze0M34rVWs9nN9k3iZjea1n5x/+7
-	 YaOCSn/KkEwCo6GEs6uVJ7KXJZ1kMsg15rRHHLYzGdu+I9HPIuyKWkmGJC11yXTVgc0k7
-	 PbhUsLZur22GTJsdRFPco0l1DRrajFmhk9tfJ72IsIjrF1k15cgp2DxtbqXmXqVU1lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715890;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aDhjMZVMVO44jwXexkRkW/lscYnl3jJ/QBPTzM5qXKw=;
-	b=ybtawQwFhcVerCyS0P3GgNmgPzakxfHe5UG6t79h2Ma10Ov/SIvm5ydZ29+1ovlzJP+N
-	 6bqsUmaQzZtRiXkXxNHBIEUOoAni2awVJSjjTe8qdRXeIj8yVVicAYOtyUXaWEH+koGPT
-	 SpcjvwrKrnaKkZkR+/sFBPA34EjYMJi25sVYcSEhYlJkywOzMlESoQZpjTxubIcXyqZM9
-	 cjypZ+fa5xoNj7CiGHcishwEDgVceBUTh9+G99R/tqjUfRtIZIrIfJPBgKgBEuWVEeiDf
-	 Ex94qmT8osHueFNM54eJGTrBNYOIrowG39T2BlZqgjn4NgY9ydsJ6jD5MB52QH/advQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WtTMRWW7;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796715971;
+	b=l/Ue80LADTp8iBpPfAkuyDlVwCmbtlhccLgr3FWaiC0CQwA77aJeX+Yo/yXdSkRA5myG
+	 2esZdCl0qts9839qlQbhs781hYkRQ19lJ3N+MAO0qF0wSyboAJoXN8rOErgJSkz/6ob3d
+	 lkmkhvOtm4mWR3NhHrl9LIAv7qmTbI3amLuV81KpVFAZhDDzy+2H3TzxhMNEyZHhNxi4a
+	 Yhp9iGzuvy4vOu0bfz0H9uisDfPia2fjvaeRNN+2RG1vUgczlLrf5frn/UHCg3+uSpq3Z
+	 HQJzrAu+qeeKoDUWgNoqB5+oRq06/VZfhCa21GrA4ZxRiEcilrHOagdzWhHZZgpgLrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715971;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=dUlDkQ9WaJtAFZnhwmsJE1JA8XLAwxlKs7uICjSOXoc=;
+	b=z/qrGIDewyqADpccCdhLOfQhldo4/JFbr3nTO/YQlSoxgCQbB7QgI7ZK3pp3znjO4fXt
+	 qUlrwvzSj1DhDn5kEN7ok7iVn4zLavGtkO4XIOHSjB1oOAiV9vNVC1wWPpyAQmagZRkG1
+	 C99/8KRAX4uA/c7sac5GdN0DDYGkewgB5aU0hgiGSmnlGx4fpcGP18wMjOB79Ljh9fWQ6
+	 pxLz8+xBjUGwwzLF6A18r6SMjg0pWWvQntdYh6YUEoqIycbMhIXdjz+qvm0UwZa1wmc5+
+	 Hf8PDTTi1FhuSXm1K+qUapZtg0XVcuLSE2k7oSDxTxGwUfGCSxGYq/FPaW8tyNQD1pw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d289v3Op;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EdcShvN2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8485606A32F
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 07:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8485606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756E6606A32F
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 07:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756E6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WtTMRWW7
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso3035052f8f.1
-        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 23:44:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d289v3Op;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EdcShvN2
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B86D1Bs1299513
+	for <netdev@vger.kernel.org>; Tue, 8 Dec 2026 07:46:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	dUlDkQ9WaJtAFZnhwmsJE1JA8XLAwxlKs7uICjSOXoc=; b=d289v3OpX+7Vwesb
+	TDi1oY8GE3bGGKqJWSn0iukG7yRO7K3jjeJKSh0/GeoCLkS4QiDddkLBkKRZJTsV
+	wdTNW6i6TwxznhFkM5fbaiVOO5docNuseAmkD0qeoVH8Zgf28hgmrF4YOpChHOwP
+	YbenXhJAWeSh5m35xG2KT6HzNQq7YMSBk6loOA3TkapLZHUrRAPkxV/yQ8FKAdII
+	xw1dQYEroVzp+GjRtmLc4AEVw4DuZ2SE8S3iVNoKKWMMZwRke57k38gJs6tkgwkE
+	1ylsOA91dwerG8UwfsAtNRVwTKIJbxW2oM290D33AA4WjyoqwUrg2hPKoiuflNtt
+	XrAxeg==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduewcqa9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 07:46:10 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-67ecf333318so6202259d50.2
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 23:46:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796715969; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dx76BAjAfMw3xIyF2WjZ8YlI5CcpG3TCEckh4rtHtmajSlS2f76UqGFYeM2dyECSA5
+         LqD64qVvWsWqgrQraHL2Bhg+Q8nJdTlK9sYq1nNUjoqMdoA5wr7RFZoIeoLvlzn9rwSo
+         VHeV2/kz4WutzPot4kqFYT+FsL84T+Zy7tPHVXHChHzETDhRwhlQSblEB3HaIhSookdA
+         xUUjlnAOgDxYzdlL4RCrAZljiqg9BittIFVfZSrxFBdidFXS4IlIoLfqRvIUIdhOLDtp
+         yD1VF/K1W1g906DEih9Yl6lxnsxWuN3YbNAJwl0zQQS5OBWttJEwWAJWGhRHJLANTtc+
+         iADA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dUlDkQ9WaJtAFZnhwmsJE1JA8XLAwxlKs7uICjSOXoc=;
+        fh=o9pT/LGVowPxEGAsK5k6WGhsInNjUd3L8vv1czsYjns=;
+        b=qDUrrYPgm9OULrWd4yUXE9+U2aVz3vGpNISvsMKZTwhQb+U0YwbLAVz37Rgik/esiu
+         IHZhvTdkI2Duo3WgR/N3YTUoj+Xa0cSmcHNZpeJDwEKSHDqDuRciqqIvhP7zakPipCTe
+         nvsMLjbNL1djtI8oo7PZlatQLA/CX9JQHpqN2yTIFgxjbQOpzKgxuvxSbhCpdtgCqlFh
+         59YoRmxysJCc3eZ5WYrCNzFWhjBcunsmoW2kFOeGWBCAx0JYA9dz3IUg/ilDTJerpSO9
+         hjKSlvGkYmPFm21Y/oYt42K9rSN/QXFukJe6gemIwnEBPkxXBNgToVWbUv7YVhEfo1ws
+         qJEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796715888; x=1797320688; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aDhjMZVMVO44jwXexkRkW/lscYnl3jJ/QBPTzM5qXKw=;
-        b=WtTMRWW7VZ8/duKV07FWqn4Fd3cB/6qS1AOSNU4MKVu9DYfA9Fj7XXFfYwzpNEB77D
-         OgNFplSH/Hi5IU2GvW/AN6G30ECpv8olfyJU8ExDO3MU5LfzEJ/kRgqBlYDzIy+wSXrl
-         2SYComMxiA4RwKQJ+HxFJGY3iiSKs70lm/Ul1SA6qIfeRx+hQCg2jgo9pYRM/awQMmay
-         sIG4+9dHsZLQ7hAkoxi0LAfPi+ZXRq3IafEodTswQPV9X+gT9YgmlqJBdyHjOpNdh7xB
-         aIfGG4t2/f1AMK3ja/JUyM/loqe0lGMh15QhUXideSrjH/Pg1xnIWLif2TcXnoj/jWp7
-         UCIg==
+        d=oss.qualcomm.com; s=google; t=1796715969; x=1797320769; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dUlDkQ9WaJtAFZnhwmsJE1JA8XLAwxlKs7uICjSOXoc=;
+        b=EdcShvN2ASpXEeHYlLFWza4cKvJmGIhXDzM+OJKq5a7WRF7Qc58UQh3qAS3qeFQwnz
+         aY973WqH6q5vFMe/+frRjZjgQP21M70+vXApzrnKmZmSBK0pahx9IdhWF9A7bmqzOYjz
+         mMzFQMljt6T4T+ESGShtCR8d2GwAmti57/dPzRkINrKV8pW57aMoCuBnOdFL49lPTI57
+         2wXTD9jJQ4uh25rRvEFRnTxAjdd7otEVWZQsGVdoaStLV7OzQGR7jJvSN44ejp68nGLg
+         MC3TrHNKp90OVd14LJGnXfulpHz/e2XtFvnkIFqQfMk9SL8xugFgUv3Z/f45a+R2Lfuo
+         vj3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715888; x=1797320688;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aDhjMZVMVO44jwXexkRkW/lscYnl3jJ/QBPTzM5qXKw=;
-        b=yShhAx3gj5JmPUQSEUoACDx36oEjhQ6/WhWHoanfzzKdjPTHTOPj0NrynBjrZhrINd
-         q/KW/AMnzO/d9h54ckXuH/ZyB99inY75HYKffYbTwOl0OUYeqB/TseIUqR1XTajbll6x
-         LjHELOV0KispHwPXidlQ/SMP7lhCk+qsXblZP173Gd9nr7NyUVLHu3Z3PQ/Ys35yrQyW
-         pEMKoIurBu06bWVTkMCzEBjPwe329KRAU5+88u3EZkzNtFVoIeCOi64tDOuwUrmrf3hw
-         8aJ/uq9l1N4paWCmLvjka8nAx3+zs141V5QmWQExrLfxb/Qym3cUE8smSPDswM85GDgQ
-         MPZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSPGc5N66VJFz1Vkiu2BL/ibmClUJta8QQtYW2vMGESesIlcKtvlS5tmwtlru4n4LQqPZwwmA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtW/HDUNYvMZdekdKtzKXJh5GjO2FZG4aNkkQ/+r1BbMZx89MB
-	5TXQNapat/H+DECjPsh7U3V0nSs/CXsv3wEw5IFhw/MWvpfYlxHQtKeD6Iebi7jtxgk=
-X-Gm-Gg: AZFdTZejBLYH5NyRW0106h1soRWS2TKiXRX4rMCFroaExTeHtwL83+ZOe1UozFv1v0s
-	qfxn7sQWLoDUtBY9J8xCipBBIrS9Wmme03qFq/nG4nQK3W9YB/y5cCoQT1bkAa0613YIICR0Stt
-	iqZn4g9dvcGPwUHOYm4H3wtzdlQLU8/AJ+KleRsIBV3Apz1p/WXOzCiHZk52a3JRXDrZj1Yf3xQ
-	gJyueK84sPn5OZddGAx/hX/eE8TWyapmpYdphp7Pv8/1pXaJE17HnDDskpC6M+icgzNo/8aOGFG
-	PJ1jb0lnNS7F+nKg3XLwYXEZaPxOqIndu0+TNanTXWrb62/UaYX0H2Frm85lzK/AOyfhgi3/ncJ
-	x6ZwI77PYIdMX2rQpFmJ4chEZq+8Zw3WyHPVYZuzNOOmTw1GntXsOZqOvlTibQNwpP+KLm60AlW
-	a18BOC4HpW+M7DR0AgEkTVHmfLBJXVBcZUNR/n9FHqQtjwS/Rsl9fAWtlIT4pwksWaZs7+gAZan
-	N3dpBd+QLKqAmV9+OCdoDf85Lp4WCliQj5BJCtBSlRW18BzsE+dY8iM3FP9qPLaWFXLqVlPXY8C
-	ebaRgfLaKJ+sh3Ye6pHmi9I80IJzQ4QEgKsePCm4HWjqR/yZFynFt0cGhg==
-X-Received: by 2002:a05:6000:29ca:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4d1e9c1552bmr19599208f8f.27.1796715887624;
-        Mon, 07 Dec 2026 23:44:47 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm29096159f8f.34.2026.12.07.23.44.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 23:44:47 -0800 (PST)
-Message-ID: <4f966247-822d-47ff-b08f-11e8269144cd@blackwall.org>
-Date: Tue, 8 Dec 2026 09:44:46 +0200
+        d=1e100.net; s=20260707; t=1796715969; x=1797320769;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dUlDkQ9WaJtAFZnhwmsJE1JA8XLAwxlKs7uICjSOXoc=;
+        b=DQCn4Hm8dUrcPdycdCGkBKvwBLPwCnWSAA05201hZ4kyEecwkv4Pl+I2UfUcLr1r+L
+         5ssmLUbYmKrAaWfV5eqHBkaM2kM8oepKWSDPPbYtDxKeGuRZBxJFGdJa+PykTYLb8IyI
+         BA3TqkNMil3S1Q2911tUBDVSXc8JLMo0vysN+BGxLq2kKkWwcsqUVRz95ScASY+v3MxS
+         wAeLVxwU9HjhUM2oyKGrCwRTGQiQhVmcbFrplReprMwynv0XX5Q1hYfxrkUCW2g82TXD
+         WhuRX6ySr0GhmETyWs4TwjdOh0FKNTVwhblrdmnb2NXhR173nTDuqqrI4Zgx16ngJSMO
+         0r8A==
+X-Forwarded-Encrypted: i=1; AL+hErEZCn8VsMVV0h36tIWAAryKGA3h4dnGZrJtVXZ+enHfSYbFnf8dvOpnvetNkg6iuoPXXsSFVvs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHC6KknuU1jy6QSDPC3Wl1CzdW82AUCaXMAZSDLLOC8iL/EgG7R
+	BkAPEwcnBB2SXdc2J5XLlHrUNmllmA2yfa19n2RJ/SdxLbAQt3esjkAXC/SXvmZ18XIWnV2rIoE
+	PanlSZXqPIeZfQZRe6cfRGxinnHf9HBh4wuLB33aoHnN1/bjpnrv8BsDUb8H3Ahrl74vvMQO6hq
+	QROk8GfufHW6UF8d9BL89yOGDzATZoJXD9yg==
+X-Gm-Gg: AZFdTZc/RXyaU5SlIjH8cf7xv4/s8OUWkuRSpnYUL+N6vqI56wCoytCBU79E9BEQ6A4
+	FrGTW8cYTeZHkCVEQBXxGyr4QqBQ8oOkOTbIhJ6UtoG6ZMrMunFAOQTvNuS9Ga7Pjkc1EJj5qaW
+	16JLJ2TJz8XcjUaYqSrmp/AaxU2Vo2tNdexN5lEKVxbhoWpUtIHDvwr49mJw==
+X-Received: by 2002:a05:690e:4092:b0:67d:bff8:c405 with SMTP id 956f58d0204a3-67f6a3bd171mr4530482d50.5.1796715969604;
+        Mon, 07 Dec 2026 23:46:09 -0800 (PST)
+X-Received: by 2002:a05:690e:4092:b0:67d:bff8:c405 with SMTP id
+ 956f58d0204a3-67f6a3bd171mr4530469d50.5.1796715969034; Mon, 07 Dec 2026
+ 23:46:09 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,60 +127,158 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] net: bridge: use-after-free in br_dev_xmit() when
- skb_vlan_untag() replaces a shared skb
-To: Dingisoul <dingiso.kernel@gmail.com>, Ido Schimmel <idosch@nvidia.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, bridge@lists.linux.dev,
- netdev@vger.kernel.org
-References: <20261208004820.3727920-1-dingiso.kernel@gmail.com>
-Content-Language: en-US, bg
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261208004820.3727920-1-dingiso.kernel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
+ <20261207-safety_fix-v1-1-ff8edc23f44c@oss.qualcomm.com> <axcb+QdZaybgs5BP@oss.qualcomm.com>
+In-Reply-To: <axcb+QdZaybgs5BP@oss.qualcomm.com>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 15:45:57 +0800
+X-Gm-Features: Aa3M54qsvUCmF8zCTUkPkqiTvfOIg5dn6z76rnZs8D16QVeExQaQ5koCCfUjAeg
+Message-ID: <CAPTcHHStXDjXAWhd=ONMewLVN=0NAhuBKGfGD7FEwedkdXAUSQ@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA reset
+ timeout after safety error
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Suraj Jaiswal <quic_jsuraj@quicinc.com>,
+        Serge Semin <fancer.lancer@gmail.com>,
+        Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+        Clark Williams <clrkwllms@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>,
+        Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+        Jianrong Wu <jianrong.wu@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfXyDvqgAv0hFpr
+ yyHw63ORTZv244td+QRIFwkDJq6QQQd19q6DAisuhKoy0yu/Ul/yFxwxXf9Q7rZ87ex8EjW2BdN
+ aBlWZI3obEF5DQZVyElspth9QfyGVYAZmtoYBkHn2iF9QUhshSKJWVS0bKHGyx8cVfNWheJ7AJ3
+ WHqEX4QhPLYaPzDItwu1CMJUYcplccXJ8P7wMhQZhOBuJXOKt5XSxUWq5H/SBkiv1UC0C/v41Xf
+ Cxky5RJa6cSRSvQaGpo1G288Otu76KmuEDBdJ5BiXmYsVH5kt3LAvAVvLNpcau852W06TWSQPEd
+ qwLPDgdGp0Y6H7Md9j8IeYKk5cYcQapveK8CNHajGbBRzQfZrglKapx8AJ2AdL9HG8Wi5yYVgtZ
+ Fp11MGWB/Zt2uqoDyg2cx/tyQIi2oTuaXQFpQh1rTlKrX7xbp/y74NmC+Q6zdO7knlRATQX21zo
+ DQnnphYljOlnpd6zV0Q==
+X-Proofpoint-ORIG-GUID: bHw2osiwgcevHAVD-Q3GAeVvv2hqLKyb
+X-Proofpoint-GUID: bHw2osiwgcevHAVD-Q3GAeVvv2hqLKyb
+X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b17b5c2 cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=ROV0GIbgJGAQjm663cEA:9
+ a=QEXdDO2ut3YA:10 a=yHXA93iunegOHmWoMUFd:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNiBTYWx0ZWRfX05g6zL3vnV1n
+ 2l+AT7TooUgm0bProeCMgsF/hJuykIfQejWAKDsPxbiqfHcAJ5wKlLvrG2Lr+HmVOg3HSgAWl4B
+ 5hSM6qCewtGW4kol1zilaBMOb1E9fEk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080026
 
-On 08/12/2026 02:48, Dingisoul wrote:
-> Hi Kernel Maintainers,
-> 
-> I hit the following report while testing current upstream kernel:
-> 
-> KASAN: slab-use-after-free in sk_skb_reason_drop
-> 
-> on commit: 55b53566aca7 (2026-12-06)
-> 
-> Root cause: br_dev_xmit() -> br_allowed_ingress() -> __allowed_ingress()
-> calls skb_vlan_untag() (net/bridge/br_vlan.c:593). Its skb_share_check()
-> clones the skb and calls consume_skb() on the original, dropping the
-> bridge's reference. __allowed_ingress() does not hand the clone back to
-> its caller, so br_dev_xmit() is left with the original, whose reference is
-> already dropped.
-> 
-> br_dev_xmit() therefore keeps using the original skb and passes it to
-> br_flood(). The port's ndo_start_xmit (dummy_xmit() here) frees it. That is
-> the "Freed by" stack below. The other owner (pktgen) then drops its own
-> reference on the freed skb, which is the use-after-free. The clone is
-> leaked.
-> 
-> A similar bug in the receive core was fixed by c0bbbdc32feb
-> ("__netif_receive_skb_core: pass skb by reference"). The fix below follows
-> the same approach: pass the skb by reference through br_allowed_ingress()
-> and __allowed_ingress().
-> 
-> Proposed fix (not yet a formal patch; happy to send a proper one if this
-> looks right). With it, the reproducer runs clean under KASAN (also with
-> several concurrent pktgen threads), and the frames are still forwarded to
-> the port:
+On Tue, Dec 8, 2026 at 4:50=E2=80=AFAM Mohd Ayaan Anwar
+<mohd.anwar@oss.qualcomm.com> wrote:
+>
+> On Mon, Dec 07, 2026 at 08:12:46PM +0800, Hongmei Xu wrote:
+> > After a functional safety error (TXUES), stmmac_reset_subtask() perform=
+s
+> > dev_close()/dev_open(). During dev_close(), serdes_powerdown() shuts do=
+wn
+> > the SerDes. When dev_open() calls stmmac_reset() shortly after
+> > serdes_powerup(), the external PHY has not yet recovered its CDR lock,
+> > so the GMAC4 RX clock domain has no clock and the DMA soft reset hangs.
+>
+> Can this also be reproduced by a rapid administrative down/up of the
+> interface, or is something specific to the safety error required?
+>
+Yes, extremely rapid ifconfig down/up also can trigger this issue theoretci=
+ally.
 
-Yeah, I know about this bug, it is not new. Please send a formal patch.
-Just simplify the fix a lot, we don't need this ptr set sprinkling all over
-the code, __allowed_ingress() has one successful return so set *pskb = skb
-immediately before that return instead of after each helper call.
-Also please target net-next.
+> >
+> > Register a fix_soc_reset hook that enables SGMII TX-to-RX loopback
+> > before each DMA reset, providing an internal clock reference independen=
+t
+> > of the external PHY. The loopback is cleared by ethqos_fix_mac_speed()
+> > on subsequent link-up.
+>
+> ethqos_fix_mac_speed() used to disable loopback, it's now done by
+> ethqos_mac_finish_serdes() which is called by phylink before
+> stmmac_mac_link_up/fix_mac_speed.
+>
+> Was this seen on the current net or net-next tree?
+>
+> The netdev bot already asked, but please share the tested kernel tree,
+> device and steps to reproduce.
+>
+It is seen on current net tree. net-next tree should also have such issue.
+device: Lemans 8255, Monaco 7255.
+Reproduce step:
+  Mannually trigger fusa error:
+     devmem2  0x23040CE4  w  0x1
+     devmem2 0x23040CE0 w   0x81
+  Almost 100% reproduciable.
 
-Thanks,
-  Nik
+> > <...>
+> > +/* QCOM GMAC4 DMA soft reset requires an internal clock reference (SGM=
+II
+> > + * TX-to-RX loopback) when the external PHY clock is unavailable (e.g.=
+ after
+> > + * a safety error brings the link down). Without this loopback, the DM=
+A
+> > + * reset bit never auto-clears and the reset times out.
+> > + */
+> > +static int qcom_ethqos_dma_reset(struct stmmac_priv *priv)
+> > +{
+> > +     struct plat_stmmacenet_data *plat =3D priv->plat;
+> > +     struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> > +
+> > +     qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> > +     ethqos_set_func_clk_en(ethqos);
+> > +
+> > +     if (priv->hw->dma->reset)
+> > +             return priv->hw->dma->reset(priv->ioaddr);
+> > +
+> > +     return -EINVAL;
+> > +}
+> > +
+> >  static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *p=
+riv)
+> >  {
+> >       struct qcom_ethqos *ethqos =3D priv;
+> > @@ -951,6 +970,8 @@ static int qcom_ethqos_probe(struct platform_device=
+ *pdev)
+> >               plat_dat->serdes_powerup =3D qcom_ethqos_serdes_powerup;
+> >               plat_dat->serdes_powerdown  =3D qcom_ethqos_serdes_powerd=
+own;
+> >       }
+> > +     if (plat_dat->core_type =3D=3D DWMAC_CORE_GMAC4)
+> > +             plat_dat->fix_soc_reset =3D qcom_ethqos_dma_reset;
+> >
+>
+> Doing a DMA reset from the glue driver feels a bit hacky. I would like
+> to get inputs from Maxime and other STMMAC reviewers. From what I
+> understand, the fix_soc_reset hook is used by dwmac-loongson and
+> dwmac-imx as they have specific delay/reprogramming requirements, which
+> is not necessarily the case here.
+>
+> If the missing RX clock is specifically caused by a power cycle of the
+> SerDes, could we just re-enable the loopback in
+> qcom_ethqos_serdes_powerup()? That should remove the need to override
+> DMA reset.
+>
+>         Ayaan
+>
+I think loopback enablement can not be put in
+qcom_ethqos_serdes_powerup, because it is not the pre-requisite of
+serdes powerup, instead, it is DMA reset pre-requisite,
+so put it in DMA reset should be more proper.
 
+Best Regards,
+Hongmei Xu
