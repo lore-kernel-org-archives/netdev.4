@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739287;
-	b=RkU8hsWgusPnS1HZ/IEYZdI+dRwygbmXkhPBdoiWi4zvPup6zA5kcVQHm1UnGUfvxx2X
-	 umiO6F9/J0jeu/UD/t2soljka6EoQiOzx/xtBw7l91EX3hH2Mk0zMYeEzkTBVLKUjp41w
-	 q1bRAK+D14VSfTJjAs4+xYMGnNCfZc6UP6LtXDDUacBRzx6R3Cvsy++h7XxqnYIapqstw
-	 cPZ/d8jMpy9PHuk44IkGoB4TX+4mBQqcsQRn+l421qQLIqMS6ehWqMEcqDPFCuJeOUO0c
-	 0dNVWHBG72KL1LkCLMuezdQzAzRPT1re0eIlQjU4pHWJvZBKxAqk6nDwSHj7ub//5MQ==
+	t=1796739322;
+	b=nORhYw9P4b4S16CY8M2GqsTAlNrDT+ob9Vy3oXyR/QqrtYy3iO6SS5IqLXMIhu+so/+u
+	 QfdW/j85zqj0hr11MCa2ajy+lVpzF6SUdF2C13qpSi18+tFvU7Rl5oxHGMiX+tRiFHd1H
+	 ruCRt4qnP1PyqcZ1neRd5ZfujLrFk57AOz+cPzW5a1lJydANZZypCy6vBwtRyRFFkb3BV
+	 Q/oUx+2SDd3Fe3E/YxPB4FMcCnOWbBf3hUhCYxCDZfd/j9yJqrgyDqzNGrEOpqZ7MHWpf
+	 PntxQNvOgsivWr0v0cMsjCQuSsiszR74PyRq2Ovgmyiu8eKWxUoHwVC7k8MRmhgGsWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739287;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=0yHZXmXfZyS3T/LitJ3KTT6fOmqyVaO4pUEbUT++eF8=;
-	b=rKLnTZ++njl6T3xG8KzT6tTJKNyDX3S60yGqvzj4M3XVS41uCDWqiO1ZwKTkKAyjs6cS
-	 kZzZtBeH7Nbg2USnuT5wxNjpxXYWdvnb5qip1okQHGnEaOdSwTSb7S+ghUq1NNxeKE5ki
-	 M9zFUzGN3dxAx4p0pFGBj93t2E0ErGOQm7ZQvGCn0Ng0Gfgu7w3oHpRx4MALA0bH5ZJmx
-	 QFJ8dO+XbXLy2NeNK1ji09AO0kYxBwIPuncwtPkonhQyIBuEC1E1Du+9xOwwBtcAaj5J5
-	 nvfke1jJMHaMPJRRByOrVmX9AMoxeT6uReZVTSUlPt31SAtYQUOXq1XWepn4XmhXRLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739322;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sKrH26jDiEpmkqdkilWvbsKjJ4cI6gaNBnhl73+swT4=;
+	b=2QZRzcWzRRMDAXfQ9afKwhUD2XKF2ccMte3Uep9f4OkIg94OrXJdcWKXPAO82OCuV/Ar
+	 r2XwlpBNdwctp+tb8OUcLb6D7yIaCDsbzWeR6VvtiHihtXte8jCc51VJWG10L5IQOV9y6
+	 9zFLh7DC8j33+BATn0d0tuN14M5SjmccG1fWDubU0SmgyhrwIkoycI/AwxfZgdxotP4ph
+	 ivh1tgW1Wpg0xwsh4eGd1IKvlmOsqBo/6DulnMYVEuVdLwOFH8F34AqAobyxryuFrolOs
+	 gyS3yy7wO2ToBqar5cH+XKTUtKIoaOhC7Z02EGjOzUptG90NANn+QcJWzCBDrikVstQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=PrvlZdpQ;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HAvTr1/B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120DB606A338
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120DB606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD22606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=PrvlZdpQ
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23AFDA164A;
-	Tue, 08 Dec 2026 15:14:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796739283; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0yHZXmXfZyS3T/LitJ3KTT6fOmqyVaO4pUEbUT++eF8=;
-	b=PrvlZdpQpe5U13lmnPy/lZUhh9ewf/yM8kuDkqaK+wYBechQbGRvTX6rJcFbr+owBXkez8
-	FdCpV997p3pbGpmaQBEGmKaZ/UFMBG1whXUwqqXZW0fFHgbQcUfaKjBI8SEwLSiV+avQTe
-	adJQuUXe06AH/IrUS5QzpJlku+6xYVl1Yr4CBjAqpsKOslmUoM5DsptrnMQ2QDdr05GY1W
-	H3zyxOfALUoGp7saAxMjoHKWWW6qr4RNG9MV7wZSFHbvm+OMHzaR6i0Qs5oYjB2lV6qqEF
-	ya1lJlrzUrMfjm1DkMb8JoOr7I7cjWXoEmeU5PgycxNquTZRqC5n/esD3q2K+g==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAvTr1/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FA491F0092B;
+	Tue,  8 Dec 2026 14:15:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796739322;
+	bh=sKrH26jDiEpmkqdkilWvbsKjJ4cI6gaNBnhl73+swT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HAvTr1/BOOp94nk3xYbe96WdY1xuQTeaUla5hhf01oerKWkc4udmy5DUbS33mjcdJ
+	 xCPJWl6sJ+sg8NnMcrstgWiyDoRzTf36uwZqa2CV0krFP5ZPu/9+wMgUUMOUZWzhMz
+	 cUFzDYBNOhYs1dthnar/uYltZLGnLdl8z0d6C8O6zk5bK9oTh6UwJNMAwAI0UZ9t4V
+	 Piw+AOYe+4Ckf+c/uKyEc6qrOBUCLI5PyV7VSTDEtR+wRuY8pbkHK28B5sNiNbsziO
+	 9AltzU/gQyYs+7Gm7Y4TcUeKHLiYVfRPsus6n/yzppYs+VMn7yQKMXNmjyFGugWAtt
+	 nGh1qY4qMj6Gg==
+Date: Tue, 8 Dec 2026 14:15:17 +0000
+From: Simon Horman <horms@kernel.org>
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: rmody@marvell.com, GR-Linux-NIC-Dev@marvell.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, michael.chan@broadcom.com,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] bnx2: Free temporary statistics on netdevice
+ registration failure
+Message-ID: <20261208141517.GR192805@horms.kernel.org>
+References: <20261128124827.1272924-1-haoxiang_li2024@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,48 +59,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:14:40 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Andrew Lunn <andrew@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Richard Cochran <richardcochran@gmail.com>, Michael
- Walle <michael@walle.cc>
-Subject: Re: [PATCH net-next v3 4/5] net: phy: broadcom: Restore PTP
- timestamping config on PHY init
-In-Reply-To: <20261207194640.1454021-5-florian.fainelli@broadcom.com>
-References: <20261207194640.1454021-1-florian.fainelli@broadcom.com>
- <20261207194640.1454021-5-florian.fainelli@broadcom.com>
-Message-ID: <5da4773f83148c8cf279796ff3172b2a@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128124827.1272924-1-haoxiang_li2024@163.com>
 
-On 7.12.2026 20:46, Florian Fainelli wrote:
-> The hardware timestamping configuration is programmed into the PHY by
-> bcm_ptp_hwtstamp_set() and cached in struct bcm_ptp_private, but
-> bcm_ptp_config_init() does not re-apply it. If the PHY is reset and
-> initialized again, the cached state claims that timestamping is enabled
-> while the TX/RX event modes and SLICE_CTRL are back to their defaults,
-> so no timestamps are inserted or captured.
+On Sat, Nov 28, 2026 at 08:48:27PM +0800, Haoxiang Li wrote:
+> bnx2_init_board() allocates bp->temp_stats_blk. Free it
+> if register_netdev() fails after board initialization,
+> alongside the other board resources.
 > 
-> Split the register programming out of bcm_ptp_hwtstamp_set() and 
-> re-apply
-> it from bcm54xx_ptp_config_init() when a configuration is active. This 
-> is
-> needed by the upcoming BCM54210E cable test recovery, which resets the 
-> PHY.
-> 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> Fixes: 354fcd7774a0 ("bnx2: Save statistics during reset.")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 
-> [...]
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-
-Thanks,
-Nicolai
+I lean towards this being for net-next rather than net.
+It does not seem to be a critical bug fix to me.
