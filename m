@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732882;
-	b=Jk7ZhFJDtSLECBBPkzHCsZMEL9iCFLufF5h8PblJQX70gVBSfbl5XPClrVVrphOpCT32
-	 lddygxzwmLJI2tKTnryS5Tlp1wFblXaD26GeiHCT7WJpa27ipqZVtiNBPAmpiXAHkdAeM
-	 0KvPELnrlddO88pPR5duaS8JO8QCve09/N1S5aBCMwTuxzN2SSwO08L615JnZIhSZMVUL
-	 4FhEaI5Km2gOClUaYqAhzy9uRpN0pm/sswf0T6/RJHiwdusrXd12/PeAZFkhehb5T0nkC
-	 6nHjMJO0Y7OFR7nj7MYKzpbawTtyqys0+Z6aIqfo0gTheib2yAloWhN8199hbfhxyog==
+	t=1796733008;
+	b=YVUpWnJOr1d25ILM/jsNXfYMnJz+QNsWOifnhONMOtv6CNPVsPZqGSDzO02itGnOjB9n
+	 PI8NmrPW4M58oTJfjNli2bntC/YM9ddYfU5qsQClfFXTvImTOvMqTpUsdDRuWqnr+qRd5
+	 +gX9Bg7h52sp+Ch7fGFYn1pDZi3rZxm8cG1z6FCVtvse9DUGKy7C2RLpEINIivsnIvyxC
+	 PxFQYvqQhKVfIhEEDZ5x1zTYHnyGu5lLup+cHKwzK7HiqDt0b2LqtFIZgYa5wWEWs+TJ5
+	 acOEjKZc9PKcQ5V7uGNiVxm+26Dq4xx0yd2n24QxSCsizxAWOefzrdkS0KSjs+qbLVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732882;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=hmsumbio92+zu8dkEB7BaHypnnAwNwAy+rDS9Ls8NwoIGPPFMjXBL4FAEJlaVNkEuiye
-	 +yi9HIwoLguFqOeIi5ZLCR2mAZWBn/IRJxW8UFegUErvzdAFqUjxua1cx/VkiyjNazkdc
-	 s9geQa7YuPtfVjzN0NpgSS2z0AwanJjRshEIfG5kSHWRDyjgUFo0SWv+93Xz3IG9tPBOC
-	 f4VKxSzx7gXv8lAb7jipDVvO1n/bV2pECpIb92paHo5Sa4AuVEQycrcFiGPVEF1kp406m
-	 RnVF0EtyMohrLcdbn4LgpITuoRIp2BLFq81gDLX1C8xq5PoJkLstIi0L+v4xTVshIyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ZNdzXg28kpfBjYePxFAst0RpN1eeQeV7TU/ov7+VN2g=;
+	b=YmQN13dlUMsekDb2P8M31RJ1brXJuDfmXHOVKWpI9iXaZSiLMH5IscmAOD+LlNxumP+X
+	 JswAJc1TeSnH6rpiN+iIgI9cG74YoUib+Li3MwsaMUmeTfbcEuWuV9o1MEHEMyXvH9lo/
+	 z621Z9A62cN7JzqIxVmVxCNceEu3rweUghh4iVNLEqUYeYKsutqlIsMm2U6FsuLC0Yusm
+	 DrEPgNWYxxUTDWb8CgrdVsQuzrjK6VtghxHQu9OEQRQlkvdH2gCOwfAcQ/7MdITE4oPWm
+	 cpQIA87UpuLro2ZeP9lT8rkI01shMeqxTyESRZaBulbkXlQlJ0xcqOtk3nPQI/S9Pxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g4BNw3/w";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NANqzZJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF00606A32F;
-	Tue,  8 Dec 2026 12:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620BF606A334;
+	Tue,  8 Dec 2026 12:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4BNw3/w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A591F00A13;
-	Tue,  8 Dec 2026 12:28:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NANqzZJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E20A81F0092B;
+	Tue,  8 Dec 2026 12:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796732882;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g4BNw3/w2rZDhpK/k6baFCJV9PAmVvT11J4HwSKxRTxiAmeN/VoRZ75Qn46+qL+Dr
-	 pcdHqnv1nC2Ssqh3v28if2DXbMeQVGf+NulpKsqUnZEmPQPaN+FDV2tpwwHRXTRgBR
-	 DjMNMSspwu+Kv4GQgWB3Pv82S3Yh7Xp64Bp+G3wtlsnRI7OUql3hcnjdmV31HpW2K0
-	 IoUWrvKtAiTe8zqXynxgz/MVKb/mHollNXqTtzlVWFMZsE5yDUyxEBWAVsSpM/Snia
-	 C9LQMNQSZVqZqxuJZZxKCQR6Aqpias0zV65s9Zf5qDvkrRsfgdCJbnCSLSOAbc2Odz
-	 PLXLfIDol2TKw==
-From: netdev-bot+sinfo@kernel.org
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Horatiu Vultur <horatiu.vultur@microchip.com>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: micrel: avoid 32-bit truncation in
- lan8841_rxtstamp()
-Date: Tue, 08 Dec 2026 12:28:01 +0000
-Message-ID: <179673288126.3307.9618638140150927789@kernel.org>
-In-Reply-To: <tencent_17089CC2B99FE8CE57580A21C0C7A2B1B60A@qq.com>
-References: <tencent_17089CC2B99FE8CE57580A21C0C7A2B1B60A@qq.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796733008;
+	bh=ZNdzXg28kpfBjYePxFAst0RpN1eeQeV7TU/ov7+VN2g=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=NANqzZJyd8uKUelq3SjvVblOW7uCZURWMogaZrO1CUv4/qKiPOF8GnQvFe9SJPCSQ
+	 f9HxthNJczwCI+ImlBy5lFgysZllv/fzQPxCL81w9UlsEekdk14Ad9AldnrqOpVJt5
+	 MXQVweVs/1fwoaU0PsF/HZl9ERFlyyznMpp/0lM8HeHh73d0GikM2K284CHwKrtddZ
+	 FmnbAY5lsws/cSCFhOnCLF9FRGCOQbIp+hLHhYcwhN1TUG3QoZoZO/D8Cnj9dlLjbO
+	 WkE0O2mJ4I5eseTyOe1Aq+HIVLbYkVqiNwSlR7wzJVqf224Q7IhHReOpzYbnGUXrM5
+	 XeNWk+Mx3deZw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C813808236;
+	Tue,  8 Dec 2026 12:30:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,22 +53,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc7
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179673300665.679787.13089612821020779073.git-patchwork-notify@kernel.org>
+Date: Tue, 08 Dec 2026 12:30:06 +0000
+References: 
+ <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
+In-Reply-To: 
+ <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, stable@vger.kernel.org, yimingqian591@gmail.com,
+ mason@kernel.org
 
-Hi!
+Hello:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This series was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+On Wed, 02 Dec 2026 22:29:30 +0100 you wrote:
+> Here are some unrelated fixes:
+> 
+> - Patch 1: avoid a warning when removing MPTCP endpoints in a specific
+>   case. A fix for a fix introduced in v6.18 and backported to v5.15.
+> 
+> - Patches 2-5: do not reset an orphan while it can still send its data,
+>   also after a fallback, but limit it with a closed window, and count it
+>   as TCP does, so that tcp_max_orphans limits it too. Also return EOF
+>   after a DATA_FIN followed by a reset, as TCP does. Fixes for v5.11.
+> 
+> [...]
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Here is the summary with links:
+  - [net,1/9] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+    https://git.kernel.org/netdev/net/c/0311dc00b4c1
+  - [net,2/9] mptcp: keep an orphan while it can send its data
+    https://git.kernel.org/netdev/net/c/f5b764f45072
+  - [net,3/9] mptcp: limit an orphan probing a zero window
+    https://git.kernel.org/netdev/net/c/0d3e282cfc35
+  - [net,4/9] mptcp: count orphans as TCP does
+    https://git.kernel.org/netdev/net/c/8d0127f2d6f4
+  - [net,5/9] mptcp: return EOF after a DATA_FIN, as TCP does
+    https://git.kernel.org/netdev/net/c/de40645ec9a2
+  - [net,6/9] mptcp: wake up blocked senders when no sf left
+    https://git.kernel.org/netdev/net/c/9b69b178aa4a
+  - [net,7/9] mptcp: reclaim forward memory after coalescing skbs
+    https://git.kernel.org/netdev/net/c/b59b9d8d190a
+  - [net,8/9] mptcp: don't charge a shared page twice at accept()
+    https://git.kernel.org/netdev/net/c/224b44824737
+  - [net,9/9] mptcp: don't charge the backlog twice at accept()
+    https://git.kernel.org/netdev/net/c/29062f1e5fc6
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+You are awesome, thank you!
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
