@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796754287;
-	b=pKM+SWk+cyCnGvVnXVTwjClf/vWCF4QYUzp16J3TMzwlJF5fC1PKJ/IicvKjKKIGDAkd
-	 U3C/3Ky9YNpd3oCbtxXnaaXk1nl3LnDAfJJ//9bac0+huGY+dv+NUGKl5+GAPm2g6Umh/
-	 ht5KVKTPoIVqQCuwwXHi6uJbZHpM/U53ydO1U9Pk/ubUYtTvjc1PlT6WHZn0eUS/HxlBk
-	 MZ8riEaFe24XoNiLs+21Fw2gRurc5FbId1lmSLfmNborWA+NfudYM0kKUlPd4zD7WWcV+
-	 4GjxBhuLRadcGiU40w/uvL8oteHzQJJy2duLCnvl/qMyta9qcITSP1q0DxkLvnUfcgw==
+	t=1796754297;
+	b=goFPE3FUwNIGohQRnaKRH9PSt5mEGh+VdGVCcMNh1KvA2mzRQjCgpQHJjUnzDpJseiMb
+	 mQD9Oxm4elHDJyEhCEYJ2jdQt34vzC9jAp8L6T2UyQRpon/+iNZF+8ZkOr24IAMu91Bs+
+	 y+EimmwUi1aBHGuITr1QD079LtyYTmS0Lytcc8vxTju/q7NP2dbImvOwgD4UrqcCSuOtH
+	 B4XsY9oUtdvuVmjDagVJM30s/54NQKInXBwaOUdo0SnPqtHHbUtQkaax2roSmezjvtVdU
+	 biMKlTyKuZ9mVCE0GIWMvU27y7/D88TFt7DOe5c6PPjtc/mPGAFy22huHMguKBPMu1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=mSd1NB1BOd5djVHmeFBUaxOi925/SQd7TxIWMFysPsM=;
-	b=G0FHMsEov5Q8WDenJHX0R7CsWdad8BHv6ilTqpX/ou/GUCLWA0e/dFf8xNx1uncjRkWS
-	 3TQj+gbYZO0+CJSI1eEFBm37jOw6VzTK7dUdOBCTQVRDQoO7cQ+opCXypoKKBNiIjFn2I
-	 hOeMVZLtHEyMSPVOpP5bVWU7jgSJbFDDisb/2RlKPRk5EWj7D9Kkajncal/iMmNbuQac8
-	 HGeMzHTfR6ohPQdTZRVDPZJz1B/JYssFTcCA4uHMzTeze+Ln/rGlG1/pW/dg8GXSTfjZh
-	 AY16wup7MLSOg+gcr7Nc4oPGLNFR3OmmdtzlX0pOykfqHGWJE5Ab3MHzNivvkNP5CLA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+	b=b3M65kDDmCgYkqhmvBcJZUe790u8hU1m9qo8j0lYz9WPxJzGNC6n+TYkemMZG7hM1+PR
+	 avbgFpC43CroxsEGhEnlixYN4fJBa8LpTxTxk+/MyN1pq/QSV8FaYM3NznDjKBNOVQLdM
+	 crpzTo5Ppur3PwpInoT1fLrHtQNXG38z2EMFOTaL0Dkuc/z7HSJ1EPGFtt5gWnpz89Voy
+	 XXpsCug9t5/uh83gpLSpiTr0TmhfmhyQu7ZxyWQdSEaysCMLOgrpChx+b9A6Ry4sfJtZU
+	 BDuAIn0qcxFYyCGTvaDSeI1UBSxw6ZIYNB6IeIaUEZ+fr3PW4CkowrgbLCJYQ8Uj4dQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQcDGBIR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4677606A680
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:24:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4677606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAE2606A699
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAE2606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQcDGBIR
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso81561a12.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:24:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796754283; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so591a12.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:24:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754296; cv=none;
         d=google.com; s=arc-20260327;
-        b=fGgdQiU4XMvvZsJguxShNc+XGmNWpuCkgjB9Lzh3zRp3JgHFxD0SekSXWXGzWswK9d
-         UKYVoczqjmZVsq6ofIBpxWycOZHUXnE3esAq3tEp1N1OZ6+1oxmYdddJ/iqCin1jeUMr
-         tRmh07FtEWvnfAyXtsgFxy5ZwIN8NYW0YKa1Z+YULKpPHXXDkoTzRJ8TQ9xu+GqpTNlr
-         jQRR6qKp3aZuPYlFLzqQzeLwiimsEijzPubHc3laFnC+P6LyJcIxoz850DFVe4L2MVme
-         b2jbkRjMGlx4lFDNZSTjmBiCooLpuK+T7MWvl0EhfU8LvFcCjSfY9dbohtTbryCEK1nm
-         IJ8A==
+        b=p5XF9XgSXwI5ojXw6cA7mfseVQiD4GKzPejmISrCGKPK8yhl8QIDICUv6wt176SCBG
+         1jWfyJa3Y/i6T/18YRDuPGsOaQPZAFiYbYW68a2oeoe0yIfa9vIX9cvSr88IAiJJ/xn/
+         8hFqqk9m1RfXJbCmH7P2sziGzfiGgHEIBC0vRCistCCfMHsI9EBr6x3pOkRWk9qyfykR
+         qSjj51VrY9Uzg6fz2wtCh5sX3Qv915frycRyr9rcqJPBLZrcirK4LDEcgt4W1QJjSBW4
+         Y0MaBquZk8OghBxCYCHZCa4Ln+77PEmYnUxzxfZwgDru/TtrVbmFWLx4WmFS/v9VWHMW
+         zskw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=mSd1NB1BOd5djVHmeFBUaxOi925/SQd7TxIWMFysPsM=;
-        fh=ajd1txvmJ9t2YRlOvdGt02A1jtXQhATyKZ1rO7GEqeM=;
-        b=s4H1rK0/h8rGwmxWd5xpevyo+PRGGfBi5bioaABfOOg3z5iZ5tuatQCPhYGSeNrcNH
-         OJu7QvQX7BeaydHk1WtAUFZMuBGd9Q4kw6v1BnNmwNE06/olOZj/iLEpQu4vqqnnA1lc
-         ivs/ToDGIKVrVOVAX9iEJO7y2O1S7te16iyR8MdTY9zVxZGKCQr+hUBhwehzVCRQRJUj
-         OpLeh2/RH7w752MighccXsm1S/NGiDTV4IWCAUnEi/NmtpUpaJ+UpwxR4nYzYsylv2tZ
-         oES/2aduOlmRObQGYujFNVpAFKmcEGTJiZIjt18gCV6lw3lk07r/CYlU1OAfNy/lechv
-         RfLQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        fh=23vxUdn9d38ewuh/2vDrQT1hgOmncXpBLpuaP8eq4pM=;
+        b=lp7/dzi7ICbAQQqwif77kgcrZlvon21yBmGNoGekocVknNJBf10iWU9IKzwSer4w5O
+         cGGjsJ3Ka9YwLmytpRMGFw9WPbzJFOlbUqXrDM2fY4rYeKSzoKbNgHilMLHut3tP5Q+1
+         u2NpNbe8Y1sclx6cffHLyiMquWZABAjBsDi1Gy1aBykgOb3YQF95P0iyhbpxgccgM4kJ
+         OyqOwBblotXil+7er37qc7ohbBg39XQUQ6wS+mWHgpR2ZkoaK8DTAgERlBDaoAH+WRZ1
+         GP+8laCnA9nAq9H1wY6PXeUwGse1fGgTYAo8CpO4gKTm14LlnmMi438Y/HmMdRmKqFTV
+         i1eg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796754283; x=1797359083; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=mSd1NB1BOd5djVHmeFBUaxOi925/SQd7TxIWMFysPsM=;
-        b=CQcDGBIRlV25h4lgTz5k/itYjRnHeOtQYfr4WoebxWQVNY/G9YJ2gNhEmcsrEkOklO
-         IFGR4XFlTWxUbmCYx0LMe20uHj18smJyrYA3kZVgSIWSqXToL90tmMVPkmrlkeqq2nt5
-         gwOMwDVolbHJVArZiUm/azJpcppMkP8beIM0fMnqAAS5Bf0KNNaRZGTt8nNVrNHWS5Uc
-         3ECBWCgvb9Y3RctiYIsalowJPao8tijotuBs/7DvIXlC1AiEdDqBlwKc8KhnTm73UYlP
-         HDeBuwwiOCY9EETbp1nrPtLTCRwtdBCoFGvFdCTUBTLr3GrjIGKnmhtpt6RMCXPIJhW3
-         zI7A==
+        d=google.com; s=20260707; t=1796754296; x=1797359096; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        b=DsPM514QdZhR+/ateWit3fY4YDj9IgN9H14jI/vQ5Mk/GD3EyTEIQHcrFtDpRrfLIE
+         kZjKqFGKySqsm5hS/QWQW3Z5pbqS7u61XW9Iy0ozP2MHuTtY5PUUKWewQTVBCLHjA4CI
+         dLCSY4TkCVbS2Bqjv7FhYKnJwTWC3z4uMBPg4M11AXFRD1qmaEsyM2Qb7q6fHEyNasLl
+         XTReI7T8fJz4cTxIlQL8eZQnWqgzTWoTqSQJ47T59+XtctaoO/4BYxfM+SEUikCLdTMU
+         BNKzz+lDApHKZRbA8eSEy4+22E4s8iBscSjr0hZXBYNofRz086uyUBSiUJn+kaEirKMo
+         SZhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754283; x=1797359083;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796754296; x=1797359096;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mSd1NB1BOd5djVHmeFBUaxOi925/SQd7TxIWMFysPsM=;
-        b=r3CltA853yIglHqBSs7vBNMLmp2eJnpLNXPQEu8R6IFkNNfGN7uqPOz6+Np5ESDYxn
-         YoHvQ0o949BwXO3r5/iq34YNus2F5JfEXjhim8zi+wnZ8LmOsXijmHnXYvqgF7EnWsVh
-         Q752nBB8l+M1t3Iyp1I+7zuAux0o/mOuJhfsVoWzyHEXbGesdSNB9/tI8OjZJms5lDXi
-         e0haZvzewj+jop9Kxg7d4alhxGMuQrhod+Dxvj78kn1SIh8+a3rIh4xGiBp2J1JF3MC0
-         O+K//Wtv+IyXMTpZzraxlgZR8SwAxOiD/zOMT1NB9x+5KY3LXc2/wG6okDf3MXVl3Q/e
-         Mwgg==
-X-Forwarded-Encrypted: i=1; AL+hErGMY0v5+wDEZDkWCqjXcCEXJe//y+Z8ii797Y2capXJMZPEELzUhb/yBwrxLJvlnXi5hhiWarU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlOqBl6T+9W6sI9PBHcZMWIkxYey78xiaMOiVavpB9Kw49eDsV
-	lmJqKoflD7oSxNjASG/Qis9Kww0Y15yxCva4u/N7vHMJnonU5MaKXIMRONyvBBeNUNig0qiof61
-	M78YbiqYTEFHNR7I76ZcdLgPs6bcyS+I=
-X-Gm-Gg: AZFdTZeBeKZxeoQCZOSzSmhAw8fNQAMeBp2nD9Q4K2K++oAxkm7l4TviUy5nZZDD5Qo
-	Mcg4mXyXMzmdJeLlZfE5XDrzN20cZvWkfQZIf8MES4Ov174CZkh28n0qN37RxIi6NjmztucIvkM
-	JDlO4NxX4Wi8scEdWlWhT6eahXtnMlnp88Ku/DHSxW1xjfOUP/Amd+/XXHoAm3LMVvVnVIR7Z4X
-	gnCUVksR5/DqUb3w8CPp2LzXcgt6QH29ym3JDnkYWKgGqycsTtI/dS1USwlpXgOkPykNWE5ZsSz
-	R2ZYKnKr+FTjTNlt5WzUgGTFukZSWmCuJAa5ChwoD9XspOAmCt0gKgVpIB3pCLXWxnUyOOQt5zf
-	9Tn12fTxWsiS4q0Q8ozCRC6db2c8UhOQa1CHnYYJuF3iiQQxqDQJKzz4c8rrQ2iAeHHGSsnHODt
-	/Bft3ZpzLb8jWB1fgt2YVKCwFXJI77sqifzS1NMrTB9lEeU13z
-X-Received: by 2002:aa7:c793:0:b0:6b6:f5b0:88b3 with SMTP id
- 4fb4d7f45d1cf-6be5d6f16b7mr12767a12.3.1796754282935; Tue, 08 Dec 2026
- 10:24:42 -0800 (PST)
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        b=SdNrI/Gz/9GNzuiiAT5j+0r2tx+g4Gk51hoHzGMeKF3jzfyTvKgWz08OuphAmobNC6
+         hHI3WiVkMZApoyBn3kMAVGF+7n2zLeevVw0FQCPt6+CMSwfBr7PClwKB9BnN/QVAt5I7
+         JQrMKpTK6PK8XVwy4s0d5SXVMVE2+59X7vZpmujhklmzVDkDZRE3KRWRn5nr645WJlRc
+         9Fl9nupEH0Fhep5cdAw1E+AfxOVcA7e5dY0ehfepmGQrwWtS+R3G9qu7vYL8BPPyRMpX
+         0vRvWjDR3cnu/fbaPGJMrSdxX9qrbUPKE+LIv/gLKkJ+UEjHQZjOZh1fOJh0IwE2gtER
+         T8Zg==
+X-Gm-Message-State: AB4q+uEiPNH6AvZhAtlufYPw8vfMr8hSoHa5/owApCND96D1w/GavXTV
+	OwlHN2smJNQPq9FMyn3svhpl7v1C/q1G1Gd9CdjNoOWK57tHcuyODHmyq4jlufIkLaIf0FBwTYe
+	5r7xWhXnj0WEoNEf4nL7AapgjvLwrXiLzSRAfGtV7
+X-Gm-Gg: AZFdTZe6hgry/L2hMD+aU+FPmffbkIh+avtEqRw8x7Hq4kg6xGiI78sJLpa4pSIdJJY
+	+OlbLlldf3cM1D8zAxoiJF6vPQly6GGM7+sbYJtl1XqAjFdCB29eP8B7rWgfjaTO2Ek/1+oUFvw
+	6hgC/s+31mPXqMRlO+SH5d99KyPg+UEfNXhrJ2hBgzE1uBH8Lb+gZQMrGz/W0CWPH2saYt8nk9R
+	XkbxV3M67ICA4GyEJIQJ4hifNnAueJeSym0e9zntTG0VmLJNt+WSmD5hj6O/QM3cOUh8vg6kv/n
+	HrvB3jqdnMBDa73H12+eoLnjANMGr9FU2pMAuJFUphC/Ae2pIvCWASxuKzeHCg5cChrR6ftJJDr
+	KWgrLXqOOqTfsi1iGQu/N9zoKaX9z9B6S48y0TXIw3YuY5toBPrthwoEChFgjhna/UohJsOha1w
+	YcFGn9wKuqx3dsDch5G3BljPQFKYJ7rQ0feXGNKw==
+X-Received: by 2002:a05:6402:4f:b0:6bc:c262:57d7 with SMTP id
+ 4fb4d7f45d1cf-6bd6e13a8ebmr57469a12.29.1796754295212; Tue, 08 Dec 2026
+ 10:24:55 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,143 +104,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Herman Semenoff <germanaizek0@gmail.com>
-Date: Tue, 8 Dec 2026 21:25:06 +0300
-X-Gm-Features: Aa3M54pyQApby8u3B_EckcppEnqx3Frn3_ugOp-WinF5q4dgMq43zwx0KWgo5KE
-Message-ID: <CAMnMt5bx5UtjcBxFyH9q5jc_OTv+y_sWy=cyT68_t7E+jeJeXA@mail.gmail.com>
-Subject: [PATCH 4/6] netxen_nic: coalesce RDS ring locking and skip idle ring cleanups
-To: Manish Chopra <manishc@marvell.com>, Rahul Verma <rahulv@marvell.com>, 
-	"GR-Linux-NIC-Dev@marvell.com" <GR-Linux-NIC-Dev@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261204231030.3815575-6-almasrymina@google.com> <179651566429.3148.3695287259978976134@kernel.org>
+In-Reply-To: <179651566429.3148.3695287259978976134@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Tue, 8 Dec 2026 10:24:43 -0800
+X-Gm-Features: Aa3M54pQX50uC3lTlu3rjGn1NAfsr8uFQ77NMx1sRrD-yDOkhEhJTdyWXTGCmS4
+Message-ID: <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
+ provider uninstall
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com, 
+	bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net, 
+	dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com, 
+	io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From 5e9928298b46a13b74c6fd3de36931ed03ede9de Mon Sep 17 00:00:00 2001
-From: Herman Semenoff <GermanAizek@yandex.ru>
-Date: Tue, 8 Dec 2026 19:07:31 +0300
-Subject: [PATCH 4/6] netxen_nic: coalesce RDS ring locking and skip idle ring
- cleanups
+On Sat, Dec 5, 2026 at 4:07=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+> > diff --git a/include/net/page_pool/memory_provider.h b/include/net/page=
+_pool/memory_provider.h
+> > index bceb5f7740e2f..82eac3feefc94 100644
+> > --- a/include/net/page_pool/memory_provider.h
+> > +++ b/include/net/page_pool/memory_provider.h
+> > @@ -26,7 +26,12 @@ struct memory_provider_ops {
+> >       void (*destroy)(struct page_pool *pool);
+> >       int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
+> >                      struct netdev_rx_queue *rxq);
+> > -     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
+> > +     /* Called under netdev_lock(rxq->dev) on device unregister or que=
+ue
+> > +      * unlease. If @busy is true, closing @rxq failed and hardware ma=
+y
+> > +      * still be using the page pool.
+> > +      */
+> > +     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
+> > +                       bool busy);
+> >  };
+> >
+> >  bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
+> > diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+> > index 20597bfa146d6..ed44835a783b5 100644
+> > --- a/io_uring/zcrx.c
+> > +++ b/io_uring/zcrx.c
+> > @@ -1457,7 +1457,8 @@ static int io_pp_nl_fill(void *mp_priv, struct sk=
+_buff *rsp,
+> >       return 0;
+> >  }
+> >
+> > -static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
+)
+> > +static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
+,
+> > +                         bool busy)
+> >  {
+> >       struct io_zcrx_ifq *ifq =3D mp_priv;
+> >
+>
+> [Severity: High]
+> The new comment above says that when busy is true, hardware may still be
+> using the page pool. io_pp_uninstall() never reads busy, though, and
+> still unmaps every time:
+>
 
-Eliminate redundant spinlock acquire/release cycles on RX and TX rings:
-- Factor out netxen_post_rx_buffers_locked() and call it directly under
-  rds_ring->lock when splicing sds_ring->free_list[ring] in
-  netxen_process_rcv_ring(), avoiding an unlock followed immediately by
-  a spin_trylock().
-- Skip locking idle RDS rings (such as the jumbo ring under normal MTU)
-  via list_empty_careful(&rds_ring->free_list).
-- Return early from netxen_process_cmd_ring() before taking
-  tx_clean_lock when sw_consumer == le32_to_cpu(*tx_ring->hw_consumer).
+This is pre-existing in io_uring/zcrx, not introduced or changed by this
+series.
 
-Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-192.168.5.1 (10s runs + 40-packet ping):
+Before this series, netif_rxq_cleanup_unlease() already ignored the
+return value of __netif_mp_close_rxq() and unconditionally called
+__netif_mp_uninstall_rxq() -> io_pp_uninstall(), which always calls
+io_zcrx_unmap_areas() and io_zcrx_drop_netdev().
 
-  Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
-  ------------------------------ -------------------- --------------------
-  ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
-  iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
-  iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
+Fixing this properly for both io_pp_uninstall() and io_close_queue()
+needs deferred-unmap / unregister tracking on the io_uring/zcrx side, so
+it should be handled in a separate net patch rather than bundled into
+this net-next devmem lease series.
 
-Back-to-back 6s step measurements in the same test run:
-  Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
-  Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
-  Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
-  Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
-  Patch 4: TX1 642, RX1 393, RX4 635 Mbps
-
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- .../ethernet/qlogic/netxen/netxen_nic_init.c  | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index 006793d8d72b..c8b383be1897 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -28,9 +28,12 @@ static unsigned int crb_addr_xform[NETXEN_MAX_CRB_XFORM];
-
- #define NETXEN_NIC_XDMA_RESET 0x8000ff
-
-+static void
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+      struct nx_host_rds_ring *rds_ring);
- static void
- netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
-- struct nx_host_rds_ring *rds_ring);
-+    struct nx_host_rds_ring *rds_ring);
- static int netxen_p3_has_mn(struct netxen_adapter *adapter);
-
- static void crb_addr_transform_setup(void)
-@@ -1718,10 +1721,11 @@ netxen_process_rcv_ring(struct
-nx_host_sds_ring *sds_ring, int max)
-  spin_lock(&rds_ring->lock);
-  netxen_merge_rx_buffers(&sds_ring->free_list[ring],
-  &rds_ring->free_list);
-+ netxen_post_rx_buffers_locked(adapter, rds_ring);
-  spin_unlock(&rds_ring->lock);
-+ } else if (!list_empty_careful(&rds_ring->free_list)) {
-+ netxen_post_rx_buffers_nodb(adapter, rds_ring);
-  }
--
-- netxen_post_rx_buffers_nodb(adapter, rds_ring);
-  }
-
-  if (count) {
-@@ -1744,6 +1748,9 @@ int netxen_process_cmd_ring(struct
-netxen_adapter *adapter)
-  int done = 0;
-  struct nx_host_tx_ring *tx_ring = adapter->tx_ring;
-
-+ if (tx_ring->sw_consumer == le32_to_cpu(*tx_ring->hw_consumer))
-+ return 1;
-+
-  if (!spin_trylock_bh(&adapter->tx_clean_lock))
-  return 1;
-
-@@ -1863,17 +1870,14 @@ netxen_post_rx_buffers(struct netxen_adapter
-*adapter, u32 ringid,
- }
-
- static void
--netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
-- struct nx_host_rds_ring *rds_ring)
-+netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
-+      struct nx_host_rds_ring *rds_ring)
- {
-  struct rcv_desc *pdesc;
-  struct netxen_rx_buffer *buffer;
-  int producer, count = 0;
-  struct list_head *head;
-
-- if (!spin_trylock(&rds_ring->lock))
-- return;
--
-  producer = rds_ring->producer;
-
-  head = &rds_ring->free_list;
-@@ -1903,6 +1907,19 @@ netxen_post_rx_buffers_nodb(struct
-netxen_adapter *adapter,
-  NXWRIO(adapter, rds_ring->crb_rcv_producer,
-  (producer - 1) & (rds_ring->num_desc - 1));
-  }
-+}
-+
-+static void
-+netxen_post_rx_buffers_nodb(struct netxen_adapter *adapter,
-+    struct nx_host_rds_ring *rds_ring)
-+{
-+ if (list_empty_careful(&rds_ring->free_list))
-+ return;
-+
-+ if (!spin_trylock(&rds_ring->lock))
-+ return;
-+
-+ netxen_post_rx_buffers_locked(adapter, rds_ring);
-  spin_unlock(&rds_ring->lock);
- }
-
--- 
-2.55.0
+--=20
+Thanks,
+Mina
