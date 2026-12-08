@@ -1,95 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720021;
-	b=vfQe4Az4CXYmc6/kLvctKpNageBAVVl0CxnLRa/VRhLkDINKCuc1vYWoI1od5D0ONZym
-	 kiQ/FIYdhJkg0XJQAcIeaTgYUIgADUkduJqz7JaaSktdgnllkVVVsiPneG/KKUvFvA+De
-	 vGn+Ptz89BkbmxSFSk5VgDjOvXmlMvMlnsffCzm1/fF4NrTuM+AenxsfEOCVGViSYe1j7
-	 +T60PFnwqVjmBak1ve13SOJYrhF8M8gdIn2RN0w/1Jt4iBe8QEp7hGlwa8UFrVuaq77wt
-	 1Q4XaB05cyhQ+1XxQi6FMiDH0Xom/hbRW0JJXnt783oxUdzpRQCFdmyDUnTy+Kq+79Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720021;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
-	b=aC1K6L7L1YkFexsd5yPViRNISsluREDDkwc36MiN8p4P+fYwZnHnmdHo+b+bYgdCoVZK
-	 z7VNyLhJAQzC3SAFu3BFkN1dZTZaT8daLTqbqXYN+gQfRIVMKyCsT6m7qkCHOy/ILYWec
-	 j8NzQfhk9I3TldV0OHdI9Jeg/eh2xVEZT8rlIziALxl+kSXzdnwxLtcX7uyfRvrnDO7Wj
-	 0vmEYgtW4jWIBz9RuZKQpLKFRkwfW6AZ8TZCyDo00NV3/yJXJIEcCTffZMemBK9vCkQlI
-	 SOY1IwyuKGOFse0xbdpc/gN7s/QxmTMzaodKgUsnnfEnZWewqoBdO/ZOvuL/Z1soLWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jlLz2qmW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013015.outbound.protection.outlook.com [40.107.201.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796720060;
+	b=2WI8hhglRNrLQSBBjplTZRHV+9unUQEffz/Y8d1ZgAOVRfvG8RkDJ3FlTP14iF2DLWZV
+	 s9GXi/TQBKOL5ElDMT3J5pPmtHV+P1T8stVYh2SBTr5/UwuhPkQNG1KznIklsufaV4YyZ
+	 WWHu6ZiXoxE7OhzFtYI4ftZHIbxd3WWdcXhyCnLnuFreCg2idKMfGEoA4C0ed1dqBo1qa
+	 SM+EZ7etZj6MfT++kdrXD+H/xbw46xWXXM39eq6xwAwt7pzTw3iRsaMJNY9pKpni2Ub3/
+	 STPJdDaFgTiw+nffJdN6CpPs/f6bliEXPKyhKIZRBksFEXNvX79xuT6rrAnKNKSlweQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720060;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W5MHLLZdrCzQM+xJ2+DUxIJYbrGNrbCLVacJVKeIt2g=;
+	b=Ieu9ot2klKgENq8bM5OTMaHoLiDoMpNSRYyWAX6qCyoIhLCJz39mxEUcxLYMShJl4GPN
+	 6xsz8Hfcn0J7pnpWZicKlzl/pBUlCLrKrgWNhtrAP/X1ymIh31H9KG/0KfyFV1XLORg+v
+	 UIwBcelWiRPXeoDQoVESBT3m6uYZLbcv0tqxbmdHcYeILAEONT/46jsnCwPeDAjHAzqBK
+	 XFW1xtJjcuFmeF+5n1etoqkwk6HIE5NoEMg8bKRLtQjXx7WllO/X/VtkuMtrkcbCuMwzQ
+	 jneNSxNlTT16KhkYnpMtPsXDhP5WA8XsJqp6yjGWIfK+Yn90IEr4nArviya+l8oq9Ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Fw/6HFaq";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T33cCpSO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154D3606A32F;
-	Tue,  8 Dec 2026 08:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154D3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6E1606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 08:54:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E6E1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jlLz2qmW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CJz+8UghaU9PhwOEj9HEK6FF69b5r9FAu5wSqkskH9zUXsGNg46xZ2MYNOegjyt4ByphXUyPPEDVymem4pmajYesxnNON4+hYGeieABcxgix+b7W+8V8gSCHWw8v8H5UjaVOUzAUVzHUqyx6JlEyIKy3BFqJBePnepTsGIrfJXgLzbfIXrenK6z39QuYTh+gHmUBArunSsZxPahCuIluMsua10mq487urxxZ3zwE0xspwCaYQAazarC6uAVgFb3jeOOPn3O/eiYkP6TdPLarQmOsfkQhmOWiDakYqRTDg44bjiVdF+7QpoD1vTzE0wqzkIZHVT7C0cm50/+Jrb3/Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
- b=sYkkG5Khs2cRh+VN+GKdzqeVawKlFCV3K8/4jMUMwh1tjwmcqcjSpuLaj8FrR+B3GesovoC7rWR90g5451u25iBDcJ8+643N5E7M3EmP990kHpSRjP3M9MIle88UX95pZdsxJBUecXQgVZqSk/evFUIzvR0f7+ggwA0LyrdSix6gaIK1WRwFyaOl36vwq8y/vZ3wXGheI41z+hiy5FzOCZyvBWM+iTbZnFqM74J7lsNMeVQ5pNUhZQ71bh978Hs4GD1tXbMPEny109mDtEjTNUqNI3qLJywRgkYIQl0Qxk1fu2OMw1eoPiifo5TTfL7XTAUhc8lqQpo2Gktl8NKXCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
- b=jlLz2qmWuOIt4xR5rG+igEcrCsxoNw0PrWSnZU/F7A+453LM+seMF5Xlkb8AYTkyI8Nkl4scuDslk0DYCZjYULrsyaGViR/rd8ntC6VN+lFHRZh9+13mjv50wBqKUjAjuaOnBad383cN9uELLzorvS304bgbDJFQW8oBuVWm8svvFL7FDHdZ4hVmVFxE3VjtIIzRGL7MN8LUfpm0sIZVfIpjwhX2Y+FTRwer5xH7e9q8VYBzBjdZBvbWFjPAIaSYzHrASSuhM3Y7+hwcM51TcMMpCljcj0MSkbzhsJ0D9k/hzmxut4s/pCJfW2gxaJyrefEpElLhoEu+AcCH69z3mQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by PH7PR12MB5655.namprd12.prod.outlook.com (2603:10b6:510:138::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:53:36 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 08:53:36 +0000
-Date: Tue, 8 Dec 2026 10:53:27 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: deliran@verdict.gg, dsahern@kernel.org, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, shuah@kernel.org,
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a
- multipath route
-Message-ID: <20261208085327.GB858879@shredder>
-References: <20261202182545.19656-2-deliran@verdict.gg>
- <179632450109.3146.11168142309643609135@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632450109.3146.11168142309643609135@kernel.org>
-X-ClientProxiedBy: TL2P290CA0017.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::7)
- To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Fw/6HFaq;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T33cCpSO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796720060;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=W5MHLLZdrCzQM+xJ2+DUxIJYbrGNrbCLVacJVKeIt2g=;
+	b=Fw/6HFaq7/TS6Yhk+d2APmCbAorwva3+PFr2N/nyPEeGVu50sb1ukyrP72zJRpA/NKM89B
+	OV5zlUFlYixblprluTyAxq7KQ5YrLJgbGlM1dDco+GWAP3LlBfuouyAR8ENQ3RZW0PNk0s
+	20rk348Z3U79CQr6jUlSGJkqO9YtNRw=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-594-_93kdkJ9PVmqKEcogKmOIQ-1; Tue, 8 Dec 2026 08:54:17 +0000
+X-MC-Unique: _93kdkJ9PVmqKEcogKmOIQ-1
+X-Mimecast-MFC-AGG-ID: _93kdkJ9PVmqKEcogKmOIQ_1796720056
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so498187f8f.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 00:54:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796720056; x=1797324856; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W5MHLLZdrCzQM+xJ2+DUxIJYbrGNrbCLVacJVKeIt2g=;
+        b=T33cCpSOw9DWguIhd5N+vKfMCQPVry944B/8ULL+k+Zzyy2r9ogdMWnukdD/A9gJxI
+         /TX1371i6SnHB2gjUh96qcMlyX1pNplt5YftTSBdNp/Xcm+61tbWt4v/6qAlg2U0rMb5
+         Ppv7GueRc5i8aTmXMzeTG0g98h0oIL4tZe/euiLp17gNt+Sp/ND9iiyvdGMtVhmSxedI
+         nXRHmC+9R3d2BEds0kbmYFQsuIb09xcjeNtgkRZ6n5fOK/vwuw6PjjgpzRU+c8oekboR
+         4lIO1zzzMD90CML0N1QWI4DaO2XphmNsXcO8Jz7Nn6dVJONQWF3DhZo+4D3sTv44Fqox
+         i0gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720056; x=1797324856;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W5MHLLZdrCzQM+xJ2+DUxIJYbrGNrbCLVacJVKeIt2g=;
+        b=R9ez8wXNrU0PZrEqdfxuuhRSCAAQufKdFGEfeYViIJ5s6DpVQNp+1SdvhmtsVZWMAF
+         7qWm0STKV0zWcR1dOWT+/2ZRmDxao7LaNrI/8MYweepC4uyxSx8Ab93xM3xlbQZC+MfA
+         HKq69YCitt+2Sd3NGK22qs28n4z8g3iQ/GRLCnkyl+ySiSq1iqVetSyD8z3cyMPLn+d9
+         mBZGUoJ4LYTSs0UfD3gGbC0fJjKj/rwXOE8eJMc7v7iDzLMXJVHT6dx8qi1titQ+RL0y
+         oPxUetWE+0MNbYgb4yoa0F6xhiN0yN/Nh7rOi6hlvzK29K5r8hv0yIMpFSNgAh9uEgrM
+         unAg==
+X-Forwarded-Encrypted: i=1; AL+hErFJ9j1NrzURQX9U0XqbEclpG8xwL6l1JzdixNFp98v22ro6U4MxVDBaUdCj6kfS3Zp6KinrgU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq76pv0CLhriQkClRXoazL9wu3CV+YjBn7Phha2spCv2FtRMxd
+	UkRBUJTHw5vKJPt81pEsVWlz0aSz0Wrnyy0xoSHCyhwJnmThococrSLtKPVMjhlFA5VeoijSCZM
+	1a2cVqvJnPOqeAATyKhlKYsq+4mhxlSd0iftinl9u2vA28ds/5h1VD8Ku7A==
+X-Gm-Gg: AZFdTZfigH6PSiElG4DTQEUdsl/3RK+xDZmKyfc4fSu6vcHloHl11Yx83AWSVSPcuki
+	wDKm3j2t8PYOcgFZLkmQ1cNl1P7LpNk3IfwtlJObN2aFePi+66c4ly4FpvYUxzM4FBeS/wdbcrr
+	5+xlNXzbBaUtWec+awVpl7NWPiES192bqRUI0K02mDDwlTUHBTKbuP465eUGCfCex3ZP9QVlC6I
+	/dx/kYOs37fsC+v5avTqqwQYxaKqA3rMbyH88vfrALbYJ0y4bHX/zWs2qr59iI8ohvBBniO+vV3
+	jfD4QaWZKmF4qLKWbu9NYlb9TK18MP5stD5eDBEp1bNXTtuA66UxX2FJlr5YCpNs/lcVuYKvwVY
+	X4WYy4W844uyJKDB9Y4e2NIoZa8EAO4ATdJ2NMnnRzSeuXhF4SvRL0IZEnzdmnG4MkRbPlYKpNG
+	888FTUivgF/IlXI98ryKZ0xtlIoVxXt6dfAPR3MjD3hp0=
+X-Received: by 2002:adf:e189:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4d1e9b209d0mr23320366f8f.35.1796720055992;
+        Tue, 08 Dec 2026 00:54:15 -0800 (PST)
+X-Received: by 2002:adf:e189:0:b0:4b7:80c1:11bd with SMTP id ffacd0b85a97d-4d1e9b209d0mr23320325f8f.35.1796720055526;
+        Tue, 08 Dec 2026 00:54:15 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm23787940f8f.1.2026.12.08.00.54.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 00:54:14 -0800 (PST)
+Message-ID: <5ceb8851-e599-4e7c-90e9-beca3dbe975d@redhat.com>
+Date: Tue, 8 Dec 2026 09:54:13 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,134 +112,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|PH7PR12MB5655:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6f27b01e-7937-42e0-9b6e-08df5508becf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|56012099006|10067099003|261022105027099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	68iuPxy0MPNQE9RTDS7MuvbBqQ7gozeV2PGJjb1T6x6kYzz+IAJGIKrbwDqgHoAX+wr8Qk2Gau54fkRbhtj0qHYaTdCYvavwlBWUK357iNhR50UdwCFbBU4ZQPmGXvCDpkDKzq3ZRDEYBDVJFRUbwfBj90aOjes6Kx+pU7JCoGA1mBZGHXMXMd8BhTMN+jorKgClAj5tggzX56M9YAxYTza/aSl3ry0BkDA9dHGYl5ihwJ8bxwaxnPQ9C8xoo5Ju/d1MeLGhbivWC8R8GRsa4fR7eJMNvC1A9Sm2t5sPAmk4DSJ0h/1jjisf1CyHMpMgDwhmhCX/mqPszgX+UWbOn8GXeAaMSlmvDX06Loct2E76RMWLv4tOC4DifgBYMel2UUEVeOdMTShEIb8ShFBLW7bN0ncvddOrMSRybGnkCVZ1MFV19W3knDHQR4EUvJYhCY4J4R1mTN9SGz2QYAu9fEWqt8L0ZdLxIRiluBV5r9kvcLUF3ov/yP+3nQJvjxsEhA30DkXF4rfEQttZeAgynAA2TBvRzZXxYxsd8M0w2Q4mpbeBJoTxw9UrUtiNNJ+y+7eYC0YvjOY7i08Xc4hqNdTQkeC4Qfbi6ooDtcE5TWctrFnZu55PTUpw9G8RFzVxInHETT8a2XwZdodXSsftZRFhfzvpjMIPJP7FArZyCOo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(10067099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UGtRNTlmZ3lHTCtwdGVES2doNXJxc2NXNlIrR28zb0RhazVWWmw3VnZKUHpo?=
- =?utf-8?B?bXk5elEyd3NCdE5FSW5TTlBSTm83K3hZYjBZdzJXaEtmS290WlJ3RUhDTTdl?=
- =?utf-8?B?YzRud2Z5VGZ5OWRIdXpuN1JBV0RQc3I0TzFxZjdQak8wOG5TSkszWEVCMnRj?=
- =?utf-8?B?MWw4QmJRNFlYZnhhOWZsWUtuUktqZGlLNlVITDJlK0hzVGdZcTJtNitCYVhr?=
- =?utf-8?B?QkNGcE1Sa202aVpEMlZ3YVY3SmdIcWl6UExudmdneW00S0VyeFpPbmlMVm12?=
- =?utf-8?B?d1U1cVJjRFlFdTFGcW95a2tvMXV1TENGK3V2Qld0NXcyTCtwNnFGNWNuVUtW?=
- =?utf-8?B?eTA2MnRnckJDYS9HQkU2UnVnTkg2ejhmRmtOb3gzRGlEUStDL0duWk1Pd2t3?=
- =?utf-8?B?Z2hDTnFWbk9PYlg2SWQ2alB5R0dZbFJGRDRmSExUY2padEJlMUlyRkh0Ykw3?=
- =?utf-8?B?OVFVWEFGZDA3WlZrbGI3b21jU0hORG92dDB3Zk1wbWw1Z1JTVjdoSmdFa0R6?=
- =?utf-8?B?Y3NoeVluemoya2l6U2VqVlA3Nmhya0kwRStEV3ErN3JhYkdFMGxaSlN1Vk5N?=
- =?utf-8?B?blFUUmszeWF0ZGpTTC9wU3UvQmU0MGhkNUg3RXEyaGh2UmlPVXNoaUQzSEVK?=
- =?utf-8?B?ZW5GYUx0N2dYV1lNaU41L3g5VXpXWFFTWUtaV0x1eU1VOWFtekh2UURSZnhZ?=
- =?utf-8?B?S3djak1RMTJ4aDJsRkxpbG5yenMvVUd5T1cwM1hnMjZCdjlEZlh5b0tiNll1?=
- =?utf-8?B?TnRFZzQ2K2MrNU50ZnUyc0NKQ2k0MVB1U250RzgyN1JvRmQxeHJFREY3ZGh2?=
- =?utf-8?B?a29TMGNpTDR1THFVRCsxV1h4bEphRFFWMDY4MVJFZnM1RUVwTzBvRnptM0Qr?=
- =?utf-8?B?N2xhRm1hc1gyQkNJTkZoUXUxcGEyMGZTSVVhay9WdWlDOHZJRVVCdDd4WHBV?=
- =?utf-8?B?VDdaNk0yTXhFVjJqMnowei9FTWQrWXM5bkhIQURiVitOVWw2V0NVek93eExr?=
- =?utf-8?B?dGZmQ3dJRjJiTVFSd1NNMXFLemN0Uld0UEY3UDlqSFV5TlZ4eWdDdmhLc2lP?=
- =?utf-8?B?SXJTUGUrTEMyam1qY0ZjRjBaTS90MW9PRC9Vd2pES2xoc2ZIOGdORFJYUW5D?=
- =?utf-8?B?ZEEwT1hsZnUxaXFSWGNzUVBsTVlTYXZ3aTArTy9WVjRDbVpSeERMbFBhSWU2?=
- =?utf-8?B?SGFZS1Z5ZlFZOU1jenBXdlE3cHZmWXM3ZGtQbVAyZzNGSUo1bUZZUGVFcEJX?=
- =?utf-8?B?ZjZGWFdXTE54ZHhHTGlOMGJMb0duL0VnVjNES01rVFBnd2lUTm9wb2YxSlNE?=
- =?utf-8?B?NHJhQ05WWm9MV0owN1V2aHFjbnpGWXliN005cHV4QWJZcnNac1VBaVpKZGFk?=
- =?utf-8?B?VFBkcWcyclgvRkZUd2RReUFBNlN2bzBBZjZuNHYzN2kwcjhkS3hUcjJNa0hQ?=
- =?utf-8?B?Tmh1UTBNdzhJZlcxaW82L3lNTjByc2pZUWprT3YvMGZWclhTTzkzTlJWVVhZ?=
- =?utf-8?B?bjZYUEk5NTUxcU8rT05EQ0F2TEhySUtwQXZ6dDE3YjlvbHMvdlZFYW1obTZp?=
- =?utf-8?B?VUlaVytocnpIa0YySjdxNitzSXNUcitIVGMvK2E5OFMzdklWSURTUzExTzdK?=
- =?utf-8?B?cTRQU2FnZTBVMUFqclJQYW54Q2NSdmp3M0hkS2wxdjJTMmlBNHQ3TnJoOFRh?=
- =?utf-8?B?ZmgzckFwNVNraEw2cnhFNEZXVFBONWZuUzNxc2pOK0dackJjYURkTUJ5Y0ta?=
- =?utf-8?B?ZnV1dzJZa28rK1ByQmEvaTRzZUpxSE1DQXlySktKRFhJT0ovdkVEOVBJV0tC?=
- =?utf-8?B?S09xLzBmeGpFdlVaWU9ESFBRc2FVSWxjT3pFU3pnM2NrNzJSWDkvT1lUVWoz?=
- =?utf-8?B?Qlh2U3JiZGYrY1IxMmpsOVd2Tzk0VTNsdkxUSTFjd3c4YXB6ZStOZmRpamhr?=
- =?utf-8?B?MTE1TGE5VEp2UisxSk1vWTBjSjhBMWRDLzMzWDNKV1dOYkx5bGdFNmUrRGQ3?=
- =?utf-8?B?L3c4Ym84Tjk0dUdqZi9UaWdCb0pIOC9mRTdmbmpab0lNZ0FIV010djh4K3dT?=
- =?utf-8?B?ZWJSK0hjT1RlU0ltTkpuSG1ZKzFqOGp4RUFpcUpMUlROYzNEb3VjUXBrZjlv?=
- =?utf-8?B?cnZXWkxBSXVCQklLWndTWVFtQnp5TGk3Q1BJSVN6MktPVGsvL2VVcVpNWEhI?=
- =?utf-8?B?b25Na0diOVp3Y2h0TWoweGl4RGFhUzZ2UE4wajMxdnVtbkZFdVpCa2pVWE1J?=
- =?utf-8?B?S05oVWYzakx4TFVyWFZ6Mjg1WW9Cc1FTLytlbjdabTZQdURqd1F5Z3hlTTc0?=
- =?utf-8?Q?faVrYpEZF7dg3Q7d+y?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f27b01e-7937-42e0-9b6e-08df5508becf
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:53:36.0417
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 95/ysmMmtxcGYOlur3hBhXMEGkpA2Kt0lt2Ryz6kRda0iMoQ5FFZmdf7Pbxgdj/3fNuzkeHJooBEhdFhZg9ppg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5655
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] phonet: do not autobind a socket to port 0
+To: Andrey Misiurov <amisiurov@cloudlinux.com>,
+ =?UTF-8?Q?R=C3=A9mi_Denis-Courmont?= <remi@remlab.net>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?Q?R=C3=A9mi_Denis-Courmont?=
+ <courmisch@gmail.com>
+References: <20261119122127.1708071-1-amisiurov@cloudlinux.com>
+ <20261201064121.2113989-1-amisiurov@cloudlinux.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261201064121.2113989-1-amisiurov@cloudlinux.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 07:01:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On 12/1/26 07:40, Andrey Misiurov wrote:
+> pn_sock_get_port() walks the local port range to pick a free port for an
+> autobinding socket. net.phonet.local_port_range may start at 0 because the
+> sysctl lower bound is 0, so the very first candidate can be port 0.
 > 
-> Critical: 0 · High: 1 · Medium: 1 · Low: 0
+> For port 0 pn_find_sock_by_sa() falls back to matching by resource and
+> usually returns NULL, so port 0 is accepted. The socket then gets
+> pn->sobject = pn_object(0, 0) == 0 and is hashed into bucket 0. The next
+> lookup that walks bucket 0 -- another autobind, the same socket's next
+> sendmsg, or an incoming packet to an object whose low nibble is 0 -- hits
+> BUG_ON(!pn->sobject) in pn_find_sock_by_sa():
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+>    kernel BUG at net/phonet/socket.c:77!
+>    Oops: invalid opcode: 0000 [#1] PREEMPT SMP KASAN
+>    CPU: 1 PID: 6883 Comm: phonet_bug
+>    RIP: 0010:pn_find_sock_by_sa+0x3a9/0x590 [phonet]
+>    Call Trace:
+>     pn_sock_get_port+0x1da/0x4b0 [phonet]
+>     pn_socket_bind+0x312/0x580 [phonet]
+>     pn_socket_autobind+0xaf/0x160 [phonet]
+>     pn_socket_sendmsg+0x4b/0xe0 [phonet]
+>     __sock_sendmsg+0x1ab/0x200
+>     __sys_sendto+0x1eb/0x300
+>     __x64_sys_sendto+0xe8/0x1d0
+>     do_syscall_64+0x102/0x2d0
+>     entry_SYSCALL_64_after_hwframe+0x76/0x7e
 > 
-> - [High] The new walk over every path of a multipath route in
->   __ip6_rt_update_pmtu() (net/ipv6/route.c) still sits behind the…
-> - [Medium] rt6_nh_update_pmtu() adds a check-then-write on exception
->   routes that holds no lock.
+> It is deterministic once net.phonet.local_port_range is configured to
+> include port 0. Skip port 0 when searching for a free port; 0 is reserved
+> for the unbound state and must never be handed out.
+> 
+> Fixes: 87ab4e20b445 ("Phonet: proc interface for port range")
+> Acked-by: Rémi Denis-Courmont <courmisch@gmail.com>
+> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Applied to net-next, thanks!
 
-It's up to the author to reply to AI review (just like any other
-review).
-
-> 
-> --
-> 
-> ipv6: Cache pmtu for all paths of a multipath route
-> 
-> When a Packet Too Big is received, __ip6_rt_update_pmtu() now walks
-> every path of a multipath route. This covers both legacy siblings and
-> nexthop objects. On each path it updates an existing exception in place,
-> or creates one if the reported MTU is lower than that path's MTU,
-> following what IPv4 does since commit 7d3f3b4367f3.
-> 
-> Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
-> 
-> > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> > index df843178e5ecc..cd3672287afed 100644
-> > --- a/net/ipv6/route.c
-> > +++ b/net/ipv6/route.c
-> > @@ -2917,12 +2917,63 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
-> 
-> [ ... ]
-> 
-> > +static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
-> > +{
-> > +	struct rt6_pmtu_arg *arg = _arg;
-> > +	struct fib6_result *res = &arg->res;
-> > +	struct rt6_info *rt;
-> > +
-> > +	res->nh = nh;
-> > +	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
-> > +	if (rt) {
-> > +		/* Keep any gateway learned from a redirect. */
-> > +		if (arg->mtu < dst6_mtu(&rt->dst)) {
-> > +			rt6_do_update_pmtu(rt, arg->mtu);
-> 
-> [Severity: Medium]
-> Can this in-place update race with a device MTU decrease?
-
-Yes. It's unlikely, pre-existing and consistent with IPv4.
-
-[...]
-
-> [Severity: High]
-> Does this early return still block the per-path walk in the case the
-> commit message describes?
-
-Yes. Addressed in my feedback. It should be stated explicitly in the
-commit message.
+Paolo
