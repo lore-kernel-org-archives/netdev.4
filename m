@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750897;
-	b=WnwNoeUvtCtmMzYVQhz/hZp3ophsfrFHOjWiD/QZW0w/0zio6cvUf1RcJVNo8fk0O2lc
-	 dWH3dWl9F7gAHxPcutQm0neFNXZAOSnSF5sMoOha7kNrYQnVr7nAPIODkwwpjgU8FzJUO
-	 oOtmdrHyVgJ5XKiRWN8k1hsY0C4FSjlr4GbWYtbHMEbCKj8e7OIZe082NyrsxsGW7S1s+
-	 JS0PzYwnD0wIp9EfU+7iNPpddOiJcz6IdKiomYqS39LIIpguX7nTo9Mzs+RqTJDaxmM50
-	 qr6Mxgy99dysXCW6OJEZkZezOVkmHebfSDAhzLLCuhUNO2lkIPSmPdnY7OyGmveWxSw==
+	t=1796751043;
+	b=df5ZjQwNdg4LmUwoMcSytpOoMu+nZpy60G0OA92WIbiAbF82IT1OzCMW1JkV7fCqIS5a
+	 SEIrl9kihdLOa3MQpTAuUWOhwxw3aUAXO1pbh+Q5B4g/uYeLX7jH4MYQ08FlBssY+uxQp
+	 dgrRA9YfmkBfxa1V/Eyf9Cb84acBjBF5h7KP2+PGh4qE4AjFPILfAq9+E1qG1wpei8s0j
+	 zj0odFK7YDsrdM9+XKl8nMX3Up2iRr0l8dU+WIAj96Mf8oD7wte4urud277AI8s4dWHhA
+	 +CEZ1XGCHB2JDRDV1d4c/wab19dNC0vzPxFbxQRzHxyUL7wDgsDZ/Z/bxP3I3hSWovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750897;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=;
-	b=VVrqZ92/bj/PrdVdDnpoBbwTTGX/mRM9JJsyMPYIsJ9YPDNWxZbLm4vwO6jx+PlR0eTg
-	 TWu0dxkP94sr/AmadKYSwjxFZNYUNNiBozgLTzH3e1FzsbadtNZaY3XfmYIjWFQ+UpaV9
-	 U2auRBdqMAFPuNHSYkn2Wy1Yu6RqVTiJz/JDXvsz9yZg9vF8bXQjezot4RdzHoXHOslZO
-	 H+1ZP1Q19ny/cU2g70W9/DyFXQlVZQNTF9FoIxLtLCa1KCq6LLl/M8Ijm25Iq5WVsuhWt
-	 KdLYQiOAyMtz3v6SaAaq8K46vlaYryeBSbjOaaLUXgCeXPlXwP9e3hXweJOXNpPHb5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751043;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=a+aetSsyFp28a27shnvpfT4lDoWpeiXHXVlhlcEpsG4=;
+	b=hCI4T4kg4ftCk4fsaApqGyQ62LM8NAIhxuQK+xyHg6sOguh1VaYtW+UmdzUV80HsQ8lM
+	 GhcINrOiQWX1YUWTENme88ECxBIzsI1yOZ61L/HdrM8QiHHscpWP77zG68HqLUljo/vhW
+	 z9dvuivXuA4dKW5zkSUlKNY5rFzWCw6S+H8TPbbSv3qU/GWdL7OVUFYTdDZMlOCFk/8y/
+	 JCVjN3ly4GD1hTYb5DvHOnih+iKlN26lRc9VA+CQK3TvzmJwi/9lXJOGlQv819yppY2oc
+	 8Yn9xZ6rx9uxeWgbMf1i2iUHDrTHdg9jEE3meVY5xaLu478cqcMUMuhcWVULOjAUhsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=dYgGBZHn;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B+BYb5zY;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dmarc=pass header.from=c127.dev;
+	spf=pass smtp.mailfrom=c127.dev;
+	dkim=pass header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=MN+TgDs0;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=QcCRqfsW;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B880606A333
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B880606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD599606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD599606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=c127.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=c127.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=dYgGBZHn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B+BYb5zY
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id CD11D7A0307
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:28:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 12:28:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796750895;
-	 x=1796837295; bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=; b=
-	dYgGBZHn5U4MkktGQBonVZoflaDQ59JaAi870zSs4uorAYf8OQI7seFfkwZcjbSU
-	hKnSleR1ywU5ZOXGNbUwCdHJZMEjpk2nu9cwheeE4rQO3XkghRQyq9kIvUEjmgnO
-	4MwGMfFz8zOjix1sLYRWXodGpioVZg0cXw0G6xA/KwL5dRBKvWAvM3UjUztBecUM
-	5jiGN8dKy3FSeYFj/ut6CtX+Oskrve/FHVbUNlzzC2m+7z4H7rAXjTcvb6JEzPkA
-	T4sEv3ym3DlBciePmfjNjSr6BUHkGXcGnzII9pLv3LLbF427Ai2BBOdIgL9h5/h3
-	/GoIFgCZ7t1MtzqKpLPRDw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796750895; x=
-	1796837295; bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=; b=B
-	+BYb5zYW+gMGVNDWaQSQ29gqICkSiTaIMTykTkenhrP6edG6Gxs6SGbZRHBWbjhD
-	0dtdVUF2hgYr+eotGspIHXi8c0ZH5FHkizRzfimovwXHyy2+V8oblq5gGvLA+BDN
-	OUVjbs0tj7kPgASU/4DJ6va2FGYQZWHdlmzQ/FnSr5STS/WWzaUlKiEvfvALuDo+
-	90ay/7PjxGvAZlR13CQWRvLPkDYsKLJNSj+I0k9HhhOQZ/t0vn4CWFBZKWwLeb4n
-	a1TM1gRjtS/U0sk9JhPXn1ojnpwgGbDERF3dzuxBvlstYRF6XRIagA60gpYI7q4S
-	rtJNt/lQ6CLe5vAVCE/VQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796750895; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:zENTt7Y4FUfchaX+ttQ1LNqFXECvWR2NIDT5gfI59ymzlXO
-	hvni1DHhTDHWe+6hZkYSG3GYg1QK9jxp3t2XQVQs+3peZ2msCXSFaBbLxQPlmIgP
-	zh+hdzcpeBiJnIjM4Dns/aQdDwcMP0HGyPJJyqGmmDO7V5dZ792dljVyRuINrj7L
-	UUN2BoVZgEsW8wORwwe2EjRZzarJUN7uG49WJPgGlXB0bPkvO92hLhp4O24tsWFB
-	mp/T6Lr/nC2Qza7IF147/2NjZUiy4aYd/YTsIiCdBaODvFaVTKNrM0DdKs8c/HC0
-	92837YppA64JSJ04BDQKvXbRTXwxeYKLi5qB4VQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7p3ujRKfYktSMoCyLQz+fwBtl8FZrnG0iEZem9rwxtM=:uijJRyXN4Yxi0PE1cUuJcA6jfx0b2qb9NPekBjyJYkQ=;
-X-ME-Sender: <xms:Lz4Ya9RvnZKyYQHl4jjkcDluXwCeN5AK6Nd0R9-e0F3LMxaOr5Ghvg>
-    <xme:Lz4Ya8yM86czbQiEYGZF2C9ZfNz2Gq3yPTxU9H-3Isf6c48Cn04Iq-hhxMnl6HvxW
-    tpktXFavUptyZvFv-Sy05ydxJTeg8vYqofUVTyqwjSUu2jwFEOoEjI>
-X-ME-Received: <xmr:Lz4Ya9qjAptz-zgb-p_UINgIiJO2GDVpTonGEm1qKK2LsjDw38Bw3bdd8OSfEcAJETlV8lh9c11s4mxjrnDVOcvZjCL_EGizyAXC>
-X-ME-Proxy-Cause: dmFkZTGjjQMBcxG1+ftBUNBrhrwfRKrv8LfH3gtUpyWhj13dVj3AOHMVEeEF9h1QN9UaOI
-    r/S5mi1GBG9TP9SOL3XuIGg5OdvHCp9j1lE07VpDnJVOZ2evlh4d7zmfX9a5G4AeM2F0HS
-    neaqbRZ0BT+TDsCCExrsRSuQt/f0vGEZtB/GPLKNJF6Mz+/EiEZxEYmOaxHcysihOH4I/K
-    oRvppnk5NQh8qPJyyXVh+LFgzj8Fq/T2kVL5YaVl7lsIuZOIzCo9BkVy8/OciDY58fx1fx
-    ngphOF1hs88mr2nS+7e6Q8J4pH8EkLLCwdy21PApSuggo0NR48l0o2QSdiHoihFz905poD
-    QKxeO/CbkAJCt8vOQh+TdgWCdA5dO9UcmlbpxikaDExwHw1C8Q8QfflqE/n/4CWnvIxSQD
-    82FbG5BovxXoRPMIhXFDO8u/gjqz3g0zUQD77u9a3DbFBayy6MFcW020OBiYQg1oVH0CFV
-    x/s6nhv5tbJgYMXpa1WWAg+8NqECtt/XtEnY9LQlBkWtbH9qvF9UtUpV35iVvSt+JkTl/o
-    DYFlQH2PLTysgCZn2YruUqQurqQ0XuaiI5VZNcXw7ar6hGRhrKXYAwLYnrO45fL0hyJUBK
-    4/1UWxHNBXEjocE4TqfiSUR1I4A+hphHmyzQQdMCzHTaSB5fulvHHRmWOG0w
-X-ME-Proxy: <xmx:Lz4Ya32wvzoxbgyp0y0TMCh1SGzDr6H27VLW6GsSPtSgbjs7M-WSFg>
-    <xmx:Lz4Ya1w15d4NodOjRc7vpgH2WuNlHN8AYjOL77ust97lBoI39ghkBg>
-    <xmx:Lz4Yazjm0DAGxWtYYvx-zQ7BwAM1FNfu8T4GGLHWHnb9HFGOBP6E4g>
-    <xmx:Lz4Ya4qZtjpXY0QjiixL-YvSQo5MgYeKtbKuadQFWPa_345g5FQyBg>
-    <xmx:Lz4YazPZr_1FgehFedogAxAmCutb1f_grJquXOLkPZeVeoaDqrcGnHe1>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 12:28:15 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Tue, 08 Dec 2026 18:27:59 +0100
-Subject: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
+	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=MN+TgDs0;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=QcCRqfsW
+DKIM-Signature: a=rsa-sha256; b=MN+TgDs0QKysK1tVA2eruNoBFtgsgSaZLGl7OsIRtp7hZ8+UzeuVExiicbeQyz8z02X6Zhdxa13O6cY7eXvMai3rRDakLsBrZa4YZwVVPB8Ft77GmVwchZ1WlYcx9FpEvv2LEUFrxNgOqkAcxPJFWdW31wVyRJjQ4b94kZ5DQDpRacnhPuiXc/WuC/yhzHTxZq/KS82zITNpZg4wYFj1p0kfZhObshK3DLyg5ZPASyTBGJjUcv5Tl/FLqnzBhVAAfkcDlXRZUPEtaPtctA5L2cIOk12Lh3X/Pg4+WrZCyDLjZkUgs/hBZs90HjaK6Ee1Fs3WrwcgRgPYs3Mhl6RY7A==; s=purelymail1; d=c127.dev; v=1; bh=uA2H5kFVecr36dSyam6OYdMBZ3b2iD+w/2CGg0gn23w=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=QcCRqfsWfREuKg/sc38Kh2vH/iaFkokvu2hwmPaXzonUug34+t5jj7x13kZMIDQCgOy9D6Az1cGEEkSEVZZyszHkKxysAowr36Us+FX0nkmUX7I3BQNnbmR0V/hMIW4B0w+H7bzPyA7OXiXayUtT39EYdnWG4bsNLd5o48UAUHGqshslYiW/qI971ooaiJ2Imz6LqCNAedVjbBCeHGBIZJ3wSG3KBfJBNGBWzzXDuoTJL1wtu+X4KV1MwDHtl8MrFcxz43VyeD0vTqrfYQ9r1UotO5dIN2m7CAGZ6GvwzoIx3SVwgpH0pCwEnjhVA4jMOXWNHRcLF3pNRxF2bZ2qhg==; s=purelymail1; d=purelymail.com; v=1; bh=uA2H5kFVecr36dSyam6OYdMBZ3b2iD+w/2CGg0gn23w=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1017243:43747:null:purelymail
+X-Pm-Original-To: netdev@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -442857657;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 08 Dec 2026 17:30:15 +0000 (UTC)
+From: Johan Alvarado <contact@c127.dev>
+To: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Johan Alvarado <contact@c127.dev>,
+	Pengfei Zhang <zhangfeionline@gmail.com>
+Subject: [PATCH net-next v2 0/3] net: stmmac: reduce DMA interrupt latency on YT6801
+Date: Tue,  8 Dec 2026 12:30:08 -0500
+Message-ID: <20261208173011.28240-1-contact@c127.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,185 +72,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
-References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
-In-Reply-To: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6889; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=uijJRyXN4Yxi0PE1cUuJcA6jfx0b2qb9NPekBjyJYkQ=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmwJO9XdghHR11UeWXXM05twNDbl+wPHvapZ0QcVDI2Fp
- 2XbTQ7qKGVhEONikBVTZEnSftnBsLpGMab2QRjMHFYmkCEMXJwCMBGeXkaG13ciZn7ufeX+9OSk
- o2nOHrn3pPm/rHr8wvjlz91S6V2+yxn+p0mKT1y74oO7+N81EzJD9rw1OLPmROo5wSzTEyqzTu3
- OYQQA
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
-L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
-filter slots based on the firmware-assigned L2 filter base index.
-On Apple silicon systems with AQC113 the firmware returns
-`l2_filters_base_index = 9` and `l2_filter_count = 29` which is
-less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
-Add a new `struct aq_hw_ops` function pointer
-hw_get_multicast_address_max to query the number of available L2 filter
-slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
-and hw_atl2 may return a smaller value based on l2_filter_count..
-aq_nic_set_multicast_list() uses the number of available L2 filter slots
-to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
-on the number of unicast and multicast addresses.
+On the Motorcomm YT6801 (dwmac-motorcomm), an RX or TX completion that
+happens while stmmac has the DMA channel interrupt masked for NAPI does
+not raise a new MSI when it is unmasked. The glue's 200 us interrupt
+moderation adds to the delay. At high packet rates the RX ring
+overflows. With the series, ping RTT to a peer one routed hop away
+goes from 0.82-0.86 to 0.60-0.66 ms and 64-byte UDP RX loss from
+0.65-1.60 % to 0.01-0.06 %, with more interrupts. Patch 3 has the full numb=
+ers.
 
-Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
----
- drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
- drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
- drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
- drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
- drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
- 5 files changed, 32 insertions(+), 4 deletions(-)
+Patch 1 stops dwmac4 from reporting TBU as TX work, as commit
+305deb54c6c2 ("net: stmmac: xgmac: do not treat TBU as a TX event")
+did for xgmac.
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-index 338c956ad1f7..98b37d025e67 100644
---- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-+++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-@@ -374,6 +374,8 @@ struct aq_hw_ops {
- 
- 	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
- 				     u8 reg_start_addr, int len, u8 *data);
-+
-+	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
- };
- 
- struct aq_fw_ops {
-diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-index 42e0fe9248f2..8ef54be36037 100644
---- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-@@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
- 	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
- 	unsigned int packet_filter = ndev->flags;
- 	struct netdev_hw_addr *ha = NULL;
-+	unsigned int mc_address_max;
- 	unsigned int i = 0U;
- 	int err = 0;
- 
-+	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
-+
- 	self->mc_list.count = 0;
--	if (netdev_uc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
-+	if (netdev_uc_count(ndev) > mc_address_max) {
- 		packet_filter |= IFF_PROMISC;
- 	} else {
- 		netdev_for_each_uc_addr(ha, ndev) {
-@@ -990,7 +993,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
- 
- 	cfg->is_mc_list_enabled = !!(packet_filter & IFF_MULTICAST);
- 	if (cfg->is_mc_list_enabled) {
--		if (i + netdev_mc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
-+		if (i + netdev_mc_count(ndev) > mc_address_max) {
- 			packet_filter |= IFF_ALLMULTI;
- 		} else {
- 			netdev_for_each_mc_addr(ha, ndev) {
-@@ -1000,7 +1003,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
- 		}
- 	}
- 
--	if (i > 0 && i <= AQ_HW_MULTICAST_ADDRESS_MAX) {
-+	if (i > 0 && i <= mc_address_max) {
- 		self->mc_list.count = i;
- 		err = hw_ops->hw_multicast_list_set(self->aq_hw,
- 						    self->mc_list.ar,
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
-index 8de2cdd09213..6bc187153a9c 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
-@@ -944,6 +944,11 @@ static int hw_atl_a0_hw_fl3l4_set(struct aq_hw_s *self,
- 	return aq_hw_err_from_flags(self);
- }
- 
-+static unsigned int hw_atl_a0_get_multicast_address_max(struct aq_hw_s *self)
-+{
-+	return AQ_HW_MULTICAST_ADDRESS_MAX;
-+}
-+
- const struct aq_hw_ops hw_atl_ops_a0 = {
- 	.hw_soft_reset        = hw_atl_utils_soft_reset,
- 	.hw_prepare           = hw_atl_utils_initfw,
-@@ -978,4 +983,6 @@ const struct aq_hw_ops hw_atl_ops_a0 = {
- 	.hw_get_regs                 = hw_atl_utils_hw_get_regs,
- 	.hw_get_hw_stats             = hw_atl_utils_get_hw_stats,
- 	.hw_get_fw_version           = hw_atl_utils_get_fw_version,
-+
-+	.hw_get_multicast_address_max = hw_atl_a0_get_multicast_address_max,
- };
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-index 6c25ad264b19..639ec472aa0d 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-@@ -1777,6 +1777,11 @@ static int hw_atl_b0_read_module_eeprom(struct aq_hw_s *self, u8 dev_addr,
- 	return err;
- }
- 
-+static unsigned int hw_atl_b0_get_multicast_address_max(struct aq_hw_s *self)
-+{
-+	return AQ_HW_MULTICAST_ADDRESS_MAX;
-+}
-+
- const struct aq_hw_ops hw_atl_ops_b0 = {
- 	.hw_soft_reset        = hw_atl_utils_soft_reset,
- 	.hw_prepare           = hw_atl_utils_initfw,
-@@ -1836,4 +1841,6 @@ const struct aq_hw_ops hw_atl_ops_b0 = {
- 
- 	.hw_get_mac_temp         = hw_atl_b0_get_mac_temp,
- 	.hw_read_module_eeprom   = hw_atl_b0_read_module_eeprom,
-+
-+	.hw_get_multicast_address_max = hw_atl_b0_get_multicast_address_max,
- };
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-index 25dd7150aaaf..b6d16ea1e670 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-@@ -777,7 +777,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
- 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
- 	int err = 0;
- 
--	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
-+	if (count > (priv->l2_filter_count - 1)) {
- 		err = -EBADRQC;
- 		goto err_exit;
- 	}
-@@ -1602,6 +1602,13 @@ static int hw_atl2_hw_vlan_ctrl(struct aq_hw_s *self, bool enable)
- 	return aq_hw_err_from_flags(self);
- }
- 
-+static unsigned int hw_atl2_get_multicast_address_max(struct aq_hw_s *self)
-+{
-+	struct hw_atl2_priv *priv = self->priv;
-+
-+	return min(priv->l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX);
-+}
-+
- const struct aq_hw_ops hw_atl2_ops = {
- 	.hw_soft_reset        = hw_atl2_utils_soft_reset,
- 	.hw_prepare           = hw_atl2_utils_initfw,
-@@ -1661,4 +1668,6 @@ const struct aq_hw_ops hw_atl2_ops = {
- 	.hw_get_clk_sel          = hw_atl2_hw_get_clk_sel,
- 	.extract_hwts            = NULL,
- 	.hw_extts_gpio_enable    = NULL,
-+
-+	.hw_get_multicast_address_max  = hw_atl2_get_multicast_address_max,
- };
+Patch 2 adds an opt-in flag to mask the per-channel MSI vector during
+NAPI instead of the DMA channel interrupt, as the vendor driver does,
+so the irq core resends an event raised meanwhile. Patch 3 sets it for
+the YT6801 with MSI-X and turns the glue moderation off. Neither change
+is enough alone.
 
--- 
+An alternative, keeping the DMA mask and rechecking RI/TI after
+unmasking, performed the same, but needed a new DMA op, an MMIO read on
+every unmask and about 2000 extra acknowledges/s under UDP TX.
+
+Only the YT6801 is known to need this. I have no other multi-MSI
+dwmac4 hardware (dwmac-intel, dwmac-loongson), so only dwmac-motorcomm
+sets the flag. On an affected device, bpftrace shows gaps over 2 ms
+between stmmac_napi_poll_tx() calls during a 64-byte UDP TX flood.
+
+Tested on an Orange Pi 5 Pro (RK3588S, YT6801 on PCIe 2.0 x1) with the
+series backported to 7.3.6. Build tested each patch with W=3D1 at
+net-next 32f501970f1d.
+
+Changes in v2:
+- Set STMMAC_FLAG_NAPI_MASK_MSI_VEC only with CONFIG_HARDIRQS_SW_RESEND,
+  and keep INT_MODERATION at 200 us without it. Pointed out by Sashiko.
+- Leave TIE alone in stmmac_tx_timer() while the TX vector is masked.
+  Pointed out by Sashiko.
+- Add 64-byte UDP TX to the single-MSI table in patch 3. Pointed out by
+  Sashiko.
+- Limit the napi_disable() note in patch 2 to the paths it covers.
+  Pointed out by Sashiko.
+v1: https://lore.kernel.org/netdev/20261204203130.287919-1-contact@c127.dev=
+/
+
+Johan Alvarado (3):
+  net: stmmac: dwmac4: do not treat TBU as a TX event
+  net: stmmac: add an opt-in MSI vector mask for NAPI
+  net: stmmac: motorcomm: mask the MSI vector during NAPI
+
+ .../ethernet/stmicro/stmmac/dwmac-motorcomm.c |  18 ++-
+ .../net/ethernet/stmicro/stmmac/dwmac4_lib.c  |   2 -
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   3 +
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 112 ++++++++++++++++--
+ include/linux/stmmac.h                        |   1 +
+ 5 files changed, 122 insertions(+), 14 deletions(-)
+
+
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+--=20
 2.56.1
 
