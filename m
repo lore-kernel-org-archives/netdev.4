@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741624;
-	b=LsFnGc2BNvKhJBvjZjIExKv1oYWsdWY9tXLZpvto8Nt05omtg54bZegome4/TqrnO16j
-	 vEUbfhT0m5e85nv34W8GHnHaakKxgV8ZwtNfKdwYoKggvlg4qvsEXSIw3EkvzmIM6hWQD
-	 aq9Ymbc6ZbgyLN0SzjAGbPONXBT04rsDBWnLRgnEjV8Fkm5wnsYmqnE1aeW3LSe9NnMH2
-	 fySFx9K3m0qWgBaFfDbGXKMCQJt7Z7QXx0SE1kuK4yABuN0EploQzRFtWYfDlb91hCi5M
-	 IKxrAWvftqL2Z15ZqRlDhDzHJDMHk4UhjBCHx/Jgmqo+JKbYn9Agz21eE+WhoRF1hMw==
+	t=1796741626;
+	b=y5Oa3Wu1hYHAvy6HRwbQNDYzZRrCJhdLHw0zmyoeQJ/iJXOeF+DPF9DmjcDx1iMM43Jx
+	 pOScxcS78r+2EsQ3uZMVplFLzeJNI5yaDz5TA94SqdPCc0VnvPy3lt3mSr/IJijnhMJku
+	 TCL6l3I6irql0xkthGFUuTtOUWO2g5Qq2g/bgPRBFXfeiwPCKMRPt5uA6ouXM2JEAX1Xc
+	 Lo2HmkoOZ37djgk93luhvTs4IhTzKPNRquWpamknNxobIuAzY+p6dfFvgzk1JXw1tZmE8
+	 O1/POG8we/IsXFvJgE6hf2xnYomEdgufOCu+E3Lbzfo0OADtzwL5cCGW2YLrhntrAxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=N+LYF0LGU0t9lzkrg+K00c/Fv4ow2+UOf5BWF7fKKiA=;
-	b=Vw9Lg8gYSRWdN6RMyZ1ccDR9RHIR7r8ayZvG0aYfQp/yAtOajLHxJzpk6wR2OekOEMQj
-	 0ZNPEIkPHqAJl0uWw9nD86dCEXJBz9MxOhNTQ0wvt1sQX4vN17KoD6k60cjNn89oSzKJ3
-	 EOwo8qqmgTMTaDUWoDZYfXDDgYQUngAHi2nUeHpdDenvmK50KzElKk+YAZt5/vvUMQpCO
-	 QIiZowKOwIWYwgAo3dOwrJPHaGFO2RTeR0CiugRUaRNdmGnzPB8yFGcHXFTAWcqCvFLZu
-	 3ScTZDJqnUUQe4bhnUBtqrCUtn0sjSt1nsNpHjPeo/RAAFSHqOS/hllmNvTCPSzL3cg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QOBnQ7YD3WsMveWwGaWTFZewcRCg7LHrBUPbbKItjXM=;
+	b=oMuWKPhBbsswgYD1uC6VMtjRN/2TNJ9UOvL+nw0wsxnWoM8GEOlPlN+sjedVNkIYV1VR
+	 eUcykaYxqRTg6tgiv4kWTBQOaxf7BfBvJkkV2LopefdiXPFGk2hqAUqsL9c/FEplj5qnv
+	 oLwg+aLrU0G/IbmO9eRCziWJji0Br7Uw9r/WBtJ6nI985+uhxLmuX30tDopEcTf9hSulQ
+	 TTiUcsRTxDxxn2BVGo4iBpJXU4UZItN2JpjqvrrI0yN3gJg7xEHLwmHyvBp/44By8WIgj
+	 oWaGNEacw0fZVzP9L7agvY8gnRItKft3nnOf8rR48Ozq5wbDjN46IrxWQFBpyw72oIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPQwnj1X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYWzTCCt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D62C606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8356606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPQwnj1X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BAB41F00A1A;
-	Tue,  8 Dec 2026 14:53:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYWzTCCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512141F00936;
+	Tue,  8 Dec 2026 14:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741623;
-	bh=N+LYF0LGU0t9lzkrg+K00c/Fv4ow2+UOf5BWF7fKKiA=;
-	h=From:To:Cc:Subject:Date;
-	b=YPQwnj1XPN36ZaxRf50pRZ8YmKe0uoANn4GGi4GF4+mhepZDt8a6W/hO1R+1RaWqv
-	 TjCmoq4vzAPV2KVBIisG5CrNfahEAdcIKvcT6sKtKTyUQu8rUARLj4TzBYcMW5cbK6
-	 S4o+Itvz4azB3mx+r3Y/cqCbS8bB7Z8t2cWafiM393fd8z1OgW7EUIvVOswKMjFovo
-	 NPOc9c/m6zX/oyVmnX1gfm+2mNt174gHR7ur2h5C7HpqpgCiZvl5RIp+/S9PtAwzDP
-	 eGqcTpEz3xJ/btDMYUPlpKdOUd0vkfpby8IWTFtwKBLOxZIy9P1zfUHNOl9zl/m+DL
-	 +UUhTlX3dx+oA==
+	s=k20260515; t=1796741626;
+	bh=QOBnQ7YD3WsMveWwGaWTFZewcRCg7LHrBUPbbKItjXM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FYWzTCCtc3Q3uprFgmQkZrEsr7lBYoPDhFBMpb0AgtCi3T2AB20fpEU0eLQPF8NbS
+	 /kUUApLohUsXOXLQg7oUHkxUHPWf6O4O57J+mpKo3Kov1IfWahcm5kSNavBBDNMvQD
+	 rJRSd9z/Eep0R9zJGyKWmylVLO+3/e77m6TfOegkmjsLd+C3BJqj0ILWB2nngUneGI
+	 VhuumAearMMaankLxWL5pOHUOIgPfxtHZoQ7N2KBAw44kRQLKe/SfNn/wkytVOd5ho
+	 bA74nkXzyQwch0UakPe8V/PYgbk1+fwrUAw6FNYe9y+RKwfDAR2jGt8+Y/EpSzFtC4
+	 jsPnR1DtIXhnw==
 From: Chen-Yu Tsai <wens@kernel.org>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -52,10 +52,12 @@ Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Arun Iyengar <aiyengar1990@gmail.com>,
 	James Hilliard <james.hilliard1@gmail.com>,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Subject: [PATCH net 0/2] net: stmmac: Align DMA buffer sizes to 16 bytes
-Date: Tue,  8 Dec 2026 22:53:32 +0800
-Message-ID: <20261208145335.2357050-1-wens@kernel.org>
+Subject: [PATCH net 1/2] net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor field
+Date: Tue,  8 Dec 2026 22:53:33 +0800
+Message-ID: <20261208145335.2357050-2-wens@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208145335.2357050-1-wens@kernel.org>
+References: <20261208145335.2357050-1-wens@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,121 +69,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
+10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
+sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
+64-, or 128-bit buses); otherwise hardware behavior is undefined.
 
-As previously mentioned in my reply [1] to Arun's patches, I thought
-that the buffer sizes used for normal descriptors in the stmmac driver
-should be fixed.
+Because stmmac_set_bfsize() is shared across all cores (including 64-
+and 128-bit AXI GMAC4 and XGMAC cores where the low bits of
+DMA_CH_RX_CONTROL.RBSZ are hardwired to 0), BUF_SIZE_2KiB must be
+16-byte aligned just like DEFAULT_BUFSIZE (1536), BUF_SIZE_4KiB (4096),
+and BUF_SIZE_16KiB (16368).
 
-Arun observed that the DMA engine on dwmac-sun8i hardware only works for
-multiples of 4 bytes. That aligns with what I found in various documents
-stating that the buffer size should be aligned to the DMA bus width.
-Since the DMA bus width is not detectable at runtime, just go with the
-largest known bus width at 16 bytes.
+Previously, BUF_SIZE_8KiB was reduced from 8192 to 8188 (13-bit field,
+4-byte aligned) in commit 8137b6ef0ce4 ("net: stmmac: Fix RX packet size
+> 8191") along with dropping the - 1 workarounds for enhanced
+descriptors, and BUF_SIZE_16KiB was reduced from 16384 to 16368 (14-bit
+field, 16-byte aligned) in commit 8605131747e7 ("net: stmmac: 16KB
+buffer must be 16 byte aligned"). However, BUF_SIZE_2KiB is still
+defined as 2048. As a result:
 
-Patch 1 aligns BUF_SIZE_2KiB to the largest 16-byte aligned size below
-2047, or what the 11-bit size field can represent (2032). Some code
-around dealing with 2048 vs 2047 is also removed, as neither value is
-correct. After the patch, 2K buffer size values strictly use BUF_SIZE_2KiB,
-which also eliminates the unaligned RBS1=2047 programming and the 1-byte
-RBS2 spill into an unprogrammed RDES3 in ring mode (recently flagged in
-review of Arun's v3 patch [2]).
+- chain_mode.c and ring_mode.c set bmax = BUF_SIZE_2KiB (2048) for
+  normal descriptors, which overflows the 11-bit TDES1_BUFFER1_SIZE_MASK
+  to 0 in norm_set_tx_desc_len_on_chain().
+- ndesc_init_rx_desc() and ndesc_rx_set_on_ring() work around the
+  overflow with BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX
+  buffer size (and a 1-byte buffer2 when bfsize == BUF_SIZE_2KiB).
+- norm_set_tx_desc_len_on_ring() likewise caps buffer1 at
+  BUF_SIZE_2KiB - 1 (2047).
 
-Patch 2 does the same for BUF_SIZE_8KiB, except here only the macro value
-needs to be changed.
+As Arun Iyengar measured on an Allwinner H616 (Orange Pi Zero2) [2],
+even with 2047 programmed into a normal RX descriptor, the RX DMA only
+fills 2044 bytes per buffer: a 2044-byte frame (including FCS) is
+received in a single descriptor, while a 2045-byte frame spills into a
+second descriptor.
 
-The patches were tested on Allwinner H616 (dwmac-sun8i, chain mode, 4 KiB
-TX / 16 KiB RX FIFO) and Rockchip RK3328 (dwmac-rk / DWMAC1000 v3.50a,
-ring mode, 2 KiB TX / 4 KiB RX FIFO), checking the allocated DMA descriptor
-sizes in debugfs for different MTU values. This part was done by hand.
-My coding agent did the same checks on Allwinner H6/H618 and Rockchip
-RK3399 devices.
+Change BUF_SIZE_2KiB from 2048 to 2032 (2048 - 16) so it fits in the
+11-bit normal descriptor size field and satisfies 4-, 8-, and 16-byte
+bus width alignment across all cores, matching BUF_SIZE_16KiB, and drop
+the now-unnecessary - 1 workarounds in ndesc_init_rx_desc(),
+ndesc_rx_set_on_ring(), and norm_set_tx_desc_len_on_ring().
 
-These two patches are the standalone fixes prerequisite to proper jumbo
-frame support for normal- and enhanced-descriptor cores on net-next.
+This patch was inspired by Arun Iyengar's recent patches. The author
+found the referenced manuals and reviewed the bus width alignment
+requirement; the patch and commit message were drafted with Antigravity
+(AI coding assistant) under the author's direction and review,
+compile-tested with W=1 C=1 on arm and arm64, and hardware-tested on
+Allwinner H616 (Orange Pi Zero 2, chain mode) and Rockchip RK3328
+(ROC-RK3328-CC, ring mode).
 
+[1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
+    section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
+    Intel Arria 10 Hard Processor System Technical Reference Manual
+    (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
+    https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
+[2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
+    https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
 
-Further plans:
-
-Rather than capping normal-descriptor MTU to a single RX buffer, the
-follow-up series adds full multi-descriptor RX reassembly and unified
-multi-descriptor TX buffer splitting in stmmac_xmit(), allows MTUs
-larger than small (2-4 KiB) per-queue FIFOs up to JUMBO_LEN (9000) via
-per-packet software TX checksum fallback (keeping TX in
-store-and-forward mode) and RX cut-through fallback, and enables jumbo
-frames on dwmac-sun8i. That series is being prepared for net-next
-separately (and will be rebased on top of Lorenzo's XDP RX multi-buff
-rework once it lands), alongside a couple of smaller standalone fixes
-(updating dev->mtu before reopening on live MTU changes, guarding
-against FCS underflow in stmmac_rx_zc(), and fixing dwmac-sun8i DMA
-threshold / TX underflow handling).
-
-Along with the follow-up multi-descriptor RX/TX and FIFO fallback
-patches, jumbo frames were verified up to 5-descriptor MTU 9000 frames
-(including 1-4 byte FCS straddles): on Rockchip RK3328 (ROC-RK3328-CC
-<-> ROCK Pi E) across 36-size IPv4 UDP sweeps (up to 9014-byte Ethernet
-frames), SHA-256-verified bidirectional IPv4/IPv6 TCP streams (with TX
-COE both on and off), and 802.1Q VLAN-100 tagged jumbo frames (up to
-9018 bytes); on Rockchip RK3399 (ROC-RK3399-PC) against Allwinner H6
-(PINE H64) across 36-size IPv4 UDP sweeps and 64 MiB bidirectional IPv4
-TCP streams (up to 9014-byte Ethernet frames); and in earlier Allwinner
-H616 (Orange Pi Zero 2, up to 4088-byte wire) and H618 (Orange Pi Zero
-3, up to 2028-byte switch limit) tests, with zero RX/TX descriptor
-errors or underflows. This part was done by the agent. The test also
-hit some odd failure on the H6 and H618, which the agent identified as
-TX COE desynchronizing, similar to what the .bugged_jumbo flag mitigates.
-
-I believe this work overlaps or supersedes what Arun and James have been
-working on, and also has context overlap with some other patches on the
-list, so I want to discuss how to move forward:
-
-- Lorenzo Bianconi's "reject XDP TX frames exceeding descriptor limits"
-  [3]: direct context overlap in common.h right below BUF_SIZE_2KiB, and
-  stmmac_xdp_max_buf_len() uses BUF_SIZE_2KiB - 1 (which would become
-  unaligned 2031 after Patch 1).
-- Arun Iyengar's normal-descriptor MTU cap [4] and TX length drop [5]
-  patches: overlapped/superseded by this series and the follow-up
-  multi-descriptor RX/TX work.
-- James Hilliard's "preserve RX checksum capability when offload is
-  disabled" [6]: fixes the same rx_coe bug needed by the follow-up RX
-  cut-through work (we can build on his patch).
-- James Hilliard's dwmac-sun8i rx-all series [7] and Lorenzo's XDP RX
-  multi-buff series [8]: context overlap with the follow-up dwmac-sun8i
-  and stmmac_rx()/stmmac_rx_zc() patches.
-
-A couple of my boards went unreachable while running the tests, due to
-bugs in earlier revisions, or the H6 hardware issue. And I need to
-rework my home lab network and remove the router switch sitting in the
-center of my network topology that doesn't support jumbo frames. So this
-follow-up work might not make it before the merge window.
-
-
-Please have a look.
-
-
-Thanks
-ChenYu
-
-[1] https://lore.kernel.org/r/CAGb2v664HN=K_rmHo6c8vUruiO=oSx_xyP6+R=W4=mayxGfNCw@mail.gmail.com
-[2] https://lore.kernel.org/r/20261207112226.39835-1-pabeni@redhat.com
-[3] https://lore.kernel.org/r/20261207-stmmac_xdp_tx_unmap_fix-v1-1-061724dd4624@oss.qualcomm.com
-[4] https://lore.kernel.org/r/20261128-sun8i-emac-mtu-limit-v3-1-1ddcb25eba45@gmail.com
-[5] https://lore.kernel.org/r/20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com
-[6] https://lore.kernel.org/r/20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com
-[7] https://lore.kernel.org/r/20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com
-[8] https://lore.kernel.org/r/20261204-stmmac-rx-mb-v14-0-5506796fd39e@oss.qualcomm.com
-
-Chen-Yu Tsai (2):
-  net: stmmac: align BUF_SIZE_2KiB to 16 bytes within 11-bit descriptor
-    field
-  net: stmmac: align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor
-    field
-
- drivers/net/ethernet/stmicro/stmmac/common.h    |  4 ++--
+Fixes: 286a83721720 ("stmmac: add CHAINED descriptor mode support (V4)")
+Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ drivers/net/ethernet/stmicro/stmmac/common.h    |  2 +-
  drivers/net/ethernet/stmicro/stmmac/descs_com.h | 10 ++++++----
  drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  2 +-
- 3 files changed, 9 insertions(+), 7 deletions(-)
+ 3 files changed, 8 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index 17cc0dc7e79d..947eac0170aa 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -535,7 +535,7 @@ struct dma_features {
+ #define BUF_SIZE_16KiB 16368
+ #define BUF_SIZE_8KiB 8188
+ #define BUF_SIZE_4KiB 4096
+-#define BUF_SIZE_2KiB 2048
++#define BUF_SIZE_2KiB 2032
+ 
+ /* Power Down and WOL */
+ #define PMT_NOT_SUPPORTED 0
+diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+index 9d1a94a4fa49..2aca5d6af109 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
++++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+@@ -57,10 +57,10 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+ /* Normal descriptors */
+ static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
+ {
+-	if (bfsize >= BUF_SIZE_2KiB) {
++	if (bfsize > BUF_SIZE_2KiB) {
+ 		int bfsize2;
+ 
+-		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
++		bfsize2 = min(bfsize - BUF_SIZE_2KiB, BUF_SIZE_2KiB);
+ 		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+ 						  bfsize2));
+ 	}
+@@ -77,10 +77,12 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+ 		p->des1 &= cpu_to_le32(~TDES1_END_RING);
+ }
+ 
+-/* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
++/* The maximum buffer 1 size is BUF_SIZE_2KiB, limited by the mask and
++ * bus width alignment.
++ */
+ static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+ {
+-	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
++	unsigned int buffer1_max_length = BUF_SIZE_2KiB;
+ 
+ 	if (unlikely(len > buffer1_max_length)) {
+ 		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+index d19bf7ca4db3..624290cafa68 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
++++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+@@ -115,7 +115,7 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
+ 
+ 	p->des0 |= cpu_to_le32(RDES0_OWN);
+ 
+-	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
++	bfsize1 = min(bfsize, BUF_SIZE_2KiB);
+ 	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
+ 
+ 	if (descriptor_mode == STMMAC_CHAIN_MODE)
 -- 
 2.53.0
 
