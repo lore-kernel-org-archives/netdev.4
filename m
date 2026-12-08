@@ -1,73 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737926;
-	b=URwEFUo7UN3H4fGJVwJtL51G7irwCXLCggiJzOXlMyVYOIpLz0icUkXTkW/3ywgpVZ49
-	 v/nJtYYzzvbICAlIp5fBq6SH2PitHa3KaQVSxsZV5L9V1LXfB8OnlabX5oEVyBo7AsoJ+
-	 0Rb7YvyTnk50GI/nF7c3ZITKIV8NqcDLoy5mVTf+3cBjENhpPWW1BA0ZZWfTSDGZrN9J9
-	 a4vVsV7OuP/g6B6znT9gplJGGSby7vSVEReW8+nJ5v3BGJ07ewydiPtSfNZfviaa4xVMx
-	 ZXDy3zORHWKU2IEanUqC8Wa4+oiz1waaMVV114+2nYsewoOLgNhBmDY4sfgHYbq5QfA==
+	t=1796738097;
+	b=Qq+XbbdpdJc55cuqGvWN/sgoZGqRVQlMKLiGnucHO3o44laSl+dViY2TU/Xjgz+0KhYk
+	 zsuM24m83unA4EM8l6Pev7P62fN4RMKP5m3y/CJdkoAQ7vqo46+WmHKUvVO3UzQiJR1Te
+	 b3oRbttjTyMWbXqbtl9U46gd7SIVCz84vfCVtlo805Fhe1cYjTJBWWoJNW0ICWiS3pbU+
+	 emFZ54fUD+0ulU1KQx/9y1Uxu8NoBcgfloJJQ2q38XjsI4Ss1h5RS3Z/lTV1t5L2szMMM
+	 vf8B6jiWgXEg4Hta07vItLGg3yHGYyiF8eViSbOPf6aM5hMnyGQUswJUiPJzYFbpaKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737926;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=ZWaLRTbQmeE3S21PS5DK9Lhpy2JIf5UHhaxjYMGIVLG9uVRIKQMzQO51H+/lIO8RXD2n
-	 Yy9pJQ2Zzn99oBsQVCf6AHNeP6ZS4KaTXGK41IquLOgMQdNJdkYxjgSbD+Czm0g8IafOX
-	 WlFWZesVFhJdKwzotQaDqBADEcPG8SHUa7j7XwIcQ9ZNEyC+x6xb2gJ0ObVLywFsyYvRT
-	 Vxh1mGno7G7Fs3Lgjmb/xKG/iMCSvrmjyiZr7GYDPsYgRpUfnZAenA8gEYN7KmgRwaoE3
-	 qY8urgySa+iDymdf69lkjlXXKtmEozuhPSZP/fEYY1aPfAnCR09GlTXjtHEcZlAmy+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738097;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
+	b=ZKI9Eu40ZGrsUXc2o792lJTiuQeJ+RuItyM64VbtOdYQPkwjhpHn3WIhu5HuFD/UEpfJ
+	 IZh0Da+U5FW+rjxHMZqo9xr/zvvAOvbS0WDKnjaJ1PYh2BaRqvqaPOhKY9y8MvOOxwHrF
+	 9/mwBcBwc9K7ivzgPXbmuMflxA4SbxRGnK2yHrJ91vp+4CUa6HBSlJ+mkH2FYFVVxZpaO
+	 6xEUTm4D01V4Y6djwmToKtRJCMhw3m9d4NlP8KVKTEBT8Ghs333uAWZ3BOe305MCE48xt
+	 j9wQj5k3H+RgDF8q5c9d6rg1flC9gtdqIgt6+RkIRHoHyN977rg9+xY9rBlocbVMViQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81380606A32D;
-	Tue,  8 Dec 2026 13:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4071606A32D;
+	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uwc+DESf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954651F00A07;
-	Tue,  8 Dec 2026 13:52:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeeZqXGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E591F00936;
+	Tue,  8 Dec 2026 13:54:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737926;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uwc+DESfh+1vgiCKjht/Y0mlwvzt8ipnhIYaGMtg6kr2vjv1kKVlFmgXotzibQWRP
-	 Yd6bTAfnE0XIYia2cam1sBZ7J43/Qt/q4/bP1EaFRhW3AtcLFrZcfKaERK+93JCKr2
-	 eR69QIUJGBmoXR0rAsl5DvZUP72sYG5XX9qGbmCUlyZsMqmono+lLDn1Eqo0fYlX+J
-	 LgYw4IBUElM3uNmpdwccr2VRKoeHP61UM2HwNsdGeXanXDKk2lamsFZtAVCqQGWe+r
-	 G6BSUIhXGLXrt7xLtVZXsaiVkt2IE5Zbi4HLcFBm+W/uqrNp5CvJd7Qm2qfQOJM6NT
-	 YDES1Z15roYiQ==
-From: netdev-bot+sinfo@kernel.org
-To: Christian Marangi <ansuelsmth@gmail.com>
+	s=k20260515; t=1796738097;
+	bh=h8j5EpTcGM+mOIiaoc65jxf1rS/GRZTJzSO5qdn7sKo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LeeZqXGN37SCrnIRONn8Fnfw873efmkuUmDn1TDqL2O++gzX1B7ecCB2tAx1mgW9r
+	 SAJJiWWqyXbNWf3X6aklD0HehA30Quv47o0hvPOi58SkwtF2eoWvccC7J10bYHjTVJ
+	 BQjLcOKahsjg9kKQlrSqGpyNkj5lXHnJDoU46E1g7ApceW5eFY4gzEnRd7gpcDdFhY
+	 M1XUdFn5uyAoQP8Gcz0hq2IWRDBhyoKpmqbO5h+KXSFdYt+3Z1S7WkeAwEirpbIasM
+	 U8xPhQZnDpkxdh6J4wl+wk5lbz7Z4lNMn/hIvl/5k/5xjgNkAxN8+gpjUHYZfWqj9f
+	 qvTjQ7XfYPAUA==
+Date: Tue, 8 Dec 2026 07:54:55 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jacky Chou <jacky_chou@aspeedtech.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
- Justin Stitt <justinstitt@google.com>,
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev
-Subject: 
- Re: [PATCH net-next v24 00/15] net: pcs: Introduce support for fwnode PCS
-Date: Tue, 08 Dec 2026 13:52:04 +0000
-Message-ID: <179673792413.3307.17587946548136823666@kernel.org>
-In-Reply-To: <20261208134922.236684-1-ansuelsmth@gmail.com>
-References: <20261208134922.236684-1-ansuelsmth@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH RESEND net-next v7 1/7] dt-bindings: net: ftgmac100: Make
+ Aspeed compatibles standalone
+Message-ID: <20261208135455.GA3751271-robh@kernel.org>
+References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
+ <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,26 +67,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-support_ast2700-v7-1-02c08cf464e5@aspeedtech.com>
 
-Hi!
+On Tue, Dec 08, 2026 at 09:57:44AM +0800, Jacky Chou wrote:
+> The aspeed,ast2400-mac, aspeed,ast2500-mac, and aspeed,ast2600-mac
+> compatibles are currently only valid when paired with the generic
+> "faraday,ftgmac100" fallback: if a node ever bound through the
+> generic entry alone, ftgmac100_probe() would set
+> rxdes0_edorr_mask/txdes0_edotr_mask to BIT(15) instead of the Aspeed
+> BIT(30), skip Aspeed clock setup, and leave the DMA mask too narrow.
+> 
+> Make each of them a standalone compatible instead, so none of the
+> Aspeed compatibles require the generic fallback alongside them.
+> 
+> Now that the Aspeed compatibles no longer need the generic fallback,
+> also constrain the clocks and clock-names properties per compatible
+> instead of leaving them generically optional: aspeed,ast2400-mac takes
+> exactly one clock, aspeed,ast2500-mac and aspeed,ast2600-mac take one
+> or two, and the plain faraday,ftgmac100 compatible takes none. Require
+> clock-names whenever two clocks are listed.
+> 
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
+> ---
+> ftgmac100_of_match[] has had dedicated entries for AST2400, AST2500,
+> and AST2600 since commit 03a2aba50b2c ("net: ftgmac100: List all
+> compatibles"), so there is no known kernel + devicetree combination
+> where a node has actually bound through the generic entry and gotten
+> the wrong EDORR bit. This part is a binding correctness fix, not a fix
+> for an observed failure.
+> 
+> Note that arch/arm/boot/dts/aspeed/aspeed-g4.dtsi, aspeed-g5.dtsi, and
+> aspeed-g6.dtsi still declare their MAC nodes with the two-string
+> "aspeed,astXXXX-mac", "faraday,ftgmac100" compatible, so this will make
+> dtbs_check warn against those files until the redundant fallback
+> compatible is dropped there as well. That .dtsi change will be sent as
+> a separate series through the Aspeed/arm-soc tree, since dt-bindings
+> changes don't go through that tree.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+For something like this, this binding change *should* go with the .dts 
+changes. But since it is arm32 and there's still a gazillon warnings, it 
+doesn't matter. Just make sure both land the same cycle.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Rob
