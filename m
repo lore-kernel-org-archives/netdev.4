@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796732587;
-	b=TC7lj2IwVGgX4nIlpjeZYJYJNhXHV6Vvf3/9ToRpmWTN7vsZWUgh/GVapqpBBCtWHFBP
-	 YOrMEKBBllvXQcZrRgM79aCvkvgZdyAusvswcaVukTSZ41dyBBlypCrIU2eAtb6xjyf0W
-	 GW7LjkQOhq27Eenc1RY6BXO3pb3p+JJwHuAS0dNMjwjkglhsAfXYu4JyZfabMm8ZNB23f
-	 XzgpFdb9jUzV/ejMKJ0zdYqEeFxsmFBO2pNja7v9N+T1O2lM9unAxQT/uvcr9vbvLxHhz
-	 LgHPx8BSppYn61T1Oh6WDoU3dIOIIpUqAzDYBeZu+GII7YkJ3R5OUw2vbPSiW+WxDUA==
+	t=1796732668;
+	b=VrTBxlCS7VhWwe14ldfMD0Bg8Exam4cawEhXLDyRbOobZIYlkDcE+iQMX3d4OEvKiwC7
+	 mS+qB7VJSwBsBry4syJRtXZwuLS3jvqDVn8cv7Sej9lEOCjPgisBnJtuwop3KRu7eVdNq
+	 82JNgN7basRpP/H/5TfjiNsUXcSizXbbL3G/SA2222R4PAzKieT39xtDzlxhfg3ImatoA
+	 KG/6ALhWwq0MEKTz92u2R2AlzN+vEf1s7Ud24FTMTNj5VLXMhvTTEkTLQZFiSIrZIGERM
+	 fc93lgTdTKqf70FAiQInGusbjBdssbvplneK5jXl3pIutLkos8t605toYxL5EOIcpAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=kswhhvzVrA+HeBDQzLKa1OB7v5Ovs4X/ywWYk6Uai2A=;
-	b=tt0y2ozLPaDgRicIfBmFEHnJT4+0/xjdcSvoBVmdiOaK93HZLPbYqNDZliE8PetUpAJQ
-	 wojvcsCt1ixbzW/SOpA7M0ohU/UhR7pLkLGfA65Lhm71pAy5BDY9LPThdYZHT/g0zXeMI
-	 5ko1TcVkbOcthaZ+lcg1IYDoyocEvBbl99bviLRdzlHcf3z8wps2hZenwBUTx5Hlm+HjF
-	 U7gg6AwefCxYkKlHBighhDHfl3ZmesslLvre85Y4JnmSGlqyzkAhv4QnKdb0bVnzwjUEU
-	 rlbleI+DBGLtOjmOEkct2LZb7Yncde+TVjbmC/d18pg/20nm5tjM6b44hRyohDSQvJA==
+	bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
+	b=3vsQIc8aSy4Os1OQBDERuyXcYBF6hJlpHYbQZiy9HYU/vQkbq6Uk+IqpXZgvPhA8Sexn
+	 kqna3A1GCg0jdm7YE6msgygiwQWz0/j5wOZERIsjRsznFjug6LCU7mfg+ePs+kz191sRZ
+	 Vf9I3G78bwbzS7+K0eoPlguWUmxdiIEmIeh/P+siqAa0yl/+Ok+5Hc0KL3z7taShwMrRi
+	 4UqnFzrizXjFxm4EQg/tiz1ZtYJosv/0tuNMFh/UweavBDQUrAtDHCJ14kLhfLlYBsE/Z
+	 JTAgSwyCB27trJn7+mKXjBEyTGpk+8rj7xbawyYRO2XkXijWkZuEnYhyQZLdAjm9+6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FtRxn0Ss;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="HfvSr/Go";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D2606A33A
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8D2606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8318F606A335
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 12:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8318F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FtRxn0Ss
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-170135e43c7so1532168c88.0
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 04:23:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796732585; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HfvSr/Go
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f9938cso5238924c88.1
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 04:24:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796732667; cv=none;
         d=google.com; s=arc-20260327;
-        b=DrTj9xZG+1Nmd4HJEOvztCkydbxPNGKbTnBb7FxECcQFRM1FcEodD8snlXOpkFFjGA
-         TwMMit5iI9cvhlxCgQDXH6p8skEoRxUg1vuIVFdqOouSj7YDCaikDrFtn19hkNCPpj9Y
-         ALW/zrDhL6rcQCo6GcLRKoLCChse6l7iYJDsW8xa/YrpHbQl+NKesZrux+r+ldMj22vG
-         GKI09YzDAoFWP+fIeRBTG0cJgGjN0EZeUNLTB3V7wXewWe4jVO2fUfMNdNuY54w6xCxo
-         /8RJODAV5AJSC68l1QSdLKugOcNpUU2lBCsSgGhW66ezosLbXrjyqSXhU95LiqdmT5uT
-         26ig==
+        b=nxgLCLpVNU107WUL1qe8cUf0CBnUvzzlD6lBDegoxtN7z3B2OLaoH/7eUrYQPUwGxT
+         Jbtb8SjQVaz2Y3IaDKbXzDxa9PNd7AiLG09r4ZVD4FUixQmadAcdwiN+3pHM92E0ODgf
+         EApEgiuSjBqQ+ZyTq+VDvh8Nx63g2qrFvU/zD5rzJUE6PoSDYMguy+Nal7j3NXURBW3D
+         f3Hy2wKQi/VQ79GDgMSsZEg3AGvV3gmJUOnnEVFMFlv4T5PkA1SZ4MKgsv4LvO3iDSGV
+         t58RBRdxwGEFoMEo2v5rwDEDLfl9uBvHiPz4XwUBoxUhALp1bVjfK90Y9dAbkj2Bh/fc
+         /igw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=kswhhvzVrA+HeBDQzLKa1OB7v5Ovs4X/ywWYk6Uai2A=;
-        fh=rVT9OtekXfd6TE2t7O5k5/UwDFfrdKBPMJok66QwpwA=;
-        b=T9cW5IhbjW8yJLBDGLxzexMvuglcwoKdXLQlstDAHbDab0QbEwPCkcV4NmzU1qmXBK
-         gzKisXBW8BUkhMZUMUU/HVGvHrhgHZ9glEbbrWatYAIc/CkrCcUfm5rE0ZRBFpbFjeRW
-         /bsUSr1OBftuMD40j7Ju/YXHIVpL9F0Eelw8ng12EKx0UD9Vgb5PKGU6LOwEXDfJzMbo
-         lyt8ubj9qTUnVWvujjrswKrlu8f9aerUy1YJYr8BOM/suEWnvTt0w3v5xio7rqYy+flY
-         PTxo649lGil3uOjbizRn5wUOHjMXKU6afHeA7LDwBaZvlHQfrK6inV5KXwsv27qkkgV4
-         1SmQ==;
+        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
+        fh=rkvd6PCGGCmJo/1IOjGHXMuks26K05ckVWtV+w2p9bQ=;
+        b=mrxa1YZN1peiDmblbV2TF/oWjvyvfrQccGtYHRcgcFn8mmBSWRzqd+eE1KLmiOjPGw
+         YGAMOdI885BqEkPm8+tHPVsEgpdra3bxSahb3/TcS5QrjaCsmqDHYB4r/y7qY4nw8t9w
+         HeYI6fKVIoBXAxVPbUPkFHHZoH1QR0EobwFSs3i2EMQTIMi8tx4cmR6qBb5Bi132IkJc
+         ZfKGxUEtVAgU2RsnSmo4RfM1Y0aK4fmmtsgB3bqDzcm9f8qWtZM1m4bKgi9BU+ueS1Hn
+         g5QkhuoZ0/nHKwZaSSn93J55+qtFoOCy4jK/nJ5DblK9Gt8RZgFWGM10HEDN17jcsrNg
+         OoYA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796732585; x=1797337385; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796732667; x=1797337467; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kswhhvzVrA+HeBDQzLKa1OB7v5Ovs4X/ywWYk6Uai2A=;
-        b=FtRxn0SskT/FZVo9UJfrtB14cM5rBE8L2nsPP9yN0Od5brIkmg7U+fKyAbtoi+0B7o
-         GxvacvDr5gvHyLimrp6CtOwDs3/qP/5WR9Isc9RKRuNJHV6LXVBhzh/K0Qm89jt5wth0
-         WkoHMGfupSeYDwpsjsWHH8ztkluibezjkKv0PiWcZ7G9tg6Bc5jNmZjh9S8uyOsLJ4Sd
-         ZCRrZUjoR59ASb02yhZG8SERFqIC9oP7lOHSVkM2L14e+Ix781GNSQ4ZxW7MYYv3yel0
-         +ZGtgo9TF1eNcln18AXixT4VGSI45V54nyh0PxifBqngDBeLjcytkwFg3fK0o2M8cF4g
-         e7bQ==
+        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
+        b=HfvSr/Go6Y+MDUsbtlf4bU4vWy+N4PXELPFrfF4xQxZnYjiDjybSjDvefpRgXSx7JC
+         v7KSUmP/EYAdbzla34F47rawJcCWvmYQfm/YVWb0lVubjWQN+XEjkshcMe+2yC9YqJdI
+         qceNnPHiVsbdUMA0kya+cqm7UBl6K/uocP/H7oimas6qV0Ojt4RZZRX/6x8L2B0y78Q6
+         crSN1IFJhF+S7c7HRnpH+Qy4t0PNfOjZBKb0AUe48rZelAJUG94W7aoOX8VwdRMz/vjA
+         hWXiRkWDq47jPUfOapBDkdUo1NzeynOAgNqeAOPRneOUCS/HKTd+19geOd5FpZBS0P10
+         mUOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796732585; x=1797337385;
+        d=1e100.net; s=20260707; t=1796732667; x=1797337467;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kswhhvzVrA+HeBDQzLKa1OB7v5Ovs4X/ywWYk6Uai2A=;
-        b=YBrrglXcIgAnCf+9q3QXlKRWLi5+OYs0N9v4fYPB4I/4DIUdVJnPhEhNWwAGd0Ui9z
-         AzqeXzmtYqKtBq4XpflFz69Ibfgrd4siagklYW1W27pAT+rEoajgZ9Ddpayq9hJrFVcS
-         6Q0M0+m4y9tb7hvsxjho/DWudSNOkO1bWwcx3jgZSAjZI1lpjFjur6X5NIa1CMQ17Rdm
-         26c45n3u4nsCpckITE9Vjlp9DufxrS2HQ11jaInA+pq9iPAKD/JIz5SIcca3fNP2O+6c
-         ucAHHYtMVHph08SXpklgCVojIAoAmlmKVKhq99wGTbLZ0nZZ8ESbOV7I46NN16o0CD98
-         hBEg==
-X-Gm-Message-State: APuU4Z/FX1EIIyF0W8pnRStipBlQDJcyO6ieaEibLw/ibZMmS2f8mWBb
-	u7VrGKkkfkS4Pkcr3rWouioW68uDGpK3Q6eNHcMD++bgLXxX90AOB7zK9/yMUje34XlS042NrdF
-	YbpW7eljKt/mEAB3gOS4wZFZtGcIIivKk0KF0BW8L
-X-Gm-Gg: AZFdTZd9E93cuyZcdL9o43vp5oQsjKrIUvHfpLCF9knhqJGGDd3a/FnDzfRxJQFCS7v
-	QtMrLTZMnMzk7bA0Ew6gv3L/xA8wuNRzu+hrUPgmS7rKEggcSQYNpHeQcHtT/E2u9Lcp71kK1xF
-	a08zEO+VL3QfDA+Iex0GWVWMx/U9QRQ5A/NLqtyF3dlim+2DiCWhth30pfXuEr9zfuG5L1+jtw7
-	IjTBeMYFdX7INckBGVX6izwMu7WQQX2O3wmaZGZxDlYt/7YvHADtrdo6OhWCbkYhVsUqfp3w08R
-	tEV0/+gNfdfW6tjZECpSBsgvgrRkHC6OpjILHiciA8/CmX3m3am91ZEspjKcjmWYY4hqgDRAYpc
-	F7zmwjwp1q9Ww3NTgJMca4/hSEg0v7JHmPLhfk/GydmrUH1OwM6gmSZyQC37uxzE5x10A5pKgz2
-	IQpZfy69vyYQTzXi+mdUuFcCOXFy3L8YgnsIIT5sUH2PdA2gHyIyXhmiIC7mb15GEfLNg0gA==
-X-Received: by 2002:a05:7022:b15c:10b0:1b3:a8a3:c6de with SMTP id
- a92af1059eb24-1b5f1a62d8cmr3556730c88.5.1796732584788; Tue, 08 Dec 2026
- 04:23:04 -0800 (PST)
+        bh=TksrcdPaQzCYdYagZwNFcljJIBv2S8sRBEQpPIvmL6g=;
+        b=IoKVjPEWIln4e2ZTM+lKV1imOEvkLAPJmZqOY79LxrGlC1UT73Yt+/DKu+bq7Bm94N
+         fhcYHDbOO/NzDOIJnDCduJvxt3ToQ5NsdaWfH/v4JGW632GU6/TJj1hEb9Vnn+8It3wA
+         6sr/hFkAaE8oF8rkPnbwTPEC+TQnwf3bo3cf7cGp2lOMcUyisTQMyedUKQIzSAZecSsc
+         Mi3G+enSfeISq3MN92utS6dIUXc78ZmUYlxIgAsl0r0jg0MDERTjS2sRbfOvEwrScZlf
+         Xoc6niy6TAnokoOoSBY0Qb1JZAqFnJCGutzKQSOvl7S+nvwO15JN4WYUOE/B+V7pC36O
+         L5dg==
+X-Gm-Message-State: APuU4Z+xk2e/cBYSdPaZgQDrCzjCO5qg86gd2k53G5FJgDSbzdgShr9K
+	vnfMsTDkNhDA4EgC82xeGnMxGsrQHjwb2qcAY2zyCGRDG1kwNOwHci/pfT1BIThYH8xKgS35cE4
+	FMUdVdtuwxhzGL7mmz4NARPmdoq83zm66WhIIZVkZ
+X-Gm-Gg: AZFdTZeg1vj63FRIVI4AbDRjSg3Plif+sF7JH8BhP8zP9dRl0gqadYue+elCjMNUNOI
+	FNRUFKP9qufUItjry4/8nVMCmiZsDTh6SU6Nuosijv3VBxzRy00JmSX58t3D2MJDNOIqTm4phsI
+	tVNylcmIB8I8hs1Vlb/KFoGQbYw/DlCnd3BYc8N5vPuoV/bJ6mJMScsHhmMZ99SDMMREZSkFbUn
+	sSQSloRyQpdK/CodlsNKl6ZWvu3EZ34y7hHTJAEsPs4jATERW0VO8Wf0cPm7/99PFbkTzxrDg6w
+	hlROL/q8lpMj3Sp7C83dj3fiI+spGZMEeTxVVpPkUIr8PMc241V/T3MjlzNLV48fIAzF1KwbVma
+	xtwLyuCcoHdExTyPHo5cHVIlCizgUaL0X1E2MjO04Qr7qsnEnqQf95dxh69L0v/ZAGORnKH4bED
+	0y38qtAdQ8jqx/ANaPHALsJNvnYmMfPIDYkDB+5Op1UEejDDbcf0Iygvz+lFAmErs994GH6Q==
+X-Received: by 2002:a05:7022:b1dd:20b0:1b5:d170:5d3a with SMTP id
+ a92af1059eb24-1b5d70641b7mr12791170c88.3.1796732666786; Tue, 08 Dec 2026
+ 04:24:26 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,89 +104,52 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207160121.679151-1-idosch@nvidia.com>
-In-Reply-To: <20261207160121.679151-1-idosch@nvidia.com>
+References: <20261207215739.3458898-1-tavip@google.com> <20261207215739.3458898-3-tavip@google.com>
+In-Reply-To: <20261207215739.3458898-3-tavip@google.com>
 From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Tue, 8 Dec 2026 04:22:53 -0800
-X-Gm-Features: Aa3M54pEDZQGoPap3EB-a6Nv4PsnvxMl2rwkoPoyLC72h5P9lOIsjchuxV4NN-A
-Message-ID: <CAAVpQUCqg_MA9k4PguWH1XGynfjwmYHVkz3M_7eWrebRNY5SXQ@mail.gmail.com>
-Subject: Re: [PATCH net] ipv6: Do not insert a route whose nexthop device left
- the netns
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	pabeni@redhat.com, edumazet@kernel.org, willemb@google.com, 
-	dsahern@kernel.org, horms@kernel.org, ozgunkultekin@gmail.com, 
-	stable@vger.kernel.org
+Date: Tue, 8 Dec 2026 04:24:14 -0800
+X-Gm-Features: Aa3M54rYWo-zxrYSs6Za7oUOuwrNNLEXbFyFoEDK7w3MDpVy0O6P3YAJVLXIhLc
+Message-ID: <CAAVpQUBnestedE4KAg+PYTxvTGU_d+Fct6cyxQBu8jjmNXTMPA@mail.gmail.com>
+Subject: Re: [PATCH net v2 2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
+	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
+	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 8:03=E2=80=AFAM Ido Schimmel <idosch@nvidia.com> wro=
-te:
+On Mon, Dec 7, 2026 at 1:57=E2=80=AFPM Octavian Purdila <tavip@google.com> =
+wrote:
 >
-> Since commit 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in
-> inet6_rtm_newroute()."), nothing prevents the nexthop device of a route
-> from being moved to another netns between the time the device is looked
-> up and the time the route is inserted into the FIB. If the route is
-> inserted after __dev_change_net_namespace() flushed the routes using the
-> device from the old netns, the route is left in the old netns pointing
-> to a device in another netns.
+> In tcp_zerocopy_receive(), when copied_seq lands in the middle of a page
+> frag (offset_frag !=3D 0), the loop breaks with zc->recv_skip_hint still
+> set to skb->len - offset, the entire remaining length of the skb.
 >
-> Such a route is never flushed, so the device reference is leaked and
-> the route's cached dsts can be used after the device's netns is freed.
-> An unprivileged user can trigger a use-after-free of the freed netns
-> from its own network namespace [1].
+> For multi-frag skbs (such as GRO or BIG TCP skbs), this overstates the
+> number of unmappable bytes: after skipping only the remainder of the
+> current frag (and any subsequent unmappable frags), the remaining full
+> page frags in the same skb are mappable. Returning skb->len - offset
+> causes callers to read() the whole skb instead of realigning to the next
+> mappable frag, and causes tcp_zc_handle_leftover() to over-copy past the
+> frag boundary when copybuf_len exceeds the remaining bytes of the frag.
 >
-> Fix by checking under the table lock that the nexthop device is still
-> listed in the netns before inserting the route. The device is unlisted
-> before the routes are flushed and both the flush and the insertion take
-> the table lock, so either the insertion sees the device as unlisted or
-> the flush sees the route. Checking dev_net(dev) is not enough as it is
-> only updated after the routes are flushed.
+> When offset_frag is non-zero, compute the remaining bytes in the current
+> frag and scan subsequent frags with find_next_mappable_frag() directly so
+> zc->recv_skip_hint covers only the bytes up to the next mappable frag,
+> avoiding a redundant skb_advance_to_frag() walk.
 >
-> Do the check in fib6_add() so that it covers all the RTNL-less callers:
-> RTM_NEWROUTE (single path and multipath), SIOCADDRT and anycast joins.
-> fib6_add() is called with BH disabled, so dev_get_by_index_rcu() can be
-> used without rcu_read_lock().
+> Discovered by code inspection while investigating low TCP receive
+> zerocopy rates with BIG TCP and copybuf enabled. Reproduced on an
+> unmodified kernel with the new tcp_zerocopy_receive selftest added in
+> this series, and tested against it and tcp_mmap.
 >
-> [1]
-> BUG: KASAN: slab-use-after-free in xfrm_lookup_with_ifid (net/xfrm/xfrm_p=
-olicy.c:3189)
-> Read of size 2 at addr ffff88811665af40 by task ip6rt_netns_uaf/155
->
-> CPU: 0 UID: 1000 PID: 155 Comm: ip6rt_netns_uaf [...]
-> Call Trace:
->  <TASK>
->  kasan_report (mm/kasan/report.c:595)
->  xfrm_lookup_with_ifid (net/xfrm/xfrm_policy.c:3189)
->  xfrm_lookup_route (net/xfrm/xfrm_policy.c:3355)
->  ip6_dst_lookup_flow (net/ipv6/ip6_output.c:1299)
->  udpv6_sendmsg (net/ipv6/udp.c:1705)
->  __sys_sendto (net/socket.c:2283)
->  [...]
->
-> Allocated by task 155:
->  copy_net_ns (net/core/net_namespace.c:571)
->  create_new_namespaces (kernel/nsproxy.c:132)
->  unshare_nsproxy_namespaces (kernel/nsproxy.c:234)
->  ksys_unshare (kernel/fork.c:3321)
->  [...]
->
-> Freed by task 59:
->  cleanup_net (net/core/net_namespace.c:722)
->  process_one_work (kernel/workqueue.c:3497)
->  worker_thread (kernel/workqueue.c:3580)
->  [...]
->
-> The buggy address belongs to the object at ffff88811665a240
->  which belongs to the cache net_namespace of size 8320
->
-> Fixes: 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in inet6_rtm=
-_newroute().")
-> Fixes: eb1ac9ff6c4a ("ipv6: anycast: Don't hold RTNL for IPV6_JOIN_ANYCAS=
-T.")
-> Cc: stable@vger.kernel.org
-> Reported-by: =C3=96zg=C3=BCn K=C3=BCltekin <ozgunkultekin@gmail.com>
-> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+> Fixes: 05255b823a61 ("tcp: add TCP_ZEROCOPY_RECEIVE support for zerocopy =
+receive")
+> Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+> Signed-off-by: Octavian Purdila <tavip@google.com>
 
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
 
