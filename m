@@ -1,114 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753341;
-	b=tdJIJvXoRO6KgCb5HkQ7EYqzVH1fIwwWMAPjE5JNMxYu4ikXkSy3/WskoFK1dGaX422l
-	 oPziWcS2XvldrURKSfNpJhxDHwSupwma9yrhWzck2KZeT/a9idfdIbC1Ky6TkSFGLwsSv
-	 HjXk91cBnRxIphJsdaBcM4odAGzJyO3f/9QPArBs+PBrjr1WtWp75ihNW3Xzxx50yRg8e
-	 CqlQdyugp9lgXtWvTYhvnW3luhc9ZOirck/cFfkvbFb/CB0TnuFcnFfHKQwkzyIWnpXCi
-	 khXIiIEiSRhaaRPgk4UtvlnU9DGN2aifk/zW/UlbXlv934jawfPsm1YKIyPvgnCLzOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753341;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer;
-	bh=bjNczVMyQpG+j9byO9MlftEDuMMwj4M+1QO3pd1mDso=;
-	b=1NlG//oXXa0hVPT572fZv0i40b6urMwnIfJLCRJSt/wRnAwbjGG/SYlOdf3rzxqo3Z73
-	 H4m9DqiiMonvcsDtGTh2RDEZYMvSRzMutP4TaY99GKWpcGCbYaJuL3jrD/p50/bzNCcHG
-	 HzX4lha+eWKmpdmBzSZ+nBTNuCqfeVJonovvE9VL25lG7wrgfcak5jdkYAgrsbD7pHBht
-	 itc/NtLHPos8UKN6ibCwWFbDADSQs/4pS757JFuJ4nMwSX0lUpHlyR6GDfN3JzGqjg6Qh
-	 l+8UXGvmx17XMUY9dTPBzJ7fW/gnS17bvFvfg8ZTVtZiN0mboRp3AMmDIhQ0T4L5TkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=dVStsIUm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npzTHtgj;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796753874;
+	b=KdlGgxd0bDLE251PzvUvx8EJNgZybOK1NiyKdOu4DaY7hr2Memt4+8EjUUJ5fEAuOIHy
+	 xlNjYAHbSs0cEzw4/ZtZz7ZotKTE4KxxErjlClW9to94ZmfpvPgbcOp8AzN+HZQb7zfSP
+	 cfO37cNFnqlqAryF8PAGZuxodRH6VZJt3PukswuRlfXtiohj4u+GlOZdsW+SyEc6JrnGf
+	 TVDPiSN791sZ8RuUZzPmAQUVyNNC3867Z5pupYgsxWJvMLNmeMyNbx9Vs8Ua5vDR8IRi6
+	 KiMsufxXMdidsQ4V0WETeroGbLyLbhJgAMM6s4NJ+J/l8jzqw0qp8smt6kVDMjZF1qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753874;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
+	b=WptmMsvbHCWLJOlr+bdnHxsJBaZRAX1M/fX2RjdkJIWFLMqC8Z+rVKJipYYqei7RCi/I
+	 AmW02rEx31rhZiZRxIshvIVkvqHO7aBoVQGecWTV9wLjBdnEYDHpEUlbIl/njhcp3HMXE
+	 CTp4rMstzH14PdrthUjSRR6Fd7kb9i9Lv8M0m6rYaHPg+TikPKAKeF22jeYor3gR6dloJ
+	 NOCnMpqJQ3TQJdHzBGrK19iiw3+WA/PlkpT08gdYUDYecsyAWDzQFCRdzvg7q8vXEtzan
+	 u28ml/Th3+KRLfwVWhvP9dCdtsQMYtP52m1u+j3X4SUAb5+J/l+Z/p9HIboj0KzwzGg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=YbxuW7lh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68748606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68748606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459F9606A68A
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 18:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459F9606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=dVStsIUm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npzTHtgj
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.stl.internal (Postfix) with ESMTP id BAD021D0029D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:09:00 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Tue, 08 Dec 2026 13:09:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796753340; x=1796839740; bh=bj
-	NczVMyQpG+j9byO9MlftEDuMMwj4M+1QO3pd1mDso=; b=dVStsIUmg+LnzmDZqq
-	zNbUSKA+SxdKPifK5XbkTAxp4g0IOaq7r73ONyL2vRoR4xrNj9OS0j0BiKOIvpaX
-	qAsxkxIzSlj0Dx0+hGC/9j8Vi6l7At7/mMRcE5C4fgrlpWY2c0J+ZUn9ixpakqlU
-	DWxmiv93/+ECpD/QWB9D6KaLtXw9ytghYBM/2JrTzDWX4vzYUk4vQhaMX57B4Y3B
-	UnEKOkpTIKDgOphwuokIE8ZggM+FrStFtly6L4bQCWA9ghRstrIe7pb2TOwNUq/+
-	MmQ4Hdv2CkgpcRPgRNfWIlFpJAF+z5+SVOugQy4X+xbxy1pUGGTqWCaqIPLyqmO9
-	gLag==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796753340; x=1796839740; bh=bjNczVMyQpG+j9byO9MlftEDuMMw
-	j4M+1QO3pd1mDso=; b=npzTHtgjY7O7ElzXGW2ACYj0QTm+yV0EgnvkPPHMOreZ
-	T7y6tYThpobBE8qY+S9ELoUSXZ58M04EreSLFdQundutxxPzz0auSNmhw3Oe1NDB
-	XgNt/RQOBuok9ConQkrPMxRohc/5TLSTdPXLZ9p7AUn3q9Wp1oAQgdQCBYblONQg
-	MIANRly0cD+aUne0KSrxEVcw7zA7fDHvBHjJP+0ObgbCVXCSe2DYS/LkM9e0z3nQ
-	4j6wUNi3xMXvOPLMv1VQxrJpv7W6eB3iVT+4OG/v0TmHGzBZpzswpWj7wyl2MmUn
-	x2gFEeIsZGG68i10gFKSmxbxsDWBAbOEqiQlL7ZhPw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796753340; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:cVWTkHqi421FVBhPL3iQ1vj0q2dT2P+rXxbOyiU6UClud79
-	NVCL508ESRtWu3YsVF48epGMAGg9qJ4J3/+y9u/Cn9OsvikLUJUINoqNwGFZHEiH
-	aBX/hpcf3s2mSgOKWGCwG7KtOK1Ov9pi5sx0330XhDmLq6qI8rG5OPv6Sq7dQI8D
-	6pfU67QmgmwD7KicXwx6Mrxin5NYmoiZ+HOEvYU+ZKNnP5xdgP/5f62ZlpEFL39a
-	3KFvlwkQMX1akMM/8N7Tr2jJsaD6RIi/zcR3LcL6G6V/KXMLOYFXs6YFKCY1FG5o
-	ejGSnpWS6GsnvQKooPceNCA6OvHIcl492SbIsGw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:u5UAPsBEdBYb5QGj6nDDeqQnBe6xHXyeLiByEQ+Xgr4=:LPqQx4PQ3jG9uHJphjrvp7yS1pqnB6fqpoBTx3yfou4=;
-X-ME-Sender: <xms:vEcYa87W06UkXNCTAT7CempvJAYmS2vpAVB_GdklkaPK1PbckTHG_g>
-    <xme:vEcYa0xwRLMhFNYiNEoUpS73jltl1YW6yxySQgqA42dn9gvHYhX2A8_xlaFvLis7d
-    YC63tUIiFq97SWrVfP0Kcn37Ait42lBpa7-1xasax3_lsWwha84CqlI>
-X-ME-Received: <xmr:vEcYazyrKuL1DQfaDWdbNGKOtlFE7ZgA9jiwA3mpSrKcaSyeYvk3K6fDeuqFn_oC60rHzKf1hWzGTOoexEo>
-X-ME-Proxy-Cause: dmFkZTGuV1btPi+IXRGB0ZgyNGnjripts5uDEXfyDVJbz1PJ8lu6AuVPQVwXEsvoZDX46R
-    XNU5AMgkSCfpooatBQKc6E/mYtlk+O531wwtE7pI2hNT486y/vFEeN7sRWmYkv6bdQ1UgB
-    kdZufiT8pn77aupX4aR6PrtiHxnlRBjrj8eP2rUhoXm+FObVPRPyin0C3cI94Af5/vNv3x
-    1z6Gptf5TcL75Edp2bdnEnWFONWdx3hIfEkDZMtNuobTKJhrIBqb6tkTLwdjPlyeYSacap
-    UJSZGs2xXuW2i7KgyKQ0dILcXsPPa1gw/rdBg2kjZEyvJ/rBmgpiy5TgbD0TvldYvhl+pE
-    Fwwoc2Az2CLnR5oL7KX9YmPd5ZfllEgxyGK9Udd9qq01ksMVa4//kzU8zm94eVlIxxCvfL
-    oyQBi8kQiCYFlJ9pfn4nXETR3lsAg645Xfx0fdGTBN/uWdZ5Fi1rlrL5ODJHK/zfnUgAaW
-    QiX1YCkzEWvguY6F8UT2rIiRsv8n9Xc/V2UlBgLEjPFwi6WnRpSEFwRfPV2GaN3tSxRUrL
-    KeiFxO5BjYfIbezgPUejJpYrJgRw4qzJE8MfPxkO12O5/MdT/2IYMRkDStrS2YV+jR9dch
-    n1+tTiub+h57xyVIYXiYY0ZUwGeiNDkZLI9bCEuBbww4p6RTuXdY8z7ZGtlA
-X-ME-Proxy: <xmx:vEcYa8z68woeYHU-s3riIRrKVxS2sXyAJPM82hjj-bh9z4XnZ264sA>
-    <xmx:vEcYa9bNWi7GxKBVij_ftSLbBYFAAQ5tCTw47vu0BiPI2afxpcFXUw>
-    <xmx:vEcYa9VB3Krd4xlIXJg8dYYAsj05fZhsT70ZICA8JYQVmLkJ1Ow0aw>
-    <xmx:vEcYa7itgl-gbE2T8DpOKe0GdpoAn-ANeccCsNiQ_waxExukl-pVxw>
-    <xmx:vEcYa4K5THEpRU5bK0iFaS6cjXvA39iWcBffgs0KIjyfDO9WRwVUgpXJ>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 13:08:59 -0500 (EST)
-From: Juanlu Herrero <juanlu@fastmail.com>
-Date: Tue, 08 Dec 2026 10:08:59 -0800
-Subject: [PATCH net-next v2] selftests: net: make iou-zcrx area size
- configurable
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=YbxuW7lh
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8I6L6u966623
+	for <netdev@vger.kernel.org>; Tue, 8 Dec 2026 10:17:53 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=/QkTXMPiXn/
+	AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=; b=YbxuW7lhbHEdoX/DMaDjlMn+5DX
+	60bYmtW1vqtyVTS9YwdjhjzkUfqalaXG7BRO4bgXlf1O/KSqtOyHSeVgllJ31hM8
+	ngvyNHPWfw2garbLUpnTA5UWzwQ7yFHOt2/xnBsymPU4Wad3glM/uLIB/86r5B10
+	Y64EuJg0YvjUQNU/C76KSk9nq3/bAmCvLkqb2hJVJHtpenz+oopfEVZN4bQrOsrk
+	PJU4MHNuF3MQJ0+y0ZUOsmA9rNArFE/y/P4vrNpkttxjMOo3C2O6d8KJddyCdPmP
+	Rv78nSae8/xQqAIzBNbM3K0bcFNYE0XvV+MCjMiKoGREtzrHIhrI1o6NGqg==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jej982avd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:17:53 -0800 (PST)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f03a137f6aso969235ad.3
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 10:17:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796753873; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gi8/bLmMdOYWeSToDRtYwF5QLBk159tYdlL+pQsyNid+zB6eIj8yiztzOIj0Ql5sSb
+         Tx5HDSzS9WBXIzXwR8elEbJk4a0gmhDeewQZ9obMJ1UTqXBivWNh0BsdDwa9RTxQKqz4
+         DZZ1f3wihZnzeDulgYj6kl92wTvy7NUR9rlulHzimBzWVUvKFjxJ+tcHoyo0jtvsbWPv
+         EF1vbtvNrLciX99Ci6Q4lKea0uKYqbLoPloLgYakwql6E1Yi06H4udhgGIKYY5XAdIgM
+         8pPZBCaqiNFZBcP8tvuAQ54v5do/oRdrb9MlqzUAV7gOeMdkWLvRgM7wvVXApb5o0MkP
+         j1EA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
+        fh=G6WSeII8kHaBmEIjbozv0lTQLt+MUbRPH73RQmROW9I=;
+        b=mSpeDrtyeoRmNXVMikvL/WO9mhqcK9CySkDLEqTbVRnIxxUc1gc5yEO8sje1MhxUX4
+         G38AggiiMzCsEpaTK2+R1Ts0OojiJYKEm8npUnGpF1RluLCqINchKA6haLQPgkqKNcgm
+         CJ+Ql5yg+IlXwq0KcP7HYco4eHgASsoLOX94RiccVfJdZ6ZuEJ28sZoeV2OINsmhOikP
+         pYrXijWON+4Bhe/olWOVPbtEllJVCYM162aczEfffFoCNiB6mK4hdUXGhWADfGw8RHkn
+         vc6yFj9MCSRCZ4FMrcHl0o8p6/qqi8CGQea4EfHUoUhW/VQ/pEEu3i75C0API3eMyG5Y
+         VHpw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753873; x=1797358673;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
+        b=bLT+DFc5i/twNnmyv/XKVSADDmW9rs1NXNLRfdwGvB4S/0skHq6LU2D2Yt0fGBBVET
+         4Y4ujcP+uAvv6Ad8eECHcICU503+3gRdQqquYWG2oyZ8aWXD34PCsX9HCkuXLZp+c91Q
+         VHcGnqnfhS7DTODTbMXRlGC2joeU4n+T++c/g+uv5XbnMfsJM0QQv06hpcYDG5ABl9B3
+         HZfh/C2YUY1oYX0aAbctBOXbKZRVehq1sm23YsY+qOWoIGr+DJ+xUf6xzmtc9oGnoU22
+         RA6T0t6wFw7m8GLfiMnF/DCjK7dGcbuYJICFI6jrCx6ciBttDT4DhDlPGAQpIFvkObLD
+         nZIw==
+X-Gm-Message-State: AB4q+uF+dzm4RsjrHQmX5vJtJ5WoUpsrI5hZuVndQ3aSn5CnkBfHLde+
+	I5GOjNIYxYbopq4u9zamZsCPtke5AWLi+gyp68yASj/OFQ1VF4oPTbIxWXZYpwnFX4ymAJzibzt
+	MBqyI9kkKIzbDS+NOlnJuVbW0AhrqP1rj7CIZ72F7RH62hhMyQohMC+FUpev+t94di9QQ0Wde4u
+	EGK1zIz0FYRhk5uwJW1h1K5EJs+UrvpMtd4o+a21vwyQ==
+X-Gm-Gg: AZFdTZc9VW1H3blO5yOr5qGvep5lr7ZJvYK78GuILiqdIZoYZDzmPtErZuxzmw7yELy
+	U9yggrCwxZz635Q9pMGMP/QJs+wf9jLMhWZsi6oJmQMhs8GjFGOxivJKHuuyq15IVitqY+KIWLt
+	fnUacMmC3EMHg7r8w0JW9ObFg6bnyxSh6ZJcOIbbNLwdCD3+Nnp7dY2sXLwjZKPD8AcnSpmgSDX
+	fsKFE+Y0eFziwM=
+X-Received: by 2002:a17:902:da4d:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f42c572479mr98035ad.30.1796753872796;
+        Tue, 08 Dec 2026 10:17:52 -0800 (PST)
+X-Received: by 2002:a17:902:da4d:b0:2ef:de2a:3bae with SMTP id
+ d9443c01a7336-2f42c572479mr97715ad.30.1796753872335; Tue, 08 Dec 2026
+ 10:17:52 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,154 +110,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-iou-zcrx-area-v2-v2-1-09bc714cdd00@fastmail.com>
-X-B4-Tracking: v=1; b=H4sIALpHGGsC/x3MQQ5AMBBA0avIrE1SkyBcRSyqBrMpmSKNxt01l
- m/xf4LAKhygLxIo3xJk9xlUFuA261dGmbOBDDUVmRZlv/BxGtEqW7wJl3pqutm0xroKcnYoLxL
- /5QCeT/QcTxjf9wN18ViLbAAAAA==
-To: netdev@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pavel Begunkov <asml.silence@gmail.com>, 
- Juanlu Herrero <juanlu@fastmail.com>
-X-Mailer: b4 0.13.0
+References: <20261103001143.246081-1-toddfreed@meta.com>
+In-Reply-To: <20261103001143.246081-1-toddfreed@meta.com>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Tue, 8 Dec 2026 10:17:41 -0800
+X-Gm-Features: Aa3M54rzYmkeAdmHqbaeZwz1p9dD_varkeRzeN4RCiaJ2HHSLRcEXKMOAUcEEnE
+Message-ID: <CADh2yMyCE98jM_wyM7yEkun3hxV2-r4+QgbWbcjwNORmj_-xtQ@mail.gmail.com>
+Subject: Re: [PATCH net v4 0/7] psp, tls: don't send offloaded contents in cleartext
+To: netdev@vger.kernel.org, toddfreed@meta.com
+Cc: linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NCBTYWx0ZWRfX2fQq/jX7nkJd
+ nsqgEFz3PYvcBa7hAniRJmfye+7vUJRVqp2BsBKmgAPUwCzfCZe1Mh2VovXXchgWZGfyPOR8KH6
+ ducm4GE0kXf4SgxbGXvUTM6VyTdesG8=
+X-Proofpoint-ORIG-GUID: 0XFk1u78zJN9zQeNTPlJInoKvHgadXup
+X-Proofpoint-GUID: 0XFk1u78zJN9zQeNTPlJInoKvHgadXup
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NCBTYWx0ZWRfX+ZVlg3pTBAim
+ AAEamv5ueItTXaRpOsBc61rVPArAq5nyrT3UICAz7Hy07zWkDVKojtEtuzlT19psXPZlE2z3aST
+ NLlJr5wBwSmbnBJq7TMZfTCyLH0dtfQYkOL1zEV8Jw3XtUyr15m5B2H3zQa0eaXF0aB3WmiCf/z
+ ewoBPIXfGl9+DLiF9EgYBw0wcp/vKOKSSQubQU+U4pNqpwGfzm6tv9QbDnszYzuBjZ1e+y4FDD1
+ B83DJ0tbNa8hIrWQhPhWWUNspJ/ZP7Y0Xj7W3ZJ7yGe/K+hZB7S09eYMHuKSysF1VSx1wKemG+X
+ u7OSWubzH+ihn7ri+Bz6PGA7UrAXUOwM6zq0Y1ZqJ7ZfLsU2BgzI2swySqbvlhgKtN4iP8ligv/
+ SD+A1p0MEkvLCeTOKBoEW21x1eBXz6HnBR8zUJPL2KrMVDPuU3yQnqsK8cTGUGFLLPnZ7wdJSAF
+ Rb4RSm2hxOYj2tqjxJQ==
+X-Authority-Analysis: v=2.4 cv=fZo4WEQF c=1 sm=1 tr=0 ts=6b1849d1 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
+ a=VwQbUJbxAAAA:8 a=Kl1t6K5uzBFtH4BB5mwA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
 
-Add an -a option for selecting the area size in pages while keeping
-8192 pages as the default. Combined with the -d option, it allows
-registration testing without running traffic.
+I see the build errors on CI with patch 6. Looks like these errors
+happen only with
+gcc 13 or newer. In any case, I've reproduced it now and will fix in
+v5, along with
+any review comments.
 
-Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
----
-Standalone v2 of the selftest option previously posted with the DMA-debug
-series.
+https://patchwork.kernel.org/series/1235064/
 
-Changes in v2:
-- submit as standalone patch on net-next.
-- Keep the CQ at least as large as the 512-entry SQ for small areas.
-- Reject missing option arguments and unknown options.
+pw-bot: cr
 
-v1: https://lore.kernel.org/r/20261110-zcrx-dma-debug-registration-v1-1-48743ea61631@fastmail.com
-
-Example registration-only run as root, with hardware GRO and TCP
-header/data split enabled and the RX queue excluded from RSS:
-
-  iou-zcrx -s -i "$IFACE" -q "$RXQ" -p 0 -a 131072 -d
-
-This exited with status 0 on ConnectX-7 (firmware 28.48.1000), using a
-7.4-based kernel and 4 KiB pages (512 MiB area).
----
- tools/testing/selftests/drivers/net/hw/iou-zcrx.c | 37 ++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 7 deletions(-)
-
-diff --git a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-index 91b025a8771e1..06a9bf8581ad6 100644
---- a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-+++ b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-@@ -1,5 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <assert.h>
-+#include <ctype.h>
- #include <errno.h>
- #include <error.h>
- #include <fcntl.h>
-@@ -59,7 +60,7 @@ struct t_io_uring_zcrx_ifq_reg {
- };
- 
- static long page_size;
--#define AREA_SIZE (8192 * page_size)
-+#define AREA_SIZE (cfg_area_pages * page_size)
- #define SEND_SIZE (512 * 4096)
- #define min(a, b) \
- 	({ \
-@@ -88,6 +89,7 @@ static int cfg_send_size = SEND_SIZE;
- static struct sockaddr_in6 cfg_addr;
- static unsigned int cfg_rx_buf_len;
- static bool cfg_dry_run;
-+static size_t cfg_area_pages = 8192;
- static int cfg_num_threads = 1;
- 
- static char *payload;
-@@ -328,6 +330,7 @@ static void *server_worker(void *arg)
- 	struct thread_ctx *ctx = arg;
- 	uint64_t tstop;
- 	int nr_conns;
-+	int ret;
- 	int i;
- 
- 	params.flags |= IORING_SETUP_COOP_TASKRUN;
-@@ -336,9 +339,12 @@ static void *server_worker(void *arg)
- 	params.flags |= IORING_SETUP_SUBMIT_ALL;
- 	params.flags |= IORING_SETUP_CQE32;
- 	params.flags |= IORING_SETUP_CQSIZE;
--	params.cq_entries = AREA_SIZE / page_size;
-+	params.flags |= IORING_SETUP_CLAMP;
-+	params.cq_entries = cfg_area_pages < 512 ? 512 : cfg_area_pages;
- 
--	io_uring_queue_init_params(512, &ctx->ring, &params);
-+	ret = io_uring_queue_init_params(512, &ctx->ring, &params);
-+	if (ret)
-+		error(1, -ret, "io_uring_queue_init_params()");
- 	setup_zcrx(ctx);
- 
- 	if (cfg_dry_run)
-@@ -574,9 +580,10 @@ static void run_client(void)
- 
- static void usage(const char *filepath)
- {
--	error(1, 0, "Usage: %s (-4|-6) (-s|-c) -h<server_ip> -p<port> "
--		    "-l<payload_size> -i<ifname> -q<rxq_id> -t<num_threads>",
--		    filepath);
-+	error(1, 0, "Usage: %s %s %s %s", filepath,
-+	      "(-s|-c) -h<server_ip> -p<port>",
-+	      "-l<payload_size> -i<ifname> -q<rxq_id>",
-+	      "-t<num_threads> [-a<pages>] [-d]");
- }
- 
- static void parse_opts(int argc, char **argv)
-@@ -594,7 +601,7 @@ static void parse_opts(int argc, char **argv)
- 		usage(argv[0]);
- 	cfg_payload_len = max_payload_len;
- 
--	while ((c = getopt(argc, argv, "sch:p:l:i:q:o:z:x:dt:")) != -1) {
-+	while ((c = getopt(argc, argv, "sch:p:l:i:q:o:z:x:a:dt:")) != -1) {
- 		switch (c) {
- 		case 's':
- 			if (cfg_client)
-@@ -632,12 +639,28 @@ static void parse_opts(int argc, char **argv)
- 		case 'x':
- 			cfg_rx_buf_len = page_size * strtoul(optarg, NULL, 0);
- 			break;
-+		case 'a': {
-+			unsigned long long area_pages;
-+			char *end;
-+
-+			errno = 0;
-+			area_pages = strtoull(optarg, &end, 0);
-+			if (!isdigit((unsigned char)optarg[0]) || errno ||
-+			    end == optarg || *end || !area_pages ||
-+			    area_pages > UINT_MAX ||
-+			    area_pages > SIZE_MAX / page_size)
-+				error(1, 0, "invalid area page count: %s", optarg);
-+			cfg_area_pages = area_pages;
-+			break;
-+		}
- 		case 'd':
- 			cfg_dry_run = true;
- 			break;
- 		case 't':
- 			cfg_num_threads = strtoul(optarg, NULL, 0);
- 			break;
-+		default:
-+			usage(argv[0]);
- 		}
- 	}
- 
-
----
-base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
-change-id: 20261207-iou-zcrx-area-v2-f5b69d070ac1
-
-Best regards,
--- 
-Juanlu Herrero
-
+-Todd
