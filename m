@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759827;
-	b=B0SwG8+HeqD640p6GT0Iew0zLbGX140IlX5YWa4nPPB9CQb9/P62XwuXJCjWBx+Tbyhd
-	 HdrjCiA6JzEixtlZYSUcSVpB0bMAYy1iSmohizwlMLid+O3YRu9/y4mGB64dPLqGHAyB3
-	 wqn0Q7PiEvrluDy1Edx8o6PXr3KPdACP5BCwx9lU/siQj+rxZnFOx7xZ9J3F4uH0+99tY
-	 Jw3wWCrYIl48KbL8HmBl0ZGXUgth3x7p3xT4Y5ReMO7vicwIGU5IHIQVKLpc1EdU8ZpRP
-	 ZFSlHuBIbB4gY9zdKFXMD3azk1VZjKRHOrI3ZII4Q6XkI8jALmhjUAJ2R4snetJqXtQ==
+	t=1796760972;
+	b=lvGPW5MaDjR1EUHsd0cwr1LSkupnQFK3Tr1DeBLdX4FOGJjxNVNq7mKaquEvnsQAdtZn
+	 IB7JA5BRU9Yra6HfwxACyMI+QtiwyWLuyS1zbdTL3S9CWlfZjUHi5NvULLi2/Qn/GiECV
+	 3ozfBSTIIuXFrFjxVrurDFixB7V0x1gfJypW1MDV39HTX/9uBtnXu5PJdUlRjgqTvJ7vk
+	 S149tscqF28wpZoiKQ+tkbOR6aJteuPy7xQC3RyCcNn6lZJgSbH2HKOkd8HriLdBm1BGQ
+	 IbpEZdMpv7rIxYRaCz2qDM00bx2dRB4ZEdipJuhEJJtWw9JrfOsymKF/s4YR+pE7rOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=R5x3kvI1nQq6oVfyZJ7SH+xn8TqEAWeozcY5+fjqrNk=;
-	b=UiFf6M0VS9/tKwrKEpHZdDuM9e7lJIi6SjBzBWUfZkhAJgALR/WyDoRIdbXBuqFO4SdA
-	 DDr52ImTBrVOMR8DSQ9tWlc7BLqUv+VkdbVQc05dLnfdkpAjMjSXAdtI+kTztn0W1mAUQ
-	 ricxS+lNjHhTLwGYRTRe3R7JGO/MleSKiDPYRD7S1ccj+S0diwS8w0Sgg/dpXy+m9xWpk
-	 W/B9fTcsbsnWWM9i7RKj2ibP92dPXNAQy3qAssDfh3lhGbECd4TUq/LUc/kbNGB6dWohl
-	 4Dnn8PV6hYQ9uTKan8nYFPQnYX9PpRP3ZsW8o1KhSQFwQJaZT4BzO2mbcsQmgVefxjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760972;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
+	b=exczVAiNtrSfDIf6bg1i6qgsFCoRKr64Fj4IyC7PMbPqLGrVuBFktiWw6+B9nkjezMhn
+	 HvIOYRYZMj9/b4kewYfbu+tMvGWZqwiQiKfiferxWJ/9OlCcZBW9SjTzGF81wQ8blSK2F
+	 BIJ6ZghXhOvmcycoNH6Jxc/PG2BeLJigVJGbMgdKeJjBVID/R1G0NwzJRIkOzSeQ+EXJS
+	 EPaqaono8vW7UwEWtjpT52Sc3hPn6M/nZPV9WZoyVx+kZ5okw/oCFYFkFWyAmvNdeIRvi
+	 UZQdg0CaTYE5NaPkm4PVC1jBy14mB1D3YE1UnPgMZrJ19Y0F5Sk9UQXeHiTGGR0in9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PgN/c68X";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95aFriV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49CF606A335;
+	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95aFriV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796760972;
+	b=EpQQ1sizPDriHjOORMuyTry6vwdSxpD8fQklqUrDoXzBtl1lLM9/QCcoVkUj+vktEKwP
+	 IpqHJf1t8Kk6MFP+uzrE/72hwxQku9Va0pdc1EQd/07OV48oFwQTVdCwYfn8WamXUPYgG
+	 6u7ZKIJjPckWr2wuv90tuAu2cOnfivPQiyDphLtJ62pS7lfpAW86yJpEfAk8QLlmi3VES
+	 8p32xX8qqNE5L6zfilAVStsiYKE9Eb6fkbCGMA86fs3cJ4DA3A1n4b92dFe0Y+QVlEKTw
+	 XtPUNsT/VGmTJGhTImlRDlzo4xV7q7uHofHidECq1kHTKYGHyZ9k2dRwAKlvt+90kaQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796760972;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
+	b=Cv1hFnlk6UnKwrmIfBXvBcCmxMwm3yxCeHUM/64K/UetklDlPA2/lt6/vu0gGdRCs0Ya
+	 xzIx2JjwE4w7wYxAeR9+Fr1iQLdm/S9YMJ4wR0OJODXpCxp+mq9ZkyK1Es34ZKzZ0RGLK
+	 JSGULViOEyigoZ/zcMgFugteLme7DHJHArVsnNC+uST0RRF0/jOQtOn/j4kxs1WZgrWqC
+	 52DpZWQNQRY/r47nC2nrdP+BFc9F2g7X44IxOuS5FtWWp73PuzRB0Im9I42THXgv4LwRH
+	 K3U8mXSsgR6LYl2hb8xhVVuAuncozyDUWd887OCasv9NrpJvtXCaQOIO+vH/J8+99Ow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD5B606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD5B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PgN/c68X
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-677d35fd1d2so251479d50.1
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:57:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759826; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fQ2QS1tlbPEr3/W5IJDU9jed3kjq+SmPBlPe8pvfAXGnkmpbRfgzDtMgbvTXEPQ9Tt
-         h6Zs8CXEkW90zxis+McWiwuPDfu1BGKg47ZLph1dr05zNVSh2wiW5Wi5nVK3yDQXNb4p
-         mLvpyn8qLeBaysrmE0+jW6C1ybrEQRClVKUekX3eIMyK8rpXiR4mh+yV45N/goOMCsh/
-         EmQMP0y62TOBEnRPA7z84OHDoMlptACmR97BNAZg9QskyCNXaOYQ4X5nzsuVDHavNoWZ
-         uGNiFXwLcKh4U2rpASvdMesW9PP++7z7zPF7VHoUKtaRDrORmMRbQYEGBd1aomkPYVR1
-         08mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=R5x3kvI1nQq6oVfyZJ7SH+xn8TqEAWeozcY5+fjqrNk=;
-        fh=a8hPYwnKe0oj4DpmqJikoCHjtvD5kZRjyWMT+Q25fcE=;
-        b=Xyklya9e3tgyhEHlQpfkYTbO32RGPTsSVzwJ4KHyc/RhIdgStv+7ElSWz8tMuolMlL
-         4LuFFIKOlSYR/QWhTOBuWKuuJ4b85Nhi/4nlKEq1VHeXuOkKycgRy1n8HKtmBeg884fF
-         Z/K+h9EX73InLK//8N+FpEdm6RAOU3fZKzwlFNAOrCorCPeKicb8AFjr+FGezq+QLu6i
-         Bb7DrVBsp9ZoFbbKsq37ncV7QYhVK1cpfwTE5wDSEV713lKCL/YrcBjos8OXT8l+7uBG
-         ZRz6zTPl3oYAlxG2APE4fK/UMV9n6jLxS+6P4fkXKL3ahRiP78PYPkC2VOAYawbdLYK1
-         KLrA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759826; x=1797364626; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R5x3kvI1nQq6oVfyZJ7SH+xn8TqEAWeozcY5+fjqrNk=;
-        b=PgN/c68XCfrhsfKLUp78CLw3nPIePNUuGNdu3PzmoBkGa4XluMbCxige2u7zumhYWr
-         zBUDWTBWlyhR+TYN8zQe6afC0DtZaQxHRDnqKC+er6VLb7evK1mZmcAMpa+WfOuN0gQe
-         gUUMfc/Di9slLpmf+x++KwLcQQjmK2YUZEo+mGDe2g25jbHTQnEh339tFcrJ6tn5RWKa
-         M3TbS4E2y4iWSIC8eghQKymisfHifbD2+zdbMA2nM3eO67nnDzDCEDUinH0zsDEZBn5B
-         b9cXQHeHAU06+AaHy+8Rmt+KyQSQDZrLlGeS1m0f8Tv/lJxsfzbHzteNNZ2DvfoQ4/5T
-         eJGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759826; x=1797364626;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R5x3kvI1nQq6oVfyZJ7SH+xn8TqEAWeozcY5+fjqrNk=;
-        b=D5DPiJj/FC8IdbJPH14WchnhbE0Xj7CyBVi25/fLiOMCxZUN+BjmxeLv53eSDMTSAQ
-         8MZHNL2UMpAQhPB62sqD1gq+KHfkm4MBzgj6Xorsml8cMxnkcJLS6vk1xj2/wIN3rEHy
-         BNqnraQ/FXZ9JgQtg9m0k/arKwprqgZT48DND6Zr0tS8kBAWUahHg6oJWy66en0hdR45
-         MjtZKSYd9313R6EC2Q232dwUvCoMLL+Ew19+gpZgOamSsXPOdSLeNHoIPwFoWQvxIyr6
-         eAGYpbaux/S4dDRD5rf+tp8CYPp2uSSBaHodUT9adMDBfRROlOC7B8odZG/rUUaZQXCG
-         YVgQ==
-X-Gm-Message-State: AB4q+uFyvKkqdVTH4r3CpdNP4Gq2ScT4tSkrOalyAQqFRgkMhi02kuW1
-	MSje8l/Qv0kb50InksUVLJZ1zcDYHXphONU591I7MdL9M+52NfrkO2T7RizM/R3uQbXHfsoNL5h
-	oEbsK4qxfZml+bMIo1tRxx6mk3+uTh1k=
-X-Gm-Gg: AZFdTZccKIX1AqhHYEdGDCIVaHplc7V9UJMlsNUTw+/nxVge86LtYErB1CYD0K3Mqtm
-	QGhCUIDODgblF0vkB+DYQ16Ac25Bjei6pjvwRvDWTD3GU/H7LnSvScCaAzyFWHmfOf+uv76zc9t
-	xCDS3FOWheisI4UgMmTsmU+GxZ3dyxCjoKsSlTsMFj5ardea5Yw/Zpt9nqD46PgOwe6JT7tOvs0
-	xy8n29badUnOcSikrZhxdazT8NHyODQEyOqpASwqM137avslLvgoBqBEIh9q9x9kORTRQ47FR26
-	4Bk3b+/ZHgVfPyoJz27ITXvp1OyVGed/Ecvkyt9r9PWUE9CwHkKrLI+EncI3vjzpMW5pqOX+ePZ
-	Xby4FfBd2INRVtgZW2Eij6eZ+ViijJBUdskfv9hMSMruIYY3+vCNJy6zcCiR115cGS/ksOTTCzq
-	+Gr4HsiBlzAe+xHxcmgRTGTIKfHNiZur7xOc+IAWk5MR7NVzljlwUOijU4I7dFVhn2hVaGVcJAk
-	z6uXiZO1kr8KHU7uU00
-X-Received: by 2002:a05:690e:11c7:b0:67b:e062:2983 with SMTP id
- 956f58d0204a3-6802da7638cmr62676d50.27.1796759825870; Tue, 08 Dec 2026
- 11:57:05 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:57:04 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 060171F00A06;
+	Tue,  8 Dec 2026 20:16:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796760972;
+	bh=R8KXDf/g+yOBsED+nkW2duH3nhGzS7QKoxe3yhZ5JWA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=a95aFriVQ4jxF2KhZTpRhJNIoRarumCyojtnsaT1Yn6oWVLsdpEI1DFmjtiayqIPM
+	 shZj8mlJVh3XN9EzlnVgPLHe9LGs7jujxdiI3RSxKp02WpU401yn8ETMUT4m7un8Cz
+	 A92K2QbCmI3t4MHFV1PQB114Pb6oDGwcPmgNV83KeXWhs1v4o0ul2IvlfzSDyxENiu
+	 D8g7xMK5xL/H1Q/y97HwwKah03Gpkf7CI/jjv0WvdpZhvvRCR7EyqNDMAkwn2M+U3U
+	 5da/enBK/klD8gy0XPvHwTYtr4rFlOjPMmDqyfJQg4gMJCsnqIKPHyC09Q8pJE5zOh
+	 thDmhtMBw13pA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 80ED75153B;
+	Tue,  8 Dec 2026 20:16:11 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Tue, 08 Dec 2026 20:16:10 +0000
+Subject: [PATCH net-next 3/4] net: bridge: switchdev: process deferred
+ events before deletion replay
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,74 +83,92 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CABOQOSUJSJHMUfSDo1nKGVfmY-x+d0bE1DdcOHMxFbgXAZOtKA@mail.gmail.com>
-References: <20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com> <CABOQOSUJSJHMUfSDo1nKGVfmY-x+d0bE1DdcOHMxFbgXAZOtKA@mail.gmail.com>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Tue, 8 Dec 2026 11:57:04 -0800
-X-Gm-Features: Aa3M54rM2TpV_fGGnz_lbbdk-XGvmrI4Wrw0Qjl_jAchCEgw39JbECaK65MBZVo
-Message-ID: <CAKb52UTMk-AeLoKq6X_djXhuOdn0sTL=aTg5oE9gTm+maRXWrg@mail.gmail.com>
-Subject: Re: [PATCH net 0/2] net: ethernet: mtk_eth_soc: fix PDMA transmit DMA bookkeeping
-To: Ho Jie Feng <hjf3108@gmail.com>
-Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stefan Roese <sr@denx.de>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-mdb-pair-v1-3-eb19e70f21de@wizle.tech>
+References: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
+In-Reply-To: <20261208-mdb-pair-v1-0-eb19e70f21de@wizle.tech>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>, 
+ bridge@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796760969; l=2311;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=sRDxAuODMf2AY1kn9QSVzDJ3eaRtGVfWX+uQsI344QQ=;
+ b=83KTvbyTSpGKZgCWl7Swtp1dKFzU4ARZ6VAY0bdJzlGTX1T5M+3t4OhYhYTmTzMN/R6yHO5rx
+ m9PZgh7aD3MB2aNLo/UOmIbNVz8gBid0gW243fuiGpDL5jugedGEMxD
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-Hi Jie Feng,
+From: Anatoliy Oleinikov <admin@wizle.tech>
 
-> I can drop this from my patch series in v2.
+When a port stops offloading the bridge, the bridge replays to it the
+deletions of the FDB, MDB and VLAN objects, and only then processes the
+deferred switchdev events. An MDB addition still in the queue then
+reaches the port after its deletion, and the port keeps the entry. This
+can happen when the port leaves a LAG that stays in the bridge; when it
+leaves the bridge itself, del_nbp() has processed the queue already.
 
-Thanks for reviewing both patches and for carrying the index reset in
-your RT3883 v1. I'll include my original PDMA TX completion index fix
-as patch 3/3 in v2 for net. Please drop it from your RT3883 v2.
+Process the deferred events before the deletions. The replays do not
+queue any themselves.
 
-Thanks,
-Gleb
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+---
+ net/bridge/br_switchdev.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
+index b9f653173..5d40d9386 100644
+--- a/net/bridge/br_switchdev.c
++++ b/net/bridge/br_switchdev.c
+@@ -819,21 +819,22 @@ static void nbp_switchdev_unsync_objs(struct net_bridge_port *p,
+ 	struct net_device *br_dev = p->br->dev;
+ 	struct net_device *dev = p->dev;
+ 
++	/* Make sure that the device leaving this bridge has seen all
++	 * relevant events before it is disassociated, and before the
++	 * deletions below, which a pending addition must not follow. In
++	 * the normal case, when the device is directly attached to the
++	 * bridge, this is covered by del_nbp(). If the association was
++	 * indirect however, e.g. via a team or bond, and the device is
++	 * leaving that intermediate device, then the bridge port remains
++	 * in place.
++	 */
++	switchdev_deferred_process();
++
+ 	br_switchdev_fdb_replay(br_dev, ctx, false, atomic_nb);
+ 
+ 	br_switchdev_mdb_replay(br_dev, dev, ctx, false, blocking_nb, NULL);
+ 
+ 	br_switchdev_vlan_replay(br_dev, ctx, false, blocking_nb, NULL);
+-
+-	/* Make sure that the device leaving this bridge has seen all
+-	 * relevant events before it is disassociated. In the normal
+-	 * case, when the device is directly attached to the bridge,
+-	 * this is covered by del_nbp(). If the association was indirect
+-	 * however, e.g. via a team or bond, and the device is leaving
+-	 * that intermediate device, then the bridge port remains in
+-	 * place.
+-	 */
+-	switchdev_deferred_process();
+ }
+ 
+ /* Let the bridge know that this port is offloaded, so that it can assign a
+
+-- 
+2.39.5
 
 
-On Tue, 08 Dec 2026 09:49:20 -0800, Jie Feng <hjf3108@gmail.com> wrote:
-> On Tue, 8 Dec 2026 at 09:46, Gleb Pesin via B4 Relay
-> <devnull+dormancygrace.gmail.com@kernel.org> wrote:
-> >
-> > PDMA packs two buffers in one TX descriptor. Keep the skb until its
-> > last descriptor completes, match each DMA mapping with its unmap call,
-> > and clear the saved lengths so ring teardown skips completed mappings.
-> > The first patch also corrects the shared mapping-error unwind, which is
-> > used by QDMA as well.
-> >
-> > These issues were identified by code inspection while developing the
-> > MT7620 port. With these two patches applied to net at 06fe740f7bec,
-> > mtk_eth_soc.o builds with W=1 and KCFLAGS=-Werror on little-endian MIPS
-> > and arm64. The standalone pair has not been run on hardware. Earlier
-> > WE826 tests covered a larger MT7620 integration tree, including active
-> > teardown with DMA API debugging. No MT7628 or QDMA hardware reproduction
-> > or DMA mapping failure injection is claimed here.
-> >
-> > Codex assisted with analysis, preparation and validation.
-> >
-> > ---
-> > Gleb Pesin (2):
-> >       net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
-> >       net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
->
-> You might want to send this in too:
-> https://github.com/dormancygrace/net-next/commit/c865cc487e7008aabd7a6616be5515b7541a657d
->
-> I can drop this from my patch series in v2.
->
-> >  drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 ++++++++++++++++++++++-------
-> >  1 file changed, 25 insertions(+), 7 deletions(-)
-> > ---
-> > base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-> > change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
-> >
-> > Best regards,
-> > --
-> > Gleb Pesin <dormancygrace@gmail.com>
-> >
-> >
