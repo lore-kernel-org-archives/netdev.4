@@ -1,65 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728721;
-	b=3xE5F9VkPxsucdvxkvYnb3qcJ/GZMZ/JuWvqQdlVBCiaNmBAuMAgK9z3Dh1kq9MfkrLV
-	 31QCmxy4gRF6cQ+lIi3d4S3TAnahresz362dx/SKPFycwhoufcoQsb80HTQK3eirN2Tlp
-	 JJJ5ZfII1cGcYERXgfktW34l30hEfmEvDQlKEgUJHzYkfe/VB9URih0n8+/ooYUEC0n3+
-	 vR37NVjLx3iYlsA5LeTq61VLr1ruIgMlVqHDNCuWHLgNOg6dClV1Q1XXDlopcscV53JNa
-	 8Ru8MyFjc4mYaeG1t1zGcer8ddoKuVHh+96gOCuB1DRy31YP3zc8RBYo+hFN57WBAzA==
+	t=1796729116;
+	b=Mzp4mxtdEmrHjtAohX4CJiTYuX6x+Lb+h03tJjXwyoDmog/33VvBAeKhLroIy16hL607
+	 UJSZi7kOuYRervNeTgMNEkrJYFd8QdpN0xcypr3jVilpgzQx8Q2KdX2LKNyYB0XNxHM4V
+	 2k+FErUUBPwzGUEB7k95GDVccecXNWJyFPce6MtedEMkWWcmfPBjv2+Xj9+7TMEyuAen5
+	 7hAEJGDsbp7PLKqvXJYixdiJXTIMTsTr0FLxkvrdlBQ/H7rbMQW8Ift3ba47A0lUg13QG
+	 Nh1tRJy0OCYSjkdZ7ja7rLww32YY4Q5I3gb3RkqTSh6t8sCmEIDL/ejB7c27JajB8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728721;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=EO/x09/K8/vFOu12ce3v9T/1WldvPh9s75vDWWGCwsE=;
-	b=R/oNtTk9TDi+OEtAqiU87C88IPHFXmaBiPbp242jpuU5rBYE95nJWFWPCYV/OOeIn4S3
-	 Ds4qU07VHLDxW7njQTza4+E6XlN9neIAirSQZ/etg+3XD9HHCFJBepsy3394s4se0DVdZ
-	 pRNmkD9u8bg4Lq2HgDhcQhuGZsUUTc9ZLUkpeSCDpNGWovyKBAMUyGpT4AhLoMYQnTg8R
-	 ukuTcllFBprRWCU+xKWRA7sFBBaJVxtcJXl5NaR7sD11KO4RAWkbHTablWIqa4jRV7ZYg
-	 ZJmKtT4JVI72KEH3SihZpFYfjBe6GuyfkmbxKh4u1fiSFh4tOBC5s+clbwyQoqowehg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+	b=dG3Fwgl23QrrFOSZJtMtNHt2ekjHLQriuikcLltJcfild0wDjcgjmle7A28pCd6OtEAC
+	 h/Stz4e/nGWyXuORSXWNyioSuS1/4lLWoc4CN4AI3VYxGgD0THpg9YpA508i1FFfMgotq
+	 PvHPki54K2V5Pvee29S/IVOz7ZbCiFIE2SzNTXvcjYaEq7hpFVembhMrVSbVt6lVpPFnS
+	 p9BtCNf6REmvpo1XmpSHel9Kb3LbY/vTLspirt4k3UzDpYFIkKcJIQDNugMVrKV5nQiZM
+	 LlyonzSNBExdd6pprnOaPSbI9upoIxVJCTCvObF2iScpqFRop9u5Af4myB4cWWZRdvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NPISYfy9;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7F71606A31D;
-	Tue,  8 Dec 2026 11:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F71606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF292606A339
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 11:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF292606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NPISYfy9
-Received: by linux.microsoft.com (Postfix, from userid 1231)
-	id E87FF20B717A; Tue,  8 Dec 2026 03:18:37 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E87FF20B717A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796728717;
-	bh=EO/x09/K8/vFOu12ce3v9T/1WldvPh9s75vDWWGCwsE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=NPISYfy9ub385JFLDFMP4TV00hqDrL6WlPi0Lbjs7f+7TDIpbLdTKJJaS6vhU+/Fk
-	 rAuzGjyQzBA8TEM1e8HyRwaKH22tWdV1Px4FKv/FYeX1hfWKBei4XWBt8xwv28T8YK
-	 ukQwqxCyrDYKIWE7PZOlS9mvaz31Wc9X0GhKCOv8=
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-To: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	linux-hyperv@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=Px3hZho2
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce12f7fb764so284763a12.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 03:25:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796729115; x=1797333915; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+        b=Px3hZho24fGQoElxgBU9IqU17s5lsRx2de2CxvZ15EZaecoaodtK2k24Gn9zBxo3Lt
+         NPnpqzvYOoDMweuNrmtl3F375G2seeLnGuMGylv4bC7P1ijPQZLOUUEpgFXxqDX7Wrkl
+         S9FMvIZr4sUmtcCh/+DAO2RjHFNNIguyBlPlo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796729115; x=1797333915;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lh9zEa5J7F2oU+Lh5n7UXOah/3SPq9PTsWb2RfIKxck=;
+        b=DhO7WmcZhvbveYrHssLHEC8IRW9vK1DxkRleH0Z6O7kiRK/0Eouz6rN1w6P+8dO84g
+         r5yrKyNK3bGyLyttX+xOiRwgQAaMxJjqT5k1nJiTvyhOdWYdjtjiqAvC+iA/F0A3VgO+
+         qbC1lUL0aT9e+qYKOSSrQ9h3CwvgJqxwDWRPfcOj3sqns55xKNzw22g8AuVAec++liCT
+         5f8vqmkZ+IeeBQishDGATZTkhx64V6PzCjVL/M1zaRJ7htOVpCiTfTgz3vlSTrIXKWcO
+         A7PelAAgjaRZcbNN1MOo10YElBtXV/ZI+NR7ijPYwl4X/C1G1q2Rg2WaxuDoY3CdO0mx
+         6L9w==
+X-Forwarded-Encrypted: i=1; AL+hErGq8lDzIfbfZZ1FPUk/gM7A6YcmLJ31hB515ycSCPiMi+RB90JhuHBDlosl3kATVEG1jEEDWM8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHL5nLL4LU7wvnIatSxYCQLpsS6pOxf1rkLJ8MhBPWsmFRtWheB
+	l5YxX+ctLETggwTbJMVTQM1dQtR7vxpIli88vjsIKdzdkNAZgpgY6Q6+LTH0ue/pGSo=
+X-Gm-Gg: AZFdTZeqTnuDBBQu441mMDUwQTVP9XsDutjAbXcnmEh+ioSmtA2yS/yxN4ksg334kdl
+	599spUi28pDCW7Ri5u8KmC6NXyNXCddCqd2fNtdpZDzi7FgPRFK3BKLfMnoeQeNdqq1gKkijmkj
+	Om3A5qSWUkZEskKz5uFtUht01Gu32pKWrRArdxznZ8Zuf2l7dVKwoa8VkbJViEkpbiMeiu/3m8M
+	V4bGaH8FC+58Asj3nUPaRCp+xPSyXs+lpma8c99vrJGEMuiqNdxKUHLtzNaKThJaV/yUiOaVZkN
+	ZbHMeE+ij2uiVowupdA+bRnDIWW5P1E5gre/qRswgnZCKB4pcO4F72hKRcefgyIYJu960d9/+m1
+	HtJzLMJjz8ssEY6RPSn1FelE7zf9MQLdjrAnkoHCMo0HwGFjlIHyMTHb29ApWdmfySBEIbZ7C2E
+	INRAijAzrS+135WtqRCOARpESWctvgvurfUT/of6PqX2/FLbsu4/AFip3NIrrAAl8u33VgexnWl
+	WDYjrJMeMDgKwLVmYrwNpnI5w3SSbP2iILz4bnD/+FGfv9kQXiyOGxFXPx0+McvP321c84SxPmn
+	cdZi4JZ7VBaH/kvrva9nFFgzPJ8NiIwHffeDHvFSoFpORvGw/bo05L1ZeTDiBvun3RNAVERjQhK
+	yIS39wAvyD7zcLAE+vYg+iWMsSVa2RiELxkqfvBifREivj8V5ZkgM8o21SvidmJYPQ95yOY9Kjx
+	yPiobwhsAqog==
+X-Received: by 2002:a17:90b:4990:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b5e06ecf3emr11111812a91.58.1796729115111;
+        Tue, 08 Dec 2026 03:25:15 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd2066asm3967827a91.7.2026.12.08.03.25.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:25:14 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
 	netdev@vger.kernel.org,
-	gargaditya@microsoft.com,
-	gargaditya@linux.microsoft.com,
-	ssengar@linux.microsoft.com
-Cc: Amir Boussejra <amir@boussejra.com>
-Subject: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table across device recreation
-Date: Tue,  8 Dec 2026 03:18:06 -0800
-Message-ID: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	stable@vger.kernel.org
+Subject: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN IE
+Date: Tue,  8 Dec 2026 16:55:10 +0530
+Message-Id: <20261208112510.4039322-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,251 +98,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Changing the MTU, channel count or ring sizes, as well as suspend/resume,
-recreates the RNDIS device and frees the RSS indirection table. The
-replacement is zeroed, but the user-configured flag survives and prevents
-default initialization, directing all RX traffic to queue 0.
+ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes for the mesh
+setup IEs once, but two helpers copy from them: mesh_add_rsn_ie() copies
+the RSN IE and mesh_add_vendor_ies() copies everything from the first
+vendor IE onward.  If the RSN IE comes after a vendor IE, both copy it.
 
-Save the custom table before teardown and restore it after host queue
-negotiation if its size and queue indices remain valid. Otherwise use
-defaults and report the lost configuration only after attachment succeeds.
-Preserve the cached RSS key across successful recreation.
+The RSN IE is also copied twice when NL80211_MESH_SETUP_IE is longer
+than 255 bytes, because ifmsh->ie_len is a u8.  If the truncated length
+ends inside an element, ieee80211_ie_split_vendor() returns a position
+past it, the u8 offset in mesh_add_vendor_ies() wraps (256 becomes 0)
+and the whole blob is copied again.  With a 511-byte blob that starts
+with the RSN IE:
 
-If subchannel setup or RSS programming fails, keep the device usable but
-clear the active table and key caches and report the custom table lost
-after attachment succeeds. This prevents nonzero netlink retries from
-being skipped because they match settings that were not restored.
+  BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon
+  Write of size 479 at addr ffff8880203ac07b by task poc/9462
+   __asan_memcpy (mm/kasan/shadow.c:106)
+   ieee80211_mesh_build_beacon (net/mac80211/mesh.c:1110)
+   ieee80211_start_mesh (net/mac80211/mesh.c:1187)
+   ieee80211_join_mesh (net/mac80211/cfg.c:3636)
+   __cfg80211_join_mesh (net/wireless/mesh.c:214)
+   nl80211_join_mesh (net/wireless/nl80211.c:15923)
 
-Also free the saved device information if detach fails during suspend,
-releasing the RSS snapshot and any retained BPF program reference.
+Store the length and the offsets derived from it as size_t, as struct
+mesh_setup does, and only look for the RSN IE before the first vendor
+IE.  Peering frames are built by the same two helpers and get the same
+fix.
 
-Use GFP_KERNEL for the saved device information and RSS table allocations,
-as all callers run in sleepable context.
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
 
-The lost-table notification uses ethtool_rxfh_indir_lost(), introduced by
-commit 0475f9e779b456 ("ethtool: Track user-provided RSS indirection table
-size").
-Backports to trees without that commit must adapt the user-configured
-state handling to the older IFF_RXFH_CONFIGURED mechanism.
-
-Fixes: 4cab498f33f7 ("hv_netvsc: Allocate rx indirection table size dynamically")
-Reported-by: Amir Boussejra <amir@boussejra.com>
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-Signed-off-by: Aditya Garg <gargaditya@linux.microsoft.com>
+Fixes: 2b5e19677592 ("mac80211: cache mesh beacon")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
-Changes in v3:
-- Clear the cached RSS hash key in rndis_filter_device_add()'s single-channel
-  fallback, matching the subchannel failure path in netvsc_attach().
-- Log guidance to reconfigure both the RSS hash key and indirection table
-  after RSS restoration failure or fallback with an RSS table.
-- Update commit message.
+v3: fold in "wifi: mac80211: store the mesh IE blob's length without
+truncating it", so this no longer depends on it, and drop the clamp
+(Sashiko review).  New subject.
+v2: https://lore.kernel.org/r/20261125043805.883952-1-piyus@iiitd.ac.in/
+Tested with KASAN on d70570cf8003 (mac80211 as in mainline c3500c5ef648):
+two 511-byte layouts and one with the RSN IE after a vendor IE wrote past
+the beacon in 9 of 9 runs before, v2 in 6 of 6 of the 511-byte ones, this
+patch in 0 of 9; a control ran clean on all three.
 
-Changes in v2:
-- Use GFP_KERNEL for the RSS table snapshot and the existing device-info
-  allocation.
-- Update the commit message to cover all recreation triggers, failed-suspend
-  cleanup, and the lost-table notification dependency for older backports.
+ net/mac80211/ieee80211_i.h |  2 +-
+ net/mac80211/mesh.c        | 12 ++++++++----
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-v2: https://lore.kernel.org/all/20261203071129.396360-1-gargaditya@linux.microsoft.com/
-v1: https://lore.kernel.org/all/20261125065620.1604647-1-gargaditya@linux.microsoft.com/
-
- drivers/net/hyperv/hyperv_net.h   |  2 ++
- drivers/net/hyperv/netvsc_drv.c   | 46 ++++++++++++++++++++++++++++++-
- drivers/net/hyperv/rndis_filter.c | 37 +++++++++++++++++++------
- 3 files changed, 75 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index 4841367fdab2..aef30cb52010 100644
---- a/drivers/net/hyperv/hyperv_net.h
-+++ b/drivers/net/hyperv/hyperv_net.h
-@@ -182,6 +182,8 @@ struct netvsc_device_info {
- 	struct bpf_prog *bprog;
- 
- 	u8 rss_key[NETVSC_HASH_KEYLEN];
-+	u16 *rss_indir_table;
-+	u32 rss_indir_size;
- };
- 
- enum rndis_device_state {
-diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index 1d43c73fd73f..d2a1a38bd744 100644
---- a/drivers/net/hyperv/netvsc_drv.c
-+++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -928,10 +928,11 @@ static void netvsc_get_channels(struct net_device *net,
- static
- struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
+diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
+index 7a64aef6890d..e0f1bc0a618f 100644
+--- a/net/mac80211/ieee80211_i.h
++++ b/net/mac80211/ieee80211_i.h
+@@ -826,7 +826,7 @@ struct ieee80211_if_mesh {
+ 	int num_gates;
+ 	struct beacon_data __rcu *beacon;
+ 	const u8 *ie;
+-	u8 ie_len;
++	size_t ie_len;
+ 	enum {
+ 		IEEE80211_MESH_SEC_NONE = 0x0,
+ 		IEEE80211_MESH_SEC_AUTHED = 0x1,
+diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+index 8f8814125375..5259c27567a9 100644
+--- a/net/mac80211/mesh.c
++++ b/net/mac80211/mesh.c
+@@ -354,7 +354,7 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+ 			struct sk_buff *skb)
  {
-+	struct net_device_context *ndc;
- 	struct netvsc_device_info *dev_info;
- 	struct bpf_prog *prog;
+ 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+-	u8 offset, len;
++	size_t offset, len;
+ 	const u8 *data;
  
--	dev_info = kzalloc_obj(*dev_info, GFP_ATOMIC);
-+	dev_info = kzalloc_obj(*dev_info);
+ 	if (!ifmsh->ie || !ifmsh->ie_len)
+@@ -377,14 +377,18 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+ int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_buff *skb)
+ {
+ 	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+-	u8 len = 0;
++	size_t prefix, len;
+ 	const u8 *data;
  
- 	if (!dev_info)
- 		return NULL;
-@@ -939,6 +940,21 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
- 	if (nvdev) {
- 		ASSERT_RTNL();
+ 	if (!ifmsh->ie || !ifmsh->ie_len)
+ 		return 0;
  
-+		ndc = netdev_priv(nvdev->extension->ndev);
-+		if (netif_is_rxfh_configured(nvdev->extension->ndev) &&
-+		    ndc->rx_table_sz) {
-+			dev_info->rss_indir_table =
-+				kmemdup(ndc->rx_table,
-+					ndc->rx_table_sz * sizeof(*ndc->rx_table),
-+					GFP_KERNEL);
-+			if (!dev_info->rss_indir_table) {
-+				kfree(dev_info);
-+				return NULL;
-+			}
-+
-+			dev_info->rss_indir_size = ndc->rx_table_sz;
-+		}
-+
- 		dev_info->num_chn = nvdev->num_chn;
- 		dev_info->send_sections = nvdev->send_section_cnt;
- 		dev_info->send_section_size = nvdev->send_section_size;
-@@ -973,6 +989,7 @@ static void netvsc_devinfo_put(struct netvsc_device_info *dev_info)
- 		bpf_prog_put(dev_info->bprog);
- 	}
+-	/* find RSN IE */
+-	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
++	/*
++	 * Only search before the first vendor IE: mesh_add_vendor_ies()
++	 * copies everything from that point onward.
++	 */
++	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
++	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+ 	if (!data)
+ 		return 0;
  
-+	kfree(dev_info->rss_indir_table);
- 	kfree(dev_info);
- }
- 
-@@ -1023,6 +1040,7 @@ static int netvsc_attach(struct net_device *ndev,
- 	struct netvsc_device *nvdev;
- 	struct rndis_device *rdev;
- 	struct bpf_prog *prog;
-+	bool rss_failed = false;
- 	int ret = 0;
- 
- 	nvdev = rndis_filter_device_add(hdev, dev_info);
-@@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
- 		if (ret) {
- 			nvdev->max_chn = 1;
- 			nvdev->num_chn = 1;
-+		} else {
-+			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-+		}
-+
-+		if (ret) {
-+			netdev_err(ndev,
-+				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
-+				   ret);
-+			/* Do not report the saved parameters as restored. */
-+			memset(ndev_ctx->rx_table, 0,
-+			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-+			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-+			rss_failed = true;
- 		}
- 	}
- 
-@@ -1066,6 +1097,14 @@ static int netvsc_attach(struct net_device *ndev,
- 			netif_carrier_on(ndev);
- 	}
- 
-+	/* Check whether the custom RSS table was lost and notify ethtool. */
-+	if (netif_is_rxfh_configured(ndev) &&
-+	    (rss_failed || !ndev_ctx->rx_table_sz ||
-+	     ndev_ctx->rx_table_sz != dev_info->rss_indir_size ||
-+	     memcmp(ndev_ctx->rx_table, dev_info->rss_indir_table,
-+		    dev_info->rss_indir_size * sizeof(*ndev_ctx->rx_table))))
-+		ethtool_rxfh_indir_lost(ndev);
-+
- 	return 0;
- 
- err2:
-@@ -2719,6 +2758,11 @@ static int netvsc_suspend(struct hv_device *dev)
- 		goto out;
- 	}
- 	ret = netvsc_detach(net, nvdev);
-+	if (ret) {
-+		netvsc_devinfo_put(ndev_ctx->saved_netvsc_dev_info);
-+		ndev_ctx->saved_netvsc_dev_info = NULL;
-+	}
-+
- out:
- 	rtnl_unlock();
- 
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index 962251327506..ea1e02f942fb 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1290,6 +1290,7 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hv_dev = ndev_ctx->device_ctx;
- 	struct rndis_device *rdev = nvdev->extension;
-+	bool restore_rss_table;
- 	int i, ret;
- 
- 	ASSERT_RTNL();
-@@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
- 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
- 
--	/* ignore failures from setting rss parameters, still have channels */
--	if (dev_info)
--		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
--	else
-+	if (dev_info) {
-+		/* Validate the whole saved table against the granted channels. */
-+		restore_rss_table = netif_is_rxfh_configured(ndev) &&
-+				    dev_info->rss_indir_size == ndev_ctx->rx_table_sz;
-+		for (i = 0; restore_rss_table && i < ndev_ctx->rx_table_sz; i++)
-+			if (dev_info->rss_indir_table[i] >= nvdev->num_chn)
-+				restore_rss_table = false;
-+
-+		/* Restore the saved table if valid, otherwise use defaults. */
-+		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
-+			ndev_ctx->rx_table[i] = restore_rss_table ?
-+				dev_info->rss_indir_table[i] :
-+				ethtool_rxfh_indir_default(i, nvdev->num_chn);
-+	} else {
-+		/* Set initial RSS parameters; ignore failures to keep the channels. */
- 		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
-+	}
- 
- 	netif_set_real_num_tx_queues(ndev, nvdev->num_chn);
- 	netif_set_real_num_rx_queues(ndev, nvdev->num_chn);
-@@ -1500,6 +1513,8 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
- 
- 	net_device->extension = rndis_device;
- 	rndis_device->ndev = net;
-+	memcpy(rndis_device->rss_key, device_info->rss_key,
-+	       NETVSC_HASH_KEYLEN);
- 
- 	/* Send the rndis initialization message */
- 	ret = rndis_filter_init_device(rndis_device, net_device);
-@@ -1570,11 +1585,8 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
- 	/* We will use the given number of channels if available. */
- 	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
- 
--	if (!netif_is_rxfh_configured(net)) {
--		for (i = 0; i < ndc->rx_table_sz; i++)
--			ndc->rx_table[i] = ethtool_rxfh_indir_default(
--						i, net_device->num_chn);
--	}
-+	for (i = 0; i < ndc->rx_table_sz; i++)
-+		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
- 
- 	atomic_set(&net_device->open_chn, 1);
- 	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
-@@ -1598,6 +1610,13 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
- 	/* setting up multiple channels failed */
- 	net_device->max_chn = 1;
- 	net_device->num_chn = 1;
-+	if (ndc->rx_table_sz)
-+		memset(ndc->rx_table, 0,
-+		       ndc->rx_table_sz * sizeof(*ndc->rx_table));
-+	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-+	if (ndc->rx_table_sz || device_info->rss_indir_size)
-+		netdev_warn(net,
-+			    "RSS unavailable; reconfigure both RSS hash key and indirection table when available.\n");
- 	return net_device;
- 
- err_dev_remv:
 -- 
-2.43.0
+2.34.1
 
