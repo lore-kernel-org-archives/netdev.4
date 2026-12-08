@@ -1,74 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796714665;
-	b=wm92B0l1B4AQggR5u0JubGyQAEaYbqRuvHXVuD7xUAKyVAB059HoIOVwQFBbcM8vv34g
-	 QCkUYyoYOsIIvYHtHT/nBtMIRKETiW5vcq0nwSQUHB3whYgQ3GO3dE3CaqkMclCWm/gGq
-	 bZavB2InEzNuhnsLmgxIxDrf5AGg+0FnQfRHmrQaZbkix5nYwTiJAfhaB3jHQ7upn0tie
-	 SbSJF3dBs4EDV602qNWCM/HI7tXCvn0c5pxM6y1gXPpct5KT6FN4L7YmBg2MCgG7kuh1B
-	 k5FiBMOC21dmd8CU348WhyY+1n5e6Dwwn8oL0+03dN2hXJ58SdCcwhlgGCvFt/VQtXQ==
+	b=yTe9/gtyv2Eouxbi45UrbmMPbpYXxPO1GC0TJtn5r7c1FlzoCQX2rC5dYE3IV46tCP5h
+	 2JFk1QFXqxgeCJyv2KOIljA7Pw4VNAYhaux0GKKrk5ssgiuHGii4JpTRmrEEa62FPTtdX
+	 us/L6pAsuFX4hNx+XI31mLCof6v/MHo7isb25yUSylOpFBw4R9IRequJoLTo4n3SnRJQ3
+	 8jDlVDJ4spirxZ4+HXXTk8vmzzYF6lAI6Kb9pQ1aTZHioqYPX0rrGsLSIN3O7QBMj1zVq
+	 qT66okmWd+BplODhba1KOYwnv+dXGaAG6DCaUD+W+KH4z+rcxPKpLij/OV35HHv0j2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796714665;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=a7Jve9C8/O1vTIfASqeT30zclpXgCGd4V/eXKQWEZwc=;
-	b=fPKhnIDmQSh4Kc1xFMShp02NidwTS9WeGmK/LoYtmae3lGVMadvhejE/ZSgFJ2Gw5A2t
-	 0epmDMUu6u/W+UemODxL2iGjqm+LLzc0gE6ZhALmmhrsvptbIkF7tUEXKyonuw6Iiuvy6
-	 uWtLMERxt/VlDpDr4d3WC+hfadogyn6q3EfiZdNu4mP/uoRxWT/oXY0FMy5a8NwXWwfkH
-	 OMlJ/o9oxOFsxogCWGvJKi6tN50j/cO/ZWQzVGZWeda7mdtj3tIWa8V/kBJSRit3+m4Z/
-	 L/3RCfvHs7ljOJFEkcuulsW5fWQknJFNu+zRlCvtyeh+Y+VX4/IaGsr1UdNXr1Dri1w==
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=/AxYyD3RV2kUHCf6jvbLhAiHOWnXGZv3n4Pc83KUM/I=;
+	b=mpGHTd6Ayz3IOvQ4WXVGP/ruozF0p2lHQExJacD5/egXgcu93ZQxZFbtatFH/UR+etke
+	 Ww7eT156B2PqKNJwFOuv17ITP78L0iFZIJHaoZN9sMNRBY27U3uhMt20fjbgQPzsXAyOr
+	 QqYijSNwtStPgdKAcXqWzZbuuJwGRssyitzsxgmq9IA10FZOUj4tD7AWH3wNoGqTnTseE
+	 wdnLZTTRGm7DSgiEqHgEhTXZHs8Gc+YINKGKdhwWED4GgtaehTJS3Qo7cMJMTWdpctAOy
+	 L/NQ73qtMPqWZ444t3dMXJJolaBRmmAm9vXdiknHzwOtB3M9woItqSGL/u/lz6LKRVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=w2p183iF;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=YbuYTV8z;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F84F60A3816;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7F960A3815;
 	Tue,  8 Dec 2026 07:24:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F84F60A3816
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7F960A3815
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=w2p183iF
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B87NkQzA1635380, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=YbuYTV8z
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B87NmSwA1635401, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796714626; bh=a7Jve9C8/O1vTIfASqeT30zclpXgCGd4V/eXKQWEZwc=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=w2p183iFzXoCuTHzIZYHbOE/Ds/hIvIWYpzpbBHXVBFbXYGyensX0YyD5m4ioztc9
-	 2lIP+zzYQ6Wy5tYFy5qpK/en6RWXpf44ldzUJlBIVEU5BKATvVXY6ea4umMluwKB89
-	 YvghtPrFlvsbcsJTrlJQqpUbV/AWaoMm1kVduXO6AITsRdi6jBRRqnZnLHbIRLTXyE
-	 tBSSmgh86G++7ur7/jrO7vwrMNMiCrre6FrBqyvprXvNUfJIuwrq7qJ850p+bZFazL
-	 1sGHUbke8jf03LHMLCo8W95jrW5Q++/i35xC0oWYm0VOA7LkNTv8CSfxqBYKIFYkyI
-	 FpFMhbI9dZGZg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B87NkQzA1635380
+	t=1796714628; bh=/AxYyD3RV2kUHCf6jvbLhAiHOWnXGZv3n4Pc83KUM/I=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=YbuYTV8z/r39RBe6XDcJfYfrk+BqfvONLYmAS4wRTUNVejtoHc9PGYkfDeW/3nwlO
+	 f6HVc3B9uqciD0BILN+Q6O57wjeP3ny0UsoOgMlP8NEh5BpF+p/Qnaoq/oyyNVLbSw
+	 cNzuf3BI7cdk9gXB4RO+5mMNMrgIL2KFryxa9bSDczcUgc8fnpcjWoCPmWWwjBebdj
+	 x6EoB3XKd+tEy05S4X+xI8gCU62KO0lyInKmJPymY7w9TR1I3e2kfwUZaHdkh6khet
+	 s2O7zQb1WGD9uWxyUfjHXoCU58+fRZalzmommQZ9Qu2OhDrrkMACGCDNpBbEs6ThzV
+	 k5FybXWmOf5FQ==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B87NmSwA1635401
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 8 Dec 2026 15:23:46 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 15:23:46 +0800
+	Tue, 8 Dec 2026 15:23:48 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 8 Dec 2026 15:23:45 +0800
+ 15.2.2562.56; Tue, 8 Dec 2026 15:23:47 +0800
 Received: from fc44.realtek.com.tw (172.22.241.7) by
  RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 8 Dec 2026 15:23:45 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 8 Dec 2026 15:23:47 +0800
 From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 To: <davem@davemloft.net>, <kuba@kernel.org>
 CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v11 00/12] r8152: refactor and extend RTL8157/8159 support
-Date: Tue, 8 Dec 2026 15:23:31 +0800
-Message-ID: <20261208072343.2411-1-nic_swsd@realtek.com>
+Subject: [PATCH net-next v11 11/12] r8152: add TGPHY register access for RTL8157 and RTL8159
+Date: Tue, 8 Dec 2026 15:23:42 +0800
+Message-ID: <20261208072343.2411-12-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208072343.2411-1-nic_swsd@realtek.com>
+References: <20261208072343.2411-1-nic_swsd@realtek.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,325 +79,1247 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-RTL8157 and RTL8159 have different init, enable, up/down, hw_phy_cfg,
-and PHY access sequences from RTL8156. This series first fixes the
-up/down, unload, change_mtu and flow control settings that these chips
-shared with RTL8156 but need to be different, then separates the shared
-callbacks by chip generation and adds the missing RTL8157/RTL8159
-functionality: TGPHY register access via phy_read/phy_write pointers in
-struct rtl_ops, and UPS support via r8157_ups_en().
+RTL8157 and RTL8159 have a TGPHY command channel
+(USB_TGPHY_ADDR/DATA/CMD) for PHY registers that needs no OCP base
+switching.  Use it for these chips; older chips keep the OCP path.
 
-v11:
-- Patch #11:
-  - set_carrier() no longer retries when the BMSR read fails; v10's
-    retry is removed. A busy bit that stays set for the whole poll
-    means the hardware is in error, so a retry would only time out
-    again. The interrupt transfer reports the link state on every
-    completion, so a later one sets RTL8152_LINK_CHG again if the
-    carrier is still out of step.
-  - Document that a dropped write inside an SRAM stream is not
-    detected, and that rtl8152_apply_firmware() ignores the errno of
-    rtl_pre_ram_code(). Both are left to a follow-up series.
-  - Shorten and clean up the commit message.
+Route ocp_reg_read()/ocp_reg_write() through new rtl_ops.phy_read and
+phy_write hooks, set per chip.
 
-v10:
-- Patch #8:
-  - Reword the commit message: an unknown package or a failed read of
-    the package register yields RTL_VER_UNKNOWN, which rtl8152_probe()
-    and the configuration selector reject with -ENODEV, so a chip whose
-    package cannot be identified no longer binds to r8152.  Explain why
-    skipping only the firmware is not enough, and that the package
-    register is read independently by the configuration selector,
-    rtl8152_probe() and r8153_ecm_probe().
-  - Log an unknown package with dev_err() instead of dev_info(), as the
-    device is rejected.
+Unlike the OCP path, a TGPHY access can fail: the busy bit can time
+out, or the device can be gone.  The access is then abandoned and
+returns an errno, -ENODEV once the device is marked inaccessible.  A
+timeout is logged ratelimited and does not mark the device
+inaccessible, as for the ADV command channel.  A transfer that fails
+without marking it (-ENOMEM, or an unplug the USB core has not reported
+yet) is not detected, as in the OCP accessors.
 
-- Patch #10: fix the indentation of EN_ALDPS_PLLOFF.
+As with the ADV channel, a write only waits for the busy bit before
+posting, so success means the command was issued, not completed.  A
+write that never completes is reported by the next TGPHY access.
 
-- Patch #11:
-  - Document in the commit message that a TGPHY access returns -ENODEV
-    only when the device is marked inaccessible, so a failure that does
-    not mark it (-ENOMEM, an unplug not yet reported by the USB core)
-    is not detected, as in the OCP accessors.
-  - Document that a TGPHY write only waits for the busy bit before it
-    posts the command, so success means the command was issued.
-  - Document the effect of read_mii_word() returning 0 on a failed read
-    on mii_nway_restart(), rtl_ethtool_set_eee() and
-    mii_ethtool_get_link_ksettings(), and that -ENODEV is returned only
-    when the device is already inaccessible on entry.
-  - Document the control-flow changes on the older chips: the 0xd068
-    read in r8156_hw_phy_cfg(), the BMCR read in
-    rtl8152_set_pauseparam(), and the errno of rtl_pre_ram_code() and
-    the PATCH_REQUEST release in rtl_phy_patch_request().
-  - In rtl8152_set_speed(), keep waiting for BMCR_RESET to clear when a
-    read fails, as r8153_phy_status() does, and stop early only when the
-    device is inaccessible.
-  - set_carrier() sets RTL8152_LINK_CHG again and retries after 100 ms
-    when the BMSR read fails, so that a link change is not lost.  The
-    retry is skipped when the device is inaccessible.
-  - Remove inline from r8152_mdio_write().
+The PHY accessors and the helpers built on them therefore return int,
+and the callers where a failure would be taken for register content or
+for success now act on it:
 
-- Patch #12:
-  - Explain in the commit message why USB_FW_USB_VER is cleared in the
-    r8157_ups_en() disable path: a power cut clears the PLA firmware
-    version but not the USB one, while the USB patch is lost.
-  - Fix the indentation of USB_FW_USB_VER.
+- rtl8152_set_pauseparam(), rtl8152_set_speed(), SIOCGMIIREG/
+  SIOCSMIIREG, r8153_get_eee() and r8152_mdio_read() propagate the
+  error, as does rtl8152_get_link_ksettings() for the 10GBT registers.
+  rtl8152_get_pauseparam() reports no flow control when a read fails.
+- read_mii_word() reports a failed read as 0, because the MII library
+  takes the return value for register content.  An errno would look
+  like a BMCR with autonegotiation enabled, and mii_nway_restart()
+  would write it back; with 0 it returns without writing.  -ENODEV is
+  returned only when the device is already inaccessible on entry.  The
+  other MII library callers see the 0 as content too: mii_nway_restart()
+  fails with -EINVAL, and rtl8152_get_link_ksettings() reports
+  autonegotiation off and an unknown speed unless the 10GBT reads fail
+  as well.
+- rtl8152_set_speed() updates the cached state only once the final
+  BMCR write succeeds, and keeps a pending PHY reset if it fails.
+  Registers written before a failure are not rolled back, as that
+  needs further accesses that can fail too, so the advertisement may
+  stay partly updated until the next successful set_speed().  A failed
+  read while waiting for the PHY reset keeps the wait going, as in
+  r8153_phy_status(), and only an inaccessible device ends it.
+- set_carrier() keeps the current link state when the BMSR read fails,
+  as an errno masked with BMSR_LSTATUS would look like link up
+  (-ENODEV) or link down (-ETIMEDOUT).  There is no retry: a busy bit
+  that stays set for the whole poll means the hardware is in error, so
+  a retry would only time out again.  The interrupt transfer reports
+  the link state on every completion, so a later one sets
+  RTL8152_LINK_CHG again if the carrier is still out of step.
+- The PHY firmware version checks skip the patch when the version
+  cannot be read.
+- rtl_phy_patch_request() returns the errno of a failed write, and
+  releases PATCH_REQUEST when a later step fails.
+- r8153_phy_status() treats a failed read as "not ready" and keeps
+  polling.
+- rtl8153_in_nway() reports the PHY as negotiating when the read fails,
+  so runtime suspend is delayed rather than missing a link-up wake.
+- r8156_mdio_force_mode(), r8156_eee_en() and rtl8152_fw_phy_fixup()
+  stop on a failed read instead of using stale data.
 
-v9:
-- Patch #4 (was v8 #4):
-  - Explain in the commit message why SLOT_EN in PLA_RCR is cleared.
-  - With no rate bit set, i.e. link down or a rate the driver does not
-    advertise (500 or 1250 Mbit/s), disable the pause limit quietly
-    with dev_dbg() instead of logging an error.
-  - Update the commit message.
+The hw_phy_cfg and init sequences, the ocp_reg_*_bits() and sram_*()
+callers that write PHY configuration, r8152_mmd_read() and the recovery
+from a TGPHY timeout still ignore the status.  This matters most for
+the SRAM streams of the firmware loaders and hw_phy_cfg functions: they
+set an address once and write a run of data words, so a write skipped
+after a busy timeout shifts the rest of the run one address low, and the
+device stays accessible.  rtl8152_apply_firmware() also ignores the
+errno of rtl_pre_ram_code() and still records the firmware version.  On
+the OCP path a failed transfer blocked the writes that followed, apart
+from -ENOMEM.  These are left to a follow-up series.
 
-- Patch #6 (was v8 #6): explain in the commit message that RMT_WAKE_EN
-  is managed by the firmware, and that the driver only clears a stale
-  value.
+Older chips are unaffected in the PHY access itself, as
+r8152_phy_read() always succeeds.  A few paths there change as well,
+without any other register access: the 0xd068 read in
+r8156_hw_phy_cfg() now runs before the MID_REVERSE test,
+rtl8152_set_pauseparam() reads BMCR also when autonegotiation is not
+requested, and rtl_pre_ram_code() returns the errno of
+rtl_phy_patch_request(), which now also releases PATCH_REQUEST when the
+device turns inaccessible while waiting.
 
-- Patch #7 (new): accept the PLA and USB firmware blocks for RTL8157
-  and RTL8159 in rtl8152_is_fw_mac_ok(), which rejected the whole image
-  for these chips. Add a Fixes tag.
+Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+---
+ drivers/net/usb/r8152.c | 604 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 454 insertions(+), 150 deletions(-)
 
-- Patch #8 (was v8 #7):
-  - Select rtl8159-2.fw for QFN100 and keep rtl8159-1.fw for QFN68.
-  - A failed read of the package register is logged and yields
-    RTL_VER_UNKNOWN, since guessing a package could load the wrong
-    firmware. __rtl_get_pkg_det() returns an errno.
-  - Split the VER_17 cases added by patch #7 into QFN68 and QFN100.
-
-- Patch #11 (was v8 #10):
-  - rtl8152_set_speed() updates the cached speed/duplex, the UPS
-    speed/duplex and force_media only once the final BMCR write
-    succeeds, and keeps a pending PHY reset if that write fails.
-    A failed read while waiting for the PHY reset to finish is
-    not reported.
-  - set_carrier() keeps the current link state when the BMSR read
-    fails.
-  - rtl8153_in_nway() reports the PHY as negotiating when the read
-    fails, so that runtime suspend is delayed.
-  - Update the commit message.
-
-- Patch #12 (was v8 #11): explain in the commit message that the
-  backup-restore wait in r8157_ups_en() also applies to RTL8157.
-
-v8:
-- Move the fixes to the front of the series, so that they can be
-  backported without the refactoring, and add Fixes tags:
-  - Patch #1 (was v7 #5): fix up and down register settings, now
-    applied to the shared rtl8156_up()/rtl8156_down() before they are
-    split.
-  - Patch #2 and #3 (were v7 #7): split rtl8157_unload() and
-    rtl8157_change_mtu() into separate patches. Reword the commit
-    messages.
-  - Patch #4 (was v7 #9): fix flow control for
-    RTL8156/RTL8156B/RTL8157/RTL8159. It is now applied to the shared
-    rtl8156_init() and rtl8156_enable(), and goes ahead of the
-    refactoring. Rework the commit message: describe what was missing
-    on each chip, and note that the 500 and 1250 Mbit/s rates the
-    hardware can report disarm the pause limit.
-
-- Patch #5 (was v7 #1): the RTL8156B-only part of r8156_init() is now
-  the AUTO_SPEEDUP clear, as the flow control setup moved to patch #4.
-  Update the commit message.
-
-- Patch #6 (was v7 #2): RTL_VER_12 no longer gets
-  r8156b_u2phy_backup().
-
-- Patch #7 (was v7 #3): rebase on the new order, with the VER_17 cases
-  in rtl_fc_pause_pkt_en(), rtl8156_up() and rtl8156_down() split into
-  QFN68 and QFN100.
-
-- Patch #8 (was v7 #4): rebase on the new order. The register fixes
-  and rtl8157_change_mtu() now come from patches #1 to #3, so this
-  patch is a pure split with no functional change intended. Add
-  rtl8156b_enable() for RTL8156B (VER_12/13/15), so that
-  rtl8156_enable() serves RTL8156 only and neither needs version
-  checks.
-
-- Patch #9 (was v7 #6): rebase on the new order.
-
-- Patch #10 (was v7 #8):
-  - Log a TGPHY busy timeout ratelimited, so that a stuck busy bit does
-    not flood the log.
-  - Propagate the PHY access failure also in
-    rtl8152_get_link_ksettings(), r8153_get_eee() and
-    r8152_mdio_read(), and stop on a failed read in rtl8153_in_nway(),
-    r8156_mdio_force_mode(), r8156_eee_en() and rtl8152_fw_phy_fixup().
-  - rtl8152_get_pauseparam() reports no flow control, and
-    r8153_phy_status() keeps polling, when a read fails.
-  - rtl8152_set_speed() leaves the cached advertising and a pending PHY
-    reset untouched when a write fails.
-  - read_mii_word() reports a failed read as 0, as the MII library
-    takes the return value for register content.
-  - rtl_phy_patch_request() returns the errno of a failed write and
-    releases PATCH_REQUEST when a later step fails.
-  - Rewrite the commit message and list what is left to a follow-up
-    series.
-
-- Patch #11 (was v7 #10): in r8157_ups_en(), stop waiting for the
-  backup restore, and return, as soon as the device is marked
-  RTL8152_INACCESSIBLE.
-
-v7:
-- Patch #1: split r8156_init() by chip generation rather than per
-  chip. RTL8156 and RTL8156B share r8156_init(), and RTL8157 and
-  RTL8159 share r8157_init(), since their sequences are near-identical.
-  The few differences are selected with switch (tp->version).
-  r8156b_init() and r8159_init() are gone.
-
-- Patch #2: apply the new init writes to the merged r8156_init() and
-  r8157_init().
-
-- Patch #3:
-  - The RTL8159 QFN68/QFN100 differences become cases of the version
-    switches in r8157_init(), and the QFN68-only u2phy backup restore
-    write falls through to the common u3phy backup write.
-  - Report the number of retries (i - 1) in the "Needed %d retries to
-    read package" warning.
-  - Update the commit message.
-
-- Patch #4:
-  - Share the exit-OOB and enter-OOB sequences of RTL8156, RTL8156B,
-    RTL8157 and RTL8159 through r8156_exit_oob() and r8156_enter_oob(),
-    as RTL8152B and RTL8153 do.
-  - Serve RTL8156 and RTL8156B (VER_10/11/12/13/15) with a single
-    rtl8156_enable() instead of adding rtl8156b_enable(). The
-    r8156_fc_parameter() call stays behind a version check, so it is
-    no longer dropped.
-  - Retitle and update the commit message.
-
-- Patch #5: adapt to the shared r8156_exit_oob() and r8156_enter_oob().
-  Update the commit message.
-
-- Patch #7: r8156_exit_oob() now calls tp->rtl_ops.change_mtu() instead
-  of rtl8156_change_mtu(), so that rtl8157_up() gets
-  rtl8157_change_mtu(). Update the commit message.
-
-- Patch #9: apply rtl_fc_pause_pkt_en() in the merged r8156_init().
-  AUTO_SPEEDUP is still cleared there for RTL8156B only. Update the
-  commit message.
-
-- Patch #10: replace r8156_ups_en() with r8157_ups_en() in the merged
-  r8157_init() only. Update the commit message.
-
-v6:
-- Patch #1: make it a pure split of r8156_init() per chip, plus the
-  wait_autoload_done() helper, with no functional change. The new
-  init writes it used to carry move to patch #2. Also convert
-  r8152b_init() to wait_autoload_done().
-
-- Patch #2 (new): add the new init writes for RTL8156B/8157/8159,
-  taken out of patch #1.
-
-- Patch #3:
-  - Fix the "Needed %d retries" warning in __rtl_get_pkg_det() to
-    trigger only when a retry was actually needed (i != 1).
-  - Reword the commit message.
-
-- Patch #6:
-  - r8159_hw_phy_cfg() ends with rtl_eee_enable(tp, tp->eee_en) so
-    that the configured state is applied in both directions.
-  - Reword the commit message.
-
-- Patch #8:
-  - A TGPHY busy timeout no longer sets RTL8152_INACCESSIBLE.
-    wait_tgphy_cmd_ready() logs and returns the poll error, as the
-    ADV command channel does, and returns -ENODEV only if the device
-    is already marked inaccessible.
-  - Drop the RTL8152_INACCESSIBLE exceptions from the LAN_ON
-    WARN_ON_ONCE() checks in hw_phy_cfg, which are no longer needed.
-  - Narrow the commit message to what the patch does and list what is
-    left to a follow-up series: the remaining callers, the MII library
-    callbacks, and the recovery from a TGPHY timeout.
-
-- Patch #9:
-  - Explain the symptom, that RTL8157/RTL8159 could keep sending pause
-    frames indefinitely, and add Fixes tags for RTL8156, RTL8157 and
-    RTL8159.
-  - Keep the FC patch in r8156b_init() split from the AUTO_SPEEDUP
-    clearing, and call rtl_fc_pause_pkt_en() right before it.
-
-- Patch #10: note in the commit message that a backup-restore timeout
-  in r8157_ups_en() follows what r8159_init() does for the same wait
-  (mark the device inaccessible and log, without queuing a reset), and
-  that recovery is left to a follow-up series.
-
-v5:
-- Patch #1: in r8157_init()/r8159_init(), call
-  r8156b_wait_loading_flash() before wait_autoload_done(). Document
-  in the commit message that the "Bulk In End" bit is cleared in
-  r8157_init(), and drop the claim about the FC-timer block.
-
-- Patch #2: accept the package read only if the full word was returned,
-  warn when a retry was needed, and print an unknown package as
-  0x%04x. Say "firmware" instead of "PHY tuning" in the commit
-  message.
-
-- Patch #3: make it a pure split with no functional change. Its
-  register fixes move to the new patch #4.
-
-- Patch #4 (new): fix up and down register settings for
-  RTL8156/8156B/8157/8159.
-
-- Patch #5: document the new RTL8159 PHY tuning parameters in the
-  commit message.
-
-- Patch #6: add Fixes tags.
-
-- Patch #7:
-  - A TGPHY busy timeout now sets RTL8152_INACCESSIBLE and returns
-    -ENODEV.
-  - sram_write() returns the data-write result.
-  - The PHY firmware version checks, the BMCR reset poll,
-    rtl8152_set_speed(), the pause parameters and the PHY patch
-    handshake handle PHY access failures.
-  - SIOCGMIIREG returns 0 with val_out set on success, or the error.
-  - Commit message rewritten.
-
-- Patch #8: drop the "no link" case, since the caller checks the link.
-  An unknown speed now disarms the pause limit. Commit message
-  rewritten.
-
-- Patch #9: wait for the backup-restore flag with a timeout in
-  r8157_ups_en(). Rename USB_FW_USE_VER to USB_FW_USB_VER.
-
-v4:
-- Patch #1: make wait_autoload_done() bail out immediately on
-  RTL8152_INACCESSIBLE instead of waiting out the full 10 second
-  timeout.
-- Patch #6: propagate PHY access failures instead of ignoring them.
-  ocp_reg_read()/ocp_reg_write() and every helper built on top of them
-  (sram_read/write, sram2_read/write, the ocp_reg_*_bits and MDIO bit
-  helpers) now return int and stop silently operating on stale data
-  when a TGPHY access times out.
-
-v3:
-Rebase on top of latest net-next to resolve merge conflicts.
-
-v2:
-- For patch #1, use read_poll_timeout() to replace the manual
-  for-loop polling.
-- For patch #2 and #3, rewrite the commit message.
-
-Chih Kai Hsu (12):
-  r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
-  r8152: add rtl8157_unload() for RTL8157 and RTL8159
-  r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
-  r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
-  r8152: split r8156_init by generation and factor out
-    wait_autoload_done
-  r8152: add new init writes for RTL8156/8156B/8157/8159
-  r8152: accept PLA and USB firmware blocks for RTL8157 and RTL8159
-  r8152: split RTL_VER_17 into QFN68 and QFN100 package variants
-  r8152: split rtl8156_enable/up/down into per-generation functions
-  r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
-  r8152: add TGPHY register access for RTL8157 and RTL8159
-  r8152: enable UPS for RTL8157 and RTL8159 QFN68
-
- drivers/net/usb/r8152.c | 1836 +++++++++++++++++++++++++++++----------
- 1 file changed, 1386 insertions(+), 450 deletions(-)
-
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index 392b7015f4925..510f1947450a2 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -163,6 +163,9 @@
+ #define USB_ADV_ADDR		0xd5d6
+ #define USB_ADV_DATA		0xd5d8
+ #define USB_ADV_CMD		0xd5dc
++#define USB_TGPHY_ADDR		0xd630
++#define USB_TGPHY_DATA		0xd632
++#define USB_TGPHY_CMD		0xd634
+ #define USB_UPS_CTRL		0xd800
+ #define USB_POWER_CUT		0xd80a
+ #define USB_MISC_0		0xd81a
+@@ -516,6 +519,10 @@
+ #define ADV_CMD_WR		BIT(1)
+ #define ADV_CMD_IP		BIT(2)
+ 
++/* USB_TGPHY_CMD */
++#define TGPHY_CMD_BUSY		BIT(0)
++#define TGPHY_CMD_WR		BIT(1)
++
+ /* USB_UPS_CTRL */
+ #define POWER_CUT		0x0100
+ 
+@@ -964,6 +971,8 @@ struct r8152 {
+ 		void (*hw_phy_cfg)(struct r8152 *tp);
+ 		void (*autosuspend_en)(struct r8152 *tp, bool enable);
+ 		void (*change_mtu)(struct r8152 *tp);
++		int (*phy_read)(struct r8152 *tp, u16 addr, u16 *data);
++		int (*phy_write)(struct r8152 *tp, u16 addr, u16 data);
+ 	} rtl_ops;
+ 
+ 	struct ups_info {
+@@ -1643,7 +1652,7 @@ static void ocp_write_byte(struct r8152 *tp, u16 type, u16 index, u32 data)
+ 	generic_ocp_write(tp, index, byen, sizeof(tmp), &tmp, type);
+ }
+ 
+-static u16 ocp_reg_read(struct r8152 *tp, u16 addr)
++static int r8152_phy_read(struct r8152 *tp, u16 addr, u16 *data)
+ {
+ 	u16 ocp_base, ocp_index;
+ 
+@@ -1654,10 +1663,12 @@ static u16 ocp_reg_read(struct r8152 *tp, u16 addr)
+ 	}
+ 
+ 	ocp_index = (addr & 0x0fff) | 0xb000;
+-	return ocp_read_word(tp, MCU_TYPE_PLA, ocp_index);
++	*data = ocp_read_word(tp, MCU_TYPE_PLA, ocp_index);
++
++	return 0;
+ }
+ 
+-static void ocp_reg_write(struct r8152 *tp, u16 addr, u16 data)
++static int r8152_phy_write(struct r8152 *tp, u16 addr, u16 data)
+ {
+ 	u16 ocp_base, ocp_index;
+ 
+@@ -1669,16 +1680,33 @@ static void ocp_reg_write(struct r8152 *tp, u16 addr, u16 data)
+ 
+ 	ocp_index = (addr & 0x0fff) | 0xb000;
+ 	ocp_write_word(tp, MCU_TYPE_PLA, ocp_index, data);
++
++	return 0;
++}
++
++static int ocp_reg_read(struct r8152 *tp, u16 addr, u16 *data)
++{
++	return tp->rtl_ops.phy_read(tp, addr, data);
+ }
+ 
+-static inline void r8152_mdio_write(struct r8152 *tp, u32 reg_addr, u32 value)
++static int ocp_reg_write(struct r8152 *tp, u16 addr, u16 data)
+ {
+-	ocp_reg_write(tp, OCP_BASE_MII + reg_addr * 2, value);
++	return tp->rtl_ops.phy_write(tp, addr, data);
+ }
+ 
+-static inline int r8152_mdio_read(struct r8152 *tp, u32 reg_addr)
++static int r8152_mdio_write(struct r8152 *tp, u32 reg_addr, u32 value)
+ {
+-	return ocp_reg_read(tp, OCP_BASE_MII + reg_addr * 2);
++	return ocp_reg_write(tp, OCP_BASE_MII + reg_addr * 2, value);
++}
++
++static int r8152_mdio_read(struct r8152 *tp, u32 reg_addr)
++{
++	u16 data;
++	int ret;
++
++	ret = ocp_reg_read(tp, OCP_BASE_MII + reg_addr * 2, &data);
++
++	return ret < 0 ? ret : data;
+ }
+ 
+ static int wait_cmd_ready(struct r8152 *tp, u16 cmd)
+@@ -1797,16 +1825,32 @@ static int rtl_ip_set_bits(struct r8152 *tp, u16 addr, u32 set)
+ 	return rtl_ip_w0w1(tp, addr, 0, set);
+ }
+ 
+-static void sram_write(struct r8152 *tp, u16 addr, u16 data)
++static int sram_write(struct r8152 *tp, u16 addr, u16 data)
+ {
+-	ocp_reg_write(tp, OCP_SRAM_ADDR, addr);
+-	ocp_reg_write(tp, OCP_SRAM_DATA, data);
++	int ret;
++
++	ret = ocp_reg_write(tp, OCP_SRAM_ADDR, addr);
++	if (ret < 0)
++		goto out;
++
++	ret = ocp_reg_write(tp, OCP_SRAM_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+-static u16 sram_read(struct r8152 *tp, u16 addr)
++static int sram_read(struct r8152 *tp, u16 addr, u16 *data)
+ {
+-	ocp_reg_write(tp, OCP_SRAM_ADDR, addr);
+-	return ocp_reg_read(tp, OCP_SRAM_DATA);
++	int ret;
++
++	ret = ocp_reg_write(tp, OCP_SRAM_ADDR, addr);
++	if (ret < 0)
++		goto out;
++
++	ret = ocp_reg_read(tp, OCP_SRAM_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+ static int read_mii_word(struct net_device *netdev, int phy_id, int reg)
+@@ -1822,7 +1866,10 @@ static int read_mii_word(struct net_device *netdev, int phy_id, int reg)
+ 
+ 	ret = r8152_mdio_read(tp, reg);
+ 
+-	return ret;
++	/* The MII library takes the return value for register content,
++	 * so a failed read must not be passed on as an errno.
++	 */
++	return ret < 0 ? 0 : ret;
+ }
+ 
+ static
+@@ -1911,100 +1958,221 @@ static void ocp_byte_set_bits(struct r8152 *tp, u16 type, u16 index, u8 set)
+ 	ocp_byte_w0w1(tp, type, index, 0, set);
+ }
+ 
+-static void ocp_reg_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
++static int ocp_reg_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
+ {
+ 	u16 data;
++	int ret;
++
++	ret = ocp_reg_read(tp, addr, &data);
++	if (ret < 0)
++		goto out;
+ 
+-	data = ocp_reg_read(tp, addr);
+ 	data = (data & ~clear) | set;
+-	ocp_reg_write(tp, addr, data);
++	ret = ocp_reg_write(tp, addr, data);
++
++out:
++	return ret;
+ }
+ 
+-static void ocp_reg_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
++static int ocp_reg_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
+ {
+-	ocp_reg_w0w1(tp, addr, clear, 0);
++	return ocp_reg_w0w1(tp, addr, clear, 0);
+ }
+ 
+-static void ocp_reg_set_bits(struct r8152 *tp, u16 addr, u16 set)
++static int ocp_reg_set_bits(struct r8152 *tp, u16 addr, u16 set)
+ {
+-	ocp_reg_w0w1(tp, addr, 0, set);
++	return ocp_reg_w0w1(tp, addr, 0, set);
+ }
+ 
+-static void sram_write_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
++static int sram_write_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
+ {
+ 	u16 data;
++	int ret;
++
++	ret = sram_read(tp, addr, &data);
++	if (ret < 0)
++		goto out;
+ 
+-	data = sram_read(tp, addr);
+ 	data = (data & ~clear) | set;
+-	ocp_reg_write(tp, OCP_SRAM_DATA, data);
++	ret = ocp_reg_write(tp, OCP_SRAM_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+-static void sram_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
++static int sram_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
+ {
+-	sram_write_w0w1(tp, addr, clear, 0);
++	return sram_write_w0w1(tp, addr, clear, 0);
+ }
+ 
+-static void sram_set_bits(struct r8152 *tp, u16 addr, u16 set)
++static int sram_set_bits(struct r8152 *tp, u16 addr, u16 set)
+ {
+-	sram_write_w0w1(tp, addr, 0, set);
++	return sram_write_w0w1(tp, addr, 0, set);
+ }
+ 
+-static void sram2_write(struct r8152 *tp, u16 addr, u16 data)
++static int sram2_write(struct r8152 *tp, u16 addr, u16 data)
+ {
+-	ocp_reg_write(tp, OCP_SRAM2_ADDR, addr);
+-	ocp_reg_write(tp, OCP_SRAM2_DATA, data);
++	int ret;
++
++	ret = ocp_reg_write(tp, OCP_SRAM2_ADDR, addr);
++	if (ret < 0)
++		goto out;
++
++	ret = ocp_reg_write(tp, OCP_SRAM2_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+-static u16 sram2_read(struct r8152 *tp, u16 addr)
++static int sram2_read(struct r8152 *tp, u16 addr, u16 *data)
+ {
+-	ocp_reg_write(tp, OCP_SRAM2_ADDR, addr);
+-	return ocp_reg_read(tp, OCP_SRAM2_DATA);
++	int ret;
++
++	ret = ocp_reg_write(tp, OCP_SRAM2_ADDR, addr);
++	if (ret < 0)
++		goto out;
++
++	ret = ocp_reg_read(tp, OCP_SRAM2_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+-static void sram2_write_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
++static int sram2_write_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
+ {
+ 	u16 data;
++	int ret;
++
++	ret = sram2_read(tp, addr, &data);
++	if (ret < 0)
++		goto out;
+ 
+-	data = sram2_read(tp, addr);
+ 	data = (data & ~clear) | set;
+-	ocp_reg_write(tp, OCP_SRAM2_DATA, data);
++	ret = ocp_reg_write(tp, OCP_SRAM2_DATA, data);
++
++out:
++	return ret;
+ }
+ 
+-static void sram2_set_bits(struct r8152 *tp, u16 addr, u16 set)
++static int sram2_set_bits(struct r8152 *tp, u16 addr, u16 set)
+ {
+-	sram2_write_w0w1(tp, addr, 0, set);
++	return sram2_write_w0w1(tp, addr, 0, set);
+ }
+ 
+-static void sram2_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
++static int sram2_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
+ {
+-	sram2_write_w0w1(tp, addr, clear, 0);
++	return sram2_write_w0w1(tp, addr, clear, 0);
+ }
+ 
+-static void r8152_mdio_clr_bit(struct r8152 *tp, u16 addr, u16 clear)
++static int r8152_mdio_clr_bit(struct r8152 *tp, u16 addr, u16 clear)
+ {
+ 	int data;
+ 
+ 	data = r8152_mdio_read(tp, addr);
+-	r8152_mdio_write(tp, addr, data & ~clear);
++	if (data < 0)
++		goto out;
++
++	data = r8152_mdio_write(tp, addr, data & ~clear);
++
++out:
++	return data;
+ }
+ 
+-static void r8152_mdio_set_bit(struct r8152 *tp, u16 addr, u16 set)
++static int r8152_mdio_set_bit(struct r8152 *tp, u16 addr, u16 set)
+ {
+ 	int data;
+ 
+ 	data = r8152_mdio_read(tp, addr);
+-	r8152_mdio_write(tp, addr, data | set);
++	if (data < 0)
++		goto out;
++
++	data = r8152_mdio_write(tp, addr, data | set);
++
++out:
++	return data;
+ }
+ 
+ static int r8152_mdio_test_and_clr_bit(struct r8152 *tp, u16 addr, u16 clear)
+ {
+-	int data;
++	int data, ret;
+ 
+-	data = r8152_mdio_read(tp, addr);
+-	if (data & clear)
+-		r8152_mdio_write(tp, addr, data & ~clear);
++	ret = r8152_mdio_read(tp, addr);
++	if (ret < 0)
++		goto out;
++
++	data = ret;
++	if (data & clear) {
++		ret = r8152_mdio_write(tp, addr, data & ~clear);
++		if (ret < 0)
++			goto out;
++	}
++
++	ret = !!(data & clear);
++
++out:
++	return ret;
++}
++
++static int wait_tgphy_cmd_ready(struct r8152 *tp)
++{
++	u16 ocp_data;
++	int ret;
++
++	ret = read_poll_timeout(ocp_read_word, ocp_data,
++				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
++				!(ocp_data & TGPHY_CMD_BUSY),
++				2000, 20000, false, tp,
++				MCU_TYPE_USB, USB_TGPHY_CMD);
++
++	if (ret)
++		dev_err_ratelimited(&tp->intf->dev, "TGPHY cmd busy timeout\n");
++
++	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : ret;
++}
++
++static int rtl_tgphy_access(struct r8152 *tp, u16 addr, u16 *data, bool write)
++{
++	u16 cmd = 0;
++	int ret;
++
++	ret = wait_tgphy_cmd_ready(tp);
++	if (ret < 0)
++		goto out;
++
++	if (write) {
++		cmd |= TGPHY_CMD_WR;
++		ocp_write_word(tp, MCU_TYPE_USB, USB_TGPHY_DATA, *data);
++	}
++
++	ocp_write_word(tp, MCU_TYPE_USB, USB_TGPHY_ADDR, addr);
+ 
+-	return data & clear;
++	cmd |= TGPHY_CMD_BUSY;
++	ocp_write_word(tp, MCU_TYPE_USB, USB_TGPHY_CMD, cmd);
++
++	if (!write) {
++		ret = wait_tgphy_cmd_ready(tp);
++		if (ret < 0)
++			goto out;
++
++		*data = ocp_read_word(tp, MCU_TYPE_USB, USB_TGPHY_DATA);
++	}
++
++out:
++	/* Only failures that latch RTL8152_INACCESSIBLE are detected */
++	if (!ret && test_bit(RTL8152_INACCESSIBLE, &tp->flags))
++		ret = -ENODEV;
++
++	return ret;
++}
++
++static int r8157_phy_read(struct r8152 *tp, u16 addr, u16 *data)
++{
++	return rtl_tgphy_access(tp, addr, data, false);
++}
++
++static int r8157_phy_write(struct r8152 *tp, u16 addr, u16 data)
++{
++	return rtl_tgphy_access(tp, addr, &data, true);
+ }
+ 
+ static int
+@@ -4187,18 +4355,20 @@ static void r8153b_green_en(struct r8152 *tp, bool enable)
+ 
+ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
+ {
+-	u16 data;
++	u16 data = 0, val;
+ 	int i;
+ 
+ 	for (i = 0; i < 500; i++) {
+-		data = ocp_reg_read(tp, OCP_PHY_STATUS);
+-		data &= PHY_STAT_MASK;
+-		if (desired) {
+-			if (data == desired)
++		if (!ocp_reg_read(tp, OCP_PHY_STATUS, &val)) {
++			data = val & PHY_STAT_MASK;
++			if (desired) {
++				if (data == desired)
++					break;
++			} else if (data == PHY_STAT_LAN_ON ||
++				   data == PHY_STAT_PWRDN ||
++				   data == PHY_STAT_EXT_INIT) {
+ 				break;
+-		} else if (data == PHY_STAT_LAN_ON || data == PHY_STAT_PWRDN ||
+-			   data == PHY_STAT_EXT_INIT) {
+-			break;
++			}
+ 		}
+ 
+ 		msleep(20);
+@@ -4597,36 +4767,52 @@ static inline void rtl_reset_ocp_base(struct r8152 *tp)
+ static int rtl_phy_patch_request(struct r8152 *tp, bool request, bool wait)
+ {
+ 	u16 check;
+-	int i;
++	u16 ocp_data;
++	int i, ret;
+ 
+ 	if (request) {
+-		ocp_reg_set_bits(tp, OCP_PHY_PATCH_CMD, PATCH_REQUEST);
++		ret = ocp_reg_set_bits(tp, OCP_PHY_PATCH_CMD, PATCH_REQUEST);
+ 		check = 0;
+ 	} else {
+-		ocp_reg_clr_bits(tp, OCP_PHY_PATCH_CMD, PATCH_REQUEST);
++		ret = ocp_reg_clr_bits(tp, OCP_PHY_PATCH_CMD, PATCH_REQUEST);
+ 		check = PATCH_READY;
+ 	}
+ 
+-	for (i = 0; wait && i < 5000; i++) {
+-		u32 ocp_data;
++	if (ret < 0)
++		return ret;
+ 
+-		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-			return -ENODEV;
++	for (i = 0; wait && i < 5000; i++) {
++		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
++			ret = -ENODEV;
++			goto err;
++		}
+ 
+ 		usleep_range(1000, 2000);
+-		ocp_data = ocp_reg_read(tp, OCP_PHY_PATCH_STAT);
+-		if ((ocp_data & PATCH_READY) ^ check)
++		ret = ocp_reg_read(tp, OCP_PHY_PATCH_STAT, &ocp_data);
++		if (ret < 0)
++			goto err;
++		else if ((ocp_data & PATCH_READY) ^ check)
+ 			break;
+ 	}
+ 
+-	if (request && wait &&
+-	    !(ocp_reg_read(tp, OCP_PHY_PATCH_STAT) & PATCH_READY)) {
+-		dev_err(&tp->intf->dev, "PHY patch request fail\n");
+-		rtl_phy_patch_request(tp, false, false);
+-		return -ETIME;
+-	} else {
+-		return 0;
++	if (request && wait) {
++		ret = ocp_reg_read(tp, OCP_PHY_PATCH_STAT, &ocp_data);
++		if (ret < 0) {
++			goto err;
++		} else if (!(ocp_data & PATCH_READY)) {
++			dev_err(&tp->intf->dev, "PHY patch request fail\n");
++			ret = -ETIME;
++			goto err;
++		}
+ 	}
++
++	return 0;
++
++err:
++	if (request)
++		rtl_phy_patch_request(tp, false, false);
++
++	return ret;
+ }
+ 
+ static void rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
+@@ -4646,8 +4832,11 @@ static void rtl_patch_key_set(struct r8152 *tp, u16 key_addr, u16 patch_key)
+ static int
+ rtl_pre_ram_code(struct r8152 *tp, u16 key_addr, u16 patch_key, bool wait)
+ {
+-	if (rtl_phy_patch_request(tp, true, wait))
+-		return -ETIME;
++	int ret;
++
++	ret = rtl_phy_patch_request(tp, true, wait);
++	if (ret)
++		return ret;
+ 
+ 	rtl_patch_key_set(tp, key_addr, patch_key);
+ 
+@@ -5347,10 +5536,14 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
+ {
+ 	u32 len;
+ 	u8 *data;
++	u16 ver;
+ 
+ 	rtl_reset_ocp_base(tp);
+ 
+-	if (sram_read(tp, SRAM_GPHY_FW_VER) >= __le16_to_cpu(phy->version)) {
++	if (sram_read(tp, SRAM_GPHY_FW_VER, &ver) < 0)
++		return;
++
++	if (ver >= __le16_to_cpu(phy->version)) {
+ 		dev_dbg(&tp->intf->dev, "PHY firmware has been the newest\n");
+ 		return;
+ 	}
+@@ -5397,7 +5590,8 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
+ 
+ 	rtl_phy_patch_request(tp, false, wait);
+ 
+-	if (sram_read(tp, SRAM_GPHY_FW_VER) == __le16_to_cpu(phy->version))
++	if (sram_read(tp, SRAM_GPHY_FW_VER, &ver) >= 0 &&
++	    ver == __le16_to_cpu(phy->version))
+ 		dev_dbg(&tp->intf->dev, "successfully applied %s\n", phy->info);
+ 	else
+ 		dev_err(&tp->intf->dev, "ram code speedup mode fail\n");
+@@ -5405,14 +5599,17 @@ static void rtl_ram_code_speed_up(struct r8152 *tp, struct fw_phy_speed_up *phy,
+ 
+ static int rtl8152_fw_phy_ver(struct r8152 *tp, struct fw_phy_ver *phy_ver)
+ {
+-	u16 ver_addr, ver;
++	u16 ver_addr, ver, cur_ver;
+ 
+ 	ver_addr = __le16_to_cpu(phy_ver->ver.addr);
+ 	ver = __le16_to_cpu(phy_ver->ver.data);
+ 
+ 	rtl_reset_ocp_base(tp);
+ 
+-	if (sram_read(tp, ver_addr) >= ver) {
++	if (sram_read(tp, ver_addr, &cur_ver) < 0)
++		return 0;
++
++	if (cur_ver >= ver) {
+ 		dev_dbg(&tp->intf->dev, "PHY firmware has been the newest\n");
+ 		return 0;
+ 	}
+@@ -5431,7 +5628,8 @@ static void rtl8152_fw_phy_fixup(struct r8152 *tp, struct fw_phy_fixup *fix)
+ 	rtl_reset_ocp_base(tp);
+ 
+ 	addr = __le16_to_cpu(fix->setting.addr);
+-	data = ocp_reg_read(tp, addr);
++	if (ocp_reg_read(tp, addr, &data) < 0)
++		return;
+ 
+ 	switch (__le16_to_cpu(fix->bit_cmd)) {
+ 	case FW_FIXUP_AND:
+@@ -5735,10 +5933,10 @@ static inline void r8152_mmd_indirect(struct r8152 *tp, u16 dev, u16 reg)
+ 
+ static u16 r8152_mmd_read(struct r8152 *tp, u16 dev, u16 reg)
+ {
+-	u16 data;
++	u16 data = 0;
+ 
+ 	r8152_mmd_indirect(tp, dev, reg);
+-	data = ocp_reg_read(tp, OCP_EEE_DATA);
++	ocp_reg_read(tp, OCP_EEE_DATA, &data);
+ 	ocp_reg_write(tp, OCP_EEE_AR, 0x0000);
+ 
+ 	return data;
+@@ -5803,7 +6001,8 @@ static void r8156_eee_en(struct r8152 *tp, bool enable)
+ 
+ 	r8153_eee_en(tp, enable);
+ 
+-	config = ocp_reg_read(tp, OCP_EEE_ADV2);
++	if (ocp_reg_read(tp, OCP_EEE_ADV2, &config) < 0)
++		return;
+ 
+ 	if (enable && (tp->eee_adv2 & MDIO_EEE_2_5GT))
+ 		config |= MDIO_EEE_2_5GT;
+@@ -6359,8 +6558,8 @@ static void r8153b_hw_phy_cfg(struct r8152 *tp)
+ 	 * rg_saw_cnt = OCP reg 0xC426 Bit[13:0]
+ 	 * swr_cnt_1ms_ini = 16000000 / rg_saw_cnt
+ 	 */
+-	ocp_data = ocp_reg_read(tp, 0xc426);
+-	ocp_data &= 0x3fff;
++	ocp_reg_read(tp, 0xc426, &data);
++	ocp_data = data & 0x3fff;
+ 	if (ocp_data) {
+ 		u32 swr_cnt_1ms_ini;
+ 
+@@ -6645,6 +6844,9 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
+ 			     u32 advertising)
+ {
+ 	u16 bmcr;
++	u32 speed_duplex = tp->ups_info.speed_duplex;
++	bool full_duplex = tp->mii.full_duplex;
++	bool force_media;
+ 	int ret = 0;
+ 
+ 	if (autoneg == AUTONEG_DISABLE) {
+@@ -6656,24 +6858,24 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
+ 			bmcr = BMCR_SPEED10;
+ 			if (duplex == DUPLEX_FULL) {
+ 				bmcr |= BMCR_FULLDPLX;
+-				tp->ups_info.speed_duplex = FORCE_10M_FULL;
++				speed_duplex = FORCE_10M_FULL;
+ 			} else {
+-				tp->ups_info.speed_duplex = FORCE_10M_HALF;
++				speed_duplex = FORCE_10M_HALF;
+ 			}
+ 			break;
+ 		case SPEED_100:
+ 			bmcr = BMCR_SPEED100;
+ 			if (duplex == DUPLEX_FULL) {
+ 				bmcr |= BMCR_FULLDPLX;
+-				tp->ups_info.speed_duplex = FORCE_100M_FULL;
++				speed_duplex = FORCE_100M_FULL;
+ 			} else {
+-				tp->ups_info.speed_duplex = FORCE_100M_HALF;
++				speed_duplex = FORCE_100M_HALF;
+ 			}
+ 			break;
+ 		case SPEED_1000:
+ 			if (tp->mii.supports_gmii) {
+ 				bmcr = BMCR_SPEED1000 | BMCR_FULLDPLX;
+-				tp->ups_info.speed_duplex = NWAY_1000M_FULL;
++				speed_duplex = NWAY_1000M_FULL;
+ 				break;
+ 			}
+ 			fallthrough;
+@@ -6682,12 +6884,8 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
+ 			goto out;
+ 		}
+ 
+-		if (duplex == DUPLEX_FULL)
+-			tp->mii.full_duplex = 1;
+-		else
+-			tp->mii.full_duplex = 0;
+-
+-		tp->mii.force_media = 1;
++		full_duplex = duplex == DUPLEX_FULL;
++		force_media = true;
+ 	} else {
+ 		u16 orig, new1;
+ 		u32 support;
+@@ -6712,92 +6910,129 @@ static int rtl8152_set_speed(struct r8152 *tp, u8 autoneg, u32 speed, u8 duplex,
+ 		if (!advertising)
+ 			return -EINVAL;
+ 
+-		orig = r8152_mdio_read(tp, MII_ADVERTISE);
++		ret = r8152_mdio_read(tp, MII_ADVERTISE);
++		if (ret < 0)
++			goto out;
++
++		orig = ret;
+ 		new1 = orig & ~(ADVERTISE_10HALF | ADVERTISE_10FULL |
+ 				ADVERTISE_100HALF | ADVERTISE_100FULL);
+ 		if (advertising & RTL_ADVERTISED_10_HALF) {
+ 			new1 |= ADVERTISE_10HALF;
+-			tp->ups_info.speed_duplex = NWAY_10M_HALF;
++			speed_duplex = NWAY_10M_HALF;
+ 		}
+ 		if (advertising & RTL_ADVERTISED_10_FULL) {
+ 			new1 |= ADVERTISE_10FULL;
+-			tp->ups_info.speed_duplex = NWAY_10M_FULL;
++			speed_duplex = NWAY_10M_FULL;
+ 		}
+ 
+ 		if (advertising & RTL_ADVERTISED_100_HALF) {
+ 			new1 |= ADVERTISE_100HALF;
+-			tp->ups_info.speed_duplex = NWAY_100M_HALF;
++			speed_duplex = NWAY_100M_HALF;
+ 		}
+ 		if (advertising & RTL_ADVERTISED_100_FULL) {
+ 			new1 |= ADVERTISE_100FULL;
+-			tp->ups_info.speed_duplex = NWAY_100M_FULL;
++			speed_duplex = NWAY_100M_FULL;
+ 		}
+ 
+ 		if (orig != new1) {
+-			r8152_mdio_write(tp, MII_ADVERTISE, new1);
++			ret = r8152_mdio_write(tp, MII_ADVERTISE, new1);
++			if (ret < 0)
++				goto out;
++
+ 			tp->mii.advertising = new1;
+ 		}
+ 
+ 		if (tp->mii.supports_gmii) {
+-			orig = r8152_mdio_read(tp, MII_CTRL1000);
++			ret = r8152_mdio_read(tp, MII_CTRL1000);
++			if (ret < 0)
++				goto out;
++
++			orig = ret;
+ 			new1 = orig & ~(ADVERTISE_1000FULL |
+ 					ADVERTISE_1000HALF);
+ 
+ 			if (advertising & RTL_ADVERTISED_1000_FULL) {
+ 				new1 |= ADVERTISE_1000FULL;
+-				tp->ups_info.speed_duplex = NWAY_1000M_FULL;
++				speed_duplex = NWAY_1000M_FULL;
+ 			}
+ 
+-			if (orig != new1)
+-				r8152_mdio_write(tp, MII_CTRL1000, new1);
++			if (orig != new1) {
++				ret = r8152_mdio_write(tp, MII_CTRL1000, new1);
++				if (ret < 0)
++					goto out;
++			}
+ 		}
+ 
+-		if (tp->support_2500full || tp->support_5000full || tp->support_10000full) {
+-			orig = ocp_reg_read(tp, OCP_10GBT_CTRL);
+-			new1 = orig & ~(MDIO_AN_10GBT_CTRL_ADV2_5G | MDIO_AN_10GBT_CTRL_ADV5G
+-					| MDIO_AN_10GBT_CTRL_ADV10G);
++		if (tp->support_2500full || tp->support_5000full ||
++		    tp->support_10000full) {
++			ret = ocp_reg_read(tp, OCP_10GBT_CTRL, &orig);
++			if (ret < 0)
++				goto out;
++
++			new1 = orig & ~(MDIO_AN_10GBT_CTRL_ADV2_5G |
++					MDIO_AN_10GBT_CTRL_ADV5G |
++					MDIO_AN_10GBT_CTRL_ADV10G);
+ 
+ 			if (advertising & RTL_ADVERTISED_2500_FULL) {
+ 				new1 |= MDIO_AN_10GBT_CTRL_ADV2_5G;
+-				tp->ups_info.speed_duplex = NWAY_2500M_FULL;
++				speed_duplex = NWAY_2500M_FULL;
+ 			}
+ 
+ 			if (advertising & RTL_ADVERTISED_5000_FULL) {
+ 				new1 |= MDIO_AN_10GBT_CTRL_ADV5G;
+-				tp->ups_info.speed_duplex = NWAY_5000M_FULL;
++				speed_duplex = NWAY_5000M_FULL;
+ 			}
+ 
+ 			if (advertising & RTL_ADVERTISED_10000_FULL) {
+ 				new1 |= MDIO_AN_10GBT_CTRL_ADV10G;
+-				tp->ups_info.speed_duplex = NWAY_10000M_FULL;
++				speed_duplex = NWAY_10000M_FULL;
+ 			}
+ 
+-			if (orig != new1)
+-				ocp_reg_write(tp, OCP_10GBT_CTRL, new1);
++			if (orig != new1) {
++				ret = ocp_reg_write(tp, OCP_10GBT_CTRL, new1);
++				if (ret < 0)
++					goto out;
++			}
+ 		}
+ 
+ 		bmcr = BMCR_ANENABLE | BMCR_ANRESTART;
+ 
+-		tp->mii.force_media = 0;
++		force_media = false;
+ 	}
+ 
+ 	if (test_and_clear_bit(PHY_RESET, &tp->flags))
+ 		bmcr |= BMCR_RESET;
+ 
+-	r8152_mdio_write(tp, MII_BMCR, bmcr);
++	ret = r8152_mdio_write(tp, MII_BMCR, bmcr);
++	if (ret < 0) {
++		if (bmcr & BMCR_RESET)
++			set_bit(PHY_RESET, &tp->flags);
++		goto out;
++	}
++
++	tp->ups_info.speed_duplex = speed_duplex;
++	tp->mii.full_duplex = full_duplex;
++	tp->mii.force_media = force_media;
+ 
+ 	if (bmcr & BMCR_RESET) {
+ 		int i;
+ 
+ 		for (i = 0; i < 50; i++) {
+ 			msleep(20);
+-			if ((r8152_mdio_read(tp, MII_BMCR) & BMCR_RESET) == 0)
++			ret = r8152_mdio_read(tp, MII_BMCR);
++			if (ret >= 0 && !(ret & BMCR_RESET))
++				break;
++			if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 				break;
+ 		}
++
++		/* The BMCR write was issued; ignore the wait result. */
++		ret = 0;
+ 	}
+ 
+ out:
+-	return ret;
++	return ret < 0 ? ret : 0;
+ }
+ 
+ static void rtl8152_up(struct r8152 *tp)
+@@ -7213,7 +7448,12 @@ static bool rtl8152_in_nway(struct r8152 *tp)
+ 
+ static bool rtl8153_in_nway(struct r8152 *tp)
+ {
+-	u16 phy_state = ocp_reg_read(tp, OCP_PHY_STATE) & 0xff;
++	u16 phy_state;
++
++	if (ocp_reg_read(tp, OCP_PHY_STATE, &phy_state) < 0)
++		return true;
++
++	phy_state &= 0xff;
+ 
+ 	if (phy_state == TXDIS_STATE || phy_state == ABD_STATE)
+ 		return false;
+@@ -7229,7 +7469,9 @@ static void r8156_mdio_force_mode(struct r8152 *tp)
+ 	 * 0: MDIO force mode
+ 	 * 1: MMD force mode
+ 	 */
+-	data = ocp_reg_read(tp, 0xa5b4);
++	if (ocp_reg_read(tp, 0xa5b4, &data) < 0)
++		return;
++
+ 	if (data & BIT(15)) {
+ 		data &= ~BIT(15);
+ 		ocp_reg_write(tp, 0xa5b4, data);
+@@ -7240,8 +7482,13 @@ static void set_carrier(struct r8152 *tp)
+ {
+ 	struct net_device *netdev = tp->netdev;
+ 	struct napi_struct *napi = &tp->napi;
++	int bmsr;
+ 
+-	if (r8152_mdio_read(tp, MII_BMSR) & BMSR_LSTATUS) {
++	bmsr = r8152_mdio_read(tp, MII_BMSR);
++	if (bmsr < 0)
++		return;
++
++	if (bmsr & BMSR_LSTATUS) {
+ 		if (!netif_carrier_ok(netdev)) {
+ 			tp->rtl_ops.enable(tp);
+ 			netif_stop_queue(netdev);
+@@ -7869,19 +8116,20 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
+ 		ocp_reg_clr_bits(tp, 0xa86a, BIT(0));
+ 
+ 		/* MDI SWAP */
++		ocp_reg_read(tp, 0xd068, &data);
+ 		if ((ocp_read_word(tp, MCU_TYPE_USB, USB_UPS_CFG) & MID_REVERSE) &&
+-		    (ocp_reg_read(tp, 0xd068) & BIT(1))) {
++		    (data & BIT(1))) {
+ 			u16 swap_a, swap_b;
+ 
+-			data = ocp_reg_read(tp, 0xd068);
++			ocp_reg_read(tp, 0xd068, &data);
+ 			data &= ~0x1f;
+ 			data |= 0x1; /* p0 */
+ 			ocp_reg_write(tp, 0xd068, data);
+-			swap_a = ocp_reg_read(tp, 0xd06a);
++			ocp_reg_read(tp, 0xd06a, &swap_a);
+ 			data &= ~0x18;
+ 			data |= 0x18; /* p3 */
+ 			ocp_reg_write(tp, 0xd068, data);
+-			swap_b = ocp_reg_read(tp, 0xd06a);
++			ocp_reg_read(tp, 0xd06a, &swap_b);
+ 			data &= ~0x18; /* p0 */
+ 			ocp_reg_write(tp, 0xd068, data);
+ 			ocp_reg_write(tp, 0xd06a,
+@@ -7893,11 +8141,11 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
+ 			data &= ~0x18;
+ 			data |= 0x08; /* p1 */
+ 			ocp_reg_write(tp, 0xd068, data);
+-			swap_a = ocp_reg_read(tp, 0xd06a);
++			ocp_reg_read(tp, 0xd06a, &swap_a);
+ 			data &= ~0x18;
+ 			data |= 0x10; /* p2 */
+ 			ocp_reg_write(tp, 0xd068, data);
+-			swap_b = ocp_reg_read(tp, 0xd06a);
++			ocp_reg_read(tp, 0xd06a, &swap_b);
+ 			data &= ~0x18;
+ 			data |= 0x08; /* p1 */
+ 			ocp_reg_write(tp, 0xd068, data);
+@@ -7908,16 +8156,16 @@ static void r8156_hw_phy_cfg(struct r8152 *tp)
+ 			ocp_reg_write(tp, 0xd068, data);
+ 			ocp_reg_write(tp, 0xd06a,
+ 				      (swap_b & ~0x7ff) | (swap_a & 0x7ff));
+-			swap_a = ocp_reg_read(tp, 0xbd5a);
+-			swap_b = ocp_reg_read(tp, 0xbd5c);
++			ocp_reg_read(tp, 0xbd5a, &swap_a);
++			ocp_reg_read(tp, 0xbd5c, &swap_b);
+ 			ocp_reg_write(tp, 0xbd5a, (swap_a & ~0x1f1f) |
+ 				      ((swap_b & 0x1f) << 8) |
+ 				      ((swap_b >> 8) & 0x1f));
+ 			ocp_reg_write(tp, 0xbd5c, (swap_b & ~0x1f1f) |
+ 				      ((swap_a & 0x1f) << 8) |
+ 				      ((swap_a >> 8) & 0x1f));
+-			swap_a = ocp_reg_read(tp, 0xbc18);
+-			swap_b = ocp_reg_read(tp, 0xbc1a);
++			ocp_reg_read(tp, 0xbc18, &swap_a);
++			ocp_reg_read(tp, 0xbc1a, &swap_b);
+ 			ocp_reg_write(tp, 0xbc18, (swap_a & ~0x1f1f) |
+ 				      ((swap_b & 0x1f) << 8) |
+ 				      ((swap_b >> 8) & 0x1f));
+@@ -9396,8 +9644,15 @@ int rtl8152_get_link_ksettings(struct net_device *netdev,
+ 			 cmd->link_modes.supported, tp->support_10000full);
+ 
+ 	if (tp->support_2500full || tp->support_5000full || tp->support_10000full) {
+-		u16 ocp_10gbt_ctrl = ocp_reg_read(tp, OCP_10GBT_CTRL);
+-		u16 ocp_10gbt_stat = ocp_reg_read(tp, OCP_10GBT_STAT);
++		u16 ocp_10gbt_ctrl, ocp_10gbt_stat;
++
++		ret = ocp_reg_read(tp, OCP_10GBT_CTRL, &ocp_10gbt_ctrl);
++		if (ret < 0)
++			goto out_unlock;
++
++		ret = ocp_reg_read(tp, OCP_10GBT_STAT, &ocp_10gbt_stat);
++		if (ret < 0)
++			goto out_unlock;
+ 
+ 		if (tp->support_2500full) {
+ 			linkmode_mod_bit(ETHTOOL_LINK_MODE_2500baseT_Full_BIT,
+@@ -9439,6 +9694,7 @@ int rtl8152_get_link_ksettings(struct net_device *netdev,
+ 		}
+ 	}
+ 
++out_unlock:
+ 	mutex_unlock(&tp->control);
+ 
+ 	usb_autopm_put_interface(tp->intf);
+@@ -9625,21 +9881,37 @@ static int r8153_get_eee(struct r8152 *tp, struct ethtool_keee *eee)
+ 	__ETHTOOL_DECLARE_LINK_MODE_MASK(common) = {};
+ 	u16 speed = rtl8152_get_speed(tp);
+ 	u16 val;
++	int ret;
++
++	ret = ocp_reg_read(tp, OCP_EEE_ABLE, &val);
++	if (ret < 0)
++		goto out;
+ 
+-	val = ocp_reg_read(tp, OCP_EEE_ABLE);
+ 	mii_eee_cap1_mod_linkmode_t(eee->supported, val);
+ 
+-	val = ocp_reg_read(tp, OCP_EEE_ADV);
++	ret = ocp_reg_read(tp, OCP_EEE_ADV, &val);
++	if (ret < 0)
++		goto out;
++
+ 	mii_eee_cap1_mod_linkmode_t(eee->advertised, val);
+ 
+-	val = ocp_reg_read(tp, OCP_EEE_LPABLE);
++	ret = ocp_reg_read(tp, OCP_EEE_LPABLE, &val);
++	if (ret < 0)
++		goto out;
++
+ 	mii_eee_cap1_mod_linkmode_t(eee->lp_advertised, val);
+ 
+ 	if (tp->support_2500full || tp->support_5000full) {
+-		val = ocp_reg_read(tp, OCP_EEE_ADV2);
++		ret = ocp_reg_read(tp, OCP_EEE_ADV2, &val);
++		if (ret < 0)
++			goto out;
++
+ 		mii_eee_cap2_mod_linkmode_adv_t(eee->advertised, val);
+ 
+-		val = ocp_reg_read(tp, OCP_EEE_LPABLE2);
++		ret = ocp_reg_read(tp, OCP_EEE_LPABLE2, &val);
++		if (ret < 0)
++			goto out;
++
+ 		mii_eee_cap2_mod_linkmode_adv_t(eee->lp_advertised, val);
+ 	}
+ 
+@@ -9675,7 +9947,8 @@ static int r8153_get_eee(struct r8152 *tp, struct ethtool_keee *eee)
+ 	linkmode_and(common, common, eee->lp_advertised);
+ 	eee->eee_active = !linkmode_empty(common);
+ 
+-	return 0;
++out:
++	return ret < 0 ? ret : 0;
+ }
+ 
+ static int
+@@ -9915,7 +10188,7 @@ static int rtl8152_set_ringparam(struct net_device *netdev,
+ static void rtl8152_get_pauseparam(struct net_device *netdev, struct ethtool_pauseparam *pause)
+ {
+ 	struct r8152 *tp = netdev_priv(netdev);
+-	u16 bmcr, lcladv, rmtadv;
++	int bmcr, lcladv, rmtadv;
+ 	u8 cap;
+ 
+ 	if (usb_autopm_get_interface(tp->intf) < 0)
+@@ -9931,7 +10204,10 @@ static void rtl8152_get_pauseparam(struct net_device *netdev, struct ethtool_pau
+ 
+ 	usb_autopm_put_interface(tp->intf);
+ 
+-	if (!(bmcr & BMCR_ANENABLE)) {
++	/* Without a readable PHY, or with autoneg off, there is no flow
++	 * control to report.
++	 */
++	if (bmcr < 0 || lcladv < 0 || rmtadv < 0 || !(bmcr & BMCR_ANENABLE)) {
+ 		pause->autoneg = 0;
+ 		pause->rx_pause = 0;
+ 		pause->tx_pause = 0;
+@@ -9962,7 +10238,11 @@ static int rtl8152_set_pauseparam(struct net_device *netdev, struct ethtool_paus
+ 
+ 	mutex_lock(&tp->control);
+ 
+-	if (pause->autoneg && !(r8152_mdio_read(tp, MII_BMCR) & BMCR_ANENABLE)) {
++	ret = r8152_mdio_read(tp, MII_BMCR);
++	if (ret < 0)
++		goto out;
++
++	if (pause->autoneg && !(ret & BMCR_ANENABLE)) {
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
+@@ -9973,16 +10253,20 @@ static int rtl8152_set_pauseparam(struct net_device *netdev, struct ethtool_paus
+ 	if (pause->tx_pause)
+ 		cap |= FLOW_CTRL_TX;
+ 
+-	old = r8152_mdio_read(tp, MII_ADVERTISE);
++	ret = r8152_mdio_read(tp, MII_ADVERTISE);
++	if (ret < 0)
++		goto out;
++
++	old = ret;
+ 	new1 = (old & ~(ADVERTISE_PAUSE_CAP | ADVERTISE_PAUSE_ASYM)) | mii_advertise_flowctrl(cap);
+ 	if (old != new1)
+-		r8152_mdio_write(tp, MII_ADVERTISE, new1);
++		ret = r8152_mdio_write(tp, MII_ADVERTISE, new1);
+ 
+ out:
+ 	mutex_unlock(&tp->control);
+ 	usb_autopm_put_interface(tp->intf);
+ 
+-	return ret;
++	return ret < 0 ? ret : 0;
+ }
+ 
+ static const struct ethtool_ops ops = {
+@@ -10016,7 +10300,7 @@ static int rtl8152_ioctl(struct net_device *netdev, struct ifreq *rq, int cmd)
+ {
+ 	struct r8152 *tp = netdev_priv(netdev);
+ 	struct mii_ioctl_data *data = if_mii(rq);
+-	int res;
++	int res, val;
+ 
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return -ENODEV;
+@@ -10032,7 +10316,11 @@ static int rtl8152_ioctl(struct net_device *netdev, struct ifreq *rq, int cmd)
+ 
+ 	case SIOCGMIIREG:
+ 		mutex_lock(&tp->control);
+-		data->val_out = r8152_mdio_read(tp, data->reg_num);
++		val = r8152_mdio_read(tp, data->reg_num);
++		if (val < 0)
++			res = val;
++		else
++			data->val_out = val;
+ 		mutex_unlock(&tp->control);
+ 		break;
+ 
+@@ -10042,7 +10330,7 @@ static int rtl8152_ioctl(struct net_device *netdev, struct ifreq *rq, int cmd)
+ 			break;
+ 		}
+ 		mutex_lock(&tp->control);
+-		r8152_mdio_write(tp, data->reg_num, data->val_in);
++		res = r8152_mdio_write(tp, data->reg_num, data->val_in);
+ 		mutex_unlock(&tp->control);
+ 		break;
+ 
+@@ -10205,6 +10493,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->in_nway		= rtl8152_in_nway;
+ 		ops->hw_phy_cfg		= r8152b_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl_runtime_suspend_enable;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		tp->rx_buf_sz		= 16 * 1024;
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_100TX;
+@@ -10227,6 +10517,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8153_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8153_runtime_enable;
+ 		ops->change_mtu		= rtl8153_change_mtu;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		if (tp->udev->speed < USB_SPEED_SUPER)
+ 			tp->rx_buf_sz	= 16 * 1024;
+ 		else
+@@ -10250,6 +10542,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8153b_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8153b_runtime_enable;
+ 		ops->change_mtu		= rtl8153_change_mtu;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		tp->rx_buf_sz		= 32 * 1024;
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_1000T | MDIO_EEE_100TX;
+@@ -10274,6 +10568,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8156_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8156_runtime_enable;
+ 		ops->change_mtu		= rtl8156_change_mtu;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		tp->rx_buf_sz		= 48 * 1024;
+ 		tp->support_2500full	= 1;
+ 		r8152_desc_init(tp);
+@@ -10299,6 +10595,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8156b_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8156_runtime_enable;
+ 		ops->change_mtu		= rtl8156_change_mtu;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		tp->rx_buf_sz		= 48 * 1024;
+ 		r8152_desc_init(tp);
+ 		break;
+@@ -10316,6 +10614,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8153c_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8153c_runtime_enable;
+ 		ops->change_mtu		= rtl8153c_change_mtu;
++		ops->phy_read		= r8152_phy_read;
++		ops->phy_write		= r8152_phy_write;
+ 		tp->rx_buf_sz		= 32 * 1024;
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_1000T | MDIO_EEE_100TX;
+@@ -10338,6 +10638,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8157_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8157_runtime_enable;
+ 		ops->change_mtu		= rtl8157_change_mtu;
++		ops->phy_read		= r8157_phy_read;
++		ops->phy_write		= r8157_phy_write;
+ 		tp->rx_buf_sz		= 32 * 1024;
+ 		tp->support_2500full	= 1;
+ 		tp->support_5000full	= 1;
+@@ -10361,6 +10663,8 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		ops->hw_phy_cfg		= r8159_hw_phy_cfg;
+ 		ops->autosuspend_en	= rtl8157_runtime_enable;
+ 		ops->change_mtu		= rtl8157_change_mtu;
++		ops->phy_read		= r8157_phy_read;
++		ops->phy_write		= r8157_phy_write;
+ 		tp->rx_buf_sz		= 48 * 1024;
+ 		tp->support_2500full	= 1;
+ 		tp->support_5000full	= 1;
 -- 
 2.34.1
 
