@@ -1,88 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739671;
-	b=Ii7vSh6hNVZsmqwl163U4M+u1+6E2DxwVnyL4gDN4zwb6/Ei7+V3SLtqMDCZTcTm69pE
-	 tjU27Tz0WJ8em5k2U79JO1KwmblHwYWUy4PnY54lMWk7xxEXSyIztOtQovJdx7TGQmMY7
-	 vD80fH1u8JjQvOGI3A5osZD00GzyhwSUM60+vUBIUab26PGwZbOEhpClyu2y6SEIwUk0P
-	 fS1tu0/ExspvhDbuM830v8yUwOrPBqLkN874ClAjWPPClqrSSGMTcdBT9OroUAkfyAUl5
-	 1QHH93wCS5ovIOFoEvZYauhp0WuW5P6gDFcakb5b5UyXXT2aHnoHnnEOcssJkK3Pu6w==
+	t=1796739709;
+	b=tR6NNc/J95Z7m9wSPyWkKEVLqjYFjxfOgh9KGr41I80k9n54eDbePCchxHljdLwdo5Uf
+	 CQz42v0TrWOXv3lGr0AucjGglD23ZDW+xYB759I8AEqsLJ4xYvBzl3cEz8XEQG3cRTTw2
+	 Y2Hht+z9656Xu5bb9iNlKnkKuTGKDSv5yCOhxy/3EUMYmZOnzHztIg5eFvVH6DQxVcKbN
+	 ZeJ+ayAWWdgCxbpTWdMnYGqTg/Wl2JtA5YVB+rtD77chkBOxGcKhlkvb6S+4oOUYxef0E
+	 QbnHOKO/0dcn9UW2bwSwtyexofdX8tqyFwsD+m8GG9aGpFqupSwWSLEabUzTNtUOK6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739671;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Cc;
-	bh=5g8lqpbgtTTMp+goAgN4s+YuVHYB9gmRpqhuhDw1Bo4=;
-	b=fa7CCGNZLqq5uXb17xRTTvR0dRn8k9znSF5P7iGDoSDgNhKr5KO3erBUDbPfe5sWQlF/
-	 w1+7IGa2pRqSCKFM/QRX/Jj17mzBzvR7xVo5UfxktwbUeaQVSWDJpzEt4nQ65cwPFbmgc
-	 xrgP1TltWWb5P7e9YNh63wQDZIw4uNILR4a8SRBWafE9RWgKT7H5a40kU/KMznGoTfsaF
-	 0RIYBFweuWHFj6BFi9W0hpfzGW05xPrUKGcKTvn3i2Byqit2bbqulpfo2sHn7IOeNb9sL
-	 i4PozIVZ2i29byow2IVBi0od3W57m5nd9wND6bhC1GQOYy7r1SjCD6hd8izqrnT1d7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739709;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=bhnElJ81xH3FEEqLEdkxIZhWKuKOKUKMX8jMiv+wgc0=;
+	b=lE/TV2iNS4BqACigrr+xFd9KXYBr00ieqDcf3qqcRVilCpkEbwHB1TNPfSsv0F3y6aRe
+	 74idGSEOD61cKmGslCzRj3h52RY5z2VwkdJK9P2NVxaXWIFSSN0zUvayO0pqlhlVG5HXY
+	 sHFnJnedY1dsgYMZ8N378ZGO2Yk7WwfrsQAllZK8v5S60SPj6N99NfyfFZhV+BEx9eb7m
+	 mSGV0haqe3WXpFoiA/KGTyaVNEvuNqFihNIXQwQH+E1IPpXigZGVIHD4mKjnfzsu0CCH4
+	 Cn9DaGYBApRXtiI58/NqeY3numxQVdan9e+a7SrRT0zOml5L/D3GA5uFlZdr98ED/0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGNd+gDT;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BYBtcL58;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fKtXSnUo;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042CA606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:21:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042CA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB69606A330
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB69606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGNd+gDT
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5552751333so353474666b.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:21:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BYBtcL58;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fKtXSnUo
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8DAvAe795825
+	for <netdev@vger.kernel.org>; Tue, 8 Dec 2026 14:21:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=bhnElJ81xH3FEEqLEdkxIZhW
+	KuKOKUKMX8jMiv+wgc0=; b=BYBtcL58xD4c3cw5/Macjd9CFsP+O9Vo81ULQSD9
+	Dq9hXPwExWj1gfeyMvIUBBKmahH36eMG/tPjmSSOQsVdij73YzoG9j+WNhT+5iVZ
+	8s1/6LQuGBafqZARlTXAlz9xwgydeycd9gk7SQw8rubPivHw0tzVX37lAZfsz8HW
+	b5dzbwwAZNIRiF0iIqIawixHfyPO8xIEAl3/yPL4eVVUotf/KySeVXGc0t4Fkz23
+	0qsFScxa/hmAtGTskdsH1XUN9UVRP/AmiOTk8iuecPZAbQg+KCVeJ7IMsxRfw27O
+	jg8PZy8IWQIdSrDV3bjNTbEed+UMIUO1+la8ToYo209z2w==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee89183r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 14:21:47 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce138b2a7c7so564803a12.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:21:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796739669; x=1797344469; darn=vger.kernel.org;
-        h=cc:content-transfer-encoding:content-type:mime-version:message-id
-         :date:subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5g8lqpbgtTTMp+goAgN4s+YuVHYB9gmRpqhuhDw1Bo4=;
-        b=dGNd+gDT78phoP+b+4CJeksWYOLBrmIIAlyQCdVQ7zhxsS69OGsZw6wTQNGmySQvZ7
-         xY/f6CJtOOlMsLXcUwl3Y98nj8AeFBhWJg6PXwXeRlz0BVGLRCY6ytRrZ3XLnDZHi/bP
-         jB5SDONXtwK1MjoOfX2LaidZlYIK5u6rpHd2eU+LFYJZFxzhj7nAeXAt+88O6osPOUdK
-         49CoK0ViMQ4Chu7Z2gMHQ3B5hix8ZRKjMT9dTwkYtdLKdmCvopkFTgCEvNAkG5rwf9sr
-         lHX0JFyE9YEK6wt1aZSiQUmEfw6HVvD+iM6n3OoWt7VsR7v9eH9FXIBnF97HDJnWxLoe
-         JqCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796739669; x=1797344469;
-        h=cc:content-transfer-encoding:content-type:mime-version:message-id
-         :date:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796739706; x=1797344506; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=5g8lqpbgtTTMp+goAgN4s+YuVHYB9gmRpqhuhDw1Bo4=;
-        b=fswS1jTMaeeB4AsnYRkPnYgwYRZhl46zkklMfWq1Kyde6i2nKWmQunf8vgNK3RFagy
-         kWZcQQrOz4gPCup532B4pBGZRED0Qhv51GHAuLYDVmToi7kBofHpfgmmVoAtNVrpK9b5
-         toE4GPLaldRpK6dHJ0sff7UkhU0hx2G7eMsHxIQvdC0Hzruu3LHYR0hwwqBCKJuwvic6
-         aa0fTUS3JLsPE61tsxqmTJXV5DT30zCynaKc1yjklsylf2GuKiVqeW3GKmDq94xrxFfI
-         3bZZLSDFS1fnEZB5CfEV5uKQj+FMmr19E3aGRF82KcvbtGaGoJ9lpgDIWaGC6+xZyRgf
-         148Q==
-X-Forwarded-Encrypted: i=1; AL+hErEPDK0vN4aF1Peql4hhxHCZDVOfw0jDLBEM5LuoBjy45IMsv5aT3RpoiUz1dL0I1lWIB0v6qJc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rQKoRyZ/d7NYQrpwvtdwjpjW/pVPhqoTwyi8J/yxb8w3OtxbS
-	GO9wbDMWPf4KP3jALwm7KeYMjwfnion8NQO3mEBM1KVZROX9THBd9tk9
-X-Gm-Gg: AZFdTZek5RA7oz/w/oezyc8mjUmtgXkO2O4Sv2/8LfGGklu3JvdvskF3RPAcIjhFmcV
-	Fy9uHrs97Do8O6n0MwzHAmRoxISvWl0BkgFmeR5fj+NcshnSVxTcV4cCkV3kjyQhjmuBdUEwjEk
-	9/FmzLUGQPOnDrNprHbm/TtZM2MkQyIZw70ywq22wNNn0oy0kLJ75SIPyKD03lx52IIIpmZx9/v
-	ueNdS5IxxECwiCThdkgrPoGx3jSeDXGWyLwDl4dy5YmWBYFs2ocpzJYHbRER0QAnWmxnLNVAwzU
-	wjh8D96PCP/KBrV5HUh1rTCsCoHjFACkvS6hSb+kluGpbVzrlwhe6u7+S1nswWDyGmLPyxu/w9w
-	BJo33NCGF3TuwYV2ksylvfO0j0j3ie+vOP/XO+kYiItiHaBFZcvkXiQtHzkTv8dtYdoh2cCYefg
-	9/B/6e4S7O15K7+e7x7EhPGOe7WSvHQ7OMYNcZ06tA+z9jnHqE0G6FCWoWhlICc1AyXqND4C2lI
-	Bvwus2NuKscdMy/zqW/Yc1OZ/7lApqZ2dMkklQOAOLXZ9jetmL4vDEZ5zV2XGkXjgVM6TkkGhAw
-	cImxYXUisFIYxNIJOMo1UQ==
-X-Received: by 2002:a17:907:9611:b0:c2e:2252:6ddb with SMTP id a640c23a62f3a-c52624e2ec0mr863662066b.10.1796739668452;
-        Tue, 08 Dec 2026 06:21:08 -0800 (PST)
-Received: from gmail.com ([79.137.174.228])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559140771bsm11089866b.27.2026.12.08.06.21.06
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 06:21:07 -0800 (PST)
-From: Alexander Lopintsev <cldlss@gmail.com>
-To: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com
-Subject: [PATCH net v3] iavf: restore queues after failed VF reset
-Date: Tue, 08 Dec 2026 17:20:58 +0300
-Message-ID: <179673965847.30703.2970703696432316538.iavf-v3@gmail.com>
+        bh=bhnElJ81xH3FEEqLEdkxIZhWKuKOKUKMX8jMiv+wgc0=;
+        b=fKtXSnUoWiKfi9vVxeUoZis2YIPnDPtAifIc+1Vg2rFTeqLwqefEDsj6I7FWtUAKl+
+         7fhJRzeEaD1pSCxyLnTqQVYIZtl/GVOtIuZE0jF1vm3C06gRWJSRi4B4iNH3vsfwhRum
+         QfIgKEViQVYTawphe4AK8bW6oswqketHZcK2/BhAdiTieAPHyR7FIWMUBSj6RXI7/sg9
+         R2EfQ+wB0tKV5K1gDYoue3auQRq5TbFOybjVjD5qvOFCStvPynbJ1swQ2mrCIkJQykI7
+         YC3TMEv4xmYQSBduC089pM8hJiIARxpRcet/F7qNJrFa3l1XnaupFb+lw9cDxpkz4WjX
+         iiNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796739706; x=1797344506;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bhnElJ81xH3FEEqLEdkxIZhWKuKOKUKMX8jMiv+wgc0=;
+        b=ohneR6ZJXgFo3InIlg2osV6QVCks5WeI8CbWlUO8j3p1qP/N3KzZEYsHG35Td4IXXB
+         UFd1XINRZUBY7PuKnQwKuEl2ZSEl+bb/fRXyJiUGe/z46vCoMq1aXqtF54q9o37xCovc
+         ABOmR0It3o4sXHr3DT73qLpjR7gN2oSDfDpe7qNk4AqV1HzS5JARzo54NcczHfrLZEY4
+         VMmPvXzftg24GEL2iKMxfr/Q6TAnC/8W29cqqb2KUXJrJBTaIOIfULPwMJhgQKZaBEJh
+         jB0YRUoi40VNz5MAML9h5cFTKVH/fiRedLvZiom7hhu/tZL7SkjE/lF4cr99bq1iLz7v
+         WEPg==
+X-Forwarded-Encrypted: i=1; AL+hErEQyC9mj0Tmfjw74HEdHr1EBfvo6rrmaU1Y3IDNGjY2EvdIjLpWG9urID9WmdsueaGlfVSFhB4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BVYA6IxGq3abVJlZxMPTol19Yy704yl0cTIwvpznCPil/LndI
+	HE3sXAYQmb/M9BXomewxaDmjiLlbQGw0B7ALrmt8xtgrisvFx8ZlqEIZxROC/dgo1UKr8+2zC8+
+	Nl/vDnZc7CWeQ4tluEsn2zxQJYPkrgCeXjOvMb/NYm/2bzqOViQ1csLsc4U4=
+X-Gm-Gg: AZFdTZeH3PQJ2PoEJxCqkWrcAQBDNA1nRAlWqb51Wg6t25Y+1qH+bsl8Gx81dio/TSW
+	vkPJZA1dBJ/F4iamkfcw/Wwq4GbqNE6M8UBD7QceJjVe86lhVmOdSxu+NwHCNjCdWgs5AxoeeXD
+	dF7Ock9u3Mb+dQLc7NKCBEAFeBmgq5knMdRf3YUX21KKbOX9492X3WAiHVxlozccOCsEQpYzBMo
+	d1v2Dm/0c1d93c3CQY4HW+nyV6PjjFQheyHW3z8IZrK2hrH/F8rIAem/EADukOMZsgGvHt8Pd0C
+	lBoZmmjBejjBMOPhLBtnQxzE8U0iYyZdD1DINdWTd5yY1KZQgufhKGVUa9UZYveIwA6fhrDZLs1
+	CIx36BP9I5gZVVtQvA/sK9En1VHBVZJ4WtguYNhWdBEjcIpl/g/sWs6YrhsYaiz5YWXRCutuRl/
+	a1UN3KpQVaLe0Udag=
+X-Received: by 2002:a05:6a21:8903:b0:414:4a54:a4d1 with SMTP id adf61e73a8af0-41561f2f55emr12742266637.49.1796739706397;
+        Tue, 08 Dec 2026 06:21:46 -0800 (PST)
+X-Received: by 2002:a05:6a21:8903:b0:414:4a54:a4d1 with SMTP id adf61e73a8af0-41561f2f55emr12742222637.49.1796739705892;
+        Tue, 08 Dec 2026 06:21:45 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235643e6sm7429238a12.5.2026.12.08.06.21.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:21:45 -0800 (PST)
+Date: Tue, 8 Dec 2026 22:21:37 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        netdev@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 0/2] clk: qcom: Add I2C and TSC clock support for Nord
+Message-ID: <axgScXNuHBDHOYZB@QCOM-aGQu4IUr3Y>
+References: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,535 +133,116 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, marcin.szycik@linux.intel.com, mateusz.palczewski@intel.com
+Content-Disposition: inline
+In-Reply-To: <20261120-gcc_i2c_tsc_support-v3-0-e631872e670b@oss.qualcomm.com>
+X-Proofpoint-GUID: _2lXqyM5H_7byTHjEsnvIemaf2zc4mye
+X-Proofpoint-ORIG-GUID: _2lXqyM5H_7byTHjEsnvIemaf2zc4mye
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX5v1nk0AynJO3
+ 2GaQMTogF9Pwo52g6ijD0APO/nccrmY6vm3nFuoiKJtH+SZ7dSAKIMkJ782+HUh0vGC1mIUhyuZ
+ HFgdyp38ChPZqyWXZ/vVa3mR/HEYFdOirsSv4l1MWLWzRSl+mZpckGrPeTTNp6bErTiaSjonUo7
+ VC11e0i7A/cLcknFOhvrwp6UwuAyvAGxqYoy10ALb5i3oivnrAIhEqapDN1pDUqEo8pN9u6Y3gD
+ XI3NIRyed2+zlMtgrCXZ9ZAcaQyg0HW3ajnEJNprLAv/7ZjnjMA16/7xWhMuYGT0jkRBRxcbXjp
+ sYRUaxHhhLeZX+P07gmWR+eTjPVgLxjllAxJ5GT3z/Kukxi/WGTBO5qL7sVkUHDqCq9TnxHj4Ue
+ lIUeHZmqF68+oZGpqCA6v5FiD78WyQgcjrGBGm6mc3rOaJ6p0jG/vwWtIHeg1AIHTw0UJ65Mht7
+ Az4+FFQJeBW1uda05ZQ==
+X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b18127b cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=gSzoxJbKySaM8ekYqmAA:9 a=CjuIK1q_8ugA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfXzKcQ3qx78Z/+
+ XNbCaEtMlLH2FbxscykMG6Bzy3gytWKRepFzIGGaRv1wGL+k1HirybDzLhYPOSN/ZJDzz1J8NRe
+ MzSpzfCFtjY/Zzfx7nbFKnq0+7DT4zU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080050
 
-If Admin Queue initialization fails during a VF reset, iavf_disable_vf()
-frees the queues and lets the watchdog retry initialization. The
-registered netdev can retain IFF_UP while the adapter reaches
-__IAVF_DOWN. The finish-config worker updates the queue counts but does
-not allocate and enable the data queues, leaving the interface without
-traffic until a manual down/up.
+On Fri, Nov 20, 2026 at 04:14:19PM +0530, Taniya Das wrote:
+> The Nord SE GCC provides clocks and reset controls for its I2C slave and
+> TSC subsystem. The clock IDs for those resources are not currently
+> exported, preventing device-tree consumers from referencing them.
+> 
+> Add the binding IDs, then describe the I2C slave and TSC clocks, resets,
+> and TSC parent PLL in the Nord SE GCC driver.
+> 
+> Changes in v3:
+> - Collect review tags; no functional changes. Picked up the Reviewed-by
+>   from Abel Vesa and Jagadeesh Kona on the driver patch, and the Acked-by
+>   from Krzysztof Kozlowski on the dt-bindings patch.
+> - Link to v2: https://lore.kernel.org/r/20261119-gcc_i2c_tsc_support-v2-0-dcb91a0b0013@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Drop the se_gcc_cnoc_i2c_slave_clk_src and se_gcc_i2c_slave_xo_clk_src
+>   RCGs; the se_gcc_i2c_slave_ahb_clk and se_gcc_i2c_slave_xo_clk branches
+>   are now leaf clocks with no RCG parent.
+> - Drop the corresponding SE_GCC_CNOC_I2C_SLAVE_CLK_SRC and
+>   SE_GCC_I2C_SLAVE_XO_CLK_SRC binding IDs and renumber the remaining IDs.
+> - Link to v1: https://lore.kernel.org/r/20261107-gcc_i2c_tsc_support-v1-0-433d02972d7e@oss.qualcomm.com
+> 
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> ---
+> Taniya Das (2):
+>       dt-bindings: clock: qcom: Add I2C and TSC clocks for Nord
+>       clk: qcom: segcc-nord: Add I2C and TSC clock support
 
-Share the queue-start sequence with ndo_open and run it from finish-
-config for an already registered, administratively up VF. Keep RTNL
-before the netdev lock and wait for pending VF resource and extended-
-capability negotiation. Skip detached devices, removal and pending
-resets. Allow benign statistics requests through the recovery gates so
-monitoring cannot starve a retry.
+This change landed on linux-next as commit 2c2061b3ca5e, and seems cause
+a boot regression on Nord with QLI boot stack.
 
-Reconcile the current primary and UC/MC filters before allocating queue
-resources. Refresh retained primary types, preserve pending deletes and
-replay only pending additions. Re-mark the locally unsent ADD batch so a
-later batch ACK cannot hide it from recovery. This avoids resending
-acknowledged filters against the ICE PF's pre-deduplication quota check.
-Keep address-list locking out of early probe failure paths and propagate
-MAC preparation errors. Do not requeue a tentative primary promotion
-that ndo_set_mac rolls back. Exclude filters pending deletion from ADD
-batches. Pace failed split-batch retries through the idle watchdog delay
-and limit repeated sender errors.
+[    2.312778] Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
+[    2.320560] Modules linked in:
+[    2.323729] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G   M                7.4.0-rc6-next-20261207 #481 PREEMPT(full)
+[    2.335066] Tainted: [M]=MACHINE_CHECK
+[    2.338929] Hardware name: Qualcomm Technologies, Inc. SA8797P Ride (DT)
+[    2.345817] pstate: 214000c5 (nzCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    2.352971] pc : regmap_mmio_read32le+0xc/0x24
+[    2.357560] lr : regmap_mmio_read+0x44/0x70
+[    2.361872] sp : ffff8000800ab9a0
+[    2.365294] x29: ffff8000800ab9a0 x28: 0000000000000000 x27: ffff000886678fa0
+[    2.372631] x26: 0000000000000000 x25: 0000000000000004 x24: ffff000886072a00
+[    2.379964] x23: ffffacd026fe0058 x22: ffff000886e99800 x21: ffffacd027ff759c
+[    2.387299] x20: 000000000002a014 x19: ffff000881d6d8c0 x18: 0000000000000000
+[    2.394633] x17: ffffacd0281cb798 x16: ffffacd0281cb808 x15: 0000000000000001
+[    2.401968] x14: 0000000000000006 x13: 0000000000000002 x12: 0000000000000000
+[    2.409302] x11: ffff53bf861c2000 x10: 0000000000000228 x9 : 000000000000003b
+[    2.416636] x8 : 0101010101010101 x7 : 7f7f7f7f7f7f7f7f x6 : 0000000000000011
+[    2.423969] x5 : ffffacd0267b2ca8 x4 : 000000000002a014 x3 : 000000000002a014
+[    2.431304] x2 : ffffacd0267b33bc x1 : 000000000002a014 x0 : ffff800081c2a014
+[    2.438640] Call trace:
+[    2.441165]  regmap_mmio_read32le+0xc/0x24 (P)
+[    2.445745]  _regmap_bus_reg_read+0x70/0xb0
+[    2.450056]  _regmap_read+0x60/0xd8
+[    2.453659]  regmap_read+0x4c/0x78
+[    2.457170]  clk_rcg2_shared_disable+0x2c/0x84
+[    2.461755]  clk_rcg2_shared_init+0x10/0x20
+[    2.466068]  __clk_register+0x1c0/0x970
+[    2.470033]  devm_clk_hw_register+0x5c/0xd4
+[    2.474344]  devm_clk_register_regmap+0x44/0x84
+[    2.479015]  qcom_cc_really_probe+0x448/0x628
+[    2.483502]  qcom_cc_probe+0x5c/0x80
+[    2.487187]  se_gcc_nord_probe+0x18/0x24
+[    2.491229]  platform_probe+0x5c/0x9c
+[    2.495009]  really_probe+0xbc/0x29c
+[    2.498694]  __driver_probe_device+0x16c/0x19c
+[    2.503272]  driver_probe_device+0x3c/0x114
+[    2.507586]  __driver_attach+0x94/0x19c
+[    2.511534]  bus_for_each_dev+0x7c/0xdc
+[    2.515481]  driver_attach+0x24/0x30
+[    2.519164]  bus_add_driver+0x168/0x204
+[    2.523112]  driver_register+0x5c/0x124
+[    2.527060]  __platform_driver_register+0x28/0x34
+[    2.531903]  se_gcc_nord_driver_init+0x24/0x30
+[    2.536488]  do_one_initcall+0x58/0x180
+[    2.540438]  kernel_init_freeable+0x218/0x300
+[    2.544927]  kernel_init+0x2c/0x1e8
+[    2.548537]  ret_from_fork+0x10/0x20
+[    2.552221] Code: d65f03c0 f9400000 8b214000 d503201f (b9400000)
+[    2.558495] ---[ end trace 0000000000000000 ]---
 
-Leave failed queue starts DOWN and retry through the existing watchdog,
-including a start skipped before resume attaches the netdev. Publish the
-resume reset intent under RTNL and the netdev lock. Limit restart
-failure logging and skip redundant recovery work while detached or
-reset-pending.
-
-Let the IRQ request helper own partial-request unwind. Detach the NAPI
-IRQ notifier before freeing an acquired IRQ, skip unused vectors and
-avoid freeing the same IRQs again in the shared queue-start caller.
-Remove the unreachable RUNNING check behind the existing DOWN guard.
-
-The failure was observed in an SR-IOV guest. A lab-only, one-shot
-failure of post-reset iavf_init_adminq() reproduces the missing queue
-restart. The original PF reset trigger is unknown.
-
-Developed with AI assistance (Codex).
-
-Fixes: d916d273041b ("Revert "iavf: Do not restart Tx queues after reset task failure"")
-Signed-off-by: Alexander Lopintsev <cldlss@gmail.com>
----
-Changes since v2:
-- Refresh the primary type of retained current MAC filters. Preserve
-  pending deletes and replay pending additions,
-  not acknowledged filters.
-- Preserve locally unsent ADD batches across later ACKs, exclude pending
-  deletes from ADD requests, and respect rolled-back primary changes.
-- Wait for resource and extended-capability negotiation. Match watchdog
-  device/reset guards, while allowing statistics requests through.
-- Rate-limit recovery and ADD-send errors; use the idle watchdog delay
-  for failed split-batch retries. Keep automatic retries enabled.
-- Keep early probe failure paths out of address-list locking. Unwind
-  only acquired traffic IRQs, detach their NAPI IRQ metadata, and avoid
-  a second free in the shared queue-start caller. Publish resume reset
-  intent under RTNL and the netdev lock.
-
-Validation of the final source: iavf driver-only allmodconfig and
-allyesconfig builds passed with W=1 and -Werror on changed objects, with
-no driver warnings. This final revision was not fully relinked or booted
-as a native net kernel. Source-extracted C tests with bounded API/PF/IRQ
-stubs passed under ASan/UBSan: 63 MAC/retry cases, 10 finish-config
-cases, and two differential regressions (baseline PASS, intermediate
-draft FAIL, final PASS). These are not live fault-injection tests for
-MAC quota or IRQs.
-
-On 8 December, an Ubuntu 7.0.0-38-generic backport passed a hardware
-A/B: a one-shot post-reset init_adminq() -53 left baseline without
-carrier for 30 seconds; the corrected module recovered carrier and IPv6
-with IFF_UP preserved. Normal ring-resize resets passed on both. The
-older Ubuntu void/asynchronous ADD transport semantics are retained;
-this does not test every native net transport path. The original PF
-reset trigger is unknown. Scope remains queue and current primary/UC/MC
-recovery.
-
-A follow-up check about 63 minutes after the A/B completion confirmed
-that the same clean module remained loaded, carrier was up and RX/TX
-counters were increasing. Error/drop counters were zero, and the kernel
-journal had no new entries since A/B completion. This was a follow-up
-snapshot and journal check, not continuous availability testing.
-
-Validation details:
-https://github.com/alopintsev/iavf-recovery/blob/main/docs/validation-v3.md
-
- drivers/net/ethernet/intel/iavf/iavf_main.c   | 217 ++++++++++++++----
- .../net/ethernet/intel/iavf/iavf_virtchnl.c   |  26 ++-
- 2 files changed, 189 insertions(+), 54 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index 4de3ea8525b3..7ecb1c6d0ba9 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Copyright(c) 2013 - 2018 Intel Corporation. */
- 
-+#include <linux/net.h>
- #include <linux/net/intel/libie/rx.h>
- #include <net/netdev_lock.h>
- 
-@@ -14,6 +15,7 @@
- #define CREATE_TRACE_POINTS
- #include "iavf_trace.h"
- 
-+static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit);
- static int iavf_setup_all_tx_resources(struct iavf_adapter *adapter);
- static int iavf_setup_all_rx_resources(struct iavf_adapter *adapter);
- static int iavf_close(struct net_device *netdev);
-@@ -558,6 +560,10 @@ iavf_request_traffic_irqs(struct iavf_adapter *adapter, char *basename)
- free_queue_irqs:
- 	while (vector) {
- 		vector--;
-+		if (!adapter->q_vectors[vector].tx.ring &&
-+		    !adapter->q_vectors[vector].rx.ring)
-+			continue;
-+		netif_napi_set_irq_locked(&adapter->q_vectors[vector].napi, -1);
- 		irq_num = adapter->msix_entries[vector + NONQ_VECS].vector;
- 		free_irq(irq_num, &adapter->q_vectors[vector]);
- 	}
-@@ -1311,6 +1317,78 @@ static void iavf_clear_mac_filters(struct iavf_adapter *adapter)
- 	spin_unlock_bh(&adapter->mac_vlan_list_lock);
- }
- 
-+/* Reconcile the current address set without losing pending PF updates. */
-+static int iavf_reinit_mac_filters(struct iavf_adapter *adapter)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+	struct iavf_mac_filter *f, *ftmp;
-+	struct netdev_hw_addr *ha;
-+	int err;
-+
-+	netdev_assert_locked(netdev);
-+
-+	netif_addr_lock_bh(netdev);
-+	spin_lock_bh(&adapter->mac_vlan_list_lock);
-+	__dev_uc_unsync(netdev, NULL);
-+	__dev_mc_unsync(netdev, NULL);
-+
-+	/* Classify existing entries before any allocation can fail. */
-+	list_for_each_entry(f, &adapter->mac_filter_list, list) {
-+		f->is_primary = ether_addr_equal(f->macaddr, adapter->hw.mac.addr);
-+		f->remove = !f->is_primary;
-+	}
-+	netdev_for_each_uc_addr(ha, netdev) {
-+		f = iavf_find_filter(adapter, ha->addr);
-+		if (f)
-+			f->remove = false;
-+	}
-+	netdev_for_each_mc_addr(ha, netdev) {
-+		f = iavf_find_filter(adapter, ha->addr);
-+		if (f)
-+			f->remove = false;
-+	}
-+	list_for_each_entry_safe(f, ftmp, &adapter->mac_filter_list, list) {
-+		if (!f->remove) {
-+			/* Do not replay filters already acknowledged by the PF. */
-+			if (f->add || !f->add_handled) {
-+				f->add = true;
-+				f->add_handled = false;
-+			}
-+		} else if (f->add && f->is_new_mac && !f->add_handled) {
-+			/* This stale address was never submitted to the PF. */
-+			list_del(&f->list);
-+			kfree(f);
-+		} else {
-+			/* Keep the DEL record, but do not replay a stale ADD. */
-+			f->add = false;
-+		}
-+	}
-+
-+	if (!iavf_add_filter(adapter, adapter->hw.mac.addr)) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+	err = __hw_addr_sync_dev(&netdev->uc, netdev, iavf_addr_sync,
-+				 iavf_addr_unsync);
-+	if (err)
-+		goto out;
-+	err = __hw_addr_sync_dev(&netdev->mc, netdev, iavf_addr_sync,
-+				 iavf_addr_unsync);
-+
-+out:
-+	/* Communication failure may have cleared the pending AQ requests. */
-+	list_for_each_entry(f, &adapter->mac_filter_list, list) {
-+		if (f->add)
-+			adapter->aq_required |= IAVF_FLAG_AQ_ADD_MAC_FILTER;
-+		if (f->remove)
-+			adapter->aq_required |= IAVF_FLAG_AQ_DEL_MAC_FILTER;
-+	}
-+	spin_unlock_bh(&adapter->mac_vlan_list_lock);
-+	netif_addr_unlock_bh(netdev);
-+
-+	return err;
-+}
-+
- /**
-  * iavf_clear_cloud_filters - Remove cloud filters not sent to PF yet and
-  * mark other to be removed.
-@@ -2003,21 +2081,23 @@ err:
- static void iavf_finish_config(struct work_struct *work)
- {
- 	struct iavf_adapter *adapter;
-+	struct net_device *netdev;
- 	bool netdev_released = false;
- 	int pairs, err;
- 
- 	adapter = container_of(work, struct iavf_adapter, finish_config);
-+	netdev = adapter->netdev;
- 
- 	/* Always take RTNL first to prevent circular lock dependency;
- 	 * the dev->lock (== netdev lock) is needed to update the queue number.
- 	 */
- 	rtnl_lock();
--	netdev_lock(adapter->netdev);
-+	netdev_lock(netdev);
- 
- 	if ((adapter->flags & IAVF_FLAG_SETUP_NETDEV_FEATURES) &&
--	    adapter->netdev->reg_state == NETREG_REGISTERED &&
-+	    netdev->reg_state == NETREG_REGISTERED &&
- 	    !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
--		netdev_update_features(adapter->netdev);
-+		netdev_update_features(netdev);
- 		adapter->flags &= ~IAVF_FLAG_SETUP_NETDEV_FEATURES;
- 	}
- 
-@@ -2027,33 +2107,48 @@ static void iavf_finish_config(struct work_struct *work)
- 		 * state == __IAVF_DOWN
- 		 */
- 		pairs = adapter->num_active_queues;
--		netif_set_real_num_rx_queues(adapter->netdev, pairs);
--		netif_set_real_num_tx_queues(adapter->netdev, pairs);
-+		netif_set_real_num_rx_queues(netdev, pairs);
-+		netif_set_real_num_tx_queues(netdev, pairs);
- 
--		if (adapter->netdev->reg_state != NETREG_REGISTERED) {
--			netdev_unlock(adapter->netdev);
-+		if (netdev->reg_state != NETREG_REGISTERED) {
-+			netdev_unlock(netdev);
- 			netdev_released = true;
--			err = register_netdevice(adapter->netdev);
-+			err = register_netdevice(netdev);
- 			if (err) {
- 				dev_err(&adapter->pdev->dev, "Unable to register netdev (%d)\n",
- 					err);
- 
- 				/* go back and try again.*/
--				netdev_lock(adapter->netdev);
-+				netdev_lock(netdev);
- 				iavf_free_rss(adapter);
- 				iavf_free_misc_irq(adapter);
- 				iavf_reset_interrupt_capability(adapter);
- 				iavf_change_state(adapter,
- 						  __IAVF_INIT_CONFIG_ADAPTER);
--				netdev_unlock(adapter->netdev);
-+				netdev_unlock(netdev);
- 				goto out;
- 			}
-+		} else if ((netdev->flags & IFF_UP) && netif_device_present(netdev) &&
-+			   (adapter->current_op == VIRTCHNL_OP_UNKNOWN ||
-+			    adapter->current_op == VIRTCHNL_OP_GET_STATS) &&
-+			   !(adapter->aq_required & (IAVF_FLAG_AQ_GET_CONFIG |
-+						    IAVF_FLAG_AQ_EXTENDED_CAPS)) &&
-+			   !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
-+					       IAVF_FLAG_RESET_PENDING |
-+					       IAVF_FLAG_RESET_NEEDED)) &&
-+			   !test_bit(__IAVF_IN_REMOVE_TASK, &adapter->crit_section)) {
-+			/* The netdev kept IFF_UP while the VF was down. */
-+			adapter->flags |= IAVF_FLAG_QUEUES_DISABLED;
-+			err = iavf_start_queues(adapter, true);
-+			if (err && net_ratelimit())
-+				netdev_err(netdev, "Failed to restart queues after VF reinitialization: %d\n",
-+					   err);
- 		}
- 		break;
- 	case __IAVF_RUNNING:
- 		pairs = adapter->num_active_queues;
--		netif_set_real_num_rx_queues(adapter->netdev, pairs);
--		netif_set_real_num_tx_queues(adapter->netdev, pairs);
-+		netif_set_real_num_rx_queues(netdev, pairs);
-+		netif_set_real_num_tx_queues(netdev, pairs);
- 		break;
- 
- 	default:
-@@ -2062,7 +2157,7 @@ static void iavf_finish_config(struct work_struct *work)
- 
- out:
- 	if (!netdev_released)
--		netdev_unlock(adapter->netdev);
-+		netdev_unlock(netdev);
- 	rtnl_unlock();
- }
- 
-@@ -2901,6 +2996,7 @@ static const int IAVF_NO_RESCHED = -1;
- static int iavf_watchdog_step(struct iavf_adapter *adapter)
- {
- 	struct iavf_hw *hw = &adapter->hw;
-+	bool retry_add = false;
- 	u32 reg_val;
- 
- 	netdev_assert_locked(adapter->netdev);
-@@ -2974,6 +3070,16 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 	case __IAVF_RESETTING:
- 		return 2000;
- 	case __IAVF_DOWN:
-+		/* Retry recovery, including a restart skipped before resume attach. */
-+		if (netif_running(adapter->netdev) &&
-+		    netif_device_present(adapter->netdev) &&
-+		    !(adapter->flags & (IAVF_FLAG_PF_COMMS_FAILED |
-+				IAVF_FLAG_RESET_PENDING | IAVF_FLAG_RESET_NEEDED)) &&
-+		    (!adapter->current_op ||
-+		     adapter->current_op == VIRTCHNL_OP_GET_STATS) &&
-+		    !(adapter->aq_required & ~IAVF_FLAG_AQ_REQUEST_STATS))
-+			iavf_schedule_finish_config(adapter);
-+		fallthrough;
- 	case __IAVF_DOWN_PENDING:
- 	case __IAVF_TESTING:
- 	case __IAVF_RUNNING:
-@@ -2993,6 +3099,8 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 			if (ret && ret != -EOPNOTSUPP &&
- 			    adapter->state == __IAVF_RUNNING)
- 				iavf_request_stats(adapter);
-+			retry_add = !ret && !adapter->current_op &&
-+				    (adapter->aq_required & IAVF_FLAG_AQ_ADD_MAC_FILTER);
- 		}
- 		if (adapter->state == __IAVF_RUNNING)
- 			iavf_detect_recover_hung(&adapter->vsi);
-@@ -3011,7 +3119,7 @@ static int iavf_watchdog_step(struct iavf_adapter *adapter)
- 		iavf_schedule_reset(adapter, IAVF_FLAG_RESET_PENDING);
- 	}
- 
--	return adapter->aq_required ? 20 : 2000;
-+	return adapter->aq_required && !retry_add ? 20 : 2000;
- }
- 
- static void iavf_watchdog_task(struct work_struct *work)
-@@ -4472,37 +4580,17 @@ static void iavf_restore_fdir_filters(struct iavf_adapter *adapter)
- 	spin_unlock_bh(&adapter->fdir_fltr_lock);
- }
- 
--/**
-- * iavf_open - Called when a network interface is made active
-- * @netdev: network interface device structure
-- *
-- * Returns 0 on success, negative value on failure
-- *
-- * The open entry point is called when a network interface is made
-- * active by the system (IFF_UP).  At this point all resources needed
-- * for transmit and receive operations are allocated, the interrupt
-- * handler is registered with the OS, the watchdog is started,
-- * and the stack is notified that the interface is ready.
-- **/
--static int iavf_open(struct net_device *netdev)
-+static int iavf_start_queues(struct iavf_adapter *adapter, bool reinit)
- {
--	struct iavf_adapter *adapter = netdev_priv(netdev);
-+	struct net_device *netdev = adapter->netdev;
- 	int err;
- 
- 	netdev_assert_locked(netdev);
- 
--	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
--		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
--		return -EIO;
--	}
--
--	if (adapter->state != __IAVF_DOWN)
--		return -EBUSY;
--
--	if (adapter->state == __IAVF_RUNNING &&
--	    !test_bit(__IAVF_VSI_DOWN, adapter->vsi.state)) {
--		dev_dbg(&adapter->pdev->dev, "VF is already open.\n");
--		return 0;
-+	if (reinit) {
-+		err = iavf_reinit_mac_filters(adapter);
-+		if (err)
-+			return err;
- 	}
- 
- 	/* allocate transmit descriptors */
-@@ -4518,7 +4606,7 @@ static int iavf_open(struct net_device *netdev)
- 	/* clear any pending interrupts, may auto mask */
- 	err = iavf_request_traffic_irqs(adapter, netdev->name);
- 	if (err)
--		goto err_req_irq;
-+		goto err_setup_rx;
- 
- 	spin_lock_bh(&adapter->mac_vlan_list_lock);
- 	iavf_add_filter(adapter, adapter->hw.mac.addr);
-@@ -4534,9 +4622,6 @@ static int iavf_open(struct net_device *netdev)
- 
- 	return 0;
- 
--err_req_irq:
--	iavf_down(adapter);
--	iavf_free_traffic_irqs(adapter);
- err_setup_rx:
- 	iavf_free_all_rx_resources(adapter);
- err_setup_tx:
-@@ -4545,6 +4630,35 @@ err_setup_tx:
- 	return err;
- }
- 
-+/**
-+ * iavf_open - Called when a network interface is made active
-+ * @netdev: network interface device structure
-+ *
-+ * Returns 0 on success, negative value on failure
-+ *
-+ * The open entry point is called when a network interface is made
-+ * active by the system (IFF_UP).  At this point all resources needed
-+ * for transmit and receive operations are allocated, the interrupt
-+ * handler is registered with the OS, the watchdog is started,
-+ * and the stack is notified that the interface is ready.
-+ **/
-+static int iavf_open(struct net_device *netdev)
-+{
-+	struct iavf_adapter *adapter = netdev_priv(netdev);
-+
-+	netdev_assert_locked(netdev);
-+
-+	if (adapter->flags & IAVF_FLAG_PF_COMMS_FAILED) {
-+		dev_err(&adapter->pdev->dev, "Unable to open device due to PF driver failure.\n");
-+		return -EIO;
-+	}
-+
-+	if (adapter->state != __IAVF_DOWN)
-+		return -EBUSY;
-+
-+	return iavf_start_queues(adapter, false);
-+}
-+
- /**
-  * iavf_close - Disables a network interface
-  * @netdev: network interface device structure
-@@ -5518,22 +5632,27 @@ static int iavf_resume(struct device *dev_d)
- 	pci_set_master(pdev);
- 
- 	rtnl_lock();
-+	netdev_lock(adapter->netdev);
- 	err = iavf_set_interrupt_capability(adapter);
- 	if (err) {
--		rtnl_unlock();
- 		dev_err(&pdev->dev, "Cannot enable MSI-X interrupts.\n");
--		return err;
-+		goto out;
- 	}
- 	err = iavf_request_misc_irq(adapter);
--	rtnl_unlock();
- 	if (err) {
- 		dev_err(&pdev->dev, "Cannot get interrupt vector.\n");
--		return err;
-+		goto out;
- 	}
- 
-+	/* Block finish_config until the resume reset has completed. */
-+	adapter->flags |= IAVF_FLAG_RESET_PENDING;
- 	queue_work(adapter->wq, &adapter->reset_task);
- 
--	netif_device_attach(adapter->netdev);
-+out:
-+	netdev_unlock(adapter->netdev);
-+	rtnl_unlock();
-+	if (!err)
-+		netif_device_attach(adapter->netdev);
- 
- 	return err;
- }
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-index e6b7e8f82c7c..d55c00b38fe9 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-@@ -578,7 +578,7 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
- 	spin_lock_bh(&adapter->mac_vlan_list_lock);
- 
- 	list_for_each_entry(f, &adapter->mac_filter_list, list) {
--		if (f->add)
-+		if (f->add && !f->remove)
- 			count++;
- 	}
- 	if (!count) {
-@@ -606,7 +606,7 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
- 	veal->vsi_id = adapter->vsi_res->vsi_id;
- 	veal->num_elements = count;
- 	list_for_each_entry(f, &adapter->mac_filter_list, list) {
--		if (f->add) {
-+		if (f->add && !f->remove) {
- 			ether_addr_copy(veal->list[i].addr, f->macaddr);
- 			iavf_set_mac_addr_type(&veal->list[i], f);
- 			i++;
-@@ -621,12 +621,28 @@ int iavf_add_ether_addrs(struct iavf_adapter *adapter)
- 	spin_unlock_bh(&adapter->mac_vlan_list_lock);
- 
- 	ret = iavf_send_pf_msg(adapter, VIRTCHNL_OP_ADD_ETH_ADDR, (u8 *)veal, len);
--	kfree(veal);
- 	if (ret) {
--		dev_err(&adapter->pdev->dev,
--			"Unable to send ADD_ETH_ADDR message to PF, error %d\n", ret);
-+		/* Preserve the unsent batch for recovery retries. */
-+		spin_lock_bh(&adapter->mac_vlan_list_lock);
-+		list_for_each_entry(f, &adapter->mac_filter_list, list) {
-+			/* Failed primary changes are rolled back by ndo_set_mac. */
-+			if (f->is_primary &&
-+			    !ether_addr_equal(f->macaddr, adapter->netdev->dev_addr))
-+				continue;
-+			for (i = 0; i < count; i++) {
-+				if (ether_addr_equal(f->macaddr, veal->list[i].addr)) {
-+					f->add = true;
-+					break;
-+				}
-+			}
-+		}
-+		spin_unlock_bh(&adapter->mac_vlan_list_lock);
-+		dev_err_ratelimited(&adapter->pdev->dev,
-+				    "Unable to send ADD_ETH_ADDR message to PF, error %d\n",
-+				    ret);
- 		adapter->current_op = VIRTCHNL_OP_UNKNOWN;
- 	}
-+	kfree(veal);
- 
- 	return ret;
- }
-
-base-commit: be528d59ee51e34b1df4fafee5b4cb871831223c
--- 
-2.50.1 (Apple Git-155)
-
+Shawn
