@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762090;
-	b=JO4pPy9mwEKOERs4S6Ak1SRdqHrXjoIT6uvQAafNYI78GwYdPj8uPc8l/qpCYOGoQLho
-	 oFtGjrZqVhWgQIgWFxEtw7fCI2uvCsGXUxuM0UL7J4xjcPojIxiyKY1VpOlE12fuB2Zj2
-	 mYaRzUBAb47Y2CHr0QhL/XPnIr2tJ58P+AdokffirMu0nlN2i3b3r9RrTjuVD6/4+g8Ib
-	 CWbTOVLm12pzV+M+aCO2QI3rdXejE5umYAl/ZWWNPb07OzA3X1kaKaez3ZqTR8IdugHjY
-	 VX5XXkROa+pXwz8mEUlCFMHBcy4BX3yBrbiylrPaG14WEjYLV2psEsDqqBSkTMr05gA==
+	t=1796762086;
+	b=asQ8b9OTs4Ghk1owLsR+Df2hrfp6cwLuVoLILbOZnai1lNehZKsAKA49XZV67Np+JoZ8
+	 pES+46VYKz7I5T8PH8RkWcrSO79wE3JVjnE65V/acBu93XEzGzqXT6DH/tPOwJ0dXNpGd
+	 ZbAxaO+FtAmH6H5BNt0uIMM7+2NHFK8KJlLxdps/CXMv/PtCV7wsWqg9GAPnl7CbhX20v
+	 ZqHoMvEHqd6//dcHxfMDZuvT1+2dPosYSPop2SKgayVTPNIuUZyiPdOMUtjLK6non9IBL
+	 sJHgs9+kzEOtt0YYJKr+3q0orNpIVMM7BYXWT1w8cDKpPUyMhhhCSd/rvv/+eSf+CzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762086;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=zIE3NYAQxTJ2G0f0Iv8Uu1mhUUx5iLKhSFLmF7pDW/0=;
-	b=T2cot3LP4V8+GeDKGi5HJEEiupPvAYb8TDb4AOupvqJarOLsSt7T0cjYzoTIU7+R0t3h
-	 KZM1ewBcqAkqxIoh+JThOPEJF/EvXemSiIkYM4sdFp6DkxSMVmDNUms+rDwbmyBQjxtxv
-	 IqS/olOniublSMIFQ7qkFCHfVgOtDXOXGm4EHtgh+qMvuOEZO8BE0gurdCim8iZ0X6MX4
-	 VBNgF4VlBMU7xv659NqsCj07lSOppyUO5488eV3qt/ezPtKkR4m/Ys8YTyBJEqta5G9cX
-	 8zCxnm3Lx7GJuO/qu2CZRwJteRYRWJRGmxN0XCk0F5edC170/x4caqcGCpRRqoExIyQ==
+	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
+	b=Tq5MDsUqCdv97EWSirCvrAXgdD1MbXO5+UONgpfncbtbYxzFHoXLCDAI8PIDflvqdswR
+	 T29Gjl0o0LHNGXGs71Vu988nCqck/eUqmMNffFmPzUEVjJVDXaaaVjOu4yn3dLvJ0g1Ye
+	 SLXMXH2ewEL40dlk+i3e7d9MHdBlv5Hb37SJ0g+0VqFNBEsS5we+sPhuqRDqX/Lxz+Psx
+	 Z0NCfv+6vDO6TbdO02/+3NYe7Y8axAIM9W6tWsV36NTLU57DZ/rKLZT+plHXtaKemCflb
+	 jWVCDzvAIydt7GB6ASzI4dbS57SaDxlGFxnl7AeLxH737q/mQFNRlYR8ZQTQHMddcDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQVO7paU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D7D606A6A9;
-	Tue,  8 Dec 2026 20:34:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2365D606A339;
+	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQVO7paU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128B51F00A1F;
-	Tue,  8 Dec 2026 20:34:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6360B1F00A04;
+	Tue,  8 Dec 2026 20:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762090;
-	bh=zIE3NYAQxTJ2G0f0Iv8Uu1mhUUx5iLKhSFLmF7pDW/0=;
+	s=k20260515; t=1796762086;
+	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WQVO7paUcwklqZKXewwz7hXNCYchBHozlmgU233SdKMh1xHbtSGVvzK0j8JiJp+CL
-	 ZK6R0JFA2i6TIll64Hq3pdEFLG0L8cMhjZKOdnX1KXtCr+nivuNnpI7xDQvqgN9+PX
-	 FIIJyY/ru56/HYdXO3FN2cUFo6nKzpgwZPg31LGeysxt9bHqayi8VQQPFb5m6FB4q4
-	 kpevWqqVyGNE0KtELkGSzMbdOe04PWrHrdlkbAqOXsV+ZGLYDjfheHwVdUM1c3qWnW
-	 uhmxS+aplGhoQNQs+3cQTr3ntj80jT3UR3a4W3Rf5phRHoTH27tlawS+Alkar+SsDz
-	 OZPb1ffFCXBHg==
-Subject: Re: [PATCH net-next v2 10/11] selftests: drv-net: tc_flower_police:
- Test policing with ntuple steering
+	b=gHfC1nhonMEUN4Ik+YBlwzI3W8hArx4wKf7z+KHNtPuTEuqfjQa9U6bZCwiMRSrwo
+	 dreQBWZLfEBYw4CLxuY0zH+w522pXYv1GuKQMKjxGfxSXGH/xEWSw1PWQ6MpzjcINj
+	 pfAOnTTsTwBzNz0VsOLvRS17HfQGQJcXYWe/Q198R0RwCLvLnTnnyulFldH5fuDj3Z
+	 b+Zbvz078ZO3saMQy1OECalO4T3R85cZi6SrgHzIW8oCgLsVpVLCpHy/qknEP0pKN6
+	 NH+gxMLKqCQiC0MF/s+ElAgqGySZb73T4fPiOH4bnYMYMM5fD+mDUxixMtsCLiwElC
+	 X3doDp9IrsINA==
+Subject: Re: [PATCH net-next v2 03/11] selftests: drv-net: tc_flower_police:
+ Test that rules do not leak
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:49 +0000
-Message-ID: <179676208961.3148.3528084234816973853@kernel.org>
-In-Reply-To: <20261207053305.1619757-11-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-11-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
+Date: Tue, 08 Dec 2026 20:34:44 +0000
+Message-ID: <179676208488.3148.9980920961744635436@kernel.org>
+In-Reply-To: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
+References: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,228 +64,197 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-- [Low] In police_with_ntuple()
-  (tools/testing/selftests/drivers/net/hw/tc_flower_police.py), the…
-- [Low] police_with_ntuple() handles a rejected second rule differently
-  in its two install-order variants.
-- [Low] _require_ntuple()
-  (tools/testing/selftests/drivers/net/hw/tc_flower_police.py, lines…
-- [Low] police_with_ntuple() requires exactly zero RX packets on every
-  queue except 0 and the ntuple target (`ksft_eq(idle, 0, ...)`, line…
-- [Low] selftests: drv-net: premature defer() in police_with_ntuple()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] _scale_fill() runs `tc [-force] -batch <file>` through cmd()
+  without a timeout argument.
+- [Medium] selftests: drv-net: police_no_leak() refill with force=True
+  masks leaks
+- [Low] The commit message says the test targets two driver bugs: a
+  missing release on rule removal, and a missing release on a failed…
 
 --
 
-selftests: drv-net: tc_flower_police: Test policing with ntuple steering
+selftests: drv-net: tc_flower_police: Test that rules do not leak
 
-This adds a police_with_ntuple test with two variants. Each installs an
-ntuple rule and a flower police rule for the same flow, in one of the two
-orders, then checks that the flow is rate limited. It also uses per-queue
-netdev qstats, with the RSS indirection table pointed at queue 0, to check
-that the flow lands on the ntuple queue.
+This adds a police_no_leak test to tc_flower_police.py. The test fills the
+device with skip_sw flower rules that carry a police action until the
+device refuses one. It then flushes the rules and checks that the device
+accepts the same number again.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index f6e966f998d45..77da58d6989c5 100755
+> index a87db0324b710..1a283e8d00870 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> @@ -564,6 +564,120 @@ def police_ring_size(cfg):
+> +def _scale_fill(cfg, count, force=False):
+> +    with tempfile.NamedTemporaryFile("w") as tmp:
+> +        for i in range(count):
+> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
+> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
+> +                      f"{_police(100)}\n")
+> +        tmp.flush()
+> +        res = cmd(f"tc {'-force ' if force else ''}-batch {tmp.name}",
+> +                  fail=False)
+
+[Severity: Medium]
+
+Can this tc -batch run take longer than the default cmd() timeout?
+
+No timeout is passed here, so cmd() uses the default from
+tools/testing/selftests/net/lib/py/utils.py:
+
+    background=False, host=None, timeout=20, ksft_ready=None,
+
+The batch has up to 1025 skip_sw flower filters with a police action, and
+each one needs a synchronous driver offload. A device that takes more than
+about 19.5 ms per offload would run past 20 seconds.
+
+When that happens, cmd._process_terminate() does:
+
+    stdout, stderr = self.proc.communicate(timeout=timeout)
+
+This raises subprocess.TimeoutExpired, but it does not kill the tc child.
+The test then fails with a traceback, and tc -batch keeps adding rules in
+the background while the deferred tc filter del and clsact qdisc cleanup
+run.
+
+Later in the series, police_no_leak is followed by other tests such as
+link_baseline and police_rate. Could a leftover tc -force -batch add
+filters into the clsact qdisc that the next test sets up?
+
+The bulk flush and the deferred cleanup in police_no_leak() also use the
+default timeout, and they remove up to 1024 offloaded filters:
+
+    cmd(f"tc filter del dev {cfg.ifname} ingress")
+    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+
+Would a timeout scaled to the rule count work here? Other drv-net tests
+already pass a larger timeout for long-running commands. This code is
+still the same at the end of the series.
+
+> +    if res.ret and "Command failed" not in res.stderr:
+> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
+> +    return _count_filters(cfg)
 
 [ ... ]
 
-> +def _require_ntuple(cfg):
-> +    feat = ethtool(f"-k {cfg.ifname}", json=True)[0]["ntuple-filters"]
-> +    if not feat["active"]:
-> +        if feat["fixed"]:
-> +            raise KsftSkipEx("Device does not support ntuple-filters")
-> +        defer(ethtool, f"-K {cfg.ifname} ntuple-filters off")
-> +        cmd(f"ethtool -K {cfg.ifname} ntuple-filters on", fail=False)
-
-[Severity: Low]
-Can toggling ntuple-filters here reset the device with no matching carrier
-wait?
-
-On i40e, i40e_set_features() does:
-
-    need_reset = i40e_set_ntuple(pf, features);
-
-    if (need_reset)
-        i40e_do_reset(pf, I40E_PF_RESET_FLAG, true);
-
-After that reset the link comes back asynchronously. bnxt also calls
-bnxt_reinit_features() when BNXT_FLAG_RFS changes, though bnxt restores the
-carrier synchronously.
-
-In police_with_ntuple(), the only carrier waits are in the cnt < 2 channel
-branch. If the device already has 2 or more combined channels,
-_check_baseline_rate(), the rule installs and _iperf3() can run while the
-link is still recovering.
-
-On cleanup, the ntuple-filters off defer is registered before the channel
-defers. It therefore runs after the channel carrier wait, and nothing waits
-for it. Could police_link_flap then start with the carrier down?
-
-Should the toggle and its deferred undo wait on
-/sys/class/net/<ifname>/carrier, the same way the channel change does?
-
-> +        feat = ethtool(f"-k {cfg.ifname}", json=True)[0]["ntuple-filters"]
-> +        if not feat["active"]:
-> +            raise KsftSkipEx("Cannot turn ntuple-filters on")
-
-[ ... ]
-
-> +def police_with_ntuple(cfg, ntuple_first):
+> +def police_no_leak(cfg):
 > +    """
-> +    Check that an ntuple rule and a police rule for the same flow both take
-> +    effect, whichever is installed first: the flow is policed and lands on
-> +    the ntuple queue only.
+> +    Fill the device with police rules, flush them, and check that it then
+> +    takes exactly as many rules again.
 > +    """
-
-[ ... ]
-
-> +    cnt = channels.get("combined-count", 0)
-> +    if cnt < 2:
-> +        if channels.get("combined-max", 0) < 2:
-> +            raise KsftSkipEx("Need at least 2 combined channels")
-> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-> +              lambda x: x.strip() == "1", deadline=30)
-> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
-> +        try:
-> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 2})
-> +        except NlError as ex:
-> +            raise KsftSkipEx("Cannot set 2 combined channels") from ex
-> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-> +                  lambda x: x.strip() == "1", deadline=30)
-> +        cnt = 2
-> +    queue = cnt - 1
-> +    _set_rss_indir(cfg, ehdr, [0])
+> +    _setup_clsact(cfg)
 > +
-> +    _check_baseline_rate(cfg)
-> +    flow = f"flow-type udp6 dst-ip {dst} action {queue}"
-> +    if ntuple_first:
-> +        _add_ntuple(cfg, flow)
-> +        added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-> +        if not added:
-> +            _skip_rejected(cfg, err, 10, "Policer next to the ntuple rule")
+> +    limit = 1025
+> +    # Each rule uses its own address, starting with the second one
+> +    if _local_prefix(cfg).num_addresses <= limit:
+> +        raise KsftSkipEx(f"LOCAL_PREFIX_V6 too small, need {limit + 1} "
+> +                         "addresses")
+> +    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+> +    if not _wait_police_freed():
+> +        raise KsftSkipEx("Police actions present before the test")
+> +    full = _scale_fill(cfg, limit)
 
 [Severity: Low]
-Can a device that refuses the channel change turn this skip into a
-failure?
 
-Both defer() calls are queued before cfg.ethnl.channels_set() with
-combined-count 2 is attempted. If that call raises NlError, the test
-raises KsftSkipEx, but ksft_flush_defer() still runs the queued restore
-of combined-count cnt.
+Does this test cover the failed install case that the commit message
+describes?
 
-That restore does not short-circuit on an unchanged count. In
-ethnl_default_set_doit(), ops->set_validate() runs before ops->set().
-ethnl_set_channels_validate() returns -EOPNOTSUPP when the driver has
-get_channels but no set_channels. netdev_reconfig_start() and
-ethnl_ops_begin() also run before ops->set(). So the
-if (!mod) return 0 check in ethnl_set_channels() is never reached.
+The commit message says:
 
-The restore then fails the same way the original call did.
-ksft_flush_defer() catches the exception, prints a Defer Exception
-traceback and sets KSFT_RESULT to False. The case is reported as
-"not ok ... # SKIP", and ksft_exit() returns 1 for the whole run. The
-carrier wait_file() defer also runs for a link that was never touched.
+  Drivers often reserve a policer or a classifier entry before they know
+  whether a rule can be installed. Missing the release on rule removal or on
+  a failed install leaks the entry, and the device eventually rejects valid
+  rules.
 
-Would it be better to register both defers only after channels_set()
-to 2 succeeds, the same way _set_rss_indir() and _add_ntuple() do?
+This first fill runs without -force, so tc -batch stops at the first error.
+The only failed install is therefore rule full+1, and it fails because the
+limiting resource has run out. That means the driver cannot have reserved
+and then leaked a unit of the limiting resource.
 
-[Severity: Low]
-The two install orders seem to handle a rejected second rule differently.
+Suppose the driver reserved a unit of some other resource and did not
+release it when the install failed on the bottleneck. That resource held
+at least full+1 units at that point. After the flush it still has at least
+full units free, so the refill takes full rules again and this check
+passes:
 
-In police_first, a rejected ntuple rule is followed by an iperf3 run and
-_check_rate(). A broken policer is then reported as a failure.
+    ksft_eq(refill, full, "Rules taken after the flush")
 
-Here, a rejected policer goes to _skip_rejected(). That only checks that no
-tc filter was left behind, then raises KsftSkipEx. Nothing checks that the
-ntuple rule installed first still steers the flow to queue.
+The refill's own failure at rule full+1 happens after the last measurement,
+so it is never observed either.
 
-The commit message mentions devices that implement both rules with a single
-classifier lookup. On such a device, could a rejected policer that damages
-the shared entry and breaks steering be reported as SKIP here? The same kind
-of damage in the other order is reported as FAIL.
+The caveat "it only catches a leak in the bottleneck resource" does not
+say that failed install leaks are never exercised. Could the commit message
+say this, or could the test take a measurement after a failed install?
 
-The commit message also says:
+This code is still the same at the end of the series.
 
-    A device without ntuple filters, or one that rejects the second rule,
-    is skipped.
-
-The police_first path can fail instead of skipping. Should that sentence be
-adjusted?
-
-> +    else:
-> +        _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-> +        try:
-> +            _add_ntuple(cfg, flow)
-> +        except KsftSkipEx:
-> +            # Rejecting the ntuple rule must not break the policer
-> +            got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +            if _check_rate(got, RATE_MBIT, "policer after ntuple rejection"):
-> +                raise
-> +            return
+> +    if not full:
+> +        raise KsftSkipEx("Rule not offloaded")
+> +    if full == limit:
+> +        raise KsftSkipEx(f"Device accepted all {limit} rules, cannot fill it")
+> +    ksft_pr(f"Device full after {full} rules")
 > +
-> +    before = _rx_queue_pkts(cfg)
-> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +    after = _rx_queue_pkts(cfg)
-> +    _check_rate(got, RATE_MBIT, "ntuple steered flow")
-> +
-> +    delta = {q: after[q] - before.get(q, 0) for q in after}
-> +    ksft_ge(delta.get(queue, 0), _expected_pkts(got) * 0.9,
-> +            f"Policed flow not on ntuple queue {queue}: {delta}")
-> +    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
-> +    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+> +    cmd(f"tc filter del dev {cfg.ifname} ingress")
+> +    left = _count_filters(cfg)
+> +    if left:
+> +        raise KsftFailEx(f"{left} rules left after the flush")
+> +    if not _wait_police_freed():
+> +        raise KsftFailEx("Police actions still present after 5 s")
+> +    refill = _scale_fill(cfg, full + 1, force=True)
+> +    ksft_eq(refill, full, "Rules taken after the flush")
 
-[Severity: Low]
-The commit message and docstring say the flow "lands on the ntuple queue
-only". Does this check actually enforce that?
+[Severity: Medium]
+Does -force on the refill hide some of the leaks this test is meant to
+catch?
 
-_set_rss_indir(cfg, ehdr, [0]) sends all non-steered traffic to queue 0, and
-the idle sum always leaves queue 0 out.
+The refill batch holds full + 1 rules, so -force only changes the
+outcome when one of the first full rules fails. If rules 0 .. full - 1
+all go in, tc -batch reaches the last rule in either mode, and refill
+comes out as full or full + 1 whether or not the flag is set.
 
-If the device starts with fewer than 2 combined channels, the test sets
-exactly 2, so queue is 1. The queue-scope qstats dump only reports the real
-RX queues, so delta only has keys 0 and 1. idle is then always 0 and this
-ksft_eq() can never fail.
+When an earlier rule fails, -force lets tc carry on. The extra rule at
+index full can then take the bottleneck slot that the failed rule left
+free.
 
-With any channel count, the only limit on policed packets landing on queue 0
-is the ksft_ge() against 90% of _expected_pkts(got). The police burst adds
-roughly 840 more packets. A device that steers about 10% of the policed flow
-to the RSS default queue would therefore still pass.
+Take a driver that uses the action index as the policer slot, where
+classifier entries are the bottleneck. Assume the flush leaked the
+policer behind action index 1:
 
-Should the wording describe what is actually checked? That is: mostly on the
-ntuple queue, and nothing on other non-default queues when there are more
-than 2. Or should the test require at least 3 queues, or put a limit on
-queue 0 traffic?
+- On the refill, rule 0 is rejected, and fl_change() drops the new
+  filter through __fl_put().
+- __fl_put() only releases the police action later, from
+  fl_destroy_filter_work().
+- The remaining rules therefore get action indices 2 .. full + 1, so
+  rules 1 .. full install full filters.
+- _count_filters() returns full and the ksft_eq() check passes.
 
-[Severity: Low]
-Could this zero-tolerance check give a false failure on devices that steer
-traffic in other ways?
+The same happens if the driver leaks the match entry for rule 0's
+destination address while policers are the bottleneck. Rule 0 fails on
+the stale key, and the extra rule fills the gap with an address the
+first fill never used.
 
-The test relies only on the RSS indirection table [0] to place non-ntuple
-traffic. Two other mechanisms ignore that table:
+Without -force the batch stops at the first error. refill then comes
+out below full and the leak is reported. A device that still accepts
+rule full + 1 is caught either way.
 
-- aRFS, which turning ntuple-filters on also enables on mlx5, ice, bnxt and
-  sfc when RFS is configured.
-- ATR on i40e and ixgbe, which samples TCP flows by default.
+Is -force needed here, for example to ride over transient failures on
+some device? If not, could the refill run without it? Or could the test
+check that the accepted rules are exactly handles 1 .. full?
 
-With either active, the iperf3 TCP control connection could be steered to a
-queue other than 0 or the ntuple target. So could a remote control ssh
-connection over NETIF in single-interface setups. Those packets would count
-as idle traffic even though ntuple steering and the policer both work.
-
-Should the test disable these mechanisms or check for them, for example via
-rps_sock_flow_entries or the ATR priv flag?
+This code is still the same at the end of the series.
 
 [ ... ]
 
