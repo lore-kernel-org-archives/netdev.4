@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763328;
-	b=WwKNV1VW0ls8bXBDQ+m3z5oJH1Q6Vc8lLnRyPGdKlKoEyJuMcAXoUt7bZ1sK9pBXPsXG
-	 9jdRf4FPRbGJutMv7OmiwYjPZeXaL4XPukBu1wHyxcF20UwfFjyYe+yRud1k77lloiZkM
-	 Kzu6lFy23yuFEUYm9yMc6o4yzY6Jt40D80o8zfL90177jKmzRtBYX9uaAwGkjLVWyVx05
-	 JIZaNukWny82WzD2XBH2/mpL9N+0naahDcZz5RCaUWSlCdVBAN2PS2pYNYLJQH60TH2Vf
-	 WWL7rgZ0lPczC7vGBYtUb9aMcCL3FrP8IET1UBIXIKvIAhMSemnT4ceycTGSqDlyW1w==
+	t=1796763507;
+	b=IsqJoW9heFUnPhbzDtt7zKkmhubl6HStGYgja6S0he99VT0nkxUC+oOygaHF1DkhCbY2
+	 T6c4EhuQsRJCSsOP2+1tyw7QwDFQLv27GY90yQ5Zldce9FkEaLTauHn4GVIa2CXNkZods
+	 qQQ3vjwoJV+26l9F3AYKbtaAWmONhmbmal7cEamj3hSKe4GR+T+l7UhMJXiqTAuinnCHn
+	 TH40z6NH/n2cJ7KlrtRf2DZ/7RalzloMBdWheOxzgVNd3Cd8Ci5cUBf31aUhhwV71KzGx
+	 zL9WlmyLXNxs8lm0FVZYppBDP4qulmhFuf4c6SmPXH5AbL+7cz07aTlONHTCHAXEjeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kFkq6MJTmmhZ6jenDAeIlyDlAu3m2tmYU3q71yF3KTk=;
-	b=mpK/+QchjF5D7Yof14E26XPK/LKlKLFB/8Xq6kdHhGdaCOn3KSIlXgwfbozf8sVw8Pgy
-	 DzlJKN+zqVjggGo7RWCGz9qaGwtyppLtxXND+laH9pc03aze7DEV35xQo6FAcp12kUUpo
-	 dpTZ3XsykMPAW3df8abaDfDj8DlhIZe4s5+PhK749o6RKhIkK3qjM90LWWTTNVBFJ4A4C
-	 5YvAtdvMZyNKtYvBDTbdBu1/qHcuDhVYquIpYTMie5siRuLliEjYnaHFgPHroAFSSpHJy
-	 aTDWThjkVLgq0En7ImSLFqlNTlfpuEuSDa7OMMDLK1dLKzUYwiLmEs2IA6avKDAw1Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763507;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=7dqx5+4uWcHnRsGlgFRUOaj3I/ybYrFulIA6O1sEpok=;
+	b=CKkgN0Mz/EWFS6VMR1YNmARhrfviZpqfdm3/YALXnyf6eUJjZyiiEjhGoNM3PV5XfAsE
+	 wb3evI9i2bHteD+gSVlKg+zy7Ri8mrI2NKrHLaDGZ4AZoC3fGPocUTTnsIOsGLwzBysdt
+	 zxy3VCkw3j+WCSJGmv+NI63zdBSxGtMGnVTeLFFBq4DABgnBxFsc4NrbmWqcux3weBXvD
+	 7Kg0MenMKOT4lgSiobvOoQQMZlZO1dYlmgH9nZI+17ouxFn5/JuphO6/ZyDqJakkNqqt0
+	 OqYU+rXnZO500CzkXGeEDBG3K82pIMP2oX7V42MIOa+Kz0j74kRM/WusRxPoEFNZcSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKAqfIO7;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYivfhVb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE90606A33B
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 20:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE90606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2C3606A33B;
+	Tue,  8 Dec 2026 20:58:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKAqfIO7
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso376495ad.2
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 12:55:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796763327; x=1797368127; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kFkq6MJTmmhZ6jenDAeIlyDlAu3m2tmYU3q71yF3KTk=;
-        b=eKAqfIO7aIBEzHAT0qQZXI664z+x+0qVaw3fQo6zJ98oMy3uAe5nYdpgdWboeb7xSN
-         OQgUxS+aI/nrxO8qp78TIogr16/kv6LoDilygGd6ysr39XmSs2r66JVzG3hbcdgNdC9H
-         KeGhEgcG/wbWRhIGEwZzm/C+FvOxFHQ7hPN62Fle1kA+6Idsq95kO/g/5XbvCpiv4c9J
-         h9delLYPdua0QDNd+3n9nkjkGhZm3ijttOG8hhlYuGYAEw+lrMotP7kK5GFzHF9zFMV8
-         okwvawlnWTVz3oDspZ6/OnDWtLpyjhfoeuZiKsR62PMgJ6b0VyK1sxqktX+4GmY8USjb
-         iwEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796763327; x=1797368127;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kFkq6MJTmmhZ6jenDAeIlyDlAu3m2tmYU3q71yF3KTk=;
-        b=L4eS5jcTQpxjCPbi68aY+U+fPS9dbwSGlYCUzi0hp4CVw2yC+Us/DMlweRytv9isBM
-         LjLGi4MYu+8V/m48jLJMfkE4CkWD/OoxTMeBByPB6rjUud27lFtLyDGWvlTl9XRYff2b
-         CNnS967aWYZEHeZnq1gs6FsV0Jmd4u3nX8XEZOlVNnP3PMIn4Bmx2RFqeuk6jDy5G8Bu
-         PQXvWSvuCp1112CzKTqoqavgbZc3sZcloGhfsn4KqKIu5h3h867wvhn+HwI9CFzIAb59
-         oN1wui72N/1wXpUnSQQPgdhZEoxPEocNXz8kNICEIpcYKoq0WL4A6K+c6MN9XQxR5Fwo
-         npdQ==
-X-Gm-Message-State: AB4q+uGVLgTQTGwO0ONjv30Hr1qcWBc3Ro+DKI9xHJJseT+dVglkONjj
-	Da4Nd4DCnqp+cvDgJeOjREC7sNUDgfApVfhDPm02gK7IAD816qslhuDg
-X-Gm-Gg: AZFdTZc6AQibZmrIqGMvHc1Styhp9bh02xvTwfwdLY8rmoIY0Ew0NWdXotmveQulMrm
-	tkFeprgx7wFkfQ+b7+eq/GqIH5pXqh7gidn/i3mxbPbU80j4f/R6iW1d08vRf7JT8PU5DQCdsYu
-	OBXYnS6DG8NONRd50Xmk6Jn7Xs7WrT40BfhzM90rX15zZ/U7C8pza/pR/SWre6F+EgUfrFsngyz
-	ewtnfWru8j6e1Lgp1o+RzlNGdE2mTMvzscwkPfp5bj9iyiR498CpLMoLIyqNx4ni5/UBe0Kq48j
-	lim6QoKgBfzes2Ov/SAyR17rNfhiLKHD/byQHP956wL1dmyBQs6i+Y8qs0GI1M015nH12Ybj+5O
-	fyk/8iRyaNxTc4lETiuikkemNP8E1VkagTsC3EyI+CMQD/J7ztjG4k1FVPqFnWOdHAPuVETX7/w
-	2SUwYx04OHtwFbIrv3o5wT1lmJ9mEt1K5AczUErNimfMfHa6X4Zu+IBl4A8D4o1LLodK0yGVvaT
-	HnwwGuumo+A6ZFAlwvlWJIy2ZfC28p2Zwr9ZM/iuI6TLjjTEFWijCGQ7SAuRW+/pmPVgfJJxNTm
-	N273TF1z++Cb46vSsljSlhKEBInOKpasAQ==
-X-Received: by 2002:a17:90b:52d0:b0:3b5:1840:8e4 with SMTP id 98e67ed59e1d1-3b86f6b904emr866716a91.14.1796763327481;
-        Tue, 08 Dec 2026 12:55:27 -0800 (PST)
-Received: from localhost ([2a03:2880:7ff:8::])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcfb4sm397903b3a.6.2026.12.08.12.55.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 12:55:27 -0800 (PST)
-From: Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>
-Cc: netdev@vger.kernel.org,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	kernel-team@meta.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Dimitri Daskalakis <daskald@meta.com>,
-	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>
-Subject: [PATCH net RESEND 4/4] eth: fbnic: wait for both TWQs of a Tx queue to go idle
-Date: Tue,  8 Dec 2026 12:55:20 -0800
-Message-ID: <20261208205520.309882-5-dimitri.daskalakis1@gmail.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261208205520.309882-1-dimitri.daskalakis1@gmail.com>
-References: <20261208205520.309882-1-dimitri.daskalakis1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYivfhVb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DB51F0092B;
+	Tue,  8 Dec 2026 20:58:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796763506;
+	bh=7dqx5+4uWcHnRsGlgFRUOaj3I/ybYrFulIA6O1sEpok=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=nYivfhVbDUxCUHRkUtOGmsxum0XDsVwVnFRVWxR3LL5Ee1n7blDf6rJV5xJg8VzzM
+	 k9qxCTZ2tJOs0u4mMjfH9RRjNQbkTzzt0i7+6++BzLhLEOyDqXeVdmC1aBeKwVE6As
+	 RGAR+1cdQbqKJu6t0Y/OtzXWeIkQE89xRwFl1YKaFYTBzlDUR/GCbp1Q+RQcPqWgUb
+	 ytJ9PG+Bj5DOQMdPq4WfhWrjq82zgPUV1Vgv73DAsDl/I8dObW80WdGnIykb5JfQA6
+	 nJbRy+Y5hCjDpPmEa3zePb3361q4mLlThCVWNOFAI0kNqJtSKPtDrKFV2lvOqX5GLj
+	 UagcP1/N4eWhA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Kris Pan <kris.pan@intel.com>
+Cc: Kris Pan <kris.pan@intel.com>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, Peter Zijlstra <peterz@infradead.org>,
+ Frederic Weisbecker <frederic@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Waiman Long <longman@redhat.com>, Michal =?utf-8?Q?Koutn=C3=BD?=
+ <mkoutny@suse.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ netdev@vger.kernel.org, Radu Rendec <radu@rendec.net>
+Subject: Re: [RFC PATCH 2/8] genirq: Track automatic vs. explicit affinity
+ provenance
+In-Reply-To: <20261208064413.1613273-3-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
+ <20261208064413.1613273-3-kris.pan@intel.com>
+Date: Tue, 08 Dec 2026 21:58:22 +0100
+Message-ID: <87v753ij69.ffs@fw13>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,94 +65,258 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Dimitri Daskalakis <daskald@meta.com>
+On Tue, Dec 08 2026 at 14:44, Kris Pan wrote:
 
-TWQ_IDLE, TQS_IDLE and TDE_IDLE have a bit per Tx work queue. Bit 2q
-is for TWQ0, and bit 2q+1 is for TWQ1. fbnic_wait_queue_idle() only
-tests bit q, which belongs to queue q/2. Thus, the wait covers a TWQ
-of the wrong queue (except when q = 0).
+This patch does too many things at once and is unreviewable. As I
+skimmed through it I give you a few comments and I have questions about
+the overall design or the lack of it.
 
-Test both of the queue's TWQ bits in those registers.
+> diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
+> index cd5689e383b00..55da84041d991 100644
+> --- a/kernel/irq/cpuhotplug.c
+> +++ b/kernel/irq/cpuhotplug.c
+> @@ -56,6 +56,9 @@ static bool migrate_one_irq(struct irq_desc *desc)
+>  	struct irq_chip *chip = irq_data_get_irq_chip(d);
+>  	bool maskchip = !irq_can_move_pcntxt(d) && !irqd_irq_masked(d);
+>  	const struct cpumask *affinity;
+> +	bool was_auto = irq_affinity_is_auto(desc);
+> +	bool had_set = irqd_has_set(d, IRQD_AFFINITY_SET);
+> +	bool provenance = false;
+>  	bool brokeaff = false;
+>  	int err;
+>  
+> @@ -122,6 +125,19 @@ static bool migrate_one_irq(struct irq_desc *desc)
+>  		}
+>  		affinity = cpu_online_mask;
+>  		brokeaff = true;
+> +		/*
+> +		 * The kernel replaces the request with the online mask, so
+> +		 * the recorded mask is no longer the administrator's pin.
+> +		 * Record the placement as automatic, exactly like
+> +		 * irq_setup_affinity() does for a request which lost every
+> +		 * online target; otherwise a later isolation filter treats
+> +		 * the rewritten mask as an explicit request and can program
+> +		 * a runtime-isolated CPU while a housekeeping CPU is
+> +		 * online.
+> +		 */
+> +		irqd_clear(d, IRQD_AFFINITY_SET);
+> +		irq_affinity_set_auto(desc);
+> +		provenance = true;
+>  	}
+>  	/*
+>  	 * Do not set the force argument of irq_do_set_affinity() as this
+> @@ -142,6 +158,11 @@ static bool migrate_one_irq(struct irq_desc *desc)
+>  
+>  		affinity = cpu_online_mask;
+>  		brokeaff = true;
+> +		if (!provenance) {
+> +			irqd_clear(d, IRQD_AFFINITY_SET);
+> +			irq_affinity_set_auto(desc);
+> +			provenance = true;
+> +		}
+>  
+>  		err = irq_do_set_affinity(d, affinity, false);
+>  	}
+> @@ -150,6 +171,12 @@ static bool migrate_one_irq(struct irq_desc *desc)
+>  		pr_warn_ratelimited("IRQ%u: set affinity failed(%d).\n",
+>  				    d->irq, err);
+>  		brokeaff = false;
+> +		if (provenance) {
+> +			if (had_set)
+> +				irqd_set(d, IRQD_AFFINITY_SET);
+> +			if (!was_auto)
+> +				irq_affinity_clr_auto(desc);
+> +		}
 
-This bug was found by AI and verified in QEMU.
+That's the best you could come up with?
 
-Forced TWQ1 of Tx queue 3 to never read idle in QEMU, with rx 2 tx 2
-(queue 3 is the XDP Tx queue of rxq 1's vector), and bound devmem to
-rxq 1:
-  before: bind succeeds
-  after:  bind fails with ETIMEDOUT:
-    wait for queue Tx3 idle failed 0x0800(0): ffffff7f (mask: 000000c0)
+1) Clearing the IRQD_AFFINITY_SET bit is required for consistency
+   independent of this. So this want's to be split out into a standalone
+   patch.
 
-Fixes: da43127a8edc ("eth: fbnic: support queue ops / zero-copy Rx")
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
----
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 32 ++++++++++++--------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+2) This whole provenance dance is tasteless hackery
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-index 62b67940c13e..fe769c33b117 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-@@ -2532,36 +2532,44 @@ int fbnic_wait_all_queues_idle(struct fbnic_dev *fbd, bool may_fail)
- 	return err;
- }
- 
-+struct fbnic_queue_idle_reg {
-+	u32 reg;
-+	u8 bits_per_q;
-+};
-+
- static int
- fbnic_wait_queue_idle(struct fbnic_net *fbn, bool rx, unsigned int idx)
- {
--	static const unsigned int tx_regs[] = {
--		FBNIC_QM_TWQ_IDLE(0), FBNIC_QM_TQS_IDLE(0),
--		FBNIC_QM_TDE_IDLE(0), FBNIC_QM_TCQ_IDLE(0),
-+	static const struct fbnic_queue_idle_reg tx_regs[] = {
-+		{ FBNIC_QM_TWQ_IDLE(0), 2 }, { FBNIC_QM_TQS_IDLE(0), 2 },
-+		{ FBNIC_QM_TDE_IDLE(0), 2 }, { FBNIC_QM_TCQ_IDLE(0), 1 },
- 	}, rx_regs[] = {
--		FBNIC_QM_HPQ_IDLE(0), FBNIC_QM_PPQ_IDLE(0),
--		FBNIC_QM_RCQ_IDLE(0),
-+		{ FBNIC_QM_HPQ_IDLE(0), 1 }, { FBNIC_QM_PPQ_IDLE(0), 1 },
-+		{ FBNIC_QM_RCQ_IDLE(0), 1 },
- 	};
-+	const struct fbnic_queue_idle_reg *regs;
- 	struct fbnic_dev *fbd = fbn->fbd;
- 	unsigned int val, mask, off;
--	const unsigned int *regs;
- 	unsigned int reg_cnt;
- 	int i, err;
- 
- 	regs = rx ? rx_regs : tx_regs;
- 	reg_cnt = rx ? ARRAY_SIZE(rx_regs) : ARRAY_SIZE(tx_regs);
- 
--	off = idx / 32;
--	mask = BIT(idx % 32);
--
- 	for (i = 0; i < reg_cnt; i++) {
--		err = read_poll_timeout_atomic(fbnic_rd32, val, val & mask,
-+		unsigned int bit = idx * regs[i].bits_per_q;
-+
-+		off = bit / 32;
-+		mask = GENMASK(regs[i].bits_per_q - 1, 0) << (bit % 32);
-+
-+		err = read_poll_timeout_atomic(fbnic_rd32, val,
-+					       (val & mask) == mask,
- 					       2, 500000, false,
--					       fbd, regs[i] + off);
-+					       fbd, regs[i].reg + off);
- 		if (err) {
- 			netdev_err(fbd->netdev,
- 				   "wait for queue %s%d idle failed 0x%04x(%d): %08x (mask: %08x)\n",
--				   rx ? "Rx" : "Tx", idx, regs[i] + off, i,
-+				   rx ? "Rx" : "Tx", idx, regs[i].reg + off, i,
- 				   val, mask);
- 			return err;
- 		}
--- 
-2.52.1
+   I assume you want the flags cleared for irq_do_set_affinity(), but
+   you can simply expand that function with a 'mode' argument which
+   tells it what to do.
 
+   Then none of this nonsense is required and irq_do_set_affinity() can
+   update the flags on success.
+
+3) The extra state bit handling is even more tasteless
+
+   Interrupts can have the following affinity states:
+
+        - AUTO
+        - SET
+        - MANAGED
+
+   Which all are involved in this magic. So it's actually about three
+   bits which need to be looked at.
+
+   IRQD_AFFINITY_SET has no reason to exist in irq_data. There is a
+   single user in tree (arch/mips/bcm63xx/irq.c) which reads it for the
+   completely wrong reasons. That's trivial enough to fix. Nothing uses
+   the setter (the code which used to use both was removed years ago).
+   The rest is just debugfs output and that's irrelevant and no stable
+   ABI.
+
+   The managed bit has to stay there, but that's a setup only assignment.
+
+   So the obvious solution is to add a 'affinity_state' member to struct
+   irq_desc and store the state in it. Then all of this operates on a
+   single state storage which avoids the complete provenance hack
+   because irq_do_set_affinity() can operate on the provided mode for
+   selecting a CPU and then do:
+
+           desc->aff_state = new_state;
+   
+   _AFTER_ the affinity was updated successfully.
+
+> @@ -536,6 +537,14 @@ static int alloc_descs(unsigned int start, unsigned int cnt, int node,
+>  		desc = alloc_desc(start + i, node, flags, mask, owner);
+>  		if (!desc)
+>  			goto err;
+> +		/*
+> +		 * A managed interrupt is placed by irq_create_affinity_masks()
+> +		 * (MSI or core affinity allocation, not only blk-mq) and does
+> +		 * not take part in the runtime isolation filter.  It must not
+> +		 * be reported as automatically placed.
+> +		 */
+> +		if (irqd_affinity_is_managed(&desc->irq_data))
+> +			irq_affinity_clr_auto(desc);
+
+It'd be too obvious to do it where the descriptor is initialized, right?
+
+>  		irq_insert_desc(start + i, desc);
+>  		irq_sysfs_add(start + i, desc);
+>  		irq_add_debugfs_entry(start + i, desc);
+> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+> index ec3ecb0e48cec..ae9eedf6f9664 100644
+> --- a/kernel/irq/manage.c
+> +++ b/kernel/irq/manage.c
+> @@ -452,6 +452,10 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
+>  		}
+>  
+>  		cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
+> +		if (!affinity->is_managed)
+> +			irq_affinity_set_auto(desc);
+> +		else
+> +			irq_affinity_clr_auto(desc);
+
+Sigh.
+
+>  		/* Restore the activation state */
+>  		if (activated)
+> @@ -461,16 +465,58 @@ int irq_update_affinity_desc(unsigned int irq, struct irq_affinity_desc *affinit
+>  	return -EINVAL;
+>  }
+>  
+> +enum irq_affinity_origin {
+> +	IRQ_AFFINITY_SET_AUTO,
+> +	IRQ_AFFINITY_RESTORE_AUTO,
+> +	IRQ_AFFINITY_CLEAR_AUTO,
+> +};
+> +
+>  static int __irq_set_affinity(unsigned int irq, const struct cpumask *mask,
+> -			      bool force)
+> +			      bool force, enum irq_affinity_origin origin)
+>  {
+>  	struct irq_desc *desc = irq_to_desc(irq);
+> +	bool old_auto;
+> +	int ret;
+>  
+>  	if (!desc)
+>  		return -EINVAL;
+>  
+>  	guard(raw_spinlock_irqsave)(&desc->lock);
+> -	return irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
+> +	old_auto = irq_affinity_is_auto(desc);
+> +	switch (origin) {
+> +	case IRQ_AFFINITY_SET_AUTO:
+> +		/*
+> +		 * Managed interrupts never carry the automatic placement
+> +		 * bit: irq_update_affinity_desc() clears it when the
+> +		 * descriptor becomes managed, and a driver hint on an
+> +		 * MSI-X vector must not set it again.
+> +		 */
+> +		if (!irqd_affinity_is_managed(&desc->irq_data))
+> +			irq_affinity_set_auto(desc);
+> +		break;
+> +	case IRQ_AFFINITY_RESTORE_AUTO:
+> +		/*
+> +		 * Leave the provenance alone.  Restoring a recorded
+> +		 * automatic placement must not turn an explicit pin which
+> +		 * was set in the meantime back into automatic placement:
+> +		 * a /proc/irq/N/smp_affinity write stays authoritative
+> +		 * across a device reset.  The bit is already set when the
+> +		 * placement is still automatic, so there is nothing to do.
+> +		 */
+> +		break;
+> +	case IRQ_AFFINITY_CLEAR_AUTO:
+> +		irq_affinity_clr_auto(desc);
+> +		break;
+> +	}
+> +
+> +	ret = irq_set_affinity_locked(irq_desc_get_irq_data(desc), mask, force);
+> +	if (ret) {
+> +		if (old_auto)
+> +			irq_affinity_set_auto(desc);
+> +		else
+> +			irq_affinity_clr_auto(desc);
+> +	}
+
+More of the same....
+
+> +	return ret;
+>  }
+  
+> +int irq_restore_affinity_auto(unsigned int irq, const struct cpumask *cpumask)
+> +{
+> +	return __irq_set_affinity(irq, cpumask, false,
+> +				  IRQ_AFFINITY_RESTORE_AUTO);
+> +}
+
+Unused function until the networking patch ... So why is this here?
+
+> @@ -628,7 +709,20 @@ int irq_setup_affinity(struct irq_desc *desc)
+>  		if (cpumask_intersects(&mask, nodemask))
+>  			cpumask_and(&mask, &mask, nodemask);
+>  	}
+> -	return irq_do_set_affinity(&desc->irq_data, &mask, false);
+> +	/*
+> +	 * Read IRQD_AFFINITY_SET after the block above: it may have been
+> +	 * cleared because the requested targets are offline, in which case
+> +	 * this placement is automatic again.
+> +	 */
+> +	old_auto = irq_affinity_is_auto(desc);
+> +	set_auto = !irqd_has_set(&desc->irq_data, IRQD_AFFINITY_SET) &&
+> +		   !irqd_affinity_is_managed(&desc->irq_data);
+> +	if (set_auto)
+> +		irq_affinity_set_auto(desc);
+> +	ret = irq_do_set_affinity(&desc->irq_data, &mask, false);
+> +	if (ret && set_auto && !old_auto)
+> +		irq_affinity_clr_auto(desc);
+> +	return ret;
+
+And another instance of the same bit fiddling. At least at this point
+you should have started to think about whether your copy & pasta orgy is
+the right approach.
+
+The way how something like this is approached is to make an inventory of
+the existing mechanism and constrast it to the design goal. Then sit
+down and think how the code can be refactored to make this work.
+
+And this refactoring wants to be done in small, reviewable and easy to
+understand steps, which at the very end make it easy to integrate the
+new functionality. Bonus points when you manage it to make the code
+simpler and easier to understand.
+
+Just sprinkling random crap all over the place until it "works" by some
+definition of "works" is not cutting it.
+
+Thanks,
+
+        tglx
