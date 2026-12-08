@@ -1,48 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796696853;
-	b=P7+3nCngOO1a3qB4xPZvjPD9GeemoBUwYNb8wmFxtCCaV0tO/kMvsSNTaB1hjxE+E3Fu
-	 Lwjis926IKilrTeZrcDk6VoUPl1s00jF0rqj+eg+Ddxm4tysBz3HpOo1pow4Lylv25nXa
-	 5eEBw2x2TehVLvWfjtD9+oWifvH+C3mAFrEpF2yatPFrlyuxEvBXVMqYXOwHgdDlF9liI
-	 SR0B0UAaqOtG5Dn7qn7IuvUbXinvx0uOGgJAPRLFBGRHB/FJMj30dmhM66rsfB6eoX8YD
-	 iry5jQoCZgMV96TUCO2pCtjB/q6EJaAJlbFOS0s/Xz2ZF8WMFMUvRsIS4U++ztT4bPw==
+	t=1796696922;
+	b=ko0o6MK6u7k2h1Np6ui+m0njt9IHBPm8hBNptYoIycRcxoKgPeXfO6C/ga3zmlyb260A
+	 Yv7ChQ69waNCC7ra4jXVLELBqLMMGtVqlvNLOcCluvzrkQDKLp9RJYN/hv5jothl2Z457
+	 vlaoKL4iCUP0pYErtcnNKHTymuh20bLkTGcVOOXP+BQKWshoVaNFtedYEn0qjy6Cprhdc
+	 WnfJyC/YbLgt/W3F+1dqjyLW3Fg6U/oqaJ46fBwpw91wOCZv7RlMNLm9uDgO8Xdv4WSVO
+	 qp+/GqdQE+C+B2ivbaWIYN+INctg7oaEc1X3v/qD1IbVzfcrGGCRqDNdDluTvAUzk+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696853;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:User-Agent:Cc:Subject:
-	 In-Reply-To:X-Lms-Return-Path:Content-Transfer-Encoding:To:From:Date:
-	 Content-Type:References:Message-Id:X-Original-From;
-	bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
-	b=yWhpqSEkZ+sSxwQvKg+/Yrw1t0VsxA6+QuN9d/wRX9tyXnOkgex9v8YbR0E8VXLPIBJT
-	 atJoWmBkf0mxtpP700/ONF3aBgB7TIbhFfC1e+aH28w2dc+77YtRL+nsg0mzDTeieV9z6
-	 9qXVm8NQq2mKJznjuAUkSLf7yzw7qMKfyNbrVS2ieZwZxnEiDbeWCSjvk5cHaU7UbFtW+
-	 Lr87821k4hRjuzcifNK7DWd0uqUPROlhyc37A84qWm3E18gfxfcykeLZCFXgqzgus3pjQ
-	 Y/mOQDW8p/eROzKp3Yhzf6rzvex1PYF6/QVegLrt4M8Eyio+2CE42zEN+AHW+PvMSWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696922;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rlvhxi+6YGJxgE79dY8XLI91ainNsqQfv9//BiPuA3M=;
+	b=RJZAZTr/MpWBGI4jjIIA40RoayTKaTEPC4exyI6PEBJdaYciZqtvmxmEdWoFp08DTt1R
+	 F/O0U+x4aQNpPTalpBscK749ezfEcV1btHog96BnugI/PBZEZT6J5j5d273Xb9ahFy8UN
+	 oLC2IcYB0DAFKXpMNWzYd0B6tjLJp2ykC4AauOH3+4hWmq2xeTeD7qeg7m8C3UF5BTqcO
+	 v8tVBl7ibSnT1Y3jrLKVjMKMhOnvyRU7SjrSl0nWX0TISMxl8ZxmmoZo+F7Ld1iy+6Nk3
+	 gEAcrtBn3PfeIUSpw/0id/sGTFQFOYC2hGU9OS2KAXCmZ7L8Kjo5sMI+HzNym2NmPvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XEL8MhvQ;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=waDkIW7o;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57F5606A32D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C57F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA065606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA065606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XEL8MhvQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796696846; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=3i6F968wG+xW/EBWDSA0+SEvdOlcDZWVDYY0D9xV7OY=;
- b=XEL8MhvQR6hXBCGQBrLtN2JSFReVa1Ck/pzOI5N6zYNZo3eCaaU3i4jBPdFxHWqVA1fDHW
- og0YuOL4eAWA9KkW4isXgk0fw/mITmfH6QihXz6ngoeAH0F2pUQxPTInvS0cCmbI4EQc0/
- WWMcEQsP075ptu3EUuIh15B3q15cztYyyCIuUU4YbB46A7oeZXHHIoCcXx6uSAohlDyDS0
- oQaNjthLpxwM7+iKRxYUoxFHi8Cp2SS+t0Y+ZJuz0ACXqfzdKnavQvmNYW6t8vSCQk1QDc
- fDIA9cU3EZdFKrEwycdkrBdMusDfGUmL0YJ1Bfm92DtzNuip56FKcOcK+ZAqYw==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=waDkIW7o
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so1881124a91.3
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 18:28:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796696921; x=1797301721; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rlvhxi+6YGJxgE79dY8XLI91ainNsqQfv9//BiPuA3M=;
+        b=waDkIW7o+f2dZ3Vsu2dEbiD+1L83EosCIborFxz+wOONNSFjJhybRiOae/nPDWJsVX
+         i3tNr4L6RwIG7twYf8U5WZV/RslIDw0cpyXX8y60wvnvzLrtBvgB6yEnLQtvkrAR7qim
+         5UpdTxNikeH627HkvquGopR9WmGDpHcxAq5x1XWhEuzT7gQYejG/nA9V+Z3I1sD73ZmD
+         oUL4ZGdy4s61hkedTp7IaAzgLsR/fOxYwhVdUL1qxOY2QWnynZxUilte1iAd3BQAwnHE
+         Db3n+y5qWYiVdC9hOG/oWQSe77m5DJ8XELtVPNivaUbFit7xkB030RfTBshBgpsIo1TZ
+         vzLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796696921; x=1797301721;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rlvhxi+6YGJxgE79dY8XLI91ainNsqQfv9//BiPuA3M=;
+        b=FZJAXET+QVsoX0PwAd7ULIjVy4/zo7VZ8VvH1Lhlup+jBOEX4j2TciemXsX4/4dv3x
+         FbJ6VOKSTetPeYpYB+L1pFFz//wl9jfNtXw7+LitnYfJjfGhE3ifMMnIzbRdEfiiLIN7
+         7MQdwUVcCz4s2+5GJz9tn/ghZKUX5YY6prVKaIiAZE35fgasiivdQILnCmKsKtRrYWAz
+         TCzbgrmPRw192hIVAAXTDpbbmuA3e1CE4Qinu7IVjyfjWEYHKN/9hsnkA2JhZ2juNhI4
+         +Uv0f6Zbs5LvTzAYzPreoogs+sTONIA5E980RRjpX/ob+EEqwAM1+jzvRRWRaCygcCxQ
+         nDdw==
+X-Forwarded-Encrypted: i=1; AL+hErGgWgV/cVXccsUz+DFNbBonyk2yH7Fvspfte+qMR4UUSkXZFya1Lx9nEA1v4pK1/L6K79N+++M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3V2+L4ccy27FSb/e8X14E1/CJXCzGw7tvcr6US70398iDKG/Z
+	Wm2iyX6cddhOlz/MahEc8JBc+7UMLlI0s/oEOantM7VmRhr4TrnFj/Kq
+X-Gm-Gg: AZFdTZff9B5F5vGhR/wNjh2t2IUjDLLa7J1STB4/QidSiOpUXXEvHN5S8D/kyehkkIm
+	PPGPKmTL7ZZoTUpX0novXuAPceaZlb0Os6Ag6WIkd/5EtGBaWN0Lr5hfLgHdvbmDA3hXjFoJg9G
+	/jH6Ex7xt8wrmGWAq8JQCr8wLtgW+sX/EWHmHN2IZ3dTB0jUVXJfXEfPGqnyxWabg5rjDMmowet
+	T7wmXbh4b7wPEAWMwmocmxb1B6UjwZ4JrACHCiZrw6EoQzKZkHra9nETmTX9uoRM86hSNaTdKgI
+	4yoGFYvAhFull56IQhP39slH3lnnJoHTiEeX97naVjfroQ6kH5scIOyjVfl1+NuvTbOm8bIS9+7
+	IMGxLJvchamXN1vfkjDYvPM7yOlgfd+AptCS4WDcyQ5blnDXGYm9F43Kl6JGULwFaPDNr9bGSl+
+	8H6LZQRyAuo04ReK1juoVupKIkReA5S90S/9QM85iBiyrqLqy/cX+F7RnEipNIugc588OcIxP0B
+	LvyJP78kHbiYsfKKsYHBSftj6DJt+iSdf6ARo6rejqfhrOibEyaQwqAKOwSaMgq/ctMf4Jx2t6R
+	eabYK1VPHp7RQZpX0Fsbhf1x9QhcnLANiZrj+FSxAUWCd5pmCi5RYJODBZDzFQ86a9C0T7wFRA=
+	=
+X-Received: by 2002:a17:90b:2812:b0:3b4:e3e:647 with SMTP id 98e67ed59e1d1-3b5e047e6d0mr11283955a91.0.1796696920892;
+        Mon, 07 Dec 2026 18:28:40 -0800 (PST)
+Received: from JIAPENGLIN-MC0.tencent.com ([43.132.141.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f885c18sm523419a91.4.2026.12.07.18.28.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 18:28:40 -0800 (PST)
+From: Lin Jiapeng <ljp1205831794@gmail.com>
+To: aconole@redhat.com,
+	echaudro@redhat.com,
+	i.maximets@ovn.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	steffen.klassert@secunet.com,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org
+Cc: Lin Jiapeng <jiapenglin@tencent.com>,
+	TencentOS Corvus AI <corvus@tencent.com>
+Subject: [PATCH net] openvswitch: unlink GSO segments before freeing them
+Date: Tue,  8 Dec 2026 10:26:26 +0800
+Message-ID: <20261208022724.7530-1-ljp1205831794@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,45 +105,94 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, 
-	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
-	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] tun: reject oversized skb head allocations
-In-Reply-To: <willemb.30d4ad4cfe4a3@google.com>
-X-Lms-Return-Path: <lba+26b176b0d+3fb046+vger.kernel.org+zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-To: "Willem de Bruijn" <willemb@google.com>, <netdev@vger.kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Date: Tue, 8 Dec 2026 10:27:02 +0800
-Content-Type: text/plain; charset=UTF-8
-References: <20261129020508.70428-1-zhaogongyi@bytedance.com> <willemb.30d4ad4cfe4a3@google.com>
-Message-Id: <3efaf039-32a3-4738-a016-88814bc2aa36@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Willem,
+From: Lin Jiapeng <jiapenglin@tencent.com>
 
-On 12/8/26 10:14 AM, Willem de Bruijn wrote:
-> Please also fix the same pattern in tap_alloc_skb() and
-> packet_alloc_skb(). Separate patches, but as one series.
+queue_gso_packets() segments a GSO skb for userspace upcalls and releases
+the segment list before later actions continue with the original skb.
+Commit ee01b2f2d7d0 ("net: gso: fix ownership in __udp_gso_segment")
+repaired socket ownership on this path but did not cover segment-list
+links. TencentOS Corvus AI found this remaining lifetime problem and
+reproduced a KASAN slab-use-after-free in dev_hard_start_xmit().
 
-Thanks for the review. I'll send v2 as a three-patch series, with one
-patch each for tun, tap, and AF_PACKET.
+For fraglist GSO, skb_segment_list() links the original head to its
+segments, takes another head reference, and returns the original head.
+Consuming every returned segment drops that extra reference but frees the
+remaining segments, so the surviving original head still points at freed
+memory. A later output action then walks that stale list. Clearing the
+links in skb_segment_list() is not an option because the linked list is
+its return contract. The unpatched kernel produced this report:
 
->> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> 
-> This was introduced in commit ce7c7fef1473 ("net: tun: change
-> tun_alloc_skb() to allow bigger paged allocations") (ae6db08f8b56 for
-> af_packet and 37dfe5b8ddeb for tap).
+  [   84.780079] BUG: KASAN: slab-use-after-free in dev_hard_start_xmit+0x55d/0x650
+  [   84.780603] Read of size 8 at addr ff1100010ce18c80 by task swapper/1/0
+  [   84.781144] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc6 #1 PREEMPT(lazy) 
+  [   84.781500] Call Trace:
+  [   84.782334]  dev_hard_start_xmit+0x55d/0x650
+  [   84.782436]  __dev_queue_xmit+0x1871/0x3a50
+  [   84.782992]  ovs_vport_send+0x28b/0x720
+  [   84.783081]  do_output+0x1f7/0x5c0
+  [   84.783225]  do_execute_actions+0x5fc0/0x79f0
+  [   84.783541]  ovs_execute_actions+0xdd/0x420
+  [   84.783823]  ovs_dp_process_packet+0x23b/0x570
+  [   84.784133]  ovs_vport_receive+0x249/0x3b0
+  [   84.785172]  __netif_receive_skb_core.constprop.0+0x57d/0x2f70
+  [   84.791006] Allocated by task 449:
+  [   84.791324]  __kasan_slab_alloc+0x63/0x80
+  [   84.791395]  kmem_cache_alloc_node_noprof+0x1ea/0x520
+  [   84.791480]  __alloc_skb+0xfe/0x650
+  [   84.791534]  alloc_skb_with_frags+0x91/0x6e0
+  [   84.791604]  sock_alloc_send_pskb+0x975/0xb40
+  [   84.791659]  packet_sendmsg+0x1a73/0x4dd0
+  [   84.791952] Freed by task 0:
+  [   84.792254]  __kasan_slab_free+0x57/0x80
+  [   84.792324]  kmem_cache_free+0xed/0x4e0
+  [   84.792376]  kfree_skbmem+0x16f/0x1f0
+  [   84.792422]  consume_skb+0x10e/0x2e0
+  [   84.792491]  queue_gso_packets+0x27d/0x410
+  [   84.792557]  ovs_dp_upcall+0x12b/0x4e0
+  [   84.792628]  do_execute_actions+0x235f/0x79f0
+  [   84.793814] The buggy address belongs to the object at ff1100010ce18c80
+  [   84.793814]  which belongs to the cache skbuff_head_cache of size 240
+  [   84.793900] The buggy address is located 0 bytes inside of
+  [   84.793900]  freed 240-byte region [ff1100010ce18c80, ff1100010ce18d70)
+  [   84.796554] Kernel panic - not syncing: KASAN: panic_on_warn set ...
 
-I'll use ce7c7fef1473 for tun, 37dfe5b8ddeb for tap, and ae6db08f8b56
-for AF_PACKET in the respective Fixes tags.
+Unlink each segment in queue_gso_packets()'s release loop before consuming
+or freeing it. The safe iterator has already saved the next segment, so
+all segments are still released after successful and failed upcalls while
+the original head is left detached for later actions. This matches the
+existing per-segment transmit loops and leaves upcall contents unchanged.
 
-Gongyi
+To reproduce this issue with CONFIG_OPENVSWITCH, CONFIG_VETH,
+CONFIG_USER_NS, CONFIG_NET_NS, and KASAN enabled, use a process with
+CAP_NET_ADMIN in a new user/network namespace to enable veth GRO and
+install an OVS flow that sends packets to userspace before output. A
+burst of UDP frames forms fraglist GRO without a race. The unpatched kernel
+emitted the report above; the patched kernel delivered all 17 segment
+upcalls and two output heads without a KASAN report.
+
+Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
+Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
+---
+ net/openvswitch/datapath.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+index b2a0b09fd4a5..bcff6ac0f2f5 100644
+--- a/net/openvswitch/datapath.c
++++ b/net/openvswitch/datapath.c
+@@ -403,6 +403,7 @@ static int queue_gso_packets(struct datapath *dp, struct sk_buff *skb,
+ 
+ 	/* Free all of the segments. */
+ 	skb_list_walk_safe(segs, skb, nskb) {
++		skb_mark_not_on_list(skb);
+ 		if (err)
+ 			kfree_skb(skb);
+ 		else
+
+-- 
+2.55.0
+
