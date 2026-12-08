@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740829;
-	b=oOYQM0A4114C3oNB+1QgwwpK9SYzIg4nXZERh6+DY93XGs3L16pzevAdZhaQY5LpT1yS
-	 ozGCBUsG0LC6hBReSJwgPKhe6EJVl6wQ7+sAEx9Azh+9KV5/t0DS9HJEtXXNocN/UhSvJ
-	 nKzWmUQcFE9UwhN7mhD83F/w5TKFgliSW+aXBwlIAUAmMxbeh1eqMQhEdWKpE5o1gIbc1
-	 n1+76uuWX10On4n/jbBCldmvscIpt2yZIVaU8mqc3M1POLC0ngFLSQDzLj4g3p1/4Gt+g
-	 TzWvwZ6rP04vW63x44qSB3I6nBe2V1D8jVkoGpAmna/GTG278PsrImNdw7bvjtxihWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740829;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=;
-	b=POMa9drD/AYP0rc6kLxSOQpPzxV8Dhw8b1Xcxz7g1CxEppkYVdDpK75bIG2Hh+qYKV/k
-	 JUhW05E50TF+nqnY1MerI6Dbc5LS5rcnrlaHJ8neF9m0jq5FqfNBWFDABbjaJyjf/Aik8
-	 CFJcsBYDpR4+o+WYFqn+ambyZKvc7tgnX7G1qJXMmUiID+bxVGX2tb0wnsusAN2YAhAZH
-	 trNY9PBRcNWnmudhjLp4EN98s/voZwyv5KI9jSFpWMbazBMR9U7JOukcHQqMpv4jh6oPK
-	 VQsSGUsxjfmOtwMqEnPY2sLy+MMxQfS4p6JRJnwcfg8Ha/0glcBlCzUz+1IOa0WHe4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xx5nyOkQ;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796741032;
+	b=KWekosKykDJjB27BqYZt3BBQ+9Z+MLzv39DTH/8vyYBNe6B8Ip06JwW6F+KAGjStU8xt
+	 OLkWTiYWCwVtDy4cvkXmKbOWFA43JcbvgBF2qJ3FsLMEF5KIo4qfSjjYdQRynEWWL3uFW
+	 6UKWtqYHsm8MB1KViSGHwx21A4zD0CZFwnv5W7+ImyHbqvOzKe3xVvPvs5CDAueObMd4K
+	 m3PryJNzR6xmNwGaYj4NjwUeeb1njopgN1W32171IdGNSbnWsUr20tFAxCA14q695dgdG
+	 +daNJVi/tUg07Z9+pfrLRzSOrtmtbCyQ3rhnaHpRUFH/Nqz9LXY/7KuYP7M1kbQXPKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oCanpbnX3m55CgatpMrnJbaJvg6SvvXzP3G6BPJ1Z2c=;
+	b=X7Pn+NoJ6bvvroi3UOTw9DlC3ddt2obyoRNvQ5x1hUwCODxUz3qoNU290Mne500WDFYu
+	 /qYczp7FBwTV/vI/DBTQvL01ZcS353nmS5WKGIWseiPvSH5TidZzUSWsBOioEPc5E//Xw
+	 HbOOxVAhWdYcz2B/vl1S82bKm8E3y+vbW3ksahmA3nLCPaYeSljiwYCK/4zW1vwAt0lzV
+	 mMtpi2S595RPeOXS1MVSrAmi5Z6XHu46r1PRZG7c48kDdQ1Bz47SoE5cSWzXc/bm47Wq8
+	 XlOmOI07tJZdVzddiUuS0paKwDdIRfGdVUxwAUuHSkG0qAr2MGiWYNll9DtX2OGzChg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tZrRr/3l";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707C1606A31D;
-	Tue,  8 Dec 2026 14:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 707C1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F00606A32F
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 14:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F00606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Xx5nyOkQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 33B8EC08C96;
-	Tue,  8 Dec 2026 14:40:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 655A960259;
-	Tue,  8 Dec 2026 14:40:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A2B1511EA1618;
-	Tue, 08 Dec 2026 15:40:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796740823; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=tEx1L2g5A3EO2QOVNay05lG1+ysLia3z5ml12i25Nwc=;
-	b=Xx5nyOkQ45VQeuVEgKjwtbbpq5yrGEY7Su75oEYknp/FRjz7HGVDji8pyDsh40cH/ADVDN
-	eF+C7NINZS+g9He7wAM/vr1OOqItaF+E6ZO1c4IffpAGthMWWqkPzYMHU89yjxs/+zVQ32
-	3/2YYiS2LY4OV3Fk2Bh0v4zuiyT55T/P1ImX5cqaJfE03qMgkYTXEprBBdgce9pZdokaDt
-	iL/1JnMnzzMKaxK1EPYVOEAJs8mVLyTKkfwY8n3yUjWdwtr+HJF96POekkg3MNYgwzomP5
-	jRrhhl2fTFeFg9YIfpn/4NOiYSAdw1DQnpD2IuA2kzMNz1YrQFlTOggXDCidQQ==
-Message-ID: <3f4048a6-6a54-4f97-be54-2b7e225cc9ec@bootlin.com>
-Date: Tue, 8 Dec 2026 15:40:08 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZrRr/3l
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-862b98b2e47so451566a34.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 06:43:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796741031; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lqLtSY1cj4ZpWE2RFNdo1KCVffT6ZHduoHOBXaKyDY0SMV7MewyJwY0zRIovBaTwaj
+         8ew+08V19c1sSkCg3gvMQZIk/ccmG6qwHKKHHxWu8vPWBYJ6xr+UDtrFJ9lW+Fp5PkpO
+         2WCwybVc4b/xrrhRQ8MbsJ1YhA2Ubs/78KBg9jo4Eduo1xcD9ZwnoYO/2u9xgqoMLwgS
+         XXyuMUT0vPxjT517D5jPIx7ycs9fXm0X3NOAsrPlUW4KM/lYnYL571QKoPq18iNDfE05
+         xZEHxLpOqwVkopxvdQLfgY6jEj7TMs/5DzRqAPrKsfFBIA/Cxns+3QGCiyoobQJ+h9Az
+         PdwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oCanpbnX3m55CgatpMrnJbaJvg6SvvXzP3G6BPJ1Z2c=;
+        fh=0dO3QUzw5U1VohMowUxY1sLzJMcpknpze2qk2TAV3hE=;
+        b=oEk+h/2MwEJZk8Kx3wEI0Qj6mkzJN4JgXzAK5TahLTiCfwyc6ErQEJ05oNcTGytMcY
+         +FPCfTvwbJ42T6BouJQkgM18h8z11QQf7Am+cKrmDtQPHknOxtM85FJjKye1PrEWzGO2
+         Wuqn/1/OIlhbKtgUpTiqvaa7oCySKKi6wOW8WzLjEARBjTR0cSvdaMHox273PXPflszX
+         mqwQ3EOnfqN1AIutamnmurWgjp6WPNfY7Uw8h+2+eDRvPmfQVWBOFWcvwlfC0Fud58O5
+         Em6MsuVyZc+LWOUukH7/asLf84rIv1rPZoSC4hZhhtbAsvtJ2EbCJ1y/qD+SWgSQji9a
+         FKrA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796741031; x=1797345831; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oCanpbnX3m55CgatpMrnJbaJvg6SvvXzP3G6BPJ1Z2c=;
+        b=tZrRr/3lRY2XrVGisdX6Ztjoomb+S4wUbq2qpQ9dL6AmaYtm7Ci0e9/CRh6UzKi6ve
+         6NFf39/mDWkxzE4EkmNcsPdxn2JQsKqS/PTTPt06J71MJL42zrUY/KOr/FwFUKedum2q
+         1q0ai1nz7j53rNkSYTNFcHk5pgFeY28fY9m2Hm32D05yQBrehujOYZCgSS/lCwR0oita
+         6mTw3i/kEDYIua8A6/ysw7nRvLdBpH8sArXlqjXn5MfyUgpN34jqBCTCEqrNNPRXqVSG
+         h0brHILiCGA+og7lFTXth/IMcPdpMJYRTod7Xb5H3f7akLjigsNPi5660ePHAJ7YHaWR
+         oi4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796741031; x=1797345831;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oCanpbnX3m55CgatpMrnJbaJvg6SvvXzP3G6BPJ1Z2c=;
+        b=Th9adJrg+8Oz9GdeOm4ov9aSvAYTOqGQc6Lgc/ICgJVXTKL9Pa/cUZKXuzCrQmmQwK
+         VHYXrUP29mV0ORWSiGtf169pbGEzsWosHUGWqjL3KzEb//kV06fK9KmgnxDnuGgPeCXf
+         M2sfcrH5++TF804yfo1/vbsioo0nyZapTUDRpt4cl7KFc1LDQjky2xHy3B84PErXIOAl
+         fWUWM0MY6gQwSB8q1TGrnonjeblVdUL9lG16Q8TB9UQAN0YUimHGpXvL/8Tynr95zyg2
+         qSVFlH06Yy2ttrnyDEy2mANgwNLNyhW4CuoCWFWKgtQ7QUE4mXFXbwyES4tbZukK/tlp
+         cbCA==
+X-Forwarded-Encrypted: i=1; AL+hErHqj5zrBr/b6tGJ/k6qhi080vL5aY4bnFwpea1dV7DuE7NSxgEMCgyDIC9KBmN/UV0gQSrpJ4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ec7FdYlP++MtSEApLjGMQX1opFnDY38gjzo8OYzCi30QirxKj
+	Yt4xMQj0YoIlk6pwnbDq+8havGZzouC5rlGpY9EUd313nEvNwfp0Mdq5EEmofndVbXRnj/a8MaA
+	9W3GaPttvgZtmgTPC+Wg3+UFaynR6vhuN3K+t
+X-Gm-Gg: AZFdTZfTBQxXVF5dTv/0T6D5eljcTBVYwe0n2hSF+fx3GQLaQ22r3OhPtB5VM2o9jPO
+	i+thA5cGcdB8h7xQxo12hzECYfbBwaX+2xVg+M6dpkNMt5CmCTULTA/WSao3Wmty5J7bENJNlpQ
+	388VDnTc7vQ+86WBYTa5uUKXoJczK7n+1VIVJnv0Be1nWhA8QlKXONDQH0Vs2fMmicjw3eIgxsE
+	E6GRfJeqhJW46WT6bxvFhfKUTTRz5PlHnV+uOVPFXbmkgMd6y55uunGUaLWFwbsfTBKvfDlxX5i
+	eBEEUgOK4qvecP059q7FlGEzzjDIXBLF9fNwB3tlU94tOOIx4sWsuqwJLNfWklAlgnoShGhKww5
+	A10hwN490SoyoQXtewQ3eJxKCSwZ1YXzky1Mr
+X-Received: by 2002:a05:6830:4c0c:b0:862:f05c:2fd with SMTP id
+ 46e09a7af769-863f891bad9mr12650284a34.3.1796741031085; Tue, 08 Dec 2026
+ 06:43:51 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,126 +104,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 06/12] net: phy: phy_mux: Support SFP cage ports
-To: =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>
-Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
- <kabel@kernel.org>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Christophe Leroy <christophe.leroy@csgroup.eu>,
- Herve Codina <herve.codina@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>, Simon Horman <horms@kernel.org>,
- marcin.s.wojtas@gmail.com, Daniel Golle <daniel@makrotopia.org>,
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
- Frank Wunderlich <frank.wunderlich@linux.dev>,
- Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-7-maxime.chevallier@bootlin.com>
- <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <CAC8rN+ApTHr4wGCVZy1i4xxtk_FrKuyV_9VSO7qbrEVOa6yt3A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com> <179673647489.3307.14211419385270325265@kernel.org>
+In-Reply-To: <179673647489.3307.14211419385270325265@kernel.org>
+From: Zhi-Jun You <hujy652@gmail.com>
+Date: Tue, 8 Dec 2026 22:43:42 +0800
+X-Gm-Features: Aa3M54r8LZ1RJgz9z8tzbGEdiCKsa8mGreZ5fgJa6zpoKQxdD6lfEoAlMRVsBMU
+Message-ID: <CAHGaMk9Cx39n=7Z465u7c66txmRLEU+dq+n5HaU0shXPn39VAw@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with mtk_wed_free_rx_buffer
+To: netdev-bot+sinfo@kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Tue, Dec 8, 2026 at 9:27=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrote:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-On 12/8/26 15:06, Nicolò Veronese wrote:
-> Hi Maxime,
-> 
-> Thanks for the series. I have a design question on this patch.
-> 
->> +static struct phy_mux_port *phy_mux_choose_port(struct phy_mux *mux)
->> +{
->> + struct phy_mux_port *port;
->> + unsigned long id;
->> +
->> + xa_for_each(&mux->ports, id, port)
->> + if (port->has_precedence && port->available)
->> + return port;
->> +
->> + xa_for_each(&mux->ports, id, port)
->> + if (port->available)
->> + return port;
->> +
->> + return NULL;
->> +}
-> 
-> I understand that the userspace API and active port selection will come
-> in a later series, and I'm not asking for them here. My concern is that
-> phy_mux_choose_port() and the workqueue state machine put the selection
-> policy in the core now, and that policy is specific to the hardware-
-> switched case. Software-controlled muxes will need different policies, so
-> hardcoding this logic and planning to correct it later seems like the
-> wrong direction. Changing the core's structure later would be harder than
-> settling the structure now.
-> 
-> The example below is only meant to show the structure: the core keeps the
-> port list, availability and activation, and each mux driver provides its
-> policy and private state through a void *drvdata pointer. The
-> hardware-switched mii-mux-auto driver would be the first user, and the
-> later active-mux series would fill in the optional callbacks.
-> 
-> Here's a rough sketch of the interface, signatures only:
-> 
-> struct phy_mux_driver_ops {
-> /* Called under RTNL when availability or mux state changes. */
-> void (*update)(void *drvdata);
-> 
-> /* Optional: called before the netdev is attached. */
-> int (*prepare_attach)(void *drvdata);
-> 
-> /* Optional, for active muxes: userspace asks for a port.
-> * Return 0 to accept, or a negative error (e.g. -EOPNOTSUPP). */
-> int (*request_port)(void *drvdata, struct phy_mux_port *port);
-> 
-> /* Optional, for active muxes: report whether the driver can
-> * switch to this port. */
-> bool (*can_select)(void *drvdata, struct phy_mux_port *port);
-> };
-> 
-> struct phy_mux *phy_mux_register(struct device *dev, int max_n_ports,
-> const struct phy_mux_driver_ops *ops,
-> void *drvdata);
-> int phy_mux_activate(struct phy_mux *mux, struct phy_mux_port *port);
-> struct net_device *phy_mux_netdev(struct phy_mux *mux);
-> 
-> Would this structure fit your plans for the complex port MUX work? If you'd
-> prefer to keep the current structure, I'd be happy to understand why.
+It was found by Sashiko but this is reachable.
+On WED v3 this could be easily triggered just by issuing SER.
 
-This is more or less what I have in mind for the rest. The choose port
-is really for hard muxes, and will be replaced with a real iteration
-and more callbacks afterwards.
+>
+>  - What hardware the change was tested on. For driver fixes please
+>    mention the device (and if relevant firmware version) used for
+>    testing, or say that the change was not tested on real hardware.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
 
-I didn't want to add unused ops at first.
+Tested on mt7986(WEDv2).
+Don't have a WEDv3 to test.
 
-The mux ops I'm planning are :
+Zhi-Jun
 
-struct phy_mux_parent_ops {                                              
-        void (*attach)(struct phy_mux *mux, void *priv);                 
-        int (*select)(struct phy_mux *mux, struct phy_mux_port *port,    
-                      void *priv);                                       
-        void (*deselect)(struct phy_mux *mux, struct phy_mux_port *port, 
-                         void *priv);                                    
-        void (*detach)(struct phy_mux *mux, void *priv);                 
-};                                                                       
-
-The ports report their state to the mux core, which can then select/deselect.
-
-it made no sense wiring that into this V1 though
-
-Thanks a lot for taking a deep look,
-
-Maxime
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
