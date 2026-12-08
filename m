@@ -1,78 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743916;
-	b=WklCNQxHKtWSoN3WQTI1/VsDlNessA75wpT37Xgup4DThviqq18naOcVfhFLIuD5o2Jc
-	 LgTZ9f9INkOfXNd2GXTxBUa8Y0BMkP0Kxy+r1j5ln1+/D75FkNarmkZqsucXK6PB9AB3N
-	 ZDs8d31pyMJxX+FejYDXxl7TLruYzKQTLSUqC4e13Tar647x3fSonSDqatTwPaFm6HdtP
-	 H/foQtY0bn5o1Qz+N3c386ra0McpKHYxsmWYLUPfr0Bry4rg4+SuwVwHzp0UKyvLx/BhV
-	 SBsHD2lWAfoP5OOxIX7CrPkCC4vmXss77iqwF/zn1NMSRdVGNSjZLKisTFgpQCQwyiA==
+	t=1796743955;
+	b=BFkZtRfBT8evVQ9+xKFxoqji78qLYEOh/gSsrrzL0xFMvDEOLXKNX3LoMC0ieQM5W2Lm
+	 QLvfHjPKTWRY5qhNcUzmoYQkE5CWJ+ZFKCfc5V/rCjZh37yANBT6Lfzm8bwNr+TUeDur6
+	 tE1AvBHQDISMXjmFxfWTDk66eqqe01mhbLuSSgSq5us6XV2QXBvfj77CK9amnz4Gyb3gj
+	 Ku67TM5GI7rJqcm3oOQE20hPheSkrrkBqWGshs4rbsjWazrekrFC1hIqN9hpyPUYHxJZJ
+	 3qN0FrK7VqoAv4tF4ElkFxWFdoFiDY3XQKxz1yrzr7ld9I0aZeT+DtPIU+t6ezNZRZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743916;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bcgp+tX0AJ2TbIZpZsFaLNObzqv7ZaPfATtVQnQGjXY=;
-	b=sF9kWz7ssucGdBQ/u321fyoZHUZjQ5505so8iPgojwYQmVsl7A38uTk/WhkF/nyt5SS3
-	 HryQGlmphsDPMHGtllW5JAnfCj8AOa2AncwI2tZ76hUM+yKTVRMma5xnxCxWCPAXdqi7J
-	 FUwdJQF/0R9lNuNX5Iz5alDEZDgqYX2pJo5GKkIboPSXiKqiPz/1gbaVeEelyozzBIfST
-	 e3ger8nwRJBYFyve7MsfJAZMenQQGEuRSp6NvogDP7JqZxKs08sQS4MSdav3oNQ0akGnD
-	 l2vxdUGvYPiXUD3f9muJMUpC7vDwUClzP/25xMeDj0KRHKTZy4JvLYoVdHSUJ3txo8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743955;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=aVfO+pel14kTWHWnoSSKxFekEsxogzVoz9W0EpdITNs=;
+	b=wK6r3qO1QiFoc9gbuGQvtrQB1Ln19FwfZ/uvmFqdX4h33BKybEqy8e1WCEmpSLErHuJV
+	 vXcoxjYGOlDAFQuA+z7VXtVTxPA//ctAawMSTzg5vW/UQxPMw6j0XY+ZXa+PLbZgCk07U
+	 B2HaHtaUFq9oJoqN2q/M/pZ0Gnx6CEGV92JyfysqM0uWo+Zfg40rmiGrfer1ND2B6l/Uh
+	 u6NPBJ4CrNN0uBA15H+HkSN8AeAZZrHqzf5in4GLvlDTx9WADjEP2JZav4hmrP7+Vrx8A
+	 XcSZ65QKjGvgWiVmomtgnGVrM5i7gRIz2zouoo5C0Fmts5uzz/FOWRSa/zgGFwmPz1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LaopFikb;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=pWqcknR7;
+	arc=none smtp.remote-ip=57.103.88.134
+Received: from outbound.ci.icloud.com (ci-2002a-snip4-3.eps.apple.com [57.103.88.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C3606A684
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 15:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0C3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E552D606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 15:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E552D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=LaopFikb
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 000DE60000B5;
-	Tue,  8 Dec 2026 16:31:53 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tMiku03psRZz; Tue,  8 Dec 2026 16:31:53 +0100 (CET)
-Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
-	by inva129.nxp.com (Postfix) with ESMTP id 494DD60000B4;
-	Tue,  8 Dec 2026 16:31:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 494DD60000B4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796743913;
-	bh=bcgp+tX0AJ2TbIZpZsFaLNObzqv7ZaPfATtVQnQGjXY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=LaopFikbrrEj/cxtgefunkh06m2XagXS4Mxwm9Y6v9awCJO3wcU4O2fpTU5AKo5XW
-	 LTuqyXSW0H78L4Qn40S8JnCaf4mRzefJqu/ru864Mgt/xGMnEG0LcdO5XCzd+nArbs
-	 Kwrxd2gkTXmN+vwoyKJb26hu1Usnutobp2vvWmgNj6AsWXfQsXSUasuw4Lq5r0Usrh
-	 PcLFUxbeL1H881NrsLArx3MBzfp+xcrrHvHxFGsi3iQfNxeKKz80mjrhiVFx6yV6Cf
-	 08vfnfbuWWKtH6Xe2LNFTZnESc2PQVJV1I80qCQ+aa9oh1I/CO4yxw3MVzhfR/viSg
-	 Yv2ASdt2Tu7Tw==
-Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
-	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 86249202A8;
-	Tue,  8 Dec 2026 16:31:51 +0100 (CET)
-From: Claudiu Manoil <claudiu.manoil@nxp.com>
-To: netdev@vger.kernel.org
-Cc: s32@nxp.com,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Wei Fang <wei.fang@nxp.com>,
-	Clark Wang <xiaoning.wang@nxp.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	imx@lists.linux.dev
-Subject: [PATCH net-next] net: enetc: Add VF workaround for erratum ERR053454
-Date: Tue,  8 Dec 2026 17:31:49 +0200
-Message-Id: <20261208153150.2635334-1-claudiu.manoil@nxp.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=pWqcknR7
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPS id 05A07180013E;
+	Tue, 08 Dec 2026 15:32:30 +0000 (UTC)
+X-ICL-RepId: 01a25648-f2a2-77c2-99d2-02e0ef2c2de3
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796743952; x=1828279952; bh=aVfO+pel14kTWHWnoSSKxFekEsxogzVoz9W0EpdITNs=; h=Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:x-icloud-hme; b=pWqcknR7+kzjTHJeqRpvKQKNMTbXQc13i7IsAeDbn/YYHOkqDdGGHZ6BvaekS82t8OiF1omDYDrngDxluuJqKbWYowjbyZfqosn91J3HyXAJpA7R9pHoM1Iiid4fGigXfD0fWbakVCAq8xK11SgPhTJIjv2FI1GZR8MPwEj/bphCoGx4da0rGMHsopozJxTzOycXTPx/xw6KO9cKnUpZB9tm49V5R4WPnLwkpql9X8iKPa3jSZ5fsXsuchvG0ehp97G6VfbIzI9l3PDClPtTNSiER0EAblhPv2wNZrv1X63krzSbv8sI4KL4x2oJFX29Ch2Z0RCnLuflz1UPnUjWuQ==
+mail-alias-created-date: 1621344842221
+Received: from localhost (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPSA id D19C818000B9;
+	Tue, 08 Dec 2026 15:32:28 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,133 +53,72 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 18:32:26 +0300
+Message-Id: <DNFGKM24X14W.MRSGGXMZAMBQ@verdict.gg>
+Cc: "David Ahern" <dsahern@kernel.org>, "David S. Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, <netdev@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a
+ multipath route
+From: "Vladimir Vdovin" <deliran@verdict.gg>
+To: "Ido Schimmel" <idosch@nvidia.com>, "Vladimir Vdovin"
+ <deliran@verdict.gg>
+X-Mailer: aerc 0.22.0
+References: <20261202182545.19656-1-deliran@verdict.gg>
+ <20261202182545.19656-2-deliran@verdict.gg>
+ <20261208085303.GA858879@shredder>
+In-Reply-To: <20261208085303.GA858879@shredder>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX3ryfXdtgbvcF
+ LxMGK4t1pBLObnsmxhw74rWSka99RjPo0lR1/n6E0ERmMeb2/o7N3lOi2Tsia3Q+vAfHDUeZI30
+ 0iyD+p+K9oMg/IAjy0Lm/wWAL/EBxUo=
+X-Proofpoint-GUID: -inIUnJ3WJL1ewVqpGogvekOJUUipluU
+X-Proofpoint-ORIG-GUID: -inIUnJ3WJL1ewVqpGogvekOJUUipluU
+X-Authority-Info-Out: v=2.4 cv=bYr+w+PB c=1 sm=1 tr=0 ts=6b182310
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=0NB-3GSlFr1h2OzbEROb:22
+ a=uIA97Uy947g2v6UCJGUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NCBTYWx0ZWRfX0X96O6bEqUDR
+ SjXLmCr2p2plIKWdS2293gBFdtwwIojaq12I+7HBEP6+qlLUwmTGmUIPJqpI3xPRBiWmSbkBlkT
+ wpBpZ6sArKoF2ClhnFEkRsrmb5dKmsxv9G6muKdqSpoe6qFGGD8dniWN6qubgD4rCSITBgsfg+Q
+ fZqI9uoWKjeOAYL0v23EgBjniPQNfxCu8BXtCV5xYMrJ2s5UUUw+mq4jDDy0RBA3HbJN44i54a4
+ O7Aw9WXh698F450dUzwb5f5bWTRPoGXp9z5t42w+oyUZqJyIuSjJoWZRsRDyaZUgbzi5kUtK/Lx
+ 9ZDE9nCoH1YuHwtPT4xn8uIvpNRbAsqSbP3NMFXWpiavX3lJ0OvYO8vcolagUQ=
+X-JNJ: AAAAAAAB3vz+mFys9J7jn0gQhUtCrLuCjoYz35JpBGDPX3HfAX4ByGc2jImxVLO0KtZL4n
+ AorbNOuxFALAtfMR286Bb3ISm6cTnosKYE3OHD4hfXgdHCvaNGXLLsl7TFA2R3wUsQef8t
+ kY4205DCFY2jwHxdtx7AqDe7aIQnVE2Q/ob5QAg82tWYU2dxQ0oIUZnrNZtttWx09QW/qu
+ JdiKKcIIjuGkS47NqX/rJVo4kx+LppRxE1Qc63Hpi661pO6sEUaVB923U27piquycr9XS7
+ e2FPlyQoqFxV7+9ovFMGiJiAJZg09dKSs38Wey16CHjIwmYMkTnqxqL2AA6nn4mx8O1WVm
+ lk78jScQ2CpWYmAqNeX5Ndk24p7gsZO2c9iXmnsVWtv001yF7IZo8MtW4oQ3sgmoSY9Pxy
+ ItMOyTyn2F5lARqVF2wU4Y7oMOO0AtF4ZRBvi6gNhDsTf3YY+84Y2j/gzZfXtP2Z7LeuYk
+ ANEK2/JXsZjB82a4G8ZM+XPlmvuxfpd7MaNE+cD27gTNMrrpr4q3xUNw31U4fY58daDQ7u
+ x5z6gSPAHgpZ96kCKinQ/YPISFLbis0rgb5qUBCyoQlTK2hTSUoY3cJgZvaPplp8RDC09t
+ LZfg4W52T8zBzGHjQwS84qbHRR/B0IpVCt0OC+a94sDq+zmLB5YI6lYs0koYHR8dSfSgR+
+ dAv23MZ89Y/Wm2wn5PzptcHBLMSg8DJggXkN7/Rgpgxi433tco6TvTUf0WpFJnJQE1MgTj
+ AWDdDPFGFs78x3fT/aBMesZxjHVP95wrGcSgj6fvN4lsPdxb/VZCax+4dcbDiRt8x0ZR9T
+ MBdxvWvthhaU5j5nvkmlBQJIpund+ehHyaI0uxOBxT631qziASBb1haG0egVTciIOJT5pC
+ 1GZOopX/y+LpsDoaaZreMUUtNbDKoGJag93pPmXeV+C6qbggq6oRJlFd89SDM59LySAVKD
+ e4wR9P8r7Y2dK5pKKdCbrpYsdlvUd9jCXy8SYH+3euEiP1lc2vpdtq8lGIJLbweVLPyB6U
+ Y1yng4cXB4J0AQZyLKjF0ciKSxKtJFns9PXoshTw40yUIyfij0OqeCF8FXLmq+tnVmOt2e
+ vhE7uXMlS+MOkZxFoUKxvTBGxuXlORDFM4YzrRwD+VFBNEdWJOE4r/Xcoh9aHtRN+HEhJo
+ Z0a0K86INJDJMg1euwU7nR4fD4p6z2+9trWu8KJPQcBA85NcEAGix8MNWGP9uUuEibX5wU
+ NzP7T1JY6GUd5dMspQSkUf4S6FRWIrFD8D3OfHZoWn4RU+Ci6VVZcgB4pIpOu7nqbNaQCl
+ 70XBlwVwdn4bFhaxW4CI3zNWiBZw==
 
-On ENETC v4 devices with a hardware coherent interconnect (currently
-only S32N7), a VSI FLR loads the Station Interface Buffer Cache
-Attribute Register (SIBCAR) and the Station Interface Command Cache
-Attribute Register (SICCAR) with the reset values from the register
-map. It should load them from the corresponding IERB registers (EaBCAR
-and EaCAR). These registers define the cache attributes of the DMA
-accesses that a VSI issues to data buffers and to the command BD ring
-(CBDR). With the wrong attributes the VF does not work, because its DMA
-accesses do not match the coherency setup of the interconnect.
+On Tue, Dec 08, 2026 at 10:53:03AM +0200, Ido Schimmel wrote:
+> It's a very unlikely case. It requires either a non-standard
+> configuration (different nexthop MTUs, with the PMTU falling between
+> them) or that the exception on the other nexthop was flushed or evicted
+> while the one on the looked-up nexthop remained, which resolves once the
+> latter expires. The added complexity is not worth it and it's consistent
+> with IPv4.
+>
 
-This is erratum ERR053454. It does not apply to devices with a
-non-coherent interconnect, where these registers are not applicable.
-PFs are not affected, because a PSI FLR does load the IERB values, and
-the Linux PF driver always resets the PF together with its VFs.
-
-Implement the workaround from the erratum: read SIBCAR/SICCAR before
-the VSI FLR and write the values back after it. For ENETC v4 VFs,
-enetc_pci_probe() skips the initial FLR and reads SIBCAR, which still
-holds the IERB-programmed value at that point. It then issues the FLR,
-saving and restoring the PCI config space around it, as the PCI core
-does for its own resets. enetc_configure_si() writes the saved value to
-both SIBCAR and SICCAR, since the driver uses the same attributes for
-buffers and for the CBDR.
-
-The workaround is harmless on chips with a non-hardware-coherent
-interconnect: there the registers are not applicable, so restoring
-their value has no effect. There is also no practical way to limit it
-to the hardware coherent chips, because the VF cannot tell the two
-interconnect types apart at probe time. The workaround therefore runs
-for all ENETC v4 VFs.
-
-Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
----
-Note for reviewers: this patch is sent via net-next because the erratum
-currently affects only the S32N7 chip, whose support (ENETC v4.4) was
-added in this development cycle and is, for now, available in net-next
-only.
-
- drivers/net/ethernet/freescale/enetc/enetc.c | 30 +++++++++++++++++++-
- drivers/net/ethernet/freescale/enetc/enetc.h |  2 ++
- 2 files changed, 31 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-index e3aa117d323d..7006bc0e33df 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-@@ -2548,6 +2548,10 @@ int enetc_configure_si(struct enetc_ndev_priv *priv)
- 		enetc_wr(hw, ENETC_SICAR0,
- 			 ENETC_SICAR_RD_COHERENT | ENETC_SICAR_WR_COHERENT);
- 		enetc_wr(hw, ENETC_SICAR1, ENETC_SICAR_MSI);
-+	} else if (si->errata & ENETC_ERR_VF_CACHE_ATTR) {
-+		/* ERR053454: restore SIBCAR and SICCAR after VSI FLR */
-+		enetc_wr(hw, ENETC_SICAR0, si->cache_attr);
-+		enetc_wr(hw, ENETC_SICAR2, si->cache_attr);
- 	}
- 
- 	/* enable SI */
-@@ -3717,12 +3721,18 @@ static void enetc_detect_errata(struct enetc_si *si)
- 
- int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
- {
-+	bool is_enetc4_vf = false;
- 	struct enetc_si *si, *p;
- 	struct enetc_hw *hw;
- 	size_t alloc_size;
- 	int err, len;
- 
--	pcie_flr(pdev);
-+	if (pdev->revision == ENETC_REV4 && pdev->device == NXP_ENETC_VF_DEV_ID)
-+		is_enetc4_vf = true;
-+
-+	if (!is_enetc4_vf)
-+		pcie_flr(pdev);
-+
- 	err = pci_enable_device_mem(pdev);
- 	if (err)
- 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
-@@ -3779,8 +3789,26 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
- 
- 	enetc_detect_errata(si);
- 
-+	if (is_enetc4_vf) {
-+		si->cache_attr = enetc_rd(hw, ENETC_SICAR0);
-+		si->errata |= ENETC_ERR_VF_CACHE_ATTR;
-+
-+		/* The FLR clears the PCI config space, so save and restore
-+		 * it around the reset, as the PCI core does.
-+		 */
-+		pci_save_state(pdev);
-+		err = pcie_flr(pdev);
-+		pci_restore_state(pdev);
-+		if (err) {
-+			dev_err(&pdev->dev, "VF FLR failed: %d\n", err);
-+			goto err_flr;
-+		}
-+	}
-+
- 	return 0;
- 
-+err_flr:
-+	iounmap(hw->reg);
- err_ioremap:
- 	enetc_kfree_si(si);
- err_alloc_si:
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc.h b/drivers/net/ethernet/freescale/enetc/enetc.h
-index 689ad82b2949..c2e702646bb0 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc.h
-+++ b/drivers/net/ethernet/freescale/enetc/enetc.h
-@@ -265,6 +265,7 @@ static inline union enetc_rx_bd *enetc_rxbd_ext(union enetc_rx_bd *rxbd)
- enum enetc_errata {
- 	ENETC_ERR_VLAN_ISOL	= BIT(0),
- 	ENETC_ERR_UCMCSWP	= BIT(1),
-+	ENETC_ERR_VF_CACHE_ATTR	= BIT(2),
- };
- 
- #define ENETC_SI_F_PSFP BIT(0)
-@@ -343,6 +344,7 @@ struct enetc_si {
- 	char msg_int_name[ENETC_INT_NAME_MAX];
- 
- 	struct enetc_mac_filter mac_filter[MADDR_TYPE];
-+	u32 cache_attr;
- };
- 
- #define ENETC_SI_ALIGN	32
--- 
-2.34.1
-
+Thanks, Ido. I=E2=80=99ll keep the early return and explain the corner case=
+ in the v6 commit message.
