@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737311;
-	b=NiAEHYztETtL/SF9RMmROg55lIL/uDELSpL5sYqeSDaB5QaOp3Ob1sirv7r+h6sI3rFf
-	 SKfx95e2ZUtF1v1p0GsnOHrSzscUPevJDpVhcuYULbEGYJ8EeXyJpdiVfXQX/4Mf6KYHs
-	 t3ATWYt31A9vX25R8wBXmxPoTPPNvXAhqqEIzaIs/Uc2YEOMlTfl2qb3y34tMS7sAxfzP
-	 d3XDcl3B9+TaA3OFvI1LTB/GyylYRT/pAlNSKJVmfak3NOw7WvhjznUX0vR9P2cPUq3QO
-	 X3lDIwvdnw5EZgm/W1omYzq1/6hOyQf3LbVn4PZk+ApIU8i1NpCeCGwX6pjqOEPIC6Q==
+	t=1796737443;
+	b=QfRlyknonqeJUvu/Hp4+C26n4ppyMTaE86Wy7u+iCZx1Ji4qX211hAvS+liqj5aenPgF
+	 64tR6BYn4WPfOcVyBnkRpE/3lpgdVMqlz8SFrkuA8ldtmK4OR/qQO3vqBZMDZvYM5VF3g
+	 IySBchop8C+fYV+vICUjzELWCwcmJZ8krIHjr2c1dT7PmT8F+7Fz3l1MKZtttKqeXi7GJ
+	 uQ92JGFt1L3KpWXZcdYmRwYMPJvAK9RTby2R4785LRcU6nTakF0573Ga0tkkkGP8CgNqV
+	 5Ne6OInFMPnXusf2siAkDeoPPloZL47mx/+OIunYxhhOU3Lz7bLyjltmqKgh9eOsiLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737311;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=gqEoX/JIJHscr0k/VX1FSOtINX+M9px0TLf8M/5FBXI=;
-	b=DZ5VVyZRSut/0nPGzyen58Av1HWLGJCl9S/JWdtBXv5/bFitbTAkMOKo8lAg7AzIf3/i
-	 a9SX2dKuyX5E4eGhO321W303rBOgA7X5vNwtdY4aacT9EeKI0aM34wW8n6QqYEsHEtXbB
-	 +DX1Dc6drA3qvL0PxQkgcYHjRgkl6I9AOS9xZTOTavebpw4hCHO9JlHQ21nV+NGtrOUhv
-	 0iQMnNuxWsN9aEKSQSCXXdsCw5Igrtu9GXw5QmXd/ROUGBoASz08e6oZNcTYiF8/DKo9A
-	 GNzUJX40IXulIkzMCYbRrdwCBnjcK3X/3QQ1vtOqFkLUlvEG2gaj2tFM24OEcOhmt0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737443;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
+	b=3jctJPt2oM9iBikuAaQnokaS8i8e2spz4ujgFv7FmXb0wY6X0rlAS8lxWXRGTlIKADF0
+	 2slPB48l+tLapiW/EOoIZXKJ3m6nkAAGGb4Mhf4sH2l+3PcdqdzI2kdQNkgcVj66g3ouy
+	 IM+a1lG5r4AnXjtF5HQaezuVKK2NheaiS45b8FgZe+PxIZJSTb0PvNqpFPQVvw6GWI+l9
+	 JbeDJOE1SMM4X1BbjyIsEfKV+fat8A85ony7yzFbhhGl3bdJYEH4ycuPGMVsNBRnFoIO7
+	 j1vHuoPVYXVk+yfjIVMDoL076SpQXiet9u0UDgGkypKq2w528FvcNpKrT6NiKRbhP5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=LJUgBkid;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=VTczVWMx;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UM6xkqVZ;
+	arc=none smtp.remote-ip=209.85.221.97
+Received: from mail-wr1-f97.google.com (mail-wr1-f97.google.com [209.85.221.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34BE606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2C1606A32D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 13:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2C1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=LJUgBkid;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=VTczVWMx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57;
- t=1796737304; bh=gqEoX/JIJHscr0k/VX1FSOtINX+M9px0TLf8M/5FBXI=;
- b=LJUgBkidng8AVpPKOwK9vfU3UYhpwdjnQtCSzUOHKKw/mSvs17ZmxfwWVvAPJOuupB0s80NrE
- RlAphpTBxvz+qmgl3/5/Iq4bIogMTRUjutL0/XHqDTNK91+x9q/Kcug5SyyaTo7zAfcV2BgZFzK
- t9t60cKNp3LDpFwz0ybe7w0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796737304; bh=gqEoX/JIJHscr0k/VX1FSOtINX+M9px0TLf8M/5FBXI=;
- b=VTczVWMxx+3B6NWpjlMyOLX4XmHWLU8NaptFvxdCg9bTFTXqWfeoQ7E9X5s6Yrs7PE0w3yxUS
- GU2q9dZ/z7XV2cqdivvQQhmU3h8roKn52P/zcrFJ3Cag6dFO7iWdtCXUmwZ/DKZxtRVuS8qZuu8
- aFEz6F7+J+mDJor2eBjVq4A=
-CFBL-Feedback-ID: 6b1809164b3eed3f40a13153:82f6763e14d30862ef42959ce659598f
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1809164b3eed3f40a13153
-X-Forward-Email-Sender: rfc822; i.maximets@ovn.org, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.49
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <1efb814c-9628-408e-a267-f5f22ec31c29@ovn.org>
-Date: Tue, 8 Dec 2026 14:41:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=UM6xkqVZ
+Received: by mail-wr1-f97.google.com with SMTP id ffacd0b85a97d-4a3ac4ac65bso510515f8f.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 05:44:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796737442; x=1797342242; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
+        b=UM6xkqVZIdZJ3eSxJUqlTEqnsjHZU1L+ILgtkjIONRY3wSZfXp1iaQh8VgnAupNKaJ
+         GdilHM7qlNkrKEgfOycgejsMtKSzPL0lrcpyI4L2lqseSuqcFLMRO3yn77stNSktQpFY
+         abbgeusttdsw/KMqGNp0NakXnKOouzF0Nk02ARCdoscqa6EPkxLuG8kv94+kR0BuNMVd
+         I6XgZ7MEQk2rJQkVUlhUIFeCn8b0f5PeGWUNTM/MC3XxSknGz4bNvV4jT31kIvY4Objj
+         ybq6hzN1uBvvEHvdjaMzrsW6fvbizWLSypshRBZpMav1L/3p/6dfJmftUMwrTpdUJBlJ
+         SF2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737442; x=1797342242;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LP3jGC9lWPgmLz/GiIQn12yqqKjt1sXl/i07lnjg330=;
+        b=JMA4ErbR4qZ+Inr/9OygQbRrurX9ce8aEan6F2JqA9AaclKXojXkKX683dmtsKOIzL
+         ccSbAEqX/zFkKnC65ZktUXJLt0b070WHvAG7F7vzrPmJfo7OnOBRxRcFB6wU32h82MGY
+         K+x62Y+7QKXC7casZ6xDwGw/nVZ5LzLp5MFnoOH2/sIkFDxfSi/eu4DoGTK6h3O3llvS
+         Lir2C5nWaL0yC2CXPKtgK7DnUW+bT5OpAp7AVhvzR0998hhzRSpP8I9xA1f0igEmm3wg
+         g4/T+4DzpalA+wCFIzcJldPdir4klizDRgz6iFP6AP/8CW3IX2ecM768fxd0J4fzLAHr
+         /lIA==
+X-Gm-Message-State: APuU4Z9ZjdPwAgHZl/nxj5BXLuxao+U9aDshEg98dcFPe+Hx3fRktAPQ
+	UR+OEQiW0olKgilk2ZLormLMmu6xPAXjuW3RwmKhhQPBWhtsQnUsQ4ns2vN0CfS17EAdQIuNGfa
+	YVRHur2y/Q362G4oMbJ1RPN1tV2zJdRbaHToC
+X-Gm-Gg: AZFdTZeLc+B57aa7aeg7RkLf/+L65ChulApeBaYcomQJRm3QxNtYdf/wcilx9KVxVJm
+	zI4tntCKql76TYLj4swRWLqG/heR0Ezq4h/0bhDSb0sCn1Yf2SntYWS2bw+ScsFZ+20ZPqhBP1e
+	RInFVrFvDMOb1YLtGFTuzqbx5XzQsg0fU/FpEHYEWNFKjm/Vbw3/y8ENDAZ1QS/EPkrM8uMtmwe
+	wNT7R6Z39UVUgvy8Dwg/3TAOGyln5bvJd9vexP2THFqa+6xYZyR2Bc+EAxsSLsyKvUhRFWit7rY
+	jt+BFlFUcpn5l58Su49QCFSriFzQ5dVeduYWN+UDepTZTEjT0VQuZKdJoqzjbTXlKfpeTKa/bVk
+	6RMLYuJQ7g9MGatThnizaQf0bww==
+X-Received: by 2002:a05:600c:e547:10b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bc0a43112amr20772255e9.1.1796737441546;
+        Tue, 08 Dec 2026 05:44:01 -0800 (PST)
+Received: from smtpservice.6wind.com ([185.13.181.2])
+        by smtp-relay.gmail.com with UTF8SMTP id 5b1f17b1804b1-4bc06bf334fsm8383445e9.10.2026.12.08.05.44.01;
+        Tue, 08 Dec 2026 05:44:01 -0800 (PST)
+X-Relaying-Domain: 6wind.com
+Received: from localhost (bretzel.dev.6wind.com [10.17.1.57])
+	by smtpservice.6wind.com (Postfix) with UTF8SMTP id 5A7DA12BAE;
+	Tue,  8 Dec 2026 14:44:01 +0100 (CET)
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	James Chapman <jchapman@katalix.com>,
+	Simon Horman <horms@kernel.org>,
+	Qingfang Deng <qingfang.deng@linux.dev>
+Cc: netdev@vger.kernel.org,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v4] pppox: drop queued packets on channel handoff
+Date: Tue,  8 Dec 2026 14:43:25 +0100
+Message-ID: <20261208134359.4028549-1-nicolas.dichtel@6wind.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,76 +103,213 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] openvswitch: keep CT limit pointer type in teardown
-To: Yuqi Xu <xuyuqiabc@gmail.com>, netdev@vger.kernel.org, dev@openvswitch.org
-Cc: Aaron Conole <aconole@redhat.com>, Eelco Chaudron <echaudro@redhat.com>,
- Ilya Maximets <i.maximets@ovn.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
-References: <20261208202112.54949-1-xuyuqiabc@gmail.com>
-Content-Language: en-US
-From: Ilya Maximets <i.maximets@ovn.org>
-Autocrypt: addr=i.maximets@ovn.org; keydata=
- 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
-In-Reply-To: <20261208202112.54949-1-xuyuqiabc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 1:21 PM, Yuqi Xu wrote:
-> rcu_replace_pointer() derives the type of its temporary from the
-> replacement argument.  Passing NULL makes that void *, while the old
-> value is a struct ovs_ct_limit_info *, so sparse reports an
-> incompatible initializer.  Cast the typed NULL so the macro keeps the
-> pointer type.
+Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
+added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
+that observed the old state finish queueing their packets before the queue
+is drained.
 
-Why this is not a problem for all other instances of rcu_replace_pointer
-throughout kernel code?  I do not see any of them casting NULL to
-something else.
+PPPIOCGCHAN is issued once per session by PPP daemons, so each session
+setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
+session setup rate drops from ~1100 to ~250 sessions per second, and the
+latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
+affected as well: the setup rate of an LNS is more than halved.
 
-BTW, there is no real point having this in net.  Should be able to go to
-net-next instead.
+The regression was triggered in CI testing by a PPPoE performance test
+(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
+unmodified kernel. It was validated by reverting 92c1bf630abf, which
+restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
+while PPPoE sessions are being set up:
 
-Best regards, Ilya Maximets.
+  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
+    kretprobe:pppox_ioctl /@s[tid]/ {
+      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
+
+Waiting for a grace period only for the lockless receive paths is not an
+option, as PPPoE is going to receive packets without serialization as well,
+once its __sk_receive_skb() call is removed.
+
+Purging the queue right away is not enough either: a receive path that
+observed the old state can still queue packets after the purge. Instead,
+defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
+the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
+callback with call_rcu(). Once the receive paths that observed the old
+state are done, the callback purges the receive queue and releases the
+socket.
+
+The queued packets are dropped rather than delivered to generic PPP, as the
+callback runs in softirq context and cannot serialize with the
+unregistration of the channel. These packets are early PPP control frames,
+which the peer retransmits. Before the faulty commit, they were not
+delivered either: they stayed in the queue until the socket was destroyed.
+
+Only PPPoE allows reconnecting a socket that was bound. A callback queued
+for the previous binding must not purge the queue of the new session, which
+is readable, and the rcu_head cannot be reused while the callback is
+pending. Thus, pppoe_connect() waits for a pending callback before
+connecting the socket again. This is rare, as it requires a reconnection
+before the callback runs. As a result, the rcu_head is free on each
+PPPOX_BOUND transition. The callback clears purge_pending with a release
+store, so that the rcu_head is seen as released before it is queued again.
+Nothing is done when PPPIOCGCHAN is issued on an already bound socket, such
+as a PPTP one, which is bound by bind(). pppox_exit() waits for the pending
+callbacks.
+
+This fix was tested against the reproducer: the PPPoE setup rate goes from
+~250 to ~1070 sessions per second, and the L2TP (LNS) setup rate from ~270
+to ~710 sessions per second. The pppoe.sh and pppol2tp.sh selftests also
+pass.
+
+Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+---
+
+v4:
+  - wait for a pending purge in pppoe_connect() before connecting the
+    socket again, so that it does not drop the packets of the new session
+    (Sashiko)
+  - clear purge_pending with smp_store_release() (Sashiko)
+  - remove the synchronous purge from PPPIOCGCHAN, it is no longer needed
+
+v3: https://lore.kernel.org/netdev/20261201173520.3359805-1-nicolas.dichtel@6wind.com/
+  - defer the purge to an RCU callback (Qingfang)
+  - do nothing when PPPIOCGCHAN is issued on an already bound socket
+  - if the purge of a previous binding is still pending, wait for a grace
+    period and purge the queue synchronously
+  - wait for the pending callbacks in pppox_exit()
+  - add the L2TP setup rates to the commit log
+
+v2: https://lore.kernel.org/netdev/20261130101628.1560335-1-nicolas.dichtel@6wind.com/
+  - drop the queued packets instead of waiting for a grace period
+    only for lockless receive paths (Qingfang)
+  - new subject, was "pppox: only wait for a grace period for lockless
+
+v1: https://lore.kernel.org/netdev/20261127152822.2098330-1-nicolas.dichtel@6wind.com/
+
+ drivers/net/ppp/pppoe.c  |  2 ++
+ drivers/net/ppp/pppox.c  | 48 +++++++++++++++++++++++++++++++---------
+ include/linux/if_pppox.h |  4 ++++
+ 3 files changed, 43 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
+index 67c28ac763ef..3f02c66a409f 100644
+--- a/drivers/net/ppp/pppoe.c
++++ b/drivers/net/ppp/pppoe.c
+@@ -641,6 +641,8 @@ static int pppoe_connect(struct socket *sock, struct sockaddr_unsized *uservaddr
+ 
+ 	/* Re-bind in session stage only */
+ 	if (stage_session(sp->sa_addr.pppoe.sid)) {
++		pppox_wait_purge(po);
++
+ 		error = -ENODEV;
+ 		net = sock_net(sk);
+ 		dev = dev_get_by_name(net, sp->sa_addr.pppoe.dev);
+diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
+index a6f72c813bef..0d298f9f1904 100644
+--- a/drivers/net/ppp/pppox.c
++++ b/drivers/net/ppp/pppox.c
+@@ -64,6 +64,32 @@ EXPORT_SYMBOL(register_pppox_proto);
+ EXPORT_SYMBOL(unregister_pppox_proto);
+ EXPORT_SYMBOL(pppox_unbind_sock);
+ 
++static void pppox_purge_rcv_queue(struct rcu_head *head)
++{
++	struct pppox_sock *po = container_of(head, struct pppox_sock,
++					     purge_rcu);
++	struct sock *sk = &po->sk;
++
++	skb_queue_purge(&sk->sk_receive_queue);
++	/* Pairs with smp_load_acquire() in pppox_wait_purge(): the rcu_head
++	 * must be seen as released before it is queued again.
++	 */
++	smp_store_release(&po->purge_pending, false);
++	sock_put(sk);
++}
++
++/* Called with the socket lock held, before a socket that may have been bound
++ * is connected again, so that the purge of a previous binding does not drop
++ * the packets of the new session.
++ */
++void pppox_wait_purge(struct pppox_sock *po)
++{
++	/* Pairs with smp_store_release() in pppox_purge_rcv_queue(). */
++	if (smp_load_acquire(&po->purge_pending))
++		rcu_barrier();
++}
++EXPORT_SYMBOL(pppox_wait_purge);
++
+ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ {
+ 	struct sock *sk = sock->sk;
+@@ -74,7 +100,6 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 
+ 	switch (cmd) {
+ 	case PPPIOCGCHAN: {
+-		struct sk_buff *skb;
+ 		int index;
+ 
+ 		rc = -ENOTCONN;
+@@ -91,18 +116,17 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 		 * generic PPP; pppd then attaches the returned channel to
+ 		 * /dev/ppp.
+ 		 */
++		if (sk->sk_state & PPPOX_BOUND)
++			break;
+ 		sk->sk_state |= PPPOX_BOUND;
+-		/* Let lockless receive paths finish queueing against the old
+-		 * state.
++		/* A bound socket is no longer readable: drop the packets
++		 * queued before the handoff, once the receive paths that
++		 * observed the old state are done. Do not wait for them here:
++		 * this ioctl is issued for each session setup.
+ 		 */
+-		synchronize_net();
+-		/* Drain packets queued before the handoff because a bound
+-		 * socket is no longer readable.
+-		 */
+-		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
+-			skb_orphan(skb);
+-			ppp_input(&po->chan, skb);
+-		}
++		WRITE_ONCE(po->purge_pending, true);
++		sock_hold(sk);
++		call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
+ 		break;
+ 	}
+ 	default:
+@@ -161,6 +185,8 @@ static int __init pppox_init(void)
+ static void __exit pppox_exit(void)
+ {
+ 	sock_unregister(PF_PPPOX);
++	/* Wait for pending pppox_purge_rcv_queue() calls. */
++	rcu_barrier();
+ }
+ 
+ module_init(pppox_init);
+diff --git a/include/linux/if_pppox.h b/include/linux/if_pppox.h
+index 594d6dc3f4c9..5fc295bd8a67 100644
+--- a/include/linux/if_pppox.h
++++ b/include/linux/if_pppox.h
+@@ -47,6 +47,9 @@ struct pppox_sock {
+ 		struct pptp_opt  pptp;
+ 	} proto;
+ 	__be16			num;
++	/* Purge of the receive queue after the PPPOX_BOUND transition */
++	struct rcu_head		purge_rcu;
++	bool			purge_pending;
+ };
+ #define pppoe_dev	proto.pppoe.dev
+ #define pppoe_ifindex	proto.pppoe.ifindex
+@@ -69,6 +72,7 @@ struct pppox_proto {
+ extern int register_pppox_proto(int proto_num, const struct pppox_proto *pp);
+ extern void unregister_pppox_proto(int proto_num);
+ extern void pppox_unbind_sock(struct sock *sk);/* delete ppp-channel binding */
++void pppox_wait_purge(struct pppox_sock *po);
+ extern int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
+ extern int pppox_compat_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg);
+ 
+-- 
+2.47.3
+
