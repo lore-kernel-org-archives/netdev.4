@@ -1,107 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751154;
-	b=qV4fLe13+vwgocP2WJhQwLamgH7Mghvi5mrXDKAF/mXnunQe3L0KCJGGIdRH2ni1kDxS
-	 pj9N6d87xLng91Lct54U4MEJb8afvwGKYP3sNx+NMJ/6U1+A4uuRRWcAu7uBEQakj207U
-	 k5WYLXCt5g93tU+//cM6qy25QyIfv9zyjdBGK8XLeg8qZJLkQtM7TLTvlzYDj8cpTHajT
-	 QAcs4rSPgxScP44ObJWURwMWaDm4a2xYRByTKcJNyVfNy7deAG+fY7uu9GsUlOZwE+1xa
-	 yXkxfQaB3R6jyoNG165iIxDIdXXd3HBWuK2fHk6TI2JjLxQd3OBv/y7yPp/LMORGiSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751154;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=oZNXMGptXFVJmthdk2EUD5AzRwRM0DPfh18pUdfv3+A=;
-	b=MXxmNe6/30m0ryRswVRlzDKJydVwRMuKp3sGIeml389pX0aFY/70vsFIsYAjtxjliI+L
-	 p+53kFZmyeDyvrvXrpFk8WokC0Sz/C+FHGnNqx8fAEAxy+FafekO2luAz701aiBEQHv5B
-	 hldd5qojGwoBX5o8bqCEsHQv+6sUK3mlowIMisK5oXM6Bg1aQMoXCpnmDgXqyUf7EgGKH
-	 1s9ca7TLYwOI0NhwbTcN/XqX647HzS3mZDZNzH0AfPkNPMOtSR9JB2A8zRD4rn/7n8iGz
-	 N/ss0M1YlN0xXsOiWGYGpPv/pKwE/E6/VzkKUdSF2xMrPgVyo/6s6DqbadzAgW6/Ztg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=CzEu6t6k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751200;
+	b=tJhPwpNbXGaHKvAppZYVuxdQgdJ+sA0/uDgRRAOhtDgyqhZUlj1EDTCLNp77LfJM+UVv
+	 LDaiEnmnW4R0sfFnraF/BCruRFOQbwcaG5ixsgkNxfspldvJtg2TMIbEP/PkmhyJJeUP2
+	 QQFgpZZj3ozaTjy6tDxFRSyko7gkY1VAqWsoBtqBA7K/EzZzDFdAHvV4GchUbmhV6DBWk
+	 vCLl6qMX5eXIjz9kyEj/YbrZyCE1KdjbFe8pTF0Hxh5s8cGkn6/odbD9k+Mhlh7O85VpI
+	 35c9rmbYn/amTkZAFh+lZwMi5P7DX04vJnqLI2rgOoB2Q9C8T9tC2pBm4EPKeNnT1og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kq37r0r9HY7W/embhejIl0s4sCes7LMrab8QF/lF7ek=;
+	b=CcVS4QzMNCc4YYPRrA3iuHMcOBC1OIJ6NXLvDQyIzi1iRtV0lmGdI4Uw/JnoGD7QU3gg
+	 J30TwBE8depsk686oCF7ZeerNTGZrpclQebDrug3s+Wu5LKDFIMYzJjGPI0OhDtbs+sP0
+	 I2WBcQFK1tnctZaM05SBGZMwrMCTonZmQJ3s2J6T25JaW31+tHq1WZtM5ZKq2Hhi2aLMu
+	 GF6GJXwc9dnL5yqxiV1pzt/CBUXC9M6+nLqeUSBx7Ac3oXfZ0V3B+wRr7Mh5TZh6BRAym
+	 PJ36RZN74dgAhmJVVo5WoiiD57czSscX+4/A5PSWHUcUS4yoElEb4/SEZnljryBrkNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OW4h72/s";
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA53606A31D
-	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA53606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8646606A31D
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 17:33:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8646606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=CzEu6t6k
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8HKZib2484792
-	for <netdev@vger.kernel.org>; Tue, 8 Dec 2026 09:32:33 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=oZNXMGptXFV
-	Jmthdk2EUD5AzRwRM0DPfh18pUdfv3+A=; b=CzEu6t6kaXQacQz6hRE1kqT0mtG
-	e+r588ph92eX23FS3DGwwDOtPzZgYMy9Br2dEHQ4Ss32U5Ra8OfwsfcN7JMNfR5W
-	LLJ/685VJv0Lfj2i1tba78mfWMMtaFYmvt1Cfs03lasWsKYPFbnGFUC51wBdDIJi
-	ZaBHFdIXaxyFPOX6dI9W5hpdnLipI6SANqFnJBdPSEiCocoRbCo505aSW59KCGU1
-	GRXtZ/1ybpLveDt+f4Q590rAsuPMGUwKxMaKsM6+Aq8OunH1dKUl4RXO8E1/vHvZ
-	ooSKfUor04idnHFqCfxnQV3cH+OkVM7rNJLsIJQlyr3rwTkLu3lFiQZ9pwA==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jcet2jtqm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:32:33 -0800 (PST)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f02c63901aso736665ad.3
-        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:32:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796751153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bGrGrN7/BeUcGC9aRAcftBPWiUotjOMnR80vlGXgPyeTBexbeneXhPg3ay7rza5ERF
-         WnbjN4ftIMLfiyl9yDo9fcGQUb38K5Y8A0udbSeU0QwwV1xgZlqGdWdJ7mu/6iu3BzJO
-         e9ZQfdESzY5tlObYoHKYuPeuadGbffhJP2i6f4rWDKqDMbcD7TBhm0wNloHigvss79Ry
-         YTrK39/U3ALWssu2o/o7bGXRXEN1Fw40O8UUBWAFwralVTzg5DOER97zdsIaTbnz6FPE
-         KcxcTAcNR5XgwlwhdH3qf3qBwnuzJybNL8e7E2ZbQzP7Q4jZMkny/p4wqajEZDKHDDxL
-         Fczw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=oZNXMGptXFVJmthdk2EUD5AzRwRM0DPfh18pUdfv3+A=;
-        fh=Q8mZCm21SXc3Mi+si0Se9BMnfEKZZIN9bdur9ksRnt8=;
-        b=gqkam4kiFhtG/uD6tG92qV9CFFn830fQLp5TYuiYEczxTJLu+VKsH1X5TZVTPRUUBn
-         LfpLkcAUwfvO9M5de4GWUBfgaPYiNgozmtyC0QZAREojE6XLc7qETrM3PpLSYzSkNccj
-         JYRoBmejSu6ijo/C1OWxjmUMIeTXDrTMn873ZMwHCZfuhfbPKVKYA0Fyvr/azPb1Xqi4
-         e1aLXbpRWo4o03GZ8Kh8Q080SJIEm9Fq/rltKVzMNFPh6hUl7TTuWpfJ4xz2tz6jmU8A
-         Jh8+DuSdfO3DHMBEL2etmajix1j7LPd6vvgUv2uTbPegOjamFcCLzgQ9J4iDtbh98yH3
-         QnoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OW4h72/s
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so60615b3a.0
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 09:33:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796751199; x=1797355999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kq37r0r9HY7W/embhejIl0s4sCes7LMrab8QF/lF7ek=;
+        b=OW4h72/sccpf6TmMp0JKFz4lVnXoYNpIu/+IU6gOExJ+K+x84JX3SaTixFuzswDbY2
+         cCqWGNNrnj/Znw6hhWxjlh8SnjSb3AR2MHUVVqmxeU+EFlpaultQuq0VONgChKjcznYA
+         i9kMroDVN1MgjB5QN+SCxh/SzBI1qSQhOGrBUljzwplYEmOYq2KD96ZxsCAfz8K9DqYH
+         i+meiyCFrQu3gKUFKygYoo4K7CfKNTFv4CWoqxQpHDBG6dbpWsY/n6syo3PO3kO02vbS
+         8BoASqNxtsimKG1eACajtMWUrtJvDZGmXDYCaN1RCK+fOq8wQfd1kw1fx0dnNr9SuVax
+         t5dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751153; x=1797355953;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oZNXMGptXFVJmthdk2EUD5AzRwRM0DPfh18pUdfv3+A=;
-        b=dlBBmGRsSMJxYSPiDfZ6S1geRafIW2SDBfOe704AElB/2nBzaYwYS/+6QSn6eLUhqK
-         Erel62hPpqbUIfHf0UKMYqByv1aA0BOg6Ec0OSlVQuJ1MxwJSE5Wk7FS/w93oRCWswP4
-         yQZ1jAUFveXiCLMVMq/efl/Muc/LGCH9K7tZcEVOt16errhjO3czsQpPsD9hz7TTWIaY
-         JKqZTI9P453XpvuJiYvl4fv8FoQaa+THyLYaG4pe8fzIGYKv80Z5tu7gnqmW2GQMPThY
-         gyzCv0QUceml36A0FwcSPo9ulPBuS1VY/kFXLRQkM55oFsfq1fbpdWKeu2nfEB/YNuG2
-         GHzw==
-X-Forwarded-Encrypted: i=1; AL+hErGGYFojPNf+PylVINWcwC5f/cvzRubtIVqJ5d5U+/ve1Lme0lVLtpbQAdcx541/WQ3YkFymoTM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGc8+FJMvmbalbchuIfQK71Pux57KO5/eMjC+/c/5vXYPfrL2cN
-	+b8eQCbhviNZdPjA6mgjqiFbiKeo5/DxhnQY/IFzLAmICcmeApxX8pJTLMEdevDvnZe0RH7xRWB
-	4yahM2UDmADFLSTqleAsvubpD/24cVvk5JFJ6zh4MPPrlaA58rZlq/iWd/fVBopWzMVTV1VCh5+
-	MOJGrHQTYVJyWqumSs/h6GVKxxgR2LS6Q=
-X-Gm-Gg: AZFdTZeIsWtCrcyX0ewpZSZvlklKDChBfZRH7ASOWahzM+Zfv2j3vusOxJse6J2DdyD
-	gw1/1aUUeFvgem5YdZGcnNOWjoWMTi7Euq2pkb8lerT2lez1MriFXTiB8bl/ODCv3o0CG2oFls9
-	Wy7lDHl+eJ0eYacJkKnNg/dCEaGEkPXIbtSbAoIyu0BmbhOnhMMz1GcE17EZPyaHEOz5RMMz/WK
-	qA2qAgACe8LO/PnpgJ0w4wA6+83VYoH
-X-Received: by 2002:a17:903:244d:b0:2f0:4ebf:84e5 with SMTP id d9443c01a7336-2f3f6d30b4emr48648345ad.45.1796751152801;
-        Tue, 08 Dec 2026 09:32:32 -0800 (PST)
-X-Received: by 2002:a17:903:244d:b0:2f0:4ebf:84e5 with SMTP id
- d9443c01a7336-2f3f6d30b4emr48647935ad.45.1796751152352; Tue, 08 Dec 2026
- 09:32:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796751199; x=1797355999;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kq37r0r9HY7W/embhejIl0s4sCes7LMrab8QF/lF7ek=;
+        b=l7NWvBSGUaS64IXIDbrOZldGFWF2IsW/jwXWFWAl75Zwj0vW8e3UDywf43c5qlOTNG
+         pOr7fXyzex72Cmie4OCAk/VP2+agJCo9fQauwjT+YEIp2NsX6oaklHyiycgn7gCjG49N
+         s+YTwcdaOMHJRL3QRvNnW7vxV+kKOkjW+xG9bQGtTmOhLN8WS9AmxYTKC5/QfNpQK0JY
+         SR0cQeV4J/9X4vWHDfBnG2CFU8yd/TNGiaaUBpMlciyOZ8F5A/LmecZH1l8esxIcqifl
+         EPZDECE6+hv+s2SH7gPYIBiQA/mjk805J6YSghhwZyImB/2DDxIVeXkg//e0zYki08i9
+         02bQ==
+X-Gm-Message-State: APuU4Z/qJUJCpQG2XV+VCyeoezYgJHZhJ7RnwHmD8jQ+NrP/6uef2k8u
+	YjMjsAQipjF+GwJRRPVmBvA/iyBQfohmhf+GqrII/rKLFyk9SBum2cJvtxzTZXFU97fFEg==
+X-Gm-Gg: AZFdTZe2hdNs21GWOS+Mk8JTJhuorxIkLE6CssoTbBBm4fyFBfYlyIF8NrDmks5HhUs
+	ceeyaOLNOaY0XTemzpq9NZwwZEvtgdaQ/6EsW2w7pA23VH5+IPkh6cWGVOyO0oFGIJv9ZhRTNOR
+	z9uAigdRF7tYXOrJtSeVlb2BcKDhMUisqjbeonv0mCB2iexKWWpVmDvx+dLShHbB17b74Cpnwm9
+	pEv+kVo9KWCkPbuVSk0BVHfTRbWVdwIxvrut57k06mFsOLBiAV+zLr0jloV7ZUP+A90HdHUlUL2
+	3HEO/bKDTmFSydE3jkkij8d0YxO9v5LdT71OP9G1JuFTEY1HU0U5NcXWBkgfyHk2VqWzLE3Hn8+
+	dO2UrRy2mIpPr3awTgS5YRE/kqQhEuO+8XYm+SUyVW9/YJFzdANHOo5rtZ0i+WUS7GJuT50wOcu
+	e4Tet3TOe8+iQyEdxaw3ytN7PT8xD3q5kiyL7g7HwzT1KLpsBhHZEaMzcMhEVPiIdOgUwXWUQbX
+	gGQuJLLWHjUc0sNrAYCGJa3Am25smO3/ApuOZuZIeJZF+y1WsjqBAzrjg+xfY9xG68awAIvA4Bt
+	elNdgmjTc5xppXsCkiGi+PN/Yd0dOZQ/+9DB1AEHSVxCYbLmiyGvCMUBf7zVsVlKlsF6h8dvboN
+	JC/OJi4CVqHD2BXDA4yf2tTqq3U4up/N6J+zeZhM0Vjjn6SEh
+X-Received: by 2002:a05:6a00:f0e:b0:8e4:bdfa:20ef with SMTP id d2e1a72fcca58-8e4ff9cf367mr220048b3a.38.1796751198964;
+        Tue, 08 Dec 2026 09:33:18 -0800 (PST)
+Received: from knomputer.. ([2401:4900:8f55:f867:a096:b84a:16e6:b883])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbe8aebfsm121579b3a.32.2026.12.08.09.33.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:33:18 -0800 (PST)
+From: Anant Garg <anantxgarg@gmail.com>
+To: netdev@vger.kernel.org
+Cc: john.fastabend@gmail.com,
+	kuba@kernel.org,
+	sd@queasysnail.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net v2 0/2] net/tls: fix offload state handling on device shutdown
+Date: Tue,  8 Dec 2026 23:01:11 +0530
+Message-ID: <20261208173113.144471-1-anantxgarg@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,71 +99,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124010601.3995693-1-toddfreed@meta.com> <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
- <DNFEMH96QA20.K1JGIG413420@gmail.com>
-In-Reply-To: <DNFEMH96QA20.K1JGIG413420@gmail.com>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Tue, 8 Dec 2026 09:32:21 -0800
-X-Gm-Features: Aa3M54qF7lnbr_Zev0k97ghrkT_cIIB6YMI-3UXDG5nT2ymwW5ricejMsLUJYQM
-Message-ID: <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
-Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in cleartext
-To: Daniel Zahka <daniel.zahka@gmail.com>
-Cc: patchwork-bot+netdevbpf@kernel.org, netdev@vger.kernel.org,
-        davem@davemloft.net, andrew+netdev@lunn.ch, bjorn@kernel.org,
-        borisp@nvidia.com, cratiu@nvidia.com, dsahern@kernel.org,
-        dtatulea@nvidia.com, edumazet@kernel.org, idosch@nvidia.com,
-        kuba@kernel.org, john.fastabend@gmail.com, leon@kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-rdma@vger.kernel.org, mbloch@nvidia.com, pabeni@redhat.com,
-        raeds@nvidia.com, rrameshbabu@nvidia.com, sd@queasysnail.net,
-        saeedm@nvidia.com, shuah@kernel.org, horms@kernel.org,
-        tariqt@nvidia.com, weiwan@google.com, willemdebruijn.kernel@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-ORIG-GUID: aq2VnV9ETUVZLheiN328sXH2d0BNZNOJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MSBTYWx0ZWRfX76qtVEsmkFqN
- bqJpMbe9StJM92wv4Ow1iMQO3t6CS8m13+SsNi6PgFuomP5KCgWiwZD3ZzrOk9dTuwBV3WWQQjA
- lmCJLlmhFkWFkt2FVKObjVIiirOreSA=
-X-Authority-Analysis: v=2.4 cv=SvAFe/O0 c=1 sm=1 tr=0 ts=6b183f31 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=4wVEM_QDFT9MArZr36UA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-GUID: aq2VnV9ETUVZLheiN328sXH2d0BNZNOJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MSBTYWx0ZWRfX8iPG8nsCvEll
- inV7MkyWKSWIqqLTW8npAZBVdbmvr+QNIqTWTJvQumvd5Fjs1WPW68OLiTpIgmkECuD9Sz5RPFh
- BsyjvDpnRDSBQ3gH8nb6ADkYu0VV1er40ZrU7G/nEKvLXfQP0J0lT4642dk+C9ISYXPLala94Tc
- t82L3iGqpCSXfCErVb6OAkQlqKU+hV4Vl2vGCllFFHLYXu2H405Dg2t3hebXqvS23E0umtOAoEg
- GO1cyzAo3ha8loYS67ENynalvixYknGdn1dVa9JUazp8eLzqnds4Z0iS8qLvGk8NjTwkRhU7U8L
- GX23HGi6mXkxH/n0UDOCQef45h3UGPWvSi0kozY/jfWDRRD5S7ibXi+qev45mpq8/kaZRxEaXHE
- KPF1jdmd6BUK4ScBYMBfwwUH0q8qrHMtHGJzPBMLFVJb9uIbRWjmmVd7fbij+Fs6Ndv3xV1hUOE
- Pda0hwKc1nOMML04WAA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_02,2026-12-08_03,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-> I fell behind on keeping up with later revisions of this series. How did
-> we end up with ip6 extension headers should be dropped at the sender for
-> all transport mode traffic?
->
-> The commit message says that psp_dev_encapsulate() doesn't correctly
-> walk the header chain, but says nothing about whether or not these
-> headers would make sense on the wire or with the rest of the protocol
-> implementation.
+This series fixes two problems in kTLS device shutdown. Patch 1
+publishes the offload mode and TX validator while device_offload_lock
+still excludes NETDEV_DOWN. Patch 2 uses that mode to install the TX
+fallback only on sockets that actually offload TX.
 
-ip6 packets with extension headers don't work with transport mode psp
-sockets was already the behavior. In other words, nothing that was
-working before stops working. It's just that such packets are dropped at
-the sender instead of being transmitted malformed / unencrypted.
+Simon Horman requested the split in his December 8 review. The combined
+code change is identical to v1. As requested by the netdev bot, each
+commit now records that the issue was found during an LLM-assisted code
+audit and checked by manual code inspection. Codex helped split the
+patch, review the mlx5 paths and prepare the v2 changelogs.
 
-Initially, I thought to fix the cleartext leak by making extension headers
-actually work. v2 and v3 went that route. But it quickly became clear that
-this would require a bunch more work, probably not suited for a net Fix.
+Source inspection confirms that shutdown can skip tls_dev_del() after
+a successful add. The mlx5 RX delete path releases driver resources
+and synchronizes with work that uses a saved socket pointer. The mlx5
+use-after-free described in v1 remains unconfirmed.
 
-We had some discussion about it on v3,
-https://lore.kernel.org/netdev/CADh2yMyGdz8XR263w9PbMf+pM1MvNh015CUX69NdYCMfjFnv1Q@mail.gmail.com
+For stable, please apply patch 1 before patch 2. The TX mode check in
+patch 2 relies on the publication ordering in patch 1. Both patches
+carry a stable Cc.
 
-The drop isn't intended as uAPI. ip6 extension headers support can
-still be added in net-next. The selftest(s) would be changed to check
-sent-encrypted instead of not-sent.
+Built net/tls/ at each commit with W=1, CONFIG_KASAN=y and
+CONFIG_PROVE_LOCKING=y, with CONFIG_TLS_DEVICE enabled and disabled
+in separate builds. All 965 tools/testing/selftests/net/tls tests
+passed in QEMU/KVM on the two-patch kernel with CONFIG_TLS_DEVICE=y.
+There were no failures or skips.
 
--Todd
+Hardware validation was limited to source inspection. No TLS offload
+NIC was available to exercise the driver callbacks during NETDEV_DOWN.
+
+v1 is archived at
+https://lore.kernel.org/netdev/20261128084137.94590-1-anantxgarg@gmail.com/
+
+Anant Garg (2):
+  net/tls: publish offload state inside device_offload_lock
+  net/tls: don't use the TX software fallback for RX-only sockets
+
+ net/tls/tls_device.c | 10 +++++++---
+ net/tls/tls_main.c   | 11 ++---------
+ 2 files changed, 9 insertions(+), 12 deletions(-)
+
+
+base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
+-- 
+2.43.0
+
