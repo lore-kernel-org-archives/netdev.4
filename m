@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756782;
-	b=vFEd67TC7llTm65lM1rk1d1F0J/+OQQu+RxUFfp8Y558BXS+exKq2xdGGHtZmTyIKmWk
-	 74PySKyrBZWoEcN92SkKskyW49rekdZ6dG+FwWEu9S+LZ2RMtJiBice5qA22hxquoKFFJ
-	 hkkLuMK9gYowLjdVb1NILiBSErvb97VIlaaDM2wY+hvhOnluc+Xf2N1mHC5xIjIr4+GDz
-	 XfSjN5K310nD/n+nfOk2sHeGQAQd5fgqMEb92D8VmkOShvCP/MroSimkWnsPZpWC05lPn
-	 hJZWnjBO4JTQ7G59G1tP4ANpyanq32hWcMjgH/cU6uJvVpVvuhiSt+Rgps3eXs+TETQ==
+	t=1796756996;
+	b=GNj776m8zge18atzVtlnnQJ3JtjlwyGq+m8F6+x7gLaVUBWzyTUvoeLndrhav4ng2VG/
+	 si46JFa2uFUfCfjbAtrGiRMWBR+4Pzzk/WtM5IrEQoUDm5JzICChuzb0PV210ScBrX6dF
+	 Q3Ngc3FX478SR7sYxAD5YJAFDXo1H41RSHYxz2m3Mw+WJOy4snG4UhvH/ysgpbbyMuKg7
+	 1VbtTj0GmR/NlgXFVZwaGpurbDHr2cYFwj/IshjYkabkjzvrd3EfVwxI7s3VEd+nlDxPd
+	 scbUOfM00+UcYfzHMe7k8xpgiE2kE5mxy6IYCl5l1LvCI79Q3SqTqZoadiPWep1P9vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756782;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	b=DWE2OhngCMHgMPjQTVNAl4i+uPyOE1z5KyXz9bZV6pYPkdY51g2dayRpJENdNia7pxBc
-	 P1VY7Su+n7uPnmB4wJYZOQBY5+cde9D9XBD9WB8af86qOvYS70WxGBG3ACXwLO7dgnn1d
-	 4b3Y8mTMOq62Kd1vzcqC+qV/BhtlaUarSWtue+7xNiIpouktVLySDAKNF9Yo+BTMrGnne
-	 s5/nk9NMYkQ+9U3oVdRWLx0dg51kvgKiCtObIPS6iyooOJyFrZQApYhg9eG3zAGR2sNjk
-	 ocBgGUAiW8oLmIozdVTHt/dkytC4LUXRCSxFRPao5yNSJpZXMEbk3tuuaRvbHjgim6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bGwRizptR/QjRUiT9RI8c77/WW3aPQJC9FoTeNyuJAY=;
+	b=VST6SfNc/W1v9SsFn6aLZx1sVDdf+XajUZjbG+/SoYdrAa/Y3zPRDua0RrGZTzrMWUr+
+	 BmCM1OdjWPnDlwdf0cP4mtk+14Fy/w3+29wUhgs7rlYoPCt6Rejm34GPS1tH9jgWLSnjA
+	 uAh047yLkt/4+OBx91qc5945mg6ExQAwhH85GoX3SmbTNLCgmjMLwCdyv+72fpe7e1Ay8
+	 MoHgSDTjV0EfZRS1r1OxFFjuqLFHSKNWcxQK7sR7vioJMcpAOzuPZhAmvgkSzhtiFI5h0
+	 7NY852r13/Ba6/VUXGH1mH4QU0hYk3gynvs1n9ZnY7iknGGN//q9BPvEllRM/g++wwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tu-dortmund.de;
-	spf=pass smtp.mailfrom=tu-dortmund.de;
-	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF;
-	arc=none smtp.remote-ip=129.217.128.51
-Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0ZKWBGB;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F110606A680;
-	Tue,  8 Dec 2026 19:06:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F110606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6CD606A33E
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 19:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6CD606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=mgLWo8tF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
-	s=unimail; t=1796756740;
-	bh=vEFWjDnO0dWwbauFCb65h0TBVz/scj9MAXfAw9i6lrU=;
-	h=From:To:Cc:Subject:Date;
-	b=mgLWo8tFPUQwe/7zyptFSeMsJd1ftKqqyumHM2UmkAoSURSgRY8i7YijrOS9lYVkx
-	 vRhhUlcrjg7pPLydEw9FMCT7hhxg0UMU1baRABBA1na2Acpu6wWmoNgAZdnvRBQH74
-	 qv2Q1MCT1cAMTUH7ezi6yBrOPkXcbteylQK5s8j8=
-Received: from simon-Latitude-5450.fritz.box ([129.217.186.243])
-	(authenticated bits=0)
-	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B8J5awk012048
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 20:05:36 +0100 (CET)
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0ZKWBGB
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413997581so90394a91.2
+        for <netdev@vger.kernel.org>; Tue, 08 Dec 2026 11:09:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796756995; x=1797361795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bGwRizptR/QjRUiT9RI8c77/WW3aPQJC9FoTeNyuJAY=;
+        b=f0ZKWBGBW4hSl08P29hlkLabnuQIVLpQPr3hiEOicSJKBV627Pq/q2DSKEk23xUujl
+         Chkpg3zlXYuol7H4EIpX5SO1bx4xePsHt2xXePRTsvdUQsuzCTwCw/B0iRxQh69tfS38
+         5uafLXQzj0VGdnQ6XikwqHbj9YDVXhNgjwN7Wh+IuUVyR3LsB+V9mjhzUX+l9m3muXaM
+         M76AtO2PYblceOhyGlLAZVi5hVefjh+RApCe78lqcvB/cH8gwPoGyzhKhOYf2X1jYff6
+         59S8LEjtkb7QJ6i/h/Et008YpEee+mBEXVA0Pp2uBuTY9PKe0MJM+cH6JJz2D/U3/KXw
+         weNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796756995; x=1797361795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bGwRizptR/QjRUiT9RI8c77/WW3aPQJC9FoTeNyuJAY=;
+        b=S0wXqRyRrhEBLxu8e+CbVfpSePpgL7FjVqBMQd9x7O/Eu7gnTDozzj85rACqjbDYXz
+         Aw3+sqxzwGl7yi8BUVmdQC5+xRE7xkuMNp696yNU0L7pGAHJnXZiPH0751dsW4kEQt3S
+         pZwm3RAKG1vk/U7JmJjhQCZ01paZrPKG395nbRfGttcxPAfiwBA7MO1a54vABHjMV8bP
+         iJKN1GI+fUyHL6K0lw5aubDoMpOgX5IelXkce978xKYY+iw6g9rxeqzbM5AeFdNGHbto
+         ZIJBdw090YidsJ3oh3tcLIEpDBx2vX63pbYu4qg1wFWCf0xXITmLTDqL+x7L0fR4H6Iv
+         BfdQ==
+X-Gm-Message-State: AB4q+uHxJr1/X7xFel1mj39DFJXsJLkw0xxKRqNwuTp+3dOsMYTcHsEF
+	nzWbsTCzM/AeAnVpwZSs8VQwE/2v1ryAm/l+iWoBiS8xODgU57Cdm4pFYqvhJ82brcQ=
+X-Gm-Gg: AZFdTZdQMkJQOZ2L1tBr7xf7yNEos2RK6GgVnfXRsN4Hr84gFt1tru46PRxuZAgEThQ
+	FYRvyB8/zMa3DkEWDPTCx97P3m6u/ggocXphfrHYtj7AwLtSFoDjfjaQuSHFKY9kRA9WPU3Uu1L
+	z1Bi/g1rw/vRc3zHGUHjDz5YjuNwF8DF3WHGtZUBr3IpS7QsFx6GsAzpPUXK5XZUClKzyLXRR/E
+	xiem0UoREYwRgjjkRBMySO3cQSv6DSGSfD4NwFwyTRRVBcrJLmRSbLm+0HV7aYtdxqmONNjRLVQ
+	aDU3G6PgVh05RUvbp0cBlGI2+cE5BmQfqYuOVZSSAsP31Y2YY1BBwZucepU+EhhZG8BWJyPU+kf
+	ElB1HaJHjQFX1WefHwHNDXUXI/d3Q+u3uhpalQ6eRW5qmvKnQH+qTHGpreBN+XD6iC2XH07F3CM
+	/cX/EXGGEc6cFbOOCfXIw9dL/8JdGF6jKx2vIdJXP6i4nzg8AcDgY4qVcoTlBHTZn+5RVaYfnHs
+	8q914TtTcQ7HT6PA+p7K/omBVbMOGe0cYAJuw95Q9v/btr6+OU3c244hsCK/fCyroNCA49C5Tfq
+	srgH7uT7lRuD1KngckLD+LPCgzaW0qnxsCPN6o3ig90DnNAVm36Er6BYwPSts7DWvO9pYAF++tq
+	4nA==
+X-Received: by 2002:a17:90b:57ed:b0:3aa:6b5d:9fe4 with SMTP id 98e67ed59e1d1-3b86f36ff80mr500355a91.12.1796756995094;
+        Tue, 08 Dec 2026 11:09:55 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac5:6618:1232::1d0:db])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f885c18sm2657906a91.4.2026.12.08.11.09.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:09:54 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
 To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
-        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
-        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        bpf@vger.kernel.org, Simon Schippers <simon.schippers@tu-dortmund.de>,
-        Chris Arges <carges@cloudflare.com>,
-        Mike Freemon <mfreemon@cloudflare.com>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
-Subject: [PATCH net-next v8 0/4] veth: add Byte Queue Limits (BQL) support
-Date: Tue,  8 Dec 2026 20:05:27 +0100
-Message-ID: <20261208190531.72492-1-simon.schippers@tu-dortmund.de>
-X-Mailer: git-send-email 2.43.0
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net-next v7] net: dsa: motorcomm: Add limited ACL flow statistics support
+Date: Wed,  9 Dec 2026 03:09:21 +0800
+Message-ID: <20261208190947.629582-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,209 +98,397 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series adds BQL (Byte Queue Limits) to the veth driver, reducing
-latency by dynamically limiting in-flight packets in the ptr_ring and
-moving buffering into the qdisc where AQM algorithms can act on it.
+The hardware supports flow statistics, which can be used to implement
+.cls_flower_stats(). However, the number of flow counters is limited,
+and a hardware counter only counts the frames forwarded by the rule.
+Assign a counter when feasible, and reject skip_sw rules whose stats
+configuration cannot be satisfied.
 
-Problem: veth's 256-entry ptr_ring acts as a "dark buffer" invisible to
-the qdisc's AQM. Under load the ring fills, adding up to 256 packets of
-unmanaged latency before the qdisc sees congestion. Mike Freemon
-reported this at Cloudflare and showed that a ptr_ring of 30 entries
-made fq_codel work dramatically better, and Chris Arges wrote the
-reproducer. Jesper Dangaard Brouer wrote versions 1 to 7 of this series.
+A non-skip_sw rule is never refused because of its hw_stats: software
+cannot be stopped from installing a rule, even by returning an error
+code, and such traffic would never have a chance of reaching the CPU
+unless it were captured in hardware. Nor will it get a counter:
+software already counts its frames, so a hardware counter would
+double-count them.
 
-Solution: BQL stops the queue before the ring fills, pushing excess
-packets into the qdisc where sojourn-based AQM can drop them. veth
-completes packets one at a time, and reporting every packet to DQL
-drives the limit down to two packets. So DQL gets completion coalescing
-for software interfaces: completions are collected for a per-queue
-window (byte_queue_limits/coal_usecs, 100 us by default on veth) before
-they are passed to dql_completed(). dql_completed() is unchanged, so
-hardware drivers are not affected.
+The counter supports byte and packet modes, but the two are mutually
+exclusive. Packet mode is selected here, while the byte-mode code is
+kept in case a new API makes it useful later.
 
-Outlook: tun and tap also complete packets one at a time, and BQL for
-them, using the same DQL coalescing, is planned as a follow-up.
-
-Results with fq_codel and threaded NAPI, in a VM on isolated host CPUs
-at a fixed frequency, over 20 alternating boots per kernel. iptables
-rules in the peer's netns slow down the consumer, and ping measures the
-RTT through the same qdisc:
-
-                                   unpatched           BQL
-                                   RTT avg  RTT p99    RTT avg  RTT p99
-  one 64 byte UDP stream,
-  3500 rules                       13.1 ms  13.5 ms    0.79 ms  1.02 ms
-  pktgen, 1000 rules               3.26 ms  3.72 ms    0.24 ms  0.29 ms
-  pktgen, 100 rules                0.38 ms  0.44 ms    0.19 ms  0.25 ms
-  two UDP streams, 100 rules       0.61 ms  0.69 ms    0.30 ms  0.68 ms
-
-With rules, pktgen and the two streams lose at most 1.7% throughput.
-Without rules, pktgen loses up to 2.1% packets/s and iperf3 up to 2.7%
-throughput. Patch 4 has the details. The benchmark and the commands for
-these runs are at
-https://github.com/simoschip2000/veth-txq-wake-bench/tree/main/veth-bql
-
-Patch overview:
-  1. net: dql: add completion coalescing for software interfaces
-  2. net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx devices
-  3. net: bql: provide support for dql coalescing for software interfaces
-  4. veth: implement Byte Queue Limits (BQL) for latency reduction
-
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Chris Arges <carges@cloudflare.com>
-Cc: Mike Freemon <mfreemon@cloudflare.com>
-Cc: Toke Høiland-Jørgensen <toke@toke.dk>
-Cc: Jesper Dangaard Brouer <hawk@kernel.org>
-Cc: Jonas Köppeler <j.koeppeler@tu-berlin.de>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: kernel-team@cloudflare.com
-
+Signed-off-by: David Yang <mmyangfl@gmail.com>
 ---
-Changes since V7:
-  - Simon Schippers takes over the series from Jesper.
-  - Move completion coalescing from veth into the completion cache line
-    of struct dql, with the new dql_completed_batched() (patch 1) and
-    netdev_tx_completed_queue_batched() (patch 3), so hardware drivers
-    are unaffected. V7 patch 5 is folded into patch 4.
-  - Read the clock only when the completions cross a step of limit/16
-    to limit/8, instead of for every packet.
-  - Use BQL sysfs (byte_queue_limits/coal_usecs, per queue) instead of
-    ethtool tx-usecs, which fits better now that the window is in
-    struct dql. byte_queue_limits/limit is read-only on such devices.
-  - Add the missing smp_rmb() before completion. Without it, a weakly
-    ordered CPU could read a stale num_queued in dql_completed() and
-    hit its BUG_ON().
-  - Drop the watchdog patches (V7 patches 3 and 4), which Jesper will
-    post separately.
-  - Patch 2: mention lltx in the subject and kdoc, no functional change.
-  - Patch 4: at teardown, report the charges of the drained skbs
-    through netdev_tx_completed_queue_batched().
-  - Patches 1, 3 and 4: add Co-developed-by for Jesper Dangaard Brouer
-    and Jonas Köppeler.
-  - New benchmark results in the cover letter and patch 4.
-  - Rebase onto net-next with the recent veth fixes.
+v7:
+ - do not assign counter for non-skip_sw rules at all
+ - rewording
+v6: https://lore.kernel.org/r/20261205053825.3798821-1-mmyangfl@gmail.com
+ - fix extack message for double counting case
+v5: https://lore.kernel.org/r/20261203175220.3567678-1-mmyangfl@gmail.com
+ - warn unsatisfiable stats for non-skip_sw rules via extack
+ - emit warnings only after every fallible step
+v4: https://lore.kernel.org/r/20261202140644.3402265-1-mmyangfl@gmail.com
+ - do not accept DELAYED stats and do not assign counter when DISABLED
+v3: https://lore.kernel.org/r/20261130164502.1863422-1-mmyangfl@gmail.com
+ - reword commit message
+ - fix configuration checks
+v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
+ - do not assign counter for police rules
+ - reject explicit delay request
+ - update lastused only when the counter changes
+v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
+ drivers/net/dsa/motorcomm/chip.c |   1 +
+ drivers/net/dsa/motorcomm/chip.h |   3 +
+ drivers/net/dsa/motorcomm/tc.c   | 174 ++++++++++++++++++++++++++++++-
+ drivers/net/dsa/motorcomm/tc.h   |  18 +++-
+ 4 files changed, 191 insertions(+), 5 deletions(-)
 
-Prior versions:
-  V7: https://lore.kernel.org/all/20260612083530.1650245-1-hawk@kernel.org/
-  V6: https://lore.kernel.org/all/20260527135418.1166665-1-hawk@kernel.org/
-  V5: https://lore.kernel.org/all/20260505132159.241305-1-hawk@kernel.org/
-  V4: https://lore.kernel.org/all/20260501071633.644353-1-hawk@kernel.org/
-  V3: https://lore.kernel.org/all/20260429172036.1028526-1-hawk@kernel.org/
-  V2: https://lore.kernel.org/all/20260413094442.1376022-1-hawk@kernel.org/
-  V1: https://lore.kernel.org/all/20260324174719.1224337-1-hawk@kernel.org/
-
-Changes since V6:
-  - Patch 2 (teardown): rework veth_napi_del_range() to drain the ptr_ring
-    and balance the peer txq's BQL/DQL by completing the outstanding charges
-    via netdev_tx_completed_queue(), instead of netdev_tx_reset_queue().
-    dql_reset() races with a concurrent producer, whereas completion is the
-    normal single-completer path and is safe once NAPI is gone
-    (synchronize_net()) and the producer has stopped charging BQL (it
-    observes rq->napi == NULL).  Fixes races reported by sashiko.  The
-    peer txq is still woken to clear any leaked DRV_XOFF.
-  - Patch 2: document the lltx/DQL locking model at the BQL charge site --
-    veth is lltx so the stack skips HARD_TX_LOCK; the ring producer_lock is
-    the single-producer lock for dql_queued() (1:1 with the peer txq) and
-    the peer NAPI in veth_xdp_rcv() is the single completer.
-  - Patch 3 (watchdog): add a VETH_WATCHDOG_TIMEOUT_MS #define for the
-    tx_timeout value instead of an inline magic number, and expand the
-    math behind the value (64-packet NAPI budget * 250 ms/pkt = 16 s)
-    in a comment (Paolo).
-  - Patches 2+5: add Co-developed-by for Jonas Koeppeler.
-  - Patch 5 (coalescing): flush when n_bql exceeds dql.limit to handle
-    BQL starvation.  Removes the empty-ring STACK_XOFF check (and its
-    smp_rmb) -- the dql.limit comparison handles it more directly.
-  - Patch 5: at teardown, also complete the coalesced bql_state.n_bql
-    pending from the last NAPI poll, on top of the patch 2 ring drain.
-  - Patch 5: mirror tx_coal_usecs onto the peer in veth_set_coalesce() so
-    a veth pair always coalesces symmetrically; the completion path reads
-    its own device's value.
-  - Patch 5: use WRITE_ONCE/READ_ONCE for tx_coal_usecs (Paolo).
-  - Patch 5: init bql_state before napi_enable() to avoid race (sashiko).
-  - Patch 5: tx-usecs=0 handled as normal path, no special case.
-  - Patch 5: n_bql type changed to uint; explicit if/++ instead of
-    implicit bool-to-int addition.
-  - Patch 5: call veth_bql_maybe_complete() on every iteration for
-    accurate completion intervals with mixed XDP/non-XDP packets.
-  - Patch 5: reject tx-usecs above half the tx_timeout watchdog in
-    veth_set_coalesce() (return -ERANGE) -- the coalescing window delays
-    BQL completions, so an over-large value could trip a false watchdog;
-    half the watchdog leaves a generous margin.
-
-Changes since V5:
-  - Drop patch 1 (OOB txq fix) -- applied to net tree by Paolo as
-    08f566e8f83b, already in net-next.
-  - New patch 5: time-based BQL completion coalescing via ethtool
-    tx-usecs (Simon Schippers).  Resolves the throughput regression
-    Paolo flagged on V5: per-packet completion forced DQL to limit=2,
-    causing cache-line bouncing between producer/consumer CPUs.
-    Coalescing batches completions on a configurable time threshold
-    (default 100 us), letting DQL discover a higher useful limit.
-  - Patch 2: use __ptr_ring_check_produce() instead of open-coded
-    ring-full check (Simon Schippers nit).
-
-Changes since V4:
-  - New patch 1: fix OOB txq access in veth_poll() when veth peers have
-    asymmetric RX/TX queue counts.  XDP redirect can deliver frames to
-    an RX queue index that exceeds the peer's TX queue count, causing
-    an out-of-bounds netdev_get_tx_queue() access.  Found by sashiko-bot.
-  - Patch 3 (veth BQL): wake stopped peer txqs in veth_napi_del_range()
-    to clear DRV_XOFF after NAPI teardown.  A concurrent veth_xmit()
-    can set DRV_XOFF between rcu_assign_pointer(napi, NULL) and
-    synchronize_net(); with NAPI gone, no veth_poll() clears it.
-    Guarded by netif_running() to skip during device close.
-
-Changes since V3:
-  - Drop selftest patch (patch 5 from V3) per maintainer request.
-  - Rebase on latest net-next.
-
-Changes since V2:
-  - Patch 2 (veth BQL): fix syzbot WARNING in veth_napi_del_range():
-    clamp BQL reset loop to peer's real_num_tx_queues.  The loop was
-    iterating dev->real_num_rx_queues but indexing peer's txq[], which
-    goes out of bounds when the peer has fewer TX queues (e.g. veth
-    enslaved to a bond with XDP attached).
-
-Changes since V1:
-  - Patch 1 (dev->bql flag): add kdoc entry for @bql in struct net_device.
-  - Patch 2 (veth BQL): charge fixed VETH_BQL_UNIT (1) per packet instead
-    of skb->len.  veth has no link speed; the ptr_ring is packet-indexed.
-    Byte-based charging lets small packets sneak many entries into the ring.
-    Testing: min-size packet flood causes 3.7x ping RTT degradation with
-    skb->len vs no change with fixed-unit charging.
-  - Patch 3 (tx_timeout watchdog): fix race with peer NAPI: replace
-    netdev_tx_reset_queue() with clear_bit(STACK_XOFF) + netif_tx_wake_queue()
-    to avoid dql_reset() racing with concurrent dql_completed().
-  - Cover letter: update CoDel fix reference to merged commit in net tree.
-
-Jesper Dangaard Brouer (1):
-  net: add dev->bql flag to allow BQL sysfs for IFF_NO_QUEUE/lltx
-    devices
-
-Simon Schippers (3):
-  net: dql: add completion coalescing for software interfaces
-  net: bql: provide support for dql coalescing for software interfaces
-  veth: implement Byte Queue Limits (BQL) for latency reduction
-
- .../ABI/testing/sysfs-class-net-queues        |  20 ++++
- .../networking/net_cachelines/net_device.rst  |   2 +
- drivers/net/veth.c                            | 103 +++++++++++++++---
- include/linux/dynamic_queue_limits.h          |  49 ++++++++-
- include/linux/netdevice.h                     |  64 +++++++++++
- lib/dynamic_queue_limits.c                    |  77 +++++++++++++
- net/core/net-sysfs.c                          |  66 ++++++++++-
- 7 files changed, 360 insertions(+), 21 deletions(-)
-
-
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+index 82f364986aeb..9d5a50e95f7b 100644
+--- a/drivers/net/dsa/motorcomm/chip.c
++++ b/drivers/net/dsa/motorcomm/chip.c
+@@ -2643,6 +2643,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+ 	.port_policer_add	= yt921x_dsa_port_policer_add,
+ 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
+ 	/* acl */
++	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
+ 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
+ 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
+ 	/* hsr */
+diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
+index fc315f1d8f87..fe6cf03a09c8 100644
+--- a/drivers/net/dsa/motorcomm/chip.h
++++ b/drivers/net/dsa/motorcomm/chip.h
+@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
+ /* Custom meters only, not including dedicated port meters (11) */
+ #define YT921X_METER_NUM	64
+ 
++#define YT921X_FLOWSTAT_NUM	64
++
+ #define YT921X_LAG_NUM		2
+ #define YT921X_LAG_PORT_NUM	4
+ 
+@@ -527,6 +529,7 @@ struct yt921x_priv {
+ 	u16 eee_ports_mask;
+ 
+ 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
++	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
+ 
+ 	u8 acl_masks[YT921X_ACL_BLK_NUM];
+ 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
+diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+index e3f057ed580f..468ee42b3058 100644
+--- a/drivers/net/dsa/motorcomm/tc.c
++++ b/drivers/net/dsa/motorcomm/tc.c
+@@ -565,6 +565,11 @@ struct yt921x_acl_rule_ext {
+ 	struct yt921x_acl_rule r;
+ 
+ 	struct yt921x_marker marker;
++
++	/* acquire a counter if possible */
++	bool stat_applicable:1;
++	/* HW stats were requested */
++	bool stat_required:1;
+ };
+ 
+ static int
+@@ -1040,6 +1045,49 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 	unsigned int i;
+ 	int res;
+ 
++	ruleext->stat_applicable = false;
++	ruleext->stat_required = false;
++	if (cls->common.skip_sw) {
++		u8 last_hw_stats = 0;
++
++		flow_action_for_each(i, act, flow_action) {
++			if (i && act->hw_stats != last_hw_stats) {
++				NL_SET_ERR_MSG_MOD(extack,
++						   "Mixing HW stats types for actions is not supported");
++				return -EOPNOTSUPP;
++			}
++			last_hw_stats = act->hw_stats;
++		}
++
++		if (last_hw_stats & FLOW_ACTION_HW_STATS_DISABLED) {
++		} else if (last_hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) {
++			ruleext->stat_applicable = true;
++			ruleext->stat_required = last_hw_stats !=
++						 FLOW_ACTION_HW_STATS_ANY;
++		} else {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Unsupported action HW stats type");
++			return -EOPNOTSUPP;
++		}
++	} else {
++		/* Do not reject non-skip_sw rules for their hw_stats: we cannot
++		 * stop software from installing a rule, even by returning an
++		 * error code, and such traffic would never have a chance of
++		 * reaching the CPU unless it were captured in hardware.
++		 *
++		 * Do not assign a counter for a non-skip_sw rule either:
++		 * software already counts its frames, so a hardware counter
++		 * would double-count them.
++		 */
++		flow_action_for_each(i, act, flow_action)
++			if (!(act->hw_stats & FLOW_ACTION_HW_STATS_DISABLED) &&
++			    (act->hw_stats & FLOW_ACTION_HW_STATS_IMMEDIATE) &&
++			    act->hw_stats != FLOW_ACTION_HW_STATS_ANY) {
++				ruleext->stat_required = true;
++				break;
++			}
++	}
++
+ 	memset(action, 0, 3 * sizeof(*action));
+ 	flow_action_for_each(i, act, flow_action) {
+ 		/* The flow action entry carries no mirred control, so there
+@@ -1059,6 +1107,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			terminal = true;
+ 			break;
+ 		case FLOW_ACTION_DROP:
++			/* FLOWSTAT counts only forwarded frames */
++			ruleext->stat_applicable = false;
++
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+ 				     YT921X_ACL_ACTc_FWD_REDIR;
+ 			terminal = true;
+@@ -1117,6 +1168,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			if (res)
+ 				return res;
+ 
++			/* The meter may drop frames that exceed the limit */
++			ruleext->stat_applicable = false;
++
+ 			action[0] |= YT921X_ACL_ACTa_METER_EN;
+ 			break;
+ 		}
+@@ -1143,6 +1197,13 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			break;
+ 	}
+ 
++	if (!ruleext->stat_applicable && ruleext->stat_required &&
++	    cls->common.skip_sw) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "HW stats not available for rules that may drop frames");
++		return -EOPNOTSUPP;
++	}
++
+ 	ruleext->r.sw_assisted = !cls->common.skip_sw;
+ 	return 0;
+ }
+@@ -1208,6 +1269,9 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
+ 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
+ 	ruleext->r.tag = cls->cookie;
+ 	ruleext->r.type = TC_SETUP_CLSFLOWER;
++	/* Use packet mode, like sja1105 does */
++	ruleext->r.stat_pkt_mode = true;
++	ruleext->r.laststat = 0;
+ 	return 0;
+ }
+ 
+@@ -1281,6 +1345,45 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
+ 	return UINT_MAX;
+ }
+ 
++static int
++yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
++		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
++{
++	const struct yt921x_acl_blk *aclblk;
++	struct yt921x_acl_rule *aclrule;
++	unsigned int statid;
++	unsigned int binid;
++	unsigned int blkid;
++	unsigned int entid;
++	u64 diff;
++	u64 stat;
++	int res;
++
++	entid = yt921x_acl_find(priv, type, tag, ports_mask);
++	if (entid == UINT_MAX)
++		return -ENOENT;
++
++	blkid = entid / YT921X_ACL_ENT_PER_BLK;
++	binid = entid % YT921X_ACL_ENT_PER_BLK;
++	aclblk = priv->acl_blks[blkid];
++	aclrule = aclblk->rules[binid];
++
++	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
++		return -EOPNOTSUPP;
++
++	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
++	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
++	if (res)
++		return res;
++
++	diff = stat - aclrule->laststat;
++	aclrule->laststat = stat;
++	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
++			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
++			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
++	return 0;
++}
++
+ static int
+ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
+ {
+@@ -1413,9 +1516,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
+ 	}
+ 
+ 	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
+-		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
+-				    aclrule->action[0]),
+-			  priv->meters_map);
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
++				      aclrule->action[0]),
++			    priv->meters_map);
++	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
++				      aclrule->action[0]),
++			    priv->flowstats_map);
+ 	priv->acl_masks[blkid] &= ~aclrule->mask;
+ 	kvfree(aclrule);
+ 	if (!priv->acl_masks[blkid]) {
+@@ -1435,6 +1542,7 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	struct yt921x_acl_blk *aclblk;
+ 	bool use_trap = false;
+ 	unsigned int meterid;
++	unsigned int statid;
+ 	unsigned int binid;
+ 	unsigned int blkid;
+ 	unsigned int entid;
+@@ -1467,6 +1575,36 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		}
+ 	}
+ 
++	if (!ruleext->stat_applicable) {
++		statid = YT921X_FLOWSTAT_NUM;
++	} else {
++		statid = find_first_zero_bit(priv->flowstats_map,
++					     YT921X_FLOWSTAT_NUM);
++		if (statid < YT921X_FLOWSTAT_NUM) {
++			u32 zeros[2] = {};
++
++			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
++			       YT921X_FLOWSTAT_CTRL_EN;
++			if (ruleext->r.stat_pkt_mode)
++				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
++			res = yt921x_reg_write(priv,
++					       YT921X_FLOWSTATn_CTRL(statid),
++					       ctrl);
++			if (res)
++				return res;
++
++			res = yt921x_reg64_write(priv,
++						 YT921X_FLOWSTATn_STAT(statid),
++						 zeros);
++			if (res)
++				return res;
++		} else if (ruleext->stat_required && !ruleext->r.sw_assisted) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "No free flow counter for the requested HW stats");
++			return -EOPNOTSUPP;
++		}
++	}
++
+ 	/* Prepare acl block ctrlblk */
+ 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
+ 	binid = entid % YT921X_ACL_ENT_PER_BLK;
+@@ -1507,6 +1645,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
+ 	else
+ 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
++	if (statid < YT921X_FLOWSTAT_NUM)
++		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
++				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
+ 
+ 	/* Activate ACL if needed */
+ 	ctrl = 0;
+@@ -1535,8 +1676,18 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		priv->ports[o].acl_cnt++;
+ 
+ 	if (meterid < YT921X_METER_NUM)
+-		set_bit(meterid, priv->meters_map);
++		__set_bit(meterid, priv->meters_map);
++	if (statid < YT921X_FLOWSTAT_NUM)
++		__set_bit(statid, priv->flowstats_map);
+ 	priv->acl_masks[blkid] |= aclrule->mask;
++
++	/* Warn only after the last fallible step, so a rule rejected earlier
++	 * does not come with an unrelated warning message.
++	 */
++	if (aclrule->sw_assisted && ruleext->stat_required)
++		NL_SET_ERR_MSG_MOD(extack,
++				   "HW stats not available for non-skip_sw rules");
++
+ 	return 0;
+ 
+ err:
+@@ -1548,6 +1699,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	return res;
+ }
+ 
++int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress)
++{
++	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
++	int res;
++
++	mutex_lock(&priv->reg_lock);
++	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
++			      BIT(port), &cls->stats);
++	mutex_unlock(&priv->reg_lock);
++
++	return res;
++}
++
+ int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress)
+diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
+index cc53f148d690..9e50285d66f6 100644
+--- a/drivers/net/dsa/motorcomm/tc.h
++++ b/drivers/net/dsa/motorcomm/tc.h
+@@ -299,6 +299,16 @@ enum yt921x_udf_type {
+ #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
+ #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
+ #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
++#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
++#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
++#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
++#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
++#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
++#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
+ 
+ #define YT921X_MIRROR			0x300300
+ #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
+@@ -349,7 +359,10 @@ struct yt921x_acl_rule {
+ 	enum tc_setup_type type;
+ 
+ 	u32 action[3];
+-	bool sw_assisted;
++	u64 laststat;
++
++	bool sw_assisted:1;
++	bool stat_pkt_mode:1;
+ 
+ 	u8 mask;
+ 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
+@@ -368,6 +381,9 @@ int
+ yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
+ 			 enum tc_setup_type type, void *type_data);
+ int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress);
++int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress);
+ int
 -- 
-2.43.0
+2.53.0
 
