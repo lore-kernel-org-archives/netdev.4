@@ -1,45 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796695075;
-	b=yoEaJNCFOfIT8ymNwu9zmLBgFOhTCRAOlLamFGhemLntzzy2+CIwe17Vutv+njW8VCkp
-	 D88I9TNtCjNQXaqV7iEM4rX2Z51zArIr3wbERurrBKCR5WM0LO5gZdY8Rc5h3iRMa69YB
-	 dnmQQVLaSQy+WjVoHatIn6I9idcHKuiy1RfeeO1OwkIXc2YYCSr8TN1k1arSTtt3YMHGb
-	 3QHu1l5mHaBG21fgyiAYZ8TBJYIe8MbR6hZbNiYoyop8ShZbeQmGc9VaHzceE9PUGLUvL
-	 BrQWtYroQ79nG5fruzlnaO26Sc6YtZdSfxWyAW9PV0N+XVcz/cM/ifnvFB4q43wtelQ==
+	t=1796695303;
+	b=J3k5QMizBh99SJzEj2TrpW0KqmAUBNAozSI7yQAOFUuzEfwNvjoPz5xo8TA5eTHUW/pq
+	 drFqVoSo62CvVNUhMV88A7L63DVEAxAD+kyqPIDC5Xbcc33mCZiQizo5bSCkZ/nRWjutw
+	 MAe+GJuvFgzBte5ucZ/Amw0l/2zSP9hWFEy9ucCTJBd2p+t0UeMiqrGJKxmAjAgU+evl9
+	 erib6GYLE1An2SdrNB9WiPr9RuM5Hqu3MS/jOKll97hhVgfq99XgCS++X1CCFfUUJRBso
+	 HfjIK8RDp7izp1Bg2pfSPxatiUsTM338sriUTAdjtfL2FksPazx/PjoDvg07qLKvmJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796695075;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5SIbCKLbo1w8YGh5oVXw76cVvhxNyrnILNLSA5WrO0o=;
-	b=cjkWYXO7m2T1MGsG9a3Zf/IFXntiwgNwSY0jtdsv2qhxJYmv1LP4BRSJOxseUao+7lkQ
-	 BnDOgLHIu+Bk/SlCiZeV6sGvaGFZyZ1TD+T+sAURh8AJtBbPHrFRvSVmICvBCFIrEXwK6
-	 7lZBuxURjiJLnJGsPAiwtV3ZrUnY43j5CgfIOuZbVrjFSD6Qb/pxJ+OO8bkGk8cui8YPj
-	 fqjiQhCuxl1ZMMp/dsNgcHhvOwTNB5L6YMTFr8np94Ts7NooeDVOafh5wAX01Nu+JSlsn
-	 tdPAYgmnW2ICOyLQYZMbFli8oKRcJHU50PwpkPhQDqCnXn8svYwE1bNI7TEDN1AO4nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796695303;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+	b=BJArziX6pSuyTN+rzQlQ71MiIHOvifojZ7OMKSoINUzcesBzO20IGOjcL+cFIX+je7rd
+	 TopgwyWl5Gla94j1tFfOdTibRL56c+tNYyA0neJ7WRZNtIoTE0pcXtZDgR3UDBRcqbyI2
+	 zwNkPEvPhdg+oNa0xNXtaaqk4QhR7k59iUWlg6AQp/Mtf4BZP0qmKmmZui1gLq6zIXlE0
+	 2UzP6Vh55oQXLy4Bc6oJafnw3T2ciB5enibVY+0ocNE+MyH1gCs931AZD0N45yClKjLRV
+	 qcE+sjZxYPbMlYi18qA7rHyMOd53SyiqRbKbvFGUtVPgEms6bBZHzP6IoiuugUWbmVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="SLxJ/Az2";
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF930606A684;
-	Tue,  8 Dec 2026 01:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF930606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 8 Dec
- 2026 09:57:44 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Tue, 8 Dec 2026 09:57:44 +0800
-From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Tue, 8 Dec 2026 09:57:45 +0800
-Subject: [PATCH RESEND net-next v7 2/7] dt-bindings: net: ftgmac100: Add
- AST2700 compatible
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE73B606A686
+	for <netdev@vger.kernel.org>; Tue,  8 Dec 2026 02:01:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE73B606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SLxJ/Az2
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so1146054785a.1
+        for <netdev@vger.kernel.org>; Mon, 07 Dec 2026 18:01:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796695302; x=1797300102; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+        b=SLxJ/Az2pDorLxeW/CYqi5lUouv7q+xMCi0Vd63CILAPCxj/MFtdBnaJ+nZythi2tS
+         yhyQukrGgJEc62mThlcGPj5KHBgzc4ygR83eApkFaewxL0caALsrOL8sQ6wC7su4Ku4v
+         D07JyEvBoPIft4xHJE8pPMiU93Z6OEFIa8dq3STpa7NSRyHRfvsS4LkyK8/Z6lqMDePj
+         C+1eOzjZ8lGb5+9XaylMK5V418RYVv+oSnyWkIWgDtUdzHc9JcMNjRzWrNBSyw2Zi5Jv
+         0OCLg4jyK3FB5xNFaq+LKRRwQJEbKyun1pr8R+82SRiz0DlLsJaQeHoPb/NET/DDtoXB
+         zuHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796695302; x=1797300102;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pq1usGkdXl5gxjt6gciKKh45D20358kEciT9iN6uXeI=;
+        b=fnViVzKc63vP/lLh7J3zWzlDR0435iIFJ8QO5Blx8rf3qJa7iydyVyn0qPrNp0OUlL
+         8327wHHm1yHkKQd6ODc/8Wrx69ZsULxo3Ftk+AOQpc2G4cgqvusZ3fW9u35aLWtm1zwf
+         d9LoTJhPKh8bUCBQdFhIXh6wtyJgn9dOGyWjWqwWQSwNP6XNfIbMtl/Nv7+dLq6sx76C
+         3ioePGZQlFiJH4KeaxV7QsKehIb6hd00a+l64D3LSFuJgg/jCvlVAGE0gMtL5HyCNEMm
+         Dri2LpZRkhfTi6seNLO40s6i+w12t099ceJP0wjmKahX6pvIug+Iho/9uwogkj5vvdM4
+         Zv2A==
+X-Forwarded-Encrypted: i=1; AL+hErH+mt0PZ4RHT4DqWs7k4nzisoWelQrrF0jMZ41gkTBDdU/zTAt/Pmj3977aOrbAEG+otfdxpXg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ycw/7W4Vr+P8oi9nYCceyf86Y4L/T80gCCSIvrF7t5/y14/te
+	PY9uVpIBRT94Ys9BHEAeilpf0a7iBgsiPIutcEHe0Ctu+yz06GhD6PqgFC+ZXrVG+USgnwpI3nj
+	oifdLHiR9Fg==
+X-Received: from qkau25-n1.prod.google.com ([2002:a05:620a:a1d9:10b0:93f:3244:fe19])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:1725:b0:93e:f931:a886
+ with SMTP id af79cd13be357-94a82dfe4a6mr1869963985a.57.1796695301478; Mon, 07
+ Dec 2026 18:01:41 -0800 (PST)
+Date: Mon, 07 Dec 2026 21:01:40 -0500
+In-Reply-To: <b97689c0-d15d-4089-ba64-a7cb5ba3f9f0@tu-dortmund.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -48,119 +77,52 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261130094000.2022376-1-hawk@kernel.org> <b97689c0-d15d-4089-ba64-a7cb5ba3f9f0@tu-dortmund.de>
+Message-ID: <willemb.2df9ee67dfb4f@google.com>
+Subject: Re: [PATCH net 0/3] veth: fix lost NAPI wakeup with threaded NAPI
+From: Willem de Bruijn <willemb@google.com>
+To: Simon Schippers <simon.schippers@tu-dortmund.de>, hawk@kernel.org, netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org, mkroemeke@cloudflare.com, matt@readmodwrite.com, 
+	kernel-team@cloudflare.com, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Toshiaki Makita <toshiaki.makita1@gmail.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-support_ast2700-v7-2-02c08cf464e5@aspeedtech.com>
-References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
-In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Po-Yu Chuang
-	<ratbert@faraday-tech.com>, Eric Dumazet <edumazet@kernel.org>, "Heiner
- Kallweit" <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "Eric
- Dumazet" <edumazet@kernel.org>
-CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Jacky Chou <jacky_chou@aspeedtech.com>,
-	"Conor Dooley" <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796695064; l=2882;
- i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=z/jDVnt1v+IO45QABPbJWPByU6w41vsX/US31ZBKHIw=;
- b=ljVL3RFRoIdtQK6EI8850HNjmvOWXeES2TCCwnvZHNe4tug/BDbIoTQQFaVWZq0n/BNnve+7D
- 8udBW3IlNHICBnPyRl2gS9EY6wOu6RuZoh7KENlW5eabzZTvuppl5p1
-X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
- pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 
-Add AST2700 to the FTGMAC100 compatible list and document that its
-RMII RCLK gate matches the earlier Aspeed SoCs. Allow the reset line
-for AST2700 as it follows the same reset requirements as AST2600.
+Simon Schippers wrote:
+> On 11/30/26 10:39, hawk@kernel.org wrote:
+> > From: Jesper Dangaard Brouer <hawk@kernel.org>
+> > 
+> > On ARM64 servers (Ampere Altra Max) with threaded NAPI, veth TX queues
+> > can stall permanently. The peer rq has rx_notify_masked set while its
+> > NAPI is idle. Producers then skip scheduling NAPI, and nothing drains
+> > the ptr_ring. With a qdisc, the TXQ stays stopped, because of commit
+> > dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to
+> > reduce TX drops"). Without a qdisc, veth silently drops all packets for
+> > that queue.
+> > 
+> > The cause is a missing write barrier. __veth_xdp_flush() stores
+> > rx_notify_masked = true, then __napi_schedule() sets
+> > NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). On ARM64 the second
+> > store can become visible first. An awake NAPI kthread on another CPU
+> > then runs a full poll and stores rx_notify_masked = false, and the late
+> > true store lands after it. Commit 68468d8c4cd4 ("veth: fix races around
+> > rq->rx_notify_masked") opened this window, when it moved
+> > napi_schedule_prep() before the store.
+> > 
+> 
+> Nit: Please state in the comments what exactly the smp_wmb() pairs with
+> in napi_complete_done().
+> 
+> FYI: netdev/contest couldn't apply the series, see patchwork.
 
-Require exactly one of "phy-mode" or "use-ncsi" in the device tree
-when the AST2700 compatible is used. The driver only enforces
-"phy-mode" when NC-SI is not in use: ftgmac100_probe_dt() takes the
-NC-SI path before ftgmac100_mii_probe(), where the AST2700 phy-mode
-check lives, is ever reached. Requiring "phy-mode" unconditionally
-would have rejected the valid use-ncsi configuration shown in this
-file's own first example.
++1 for both.
 
-Add aspeed,ast2700-mac as a standalone compatible, consistent with
-the other Aspeed compatibles.
+Please also defer patch 1 to net-next as it is not a fix.
 
-Extend the per-compatible clocks/clock-names validation to also cover
-AST2700, since it shares the same one-or-two-clock layout as
-AST2500/2600.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
----
- .../devicetree/bindings/net/faraday,ftgmac100.yaml      | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-index 9d352e3686aa..95f4993939cf 100644
---- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-+++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
-@@ -16,6 +16,7 @@ properties:
-       - aspeed,ast2400-mac
-       - aspeed,ast2500-mac
-       - aspeed,ast2600-mac
-+      - aspeed,ast2700-mac
- 
-   reg:
-     maxItems: 1
-@@ -27,7 +28,7 @@ properties:
-     minItems: 1
-     items:
-       - description: MAC IP clock
--      - description: RMII RCLK gate for AST2500/2600
-+      - description: RMII RCLK gate for AST2500/2600/2700
- 
-   resets:
-     maxItems: 1
-@@ -79,12 +80,24 @@ allOf:
-           contains:
-             enum:
-               - aspeed,ast2600-mac
-+              - aspeed,ast2700-mac
-     then:
-       properties:
-         resets: true
-     else:
-       properties:
-         resets: false
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: aspeed,ast2700-mac
-+    then:
-+      oneOf:
-+        - required:
-+            - phy-mode
-+        - required:
-+            - use-ncsi
-   - if:
-       properties:
-         compatible:
-@@ -105,6 +118,7 @@ allOf:
-             enum:
-               - aspeed,ast2500-mac
-               - aspeed,ast2600-mac
-+              - aspeed,ast2700-mac
-     then:
-       properties:
-         clocks:
-@@ -124,6 +138,7 @@ allOf:
-                 - aspeed,ast2400-mac
-                 - aspeed,ast2500-mac
-                 - aspeed,ast2600-mac
-+                - aspeed,ast2700-mac
-     then:
-       properties:
-         clocks: false
-
--- 
-2.34.1
+> For the series:
+> 
+> Reviewed-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 
