@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796714663;
-	b=1hIrEwYb3dye00BCJGa/L9N80vaYWgyZflXIKi7FhtAOa4tjRj3mqEbNNceSBeYmuD6J
-	 pTKgEoqVI1FdzJ2pEbotYpnAGt6RDYs3ZVnelPF5J4P5N1zk2K17uGBu5H4B8UgTgwebX
-	 v2BZzAsASOb7+C+UCuWH+0b+psjRzyjY+CpUfkRpEMJV6PNVafKKlgTaLykK5NFMdNzN5
-	 ENfVId+/SiLcTPnStnXSF56+Vw3MGWVrdqi1dLuqHX4AVMxjw3CAUWQWKW+OcGWiPXHvg
-	 C+SvVkZn69iiYkazAStMnCIU6bFaMDR4HzhbdKRCtq4BY8eCGtZdtNV4s5vWzdlMfIw==
+	t=1796714664;
+	b=GYk/HJ0NujyenCDOFyag27ulXw29DIkXgGUupLZbXhYYpoy9RcYkbo4QaQcCvMitJbS2
+	 SE4arCy2XR3a7LQNDODsvhrXpfwmB+PkBFIqdsJG1VpIgAI1DT9iLlj4L5u1UeBzNW57W
+	 Ydn2Cycs3QbX4gIMGP1JBfNQON9VHfy9ZQRZIQ2KfQHi8cNEdTTrZmUVwS8ddE5G/9yjz
+	 nrNOp7NlMi3IW0XzExabIB58eXcZwWVq3hRCTYNshBcK5lWwTQ38SxEXt8f+RiveYfQ+6
+	 4MqhrGZ4p74DwHxOSSGKIcq38HB6Qc91IpJqgnE6xZ3guz4KmDGU9Ag7Luf3FisiuFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714664;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=EiAevoSnQHm1pzxX2H4GqsV+5nS+rneMpGphjStVlRg=;
-	b=UhKfg+KOACC0WKFPVxYbUSWpBCA5c/l44vB3ogPs4j0SFPU6ktGBi7AsJZyYAjTC4N70
-	 E15PV6sHBKjwUrDym2On7GmmG83Rj7ohEnk+7K60cCIJd8n49zYUHNQoknS/BnFdr52dq
-	 3LcLk+c8hylmCGcGJZgGcyT3hPAq8q4IvP7Zm422jLBqrFGVFlVRJE4T26nMGP48HUxlo
-	 X9wvrET2EhSngmw9Ii8Rcc5KulXENPDjCgDub0/gLKigfaYGiSjavGmtvHP0imY49z++c
-	 T3k6Rqm+yTmRR0hl4rwmUlzbh+yNxhLuTh43nG/lLvwSlPSdf6QEMiZ8nA6ZWQiEHDg==
+	bh=7i4PFrd42xDpGZYhsArueBEReYO6cWyo3WwDlulJeP8=;
+	b=m6AKO2TzcYdfLVpLpD+XfJ+JkJRN7Ah6rZRxWS3dyW4Ht86Rb/Y3XduwdOpH7t3hhsls
+	 M26VWLqBWrTAIG5PqmeunKTC57miAaO+tdAgyt2huEsWyTf1y3iH2IudvwNJXU0lQLV4t
+	 36LzN3iJHqxpPMf+D0Q+0R8Y+qKdClCP+kQnveR1GZfDDbt71apsx9oiGlS9lm2mvZOWu
+	 vmuVhWSP8wFG5Vi3/HDMygNkpJ+EbWJnwwEqhciS2Xg4Kk8kxvQCPE+sZo0CGfBu/36GG
+	 vcl/70X6PzPPxmR316BqVQ94Y7INyudv3f7Dlc+3Oir/lYY5BqAl/V6XlgJ2gkoUaGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=StUpxGZw;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=KcuVigVh;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3C9606A32D;
-	Tue,  8 Dec 2026 07:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3C9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474D3606A6B3;
+	Tue,  8 Dec 2026 07:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474D3606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=StUpxGZw
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B87NlsN61635387, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=KcuVigVh
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B87NlsL61635387, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796714627; bh=EiAevoSnQHm1pzxX2H4GqsV+5nS+rneMpGphjStVlRg=;
+	t=1796714627; bh=7i4PFrd42xDpGZYhsArueBEReYO6cWyo3WwDlulJeP8=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=StUpxGZwXGGS+NdLkNW0oAbK6XUx/AMa4OspPRS8xDDNwNwpO7R5jyKislS6vrQl4
-	 dhzmIXn9RJ/m0yJbYZzONOwfpVbD9cYdgKec8V/WUolL6tQ0u+YsL1b0m9cQjmIaF8
-	 hapeF3lmQALHac6mKS0gz3dDoC+pI1ZIN/oKBL9+b8IAKZymG3a+4sWiR2jqVX/uTV
-	 T/vJC6ivty5i3FoolSLYzl5JBDVrO9t2EMCyFGSqZg2LXNxTC5a93LHqZOzaZ+nsda
-	 MhlsAlH3MLjmc1ERWRB+RXt1iuuHARXq4QaHaYmmbU03qEwJWW0tsE9yetSp63FmlC
-	 UhjMKI40D7pvQ==
+	b=KcuVigVhC9ivtxHlwm78KNhwbzxBIbMqVfw6GpFNHeD/BNnSUpUtIFaq29fyzM6+1
+	 JIu66pMVcp5n5Da9izxTK4l0b8E+VNuMDN9GVwjfhv5IX7PnGxl0n0FS6JDqk74tMH
+	 Dia32DLfTNJONoxay4ZMXBBF8qGeDJZSjx06w/doKE3NBAMdJT55fgJr1s1At1uEye
+	 BdryRjeALuNrAuAgHvxr9yVl1DoYgsE/UkIff3mDoipJav3k5WFxpT0dIA4+9eMnMf
+	 +II5VJCKQP2Oo9zwuLZX3PAmgMQTGpmAI41a3pmz2bLZk4QNGgGUAUvNxqBy5JvL8b
+	 aRWJdZsK5J40g==
 Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B87NlsN61635387
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B87NlsL61635387
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Tue, 8 Dec 2026 15:23:47 +0800
 Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
@@ -66,9 +66,9 @@ CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v11 06/12] r8152: add new init writes for RTL8156/8156B/8157/8159
-Date: Tue, 8 Dec 2026 15:23:37 +0800
-Message-ID: <20261208072343.2411-7-nic_swsd@realtek.com>
+Subject: [PATCH net-next v11 05/12] r8152: split r8156_init by generation and factor out wait_autoload_done
+Date: Tue, 8 Dec 2026 15:23:36 +0800
+Message-ID: <20261208072343.2411-6-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208072343.2411-1-nic_swsd@realtek.com>
 References: <20261208072343.2411-1-nic_swsd@realtek.com>
@@ -84,197 +84,508 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Bring the per-generation init functions in line with the vendor init
-sequence by adding writes the shared r8156_init() never performed.
+RTL8156, RTL8156B, RTL8157 and RTL8159 shared a single r8156_init(),
+gated by a dense set of tp->version range checks. That made the init
+sequence hard to follow.
 
-- Clear PREBOOT_OPTION and RMT_WAKE_EN in r8156_init() and
-  r8157_init() to drop stale values.  RMT_WAKE_EN is the device's USB
-  remote wakeup enable.  The firmware sets it on the host's
-  SET_FEATURE(FUNCTION_SUSPEND) or SET_FEATURE(DEVICE_REMOTE_WAKEUP)
-  and clears it itself, so the driver never sets it.
+Split r8156_init() into two functions by chip generation:
+- r8156_init (VER_10/11 and VER_12/13/15, RTL8156 and RTL8156B)
+- r8157_init (VER_16/17, RTL8157 and RTL8159)
 
-- Add r8156b_u2phy_backup() for RTL8156B (VER_13/15).
+The members of each generation have near-identical sequences, so they
+share a function and branch on tp->version only for the few real
+differences, such as the RTL8156B-only AUTO_SPEEDUP clear or the
+RTL8159-only backup-restore wait.
 
-- Clear AUTO_SPEEDUP in r8157_init().
+Also factor the repeated "poll PLA_BOOT_CTRL for AUTOLOAD_DONE" loop
+into wait_autoload_done(), reusing read_poll_timeout() instead of the
+500 * msleep(20) loops. r8153_init(), r8153b_init(),
+r8153c_init(), r8153b_ups_en() and r8153c_ups_en() are converted to
+use it too.
 
-- Disable interrupt mitigation (0xcf04) in r8157_init().
+wait_autoload_done() only reports failure (nonzero) when
+RTL8152_INACCESSIBLE is set; a plain AUTOLOAD_DONE timeout is logged
+but otherwise treated as success, same as every one of the loops it
+replaces, which only gave up on RTL8152_INACCESSIBLE and otherwise
+fell through to the rest of the init sequence (r8153_init() and
+r8153b_init() ignore even that, as before). The two
+failure modes are not equivalent: once RTL8152_INACCESSIBLE is set,
+generic_ocp_read()/generic_ocp_write() short-circuit to -ENODEV
+without touching the device, so returning early costs nothing. A plain
+timeout means the device is still reachable, so skipping the rest of
+the bring-up would leave real hardware state half-configured.
 
-- Clear the Warm RST / Bus RST event flag (0xcd06 BIT(11)) in
-  r8157_init().
-
-- Clear the FW u1u2 patch option (0xb9a6 BIT(0)) and enable the u3phy
-  patch backup (0xb9a2) for RTL8159 (VER_17) only.
-
-- Clear RX_END_TRANSFER_EN (0xd406 BIT(11)) for RTL8157 (VER_16), too.
-  While it is set, incoming packets are buffered in the RX FIFO and
-  Bulk-in transfers are suspended. The bit is zero by default and
-  isn't used now. Clear it unconditionally for safety.
+No functional change intended.
 
 Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 ---
- drivers/net/usb/r8152.c | 76 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 63 insertions(+), 13 deletions(-)
+ drivers/net/usb/r8152.c | 310 +++++++++++++++++++++++-----------------
+ 1 file changed, 180 insertions(+), 130 deletions(-)
 
 diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index a1e7a33b2f50e..7e553652f97ec 100644
+index e58b010c734ad..a1e7a33b2f50e 100644
 --- a/drivers/net/usb/r8152.c
 +++ b/drivers/net/usb/r8152.c
-@@ -78,6 +78,7 @@
- #define PLA_EEE_TXTWSYS_2P5G	0xe058
- #define PLA_EEEP_CR		0xe080
- #define PLA_MAC_PWR_CTRL	0xe0c0
-+#define PLA_RMT_WAKE		0xe0c8
- #define PLA_MAC_PWR_CTRL2	0xe0ca
- #define PLA_MAC_PWR_CTRL3	0xe0cc
- #define PLA_MAC_PWR_CTRL4	0xe0ce
-@@ -376,6 +377,9 @@
- #define MCU_CLK_RATIO_MASK	0x0f0f0f0f
- #define ALDPS_SPDWN_RATIO	0x0f87
+@@ -4177,6 +4177,23 @@ static u16 r8153_phy_status(struct r8152 *tp, u16 desired)
+ 	return data;
+ }
  
-+/* PLA_RMT_WAKE */
-+#define RMT_WAKE_EN		BIT(0)
++static int wait_autoload_done(struct r8152 *tp)
++{
++	u16 ocp_data;
++	int ret;
 +
- /* PLA_MAC_PWR_CTRL2 */
- #define EEE_SPDWN_RATIO		0x8007
- #define MAC_CLK_SPDWN_EN	BIT(15)
-@@ -422,6 +426,7 @@
++	ret = read_poll_timeout(ocp_read_word, ocp_data,
++				test_bit(RTL8152_INACCESSIBLE, &tp->flags) ||
++				(ocp_data & AUTOLOAD_DONE),
++				20000, 10 * USEC_PER_SEC, false, tp,
++				MCU_TYPE_PLA, PLA_BOOT_CTRL);
++
++	if (ret)
++		dev_err(&tp->intf->dev, "autoload done timeout\n");
++
++	return test_bit(RTL8152_INACCESSIBLE, &tp->flags) ? -ENODEV : 0;
++}
++
+ static void r8153b_ups_en(struct r8152 *tp, bool enable)
+ {
+ 	if (enable) {
+@@ -4195,16 +4212,8 @@ static void r8153b_ups_en(struct r8152 *tp, bool enable)
+ 				  UPS_FORCE_PWR_DOWN);
  
- /* PLA_INDICATE_FALG */
- #define UPCOMING_RUNTIME_D3	BIT(0)
-+#define PREBOOT_OPTION		BIT(1)
+ 		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+-			int i;
+-
+-			for (i = 0; i < 500; i++) {
+-				if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-					return;
+-				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-				    AUTOLOAD_DONE)
+-					break;
+-				msleep(20);
+-			}
++			if (wait_autoload_done(tp))
++				return;
  
- /* PLA_MACDBG_PRE and PLA_MACDBG_POST */
- #define DEBUG_OE		BIT(0)
-@@ -547,6 +552,7 @@
- #define RX_AGG_DISABLE		0x0010
- #define RX_ZERO_EN		0x0080
- #define RX_DESC_16B		0x0400
-+#define RX_END_TRANSFER_EN	BIT(11)
+ 			tp->rtl_ops.hw_phy_cfg(tp);
  
- /* USB_U2P3_CTRL */
- #define U2P3_ENABLE		0x0001
-@@ -8466,6 +8472,15 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
+@@ -4232,16 +4241,8 @@ static void r8153c_ups_en(struct r8152 *tp, bool enable)
+ 				  UPS_FORCE_PWR_DOWN);
+ 
+ 		if (ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0) & PCUT_STATUS) {
+-			int i;
+-
+-			for (i = 0; i < 500; i++) {
+-				if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-					return;
+-				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-				    AUTOLOAD_DONE)
+-					break;
+-				msleep(20);
+-			}
++			if (wait_autoload_done(tp))
++				return;
+ 
+ 			tp->rtl_ops.hw_phy_cfg(tp);
+ 
+@@ -7388,22 +7389,13 @@ static void r8152b_init(struct r8152 *tp)
+ static void r8153_init(struct r8152 *tp)
+ {
+ 	u32 ocp_data;
+-	int i;
+ 
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return;
+ 
+ 	r8153_u1u2en(tp, false);
+ 
+-	for (i = 0; i < 500; i++) {
+-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-		    AUTOLOAD_DONE)
+-			break;
+-
+-		msleep(20);
+-		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-			break;
+-	}
++	wait_autoload_done(tp);
+ 
+ 	r8153_phy_status(tp, 0);
+ 
+@@ -7504,22 +7496,12 @@ static void r8153_init(struct r8152 *tp)
+ 
+ static void r8153b_init(struct r8152 *tp)
+ {
+-	int i;
+-
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return;
+ 
+ 	r8153b_u1u2en(tp, false);
+ 
+-	for (i = 0; i < 500; i++) {
+-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-		    AUTOLOAD_DONE)
+-			break;
+-
+-		msleep(20);
+-		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-			break;
+-	}
++	wait_autoload_done(tp);
+ 
+ 	r8153_phy_status(tp, 0);
+ 
+@@ -7574,8 +7556,6 @@ static void r8153b_init(struct r8152 *tp)
+ 
+ static void r8153c_init(struct r8152 *tp)
+ {
+-	int i;
+-
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return;
+ 
+@@ -7588,15 +7568,8 @@ static void r8153c_init(struct r8152 *tp)
+ 
+ 	ocp_word_set_bits(tp, MCU_TYPE_USB, 0xcbf0, BIT(1));
+ 
+-	for (i = 0; i < 500; i++) {
+-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-		    AUTOLOAD_DONE)
+-			break;
+-
+-		msleep(20);
+-		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-			return;
+-	}
++	if (wait_autoload_done(tp))
++		return;
+ 
+ 	r8153_phy_status(tp, 0);
+ 
+@@ -8493,90 +8466,63 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
  	set_bit(PHY_RESET, &tp->flags);
  }
  
-+static void r8156b_u2phy_backup(struct r8152 *tp)
-+{
-+	ocp_write_word(tp, MCU_TYPE_USB, 0xd3ce, 0x181b);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d0, 0x616ccd99);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d4, 0x08fc8101);
-+	ocp_write_dword(tp, MCU_TYPE_USB, 0xd3d8, 0x159b1100);
-+	ocp_write_word(tp, MCU_TYPE_USB, 0xd3dc, 0x0a00);
-+}
-+
+-static int r8159_wait_backup_restore(struct r8152 *tp)
+-{
+-	u32 ocp_data;
+-
+-	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
+-	if (!(ocp_data & PCUT_STATUS))
+-		return 0;
+-
+-	return poll_timeout_us(ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL),
+-			       ocp_data & BACKUP_RESTRORE, 200, 20000, false);
+-}
+-
  static void r8156_init(struct r8152 *tp)
  {
+-	u32 ocp_data;
  	u16 data;
-@@ -8530,11 +8545,24 @@ static void r8156_init(struct r8152 *tp)
+-	int i;
+ 
+ 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+ 		return;
+ 
+-	if (tp->version == RTL_VER_16 || tp->version == RTL_VER_17) {
+-		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xcffe, BIT(3));
+-		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(0));
+-	}
+-
+ 	ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_ECM_OP, EN_ALL_SPEED);
+ 
+-	if (tp->version < RTL_VER_16)
+-		ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, 0);
++	ocp_write_word(tp, MCU_TYPE_USB, USB_SPEED_OPTION, 0);
+ 
+ 	ocp_word_set_bits(tp, MCU_TYPE_USB, USB_ECM_OPTION, BYPASS_MAC_RESET);
+ 
+-	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_15)
++	switch (tp->version) {
++	case RTL_VER_12:
++	case RTL_VER_13:
++	case RTL_VER_15:
+ 		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_U2P3_CTRL, RX_DETECT8);
++		break;
++	default:
++		break;
++	}
+ 
+ 	r8153b_u1u2en(tp, false);
+ 
+ 	switch (tp->version) {
+ 	case RTL_VER_13:
+ 	case RTL_VER_15:
+-	case RTL_VER_16:
+-	case RTL_VER_17:
+ 		r8156b_wait_loading_flash(tp);
+ 		break;
+ 	default:
+ 		break;
+ 	}
+ 
+-	for (i = 0; i < 500; i++) {
+-		if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
+-		    AUTOLOAD_DONE)
+-			break;
+-
+-		msleep(20);
+-		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+-			return;
+-	}
+-
+-	if (tp->version == RTL_VER_17 && r8159_wait_backup_restore(tp)) {
+-		rtl_set_inaccessible(tp);
+-		dev_err(&tp->intf->dev, "init failed, backup-restore timed out\n");
++	if (wait_autoload_done(tp))
+ 		return;
+-	}
+ 
+ 	data = r8153_phy_status(tp, 0);
+ 	if (data == PHY_STAT_EXT_INIT) {
+ 		ocp_reg_clr_bits(tp, 0xa468, BIT(3) | BIT(1));
+-		if (tp->version >= RTL_VER_12)
++
++		switch (tp->version) {
++		case RTL_VER_12:
++		case RTL_VER_13:
++		case RTL_VER_15:
+ 			ocp_reg_clr_bits(tp, 0xa466, BIT(0));
++			break;
++		default:
++			break;
++		}
+ 	}
+ 
+-	data = r8152_mdio_read(tp, MII_BMCR);
+-	if (data & BMCR_PDOWN) {
+-		data &= ~BMCR_PDOWN;
+-		r8152_mdio_write(tp, MII_BMCR, data);
+-	}
++	r8152_mdio_test_and_clr_bit(tp, MII_BMCR, BMCR_PDOWN);
+ 
+ 	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
+ 
+-	if (tp->version >= RTL_VER_16)
+-		r8157_u2p3en(tp, false);
+-	else
+-		r8153_u2p3en(tp, false);
++	r8153_u2p3en(tp, false);
+ 
+ 	/* MSC timer = 0xfff * 8ms = 32760 ms */
+ 	ocp_write_word(tp, MCU_TYPE_USB, USB_MSC_TIMER, 0x0fff);
+@@ -8584,11 +8530,7 @@ static void r8156_init(struct r8152 *tp)
  	/* U1/U2/L1 idle timer. 500 us */
  	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
  
-+	switch (tp->version) {
-+	case RTL_VER_13:
-+	case RTL_VER_15:
-+		r8156b_u2phy_backup(tp);
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	r8153b_power_cut_en(tp, false);
+-	if (tp->version >= RTL_VER_16)
+-		r8157_power_cut_en(tp, false);
+-	else
+-		r8153b_power_cut_en(tp, false);
+-
++	r8153b_power_cut_en(tp, false);
  	r8156_ups_en(tp, false);
  	r8153_queue_wake(tp, false);
  	rtl_runtime_suspend_enable(tp, false);
- 
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, PREBOOT_OPTION);
-+
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_RMT_WAKE, RMT_WAKE_EN);
-+
- 	if (tp->udev->speed >= USB_SPEED_SUPER)
- 		r8153b_u1u2en(tp, true);
- 
-@@ -8644,6 +8672,10 @@ static void r8157_init(struct r8152 *tp)
- 
- 	r8157_u2p3en(tp, false);
- 
-+	/* Disable Interrupt Mitigation */
-+	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xcf04,
-+			  BIT(0) | BIT(1) | BIT(2) | BIT(7));
-+
- 	/* MSC timer = 0xfff * 8ms = 32760 ms */
- 	ocp_write_word(tp, MCU_TYPE_USB, USB_MSC_TIMER, 0x0fff);
- 
-@@ -8655,11 +8687,30 @@ static void r8157_init(struct r8152 *tp)
- 	r8153_queue_wake(tp, false);
- 	rtl_runtime_suspend_enable(tp, false);
- 
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_INDICATE_FALG, PREBOOT_OPTION);
-+
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, PLA_RMT_WAKE, RMT_WAKE_EN);
-+
-+	/* Clear Warm RST / Bus RST event flag */
-+	ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(11));
-+
-+	switch (tp->version) {
-+	case RTL_VER_17:
-+		/* Disable FW u1u2 patch option */
-+		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xb9a6, BIT(0));
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	if (tp->udev->speed >= USB_SPEED_SUPER)
- 		r8153b_u1u2en(tp, true);
+@@ -8598,48 +8540,156 @@ static void r8156_init(struct r8152 *tp)
  
  	usb_enable_lpm(tp->udev);
  
-+	/* Disable Auto Speed up */
-+	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_FW_CTRL, AUTO_SPEEDUP);
-+
+-	if (tp->version < RTL_VER_16)
+-		rtl_fc_pause_pkt_en(tp, 0);
++	rtl_fc_pause_pkt_en(tp, 0);
+ 
+-	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_15)
++	switch (tp->version) {
++	case RTL_VER_12:
++	case RTL_VER_13:
++	case RTL_VER_15:
+ 		/* Disable Auto Speed up */
+ 		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_FW_CTRL, AUTO_SPEEDUP);
++		break;
++	default:
++		break;
++	}
+ 
  	r8156_mac_clk_spd(tp, true);
  
+-	if (tp->version < RTL_VER_16)
+-		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, PLA_MCU_SPDWN_EN);
++	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, PLA_MCU_SPDWN_EN);
+ 
+-	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS);
  	if (rtl8152_get_speed(tp) & LINK_STATUS)
-@@ -8671,19 +8722,9 @@ static void r8157_init(struct r8152 *tp)
- 
- 	set_bit(GREEN_ETHERNET, &tp->flags);
- 
--	/* RX aggregation / 16 bytes RX descriptor
--	 * BIT(11) is specific to RTL8159, with unknown meaning
--	 */
--	switch (tp->version) {
--	case RTL_VER_17:
--		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
--				  RX_AGG_DISABLE | RX_DESC_16B | BIT(11));
--		break;
--	default:
--		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
--				  RX_AGG_DISABLE | RX_DESC_16B);
--		break;
--	}
-+	/* RX aggregation / 16 bytes RX descriptor / Bulk In End transfer */
+-		ocp_data |= CUR_LINK_OK;
++		ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS,
++				  CUR_LINK_OK | POLL_LINK_CHG);
+ 	else
+-		ocp_data &= ~CUR_LINK_OK;
+-	ocp_data |= POLL_LINK_CHG;
+-	ocp_write_word(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, ocp_data);
++		ocp_word_w0w1(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, CUR_LINK_OK,
++			      POLL_LINK_CHG);
++
++	set_bit(GREEN_ETHERNET, &tp->flags);
++
 +	ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
-+			  RX_AGG_DISABLE | RX_DESC_16B | RX_END_TRANSFER_EN);
- 
- 	/* Disable Rx Zero Len */
- 	rtl_bmu_clr_bits(tp, 0x2300, BIT(3));
-@@ -8691,6 +8732,15 @@ static void r8157_init(struct r8152 *tp)
- 	/* TX descriptor Signature */
- 	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
- 
++			  RX_AGG_DISABLE | RX_ZERO_EN);
++
 +	switch (tp->version) {
-+	case RTL_VER_17:
-+		/* Enable u3phy patch backup */
-+		ocp_write_word(tp, MCU_TYPE_USB, 0xb9a2, 0x0448);
++	case RTL_TEST_01:
++	case RTL_VER_10:
++	case RTL_VER_11:
++		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_BMU_CONFIG, ACT_ODMA);
 +		break;
 +	default:
 +		break;
 +	}
 +
++	r8156_mdio_force_mode(tp);
++	rtl_tally_reset(tp);
++
++	tp->coalesce = 15000;	/* 15 us */
++}
++
++static int r8159_wait_backup_restore(struct r8152 *tp)
++{
++	u32 ocp_data;
++
++	ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_MISC_0);
++	if (!(ocp_data & PCUT_STATUS))
++		return 0;
++
++	return poll_timeout_us(ocp_data = ocp_read_word(tp, MCU_TYPE_USB, USB_GPHY_CTRL),
++			       ocp_data & BACKUP_RESTRORE, 200, 20000, false);
++}
++
++static void r8157_init(struct r8152 *tp)
++{
++	u16 data;
++
++	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
++		return;
++
++	/* Enable SW reset */
++	ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xcffe, BIT(3));
++	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(0));
++
++	ocp_byte_clr_bits(tp, MCU_TYPE_USB, USB_ECM_OP, EN_ALL_SPEED);
++
++	ocp_word_set_bits(tp, MCU_TYPE_USB, USB_ECM_OPTION, BYPASS_MAC_RESET);
++
++	r8153b_u1u2en(tp, false);
++
++	r8156b_wait_loading_flash(tp);
++
++	if (wait_autoload_done(tp))
++		return;
++
++	switch (tp->version) {
++	case RTL_VER_17:
++		if (r8159_wait_backup_restore(tp)) {
++			rtl_set_inaccessible(tp);
++			dev_err(&tp->intf->dev,
++				"init failed, backup-restore timed out\n");
++			return;
++		}
++		break;
++	default:
++		break;
++	}
++
++	data = r8153_phy_status(tp, 0);
++	if (data == PHY_STAT_EXT_INIT) {
++		ocp_reg_clr_bits(tp, 0xa468, BIT(3) | BIT(1));
++		ocp_reg_clr_bits(tp, 0xa466, BIT(0));
++	}
++
++	r8152_mdio_test_and_clr_bit(tp, MII_BMCR, BMCR_PDOWN);
++
++	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
++
++	r8157_u2p3en(tp, false);
++
++	/* MSC timer = 0xfff * 8ms = 32760 ms */
++	ocp_write_word(tp, MCU_TYPE_USB, USB_MSC_TIMER, 0x0fff);
++
++	/* U1/U2/L1 idle timer. 500 us */
++	ocp_write_word(tp, MCU_TYPE_USB, USB_U1U2_TIMER, 500);
++
++	r8157_power_cut_en(tp, false);
++	r8156_ups_en(tp, false);
++	r8153_queue_wake(tp, false);
++	rtl_runtime_suspend_enable(tp, false);
++
++	if (tp->udev->speed >= USB_SPEED_SUPER)
++		r8153b_u1u2en(tp, true);
++
++	usb_enable_lpm(tp->udev);
++
++	r8156_mac_clk_spd(tp, true);
++
++	if (rtl8152_get_speed(tp) & LINK_STATUS)
++		ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS,
++				  CUR_LINK_OK | POLL_LINK_CHG);
++	else
++		ocp_word_w0w1(tp, MCU_TYPE_PLA, PLA_EXTRA_STATUS, CUR_LINK_OK,
++			      POLL_LINK_CHG);
+ 
+ 	set_bit(GREEN_ETHERNET, &tp->flags);
+ 
+ 	/* RX aggregation / 16 bytes RX descriptor
+ 	 * BIT(11) is specific to RTL8159, with unknown meaning
+ 	 */
+-	if (tp->version == RTL_VER_17)
++	switch (tp->version) {
++	case RTL_VER_17:
+ 		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
+ 				  RX_AGG_DISABLE | RX_DESC_16B | BIT(11));
+-	else if (tp->version == RTL_VER_16)
+-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL, RX_AGG_DISABLE | RX_DESC_16B);
+-	else
+-		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL, RX_AGG_DISABLE | RX_ZERO_EN);
++		break;
++	default:
++		ocp_word_clr_bits(tp, MCU_TYPE_USB, USB_USB_CTRL,
++				  RX_AGG_DISABLE | RX_DESC_16B);
++		break;
++	}
+ 
+-	if (tp->version < RTL_VER_12)
+-		ocp_byte_set_bits(tp, MCU_TYPE_USB, USB_BMU_CONFIG, ACT_ODMA);
++	/* Disable Rx Zero Len */
++	rtl_bmu_clr_bits(tp, 0x2300, BIT(3));
+ 
+-	if (tp->version >= RTL_VER_16) {
+-		/* Disable Rx Zero Len */
+-		rtl_bmu_clr_bits(tp, 0x2300, BIT(3));
+-		/* TX descriptor Signature */
+-		ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
+-	}
++	/* TX descriptor Signature */
++	ocp_byte_clr_bits(tp, MCU_TYPE_USB, 0xd4ae, BIT(1));
+ 
  	r8156_mdio_force_mode(tp);
  	rtl_tally_reset(tp);
- 
+@@ -10009,7 +10059,7 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_1000T | MDIO_EEE_100TX;
+ 		tp->eee_adv2		= MDIO_EEE_2_5GT | MDIO_EEE_5GT;
+-		ops->init		= r8156_init;
++		ops->init		= r8157_init;
+ 		ops->enable		= rtl8156_enable;
+ 		ops->disable		= rtl8153_disable;
+ 		ops->up			= rtl8156_up;
+@@ -10031,7 +10081,7 @@ static int rtl_ops_init(struct r8152 *tp)
+ 		tp->eee_en		= true;
+ 		tp->eee_adv		= MDIO_EEE_100TX | MDIO_EEE_1000T | MDIO_EEE_10GT;
+ 		tp->eee_adv2		= MDIO_EEE_2_5GT | MDIO_EEE_5GT;
+-		ops->init		= r8156_init;
++		ops->init		= r8157_init;
+ 		ops->enable		= rtl8156_enable;
+ 		ops->disable		= rtl8153_disable;
+ 		ops->up			= rtl8156_up;
 -- 
 2.34.1
 
